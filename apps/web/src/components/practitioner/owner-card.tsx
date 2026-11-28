@@ -1,6 +1,6 @@
-import { Link } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { PageViewBeacon } from "~/components/page-view-beacon";
+import { TextLink } from "~/components/text-link";
 import { getPathname } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { rhythm, standaloneLink } from "~/lib/rhythm";
@@ -37,7 +37,9 @@ export async function OwnerCard({
 					{t("claim.heading")}{" "}
 					{t.rich("claim.line", {
 						link: (chunks) => (
-							<Link href={path({ pathname: "/pro/revendiquer", query: { rpps } })}>{chunks}</Link>
+							<TextLink href={path({ pathname: "/pro/revendiquer", query: { rpps } })}>
+								{chunks}
+							</TextLink>
 						),
 					})}
 				</p>
@@ -45,32 +47,32 @@ export async function OwnerCard({
 			<ul className="flex flex-wrap gap-x-6">
 				{claimed ? null : (
 					<li>
-						<Link
+						<TextLink
 							href={path({ pathname: "/praticien/[slug]/c-est-moi", params: { slug } })}
 							tone="muted"
 							className={small}
 						>
 							{t("claim.contactLink")}
-						</Link>
+						</TextLink>
 					</li>
 				)}
 				<li>
-					<Link
+					<TextLink
 						href={path({ pathname: "/praticien/[slug]/retrait", params: { slug } })}
 						tone="muted"
 						className={small}
 					>
 						{t("claim.optOutShort")}
-					</Link>
+					</TextLink>
 				</li>
 				<li>
-					<Link
+					<TextLink
 						href={path({ pathname: "/praticien/[slug]/signaler", params: { slug } })}
 						tone="muted"
 						className={small}
 					>
 						{t("report.link")}
-					</Link>
+					</TextLink>
 				</li>
 			</ul>
 			{claimed ? <PageViewBeacon practitionerId={practitionerId} /> : null}

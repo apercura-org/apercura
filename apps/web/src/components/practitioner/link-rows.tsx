@@ -1,4 +1,4 @@
-import { Link } from "@apercura/ui";
+import { TextLink } from "~/components/text-link";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 
 /**
@@ -24,9 +24,9 @@ export function LinkRows({
 			<ul className="flex flex-col">
 				{items.map((item) => (
 					<li key={item.key} lang={item.lang}>
-						<Link href={item.href} className={standaloneLink}>
+						<TextLink href={item.href} className={standaloneLink}>
 							{item.label}
-						</Link>
+						</TextLink>
 					</li>
 				))}
 			</ul>

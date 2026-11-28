@@ -61,7 +61,8 @@
 		},
 		"tagline": "The open directory of pharmacies in Malta and Gozo.",
 		"market": {
-			"listingsHeading": "By type of facility"
+			"listingsHeading": "By type of facility",
+			"placesHeading": "By district"
 		},
 		"specimen": {
 			"heading": "Every pharmacy already has a page",

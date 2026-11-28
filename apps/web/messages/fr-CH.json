@@ -59,7 +59,8 @@
 		},
 		"tagline": "L’annuaire ouvert des établissements de santé de Suisse.",
 		"market": {
-			"listingsHeading": "Par type d’établissement"
+			"listingsHeading": "Par type d’établissement",
+			"placesHeading": "Par canton"
 		},
 		"specimen": {
 			"heading": "Chaque établissement de santé a déjà sa page",

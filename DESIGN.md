@@ -113,6 +113,7 @@ Apercura's own pieces:
 - **QR code** (`apps/web/src/components/pro/qr-code.tsx`). Always dark on a white quiet zone.
 - **Suggestions** (`packages/ui/src/astryx/suggest-box.tsx`). The search's "Qui ?" and "Où ?" are a WAI-ARIA editable combobox on Astryx's layer, because Astryx's `Typeahead` keeps the typed text out of the form and its `Selector` has no free text. The text is free and submitted with a plain GET form.
 - **Forms** (`packages/ui/src/components/form.tsx`). Astryx leaves validation to the app: native constraints on submit, server errors by field name, focus sent to the first invalid field.
+- **Links and link buttons on public pages** (`apps/web/src/components/text-link.tsx`, `action-link.tsx`). Astryx's `Link` and `Button` are client components that bring Astryx's tooltip and layer runtime, about 100 KB of JavaScript, to every page that prints one and every page that prefetches it (Lighthouse CI caps a page at 330 KB). A text link, or a primary action that is only a link (call, the establishment's page, booking before the panel), is rendered on the server, drawn by the same recipes (`linkStyles`, `buttonStyles`), and is a `next/link` when internal. The "Itinéraire" `DropdownMenu` loads when its trigger is pointed at, focused or pressed. Astryx's interactive components stay in the islands that need them.
 - **Astryx's own words** ("Close", "Loading") come from the app's catalogs (namespace `Astryx`, given to `AstryxStringsProvider` in `packages/ui/src/astryx/strings.tsx`), in every language the site has.
 
 ## Honesty conventions

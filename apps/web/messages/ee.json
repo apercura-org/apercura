@@ -157,6 +157,7 @@
 		"status": "Töös.",
 		"market": {
 			"listingsHeading": "Teenuseosutaja liigi järgi",
+			"placesHeading": "Omavalitsuste järgi",
 			"moreListings": "Näita rohkem"
 		}
 	},

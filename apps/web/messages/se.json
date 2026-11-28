@@ -163,6 +163,7 @@
 		"status": "Under arbete.",
 		"market": {
 			"listingsHeading": "Efter typ av verksamhet",
+			"placesHeading": "Efter län",
 			"moreListings": "Visa fler"
 		}
 	},

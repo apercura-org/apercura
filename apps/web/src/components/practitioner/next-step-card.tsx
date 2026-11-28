@@ -1,7 +1,9 @@
-import { ActionButton, BuildingIcon, Link, NextStep, PhoneIcon } from "@apercura/ui";
+import { BuildingIcon, NextStep, PhoneIcon } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
+import { ActionLink, primaryAction } from "~/components/action-link";
 import { BookingLauncher } from "~/components/booking/booking-launcher";
 import { BOOKING_PANEL_MESSAGES, ClientIsland } from "~/components/client-island";
+import { TextLink } from "~/components/text-link";
 import { marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
@@ -35,10 +37,10 @@ export async function NextStepCard({
 	const tSite = await getTranslations({ locale, namespace: "Site" });
 	const title = tP("action.title");
 	const call = (phone: { e164: string; display: string }) => (
-		<Link href={`tel:${phone.e164}`} className={`${standaloneLink} gap-2 self-start tabular`}>
+		<TextLink href={`tel:${phone.e164}`} className={`${standaloneLink} gap-2 self-start tabular`}>
 			<PhoneIcon className="me-2 inline size-[1.1em] align-[-0.15em]" />
 			{tP("action.call.label", { phone: phone.display })}
-		</Link>
+		</TextLink>
 	);
 
 	if (booking.open) {
@@ -65,6 +67,7 @@ export async function NextStepCard({
 							practitionerName={practitionerName}
 							label={t("action.bookLabel")}
 							callHint={phone ? t("action.orCall", { phone: phone.display }) : undefined}
+							className={primaryAction}
 						/>
 					</ClientIsland>
 				}
@@ -81,14 +84,9 @@ export async function NextStepCard({
 					title={title}
 					statement={t("action.callNotYetOpen")}
 					action={
-						<ActionButton
-							href={`tel:${plan.phone.e164}`}
-							label={tP("action.call.label", { phone: plan.phone.display })}
-							icon={<PhoneIcon />}
-							variant="primary"
-							size="lg"
-							width="100%"
-						/>
+						<ActionLink href={`tel:${plan.phone.e164}`} icon={<PhoneIcon />}>
+							{tP("action.call.label", { phone: plan.phone.display })}
+						</ActionLink>
 					}
 				/>
 			);
@@ -101,7 +99,7 @@ export async function NextStepCard({
 						establishment: plan.establishment.name,
 					})}
 					action={
-						<ActionButton
+						<ActionLink
 							href={getPathname({
 								href: {
 									pathname: "/etablissement/[slug]",
@@ -109,12 +107,10 @@ export async function NextStepCard({
 								},
 								locale,
 							})}
-							label={t("action.establishmentLink")}
 							icon={<BuildingIcon />}
-							variant="primary"
-							size="lg"
-							width="100%"
-						/>
+						>
+							{t("action.establishmentLink")}
+						</ActionLink>
 					}
 				/>
 			);
@@ -140,9 +136,9 @@ export async function NextStepCard({
 						marketOf(locale) === "FR"
 							? t.rich("action.noPhoneHint", {
 									link: (chunks) => (
-										<Link href={AMELI_URL} tone="muted" externalLabel={tSite("externalLink")}>
+										<TextLink href={AMELI_URL} tone="muted" externalLabel={tSite("externalLink")}>
 											{chunks}
-										</Link>
+										</TextLink>
 									),
 								})
 							: null

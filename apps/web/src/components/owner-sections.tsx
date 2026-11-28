@@ -1,7 +1,8 @@
 import { type Fees, feesStated } from "@apercura/core";
-import { Fact, FactList, Link } from "@apercura/ui";
+import { Fact, FactList } from "@apercura/ui";
 import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { TextLink } from "~/components/text-link";
 import type { Accessibility, OwnerContent } from "~/lib/owner-content";
 
 /*
@@ -101,14 +102,14 @@ export function PracticalSection({
 					label={t("fields.website")}
 					value={
 						content.website && website ? (
-							<Link
+							<TextLink
 								href={content.website}
 								rel="nofollow noopener noreferrer"
 								externalLabel={externalLabel}
 								className="break-all"
 							>
 								{website}
-							</Link>
+							</TextLink>
 						) : null
 					}
 				/>
@@ -231,10 +232,10 @@ export function FeesSection({
 				    30 May 2018 (art. 5) once the legal review (M6) provides it. */}
 				{sectors ? t("fees.regulatoryNotice") : t("fees.regulatoryNoticeAgreement")}{" "}
 				{/* No arrow here: it would let the full stop after the link wrap onto a line of its own. */}
-				<Link href={AMELI_URL}>
+				<TextLink href={AMELI_URL}>
 					{t("fees.ameliLink")}
 					<span className="sr-only"> ({externalLabel})</span>
-				</Link>
+				</TextLink>
 				.
 			</p>
 		</section>

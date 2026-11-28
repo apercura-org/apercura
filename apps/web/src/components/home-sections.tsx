@@ -22,45 +22,51 @@ import {
 	SE_DEFAULT_PROFESSIONS,
 	SI_DEFAULT_PROFESSIONS,
 } from "@apercura/core/taxonomy";
-import {
-	ChevronDownIcon,
-	Link,
-	MetadataList,
-	MetadataListItem,
-	ProvenanceNote,
-} from "@apercura/ui";
+import { ChevronDownIcon, MetadataList, MetadataListItem, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
+import { TextLink } from "~/components/text-link";
 import { type MarketCountry, marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
-import { type FigureRow, listingRows } from "~/lib/home";
+import { type FigureRow, homePlaces, listingRows } from "~/lib/home";
 import { getTaxonomyLabels } from "~/lib/labels";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import { getHomeSources } from "~/server/queries/home";
-import { getMarketOverview } from "~/server/queries/hubs";
+import { getDirectoryIndex, getMarketOverview } from "~/server/queries/hubs";
 import { getImportStatus, getRegistryFigures } from "~/server/queries/registry";
 import { getSwissCoverageTexts } from "~/server/queries/swiss-coverage";
 
 /*
- * The sections of the home that read the directory, the same for every market: its listings,
- * then its sources and figures. Each leaves itself out while it has nothing to show
+ * The sections of the home that read the directory, the same for every market: its listings
+ * and places, then its sources and figures. Each leaves itself out while it has nothing to show
  * (before the first import), so no heading stands over an empty block.
  */
 
-/** How many listings the home shows at first; the rest are one disclosure away. */
+/** How many links of a list the home shows at first; the rest are one disclosure away. */
 const HOME_SHORT_LIST = 8;
+
+type CountLink = { key: string; label: string; href: string; count: number };
 
 /**
  * The directory: the market's largest listings by kind (France's specialties, the UK's types of
- * practice, Germany's kinds of facility) as plain links, the first few shown and the others
- * behind a disclosure, then the directory page that lists every place. Left out, heading and
- * all, while the market has no listing.
+ * practice, Germany's kinds of facility), then its places, each a hub (France's départements and
+ * Germany's Kreise with the most pages, Austria's Bundesländer, the UK's regions and nations,
+ * Czechia's districts, Spain's provinces, Italy's regions, Switzerland's cantons), then the
+ * directory page that lists every place. Plain links with their counts, the busiest few shown
+ * and the others behind a disclosure. The places are a block of the same section under a
+ * heading of their own, so the home keeps its five sections. Left out, heading and all, while
+ * the market has no listing.
  */
 export async function HomeDirectory({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "HomePage" });
 	const tDirectory = await getTranslations({ locale, namespace: "Directory" });
+	const tListing = await getTranslations({ locale, namespace: "Listing" });
 	const labels = await getTaxonomyLabels(locale);
-	const overview = await getMarketOverview(marketOf(locale));
+	const country = marketOf(locale);
+	const [overview, index] = await Promise.all([
+		getMarketOverview(country),
+		getDirectoryIndex(country),
+	]);
 	const listings = overview.listings.map((listing) => ({
 		key: listing.listingSlug,
 		label: labels.listing(listing.listingSlug) ?? listing.listingSlug,
@@ -68,50 +74,96 @@ export async function HomeDirectory({ locale }: { locale: Locale }) {
 			href: { pathname: "/[specialite]", params: { specialite: listing.listingSlug } },
 			locale,
 		}),
+		count: listing.practitionerCount,
 	}));
 	if (listings.length === 0) return null;
-	const more = listings.slice(HOME_SHORT_LIST);
+	// The busiest first, as the listings: the short list shows them.
+	const places = homePlaces(country, index.regions)
+		.map((place) => ({
+			key: place.key,
+			label: place.label,
+			href: getPathname({
+				href: { pathname: "/annuaire/[dept]", params: { dept: place.slug } },
+				locale,
+			}),
+			count: place.count,
+		}))
+		.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+	const count = (value: number) => tListing("count", { count: value });
+	const more = t("market.moreListings");
 	return (
-		<section aria-labelledby="listings-heading" className={rhythm.section}>
-			<h2 id="listings-heading" className={sectionTitle}>
-				{t("market.listingsHeading")}
-			</h2>
-			<div className={rhythm.group}>
-				<LinkColumns items={listings.slice(0, HOME_SHORT_LIST)} />
-				{more.length > 0 ? (
-					<details className="group">
-						<summary
-							className={`${standaloneLink} focus-ring cursor-pointer list-none gap-2 rounded-field text-ink [&::-webkit-details-marker]:hidden`}
-						>
-							<ChevronDownIcon className="size-5 group-open:rotate-180" />
-							{t("market.moreListings")}
-						</summary>
-						<LinkColumns items={more} />
-					</details>
+		<section aria-labelledby="listings-heading" className={rhythm.blocks}>
+			<div className={rhythm.section}>
+				<h2 id="listings-heading" className={sectionTitle}>
+					{t("market.listingsHeading")}
+				</h2>
+				<ShortList items={listings} count={count} more={more} />
+			</div>
+			<div className={rhythm.section}>
+				{places.length > 0 ? (
+					<>
+						<h3 id="places-heading" className="type-subtitle text-ink">
+							{t("market.placesHeading")}
+						</h3>
+						<ShortList items={places} count={count} more={more} />
+					</>
 				) : null}
 				<p>
-					<Link href={getPathname({ href: "/annuaire", locale })} className={standaloneLink}>
+					<TextLink href={getPathname({ href: "/annuaire", locale })} className={standaloneLink}>
 						{tDirectory("title")}
-					</Link>
+					</TextLink>
 				</p>
 			</div>
 		</section>
 	);
 }
 
-/** Plain links in as many columns as fit. */
+/** A list of links, the first {@link HOME_SHORT_LIST} shown and the others behind a disclosure. */
+function ShortList({
+	items,
+	count,
+	more,
+}: {
+	items: readonly CountLink[];
+	count: (value: number) => string;
+	more: string;
+}) {
+	const rest = items.slice(HOME_SHORT_LIST);
+	return (
+		<div className={rhythm.group}>
+			<LinkColumns items={items.slice(0, HOME_SHORT_LIST)} count={count} />
+			{rest.length > 0 ? (
+				<details className="group">
+					<summary
+						className={`${standaloneLink} focus-ring cursor-pointer list-none gap-2 rounded-field text-ink [&::-webkit-details-marker]:hidden`}
+					>
+						<ChevronDownIcon className="size-5 group-open:rotate-180" />
+						{more}
+					</summary>
+					<LinkColumns items={rest} count={count} />
+				</details>
+			) : null}
+		</div>
+	);
+}
+
+/** Plain links in as many columns as fit, each with its count, quiet, after it on its line. */
 function LinkColumns({
 	items,
+	count,
 }: {
-	items: readonly { key: string; label: string; href: string }[];
+	items: readonly CountLink[];
+	count: (value: number) => string;
 }) {
 	return (
 		<ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
 			{items.map((item) => (
-				<li key={item.key}>
-					<Link href={item.href} className={standaloneLink}>
-						{item.label}
-					</Link>
+				// One line of text: the name wraps as words do, the count never splits from its unit.
+				<li key={item.key} className="min-h-11 py-2.5 text-body">
+					<TextLink href={item.href}>{item.label}</TextLink>{" "}
+					<span className="whitespace-nowrap tabular text-meta text-ink-muted">
+						{count(item.count)}
+					</span>
 				</li>
 			))}
 		</ul>

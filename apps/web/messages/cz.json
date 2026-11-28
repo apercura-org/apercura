@@ -158,6 +158,7 @@
 		"status": "Rozpracováno.",
 		"market": {
 			"listingsHeading": "Podle oboru",
+			"placesHeading": "Podle okresu",
 			"moreListings": "Zobrazit další"
 		}
 	},

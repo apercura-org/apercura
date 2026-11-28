@@ -156,6 +156,7 @@
 		"status": "Under arbeid.",
 		"market": {
 			"listingsHeading": "Etter type virksomhet",
+			"placesHeading": "Etter fylke",
 			"moreListings": "Vis flere"
 		}
 	},

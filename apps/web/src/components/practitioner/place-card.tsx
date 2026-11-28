@@ -1,5 +1,6 @@
-import { Fact, FactList, Link, MapView, PhoneIcon, Place } from "@apercura/ui";
+import { Fact, FactList, MapView, PhoneIcon, Place } from "@apercura/ui";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { TextLink } from "~/components/text-link";
 import { clientEnv } from "~/env";
 import { marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
@@ -80,12 +81,12 @@ export async function PlaceCard({
 					label={tP("fields.phone")}
 					value={
 						site.phone ? (
-							<Link href={`tel:${site.phone.e164}`} className={`${standaloneLink} tabular`}>
+							<TextLink href={`tel:${site.phone.e164}`} className={`${standaloneLink} tabular`}>
 								<PhoneIcon className="me-2 inline size-[1.1em] align-[-0.15em]" />
 								{site.phone.switchboard
 									? t("switchboard", { phone: site.phone.display })
 									: site.phone.display}
-							</Link>
+							</TextLink>
 						) : null
 					}
 				/>
@@ -93,7 +94,7 @@ export async function PlaceCard({
 					<Fact
 						label={t("establishment")}
 						value={
-							<Link
+							<TextLink
 								href={getPathname({
 									href: {
 										pathname: "/etablissement/[slug]",
@@ -103,7 +104,7 @@ export async function PlaceCard({
 								})}
 							>
 								{site.establishment.name}
-							</Link>
+							</TextLink>
 						}
 					/>
 				) : null}

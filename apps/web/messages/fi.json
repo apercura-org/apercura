@@ -157,6 +157,7 @@
 		"status": "Työn alla.",
 		"market": {
 			"listingsHeading": "Palvelupaikan tyypin mukaan",
+			"placesHeading": "Hyvinvointialueittain",
 			"moreListings": "Näytä lisää"
 		}
 	},

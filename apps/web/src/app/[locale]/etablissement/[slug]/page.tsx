@@ -1,6 +1,5 @@
 import { formatPhoneFr, parseEstablishmentSegment } from "@apercura/core";
 import {
-	ActionButton,
 	FieldList,
 	FieldRow,
 	linkStyles,
@@ -16,6 +15,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ActionLink } from "~/components/action-link";
 import { BookletPage } from "~/components/booklet-page";
 import { JsonLd } from "~/components/json-ld";
 import { ListingSection } from "~/components/listing";
@@ -272,14 +272,9 @@ export default async function EstablishmentPage({ params }: Props) {
 								title={tP("action.title")}
 								statement={t("action.call")}
 								action={
-									<ActionButton
-										href={`tel:${phone.e164}`}
-										label={tP("action.call.label", { phone: phone.display })}
-										icon={<PhoneIcon />}
-										variant="primary"
-										size="lg"
-										width="100%"
-									/>
+									<ActionLink href={`tel:${phone.e164}`} icon={<PhoneIcon />}>
+										{tP("action.call.label", { phone: phone.display })}
+									</ActionLink>
 								}
 							/>
 						) : (

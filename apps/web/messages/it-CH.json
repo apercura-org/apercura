@@ -59,7 +59,8 @@
 		},
 		"tagline": "L’elenco aperto delle strutture sanitarie della Svizzera.",
 		"market": {
-			"listingsHeading": "Per tipo di struttura"
+			"listingsHeading": "Per tipo di struttura",
+			"placesHeading": "Per Cantone"
 		},
 		"specimen": {
 			"heading": "Ogni struttura sanitaria ha già la sua pagina",

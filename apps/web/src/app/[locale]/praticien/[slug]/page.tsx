@@ -13,7 +13,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AppLinks } from "~/components/app-links";
 import { JsonLd } from "~/components/json-ld";
 import { FeesSection, PracticalSection, PresentationSection } from "~/components/owner-sections";
 import { LinkRows } from "~/components/practitioner/link-rows";
@@ -328,146 +327,144 @@ export default async function PractitionerPage({ params }: Props) {
 			 * the facts and their sources, then what concerns the practitioner. From 1024 px the
 			 * next step is held in the side column while the rest scrolls beside it.
 			 */}
-			<AppLinks>
-				<div className={`${rhythm.column} ${rhythm.page} ${rhythm.sections}`}>
-					<div className={rhythm.blocks}>
-						<Trail locale={locale} items={trail} />
-						<PractitionerHeader
-							name={name}
-							profession={listingLabel}
-							rpps={identifier}
-							rppsLabel={tP("rpps")}
-							status={status}
-							statusLabel={tP(`status.${status}`)}
-							statusNote={status === "claimed" ? undefined : tP(`statusNote.${status}`)}
-							headline={content.headline}
-							address={sites[0]?.addressLines.join(", ")}
-							photo={
-								content.photoUrl ? { src: content.photoUrl, alt: t("photoAlt", { name }) } : null
-							}
+			<div className={`${rhythm.column} ${rhythm.page} ${rhythm.sections}`}>
+				<div className={rhythm.blocks}>
+					<Trail locale={locale} items={trail} />
+					<PractitionerHeader
+						name={name}
+						profession={listingLabel}
+						rpps={identifier}
+						rppsLabel={tP("rpps")}
+						status={status}
+						statusLabel={tP(`status.${status}`)}
+						statusNote={status === "claimed" ? undefined : tP(`statusNote.${status}`)}
+						headline={content.headline}
+						address={sites[0]?.addressLines.join(", ")}
+						photo={
+							content.photoUrl ? { src: content.photoUrl, alt: t("photoAlt", { name }) } : null
+						}
+					/>
+				</div>
+
+				<div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16 lg:gap-y-16">
+					<div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+						<div className="lg:sticky lg:top-8">
+							<NextStepCard
+								plan={plan}
+								locale={locale}
+								booking={page.booking}
+								practitionerId={page.practitionerId}
+								practitionerName={name}
+							/>
+						</div>
+					</div>
+					<div className={`${rhythm.sections} lg:col-start-1 lg:row-start-1`}>
+						<PresentationSection bio={content.bio} headingId="presentation-heading" />
+						<section aria-labelledby="sites-heading" className={rhythm.blocks}>
+							<h2 id="sites-heading" className={sectionTitle}>
+								{tP("sitesHeading")}
+							</h2>
+							{sites.map((site, index) => (
+								<PlaceCard
+									key={site.site.id}
+									site={site}
+									locale={locale}
+									showMap={index === 0}
+									labels={{
+										kind: labels.practiceKind(site.practiceKind),
+										mode: labels.mode(site.modeCode),
+									}}
+									slovenian={
+										slovenian
+											? slovenianActivitiesAt(payload.activities, site.site.id, slovenianDates)
+											: undefined
+									}
+								/>
+							))}
+						</section>
+						<ProfessionSection
+							page={page}
+							locale={locale}
+							professionLabel={professionLabel}
+							listingLabel={listingLabel}
+							specialty={specialty}
+							identifier={identifier}
+						/>
+						<PracticalSection
+							content={content}
+							headingId="practical-heading"
+							externalLabel={tSite("externalLink")}
+						/>
+						{/* Austria's sources publish no fees, sectors or Carte Vitale facts. */}
+						{showsBillingFacts(locale) ? (
+							<FeesSection
+								content={content}
+								headingId="fees-heading"
+								externalLabel={tSite("externalLink")}
+								sectors={professionFees(locale, payload.professionCode)}
+							/>
+						) : null}
+						<ProvenanceNote
+							locale={locale}
+							sourceLabel={tP("source.label")}
+							source={[...new Set(factSources)].join("; ")}
+							updatedLabel={tP("source.updated")}
+							updatedAt={page.updatedAt}
 						/>
 					</div>
-
-					<div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16 lg:gap-y-16">
-						<div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-							<div className="lg:sticky lg:top-8">
-								<NextStepCard
-									plan={plan}
-									locale={locale}
-									booking={page.booking}
-									practitionerId={page.practitionerId}
-									practitionerName={name}
-								/>
-							</div>
-						</div>
-						<div className={`${rhythm.sections} lg:col-start-1 lg:row-start-1`}>
-							<PresentationSection bio={content.bio} headingId="presentation-heading" />
-							<section aria-labelledby="sites-heading" className={rhythm.blocks}>
-								<h2 id="sites-heading" className={sectionTitle}>
-									{tP("sitesHeading")}
-								</h2>
-								{sites.map((site, index) => (
-									<PlaceCard
-										key={site.site.id}
-										site={site}
-										locale={locale}
-										showMap={index === 0}
-										labels={{
-											kind: labels.practiceKind(site.practiceKind),
-											mode: labels.mode(site.modeCode),
-										}}
-										slovenian={
-											slovenian
-												? slovenianActivitiesAt(payload.activities, site.site.id, slovenianDates)
-												: undefined
-										}
-									/>
-								))}
-							</section>
-							<ProfessionSection
-								page={page}
-								locale={locale}
-								professionLabel={professionLabel}
-								listingLabel={listingLabel}
-								specialty={specialty}
-								identifier={identifier}
-							/>
-							<PracticalSection
-								content={content}
-								headingId="practical-heading"
-								externalLabel={tSite("externalLink")}
-							/>
-							{/* Austria's sources publish no fees, sectors or Carte Vitale facts. */}
-							{showsBillingFacts(locale) ? (
-								<FeesSection
-									content={content}
-									headingId="fees-heading"
-									externalLabel={tSite("externalLink")}
-									sectors={professionFees(locale, payload.professionCode)}
-								/>
-							) : null}
-							<ProvenanceNote
-								locale={locale}
-								sourceLabel={tP("source.label")}
-								source={[...new Set(factSources)].join("; ")}
-								updatedLabel={tP("source.updated")}
-								updatedAt={page.updatedAt}
-							/>
-						</div>
-						<aside aria-label={t("asideLabel")} className="lg:col-start-1 lg:row-start-2">
-							<OwnerCard
-								locale={locale}
-								claimed={claimed}
-								rpps={identifier}
-								slug={page.slug}
-								practitionerId={page.practitionerId}
-							/>
-						</aside>
-					</div>
-
-					<div className="grid gap-12 md:grid-cols-2 lg:gap-16">
-						{page.commune ? (
-							<LinkRows
-								id="ring-heading"
-								heading={t("ring.heading", {
-									occupation: inSentence(
-										labels.listing(payload.listingSlug, gender) ?? listingLabel,
-										locale,
-									),
-									place: page.commune.name,
-								})}
-								items={page.neighbours.map((neighbour) => ({
-									key: neighbour.id,
-									label: labels.personName(neighbour),
-									href: getPathname({
-										href: { pathname: "/praticien/[slug]", params: { slug: neighbour.slug } },
-										locale,
-									}),
-								}))}
-							/>
-						) : null}
-						{/* The guides are French and written for France. */}
-						{marketOf(locale) === "FR" ? (
-							<LinkRows
-								id="related-guides-heading"
-								heading={tGuides("relatedHeading")}
-								items={relatedGuides([
-									payload.listingSlug,
-									professionSlugOf(payload.professionCode),
-								]).map((guide) => ({
-									key: guide.slug,
-									label: guide.shortTitle ?? guide.title,
-									lang: locale === "fr" ? undefined : "fr",
-									href: getPathname({
-										href: { pathname: "/guides/[slug]", params: { slug: guide.slug } },
-										locale,
-									}),
-								}))}
-							/>
-						) : null}
-					</div>
+					<aside aria-label={t("asideLabel")} className="lg:col-start-1 lg:row-start-2">
+						<OwnerCard
+							locale={locale}
+							claimed={claimed}
+							rpps={identifier}
+							slug={page.slug}
+							practitionerId={page.practitionerId}
+						/>
+					</aside>
 				</div>
-			</AppLinks>
+
+				<div className="grid gap-12 md:grid-cols-2 lg:gap-16">
+					{page.commune ? (
+						<LinkRows
+							id="ring-heading"
+							heading={t("ring.heading", {
+								occupation: inSentence(
+									labels.listing(payload.listingSlug, gender) ?? listingLabel,
+									locale,
+								),
+								place: page.commune.name,
+							})}
+							items={page.neighbours.map((neighbour) => ({
+								key: neighbour.id,
+								label: labels.personName(neighbour),
+								href: getPathname({
+									href: { pathname: "/praticien/[slug]", params: { slug: neighbour.slug } },
+									locale,
+								}),
+							}))}
+						/>
+					) : null}
+					{/* The guides are French and written for France. */}
+					{marketOf(locale) === "FR" ? (
+						<LinkRows
+							id="related-guides-heading"
+							heading={tGuides("relatedHeading")}
+							items={relatedGuides([
+								payload.listingSlug,
+								professionSlugOf(payload.professionCode),
+							]).map((guide) => ({
+								key: guide.slug,
+								label: guide.shortTitle ?? guide.title,
+								lang: locale === "fr" ? undefined : "fr",
+								href: getPathname({
+									href: { pathname: "/guides/[slug]", params: { slug: guide.slug } },
+									locale,
+								}),
+							}))}
+						/>
+					) : null}
+				</div>
+			</div>
 		</PublicPage>
 	);
 }

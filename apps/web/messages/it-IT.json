@@ -61,7 +61,8 @@
 		},
 		"tagline": "L’elenco aperto delle strutture sanitarie d’Italia.",
 		"market": {
-			"listingsHeading": "Per tipo di struttura"
+			"listingsHeading": "Per tipo di struttura",
+			"placesHeading": "Per regione"
 		},
 		"specimen": {
 			"heading": "Ogni struttura sanitaria ha già la sua pagina",

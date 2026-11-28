@@ -157,6 +157,7 @@
 		"status": "W budowie.",
 		"market": {
 			"listingsHeading": "Według rodzaju",
+			"placesHeading": "Według województwa",
 			"moreListings": "Pokaż więcej"
 		}
 	},

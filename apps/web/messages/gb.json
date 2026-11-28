@@ -58,7 +58,8 @@
 		},
 		"tagline": "The open directory of NHS GP practices, dental practices and pharmacies in the UK.",
 		"market": {
-			"listingsHeading": "By type of practice"
+			"listingsHeading": "By type of practice",
+			"placesHeading": "By region and nation"
 		},
 		"specimen": {
 			"heading": "Every practice already has a page",

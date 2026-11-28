@@ -59,7 +59,8 @@
 		},
 		"tagline": "Das offene Verzeichnis der Gesundheitseinrichtungen der Schweiz.",
 		"market": {
-			"listingsHeading": "Nach Art der Einrichtung"
+			"listingsHeading": "Nach Art der Einrichtung",
+			"placesHeading": "Nach Kanton"
 		},
 		"specimen": {
 			"heading": "Jede Gesundheitseinrichtung hat schon ihre Seite",

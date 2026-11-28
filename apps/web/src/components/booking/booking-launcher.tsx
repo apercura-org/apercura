@@ -1,6 +1,5 @@
 "use client";
 
-import { ActionButton } from "@apercura/ui";
 import dynamic from "next/dynamic";
 import { type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
 
@@ -36,24 +35,31 @@ export interface BookingLauncherProps {
 	label: string;
 	/** "Or call 01 00 00 00 00." when the practice publishes a number. */
 	callHint?: string | undefined;
+	/**
+	 * The stamp's classes, computed on the server (`buttonStyles`), so the style
+	 * recipes never ship to the browser with this island.
+	 */
+	className: string;
 }
 
 /**
  * The "Book an appointment" button of the next-step card, the page's primary action. A plain
  * link to `?rdv=1` until it hydrates; then it opens the booking panel in place and keeps the URL
- * in step (back closes it).
+ * in step (back closes it). A link drawn as the accent button by classes computed on the server:
+ * Astryx's button would bring its tooltip and layer runtime (about 95 KB) to every practitioner
+ * page, booking open or not, since this island is in the page's bundle either way.
  */
 export function BookingLauncher({
 	practitionerId,
 	practitionerName,
 	label,
 	callHint,
+	className,
 }: BookingLauncherProps) {
 	const [open, setOpen] = useState(false);
 	const [loaded, setLoaded] = useState(false);
 	const pushed = useRef(false);
-	// In link mode Astryx's button hands its ref the anchor, whatever the ref's type says.
-	const trigger = useRef<HTMLButtonElement>(null);
+	const trigger = useRef<HTMLAnchorElement>(null);
 
 	useEffect(() => {
 		const sync = () => {
@@ -71,7 +77,7 @@ export function BookingLauncher({
 		return () => window.removeEventListener("popstate", sync);
 	}, []);
 
-	const show = (event: MouseEvent) => {
+	const show = (event: MouseEvent<HTMLAnchorElement>) => {
 		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
 			return;
 		}
@@ -108,18 +114,17 @@ export function BookingLauncher({
 
 	return (
 		<>
-			<ActionButton
+			<a
 				ref={trigger}
 				href={`?${PARAM}=1`}
-				label={label}
-				variant="primary"
-				size="lg"
-				width="100%"
 				onClick={show}
 				onPointerEnter={() => void loadPanel()}
 				onFocus={() => void loadPanel()}
 				aria-haspopup="dialog"
-			/>
+				className={className}
+			>
+				{label}
+			</a>
 			{loaded ? (
 				<BookingPanel
 					practitionerId={practitionerId}

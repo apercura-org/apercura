@@ -160,6 +160,7 @@
 		"status": "Kuriama.",
 		"market": {
 			"listingsHeading": "Pagal įstaigos rūšį",
+			"placesHeading": "Pagal apskritį",
 			"moreListings": "Rodyti daugiau"
 		}
 	},

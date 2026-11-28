@@ -61,7 +61,8 @@
 		},
 		"tagline": "El directorio abierto de los centros sanitarios de España.",
 		"market": {
-			"listingsHeading": "Por tipo de centro y especialidad"
+			"listingsHeading": "Por tipo de centro y especialidad",
+			"placesHeading": "Por provincia"
 		},
 		"specimen": {
 			"heading": "Cada centro sanitario ya tiene su página",

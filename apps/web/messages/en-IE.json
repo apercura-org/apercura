@@ -61,7 +61,8 @@
 		},
 		"tagline": "The open directory of health facilities in Ireland.",
 		"market": {
-			"listingsHeading": "By type of facility"
+			"listingsHeading": "By type of facility",
+			"placesHeading": "By county"
 		},
 		"specimen": {
 			"heading": "Every facility already has a page",

@@ -163,6 +163,7 @@
 		"status": "Work in progress.",
 		"market": {
 			"listingsHeading": "By specialty",
+			"placesHeading": "The départements with the most practitioners",
 			"moreListings": "Show more"
 		}
 	},

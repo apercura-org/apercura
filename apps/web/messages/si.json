@@ -157,6 +157,7 @@
 		"status": "V pripravi.",
 		"market": {
 			"listingsHeading": "Po vrsti zdravnika",
+			"placesHeading": "Po statističnih regijah",
 			"moreListings": "Prikaži več"
 		}
 	},

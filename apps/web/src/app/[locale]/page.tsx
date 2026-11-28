@@ -1,15 +1,15 @@
-import { Card, Link } from "@apercura/ui";
+import { Card } from "@apercura/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AppLinks } from "~/components/app-links";
 import { HomeSearch } from "~/components/home-search";
 import { HomeDirectory, HomeSources } from "~/components/home-sections";
 import { PageGraph } from "~/components/page-graph";
 import { SampleStamp } from "~/components/sample-stamp";
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
+import { TextLink } from "~/components/text-link";
 import { serverEnv } from "~/env";
 import { marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
@@ -61,69 +61,67 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 			/>
 			<SiteHeader locale={locale} href="/" />
 			<main id="main" tabIndex={-1} className="flex-1 outline-none">
-				<AppLinks>
-					<div className={`${rhythm.column} ${rhythm.page} ${rhythm.sections}`}>
-						{/* The opening: the title, one line, and the search: the page's one contained block. */}
-						<div className={`${rhythm.blocks} max-w-4xl`}>
-							<div className={rhythm.group}>
-								<h1 className="type-display">{t("title")}</h1>
-								<p className="text-lead text-ink-muted">{hook}</p>
-							</div>
-							<Card padding={0}>
-								<div className="p-6 md:p-8">
-									<HomeSearch locale={locale} idPrefix="home-search" />
-								</div>
-							</Card>
+				<div className={`${rhythm.column} ${rhythm.page} ${rhythm.sections}`}>
+					{/* The opening: the title, one line, and the search: the page's one contained block. */}
+					<div className={`${rhythm.blocks} max-w-4xl`}>
+						<div className={rhythm.group}>
+							<h1 className="type-display">{t("title")}</h1>
+							<p className="text-lead text-ink-muted">{hook}</p>
 						</div>
-
-						<HomeDirectory locale={locale} />
-
-						<section
-							aria-labelledby="specimen-heading"
-							className="grid items-center gap-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16"
-						>
-							<div className={rhythm.group}>
-								<h2 id="specimen-heading" className={sectionTitle}>
-									{t("specimen.heading")}
-								</h2>
-								<p className="max-w-[65ch] text-body text-ink">{t("specimen.intro")}</p>
+						<Card padding={0}>
+							<div className="p-6 md:p-8">
+								<HomeSearch locale={locale} idPrefix="home-search" />
 							</div>
-							<SampleStamp locale={locale} />
-						</section>
-
-						<section aria-labelledby="pillars-heading" className={rhythm.section}>
-							<h2 id="pillars-heading" className={sectionTitle}>
-								{t("pillarsHeading")}
-							</h2>
-							<ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-								{pillars.map((pillar) => (
-									<li key={pillar.key} className={rhythm.group}>
-										<h3 className="text-body font-semibold text-ink">
-											{t(`pillars.${pillar.key}.title`)}
-										</h3>
-										<p className="text-meta text-ink-muted">
-											{pillar.key === "hostedInFrance"
-												? t("pillars.hostedInFrance.description", { host: pillar.host })
-												: t(`pillars.${pillar.key}.description`)}
-										</p>
-									</li>
-								))}
-							</ul>
-						</section>
-
-						<HomeSources locale={locale} />
-
-						<section aria-labelledby="pro-heading" className={rhythm.group}>
-							<h2 id="pro-heading" className={sectionTitle}>
-								{t("pro.heading")}
-							</h2>
-							<p className="text-body text-ink">
-								{t("pro.body")}{" "}
-								<Link href={getPathname({ href: "/pro", locale })}>{t("pro.cta")}</Link>
-							</p>
-						</section>
+						</Card>
 					</div>
-				</AppLinks>
+
+					<HomeDirectory locale={locale} />
+
+					<section
+						aria-labelledby="specimen-heading"
+						className="grid items-center gap-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16"
+					>
+						<div className={rhythm.group}>
+							<h2 id="specimen-heading" className={sectionTitle}>
+								{t("specimen.heading")}
+							</h2>
+							<p className="max-w-[65ch] text-body text-ink">{t("specimen.intro")}</p>
+						</div>
+						<SampleStamp locale={locale} />
+					</section>
+
+					<section aria-labelledby="pillars-heading" className={rhythm.section}>
+						<h2 id="pillars-heading" className={sectionTitle}>
+							{t("pillarsHeading")}
+						</h2>
+						<ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+							{pillars.map((pillar) => (
+								<li key={pillar.key} className={rhythm.group}>
+									<h3 className="text-body font-semibold text-ink">
+										{t(`pillars.${pillar.key}.title`)}
+									</h3>
+									<p className="text-meta text-ink-muted">
+										{pillar.key === "hostedInFrance"
+											? t("pillars.hostedInFrance.description", { host: pillar.host })
+											: t(`pillars.${pillar.key}.description`)}
+									</p>
+								</li>
+							))}
+						</ul>
+					</section>
+
+					<HomeSources locale={locale} />
+
+					<section aria-labelledby="pro-heading" className={rhythm.group}>
+						<h2 id="pro-heading" className={sectionTitle}>
+							{t("pro.heading")}
+						</h2>
+						<p className="text-body text-ink">
+							{t("pro.body")}{" "}
+							<TextLink href={getPathname({ href: "/pro", locale })}>{t("pro.cta")}</TextLink>
+						</p>
+					</section>
+				</div>
 			</main>
 			<SiteFooter locale={locale} />
 		</>

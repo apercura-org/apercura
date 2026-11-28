@@ -154,6 +154,7 @@
 		"status": "Υπό κατασκευή.",
 		"market": {
 			"listingsHeading": "Ανά είδος μονάδας",
+			"placesHeading": "Ανά επαρχία",
 			"moreListings": "Εμφάνιση περισσότερων"
 		}
 	},

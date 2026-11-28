@@ -61,7 +61,8 @@
 		},
 		"tagline": "Das offene Verzeichnis der Krankenhäuser, Kliniken und Apotheken in Deutschland.",
 		"market": {
-			"listingsHeading": "Nach Art der Einrichtung"
+			"listingsHeading": "Nach Art der Einrichtung",
+			"placesHeading": "Kreise und kreisfreie Städte mit den meisten Einrichtungen"
 		},
 		"specimen": {
 			"heading": "Jede Einrichtung hat bereits ihre Seite",

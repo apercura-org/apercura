@@ -163,6 +163,7 @@
 		"status": "Projet en cours de construction.",
 		"market": {
 			"listingsHeading": "Par spécialité",
+			"placesHeading": "Les départements qui comptent le plus de professionnels",
 			"moreListings": "Afficher plus"
 		}
 	},
