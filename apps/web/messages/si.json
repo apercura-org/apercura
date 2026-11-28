@@ -61,8 +61,6 @@
 			"title": "Ta stran ne obstaja",
 			"body": "Naslov je morda napačno zapisan ali pa je bila stran odstranjena. Poiščite v imeniku ali začnite znova na eni od spodnjih strani.",
 			"rootBody": "Naslov je morda napačno zapisan ali pa je bila stran odstranjena. Izberite državo in poiščite v njenem imeniku.",
-			"code": "Napaka 404",
-			"stamp": "Na tem naslovu ni strani",
 			"nextHeading": "Drugje na Apercuri",
 			"home": "Domača stran",
 			"directory": "Imenik po krajih",
@@ -190,11 +188,6 @@
 		"orderName": "Rezultati so razvrščeni po ujemanju z imenom, nato po abecedi. Za višje mesto nihče ne plača.",
 		"orderNear": "Rezultati so razvrščeni po oddaljenosti od vas. Za višje mesto nihče ne plača.",
 		"bookingNotOpen": "Apercura v Sloveniji ne omogoča spletnega naročanja: pokličite ambulanto.",
-		"columns": {
-			"practitioner": "Zdravnik",
-			"place": "Ambulanta",
-			"appointments": "Kontakt"
-		},
 		"action": {
 			"call": "Pokliči {phone}",
 			"establishment": "Prek ustanove",
@@ -488,10 +481,7 @@
 		"rowFacts": "Pogodbeni status: {sector} · Kartica zdravstvenega zavarovanja: {carteVitale}",
 		"rowFactsAgreement": "Pogodba z zavarovalnico: {sector} · Kartica zdravstvenega zavarovanja: {carteVitale}",
 		"columns": {
-			"practitioner": "Zdravnik",
-			"sector": "Pogodbeni status",
-			"agreement": "Pogodba z zavarovalnico",
-			"carteVitale": "Kartica zdravstvenega zavarovanja"
+			"practitioner": "Zdravnik"
 		},
 		"pagination": {
 			"label": "Strani seznama",
@@ -514,6 +504,7 @@
 		},
 		"communesHeading": "{listing}: občine – {place}",
 		"nearbyHeading": "{listing}: bližnje občine",
+		"allPlaces": "Prikaži vse kraje",
 		"establishmentsHeading": "Ustanove – {place}",
 		"establishmentsIntro": "Bolnišnice, klinike in zdravstveni domovi, v katerih delajo zdravniki v kategoriji „{occupation}“.",
 		"allSpecialties": "Vse vrste zdravnikov – {place}",

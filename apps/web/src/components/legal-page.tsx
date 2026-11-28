@@ -11,15 +11,15 @@ import {
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
 import type { ComponentType, ReactNode } from "react";
-import { BookletPage } from "~/components/booklet-page";
 import {
 	ExternalLink,
-	InstitutionalCover,
+	InstitutionalMeta,
 	LegalFactValue,
 	type ProseContent,
 	ProseSection,
 } from "~/components/institutional";
 import type { LegalFormProps } from "~/components/legal-forms";
+import { PageFrame } from "~/components/page-frame";
 import { PageGraph } from "~/components/page-graph";
 import { PublicPage } from "~/components/public-page";
 import { TextLink } from "~/components/text-link";
@@ -448,19 +448,22 @@ export async function LegalPage({
 				: undefined;
 	return (
 		<PublicPage locale={locale} href={href}>
-			<InstitutionalCover
+			<PageGraph locale={locale} href={href} name={title} trail={[{ label: title, href }]} />
+			<PageFrame
+				trail={<Trail locale={locale} items={[{ label: title, href }]} />}
 				title={title}
 				lead={ctx.t("lead")}
-				mark={mark}
-				note={noted.some((fact) => fact.missing) ? tI("placeholderNote") : null}
-			/>
-			<BookletPage>
-				<PageGraph locale={locale} href={href} name={title} trail={[{ label: title, href }]} />
-				<Trail locale={locale} items={[{ label: title, href }]} />
+				meta={
+					<InstitutionalMeta
+						mark={mark}
+						note={noted.some((fact) => fact.missing) ? tI("placeholderNote") : null}
+					/>
+				}
+			>
 				{spec.sections.map((section) => (
 					<Section key={section.id} spec={section} ctx={ctx} Form={Form} />
 				))}
-			</BookletPage>
+			</PageFrame>
 		</PublicPage>
 	);
 }

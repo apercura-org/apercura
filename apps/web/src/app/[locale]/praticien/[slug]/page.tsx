@@ -15,6 +15,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { JsonLd } from "~/components/json-ld";
 import { FeesSection, PracticalSection, PresentationSection } from "~/components/owner-sections";
+import { PageFrame } from "~/components/page-frame";
 import { LinkRows } from "~/components/practitioner/link-rows";
 import { NextStepCard } from "~/components/practitioner/next-step-card";
 import { OwnerCard } from "~/components/practitioner/owner-card";
@@ -327,9 +328,9 @@ export default async function PractitionerPage({ params }: Props) {
 			 * the facts and their sources, then what concerns the practitioner. From 1024 px the
 			 * next step is held in the side column while the rest scrolls beside it.
 			 */}
-			<div className={`${rhythm.column} ${rhythm.page} ${rhythm.sections}`}>
-				<div className={rhythm.blocks}>
-					<Trail locale={locale} items={trail} />
+			<PageFrame
+				trail={<Trail locale={locale} items={trail} />}
+				head={
 					<PractitionerHeader
 						name={name}
 						profession={listingLabel}
@@ -344,8 +345,8 @@ export default async function PractitionerPage({ params }: Props) {
 							content.photoUrl ? { src: content.photoUrl, alt: t("photoAlt", { name }) } : null
 						}
 					/>
-				</div>
-
+				}
+			>
 				<div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16 lg:gap-y-16">
 					<div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
 						<div className="lg:sticky lg:top-8">
@@ -464,7 +465,7 @@ export default async function PractitionerPage({ params }: Props) {
 						/>
 					) : null}
 				</div>
-			</div>
+			</PageFrame>
 		</PublicPage>
 	);
 }

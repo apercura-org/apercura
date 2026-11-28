@@ -36,7 +36,7 @@ function block(token: Token, key: number, external: string): ReactNode {
 				<h2
 					key={key}
 					id={heading.anchor}
-					className="mt-6 scroll-mt-6 border-t border-rule-soft pt-6 type-title text-ink first:mt-0"
+					className="mt-8 scroll-mt-6 type-title text-ink first:mt-0"
 				>
 					{children}
 				</h2>
@@ -97,7 +97,8 @@ function block(token: Token, key: number, external: string): ReactNode {
 			);
 		}
 		case "hr":
-			return <hr key={key} className="border-rule-soft" />;
+			// A thematic break, drawn as whitespace, never a rule.
+			return <hr key={key} className="my-2 border-0" />;
 		default:
 			// `space` and anything the parser already refused.
 			return null;
@@ -120,11 +121,11 @@ function list(token: Tokens.List, key: number, external: string): ReactNode {
 			<ol
 				key={key}
 				start={Number(token.start || 1)}
-				className="max-w-[65ch] list-decimal border-t border-rule-soft ps-7 marker:font-semibold"
+				className="flex max-w-[65ch] list-decimal flex-col gap-2 ps-7 marker:font-semibold"
 			>
 				{token.items.map((item, index) => (
 					// biome-ignore lint/suspicious/noArrayIndexKey: list items are static content.
-					<li key={index} className="border-b border-rule-soft py-2.5 ps-1 text-body text-ink">
+					<li key={index} className="ps-1 text-body text-ink">
 						<div className="flex min-w-0 flex-col gap-2">{content(item)}</div>
 					</li>
 				))}
@@ -132,12 +133,12 @@ function list(token: Tokens.List, key: number, external: string): ReactNode {
 		);
 	}
 	return (
-		<ul key={key} className="max-w-[65ch] border-t border-rule-soft">
+		<ul key={key} className="flex max-w-[65ch] flex-col gap-2">
 			{token.items.map((item, index) => (
 				<li
 					// biome-ignore lint/suspicious/noArrayIndexKey: list items are static content.
 					key={index}
-					className="flex gap-3 border-b border-rule-soft py-2.5 text-body text-ink"
+					className="flex gap-3 text-body text-ink"
 				>
 					<span aria-hidden="true" className="mt-[0.8em] h-px w-3 shrink-0 bg-ink" />
 					<div className="flex min-w-0 flex-col gap-2">{content(item)}</div>

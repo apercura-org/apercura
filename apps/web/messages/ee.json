@@ -61,8 +61,6 @@
 			"title": "Sellist lehte ei ole",
 			"body": "Aadressis võib olla viga või on leht eemaldatud. Otsige kataloogist või alustage uuesti mõnelt allolevalt lehelt.",
 			"rootBody": "Aadressis võib olla viga või on leht eemaldatud. Valige riik, et otsida selle kataloogist.",
-			"code": "Viga 404",
-			"stamp": "Sellel aadressil lehte ei ole",
 			"nextHeading": "Mujal Apercuras",
 			"home": "Avaleht",
 			"directory": "Kataloog asukoha järgi",
@@ -190,11 +188,6 @@
 		"orderName": "Tulemused on järjestatud nime sobivuse järgi, seejärel tähestikuliselt. Keegi ei maksa kõrgema koha eest.",
 		"orderNear": "Tulemused on järjestatud kauguse järgi teist. Keegi ei maksa kõrgema koha eest.",
 		"bookingNotOpen": "Apercura ei paku Eestis veebibroneerimist: helistage teenuseosutajale.",
-		"columns": {
-			"practitioner": "Teenuseosutaja",
-			"place": "Aadress",
-			"appointments": "Kontakt"
-		},
 		"action": {
 			"call": "Helista {phone}",
 			"establishment": "Asutuse kaudu",
@@ -482,10 +475,7 @@
 		"rowFacts": "Lepinguline suhe: {sector} · Ravikindlustuskaart: {carteVitale}",
 		"rowFactsAgreement": "Leping Tervisekassaga: {sector} · Ravikindlustuskaart: {carteVitale}",
 		"columns": {
-			"practitioner": "Teenuseosutaja",
-			"sector": "Lepinguline suhe",
-			"agreement": "Leping Tervisekassaga",
-			"carteVitale": "Ravikindlustuskaart"
+			"practitioner": "Teenuseosutaja"
 		},
 		"pagination": {
 			"label": "Loendi leheküljed",
@@ -508,6 +498,7 @@
 		},
 		"communesHeading": "{listing} – asulad: {place}",
 		"nearbyHeading": "{listing} – lähedal asuvad asulad",
+		"allPlaces": "Näita kõiki kohti",
 		"establishmentsHeading": "Asutused: {place}",
 		"establishmentsIntro": "Haiglad, kliinikud ja tervisekeskused, kus töötavad rubriigi „{occupation}” teenuseosutajad.",
 		"allSpecialties": "Kõik teenuseosutajate liigid: {place}",

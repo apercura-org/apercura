@@ -61,8 +61,6 @@
 			"title": "Tätä sivua ei ole",
 			"body": "Osoitteessa voi olla kirjoitusvirhe, tai sivu on poistettu. Hae hakemistosta tai aloita uudelleen jostakin alla olevasta sivusta.",
 			"rootBody": "Osoitteessa voi olla kirjoitusvirhe, tai sivu on poistettu. Valitse maa, jonka hakemistosta haluat hakea.",
-			"code": "Virhe 404",
-			"stamp": "Tässä osoitteessa ei ole sivua",
 			"nextHeading": "Muualla Apercurassa",
 			"home": "Etusivu",
 			"directory": "Hakemisto paikkakunnittain",
@@ -190,11 +188,6 @@
 		"orderName": "Tulokset on järjestetty nimen vastaavuuden mukaan ja sitten aakkosjärjestykseen. Kukaan ei maksa korkeammasta sijasta.",
 		"orderNear": "Tulokset on järjestetty etäisyyden mukaan sinusta. Kukaan ei maksa korkeammasta sijasta.",
 		"bookingNotOpen": "Apercura ei tarjoa Suomessa ajanvarausta verkossa: ota yhteyttä palvelupaikkaan.",
-		"columns": {
-			"practitioner": "Palvelupaikka",
-			"place": "Osoite",
-			"appointments": "Yhteydenotto"
-		},
 		"action": {
 			"call": "Soita {phone}",
 			"establishment": "Organisaation kautta",
@@ -479,10 +472,7 @@
 		"rowFacts": "Korvattavuus: {sector} · Kela-kortti: {carteVitale}",
 		"rowFactsAgreement": "Kela-korvaus: {sector} · Kela-kortti: {carteVitale}",
 		"columns": {
-			"practitioner": "Palvelupaikka",
-			"sector": "Korvattavuus",
-			"agreement": "Kela-korvaus",
-			"carteVitale": "Kela-kortti"
+			"practitioner": "Palvelupaikka"
 		},
 		"pagination": {
 			"label": "Luettelon sivut",
@@ -505,6 +495,7 @@
 		},
 		"communesHeading": "{listing} – kunnat: {place}",
 		"nearbyHeading": "{listing} – lähikunnat",
+		"allPlaces": "Näytä kaikki paikat",
 		"establishmentsHeading": "Organisaatiot: {place}",
 		"establishmentsIntro": "Sairaalat, terveyskeskukset ja muut organisaatiot, joissa on luokan ”{occupation}” palvelupaikkoja.",
 		"allSpecialties": "Kaikki palvelupaikkatyypit: {place}",

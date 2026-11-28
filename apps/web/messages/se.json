@@ -61,8 +61,6 @@
 			"title": "Den här sidan finns inte",
 			"body": "Adressen kan vara felstavad, eller så har sidan tagits bort. Sök i katalogen, eller börja om från någon av sidorna nedan.",
 			"rootBody": "Adressen kan vara felstavad, eller så har sidan tagits bort. Välj ett land för att söka i katalogen där.",
-			"code": "Fel 404",
-			"stamp": "Ingen sida på den här adressen",
 			"nextHeading": "Annat på Apercura",
 			"home": "Startsidan",
 			"directory": "Katalog efter plats",
@@ -196,11 +194,6 @@
 		"orderName": "Träffarna är ordnade efter hur väl namnet matchar, sedan i bokstavsordning. Ingen betalar för att hamna högre upp.",
 		"orderNear": "Träffarna är ordnade efter avstånd från dig. Ingen betalar för att hamna högre upp.",
 		"bookingNotOpen": "Apercura har ingen onlinebokning i Sverige: kontakta verksamheten.",
-		"columns": {
-			"practitioner": "Verksamhet",
-			"place": "Adress",
-			"appointments": "Kontakt"
-		},
 		"action": {
 			"call": "Ring {phone}",
 			"establishment": "Via verksamheten",
@@ -492,10 +485,7 @@
 		"rowFacts": "Avtal: {sector} · Carte Vitale: {carteVitale}",
 		"rowFactsAgreement": "Avtal: {sector} · Carte Vitale: {carteVitale}",
 		"columns": {
-			"practitioner": "Verksamhet",
-			"sector": "Avtal",
-			"agreement": "Avtal",
-			"carteVitale": "Carte Vitale"
+			"practitioner": "Verksamhet"
 		},
 		"pagination": {
 			"label": "Sidor i listan",
@@ -518,6 +508,7 @@
 		},
 		"communesHeading": "{listing}: kommuner i {place}",
 		"nearbyHeading": "{listing}: kommuner i närheten",
+		"allPlaces": "Visa alla platser",
 		"establishmentsHeading": "Verksamheter i {place}",
 		"establishmentsIntro": "Sjukhus, kliniker och vårdcentraler där verksamheter under ”{occupation}” finns.",
 		"allSpecialties": "Alla typer av verksamheter i {place}",

@@ -1,79 +1,29 @@
 import { pager } from "@apercura/core";
 import { listingHasBillingSectors } from "@apercura/core/taxonomy";
-import {
-	DataTable,
-	DataTableBody,
-	DataTableCell,
-	DataTableHeader,
-	DataTableHeaderCell,
-	DataTableRow,
-	FieldList,
-	FieldRow,
-	ProvenanceNote,
-} from "@apercura/ui";
+import { Fact, FactList, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
+import { type CountLink, LinkColumns, ShortList } from "~/components/link-columns";
+import { PageSection } from "~/components/page-frame";
+import { ResultAction, ResultItem, ResultList } from "~/components/results";
 import { marketOf } from "~/i18n/locales";
-import { type Href, Link } from "~/i18n/navigation";
+import { getPathname, type Href, Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { showsBillingFacts } from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
 import { cardTownLine } from "~/lib/practitioner-view";
+import { rhythm } from "~/lib/rhythm";
 import type { ListedPractitioner } from "~/server/queries/landing";
 import type { LandingPayload } from "~/server/queries/types";
 
 /*
- * Building blocks of the listing pages (specialty x place) and the place hubs,
- * set as booklet sections: a title rule, ruled tables and field rows.
+ * Building blocks of the listing pages (specialty x place) and the place hubs: the narrowing by
+ * place, the practitioners as a list of results, the facts, the pager and the links to places,
+ * on the page frame (`page-frame.tsx`), spaced by whitespace, never ruled.
  */
 
-export const sectionHeading = "type-title text-ink";
-
-/** The page title block: a headline and a factual lead, closed by a hairline. */
-export function ListingTitle({
-	title,
-	lead,
-	note,
-}: {
-	title: string;
-	lead: ReactNode;
-	/** What the listing covers when its source is partial (Germany's pharmacies: two Länder). */
-	note?: ReactNode;
-}) {
-	return (
-		<div className="rule-b pb-6">
-			<div className="flex max-w-[65ch] flex-col gap-3">
-				<h1 className="type-headline text-ink">{title}</h1>
-				<p className="text-lead text-ink">{lead}</p>
-				{note ? <p className="text-body text-ink-muted">{note}</p> : null}
-			</div>
-		</div>
-	);
-}
-
-/** A titled section of a listing page. */
-export function ListingSection({
-	id,
-	title,
-	intro,
-	children,
-}: {
-	id: string;
-	title: string;
-	intro?: ReactNode;
-	children: ReactNode;
-}) {
-	return (
-		<section aria-labelledby={id} className="flex flex-col gap-4">
-			<h2 id={id} className={sectionHeading}>
-				{title}
-			</h2>
-			{intro ? <p className="max-w-[65ch] text-body text-ink">{intro}</p> : null}
-			{children}
-		</section>
-	);
-}
+/** How many places the narrowing shows before its disclosure. */
+const PLACES_SHOWN = 6;
 
 /**
  * The computed facts of a listing: agreement sectors (or, for professions
@@ -109,80 +59,74 @@ export async function ListingFacts({
 			updatedAt={updatedAt}
 		/>
 	);
+	const missing = (fields: string) => tP("notProvidedList", { fields });
 	// Austria: the sources publish no fees or insurance facts, and the market has no booking.
 	if (!showsBillingFacts(locale)) {
 		return (
-			<ListingSection id="facts-heading" title={t("facts.heading")}>
-				<FieldList>
-					<FieldRow
-						label={t("columns.practitioner")}
-						value={count(payload.practitionerCount)}
-						emptyLabel=""
-					/>
-				</FieldList>
+			<PageSection id="facts-heading" title={t("facts.heading")}>
+				<FactList missing={missing}>
+					<Fact label={t("columns.practitioner")} value={count(payload.practitionerCount)} />
+				</FactList>
 				{provenance}
-			</ListingSection>
+			</PageSection>
 		);
 	}
 	return (
-		<ListingSection
+		<PageSection
 			id="facts-heading"
 			title={t("facts.heading")}
 			intro={bySector ? t("facts.intro") : t("facts.introAgreement")}
 		>
-			<FieldList>
+			<FactList missing={missing}>
 				{sectors.map((sector) => (
-					<FieldRow
+					<Fact
 						key={sector.code}
 						label={labels.billingSector(sector.code, bySector) ?? sector.code}
 						value={count(sector.count)}
-						emptyLabel=""
 					/>
 				))}
-				<FieldRow
+				<Fact
 					label={bySector ? t("facts.sectorUnknown") : t("facts.agreementUnknown")}
 					value={count(unknownSector)}
-					emptyLabel=""
 				/>
 				{payload.carteVitale ? (
 					<>
-						<FieldRow
-							label={t("facts.carteVitaleYes")}
-							value={count(payload.carteVitale.yes)}
-							emptyLabel=""
-						/>
-						<FieldRow
-							label={t("facts.carteVitaleNo")}
-							value={count(payload.carteVitale.no)}
-							emptyLabel=""
-						/>
+						<Fact label={t("facts.carteVitaleYes")} value={count(payload.carteVitale.yes)} />
+						<Fact label={t("facts.carteVitaleNo")} value={count(payload.carteVitale.no)} />
 					</>
 				) : null}
-				<FieldRow
+				<Fact
 					label={tP("fields.booking")}
 					value={
 						payload.onlineBookingCount > 0
 							? count(payload.onlineBookingCount)
 							: t("facts.bookingNotOpen")
 					}
-					emptyLabel=""
 				/>
-			</FieldList>
+			</FactList>
 			{provenance}
-		</ListingSection>
+		</PageSection>
 	);
 }
 
-/** Practitioners of a listing as a ruled table, one row each. */
-export async function PractitionerTable({
+/**
+ * The practitioners of a listing as results (`results.tsx`), as search prints them: the name
+ * and profession, the place, the fees where the market publishes them, and the next step from
+ * that place (call it, or go through its establishment).
+ */
+export async function PractitionerResults({
 	locale,
 	listingSlug,
-	caption,
+	labelledBy,
+	start,
 	rows,
 }: {
 	locale: Locale;
 	listingSlug: string;
-	caption: string;
+	/** The id of the heading that names the list. */
+	labelledBy: string;
+	/** The rank of the first row, on a page after the first. */
+	start?: number;
 	rows: ListedPractitioner[];
 }) {
 	const t = await getTranslations({ locale, namespace: "Listing" });
@@ -192,92 +136,76 @@ export async function PractitionerTable({
 	const bySector = listingHasBillingSectors(listingSlug);
 	const billing = showsBillingFacts(locale);
 	const notProvided = tP("notProvided");
+	const country = marketOf(locale);
 	const carteVitale = (value: boolean | null) =>
 		value === true ? tFees("fees.accepted") : value === false ? tFees("fees.notAccepted") : null;
-	/** An empty cell: a printed dash, and the words for screen readers. */
-	const emptyCell = (
-		<span className="text-ink-muted">
-			<span aria-hidden="true">—</span>
-			<span className="sr-only">{notProvided}</span>
-		</span>
-	);
 	return (
-		<DataTable caption={caption} captionHidden>
-			<DataTableHeader>
-				<DataTableHeaderCell>{t("columns.practitioner")}</DataTableHeaderCell>
-				{billing ? (
-					<>
-						<DataTableHeaderCell className="hidden md:table-cell">
-							{bySector ? t("columns.sector") : t("columns.agreement")}
-						</DataTableHeaderCell>
-						<DataTableHeaderCell className="hidden md:table-cell">
-							{t("columns.carteVitale")}
-						</DataTableHeaderCell>
-					</>
-				) : null}
-			</DataTableHeader>
-			<DataTableBody>
-				{rows.map((row) => {
-					const sector = labels.billingSector(row.billingSector, bySector);
-					const address = [
-						row.addressLine,
-						cardTownLine(row.postcode, row.placeName, marketOf(locale)),
-					]
-						.filter(Boolean)
-						.join(", ");
-					return (
-						<DataTableRow key={row.id}>
-							<DataTableCell>
-								<Link
-									href={{ pathname: "/praticien/[slug]", params: { slug: row.slug } }}
-									className="link type-subtitle"
-								>
-									{labels.personName(row)}
-								</Link>
-								<p className="mt-1 text-meta text-ink">
-									{labels.occupation(row.listingSlug, genderOf(row.civilityCode))}
-									{/* A UK practice, Czech facility or Spanish centre is its premises: no kind of place. */}
-									{row.practiceKind && !listsPractices(marketOf(locale))
-										? ` · ${labels.practiceKind(row.practiceKind) ?? ""}`
-										: ""}
-									{/* Slovenia: whether the doctor takes new patients, as the insurer's list says. */}
-									{row.acceptsNewPatients === true || row.acceptsNewPatients === false
-										? ` · ${tFees(row.acceptsNewPatients ? "slovenia.listingAccepts" : "slovenia.listingClosed")}`
-										: ""}
-								</p>
-								{address ? <p className="text-meta text-ink-muted">{address}</p> : null}
-								{billing ? (
-									<p className="text-meta text-ink-muted md:hidden">
-										{t(bySector ? "rowFacts" : "rowFactsAgreement", {
-											sector: sector ?? notProvided,
-											carteVitale: carteVitale(row.carteVitale) ?? notProvided,
-										})}
-									</p>
-								) : null}
-							</DataTableCell>
-							{billing ? (
-								<>
-									<DataTableCell className="hidden text-meta md:table-cell">
-										{sector ?? emptyCell}
-									</DataTableCell>
-									<DataTableCell className="hidden text-meta md:table-cell">
-										{carteVitale(row.carteVitale) ?? emptyCell}
-									</DataTableCell>
-								</>
-							) : null}
-						</DataTableRow>
-					);
-				})}
-			</DataTableBody>
-		</DataTable>
+		<ResultList labelledBy={labelledBy} start={start}>
+			{rows.map((row) => {
+				const sector = labels.billingSector(row.billingSector, bySector);
+				const address = [row.addressLine, cardTownLine(row.postcode, row.placeName, country)]
+					.filter(Boolean)
+					.join(", ");
+				const occupation = [
+					labels.occupation(row.listingSlug, genderOf(row.civilityCode)),
+					// A UK practice, Czech facility or Spanish centre is its premises: no kind of place.
+					row.practiceKind && !listsPractices(country)
+						? labels.practiceKind(row.practiceKind)
+						: null,
+					// Slovenia: whether the doctor takes new patients, as the insurer's list says.
+					row.acceptsNewPatients === true || row.acceptsNewPatients === false
+						? tFees(row.acceptsNewPatients ? "slovenia.listingAccepts" : "slovenia.listingClosed")
+						: null,
+				]
+					.filter(Boolean)
+					.join(" · ");
+				return (
+					<ResultItem
+						key={row.id}
+						name={labels.personName(row)}
+						href={{ pathname: "/praticien/[slug]", params: { slug: row.slug } }}
+						occupation={occupation}
+						siteName={row.siteName}
+						address={address}
+						notes={
+							billing
+								? [
+										<span key="fees" className="text-ink-muted">
+											{t(bySector ? "rowFacts" : "rowFactsAgreement", {
+												sector: sector ?? notProvided,
+												carteVitale: carteVitale(row.carteVitale) ?? notProvided,
+											})}
+										</span>,
+									]
+								: undefined
+						}
+						action={
+							<ResultAction
+								locale={locale}
+								place={{
+									slug: row.slug,
+									practiceKind: row.practiceKind,
+									phone: row.phone,
+									establishmentSlug: row.establishmentSlug,
+								}}
+							/>
+						}
+					/>
+				);
+			})}
+		</ResultList>
 	);
 }
 
+/** A cell of the pager: a 44 px square, its number in tabular figures. */
+const PAGE_CELL =
+	"inline-flex min-h-11 min-w-11 items-center justify-center rounded-field px-2 text-meta tabular";
+
 /**
- * The pager of a listing (`pager` in @apercura/core): previous and next, every
- * page of the current block of ten, then the first, the last and the round
- * pages of the larger blocks, so any page is a few clicks from any other (3
- * below 1,000 pages). Plain links: it works without JavaScript.
+ * The pager of a listing (`pager` in @apercura/core): previous and next either side of every
+ * page of the current block of ten, then the first, the last and the round pages of the larger
+ * blocks, so any page is a few clicks from any other (3 below 1,000 pages). Plain links: it
+ * works without JavaScript. The current page takes Astryx's selected state, not the accent.
  */
 export async function Pagination({
 	locale,
@@ -294,8 +222,6 @@ export async function Pagination({
 	const t = await getTranslations({ locale, namespace: "Listing" });
 	const { previous, next, nearby, jumps } = pager(page, pages);
 	const step = "link inline-flex min-h-11 items-center text-body font-semibold";
-	const cell =
-		"inline-flex min-h-11 min-w-11 items-center justify-center rounded-field px-2 text-meta tabular";
 	/** "Page 12", with "Page " for screen readers only. */
 	const label = (target: number) =>
 		t.rich("pagination.page", {
@@ -305,50 +231,33 @@ export async function Pagination({
 	const pageCell = (target: number) => (
 		<li key={target}>
 			{target === page ? (
-				<span
-					aria-current="page"
-					className={`${cell} bg-paper-shade font-semibold text-ink ring-1 ring-ink`}
-				>
+				<span aria-current="page" className={`${PAGE_CELL} bg-paper-shade font-semibold text-ink`}>
 					{label(target)}
 				</span>
 			) : (
 				// Not prefetched: two dozen far pages would be fetched on every view.
-				<Link
-					href={hrefOf(target)}
-					prefetch={false}
-					className={`link ${cell} hover:bg-paper-shade`}
-				>
+				<Link href={hrefOf(target)} prefetch={false} className={`link ${PAGE_CELL}`}>
 					{label(target)}
 				</Link>
 			)}
 		</li>
 	);
 	return (
-		<nav
-			aria-label={t("pagination.label")}
-			className="flex flex-col gap-3 border-t border-rule-soft pt-3"
-		>
-			<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+		<nav aria-label={t("pagination.label")} className={rhythm.group}>
+			<p className="text-meta tabular text-ink-muted">{t("pagination.status", { page, pages })}</p>
+			<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
 				{previous ? (
 					<Link href={hrefOf(previous)} className={step} rel="prev">
 						{t("pagination.previous")}
 					</Link>
-				) : (
-					<span />
-				)}
-				{/* On a phone the status takes its own line, previous and next stay either side. */}
-				<p className="type-caption tabular text-ink max-sm:order-first max-sm:basis-full">
-					{t("pagination.status", { page, pages })}
-				</p>
+				) : null}
+				<ol className="flex flex-wrap gap-1">{nearby.map(pageCell)}</ol>
 				{next ? (
 					<Link href={hrefOf(next)} className={step} rel="next">
 						{t("pagination.next")}
 					</Link>
-				) : (
-					<span />
-				)}
+				) : null}
 			</div>
-			<ol className="flex flex-wrap gap-1">{nearby.map(pageCell)}</ol>
 			{jumps.length > 0 ? (
 				<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
 					<span id="pagination-jumps" className="text-meta text-ink-muted">
@@ -363,31 +272,64 @@ export async function Pagination({
 	);
 }
 
-/** Links to places with their counts, in ruled columns. */
+type HrefCount = { key: string | number; label: string; href: Href; count: number };
+
+async function countLinks(locale: Locale, items: readonly HrefCount[]) {
+	const t = await getTranslations({ locale, namespace: "Listing" });
+	return {
+		links: items.map(
+			(item): CountLink => ({ ...item, href: getPathname({ href: item.href, locale }) }),
+		),
+		count: (value: number) => t("count", { count: value }),
+	};
+}
+
+/** Links to places or establishments with their counts, in as many columns as fit. */
 export async function CountLinks({
 	locale,
 	items,
 }: {
 	locale: Locale;
-	items: { key: string | number; label: string; href: Href; count: number }[];
+	items: readonly HrefCount[];
+}) {
+	const { links, count } = await countLinks(locale, items);
+	return <LinkColumns items={links} count={count} columns={3} />;
+}
+
+/**
+ * The narrowing of a listing, before its results: its places (the communes of a department, a
+ * commune's neighbours, a region's local authorities) as plain links, the busiest few shown and
+ * the others behind a disclosure that works without JavaScript.
+ */
+export async function PlaceChoice({
+	locale,
+	id,
+	title,
+	items,
+}: {
+	locale: Locale;
+	/** The heading's id, which names the navigation. */
+	id: string;
+	title: string;
+	items: readonly HrefCount[];
 }) {
 	const t = await getTranslations({ locale, namespace: "Listing" });
+	const { links, count } = await countLinks(
+		locale,
+		[...items].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, locale)),
+	);
 	return (
-		<ul className="grid border-t border-rule-soft sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-8">
-			{items.map((item) => (
-				<li
-					key={item.key}
-					className="flex min-h-12 items-baseline justify-between gap-3 border-b border-rule-soft py-2"
-				>
-					<Link href={item.href} className="link text-body">
-						{item.label}
-					</Link>
-					{/* A long count ("175 Ärztinnen und Ärzte") wraps in its cell, never into the next column. */}
-					<span className="text-end text-meta tabular text-ink-muted">
-						{t("count", { count: item.count })}
-					</span>
-				</li>
-			))}
-		</ul>
+		<nav aria-labelledby={id} className={rhythm.group}>
+			<h2 id={id} className="type-subtitle text-ink">
+				{title}
+			</h2>
+			<ShortList
+				items={links}
+				count={count}
+				more={t("allPlaces", { count: links.length })}
+				shown={PLACES_SHOWN}
+				columns={3}
+			/>
+		</nav>
 	);
 }

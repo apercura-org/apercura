@@ -22,8 +22,9 @@ import {
 	SE_DEFAULT_PROFESSIONS,
 	SI_DEFAULT_PROFESSIONS,
 } from "@apercura/core/taxonomy";
-import { ChevronDownIcon, MetadataList, MetadataListItem, ProvenanceNote } from "@apercura/ui";
+import { Fact, FactList, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
+import { ShortList } from "~/components/link-columns";
 import { TextLink } from "~/components/text-link";
 import { type MarketCountry, marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
@@ -44,8 +45,6 @@ import { getSwissCoverageTexts } from "~/server/queries/swiss-coverage";
 
 /** How many links of a list the home shows at first; the rest are one disclosure away. */
 const HOME_SHORT_LIST = 8;
-
-type CountLink = { key: string; label: string; href: string; count: number };
 
 /**
  * The directory: the market's largest listings by kind (France's specialties, the UK's types of
@@ -97,7 +96,7 @@ export async function HomeDirectory({ locale }: { locale: Locale }) {
 				<h2 id="listings-heading" className={sectionTitle}>
 					{t("market.listingsHeading")}
 				</h2>
-				<ShortList items={listings} count={count} more={more} />
+				<ShortList items={listings} count={count} more={more} shown={HOME_SHORT_LIST} />
 			</div>
 			<div className={rhythm.section}>
 				{places.length > 0 ? (
@@ -105,7 +104,7 @@ export async function HomeDirectory({ locale }: { locale: Locale }) {
 						<h3 id="places-heading" className="type-subtitle text-ink">
 							{t("market.placesHeading")}
 						</h3>
-						<ShortList items={places} count={count} more={more} />
+						<ShortList items={places} count={count} more={more} shown={HOME_SHORT_LIST} />
 					</>
 				) : null}
 				<p>
@@ -115,58 +114,6 @@ export async function HomeDirectory({ locale }: { locale: Locale }) {
 				</p>
 			</div>
 		</section>
-	);
-}
-
-/** A list of links, the first {@link HOME_SHORT_LIST} shown and the others behind a disclosure. */
-function ShortList({
-	items,
-	count,
-	more,
-}: {
-	items: readonly CountLink[];
-	count: (value: number) => string;
-	more: string;
-}) {
-	const rest = items.slice(HOME_SHORT_LIST);
-	return (
-		<div className={rhythm.group}>
-			<LinkColumns items={items.slice(0, HOME_SHORT_LIST)} count={count} />
-			{rest.length > 0 ? (
-				<details className="group">
-					<summary
-						className={`${standaloneLink} cursor-pointer list-none gap-2 rounded-field text-ink [&::-webkit-details-marker]:hidden`}
-					>
-						<ChevronDownIcon className="size-5 group-open:rotate-180" />
-						{more}
-					</summary>
-					<LinkColumns items={rest} count={count} />
-				</details>
-			) : null}
-		</div>
-	);
-}
-
-/** Plain links in as many columns as fit, each with its count, quiet, after it on its line. */
-function LinkColumns({
-	items,
-	count,
-}: {
-	items: readonly CountLink[];
-	count: (value: number) => string;
-}) {
-	return (
-		<ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-			{items.map((item) => (
-				// One line of text: the name wraps as words do, the count never splits from its unit.
-				<li key={item.key} className="min-h-11 py-2.5 text-body">
-					<TextLink href={item.href}>{item.label}</TextLink>{" "}
-					<span className="whitespace-nowrap tabular text-meta text-ink-muted">
-						{count(item.count)}
-					</span>
-				</li>
-			))}
-		</ul>
 	);
 }
 
@@ -270,15 +217,20 @@ export async function HomeSources({ locale }: { locale: Locale }) {
 					{swiss ? [...swiss.summary, t("registry.intro")].join(" ") : t("registry.intro")}
 				</p>
 			</div>
-			<MetadataList orientation="horizontal">
+			{/* Every figure is counted, never empty: the missing line is never printed. */}
+			<FactList missing={(labels) => labels}>
 				{figures.rows.map((row) => (
-					<MetadataListItem key={row.key} label={row.label}>
-						<span className="tabular text-lead font-semibold">
-							{t("registry.count", { count: row.count })}
-						</span>
-					</MetadataListItem>
+					<Fact
+						key={row.key}
+						label={row.label}
+						value={
+							<span className="tabular text-lead font-semibold">
+								{t("registry.count", { count: row.count })}
+							</span>
+						}
+					/>
 				))}
-			</MetadataList>
+			</FactList>
 			{figures.updatedAt && figures.sources ? (
 				<ProvenanceNote
 					locale={locale}

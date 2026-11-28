@@ -1,4 +1,5 @@
 import { BrandLogo } from "@apercura/ui";
+import { PageFrame } from "./page-frame";
 
 /*
  * The error boundaries load with every page, so this view is drawn by the server-side control
@@ -24,7 +25,7 @@ export interface ErrorViewText {
 }
 
 /**
- * What a visitor sees when a page fails: the logo back home over a hairline, what happened
+ * What a visitor sees when a page fails, on the page frame: the logo back home, what happened
  * in a sentence, "try again" as the accent button, the way
  * home, and the digest of a server error as a reference for support, never the error itself.
  */
@@ -48,7 +49,7 @@ export function ErrorView({
 }) {
 	return (
 		<>
-			<header className="surface-paper rule-b">
+			<header className="surface-paper">
 				<div className="mx-auto flex min-h-16 max-w-6xl items-center px-5 py-2 sm:px-8">
 					<a href={home} aria-label={homeLabel} className={LOGO_LINK}>
 						<BrandLogo height={24} />
@@ -56,11 +57,7 @@ export function ErrorView({
 				</div>
 			</header>
 			<main id="main" tabIndex={-1} className="flex-1 outline-none">
-				<div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 pt-10 pb-14 sm:px-8 sm:pt-14 lg:pt-16">
-					<div className="flex flex-col gap-4 lg:w-2/3">
-						<h1 className="type-display text-balance">{text.title}</h1>
-						<p className="max-w-[52ch] text-lead text-ink-muted">{text.body}</p>
-					</div>
+				<PageFrame title={text.title} lead={text.body}>
 					<div className="flex flex-wrap items-center gap-x-6 gap-y-3">
 						<button type="button" onClick={retry} className={STAMP_BUTTON}>
 							{text.retry}
@@ -70,11 +67,11 @@ export function ErrorView({
 						</a>
 					</div>
 					{digest ? (
-						<p className="tabular border-t border-rule-soft pt-4 text-meta text-ink-muted lg:w-2/3">
+						<p className="tabular text-meta text-ink-muted">
 							{text.reference.replace("{digest}", digest)}
 						</p>
 					) : null}
-				</div>
+				</PageFrame>
 			</main>
 		</>
 	);

@@ -1,0 +1,130 @@
+import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
+import { Link } from "~/i18n/navigation";
+import type { Locale } from "~/i18n/routing";
+import { formatPhone } from "~/lib/practitioner-view";
+import { standaloneLink } from "~/lib/rhythm";
+import { slotParts, slotTime } from "~/lib/slot-format";
+
+/*
+ * The results of a search and the practitioners of a listing, drawn the same way: a list, one
+ * item per practitioner, never a table or a card. The name is the link to the page, the
+ * profession under it, then the place (its name, its address) and, on the right from 768 px
+ * and under the place on a phone, what the patient can do next from that place.
+ */
+
+/** What a result's next step is read from: the place shown and the practitioner's agenda. */
+export type ResultPlace = {
+	slug: string;
+	practiceKind: string | null;
+	phone: string | null;
+	establishmentSlug: string | null;
+	/** Next free online time, when the practitioner books online (search only). */
+	nextFreeAt?: Date | null;
+	bookingTimeZone?: string | null;
+};
+
+/**
+ * What the patient can do next, from the place shown: book (the next free time, opening the
+ * booking panel on the practitioner's page), go through the establishment, call the place, or
+ * why none is possible. A link on a line of its own, never the accent: the page's one accent
+ * is its search.
+ */
+export async function ResultAction({ locale, place }: { locale: Locale; place: ResultPlace }) {
+	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	if (place.nextFreeAt && place.bookingTimeZone) {
+		const next = slotParts(new Date(place.nextFreeAt).getTime(), place.bookingTimeZone, locale);
+		return (
+			<Link
+				href={{ pathname: "/praticien/[slug]", params: { slug: place.slug }, query: { rdv: "1" } }}
+				className={`link ${standaloneLink} tabular font-semibold`}
+			>
+				{t("action.nextFree", { slot: `${next.dayLabel} ${slotTime(next)}` })}
+			</Link>
+		);
+	}
+	const kind = place.practiceKind;
+	if (kind === "locum") return <span className="text-ink-muted">{t("action.locum")}</span>;
+	if (kind === "hospital" && place.establishmentSlug) {
+		return (
+			<Link
+				href={{ pathname: "/etablissement/[slug]", params: { slug: place.establishmentSlug } }}
+				className={`link ${standaloneLink}`}
+			>
+				{t("action.establishment")}
+			</Link>
+		);
+	}
+	if (kind === "office" || kind === "health_center" || kind === "hospital") {
+		if (!place.phone) return <span className="text-ink-muted">{t("action.noPhone")}</span>;
+		return (
+			<a href={`tel:${place.phone}`} className={`link ${standaloneLink} tabular`}>
+				{t("action.call", { phone: formatPhone(place.phone) })}
+			</a>
+		);
+	}
+	return <span className="text-ink-muted">{t("action.page")}</span>;
+}
+
+/** The list of results, named by the heading of its section. */
+export function ResultList({
+	labelledBy,
+	start,
+	children,
+}: {
+	labelledBy: string;
+	/** The rank of the first item, on a page after the first. */
+	start?: number;
+	children: ReactNode;
+}) {
+	return (
+		<ol aria-labelledby={labelledBy} start={start} className="flex flex-col gap-6 md:gap-8">
+			{children}
+		</ol>
+	);
+}
+
+/** One result: who, where, and the next step. */
+export function ResultItem({
+	name,
+	href,
+	occupation,
+	siteName,
+	address,
+	notes,
+	action,
+}: {
+	name: string;
+	/** The practitioner's page. */
+	href: { pathname: "/praticien/[slug]"; params: { slug: string } };
+	/** The profession, and what sets the place apart (its kind, whether it takes new patients). */
+	occupation?: ReactNode;
+	siteName?: string | null;
+	address?: string | null;
+	/** Short lines about the place or the fees ("Practises outside Lyon", "2.4 km away", the sector). */
+	notes?: ReactNode[];
+	action: ReactNode;
+}) {
+	return (
+		<li className="grid gap-x-8 gap-y-1 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+			<div className="flex min-w-0 flex-col">
+				<p>
+					<Link href={href} className={`link ${standaloneLink} type-subtitle`}>
+						{name}
+					</Link>
+				</p>
+				{occupation ? <p className="text-meta text-ink">{occupation}</p> : null}
+				<div className="mt-2 flex flex-col text-meta">
+					{siteName ? <p className="text-ink">{siteName}</p> : null}
+					{address ? <p className="text-ink-muted">{address}</p> : null}
+					{notes?.map((note, index) =>
+						// Notes are short fixed lines, in a fixed order.
+						// biome-ignore lint/suspicious/noArrayIndexKey: their order never changes
+						note ? <p key={index}>{note}</p> : null,
+					)}
+				</div>
+			</div>
+			<div className="text-meta md:text-end">{action}</div>
+		</li>
+	);
+}

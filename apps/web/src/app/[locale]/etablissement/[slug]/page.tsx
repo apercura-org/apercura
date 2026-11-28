@@ -1,7 +1,7 @@
 import { formatPhoneFr, parseEstablishmentSegment } from "@apercura/core";
 import {
-	FieldList,
-	FieldRow,
+	Fact,
+	FactList,
 	MapView,
 	NextStep,
 	PhoneIcon,
@@ -15,10 +15,10 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActionLink } from "~/components/action-link";
-import { BookletPage } from "~/components/booklet-page";
 import { JsonLd } from "~/components/json-ld";
-import { ListingSection } from "~/components/listing";
+import { PageFrame, PageSection } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
+import { TextLink } from "~/components/text-link";
 import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { clientEnv } from "~/env";
 import { marketOf } from "~/i18n/locales";
@@ -27,6 +27,7 @@ import { type Locale, routing } from "~/i18n/routing";
 import { getTaxonomyLabels } from "~/lib/labels";
 import { getMapStrings } from "~/lib/map-strings";
 import { addressLines } from "~/lib/practitioner-view";
+import { rhythm, standaloneLink } from "~/lib/rhythm";
 import {
 	CONTENT_LANGUAGES,
 	DESCRIPTION_MAX,
@@ -106,7 +107,6 @@ export default async function EstablishmentPage({ params }: Props) {
 	const tSite = await getTranslations({ locale, namespace: "Site" });
 	const labels = await getTaxonomyLabels(locale);
 	const mapStrings = await getMapStrings(locale);
-	const empty = tP("notProvided");
 	const lines = addressLines(page);
 	// Where the facts come from and when they were imported, printed under them.
 	const provenance = (
@@ -182,11 +182,11 @@ export default async function EstablishmentPage({ params }: Props) {
 					}),
 				])}
 			/>
-			<BookletPage>
-				<div className="flex flex-col gap-6">
-					<Trail locale={locale} items={trail} />
-					{/* The establishment's identity as its stamp: name, kind, address, FINESS number. */}
-					<header className="rule-b flex flex-col gap-4 pb-6">
+			<PageFrame
+				trail={<Trail locale={locale} items={trail} />}
+				head={
+					// The establishment's identity as its stamp: name, kind, address, FINESS number.
+					<div className={rhythm.blocks}>
 						<Stamp ink="outlined" className="w-full min-w-0 sm:w-fit sm:min-w-[22rem]">
 							<div className="flex flex-col gap-1 px-4 pt-3 pb-3.5 sm:px-5 sm:pt-4">
 								<h1 className="type-headline">{page.name}</h1>
@@ -202,17 +202,45 @@ export default async function EstablishmentPage({ params }: Props) {
 								</span>
 							</StampFoot>
 						</Stamp>
-						<p className="max-w-[65ch] text-lead text-ink">
+						<p className="max-w-[60ch] text-lead text-ink">
 							{t("lead", {
 								count: page.practitioners.length,
 								kind: labels.practiceKind(page.kind) ?? "",
 							})}
 						</p>
-					</header>
-				</div>
-
-				<div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-					<div className="order-2 flex flex-col gap-6 lg:order-1">
+					</div>
+				}
+			>
+				{/*
+				 * The next step first, in reading order on every screen: the page's one contained block,
+				 * held in the side column from 1024 px. Then the address, its facts and the map.
+				 */}
+				<div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16">
+					<div className="lg:col-start-2 lg:row-start-1">
+						<div className="lg:sticky lg:top-8">
+							{phone ? (
+								<NextStep
+									kind="call"
+									title={tP("action.title")}
+									statement={t("action.call")}
+									action={
+										<ActionLink href={`tel:${phone.e164}`} icon={<PhoneIcon />}>
+											{tP("action.call.label", { phone: phone.display })}
+										</ActionLink>
+									}
+								/>
+							) : (
+								<NextStep
+									kind="notice"
+									isNotice
+									title={tP("action.title")}
+									statement={t("action.noPhone")}
+									hint={t("action.noPhoneHint")}
+								/>
+							)}
+						</div>
+					</div>
+					<div className={`${rhythm.blocks} lg:col-start-1 lg:row-start-1`}>
 						<Place
 							headingLevel={2}
 							name={t("addressHeading")}
@@ -231,81 +259,61 @@ export default async function EstablishmentPage({ params }: Props) {
 										}
 									: null
 							}
+							map={
+								coordinates ? (
+									<MapView
+										className="h-64 sm:h-72"
+										center={coordinates}
+										styleUrl={clientEnv.NEXT_PUBLIC_MAP_STYLE_URL}
+										label={tP("mapLabel", { place: page.name })}
+										markerLabel={tP("mapPin", { place: page.name })}
+										strings={mapStrings}
+										fallback={
+											<p className="bg-paper/90 p-2 text-meta text-ink">{lines.join(", ")}</p>
+										}
+									/>
+								) : null
+							}
 						>
-							<FieldList>
-								<FieldRow
+							<FactList missing={(fields) => tP("notProvidedList", { fields })}>
+								<Fact
 									label={t("finess")}
 									value={<span className="tabular">{page.finessEt}</span>}
-									emptyLabel={empty}
 								/>
-								<FieldRow
+								<Fact
 									label={tP("fields.phone")}
 									value={
 										phone ? (
-											<a href={`tel:${phone.e164}`} className="link tabular">
+											<TextLink href={`tel:${phone.e164}`} className={`${standaloneLink} tabular`}>
 												{phone.display}
-											</a>
+											</TextLink>
 										) : null
 									}
-									emptyLabel={empty}
 								/>
-							</FieldList>
+							</FactList>
 							{provenance}
 						</Place>
-						{coordinates ? (
-							<MapView
-								className="h-64 sm:h-72"
-								center={coordinates}
-								styleUrl={clientEnv.NEXT_PUBLIC_MAP_STYLE_URL}
-								label={tP("mapLabel", { place: page.name })}
-								markerLabel={tP("mapPin", { place: page.name })}
-								strings={mapStrings}
-								fallback={<p className="bg-paper/90 p-2 text-meta text-ink">{lines.join(", ")}</p>}
-							/>
-						) : null}
-					</div>
-					<div className="order-1 lg:order-2">
-						{phone ? (
-							<NextStep
-								kind="call"
-								title={tP("action.title")}
-								statement={t("action.call")}
-								action={
-									<ActionLink href={`tel:${phone.e164}`} icon={<PhoneIcon />}>
-										{tP("action.call.label", { phone: phone.display })}
-									</ActionLink>
-								}
-							/>
-						) : (
-							<NextStep
-								kind="notice"
-								isNotice
-								title={tP("action.title")}
-								statement={t("action.noPhone")}
-								hint={t("action.noPhoneHint")}
-							/>
-						)}
 					</div>
 				</div>
 
-				<ListingSection
+				<PageSection
 					id="practitioners-heading"
 					title={t("practitionersHeading", { count: page.practitioners.length })}
 					intro={t("practitionersIntro")}
 				>
-					<div className="flex flex-col gap-8">
+					<div className={rhythm.blocks}>
 						{sortedGroups.map((group) => (
-							<div key={group.slug} className="flex flex-col gap-2">
+							<div key={group.slug} className={rhythm.group}>
 								<h3 className="type-subtitle text-ink">{group.label}</h3>
-								<ul className="grid border-t border-rule-soft sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
+								<ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
 									{group.items.map((practitioner) => (
-										<li key={practitioner.id} className="border-b border-rule-soft">
+										<li key={practitioner.id}>
 											<Link
 												href={{
 													pathname: "/praticien/[slug]",
 													params: { slug: practitioner.slug },
 												}}
-												className="link flex min-h-12 items-center py-2 text-body"
+												className={`link ${standaloneLink} text-body`}
 											>
 												{labels.personName(practitioner)}
 											</Link>
@@ -315,10 +323,8 @@ export default async function EstablishmentPage({ params }: Props) {
 							</div>
 						))}
 					</div>
-				</ListingSection>
-
-				<div className="rule-t">{provenance}</div>
-			</BookletPage>
+				</PageSection>
+			</PageFrame>
 		</PublicPage>
 	);
 }

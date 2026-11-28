@@ -61,8 +61,6 @@
 			"title": "This page does not exist",
 			"body": "The address may be mistyped, or the page has been removed. Search the directory, or start again from one of the pages below.",
 			"rootBody": "The address may be mistyped, or the page has been removed. Choose a country to search its directory.",
-			"code": "Error 404",
-			"stamp": "No page at this address",
 			"nextHeading": "Elsewhere on Apercura",
 			"home": "Home page",
 			"directory": "Directory by place",
@@ -206,10 +204,6 @@
 			"submit": "Find my page"
 		},
 		"stepsHeading": "Claiming your page, in three steps",
-		"columns": {
-			"step": "Step",
-			"what": "What you do"
-		},
 		"steps": {
 			"find": {
 				"title": "Find your page",
@@ -266,11 +260,6 @@
 		"orderName": "Results are listed by how closely the name matches, then alphabetically. Nobody pays to appear higher.",
 		"orderNear": "Results are listed by distance from you. Nobody pays to appear higher.",
 		"bookingNotOpen": "Online booking is not open yet: call the practice, or contact the establishment.",
-		"columns": {
-			"practitioner": "Practitioner",
-			"place": "Place of practice",
-			"appointments": "Appointments"
-		},
 		"action": {
 			"call": "Call {phone}",
 			"establishment": "Through the establishment",
@@ -1629,10 +1618,7 @@
 		"rowFacts": "Sector: {sector} · Carte Vitale: {carteVitale}",
 		"rowFactsAgreement": "Fee agreement: {sector} · Carte Vitale: {carteVitale}",
 		"columns": {
-			"practitioner": "Practitioner",
-			"sector": "Sector",
-			"agreement": "Fee agreement",
-			"carteVitale": "Carte Vitale"
+			"practitioner": "Practitioner"
 		},
 		"pagination": {
 			"label": "Pages of the list",
@@ -1655,6 +1641,7 @@
 		},
 		"communesHeading": "{listing}: communes of {place}",
 		"nearbyHeading": "{listing}: nearby communes",
+		"allPlaces": "Show all places",
 		"establishmentsHeading": "Establishments in {place}",
 		"establishmentsIntro": "Hospitals, clinics and health centres where practitioners listed as {occupation} work.",
 		"allSpecialties": "Every specialty in {place}",

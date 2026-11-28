@@ -1,5 +1,3 @@
-import "../astryx/styles";
-import { MetadataList, MetadataListItem } from "@astryxdesign/core/MetadataList";
 import {
 	Children,
 	cloneElement,
@@ -21,9 +19,14 @@ const isEmpty = (value: ReactNode) =>
 	value === false ||
 	(typeof value === "string" && value.trim() === "");
 
-/** One fact of a `FactList`: its label over its value. */
+/** One fact of a `FactList`: its label over its value, a `<dt>` and its `<dd>`. */
 export function Fact({ label, value }: FactProps) {
-	return <MetadataListItem label={label}>{value}</MetadataListItem>;
+	return (
+		<div className="flex min-w-0 flex-col gap-1">
+			<dt className="text-body text-ink-muted">{label}</dt>
+			<dd className="text-body text-ink [overflow-wrap:break-word]">{value}</dd>
+		</div>
+	);
 }
 
 export interface FactListProps {
@@ -55,8 +58,10 @@ function sortFacts(children: ReactNode, filled: ReactNode[], empty: string[], pa
 }
 
 /**
- * A block of facts as Astryx's metadata list: each label over its value, spaced, not ruled; one
- * column on a phone and as many as fit from 560 px; a `<dl>`, read as term then definition.
+ * A block of facts drawn like Astryx's metadata list, rendered on the server with no script:
+ * Astryx's is a client module, loaded by every page that prints one or prefetches such a page.
+ * Each label over its value, spaced, not ruled; one column on a phone and as many 15rem
+ * columns as fit beside it; a `<dl>`, read as term then definition.
  * The facts not provided are never left out: they are named together on one muted line under
  * the others ("Not provided: hours, languages, website").
  */
@@ -67,9 +72,9 @@ export function FactList({ children, missing }: FactListProps) {
 	return (
 		<>
 			{filled.length > 0 ? (
-				<MetadataList columns="multi" label={{ position: "top" }}>
+				<dl className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-x-8 gap-y-4">
 					{filled}
-				</MetadataList>
+				</dl>
 			) : null}
 			{empty.length > 0 ? (
 				<p data-missing className="text-meta text-ink-muted">

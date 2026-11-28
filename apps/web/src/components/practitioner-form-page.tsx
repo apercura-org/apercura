@@ -3,8 +3,8 @@ import { Stamp, StampState, stampInkOf } from "@apercura/ui";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-import { BookletPage } from "~/components/booklet-page";
 import { ClientIsland, GDPR_MESSAGES } from "~/components/client-island";
+import { PageFrame } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
@@ -58,15 +58,13 @@ export async function PractitionerFormPage({
 			});
 	return (
 		<PublicPage locale={locale} href={{ pathname, params: { slug: page.slug } }}>
-			<BookletPage>
-				<div className="rule-b flex flex-col gap-4 pb-6">
-					<div className="flex max-w-[65ch] flex-col gap-3">
-						<h1 className="type-headline text-ink">{title}</h1>
-						<p className="text-lead text-ink">{lead}</p>
-					</div>
-					{name ? (
+			<PageFrame
+				title={title}
+				lead={lead}
+				meta={
+					name ? (
 						// The page it is about, as its stamp: inked as the page's state, which it prints in words.
-						<Stamp ink={stampInkOf(status)} className="w-fit max-w-full">
+						<Stamp ink={stampInkOf(status)} className="mt-2 w-fit max-w-full">
 							<p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 py-2.5 text-body">
 								<span>{t("about")}</span>
 								<Link
@@ -79,12 +77,13 @@ export async function PractitionerFormPage({
 								<StampState className="type-caption">{tP(`status.${status}`)}</StampState>
 							</p>
 						</Stamp>
-					) : null}
-				</div>
+					) : null
+				}
+			>
 				<ClientIsland locale={locale} namespaces={[...GDPR_MESSAGES, ...extraNamespaces]}>
 					<TRPCReactProvider>{children}</TRPCReactProvider>
 				</ClientIsland>
-			</BookletPage>
+			</PageFrame>
 		</PublicPage>
 	);
 }

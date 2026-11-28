@@ -8,7 +8,7 @@ import type { Guide, GuideHeading, GuideSource } from "~/lib/guides/guide";
 const titleLink = "link inline-flex min-h-11 items-center type-subtitle";
 
 /**
- * The guides of one category as a ruled list: title (a link), description, last update. The
+ * The guides of one category as a list spaced by whitespace: title (a link), description, last update. The
  * guides' own text is French: it says so with `lang` when the page is in another language.
  */
 export async function GuideList({
@@ -24,9 +24,9 @@ export async function GuideList({
 	const Heading = headingLevel === 2 ? "h2" : "h3";
 	const lang = locale === "fr" ? undefined : "fr";
 	return (
-		<ul className="flex flex-col border-t border-rule-soft">
+		<ul className="flex flex-col gap-6">
 			{guides.map((guide) => (
-				<li key={guide.slug} className="flex flex-col gap-1 border-b border-rule-soft py-4">
+				<li key={guide.slug} className="flex flex-col gap-1">
 					<Heading lang={lang} className="text-ink">
 						<a
 							href={getPathname({
@@ -61,16 +61,13 @@ export async function GuideToc({
 	const t = await getTranslations({ locale, namespace: "Guides" });
 	return (
 		<nav aria-labelledby="guide-toc-heading" className="flex flex-col gap-2">
-			<h2 id="guide-toc-heading" className="type-caption text-ink">
+			<h2 id="guide-toc-heading" className="type-subtitle text-ink">
 				{t("toc")}
 			</h2>
-			<ol
-				lang={locale === "fr" ? undefined : "fr"}
-				className="flex flex-col border-t border-rule-soft"
-			>
+			<ol lang={locale === "fr" ? undefined : "fr"} className="flex flex-col">
 				{headings.map((heading) => (
-					<li key={heading.id} className="border-b border-rule-soft">
-						<a href={`#${heading.id}`} className="link flex min-h-11 items-center py-1.5 text-meta">
+					<li key={heading.id}>
+						<a href={`#${heading.id}`} className="link inline-flex min-h-11 items-center text-meta">
 							{heading.text}
 						</a>
 					</li>
@@ -94,15 +91,15 @@ export async function GuideSources({
 		<section
 			id="sources"
 			aria-labelledby="sources-heading"
-			className="flex scroll-mt-6 flex-col gap-4 border-t border-rule-soft pt-6"
+			className="flex scroll-mt-6 flex-col gap-4"
 		>
 			<h2 id="sources-heading" className="type-title text-ink">
 				{t("sourcesHeading")}
 			</h2>
 			<p className="max-w-[65ch] text-body text-ink">{t("sourcesIntro")}</p>
-			<ol className="flex max-w-[65ch] list-decimal flex-col border-t border-rule-soft ps-7 marker:text-ink-muted">
+			<ol className="flex max-w-[65ch] list-decimal flex-col gap-4 ps-7 marker:text-ink-muted">
 				{sources.map((source) => (
-					<li key={source.url} className="border-b border-rule-soft py-3 ps-1 text-body text-ink">
+					<li key={source.url} className="ps-1 text-body text-ink">
 						<a
 							href={source.url}
 							rel="noopener noreferrer"
@@ -138,20 +135,20 @@ export async function RelatedGuides({
 	if (guides.length === 0 || marketOf(locale) !== "FR") return null;
 	const t = await getTranslations({ locale, namespace: "Guides" });
 	return (
-		<section aria-labelledby="related-guides-heading" className="flex flex-col gap-2">
-			<h2 id="related-guides-heading" className="type-subtitle text-ink">
+		<section aria-labelledby="related-guides-heading" className="flex flex-col gap-4">
+			<h2 id="related-guides-heading" className="type-title text-ink">
 				{t("relatedHeading")}
 			</h2>
-			<ul className="flex flex-col border-t border-rule-soft">
+			<ul className="flex flex-col">
 				{guides.map((guide) => (
-					<li key={guide.slug} className="border-b border-rule-soft">
+					<li key={guide.slug}>
 						<a
 							lang={locale === "fr" ? undefined : "fr"}
 							href={getPathname({
 								href: { pathname: "/guides/[slug]", params: { slug: guide.slug } },
 								locale,
 							})}
-							className="link flex min-h-11 items-center py-1.5 text-body"
+							className="link inline-flex min-h-11 items-center text-body"
 						>
 							{guide.shortTitle ?? guide.title}
 						</a>

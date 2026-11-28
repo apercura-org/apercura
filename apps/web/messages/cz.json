@@ -61,8 +61,6 @@
 			"title": "Tato stránka neexistuje",
 			"body": "Adresa je možná chybně napsaná, nebo byla stránka odstraněna. Hledejte v adresáři, nebo začněte znovu od jedné ze stránek níže.",
 			"rootBody": "Adresa je možná chybně napsaná, nebo byla stránka odstraněna. Vyberte zemi a hledejte v jejím adresáři.",
-			"code": "Chyba 404",
-			"stamp": "Na této adrese není žádná stránka",
 			"nextHeading": "Jinde na Apercuře",
 			"home": "Úvodní stránka",
 			"directory": "Adresář podle místa",
@@ -191,11 +189,6 @@
 		"orderName": "Výsledky jsou seřazeny podle shody s názvem, potom abecedně. Nikdo neplatí za vyšší pozici.",
 		"orderNear": "Výsledky jsou seřazeny podle vzdálenosti od vás. Nikdo neplatí za vyšší pozici.",
 		"bookingNotOpen": "Apercura v Česku nenabízí online objednávání: zavolejte přímo do zařízení.",
-		"columns": {
-			"practitioner": "Zařízení",
-			"place": "Adresa",
-			"appointments": "Kontakt"
-		},
 		"action": {
 			"call": "Zavolat na {phone}",
 			"establishment": "Prostřednictvím nemocnice",
@@ -476,10 +469,7 @@
 		"rowFacts": "Smluvní vztah: {sector} · Karta pojištěnce: {carteVitale}",
 		"rowFactsAgreement": "Smlouvy s pojišťovnami: {sector} · Karta pojištěnce: {carteVitale}",
 		"columns": {
-			"practitioner": "Zařízení",
-			"sector": "Smluvní vztah",
-			"agreement": "Smlouvy s pojišťovnami",
-			"carteVitale": "Karta pojištěnce"
+			"practitioner": "Zařízení"
 		},
 		"pagination": {
 			"label": "Stránky seznamu",
@@ -502,6 +492,7 @@
 		},
 		"communesHeading": "{listing} – obce okresu {place}",
 		"nearbyHeading": "{listing} – okolní obce",
+		"allPlaces": "Zobrazit všechna místa",
 		"establishmentsHeading": "Nemocnice v lokalitě {place}",
 		"establishmentsIntro": "Nemocnice, kliniky a zdravotní střediska, kde působí zařízení v kategorii „{occupation}“.",
 		"allSpecialties": "Všechny druhy péče v lokalitě {place}",

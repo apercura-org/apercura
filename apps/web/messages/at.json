@@ -29,12 +29,7 @@
 		"unknownPlaceBody": "Prüfen Sie die Schreibweise oder geben Sie einen anderen Ort ein.",
 		"unlistedBody": "In Österreich enthält das Verzeichnis vorerst Ärztinnen und Ärzte sowie Zahnärztinnen und Zahnärzte. Suchen Sie stattdessen nach einem Namen oder durchsuchen Sie das Verzeichnis.",
 		"departmentPlace": "Bundesland",
-		"bookingNotOpen": "In Österreich bietet Apercura keine Online-Terminbuchung an: Rufen Sie die Ordination an.",
-		"columns": {
-			"practitioner": "Ärztin/Arzt",
-			"place": "Ordination",
-			"appointments": "Kontakt"
-		}
+		"bookingNotOpen": "In Österreich bietet Apercura keine Online-Terminbuchung an: Rufen Sie die Ordination an."
 	},
 	"HomePage": {
 		"title": "Finden Sie eine Ärztin oder einen Arzt in Österreich",

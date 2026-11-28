@@ -61,8 +61,6 @@
 			"title": "Diese Seite gibt es nicht",
 			"body": "Die Adresse ist vielleicht falsch geschrieben, oder die Seite wurde entfernt. Suchen Sie im Verzeichnis oder beginnen Sie bei einer der Seiten unten neu.",
 			"rootBody": "Die Adresse ist vielleicht falsch geschrieben, oder die Seite wurde entfernt. Wählen Sie ein Land, um in seinem Verzeichnis zu suchen.",
-			"code": "Fehler 404",
-			"stamp": "Keine Seite unter dieser Adresse",
 			"nextHeading": "Anderswo auf Apercura",
 			"home": "Startseite",
 			"directory": "Verzeichnis nach Ort",
@@ -206,10 +204,6 @@
 			"submit": "Meine Seite finden"
 		},
 		"stepsHeading": "Ihre Seite beanspruchen, in drei Schritten",
-		"columns": {
-			"step": "Schritt",
-			"what": "Ihre Tätigkeit"
-		},
 		"steps": {
 			"find": {
 				"title": "Ihre Seite finden",
@@ -266,11 +260,6 @@
 		"orderName": "Die Ergebnisse sind danach geordnet, wie genau der Name übereinstimmt, dann alphabetisch. Niemand zahlt, um weiter oben zu erscheinen.",
 		"orderNear": "Die Ergebnisse sind nach Entfernung von Ihnen geordnet. Niemand zahlt, um weiter oben zu erscheinen.",
 		"bookingNotOpen": "Die Online-Terminbuchung ist noch nicht geöffnet: Rufen Sie die Praxis an oder wenden Sie sich an die Einrichtung.",
-		"columns": {
-			"practitioner": "Gesundheitsfachkraft",
-			"place": "Praxisort",
-			"appointments": "Termine"
-		},
 		"action": {
 			"call": "{phone} anrufen",
 			"establishment": "Über die Einrichtung",
@@ -1631,10 +1620,7 @@
 		"rowFacts": "Sektor: {sector} · Carte Vitale: {carteVitale}",
 		"rowFactsAgreement": "Kassenvertrag: {sector} · Carte Vitale: {carteVitale}",
 		"columns": {
-			"practitioner": "Gesundheitsfachkraft",
-			"sector": "Sektor",
-			"agreement": "Kassenvertrag",
-			"carteVitale": "Carte Vitale"
+			"practitioner": "Gesundheitsfachkraft"
 		},
 		"pagination": {
 			"label": "Seiten der Liste",
@@ -1657,6 +1643,7 @@
 		},
 		"communesHeading": "{listing}: Gemeinden von {place}",
 		"nearbyHeading": "{listing}: Gemeinden in der Nähe",
+		"allPlaces": "Alle Orte anzeigen",
 		"establishmentsHeading": "Einrichtungen in {place}",
 		"establishmentsIntro": "Krankenhäuser, Kliniken und Gesundheitszentren, in denen als {occupation} geführte Gesundheitsfachkräfte arbeiten.",
 		"allSpecialties": "Alle Fachgebiete in {place}",

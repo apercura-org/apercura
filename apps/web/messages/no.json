@@ -61,8 +61,6 @@
 			"title": "Denne siden finnes ikke",
 			"body": "Adressen kan være feilskrevet, eller siden er fjernet. Søk i katalogen, eller start på nytt fra en av sidene nedenfor.",
 			"rootBody": "Adressen kan være feilskrevet, eller siden er fjernet. Velg et land for å søke i katalogen der.",
-			"code": "Feil 404",
-			"stamp": "Ingen side på denne adressen",
 			"nextHeading": "Andre steder på Apercura",
 			"home": "Forsiden",
 			"directory": "Katalog etter sted",
@@ -189,11 +187,6 @@
 		"orderName": "Treffene er ordnet etter hvor godt navnet passer, deretter alfabetisk. Ingen betaler for å komme høyere opp.",
 		"orderNear": "Treffene er ordnet etter avstand fra deg. Ingen betaler for å komme høyere opp.",
 		"bookingNotOpen": "Apercura har ikke nettbestilling i Norge: ring virksomheten.",
-		"columns": {
-			"practitioner": "Virksomhet",
-			"place": "Adresse",
-			"appointments": "Timer"
-		},
 		"action": {
 			"call": "Ring {phone}",
 			"establishment": "Via virksomheten",
@@ -480,10 +473,7 @@
 		"rowFacts": "Avtale: {sector} · Carte Vitale: {carteVitale}",
 		"rowFactsAgreement": "Avtale: {sector} · Carte Vitale: {carteVitale}",
 		"columns": {
-			"practitioner": "Virksomhet",
-			"sector": "Avtale",
-			"agreement": "Avtale",
-			"carteVitale": "Carte Vitale"
+			"practitioner": "Virksomhet"
 		},
 		"pagination": {
 			"label": "Sider i listen",
@@ -506,6 +496,7 @@
 		},
 		"communesHeading": "{listing}: kommuner i {place}",
 		"nearbyHeading": "{listing}: kommuner i nærheten",
+		"allPlaces": "Vis alle steder",
 		"establishmentsHeading": "Virksomheter i {place}",
 		"establishmentsIntro": "Sykehus, klinikker og helsesentre der virksomheter under «{occupation}» holder til.",
 		"allSpecialties": "Alle typer virksomheter i {place}",

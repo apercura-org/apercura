@@ -33,11 +33,6 @@
 		"unlistedBody": "In Italia l’elenco comprende per ora le farmacie (con le succursali e i dispensari), le parafarmacie, gli ospedali e le case di cura private accreditate, secondo i dati del Ministero della Salute. Medici, dentisti e altri professionisti non sono elencati. Cerchi il nome di una struttura o consulti l’elenco.",
 		"departmentPlace": "Provincia",
 		"bookingNotOpen": "Apercura non offre la prenotazione online in Italia: contatti la struttura.",
-		"columns": {
-			"practitioner": "Struttura",
-			"place": "Indirizzo",
-			"appointments": "Contatto"
-		},
 		"outsidePlace": "Fuori da {where}",
 		"rppsBody": "Questo codice non è valido o la struttura non ha una pagina pubblica: l’elenco comprende solo farmacie, parafarmacie, ospedali e case di cura accreditate. Il titolare di una struttura può comunque trovare e rivendicare la sua pagina.",
 		"distance": "A circa {km} km (centro del comune)"

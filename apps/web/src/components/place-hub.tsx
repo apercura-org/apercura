@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
-import { BookletPage } from "~/components/booklet-page";
 import { JsonLd } from "~/components/json-ld";
-import { CountLinks, ListingSection, ListingTitle } from "~/components/listing";
+import { CountLinks } from "~/components/listing";
+import { PageFrame, PageSection } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
@@ -75,12 +75,12 @@ export async function PlaceHub({
 					}),
 				])}
 			/>
-			<BookletPage>
-				<div className="flex flex-col gap-6">
-					<Trail locale={locale} items={trail} />
-					<ListingTitle title={title} lead={t("placeLead", { count: hub.total, place: name })} />
-				</div>
-				<ListingSection id="specialties-heading" title={t("specialtiesHeading")}>
+			<PageFrame
+				trail={<Trail locale={locale} items={trail} />}
+				title={title}
+				lead={t("placeLead", { count: hub.total, place: name })}
+			>
+				<PageSection id="specialties-heading" title={t("specialtiesHeading")}>
 					<CountLinks
 						locale={locale}
 						items={hub.listings.map((listing) => ({
@@ -90,9 +90,9 @@ export async function PlaceHub({
 							count: listing.practitionerCount,
 						}))}
 					/>
-				</ListingSection>
+				</PageSection>
 				{hub.places.length > 0 ? (
-					<ListingSection
+					<PageSection
 						id="places-heading"
 						title={
 							isRegion
@@ -117,10 +117,10 @@ export async function PlaceHub({
 								count: item.practitionerCount,
 							}))}
 						/>
-					</ListingSection>
+					</PageSection>
 				) : null}
 				{hub.establishments.length > 0 ? (
-					<ListingSection
+					<PageSection
 						id="establishments-heading"
 						title={t("establishmentsHeading", { place: name })}
 					>
@@ -133,9 +133,9 @@ export async function PlaceHub({
 								count: item.practitionerCount,
 							}))}
 						/>
-					</ListingSection>
+					</PageSection>
 				) : null}
-			</BookletPage>
+			</PageFrame>
 		</PublicPage>
 	);
 }

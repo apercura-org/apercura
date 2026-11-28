@@ -33,11 +33,6 @@
 		"unlistedBody": "En España, el directorio incluye por ahora hospitales, centros de salud y consultorios, consultas médicas y de otros profesionales sanitarios, policlínicas, clínicas dentales y farmacias. Busque el nombre de un centro o explore el directorio.",
 		"departmentPlace": "Provincia",
 		"bookingNotOpen": "Apercura no ofrece cita en línea en España: llame al centro.",
-		"columns": {
-			"practitioner": "Centro",
-			"place": "Dirección",
-			"appointments": "Contacto"
-		},
 		"outsidePlace": "Fuera de {where}",
 		"rppsBody": "Este código no es válido o el centro no tiene página pública: el directorio incluye solo los tipos de centro que visitan los pacientes. El titular de un centro puede, no obstante, encontrar y reclamar su ficha.",
 		"distance": "A unos {km} km (centro del municipio)"

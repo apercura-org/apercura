@@ -33,11 +33,6 @@
 		"unlistedBody": "In the United Kingdom, the directory lists GP practices, dental practices and pharmacies for now. Search for a practice name instead, or browse the directory.",
 		"departmentPlace": "Local authority",
 		"bookingNotOpen": "Apercura does not offer online booking in the UK: call the practice.",
-		"columns": {
-			"practitioner": "Practice",
-			"place": "Address",
-			"appointments": "Contact"
-		},
 		"outsidePlace": "Outside {where}"
 	},
 	"HomePage": {

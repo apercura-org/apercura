@@ -61,8 +61,6 @@
 			"title": "Tokio puslapio nėra",
 			"body": "Galbūt adresas įvestas su klaida arba puslapis pašalintas. Ieškokite kataloge arba pradėkite nuo vieno iš toliau nurodytų puslapių.",
 			"rootBody": "Galbūt adresas įvestas su klaida arba puslapis pašalintas. Pasirinkite šalį ir ieškokite jos kataloge.",
-			"code": "Klaida 404",
-			"stamp": "Šiuo adresu puslapio nėra",
 			"nextHeading": "Kitur Apercura svetainėje",
 			"home": "Pradžios puslapis",
 			"directory": "Katalogas pagal vietovę",
@@ -193,11 +191,6 @@
 		"orderName": "Rezultatai rikiuojami pagal tai, kiek pavadinimas atitinka paiešką, paskui abėcėlės tvarka. Niekas nemoka už aukštesnę vietą.",
 		"orderNear": "Rezultatai rikiuojami pagal atstumą nuo jūsų. Niekas nemoka už aukštesnę vietą.",
 		"bookingNotOpen": "Apercura Lietuvoje registracijos internetu nesiūlo: kreipkitės tiesiai į įstaigą.",
-		"columns": {
-			"practitioner": "Įstaiga",
-			"place": "Adresas",
-			"appointments": "Kontaktai"
-		},
 		"action": {
 			"call": "Skambinti {phone}",
 			"establishment": "Per įstaigą",
@@ -479,10 +472,7 @@
 		"rowFacts": "Sutartis: {sector} · Draudimo kortelė: {carteVitale}",
 		"rowFactsAgreement": "Sutartis su ligonių kasa: {sector} · Draudimo kortelė: {carteVitale}",
 		"columns": {
-			"practitioner": "Įstaiga",
-			"sector": "Sutartis",
-			"agreement": "Sutartis su ligonių kasa",
-			"carteVitale": "Draudimo kortelė"
+			"practitioner": "Įstaiga"
 		},
 		"pagination": {
 			"label": "Sąrašo puslapiai",
@@ -505,6 +495,7 @@
 		},
 		"communesHeading": "{listing}: {place} gyvenamosios vietovės",
 		"nearbyHeading": "{listing}: netoliese esančios vietovės",
+		"allPlaces": "Rodyti visas vietoves",
 		"establishmentsHeading": "Ligoninės vietovėje {place}",
 		"establishmentsIntro": "Ligoninės ir klinikos, kuriose veikia kategorijos „{occupation}“ įstaigos.",
 		"allSpecialties": "Visos įstaigų rūšys vietovėje {place}",

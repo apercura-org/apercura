@@ -32,11 +32,6 @@
 		"unknownPlaceBody": "Prüfen Sie die Schreibweise oder geben Sie eine Nachbargemeinde ein.",
 		"departmentPlace": "Bezirk",
 		"bookingNotOpen": "Apercura bietet in der Schweiz keine Online-Terminbuchung an: Kontaktieren Sie die Einrichtung.",
-		"columns": {
-			"practitioner": "Einrichtung",
-			"place": "Adresse",
-			"appointments": "Kontakt"
-		},
 		"outsidePlace": "Ausserhalb von {where}",
 		"rppsBody": "Dieser Schlüssel ist ungültig oder die Einrichtung hat keine öffentliche Seite: Das Verzeichnis führt nur Spitäler, Kliniken, Alters- und Pflegeheime und Apotheken. Wer eine Einrichtung führt, kann ihre Seite trotzdem finden und beanspruchen.",
 		"distance": "Etwa {km} km entfernt"

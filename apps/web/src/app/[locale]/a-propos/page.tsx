@@ -1,7 +1,7 @@
-import { FieldList } from "@apercura/ui";
+import { Fact, FactList } from "@apercura/ui";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BookletPage } from "~/components/booklet-page";
-import { InstitutionalCover, LegalFactRow, ProseSection } from "~/components/institutional";
+import { LegalFactValue, ProseSection } from "~/components/institutional";
+import { PageFrame } from "~/components/page-frame";
 import { PageGraph } from "~/components/page-graph";
 import { PublicPage } from "~/components/public-page";
 import { Trail } from "~/components/trail";
@@ -22,50 +22,51 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/a-propo
 	const locale = await localeOf(params);
 	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "AboutPage" });
-	const tI = await getTranslations({ locale, namespace: "Institutional" });
 	const section = await proseSections(locale, "AboutPage");
 	const facts = legalFacts(serverEnv);
-	const tbc = tI("toBeCompleted");
 	const link = "link inline-flex min-h-11 items-center text-body font-semibold";
 
 	return (
 		<PublicPage locale={locale} href={HREF}>
-			<InstitutionalCover title={t("title")} lead={t("lead")} />
-			<BookletPage>
-				<PageGraph
-					locale={locale}
-					href={HREF}
-					name={t("title")}
-					trail={[{ label: t("title"), href: HREF }]}
-					type="AboutPage"
-				/>
-				<Trail locale={locale} items={[{ label: t("title"), href: HREF }]} />
+			<PageGraph
+				locale={locale}
+				href={HREF}
+				name={t("title")}
+				trail={[{ label: t("title"), href: HREF }]}
+				type="AboutPage"
+			/>
+			<PageFrame
+				trail={<Trail locale={locale} items={[{ label: t("title"), href: HREF }]} />}
+				title={t("title")}
+				lead={t("lead")}
+			>
 				<ProseSection id="ce-que-fait-apercura" content={section("what")} />
 				<ProseSection id="principes" content={section("principles")} />
 				<ProseSection id="sources" content={section("how")}>
-					<Link href="/donnees" className={link}>
-						{t("links.data")}
-					</Link>
+					<p>
+						<Link href="/donnees" className={link}>
+							{t("links.data")}
+						</Link>
+					</p>
 				</ProseSection>
 				<ProseSection id="qui" content={section("who")}>
-					<FieldList>
-						<LegalFactRow
+					<FactList missing={(fields) => fields}>
+						<Fact
 							label={t("fields.publisher")}
-							fact={facts.publisherName}
-							emptyLabel={tbc}
+							value={<LegalFactValue fact={facts.publisherName} />}
 						/>
-						<LegalFactRow
+						<Fact
 							label={t("fields.contact")}
-							fact={facts.contactEmail}
-							email
-							emptyLabel={tbc}
+							value={<LegalFactValue fact={facts.contactEmail} email />}
 						/>
-					</FieldList>
-					<Link href="/open-source" className={link}>
-						{t("links.openSource")}
-					</Link>
+					</FactList>
+					<p>
+						<Link href="/open-source" className={link}>
+							{t("links.openSource")}
+						</Link>
+					</p>
 				</ProseSection>
-			</BookletPage>
+			</PageFrame>
 		</PublicPage>
 	);
 }

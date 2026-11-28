@@ -3,8 +3,8 @@ import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ManageAppointment } from "~/components/booking/manage-appointment";
-import { BookletPage } from "~/components/booklet-page";
 import { ClientIsland, MANAGE_MESSAGES } from "~/components/client-island";
+import { PageFrame } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
@@ -42,14 +42,13 @@ export default async function ManagePage({ params }: PageProps<"/[locale]/rdv">)
 	const t = await getTranslations({ locale, namespace: "booking.manage" });
 	return (
 		<PublicPage locale={locale} href="/rdv">
-			<BookletPage>
-				<div className="flex max-w-3xl flex-col gap-8">
-					<h1 className="type-headline text-ink">{t("title")}</h1>
+			<PageFrame title={t("title")}>
+				<div className="max-w-3xl">
 					<Suspense fallback={<p className="text-body text-ink">{t("loading")}</p>}>
 						<Dynamic locale={locale} />
 					</Suspense>
 				</div>
-			</BookletPage>
+			</PageFrame>
 		</PublicPage>
 	);
 }

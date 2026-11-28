@@ -33,11 +33,6 @@
 		"unlistedBody": "In Deutschland enthält das Verzeichnis vorerst Einrichtungen, keine Ärztinnen und Ärzte: Krankenhäuser, psychiatrische Kliniken, Kinderkliniken, Vorsorge- und Reha-Kliniken sowie die Apotheken in Thüringen und Brandenburg. Suchen Sie nach dem Namen einer Einrichtung oder durchsuchen Sie das Verzeichnis.",
 		"departmentPlace": "Kreis",
 		"bookingNotOpen": "In Deutschland bietet Apercura keine Online-Terminbuchung an: Rufen Sie die Einrichtung an.",
-		"columns": {
-			"practitioner": "Einrichtung",
-			"place": "Adresse",
-			"appointments": "Kontakt"
-		},
 		"outsidePlace": "Außerhalb von {where}",
 		"rppsBody": "Diese Kennung ist ungültig, oder die Einrichtung hat keine öffentliche Seite: Das Verzeichnis enthält Krankenhäuser, Reha-Kliniken und die Apotheken in Thüringen und Brandenburg. Die Leitung einer Einrichtung kann ihre Seite trotzdem finden und beanspruchen.",
 		"distance": "Etwa {km} km entfernt (Mitte der Gemeinde)"

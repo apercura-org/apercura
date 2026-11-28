@@ -61,8 +61,6 @@
 			"title": "Ta strona nie istnieje",
 			"body": "Adres może zawierać literówkę albo strona została usunięta. Przeszukaj katalog lub zacznij od jednej ze stron poniżej.",
 			"rootBody": "Adres może zawierać literówkę albo strona została usunięta. Wybierz kraj, aby przeszukać jego katalog.",
-			"code": "Błąd 404",
-			"stamp": "Brak strony pod tym adresem",
 			"nextHeading": "Gdzie indziej w Apercura",
 			"home": "Strona główna",
 			"directory": "Katalog według miejscowości",
@@ -190,11 +188,6 @@
 		"orderName": "Wyniki są uporządkowane według zgodności z nazwą, a potem alfabetycznie. Nikt nie płaci za wyższą pozycję.",
 		"orderNear": "Wyniki są uporządkowane według odległości od Ciebie. Nikt nie płaci za wyższą pozycję.",
 		"bookingNotOpen": "Apercura w Polsce nie oferuje rejestracji online: zadzwoń bezpośrednio do placówki.",
-		"columns": {
-			"practitioner": "Placówka",
-			"place": "Adres",
-			"appointments": "Kontakt"
-		},
 		"action": {
 			"call": "Zadzwoń: {phone}",
 			"establishment": "Przez szpital",
@@ -482,10 +475,7 @@
 		"rowFacts": "Umowa z NFZ: {sector} · Karta ubezpieczenia: {carteVitale}",
 		"rowFactsAgreement": "Umowa z NFZ: {sector} · Karta ubezpieczenia: {carteVitale}",
 		"columns": {
-			"practitioner": "Placówka",
-			"sector": "Umowa z NFZ",
-			"agreement": "Umowa z NFZ",
-			"carteVitale": "Karta ubezpieczenia"
+			"practitioner": "Placówka"
 		},
 		"pagination": {
 			"label": "Strony listy",
@@ -508,6 +498,7 @@
 		},
 		"communesHeading": "{listing} – gminy: {place}",
 		"nearbyHeading": "{listing} – okoliczne gminy",
+		"allPlaces": "Pokaż wszystkie miejsca",
 		"establishmentsHeading": "Szpitale – {place}",
 		"establishmentsIntro": "Szpitale, kliniki i centra medyczne, w których działają placówki z kategorii „{occupation}”.",
 		"allSpecialties": "Wszystkie rodzaje placówek – {place}",

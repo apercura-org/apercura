@@ -64,7 +64,7 @@ type SortDescriptor = { column: string | number; direction: "ascending" | "desce
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
 	return (
-		<section aria-labelledby={id} className="flex flex-col gap-6 border-t border-rule-soft pt-6">
+		<section aria-labelledby={id} className="flex flex-col gap-6">
 			<h2 id={id} className="type-title text-ink">
 				{title}
 			</h2>

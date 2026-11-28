@@ -33,11 +33,6 @@
 		"unlistedBody": "In Ireland, the directory lists facilities for now, not doctors or other clinicians: pharmacies, nursing homes, hospitals and health centres. Search for a facility's name instead, or browse the directory.",
 		"departmentPlace": "County",
 		"bookingNotOpen": "Apercura does not offer online booking in Ireland: contact the facility.",
-		"columns": {
-			"practitioner": "Facility",
-			"place": "Address",
-			"appointments": "Contact"
-		},
 		"outsidePlace": "Outside {where}",
 		"rppsBody": "This key is not valid, or the facility has no public page: the directory lists pharmacies, nursing homes, hospitals and health centres only. Whoever runs a facility can still find and claim its page.",
 		"distance": "About {km} km away"
