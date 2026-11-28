@@ -5,7 +5,7 @@
  *
  * Astryx's Neutral theme draws the interface: its grey page body under white surfaces and cards,
  * its borders, its elevation scale, its corners and its control states. Apercura adds only its
- * brand on top: the violet accent, the Allo typeface, 18 px body text, 44 px targets and the 3 px
+ * brand on top: the teal accent, the Allo typeface, 18 px body text, 44 px targets and the 3 px
  * accent focus ring. The colours come from Astryx's palette generator, seeded with the brand's
  * three inks; the recipe is pinned so an upgrade cannot shift a shade.
  *
@@ -24,8 +24,8 @@ const family =
 const fallbacks = '"Allo Fallback", ui-sans-serif, system-ui, sans-serif';
 
 const generated = themePalette({
-	// The practitioner's stamp: action, verified, booked, focus.
-	accent: "#554da0",
+	// A deep teal-green: action, verified, booked, focus.
+	accent: "#0f6e63",
 	// A cool graphite (hue ~260, low chroma) for grounds, text and rules.
 	neutral: "#6b6f78",
 	// Red is for errors only.

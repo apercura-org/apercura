@@ -12,7 +12,7 @@ import { parseColor, toHex } from "./color";
  *
  * Palette laws:
  * - running text is `ink` or `inkMuted` (never red body copy); inside a stamp, the stamp's ink;
- * - `stamp*` (the violet accent) is reserved for stamps, actions, booked slots and focus;
+ * - `stamp*` (the teal-green accent) is reserved for stamps, actions, booked slots and focus;
  * - `error*` is reserved for errors;
  * - nothing else is coloured (the map excepted).
  */
@@ -32,11 +32,11 @@ export const paletteHex = {
 	/** Field and control edges (`--color-border-emphasized`). */
 	fieldEdge: "#82868e",
 	/** The accent (`--color-accent`). */
-	stamp: "#554da0",
+	stamp: "#0f6e63",
 	/** The hovered accent (`stamp-strong` in theme.css: 15 % of the ink mixed in). */
-	stampStrong: "#484188",
+	stampStrong: "#0d5e54",
 	/** The accent wash (`--color-accent-muted`). */
-	stampTint: "#d2d3e5",
+	stampTint: "#a9e2d8",
 	/** Error ink (`--color-text-error`). */
 	error: "#a4292b",
 	/** Error wash (`--color-error-muted`, flattened over the surface). */
@@ -54,9 +54,9 @@ export const paletteDarkHex = {
 	inkDisabled: "#51545d",
 	ruleSoft: "#3a3c40",
 	fieldEdge: "#70757c",
-	stamp: "#a39ff8",
-	stampStrong: "#b1adf9",
-	stampTint: "#423887",
+	stamp: "#68bdb0",
+	stampStrong: "#7fc7bc",
+	stampTint: "#00534a",
 	error: "#f2b5af",
 	errorTint: "#584142",
 } as const satisfies Record<PaletteToken, string>;
@@ -67,8 +67,8 @@ export const paletteDarkHex = {
  * accent is the theme's accent seed.
  */
 export const brandInks = {
-	light: { ink: "#191d24", accent: "#554da0" },
-	dark: { ink: "#eceff2", accent: "#b0aff5" },
+	light: { ink: "#191d24", accent: "#0f6e63" },
+	dark: { ink: "#eceff2", accent: "#68bdb0" },
 } as const;
 
 /**

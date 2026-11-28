@@ -16,7 +16,7 @@ font being installed.
 | [`apercura-app-icon.svg`](./apercura-app-icon.svg)         | App and home-screen icon: the symbol on white, padded |
 
 Colours are the design tokens (see [DESIGN.md](../../DESIGN.md)): ink `#191d24` and accent
-`#554da0` in light, ink `#eceff2` and accent `#b0aff5` in dark.
+`#0f6e63` (a deep teal-green) in light, ink `#eceff2` and accent `#68bdb0` in dark.
 
 ## Usage
 
