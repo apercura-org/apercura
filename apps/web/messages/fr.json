@@ -163,7 +163,7 @@
 		"status": "Projet en cours de construction.",
 		"market": {
 			"listingsHeading": "Par spécialité",
-			"placesHeading": "Les départements qui comptent le plus de professionnels"
+			"moreListings": "Afficher plus"
 		}
 	},
 	"International": {
@@ -226,7 +226,15 @@
 		"sampleHeading": "À quoi ressemble une page avant réclamation",
 		"sampleNote": "Exemple fictif : ce professionnel n’existe pas.",
 		"factsHeading": "Factuel, et pareil pour tous",
-		"facts": "Les pages ne portent que des informations factuelles, comme l’exige la déontologie médicale. Ni notes, ni publicité, ni classement payant : chaque professionnel figure de la même façon."
+		"facts": "Les pages ne portent que des informations factuelles, comme l’exige la déontologie médicale. Ni notes, ni publicité, ni classement payant : chaque professionnel figure de la même façon.",
+		"benefitsIntro": "Cette page est construite à partir du registre public. En la revendiquant, vous la vérifiez et la complétez :",
+		"benefits": [
+			"gratuit, sans abonnement ni engagement ;",
+			"votre photo, vos tarifs et les langues parlées ;",
+			"la prise de rendez-vous en ligne, si vous le souhaitez ;",
+			"les statistiques de consultation de votre page ;",
+			"un kit de partage : lien, QR code et affiche."
+		]
 	},
 	"SearchPage": {
 		"title": "Recherche",
@@ -297,6 +305,7 @@
 			"verified": "Complétée par le professionnel, dont l’identité a été vérifiée."
 		},
 		"notProvided": "Non renseigné",
+		"notProvidedList": "Non renseigné : {fields}",
 		"fields": {
 			"profession": "Profession",
 			"specialty": "Spécialité",
@@ -627,23 +636,12 @@
 		},
 		"claim": {
 			"heading": "C’est vous ?",
-			"body": "Cette page est construite à partir du registre public. En la revendiquant, vous la vérifiez et la complétez :",
-			"link": "Revendiquer cette page",
-			"claimedHeading": "Page gérée par le praticien",
+			"line": "<link>Revendiquer cette page</link>, c’est gratuit.",
 			"claimedBody": "Le praticien a revendiqué cette page : son identité a été vérifiée, et il la complète lui-même.",
-			"benefits": [
-				"gratuit, sans abonnement ni engagement ;",
-				"votre photo, vos tarifs et les langues parlées ;",
-				"la prise de rendez-vous en ligne, si vous le souhaitez ;",
-				"les statistiques de consultation de votre page ;",
-				"un kit de partage : lien, QR code et affiche."
-			],
 			"contactLink": "Pas de carte CPS ? Contactez-nous",
-			"optOutLink": "Vous êtes le titulaire de cette page et ne souhaitez pas apparaître publiquement ? C’est ici"
+			"optOutShort": "Demander le retrait de cette page"
 		},
 		"report": {
-			"heading": "Une erreur ?",
-			"body": "Si une adresse, un numéro ou un nom est faux, découvrez comment le faire corriger.",
 			"link": "Signaler une erreur"
 		},
 		"ring": {

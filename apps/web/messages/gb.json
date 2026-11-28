@@ -58,8 +58,7 @@
 		},
 		"tagline": "The open directory of NHS GP practices, dental practices and pharmacies in the UK.",
 		"market": {
-			"listingsHeading": "By type of practice",
-			"placesHeading": "By region and nation"
+			"listingsHeading": "By type of practice"
 		},
 		"specimen": {
 			"heading": "Every practice already has a page",
@@ -101,20 +100,8 @@
 		},
 		"claim": {
 			"heading": "Is this your practice?",
-			"body": "This page is built from NHS open data. Claim it to check and complete it:",
-			"claimedHeading": "Page managed by the practice",
 			"claimedBody": "The practice has claimed this page: its claim was verified, and it completes the page.",
-			"contactLink": "No document to hand? Contact us",
-			"benefits": [
-				"free, with no subscription or commitment;",
-				"your photo, your opening hours and the languages spoken;",
-				"your website and accessibility details;",
-				"statistics on who views your page;",
-				"a share kit: link, QR code and poster."
-			]
-		},
-		"report": {
-			"body": "If an address, a phone number or a name is wrong, tell us how to correct it."
+			"contactLink": "No document to hand? Contact us"
 		},
 		"ring": {
 			"heading": "Other practices: {occupation} in {place}"
@@ -258,5 +245,15 @@
 				"registryNote": "Something wrong? The lasting fix is made with your commissioner or the NHS organisation that publishes the list; the page follows at the next weekly import. You can hide an address or add one in the page editor."
 			}
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "This page is built from NHS open data. Claim it to check and complete it:",
+		"benefits": [
+			"free, with no subscription or commitment;",
+			"your photo, your opening hours and the languages spoken;",
+			"your website and accessibility details;",
+			"statistics on who views your page;",
+			"a share kit: link, QR code and poster."
+		]
 	}
 }

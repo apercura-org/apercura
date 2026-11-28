@@ -1,6 +1,6 @@
 import { ChevronRightIcon, cn, linkStyles } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
-import { getPathname, type Href } from "~/i18n/navigation";
+import { getPathname, type Href, Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { siteOrigin } from "~/lib/site-url";
 
@@ -26,8 +26,8 @@ const crumb = cn(
 
 /**
  * The breadcrumb trail (Home › Specialty › Department › Commune › Page). The
- * last item is the current page, printed unlinked. Plain server-rendered
- * links (no client JavaScript); its structured data is the page graph's
+ * last item is the current page, printed unlinked. Next links (client
+ * navigation and prefetch); its structured data is the page graph's
  * `BreadcrumbList` (see `trailEntries`).
  */
 export async function Trail({ locale, items }: { locale: Locale; items: TrailItem[] }) {
@@ -46,9 +46,9 @@ export async function Trail({ locale, items }: { locale: Locale; items: TrailIte
 									{item.label}
 								</span>
 							) : (
-								<a href={path} className={crumb}>
+								<Link href={item.href} className={crumb}>
 									{item.label}
-								</a>
+								</Link>
 							)}
 							<ChevronRightIcon className="size-4 text-ink-muted group-last:hidden" />
 						</li>

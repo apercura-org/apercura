@@ -112,7 +112,7 @@ const ROW_REM = 2.75;
 /**
  * The practice's week, set like a timetable: one column per day, one ruled row per step, the
  * opening hours on white and the rest on Paper Shade. Entries are printed over the cells they
- * cover: booked appointments stamped violet, requests in a dashed box, blocks solid ink, holds
+ * cover: booked appointments stamped teal, requests in a dashed box, blocks solid ink, holds
  * (someone is booking) dashed and muted. A ruled "now" marker crosses today's column.
  *
  * Keyboard (ARIA grid, roving focus): arrows move by time and by day, Home and End jump to

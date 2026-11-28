@@ -67,15 +67,8 @@ test("an unclaimed page says what claiming gives, and offers the claim, the cont
 }) => {
 	await resetPractitioner(UNCLAIMED.rpps);
 	await page.goto(`/fr/praticien/${UNCLAIMED.slug}`);
-	const block = page.getByRole("region", { name: "C’est vous ?" });
-	await expect(block).toBeVisible();
-	for (const benefit of [
-		"gratuit, sans abonnement ni engagement ;",
-		"les statistiques de consultation de votre page ;",
-		"un kit de partage : lien, QR code et affiche.",
-	]) {
-		await expect(block.getByRole("listitem").filter({ hasText: benefit })).toBeVisible();
-	}
+	const block = page.getByRole("complementary", { name: "À propos de cette page" });
+	await expect(block).toContainText("C’est vous ?");
 	await expect(block.getByRole("link", { name: "Revendiquer cette page" })).toHaveAttribute(
 		"href",
 		`/fr/pro/revendiquer?rpps=${UNCLAIMED.rpps}`,
@@ -84,9 +77,7 @@ test("an unclaimed page says what claiming gives, and offers the claim, the cont
 		block.getByRole("link", { name: "Pas de carte CPS ? Contactez-nous" }),
 	).toHaveAttribute("href", `/fr/praticien/${UNCLAIMED.slug}/c-est-moi`);
 	await expect(
-		block.getByRole("link", {
-			name: "Vous êtes le titulaire de cette page et ne souhaitez pas apparaître publiquement ? C’est ici",
-		}),
+		block.getByRole("link", { name: "Demander le retrait de cette page" }),
 	).toHaveAttribute("href", `/fr/praticien/${UNCLAIMED.slug}/retrait`);
 	// No beacon on an unclaimed page: it keeps no statistics.
 	const beacons: string[] = [];
@@ -101,7 +92,7 @@ test("an unclaimed page says what claiming gives, and offers the claim, the cont
 	await capture(page, "owner-unclaimed-block", block);
 
 	// The opt-out is reachable from the keyboard, then opens the GDPR objection form.
-	const optOut = block.getByRole("link", { name: /ne souhaitez pas apparaître publiquement/ });
+	const optOut = block.getByRole("link", { name: "Demander le retrait de cette page" });
 	await optOut.focus();
 	await page.keyboard.press("Enter");
 	await expect(
@@ -245,20 +236,20 @@ test("a claimed page counts its views without cookies and keeps the opt-out", as
 	const visitor = await visitorContext.newPage();
 	const beacon = visitor.waitForRequest((req) => req.url().includes(`/api/page-views/${ownedId}`));
 	await visitor.goto(`/fr/praticien/${OWNED.slug}`);
-	const block = visitor.getByRole("region", { name: "Page gérée par le praticien" });
-	await expect(block).toBeVisible();
+	const block = visitor.getByRole("complementary", { name: "À propos de cette page" });
+	await expect(block).toContainText("Le praticien a revendiqué cette page");
 	const sent = await beacon;
 	expect(sent.method()).toBe("POST");
 	expect(sent.postData() ?? "").toBe("");
 	expect(await sent.headerValue("cookie")).toBeNull();
 	await expect(
-		block.getByRole("link", { name: /ne souhaitez pas apparaître publiquement/ }),
+		block.getByRole("link", { name: "Demander le retrait de cette page" }),
 	).toHaveAttribute("href", `/fr/praticien/${OWNED.slug}/retrait`);
 	await expectNoAxeViolations(visitor);
 	await capture(visitor, "owner-claimed-block", block);
 
 	// A claimed page is removed by its owner, from the editor: the opt-out says so.
-	await block.getByRole("link", { name: /ne souhaitez pas apparaître publiquement/ }).click();
+	await block.getByRole("link", { name: "Demander le retrait de cette page" }).click();
 	await expect(visitor.getByText("Cette page est gérée par son praticien")).toBeVisible();
 	await expect(
 		visitor.getByRole("link", { name: "Retirer ma page depuis mon espace praticien" }),

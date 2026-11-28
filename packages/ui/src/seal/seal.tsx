@@ -4,7 +4,7 @@ import { bandPath, type SealSpec, sealSpec, ticksPath } from "./seal-spec";
 export interface SealProps {
 	/** RPPS number the seal is derived from. */
 	rpps: string;
-	/** Verified pages print the outer ring in stamp violet. */
+	/** Verified pages print the outer ring in stamp teal. */
 	verified?: boolean;
 	/** Rendered size in CSS pixels. */
 	size?: number;

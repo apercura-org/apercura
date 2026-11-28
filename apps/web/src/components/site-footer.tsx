@@ -19,30 +19,23 @@ const FOOTER_LINKS = [
 ] as const satisfies readonly { href: Href; key: string }[];
 
 const footerLink =
-	"inline-flex min-h-11 items-center text-meta text-ink underline decoration-field-edge decoration-1 underline-offset-[0.25em] hover:decoration-ink";
+	"inline-flex min-h-11 items-center text-meta text-ink-muted underline decoration-1 underline-offset-[0.25em] hover:text-ink";
 
 /**
- * The foot of the form, opened by a hairline: the commitments that hold for every page, the
- * site's pages, the theme.
+ * The foot of every page, one muted block: what holds for every page, the site's pages in one
+ * wrapped row, the licence and the theme.
  */
 export async function SiteFooter({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "Site" });
 	return (
-		<footer className="surface-paper rule-t mt-auto">
-			<div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8">
-				<div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-					<div className="flex flex-col gap-1">
-						<p className="type-wordmark">{t("wordmark")}</p>
-						<p className="text-meta text-ink-muted">{t("footer.free")}</p>
-						<p className="text-meta text-ink-muted">{t("footer.noAds")}</p>
-					</div>
-					<a href={LINKS.repository} className={footerLink}>
-						{t("footer.license")}
-						<span className="sr-only"> ({t("externalLink")})</span>
-					</a>
-				</div>
-				<nav aria-label={t("footerNav.label")} className="border-t border-rule-soft pt-4">
-					<ul className="grid grid-cols-1 gap-x-6 min-[420px]:grid-cols-2 md:flex md:flex-wrap">
+		<footer className="surface-paper mt-auto">
+			<div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-16 pb-10 sm:px-8">
+				<p className="text-meta text-ink-muted">
+					<span className="font-semibold text-ink">{t("wordmark")}</span> · {t("footer.free")}{" "}
+					{t("footer.noAds")}
+				</p>
+				<nav aria-label={t("footerNav.label")}>
+					<ul className="flex flex-wrap gap-x-6">
 						{FOOTER_LINKS.filter(
 							// The guides are French articles: France's pages only.
 							(item) => item.href !== "/guides" || marketOf(locale) === "FR",
@@ -59,12 +52,17 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
 								{t("footerNav.international")}
 							</a>
 						</li>
+						<li>
+							<a href={LINKS.repository} className={footerLink}>
+								{t("footer.license")}
+								<span className="sr-only"> ({t("externalLink")})</span>
+							</a>
+						</li>
 					</ul>
 				</nav>
 				<ThemeSwitch
 					label={t("theme.label")}
 					names={{ light: t("theme.light"), dark: t("theme.dark"), system: t("theme.system") }}
-					className="border-t border-rule-soft pt-4"
 				/>
 			</div>
 		</footer>

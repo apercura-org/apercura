@@ -75,7 +75,7 @@ const GRID_KEYS = new Set<string>([
 /**
  * Each day of slots is one unbroken row, like a step sequencer. A ruled "now"
  * marker moves through today's row; past slots close as it passes. Selecting
- * a slot stamps it in violet. Keyboard: arrows move, Home/End jump within a
+ * a slot stamps it in teal. Keyboard: arrows move, Home/End jump within a
  * day, Page Up/Down jump to the first/last day, Enter or Space stamps.
  */
 export function SlotPicker({

@@ -4,7 +4,7 @@ import { buttonStyles } from "@apercura/ui";
 import { describe, expect, it } from "vitest";
 
 /*
- * The Stamp Law (DESIGN.md): violet means an action that moves the visitor forward, a verified
+ * The Stamp Law (DESIGN.md): teal means an action that moves the visitor forward, a verified
  * page or a booked slot. Buttons default to ink, so every stamp is written out on purpose, and
  * no stamped button may carry a step back, a cancellation or a removal.
  */
@@ -45,7 +45,7 @@ function stampedLabels(): { where: string; keys: string[] }[] {
 const BACKWARD = /cancel|remove|delete|pause|suspend|reject|refuse|decline|withdraw|signOut|back/i;
 
 describe("the Stamp Law", () => {
-	it("defaults buttons to ink, so violet is always deliberate", () => {
+	it("defaults buttons to ink, so teal is always deliberate", () => {
 		expect(buttonStyles()).toContain("border-ink");
 		expect(buttonStyles()).not.toContain("bg-stamp");
 	});

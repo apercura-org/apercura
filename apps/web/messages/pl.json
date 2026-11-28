@@ -157,7 +157,7 @@
 		"status": "W budowie.",
 		"market": {
 			"listingsHeading": "Według rodzaju",
-			"placesHeading": "Według województwa"
+			"moreListings": "Pokaż więcej"
 		}
 	},
 	"SearchPage": {
@@ -229,6 +229,7 @@
 			"verified": "Uzupełniona przez placówkę, której przejęcie strony zostało zweryfikowane."
 		},
 		"notProvided": "Nie podano",
+		"notProvidedList": "Nie podano: {fields}",
 		"fields": {
 			"profession": "Rodzaj placówki",
 			"specialty": "Specjalność",
@@ -348,23 +349,12 @@
 		},
 		"claim": {
 			"heading": "To Twoja placówka?",
-			"body": "Ta strona powstała na podstawie otwartych danych RPWDL. Przejmij ją, aby ją sprawdzić i uzupełnić:",
-			"link": "Przejmij tę stronę",
-			"claimedHeading": "Stronę prowadzi placówka",
+			"line": "<link>Przejmij tę stronę</link>, bezpłatnie.",
 			"claimedBody": "Placówka przejęła tę stronę: jej wniosek został zweryfikowany i to ona uzupełnia stronę.",
-			"benefits": [
-				"bezpłatnie, bez abonamentu i bez zobowiązań;",
-				"zdjęcie, godziny otwarcia i języki, w których przyjmujecie pacjentów;",
-				"strona internetowa i informacje o dostępności;",
-				"statystyki odwiedzin strony;",
-				"materiały do udostępniania: link, kod QR i plakat."
-			],
 			"contactLink": "Nie masz pod ręką dokumentu? Napisz do nas",
-			"optOutLink": "Ta strona dotyczy Ciebie i nie chcesz być wymieniony publicznie? Zacznij tutaj"
+			"optOutShort": "Poproś o usunięcie tej strony"
 		},
 		"report": {
-			"heading": "Coś się nie zgadza?",
-			"body": "Jeśli adres, telefon lub nazwa są nieprawidłowe, napisz nam, jak je poprawić.",
 			"link": "Zgłoś błąd"
 		},
 		"ring": {
@@ -2170,5 +2160,15 @@
 			"searchResults": "Wyniki wyszukiwania",
 			"selectionCleared": "Wyczyszczono: {label}"
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Ta strona powstała na podstawie otwartych danych RPWDL. Przejmij ją, aby ją sprawdzić i uzupełnić:",
+		"benefits": [
+			"bezpłatnie, bez abonamentu i bez zobowiązań;",
+			"zdjęcie, godziny otwarcia i języki, w których przyjmujecie pacjentów;",
+			"strona internetowa i informacje o dostępności;",
+			"statystyki odwiedzin strony;",
+			"materiały do udostępniania: link, kod QR i plakat."
+		]
 	}
 }

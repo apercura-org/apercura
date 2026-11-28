@@ -12,7 +12,7 @@ description: The open directory and free booking tool for every registered healt
 
 Every registered practitioner already has a page, filled in from the national register. The page answers one question first: what can I do next? Patients arrive worried, on a phone, often older; practitioners are busy and wary of platforms. The interface is calm, dense where it has to be, and honest about what it does not know.
 
-Astryx draws the interface: density, surfaces, cards, elevation, control states. Apercura adds only its brand: the violet accent, the Allo typeface, the practitioner stamp, the seal, and its honesty conventions. When Astryx already has an answer, we use it as it comes.
+Astryx draws the interface: density, surfaces, cards, elevation, control states. Apercura adds only its brand: the teal accent, the Allo typeface, the practitioner stamp, the seal, and its honesty conventions. When Astryx already has an answer, we use it as it comes.
 
 Apercura is a public-interest project, not a government service: no Marianne, no tricolour, no DSFR component. It does not imitate Doctolib: no bright blue, no cards over stock photos, no ratings.
 
@@ -20,7 +20,7 @@ Apercura is a public-interest project, not a government service: no Marianne, no
 
 ## Tokens
 
-`packages/ui/src/astryx/apercura.ts` is the only source of colour, radius, type and motion. It is a `defineTheme` on Astryx's Neutral theme, generated from three `themePalette` seeds: the accent (violet), a cool neutral, and the danger red. `bun run --cwd packages/ui theme:build` writes the built theme to `packages/ui/src/astryx/built/` (generated, never edited); `theme:check`, run by the package's tests, fails when it is stale.
+`packages/ui/src/astryx/apercura.ts` is the only source of colour, radius, type and motion. It is a `defineTheme` on Astryx's Neutral theme, generated from three `themePalette` seeds: the accent (teal), a cool neutral, and the danger red. `bun run --cwd packages/ui theme:build` writes the built theme to `packages/ui/src/astryx/built/` (generated, never edited); `theme:check`, run by the package's tests, fails when it is stale.
 
 Values are read from `apercura.ts`, the built theme, or Astryx's docs (`cd packages/ui && bunx astryx docs tokens`). They are never copied into this file or any other doc.
 
@@ -70,21 +70,23 @@ The symbol ("Pin a") is a round tile with one sharp corner, a map pin tipped ont
 
 ## Layout
 
-- One centred column, `max-width: 72rem`. Grey page body, white surfaces and cards.
+- One centred column, `max-width: 72rem`, on one ground: the surface (white, deep graphite in dark). No card per section: whitespace and a heading set sections apart, never boxes or rules.
+- **Rhythm** (`apps/web/src/lib/rhythm.ts`), on Astryx's 4 px spacing scale: 8 within a group, 16 between related items, 24 to 32 between blocks, 48 to 64 between sections. A heading sits closer to its content than a section to the next. One left edge: the column's gutters.
+- **Type** carries the hierarchy, in few sizes: the page title, the section title, 18 px body, small muted print.
 - The shell (header, footer, pro area) is built from Astryx's layout primitives (`Layout`, `LayoutHeader`, `LayoutContent`, `LayoutFooter`, `TopNav`, `SideNav` for the pro area), not hand-made boxes.
 - The header holds the logo, "Professionnels de santé", then the country menu and the language menu: two separate choices, the market and the language. On a phone the two menus take a second row.
 - Every target is at least 44 px (52 px for large controls such as the search); the layout survives 400 % zoom.
 
 ### Page patterns
 
-- **Practitioner page.** The stamp, then the next-step card first. Then one card per place of practice: name, address, the phone as a button, and one "Itinéraire" menu instead of three buttons. Then the facts as rows. Then a quiet "Vous êtes ce professionnel ?" card. From 1024 px the next-step card is sticky in the side column.
+- **Practitioner page.** The stamp, then the next step first: the page's one contained block (a card with a border, no shadow), sticky in the side column from 1024 px. Then the places of practice, unboxed: name, address, the phone as a `tel:` link, the establishment, one quiet "Itinéraire" menu (three plain links without JavaScript) and a small map. Then the facts, label over value, spaced, not ruled, with one consolidated sources note under them. Then one quiet line for the practitioner ("C’est vous ? Revendiquer cette page") and small muted links. Related pages are plain link lists.
 - **Listing.** Narrowing first (commune, filters), at the top. Then the results as list items, each with its next action on the right. Search results follow the same pattern.
-- **Home.** One template for every market (`apps/web/src/app/[locale]/page.tsx`). Search first. Then a short set of specialities with a link to all of them. The sample stamps (`apps/web/src/lib/home-samples.ts`) are not repeated on mobile. A section with nothing to show is left out, heading and all.
+- **Home.** One template for every market (`apps/web/src/app/[locale]/page.tsx`). The title, one line, and the search: the page's one contained block. Then a short set of specialities as plain links, the rest behind a disclosure, and the directory by place. One sample stamp beside what every page is, the commitments as a plain list, the registry figures on one line with their source and date, one line for practitioners. A section with nothing to show is left out, heading and all.
 
 ## Elevation and shape
 
-- **Astryx's elevation scale.** Surfaces sit on the grey body; cards and overlays take the theme's shadows. Nothing invents its own shadow.
-- **Cards for discrete objects only**, as Astryx intends: things that mean something on their own. On a practitioner page, the next-step card is the one elevated card. Each place of practice is a card. A result in search or a listing may be a card or a list item.
+- **Astryx's elevation scale.** Overlays (menus, dialogs) take the theme's shadows. The one contained block of a page is a card with a border and no shadow. Nothing invents its own shadow.
+- **At most one container per page**: the next step on a practitioner's page, the search on the home. Everything else is separated by whitespace. A result in search or a listing is a list item.
 - **Dense data is rows**: Astryx `Table` or `List`, never a grid of cards.
 - **Corners** come from the theme's radii. The stamp keeps its own.
 
@@ -103,7 +105,7 @@ Astryx components are used as they come, through thin wrappers in `packages/ui/s
 
 Apercura's own pieces:
 
-- **Stamp** (`packages/ui/src/domain/stamp.tsx`, `.stamp` in `theme.css`). The practitioner's page as a stamp: name, profession, address, a foot with the register number and the state in words. The face text is ink; the violet is its rule and its state label. Three states: outlined while unclaimed, solid once verified, a dashed rule over a faint hatch while a claim is checked.
+- **Stamp** (`packages/ui/src/domain/stamp.tsx`, `.stamp` in `theme.css`). The practitioner's page as a stamp: name, profession, address, a foot with the register number and the state in words. The face text is ink; the teal is its rule and its state label. Three states: outlined while unclaimed, solid once verified, a dashed rule over a faint hatch while a claim is checked.
 - **Seal** (`packages/ui/src/seal/seal.tsx`). The deterministic engraved mark derived from the register number, the placeholder portrait. Line work in the text colour, the outer ring in the accent on a verified page. Decorative (`aria-hidden`).
 - **SlotPicker** (`packages/ui/src/domain/slot-picker.tsx`). One row of slots per day; the booked slot is the accent with a tick; past slots are muted, taken slots struck through.
 - **WeekGrid** (`packages/ui/src/domain/week-grid.tsx`). The agenda: one column per day, closed hours under the closed hatch, entries as tiles; confirmed entries take the accent.
@@ -115,8 +117,8 @@ Apercura's own pieces:
 
 ## Honesty conventions
 
-- An empty field says "— Non renseigné"; it never disappears. Several empty fields of one block may fold into one line: "Non renseigné : horaires, langues…".
-- Every block of facts carries its source and date underneath.
+- An empty field never disappears: the empty fields of a block are named together on one muted line under it ("Non renseigné : Horaires, Langues parlées"), from the data.
+- The facts carry their sources and date: one consolidated note under them, each source named, with its attribution where its licence asks for it.
 - No ratings, no ranking, no promotional badges.
 - No invented figures: registry counts come with their source and date.
 - Examples use synthetic, obviously fictitious data ("Dr Exemple Martin", RPPS 10000000009).
@@ -139,7 +141,7 @@ WCAG 2.2 AA and RGAA 4.1 in both themes.
 
 - Let Astryx draw: its surfaces, cards, elevation and control states, as they come.
 - Say what is missing and what the patient can do next, in every state.
-- Keep one primary button per view, and keep the accent for the next step, verified, booked and focus.
+- Keep one primary button per page, the visitor's next step; everything else is a text link, and keep the accent for the next step, verified, booked and focus.
 - Use tabular figures for every number that lines up.
 - Keep body text at 18 px or more on patient surfaces and targets at 44 px.
 - Check a new surface in light and dark, and keep what is printed or scanned light.

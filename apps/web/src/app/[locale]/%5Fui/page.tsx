@@ -1,12 +1,15 @@
 import {
-	ActionBlock,
+	ActionButton,
 	BookletSearch,
+	BuildingIcon,
 	FieldList,
 	FieldRow,
 	MapView,
+	NextStep,
+	PhoneIcon,
+	Place,
 	ProvenanceNote,
 	Seal,
-	SiteCard,
 	SkeletonText,
 } from "@apercura/ui";
 import { contrastRatio, paletteHex } from "@apercura/ui/tokens";
@@ -187,38 +190,61 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/_ui">
 							<div className="flex flex-col gap-3">
 								<h3 className="type-subtitle">{t("domain.actions")}</h3>
 								<div className="grid gap-6 md:grid-cols-2">
-									<ActionBlock
+									<NextStep
 										headingLevel={4}
 										kind="book"
 										title={tPage("action.title")}
 										statement={tPage("action.book.statement")}
-										actionLabel={tPage("action.book.label")}
-										href="#g-domain"
+										action={
+											<ActionButton
+												href="#g-domain"
+												label={tPage("action.book.label")}
+												variant="primary"
+												size="lg"
+												width="100%"
+											/>
+										}
 									/>
-									<ActionBlock
+									<NextStep
 										headingLevel={4}
 										kind="call"
 										title={tPage("action.title")}
 										statement={tPage("action.call.statement")}
-										actionLabel={tPage("action.call.label", { phone: SAMPLE_SITE.phoneDisplay })}
-										phone={SAMPLE_SITE.phone}
+										action={
+											<ActionButton
+												href={`tel:${SAMPLE_SITE.phone}`}
+												label={tPage("action.call.label", { phone: SAMPLE_SITE.phoneDisplay })}
+												icon={<PhoneIcon />}
+												variant="primary"
+												size="lg"
+												width="100%"
+											/>
+										}
 									/>
-									<ActionBlock
+									<NextStep
 										headingLevel={4}
 										kind="establishment"
 										title={tPage("action.title")}
 										statement={tPage("action.establishment.statement", {
 											establishment: SAMPLE_SITE.establishment,
 										})}
-										actionLabel={tPage("action.establishment.label", {
-											establishment: SAMPLE_SITE.establishment,
-										})}
-										href={SAMPLE_SITE.establishmentUrl}
-										externalLabel={tSite("externalLink")}
+										action={
+											<ActionButton
+												href={SAMPLE_SITE.establishmentUrl}
+												label={tPage("action.establishment.label", {
+													establishment: SAMPLE_SITE.establishment,
+												})}
+												icon={<BuildingIcon />}
+												variant="primary"
+												size="lg"
+												width="100%"
+											/>
+										}
 									/>
-									<ActionBlock
+									<NextStep
 										headingLevel={4}
 										kind="locum"
+										isNotice
 										title={tPage("action.title")}
 										statement={tPage("action.locum.statement")}
 										hint={tPage("action.locum.hint")}
@@ -236,14 +262,16 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/_ui">
 							<div className="grid gap-8 md:grid-cols-2">
 								<div className="flex flex-col gap-3">
 									<h3 className="type-subtitle">{t("domain.site")}</h3>
-									<SiteCard
+									<Place
 										headingLevel={4}
 										name={SAMPLE_SITE.name}
 										address={[...SAMPLE_SITE.address]}
-										coordinates={SAMPLE_SITE.coordinates}
-										directionsLabel={tPage("directions")}
-										providers={providers}
-										externalLabel={tSite("externalLink")}
+										directions={{
+											coordinates: SAMPLE_SITE.coordinates,
+											label: tPage("directions"),
+											providers,
+											externalLabel: tSite("externalLink"),
+										}}
 									/>
 								</div>
 								<div className="flex flex-col gap-3">

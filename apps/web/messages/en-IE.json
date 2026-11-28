@@ -61,8 +61,7 @@
 		},
 		"tagline": "The open directory of health facilities in Ireland.",
 		"market": {
-			"listingsHeading": "By type of facility",
-			"placesHeading": "By county"
+			"listingsHeading": "By type of facility"
 		},
 		"specimen": {
 			"heading": "Every facility already has a page",
@@ -105,20 +104,8 @@
 		},
 		"claim": {
 			"heading": "Is this your facility?",
-			"body": "This page is built from Ireland's public registers. Claim it to check and complete it:",
-			"claimedHeading": "Page managed by the facility",
 			"claimedBody": "The facility has claimed this page: its claim was verified, and it completes the page.",
-			"contactLink": "No document to hand? Contact us",
-			"benefits": [
-				"free, with no subscription or commitment;",
-				"your photo, your opening hours and the languages spoken;",
-				"your website and accessibility details;",
-				"statistics on who views your page;",
-				"a share kit: link, QR code and poster."
-			]
-		},
-		"report": {
-			"body": "If an address, a phone number or a name is wrong, tell us how to correct it."
+			"contactLink": "No document to hand? Contact us"
 		},
 		"ring": {
 			"heading": "Other facilities: {occupation} in {place}"
@@ -261,5 +248,15 @@
 				"registryNote": "Something wrong? The lasting fix is made at the source, with the PSI, HIQA or the HSE, whichever publishes the list; the page follows at the next import. You can hide an address or add one in the page editor."
 			}
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "This page is built from Ireland's public registers. Claim it to check and complete it:",
+		"benefits": [
+			"free, with no subscription or commitment;",
+			"your photo, your opening hours and the languages spoken;",
+			"your website and accessibility details;",
+			"statistics on who views your page;",
+			"a share kit: link, QR code and poster."
+		]
 	}
 }

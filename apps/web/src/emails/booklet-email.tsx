@@ -1,6 +1,6 @@
 /**
  * Email layout in the booklet world: a white running head closed by a hairline,
- * white paper, graphite type and a single muted violet stamp for the action.
+ * white paper, graphite type and a single muted teal stamp for the action.
  * Email clients ignore stylesheets and custom fonts, so styles are inline and
  * the faces fall back to Arial.
  */
@@ -135,7 +135,7 @@ export function EmailParagraph({ children, muted }: { children: ReactNode; muted
 	);
 }
 
-/** The stamp: muted violet fill, a hairline white inner frame, sentence-case label. */
+/** The stamp: muted teal fill, a hairline white inner frame, sentence-case label. */
 export function EmailStamp({ href, children }: { href: string; children: ReactNode }) {
 	return (
 		<Button

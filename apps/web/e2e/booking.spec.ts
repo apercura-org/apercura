@@ -43,7 +43,11 @@ test("the action block shows the next free time and keeps the page cacheable", a
 		"href",
 		"?rdv=1",
 	);
-	await expect(block.getByRole("link", { name: /^Ou appelez le/ })).toBeVisible();
+	// The phone stays a second way to book, a secondary button under the primary one.
+	await expect(block.getByRole("link", { name: /^Appeler le / })).toHaveAttribute(
+		"href",
+		/^tel:\+/,
+	);
 });
 
 test("a patient books in the panel and downloads the .ics", async ({ page }) => {

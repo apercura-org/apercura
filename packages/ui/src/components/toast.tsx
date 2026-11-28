@@ -10,7 +10,7 @@ import { cn } from "../recipes";
 export interface ToastContent {
 	title: string;
 	description?: string;
-	/** `booked` is stamped violet, `error` is ink red, `info` is plain ink. */
+	/** `booked` is stamped teal, `error` is ink red, `info` is plain ink. */
 	tone?: "info" | "booked" | "error";
 }
 

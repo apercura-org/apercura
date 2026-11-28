@@ -1,4 +1,4 @@
-import { BookletSearch, tableStyles } from "@apercura/ui";
+import { BookletSearch, CheckIcon, tableStyles } from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -99,6 +99,18 @@ export default async function ProPage({ params }: PageProps<"/[locale]/pro">) {
 								))}
 							</tbody>
 						</table>
+						{/* What claiming gives, told here rather than on every practitioner's page. */}
+						<div className="flex max-w-[65ch] flex-col gap-2">
+							<p className="text-body text-ink">{t("benefitsIntro")}</p>
+							<ul className="flex flex-col gap-1.5">
+								{(t.raw("benefits") as string[]).map((benefit) => (
+									<li key={benefit} className="flex items-baseline gap-2 text-body text-ink">
+										<CheckIcon className="size-4 shrink-0 translate-y-0.5" />
+										<span>{benefit}</span>
+									</li>
+								))}
+							</ul>
+						</div>
 					</section>
 
 					<section aria-labelledby="sample-heading" className="flex flex-col gap-5">

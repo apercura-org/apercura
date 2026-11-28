@@ -156,7 +156,7 @@
 		"status": "Under arbeid.",
 		"market": {
 			"listingsHeading": "Etter type virksomhet",
-			"placesHeading": "Etter fylke"
+			"moreListings": "Vis flere"
 		}
 	},
 	"SearchPage": {
@@ -228,6 +228,7 @@
 			"verified": "Fullført av virksomheten, etter at overtakelsen ble kontrollert."
 		},
 		"notProvided": "Ikke oppgitt",
+		"notProvidedList": "Ikke oppgitt: {fields}",
 		"fields": {
 			"profession": "Type virksomhet",
 			"specialty": "Spesialitet",
@@ -351,23 +352,12 @@
 		},
 		"claim": {
 			"heading": "Er dette virksomheten deres?",
-			"body": "Denne siden er bygget på Enhetsregisterets åpne data. Overta den for å kontrollere og fullføre den:",
-			"link": "Overta denne siden",
-			"claimedHeading": "Siden forvaltes av virksomheten",
+			"line": "<link>Overta denne siden</link>, gratis.",
 			"claimedBody": "Virksomheten har overtatt denne siden: overtakelsen ble kontrollert, og virksomheten fullfører siden selv.",
-			"benefits": [
-				"gratis, uten abonnement eller binding;",
-				"bilde, åpningstider og språk;",
-				"en presentasjon av virksomheten;",
-				"statistikk over hvem som ser siden;",
-				"et delingssett: lenke, QR-kode og plakat."
-			],
 			"contactLink": "Får dere ikke overtatt siden? Kontakt oss",
-			"optOutLink": "Gjelder siden dere, og vil dere heller ikke vises offentlig? Start her"
+			"optOutShort": "Be om at siden fjernes"
 		},
 		"report": {
-			"heading": "Noe feil?",
-			"body": "Hvis en adresse, et telefonnummer eller et navn er feil, si fra hvordan det skal rettes.",
 			"link": "Meld fra om en feil"
 		},
 		"ring": {
@@ -1503,5 +1493,15 @@
 			"searchResults": "Søkeresultater",
 			"selectionCleared": "{label} tømt"
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Denne siden er bygget på Enhetsregisterets åpne data. Overta den for å kontrollere og fullføre den:",
+		"benefits": [
+			"gratis, uten abonnement eller binding;",
+			"bilde, åpningstider og språk;",
+			"en presentasjon av virksomheten;",
+			"statistikk over hvem som ser siden;",
+			"et delingssett: lenke, QR-kode og plakat."
+		]
 	}
 }

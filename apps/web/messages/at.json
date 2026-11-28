@@ -54,9 +54,7 @@
 			"heading": "Sind Sie Ärztin oder Arzt?"
 		},
 		"tagline": "Das offene Verzeichnis der Ärztinnen und Ärzte in Österreich.",
-		"market": {
-			"placesHeading": "Nach Bundesland"
-		},
+		"market": {},
 		"specimen": {
 			"heading": "Jede Ärztin und jeder Arzt hat bereits eine Seite",
 			"intro": "So sieht eine Seite aus, wie die offenen Ärztelisten der Länder sie befüllen, bevor die Ärztin oder der Arzt sie beansprucht: Bekannte Felder sind ausgefüllt, bei den anderen steht klar, dass sie nicht angegeben sind."
@@ -88,17 +86,8 @@
 			"callNotYetOpen": "In Österreich bietet Apercura keine Online-Terminbuchung an. Um einen Termin zu vereinbaren, rufen Sie die Ordination an."
 		},
 		"claim": {
-			"body": "Diese Seite basiert auf den offenen Ärztelisten der Länder. Beanspruchen Sie sie, um sie zu prüfen und zu vervollständigen:",
-			"claimedHeading": "Von der Ärztin oder dem Arzt verwaltete Seite",
 			"claimedBody": "Die Ärztin oder der Arzt hat diese Seite beansprucht; die Identität wurde geprüft, und die Seite wird selbst vervollständigt.",
-			"contactLink": "Fragen zur Beanspruchung? Kontaktieren Sie uns",
-			"benefits": [
-				"kostenlos, ohne Abonnement und ohne Verpflichtung;",
-				"Ihr Foto, Ihre Honorare und die gesprochenen Sprachen;",
-				"Ihre Ordinationszeiten und ein Text über Ihre Ordination;",
-				"Statistiken zu den Aufrufen Ihrer Seite;",
-				"ein Teilen-Paket: Link, QR-Code und Aushang."
-			]
+			"contactLink": "Fragen zur Beanspruchung? Kontaktieren Sie uns"
 		},
 		"ring": {
 			"heading": "Weitere Ärztinnen und Ärzte: {occupation} in {place}"
@@ -238,5 +227,15 @@
 				"registryNote": "Etwas ist falsch? Die dauerhafte Berichtigung erfolgt über Ihre Ärztekammer oder Zahnärztekammer, die die Liste aktualisiert; die Seite übernimmt dies beim nächsten wöchentlichen Import. Im Seiten-Editor können Sie einen Ort ausblenden oder hinzufügen."
 			}
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Diese Seite basiert auf den offenen Ärztelisten der Länder. Beanspruchen Sie sie, um sie zu prüfen und zu vervollständigen:",
+		"benefits": [
+			"kostenlos, ohne Abonnement und ohne Verpflichtung;",
+			"Ihr Foto, Ihre Honorare und die gesprochenen Sprachen;",
+			"Ihre Ordinationszeiten und ein Text über Ihre Ordination;",
+			"Statistiken zu den Aufrufen Ihrer Seite;",
+			"ein Teilen-Paket: Link, QR-Code und Aushang."
+		]
 	}
 }

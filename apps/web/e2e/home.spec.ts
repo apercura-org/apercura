@@ -33,11 +33,10 @@ const HOMES = [
 	"/mt",
 ];
 
-/** The opening's title, then the sections' headings in order. */
+/** The opening's title, then the sections' headings in order: the directory first, after the search. */
 const SECTIONS = [
-	"specimen-heading",
 	"listings-heading",
-	"places-heading",
+	"specimen-heading",
 	"pillars-heading",
 	"registry-heading",
 	"pro-heading",
@@ -51,11 +50,10 @@ for (const path of HOMES) {
 		expect(
 			await page.locator("main h2").evaluateAll((items) => items.map((item) => item.id)),
 		).toEqual(SECTIONS);
-		// The opening's sample stamps, one per state of a page, and the specimen page below.
-		await expect(page.locator('ul[aria-labelledby="sample-stamps"] > li')).toHaveCount(3);
-		await expect(page.locator('section[aria-labelledby="specimen-heading"] article')).toHaveCount(
-			1,
-		);
+		// One sample stamp, beside what every page is.
+		await expect(
+			page.locator('section[aria-labelledby="specimen-heading"] figure .stamp'),
+		).toHaveCount(1);
 		// Four commitments everywhere, none naming a hosting regime or place.
 		await expect(page.locator('section[aria-labelledby="pillars-heading"] li')).toHaveCount(4);
 		await expect(page.locator('section[aria-labelledby="pillars-heading"]')).not.toContainText(

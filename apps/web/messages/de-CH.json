@@ -59,8 +59,7 @@
 		},
 		"tagline": "Das offene Verzeichnis der Gesundheitseinrichtungen der Schweiz.",
 		"market": {
-			"listingsHeading": "Nach Art der Einrichtung",
-			"placesHeading": "Nach Kanton"
+			"listingsHeading": "Nach Art der Einrichtung"
 		},
 		"specimen": {
 			"heading": "Jede Gesundheitseinrichtung hat schon ihre Seite",
@@ -103,20 +102,8 @@
 		},
 		"claim": {
 			"heading": "Ist das Ihre Einrichtung?",
-			"body": "Diese Seite wurde aus den offenen Daten des Bundes und der Kantone erstellt. Beanspruchen Sie sie, um sie zu prüfen und zu ergänzen:",
-			"claimedHeading": "Seite von der Einrichtung verwaltet",
 			"claimedBody": "Die Einrichtung hat diese Seite beansprucht: Ihre Beanspruchung wurde geprüft, und sie ergänzt die Seite selbst.",
-			"contactLink": "Kein Dokument zur Hand? Kontaktieren Sie uns",
-			"benefits": [
-				"kostenlos, ohne Abonnement und ohne Verpflichtung;",
-				"Ihr Foto, Ihre Öffnungszeiten und die gesprochenen Sprachen;",
-				"Ihre Website und die Angaben zur Barrierefreiheit;",
-				"Statistiken zu den Aufrufen Ihrer Seite;",
-				"ein Teilen-Paket: Link, QR-Code und Aushang."
-			]
-		},
-		"report": {
-			"body": "Wenn eine Adresse oder ein Name falsch ist, sagen Sie uns, wie wir sie korrigieren sollen."
+			"contactLink": "Kein Dokument zur Hand? Kontaktieren Sie uns"
 		},
 		"ring": {
 			"heading": "Weitere Einrichtungen: {occupation} in {place}"
@@ -260,5 +247,15 @@
 				"registryNote": "Etwas ist falsch? Die dauerhafte Korrektur erfolgt an der Quelle, beim Bundesamt für Gesundheit oder beim Kanton, der die Liste veröffentlicht; die Seite übernimmt sie beim nächsten Import. Im Seiten-Editor können Sie eine Adresse ausblenden oder hinzufügen."
 			}
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Diese Seite wurde aus den offenen Daten des Bundes und der Kantone erstellt. Beanspruchen Sie sie, um sie zu prüfen und zu ergänzen:",
+		"benefits": [
+			"kostenlos, ohne Abonnement und ohne Verpflichtung;",
+			"Ihr Foto, Ihre Öffnungszeiten und die gesprochenen Sprachen;",
+			"Ihre Website und die Angaben zur Barrierefreiheit;",
+			"Statistiken zu den Aufrufen Ihrer Seite;",
+			"ein Teilen-Paket: Link, QR-Code und Aushang."
+		]
 	}
 }

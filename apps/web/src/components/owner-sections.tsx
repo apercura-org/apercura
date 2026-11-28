@@ -1,5 +1,5 @@
 import { type Fees, feesStated } from "@apercura/core";
-import { FieldList, FieldRow, linkStyles } from "@apercura/ui";
+import { Fact, FactList, Link } from "@apercura/ui";
 import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import type { Accessibility, OwnerContent } from "~/lib/owner-content";
@@ -25,7 +25,7 @@ export function PresentationSection({ bio, headingId }: { bio: string | null; he
 			<h2 id={headingId} className={sectionHeading}>
 				{t("presentationHeading")}
 			</h2>
-			<div className="flex max-w-[65ch] flex-col gap-3 border-t border-rule-soft pt-4">
+			<div className="flex max-w-[65ch] flex-col gap-3">
 				{paragraphs.map((paragraph, index) => (
 					// Paragraph order is the text's own order; index keys are stable here.
 					// biome-ignore lint/suspicious/noArrayIndexKey: static text split
@@ -36,6 +36,12 @@ export function PresentationSection({ bio, headingId }: { bio: string | null; he
 			</div>
 		</section>
 	);
+}
+
+/** The line that names a block's facts not provided ("Not provided: languages, website"). */
+function useMissingLine() {
+	const t = useTranslations("Practitioner");
+	return (fields: string) => t("notProvidedList", { fields });
 }
 
 export function languageList(
@@ -57,7 +63,7 @@ function accessibilityText(
 	].filter(Boolean);
 	if (facts.length === 0 && !value.notes) return null;
 	return (
-		<span className="flex flex-col gap-1 @md:items-end">
+		<span className="flex flex-col gap-1">
 			{facts.length > 0 ? <span>{facts.join(" · ")}</span> : null}
 			{value.notes ? <span className="text-meta text-ink-muted">{value.notes}</span> : null}
 		</span>
@@ -68,49 +74,45 @@ function accessibilityText(
 export function PracticalSection({
 	content,
 	headingId,
-	emptyLabel,
 	externalLabel,
 }: {
 	content: Pick<OwnerContent, "languages" | "accessibility" | "website">;
 	headingId: string;
-	emptyLabel: string;
 	externalLabel: string;
 }) {
 	const t = useTranslations("Profile");
+	const missing = useMissingLine();
 	const website = content.website ? hostOf(content.website) : null;
 	return (
 		<section aria-labelledby={headingId} className="flex flex-col gap-4">
 			<h2 id={headingId} className={sectionHeading}>
 				{t("practicalHeading")}
 			</h2>
-			<FieldList>
-				<FieldRow
+			<FactList missing={missing}>
+				<Fact
 					label={t("fields.languages")}
 					value={languageList(content.languages, (code) => t(`languages.${code}` as never))}
-					emptyLabel={emptyLabel}
 				/>
-				<FieldRow
+				<Fact
 					label={t("fields.accessibility")}
 					value={accessibilityText(content.accessibility, t)}
-					emptyLabel={emptyLabel}
 				/>
-				<FieldRow
+				<Fact
 					label={t("fields.website")}
 					value={
 						content.website && website ? (
-							<a
+							<Link
 								href={content.website}
 								rel="nofollow noopener noreferrer"
-								className={`${linkStyles()} break-all`}
+								externalLabel={externalLabel}
+								className="break-all"
 							>
 								{website}
-								<span className="sr-only"> ({externalLabel})</span>
-							</a>
+							</Link>
 						) : null
 					}
-					emptyLabel={emptyLabel}
 				/>
-			</FieldList>
+			</FactList>
 		</section>
 	);
 }
@@ -150,23 +152,19 @@ export function useFeeAmount() {
 export function FeesSection({
 	content,
 	headingId,
-	emptyLabel,
 	externalLabel,
-	provenance,
 	sectors = true,
 }: {
 	content: Pick<OwnerContent, "billing" | "fees" | "paymentMethods">;
 	headingId: string;
-	emptyLabel: string;
 	externalLabel: string;
-	/** The provenance imprint (source and date), when the page knows it. */
-	provenance?: ReactNode;
 	/** The profession's fees come in sectors (physicians). */
 	sectors?: boolean;
 }) {
 	const t = useTranslations("PractitionerPage");
 	const tProfile = useTranslations("Profile");
 	const tTaxonomy = useTranslations("taxonomy");
+	const missing = useMissingLine();
 	const amount = useFeeAmount();
 	const { billing } = content;
 	const label = (key: string) => (tTaxonomy.has(key as never) ? tTaxonomy(key as never) : null);
@@ -187,16 +185,10 @@ export function FeesSection({
 			<h2 id={headingId} className={sectionHeading}>
 				{t("fees.heading")}
 			</h2>
-			<FieldList>
-				<FieldRow
-					label={sectors ? t("fees.sector") : t("fees.agreement")}
-					value={sector}
-					emptyLabel={emptyLabel}
-				/>
-				{sectors ? (
-					<FieldRow label={t("fees.optam")} value={optam} emptyLabel={emptyLabel} />
-				) : null}
-				<FieldRow
+			<FactList missing={missing}>
+				<Fact label={sectors ? t("fees.sector") : t("fees.agreement")} value={sector} />
+				{sectors ? <Fact label={t("fees.optam")} value={optam} /> : null}
+				<Fact
 					label={t("fees.carteVitale")}
 					value={
 						billing.carteVitale === true
@@ -205,21 +197,19 @@ export function FeesSection({
 								? t("fees.notAccepted")
 								: null
 					}
-					emptyLabel={emptyLabel}
 				/>
 				{fees ? (
 					fees.items.map((item) => (
-						<FieldRow
+						<Fact
 							key={`${item.label}-${item.amount}`}
 							label={item.label}
 							value={<span className="tabular">{amount(item)}</span>}
-							emptyLabel={emptyLabel}
 						/>
 					))
 				) : (
-					<FieldRow label={tProfile("fields.fees")} emptyLabel={emptyLabel} />
+					<Fact label={tProfile("fields.fees")} />
 				)}
-				<FieldRow
+				<Fact
 					label={tProfile("fields.paymentMethods")}
 					value={
 						content.paymentMethods.length > 0
@@ -228,9 +218,8 @@ export function FeesSection({
 									.join(", ")
 							: null
 					}
-					emptyLabel={emptyLabel}
 				/>
-			</FieldList>
+			</FactList>
 			{fees?.note ? <p className="max-w-[65ch] text-meta text-ink">{fees.note}</p> : null}
 			<p className="max-w-[65ch] text-body text-ink">
 				{billing.source === "owner"
@@ -241,13 +230,13 @@ export function FeesSection({
 				{/* Placeholder: replace with the verbatim wording required by the order of
 				    30 May 2018 (art. 5) once the legal review (M6) provides it. */}
 				{sectors ? t("fees.regulatoryNotice") : t("fees.regulatoryNoticeAgreement")}{" "}
-				<a href={AMELI_URL} className={linkStyles()}>
+				{/* No arrow here: it would let the full stop after the link wrap onto a line of its own. */}
+				<Link href={AMELI_URL}>
 					{t("fees.ameliLink")}
 					<span className="sr-only"> ({externalLabel})</span>
-				</a>
+				</Link>
 				.
 			</p>
-			{provenance}
 		</section>
 	);
 }

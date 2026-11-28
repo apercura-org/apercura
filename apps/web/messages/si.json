@@ -157,7 +157,7 @@
 		"status": "V pripravi.",
 		"market": {
 			"listingsHeading": "Po vrsti zdravnika",
-			"placesHeading": "Po statističnih regijah"
+			"moreListings": "Prikaži več"
 		}
 	},
 	"SearchPage": {
@@ -229,6 +229,7 @@
 			"verified": "Dopolnil jo je zdravnik, katerega istovetnost je bila preverjena."
 		},
 		"notProvided": "Ni navedeno",
+		"notProvidedList": "Ni navedeno: {fields}",
 		"fields": {
 			"profession": "Poklic",
 			"specialty": "Specialnost",
@@ -348,23 +349,12 @@
 		},
 		"claim": {
 			"heading": "Ste to vi?",
-			"body": "Ta stran temelji na odprtih podatkih ZZZS. Prevzemite jo, da jo boste lahko preverili in dopolnili:",
-			"link": "Prevzemite to stran",
-			"claimedHeading": "Stran upravlja zdravnik",
+			"line": "<link>Prevzemite to stran</link>, brezplačno.",
 			"claimedBody": "Zdravnik je to stran prevzel: njegova istovetnost je bila preverjena, stran pa dopolnjuje sam.",
-			"benefits": [
-				"brezplačno, brez naročnine in brez obveznosti;",
-				"vaša fotografija in jeziki, ki jih govorite;",
-				"vaš ordinacijski čas in besedilo o vaši ambulanti;",
-				"statistika ogledov vaše strani;",
-				"paket za deljenje: povezava, koda QR in plakat."
-			],
 			"contactLink": "Imate vprašanja o prevzemu? Pišite nam",
-			"optOutLink": "To je vaša stran in ne želite biti javno navedeni? Začnite tukaj"
+			"optOutShort": "Zahtevajte odstranitev te strani"
 		},
 		"report": {
-			"heading": "Je kaj narobe?",
-			"body": "Če sta naslov ali ime napačna, nam sporočite, kako ju popraviti.",
 			"link": "Sporočite napako"
 		},
 		"ring": {
@@ -2087,5 +2077,15 @@
 			"searchResults": "Rezultati iskanja",
 			"selectionCleared": "Počiščeno: {label}"
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Ta stran temelji na odprtih podatkih ZZZS. Prevzemite jo, da jo boste lahko preverili in dopolnili:",
+		"benefits": [
+			"brezplačno, brez naročnine in brez obveznosti;",
+			"vaša fotografija in jeziki, ki jih govorite;",
+			"vaš ordinacijski čas in besedilo o vaši ambulanti;",
+			"statistika ogledov vaše strani;",
+			"paket za deljenje: povezava, koda QR in plakat."
+		]
 	}
 }
