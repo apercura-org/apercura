@@ -135,7 +135,7 @@ function ShortList({
 			{rest.length > 0 ? (
 				<details className="group">
 					<summary
-						className={`${standaloneLink} focus-ring cursor-pointer list-none gap-2 rounded-field text-ink [&::-webkit-details-marker]:hidden`}
+						className={`${standaloneLink} cursor-pointer list-none gap-2 rounded-field text-ink [&::-webkit-details-marker]:hidden`}
 					>
 						<ChevronDownIcon className="size-5 group-open:rotate-180" />
 						{more}

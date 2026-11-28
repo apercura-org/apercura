@@ -82,4 +82,17 @@ export const apercuraTheme = defineTheme({
 		"--focus-outline-offset": "2px",
 		"--focus-outline-color": "var(--focus-ring, var(--color-accent))",
 	},
+	components: {
+		/*
+		 * A button's label wraps instead of being cut short with an ellipsis ("Appeler le
+		 * 01 99 00 01 01" on a phone, at 400 % zoom: WCAG 2.2, 1.4.10): the label breaks onto a
+		 * second line and the button grows from its size's height instead of keeping it.
+		 */
+		button: {
+			base: { whiteSpace: "normal", height: "auto", textAlign: "center" },
+			"size:sm": { minHeight: "var(--size-element-sm)" },
+			"size:md": { minHeight: "var(--size-element-md)" },
+			"size:lg": { minHeight: "var(--size-element-lg)" },
+		},
+	},
 });

@@ -1,5 +1,5 @@
 import { formatPersonName } from "@apercura/core";
-import { Badge, FieldList, FieldRow, linkStyles, Notice } from "@apercura/ui";
+import { Badge, FieldList, FieldRow, Notice } from "@apercura/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -54,7 +54,7 @@ async function Detail({ locale, id }: { locale: Locale; id: string }) {
 	return (
 		<ProShell locale={locale} current={PRO_ROUTES.adminClaims} title={t("claim.title", { name })}>
 			<p>
-				<Link href={PRO_ROUTES.adminClaims} className={linkStyles()}>
+				<Link href={PRO_ROUTES.adminClaims} className="link">
 					{t("claim.back")}
 				</Link>
 			</p>
@@ -89,7 +89,7 @@ async function Detail({ locale, id }: { locale: Locale; id: string }) {
 										? locale
 										: MARKET_LOCALES[practitioner.country as keyof typeof MARKET_LOCALES]
 								}
-								className={`${linkStyles()} tabular`}
+								className="link tabular"
 							>
 								{displayId(practitioner)}
 							</Link>
@@ -177,7 +177,7 @@ async function Detail({ locale, id }: { locale: Locale; id: string }) {
 										href={`/api/admin/claim-documents/${document.id}`}
 										target="_blank"
 										rel="noopener noreferrer"
-										className={`${linkStyles()} inline-flex min-h-11 items-center font-semibold`}
+										className="link inline-flex min-h-11 items-center font-semibold"
 									>
 										{t("claim.openDocument")}
 										<span className="sr-only"> ({t("claim.newTab")})</span>

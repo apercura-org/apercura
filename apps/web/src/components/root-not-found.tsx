@@ -1,4 +1,4 @@
-import { BrandLogo, linkStyles } from "@apercura/ui";
+import { BrandLogo } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { fontVariables } from "~/app/fonts";
@@ -23,7 +23,7 @@ export async function rootNotFoundMetadata(): Promise<Metadata> {
 	return { title: t("metaTitle") };
 }
 
-const row = `${linkStyles()} flex min-h-12 items-center py-2 text-body font-semibold`;
+const row = "link flex min-h-12 items-center py-2 text-body font-semibold";
 
 export async function RootNotFound() {
 	const t = await getTranslations({

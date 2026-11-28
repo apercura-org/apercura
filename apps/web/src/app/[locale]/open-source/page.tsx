@@ -1,4 +1,4 @@
-import { buttonStyles, FieldList, FieldRow, linkStyles } from "@apercura/ui";
+import { buttonClass, FieldList, FieldRow } from "@apercura/ui";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BookletPage } from "~/components/booklet-page";
 import { ExternalLink, InstitutionalCover, ProseSection } from "~/components/institutional";
@@ -59,7 +59,7 @@ export default async function OpenSourcePage({ params }: PageProps<"/[locale]/op
 						<FieldRow
 							label={t("facts.data")}
 							value={
-								<Link href="/donnees" className={linkStyles()}>
+								<Link href="/donnees" className="link">
 									{t("dataValue")}
 								</Link>
 							}
@@ -79,11 +79,7 @@ export default async function OpenSourcePage({ params }: PageProps<"/[locale]/op
 						</h2>
 						<p className="text-body text-ink-muted">{t("cta.body")}</p>
 					</div>
-					<a
-						href={LINKS.repository}
-						rel="noopener noreferrer"
-						className={buttonStyles({ intent: "ink", size: "lg" })}
-					>
+					<a href={LINKS.repository} rel="noopener noreferrer" className={buttonClass("ink", "lg")}>
 						{t("cta.link")}
 						<span className="sr-only"> ({external})</span>
 					</a>

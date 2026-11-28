@@ -6,7 +6,7 @@ import {
 	type BookletComboSection,
 	BookletSearchFrame,
 	BookletSelectField,
-	buttonStyles,
+	buttonClass,
 } from "@apercura/ui";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
@@ -196,7 +196,7 @@ export function SearchForm({
 					<NearMeButton
 						formId={formId}
 						slotId={nearMeSlotId(idPrefix)}
-						className={buttonStyles({ intent: "quiet", size: "md", className: "text-meta" })}
+						className={`${buttonClass("quiet")} text-meta`}
 						labels={{
 							nearMe: tForm("nearMe"),
 							locating: tForm("locating"),

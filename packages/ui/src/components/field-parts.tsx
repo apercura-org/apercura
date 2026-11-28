@@ -1,18 +1,17 @@
 import type { InputHTMLAttributes, LabelHTMLAttributes, ReactNode } from "react";
+import { cn } from "../controls";
 import { AlertIcon } from "../icons";
-import { cn, fieldStyles } from "../recipes";
 
 /*
- * The printed parts of a field, as plain elements: server components use them for the plain
- * GET forms of public pages (no JavaScript), and the fields built on Astryx use them for the
- * hint and the error under their box.
+ * The parts of a field, as plain elements: server components use them for the plain GET forms
+ * of public pages (no JavaScript), and the fields built on Astryx use them for the hint and the
+ * error under their box. Drawn like Astryx's: the label in semibold, the hint in secondary
+ * text, the error in the error ink with its mark.
  */
-
-const styles = fieldStyles();
 
 export function Label({ className, ...props }: LabelHTMLAttributes<HTMLLabelElement>) {
 	// biome-ignore lint/a11y/noLabelWithoutControl: the caller gives `htmlFor`.
-	return <label {...props} className={styles.label({ className })} />;
+	return <label {...props} className={cn("text-meta font-semibold text-ink", className)} />;
 }
 
 export function FieldDescription({
@@ -23,7 +22,7 @@ export function FieldDescription({
 	className?: string;
 	children: ReactNode;
 }) {
-	return <p {...props} className={styles.description({ className })} />;
+	return <p {...props} className={cn("text-meta text-ink-muted", className)} />;
 }
 
 /**
@@ -42,14 +41,17 @@ export function FieldError({
 }) {
 	if (children == null || children === "") return null;
 	return (
-		<p {...props} className={styles.error({ className })}>
+		<p
+			{...props}
+			className={cn("flex items-start gap-1.5 text-meta font-semibold text-error", className)}
+		>
 			<AlertIcon className="mt-[0.15em] size-[1.15em] shrink-0" />
 			<span>{children}</span>
 		</p>
 	);
 }
 
-/** A bare input styled like the inside of a field box, for plain server-rendered forms. */
+/** A bare input drawn like Astryx's text field, for plain server-rendered forms. */
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
-	return <input {...props} className={cn(styles.input(), className)} />;
+	return <input {...props} className={cn("input", className)} />;
 }

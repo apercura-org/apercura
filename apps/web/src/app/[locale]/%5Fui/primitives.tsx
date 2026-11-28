@@ -10,6 +10,12 @@ import {
 	Checkbox,
 	Column,
 	ComboBox,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
 	DatePicker,
 	Dialog,
 	DialogTrigger,
@@ -45,7 +51,6 @@ import {
 	ToastRegion,
 	Tooltip,
 	TooltipTrigger,
-	tableStyles,
 	toastQueue,
 	UIProvider,
 } from "@apercura/ui";
@@ -84,8 +89,6 @@ function Specimen({
 		</div>
 	);
 }
-
-const staticTable = tableStyles();
 
 /** Every React Aria primitive in every state, with fictitious content. */
 export function GalleryPrimitives() {
@@ -412,40 +415,29 @@ export function GalleryPrimitives() {
 							)}
 						</TableBody>
 					</Table>
-					<table className={staticTable.table()}>
-						<caption className={staticTable.caption()}>{t("data.staticCaption")}</caption>
-						<thead className={staticTable.head()}>
-							<tr>
-								<th scope="col" className={staticTable.column()}>
-									{t("data.colDay")}
-								</th>
-								<th scope="col" className={staticTable.column()}>
-									{t("data.colMorning")}
-								</th>
-								<th scope="col" className={staticTable.column()}>
-									{t("data.colAfternoon")}
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr className={staticTable.row()}>
-								<th scope="row" className={staticTable.cell({ className: "font-semibold" })}>
-									{t("data.monday")}
-								</th>
-								<td className={staticTable.cell()}>08:30–12:00</td>
-								<td className={staticTable.cell()}>14:00–18:00</td>
-							</tr>
-							<tr className={staticTable.row()}>
-								<th scope="row" className={staticTable.cell({ className: "font-semibold" })}>
-									{t("data.tuesday")}
-								</th>
-								<td className={staticTable.cell()}>08:30–12:00</td>
-								<td className={staticTable.cell({ className: "text-ink-muted" })}>
-									{t("data.closed")}
-								</td>
-							</tr>
-						</tbody>
-					</table>
+					<DataTable caption={t("data.staticCaption")}>
+						<DataTableHeader>
+							<DataTableHeaderCell>{t("data.colDay")}</DataTableHeaderCell>
+							<DataTableHeaderCell>{t("data.colMorning")}</DataTableHeaderCell>
+							<DataTableHeaderCell>{t("data.colAfternoon")}</DataTableHeaderCell>
+						</DataTableHeader>
+						<DataTableBody>
+							<DataTableRow>
+								<DataTableCell rowHeader>
+									<span className="font-semibold">{t("data.monday")}</span>
+								</DataTableCell>
+								<DataTableCell>08:30–12:00</DataTableCell>
+								<DataTableCell>14:00–18:00</DataTableCell>
+							</DataTableRow>
+							<DataTableRow>
+								<DataTableCell rowHeader>
+									<span className="font-semibold">{t("data.tuesday")}</span>
+								</DataTableCell>
+								<DataTableCell>08:30–12:00</DataTableCell>
+								<DataTableCell className="text-ink-muted">{t("data.closed")}</DataTableCell>
+							</DataTableRow>
+						</DataTableBody>
+					</DataTable>
 				</Section>
 
 				<Section id="g-feedback" title={t("sections.feedback")}>

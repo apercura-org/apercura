@@ -6,9 +6,9 @@ export const PROVIDERS = ["openStreetMap", "appleMaps", "googleMaps"] as const;
 
 /**
  * A quiet text control on a line of its own (a 44 px target), drawn as the text links are
- * (`linkStyles`, spelled out: the recipes would bring tailwind-variants to the client).
+ * (`link`, the class of Astryx's link in `theme.css`).
  */
-export const quietLink = "link-base focus-ring inline-flex min-h-11 items-center gap-1.5 text-ink";
+export const quietLink = "link inline-flex min-h-11 items-center gap-1.5";
 
 /**
  * The control that opens the "Directions" menu: a button drawn as a text link, with the pin

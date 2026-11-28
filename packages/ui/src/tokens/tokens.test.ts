@@ -199,6 +199,78 @@ describe.each(MODES)("contrast (%s)", (_name, mode) => {
 	});
 });
 
+/**
+ * The controls the server draws like Astryx's (`theme.css`, "Astryx's controls, drawn by the
+ * server"), and the Astryx components they stand for: each pair is a text colour over its
+ * layers, Astryx variables named as the built theme defines them, flattened bottom first over
+ * the surface (the page's one ground). Hover and press lay Astryx's overlays on top.
+ */
+const CONTROL_PAIRS: Array<[string, string, string[], number]> = [
+	["secondary button label on its neutral fill", "--color-text-primary", ["--color-neutral"], 4.5],
+	[
+		"secondary button label, hovered",
+		"--color-text-primary",
+		["--color-neutral", "--color-overlay-hover"],
+		4.5,
+	],
+	[
+		"secondary button label, pressed",
+		"--color-text-primary",
+		["--color-neutral", "--color-overlay-pressed"],
+		4.5,
+	],
+	["primary button label on the accent", "--color-on-accent", ["--color-accent"], 4.5],
+	[
+		"primary button label, hovered",
+		"--color-on-accent",
+		["--color-accent", "--color-overlay-hover"],
+		4.5,
+	],
+	[
+		"primary button label, pressed",
+		"--color-on-accent",
+		["--color-accent", "--color-overlay-pressed"],
+		4.5,
+	],
+	["ghost button label, hovered", "--color-text-primary", ["--color-overlay-hover"], 4.5],
+	["theme-switch choice on its track", "--color-text-primary", ["--color-neutral"], 4.5],
+	[
+		"theme-switch checked choice, raised on the surface",
+		"--color-text-primary",
+		["--color-neutral", "--color-background-surface"],
+		4.5,
+	],
+	["neutral badge text", "--color-text-primary", ["--color-neutral"], 4.5],
+	["accent badge text on the accent wash", "--color-text-accent", ["--color-accent-muted"], 4.5],
+	["error badge text on the error fill", "--color-on-error", ["--color-error"], 4.5],
+	["notice text on the muted ground", "--color-text-primary", ["--color-background-muted"], 4.5],
+	[
+		"success notice text on the success wash",
+		"--color-on-success-muted",
+		["--color-success-muted"],
+		4.5,
+	],
+	["error notice text on the error wash", "--color-on-error-muted", ["--color-error-muted"], 4.5],
+	["menu item text, hovered", "--color-text-primary", ["--color-overlay-hover"], 4.5],
+	[
+		"menu item text, pressed (an open menu's toggle)",
+		"--color-text-primary",
+		["--color-overlay-pressed"],
+		4.5,
+	],
+];
+
+describe.each(MODES)("contrast of the server-drawn controls (%s)", (_name, mode) => {
+	it.each(CONTROL_PAIRS)("%s: %s over %j ≥ %s:1", (_label, foreground, layers, minimum) => {
+		const ground = layers.reduce(
+			(below, layer) => composite(built(layer, mode), below),
+			built("--color-background-surface", mode),
+		);
+		const ratio = contrastRatio(composite(built(foreground, mode), ground), ground);
+		expect(ratio).toBeGreaterThanOrEqual(minimum);
+	});
+});
+
 describe("the two modes", () => {
 	it("keeps a white surface in the light mode and a dark ground with light ink in the dark", () => {
 		expect(color("paper", 0)).toBe("#ffffff");

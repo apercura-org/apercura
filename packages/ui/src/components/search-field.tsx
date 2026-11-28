@@ -2,15 +2,13 @@
 
 import "../astryx/styles";
 import { TextInput as AstryxTextInput } from "@astryxdesign/core/TextInput";
-import { type ReactNode, useId, useMemo, useRef, useState } from "react";
-import { useControlDescription } from "../astryx/aria";
-import { describedBy, fieldLook } from "../astryx/field-look";
+import { type ReactNode, useMemo, useRef, useState } from "react";
+import { errorStatus, hintOf, useControlDescription } from "../astryx/aria";
 import { AstryxIntl } from "../astryx/intl";
 import { nativeConstraints } from "../astryx/native";
 import { textOf } from "../astryx/text";
+import { cn } from "../controls";
 import { SearchIcon } from "../icons";
-import { cn } from "../recipes";
-import { FieldDescription, FieldError } from "./field-parts";
 import { useFieldValidation } from "./form";
 
 export interface SearchFieldProps {
@@ -33,7 +31,7 @@ export interface SearchFieldProps {
 	id?: string;
 }
 
-/** Search input, built on Astryx's, with a leading search mark and a clear button once filled. */
+/** Search input: Astryx's `TextInput` with a leading search mark and a clear button once filled. */
 export function SearchField({
 	label,
 	description,
@@ -54,13 +52,11 @@ export function SearchField({
 	const [own, setOwn] = useState(defaultValue ?? "");
 	const value = valueProp ?? own;
 	const input = useRef<HTMLInputElement>(null);
-	const hintId = useId();
-	const errorId = useId();
 	const { error } = useFieldValidation({ element: input, name, value, isInvalid, errorMessage });
 	useControlDescription(input, error !== null);
 	const extra = useMemo(() => ({ "@astryx.textInput.clearLabel": clearLabel }), [clearLabel]);
 	return (
-		<div className={fieldLook.root(className)} data-invalid={error !== null ? "" : undefined}>
+		<div className={cn("flex flex-col", className)}>
 			<AstryxIntl extra={extra}>
 				<AstryxTextInput
 					ref={input}
@@ -68,6 +64,8 @@ export function SearchField({
 					type="search"
 					enterKeyHint="search"
 					label={textOf(label)}
+					description={hintOf(description)}
+					status={errorStatus(error)}
 					value={value}
 					onChange={(next) => {
 						setOwn(next);
@@ -75,18 +73,13 @@ export function SearchField({
 					}}
 					onEnter={onSubmit ? () => onSubmit(value) : undefined}
 					hasClear
-					startIcon={<SearchIcon className="ms-3.5 size-5 shrink-0 text-ink-muted" />}
+					startIcon={<SearchIcon className="size-5 shrink-0 text-ink-muted" />}
 					htmlName={name}
 					{...nativeConstraints({ required: isRequired })}
 					isDisabled={isDisabled}
 					placeholder={placeholder}
-					aria-describedby={describedBy(description != null && hintId, error && errorId)}
-					containerClassName={fieldLook.container}
-					controlClassName={cn(fieldLook.control, "[&_input]:ps-2.5")}
 				/>
 			</AstryxIntl>
-			{description != null ? <FieldDescription id={hintId}>{description}</FieldDescription> : null}
-			<FieldError id={errorId}>{error}</FieldError>
 		</div>
 	);
 }

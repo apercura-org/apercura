@@ -1,5 +1,5 @@
 import { formatPersonName } from "@apercura/core";
-import { linkStyles, Stamp, StampState, stampInkOf } from "@apercura/ui";
+import { Stamp, StampState, stampInkOf } from "@apercura/ui";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -71,7 +71,7 @@ export async function PractitionerFormPage({
 								<span>{t("about")}</span>
 								<Link
 									href={{ pathname: "/praticien/[slug]", params: { slug: page.slug } }}
-									className={linkStyles({ className: "font-semibold text-current" })}
+									className="link font-semibold text-current"
 								>
 									{name}
 								</Link>

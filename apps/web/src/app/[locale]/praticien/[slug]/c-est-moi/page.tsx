@@ -1,4 +1,4 @@
-import { linkStyles, Notice } from "@apercura/ui";
+import { Notice } from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -55,10 +55,7 @@ export default async function PractitionerContactPage({ params }: Props) {
 				<Notice tone="info" title={t("claimedTitle")}>
 					<span className="flex flex-col gap-2">
 						<span>{t("claimedBody")}</span>
-						<Link
-							href={{ pathname: "/pro/revendiquer", query: { rpps: ref } }}
-							className={linkStyles()}
-						>
+						<Link href={{ pathname: "/pro/revendiquer", query: { rpps: ref } }} className="link">
 							{t("claimedLink")}
 						</Link>
 					</span>
@@ -74,10 +71,7 @@ export default async function PractitionerContactPage({ params }: Props) {
 					</Notice>
 					<p className="max-w-[65ch] text-body text-ink">
 						{t("claimFirst")}{" "}
-						<Link
-							href={{ pathname: "/pro/revendiquer", query: { rpps: ref } }}
-							className={linkStyles()}
-						>
+						<Link href={{ pathname: "/pro/revendiquer", query: { rpps: ref } }} className="link">
 							{t("claimFirstLink")}
 						</Link>
 					</p>

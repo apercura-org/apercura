@@ -4,12 +4,11 @@ import { formatPhoneFr } from "@apercura/core";
 import {
 	Badge,
 	Button,
-	buttonStyles,
+	buttonClass,
 	Dialog,
 	EmptyState,
 	FieldList,
 	FieldRow,
-	linkStyles,
 	Notice,
 	SkeletonText,
 } from "@apercura/ui";
@@ -116,7 +115,7 @@ export function ManageAppointment() {
 /** The next step when the link leads nowhere: find the practitioner again. */
 function SearchLink({ label }: { label: string }) {
 	return (
-		<Link href="/recherche" className={buttonStyles({ intent: "ink", size: "lg" })}>
+		<Link href="/recherche" className={buttonClass("ink", "lg")}>
 			{label}
 		</Link>
 	);
@@ -262,7 +261,7 @@ function Appointment({
 							practitioner && practitionerName ? (
 								<Link
 									href={{ pathname: "/praticien/[slug]", params: { slug: practitioner.slug } }}
-									className={linkStyles()}
+									className="link"
 								>
 									{practitionerName}
 								</Link>
@@ -317,7 +316,7 @@ function Appointment({
 							{phone && site?.phone ? (
 								<>
 									{" "}
-									<a href={`tel:${site.phone}`} className={`${linkStyles()} tabular`}>
+									<a href={`tel:${site.phone}`} className="link tabular">
 										{t("call", { phone })}
 									</a>
 								</>
@@ -406,7 +405,7 @@ function Appointment({
 				<p>
 					<Link
 						href={{ pathname: "/praticien/[slug]", params: { slug: practitioner.slug } }}
-						className={`${linkStyles()} inline-flex min-h-11 items-center text-body font-semibold`}
+						className="link inline-flex min-h-11 items-center text-body font-semibold"
 					>
 						{t("bookAgain")}
 					</Link>

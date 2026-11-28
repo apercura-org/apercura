@@ -1,4 +1,4 @@
-import { Badge, buttonStyles, EmptyState, FieldList, FieldRow, linkStyles } from "@apercura/ui";
+import { Badge, buttonClass, EmptyState, FieldList, FieldRow } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
@@ -42,7 +42,7 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 					title={tEditor("empty.title")}
 					description={tEditor("empty.body")}
 					action={
-						<Link href={PRO_ROUTES.claimStart} className={buttonStyles({ intent: "ink" })}>
+						<Link href={PRO_ROUTES.claimStart} className={buttonClass("ink")}>
 							{tEditor("empty.action")}
 						</Link>
 					}
@@ -78,7 +78,7 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 							<Link
 								href={{ pathname: "/pro/bienvenue", query: { etape: String(position + 1) } }}
 								aria-current={item === step ? "step" : undefined}
-								className={`${linkStyles()} text-body aria-[current=step]:font-semibold aria-[current=step]:decoration-2`}
+								className="link text-body aria-[current=step]:font-semibold aria-[current=step]:decoration-2"
 							>
 								<span className="sr-only">
 									{t("stepNumber", { n: position + 1, total: STEPS.length })}{" "}
@@ -173,13 +173,7 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 					<p className="max-w-[65ch] text-meta text-ink-muted">{t("steps.booking.deontology")}</p>
 					<div>
 						{/* Wraps, and takes the full width below 640 px: the label is long. */}
-						<Link
-							href={PRO_ROUTES.pageEditor}
-							className={buttonStyles({
-								intent: "ink",
-								className: "w-full whitespace-normal py-2 sm:w-auto",
-							})}
-						>
+						<Link href={PRO_ROUTES.pageEditor} className={`${buttonClass("ink")} w-full sm:w-auto`}>
 							{t("steps.booking.editFees")}
 						</Link>
 					</div>
@@ -189,7 +183,7 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 						</p>
 						{page.isOwner ? (
 							<p>
-								<Link href={PRO_ROUTES.agendaSettings} className={linkStyles()}>
+								<Link href={PRO_ROUTES.agendaSettings} className="link">
 									{t("steps.booking.settingsLink")}
 								</Link>
 							</p>
@@ -208,7 +202,7 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 					</p>
 					{data.publishedAt ? (
 						<div>
-							<Link href={PRO_ROUTES.pageEditor} className={buttonStyles({ intent: "ink" })}>
+							<Link href={PRO_ROUTES.pageEditor} className={buttonClass("ink")}>
 								{t("steps.publish.edit")}
 							</Link>
 						</div>
@@ -219,18 +213,12 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 						<p className="text-body text-ink">{t("steps.publish.shareLead")}</p>
 						<ul className="flex flex-wrap gap-x-6 gap-y-1">
 							<li>
-								<Link
-									href={PRO_ROUTES.share}
-									className={`${linkStyles()} inline-flex min-h-11 items-center`}
-								>
+								<Link href={PRO_ROUTES.share} className="link inline-flex min-h-11 items-center">
 									{t("steps.publish.shareLink")}
 								</Link>
 							</li>
 							<li>
-								<Link
-									href={PRO_ROUTES.stats}
-									className={`${linkStyles()} inline-flex min-h-11 items-center`}
-								>
+								<Link href={PRO_ROUTES.stats} className="link inline-flex min-h-11 items-center">
 									{t("steps.publish.statsLink")}
 								</Link>
 							</li>
@@ -243,7 +231,7 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 				<div className="border-t border-rule-soft pt-6">
 					<Link
 						href={{ pathname: "/pro/bienvenue", query: { etape: String(index + 2) } }}
-						className={buttonStyles({ intent: "stamp" })}
+						className={buttonClass("stamp")}
 					>
 						{t("continue")}
 					</Link>

@@ -1,4 +1,4 @@
-import { linkStyles, Notice } from "@apercura/ui";
+import { Notice } from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -50,7 +50,7 @@ export default async function RemovalPage({ params }: Props) {
 						<span>{t("claimedBody")}</span>
 						{/* Signed in, the owner lands on the editor, whose last section removes the page;
 						    signed out, the practitioner space asks to sign in first. */}
-						<Link href={{ pathname: "/pro/page", hash: "editor-remove" }} className={linkStyles()}>
+						<Link href={{ pathname: "/pro/page", hash: "editor-remove" }} className="link">
 							{t("claimedLink")}
 						</Link>
 					</span>

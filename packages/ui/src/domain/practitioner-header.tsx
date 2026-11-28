@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
+import { cn } from "../controls";
 import { CheckIcon } from "../icons";
-import { cn } from "../recipes";
 import { Stamp, StampFoot, StampState, stampInkOf } from "./stamp";
 
 export type PageStatus = "unclaimed" | "claimed" | "verified";

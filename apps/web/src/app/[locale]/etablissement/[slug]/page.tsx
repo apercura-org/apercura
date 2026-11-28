@@ -2,7 +2,6 @@ import { formatPhoneFr, parseEstablishmentSegment } from "@apercura/core";
 import {
 	FieldList,
 	FieldRow,
-	linkStyles,
 	MapView,
 	NextStep,
 	PhoneIcon,
@@ -243,7 +242,7 @@ export default async function EstablishmentPage({ params }: Props) {
 									label={tP("fields.phone")}
 									value={
 										phone ? (
-											<a href={`tel:${phone.e164}`} className={`${linkStyles()} tabular`}>
+											<a href={`tel:${phone.e164}`} className="link tabular">
 												{phone.display}
 											</a>
 										) : null
@@ -306,7 +305,7 @@ export default async function EstablishmentPage({ params }: Props) {
 													pathname: "/praticien/[slug]",
 													params: { slug: practitioner.slug },
 												}}
-												className={`${linkStyles()} flex min-h-12 items-center py-2 text-body`}
+												className="link flex min-h-12 items-center py-2 text-body"
 											>
 												{labels.personName(practitioner)}
 											</Link>

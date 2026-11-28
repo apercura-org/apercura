@@ -1,4 +1,4 @@
-import { cn } from "../recipes";
+import { cn } from "../controls";
 
 export interface ProvenanceNoteProps {
 	/** "Source", in the page language. */

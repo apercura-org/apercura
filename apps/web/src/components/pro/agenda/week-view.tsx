@@ -2,7 +2,7 @@
 
 import {
 	Button,
-	buttonStyles,
+	buttonClass,
 	ChevronLeftIcon,
 	ChevronRightIcon,
 	cn,
@@ -249,7 +249,7 @@ export function WeekView({
 				description={isOwner ? tCommon("noCalendar.bodyOwner") : tCommon("noCalendar.bodyStaff")}
 				action={
 					isOwner ? (
-						<Link href={PRO_ROUTES.agendaSettings} className={buttonStyles({ intent: "ink" })}>
+						<Link href={PRO_ROUTES.agendaSettings} className={buttonClass("ink")}>
 							{tCommon("noCalendar.action")}
 						</Link>
 					) : undefined
@@ -384,7 +384,7 @@ export function WeekView({
 			<AccessNote isOwner={isOwner} />
 			{isOwner ? (
 				<p>
-					<Link href={PRO_ROUTES.agendaSettings} className={buttonStyles({ intent: "quiet" })}>
+					<Link href={PRO_ROUTES.agendaSettings} className={buttonClass("quiet")}>
 						{t("settings")}
 					</Link>
 				</p>

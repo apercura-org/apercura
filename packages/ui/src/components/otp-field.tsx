@@ -3,14 +3,12 @@
 import "../astryx/styles";
 import { Field } from "@astryxdesign/core/Field";
 import { type ReactNode, useId, useRef, useState } from "react";
-import { describedBy, fieldLook } from "../astryx/field-look";
+import { describedBy } from "../astryx/aria";
 import { AstryxIntl } from "../astryx/intl";
 import { textOf } from "../astryx/text";
-import { cn, fieldStyles } from "../recipes";
+import { cn } from "../controls";
 import { FieldDescription, FieldError } from "./field-parts";
 import { useFieldValidation } from "./form";
-
-const styles = fieldStyles();
 
 export interface OtpFieldProps {
 	label: ReactNode;
@@ -61,14 +59,9 @@ export function OtpField({
 	const input = useRef<HTMLInputElement>(null);
 	const { error } = useFieldValidation({ element: input, name, value, isInvalid, errorMessage });
 	return (
-		<div className={cn(styles.root(), className)} data-invalid={error !== null ? "" : undefined}>
+		<div className={cn("flex flex-col gap-1.5", className)}>
 			<AstryxIntl>
-				<Field
-					label={textOf(label)}
-					inputID={id}
-					isDisabled={isDisabled}
-					className={fieldLook.container}
-				>
+				<Field label={textOf(label)} inputID={id} isDisabled={isDisabled}>
 					<div className="group/otp relative w-fit">
 						<div aria-hidden="true" className="flex gap-2">
 							{digits.map((digit, index) => (
@@ -76,11 +69,12 @@ export function OtpField({
 									// biome-ignore lint/suspicious/noArrayIndexKey: positions are the identity of comb boxes
 									key={index}
 									className={cn(
-										"flex h-14 w-12 items-center justify-center rounded-field border border-field-edge bg-paper font-body text-title font-semibold text-ink tabular",
-										"group-has-[input:focus-visible]/otp:border-ink",
+										"flex h-14 w-12 items-center justify-center rounded-field border bg-paper font-body text-title font-semibold text-ink tabular",
+										error !== null
+											? "border-error"
+											: "border-field-edge group-has-[input:focus-visible]/otp:border-stamp",
 										index === Math.min(value.length, length - 1) &&
-											"group-has-[input:focus-visible]/otp:border-[3px] group-has-[input:focus-visible]/otp:border-(--focus-ring)",
-										"group-data-invalid/field:border-2 group-data-invalid/field:border-error",
+											"group-has-[input:focus-visible]/otp:outline-3 group-has-[input:focus-visible]/otp:outline-offset-2 group-has-[input:focus-visible]/otp:outline-(--focus-ring) group-has-[input:focus-visible]/otp:outline-solid",
 									)}
 								>
 									{digit}

@@ -15,7 +15,7 @@ import {
 } from "react";
 import { AstryxIntl } from "../astryx/intl";
 import { textOf } from "../astryx/text";
-import { cn, focusRing } from "../recipes";
+import { cn } from "../controls";
 
 interface TabsState {
 	selected: string;
@@ -151,7 +151,7 @@ export function TabPanel({
 			// biome-ignore lint/a11y/noNoninteractiveTabindex: a panel without focusable content is reached with Tab, as the pattern asks.
 			tabIndex={0}
 			hidden={state.selected !== key}
-			className={cn("pt-5 text-body", focusRing, className)}
+			className={cn("text-body", !className?.includes("pt-") && "pt-5", className)}
 		>
 			{children}
 		</div>

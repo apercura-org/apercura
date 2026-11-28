@@ -1,4 +1,4 @@
-import { BookletSearch, linkStyles, Stamp, StampFoot } from "@apercura/ui";
+import { BookletSearch, Stamp, StampFoot } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { MARKET_COUNTRIES, marketOf, marketSegment } from "~/i18n/locales";
 import { getPathname, type Href, Link } from "~/i18n/navigation";
@@ -86,7 +86,7 @@ export async function NotFoundPage({ locale }: { locale: Locale }) {
 							<li key={item.key} className="border-b border-rule-soft">
 								<Link
 									href={item.href}
-									className={`${linkStyles()} flex min-h-12 items-center py-2 text-body font-semibold`}
+									className="link flex min-h-12 items-center py-2 text-body font-semibold"
 								>
 									{t(item.key)}
 								</Link>

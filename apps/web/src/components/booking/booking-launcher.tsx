@@ -36,8 +36,8 @@ export interface BookingLauncherProps {
 	/** "Or call 01 00 00 00 00." when the practice publishes a number. */
 	callHint?: string | undefined;
 	/**
-	 * The stamp's classes, computed on the server (`buttonStyles`), so the style
-	 * recipes never ship to the browser with this island.
+	 * The accent button's classes, given by the server (`buttonClass`), so nothing of the
+	 * button's paint ships with this island.
 	 */
 	className: string;
 }

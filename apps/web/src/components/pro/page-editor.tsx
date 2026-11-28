@@ -19,7 +19,6 @@ import {
 	FileTrigger,
 	Form,
 	ListBoxItem,
-	linkStyles,
 	Notice,
 	Radio,
 	RadioGroup,
@@ -369,11 +368,11 @@ export function PageEditor({
 				<p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-body">
 					<Link
 						href={{ pathname: "/praticien/[slug]", params: { slug: data.practitioner.slug } }}
-						className={linkStyles()}
+						className="link"
 					>
 						{t("viewPublic")}
 					</Link>
-					<a href="#apercu" className={`${linkStyles()} lg:hidden`}>
+					<a href="#apercu" className="link lg:hidden">
 						{t("jumpToPreview")}
 					</a>
 				</p>
@@ -384,7 +383,7 @@ export function PageEditor({
 				) : null}
 				{data.publishedAt ? null : (
 					<Notice tone="info" title={t("unpublished.title")} role="none">
-						<Link href="/pro/bienvenue" className={linkStyles()}>
+						<Link href="/pro/bienvenue" className="link">
 							{t("unpublished.link")}
 						</Link>
 					</Notice>
@@ -955,7 +954,7 @@ export function PageEditor({
 						// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be reachable from the keyboard.
 						tabIndex={0}
 						aria-labelledby="editor-preview-heading"
-						className="p-4 outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:-outline-offset-3 focus-visible:outline-(--focus-ring) sm:p-6 lg:overflow-y-auto"
+						className="p-4 focus-visible:-outline-offset-3 sm:p-6 lg:overflow-y-auto"
 					>
 						<PagePreview
 							identity={identity}

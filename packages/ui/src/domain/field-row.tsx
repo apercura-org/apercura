@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "../recipes";
+import { cn } from "../controls";
 
 export interface FieldListProps {
 	children: ReactNode;

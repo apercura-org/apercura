@@ -26,7 +26,8 @@ interface HeaderMenuProps {
 
 /**
  * A menu of the header (the language, the country): a disclosure (`<details>`) holding a list of
- * links. Without JavaScript it opens and closes natively and the links work; with it, Escape
+ * links, drawn like Astryx's dropdown menu (the toggle a ghost button, the list a `menu`).
+ * Without JavaScript it opens and closes natively and the links work; with it, Escape
  * closes it (focus back on the toggle), a click or focus elsewhere closes it, choosing a link
  * closes it, and the arrow keys, Home and End move through the list. Links, not a select:
  * choosing is an explicit activation, never a change of page on a mere arrow key (WCAG 3.2.2),
@@ -109,7 +110,7 @@ export function HeaderMenu({
 			<details ref={details} className="group" onKeyDown={onKeyDown}>
 				<summary
 					ref={toggle}
-					className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-field px-2.5 text-meta text-ink-muted outline-none hover:bg-paper-shade focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--focus-ring) group-open:bg-paper-shade [&::-webkit-details-marker]:hidden"
+					className="button button-ghost list-none gap-1.5 px-2.5 text-meta font-normal text-ink-muted group-open:bg-(--color-overlay-pressed) group-open:text-ink [&::-webkit-details-marker]:hidden"
 				>
 					<span>{toggleText}</span>
 					<ChevronDownIcon className="size-4 text-ink-muted transition-transform duration-150 group-open:rotate-180" />
@@ -118,7 +119,7 @@ export function HeaderMenu({
 				<ul
 					ref={list}
 					onClick={onClick}
-					className={`absolute ${align === "start" ? "start-0 sm:start-auto sm:end-0" : "end-0"} top-full z-50 mt-1.5 flex min-w-52 flex-col gap-0.5 rounded-panel border border-rule-soft bg-paper p-1.5 shadow-overlay group-open:motion-safe:animate-slip-in`}
+					className={`absolute ${align === "start" ? "start-0 sm:start-auto sm:end-0" : "end-0"} top-full z-50 menu mt-1.5 flex min-w-52 flex-col gap-0.5 group-open:motion-safe:animate-slip-in`}
 				>
 					{children}
 				</ul>

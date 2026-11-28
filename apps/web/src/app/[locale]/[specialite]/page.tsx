@@ -1,5 +1,4 @@
 import { landingRoute } from "@apercura/core";
-import { linkStyles } from "@apercura/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -194,7 +193,7 @@ export default async function SpecialtyHub({ params }: Props) {
 				/>
 
 				<p className="text-body text-ink">
-					<Link href="/annuaire" className={linkStyles()}>
+					<Link href="/annuaire" className="link">
 						{t("browseDirectory")}
 					</Link>
 				</p>

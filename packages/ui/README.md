@@ -8,7 +8,7 @@ rules (palette laws, type roles, components, do's and don'ts) are documented in
 
 | Import                   | What it holds                                                                                                                        |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `@apercura/ui`           | Components, recipes, icons, `cn()`                                                                                                   |
+| `@apercura/ui`           | Components, the control classes (`buttonClass`, `badgeClass`), icons, `cn()`                                                         |
 | `@apercura/ui/theme.css` | Tailwind CSS v4 `@theme` tokens, base styles and utilities (`caps`, `leader`, `tabular`, `type-*`, `surface-paper`, `surface-shade`) |
 | `@apercura/ui/tokens`    | The same tokens in TypeScript (`palette`, `paletteHex`, `mapPalette`, `fonts`, `typeScale`) and the OKLCH / contrast helpers         |
 | `@apercura/ui/map-style` | `themeMapStyle()`: re-inks an OpenMapTiles MapLibre style with the palette                                                           |
@@ -33,9 +33,10 @@ booklet's tokens exist (`bg-paper`, `text-ink`, `bg-stamp`, `text-body`, `rounde
 `Table`, `Form`, `FieldError`, `OtpField`, and `UIProvider` (React Aria locale and router).
 
 **Server-safe**: `Badge`, `Notice`, `Skeleton`, `SkeletonText`, `EmptyState`, `Seal`, `FieldList`/`FieldRow`,
-`PractitionerHeader`, `ActionBlock`, `SiteCard`, `ProvenanceNote`, `BookletSearch`, the icons and
-every recipe (`buttonStyles`, `linkStyles`, `fieldStyles`, `tableStyles`, `badgeStyles`…), so
-server components can style plain `<a>` and `<table>` elements like the interactive ones.
+`PractitionerHeader`, `ProvenanceNote`, `BookletSearch`, `DataTable`, the icons and the control
+classes of `theme.css` (`link`, `button`, `badge`, `input`, `menu`, `segmented`…, with
+`buttonClass` and `badgeClass` to write them), so server components draw plain `<a>`, `<span>`
+and `<table>` elements like Astryx's own components, with no script.
 
 **Client domain components**: `SlotPicker` (keyboard grid with a moving "now" marker) and
 `MapView` (MapLibre GL, loaded lazily when the map nears the viewport).

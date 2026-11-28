@@ -1,5 +1,5 @@
 import { claimPolicyOf } from "@apercura/core";
-import { Button, Input, Label, linkStyles, Notice, PractitionerHeader } from "@apercura/ui";
+import { Button, Input, Label, Notice, PractitionerHeader } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
@@ -99,7 +99,7 @@ async function Start({ locale, rpps }: { locale: Locale; rpps: string | null }) 
 						<Link
 							href={{ pathname: "/praticien/[slug]", params: { slug: practitioner.slug } }}
 							locale={pageLocale}
-							className={linkStyles()}
+							className="link"
 						>
 							{t("start.viewPage")}
 						</Link>
@@ -118,7 +118,7 @@ async function Start({ locale, rpps }: { locale: Locale; rpps: string | null }) 
 									params: { slug: practitioner.slug },
 								}}
 								locale={pageLocale}
-								className={`${linkStyles()} inline-flex min-h-11 items-center text-body`}
+								className="link inline-flex min-h-11 items-center text-body"
 							>
 								{t("start.contactLink")}
 							</Link>
@@ -133,7 +133,7 @@ async function Start({ locale, rpps }: { locale: Locale; rpps: string | null }) 
 										}
 							}
 							locale={ownsPage ? locale : pageLocale}
-							className={`${linkStyles({ tone: "muted" })} inline-flex min-h-11 items-center text-meta`}
+							className="link-muted inline-flex min-h-11 items-center text-meta"
 						>
 							{t("start.optOutLink")}
 						</Link>
@@ -154,20 +154,18 @@ async function Start({ locale, rpps }: { locale: Locale; rpps: string | null }) 
 					>
 						<div className="flex flex-col gap-1.5">
 							<Label htmlFor="claim-rpps">{t("start.rppsLabel")}</Label>
-							<div className="flex min-h-12 w-full max-w-sm items-center rounded-field border border-field-edge bg-paper hover:border-ink has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-(--focus-ring)">
-								<Input
-									id="claim-rpps"
-									name="rpps"
-									inputMode={marketOf(locale) === "FR" ? "numeric" : "text"}
-									autoComplete="off"
-									pattern={marketOf(locale) === "FR" ? "\\d{11}" : undefined}
-									maxLength={300}
-									required
-									defaultValue={rpps ?? ""}
-									aria-describedby="claim-rpps-hint"
-									className="tabular"
-								/>
-							</div>
+							<Input
+								id="claim-rpps"
+								name="rpps"
+								inputMode={marketOf(locale) === "FR" ? "numeric" : "text"}
+								autoComplete="off"
+								pattern={marketOf(locale) === "FR" ? "\\d{11}" : undefined}
+								maxLength={300}
+								required
+								defaultValue={rpps ?? ""}
+								aria-describedby="claim-rpps-hint"
+								className="tabular w-full max-w-sm"
+							/>
 							<p id="claim-rpps-hint" className="text-meta text-ink-muted">
 								{t("start.rppsHint")}
 							</p>
@@ -180,7 +178,7 @@ async function Start({ locale, rpps }: { locale: Locale; rpps: string | null }) 
 					</form>
 					<p className="text-body text-ink">
 						{t("start.searchHint")}{" "}
-						<Link href="/pro" className={linkStyles()}>
+						<Link href="/pro" className="link">
 							{t("start.searchLink")}
 						</Link>
 					</p>

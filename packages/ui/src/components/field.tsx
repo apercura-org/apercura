@@ -3,14 +3,13 @@
 import "../astryx/styles";
 import { TextArea as AstryxTextArea } from "@astryxdesign/core/TextArea";
 import { TextInput as AstryxTextInput } from "@astryxdesign/core/TextInput";
-import { type FocusEvent, type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
-import { useControlDescription } from "../astryx/aria";
-import { describedBy, fieldLook } from "../astryx/field-look";
+import { type FocusEvent, type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import { errorStatus, hintOf, useControlDescription } from "../astryx/aria";
 import { AstryxIntl } from "../astryx/intl";
 import { nativeConstraints } from "../astryx/native";
 import { textOf } from "../astryx/text";
 import { useMergedRef } from "../astryx/use-merged-ref";
-import { FieldDescription, FieldError } from "./field-parts";
+import { cn } from "../controls";
 import { useFieldValidation, type ValidationResult } from "./form";
 
 /** What every text-like field takes, as React Aria's `TextField` did. */
@@ -59,7 +58,7 @@ function useTextValue(value: string | undefined, defaultValue: string | undefine
 	return [value ?? own, setOwn] as const;
 }
 
-/** Single-line text field, built on Astryx's: label above, ruled box, hint and error below. */
+/** Single-line text field: Astryx's `TextInput` as Astryx draws it, its label, hint, box and error. */
 export function TextField({
 	label,
 	description,
@@ -87,8 +86,6 @@ export function TextField({
 }: TextFieldProps) {
 	const [value, setValue] = useTextValue(valueProp, defaultValue);
 	const input = useRef<HTMLInputElement>(null);
-	const hintId = useId();
-	const errorId = useId();
 	// Astryx styles its input itself: classes of the caller's (tabular figures) are added to it.
 	useLayoutEffect(() => {
 		if (inputClassName)
@@ -104,13 +101,15 @@ export function TextField({
 	});
 	useControlDescription(input, error !== null);
 	return (
-		<div className={fieldLook.root(className)} data-invalid={error !== null ? "" : undefined}>
+		<div className={cn("flex flex-col", className)}>
 			<AstryxIntl>
 				<AstryxTextInput
 					{...native}
 					ref={useMergedRef(ref, input)}
 					id={id}
 					label={ariaLabel ?? textOf(label)}
+					description={hintOf(description)}
+					status={errorStatus(error)}
 					type={type}
 					inputMode={inputMode}
 					value={value}
@@ -124,17 +123,9 @@ export function TextField({
 					isReadOnly={isReadOnly}
 					hasAutoFocus={autoFocus}
 					placeholder={placeholder}
-					aria-describedby={describedBy(
-						ariaDescribedBy,
-						description != null && hintId,
-						error && errorId,
-					)}
-					containerClassName={fieldLook.container}
-					controlClassName={fieldLook.control}
+					aria-describedby={ariaDescribedBy}
 				/>
 			</AstryxIntl>
-			{description != null ? <FieldDescription id={hintId}>{description}</FieldDescription> : null}
-			<FieldError id={errorId}>{error}</FieldError>
 		</div>
 	);
 }
@@ -146,8 +137,8 @@ export interface TextAreaFieldProps extends TextLikeProps {
 }
 
 /**
- * Multi-line text field, built on Astryx's, same anatomy as TextField: label above, ruled box,
- * hint and error below. Plain text only; the box grows with `rows`.
+ * Multi-line text field: Astryx's `TextArea` as Astryx draws it, the same anatomy as TextField.
+ * Plain text only; the box grows with `rows`.
  */
 export function TextAreaField({
 	label,
@@ -175,8 +166,6 @@ export function TextAreaField({
 }: TextAreaFieldProps) {
 	const [value, setValue] = useTextValue(valueProp, defaultValue);
 	const area = useRef<HTMLTextAreaElement>(null);
-	const hintId = useId();
-	const errorId = useId();
 	const { error } = useFieldValidation({
 		element: area,
 		name,
@@ -187,13 +176,15 @@ export function TextAreaField({
 	});
 	useControlDescription(area, error !== null);
 	return (
-		<div className={fieldLook.root(className)} data-invalid={error !== null ? "" : undefined}>
+		<div className={cn("flex flex-col", className)}>
 			<AstryxIntl>
 				<AstryxTextArea
 					{...native}
 					ref={useMergedRef(ref, area)}
 					id={id}
 					label={ariaLabel ?? textOf(label)}
+					description={hintOf(description)}
+					status={errorStatus(error)}
 					rows={rows}
 					value={value}
 					onChange={(next) => {
@@ -207,17 +198,9 @@ export function TextAreaField({
 					isReadOnly={isReadOnly}
 					hasAutoFocus={autoFocus}
 					placeholder={placeholder}
-					aria-describedby={describedBy(
-						ariaDescribedBy,
-						description != null && hintId,
-						error && errorId,
-					)}
-					containerClassName={fieldLook.container}
-					controlClassName={fieldLook.control}
+					aria-describedby={ariaDescribedBy}
 				/>
 			</AstryxIntl>
-			{description != null ? <FieldDescription id={hintId}>{description}</FieldDescription> : null}
-			<FieldError id={errorId}>{error}</FieldError>
 		</div>
 	);
 }

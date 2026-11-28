@@ -11,7 +11,6 @@ import {
 	FieldRow,
 	Form,
 	ListBoxItem,
-	linkStyles,
 	Notice,
 	Radio,
 	RadioGroup,
@@ -109,7 +108,7 @@ export function AccessNote({ isOwner }: { isOwner: boolean }) {
 			{isOwner ? (
 				<>
 					{" "}
-					<Link href={PRO_ROUTES.accessLog} className={linkStyles()}>
+					<Link href={PRO_ROUTES.accessLog} className="link">
 						{t("accessLogLink")}
 					</Link>
 				</>
@@ -484,7 +483,7 @@ export function EntryDialog({
 								label={t("phone")}
 								value={
 									entry.patient?.phone ? (
-										<a href={`tel:${entry.patient.phone}`} className={linkStyles()}>
+										<a href={`tel:${entry.patient.phone}`} className="link">
 											{formatPhoneFr(entry.patient.phone)}
 										</a>
 									) : null

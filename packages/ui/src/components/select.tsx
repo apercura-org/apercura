@@ -6,19 +6,16 @@ import {
 	type Key,
 	type ReactNode,
 	useCallback,
-	useId,
 	useLayoutEffect,
 	useMemo,
 	useRef,
 	useState,
 } from "react";
-import { useControlDescription } from "../astryx/aria";
-import { describedBy, fieldLook } from "../astryx/field-look";
+import { errorStatus, hintOf, useControlDescription } from "../astryx/aria";
 import { AstryxIntl } from "../astryx/intl";
 import { markRequired } from "../astryx/native";
 import { textOf } from "../astryx/text";
-import { cn } from "../recipes";
-import { FieldDescription, FieldError } from "./field-parts";
+import { cn } from "../controls";
 import { useFieldValidation, type ValidationBehavior } from "./form";
 import { collectItems } from "./list-box";
 
@@ -88,8 +85,6 @@ export function Select<T>({
 		}),
 		[],
 	);
-	const hintId = useId();
-	const errorId = useId();
 	useLayoutEffect(() => markRequired(field.current, '[role="combobox"]', isRequired === true));
 	const checkRequired = useCallback(
 		() =>
@@ -106,11 +101,7 @@ export function Select<T>({
 		errorMessage,
 		checkRequired,
 	});
-	useControlDescription(
-		trigger,
-		error !== null,
-		describedBy(description != null && hintId, error !== null && errorId) ?? null,
-	);
+	useControlDescription(trigger, error !== null);
 	const choose = (next: string | null) => {
 		const key = next === null ? null : (options.find((item) => item.id === next)?.key ?? next);
 		setOwn(key);
@@ -122,14 +113,12 @@ export function Select<T>({
 		disabled: item.isDisabled,
 	}));
 	return (
-		<div
-			ref={field}
-			className={fieldLook.root(className)}
-			data-invalid={error !== null ? "" : undefined}
-		>
+		<div ref={field} className={cn("flex flex-col", className)}>
 			<AstryxIntl>
 				<Selector
 					label={ariaLabel ?? textOf(label)}
+					description={hintOf(description)}
+					status={errorStatus(error)}
 					options={selectorOptions}
 					value={value}
 					hasClear={false as never}
@@ -138,14 +127,6 @@ export function Select<T>({
 					placement="below"
 					htmlName={autoComplete ? undefined : name}
 					isDisabled={isDisabled}
-					containerClassName={fieldLook.container}
-					controlClassName={cn(
-						fieldLook.control,
-						"cursor-pointer",
-						"[&_[role=combobox]]:flex-1 [&_[role=combobox]]:px-3.5 [&_[role=combobox]]:py-2.5 [&_[role=combobox]]:text-start [&_[role=combobox]]:text-body [&_[role=combobox]]:text-ink [&_[role=combobox]]:outline-none",
-						"has-[[role=combobox]:focus-visible]:outline-3 has-[[role=combobox]:focus-visible]:outline-solid has-[[role=combobox]:focus-visible]:-outline-offset-1 has-[[role=combobox]:focus-visible]:outline-(--focus-ring)",
-						"[&_.astryx-selector-indicator-icon]:me-3.5 [&_.astryx-selector-indicator-icon]:text-[1.25rem] [&_.astryx-selector-indicator-icon]:text-ink",
-					)}
 				/>
 			</AstryxIntl>
 			{autoComplete ? (
@@ -167,8 +148,6 @@ export function Select<T>({
 					))}
 				</select>
 			) : null}
-			{description != null ? <FieldDescription id={hintId}>{description}</FieldDescription> : null}
-			<FieldError id={errorId}>{error}</FieldError>
 		</div>
 	);
 }

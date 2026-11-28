@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, linkStyles, Notice } from "@apercura/ui";
+import { Button, Notice } from "@apercura/ui";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -38,7 +38,7 @@ export function ClaimEmailConfirm() {
 			<Notice tone="success" title={t("doneTitle")} role="status">
 				<span className="flex flex-col gap-2">
 					<span>{t("doneBody")}</span>
-					<Link href={PRO_ROUTES.home} className={linkStyles()}>
+					<Link href={PRO_ROUTES.home} className="link">
 						{t("goToSpace")}
 					</Link>
 				</span>

@@ -1,7 +1,7 @@
 /**
  * @apercura/ui: the booklet design system.
  *
- * - Server-safe: tokens, recipes, icons, the logo (BrandLogo, BrandSymbol, BrandLockup), Badge, Notice,
+ * - Server-safe: tokens, the control classes (`buttonClass`, `badgeClass`, `cn`), icons, the logo (BrandLogo, BrandSymbol, BrandLockup), Badge, Notice,
  *   Skeleton, EmptyState, Seal and
  *   the static domain components (FieldRow, FactList, PractitionerHeader, NextStep, Place,
  *   ProvenanceNote, BookletSearch).
@@ -97,6 +97,15 @@ export {
 	type TooltipTriggerProps,
 } from "./components/tooltip";
 export {
+	type BadgeTone,
+	BUTTON_VARIANT,
+	type ButtonIntent,
+	type ButtonSize,
+	badgeClass,
+	buttonClass,
+	cn,
+} from "./controls";
+export {
 	BookletSearch,
 	type BookletSearchField,
 	type BookletSearchProps,
@@ -159,16 +168,5 @@ export {
 } from "./map/map-strings";
 export { DEFAULT_MAP_STYLE_URL, themeMapStyle } from "./map/map-style";
 export { MapView, type MapViewProps } from "./map/map-view";
-export {
-	badgeStyles,
-	buttonStyles,
-	fieldStyles,
-	focusRing,
-	linkStyles,
-	popoverStyles,
-	skeletonStyles,
-	tableStyles,
-} from "./recipes";
-export { cn } from "./recipes/tv";
 export { Seal, type SealProps } from "./seal/seal";
 export { type SealSpec, sealSpec } from "./seal/seal-spec";

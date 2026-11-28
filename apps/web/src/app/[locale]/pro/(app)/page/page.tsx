@@ -1,4 +1,4 @@
-import { buttonStyles, EmptyState } from "@apercura/ui";
+import { buttonClass, EmptyState } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
@@ -45,7 +45,7 @@ async function Editor({ locale }: { locale: Locale }) {
 					title={t("empty.title")}
 					description={t("empty.body")}
 					action={
-						<Link href={PRO_ROUTES.claimStart} className={buttonStyles({ intent: "ink" })}>
+						<Link href={PRO_ROUTES.claimStart} className={buttonClass("ink")}>
 							{t("empty.action")}
 						</Link>
 					}

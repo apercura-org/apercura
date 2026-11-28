@@ -1,5 +1,5 @@
 import { slugify } from "@apercura/core";
-import { buttonStyles, EmptyState, linkStyles, Notice } from "@apercura/ui";
+import { buttonClass, EmptyState, Notice } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
@@ -39,7 +39,7 @@ async function Share({ locale }: { locale: Locale }) {
 					title={tEditor("empty.title")}
 					description={tEditor("empty.body")}
 					action={
-						<Link href={PRO_ROUTES.claimStart} className={buttonStyles({ intent: "ink" })}>
+						<Link href={PRO_ROUTES.claimStart} className={buttonClass("ink")}>
 							{tEditor("empty.action")}
 						</Link>
 					}
@@ -63,7 +63,7 @@ async function Share({ locale }: { locale: Locale }) {
 				<Notice tone="info" title={t("unpublishedTitle")} role="none">
 					<span className="flex flex-col gap-2">
 						<span>{t("unpublishedBody")}</span>
-						<Link href={PRO_ROUTES.pageEditor} className={linkStyles()}>
+						<Link href={PRO_ROUTES.pageEditor} className="link">
 							{t("unpublishedLink")}
 						</Link>
 					</span>
@@ -87,7 +87,7 @@ async function Share({ locale }: { locale: Locale }) {
 						<li key={format}>
 							<Link
 								href={{ pathname: PRO_ROUTES.sharePoster, query: { format } }}
-								className={buttonStyles({ intent: "ink" })}
+								className={buttonClass("ink")}
 							>
 								{t(`poster.${format}`)}
 							</Link>

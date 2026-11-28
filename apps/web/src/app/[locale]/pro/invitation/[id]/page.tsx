@@ -1,4 +1,4 @@
-import { buttonStyles, EmptyState } from "@apercura/ui";
+import { buttonClass, EmptyState } from "@apercura/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -40,7 +40,7 @@ async function Invitation({ locale, id }: { locale: Locale; id: string }) {
 	const format = await getFormatter({ locale });
 	const invitation = await caller.team.invitation({ invitationId: id });
 	const back = (
-		<Link href={PRO_ROUTES.home} className={buttonStyles({ intent: "ink" })}>
+		<Link href={PRO_ROUTES.home} className={buttonClass("ink")}>
 			{tCommon("noPractice.action")}
 		</Link>
 	);
@@ -79,7 +79,7 @@ async function Invitation({ locale, id }: { locale: Locale; id: string }) {
 					title={t("accepted.title")}
 					description={t("accepted.body", { practice: invitation.practiceName })}
 					action={
-						<Link href={PRO_ROUTES.today} className={buttonStyles({ intent: "stamp" })}>
+						<Link href={PRO_ROUTES.today} className={buttonClass("stamp")}>
 							{t("accepted.action")}
 						</Link>
 					}

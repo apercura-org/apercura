@@ -1,5 +1,4 @@
 import { LISTING_PAGE_SIZE, landingRoute, pageCount, parsePageSegment } from "@apercura/core";
-import { linkStyles } from "@apercura/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -386,7 +385,7 @@ export default async function LandingPage({ params }: Props) {
 				) : null}
 
 				<p className="text-body text-ink">
-					<Link href={hubHref} className={linkStyles()}>
+					<Link href={hubHref} className="link">
 						{t("allSpecialties", { place: placeName })}
 					</Link>
 				</p>

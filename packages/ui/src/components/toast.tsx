@@ -5,7 +5,6 @@ import { Toast } from "@astryxdesign/core/Toast";
 import { useSyncExternalStore } from "react";
 import { AstryxIntl } from "../astryx/intl";
 import { AlertIcon, CheckIcon, InfoIcon } from "../icons";
-import { cn } from "../recipes";
 
 export interface ToastContent {
 	title: string;
@@ -63,8 +62,6 @@ const toneIcon = {
 	error: <AlertIcon className="mt-0.5 size-6 shrink-0 text-error" />,
 };
 
-const toneEdge = { info: "border-field-edge", booked: "border-stamp", error: "border-error" };
-
 export interface ToastRegionProps {
 	/** Accessible label of each toast's close button. */
 	closeLabel: string;
@@ -96,12 +93,7 @@ export function ToastRegion({ closeLabel, label, queue = toastQueue }: ToastRegi
 							onDismiss={() => queue.close(key)}
 							body={content.title}
 							renderContent={() => (
-								<div
-									className={cn(
-										"flex w-full items-start gap-3 rounded-panel border bg-paper p-4 text-ink",
-										toneEdge[tone],
-									)}
-								>
+								<div className="flex w-full items-start gap-3">
 									{toneIcon[tone]}
 									<div className="flex min-w-0 flex-1 flex-col gap-0.5">
 										<p className="font-display text-body font-semibold">{content.title}</p>

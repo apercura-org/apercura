@@ -4,11 +4,16 @@ import { formatPhoneFr } from "@apercura/core";
 import {
 	Badge,
 	Button,
-	buttonStyles,
+	buttonClass,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
 	EmptyState,
 	Notice,
 	SkeletonText,
-	tableStyles,
 } from "@apercura/ui";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -38,7 +43,6 @@ import {
 	usePatientName,
 } from "./agenda-shared";
 
-const table = tableStyles();
 const DAY_MS = 86_400_000;
 
 function useClock() {
@@ -155,7 +159,7 @@ export function TodayView({
 				description={isOwner ? tCommon("noCalendar.bodyOwner") : tCommon("noCalendar.bodyStaff")}
 				action={
 					isOwner ? (
-						<Link href={PRO_ROUTES.agendaSettings} className={buttonStyles({ intent: "ink" })}>
+						<Link href={PRO_ROUTES.agendaSettings} className={buttonClass("ink")}>
 							{tCommon("noCalendar.action")}
 						</Link>
 					) : undefined
@@ -272,7 +276,7 @@ export function TodayView({
 						<Button intent="ink" onPress={() => setAdding("block")}>
 							{t("actions.block")}
 						</Button>
-						<Link href={PRO_ROUTES.agenda} className={buttonStyles({ intent: "ink" })}>
+						<Link href={PRO_ROUTES.agenda} className={buttonClass("ink")}>
 							{t("actions.week")}
 						</Link>
 					</div>
@@ -284,37 +288,27 @@ export function TodayView({
 				) : day.length === 0 ? null : (
 					// An empty day is said once, under "Next patient".
 					<div className="overflow-x-auto">
-						<table aria-labelledby="today-day" className={table.table()}>
-							<thead className={table.head()}>
-								<tr>
-									<th scope="col" className={table.column()}>
-										{t("day.columns.time")}
-									</th>
-									<th scope="col" className={table.column()}>
-										{t("day.columns.entry")}
-									</th>
-									<th scope="col" className={table.column()}>
-										{t("day.columns.status")}
-									</th>
-									<th scope="col" className={table.column()}>
-										{t("day.columns.actions")}
-									</th>
-								</tr>
-							</thead>
-							<tbody>
+						<DataTable aria-labelledby="today-day">
+							<DataTableHeader>
+								<DataTableHeaderCell>{t("day.columns.time")}</DataTableHeaderCell>
+								<DataTableHeaderCell>{t("day.columns.entry")}</DataTableHeaderCell>
+								<DataTableHeaderCell>{t("day.columns.status")}</DataTableHeaderCell>
+								<DataTableHeaderCell>{t("day.columns.actions")}</DataTableHeaderCell>
+							</DataTableHeader>
+							<DataTableBody>
 								{day.map((entry) => {
 									const isBlock = entry.kind === "block";
 									const active = entry.status === "confirmed" || entry.status === "pending";
 									const started = entry.startsAt.getTime() <= nowMs;
 									return (
-										<tr key={entry.id} className={table.row()}>
-											<td className={`${table.cell()} whitespace-nowrap tabular`}>
+										<DataTableRow key={entry.id}>
+											<DataTableCell className="whitespace-nowrap tabular">
 												{tCommon("timeRange", {
 													start: format.time(entry.startsAt),
 													end: format.time(entry.endsAt),
 												})}
-											</td>
-											<td className={table.cell()}>
+											</DataTableCell>
+											<DataTableCell>
 												{isBlock ? (
 													<span className="font-semibold">{tCommon("block")}</span>
 												) : (
@@ -325,11 +319,11 @@ export function TodayView({
 														</span>
 													</span>
 												)}
-											</td>
-											<td className={table.cell()}>
+											</DataTableCell>
+											<DataTableCell>
 												{isBlock ? "" : tCommon(`status.${entry.status}`)}
-											</td>
-											<td className={table.cell()}>
+											</DataTableCell>
+											<DataTableCell>
 												<span className="flex flex-wrap gap-x-1">
 													{active ? (
 														<Button intent="quiet" onPress={() => setOpened(entry)}>
@@ -360,12 +354,12 @@ export function TodayView({
 														</Button>
 													) : null}
 												</span>
-											</td>
-										</tr>
+											</DataTableCell>
+										</DataTableRow>
 									);
 								})}
-							</tbody>
-						</table>
+							</DataTableBody>
+						</DataTable>
 					</div>
 				)}
 			</section>

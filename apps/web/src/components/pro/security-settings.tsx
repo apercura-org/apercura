@@ -3,15 +3,19 @@
 import {
 	Badge,
 	Button,
-	buttonStyles,
+	buttonClass,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
 	Form,
-	linkStyles,
 	Notice,
 	OtpField,
 	Radio,
 	RadioGroup,
 	TextField,
-	tableStyles,
 } from "@apercura/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
@@ -24,7 +28,6 @@ import { currentReturnTo, type ReturnTo } from "~/lib/return-to";
 import { useTRPC } from "~/trpc/client";
 import { QrCode } from "./qr-code";
 
-const table = tableStyles();
 const sectionHeading = "type-title text-ink";
 
 interface SecuritySettingsProps {
@@ -139,7 +142,7 @@ function TotpSection({ enabled, enrolling }: { enabled: boolean; enrolling: bool
 		body = (
 			<Notice tone="success" title={t("security.totp.enabledTitle")}>
 				{justEnabled && enrolling ? (
-					<Link href={continueTo} className={linkStyles()}>
+					<Link href={continueTo} className="link">
 						{t("security.continue")}
 					</Link>
 				) : (
@@ -279,37 +282,31 @@ function PasskeySection({ enrolling }: { enrolling: boolean }) {
 			{added ? (
 				<Notice tone="success" title={t("security.passkeys.addedTitle")}>
 					{enrolling ? (
-						<Link href={continueTo} className={linkStyles()}>
+						<Link href={continueTo} className="link">
 							{t("security.continue")}
 						</Link>
 					) : null}
 				</Notice>
 			) : null}
 			{list.length > 0 ? (
-				<table className={table.table()} aria-labelledby="security-passkeys">
-					<thead className={table.head()}>
-						<tr>
-							<th scope="col" className={table.column()}>
-								{t("security.passkeys.name")}
-							</th>
-							<th scope="col" className={table.column()}>
-								{t("security.passkeys.added")}
-							</th>
-							<th scope="col" className={table.column()}>
-								<span className="sr-only">{t("security.actions")}</span>
-							</th>
-						</tr>
-					</thead>
-					<tbody>
+				<DataTable aria-labelledby="security-passkeys">
+					<DataTableHeader>
+						<DataTableHeaderCell>{t("security.passkeys.name")}</DataTableHeaderCell>
+						<DataTableHeaderCell>{t("security.passkeys.added")}</DataTableHeaderCell>
+						<DataTableHeaderCell>
+							<span className="sr-only">{t("security.actions")}</span>
+						</DataTableHeaderCell>
+					</DataTableHeader>
+					<DataTableBody>
 						{list.map((item) => (
-							<tr key={item.id} className={table.row()}>
-								<td className={table.cell()}>{item.name || t("security.passkeys.unnamed")}</td>
-								<td className={table.cell({ className: "tabular" })}>
+							<DataTableRow key={item.id}>
+								<DataTableCell>{item.name || t("security.passkeys.unnamed")}</DataTableCell>
+								<DataTableCell className="tabular">
 									{item.createdAt
 										? format.dateTime(new Date(item.createdAt), { dateStyle: "medium" })
 										: "—"}
-								</td>
-								<td className={table.cell({ className: "text-right" })}>
+								</DataTableCell>
+								<DataTableCell align="end">
 									<Button
 										intent="quiet"
 										isDisabled={pending}
@@ -328,11 +325,11 @@ function PasskeySection({ enrolling }: { enrolling: boolean }) {
 									>
 										{t("security.passkeys.remove")}
 									</Button>
-								</td>
-							</tr>
+								</DataTableCell>
+							</DataTableRow>
 						))}
-					</tbody>
-				</table>
+					</DataTableBody>
+				</DataTable>
 			) : (
 				<p className="text-body text-ink-muted">{t("security.passkeys.none")}</p>
 			)}
@@ -386,30 +383,24 @@ function SessionsSection() {
 			) : null}
 			{everywhere.error ? <Notice tone="error" title={t(`errors.${everywhere.error}`)} /> : null}
 			{sessions.data ? (
-				<table className={table.table()} aria-labelledby="security-sessions">
-					<thead className={table.head()}>
-						<tr>
-							<th scope="col" className={table.column()}>
-								{t("security.sessions.device")}
-							</th>
-							<th scope="col" className={table.column()}>
-								{t("security.sessions.lastActive")}
-							</th>
-							<th scope="col" className={table.column()}>
-								<span className="sr-only">{t("security.actions")}</span>
-							</th>
-						</tr>
-					</thead>
-					<tbody>
+				<DataTable aria-labelledby="security-sessions">
+					<DataTableHeader>
+						<DataTableHeaderCell>{t("security.sessions.device")}</DataTableHeaderCell>
+						<DataTableHeaderCell>{t("security.sessions.lastActive")}</DataTableHeaderCell>
+						<DataTableHeaderCell>
+							<span className="sr-only">{t("security.actions")}</span>
+						</DataTableHeaderCell>
+					</DataTableHeader>
+					<DataTableBody>
 						{sessions.data.map((item) => (
-							<tr key={item.id} className={table.row()}>
-								<td className={table.cell({ className: "max-w-[24ch] break-words text-meta" })}>
+							<DataTableRow key={item.id}>
+								<DataTableCell className="max-w-[24ch] break-words text-meta">
 									{item.userAgent || t("security.sessions.unknownDevice")}
-								</td>
-								<td className={table.cell({ className: "tabular text-meta" })}>
+								</DataTableCell>
+								<DataTableCell className="tabular text-meta">
 									{format.dateTime(item.updatedAt, { dateStyle: "medium", timeStyle: "short" })}
-								</td>
-								<td className={table.cell({ className: "text-right" })}>
+								</DataTableCell>
+								<DataTableCell align="end">
 									{item.current ? (
 										<Badge>{t("security.sessions.current")}</Badge>
 									) : (
@@ -421,11 +412,11 @@ function SessionsSection() {
 											{t("security.sessions.revoke")}
 										</Button>
 									)}
-								</td>
-							</tr>
+								</DataTableCell>
+							</DataTableRow>
 						))}
-					</tbody>
-				</table>
+					</DataTableBody>
+				</DataTable>
 			) : (
 				<p className="text-body text-ink-muted" role="status">
 					{t("common.loading")}
@@ -487,7 +478,7 @@ function DataSection() {
 				<h3 className="type-subtitle text-ink">{t("exportHeading")}</h3>
 				<p className="text-body text-ink">{t("exportBody")}</p>
 				<div>
-					<a href="/api/pro/account-export" download className={buttonStyles({ intent: "ink" })}>
+					<a href="/api/pro/account-export" download className={buttonClass("ink")}>
 						{t("export")}
 					</a>
 				</div>

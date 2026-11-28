@@ -13,7 +13,8 @@ interface ThemeSwitchProps {
 
 /**
  * Light, dark or the system's theme: a radio group of native radios (arrow keys move and
- * choose), remembered on this device. /theme.js drives it (~/lib/theme), so it ships no
+ * choose), drawn like Astryx's `SegmentedControl` (`segmented` in theme.css), remembered on
+ * this device. /theme.js drives it (~/lib/theme), so it ships no
  * JavaScript of its own and works before the page hydrates. It needs that script, so it shows
  * only once the document is marked `data-js`; without JavaScript the system's theme applies.
  */
@@ -29,23 +30,11 @@ export function ThemeSwitch({ label, names, className }: ThemeSwitchProps) {
 			<span id={labelId} className="text-meta text-ink-muted">
 				{label}
 			</span>
-			<div
-				role="radiogroup"
-				aria-labelledby={labelId}
-				className="inline-flex gap-0.5 rounded-field border border-field-edge bg-paper p-0.5"
-			>
+			<div role="radiogroup" aria-labelledby={labelId} className="segmented">
 				{THEMES.map((theme) => {
 					const Icon = ICONS[theme];
 					return (
-						<label
-							key={theme}
-							className={cn(
-								"relative flex min-h-11 cursor-pointer items-center gap-1.5 rounded-mark px-3 text-meta text-ink",
-								"hover:bg-paper-shade",
-								"has-checked:bg-paper-shade has-checked:font-semibold has-checked:ring-1 has-checked:ring-ink",
-								"has-focus-visible:outline-3 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-(--focus-ring)",
-							)}
-						>
+						<label key={theme} className="segmented-item">
 							<input
 								type="radio"
 								name={THEME_INPUT_NAME}

@@ -9,7 +9,6 @@ import {
 	DataTableRow,
 	FieldList,
 	FieldRow,
-	linkStyles,
 	ProvenanceNote,
 } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
@@ -231,7 +230,7 @@ export async function PractitionerTable({
 							<DataTableCell>
 								<Link
 									href={{ pathname: "/praticien/[slug]", params: { slug: row.slug } }}
-									className={`${linkStyles()} type-subtitle`}
+									className="link type-subtitle"
 								>
 									{labels.personName(row)}
 								</Link>
@@ -294,7 +293,7 @@ export async function Pagination({
 	if (pages <= 1) return null;
 	const t = await getTranslations({ locale, namespace: "Listing" });
 	const { previous, next, nearby, jumps } = pager(page, pages);
-	const step = `${linkStyles()} inline-flex min-h-11 items-center text-body font-semibold`;
+	const step = "link inline-flex min-h-11 items-center text-body font-semibold";
 	const cell =
 		"inline-flex min-h-11 min-w-11 items-center justify-center rounded-field px-2 text-meta tabular";
 	/** "Page 12", with "Page " for screen readers only. */
@@ -317,7 +316,7 @@ export async function Pagination({
 				<Link
 					href={hrefOf(target)}
 					prefetch={false}
-					className={linkStyles({ className: `${cell} hover:bg-paper-shade` })}
+					className={`link ${cell} hover:bg-paper-shade`}
 				>
 					{label(target)}
 				</Link>
@@ -380,7 +379,7 @@ export async function CountLinks({
 					key={item.key}
 					className="flex min-h-12 items-baseline justify-between gap-3 border-b border-rule-soft py-2"
 				>
-					<Link href={item.href} className={`${linkStyles()} text-body`}>
+					<Link href={item.href} className="link text-body">
 						{item.label}
 					</Link>
 					{/* A long count ("175 Ärztinnen und Ärzte") wraps in its cell, never into the next column. */}

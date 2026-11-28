@@ -1,4 +1,4 @@
-import { buttonStyles, Notice } from "@apercura/ui";
+import { buttonClass, Notice } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
@@ -39,10 +39,7 @@ async function Outcome({
 				{failed ? t("errorBody") : t("successBody")}
 			</Notice>
 			<div>
-				<Link
-					href={withReturnTo(PRO_ROUTES.signIn, returnTo)}
-					className={buttonStyles({ intent: "stamp" })}
-				>
+				<Link href={withReturnTo(PRO_ROUTES.signIn, returnTo)} className={buttonClass("stamp")}>
 					{t("signIn")}
 				</Link>
 			</div>

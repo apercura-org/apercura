@@ -512,6 +512,24 @@
     color: var(--color-on-error-muted);
   }
 
+  .astryx-button {
+    white-space: normal;
+    height: auto;
+    text-align: center;
+  }
+
+  .astryx-button[data-size="sm"] {
+    min-height: var(--size-element-sm);
+  }
+
+  .astryx-button[data-size="md"] {
+    min-height: var(--size-element-md);
+  }
+
+  .astryx-button[data-size="lg"] {
+    min-height: var(--size-element-lg);
+  }
+
   .astryx-badge[data-variant="neutral"] {
     background-color: var(--color-background-gray);
     color: var(--color-text-gray);

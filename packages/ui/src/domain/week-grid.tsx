@@ -8,7 +8,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { cn } from "../recipes";
+import { cn } from "../controls";
 import { type CellPosition, isOpen, moveCell, rowOf, type WeekGridKey } from "./week-grid-nav";
 
 export type WeekGridTone = "booked" | "pending" | "block" | "held" | "done" | "absent";

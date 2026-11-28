@@ -11,28 +11,27 @@ import {
 	useMemo,
 	useRef,
 } from "react";
-import type { VariantProps } from "tailwind-variants";
 import { AstryxIntl } from "../astryx/intl";
 import { usePendingRegion } from "../astryx/pending-region";
 import { textOf } from "../astryx/text";
 import { useMergedRef } from "../astryx/use-merged-ref";
-import { buttonStyles, cn } from "../recipes";
-
-type ButtonVariants = VariantProps<typeof buttonStyles>;
+import { BUTTON_VARIANT, type ButtonIntent, type ButtonSize } from "../controls";
 
 /**
- * What Astryx paints that the booklet does not: the hover and press tint (a background image
- * over the fill), the vertical padding, the fixed height and the one-line, cut-short label. The
- * recipe sets the fill, the edge, the height and the press itself, and a long label wraps
- * ("Appeler le 01 99 00 01 01" on a phone, at 400 % zoom) instead of losing its end.
+ * Astryx's size for each of ours, and whether the button is Astryx's square icon-only one: its
+ * visible content, the icon, then goes to Astryx's `icon`, and `aria-label` names it.
  */
-const astryxReset =
-	"h-auto bg-none py-0 whitespace-normal *:min-w-0 [&_span]:overflow-visible [&_span]:whitespace-normal";
+function astryxSize(size: ButtonSize | undefined) {
+	return {
+		size: size === "lg" ? ("lg" as const) : ("md" as const),
+		isIconOnly: size === "icon",
+	};
+}
 
-/** The variant Astryx draws under the recipe: it picks the focus ring's colour and the spinner's. */
-const VARIANT = { stamp: "primary", ink: "secondary", quiet: "ghost" } as const;
-
-interface SharedProps extends ButtonVariants {
+interface SharedProps {
+	/** What the button does on the page, drawn as Astryx's primary, secondary or ghost variant. */
+	intent?: ButtonIntent;
+	size?: ButtonSize;
 	children?: ReactNode;
 	className?: string;
 	style?: CSSProperties;
@@ -73,9 +72,9 @@ export interface ButtonProps
 }
 
 /**
- * Button, built on Astryx's. `intent="stamp"` is the teal stamp, reserved for the action that
- * moves the visitor forward (search, book, claim, confirm). Use `ink` for secondary actions and
- * `quiet` inside dense rows.
+ * Astryx's `Button`, drawn by Astryx. `intent="stamp"` is its primary variant, the accent,
+ * reserved for the action that moves the visitor forward (search, book, claim, confirm); `ink`
+ * is its secondary variant, `quiet` its ghost, for actions inside dense rows.
  *
  * A disabled or pending button keeps its Tab stop and says why it does nothing
  * (`aria-disabled`), as Astryx does everywhere.
@@ -100,13 +99,17 @@ export function Button({
 		() => (pendingLabel ? { "@astryx.button.loading": pendingLabel } : undefined),
 		[pendingLabel],
 	);
+	const astryx = astryxSize(size);
 	return (
 		<AstryxIntl extra={extra}>
 			<AstryxButton
 				{...props}
 				ref={useMergedRef(ref, element)}
 				label={ariaLabel ?? textOf(children)}
-				variant={VARIANT[intent]}
+				variant={BUTTON_VARIANT[intent]}
+				size={astryx.size}
+				isIconOnly={astryx.isIconOnly}
+				icon={astryx.isIconOnly ? children : undefined}
 				isDisabled={isDisabled}
 				isLoading={isPending}
 				onClick={
@@ -117,9 +120,9 @@ export function Button({
 							}
 						: undefined
 				}
-				className={cn(buttonStyles({ intent, size }), astryxReset, className)}
+				className={className}
 			>
-				{children}
+				{astryx.isIconOnly ? undefined : children}
 			</AstryxButton>
 		</AstryxIntl>
 	);
@@ -132,7 +135,11 @@ export interface LinkButtonProps extends SharedProps {
 	ref?: Ref<HTMLButtonElement>;
 }
 
-/** A link that looks like a button (navigation, `tel:` links, external booking). */
+/**
+ * A link that looks like a button (navigation, `tel:` links, external booking), Astryx's
+ * `Button` with an `href`. Inside client islands only: a server page draws a link button with
+ * `buttonClass` and ships no script for it.
+ */
 export function LinkButton({
 	intent = "ink",
 	size,
@@ -144,15 +151,19 @@ export function LinkButton({
 }: LinkButtonProps) {
 	const element = useRef<HTMLButtonElement>(null);
 	usePendingRegion(element, false);
+	const astryx = astryxSize(size);
 	return (
 		<AstryxButton
 			{...props}
 			ref={useMergedRef(ref, element)}
 			label={ariaLabel ?? textOf(children)}
-			variant={VARIANT[intent]}
-			className={cn(buttonStyles({ intent, size }), astryxReset, className)}
+			variant={BUTTON_VARIANT[intent]}
+			size={astryx.size}
+			isIconOnly={astryx.isIconOnly}
+			icon={astryx.isIconOnly ? children : undefined}
+			className={className}
 		>
-			{children}
+			{astryx.isIconOnly ? undefined : children}
 		</AstryxButton>
 	);
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "../recipes";
+import { cn } from "../controls";
 
 export interface EmptyStateProps {
 	title: string;
@@ -12,8 +12,9 @@ export interface EmptyStateProps {
 }
 
 /**
- * Empty state: a ruled entry of the form, opened by a hairline, that says plainly what is
- * missing and what to do next.
+ * Empty state, drawn like Astryx's `EmptyState` and rendered on the server (Astryx's announces
+ * itself through a client hook): the title, what is missing in secondary text, then the next
+ * step, centred in the space it fills.
  */
 export function EmptyState({
 	title,
@@ -24,17 +25,14 @@ export function EmptyState({
 }: EmptyStateProps) {
 	const Heading = `h${headingLevel}` as const;
 	return (
-		<div
-			className={cn(
-				"rule-t flex flex-col items-start gap-3 border-b border-rule-soft py-6 sm:py-8",
-				className,
-			)}
-		>
-			<Heading className="type-subtitle text-ink">{title}</Heading>
-			{description ? (
-				<div className="max-w-[65ch] text-body text-ink-muted">{description}</div>
+		<div className={cn("flex flex-col items-center gap-4 px-6 py-8 text-center", className)}>
+			<div className="flex max-w-[360px] flex-col items-center gap-1">
+				<Heading className="type-subtitle text-ink">{title}</Heading>
+				{description ? <div className="text-body text-ink-muted">{description}</div> : null}
+			</div>
+			{action ? (
+				<div className="flex flex-wrap items-center justify-center gap-2">{action}</div>
 			) : null}
-			{action ? <div className="mt-2">{action}</div> : null}
 		</div>
 	);
 }

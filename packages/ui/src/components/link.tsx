@@ -9,16 +9,15 @@ import { Link as AstryxLink, type LinkProps as AstryxLinkProps } from "@astryxde
  */
 export { LinkProvider } from "@astryxdesign/core/Link";
 
-import type { VariantProps } from "tailwind-variants";
 import { ArrowOutIcon } from "../icons";
-import { cn, linkStyles } from "../recipes";
 
 export interface LinkProps
 	extends Pick<
-			AstryxLinkProps,
-			"href" | "target" | "rel" | "download" | "onClick" | "ref" | "children" | "id"
-		>,
-		VariantProps<typeof linkStyles> {
+		AstryxLinkProps,
+		"href" | "target" | "rel" | "download" | "onClick" | "ref" | "children" | "id"
+	> {
+	/** Primary text (`ink`, the default) or secondary text (`muted`). */
+	tone?: "ink" | "muted";
 	className?: string;
 	/**
 	 * Marks a link that leaves Apercura. Shows an arrow and, when given, appends
@@ -27,15 +26,19 @@ export interface LinkProps
 	externalLabel?: string;
 }
 
-/** Inline text link, built on Astryx's, always underlined so it never relies on colour. */
+/**
+ * Astryx's `Link`, drawn by Astryx in primary or secondary text and always underlined, so it
+ * never relies on colour. Inside client islands only: a server page prints a `link` class (the
+ * app's `TextLink`) and ships no script for it.
+ */
 export function Link({ tone, className, externalLabel, children, ...props }: LinkProps) {
 	return (
 		<AstryxLink
 			{...props}
 			type="inherit"
-			color="inherit"
+			color={tone === "muted" ? "secondary" : "primary"}
 			hasUnderline
-			className={cn(linkStyles({ tone }), className)}
+			className={className}
 		>
 			{children}
 			{externalLabel ? (

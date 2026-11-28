@@ -6,7 +6,7 @@ import { type CalendarDate, parseDate } from "@internationalized/date";
 import { useMemo } from "react";
 import { localDay } from "../astryx/dates";
 import { AstryxIntl } from "../astryx/intl";
-import { cn } from "../recipes";
+import { cn } from "../controls";
 
 export interface CalendarProps {
 	value?: CalendarDate | null;

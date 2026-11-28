@@ -1,9 +1,9 @@
-import { buttonStyles } from "@apercura/ui";
+import { buttonClass } from "@apercura/ui";
 import NextLink from "next/link";
 import type { ReactNode } from "react";
 
-/** The accent button's classes, computed on the server: no style recipe ships to the browser. */
-export const primaryAction = `${buttonStyles({ intent: "stamp", size: "lg" })} w-full`;
+/** The accent button's classes, Astryx's primary button at its large size, the full width. */
+export const primaryAction = `${buttonClass("stamp", "lg")} w-full`;
 
 /**
  * A page's one primary action when it is a link (call the practice, go to the establishment's

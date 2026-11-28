@@ -11,10 +11,8 @@ import {
 } from "@astryxdesign/core/Table";
 import { createContext, Fragment, type Key, type ReactNode, use } from "react";
 import { AstryxIntl } from "../astryx/intl";
+import { cn } from "../controls";
 import { ChevronDownIcon } from "../icons";
-import { cn, focusRing, tableStyles } from "../recipes";
-
-const styles = tableStyles();
 
 export interface SortDescriptor {
 	column: Key;
@@ -35,10 +33,9 @@ export interface TableProps {
 }
 
 /**
- * Ruled table, built on Astryx's (a native table in its scroll frame), with the booklet's
- * register look: printed column labels over a rule, hairlines between rows. Sortable columns
- * are buttons in their headers (`aria-sort` on the header). For static data on a server page,
- * `<table>` + `tableStyles`.
+ * Astryx's table as Astryx draws it (a native table in its scroll frame, a divider between
+ * rows), for the pro area's interactive tables. Sortable columns are buttons in their headers
+ * (`aria-sort` on the header). For static data, `DataTable`, rendered on the server.
  */
 export function Table({
 	"aria-label": ariaLabel,
@@ -50,7 +47,7 @@ export function Table({
 	return (
 		<AstryxIntl>
 			<SortContext value={{ sort: sortDescriptor, onSortChange }}>
-				<AstryxTable aria-label={ariaLabel} dividers="rows" className={styles.table({ className })}>
+				<AstryxTable aria-label={ariaLabel} dividers="rows" className={className}>
 					{children}
 				</AstryxTable>
 			</SortContext>
@@ -60,7 +57,7 @@ export function Table({
 
 export function TableHeader({ children, className }: { children: ReactNode; className?: string }) {
 	return (
-		<AstryxTableHeader className={styles.head({ className })}>
+		<AstryxTableHeader className={className}>
 			<AstryxTableRow>{children}</AstryxTableRow>
 		</AstryxTableHeader>
 	);
@@ -80,7 +77,7 @@ export function Column({ id, children, allowsSorting, className }: ColumnProps) 
 	return (
 		<AstryxTableHeaderCell
 			aria-sort={allowsSorting ? (direction ?? "none") : undefined}
-			className={styles.column({ className })}
+			className={className}
 		>
 			{allowsSorting ? (
 				<button
@@ -91,7 +88,7 @@ export function Column({ id, children, allowsSorting, className }: ColumnProps) 
 							direction: direction === "ascending" ? "descending" : "ascending",
 						})
 					}
-					className={cn("inline-flex min-h-11 cursor-pointer items-center gap-1", focusRing)}
+					className="inline-flex min-h-11 cursor-pointer items-center gap-1"
 				>
 					{children}
 					<ChevronDownIcon
@@ -138,12 +135,12 @@ export function Row({
 	className?: string;
 }) {
 	return (
-		<AstryxTableRow data-key={String(id)} className={styles.row({ className })}>
+		<AstryxTableRow data-key={String(id)} className={className}>
 			{children}
 		</AstryxTableRow>
 	);
 }
 
 export function Cell({ children, className }: { children: ReactNode; className?: string }) {
-	return <AstryxTableCell className={styles.cell({ className })}>{children}</AstryxTableCell>;
+	return <AstryxTableCell className={className}>{children}</AstryxTableCell>;
 }

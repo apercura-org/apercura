@@ -4,7 +4,7 @@ import { countryAdapter } from "@apercura/core/country";
 import {
 	Badge,
 	Button,
-	buttonStyles,
+	buttonClass,
 	CheckIcon,
 	Dialog,
 	DialogTrigger,
@@ -445,7 +445,7 @@ function ClaimStatus({ data }: { data: ClaimData }) {
 						</p>
 					) : null}
 					<div>
-						<Link href={PRO_ROUTES.onboarding} className={buttonStyles({ intent: "stamp" })}>
+						<Link href={PRO_ROUTES.onboarding} className={buttonClass("stamp")}>
 							{t("status.continue")}
 						</Link>
 					</div>

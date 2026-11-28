@@ -1,7 +1,6 @@
+import { cn } from "../controls";
 import { ChevronDownIcon, SearchIcon } from "../icons";
-import { buttonStyles, searchStyles } from "../recipes";
-
-const search = searchStyles();
+import { searchClasses as search } from "./search-classes";
 
 export interface BookletSearchField {
 	/** Query parameter name, e.g. `quoi`. */
@@ -56,17 +55,17 @@ export function BookletSelectField({
 	className,
 }: BookletSelectFieldProps) {
 	return (
-		<div className={search.choice({ className })}>
-			<label htmlFor={id} className={search.label()}>
+		<div className={cn(search.choice, className)}>
+			<label htmlFor={id} className={search.label}>
 				{label}
 			</label>
-			<div className={search.choiceBox()}>
+			<div className={search.choiceBox}>
 				<select
 					id={id}
 					name={name}
 					defaultValue={defaultValue}
 					onChange={onChange ? (event) => onChange(event.target.value) : undefined}
-					className={search.choiceSelect()}
+					className={search.choiceSelect}
 				>
 					{options.map((option) => (
 						<option key={option.value} value={option.value}>
@@ -118,13 +117,13 @@ export function BookletSearch({
 	landmark = true,
 }: BookletSearchProps) {
 	const form = (
-		<form id={formId} action={action} method="get" className={search.form()}>
-			<div className={search.cells()}>
+		<form id={formId} action={action} method="get" className={search.form}>
+			<div className={search.cells}>
 				{fields.map((field) => {
 					const id = `${idPrefix}-${field.name}`;
 					return (
-						<div key={field.name} className={search.cell()}>
-							<label htmlFor={id} className={search.label()}>
+						<div key={field.name} className={search.cell}>
+							<label htmlFor={id} className={search.label}>
 								{field.label}
 							</label>
 							<input
@@ -135,21 +134,14 @@ export function BookletSearch({
 								placeholder={field.hint}
 								autoComplete={field.autoComplete ?? "off"}
 								enterKeyHint="search"
-								className={search.input()}
+								className={search.input}
 							/>
 						</div>
 					);
 				})}
 				{select ? <BookletSelectField {...select} id={`${idPrefix}-${select.name}`} /> : null}
 			</div>
-			<button
-				type="submit"
-				className={buttonStyles({
-					intent: "stamp",
-					size: "lg",
-					className: search.submit(),
-				})}
-			>
+			<button type="submit" className={search.submit}>
 				<SearchIcon className="size-5" />
 				{submitLabel}
 			</button>
