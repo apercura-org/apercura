@@ -386,6 +386,23 @@
 }
 
 /*
+ * Nothing moves inside a closed disclosure. Chrome skips the rendering of a closed `<details>`'s
+ * content, so a transition that starts there (a link's colour when the theme changes, once its
+ * style has been read) never gets a frame: it is listed by `document.getAnimations()` but its
+ * `finished` promise never settles. Unlayered for the same reason as the rule above, and
+ * `transition: none` rather than a short duration, which would still start one.
+ */
+details:not([open]) > :not(summary),
+details:not([open]) > :not(summary) *,
+details:not([open]) > :not(summary)::before,
+details:not([open]) > :not(summary) ::before,
+details:not([open]) > :not(summary)::after,
+details:not([open]) > :not(summary) ::after {
+	transition: none;
+	animation: none;
+}
+
+/*
  * Astryx's controls, drawn by the server. Astryx's `Link`, `Button`, `Badge`, `SegmentedControl`
  * and `DropdownMenu` are client components whose runtime (tooltips, layers, press tracking) costs
  * 60 to 230 KB of JavaScript on every page that prints one, and their stylesheet loads only with

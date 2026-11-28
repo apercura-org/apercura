@@ -1,5 +1,6 @@
 import { type Browser, type BrowserContext, expect, type Page, test } from "@playwright/test";
 import sharp from "sharp";
+import { expectFieldError } from "./field-error";
 import { latestEmailText } from "./mailpit";
 import {
 	createProAccount,
@@ -192,9 +193,10 @@ test("claim with Pro Santé Connect, complete the page, and the public page foll
 	// Markup is refused, not stored.
 	await page.getByRole("textbox", { name: "Accroche" }).fill("<b>Le meilleur</b>");
 	await page.getByRole("button", { name: "Enregistrer la page" }).click();
-	await expect(
-		page.getByText("Texte simple uniquement : pas de HTML ni de liens entre crochets."),
-	).toBeVisible();
+	await expectFieldError(
+		page.getByRole("textbox", { name: "Accroche" }),
+		"Texte simple uniquement : pas de HTML ni de liens entre crochets.",
+	);
 	await page.getByRole("textbox", { name: "Accroche" }).fill(headline);
 	await page.getByRole("button", { name: "Enregistrer la page" }).click();
 	await expect(page.getByText("Enregistré. Votre page publique est à jour.")).toBeVisible();
