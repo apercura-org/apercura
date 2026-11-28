@@ -1,4 +1,13 @@
-import { BookletSearch, CheckIcon, tableStyles } from "@apercura/ui";
+import {
+	BookletSearch,
+	CheckIcon,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
+} from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -12,8 +21,6 @@ import { routing } from "~/i18n/routing";
 import { pageMetadata } from "~/lib/seo";
 
 const STEPS = ["find", "verify", "complete"] as const;
-
-const table = tableStyles();
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/pro">): Promise<Metadata> {
 	const { locale: requested } = await params;
@@ -68,37 +75,29 @@ export default async function ProPage({ params }: PageProps<"/[locale]/pro">) {
 						<h2 id="steps-heading" className="type-title text-ink">
 							{t("stepsHeading")}
 						</h2>
-						<table className={table.table()} aria-labelledby="steps-heading">
-							<thead className={table.head()}>
-								<tr>
-									<th scope="col" className={table.column({ className: "w-16 sm:w-24" })}>
-										{t("columns.step")}
-									</th>
-									<th scope="col" className={table.column()}>
-										{t("columns.what")}
-									</th>
-								</tr>
-							</thead>
-							<tbody>
+						<DataTable aria-labelledby="steps-heading">
+							<DataTableHeader>
+								<DataTableHeaderCell className="w-16 sm:w-24">
+									{t("columns.step")}
+								</DataTableHeaderCell>
+								<DataTableHeaderCell>{t("columns.what")}</DataTableHeaderCell>
+							</DataTableHeader>
+							<DataTableBody>
 								{STEPS.map((step, index) => (
-									<tr key={step} className={table.row()}>
-										<td
-											className={table.cell({
-												className: "py-5 font-body text-title font-medium text-ink-muted tabular",
-											})}
-										>
+									<DataTableRow key={step}>
+										<DataTableCell className="py-5 font-body text-title font-medium text-ink-muted tabular">
 											{index + 1}
-										</td>
-										<td className={table.cell({ className: "py-5" })}>
+										</DataTableCell>
+										<DataTableCell className="py-5">
 											<p className="type-subtitle text-ink">{t(`steps.${step}.title`)}</p>
 											<p className="mt-1 max-w-[65ch] text-body text-ink">
 												{t(`steps.${step}.description`)}
 											</p>
-										</td>
-									</tr>
+										</DataTableCell>
+									</DataTableRow>
 								))}
-							</tbody>
-						</table>
+							</DataTableBody>
+						</DataTable>
 						{/* What claiming gives, told here rather than on every practitioner's page. */}
 						<div className="flex max-w-[65ch] flex-col gap-2">
 							<p className="text-body text-ink">{t("benefitsIntro")}</p>

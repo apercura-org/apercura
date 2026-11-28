@@ -87,7 +87,7 @@ The symbol ("Pin a") is a round tile with one sharp corner, a map pin tipped ont
 
 - **Astryx's elevation scale.** Overlays (menus, dialogs) take the theme's shadows. The one contained block of a page is a card with a border and no shadow. Nothing invents its own shadow.
 - **At most one container per page**: the next step on a practitioner's page, the search on the home. Everything else is separated by whitespace. A result in search or a listing is a list item.
-- **Dense data is rows**: Astryx `Table` or `List`, never a grid of cards.
+- **Dense data is rows**: a table (`DataTable` on public pages, Astryx `Table` in the pro area) or a `List`, never a grid of cards.
 - **Corners** come from the theme's radii. The stamp keeps its own.
 
 ## Components
@@ -114,6 +114,8 @@ Apercura's own pieces:
 - **Suggestions** (`packages/ui/src/astryx/suggest-box.tsx`). The search's "Qui ?" and "Où ?" are a WAI-ARIA editable combobox on Astryx's layer, because Astryx's `Typeahead` keeps the typed text out of the form and its `Selector` has no free text. The text is free and submitted with a plain GET form.
 - **Forms** (`packages/ui/src/components/form.tsx`). Astryx leaves validation to the app: native constraints on submit, server errors by field name, focus sent to the first invalid field.
 - **Links and link buttons on public pages** (`apps/web/src/components/text-link.tsx`, `action-link.tsx`). Astryx's `Link` and `Button` are client components that bring Astryx's tooltip and layer runtime, about 100 KB of JavaScript, to every page that prints one and every page that prefetches it (Lighthouse CI caps a page at 330 KB). A text link, or a primary action that is only a link (call, the establishment's page, booking before the panel), is rendered on the server, drawn by the same recipes (`linkStyles`, `buttonStyles`), and is a `next/link` when internal. The "Itinéraire" `DropdownMenu` loads when its trigger is pointed at, focused or pressed. Astryx's interactive components stay in the islands that need them.
+- **Tables on public pages** (`packages/ui/src/domain/data-table.tsx`). Astryx's `Table` is a client module of about 220 KB of JavaScript (gzip) with its plugins. A table of static data on a public page (the sources of the data pages, a guide's table, a listing's practitioners, the search results) is a `DataTable`: rendered on the server, drawn like Astryx's table from the theme's variables (balanced density, a divider between rows, header cells in the secondary text colour), with a caption or a heading as its name, column and row headers, and tabular figures where numbers line up. With `stacked`, its rows read as label-over-value pairs below 768 px. Astryx's `Table` stays for the pro area's interactive tables.
+- **Institutional pages** (`apps/web/src/components/legal-page.tsx`, `apps/web/src/lib/legal/`). One renderer draws every market's legal notice, privacy notice, terms, accessibility statement and data page; each market's module (`lib/legal/markets/<cc>.ts`) lists its sections, facts, authorities, sources and licences. Prose and headings, the facts as spaced label-over-value pairs, sources in a `DataTable`, no boxes or rules.
 - **Astryx's own words** ("Close", "Loading") come from the app's catalogs (namespace `Astryx`, given to `AstryxStringsProvider` in `packages/ui/src/astryx/strings.tsx`), in every language the site has.
 
 ## Honesty conventions

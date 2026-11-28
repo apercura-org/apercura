@@ -1,5 +1,5 @@
 import type { ServerEnv } from "~/env";
-import { LINKS } from "./links";
+import { LINKS } from "../links";
 
 /**
  * The facts the legal pages print about the publisher and the host (legal notice, privacy

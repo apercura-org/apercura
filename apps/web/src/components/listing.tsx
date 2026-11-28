@@ -1,6 +1,17 @@
 import { pager } from "@apercura/core";
 import { listingHasBillingSectors } from "@apercura/core/taxonomy";
-import { FieldList, FieldRow, linkStyles, ProvenanceNote, tableStyles } from "@apercura/ui";
+import {
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
+	FieldList,
+	FieldRow,
+	linkStyles,
+	ProvenanceNote,
+} from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { marketOf } from "~/i18n/locales";
@@ -19,8 +30,6 @@ import type { LandingPayload } from "~/server/queries/types";
  */
 
 export const sectionHeading = "type-title text-ink";
-
-const table = tableStyles();
 
 /** The page title block: a headline and a factual lead, closed by a hairline. */
 export function ListingTitle({
@@ -194,26 +203,21 @@ export async function PractitionerTable({
 		</span>
 	);
 	return (
-		<table className={table.table()}>
-			<caption className="sr-only">{caption}</caption>
-			<thead className={table.head()}>
-				<tr>
-					<th scope="col" className={table.column()}>
-						{t("columns.practitioner")}
-					</th>
-					{billing ? (
-						<>
-							<th scope="col" className={table.column({ className: "hidden md:table-cell" })}>
-								{bySector ? t("columns.sector") : t("columns.agreement")}
-							</th>
-							<th scope="col" className={table.column({ className: "hidden md:table-cell" })}>
-								{t("columns.carteVitale")}
-							</th>
-						</>
-					) : null}
-				</tr>
-			</thead>
-			<tbody>
+		<DataTable caption={caption} captionHidden>
+			<DataTableHeader>
+				<DataTableHeaderCell>{t("columns.practitioner")}</DataTableHeaderCell>
+				{billing ? (
+					<>
+						<DataTableHeaderCell className="hidden md:table-cell">
+							{bySector ? t("columns.sector") : t("columns.agreement")}
+						</DataTableHeaderCell>
+						<DataTableHeaderCell className="hidden md:table-cell">
+							{t("columns.carteVitale")}
+						</DataTableHeaderCell>
+					</>
+				) : null}
+			</DataTableHeader>
+			<DataTableBody>
 				{rows.map((row) => {
 					const sector = labels.billingSector(row.billingSector, bySector);
 					const address = [
@@ -223,8 +227,8 @@ export async function PractitionerTable({
 						.filter(Boolean)
 						.join(", ");
 					return (
-						<tr key={row.id} className={table.row()}>
-							<td className={table.cell()}>
+						<DataTableRow key={row.id}>
+							<DataTableCell>
 								<Link
 									href={{ pathname: "/praticien/[slug]", params: { slug: row.slug } }}
 									className={`${linkStyles()} type-subtitle`}
@@ -251,22 +255,22 @@ export async function PractitionerTable({
 										})}
 									</p>
 								) : null}
-							</td>
+							</DataTableCell>
 							{billing ? (
 								<>
-									<td className={table.cell({ className: "hidden text-meta md:table-cell" })}>
+									<DataTableCell className="hidden text-meta md:table-cell">
 										{sector ?? emptyCell}
-									</td>
-									<td className={table.cell({ className: "hidden text-meta md:table-cell" })}>
+									</DataTableCell>
+									<DataTableCell className="hidden text-meta md:table-cell">
 										{carteVitale(row.carteVitale) ?? emptyCell}
-									</td>
+									</DataTableCell>
 								</>
 							) : null}
-						</tr>
+						</DataTableRow>
 					);
 				})}
-			</tbody>
-		</table>
+			</DataTableBody>
+		</DataTable>
 	);
 }
 
