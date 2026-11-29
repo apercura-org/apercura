@@ -133,24 +133,22 @@ test("home search, results and an unclaimed practitioner page read in order", as
 	await expect(page.getByRole("combobox", { name: "Où ?" })).toBeFocused();
 	await page.keyboard.press("Enter");
 	await expect(page).toHaveURL(/\/recherche\?quoi=Fictif/);
-	await expect(page.getByRole("table", { name: "Résultats" })).toBeVisible();
+	await expect(page.getByRole("list", { name: "Résultats" })).toBeVisible();
 	const results = await readPage(page);
 	expectPhrasesInOrder(results, [
 		"main",
 		"heading, Recherche, level 1",
-		"search, Trouver un professionnel de santé",
 		"Vous avez cherché « Fictif »",
+		"search, Trouver un professionnel de santé",
 		"region, Résultats",
 		"heading, Résultats, level 2",
 		"Résultats 1 à 1",
 		/Personne ne paie pour apparaître plus haut\.$/,
 		/^La prise de rendez-vous en ligne n’est pas encore ouverte : appelez le cabinet/,
-		"table, Résultats",
-		"columnheader, Professionnel",
-		"columnheader, Lieu d’exercice",
-		"columnheader, Rendez-vous",
-		/^row, Dr Jean-Pierre Fictif Médecin généraliste /,
+		/^list, Résultats/,
 		"link, Dr Jean-Pierre Fictif",
+		"Médecin généraliste",
+		"Cabinet Medical de l'Exemple",
 		"link, Appeler le 01 99 00 01 01",
 		"end of main",
 	]);

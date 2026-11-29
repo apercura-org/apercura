@@ -32,11 +32,6 @@
 		"unknownPlaceBody": "Vérifiez l’orthographe ou saisissez une commune voisine.",
 		"departmentPlace": "District",
 		"bookingNotOpen": "Apercura ne propose pas la prise de rendez-vous en ligne en Suisse : contactez l’établissement.",
-		"columns": {
-			"practitioner": "Établissement",
-			"place": "Adresse",
-			"appointments": "Contact"
-		},
 		"outsidePlace": "Hors de {where}",
 		"rppsBody": "Cette clé n’est pas valide ou l’établissement n’a pas de page publique : l’annuaire ne recense que des hôpitaux, cliniques, EMS et pharmacies. Qui dirige un établissement peut tout de même trouver et revendiquer sa page.",
 		"distance": "À environ {km} km"

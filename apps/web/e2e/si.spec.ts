@@ -137,7 +137,9 @@ test("a wrong name part redirects to the canonical Slovenian slug, a malformed k
 test("a listing names its doctors with whether each takes new patients", async ({ page }) => {
 	await page.goto("/si/druzinski-zdravnik/osrednjeslovenska/ljubljana");
 	await expect(page.getByRole("heading", { level: 1 })).toContainText("Ljubljana");
-	const row = page.locator("tr", { has: page.locator('a[href$="/ana-primer-si90001"]') });
+	const row = page
+		.getByRole("listitem")
+		.filter({ has: page.locator('a[href$="/ana-primer-si90001"]') });
 	await expect(row).toContainText("Sprejema nove paciente");
 	await expect(row).toContainText("Primerna ulica 12, 1000 Ljubljana");
 	expect(await robotsOf(page)).toBe("index, follow");

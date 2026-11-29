@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BookletPage } from "~/components/booklet-page";
 import { RelatedGuides } from "~/components/guides";
 import { JsonLd } from "~/components/json-ld";
-import { CountLinks, ListingFacts, ListingSection, ListingTitle } from "~/components/listing";
+import { CountLinks, ListingFacts } from "~/components/listing";
+import { PageFrame, PageSection } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
@@ -21,6 +21,7 @@ import {
 	listingFees,
 } from "~/lib/market";
 import { placeLabel } from "~/lib/places";
+import { standaloneLink } from "~/lib/rhythm";
 import { CONTENT_LANGUAGES, DESCRIPTION_MAX, fitText, pageMetadata, pickTitle } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, graph, ids, itemListNode, webPageNode } from "~/lib/structured-data";
@@ -139,34 +140,32 @@ export default async function SpecialtyHub({ params }: Props) {
 					}),
 				])}
 			/>
-			<BookletPage>
-				<div className="flex flex-col gap-6">
-					<Trail locale={locale} items={trail} />
-					<ListingTitle
-						title={title}
-						lead={
-							// The cantons Switzerland covers for this kind, after the count.
-							swissCoverage ? (
-								<>
-									{t("hubLead", { count, listing })} {swissCoverage}
-								</>
-							) : (
-								t("hubLead", { count, listing })
-							)
-						}
-						note={
-							coverage
+			<PageFrame
+				trail={<Trail locale={locale} items={trail} />}
+				title={title}
+				lead={
+					// The cantons Switzerland covers for this kind, after the count.
+					swissCoverage ? (
+						<>
+							{t("hubLead", { count, listing })} {swissCoverage}
+						</>
+					) : (
+						t("hubLead", { count, listing })
+					)
+				}
+				meta={
+					coverage || gpCoverage ? (
+						<p className="max-w-[65ch] text-body text-ink-muted">
+							{coverage
 								? coverage.key === "pharmacyCoverage"
 									? t("pharmacyCoverage", { states: coverage.places })
 									: t("healthCentreCoverage", { regions: coverage.places })
-								: gpCoverage
-									? t("gpCoverage")
-									: null
-						}
-					/>
-				</div>
-
-				<ListingSection
+								: t("gpCoverage")}
+						</p>
+					) : null
+				}
+			>
+				<PageSection
 					id="departments-heading"
 					title={t("departmentsHeading", { listing })}
 					intro={t("departmentsIntro")}
@@ -183,7 +182,7 @@ export default async function SpecialtyHub({ params }: Props) {
 							count: department.practitionerCount,
 						}))}
 					/>
-				</ListingSection>
+				</PageSection>
 
 				<ListingFacts
 					locale={locale}
@@ -192,14 +191,14 @@ export default async function SpecialtyHub({ params }: Props) {
 					updatedAt={data.landing.updatedAt}
 				/>
 
-				<p className="text-body text-ink">
-					<Link href="/annuaire" className="link">
+				<p>
+					<Link href="/annuaire" className={`link ${standaloneLink} text-body`}>
 						{t("browseDirectory")}
 					</Link>
 				</p>
 
 				<RelatedGuides locale={locale} guides={guidesForListing(listingSlug)} />
-			</BookletPage>
+			</PageFrame>
 		</PublicPage>
 	);
 }

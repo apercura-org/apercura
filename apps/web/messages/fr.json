@@ -61,8 +61,6 @@
 			"title": "Cette page n’existe pas",
 			"body": "L’adresse est peut-être mal saisie, ou la page a été retirée. Cherchez dans l’annuaire, ou repartez de l’une des pages ci-dessous.",
 			"rootBody": "L’adresse est peut-être mal saisie, ou la page a été retirée. Choisissez un pays pour chercher dans son annuaire.",
-			"code": "Erreur 404",
-			"stamp": "Aucune page à cette adresse",
 			"nextHeading": "Ailleurs sur Apercura",
 			"home": "Page d’accueil",
 			"directory": "Annuaire par lieu",
@@ -206,10 +204,6 @@
 			"submit": "Retrouver ma page"
 		},
 		"stepsHeading": "Réclamer sa page, en trois étapes",
-		"columns": {
-			"step": "Étape",
-			"what": "Ce que vous faites"
-		},
 		"steps": {
 			"find": {
 				"title": "Retrouvez votre page",
@@ -266,11 +260,6 @@
 		"orderName": "Les résultats sont classés selon la proximité du nom, puis par ordre alphabétique. Personne ne paie pour apparaître plus haut.",
 		"orderNear": "Les résultats sont classés par distance depuis votre position. Personne ne paie pour apparaître plus haut.",
 		"bookingNotOpen": "La prise de rendez-vous en ligne n’est pas encore ouverte : appelez le cabinet, ou contactez l’établissement.",
-		"columns": {
-			"practitioner": "Professionnel",
-			"place": "Lieu d’exercice",
-			"appointments": "Rendez-vous"
-		},
 		"action": {
 			"call": "Appeler le {phone}",
 			"establishment": "Par l’établissement",
@@ -1629,10 +1618,7 @@
 		"rowFacts": "Secteur : {sector} · Carte Vitale : {carteVitale}",
 		"rowFactsAgreement": "Conventionnement : {sector} · Carte Vitale : {carteVitale}",
 		"columns": {
-			"practitioner": "Praticien",
-			"sector": "Secteur",
-			"agreement": "Conventionnement",
-			"carteVitale": "Carte Vitale"
+			"practitioner": "Praticien"
 		},
 		"pagination": {
 			"label": "Pages de la liste",
@@ -1655,6 +1641,7 @@
 		},
 		"communesHeading": "{listing} : communes de {place}",
 		"nearbyHeading": "{listing} : communes voisines",
+		"allPlaces": "Voir tous les lieux",
 		"establishmentsHeading": "Établissements à {place}",
 		"establishmentsIntro": "Hôpitaux, cliniques et centres de santé où exercent des praticiens inscrits comme {occupation}.",
 		"allSpecialties": "Toutes les spécialités à {place}",

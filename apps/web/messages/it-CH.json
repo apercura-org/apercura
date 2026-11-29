@@ -32,11 +32,6 @@
 		"unknownPlaceBody": "Controlli l’ortografia o scriva un Comune vicino.",
 		"departmentPlace": "Distretto",
 		"bookingNotOpen": "Apercura non offre la prenotazione online in Svizzera: contatti la struttura.",
-		"columns": {
-			"practitioner": "Struttura",
-			"place": "Indirizzo",
-			"appointments": "Contatto"
-		},
 		"outsidePlace": "Fuori da {where}",
 		"rppsBody": "Questa chiave non è valida o la struttura non ha una pagina pubblica: l’elenco comprende solo ospedali, cliniche, case per anziani e farmacie. Chi dirige una struttura può comunque trovare e rivendicare la sua pagina.",
 		"distance": "A circa {km} km"

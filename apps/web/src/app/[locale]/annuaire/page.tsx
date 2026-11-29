@@ -2,15 +2,16 @@ import { EmptyState } from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BookletPage } from "~/components/booklet-page";
 import { JsonLd } from "~/components/json-ld";
-import { CountLinks, ListingSection, ListingTitle } from "~/components/listing";
+import { CountLinks } from "~/components/listing";
+import { PageFrame, PageSection } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname, Link } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
 import { placeLabel } from "~/lib/places";
+import { standaloneLink } from "~/lib/rhythm";
 import { CONTENT_LANGUAGES, pageMetadata } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, graph, ids, itemListNode, webPageNode } from "~/lib/structured-data";
@@ -83,16 +84,16 @@ export default async function DirectoryPage({ params }: PageProps<"/[locale]/ann
 					}),
 				])}
 			/>
-			<BookletPage>
-				<div className="flex flex-col gap-6">
-					<Trail locale={locale} items={trail} />
-					<ListingTitle title={t("title")} lead={t("lead", { count: total })} />
-				</div>
+			<PageFrame
+				trail={<Trail locale={locale} items={trail} />}
+				title={t("title")}
+				lead={t("lead", { count: total })}
+			>
 				{index.regions.length === 0 ? (
 					<EmptyState title={t("emptyTitle")} description={t("emptyBody")} />
 				) : (
 					index.regions.map((region) => (
-						<ListingSection
+						<PageSection
 							key={region.code || "none"}
 							id={`region-${region.code || "none"}`}
 							title={region.name || t("otherRegion")}
@@ -107,19 +108,19 @@ export default async function DirectoryPage({ params }: PageProps<"/[locale]/ann
 								}))}
 							/>
 							{region.slug ? (
-								<p className="text-body text-ink">
+								<p>
 									<Link
 										href={{ pathname: "/annuaire/[dept]", params: { dept: region.slug } }}
-										className="link"
+										className={`link ${standaloneLink} text-body`}
 									>
 										{t("regionLink", { place: region.name })}
 									</Link>
 								</p>
 							) : null}
-						</ListingSection>
+						</PageSection>
 					))
 				)}
-			</BookletPage>
+			</PageFrame>
 		</PublicPage>
 	);
 }

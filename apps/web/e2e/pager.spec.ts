@@ -87,7 +87,8 @@ test("every page and every practitioner of a listing is a few clicks from its fi
 		// A crawler that stops following the links of noindex pages still gets here.
 		await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
 		for (const href of await page
-			.locator("main table a[href]")
+			.getByRole("list", { name: /praticiens/ })
+			.locator("a[href]")
 			.evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""))) {
 			if (PRACTITIONER_LINK.test(href) && !practitioners.has(href)) {
 				practitioners.set(href, clicks + 1);

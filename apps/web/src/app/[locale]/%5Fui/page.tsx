@@ -18,9 +18,9 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
-import { BookletPage } from "~/components/booklet-page";
 import { ClientIsland } from "~/components/client-island";
 import { Pagination } from "~/components/listing";
+import { PageFrame } from "~/components/page-frame";
 import { SiteHeader } from "~/components/site-header";
 import { clientEnv } from "~/env";
 import { routing } from "~/i18n/routing";
@@ -90,18 +90,12 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/_ui">
 			<TRPCReactProvider>
 				<SiteHeader locale={locale} href="/_ui" />
 				<main id="main" tabIndex={-1} className="flex-1 outline-none">
-					<div className="surface-shade border-b border-rule-soft">
-						<div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 pt-8 pb-10 sm:px-8">
-							<h1 className="type-headline">{t("title")}</h1>
-							<p className="max-w-[65ch] text-body text-ink-muted">{t("intro")}</p>
-						</div>
-					</div>
-					<BookletPage>
+					<PageFrame title={t("title")} lead={t("intro")}>
 						<section aria-labelledby="g-tokens" className="flex flex-col gap-6">
 							<SectionHeading id="g-tokens">{t("sections.tokens")}</SectionHeading>
 							<ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
 								{PALETTE_ORDER.map((name) => (
-									<li key={name} className="flex items-center gap-3 border-b border-rule-soft pb-3">
+									<li key={name} className="flex items-center gap-3">
 										<span
 											aria-hidden="true"
 											className="size-12 shrink-0 border border-ink"
@@ -138,10 +132,7 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/_ui">
 							<GalleryPrimitives />
 						</Suspense>
 
-						<section
-							aria-labelledby="g-domain"
-							className="flex flex-col gap-10 border-t border-rule-soft pt-6"
-						>
+						<section aria-labelledby="g-domain" className="flex flex-col gap-10">
 							<SectionHeading id="g-domain">{t("sections.domain")}</SectionHeading>
 
 							<div className="flex flex-col gap-3">
@@ -326,17 +317,14 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/_ui">
 							</div>
 						</section>
 
-						<section
-							aria-labelledby="g-booklet"
-							className="flex flex-col gap-8 border-t border-rule-soft pt-6"
-						>
+						<section aria-labelledby="g-booklet" className="flex flex-col gap-8">
 							<SectionHeading id="g-booklet">{t("sections.booklet")}</SectionHeading>
 							<BookletSample locale={locale} variant="unclaimed" />
 							<Suspense fallback={<SkeletonText lines={8} label={t("feedback.loadingLabel")} />}>
 								<BookletSample locale={locale} variant="verified" />
 							</Suspense>
 						</section>
-					</BookletPage>
+					</PageFrame>
 				</main>
 			</TRPCReactProvider>
 		</ClientIsland>

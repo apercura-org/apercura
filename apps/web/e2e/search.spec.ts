@@ -16,7 +16,7 @@ test.describe("without JavaScript", () => {
 
 	test("a name search lists the practitioner with a link to the page", async ({ page }) => {
 		await page.goto("/fr/recherche?quoi=Fictif");
-		const results = page.getByRole("table", { name: "Résultats" });
+		const results = page.getByRole("list", { name: "Résultats" });
 		await expect(results).toBeVisible();
 		const link = results.getByRole("link", { name: /Jean-Pierre Fictif/ });
 		await expect(link).toHaveAttribute("href", FICTIF_PAGE);
@@ -30,7 +30,7 @@ test.describe("without JavaScript", () => {
 		await page.getByLabel("Où ?").fill("75015");
 		await page.getByRole("button", { name: "Chercher" }).click();
 		await expect(page).toHaveURL(/\/recherche\?quoi=Essai&ou=75015&pays=fr$/);
-		await expect(page.getByRole("table", { name: "Résultats" })).toBeVisible();
+		await expect(page.getByRole("list", { name: "Résultats" })).toBeVisible();
 	});
 });
 

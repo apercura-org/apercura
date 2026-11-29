@@ -33,11 +33,6 @@
 		"unlistedBody": "In Malta, the directory lists community pharmacies for now, not hospitals, health centres, doctors or dentists. Search for a pharmacy's name instead, or browse the directory.",
 		"departmentPlace": "District",
 		"bookingNotOpen": "Apercura does not offer online booking in Malta: contact the pharmacy.",
-		"columns": {
-			"practitioner": "Pharmacy",
-			"place": "Address",
-			"appointments": "Contact"
-		},
 		"outsidePlace": "Outside {where}",
 		"rppsBody": "This licence number is not valid, or the pharmacy has no public page: the directory lists community pharmacies only. Whoever runs a pharmacy can still find and claim its page.",
 		"distance": "About {km} km away"

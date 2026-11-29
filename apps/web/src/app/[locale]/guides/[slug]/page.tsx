@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BookletPage } from "~/components/booklet-page";
 import { GuideBody } from "~/components/guide-body";
 import { GuideList, GuideSources, GuideToc } from "~/components/guides";
 import { JsonLd } from "~/components/json-ld";
+import { PageFrame } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { LOCALE_TAGS, marketOf } from "~/i18n/locales";
@@ -17,6 +17,7 @@ import { GUIDES, guideBySlug, guidesIn } from "~/lib/guides/catalog";
 import { formatGuideDate, readingMinutes } from "~/lib/guides/format";
 import { guideOgImageUrl } from "~/lib/guides/og";
 import { getTaxonomyLabels } from "~/lib/labels";
+import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import { BRAND, pageMetadata, pickTitle } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, graph, webPageNode } from "~/lib/structured-data";
@@ -136,45 +137,40 @@ export default async function GuidePage({ params }: Props) {
 					}),
 				])}
 			/>
-			<div className="rule-b">
-				<div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 pt-10 pb-10 sm:px-8 sm:pb-12">
-					<p className="type-caption text-ink">
-						{t("title")} · {category}
-					</p>
-					<h1 lang={lang} className="max-w-[26ch] type-headline">
-						{guide.title}
-					</h1>
-					<p lang={lang} className="max-w-[60ch] text-lead text-ink">
-						{guide.description}
-					</p>
-					<p className="flex flex-wrap gap-x-5 gap-y-1 text-meta text-ink">
-						<span>
-							<span className="type-caption me-1.5">{t("imprintUpdated")}</span>
-							<time dateTime={guide.updatedAt}>{updated}</time>
-						</span>
-						<span>
-							<span className="type-caption me-1.5">{t("imprintReviewed")}</span>
-							<time dateTime={guide.reviewedAt}>{reviewed}</time>
-						</span>
-						<span>{t("readingTime", { minutes: readingMinutes(guide.wordCount) })}</span>
-					</p>
-					<p className="text-meta text-ink-muted">{t("byline")}</p>
-					{lang ? <p className="text-meta text-ink">{t("frenchOnly")}</p> : null}
-				</div>
-			</div>
-			<BookletPage>
-				<Trail locale={locale} items={trail} />
-				<div className="grid gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16">
-					<article lang={lang} className="flex min-w-0 flex-col gap-8">
+			<PageFrame
+				trail={<Trail locale={locale} items={trail} />}
+				title={guide.title}
+				titleLang={lang}
+				lead={guide.description}
+				leadLang={lang}
+				meta={
+					<>
+						<p className="flex flex-wrap gap-x-5 gap-y-1 text-meta text-ink">
+							<span>{category}</span>
+							<span>
+								<span className="me-1.5 text-ink-muted">{t("imprintUpdated")}</span>
+								<time dateTime={guide.updatedAt}>{updated}</time>
+							</span>
+							<span>
+								<span className="me-1.5 text-ink-muted">{t("imprintReviewed")}</span>
+								<time dateTime={guide.reviewedAt}>{reviewed}</time>
+							</span>
+							<span>{t("readingTime", { minutes: readingMinutes(guide.wordCount) })}</span>
+						</p>
+						<p className="text-meta text-ink-muted">{t("byline")}</p>
+						{lang ? <p className="text-meta text-ink">{t("frenchOnly")}</p> : null}
+					</>
+				}
+			>
+				<div className="grid gap-12 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16">
+					<article lang={lang} className={`${rhythm.blocks} min-w-0`}>
 						{guide.category === "patients" ? (
 							<Notice role="none" title={t("emergencyTitle")} className="max-w-[65ch]">
 								<p>{t("emergencyBody")}</p>
 							</Notice>
 						) : null}
 						<GuideBody tokens={guide.tokens} externalLabel={tSite("externalLink")} />
-						<p className="max-w-[65ch] border-t border-rule-soft pt-4 text-meta text-ink-muted">
-							{t("disclaimer")}
-						</p>
+						<p className="max-w-[65ch] text-meta text-ink-muted">{t("disclaimer")}</p>
 						<GuideSources locale={locale} sources={guide.sources} />
 						<ProvenanceNote
 							locale={LOCALE_TAGS[locale]}
@@ -184,31 +180,28 @@ export default async function GuidePage({ params }: Props) {
 							updatedAt={guide.updatedAt}
 						/>
 					</article>
-					<div className="flex flex-col gap-8 lg:sticky lg:top-6 lg:self-start">
+					<div className={`${rhythm.blocks} lg:sticky lg:top-8 lg:self-start`}>
 						{guide.headings.length >= TOC_MIN_HEADINGS ? (
 							<GuideToc locale={locale} headings={guide.headings} />
 						) : null}
 						{guide.listings.length > 0 ? (
-							<nav aria-labelledby="guide-listings-heading" className="flex flex-col gap-2">
-								<h2 id="guide-listings-heading" className="type-caption text-ink">
+							<nav aria-labelledby="guide-listings-heading" className={rhythm.group}>
+								<h2 id="guide-listings-heading" className="type-subtitle text-ink">
 									{t("findPractitioners")}
 								</h2>
-								<ul className="flex flex-col border-t border-rule-soft">
+								<ul className="flex flex-col">
 									{guide.listings.map((listing) => (
-										<li key={listing} className="border-b border-rule-soft">
+										<li key={listing}>
 											<Link
 												href={{ pathname: "/[specialite]", params: { specialite: listing } }}
-												className="link flex min-h-11 items-center py-1.5 text-meta"
+												className={`link ${standaloneLink} text-meta`}
 											>
 												{labels.listing(listing) ?? listing}
 											</Link>
 										</li>
 									))}
-									<li className="border-b border-rule-soft">
-										<Link
-											href="/annuaire"
-											className="link flex min-h-11 items-center py-1.5 text-meta"
-										>
+									<li>
+										<Link href="/annuaire" className={`link ${standaloneLink} text-meta`}>
 											{tSite("footerNav.directory")}
 										</Link>
 									</li>
@@ -218,20 +211,19 @@ export default async function GuidePage({ params }: Props) {
 					</div>
 				</div>
 				{others.length > 0 ? (
-					<section aria-labelledby="other-guides-heading" className="flex flex-col gap-4">
-						<h2 id="other-guides-heading" className="type-title text-ink">
+					<section aria-labelledby="other-guides-heading" className={rhythm.section}>
+						<h2 id="other-guides-heading" className={sectionTitle}>
 							{t("otherGuides")}
 						</h2>
 						<GuideList locale={locale} guides={others} />
-						<Link
-							href="/guides"
-							className="link inline-flex min-h-11 items-center text-body font-semibold"
-						>
-							{t("allGuides")}
-						</Link>
+						<p>
+							<Link href="/guides" className={`link ${standaloneLink} text-body font-semibold`}>
+								{t("allGuides")}
+							</Link>
+						</p>
 					</section>
 				) : null}
-			</BookletPage>
+			</PageFrame>
 		</PublicPage>
 	);
 }

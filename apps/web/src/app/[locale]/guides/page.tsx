@@ -1,8 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BookletPage } from "~/components/booklet-page";
 import { GuideList } from "~/components/guides";
-import { InstitutionalCover } from "~/components/institutional";
+import { PageFrame } from "~/components/page-frame";
 import { PageGraph } from "~/components/page-graph";
 import { PublicPage } from "~/components/public-page";
 import { Trail } from "~/components/trail";
@@ -11,6 +10,7 @@ import { getPathname } from "~/i18n/navigation";
 import { GUIDES, guidesIn } from "~/lib/guides/catalog";
 import { GUIDE_CATEGORIES } from "~/lib/guides/guide";
 import { localeOf } from "~/lib/institutional";
+import { sectionTitle } from "~/lib/rhythm";
 import { pageMetadata } from "~/lib/seo";
 import { siteOrigin } from "~/lib/site-url";
 import { itemListNode } from "~/lib/structured-data";
@@ -44,12 +44,16 @@ export default async function GuidesIndex({ params }: PageProps<"/[locale]/guide
 
 	return (
 		<PublicPage locale={locale} href={HREF}>
-			<InstitutionalCover
+			<PageFrame
+				trail={<Trail locale={locale} items={[{ label: t("title"), href: HREF }]} />}
 				title={t("title")}
 				lead={t("lead")}
-				note={locale === "fr" ? null : t("frenchOnly")}
-			/>
-			<BookletPage>
+				meta={
+					locale === "fr" ? null : (
+						<p className="max-w-[65ch] text-meta text-ink-muted">{t("frenchOnly")}</p>
+					)
+				}
+			>
 				<PageGraph
 					locale={locale}
 					href={HREF}
@@ -71,16 +75,15 @@ export default async function GuidesIndex({ params }: PageProps<"/[locale]/guide
 						}),
 					]}
 				/>
-				<Trail locale={locale} items={[{ label: t("title"), href: HREF }]} />
 				{GUIDE_CATEGORIES.map((category) => (
 					<section
 						key={category}
 						id={category}
 						aria-labelledby={`${category}-heading`}
-						className="grid scroll-mt-6 gap-5 border-t border-rule-soft pt-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12"
+						className="grid scroll-mt-6 gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12"
 					>
-						<div className="flex flex-col gap-3">
-							<h2 id={`${category}-heading`} className="type-title text-ink">
+						<div className="flex flex-col gap-2">
+							<h2 id={`${category}-heading`} className={sectionTitle}>
 								{t(`categories.${category}.heading`)}
 							</h2>
 							<p className="max-w-[45ch] text-body text-ink">{t(`categories.${category}.intro`)}</p>
@@ -88,7 +91,7 @@ export default async function GuidesIndex({ params }: PageProps<"/[locale]/guide
 						<GuideList locale={locale} guides={guidesIn(category)} />
 					</section>
 				))}
-			</BookletPage>
+			</PageFrame>
 		</PublicPage>
 	);
 }

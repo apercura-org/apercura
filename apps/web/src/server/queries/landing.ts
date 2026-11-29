@@ -27,6 +27,10 @@ export type ListedPractitioner = PractitionerLink & {
 	addressLine: string | null;
 	postcode: string | null;
 	placeName: string | null;
+	/** E.164 phone of the place listed, when the registry publishes one: the row's next step. */
+	phone: string | null;
+	/** Establishment page of the place listed (FINESS establishments only). */
+	establishmentSlug: string | null;
 	/**
 	 * Slovenia: whether the doctor takes new patients at one of their practices, as the insurer's
 	 * list says (`mode_code`); null elsewhere and when no list says.
@@ -98,6 +102,7 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 						p.last_name, p.listing_slug, p.billing_sector, p.optam, p.carte_vitale,
 						a.practice_kind, s.name AS site_name,
 						coalesce(s.geo_address_line, s.address_line) AS address_line, s.postcode,
+						s.phone, s.slug AS establishment_slug,
 						-- A Slovenian address's town line is its post office, not its municipality.
 						CASE WHEN s.country_code = 'SI' THEN coalesce(s.commune_label, pl.name)
 							ELSE pl.name END AS place_name
@@ -119,7 +124,8 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 					first_name AS "firstName", last_name AS "lastName", listing_slug AS "listingSlug",
 					billing_sector AS "billingSector", optam, carte_vitale AS "carteVitale",
 					practice_kind AS "practiceKind", site_name AS "siteName", address_line AS "addressLine",
-					postcode, place_name AS "placeName",
+					postcode, place_name AS "placeName", phone,
+					establishment_slug AS "establishmentSlug",
 					CASE WHEN ${country} = 'SI' THEN (
 						SELECT bool_or(x.mode_code = 'accepting') FROM directory.activities x
 						WHERE x.practitioner_id = members.id AND x.removed_at IS NULL AND NOT x.hidden

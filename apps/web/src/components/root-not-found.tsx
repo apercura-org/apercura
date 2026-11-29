@@ -4,6 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { fontVariables } from "~/app/fonts";
 import { LOCALE_PREFIXES, LOCALE_TAGS } from "~/i18n/locales";
 import { INTERNATIONAL_LOCALE, MARKETS } from "~/lib/markets";
+import { standaloneLink } from "~/lib/rhythm";
+import { PageFrame } from "./page-frame";
 import "~/app/globals.css";
 
 /*
@@ -23,7 +25,7 @@ export async function rootNotFoundMetadata(): Promise<Metadata> {
 	return { title: t("metaTitle") };
 }
 
-const row = "link flex min-h-12 items-center py-2 text-body font-semibold";
+const row = `link ${standaloneLink} text-body font-semibold`;
 
 export async function RootNotFound() {
 	const t = await getTranslations({
@@ -43,7 +45,7 @@ export async function RootNotFound() {
 				 * inserts itself runs.
 				 */}
 				<script async src="/theme.js" />
-				<header className="surface-paper rule-b">
+				<header className="surface-paper">
 					<div className="mx-auto flex min-h-16 max-w-6xl items-center px-5 py-2 sm:px-8">
 						<a
 							href="/"
@@ -55,26 +57,22 @@ export async function RootNotFound() {
 					</div>
 				</header>
 				<main id="main" className="flex-1">
-					<div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-5 pt-10 pb-14 sm:px-8 sm:pt-14 lg:pt-16">
-						<div className="flex flex-col gap-4 lg:w-2/3">
-							<h1 className="type-display text-balance">{t("title")}</h1>
-							<p className="max-w-[52ch] text-lead text-ink-muted">{t("rootBody")}</p>
-						</div>
-						<ul className="flex flex-col border-t border-ink lg:w-2/3">
+					<PageFrame title={t("title")} lead={t("rootBody")}>
+						<ul className="flex flex-col">
 							{open.map((market) => (
-								<li key={market.country} className="border-b border-rule-soft">
+								<li key={market.country}>
 									<a href={LOCALE_PREFIXES[market.locale]} className={row}>
 										{regions.of(market.country) ?? market.country}
 									</a>
 								</li>
 							))}
-							<li className="border-b border-rule-soft">
+							<li>
 								<a href="/" className={row}>
 									{t("international")}
 								</a>
 							</li>
 						</ul>
-					</div>
+					</PageFrame>
 				</main>
 			</body>
 		</html>

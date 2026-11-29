@@ -1,16 +1,16 @@
 import { Badge, BrandLogo } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BookletPage } from "~/components/booklet-page";
-import { InstitutionalCover } from "~/components/institutional";
 import { JsonLd } from "~/components/json-ld";
 import { type LanguageOffer, LanguageSuggestion } from "~/components/language-suggestion";
+import { PageFrame } from "~/components/page-frame";
 import { ThemeSwitch } from "~/components/theme-switch";
 import { serverEnv } from "~/env";
 import { CATALOG_LANGUAGES, LOCALE_TAGS, LOCALES, marketOf, OG_LOCALES } from "~/i18n/locales";
 import { getPathname, type Href } from "~/i18n/navigation";
 import { LINKS } from "~/lib/links";
 import { INTERNATIONAL_LOCALE, MARKETS, type Market } from "~/lib/markets";
+import { rhythm, sectionTitle } from "~/lib/rhythm";
 
 /**
  * The other languages a market's pages are read in (France: en, de, es, it; Switzerland: French
@@ -110,7 +110,7 @@ export default async function InternationalHome() {
 					...apercuraSiteNodes(),
 				])}
 			/>
-			<header className="surface-paper rule-b">
+			<header className="surface-paper">
 				<div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-2 sm:px-8">
 					<a
 						href="/"
@@ -128,20 +128,19 @@ export default async function InternationalHome() {
 				</div>
 			</header>
 			<main id="main" tabIndex={-1} className="flex-1 outline-none">
-				<InstitutionalCover title={t("title")} lead={t("lead")} />
-				<BookletPage>
-					<section aria-labelledby="countries-heading" className="flex flex-col gap-5">
-						<div className="flex max-w-[65ch] flex-col gap-2">
-							<h2 id="countries-heading" className="type-title text-ink">
+				<PageFrame title={t("title")} lead={t("lead")}>
+					<section aria-labelledby="countries-heading" className={rhythm.section}>
+						<div className={`${rhythm.group} max-w-[65ch]`}>
+							<h2 id="countries-heading" className={sectionTitle}>
 								{t("countries.heading")}
 							</h2>
 							<p className="text-body text-ink">{t("countries.intro")}</p>
 						</div>
-						<ul className="flex flex-col border-t border-rule-soft">
+						<ul className="flex flex-col gap-4">
 							{open.map((market) => (
 								<li
 									key={market.country}
-									className="flex flex-col gap-1 border-b border-rule-soft py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+									className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
 								>
 									<div className="flex flex-wrap items-baseline gap-3">
 										<a
@@ -177,7 +176,7 @@ export default async function InternationalHome() {
 							{planned.map((market) => (
 								<li
 									key={market.country}
-									className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule-soft py-4"
+									className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-6 gap-y-1"
 								>
 									<span className="type-subtitle text-ink">{countryName(market.country)}</span>
 									<span className="text-meta text-ink-muted">{t("countries.soon")}</span>
@@ -186,8 +185,8 @@ export default async function InternationalHome() {
 						</ul>
 					</section>
 
-					<section aria-labelledby="principles-heading" className="flex flex-col gap-4">
-						<h2 id="principles-heading" className="type-title text-ink">
+					<section aria-labelledby="principles-heading" className={rhythm.section}>
+						<h2 id="principles-heading" className={sectionTitle}>
 							{t("principles.heading")}
 						</h2>
 						<ul className="flex max-w-[65ch] list-disc flex-col gap-2 ps-5 text-body text-ink">
@@ -197,9 +196,9 @@ export default async function InternationalHome() {
 						</ul>
 					</section>
 
-					<section aria-labelledby="more-heading" className="flex flex-col gap-4">
-						<div className="flex max-w-[65ch] flex-col gap-2">
-							<h2 id="more-heading" className="type-title text-ink">
+					<section aria-labelledby="more-heading" className={rhythm.section}>
+						<div className={`${rhythm.group} max-w-[65ch]`}>
+							<h2 id="more-heading" className={sectionTitle}>
 								{t("more.heading")}
 							</h2>
 							<p className="text-body text-ink">{t("more.intro")}</p>
@@ -217,10 +216,10 @@ export default async function InternationalHome() {
 							))}
 						</ul>
 					</section>
-				</BookletPage>
+				</PageFrame>
 			</main>
-			<footer className="surface-paper rule-t mt-auto">
-				<div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:px-8">
+			<footer className="surface-paper mt-auto">
+				<div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 pt-16 pb-10 sm:px-8">
 					<div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 						<div className="flex flex-col gap-1">
 							<p className="type-wordmark">{tSite("wordmark")}</p>
@@ -239,7 +238,6 @@ export default async function InternationalHome() {
 							dark: tSite("theme.dark"),
 							system: tSite("theme.system"),
 						}}
-						className="border-t border-rule-soft pt-4"
 					/>
 				</div>
 			</footer>

@@ -1,8 +1,8 @@
 import { BrandLogo } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
-import { BookletPage } from "~/components/booklet-page";
 import { ClientIsland } from "~/components/client-island";
+import { PageFrame } from "~/components/page-frame";
 import { SiteFooter } from "~/components/site-footer";
 import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
@@ -69,7 +69,7 @@ export async function ProShell({
 		<ClientIsland locale={locale} namespaces="all">
 			<TRPCReactProvider>
 				<div>
-					<header className="surface-paper border-b border-rule-soft">
+					<header className="surface-paper">
 						<div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-2 sm:px-8">
 							<Link
 								href="/"
@@ -102,17 +102,9 @@ export async function ProShell({
 					</header>
 				</div>
 				<main id="main" tabIndex={-1} className="flex-1 outline-none">
-					<div className="surface-shade border-b border-rule-soft">
-						<div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 pt-10 pb-10 sm:px-8 sm:pt-12">
-							<h1 className="max-w-[20ch] type-headline">{title}</h1>
-							{lead ? (
-								<p className="max-w-[58ch] text-lead text-ink-muted [overflow-wrap:anywhere]">
-									{lead}
-								</p>
-							) : null}
-						</div>
-					</div>
-					<BookletPage>{children}</BookletPage>
+					<PageFrame title={title} lead={lead}>
+						{children}
+					</PageFrame>
 				</main>
 				<SiteFooter locale={locale} />
 			</TRPCReactProvider>

@@ -61,8 +61,6 @@
 			"title": "Questa pagina non esiste",
 			"body": "L’indirizzo potrebbe essere scritto male, oppure la pagina è stata rimossa. Cerchi nell’elenco o riparta da una delle pagine qui sotto.",
 			"rootBody": "L’indirizzo potrebbe essere scritto male, oppure la pagina è stata rimossa. Scelga un paese per cercare nel suo elenco.",
-			"code": "Errore 404",
-			"stamp": "Nessuna pagina a questo indirizzo",
 			"nextHeading": "Altrove su Apercura",
 			"home": "Pagina iniziale",
 			"directory": "Elenco per luogo",
@@ -206,10 +204,6 @@
 			"submit": "Trovare la mia pagina"
 		},
 		"stepsHeading": "Rivendicare la sua pagina in tre passaggi",
-		"columns": {
-			"step": "Passaggio",
-			"what": "Che cosa fa"
-		},
 		"steps": {
 			"find": {
 				"title": "Trovare la sua pagina",
@@ -266,11 +260,6 @@
 		"orderName": "I risultati sono ordinati in base alla corrispondenza del nome, poi in ordine alfabetico. Nessuno paga per comparire più in alto.",
 		"orderNear": "I risultati sono ordinati per distanza da lei. Nessuno paga per comparire più in alto.",
 		"bookingNotOpen": "La prenotazione online non è ancora disponibile: telefoni allo studio o contatti la struttura.",
-		"columns": {
-			"practitioner": "Professionista",
-			"place": "Sede di esercizio",
-			"appointments": "Appuntamenti"
-		},
 		"action": {
 			"call": "Chiamare il {phone}",
 			"establishment": "Tramite la struttura",
@@ -1629,10 +1618,7 @@
 		"rowFacts": "Settore: {sector} · Carte Vitale: {carteVitale}",
 		"rowFactsAgreement": "Convenzione: {sector} · Carte Vitale: {carteVitale}",
 		"columns": {
-			"practitioner": "Professionista",
-			"sector": "Settore",
-			"agreement": "Convenzione",
-			"carteVitale": "Carte Vitale"
+			"practitioner": "Professionista"
 		},
 		"pagination": {
 			"label": "Pagine dell’elenco",
@@ -1655,6 +1641,7 @@
 		},
 		"communesHeading": "{listing}: comuni di {place}",
 		"nearbyHeading": "{listing}: comuni vicini",
+		"allPlaces": "Mostra tutti i luoghi",
 		"establishmentsHeading": "Strutture a {place}",
 		"establishmentsIntro": "Ospedali, cliniche e centri sanitari in cui lavorano i professionisti elencati come {occupation}.",
 		"allSpecialties": "Tutte le specializzazioni a {place}",

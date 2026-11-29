@@ -1,4 +1,4 @@
-import { Badge, FieldRow } from "@apercura/ui";
+import { Badge } from "@apercura/ui";
 import type { ReactNode } from "react";
 import { TextLink } from "~/components/text-link";
 import { rhythm, sectionTitle } from "~/lib/rhythm";
@@ -13,35 +13,27 @@ export type ProseContent = {
 };
 
 /**
- * The opening of an institutional page: title, a short lead and, for drafts, a printed mark
- * saying what is still to be completed. On the page's one ground, no rule under it.
+ * What an institutional page prints under its lead: for drafts, a mark saying what is still to
+ * be completed, and a short line on what the `{{…}}` placeholders mean.
  */
-export function InstitutionalCover({
-	title,
-	lead,
+export function InstitutionalMeta({
 	mark,
 	note,
 }: {
-	title: string;
-	lead: string;
 	/** e.g. "Draft: to be completed before launch". */
 	mark?: string;
-	/** A short line under the lead, e.g. what the `{{…}}` placeholders mean. */
 	note?: string | null;
 }) {
+	if (!mark && !note) return null;
 	return (
-		<div className={rhythm.column}>
-			<div className="flex flex-col gap-4 pt-10 lg:pt-14">
-				{mark ? (
-					<p>
-						<Badge tone="ink">{mark}</Badge>
-					</p>
-				) : null}
-				<h1 className="max-w-[22ch] type-headline">{title}</h1>
-				<p className="max-w-[60ch] text-lead text-ink">{lead}</p>
-				{note ? <p className="max-w-[65ch] text-meta text-ink-muted">{note}</p> : null}
-			</div>
-		</div>
+		<>
+			{mark ? (
+				<p>
+					<Badge tone="ink">{mark}</Badge>
+				</p>
+			) : null}
+			{note ? <p className="max-w-[65ch] text-meta text-ink-muted">{note}</p> : null}
+		</>
 	);
 }
 
@@ -143,26 +135,5 @@ export function LegalFactValue({
 		</a>
 	) : (
 		fact.value
-	);
-}
-
-/** A field row whose value is a legal fact (see LegalFactValue). */
-export function LegalFactRow({
-	label,
-	fact,
-	email,
-	emptyLabel,
-}: {
-	label: string;
-	fact: { value: string; missing: boolean };
-	email?: boolean;
-	emptyLabel: string;
-}) {
-	return (
-		<FieldRow
-			label={label}
-			value={<LegalFactValue fact={fact} email={email} />}
-			emptyLabel={emptyLabel}
-		/>
 	);
 }

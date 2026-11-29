@@ -1,23 +1,15 @@
-import {
-	BookletSearch,
-	CheckIcon,
-	DataTable,
-	DataTableBody,
-	DataTableCell,
-	DataTableHeader,
-	DataTableHeaderCell,
-	DataTableRow,
-} from "@apercura/ui";
+import { BookletSearch, CheckIcon } from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BookletPage } from "~/components/booklet-page";
+import { PageFrame } from "~/components/page-frame";
 import { PageGraph } from "~/components/page-graph";
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
 import { SpecimenPage } from "~/components/specimen-page";
 import { getPathname } from "~/i18n/navigation";
 import { routing } from "~/i18n/routing";
+import { rhythm, sectionTitle } from "~/lib/rhythm";
 import { pageMetadata } from "~/lib/seo";
 
 const STEPS = ["find", "verify", "complete"] as const;
@@ -54,50 +46,36 @@ export default async function ProPage({ params }: PageProps<"/[locale]/pro">) {
 			/>
 			<SiteHeader locale={locale} href="/pro" />
 			<main id="main" tabIndex={-1} className="flex-1 outline-none">
-				<div className="surface-shade border-b border-rule-soft">
-					<div className="mx-auto flex min-h-[calc(60svh-3.5rem)] w-full max-w-6xl flex-col justify-end gap-7 px-5 pt-12 pb-12 sm:px-8 sm:pb-14">
-						<div className="flex flex-col gap-4">
-							<h1 className="max-w-[20ch] type-headline">{t("title")}</h1>
-							<p className="max-w-[58ch] text-lead text-ink">{t("lead")}</p>
-						</div>
-						<BookletSearch
-							className="max-w-3xl"
-							action={getPathname({ href: "/recherche", locale })}
-							label={t("search.label")}
-							submitLabel={t("search.submit")}
-							fields={[{ name: "quoi", label: t("search.field"), hint: t("search.hint") }]}
-						/>
-					</div>
-				</div>
-
-				<BookletPage>
-					<section aria-labelledby="steps-heading" className="flex flex-col gap-5">
-						<h2 id="steps-heading" className="type-title text-ink">
+				<PageFrame title={t("title")} lead={t("lead")}>
+					<BookletSearch
+						className="max-w-3xl"
+						action={getPathname({ href: "/recherche", locale })}
+						label={t("search.label")}
+						submitLabel={t("search.submit")}
+						fields={[{ name: "quoi", label: t("search.field"), hint: t("search.hint") }]}
+					/>
+					<section aria-labelledby="steps-heading" className={rhythm.section}>
+						<h2 id="steps-heading" className={sectionTitle}>
 							{t("stepsHeading")}
 						</h2>
-						<DataTable aria-labelledby="steps-heading">
-							<DataTableHeader>
-								<DataTableHeaderCell className="w-16 sm:w-24">
-									{t("columns.step")}
-								</DataTableHeaderCell>
-								<DataTableHeaderCell>{t("columns.what")}</DataTableHeaderCell>
-							</DataTableHeader>
-							<DataTableBody>
-								{STEPS.map((step, index) => (
-									<DataTableRow key={step}>
-										<DataTableCell className="pt-5 pb-5 font-body text-title font-medium text-ink-muted tabular">
-											{index + 1}
-										</DataTableCell>
-										<DataTableCell className="pt-5 pb-5">
-											<p className="type-subtitle text-ink">{t(`steps.${step}.title`)}</p>
-											<p className="mt-1 max-w-[65ch] text-body text-ink">
-												{t(`steps.${step}.description`)}
-											</p>
-										</DataTableCell>
-									</DataTableRow>
-								))}
-							</DataTableBody>
-						</DataTable>
+						<ol className="flex flex-col gap-6">
+							{STEPS.map((step, index) => (
+								<li key={step} className="flex gap-4 sm:gap-6">
+									<span
+										aria-hidden="true"
+										className="w-8 shrink-0 font-body text-title font-medium text-ink-muted tabular"
+									>
+										{index + 1}
+									</span>
+									<div className={rhythm.group}>
+										<h3 className="type-subtitle text-ink">{t(`steps.${step}.title`)}</h3>
+										<p className="max-w-[65ch] text-body text-ink">
+											{t(`steps.${step}.description`)}
+										</p>
+									</div>
+								</li>
+							))}
+						</ol>
 						{/* What claiming gives, told here rather than on every practitioner's page. */}
 						<div className="flex max-w-[65ch] flex-col gap-2">
 							<p className="text-body text-ink">{t("benefitsIntro")}</p>
@@ -112,9 +90,9 @@ export default async function ProPage({ params }: PageProps<"/[locale]/pro">) {
 						</div>
 					</section>
 
-					<section aria-labelledby="sample-heading" className="flex flex-col gap-5">
-						<div className="flex flex-col gap-1">
-							<h2 id="sample-heading" className="type-title text-ink">
+					<section aria-labelledby="sample-heading" className={rhythm.section}>
+						<div className={rhythm.group}>
+							<h2 id="sample-heading" className={sectionTitle}>
 								{t("sampleHeading")}
 							</h2>
 							<p className="text-meta text-ink-muted">{t("sampleNote")}</p>
@@ -122,13 +100,13 @@ export default async function ProPage({ params }: PageProps<"/[locale]/pro">) {
 						<SpecimenPage locale={locale} />
 					</section>
 
-					<section aria-labelledby="facts-heading" className="flex max-w-[65ch] flex-col gap-3">
-						<h2 id="facts-heading" className="type-title text-ink">
+					<section aria-labelledby="facts-heading" className={`${rhythm.group} max-w-[65ch]`}>
+						<h2 id="facts-heading" className={sectionTitle}>
 							{t("factsHeading")}
 						</h2>
 						<p className="text-body text-ink">{t("facts")}</p>
 					</section>
-				</BookletPage>
+				</PageFrame>
 			</main>
 			<SiteFooter locale={locale} />
 		</>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { BookletPage } from "~/components/booklet-page";
 import { ClientIsland } from "~/components/client-island";
+import { PageFrame } from "~/components/page-frame";
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
 import type { Locale } from "~/i18n/routing";
@@ -16,7 +16,7 @@ interface AuthFrameProps {
 	children: ReactNode;
 }
 
-/** Sign-in, sign-up and confirmation pages: the title on the quiet shade, the form on a booklet page. */
+/** Sign-in, sign-up and confirmation pages: the title and its lead, then the form, on the page frame. */
 export async function AuthFrame({ locale, pathname, title, lead, children }: AuthFrameProps) {
 	// The practitioner space is never indexed and full of forms: it gets the whole catalogue and the API client.
 	return (
@@ -24,13 +24,9 @@ export async function AuthFrame({ locale, pathname, title, lead, children }: Aut
 			<TRPCReactProvider>
 				<SiteHeader locale={locale} href={pathname} />
 				<main id="main" tabIndex={-1} className="flex-1 outline-none">
-					<div className="surface-shade border-b border-rule-soft">
-						<div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 pt-10 pb-10 sm:px-8 sm:pb-12">
-							<h1 className="max-w-[20ch] type-headline">{title}</h1>
-							{lead ? <p className="max-w-[58ch] text-lead text-ink">{lead}</p> : null}
-						</div>
-					</div>
-					<BookletPage>{children}</BookletPage>
+					<PageFrame title={title} lead={lead}>
+						{children}
+					</PageFrame>
 				</main>
 				<SiteFooter locale={locale} />
 			</TRPCReactProvider>

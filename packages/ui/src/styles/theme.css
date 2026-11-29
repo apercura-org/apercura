@@ -157,7 +157,7 @@
 	color: var(--color-ink);
 }
 
-/* The quiet neutral surface: page openings, the footer, title strips. */
+/* The quiet neutral surface: a muted panel (the pro editor's preview bar, the gallery's samples). */
 @utility surface-shade {
 	--focus-ring: var(--color-stamp);
 	background-color: var(--color-paper-shade);
@@ -244,18 +244,6 @@
 	);
 }
 
-/*
- * The form's printed rules: one hairline (`rule-soft`) under the header, between the sections of
- * a page and above the footer, the same hairline that rules a list's rows.
- */
-@utility rule-t {
-	border-top: 1px solid var(--color-rule-soft);
-}
-
-@utility rule-b {
-	border-bottom: 1px solid var(--color-rule-soft);
-}
-
 /* Times, fees, counts and numbers that line up: Allo's tabular figures. */
 @utility tabular {
 	font-variant-numeric: tabular-nums lining-nums;
@@ -304,7 +292,7 @@
 
 	/*
 	 * The built Astryx theme (imported above) also gives bare headings, paragraphs and small print
-	 * a type of their own, in the lower `reset` layer. The booklet sets its type with its own
+	 * a type of their own, in the lower `reset` layer. The pages set their type with their own
 	 * roles: these elements inherit.
 	 */
 	:where(h1, h2, h3, h4, h5, h6, p, small) {

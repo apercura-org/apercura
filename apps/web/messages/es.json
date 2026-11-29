@@ -61,8 +61,6 @@
 			"title": "Esta página no existe",
 			"body": "Puede que la dirección esté mal escrita o que la página se haya retirado. Busque en el directorio o vuelva a empezar desde una de las páginas de abajo.",
 			"rootBody": "Puede que la dirección esté mal escrita o que la página se haya retirado. Elija un país para buscar en su directorio.",
-			"code": "Error 404",
-			"stamp": "Ninguna página en esta dirección",
 			"nextHeading": "En otras partes de Apercura",
 			"home": "Página de inicio",
 			"directory": "Directorio por lugar",
@@ -206,10 +204,6 @@
 			"submit": "Encontrar mi página"
 		},
 		"stepsHeading": "Reclamar su página, en tres pasos",
-		"columns": {
-			"step": "Paso",
-			"what": "Qué hace usted"
-		},
 		"steps": {
 			"find": {
 				"title": "Encontrar su página",
@@ -266,11 +260,6 @@
 		"orderName": "Los resultados se ordenan según su coincidencia con el nombre y después alfabéticamente. Nadie paga por aparecer más arriba.",
 		"orderNear": "Los resultados se ordenan por distancia desde su ubicación. Nadie paga por aparecer más arriba.",
 		"bookingNotOpen": "La reserva en línea todavía no está abierta: llame a la consulta o póngase en contacto con el centro.",
-		"columns": {
-			"practitioner": "Profesional sanitario",
-			"place": "Lugar de ejercicio",
-			"appointments": "Citas"
-		},
 		"action": {
 			"call": "Llamar al {phone}",
 			"establishment": "A través del centro",
@@ -1629,10 +1618,7 @@
 		"rowFacts": "Sector: {sector} · Carte Vitale: {carteVitale}",
 		"rowFactsAgreement": "Convenio: {sector} · Carte Vitale: {carteVitale}",
 		"columns": {
-			"practitioner": "Profesional sanitario",
-			"sector": "Sector",
-			"agreement": "Convenio",
-			"carteVitale": "Carte Vitale"
+			"practitioner": "Profesional sanitario"
 		},
 		"pagination": {
 			"label": "Páginas de la lista",
@@ -1655,6 +1641,7 @@
 		},
 		"communesHeading": "{listing}: municipios de {place}",
 		"nearbyHeading": "{listing}: municipios cercanos",
+		"allPlaces": "Ver todos los lugares",
 		"establishmentsHeading": "Centros en {place}",
 		"establishmentsIntro": "Hospitales, clínicas y centros de salud donde trabajan los profesionales sanitarios que figuran como {occupation}.",
 		"allSpecialties": "Todas las especialidades en {place}",

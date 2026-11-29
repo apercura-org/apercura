@@ -61,8 +61,6 @@
 			"title": "Šī lapa nepastāv",
 			"body": "Iespējams, adrese ir ierakstīta kļūdaini vai lapa ir izņemta. Meklējiet katalogā vai sāciet no kādas no tālāk norādītajām lapām.",
 			"rootBody": "Iespējams, adrese ir ierakstīta kļūdaini vai lapa ir izņemta. Izvēlieties valsti, lai meklētu tās katalogā.",
-			"code": "Kļūda 404",
-			"stamp": "Šajā adresē lapas nav",
 			"nextHeading": "Citur Apercurā",
 			"home": "Sākumlapa",
 			"directory": "Katalogs pa vietām",
@@ -196,11 +194,6 @@
 		"orderName": "Rezultāti sakārtoti pēc tā, cik precīzi atbilst nosaukums, pēc tam alfabētiski. Neviens nemaksā par augstāku vietu.",
 		"orderNear": "Rezultāti sakārtoti pēc attāluma no jums. Neviens nemaksā par augstāku vietu.",
 		"bookingNotOpen": "Apercura Latvijā nepiedāvā pierakstu tiešsaistē: zvaniet iestādei.",
-		"columns": {
-			"practitioner": "Iestāde",
-			"place": "Adrese",
-			"appointments": "Kontakti"
-		},
 		"action": {
 			"call": "Zvanīt: {phone}",
 			"establishment": "Ar slimnīcas starpniecību",
@@ -487,10 +480,7 @@
 		"rowFacts": "Līgums ar NVD: {sector} · Apdrošināšanas karte: {carteVitale}",
 		"rowFactsAgreement": "Līgums ar NVD: {sector} · Apdrošināšanas karte: {carteVitale}",
 		"columns": {
-			"practitioner": "Iestāde",
-			"sector": "Līgums ar NVD",
-			"agreement": "Līgums ar NVD",
-			"carteVitale": "Apdrošināšanas karte"
+			"practitioner": "Iestāde"
 		},
 		"pagination": {
 			"label": "Saraksta lapas",
@@ -513,6 +503,7 @@
 		},
 		"communesHeading": "{listing} – {place}: pilsētas un pagasti",
 		"nearbyHeading": "{listing}: tuvākās pilsētas un pagasti",
+		"allPlaces": "Rādīt visas vietas",
 		"establishmentsHeading": "Slimnīcas – {place}",
 		"establishmentsIntro": "Slimnīcas, klīnikas un veselības centri, kuros strādā speciālisti no sadaļas „{occupation}”.",
 		"allSpecialties": "Visi iestāžu veidi – {place}",

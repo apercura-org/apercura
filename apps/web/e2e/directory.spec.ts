@@ -100,7 +100,12 @@ test("a nurse's page states the agreement without a sector or OPTAM", async ({ p
 
 	await page.goto(NURSE_LANDING);
 	await expect(page.getByRole("link", { name: "Pauline Soignante" })).toBeVisible();
-	await expect(page.getByRole("columnheader", { name: "Conventionnement" })).toBeAttached();
+	await expect(
+		page
+			.getByRole("list", { name: /praticien/ })
+			.getByText(/^Conventionnement : /)
+			.first(),
+	).toBeVisible();
 	await expect(page.locator("main").getByText(/secteur/i)).toHaveCount(0);
 });
 
@@ -189,7 +194,7 @@ test("one Open Graph image per profession", async ({ request }) => {
 
 test("search results offer the next step and stay in the searched place", async ({ page }) => {
 	await page.goto("/fr/recherche?quoi=Essai&ou=75015");
-	const results = page.getByRole("table", { name: "Résultats" });
+	const results = page.getByRole("list", { name: "Résultats" });
 	await expect(results).toBeVisible();
 	const calls = results.getByRole("link", { name: /^Appeler le / });
 	expect(await calls.count()).toBeGreaterThan(0);

@@ -53,12 +53,6 @@ export {
 export { Link, type LinkProps, LinkProvider } from "./components/link";
 export { ListBox, ListBoxItem } from "./components/list-box";
 export { Menu, MenuItem, type MenuProps, MenuTrigger } from "./components/menu";
-export {
-	MetadataList,
-	MetadataListItem,
-	type MetadataListItemProps,
-	type MetadataListProps,
-} from "./components/metadata-list";
 export { Notice, type NoticeProps } from "./components/notice";
 export { OtpField, type OtpFieldProps } from "./components/otp-field";
 export { Popover, PopoverDialog } from "./components/popover";

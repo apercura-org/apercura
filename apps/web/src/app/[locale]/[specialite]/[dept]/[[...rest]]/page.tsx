@@ -3,17 +3,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BookletPage } from "~/components/booklet-page";
 import { RelatedGuides } from "~/components/guides";
 import { JsonLd } from "~/components/json-ld";
 import {
 	CountLinks,
 	ListingFacts,
-	ListingSection,
-	ListingTitle,
 	Pagination,
-	PractitionerTable,
+	PlaceChoice,
+	PractitionerResults,
 } from "~/components/listing";
+import { PageFrame, PageSection } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
@@ -28,6 +27,7 @@ import {
 	listingFees,
 } from "~/lib/market";
 import { isDepartmentSlug, isPlaceSlug, placeLabel } from "~/lib/places";
+import { standaloneLink } from "~/lib/rhythm";
 import {
 	CONTENT_LANGUAGES,
 	DESCRIPTION_MAX,
@@ -249,6 +249,15 @@ export default async function LandingPage({ params }: Props) {
 	const url = absoluteUrl(resolved.href, locale);
 	const origin = siteOrigin();
 
+	// What the listing covers when its source is partial, said under the lead.
+	const note = coverage
+		? coverage.key === "pharmacyCoverage"
+			? t("pharmacyCoverage", { states: coverage.places })
+			: t("healthCentreCoverage", { regions: coverage.places })
+		: gpCoverage
+			? t("gpCoverage")
+			: null;
+
 	const hubHref: Href = isTop
 		? { pathname: "/annuaire/[dept]", params: { dept: department.slug } }
 		: {
@@ -286,61 +295,25 @@ export default async function LandingPage({ params }: Props) {
 					}),
 				])}
 			/>
-			<BookletPage>
-				<div className="flex flex-col gap-6">
-					<Trail locale={locale} items={trail} />
-					<ListingTitle
-						title={t("title", { listing, place: placeName })}
-						lead={
-							// The cantons Switzerland covers for this kind, after the count.
-							swissCoverage ? (
-								<>
-									{t("lead", { count, listing, place: placeName })} {swissCoverage}
-								</>
-							) : (
-								t("lead", { count, listing, place: placeName })
-							)
-						}
-						note={
-							coverage
-								? coverage.key === "pharmacyCoverage"
-									? t("pharmacyCoverage", { states: coverage.places })
-									: t("healthCentreCoverage", { regions: coverage.places })
-								: gpCoverage
-									? t("gpCoverage")
-									: null
-						}
-					/>
-				</div>
-
-				<ListingSection
-					id="practitioners-heading"
-					title={t("practitionersHeading", { count })}
-					intro={t("practitionersIntro")}
-				>
-					<PractitionerTable
-						locale={locale}
-						listingSlug={listingSlug}
-						caption={t("title", { listing, place: placeName })}
-						rows={data.rows}
-					/>
-					<Pagination
-						locale={locale}
-						page={page}
-						pages={pages}
-						hrefOf={(target) => landingHref(listingSlug, department.slug, placeSlug, target)}
-					/>
-				</ListingSection>
-
-				<ListingFacts
-					locale={locale}
-					listingSlug={listingSlug}
-					payload={data.landing.payload}
-					updatedAt={data.landing.updatedAt}
-				/>
-
+			<PageFrame
+				trail={<Trail locale={locale} items={trail} />}
+				title={title}
+				lead={
+					// The cantons Switzerland covers for this kind, after the count.
+					swissCoverage ? (
+						<>
+							{t("lead", { count, listing, place: placeName })} {swissCoverage}
+						</>
+					) : (
+						t("lead", { count, listing, place: placeName })
+					)
+				}
+				meta={note ? <p className="max-w-[65ch] text-body text-ink-muted">{note}</p> : null}
+			>
+				{/* Narrowing first: the places of this listing, before its results. */}
 				{data.nearby.length > 0 ? (
-					<ListingSection
+					<PlaceChoice
+						locale={locale}
 						id="nearby-heading"
 						title={
 							isRegion
@@ -349,25 +322,48 @@ export default async function LandingPage({ params }: Props) {
 									? t("communesHeading", { listing, place: placeName })
 									: t("nearbyHeading", { listing })
 						}
-					>
-						<CountLinks
-							locale={locale}
-							items={data.nearby.map((item) => ({
-								key: item.id,
-								label: placeLabel(item, country),
-								href: landingHref(
-									listingSlug,
-									item.departmentSlug,
-									item.kind === "department" ? null : item.slug,
-								),
-								count: item.practitionerCount,
-							}))}
-						/>
-					</ListingSection>
+						items={data.nearby.map((item) => ({
+							key: item.id,
+							label: placeLabel(item, country),
+							href: landingHref(
+								listingSlug,
+								item.departmentSlug,
+								item.kind === "department" ? null : item.slug,
+							),
+							count: item.practitionerCount,
+						}))}
+					/>
 				) : null}
 
+				<PageSection
+					id="practitioners-heading"
+					title={t("practitionersHeading", { count })}
+					intro={t("practitionersIntro")}
+				>
+					<PractitionerResults
+						locale={locale}
+						listingSlug={listingSlug}
+						labelledBy="practitioners-heading"
+						start={page > 1 ? (page - 1) * LISTING_PAGE_SIZE + 1 : undefined}
+						rows={data.rows}
+					/>
+					<Pagination
+						locale={locale}
+						page={page}
+						pages={pages}
+						hrefOf={(target) => landingHref(listingSlug, department.slug, placeSlug, target)}
+					/>
+				</PageSection>
+
+				<ListingFacts
+					locale={locale}
+					listingSlug={listingSlug}
+					payload={data.landing.payload}
+					updatedAt={data.landing.updatedAt}
+				/>
+
 				{data.establishments.length > 0 ? (
-					<ListingSection
+					<PageSection
 						id="establishments-heading"
 						title={t("establishmentsHeading", { place: placeName })}
 						intro={t("establishmentsIntro", { occupation: inSentence(listing, locale) })}
@@ -381,17 +377,17 @@ export default async function LandingPage({ params }: Props) {
 								count: item.practitionerCount,
 							}))}
 						/>
-					</ListingSection>
+					</PageSection>
 				) : null}
 
-				<p className="text-body text-ink">
-					<Link href={hubHref} className="link">
+				<p>
+					<Link href={hubHref} className={`link ${standaloneLink} text-body`}>
 						{t("allSpecialties", { place: placeName })}
 					</Link>
 				</p>
 
 				<RelatedGuides locale={locale} guides={guidesForListing(listingSlug)} />
-			</BookletPage>
+			</PageFrame>
 		</PublicPage>
 	);
 }

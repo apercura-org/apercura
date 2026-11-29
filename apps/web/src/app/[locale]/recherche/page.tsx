@@ -1,21 +1,13 @@
 import { parseSearchQuery, type SearchQuery } from "@apercura/core";
 import { type EuropeanCountry, europeanPlaceOf } from "@apercura/core/geo";
-import {
-	buttonClass,
-	DataTable,
-	DataTableBody,
-	DataTableCell,
-	DataTableHeader,
-	DataTableHeaderCell,
-	DataTableRow,
-	EmptyState,
-} from "@apercura/ui";
+import { buttonClass, EmptyState } from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BookletPage } from "~/components/booklet-page";
 import { ClientIsland, SEARCH_FORM_MESSAGES } from "~/components/client-island";
+import { PageFrame } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
+import { ResultAction, ResultItem, ResultList } from "~/components/results";
 import { ResultsMap } from "~/components/results-map";
 import { SearchForm } from "~/components/search-form";
 import { clientEnv } from "~/env";
@@ -26,8 +18,8 @@ import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { resolveSearchTerm } from "~/lib/listing-index";
 import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
-import { cardTownLine, formatPhone } from "~/lib/practitioner-view";
-import { slotParts, slotTime } from "~/lib/slot-format";
+import { cardTownLine } from "~/lib/practitioner-view";
+import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import {
 	type PlaceSuggestion,
 	SEARCH_PAGE_SIZE,
@@ -159,36 +151,33 @@ export default async function SearchPage({ params, searchParams }: Props) {
 
 	return (
 		<PublicPage locale={locale} href="/recherche">
-			<div className="rule-b">
-				<div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 pt-8 pb-10 sm:px-8 *:max-w-[50rem]">
-					<h1 className="type-headline">{t("title")}</h1>
+			<PageFrame title={t("title")} lead={querySummary(t, query)}>
+				{/* The search again, as typed: its button is the page's one accent. */}
+				<div className="max-w-[50rem]">
 					<ClientIsland locale={locale} namespaces={SEARCH_FORM_MESSAGES}>
 						<TRPCReactProvider>
 							<SearchForm defaultWho={query.who} defaultWhere={typedWhere(query)} />
 						</TRPCReactProvider>
 					</ClientIsland>
 				</div>
-			</div>
-			<BookletPage>
-				<div className="flex flex-col gap-6">
-					<QuerySummary locale={locale} query={query} />
-					<OutcomeView locale={locale} outcome={outcome} query={query} page={page} />
-				</div>
-			</BookletPage>
+				<OutcomeView locale={locale} outcome={outcome} query={query} page={page} />
+			</PageFrame>
 		</PublicPage>
 	);
 }
 
-async function QuerySummary({ locale, query }: { locale: Locale; query: SearchQuery }) {
-	const t = await getTranslations({ locale, namespace: "SearchPage" });
+/** What was searched, in one sentence: the page's lead. */
+function querySummary(
+	t: Awaited<ReturnType<typeof getTranslations<"SearchPage">>>,
+	query: SearchQuery,
+): string | null {
 	const who = query.who;
 	const where = typedWhere(query);
-	let text: string | null = null;
-	if (query.near) text = who ? t("queryNear", { who }) : t("queryOnlyNear");
-	else if (who && where) text = t("queryWhere", { who, where });
-	else if (who) text = t("query", { who });
-	else if (where) text = t("queryOnlyWhere", { where });
-	return text ? <p className="text-lead text-ink">{text}</p> : null;
+	if (query.near) return who ? t("queryNear", { who }) : t("queryOnlyNear");
+	if (who && where) return t("queryWhere", { who, where });
+	if (who) return t("query", { who });
+	if (where) return t("queryOnlyWhere", { where });
+	return null;
 }
 
 /** The same search with another place typed in "Où ?". */
@@ -213,12 +202,12 @@ async function PlaceList({
 }) {
 	const t = await getTranslations({ locale, namespace: "SearchPage" });
 	return (
-		<ul className="flex flex-col border-t border-rule-soft">
+		<ul className="flex flex-col">
 			{candidates.map((candidate) => (
-				<li key={candidate.id} className="border-b border-rule-soft">
+				<li key={candidate.id}>
 					<Link
 						href={placeHref(query, candidate)}
-						className="link flex min-h-12 flex-wrap items-baseline gap-x-2 py-2 text-body"
+						className="link inline-flex min-h-11 flex-wrap items-baseline gap-x-2 py-2 text-body"
 					>
 						<span className="font-semibold">{candidate.name}</span>
 						<span className="text-meta text-ink-muted">
@@ -232,8 +221,6 @@ async function PlaceList({
 		</ul>
 	);
 }
-
-const sectionHeading = "type-title text-ink";
 
 async function OutcomeView({
 	locale,
@@ -271,7 +258,7 @@ async function OutcomeView({
 		case "ambiguous_place":
 			return (
 				<section aria-labelledby="places-heading" className="flex flex-col gap-4">
-					<h2 id="places-heading" className={sectionHeading}>
+					<h2 id="places-heading" className={sectionTitle}>
 						{t("ambiguousTitle", { where: query.where })}
 					</h2>
 					<p className="text-body text-ink">{t("ambiguousBody")}</p>
@@ -344,15 +331,14 @@ async function NotCovered({ locale, country }: { locale: Locale; country: Europe
 			<EmptyState
 				title={t("notCoveredTitle", { country: country.covered[CATALOG_LANGUAGES[locale]] })}
 				description={t("notCoveredBody")}
-				className="border-b-0 pb-0 sm:pb-0"
 			/>
-			<ul className="flex flex-col border-t border-rule-soft">
+			<ul className="flex flex-col items-center">
 				{marketHomes(locale).map((market) => (
-					<li key={market.country} className="border-b border-rule-soft">
+					<li key={market.country}>
 						<a
 							href={market.href}
 							hrefLang={market.locale}
-							className="link flex min-h-12 items-center py-2 text-body font-semibold"
+							className={`link ${standaloneLink} text-body font-semibold`}
 						>
 							{tSearch(`markets.${market.country}`)}
 						</a>
@@ -380,46 +366,6 @@ async function Results({
 	const kilometres = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 	const from = (page - 1) * SEARCH_PAGE_SIZE + 1;
 	const to = from + outcome.results.length - 1;
-	/** What the patient can do next, from the place shown: call it, go through its establishment… */
-	const action = (result: SearchResult) => {
-		if (result.nextFreeAt && result.bookingTimeZone) {
-			// Bookable online: the next free time, opening the booking panel on the practitioner's page.
-			const next = slotParts(new Date(result.nextFreeAt).getTime(), result.bookingTimeZone, locale);
-			return (
-				<Link
-					href={{
-						pathname: "/praticien/[slug]",
-						params: { slug: result.slug },
-						query: { rdv: "1" },
-					}}
-					className="link tabular font-semibold"
-				>
-					{t("action.nextFree", { slot: `${next.dayLabel} ${slotTime(next)}` })}
-				</Link>
-			);
-		}
-		const kind = result.practiceKind;
-		if (kind === "locum") return <span>{t("action.locum")}</span>;
-		if (kind === "hospital" && result.establishmentSlug) {
-			return (
-				<Link
-					href={{ pathname: "/etablissement/[slug]", params: { slug: result.establishmentSlug } }}
-					className="link"
-				>
-					{t("action.establishment")}
-				</Link>
-			);
-		}
-		if (kind === "office" || kind === "health_center" || kind === "hospital") {
-			if (!result.phone) return <span className="text-ink-muted">{t("action.noPhone")}</span>;
-			return (
-				<a href={`tel:${result.phone}`} className="link tabular whitespace-nowrap">
-					{t("action.call", { phone: formatPhone(result.phone) })}
-				</a>
-			);
-		}
-		return <span>{t("action.page")}</span>;
-	};
 	const where = typedWhere(query);
 	const pageQuery = (target: number) => ({
 		...(query.who ? { quoi: query.who } : {}),
@@ -432,21 +378,24 @@ async function Results({
 			? [{ lat: result.lat, lon: result.lon, label: labels.personName(result) }]
 			: [],
 	);
+	const step = `link ${standaloneLink} text-body font-semibold`;
 
 	return (
-		<section aria-labelledby="results-heading" className="flex flex-col gap-5">
-			<div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-				<h2 id="results-heading" className={sectionHeading}>
-					{t("resultsHeading")}
-				</h2>
-				<p className="tabular text-meta text-ink-muted">{t("range", { from, to })}</p>
+		<section aria-labelledby="results-heading" className={rhythm.section}>
+			<div className={rhythm.group}>
+				<div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+					<h2 id="results-heading" className={sectionTitle}>
+						{t("resultsHeading")}
+					</h2>
+					<p className="tabular text-meta text-ink-muted">{t("range", { from, to })}</p>
+				</div>
+				<p className="max-w-[65ch] text-body text-ink">
+					{query.near ? t("orderNear") : t("orderName")}{" "}
+					{outcome.results.some((result) => result.nextFreeAt)
+						? t("bookingOpenSome")
+						: t("bookingNotOpen")}
+				</p>
 			</div>
-			<p className="max-w-[65ch] text-body text-ink">
-				{query.near ? t("orderNear") : t("orderName")}{" "}
-				{outcome.results.some((result) => result.nextFreeAt)
-					? t("bookingOpenSome")
-					: t("bookingNotOpen")}
-			</p>
 			<ResultsMap
 				pins={pins}
 				styleUrl={clientEnv.NEXT_PUBLIC_MAP_STYLE_URL}
@@ -458,74 +407,60 @@ async function Results({
 				}}
 				mapStrings={mapStrings}
 			/>
-			<DataTable aria-labelledby="results-heading">
-				<DataTableHeader>
-					<DataTableHeaderCell>{t("columns.practitioner")}</DataTableHeaderCell>
-					<DataTableHeaderCell>{t("columns.place")}</DataTableHeaderCell>
-					<DataTableHeaderCell className="hidden md:table-cell">
-						{t("columns.appointments")}
-					</DataTableHeaderCell>
-				</DataTableHeader>
-				<DataTableBody>
-					{outcome.results.map((result) => {
-						const gender = genderOf(result.civilityCode);
-						const occupation =
-							labels.occupation(result.listingSlug, gender) ??
-							labels.profession(result.listingSlug ?? "", gender);
-						const address = [
-							result.addressLine,
-							cardTownLine(result.postcode, result.placeName, marketOf(locale)),
-						]
-							.filter(Boolean)
-							.join(", ");
-						return (
-							<DataTableRow key={result.id}>
-								<DataTableCell>
-									<Link
-										href={{ pathname: "/praticien/[slug]", params: { slug: result.slug } }}
-										className="link font-semibold"
-									>
-										{labels.personName(result)}
-									</Link>
-									{occupation ? <p className="text-meta text-ink">{occupation}</p> : null}
-									<p className="text-meta text-ink md:hidden">{action(result)}</p>
-								</DataTableCell>
-								<DataTableCell className="text-meta">
-									{result.siteName ? (
-										<span className="block text-ink">{result.siteName}</span>
-									) : null}
-									{address ? <span className="block text-ink-muted">{address}</span> : null}
-									{where && !query.near && !result.inPlace ? (
-										<span className="block text-ink">{t("outsidePlace", { where })}</span>
-									) : null}
-									{result.distance !== null ? (
-										<span className="tabular block text-ink">
-											{t("distance", { km: kilometres.format(result.distance / 1000) })}
-										</span>
-									) : null}
-								</DataTableCell>
-								<DataTableCell className="hidden text-meta md:table-cell">
-									{action(result)}
-								</DataTableCell>
-							</DataTableRow>
-						);
-					})}
-				</DataTableBody>
-			</DataTable>
+			<ResultList labelledBy="results-heading" start={from > 1 ? from : undefined}>
+				{outcome.results.map((result) => {
+					const gender = genderOf(result.civilityCode);
+					const occupation =
+						labels.occupation(result.listingSlug, gender) ??
+						labels.profession(result.listingSlug ?? "", gender);
+					const address = [
+						result.addressLine,
+						cardTownLine(result.postcode, result.placeName, marketOf(locale)),
+					]
+						.filter(Boolean)
+						.join(", ");
+					return (
+						<ResultItem
+							key={result.id}
+							name={labels.personName(result)}
+							href={{ pathname: "/praticien/[slug]", params: { slug: result.slug } }}
+							occupation={occupation}
+							siteName={result.siteName}
+							address={address}
+							notes={[
+								where && !query.near && !result.inPlace ? t("outsidePlace", { where }) : null,
+								result.distance !== null ? (
+									<span key="distance" className="tabular">
+										{t("distance", { km: kilometres.format(result.distance / 1000) })}
+									</span>
+								) : null,
+							]}
+							action={<ResultAction locale={locale} place={result} />}
+						/>
+					);
+				})}
+			</ResultList>
 			{page > 1 || outcome.hasNext ? (
-				<nav aria-label={t("pagination")} className="flex flex-wrap gap-3">
+				<nav
+					aria-label={t("pagination")}
+					className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1"
+				>
 					{page > 1 ? (
 						<Link
 							href={{ pathname: "/recherche", query: pageQuery(page - 1) }}
-							className={buttonClass("ink")}
+							className={step}
+							rel="prev"
 						>
 							{t("previous")}
 						</Link>
-					) : null}
+					) : (
+						<span />
+					)}
 					{outcome.hasNext && page < MAX_PAGE ? (
 						<Link
 							href={{ pathname: "/recherche", query: pageQuery(page + 1) }}
-							className={buttonClass("ink")}
+							className={step}
+							rel="next"
 						>
 							{t("next")}
 						</Link>
