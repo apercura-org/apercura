@@ -416,7 +416,7 @@ function ClaimStatus({ data }: { data: ClaimData }) {
 	const format = useFormatter();
 	const { claim } = data;
 	if (claim.status === "verified") {
-		// The stamp law: verified is printed in violet, with the page's seal ringed in stamp ink.
+		// The stamp law: verified is printed in teal, with the page's seal ringed in stamp ink.
 		return (
 			<section
 				aria-labelledby="claim-verified"

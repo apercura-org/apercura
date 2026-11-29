@@ -5,7 +5,7 @@
  * same number always draws the same seal, and two numbers almost never share
  * one. The seal is engraved line work (a ruled outer ring, a tick ring and
  * interlaced guilloché bands), printed in the page's ink. Verified pages print
- * the outer ring in stamp violet; that is the only colour a seal may carry.
+ * the outer ring in stamp teal; that is the only colour a seal may carry.
  *
  * Everything here is pure: no randomness without a seed, no Date, no DOM.
  */

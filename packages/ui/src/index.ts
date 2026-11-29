@@ -3,8 +3,8 @@
  *
  * - Server-safe: tokens, recipes, icons, the logo (BrandLogo, BrandSymbol, BrandLockup), Badge, Notice,
  *   Skeleton, EmptyState, Seal and
- *   the static domain components (FieldRow, PractitionerHeader, ActionBlock,
- *   SiteCard, ProvenanceNote, BookletSearch).
+ *   the static domain components (FieldRow, FactList, PractitionerHeader, NextStep, Place,
+ *   ProvenanceNote, BookletSearch).
  * - Server-safe too: the plain parts of a field (Label, Input, FieldDescription, FieldError).
  * - Client ("use client"): every interactive primitive, built on Astryx with the Apercura
  *   theme (their stylesheets load with them), the form layer (Form, useFieldValidation),
@@ -19,6 +19,7 @@ export {
 	brandLockupWidth,
 } from "./brand/geometry";
 export { BrandLockup, BrandLogo, type BrandMarkProps, BrandSymbol } from "./brand/logo";
+export { ActionButton, type ActionButtonProps } from "./components/action-button";
 export { Badge, type BadgeProps } from "./components/badge";
 export {
 	Breadcrumb,
@@ -28,6 +29,7 @@ export {
 } from "./components/breadcrumbs";
 export { Button, type ButtonProps, LinkButton, type LinkButtonProps } from "./components/button";
 export { Calendar, type CalendarProps } from "./components/calendar";
+export { Card, type CardProps } from "./components/card";
 export { Checkbox, type CheckboxProps } from "./components/checkbox";
 export { ComboBox, type ComboBoxProps } from "./components/combo-box";
 export { DatePicker, type DatePickerProps } from "./components/date-picker";
@@ -48,9 +50,15 @@ export {
 	type ValidationBehavior,
 	type ValidationResult,
 } from "./components/form";
-export { Link, type LinkProps } from "./components/link";
+export { Link, type LinkProps, LinkProvider } from "./components/link";
 export { ListBox, ListBoxItem } from "./components/list-box";
 export { Menu, MenuItem, type MenuProps, MenuTrigger } from "./components/menu";
+export {
+	MetadataList,
+	MetadataListItem,
+	type MetadataListItemProps,
+	type MetadataListProps,
+} from "./components/metadata-list";
 export { Notice, type NoticeProps } from "./components/notice";
 export { OtpField, type OtpFieldProps } from "./components/otp-field";
 export { Popover, PopoverDialog } from "./components/popover";
@@ -89,15 +97,6 @@ export {
 	type TooltipTriggerProps,
 } from "./components/tooltip";
 export {
-	ActionBlock,
-	type ActionBlockProps,
-	type BookAction,
-	type CallAction,
-	type EstablishmentAction,
-	type LocumAction,
-	type NoticeAction,
-} from "./domain/action-block";
-export {
 	BookletSearch,
 	type BookletSearchField,
 	type BookletSearchProps,
@@ -114,16 +113,26 @@ export {
 	type BookletSearchFrameProps,
 } from "./domain/booklet-search-combo";
 export { type Coordinates, type DirectionsLinks, directionsLinks } from "./domain/directions";
+export { DirectionsMenu, type DirectionsMenuProps } from "./domain/directions-menu";
+export { Fact, FactList, type FactListProps, type FactProps } from "./domain/fact-list";
 export { FieldList, type FieldListProps, FieldRow, type FieldRowProps } from "./domain/field-row";
+export { NextStep, type NextStepProps } from "./domain/next-step";
+export { Place, type PlaceProps } from "./domain/place";
 export {
 	type PageStatus,
 	PractitionerHeader,
 	type PractitionerHeaderProps,
 } from "./domain/practitioner-header";
 export { ProvenanceNote, type ProvenanceNoteProps } from "./domain/provenance-note";
-export { SiteCard, type SiteCardProps } from "./domain/site-card";
 export { type Slot, type SlotDay, SlotPicker, type SlotPickerProps } from "./domain/slot-picker";
-export { Stamp, StampFoot, type StampInk, type StampProps, stampInkOf } from "./domain/stamp";
+export {
+	Stamp,
+	StampFoot,
+	type StampInk,
+	type StampProps,
+	StampState,
+	stampInkOf,
+} from "./domain/stamp";
 export {
 	WeekGrid,
 	type WeekGridDay,

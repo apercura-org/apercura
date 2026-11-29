@@ -79,8 +79,8 @@
 	--text-title--line-height: 1.25;
 	--text-headline: clamp(1.875rem, 1.55rem + 1.3vw, 2.375rem);
 	--text-headline--line-height: 1.15;
-	--text-display: clamp(2.625rem, 1.55rem + 3.8vw, 4.75rem);
-	--text-display--line-height: 1.02;
+	--text-display: clamp(2.25rem, 1.85rem + 1.6vw, 3rem);
+	--text-display--line-height: 1.1;
 
 	/* The theme's calm durations: 180 ms for what slips in, 240 ms for a sheet. */
 	--animate-stamp: stamp 200ms cubic-bezier(0.25, 1, 0.5, 1);
@@ -413,11 +413,12 @@
 	}
 
 	/*
-	 * The practitioner's stamp (`Stamp`): a single violet rule with its own soft corners (14 px,
-	 * the brand's, a touch rounder than Astryx's panels), its face set in type. Its state is the
-	 * ink treatment: outlined (the page is not claimed), solid ink (claimed and verified), a dashed
-	 * rule over a faint hatch (a claim being checked). Plain CSS, a few bytes per stamp however
-	 * many a page prints.
+	 * The practitioner's stamp (`Stamp`): a single teal rule with its own soft corners (14 px,
+	 * the brand's, a touch rounder than Astryx's panels), its face set in ink (primary text) and
+	 * its state label (`.stamp-state`) in teal. Its state is the ink treatment: outlined (the
+	 * page is not claimed), solid teal (claimed and verified: the face in the text on the
+	 * accent), a dashed rule over a faint hatch (a claim being checked). Plain CSS, a few bytes
+	 * per stamp however many a page prints.
 	 */
 	.stamp {
 		--stamp-ink: var(--color-stamp);
@@ -427,7 +428,7 @@
 		border: 1px solid var(--stamp-ink);
 		border-radius: 0.875rem;
 		background-color: var(--color-paper);
-		color: var(--stamp-ink);
+		color: var(--color-ink);
 	}
 
 	.stamp-face {
@@ -436,10 +437,27 @@
 		flex-direction: column;
 	}
 
+	/* The foot's rule is the stamp's teal, lighter; its state label the teal itself. */
+	.stamp-foot {
+		border-color: color-mix(in oklch, var(--stamp-ink) 35%, transparent);
+	}
+
+	.stamp-state {
+		color: var(--stamp-ink);
+	}
+
 	.stamp[data-ink="solid"] {
 		--focus-ring: var(--color-paper);
 		background-color: var(--stamp-ink);
 		color: var(--color-paper);
+	}
+
+	.stamp[data-ink="solid"] .stamp-foot {
+		border-color: color-mix(in oklch, var(--color-paper) 35%, transparent);
+	}
+
+	.stamp[data-ink="solid"] .stamp-state {
+		color: inherit;
 	}
 
 	.stamp[data-ink="hatched"] {
@@ -454,7 +472,7 @@
 }
 
 /*
- * The signature move: pressed, the violet ink gives a little (97 %, a touch lighter) and settles
+ * The signature move: pressed, the teal ink gives a little (97 %, a touch lighter) and settles
  * back in 120 ms, its soft corners kept (the scale is from the centre, the radius does not move).
  * Outside the layers, so it outranks the recipes' transition utilities; without motion, only the
  * ink lightens.

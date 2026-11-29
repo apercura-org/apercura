@@ -106,20 +106,8 @@
 		},
 		"claim": {
 			"heading": "È la sua struttura?",
-			"body": "Questa pagina è stata creata dai dati aperti del Ministero della Salute. La rivendichi per verificarla e completarla:",
-			"claimedHeading": "Pagina gestita dalla struttura",
 			"claimedBody": "La struttura ha rivendicato questa pagina: la sua rivendicazione è stata verificata ed è lei a completarla.",
-			"contactLink": "Non ha un documento a portata di mano? Ci contatti",
-			"benefits": [
-				"gratis, senza abbonamento né impegno;",
-				"la sua foto, gli orari e le lingue parlate;",
-				"il suo sito web e le informazioni sull’accessibilità;",
-				"le statistiche delle visite alla sua pagina;",
-				"un kit da condividere: link, codice QR e locandina."
-			]
-		},
-		"report": {
-			"body": "Se un indirizzo o un nome è sbagliato, ci dica come correggerlo."
+			"contactLink": "Non ha un documento a portata di mano? Ci contatti"
 		},
 		"ring": {
 			"heading": "Altre strutture: {occupation} a {place}"
@@ -263,5 +251,15 @@
 				"registryNote": "Qualcosa non va? La correzione duratura si fa presso la regione o l’azienda sanitaria che comunica i dati al Ministero; la pagina si aggiorna alla successiva importazione. Può nascondere un indirizzo o aggiungerne uno nell’editor della pagina."
 			}
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Questa pagina è stata creata dai dati aperti del Ministero della Salute. La rivendichi per verificarla e completarla:",
+		"benefits": [
+			"gratis, senza abbonamento né impegno;",
+			"la sua foto, gli orari e le lingue parlate;",
+			"il suo sito web e le informazioni sull’accessibilità;",
+			"le statistiche delle visite alla sua pagina;",
+			"un kit da condividere: link, codice QR e locandina."
+		]
 	}
 }

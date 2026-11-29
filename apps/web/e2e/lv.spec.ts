@@ -280,7 +280,7 @@ test("the forms of a place live under its page: report, removal, this is me", as
 	await page.goto(GP);
 	for (const [name, form] of [
 		[/Ziņot par kļūdu/, "zinot"],
-		[/Sāciet šeit/, "dzesana"],
+		[/Lūgt noņemt šo lapu/, "dzesana"],
 	] as const) {
 		await expect(page.getByRole("link", { name }).first()).toHaveAttribute("href", `${GP}/${form}`);
 	}

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { CheckIcon } from "../icons";
 import { cn } from "../recipes";
-import { Stamp, StampFoot, stampInkOf } from "./stamp";
+import { Stamp, StampFoot, StampState, stampInkOf } from "./stamp";
 
 export type PageStatus = "unclaimed" | "claimed" | "verified";
 
@@ -75,10 +75,10 @@ export function PractitionerHeader({
 							<span className="me-1.5">{rppsLabel}</span>
 							<span>{rpps}</span>
 						</span>
-						<span className="inline-flex items-center gap-1.5">
+						<StampState className="inline-flex items-center gap-1.5">
 							{verified ? <CheckIcon className="size-4" strokeWidth={2.5} /> : null}
 							{statusLabel}
-						</span>
+						</StampState>
 					</StampFoot>
 				</Stamp>
 			</div>

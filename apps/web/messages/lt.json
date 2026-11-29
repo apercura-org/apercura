@@ -160,7 +160,8 @@
 		"status": "Kuriama.",
 		"market": {
 			"listingsHeading": "Pagal įstaigos rūšį",
-			"placesHeading": "Pagal apskritį"
+			"placesHeading": "Pagal apskritį",
+			"moreListings": "Rodyti daugiau"
 		}
 	},
 	"SearchPage": {
@@ -232,6 +233,7 @@
 			"verified": "Papildė pati įstaiga; jos teisė perimti puslapį patikrinta."
 		},
 		"notProvided": "Nenurodyta",
+		"notProvidedList": "Nenurodyta: {fields}",
 		"fields": {
 			"profession": "Įstaigos rūšis",
 			"specialty": "Licencijuotos paslaugos",
@@ -355,23 +357,12 @@
 		},
 		"claim": {
 			"heading": "Tai jūsų įstaiga?",
-			"body": "Šis puslapis sukurtas pagal VASPVT licencijų duomenis. Perimkite jį, kad galėtumėte patikrinti ir papildyti:",
-			"link": "Perimti šį puslapį",
-			"claimedHeading": "Puslapį tvarko įstaiga",
+			"line": "<link>Perimti šį puslapį</link>, nemokamai.",
 			"claimedBody": "Įstaiga perėmė šį puslapį: jos teisė tai daryti patikrinta, ir ji pati papildo puslapį.",
-			"benefits": [
-				"nemokamai, be prenumeratos ir be įsipareigojimų;",
-				"nuotrauka, kainos ir kalbos, kuriomis bendraujate;",
-				"registracija internetu, kai ji bus įjungta;",
-				"statistika apie tai, kas lankosi jūsų puslapyje;",
-				"dalijimosi rinkinys: nuoroda, QR kodas ir plakatas."
-			],
 			"contactLink": "Turite klausimų dėl perėmimo? Susisiekite su mumis",
-			"optOutLink": "Pavadinime minimas jūsų vardas ir nenorite, kad puslapis būtų viešas? Pradėkite čia"
+			"optOutShort": "Prašyti pašalinti šį puslapį"
 		},
 		"report": {
-			"heading": "Pastebėjote klaidą?",
-			"body": "Jei neteisingas adresas, telefono numeris ar pavadinimas, praneškite, kaip jį pataisyti.",
 			"link": "Pranešti apie klaidą"
 		},
 		"ring": {
@@ -2064,5 +2055,15 @@
 			"searchResults": "Paieškos rezultatai",
 			"selectionCleared": "Išvalyta: {label}"
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Šis puslapis sukurtas pagal VASPVT licencijų duomenis. Perimkite jį, kad galėtumėte patikrinti ir papildyti:",
+		"benefits": [
+			"nemokamai, be prenumeratos ir be įsipareigojimų;",
+			"nuotrauka, kainos ir kalbos, kuriomis bendraujate;",
+			"registracija internetu, kai ji bus įjungta;",
+			"statistika apie tai, kas lankosi jūsų puslapyje;",
+			"dalijimosi rinkinys: nuoroda, QR kodas ir plakatas."
+		]
 	}
 }

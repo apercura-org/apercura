@@ -8,12 +8,12 @@ import {
 	type MouseEvent,
 	type ReactNode,
 	type Ref,
-	useLayoutEffect,
 	useMemo,
 	useRef,
 } from "react";
 import type { VariantProps } from "tailwind-variants";
 import { AstryxIntl } from "../astryx/intl";
+import { usePendingRegion } from "../astryx/pending-region";
 import { textOf } from "../astryx/text";
 import { useMergedRef } from "../astryx/use-merged-ref";
 import { buttonStyles, cn } from "../recipes";
@@ -73,7 +73,7 @@ export interface ButtonProps
 }
 
 /**
- * Button, built on Astryx's. `intent="stamp"` is the violet stamp, reserved for the action that
+ * Button, built on Astryx's. `intent="stamp"` is the teal stamp, reserved for the action that
  * moves the visitor forward (search, book, claim, confirm). Use `ink` for secondary actions and
  * `quiet` inside dense rows.
  *
@@ -125,26 +125,6 @@ export function Button({
 	);
 }
 
-/**
- * Astryx keeps a polite live region (`role="status"`) inside every button, for the word it says
- * while the button is pending. An empty one in each of a page's buttons is noise: one more
- * status to a screen reader's list of regions, inside a button, whose content is
- * presentational. Here it is a plain polite live region, and only while the button is pending,
- * the only time it speaks; Astryx writes the word a render after, once the region is in place.
- */
-function usePendingRegion(button: { current: HTMLButtonElement | null }, isPending: boolean) {
-	useLayoutEffect(() => {
-		const region = button.current?.querySelector<HTMLElement>(
-			':scope > [role="status"], :scope > [data-pending-region]',
-		);
-		if (!region) return;
-		region.setAttribute("data-pending-region", "");
-		region.removeAttribute("role");
-		if (isPending) region.setAttribute("aria-live", "polite");
-		else region.removeAttribute("aria-live");
-	}, [button, isPending]);
-}
-
 export interface LinkButtonProps extends SharedProps {
 	href: string;
 	target?: string;
@@ -159,11 +139,15 @@ export function LinkButton({
 	className,
 	children,
 	"aria-label": ariaLabel,
+	ref,
 	...props
 }: LinkButtonProps) {
+	const element = useRef<HTMLButtonElement>(null);
+	usePendingRegion(element, false);
 	return (
 		<AstryxButton
 			{...props}
+			ref={useMergedRef(ref, element)}
 			label={ariaLabel ?? textOf(children)}
 			variant={VARIANT[intent]}
 			className={cn(buttonStyles({ intent, size }), astryxReset, className)}

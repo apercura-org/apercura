@@ -17,9 +17,11 @@ export interface StampProps {
 }
 
 /**
- * The practitioner's stamp: a single violet rule with soft corners, set in type. Outlined while
- * the page is unclaimed, solid ink once claimed and verified, a dashed rule over a faint hatch
- * while a claim is checked. The state is always printed in words on the face too, never left to the ink.
+ * The practitioner's stamp: a single teal rule with soft corners, its face set in ink (primary
+ * text), its state label in teal. Outlined while the page is unclaimed, solid teal once
+ * claimed and verified (the face then in the text on the accent), a dashed rule over a faint
+ * hatch while a claim is checked. The state is always printed in words on the face too
+ * (`StampState`), never left to the ink.
  * Styles in `styles/theme.css` (`.stamp`), so a page of stamps costs a few bytes each.
  */
 export function Stamp({ ink, children, className }: StampProps) {
@@ -35,11 +37,16 @@ export function StampFoot({ children, className }: { children: ReactNode; classN
 	return (
 		<div
 			className={cn(
-				"type-caption tabular flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-t border-current/35 px-4 py-2.5",
+				"stamp-foot type-caption tabular flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-t px-4 py-2.5",
 				className,
 			)}
 		>
 			{children}
 		</div>
 	);
+}
+
+/** The page's state in words, on a stamp's foot: the stamp's teal (on a solid stamp, its face's). */
+export function StampState({ children, className }: { children: ReactNode; className?: string }) {
+	return <span className={cn("stamp-state", className)}>{children}</span>;
 }

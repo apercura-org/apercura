@@ -158,7 +158,8 @@
 		"status": "Rozpracováno.",
 		"market": {
 			"listingsHeading": "Podle oboru",
-			"placesHeading": "Podle okresu"
+			"placesHeading": "Podle okresu",
+			"moreListings": "Zobrazit další"
 		}
 	},
 	"SearchPage": {
@@ -230,6 +231,7 @@
 			"verified": "Doplněno zařízením, jehož převzetí stránky bylo ověřeno."
 		},
 		"notProvided": "Neuvedeno",
+		"notProvidedList": "Neuvedeno: {fields}",
 		"fields": {
 			"profession": "Druh zařízení",
 			"specialty": "Obor",
@@ -349,23 +351,12 @@
 		},
 		"claim": {
 			"heading": "Je to vaše zařízení?",
-			"body": "Tato stránka vychází z otevřených dat NRPZS. Převezměte ji, abyste ji mohli zkontrolovat a doplnit:",
-			"link": "Převzít tuto stránku",
-			"claimedHeading": "Stránku spravuje poskytovatel",
+			"line": "<link>Převzít tuto stránku</link>, zdarma.",
 			"claimedBody": "Poskytovatel tuto stránku převzal: jeho žádost byla ověřena a stránku doplňuje.",
-			"benefits": [
-				"zdarma, bez předplatného a bez závazků;",
-				"vaše fotografie, ordinační hodiny a jazyky, kterými mluvíte;",
-				"váš web a informace o přístupnosti;",
-				"statistiky návštěvnosti vaší stránky;",
-				"materiály ke sdílení: odkaz, QR kód a plakát."
-			],
 			"contactLink": "Nemáte po ruce doklad? Napište nám",
-			"optOutLink": "Jste držitelem této stránky a nepřejete si být veřejně uvedeni? Začněte zde"
+			"optOutShort": "Požádat o odstranění této stránky"
 		},
 		"report": {
-			"heading": "Je tu chyba?",
-			"body": "Je-li adresa, telefon nebo název nesprávný, dejte nám vědět, jak je opravit.",
 			"link": "Nahlásit chybu"
 		},
 		"ring": {
@@ -2120,5 +2111,15 @@
 			"searchResults": "Výsledky hledání",
 			"selectionCleared": "{label} vymazáno"
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Tato stránka vychází z otevřených dat NRPZS. Převezměte ji, abyste ji mohli zkontrolovat a doplnit:",
+		"benefits": [
+			"zdarma, bez předplatného a bez závazků;",
+			"vaše fotografie, ordinační hodiny a jazyky, kterými mluvíte;",
+			"váš web a informace o přístupnosti;",
+			"statistiky návštěvnosti vaší stránky;",
+			"materiály ke sdílení: odkaz, QR kód a plakát."
+		]
 	}
 }

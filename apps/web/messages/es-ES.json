@@ -106,20 +106,8 @@
 		},
 		"claim": {
 			"heading": "¿Es su centro?",
-			"body": "Esta página se ha creado a partir del registro del Ministerio de Sanidad. Reclámela para comprobarla y completarla:",
-			"claimedHeading": "Página gestionada por el centro",
 			"claimedBody": "El centro ha reclamado esta página: su reclamación se ha verificado y es quien la completa.",
-			"contactLink": "¿No tiene un documento a mano? Contáctenos",
-			"benefits": [
-				"gratis, sin suscripción ni compromiso;",
-				"su foto, su horario y los idiomas que se hablan;",
-				"su sitio web y la información de accesibilidad;",
-				"las estadísticas de visitas de su página;",
-				"un kit para compartir: enlace, código QR y cartel."
-			]
-		},
-		"report": {
-			"body": "Si una dirección, un número de teléfono o un nombre es incorrecto, díganos cómo corregirlo."
+			"contactLink": "¿No tiene un documento a mano? Contáctenos"
 		},
 		"ring": {
 			"heading": "Otros centros: {occupation} en {place}"
@@ -263,5 +251,15 @@
 				"registryNote": "¿Algo es incorrecto? La corrección duradera se hace ante la consejería de sanidad de su comunidad autónoma, que actualiza el registro; la página se actualiza en la siguiente importación. Puede ocultar una dirección o añadir una en el editor de la página."
 			}
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Esta página se ha creado a partir del registro del Ministerio de Sanidad. Reclámela para comprobarla y completarla:",
+		"benefits": [
+			"gratis, sin suscripción ni compromiso;",
+			"su foto, su horario y los idiomas que se hablan;",
+			"su sitio web y la información de accesibilidad;",
+			"las estadísticas de visitas de su página;",
+			"un kit para compartir: enlace, código QR y cartel."
+		]
 	}
 }

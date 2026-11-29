@@ -1,21 +1,21 @@
-import { buttonStyles } from "@apercura/ui";
+import { Card } from "@apercura/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { BookletPage } from "~/components/booklet-page";
 import { HomeSearch } from "~/components/home-search";
 import { HomeDirectory, HomeSources } from "~/components/home-sections";
 import { PageGraph } from "~/components/page-graph";
-import { SampleStamps } from "~/components/sample-stamps";
+import { SampleStamp } from "~/components/sample-stamp";
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
-import { SpecimenPage } from "~/components/specimen-page";
+import { TextLink } from "~/components/text-link";
 import { serverEnv } from "~/env";
 import { marketOf } from "~/i18n/locales";
-import { Link } from "~/i18n/navigation";
+import { getPathname } from "~/i18n/navigation";
 import { routing } from "~/i18n/routing";
 import { getPillars } from "~/lib/pillars";
+import { rhythm, sectionTitle } from "~/lib/rhythm";
 import { homeAlternates, pageMetadata } from "~/lib/seo";
 import { apercuraSiteNodes } from "~/lib/site-entities";
 import { getSwissCoverageTexts } from "~/server/queries/swiss-coverage";
@@ -61,73 +61,67 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 			/>
 			<SiteHeader locale={locale} href="/" />
 			<main id="main" tabIndex={-1} className="flex-1 outline-none">
-				{/*
-				 * The opening, set like the top of a form: the title and the search on two thirds of the
-				 * twelve columns, the sample stamps on the last third, closed by a hairline.
-				 */}
-				<div className="rule-b">
-					<div className="mx-auto grid w-full max-w-6xl gap-x-8 gap-y-10 px-5 pt-10 pb-12 sm:px-8 sm:pt-14 lg:grid-cols-12 lg:pt-16 lg:pb-16">
-						<div className="flex flex-col gap-8 lg:col-span-8">
-							<div className="flex flex-col gap-4">
-								<h1 className="type-display">{t("title")}</h1>
-								<p className="max-w-[46ch] text-lead text-ink-muted">{hook}</p>
+				<div className={`${rhythm.column} ${rhythm.page} ${rhythm.sections}`}>
+					{/* The opening: the title, one line, and the search: the page's one contained block. */}
+					<div className={`${rhythm.blocks} max-w-4xl`}>
+						<div className={rhythm.group}>
+							<h1 className="type-display">{t("title")}</h1>
+							<p className="text-lead text-ink-muted">{hook}</p>
+						</div>
+						<Card padding={0}>
+							<div className="p-6 md:p-8">
+								<HomeSearch locale={locale} idPrefix="home-search" />
 							</div>
-							<HomeSearch locale={locale} idPrefix="home-search" />
-						</div>
-						<div className="lg:col-span-4 lg:border-s lg:border-rule-soft lg:ps-8">
-							<SampleStamps locale={locale} />
-						</div>
+						</Card>
 					</div>
-				</div>
-
-				<BookletPage>
-					<section aria-labelledby="specimen-heading" className="flex flex-col gap-5">
-						<div className="flex max-w-[65ch] flex-col gap-2">
-							<h2 id="specimen-heading" className="type-title text-ink">
-								{t("specimen.heading")}
-							</h2>
-							<p className="text-body text-ink">{t("specimen.intro")}</p>
-						</div>
-						<SpecimenPage locale={locale} />
-					</section>
 
 					<HomeDirectory locale={locale} />
 
-					<section aria-labelledby="pillars-heading" className="flex flex-col gap-5">
-						<h2 id="pillars-heading" className="type-title text-ink">
+					<section
+						aria-labelledby="specimen-heading"
+						className="grid items-center gap-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16"
+					>
+						<div className={rhythm.group}>
+							<h2 id="specimen-heading" className={sectionTitle}>
+								{t("specimen.heading")}
+							</h2>
+							<p className="max-w-[65ch] text-body text-ink">{t("specimen.intro")}</p>
+						</div>
+						<SampleStamp locale={locale} />
+					</section>
+
+					<section aria-labelledby="pillars-heading" className={rhythm.section}>
+						<h2 id="pillars-heading" className={sectionTitle}>
 							{t("pillarsHeading")}
 						</h2>
-						<ol className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+						<ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
 							{pillars.map((pillar) => (
-								<li key={pillar.key} className="flex flex-col gap-2 border-t border-ink pt-4">
-									<h3 className="type-subtitle text-ink">{t(`pillars.${pillar.key}.title`)}</h3>
-									<p className="text-body text-ink-muted">
+								<li key={pillar.key} className={rhythm.group}>
+									<h3 className="text-body font-semibold text-ink">
+										{t(`pillars.${pillar.key}.title`)}
+									</h3>
+									<p className="text-meta text-ink-muted">
 										{pillar.key === "hostedInFrance"
 											? t("pillars.hostedInFrance.description", { host: pillar.host })
 											: t(`pillars.${pillar.key}.description`)}
 									</p>
 								</li>
 							))}
-						</ol>
+						</ul>
 					</section>
 
 					<HomeSources locale={locale} />
 
-					<section
-						aria-labelledby="pro-heading"
-						className="rule-t flex flex-col gap-4 border-b border-rule-soft pt-6 pb-7 sm:flex-row sm:items-center sm:justify-between"
-					>
-						<div className="flex flex-col gap-1">
-							<h2 id="pro-heading" className="type-subtitle">
-								{t("pro.heading")}
-							</h2>
-							<p className="text-body text-ink-muted">{t("pro.body")}</p>
-						</div>
-						<Link href="/pro" className={buttonStyles({ intent: "ink", size: "lg" })}>
-							{t("pro.cta")}
-						</Link>
+					<section aria-labelledby="pro-heading" className={rhythm.group}>
+						<h2 id="pro-heading" className={sectionTitle}>
+							{t("pro.heading")}
+						</h2>
+						<p className="text-body text-ink">
+							{t("pro.body")}{" "}
+							<TextLink href={getPathname({ href: "/pro", locale })}>{t("pro.cta")}</TextLink>
+						</p>
 					</section>
-				</BookletPage>
+				</div>
 			</main>
 			<SiteFooter locale={locale} />
 		</>

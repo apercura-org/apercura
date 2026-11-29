@@ -163,7 +163,8 @@
 		"status": "Lavori in corso.",
 		"market": {
 			"listingsHeading": "Per specialità",
-			"placesHeading": "I dipartimenti con più professionisti sanitari"
+			"placesHeading": "I dipartimenti con più professionisti sanitari",
+			"moreListings": "Mostra altro"
 		}
 	},
 	"International": {
@@ -226,7 +227,15 @@
 		"sampleHeading": "Come appare una pagina prima di essere rivendicata",
 		"sampleNote": "Esempio fittizio: questo professionista non esiste.",
 		"factsHeading": "Oggettiva e uguale per tutti",
-		"facts": "Le pagine riportano solo informazioni oggettive, come richiede la deontologia medica francese. Non ci sono valutazioni, né pubblicità, né posizionamenti a pagamento: ogni professionista è presentato allo stesso modo."
+		"facts": "Le pagine riportano solo informazioni oggettive, come richiede la deontologia medica francese. Non ci sono valutazioni, né pubblicità, né posizionamenti a pagamento: ogni professionista è presentato allo stesso modo.",
+		"benefitsIntro": "Questa pagina è creata a partire dal registro pubblico. La rivendichi per verificarla e completarla:",
+		"benefits": [
+			"gratis, senza abbonamento né impegno;",
+			"la sua foto, le sue tariffe e le lingue parlate;",
+			"la prenotazione online, se lo desidera;",
+			"le statistiche delle visite alla sua pagina;",
+			"un kit di condivisione: link, codice QR e locandina."
+		]
 	},
 	"SearchPage": {
 		"title": "Ricerca",
@@ -297,6 +306,7 @@
 			"verified": "Completata dal professionista, la cui identità è stata verificata."
 		},
 		"notProvided": "Non fornito",
+		"notProvidedList": "Non fornito: {fields}",
 		"fields": {
 			"profession": "Professione",
 			"specialty": "Specializzazione",
@@ -627,23 +637,12 @@
 		},
 		"claim": {
 			"heading": "È lei?",
-			"body": "Questa pagina è creata a partire dal registro pubblico. La rivendichi per verificarla e completarla:",
-			"link": "Rivendicare questa pagina",
-			"claimedHeading": "Pagina gestita dal professionista",
+			"line": "<link>Rivendicare questa pagina</link>, è gratuito.",
 			"claimedBody": "Il professionista ha rivendicato questa pagina: la sua identità è stata verificata ed è lui a completarla.",
-			"benefits": [
-				"gratis, senza abbonamento né impegno;",
-				"la sua foto, le sue tariffe e le lingue parlate;",
-				"la prenotazione online, se lo desidera;",
-				"le statistiche delle visite alla sua pagina;",
-				"un kit di condivisione: link, codice QR e locandina."
-			],
 			"contactLink": "Non ha la carta CPS? Ci contatti",
-			"optOutLink": "È il titolare di questa pagina e non desidera comparire pubblicamente? È qui"
+			"optOutShort": "Chiedere la rimozione di questa pagina"
 		},
 		"report": {
-			"heading": "Qualcosa non va?",
-			"body": "Se un indirizzo, un numero di telefono o un nome è errato, ci dica come correggerlo.",
 			"link": "Segnalare un errore"
 		},
 		"ring": {

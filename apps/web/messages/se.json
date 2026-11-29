@@ -163,7 +163,8 @@
 		"status": "Under arbete.",
 		"market": {
 			"listingsHeading": "Efter typ av verksamhet",
-			"placesHeading": "Efter län"
+			"placesHeading": "Efter län",
+			"moreListings": "Visa fler"
 		}
 	},
 	"SearchPage": {
@@ -235,6 +236,7 @@
 			"verified": "Kompletterad av verksamheten, efter att övertagandet kontrollerats."
 		},
 		"notProvided": "Inte angivet",
+		"notProvidedList": "Inte angivet: {fields}",
 		"fields": {
 			"profession": "Typ av verksamhet",
 			"specialty": "Inriktning",
@@ -358,23 +360,12 @@
 		},
 		"claim": {
 			"heading": "Är det här er verksamhet?",
-			"body": "Den här sidan bygger på offentliga registers öppna data. Ta över den för att kontrollera och komplettera den:",
-			"link": "Ta över den här sidan",
-			"claimedHeading": "Sidan förvaltas av verksamheten",
+			"line": "<link>Ta över den här sidan</link>, kostnadsfritt.",
 			"claimedBody": "Verksamheten har tagit över den här sidan: övertagandet har kontrollerats, och verksamheten kompletterar sidan själv.",
-			"benefits": [
-				"kostnadsfritt, utan abonnemang eller bindningstid;",
-				"bild, öppettider och språk;",
-				"en presentation av verksamheten;",
-				"statistik över vem som ser sidan;",
-				"ett delningspaket: länk, QR-kod och affisch."
-			],
 			"contactLink": "Har ni inget dokument till hands? Kontakta oss",
-			"optOutLink": "Gäller sidan er, och vill ni hellre inte synas offentligt? Börja här"
+			"optOutShort": "Begär att sidan tas bort"
 		},
 		"report": {
-			"heading": "Något fel?",
-			"body": "Om en adress, ett telefonnummer eller ett namn är fel, berätta hur det ska rättas.",
 			"link": "Anmäl ett fel"
 		},
 		"ring": {
@@ -1494,5 +1485,15 @@
 			"searchResults": "Sökresultat",
 			"selectionCleared": "{label} har rensats"
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Den här sidan bygger på offentliga registers öppna data. Ta över den för att kontrollera och komplettera den:",
+		"benefits": [
+			"kostnadsfritt, utan abonnemang eller bindningstid;",
+			"bild, öppettider och språk;",
+			"en presentation av verksamheten;",
+			"statistik över vem som ser sidan;",
+			"ett delningspaket: länk, QR-kod och affisch."
+		]
 	}
 }

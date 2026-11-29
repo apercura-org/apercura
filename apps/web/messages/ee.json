@@ -157,7 +157,8 @@
 		"status": "Töös.",
 		"market": {
 			"listingsHeading": "Teenuseosutaja liigi järgi",
-			"placesHeading": "Omavalitsuste järgi"
+			"placesHeading": "Omavalitsuste järgi",
+			"moreListings": "Näita rohkem"
 		}
 	},
 	"SearchPage": {
@@ -229,6 +230,7 @@
 			"verified": "Täiendatud teenuseosutaja poolt, kelle ülevõtmistaotlus on kontrollitud."
 		},
 		"notProvided": "Ei ole esitatud",
+		"notProvidedList": "Ei ole esitatud: {fields}",
 		"fields": {
 			"profession": "Teenuseosutaja liik",
 			"specialty": "Eriala",
@@ -352,23 +354,12 @@
 		},
 		"claim": {
 			"heading": "Kas see on teie asutus?",
-			"body": "See leht on koostatud Terviseameti ja Ravimiameti avaandmetest. Võtke see üle, et seda kontrollida ja täiendada:",
-			"link": "Võta see leht üle",
-			"claimedHeading": "Lehte haldab teenuseosutaja",
+			"line": "<link>Võta see leht üle</link>, tasuta.",
 			"claimedBody": "Teenuseosutaja on selle lehe üle võtnud: tema taotlus on kontrollitud ja ta täiendab lehte ise.",
-			"benefits": [
-				"tasuta, ilma tellimuse ja kohustusteta;",
-				"teie foto, lahtiolekuajad ja suhtluskeeled;",
-				"teie veebileht ja teave ligipääsetavuse kohta;",
-				"statistika selle kohta, kes teie lehte vaatavad;",
-				"jagamise komplekt: link, QR-kood ja plakat."
-			],
 			"contactLink": "Dokumenti ei ole käepärast? Võtke meiega ühendust",
-			"optOutLink": "See on teie leht ja te ei soovi avalikult nähtav olla? Alustage siit"
+			"optOutShort": "Taotle selle lehe eemaldamist"
 		},
 		"report": {
-			"heading": "Kas midagi on valesti?",
-			"body": "Kui aadress, telefoninumber või nimi on vale, andke meile teada, kuidas seda parandada.",
 			"link": "Teata veast"
 		},
 		"ring": {
@@ -2189,5 +2180,15 @@
 			"searchResults": "Otsingutulemused",
 			"selectionCleared": "{label} tühjendati"
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "See leht on koostatud Terviseameti ja Ravimiameti avaandmetest. Võtke see üle, et seda kontrollida ja täiendada:",
+		"benefits": [
+			"tasuta, ilma tellimuse ja kohustusteta;",
+			"teie foto, lahtiolekuajad ja suhtluskeeled;",
+			"teie veebileht ja teave ligipääsetavuse kohta;",
+			"statistika selle kohta, kes teie lehte vaatavad;",
+			"jagamise komplekt: link, QR-kood ja plakat."
+		]
 	}
 }

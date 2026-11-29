@@ -163,7 +163,8 @@
 		"status": "In Arbeit.",
 		"market": {
 			"listingsHeading": "Nach Fachgebiet",
-			"placesHeading": "Die Départements mit den meisten Gesundheitsfachkräften"
+			"placesHeading": "Die Départements mit den meisten Gesundheitsfachkräften",
+			"moreListings": "Mehr anzeigen"
 		}
 	},
 	"International": {
@@ -226,7 +227,15 @@
 		"sampleHeading": "So sieht eine Seite aus, bevor sie beansprucht wird",
 		"sampleNote": "Fiktives Beispiel: Diese Gesundheitsfachkraft existiert nicht.",
 		"factsHeading": "Sachlich und für alle gleich",
-		"facts": "Die Seiten enthalten ausschließlich sachliche Informationen, wie es die französische ärztliche Berufsordnung verlangt. Es gibt keine Bewertungen, keine Werbung und kein bezahltes Ranking: Alle Gesundheitsfachkräfte werden gleich dargestellt."
+		"facts": "Die Seiten enthalten ausschließlich sachliche Informationen, wie es die französische ärztliche Berufsordnung verlangt. Es gibt keine Bewertungen, keine Werbung und kein bezahltes Ranking: Alle Gesundheitsfachkräfte werden gleich dargestellt.",
+		"benefitsIntro": "Diese Seite basiert auf dem öffentlichen Register. Beanspruchen Sie sie, um sie zu prüfen und zu vervollständigen:",
+		"benefits": [
+			"kostenlos, ohne Abonnement und ohne Verpflichtung;",
+			"Ihr Foto, Ihre Honorare und die gesprochenen Sprachen;",
+			"Online-Terminbuchung, wenn Sie es wünschen;",
+			"Statistiken zu den Aufrufen Ihrer Seite;",
+			"ein Teilen-Paket: Link, QR-Code und Aushang."
+		]
 	},
 	"SearchPage": {
 		"title": "Suchen",
@@ -297,6 +306,7 @@
 			"verified": "Vervollständigt von der Gesundheitsfachkraft, deren Identität verifiziert wurde."
 		},
 		"notProvided": "Nicht angegeben",
+		"notProvidedList": "Nicht angegeben: {fields}",
 		"fields": {
 			"profession": "Beruf",
 			"specialty": "Fachgebiet",
@@ -627,23 +637,12 @@
 		},
 		"claim": {
 			"heading": "Sind Sie das?",
-			"body": "Diese Seite basiert auf dem öffentlichen Register. Beanspruchen Sie sie, um sie zu prüfen und zu vervollständigen:",
-			"link": "Diese Seite beanspruchen",
-			"claimedHeading": "Von der Gesundheitsfachkraft verwaltete Seite",
+			"line": "<link>Diese Seite beanspruchen</link>, kostenlos.",
 			"claimedBody": "Die Gesundheitsfachkraft hat diese Seite beansprucht; ihre Identität wurde verifiziert, und sie vervollständigt die Seite selbst.",
-			"benefits": [
-				"kostenlos, ohne Abonnement und ohne Verpflichtung;",
-				"Ihr Foto, Ihre Honorare und die gesprochenen Sprachen;",
-				"Online-Terminbuchung, wenn Sie es wünschen;",
-				"Statistiken zu den Aufrufen Ihrer Seite;",
-				"ein Teilen-Paket: Link, QR-Code und Aushang."
-			],
 			"contactLink": "Keine CPS-Karte? Kontaktieren Sie uns",
-			"optOutLink": "Sie sind Inhaber dieser Seite und möchten nicht öffentlich erscheinen? Hier entlang"
+			"optOutShort": "Entfernung dieser Seite beantragen"
 		},
 		"report": {
-			"heading": "Etwas ist falsch?",
-			"body": "Wenn eine Adresse, eine Telefonnummer oder ein Name falsch ist, teilen Sie uns mit, wie es richtig lautet.",
 			"link": "Fehler melden"
 		},
 		"ring": {

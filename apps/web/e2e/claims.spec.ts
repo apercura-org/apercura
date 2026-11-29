@@ -143,7 +143,7 @@ test("claim with Pro Santé Connect, complete the page, and the public page foll
 	await page.getByLabel("Numéro RPPS").fill(PSC_PRACTITIONER.rpps);
 	await page.getByRole("button", { name: "Valider avec e-CPS" }).click();
 	await expect(page).toHaveURL(/\?psc=verified$/);
-	// Said once: the verified status, stamped violet, with the next step as the primary action.
+	// Said once: the verified status, stamped teal, with the next step as the primary action.
 	await expect(
 		page.getByRole("heading", { level: 2, name: "Votre page est vérifiée" }),
 	).toBeVisible();
@@ -358,11 +358,7 @@ test("objecting to an unclaimed page hides it at once; once an administrator con
 	test.setTimeout(120_000);
 	await resetPractitioner(OPT_OUT_PRACTITIONER.rpps);
 	await page.goto(`/fr/praticien/${OPT_OUT_PRACTITIONER.slug}`);
-	await page
-		.getByRole("link", {
-			name: "Vous êtes le titulaire de cette page et ne souhaitez pas apparaître publiquement ? C’est ici",
-		})
-		.click();
+	await page.getByRole("link", { name: "Demander le retrait de cette page" }).click();
 	await expect(
 		page.getByRole("heading", { level: 1, name: "Demander le retrait de cette page" }),
 	).toBeVisible();

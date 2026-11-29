@@ -163,7 +163,8 @@
 		"status": "Trabajo en curso.",
 		"market": {
 			"listingsHeading": "Por especialidad",
-			"placesHeading": "Los departamentos con más profesionales sanitarios"
+			"placesHeading": "Los departamentos con más profesionales sanitarios",
+			"moreListings": "Mostrar más"
 		}
 	},
 	"International": {
@@ -226,7 +227,15 @@
 		"sampleHeading": "Cómo es una página antes de ser reclamada",
 		"sampleNote": "Ejemplo ficticio: este profesional sanitario no existe.",
 		"factsHeading": "Factual e igual para todos",
-		"facts": "Las páginas solo contienen información factual, tal como exige la deontología médica francesa. No hay valoraciones, ni publicidad, ni posicionamiento de pago: todos los profesionales sanitarios figuran de la misma manera."
+		"facts": "Las páginas solo contienen información factual, tal como exige la deontología médica francesa. No hay valoraciones, ni publicidad, ni posicionamiento de pago: todos los profesionales sanitarios figuran de la misma manera.",
+		"benefitsIntro": "Esta página se ha creado a partir del registro público. Reclámela para comprobarla y completarla:",
+		"benefits": [
+			"gratis, sin suscripción ni compromiso;",
+			"su foto, sus honorarios y los idiomas que habla;",
+			"la cita en línea, si lo desea;",
+			"las estadísticas de visitas de su página;",
+			"un kit para compartir: enlace, código QR y cartel."
+		]
 	},
 	"SearchPage": {
 		"title": "Buscar",
@@ -297,6 +306,7 @@
 			"verified": "Completada por el profesional sanitario, cuya identidad se ha verificado."
 		},
 		"notProvided": "No facilitado",
+		"notProvidedList": "No facilitado: {fields}",
 		"fields": {
 			"profession": "Profesión",
 			"specialty": "Especialidad",
@@ -627,23 +637,12 @@
 		},
 		"claim": {
 			"heading": "¿Es usted?",
-			"body": "Esta página se ha creado a partir del registro público. Reclámela para comprobarla y completarla:",
-			"link": "Reclamar esta página",
-			"claimedHeading": "Página gestionada por el profesional sanitario",
+			"line": "<link>Reclamar esta página</link>, es gratis.",
 			"claimedBody": "El profesional sanitario ha reclamado esta página: se ha verificado su identidad y es quien la completa.",
-			"benefits": [
-				"gratis, sin suscripción ni compromiso;",
-				"su foto, sus honorarios y los idiomas que habla;",
-				"la cita en línea, si lo desea;",
-				"las estadísticas de visitas de su página;",
-				"un kit para compartir: enlace, código QR y cartel."
-			],
 			"contactLink": "¿No tiene tarjeta CPS? Contáctenos",
-			"optOutLink": "¿Es el titular de esta página y no desea aparecer públicamente? Es aquí"
+			"optOutShort": "Solicitar la retirada de esta página"
 		},
 		"report": {
-			"heading": "¿Algo es incorrecto?",
-			"body": "Si una dirección, un número de teléfono o un nombre es incorrecto, díganos cómo corregirlo.",
 			"link": "Notificar un error"
 		},
 		"ring": {

@@ -1,11 +1,13 @@
 import {
-	ActionBlock,
+	ActionButton,
 	FieldList,
 	FieldRow,
 	MapView,
+	NextStep,
+	PhoneIcon,
+	Place,
 	PractitionerHeader,
 	ProvenanceNote,
-	SiteCard,
 } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { clientEnv } from "~/env";
@@ -94,13 +96,15 @@ export async function BookletSample({
 								emptyLabel={empty}
 							/>
 						</FieldList>
-						<SiteCard
+						<Place
 							name={SAMPLE_SITE.name}
 							address={[...SAMPLE_SITE.address]}
-							coordinates={SAMPLE_SITE.coordinates}
-							directionsLabel={t("directions")}
-							providers={providers}
-							externalLabel={tSite("externalLink")}
+							directions={{
+								coordinates: SAMPLE_SITE.coordinates,
+								label: t("directions"),
+								providers,
+								externalLabel: tSite("externalLink"),
+							}}
 						/>
 						{verified ? (
 							<MapView
@@ -120,22 +124,37 @@ export async function BookletSample({
 					</div>
 					<div className="flex flex-col gap-6">
 						{verified ? (
-							<ActionBlock
+							<NextStep
 								headingLevel={4}
 								kind="book"
 								title={t("action.title")}
 								statement={t("action.book.statement")}
-								actionLabel={t("action.book.label")}
-								href="#booking"
+								action={
+									<ActionButton
+										href="#booking"
+										label={t("action.book.label")}
+										variant="primary"
+										size="lg"
+										width="100%"
+									/>
+								}
 							/>
 						) : (
-							<ActionBlock
+							<NextStep
 								headingLevel={4}
 								kind="call"
 								title={t("action.title")}
 								statement={t("action.call.statement")}
-								actionLabel={t("action.call.label", { phone: SAMPLE_SITE.phoneDisplay })}
-								phone={SAMPLE_SITE.phone}
+								action={
+									<ActionButton
+										href={`tel:${SAMPLE_SITE.phone}`}
+										label={t("action.call.label", { phone: SAMPLE_SITE.phoneDisplay })}
+										icon={<PhoneIcon />}
+										variant="primary"
+										size="lg"
+										width="100%"
+									/>
+								}
 							/>
 						)}
 					</div>

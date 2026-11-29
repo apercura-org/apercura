@@ -163,7 +163,8 @@
 		"status": "Work in progress.",
 		"market": {
 			"listingsHeading": "By specialty",
-			"placesHeading": "The départements with the most practitioners"
+			"placesHeading": "The départements with the most practitioners",
+			"moreListings": "Show more"
 		}
 	},
 	"International": {
@@ -226,7 +227,15 @@
 		"sampleHeading": "What a page looks like before it is claimed",
 		"sampleNote": "Fictitious example: this practitioner does not exist.",
 		"factsHeading": "Factual, and the same for everyone",
-		"facts": "Pages carry factual information only, as French medical ethics require. There are no ratings, no ads and no paid ranking: every practitioner is listed the same way."
+		"facts": "Pages carry factual information only, as French medical ethics require. There are no ratings, no ads and no paid ranking: every practitioner is listed the same way.",
+		"benefitsIntro": "This page is built from the public register. Claim it to check and complete it:",
+		"benefits": [
+			"free, with no subscription or commitment;",
+			"your photo, your fees and the languages you speak;",
+			"online booking, if you want it;",
+			"statistics on who views your page;",
+			"a share kit: link, QR code and poster."
+		]
 	},
 	"SearchPage": {
 		"title": "Search",
@@ -297,6 +306,7 @@
 			"verified": "Completed by the practitioner, whose identity has been verified."
 		},
 		"notProvided": "Not provided",
+		"notProvidedList": "Not provided: {fields}",
 		"fields": {
 			"profession": "Profession",
 			"specialty": "Specialty",
@@ -627,23 +637,12 @@
 		},
 		"claim": {
 			"heading": "Is this you?",
-			"body": "This page is built from the public register. Claim it to check and complete it:",
-			"link": "Claim this page",
-			"claimedHeading": "Page managed by the practitioner",
+			"line": "<link>Claim this page</link>, free of charge.",
 			"claimedBody": "The practitioner has claimed this page: their identity was verified, and they complete it.",
-			"benefits": [
-				"free, with no subscription or commitment;",
-				"your photo, your fees and the languages you speak;",
-				"online booking, if you want it;",
-				"statistics on who views your page;",
-				"a share kit: link, QR code and poster."
-			],
 			"contactLink": "No CPS card? Contact us",
-			"optOutLink": "This is your page and you would rather not appear publicly? Start here"
+			"optOutShort": "Ask for this page to be removed"
 		},
 		"report": {
-			"heading": "Something wrong?",
-			"body": "If an address, a phone number or a name is wrong, tell us how to correct it.",
 			"link": "Report an error"
 		},
 		"ring": {

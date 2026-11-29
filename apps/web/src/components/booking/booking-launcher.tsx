@@ -43,8 +43,11 @@ export interface BookingLauncherProps {
 }
 
 /**
- * The "Book an appointment" stamp of the action block. A plain link to `?rdv=1` until it
- * hydrates; then it opens the booking panel in place and keeps the URL in step (back closes it).
+ * The "Book an appointment" button of the next-step card, the page's primary action. A plain
+ * link to `?rdv=1` until it hydrates; then it opens the booking panel in place and keeps the URL
+ * in step (back closes it). A link drawn as the accent button by classes computed on the server:
+ * Astryx's button would bring its tooltip and layer runtime (about 95 KB) to every practitioner
+ * page, booking open or not, since this island is in the page's bundle either way.
  */
 export function BookingLauncher({
 	practitionerId,

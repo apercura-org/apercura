@@ -104,12 +104,12 @@ test("home search, results and an unclaimed practitioner page read in order", as
 		/^searchbox, Qui \?/,
 		/^searchbox, Où \?/,
 		"button, Chercher",
-		"heading, Chaque professionnel a déjà sa page, level 2",
-		// The specimen card is labelled as fictitious before anything else is read.
-		"article, Dr Exemple Martin, Exemple fictif",
-		"Page non réclamée",
 		"heading, Par spécialité, level 2",
-		"heading, Les départements qui comptent le plus de professionnels, level 2",
+		"link, Annuaire par lieu",
+		"heading, Chaque professionnel a déjà sa page, level 2",
+		// The sample stamp is labelled as fictitious before anything else is read.
+		"figure, Exemple fictif",
+		"Page non réclamée",
 		"heading, Ce à quoi Apercura s’engage, level 2",
 		"heading, Gratuit, level 3",
 		"heading, Construit à partir du registre national, level 2",
@@ -167,21 +167,25 @@ test("home search, results and an unclaimed practitioner page read in order", as
 		"Médecin généraliste",
 		"Page non réclamée",
 		"Construite à partir du registre public. Le professionnel ne l’a pas encore complétée.",
-		// Patients first: what they can do, then the facts, then what concerns the practitioner.
+		// Patients first: what they can do, where, then the facts, then what concerns the practitioner.
 		"region, Rendez-vous",
 		"La prise de rendez-vous en ligne n’est pas encore ouverte pour ce professionnel. Pour prendre rendez-vous, appelez le cabinet.",
 		"link, Appeler le 01 99 00 01 01",
-		"region, Profession et qualifications",
 		"region, Lieux d’exercice",
 		"heading, Cabinet Medical de l'Exemple, level 3",
+		"region, Profession et qualifications",
 		"region, Informations pratiques",
 		"region, Honoraires et Assurance Maladie",
+		// The facts' sources, once, under them, with the date of the data, read as a date.
+		"Source",
+		/^Annuaire Santé, Agence du numérique en santé/,
+		"Mise à jour",
+		"time",
+		/^\d{1,2} \S+ \d{4}$/,
 		"complementary, À propos de cette page",
-		"region, C’est vous ?",
 		"link, Revendiquer cette page",
 		"link, Pas de carte CPS ? Contactez-nous",
-		"link, Vous êtes le titulaire de cette page et ne souhaitez pas apparaître publiquement ? C’est ici",
-		"region, Une erreur ?",
+		"link, Demander le retrait de cette page",
 		"link, Signaler une erreur",
 		"end of complementary, À propos de cette page",
 		"end of main",
@@ -189,21 +193,13 @@ test("home search, results and an unclaimed practitioner page read in order", as
 	expectHeadingOutline(practitioner);
 	expectFieldRow(practitioner, "Profession", "Médecin");
 	expectFieldRow(practitioner, "Spécialité", "Médecin généraliste");
-	// Unknown facts say so instead of being left out or blank.
-	expectFieldRow(practitioner, "Autres qualifications", "Non renseigné");
+	// Unknown facts say so instead of being left out or blank: named on their block's one line.
+	expect(
+		practitioner.some((phrase) => /^Non renseigné : .*Autres qualifications/.test(phrase)),
+	).toBe(true);
 	expectFieldRow(practitioner, "Téléphone", "link, 01 99 00 01 01");
 	expectFieldRow(practitioner, "Secteur de conventionnement", "Conventionné secteur 1");
 	expectFieldRow(practitioner, "Carte Vitale", "Acceptée");
-	// Every page ends with its source and the date of the data, read as a date.
-	expectPhrasesInOrder(practitioner, [
-		"end of complementary, À propos de cette page",
-		"Source",
-		"Annuaire Santé, Agence du numérique en santé",
-		"Mise à jour",
-		"time",
-		/^\d{1,2} \S+ \d{4}$/,
-		"end of main",
-	]);
 });
 
 test.describe("booking, the appointment page and the practice's agenda", () => {

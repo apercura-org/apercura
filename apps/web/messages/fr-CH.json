@@ -103,20 +103,8 @@
 		},
 		"claim": {
 			"heading": "C’est votre établissement ?",
-			"body": "Cette page a été créée d’après les données ouvertes de la Confédération et des cantons. Revendiquez-la pour la vérifier et la compléter :",
-			"claimedHeading": "Page gérée par l’établissement",
 			"claimedBody": "L’établissement a revendiqué cette page : sa revendication a été vérifiée et c’est lui qui la complète.",
-			"contactLink": "Pas de document sous la main ? Contactez-nous",
-			"benefits": [
-				"gratuit, sans abonnement ni engagement ;",
-				"votre photo, vos horaires et les langues parlées ;",
-				"votre site web et les informations d’accessibilité ;",
-				"les statistiques de consultation de votre page ;",
-				"un kit de partage : lien, QR code et affiche."
-			]
-		},
-		"report": {
-			"body": "Si une adresse ou un nom est faux, dites-nous comment le corriger."
+			"contactLink": "Pas de document sous la main ? Contactez-nous"
 		},
 		"ring": {
 			"heading": "Autres établissements : {occupation} à {place}"
@@ -260,5 +248,15 @@
 				"registryNote": "Quelque chose ne va pas ? La correction durable se fait à la source, auprès de l’Office fédéral de la santé publique ou du canton qui publie la liste ; la page la reprend au prochain import. Vous pouvez masquer une adresse ou en ajouter une dans l’éditeur de page."
 			}
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Cette page a été créée d’après les données ouvertes de la Confédération et des cantons. Revendiquez-la pour la vérifier et la compléter :",
+		"benefits": [
+			"gratuit, sans abonnement ni engagement ;",
+			"votre photo, vos horaires et les langues parlées ;",
+			"votre site web et les informations d’accessibilité ;",
+			"les statistiques de consultation de votre page ;",
+			"un kit de partage : lien, QR code et affiche."
+		]
 	}
 }

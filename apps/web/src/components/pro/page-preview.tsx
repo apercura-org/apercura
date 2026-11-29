@@ -1,6 +1,6 @@
 "use client";
 
-import { FieldList, FieldRow, PractitionerHeader, SiteCard } from "@apercura/ui";
+import { Fact, FactList, Place, PractitionerHeader } from "@apercura/ui";
 import { useTranslations } from "next-intl";
 import {
 	FeesSection,
@@ -60,7 +60,6 @@ export function PagePreview({
 		accessibility: hidden("accessibility") ? null : content.accessibility,
 		website: hidden("website") ? null : content.website,
 	};
-	const empty = tP("notProvided");
 	const visibleSites = sites.filter((site) => !site.hidden);
 	return (
 		<div className="flex flex-col gap-10 text-ink" data-testid="page-preview">
@@ -89,7 +88,7 @@ export function PagePreview({
 					<p className="text-body text-ink-muted">{t("noSite")}</p>
 				) : (
 					visibleSites.map((site) => (
-						<SiteCard
+						<Place
 							key={site.activityId}
 							name={site.name ?? t("unnamedPlace")}
 							address={addressLines({
@@ -98,39 +97,29 @@ export function PagePreview({
 								postcode: site.postcode,
 								placeName: site.placeName,
 							})}
-							directionsLabel={tP("directions")}
-							providers={{
-								openStreetMap: tP("providers.openStreetMap"),
-								appleMaps: tP("providers.appleMaps"),
-								googleMaps: tP("providers.googleMaps"),
-							}}
-							externalLabel={tSite("externalLink")}
 						>
-							<FieldList>
-								<FieldRow
+							<FactList missing={(fields) => tP("notProvidedList", { fields })}>
+								<Fact
 									label={tP("fields.phone")}
 									value={
 										content.showPhone && site.phone ? (
 											<span className="tabular">{formatPhone(site.phone)}</span>
 										) : null
 									}
-									emptyLabel={empty}
 								/>
-							</FieldList>
-						</SiteCard>
+							</FactList>
+						</Place>
 					))
 				)}
 			</section>
 			<PracticalSection
 				content={shown}
 				headingId="preview-practical"
-				emptyLabel={empty}
 				externalLabel={tSite("externalLink")}
 			/>
 			<FeesSection
 				content={shown}
 				headingId="preview-fees"
-				emptyLabel={empty}
 				externalLabel={tSite("externalLink")}
 				sectors={sectors}
 			/>

@@ -22,14 +22,15 @@ import {
 	SE_DEFAULT_PROFESSIONS,
 	SI_DEFAULT_PROFESSIONS,
 } from "@apercura/core/taxonomy";
-import { FieldList, FieldRow, linkStyles, ProvenanceNote } from "@apercura/ui";
+import { ChevronDownIcon, MetadataList, MetadataListItem, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
-import { CountLinks } from "~/components/listing";
+import { TextLink } from "~/components/text-link";
 import { type MarketCountry, marketOf } from "~/i18n/locales";
-import { Link } from "~/i18n/navigation";
+import { getPathname } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { type FigureRow, homePlaces, listingRows } from "~/lib/home";
 import { getTaxonomyLabels } from "~/lib/labels";
+import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import { getHomeSources } from "~/server/queries/home";
 import { getDirectoryIndex, getMarketOverview } from "~/server/queries/hubs";
 import { getImportStatus, getRegistryFigures } from "~/server/queries/registry";
@@ -41,63 +42,131 @@ import { getSwissCoverageTexts } from "~/server/queries/swiss-coverage";
  * (before the first import), so no heading stands over an empty block.
  */
 
+/** How many links of a list the home shows at first; the rest are one disclosure away. */
+const HOME_SHORT_LIST = 8;
+
+type CountLink = { key: string; label: string; href: string; count: number };
+
 /**
  * The directory: the market's largest listings by kind (France's specialties, the UK's types of
- * practice, Germany's kinds of facility) and its places, each a hub (France's départements and
+ * practice, Germany's kinds of facility), then its places, each a hub (France's départements and
  * Germany's Kreise with the most pages, Austria's Bundesländer, the UK's regions and nations,
  * Czechia's districts, Spain's provinces, Italy's regions, Switzerland's cantons), then the
- * directory page that lists every place.
+ * directory page that lists every place. Plain links with their counts, the busiest few shown
+ * and the others behind a disclosure. The places are a block of the same section under a
+ * heading of their own, so the home keeps its five sections. Left out, heading and all, while
+ * the market has no listing.
  */
 export async function HomeDirectory({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "HomePage" });
 	const tDirectory = await getTranslations({ locale, namespace: "Directory" });
+	const tListing = await getTranslations({ locale, namespace: "Listing" });
 	const labels = await getTaxonomyLabels(locale);
 	const country = marketOf(locale);
 	const [overview, index] = await Promise.all([
 		getMarketOverview(country),
 		getDirectoryIndex(country),
 	]);
-	const places = homePlaces(country, index.regions);
+	const listings = overview.listings.map((listing) => ({
+		key: listing.listingSlug,
+		label: labels.listing(listing.listingSlug) ?? listing.listingSlug,
+		href: getPathname({
+			href: { pathname: "/[specialite]", params: { specialite: listing.listingSlug } },
+			locale,
+		}),
+		count: listing.practitionerCount,
+	}));
+	if (listings.length === 0) return null;
+	// The busiest first, as the listings: the short list shows them.
+	const places = homePlaces(country, index.regions)
+		.map((place) => ({
+			key: place.key,
+			label: place.label,
+			href: getPathname({
+				href: { pathname: "/annuaire/[dept]", params: { dept: place.slug } },
+				locale,
+			}),
+			count: place.count,
+		}))
+		.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+	const count = (value: number) => tListing("count", { count: value });
+	const more = t("market.moreListings");
 	return (
-		<>
-			{overview.listings.length > 0 ? (
-				<section aria-labelledby="listings-heading" className="flex flex-col gap-4">
-					<h2 id="listings-heading" className="type-title text-ink">
-						{t("market.listingsHeading")}
-					</h2>
-					<CountLinks
-						locale={locale}
-						items={overview.listings.map((listing) => ({
-							key: listing.listingSlug,
-							label: labels.listing(listing.listingSlug) ?? listing.listingSlug,
-							href: { pathname: "/[specialite]", params: { specialite: listing.listingSlug } },
-							count: listing.practitionerCount,
-						}))}
-					/>
-				</section>
+		<section aria-labelledby="listings-heading" className={rhythm.blocks}>
+			<div className={rhythm.section}>
+				<h2 id="listings-heading" className={sectionTitle}>
+					{t("market.listingsHeading")}
+				</h2>
+				<ShortList items={listings} count={count} more={more} />
+			</div>
+			<div className={rhythm.section}>
+				{places.length > 0 ? (
+					<>
+						<h3 id="places-heading" className="type-subtitle text-ink">
+							{t("market.placesHeading")}
+						</h3>
+						<ShortList items={places} count={count} more={more} />
+					</>
+				) : null}
+				<p>
+					<TextLink href={getPathname({ href: "/annuaire", locale })} className={standaloneLink}>
+						{tDirectory("title")}
+					</TextLink>
+				</p>
+			</div>
+		</section>
+	);
+}
+
+/** A list of links, the first {@link HOME_SHORT_LIST} shown and the others behind a disclosure. */
+function ShortList({
+	items,
+	count,
+	more,
+}: {
+	items: readonly CountLink[];
+	count: (value: number) => string;
+	more: string;
+}) {
+	const rest = items.slice(HOME_SHORT_LIST);
+	return (
+		<div className={rhythm.group}>
+			<LinkColumns items={items.slice(0, HOME_SHORT_LIST)} count={count} />
+			{rest.length > 0 ? (
+				<details className="group">
+					<summary
+						className={`${standaloneLink} focus-ring cursor-pointer list-none gap-2 rounded-field text-ink [&::-webkit-details-marker]:hidden`}
+					>
+						<ChevronDownIcon className="size-5 group-open:rotate-180" />
+						{more}
+					</summary>
+					<LinkColumns items={rest} count={count} />
+				</details>
 			) : null}
-			{places.length > 0 ? (
-				<section aria-labelledby="places-heading" className="flex flex-col gap-4">
-					<h2 id="places-heading" className="type-title text-ink">
-						{t("market.placesHeading")}
-					</h2>
-					<CountLinks
-						locale={locale}
-						items={places.map((place) => ({
-							key: place.key,
-							label: place.label,
-							href: { pathname: "/annuaire/[dept]", params: { dept: place.slug } },
-							count: place.count,
-						}))}
-					/>
-					<p className="text-body text-ink">
-						<Link href="/annuaire" className={linkStyles()}>
-							{tDirectory("title")}
-						</Link>
-					</p>
-				</section>
-			) : null}
-		</>
+		</div>
+	);
+}
+
+/** Plain links in as many columns as fit, each with its count, quiet, after it on its line. */
+function LinkColumns({
+	items,
+	count,
+}: {
+	items: readonly CountLink[];
+	count: (value: number) => string;
+}) {
+	return (
+		<ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+			{items.map((item) => (
+				// One line of text: the name wraps as words do, the count never splits from its unit.
+				<li key={item.key} className="min-h-11 py-2.5 text-body">
+					<TextLink href={item.href}>{item.label}</TextLink>{" "}
+					<span className="whitespace-nowrap tabular text-meta text-ink-muted">
+						{count(item.count)}
+					</span>
+				</li>
+			))}
+		</ul>
 	);
 }
 
@@ -192,39 +261,33 @@ export async function HomeSources({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "HomePage" });
 	const swiss = marketOf(locale) === "CH" ? await getSwissCoverageTexts(locale) : null;
 	return (
-		<section
-			aria-labelledby="registry-heading"
-			className="grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12"
-		>
-			<div className="flex flex-col gap-3">
-				<h2 id="registry-heading" className="type-title text-ink">
+		<section aria-labelledby="registry-heading" className={rhythm.section}>
+			<div className={rhythm.group}>
+				<h2 id="registry-heading" className={sectionTitle}>
 					{t("registry.heading")}
 				</h2>
-				<p className="max-w-[60ch] text-body text-ink">
+				<p className="max-w-[65ch] text-body text-ink">
 					{swiss ? [...swiss.summary, t("registry.intro")].join(" ") : t("registry.intro")}
 				</p>
 			</div>
-			<div className="flex flex-col gap-3">
-				<FieldList>
-					{figures.rows.map((row) => (
-						<FieldRow
-							key={row.key}
-							label={row.label}
-							emptyLabel=""
-							value={<span className="tabular">{t("registry.count", { count: row.count })}</span>}
-						/>
-					))}
-				</FieldList>
-				{figures.updatedAt && figures.sources ? (
-					<ProvenanceNote
-						locale={locale}
-						sourceLabel={t("registry.sourceLabel")}
-						source={figures.sources}
-						updatedLabel={t("registry.updatedLabel")}
-						updatedAt={figures.updatedAt}
-					/>
-				) : null}
-			</div>
+			<MetadataList orientation="horizontal">
+				{figures.rows.map((row) => (
+					<MetadataListItem key={row.key} label={row.label}>
+						<span className="tabular text-lead font-semibold">
+							{t("registry.count", { count: row.count })}
+						</span>
+					</MetadataListItem>
+				))}
+			</MetadataList>
+			{figures.updatedAt && figures.sources ? (
+				<ProvenanceNote
+					locale={locale}
+					sourceLabel={t("registry.sourceLabel")}
+					source={figures.sources}
+					updatedLabel={t("registry.updatedLabel")}
+					updatedAt={figures.updatedAt}
+				/>
+			) : null}
 		</section>
 	);
 }

@@ -2,6 +2,13 @@
 
 import "../astryx/styles";
 import { Link as AstryxLink, type LinkProps as AstryxLinkProps } from "@astryxdesign/core/Link";
+
+/**
+ * Gives every Astryx link below it (`Link`, a button or a list row with `href`) the app's link
+ * component, so internal links navigate on the client (Astryx's principles, rule 8).
+ */
+export { LinkProvider } from "@astryxdesign/core/Link";
+
 import type { VariantProps } from "tailwind-variants";
 import { ArrowOutIcon } from "../icons";
 import { cn, linkStyles } from "../recipes";

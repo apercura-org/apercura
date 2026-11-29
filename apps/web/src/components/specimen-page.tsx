@@ -1,4 +1,4 @@
-import { FieldList, FieldRow, PractitionerHeader, ProvenanceNote } from "@apercura/ui";
+import { Fact, FactList, PractitionerHeader, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { marketOf } from "~/i18n/locales";
 import type { Locale } from "~/i18n/routing";
@@ -26,12 +26,8 @@ export async function SpecimenPage({
 	const labels = await getTaxonomyLabels(locale);
 	const specimen = specimenOf(locale);
 	const sources = await getHomeSources(marketOf(locale));
-	const empty = t("notProvided");
 	return (
-		<article
-			aria-label={`${specimen.name}, ${t("specimen")}`}
-			className="rule-t flex flex-col gap-6 pt-3"
-		>
+		<article aria-label={`${specimen.name}, ${t("specimen")}`} className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
 				<span className="type-caption text-ink-muted">{t("specimen")}</span>
 				<span className="type-caption tabular text-ink-muted" aria-hidden="true">
@@ -50,17 +46,17 @@ export async function SpecimenPage({
 					statusLabel={t("status.unclaimed")}
 					statusNote={t("statusNote.unclaimed")}
 				/>
-				<div className="flex flex-col">
-					<FieldList>
-						<FieldRow label={t("fields.address")} value={specimen.address} emptyLabel={empty} />
-						<FieldRow label={t("fields.phone")} emptyLabel={empty} />
-						<FieldRow label={t("fields.hours")} emptyLabel={empty} />
+				<div className="flex flex-col gap-3">
+					<FactList missing={(fields) => t("notProvidedList", { fields })}>
+						<Fact label={t("fields.address")} value={specimen.address} />
+						<Fact label={t("fields.phone")} />
+						<Fact label={t("fields.hours")} />
 						{marketBooks(locale) ? (
-							<FieldRow label={t("fields.booking")} emptyLabel={empty} />
+							<Fact label={t("fields.booking")} />
 						) : (
-							<FieldRow label={tProfile("fields.website")} emptyLabel={empty} />
+							<Fact label={tProfile("fields.website")} />
 						)}
-					</FieldList>
+					</FactList>
 					<ProvenanceNote
 						locale={locale}
 						sourceLabel={t("source.label")}

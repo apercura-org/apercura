@@ -19,7 +19,7 @@ const navLink =
 /**
  * The head of the form: the logo (to the market's home), navigation, then the country and the
  * language as two separate menus (a market's pages can be read in several languages, and a
- * language is not a country), closed by a hairline.
+ * language is not a country), all quiet text; whitespace, not a rule, sets it off the page.
  */
 export async function SiteHeader({ locale, href }: SiteHeaderProps) {
 	const t = await getTranslations({ locale, namespace: "Site" });
@@ -33,7 +33,7 @@ export async function SiteHeader({ locale, href }: SiteHeaderProps) {
 	) as Record<Locale, string>;
 
 	return (
-		<header className="surface-paper rule-b">
+		<header className="surface-paper">
 			{/* On a phone the country and the language take a row of their own, under the logo. */}
 			<div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center gap-x-2 px-5 py-2 sm:px-8">
 				<Link

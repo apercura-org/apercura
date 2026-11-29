@@ -1,5 +1,5 @@
 import { formatPersonName } from "@apercura/core";
-import { linkStyles, Stamp, stampInkOf } from "@apercura/ui";
+import { linkStyles, Stamp, StampState, stampInkOf } from "@apercura/ui";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
@@ -76,7 +76,7 @@ export async function PractitionerFormPage({
 									{name}
 								</Link>
 								<span className="tabular text-meta">{page.payload.nationalId}</span>
-								<span className="type-caption">{tP(`status.${status}`)}</span>
+								<StampState className="type-caption">{tP(`status.${status}`)}</StampState>
 							</p>
 						</Stamp>
 					) : null}

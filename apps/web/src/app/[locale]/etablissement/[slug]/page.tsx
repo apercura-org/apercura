@@ -1,12 +1,13 @@
 import { formatPhoneFr, parseEstablishmentSegment } from "@apercura/core";
 import {
-	ActionBlock,
 	FieldList,
 	FieldRow,
 	linkStyles,
 	MapView,
+	NextStep,
+	PhoneIcon,
+	Place,
 	ProvenanceNote,
-	SiteCard,
 	Stamp,
 	StampFoot,
 } from "@apercura/ui";
@@ -14,6 +15,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ActionLink } from "~/components/action-link";
 import { BookletPage } from "~/components/booklet-page";
 import { JsonLd } from "~/components/json-ld";
 import { ListingSection } from "~/components/listing";
@@ -212,18 +214,24 @@ export default async function EstablishmentPage({ params }: Props) {
 
 				<div className="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
 					<div className="order-2 flex flex-col gap-6 lg:order-1">
-						<SiteCard
+						<Place
 							headingLevel={2}
 							name={t("addressHeading")}
 							address={lines}
-							coordinates={coordinates ?? undefined}
-							directionsLabel={tP("directions")}
-							providers={{
-								openStreetMap: tP("providers.openStreetMap"),
-								appleMaps: tP("providers.appleMaps"),
-								googleMaps: tP("providers.googleMaps"),
-							}}
-							externalLabel={tSite("externalLink")}
+							directions={
+								coordinates
+									? {
+											coordinates,
+											label: tP("directions"),
+											providers: {
+												openStreetMap: tP("providers.openStreetMap"),
+												appleMaps: tP("providers.appleMaps"),
+												googleMaps: tP("providers.googleMaps"),
+											},
+											externalLabel: tSite("externalLink"),
+										}
+									: null
+							}
 						>
 							<FieldList>
 								<FieldRow
@@ -244,7 +252,7 @@ export default async function EstablishmentPage({ params }: Props) {
 								/>
 							</FieldList>
 							{provenance}
-						</SiteCard>
+						</Place>
 						{coordinates ? (
 							<MapView
 								className="h-64 sm:h-72"
@@ -259,16 +267,20 @@ export default async function EstablishmentPage({ params }: Props) {
 					</div>
 					<div className="order-1 lg:order-2">
 						{phone ? (
-							<ActionBlock
+							<NextStep
 								kind="call"
 								title={tP("action.title")}
 								statement={t("action.call")}
-								actionLabel={tP("action.call.label", { phone: phone.display })}
-								phone={phone.e164}
+								action={
+									<ActionLink href={`tel:${phone.e164}`} icon={<PhoneIcon />}>
+										{tP("action.call.label", { phone: phone.display })}
+									</ActionLink>
+								}
 							/>
 						) : (
-							<ActionBlock
+							<NextStep
 								kind="notice"
+								isNotice
 								title={tP("action.title")}
 								statement={t("action.noPhone")}
 								hint={t("action.noPhoneHint")}

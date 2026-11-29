@@ -157,7 +157,8 @@
 		"status": "Työn alla.",
 		"market": {
 			"listingsHeading": "Palvelupaikan tyypin mukaan",
-			"placesHeading": "Hyvinvointialueittain"
+			"placesHeading": "Hyvinvointialueittain",
+			"moreListings": "Näytä lisää"
 		}
 	},
 	"SearchPage": {
@@ -229,6 +230,7 @@
 			"verified": "Täydentänyt järjestäjä, jonka haltuunottopyyntö on tarkistettu."
 		},
 		"notProvided": "Ei ilmoitettu",
+		"notProvidedList": "Ei ilmoitettu: {fields}",
 		"fields": {
 			"profession": "Palvelupaikan tyyppi",
 			"specialty": "Erikoisala",
@@ -352,23 +354,12 @@
 		},
 		"claim": {
 			"heading": "Onko tämä teidän palvelupaikkanne?",
-			"body": "Tämä sivu on koottu Suomi.fi-palvelutietovarannosta. Ottakaa se haltuun tarkistaaksenne ja täydentääksenne sitä:",
-			"link": "Ota tämä sivu haltuun",
-			"claimedHeading": "Sivua hallinnoi järjestäjä",
+			"line": "<link>Ota tämä sivu haltuun</link>, maksutta.",
 			"claimedBody": "Järjestäjä on ottanut tämän sivun haltuun: sen pyyntö on tarkistettu, ja se täydentää sivua itse.",
-			"benefits": [
-				"maksuton, ilman tilausta ja sitoumuksia;",
-				"kuva, aukioloajat ja palvelukielet;",
-				"verkkosivunne ja esteettömyystiedot;",
-				"tilastot siitä, kuka sivuanne katsoo;",
-				"jakopaketti: linkki, QR-koodi ja juliste."
-			],
 			"contactLink": "Eikö asiakirjaa ole käsillä? Ota meihin yhteyttä",
-			"optOutLink": "Tämä on teidän sivunne, ettekä halua näkyä julkisesti? Aloita tästä"
+			"optOutShort": "Pyydä tämän sivun poistamista"
 		},
 		"report": {
-			"heading": "Onko jokin väärin?",
-			"body": "Jos osoite, puhelinnumero tai nimi on väärin, kerro meille, miten se korjataan.",
 			"link": "Ilmoita virheestä"
 		},
 		"ring": {
@@ -2176,5 +2167,15 @@
 			"searchResults": "Hakutulokset",
 			"selectionCleared": "{label} tyhjennetty"
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Tämä sivu on koottu Suomi.fi-palvelutietovarannosta. Ottakaa se haltuun tarkistaaksenne ja täydentääksenne sitä:",
+		"benefits": [
+			"maksuton, ilman tilausta ja sitoumuksia;",
+			"kuva, aukioloajat ja palvelukielet;",
+			"verkkosivunne ja esteettömyystiedot;",
+			"tilastot siitä, kuka sivuanne katsoo;",
+			"jakopaketti: linkki, QR-koodi ja juliste."
+		]
 	}
 }

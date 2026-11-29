@@ -163,7 +163,8 @@
 		"status": "Izstrādes stadijā.",
 		"market": {
 			"listingsHeading": "Pēc iestādes veida",
-			"placesHeading": "Pašvaldības ar visvairāk iestādēm"
+			"placesHeading": "Pašvaldības ar visvairāk iestādēm",
+			"moreListings": "Rādīt vairāk"
 		}
 	},
 	"SearchPage": {
@@ -235,6 +236,7 @@
 			"verified": "Papildinājusi iestāde, kuras lapas pārņemšana ir pārbaudīta."
 		},
 		"notProvided": "Nav norādīts",
+		"notProvidedList": "Nav norādīts: {fields}",
 		"fields": {
 			"profession": "Iestādes veids",
 			"specialty": "Joma",
@@ -358,23 +360,12 @@
 		},
 		"claim": {
 			"heading": "Vai šī ir jūsu iestāde?",
-			"body": "Šī lapa ir izveidota no valsts atvērtajiem datiem. Pārņemiet to, lai to pārbaudītu un papildinātu:",
-			"link": "Pārņemt šo lapu",
-			"claimedHeading": "Lapu pārvalda iestāde",
+			"line": "<link>Pārņemt šo lapu</link>, bez maksas.",
 			"claimedBody": "Iestāde ir pārņēmusi šo lapu: tās pieteikums ir pārbaudīts, un iestāde lapu papildina.",
-			"benefits": [
-				"bez maksas, bez abonementa un bez saistībām;",
-				"jūsu fotoattēls, darba laiks un valodas, kurās runājat;",
-				"jūsu tīmekļvietne un informācija par piekļūstamību;",
-				"statistika par jūsu lapas apmeklējumiem;",
-				"materiāli kopīgošanai: saite, QR kods un plakāts."
-			],
 			"contactLink": "Nav dokumenta pie rokas? Rakstiet mums",
-			"optOutLink": "Šī ir jūsu lapa, un nevēlaties būt publiski redzami? Sāciet šeit"
+			"optOutShort": "Lūgt noņemt šo lapu"
 		},
 		"report": {
-			"heading": "Vai šeit ir kļūda?",
-			"body": "Ja adrese, tālrunis vai nosaukums nav pareizs, pastāstiet mums, kā to labot.",
 			"link": "Ziņot par kļūdu"
 		},
 		"ring": {
@@ -2082,5 +2073,15 @@
 			"searchResults": "Meklēšanas rezultāti",
 			"selectionCleared": "Notīrīts: {label}"
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Šī lapa ir izveidota no valsts atvērtajiem datiem. Pārņemiet to, lai to pārbaudītu un papildinātu:",
+		"benefits": [
+			"bez maksas, bez abonementa un bez saistībām;",
+			"jūsu fotoattēls, darba laiks un valodas, kurās runājat;",
+			"jūsu tīmekļvietne un informācija par piekļūstamību;",
+			"statistika par jūsu lapas apmeklējumiem;",
+			"materiāli kopīgošanai: saite, QR kods un plakāts."
+		]
 	}
 }

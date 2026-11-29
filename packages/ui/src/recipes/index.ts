@@ -29,7 +29,7 @@ export const buttonStyles = tv({
 	variants: {
 		intent: {
 			/**
-			 * The violet ink: the primary action, a solid fill with soft corners and its label in the
+			 * The teal ink: the primary action, a solid fill with soft corners and its label in the
 			 * paper's colour, that presses and settles in 120 ms.
 			 */
 			stamp: [
@@ -63,7 +63,7 @@ export const buttonStyles = tv({
 
 /**
  * The search, printed as a row of the form: soft fields ("Qui ?", "Où ?"), each a small printed
- * label over a rounded box to write in, and the violet stamp button at the end of the row. A short
+ * label over a rounded box to write in, and the teal stamp button at the end of the row. A short
  * choice (the country searched) is printed under the row from 768 px, so the fields keep its width.
  */
 export const searchStyles = tv({

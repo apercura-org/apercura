@@ -105,20 +105,8 @@
 		},
 		"claim": {
 			"heading": "Ist das Ihre Einrichtung?",
-			"body": "Diese Seite beruht auf offenen amtlichen Verzeichnissen. Beanspruchen Sie sie, um sie zu prüfen und zu vervollständigen:",
-			"claimedHeading": "Von der Einrichtung verwaltete Seite",
 			"claimedBody": "Die Einrichtung hat diese Seite beansprucht; die Beanspruchung wurde geprüft, und die Einrichtung vervollständigt die Seite selbst.",
-			"contactLink": "Kein Nachweis zur Hand? Kontaktieren Sie uns",
-			"benefits": [
-				"kostenlos, ohne Abonnement und ohne Verpflichtung;",
-				"Ihr Foto, Ihre Öffnungs- und Sprechzeiten und die gesprochenen Sprachen;",
-				"Ihre Website und Angaben zur Barrierefreiheit;",
-				"Statistiken zu den Aufrufen Ihrer Seite;",
-				"ein Teilen-Paket: Link, QR-Code und Aushang."
-			]
-		},
-		"report": {
-			"body": "Wenn eine Adresse, eine Telefonnummer oder ein Name falsch ist, sagen Sie uns, wie wir sie berichtigen können."
+			"contactLink": "Kein Nachweis zur Hand? Kontaktieren Sie uns"
 		},
 		"ring": {
 			"heading": "Weitere Einrichtungen: {occupation} in {place}"
@@ -262,5 +250,15 @@
 				"registryNote": "Etwas ist falsch? Die dauerhafte Berichtigung erfolgt an der Quelle (beim Statistischen Landesamt, für Apotheken bei der Apothekenaufsicht des Landes); die Seite übernimmt sie beim nächsten Import. Im Seiten-Editor können Sie eine Adresse ausblenden oder hinzufügen."
 			}
 		}
+	},
+	"ProPage": {
+		"benefitsIntro": "Diese Seite beruht auf offenen amtlichen Verzeichnissen. Beanspruchen Sie sie, um sie zu prüfen und zu vervollständigen:",
+		"benefits": [
+			"kostenlos, ohne Abonnement und ohne Verpflichtung;",
+			"Ihr Foto, Ihre Öffnungs- und Sprechzeiten und die gesprochenen Sprachen;",
+			"Ihre Website und Angaben zur Barrierefreiheit;",
+			"Statistiken zu den Aufrufen Ihrer Seite;",
+			"ein Teilen-Paket: Link, QR-Code und Aushang."
+		]
 	}
 }
