@@ -777,7 +777,8 @@
 				"menu": "Menu",
 				"stats": "Statystyki",
 				"share": "Udostępnianie",
-				"adminContacts": "Prośby o kontakt"
+				"adminContacts": "Prośby o kontakt",
+				"adminSection": "Administracja"
 			},
 			"practicesHeading": "Twoje miejsca pracy",
 			"columns": {

@@ -13,6 +13,8 @@ import { useFieldValidation } from "./form";
 
 export interface TimeFieldProps {
 	label: ReactNode;
+	/** Names the field for assistive technology only (a row of a table already says what it is). */
+	isLabelHidden?: boolean;
 	description?: ReactNode;
 	errorMessage?: string;
 	value?: Time | null;
@@ -40,6 +42,7 @@ function requiredMessage() {
 /** Time typed (hours, minutes), built on Astryx's time input; 24-hour clock in French. */
 export function TimeField({
 	label,
+	isLabelHidden,
 	description,
 	errorMessage,
 	value: valueProp,
@@ -78,6 +81,7 @@ export function TimeField({
 			<AstryxIntl>
 				<TimeInput
 					label={textOf(label)}
+					isLabelHidden={isLabelHidden}
 					description={hintOf(description)}
 					status={errorStatus(error)}
 					value={iso(value) as never}

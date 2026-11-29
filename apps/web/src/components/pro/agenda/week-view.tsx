@@ -3,9 +3,6 @@
 import {
 	Button,
 	buttonClass,
-	ChevronLeftIcon,
-	ChevronRightIcon,
-	cn,
 	EmptyState,
 	Notice,
 	SkeletonText,
@@ -30,17 +27,18 @@ import {
 } from "~/lib/agenda-time";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { useTRPC } from "~/trpc/client";
+import { AddEntryDialog } from "./add-entry-dialog";
 import {
 	AccessNote,
-	AddEntryDialog,
 	type AgendaCalendar,
 	type AgendaEntry,
 	CalendarSelect,
-	EntryDialog,
 	SHOWN_IN_GRID,
 	useAgendaFormat,
 	usePatientName,
 } from "./agenda-shared";
+import { EntryDialog } from "./entry-dialog";
+import { WeekToolbar } from "./week-toolbar";
 
 const TONE: Record<string, WeekGridTone> = {
 	held: "held",
@@ -265,90 +263,16 @@ export function WeekView({
 
 	return (
 		<div className="flex flex-col gap-5">
-			<div className="flex flex-wrap items-end justify-between gap-4">
-				<div className="flex flex-wrap items-end gap-4">
+			<WeekToolbar
+				view={view}
+				onViewChange={setView}
+				label={label}
+				onPage={page}
+				onCurrent={() => setAnchor(null)}
+				placeSelect={
 					<CalendarSelect calendars={calendars} value={calendar.id} onChange={setCalendarId} />
-					<fieldset className="flex flex-col gap-1">
-						<legend className="font-display text-meta font-semibold text-ink">
-							{t("viewLabel")}
-						</legend>
-						<div className="inline-flex gap-0.5 self-start rounded-field border border-field-edge bg-paper p-0.5">
-							{(["week", "day"] as const).map((option) => (
-								<Button
-									key={option}
-									intent="quiet"
-									aria-pressed={view === option}
-									onPress={() => setView(option)}
-									className={cn(
-										"min-h-10 rounded-mark px-3 font-medium no-underline hover:bg-paper-shade",
-										view === option && "bg-paper-shade font-semibold ring-1 ring-ink",
-									)}
-								>
-									{option === "week" ? t("viewWeek") : t("viewDay")}
-								</Button>
-							))}
-						</div>
-					</fieldset>
-				</div>
-				<nav aria-label={label} className="flex flex-wrap items-center gap-2">
-					<Button
-						intent="ink"
-						size="icon"
-						aria-label={view === "day" ? t("previousDay") : t("previous")}
-						onPress={() => page(-1)}
-					>
-						<ChevronLeftIcon className="size-5" />
-					</Button>
-					<Button intent="ink" onPress={() => setAnchor(null)}>
-						{t("current")}
-					</Button>
-					<Button
-						intent="ink"
-						size="icon"
-						aria-label={view === "day" ? t("nextDay") : t("next")}
-						onPress={() => page(1)}
-					>
-						<ChevronRightIcon className="size-5" />
-					</Button>
-				</nav>
-			</div>
-			<div className="flex flex-wrap items-baseline justify-between gap-3">
-				<h2 className="type-title text-ink">{label}</h2>
-				<ul
-					aria-label={t("legend.label")}
-					className="flex flex-wrap gap-x-4 gap-y-1 text-meta text-ink"
-				>
-					<li className="flex items-center gap-2">
-						<span aria-hidden="true" className="inline-block size-4 rounded-field bg-stamp" />
-						{t("legend.booked")}
-					</li>
-					<li className="flex items-center gap-2">
-						<span
-							aria-hidden="true"
-							className="inline-block size-4 rounded-field border-2 border-dashed border-ink"
-						/>
-						{t("legend.pending")}
-					</li>
-					<li className="flex items-center gap-2">
-						<span
-							aria-hidden="true"
-							className="inline-block size-4 rounded-field border-2 border-dashed border-field-edge bg-paper-shade"
-						/>
-						{t("legend.held")}
-					</li>
-					<li className="flex items-center gap-2">
-						<span aria-hidden="true" className="inline-block size-4 rounded-field bg-ink" />
-						{t("legend.block")}
-					</li>
-					<li className="flex items-center gap-2">
-						<span
-							aria-hidden="true"
-							className="closed-hatch inline-block size-4 rounded-field border border-field-edge"
-						/>
-						{t("legend.closed")}
-					</li>
-				</ul>
-			</div>
+				}
+			/>
 			<p className="hidden text-meta text-ink-muted md:block">{t("keyboardHint")}</p>
 			{listQuery.isError ? (
 				<Notice tone="error">
@@ -384,7 +308,7 @@ export function WeekView({
 			<AccessNote isOwner={isOwner} />
 			{isOwner ? (
 				<p>
-					<Link href={PRO_ROUTES.agendaSettings} className={buttonClass("quiet")}>
+					<Link href={PRO_ROUTES.agendaSettings} className="link inline-flex min-h-11 items-center">
 						{t("settings")}
 					</Link>
 				</p>

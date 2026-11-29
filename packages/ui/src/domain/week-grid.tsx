@@ -185,6 +185,18 @@ export function WeekGrid({
 		scrolledFor.current = daysKey;
 		scroller.current.scrollTop = Math.max(0, (nowRow - 2) * 44);
 	}, [daysKey, nowRow]);
+	// Too narrow for every day (a phone, a narrow window): today's column is scrolled into view.
+	const todayIndex = days.findIndex((day) => day.isToday);
+	const scrolledToToday = useRef<string | null>(null);
+	useEffect(() => {
+		const element = scroller.current;
+		if (todayIndex < 0 || !element || scrolledToToday.current === daysKey) return;
+		scrolledToToday.current = daysKey;
+		const header = element.querySelectorAll<HTMLElement>('[role="columnheader"]')[todayIndex + 1];
+		if (!header) return;
+		const overflow = header.offsetLeft + header.offsetWidth - element.clientWidth;
+		if (overflow > 0) element.scrollLeft = overflow;
+	}, [daysKey, todayIndex]);
 
 	const move = (next: CellPosition) => {
 		setFocus(next);
@@ -225,7 +237,8 @@ export function WeekGrid({
 	};
 
 	const template: CSSProperties = {
-		gridTemplateColumns: `6.5rem repeat(${days.length}, minmax(${days.length > 1 ? "7.5rem" : "0"}, 1fr))`,
+		// The whole week fits in about 45 rem: beside the pro area's navigation from 1024 px.
+		gridTemplateColumns: `5rem repeat(${days.length}, minmax(${days.length > 1 ? "5.75rem" : "0"}, 1fr))`,
 	};
 
 	return (
@@ -234,7 +247,7 @@ export function WeekGrid({
 			className="max-h-[70vh] overflow-auto rounded-panel border border-rule-soft"
 		>
 			{/* biome-ignore lint/a11y/useSemanticElements: ARIA grid pattern (roving focus on cells); a table cannot hold the entries printed across rows */}
-			<div role="grid" aria-label={label} className="min-w-full w-max sm:w-full">
+			<div role="grid" aria-label={label} className="w-full min-w-max">
 				{/* biome-ignore lint/a11y/useSemanticElements lint/a11y/useFocusableInteractive: ARIA grid pattern */}
 				<div
 					role="row"

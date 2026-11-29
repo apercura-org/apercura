@@ -392,11 +392,11 @@
 		},
 		"palette": {
 			"paper": "Papier: Seitenhintergrund",
-			"paperShade": "Papierton: Öffnungen, Fußzeile, Titelleisten, Zeilen beim Überfahren",
+			"paperShade": "Gedämpfter Grund: geschlossene Zeiten, Zeilen beim Überfahren, Spuren der Bedienelemente",
 			"ink": "Tinte: Graphit für Schrift, Linien, Beschriftungen",
 			"inkMuted": "Gedämpfte Tinte: Hinweise, Platzhalter",
 			"inkDisabled": "Deaktiviert-Tinte",
-			"ruleSoft": "Feine Linie: Haarlinien, Führungslinien",
+			"ruleSoft": "Linie: Trennlinien zwischen den Zeilen einer Tabelle",
 			"fieldEdge": "Feldrand: Rahmen der Bedienelemente",
 			"stamp": "Akzent: Aktion, verifiziert, gebucht",
 			"stampStrong": "Akzent gedrückt",
@@ -420,8 +420,7 @@
 			"invalid": "Ungültig",
 			"filled": "Ausgefüllt",
 			"empty": "Leer",
-			"loading": "Wird geladen",
-			"onShade": "Mit dem ruhigen Farbton"
+			"loading": "Wird geladen"
 		},
 		"buttons": {
 			"stamp": "Buchen",
@@ -510,7 +509,9 @@
 			"crumbHome": "Startseite",
 			"crumbCity": "Lyon",
 			"crumbProfession": "Allgemeinmediziner",
-			"crumbPage": "Dr. Exemple Martin"
+			"crumbPage": "Dr. Exemple Martin",
+			"sideNav": "Seitennavigation des Bereichs für Gesundheitsfachkräfte (die aktuelle Seite ist ausgewählt)",
+			"sideNavLabel": "Bereich für Gesundheitsfachkräfte (Beispiel)"
 		},
 		"data": {
 			"tableLabel": "Gesundheitsfachkräfte in Ihrer Nähe",
@@ -553,7 +554,10 @@
 			"site": "Praxisort",
 			"map": "Karte",
 			"search": "Suche in der Broschüre",
-			"pager": "Seitennavigation einer Liste (Seite 187 von 219)"
+			"pager": "Seitennavigation einer Liste (Seite 187 von 219)",
+			"weekGrid": "Wochenkalender: bestätigt, Anfrage, vergangen, blockiert, nicht erschienen, Buchung läuft, geschlossene Zeiten schraffiert",
+			"qr": "QR-Code: immer dunkel auf Weiß, in beiden Designs",
+			"qrLabel": "QR-Code zur Seite von Dr. Exemple Martin"
 		},
 		"booklet": {
 			"unclaimed": "Nicht beanspruchte Seite",
@@ -2967,7 +2971,8 @@
 				"menu": "Menü",
 				"stats": "Statistiken",
 				"share": "Teilen",
-				"adminContacts": "Kontaktanfragen"
+				"adminContacts": "Kontaktanfragen",
+				"adminSection": "Verwaltung"
 			},
 			"practicesHeading": "Ihre Praxen",
 			"columns": {
@@ -3599,8 +3604,7 @@
 				"submitted": "Gesendet"
 			},
 			"contest": "Einspruch",
-			"proofLine": "{method}: {status}",
-			"identifier": "Kennung"
+			"proofLine": "{method}: {status}"
 		},
 		"claim": {
 			"metaTitle": "Beanspruchung · Verwaltung · Apercura",
@@ -4101,7 +4105,7 @@
 				"invalid": "Am {day} muss jeder Zeitraum nach seinem Beginn enden und darf sich nicht mit einem anderen überschneiden.",
 				"columns": {
 					"day": "Tag",
-					"actions": "Aktionen"
+					"ranges": "Zeiträume"
 				}
 			},
 			"exceptions": {

@@ -6,10 +6,12 @@ import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useTRPC, useTRPCClient } from "~/trpc/client";
 import { type BookingResult, type BookingState, EMPTY_DETAILS, type Step } from "./booking-state";
-import { CodeStep, DetailsStep, DoneStep, ReasonStep, TakenStep } from "./booking-steps";
 import { type BookingCalendar, type BookingType, homeCommune } from "./booking-types";
-import { SlotWindow } from "./slot-window";
-import { StepActions } from "./step-actions";
+import { CodeStep } from "./code-step";
+import { DetailsStep } from "./details-step";
+import { DoneStep, TakenStep } from "./outcome-steps";
+import { ReasonStep } from "./reason-step";
+import { SlotStep } from "./slot-step";
 
 const initialState: BookingState = {
 	step: "reason",
@@ -250,7 +252,7 @@ export function BookingPanel({
 			size="lg"
 		>
 			<div className="flex flex-col gap-6">
-				<div className="flex flex-col gap-1 border-b border-rule-soft pb-3">
+				<div className="flex flex-col gap-1">
 					<p className="type-subtitle text-ink">{t("with", { practitioner: practitionerName })}</p>
 					{state.step !== "done" && stepIndex >= 0 && options.data && calendars.length > 0 ? (
 						<p className="type-caption text-ink">
@@ -291,57 +293,5 @@ function StepHeading({
 		<h3 ref={ref} tabIndex={-1} className="type-title text-ink outline-none">
 			{titles[step]}
 		</h3>
-	);
-}
-
-function SlotStep({
-	calendar,
-	type,
-	slotMs,
-	callHint,
-	onChange,
-	onBack,
-	onSubmit,
-}: {
-	calendar: BookingCalendar;
-	type: BookingType;
-	slotMs: number | null;
-	callHint?: string | undefined;
-	onChange: (slotMs: number) => void;
-	onBack: (() => void) | null;
-	onSubmit: () => void;
-}) {
-	const t = useTranslations("booking.panel");
-	const client = useTRPCClient();
-	const [missing, setMissing] = useState(false);
-	return (
-		<div className="flex flex-col gap-6">
-			<SlotWindow
-				queryKey={["booking", calendar.id, type.id]}
-				timeZone={calendar.timeZone}
-				load={(fromDate, days) =>
-					client.booking.slots.query({ calendarId: calendar.id, typeId: type.id, fromDate, days })
-				}
-				value={slotMs}
-				onChange={(ms) => {
-					setMissing(false);
-					onChange(ms);
-				}}
-				emptyHint={callHint}
-			/>
-			{missing ? <Notice tone="error" title={t("slot.required")} /> : null}
-			<StepActions
-				onBack={onBack}
-				primary={
-					<Button
-						intent="stamp"
-						size="lg"
-						onPress={() => (slotMs === null ? setMissing(true) : onSubmit())}
-					>
-						{t("continue")}
-					</Button>
-				}
-			/>
-		</div>
 	);
 }

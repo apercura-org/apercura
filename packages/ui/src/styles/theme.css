@@ -157,13 +157,6 @@
 	color: var(--color-ink);
 }
 
-/* The quiet neutral surface: a muted panel (the pro editor's preview bar, the gallery's samples). */
-@utility surface-shade {
-	--focus-ring: var(--color-stamp);
-	background-color: var(--color-paper-shade);
-	color: var(--color-ink);
-}
-
 /*
  * Display roles. Allo semibold, tracked in slightly as it grows; size and weight carry the
  * hierarchy, colour never does.
@@ -677,6 +670,55 @@ details:not([open]) > :not(summary) ::after {
 	}
 
 	/*
+	 * Astryx's `SideNav`, drawn by the server: the practitioner space's navigation. `nav-item` on
+	 * each link: a row in primary text with the hover overlay; the current page
+	 * (`aria-current="page"`) on Astryx's selected fill, the neutral, in medium weight, never the
+	 * accent. `nav-heading` on a group's name, in secondary supporting text. Astryx's own
+	 * `SideNav` shares its layer runtime with the booking panel's drawer: printed in the pro area,
+	 * it would split the patients' booking bundle.
+	 */
+	.nav-item {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		min-height: var(--size-element-md);
+		padding: 0.375rem 0.5rem;
+		border-radius: var(--radius-element);
+		color: var(--color-text-primary);
+		font-size: var(--text-label-size);
+		line-height: var(--text-label-leading);
+		text-decoration: none;
+		transition: background-color var(--duration-fast) cubic-bezier(0.24, 1, 0.4, 1);
+	}
+
+	.nav-item:focus-visible {
+		outline-offset: -3px;
+	}
+
+	@media (hover: hover) {
+		.nav-item:hover {
+			background-color: var(--color-overlay-hover);
+		}
+	}
+
+	.nav-item:active {
+		background-color: var(--color-overlay-pressed);
+	}
+
+	.nav-item[aria-current="page"] {
+		background-color: var(--color-neutral);
+		font-weight: var(--font-weight-medium);
+	}
+
+	.nav-heading {
+		padding: 0.25rem 0.5rem;
+		color: var(--color-text-secondary);
+		font-size: var(--text-supporting-size);
+		font-weight: 600;
+		line-height: var(--text-supporting-leading);
+	}
+
+	/*
 	 * Astryx's `SegmentedControl` on native radios: a neutral track, each choice a label in
 	 * primary text (Astryx's secondary text fails 4.5:1 on the track in the dark theme), the
 	 * checked one raised on the surface in semibold.
@@ -745,7 +787,8 @@ details:not([open]) > :not(summary) ::after {
 			outline-offset: -1px;
 		}
 
-		.segmented-item:has(:checked) {
+		.segmented-item:has(:checked),
+		.nav-item[aria-current="page"] {
 			forced-color-adjust: none;
 			background-color: Highlight;
 			color: HighlightText;

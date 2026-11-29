@@ -1,0 +1,58 @@
+"use client";
+
+import { FieldList, FieldRow } from "@apercura/ui";
+import { useLocale, useTranslations } from "next-intl";
+import { slotParts, slotTime } from "~/lib/slot-format";
+import { type BookingCalendar, type BookingType, siteAddress } from "./booking-types";
+
+/** A home visit's commune among the type's service area. */
+export type HomeCommune = BookingType["serviceArea"][number];
+
+/**
+ * Where the appointment takes place: the practice's address, or "À domicile — Lyon" for a home
+ * visit (the patient's street stays out, as in the emails).
+ */
+export function usePlaceLabel() {
+	const tEmail = useTranslations("booking.email");
+	return (calendar: BookingCalendar, type: BookingType, commune: HomeCommune | null) =>
+		type.location === "home"
+			? commune
+				? tEmail("atHomeIn", { commune: commune.name })
+				: tEmail("atHome")
+			: [calendar.siteName, siteAddress(calendar)].filter(Boolean).join(", ");
+}
+
+/** Practitioner, place, reason and time of the booking, printed as booklet field rows. */
+export function BookingSummary({
+	calendar,
+	type,
+	practitionerName,
+	slotMs,
+	commune = null,
+}: {
+	calendar: BookingCalendar;
+	type: BookingType;
+	practitionerName: string;
+	slotMs: number;
+	commune?: HomeCommune | null;
+}) {
+	const t = useTranslations("booking.panel.summary");
+	const tP = useTranslations("Practitioner");
+	const locale = useLocale();
+	const placeLabel = usePlaceLabel();
+	const parts = slotParts(slotMs, calendar.timeZone, locale);
+	const place = placeLabel(calendar, type, commune);
+	return (
+		<FieldList>
+			<FieldRow label={t("with")} value={practitionerName} emptyLabel={tP("notProvided")} />
+			<FieldRow label={t("reason")} value={type.name} emptyLabel={tP("notProvided")} />
+			<FieldRow label={t("date")} value={parts.date} emptyLabel={tP("notProvided")} />
+			<FieldRow
+				label={t("time")}
+				value={<span className="tabular">{slotTime(parts)}</span>}
+				emptyLabel={tP("notProvided")}
+			/>
+			<FieldRow label={t("place")} value={place} emptyLabel={tP("notProvided")} />
+		</FieldList>
+	);
+}

@@ -892,7 +892,8 @@
 				"menu": "Menüü",
 				"stats": "Statistika",
 				"share": "Jagamine",
-				"adminContacts": "Kontaktisoovid"
+				"adminContacts": "Kontaktisoovid",
+				"adminSection": "Haldus"
 			},
 			"practicesHeading": "Teie praksised",
 			"columns": {

@@ -92,12 +92,9 @@ async function Stats({ locale }: { locale: Locale }) {
 				<h2 id="stats-summary" className={sectionHeading}>
 					{t("summaryHeading")}
 				</h2>
-				<dl className="grid max-w-3xl border-y border-rule-soft sm:grid-cols-3">
+				<dl className="grid max-w-3xl gap-6 sm:grid-cols-3">
 					{summary.map((item) => (
-						<div
-							key={item.label}
-							className="flex flex-col gap-1 border-b border-rule-soft px-3 py-3 last:border-b-0 sm:border-e sm:border-b-0 sm:last:border-e-0"
-						>
+						<div key={item.label} className="flex flex-col gap-1">
 							<dt className="text-meta text-ink-muted">{item.label}</dt>
 							<dd className="text-title font-medium text-ink tabular">{item.value}</dd>
 						</div>
@@ -135,8 +132,7 @@ async function Stats({ locale }: { locale: Locale }) {
 						{t("dailyTableToggle")}
 					</summary>
 					<div className="overflow-x-auto pt-2">
-						<DataTable>
-							<caption className="sr-only">{t("dailyCaption")}</caption>
+						<DataTable caption={t("dailyCaption")} captionHidden>
 							<DataTableHeader>
 								<DataTableHeaderCell>{t("columns.day")}</DataTableHeaderCell>
 								<DataTableHeaderCell align="end">{t("columns.views")}</DataTableHeaderCell>
@@ -161,8 +157,7 @@ async function Stats({ locale }: { locale: Locale }) {
 					{t("weeklyHeading")}
 				</h2>
 				<div className="max-w-3xl overflow-x-auto">
-					<DataTable>
-						<caption className="sr-only">{t("weeklyCaption")}</caption>
+					<DataTable caption={t("weeklyCaption")} captionHidden>
 						<DataTableHeader>
 							<DataTableHeaderCell>{t("columns.week")}</DataTableHeaderCell>
 							<DataTableHeaderCell align="end">{t("columns.views")}</DataTableHeaderCell>
@@ -199,13 +194,13 @@ async function Stats({ locale }: { locale: Locale }) {
 						score: stats.completion.score,
 					})}
 				</p>
-				<ul className="flex flex-col border-y border-rule-soft">
+				<ul className="flex flex-col gap-2">
 					{stats.completion.items.map((item) => {
 						const target = CHECKLIST_TARGET[item.key];
 						return (
 							<li
 								key={item.key}
-								className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-rule-soft py-3 last:border-b-0"
+								className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1"
 							>
 								<span className="flex items-baseline gap-2 text-body text-ink">
 									{/* A printed mark, not a control: a tick when done, a dash when not. */}

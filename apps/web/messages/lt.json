@@ -801,7 +801,8 @@
 				"menu": "Meniu",
 				"stats": "Statistika",
 				"share": "Dalintis",
-				"adminContacts": "Susisiekimo užklausos"
+				"adminContacts": "Susisiekimo užklausos",
+				"adminSection": "Administravimas"
 			},
 			"practicesHeading": "Jūsų įstaigos",
 			"columns": {

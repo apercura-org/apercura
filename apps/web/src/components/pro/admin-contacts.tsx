@@ -105,7 +105,7 @@ export function AdminContacts() {
 												<DataTableCell>
 													<Link
 														href={{ pathname: "/praticien/[slug]", params: { slug: request.slug } }}
-														className="underline"
+														className="link"
 													>
 														{request.firstName} {request.lastName}
 													</Link>
@@ -116,7 +116,7 @@ export function AdminContacts() {
 														<Badge tone="ink">{t("claimedNow")}</Badge>
 													) : null}
 													{revealed?.id === request.id ? (
-														<dl className="mt-2 flex flex-col gap-1 bg-paper-shade p-3 text-meta">
+														<dl className="mt-3 flex flex-col gap-2 text-meta">
 															{[
 																{ label: t("fields.name"), value: revealed.name },
 																{ label: t("fields.email"), value: revealed.email },

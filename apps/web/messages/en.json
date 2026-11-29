@@ -392,11 +392,11 @@
 		},
 		"palette": {
 			"paper": "Paper: page ground",
-			"paperShade": "Paper shade: openings, footer, title strips, hovered rows",
+			"paperShade": "Muted ground: closed hours, hovered rows, control tracks",
 			"ink": "Ink: graphite type, rules, labels",
 			"inkMuted": "Muted ink: hints, placeholders",
 			"inkDisabled": "Disabled ink",
-			"ruleSoft": "Soft rule: hairlines, leaders",
+			"ruleSoft": "Rule: dividers between the rows of a table",
 			"fieldEdge": "Field edge: control borders",
 			"stamp": "Accent: action, verified, booked",
 			"stampStrong": "Accent pressed",
@@ -420,8 +420,7 @@
 			"invalid": "Invalid",
 			"filled": "Filled",
 			"empty": "Empty",
-			"loading": "Loading",
-			"onShade": "On the quiet shade"
+			"loading": "Loading"
 		},
 		"buttons": {
 			"stamp": "Book",
@@ -510,7 +509,9 @@
 			"crumbHome": "Home",
 			"crumbCity": "Lyon",
 			"crumbProfession": "General practitioners",
-			"crumbPage": "Dr Exemple Martin"
+			"crumbPage": "Dr Exemple Martin",
+			"sideNav": "Side navigation of the practitioner space (the current page is selected)",
+			"sideNavLabel": "Practitioner space (sample)"
 		},
 		"data": {
 			"tableLabel": "Practitioners near you",
@@ -553,7 +554,10 @@
 			"site": "Place of practice",
 			"map": "Map",
 			"search": "Booklet search",
-			"pager": "Listing pager (page 187 of 219)"
+			"pager": "Listing pager (page 187 of 219)",
+			"weekGrid": "Week agenda: confirmed, request, past, blocked, no-show, booking in progress, closed hours hatched",
+			"qr": "QR code: always dark on white, in both themes",
+			"qrLabel": "QR code to Dr Exemple Martin’s page"
 		},
 		"booklet": {
 			"unclaimed": "Unclaimed page",
@@ -2965,7 +2969,8 @@
 				"menu": "Menu",
 				"stats": "Statistics",
 				"share": "Share",
-				"adminContacts": "Contact requests"
+				"adminContacts": "Contact requests",
+				"adminSection": "Administration"
 			},
 			"practicesHeading": "Your practices",
 			"columns": {
@@ -3597,8 +3602,7 @@
 				"submitted": "Sent"
 			},
 			"contest": "Contest",
-			"proofLine": "{method}: {status}",
-			"identifier": "Identifier"
+			"proofLine": "{method}: {status}"
 		},
 		"claim": {
 			"metaTitle": "Claim · Administration · Apercura",
@@ -4099,7 +4103,7 @@
 				"invalid": "On {day}, each range must end after it starts and not overlap another.",
 				"columns": {
 					"day": "Day",
-					"actions": "Actions"
+					"ranges": "Time ranges"
 				}
 			},
 			"exceptions": {

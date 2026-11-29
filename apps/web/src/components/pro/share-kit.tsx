@@ -159,7 +159,7 @@ export function ShareKit({
 				<p className="text-body text-ink">{t("badgeLead")}</p>
 				<div className="flex flex-col gap-2">
 					<p className="text-meta text-ink-muted">{t("badgePreview")}</p>
-					<div className="self-start border border-dashed border-rule-soft p-4">
+					<div className="self-start">
 						{/* biome-ignore lint/performance/noImgElement: the exact image the snippet embeds. */}
 						<img src={badgeUrl} alt={badgeAlt} width={badgeWidth} height={badgeHeight} />
 					</div>

@@ -3,6 +3,9 @@
  * spacing steps are the same 0.25rem): 8 within a group, 16 between related items, 24 to 32
  * between blocks, 48 to 64 between sections. A heading sits closer to its content than a section
  * to the next. One column, one left edge: the page's gutters and nothing else.
+ *
+ * Read by server components only: imported by a client module too, it stays a module of its own
+ * in the error boundary's chunk that every public page loads, instead of being inlined there.
  */
 export const rhythm = {
 	/** The page's column and its gutters, the one left edge of everything in it. */

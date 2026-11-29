@@ -158,12 +158,9 @@ async function Detail({ locale, id }: { locale: Locale; id: string }) {
 				{detail.documents.length === 0 ? (
 					<p className="text-body text-ink-muted">{t("claim.noDocument")}</p>
 				) : (
-					<ul className="flex flex-col border-t border-rule-soft">
+					<ul className="flex flex-col gap-4">
 						{detail.documents.map((document) => (
-							<li
-								key={document.id}
-								className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule-soft py-3"
-							>
+							<li key={document.id} className="flex flex-wrap items-baseline justify-between gap-3">
 								<span className="text-body text-ink">
 									{tClaim(`documents.kind.${document.kind as "cps_card"}`)}
 									<span className="block text-meta text-ink-muted tabular">
