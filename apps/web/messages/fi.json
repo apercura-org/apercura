@@ -257,7 +257,8 @@
 			},
 			"call": {
 				"statement": "Apercura ei tarjoa Suomessa ajanvarausta verkossa. Ota yhteyttä palvelupaikkaan saadaksesi ajan.",
-				"label": "Soita {phone}"
+				"label": "Soita {phone}",
+				"labelAt": "Soita: {place}, {phone}"
 			},
 			"establishment": {
 				"statement": "Ajat varataan organisaation {establishment} kautta.",
@@ -326,7 +327,8 @@
 			"bookNoSlot": "Ajanvaraus verkossa on avoinna, mutta lähiviikoilla ei ole vapaita aikoja. Katso myöhemmin uudelleen tai soita.",
 			"nextSlot": "Seuraava vapaa aika",
 			"bookLabel": "Varaa aika",
-			"orCall": "Tai soita {phone}."
+			"orCall": "Tai soita {phone}.",
+			"orCallAt": "Tai soita: {place}, {phone}."
 		},
 		"fees": {
 			"heading": "Maksut ja korvaukset",

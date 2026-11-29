@@ -257,7 +257,8 @@
 			},
 			"call": {
 				"statement": "Apercura v Sloveniji ne omogoča naročanja prek spleta. Za termin pokličite ambulanto.",
-				"label": "Pokličite {phone}"
+				"label": "Pokličite {phone}",
+				"labelAt": "Pokličite: {place}, {phone}"
 			},
 			"establishment": {
 				"statement": "K temu zdravniku se naročite prek ustanove {establishment}.",
@@ -322,7 +323,8 @@
 			"bookNoSlot": "Naročanje prek spleta je odprto, a v prihodnjih tednih ni prostega termina. Poskusite znova pozneje ali pokličite ambulanto.",
 			"nextSlot": "Prvi prosti termin",
 			"bookLabel": "Naročite se",
-			"orCall": "Ali pokličite {phone}."
+			"orCall": "Ali pokličite {phone}.",
+			"orCallAt": "Ali pokličite: {place}, {phone}."
 		},
 		"fees": {
 			"heading": "Cene in zdravstveno zavarovanje",

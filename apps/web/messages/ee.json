@@ -257,7 +257,8 @@
 			},
 			"call": {
 				"statement": "Apercura ei paku Eestis veebibroneerimist. Vastuvõtuaja saamiseks helistage teenuseosutajale.",
-				"label": "Helista {phone}"
+				"label": "Helista {phone}",
+				"labelAt": "Helista: {place}, {phone}"
 			},
 			"establishment": {
 				"statement": "Vastuvõtule registreeritakse asutuse {establishment} kaudu.",
@@ -326,7 +327,8 @@
 			"bookNoSlot": "Veebibroneerimine on avatud, kuid lähinädalatel vabu aegu ei ole. Vaadake hiljem uuesti või helistage.",
 			"nextSlot": "Lähim vaba aeg",
 			"bookLabel": "Broneeri aeg",
-			"orCall": "Või helistage {phone}."
+			"orCall": "Või helistage {phone}.",
+			"orCallAt": "Või helistage: {place}, {phone}."
 		},
 		"fees": {
 			"heading": "Hinnad ja ravikindlustus",

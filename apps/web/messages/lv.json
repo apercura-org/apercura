@@ -263,7 +263,8 @@
 			},
 			"call": {
 				"statement": "Apercura Latvijā nepiedāvā pierakstu tiešsaistē. Lai pierakstītos, zvaniet iestādei.",
-				"label": "Zvanīt: {phone}"
+				"label": "Zvanīt: {phone}",
+				"labelAt": "Zvanīt: {place}, {phone}"
 			},
 			"establishment": {
 				"statement": "Pie šī ārsta var pierakstīties, sazinoties ar iestādi: {establishment}.",
@@ -332,7 +333,8 @@
 			"bookNoSlot": "Pieraksts tiešsaistē ir atvērts, bet tuvākajās nedēļās brīvu laiku nav. Pamēģiniet vēlāk vai zvaniet iestādei.",
 			"nextSlot": "Tuvākais brīvais laiks",
 			"bookLabel": "Pierakstīties",
-			"orCall": "Vai zvaniet: {phone}."
+			"orCall": "Vai zvaniet: {phone}.",
+			"orCallAt": "Vai zvaniet: {place}, {phone}."
 		},
 		"fees": {
 			"heading": "Cenas un valsts apmaksa",

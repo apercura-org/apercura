@@ -260,7 +260,8 @@
 			},
 			"call": {
 				"statement": "Apercura Lietuvoje registracijos internetu nesiūlo. Norėdami užsiregistruoti, skambinkite į įstaigą.",
-				"label": "Skambinti {phone}"
+				"label": "Skambinti {phone}",
+				"labelAt": "Skambinti: {place}, {phone}"
 			},
 			"establishment": {
 				"statement": "Pas šį gydytoją registruojamasi per įstaigą {establishment}.",
@@ -329,7 +330,8 @@
 			"bookNoSlot": "Registracija internetu atvira, bet artimiausiomis savaitėmis laisvo laiko nėra. Pažiūrėkite vėliau arba paskambinkite.",
 			"nextSlot": "Artimiausias laisvas laikas",
 			"bookLabel": "Užsiregistruoti",
-			"orCall": "Arba skambinkite {phone}."
+			"orCall": "Arba skambinkite {phone}.",
+			"orCallAt": "Arba skambinkite: {place}, {phone}."
 		},
 		"fees": {
 			"heading": "Kainos ir sveikatos draudimas",

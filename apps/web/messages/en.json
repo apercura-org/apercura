@@ -329,7 +329,8 @@
 			},
 			"call": {
 				"statement": "This practitioner does not offer online booking. Call the practice to make an appointment.",
-				"label": "Call {phone}"
+				"label": "Call {phone}",
+				"labelAt": "Call {place}, {phone}"
 			},
 			"establishment": {
 				"statement": "Appointments with this practitioner are made through {establishment}.",
@@ -609,7 +610,8 @@
 			"bookNoSlot": "Online booking is open, but no time is free in the coming weeks. Look again later, or call the practice.",
 			"nextSlot": "Next free time",
 			"bookLabel": "Book an appointment",
-			"orCall": "Or call {phone}."
+			"orCall": "Or call {phone}.",
+			"orCallAt": "Or call {place}, {phone}."
 		},
 		"fees": {
 			"heading": "Fees and health insurance",

@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
-import { formatPhone } from "~/lib/practitioner-view";
+import { formatPhone, placeStep } from "~/lib/practitioner-view";
 import { standaloneLink } from "~/lib/rhythm";
 import { slotParts, slotTime } from "~/lib/slot-format";
 
@@ -43,9 +43,14 @@ export async function ResultAction({ locale, place }: { locale: Locale; place: R
 			</Link>
 		);
 	}
-	const kind = place.practiceKind;
-	if (kind === "locum") return <span className="text-ink-muted">{t("action.locum")}</span>;
-	if (kind === "hospital" && place.establishmentSlug) {
+	// The page's next step reads each of its places with the same rule (`actionPlan`).
+	const step = placeStep({
+		practiceKind: place.practiceKind,
+		hasPhone: Boolean(place.phone),
+		hasEstablishment: Boolean(place.establishmentSlug),
+	});
+	if (step === "locum") return <span className="text-ink-muted">{t("action.locum")}</span>;
+	if (step === "establishment" && place.establishmentSlug) {
 		return (
 			<Link
 				href={{ pathname: "/etablissement/[slug]", params: { slug: place.establishmentSlug } }}
@@ -55,8 +60,8 @@ export async function ResultAction({ locale, place }: { locale: Locale; place: R
 			</Link>
 		);
 	}
-	if (kind === "office" || kind === "health_center" || kind === "hospital") {
-		if (!place.phone) return <span className="text-ink-muted">{t("action.noPhone")}</span>;
+	if (step === "no_phone") return <span className="text-ink-muted">{t("action.noPhone")}</span>;
+	if (step === "call" && place.phone) {
 		return (
 			<a href={`tel:${place.phone}`} className={`link ${standaloneLink} tabular`}>
 				{t("action.call", { phone: formatPhone(place.phone) })}

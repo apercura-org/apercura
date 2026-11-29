@@ -216,25 +216,78 @@ export function siteViews(payload: PractitionerPayload): SiteView[] {
 	return views;
 }
 
+/**
+ * What a patient can do next from one place on its own, the one rule shared by the practitioner
+ * page's next step (`actionPlan`) and a search or listing result (`ResultAction`): a locum is
+ * not booked directly, a hospital place with an establishment page goes through it, and a
+ * practice, health centre or hospital is called when it publishes a number. Any other kind
+ * offers nothing but the practitioner's page.
+ */
+export type PlaceStep = "locum" | "establishment" | "call" | "no_phone" | "page";
+
+export function placeStep(place: {
+	practiceKind: string | null;
+	hasPhone: boolean;
+	hasEstablishment: boolean;
+}): PlaceStep {
+	const kind = place.practiceKind;
+	if (kind === "locum") return "locum";
+	if (kind === "hospital" && place.hasEstablishment) return "establishment";
+	if (kind === "office" || kind === "health_center" || kind === "hospital") {
+		return place.hasPhone ? "call" : "no_phone";
+	}
+	return "page";
+}
+
 export type ActionPlan =
-	| { kind: "call"; site: SiteView; phone: NonNullable<SiteView["phone"]> }
-	| { kind: "establishment"; site: SiteView; establishment: NonNullable<SiteView["establishment"]> }
+	| {
+			kind: "call";
+			site: SiteView;
+			phone: NonNullable<SiteView["phone"]>;
+			/** The place called is not the first one shown: the step names it. */
+			fallback: boolean;
+	  }
+	| {
+			kind: "establishment";
+			site: SiteView;
+			establishment: NonNullable<SiteView["establishment"]>;
+			/** The place is not the first one shown (the statement names its establishment). */
+			fallback: boolean;
+	  }
 	| { kind: "locum"; site: SiteView }
 	| { kind: "no_phone"; site: SiteView };
 
 /**
- * What a patient can do next without online booking, from the first place
- * shown: practices are called, hospital practitioners are reached through
- * their establishment. An open agenda (read model `booking`) takes precedence
- * on the page and keeps the call as a second way.
+ * What a patient can do next without online booking, across the places shown, each read by
+ * `placeStep`:
+ *
+ * 1. The places are read in order (primary first); the first one that can act wins: a place to
+ *    call, or a hospital place reached through its establishment. When it is not the first
+ *    place, `fallback` is set so the step names the place the number belongs to.
+ * 2. When none can act and one of the places is a locum activity, the practitioner is a locum
+ *    there: not booked directly.
+ * 3. Otherwise, no number is published: the step speaks of the first place.
+ *
+ * A locum first place therefore gives way to a later place that can be called. An open agenda
+ * (read model `booking`) takes precedence on the page and keeps the call as a second way.
  */
 export function actionPlan(sites: SiteView[]): ActionPlan | null {
-	const site = sites[0];
-	if (!site) return null;
-	if (site.practiceKind === "locum") return { kind: "locum", site };
-	if (site.practiceKind === "hospital" && site.establishment) {
-		return { kind: "establishment", site, establishment: site.establishment };
+	const first = sites[0];
+	if (!first) return null;
+	let locum: SiteView | null = null;
+	for (const site of sites) {
+		const step = placeStep({
+			practiceKind: site.practiceKind,
+			hasPhone: site.phone !== null,
+			hasEstablishment: site.establishment !== null,
+		});
+		const fallback = site !== first;
+		if (step === "establishment" && site.establishment) {
+			return { kind: "establishment", site, establishment: site.establishment, fallback };
+		}
+		if (step === "call" && site.phone) return { kind: "call", site, phone: site.phone, fallback };
+		if (step === "locum") locum ??= site;
 	}
-	if (site.phone) return { kind: "call", site, phone: site.phone };
-	return { kind: "no_phone", site };
+	if (locum) return { kind: "locum", site: locum };
+	return { kind: "no_phone", site: first };
 }

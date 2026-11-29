@@ -257,7 +257,8 @@
 			},
 			"call": {
 				"statement": "Apercura w Polsce nie oferuje rejestracji online. Aby umówić wizytę, zadzwoń do placówki.",
-				"label": "Zadzwoń: {phone}"
+				"label": "Zadzwoń: {phone}",
+				"labelAt": "Zadzwoń: {place}, {phone}"
 			},
 			"establishment": {
 				"statement": "Wizytę u tego lekarza umawia się przez placówkę {establishment}.",
@@ -322,7 +323,8 @@
 			"bookNoSlot": "Rejestracja online jest otwarta, ale w najbliższych tygodniach nie ma wolnych terminów. Sprawdź ponownie później albo zadzwoń.",
 			"nextSlot": "Najbliższy wolny termin",
 			"bookLabel": "Umów wizytę",
-			"orCall": "Albo zadzwoń: {phone}."
+			"orCall": "Albo zadzwoń: {phone}.",
+			"orCallAt": "Albo zadzwoń: {place}, {phone}."
 		},
 		"fees": {
 			"heading": "Ceny i ubezpieczenie zdrowotne",

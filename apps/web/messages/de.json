@@ -329,7 +329,8 @@
 			},
 			"call": {
 				"statement": "Diese Gesundheitsfachkraft bietet keine Online-Terminbuchung an. Rufen Sie die Praxis an, um einen Termin zu vereinbaren.",
-				"label": "{phone} anrufen"
+				"label": "{phone} anrufen",
+				"labelAt": "{place} anrufen: {phone}"
 			},
 			"establishment": {
 				"statement": "Termine bei dieser Gesundheitsfachkraft werden über {establishment} vereinbart.",
@@ -609,7 +610,8 @@
 			"bookNoSlot": "Die Online-Terminbuchung ist geöffnet, aber in den kommenden Wochen ist keine Uhrzeit frei. Schauen Sie später noch einmal nach oder rufen Sie die Praxis an.",
 			"nextSlot": "Nächster freier Termin",
 			"bookLabel": "Termin buchen",
-			"orCall": "Oder rufen Sie {phone} an."
+			"orCall": "Oder rufen Sie {phone} an.",
+			"orCallAt": "Oder rufen Sie {place} an: {phone}."
 		},
 		"fees": {
 			"heading": "Honorare und Krankenversicherung",
