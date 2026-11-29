@@ -25,6 +25,10 @@ import type { LandingPayload } from "~/server/queries/types";
 /** How many places the narrowing shows before its disclosure. */
 const PLACES_SHOWN = 6;
 
+/** The home's figures, and a hub's: large numbers in a row, each with a hairline at its start. */
+export const FIGURES_GRID =
+	"grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-3 lg:grid-flow-col lg:grid-cols-none lg:auto-cols-fr [&>div]:justify-between [&>div]:border-s [&>div]:border-rule-soft [&>div]:ps-4";
+
 /**
  * The computed facts of a listing: agreement sectors (or, for professions
  * without sectors, contracted or not) and Carte Vitale from the Assurance
@@ -35,11 +39,17 @@ export async function ListingFacts({
 	listingSlug,
 	payload,
 	updatedAt,
+	figures = false,
 }: {
 	locale: Locale;
 	listingSlug: string;
 	payload: LandingPayload;
 	updatedAt: string;
+	/**
+	 * The counts as large numbers in a row, as the home prints its figures (a specialty hub);
+	 * else each count with its unit, as a listing's facts.
+	 */
+	figures?: boolean;
 }) {
 	const t = await getTranslations({ locale, namespace: "Listing" });
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
@@ -49,7 +59,14 @@ export async function ListingFacts({
 		.map((code) => ({ code, count: payload.billingSectors[code] ?? 0 }))
 		.filter((sector) => sector.count > 0);
 	const unknownSector = payload.billingSectors.unknown ?? 0;
-	const count = (value: number) => <span className="tabular">{t("count", { count: value })}</span>;
+	const tHome = await getTranslations({ locale, namespace: "HomePage" });
+	const count = (value: number) =>
+		figures ? (
+			<span className="tabular type-headline">{tHome("registry.count", { count: value })}</span>
+		) : (
+			<span className="tabular">{t("count", { count: value })}</span>
+		);
+	const grid = figures ? FIGURES_GRID : undefined;
 	const provenance = (
 		<ProvenanceNote
 			locale={locale}
@@ -64,7 +81,7 @@ export async function ListingFacts({
 	if (!showsBillingFacts(locale)) {
 		return (
 			<PageSection id="facts-heading" title={t("facts.heading")}>
-				<FactList missing={missing}>
+				<FactList missing={missing} className={grid}>
 					<Fact label={t("columns.practitioner")} value={count(payload.practitionerCount)} />
 				</FactList>
 				{provenance}
@@ -77,7 +94,7 @@ export async function ListingFacts({
 			title={t("facts.heading")}
 			intro={bySector ? t("facts.intro") : t("facts.introAgreement")}
 		>
-			<FactList missing={missing}>
+			<FactList missing={missing} className={grid}>
 				{sectors.map((sector) => (
 					<Fact
 						key={sector.code}

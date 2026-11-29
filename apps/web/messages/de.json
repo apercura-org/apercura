@@ -108,9 +108,24 @@
 	"HomePage": {
 		"title": "Finden Sie eine Gesundheitsfachkraft in Frankreich",
 		"hook": "Alle Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegekräfte haben bereits eine eigene Seite.",
+		"figure": "{count, plural, one {# Eintrag, kostenlos für alle.} other {# Einträge, kostenlos für alle.}}",
+		"quickAccess": "Schnellzugriff",
 		"specimen": {
-			"heading": "Jede Gesundheitsfachkraft hat bereits eine Seite",
 			"intro": "So sieht eine Seite aus, wie das nationale Register sie befüllt, bevor die Gesundheitsfachkraft sie beansprucht: Bekannte Felder sind ausgefüllt, bei den anderen steht klar, dass sie nicht angegeben sind."
+		},
+		"howItWorks": {
+			"heading": "So funktioniert es",
+			"search": {
+				"title": "Suchen",
+				"body": "Geben Sie einen Namen oder das Gesuchte ein, dazu einen Ort oder eine Postleitzahl."
+			},
+			"page": {
+				"title": "Seite ansehen"
+			},
+			"contact": {
+				"title": "Anrufen oder buchen",
+				"body": "Rufen Sie direkt von der Seite aus an, oder buchen Sie online, wo das angeboten wird."
+			}
 		},
 		"pillarsHeading": "Wozu sich Apercura verpflichtet",
 		"columns": {
@@ -395,6 +410,7 @@
 			"feedback": "Lade- und Leerzustände",
 			"form": "Formularvalidierung",
 			"domain": "Domänenkomponenten",
+			"home": "Startseite",
 			"booklet": "Beispielseite der Broschüre"
 		},
 		"palette": {

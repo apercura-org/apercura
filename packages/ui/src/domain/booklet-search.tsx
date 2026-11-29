@@ -1,5 +1,5 @@
 import { cn } from "../controls";
-import { ChevronDownIcon, SearchIcon } from "../icons";
+import { ChevronDownIcon, PinIcon, SearchIcon } from "../icons";
 import { searchClasses as search } from "./search-classes";
 
 export interface BookletSearchField {
@@ -11,6 +11,17 @@ export interface BookletSearchField {
 	hint: string;
 	defaultValue?: string;
 	autoComplete?: string;
+	/** The field's leading icon, drawn by the hero bar only: a search glass or a place pin. */
+	icon?: BookletFieldIcon;
+}
+
+export type BookletFieldIcon = "search" | "place";
+
+/** A search field's leading icon (the hero bar's), decorative: the label names the field. */
+export function BookletFieldIconMark({ icon }: { icon?: BookletFieldIcon }) {
+	if (!icon) return null;
+	const Mark = icon === "place" ? PinIcon : SearchIcon;
+	return <Mark className={search.icon} />;
 }
 
 export interface BookletSelectOption {
@@ -56,7 +67,7 @@ export function BookletSelectField({
 }: BookletSelectFieldProps) {
 	return (
 		<div className={cn(search.choice, className)}>
-			<label htmlFor={id} className={cn(search.label, search.choiceLabel)}>
+			<label htmlFor={id} className={search.choiceLabel}>
 				{label}
 			</label>
 			<div className={search.choiceBox}>
@@ -73,9 +84,9 @@ export function BookletSelectField({
 						</option>
 					))}
 				</select>
-				<ChevronDownIcon className="pointer-events-none absolute end-3 size-5 text-ink-muted" />
+				<ChevronDownIcon className={search.choiceChevron} />
 			</div>
-			{afterSlotId ? <span id={afterSlotId} className="contents" /> : null}
+			{afterSlotId ? <span id={afterSlotId} className={search.choiceSlot} /> : null}
 		</div>
 	);
 }
@@ -101,6 +112,13 @@ export interface BookletSearchProps {
 	landmark?: boolean;
 	/** The tighter form of a search bar over results (`searchClasses`). */
 	compact?: boolean;
+	/** The joined, raised search bar on the hero band (`searchClasses`). */
+	hero?: boolean;
+	/**
+	 * Values submitted with the form without a field of their own: a specialty hub's search
+	 * sends its specialty as `quoi` and asks only "Où ?".
+	 */
+	fixed?: readonly { name: string; value: string }[];
 }
 
 /**
@@ -118,6 +136,8 @@ export function BookletSearch({
 	className,
 	landmark = true,
 	compact = false,
+	hero = false,
+	fixed = [],
 }: BookletSearchProps) {
 	const form = (
 		<form
@@ -126,12 +146,15 @@ export function BookletSearch({
 			method="get"
 			className={search.form}
 			data-compact={compact || undefined}
+			data-hero={hero || undefined}
+			data-single={fields.length === 1 || undefined}
 		>
 			<div className={search.cells}>
 				{fields.map((field) => {
 					const id = `${idPrefix}-${field.name}`;
 					return (
 						<div key={field.name} className={search.cell}>
+							<BookletFieldIconMark icon={field.icon} />
 							<label htmlFor={id} className={search.label}>
 								{field.label}
 							</label>
@@ -149,6 +172,9 @@ export function BookletSearch({
 					);
 				})}
 				{select ? <BookletSelectField {...select} id={`${idPrefix}-${select.name}`} /> : null}
+				{fixed.map((item) => (
+					<input key={item.name} type="hidden" name={item.name} value={item.value} />
+				))}
 			</div>
 			<button type="submit" className={search.submit}>
 				<SearchIcon className="size-5" />

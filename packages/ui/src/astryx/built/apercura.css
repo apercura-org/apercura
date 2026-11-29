@@ -311,6 +311,14 @@
     --color-border-warning: var(--color-text-warning);
     --duration-exit: var(--duration-fast);
     --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);
+    --color-background-hero: light-dark(#00463e, #2e3036);
+    --color-text-on-hero-secondary: light-dark(#c1ede5, #c4c6cb);
+    --color-hero-glow: light-dark(transparent, #68bdb024);
+    --color-border-hero: light-dark(transparent, var(--color-border));
+    --color-border-hero-pill: light-dark(#c1ede573, #68bdb0);
+    --color-background-hero-bar: light-dark(#ffffff, #393b41);
+    --color-border-hero-bar: light-dark(transparent, #8d9199);
+    --color-text-hero-bar-secondary: light-dark(#43474e, #a8abb2);
   }
 
   :scope {

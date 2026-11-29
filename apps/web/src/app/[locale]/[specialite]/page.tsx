@@ -1,16 +1,20 @@
 import { landingRoute } from "@apercura/core";
 import type { Metadata } from "next";
+import NextLink from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { RelatedGuides } from "~/components/guides";
+import { HeroBand } from "~/components/hero-band";
+import { HomeSearch } from "~/components/home-search";
+import { CareKindIcon, PlaceTiles, pillClass } from "~/components/home-tiles";
 import { JsonLd } from "~/components/json-ld";
-import { CountLinks, ListingFacts } from "~/components/listing";
-import { PageFrame, PageSection } from "~/components/page-frame";
+import { ListingFacts } from "~/components/listing";
+import { PageSection } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
-import { getPathname, type Href, Link } from "~/i18n/navigation";
+import { getPathname, type Href } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
 import { guidesForListing } from "~/lib/guides/catalog";
 import { getTaxonomyLabels, inSentence } from "~/lib/labels";
@@ -21,11 +25,12 @@ import {
 	listingFees,
 } from "~/lib/market";
 import { placeLabel } from "~/lib/places";
-import { standaloneLink } from "~/lib/rhythm";
+import { rhythm, sectionTitle } from "~/lib/rhythm";
 import { CONTENT_LANGUAGES, DESCRIPTION_MAX, fitText, pageMetadata, pickTitle } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, graph, ids, itemListNode, webPageNode } from "~/lib/structured-data";
 import { databaseAvailable } from "~/server/db";
+import { getMarketOverview } from "~/server/queries/hubs";
 import { getLandingPage, sampleListingSlugs } from "~/server/queries/landing";
 import { getSwissCoverageTexts } from "~/server/queries/swiss-coverage";
 
@@ -96,6 +101,7 @@ export default async function SpecialtyHub({ params }: Props) {
 	const { locale, country, listingSlug, data, href } = await resolve(params);
 	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "Listing" });
+	const tHome = await getTranslations({ locale, namespace: "HomePage" });
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(listingSlug) ?? listingSlug;
 	const count = data.landing.practitionerCount;
@@ -107,6 +113,14 @@ export default async function SpecialtyHub({ params }: Props) {
 	// Switzerland's lists cover some cantons only: the ones its published facilities come from.
 	const swissCoverage =
 		country === "CH" ? (await getSwissCoverageTexts(locale)).listing(listingSlug) : null;
+	// The market's other listings, from the overview the home already caches: quick links.
+	const overview = await getMarketOverview(country);
+	const others = overview.listings
+		.filter((other) => other.listingSlug !== listingSlug)
+		.flatMap((other) => {
+			const label = labels.listing(other.listingSlug);
+			return label ? [{ slug: other.listingSlug, label }] : [];
+		});
 	const trail: TrailItem[] = [{ label: listing, href }];
 	const url = absoluteUrl(href, locale);
 	const origin = siteOrigin();
@@ -114,6 +128,23 @@ export default async function SpecialtyHub({ params }: Props) {
 		pathname: "/[specialite]/[dept]/[[...rest]]",
 		params: { specialite: listingSlug, dept, rest: undefined },
 	});
+	// The places, the largest first, as tiles; the structured data keeps the directory's order.
+	const places = [...data.nearby]
+		.sort((a, b) => b.practitionerCount - a.practitionerCount || a.name.localeCompare(b.name))
+		.map((department) => ({
+			key: department.id,
+			label: placeLabel(department, country),
+			href: getPathname({ href: departmentHref(department.slug), locale }),
+			count: department.practitionerCount,
+		}));
+	const lead = swissCoverage ? (
+		// The cantons Switzerland covers for this kind, after the count.
+		<>
+			{t("hubLead", { count, listing })} {swissCoverage}
+		</>
+	) : (
+		t("hubLead", { count, listing })
+	);
 
 	return (
 		<PublicPage locale={locale} href={href}>
@@ -140,47 +171,45 @@ export default async function SpecialtyHub({ params }: Props) {
 					}),
 				])}
 			/>
-			<PageFrame
-				trail={<Trail locale={locale} items={trail} />}
+			{/* The hub's hero: a lighter band than the home's, its search scoped to this listing. */}
+			<HeroBand
+				compact
+				before={<Trail locale={locale} items={trail} />}
+				icon={<CareKindIcon slug={listingSlug} />}
 				title={title}
 				lead={
-					// The cantons Switzerland covers for this kind, after the count.
-					swissCoverage ? (
-						<>
-							{t("hubLead", { count, listing })} {swissCoverage}
-						</>
-					) : (
-						t("hubLead", { count, listing })
-					)
-				}
-				meta={
-					coverage || gpCoverage ? (
-						<p className="max-w-[65ch] text-body text-ink-muted">
-							{coverage
-								? coverage.key === "pharmacyCoverage"
-									? t("pharmacyCoverage", { states: coverage.places })
-									: t("healthCentreCoverage", { regions: coverage.places })
-								: t("gpCoverage")}
-						</p>
-					) : null
+					<>
+						<p>{lead}</p>
+						{coverage || gpCoverage ? (
+							<p className="mt-2 text-body">
+								{coverage
+									? coverage.key === "pharmacyCoverage"
+										? t("pharmacyCoverage", { states: coverage.places })
+										: t("healthCentreCoverage", { regions: coverage.places })
+									: t("gpCoverage")}
+							</p>
+						) : null}
+					</>
 				}
 			>
+				<div className="max-w-3xl">
+					<HomeSearch locale={locale} idPrefix="hub-search" hero fixedWho={listing} />
+				</div>
+			</HeroBand>
+			<div className={`${rhythm.column} flex flex-col gap-14 py-12 lg:gap-20 lg:py-16`}>
 				<PageSection
 					id="departments-heading"
 					title={t("departmentsHeading", { listing })}
 					intro={t("departmentsIntro")}
 				>
-					<CountLinks
-						locale={locale}
-						items={data.nearby.map((department) => ({
-							key: department.id,
-							label: placeLabel(department, country),
-							href: {
-								pathname: "/[specialite]/[dept]/[[...rest]]",
-								params: { specialite: listingSlug, dept: department.slug, rest: undefined },
-							},
-							count: department.practitionerCount,
-						}))}
+					<PlaceTiles
+						items={places}
+						count={(value) => t("count", { count: value })}
+						more={tHome("market.moreListings")}
+						closing={{
+							label: t("browseDirectory"),
+							href: getPathname({ href: "/annuaire", locale }),
+						}}
 					/>
 				</PageSection>
 
@@ -189,16 +218,34 @@ export default async function SpecialtyHub({ params }: Props) {
 					listingSlug={listingSlug}
 					payload={data.landing.payload}
 					updatedAt={data.landing.updatedAt}
+					figures
 				/>
 
-				<p>
-					<Link href="/annuaire" className={`link ${standaloneLink} text-body`}>
-						{t("browseDirectory")}
-					</Link>
-				</p>
+				<RelatedGuides locale={locale} guides={guidesForListing(listingSlug)} tiles />
 
-				<RelatedGuides locale={locale} guides={guidesForListing(listingSlug)} />
-			</PageFrame>
+				{others.length > 0 ? (
+					<section aria-labelledby="other-listings-heading" className="flex flex-col gap-4">
+						<h2 id="other-listings-heading" className={sectionTitle}>
+							{tHome("market.listingsHeading")}
+						</h2>
+						<ul className="flex flex-wrap gap-2">
+							{others.map((other) => (
+								<li key={other.slug}>
+									<NextLink
+										href={getPathname({
+											href: { pathname: "/[specialite]", params: { specialite: other.slug } },
+											locale,
+										})}
+										className={pillClass}
+									>
+										{other.label}
+									</NextLink>
+								</li>
+							))}
+						</ul>
+					</section>
+				) : null}
+			</div>
 		</PublicPage>
 	);
 }

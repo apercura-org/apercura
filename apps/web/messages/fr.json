@@ -108,9 +108,24 @@
 	"HomePage": {
 		"title": "Trouvez un professionnel de santé en France",
 		"hook": "Chaque médecin, dentiste, sage-femme et infirmier libéral a déjà sa page.",
+		"figure": "{count, plural, one {# fiche, gratuite pour tous.} many {# de fiches, gratuites pour tous.} other {# fiches, gratuites pour tous.}}",
+		"quickAccess": "Accès rapide",
 		"specimen": {
-			"heading": "Chaque professionnel a déjà sa page",
 			"intro": "Voici une page telle que le registre national la remplit, avant que le professionnel la réclame : les champs connus sont remplis, les autres disent qu’ils ne sont pas renseignés."
+		},
+		"howItWorks": {
+			"heading": "Comment ça marche",
+			"search": {
+				"title": "Cherchez",
+				"body": "Saisissez un nom ou ce que vous cherchez, puis une ville ou un code postal."
+			},
+			"page": {
+				"title": "Consultez la fiche"
+			},
+			"contact": {
+				"title": "Appelez ou réservez",
+				"body": "Appelez directement depuis la page, ou réservez en ligne quand c’est proposé."
+			}
 		},
 		"pillarsHeading": "Ce à quoi Apercura s’engage",
 		"columns": {
@@ -395,6 +410,7 @@
 			"feedback": "Chargement et états vides",
 			"form": "Validation de formulaire",
 			"domain": "Composants métier",
+			"home": "Page d’accueil",
 			"booklet": "Exemple de page livret"
 		},
 		"palette": {

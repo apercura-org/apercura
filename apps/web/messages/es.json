@@ -108,9 +108,24 @@
 	"HomePage": {
 		"title": "Encuentre un profesional sanitario en Francia",
 		"hook": "Cada médico, dentista, matrona y enfermero autónomo ya tiene su página.",
+		"figure": "{count, plural, one {# ficha, gratuita para todos.} many {# de fichas, gratuitas para todos.} other {# fichas, gratuitas para todos.}}",
+		"quickAccess": "Acceso rápido",
 		"specimen": {
-			"heading": "Todos los profesionales sanitarios ya tienen una página",
 			"intro": "Esta es una página tal como la rellena el registro nacional, antes de que el profesional sanitario la reclame: los campos conocidos están completos y los demás indican claramente que no se han facilitado."
+		},
+		"howItWorks": {
+			"heading": "Cómo funciona",
+			"search": {
+				"title": "Busque",
+				"body": "Escriba un nombre o lo que busca, y una ciudad o un código postal."
+			},
+			"page": {
+				"title": "Consulte la página"
+			},
+			"contact": {
+				"title": "Llame o reserve",
+				"body": "Llame directamente desde la página o reserve en línea donde se ofrezca."
+			}
 		},
 		"pillarsHeading": "Los compromisos de Apercura",
 		"columns": {
@@ -395,6 +410,7 @@
 			"feedback": "Estados de carga y vacíos",
 			"form": "Validación de formularios",
 			"domain": "Componentes de dominio",
+			"home": "Página de inicio",
 			"booklet": "Página de muestra del folleto"
 		},
 		"palette": {

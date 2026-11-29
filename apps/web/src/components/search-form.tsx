@@ -63,6 +63,13 @@ export interface SearchFormProps {
 	popular?: readonly PopularListing[];
 	/** The tighter form of the search bar over the results. */
 	compact?: boolean;
+	/** The homes' joined, raised bar on the hero band, its fields with their leading icons. */
+	hero?: boolean;
+	/**
+	 * A specialty hub's search: its specialty, submitted as `quoi` without a field of its own,
+	 * and no country choice. Only "Où ?" is asked.
+	 */
+	fixedWho?: string;
 	/**
 	 * Fields whose text the visitor typed into the plain form before this one loaded
 	 * (`DeferredSearchForm`): their suggestions are fetched at once, as if just typed (#159).
@@ -90,6 +97,8 @@ export function SearchForm({
 	landmark = true,
 	popular = [],
 	compact = false,
+	hero = false,
+	fixedWho,
 	typed,
 }: SearchFormProps) {
 	const locale = useLocale() as Locale;
@@ -267,6 +276,8 @@ export function SearchForm({
 			submitLabel={t("submit")}
 			landmark={landmark}
 			compact={compact}
+			hero={hero}
+			single={fixedWho !== undefined}
 			footer={
 				landmark ? (
 					<NearMeButton
@@ -283,25 +294,29 @@ export function SearchForm({
 				) : null
 			}
 		>
-			<BookletComboField
-				id={`${idPrefix}-quoi`}
-				name="quoi"
-				label={t("who")}
-				hint={t("whoHint")}
-				defaultValue={defaultWho}
-				sections={whoSections}
-				onInputChange={(value) => {
-					setWho(value);
-					setTouched((current) => (current.who ? current : { ...current, who: true }));
-				}}
-				onChoose={chooseWho}
-				emptyStatus={whoStatus}
-			/>
+			{fixedWho !== undefined ? null : (
+				<BookletComboField
+					id={`${idPrefix}-quoi`}
+					name="quoi"
+					label={t("who")}
+					hint={t("whoHint")}
+					icon="search"
+					defaultValue={defaultWho}
+					sections={whoSections}
+					onInputChange={(value) => {
+						setWho(value);
+						setTouched((current) => (current.who ? current : { ...current, who: true }));
+					}}
+					onChoose={chooseWho}
+					emptyStatus={whoStatus}
+				/>
+			)}
 			<BookletComboField
 				id={`${idPrefix}-ou`}
 				name="ou"
 				label={t("where")}
 				hint={t("whereHint")}
+				icon="place"
 				defaultValue={defaultWhere}
 				autoComplete="address-level2"
 				sections={whereSections}
@@ -312,18 +327,22 @@ export function SearchForm({
 				onChoose={chooseWhere}
 				emptyStatus={whereStatus}
 			/>
-			<BookletSelectField
-				id={`${idPrefix}-pays`}
-				name="pays"
-				label={t("market")}
-				defaultValue={marketSegment(market)}
-				options={MARKET_COUNTRIES.map((country) => ({
-					value: marketSegment(country),
-					label: t(`markets.${country}`),
-				}))}
-				onChange={(value) => setMarket(marketOfSegment(value) ?? marketOf(locale))}
-				afterSlotId={nearMeSlotId(idPrefix)}
-			/>
+			{fixedWho !== undefined ? (
+				<input type="hidden" name="quoi" value={fixedWho} />
+			) : (
+				<BookletSelectField
+					id={`${idPrefix}-pays`}
+					name="pays"
+					label={t("market")}
+					defaultValue={marketSegment(market)}
+					options={MARKET_COUNTRIES.map((country) => ({
+						value: marketSegment(country),
+						label: t(`markets.${country}`),
+					}))}
+					onChange={(value) => setMarket(marketOfSegment(value) ?? marketOf(locale))}
+					afterSlotId={nearMeSlotId(idPrefix)}
+				/>
+			)}
 			{/* Filled by the "near me" action. */}
 			<input type="hidden" data-near-me="" />
 		</BookletSearchFrame>

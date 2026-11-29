@@ -1,9 +1,10 @@
 import { Badge, BrandLogo } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { HeroBand } from "~/components/hero-band";
+import { tileClass } from "~/components/home-tiles";
 import { JsonLd } from "~/components/json-ld";
 import { type LanguageOffer, LanguageSuggestion } from "~/components/language-suggestion";
-import { PageFrame } from "~/components/page-frame";
 import { ThemeSwitch } from "~/components/theme-switch";
 import { serverEnv } from "~/env";
 import { CATALOG_LANGUAGES, LOCALE_TAGS, LOCALES, marketOf, OG_LOCALES } from "~/i18n/locales";
@@ -118,7 +119,7 @@ export default async function InternationalHome() {
 						aria-label={tSite("wordmark")}
 						className="-ms-1 inline-flex min-h-11 items-center rounded-field px-1 text-ink no-underline"
 					>
-						<BrandLogo height={24} />
+						<BrandLogo height={28} />
 					</a>
 					<LanguageSuggestion
 						offers={offers}
@@ -128,7 +129,8 @@ export default async function InternationalHome() {
 				</div>
 			</header>
 			<main id="main" tabIndex={-1} className="flex-1 outline-none">
-				<PageFrame title={t("title")} lead={t("lead")}>
+				<HeroBand title={t("title")} lead={t("lead")} />
+				<div className={`${rhythm.column} flex flex-col gap-16 py-12 lg:gap-20 lg:py-16`}>
 					<section aria-labelledby="countries-heading" className={rhythm.section}>
 						<div className={`${rhythm.group} max-w-[65ch]`}>
 							<h2 id="countries-heading" className={sectionTitle}>
@@ -136,24 +138,25 @@ export default async function InternationalHome() {
 							</h2>
 							<p className="text-body text-ink">{t("countries.intro")}</p>
 						</div>
-						<ul className="flex flex-col gap-4">
+						{/* Tiles: the country's name is the tile's link, its other languages links of their own. */}
+						<ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 							{open.map((market) => (
 								<li
 									key={market.country}
-									className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+									className={`${tileClass} relative flex flex-col justify-between gap-1 px-4 py-3`}
 								>
-									<div className="flex flex-wrap items-baseline gap-3">
+									<div className="flex flex-wrap items-center justify-between gap-x-3">
 										<a
 											href={getPathname({ href: "/", locale: market.locale })}
 											hrefLang={LOCALE_TAGS[market.locale]}
-											className="link inline-flex min-h-11 items-center type-subtitle"
+											className="inline-flex min-h-11 items-center type-subtitle text-ink no-underline after:absolute after:inset-0 after:rounded-panel hover:underline focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-2 focus-visible:after:outline-(--focus-ring) focus-visible:after:outline-solid"
 										>
 											{t("countries.enter", { country: countryName(market.country) })}
 										</a>
 										<Badge tone="ink">{t("countries.open")}</Badge>
 									</div>
 									{languagesOf(market).length > 0 ? (
-										<p className="text-meta text-ink-muted">
+										<p className="relative text-meta text-ink-muted">
 											{t("countries.alsoIn")}{" "}
 											{languagesOf(market).map((locale, index) => (
 												<span key={locale}>
@@ -176,7 +179,7 @@ export default async function InternationalHome() {
 							{planned.map((market) => (
 								<li
 									key={market.country}
-									className="flex min-h-11 flex-wrap items-baseline justify-between gap-x-6 gap-y-1"
+									className="flex min-h-[4.25rem] flex-wrap items-center justify-between gap-x-3 rounded-panel border border-dashed border-rule-soft px-4 py-3"
 								>
 									<span className="type-subtitle text-ink">{countryName(market.country)}</span>
 									<span className="text-meta text-ink-muted">{t("countries.soon")}</span>
@@ -216,7 +219,7 @@ export default async function InternationalHome() {
 							))}
 						</ul>
 					</section>
-				</PageFrame>
+				</div>
 			</main>
 			<footer className="surface-paper mt-auto">
 				<div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 pt-16 pb-10 sm:px-8">

@@ -34,6 +34,8 @@ export interface FactListProps {
 	children: ReactNode;
 	/** The line that names the facts not provided ("Not provided: hours, languages"). */
 	missing: (labels: string) => string;
+	/** The grid of the facts, in place of as many 15rem columns as fit (the home's figures, in a row). */
+	className?: string;
 }
 
 /**
@@ -65,14 +67,19 @@ function sortFacts(children: ReactNode, filled: ReactNode[], empty: string[], pa
  * The facts not provided are never left out: they are named together on one muted line under
  * the others ("Not provided: hours, languages, website").
  */
-export function FactList({ children, missing }: FactListProps) {
+export function FactList({ children, missing, className }: FactListProps) {
 	const filled: ReactNode[] = [];
 	const empty: string[] = [];
 	sortFacts(children, filled, empty);
 	return (
 		<>
 			{filled.length > 0 ? (
-				<dl className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-x-8 gap-y-4">
+				<dl
+					className={
+						className ??
+						"grid grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))] gap-x-8 gap-y-4"
+					}
+				>
 					{filled}
 				</dl>
 			) : null}

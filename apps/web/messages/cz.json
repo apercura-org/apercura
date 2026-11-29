@@ -103,9 +103,24 @@
 	"HomePage": {
 		"title": "Najděte lékaře, zubaře nebo lékárnu v Česku",
 		"hook": "Každá ordinace, lékárna a další zdravotnické zařízení z Národního registru poskytovatelů zdravotních služeb už má svou stránku.",
+		"figure": "{count, plural, one {# stránka, zdarma pro všechny.} few {# stránky, zdarma pro všechny.} many {# stránky, zdarma pro všechny.} other {# stránek, zdarma pro všechny.}}",
+		"quickAccess": "Rychlý přístup",
 		"specimen": {
-			"heading": "Každé zařízení už má svou stránku",
 			"intro": "Takto vypadá stránka vyplněná z registru, než ji poskytovatel převezme: známé údaje jsou vyplněné, u ostatních je jasně uvedeno, že nejsou k dispozici."
+		},
+		"howItWorks": {
+			"heading": "Jak to funguje",
+			"search": {
+				"title": "Hledejte",
+				"body": "Zadejte název nebo to, co hledáte, a obec nebo PSČ."
+			},
+			"page": {
+				"title": "Prohlédněte si stránku"
+			},
+			"contact": {
+				"title": "Zavolejte nebo se objednejte",
+				"body": "Zavolejte přímo ze stránky, nebo se objednejte online, kde je to možné."
+			}
 		},
 		"pillarsHeading": "K čemu se Apercura zavazuje",
 		"columns": {

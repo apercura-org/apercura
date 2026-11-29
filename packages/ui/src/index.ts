@@ -100,6 +100,7 @@ export {
 	cn,
 } from "./controls";
 export {
+	type BookletFieldIcon,
 	BookletSearch,
 	type BookletSearchField,
 	type BookletSearchProps,

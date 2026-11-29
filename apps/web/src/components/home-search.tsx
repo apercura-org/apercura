@@ -26,6 +26,8 @@ export async function HomeSearch({
 	defaultWho,
 	defaultWhere,
 	compact = false,
+	hero = false,
+	fixedWho,
 }: {
 	locale: Locale;
 	idPrefix: string;
@@ -34,6 +36,14 @@ export async function HomeSearch({
 	defaultWhere?: string;
 	/** The tighter search bar over the results. */
 	compact?: boolean;
+	/** The joined, raised bar on the hero band (the homes, the specialty hubs). */
+	hero?: boolean;
+	/**
+	 * A specialty hub's search: the specialty's label, sent as `quoi` without a field of its
+	 * own, so `searchRedirect` lands on its listing for the place typed. Only "Où ?" is asked,
+	 * with no country choice; "near me" sits under the bar.
+	 */
+	fixedWho?: string;
 }) {
 	const t = await getTranslations({ locale, namespace: "Search" });
 	const tForm = await getTranslations({ locale, namespace: "SearchForm" });
@@ -47,53 +57,80 @@ export async function HomeSearch({
 		return label ? [{ slug: listing.listingSlug, label }] : [];
 	});
 
+	const who = {
+		name: "quoi",
+		label: t("who"),
+		hint: t("whoHint"),
+		defaultValue: defaultWho,
+		icon: "search",
+	} as const;
+	const where = {
+		name: "ou",
+		label: t("where"),
+		hint: t("whereHint"),
+		autoComplete: "address-level2",
+		defaultValue: defaultWhere,
+		icon: "place",
+	} as const;
+	const nearMe = (
+		<NearMeButton
+			formId={formId}
+			slotId={nearMeSlotId(idPrefix)}
+			className={`${buttonClass("quiet")} text-meta`}
+			compact={compact}
+			labels={{
+				nearMe: tForm("nearMe"),
+				locating: tForm("locating"),
+				geoDenied: tForm("geoDenied"),
+				geoUnavailable: tForm("geoUnavailable"),
+			}}
+		/>
+	);
+
 	return (
 		<search aria-label={t("label")} className={`flex flex-col ${compact ? "gap-2" : "gap-3"}`}>
 			<ClientIsland locale={locale} namespaces={SEARCH_FORM_MESSAGES}>
-				<DeferredSearchForm idPrefix={idPrefix} popular={popular} compact={compact}>
+				<DeferredSearchForm
+					idPrefix={idPrefix}
+					popular={popular}
+					compact={compact}
+					hero={hero}
+					fixedWho={fixedWho}
+				>
 					<BookletSearch
 						landmark={false}
 						compact={compact}
+						hero={hero}
 						formId={formId}
 						idPrefix={idPrefix}
 						action={getPathname({ href: "/recherche", locale })}
 						label={t("label")}
 						submitLabel={t("submit")}
-						fields={[
-							{ name: "quoi", label: t("who"), hint: t("whoHint"), defaultValue: defaultWho },
-							{
-								name: "ou",
-								label: t("where"),
-								hint: t("whereHint"),
-								autoComplete: "address-level2",
-								defaultValue: defaultWhere,
-							},
-						]}
-						select={{
-							name: "pays",
-							label: t("market"),
-							defaultValue: marketSegment(marketOf(locale)),
-							afterSlotId: nearMeSlotId(idPrefix),
-							options: MARKET_COUNTRIES.map((country) => ({
-								value: marketSegment(country),
-								label: t(`markets.${country}`),
-							})),
-						}}
+						fields={fixedWho === undefined ? [who, where] : [where]}
+						fixed={fixedWho === undefined ? [] : [{ name: "quoi", value: fixedWho }]}
+						select={
+							fixedWho === undefined
+								? {
+										name: "pays",
+										label: t("market"),
+										defaultValue: marketSegment(marketOf(locale)),
+										afterSlotId: nearMeSlotId(idPrefix),
+										options: MARKET_COUNTRIES.map((country) => ({
+											value: marketSegment(country),
+											label: t(`markets.${country}`),
+										})),
+									}
+								: undefined
+						}
 					/>
 				</DeferredSearchForm>
 			</ClientIsland>
-			<NearMeButton
-				formId={formId}
-				slotId={nearMeSlotId(idPrefix)}
-				className={`${buttonClass("quiet")} text-meta`}
-				compact={compact}
-				labels={{
-					nearMe: tForm("nearMe"),
-					locating: tForm("locating"),
-					geoDenied: tForm("geoDenied"),
-					geoUnavailable: tForm("geoUnavailable"),
-				}}
-			/>
+			{fixedWho !== undefined && hero ? (
+				// No country choice to sit beside: under the bar, in the band's white type.
+				<div className="-ms-3 [--color-text-primary:var(--color-on-dark)]">{nearMe}</div>
+			) : (
+				nearMe
+			)}
 		</search>
 	);
 }

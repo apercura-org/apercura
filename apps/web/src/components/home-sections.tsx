@@ -24,7 +24,8 @@ import {
 } from "@apercura/core/taxonomy";
 import { Fact, FactList, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
-import { ShortList } from "~/components/link-columns";
+import { PlaceColumns, SpecialtyTiles } from "~/components/home-tiles";
+import { FIGURES_GRID } from "~/components/listing";
 import { TextLink } from "~/components/text-link";
 import { type MarketCountry, marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
@@ -43,8 +44,11 @@ import { getSwissCoverageTexts } from "~/server/queries/swiss-coverage";
  * (before the first import), so no heading stands over an empty block.
  */
 
-/** How many links of a list the home shows at first; the rest are one disclosure away. */
+/** How many specialty tiles the home shows at first; the rest are one disclosure away. */
 const HOME_SHORT_LIST = 8;
+
+/** How many places the home's compact list shows at first (four columns of four). */
+const HOME_PLACES_SHOWN = 16;
 
 /**
  * The directory: the market's largest listings by kind (France's specialties, the UK's types of
@@ -91,12 +95,12 @@ export async function HomeDirectory({ locale }: { locale: Locale }) {
 	const count = (value: number) => tListing("count", { count: value });
 	const more = t("market.moreListings");
 	return (
-		<section aria-labelledby="listings-heading" className={rhythm.blocks}>
+		<section aria-labelledby="listings-heading" className="flex flex-col gap-10 md:gap-12">
 			<div className={rhythm.section}>
 				<h2 id="listings-heading" className={sectionTitle}>
 					{t("market.listingsHeading")}
 				</h2>
-				<ShortList items={listings} count={count} more={more} shown={HOME_SHORT_LIST} />
+				<SpecialtyTiles items={listings} count={count} more={more} shown={HOME_SHORT_LIST} />
 			</div>
 			<div className={rhythm.section}>
 				{places.length > 0 ? (
@@ -104,7 +108,7 @@ export async function HomeDirectory({ locale }: { locale: Locale }) {
 						<h3 id="places-heading" className="type-subtitle text-ink">
 							{t("market.placesHeading")}
 						</h3>
-						<ShortList items={places} count={count} more={more} shown={HOME_SHORT_LIST} />
+						<PlaceColumns items={places} count={count} more={more} shown={HOME_PLACES_SHOWN} />
 					</>
 				) : null}
 				<p>
@@ -218,13 +222,13 @@ export async function HomeSources({ locale }: { locale: Locale }) {
 				</p>
 			</div>
 			{/* Every figure is counted, never empty: the missing line is never printed. */}
-			<FactList missing={(labels) => labels}>
+			<FactList missing={(labels) => labels} className={FIGURES_GRID}>
 				{figures.rows.map((row) => (
 					<Fact
 						key={row.key}
 						label={row.label}
 						value={
-							<span className="tabular text-lead font-semibold">
+							<span className="tabular type-headline">
 								{t("registry.count", { count: row.count })}
 							</span>
 						}

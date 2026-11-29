@@ -4,6 +4,7 @@ import { type ReactNode, useMemo, useState } from "react";
 import { SuggestBox } from "../astryx/suggest-box";
 import { cn } from "../controls";
 import { SearchIcon } from "../icons";
+import { type BookletFieldIcon, BookletFieldIconMark } from "./booklet-search";
 import { matchRanges } from "./match-ranges";
 import { searchClasses as search } from "./search-classes";
 
@@ -54,6 +55,8 @@ export interface BookletComboFieldProps {
 	 * slip must open on the keystroke, before they exist.
 	 */
 	emptyStatus?: string;
+	/** The field's leading icon, drawn by the hero bar only. */
+	icon?: BookletFieldIcon;
 }
 
 /** A label with the words typed in bold (`<mark>`, drawn without its highlighter colour). */
@@ -96,6 +99,7 @@ export function BookletComboField({
 	onChoose,
 	emptyStatus,
 	highlight,
+	icon,
 }: BookletComboFieldProps) {
 	const [value, setValue] = useState(defaultValue);
 	const marked = highlight ?? value;
@@ -127,6 +131,7 @@ export function BookletComboField({
 	};
 	return (
 		<div className={search.cell}>
+			<BookletFieldIconMark icon={icon} />
 			<label htmlFor={id} className={search.label}>
 				{label}
 			</label>
@@ -189,6 +194,10 @@ export interface BookletSearchFrameProps {
 	landmark?: boolean;
 	/** The tighter form of a search bar over results (`searchClasses`). */
 	compact?: boolean;
+	/** The homes' joined, raised search bar on the hero band (`searchClasses`). */
+	hero?: boolean;
+	/** One field only ("Où ?" on a specialty hub): the hero bar is that field and the button. */
+	single?: boolean;
 }
 
 /**
@@ -205,6 +214,8 @@ export function BookletSearchFrame({
 	className,
 	landmark = true,
 	compact = false,
+	hero = false,
+	single = false,
 }: BookletSearchFrameProps) {
 	const form = (
 		<form
@@ -213,6 +224,8 @@ export function BookletSearchFrame({
 			method="get"
 			className={search.form}
 			data-compact={compact || undefined}
+			data-hero={hero || undefined}
+			data-single={single || undefined}
 		>
 			<div className={search.cells}>{children}</div>
 			<button type="submit" className={search.submit}>

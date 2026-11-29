@@ -19,11 +19,15 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ClientIsland } from "~/components/client-island";
+import { HomeHero } from "~/components/home-hero";
+import { SpecialtyTiles } from "~/components/home-tiles";
 import { Pagination } from "~/components/listing";
 import { PageFrame } from "~/components/page-frame";
 import { SiteHeader } from "~/components/site-header";
 import { clientEnv } from "~/env";
+import { getPathname } from "~/i18n/navigation";
 import { routing } from "~/i18n/routing";
+import { getTaxonomyLabels } from "~/lib/labels";
 import { getMapStrings } from "~/lib/map-strings";
 import { TRPCReactProvider } from "~/trpc/client";
 import { BookletSample } from "./booklet-sample";
@@ -58,6 +62,19 @@ const PALETTE = [
 	["errorTint", "bg-error-tint"],
 ] as const;
 
+/** France's listings the tiles sample shows, one per kind of care the tiles draw, and one more. */
+const SAMPLE_TILES = [
+	"medecin-generaliste",
+	"chirurgien-dentiste",
+	"sage-femme",
+	"infirmier",
+	"psychiatre",
+	"ophtalmologue",
+	"cardiologue",
+	"pediatre",
+	"radiologue",
+] as const;
+
 function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
 	return (
 		<h2 id={id} className="type-title text-ink">
@@ -78,6 +95,9 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/_ui">
 	const tPage = await getTranslations({ locale, namespace: "Practitioner" });
 	const tSite = await getTranslations({ locale, namespace: "Site" });
 	const tSearch = await getTranslations({ locale, namespace: "Search" });
+	const tHome = await getTranslations({ locale, namespace: "HomePage" });
+	const tListing = await getTranslations({ locale, namespace: "Listing" });
+	const labels = await getTaxonomyLabels(locale);
 	const mapStrings = await getMapStrings(locale);
 	const empty = tPage("notProvided");
 	const providers = {
@@ -319,6 +339,26 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/_ui">
 									]}
 								/>
 							</div>
+						</section>
+
+						{/* The homes' hero band and specialty tiles, as a market's home prints them. */}
+						<section aria-labelledby="g-home" className="flex flex-col gap-8">
+							<SectionHeading id="g-home">{t("sections.home")}</SectionHeading>
+							<HomeHero locale={locale} idPrefix="g-home-search" titleAs="p" />
+							<SpecialtyTiles
+								items={SAMPLE_TILES.map((slug, index) => ({
+									key: slug,
+									label: labels.listing(slug) ?? slug,
+									href: getPathname({
+										href: { pathname: "/[specialite]", params: { specialite: slug } },
+										locale,
+									}),
+									count: 9_000 - index * 850,
+								}))}
+								count={(value) => tListing("count", { count: value })}
+								more={tHome("market.moreListings")}
+								shown={8}
+							/>
 						</section>
 
 						<section aria-labelledby="g-booklet" className="flex flex-col gap-8">

@@ -108,9 +108,24 @@
 	"HomePage": {
 		"title": "Trovi un professionista sanitario in Francia",
 		"hook": "Ogni medico, dentista, ostetrica e infermiere libero professionista ha già la sua pagina.",
+		"figure": "{count, plural, one {# scheda, gratuita per tutti.} many {# di schede, gratuite per tutti.} other {# schede, gratuite per tutti.}}",
+		"quickAccess": "Accesso rapido",
 		"specimen": {
-			"heading": "Ogni professionista ha già una pagina",
 			"intro": "Questa è una pagina così come la compila il registro nazionale, prima che il professionista la rivendichi: i campi noti sono compilati, gli altri indicano chiaramente che non sono forniti."
+		},
+		"howItWorks": {
+			"heading": "Come funziona",
+			"search": {
+				"title": "Cerchi",
+				"body": "Scriva un nome o ciò che cerca, e una città o un codice postale."
+			},
+			"page": {
+				"title": "Consulti la pagina"
+			},
+			"contact": {
+				"title": "Chiami o prenoti",
+				"body": "Chiami direttamente dalla pagina o prenoti online dove è possibile."
+			}
 		},
 		"pillarsHeading": "Gli impegni di Apercura",
 		"columns": {
@@ -395,6 +410,7 @@
 			"feedback": "Stati di caricamento e vuoti",
 			"form": "Convalida dei moduli",
 			"domain": "Componenti di dominio",
+			"home": "Pagina iniziale",
 			"booklet": "Pagina di esempio del libretto"
 		},
 		"palette": {

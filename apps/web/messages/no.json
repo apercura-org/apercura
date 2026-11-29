@@ -101,9 +101,24 @@
 	"HomePage": {
 		"title": "Finn sykehus, legekontor, tannlege eller apotek i Norge",
 		"hook": "Hvert sykehus, legekontor, tannklinikk, sykehjem og apotek i Enhetsregisteret har allerede en side.",
+		"figure": "{count, plural, one {# side, gratis for alle.} other {# sider, gratis for alle.}}",
+		"quickAccess": "Snarveier",
 		"specimen": {
-			"heading": "Hver virksomhet har allerede en side",
 			"intro": "Slik ser en side ut når det offentlige registeret har fylt den ut, før virksomheten overtar den: kjente felt er utfylt, og de andre sier tydelig at opplysningen mangler."
+		},
+		"howItWorks": {
+			"heading": "Slik fungerer det",
+			"search": {
+				"title": "Søk",
+				"body": "Skriv et navn eller det du trenger, og et sted eller et postnummer."
+			},
+			"page": {
+				"title": "Les siden"
+			},
+			"contact": {
+				"title": "Ring eller bestill",
+				"body": "Ring direkte fra siden, eller bestill på nett der det tilbys."
+			}
 		},
 		"pillarsHeading": "Det Apercura lover",
 		"columns": {

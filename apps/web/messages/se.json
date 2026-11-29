@@ -108,9 +108,24 @@
 	"HomePage": {
 		"title": "Hitta ett apotek eller en vårdcentral i Sverige",
 		"hook": "Varje apotek med tillstånd från Läkemedelsverket har redan en sida, liksom vårdcentralerna i Västra Götaland.",
+		"figure": "{count, plural, one {# sida, gratis för alla.} other {# sidor, gratis för alla.}}",
+		"quickAccess": "Snabbval",
 		"specimen": {
-			"heading": "Varje verksamhet har redan en sida",
 			"intro": "Så här ser en sida ut när de offentliga registren har fyllt i den, innan verksamheten tar över den: kända uppgifter är ifyllda, och de andra säger tydligt att uppgiften saknas."
+		},
+		"howItWorks": {
+			"heading": "Så fungerar det",
+			"search": {
+				"title": "Sök",
+				"body": "Skriv ett namn eller det du söker, och en ort eller ett postnummer."
+			},
+			"page": {
+				"title": "Läs sidan"
+			},
+			"contact": {
+				"title": "Ring eller boka",
+				"body": "Ring direkt från sidan, eller boka på nätet där det erbjuds."
+			}
 		},
 		"pillarsHeading": "Det Apercura lovar",
 		"columns": {

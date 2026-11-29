@@ -102,9 +102,24 @@
 	"HomePage": {
 		"title": "Poiščite osebnega zdravnika v Sloveniji",
 		"hook": "Vsak družinski, otroški in šolski zdravnik, ginekolog in zobozdravnik s seznamov ZZZS že ima svojo stran.",
+		"figure": "{count, plural, one {# stran, brezplačno za vse.} two {# strani, brezplačno za vse.} few {# strani, brezplačno za vse.} other {# strani, brezplačno za vse.}}",
+		"quickAccess": "Hitri dostop",
 		"specimen": {
-			"heading": "Vsak zdravnik že ima svojo stran",
 			"intro": "Tako je videti stran, kot jo izpolnijo seznami ZZZS, preden jo zdravnik prevzame: znana polja so izpolnjena, pri drugih je jasno zapisano, da niso navedena."
+		},
+		"howItWorks": {
+			"heading": "Kako deluje",
+			"search": {
+				"title": "Poiščite",
+				"body": "Vpišite ime ali to, kar iščete, ter kraj ali poštno številko."
+			},
+			"page": {
+				"title": "Preberite stran"
+			},
+			"contact": {
+				"title": "Pokličite ali se naročite",
+				"body": "Pokličite neposredno s strani ali se naročite prek spleta, kjer je to mogoče."
+			}
 		},
 		"pillarsHeading": "K čemu se zavezuje Apercura",
 		"columns": {
