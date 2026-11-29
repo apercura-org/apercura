@@ -19,6 +19,7 @@ export async function PageGraph({
 	description,
 	trail,
 	type,
+	partOfSite,
 	extra = [],
 }: {
 	locale: Locale;
@@ -28,6 +29,8 @@ export async function PageGraph({
 	/** The visible trail, without the home page; none when the page shows no trail. */
 	trail?: TrailItem[];
 	type?: WebPageInput["type"];
+	/** True where `extra` holds the site's `WebSite` (the homes). */
+	partOfSite?: boolean;
 	extra?: Thing[];
 }) {
 	const url = absoluteUrl(href, locale);
@@ -42,6 +45,7 @@ export async function PageGraph({
 					language: CONTENT_LANGUAGES[locale],
 					type,
 					hasBreadcrumb: trail !== undefined,
+					partOfSite,
 				}),
 				...(trail ? [breadcrumbNode(url, await trailEntries(locale, trail))] : []),
 				...extra,

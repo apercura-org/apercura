@@ -2,7 +2,17 @@ import type { Thing } from "schema-dts";
 import { LINKS } from "./links";
 import { BRAND } from "./seo";
 import { siteOrigin } from "./site-url";
-import { siteNodes } from "./structured-data";
+import { organizationNode, type SiteInput, siteNodes } from "./structured-data";
+
+function apercura(): SiteInput {
+	const origin = siteOrigin();
+	return {
+		origin,
+		name: BRAND,
+		logo: `${origin}/brand/apercura-logo.png`,
+		sameAs: [LINKS.repository],
+	};
+}
 
 /**
  * Apercura's `WebSite` and `Organization`, the same on both homes (`/` and `/fr`, and the
@@ -11,11 +21,10 @@ import { siteNodes } from "./structured-data";
  * (its public source repository).
  */
 export function apercuraSiteNodes(): Thing[] {
-	const origin = siteOrigin();
-	return siteNodes({
-		origin,
-		name: BRAND,
-		logo: `${origin}/brand/apercura-logo.png`,
-		sameAs: [LINKS.repository],
-	});
+	return siteNodes(apercura());
+}
+
+/** Apercura's `Organization` alone, the same node as on the homes: a guide's publisher. */
+export function apercuraOrganizationNode(): Thing {
+	return organizationNode(apercura());
 }

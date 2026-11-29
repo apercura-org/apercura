@@ -91,7 +91,14 @@ test("an article shows its dates, contents, sources and an Article by the editor
 	expect(article).toMatchObject({
 		inLanguage: "fr-FR",
 		author: { "@type": "Organization", name: "Équipe éditoriale d’Apercura" },
-		publisher: { "@type": "Organization", name: "Apercura" },
+	});
+	// The publisher is the site's Organization, printed whole beside the article, logo included.
+	const publisherId = (article?.publisher as { "@id"?: string } | undefined)?.["@id"];
+	expect(publisherId).toMatch(/\/#organization$/);
+	expect(graph.find((node) => node["@id"] === publisherId)).toMatchObject({
+		"@type": "Organization",
+		name: "Apercura",
+		logo: { "@type": "ImageObject", width: "512", height: "512" },
 	});
 	expect(article?.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 	expect(article?.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);

@@ -1,6 +1,6 @@
 import { LOCALE_PREFIXES, LOCALES, type Locale } from "~/i18n/locales";
 import { routing } from "~/i18n/routing";
-import type { SitemapMarket } from "~/server/queries/sitemap-sql";
+import type { SitemapChunk, SitemapMarket } from "~/server/queries/sitemap-sql";
 
 /** XML of sitemaps and sitemap indexes (sitemaps.org 0.9), without changefreq or priority. */
 
@@ -25,6 +25,34 @@ export function sitemapIndexXml(entries: { loc: string; lastmod?: string }[]): s
 		)
 		.join("\n");
 	return `${HEADER}<sitemapindex xmlns="${NAMESPACE}">\n${items}\n</sitemapindex>\n`;
+}
+
+/**
+ * The entries of the sitemap index: the international home's file, then each market's static
+ * pages and its non-empty chunks. The files of static pages change only with the code: their
+ * `lastmod` is the build's day (`staticLastmod`, SITE_BUILD_DATE), a chunk's the latest change
+ * of its rows.
+ */
+export function sitemapIndexEntries(input: {
+	origin: string;
+	markets: readonly SitemapMarket[];
+	chunks: readonly Pick<SitemapChunk, "market" | "kind" | "chunk" | "lastmod">[];
+	staticLastmod: string | undefined;
+}): { loc: string; lastmod?: string }[] {
+	const { origin, staticLastmod } = input;
+	const fixed = (loc: string) => (staticLastmod ? { loc, lastmod: staticLastmod } : { loc });
+	return [
+		fixed(`${origin}/sitemaps/international.xml`),
+		...input.markets.flatMap((market) => [
+			fixed(`${origin}/sitemaps/${market}/pages-0.xml`),
+			...input.chunks
+				.filter((chunk) => chunk.market === market)
+				.map((chunk) => ({
+					loc: `${origin}/sitemaps/${market}/${chunk.kind}-${chunk.chunk}.xml`,
+					lastmod: chunk.lastmod,
+				})),
+		]),
+	];
 }
 
 const XHTML_NAMESPACE = "http://www.w3.org/1999/xhtml";

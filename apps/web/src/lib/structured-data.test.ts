@@ -8,9 +8,11 @@ import {
 	ids,
 	itemListNode,
 	medicalSpecialtiesOf,
+	organizationNode,
 	type PracticePlaceInput,
 	type PractitionerInput,
 	practitionerNodes,
+	practitionerSubjectId,
 	siteNodes,
 	webPageNode,
 } from "./structured-data";
@@ -370,8 +372,25 @@ describe("page entities", () => {
 			url: URL_OFFICE,
 			name: "Page",
 			inLanguage: "fr-FR",
-			isPartOf: { "@id": `${ORIGIN}/#website` },
 		});
+	});
+
+	it("says a page is part of the website only where its graph prints the WebSite", () => {
+		const input = { url: URL_OFFICE, origin: ORIGIN, name: "Page", language: "fr-FR" };
+		expect(webPageNode(input)).not.toHaveProperty("isPartOf");
+		expect(webPageNode({ ...input, partOfSite: true }).isPartOf).toEqual({
+			"@id": ids.website(ORIGIN),
+		});
+	});
+
+	it("prints the publishing Organization alone exactly as beside the WebSite", () => {
+		const input = {
+			origin: ORIGIN,
+			name: "Apercura",
+			logo: `${ORIGIN}/brand/apercura-logo.png`,
+			sameAs: ["https://github.com/apercura-org/apercura"],
+		};
+		expect(organizationNode(input)).toEqual(nodeOf(siteNodes(input), "Organization"));
 	});
 });
 
@@ -466,7 +485,7 @@ describe("practitionerNodes for the United Kingdom", () => {
 	it("publishes a GP practice as a MedicalClinic, its branches as locations, no person", () => {
 		const nodes = practitionerNodes(practice);
 		const clinic = nodeOf(nodes, "MedicalClinic");
-		expect(clinic["@id"]).toBe(`${practice.url}#practitioner`);
+		expect(clinic["@id"]).toBe(`${practice.url}#establishment`);
 		expect(clinic.name).toBe("The Example Surgery");
 		expect(clinic.identifier).toEqual({
 			"@type": "PropertyValue",
@@ -729,6 +748,21 @@ describe("practitionerNodes for Italy", () => {
 			).address,
 		).toMatchObject({ addressCountry: "IT" });
 	});
+
+	it("gives a MedicalBusiness no medicalSpecialty, which schema.org does not allow on it", () => {
+		for (const [professionCode, listingSlug] of [
+			["IT_PARAPHARMACY", "parafarmacie"],
+			["PL_NURSING", "pielegniarki-i-polozne"],
+			["LT_OPTOMETRY", "optometrijos-kabinetai"],
+		] as const) {
+			expect(medicalSpecialtiesOf(listingSlug)).not.toEqual([]);
+			const node = nodeOf(
+				practitionerNodes({ ...pharmacy, professionCode, listingSlug }),
+				"MedicalBusiness",
+			);
+			expect(node, professionCode).not.toHaveProperty("medicalSpecialty");
+		}
+	});
 });
 
 describe("practitionerNodes for Germany", () => {
@@ -878,7 +912,11 @@ describe("practitionerNodes for Switzerland", () => {
 			expect(JSON.stringify(nodes)).not.toMatch(
 				/Person|IndividualPhysician|Physician"|givenName|familyName/,
 			);
+			// An establishment, not a practitioner: the page's main entity names it so.
+			expect(node["@id"]).toBe(`${hospital.url}#establishment`);
+			expect(practitionerSubjectId(hospital.url, professionCode)).toBe(node["@id"]);
 		}
+		expect(practitionerSubjectId(URL_OFFICE, "10")).toBe(`${URL_OFFICE}#practitioner`);
 	});
 
 	it("publishes a birth centre as a MedicalClinic, a pharmacy as a Pharmacy, a nursing home as a MedicalOrganization", () => {

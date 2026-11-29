@@ -236,6 +236,8 @@ test("the index lists valid chunks of unique URLs, each under its market's segme
 	for (const lastmod of indexXml.matchAll(LASTMOD)) {
 		expect(lastmod[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 	}
+	// Every file is dated, the static pages' (`international.xml`, `pages-0.xml`) by the build.
+	expect([...indexXml.matchAll(LASTMOD)]).toHaveLength(chunks.length);
 
 	const entries = await sitemapEntries(request, origin);
 	const urls = entries.map((entry) => entry.url);

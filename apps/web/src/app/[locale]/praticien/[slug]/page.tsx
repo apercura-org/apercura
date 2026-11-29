@@ -48,7 +48,13 @@ import {
 } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { slovenianActivitiesAt } from "~/lib/slovenian-practice";
-import { breadcrumbNode, graph, ids, practitionerNodes, webPageNode } from "~/lib/structured-data";
+import {
+	breadcrumbNode,
+	graph,
+	practitionerNodes,
+	practitionerSubjectId,
+	webPageNode,
+} from "~/lib/structured-data";
 import { databaseAvailable } from "~/server/db";
 import { practitionerOgImageOf } from "~/server/og/practitioner-image";
 import { getPractitionerPage, samplePractitionerSlugs } from "~/server/queries/practitioner";
@@ -281,7 +287,7 @@ export default async function PractitionerPage({ params }: Props) {
 						name,
 						language: CONTENT_LANGUAGES[locale],
 						hasBreadcrumb: true,
-						mainEntity: ids.practitioner(url),
+						mainEntity: practitionerSubjectId(url, payload.professionCode),
 						dateModified: page.updatedAt,
 					}),
 					breadcrumbNode(url, await trailEntries(locale, trail)),

@@ -53,6 +53,7 @@ export const ids = {
 	breadcrumb: (url: string) => `${url}#breadcrumb`,
 	list: (url: string) => `${url}#list`,
 	practitioner: (url: string) => `${url}#practitioner`,
+	/** An establishment's page, and a practice page whose subject is an organisation. */
 	establishment: (url: string) => `${url}#establishment`,
 	site: (url: string, siteId: number) => `${url}#site-${siteId}`,
 };
@@ -423,7 +424,16 @@ export function siteNodes(input: SiteInput): Thing[] {
 		name: input.name,
 		publisher: ref(ids.organization(input.origin)),
 	};
-	const organization: Organization = {
+	return [website, organizationNode(input)].map(compact);
+}
+
+/**
+ * The publishing `Organization` alone, logo included: the homes print it with the `WebSite`,
+ * a guide beside its `Article` (whose publisher it is), always whole, since an `@id` names one
+ * entity.
+ */
+export function organizationNode(input: SiteInput): Organization {
+	return compact({
 		"@type": "Organization",
 		"@id": ids.organization(input.origin),
 		name: input.name,
@@ -437,8 +447,7 @@ export function siteNodes(input: SiteInput): Thing[] {
 			height: "512",
 		},
 		sameAs: [...input.sameAs],
-	};
-	return [website, organization].map(compact);
+	} as Organization);
 }
 
 export type WebPageInput = {
@@ -454,6 +463,11 @@ export type WebPageInput = {
 	mainEntity?: string;
 	/** YYYY-MM-DD of the last change of the facts shown. */
 	dateModified?: string;
+	/**
+	 * Whether the page prints the site's `WebSite` (the homes, `siteNodes`): only then does it say
+	 * it is part of it, so that no page refers to an entity its graph does not hold.
+	 */
+	partOfSite?: boolean;
 };
 
 export function webPageNode(input: WebPageInput): WebPage {
@@ -464,7 +478,7 @@ export function webPageNode(input: WebPageInput): WebPage {
 		name: input.name,
 		description: input.description,
 		inLanguage: input.language,
-		isPartOf: ref(ids.website(input.origin)),
+		isPartOf: input.partOfSite ? ref(ids.website(input.origin)) : undefined,
 		breadcrumb: input.hasBreadcrumb ? ref(ids.breadcrumb(input.url)) : undefined,
 		mainEntity: input.mainEntity ? ref(input.mainEntity) : undefined,
 		dateModified: input.dateModified,
@@ -747,6 +761,14 @@ function reserveAction(bookingUrl: string): ReserveAction {
 }
 
 /**
+ * The `@id` of a practitioner page's subject: `#establishment` for an organisation (a practice,
+ * a facility: `practiceTypeOf`), `#practitioner` for a person.
+ */
+export function practitionerSubjectId(url: string, professionCode: string): string {
+	return practiceTypeOf(professionCode) ? ids.establishment(url) : ids.practitioner(url);
+}
+
+/**
  * The practitioner and their places of practice. Doctors are
  * `IndividualPhysician` with `practicesAt`; dentists `Dentist` (a local
  * business: address, geo and phone sit on it, the other places are
@@ -770,7 +792,7 @@ export function practitionerNodes(input: PractitionerInput): Thing[] {
 		value: input.rpps,
 	};
 	const common = {
-		"@id": ids.practitioner(input.url),
+		"@id": practitionerSubjectId(input.url, input.professionCode),
 		url: input.url,
 		name: input.name,
 		image: input.photoUrl ?? undefined,
@@ -800,7 +822,9 @@ export function practitionerNodes(input: PractitionerInput): Thing[] {
 			...localBusiness,
 			// An organisation that is not a place (a Swiss or Irish nursing home) has no coordinates.
 			geo: practiceType === "MedicalOrganization" ? undefined : localBusiness.geo,
-			medicalSpecialty: specialty,
+			// schema.org gives `medicalSpecialty` to medical organisations and clinics, not to the
+			// generic `MedicalBusiness` (a local business only): nurses, parapharmacies, optometrists.
+			medicalSpecialty: practiceType === "MedicalBusiness" ? undefined : specialty,
 			location: one(placeRefs.slice(1)),
 		};
 		return [

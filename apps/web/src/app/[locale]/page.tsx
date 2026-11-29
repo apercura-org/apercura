@@ -50,6 +50,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 				href="/"
 				name={tMeta("homeTitle")}
 				description={tMeta("description")}
+				partOfSite
 				extra={apercuraSiteNodes()}
 			/>
 			<SiteHeader locale={locale} href="/" />

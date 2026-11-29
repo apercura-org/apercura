@@ -43,12 +43,19 @@ describe("Open Graph images", () => {
 });
 
 describe("titles and descriptions", () => {
-	it("picks the most detailed title that fits, never cutting one", () => {
+	it("picks the most detailed title that fits, never cutting one that does", () => {
 		const long = `${"x".repeat(TITLE_MAX)} · Apercura`;
 		expect(pickTitle([long, "Dr Camille Exemple, médecin · Apercura"])).toBe(
 			"Dr Camille Exemple, médecin · Apercura",
 		);
-		expect(pickTitle([long, `${long}!`])).toBe(long);
+	});
+
+	it("cuts the shortest title at a word boundary when none fits", () => {
+		const name = "Centre Hospitalier Universitaire Exemple de la Vallée Longue et des Collines";
+		const title = pickTitle([`${name} · Apercura`, name]);
+		expect(title.length).toBeLessThanOrEqual(TITLE_MAX);
+		expect(title).toBe("Centre Hospitalier Universitaire Exemple de la Vallée…");
+		expect(pickTitle([])).toBe("Apercura");
 	});
 
 	it("drops the brand before a detail", () => {

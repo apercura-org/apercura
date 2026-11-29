@@ -8,7 +8,8 @@ import { ids } from "./structured-data";
  *
  * The author is the editorial team, an `Organization`, never a person: no named author writes
  * or reviews the guides, and none is invented. The publisher is the site's organization
- * (the `@id` the home page describes). Each official source is a `citation`.
+ * (the `@id` the home page describes), referred to by its `@id`: the guide's graph prints that
+ * node whole, logo included, never a partial copy of it. Each official source is a `citation`.
  */
 
 /** Fragment identifiers of a guide's entities. */
@@ -35,7 +36,6 @@ export type ArticleInput = {
 	section: string;
 	/** The editorial team's name and the page that says who publishes the site. */
 	editorialTeam: { name: string; url: string };
-	publisherName: string;
 	citations: readonly { name: string; url: string; publisher: string }[];
 	wordCount?: number;
 };
@@ -47,12 +47,6 @@ export function articleJsonLd(input: ArticleInput): Article {
 		name: input.editorialTeam.name,
 		url: input.editorialTeam.url,
 		parentOrganization: { "@id": ids.organization(input.origin) },
-	};
-	const publisher: Organization = {
-		"@type": "Organization",
-		"@id": ids.organization(input.origin),
-		name: input.publisherName,
-		url: `${input.origin}/`,
 	};
 	const citations: CreativeWork[] = input.citations.map((citation) => ({
 		"@type": "WebPage",
@@ -78,7 +72,7 @@ export function articleJsonLd(input: ArticleInput): Article {
 		},
 		articleSection: input.section,
 		author: team,
-		publisher,
+		publisher: { "@id": ids.organization(input.origin) },
 		isAccessibleForFree: true,
 		citation: citations,
 		...(input.wordCount ? { wordCount: input.wordCount } : {}),

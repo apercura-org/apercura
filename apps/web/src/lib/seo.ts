@@ -321,12 +321,12 @@ export function withoutBrand(title: string): string {
 
 /**
  * A title from the most to the least detailed candidate: the first that fits
- * TITLE_MAX, else the shortest. Titles are never cut mid-word.
+ * TITLE_MAX, else the shortest, cut at a word boundary (`fitText`) when even
+ * that one is too long (a very long name).
  */
 export function pickTitle(candidates: readonly string[]): string {
-	return (
-		candidates.find((candidate) => candidate.length <= TITLE_MAX) ??
-		[...candidates].sort((a, b) => a.length - b.length)[0] ??
-		BRAND
-	);
+	const fitting = candidates.find((candidate) => candidate.length <= TITLE_MAX);
+	if (fitting !== undefined) return fitting;
+	const shortest = [...candidates].sort((a, b) => a.length - b.length)[0];
+	return shortest === undefined ? BRAND : fitText([shortest], TITLE_MAX);
 }

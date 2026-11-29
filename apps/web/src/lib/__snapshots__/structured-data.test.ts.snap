@@ -11,9 +11,6 @@ exports[`page entities > builds a listing page: CollectionPage, breadcrumb and a
         "@id": "https://apercura.example/medecin-generaliste/75-paris/2#breadcrumb",
       },
       "inLanguage": "fr-FR",
-      "isPartOf": {
-        "@id": "https://apercura.example/#website",
-      },
       "mainEntity": {
         "@id": "https://apercura.example/medecin-generaliste/75-paris/2#list",
       },
