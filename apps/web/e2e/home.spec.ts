@@ -46,6 +46,11 @@ for (const path of HOMES) {
 	test(`${path} prints the home's sections in order, with no axe violations`, async ({ page }) => {
 		await page.goto(path);
 		await expect(page.locator("main h1")).toBeVisible();
+		// The hero band (#211): the title, the search bar, and the most common listings as links.
+		const hero = page.locator("main .surface-hero");
+		await expect(hero.locator("h1")).toHaveCount(1);
+		await expect(hero.locator("search form[data-hero]")).toHaveCount(1);
+		await expect(hero.locator("ul[aria-label] a").first()).toBeVisible();
 		await expect(page.locator("main h2")).toHaveCount(SECTIONS.length);
 		expect(
 			await page.locator("main h2").evaluateAll((items) => items.map((item) => item.id)),

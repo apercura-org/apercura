@@ -1,4 +1,4 @@
-import { BrandLogo } from "@apercura/ui";
+import { BrandLogo, buttonClass } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { CATALOG_LANGUAGES, marketOf } from "~/i18n/locales";
 import { type Href, Link } from "~/i18n/navigation";
@@ -13,8 +13,8 @@ interface SiteHeaderProps {
 	href: Href;
 }
 
-const navLink =
-	"inline-flex min-h-11 items-center rounded-field px-2.5 text-meta font-medium text-ink no-underline decoration-1 underline-offset-[0.3em] hover:underline";
+/** "Professionnels de santé": a quiet button, Astryx's secondary (its neutral fill), 44 px. */
+const navLink = `${buttonClass("ink")} px-2.5 text-meta no-underline sm:px-3.5`;
 
 /**
  * The head of the form: the logo (to the market's home), navigation, then the country and the
@@ -41,9 +41,11 @@ export async function SiteHeader({ locale, href }: SiteHeaderProps) {
 					aria-label={t("homeLink")}
 					className="-ms-1 me-auto inline-flex min-h-11 items-center rounded-field px-1 text-ink no-underline"
 				>
-					<BrandLogo height={24} />
+					{/* Slightly larger from 640 px; on a phone it leaves room for the button beside it. */}
+					<BrandLogo height={26} className="sm:hidden" />
+					<BrandLogo height={28} className="max-sm:hidden" />
 				</Link>
-				<nav aria-label={t("navLabel")} className="-me-2.5 sm:me-0">
+				<nav aria-label={t("navLabel")} className="sm:me-1">
 					<Link href={isPro ? "/" : "/pro"} className={navLink}>
 						{isPro ? t("navPatients") : t("navPro")}
 					</Link>

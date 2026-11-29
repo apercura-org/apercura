@@ -15,7 +15,7 @@
  * variables, declared in `theme.css`; `tokens.test.ts` checks the aliases and the contrast pairs
  * against the built output.
  */
-import { themePalette } from "@astryxdesign/core/palette";
+import { generateTonalPalette, themePalette } from "@astryxdesign/core/palette";
 import { defineTheme } from "@astryxdesign/core/theme";
 import { neutralTheme } from "@astryxdesign/theme-neutral";
 
@@ -32,6 +32,32 @@ const generated = themePalette({
 	danger: "#b33736",
 	recipe: "astryx-oklch-v2",
 });
+
+/**
+ * A tonal ramp of one of the theme's seeds, the one `themePalette` draws its roles from: the
+ * accent's stop 85 is the light accent wash and its dark stop 30 the dark one; the neutral's dark
+ * stop 15 is the dark surface and 10 the dark page body. The hero band takes its steps from
+ * them, so it holds no hand-picked colour.
+ */
+function ramp(seed: string, kind: "chromatic" | "neutral") {
+	const candidate = generateTonalPalette({
+		recipe: "astryx-oklch-v2",
+		families: [{ id: "family", seed, kind }],
+		neutralProfile: "custom",
+		modeStrategy: "light-and-dark",
+	});
+	const family = candidate.palette.family as {
+		light: Record<string, string>;
+		dark: Record<string, string>;
+	};
+	return (mode: "light" | "dark", stop: number) => {
+		const value = family[mode][String(stop)];
+		if (!value) throw new Error(`The ${seed} ramp has no ${mode} stop ${stop}`);
+		return value;
+	};
+}
+const accentRamp = ramp("#0f6e63", "chromatic");
+const neutralRamp = ramp("#6b6f78", "neutral");
 
 /**
  * The palette also lifts secondary text, in the dark mode, on the tinted parts of a few
@@ -81,6 +107,32 @@ export const apercuraTheme = defineTheme({
 		"--focus-outline-width": "3px",
 		"--focus-outline-offset": "2px",
 		"--focus-outline-color": "var(--focus-ring, var(--color-accent))",
+	},
+	/*
+	 * Apercura's own roles, beside Astryx's: the hero band of the homes and the specialty hubs
+	 * (DESIGN.md, "Layout"). `tokens.test.ts` checks the pairs.
+	 *
+	 * Light: a deep teal ground from the accent ramp, white type on it (`--color-on-dark`), a pale
+	 * teal for its quiet print, and the white search bar raised on it.
+	 * Dark: no green ground. The band is a neutral surface one step lighter than the page's, with
+	 * a faint teal glow from the top and a hairline under it; its quiet print is a light grey. The
+	 * search bar is raised one step further, with a clear edge and its own lighter hint colour.
+	 * The teal lives in the actions: the search button, the quick links' edges, the focus ring.
+	 */
+	localTokens: {
+		"--color-background-hero": [accentRamp("light", 25), neutralRamp("dark", 20)],
+		"--color-text-on-hero-secondary": [accentRamp("light", 90), neutralRamp("dark", 80)],
+		// The glow from the top of the band (dark only): the accent at 14 % alpha.
+		"--color-hero-glow": ["transparent", `${accentRamp("dark", 70)}24`],
+		// The hairline under the band (dark only), where it meets the page.
+		"--color-border-hero": ["transparent", "var(--color-border)"],
+		// The quick links' edges: the pale teal at 45 % on the light band, the accent in dark.
+		"--color-border-hero-pill": [`${accentRamp("light", 90)}73`, accentRamp("dark", 70)],
+		// The search bar: the white surface in light; in dark, raised a step above the band.
+		"--color-background-hero-bar": [neutralRamp("light", 100), neutralRamp("dark", 25)],
+		"--color-border-hero-bar": ["transparent", neutralRamp("dark", 60)],
+		// The bar's hints and icons: the secondary grey in light, a lighter one on the raised bar.
+		"--color-text-hero-bar-secondary": [neutralRamp("light", 30), neutralRamp("dark", 70)],
 	},
 	components: {
 		/*

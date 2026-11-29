@@ -102,9 +102,24 @@
 	"HomePage": {
 		"title": "Leidke Eestis haigla, perearst, hambaarst või apteek",
 		"hook": "Igal Terviseameti tegevusloaga tervishoiuteenuse osutajal ja igal üldapteegil on juba leht.",
+		"figure": "{count, plural, one {# leht, kõigile tasuta.} other {# lehte, kõigile tasuta.}}",
+		"quickAccess": "Kiirlingid",
 		"specimen": {
-			"heading": "Igal teenuseosutajal on juba leht",
 			"intro": "Nii näeb välja leht, mille riiklikud registrid on täitnud enne, kui teenuseosutaja selle üle võtab: teadaolevad väljad on täidetud, ülejäänute juures on selgelt öeldud, et andmed puuduvad."
+		},
+		"howItWorks": {
+			"heading": "Kuidas see töötab",
+			"search": {
+				"title": "Otsige",
+				"body": "Sisestage nimi või see, mida otsite, ning linn või postiindeks."
+			},
+			"page": {
+				"title": "Vaadake lehte"
+			},
+			"contact": {
+				"title": "Helistage või broneerige",
+				"body": "Helistage otse lehelt või broneerige veebis, kus see on võimalik."
+			}
 		},
 		"pillarsHeading": "Mida Apercura lubab",
 		"columns": {

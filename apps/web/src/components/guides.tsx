@@ -1,9 +1,11 @@
+import { BookIcon } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { formatGuideDate } from "~/lib/guides/format";
 import type { Guide, GuideHeading, GuideSource } from "~/lib/guides/guide";
+import { iconWell, tileClass } from "./home-tiles";
 
 const titleLink = "link inline-flex min-h-11 items-center type-subtitle";
 
@@ -128,9 +130,12 @@ export async function GuideSources({
 export async function RelatedGuides({
 	locale,
 	guides,
+	tiles = false,
 }: {
 	locale: Locale;
 	guides: readonly Guide[];
+	/** A row of tiles (a book icon and the title), as a specialty hub prints them. */
+	tiles?: boolean;
 }) {
 	if (guides.length === 0 || marketOf(locale) !== "FR") return null;
 	const t = await getTranslations({ locale, namespace: "Guides" });
@@ -139,22 +144,46 @@ export async function RelatedGuides({
 			<h2 id="related-guides-heading" className="type-title text-ink">
 				{t("relatedHeading")}
 			</h2>
-			<ul className="flex flex-col">
-				{guides.map((guide) => (
-					<li key={guide.slug}>
-						<a
-							lang={locale === "fr" ? undefined : "fr"}
-							href={getPathname({
-								href: { pathname: "/guides/[slug]", params: { slug: guide.slug } },
-								locale,
-							})}
-							className="link inline-flex min-h-11 items-center text-body"
-						>
-							{guide.shortTitle ?? guide.title}
-						</a>
-					</li>
-				))}
-			</ul>
+			{tiles ? (
+				<ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+					{guides.map((guide) => (
+						<li key={guide.slug}>
+							<a
+								lang={locale === "fr" ? undefined : "fr"}
+								href={getPathname({
+									href: { pathname: "/guides/[slug]", params: { slug: guide.slug } },
+									locale,
+								})}
+								className={`${tileClass} group flex h-full min-h-16 items-center gap-3 p-3 text-ink no-underline`}
+							>
+								<span className={`${iconWell} group-hover:bg-paper`}>
+									<BookIcon className="size-6" />
+								</span>
+								<span className="text-body font-medium leading-snug group-hover:underline">
+									{guide.shortTitle ?? guide.title}
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			) : (
+				<ul className="flex flex-col">
+					{guides.map((guide) => (
+						<li key={guide.slug}>
+							<a
+								lang={locale === "fr" ? undefined : "fr"}
+								href={getPathname({
+									href: { pathname: "/guides/[slug]", params: { slug: guide.slug } },
+									locale,
+								})}
+								className="link inline-flex min-h-11 items-center text-body"
+							>
+								{guide.shortTitle ?? guide.title}
+							</a>
+						</li>
+					))}
+				</ul>
+			)}
 		</section>
 	);
 }

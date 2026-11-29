@@ -37,6 +37,18 @@
 	/* Red is for errors only: the text-safe error ink, and its wash. */
 	--color-error: var(--color-text-error);
 	--color-error-tint: var(--color-error-muted);
+	/*
+	 * The hero band (homes, specialty hubs): its ground (deep teal in light, a raised neutral in
+	 * dark), the white type on it, its quiet print (and the edge of its quiet controls), its quick
+	 * links' edge; its search bar's surface, edge (dark only) and hints.
+	 */
+	--color-hero: var(--color-background-hero);
+	--color-on-hero: var(--color-on-dark);
+	--color-on-hero-muted: var(--color-text-on-hero-secondary);
+	--color-hero-pill-edge: var(--color-border-hero-pill);
+	--color-hero-bar: var(--color-background-hero-bar);
+	--color-hero-bar-edge: var(--color-border-hero-bar);
+	--color-hero-bar-muted: var(--color-text-hero-bar-secondary);
 
 	/*
 	 * One family, Allo. The app loads it and names its faces in `--font-allo` and
@@ -60,6 +72,8 @@
 	/* What floats over the page (popovers, menus, dialogs) takes Astryx's highest elevation. */
 	--shadow-*: initial;
 	--shadow-overlay: var(--shadow-high);
+	/* The hero's search bar, the one raised element of a page: Astryx's medium elevation. */
+	--shadow-raised: var(--shadow-med);
 	--inset-shadow-*: initial;
 	--drop-shadow-*: initial;
 }
@@ -155,6 +169,20 @@
 	--focus-ring: var(--color-stamp);
 	background-color: var(--color-paper);
 	color: var(--color-ink);
+}
+
+/*
+ * The hero band (DESIGN.md, "Layout"): white type and a white focus ring on its ground, the deep
+ * teal in light; in dark a raised neutral with a faint teal glow from the top (the glow's colour
+ * is transparent in light) and a hairline where it meets the page. What sits on the band's own
+ * search bar sets the ring back to the accent.
+ */
+@utility surface-hero {
+	--focus-ring: var(--color-on-dark);
+	background-color: var(--color-background-hero);
+	background-image: radial-gradient(120% 100% at 50% -30%, var(--color-hero-glow), transparent 70%);
+	border-bottom: 1px solid var(--color-border-hero);
+	color: var(--color-on-dark);
 }
 
 /*

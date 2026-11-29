@@ -108,9 +108,24 @@
 	"HomePage": {
 		"title": "Atrodiet ģimenes ārstu, slimnīcu vai aptieku Latvijā",
 		"hook": "Slimnīcām, aptiekām un ģimenes ārstu praksēm, kuru adrese ir publicēta atvērtajos datos, jau ir sava lapa.",
+		"figure": "{count, plural, zero {# lapu, bez maksas visiem.} one {# lapa, bez maksas visiem.} other {# lapas, bez maksas visiem.}}",
+		"quickAccess": "Ātrā piekļuve",
 		"specimen": {
-			"heading": "Katrai iestādei jau ir sava lapa",
 			"intro": "Šādi izskatās lapa, ko aizpilda atvērtie dati, pirms iestāde to pārņem: zināmie lauki ir aizpildīti, pie pārējiem skaidri norādīts, ka dati nav sniegti."
+		},
+		"howItWorks": {
+			"heading": "Kā tas darbojas",
+			"search": {
+				"title": "Meklējiet",
+				"body": "Ierakstiet nosaukumu vai to, ko meklējat, un vietu vai pasta indeksu."
+			},
+			"page": {
+				"title": "Apskatiet lapu"
+			},
+			"contact": {
+				"title": "Zvaniet vai piesakieties",
+				"body": "Zvaniet tieši no lapas vai piesakieties tiešsaistē, kur tas ir iespējams."
+			}
 		},
 		"pillarsHeading": "Ko Apercura apņemas",
 		"columns": {

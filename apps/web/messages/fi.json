@@ -102,9 +102,24 @@
 	"HomePage": {
 		"title": "Löydä terveysasema, sairaala, hammashoitola tai neuvola Suomessa",
 		"hook": "Jokaisella Suomi.fi-palvelutietovarannossa kuvatulla julkisella terveyspalvelupaikalla on jo sivu.",
+		"figure": "{count, plural, one {# sivu, maksutta kaikille.} other {# sivua, maksutta kaikille.}}",
+		"quickAccess": "Pikalinkit",
 		"specimen": {
-			"heading": "Jokaisella palvelupaikalla on jo sivu",
 			"intro": "Tältä näyttää sivu, jonka valtakunnallinen tietovaranto on täyttänyt ennen kuin järjestäjä ottaa sen haltuun: tunnetut kentät on täytetty, ja muiden kohdalla sanotaan selvästi, ettei tietoa ole annettu."
+		},
+		"howItWorks": {
+			"heading": "Näin se toimii",
+			"search": {
+				"title": "Hae",
+				"body": "Kirjoita nimi tai mitä etsit sekä paikkakunta tai postinumero."
+			},
+			"page": {
+				"title": "Katso sivu"
+			},
+			"contact": {
+				"title": "Soita tai varaa",
+				"body": "Soita suoraan sivulta tai varaa verkossa, jos se on mahdollista."
+			}
 		},
 		"pillarsHeading": "Mihin Apercura sitoutuu",
 		"columns": {

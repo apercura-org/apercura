@@ -93,6 +93,8 @@ export function DeferredSearchForm({
 	idPrefix,
 	popular,
 	compact,
+	hero,
+	fixedWho,
 	children,
 }: {
 	idPrefix: string;
@@ -100,6 +102,10 @@ export function DeferredSearchForm({
 	popular?: readonly PopularListing[];
 	/** The tighter search bar over the results. */
 	compact?: boolean;
+	/** The homes' joined, raised bar on the hero band. */
+	hero?: boolean;
+	/** A specialty hub's search: its specialty, sent as `quoi`; only "Où ?" is asked. */
+	fixedWho?: string;
 	/** The plain form shown until the interactive one is loaded. */
 	children: ReactNode;
 }) {
@@ -164,6 +170,8 @@ export function DeferredSearchForm({
 			typed={carried.current?.typed}
 			popular={popular}
 			compact={compact}
+			hero={hero}
+			fixedWho={fixedWho}
 		/>
 	);
 }

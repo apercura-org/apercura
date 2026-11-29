@@ -271,6 +271,91 @@ describe.each(MODES)("contrast of the server-drawn controls (%s)", (_name, mode)
 	});
 });
 
+/**
+ * The hero band of the homes and the specialty hubs (DESIGN.md, "Layout"): its type and quiet
+ * print on its ground (the deep teal in light; in dark a raised neutral, checked also under the
+ * strongest point of its teal glow), the focus ring and the quiet controls' edges on it, the
+ * quick links, and its search bar: the bar against the band, and the text, hints and focus ring
+ * on the bar.
+ */
+const glow = (mode: Mode) =>
+	mode === 0 ? color("hero", 0) : composite(built("--color-hero-glow", 1), color("hero", 1));
+
+const HERO_PAIRS: Array<[string, (mode: Mode) => [string, string], number]> = [
+	["title and figures on the band", (mode) => [color("on-hero", mode), color("hero", mode)], 4.5],
+	["title and figures under the glow", (mode) => [color("on-hero", mode), glow(mode)], 4.5],
+	["quiet print on the band", (mode) => [color("on-hero-muted", mode), color("hero", mode)], 4.5],
+	["quiet print under the glow", (mode) => [color("on-hero-muted", mode), glow(mode)], 4.5],
+	["focus ring on the band", (mode) => [color("on-hero", mode), color("hero", mode)], 3],
+	[
+		"edge of the quiet controls (country) on the band",
+		(mode) => [color("on-hero-muted", mode), color("hero", mode)],
+		3,
+	],
+	["quick link text on the band", (mode) => [color("on-hero", mode), color("hero", mode)], 4.5],
+	[
+		"quick link, hovered",
+		(mode) => [color("on-hero", mode), mixSrgb(color("hero", mode), color("on-hero", mode), 0.12)],
+		4.5,
+	],
+	[
+		"search bar against the band (its surface in light, its edge in dark)",
+		(mode) => [mode === 0 ? color("hero-bar", 0) : color("hero-bar-edge", 1), color("hero", mode)],
+		3,
+	],
+	["text typed in the search bar", (mode) => [color("ink", mode), color("hero-bar", mode)], 4.5],
+	[
+		"hints and icons of the search bar",
+		(mode) => [color("hero-bar-muted", mode), color("hero-bar", mode)],
+		4.5,
+	],
+	[
+		"search bar's focus ring (the accent) on its surface",
+		(mode) => [color("stamp", mode), color("hero-bar", mode)],
+		3,
+	],
+];
+
+describe.each(MODES)("contrast on the hero band (%s)", (_name, mode) => {
+	it.each(HERO_PAIRS)("%s ≥ %s:1", (_label, pair, minimum) => {
+		const [foreground, background] = pair(mode);
+		expect(contrastRatio(foreground, background)).toBeGreaterThanOrEqual(minimum);
+	});
+});
+
+describe("the hero band's grounds", () => {
+	it("is a deep teal in light, darker than the accent", () => {
+		expect(relativeLuminance(color("hero", 0))).toBeLessThan(relativeLuminance(color("stamp", 0)));
+		const { r, g } = parseColor(color("hero", 0));
+		expect(g).toBeGreaterThan(r);
+	});
+
+	it("is a neutral one step above the page in dark, the bar a step above it, with an edge", () => {
+		const hero = parseColor(color("hero", 1));
+		// A neutral: no channel more than a few percent from the others (no green ground).
+		expect(Math.max(hero.r, hero.g, hero.b) - Math.min(hero.r, hero.g, hero.b)).toBeLessThan(0.04);
+		expect(relativeLuminance(color("hero", 1))).toBeGreaterThan(
+			relativeLuminance(color("paper", 1)),
+		);
+		expect(relativeLuminance(color("hero-bar", 1))).toBeGreaterThan(
+			relativeLuminance(color("hero", 1)),
+		);
+		expect(contrastRatio(color("hero-bar-edge", 1), color("hero-bar", 1))).toBeGreaterThanOrEqual(
+			3,
+		);
+		// The glow and the hairline are the dark band's only: transparent in light.
+		expect(builtTokens.get("--color-hero-glow")).toMatch(
+			/^light-dark\(transparent, #[0-9a-f]{8}\)$/,
+		);
+		expect(builtTokens.get("--color-border-hero-bar")).toMatch(/^light-dark\(transparent, /);
+	});
+
+	it("draws the quick links' edge in the accent in dark, at 3:1 on the band", () => {
+		expect(color("hero-pill-edge", 1)).toBe(color("stamp", 1));
+		expect(contrastRatio(color("hero-pill-edge", 1), color("hero", 1))).toBeGreaterThanOrEqual(3);
+	});
+});
+
 describe("the two modes", () => {
 	it("keeps a white surface in the light mode and a dark ground with light ink in the dark", () => {
 		expect(color("paper", 0)).toBe("#ffffff");

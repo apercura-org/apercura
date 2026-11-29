@@ -106,7 +106,8 @@ test("home search, results and an unclaimed practitioner page read in order", as
 		"button, Chercher",
 		"heading, Par spécialité, level 2",
 		"link, Annuaire par lieu",
-		"heading, Chaque professionnel a déjà sa page, level 2",
+		"heading, Comment ça marche, level 2",
+		"heading, Cherchez, level 3",
 		// The sample stamp is labelled as fictitious before anything else is read.
 		"figure, Exemple fictif",
 		"Page non réclamée",

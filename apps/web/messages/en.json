@@ -108,9 +108,24 @@
 	"HomePage": {
 		"title": "Find a health practitioner in France",
 		"hook": "Every doctor, dentist, midwife and self-employed nurse already has a page.",
+		"figure": "{count, plural, one {# page, free for everyone.} other {# pages, free for everyone.}}",
+		"quickAccess": "Quick access",
 		"specimen": {
-			"heading": "Every practitioner already has a page",
 			"intro": "This is a page as the national register fills it, before the practitioner claims it: known fields are filled, the others say plainly that they are not provided."
+		},
+		"howItWorks": {
+			"heading": "How it works",
+			"search": {
+				"title": "Search",
+				"body": "Type a name or what you need, and a town or a postcode."
+			},
+			"page": {
+				"title": "Read the page"
+			},
+			"contact": {
+				"title": "Call or book",
+				"body": "Call straight from the page, or book online where it is offered."
+			}
 		},
 		"pillarsHeading": "What Apercura commits to",
 		"columns": {
@@ -395,6 +410,7 @@
 			"feedback": "Loading and empty states",
 			"form": "Form validation",
 			"domain": "Domain components",
+			"home": "Home page",
 			"booklet": "Sample booklet page"
 		},
 		"palette": {

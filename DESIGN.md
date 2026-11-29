@@ -14,7 +14,7 @@ Every registered practitioner already has a page, filled in from the national re
 
 Astryx draws the interface: density, surfaces, cards, elevation, control states. Apercura adds only its brand: the teal accent, the Allo typeface, the practitioner stamp, the seal, and its honesty conventions. When Astryx already has an answer, we use it as it comes.
 
-Apercura is a public-interest project, not a government service: no Marianne, no tricolour, no DSFR component. It does not imitate Doctolib: no bright blue, no cards over stock photos, no ratings.
+Apercura is a public-interest project, not a government service: no Marianne, no tricolour, no DSFR component. It borrows what makes appointment apps easy (a search up front, quick ways in by specialty) and rejects the rest: no bright blue, no ratings or reviews, no paid ranking, no stock photos of people, no ads.
 
 **Status.** The code is moving to this system over several PRs: the theme first, then thin component wrappers, tables, links and buttons, the page structure on Astryx's layout primitives, and the pro area and the booking flow last. Where the code and this file disagree, this file says where the code is going.
 
@@ -71,24 +71,35 @@ The symbol ("Pin a") is a round tile with one sharp corner, a map pin tipped ont
 ## Layout
 
 - One centred column, `max-width: 72rem`, on one ground: the surface (white, deep graphite in dark). No card per section: whitespace and a heading set sections apart, never boxes or rules.
+- **The hero band, on the homes and the specialty hubs only** (the market homes, the international `/`, a market's specialty hubs such as `/fr/medecin-generaliste`). One band per page, full width, breaking out of the column (`apps/web/src/components/hero-band.tsx`; the hubs' is `compact`, with less padding and the headline size). White type (`--color-on-dark`), its quiet print in `--color-text-on-hero-secondary`, and the focus ring white on it. Its search bar is the one element with a soft elevation of its own (Astryx's `--shadow-med`). The colours come from the theme's own ramps (`apercura.ts`, `localTokens`) and are checked in `tokens.test.ts`. No other page has a band.
+  - **Light**: the deep teal of `--color-background-hero` (a deep step of the accent's ramp), the search bar white.
+  - **Dark**: no green ground. The band is a neutral surface one step lighter than the page (the neutral ramp), with a faint teal glow from the top (`--color-hero-glow`, the accent at 14 % alpha: the one gradient allowed) and a hairline where it meets the page. The search bar is raised one step further (`--color-background-hero-bar`) with a clear edge (`--color-border-hero-bar`) and its own lighter hints (`--color-text-hero-bar-secondary`). The teal lives in the actions: the search button, the quick links' edges, the focus ring.
 - **Rhythm** (`apps/web/src/lib/rhythm.ts`), on Astryx's 4 px spacing scale: 8 within a group, 16 between related items, 24 to 32 between blocks, 48 to 64 between sections. A heading sits closer to its content than a section to the next. One left edge: the column's gutters.
 - **Type** carries the hierarchy, in few sizes: the page title, the section title, 18 px body, small muted print.
 - The shell (header, footer, pro area) is built from Astryx's layout primitives (`Layout`, `LayoutHeader`, `LayoutContent`, `LayoutFooter`, `TopNav`), not hand-made boxes.
 - **The pro area** (`apps/web/src/components/pro/pro-shell.tsx`): the header (logo, sign out), then its navigation beside the page from 1024 px and under a "Menu" disclosure below. The navigation is Astryx's `SideNav` drawn by the server (`nav-item`, `nav-heading`): its groups of links, the current page on Astryx's selected fill, never the accent. Astryx's own `SideNav` shares its layer runtime with the booking panel's drawer, and printing it in the pro area splits the patients' booking bundle. Each view has one accent button, the practitioner's next step (open booking, publish the page, send the invitation); sections are a heading and one line, set apart by whitespace; dense data is a table; dialogs and the week grid are the only containers.
-- The header holds the logo, "Professionnels de santé", then the country menu and the language menu: two separate choices, the market and the language. On a phone the two menus take a second row.
+- The header holds the logo (28 px high), "Professionnels de santé" as a quiet button (Astryx's ghost button, 44 px), then the country menu and the language menu: two separate choices, the market and the language. On a phone the two menus take a second row.
 - Every target is at least 44 px (52 px for large controls such as the search); the layout survives 400 % zoom.
 
 ### Page patterns
 
 - **Practitioner page.** The stamp, then the next step first: the page's one contained block (a card with a border, no shadow), sticky in the side column from 1024 px. Then the places of practice, unboxed: name, address, the phone as a `tel:` link, the establishment, one quiet "Itinéraire" menu (three plain links without JavaScript) and a small map. Then the facts, label over value, spaced, not ruled, with one consolidated sources note under them. Then one quiet line for the practitioner ("C’est vous ? Revendiquer cette page") and small muted links. Related pages are plain link lists.
-- **Every page** opens on one frame (`apps/web/src/components/page-frame.tsx`): the trail, the page title and its lead, then the sections on the page rhythm, with no band and no rule. A section is its heading, one line saying what follows, then its content (`PageSection`).
+- **Every page** opens on one frame (`apps/web/src/components/page-frame.tsx`): the trail, the page title and its lead, then the sections on the page rhythm, with no band and no rule (the homes and the specialty hubs open on their hero band instead). A section is its heading, one line saying what follows, then its content (`PageSection`).
 - **Listing.** Narrowing first: the places of the listing at the top, the first few as links with their counts and the rest behind a disclosure that works without JavaScript. Then the results as list items (`apps/web/src/components/results.tsx`): the name as the link and the profession, the place (its name, its address) under it, and its next action (call, the establishment, booking) on the right from 768 px and under the place on a phone. Then the pager (previous, next and the page numbers, 44 px targets), the figures, the establishments. Search results use the same list items.
-- **Home.** One template for every market (`apps/web/src/app/[locale]/page.tsx`). The title, one line, and the search: the page's one contained block. Then a short set of specialities as plain links, the rest behind a disclosure, and the directory by place. One sample stamp beside what every page is, the commitments as a plain list, the registry figures on one line with their source and date, one line for practitioners. A section with nothing to show is left out, heading and all.
+- **Home.** One template for every market (`apps/web/src/app/[locale]/page.tsx`, `apps/web/src/components/home-sections.tsx`), a product landing page:
+  - **The hero band**: the title, a lead with the market's real page count (from the cached overview), the search as one joined bar ("Qui ?" | "Où ?" | "Chercher", leading icons, the `hero` variant of the search), the country and "Autour de moi" as quiet controls under it, then a row of pill links to the six most common listings.
+  - **By specialty**: tiles (a line icon per kind of care, the label, the count), eight shown and the rest behind a disclosure that works without JavaScript; then the largest places as a compact multi-column list and the directory by place.
+  - **How it works**: three numbered steps beside the sample stamp.
+  - **The commitments** as a row of icon, title and text; **the figures** as large numbers with their source and date.
+  - **The pro band**: a closing tinted panel (the muted ground) with a short pitch and a secondary button, never the accent: the hero's "Chercher" is the page's one accent action. On the muted band the button stands on the plain surface with the emphasised edge, so it does not fade into it.
+  - A section with nothing to show is left out, heading and all.
+- **Specialty hub.** The market-wide listing hub (`apps/web/src/app/[locale]/[specialite]/page.tsx`), shared by every market, in the home's language and shorter: the compact hero band (the trail, the listing's care-kind icon, the title, the count lead, and the search scoped to the listing: the joined bar with "Où ?" and the button only, the listing sent as `quoi` by the plain GET form, "near me" under it); the departments (or regions) as tiles with their counts, the largest first, closed by a tile to the directory by place; the facts as large numbers in a row; the guides as a row of tiles; the market's other listings as pills.
+- **Pills and tiles, on the homes and the specialty hubs only.** Pill links (Astryx's full radius) give quick access to the most common listings; tiles (the container radius, the border, no shadow) draw the specialty grid and the international home's country list. A tile is one link (or one link and its language links), never a card of actions.
 
 ## Elevation and shape
 
-- **Astryx's elevation scale.** Overlays (menus, dialogs) take the theme's shadows. The one contained block of a page is a card with a border and no shadow. Nothing invents its own shadow.
-- **At most one container per page**: the next step on a practitioner's page, the search on the home. Everything else is separated by whitespace. A result in search or a listing is a list item.
+- **Astryx's elevation scale.** Overlays (menus, dialogs) take the theme's shadows. The one contained block of a page is a card with a border and no shadow. The hero's search bar is the one exception, on Astryx's medium elevation. Nothing invents its own shadow.
+- **At most one container per page**: the next step on a practitioner's page. The homes and the specialty hubs have their hero band (the homes also their pro band), and tiles for their specialties, places, guides or countries. Everything else is separated by whitespace. A result in search or a listing is a list item.
 - **Dense data is rows**: a table (`DataTable` on public pages, Astryx `Table` in the pro area) or a `List`, never a grid of cards.
 - **Corners** come from the theme's radii. The stamp keeps its own.
 
@@ -155,14 +166,16 @@ WCAG 2.2 AA and RGAA 4.1 in both themes.
 
 **Don't**
 
-- Don't use the Marianne typeface, the tricolour, DSFR components or any state emblem, and don't imitate Doctolib.
+- Don't use the Marianne typeface, the tricolour, DSFR components or any state emblem.
+- Don't use bright blue, ratings or reviews, paid ranking, stock photos of people, or ads.
+- Don't add a band anywhere but the hero of the homes and the specialty hubs and the homes' pro band, or a shadow anywhere but overlays and the hero's search bar.
 - Don't repaint Astryx components with custom recipes or `className` overrides of their look.
 - Don't copy token values outside `packages/ui/src/astryx/apercura.ts`.
 - Don't wrap dense rows in cards.
 - Don't give the practitioner's actions the accent on a patient page, or use the accent for mere selection.
 - Don't redraw, recolour or stretch the logo.
 - Don't add a second family, capitals for emphasis, tracked-out labels, or a kicker above a heading.
-- Don't add gradients or glass.
+- Don't add gradients or glass. The dark hero's faint teal glow is the one exception.
 - Don't add ratings, or anything that ranks practitioners.
 - Don't invent figures.
 - Don't read the theme on the server or make a public page dynamic for it.

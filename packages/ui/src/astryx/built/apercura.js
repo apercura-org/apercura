@@ -227,10 +227,26 @@ export const apercuraTheme = {
     "--focus-outline-offset": "2px"
   },
   localTokens: {
-    "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)"
+    "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)",
+    "--color-background-hero": "light-dark(#00463e, #2e3036)",
+    "--color-text-on-hero-secondary": "light-dark(#c1ede5, #c4c6cb)",
+    "--color-hero-glow": "light-dark(transparent, #68bdb024)",
+    "--color-border-hero": "light-dark(transparent, var(--color-border))",
+    "--color-border-hero-pill": "light-dark(#c1ede573, #68bdb0)",
+    "--color-background-hero-bar": "light-dark(#ffffff, #393b41)",
+    "--color-border-hero-bar": "light-dark(transparent, #8d9199)",
+    "--color-text-hero-bar-secondary": "light-dark(#43474e, #a8abb2)"
   },
   __localTokenOwners: {
-    "--astryx-theme-neutral-color-status-fill-accent": "neutral"
+    "--astryx-theme-neutral-color-status-fill-accent": "neutral",
+    "--color-background-hero": "apercura",
+    "--color-text-on-hero-secondary": "apercura",
+    "--color-hero-glow": "apercura",
+    "--color-border-hero": "apercura",
+    "--color-border-hero-pill": "apercura",
+    "--color-background-hero-bar": "apercura",
+    "--color-border-hero-bar": "apercura",
+    "--color-text-hero-bar-secondary": "apercura"
   },
   __localTokenLineage: ["neutral","apercura"],
   components: {

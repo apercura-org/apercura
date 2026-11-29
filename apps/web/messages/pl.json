@@ -102,9 +102,24 @@
 	"HomePage": {
 		"title": "Znajdź szpital, przychodnię lub poradnię w Polsce",
 		"hook": "Każdy szpital, każda przychodnia i każdy inny zakład leczniczy z Rejestru Podmiotów Wykonujących Działalność Leczniczą ma już swoją stronę.",
+		"figure": "{count, plural, one {# strona, bezpłatnie dla wszystkich.} few {# strony, bezpłatnie dla wszystkich.} many {# stron, bezpłatnie dla wszystkich.} other {# strony, bezpłatnie dla wszystkich.}}",
+		"quickAccess": "Szybki dostęp",
 		"specimen": {
-			"heading": "Każda placówka ma już swoją stronę",
 			"intro": "Tak wygląda strona wypełniona danymi z rejestru, zanim placówka ją przejmie: znane informacje są uzupełnione, a przy pozostałych jasno napisano, że ich brak."
+		},
+		"howItWorks": {
+			"heading": "Jak to działa",
+			"search": {
+				"title": "Wyszukaj",
+				"body": "Wpisz nazwę lub to, czego szukasz, oraz miejscowość lub kod pocztowy."
+			},
+			"page": {
+				"title": "Zobacz stronę"
+			},
+			"contact": {
+				"title": "Zadzwoń lub umów wizytę",
+				"body": "Zadzwoń bezpośrednio ze strony albo umów wizytę online, jeśli jest to możliwe."
+			}
 		},
 		"pillarsHeading": "Do czego zobowiązuje się Apercura",
 		"columns": {

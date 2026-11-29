@@ -105,9 +105,24 @@
 	"HomePage": {
 		"title": "Raskite sveikatos priežiūros įstaigą Lietuvoje",
 		"hook": "Kiekviena licencijuota ligoninė, poliklinika, klinika ir odontologijos kabinetas jau turi savo puslapį.",
+		"figure": "{count, plural, one {# puslapis, nemokamai visiems.} few {# puslapiai, nemokamai visiems.} many {# puslapio, nemokamai visiems.} other {# puslapių, nemokamai visiems.}}",
+		"quickAccess": "Greita prieiga",
 		"specimen": {
-			"heading": "Kiekviena įstaiga jau turi puslapį",
 			"intro": "Taip atrodo puslapis, užpildytas pagal licencijų registrą, kol įstaiga jo dar neperėmė: žinomi laukai užpildyti, o apie kitus aiškiai parašyta, kad duomenų nėra."
+		},
+		"howItWorks": {
+			"heading": "Kaip tai veikia",
+			"search": {
+				"title": "Ieškokite",
+				"body": "Įveskite pavadinimą ar tai, ko ieškote, ir vietovę arba pašto kodą."
+			},
+			"page": {
+				"title": "Peržiūrėkite puslapį"
+			},
+			"contact": {
+				"title": "Skambinkite arba užsiregistruokite",
+				"body": "Skambinkite tiesiai iš puslapio arba užsiregistruokite internetu, kur tai įmanoma."
+			}
 		},
 		"pillarsHeading": "Ką Apercura įsipareigoja",
 		"columns": {

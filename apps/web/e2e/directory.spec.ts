@@ -252,3 +252,47 @@ test("the home page's register figures come from the directory, nurses included"
 	// Dated with the last import, not a frozen snapshot.
 	await expect(figures.locator(`time[datetime="${importedAt}"]`)).toBeVisible();
 });
+
+test.describe("the specialty hub (#211)", () => {
+	test.use({ javaScriptEnabled: false });
+
+	test("opens on the hero band, its search scoped to the specialty, without JavaScript", async ({
+		page,
+	}) => {
+		await page.goto("/fr/medecin-generaliste");
+		const hero = page.locator("main .surface-hero");
+		await expect(hero.getByRole("heading", { level: 1 })).toHaveText(
+			"Médecin généraliste en France",
+		);
+		await expect(hero.getByRole("navigation", { name: "Vous êtes ici" })).toBeVisible();
+		// Only "Où ?": the specialty is sent as `quoi` by the plain GET form.
+		const form = hero.locator("search form");
+		await expect(form.getByRole("searchbox")).toHaveCount(1);
+		await expect(form.locator('input[type="hidden"][name="quoi"]')).toHaveValue(
+			"Médecin généraliste",
+		);
+		await form.getByLabel("Où ?").fill("Paris");
+		await form.getByRole("button", { name: "Chercher" }).click();
+		await expect(page).toHaveURL(/\/fr\/medecin-generaliste\/75-paris$/);
+	});
+
+	test("lists its departments as tiles closed by the directory, and the other specialties", async ({
+		page,
+	}) => {
+		await page.goto("/fr/medecin-generaliste");
+		const departments = page.locator('section[aria-labelledby="departments-heading"]');
+		await expect(departments.getByRole("link", { name: /^Paris \(75\)/ })).toHaveAttribute(
+			"href",
+			"/fr/medecin-generaliste/75-paris",
+		);
+		await expect(
+			departments.getByRole("link", { name: "Parcourir l’annuaire par lieu" }),
+		).toHaveAttribute("href", "/fr/annuaire");
+		const others = page.locator('section[aria-labelledby="other-listings-heading"]');
+		await expect(others.getByRole("link", { name: "Chirurgien-dentiste" })).toHaveAttribute(
+			"href",
+			"/fr/chirurgien-dentiste",
+		);
+		await expect(others.getByRole("link", { name: "Médecin généraliste" })).toHaveCount(0);
+	});
+});
