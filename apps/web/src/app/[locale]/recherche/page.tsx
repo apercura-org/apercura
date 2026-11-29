@@ -4,12 +4,11 @@ import { buttonClass, EmptyState } from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ClientIsland, SEARCH_FORM_MESSAGES } from "~/components/client-island";
+import { HomeSearch } from "~/components/home-search";
 import { PageFrame } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { ResultAction, ResultItem, ResultList } from "~/components/results";
 import { ResultsMap } from "~/components/results-map";
-import { SearchForm } from "~/components/search-form";
 import { clientEnv } from "~/env";
 import { CATALOG_LANGUAGES, type MarketCountry, marketOf, marketOfSegment } from "~/i18n/locales";
 import { Link, redirect } from "~/i18n/navigation";
@@ -20,6 +19,7 @@ import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
 import { cardTownLine } from "~/lib/practitioner-view";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
+import { whoFilter } from "~/lib/search-who";
 import {
 	type PlaceSuggestion,
 	SEARCH_PAGE_SIZE,
@@ -34,7 +34,6 @@ import {
 	placesOfQuery,
 	searchRedirect,
 } from "~/server/search-redirect";
-import { TRPCReactProvider } from "~/trpc/client";
 
 /**
  * Search is dynamic and never indexed. The page awaits its query at the top
@@ -68,9 +67,13 @@ type Outcome =
 	| { kind: "rpps_missing"; rpps: string }
 	| { kind: "unknown_place"; candidates: PlaceSuggestion[] }
 	| { kind: "ambiguous_place"; candidates: PlaceSuggestion[] }
-	| { kind: "results"; results: SearchResult[]; hasNext: boolean }
-	/** "Qui ?" names care the market does not list: said so, above any practitioner of that name. */
-	| { kind: "unlisted"; results: SearchResult[]; hasNext: boolean }
+	/** The practitioners found, and the name of the place searched, when one was. */
+	| { kind: "results"; results: SearchResult[]; hasNext: boolean; placeName: string | null }
+	/**
+	 * "Qui ?" names care the market does not list: said so, with the directory to browse, and
+	 * never practitioners whose name merely looks like the word (`whoFilter`).
+	 */
+	| { kind: "unlisted" }
 	/** The place is in a country Apercura does not cover yet ("Berlin", "Allemagne"). */
 	| { kind: "not_covered"; country: EuropeanCountry };
 
@@ -90,7 +93,7 @@ async function run(
 	if (target) redirect(target);
 	if (query.rpps && country === "FR") return { kind: "rpps_missing", rpps: query.rpps };
 	const term = query.who ? resolveSearchTerm(query.who, country) : null;
-	const listingSlug = term?.kind === "listing" ? term.slug : null;
+	const filter = whoFilter(query.who, term);
 	const wantsPlace = Boolean((query.where || query.postcode) && !query.near);
 	// A place of a country not covered yet: a country at once, a city once no market knows it.
 	const named = wantsPlace ? namedEuropeanPlace(query) : null;
@@ -109,10 +112,12 @@ async function run(
 		};
 	}
 	if (!query.who && !place && !query.near) return { kind: "start" };
+	// Care the market does not list: nobody, rather than names that look like the word.
+	if (filter === null) return { kind: "unlisted" };
 
 	const found = await searchPractitioners({
 		country,
-		...(listingSlug ? { listingSlug } : query.who ? { name: query.who } : {}),
+		...filter,
 		...(place ? { placeId: place.id } : {}),
 		...(query.near ? { near: query.near } : {}),
 		page,
@@ -124,7 +129,7 @@ async function run(
 			return { kind: "not_covered", country: typed.country };
 		}
 	}
-	return { kind: term?.kind === "unlisted" ? "unlisted" : "results", ...found };
+	return { kind: "results", ...found, placeName: place?.name ?? null };
 }
 
 /** "Où ?" as typed, with its department hint. */
@@ -152,15 +157,26 @@ export default async function SearchPage({ params, searchParams }: Props) {
 	return (
 		<PublicPage locale={locale} href="/recherche">
 			<PageFrame title={t("title")} lead={querySummary(t, query)}>
-				{/* The search again, as typed: its button is the page's one accent. */}
-				<div className="max-w-[50rem]">
-					<ClientIsland locale={locale} namespaces={SEARCH_FORM_MESSAGES}>
-						<TRPCReactProvider>
-							<SearchForm defaultWho={query.who} defaultWhere={typedWhere(query)} />
-						</TRPCReactProvider>
-					</ClientIsland>
+				{/*
+				 * The search again, as typed: its button is the page's one accent. A compact bar that
+				 * stays over the results where the window has room (`sticky-search`), loaded on first
+				 * use as on the home. It sits close to the title above it and the results under it:
+				 * one block with them, not a section of its own.
+				 */}
+				<div className="-mt-8 flex flex-col gap-6 lg:-mt-12 md:gap-8">
+					<div className="sticky-search -mx-5 bg-paper px-5 py-2 sm:-mx-8 sm:px-8">
+						<div className="max-w-[60rem]">
+							<HomeSearch
+								locale={locale}
+								idPrefix="search"
+								defaultWho={query.who}
+								defaultWhere={typedWhere(query)}
+								compact
+							/>
+						</div>
+					</div>
+					<OutcomeView locale={locale} outcome={outcome} query={query} page={page} />
 				</div>
-				<OutcomeView locale={locale} outcome={outcome} query={query} page={page} />
 			</PageFrame>
 		</PublicPage>
 	);
@@ -295,26 +311,16 @@ async function OutcomeView({
 			return <NotCovered locale={locale} country={outcome.country} />;
 		case "unlisted":
 			return (
-				<div className="flex flex-col gap-6">
-					<EmptyState
-						title={t("unlistedTitle", { who: query.who })}
-						description={
-							// Switzerland says which kinds and cantons it lists, live from the directory.
-							marketOf(locale) === "CH"
-								? (await getSwissCoverageTexts(locale)).unlisted
-								: t("unlistedBody")
-						}
-						action={browse}
-					/>
-					{outcome.results.length > 0 ? (
-						<Results
-							locale={locale}
-							outcome={{ ...outcome, kind: "results" }}
-							query={query}
-							page={page}
-						/>
-					) : null}
-				</div>
+				<EmptyState
+					title={t("unlistedTitle", { who: query.who })}
+					description={
+						// Switzerland says which kinds and cantons it lists, live from the directory.
+						marketOf(locale) === "CH"
+							? (await getSwissCoverageTexts(locale)).unlisted
+							: t("unlistedBody")
+					}
+					action={browse}
+				/>
 			);
 	}
 }
@@ -379,17 +385,28 @@ async function Results({
 			: [],
 	);
 	const step = `link ${standaloneLink} text-body font-semibold`;
+	// The count is exact on the last page; before it, at least what the pages so far hold.
+	const count = outcome.hasNext ? page * SEARCH_PAGE_SIZE : to;
+	const place = outcome.placeName ?? where;
+	const countLine = query.near
+		? t(outcome.hasNext ? "countMoreNear" : "countNear", { count })
+		: place
+			? t(outcome.hasNext ? "countMoreWhere" : "countWhere", { count, where: place })
+			: t(outcome.hasNext ? "countMore" : "count", { count });
 
 	return (
 		<section aria-labelledby="results-heading" className={rhythm.section}>
 			<div className={rhythm.group}>
 				<div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-					<h2 id="results-heading" className={sectionTitle}>
-						{t("resultsHeading")}
+					{/* The count names the section and its list; "Results" only without one. */}
+					<h2 id="results-heading" className={`${sectionTitle} tabular`}>
+						{countLine || t("resultsHeading")}
 					</h2>
-					<p className="tabular text-meta text-ink-muted">{t("range", { from, to })}</p>
+					{page > 1 || outcome.hasNext ? (
+						<p className="tabular text-meta text-ink-muted">{t("range", { from, to })}</p>
+					) : null}
 				</div>
-				<p className="max-w-[65ch] text-body text-ink">
+				<p className="max-w-[65ch] text-meta text-ink-muted">
 					{query.near ? t("orderNear") : t("orderName")}{" "}
 					{outcome.results.some((result) => result.nextFreeAt)
 						? t("bookingOpenSome")
@@ -424,7 +441,7 @@ async function Results({
 							key={result.id}
 							name={labels.personName(result)}
 							href={{ pathname: "/praticien/[slug]", params: { slug: result.slug } }}
-							occupation={occupation}
+							profession={occupation}
 							siteName={result.siteName}
 							address={address}
 							notes={[

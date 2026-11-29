@@ -11,10 +11,11 @@ import {
 import { flushSync } from "react-dom";
 import { type MarketCountry, marketOfSegment } from "~/i18n/locales";
 import { searchFormId } from "~/lib/search-form-id";
-import type { SearchFormProps } from "./search-form";
+import type { PopularListing, SearchFormProps } from "./search-form";
 
 /*
- * The home search loads its suggestions on first interaction. The combo boxes
+ * The home search, and the search bar over the results, load their suggestions on first
+ * interaction. The combo boxes
  * (React Aria), the class merger and the API client are most of the home
  * page's JavaScript, and evaluating them at load blocked the main thread for
  * longer than everything else on the page (Total Blocking Time). Until then
@@ -31,6 +32,8 @@ interface Carried {
 	where: string;
 	/** The country chosen (`pays`). */
 	market: MarketCountry | null;
+	/** The text fields whose text the visitor changed from the one printed. */
+	typed: { who: boolean; where: boolean };
 	/** The focused control, as a selector inside the form, and its text selection. */
 	focus: { selector: string; start: number | null; end: number | null } | null;
 }
@@ -40,7 +43,18 @@ const fieldValue = (form: HTMLFormElement, name: string) => {
 	return field instanceof HTMLInputElement || field instanceof HTMLSelectElement ? field.value : "";
 };
 
-function carry(form: HTMLFormElement): Carried {
+/**
+ * Whether the visitor typed in a text field: seen typing since the page ran (`typed`), or, for
+ * what was typed before (#159), its text differs from the one the page printed.
+ */
+const changed = (form: HTMLFormElement, name: string, typed: ReadonlySet<string>) => {
+	const field = form.elements.namedItem(name);
+	return (
+		field instanceof HTMLInputElement && (typed.has(name) || field.value !== field.defaultValue)
+	);
+};
+
+function carry(form: HTMLFormElement, typed: ReadonlySet<string>): Carried {
 	const active = document.activeElement;
 	let focus: Carried["focus"] = null;
 	if (active instanceof HTMLInputElement && active.name && form.contains(active)) {
@@ -62,6 +76,7 @@ function carry(form: HTMLFormElement): Carried {
 		who: fieldValue(form, "quoi"),
 		where: fieldValue(form, "ou"),
 		market: marketOfSegment(fieldValue(form, "pays")),
+		typed: { who: changed(form, "quoi", typed), where: changed(form, "ou", typed) },
 		focus,
 	};
 }
@@ -70,14 +85,21 @@ function carry(form: HTMLFormElement): Carried {
  * Prints `children` (the plain form, `BookletSearch` with the same ids and
  * classes) and, on first interaction, loads `SearchForm` and puts it in its
  * place in one synchronous commit, with the typed text, the focused control
- * and its selection carried over. Rendered on the client (a client-side
- * navigation), it waits for an interaction too.
+ * and its selection carried over: what the visitor typed in the plain form is
+ * suggested for at once, as if just typed (#159). Rendered on the client (a
+ * client-side navigation), it waits for an interaction too.
  */
 export function DeferredSearchForm({
 	idPrefix,
+	popular,
+	compact,
 	children,
 }: {
 	idPrefix: string;
+	/** The market's most common listings, suggested by an empty "Qui ?". */
+	popular?: readonly PopularListing[];
+	/** The tighter search bar over the results. */
+	compact?: boolean;
 	/** The plain form shown until the interactive one is loaded. */
 	children: ReactNode;
 }) {
@@ -89,6 +111,12 @@ export function DeferredSearchForm({
 		const form = document.getElementById(formId);
 		if (Form || !(form instanceof HTMLFormElement)) return;
 		let cancelled = false;
+		// The fields typed in while the interactive form loads, even back to their printed text.
+		const typed = new Set<string>();
+		const record = (event: Event) => {
+			if (event.target instanceof HTMLInputElement) typed.add(event.target.name);
+		};
+		form.addEventListener("input", record, { passive: true });
 		const stop = () => {
 			for (const type of INTERACTIONS) form.removeEventListener(type, start);
 		};
@@ -98,7 +126,7 @@ export function DeferredSearchForm({
 				({ default: Loaded }) => {
 					if (cancelled) return;
 					// Read and swap in the same task: nothing typed in between is lost.
-					carried.current = carry(form as HTMLFormElement);
+					carried.current = carry(form as HTMLFormElement, typed);
 					flushSync(() => setForm(() => Loaded));
 				},
 				// Offline or a failed chunk: the plain form keeps working.
@@ -110,6 +138,7 @@ export function DeferredSearchForm({
 		return () => {
 			cancelled = true;
 			stop();
+			form.removeEventListener("input", record);
 		};
 	}, [formId, Form]);
 
@@ -132,6 +161,9 @@ export function DeferredSearchForm({
 			defaultWho={carried.current?.who}
 			defaultWhere={carried.current?.where}
 			defaultMarket={carried.current?.market ?? undefined}
+			typed={carried.current?.typed}
+			popular={popular}
+			compact={compact}
 		/>
 	);
 }

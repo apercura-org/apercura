@@ -19,6 +19,7 @@
 	},
 	"SearchForm": {
 		"practitioners": "Einrichtungen",
+		"establishments": "Krankenhäuser und Kliniken",
 		"department": "Kreis",
 		"geoDenied": "Die Standortfreigabe ist für diese Website deaktiviert. Geben Sie stattdessen einen Ort ein.",
 		"geoUnavailable": "Ihr Standort konnte nicht ermittelt werden. Geben Sie stattdessen einen Ort ein."

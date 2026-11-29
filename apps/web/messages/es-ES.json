@@ -19,6 +19,7 @@
 	},
 	"SearchForm": {
 		"practitioners": "Centros",
+		"establishments": "Hospitales y clínicas",
 		"department": "Provincia",
 		"geoDenied": "La ubicación está desactivada para este sitio. Escriba un municipio.",
 		"geoUnavailable": "No se ha podido encontrar su ubicación. Escriba un municipio."

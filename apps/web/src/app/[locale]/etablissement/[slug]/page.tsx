@@ -1,4 +1,4 @@
-import { formatPhoneFr, parseEstablishmentSegment } from "@apercura/core";
+import { formatPhoneFr, parseEstablishmentSegment, withoutTrunkZero } from "@apercura/core";
 import {
 	Fact,
 	FactList,
@@ -123,7 +123,9 @@ export default async function EstablishmentPage({ params }: Props) {
 		precise && page.latitude !== null && page.longitude !== null
 			? { lat: Number(page.latitude), lon: Number(page.longitude) }
 			: null;
-	const phone = page.phone ? { e164: page.phone, display: formatPhoneFr(page.phone) } : null;
+	const phone = page.phone
+		? { e164: withoutTrunkZero(page.phone), display: formatPhoneFr(page.phone) }
+		: null;
 
 	const trail: TrailItem[] = [{ label: t("directory"), href: "/annuaire" }];
 	if (page.department) {

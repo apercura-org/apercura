@@ -246,6 +246,13 @@
       "when": 1795986550000,
       "tag": "0034_cy_market",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1796072950000,
+      "tag": "0035_search_suggestions",
+      "breakpoints": true
     }
   ]
 }

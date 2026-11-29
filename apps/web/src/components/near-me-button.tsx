@@ -31,12 +31,18 @@ export function NearMeButton({
 	slotId,
 	className,
 	labels,
+	compact = false,
 }: {
 	formId: string;
 	/** Id of the form's empty slot after the country choice, where the action renders. */
 	slotId: string;
 	className: string;
 	labels: NearMeLabels;
+	/**
+	 * In the compact search bar, from 768 px: the pin alone, its words kept for assistive
+	 * technology and as its tooltip.
+	 */
+	compact?: boolean;
 }) {
 	const [supported, setSupported] = useState(false);
 	const [geo, setGeo] = useState<GeoStatus>("idle");
@@ -84,9 +90,17 @@ export function NearMeButton({
 
 	const action = (
 		<div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-			<button type="button" onClick={locate} disabled={geo === "locating"} className={className}>
+			<button
+				type="button"
+				onClick={locate}
+				disabled={geo === "locating"}
+				title={compact ? labels.nearMe : undefined}
+				className={compact ? `${className} md:min-h-12 md:w-12 md:px-0` : className}
+			>
 				<PinIcon className="size-5" />
-				{geo === "locating" ? labels.locating : labels.nearMe}
+				<span className={compact ? "md:sr-only" : undefined}>
+					{geo === "locating" ? labels.locating : labels.nearMe}
+				</span>
 			</button>
 			<p role="status" className="text-meta text-ink">
 				{geo === "denied" ? labels.geoDenied : geo === "unavailable" ? labels.geoUnavailable : ""}

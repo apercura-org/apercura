@@ -19,6 +19,7 @@
 	},
 	"SearchForm": {
 		"practitioners": "Einrichtungen",
+		"establishments": "Spitäler und Kliniken",
 		"department": "Bezirk",
 		"geoDenied": "Der Standort ist für diese Website deaktiviert. Geben Sie eine Gemeinde ein.",
 		"geoUnavailable": "Ihr Standort konnte nicht ermittelt werden. Geben Sie eine Gemeinde ein."

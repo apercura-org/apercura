@@ -1,3 +1,5 @@
+import { withoutTrunkZero } from "@apercura/core";
+import { Badge } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Link } from "~/i18n/navigation";
@@ -9,8 +11,9 @@ import { slotParts, slotTime } from "~/lib/slot-format";
 /*
  * The results of a search and the practitioners of a listing, drawn the same way: a list, one
  * item per practitioner, never a table or a card. The name is the link to the page, the
- * profession under it, then the place (its name, its address) and, on the right from 768 px
- * and under the place on a phone, what the patient can do next from that place.
+ * profession under it (a neutral badge beside it in a search), then the place (its name, its
+ * address) and, on the right from 768 px and under the place on a phone, what the patient can
+ * do next from that place.
  */
 
 /** What a result's next step is read from: the place shown and the practitioner's agenda. */
@@ -63,7 +66,7 @@ export async function ResultAction({ locale, place }: { locale: Locale; place: R
 	if (step === "no_phone") return <span className="text-ink-muted">{t("action.noPhone")}</span>;
 	if (step === "call" && place.phone) {
 		return (
-			<a href={`tel:${place.phone}`} className={`link ${standaloneLink} tabular`}>
+			<a href={`tel:${withoutTrunkZero(place.phone)}`} className={`link ${standaloneLink} tabular`}>
 				{t("action.call", { phone: formatPhone(place.phone) })}
 			</a>
 		);
@@ -93,6 +96,7 @@ export function ResultList({
 export function ResultItem({
 	name,
 	href,
+	profession,
 	occupation,
 	siteName,
 	address,
@@ -102,6 +106,8 @@ export function ResultItem({
 	name: string;
 	/** The practitioner's page. */
 	href: { pathname: "/praticien/[slug]"; params: { slug: string } };
+	/** The profession as a neutral badge beside the name (search results). */
+	profession?: string | null;
 	/** The profession, and what sets the place apart (its kind, whether it takes new patients). */
 	occupation?: ReactNode;
 	siteName?: string | null;
@@ -111,15 +117,16 @@ export function ResultItem({
 	action: ReactNode;
 }) {
 	return (
-		<li className="grid gap-x-8 gap-y-1 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)]">
+		<li className="grid gap-x-8 gap-y-1 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] md:items-center">
 			<div className="flex min-w-0 flex-col">
-				<p>
+				<p className="flex flex-wrap items-center gap-x-3">
 					<Link href={href} className={`link ${standaloneLink} type-subtitle`}>
 						{name}
 					</Link>
+					{profession ? <Badge>{profession}</Badge> : null}
 				</p>
 				{occupation ? <p className="text-meta text-ink">{occupation}</p> : null}
-				<div className="mt-2 flex flex-col text-meta">
+				<div className={`${profession ? "" : "mt-2 "}flex flex-col text-meta`}>
 					{siteName ? <p className="text-ink">{siteName}</p> : null}
 					{address ? <p className="text-ink-muted">{address}</p> : null}
 					{notes?.map((note, index) =>

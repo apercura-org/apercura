@@ -13,6 +13,7 @@ export {
 	nameMatchKey,
 	restoreOwnNameAccents,
 	toE164Fr,
+	withoutTrunkZero,
 } from "./normalize";
 export * from "./pagination";
 export { formatPhoneAt, toE164At } from "./phone-at";

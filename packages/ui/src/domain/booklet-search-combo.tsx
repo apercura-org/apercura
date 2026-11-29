@@ -4,6 +4,7 @@ import { type ReactNode, useMemo, useState } from "react";
 import { SuggestBox } from "../astryx/suggest-box";
 import { cn } from "../controls";
 import { SearchIcon } from "../icons";
+import { matchRanges } from "./match-ranges";
 import { searchClasses as search } from "./search-classes";
 
 export interface BookletComboOption {
@@ -12,8 +13,10 @@ export interface BookletComboOption {
 	label: string;
 	/** Text written into the field when the suggestion is chosen. */
 	textValue: string;
-	/** Secondary fact printed after the label (place, department). */
+	/** Secondary facts printed on a line under the label (profession · place, department). */
 	detail?: string;
+	/** The page the suggestion leads to, when choosing it navigates (a listing, a practitioner). */
+	href?: string;
 }
 
 export interface BookletComboSection {
@@ -40,6 +43,11 @@ export interface BookletComboFieldProps {
 	/** Called when a suggestion is chosen (after its text is written into the field). */
 	onChoose?: (option: BookletComboOption, sectionId: string) => void;
 	/**
+	 * Where the text that matched the field's is printed in bold, in each label: the field's own
+	 * text by default. An empty string marks nothing (suggestions shown before any typing).
+	 */
+	highlight?: string;
+	/**
 	 * Text printed on the open slip while there are no rows to show: while
 	 * suggestions load ("Searching…") or when none match. Undefined keeps the
 	 * slip closed (nothing typed yet). Suggestions arrive after typing, so the
@@ -48,10 +56,30 @@ export interface BookletComboFieldProps {
 	emptyStatus?: string;
 }
 
+/** A label with the words typed in bold (`<mark>`, drawn without its highlighter colour). */
+function Highlighted({ text, query }: { text: string; query: string }) {
+	const ranges = matchRanges(text, query);
+	if (ranges.length === 0) return <>{text}</>;
+	const parts: ReactNode[] = [];
+	let at = 0;
+	for (const [start, end] of ranges) {
+		if (start > at) parts.push(text.slice(at, start));
+		parts.push(
+			<mark key={start} className="bg-transparent font-semibold text-inherit">
+				{text.slice(start, end)}
+			</mark>,
+		);
+		at = end;
+	}
+	if (at < text.length) parts.push(text.slice(at));
+	return <>{parts}</>;
+}
+
 /**
  * One printed search cell with suggestions: its text is submitted with the surrounding GET
  * form, so the form works the same with or without JavaScript. Suggestions open on a paper
- * slip with hairline rows, grouped under printed captions (`SuggestBox`, on Astryx's layer).
+ * slip with hairline rows, grouped under printed captions (`SuggestBox`, on Astryx's layer):
+ * each label with the text typed in bold, its facts on a muted line under it.
  *
  * What the visitor did before React hydrated the box (#159), its text and its focus, is taken
  * on hydration as if just done: the suggestions open without another keystroke.
@@ -67,8 +95,10 @@ export function BookletComboField({
 	onInputChange,
 	onChoose,
 	emptyStatus,
+	highlight,
 }: BookletComboFieldProps) {
 	const [value, setValue] = useState(defaultValue);
+	const marked = highlight ?? value;
 	const rows = useMemo(
 		() =>
 			sections.map((section) => ({
@@ -79,15 +109,17 @@ export function BookletComboField({
 					textValue: option.textValue,
 					label: (
 						<>
-							<span>{option.label}</span>
+							<span>
+								<Highlighted text={option.label} query={marked} />
+							</span>
 							{option.detail ? (
-								<span className="text-meta text-ink-muted">{option.detail}</span>
+								<span className="basis-full text-meta text-ink-muted">{option.detail}</span>
 							) : null}
 						</>
 					),
 				})),
 			})),
-		[sections],
+		[sections, marked],
 	);
 	const change = (next: string) => {
 		setValue(next);
@@ -155,6 +187,8 @@ export interface BookletSearchFrameProps {
 	 * than a footer action. `label` and `className` then belong to that wrapper.
 	 */
 	landmark?: boolean;
+	/** The tighter form of a search bar over results (`searchClasses`). */
+	compact?: boolean;
 }
 
 /**
@@ -170,9 +204,16 @@ export function BookletSearchFrame({
 	formId,
 	className,
 	landmark = true,
+	compact = false,
 }: BookletSearchFrameProps) {
 	const form = (
-		<form id={formId} action={action} method="get" className={search.form}>
+		<form
+			id={formId}
+			action={action}
+			method="get"
+			className={search.form}
+			data-compact={compact || undefined}
+		>
 			<div className={search.cells}>{children}</div>
 			<button type="submit" className={search.submit}>
 				<SearchIcon className="size-5" />

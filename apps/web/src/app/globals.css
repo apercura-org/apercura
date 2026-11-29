@@ -53,6 +53,24 @@
 }
 
 /*
+ * The search bar over the results (`/recherche`) stays in view while the list scrolls, where the
+ * window has room for it: from 768 px wide and 640 px high, so neither a phone nor a zoomed page
+ * loses a third of its height to it. The page scrolls a focused result out from under it
+ * (WCAG 2.4.11, focus not obscured).
+ */
+@media (min-width: 48rem) and (min-height: 40rem) {
+	.sticky-search {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+	}
+
+	html:has(.sticky-search) {
+		scroll-padding-top: 12rem;
+	}
+}
+
+/*
  * The share kit's poster (/pro/partager/affiche): one sheet, A4 or A5 portrait, no margin (the
  * poster draws its own). Named pages, so only the poster's sheet takes the size. Everything but
  * the poster is hidden in print.

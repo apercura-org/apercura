@@ -1,6 +1,8 @@
 import "server-only";
 
 import { countryAdapter } from "@apercura/core/country";
+import type { Sql } from "@apercura/db";
+import type { PendingQuery, Row } from "postgres";
 import { isDepartmentCity } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
 import { bookingEnabled } from "../booking/config";
@@ -16,9 +18,31 @@ import { getSql } from "../db";
 /*
  * Names match with the trigram operator `<%` (served by the GIN index on
  * `search_docs.name_norm`): word similarity at or above
- * `pg_trgm.word_similarity_threshold` (0.6 by default), which accepts
- * prefixes ("dubo" for "Dubois") but not distant spellings.
+ * `pg_trgm.word_similarity_threshold` (0.6 by default). Of those, a name is kept when every
+ * word typed starts one of its words ("dubo" for "Dubois", "mar dub" for "Dubois Marie"),
+ * and these come first; otherwise only when its word similarity reaches
+ * `NAME_SIMILARITY_FLOOR`: a near spelling ("dupond" for "Dupont"), not a name that merely
+ * shares a few letters with the text ("kine" is not "Kintz").
  */
+
+/** Word similarity a name needs when the words typed do not all start its words. */
+export const NAME_SIMILARITY_FLOOR = 0.7;
+
+/**
+ * The name filter and order of a query against a normalised name column: the trigram match
+ * the index serves, the token-prefix matches first, then the stricter similarity.
+ */
+function nameMatch(sql: Sql, query: string, column: PendingQuery<Row[]>) {
+	const typed = sql`directory.text_norm(${query})`;
+	const prefix = sql`NOT EXISTS (
+		SELECT 1 FROM unnest(string_to_array(${typed}, ' ')) AS word
+		WHERE position(' ' || word IN ' ' || ${column}) = 0)`;
+	return {
+		where: sql`${typed} <% ${column}
+			AND (${prefix} OR word_similarity(${typed}, ${column}) >= ${NAME_SIMILARITY_FLOOR}::real)`,
+		order: sql`(${prefix}) DESC, word_similarity(${typed}, ${column}) DESC, ${column}`,
+	};
+}
 
 export type PractitionerSuggestion = {
 	id: number;
@@ -37,15 +61,16 @@ export async function suggestPractitioners(
 	limit = 6,
 	country = "FR",
 ): Promise<PractitionerSuggestion[]> {
-	return getSql()<PractitionerSuggestion[]>`
-		WITH q AS (SELECT directory.text_norm(${query}) AS v)
+	const sql = getSql();
+	const name = nameMatch(sql, query, sql`sd.name_norm`);
+	return sql<PractitionerSuggestion[]>`
 		SELECT sd.practitioner_id AS id, sd.payload->>'slug' AS slug,
 			sd.payload->>'titleCode' AS "titleCode", sd.payload->>'civilityCode' AS "civilityCode",
 			sd.payload->>'firstName' AS "firstName", sd.payload->>'lastName' AS "lastName",
 			sd.listing_slug AS "listingSlug", sd.payload->'site'->>'placeName' AS "placeName"
-		FROM directory.search_docs sd, q
-		WHERE sd.indexable AND sd.country = ${country} AND q.v <% sd.name_norm
-		ORDER BY word_similarity(q.v, sd.name_norm) DESC, sd.name_norm, sd.practitioner_id
+		FROM directory.search_docs sd
+		WHERE sd.indexable AND sd.country = ${country} AND ${name.where}
+		ORDER BY ${name.order}, sd.practitioner_id
 		LIMIT ${limit}
 	`;
 }
@@ -71,7 +96,9 @@ const placeColumns = (alias: string) => `
 /**
  * Places for "Où ?": names starting with the query first, then by word
  * similarity, then by population, so the largest homonym comes first. A
- * leading number is also matched against postcodes.
+ * number of 2 to 5 digits is also matched against the start of the postcodes, through the
+ * trigram index on `postcode_words` (0035): the two matches are one BitmapOr of two indexes,
+ * never a read of every place of the market.
  */
 export async function suggestPlaces(
 	query: string,
@@ -90,14 +117,66 @@ export async function suggestPlaces(
 			AND p.removed_at IS NULL
 			AND (
 				q.v <% directory.text_norm(p.name)
-				OR (q.v ~ '^[0-9]{2,5}$' AND EXISTS (
-					SELECT 1 FROM unnest(p.postcodes) AS pc WHERE pc LIKE q.v || '%'))
+				OR (q.v ~ '^[0-9]{2,5}$'
+					AND directory.postcode_words(p.postcodes) LIKE '% ' || q.v || '%'
+					-- The index finds a word starting with the number; a postcode must start with it.
+					AND EXISTS (SELECT 1 FROM unnest(p.postcodes) AS pc WHERE pc LIKE q.v || '%'))
 			)
 		ORDER BY (directory.text_norm(p.name) LIKE q.v || '%') DESC,
 			word_similarity(q.v, directory.text_norm(p.name)) DESC,
 			p.population DESC NULLS LAST, p.id
 		LIMIT ${limit}
 	`;
+}
+
+export type EstablishmentSuggestion = {
+	slug: string;
+	name: string;
+	/** `hospital`, `health_center`… (`sites.kind`). */
+	kind: string;
+	placeName: string | null;
+};
+
+/**
+ * Establishments for "Qui ?": the places of care of a market with a public page (a slug, and
+ * a practitioner with a page practising there, as the page itself asks), by name, matched as
+ * practitioners' names are (`nameMatch`) on `sites_name_trgm_idx` (0035).
+ */
+export async function suggestEstablishments(
+	query: string,
+	limit = 4,
+	country = "FR",
+): Promise<EstablishmentSuggestion[]> {
+	const sql = getSql();
+	const name = nameMatch(sql, query, sql`directory.text_norm(s.name)`);
+	const rows = await sql<EstablishmentSuggestion[]>`
+		SELECT s.slug, coalesce(s.finess_name, s.name) AS name, s.kind, pl.name AS "placeName"
+		FROM directory.sites s
+		JOIN directory.places pl ON pl.id = s.place_id
+		WHERE s.slug IS NOT NULL AND s.removed_at IS NULL AND pl.country = ${country}
+			AND ${name.where}
+			AND EXISTS (
+				SELECT 1 FROM directory.activities a
+				JOIN directory.practitioner_pages pg ON pg.practitioner_id = a.practitioner_id
+				WHERE a.site_id = s.id AND a.removed_at IS NULL AND NOT a.hidden
+					AND a.practice_kind IN ('office', 'health_center', 'hospital'))
+		ORDER BY ${name.order}, s.id
+		LIMIT ${limit}
+	`;
+	return rows.map((row) => ({ ...row, name: label(row.name) ?? row.name }));
+}
+
+/** The listing slugs of `slugs` whose market-wide hub exists in a market (`listingHubExists`). */
+export async function listingHubsOf(
+	slugs: readonly string[],
+	country = "FR",
+): Promise<Set<string>> {
+	if (slugs.length === 0) return new Set();
+	const keys = slugs.map((slug) => `${slug}:${country.toLowerCase()}`);
+	const rows = await getSql()<{ slug: string }[]>`
+		SELECT listing_slug AS slug FROM directory.landing_pages WHERE key = ANY (${keys}::text[])
+	`;
+	return new Set(rows.map((row) => row.slug));
 }
 
 /**
@@ -287,7 +366,7 @@ export type SearchResult = PractitionerSuggestion & {
 export const SEARCH_PAGE_SIZE = 20;
 
 /**
- * One page of results. Filters combine: a name (trigram), a listing slug, a
+ * One page of results. Filters combine: a name (`nameMatch`), a listing slug, a
  * place (any of the practitioner's places, its arrondissement's city or its
  * department). Ordered by distance near a point, else by name similarity,
  * else alphabetically. Returns one extra row to tell whether a next page exists.
@@ -308,10 +387,11 @@ export async function searchPractitioners(input: {
 	const point = input.near
 		? sql`ST_SetSRID(ST_MakePoint(${input.near.lon}, ${input.near.lat}), 4326)::geography`
 		: null;
+	const byName = name ? nameMatch(sql, name, sql`sd.name_norm`) : null;
 	const order = point
 		? sql`sd.location <-> ${point}, sd.practitioner_id`
-		: name
-			? sql`word_similarity(directory.text_norm(${name}), sd.name_norm) DESC, sd.name_norm, sd.practitioner_id`
+		: byName
+			? sql`${byName.order}, sd.practitioner_id`
 			: sql`sd.name_norm, sd.practitioner_id`;
 	const offset = (input.page - 1) * SEARCH_PAGE_SIZE;
 	const country = input.country ?? "FR";
@@ -372,7 +452,7 @@ export async function searchPractitioners(input: {
 				) booking ON true`
 		}
 		WHERE sd.indexable AND sd.country = ${country}
-			${name ? sql`AND directory.text_norm(${name}) <% sd.name_norm` : sql``}
+			${byName ? sql`AND ${byName.where}` : sql``}
 			${listingSlug ? sql`AND sd.listing_slug = ${listingSlug}` : sql``}
 			${placeId ? sql`AND sd.place_ids @> ARRAY[${placeId}]::integer[] AND local.found` : sql``}
 			${point ? sql`AND sd.location IS NOT NULL` : sql``}

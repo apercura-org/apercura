@@ -138,10 +138,13 @@ export function toE164Fr(raw: string | null | undefined): string | null {
 	if (!raw) return null;
 	let digits = raw.replace(/[^\d+]/g, "");
 	if (digits.startsWith("+")) {
-		return /^\+\d{8,15}$/.test(digits) ? digits : null;
+		// "+33 (0)4 72 00 00 00", as some registers write it: the trunk 0 is not dialled.
+		const number = withoutTrunkZero(digits);
+		return /^\+\d{8,15}$/.test(number) ? number : null;
 	}
-	if (digits.startsWith("0033")) digits = `0${digits.slice(4)}`;
+	if (digits.startsWith("0033")) digits = `0${digits.slice(4).replace(/^0(?=\d{9}$)/, "")}`;
 	else if (digits.length === 11 && digits.startsWith("33")) digits = `0${digits.slice(2)}`;
+	else if (digits.length === 12 && digits.startsWith("330")) digits = digits.slice(2);
 	if (!/^0[1-9]\d{8}$/.test(digits)) return null;
 	for (const [prefix, country] of OVERSEAS_PREFIXES) {
 		if (digits.startsWith(prefix)) return `+${country}${digits.slice(1)}`;
@@ -152,13 +155,24 @@ export function toE164Fr(raw: string | null | undefined): string | null {
 const FRENCH_CALLING_CODES = ["33", "262", "590", "594", "596"] as const;
 
 /**
+ * A French-plan E.164 number without the trunk 0 a source left after the country code
+ * (`+330472000000` -> `+33472000000`): nine digits follow the code, never a leading 0. Any
+ * other number is returned unchanged.
+ */
+export function withoutTrunkZero(e164: string): string {
+	const match = /^\+(33|262|590|594|596)0(\d{9})$/.exec(e164);
+	return match ? `+${match[1]}${match[2]}` : e164;
+}
+
+/**
  * Prints a French E.164 number the way it is dialled in France, in pairs
  * (`+33155347620` -> `01 55 34 76 20`, `+262262123456` -> `02 62 12 34 56`).
  * Other numbers are returned unchanged.
  */
 export function formatPhoneFr(e164: string): string {
+	const number = withoutTrunkZero(e164);
 	for (const code of FRENCH_CALLING_CODES) {
-		const rest = e164.startsWith(`+${code}`) ? e164.slice(code.length + 1) : null;
+		const rest = number.startsWith(`+${code}`) ? number.slice(code.length + 1) : null;
 		if (rest && /^\d{9}$/.test(rest)) {
 			return `0${rest}`.replace(/(\d{2})(?=\d)/g, "$1 ");
 		}
