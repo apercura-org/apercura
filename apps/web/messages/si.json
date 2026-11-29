@@ -800,7 +800,8 @@
 				"menu": "Meni",
 				"stats": "Statistika",
 				"share": "Deli",
-				"adminContacts": "Prošnje za stik"
+				"adminContacts": "Prošnje za stik",
+				"adminSection": "Administracija"
 			},
 			"practicesHeading": "Vaše ambulante",
 			"columns": {

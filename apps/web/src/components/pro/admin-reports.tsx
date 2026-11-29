@@ -70,7 +70,7 @@ export function AdminReports() {
 
 	const details = (id: string) =>
 		revealed?.id === id ? (
-			<dl className="mt-2 flex flex-col gap-1 border-s-0 bg-paper-shade p-3 text-meta">
+			<dl className="mt-3 flex flex-col gap-2 text-meta">
 				{revealed.lines.map((line) => (
 					<div key={line.label} className="flex flex-col">
 						<dt className="font-semibold text-ink">{line.label}</dt>
@@ -110,7 +110,7 @@ export function AdminReports() {
 											<DataTableCell>
 												<Link
 													href={{ pathname: "/praticien/[slug]", params: { slug: item.slug } }}
-													className="underline"
+													className="link"
 												>
 													{item.firstName} {item.lastName}
 												</Link>
@@ -180,7 +180,7 @@ export function AdminReports() {
 												{item.slug ? (
 													<Link
 														href={{ pathname: "/praticien/[slug]", params: { slug: item.slug } }}
-														className="underline"
+														className="link"
 													>
 														{item.firstName} {item.lastName}
 													</Link>

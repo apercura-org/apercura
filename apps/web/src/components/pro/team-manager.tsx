@@ -18,16 +18,14 @@ import {
 	TextField,
 } from "@apercura/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useState } from "react";
 import { useTRPC } from "~/trpc/client";
 import { ActionStatus } from "./agenda/agenda-shared";
+import { TeamInvitations } from "./team/team-invitations";
+import { ROLES, type Role, type TeamResult, TeamRoles } from "./team/team-roles";
 
 const sectionHeading = "type-title text-ink";
-const ROLES = ["practitioner", "assistant"] as const;
-type Role = (typeof ROLES)[number];
-
-type Result = { tone: "success" | "error"; text: string } | null;
 
 /**
  * The owner's team page: what each role can do, the invitation form, the members (with whether
@@ -44,20 +42,18 @@ export function TeamManager({
 	const t = useTranslations("Team");
 	const tRoles = useTranslations("auth.roles");
 	const tCommon = useTranslations("Agenda.common");
-	const format = useFormatter();
 	const locale = useLocale();
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
 	const team = useQuery(trpc.team.list.queryOptions({ organizationId }));
 	const invite = useMutation(trpc.team.invite.mutationOptions());
-	const cancel = useMutation(trpc.team.cancelInvitation.mutationOptions());
 	const updateRole = useMutation(trpc.team.updateRole.mutationOptions());
 	const remove = useMutation(trpc.team.remove.mutationOptions());
 	const [email, setEmail] = useState("");
 	const [role, setRole] = useState<Role>("assistant");
 	const [submitted, setSubmitted] = useState(false);
-	const [result, setResult] = useState<Result>(null);
-	const [inviteResult, setInviteResult] = useState<Result>(null);
+	const [result, setResult] = useState<TeamResult>(null);
+	const [inviteResult, setInviteResult] = useState<TeamResult>(null);
 	const [roles, setRoles] = useState<Record<string, Role>>({});
 	const [removing, setRemoving] = useState<{ id: string; name: string } | null>(null);
 	const refresh = () => queryClient.invalidateQueries({ queryKey: trpc.team.pathKey() });
@@ -96,23 +92,7 @@ export function TeamManager({
 
 	return (
 		<div className="flex flex-col gap-12">
-			<section aria-labelledby="team-roles" className="flex flex-col gap-4">
-				<h2 id="team-roles" className={sectionHeading}>
-					{t("roles.heading")}
-				</h2>
-				<dl className="grid max-w-3xl border-t border-rule-soft sm:grid-cols-[10rem_1fr]">
-					{(["owner", "practitioner", "assistant"] as const).map((item) => (
-						<div key={item} className="contents">
-							<dt className="pt-3 font-display text-meta font-semibold text-ink sm:border-b sm:border-rule-soft sm:pb-3">
-								{tRoles(item)}
-							</dt>
-							<dd className="border-b border-rule-soft pb-3 text-body text-ink sm:pt-3">
-								{t(`roles.${item}`)}
-							</dd>
-						</div>
-					))}
-				</dl>
-			</section>
+			<TeamRoles />
 
 			<section aria-labelledby="team-invite" className="flex flex-col gap-4">
 				<h2 id="team-invite" className={sectionHeading}>
@@ -277,83 +257,16 @@ export function TeamManager({
 
 			<ActionStatus result={result} className="min-h-0 -mt-8" />
 
-			<section aria-labelledby="team-invitations" className="flex flex-col gap-4">
-				<h2 id="team-invitations" className={sectionHeading}>
-					{t("invitations.heading")}
-				</h2>
-				{team.data && team.data.invitations.length === 0 ? (
-					<p className="text-body text-ink">{t("invitations.empty")}</p>
-				) : team.data ? (
-					<div className="overflow-x-auto">
-						<DataTable aria-labelledby="team-invitations">
-							<DataTableHeader>
-								<DataTableHeaderCell>{t("invitations.columns.email")}</DataTableHeaderCell>
-								<DataTableHeaderCell>{t("invitations.columns.role")}</DataTableHeaderCell>
-								<DataTableHeaderCell>{t("invitations.columns.expires")}</DataTableHeaderCell>
-								<DataTableHeaderCell>{t("invitations.columns.actions")}</DataTableHeaderCell>
-							</DataTableHeader>
-							<DataTableBody>
-								{team.data.invitations.map((item) => {
-									const itemRole = (ROLES as readonly string[]).includes(item.role ?? "")
-										? (item.role as Role)
-										: "assistant";
-									return (
-										<DataTableRow key={item.id}>
-											<DataTableCell>{item.email}</DataTableCell>
-											<DataTableCell>{tRoles(itemRole)}</DataTableCell>
-											<DataTableCell className="tabular">
-												{item.expired
-													? t("invitations.expired")
-													: format.dateTime(item.expiresAt, {
-															dateStyle: "medium",
-															timeStyle: "short",
-														})}
-											</DataTableCell>
-											<DataTableCell>
-												<span className="flex flex-wrap gap-x-1">
-													<Button
-														intent="quiet"
-														aria-label={t("invitations.resendLabel", { email: item.email })}
-														isPending={invite.isPending && invite.variables?.email === item.email}
-														onPress={() => send(item.email, itemRole)}
-													>
-														{t("invitations.resend")}
-													</Button>
-													<Button
-														intent="quiet"
-														aria-label={t("invitations.cancelLabel", { email: item.email })}
-														isPending={
-															cancel.isPending && cancel.variables?.invitationId === item.id
-														}
-														onPress={() =>
-															cancel.mutate(
-																{ organizationId, invitationId: item.id },
-																{
-																	onSuccess: () => {
-																		setResult({
-																			tone: "success",
-																			text: t("invitations.cancelled"),
-																		});
-																		void refresh();
-																	},
-																	onError: () =>
-																		setResult({ tone: "error", text: tCommon("failed") }),
-																},
-															)
-														}
-													>
-														{t("invitations.cancel")}
-													</Button>
-												</span>
-											</DataTableCell>
-										</DataTableRow>
-									);
-								})}
-							</DataTableBody>
-						</DataTable>
-					</div>
-				) : null}
-			</section>
+			{team.data ? (
+				<TeamInvitations
+					organizationId={organizationId}
+					invitations={team.data.invitations}
+					resending={invite.isPending ? (invite.variables?.email ?? null) : null}
+					onResend={send}
+					onResult={setResult}
+					onChanged={refresh}
+				/>
+			) : null}
 
 			{removing ? (
 				<Dialog

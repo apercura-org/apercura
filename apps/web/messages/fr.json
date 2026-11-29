@@ -392,11 +392,11 @@
 		},
 		"palette": {
 			"paper": "Papier : fond de page",
-			"paperShade": "Papier ombré : ouvertures, pied de page, bandeaux de titre, lignes survolées",
+			"paperShade": "Fond atténué : heures fermées, lignes survolées, pistes des contrôles",
 			"ink": "Encre : texte graphite, filets, libellés",
 			"inkMuted": "Encre atténuée : aides, exemples de saisie",
 			"inkDisabled": "Encre désactivée",
-			"ruleSoft": "Filet fin : séparateurs, pointillés",
+			"ruleSoft": "Filet : séparateurs entre les lignes d’un tableau",
 			"fieldEdge": "Bord de champ : contours des contrôles",
 			"stamp": "Accent : action, page vérifiée, rendez-vous réservé",
 			"stampStrong": "Accent appuyé",
@@ -420,8 +420,7 @@
 			"invalid": "Invalide",
 			"filled": "Rempli",
 			"empty": "Vide",
-			"loading": "Chargement",
-			"onShade": "Sur le fond neutre"
+			"loading": "Chargement"
 		},
 		"buttons": {
 			"stamp": "Réserver",
@@ -510,7 +509,9 @@
 			"crumbHome": "Accueil",
 			"crumbCity": "Lyon",
 			"crumbProfession": "Médecins généralistes",
-			"crumbPage": "Dr Exemple Martin"
+			"crumbPage": "Dr Exemple Martin",
+			"sideNav": "Navigation latérale de l’espace praticien (la page en cours est sélectionnée)",
+			"sideNavLabel": "Espace praticien (exemple)"
 		},
 		"data": {
 			"tableLabel": "Professionnels près de chez vous",
@@ -553,7 +554,10 @@
 			"site": "Lieu d’exercice",
 			"map": "Carte",
 			"search": "Recherche livret",
-			"pager": "Pagination d’une liste (page 187 sur 219)"
+			"pager": "Pagination d’une liste (page 187 sur 219)",
+			"weekGrid": "Agenda de la semaine : confirmé, demande, passé, bloqué, absent, réservation en cours, heures fermées hachurées",
+			"qr": "QR code : toujours sombre sur blanc, dans les deux thèmes",
+			"qrLabel": "QR code vers la page de Dr Exemple Martin"
 		},
 		"booklet": {
 			"unclaimed": "Page non réclamée",
@@ -2965,7 +2969,8 @@
 				"menu": "Menu",
 				"stats": "Statistiques",
 				"share": "Partager",
-				"adminContacts": "Demandes de contact"
+				"adminContacts": "Demandes de contact",
+				"adminSection": "Administration"
 			},
 			"practicesHeading": "Vos cabinets",
 			"columns": {
@@ -3597,8 +3602,7 @@
 				"submitted": "Envoyée"
 			},
 			"contest": "Contestation",
-			"proofLine": "{method} : {status}",
-			"identifier": "Identifiant"
+			"proofLine": "{method} : {status}"
 		},
 		"claim": {
 			"metaTitle": "Revendication · Administration · Apercura",
@@ -4099,7 +4103,7 @@
 				"invalid": "Le {day}, chaque plage doit finir après son début sans chevaucher une autre.",
 				"columns": {
 					"day": "Jour",
-					"actions": "Actions"
+					"ranges": "Plages"
 				}
 			},
 			"exceptions": {

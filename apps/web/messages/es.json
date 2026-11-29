@@ -392,11 +392,11 @@
 		},
 		"palette": {
 			"paper": "Papel: fondo de página",
-			"paperShade": "Tono papel: aperturas, pie de página, franjas de título, filas al pasar el cursor",
+			"paperShade": "Fondo atenuado: horas cerradas, filas al pasar el cursor, carriles de los controles",
 			"ink": "Tinta: texto en grafito, filetes, etiquetas",
 			"inkMuted": "Tinta atenuada: indicaciones, marcadores de posición",
 			"inkDisabled": "Tinta desactivada",
-			"ruleSoft": "Regla suave: líneas finas, líneas guía",
+			"ruleSoft": "Regla: separadores entre las filas de una tabla",
 			"fieldEdge": "Borde de campo: bordes de los controles",
 			"stamp": "Acento: acción, verificada, reservada",
 			"stampStrong": "Acento pulsado",
@@ -420,8 +420,7 @@
 			"invalid": "No válido",
 			"filled": "Ocupado",
 			"empty": "Vacío",
-			"loading": "Cargando",
-			"onShade": "Sobre el tono suave"
+			"loading": "Cargando"
 		},
 		"buttons": {
 			"stamp": "Reservar",
@@ -510,7 +509,9 @@
 			"crumbHome": "Inicio",
 			"crumbCity": "Lyon",
 			"crumbProfession": "Médicos de familia",
-			"crumbPage": "Dr. Ejemplo Martin"
+			"crumbPage": "Dr. Ejemplo Martin",
+			"sideNav": "Navegación lateral del espacio del profesional (la página actual está seleccionada)",
+			"sideNavLabel": "Espacio del profesional (ejemplo)"
 		},
 		"data": {
 			"tableLabel": "Profesionales sanitarios cerca de usted",
@@ -553,7 +554,10 @@
 			"site": "Lugar de ejercicio",
 			"map": "Mapa",
 			"search": "Búsqueda en el folleto",
-			"pager": "Paginación de una lista (página 187 de 219)"
+			"pager": "Paginación de una lista (página 187 de 219)",
+			"weekGrid": "Agenda de la semana: confirmado, solicitud, pasado, bloqueado, ausente, reserva en curso, horas cerradas rayadas",
+			"qr": "Código QR: siempre oscuro sobre blanco, en ambos temas",
+			"qrLabel": "Código QR hacia la página del Dr. Exemple Martin"
 		},
 		"booklet": {
 			"unclaimed": "Página sin reclamar",
@@ -2965,7 +2969,8 @@
 				"menu": "Menú",
 				"stats": "Estadísticas",
 				"share": "Compartir",
-				"adminContacts": "Solicitudes de contacto"
+				"adminContacts": "Solicitudes de contacto",
+				"adminSection": "Administración"
 			},
 			"practicesHeading": "Sus consultas",
 			"columns": {
@@ -3597,8 +3602,7 @@
 				"submitted": "Enviado"
 			},
 			"contest": "Impugnación",
-			"proofLine": "{method}: {status}",
-			"identifier": "Identificador"
+			"proofLine": "{method}: {status}"
 		},
 		"claim": {
 			"metaTitle": "Reclamación · Administración · Apercura",
@@ -4099,7 +4103,7 @@
 				"invalid": "El {day}, cada tramo debe terminar después de empezar y no solaparse con otro.",
 				"columns": {
 					"day": "Día",
-					"actions": "Acciones"
+					"ranges": "Tramos horarios"
 				}
 			},
 			"exceptions": {

@@ -90,10 +90,7 @@ export function ChallengeForm({ totp, passkeys }: { totp: boolean; passkeys: boo
 					</Form>
 				</section>
 			) : null}
-			<section
-				aria-labelledby="challenge-out"
-				className="flex flex-col gap-3 border-t border-rule-soft pt-6"
-			>
+			<section aria-labelledby="challenge-out" className="flex flex-col gap-3 pt-6">
 				<h2 id="challenge-out" className="type-subtitle text-ink">
 					{t("challenge.otherHeading")}
 				</h2>

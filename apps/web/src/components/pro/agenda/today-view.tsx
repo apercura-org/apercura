@@ -1,47 +1,29 @@
 "use client";
 
 import { formatPhoneFr } from "@apercura/core";
-import {
-	Badge,
-	Button,
-	buttonClass,
-	DataTable,
-	DataTableBody,
-	DataTableCell,
-	DataTableHeader,
-	DataTableHeaderCell,
-	DataTableRow,
-	EmptyState,
-	Notice,
-	SkeletonText,
-} from "@apercura/ui";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { Badge, Button, buttonClass, EmptyState, Notice, SkeletonText } from "@apercura/ui";
+import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "~/i18n/navigation";
-import {
-	dayBounds,
-	instantToLocalDate,
-	isoWeekday,
-	localMinutes,
-	minutesOf,
-} from "~/lib/agenda-time";
+import { dayBounds, instantToLocalDate, localMinutes } from "~/lib/agenda-time";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { useTRPC } from "~/trpc/client";
+import { AddEntryDialog } from "./add-entry-dialog";
 import {
 	AccessNote,
-	AddEntryDialog,
 	type AgendaCalendar,
 	type AgendaEntry,
-	EntryDialog,
-	errorCode,
 	placeName,
 	sectionHeading,
 	useAgendaFormat,
-	useAgendaRefresh,
 	useHomeVisitLabel,
 	usePatientName,
 } from "./agenda-shared";
+import { EntryDialog } from "./entry-dialog";
+import { nextFreeStart } from "./next-free";
+import { TodayDayTable } from "./today-day";
+import { TodayRequests } from "./today-requests";
 
 const DAY_MS = 86_400_000;
 
@@ -69,7 +51,6 @@ export function TodayView({
 	const tCommon = useTranslations("Agenda.common");
 	const trpc = useTRPC();
 	const nowMs = useClock();
-	const refresh = useAgendaRefresh();
 	const calendarsQuery = useQuery(trpc.agenda.calendars.queryOptions({ organizationId }));
 	const calendars = calendarsQuery.data ?? [];
 	const main = calendars[0];
@@ -98,8 +79,6 @@ export function TodayView({
 	const format = useAgendaFormat(timeZone);
 	const patientName = usePatientName();
 	const homeVisit = useHomeVisitLabel();
-	const decide = useMutation(trpc.agenda.decide.mutationOptions());
-	const noShow = useMutation(trpc.agenda.noShow.mutationOptions());
 	const [opened, setOpened] = useState<AgendaEntry | null>(null);
 	const [adding, setAdding] = useState<"appointment" | "block" | null>(null);
 	const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string } | null>(null);
@@ -118,26 +97,6 @@ export function TodayView({
 			entry.endsAt.getTime() > nowMs,
 	);
 	const requests = (requestsQuery.data ?? []).filter((entry) => entry.status === "pending");
-
-	const answer = (entry: AgendaEntry, decision: "approve" | "decline") =>
-		decide.mutate(
-			{ organizationId, appointmentId: entry.id, decision },
-			{
-				onSuccess: () => {
-					setNotice({
-						tone: "success",
-						text: decision === "approve" ? t("requests.approved") : t("requests.declined"),
-					});
-					void refresh();
-				},
-				onError: (error) =>
-					setNotice({
-						tone: "error",
-						text:
-							errorCode(error) === "TRANSITION_REFUSED" ? tCommon("refused") : tCommon("failed"),
-					}),
-			},
-		);
 
 	if (calendarsQuery.isPending) {
 		return <SkeletonText lines={5} label={tCommon("patient")} />;
@@ -168,54 +127,6 @@ export function TodayView({
 		);
 	}
 
-	/**
-	 * Where "add an appointment" opens: the first quarter hour from now that is inside today's
-	 * opening hours and free for the first type's duration; else the next opening day.
-	 */
-	const nextFree = () => {
-		const step = 15;
-		const duration = main.types.find((type) => type.active)?.durationMin ?? step;
-		const windowsOn = (date: typeof today) => {
-			const iso = date.toString();
-			return main.rules
-				.filter(
-					(rule) =>
-						rule.weekday === isoWeekday(date) &&
-						(!rule.validFrom || rule.validFrom <= iso) &&
-						(!rule.validUntil || rule.validUntil >= iso),
-				)
-				.map((rule) => [minutesOf(rule.startTime) ?? 0, minutesOf(rule.endTime) ?? 0] as const)
-				.sort((a, b) => a[0] - b[0]);
-		};
-		const busy = day
-			.filter(
-				(entry) =>
-					entry.kind === "block" || ["held", "pending", "confirmed"].includes(entry.status),
-			)
-			.map((entry) => [
-				localMinutes(entry.startsAt.getTime(), timeZone),
-				entry.endsAt.getTime() >= dayEnd ? 24 * 60 : localMinutes(entry.endsAt.getTime(), timeZone),
-			]);
-		const open = windowsOn(today);
-		for (
-			let minute = Math.ceil(localMinutes(nowMs, timeZone) / step) * step;
-			minute + duration <= 24 * 60;
-			minute += step
-		) {
-			const inside = open.some(([from, until]) => from <= minute && minute + duration <= until);
-			const free = !busy.some(
-				([from, until]) => (from ?? 0) < minute + duration && minute < (until ?? 0),
-			);
-			if (inside && free) return { date: today, minute };
-		}
-		for (let offset = 1; offset <= 14; offset += 1) {
-			const date = today.add({ days: offset });
-			const first = windowsOn(date)[0];
-			if (first) return { date, minute: first[0] };
-		}
-		return { date: today.add({ days: 1 }), minute: 9 * 60 };
-	};
-
 	const where = (entry: AgendaEntry) => {
 		const home = homeVisit(entry);
 		if (home) {
@@ -237,7 +148,7 @@ export function TodayView({
 				{dayQuery.isPending ? (
 					<SkeletonText lines={2} label={t("next.heading")} />
 				) : next ? (
-					<div className="flex flex-col gap-1 border-y border-rule-soft py-4">
+					<div className="flex flex-col gap-1">
 						<p className="type-headline tabular text-ink">{format.time(next.startsAt)}</p>
 						<p className="text-lead text-ink">
 							{patientName(next)}
@@ -287,80 +198,15 @@ export function TodayView({
 					<Notice tone="error">{tCommon("loadFailed")}</Notice>
 				) : day.length === 0 ? null : (
 					// An empty day is said once, under "Next patient".
-					<div className="overflow-x-auto">
-						<DataTable aria-labelledby="today-day">
-							<DataTableHeader>
-								<DataTableHeaderCell>{t("day.columns.time")}</DataTableHeaderCell>
-								<DataTableHeaderCell>{t("day.columns.entry")}</DataTableHeaderCell>
-								<DataTableHeaderCell>{t("day.columns.status")}</DataTableHeaderCell>
-								<DataTableHeaderCell>{t("day.columns.actions")}</DataTableHeaderCell>
-							</DataTableHeader>
-							<DataTableBody>
-								{day.map((entry) => {
-									const isBlock = entry.kind === "block";
-									const active = entry.status === "confirmed" || entry.status === "pending";
-									const started = entry.startsAt.getTime() <= nowMs;
-									return (
-										<DataTableRow key={entry.id}>
-											<DataTableCell className="whitespace-nowrap tabular">
-												{tCommon("timeRange", {
-													start: format.time(entry.startsAt),
-													end: format.time(entry.endsAt),
-												})}
-											</DataTableCell>
-											<DataTableCell>
-												{isBlock ? (
-													<span className="font-semibold">{tCommon("block")}</span>
-												) : (
-													<span className="flex flex-col">
-														<span className="font-semibold">{patientName(entry)}</span>
-														<span className="text-meta text-ink-muted">
-															{[entry.typeName, where(entry)].filter(Boolean).join(" · ")}
-														</span>
-													</span>
-												)}
-											</DataTableCell>
-											<DataTableCell>
-												{isBlock ? "" : tCommon(`status.${entry.status}`)}
-											</DataTableCell>
-											<DataTableCell>
-												<span className="flex flex-wrap gap-x-1">
-													{active ? (
-														<Button intent="quiet" onPress={() => setOpened(entry)}>
-															{isBlock ? tCommon("block") : t("actions.cancel")}
-														</Button>
-													) : null}
-													{!isBlock && entry.status === "confirmed" && started ? (
-														<Button
-															intent="quiet"
-															isPending={
-																noShow.isPending && noShow.variables?.appointmentId === entry.id
-															}
-															onPress={() =>
-																noShow.mutate(
-																	{ organizationId, appointmentId: entry.id },
-																	{
-																		onSuccess: () => {
-																			setNotice({ tone: "success", text: t("actions.noShowDone") });
-																			void refresh();
-																		},
-																		onError: () =>
-																			setNotice({ tone: "error", text: tCommon("failed") }),
-																	},
-																)
-															}
-														>
-															{t("actions.noShow")}
-														</Button>
-													) : null}
-												</span>
-											</DataTableCell>
-										</DataTableRow>
-									);
-								})}
-							</DataTableBody>
-						</DataTable>
-					</div>
+					<TodayDayTable
+						organizationId={organizationId}
+						entries={day}
+						timeZone={timeZone}
+						nowMs={nowMs}
+						where={where}
+						onOpen={setOpened}
+						onNotice={setNotice}
+					/>
 				)}
 			</section>
 
@@ -374,50 +220,13 @@ export function TodayView({
 				) : requests.length === 0 ? (
 					<p className="text-body text-ink">{t("requests.empty")}</p>
 				) : (
-					<ul className="flex flex-col border-t border-rule-soft">
-						{requests.map((entry) => (
-							<li
-								key={entry.id}
-								className="flex flex-wrap items-center justify-between gap-4 border-b border-rule-soft py-3"
-							>
-								<span className="flex flex-col">
-									<span className="font-semibold text-ink">
-										{format.dateTime(entry.startsAt)} · {patientName(entry)}
-									</span>
-									<span className="text-meta text-ink-muted">
-										{[entry.typeName, where(entry)].filter(Boolean).join(" · ")}
-										{entry.expiresAt
-											? ` · ${t("requests.deadline", { date: format.dateTime(entry.expiresAt) })}`
-											: ""}
-									</span>
-								</span>
-								<span className="flex flex-wrap gap-3">
-									<Button
-										intent="stamp"
-										isPending={
-											decide.isPending &&
-											decide.variables?.appointmentId === entry.id &&
-											decide.variables.decision === "approve"
-										}
-										onPress={() => answer(entry, "approve")}
-									>
-										{t("requests.approve")}
-									</Button>
-									<Button
-										intent="ink"
-										isPending={
-											decide.isPending &&
-											decide.variables?.appointmentId === entry.id &&
-											decide.variables.decision === "decline"
-										}
-										onPress={() => answer(entry, "decline")}
-									>
-										{t("requests.decline")}
-									</Button>
-								</span>
-							</li>
-						))}
-					</ul>
+					<TodayRequests
+						organizationId={organizationId}
+						requests={requests}
+						timeZone={timeZone}
+						where={where}
+						onNotice={setNotice}
+					/>
 				)}
 			</section>
 
@@ -442,7 +251,7 @@ export function TodayView({
 					calendar={main}
 					initial={
 						adding === "appointment"
-							? nextFree()
+							? nextFreeStart({ calendar: main, day, today, nowMs, dayEnd })
 							: {
 									date: today,
 									minute: Math.min(23 * 60, Math.ceil(localMinutes(nowMs, timeZone) / 30) * 30),

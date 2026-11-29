@@ -856,7 +856,8 @@
 				"menu": "Nabídka",
 				"stats": "Statistiky",
 				"share": "Sdílení",
-				"adminContacts": "Žádosti o kontakt"
+				"adminContacts": "Žádosti o kontakt",
+				"adminSection": "Správa"
 			},
 			"practicesHeading": "Vaše pracoviště",
 			"columns": {

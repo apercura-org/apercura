@@ -12,7 +12,7 @@ import {
 	Seal,
 	SkeletonText,
 } from "@apercura/ui";
-import { contrastRatio, paletteHex } from "@apercura/ui/tokens";
+import { contrastRatio, paletteDarkHex, paletteHex } from "@apercura/ui/tokens";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -29,6 +29,7 @@ import { TRPCReactProvider } from "~/trpc/client";
 import { BookletSample } from "./booklet-sample";
 import { SAMPLE_PRACTITIONERS, SAMPLE_SITE, SAMPLE_UPDATED_AT } from "./fixtures";
 import { GalleryPrimitives } from "./primitives";
+import { ProDemo } from "./pro-demo";
 import { SlotDemo } from "./slot-demo";
 
 /** The gallery is a development tool: production builds answer 404. */
@@ -41,19 +42,20 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/_ui">): 
 	return { title: t("galleryTitle"), robots: { index: false, follow: false } };
 }
 
-const PALETTE_ORDER = [
-	"paper",
-	"paperShade",
-	"ink",
-	"inkMuted",
-	"inkDisabled",
-	"ruleSoft",
-	"fieldEdge",
-	"stamp",
-	"stampStrong",
-	"stampTint",
-	"error",
-	"errorTint",
+/** Each role, drawn by its utility so the swatch follows the theme. */
+const PALETTE = [
+	["paper", "bg-paper"],
+	["paperShade", "bg-paper-shade"],
+	["ink", "bg-ink"],
+	["inkMuted", "bg-ink-muted"],
+	["inkDisabled", "bg-ink-disabled"],
+	["ruleSoft", "bg-rule-soft"],
+	["fieldEdge", "bg-field-edge"],
+	["stamp", "bg-stamp"],
+	["stampStrong", "bg-stamp-strong"],
+	["stampTint", "bg-stamp-tint"],
+	["error", "bg-error"],
+	["errorTint", "bg-error-tint"],
 ] as const;
 
 function SectionHeading({ id, children }: { id: string; children: React.ReactNode }) {
@@ -94,20 +96,22 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/_ui">
 						<section aria-labelledby="g-tokens" className="flex flex-col gap-6">
 							<SectionHeading id="g-tokens">{t("sections.tokens")}</SectionHeading>
 							<ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-								{PALETTE_ORDER.map((name) => (
+								{PALETTE.map(([name, swatch]) => (
 									<li key={name} className="flex items-center gap-3">
 										<span
 											aria-hidden="true"
-											className="size-12 shrink-0 border border-ink"
-											style={{ backgroundColor: paletteHex[name] }}
+											className={`size-12 shrink-0 rounded-mark ${swatch}`}
 										/>
 										<span className="flex min-w-0 flex-col">
 											<span className="text-meta font-semibold text-ink">
 												{t(`palette.${name}`)}
 											</span>
+											{/* Light, then dark: the value and its contrast on the ground. */}
 											<span className="text-meta text-ink-muted tabular">
 												{paletteHex[name]} ·{" "}
-												{contrastRatio(paletteHex[name], paletteHex.paper).toFixed(2)}:1
+												{contrastRatio(paletteHex[name], paletteHex.paper).toFixed(2)}:1 /{" "}
+												{paletteDarkHex[name]} ·{" "}
+												{contrastRatio(paletteDarkHex[name], paletteDarkHex.paper).toFixed(2)}:1
 											</span>
 										</span>
 									</li>
@@ -250,6 +254,8 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/_ui">
 								</Suspense>
 							</div>
 
+							<ProDemo />
+
 							<div className="grid gap-8 md:grid-cols-2">
 								<div className="flex flex-col gap-3">
 									<h3 className="type-subtitle">{t("domain.site")}</h3>
@@ -302,18 +308,16 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/_ui">
 
 							<div className="flex flex-col gap-3">
 								<h3 className="type-subtitle">{t("domain.search")}</h3>
-								<div className="surface-shade p-5 sm:p-8">
-									<BookletSearch
-										idPrefix="gallery-search"
-										action="#g-domain"
-										label={tSearch("label")}
-										submitLabel={tSearch("submit")}
-										fields={[
-											{ name: "quoi", label: tSearch("who"), hint: tSearch("whoHint") },
-											{ name: "ou", label: tSearch("where"), hint: tSearch("whereHint") },
-										]}
-									/>
-								</div>
+								<BookletSearch
+									idPrefix="gallery-search"
+									action="#g-domain"
+									label={tSearch("label")}
+									submitLabel={tSearch("submit")}
+									fields={[
+										{ name: "quoi", label: tSearch("who"), hint: tSearch("whoHint") },
+										{ name: "ou", label: tSearch("where"), hint: tSearch("whereHint") },
+									]}
+								/>
 							</div>
 						</section>
 

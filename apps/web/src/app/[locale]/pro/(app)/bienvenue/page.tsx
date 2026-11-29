@@ -63,13 +63,13 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 			lead={t("lead", { name: identity.name })}
 		>
 			<nav aria-label={t("stepsLabel")}>
-				<ol className="grid border-y border-rule-soft sm:grid-cols-3">
+				<ol className="grid gap-x-6 gap-y-1 sm:grid-cols-3">
 					{STEPS.map((item, position) => (
 						<li
 							key={item}
-							// The current step sits on the quiet shade, underlined in ink like a selected tab.
-							className={`flex items-baseline gap-3 border-b border-rule-soft px-3 py-3 last:border-b-0 sm:border-b-0 sm:border-e sm:last:border-e-0 ${
-								item === step ? "bg-paper-shade text-ink" : "text-ink-muted"
+							// The current step in primary text and semibold, the others muted: a selection, not the accent.
+							className={`flex min-h-11 items-baseline gap-3 py-2 ${
+								item === step ? "text-ink" : "text-ink-muted"
 							}`}
 						>
 							<span className="font-body text-title font-medium tabular" aria-hidden="true">
@@ -110,12 +110,9 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 						/>
 					</FieldList>
 					<h3 className="type-subtitle text-ink">{t("steps.check.sites")}</h3>
-					<ul className="flex flex-col border-t border-rule-soft">
+					<ul className="flex flex-col gap-4">
 						{data.sites.map((site) => (
-							<li
-								key={site.activityId}
-								className="flex flex-col gap-0.5 border-b border-rule-soft py-3"
-							>
+							<li key={site.activityId} className="flex flex-col gap-0.5">
 								<span className="font-display text-body font-semibold text-ink">
 									{site.name ?? t("steps.check.unnamed")}
 									{site.hidden ? (
@@ -177,7 +174,7 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 							{t("steps.booking.editFees")}
 						</Link>
 					</div>
-					<div className="flex flex-col gap-2 border-t border-rule-soft pt-4">
+					<div className="flex flex-col gap-2 pt-2">
 						<p className="max-w-[65ch] text-meta text-ink-muted">
 							{t("steps.booking.settingsNote")}
 						</p>
@@ -209,7 +206,7 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 					) : (
 						<PublishButton organizationId={page.organizationId} />
 					)}
-					<div className="flex max-w-[65ch] flex-col gap-2 border-t border-rule-soft pt-4">
+					<div className="flex max-w-[65ch] flex-col gap-2 pt-2">
 						<p className="text-body text-ink">{t("steps.publish.shareLead")}</p>
 						<ul className="flex flex-wrap gap-x-6 gap-y-1">
 							<li>
@@ -228,7 +225,7 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 			) : null}
 
 			{next ? (
-				<div className="border-t border-rule-soft pt-6">
+				<div>
 					<Link
 						href={{ pathname: "/pro/bienvenue", query: { etape: String(index + 2) } }}
 						className={buttonClass("stamp")}

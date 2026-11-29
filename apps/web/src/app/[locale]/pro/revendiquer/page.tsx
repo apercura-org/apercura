@@ -110,7 +110,7 @@ async function Start({ locale, rpps }: { locale: Locale; rpps: string | null }) 
 						</Notice>
 					) : null}
 					<ClaimStartButton reference={practitionerRefOf(practitioner)} />
-					<div className="flex max-w-[65ch] flex-col gap-1 border-t border-rule-soft pt-4">
+					<div className="flex max-w-[65ch] flex-col gap-1 pt-2">
 						{practitioner.claimStatus === "claimed" ? null : (
 							<Link
 								href={{
@@ -189,9 +189,9 @@ async function Start({ locale, rpps }: { locale: Locale; rpps: string | null }) 
 				<h2 id="claim-how" className={sectionHeading}>
 					{t("start.howHeading")}
 				</h2>
-				<ul className="flex flex-col gap-3 border-t border-rule-soft pt-4">
+				<ul className="flex flex-col gap-5">
 					{methods.map((method) => (
-						<li key={method} className="flex flex-col gap-1 border-b border-rule-soft pb-3">
+						<li key={method} className="flex flex-col gap-1">
 							<p className="type-subtitle text-ink">{t(`methods.${method}.title`)}</p>
 							<p className="text-body text-ink">{t(`methods.${method}.summary`)}</p>
 						</li>

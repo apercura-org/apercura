@@ -64,7 +64,8 @@ export function AccessLog({ organizationId }: { organizationId: string }) {
 				<p className="text-body text-ink">{t("empty")}</p>
 			) : (
 				<div className="overflow-x-auto">
-					<DataTable>
+					{/* Names and reasons wrap anywhere, so the log fits beside the navigation. */}
+					<DataTable className="[overflow-wrap:anywhere]">
 						<DataTableHeader>
 							<DataTableHeaderCell>{t("columns.when")}</DataTableHeaderCell>
 							<DataTableHeaderCell>{t("columns.who")}</DataTableHeaderCell>

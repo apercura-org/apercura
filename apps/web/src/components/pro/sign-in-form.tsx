@@ -140,10 +140,7 @@ export function SignInForm() {
 						</div>
 					</Form>
 				</section>
-				<section
-					aria-labelledby="sign-in-passkey"
-					className="flex flex-col gap-3 border-t border-rule-soft pt-6"
-				>
+				<section aria-labelledby="sign-in-passkey" className="flex flex-col gap-3 pt-6">
 					<h2 id="sign-in-passkey" className="type-subtitle text-ink">
 						{t("signIn.passkeyHeading")}
 					</h2>

@@ -7,11 +7,11 @@ export interface FieldListProps {
 }
 
 /**
- * A list of facts (`<dl>`), ruled like a printed form: an ink rule above, a form hairline under
- * each row. Rows stack label over value in narrow containers.
+ * A list of facts (`<dl>`): label over value, set apart by whitespace, not rules. Rows put the
+ * label beside the value in containers from 28 rem.
  */
 export function FieldList({ children, className }: FieldListProps) {
-	return <dl className={cn("@container border-t border-ink", className)}>{children}</dl>;
+	return <dl className={cn("@container flex flex-col gap-3", className)}>{children}</dl>;
 }
 
 export interface FieldRowProps {
@@ -39,7 +39,7 @@ export function FieldRow({ label, value, emptyLabel, className }: FieldRowProps)
 		<div
 			data-empty={empty || undefined}
 			className={cn(
-				"grid min-h-12 gap-0.5 border-b border-rule-soft py-3 @md:grid-cols-[minmax(9rem,2fr)_3fr] @md:items-baseline @md:gap-6",
+				"grid gap-0.5 @md:grid-cols-[minmax(9rem,2fr)_3fr] @md:items-baseline @md:gap-6",
 				className,
 			)}
 		>

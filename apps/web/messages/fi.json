@@ -883,7 +883,8 @@
 				"menu": "Valikko",
 				"stats": "Tilastot",
 				"share": "Jakaminen",
-				"adminContacts": "Yhteydenottopyynnöt"
+				"adminContacts": "Yhteydenottopyynnöt",
+				"adminSection": "Ylläpito"
 			},
 			"practicesHeading": "Toimipisteesi",
 			"columns": {

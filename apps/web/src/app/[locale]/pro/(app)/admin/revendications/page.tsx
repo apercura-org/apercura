@@ -8,8 +8,6 @@ import {
 	DataTableHeaderCell,
 	DataTableRow,
 	EmptyState,
-	FieldList,
-	FieldRow,
 } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -43,8 +41,6 @@ async function Queue({ locale }: { locale: Locale }) {
 	const tClaim = await getTranslations({ locale, namespace: "Claim" });
 	const format = await getFormatter({ locale });
 	const labels = await getTaxonomyLabels(locale);
-	const tP = await getTranslations({ locale, namespace: "Practitioner" });
-	const empty = tP("notProvided");
 	const queue = await caller.admin.claims.queue();
 	const rows = queue.map((claim) => ({
 		id: claim.id,
@@ -86,93 +82,47 @@ async function Queue({ locale }: { locale: Locale }) {
 				{queue.length === 0 ? (
 					<EmptyState title={t("claims.emptyTitle")} description={t("claims.emptyBody")} />
 				) : (
-					<>
-						{/* Below 768 px each claim is a short form of field rows. */}
-						<ul className="flex flex-col gap-8 md:hidden">
+					<DataTable aria-labelledby="admin-queue" stacked>
+						<DataTableHeader>
+							<DataTableHeaderCell>{t("claims.columns.practitioner")}</DataTableHeaderCell>
+							<DataTableHeaderCell>{t("claims.columns.claimant")}</DataTableHeaderCell>
+							<DataTableHeaderCell>{t("claims.columns.proofs")}</DataTableHeaderCell>
+							<DataTableHeaderCell>{t("claims.columns.submitted")}</DataTableHeaderCell>
+						</DataTableHeader>
+						<DataTableBody>
 							{rows.map((row) => (
-								<li key={row.id} className="flex flex-col gap-2">
-									<p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-										<Link href={row.href} className="link type-subtitle">
+								<DataTableRow key={row.id}>
+									<DataTableCell>
+										<Link href={row.href} className="link font-semibold">
 											{row.name}
 										</Link>
-										{row.contest ? <Badge tone="error">{t("claims.contest")}</Badge> : null}
-									</p>
-									<FieldList>
-										<FieldRow
-											label={t("claims.identifier")}
-											value={<span className="tabular">{row.rpps}</span>}
-											emptyLabel={empty}
-										/>
-										<FieldRow
-											label={t("claims.columns.claimant")}
-											value={<BreakableEmail email={row.email} />}
-											emptyLabel={empty}
-										/>
-										<FieldRow
-											label={t("claims.columns.proofs")}
-											value={
-												row.proofs.length > 0 ? (
-													<span className="flex flex-col gap-0.5 @md:items-end">
-														{row.proofs.map((proof) => (
-															<span key={proof}>{proof}</span>
-														))}
-													</span>
-												) : null
-											}
-											emptyLabel={empty}
-										/>
-										<FieldRow
-											label={t("claims.columns.submitted")}
-											value={
-												row.submitted ? <span className="tabular">{row.submitted}</span> : null
-											}
-											emptyLabel={empty}
-										/>
-									</FieldList>
-								</li>
+										<span className="block text-meta text-ink-muted tabular">{row.rpps}</span>
+										{row.contest ? (
+											<span className="mt-1 block">
+												<Badge tone="error">{t("claims.contest")}</Badge>
+											</span>
+										) : null}
+									</DataTableCell>
+									<DataTableCell label={t("claims.columns.claimant")} className="text-meta">
+										<BreakableEmail email={row.email} />
+									</DataTableCell>
+									<DataTableCell label={t("claims.columns.proofs")}>
+										<ul className="flex flex-col gap-1 text-meta">
+											{row.proofs.map((proof) => (
+												<li key={proof}>{proof}</li>
+											))}
+										</ul>
+									</DataTableCell>
+									<DataTableCell
+										label={t("claims.columns.submitted")}
+										className="tabular text-meta"
+									>
+										{row.submitted ?? "—"}
+									</DataTableCell>
+								</DataTableRow>
 							))}
-						</ul>
-						<div className="hidden md:block">
-							<DataTable aria-labelledby="admin-queue">
-								<DataTableHeader>
-									<DataTableHeaderCell>{t("claims.columns.practitioner")}</DataTableHeaderCell>
-									<DataTableHeaderCell>{t("claims.columns.claimant")}</DataTableHeaderCell>
-									<DataTableHeaderCell>{t("claims.columns.proofs")}</DataTableHeaderCell>
-									<DataTableHeaderCell>{t("claims.columns.submitted")}</DataTableHeaderCell>
-								</DataTableHeader>
-								<DataTableBody>
-									{rows.map((row) => (
-										<DataTableRow key={row.id}>
-											<DataTableCell>
-												<Link href={row.href} className="link font-semibold">
-													{row.name}
-												</Link>
-												<span className="block text-meta text-ink-muted tabular">{row.rpps}</span>
-												{row.contest ? (
-													<span className="mt-1 block">
-														<Badge tone="error">{t("claims.contest")}</Badge>
-													</span>
-												) : null}
-											</DataTableCell>
-											<DataTableCell className="text-meta">
-												<BreakableEmail email={row.email} />
-											</DataTableCell>
-											<DataTableCell>
-												<ul className="flex flex-col gap-1 text-meta">
-													{row.proofs.map((proof) => (
-														<li key={proof}>{proof}</li>
-													))}
-												</ul>
-											</DataTableCell>
-											<DataTableCell className="tabular text-meta">
-												{row.submitted ?? "—"}
-											</DataTableCell>
-										</DataTableRow>
-									))}
-								</DataTableBody>
-							</DataTable>
-						</div>
-					</>
+						</DataTableBody>
+					</DataTable>
 				)}
 			</section>
 		</ProShell>

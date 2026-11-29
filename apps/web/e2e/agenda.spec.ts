@@ -179,7 +179,9 @@ test("the owner sets up a place from presets and weekly hours, then opens the ag
 		page.getByText("La prise de rendez-vous en ligne est ouverte. Les patients peuvent réserver"),
 	).toBeVisible();
 	await expectNoAxeViolations(page);
-	// The section index starts level with the first section.
+	// From 1440 px the section index is a column of its own, level with the first section (below,
+	// beside the pro area's navigation, it is a row of links above the sections).
+	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.evaluate(() => window.scrollTo(0, 0));
 	const indexBox = await page.getByRole("navigation", { name: "Sur cette page" }).boundingBox();
 	const placesBox = await page.locator('section[aria-labelledby="settings-places"]').boundingBox();

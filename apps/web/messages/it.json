@@ -392,11 +392,11 @@
 		},
 		"palette": {
 			"paper": "Carta: sfondo della pagina",
-			"paperShade": "Tinta carta: aperture, piè di pagina, fasce del titolo, righe al passaggio del mouse",
+			"paperShade": "Fondo attenuato: orari di chiusura, righe al passaggio del mouse, binari dei controlli",
 			"ink": "Inchiostro: testo grafite, filetti, etichette",
 			"inkMuted": "Inchiostro tenue: suggerimenti, segnaposto",
 			"inkDisabled": "Inchiostro disattivato",
-			"ruleSoft": "Linea sottile: filetti, linee guida",
+			"ruleSoft": "Filetto: separatori tra le righe di una tabella",
 			"fieldEdge": "Bordo del campo: contorni dei controlli",
 			"stamp": "Accento: azione, verificata, prenotata",
 			"stampStrong": "Accento premuto",
@@ -420,8 +420,7 @@
 			"invalid": "Non valido",
 			"filled": "Pieno",
 			"empty": "Vuoto",
-			"loading": "Caricamento",
-			"onShade": "Sulla tinta tenue"
+			"loading": "Caricamento"
 		},
 		"buttons": {
 			"stamp": "Prenotare",
@@ -510,7 +509,9 @@
 			"crumbHome": "Home",
 			"crumbCity": "Lyon",
 			"crumbProfession": "Medici di medicina generale",
-			"crumbPage": "Dott. Exemple Martin"
+			"crumbPage": "Dott. Exemple Martin",
+			"sideNav": "Navigazione laterale dell’area professionisti (la pagina corrente è selezionata)",
+			"sideNavLabel": "Area professionisti (esempio)"
 		},
 		"data": {
 			"tableLabel": "Professionisti vicino a lei",
@@ -553,7 +554,10 @@
 			"site": "Sede di esercizio",
 			"map": "Mappa",
 			"search": "Ricerca nel libretto",
-			"pager": "Paginazione di un elenco (pagina 187 di 219)"
+			"pager": "Paginazione di un elenco (pagina 187 di 219)",
+			"weekGrid": "Agenda della settimana: confermato, richiesta, passato, bloccato, assente, prenotazione in corso, orari di chiusura tratteggiati",
+			"qr": "Codice QR: sempre scuro su bianco, in entrambi i temi",
+			"qrLabel": "Codice QR verso la pagina del Dr Exemple Martin"
 		},
 		"booklet": {
 			"unclaimed": "Pagina non rivendicata",
@@ -2965,7 +2969,8 @@
 				"menu": "Menu",
 				"stats": "Statistiche",
 				"share": "Condividere",
-				"adminContacts": "Richieste di contatto"
+				"adminContacts": "Richieste di contatto",
+				"adminSection": "Amministrazione"
 			},
 			"practicesHeading": "I suoi studi",
 			"columns": {
@@ -3597,8 +3602,7 @@
 				"submitted": "Inviato"
 			},
 			"contest": "Contestazione",
-			"proofLine": "{method}: {status}",
-			"identifier": "Identificativo"
+			"proofLine": "{method}: {status}"
 		},
 		"claim": {
 			"metaTitle": "Rivendicazione · Amministrazione · Apercura",
@@ -4099,7 +4103,7 @@
 				"invalid": "Il {day}, ogni fascia deve terminare dopo il suo inizio e non sovrapporsi a un’altra.",
 				"columns": {
 					"day": "Giorno",
-					"actions": "Azioni"
+					"ranges": "Fasce orarie"
 				}
 			},
 			"exceptions": {
