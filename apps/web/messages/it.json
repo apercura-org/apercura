@@ -329,7 +329,8 @@
 			},
 			"call": {
 				"statement": "Questo professionista non offre la prenotazione online. Telefoni allo studio per fissare un appuntamento.",
-				"label": "Chiamare il {phone}"
+				"label": "Chiamare il {phone}",
+				"labelAt": "Chiamare {place} al {phone}"
 			},
 			"establishment": {
 				"statement": "Gli appuntamenti con questo professionista si prendono tramite {establishment}.",
@@ -609,7 +610,8 @@
 			"bookNoSlot": "La prenotazione online è aperta, ma nelle prossime settimane non ci sono orari liberi. Riprovi più tardi o telefoni allo studio.",
 			"nextSlot": "Prossimo orario libero",
 			"bookLabel": "Prenotare un appuntamento",
-			"orCall": "Oppure chiami il {phone}."
+			"orCall": "Oppure chiami il {phone}.",
+			"orCallAt": "Oppure chiami {place} al {phone}."
 		},
 		"fees": {
 			"heading": "Onorari e assicurazione sanitaria",

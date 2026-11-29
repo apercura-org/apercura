@@ -329,7 +329,8 @@
 			},
 			"call": {
 				"statement": "Este profesional sanitario no ofrece reserva en línea. Llame a la consulta para pedir cita.",
-				"label": "Llamar al {phone}"
+				"label": "Llamar al {phone}",
+				"labelAt": "Llamar a {place} al {phone}"
 			},
 			"establishment": {
 				"statement": "Las citas con este profesional sanitario se gestionan a través de {establishment}.",
@@ -609,7 +610,8 @@
 			"bookNoSlot": "La reserva en línea está abierta, pero no hay ninguna hora libre en las próximas semanas. Vuelva a consultarlo más tarde o llame a la consulta.",
 			"nextSlot": "Próxima hora libre",
 			"bookLabel": "Reservar una cita",
-			"orCall": "O llame al {phone}."
+			"orCall": "O llame al {phone}.",
+			"orCallAt": "O llame a {place} al {phone}."
 		},
 		"fees": {
 			"heading": "Honorarios y cobertura sanitaria",

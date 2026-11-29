@@ -263,7 +263,8 @@
 			},
 			"call": {
 				"statement": "Apercura har ingen onlinebokning i Sverige. Kontakta verksamheten.",
-				"label": "Ring {phone}"
+				"label": "Ring {phone}",
+				"labelAt": "Ring {place}, {phone}"
 			},
 			"establishment": {
 				"statement": "Tider bokas via {establishment}.",
@@ -332,7 +333,8 @@
 			"bookNoSlot": "Onlinebokning är öppen, men det finns inga lediga tider de närmaste veckorna. Titta igen senare, eller ring verksamheten.",
 			"nextSlot": "Nästa lediga tid",
 			"bookLabel": "Boka tid",
-			"orCall": "Eller ring {phone}."
+			"orCall": "Eller ring {phone}.",
+			"orCallAt": "Eller ring {place}, {phone}."
 		},
 		"fees": {
 			"heading": "Avgifter och ersättning",

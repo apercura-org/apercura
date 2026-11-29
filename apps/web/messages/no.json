@@ -256,7 +256,8 @@
 			},
 			"call": {
 				"statement": "Apercura har ikke nettbestilling i Norge. Ring virksomheten for å få time.",
-				"label": "Ring {phone}"
+				"label": "Ring {phone}",
+				"labelAt": "Ring {place}, {phone}"
 			},
 			"establishment": {
 				"statement": "Timer bestilles via {establishment}.",
@@ -325,7 +326,8 @@
 			"bookNoSlot": "Nettbestilling er åpen, men det er ingen ledige tider de nærmeste ukene. Se igjen senere, eller ring virksomheten.",
 			"nextSlot": "Neste ledige tid",
 			"bookLabel": "Bestill time",
-			"orCall": "Eller ring {phone}."
+			"orCall": "Eller ring {phone}.",
+			"orCallAt": "Eller ring {place}, {phone}."
 		},
 		"fees": {
 			"heading": "Priser og refusjon",

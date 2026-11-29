@@ -329,7 +329,8 @@
 			},
 			"call": {
 				"statement": "Ce professionnel ne propose pas de rendez-vous en ligne. Appelez le cabinet pour prendre rendez-vous.",
-				"label": "Appeler le {phone}"
+				"label": "Appeler le {phone}",
+				"labelAt": "Appeler {place} au {phone}"
 			},
 			"establishment": {
 				"statement": "Les rendez-vous avec ce professionnel se prennent auprès de {establishment}.",
@@ -609,7 +610,8 @@
 			"bookNoSlot": "La prise de rendez-vous en ligne est ouverte, mais aucun horaire n’est libre dans les semaines à venir. Revenez plus tard, ou appelez le cabinet.",
 			"nextSlot": "Prochain horaire libre",
 			"bookLabel": "Prendre rendez-vous",
-			"orCall": "Ou appelez le {phone}."
+			"orCall": "Ou appelez le {phone}.",
+			"orCallAt": "Ou appelez {place} au {phone}."
 		},
 		"fees": {
 			"heading": "Honoraires et Assurance Maladie",

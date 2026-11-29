@@ -36,15 +36,26 @@ export async function NextStepCard({
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
 	const tSite = await getTranslations({ locale, namespace: "Site" });
 	const title = tP("action.title");
+	// A number taken from a place other than the first one shown says whose it is.
+	const callPlace = plan?.kind === "call" && plan.fallback ? plan.site.name : null;
+	const callLabel = (phone: { display: string }) =>
+		callPlace
+			? tP("action.call.labelAt", { place: callPlace, phone: phone.display })
+			: tP("action.call.label", { phone: phone.display });
 	const call = (phone: { e164: string; display: string }) => (
 		<TextLink href={`tel:${phone.e164}`} className={`${standaloneLink} gap-2 self-start tabular`}>
 			<PhoneIcon className="me-2 inline size-[1.1em] align-[-0.15em]" />
-			{tP("action.call.label", { phone: phone.display })}
+			{callLabel(phone)}
 		</TextLink>
 	);
 
 	if (booking.open) {
 		const phone = plan?.kind === "call" ? plan.phone : null;
+		const callHint = phone
+			? callPlace
+				? t("action.orCallAt", { place: callPlace, phone: phone.display })
+				: t("action.orCall", { phone: phone.display })
+			: undefined;
 		const next =
 			booking.nextFreeAt && booking.timeZone
 				? slotParts(Date.parse(booking.nextFreeAt), booking.timeZone, locale)
@@ -66,7 +77,7 @@ export async function NextStepCard({
 							practitionerId={practitionerId}
 							practitionerName={practitionerName}
 							label={t("action.bookLabel")}
-							callHint={phone ? t("action.orCall", { phone: phone.display }) : undefined}
+							callHint={callHint}
 							className={primaryAction}
 						/>
 					</ClientIsland>
@@ -85,7 +96,7 @@ export async function NextStepCard({
 					statement={t("action.callNotYetOpen")}
 					action={
 						<ActionLink href={`tel:${plan.phone.e164}`} icon={<PhoneIcon />}>
-							{tP("action.call.label", { phone: plan.phone.display })}
+							{callLabel(plan.phone)}
 						</ActionLink>
 					}
 				/>
