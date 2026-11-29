@@ -74,6 +74,12 @@ type SitemapGroup = (typeof SITEMAP_GROUPS)[number];
 
 const LOC = /<loc>([^<]+)<\/loc>/g;
 const LASTMOD = /<lastmod>([^<]+)<\/lastmod>/g;
+const URL_ENTRY = /<url>([\s\S]*?)<\/url>/g;
+const XHTML_LINK = /<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g;
+
+/** hreflang alternates by language tag, with the trailing slash of the homes dropped. */
+const byHreflang = (pairs: Iterable<[string, string]>) =>
+	Object.fromEntries([...pairs].map(([hreflang, href]) => [hreflang, href.replace(/\/$/, "")]));
 
 /**
  * `fn` over every item with at most `limit` calls in flight, results in the items' order.
@@ -136,17 +142,33 @@ async function chunkLocs(request: APIRequestContext, origin: string, chunk: stri
 	const response = await request.get(chunk);
 	expect(response.status(), chunk).toBe(200);
 	const xml = await response.text();
+	// The xhtml namespace only in a chunk whose URLs have hreflang alternates.
 	expect(xml, chunk).toMatch(
-		/<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/,
+		xml.includes("<xhtml:link")
+			? /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9" xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml">/
+			: /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/,
 	);
 	expect(xml, chunk).not.toMatch(/changefreq|priority/);
-	const locs = [...xml.matchAll(LOC)].map((match) => match[1] ?? "");
-	expect(locs.length, chunk).toBeGreaterThan(0);
-	expect(locs.length, chunk).toBeLessThanOrEqual(50_000);
+	const entries = [...xml.matchAll(URL_ENTRY)].map((match) => {
+		const body = match[1] ?? "";
+		return {
+			url: /<loc>([^<]+)<\/loc>/.exec(body)?.[1] ?? "",
+			group: group as SitemapGroup,
+			alternates: byHreflang(
+				[...body.matchAll(XHTML_LINK)].map((link): [string, string] => [
+					link[1] ?? "",
+					link[2] ?? "",
+				]),
+			),
+		};
+	});
+	expect(entries.length, chunk).toBe([...xml.matchAll(LOC)].length);
+	expect(entries.length, chunk).toBeGreaterThan(0);
+	expect(entries.length, chunk).toBeLessThanOrEqual(50_000);
 	for (const lastmod of xml.matchAll(LASTMOD)) {
 		expect(lastmod[1], chunk).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 	}
-	return locs.map((url) => ({ url, group: group as SitemapGroup }));
+	return entries;
 }
 
 /** Every URL of the sitemap with the group of the chunk listing it, in the index's order. */
@@ -215,7 +237,28 @@ test("the index lists valid chunks of unique URLs, each under its market's segme
 		expect(lastmod[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 	}
 
-	const urls = (await sitemapEntries(request, origin)).map((entry) => entry.url);
+	const entries = await sitemapEntries(request, origin);
+	const urls = entries.map((entry) => entry.url);
+	// hreflang: the homes and the institutional pages, each the same set in every market,
+	// reciprocal (every alternate is listed, with the same set).
+	const alternatesOf = new Map(
+		entries.map((entry) => [entry.url.replace(/\/$/, ""), entry.alternates]),
+	);
+	const about = alternatesOf.get(`${origin}/at/ueber-uns`) ?? {};
+	expect(Object.keys(about)).toHaveLength(21);
+	expect(about["de-DE"]).toBe(`${origin}/de/ueber-uns`);
+	expect(about["de-CH"]).toBe(`${origin}/ch/ueber-uns`);
+	expect(about["x-default"]).toBeUndefined();
+	expect(Object.keys(alternatesOf.get(`${origin}/ie/open-source`) ?? {})).toHaveLength(21);
+	expect(Object.keys(alternatesOf.get(origin) ?? {})).toHaveLength(22);
+	expect(alternatesOf.get(`${origin}/de/daten`)).toEqual({});
+	for (const entry of entries) {
+		for (const [hreflang, href] of Object.entries(entry.alternates)) {
+			expect(alternatesOf.get(href), `${entry.url} → ${hreflang} ${href}`).toEqual(
+				entry.alternates,
+			);
+		}
+	}
 	// Enough URLs for every part below to check some.
 	expect(urls.length).toBeGreaterThanOrEqual(SITEMAP_PARTS);
 	expect(new Set(urls).size).toBe(urls.length);
@@ -276,7 +319,7 @@ for (let part = 1; part <= SITEMAP_PARTS; part++) {
 		expect(mine.length).toBeGreaterThan(0);
 		test.setTimeout(SITEMAP_BASE_TIMEOUT_MS + mine.length * SITEMAP_MS_PER_URL);
 		const started = Date.now();
-		await mapConcurrently(mine, SITEMAP_CONCURRENCY, async ({ url, group }) => {
+		await mapConcurrently(mine, SITEMAP_CONCURRENCY, async ({ url, group, alternates }) => {
 			// owner.spec.ts removes and restores this claimed page while the specs run in
 			// parallel (#119): the sitemap, cached up to five minutes, may still list it meanwhile.
 			if (MUTATED_BY_OTHER_SPECS.some((path) => url === `${origin}${path}`)) return;
@@ -290,6 +333,15 @@ for (let part = 1; part <= SITEMAP_PARTS; part++) {
 			expect(page.meta("robots"), url).toEqual(["index, follow"]);
 			const canonical = page.links.find((link) => link.rel === "canonical")?.href ?? "";
 			expect(canonical.replace(/\/$/, ""), url).toBe(url.replace(/\/$/, ""));
+			// The sitemap's hreflang set, when it prints one, is the head's.
+			if (Object.keys(alternates).length > 0) {
+				const head = byHreflang(
+					page.links
+						.filter((link) => link.rel === "alternate" && link.hreflang)
+						.map((link): [string, string] => [link.hreflang ?? "", link.href ?? ""]),
+				);
+				expect(head, url).toEqual(alternates);
+			}
 		});
 		test.info().annotations.push({
 			type: "sitemap",

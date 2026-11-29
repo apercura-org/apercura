@@ -27,16 +27,40 @@ export function sitemapIndexXml(entries: { loc: string; lastmod?: string }[]): s
 	return `${HEADER}<sitemapindex xmlns="${NAMESPACE}">\n${items}\n</sitemapindex>\n`;
 }
 
-export function urlSetXml(entries: { loc: string; lastmod?: string }[]): string {
+const XHTML_NAMESPACE = "http://www.w3.org/1999/xhtml";
+
+export type UrlSetEntry = {
+	loc: string;
+	lastmod?: string;
+	/** hreflang alternates (absolute URLs by language tag), as `xhtml:link` after the URL. */
+	alternates?: Record<string, string>;
+};
+
+const alternateLinks = (alternates: Record<string, string> | undefined) =>
+	Object.entries(alternates ?? {})
+		.map(
+			([hreflang, href]) =>
+				`<xhtml:link rel="alternate" hreflang="${escapeXml(hreflang)}" href="${escapeXml(href)}"/>`,
+		)
+		.join("");
+
+/**
+ * A sitemap. An entry's hreflang alternates are printed as `xhtml:link` (Google's sitemap
+ * extension), the namespace declared only when one entry has some.
+ */
+export function urlSetXml(entries: UrlSetEntry[]): string {
 	const items = entries
 		.map(
 			(entry) =>
 				`<url><loc>${escapeXml(entry.loc)}</loc>${
 					entry.lastmod ? `<lastmod>${entry.lastmod}</lastmod>` : ""
-				}</url>`,
+				}${alternateLinks(entry.alternates)}</url>`,
 		)
 		.join("\n");
-	return `${HEADER}<urlset xmlns="${NAMESPACE}">\n${items}\n</urlset>\n`;
+	const xhtml = entries.some((entry) => entry.alternates && Object.keys(entry.alternates).length)
+		? ` xmlns:xhtml="${XHTML_NAMESPACE}"`
+		: "";
+	return `${HEADER}<urlset xmlns="${NAMESPACE}"${xhtml}>\n${items}\n</urlset>\n`;
 }
 
 /**

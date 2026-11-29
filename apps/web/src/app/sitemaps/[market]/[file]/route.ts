@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { FRANCE_SEGMENT } from "~/i18n/locales";
 import { guidePaths } from "~/lib/guides/catalog";
+import { sitemapAlternates } from "~/lib/seo";
 import { siteOrigin } from "~/lib/site-url";
 import { MARKET_STATIC_PATHS, marketPagePath, urlSetXml, xmlResponse } from "~/lib/sitemap-xml";
 import { hasDatabaseUrl } from "~/server/db";
@@ -34,11 +35,13 @@ export async function GET(
 	const chunk = Number(match?.[2]);
 	const origin = siteOrigin();
 	if (kind === "pages" && chunk === 0) {
-		// The static pages, then the guides with the date of their last change.
+		// The static pages (the home and the institutional pages with the hreflang set of their
+		// head), then the guides with the date of their last change.
 		return xmlResponse(
 			urlSetXml([
 				...MARKET_STATIC_PATHS[segment].map((path) => ({
 					loc: `${origin}${marketPagePath(segment, path)}`,
+					alternates: sitemapAlternates(path),
 				})),
 				// The guides are French articles: France's sitemap only.
 				...(segment === FRANCE_SEGMENT ? guidePaths() : []).map((guide) => ({

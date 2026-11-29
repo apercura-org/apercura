@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import type { ProseContent } from "~/components/institutional";
 import type { Href } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
-import { pageMetadata } from "./seo";
+import { crossMarketAlternates, isCrossMarketPath, pageMetadata } from "./seo";
 
 export type InstitutionalNamespace =
 	| "AboutPage"
@@ -111,7 +111,11 @@ export async function localeOf(params: Promise<{ locale: string }>): Promise<Loc
 	return hasLocale(routing.locales, locale) ? locale : routing.defaultLocale;
 }
 
-/** Title, description, robots (English stays noindex) and canonical of an institutional page. */
+/**
+ * Title, description, robots (English stays noindex), canonical and hreflang of an institutional
+ * page: the same page in every market (`crossMarketAlternates`) when it is written for none, else
+ * the market's own languages (`marketAlternates`, in `pageMetadata`).
+ */
 export async function institutionalMetadata(
 	params: Promise<{ locale: string }>,
 	namespace: InstitutionalNamespace,
@@ -128,6 +132,9 @@ export async function institutionalMetadata(
 		title: t("metaTitle"),
 		description: t("metaDescription"),
 		indexable: true,
+		...(typeof href === "string" && isCrossMarketPath(href)
+			? { languages: crossMarketAlternates(href) }
+			: {}),
 	});
 }
 
