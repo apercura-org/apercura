@@ -3,14 +3,13 @@
 import "../astryx/styles";
 import { DateInput } from "@astryxdesign/core/DateInput";
 import { type CalendarDate, parseDate } from "@internationalized/date";
-import { type ReactNode, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { useControlDescription } from "../astryx/aria";
+import { type ReactNode, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { errorStatus, hintOf, useControlDescription } from "../astryx/aria";
 import { localDay } from "../astryx/dates";
-import { describedBy, fieldLook } from "../astryx/field-look";
 import { AstryxIntl } from "../astryx/intl";
 import { markRequired } from "../astryx/native";
 import { textOf } from "../astryx/text";
-import { FieldDescription, FieldError } from "./field-parts";
+import { cn } from "../controls";
 import { useFieldValidation } from "./form";
 
 export interface DatePickerProps {
@@ -72,8 +71,6 @@ export function DatePicker({
 		}),
 		[],
 	);
-	const hintId = useId();
-	const errorId = useId();
 	useLayoutEffect(() => markRequired(field.current, "input", isRequired === true));
 	const { error } = useFieldValidation({
 		element: input,
@@ -83,11 +80,7 @@ export function DatePicker({
 		errorMessage,
 		checkRequired: () => (isRequired && !value ? requiredMessage() : null),
 	});
-	useControlDescription(
-		input,
-		error !== null,
-		describedBy(description != null && hintId, error !== null && errorId) ?? null,
-	);
+	useControlDescription(input, error !== null);
 	const constraints = useMemo(
 		() =>
 			isDateUnavailable
@@ -96,14 +89,12 @@ export function DatePicker({
 		[isDateUnavailable],
 	);
 	return (
-		<div
-			ref={field}
-			className={fieldLook.root(className)}
-			data-invalid={error !== null ? "" : undefined}
-		>
+		<div ref={field} className={cn("flex flex-col", className)}>
 			<AstryxIntl>
 				<DateInput
 					label={textOf(label)}
+					description={hintOf(description)}
+					status={errorStatus(error)}
 					value={iso(value) as never}
 					onChange={(next) => {
 						const date = next ? parseDate(next) : null;
@@ -117,13 +108,9 @@ export function DatePicker({
 					format="date"
 					presentation="adaptive-native"
 					isDisabled={isDisabled}
-					containerClassName={fieldLook.container}
-					controlClassName={fieldLook.control}
 				/>
 			</AstryxIntl>
 			{name ? <input type="hidden" name={name} value={iso(value) ?? ""} /> : null}
-			{description != null ? <FieldDescription id={hintId}>{description}</FieldDescription> : null}
-			<FieldError id={errorId}>{error}</FieldError>
 		</div>
 	);
 }

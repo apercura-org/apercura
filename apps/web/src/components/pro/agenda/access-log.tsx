@@ -1,11 +1,19 @@
 "use client";
 
-import { Button, Notice, SkeletonText, tableStyles } from "@apercura/ui";
+import {
+	Button,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
+	Notice,
+	SkeletonText,
+} from "@apercura/ui";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
 import { useTRPC } from "~/trpc/client";
-
-const table = tableStyles();
 
 const KNOWN_PURPOSES = new Set(["agenda_list", "notify", "manage", "ics_feed", "decrypt_volume"]);
 
@@ -56,57 +64,45 @@ export function AccessLog({ organizationId }: { organizationId: string }) {
 				<p className="text-body text-ink">{t("empty")}</p>
 			) : (
 				<div className="overflow-x-auto">
-					<table className={table.table()}>
-						<thead className={table.head()}>
-							<tr>
-								<th scope="col" className={table.column()}>
-									{t("columns.when")}
-								</th>
-								<th scope="col" className={table.column()}>
-									{t("columns.who")}
-								</th>
-								<th scope="col" className={table.column()}>
-									{t("columns.what")}
-								</th>
-								<th scope="col" className={table.column()}>
-									{t("columns.why")}
-								</th>
-								<th scope="col" className={`${table.column()} text-end`}>
-									{t("columns.records")}
-								</th>
-							</tr>
-						</thead>
-						<tbody>
+					<DataTable>
+						<DataTableHeader>
+							<DataTableHeaderCell>{t("columns.when")}</DataTableHeaderCell>
+							<DataTableHeaderCell>{t("columns.who")}</DataTableHeaderCell>
+							<DataTableHeaderCell>{t("columns.what")}</DataTableHeaderCell>
+							<DataTableHeaderCell>{t("columns.why")}</DataTableHeaderCell>
+							<DataTableHeaderCell align="end">{t("columns.records")}</DataTableHeaderCell>
+						</DataTableHeader>
+						<DataTableBody>
 							{events.map((event) => (
-								<tr key={event.id} className={table.row()}>
-									<td className={`${table.cell()} whitespace-nowrap tabular`}>
+								<DataTableRow key={event.id}>
+									<DataTableCell className="whitespace-nowrap tabular">
 										{when(event.createdAt)}
-									</td>
-									<td className={table.cell()}>
+									</DataTableCell>
+									<DataTableCell>
 										<span className="flex flex-col">
 											<span className="font-semibold">{who(event)}</span>
 											{event.userEmail ? (
 												<span className="text-meta text-ink-muted">{event.userEmail}</span>
 											) : null}
 										</span>
-									</td>
-									<td className={table.cell()}>
+									</DataTableCell>
+									<DataTableCell>
 										{event.action === "decrypt" || event.action === "alert"
 											? t(`action.${event.action}`)
 											: t("action.unknown", { action: event.action })}
-									</td>
-									<td className={table.cell()}>
+									</DataTableCell>
+									<DataTableCell>
 										{KNOWN_PURPOSES.has(event.purpose)
 											? t(`purpose.${event.purpose as "agenda_list"}`)
 											: t("purpose.unknown", { purpose: event.purpose })}
-									</td>
-									<td className={`${table.cell()} text-end tabular`}>
+									</DataTableCell>
+									<DataTableCell align="end" className="tabular">
 										{event.action === "alert" ? "" : t("records", { count: event.records })}
-									</td>
-								</tr>
+									</DataTableCell>
+								</DataTableRow>
 							))}
-						</tbody>
-					</table>
+						</DataTableBody>
+					</DataTable>
 				</div>
 			)}
 			{query.hasNextPage ? (

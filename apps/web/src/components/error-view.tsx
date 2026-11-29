@@ -1,15 +1,13 @@
 import { BrandLogo } from "@apercura/ui";
 
 /*
- * The error boundaries load with every page, so this view leaves the style recipes out (their
- * runtime would join every page's JavaScript): the classes are those of
- * `buttonStyles({ intent: "stamp", size: "lg" })` and `linkStyles()`, written out.
+ * The error boundaries load with every page, so this view is drawn by the server-side control
+ * classes (`theme.css`), written out: Astryx's primary button at its large size, and its link.
  */
-const STAMP_BUTTON =
-	"ink-press focus-ring relative inline-flex min-h-13 min-w-44 max-w-full cursor-pointer select-none items-center justify-center gap-2 rounded-field border border-stamp bg-stamp px-6 font-display text-body font-semibold tracking-[-0.003em] text-paper no-underline hover:border-stamp-strong hover:bg-stamp-strong forced-colors:border-2 forced-colors:border-[ButtonText]";
-const TEXT_LINK = "link-base focus-ring inline-flex min-h-11 items-center text-body text-ink";
+const STAMP_BUTTON = "button button-primary button-lg min-w-44 px-6";
+const TEXT_LINK = "link inline-flex min-h-11 items-center text-body";
 const LOGO_LINK =
-	"focus-ring -ms-1 inline-flex min-h-11 items-center rounded-field px-1 text-ink no-underline";
+	"-ms-1 inline-flex min-h-11 items-center rounded-field px-1 text-ink no-underline";
 
 /** The digest Next.js gives an error from the server, the only part of it a visitor sees. */
 export function errorDigest(error: unknown): string | null {
@@ -27,7 +25,7 @@ export interface ErrorViewText {
 
 /**
  * What a visitor sees when a page fails: the logo back home over a hairline, what happened
- * in a sentence, "try again" as the stamp button (it presses like every primary action), the way
+ * in a sentence, "try again" as the accent button, the way
  * home, and the digest of a server error as a reference for support, never the error itself.
  */
 export function ErrorView({

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Form, linkStyles, Notice, TextField } from "@apercura/ui";
+import { Button, Form, Notice, TextField } from "@apercura/ui";
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { getPathname, Link } from "~/i18n/navigation";
@@ -113,7 +113,7 @@ export function SignUpForm() {
 			</Form>
 			<p className="text-body text-ink">
 				{t("signUp.haveAccount")}{" "}
-				<Link href={withReturnTo(PRO_ROUTES.signIn, returnTo)} className={linkStyles()}>
+				<Link href={withReturnTo(PRO_ROUTES.signIn, returnTo)} className="link">
 					{t("signUp.signInLink")}
 				</Link>
 			</p>

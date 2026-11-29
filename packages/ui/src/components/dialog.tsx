@@ -17,7 +17,6 @@ import {
 } from "react";
 import { textOf } from "../astryx/text";
 import { CloseIcon } from "../icons";
-import { cn } from "../recipes";
 import { Button } from "./button";
 import { Popover, PopoverDialog, type PopoverDialogProps } from "./popover";
 
@@ -142,7 +141,7 @@ function Header({
 	showClose: boolean;
 }) {
 	return (
-		<header className="surface-shade flex min-h-14 shrink-0 items-center justify-between gap-4 border-b border-rule-soft ps-5 pe-1.5">
+		<header className="flex min-h-14 shrink-0 items-center justify-between gap-4 ps-5 pe-1.5">
 			{/* The title takes the focus when the dialog opens (Astryx's `data-autofocus`), so a
 			    screen reader reads it first; it is not in the Tab order. */}
 			<h2
@@ -154,13 +153,7 @@ function Header({
 				{title}
 			</h2>
 			{showClose ? (
-				<Button
-					intent="quiet"
-					size="icon"
-					onPress={close}
-					aria-label={closeLabel}
-					className="shrink-0 rounded-field px-0 text-ink no-underline hover:bg-rule-soft"
-				>
+				<Button intent="quiet" size="icon" onPress={close} aria-label={closeLabel}>
 					<CloseIcon className="size-6" />
 				</Button>
 			) : null}
@@ -168,7 +161,7 @@ function Header({
 	);
 }
 
-/** Modal dialog, built on Astryx's (a native `<dialog>`): a panel with its title strip on the quiet shade. */
+/** Modal dialog, built on Astryx's (a native `<dialog>`): its title and close button over the content, as Astryx draws it. */
 export function Dialog(props: DialogFrameProps) {
 	const { title, closeLabel, children, role = "dialog" } = props;
 	const { open, setOpen, close } = useOverlayState(props);
@@ -184,7 +177,6 @@ export function Dialog(props: DialogFrameProps) {
 			padding={0}
 			aria-labelledby={titleId}
 			role={role}
-			className="overflow-hidden rounded-panel border border-rule-soft bg-paper text-ink shadow-overlay forced-colors:border-[CanvasText]"
 		>
 			<Header
 				id={titleId}
@@ -226,9 +218,6 @@ export function Sheet(props: SheetProps) {
 			width={size === "lg" ? "44rem" : "28rem"}
 			padding={0}
 			experimental={{ isFullWidthOnMobile: true }}
-			className={cn(
-				"border-0 border-rule-soft bg-paper text-ink shadow-overlay sm:border-s forced-colors:border-[CanvasText]",
-			)}
 		>
 			<div className="flex h-full flex-col">
 				<Header id={titleId} title={title} closeLabel={closeLabel} close={close} showClose />

@@ -1,4 +1,4 @@
-import { ChevronRightIcon, cn, linkStyles } from "@apercura/ui";
+import { ChevronRightIcon, cn } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { getPathname, type Href, Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
@@ -19,7 +19,7 @@ export async function trailEntries(
 }
 
 const crumb = cn(
-	linkStyles({ tone: "muted" }),
+	"link-muted",
 	"inline-flex min-h-11 items-center",
 	"data-current:cursor-default data-current:font-semibold data-current:text-ink data-current:no-underline",
 );

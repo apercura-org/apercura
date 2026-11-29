@@ -1,4 +1,4 @@
-import { Badge, FieldRow, linkStyles } from "@apercura/ui";
+import { Badge, FieldRow } from "@apercura/ui";
 import type { ReactNode } from "react";
 import { TextLink } from "~/components/text-link";
 import { rhythm, sectionTitle } from "~/lib/rhythm";
@@ -138,7 +138,7 @@ export function LegalFactValue({
 		);
 	}
 	return email ? (
-		<a href={`mailto:${fact.value}`} className={linkStyles()}>
+		<a href={`mailto:${fact.value}`} className="link">
 			{fact.value}
 		</a>
 	) : (

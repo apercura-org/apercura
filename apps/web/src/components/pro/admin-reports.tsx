@@ -3,21 +3,24 @@
 import {
 	Badge,
 	Button,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
 	EmptyState,
 	Notice,
 	Tab,
 	TabList,
 	TabPanel,
 	Tabs,
-	tableStyles,
 } from "@apercura/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "~/i18n/navigation";
 import { useTRPC } from "~/trpc/client";
-
-const table = tableStyles();
 
 type Revealed = { id: string; lines: { label: string; value: string }[] };
 
@@ -93,24 +96,18 @@ export function AdminReports() {
 						<EmptyState title={t("removalsEmpty")} headingLevel={3} />
 					) : (
 						<div className="overflow-x-auto">
-							<table className={table.table()} aria-label={t("removalsCaption")}>
-								<thead className={table.head()}>
-									<tr>
-										<th scope="col" className={table.column()}>
-											{t("columns.page")}
-										</th>
-										<th scope="col" className={table.column()}>
-											{t("columns.received")}
-										</th>
-										<th scope="col" className={table.column()}>
-											<span className="sr-only">{t("columns.actions")}</span>
-										</th>
-									</tr>
-								</thead>
-								<tbody>
+							<DataTable caption={t("removalsCaption")} captionHidden>
+								<DataTableHeader>
+									<DataTableHeaderCell>{t("columns.page")}</DataTableHeaderCell>
+									<DataTableHeaderCell>{t("columns.received")}</DataTableHeaderCell>
+									<DataTableHeaderCell>
+										<span className="sr-only">{t("columns.actions")}</span>
+									</DataTableHeaderCell>
+								</DataTableHeader>
+								<DataTableBody>
 									{(removals.data ?? []).map((item) => (
-										<tr key={item.id} className={table.row()}>
-											<td className={table.cell()}>
+										<DataTableRow key={item.id}>
+											<DataTableCell>
 												<Link
 													href={{ pathname: "/praticien/[slug]", params: { slug: item.slug } }}
 													className="underline"
@@ -121,11 +118,11 @@ export function AdminReports() {
 													{item.nationalId}
 												</span>
 												{details(item.id)}
-											</td>
-											<td className={table.cell({ className: "tabular text-meta" })}>
+											</DataTableCell>
+											<DataTableCell className="tabular text-meta">
 												{date(item.createdAt)}
-											</td>
-											<td className={table.cell({ className: "text-right" })}>
+											</DataTableCell>
+											<DataTableCell align="end">
 												<div className="flex flex-wrap justify-end gap-2">
 													<Button
 														intent="quiet"
@@ -154,11 +151,11 @@ export function AdminReports() {
 														{t("rejectRemoval")}
 													</Button>
 												</div>
-											</td>
-										</tr>
+											</DataTableCell>
+										</DataTableRow>
 									))}
-								</tbody>
-							</table>
+								</DataTableBody>
+							</DataTable>
 						</div>
 					)}
 				</TabPanel>
@@ -167,27 +164,19 @@ export function AdminReports() {
 						<EmptyState title={t("reportsEmpty")} headingLevel={3} />
 					) : (
 						<div className="overflow-x-auto">
-							<table className={table.table()} aria-label={t("reportsCaption")}>
-								<thead className={table.head()}>
-									<tr>
-										<th scope="col" className={table.column()}>
-											{t("columns.page")}
-										</th>
-										<th scope="col" className={table.column()}>
-											{t("columns.kind")}
-										</th>
-										<th scope="col" className={table.column()}>
-											{t("columns.received")}
-										</th>
-										<th scope="col" className={table.column()}>
-											<span className="sr-only">{t("columns.actions")}</span>
-										</th>
-									</tr>
-								</thead>
-								<tbody>
+							<DataTable caption={t("reportsCaption")} captionHidden>
+								<DataTableHeader>
+									<DataTableHeaderCell>{t("columns.page")}</DataTableHeaderCell>
+									<DataTableHeaderCell>{t("columns.kind")}</DataTableHeaderCell>
+									<DataTableHeaderCell>{t("columns.received")}</DataTableHeaderCell>
+									<DataTableHeaderCell>
+										<span className="sr-only">{t("columns.actions")}</span>
+									</DataTableHeaderCell>
+								</DataTableHeader>
+								<DataTableBody>
 									{(reports.data ?? []).map((item) => (
-										<tr key={item.id} className={table.row()}>
-											<td className={table.cell()}>
+										<DataTableRow key={item.id}>
+											<DataTableCell>
 												{item.slug ? (
 													<Link
 														href={{ pathname: "/praticien/[slug]", params: { slug: item.slug } }}
@@ -199,16 +188,16 @@ export function AdminReports() {
 													<span className="text-ink-muted">{t("noPage")}</span>
 												)}
 												{details(item.id)}
-											</td>
-											<td className={table.cell()}>
+											</DataTableCell>
+											<DataTableCell>
 												<Badge tone={item.kind === "impersonation" ? "error" : "ink"}>
 													{t(`kinds.${item.kind as "wrong_info"}`)}
 												</Badge>
-											</td>
-											<td className={table.cell({ className: "tabular text-meta" })}>
+											</DataTableCell>
+											<DataTableCell className="tabular text-meta">
 												{date(item.createdAt)}
-											</td>
-											<td className={table.cell({ className: "text-right" })}>
+											</DataTableCell>
+											<DataTableCell align="end">
 												<div className="flex flex-wrap justify-end gap-2">
 													<Button intent="quiet" onPress={() => readReport.mutate({ id: item.id })}>
 														{t("read")}
@@ -228,11 +217,11 @@ export function AdminReports() {
 														{t("dismiss")}
 													</Button>
 												</div>
-											</td>
-										</tr>
+											</DataTableCell>
+										</DataTableRow>
 									))}
-								</tbody>
-							</table>
+								</DataTableBody>
+							</DataTable>
 						</div>
 					)}
 				</TabPanel>

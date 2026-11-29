@@ -1,4 +1,4 @@
-import { cn } from "../recipes";
+import { cn } from "../controls";
 import { bandPath, type SealSpec, sealSpec, ticksPath } from "./seal-spec";
 
 export interface SealProps {

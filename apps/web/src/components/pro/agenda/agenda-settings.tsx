@@ -3,13 +3,12 @@
 import {
 	Badge,
 	Button,
-	buttonStyles,
+	buttonClass,
 	ComboBox,
 	DatePicker,
 	EmptyState,
 	Form,
 	ListBoxItem,
-	linkStyles,
 	Notice,
 	Radio,
 	RadioGroup,
@@ -138,7 +137,7 @@ export function AgendaSettings({ organizationId }: { organizationId: string }) {
 				<ul className="flex flex-col border-t border-rule-soft">
 					{index.map(([id, label]) => (
 						<li key={id} className="border-b border-rule-soft">
-							<a href={`#${id}`} className={`${linkStyles()} flex min-h-11 items-center text-meta`}>
+							<a href={`#${id}`} className="link flex min-h-11 items-center text-meta">
 								{label}
 							</a>
 						</li>
@@ -153,7 +152,7 @@ export function AgendaSettings({ organizationId }: { organizationId: string }) {
 							description={t("places.none")}
 							headingLevel={3}
 							action={
-								<Link href={PRO_ROUTES.pageEditor} className={buttonStyles({ intent: "ink" })}>
+								<Link href={PRO_ROUTES.pageEditor} className={buttonClass("ink")}>
 									{t("places.addPlace")}
 								</Link>
 							}
@@ -313,7 +312,7 @@ function CalendarSettings({
 				<FeedSettings organizationId={organizationId} calendar={calendar} onChanged={onChanged} />
 			</Section>
 			<p>
-				<Link href={PRO_ROUTES.accessLog} className={linkStyles()}>
+				<Link href={PRO_ROUTES.accessLog} className="link">
 					{t("logLink")}
 				</Link>
 			</p>
@@ -406,7 +405,7 @@ function Gate({
 						<>
 							<p className="max-w-[65ch] text-meta text-ink-muted">{t("deontology")}</p>
 							<p>
-								<Link href={PRO_ROUTES.pageEditor} className={buttonStyles({ intent: "ink" })}>
+								<Link href={PRO_ROUTES.pageEditor} className={buttonClass("ink")}>
 									{t("editPage")}
 								</Link>
 							</p>

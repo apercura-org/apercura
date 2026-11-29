@@ -1,9 +1,10 @@
 "use client";
 
-import { type FormEvent, type ReactNode, useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { SuggestBox } from "../astryx/suggest-box";
+import { cn } from "../controls";
 import { SearchIcon } from "../icons";
-import { buttonStyles, cn, searchStyles } from "../recipes";
+import { searchClasses as search } from "./search-classes";
 
 export interface BookletComboOption {
 	id: string;
@@ -46,8 +47,6 @@ export interface BookletComboFieldProps {
 	 */
 	emptyStatus?: string;
 }
-
-const search = searchStyles();
 
 /**
  * One printed search cell with suggestions: its text is submitted with the surrounding GET
@@ -95,8 +94,8 @@ export function BookletComboField({
 		onInputChange?.(next);
 	};
 	return (
-		<div className={search.cell()}>
-			<label htmlFor={id} className={search.label()}>
+		<div className={search.cell}>
+			<label htmlFor={id} className={search.label}>
 				{label}
 			</label>
 			<SuggestBox
@@ -129,7 +128,7 @@ export function BookletComboField({
 							placeholder={hint}
 							autoComplete={autoComplete}
 							enterKeyHint="search"
-							className={search.input()}
+							className={search.input}
 						/>
 					</div>
 				)}
@@ -159,17 +158,6 @@ export interface BookletSearchFrameProps {
 }
 
 /**
- * Submitted with the keyboard, the stamp button presses as it does under a pointer (`.ink-press`):
- * the ink gives for 120 ms while the browser loads the results.
- */
-function pressStamp(event: FormEvent<HTMLFormElement>) {
-	const stamp = event.currentTarget.querySelector<HTMLElement>("button[type=submit]");
-	if (!stamp) return;
-	stamp.setAttribute("data-pressed", "");
-	window.setTimeout(() => stamp.removeAttribute("data-pressed"), 120);
-}
-
-/**
  * The search as a row of the printed form, soft fields then the stamp button, holding
  * interactive cells. Same look and GET contract as `BookletSearch`.
  */
@@ -184,16 +172,9 @@ export function BookletSearchFrame({
 	landmark = true,
 }: BookletSearchFrameProps) {
 	const form = (
-		<form id={formId} action={action} method="get" onSubmit={pressStamp} className={search.form()}>
-			<div className={search.cells()}>{children}</div>
-			<button
-				type="submit"
-				className={buttonStyles({
-					intent: "stamp",
-					size: "lg",
-					className: search.submit(),
-				})}
-			>
+		<form id={formId} action={action} method="get" className={search.form}>
+			<div className={search.cells}>{children}</div>
+			<button type="submit" className={search.submit}>
 				<SearchIcon className="size-5" />
 				{submitLabel}
 			</button>

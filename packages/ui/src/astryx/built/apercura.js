@@ -359,6 +359,20 @@ export const apercuraTheme = {
       "variant:destructive": {
         "backgroundColor": "var(--color-error-muted)",
         "color": "var(--color-on-error-muted)"
+      },
+      "base": {
+        "whiteSpace": "normal",
+        "height": "auto",
+        "textAlign": "center"
+      },
+      "size:sm": {
+        "minHeight": "var(--size-element-sm)"
+      },
+      "size:md": {
+        "minHeight": "var(--size-element-md)"
+      },
+      "size:lg": {
+        "minHeight": "var(--size-element-lg)"
       }
     },
     "badge": {

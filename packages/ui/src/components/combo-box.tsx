@@ -2,9 +2,10 @@
 
 import "../astryx/styles";
 import { type Key, type ReactNode, useId, useMemo, useRef, useState } from "react";
-import { describedBy, fieldLook } from "../astryx/field-look";
+import { describedBy } from "../astryx/aria";
 import { SuggestBox } from "../astryx/suggest-box";
 import { textOf } from "../astryx/text";
+import { cn } from "../controls";
 import { FieldDescription, FieldError, Label } from "./field-parts";
 import { useFieldValidation } from "./form";
 import { collectItems } from "./list-box";
@@ -35,7 +36,7 @@ export interface ComboBoxProps<T> {
 }
 
 /**
- * Text input with a list of suggestions (cities, professions), on the booklet's field and
+ * Text input with a list of suggestions (cities, professions), drawn like Astryx's text field, on
  * Astryx's layer (`SuggestBox`). The text stays free; choosing a row writes its text.
  */
 export function ComboBox<T>({
@@ -83,7 +84,7 @@ export function ComboBox<T>({
 		onInputChange?.(next);
 	};
 	return (
-		<div className={fieldLook.root(className)} data-invalid={error !== null ? "" : undefined}>
+		<div className={cn("flex flex-col gap-1.5", className)}>
 			<Label htmlFor={id}>{label}</Label>
 			<SuggestBox
 				value={value}
@@ -98,7 +99,10 @@ export function ComboBox<T>({
 				}}
 			>
 				{(box, anchor) => (
-					<div ref={anchor} className={fieldLook.control}>
+					<div
+						ref={anchor}
+						className={cn("input-box flex items-center", error !== null && "border-error")}
+					>
 						<input
 							{...box}
 							id={id}
@@ -112,6 +116,7 @@ export function ComboBox<T>({
 							required={isRequired}
 							disabled={isDisabled}
 							autoComplete="off"
+							className="min-h-11 min-w-0 flex-1 bg-transparent px-3 text-body text-ink outline-none placeholder:text-ink-muted"
 							aria-invalid={error !== null || undefined}
 							aria-describedby={describedBy(description != null && hintId, error && errorId)}
 						/>

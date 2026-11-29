@@ -2,14 +2,12 @@
 
 import "../astryx/styles";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
-import { type ReactNode, useId, useRef, useState } from "react";
-import { useControlDescription } from "../astryx/aria";
-import { fieldLook } from "../astryx/field-look";
+import { type ReactNode, useRef, useState } from "react";
+import { errorStatus, useControlDescription } from "../astryx/aria";
 import { AstryxIntl } from "../astryx/intl";
 import { nativeConstraints } from "../astryx/native";
 import { textOf } from "../astryx/text";
-import { cn } from "../recipes";
-import { FieldError } from "./field-parts";
+import { cn } from "../controls";
 import { useFieldValidation } from "./form";
 
 export interface CheckboxProps {
@@ -30,7 +28,7 @@ export interface CheckboxProps {
 	id?: string;
 }
 
-/** Checkbox, built on Astryx's: a printed square ticked in ink (the Apercura theme). */
+/** Checkbox: Astryx's `CheckboxInput` as Astryx draws it, its error under it. */
 export function Checkbox({
 	children,
 	isSelected,
@@ -49,7 +47,6 @@ export function Checkbox({
 	const [own, setOwn] = useState(defaultSelected);
 	const checked = isSelected ?? own;
 	const input = useRef<HTMLInputElement>(null);
-	const errorId = useId();
 	const { error } = useFieldValidation({
 		element: input,
 		name,
@@ -59,10 +56,7 @@ export function Checkbox({
 	});
 	useControlDescription(input, error !== null);
 	return (
-		<div
-			className={cn("group/field flex flex-col gap-1.5", className)}
-			data-invalid={error !== null ? "" : undefined}
-		>
+		<div className={cn("flex flex-col", className)}>
 			<AstryxIntl>
 				<CheckboxInput
 					ref={input}
@@ -74,14 +68,12 @@ export function Checkbox({
 						onChange?.(next);
 					}}
 					htmlName={name}
-					aria-describedby={error ? errorId : undefined}
+					status={errorStatus(error)}
 					{...nativeConstraints({ required: isRequired })}
 					isDisabled={isDisabled}
 					isReadOnly={isReadOnly}
-					className={fieldLook.container}
 				/>
 			</AstryxIntl>
-			<FieldError id={errorId}>{error}</FieldError>
 		</div>
 	);
 }

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "../recipes";
+import { cn } from "../controls";
 
 /** The page's state, as an ink treatment of its stamp. */
 export type StampInk = "outlined" | "solid" | "hatched";

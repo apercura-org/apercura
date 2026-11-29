@@ -12,6 +12,7 @@ import {
 	readCode,
 } from "./booking-helpers";
 import { BOOKING_PRACTITIONERS } from "./booking-seed";
+import { expectFieldError } from "./field-error";
 import { waitForEmail } from "./mailpit";
 import { createProAccount, expectNoAxeViolations, pageAgendaUntil, testDb } from "./pro";
 
@@ -46,14 +47,15 @@ test("a patient books a home visit in a commune the nurse visits", async ({ page
 	).toBeVisible();
 	await reason.check({ force: true });
 	await dialog.getByRole("button", { name: "Continuer" }).click();
-	await expect(dialog.getByText("Choisissez votre commune.")).toBeVisible();
 	// The focus moves to the list, which reads its error.
-	await expect(dialog.getByRole("combobox", { name: /Votre commune/ })).toBeFocused();
+	const commune = dialog.getByRole("combobox", { name: /Votre commune/ });
+	await expectFieldError(commune, "Choisissez votre commune.");
+	await expect(commune).toBeFocused();
 	expect(await axeViolations(page)).toEqual([]);
 
 	// The hidden select carries the autofill hint of the commune.
 	await expect(dialog.locator('select[autocomplete="address-level2"]')).toBeAttached();
-	await dialog.getByRole("combobox", { name: /Votre commune/ }).click();
+	await commune.click();
 	await page.getByRole("option", { name: "Paris 15e Arrondissement (75015)" }).click();
 	await dialog.getByRole("button", { name: "Continuer" }).click();
 	await expect(dialog.getByRole("heading", { name: "Choisissez un horaire" })).toBeFocused();
@@ -67,14 +69,12 @@ test("a patient books a home visit in a commune the nurse visits", async ({ page
 
 	// The address is required: its error is announced like the other fields'.
 	await dialog.getByRole("button", { name: "Recevoir mon code" }).click();
-	await expect(dialog.getByText("Saisissez l’adresse de la visite.")).toBeVisible();
+	await expectFieldError(address, "Saisissez l’adresse de la visite.");
 	expect(await axeViolations(page)).toEqual([]);
 	// Four lines at most, said before anything is sent.
 	await address.fill("12 rue de la Simulation\nBâtiment B\n3e étage\nPorte gauche\nCode 1234");
 	await dialog.getByRole("button", { name: "Recevoir mon code" }).click();
-	await expect(
-		dialog.getByText("Écrivez l’adresse sur 4 lignes et en 300 caractères au plus."),
-	).toBeVisible();
+	await expectFieldError(address, "Écrivez l’adresse sur 4 lignes et en 300 caractères au plus.");
 	await address.fill(STREET);
 	await dialog.getByRole("button", { name: "Recevoir mon code" }).click();
 	await expect(dialog.getByRole("heading", { name: "Saisissez votre code" })).toBeVisible({

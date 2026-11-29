@@ -1,11 +1,15 @@
 import {
 	Badge,
-	buttonStyles,
+	buttonClass,
 	CheckIcon,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
 	EmptyState,
-	linkStyles,
 	MinusIcon,
-	tableStyles,
 } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
@@ -27,7 +31,6 @@ export const instant = false;
 
 type Props = PageProps<"/[locale]/pro/statistiques">;
 
-const table = tableStyles();
 const sectionHeading = "type-title text-ink";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -52,7 +55,7 @@ async function Stats({ locale }: { locale: Locale }) {
 					title={tEditor("empty.title")}
 					description={tEditor("empty.body")}
 					action={
-						<Link href={PRO_ROUTES.claimStart} className={buttonStyles({ intent: "ink" })}>
+						<Link href={PRO_ROUTES.claimStart} className={buttonClass("ink")}>
 							{tEditor("empty.action")}
 						</Link>
 					}
@@ -128,35 +131,27 @@ async function Stats({ locale }: { locale: Locale }) {
 					/>
 				)}
 				<details className="max-w-3xl">
-					<summary className={`${linkStyles()} inline-flex min-h-11 cursor-pointer items-center`}>
+					<summary className="link inline-flex min-h-11 cursor-pointer items-center">
 						{t("dailyTableToggle")}
 					</summary>
 					<div className="overflow-x-auto pt-2">
-						<table className={table.table()}>
+						<DataTable>
 							<caption className="sr-only">{t("dailyCaption")}</caption>
-							<thead className={table.head()}>
-								<tr>
-									<th scope="col" className={table.column()}>
-										{t("columns.day")}
-									</th>
-									<th scope="col" className={table.column({ className: "text-right" })}>
-										{t("columns.views")}
-									</th>
-								</tr>
-							</thead>
-							<tbody>
+							<DataTableHeader>
+								<DataTableHeaderCell>{t("columns.day")}</DataTableHeaderCell>
+								<DataTableHeaderCell align="end">{t("columns.views")}</DataTableHeaderCell>
+							</DataTableHeader>
+							<DataTableBody>
 								{[...stats.daily].reverse().map((day) => (
-									<tr key={day.day} className={table.row()}>
-										<th scope="row" className={table.cell({ className: "font-normal" })}>
-											{long(day.day)}
-										</th>
-										<td className={table.cell({ className: "text-right tabular" })}>
+									<DataTableRow key={day.day}>
+										<DataTableCell rowHeader>{long(day.day)}</DataTableCell>
+										<DataTableCell align="end" className="tabular">
 											{format.number(day.views)}
-										</td>
-									</tr>
+										</DataTableCell>
+									</DataTableRow>
 								))}
-							</tbody>
-						</table>
+							</DataTableBody>
+						</DataTable>
 					</div>
 				</details>
 			</section>
@@ -166,37 +161,29 @@ async function Stats({ locale }: { locale: Locale }) {
 					{t("weeklyHeading")}
 				</h2>
 				<div className="max-w-3xl overflow-x-auto">
-					<table className={table.table()}>
+					<DataTable>
 						<caption className="sr-only">{t("weeklyCaption")}</caption>
-						<thead className={table.head()}>
-							<tr>
-								<th scope="col" className={table.column()}>
-									{t("columns.week")}
-								</th>
-								<th scope="col" className={table.column({ className: "text-right" })}>
-									{t("columns.views")}
-								</th>
-								<th scope="col" className={table.column({ className: "text-right" })}>
-									{t("columns.bookings")}
-								</th>
-							</tr>
-						</thead>
-						<tbody>
+						<DataTableHeader>
+							<DataTableHeaderCell>{t("columns.week")}</DataTableHeaderCell>
+							<DataTableHeaderCell align="end">{t("columns.views")}</DataTableHeaderCell>
+							<DataTableHeaderCell align="end">{t("columns.bookings")}</DataTableHeaderCell>
+						</DataTableHeader>
+						<DataTableBody>
 							{[...stats.weekly].reverse().map((week) => (
-								<tr key={week.weekStart} className={table.row()}>
-									<th scope="row" className={table.cell({ className: "font-normal" })}>
+								<DataTableRow key={week.weekStart}>
+									<DataTableCell rowHeader>
 										{t("weekOf", { date: short(week.weekStart) })}
-									</th>
-									<td className={table.cell({ className: "text-right tabular" })}>
+									</DataTableCell>
+									<DataTableCell align="end" className="tabular">
 										{format.number(week.views)}
-									</td>
-									<td className={table.cell({ className: "text-right tabular" })}>
+									</DataTableCell>
+									<DataTableCell align="end" className="tabular">
 										{format.number(week.bookings)}
-									</td>
-								</tr>
+									</DataTableCell>
+								</DataTableRow>
 							))}
-						</tbody>
-					</table>
+						</DataTableBody>
+					</DataTable>
 				</div>
 				<p className="max-w-[65ch] text-meta text-ink-muted">{t("bookingsNote")}</p>
 			</section>
@@ -239,7 +226,7 @@ async function Stats({ locale }: { locale: Locale }) {
 									{item.done ? null : target === "editor" ? (
 										<Link
 											href={PRO_ROUTES.pageEditor}
-											className={`${linkStyles()} inline-flex min-h-11 items-center`}
+											className="link inline-flex min-h-11 items-center"
 										>
 											{t("fix.editor")}
 											<span className="sr-only"> ({t(`checklist.${item.key}`)})</span>
@@ -247,7 +234,7 @@ async function Stats({ locale }: { locale: Locale }) {
 									) : page.isOwner ? (
 										<Link
 											href={PRO_ROUTES.agendaSettings}
-											className={`${linkStyles()} inline-flex min-h-11 items-center`}
+											className="link inline-flex min-h-11 items-center"
 										>
 											{t("fix.agenda")}
 											<span className="sr-only"> ({t(`checklist.${item.key}`)})</span>
@@ -270,10 +257,7 @@ async function Stats({ locale }: { locale: Locale }) {
 				<p className="text-meta text-ink">{t("privacy.excluded")}</p>
 				<p className="text-meta text-ink">{t("privacy.kept", { months })}</p>
 				<p>
-					<Link
-						href={PRO_ROUTES.share}
-						className={`${linkStyles()} inline-flex min-h-11 items-center`}
-					>
+					<Link href={PRO_ROUTES.share} className="link inline-flex min-h-11 items-center">
 						{t("shareLink")}
 					</Link>
 				</p>

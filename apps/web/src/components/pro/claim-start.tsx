@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, linkStyles, Notice } from "@apercura/ui";
+import { Button, Notice } from "@apercura/ui";
 import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "~/i18n/navigation";
@@ -35,7 +35,7 @@ export function ClaimStartButton({ reference }: { reference: string }) {
 					}
 				>
 					{code === "ALREADY_OWNER" ? (
-						<Link href={PRO_ROUTES.pageEditor} className={linkStyles()}>
+						<Link href={PRO_ROUTES.pageEditor} className="link">
 							{t("start.goToPage")}
 						</Link>
 					) : null}

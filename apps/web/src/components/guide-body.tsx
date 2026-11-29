@@ -5,7 +5,6 @@ import {
 	DataTableHeader,
 	DataTableHeaderCell,
 	DataTableRow,
-	linkStyles,
 	Notice,
 } from "@apercura/ui";
 import type { Token, Tokens } from "marked";
@@ -185,14 +184,14 @@ function inlineToken(token: Token, key: number, external: string): ReactNode {
 			const children = inline(link.tokens, external);
 			if (link.href.startsWith("https://")) {
 				return (
-					<a key={key} href={link.href} rel="noopener noreferrer" className={linkStyles()}>
+					<a key={key} href={link.href} rel="noopener noreferrer" className="link">
 						{children}
 						<span className="sr-only"> ({external})</span>
 					</a>
 				);
 			}
 			return (
-				<a key={key} href={link.href} className={linkStyles()}>
+				<a key={key} href={link.href} className="link">
 					{children}
 				</a>
 			);

@@ -1,4 +1,4 @@
-import { FieldList, linkStyles } from "@apercura/ui";
+import { FieldList } from "@apercura/ui";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BookletPage } from "~/components/booklet-page";
 import { InstitutionalCover, LegalFactRow, ProseSection } from "~/components/institutional";
@@ -26,7 +26,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/a-propo
 	const section = await proseSections(locale, "AboutPage");
 	const facts = legalFacts(serverEnv);
 	const tbc = tI("toBeCompleted");
-	const link = `${linkStyles()} inline-flex min-h-11 items-center text-body font-semibold`;
+	const link = "link inline-flex min-h-11 items-center text-body font-semibold";
 
 	return (
 		<PublicPage locale={locale} href={HREF}>

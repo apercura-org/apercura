@@ -386,32 +386,391 @@
 }
 
 /*
- * The recipes' longest class lists (src/recipes/index.ts), named once here. A page repeats a
- * link's or a focusable row's classes on every element, twice (in its HTML and in its React
- * payload, which the page cache stores again): written out, the focus ring and the link base
- * made up a quarter of a listing page. Same rules as the utilities they stand for.
+ * Nothing moves inside a closed disclosure. Chrome skips the rendering of a closed `<details>`'s
+ * content, so a transition that starts there (a link's colour when the theme changes, once its
+ * style has been read) never gets a frame: it is listed by `document.getAnimations()` but its
+ * `finished` promise never settles. Unlayered for the same reason as the rule above, and
+ * `transition: none` rather than a short duration, which would still start one.
+ */
+details:not([open]) > :not(summary),
+details:not([open]) > :not(summary) *,
+details:not([open]) > :not(summary)::before,
+details:not([open]) > :not(summary) ::before,
+details:not([open]) > :not(summary)::after,
+details:not([open]) > :not(summary) ::after {
+	transition: none;
+	animation: none;
+}
+
+/*
+ * Astryx's controls, drawn by the server. Astryx's `Link`, `Button`, `Badge`, `SegmentedControl`
+ * and `DropdownMenu` are client components whose runtime (tooltips, layers, press tracking) costs
+ * 60 to 230 KB of JavaScript on every page that prints one, and their stylesheet loads only with
+ * them. A public page draws the same controls from these few classes instead, on the variables
+ * the built theme defines on every page, with Astryx's own values (sizes, corners, weights, hover
+ * and press overlays, the dimmed disabled state). Inside client islands, Astryx's components
+ * draw themselves.
  *
- * In the components layer, below the utilities: a utility passed next to one of them still
- * wins, as when tailwind-merge dropped the conflicting class of the recipe. Only variant rules
- * (hover, focus-visible…) sit here that a plain utility could now beat: no call site passes a
- * conflicting plain class with them (an outline, a text-decoration thickness).
+ * In the components layer, under the utilities: a utility written next to one of them wins.
  */
 @layer components {
-	/* Focus ring for elements styled outside React Aria; colour comes from the surface. */
-	.focus-ring {
-		@apply outline-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-(--focus-ring) data-focus-visible:outline-3 data-focus-visible:outline-solid data-focus-visible:outline-offset-2 data-focus-visible:outline-(--focus-ring);
+	/*
+	 * Astryx's `Link` in primary (`link`) or secondary text (`link-muted`), always underlined
+	 * (`hasUnderline`), so a link never relies on colour; hovered, its colour leans 15 % toward
+	 * the hover tint, as Astryx's does.
+	 */
+	.link,
+	.link-muted {
+		--_link: var(--color-text-primary);
+		color: var(--_link);
+		text-decoration-line: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		border-radius: var(--radius-inner);
+		cursor: pointer;
+		transition: color var(--duration-fast) cubic-bezier(0.24, 1, 0.4, 1);
 	}
 
-	/* The same ring drawn inside the box: table rows and headers, list box options. */
-	.focus-ring-inset {
-		@apply outline-none data-focus-visible:outline-3 data-focus-visible:outline-solid data-focus-visible:-outline-offset-3 data-focus-visible:outline-(--focus-ring);
+	.link-muted {
+		--_link: var(--color-text-secondary);
 	}
 
-	/* Inline text link, always underlined; thicker underline on hover. */
-	.link-base {
-		@apply cursor-pointer rounded-mark underline decoration-1 underline-offset-[0.2em] transition-[text-decoration-thickness] duration-100 hover:decoration-2 data-hovered:decoration-2;
+	@media (hover: hover) {
+		.link:hover,
+		.link-muted:hover {
+			color: color-mix(in srgb, var(--_link), var(--color-tint-hover) 15%);
+		}
 	}
 
+	/*
+	 * Astryx's `Button`: `button` alone is its secondary variant (the neutral fill),
+	 * `button-primary` the accent, `button-ghost` no fill; `button-lg` the 52 px size,
+	 * `button-icon` the square icon-only one. Hover and press lay Astryx's overlay over the fill;
+	 * a press also scales the button to 98 %. Unlike Astryx's, a long label wraps (a phone number
+	 * on a phone, 400 % zoom) instead of being cut short.
+	 */
+	.button {
+		position: relative;
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		max-width: 100%;
+		min-height: var(--size-element-md);
+		padding: 0.5rem 0.75rem;
+		border: 0;
+		border-radius: var(--radius-element);
+		background-color: var(--color-neutral);
+		color: var(--color-text-primary);
+		font-family: inherit;
+		font-size: var(--text-label-size);
+		font-weight: 500;
+		line-height: var(--text-label-leading);
+		text-align: center;
+		text-decoration: none;
+		cursor: pointer;
+		user-select: none;
+		transition-property: background-image, background-color, color, opacity, transform;
+		transition-duration: var(--duration-fast);
+		transition-timing-function: cubic-bezier(0.24, 1, 0.4, 1);
+	}
+
+	.button svg {
+		flex-shrink: 0;
+	}
+
+	.button-primary {
+		background-color: var(--color-accent);
+		color: var(--color-on-accent);
+	}
+
+	.button-ghost {
+		background-color: transparent;
+	}
+
+	.button-lg {
+		min-height: var(--size-element-lg);
+	}
+
+	.button-icon {
+		width: var(--size-element-md);
+		padding: 0;
+	}
+
+	@media (hover: hover) {
+		.button:where(:not(:disabled, [aria-disabled="true"])):hover {
+			background-image: linear-gradient(var(--color-overlay-hover), var(--color-overlay-hover));
+		}
+	}
+
+	.button:where(:not(:disabled, [aria-disabled="true"])):active {
+		background-image: linear-gradient(var(--color-overlay-pressed), var(--color-overlay-pressed));
+	}
+
+	@media (prefers-reduced-motion: no-preference) and (pointer: fine) {
+		.button:where(:not(:disabled, [aria-disabled="true"])):active {
+			transform: scale(0.98);
+		}
+	}
+
+	.button:is(:disabled, [aria-disabled="true"]) {
+		opacity: 0.5;
+		cursor: default;
+	}
+
+	/*
+	 * Astryx's `Badge`: a 20 px pill in supporting type. Neutral by default, `badge-accent` (a
+	 * verified page, a booked slot) and `badge-error`; the words always carry the meaning.
+	 */
+	.badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		width: fit-content;
+		max-width: 100%;
+		min-height: 1.25rem;
+		padding: 0 0.5rem;
+		border-radius: 9999px;
+		background-color: var(--color-neutral);
+		color: var(--color-text-primary);
+		font-size: var(--text-supporting-size);
+		font-weight: 500;
+		line-height: var(--text-supporting-leading);
+	}
+
+	.badge-accent {
+		background-color: var(--color-accent-muted);
+		color: var(--color-text-accent);
+	}
+
+	.badge-error {
+		background-color: var(--color-error);
+		color: var(--color-on-error);
+	}
+
+	/* Astryx's `Skeleton`: the skeleton colour at a quarter, fading in and out. */
+	.skeleton {
+		display: block;
+		border-radius: var(--radius-inner);
+		background-color: var(--color-skeleton);
+		opacity: 0.25;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.skeleton {
+			animation: skeleton-fade 0.9s linear infinite alternate;
+		}
+	}
+
+	@keyframes skeleton-fade {
+		to {
+			opacity: 0.45;
+		}
+	}
+
+	/*
+	 * Astryx's `Banner`, unelevated: a muted panel in the container's corners. Neutral for
+	 * information (Astryx's info is blue, which the palette keeps out), `notice-success` and
+	 * `notice-error` on Astryx's status washes, their text in the status's own ink.
+	 */
+	.notice {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.75rem;
+		padding: 0.75rem 1rem;
+		border-radius: var(--radius-container);
+		background-color: var(--color-background-muted);
+		color: var(--color-text-primary);
+	}
+
+	.notice-success {
+		background-color: var(--color-success-muted);
+		color: var(--color-on-success-muted);
+	}
+
+	.notice-error {
+		background-color: var(--color-error-muted);
+		color: var(--color-on-error-muted);
+	}
+
+	/*
+	 * Astryx's text field: the emphasised edge on the surface, a soft inner edge on hover and,
+	 * focused, the accent edge with the 3 px focus ring. `input` on the `<input>` or `<select>`
+	 * itself, `input-box` on a box that holds one.
+	 */
+	.input,
+	.input-box {
+		min-height: var(--size-element-md);
+		border: 1px solid var(--color-border-emphasized);
+		border-radius: var(--radius-element);
+		background-color: var(--color-background-surface);
+		color: var(--color-text-primary);
+		transition:
+			border-color var(--duration-fast),
+			box-shadow var(--duration-fast);
+	}
+
+	.input {
+		width: 100%;
+		padding: 0.25rem 0.75rem;
+		font-size: var(--text-body-size);
+	}
+
+	@media (hover: hover) {
+		.input:hover:not(:focus),
+		.input-box:hover:not(:focus-within) {
+			box-shadow: inset 0 0 0 2px
+				color-mix(in srgb, var(--color-border-emphasized) 30%, transparent);
+		}
+	}
+
+	.input:focus,
+	.input-box:focus-within {
+		border-color: var(--color-accent);
+	}
+
+	.input:focus-visible,
+	.input-box:has(:focus-visible) {
+		outline: 3px solid var(--focus-ring);
+		outline-offset: 2px;
+	}
+
+	.input-box :focus-visible {
+		outline: none;
+	}
+
+	/*
+	 * Astryx's menu: a surface on the high elevation, rows with the hover overlay, the current
+	 * row in semibold. `menu` on the panel (no `display` of its own, so a closed popover stays
+	 * hidden), `menu-item` on each row.
+	 */
+	.menu {
+		padding: 0.25rem;
+		border-radius: var(--radius-container);
+		background-color: var(--color-background-surface);
+		color: var(--color-text-primary);
+		box-shadow: var(--shadow-high);
+	}
+
+	.menu-item {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: var(--size-element-md);
+		padding: 0.375rem 0.5rem;
+		border-radius: calc(var(--radius-container) - 0.25rem);
+		color: var(--color-text-primary);
+		font-size: var(--text-label-size);
+		line-height: var(--text-label-leading);
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.menu-item:focus-visible {
+		outline-offset: -3px;
+	}
+
+	.menu-item:is(:hover, :focus-visible, [data-focused]) {
+		background-color: var(--color-overlay-hover);
+	}
+
+	.menu-item:active {
+		background-color: var(--color-overlay-pressed);
+	}
+
+	.menu-item[aria-current] {
+		font-weight: 600;
+	}
+
+	.menu-item[aria-disabled="true"] {
+		opacity: 0.5;
+		cursor: default;
+	}
+
+	/*
+	 * Astryx's `SegmentedControl` on native radios: a neutral track, each choice a label in
+	 * primary text (Astryx's secondary text fails 4.5:1 on the track in the dark theme), the
+	 * checked one raised on the surface in semibold.
+	 * `segmented` on the group, `segmented-item` on each `<label>` holding its radio.
+	 */
+	.segmented {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.125rem;
+		padding: 0.125rem;
+		border-radius: var(--radius-element);
+		background-color: var(--color-neutral);
+	}
+
+	.segmented-item {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem;
+		/* Drawn 40 px high, as Astryx's; its ::before takes the target to the track's 44. */
+		min-height: calc(var(--size-element-md) - 4px);
+		padding: 0 0.75rem;
+		border-radius: calc(var(--radius-element) - 0.125rem);
+		color: var(--color-text-primary);
+		font-size: var(--text-label-size);
+		font-weight: 500;
+		line-height: var(--text-label-leading);
+		cursor: pointer;
+		transition:
+			color var(--duration-fast),
+			background-color var(--duration-fast);
+	}
+
+	.segmented-item::before {
+		content: "";
+		position: absolute;
+		inset: -0.125rem 0;
+	}
+
+	.segmented-item:has(:checked) {
+		background-color: var(--color-background-surface);
+		color: var(--color-text-primary);
+		font-weight: 600;
+		box-shadow: var(--shadow-low);
+	}
+
+	.segmented-item:has(:focus-visible) {
+		outline: 3px solid var(--focus-ring);
+		outline-offset: 2px;
+	}
+
+	/* Forced colours: every control keeps a boundary, since the system draws no fill. */
+	@media (forced-colors: active) {
+		.button,
+		.input,
+		.input-box,
+		.menu,
+		.segmented {
+			border: 1px solid ButtonText;
+		}
+
+		.badge,
+		.notice {
+			outline: 1px solid CanvasText;
+			outline-offset: -1px;
+		}
+
+		.segmented-item:has(:checked) {
+			forced-color-adjust: none;
+			background-color: Highlight;
+			color: HighlightText;
+		}
+
+		.skeleton {
+			background-color: GrayText;
+			opacity: 1;
+		}
+	}
+}
+
+@layer components {
 	/*
 	 * The practitioner's stamp (`Stamp`): a single teal rule with its own soft corners (14 px,
 	 * the brand's, a touch rounder than Astryx's panels), its face set in ink (primary text) and
@@ -468,31 +827,6 @@
 			color-mix(in oklch, var(--stamp-ink) 10%, transparent) 0 1px,
 			transparent 1px 7px
 		);
-	}
-}
-
-/*
- * The signature move: pressed, the teal ink gives a little (97 %, a touch lighter) and settles
- * back in 120 ms, its soft corners kept (the scale is from the centre, the radius does not move).
- * Outside the layers, so it outranks the recipes' transition utilities; without motion, only the
- * ink lightens.
- */
-.ink-press {
-	transform-origin: center;
-	transition-property: background-color, border-color, color, opacity, transform;
-	transition-duration: 120ms;
-	transition-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
-}
-
-.ink-press:active,
-.ink-press[data-pressed] {
-	opacity: 0.88;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.ink-press:active,
-	.ink-press[data-pressed] {
-		transform: scale(0.97);
 	}
 }
 

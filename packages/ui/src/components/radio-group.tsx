@@ -7,18 +7,16 @@ import {
 	isValidElement,
 	type ReactElement,
 	type ReactNode,
-	useId,
 	useLayoutEffect,
 	useMemo,
 	useRef,
 	useState,
 } from "react";
-import { useControlDescription } from "../astryx/aria";
-import { fieldLook } from "../astryx/field-look";
+import { errorStatus, useControlDescription } from "../astryx/aria";
 import { AstryxIntl } from "../astryx/intl";
 import { markRequired } from "../astryx/native";
 import { textOf } from "../astryx/text";
-import { FieldError } from "./field-parts";
+import { cn } from "../controls";
 import { useFieldValidation } from "./form";
 
 export interface RadioGroupProps {
@@ -72,7 +70,6 @@ export function RadioGroup({
 	const [own, setOwn] = useState(defaultValue ?? "");
 	const value = valueProp === undefined ? own : (valueProp ?? "");
 	const group = useRef<HTMLDivElement>(null);
-	const errorId = useId();
 	// The browser checks a required group through its radios; the focus goes to the chosen or
 	// the first one.
 	const radio = useMemo(
@@ -107,7 +104,7 @@ export function RadioGroup({
 		(child): child is ReactElement<RadioProps> => isValidElement(child) && child.type === Radio,
 	);
 	return (
-		<div className={fieldLook.root(className)} data-invalid={error !== null ? "" : undefined}>
+		<div className={cn("flex flex-col", className)}>
 			<AstryxIntl>
 				<RadioList
 					ref={group}
@@ -119,10 +116,9 @@ export function RadioGroup({
 						onChange?.(next);
 					}}
 					htmlName={name}
-					aria-describedby={error ? errorId : undefined}
+					status={errorStatus(error)}
 					isDisabled={isDisabled}
 					orientation={orientation}
-					containerClassName={fieldLook.container}
 				>
 					{radios.map(({ key, props }) => (
 						<RadioListItem
@@ -134,7 +130,6 @@ export function RadioGroup({
 					))}
 				</RadioList>
 			</AstryxIntl>
-			<FieldError id={errorId}>{error}</FieldError>
 		</div>
 	);
 }

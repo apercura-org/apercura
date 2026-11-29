@@ -4,8 +4,8 @@ import "../astryx/styles";
 import { Breadcrumbs as AstryxBreadcrumbs, BreadcrumbItem } from "@astryxdesign/core/Breadcrumbs";
 import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { AstryxIntl } from "../astryx/intl";
+import { cn } from "../controls";
 import { ChevronRightIcon } from "../icons";
-import { cn, linkStyles } from "../recipes";
 
 export interface BreadcrumbsProps {
 	/** Accessible name of the navigation landmark. */
@@ -26,8 +26,9 @@ export function Breadcrumb(_props: BreadcrumbProps): null {
 }
 
 /**
- * Wayfinding trail, built on Astryx's breadcrumbs: small, ruled, current page unlinked
- * (`aria-current="page"`). Public pages print their own trail on the server.
+ * Wayfinding trail, Astryx's breadcrumbs as Astryx draws them, the current page unlinked
+ * (`aria-current="page"`), each step a 44 px target. Public pages print their own trail on the
+ * server.
  */
 export function Breadcrumbs({ label, children, className }: BreadcrumbsProps) {
 	const steps = Children.toArray(children).filter(
@@ -49,10 +50,7 @@ export function Breadcrumbs({ label, children, className }: BreadcrumbsProps) {
 							key={index}
 							href={current ? undefined : props.href}
 							isCurrent={current}
-							className={cn(
-								current ? "font-semibold text-ink" : linkStyles({ tone: "muted" }),
-								"inline-flex min-h-11 items-center",
-							)}
+							className="inline-flex min-h-11 items-center"
 						>
 							{props.children}
 						</BreadcrumbItem>

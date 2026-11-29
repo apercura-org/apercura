@@ -1,11 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { buttonStyles } from "@apercura/ui";
+import { buttonClass } from "@apercura/ui";
 import { describe, expect, it } from "vitest";
 
 /*
  * The Stamp Law (DESIGN.md): teal means an action that moves the visitor forward, a verified
- * page or a booked slot. Buttons default to ink, so every stamp is written out on purpose, and
+ * page or a booked slot. Buttons default to ink (Astryx's secondary), so every stamp is written out on purpose, and
  * no stamped button may carry a step back, a cancellation or a removal.
  */
 
@@ -46,8 +46,9 @@ const BACKWARD = /cancel|remove|delete|pause|suspend|reject|refuse|decline|withd
 
 describe("the Stamp Law", () => {
 	it("defaults buttons to ink, so teal is always deliberate", () => {
-		expect(buttonStyles()).toContain("border-ink");
-		expect(buttonStyles()).not.toContain("bg-stamp");
+		expect(buttonClass()).toBe("button");
+		expect(buttonClass()).not.toContain("button-primary");
+		expect(buttonClass("stamp")).toContain("button-primary");
 	});
 
 	it("never stamps a step back, a cancellation or a removal", () => {

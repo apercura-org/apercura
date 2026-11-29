@@ -1,4 +1,3 @@
-import { linkStyles } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
@@ -6,7 +5,7 @@ import type { Locale } from "~/i18n/routing";
 import { formatGuideDate } from "~/lib/guides/format";
 import type { Guide, GuideHeading, GuideSource } from "~/lib/guides/guide";
 
-const titleLink = `${linkStyles()} inline-flex min-h-11 items-center type-subtitle`;
+const titleLink = "link inline-flex min-h-11 items-center type-subtitle";
 
 /**
  * The guides of one category as a ruled list: title (a link), description, last update. The
@@ -71,10 +70,7 @@ export async function GuideToc({
 			>
 				{headings.map((heading) => (
 					<li key={heading.id} className="border-b border-rule-soft">
-						<a
-							href={`#${heading.id}`}
-							className={`${linkStyles()} flex min-h-11 items-center py-1.5 text-meta`}
-						>
+						<a href={`#${heading.id}`} className="link flex min-h-11 items-center py-1.5 text-meta">
 							{heading.text}
 						</a>
 					</li>
@@ -111,7 +107,7 @@ export async function GuideSources({
 							href={source.url}
 							rel="noopener noreferrer"
 							lang="fr"
-							className={`${linkStyles()} font-semibold break-words`}
+							className="link font-semibold break-words"
 						>
 							{source.title}
 							<span className="sr-only"> ({tSite("externalLink")})</span>
@@ -155,7 +151,7 @@ export async function RelatedGuides({
 								href: { pathname: "/guides/[slug]", params: { slug: guide.slug } },
 								locale,
 							})}
-							className={`${linkStyles()} flex min-h-11 items-center py-1.5 text-body`}
+							className="link flex min-h-11 items-center py-1.5 text-body"
 						>
 							{guide.shortTitle ?? guide.title}
 						</a>

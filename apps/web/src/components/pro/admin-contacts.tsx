@@ -3,21 +3,24 @@
 import {
 	Badge,
 	Button,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
 	EmptyState,
 	Notice,
 	Tab,
 	TabList,
 	TabPanel,
 	Tabs,
-	tableStyles,
 } from "@apercura/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "next-intl";
 import { type Key, useState } from "react";
 import { Link } from "~/i18n/navigation";
 import { useTRPC } from "~/trpc/client";
-
-const table = tableStyles();
 
 const STATUSES = ["new", "contacted", "closed"] as const;
 type Status = (typeof STATUSES)[number];
@@ -88,24 +91,18 @@ export function AdminContacts() {
 							<EmptyState title={t(`empty.${item}`)} headingLevel={3} />
 						) : (
 							<div className="overflow-x-auto">
-								<table className={table.table()} aria-label={t("caption")}>
-									<thead className={table.head()}>
-										<tr>
-											<th scope="col" className={table.column()}>
-												{t("columns.page")}
-											</th>
-											<th scope="col" className={table.column()}>
-												{t("columns.received")}
-											</th>
-											<th scope="col" className={table.column()}>
-												<span className="sr-only">{t("columns.actions")}</span>
-											</th>
-										</tr>
-									</thead>
-									<tbody>
+								<DataTable caption={t("caption")} captionHidden>
+									<DataTableHeader>
+										<DataTableHeaderCell>{t("columns.page")}</DataTableHeaderCell>
+										<DataTableHeaderCell>{t("columns.received")}</DataTableHeaderCell>
+										<DataTableHeaderCell>
+											<span className="sr-only">{t("columns.actions")}</span>
+										</DataTableHeaderCell>
+									</DataTableHeader>
+									<DataTableBody>
 										{(queue.data?.items ?? []).map((request) => (
-											<tr key={request.id} className={table.row()}>
-												<td className={table.cell()}>
+											<DataTableRow key={request.id}>
+												<DataTableCell>
 													<Link
 														href={{ pathname: "/praticien/[slug]", params: { slug: request.slug } }}
 														className="underline"
@@ -137,11 +134,11 @@ export function AdminContacts() {
 															))}
 														</dl>
 													) : null}
-												</td>
-												<td className={table.cell({ className: "tabular text-meta" })}>
+												</DataTableCell>
+												<DataTableCell className="tabular text-meta">
 													{date(request.createdAt)}
-												</td>
-												<td className={table.cell({ className: "text-right" })}>
+												</DataTableCell>
+												<DataTableCell align="end">
 													<div className="flex flex-wrap justify-end gap-2">
 														<Button intent="quiet" onPress={() => read.mutate({ id: request.id })}>
 															{t("read")}
@@ -157,11 +154,11 @@ export function AdminContacts() {
 															</Button>
 														))}
 													</div>
-												</td>
-											</tr>
+												</DataTableCell>
+											</DataTableRow>
 										))}
-									</tbody>
-								</table>
+									</DataTableBody>
+								</DataTable>
 							</div>
 						)}
 					</TabPanel>

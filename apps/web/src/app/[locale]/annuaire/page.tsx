@@ -1,4 +1,4 @@
-import { EmptyState, linkStyles } from "@apercura/ui";
+import { EmptyState } from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -110,7 +110,7 @@ export default async function DirectoryPage({ params }: PageProps<"/[locale]/ann
 								<p className="text-body text-ink">
 									<Link
 										href={{ pathname: "/annuaire/[dept]", params: { dept: region.slug } }}
-										className={linkStyles()}
+										className="link"
 									>
 										{t("regionLink", { place: region.name })}
 									</Link>

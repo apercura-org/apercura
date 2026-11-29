@@ -1,13 +1,23 @@
-import type { VariantProps } from "tailwind-variants";
-import { cn, skeletonStyles } from "../recipes";
+import { cn } from "../controls";
 
-export interface SkeletonProps extends VariantProps<typeof skeletonStyles> {
+const SHAPES = {
+	line: "h-[1.1em] w-full",
+	block: "h-24 w-full",
+	seal: "size-20 rounded-full",
+} as const;
+
+export interface SkeletonProps {
+	shape?: keyof typeof SHAPES;
+	/** Replaces the shape's size (`cn` does not merge: no two classes set the same property). */
 	className?: string;
 }
 
-/** Placeholder block while content loads. Decorative: pair it with a status message for screen readers. */
-export function Skeleton({ shape, className }: SkeletonProps) {
-	return <span aria-hidden="true" className={skeletonStyles({ shape, className })} />;
+/**
+ * Placeholder while content loads, drawn like Astryx's `Skeleton`, rendered on the server.
+ * Decorative: pair it with a status message for screen readers.
+ */
+export function Skeleton({ shape = "line", className }: SkeletonProps) {
+	return <span aria-hidden="true" className={cn("skeleton", className ?? SHAPES[shape])} />;
 }
 
 export interface SkeletonTextProps {
@@ -17,7 +27,7 @@ export interface SkeletonTextProps {
 	label: string;
 }
 
-/** A few ruled lines standing in for a paragraph, with an announced loading label. */
+/** A few lines standing in for a paragraph, with an announced loading label. */
 export function SkeletonText({ lines = 3, className, label }: SkeletonTextProps) {
 	return (
 		<div role="status" className={cn("flex flex-col gap-2.5", className)}>
@@ -26,7 +36,7 @@ export function SkeletonText({ lines = 3, className, label }: SkeletonTextProps)
 				<Skeleton
 					// biome-ignore lint/suspicious/noArrayIndexKey: static placeholder lines
 					key={index}
-					className={index === lines - 1 ? "w-3/5" : undefined}
+					className={index === lines - 1 ? "h-[1.1em] w-3/5" : undefined}
 				/>
 			))}
 		</div>

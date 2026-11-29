@@ -1,6 +1,6 @@
 "use client";
 
-import { buttonStyles, type MapStrings, MapView } from "@apercura/ui";
+import { buttonClass, type MapStrings, MapView } from "@apercura/ui";
 import { useId, useState } from "react";
 
 export interface ResultsMapProps {
@@ -27,7 +27,7 @@ export function ResultsMap({ pins, styleUrl, labels, mapStrings }: ResultsMapPro
 				aria-expanded={open}
 				aria-controls={id}
 				onClick={() => setOpen((value) => !value)}
-				className={buttonStyles({ intent: "ink", size: "md", className: "self-start" })}
+				className={`${buttonClass("ink")} self-start`}
 			>
 				{open ? labels.hide : labels.show}
 			</button>

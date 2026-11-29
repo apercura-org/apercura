@@ -3,6 +3,12 @@
 import {
 	Badge,
 	Button,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
 	Dialog,
 	Form,
 	ListBoxItem,
@@ -10,7 +16,6 @@ import {
 	Select,
 	SkeletonText,
 	TextField,
-	tableStyles,
 } from "@apercura/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
@@ -18,7 +23,6 @@ import { type FormEvent, useState } from "react";
 import { useTRPC } from "~/trpc/client";
 import { ActionStatus } from "./agenda/agenda-shared";
 
-const table = tableStyles();
 const sectionHeading = "type-title text-ink";
 const ROLES = ["practitioner", "assistant"] as const;
 type Role = (typeof ROLES)[number];
@@ -164,24 +168,14 @@ export function TeamManager({
 					<Notice tone="error">{tCommon("loadFailed")}</Notice>
 				) : (
 					<div className="overflow-x-auto">
-						<table className={table.table()}>
-							<thead className={table.head()}>
-								<tr>
-									<th scope="col" className={table.column()}>
-										{t("members.columns.name")}
-									</th>
-									<th scope="col" className={table.column()}>
-										{t("members.columns.role")}
-									</th>
-									<th scope="col" className={table.column()}>
-										{t("members.columns.factor")}
-									</th>
-									<th scope="col" className={table.column()}>
-										{t("members.columns.actions")}
-									</th>
-								</tr>
-							</thead>
-							<tbody>
+						<DataTable aria-labelledby="team-members">
+							<DataTableHeader>
+								<DataTableHeaderCell>{t("members.columns.name")}</DataTableHeaderCell>
+								<DataTableHeaderCell>{t("members.columns.role")}</DataTableHeaderCell>
+								<DataTableHeaderCell>{t("members.columns.factor")}</DataTableHeaderCell>
+								<DataTableHeaderCell>{t("members.columns.actions")}</DataTableHeaderCell>
+							</DataTableHeader>
+							<DataTableBody>
 								{team.data.members.map((person) => {
 									const self = person.userId === userId;
 									const current = (ROLES as readonly string[]).includes(person.role)
@@ -189,8 +183,8 @@ export function TeamManager({
 										: "assistant";
 									const chosen = roles[person.id] ?? current;
 									return (
-										<tr key={person.id} className={table.row()}>
-											<td className={table.cell()}>
+										<DataTableRow key={person.id}>
+											<DataTableCell>
 												<span className="flex flex-col">
 													<span className="font-semibold">
 														{person.name}
@@ -202,8 +196,8 @@ export function TeamManager({
 													</span>
 													<span className="text-meta text-ink-muted">{person.email}</span>
 												</span>
-											</td>
-											<td className={table.cell()}>
+											</DataTableCell>
+											<DataTableCell>
 												{person.owner ? (
 													tRoles("owner")
 												) : (
@@ -228,11 +222,11 @@ export function TeamManager({
 														))}
 													</Select>
 												)}
-											</td>
-											<td className={table.cell()}>
+											</DataTableCell>
+											<DataTableCell>
 												{person.secondFactor ? t("members.factorYes") : t("members.factorNo")}
-											</td>
-											<td className={table.cell()}>
+											</DataTableCell>
+											<DataTableCell>
 												{person.owner || self ? null : (
 													<span className="flex flex-wrap gap-x-1">
 														{chosen !== current ? (
@@ -271,12 +265,12 @@ export function TeamManager({
 														</Button>
 													</span>
 												)}
-											</td>
-										</tr>
+											</DataTableCell>
+										</DataTableRow>
 									);
 								})}
-							</tbody>
-						</table>
+							</DataTableBody>
+						</DataTable>
 					</div>
 				)}
 			</section>
@@ -291,41 +285,31 @@ export function TeamManager({
 					<p className="text-body text-ink">{t("invitations.empty")}</p>
 				) : team.data ? (
 					<div className="overflow-x-auto">
-						<table className={table.table()}>
-							<thead className={table.head()}>
-								<tr>
-									<th scope="col" className={table.column()}>
-										{t("invitations.columns.email")}
-									</th>
-									<th scope="col" className={table.column()}>
-										{t("invitations.columns.role")}
-									</th>
-									<th scope="col" className={table.column()}>
-										{t("invitations.columns.expires")}
-									</th>
-									<th scope="col" className={table.column()}>
-										{t("invitations.columns.actions")}
-									</th>
-								</tr>
-							</thead>
-							<tbody>
+						<DataTable aria-labelledby="team-invitations">
+							<DataTableHeader>
+								<DataTableHeaderCell>{t("invitations.columns.email")}</DataTableHeaderCell>
+								<DataTableHeaderCell>{t("invitations.columns.role")}</DataTableHeaderCell>
+								<DataTableHeaderCell>{t("invitations.columns.expires")}</DataTableHeaderCell>
+								<DataTableHeaderCell>{t("invitations.columns.actions")}</DataTableHeaderCell>
+							</DataTableHeader>
+							<DataTableBody>
 								{team.data.invitations.map((item) => {
 									const itemRole = (ROLES as readonly string[]).includes(item.role ?? "")
 										? (item.role as Role)
 										: "assistant";
 									return (
-										<tr key={item.id} className={table.row()}>
-											<td className={table.cell()}>{item.email}</td>
-											<td className={table.cell()}>{tRoles(itemRole)}</td>
-											<td className={`${table.cell()} tabular`}>
+										<DataTableRow key={item.id}>
+											<DataTableCell>{item.email}</DataTableCell>
+											<DataTableCell>{tRoles(itemRole)}</DataTableCell>
+											<DataTableCell className="tabular">
 												{item.expired
 													? t("invitations.expired")
 													: format.dateTime(item.expiresAt, {
 															dateStyle: "medium",
 															timeStyle: "short",
 														})}
-											</td>
-											<td className={table.cell()}>
+											</DataTableCell>
+											<DataTableCell>
 												<span className="flex flex-wrap gap-x-1">
 													<Button
 														intent="quiet"
@@ -361,12 +345,12 @@ export function TeamManager({
 														{t("invitations.cancel")}
 													</Button>
 												</span>
-											</td>
-										</tr>
+											</DataTableCell>
+										</DataTableRow>
 									);
 								})}
-							</tbody>
-						</table>
+							</DataTableBody>
+						</DataTable>
 					</div>
 				) : null}
 			</section>

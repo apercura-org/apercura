@@ -1,5 +1,16 @@
 import { formatPersonName } from "@apercura/core";
-import { Badge, EmptyState, FieldList, FieldRow, linkStyles, tableStyles } from "@apercura/ui";
+import {
+	Badge,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
+	EmptyState,
+	FieldList,
+	FieldRow,
+} from "@apercura/ui";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
@@ -18,7 +29,6 @@ export const instant = false;
 
 type Props = PageProps<"/[locale]/pro/admin/revendications">;
 
-const table = tableStyles();
 const METHODS = ["psc", "registry_email", "document", "phone_callback"] as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -82,7 +92,7 @@ async function Queue({ locale }: { locale: Locale }) {
 							{rows.map((row) => (
 								<li key={row.id} className="flex flex-col gap-2">
 									<p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-										<Link href={row.href} className={`${linkStyles()} type-subtitle`}>
+										<Link href={row.href} className="link type-subtitle">
 											{row.name}
 										</Link>
 										{row.contest ? <Badge tone="error">{t("claims.contest")}</Badge> : null}
@@ -123,28 +133,18 @@ async function Queue({ locale }: { locale: Locale }) {
 							))}
 						</ul>
 						<div className="hidden md:block">
-							<table className={table.table()} aria-labelledby="admin-queue">
-								<thead className={table.head()}>
-									<tr>
-										<th scope="col" className={table.column()}>
-											{t("claims.columns.practitioner")}
-										</th>
-										<th scope="col" className={table.column()}>
-											{t("claims.columns.claimant")}
-										</th>
-										<th scope="col" className={table.column()}>
-											{t("claims.columns.proofs")}
-										</th>
-										<th scope="col" className={table.column()}>
-											{t("claims.columns.submitted")}
-										</th>
-									</tr>
-								</thead>
-								<tbody>
+							<DataTable aria-labelledby="admin-queue">
+								<DataTableHeader>
+									<DataTableHeaderCell>{t("claims.columns.practitioner")}</DataTableHeaderCell>
+									<DataTableHeaderCell>{t("claims.columns.claimant")}</DataTableHeaderCell>
+									<DataTableHeaderCell>{t("claims.columns.proofs")}</DataTableHeaderCell>
+									<DataTableHeaderCell>{t("claims.columns.submitted")}</DataTableHeaderCell>
+								</DataTableHeader>
+								<DataTableBody>
 									{rows.map((row) => (
-										<tr key={row.id} className={table.row()}>
-											<td className={table.cell()}>
-												<Link href={row.href} className={`${linkStyles()} font-semibold`}>
+										<DataTableRow key={row.id}>
+											<DataTableCell>
+												<Link href={row.href} className="link font-semibold">
 													{row.name}
 												</Link>
 												<span className="block text-meta text-ink-muted tabular">{row.rpps}</span>
@@ -153,24 +153,24 @@ async function Queue({ locale }: { locale: Locale }) {
 														<Badge tone="error">{t("claims.contest")}</Badge>
 													</span>
 												) : null}
-											</td>
-											<td className={table.cell({ className: "text-meta" })}>
+											</DataTableCell>
+											<DataTableCell className="text-meta">
 												<BreakableEmail email={row.email} />
-											</td>
-											<td className={table.cell()}>
+											</DataTableCell>
+											<DataTableCell>
 												<ul className="flex flex-col gap-1 text-meta">
 													{row.proofs.map((proof) => (
 														<li key={proof}>{proof}</li>
 													))}
 												</ul>
-											</td>
-											<td className={table.cell({ className: "tabular text-meta" })}>
+											</DataTableCell>
+											<DataTableCell className="tabular text-meta">
 												{row.submitted ?? "—"}
-											</td>
-										</tr>
+											</DataTableCell>
+										</DataTableRow>
 									))}
-								</tbody>
-							</table>
+								</DataTableBody>
+							</DataTable>
 						</div>
 					</>
 				)}

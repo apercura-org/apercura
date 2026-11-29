@@ -1,4 +1,4 @@
-import { Badge, BrandLogo, linkStyles } from "@apercura/ui";
+import { Badge, BrandLogo } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BookletPage } from "~/components/booklet-page";
@@ -38,7 +38,7 @@ const ABOUT_LINKS = [
 	{ href: "/conditions", key: "terms" },
 ] as const satisfies readonly { href: Href; key: string }[];
 
-const link = `${linkStyles()} inline-flex min-h-11 items-center text-body`;
+const link = "link inline-flex min-h-11 items-center text-body";
 const footerLink =
 	"inline-flex min-h-11 items-center text-meta text-ink underline decoration-1 underline-offset-[0.25em] hover:decoration-2";
 
@@ -147,7 +147,7 @@ export default async function InternationalHome() {
 										<a
 											href={getPathname({ href: "/", locale: market.locale })}
 											hrefLang={LOCALE_TAGS[market.locale]}
-											className={`${linkStyles()} inline-flex min-h-11 items-center type-subtitle`}
+											className="link inline-flex min-h-11 items-center type-subtitle"
 										>
 											{t("countries.enter", { country: countryName(market.country) })}
 										</a>

@@ -5,7 +5,7 @@ import { Switch as AstryxSwitch } from "@astryxdesign/core/Switch";
 import { type ReactNode, useState } from "react";
 import { AstryxIntl } from "../astryx/intl";
 import { textOf } from "../astryx/text";
-import { cn } from "../recipes";
+import { cn } from "../controls";
 
 export interface SwitchProps {
 	children: ReactNode;

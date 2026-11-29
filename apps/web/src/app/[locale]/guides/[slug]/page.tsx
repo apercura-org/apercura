@@ -1,4 +1,4 @@
-import { linkStyles, Notice, ProvenanceNote } from "@apercura/ui";
+import { Notice, ProvenanceNote } from "@apercura/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -198,7 +198,7 @@ export default async function GuidePage({ params }: Props) {
 										<li key={listing} className="border-b border-rule-soft">
 											<Link
 												href={{ pathname: "/[specialite]", params: { specialite: listing } }}
-												className={`${linkStyles()} flex min-h-11 items-center py-1.5 text-meta`}
+												className="link flex min-h-11 items-center py-1.5 text-meta"
 											>
 												{labels.listing(listing) ?? listing}
 											</Link>
@@ -207,7 +207,7 @@ export default async function GuidePage({ params }: Props) {
 									<li className="border-b border-rule-soft">
 										<Link
 											href="/annuaire"
-											className={`${linkStyles()} flex min-h-11 items-center py-1.5 text-meta`}
+											className="link flex min-h-11 items-center py-1.5 text-meta"
 										>
 											{tSite("footerNav.directory")}
 										</Link>
@@ -225,7 +225,7 @@ export default async function GuidePage({ params }: Props) {
 						<GuideList locale={locale} guides={others} />
 						<Link
 							href="/guides"
-							className={`${linkStyles()} inline-flex min-h-11 items-center text-body font-semibold`}
+							className="link inline-flex min-h-11 items-center text-body font-semibold"
 						>
 							{t("allGuides")}
 						</Link>

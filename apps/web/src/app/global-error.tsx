@@ -16,7 +16,7 @@ const GlobalErrorView = lazy(() =>
 	import("~/components/global-error-view").catch(() => ({
 		default: ({ home }: { home: string }) => (
 			<main id="main" className="p-8">
-				<a href={home} className="link-base text-body">
+				<a href={home} className="link text-body">
 					Apercura
 				</a>
 			</main>

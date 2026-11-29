@@ -1,4 +1,4 @@
-import { BookletSearch, buttonStyles } from "@apercura/ui";
+import { BookletSearch, buttonClass } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { MARKET_COUNTRIES, marketOf, marketSegment } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
@@ -55,7 +55,7 @@ export async function HomeSearch({ locale, idPrefix }: { locale: Locale; idPrefi
 			<NearMeButton
 				formId={formId}
 				slotId={nearMeSlotId(idPrefix)}
-				className={buttonStyles({ intent: "quiet", size: "md", className: "text-meta" })}
+				className={`${buttonClass("quiet")} text-meta`}
 				labels={{
 					nearMe: tForm("nearMe"),
 					locating: tForm("locating"),

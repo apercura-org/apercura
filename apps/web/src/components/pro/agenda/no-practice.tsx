@@ -1,4 +1,4 @@
-import { buttonStyles, EmptyState } from "@apercura/ui";
+import { buttonClass, EmptyState } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
@@ -12,7 +12,7 @@ export async function NoPractice({ locale }: { locale: Locale }) {
 			title={t("title")}
 			description={t("body")}
 			action={
-				<Link href={PRO_ROUTES.home} className={buttonStyles({ intent: "ink" })}>
+				<Link href={PRO_ROUTES.home} className={buttonClass("ink")}>
 					{t("action")}
 				</Link>
 			}

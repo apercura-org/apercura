@@ -1,4 +1,3 @@
-import { linkStyles } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
@@ -62,7 +61,7 @@ async function Poster({ locale, format }: { locale: Locale; format: Format }) {
 									<Link
 										href={{ pathname: PRO_ROUTES.sharePoster, query: { format: item } }}
 										aria-current={item === format ? "page" : undefined}
-										className={`${linkStyles()} inline-flex min-h-11 items-center aria-[current=page]:font-semibold aria-[current=page]:decoration-2`}
+										className="link inline-flex min-h-11 items-center aria-[current=page]:font-semibold aria-[current=page]:decoration-2"
 									>
 										{t(item)}
 									</Link>
@@ -72,10 +71,7 @@ async function Poster({ locale, format }: { locale: Locale; format: Format }) {
 					</nav>
 					<div className="flex flex-wrap items-center gap-4">
 						<PrintButton label={t("print")} />
-						<Link
-							href={PRO_ROUTES.share}
-							className={`${linkStyles()} inline-flex min-h-11 items-center`}
-						>
+						<Link href={PRO_ROUTES.share} className="link inline-flex min-h-11 items-center">
 							{t("back")}
 						</Link>
 					</div>

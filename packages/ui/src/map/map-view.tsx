@@ -113,7 +113,7 @@ export function MapView({
 			aria-label={label}
 			data-status={status}
 			// A plain join, not `cn`: the map is on every practitioner page, and class merging
-			// would ship tailwind-merge to the browser for a base no caller overrides.
+			// would bring a shared module into the map's chunk for a base no caller overrides.
 			className={[
 				"apercura-map relative overflow-hidden rounded-panel border border-rule-soft bg-paper-shade",
 				className,

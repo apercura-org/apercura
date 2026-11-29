@@ -85,10 +85,10 @@ export default async function ProPage({ params }: PageProps<"/[locale]/pro">) {
 							<DataTableBody>
 								{STEPS.map((step, index) => (
 									<DataTableRow key={step}>
-										<DataTableCell className="py-5 font-body text-title font-medium text-ink-muted tabular">
+										<DataTableCell className="pt-5 pb-5 font-body text-title font-medium text-ink-muted tabular">
 											{index + 1}
 										</DataTableCell>
-										<DataTableCell className="py-5">
+										<DataTableCell className="pt-5 pb-5">
 											<p className="type-subtitle text-ink">{t(`steps.${step}.title`)}</p>
 											<p className="mt-1 max-w-[65ch] text-body text-ink">
 												{t(`steps.${step}.description`)}

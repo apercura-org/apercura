@@ -12,7 +12,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { cn } from "../recipes";
+import { cn } from "../controls";
 
 /**
  * The form layer over Astryx's fields. Astryx's controls take a string label and a controlled
@@ -118,7 +118,12 @@ export function Form({
 	};
 
 	return (
-		<form {...props} noValidate onSubmit={submit} className={cn("flex flex-col gap-6", className)}>
+		<form
+			{...props}
+			noValidate
+			onSubmit={submit}
+			className={cn("flex flex-col", !className?.includes("gap-") && "gap-6", className)}
+		>
 			<FormContext value={context}>{children}</FormContext>
 		</form>
 	);

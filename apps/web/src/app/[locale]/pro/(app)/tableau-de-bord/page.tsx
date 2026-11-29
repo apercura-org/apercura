@@ -1,5 +1,15 @@
 import { formatPersonName } from "@apercura/core";
-import { Badge, buttonStyles, EmptyState, linkStyles, tableStyles } from "@apercura/ui";
+import {
+	Badge,
+	buttonClass,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
+	EmptyState,
+} from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
@@ -20,8 +30,6 @@ import { caller } from "~/trpc/server";
 export const instant = false;
 
 type Props = PageProps<"/[locale]/pro/tableau-de-bord">;
-
-const table = tableStyles();
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const locale = resolveLocale((await params).locale);
@@ -63,39 +71,33 @@ async function Home({ locale }: { locale: Locale }) {
 					{t("practicesHeading")}
 				</h2>
 				{memberships.length > 0 ? (
-					<table className={table.table()} aria-labelledby="home-practices">
-						<thead className={table.head()}>
-							<tr>
-								<th scope="col" className={table.column()}>
-									{t("columns.practice")}
-								</th>
-								<th scope="col" className={table.column()}>
-									{t("columns.role")}
-								</th>
-							</tr>
-						</thead>
-						<tbody>
+					<DataTable aria-labelledby="home-practices">
+						<DataTableHeader>
+							<DataTableHeaderCell>{t("columns.practice")}</DataTableHeaderCell>
+							<DataTableHeaderCell>{t("columns.role")}</DataTableHeaderCell>
+						</DataTableHeader>
+						<DataTableBody>
 							{memberships.map((item) => (
-								<tr key={item.organizationId} className={table.row()}>
-									<td className={table.cell()}>{item.name}</td>
-									<td className={table.cell()}>
+								<DataTableRow key={item.organizationId}>
+									<DataTableCell>{item.name}</DataTableCell>
+									<DataTableCell>
 										{item.role
 											.split(",")
 											.map((role) => role.trim())
 											.filter(isRole)
 											.map((role) => tRoles(role))
 											.join(", ")}
-									</td>
-								</tr>
+									</DataTableCell>
+								</DataTableRow>
 							))}
-						</tbody>
-					</table>
+						</DataTableBody>
+					</DataTable>
 				) : (
 					<EmptyState
 						title={t("emptyTitle")}
 						description={t("emptyBody")}
 						action={
-							<Link href="/pro" className={buttonStyles({ intent: "ink" })}>
+							<Link href="/pro" className={buttonClass("ink")}>
 								{t("emptyAction")}
 							</Link>
 						}
@@ -107,24 +109,18 @@ async function Home({ locale }: { locale: Locale }) {
 					<h2 id="home-claims" className="type-title text-ink">
 						{t("claimsHeading")}
 					</h2>
-					<table className={table.table()} aria-labelledby="home-claims">
-						<thead className={table.head()}>
-							<tr>
-								<th scope="col" className={table.column()}>
-									{t("columns.page")}
-								</th>
-								<th scope="col" className={table.column()}>
-									{t("columns.status")}
-								</th>
-								<th scope="col" className={table.column()}>
-									<span className="sr-only">{t("columns.next")}</span>
-								</th>
-							</tr>
-						</thead>
-						<tbody>
+					<DataTable aria-labelledby="home-claims">
+						<DataTableHeader>
+							<DataTableHeaderCell>{t("columns.page")}</DataTableHeaderCell>
+							<DataTableHeaderCell>{t("columns.status")}</DataTableHeaderCell>
+							<DataTableHeaderCell>
+								<span className="sr-only">{t("columns.next")}</span>
+							</DataTableHeaderCell>
+						</DataTableHeader>
+						<DataTableBody>
 							{[...(ownedPage ? [ownedPage] : []), ...liveClaims].map((claim) => (
-								<tr key={claim.id} className={table.row()}>
-									<td className={table.cell()}>
+								<DataTableRow key={claim.id}>
+									<DataTableCell>
 										{labels.personName({
 											...claim,
 											lastName: formatPersonName(claim.lastName, { familyName: true }),
@@ -132,30 +128,30 @@ async function Home({ locale }: { locale: Locale }) {
 										<span className="block text-meta text-ink-muted tabular">
 											{claim.nationalId}
 										</span>
-									</td>
-									<td className={table.cell()}>
+									</DataTableCell>
+									<DataTableCell>
 										<Badge tone={claim.status === "verified" ? "stamp" : "ink"}>
 											{tClaim(`check.claim.${claim.status as "open" | "in_review" | "verified"}`)}
 										</Badge>
-									</td>
-									<td className={table.cell({ className: "text-right" })}>
+									</DataTableCell>
+									<DataTableCell align="end">
 										{claim.status === "verified" ? (
-											<Link href={PRO_ROUTES.pageEditor} className={linkStyles()}>
+											<Link href={PRO_ROUTES.pageEditor} className="link">
 												{t("editPage")}
 											</Link>
 										) : (
 											<Link
 												href={{ pathname: "/pro/revendiquer/[id]", params: { id: claim.id } }}
-												className={linkStyles()}
+												className="link"
 											>
 												{t("openClaim")}
 											</Link>
 										)}
-									</td>
-								</tr>
+									</DataTableCell>
+								</DataTableRow>
 							))}
-						</tbody>
-					</table>
+						</DataTableBody>
+					</DataTable>
 				</section>
 			) : null}
 			{stats ? (
@@ -171,18 +167,12 @@ async function Home({ locale }: { locale: Locale }) {
 					</p>
 					<ul className="flex flex-wrap gap-x-6 gap-y-1">
 						<li>
-							<Link
-								href={PRO_ROUTES.stats}
-								className={`${linkStyles()} inline-flex min-h-11 items-center`}
-							>
+							<Link href={PRO_ROUTES.stats} className="link inline-flex min-h-11 items-center">
 								{t("statsLink")}
 							</Link>
 						</li>
 						<li>
-							<Link
-								href={PRO_ROUTES.share}
-								className={`${linkStyles()} inline-flex min-h-11 items-center`}
-							>
+							<Link href={PRO_ROUTES.share} className="link inline-flex min-h-11 items-center">
 								{t("shareLink")}
 							</Link>
 						</li>
@@ -202,7 +192,7 @@ async function Home({ locale }: { locale: Locale }) {
 								</span>
 								<Link
 									href={{ pathname: "/pro/invitation/[id]", params: { id: invitation.id } }}
-									className={linkStyles()}
+									className="link"
 								>
 									{t("invitationLink")}
 								</Link>
@@ -218,7 +208,7 @@ async function Home({ locale }: { locale: Locale }) {
 					</h2>
 					<p className="text-body text-ink">{t("agendaBody")}</p>
 					<p>
-						<Link href={PRO_ROUTES.today} className={linkStyles()}>
+						<Link href={PRO_ROUTES.today} className="link">
 							{t("agendaLink")}
 						</Link>
 					</p>
@@ -230,7 +220,7 @@ async function Home({ locale }: { locale: Locale }) {
 				</h2>
 				<p className="text-body text-ink">{t("securityBody")}</p>
 				<p>
-					<Link href={PRO_ROUTES.security} className={linkStyles()}>
+					<Link href={PRO_ROUTES.security} className="link">
 						{t("securityLink")}
 					</Link>
 				</p>

@@ -1,7 +1,7 @@
 import { parseSearchQuery, type SearchQuery } from "@apercura/core";
 import { type EuropeanCountry, europeanPlaceOf } from "@apercura/core/geo";
 import {
-	buttonStyles,
+	buttonClass,
 	DataTable,
 	DataTableBody,
 	DataTableCell,
@@ -9,7 +9,6 @@ import {
 	DataTableHeaderCell,
 	DataTableRow,
 	EmptyState,
-	linkStyles,
 } from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
@@ -219,7 +218,7 @@ async function PlaceList({
 				<li key={candidate.id} className="border-b border-rule-soft">
 					<Link
 						href={placeHref(query, candidate)}
-						className={`${linkStyles()} flex min-h-12 flex-wrap items-baseline gap-x-2 py-2 text-body`}
+						className="link flex min-h-12 flex-wrap items-baseline gap-x-2 py-2 text-body"
 					>
 						<span className="font-semibold">{candidate.name}</span>
 						<span className="text-meta text-ink-muted">
@@ -249,7 +248,7 @@ async function OutcomeView({
 }) {
 	const t = await getTranslations({ locale, namespace: "SearchPage" });
 	const browse = (
-		<Link href="/annuaire" className={buttonStyles({ intent: "ink" })}>
+		<Link href="/annuaire" className={buttonClass("ink")}>
 			{t("browseDirectory")}
 		</Link>
 	);
@@ -263,7 +262,7 @@ async function OutcomeView({
 					title={t("rppsTitle", { rpps: outcome.rpps })}
 					description={t("rppsBody")}
 					action={
-						<Link href="/pro" className={buttonStyles({ intent: "ink" })}>
+						<Link href="/pro" className={buttonClass("ink")}>
 							{t("rppsPro")}
 						</Link>
 					}
@@ -353,7 +352,7 @@ async function NotCovered({ locale, country }: { locale: Locale; country: Europe
 						<a
 							href={market.href}
 							hrefLang={market.locale}
-							className={`${linkStyles()} flex min-h-12 items-center py-2 text-body font-semibold`}
+							className="link flex min-h-12 items-center py-2 text-body font-semibold"
 						>
 							{tSearch(`markets.${market.country}`)}
 						</a>
@@ -393,7 +392,7 @@ async function Results({
 						params: { slug: result.slug },
 						query: { rdv: "1" },
 					}}
-					className={`${linkStyles()} tabular font-semibold`}
+					className="link tabular font-semibold"
 				>
 					{t("action.nextFree", { slot: `${next.dayLabel} ${slotTime(next)}` })}
 				</Link>
@@ -405,7 +404,7 @@ async function Results({
 			return (
 				<Link
 					href={{ pathname: "/etablissement/[slug]", params: { slug: result.establishmentSlug } }}
-					className={linkStyles()}
+					className="link"
 				>
 					{t("action.establishment")}
 				</Link>
@@ -414,7 +413,7 @@ async function Results({
 		if (kind === "office" || kind === "health_center" || kind === "hospital") {
 			if (!result.phone) return <span className="text-ink-muted">{t("action.noPhone")}</span>;
 			return (
-				<a href={`tel:${result.phone}`} className={`${linkStyles()} tabular whitespace-nowrap`}>
+				<a href={`tel:${result.phone}`} className="link tabular whitespace-nowrap">
 					{t("action.call", { phone: formatPhone(result.phone) })}
 				</a>
 			);
@@ -484,7 +483,7 @@ async function Results({
 								<DataTableCell>
 									<Link
 										href={{ pathname: "/praticien/[slug]", params: { slug: result.slug } }}
-										className={`${linkStyles()} font-semibold`}
+										className="link font-semibold"
 									>
 										{labels.personName(result)}
 									</Link>
@@ -518,7 +517,7 @@ async function Results({
 					{page > 1 ? (
 						<Link
 							href={{ pathname: "/recherche", query: pageQuery(page - 1) }}
-							className={buttonStyles({ intent: "ink" })}
+							className={buttonClass("ink")}
 						>
 							{t("previous")}
 						</Link>
@@ -526,7 +525,7 @@ async function Results({
 					{outcome.hasNext && page < MAX_PAGE ? (
 						<Link
 							href={{ pathname: "/recherche", query: pageQuery(page + 1) }}
-							className={buttonStyles({ intent: "ink" })}
+							className={buttonClass("ink")}
 						>
 							{t("next")}
 						</Link>

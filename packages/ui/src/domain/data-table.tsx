@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "../recipes";
+import { cn } from "../controls";
 
 /*
  * A table of data rendered on the server, drawn like Astryx's `Table` (balanced density, a
@@ -82,19 +82,25 @@ export function DataTableRow({ children, className }: { children: ReactNode; cla
 const cellBox =
 	"px-3 py-3 align-top first:ps-0 last:pe-0 group-data-stacked/table:max-md:block group-data-stacked/table:max-md:px-0 group-data-stacked/table:max-md:py-1";
 
+/** Where a cell's content sits: at the start (text), or at the end (figures that line up). */
+type CellAlign = "start" | "end";
+
 /** A column's header. */
 export function DataTableHeaderCell({
 	children,
+	align,
 	className,
 }: {
 	children: ReactNode;
+	align?: CellAlign;
 	className?: string;
 }) {
 	return (
 		<th
 			scope="col"
 			className={cn(
-				"px-3 pt-2 pb-3 text-left align-bottom text-meta font-semibold text-ink-muted first:ps-0 last:pe-0",
+				"px-3 pt-2 pb-3 align-bottom text-meta font-semibold text-ink-muted first:ps-0 last:pe-0",
+				align === "end" ? "text-end" : "text-start",
 				className,
 			)}
 		>
@@ -109,10 +115,17 @@ export interface DataTableCellProps {
 	rowHeader?: boolean;
 	/** The column's name, printed over the value while the row is stacked. */
 	label?: ReactNode;
+	align?: CellAlign;
 	className?: string;
 }
 
-export function DataTableCell({ children, rowHeader, label, className }: DataTableCellProps) {
+export function DataTableCell({
+	children,
+	rowHeader,
+	label,
+	align,
+	className,
+}: DataTableCellProps) {
 	const content = (
 		<>
 			{label ? (
@@ -124,10 +137,13 @@ export function DataTableCell({ children, rowHeader, label, className }: DataTab
 		</>
 	);
 	return rowHeader ? (
-		<th scope="row" className={cn(cellBox, "text-left font-normal", className)}>
+		<th
+			scope="row"
+			className={cn(cellBox, "font-normal", align === "end" ? "text-end" : "text-start", className)}
+		>
 			{content}
 		</th>
 	) : (
-		<td className={cn(cellBox, className)}>{content}</td>
+		<td className={cn(cellBox, align === "end" && "text-end", className)}>{content}</td>
 	);
 }

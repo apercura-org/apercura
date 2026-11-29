@@ -26,8 +26,7 @@
 		"@astryxdesign/core": "0.7.17",
 		"@internationalized/date": "3.12.4",
 		"@stylexjs/stylex": "0.19.1",
-		"maplibre-gl": "6.19.0",
-		"tailwind-variants": "4.0.2"
+		"maplibre-gl": "6.19.0"
 	},
 	"peerDependencies": {
 		"react": "^19.3.0",

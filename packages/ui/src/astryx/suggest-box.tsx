@@ -14,7 +14,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { cn, listBoxItemStyles, popoverStyles } from "../recipes";
+import { cn } from "../controls";
 
 /**
  * A text box that suggests, the WAI-ARIA editable combobox with list autocomplete: the text
@@ -215,7 +215,7 @@ export function SuggestBox({
 			onMouseDown={(event) => event.preventDefault()}
 		>
 			{flat.length === 0 ? (
-				<p className="px-3.5 py-3 text-meta text-ink-muted">{emptyStatus}</p>
+				<p className="px-2 py-2 text-meta text-ink-muted">{emptyStatus}</p>
 			) : (
 				visible.map((section) => {
 					const rows = section.options.map((option) => {
@@ -237,7 +237,7 @@ export function SuggestBox({
 									const item = flat.find((entry) => entry.id === id);
 									if (item) choose(item);
 								}}
-								className={listBoxItemStyles({ className: "flex-wrap gap-x-2 gap-y-0" })}
+								className="menu-item flex-wrap gap-x-2 gap-y-0"
 							>
 								{option.label}
 							</div>
@@ -251,12 +251,12 @@ export function SuggestBox({
 							key={section.id}
 							role="group"
 							aria-labelledby={headerId}
-							className="border-b border-rule-soft last:border-b-0"
+							className="flex flex-col gap-0.5"
 						>
 							<div
 								id={headerId}
 								role="presentation"
-								className="type-caption border-b border-rule-soft bg-paper-shade px-3.5 py-1.5 text-ink-muted"
+								className="px-2 pt-2 pb-1 text-meta font-semibold text-ink-muted"
 							>
 								{section.title}
 							</div>
@@ -294,7 +294,7 @@ export function SuggestBox({
 			{layer.render(list, {
 				// Under the box, as wide as it, flipped above it only when it has no room below.
 				positioning: "custom",
-				className: popoverStyles({ className: cn("p-0 animate-none", listClassName) }),
+				className: cn("menu overflow-auto", listClassName),
 				style: {
 					position: "fixed",
 					inset: "auto",
