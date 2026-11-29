@@ -10,7 +10,10 @@
  * - `INTERNET`: the doctor's page in the chamber's practice plan,
  *   `https://praxisplan.at/{doctor}/{name}/ordination/{practice}`: the doctor
  *   number is the stable key (one number, one name), the practice number the
- *   location's.
+ *   location's. Each specialty has its own practice number, even at one
+ *   address, and the numbers are the chamber's order of the doctor's
+ *   practices (`rank`): a practice under a social-insurance contract comes
+ *   first.
  */
 
 import { toE164At } from "@apercura/core";
@@ -103,6 +106,7 @@ export function parseWien(text: string): ParseResult {
 					? { x: coordinates[0], y: coordinates[1], srid: 4326 }
 					: null,
 			main: Number(link[2]) === 1,
+			rank: Number(link[2]),
 		});
 	}
 	return result;

@@ -9,7 +9,8 @@
  * - `STRASSE`, `PLZ`, `ORT`, `ADRCODE` (the address code of the Austrian
  *   address register, the practice key when present);
  * - `FACH`: "AM - …" (general practitioner) or "FA - …" (specialist);
- * - `ORDINATION`: `Hauptordination` or `Zweitordination`.
+ * - `ORDINATION`: `Hauptordination` or `Zweitordination`;
+ * - `URL`: empty. The list publishes no phone number.
  *
  * Records without an address (no street, no postcode) are skipped: a page
  * needs a place.
@@ -104,6 +105,8 @@ export function parseSteiermark(archive: Buffer): ParseResult {
 			phone: null,
 			point: point && inStyria(point.x, point.y) ? { x: point.x, y: point.y, srid: 4326 } : null,
 			main: /^haupt/i.test(record.ORDINATION ?? ""),
+			// A doctor's rows come in the alphabetical order of their specialties: no rank.
+			rank: null,
 		});
 	}
 	return result;

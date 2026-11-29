@@ -159,7 +159,7 @@ export function atSpecialtyCodeOf(raw: string | null | undefined): AtSpecialtyLa
 	return AT_SPECIALTIES[code] ? { kind: "specialty", code } : { kind: "unknown", key };
 }
 
-/** Specialty codes of general practice: a doctor with another specialty is listed under it. */
+/** Specialty codes of general practice (see `primaryAtSpecialty` for doctors with another one). */
 const GENERAL_PRACTICE = new Set(["allgemeinmedizin", "allgemein-und-familienmedizin"]);
 
 /** True for the general-practice titles (Allgemeinmedizin, Allgemein- und Familienmedizin). */
@@ -226,20 +226,65 @@ export function isAtListingSlug(slug: string): boolean {
 }
 
 /**
- * Picks the primary specialty of a doctor among the specialties of their
- * rows: a specialty other than general practice first (a specialist who is
- * also a general practitioner is looked for as the specialist), then the one
- * with the most rows (practice locations), then the code. Null when no row
- * names a known specialty.
+ * The family-medicine title (Fachärztin/Facharzt für Allgemein- und
+ * Familienmedizin). Since 2025 a general practitioner acquires it on
+ * application (§ 262 ÄrzteG 1998) only with 24 months of work in primary care,
+ * six of them within the two years before applying: the title says the doctor
+ * practises general medicine.
  */
-export function primaryAtSpecialty(codes: readonly (string | null)[]): string | null {
+const FAMILY_MEDICINE = "allgemein-und-familienmedizin";
+
+/** One row of a doctor (a practice and a specialty) as `primaryAtSpecialty` reads it. */
+export type AtSpecialtyRow = {
+	/** The row's specialty code, null when it names none or an unknown one. */
+	code: string | null;
+	/**
+	 * The list's own order of the doctor's practices, 1 first: Vienna numbers
+	 * them (`ordination/{n}`), its first being the one a social-insurance
+	 * contract is held at when there is one. Null when the list orders a
+	 * doctor's rows alphabetically by specialty (Styria, Salzburg), which says
+	 * nothing about the practice.
+	 */
+	rank: number | null;
+};
+
+/**
+ * Picks the primary specialty (the listing) of a doctor among the specialties
+ * of their rows. A doctor holding general practice and another specialty is
+ * listed as a general practitioner when the list says they practise as one,
+ * the other specialty being kept as a secondary one (qualifications):
+ *
+ * 1. when the list ranks the doctor's practices (Vienna), by the first one:
+ *    general practice when every row of the lowest rank is general practice,
+ *    else the specialist;
+ * 2. when it does not (Styria, Salzburg), by the family-medicine title, which
+ *    is only granted to doctors working in primary care;
+ * 3. otherwise as the specialist (a specialist who also holds the general
+ *    practice title is looked for as the specialist).
+ *
+ * Within the chosen group, the specialty with the most rows (practices) wins,
+ * then the code. Null when no row names a known specialty.
+ */
+export function primaryAtSpecialty(rows: readonly AtSpecialtyRow[]): string | null {
+	const known = rows.filter((row): row is { code: string; rank: number | null } => !!row.code);
+	const general = known.filter((row) => isGeneralPractice(row.code));
+	const specialist = known.filter((row) => !isGeneralPractice(row.code));
+	if (general.length === 0 || specialist.length === 0) return mostRows(known);
+	const ranks = known.flatMap((row) => (row.rank === null ? [] : [row.rank]));
+	const firstRank = ranks.length > 0 ? Math.min(...ranks) : null;
+	const practisesGeneralMedicine =
+		firstRank !== null
+			? known.every((row) => row.rank !== firstRank || isGeneralPractice(row.code))
+			: general.some((row) => row.code === FAMILY_MEDICINE);
+	return mostRows(practisesGeneralMedicine ? general : specialist);
+}
+
+/** The code with the most rows, then the first code. */
+function mostRows(rows: readonly { code: string }[]): string | null {
 	const counts = new Map<string, number>();
-	for (const code of codes) if (code) counts.set(code, (counts.get(code) ?? 0) + 1);
+	for (const { code } of rows) counts.set(code, (counts.get(code) ?? 0) + 1);
 	const ranked = [...counts.entries()].sort(
-		([a, countA], [b, countB]) =>
-			Number(isGeneralPractice(a)) - Number(isGeneralPractice(b)) ||
-			countB - countA ||
-			(a < b ? -1 : a > b ? 1 : 0),
+		([a, countA], [b, countB]) => countB - countA || (a < b ? -1 : a > b ? 1 : 0),
 	);
 	return ranked[0]?.[0] ?? null;
 }

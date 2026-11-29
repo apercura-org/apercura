@@ -54,7 +54,11 @@ type WienCase = {
  * Hand-written Vienna cases: a doctor at two practices, one with two
  * specialties at one practice (listed as the specialist), titles before and
  * after the name, phones with and without the 01, a feature without a
- * practice link (quarantined).
+ * practice link (quarantined). Two doctors hold general practice and another
+ * specialty, each with its own practice number at one address, as in the real
+ * list: one with general practice first (listed as a general practitioner),
+ * one with the specialty first (listed as the specialist, even with the
+ * family-medicine title).
  */
 export const WIEN_CASES: WienCase[] = [
 	{
@@ -120,6 +124,40 @@ export const WIEN_CASES: WienCase[] = [
 		fach: "Allgemeinmedizin",
 		link: null,
 	},
+	{
+		id: 900007,
+		name: "Dr. Ida Fiktivhof",
+		district: 9,
+		street: "Probegasse 11/3",
+		fach: "Allgemeinmedizin",
+		phone: "+43 1 0000105",
+		practice: 1,
+	},
+	{
+		id: 900007,
+		name: "Dr. Ida Fiktivhof",
+		district: 9,
+		street: "Probegasse 11/3",
+		fach: "Nuklearmedizin",
+		phone: "+43 1 0000105",
+		practice: 2,
+	},
+	{
+		id: 900008,
+		name: "Dr. Ben Exempelmayr",
+		district: 2,
+		street: "Testallee 8",
+		fach: "Kinder- u. Jugendheilkunde",
+		practice: 1,
+	},
+	{
+		id: 900008,
+		name: "Dr. Ben Exempelmayr",
+		district: 2,
+		street: "Testallee 8",
+		fach: "Allgemein- und Familienmedizin",
+		practice: 2,
+	},
 ];
 
 /** Styria record: doctor number, titles, names, address, specialty, practice kind, point. */
@@ -141,7 +179,11 @@ type StmkCase = {
 /**
  * Hand-written Styria cases: a doctor at a main and a second practice, a town
  * that names its Gemeinde (Graz) and one that does not (Feldkirchen, placed by
- * the nearest Gemeinde centre), a record without an address (skipped).
+ * the nearest Gemeinde centre), a record without an address (skipped). Two
+ * doctors hold general practice and another specialty at one main practice,
+ * in the list's alphabetical order: one with the family-medicine title
+ * (listed as a general practitioner), one with the general-practice title
+ * (listed as the specialist).
  */
 export const STMK_CASES: StmkCase[] = [
 	{
@@ -195,6 +237,58 @@ export const STMK_CASES: StmkCase[] = [
 		fach: "FA - Innere Medizin",
 		main: true,
 		point: null,
+	},
+	{
+		number: 800004,
+		verltitel: "Dr.",
+		first: "Thea",
+		last: "Musterlehner",
+		street: "Exempelweg 9",
+		plz: "8010",
+		ort: "Graz",
+		adrcode: "9900004",
+		fach: "FA - Allgemeinmedizin und Familienmedizin",
+		main: true,
+		point: [15.431, 47.071],
+	},
+	{
+		number: 800004,
+		verltitel: "Dr.",
+		first: "Thea",
+		last: "Musterlehner",
+		street: "Exempelweg 9",
+		plz: "8010",
+		ort: "Graz",
+		adrcode: "9900004",
+		fach: "FA - Anästhesiologie und Intensivmedizin",
+		main: true,
+		point: [15.431, 47.071],
+	},
+	{
+		number: 800005,
+		verltitel: "Dr.",
+		first: "Otto",
+		last: "Probestein",
+		street: "Fiktivkai 14",
+		plz: "8010",
+		ort: "Graz",
+		adrcode: "9900005",
+		fach: "FA - Allgemein Medizin",
+		main: true,
+		point: [15.4405, 47.0715],
+	},
+	{
+		number: 800005,
+		verltitel: "Dr.",
+		first: "Otto",
+		last: "Probestein",
+		street: "Fiktivkai 14",
+		plz: "8010",
+		ort: "Graz",
+		adrcode: "9900005",
+		fach: "FA - Innere Medizin",
+		main: true,
+		point: [15.4405, 47.0715],
 	},
 ];
 

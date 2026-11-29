@@ -74,6 +74,7 @@ describe("the Vienna list", () => {
 		const anna = result.rows.filter((row) => row.nationalId === "900001");
 		expect(anna.map((row) => row.siteKey)).toEqual(["900001/1", "900001/2"]);
 		expect(anna.map((row) => row.main)).toEqual([true, false]);
+		expect(anna.map((row) => row.rank)).toEqual([1, 2]);
 		expect(anna[0]).toMatchObject({
 			idScheme: "AT-WIEN",
 			professionCode: "ARZT",
@@ -178,7 +179,42 @@ describe("grouping the lists", () => {
 			title_code: "PR",
 		});
 		expect(person("900005")?.listing_slug).toBe("aerzte");
-		expect(batch.people.filter((row) => row.id_scheme === "AT-WIEN")).toHaveLength(5);
+		expect(batch.people.filter((row) => row.id_scheme === "AT-WIEN")).toHaveLength(7);
+	});
+
+	it("lists a doctor who practises general medicine as a general practitioner", () => {
+		// Vienna: general practice at the first practice (ordination 1), the specialty at the second.
+		expect(person("900007")).toMatchObject({
+			primary_specialty_code: "allgemeinmedizin",
+			listing_slug: "allgemeinmedizin",
+		});
+		// Vienna: the specialty first; the family-medicine title does not outrank the list's order.
+		expect(person("900008")).toMatchObject({
+			primary_specialty_code: "kinder-und-jugendheilkunde",
+			listing_slug: "kinderheilkunde",
+		});
+		// Styria (alphabetical rows): the family-medicine title says general practice.
+		expect(person("800004")).toMatchObject({
+			primary_specialty_code: "allgemein-und-familienmedizin",
+			listing_slug: "allgemeinmedizin",
+		});
+		// Styria: the general-practice title alone keeps the specialist.
+		expect(person("800005")).toMatchObject({
+			primary_specialty_code: "innere-medizin",
+			listing_slug: "innere-medizin",
+		});
+		// The other specialty stays a secondary one.
+		const codes = (id: string) =>
+			batch.qualifications.filter((row) => row.national_id === id).map((row) => row.code);
+		expect(codes("900007")).toEqual(["allgemeinmedizin", "nuklearmedizin"]);
+		expect(codes("800004")).toEqual([
+			"allgemein-und-familienmedizin",
+			"anaesthesiologie-und-intensivmedizin",
+		]);
+		const thea = batch.activities.filter((row) => row.national_id === "800004");
+		expect(thea).toEqual([
+			expect.objectContaining({ skill_code: "allgemein-und-familienmedizin" }),
+		]);
 	});
 
 	it("makes one activity per doctor and practice, naming the primary specialty", () => {

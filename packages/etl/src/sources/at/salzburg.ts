@@ -8,6 +8,8 @@
  * `PLZ`, `Ort`, `Fach`, `Kategorie`, `Gruppenpraxis` (the group practice's
  * name), `GeschlechtCode` (M/W), `ADRCD` (address register code).
  * Dentists: `Name` (titles and full name), the same address fields.
+ * Neither list publishes a phone number. `Kategorie` ("Arzt für
+ * Allgemeinmedizin", "Facharzt") restates the row's `Fach`.
  *
  * Neither list numbers its people: the key is derived from the names (and the
  * gender for doctors), see `atNameKey`. A person with several rows (specialties,
@@ -151,6 +153,8 @@ export function parseSalzburg(text: string, kind: "doctors" | "dentists"): Parse
 					? { x: geometry.x, y: geometry.y, srid }
 					: null,
 			main: false,
+			// A doctor's rows come in the alphabetical order of their specialties: no rank.
+			rank: null,
 		});
 	}
 	return result;
