@@ -1,0 +1,47 @@
+import type { MarketCountry } from "~/i18n/locales";
+import type { MarketLegal } from "~/lib/legal/pages";
+import { austriaLegal } from "./at";
+import { switzerlandLegal } from "./ch";
+import { cyprusLegal } from "./cy";
+import { czechiaLegal } from "./cz";
+import { germanyLegal } from "./de";
+import { estoniaLegal } from "./ee";
+import { spainLegal } from "./es";
+import { finlandLegal } from "./fi";
+import { franceLegal } from "./fr";
+import { unitedKingdomLegal } from "./gb";
+import { irelandLegal } from "./ie";
+import { italyLegal } from "./it";
+import { lithuaniaLegal } from "./lt";
+import { latviaLegal } from "./lv";
+import { maltaLegal } from "./mt";
+import { norwayLegal } from "./no";
+import { polandLegal } from "./pl";
+import { swedenLegal } from "./se";
+import { sloveniaLegal } from "./si";
+
+/**
+ * Every market's institutional pages (see lib/legal/pages.ts), each written for its law: a
+ * market without its module does not build.
+ */
+export const LEGAL_MARKETS: Readonly<Record<MarketCountry, MarketLegal>> = {
+	FR: franceLegal,
+	AT: austriaLegal,
+	GB: unitedKingdomLegal,
+	CZ: czechiaLegal,
+	ES: spainLegal,
+	IT: italyLegal,
+	DE: germanyLegal,
+	CH: switzerlandLegal,
+	EE: estoniaLegal,
+	PL: polandLegal,
+	NO: norwayLegal,
+	IE: irelandLegal,
+	FI: finlandLegal,
+	LT: lithuaniaLegal,
+	SI: sloveniaLegal,
+	CY: cyprusLegal,
+	LV: latviaLegal,
+	SE: swedenLegal,
+	MT: maltaLegal,
+};

@@ -112,6 +112,16 @@ export {
 	BookletSearchFrame,
 	type BookletSearchFrameProps,
 } from "./domain/booklet-search-combo";
+export {
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	type DataTableCellProps,
+	DataTableHeader,
+	DataTableHeaderCell,
+	type DataTableProps,
+	DataTableRow,
+} from "./domain/data-table";
 export { type Coordinates, type DirectionsLinks, directionsLinks } from "./domain/directions";
 export { DirectionsMenu, type DirectionsMenuProps } from "./domain/directions-menu";
 export { Fact, FactList, type FactListProps, type FactProps } from "./domain/fact-list";

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import de from "../../messages/de.json";
-import en from "../../messages/en.json";
-import es from "../../messages/es.json";
-import fr from "../../messages/fr.json";
-import it_ from "../../messages/it.json";
-import { legalFacts, placeholderOf, securityContact, securityTxt, transfersSection } from "./legal";
-import { LINKS } from "./links";
+import de from "../../../messages/de.json";
+import en from "../../../messages/en.json";
+import es from "../../../messages/es.json";
+import fr from "../../../messages/fr.json";
+import it_ from "../../../messages/it.json";
+import { LINKS } from "../links";
+import { legalFacts, placeholderOf, securityContact, securityTxt, transfersSection } from ".";
 
 describe("legal facts", () => {
 	it("prints a visible placeholder for every unset fact, never an invented value", () => {

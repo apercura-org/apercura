@@ -1,6 +1,16 @@
 import { parseSearchQuery, type SearchQuery } from "@apercura/core";
 import { type EuropeanCountry, europeanPlaceOf } from "@apercura/core/geo";
-import { buttonStyles, EmptyState, linkStyles, tableStyles } from "@apercura/ui";
+import {
+	buttonStyles,
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
+	EmptyState,
+	linkStyles,
+} from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -225,7 +235,6 @@ async function PlaceList({
 }
 
 const sectionHeading = "type-title text-ink";
-const table = tableStyles();
 
 async function OutcomeView({
 	locale,
@@ -450,21 +459,15 @@ async function Results({
 				}}
 				mapStrings={mapStrings}
 			/>
-			<table className={table.table()} aria-labelledby="results-heading">
-				<thead className={table.head()}>
-					<tr>
-						<th scope="col" className={table.column()}>
-							{t("columns.practitioner")}
-						</th>
-						<th scope="col" className={table.column()}>
-							{t("columns.place")}
-						</th>
-						<th scope="col" className={table.column({ className: "hidden md:table-cell" })}>
-							{t("columns.appointments")}
-						</th>
-					</tr>
-				</thead>
-				<tbody>
+			<DataTable aria-labelledby="results-heading">
+				<DataTableHeader>
+					<DataTableHeaderCell>{t("columns.practitioner")}</DataTableHeaderCell>
+					<DataTableHeaderCell>{t("columns.place")}</DataTableHeaderCell>
+					<DataTableHeaderCell className="hidden md:table-cell">
+						{t("columns.appointments")}
+					</DataTableHeaderCell>
+				</DataTableHeader>
+				<DataTableBody>
 					{outcome.results.map((result) => {
 						const gender = genderOf(result.civilityCode);
 						const occupation =
@@ -477,8 +480,8 @@ async function Results({
 							.filter(Boolean)
 							.join(", ");
 						return (
-							<tr key={result.id} className={table.row()}>
-								<td className={table.cell()}>
+							<DataTableRow key={result.id}>
+								<DataTableCell>
 									<Link
 										href={{ pathname: "/praticien/[slug]", params: { slug: result.slug } }}
 										className={`${linkStyles()} font-semibold`}
@@ -487,8 +490,8 @@ async function Results({
 									</Link>
 									{occupation ? <p className="text-meta text-ink">{occupation}</p> : null}
 									<p className="text-meta text-ink md:hidden">{action(result)}</p>
-								</td>
-								<td className={table.cell({ className: "text-meta" })}>
+								</DataTableCell>
+								<DataTableCell className="text-meta">
 									{result.siteName ? (
 										<span className="block text-ink">{result.siteName}</span>
 									) : null}
@@ -501,15 +504,15 @@ async function Results({
 											{t("distance", { km: kilometres.format(result.distance / 1000) })}
 										</span>
 									) : null}
-								</td>
-								<td className={table.cell({ className: "hidden text-meta md:table-cell" })}>
+								</DataTableCell>
+								<DataTableCell className="hidden text-meta md:table-cell">
 									{action(result)}
-								</td>
-							</tr>
+								</DataTableCell>
+							</DataTableRow>
 						);
 					})}
-				</tbody>
-			</table>
+				</DataTableBody>
+			</DataTable>
 			{page > 1 || outcome.hasNext ? (
 				<nav aria-label={t("pagination")} className="flex flex-wrap gap-3">
 					{page > 1 ? (

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { ProseContent } from "~/components/institutional";
-import { type MarketCountry, marketOf } from "~/i18n/locales";
 import type { Href } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
 import { pageMetadata } from "./seo";
@@ -105,29 +104,6 @@ export type InstitutionalNamespace =
 	| "TermsMt"
 	| "AccessibilityMt"
 	| "DataMt";
-
-/**
- * The namespace of a page in the locale's market: Austria's pages (`/at/impressum`…), the
- * UK's (`/gb/privacy`…), Czechia's (`/cz/ochrana-osobnich-udaju`…), Spain's (`/es/privacidad`…),
- * Italy's (`/it/privacy`…), Germany's (`/de/datenschutz`…), Switzerland's, Estonia's
- * (`/ee/privaatsus`…), Norway's (`/no/personvern`…), Ireland's (`/ie/privacy`…), Lithuania's (`/lt/privatumas`…), Cyprus's (`/cy/aporrito`…), Latvia's (`/lv/privatums`…) and Malta's (`/mt/privacy`…) have texts of their own, written for
- * their law, under the same routes as France's.
- */
-export function marketNamespace(
-	locale: Locale,
-	namespaces: Record<MarketCountry, InstitutionalNamespace>,
-): InstitutionalNamespace {
-	return namespaces[marketOf(locale)];
-}
-
-/** Metadata of an institutional page whose texts depend on the market (see `marketNamespace`). */
-export async function marketInstitutionalMetadata(
-	params: Promise<{ locale: string }>,
-	namespaces: Record<MarketCountry, InstitutionalNamespace>,
-	href: Href,
-): Promise<Metadata> {
-	return institutionalMetadata(params, marketNamespace(await localeOf(params), namespaces), href);
-}
 
 /** The page locale from the route params, falling back to the default locale. */
 export async function localeOf(params: Promise<{ locale: string }>): Promise<Locale> {

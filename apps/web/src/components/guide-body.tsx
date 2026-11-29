@@ -1,4 +1,13 @@
-import { linkStyles, Notice, tableStyles } from "@apercura/ui";
+import {
+	DataTable,
+	DataTableBody,
+	DataTableCell,
+	DataTableHeader,
+	DataTableHeaderCell,
+	DataTableRow,
+	linkStyles,
+	Notice,
+} from "@apercura/ui";
 import type { Token, Tokens } from "marked";
 import type { ReactNode } from "react";
 import type { AnchoredHeading } from "~/lib/guides/guide";
@@ -13,7 +22,6 @@ export function GuideBody({ tokens, externalLabel }: { tokens: Token[]; external
 	return <div className="flex flex-col gap-5">{blocks(tokens, externalLabel)}</div>;
 }
 
-const table = tableStyles();
 const paragraph = "max-w-[65ch] text-body text-ink";
 
 function blocks(tokens: readonly Token[], external: string): ReactNode[] {
@@ -59,46 +67,33 @@ function block(token: Token, key: number, external: string): ReactNode {
 			const data = token as Tokens.Table;
 			return (
 				<div key={key} className="max-w-full overflow-x-auto">
-					<table className={table.table()}>
-						<thead className={table.head()}>
-							<tr>
-								{data.header.map((cell, index) => (
-									<th
-										// biome-ignore lint/suspicious/noArrayIndexKey: a column has no other identity.
-										key={index}
-										scope="col"
-										className={table.column()}
-									>
-										{inline(cell.tokens, external)}
-									</th>
-								))}
-							</tr>
-						</thead>
-						<tbody>
+					<DataTable>
+						<DataTableHeader>
+							{data.header.map((cell, index) => (
+								// biome-ignore lint/suspicious/noArrayIndexKey: a column has no other identity.
+								<DataTableHeaderCell key={index}>
+									{inline(cell.tokens, external)}
+								</DataTableHeaderCell>
+							))}
+						</DataTableHeader>
+						<DataTableBody>
 							{data.rows.map((row, rowIndex) => (
 								// biome-ignore lint/suspicious/noArrayIndexKey: rows are static content.
-								<tr key={rowIndex} className={table.row()}>
-									{row.map((cell, index) =>
-										index === 0 ? (
-											<th
-												// biome-ignore lint/suspicious/noArrayIndexKey: a column has no other identity.
-												key={index}
-												scope="row"
-												className={`${table.cell()} text-left font-semibold`}
-											>
-												{inline(cell.tokens, external)}
-											</th>
-										) : (
+								<DataTableRow key={rowIndex}>
+									{row.map((cell, index) => (
+										<DataTableCell
 											// biome-ignore lint/suspicious/noArrayIndexKey: a column has no other identity.
-											<td key={index} className={table.cell()}>
-												{inline(cell.tokens, external)}
-											</td>
-										),
-									)}
-								</tr>
+											key={index}
+											rowHeader={index === 0}
+											className={index === 0 ? "font-semibold" : undefined}
+										>
+											{inline(cell.tokens, external)}
+										</DataTableCell>
+									))}
+								</DataTableRow>
 							))}
-						</tbody>
-					</table>
+						</DataTableBody>
+					</DataTable>
 				</div>
 			);
 		}

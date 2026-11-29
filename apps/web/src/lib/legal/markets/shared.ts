@@ -1,0 +1,211 @@
+import type { RegistrySource } from "@apercura/core/country";
+import type { LegalFact } from "~/lib/legal";
+import type {
+	Block,
+	FactRow,
+	LegalContext,
+	SectionSpec,
+	SourceItem,
+	SourceRow,
+} from "~/lib/legal/pages";
+import { LINKS } from "~/lib/links";
+
+/*
+ * The pieces most markets' pages share, so each market module says only what differs.
+ */
+
+/** The facts the legal notice prints (provider, editor and host), for its placeholder note. */
+export const NOTICE_FACTS: LegalFact[] = [
+	"publisherName",
+	"publisherLegalForm",
+	"publisherAddress",
+	"publisherPhone",
+	"contactEmail",
+	"publisherRegistration",
+	"publicationDirector",
+	"hostName",
+	"hostAddress",
+	"hostPhone",
+];
+
+/** The facts the privacy notice prints. */
+export const PRIVACY_FACTS: LegalFact[] = [
+	"publisherName",
+	"publisherAddress",
+	"contactEmail",
+	"dpoContact",
+	"effectiveDate",
+	"hostName",
+	"smtpProvider",
+];
+
+/** The facts the terms print. */
+export const TERMS_FACTS: LegalFact[] = ["publisherName", "effectiveDate", "contactEmail"];
+
+/** The provider's identity: name, legal form, address, phone, email, registration, VAT number. */
+export const providerFacts: Block = {
+	kind: "facts",
+	rows: [
+		{ label: "fields.name", fact: "publisherName" },
+		{ label: "fields.legalForm", fact: "publisherLegalForm" },
+		{ label: "fields.address", fact: "publisherAddress" },
+		{ label: "fields.phone", fact: "publisherPhone" },
+		{ label: "fields.email", fact: "contactEmail", email: true },
+		{ label: "fields.registration", fact: "publisherRegistration" },
+		{ label: "fields.vatId", vatId: true },
+	],
+};
+
+/** The host: name, address, phone. */
+export const hostFacts: Block = {
+	kind: "facts",
+	rows: [
+		{ label: "fields.hostName", fact: "hostName" },
+		{ label: "fields.hostAddress", fact: "hostAddress" },
+		{ label: "fields.hostPhone", fact: "hostPhone" },
+	],
+};
+
+/** One fact row of a section: `label` over a `LEGAL_*` fact. */
+export const facts = (...rows: FactRow[]): Block => ({ kind: "facts", rows });
+
+/** The contact email, under `label`. */
+export const contactFacts = (label = "fields.contact"): Block =>
+	facts({ label, fact: "contactEmail", email: true });
+
+/** The privacy notice's controller: name, address, email, DPO, effective date. */
+export const controllerFacts: Block = facts(
+	{ label: "fields.controller", fact: "publisherName" },
+	{ label: "fields.address", fact: "publisherAddress" },
+	{ label: "fields.email", fact: "contactEmail", email: true },
+	{ label: "fields.dpo", fact: "dpoContact" },
+	{ label: "fields.effectiveDate", fact: "effectiveDate" },
+);
+
+/** The privacy notice's recipients: the hosting provider and the email provider. */
+export const recipientFacts: Block = facts(
+	{ label: "fields.hostingProvider", fact: "hostName" },
+	{ label: "fields.smtp", fact: "smtpProvider" },
+);
+
+/** The terms' service: the publisher and the effective date. */
+export const serviceFacts: Block = facts(
+	{ label: "fields.publisher", fact: "publisherName" },
+	{ label: "fields.effectiveDate", fact: "effectiveDate" },
+);
+
+/** The accessibility statement's date. */
+export const statementFacts: Block = facts({ label: "fields.date", statementDate: true });
+
+/** The data page's first section: the dates of the last import and check. */
+export const statusSection = (id = "updates"): SectionSpec => ({
+	id,
+	prose: { heading: "status.heading", body: ["status.body"] },
+	blocks: [
+		facts(
+			{ label: "status.importedAt", importDate: "importedAt", empty: "status.notImportedValue" },
+			{ label: "status.checkedAt", importDate: "checkedAt", empty: "status.notImportedValue" },
+		),
+		{ kind: "importStatus" },
+	],
+});
+
+/** A section of the data page read whole from its keys: `<key>.heading`, `.body`, `.list`. */
+export const dataSection = (
+	id: string,
+	key: string,
+	options: { list?: boolean; blocks?: Block[] } = {},
+): SectionSpec => ({
+	id,
+	prose: {
+		heading: `${key}.heading`,
+		body: { raw: `${key}.body` },
+		...(options.list ? { list: { raw: `${key}.list` } } : {}),
+	},
+	blocks: options.blocks,
+});
+
+/** The data page's report and removal sections, each with its form. */
+export const formSections = (
+	ids: { correct: string; remove: string } = { correct: "correct", remove: "remove" },
+): SectionSpec[] => [
+	dataSection(ids.correct, "correct", {
+		list: true,
+		blocks: [{ kind: "form", form: "report", prefix: "correct" }],
+	}),
+	dataSection(ids.remove, "remove", {
+		blocks: [{ kind: "form", form: "removal", prefix: "remove" }],
+	}),
+];
+
+/** The privacy notice's list of the market's sources, each with its attribution as published. */
+export const registryList = (registries: readonly RegistrySource[]): Block => ({
+	kind: "sourceList",
+	items: () =>
+		registries.map(
+			(source): SourceItem => ({
+				id: source.id,
+				name: source.name,
+				publisher: source.publisher,
+				url: source.url,
+				attribution: source.attribution ? { text: source.attribution } : null,
+			}),
+		),
+});
+
+/** A sources table with the usual columns, the last being how often each source changes. */
+export const sourcesTable = (
+	rows: (ctx: LegalContext) => SourceRow[] | Promise<SourceRow[]>,
+	last = "sources.columns.frequency",
+): Block => ({
+	kind: "sourcesTable",
+	caption: "sources.caption",
+	columns: {
+		source: "sources.columns.source",
+		use: "sources.columns.use",
+		licence: "sources.columns.licence",
+		last,
+	},
+	rows,
+});
+
+/** The data page's sources section: its heading and line, the table, and what follows it. */
+export const sourcesSection = (table: Block, after: Block[] = []): SectionSpec => ({
+	id: "sources",
+	prose: { heading: "sources.heading", body: ["sources.body"] },
+	blocks: [table, ...after],
+});
+
+/**
+ * A row of the sources table for a registry source: its use and frequency from
+ * `sources.items.<id>`, its licence named by `licence`.
+ */
+export const registryRow = (
+	ctx: LegalContext,
+	source: RegistrySource,
+	licence: { name: string; href: string },
+	attribution: SourceRow["attribution"] = source.attribution ? { text: source.attribution } : null,
+): SourceRow => ({
+	key: source.id,
+	name: source.name,
+	publisher: source.publisher,
+	href: source.url,
+	use: ctx.t(`sources.items.${source.id}.use`),
+	licence: licence.name,
+	licenceHref: licence.href,
+	attribution,
+	last: ctx.t(`sources.items.${source.id}.frequency`),
+});
+
+/** The map's row: OpenStreetMap's contributors, under the ODbL named by `licenceKey`. */
+export const mapRow = (ctx: LegalContext, licenceKey = "sources.odbl"): SourceRow => ({
+	key: "map",
+	name: ctx.t("sources.items.map.name"),
+	publisher: ctx.t("sources.items.map.publisher"),
+	href: LINKS.openStreetMap,
+	use: ctx.t("sources.items.map.use"),
+	licence: ctx.t(licenceKey),
+	licenceHref: LINKS.odbl,
+	attribution: null,
+	last: ctx.t("sources.items.map.frequency"),
+});
