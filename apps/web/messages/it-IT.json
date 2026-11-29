@@ -19,6 +19,7 @@
 	},
 	"SearchForm": {
 		"practitioners": "Strutture",
+		"establishments": "Ospedali e cliniche",
 		"department": "Provincia",
 		"geoDenied": "La posizione è disattivata per questo sito. Scriva un comune.",
 		"geoUnavailable": "Non è stato possibile trovare la sua posizione. Scriva un comune."

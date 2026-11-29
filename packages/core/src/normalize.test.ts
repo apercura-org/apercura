@@ -10,6 +10,7 @@ import {
 	nameMatchKey,
 	restoreOwnNameAccents,
 	toE164Fr,
+	withoutTrunkZero,
 } from "./normalize";
 
 describe("formatPersonName", () => {
@@ -61,6 +62,12 @@ describe("toE164Fr", () => {
 		["0269612345", "+262269612345"],
 		["0596123456", "+596596123456"],
 		["0594123456", "+594594123456"],
+		// The trunk 0 some sources keep after the country code (#209).
+		["+330472000000", "+33472000000"],
+		["+33 (0)4 72 00 00 00", "+33472000000"],
+		["00330472000000", "+33472000000"],
+		["330472000000", "+33472000000"],
+		["+2620262123456", "+262262123456"],
 	])("converts %j to %j", (raw, expected) => {
 		expect(toE164Fr(raw)).toBe(expected);
 	});
@@ -302,7 +309,22 @@ describe("formatPhoneFr", () => {
 		["+262262123456", "02 62 12 34 56"],
 		["+590590123456", "05 90 12 34 56"],
 		["+4122123456", "+4122123456"],
+		// A stored number with the trunk 0 still kept after the code (#209).
+		["+330472000000", "04 72 00 00 00"],
 	])("%s -> %s", (e164, expected) => {
 		expect(formatPhoneFr(e164)).toBe(expected);
+	});
+});
+
+describe("withoutTrunkZero", () => {
+	it.each([
+		["+330472000000", "+33472000000"],
+		["+5900590123456", "+590590123456"],
+		["+33472000000", "+33472000000"],
+		// Italy keeps its leading 0 after +39; other plans are left alone.
+		["+390612345678", "+390612345678"],
+		["+3304720000", "+3304720000"],
+	])("%s -> %s", (e164, expected) => {
+		expect(withoutTrunkZero(e164)).toBe(expected);
 	});
 });

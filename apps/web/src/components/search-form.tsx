@@ -9,6 +9,7 @@ import {
 	buttonClass,
 } from "@apercura/ui";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import {
@@ -18,9 +19,10 @@ import {
 	marketOfSegment,
 	marketSegment,
 } from "~/i18n/locales";
-import { getPathname, useRouter } from "~/i18n/navigation";
+import { getPathname, type Href } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { nearMeSlotId, searchFormId } from "~/lib/search-form-id";
+import { listingSuggestionHref } from "~/lib/search-who";
 import { useTRPC } from "~/trpc/client";
 import { NearMeButton } from "./near-me-button";
 
@@ -32,6 +34,12 @@ function useDebounced(value: string, delay = 180) {
 		return () => clearTimeout(timer);
 	}, [value, delay]);
 	return debounced;
+}
+
+/** A listing suggested before anything is typed: one of the market's most common. */
+export interface PopularListing {
+	slug: string;
+	label: string;
 }
 
 export interface SearchFormProps {
@@ -48,6 +56,18 @@ export interface SearchFormProps {
 	 * hydrates this form later than that action).
 	 */
 	landmark?: boolean;
+	/**
+	 * The market's most common listings (`getMarketOverview`, passed by the server page): what
+	 * an empty "Qui ?" suggests when it takes the focus.
+	 */
+	popular?: readonly PopularListing[];
+	/** The tighter form of the search bar over the results. */
+	compact?: boolean;
+	/**
+	 * Fields whose text the visitor typed into the plain form before this one loaded
+	 * (`DeferredSearchForm`): their suggestions are fetched at once, as if just typed (#159).
+	 */
+	typed?: { who?: boolean; where?: boolean };
 }
 
 /**
@@ -56,6 +76,11 @@ export interface SearchFormProps {
  * form submits exactly the same text; with it, suggestions come from tRPC, the places from
  * the country chosen. Another country moves the search to its market (`pays`, read by
  * `searchRedirect`).
+ *
+ * A suggestion of "Qui ?" leads straight to its page: a listing to its hub, or with a place in
+ * "Où ?" to the search that redirects to its listing page there (`listingSuggestionHref`), an
+ * establishment or a practitioner to theirs. A place fills "Où ?" and hands the focus to the
+ * search button.
  */
 export function SearchForm({
 	defaultWho = "",
@@ -63,6 +88,9 @@ export function SearchForm({
 	defaultMarket,
 	idPrefix = "search",
 	landmark = true,
+	popular = [],
+	compact = false,
+	typed,
 }: SearchFormProps) {
 	const locale = useLocale() as Locale;
 	const t = useTranslations("Search");
@@ -83,23 +111,23 @@ export function SearchForm({
 		}
 	}, [idPrefix]);
 	// Suggestions are fetched only once the visitor types, never for the printed-back query.
-	const [touched, setTouched] = useState({ who: false, where: false });
+	const [touched, setTouched] = useState({
+		who: Boolean(typed?.who),
+		where: Boolean(typed?.where),
+	});
 	const whoQuery = useDebounced(who.trim());
 	const whereQuery = useDebounced(where.trim());
+	const otherMarket = market === marketOf(locale) ? {} : { market };
 
 	const whoResults = useQuery({
-		...trpc.search.who.queryOptions({ q: whoQuery, locale }),
+		...trpc.search.who.queryOptions({ q: whoQuery, locale, ...otherMarket }),
 		enabled: touched.who && whoQuery.length >= 1 && whoQuery.length <= 80,
 		placeholderData: keepPreviousData,
 		staleTime: 60_000,
 		retry: false,
 	});
 	const whereResults = useQuery({
-		...trpc.search.where.queryOptions({
-			q: whereQuery,
-			locale,
-			...(market === marketOf(locale) ? {} : { market }),
-		}),
+		...trpc.search.where.queryOptions({ q: whereQuery, locale, ...otherMarket }),
 		enabled: touched.where && whereQuery.length >= 2 && whereQuery.length <= 80,
 		placeholderData: keepPreviousData,
 		staleTime: 60_000,
@@ -110,39 +138,81 @@ export function SearchForm({
 	const label = (key: string, values?: Record<string, string>) =>
 		tTaxonomy.has(key as never) ? tTaxonomy(key as never, values as never) : null;
 
-	const whoSections: BookletComboSection[] =
-		who.trim().length === 0 || !whoResults.data
-			? []
-			: [
+	/** A page, as the link a suggestion carries, in this locale. */
+	const pathOf = (href: Href) => getPathname({ href, locale });
+	const listingHref = (slug: string, text: string, hub: boolean) =>
+		pathOf(listingSuggestionHref({ slug, label: text, hub, where, market, locale }));
+
+	const popularSections: BookletComboSection[] =
+		market === marketOf(locale) && popular.length > 0
+			? [
 					{
 						id: "listings",
-						title: tForm("specialties"),
-						options: whoResults.data.listings.map((listing) => ({
+						title: tForm("popularSpecialties"),
+						options: popular.map((listing) => ({
 							id: `listing:${listing.slug}`,
 							label: listing.label,
 							textValue: listing.label,
+							href: listingHref(listing.slug, listing.label, true),
 						})),
 					},
-					{
-						id: "practitioners",
-						title: tForm("practitioners"),
-						options: whoResults.data.practitioners.map((person) => {
-							const title = person.titleCode ? label(`title.${person.titleCode}`) : null;
-							const name = [title, person.firstName, person.lastName].filter(Boolean).join(" ");
-							const occupation = person.listingSlug
-								? label(`listing.${person.listingSlug}`, {
-										gender: person.civilityCode === "MME" ? "female" : "other",
-									})
-								: null;
-							return {
-								id: `practitioner:${person.slug}`,
-								label: name,
-								textValue: name,
-								detail: [occupation, person.placeName].filter(Boolean).join(" · ") || undefined,
-							};
-						}),
-					},
-				];
+				]
+			: [];
+
+	const typedSections = (data: NonNullable<typeof whoResults.data>): BookletComboSection[] => [
+		{
+			id: "listings",
+			title: tForm("specialties"),
+			options: data.listings.map((listing) => ({
+				id: `listing:${listing.slug}`,
+				label: listing.label,
+				textValue: listing.label,
+				href: listingHref(listing.slug, listing.label, listing.hub),
+			})),
+		},
+		{
+			id: "establishments",
+			title: tForm("establishments"),
+			options: data.establishments.map((place) => ({
+				id: `establishment:${place.slug}`,
+				label: place.name,
+				textValue: place.name,
+				detail:
+					[label(`practiceKind.${place.kind}`, { gender: "other" }), place.placeName]
+						.filter(Boolean)
+						.join(" · ") || undefined,
+				href: pathOf({ pathname: "/etablissement/[slug]", params: { slug: place.slug } }),
+			})),
+		},
+		{
+			id: "practitioners",
+			title: tForm("practitioners"),
+			options: data.practitioners.map((person) => {
+				const title = person.titleCode ? label(`title.${person.titleCode}`) : null;
+				const name = [title, person.firstName, person.lastName].filter(Boolean).join(" ");
+				const occupation = person.listingSlug
+					? label(`listing.${person.listingSlug}`, {
+							gender: person.civilityCode === "MME" ? "female" : "other",
+						})
+					: null;
+				return {
+					id: `practitioner:${person.slug}`,
+					label: name,
+					textValue: name,
+					detail: [occupation, person.placeName].filter(Boolean).join(" · ") || undefined,
+					href: pathOf({ pathname: "/praticien/[slug]", params: { slug: person.slug } }),
+				};
+			}),
+		},
+	];
+
+	// Before anything is typed, the market's most common listings; then what the text matches.
+	const whoSections: BookletComboSection[] =
+		who.trim().length === 0
+			? popularSections
+			: whoResults.data
+				? typedSections(whoResults.data)
+				: [];
 
 	const whereSections: BookletComboSection[] =
 		where.trim().length < 2 || !whereResults.data
@@ -177,11 +247,16 @@ export function SearchForm({
 		? status(where.trim(), whereQuery, whereResults.isFetching, 2)
 		: undefined;
 
-	const chooseWho = (option: BookletComboOption, sectionId: string) => {
-		if (sectionId === "practitioners") {
-			const slug = option.id.slice("practitioner:".length);
-			router.push({ pathname: "/praticien/[slug]", params: { slug } });
-		}
+	// A listing, an establishment or a practitioner: straight to its page.
+	const chooseWho = (option: BookletComboOption) => {
+		if (option.href) router.push(option.href);
+	};
+	// A place fills "Où ?": the search is the next step.
+	const chooseWhere = () => {
+		document
+			.getElementById(formId)
+			?.querySelector<HTMLButtonElement>('button[type="submit"]')
+			?.focus();
 	};
 
 	return (
@@ -191,6 +266,7 @@ export function SearchForm({
 			label={t("label")}
 			submitLabel={t("submit")}
 			landmark={landmark}
+			compact={compact}
 			footer={
 				landmark ? (
 					<NearMeButton
@@ -233,6 +309,7 @@ export function SearchForm({
 					setWhere(value);
 					setTouched((current) => (current.where ? current : { ...current, where: true }));
 				}}
+				onChoose={chooseWhere}
 				emptyStatus={whereStatus}
 			/>
 			<BookletSelectField

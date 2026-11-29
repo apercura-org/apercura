@@ -19,6 +19,7 @@
 	},
 	"SearchForm": {
 		"practitioners": "Établissements",
+		"establishments": "Hôpitaux et cliniques",
 		"department": "District",
 		"geoDenied": "La localisation est désactivée pour ce site. Saisissez une commune.",
 		"geoUnavailable": "Votre position n’a pas pu être trouvée. Saisissez une commune."

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SitePayload } from "~/server/queries/types";
-import { actionPlan, placeStep, type SiteView } from "./practitioner-view";
+import { actionPlan, formatPhone, placeStep, type SiteView } from "./practitioner-view";
 
 let nextId = 1;
 
@@ -28,6 +28,17 @@ function place(
 			: null,
 	};
 }
+
+describe("formatPhone", () => {
+	it("prints a French number stored with the trunk 0 after its code (#209)", () => {
+		expect(formatPhone("+330472000000")).toBe("04 72 00 00 00");
+		expect(formatPhone("+33472000000")).toBe("04 72 00 00 00");
+	});
+
+	it("leaves the other plans' numbers to their own format", () => {
+		expect(formatPhone("+390612345678")).not.toContain("+33");
+	});
+});
 
 describe("placeStep", () => {
 	it("reads one place the way a search or listing result does", () => {

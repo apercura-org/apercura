@@ -56,7 +56,7 @@ export function BookletSelectField({
 }: BookletSelectFieldProps) {
 	return (
 		<div className={cn(search.choice, className)}>
-			<label htmlFor={id} className={search.label}>
+			<label htmlFor={id} className={cn(search.label, search.choiceLabel)}>
 				{label}
 			</label>
 			<div className={search.choiceBox}>
@@ -99,6 +99,8 @@ export interface BookletSearchProps {
 	 * wraps it in its own (`label` and `className` then belong to that wrapper).
 	 */
 	landmark?: boolean;
+	/** The tighter form of a search bar over results (`searchClasses`). */
+	compact?: boolean;
 }
 
 /**
@@ -115,9 +117,16 @@ export function BookletSearch({
 	formId,
 	className,
 	landmark = true,
+	compact = false,
 }: BookletSearchProps) {
 	const form = (
-		<form id={formId} action={action} method="get" className={search.form}>
+		<form
+			id={formId}
+			action={action}
+			method="get"
+			className={search.form}
+			data-compact={compact || undefined}
+		>
 			<div className={search.cells}>
 				{fields.map((field) => {
 					const id = `${idPrefix}-${field.name}`;

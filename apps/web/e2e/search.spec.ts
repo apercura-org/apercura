@@ -1,6 +1,14 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { LOCALE_PREFIXES, LOCALES, marketOf } from "../src/i18n/locales";
 import { axeViolations } from "./axe";
+
+/**
+ * A text field of the page's search, whichever form prints it: the plain GET form (a search box)
+ * until the visitor reaches it, then the one with suggestions (a combo box), on the home and on
+ * the results page alike.
+ */
+const searchField = (page: Page, name: "quoi" | "ou") =>
+	page.locator(`main search input[name="${name}"]`);
 
 /*
  * Search over the SYNTHETIC directory imported from packages/etl/fixtures
@@ -16,7 +24,7 @@ test.describe("without JavaScript", () => {
 
 	test("a name search lists the practitioner with a link to the page", async ({ page }) => {
 		await page.goto("/fr/recherche?quoi=Fictif");
-		const results = page.getByRole("list", { name: "Résultats" });
+		const results = page.getByRole("list", { name: "1 résultat" });
 		await expect(results).toBeVisible();
 		const link = results.getByRole("link", { name: /Jean-Pierre Fictif/ });
 		await expect(link).toHaveAttribute("href", FICTIF_PAGE);
@@ -84,6 +92,46 @@ test("a profession France does not list yet says so instead of an empty name sea
 	expect(await axeViolations(page)).toEqual([]);
 });
 
+test.describe("the search bar over the results (#209)", () => {
+	test.use({ viewport: { width: 1280, height: 900 } });
+
+	for (const colorScheme of ["light", "dark"] as const) {
+		test(`is one row, stays in view on an opaque ground and never hides the focused result (${colorScheme})`, async ({
+			page,
+		}) => {
+			await page.emulateMedia({ colorScheme });
+			await page.goto("/fr/recherche?quoi=Essai");
+			const heading = page.getByRole("heading", { level: 2, name: "Plus de 20 résultats" });
+			await expect(heading).toBeVisible();
+			const search = page.getByRole("search");
+			// One row: the two fields and the button share their top edge, 44 px or more each.
+			const who = await searchField(page, "quoi").boundingBox();
+			const where = await searchField(page, "ou").boundingBox();
+			const submit = await search.getByRole("button", { name: "Chercher" }).boundingBox();
+			expect(who && where && submit).toBeTruthy();
+			if (!who || !where || !submit) return;
+			expect(Math.abs(who.y - where.y)).toBeLessThan(2);
+			expect(Math.abs(where.y + where.height - (submit.y + submit.height))).toBeLessThan(2);
+			expect(Math.min(who.height, where.height, submit.height)).toBeGreaterThanOrEqual(44);
+
+			const bar = page.locator(".sticky-search");
+			const ground = await bar.evaluate((element) => getComputedStyle(element).backgroundColor);
+			expect(ground).not.toMatch(/^rgba\(.*,\s*0\)$|^transparent$/);
+			// Down the list: the bar is still at the top of the window.
+			const links = page.getByRole("list", { name: "Plus de 20 résultats" }).getByRole("link");
+			await links.last().scrollIntoViewIfNeeded();
+			await page.mouse.wheel(0, 400);
+			await expect.poll(async () => (await bar.boundingBox())?.y).toBeLessThan(1);
+			const barBottom =
+				((await bar.boundingBox())?.y ?? 0) + ((await bar.boundingBox())?.height ?? 0);
+			// A result reached with the keyboard is scrolled out from under it.
+			await links.nth(4).focus();
+			const focused = await links.nth(4).boundingBox();
+			expect(focused?.y ?? 0).toBeGreaterThanOrEqual(barBottom);
+		});
+	}
+});
+
 test("an RPPS number redirects (307) to the practitioner page", async ({ request }) => {
 	const response = await request.get(`/fr/recherche?quoi=${FICTIF_RPPS}`, { maxRedirects: 0 });
 	expect(response.status()).toBe(307);
@@ -97,24 +145,94 @@ test("an unknown RPPS number says honestly that there is no page", async ({ page
 
 test("“Qui ?” suggests practitioners and opens the chosen page", async ({ page }) => {
 	await page.goto("/fr/recherche");
-	await page.getByRole("combobox", { name: "Qui ?" }).pressSequentially("Fict");
+	await searchField(page, "quoi").pressSequentially("Fict");
 	const option = page.getByRole("option", { name: /Jean-Pierre Fictif/ });
 	await option.click();
 	await expect(page).toHaveURL(FICTIF_PAGE);
 });
 
-test("“Où ?” suggests places with their department", async ({ page }) => {
+test("“Où ?” suggests places with their department, then hands over to the search", async ({
+	page,
+}) => {
 	await page.goto("/fr-en/search");
-	await page.getByRole("combobox", { name: "Where?" }).pressSequentially("Paris 15");
+	await searchField(page, "ou").pressSequentially("Paris 15");
 	await page.getByRole("option", { name: /Paris 15e Arrondissement/ }).click();
 	await expect(page.getByRole("combobox", { name: "Where?" })).toHaveValue(
 		"Paris 15e Arrondissement (75)",
 	);
+	await expect(page.getByRole("button", { name: "Search", exact: true })).toBeFocused();
 });
 
-for (const [path, box, typed, suggested] of [
-	["/fr/recherche", "Qui ?", "Fict", /Jean-Pierre Fictif/],
-	["/fr-en/search", "Where?", "Paris 15", /Paris 15e Arrondissement/],
+test.describe("suggestions lead straight to a page (#209)", () => {
+	test("a specialty goes to its hub on Enter, without a place", async ({ page }) => {
+		await page.goto("/fr");
+		await searchField(page, "quoi").pressSequentially("dentiste");
+		const specialties = page.getByRole("group", { name: "Spécialités" });
+		await expect(specialties.getByRole("option", { name: "Chirurgien-dentiste" })).toBeVisible();
+		// The matched part of the label is printed in bold.
+		await expect(specialties.locator("mark").first()).toHaveText("dentiste");
+		await page.keyboard.press("ArrowDown");
+		await page.keyboard.press("Enter");
+		await expect(page).toHaveURL(/\/fr\/chirurgien-dentiste$/);
+	});
+
+	test("a specialty goes to its listing page when a place is chosen", async ({ page }) => {
+		await page.goto("/fr");
+		await searchField(page, "ou").pressSequentially("Paris 15");
+		await page.getByRole("option", { name: /Paris 15e Arrondissement/ }).click();
+		await searchField(page, "quoi").pressSequentially("généraliste");
+		await page
+			.getByRole("group", { name: "Spécialités" })
+			.getByRole("option", { name: "Médecin généraliste" })
+			.click();
+		await expect(page).toHaveURL(/\/fr\/medecin-generaliste\/75-paris\/paris-15e-arrondissement$/);
+	});
+
+	test("an establishment is suggested by its name and opens its page", async ({ page }) => {
+		await page.goto("/fr/recherche");
+		await searchField(page, "quoi").pressSequentially("Hopital Fictif");
+		const option = page
+			.getByRole("group", { name: "Établissements" })
+			.getByRole("option", { name: /Fictif de Test/ });
+		await expect(option).toBeVisible();
+		await expect(option).toContainText("Paris 13e Arrondissement");
+		await option.click();
+		await expect(page).toHaveURL(/\/fr\/etablissement\/hopital-fictif-de-test-759999001$/);
+	});
+
+	test("an empty “Qui ?” suggests the most common specialties", async ({ page }) => {
+		await page.goto("/fr");
+		await searchField(page, "quoi").focus();
+		const common = page.getByRole("group", { name: "Spécialités courantes" });
+		await expect(common.getByRole("option", { name: "Médecin généraliste" })).toBeVisible();
+		expect(await common.getByRole("option").count()).toBeLessThanOrEqual(6);
+		await page.keyboard.press("Escape");
+		await expect(common).toHaveCount(0);
+		expect(await axeViolations(page)).toEqual([]);
+	});
+
+	test("“kine” in Lyon names care France does not list, never look-alike names", async ({
+		page,
+	}) => {
+		await page.goto("/fr/recherche?quoi=kine&ou=lyon");
+		await expect(
+			page.getByRole("heading", { name: "« kine » n’est pas encore dans l’annuaire" }),
+		).toBeVisible();
+		await expect(page.getByRole("list", { name: "Résultats" })).toHaveCount(0);
+		await expect(
+			page.getByRole("main").getByRole("link", { name: "Parcourir l’annuaire" }),
+		).toBeVisible();
+		// Nor in the suggestions: the text names care, so no practitioner is suggested by name.
+		await searchField(page, "quoi").fill("");
+		await searchField(page, "quoi").pressSequentially("kine");
+		await expect(page.getByText("Aucune suggestion.", { exact: false })).toBeVisible();
+		await expect(page.getByRole("group", { name: "Professionnels" })).toHaveCount(0);
+	});
+});
+
+for (const [path, box, name, typed, suggested] of [
+	["/fr/recherche", "Qui ?", "quoi", "Fict", /Jean-Pierre Fictif/],
+	["/fr-en/search", "Where?", "ou", "Paris 15", /Paris 15e Arrondissement/],
 ] as const) {
 	test(`“${box}” suggests what was typed before the page hydrated (#159)`, async ({ page }) => {
 		// The page's JavaScript is held: the box stays the printed one until it is released.
@@ -127,13 +245,14 @@ for (const [path, box, typed, suggested] of [
 			await route.continue();
 		});
 		await page.goto(path, { waitUntil: "domcontentloaded" });
-		const field = page.getByRole("combobox", { name: box });
-		await field.pressSequentially(typed);
+		// The printed form: the one with suggestions loads on first use (`DeferredSearchForm`).
+		await searchField(page, name).pressSequentially(typed);
 		const option = page.getByRole("option", { name: suggested });
 		await expect(option).toHaveCount(0);
 		release();
 		// Without another keystroke.
 		await expect(option).toBeVisible();
+		const field = page.getByRole("combobox", { name: box });
 		await expect(field).toHaveValue(typed);
 		await expect(field).toBeFocused();
 	});
@@ -334,7 +453,7 @@ test.describe("the country searched", () => {
 		]);
 		await country.selectOption({ label: "Royaume-Uni" });
 		// The places suggested are the UK's.
-		await page.getByRole("combobox", { name: "Où ?" }).pressSequentially("Glasg");
+		await searchField(page, "ou").pressSequentially("Glasg");
 		await expect(page.getByRole("option", { name: /Glasgow/ }).first()).toBeVisible();
 		await page.getByRole("combobox", { name: "Où ?" }).fill("");
 		await page.getByRole("combobox", { name: "Qui ?" }).fill("dentiste");

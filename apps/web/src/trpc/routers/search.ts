@@ -2,8 +2,14 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { MARKET_COUNTRIES, type MarketCountry, marketOf } from "~/i18n/locales";
 import { routing } from "~/i18n/routing";
-import { suggestListings } from "~/lib/listing-index";
-import { suggestPlaces, suggestPractitioners } from "~/server/queries/search";
+import { suggestListings, translateSearchTerm } from "~/lib/listing-index";
+import { suggestsNames } from "~/lib/search-who";
+import {
+	listingHubsOf,
+	suggestEstablishments,
+	suggestPlaces,
+	suggestPractitioners,
+} from "~/server/queries/search";
 import { clientRateLimitKey, type RateLimitRule } from "~/server/rate-limit";
 import type { Context } from "../init";
 import { createTRPCRouter, publicProcedure } from "../init";
@@ -18,24 +24,46 @@ async function limitSuggestions(ctx: Context) {
 }
 
 const query = z.string().trim().min(1).max(80);
+const market = z.enum(MARKET_COUNTRIES as [MarketCountry, ...MarketCountry[]]).optional();
 
 /**
  * Autocomplete of the booklet search. Public, rate limited per client, never
  * ranked by anything but text similarity and population.
  */
 export const searchRouter = createTRPCRouter({
-	/** "Qui ?": specialties and professions from the taxonomy, then practitioners by name. */
+	/**
+	 * "Qui ?": specialties and professions from the taxonomy (with whether their hub exists, where
+	 * choosing one goes without a place), establishments, then practitioners by name; those of
+	 * the locale's market, or of the market chosen in the form (`market`), as "Où ?". A text that
+	 * names care ("kine") suggests no names that merely look like it (`suggestsNames`).
+	 */
 	who: publicProcedure
-		.input(z.object({ q: query, locale: z.enum(routing.locales) }))
+		.input(z.object({ q: query, locale: z.enum(routing.locales), market }))
 		.query(async ({ ctx, input }) => {
 			await limitSuggestions(ctx);
-			const listings = suggestListings(input.q, input.locale, 5).map((entry) => ({
-				slug: entry.slug,
-				label: entry.label,
-			}));
-			const practitioners =
-				input.q.length >= 2 ? await suggestPractitioners(input.q, 6, marketOf(input.locale)) : [];
-			return { listings, practitioners };
+			const here = marketOf(input.locale);
+			const country = input.market ?? here;
+			const entries = suggestListings(input.q, input.locale, 5);
+			const term = translateSearchTerm(input.q, here, country);
+			const [hubs, establishments, practitioners] = await Promise.all([
+				country === here
+					? listingHubsOf(
+							entries.map((entry) => entry.slug),
+							country,
+						)
+					: new Set<string>(),
+				input.q.length >= 2 ? suggestEstablishments(input.q, 4, country) : [],
+				suggestsNames(input.q, term) ? suggestPractitioners(input.q, 6, country) : [],
+			]);
+			return {
+				listings: entries.map((entry) => ({
+					slug: entry.slug,
+					label: entry.label,
+					hub: hubs.has(entry.slug),
+				})),
+				establishments,
+				practitioners,
+			};
 		}),
 
 	/**
@@ -47,7 +75,7 @@ export const searchRouter = createTRPCRouter({
 			z.object({
 				q: query,
 				locale: z.enum(routing.locales).default("fr"),
-				market: z.enum(MARKET_COUNTRIES as [MarketCountry, ...MarketCountry[]]).optional(),
+				market,
 			}),
 		)
 		.query(async ({ ctx, input }) => {

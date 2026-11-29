@@ -20,6 +20,7 @@ import {
 	formatPhoneSi,
 	formatStreetText,
 	publicActivities,
+	withoutTrunkZero,
 } from "@apercura/core";
 import type { ActivityPayload, PractitionerPayload, SitePayload } from "~/server/queries/types";
 
@@ -52,7 +53,9 @@ export function label(value: string | null | undefined): string | null {
  * `020 7946 0000`, `326 357 125`, `910 000 001`, `06 12345678`, `030 45050`, `044 268 31 11`, `22 12 34 56`, `01 846 2115`,
  * `+370 5 212 3456`, `01 307 73 00`, `22 603000`, `67 123 456`).
  */
-export function formatPhone(e164: string): string {
+export function formatPhone(stored: string): string {
+	// A French number stored with the trunk 0 after its code (`+330472000000`, #209).
+	const e164 = withoutTrunkZero(stored);
 	if (e164.startsWith("+41")) return formatPhoneCh(e164);
 	if (e164.startsWith("+372")) return formatPhoneEe(e164);
 	if (e164.startsWith("+47")) return formatPhoneNo(e164);
@@ -185,7 +188,7 @@ function toView(activity: ActivityPayload & { site: SitePayload }, country: stri
 				: null,
 		phone: site.phone
 			? {
-					e164: site.phone,
+					e164: withoutTrunkZero(site.phone),
 					display: formatPhone(site.phone),
 					switchboard: site.phoneKind === "switchboard",
 				}
