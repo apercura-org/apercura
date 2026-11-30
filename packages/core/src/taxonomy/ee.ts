@@ -7,7 +7,8 @@
  * of the State Agency of Medicines' register (Ravimiamet). A provider is listed once, under the
  * kind its licences say first: a hospital (a specialist care licence issued to a hospital, its
  * kind not a nursing hospital), a family practice (a general practice licence), a dental clinic
- * (specialist care licences whose services are all dental), another specialist provider, then
+ * (specialist care licences whose services are all dental, anaesthesia aside), another
+ * specialist provider, then
  * the licences of nursing care (nursing hospitals included), midwifery, physiotherapy, clinical
  * psychology and speech therapy. A provider whose only licences are ambulance services is not
  * listed: an ambulance is called, not visited. Every licence, with its number, and every
@@ -104,15 +105,23 @@ export const EE_HOSPITAL_KINDS: ReadonlySet<string> = new Set([
 
 /**
  * Dental services of the register's classification: dental care (`T0003`), orthodontics
- * (`T0292`), restorative dentistry (`T0206`) and outpatient oral and maxillofacial surgery
- * (`T0082`).
+ * (`T0292`), restorative dentistry (`T0206`), and oral and maxillofacial surgery, outpatient
+ * (`T0082`) or as day surgery (`T0203`).
  */
 export const EE_DENTAL_SERVICES: ReadonlySet<string> = new Set([
 	"T0003",
 	"T0292",
 	"T0206",
 	"T0082",
+	"T0203",
 ]);
+
+/**
+ * Anaesthesia, outpatient (`T0289`) or for day surgery (`T0266`): a dental clinic is licensed
+ * for it to sedate its patients, so next to dental services it does not make a provider a
+ * specialist one (Tallinna Hambakliinik, Kesklinna Hambakliinik). Never dental on its own.
+ */
+export const EE_DENTAL_COMPANION_SERVICES: ReadonlySet<string> = new Set(["T0289", "T0266"]);
 
 /** One activity licence of a provider, as the kind of provider is told from it. */
 export type EeLicence = {
@@ -146,7 +155,10 @@ export function eeProviderKind(licences: readonly EeLicence[]): string | null {
 	const specialist = licences.filter((licence) => licence.kind === EE_LICENCE_KINDS.specialist);
 	if (specialist.length > 0) {
 		const services = specialist.flatMap((licence) => licence.services);
-		return services.length > 0 && services.every((code) => EE_DENTAL_SERVICES.has(code))
+		return services.some((code) => EE_DENTAL_SERVICES.has(code)) &&
+			services.every(
+				(code) => EE_DENTAL_SERVICES.has(code) || EE_DENTAL_COMPANION_SERVICES.has(code),
+			)
 			? EE_DENTAL
 			: EE_SPECIALIST;
 	}

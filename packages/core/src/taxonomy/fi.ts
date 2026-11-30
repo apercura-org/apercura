@@ -149,10 +149,12 @@ export type FiService = { classes: readonly string[]; name: string | null };
  * Words of a location's name that say it is no place a patient goes to for care, or a place the
  * market does not list: schools and student welfare (whose health care a pupil reaches through
  * the school), day care, home care and housing services, social services, offices and customer
- * service points, transport, occupational health, Kela's offices, supplies distribution.
+ * service points, transport, occupational health, Kela's offices, supplies distribution. A
+ * university hospital (`yliopistollinen sairaala`) is no school: `opisto` and `yliopisto` are
+ * read so that "Kuopion yliopistollinen sairaala" stays a hospital.
  */
 const NOT_LISTED =
-	/koulu|skola|school|lukio|gymnasium|opisto|opiskeluhuol|opiskeluterveys|oppilashuol|elevv[åa]rd|studerandeh[äa]lso|p[äa]iv[äa]koti|daghem|varhaiskasvatus|kotihoito|hemv[åa]rd|kotisairaanhoi|kotisairaala|kotiin annettav|kotikuntoutus|ryhm[äa]koti|gruppboende|palvelukoti|hoivakoti|asumis|asuminen|boende|tukiasun|ty[öo]toiminta|ty[öo]paja|p[äa]iv[äa]toiminta|dagverksamhet|sosiaalipalvel|sosiaality[öo]|perhety[öo]|lastensuojelu|barnskydd|olka-|\bolka\b|asiakaspalvelu|asiointipiste|kunnanvirasto|kaupungintalo|virasto|obduktio|kappeli|lyhytaikaishoi|vammaispalvel|kirjasto|bibliotek|ik[äa]ihmisten|seniorikeskus|vanhusten|muistikoti|kuljetus|ty[öo]terveys|f[öo]retagsh[äa]lso|\bkela\b|tarvikejakelu|hoitotarvike|l[äa]hitori|neuvontapiste/i;
+	/koulu|skola|school|lukio|gymnasium|(?<!yli)opisto|yliopisto(?!lli)|opiskeluhuol|opiskeluterveys|oppilashuol|elevv[åa]rd|studerandeh[äa]lso|p[äa]iv[äa]koti|daghem|varhaiskasvatus|kotihoito|hemv[åa]rd|kotisairaanhoi|kotisairaala|kotiin annettav|kotikuntoutus|ryhm[äa]koti|gruppboende|palvelukoti|hoivakoti|asumis|asuminen|boende|tukiasun|ty[öo]toiminta|ty[öo]paja|p[äa]iv[äa]toiminta|dagverksamhet|sosiaalipalvel|sosiaality[öo]|perhety[öo]|lastensuojelu|barnskydd|olka-|\bolka\b|asiakaspalvelu|asiointipiste|kunnanvirasto|kaupungintalo|virasto|obduktio|kappeli|lyhytaikaishoi|vammaispalvel|kirjasto|bibliotek|ik[äa]ihmisten|seniorikeskus|vanhusten|muistikoti|kuljetus|ty[öo]terveys|f[öo]retagsh[äa]lso|\bkela\b|tarvikejakelu|hoitotarvike|l[äa]hitori|neuvontapiste/i;
 
 /** Words of a location's name, in Finnish or Swedish, that tell its kind, the most specific first. */
 const NAME_KINDS: readonly [RegExp, string][] = [
@@ -164,7 +166,7 @@ const NAME_KINDS: readonly [RegExp, string][] = [
 		FI_MENTAL_HEALTH,
 	],
 	[
-		/laboratori|r[öo]ntgen|kuvantami|n[äa]ytteenotto|huslab|fimlab|nordlab|islab|bilddiagnost/i,
+		/laboratori|r[öo]ntgen|kuvantami|n[äa]ytteenot(?:to|on)|huslab|fimlab|nordlab|islab|bilddiagnost/i,
 		FI_LABORATORY,
 	],
 	[

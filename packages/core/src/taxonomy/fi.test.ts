@@ -86,6 +86,21 @@ describe("the Finnish taxonomy", () => {
 		expect(fiLocationKind(["Esimerkkilän terveysasema"], [])).toBeNull();
 		// Food safety is not care.
 		expect(fiLocationKind(["Ympäristöterveys"], [service("P5.21")])).toBeNull();
+		// A university's school is a school; a university hospital is a hospital.
+		expect(
+			fiLocationKind(["Helsingin Yliopiston Viikin normaalikoulu"], [service("P5.6")]),
+		).toBeNull();
+		expect(fiLocationKind(["Kuopion yliopistollinen sairaala"], [service("P5.6")])).toBe(
+			FI_HOSPITAL,
+		);
+		expect(fiLocationKind(["Oulun yliopistollinen sairaala (OYS)"], [doctor])).toBe(FI_HOSPITAL);
+	});
+
+	it("files a sampling point as a laboratory, whatever its case", () => {
+		expect(fiLocationKind(["Myrskylän näytteenoton lähipalvelu"], [service("P5.6")])).toBe(
+			FI_LABORATORY,
+		);
+		expect(fiLocationKind(["Näytteenotto, Esimerkkilä"], [service("P5.6")])).toBe(FI_LABORATORY);
 	});
 
 	it("lists the locations of public organisers only", () => {

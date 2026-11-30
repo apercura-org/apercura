@@ -144,11 +144,11 @@ describe.skipIf(!url)("etl:fi on synthetic fixtures, next to France", () => {
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.locations).toBe(127);
+		expect(totals.locations).toBe(128);
 		expect(totals.unlocated).toBe(0);
 		expect(totals.centroid).toBe(1);
 		expect(totals.byProfession).toEqual({
-			FI_HOSPITAL: 2,
+			FI_HOSPITAL: 3,
 			FI_EMERGENCY: 1,
 			FI_HEALTH_CENTRE: 61,
 			FI_DENTAL: 40,
@@ -158,7 +158,7 @@ describe.skipIf(!url)("etl:fi on synthetic fixtures, next to France", () => {
 			FI_LABORATORY: 1,
 		});
 		expect(outcome.stats.batch).toMatchObject({
-			placement: { point: 126, municipality: 1, unplaced: 1 },
+			placement: { point: 127, municipality: 1, unplaced: 1 },
 		});
 		expect(await snapshot("FR")).toEqual(france);
 		const places = async (kind: string) =>
@@ -196,6 +196,15 @@ describe.skipIf(!url)("etl:fi on synthetic fixtures, next to France", () => {
 			{ source: "palvelu", label: "Erikoissairaanhoidon poliklinikka" },
 			{ source: "palvelu", label: "Laboratoriopalvelut" },
 		]);
+		// The hospital's wards and clinics are its page; a hospital described by its units only
+		// is one page named after it.
+		for (const index of [8, 9, 10, 12])
+			expect(await location(index), String(index)).toBeUndefined();
+		expect(await location(11)).toMatchObject({
+			last_name: "Esimerkkilän yliopistollinen sairaala",
+			listing_slug: "sairaalat",
+			phone: null,
+		});
 		// No point in the catalogue: at the municipality's centre, city precision.
 		expect(await location(4)).toMatchObject({ place_code: "408", precision: "city" });
 		// A school, a library, a company's clinic, abroad, unpublished, an unknown municipality,
@@ -232,7 +241,7 @@ describe.skipIf(!url)("etl:fi on synthetic fixtures, next to France", () => {
 				"directory.landing_pages lp JOIN directory.places p ON p.id = lp.place_id WHERE p.kind = 'region' AND p.country = 'FI'",
 			),
 		).toBe(0);
-		expect(await count("directory.practitioner_pages WHERE country = 'FI'")).toBe(127);
+		expect(await count("directory.practitioner_pages WHERE country = 'FI'")).toBe(128);
 	});
 
 	it("skips an unchanged snapshot, and a forced rerun changes nothing", async () => {

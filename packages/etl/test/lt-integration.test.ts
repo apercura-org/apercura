@@ -14,6 +14,7 @@ import { writeCzFixtures } from "../fixtures/generate-cz";
 import {
 	LT_ANCHORS,
 	LT_INSTITUTIONS,
+	LT_KIND_CASES,
 	type LtFixtureSet,
 	ltFillers,
 	writeLtFixtures,
@@ -142,11 +143,11 @@ describe.skipIf(!url)("etl:lt on synthetic fixtures, next to Czechia", () => {
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.facilities).toBe(340);
+		expect(totals.facilities).toBe(343);
 		expect(totals.byProfession).toMatchObject({
 			LT_HOSPITAL: 1,
-			LT_PRIMARY_CARE: 42,
-			LT_NURSING: 44,
+			LT_PRIMARY_CARE: 43,
+			LT_NURSING: 45,
 			LT_LABORATORY: 42,
 			LT_OPTOMETRY: 1,
 		});
@@ -176,6 +177,10 @@ describe.skipIf(!url)("etl:lt on synthetic fixtures, next to Czechia", () => {
 			listing_slug: "slauga",
 		});
 		expect((await page("9004-90000005"))?.last_name).toBe("VšĮ Pavyzdžio šeimos klinika");
+		// A polyclinic is no hospital, a dental clinic with anaesthesia no medical centre.
+		expect((await page("9013-90000014"))?.listing_slug).toBe("seimos-medicina");
+		expect((await page("9014-90000015"))?.listing_slug).toBe("odontologijos-klinikos");
+		expect((await page("9015-90000016"))?.listing_slug).toBe("slauga");
 		const services = await sql<{ code: string; label: string; source: string }[]>`
 			SELECT q.code, q.label, q.source FROM directory.practitioner_qualifications q
 			JOIN directory.practitioners p ON p.id = q.practitioner_id
@@ -230,8 +235,16 @@ describe.skipIf(!url)("etl:lt on synthetic fixtures, next to Czechia", () => {
 		});
 		expect((await siteOf("9002-v90020001"))?.place).toBe("Klaipėda");
 		expect(await count("directory.sites WHERE source = 'lt-vaspvt' AND place_id IS NULL")).toBe(0);
-		// Left out: public health only, a suspended or revoked licence, an address abroad.
-		for (const id of ["9005-90000006", "9006-90000007", "9007-90000008"]) {
+		// Left out: public health only, a suspended or revoked licence, an address abroad, a
+		// public health bureau, a sports centre and a kindergarten.
+		for (const id of [
+			"9005-90000006",
+			"9006-90000007",
+			"9007-90000008",
+			"9016-90000017",
+			"9017-90000018",
+			"9018-90000019",
+		]) {
 			expect(await page(id), id).toBeUndefined();
 		}
 		expect(
@@ -248,7 +261,7 @@ describe.skipIf(!url)("etl:lt on synthetic fixtures, next to Czechia", () => {
 		expect(await count("directory.search_docs WHERE country = 'LT'")).toBe(
 			await count("directory.practitioners WHERE country = 'LT' AND status = 'active'"),
 		);
-		expect(await count("directory.practitioner_pages WHERE country = 'LT'")).toBe(340);
+		expect(await count("directory.practitioner_pages WHERE country = 'LT'")).toBe(343);
 	});
 
 	it("skips unchanged files, and a forced rerun changes nothing", async () => {
@@ -309,7 +322,7 @@ describe.skipIf(!url)("etl:lt on synthetic fixtures, next to Czechia", () => {
 	it("blocks a run that would modify more than 10% of Lithuania's pages until approved", async () => {
 		const dir = ltDir({
 			...LT_INSTITUTIONS,
-			cases: [...LT_ANCHORS, ...ltFillers(330, " Naujoji")],
+			cases: [...LT_ANCHORS, ...ltFillers(330, " Naujoji"), ...LT_KIND_CASES],
 		});
 		const blocked = await runLithuania(dir);
 		expect(blocked.status).toBe("blocked");

@@ -186,6 +186,10 @@
                                 <kood>T0292</kood>
                                 <nimi>ortodontiateenused</nimi>
                             </teenus>
+                            <teenus>
+                                <kood>T0289</kood>
+                                <nimi>anestesioloogia teenused</nimi>
+                            </teenus>
                         </teenused>
                     </tegevuskoht>
                 </tegevuskohad>

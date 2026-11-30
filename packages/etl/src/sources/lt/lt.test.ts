@@ -5,7 +5,12 @@ import { describe, expect, it } from "vitest";
 import { LT_INSTITUTIONS, writeLtFixtures } from "../../../fixtures/generate-lt";
 import { LtAddressIndex, tidyAddress } from "./address";
 import { checkLicencePage, PoliteClient, retryAfterMs, retryable, storeCsvUrl } from "./download";
-import { isIndividualEnterprise, ltDisplayName, withoutPremises } from "./names";
+import {
+	isIndividualEnterprise,
+	isSchoolOrSportsFacility,
+	ltDisplayName,
+	withoutPremises,
+} from "./names";
 import { buildLtPlaceRows, readLtAddressTables, readLtPlaceSources, wktRings } from "./places";
 import { ltPageKey, parseVaspvt } from "./vaspvt";
 
@@ -41,6 +46,23 @@ describe("Lithuanian names", () => {
 		expect(isIndividualEnterprise(null, "Vardenės Pavardenės IĮ")).toBe(true);
 		expect(isIndividualEnterprise(null, "IĮ „Pavyzdys“")).toBe(true);
 		expect(isIndividualEnterprise("310", "UAB „Pavyzdys“")).toBe(false);
+	});
+
+	it("tell a school, a kindergarten or a sports facility from a place of care", () => {
+		expect(isSchoolOrSportsFacility("Kauno r. sporto centras", "950")).toBe(true);
+		expect(isSchoolOrSportsFacility("UAB sporto centras „Džiugas“", "310")).toBe(true);
+		expect(isSchoolOrSportsFacility("Molėtų r. kūno kultūros ir sporto centras", "950")).toBe(true);
+		expect(isSchoolOrSportsFacility("Jonavos baseinas", "950")).toBe(true);
+		expect(isSchoolOrSportsFacility("Kauno lopšelis-darželis „Spindulėlis“", "950")).toBe(true);
+		expect(isSchoolOrSportsFacility("Kauno Kovo 11-osios gimnazija", "950")).toBe(true);
+		expect(isSchoolOrSportsFacility("Kauno Jono Laužiko mokykla", "950")).toBe(true);
+		// A physiotherapy practice named a school, sports physiotherapists, a rehabilitation centre.
+		expect(isSchoolOrSportsFacility("Sveiko stuburo mokykla, VšĮ", "570")).toBe(false);
+		expect(isSchoolOrSportsFacility("MB Sporto kineziterapija", "960")).toBe(false);
+		expect(
+			isSchoolOrSportsFacility("VšĮ Alytaus medicininės reabilitacijos ir sporto centras", "570"),
+		).toBe(false);
+		expect(isSchoolOrSportsFacility("UAB „Pavyzdinė klinika“", "310")).toBe(false);
 	});
 
 	it("leave out a premises number, never a street's own number", () => {
@@ -202,14 +224,16 @@ describe("VASPVT's licence register", () => {
 	it("makes a page of each current activity address, and nothing of the rest", async () => {
 		const dir = fixtures();
 		const result = await parseVaspvt(dir, new LtAddressIndex(await readLtAddressTables(dir)));
-		// Every case but the four left out (no place of care, suspended, revoked, abroad), plus a second address.
-		const pages = LT_INSTITUTIONS.cases.length - 4 + 1;
+		// Every case but the seven left out (two public health providers, a suspended or revoked
+		// licence, an address abroad, a sports centre, a kindergarten), plus a second address.
+		const pages = LT_INSTITUTIONS.cases.length - 7 + 1;
 		expect(result.rows).toHaveLength(pages);
-		expect(result.lines).toBe(1045);
+		expect(result.lines).toBe(1051);
 		expect(result.skipped).toEqual({
 			"licence suspended": 1,
 			"no current licence": 701,
-			"not a place of care": 1,
+			"not a place of care": 2,
+			"school or sports facility": 2,
 		});
 		expect(result.quarantined.map((line) => line.reason)).toEqual(["municipality unknown"]);
 		expect(result.counters).toMatchObject({
@@ -238,6 +262,14 @@ describe("VASPVT's licence register", () => {
 			street: "Bandymų g. 5",
 		});
 		expect(row("9002-90000003")?.professionCode).toBe("LT_HOSPITAL");
+		// A polyclinic's resuscitation makes no hospital; a dental clinic's anaesthesia and
+		// prosthodontics no medical centre; nursing beds a nursing service.
+		expect(row("9013-90000014")?.professionCode).toBe("LT_PRIMARY_CARE");
+		expect(row("9014-90000015")?.professionCode).toBe("LT_DENTAL");
+		expect(row("9015-90000016")?.professionCode).toBe("LT_NURSING");
+		for (const key of ["9016-90000017", "9017-90000018", "9018-90000019"]) {
+			expect(row(key), key).toBeUndefined();
+		}
 		expect(row("9002-v90020001")?.professionCode).toBe("LT_SPECIALIST");
 		expect(row("9004-90000005")).toMatchObject({
 			name: "VšĮ Pavyzdžio šeimos klinika",

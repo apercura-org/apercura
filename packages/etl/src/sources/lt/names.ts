@@ -72,6 +72,36 @@ export function isIndividualEnterprise(legalForm: string | null, name: string): 
 	);
 }
 
+/** VASPVT's legal-form code of a budget institution (biudžetinė įstaiga): schools, municipal bodies. */
+const BUDGET_INSTITUTION_FORM = "950";
+
+/** Kindergartens and gymnasiums, whatever their legal form. */
+const KINDERGARTEN_OR_GYMNASIUM = /lopšelis|darželis|gimnazija/iu;
+
+/** A school: a budget institution named a school (`Kauno Jono Laužiko mokykla`). */
+const SCHOOL = /mokykla/iu;
+
+/** A sports facility: a sports centre, club or school, a physical culture centre, a pool. */
+const SPORTS_FACILITY = /sporto\s+(?:centras|klubas|mokykla)|kūno kultūros|baseinas/iu;
+
+/** Names of institutions of care that also name sport (`Medicininės reabilitacijos ir sporto centras`). */
+const CARE_WORD = /medicin|reabilitac|ligonin|klinik|poliklinik|sveikatos/iu;
+
+/**
+ * True for a school, a kindergarten or a sports facility: the register licenses the nurse,
+ * physiotherapist or doctor such an institution employs for its own pupils or athletes (a
+ * kindergarten's nurse, a pool's kinesiotherapist), whom nobody else visits for care. A school
+ * is one only as a budget institution (`Sveiko stuburo mokykla, VšĮ` is a physiotherapy
+ * practice); a sports centre that names care too (`Alytaus medicininės reabilitacijos ir sporto
+ * centras`) is a place of care.
+ */
+export function isSchoolOrSportsFacility(name: string, legalForm: string | null): boolean {
+	const tidy = tidyName(name);
+	if (KINDERGARTEN_OR_GYMNASIUM.test(tidy)) return true;
+	if (legalForm?.trim() === BUDGET_INSTITUTION_FORM && SCHOOL.test(tidy)) return true;
+	return SPORTS_FACILITY.test(tidy) && !CARE_WORD.test(tidy);
+}
+
 /**
  * A street without its premises number: "Pavyzdžio g. 5-207" → "Pavyzdžio g. 5",
  * "Pavyzdžio g. 3-114, 115" → "Pavyzdžio g. 3". The building is enough to find the place; an

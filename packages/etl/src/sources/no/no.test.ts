@@ -80,6 +80,70 @@ describe("what the Norwegian import keeps", () => {
 		expect(exclusionOf(candidate("EKSEMPEL HELSEKOST AS", "NO_PHARMACY"))).toBe("not-a-pharmacy");
 	});
 
+	it("leaves out public bodies' kitchens, offices, patient hotels and prison health care", () => {
+		for (const [name, kind, form] of [
+			["FELLESKJØKKENET I EKSEMPEL KOMMUNE", "NO_NURSING_HOME", "ORGL"],
+			["EKSEMPEL KOMMUNE SENTRALKJØKKEN", "NO_NURSING_HOME", "KOMM"],
+			["EKSEMPEL SYKEHJEM AVD KJØKKEN", "NO_NURSING_HOME", "ORGL"],
+			["HELSE OG OMSORG KJØKKEN OG KANTINE", "NO_NURSING_HOME", "ORGL"],
+			["EKSEMPEL KOMMUNALE CATERING", "NO_NURSING_HOME", "KOMM"],
+			["EKSEMPEL MATSERVICE", "NO_NURSING_HOME", "KOMM"],
+			["EKSEMPEL KOMMUNE TILDELINGSKONTOR", "NO_NURSING_HOME", "ORGL"],
+			["EKSEMPEL KOMMUNE BESTILLERKONTOR INSTITUSJON", "NO_NURSING_HOME", "ORGL"],
+			["EKSEMPEL KOMMUNE FORVALTNINGSENHETEN", "NO_NURSING_HOME", "KOMM"],
+			["EKSEMPEL SYKEHUS HF PASIENTHOTELL NORD", "NO_HOSPITAL", "SÆR"],
+			["EKSEMPEL KOMMUNE FENGSELSHELSETJENESTEN", "NO_GP", "ORGL"],
+			["EKSEMPEL FENGSEL TANNKLINIKK", "NO_DENTAL", "FYLK"],
+		] as const) {
+			expect(exclusionOf(candidate(name, kind, form)), name).toBe("not-a-place-of-care");
+		}
+		// Care places of the same owners stay; so does a company merely named "forvaltning".
+		expect(
+			exclusionOf(candidate("EKSEMPEL BO- OG SERVICESENTER", "NO_NURSING_HOME", "KOMM")),
+		).toBeNull();
+		expect(
+			exclusionOf(candidate("HELSEKONTOR FORVALTNING AS AVD EKSEMPEL HELSESENTER", "NO_GP")),
+		).toBeNull();
+	});
+
+	it("keeps dental clinics by what dental clinics are called, never a dentist's own name", () => {
+		for (const name of [
+			"ORIS DENTAL AS AVD 171",
+			"TANNHUSET EKSEMPEL AS",
+			"CENTRUM TANNKLINIK II AS",
+			"EKSEMPEL KJEVEORTOPEDI AS",
+			"EKSEMPEL ORALKIRURGI AS",
+			"EKSEMPEL TANNMEDISIN AS",
+			"MELODENT EKSEMPEL AS",
+			"HVITE SMIL AS",
+			"OASEN TANNLEGE-SENTER AS",
+		]) {
+			expect(exclusionOf(candidate(name, "NO_DENTAL")), name).toBeNull();
+		}
+		// A dental word reads for a dental code only.
+		expect(exclusionOf(candidate("EKSEMPEL DENTAL AS", "NO_GP"))).toBe("no-place-of-care-in-name");
+		for (const name of [
+			"TANNLEGE KARI EKSEMPEL",
+			"TANNELGE KARI EKSEMPEL AS",
+			"ORALKIRURG KARI EKSEMPEL AS",
+			"ENDODONTIST KARI EKSEMPEL AS",
+			"TANNPLEIERNE EKSEMPEL OG PRØVE",
+		]) {
+			expect(exclusionOf(candidate(name, "NO_DENTAL")), name).toBe("named-after-a-person");
+		}
+		// Dental laboratories make for dentists and see no patient.
+		for (const name of [
+			"EKSEMPEL TANNTEKNIKK AS",
+			"EKSEMPEL DENTALLABORATORIUM AS",
+			"MIN PROTESE AS",
+		]) {
+			expect(exclusionOf(candidate(name, "NO_DENTAL")), name).toBe("not-a-place-of-care");
+		}
+		expect(exclusionOf(candidate("STUDENTENES EKSEMPEL AS", "NO_DENTAL"))).toBe(
+			"no-place-of-care-in-name",
+		);
+	});
+
 	it("tells a person's practice from a place of care", () => {
 		expect(namedAfterPerson("Eksempel legesenter")).toBe(false);
 		expect(namedAfterPerson("Eksempel øyelegekontor")).toBe(false);
@@ -124,10 +188,10 @@ describe("the Norwegian files", () => {
 	it("read the register's establishments and their owners from the fixtures", async () => {
 		const dir = fixtures();
 		const result = await parseBrreg(join(dir, "underenheter.csv.gz"), join(dir, "enheter.csv.gz"));
-		expect(result.lines).toBe(160);
-		expect(result.entityLines).toBe(155);
-		expect(result.candidates).toBe(159);
-		expect(result.rows).toHaveLength(151);
+		expect(result.lines).toBe(163);
+		expect(result.entityLines).toBe(157);
+		expect(result.candidates).toBe(162);
+		expect(result.rows).toHaveLength(153);
 		expect(result.quarantined).toEqual([]);
 		expect(result.counters).toEqual({ sharedPhones: 4, invalidPhones: 0, careOfLines: 1 });
 		const hospital = result.rows.find((row) => row.nationalId === NO_KEYS.hospital);
@@ -152,8 +216,13 @@ describe("the Norwegian files", () => {
 			NO_KEYS.soleProprietorship,
 			NO_KEYS.namedAfterDoctor,
 			NO_KEYS.physiotherapy,
+			NO_KEYS.kitchen,
 		]) {
 			expect(result.rows.some((row) => row.nationalId === key)).toBe(false);
+		}
+		// A dental chain's branch and "Tannhuset": dental clinics without "tannlege" in their name.
+		for (const key of [NO_KEYS.dentalChain, NO_KEYS.tannhuset]) {
+			expect(result.rows.find((row) => row.nationalId === key)?.professionCode).toBe("NO_DENTAL");
 		}
 	});
 

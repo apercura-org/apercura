@@ -265,11 +265,16 @@ export const EE_NAMED_PROVIDERS: EeProviderCase[] = [
 			{
 				number: "L00031",
 				...SPECIALIST,
-				// A single-town municipality: the address names no settlement.
+				// A single-town municipality: the address names no settlement. Anaesthesia (for
+				// sedation) next to dental services still makes a dental clinic.
 				places: [
 					{
 						address: "Harju maakond, Keila linn, Näidise tn 2b",
-						services: [DENTAL, ["T0292", "ortodontiateenused"]],
+						services: [
+							DENTAL,
+							["T0292", "ortodontiateenused"],
+							["T0289", "anestesioloogia teenused"],
+						],
 					},
 				],
 			},

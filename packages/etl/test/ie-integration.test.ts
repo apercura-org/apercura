@@ -152,7 +152,7 @@ describe.skipIf(!url)("etl:ie on synthetic fixtures, next to France", () => {
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
 		expect(totals.byProfession).toEqual({
-			IE_PHARMACY: 222,
+			IE_PHARMACY: 223,
 			IE_NURSING_HOME: 67,
 			IE_HOSPITAL: 18,
 			IE_HEALTH_CENTRE: 104,
@@ -166,8 +166,9 @@ describe.skipIf(!url)("etl:ie on synthetic fixtures, next to France", () => {
 		expect(await placeCount("department")).toBe(26);
 		expect(await placeCount("commune")).toBe(23);
 		const sources = outcome.stats.sources as Record<string, Record<string, unknown>>;
-		expect(sources.psi).toMatchObject({ rows: 222, quarantined: 1, correctAt: "2026-11-02" });
-		expect(sources.psi?.placed).toEqual({ town: 218, alias: 2, otherCounty: 1, county: 1 });
+		expect(sources.psi).toMatchObject({ rows: 223, quarantined: 1, correctAt: "2026-11-02" });
+		expect(sources.psi?.skipped).toEqual({ "hospital pharmacy": 2 });
+		expect(sources.psi?.placed).toEqual({ town: 219, alias: 2, otherCounty: 1, county: 1 });
 		expect(sources["hse-hospitals"]).toMatchObject({
 			modified: "2025-12-18T09:53:51.000Z",
 			snapshot: "2020-03",

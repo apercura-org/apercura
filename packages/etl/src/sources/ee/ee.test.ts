@@ -128,6 +128,7 @@ describe("the Health Board's register", () => {
 			professionCode: "EE_FAMILY_PRACTICE",
 			locations: [{ address: "Harju maakond, Tallinn, Kesklinna linnaosa, Näite pst 7" }],
 		});
+		// Dental care, orthodontics and anaesthesia (sedation): a dental clinic.
 		expect(byName("Hambakliinik Näide")?.professionCode).toBe("EE_DENTAL");
 		expect(byName("Näidise Silmakeskus")?.professionCode).toBe("EE_SPECIALIST");
 		expect(byName("Näidise Õendushaigla")?.professionCode).toBe("EE_NURSING");
