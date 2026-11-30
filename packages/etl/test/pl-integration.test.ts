@@ -139,12 +139,12 @@ describe.skipIf(!url)("etl:pl on synthetic fixtures, next to Czechia", () => {
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.establishments).toBe(1_013);
+		expect(totals.establishments).toBe(1_016);
 		expect(totals.byProfession).toMatchObject({
-			PL_HOSPITAL: 1,
-			PL_PRIMARY_CARE: 3,
+			PL_HOSPITAL: 2,
+			PL_PRIMARY_CARE: 4,
 			PL_SPECIALIST: 2,
-			PL_HOSPICE: 1,
+			PL_HOSPICE: 2,
 			PL_DIAGNOSTICS: 4,
 			PL_DENTAL: 1_002,
 		});
@@ -239,11 +239,53 @@ describe.skipIf(!url)("etl:pl on synthetic fixtures, next to Czechia", () => {
 		expect((await listing("stomatologia", "commune", "0262011"))?.indexable).toBe(true);
 		expect((await listing("stomatologia", "department", "0262"))?.n).toBeGreaterThan(900);
 		expect((await listing("stomatologia", "region", "02"))?.n).toBeGreaterThan(900);
-		expect((await listing("przychodnie-poz", "department", "0201"))?.n).toBe(1);
+		// The family clinic, and the GP clinic with a home hospice team (900015).
+		expect((await listing("przychodnie-poz", "department", "0201"))?.n).toBe(2);
+		expect((await listing("hospicja", "department", "0201"))?.n).toBe(2);
 		expect(await count("directory.landing_pages WHERE key = 'stomatologia:pl'")).toBe(1);
 		expect(await count("directory.search_docs WHERE country = 'PL'")).toBe(
 			await count("directory.practitioners WHERE country = 'PL' AND status = 'active'"),
 		);
+	});
+
+	it("files a GP clinic with a home hospice team as a GP clinic (issue #224)", async () => {
+		expect(await establishment("900015")).toMatchObject({
+			profession_code: "PL_PRIMARY_CARE",
+			listing_slug: "przychodnie-poz",
+		});
+		expect(await establishment("900016")).toMatchObject({
+			profession_code: "PL_HOSPICE",
+			listing_slug: "hospicja",
+		});
+	});
+
+	it("indexes an establishment's operator with its name, and no natural person's", async () => {
+		const doc = async (id: string) => {
+			const [row] = await sql<{ name_norm: string; last_name: string }[]>`
+				SELECT sd.name_norm, sd.payload->>'lastName' AS last_name
+				FROM directory.search_docs sd
+				JOIN directory.practitioners p ON p.id = sd.practitioner_id
+				WHERE p.country = 'PL' AND p.national_id = ${id}
+			`;
+			return row;
+		};
+		// The page named "Szpital" is found by its entity's name; the name shown is its own.
+		expect(await doc("900017")).toEqual({
+			name_norm: "szpital szpital powiatowy w probkowie",
+			last_name: "Szpital",
+		});
+		const found = await sql<{ national_id: string }[]>`
+			SELECT p.national_id FROM directory.search_docs sd
+			JOIN directory.practitioners p ON p.id = sd.practitioner_id
+			WHERE sd.country = 'PL'
+				AND directory.text_norm('Szpital Powiatowy w Próbkowie') <% sd.name_norm
+		`;
+		expect(found.map((row) => row.national_id)).toEqual(["900017"]);
+		// A sole trader's establishment: its own (stripped) name only.
+		expect((await doc("900002"))?.name_norm).toBe("gabinet stomatologiczny");
+		expect(
+			await count("directory.search_docs WHERE country = 'PL' AND name_norm ~ 'anna|probkowy'"),
+		).toBe(0);
 	});
 
 	it("skips an unchanged export, and a forced rerun changes nothing", async () => {

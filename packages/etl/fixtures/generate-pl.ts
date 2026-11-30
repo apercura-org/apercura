@@ -191,6 +191,8 @@ const CELL_LABELS: Record<string, string> = {
 	"1200": "Poradnia dermatologiczna",
 	"1220": "Poradnia neurologiczna",
 	"1800": "Poradnia stomatologiczna",
+	"2142": "Pielęgniarska opieka długoterminowa domowa",
+	"2180": "Hospicjum domowe / Zespół domowej opieki paliatywnej",
 	"2184": "Hospicjum stacjonarne / Stacjonarny ośrodek opieki paliatywnej",
 	"4000": "Oddział chorób wewnętrznych",
 	"4500": "Oddział chirurgiczny ogólny",
@@ -272,6 +274,14 @@ const ENTITIES: PlEntity[] = [
 		formLabel: SOLE,
 		name: "Zamknięty Przykład",
 		ended: "2026-10-01",
+	},
+	{
+		// A public entity whose hospital the register names "Szpital" only: people search the
+		// entity's name (issue #224).
+		book: "990008",
+		form: "0100",
+		formLabel: "samodzielny publiczny zakład opieki zdrowotnej",
+		name: "SZPITAL POWIATOWY W PRÓBKOWIE",
 	},
 ];
 
@@ -412,6 +422,49 @@ export const PL_CASES: PlCase[] = [
 		name: "Hospicjum Wzorzec",
 		address: at("0201032", "Gromadka", "Cicha", "1", "59-706", "75 731 00 10"),
 		units: [{ cells: [["2184", 12]] }],
+	},
+	{
+		// A GP clinic that also runs a home hospice team: a GP clinic (issue #224).
+		id: 900015,
+		book: "990003",
+		kind: "3",
+		name: "Przychodnia Lekarska Wzorzec",
+		address: at("0201011", "Bolesławiec", "Lekarska", "15", "59-700", "75 732 00 15"),
+		units: [
+			{
+				cells: [
+					["0010", 0],
+					["0032", 0],
+					["2142", 0],
+					["2180", 0],
+				],
+			},
+		],
+	},
+	{
+		// A home hospice team with its long-term home nursing: a hospice.
+		id: 900016,
+		book: "990003",
+		kind: "3",
+		name: "Hospicjum Domowe Wzorzec",
+		address: at("0201011", "Bolesławiec", "Lekarska", "16", "59-700", "75 732 00 16"),
+		units: [
+			{
+				cells: [
+					["2142", 0],
+					["2180", 0],
+				],
+			},
+		],
+	},
+	{
+		// A hospital named "Szpital" only, found by its entity's name (issue #224).
+		id: 900017,
+		book: "990008",
+		kind: "1",
+		name: "Szpital",
+		address: at("0201032", "Gromadka", "Miodowa", "14", "59-706", "75 731 00 17"),
+		units: [{ cells: [["4000", 40]] }],
 	},
 	// Four collection points of one laboratory sharing its call centre's number: not stored.
 	...[11, 12, 13, 14].map(

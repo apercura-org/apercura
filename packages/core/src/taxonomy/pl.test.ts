@@ -57,7 +57,7 @@ describe("the Polish taxonomy", () => {
 		expect(kind(["0010", "0032", "1100", "1800"])).toBe(PL_PRIMARY_CARE);
 		expect(kind(["0014"])).toBe(PL_PRIMARY_CARE);
 		expect(kind(["0016"])).toBe(PL_OUT_OF_HOURS);
-		expect(kind(["2180", "0010"])).toBe(PL_HOSPICE);
+		expect(kind(["2180", "0010"])).toBe(PL_PRIMARY_CARE);
 		expect(kind(["1100", "9450"])).toBe(PL_SPECIALIST);
 		expect(kind(["1800", "1820", "9450"])).toBe(PL_DENTAL);
 		expect(kind(["1310", "1300"])).toBe(PL_REHABILITATION);
@@ -66,6 +66,39 @@ describe("the Polish taxonomy", () => {
 		expect(kind(["7100", "7110"])).toBe(PL_DIAGNOSTICS);
 		expect(kind(["9450"])).toBe(PL_OTHER);
 		expect(kind([])).toBe(PL_OTHER);
+	});
+
+	it("files a hospice only when hospice care is its main activity (issue #224)", () => {
+		const kind = (cells: string[]) => classifyPlEstablishment("3", cells).professionCode;
+		// Home hospice teams, alone or with the nurses, clinics and rehabilitation a hospice runs.
+		expect(kind(["2180"])).toBe(PL_HOSPICE);
+		expect(kind(["2142", "2180"])).toBe(PL_HOSPICE);
+		expect(kind(["1180", "1222", "1790", "2146", "2180", "9450"])).toBe(PL_HOSPICE);
+		expect(kind(["1181", "1616", "1790", "1861", "1871", "2147", "2181"])).toBe(PL_HOSPICE);
+		// One or two other specialist clinics beside the teams still make a hospice.
+		expect(kind(["1000", "1180", "1240", "2180"])).toBe(PL_HOSPICE);
+		// A GP clinic with a home hospice team stays a GP clinic (SPECJALMED, Wiśniowa).
+		expect(kind(["0010", "0011", "0032", "0034", "1310", "2142", "2180"])).toBe(PL_PRIMARY_CARE);
+		expect(kind(["0016", "1000", "1220", "2180"])).toBe(PL_OUT_OF_HOURS);
+		expect(kind(["1800", "1820", "2180"])).toBe(PL_DENTAL);
+		// A clinic of three specialist fields or more is a specialist clinic.
+		expect(kind(["1100", "1220", "1500", "1180", "2180"])).toBe(PL_SPECIALIST);
+		// A rehabilitation centre with a home hospice team is a rehabilitation centre.
+		expect(kind(["1300", "1310", "1312", "1314", "1316", "1320", "2180"])).toBe(PL_REHABILITATION);
+	});
+
+	it("files inpatient hospices before care homes, home hospice teams after them", () => {
+		const kind = (cells: string[]) => classifyPlEstablishment("2", cells).professionCode;
+		expect(kind(["2184", "4924"])).toBe(PL_HOSPICE);
+		expect(kind(["2182", "5170"])).toBe(PL_HOSPICE);
+		// The withdrawn inpatient hospice code, inside the care homes' range.
+		expect(kind(["5180"])).toBe(PL_HOSPICE);
+		// A care home with a home hospice team or a palliative ward is a care home.
+		expect(kind(["2180", "5170"])).toBe(PL_LONG_TERM_CARE);
+		expect(kind(["4180", "5170"])).toBe(PL_LONG_TERM_CARE);
+		// Home hospice teams or a palliative ward alone are a hospice.
+		expect(kind(["2180"])).toBe(PL_HOSPICE);
+		expect(kind(["4180"])).toBe(PL_HOSPICE);
 	});
 
 	it("leaves out establishments nobody visits", () => {

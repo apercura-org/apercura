@@ -144,6 +144,15 @@ describe("the RPWDL export", () => {
 		// A name that was the person's only: the address names the page.
 		expect(row(900009)?.name).toBe("Próbkowa 4, Czernichów");
 		expect(row(900010)?.professionCode).toBe("PL_HOSPICE");
+		// A GP clinic with a home hospice team is a GP clinic; the team alone is a hospice.
+		expect(row(900015)?.professionCode).toBe("PL_PRIMARY_CARE");
+		expect(row(900016)?.professionCode).toBe("PL_HOSPICE");
+		// A hospital named "Szpital" keeps its name; its entity's is its operator.
+		expect(row(900017)).toMatchObject({
+			professionCode: "PL_HOSPITAL",
+			name: "Szpital",
+			operator: "SZPITAL POWIATOWY W PRÓBKOWIE",
+		});
 		// A laboratory's shared number is no collection point's own.
 		expect(row(900011)?.sites[0]?.phone).toBeNull();
 		expect(result.counters).toMatchObject({ namesStripped: 2, namedByAddress: 1, sharedPhones: 4 });

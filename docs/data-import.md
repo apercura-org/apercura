@@ -2242,14 +2242,26 @@ misprinted or empty one from the cells) and the part VIII codes of its active
 cells (the ministry's identification codes, `kodResortVIII`):
 
 - `1`: a hospital (`szpitale`), a sanatorium when its only wards are spa wards;
-- `2`: a hospice (`hospicja`), a care home (`zaklady-opiekuncze`, ZOL and ZPO), a
-  sanatorium (`sanatoria`), an addiction treatment centre (`leczenie-uzaleznien`),
-  else other inpatient care (`opieka-stacjonarna`);
-- `3`, in this order: a hospice, a primary care clinic with a doctor
-  (`przychodnie-poz`), night and holiday care (`nocna-pomoc-lekarska`), a
-  specialist clinic, a dental clinic (`stomatologia`), rehabilitation
-  (`rehabilitacja`), nurses and midwives (`pielegniarki-i-polozne`), diagnostics
-  (`diagnostyka`), else another outpatient establishment (`inne-placowki`).
+- `2`: a hospice (`hospicja`) when it has an inpatient hospice or a palliative
+  day centre (2182–2185, the withdrawn 5180), else a care home
+  (`zaklady-opiekuncze`, ZOL and ZPO), a sanatorium (`sanatoria`), an addiction
+  treatment centre (`leczenie-uzaleznien`), a hospice (home hospice teams
+  2180–2181 or a palliative ward 4180), else other inpatient care
+  (`opieka-stacjonarna`);
+- `3`, in this order: a hospice when hospice care is its main activity, a primary
+  care clinic with a doctor (`przychodnie-poz`), night and holiday care
+  (`nocna-pomoc-lekarska`), a specialist clinic, a dental clinic (`stomatologia`),
+  rehabilitation (`rehabilitacja`), nurses and midwives (`pielegniarki-i-polozne`),
+  diagnostics (`diagnostyka`), else another outpatient establishment
+  (`inne-placowki`). Hospice care is the main activity of an establishment with a
+  home hospice team and no primary care doctor's, night care or dental cell, at
+  most two specialist clinics besides those a hospice runs (palliative medicine,
+  pain, chronic wounds, lymphoedema, speech therapy, psychology, home oxygen,
+  nutrition) and at most five rehabilitation cells: a GP clinic or a
+  multi-specialty clinic that also runs a home hospice team stays a clinic (issue
+  #224; on the export of 29 November 2026, 188 establishments left `hospicja`,
+  113 of them for `przychodnie-poz`, and 11 palliative wards and inpatient
+  hospices joined it: 673 hospices became 496).
 
 A specialist clinic of one or two of the 24 fields with a listing
 (`PL_SPECIALTIES`: `poradnie-kardiologiczne`, `poradnie-ginekologiczne`…) is listed
@@ -2265,6 +2277,15 @@ activity (`rodzaj`), the beds (`lozka`), the ownership (`forma`: public for an
 SP ZOZ, a budget unit, a research institute or a company at least 51% public)
 and, for an operator that is not a natural person, the entity's name
 (`podmiot`).
+
+The search finds an establishment by its operator's name too: the register
+names many hospitals after their entity ("Szpital", Miodowa 14, of "Szpital
+Powiatowy w Zawierciu"; "Uniwersyteckie Lecznictwo Szpitalne" of "Szpital
+Uniwersytecki w Krakowie"). `refresh_search_docs()` (migration
+`0036_pl_operator_search.sql`) appends the `podmiot` fact to the establishment's
+`search_docs.name_norm`, which the name search and the "Qui ?" suggestions
+match; the name shown is the establishment's own. A natural person's entity has
+no `podmiot` fact, so no person's name is indexed.
 
 ### Minimisation and what is left out
 

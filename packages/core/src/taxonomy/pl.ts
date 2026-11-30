@@ -26,7 +26,10 @@
 
 /** Hospitals: inpatient and round-the-clock hospital care (rodzaj działalności 1). */
 export const PL_HOSPITAL = "PL_HOSPITAL";
-/** Inpatient hospices and home hospice teams (cells 2180–2185). */
+/**
+ * Hospices: inpatient hospices, palliative day centres and home hospice teams (cells 2180–2185)
+ * whose main activity is hospice care; a clinic with a home hospice team is a clinic.
+ */
 export const PL_HOSPICE = "PL_HOSPICE";
 /** Care and treatment homes, nursing care homes (ZOL, ZPO: cells 5xxx). */
 export const PL_LONG_TERM_CARE = "PL_LONG_TERM_CARE";
@@ -202,6 +205,33 @@ const CELLS = {
 		[3040, 3041],
 	],
 	hospice: [[2180, 2185]],
+	/**
+	 * Hospice care given on site: palliative day centres and inpatient hospices (2182–2185, and
+	 * the withdrawn inpatient hospice code 5180–5181), as opposed to the home hospice teams
+	 * (2180–2181).
+	 */
+	hospiceOnSite: [
+		[2182, 2185],
+		[5180, 5181],
+	],
+	/** Palliative medicine wards (oddział medycyny paliatywnej) outside hospitals. */
+	palliativeWard: [[4180, 4181]],
+	/**
+	 * The clinics a hospice runs beside its teams, as the register's hospices show them:
+	 * palliative medicine (1180–1181), pain (1222–1223), chronic wounds (1024–1025), lymphoedema
+	 * (1390–1391), speech therapy (1616–1617), psychology (1790–1791), home oxygen therapy
+	 * (1860–1861) and nutrition (1870–1871).
+	 */
+	hospiceClinic: [
+		[1024, 1025],
+		[1180, 1181],
+		[1222, 1223],
+		[1390, 1391],
+		[1616, 1617],
+		[1790, 1791],
+		[1860, 1861],
+		[1870, 1871],
+	],
 	ward: [[4000, 4999]],
 	longTerm: [[5000, 5999]],
 	spa: [
@@ -227,6 +257,20 @@ type CellKind = keyof typeof CELLS;
 /** Cell kinds that never make an establishment worth a page on their own. */
 const NOT_VISITED: readonly CellKind[] = ["school", "transport", "blood"];
 
+/**
+ * An outpatient establishment with a hospice cell is a hospice with at most this many other
+ * specialist clinics (an oncology or internal medicine clinic beside its teams); with more, it
+ * is a specialist clinic that also runs a home hospice team.
+ */
+export const PL_HOSPICE_MAX_OTHER_CLINICS = 2;
+
+/**
+ * An outpatient establishment with a hospice cell is a hospice with at most this many
+ * rehabilitation cells (the physiotherapy and home rehabilitation of its patients); with more,
+ * it is a rehabilitation centre that also runs a home hospice team.
+ */
+export const PL_HOSPICE_MAX_REHABILITATION_CELLS = 5;
+
 /** What an establishment is, from its kind of activity and its active cells. */
 export type PlClassification =
 	| { professionCode: string; specialtyCode: string | null }
@@ -237,12 +281,18 @@ export type PlClassification =
  * `3`, as RPWDL's `Rodzaj działalności` prints it; anything else is read from its cells) and
  * the part VIII codes of its active cells:
  * - kind 1 is a hospital (a sanatorium when its only wards are spa wards);
- * - kind 2 a hospice, a care home, a sanatorium, an addiction treatment centre, else other
- *   inpatient care;
- * - kind 3 a hospice, a primary care clinic, night and holiday care, a specialist clinic, a
- *   dental clinic, rehabilitation, nurses and midwives, diagnostics, in that order, else another
- *   outpatient establishment; an establishment whose cells are all school nurses, emergency
- *   teams, sanitary transport or blood banks is left out (`reason`).
+ * - kind 2 a hospice when it is an inpatient hospice or a palliative day centre, else a care
+ *   home, a sanatorium, an addiction treatment centre, a hospice (home hospice teams or a
+ *   palliative ward), in that order, else other inpatient care;
+ * - kind 3 a hospice when hospice care is its main activity: it has a hospice cell, no primary
+ *   care doctor's, night care or dental cell, and at most `PL_HOSPICE_MAX_OTHER_CLINICS`
+ *   specialist clinics besides those a hospice runs (`hospiceClinic`) and at most
+ *   `PL_HOSPICE_MAX_REHABILITATION_CELLS` rehabilitation cells; its nurses, physiotherapy,
+ *   treatment rooms and diagnostics go with the hospice. Else a primary care
+ *   clinic, night and holiday care, a specialist clinic, a dental clinic, rehabilitation, nurses
+ *   and midwives, diagnostics, in that order, else another outpatient establishment: a clinic
+ *   with a home hospice team stays a clinic (issue #224). An establishment whose cells are all
+ *   school nurses, emergency teams, sanitary transport or blood banks is left out (`reason`).
  * An establishment without an active cell is read from its kind of activity alone.
  */
 export function classifyPlEstablishment(
@@ -269,10 +319,11 @@ export function classifyPlEstablishment(
 		kind === "2" ||
 		(!known && !has("primaryDoctor") && (has("longTerm") || has("spa") || has("addiction")));
 	if (inpatient) {
-		if (has("hospice")) return result(PL_HOSPICE);
+		if (has("hospiceOnSite")) return result(PL_HOSPICE);
 		if (has("longTerm")) return result(PL_LONG_TERM_CARE);
 		if (has("spa")) return result(PL_SPA);
 		if (has("addiction")) return result(PL_ADDICTION);
+		if (has("hospice") || has("palliativeWard")) return result(PL_HOSPICE);
 		return result(PL_RESIDENTIAL);
 	}
 	if (codes.length > 0 && only(NOT_VISITED)) {
@@ -283,7 +334,19 @@ export function classifyPlEstablishment(
 				: "blood bank only";
 		return { professionCode: null, reason };
 	}
-	if (has("hospice")) return result(PL_HOSPICE);
+	// A hospice cell beside a primary care doctor's, night care, dental or several specialist
+	// clinics is a clinic's home hospice team: the clinic is what patients go there for.
+	const otherClinics = codes.filter(
+		(code) => inRanges(code, CELLS.specialist) && !inRanges(code, CELLS.hospiceClinic),
+	).length;
+	const rehabilitationCells = codes.filter((code) => inRanges(code, CELLS.rehabilitation)).length;
+	const clinic =
+		has("primaryDoctor") ||
+		has("outOfHours") ||
+		has("dental") ||
+		otherClinics > PL_HOSPICE_MAX_OTHER_CLINICS ||
+		rehabilitationCells > PL_HOSPICE_MAX_REHABILITATION_CELLS;
+	if (has("hospice") && !clinic) return result(PL_HOSPICE);
 	if (has("primaryDoctor")) return result(PL_PRIMARY_CARE);
 	if (has("outOfHours")) return result(PL_OUT_OF_HOURS);
 	if (has("specialist")) return result(PL_SPECIALIST, primaryPlSpecialty(cellCodes));

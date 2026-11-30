@@ -137,6 +137,33 @@ test("each market lists only its own pages and slugs", async ({ page }) => {
 	await expect(page.getByRole("link", { name: /Szpital Przykładowy/ }).first()).toBeVisible();
 });
 
+test("an establishment is found by its operator's name, under its own (issue #224)", async ({
+	page,
+}) => {
+	await page.goto(`/pl/szukaj?quoi=${encodeURIComponent("Szpital Powiatowy w Próbkowie")}`);
+	const link = page.getByRole("link", { name: /^Szpital\b/ }).first();
+	await expect(link).toHaveAttribute("href", /\/pl\/placowka\/szpital-900017$/);
+	// The suggestions of "Qui ?" find it too, by the same name ("Szpital Powiatowy" alone names
+	// the hospitals' listing).
+	await page.goto("/pl/szukaj");
+	await page
+		.locator('main search input[name="quoi"]')
+		.pressSequentially("Szpital Powiatowy w Próbkowie");
+	await page
+		.getByRole("option", { name: /Szpital/ })
+		.filter({ hasText: "Gromadka" })
+		.click();
+	await expect(page).toHaveURL(/\/pl\/placowka\/szpital-900017$/);
+});
+
+test("a GP clinic with a home hospice team lists as a GP clinic (issue #224)", async ({ page }) => {
+	await page.goto("/pl/przychodnie-poz/powiat-boleslawiecki");
+	await expect(page.getByRole("link", { name: /Przychodnia Lekarska Wzorzec/ })).toBeVisible();
+	await page.goto("/pl/hospicja/powiat-boleslawiecki");
+	await expect(page.getByRole("link", { name: /Hospicjum Domowe Wzorzec/ })).toBeVisible();
+	await expect(page.getByRole("link", { name: /Przychodnia Lekarska Wzorzec/ })).toHaveCount(0);
+});
+
 test("everyday words go straight to their Polish listing", async ({ page }) => {
 	await page.goto(`/pl/szukaj?quoi=${encodeURIComponent("dentysta")}`);
 	await expect(page).toHaveURL(/\/pl\/stomatologia$/);
