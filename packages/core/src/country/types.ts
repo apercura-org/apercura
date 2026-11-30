@@ -65,6 +65,13 @@ export interface RegistrySource {
 	 * prints its language's, else `attribution`.
 	 */
 	readonly attributions?: Readonly<Partial<Record<string, string>>>;
+	/**
+	 * How old the source's content is, where its publisher dates it and the date stays behind the
+	 * imports (a snapshot never refreshed, a yearly edition): an ISO year, month or day (`2018-03`),
+	 * or the edition as the publisher names it (`{ edition: "2024–2025" }`). Printed beside the
+	 * import date in the home's figures and on the data page; absent for a source kept current.
+	 */
+	readonly asOf?: string | { readonly edition: string };
 	/** What the source provides to the directory. */
 	readonly provides: readonly (
 		| "practitioners"

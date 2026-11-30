@@ -101,7 +101,7 @@
 	},
 	"HomePage": {
 		"title": "Znajdź szpital, przychodnię lub poradnię w Polsce",
-		"hook": "Każdy szpital, każda przychodnia i każdy inny zakład leczniczy z Rejestru Podmiotów Wykonujących Działalność Leczniczą ma już swoją stronę.",
+		"hook": "Szpitale, przychodnie i inne zakłady lecznicze z Rejestru Podmiotów Wykonujących Działalność Leczniczą mają już swoje strony. Praktyki zawodowe lekarzy, dentystów i pielęgniarek nie są wymieniane.",
 		"figure": "{count, plural, one {# strona, bezpłatnie dla wszystkich.} few {# strony, bezpłatnie dla wszystkich.} many {# stron, bezpłatnie dla wszystkich.} other {# strony, bezpłatnie dla wszystkich.}}",
 		"quickAccess": "Szybki dostęp",
 		"specimen": {
@@ -150,7 +150,7 @@
 		},
 		"registry": {
 			"heading": "Z otwartych danych RPWDL",
-			"intro": "Każda strona powstaje na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą (RPWDL), który Centrum e-Zdrowia udostępnia jako otwarte dane w serwisie dane.gov.pl na licencji CC BY 4.0. Województwa, powiaty i gminy pochodzą z rejestru TERYT (GUS). Strona opisuje placówkę, a nie poszczególnych pracowników medycznych. Nikt nie płaci za wpis i nikt nie jest pomijany.",
+			"intro": "Każda strona powstaje na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą (RPWDL), który Centrum e-Zdrowia udostępnia jako otwarte dane w serwisie dane.gov.pl na licencji CC BY 4.0. Województwa, powiaty i gminy pochodzą z rejestru TERYT (GUS). Strona opisuje placówkę, a nie poszczególnych pracowników medycznych. Nikt nie płaci za wpis. Indywidualne i grupowe praktyki lekarzy, lekarzy dentystów, pielęgniarek i położnych (praktyki zawodowe) nie są wymieniane.",
 			"doctors": "Lekarze",
 			"dentists": "Stomatolodzy",
 			"midwives": "Położne",
@@ -197,6 +197,10 @@
 		"unknownPlaceBody": "Sprawdź pisownię albo wpisz sąsiednią miejscowość.",
 		"unlistedTitle": "„{who}” nie ma jeszcze w katalogu",
 		"unlistedBody": "W Polsce katalog obejmuje zakłady lecznicze podmiotów leczniczych: szpitale, przychodnie i poradnie, gabinety stomatologiczne, rehabilitację, laboratoria, hospicja, zakłady opiekuńcze i sanatoria. Nie obejmuje indywidualnych ani grupowych praktyk lekarzy, lekarzy dentystów, pielęgniarek i położnych. Spróbuj wpisać nazwę placówki albo przeglądaj katalog.",
+		"regionalGapTitle": "{area}: jeszcze nieobjęte",
+		"regionalGapBody": "{listing}: otwarte rejestry, z których powstaje katalog, obejmują na razie tylko te obszary: {areas}. Wyszukaj miejsce w jednym z nich albo zobacz wszystkie objęte obszary.",
+		"regionalGapBodyMany": "{listing}: otwarte rejestry, z których powstaje katalog, obejmują na razie tylko część obszarów (łącznie {count}), tego jeszcze nie. Zobacz wszystkie objęte obszary.",
+		"regionalGapHub": "Zobacz objęte obszary",
 		"departmentPlace": "Powiat",
 		"resultsHeading": "Wyniki",
 		"establishmentsHeading": "Placówki",
@@ -400,11 +404,17 @@
 		"legalDraftMark": "Projekt: przed uruchomieniem wymaga oceny prawnika",
 		"auditMark": "Wstępna deklaracja: zostanie uzupełniona po ręcznym audycie",
 		"comingMark": "W przygotowaniu",
-		"placeholderNote": "Dane zapisane wielkimi literami w podwójnych nawiasach klamrowych nie są jeszcze znane: zostaną uzupełnione, gdy powstanie osoba prawna i zostaną zawarte umowy."
+		"placeholderNote": "Dane zapisane wielkimi literami w podwójnych nawiasach klamrowych nie są jeszcze znane: zostaną uzupełnione, gdy powstanie osoba prawna i zostaną zawarte umowy.",
+		"sourceDates": {
+			"label": "Daty źródeł",
+			"item": "{sources}: {value}",
+			"asOf": "{date}",
+			"edition": "wydanie {edition}"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "O projekcie · Apercura",
-		"metaDescription": "Apercura bezpłatnie publikuje rzeczową stronę każdej placówki medycznej w Polsce, opartą na publicznych otwartych danych.",
+		"metaDescription": "Apercura bezpłatnie publikuje rzeczową stronę każdego zakładu leczniczego w Polsce, opartą na publicznych otwartych danych.",
 		"title": "O projekcie Apercura",
 		"lead": "Otwarty katalog placówek medycznych w Polsce: szpitali, przychodni, poradni i innych miejsc, do których przychodzą pacjenci.",
 		"sections": {

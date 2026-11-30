@@ -188,6 +188,21 @@ test("the home is Cyprus's, in Greek, with Greek samples", async ({ page }) => {
 	await expect(page.getByText(/Φαρμακευτικές Υπηρεσίες/).first()).toBeVisible();
 });
 
+test("the figures and the data page date the lists themselves, not only the import (#220)", async ({
+	page,
+}) => {
+	await page.goto("/cy");
+	const dates = page.locator("[data-source-dates]");
+	await expect(dates).toContainText("Ημερομηνία πηγών");
+	await expect(dates).toContainText("έκδοση 2024–2025");
+	await expect(dates).toContainText(/Μάρτιος 2018|Μαρτίου 2018/);
+	await page.goto("/cy/dedomena");
+	const updates = page.locator("main section").first();
+	await expect(updates).toContainText("Ημερομηνία πηγών");
+	await expect(updates).toContainText("Κατάλογος Ιδιωτικών Φαρμακείων: έκδοση 2024–2025");
+	expect(await axeViolations(page)).toEqual([]);
+});
+
 test("a search for a Cypriot place and kind lands on its listing", async ({ request }) => {
 	for (const [from, to] of [
 		[

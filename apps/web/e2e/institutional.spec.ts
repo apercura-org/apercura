@@ -61,6 +61,21 @@ test("English institutional pages are noindex, French ones are indexable", async
 	await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index/);
 });
 
+test("each market's about page names its own sources, never France's (#220)", async ({ page }) => {
+	await page.goto("/at/ueber-uns");
+	const sources = page.locator("#sources");
+	await expect(sources).toContainText("Ärzte Standorte Wien");
+	await expect(page.locator("main")).not.toContainText(/FINESS|Annuaire Santé|Assurance Maladie/);
+	await expect(page.locator("main h1 + *")).toContainText("in Österreich");
+	await page.goto("/gb/about");
+	await expect(page.locator("#sources")).toContainText("NHS");
+	await expect(page.locator("main")).not.toContainText(/FINESS|Annuaire Santé|Assurance Maladie/);
+	// France's keeps its registers.
+	await page.goto("/fr/a-propos");
+	await expect(page.locator("#sources")).toContainText("FINESS");
+	expect(await axeViolations(page)).toEqual([]);
+});
+
 test("/fr/donnees explains how to correct and how to object to a page", async ({ page }) => {
 	await page.goto("/fr/donnees");
 	await expect(page.locator("#corriger")).toBeVisible();

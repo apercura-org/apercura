@@ -3,6 +3,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { NOT_DEPARTMENT_CITY, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
+import type { CoverageDepartment } from "~/lib/regional-gap";
 import { cacheTags } from "../cache-tags";
 import { getSql, hasDatabaseUrl } from "../db";
 import { placeArea } from "./place-area";
@@ -232,4 +233,43 @@ export async function getMarketOverview(country: string, limit = 12): Promise<Ma
 		FROM directory.practitioner_pages WHERE indexable AND country = ${country}
 	`;
 	return { available: true, professions, listings, updatedAt: latest?.updatedAt ?? null };
+}
+
+/**
+ * Every department of a market, with its region, and whether a listing slug has someone in it
+ * there: where the market lists that kind of care (`regionalGap`, `lib/regional-gap.ts`). Read
+ * from the listing pages, so only what an import published counts.
+ *
+ * Cached for days and tagged like the home's figures and the kind's hub: the import sends
+ * `sitemap` with any change, so a list imported for a new region counts from its first import.
+ */
+export async function getListingCoverage(
+	country: string,
+	listingSlug: string,
+): Promise<CoverageDepartment[]> {
+	"use cache";
+	cacheTag(
+		cacheTags.sitemap,
+		cacheTags.coarse.listing,
+		cacheTags.coarse.place,
+		cacheTags.listing(listingSlug, null, country),
+	);
+	if (!hasDatabaseUrl()) {
+		cacheLife("minutes");
+		return [];
+	}
+	cacheLife("days");
+	return getSql()<CoverageDepartment[]>`
+		SELECT d.code, d.name, coalesce(r.code, '') AS "regionCode",
+			coalesce(r.name, '') AS "regionName",
+			EXISTS (
+				SELECT 1 FROM directory.landing_pages lp
+				WHERE lp.key = ${`${listingSlug}:`} || d.id::text AND lp.practitioner_count > 0
+			) AS listed
+		FROM directory.places d
+		LEFT JOIN directory.places r ON r.country = d.country AND r.kind = 'region'
+			AND r.code = d.region_code
+		WHERE d.country = ${country} AND d.kind = 'department' AND d.removed_at IS NULL
+		ORDER BY d.code
+	`;
 }

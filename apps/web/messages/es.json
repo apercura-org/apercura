@@ -1,9 +1,9 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "El directorio abierto y la herramienta de reserva gratuita para todos los profesionales sanitarios de Francia.",
+		"description": "El directorio abierto y la herramienta de reserva gratuita para los médicos, dentistas, matronas y enfermeros autónomos de Francia.",
 		"proTitle": "Su página ya existe · Apercura",
-		"proDescription": "Apercura publica una página factual para cada profesional sanitario registrado en Francia. Encuentre la suya y reclámela gratuitamente.",
+		"proDescription": "Una página factual para cada médico, dentista, matrona y enfermero autónomo registrado en Francia. Encuentre la suya y reclámela gratuitamente.",
 		"searchTitle": "Búsqueda · Apercura",
 		"galleryTitle": "Galería de componentes · Apercura",
 		"homeTitle": "Apercura · El directorio abierto de profesionales sanitarios"
@@ -172,7 +172,7 @@
 			"body": "Su página ya existe. Reclamarla es gratuito.",
 			"cta": "Encontrar mi página"
 		},
-		"tagline": "El directorio abierto y la herramienta de reserva gratuita para todos los profesionales sanitarios de Francia.",
+		"tagline": "El directorio abierto y la herramienta de reserva gratuita para los médicos, dentistas, matronas y enfermeros autónomos de Francia.",
 		"status": "Trabajo en curso.",
 		"market": {
 			"listingsHeading": "Por especialidad",
@@ -211,7 +211,7 @@
 	},
 	"ProPage": {
 		"title": "Su página ya existe.",
-		"lead": "Apercura publica una página factual para cada profesional sanitario registrado en Francia, creada a partir de datos públicos. Encuentre la suya, reclámela gratuitamente y complétela.",
+		"lead": "Apercura publica una página factual para cada médico, dentista, matrona y enfermero autónomo registrado en Francia, creada a partir de datos públicos. Encuentre la suya, reclámela gratuitamente y complétela.",
 		"search": {
 			"label": "Encontrar su página",
 			"field": "Nombre o número RPPS",
@@ -269,6 +269,10 @@
 		"unknownPlaceBody": "Compruebe la ortografía o escriba un código postal.",
 		"unlistedTitle": "«{who}» todavía no figura en el directorio",
 		"unlistedBody": "En Francia, el directorio incluye por ahora médicos, dentistas, matronas y enfermeros autónomos. Busque un nombre o explore el directorio.",
+		"regionalGapTitle": "{area}: zona aún sin cubrir",
+		"regionalGapBody": "{listing}: las listas abiertas de las que se nutre el directorio solo cubren por ahora {areas}. Busque un lugar en esas zonas o consulte todas las zonas cubiertas.",
+		"regionalGapBodyMany": "{listing}: las listas abiertas de las que se nutre el directorio solo cubren por ahora algunas zonas ({count} en total), todavía no esta. Consulte todas las zonas cubiertas.",
+		"regionalGapHub": "Ver las zonas cubiertas",
 		"departmentPlace": "Departamento",
 		"resultsHeading": "Resultados",
 		"establishmentsHeading": "Centros",
@@ -755,13 +759,19 @@
 		"legalDraftMark": "Borrador: pendiente de revisión por un jurista antes del lanzamiento",
 		"auditMark": "Declaración provisional: por completar tras la auditoría manual",
 		"comingMark": "Próximamente",
-		"placeholderNote": "Los valores escritos en mayúsculas entre dobles llaves aún no se conocen: se completarán cuando existan la entidad jurídica y los contratos."
+		"placeholderNote": "Los valores escritos en mayúsculas entre dobles llaves aún no se conocen: se completarán cuando existan la entidad jurídica y los contratos.",
+		"sourceDates": {
+			"label": "Fecha de las fuentes",
+			"item": "{sources}: {value}",
+			"asOf": "datos de {date}",
+			"edition": "edición {edition}"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "Acerca de · Apercura",
-		"metaDescription": "Apercura publica una página gratuita y factual para cada profesional sanitario registrado en Francia, creada a partir de datos públicos abiertos.",
+		"metaDescription": "Apercura publica una página gratuita y factual para cada médico, dentista, matrona y enfermero liberal de Francia, a partir de datos abiertos.",
 		"title": "Acerca de Apercura",
-		"lead": "Un directorio abierto de todos los profesionales sanitarios de Francia y una herramienta de reserva gratuita para quienes la quieran.",
+		"lead": "Un directorio abierto de los médicos, dentistas, matronas y enfermeros liberales de Francia y una herramienta de reserva gratuita para quienes la quieran.",
 		"sections": {
 			"what": {
 				"heading": "Qué hace Apercura",
@@ -800,6 +810,24 @@
 		"links": {
 			"data": "Datos y fuentes",
 			"openSource": "Código fuente y licencia"
+		},
+		"market": {
+			"where": "{market, select, AT {en Austria} DE {en Alemania} CH {en Suiza} GB {en el Reino Unido} IE {en Irlanda} MT {en Malta} ES {en España} IT {en Italia} other {en este país}}",
+			"metaDescription": "Apercura publica una página gratuita y objetiva para cada entrada de los registros sanitarios abiertos que consulta {where}.",
+			"lead": "Un directorio abierto de la atención sanitaria que recogen los registros públicos {where}: gratuito, objetivo e igual para todos.",
+			"what": {
+				"heading": "Qué hace Apercura",
+				"body": "Apercura publica una página para cada consulta, centro o profesional que recogen los registros abiertos que consulta {where}. La página de datos detalla qué tipos de atención y qué zonas cubren.",
+				"claim": "Los pacientes encuentran cualquier ficha, no solo las de quienes pagan a una plataforma. Quienes figuran en ella pueden reclamar su página gratis, revisarla y completarla."
+			},
+			"how": {
+				"heading": "De dónde proceden las páginas",
+				"body": "Las páginas se elaboran a partir de estas fuentes abiertas: {sources}. La página de datos enumera cada fuente, su licencia y su fecha."
+			},
+			"who": {
+				"heading": "Quién gestiona Apercura",
+				"body": "Apercura es un proyecto de interés general. No es un servicio público ni tiene vínculo alguno con los editores de los registros que consulta."
+			}
 		}
 	},
 	"OpenSourcePage": {

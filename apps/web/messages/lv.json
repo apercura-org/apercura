@@ -203,6 +203,10 @@
 		"unknownPlaceBody": "Pārbaudiet rakstību vai ierakstiet tuvāko pilsētu vai pagastu.",
 		"unlistedTitle": "„{who}” katalogā vēl nav",
 		"unlistedBody": "Latvijā katalogā pagaidām ir ģimenes ārstu prakses, slimnīcas un aptiekas; zobārstu, speciālistu un poliklīniku tajā nav. Meklējiet pēc iestādes nosaukuma vai pārlūkojiet katalogu.",
+		"regionalGapTitle": "{area}: vēl nav aptverts",
+		"regionalGapBody": "{listing}: atvērtie saraksti, no kuriem veidots katalogs, pagaidām aptver tikai šīs teritorijas: {areas}. Meklējiet vietu kādā no tām vai skatiet visas aptvertās teritorijas.",
+		"regionalGapBodyMany": "{listing}: atvērtie saraksti, no kuriem veidots katalogs, pagaidām aptver tikai daļu teritoriju (kopā {count}), šo vēl ne. Skatiet visas aptvertās teritorijas.",
+		"regionalGapHub": "Skatīt aptvertās teritorijas",
 		"departmentPlace": "Pašvaldība",
 		"resultsHeading": "Rezultāti",
 		"establishmentsHeading": "Iestādes",
@@ -405,7 +409,13 @@
 		"legalDraftMark": "Projekts: pirms darbības sākuma jāpārskata juristam",
 		"auditMark": "Pagaidu paziņojums: tiks papildināts pēc manuāla audita",
 		"comingMark": "Drīzumā",
-		"placeholderNote": "Ar lielajiem burtiem dubultās figūriekavās rakstītās vērtības vēl nav zināmas: tās tiks aizpildītas, tiklīdz būs izveidota juridiskā persona un noslēgti līgumi."
+		"placeholderNote": "Ar lielajiem burtiem dubultās figūriekavās rakstītās vērtības vēl nav zināmas: tās tiks aizpildītas, tiklīdz būs izveidota juridiskā persona un noslēgti līgumi.",
+		"sourceDates": {
+			"label": "Avotu datums",
+			"item": "{sources}: {value}",
+			"asOf": "{date}",
+			"edition": "izdevums {edition}"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "Par projektu · Apercura",

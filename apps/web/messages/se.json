@@ -203,6 +203,10 @@
 		"unknownPlaceBody": "Kontrollera stavningen, eller skriv namnet på kommunen.",
 		"unlistedTitle": "”{who}” finns inte i katalogen ännu",
 		"unlistedBody": "I Sverige visar katalogen än så länge verksamheter, inte vårdpersonalen som arbetar där: apotek med tillstånd i hela landet och vårdcentraler i Västra Götaland. Sjukhus, tandvård, fysioterapi, psykologer och barnmorskor har ingen öppen nationell förteckning. Sök på en verksamhets namn i stället, eller bläddra i katalogen.",
+		"regionalGapTitle": "{area}: inte täckt ännu",
+		"regionalGapBody": "{listing}: De öppna förteckningar som katalogen bygger på täcker än så länge bara de här områdena: {areas}. Sök på en ort där, eller se alla områden som täcks.",
+		"regionalGapBodyMany": "{listing}: De öppna förteckningar som katalogen bygger på täcker än så länge bara en del av områdena ({count} totalt), inte det här ännu. Se alla områden som täcks.",
+		"regionalGapHub": "Se områdena som täcks",
 		"departmentPlace": "Län",
 		"resultsHeading": "Träffar",
 		"establishmentsHeading": "Verksamheter",
@@ -410,7 +414,13 @@
 		"legalDraftMark": "Utkast: ska granskas av en advokat före lansering",
 		"auditMark": "Preliminär redogörelse: kompletteras efter den manuella granskningen",
 		"comingMark": "Kommer snart",
-		"placeholderNote": "Värden skrivna med versaler mellan dubbla klammerparenteser är inte kända ännu: de fylls i när den juridiska personen och avtalen finns."
+		"placeholderNote": "Värden skrivna med versaler mellan dubbla klammerparenteser är inte kända ännu: de fylls i när den juridiska personen och avtalen finns.",
+		"sourceDates": {
+			"label": "Källornas datum",
+			"item": "{sources}: {value}",
+			"asOf": "per {date}",
+			"edition": "utgåva {edition}"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "Om · Apercura",

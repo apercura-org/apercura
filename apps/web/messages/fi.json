@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "Suomen julkisten terveyspalvelujen avoin hakemisto: terveysasemat, sairaalat, päivystys, hammashoitolat ja neuvolat Suomi.fi-palvelutietovarannosta.",
 		"proTitle": "Palvelupaikkanne sivu on jo olemassa · Apercura",
-		"proDescription": "Apercura julkaisee sivun jokaisesta Suomi.fi-palvelutietovarannossa kuvatusta julkisesta terveyspalvelupaikasta. Löydä palvelupaikkasi sivu ja ota se maksutta haltuun.",
+		"proDescription": "Sivut Suomi.fi-palvelutietovarannon terveysasemista, sairaaloista, päivystyksistä, hammashoitoloista ja neuvoloista. Ota palvelupaikkasi sivu haltuun.",
 		"searchTitle": "Haku · Apercura",
 		"galleryTitle": "Komponenttigalleria · Apercura",
 		"homeTitle": "Apercura · Terveysasemat, sairaalat ja neuvolat Suomessa"
@@ -101,7 +101,7 @@
 	},
 	"HomePage": {
 		"title": "Löydä terveysasema, sairaala, hammashoitola tai neuvola Suomessa",
-		"hook": "Jokaisella Suomi.fi-palvelutietovarannossa kuvatulla julkisella terveyspalvelupaikalla on jo sivu.",
+		"hook": "Jokaisella Suomi.fi-palvelutietovarannossa kuvatulla julkisella terveysasemalla, sairaalalla, päivystyksellä, hammashoitolalla ja neuvolalla on jo sivu.",
 		"figure": "{count, plural, one {# sivu, maksutta kaikille.} other {# sivua, maksutta kaikille.}}",
 		"quickAccess": "Pikalinkit",
 		"specimen": {
@@ -150,7 +150,7 @@
 		},
 		"registry": {
 			"heading": "Koottu Suomi.fi-palvelutietovarannosta",
-			"intro": "Jokainen sivu perustuu valtakunnalliseen Suomi.fi-palvelutietovarantoon (PTV), johon hyvinvointialueet, Helsingin kaupunki, Ahvenanmaa ja muut julkiset järjestäjät kuvaavat palvelunsa ja jonka Digi- ja väestötietovirasto julkaisee vapaasti käytettäväksi (CC0 1.0). Kunnat, hyvinvointialueet ja maakunnat tulevat Tilastokeskukselta. Sivu kuvaa palvelupaikkaa, ei siellä työskenteleviä ammattilaisia. Kukaan ei maksa hakemistoon pääsystä, eikä ketään jätetä pois.",
+			"intro": "Jokainen sivu perustuu valtakunnalliseen Suomi.fi-palvelutietovarantoon (PTV), johon hyvinvointialueet, Helsingin kaupunki, Ahvenanmaa ja muut julkiset järjestäjät kuvaavat palvelunsa ja jonka Digi- ja väestötietovirasto julkaisee vapaasti käytettäväksi (CC0 1.0). Kunnat, hyvinvointialueet ja maakunnat tulevat Tilastokeskukselta. Sivu kuvaa palvelupaikkaa, ei siellä työskenteleviä ammattilaisia. Kukaan ei maksa hakemistoon pääsystä. Koulu- ja opiskeluterveydenhuolto, työterveyshuolto ja kotihoito eivät ole mukana.",
 			"doctors": "Lääkärit",
 			"dentists": "Hammaslääkärit",
 			"midwives": "Kätilöt",
@@ -197,6 +197,10 @@
 		"unknownPlaceBody": "Tarkista kirjoitusasu tai kirjoita kunnan nimi tai postinumero.",
 		"unlistedTitle": "”{who}” ei ole vielä hakemistossa",
 		"unlistedBody": "Suomessa hakemistossa ovat toistaiseksi julkiset terveyspalvelupaikat, eivät niissä työskentelevät ammattilaiset: sairaalat, päivystys, terveysasemat, hammashoitolat, neuvolat, mielenterveys- ja päihdepalvelut, kuntoutus sekä laboratoriot ja kuvantaminen. Apteekit ja yksityiset lääkäriasemat eivät ole mukana. Hae palvelupaikan nimellä tai selaa hakemistoa.",
+		"regionalGapTitle": "{area}: ei vielä mukana",
+		"regionalGapBody": "{listing}: avoimet luettelot, joista hakemisto kootaan, kattavat toistaiseksi vain nämä alueet: {areas}. Hae paikkaa jostakin niistä tai katso kaikki mukana olevat alueet.",
+		"regionalGapBodyMany": "{listing}: avoimet luettelot, joista hakemisto kootaan, kattavat toistaiseksi vain osan alueista (yhteensä {count}), eivät vielä tätä. Katso kaikki mukana olevat alueet.",
+		"regionalGapHub": "Katso mukana olevat alueet",
 		"departmentPlace": "Hyvinvointialue",
 		"resultsHeading": "Tulokset",
 		"establishmentsHeading": "Toimipaikat",
@@ -397,11 +401,17 @@
 		"legalDraftMark": "Luonnos: lakimies tarkistaa ennen julkaisua",
 		"auditMark": "Väliaikainen seloste: täydennetään käsin tehtävän auditoinnin jälkeen",
 		"comingMark": "Tulossa",
-		"placeholderNote": "Kaksinkertaisten aaltosulkeiden väliin suuraakkosin kirjoitetut arvot eivät ole vielä tiedossa: ne täytetään, kun oikeushenkilö ja sopimukset ovat olemassa."
+		"placeholderNote": "Kaksinkertaisten aaltosulkeiden väliin suuraakkosin kirjoitetut arvot eivät ole vielä tiedossa: ne täytetään, kun oikeushenkilö ja sopimukset ovat olemassa.",
+		"sourceDates": {
+			"label": "Lähteiden ajankohta",
+			"item": "{sources}: {value}",
+			"asOf": "{date}",
+			"edition": "painos {edition}"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "Tietoa palvelusta · Apercura",
-		"metaDescription": "Apercura julkaisee maksuttoman, asiallisen sivun jokaisesta Suomen julkisesta terveyspalvelupaikasta avoimen datan pohjalta.",
+		"metaDescription": "Maksuttomat, asialliset sivut Suomen julkisista terveysasemista, sairaaloista, hammashoitoloista, neuvoloista ja muista hoitopaikoista avoimesta datasta.",
 		"title": "Tietoa Apercurasta",
 		"lead": "Suomen julkisten terveyspalvelujen avoin hakemisto: terveysasemat, sairaalat, päivystys, hammashoitolat, neuvolat ja muut paikat, joihin potilaat hakeutuvat.",
 		"sections": {

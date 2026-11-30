@@ -1,3 +1,4 @@
+import { CY_PHARMACY_EDITION } from "@apercura/core/country";
 import { describe, expect, it } from "vitest";
 import {
 	CY_FACILITIES,
@@ -8,6 +9,7 @@ import {
 	pharmaciesCsv,
 	postcodesXlsx,
 } from "../../../fixtures/generate-cy";
+import { DEFAULT_CY_URLS } from "../../config";
 import { parsePharmacies, pharmacyName } from "./pharmacies";
 import {
 	buildCyPlaceIndex,
@@ -105,6 +107,13 @@ describe("the list of private pharmacies", () => {
 		expect(result.quarantined).toEqual([
 			{ lineNo: 10, reason: "no registration number", sample: "x109" },
 		]);
+	});
+
+	it("is read from the edition the pages date it by", () => {
+		// The pages print the edition (`CY_PHARMACY_EDITION`): a new file must move both.
+		expect(decodeURIComponent(DEFAULT_CY_URLS.farmakeia)).toContain(
+			CY_PHARMACY_EDITION.replace("–", "-"),
+		);
 	});
 
 	it("refuses a file that is not the list", () => {

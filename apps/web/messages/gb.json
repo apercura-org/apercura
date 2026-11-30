@@ -1,7 +1,7 @@
 {
 	"Metadata": {
-		"description": "The open directory of every NHS GP practice, dental practice and pharmacy in the United Kingdom, from NHS open data.",
-		"proDescription": "Apercura publishes a factual page for every NHS GP practice, dental practice and pharmacy in the UK. Find your practice's page and claim it for free.",
+		"description": "The open directory of NHS GP practices and dental practices in the United Kingdom, and of pharmacies in England, Scotland and Wales, from NHS open data.",
+		"proDescription": "A factual page for every NHS GP and dental practice in the UK, and every pharmacy in England, Scotland and Wales. Claim your practice's page for free.",
 		"homeTitle": "Apercura · GP practices, dentists and pharmacies in the UK"
 	},
 	"Site": {
@@ -37,7 +37,7 @@
 	},
 	"HomePage": {
 		"title": "Find a GP practice, dentist or pharmacy in the UK",
-		"hook": "Every NHS GP practice, dental practice and pharmacy in England, Scotland, Wales and Northern Ireland already has a page.",
+		"hook": "Every NHS GP practice and dental practice in England, Scotland, Wales and Northern Ireland already has a page, as does every pharmacy in England, Scotland and Wales.",
 		"pillars": {
 			"free": {
 				"description": "Free for practices and patients, with no subscription and no commission."
@@ -45,7 +45,7 @@
 		},
 		"registry": {
 			"heading": "Built from NHS open data",
-			"intro": "Each page starts from the lists the NHS publishes as open data in each nation, under the Open Government Licence: NHS England's Organisation Data Service for England and Wales, Public Health Scotland, and the Business Services Organisation in Northern Ireland. Practices are listed, never individual clinicians. Nobody pays to be listed, and nobody is left out."
+			"intro": "Each page starts from the lists the NHS publishes as open data in each nation, under the Open Government Licence: NHS England's Organisation Data Service for England and Wales, Public Health Scotland, and the Business Services Organisation in Northern Ireland, whose pharmacies are not listed yet. Practices are listed, never individual clinicians. Nobody pays to be listed, and nobody is left out."
 		},
 		"pro": {
 			"heading": "Do you run a GP practice, dental practice or pharmacy?",
@@ -130,7 +130,7 @@
 	},
 	"Directory": {
 		"metaTitle": "Directory of NHS practices by place · Apercura",
-		"metaDescription": "Every region, nation and local authority of the UK with its NHS GP practices, dental practices and pharmacies, from NHS open data.",
+		"metaDescription": "The UK's regions, nations and local authorities with their NHS GP and dental practices, and pharmacies outside Northern Ireland, from NHS open data.",
 		"lead": "{count, plural, one {# practice, by region, nation and local authority.} other {# practices, by region, nation and local authority.}}",
 		"otherRegion": "Other places",
 		"emptyBody": "The NHS lists have not been imported on this server yet. Come back after the next import.",

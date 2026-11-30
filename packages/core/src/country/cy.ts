@@ -13,6 +13,18 @@ const CC_BY_4 = "Creative Commons Attribution 4.0 International (CC BY 4.0)";
 const CC_BY_4_URL = "https://creativecommons.org/licenses/by/4.0/deed.el";
 
 /**
+ * The edition of the Pharmaceutical Services' list of private pharmacies the import reads (its
+ * CSV is named after it, "… 2024-2025.csv"; a new yearly edition may come under a new name).
+ */
+export const CY_PHARMACY_EDITION = "2024–2025";
+
+/**
+ * The month the Ministry of Health released its lists of state hospitals and state health
+ * centres (13 March 2018): the lists have not been reissued since, so the pages say how old they are.
+ */
+export const CY_STATE_LISTS_DATE = "2018-03";
+
+/**
  * The five districts (επαρχίες) of the areas the Government of the Republic of Cyprus controls,
  * by the Statistical Service's (CYSTAT) district code, named as a page names them. The district
  * of Kyrenia (2) lies wholly in the areas where the Government does not exercise effective
@@ -78,6 +90,8 @@ export const cyprus: CountryAdapter = {
 			licenceUrl: CC_BY_4_URL,
 			attribution:
 				"Κατάλογος Ιδιωτικών Φαρμακείων: Φαρμακευτικές Υπηρεσίες, Υπουργείο Υγείας, CC BY 4.0· με αλλαγές της Apercura",
+			// The CSV read is the 2024–2025 edition ("Κατάλογος Ιδιωτικών Φαρμακείων 2024-2025.csv").
+			asOf: { edition: CY_PHARMACY_EDITION },
 			provides: ["practitioners", "activities"],
 		},
 		{
@@ -89,6 +103,7 @@ export const cyprus: CountryAdapter = {
 			licenceUrl: CC_BY_4_URL,
 			attribution:
 				"Κατάλογος Κρατικών Νοσοκομείων Κύπρου: Υπουργείο Υγείας, CC BY 4.0· με αλλαγές της Apercura",
+			asOf: CY_STATE_LISTS_DATE,
 			provides: ["practitioners", "activities"],
 		},
 		{
@@ -100,6 +115,7 @@ export const cyprus: CountryAdapter = {
 			licenceUrl: CC_BY_4_URL,
 			attribution:
 				"Κατάλογος Κρατικών Κέντρων Υγείας Κύπρου: Υπουργείο Υγείας, CC BY 4.0· με αλλαγές της Apercura",
+			asOf: CY_STATE_LISTS_DATE,
 			provides: ["practitioners", "activities"],
 		},
 		{

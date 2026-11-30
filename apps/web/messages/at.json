@@ -1,6 +1,6 @@
 {
 	"Metadata": {
-		"description": "Das offene Verzeichnis der Ärztinnen und Ärzte in Österreich, aus den offenen Ärztelisten der Länder.",
+		"description": "Das offene Verzeichnis der Ärztinnen und Ärzte in Österreich, aus den offenen Ärztelisten von Wien, der Steiermark und Salzburg.",
 		"proDescription": "Apercura veröffentlicht eine sachliche Seite für jede Ärztin und jeden Arzt der offenen Ärztelisten der Länder. Finden Sie Ihre Seite und beanspruchen Sie sie kostenlos.",
 		"homeTitle": "Apercura · Das offene Ärzteverzeichnis für Österreich"
 	},
@@ -33,7 +33,7 @@
 	},
 	"HomePage": {
 		"title": "Finden Sie eine Ärztin oder einen Arzt in Österreich",
-		"hook": "Finden Sie Ärztinnen und Ärzte in Wien, der Steiermark und Salzburg: Alle haben bereits eine Seite.",
+		"hook": "Finden Sie Ärztinnen und Ärzte mit Ordination in Wien, der Steiermark und Salzburg: Alle Einträge der offenen Ärztelisten haben bereits eine Seite.",
 		"pillars": {
 			"free": {
 				"description": "Kostenlos für Ärztinnen, Ärzte und Patienten, ohne Abonnement und ohne Provision."
@@ -114,7 +114,7 @@
 	},
 	"Directory": {
 		"metaTitle": "Ärzteverzeichnis nach Ort · Apercura",
-		"metaDescription": "Die Bundesländer Österreichs mit ihren Ärztinnen und Ärzten, aus den offenen Ärztelisten der Länder.",
+		"metaDescription": "Wien, die Steiermark und Salzburg mit ihren Ärztinnen und Ärzten, aus den offenen Ärztelisten der Länder.",
 		"lead": "{count, plural, one {# Ärztin oder Arzt mit Ordination, nach Bundesland.} other {# Ärztinnen und Ärzte mit Ordination, nach Bundesland.}}",
 		"otherRegion": "Bundesländer",
 		"emptyBody": "Die Ärztelisten der Länder wurden auf diesem Server noch nicht importiert. Schauen Sie nach dem nächsten Import wieder vorbei.",

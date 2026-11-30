@@ -1,4 +1,5 @@
-import type { RegistrySource } from "@apercura/core/country";
+import { countryAdapter, type RegistrySource } from "@apercura/core/country";
+import { marketOf } from "~/i18n/locales";
 import type { LegalFact } from "~/lib/legal";
 import type {
 	Block,
@@ -9,6 +10,7 @@ import type {
 	SourceRow,
 } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
+import { datedSources, sourceDatesLine } from "~/lib/source-dates";
 
 /*
  * The pieces most markets' pages share, so each market module says only what differs.
@@ -97,7 +99,24 @@ export const serviceFacts: Block = facts(
 /** The accessibility statement's date. */
 export const statementFacts: Block = facts({ label: "fields.date", statementDate: true });
 
-/** The data page's first section: the dates of the last import and check. */
+/** The market's sources of the page being rendered. */
+const registriesOf = (ctx: LegalContext) => countryAdapter(marketOf(ctx.locale)).registries;
+
+/**
+ * How old the market's sources are where their publishers date them (Cyprus's 2024–2025 list of
+ * pharmacies, its March 2018 state lists): left out where every source is kept current.
+ */
+export const sourceDatesRow: FactRow = {
+	label: async (ctx) => (await ctx.messages("Institutional"))("sourceDates.label"),
+	when: (ctx) => datedSources(registriesOf(ctx)).length > 0,
+	value: async (ctx) =>
+		sourceDatesLine(await ctx.messages("Institutional"), ctx.locale, registriesOf(ctx)),
+};
+
+/**
+ * The data page's first section: the dates of the last import and check, and of the sources
+ * themselves where their publishers date them behind the import.
+ */
 export const statusSection = (id = "updates"): SectionSpec => ({
 	id,
 	prose: { heading: "status.heading", body: ["status.body"] },
@@ -105,6 +124,7 @@ export const statusSection = (id = "updates"): SectionSpec => ({
 		facts(
 			{ label: "status.importedAt", importDate: "importedAt", empty: "status.notImportedValue" },
 			{ label: "status.checkedAt", importDate: "checkedAt", empty: "status.notImportedValue" },
+			sourceDatesRow,
 		),
 		{ kind: "importStatus" },
 	],

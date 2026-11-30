@@ -1,7 +1,7 @@
 {
 	"Metadata": {
 		"description": "The open directory of Ireland's pharmacies, nursing homes, hospitals and health centres, from the PSI's and HIQA's registers and the HSE's open data.",
-		"proDescription": "Apercura publishes a factual page for every registered pharmacy and nursing home in Ireland, and for the HSE's hospitals and health centres. Find your facility's page and claim it for free.",
+		"proDescription": "A factual page for every registered pharmacy and nursing home in Ireland, and the hospitals and health centres on the HSE's March 2020 lists. Claim yours.",
 		"homeTitle": "Apercura · Pharmacies and nursing homes in Ireland"
 	},
 	"Site": {
@@ -39,7 +39,7 @@
 	},
 	"HomePage": {
 		"title": "Find a pharmacy, nursing home, hospital or health centre in Ireland",
-		"hook": "Every pharmacy on the PSI's register and every nursing home on HIQA's already has a page, as do the HSE's hospitals and health centres.",
+		"hook": "Every pharmacy on the PSI's register and every nursing home on HIQA's already has a page, as do the hospitals and health centres on the HSE's lists of March 2020.",
 		"pillars": {
 			"free": {
 				"description": "Free for facilities and patients, with no subscription and no commission."
@@ -47,7 +47,7 @@
 		},
 		"registry": {
 			"heading": "Built from Ireland's public registers",
-			"intro": "Each page starts from a public list: the Pharmaceutical Society of Ireland's register of pharmacies, HIQA's register of nursing homes, and the HSE's Health Atlas layers of hospitals and health centres. Facilities are listed, never individual clinicians. Nobody pays to be listed, and nobody is left out.",
+			"intro": "Each page starts from a public list: the Pharmaceutical Society of Ireland's register of pharmacies, HIQA's register of nursing homes, and the HSE's Health Atlas layers of hospitals and health centres, a snapshot of March 2020. Facilities are listed, never individual clinicians. Nobody pays to be listed, and nobody is left out.",
 			"sourceName": "PSI, HIQA and HSE"
 		},
 		"pro": {

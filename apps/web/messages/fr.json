@@ -1,9 +1,9 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "L’annuaire ouvert et l’outil de prise de rendez-vous gratuit pour tous les professionnels de santé en France.",
+		"description": "L’annuaire ouvert et l’outil de prise de rendez-vous gratuit des médecins, dentistes, sages-femmes et infirmiers libéraux de France.",
 		"proTitle": "Votre page existe déjà · Apercura",
-		"proDescription": "Apercura publie une page factuelle pour chaque professionnel de santé inscrit en France. Retrouvez la vôtre et réclamez-la gratuitement.",
+		"proDescription": "Une page factuelle pour chaque médecin, dentiste, sage-femme et infirmier libéral inscrit en France. Retrouvez la vôtre et réclamez-la gratuitement.",
 		"searchTitle": "Recherche · Apercura",
 		"galleryTitle": "Galerie des composants · Apercura",
 		"homeTitle": "Apercura · L’annuaire ouvert des professionnels de santé"
@@ -172,7 +172,7 @@
 			"body": "Votre page existe déjà. La réclamer est gratuit.",
 			"cta": "Retrouver ma page"
 		},
-		"tagline": "L’annuaire ouvert et l’outil de prise de rendez-vous gratuit pour tous les professionnels de santé en France.",
+		"tagline": "L’annuaire ouvert et l’outil de prise de rendez-vous gratuit des médecins, dentistes, sages-femmes et infirmiers libéraux de France.",
 		"status": "Projet en cours de construction.",
 		"market": {
 			"listingsHeading": "Par spécialité",
@@ -211,7 +211,7 @@
 	},
 	"ProPage": {
 		"title": "Votre page existe déjà.",
-		"lead": "Apercura publie une page factuelle pour chaque professionnel de santé inscrit en France, à partir des données publiques. Retrouvez la vôtre, réclamez-la gratuitement et complétez-la.",
+		"lead": "Apercura publie une page factuelle pour chaque médecin, chirurgien-dentiste, sage-femme et infirmier libéral inscrit en France, à partir des données publiques. Retrouvez la vôtre, réclamez-la gratuitement et complétez-la.",
 		"search": {
 			"label": "Retrouver votre page",
 			"field": "Nom ou numéro RPPS",
@@ -269,6 +269,10 @@
 		"unknownPlaceBody": "Vérifiez l’orthographe, ou saisissez un code postal.",
 		"unlistedTitle": "« {who} » n’est pas encore dans l’annuaire",
 		"unlistedBody": "En France, l’annuaire recense pour l’instant les médecins, les chirurgiens-dentistes, les sages-femmes et les infirmiers libéraux. Cherchez plutôt un nom, ou parcourez l’annuaire.",
+		"regionalGapTitle": "{area} : zone pas encore couverte",
+		"regionalGapBody": "{listing} : les listes ouvertes dont l’annuaire est tiré ne couvrent pour l’instant que {areas}. Cherchez un lieu dans l’une de ces zones, ou voyez toutes les zones couvertes.",
+		"regionalGapBodyMany": "{listing} : les listes ouvertes dont l’annuaire est tiré ne couvrent pour l’instant que certaines zones ({count} en tout), pas encore celle-ci. Voyez toutes les zones couvertes.",
+		"regionalGapHub": "Voir les zones couvertes",
 		"departmentPlace": "Département",
 		"resultsHeading": "Résultats",
 		"establishmentsHeading": "Établissements",
@@ -755,13 +759,19 @@
 		"legalDraftMark": "Brouillon : à faire relire par un juriste avant le lancement",
 		"auditMark": "Déclaration provisoire : à compléter après l’audit manuel",
 		"comingMark": "Bientôt disponible",
-		"placeholderNote": "Les valeurs écrites en majuscules entre doubles accolades ne sont pas encore connues : elles seront remplies quand la structure juridique et les contrats existeront."
+		"placeholderNote": "Les valeurs écrites en majuscules entre doubles accolades ne sont pas encore connues : elles seront remplies quand la structure juridique et les contrats existeront.",
+		"sourceDates": {
+			"label": "Date des sources",
+			"item": "{sources} : {value}",
+			"asOf": "données de {date}",
+			"edition": "édition {edition}"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "À propos · Apercura",
-		"metaDescription": "Apercura publie une page gratuite et factuelle pour chaque professionnel de santé inscrit en France, à partir des données publiques ouvertes.",
+		"metaDescription": "Apercura publie une page gratuite et factuelle pour chaque médecin, dentiste, sage-femme et infirmier libéral de France, à partir de données ouvertes.",
 		"title": "À propos d’Apercura",
-		"lead": "Un annuaire ouvert de tous les professionnels de santé de France, et un outil de rendez-vous gratuit pour ceux qui le souhaitent.",
+		"lead": "Un annuaire ouvert des médecins, chirurgiens-dentistes, sages-femmes et infirmiers libéraux de France, et un outil de rendez-vous gratuit pour ceux qui le souhaitent.",
 		"sections": {
 			"what": {
 				"heading": "Ce que fait Apercura",
@@ -800,6 +810,24 @@
 		"links": {
 			"data": "Données et sources",
 			"openSource": "Code source et licence"
+		},
+		"market": {
+			"where": "{market, select, AT {en Autriche} DE {en Allemagne} CH {en Suisse} GB {au Royaume-Uni} IE {en Irlande} MT {à Malte} ES {en Espagne} IT {en Italie} other {dans ce pays}}",
+			"metaDescription": "Apercura publie une page gratuite et factuelle pour chaque entrée des registres de santé ouverts qu’il lit {where}.",
+			"lead": "Un annuaire ouvert des soins que listent les registres publics {where} : gratuit, factuel et le même pour tous.",
+			"what": {
+				"heading": "Ce que fait Apercura",
+				"body": "Apercura publie une page pour chaque cabinet, établissement ou professionnel que listent les registres ouverts qu’il lit {where}. La page des données précise quels types de soins et quelles zones ils couvrent.",
+				"claim": "Les patients trouvent n’importe quelle fiche, pas seulement celles qui paient une plateforme. Les personnes et établissements listés peuvent revendiquer leur page gratuitement, la vérifier et la compléter."
+			},
+			"how": {
+				"heading": "D’où viennent les pages",
+				"body": "Les pages sont construites à partir de ces sources ouvertes : {sources}. La page des données liste chaque source, sa licence et sa date."
+			},
+			"who": {
+				"heading": "Qui fait Apercura",
+				"body": "Apercura est un projet d’intérêt général. Ce n’est pas un service de l’État et il n’est lié à aucun des éditeurs des registres qu’il lit."
+			}
 		}
 	},
 	"OpenSourcePage": {

@@ -1,9 +1,9 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "Das offene Verzeichnis und das kostenlose Buchungstool für alle Gesundheitsfachkräfte in Frankreich.",
+		"description": "Das offene Verzeichnis und das kostenlose Buchungstool für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegekräfte in Frankreich.",
 		"proTitle": "Ihre Seite existiert bereits · Apercura",
-		"proDescription": "Apercura veröffentlicht eine sachliche Seite für jede in Frankreich registrierte Gesundheitsfachkraft. Finden Sie Ihre Seite und beanspruchen Sie sie kostenlos.",
+		"proDescription": "Sachliche Seiten für alle in Frankreich registrierten Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegekräfte. Beanspruchen Sie Ihre kostenlos.",
 		"searchTitle": "Suche · Apercura",
 		"galleryTitle": "Komponentengalerie · Apercura",
 		"homeTitle": "Apercura · Das offene Verzeichnis der Gesundheitsfachkräfte"
@@ -172,7 +172,7 @@
 			"body": "Ihre Seite existiert bereits. Die Beanspruchung ist kostenlos.",
 			"cta": "Meine Seite finden"
 		},
-		"tagline": "Das offene Verzeichnis und das kostenlose Buchungstool für alle Gesundheitsfachkräfte in Frankreich.",
+		"tagline": "Das offene Verzeichnis und das kostenlose Buchungstool für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegekräfte in Frankreich.",
 		"status": "In Arbeit.",
 		"market": {
 			"listingsHeading": "Nach Fachgebiet",
@@ -211,7 +211,7 @@
 	},
 	"ProPage": {
 		"title": "Ihre Seite existiert bereits.",
-		"lead": "Apercura veröffentlicht eine sachliche Seite für jede in Frankreich registrierte Gesundheitsfachkraft, erstellt aus öffentlichen Daten. Finden Sie Ihre Seite, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
+		"lead": "Apercura veröffentlicht sachliche Seiten für alle in Frankreich registrierten Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegekräfte, erstellt aus öffentlichen Daten. Finden Sie Ihre Seite, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
 		"search": {
 			"label": "Ihre Seite finden",
 			"field": "Name oder RPPS-Nummer",
@@ -269,6 +269,10 @@
 		"unknownPlaceBody": "Schreibweise prüfen oder eine Postleitzahl eingeben.",
 		"unlistedTitle": "„{who}“ ist noch nicht im Verzeichnis",
 		"unlistedBody": "Für Frankreich enthält das Verzeichnis vorerst Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Hebammen sowie selbstständige Pflegefachkräfte. Suchen Sie stattdessen nach einem Namen oder durchsuchen Sie das Verzeichnis.",
+		"regionalGapTitle": "{area}: noch nicht abgedeckt",
+		"regionalGapBody": "{listing}: Die offenen Listen, aus denen das Verzeichnis entsteht, decken vorerst nur {areas} ab. Suchen Sie einen Ort dort, oder sehen Sie sich alle abgedeckten Gebiete an.",
+		"regionalGapBodyMany": "{listing}: Die offenen Listen, aus denen das Verzeichnis entsteht, decken vorerst nur einen Teil der Gebiete ab (insgesamt {count}), dieses noch nicht. Sehen Sie sich alle abgedeckten Gebiete an.",
+		"regionalGapHub": "Abgedeckte Gebiete ansehen",
 		"departmentPlace": "Département",
 		"resultsHeading": "Ergebnisse",
 		"establishmentsHeading": "Einrichtungen",
@@ -755,13 +759,19 @@
 		"legalDraftMark": "Entwurf: vor dem Start von einem Juristen zu prüfen",
 		"auditMark": "Vorläufige Erklärung: nach dem manuellen Audit zu ergänzen",
 		"comingMark": "Demnächst verfügbar",
-		"placeholderNote": "Werte in Großbuchstaben zwischen doppelten geschweiften Klammern sind noch nicht bekannt; sie werden eingetragen, sobald die juristische Person und die Verträge bestehen."
+		"placeholderNote": "Werte in Großbuchstaben zwischen doppelten geschweiften Klammern sind noch nicht bekannt; sie werden eingetragen, sobald die juristische Person und die Verträge bestehen.",
+		"sourceDates": {
+			"label": "Stand der Quellen",
+			"item": "{sources}: {value}",
+			"asOf": "Stand {date}",
+			"edition": "Ausgabe {edition}"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "Über uns · Apercura",
-		"metaDescription": "Apercura veröffentlicht eine kostenlose, sachliche Seite für jede in Frankreich registrierte Gesundheitsfachkraft, erstellt aus öffentlichen offenen Daten.",
+		"metaDescription": "Kostenlose, sachliche Seiten für die Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegefachkräfte in Frankreich, erstellt aus offenen Daten.",
 		"title": "Über Apercura",
-		"lead": "Ein offenes Verzeichnis aller Gesundheitsfachkräfte in Frankreich und ein kostenloses Buchungstool für alle, die eines möchten.",
+		"lead": "Ein offenes Verzeichnis der Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegefachkräfte in Frankreich und ein kostenloses Buchungstool für alle, die eines möchten.",
 		"sections": {
 			"what": {
 				"heading": "Was Apercura macht",
@@ -800,6 +810,24 @@
 		"links": {
 			"data": "Daten und Quellen",
 			"openSource": "Quellcode und Lizenz"
+		},
+		"market": {
+			"where": "{market, select, AT {in Österreich} DE {in Deutschland} CH {in der Schweiz} GB {im Vereinigten Königreich} IE {in Irland} MT {auf Malta} ES {in Spanien} IT {in Italien} other {in diesem Land}}",
+			"metaDescription": "Apercura veröffentlicht eine kostenlose, sachliche Seite für jeden Eintrag der offenen Gesundheitsregister, die es {where} liest.",
+			"lead": "Ein offenes Verzeichnis der Gesundheitsversorgung, die öffentliche Register {where} aufführen: kostenlos, sachlich und für alle gleich.",
+			"what": {
+				"heading": "Was Apercura macht",
+				"body": "Apercura veröffentlicht eine Seite für jede Praxis, Einrichtung oder Fachperson, die die offenen Register, die es liest, {where} aufführen. Welche Arten der Versorgung und welche Gebiete sie abdecken, steht auf der Datenseite.",
+				"claim": "Patientinnen und Patienten finden jeden Eintrag, nicht nur diejenigen, die eine Plattform bezahlen. Wer aufgeführt ist, kann die eigene Seite kostenlos beanspruchen, prüfen und vervollständigen."
+			},
+			"how": {
+				"heading": "Woher die Seiten stammen",
+				"body": "Die Seiten entstehen aus diesen offenen Quellen: {sources}. Die Datenseite führt jede Quelle mit ihrer Lizenz und ihrem Stand auf."
+			},
+			"who": {
+				"heading": "Wer Apercura betreibt",
+				"body": "Apercura ist ein Projekt im öffentlichen Interesse. Es ist kein staatlicher Dienst und steht mit keinem der Herausgeber der Register, die es liest, in Verbindung."
+			}
 		}
 	},
 	"OpenSourcePage": {

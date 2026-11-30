@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { ProseContent } from "~/components/institutional";
+import { type MarketCountry, marketOf } from "~/i18n/locales";
 import type { Href } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
 import {
@@ -111,6 +112,32 @@ export type InstitutionalNamespace =
 	| "AccessibilityMt"
 	| "DataMt";
 
+/**
+ * The markets whose catalog writes the about page itself, in the market's language, for its own
+ * sources: France's (the language catalogs' text) and each market with a catalog of its own over
+ * the English one. Every other market (Austria, Germany, Switzerland, the UK, Ireland, Malta,
+ * Spain, Italy) borrows a language's catalog, whose about text is France's: its page reads the
+ * market-neutral `AboutPage.market` texts instead, with the market's own sources in them.
+ */
+export const OWN_ABOUT_MARKETS: ReadonlySet<MarketCountry> = new Set<MarketCountry>([
+	"FR",
+	"CZ",
+	"PL",
+	"EE",
+	"NO",
+	"FI",
+	"LT",
+	"SI",
+	"CY",
+	"LV",
+	"SE",
+]);
+
+/** True when the about page of `locale` reads `AboutPage.market`, not its catalog's own text. */
+export function aboutReadsMarketTexts(locale: Locale): boolean {
+	return !OWN_ABOUT_MARKETS.has(marketOf(locale));
+}
+
 /** The page locale from the route params, falling back to the default locale. */
 export async function localeOf(params: Promise<{ locale: string }>): Promise<Locale> {
 	const { locale } = await params;
@@ -127,6 +154,8 @@ export async function institutionalMetadata(
 	params: Promise<{ locale: string }>,
 	namespace: InstitutionalNamespace,
 	href: Href,
+	/** The description, when the page words it otherwise (a market's about page). */
+	description?: (locale: Locale) => Promise<string>,
 ): Promise<Metadata> {
 	const locale = await localeOf(params);
 	// Every institutional namespace carries `metaTitle` and `metaDescription`.
@@ -139,7 +168,10 @@ export async function institutionalMetadata(
 		title: t("metaTitle"),
 		// Some legal pages summarise themselves at length: cut at a word boundary here rather
 		// than mid-word by the search engine.
-		description: fitText([t("metaDescription")], DESCRIPTION_MAX),
+		description: fitText(
+			[description ? await description(locale) : t("metaDescription")],
+			DESCRIPTION_MAX,
+		),
 		indexable: true,
 		...(typeof href === "string" && isCrossMarketPath(href)
 			? { languages: crossMarketAlternates(href) }
