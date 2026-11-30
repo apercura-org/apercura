@@ -2153,3 +2153,117 @@ export function checkMtPlaces(placement: {
 		},
 	];
 }
+
+// ---------------------------------------------------------------------------
+// The Netherlands (`etl:nl`): the same verdicts, on each of the two lists
+// ---------------------------------------------------------------------------
+
+/**
+ * Limits of the Dutch lists. Floors catch an empty or broken file on a first run (the IGJ
+ * register of 26 November 2026: 2,200 lines, 1,969 pharmacies, of which 1,866 with an
+ * establishment number; RIVM's list of March 2026: 248 locations); afterwards the change since
+ * the last successful run that read the list blocks a truncated one (approvable). The register
+ * is rebuilt every week, so it moves little: 10%; the hospital list once a year: 20%.
+ */
+export const NL_LIMITS = {
+	quarantineRatio: 0.02,
+	floors: {
+		apotheken: { minLines: 100, minRows: 100, rowsDelta: 0.1, sizeDelta: 0.3 },
+		ziekenhuizen: { minLines: 5, minRows: 5, rowsDelta: 0.2, sizeDelta: 0.5 },
+	} as Readonly<
+		Record<string, { minLines: number; minRows: number; rowsDelta: number; sizeDelta: number }>
+	>,
+	/** Places of care placed in their municipality (else left out). */
+	minPlacedRatio: 0.98,
+	/** Places of care at their BAG address or postcode (else at their municipality's centre). */
+	minLocatedRatio: 0.9,
+} as const;
+
+/**
+ * Checks of one Dutch list before the merge: quarantine within 2%, floors of lines and rows (never
+ * approvable), and at most the list's share more or fewer rows or bytes than the last successful
+ * run that read it (approvable).
+ */
+export function checkNlSource(
+	source: string,
+	current: AtSourceStats & { bytes: number },
+	previous: (AtSourceStats & { bytes?: number }) | null,
+): GuardCheck[] {
+	const floors = NL_LIMITS.floors[source] ?? {
+		minLines: 1,
+		minRows: 1,
+		rowsDelta: 0.2,
+		sizeDelta: 0.4,
+	};
+	const ratio = current.lines === 0 ? 1 : current.quarantined / current.lines;
+	const checks: GuardCheck[] = [
+		{
+			name: `${source}.quarantine`,
+			ok: current.lines > 0 && ratio <= NL_LIMITS.quarantineRatio,
+			approvable: false,
+			detail: `${current.quarantined} of ${current.lines} lines quarantined (${percent(ratio)})`,
+		},
+		{
+			name: `${source}.lines`,
+			ok: current.lines >= floors.minLines,
+			approvable: false,
+			detail: `${current.lines} data lines (at least ${floors.minLines} expected)`,
+		},
+		{
+			name: `${source}.rows`,
+			ok: current.rows >= floors.minRows,
+			approvable: false,
+			detail: `${current.rows} places of care read (at least ${floors.minRows} expected)`,
+		},
+	];
+	if (previous) {
+		const rows = delta(current.rows, previous.rows);
+		checks.push({
+			name: `${source}.facilities`,
+			ok: rows <= floors.rowsDelta,
+			approvable: true,
+			detail: `${current.rows} places of care vs ${previous.rows} last time (${percent(rows)})`,
+		});
+		if (previous.bytes !== undefined) {
+			const size = delta(current.bytes, previous.bytes);
+			checks.push({
+				name: `${source}.size`,
+				ok: size <= floors.sizeDelta,
+				approvable: true,
+				detail: `${current.bytes} bytes vs ${previous.bytes} last time (${percent(size)})`,
+			});
+		}
+	}
+	return checks;
+}
+
+/**
+ * After placing: nearly every place of care must be placed in its municipality, and most located
+ * at their BAG address or postcode, or the places or the location server are not the expected
+ * ones (a places import missing, the location server down).
+ */
+export function checkNlPlaces(placement: {
+	atAddress: number;
+	atPostcode: number;
+	centre: number;
+	unplaced: number;
+}): GuardCheck[] {
+	const placed = placement.atAddress + placement.atPostcode + placement.centre;
+	const all = placed + placement.unplaced;
+	const ratio = all === 0 ? 1 : placed / all;
+	const located = placed === 0 ? 1 : (placement.atAddress + placement.atPostcode) / placed;
+	return [
+		{
+			name: "nl.places",
+			ok: ratio >= NL_LIMITS.minPlacedRatio,
+			approvable: true,
+			detail: `${placed} of ${all} places of care placed in their municipality (${percent(ratio)})`,
+		},
+		{
+			name: "nl.points",
+			ok: located >= NL_LIMITS.minLocatedRatio,
+			approvable: true,
+			detail: `${placement.atAddress + placement.atPostcode} of ${placed} places of care at their address or postcode (${percent(located)})`,
+		},
+	];
+}

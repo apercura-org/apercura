@@ -38,6 +38,9 @@ import { DEFAULT_LV_PORTAL_URL } from "./sources/lv/portal";
 import { LV_SOURCE_IDS, type LvFileId, type LvSourceId } from "./sources/lv/types";
 import { DEFAULT_MT_CATALOGUE_URL, DEFAULT_MT_PHARMACIES_URL } from "./sources/mt/pharmacies";
 import { DEFAULT_MT_PLACES_URL } from "./sources/mt/places";
+import { DEFAULT_PDOK_URL } from "./sources/nl/locate";
+import { DEFAULT_NL_PLACES_TABLE } from "./sources/nl/places";
+import { NL_SOURCE_IDS, type NlSourceId } from "./sources/nl/types";
 import { DEFAULT_NO_ADRESSER_URL } from "./sources/no/addresses";
 import { DEFAULT_NO_ENHETER_URL, DEFAULT_NO_UNDERENHETER_URL } from "./sources/no/brreg";
 import { DEFAULT_NO_PLACES_URL } from "./sources/no/places";
@@ -1736,6 +1739,92 @@ export function buildMtOptions(
 		catalogueUrl: env.ETL_MT_CATALOGUE_URL || DEFAULT_MT_CATALOGUE_URL,
 		placesUrl: mtPlacesUrl(env),
 		today: todayInMalta(now),
+		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
+		appUrl: offline ? null : env.APP_URL || null,
+		revalidateSecret: env.REVALIDATE_SECRET || null,
+	};
+}
+
+// ---------------------------------------------------------------------------
+// The Netherlands (`etl:nl`)
+// ---------------------------------------------------------------------------
+
+/**
+ * The IGJ register's document page: its CSV is renamed every week
+ * (`apothekersregister20261126.csv`), so the page is read for it (`ETL_NL_APOTHEKEN_PAGE_URL`).
+ */
+export const DEFAULT_NL_APOTHEKEN_PAGE_URL =
+	"https://www.igj.nl/documenten/2017/08/17/register-van-gevestigde-apothekers";
+
+/** RIVM's hospital locations, the yearly workbook on VZinfo.nl (`ETL_NL_ZIEKENHUIZEN_URL`). */
+export const DEFAULT_NL_ZIEKENHUIZEN_URL =
+	"https://www.vzinfo.nl/sites/default/files/2026-11/Ziekenhuis_locaties_rivm_2026.xlsx";
+
+export type NlOptions = {
+	databaseUrl: string;
+	dryRun: boolean;
+	approveRunId: number | null;
+	force: boolean;
+	sourceDir: string | null;
+	offline: boolean;
+	sources: NlSourceId[];
+	/** The register's CSV itself (`ETL_NL_APOTHEKEN_URL`), else read from its document page. */
+	apothekenUrl: string | null;
+	apothekenPageUrl: string;
+	ziekenhuizenUrl: string;
+	/** PDOK's location server (`ETL_NL_PDOK_URL`): addresses, and the municipalities' centres. */
+	pdokUrl: string;
+	/** CBS's table of the year's areas (`ETL_NL_PLACES_TABLE`), read when the Netherlands has no places yet. */
+	placesTable: string;
+	workDir: string | null;
+	appUrl: string | null;
+	revalidateSecret: string | null;
+};
+
+/** Parses a comma-separated list of Dutch sources (`apotheken,ziekenhuizen`); throws on unknown ones. */
+export function parseNlSources(value: string | null | undefined): NlSourceId[] {
+	if (!value) return [...NL_SOURCE_IDS];
+	const sources = value
+		.split(",")
+		.map((source) => source.trim())
+		.filter(Boolean);
+	for (const source of sources) {
+		if (!(NL_SOURCE_IDS as readonly string[]).includes(source)) {
+			throw new Error(`Unknown Dutch source "${source}" (one of ${NL_SOURCE_IDS.join(", ")})`);
+		}
+	}
+	if (sources.length === 0) throw new Error("At least one Dutch source is required");
+	return [...new Set(sources)] as NlSourceId[];
+}
+
+/** CBS's table and PDOK's location server, for the places (`etl:places --country nl`). */
+export function nlPlacesUrls(env: NodeJS.ProcessEnv): { table: string; pdok: string } {
+	return {
+		table: env.ETL_NL_PLACES_TABLE || DEFAULT_NL_PLACES_TABLE,
+		pdok: env.ETL_NL_PDOK_URL || DEFAULT_PDOK_URL,
+	};
+}
+
+export function buildNlOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEnv): NlOptions {
+	const approve = flagString(flags, "approve");
+	if (approve !== null && !/^\d+$/.test(approve)) {
+		throw new Error(`--approve needs a run id, got ${approve}`);
+	}
+	const offline = flags.has("offline");
+	const places = nlPlacesUrls(env);
+	return {
+		databaseUrl: resolveDatabaseUrl(env),
+		dryRun: flags.has("dry-run"),
+		approveRunId: approve === null ? null : Number(approve),
+		force: flags.has("force"),
+		sourceDir: flagString(flags, "source-dir") ?? env.ETL_NL_SOURCE_DIR ?? null,
+		offline,
+		sources: parseNlSources(flagString(flags, "sources") ?? env.ETL_NL_SOURCES),
+		apothekenUrl: env.ETL_NL_APOTHEKEN_URL || null,
+		apothekenPageUrl: env.ETL_NL_APOTHEKEN_PAGE_URL || DEFAULT_NL_APOTHEKEN_PAGE_URL,
+		ziekenhuizenUrl: env.ETL_NL_ZIEKENHUIZEN_URL || DEFAULT_NL_ZIEKENHUIZEN_URL,
+		pdokUrl: places.pdok,
+		placesTable: places.table,
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
 		appUrl: offline ? null : env.APP_URL || null,
 		revalidateSecret: env.REVALIDATE_SECRET || null,

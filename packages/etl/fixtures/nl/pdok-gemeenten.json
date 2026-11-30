@@ -1,0 +1,52 @@
+[
+	{
+		"gemeentecode": "0363",
+		"gemeentenaam": "Amsterdam",
+		"centroide_ll": "POINT(4.9041 52.3676)"
+	},
+	{
+		"gemeentecode": "0358",
+		"gemeentenaam": "Aalsmeer",
+		"centroide_ll": "POINT(4.7616 52.2629)"
+	},
+	{
+		"gemeentecode": "0518",
+		"gemeentenaam": "'s-Gravenhage",
+		"centroide_ll": "POINT(4.3007 52.0705)"
+	},
+	{
+		"gemeentecode": "0599",
+		"gemeentenaam": "Rotterdam",
+		"centroide_ll": "POINT(4.4777 51.9244)"
+	},
+	{
+		"gemeentecode": "1992",
+		"gemeentenaam": "Voorne aan Zee",
+		"centroide_ll": "POINT(4.1308 51.8308)"
+	},
+	{
+		"gemeentecode": "0344",
+		"gemeentenaam": "Utrecht",
+		"centroide_ll": "POINT(5.1214 52.0907)"
+	},
+	{
+		"gemeentecode": "0664",
+		"gemeentenaam": "Goes",
+		"centroide_ll": "POINT(3.889 51.5045)"
+	},
+	{
+		"gemeentecode": "0935",
+		"gemeentenaam": "Maastricht",
+		"centroide_ll": "POINT(5.6909 50.8514)"
+	},
+	{
+		"gemeentecode": "1900",
+		"gemeentenaam": "Súdwest-Fryslân",
+		"centroide_ll": "POINT(5.5155 53.0233)"
+	},
+	{
+		"gemeentecode": "0080",
+		"gemeentenaam": "Leeuwarden",
+		"centroide_ll": "POINT(5.7999 53.2012)"
+	}
+]

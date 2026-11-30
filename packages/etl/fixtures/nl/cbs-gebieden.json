@@ -1,0 +1,85 @@
+{
+	"odata.metadata": "https://opendata.cbs.nl/ODataApi/OData/86247NED/$metadata#Cbs.OData.WebAPI.TypedDataSet",
+	"value": [
+		{
+			"ID": 0,
+			"RegioS": "GM0363    ",
+			"Naam_2": "Amsterdam                                         ",
+			"Code_28": "PV27      ",
+			"Naam_29": "Noord-Holland                                     ",
+			"Inwonertal_56": 931298
+		},
+		{
+			"ID": 1,
+			"RegioS": "GM0358    ",
+			"Naam_2": "Aalsmeer                                          ",
+			"Code_28": "PV27      ",
+			"Naam_29": "Noord-Holland                                     ",
+			"Inwonertal_56": 33317
+		},
+		{
+			"ID": 2,
+			"RegioS": "GM0518    ",
+			"Naam_2": "'s-Gravenhage                                     ",
+			"Code_28": "PV28      ",
+			"Naam_29": "Zuid-Holland                                      ",
+			"Inwonertal_56": 566221
+		},
+		{
+			"ID": 3,
+			"RegioS": "GM0599    ",
+			"Naam_2": "Rotterdam                                         ",
+			"Code_28": "PV28      ",
+			"Naam_29": "Zuid-Holland                                      ",
+			"Inwonertal_56": 670610
+		},
+		{
+			"ID": 4,
+			"RegioS": "GM1992    ",
+			"Naam_2": "Voorne aan Zee                                    ",
+			"Code_28": "PV28      ",
+			"Naam_29": "Zuid-Holland                                      ",
+			"Inwonertal_56": 71260
+		},
+		{
+			"ID": 5,
+			"RegioS": "GM0344    ",
+			"Naam_2": "Utrecht                                           ",
+			"Code_28": "PV26      ",
+			"Naam_29": "Utrecht                                           ",
+			"Inwonertal_56": 374238
+		},
+		{
+			"ID": 6,
+			"RegioS": "GM0664    ",
+			"Naam_2": "Goes                                              ",
+			"Code_28": "PV29      ",
+			"Naam_29": "Zeeland                                           ",
+			"Inwonertal_56": 39236
+		},
+		{
+			"ID": 7,
+			"RegioS": "GM0935    ",
+			"Naam_2": "Maastricht                                        ",
+			"Code_28": "PV31      ",
+			"Naam_29": "Limburg                                           ",
+			"Inwonertal_56": 122723
+		},
+		{
+			"ID": 8,
+			"RegioS": "GM1900    ",
+			"Naam_2": "Súdwest-Fryslân                                   ",
+			"Code_28": "PV21      ",
+			"Naam_29": "Fryslân                                           ",
+			"Inwonertal_56": 92120
+		},
+		{
+			"ID": 9,
+			"RegioS": "GM0080    ",
+			"Naam_2": "Leeuwarden                                        ",
+			"Code_28": "PV21      ",
+			"Naam_29": "Fryslân                                           ",
+			"Inwonertal_56": 127052
+		}
+	]
+}
