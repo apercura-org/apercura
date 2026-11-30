@@ -1808,6 +1808,15 @@
 					"Aby ograniczyć nadużycia, adresy IP są przekształcane funkcją z kluczem przed zliczeniem i nigdy nie są zapisywane w postaci jawnej; sesje placówek zapisują skrócony adres IP. Wyświetlenia przejętych stron są liczone bez plików cookie i identyfikatorów, a widzi je tylko posiadacz strony."
 				]
 			},
+			"audience": {
+				"heading": "Pomiar ruchu w serwisie",
+				"body": [
+					"Aby poznać sposób korzystania z serwisu i go ulepszać, usługodawca mierzy odwiedziny za pomocą Umami, otwartego oprogramowania, które uruchamia na własnym serwerze: żadna strona trzecia nie otrzymuje tych danych, a Twoja przeglądarka łączy się wyłącznie z tym serwisem. Mierzone są: odwiedzona strona bez parametrów adresu (to, czego szukasz, nigdy nie jest przesyłane), serwis, z którego przychodzisz (tylko jego domena), rozmiar ekranu i język przeglądarki, a także kilka anonimowych zdarzeń: wysłane wyszukiwanie (tylko informacja, czy podano specjalizację i miejsce), rodzaj wybranej podpowiedzi, kliknięcie przycisku połączenia, rozpoczęcie rezerwacji, zmiana kraju, nieznaleziona strona.",
+					"Nigdy nie są mierzone: strefa specjalistów, strona wizyty, strony konta ani nic, co mogłoby zidentyfikować pacjenta. Nie są używane żadne pliki cookie i nic nie jest przechowywane na Twoim urządzeniu. Twój adres IP jest skracany (usuwana jest jego ostatnia część), zanim opuści serwer serwisu; służy wyłącznie do oszacowania kraju i miasta oraz do odróżnienia odwiedzin w obrębie tego samego miesiąca i nigdy nie jest przechowywany. Wyniki to zbiorcze statystyki: nigdy nie są łączone z innymi danymi, nigdy nie służą do śledzenia kogokolwiek między serwisami i nigdy nie są nikomu udostępniane.",
+					"Ten pomiar zaprojektowano tak, aby nie wymagał zgody: prowadzi go wyłącznie usługodawca, jest ściśle ograniczony do tworzenia statystyk odwiedzin, nie używa plików cookie, niczego nie zapisuje na Twoim urządzeniu i nie obejmuje śledzenia między serwisami. Podstawa prawna: prawnie uzasadniony interes usługodawcy polegający na poznaniu sposobu korzystania z usługi. Okres przechowywania: 25 miesięcy, po których dane są usuwane.",
+					"Aby zrezygnować z pomiaru, włącz w przeglądarce Global Privacy Control lub Do Not Track: wtedy nic nie jest wysyłane. Możesz też w każdej chwili wnieść sprzeciw, pisząc na adres kontaktowy podany na tej stronie."
+				]
+			},
 			"recipients": {
 				"heading": "Odbiorcy i podmioty przetwarzające",
 				"body": [

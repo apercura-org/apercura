@@ -1279,6 +1279,15 @@
 					"For å begrense misbruk omdannes IP-adresser med en nøkkelbasert funksjon før de telles, og lagres aldri som de er; virksomhetenes økter registrerer en avkortet IP-adresse. Visninger av overtatte sider telles uten informasjonskapsel eller identifikator, og bare sidens innehaver ser dem."
 				]
 			},
+			"audience": {
+				"heading": "Besøksmåling",
+				"body": [
+					"For å forstå hvordan nettstedet brukes og kunne forbedre det, måles besøk med Umami, programvare med åpen kildekode som tjenesteyteren drifter på sin egen server: ingen tredjepart mottar dataene, og nettleseren din kommuniserer bare med dette nettstedet. Dette måles: siden som besøkes, uten parameterne i adressen (det du søker etter, sendes aldri), nettstedet du kom fra (bare domenet), skjermstørrelsen og nettleserens språk, samt noen få anonyme hendelser: et sendt søk (bare om en spesialitet og et sted ble oppgitt), typen forslag som ble valgt, et klikk på en ringeknapp, starten på en bestilling, et bytte av land, en side som ikke ble funnet.",
+					"Dette måles aldri: området for helsepersonell, timebestillingssiden, kontosidene eller noe som kan identifisere en pasient. Ingen informasjonskapsel settes, og ingenting lagres på enheten din. IP-adressen din avkortes (den siste delen fjernes) før den forlater nettstedets server; den brukes bare til å anslå land og by og til å skille besøk fra hverandre innenfor samme måned, og lagres aldri. Resultatene er aggregert statistikk: den kobles aldri sammen med andre data, brukes aldri til å følge noen fra ett nettsted til et annet og deles aldri med andre.",
+					"Målingen er utformet slik at den ikke krever samtykke: den utføres bare av tjenesteyteren, er strengt begrenset til å lage besøksstatistikk, bruker ingen informasjonskapsler, lagrer ingenting på enheten din og innebærer ingen sporing fra ett nettsted til et annet. Behandlingsgrunnlag: tjenesteyterens berettigede interesse i å vite hvordan tjenesten brukes. Lagringstid: 25 måneder, deretter slettes dataene.",
+					"Vil du ikke bli målt, slår du på Global Privacy Control eller Do Not Track i nettleseren din: da sendes ingenting i det hele tatt. Du kan også når som helst protestere ved å skrive til kontaktadressen som er oppgitt på denne siden."
+				]
+			},
 			"recipients": {
 				"heading": "Mottakere og databehandlere",
 				"body": [

@@ -1,6 +1,7 @@
 import type { Viewport } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
+import { AudienceScript } from "~/components/audience-script";
 import { SkipLink } from "~/components/skip-link";
 import { INTERNATIONAL_LOCALE } from "~/lib/markets";
 import { SITE_VIEWPORT } from "~/lib/seo";
@@ -27,6 +28,8 @@ export default async function InternationalLayout({ children }: { children: Reac
 			<head>
 				{/* Applies the stored colour theme before the first paint (~/lib/theme). */}
 				<script src="/theme.js" />
+				{/* The audience measurement, when it is on (~/lib/audience). */}
+				<AudienceScript />
 			</head>
 			<body className="flex min-h-dvh flex-col">
 				<SkipLink label={t("skipLink")} />

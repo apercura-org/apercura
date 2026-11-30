@@ -1792,6 +1792,15 @@
 					"Abychom omezili zneužití, IP adresy před započítáním převádíme klíčovanou funkcí a nikdy je jako takové neukládáme; relace zařízení zaznamenávají zkrácenou IP adresu. Zobrazení převzatých stránek počítáme bez cookies a bez identifikátoru a vidí je jen držitel stránky."
 				]
 			},
+			"audience": {
+				"heading": "Měření návštěvnosti",
+				"body": [
+					"Abychom porozuměli tomu, jak se web používá, a mohli jej zlepšovat, měříme návštěvy pomocí Umami, open-source softwaru, který provozovatel hostuje na vlastním serveru: žádná třetí strana data nedostává a váš prohlížeč komunikuje pouze s tímto webem. Měří se: navštívená stránka bez parametrů v adrese (to, co hledáte, se nikdy neodesílá), web, ze kterého přicházíte (pouze jeho doména), velikost obrazovky a jazyk prohlížeče a několik anonymních událostí: odeslané vyhledávání (pouze to, zda byla zadána specializace a místo), typ zvoleného návrhu, kliknutí na tlačítko volání, zahájení rezervace, změna země, nenalezená stránka.",
+					"Nikdy se neměří: sekce pro zdravotníky, stránka rezervace termínu, stránky účtu ani nic, co by mohlo identifikovat pacienta. Nepoužívají se žádné cookies a do vašeho zařízení se nic neukládá. Vaše IP adresa je zkrácena (odstraní se její poslední část) dříve, než opustí server webu; slouží pouze k odhadu země a města a k rozlišení návštěv v rámci téhož měsíce a nikdy se neukládá. Výsledkem jsou souhrnné statistiky: nikdy se nepropojují s jinými daty, nikdy se nepoužívají ke sledování kohokoli napříč weby a nikdy se nikomu nepředávají.",
+					"Toto měření je navrženo tak, aby nevyžadovalo souhlas: provádí je pouze provozovatel, je přísně omezeno na tvorbu statistik návštěvnosti, nepoužívá cookies, nic neukládá do vašeho zařízení a nesleduje nikoho napříč weby. Právní základ: oprávněný zájem provozovatele vědět, jak se služba používá. Doba uchování: 25 měsíců, poté se data vymažou.",
+					"Pokud si měření nepřejete, zapněte v prohlížeči Global Privacy Control nebo Do Not Track: pak se neodesílá vůbec nic. Proti měření můžete také kdykoli vznést námitku tím, že napíšete na kontaktní adresu uvedenou na této stránce."
+				]
+			},
 			"recipients": {
 				"heading": "Příjemci a zpracovatelé",
 				"body": [

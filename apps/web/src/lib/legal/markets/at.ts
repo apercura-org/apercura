@@ -3,6 +3,7 @@ import type { MarketLegal } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
 import { getImportStatus } from "~/server/queries/registry";
 import {
+	audienceSection,
 	contactFacts,
 	controllerFacts,
 	dataSection,
@@ -78,6 +79,7 @@ export const austriaLegal: MarketLegal = {
 				{ id: "konten", prose: "accounts" },
 				{ id: "anliegen", prose: "requests" },
 				{ id: "technik", prose: "technical" },
+				audienceSection("reichweitenmessung"),
 				{ id: "empfaenger", prose: "recipients", blocks: [recipientFacts] },
 				{ id: "uebermittlung", prose: "transfers" },
 				{

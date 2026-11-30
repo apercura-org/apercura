@@ -28,6 +28,7 @@ import { serverEnv } from "~/env";
 import { marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
+import { audienceConfig } from "~/lib/audience";
 import { institutionalMetadata, localeOf } from "~/lib/institutional";
 import {
 	ACCESSIBILITY_STATEMENT_DATE,
@@ -375,6 +376,7 @@ async function Section({
 	Form: FormSlot;
 }) {
 	if (spec.draftOnly && LEGAL_TEXTS_REVIEWED) return null;
+	if (spec.when && !spec.when(ctx)) return null;
 	const content = await prose(spec.prose, ctx);
 	return (
 		<ProseSection id={spec.id} content={content}>
@@ -427,7 +429,10 @@ export async function LegalPage({
 		},
 		format,
 		facts,
-		env: { hdsHost: serverEnv.PUBLIC_HDS_HOST?.trim() || null },
+		env: {
+			hdsHost: serverEnv.PUBLIC_HDS_HOST?.trim() || null,
+			audience: audienceConfig() !== null,
+		},
 		status() {
 			status ??= market.status();
 			return status;

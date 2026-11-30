@@ -5,6 +5,7 @@ import { LINKS } from "~/lib/links";
 import { polishAttribution, RPWDL_SOURCE_ID } from "~/lib/market";
 import { getImportStatus } from "~/server/queries/registry";
 import {
+	audienceSection,
 	contactFacts,
 	controllerFacts,
 	dataSection,
@@ -117,6 +118,7 @@ export const polandLegal: MarketLegal = {
 				{ id: "accounts", prose: "accounts" },
 				{ id: "requests", prose: "requests" },
 				{ id: "technical", prose: "technical" },
+				audienceSection(),
 				{ id: "recipients", prose: "recipients", blocks: [recipientFacts] },
 				{ id: "transfers", prose: "transfers" },
 				{ id: "automated", prose: "automated" },

@@ -1,0 +1,136 @@
+# Apercura's monitoring tools, for a small server of their own (1 to 2 GB of RAM), apart from
+# production: nothing here holds patient data, and a monitoring tool that falls over takes
+# nothing of the site with it. See docs/monitoring.md.
+#
+# Each tool is a block of services with its own database and volumes; Coolify deploys the
+# file as a Docker Compose resource (base directory /docker) and routes each public service to
+# its domain. Kept within what Coolify reads: only ${VAR}, ${VAR:-default} and ${VAR:?message},
+# no single-file bind mount, paths relative to this directory.
+
+services:
+  # --- Umami: audience measurement (cookieless, first party) -------------------------------
+  #
+  # The app's `/api/pulse` forwards filtered page views and events to `umami` (POST /api/send);
+  # browsers never reach it. Its dashboard is the only page served to people: route
+  # `stats.<domain>` to port 3000. Its PostgreSQL keeps 25 months of data (`umami-retention`).
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.0
+    restart: unless-stopped
+    depends_on:
+      umami-db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:?set UMAMI_DB_PASSWORD}@umami-db:5432/umami
+      # Signs Umami's sessions and collection tokens: `openssl rand -base64 32`.
+      APP_SECRET: ${UMAMI_APP_SECRET:?set UMAMI_APP_SECRET (openssl rand -base64 32)}
+      # No call home: no telemetry, no update check.
+      DISABLE_TELEMETRY: "1"
+      DISABLE_UPDATES: "1"
+      # The salt of the visitors' session hash changes every month (Umami's default, said here):
+      # nothing links a visitor's months. `day` would count a visitor again every day.
+      SALT_ROTATION: ${UMAMI_SALT_ROTATION:-month}
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/heartbeat || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: "1.0"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  umami-db:
+    image: postgres:17.7-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:?set UMAMI_DB_PASSWORD}
+    # Sized for a small server: a few hundred MB of shared buffers would be wasted here.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=64MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - max_connections=30
+    volumes:
+      - umami-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+          cpus: "0.5"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  # Deletes what is older than UMAMI_RETENTION_MONTHS (25 by default, the CNIL's ceiling for
+  # an audience measurement exempt from consent), once at start and then every day. Umami has
+  # no retention setting of its own.
+  umami-retention:
+    image: postgres:17.7-alpine
+    restart: unless-stopped
+    depends_on:
+      umami-db:
+        condition: service_healthy
+    environment:
+      PGHOST: umami-db
+      PGUSER: umami
+      PGDATABASE: umami
+      PGPASSWORD: ${UMAMI_DB_PASSWORD:?set UMAMI_DB_PASSWORD}
+      RETENTION_MONTHS: ${UMAMI_RETENTION_MONTHS:-25}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        case "$$RETENTION_MONTHS" in ''|*[!0-9]*) echo "RETENTION_MONTHS must be a number"; exit 1;; esac
+        while true; do
+          until psql -XqtAc "select to_regclass('public.website_event') is not null" | grep -q t; do
+            echo "waiting for Umami's tables"; sleep 60
+          done
+          psql -X -v ON_ERROR_STOP=1 -v months="$$RETENTION_MONTHS" <<'SQL'
+        \set cutoff 'now() - make_interval(months => ' :months ')'
+        begin;
+        delete from event_data where created_at < :cutoff;
+        delete from session_data where created_at < :cutoff;
+        delete from revenue where created_at < :cutoff;
+        delete from website_event where created_at < :cutoff;
+        delete from session_link where created_at < :cutoff;
+        delete from session s where s.created_at < :cutoff
+          and not exists (select 1 from website_event e where e.session_id = s.session_id);
+        commit;
+        SQL
+          echo "retention: removed what is older than $$RETENTION_MONTHS months"
+          sleep 86400
+        done
+    deploy:
+      resources:
+        limits:
+          memory: 64m
+          cpus: "0.25"
+    logging:
+      driver: json-file
+      options:
+        max-size: 1m
+        max-file: "2"
+
+volumes:
+  umami-db:
