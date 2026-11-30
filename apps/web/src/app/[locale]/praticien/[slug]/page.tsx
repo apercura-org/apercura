@@ -5,6 +5,8 @@ import {
 	eeKindSlugOf,
 	esKindSlugOf,
 	fiKindSlugOf,
+	hrKindSlugOf,
+	isHrFacilityProfession,
 	nlKindSlugOf,
 	noKindSlugOf,
 	seKindSlugOf,
@@ -185,13 +187,16 @@ export default async function PractitionerPage({ params }: Props) {
 	const labels = await getTaxonomyLabels(locale);
 
 	const { payload } = page;
+	// A Croatian institution of HZZO's lists (not a doctor): its locations are its own premises.
+	const institution = payload.country === "HR" && isHrFacilityProfession(payload.professionCode);
 	const gender = genderOf(payload.civilityCode);
 	const name = labels.personName(payload);
 	const content = ownerContentOf(payload, photoUrl);
 	const professionSlug = payload.listingSlug ?? "";
 	// A Spanish centre's, German facility's, Estonian provider's, Norwegian establishment's,
-	// Cypriot, Swedish or Dutch facility's kind has a singular label of its own ("Consultorio local",
-	// "Reha-Klinik", "Perearstikeskus", "Legekontor", "Φαρμακείο", "Öppenvårdsapotek").
+	// Cypriot, Swedish or Dutch facility's, or Croatian institution's kind has a singular label of
+	// its own ("Consultorio local", "Reha-Klinik", "Perearstikeskus", "Legekontor", "Φαρμακείο",
+	// "Öppenvårdsapotek", "Poliklinika").
 	const professionLabel =
 		labels.profession(
 			esKindSlugOf(payload.professionCode) ??
@@ -202,6 +207,7 @@ export default async function PractitionerPage({ params }: Props) {
 				cyKindSlugOf(payload.professionCode) ??
 				seKindSlugOf(payload.professionCode) ??
 				nlKindSlugOf(payload.professionCode) ??
+				hrKindSlugOf(payload.professionCode) ??
 				professionSlugOf(payload.professionCode),
 			gender,
 		) ?? t("unknownProfession");
@@ -212,9 +218,12 @@ export default async function PractitionerPage({ params }: Props) {
 	// The owner may hide the practice's phone from the page.
 	const sites = siteViews(payload)
 		.map((site) => (content.showPhone ? site : { ...site, phone: null }))
-		// A practice's or facility's own address is the place of care: its card carries its name.
+		// A practice's or facility's own address is the place of care: its card carries its name, at
+		// each of a Croatian institution's locations.
 		.map((site, index) =>
-			listsPractices(payload.country) && index === 0 && !site.name ? { ...site, name } : site,
+			((listsPractices(payload.country) && index === 0) || institution) && !site.name
+				? { ...site, name }
+				: site,
 		);
 	const plan = actionPlan(sites);
 	const claimed = payload.claimStatus === "claimed";
@@ -383,9 +392,10 @@ export default async function PractitionerPage({ params }: Props) {
 									locale={locale}
 									showMap={index === 0}
 									labels={{
-										kind: labels.practiceKind(site.practiceKind),
-										mode: labels.mode(site.modeCode),
+										kind: institution ? null : labels.practiceKind(site.practiceKind),
+										mode: institution ? null : labels.mode(site.modeCode),
 									}}
+									premises={institution}
 									slovenian={
 										slovenian
 											? slovenianActivitiesAt(payload.activities, site.site.id, slovenianDates)

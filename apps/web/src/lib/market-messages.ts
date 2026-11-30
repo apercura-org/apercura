@@ -9,7 +9,7 @@ import {
 	allEsTaxonomySlugs,
 	allFiTaxonomySlugs,
 	allGbListingSlugs,
-	allHrListingSlugs,
+	allHrTaxonomySlugs,
 	allIeListingSlugs,
 	allItListingSlugs,
 	allListingSlugs,
@@ -56,7 +56,8 @@ const MARKET_SLUGS: Readonly<Record<MarketCountry, ReadonlySet<string>>> = {
 	// Sweden names its kinds of facility by keys of their own too (`oppenvardsapotek`, `vardcentral`).
 	SE: allSeTaxonomySlugs(),
 	MT: allMtListingSlugs(),
-	HR: allHrListingSlugs(),
+	// Croatia names its kinds of institution in the singular (`poliklinika`, `laboratorij`).
+	HR: allHrTaxonomySlugs(),
 	// The Netherlands names its kinds of place by keys of their own (`apotheekvestiging`).
 	NL: allNlTaxonomySlugs(),
 	BE: allBeListingSlugs(),

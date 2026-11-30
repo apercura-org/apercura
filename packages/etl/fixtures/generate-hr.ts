@@ -15,7 +15,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { writeXlsx } from "../src/lib/xlsx";
+import { writeXlsx, writeXlsxSheets } from "../src/lib/xlsx";
 
 export const HR_FIXTURES = join(import.meta.dirname, "hr");
 
@@ -422,18 +422,432 @@ ${item("Popis doktora ugovorenih u djelatnosti zdravstvene zaštite predškolske
 ${item("Popis doktora ugovorenih u djelatnosti zdravstvene zaštite žena", "/sites/default/files/web_gin_102026.xlsx")}
 ${item("Popis doktora ugovorenih u djelatnosti dentalne zdravstvene zaštite (polivalentne)", "/sites/default/files/web_dent_102026.xlsx")}
 ${item("Mreža javne zdravstvene službe u djelatnosti opće obiteljske medicine", "/sites/default/files/Mreza_opca_31.10.2026.xlsx")}
+${item("Popis ugovorenih zdravstvenih njega u RH", "/sites/default/files/_Popis%20ugovorenih%20zdravstvenih%20njega%20u%20RH_102026.xlsx")}
+${item("Popis ugovorene laboratorijske dijagnostike na primarnoj razini zdravstvene zaštite", "/sites/default/files/Popis%20ugovorenih%20laboratorija%20PZZ-a%20u%20RH_102026.xlsx")}
 ${item("Popis ugovorenih ljekarni u RH", "/sites/default/files/inline-files/Popis%20ugovorenih%20ljekarni%20u%20RH_1.xls")}
+${item("Postelje, specijalističke ordinacije, dijagnostičke jedinice, mjesta dnevne bolnice - veljača 2026.", "/sites/default/files/Postelje%2C%20specijalisti%C4%8Dke%20ordinacije.xlsx")}
+${item("Ugovoreni sadržaji izvanbolničke specijalističko-konzilijarne zdravstvene zaštite s adresama - listopad 2026.", "/sites/default/files/Ugovoreni%20sadr%C5%BEaji%20izvanbolni%C4%8Dke%20specijalisti%C4%8Dko-konzilijarne%20zdravstvene%20za%C5%A1tite%20s%20adresama%20-%20listopad%202026._2.xlsx")}
 </ul></main></body></html>
 `;
 }
 
+/**
+ * Towns the institutions' fillers are spread over, with the insurer's office for each (the
+ * outpatient list names the office without `PU`).
+ */
+const FILLER_TOWNS: readonly [string, string][] = [
+	["Bjelovar", "Bjelovar"],
+	["Split", "Split"],
+	["Rijeka", "Rijeka"],
+	["Osijek", "Osijek"],
+	["Zadar", "Zadar"],
+	["Pula", "Pazin"],
+	["Varaždin", "Varaždin"],
+	["Karlovac", "Karlovac"],
+];
+
+const FILLER_TOWN = (index: number) =>
+	FILLER_TOWNS[index % FILLER_TOWNS.length] ?? ["Split", "Split"];
+
+/** A row of the outpatient list's sheets, cell by cell as the workbook holds them. */
+export type HrFixtureOutpatientRow = readonly string[];
+
+export type HrInstitutionFixtureOptions = {
+	/** Institution codes left out of every list of institutions (one that closed). */
+	without?: readonly string[];
+};
+
+const keep = (options: HrInstitutionFixtureOptions) => {
+	const without = new Set(options.without ?? []);
+	return (row: readonly string[], codeColumn: number) => !without.has(row[codeColumn] ?? "");
+};
+
+const OUTPATIENT_HEADER = [
+	"Regionalni ured",
+	"Područni ured",
+	"tip",
+	"Šifra ustanove/ privatne prakse",
+	"Ustanova/privatna praksa",
+	"Lokacija rada",
+	"Ulica i kućni broj",
+	"Šifra djelatnosti",
+	"Djelatnost",
+	"Broj ugovorenih ordinacija",
+	"Napomena",
+];
+
+/**
+ * The outpatient specialist list's three sheets. Hand-written institutions first (codes
+ * 555100001–555100009): a polyclinic in two towns, a specialist's private practice named after
+ * its (made-up) doctor with the list's footnote mark, a health centre whose row names two towns
+ * with an address each (split), a health centre whose row names two towns without telling their
+ * addresses apart (quarantined), a public health institute, a row without a code (quarantined),
+ * then fillers above the guards' floor (240 polyclinics) and the list's notes.
+ */
+export function outpatientSheets(options: HrInstitutionFixtureOptions = {}) {
+	const kept = keep(options);
+	const specialist: string[][] = [
+		[
+			"Split",
+			"Split",
+			"pol",
+			"555100001",
+			"Poliklinika Primjer",
+			"Split",
+			"Ogledna obala 3",
+			"2500000",
+			"radiologija",
+			"2",
+			"",
+		],
+		[
+			"Rijeka",
+			"Rijeka",
+			"pol",
+			"555100001",
+			"Poliklinika Primjer",
+			"Rijeka",
+			"Ogledni put 5",
+			"2410000",
+			"oftalmologija",
+			"1",
+			"",
+		],
+		[
+			"Zagreb",
+			"Bjelovar",
+			"ppv",
+			"555100002",
+			"Specijalistička ordinacija dentalne medicine za ortodonciju Ana Uzorak, dr. med. dent.",
+			"Bjelovar",
+			"Primjerna ulica 10",
+			"2310000",
+			"ortodoncija20",
+			"1",
+			"pogledati napomenu na kraju tablice",
+		],
+		[
+			"Zagreb",
+			"Bjelovar",
+			"dz",
+			"555100003",
+			"Dom zdravlja Primjer",
+			"Bjelovar, Grubišno Polje",
+			"Primjerna ulica 8, Bjelovar; Uzorna ulica 1, Grubišno Polje",
+			"2050000",
+			"fizikalna medicina i rehabilitacija",
+			"2",
+			"",
+		],
+		[
+			"Split",
+			"Split",
+			"dz",
+			"555100004",
+			"Dom zdravlja Uzorak",
+			"Split, Zadar",
+			"Ogledna 1, Ogledna 2",
+			"2400000",
+			"interna medicina",
+			"1",
+			"",
+		],
+		[
+			"Osijek",
+			"Osijek",
+			"zjz",
+			"555100005",
+			'"Zavod za javno zdravstvo Primjer"',
+			"Osijek",
+			"Uzorna 8",
+			"2540000",
+			"mikrobiologija s parazitologijom",
+			"3.5",
+			"",
+		],
+		[
+			"Osijek",
+			"Osijek",
+			"dz",
+			"",
+			"Dom zdravlja bez šifre",
+			"Osijek",
+			"Uzorna 9",
+			"2400000",
+			"interna medicina",
+			"1",
+			"",
+		],
+		...Array.from({ length: 240 }, (_, index) => {
+			const [town, office] = FILLER_TOWN(index);
+			return [
+				"Zagreb",
+				office,
+				index % 2 === 0 ? "pol" : "ppv",
+				String(555110000 + index),
+				`Poliklinika Uzorak ${index + 1}`,
+				town,
+				`Primjerna ulica ${index + 1}`,
+				"2400000",
+				"interna medicina",
+				"1",
+				"",
+			];
+		}),
+	];
+	const diagnostics: string[][] = [
+		[
+			"Split",
+			"Split",
+			"pol",
+			"555100001",
+			"Poliklinika Primjer",
+			"Split",
+			"Ogledna obala 3",
+			"2500000",
+			"radiologija (MR)",
+			"MG001",
+			"MR po anatomskoj regiji",
+		],
+	];
+	const physiotherapy: string[][] = [
+		[
+			"Zagreb",
+			"Bjelovar",
+			"ftu",
+			"555100006",
+			'Ustanova za zdravstvenu njegu u kući "Primjer"',
+			"Bjelovar, Grubišno Polje",
+			"ftk001,002",
+			"2050200",
+			"fizikalna terapija u kući",
+			"2",
+		],
+		[
+			"Split",
+			"Split",
+			"ftpp",
+			"555100007",
+			"Privatna praksa fizikalne terapije Petra Ogledić, fizioterapeut",
+			"Split",
+			"ftk090",
+			"2050200",
+			"fizikalna terapija u kući",
+			"1",
+		],
+	];
+	const notes = [
+		["ortodoncija20 ugovorni partner za osigurane osobe s područja Primjerne županije"],
+		["*Ugovoreni sadržaji prikazani su prema stanju na dan 31. listopada 2026."],
+	];
+	return [
+		{
+			name: "izvanbolnički skzz",
+			rows: [OUTPATIENT_HEADER, [], [], ...specialist.filter((row) => kept(row, 3)), [], ...notes],
+		},
+		{
+			name: "dijagnostika MR, CT, UZV",
+			rows: [
+				[...OUTPATIENT_HEADER.slice(0, 9), "Šifra DTP", "Naziv DTP"],
+				[],
+				[],
+				...diagnostics.filter((row) => kept(row, 3)),
+			],
+		},
+		{
+			name: "fizikalna u kući",
+			rows: [
+				[
+					...OUTPATIENT_HEADER.slice(0, 6),
+					"Šifra lokacije",
+					"Šifra djelatnosti",
+					"Djelatnost",
+					"Broj ugovorenih fizioterapeuta",
+				],
+				[],
+				[],
+				...physiotherapy.filter((row) => kept(row, 3)),
+			],
+		},
+	];
+}
+
+/** The outpatient specialist list's workbook. */
+export function outpatientWorkbook(options: HrInstitutionFixtureOptions = {}): Buffer {
+	return writeXlsxSheets(outpatientSheets(options), { deflate: true });
+}
+
+/**
+ * The list of contracted home nursing: one row per provider and municipality it serves, a total
+ * per provider, the list's total. Two hand-written providers (555200001, named after its made-up
+ * nurse; 555200002, a health centre), then 110 fillers serving two towns each.
+ */
+export function nursingRows(options: HrInstitutionFixtureOptions = {}): string[][] {
+	const kept = keep(options);
+	const provider = (
+		code: string,
+		name: string,
+		status: string,
+		seat: [string, string, string, string, string],
+		areas: readonly [string, string][],
+	) => [
+		...areas.map(([area, county]) => [
+			"PU Bjelovar",
+			code,
+			name,
+			status,
+			"Privatno",
+			...seat,
+			area,
+			county,
+			"1",
+		]),
+		[
+			"PU Bjelovar",
+			code,
+			`${name} UKUPNO`,
+			status,
+			"Privatno",
+			...seat,
+			"",
+			"",
+			String(areas.length),
+		],
+	];
+	const rows = [
+		...provider(
+			"555200001",
+			"Z.nj.Uzorak Ana",
+			"UST",
+			["43000", "BJELOVAR", "BJELOVAR", "PRIMJERNA ULICA", "5"],
+			[
+				["BJELOVAR", "ŽUPANIJA BJELOVARSKO-BILOGORSKA"],
+				["GRUBIŠNO POLJE", "ŽUPANIJA BJELOVARSKO-BILOGORSKA"],
+			],
+		),
+		...provider(
+			"555200002",
+			"DOM ZDRAVLJA PRIMJER",
+			"DZ",
+			["43293", "VELIKI ZDENCI", "VELIKI ZDENCI", "UZORNA ULICA", "BB"],
+			[["GRUBIŠNO POLJE", "ŽUPANIJA BJELOVARSKO-BILOGORSKA"]],
+		),
+		...Array.from({ length: 110 }, (_, index) =>
+			provider(
+				String(555210000 + index),
+				`UST.ZA ZDR.NJEGU PRIMJER ${index + 1}`,
+				"UST",
+				["43000", "BJELOVAR", "BJELOVAR", "OGLEDNA ULICA", String(index + 1)],
+				[
+					["BJELOVAR", "ŽUPANIJA BJELOVARSKO-BILOGORSKA"],
+					["GRUBIŠNO POLJE", "ŽUPANIJA BJELOVARSKO-BILOGORSKA"],
+				],
+			),
+		).flat(),
+	].filter((row) => kept(row, 1));
+	return [
+		[],
+		[
+			"Područni ured  ustanove/pp",
+			"Šifra ustanove/  privatne prakse",
+			"Naziv ustanove/privatne prakse",
+			"Status                       (DZ/ UST/  PP)",
+			"Vlasništvo\r\n(Državno / Privatno /\r\nŽupanijsko )",
+			"Adresa sjedišta ustanove / privatne prakse",
+			"",
+			"",
+			"",
+			"",
+			"Općina / grad sukladno Mreži na području kojeg se obavlja zdravstvena njega",
+			"Županija na području koje se obavlja zdravstvena njega ",
+			"Broj ugovorenih medicinskih sestara ",
+		],
+		["", "", "", "", "", "HPT broj", "HPT naziv", "Naselje", "Ulica", "Kućni broj"],
+		...rows,
+		["", "", "SVEUKUPNO", "", "", "", "", "", "", "", "", "", "999"],
+	];
+}
+
+/** The list of contracted primary-care laboratories: two hand-written ones, then 45 fillers. */
+export function laboratoryRows(options: HrInstitutionFixtureOptions = {}): string[][] {
+	const kept = keep(options);
+	return [
+		[
+			"POPIS UGOVORENIH MEDICINSKO-BIOKEMIJSKIH LABORATORIJA NA PRIMARNOJ RAZINI ZDRAVSTVENE ZAŠTITE",
+		],
+		[
+			"Područni ured",
+			"Šifra ustanove/  laboratorija privatne prakse",
+			"Naziv ustanove/ laboratorija privatne prakse",
+			"Adresa laboratorija",
+			"",
+			"",
+			"",
+			"Tip laboratorija ",
+		],
+		["", "", "", "Naselje", "Općina", "Ulica", "Kućni broj"],
+		...[
+			[
+				"PU Bjelovar",
+				"555300001",
+				"MED.BIO.LAB.DZ PRIMJER",
+				"BJELOVAR",
+				"BJELOVAR",
+				"PRIMJERNA ULICA",
+				"8",
+				"DOM ZDRAVLJA",
+			],
+			[
+				"PU Split",
+				"555300002",
+				"Med.lab.Uzorak Petra",
+				"SPLIT",
+				"SPLIT",
+				"OGLEDNA OBALA",
+				"13A",
+				"PRIVATNA PRAKSA MEDICINSKO-BIOKEMIJSKI LABORATORIJ",
+			],
+			...Array.from({ length: 45 }, (_, index) => {
+				const [town, office] = FILLER_TOWN(index);
+				return [
+					`PU ${office}`,
+					String(555310000 + index),
+					`MED.BIO.LAB. PRIMJER ${index + 1}`,
+					town.toLocaleUpperCase("hr"),
+					town.toLocaleUpperCase("hr"),
+					"UZORNA ULICA",
+					String(index + 1),
+					"DOM ZDRAVLJA",
+				];
+			}),
+		].filter((row) => kept(row, 1)),
+	];
+}
+
 /** Writes the fixtures to `dir` (by default `fixtures/hr/`). */
-export function writeHrFixtures(dir = HR_FIXTURES, options: HrFixtureOptions = {}) {
+export function writeHrFixtures(
+	dir = HR_FIXTURES,
+	options: HrFixtureOptions = {},
+	institutions: HrInstitutionFixtureOptions = {},
+) {
 	mkdirSync(dir, { recursive: true });
 	const rows = fixtureRows(options);
 	for (const list of ["opca", "ped", "gin", "dent"] as const) {
 		writeFileSync(join(dir, `hzzo-${list}.xlsx`), listWorkbook(list, rows[list]));
 	}
+	writeFileSync(join(dir, "hzzo-skzz.xlsx"), outpatientWorkbook(institutions));
+	writeFileSync(
+		join(dir, "hzzo-njega.xlsx"),
+		writeXlsxSheets([{ name: "NjegaUgovorena_102026", rows: nursingRows(institutions) }], {
+			deflate: true,
+		}),
+	);
+	writeFileSync(
+		join(dir, "hzzo-lab.xlsx"),
+		writeXlsxSheets([{ name: "31.10.2026", rows: laboratoryRows(institutions) }], {
+			deflate: true,
+		}),
+	);
 	writeFileSync(join(dir, "hzzo-ugovoreni.html"), listsPage());
 	writeFileSync(join(dir, "hr-geonames.txt"), geonamesExtract());
 	writeFileSync(join(dir, "hr-postcodes.txt"), postcodesFile());

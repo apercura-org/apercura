@@ -121,11 +121,13 @@ export const CARE_KINDS = {
 	},
 	"nursing-home": { CH: "pflegeheim", IE: "nursing-homes", BE: "woonzorgcentra" },
 	// Outpatient specialist care where a market lists it as one kind (Lithuania's medical centres,
-	// Czechia's specialists whose field has no listing of its own, the Netherlands' outpatient clinics).
+	// Czechia's specialists whose field has no listing of its own, the Netherlands' outpatient
+	// clinics, Croatia's outpatient specialist institutions and practices).
 	"specialist-care": {
 		CZ: "lekar-specialista",
 		LT: "medicinos-centrai",
 		NL: "buitenpolikliniek",
+		HR: "specijalisticka-zastita",
 	},
 	paediatrics: {
 		FR: "pediatre",
@@ -176,6 +178,7 @@ export const CARE_KINDS = {
 		PL: "pielegniarki-i-polozne",
 		LT: "slauga",
 		BE: "thuisverpleging",
+		HR: "zdravstvena-njega-u-kuci",
 	},
 	physiotherapy: {
 		FR: "masseur-kinesitherapeute",
@@ -185,6 +188,7 @@ export const CARE_KINDS = {
 		PL: "rehabilitacja",
 		FI: "kuntoutus",
 		LT: "reabilitacija",
+		HR: "fizikalna-terapija-u-kuci",
 	},
 	psychology: {
 		FR: "psychologue",
@@ -212,6 +216,7 @@ export const CARE_KINDS = {
 		PL: "poradnie-okulistyczne",
 		FI: "sairaalat",
 		LT: "medicinos-centrai",
+		HR: "specijalisticka-zastita",
 	},
 	"ear-nose-throat": {
 		FR: "orl",
@@ -221,6 +226,7 @@ export const CARE_KINDS = {
 		PL: "poradnie-laryngologiczne",
 		FI: "sairaalat",
 		LT: "medicinos-centrai",
+		HR: "specijalisticka-zastita",
 	},
 	dermatology: {
 		FR: "dermatologue",
@@ -229,6 +235,7 @@ export const CARE_KINDS = {
 		ES: "dermatologos",
 		PL: "poradnie-dermatologiczne",
 		LT: "medicinos-centrai",
+		HR: "specijalisticka-zastita",
 	},
 	cardiology: {
 		FR: "cardiologue",
@@ -246,6 +253,7 @@ export const CARE_KINDS = {
 		ES: "neumologos",
 		PL: "poradnie-chorob-pluc",
 		LT: "medicinos-centrai",
+		HR: "specijalisticka-zastita",
 	},
 	gastroenterology: {
 		FR: "gastro-enterologue",
@@ -287,6 +295,7 @@ export const CARE_KINDS = {
 		ES: "nefrologos",
 		PL: "poradnie-nefrologiczne",
 		LT: "medicinos-centrai",
+		HR: "specijalisticka-zastita",
 	},
 	angiology: {
 		FR: "medecin-vasculaire",
@@ -302,6 +311,7 @@ export const CARE_KINDS = {
 		ES: "internistas",
 		PL: "poradnie-chorob-wewnetrznych",
 		LT: "medicinos-centrai",
+		HR: "specijalisticka-zastita",
 	},
 	allergology: {
 		FR: "allergologue",
@@ -317,6 +327,7 @@ export const CARE_KINDS = {
 		ES: "urologos",
 		PL: "poradnie-urologiczne",
 		LT: "medicinos-centrai",
+		HR: "specijalisticka-zastita",
 	},
 	neurology: {
 		FR: "neurologue",
@@ -326,6 +337,7 @@ export const CARE_KINDS = {
 		PL: "poradnie-neurologiczne",
 		FI: "sairaalat",
 		LT: "medicinos-centrai",
+		HR: "specijalisticka-zastita",
 	},
 	psychiatry: {
 		FR: "psychiatre",
@@ -338,6 +350,7 @@ export const CARE_KINDS = {
 		FI: "mielenterveys-ja-paihdepalvelut",
 		LT: "psichikos-sveikatos-centrai",
 		BE: "psychiatrische-ziekenhuizen",
+		HR: "specijalisticka-zastita",
 	},
 	"child-psychiatry": {
 		FR: "pedopsychiatre",
@@ -357,6 +370,7 @@ export const CARE_KINDS = {
 		PL: "poradnie-ortopedyczne",
 		FI: "sairaalat",
 		LT: "medicinos-centrai",
+		HR: "specijalisticka-zastita",
 	},
 	"trauma-surgery": {
 		FR: "chirurgien-orthopediste",
@@ -371,6 +385,7 @@ export const CARE_KINDS = {
 		ES: "cirujanos",
 		PL: "poradnie-chirurgiczne",
 		LT: "medicinos-centrai",
+		HR: "specijalisticka-zastita",
 	},
 	"visceral-surgery": {
 		FR: "chirurgien-visceral",
@@ -416,6 +431,7 @@ export const CARE_KINDS = {
 		FR: "chirurgien-maxillo-facial",
 		AT: "mund-kiefer-gesichtschirurgie",
 		ES: "cirujanos-maxilofaciales",
+		HR: "specijalisticka-zastita",
 	},
 	anaesthesiology: {
 		FR: "anesthesiste-reanimateur",
@@ -431,8 +447,13 @@ export const CARE_KINDS = {
 		PL: "diagnostyka",
 		FI: "laboratoriot-ja-kuvantaminen",
 		LT: "medicinos-centrai",
+		HR: "specijalisticka-zastita",
 	},
-	"nuclear-medicine": { FR: "medecin-nucleaire", AT: "nuklearmedizin" },
+	"nuclear-medicine": {
+		FR: "medecin-nucleaire",
+		AT: "nuklearmedizin",
+		HR: "specijalisticka-zastita",
+	},
 	radiotherapy: { FR: "radiotherapeute", AT: "strahlentherapie" },
 	pathology: { FR: "anatomopathologiste", AT: "pathologie" },
 	"laboratory-medicine": {
@@ -441,6 +462,7 @@ export const CARE_KINDS = {
 		PL: "diagnostyka",
 		FI: "laboratoriot-ja-kuvantaminen",
 		LT: "laboratorijos",
+		HR: "laboratoriji",
 	},
 	genetics: { FR: "geneticien", AT: "medizinische-genetik", CZ: "genetik", ES: "geneticistas" },
 	rehabilitation: {
@@ -451,6 +473,7 @@ export const CARE_KINDS = {
 		PL: "rehabilitacja",
 		FI: "kuntoutus",
 		LT: "reabilitacija",
+		HR: "specijalisticka-zastita",
 	},
 	"occupational-medicine": {
 		FR: "medecin-du-travail",

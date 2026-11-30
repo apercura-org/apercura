@@ -1,5 +1,6 @@
 import { LOCALE_PREFIXES, LOCALES, type Locale } from "~/i18n/locales";
 import { routing } from "~/i18n/routing";
+import { institutionPath } from "~/lib/institution-path";
 import type { SitemapChunk, SitemapMarket } from "~/server/queries/sitemap-sql";
 
 /** XML of sitemaps and sitemap indexes (sitemaps.org 0.9), without changefreq or priority. */
@@ -151,7 +152,8 @@ export function marketPagePath(market: SitemapMarket, path: string): string {
 	if (path === "/") return prefix;
 	const [, first = "", ...rest] = path.split("/");
 	const translated = FIRST_SEGMENTS.get(first)?.[locale] ?? first;
-	return `${prefix}/${[translated, ...rest].join("/")}`;
+	// A Croatian institution's page under its own segment (`/hr/ustanova/…`).
+	return institutionPath(`${prefix}/${[translated, ...rest].join("/")}`);
 }
 
 /** Indexable pages that do not come from the read models, as French paths. */

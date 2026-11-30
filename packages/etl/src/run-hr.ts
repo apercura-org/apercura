@@ -50,12 +50,19 @@ import {
 	markHrMissing,
 	mergeHrActivities,
 	mergeHrPractitioners,
+	mergeHrQualifications,
 	mergeHrSites,
 	stageHr,
 } from "./merge-hr";
 import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
+import {
+	HR_FACILITY_PARSERS,
+	HR_FACILITY_SCHEMES_OF,
+	type HrFacilityParseResult,
+	type HrFacilityRow,
+} from "./sources/hr/facilities";
 import { editionOfUrl, listLinks, parseHzzoList } from "./sources/hr/hzzo";
 import { HrLocatorIndex } from "./sources/hr/locate";
 import {
@@ -68,7 +75,9 @@ import {
 	HR_LIST_SOURCE,
 	HR_SITE_SOURCE,
 	type HrParseResult,
+	type HrRow,
 	type HrSourceId,
+	isHrFacilitySource,
 } from "./sources/hr/types";
 import { SuppressedLines, type SuppressedLinesSummary } from "./suppressions";
 
@@ -115,7 +124,7 @@ type PreviousHrRun = {
 };
 
 /** The insurer's page, read once: the addresses of the lists' workbooks. */
-async function fetchListLinks(pageUrl: string): Promise<Record<HrSourceId, string>> {
+async function fetchListLinks(pageUrl: string): Promise<Partial<Record<HrSourceId, string>>> {
 	const response = await fetch(pageUrl, {
 		headers: { accept: "text/html", "user-agent": USER_AGENT },
 		signal: AbortSignal.timeout(30_000),
@@ -189,7 +198,7 @@ async function runLocked(
 		// 1. Files: the page once, then each list on its own, so one broken link never stops the others.
 		files = await timer.run("fetch sources", async () => {
 			const fetched: SourceFile[] = [];
-			let links: Record<HrSourceId, string> | null = null;
+			let links: Partial<Record<HrSourceId, string>> | null = null;
 			if (!options.sourceDir) {
 				try {
 					links = await fetchListLinks(options.pageUrl);
@@ -203,12 +212,14 @@ async function runLocked(
 			for (const [index, source] of options.sources.entries()) {
 				const key = HR_LIST_SOURCE[source];
 				try {
+					const url = links?.[source];
+					if (links && !url) throw new Error(`the page links no ${source} list`);
 					if (links && index > 0) await sleep(POLITE_PAUSE_MS);
 					const file = options.sourceDir
 						? await inspectLocalFile(key, join(options.sourceDir, HR_SOURCE_FILES[source]), false)
 						: await downloadFile({
 								key,
-								url: links?.[source] ?? "",
+								url: url ?? "",
 								path: join(workDir, HR_SOURCE_FILES[source]),
 								text: false,
 							});
@@ -271,6 +282,7 @@ async function runLocked(
 
 		// 3. Parse and check each list.
 		const results: HrParseResult[] = [];
+		const facilityResults: HrFacilityParseResult[] = [];
 		const sourceStats: Record<string, SourceStats> = {};
 		const quarantineSamples: { source: string; lineNo: number; reason: string }[] = [];
 		const suppressedLines: Record<string, SuppressedLinesSummary[string] | null> = {};
@@ -278,9 +290,12 @@ async function runLocked(
 			for (const file of files) {
 				const source = (Object.entries(HR_LIST_SOURCE).find(([, key]) => key === file.key)?.[0] ??
 					"opca") as HrSourceId;
-				let result: HrParseResult;
+				let result: HrParseResult | HrFacilityParseResult;
 				try {
-					result = await parseHzzoList(source, await readFile(file.path));
+					const archive = await readFile(file.path);
+					result = isHrFacilitySource(source)
+						? await HR_FACILITY_PARSERS[source](archive)
+						: await parseHzzoList(source, archive);
 				} catch (error) {
 					sourceErrors[source] = `parse: ${error instanceof Error ? error.message : String(error)}`;
 					log(`${source}: left out of this run (${sourceErrors[source]})`);
@@ -293,25 +308,49 @@ async function runLocked(
 						? modified.toISOString().slice(0, 10)
 						: null;
 				if (dataDate) file.lastModified = dataDate;
-				// Counted as the list holds them: a suppression never looks like a shrinking list.
-				const people = new Set(result.rows.map((row) => row.nationalId)).size;
+				// Counted as the list holds them: a suppression never looks like a shrinking list. A
+				// list of institutions counts its pages (an institution under its list's scheme).
+				const people = new Set(
+					result.rows.map((row) =>
+						"idScheme" in row ? `${row.idScheme}:${row.nationalId}` : row.nationalId,
+					),
+				).size;
 				const rowCount = result.rows.length;
-				// GDPR objections: the rows of a suppressed doctor are dropped here, before anything is
-				// staged, and so are quarantined samples that name one (#116).
-				const suppressed = await SuppressedLines.load(sql, {
-					country: "HR",
-					idScheme: HR_ID_SCHEME,
-				});
-				result = {
-					...result,
-					rows: result.rows.filter(
-						(row) => !suppressed.skip(source, [row.nationalId], 0, 1, row.source),
-					),
-					quarantined: result.quarantined.filter(
+				// GDPR objections: the rows of a suppressed page are dropped here, before anything is
+				// staged, and so are quarantined samples that name one (#116), under each scheme the
+				// list's pages are keyed by.
+				const schemes = isHrFacilitySource(source)
+					? HR_FACILITY_SCHEMES_OF[source]
+					: ([HR_ID_SCHEME] as const);
+				let summary: SuppressedLinesSummary[string] | null = null;
+				for (const idScheme of schemes) {
+					const suppressed = await SuppressedLines.load(sql, { country: "HR", idScheme });
+					const own = (row: HrRow | HrFacilityRow) =>
+						("idScheme" in row ? row.idScheme : HR_ID_SCHEME) === idScheme;
+					if (isHrFacilitySource(source)) {
+						const facility = result as HrFacilityParseResult;
+						result = {
+							...facility,
+							rows: facility.rows.filter(
+								(row) =>
+									!own(row) || !suppressed.skip(source, [row.nationalId], 0, 1, row.professionCode),
+							),
+						};
+					} else {
+						const doctors = result as HrParseResult;
+						result = {
+							...doctors,
+							rows: doctors.rows.filter(
+								(row) => !suppressed.skip(source, [row.nationalId], 0, 1, row.source),
+							),
+						};
+					}
+					result.quarantined = result.quarantined.filter(
 						(line) => !suppressed.skip(source, line.sample.split(/[^0-9]+/), -1, -1),
-					),
-				};
-				suppressedLines[source] = suppressed.summary().HR ?? null;
+					);
+					summary = suppressed.summary().HR ?? summary;
+				}
+				suppressedLines[source] = summary;
 				const current: SourceStats = {
 					lines: result.lines,
 					rows: rowCount,
@@ -335,20 +374,20 @@ async function runLocked(
 					log(`${source}: left out of this run (${sourceErrors[source]})`);
 					continue;
 				}
-				results.push(result);
+				if (isHrFacilitySource(source)) facilityResults.push(result as HrFacilityParseResult);
+				else results.push(result as HrParseResult);
 				log(
-					`${source}: ${current.rows} rows, ${people} doctors, ${current.quarantined} quarantined, dated ${dataDate ?? "unknown"}`,
+					`${source}: ${current.rows} rows, ${people} ${isHrFacilitySource(source) ? "institutions" : "doctors"}, ${current.quarantined} quarantined, dated ${dataDate ?? "unknown"}`,
 				);
 			}
 		});
 		stats.sources = sourceStats;
 		stats.quarantine = { samples: quarantineSamples };
 		stats.suppressedLines = suppressedLines;
-		if (results.length === 0) return await finish("failed", "no Croatian list passed its checks");
+		const read = [...results, ...facilityResults];
+		if (read.length === 0) return await finish("failed", "no Croatian list passed its checks");
 		const fileVerdict = verdict(
-			guards.filter((check) =>
-				results.some((result) => check.name.startsWith(`${result.source}.`)),
-			),
+			guards.filter((check) => read.some((result) => check.name.startsWith(`${result.source}.`))),
 			approved,
 		);
 		if (!fileVerdict.ok) {
@@ -358,8 +397,10 @@ async function runLocked(
 			return await finish(fileVerdict.approvable ? "blocked" : "failed", "list guards failed");
 		}
 
-		const loaded = results.map((result) => HR_LIST_SOURCE[result.source]);
-		const batch = await timer.run("locate practices", async () => buildHrBatch(results, index));
+		const loaded = read.map((result) => HR_LIST_SOURCE[result.source]);
+		const batch = await timer.run("locate practices", async () =>
+			buildHrBatch(results, index, facilityResults),
+		);
 		stats.located = { by: batch.placedBy, unplaced: batch.unplaced };
 
 		// 4. Merge, in one transaction.
@@ -384,6 +425,9 @@ async function runLocked(
 			merge.sites = { inserted: sites.inserted, updated: sites.updated };
 			merge.practitioners = await timer.run("merge doctors", () => mergeHrPractitioners(tx));
 			merge.activities = await timer.run("merge activities", () => mergeHrActivities(tx, loaded));
+			merge.qualifications = await timer.run("merge qualifications", () =>
+				mergeHrQualifications(tx),
+			);
 			merge.absences = await markHrMissing(tx, loaded);
 			merge.suppressions = await applySuppressions(tx, runId);
 			// Statistics for what this transaction wrote, which autovacuum cannot see (#90).

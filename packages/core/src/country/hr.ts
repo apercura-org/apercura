@@ -1,5 +1,11 @@
 import { formatPhoneHr, HR_POSTCODE, toE164Hr } from "../phone-hr";
-import { HR_ID_SCHEME, isValidHrSourceId } from "../slugs";
+import {
+	HR_FACILITY_ID_SCHEMES,
+	HR_ID_SCHEME,
+	type HrFacilityIdScheme,
+	isValidHrSchemeId,
+	isValidHrSourceId,
+} from "../slugs";
 import {
 	HR_DEFAULT_PROFESSIONS,
 	HR_PROFESSIONS,
@@ -64,7 +70,22 @@ export const HR_COUNTIES: Readonly<Record<string, string>> = {
  * that cannot be read is left out and keeps its pages): family medicine, pre-school children,
  * women's health, dentistry.
  */
-export const HR_LIST_IDS = ["hr-hzzo-opca", "hr-hzzo-ped", "hr-hzzo-gin", "hr-hzzo-dent"] as const;
+export const HR_DOCTOR_LIST_IDS = [
+	"hr-hzzo-opca",
+	"hr-hzzo-ped",
+	"hr-hzzo-gin",
+	"hr-hzzo-dent",
+] as const;
+
+/**
+ * HZZO's lists of contracted institutions and private practices, one registry each: outpatient
+ * specialist care with addresses (with its sheets of diagnostics and of home physiotherapy), home
+ * nursing, primary-care laboratories.
+ */
+export const HR_FACILITY_LIST_IDS = ["hr-hzzo-skzz", "hr-hzzo-njega", "hr-hzzo-lab"] as const;
+
+/** Every list of HZZO the import reads. */
+export const HR_LIST_IDS = [...HR_DOCTOR_LIST_IDS, ...HR_FACILITY_LIST_IDS] as const;
 
 export type HrListId = (typeof HR_LIST_IDS)[number];
 
@@ -74,6 +95,19 @@ const LIST_NAMES: Readonly<Record<HrListId, string>> = {
 	"hr-hzzo-gin": "Popis doktora ugovorenih u djelatnosti zdravstvene zaštite žena",
 	"hr-hzzo-dent":
 		"Popis doktora ugovorenih u djelatnosti dentalne zdravstvene zaštite (polivalentne)",
+	"hr-hzzo-skzz":
+		"Ugovoreni sadržaji izvanbolničke specijalističko-konzilijarne zdravstvene zaštite s adresama",
+	"hr-hzzo-njega": "Popis ugovorenih zdravstvenih njega u RH",
+	"hr-hzzo-lab":
+		"Popis ugovorene laboratorijske dijagnostike na primarnoj razini zdravstvene zaštite",
+};
+
+/** The name of each establishment's code, as its list heads it. */
+const FACILITY_SCHEME_NAMES: Readonly<Record<HrFacilityIdScheme, string>> = {
+	"HR-HZZO-SKZZ": "Šifra ustanove/privatne prakse (HZZO, specijalističko-konzilijarna zaštita)",
+	"HR-HZZO-FIZIO": "Šifra ustanove/privatne prakse (HZZO, fizikalna terapija u kući)",
+	"HR-HZZO-NJEGA": "Šifra ustanove/privatne prakse (HZZO, zdravstvena njega u kući)",
+	"HR-HZZO-LAB": "Šifra ustanove/laboratorija privatne prakse (HZZO, laboratorijska dijagnostika)",
 };
 
 /**
@@ -93,8 +127,10 @@ function timeZoneOfRegion(code: string): string {
  * docs/adr/0002-multi-country.md, "Croatia"): family doctors, paediatricians, gynaecologists and
  * dentists, each at the practice the list names, placed in the counties, towns and
  * municipalities of GeoNames (CC BY 4.0). A page is a doctor, named as the insurer publishes
- * them: a legitimate-interest assessment, an article 14 notice and removal on objection cover it.
- * No booking and no e-identity claim: a doctor claims their page with documents checked by an
+ * them, or an institution or private practice of its other lists (outpatient specialist care, home
+ * physiotherapy, home nursing, primary-care laboratories), often named after the person who runs
+ * it: a legitimate-interest assessment, an article 14 notice and removal on objection cover both.
+ * No booking and no e-identity claim: a page is claimed with documents checked by an
  * administrator.
  */
 export const croatia: CountryAdapter = {
@@ -113,7 +149,9 @@ export const croatia: CountryAdapter = {
 			licence: OTVORENA_DOZVOLA,
 			licenceUrl: OTVORENA_DOZVOLA_URL,
 			attribution: HZZO_ATTRIBUTION,
-			provides: ["practitioners", "activities"] as const,
+			provides: (HR_FACILITY_LIST_IDS as readonly string[]).includes(id)
+				? (["establishments", "activities"] as const)
+				: (["practitioners", "activities"] as const),
 		})),
 		{
 			id: "hr-geonames",
@@ -133,6 +171,12 @@ export const croatia: CountryAdapter = {
 			issuer: "Hrvatski zavod za zdravstveno osiguranje",
 			isValid: isValidHrSourceId,
 		},
+		...HR_FACILITY_ID_SCHEMES.map((id) => ({
+			id,
+			name: FACILITY_SCHEME_NAMES[id],
+			issuer: "Hrvatski zavod za zdravstveno osiguranje",
+			isValid: (value: string) => isValidHrSchemeId(id, value),
+		})),
 	],
 	taxonomy: {
 		professions: HR_PROFESSIONS,

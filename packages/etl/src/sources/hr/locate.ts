@@ -203,6 +203,20 @@ export class HrLocatorIndex {
 		return value ? caseLabel(value, this.proper) : null;
 	}
 
+	/**
+	 * A town's or municipality's name as the places write it (`GRUBIŠNO POLJE` → `Grubišno
+	 * Polje`), else the text written with the places' proper names.
+	 */
+	placeName(value: string | null): string | null {
+		if (!value) return null;
+		const key = foldLabel(value);
+		return (
+			this.communesByName.get(key)?.[0]?.name ??
+			this.settlementsByName.get(key)?.[0]?.name ??
+			this.caseText(value)
+		);
+	}
+
 	/** A street and its number as an address line (`Antuna Mihanovića 8`), or null without a street. */
 	streetLine(street: string | null, number: string | null): string | null {
 		const name = street ? this.caseText(street) : null;

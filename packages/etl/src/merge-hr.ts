@@ -2,21 +2,43 @@
  * Merge of the insurer's parsed lists into the shared directory schema (`country = 'HR'`), in
  * the import's one transaction.
  *
- * The rows of the lists are first grouped here, in memory (about 4,700 doctors): one person per
- * insurer's doctor code, one site per practice (the institution at its address), one activity per
- * doctor, practice and list, carrying the list's activity (`skill_code`, and `sector_code`, which
- * the page's read model carries). The SQL then upserts them set-based, guarded by row hashes, so
- * a second run over the same files changes nothing.
+ * The rows of the lists are first grouped here, in memory (about 4,700 doctors and 700
+ * institutions): one page per insurer's doctor code, and one per institution's code in each list
+ * of institutions (its scheme); one site per practice (the institution at its address, or the
+ * town an institution works in when its list gives no address); one activity per page, practice
+ * and list, carrying the list's activity (`skill_code`, and `sector_code`, which the page's read
+ * model carries). An institution's contracted activities and the municipalities a home nursing
+ * provider serves are its qualifications, in the list's words. The SQL then upserts them
+ * set-based, guarded by row hashes, so a second run over the same files changes nothing.
  */
 import { createHash } from "node:crypto";
-import { HR_ID_SCHEME, hrPractitionerSlug } from "@apercura/core";
-import { HR_ACTIVITIES, hrListingSlugFor } from "@apercura/core/taxonomy";
+import {
+	HR_ID_SCHEME,
+	type HrFacilityIdScheme,
+	type HrIdScheme,
+	hrFacilitySlug,
+	hrPractitionerSlug,
+	hrUrlKey,
+} from "@apercura/core";
+import { HR_ACTIVITIES, HR_HEALTH_CENTRE, hrListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import type {
+	HrFacilityLocation,
+	HrFacilityParseResult,
+	HrFacilityRow,
+} from "./sources/hr/facilities";
 import type { HrLocatorIndex, HrPlacedBy } from "./sources/hr/locate";
 import { foldLabel, personName } from "./sources/hr/names";
-import { HR_LIST_SOURCE, HR_SITE_SOURCE, type HrParseResult, type HrRow } from "./sources/hr/types";
+import {
+	HR_FACILITY_SOURCE_IDS,
+	HR_LIST_SOURCE,
+	HR_SITE_SOURCE,
+	type HrParseResult,
+	type HrRow,
+} from "./sources/hr/types";
 
 export type HrPerson = {
+	id_scheme: HrIdScheme;
 	national_id: string;
 	first_name: string;
 	last_name: string;
@@ -30,7 +52,8 @@ export type HrPerson = {
 
 export type HrSite = {
 	source_key: string;
-	name: string;
+	/** The institution's name for a doctor's practice; none for an institution's own site (its page's). */
+	name: string | null;
 	kind: "office" | "health_center";
 	address_line: string | null;
 	postcode: string | null;
@@ -45,20 +68,45 @@ export type HrSite = {
 export type HrActivityRow = {
 	source: string;
 	source_key: string;
+	id_scheme: HrIdScheme;
 	national_id: string;
 	site_key: string;
 	activity_code: string;
 	practice_kind: HrSite["kind"];
 };
 
+/** A contracted activity of an institution, or a municipality a home nursing provider serves. */
+export type HrQualification = {
+	id_scheme: HrFacilityIdScheme;
+	national_id: string;
+	source: string;
+	type_code: string;
+	code: string;
+	label: string;
+};
+
 export type HrBatch = {
 	people: HrPerson[];
 	sites: HrSite[];
 	activities: HrActivityRow[];
+	qualifications: HrQualification[];
 	/** Practices the locator could not place, by regional office. */
 	unplaced: Record<string, number>;
 	/** How the practices were placed. */
 	placedBy: Record<string, number>;
+};
+
+/** `directory.practitioner_qualifications.source` of an institution's contracted activities. */
+export const HR_ACTIVITY_QUALIFICATION = "hr-hzzo-djelatnost";
+/** `directory.practitioner_qualifications.source` of a home nursing provider's municipalities. */
+export const HR_AREA_QUALIFICATION = "hr-hzzo-podrucje";
+
+/** The activity of an institution's page on its practices (`skill_code`), by scheme. */
+export const HR_FACILITY_ACTIVITY: Readonly<Record<HrFacilityIdScheme, string>> = {
+	"HR-HZZO-SKZZ": "skzz",
+	"HR-HZZO-FIZIO": "fizio",
+	"HR-HZZO-NJEGA": "njega",
+	"HR-HZZO-LAB": "lab",
 };
 
 /**
@@ -86,15 +134,58 @@ export function hrSiteKey(
 	return `${row.institutionCode}-${hash}`;
 }
 
+/**
+ * The key of an institution's site: its page's key (`hrs340534052`, never a doctor's practice's)
+ * and a short hash of the location as its list writes it.
+ */
+export function hrFacilitySiteKey(
+	scheme: HrFacilityIdScheme,
+	nationalId: string,
+	location: HrFacilityLocation,
+): string {
+	const hash = createHash("sha256")
+		.update(
+			[location.line, location.street, location.number, location.settlement, location.municipality]
+				.map((part) => foldLabel(part ?? ""))
+				.join("|"),
+		)
+		.digest("hex")
+		.slice(0, 8);
+	return `${hrUrlKey(scheme, nationalId)}-${hash}`;
+}
+
 /** The order rows are read in: the lists' order, then their lines. */
 const LIST_ORDER = Object.keys(HR_LIST_SOURCE);
 
+/** Counts a practice as placed (by how) or not (by its office). */
+function countPlacement(
+	batch: Pick<HrBatch, "placedBy" | "unplaced">,
+	by: HrPlacedBy | undefined,
+	office: string,
+) {
+	if (by) batch.placedBy[by] = (batch.placedBy[by] ?? 0) + 1;
+	else batch.unplaced[office || "unknown"] = (batch.unplaced[office || "unknown"] ?? 0) + 1;
+}
+
 /**
- * Groups the parsed rows of the lists into people, sites and activities. A doctor's names come
- * from their first row; their kind from the list of that row (a code is in one list only). Each
- * practice is located once (`HrLocatorIndex`), its street written with the places' proper names.
+ * Groups the parsed rows of the lists into pages, sites, activities and qualifications. A doctor's
+ * names come from their first row; their kind from the list of that row (a code is in one list
+ * only). An institution's name and kind come from its first row in its list. Each practice is
+ * located once (`HrLocatorIndex`), its street written with the places' proper names.
  */
-export function buildHrBatch(results: readonly HrParseResult[], locator: HrLocatorIndex): HrBatch {
+export function buildHrBatch(
+	results: readonly HrParseResult[],
+	locator: HrLocatorIndex,
+	facilities: readonly HrFacilityParseResult[] = [],
+): HrBatch {
+	const batch: HrBatch = {
+		people: [],
+		sites: [],
+		activities: [],
+		qualifications: [],
+		unplaced: {},
+		placedBy: {},
+	};
 	const rows = results
 		.flatMap((result) => result.rows)
 		.sort(
@@ -107,18 +198,16 @@ export function buildHrBatch(results: readonly HrParseResult[], locator: HrLocat
 		byPerson.set(row.nationalId, list);
 	}
 
-	const people: HrPerson[] = [];
 	const sites = new Map<string, HrSite>();
 	const activities = new Map<string, HrActivityRow>();
-	const unplaced: Record<string, number> = {};
-	const placedBy: Record<string, number> = {};
 	for (const [id, own] of byPerson) {
 		const first = own[0];
 		if (!first) continue;
 		const profession = HR_ACTIVITIES[first.source];
 		const firstName = personName(first.firstNameSource);
 		const lastName = personName(first.lastNameSource);
-		people.push({
+		batch.people.push({
+			id_scheme: HR_ID_SCHEME,
 			national_id: id,
 			first_name: firstName,
 			last_name: lastName,
@@ -135,8 +224,7 @@ export function buildHrBatch(results: readonly HrParseResult[], locator: HrLocat
 			let site = sites.get(siteKey);
 			if (!site) {
 				const location = locator.locate(row);
-				if (location) placedBy[location.by] = (placedBy[location.by] ?? 0) + 1;
-				else unplaced[row.office || "unknown"] = (unplaced[row.office || "unknown"] ?? 0) + 1;
+				countPlacement(batch, location?.by, row.office);
 				site = {
 					source_key: siteKey,
 					name: locator.caseText(row.institutionName) ?? row.institutionName,
@@ -159,6 +247,7 @@ export function buildHrBatch(results: readonly HrParseResult[], locator: HrLocat
 				activities.set(activityKey, {
 					source: HR_LIST_SOURCE[row.source],
 					source_key: activityKey,
+					id_scheme: HR_ID_SCHEME,
 					national_id: id,
 					site_key: siteKey,
 					activity_code: row.source,
@@ -167,13 +256,117 @@ export function buildHrBatch(results: readonly HrParseResult[], locator: HrLocat
 			}
 		}
 	}
-	return {
-		people,
-		sites: [...sites.values()],
-		activities: [...activities.values()],
-		unplaced,
-		placedBy,
-	};
+	buildFacilities(batch, facilities, locator, sites, activities);
+	batch.sites = [...sites.values()];
+	batch.activities = [...activities.values()];
+	return batch;
+}
+
+/** An institution's pages, sites, activities and qualifications (`buildHrBatch`). */
+function buildFacilities(
+	batch: HrBatch,
+	results: readonly HrFacilityParseResult[],
+	locator: HrLocatorIndex,
+	sites: Map<string, HrSite>,
+	activities: Map<string, HrActivityRow>,
+) {
+	const order: readonly string[] = HR_FACILITY_SOURCE_IDS;
+	const rows = results
+		.flatMap((result) => result.rows)
+		.sort((a, b) => order.indexOf(a.source) - order.indexOf(b.source) || a.lineNo - b.lineNo);
+	const byPage = new Map<string, HrFacilityRow[]>();
+	for (const row of rows) {
+		const key = hrUrlKey(row.idScheme, row.nationalId);
+		byPage.set(key, [...(byPage.get(key) ?? []), row]);
+	}
+	const qualifications = new Map<string, HrQualification>();
+	for (const own of byPage.values()) {
+		const first = own[0];
+		if (!first) continue;
+		const { idScheme, nationalId } = first;
+		const name = locator.caseText(first.name) ?? first.name;
+		batch.people.push({
+			id_scheme: idScheme,
+			national_id: nationalId,
+			first_name: "",
+			last_name: name,
+			first_name_source: "",
+			last_name_source: first.name,
+			profession_code: first.professionCode,
+			primary_specialty_code: null,
+			listing_slug: hrListingSlugFor(first.professionCode),
+			slug: hrFacilitySlug(name, idScheme, nationalId),
+		});
+		const kind = first.professionCode === HR_HEALTH_CENTRE ? "health_center" : "office";
+		for (const row of own) {
+			for (const where of row.locations) {
+				const siteKey = hrFacilitySiteKey(idScheme, nationalId, where);
+				let site = sites.get(siteKey);
+				if (!site) {
+					// In the counties of the institution's office, else anywhere: a provider of one office
+					// also works across a county line (`Pag i Novalja`, Zadar's and Lika-Senj's).
+					const place = { settlement: where.settlement, municipality: where.municipality };
+					const location =
+						locator.locate({ office: row.office, ...place }) ??
+						locator.locate({ office: "", ...place });
+					countPlacement(batch, location?.by, row.office);
+					site = {
+						source_key: siteKey,
+						name: null,
+						kind,
+						address_line: where.line
+							? locator.caseText(where.line)
+							: locator.streetLine(where.street, where.number),
+						// The list's post office, else the settlement's when it has one.
+						postcode: where.postcode ?? location?.postcode ?? null,
+						settlement:
+							location?.settlement ??
+							locator.caseText(where.settlement) ??
+							locator.caseText(where.municipality),
+						commune: location?.commune ?? null,
+						longitude: location?.longitude ?? null,
+						latitude: location?.latitude ?? null,
+						placed_by: location?.by ?? null,
+					};
+					sites.set(siteKey, site);
+				}
+				const sourceKey = `${hrUrlKey(idScheme, nationalId)}@${siteKey}`;
+				if (!activities.has(sourceKey)) {
+					activities.set(sourceKey, {
+						source: HR_LIST_SOURCE[row.source],
+						source_key: sourceKey,
+						id_scheme: idScheme,
+						national_id: nationalId,
+						site_key: siteKey,
+						activity_code: HR_FACILITY_ACTIVITY[idScheme],
+						practice_kind: site.kind,
+					});
+				}
+			}
+			const add = (source: string, typeCode: string, code: string, label: string) => {
+				const key = `${idScheme}:${nationalId}:${source}:${code}`;
+				if (!qualifications.has(key)) {
+					qualifications.set(key, {
+						id_scheme: idScheme,
+						national_id: nationalId,
+						source,
+						type_code: typeCode,
+						code,
+						label,
+					});
+				}
+			};
+			if (row.activity && idScheme === "HR-HZZO-SKZZ") {
+				const code = row.activity.code ?? foldLabel(row.activity.label).replace(/ /g, "-");
+				add(HR_ACTIVITY_QUALIFICATION, "A", code, row.activity.label);
+			}
+			if (row.area) {
+				const label = locator.placeName(row.area) ?? row.area;
+				add(HR_AREA_QUALIFICATION, "P", foldLabel(row.area).replace(/ /g, "-"), label);
+			}
+		}
+	}
+	batch.qualifications = [...qualifications.values()];
 }
 
 /** Inserts rows into a temporary table, a JSON array per statement. */
@@ -192,18 +385,20 @@ async function insertJson(
 	}
 }
 
-const PEOPLE_COLUMNS = `national_id text, first_name text, last_name text, first_name_source text,
-	last_name_source text, profession_code text, primary_specialty_code text, listing_slug text,
-	slug text`;
+const PEOPLE_COLUMNS = `id_scheme text, national_id text, first_name text, last_name text,
+	first_name_source text, last_name_source text, profession_code text,
+	primary_specialty_code text, listing_slug text, slug text`;
 const SITE_COLUMNS = `source_key text, name text, kind text, address_line text, postcode text,
 	settlement text, commune text, longitude double precision, latitude double precision,
 	placed_by text`;
-const ACTIVITY_COLUMNS = `source text, source_key text, national_id text, site_key text,
-	activity_code text, practice_kind text`;
+const ACTIVITY_COLUMNS = `source text, source_key text, id_scheme text, national_id text,
+	site_key text, activity_code text, practice_kind text`;
+const QUALIFICATION_COLUMNS = `id_scheme text, national_id text, source text, type_code text,
+	code text, label text`;
 
 /**
- * Stages the batch in temporary tables, drops suppressed doctors (GDPR objections always win)
- * and resolves each practice's town or municipality by its GeoNames code.
+ * Stages the batch in temporary tables, drops suppressed pages (GDPR objections always win, under
+ * each page's scheme) and resolves each practice's town or municipality by its GeoNames code.
  */
 export async function stageHr(tx: TransactionSql, batch: HrBatch) {
 	await tx.unsafe(`CREATE TEMP TABLE hr_people (${PEOPLE_COLUMNS}) ON COMMIT DROP`);
@@ -211,6 +406,7 @@ export async function stageHr(tx: TransactionSql, batch: HrBatch) {
 		`CREATE TEMP TABLE hr_sites (${SITE_COLUMNS}, location geography(Point, 4326), place_id integer) ON COMMIT DROP`,
 	);
 	await tx.unsafe(`CREATE TEMP TABLE hr_activities (${ACTIVITY_COLUMNS}) ON COMMIT DROP`);
+	await tx.unsafe(`CREATE TEMP TABLE hr_quals (${QUALIFICATION_COLUMNS}) ON COMMIT DROP`);
 	await insertJson(tx, "hr_people", PEOPLE_COLUMNS, batch.people);
 	await insertJson(
 		tx,
@@ -219,19 +415,28 @@ export async function stageHr(tx: TransactionSql, batch: HrBatch) {
 		batch.sites,
 	);
 	await insertJson(tx, "hr_activities", ACTIVITY_COLUMNS, batch.activities);
-	await tx`ALTER TABLE hr_people ADD PRIMARY KEY (national_id)`;
+	await insertJson(tx, "hr_quals", QUALIFICATION_COLUMNS, batch.qualifications);
+	await tx`ALTER TABLE hr_people ADD PRIMARY KEY (id_scheme, national_id)`;
 	await tx`ALTER TABLE hr_sites ADD PRIMARY KEY (source_key)`;
 	await tx`ALTER TABLE hr_activities ADD PRIMARY KEY (source, source_key)`;
-	await tx`ANALYZE hr_people, hr_sites, hr_activities`;
+	await tx`ANALYZE hr_people, hr_sites, hr_activities, hr_quals`;
 
 	const suppressed = await tx`
 		DELETE FROM hr_people r
 		USING directory.suppressions s
-		WHERE s.country = 'HR' AND s.id_scheme = ${HR_ID_SCHEME} AND s.national_id = r.national_id
+		WHERE s.country = 'HR' AND s.id_scheme = r.id_scheme AND s.national_id = r.national_id
 	`;
 	await tx`
 		DELETE FROM hr_activities a
-		WHERE NOT EXISTS (SELECT 1 FROM hr_people p WHERE p.national_id = a.national_id)
+		WHERE NOT EXISTS (
+			SELECT 1 FROM hr_people p WHERE p.id_scheme = a.id_scheme AND p.national_id = a.national_id
+		)
+	`;
+	await tx`
+		DELETE FROM hr_quals q
+		WHERE NOT EXISTS (
+			SELECT 1 FROM hr_people p WHERE p.id_scheme = q.id_scheme AND p.national_id = q.national_id
+		)
 	`;
 	await tx`
 		DELETE FROM hr_sites s
@@ -248,8 +453,11 @@ export async function stageHr(tx: TransactionSql, batch: HrBatch) {
 			AND p.removed_at IS NULL
 	`;
 	await tx`ANALYZE hr_sites`;
-	const [counts] = await tx<{ people: number; sites: number; located: number; placed: number }[]>`
-		SELECT (SELECT count(*) FROM hr_people)::integer AS people,
+	const [counts] = await tx<
+		{ people: number; facilities: number; sites: number; located: number; placed: number }[]
+	>`
+		SELECT (SELECT count(*) FROM hr_people WHERE id_scheme = ${HR_ID_SCHEME})::integer AS people,
+			(SELECT count(*) FROM hr_people WHERE id_scheme <> ${HR_ID_SCHEME})::integer AS facilities,
 			count(*)::integer AS sites,
 			count(location)::integer AS located,
 			count(place_id)::integer AS placed
@@ -257,6 +465,7 @@ export async function stageHr(tx: TransactionSql, batch: HrBatch) {
 	`;
 	return {
 		people: counts?.people ?? 0,
+		facilities: counts?.facilities ?? 0,
 		sites: counts?.sites ?? 0,
 		located: counts?.located ?? 0,
 		placed: counts?.placed ?? 0,
@@ -320,7 +529,10 @@ export async function mergeHrSites(tx: TransactionSql) {
 	return { ids: rows.map((row) => row.id), ...split(rows) };
 }
 
-/** Upserts the staged doctors (`country = 'HR'`); a page's slug is set once, at creation. */
+/**
+ * Upserts the staged pages (`country = 'HR'`), doctors and institutions, each under its scheme;
+ * a page's slug is set once, at creation.
+ */
 export async function mergeHrPractitioners(tx: TransactionSql) {
 	const rows = await tx<Returned>`
 		INSERT INTO directory.practitioners AS p (
@@ -328,7 +540,7 @@ export async function mergeHrPractitioners(tx: TransactionSql) {
 			last_name_source, profession_code, primary_specialty_code, listing_slug, slug, source_hash,
 			source_seen_at, missing_runs, status
 		)
-		SELECT 'HR', ${HR_ID_SCHEME}, r.national_id, r.first_name, r.last_name, r.first_name_source,
+		SELECT 'HR', r.id_scheme, r.national_id, r.first_name, r.last_name, r.first_name_source,
 			r.last_name_source, r.profession_code, r.primary_specialty_code, r.listing_slug, r.slug,
 			md5(concat_ws('|', r.first_name, r.last_name, r.first_name_source, r.last_name_source,
 				r.profession_code, r.primary_specialty_code, r.listing_slug)),
@@ -357,7 +569,7 @@ export async function mergeHrPractitioners(tx: TransactionSql) {
 }
 
 /**
- * Upserts the activities (one per doctor, practice and list) and removes those of the lists
+ * Upserts the activities (one per page, practice and list) and removes those of the lists
  * loaded by the run (`sources`, the activities' sources) that the lists no longer give: a list
  * that failed keeps its rows.
  */
@@ -367,7 +579,7 @@ export async function mergeHrActivities(tx: TransactionSql, sources: readonly st
 		SELECT a.source, a.source_key, p.id AS practitioner_id, s.id AS site_id, a.activity_code,
 			a.practice_kind
 		FROM hr_activities a
-		JOIN directory.practitioners p ON p.country = 'HR' AND p.id_scheme = ${HR_ID_SCHEME}
+		JOIN directory.practitioners p ON p.country = 'HR' AND p.id_scheme = a.id_scheme
 			AND p.national_id = a.national_id
 		LEFT JOIN directory.sites s ON s.source = ${HR_SITE_SOURCE} AND s.source_key = a.site_key
 	`;
@@ -411,21 +623,76 @@ export async function mergeHrActivities(tx: TransactionSql, sources: readonly st
 }
 
 /**
- * Absences of the lists loaded by the run (`sources`): a doctor no loaded list gives, and with no
+ * Replaces the qualifications of the institutions' pages whose set changed (hash compare, as in
+ * Lithuania): their contracted activities and, for home nursing, the municipalities they serve.
+ * Only the pages of the lists loaded by the run are compared, so a list that failed keeps them.
+ */
+export async function mergeHrQualifications(tx: TransactionSql) {
+	await tx`
+		CREATE TEMP TABLE run_hr_quals ON COMMIT DROP AS
+		SELECT DISTINCT ON (p.id, q.source, q.code) p.id AS practitioner_id, q.source, q.type_code,
+			q.code, q.label
+		FROM hr_quals q
+		JOIN directory.practitioners p ON p.country = 'HR' AND p.id_scheme = q.id_scheme
+			AND p.national_id = q.national_id
+		ORDER BY p.id, q.source, q.code, q.label
+	`;
+	await tx`ANALYZE run_hr_quals`;
+	await tx`
+		CREATE TEMP TABLE run_hr_qual_changes ON COMMIT DROP AS
+		SELECT p.id AS practitioner_id, h.hash
+		FROM directory.practitioners p
+		JOIN hr_people r ON p.country = 'HR' AND p.id_scheme = r.id_scheme
+			AND p.national_id = r.national_id
+		LEFT JOIN (
+			SELECT practitioner_id,
+				md5(string_agg(concat_ws('|', source, type_code, code, label), ',' ORDER BY source, code)) AS hash
+			FROM run_hr_quals
+			GROUP BY practitioner_id
+		) h ON h.practitioner_id = p.id
+		WHERE r.id_scheme <> ${HR_ID_SCHEME} AND p.qualifications_hash IS DISTINCT FROM h.hash
+	`;
+	await tx`ANALYZE run_hr_qual_changes`;
+	await tx`
+		DELETE FROM directory.practitioner_qualifications q
+		USING run_hr_qual_changes c
+		WHERE q.practitioner_id = c.practitioner_id
+	`;
+	const inserted = await tx`
+		INSERT INTO directory.practitioner_qualifications (practitioner_id, source, type_code, code, label)
+		SELECT q.practitioner_id, q.source, q.type_code, q.code, q.label
+		FROM run_hr_quals q
+		JOIN run_hr_qual_changes c ON c.practitioner_id = q.practitioner_id
+	`;
+	const changed = await tx`
+		UPDATE directory.practitioners p SET qualifications_hash = c.hash, updated_at = now()
+		FROM run_hr_qual_changes c
+		WHERE p.id = c.practitioner_id
+	`;
+	return { practitionersChanged: changed.count, rows: inserted.count };
+}
+
+/**
+ * Absences of the lists loaded by the run (`sources`): a page no loaded list gives, and with no
  * practice left from a list the run did not load, is counted missing; missing twice in a row, the
- * page is removed (an owner-claimed page is kept and counted for review), as in France.
+ * page is removed (an owner-claimed page is kept and counted for review), as in France. Doctors
+ * and institutions alike, each under its scheme.
  */
 export async function markHrMissing(tx: TransactionSql, sources: readonly string[]) {
 	const list = sources as string[];
 	await tx`
 		UPDATE directory.practitioners p SET missing_runs = 0, updated_at = now()
 		WHERE p.country = 'HR' AND p.missing_runs > 0
-			AND EXISTS (SELECT 1 FROM hr_people r WHERE r.national_id = p.national_id)
+			AND EXISTS (
+				SELECT 1 FROM hr_people r WHERE r.id_scheme = p.id_scheme AND r.national_id = p.national_id
+			)
 	`;
 	const missing = await tx`
 		UPDATE directory.practitioners p SET missing_runs = p.missing_runs + 1, updated_at = now()
-		WHERE p.country = 'HR' AND p.status = 'active' AND p.id_scheme = ${HR_ID_SCHEME}
-			AND NOT EXISTS (SELECT 1 FROM hr_people r WHERE r.national_id = p.national_id)
+		WHERE p.country = 'HR' AND p.status = 'active'
+			AND NOT EXISTS (
+				SELECT 1 FROM hr_people r WHERE r.id_scheme = p.id_scheme AND r.national_id = p.national_id
+			)
 			AND NOT EXISTS (
 				SELECT 1 FROM directory.activities a
 				WHERE a.practitioner_id = p.id AND a.removed_at IS NULL AND a.source LIKE 'hr-hzzo-%'

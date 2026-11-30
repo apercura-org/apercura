@@ -770,6 +770,12 @@
 			"holder": "Titular de la autorización",
 			"holderNumber": "Número de organización {number}",
 			"operator": "Proveedor de asistencia"
+		},
+		"croatianFacts": {
+			"code": "Código HZZO",
+			"codeNote": "El código que el HZZO da al centro o a la consulta en su lista.",
+			"activities": "Actividades concertadas",
+			"areas": "Municipios atendidos"
 		}
 	},
 	"Institutional": {
@@ -2097,7 +2103,16 @@
 			"woonzorgcentra": "Residencia de mayores",
 			"psychiatrische-verzorgingstehuizen": "Residencia psiquiátrica",
 			"geestelijke-gezondheidszorg": "Centro de salud mental",
-			"thuisverpleging": "Servicio de enfermería a domicilio"
+			"thuisverpleging": "Servicio de enfermería a domicilio",
+			"specijalisticka-zastita": "Atención especializada ambulatoria",
+			"fizikalna-terapija-u-kuci": "Fisioterapia a domicilio",
+			"zdravstvena-njega-u-kuci": "Enfermería a domicilio",
+			"laboratoriji": "Laboratorio",
+			"poliklinika": "Policlínica",
+			"specijalisticka-ordinacija": "Consulta especializada",
+			"dom-zdravlja": "Centro de salud",
+			"zavod-za-javno-zdravstvo": "Instituto de salud pública",
+			"laboratorij": "Laboratorio"
 		},
 		"listing": {
 			"aerzte": "Médicos sin especialidad indicada",
@@ -2446,7 +2461,11 @@
 			"woonzorgcentra": "Residencias de mayores",
 			"psychiatrische-verzorgingstehuizen": "Residencias psiquiátricas",
 			"geestelijke-gezondheidszorg": "Centros de salud mental",
-			"thuisverpleging": "Servicios de enfermería a domicilio"
+			"thuisverpleging": "Servicios de enfermería a domicilio",
+			"specijalisticka-zastita": "Atención especializada ambulatoria",
+			"fizikalna-terapija-u-kuci": "Fisioterapia a domicilio",
+			"zdravstvena-njega-u-kuci": "Enfermería a domicilio",
+			"laboratoriji": "Laboratorios"
 		},
 		"practiceKind": {
 			"office": "Consulta",
@@ -11824,29 +11843,30 @@
 				]
 			},
 			"directory": {
-				"heading": "Directory: data about doctors",
+				"heading": "Directory: data about doctors and private practices",
 				"body": [
 					"Data: the doctor’s first and last name as HZZO’s lists of contracted doctors publish it (only the capitals adjusted), the code HZZO gives the doctor (šifra doktora), the kind of care of the list (general and family medicine, health care of preschool children, health care of women, dental care) and the practice the list names: the health centre or concessionaire holding the contract and the address of the surgery (settlement, street and number, town or municipality). A page is placed at the settlement of the address, not at the building. A doctor who claims their page can add a presentation, languages, a photo and opening hours.",
-					"Never stored or shown, although the lists publish them: the number of insured persons who have chosen the doctor, whether the surgery is in a health centre, rented or the doctor’s own premises, whether the practice is public or private, and HZZO’s regional office. The lists give no telephone number, e-mail or home address, and nothing is recorded about the doctor’s gender. A team the lists name without a doctor is not listed.",
-					"Identifier: the code HZZO gives each doctor (šifra doktora), at the end of the page’s address.",
-					"Purpose: letting the public find a doctor they can choose in primary care and where that doctor works. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
-					"Retention: as long as the doctor appears in HZZO’s lists. A page disappears after two weekly updates in which the doctor is no longer listed; a page removed after an objection is never published again.",
-					"Information: the data does not come from the doctors themselves (GDPR article 14). Writing to each of them would involve a disproportionate effort (article 14(5)(b)); this notice, the data page and a notice on every page make the information public."
+					"HZZO’s lists of outpatient specialist care, home nursing and laboratories name institutions and private practices, not doctors, but a private practice is often named after the doctor, nurse, physiotherapist or biochemist who runs it (“Specijalistička ordinacija … Ana Horvat, dr. med.”). Data: the practice’s name as the list publishes it (only the capitals adjusted), the code HZZO gives it in that list, its contracted activities, its locations (a home nursing provider’s seat and the municipalities it serves) and the date of the list. The person’s name is shown only as part of the practice’s name, as HZZO publishes it.",
+					"Never stored or shown, although the lists publish them: the number of insured persons who have chosen the doctor, whether the surgery is in a health centre, rented or the doctor’s own premises, whether a practice is public or private, the number of surgeries, nurses or physiotherapists an institution is contracted for, and HZZO’s regional office. The lists give no telephone number, e-mail or home address, and nothing is recorded about anyone’s gender. A team the lists name without a doctor is not listed.",
+					"Identifier: the code HZZO gives each doctor (šifra doktora), or each institution in its list, at the end of the page’s address.",
+					"Purpose: letting the public find a doctor they can choose in primary care, and the outpatient specialists, home care and laboratories HZZO pays for, and where they work. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
+					"Retention: as long as the doctor or the practice appears in HZZO’s lists. A page disappears after two weekly updates in which it is no longer listed; a page removed after an objection is never published again.",
+					"Information: the data does not come from the doctors or the practices themselves (GDPR article 14). Writing to each of them would involve a disproportionate effort (article 14(5)(b)); this notice, the data page and a notice on every page make the information public."
 				]
 			},
 			"sources": {
 				"heading": "Sources",
 				"body": [
-					"Every page is built from the lists of doctors contracted in primary care that the Croatian Health Insurance Fund (HZZO) publishes on its website, which HZZO lets anyone reuse, including commercially, under its open licence (Otvorena dozvola za ponovnu uporabu informacija), provided the source is credited and the changes are marked. Places come from GeoNames, under CC BY 4.0. Each source is reused with its attribution:"
+					"Every page is built from the lists of doctors and institutions contracted by the Croatian Health Insurance Fund (HZZO) that HZZO publishes on its website, which HZZO lets anyone reuse, including commercially, under its open licence (Otvorena dozvola za ponovnu uporabu informacija), provided the source is credited and the changes are marked. Places come from GeoNames, under CC BY 4.0. Each source is reused with its attribution:"
 				]
 			},
 			"balancing": {
 				"heading": "Legitimate interests assessment",
 				"body": [
-					"Interest: every insured person in Croatia chooses a doctor in primary care (a general practitioner, a paediatrician for a preschool child, a gynaecologist and a dentist), and needs to know which doctors hold a contract with HZZO and where they work: a need HZZO already meets by publishing these lists on its website for anyone to reuse.",
+					"Interest: every insured person in Croatia chooses a doctor in primary care (a general practitioner, a paediatrician for a preschool child, a gynaecologist and a dentist), and needs to know which doctors hold a contract with HZZO and where they work, and where to find the outpatient specialists, home nursing and laboratories HZZO pays for: a need HZZO already meets by publishing these lists on its website for anyone to reuse.",
 					"Necessity: only the professional data of the lists is shown, the data a practice makes public anyway; nothing about private life, no ratings, no reviews. The fields a page does not need, such as the number of insured persons or the kind of premises, are left out.",
 					"Safeguards: a neutral order, no advertising, a place at the settlement rather than a map pin, an objection that hides a page at once and keeps it from coming back, corrections at the source, and pages that follow every update of the lists.",
-					"Expectations: a doctor contracted by HZZO is already named, with their practice and its address, on HZZO’s public lists; a directory repeating that information is to be expected. Weighing these points, the interest of the public prevails, and any doctor can object without giving a reason."
+					"Expectations: a doctor contracted by HZZO is already named, with their practice and its address, on HZZO’s public lists, and so is a private practice, under the name its holder gave it, which often carries their own; a directory repeating that information is to be expected. Weighing these points, the interest of the public prevails, and any doctor, or person a practice is named after, can object without giving a reason."
 				]
 			},
 			"accounts": {
@@ -11900,7 +11920,7 @@
 			"objection": {
 				"heading": "Objecting to a page (GDPR article 21)",
 				"body": [
-					"A doctor can object to the publication of their page at any time, without giving a reason. If the page is unclaimed, a form is enough: the page is hidden as soon as the request arrives, deleted after a light check, and the updates of the lists never publish it again. If it is claimed, its holder removes it from their space."
+					"A doctor, or the person a private practice is named after, can object to the publication of their page at any time, without giving a reason. If the page is unclaimed, a form is enough: the page is hidden as soon as the request arrives, deleted after a light check, and the updates of the lists never publish it again. If it is claimed, its holder removes it from their space."
 				]
 			},
 			"changes": {
@@ -12033,12 +12053,12 @@
 	},
 	"DataHr": {
 		"metaTitle": "Data and sources (Croatia) · Apercura",
-		"metaDescription": "Where the Croatian pages of Apercura come from: HZZO’s lists of contracted doctors under its open licence and GeoNames under CC BY 4.0, update dates, what a page shows, and how to correct or remove a page.",
+		"metaDescription": "Where the Croatian pages of Apercura come from: HZZO’s lists of contracted doctors and institutions under its open licence and GeoNames under CC BY 4.0, update dates, what a page shows, and how to correct or remove a page.",
 		"title": "Data and sources",
 		"lead": "Every Croatian page is built from public data that its publishers let anyone reuse. Here is where it comes from, under which licence and attribution, what was changed, when it was updated, what a page shows and never keeps, and how to correct or remove a page.",
 		"status": {
 			"heading": "Last update",
-			"body": "HZZO updates its lists of contracted doctors every month; the directory checks them every week. A page changes only when its facts change in the lists.",
+			"body": "HZZO updates its lists of contracted doctors and institutions every month; the directory checks them every week. A page changes only when its facts change in the lists.",
 			"importedAt": "Last import",
 			"checkedAt": "Sources last checked",
 			"listDate": "Data of HZZO’s lists",
@@ -12081,40 +12101,61 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"hr-hzzo-skzz": {
+					"use": "Outpatient specialist care, diagnostics (MR, CT, ultrasound) and home physiotherapy: institutions and private practices, their HZZO codes, contracted activities and locations",
+					"frequency": "Every month, by HZZO"
+				},
+				"hr-hzzo-njega": {
+					"use": "Home nursing: providers, their HZZO codes, seats and the municipalities they serve",
+					"frequency": "Every month, by HZZO"
+				},
+				"hr-hzzo-lab": {
+					"use": "Primary-care medical biochemistry laboratories: names, HZZO codes and addresses",
+					"frequency": "Every month, by HZZO"
 				}
 			},
 			"openLicence": "Otvorena dozvola (HZZO)",
 			"ccBy": "CC BY 4.0",
 			"odbl": "ODbL",
 			"changesHeading": "What was changed",
-			"changes": "HZZO’s lists are reused with these changes: names, practices and streets, which the lists write in capitals, are written with their usual capitals; each practice is placed in its town or municipality and at its settlement with GeoNames; the doctors of the four lists are gathered in one directory, one page per doctor; teams the lists name without a doctor are left out; the columns a page does not need are never read.",
+			"changes": "HZZO’s lists are reused with these changes: names, practices and streets, which the lists write in capitals, are written with their usual capitals; each practice and location is placed in its town or municipality and at its settlement with GeoNames; the doctors of the four lists of doctors are gathered in one directory, one page per doctor, and the institutions of the other lists one page per institution and list; teams the lists name without a doctor, and rows naming several towns without telling their addresses apart, are left out; the lists’ footnote marks are dropped from the activities; the columns a page does not need are never read.",
 			"licenceTerms": "HZZO’s open licence for the reuse of its information"
 		},
 		"coverage": {
-			"heading": "Doctors listed",
+			"heading": "Doctors and institutions listed",
 			"body": [
-				"A page is generated for every doctor named in HZZO’s four lists of doctors contracted in primary care, under the kind of care of their list.",
-				"Not listed: outpatient specialists, hospitals, pharmacies, home nursing, laboratories, nurses and the other health professions, which HZZO publishes in other lists, and the teams the lists name without a doctor. A doctor who is not listed can still ask for a page of their own."
+				"A page is generated for every doctor named in HZZO’s four lists of doctors contracted in primary care, under the kind of care of their list, and for every institution or private practice of its lists of outpatient specialist care (with its diagnostics and home physiotherapy), home nursing and primary-care laboratories.",
+				"Not listed: hospitals, pharmacies, nurses and the other health professions, which HZZO publishes in other lists or not at all, the teams the lists name without a doctor, and the outpatient rows that name several towns without telling their addresses apart. A doctor or an institution that is not listed can still ask for a page of its own."
 			],
 			"kindsLabel": "Listed (HZZO list)",
 			"kinds": {
 				"HR_FAMILY_DOCTOR": "Doctors of general and family medicine (opća/obiteljska medicina)",
 				"HR_PAEDIATRICIAN": "Doctors of the health care of preschool children (zdravstvena zaštita predškolske djece)",
 				"HR_GYNAECOLOGIST": "Doctors of the health care of women (zdravstvena zaštita žena)",
-				"HR_DENTIST": "Doctors of dental care (dentalna zdravstvena zaštita)"
+				"HR_DENTIST": "Doctors of dental care (dentalna zdravstvena zaštita)",
+				"HR_POLYCLINIC": "Polyclinics (specijalističko-konzilijarna zaštita)",
+				"HR_SPECIALIST_PRACTICE": "Specialists’ private practices (specijalističko-konzilijarna zaštita)",
+				"HR_HEALTH_CENTRE": "Health centres (specijalističko-konzilijarna zaštita)",
+				"HR_PUBLIC_HEALTH_INSTITUTE": "Public health institutes (specijalističko-konzilijarna zaštita)",
+				"HR_HOME_PHYSIOTHERAPY": "Home physiotherapy providers (fizikalna terapija u kući)",
+				"HR_HOME_NURSING": "Home nursing providers (zdravstvena njega u kući)",
+				"HR_LABORATORY": "Primary-care laboratories (medicinsko-biokemijski laboratoriji)"
 			}
 		},
 		"pages": {
 			"heading": "What a page shows",
 			"body": [
 				"A page is a doctor, named as HZZO publishes them (only the capitals adjusted), with their HZZO doctor code and the kind of care of their list. It shows the practice that holds the contract (a health centre or a concessionaire), the address of the surgery (street and number, settlement, town or municipality) and the date of HZZO’s list. A page is placed at the settlement of its address, from GeoNames: it carries no map pin, and distances are approximate.",
+				"An institution’s page is a polyclinic, a specialist’s private practice, a health centre, a public health institute, a home physiotherapy or home nursing provider or a laboratory, named as HZZO’s list names it (only the capitals adjusted), with the code HZZO gives it in that list. It shows its contracted activities, each of its locations and the date of HZZO’s list; a home nursing provider’s page shows its seat and the municipalities it serves, a home physiotherapy provider’s the towns it works in, which the list gives without an address. A private practice is often named after the doctor, nurse or biochemist who runs it: its page is the practice’s, and that person can object to it as a doctor can.",
 				"Never read into the directory or stored, although the lists publish them:"
 			],
 			"list": [
 				"the number of insured persons who have chosen the doctor;",
 				"whether the surgery is in a health centre, rented or the doctor’s own premises;",
-				"whether the practice is public or private;",
+				"whether the practice or institution is public or private;",
 				"HZZO’s regional office;",
+				"the number of surgeries, nurses or physiotherapists an institution is contracted for, the codes of its diagnostic procedures and the lists’ notes;",
 				"e-mail addresses, private addresses and gender. The lists give no telephone number."
 			]
 		},
@@ -12127,11 +12168,12 @@
 		"identifiers": {
 			"heading": "Identifiers",
 			"body": [
-				"The address of every page ends with the code HZZO gives the doctor (šifra doktora), after the letters hr, so a page can be found and checked against the lists:"
+				"The address of every page ends with the code HZZO gives the doctor (šifra doktora), after the letters hr, or with the code HZZO gives an institution in its list, after the letters hr and a letter naming the list, so a page can be found and checked against the lists:"
 			],
 			"list": [
 				"/hr/lijecnik/ana-horvat-hr0123456: the HZZO doctor code 0123456.",
-				"The codes of the health centres and concessionaires identify their practices on the page, never the page itself."
+				"/hr/ustanova/poliklinika-primjer-hrs123456789: the institution 123456789 of the list of outpatient specialist care (s); f stands for home physiotherapy, n for home nursing, l for laboratories.",
+				"The codes of the health centres and concessionaires of the lists of doctors identify their practices on the page, never the page itself."
 			]
 		},
 		"correct": {
@@ -12141,7 +12183,7 @@
 				"For anything else, use the form: we check every report."
 			],
 			"list": [
-				"Name, practice, address: the health centre or the concessionaire reports the change to HZZO, which updates its lists.",
+				"Name, practice, address: the health centre, the concessionaire or the institution reports the change to HZZO, which updates its lists.",
 				"Presentation, languages, photo, opening hours: the doctor adds them by claiming their page."
 			],
 			"formTitle": "Report an error",
@@ -12150,7 +12192,7 @@
 		"remove": {
 			"heading": "Remove a page",
 			"body": [
-				"A doctor can object to the publication of their page at any time, without giving a reason (GDPR article 21). An unclaimed page is hidden as soon as the request arrives and deleted after a light check; it never comes back with the updates of the lists. A claimed page is removed by its holder, from their space."
+				"A doctor, or the person a private practice is named after, can object to the publication of their page at any time, without giving a reason (GDPR article 21). An unclaimed page is hidden as soon as the request arrives and deleted after a light check; it never comes back with the updates of the lists. A claimed page is removed by its holder, from their space."
 			],
 			"formTitle": "Ask for a page to be removed",
 			"formBody": "Give the address of the page and an email address where we can answer you."

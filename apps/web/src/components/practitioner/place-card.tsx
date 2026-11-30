@@ -21,6 +21,7 @@ export async function PlaceCard({
 	showMap,
 	labels,
 	slovenian,
+	premises,
 }: {
 	site: SiteView;
 	locale: Locale;
@@ -28,6 +29,8 @@ export async function PlaceCard({
 	labels: { kind: string | null; mode: string | null };
 	/** A Slovenian practice's activities, each with whether the doctor takes new patients there. */
 	slovenian?: SlovenianActivity[];
+	/** The page's own premises (a Croatian institution's location): no type of practice to tell apart. */
+	premises?: boolean;
 }) {
 	const t = await getTranslations({ locale, namespace: "PractitionerPage" });
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
@@ -71,7 +74,7 @@ export async function PlaceCard({
 			<FactList missing={(fields) => tP("notProvidedList", { fields })}>
 				{slovenian ? <SlovenianActivities activities={slovenian} locale={locale} /> : null}
 				{/* A UK practice's or Czech facility's addresses are its own premises: no type to tell apart. */}
-				{listsPractices(marketOf(locale)) || slovenian ? null : (
+				{listsPractices(marketOf(locale)) || slovenian || premises ? null : (
 					<Fact
 						label={t("practiceType")}
 						value={[labels.kind, labels.mode].filter(Boolean).join(" · ")}

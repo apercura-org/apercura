@@ -1610,7 +1610,7 @@ export function checkSiSource(
 			name: `${source}.people`,
 			ok: rows <= SI_LIMITS.rowsDelta,
 			approvable: true,
-			detail: `${current.people} doctors vs ${previous.people} last time (${percent(rows)})`,
+			detail: `${current.people} pages vs ${previous.people} last time (${percent(rows)})`,
 		});
 		if (previous.bytes !== undefined) {
 			const size = delta(current.bytes, previous.bytes);
@@ -1647,15 +1647,27 @@ export function checkSiPlaces(staged: { sites: number; placed: number }): GuardC
  * 2026) and change a little every month (a doctor who retires, a team that gets a doctor), so a
  * weekly run is allowed the Slovenian lists' room. The floors (about a third of each list in
  * November 2026: 2,275 family doctors' rows, 283 paediatricians', 276 gynaecologists', 2,072
- * dentists') stop an empty or truncated workbook.
+ * dentists'; 663 outpatient specialist rows, 591 home nursing rows and 120 laboratories) stop an
+ * empty or truncated workbook. The outpatient list writes some rows for several towns at once
+ * without telling their addresses apart (36 of 711 lines in November 2026, quarantined): its
+ * quarantine may reach 10%.
  */
 export const HR_LIMITS = {
 	fileSizeDelta: 0.15,
 	quarantineRatio: 0.01,
+	quarantineRatios: { skzz: 0.1 } as Record<string, number>,
 	rowsDelta: 0.05,
 	/** Practices placed in their town, municipality or city district. */
 	minPlacedRatio: 0.98,
-	minRows: { opca: 700, ped: 90, gin: 90, dent: 650 } as Record<string, number>,
+	minRows: {
+		opca: 700,
+		ped: 90,
+		gin: 90,
+		dent: 650,
+		skzz: 220,
+		njega: 200,
+		lab: 40,
+	} as Record<string, number>,
 } as const;
 
 /**
@@ -1670,10 +1682,11 @@ export function checkHrSource(
 ): GuardCheck[] {
 	const ratio = current.lines === 0 ? 1 : current.quarantined / current.lines;
 	const floor = HR_LIMITS.minRows[source] ?? 1;
+	const quarantineRatio = HR_LIMITS.quarantineRatios[source] ?? HR_LIMITS.quarantineRatio;
 	const checks: GuardCheck[] = [
 		{
 			name: `${source}.quarantine`,
-			ok: current.lines > 0 && ratio <= HR_LIMITS.quarantineRatio,
+			ok: current.lines > 0 && ratio <= quarantineRatio,
 			approvable: false,
 			detail: `${current.quarantined} of ${current.lines} lines quarantined (${percent(ratio)})`,
 		},

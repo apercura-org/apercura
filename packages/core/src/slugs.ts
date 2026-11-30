@@ -1024,17 +1024,64 @@ export function parseSiPractitionerSegment(segment: string): SiPractitionerSegme
 }
 
 /**
- * Croatian identifiers: the health insurer (HZZO) numbers every doctor of its lists of contracted
- * doctors (`Šifra` of the doctor, seven digits that may start with zeros: `0185671`), the page's
- * key, printed in the URL after `hr` so a Croatian page's segment never reads as another market's
- * (`/hr/lijecnik/milan-buric-hr0185671`). The institutions' codes (`DZ / Koncesionari`, `Šifra`)
- * key their practices, never a page.
+ * Croatian identifiers. The health insurer (HZZO) numbers every doctor of its lists of contracted
+ * doctors (`Šifra` of the doctor, seven digits that may start with zeros: `0185671`): a doctor's
+ * page is keyed by it, printed in the URL after `hr` so a Croatian page's segment never reads as
+ * another market's (`/hr/lijecnik/milan-buric-hr0185671`). The institutions' codes of those lists
+ * (`DZ / Koncesionari`, `Šifra`) key the doctors' practices, never a page.
+ *
+ * The insurer's other lists name institutions and private practices, not doctors: each is a page
+ * of its own, keyed by its code in that list (`Šifra ustanove/privatne prakse`, nine digits,
+ * leading zeros kept), one scheme per list so a list that fails to import keeps its pages, and
+ * printed after `hr` and a letter naming the list (`…-hrs340534052`): an outpatient specialist
+ * institution or practice (`s`), a home physiotherapy provider (`f`), a home nursing provider
+ * (`n`), a primary-care laboratory (`l`). An institution with several locations is one page with
+ * several sites. The letters keep the lists' pages apart from each other and from the doctors'.
  */
 export const HR_ID_SCHEME = "HR-HZZO";
+
+/** Every Croatian scheme: the letters before the code in a page URL, and the code's syntax. */
+export const HR_ID_SCHEMES = {
+	/** A contracted doctor: HZZO's doctor code (`0185671`). */
+	[HR_ID_SCHEME]: { prefix: "hr", pattern: /^\d{7}$/ },
+	/** An institution or private practice of the outpatient specialist list (`340534052`). */
+	"HR-HZZO-SKZZ": { prefix: "hrs", pattern: /^\d{9}$/ },
+	/** A provider of the same workbook's sheet of home physiotherapy. */
+	"HR-HZZO-FIZIO": { prefix: "hrf", pattern: /^\d{9}$/ },
+	/** A provider of the list of contracted home nursing. */
+	"HR-HZZO-NJEGA": { prefix: "hrn", pattern: /^\d{9}$/ },
+	/** A laboratory of the list of contracted primary-care laboratories. */
+	"HR-HZZO-LAB": { prefix: "hrl", pattern: /^\d{9}$/ },
+} as const;
+
+export type HrIdScheme = keyof typeof HR_ID_SCHEMES;
+
+/** The schemes of the Croatian establishments: every scheme but the doctors'. */
+export const HR_FACILITY_ID_SCHEMES = (Object.keys(HR_ID_SCHEMES) as HrIdScheme[]).filter(
+	(scheme): scheme is Exclude<HrIdScheme, typeof HR_ID_SCHEME> => scheme !== HR_ID_SCHEME,
+);
+
+export type HrFacilityIdScheme = (typeof HR_FACILITY_ID_SCHEMES)[number];
+
+/** The schemes, longest letters first, so `hrs` is tried before `hr`. */
+const HR_SCHEMES_BY_PREFIX = (Object.keys(HR_ID_SCHEMES) as HrIdScheme[]).sort(
+	(a, b) => HR_ID_SCHEMES[b].prefix.length - HR_ID_SCHEMES[a].prefix.length,
+);
 
 /** True for an HZZO doctor code: seven digits, leading zeros kept (syntax only). */
 export function isValidHrSourceId(value: string): boolean {
 	return /^\d{7}$/.test(value);
+}
+
+/** True when `value` is a code of the Croatian scheme (syntax only: the page may not exist). */
+export function isValidHrSchemeId(scheme: string, value: string): boolean {
+	const entry = HR_ID_SCHEMES[scheme as HrIdScheme];
+	return entry ? entry.pattern.test(value) : false;
+}
+
+/** The key of a Croatian page as its URL ends (`hr0185671`, `hrs340534052`). */
+export function hrUrlKey(scheme: HrIdScheme, nationalId: string): string {
+	return `${HR_ID_SCHEMES[scheme].prefix}${nationalId}`;
 }
 
 /**
@@ -1059,21 +1106,46 @@ export function hrPractitionerSlug(
 	return name ? `${name}-${key}` : key;
 }
 
-export type HrPractitionerSegment = {
-	idScheme: typeof HR_ID_SCHEME;
-	nationalId: string;
+/**
+ * Canonical path segment of a Croatian establishment's page: `{name}-{key}`
+ * (`poliklinika-primjer-hrs555100001`), diacritics dropped.
+ */
+export function hrFacilitySlug(name: string, scheme: HrIdScheme, nationalId: string): string {
+	const key = hrUrlKey(scheme, nationalId);
+	const base = slugifyHr(name).slice(0, 80).replace(/-+$/, "");
+	return base ? `${base}-${key}` : key;
+}
+
+export type HrPageKey = { idScheme: HrIdScheme; nationalId: string };
+
+/** Reads a Croatian key as its page URL ends (`hr0185671`, `HRS340534052`). Null for anything else. */
+export function parseHrKey(token: string): HrPageKey | null {
+	const lower = token.trim().toLowerCase();
+	for (const idScheme of HR_SCHEMES_BY_PREFIX) {
+		const { prefix, pattern } = HR_ID_SCHEMES[idScheme];
+		if (!lower.startsWith(prefix)) continue;
+		const nationalId = lower.slice(prefix.length);
+		if (pattern.test(nationalId)) return { idScheme, nationalId };
+	}
+	return null;
+}
+
+export type HrPractitionerSegment = HrPageKey & {
 	/** Name part before the key, possibly empty. */
 	namePart: string;
 };
 
 /**
- * Parses the last segment of a Croatian doctor's URL (`{ime-prezime}-hr{code}`). Returns null
- * unless it ends with `hr` and a valid HZZO code, so invalid URLs never reach the database.
+ * Parses the last segment of a Croatian page URL: a doctor's (`{ime-prezime}-hr{code}`) or an
+ * establishment's (`{name}-hrs{code}`). Returns null unless it ends with a valid key, so invalid
+ * URLs never reach the database.
  */
 export function parseHrPractitionerSegment(segment: string): HrPractitionerSegment | null {
-	const match = /^(?:([a-z0-9]+(?:-[a-z0-9]+)*)-)?hr(\d{7})$/.exec(segment);
-	if (!match) return null;
-	return { idScheme: HR_ID_SCHEME, nationalId: match[2] ?? "", namePart: match[1] ?? "" };
+	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(segment)) return null;
+	const dash = segment.lastIndexOf("-");
+	const key = parseHrKey(dash < 0 ? segment : segment.slice(dash + 1));
+	if (!key) return null;
+	return { ...key, namePart: dash < 0 ? "" : segment.slice(0, dash) };
 }
 
 /**

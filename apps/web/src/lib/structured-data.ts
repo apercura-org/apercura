@@ -391,6 +391,10 @@ const MEDICAL_SPECIALTIES: Record<string, readonly MedicalSpecialty[]> = {
 	pedijatrija: ["https://schema.org/Pediatric"],
 	ginekologija: ["https://schema.org/Gynecologic"],
 	"dentalna-medicina": ["https://schema.org/Dentistry"],
+	// Croatia's contracted institutions (Croatian listing slugs; outpatient specialist care has many).
+	"fizikalna-terapija-u-kuci": ["https://schema.org/Physiotherapy"],
+	"zdravstvena-njega-u-kuci": ["https://schema.org/Nursing"],
+	laboratoriji: ["https://schema.org/LaboratoryScience"],
 	// Sweden's facilities (Swedish listing slugs).
 	apoteken: ["https://schema.org/PharmacySpecialty"],
 	vardcentraler: ["https://schema.org/PrimaryCare"],
@@ -620,7 +624,10 @@ const DOCTOR_PROFESSIONS = new Set(["10", "ARZT"]);
  * (`MedicalOrganization`: its care is mostly given at the patient's home).
  * Ireland's the same way: a pharmacy is a `Pharmacy`, a hospital a `Hospital`, an HSE health
  * centre a `MedicalClinic`, a nursing home a `MedicalOrganization` (schema.org has no type of its
- * own for one). A Swedish pharmacy is a `Pharmacy`, a health centre a `MedicalClinic`.
+ * own for one). A Swedish pharmacy is a `Pharmacy`, a health centre a `MedicalClinic`. A Croatian
+ * institution of HZZO's lists is a `MedicalClinic` (a polyclinic, a specialist's practice, a health
+ * centre, a laboratory), except a public health institute and the home physiotherapy and home
+ * nursing providers, whose care is given at the patient's home (`MedicalOrganization`).
  */
 type PracticeType =
 	| "MedicalClinic"
@@ -707,6 +714,13 @@ const PRACTICE_TYPES: Readonly<Record<string, PracticeType>> = {
 	BE_PSYCHIATRIC_CARE_HOME: "MedicalOrganization",
 	BE_MENTAL_HEALTH_CENTRE: "MedicalClinic",
 	BE_HOME_NURSING: "MedicalOrganization",
+	HR_POLYCLINIC: "MedicalClinic",
+	HR_SPECIALIST_PRACTICE: "MedicalClinic",
+	HR_HEALTH_CENTRE: "MedicalClinic",
+	HR_PUBLIC_HEALTH_INSTITUTE: "MedicalOrganization",
+	HR_HOME_PHYSIOTHERAPY: "MedicalOrganization",
+	HR_HOME_NURSING: "MedicalOrganization",
+	HR_LABORATORY: "MedicalClinic",
 };
 
 /** The schema.org type of a market of practices' page subject (`PRACTICE_TYPES`), if any. */

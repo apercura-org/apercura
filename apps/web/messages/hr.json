@@ -437,7 +437,13 @@
 		"photoAlt": "Fotografija: {name}",
 		"metaTitleName": "{name} · Apercura",
 		"metaDescriptionBookable": "{name}, {occupation}: naručivanje putem interneta, adresa, kontakt i {fees, select, sector {ugovorni status} other {ugovor s HZZO-om}}.",
-		"metaDescriptionBookablePlace": "{name}, {occupation}, {place}: naručivanje putem interneta, adresa, kontakt i {fees, select, sector {ugovorni status} other {ugovor s HZZO-om}}."
+		"metaDescriptionBookablePlace": "{name}, {occupation}, {place}: naručivanje putem interneta, adresa, kontakt i {fees, select, sector {ugovorni status} other {ugovor s HZZO-om}}.",
+		"croatianFacts": {
+			"code": "Šifra (HZZO)",
+			"codeNote": "Šifra koju HZZO dodjeljuje ustanovi ili privatnoj praksi na svojem popisu.",
+			"activities": "Ugovorene djelatnosti",
+			"areas": "Područje rada"
+		}
 	},
 	"Institutional": {
 		"toBeCompleted": "Treba dopuniti",
@@ -665,13 +671,26 @@
 			"obiteljska-medicina": "Obiteljska medicina",
 			"pedijatrija": "Pedijatrija",
 			"ginekologija": "Ginekologija",
-			"dentalna-medicina": "Dentalna medicina"
+			"dentalna-medicina": "Dentalna medicina",
+			"specijalisticka-zastita": "Specijalističko-konzilijarna zaštita",
+			"fizikalna-terapija-u-kuci": "Fizikalna terapija u kući",
+			"zdravstvena-njega-u-kuci": "Zdravstvena njega u kući",
+			"laboratoriji": "Laboratorij",
+			"poliklinika": "Poliklinika",
+			"specijalisticka-ordinacija": "Specijalistička ordinacija",
+			"dom-zdravlja": "Dom zdravlja",
+			"zavod-za-javno-zdravstvo": "Zavod za javno zdravstvo",
+			"laboratorij": "Laboratorij"
 		},
 		"listing": {
 			"obiteljska-medicina": "Liječnici obiteljske medicine",
 			"pedijatrija": "Pedijatri",
 			"ginekologija": "Ginekolozi",
-			"dentalna-medicina": "Doktori dentalne medicine"
+			"dentalna-medicina": "Doktori dentalne medicine",
+			"specijalisticka-zastita": "Specijalističko-konzilijarna zaštita",
+			"fizikalna-terapija-u-kuci": "Fizikalna terapija u kući",
+			"zdravstvena-njega-u-kuci": "Zdravstvena njega u kući",
+			"laboratoriji": "Laboratoriji"
 		},
 		"practiceKind": {
 			"office": "Ordinacija",
@@ -1916,29 +1935,30 @@
 				]
 			},
 			"directory": {
-				"heading": "Imenik: podaci o liječnicima",
+				"heading": "Imenik: podaci o liječnicima i privatnim praksama",
 				"body": [
 					"Podaci: ime i prezime liječnika kako ih objavljuju HZZO-ovi popisi ugovorenih doktora (prilagođena su samo velika slova), šifra koju HZZO dodjeljuje liječniku (šifra doktora), djelatnost popisa (opća/obiteljska medicina, zdravstvena zaštita predškolske djece, zdravstvena zaštita žena, dentalna zdravstvena zaštita) i ordinacija koju popis navodi: dom zdravlja ili koncesionar koji ima ugovor te adresa ordinacije (naselje, ulica i kućni broj, grad ili općina). Stranica je smještena u naselje adrese, ne na samu zgradu. Liječnik koji preuzme svoju stranicu može dodati predstavljanje, jezike, fotografiju i radno vrijeme.",
-					"Nikada se ne pohranjuju ni ne prikazuju, iako ih popisi objavljuju: broj osiguranih osoba koje su izabrale liječnika, nalazi li se ordinacija u domu zdravlja, u zakupu ili u vlastitom prostoru, je li ordinacija u javnom ili privatnom vlasništvu te HZZO-ov područni ured. Popisi ne navode broj telefona, e-poštu ni kućnu adresu, a o spolu liječnika ništa se ne bilježi. Tim koji popisi navode bez liječnika ne navodi se.",
-					"Identifikator: šifra koju HZZO dodjeljuje svakom liječniku (šifra doktora), na kraju adrese stranice.",
-					"Svrha: omogućiti javnosti da pronađe liječnika kojeg može izabrati u primarnoj zdravstvenoj zaštiti i mjesto gdje taj liječnik radi. Pravna osnova: legitimni interesi (članak 6. stavak 1. točka (f) Opće uredbe o zaštiti podataka), procijenjeni u nastavku.",
-					"Čuvanje: sve dok se liječnik nalazi na HZZO-ovim popisima. Stranica nestaje nakon dvaju tjednih ažuriranja u kojima liječnik više nije naveden; stranica uklonjena nakon prigovora nikada se više ne objavljuje.",
-					"Informiranje: podaci ne potječu od samih liječnika (članak 14. Opće uredbe o zaštiti podataka). Pisanje svakome od njih zahtijevalo bi nerazmjeran napor (članak 14. stavak 5. točka (b)); ova obavijest, stranica s podacima i obavijest na svakoj stranici čine te informacije javno dostupnima."
+					"HZZO-ovi popisi specijalističko-konzilijarne zaštite, zdravstvene njege u kući i laboratorija navode ustanove i privatne prakse, a ne liječnike, no privatna praksa često nosi ime liječnika, medicinske sestre, fizioterapeuta ili biokemičara koji je vodi („Specijalistička ordinacija … Ana Horvat, dr. med.”). Podaci: naziv prakse kako ga popis objavljuje (prilagođena su samo velika slova), šifra koju joj HZZO dodjeljuje na tom popisu, ugovorene djelatnosti, lokacije rada (za zdravstvenu njegu u kući sjedište i općine ili gradovi na čijem području radi) i datum popisa. Ime osobe prikazuje se samo kao dio naziva prakse, kako ga HZZO objavljuje.",
+					"Nikada se ne pohranjuju niti prikazuju, iako ih popisi objavljuju: broj osiguranih osoba koje su odabrale liječnika, nalazi li se ordinacija u domu zdravlja, u zakupu ili u vlastitom prostoru, je li praksa javna ili privatna, broj ugovorenih ordinacija, medicinskih sestara ili fizioterapeuta ustanove te HZZO-ov područni ured. Popisi ne navode broj telefona, e-poštu ni kućnu adresu, a o spolu se ništa ne bilježi. Tim koji popisi navode bez liječnika nije naveden.",
+					"Identifikator: šifra koju HZZO dodjeljuje svakom liječniku (šifra doktora) ili svakoj ustanovi na svojem popisu, na kraju adrese stranice.",
+					"Svrha: omogućiti javnosti da pronađe liječnika kojeg može odabrati u primarnoj zdravstvenoj zaštiti te specijaliste, njegu u kući i laboratorije koje HZZO plaća, i gdje rade. Pravna osnova: legitimni interesi (članak 6. stavak 1. točka (f) GDPR-a), procijenjeni u nastavku.",
+					"Čuvanje: dok se liječnik ili praksa nalaze na HZZO-ovim popisima. Stranica nestaje nakon dva tjedna ažuriranja u kojima više nije navedena; stranica uklonjena nakon prigovora nikada se više ne objavljuje.",
+					"Informiranje: podaci ne potječu od samih liječnika ni praksi (članak 14. GDPR-a). Pisanje svakome od njih zahtijevalo bi nerazmjeran napor (članak 14. stavak 5. točka (b)); ova obavijest, stranica o podacima i obavijest na svakoj stranici čine informacije javnima."
 				]
 			},
 			"sources": {
 				"heading": "Izvori",
 				"body": [
-					"Svaka stranica izrađena je iz popisa doktora ugovorenih u primarnoj zdravstvenoj zaštiti koje Hrvatski zavod za zdravstveno osiguranje (HZZO) objavljuje na svojim mrežnim stranicama i koje HZZO dopušta svakome ponovno uporabiti, uključujući u komercijalne svrhe, na temelju svoje Otvorene dozvole za ponovnu uporabu informacija, pod uvjetom da se navede izvor i označe izmjene. Mjesta potječu iz GeoNamesa, pod licencijom CC BY 4.0. Svaki se izvor ponovno uporabljuje uz svoj navod:"
+					"Svaka stranica izrađena je iz popisa liječnika i ustanova s kojima Hrvatski zavod za zdravstveno osiguranje (HZZO) ima ugovor, koje HZZO objavljuje na svojim mrežnim stranicama i koje svatko može ponovno uporabiti, i u komercijalne svrhe, pod njegovom otvorenom dozvolom (Otvorena dozvola za ponovnu uporabu informacija), uz navođenje izvora i označavanje izmjena. Mjesta dolaze iz GeoNamesa, pod licencijom CC BY 4.0. Svaki se izvor ponovno uporabljuje sa svojim navodom:"
 				]
 			},
 			"balancing": {
 				"heading": "Procjena legitimnog interesa",
 				"body": [
-					"Interes: svaka osigurana osoba u Hrvatskoj bira liječnika u primarnoj zdravstvenoj zaštiti (liječnika opće medicine, pedijatra za dijete predškolske dobi, ginekologa i doktora dentalne medicine) i treba znati koji liječnici imaju ugovor s HZZO-om i gdje rade: tu potrebu HZZO već zadovoljava objavljivanjem ovih popisa na svojim mrežnim stranicama, kako bi ih svatko mogao ponovno uporabiti.",
+					"Interes: svaka osigurana osoba u Hrvatskoj bira liječnika u primarnoj zdravstvenoj zaštiti (liječnika opće medicine, pedijatra za dijete predškolske dobi, ginekologa i doktora dentalne medicine) i treba znati koji liječnici imaju ugovor s HZZO-om i gdje rade, te gdje pronaći specijaliste, zdravstvenu njegu u kući i laboratorije koje HZZO plaća: potrebu koju HZZO već zadovoljava objavom tih popisa na svojim mrežnim stranicama, koje svatko može ponovno uporabiti.",
 					"Nužnost: prikazuju se samo profesionalni podaci s popisa, podaci koje ordinacija ionako javno objavljuje; ništa o privatnom životu, bez ocjena i bez recenzija. Polja koja stranici nisu potrebna, poput broja osiguranih osoba ili vrste prostora, izostavljena su.",
 					"Zaštitne mjere: neutralan redoslijed, bez oglasa, smještaj u naselje umjesto točne oznake na karti, prigovor kojim se stranica odmah skriva i sprječava njezin povratak, ispravci na izvoru te stranice koje prate svako ažuriranje popisa.",
-					"Očekivanja: liječnik koji ima ugovor s HZZO-om već je imenom, zajedno sa svojom ordinacijom i njezinom adresom, naveden na HZZO-ovim javnim popisima; imenik koji ponavlja te podatke može se očekivati. Odvagujući ove elemente, prevladava interes javnosti, a svaki liječnik može uložiti prigovor bez navođenja razloga."
+					"Očekivanja: liječnik s ugovorom s HZZO-om već je imenovan, sa svojom ordinacijom i njezinom adresom, na HZZO-ovim javnim popisima, kao i privatna praksa, pod nazivom koji joj je dao nositelj i koji često nosi njegovo ime; imenik koji ponavlja te informacije može se očekivati. Odvaganjem tih elemenata prevladava interes javnosti, a svaki liječnik, ili osoba po kojoj je praksa nazvana, može podnijeti prigovor bez navođenja razloga."
 				]
 			},
 			"accounts": {
@@ -1992,7 +2012,7 @@
 			"objection": {
 				"heading": "Prigovor na stranicu (članak 21. Opće uredbe o zaštiti podataka)",
 				"body": [
-					"Liječnik u bilo kojem trenutku može uložiti prigovor na objavu svoje stranice, bez navođenja razloga. Ako stranica nije preuzeta, dovoljan je obrazac: stranica se skriva čim zahtjev stigne, briše se nakon kratke provjere i ažuriranja popisa nikada je više ne objavljuju. Ako je preuzeta, njezin je nositelj uklanja u svom prostoru."
+					"Liječnik, ili osoba po kojoj je privatna praksa nazvana, može u bilo kojem trenutku podnijeti prigovor na objavu svoje stranice, bez navođenja razloga. Ako stranica nije preuzeta, dovoljan je obrazac: stranica se skriva čim zahtjev stigne, briše nakon kratke provjere, a ažuriranja popisa nikada je više ne objavljuju. Ako je preuzeta, njezin je nositelj uklanja iz svojeg prostora."
 				]
 			},
 			"changes": {
@@ -2125,12 +2145,12 @@
 	},
 	"DataHr": {
 		"metaTitle": "Podaci i izvori (Hrvatska) · Apercura",
-		"metaDescription": "Odakle potječu hrvatske stranice Apercure: HZZO-ovi popisi ugovorenih doktora uz njegovu Otvorenu dozvolu i GeoNames pod licencijom CC BY 4.0, datumi ažuriranja, što stranica prikazuje te kako ispraviti ili ukloniti stranicu.",
+		"metaDescription": "Odakle dolaze hrvatske stranice Apercure: HZZO-ovi popisi ugovorenih liječnika i ustanova pod njegovom otvorenom dozvolom i GeoNames pod licencijom CC BY 4.0, datumi ažuriranja, što stranica prikazuje te kako ispraviti ili ukloniti stranicu.",
 		"title": "Podaci i izvori",
 		"lead": "Svaka hrvatska stranica izrađena je iz javnih podataka koje njihovi izdavači dopuštaju svakome ponovno uporabiti. Ovdje je navedeno odakle potječu, uz koju licenciju i navod, što je izmijenjeno, kada su ažurirani, što stranica prikazuje i što nikada ne čuva te kako ispraviti ili ukloniti stranicu.",
 		"status": {
 			"heading": "Posljednje ažuriranje",
-			"body": "HZZO svoje popise ugovorenih doktora ažurira svaki mjesec; imenik ih provjerava svaki tjedan. Stranica se mijenja samo kada se njezini podaci promijene na popisima.",
+			"body": "HZZO svaki mjesec ažurira svoje popise ugovorenih liječnika i ustanova; imenik ih provjerava svaki tjedan. Stranica se mijenja samo kada se njezini podaci promijene na popisima.",
 			"importedAt": "Posljednji uvoz",
 			"checkedAt": "Posljednja provjera izvora",
 			"listDate": "Podaci HZZO-ovih popisa",
@@ -2173,40 +2193,61 @@
 					"publisher": "Suradnici OpenStreetMapa, pločice OpenFreeMap",
 					"use": "Karte na stranicama",
 					"frequency": "Neprekidno"
+				},
+				"hr-hzzo-skzz": {
+					"use": "Specijalističko-konzilijarna zaštita, dijagnostika (MR, CT, UZV) i fizikalna terapija u kući: ustanove i privatne prakse, njihove HZZO-ove šifre, ugovorene djelatnosti i lokacije rada",
+					"frequency": "Svaki mjesec, HZZO"
+				},
+				"hr-hzzo-njega": {
+					"use": "Zdravstvena njega u kući: ustanove i privatne prakse, njihove HZZO-ove šifre, sjedišta i općine ili gradovi na čijem području rade",
+					"frequency": "Svaki mjesec, HZZO"
+				},
+				"hr-hzzo-lab": {
+					"use": "Medicinsko-biokemijski laboratoriji primarne zdravstvene zaštite: nazivi, HZZO-ove šifre i adrese",
+					"frequency": "Svaki mjesec, HZZO"
 				}
 			},
 			"openLicence": "Otvorena dozvola (HZZO)",
 			"ccBy": "CC BY 4.0",
 			"odbl": "ODbL",
 			"changesHeading": "Što je izmijenjeno",
-			"changes": "HZZO-ovi popisi ponovno se uporabljuju uz ove izmjene: imena, ordinacije i ulice, koje su na popisima napisane velikim slovima, pišu se uobičajenim velikim i malim slovima; svaka je ordinacija pomoću GeoNamesa smještena u svoj grad ili općinu i u svoje naselje; liječnici s četiriju popisa okupljeni su u jedan imenik, jedna stranica po liječniku; timovi koje popisi navode bez liječnika izostavljeni su; stupci koji stranici nisu potrebni nikada se ne čitaju.",
+			"changes": "HZZO-ovi popisi ponovno se uporabljuju uz ove izmjene: imena, ordinacije i ulice, koje su na popisima napisane velikim slovima, pišu se uobičajenim velikim i malim slovima; svaka je ordinacija i lokacija pomoću GeoNamesa smještena u svoj grad ili općinu i u svoje naselje; liječnici s četiriju popisa doktora okupljeni su u jedan imenik, jedna stranica po liječniku, a ustanove s ostalih popisa jedna stranica po ustanovi i popisu; timovi koje popisi navode bez liječnika i retci koji navode više mjesta bez zasebne adrese za svako izostavljeni su; oznake bilježaka uklonjene su iz naziva djelatnosti; stupci koji stranici nisu potrebni nikada se ne čitaju.",
 			"licenceTerms": "HZZO-ova Otvorena dozvola za ponovnu uporabu informacija"
 		},
 		"coverage": {
-			"heading": "Navedeni liječnici",
+			"heading": "Navedeni liječnici i ustanove",
 			"body": [
-				"Stranica se izrađuje za svakog liječnika navedenog na četirima HZZO-ovim popisima doktora ugovorenih u primarnoj zdravstvenoj zaštiti, u djelatnosti svojeg popisa.",
-				"Nisu navedeni: specijalisti u izvanbolničkoj zaštiti, bolnice, ljekarne, zdravstvena njega u kući, laboratoriji, medicinske sestre i druga zdravstvena zanimanja, koje HZZO objavljuje na drugim popisima, kao ni timovi koje popisi navode bez liječnika. Liječnik koji nije naveden ipak može zatražiti vlastitu stranicu."
+				"Stranica se izrađuje za svakog liječnika navedenog na četirima HZZO-ovim popisima doktora ugovorenih u primarnoj zdravstvenoj zaštiti, u djelatnosti svojeg popisa, te za svaku ustanovu ili privatnu praksu s njegovih popisa specijalističko-konzilijarne zaštite (s dijagnostikom i fizikalnom terapijom u kući), zdravstvene njege u kući i laboratorija primarne zdravstvene zaštite.",
+				"Nisu navedeni: bolnice, ljekarne, medicinske sestre i druga zdravstvena zanimanja, koje HZZO objavljuje na drugim popisima ili ih ne objavljuje, timovi koje popisi navode bez liječnika te retci specijalističko-konzilijarne zaštite koji navode više mjesta bez zasebne adrese za svako. Liječnik ili ustanova koji nisu navedeni ipak mogu zatražiti vlastitu stranicu."
 			],
 			"kindsLabel": "Navedeni (HZZO-ov popis)",
 			"kinds": {
 				"HR_FAMILY_DOCTOR": "Liječnici opće/obiteljske medicine",
 				"HR_PAEDIATRICIAN": "Liječnici u zdravstvenoj zaštiti predškolske djece",
 				"HR_GYNAECOLOGIST": "Liječnici u zdravstvenoj zaštiti žena",
-				"HR_DENTIST": "Doktori dentalne medicine (dentalna zdravstvena zaštita)"
+				"HR_DENTIST": "Doktori dentalne medicine (dentalna zdravstvena zaštita)",
+				"HR_POLYCLINIC": "Poliklinike (specijalističko-konzilijarna zaštita)",
+				"HR_SPECIALIST_PRACTICE": "Specijalističke privatne prakse (specijalističko-konzilijarna zaštita)",
+				"HR_HEALTH_CENTRE": "Domovi zdravlja (specijalističko-konzilijarna zaštita)",
+				"HR_PUBLIC_HEALTH_INSTITUTE": "Zavodi za javno zdravstvo (specijalističko-konzilijarna zaštita)",
+				"HR_HOME_PHYSIOTHERAPY": "Fizikalna terapija u kući",
+				"HR_HOME_NURSING": "Zdravstvena njega u kući",
+				"HR_LABORATORY": "Medicinsko-biokemijski laboratoriji primarne zdravstvene zaštite"
 			}
 		},
 		"pages": {
 			"heading": "Što stranica prikazuje",
 			"body": [
 				"Stranica je liječnik, imenovan kako ga HZZO objavljuje (prilagođena su samo velika slova), s HZZO-ovom šifrom doktora i djelatnošću svojeg popisa. Prikazuje ordinaciju koja ima ugovor (dom zdravlja ili koncesionar), adresu ordinacije (ulica i kućni broj, naselje, grad ili općina) i datum HZZO-ova popisa. Stranica je smještena u naselje svoje adrese, prema GeoNamesu: nema oznake na karti, a udaljenosti su približne.",
+				"Stranica ustanove je poliklinika, specijalistička privatna praksa, dom zdravlja, zavod za javno zdravstvo, pružatelj fizikalne terapije ili zdravstvene njege u kući ili laboratorij, imenovan kako ga navodi HZZO-ov popis (prilagođena su samo velika slova), sa šifrom koju mu HZZO dodjeljuje na tom popisu. Prikazuje ugovorene djelatnosti, svaku lokaciju rada i datum HZZO-ova popisa; stranica zdravstvene njege u kući prikazuje sjedište i općine ili gradove na čijem području radi, a stranica fizikalne terapije u kući mjesta rada, koja popis navodi bez adrese. Privatna praksa često nosi ime liječnika, medicinske sestre ili biokemičara koji je vodi: njezina je stranica stranica prakse, a ta osoba može podnijeti prigovor kao i liječnik.",
 				"Nikada se ne učitavaju u imenik niti pohranjuju, iako ih popisi objavljuju:"
 			],
 			"list": [
 				"broj osiguranih osoba koje su izabrale liječnika;",
 				"nalazi li se ordinacija u domu zdravlja, u zakupu ili u vlastitom prostoru;",
-				"je li ordinacija u javnom ili privatnom vlasništvu;",
+				"je li ordinacija ili ustanova javna ili privatna;",
 				"HZZO-ov područni ured;",
+				"broj ugovorenih ordinacija, medicinskih sestara ili fizioterapeuta ustanove, šifre dijagnostičkih postupaka i napomene popisa;",
 				"adrese e-pošte, kućne adrese i spol. Popisi ne navode broj telefona."
 			]
 		},
@@ -2219,11 +2260,12 @@
 		"identifiers": {
 			"heading": "Identifikatori",
 			"body": [
-				"Adresa svake stranice završava šifrom koju HZZO dodjeljuje liječniku (šifra doktora), iza slova hr, tako da se stranica može pronaći i usporediti s popisima:"
+				"Adresa svake stranice završava šifrom koju HZZO dodjeljuje liječniku (šifra doktora), iza slova hr, ili šifrom koju HZZO dodjeljuje ustanovi na svojem popisu, iza slova hr i slova koje označava popis, kako bi se stranica mogla pronaći i usporediti s popisima:"
 			],
 			"list": [
 				"/hr/lijecnik/ana-horvat-hr0123456: HZZO-ova šifra doktora 0123456.",
-				"Šifre domova zdravlja i koncesionara označavaju njihove ordinacije na stranici, nikada samu stranicu."
+				"/hr/ustanova/poliklinika-primjer-hrs123456789: ustanova 123456789 s popisa specijalističko-konzilijarne zaštite (s); f označava fizikalnu terapiju u kući, n zdravstvenu njegu u kući, l laboratorije.",
+				"Šifre domova zdravlja i koncesionara s popisa doktora označavaju njihove ordinacije na stranici, nikada samu stranicu."
 			]
 		},
 		"correct": {
@@ -2233,7 +2275,7 @@
 				"Za sve ostalo upotrijebite obrazac: provjeravamo svaku prijavu."
 			],
 			"list": [
-				"Ime, ordinacija, adresa: dom zdravlja ili koncesionar prijavljuje promjenu HZZO-u, koji ažurira svoje popise.",
+				"Ime, ordinacija, adresa: dom zdravlja, koncesionar ili ustanova prijavljuje promjenu HZZO-u, koji ažurira svoje popise.",
 				"Predstavljanje, jezici, fotografija, radno vrijeme: dodaje ih liječnik kada preuzme svoju stranicu."
 			],
 			"formTitle": "Prijavite pogrešku",
@@ -2242,7 +2284,7 @@
 		"remove": {
 			"heading": "Uklonite stranicu",
 			"body": [
-				"Liječnik u bilo kojem trenutku može uložiti prigovor na objavu svoje stranice, bez navođenja razloga (članak 21. Opće uredbe o zaštiti podataka). Nepreuzeta stranica skriva se čim zahtjev stigne i briše nakon kratke provjere; nikada se ne vraća ažuriranjima popisa. Preuzetu stranicu uklanja njezin nositelj, u svom prostoru."
+				"Liječnik, ili osoba po kojoj je privatna praksa nazvana, može u bilo kojem trenutku podnijeti prigovor na objavu svoje stranice, bez navođenja razloga (članak 21. GDPR-a). Nepreuzeta stranica skriva se čim zahtjev stigne i briše nakon kratke provjere; ažuriranja popisa nikada je ne vraćaju. Preuzetu stranicu uklanja njezin nositelj, iz svojeg prostora."
 			],
 			"formTitle": "Zatražite uklanjanje stranice",
 			"formBody": "Navedite adresu stranice i adresu e-pošte na koju Vam možemo odgovoriti."

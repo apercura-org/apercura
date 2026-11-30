@@ -3,9 +3,10 @@ import type { SearchAliasTable } from "./types";
 /**
  * Croatia: everyday words for the four kinds of contracted doctor ("liječnik", "obiteljski
  * liječnik", "zubar", "pedijatar"), with their feminine, plural and inflected forms, which
- * Croatian builds rather than ending in "s". Care the insurer's doctor lists do not cover
- * (hospitals, pharmacies, emergency services, specialists) reads as "not listed here yet". A
- * short English list helps visitors who search in English.
+ * Croatian builds rather than ending in "s", and for the institutions of the insurer's other
+ * lists (a specialist, a polyclinic, an orthodontist, home nursing, a laboratory). Care the
+ * insurer's lists read here do not cover (hospitals, pharmacies, emergency services) reads as
+ * "not listed here yet". A short English list helps visitors who search in English.
  */
 export const HR_SEARCH_ALIASES = {
 	hr: {
@@ -74,6 +75,58 @@ export const HR_SEARCH_ALIASES = {
 				"zubna ambulanta",
 				"dentist",
 			],
+			"specijalisticka-zastita": [
+				"specijalist",
+				"specijalistica",
+				"specijalisti",
+				"specijalistička ordinacija",
+				"specijalistička ambulanta",
+				"poliklinika",
+				"poliklinike",
+				"ortodont",
+				"ortodontica",
+				"ortodoncija",
+				"radiologija",
+				"radiolog",
+				"magnetska rezonancija",
+				"ultrazvuk",
+				"oftalmolog",
+				"okulist",
+				"dermatolog",
+				"psihijatar",
+				"neurolog",
+				"internist",
+				"fizijatar",
+				"hemodijaliza",
+				"dijaliza",
+				"mikrobiologija",
+				"zavod za javno zdravstvo",
+			],
+			"fizikalna-terapija-u-kuci": [
+				"fizioterapeut",
+				"fizioterapeutkinja",
+				"fizioterapija",
+				"fizikalna terapija",
+				"fizioterapija u kući",
+				"fizikalna terapija u kući",
+			],
+			"zdravstvena-njega-u-kuci": [
+				"medicinska sestra",
+				"sestra",
+				"njega",
+				"kućna njega",
+				"zdravstvena njega",
+				"njega u kući",
+				"patronaža",
+			],
+			laboratoriji: [
+				"laboratorij",
+				"laboratorija",
+				"lab",
+				"vađenje krvi",
+				"medicinsko-biokemijski laboratorij",
+				"biokemijski laboratorij",
+			],
 		},
 		unlisted: [
 			"bolnica",
@@ -83,9 +136,6 @@ export const HR_SEARCH_ALIASES = {
 			"ljekarnik",
 			"dežurna ljekarna",
 			"optičar",
-			"laboratorij",
-			"specijalist",
-			"poliklinika",
 		],
 	},
 	en: {
@@ -94,6 +144,10 @@ export const HR_SEARCH_ALIASES = {
 			pedijatrija: ["paediatrician", "pediatrician", "children's doctor"],
 			ginekologija: ["gynaecologist", "gynecologist"],
 			"dentalna-medicina": ["dentist", "dental"],
+			"specijalisticka-zastita": ["specialist", "polyclinic", "orthodontist", "radiology"],
+			"fizikalna-terapija-u-kuci": ["physiotherapist", "physiotherapy", "home physiotherapy"],
+			"zdravstvena-njega-u-kuci": ["nurse", "home nursing", "home care"],
+			laboratoriji: ["laboratory", "lab", "blood test"],
 		},
 		unlisted: ["hospital", "pharmacy"],
 	},

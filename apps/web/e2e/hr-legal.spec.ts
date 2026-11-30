@@ -79,13 +79,27 @@ test("the privacy notice and the data page credit both sources, HZZO's with its 
 		).toBeVisible();
 		await expect(page.getByText(GEONAMES, { exact: true }).first()).toBeVisible();
 	}
-	// The four HZZO lists share one credit line, printed once on the privacy notice.
+	// The HZZO lists share one credit line, printed once on the privacy notice.
 	await page.goto("/hr/zastita-osobnih-podataka");
 	await expect(page.locator("#sources [data-attribution]")).toHaveCount(2);
+	// The private practices named after their holders are covered, and can be objected to.
+	await expect(page.getByRole("heading", { name: /privatnim praksama/ })).toBeVisible();
 	await page.goto("/hr/podaci");
 	await expect(
 		page.getByRole("link", { name: /dentalne zdravstvene zaštite/ }).first(),
 	).toHaveAttribute("href", /hzzo\.hr\//);
+	// The lists of institutions are sources too, and their kinds are listed.
+	for (const list of [
+		/specijalističko-konzilijarne zdravstvene zaštite s adresama/,
+		/zdravstvenih njega/,
+		/laboratorijske dijagnostike/,
+	]) {
+		await expect(page.getByRole("link", { name: list }).first()).toHaveAttribute(
+			"href",
+			/hzzo\.hr\//,
+		);
+	}
+	await expect(page.getByText("Zdravstvena njega u kući", { exact: true })).toBeVisible();
 	// The licence asks for the changes to be marked.
 	await expect(
 		page.getByRole("link", { name: /Otvorena dozvola|otvorena dozvola/i }).first(),

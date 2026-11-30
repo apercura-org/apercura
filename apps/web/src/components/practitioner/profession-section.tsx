@@ -4,6 +4,7 @@ import {
 	CZ_SPECIALIST,
 	ES_MEDICAL_PRACTICE,
 	ES_OTHER_PRACTICE,
+	isHrFacilityProfession,
 	PL_SPECIALIST,
 } from "@apercura/core/taxonomy";
 import { Fact, FactList } from "@apercura/ui";
@@ -253,6 +254,17 @@ export async function ProfessionSection({
 	// Croatia lists its contracted doctors as HZZO publishes them: the practice and its activity
 	// say it all, with no specialty or qualification of their own.
 	const croatian = payload.country === "HR";
+	// A Croatian institution of HZZO's other lists: its code in its list, its contracted activities
+	// and, for home nursing, the municipalities it serves, in the list's words.
+	const croatianInstitution = croatian && isHrFacilityProfession(payload.professionCode);
+	const croatianOf = (source: string) =>
+		croatianInstitution
+			? payload.qualifications
+					.filter((item) => item.source === source && item.label)
+					.map((item) => item.label as string)
+			: [];
+	const croatianActivities = croatianOf("hr-hzzo-djelatnost");
+	const croatianAreas = croatianOf("hr-hzzo-podrucje");
 	// Latvia lists places: a GP practice names its GPs as the National Health Service publishes
 	// them; a pharmacy says whether it is a pharmacy or a branch.
 	const latvian = payload.country === "LV";
@@ -684,6 +696,32 @@ export async function ProfessionSection({
 										{t("irish.hiqaLink")}
 									</ExternalLink>
 								}
+							/>
+						) : null}
+					</>
+				) : croatianInstitution ? (
+					<>
+						<Fact
+							label={t("croatianFacts.code")}
+							value={
+								<>
+									<span className="tabular-nums">{identifier}</span>
+									<span className="mt-1 block text-meta text-ink-muted">
+										{t("croatianFacts.codeNote")}
+									</span>
+								</>
+							}
+						/>
+						{croatianActivities.length > 0 ? (
+							<Fact
+								label={t("croatianFacts.activities")}
+								value={<span lang="hr">{listValue(croatianActivities)}</span>}
+							/>
+						) : null}
+						{croatianAreas.length > 0 ? (
+							<Fact
+								label={t("croatianFacts.areas")}
+								value={<span lang="hr">{croatianAreas.join(", ")}</span>}
 							/>
 						) : null}
 					</>
