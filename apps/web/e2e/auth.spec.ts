@@ -63,7 +63,9 @@ test("Pro Santé Connect is offered to sign in in France only", async ({ page })
 
 	for (const path of ["/gb/pro/connexion", "/at/pro/connexion", "/no/pro/connexion"]) {
 		await page.goto(path);
-		await expect(page.getByRole("textbox", { name: /e-?mail/i }), path).toBeVisible();
+		// The e-mail field by its type: its label is in the market's language ("E-post" on /no).
+		const email = page.getByRole("textbox").and(page.locator('input[type="email"]'));
+		await expect(email, path).toBeVisible();
 		await expect(page.getByText(/Pro Santé Connect|e-CPS|\bCPS\b/), path).toHaveCount(0);
 	}
 	await page.goto("/gb/pro/connexion");
