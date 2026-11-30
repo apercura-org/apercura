@@ -35,8 +35,11 @@ import {
 	MT_ID_SCHEMES,
 	type MtIdScheme,
 	mtUrlKey,
+	NL_ID_SCHEMES,
+	type NlIdScheme,
 	NO_ID_SCHEMES,
 	type NoIdScheme,
+	nlUrlKey,
 	noUrlKey,
 	PL_ID_SCHEME,
 	parseAtPractitionerSegment,
@@ -54,6 +57,7 @@ import {
 	parseLtFacilitySegment,
 	parseLvFacilitySegment,
 	parseMtFacilitySegment,
+	parseNlFacilitySegment,
 	parseNoFacilitySegment,
 	parsePlFacilitySegment,
 	parseSeFacilitySegment,
@@ -230,6 +234,22 @@ function mtRef(segment: string): PractitionerRef | null {
 	return parsed
 		? { country: "MT", idScheme: parsed.idScheme, nationalId: parsed.nationalId }
 		: null;
+}
+
+/** The prefix of a Dutch reference (`nl:a990000000001`): a page key names no market by itself. */
+const NL_REF = "nl:";
+
+/**
+ * A Dutch pharmacy or hospital location from the end of a page address or slug, from its key
+ * (`a990000000001`, `z990101`), or from the number its page prints: a KvK establishment number
+ * (twelve digits) or RIVM's location number (six; the caller drops spaces and case).
+ */
+function nlRef(segment: string): PractitionerRef | null {
+	const parsed = parseNlFacilitySegment(segment);
+	if (parsed) return { country: "NL", idScheme: parsed.idScheme, nationalId: parsed.nationalId };
+	if (/^\d{12}$/.test(segment)) return { country: "NL", idScheme: "NL-KVK", nationalId: segment };
+	if (/^\d{6}$/.test(segment)) return { country: "NL", idScheme: "NL-RIVM", nationalId: segment };
+	return null;
 }
 
 /** An Irish facility from the end of a page address or slug, or from its key (`p10000612`). */
@@ -413,6 +433,9 @@ export function parsePractitionerRef(
 	if (trimmed.toLowerCase().startsWith(MT_REF)) {
 		return mtRef(trimmed.slice(MT_REF.length).replace(/\s+/g, "").toLowerCase());
 	}
+	if (trimmed.toLowerCase().startsWith(NL_REF)) {
+		return nlRef(trimmed.slice(NL_REF.length).replace(/\s+/g, "").toLowerCase());
+	}
 	const parts = trimmed.split(/[?#]/)[0]?.split("/").filter(Boolean) ?? [];
 	const segment = trimmed.split(/[/?#]/).filter(Boolean).at(-1) ?? "";
 	const compact = segment.replace(/\s+/g, "").toLowerCase();
@@ -445,6 +468,11 @@ export function parsePractitionerRef(
 	if ((path.length > 1 && path[0]?.toLowerCase() === "mt") || market === "MT") {
 		const maltese = mtRef(compact);
 		if (maltese) return maltese;
+	}
+	// A page address of the Netherlands (`/nl/zorglocatie/…`), or a key typed on a Dutch page.
+	if ((path.length > 1 && path[0]?.toLowerCase() === "nl") || market === "NL") {
+		const dutch = nlRef(compact);
+		if (dutch) return dutch;
 	}
 	// A page address of Switzerland in any of its languages, or a key typed on a Swiss page.
 	if ((path.length > 1 && CH_PATH.test(path[0]?.toLowerCase() ?? "")) || market === "CH") {
@@ -533,7 +561,7 @@ export function parsePractitionerRef(
 /**
  * The short reference of a practitioner (`19999990013`, `w7983`, `gb:a81001`, `cz:39781`,
  * `es:1328000001`, `it:f9000001`, `de:k0a1b2c3d4e`, `ch:h123456789`, `ee:l01909`, `pl:290629`, `ie:p10000612`, `fi:b18aa7f87eca4b97a8e8b438d2e29427`,
- * `lt:5271-12679435`, `si7774`, `hr0185671`, `se:a7312446003969`, `mt:dl001`), as `parsePractitionerRef` reads it.
+ * `lt:5271-12679435`, `si7774`, `hr0185671`, `se:a7312446003969`, `mt:dl001`, `nl:a990000000001`), as `parsePractitionerRef` reads it.
  */
 export function practitionerRefOf(practitioner: { idScheme: string; nationalId: string }): string {
 	if (CH_ID_SCHEMES[practitioner.idScheme as ChIdScheme]) {
@@ -550,6 +578,9 @@ export function practitionerRefOf(practitioner: { idScheme: string; nationalId: 
 	}
 	if (MT_ID_SCHEMES[practitioner.idScheme as MtIdScheme]) {
 		return `${MT_REF}${mtUrlKey(practitioner.nationalId)}`;
+	}
+	if (NL_ID_SCHEMES[practitioner.idScheme as NlIdScheme]) {
+		return `${NL_REF}${nlUrlKey(practitioner.idScheme as NlIdScheme, practitioner.nationalId)}`;
 	}
 	if (practitioner.idScheme === CZ_ID_SCHEME) return `${CZ_REF}${practitioner.nationalId}`;
 	if (practitioner.idScheme === PL_ID_SCHEME) return `${PL_REF}${practitioner.nationalId}`;

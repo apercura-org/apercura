@@ -1,0 +1,1021 @@
+[
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 12,
+		"centroide_ll": "POINT(4.894400 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 5,
+		"centroide_ll": "POINT(4.915700 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1431EF",
+		"huisnummer": 1,
+		"centroide_ll": "POINT(4.752500 52.266100)",
+		"gemeentecode": "0358",
+		"woonplaatsnaam": "Aalsmeer"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 30,
+		"centroide_ll": "POINT(4.320500 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 7,
+		"centroide_ll": "POINT(4.485500 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3221LM",
+		"huisnummer": 3,
+		"centroide_ll": "POINT(4.130800 51.830200)",
+		"gemeentecode": "1992",
+		"woonplaatsnaam": "Hellevoetsluis"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 18,
+		"centroide_ll": "POINT(5.123000 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "4461RS",
+		"huisnummer": 9,
+		"centroide_ll": "POINT(3.890100 51.504100)",
+		"gemeentecode": "0664",
+		"woonplaatsnaam": "Goes"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 2,
+		"centroide_ll": "POINT(5.690700 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8601WX",
+		"huisnummer": 4,
+		"centroide_ll": "POINT(5.659200 53.033100)",
+		"gemeentecode": "1900",
+		"woonplaatsnaam": "Sneek"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 21,
+		"centroide_ll": "POINT(5.798400 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "3584AB",
+		"huisnummer": 1,
+		"centroide_ll": "POINT(5.179900 52.086100)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 200,
+		"centroide_ll": "POINT(4.913200 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 201,
+		"centroide_ll": "POINT(4.935300 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 202,
+		"centroide_ll": "POINT(4.337700 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 203,
+		"centroide_ll": "POINT(4.505100 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 204,
+		"centroide_ll": "POINT(5.141600 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 205,
+		"centroide_ll": "POINT(5.711000 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 206,
+		"centroide_ll": "POINT(5.816900 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 207,
+		"centroide_ll": "POINT(4.913900 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 208,
+		"centroide_ll": "POINT(4.936000 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 209,
+		"centroide_ll": "POINT(4.338400 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 210,
+		"centroide_ll": "POINT(4.505800 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 211,
+		"centroide_ll": "POINT(5.142300 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 212,
+		"centroide_ll": "POINT(5.711700 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 213,
+		"centroide_ll": "POINT(5.817600 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 214,
+		"centroide_ll": "POINT(4.914600 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 215,
+		"centroide_ll": "POINT(4.936700 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 216,
+		"centroide_ll": "POINT(4.339100 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 217,
+		"centroide_ll": "POINT(4.506500 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 218,
+		"centroide_ll": "POINT(5.143000 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 219,
+		"centroide_ll": "POINT(5.712400 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 220,
+		"centroide_ll": "POINT(5.818300 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 221,
+		"centroide_ll": "POINT(4.915300 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 222,
+		"centroide_ll": "POINT(4.937400 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 223,
+		"centroide_ll": "POINT(4.339800 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 224,
+		"centroide_ll": "POINT(4.507200 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 225,
+		"centroide_ll": "POINT(5.143700 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 226,
+		"centroide_ll": "POINT(5.713100 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 227,
+		"centroide_ll": "POINT(5.819000 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 228,
+		"centroide_ll": "POINT(4.916000 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 229,
+		"centroide_ll": "POINT(4.938100 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 230,
+		"centroide_ll": "POINT(4.340500 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 231,
+		"centroide_ll": "POINT(4.507900 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 232,
+		"centroide_ll": "POINT(5.144400 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 233,
+		"centroide_ll": "POINT(5.713800 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 234,
+		"centroide_ll": "POINT(5.819700 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 235,
+		"centroide_ll": "POINT(4.916700 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 236,
+		"centroide_ll": "POINT(4.938800 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 237,
+		"centroide_ll": "POINT(4.341200 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 238,
+		"centroide_ll": "POINT(4.508600 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 239,
+		"centroide_ll": "POINT(5.145100 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 240,
+		"centroide_ll": "POINT(5.714500 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 241,
+		"centroide_ll": "POINT(5.820400 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 242,
+		"centroide_ll": "POINT(4.917400 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 243,
+		"centroide_ll": "POINT(4.939500 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 244,
+		"centroide_ll": "POINT(4.341900 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 245,
+		"centroide_ll": "POINT(4.509300 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 246,
+		"centroide_ll": "POINT(5.145800 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 247,
+		"centroide_ll": "POINT(5.715200 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 248,
+		"centroide_ll": "POINT(5.821100 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 249,
+		"centroide_ll": "POINT(4.918100 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 250,
+		"centroide_ll": "POINT(4.940200 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 251,
+		"centroide_ll": "POINT(4.342600 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 252,
+		"centroide_ll": "POINT(4.510000 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 253,
+		"centroide_ll": "POINT(5.146500 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 254,
+		"centroide_ll": "POINT(5.715900 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 255,
+		"centroide_ll": "POINT(5.821800 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 256,
+		"centroide_ll": "POINT(4.918800 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 257,
+		"centroide_ll": "POINT(4.940900 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 258,
+		"centroide_ll": "POINT(4.343300 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 259,
+		"centroide_ll": "POINT(4.510700 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 260,
+		"centroide_ll": "POINT(5.147200 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 261,
+		"centroide_ll": "POINT(5.716600 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 262,
+		"centroide_ll": "POINT(5.822500 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 263,
+		"centroide_ll": "POINT(4.919500 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 264,
+		"centroide_ll": "POINT(4.941600 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 265,
+		"centroide_ll": "POINT(4.344000 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 266,
+		"centroide_ll": "POINT(4.511400 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 267,
+		"centroide_ll": "POINT(5.147900 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 268,
+		"centroide_ll": "POINT(5.717300 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 269,
+		"centroide_ll": "POINT(5.823200 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 270,
+		"centroide_ll": "POINT(4.920200 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 271,
+		"centroide_ll": "POINT(4.942300 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 272,
+		"centroide_ll": "POINT(4.344700 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 273,
+		"centroide_ll": "POINT(4.512100 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 274,
+		"centroide_ll": "POINT(5.148600 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 275,
+		"centroide_ll": "POINT(5.718000 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 276,
+		"centroide_ll": "POINT(5.823900 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 277,
+		"centroide_ll": "POINT(4.920900 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 278,
+		"centroide_ll": "POINT(4.943000 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 279,
+		"centroide_ll": "POINT(4.345400 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 280,
+		"centroide_ll": "POINT(4.512800 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 281,
+		"centroide_ll": "POINT(5.149300 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 282,
+		"centroide_ll": "POINT(5.718700 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 283,
+		"centroide_ll": "POINT(5.824600 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 284,
+		"centroide_ll": "POINT(4.921600 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 285,
+		"centroide_ll": "POINT(4.943700 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 286,
+		"centroide_ll": "POINT(4.346100 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 287,
+		"centroide_ll": "POINT(4.513500 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 288,
+		"centroide_ll": "POINT(5.150000 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 289,
+		"centroide_ll": "POINT(5.719400 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 290,
+		"centroide_ll": "POINT(5.825300 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 291,
+		"centroide_ll": "POINT(4.922300 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 292,
+		"centroide_ll": "POINT(4.944400 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 293,
+		"centroide_ll": "POINT(4.346800 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "3011JK",
+		"huisnummer": 294,
+		"centroide_ll": "POINT(4.514200 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "3511NP",
+		"huisnummer": 295,
+		"centroide_ll": "POINT(5.150700 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "adres",
+		"postcode": "6211TV",
+		"huisnummer": 296,
+		"centroide_ll": "POINT(5.720100 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "adres",
+		"postcode": "8911YZ",
+		"huisnummer": 297,
+		"centroide_ll": "POINT(5.826000 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	},
+	{
+		"type": "adres",
+		"postcode": "1012AB",
+		"huisnummer": 298,
+		"centroide_ll": "POINT(4.923000 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 299,
+		"centroide_ll": "POINT(4.945100 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "4461RS",
+		"huisnummer": 2,
+		"centroide_ll": "POINT(3.889400 51.504100)",
+		"gemeentecode": "0664",
+		"woonplaatsnaam": "Goes"
+	},
+	{
+		"type": "adres",
+		"postcode": "1091CD",
+		"huisnummer": 100,
+		"centroide_ll": "POINT(4.925200 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "adres",
+		"postcode": "2511GH",
+		"huisnummer": 8,
+		"centroide_ll": "POINT(4.318300 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "adres",
+		"postcode": "8601WX",
+		"huisnummer": 40,
+		"centroide_ll": "POINT(5.662800 53.033100)",
+		"gemeentecode": "1900",
+		"woonplaatsnaam": "Sneek"
+	},
+	{
+		"type": "postcode",
+		"postcode": "1012AB",
+		"centroide_ll": "POINT(4.893200 52.373100)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "postcode",
+		"postcode": "1091CD",
+		"centroide_ll": "POINT(4.915200 52.358900)",
+		"gemeentecode": "0363",
+		"woonplaatsnaam": "Amsterdam"
+	},
+	{
+		"type": "postcode",
+		"postcode": "1431EF",
+		"centroide_ll": "POINT(4.752400 52.266100)",
+		"gemeentecode": "0358",
+		"woonplaatsnaam": "Aalsmeer"
+	},
+	{
+		"type": "postcode",
+		"postcode": "2511GH",
+		"centroide_ll": "POINT(4.317500 52.078600)",
+		"gemeentecode": "0518",
+		"woonplaatsnaam": "'s-Gravenhage"
+	},
+	{
+		"type": "postcode",
+		"postcode": "3011JK",
+		"centroide_ll": "POINT(4.484800 51.920300)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "postcode",
+		"postcode": "3011KL",
+		"centroide_ll": "POINT(4.486100 51.921200)",
+		"gemeentecode": "0599",
+		"woonplaatsnaam": "Rotterdam"
+	},
+	{
+		"type": "postcode",
+		"postcode": "3221LM",
+		"centroide_ll": "POINT(4.130500 51.830200)",
+		"gemeentecode": "1992",
+		"woonplaatsnaam": "Hellevoetsluis"
+	},
+	{
+		"type": "postcode",
+		"postcode": "3511NP",
+		"centroide_ll": "POINT(5.121200 52.091200)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "postcode",
+		"postcode": "3584AB",
+		"centroide_ll": "POINT(5.179800 52.086100)",
+		"gemeentecode": "0344",
+		"woonplaatsnaam": "Utrecht"
+	},
+	{
+		"type": "postcode",
+		"postcode": "4461RS",
+		"centroide_ll": "POINT(3.889200 51.504100)",
+		"gemeentecode": "0664",
+		"woonplaatsnaam": "Goes"
+	},
+	{
+		"type": "postcode",
+		"postcode": "6211TV",
+		"centroide_ll": "POINT(5.690500 50.851100)",
+		"gemeentecode": "0935",
+		"woonplaatsnaam": "Maastricht"
+	},
+	{
+		"type": "postcode",
+		"postcode": "8601WX",
+		"centroide_ll": "POINT(5.658800 53.033100)",
+		"gemeentecode": "1900",
+		"woonplaatsnaam": "Sneek"
+	},
+	{
+		"type": "postcode",
+		"postcode": "8911YZ",
+		"centroide_ll": "POINT(5.796300 53.201100)",
+		"gemeentecode": "0080",
+		"woonplaatsnaam": "Leeuwarden"
+	}
+]

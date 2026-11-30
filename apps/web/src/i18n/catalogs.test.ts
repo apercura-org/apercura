@@ -12,6 +12,7 @@ import {
 	allLtListingSlugs,
 	allLvListingSlugs,
 	allMtListingSlugs,
+	allNlTaxonomySlugs,
 	allNoTaxonomySlugs,
 	allPlListingSlugs,
 	allSeTaxonomySlugs,
@@ -22,6 +23,7 @@ import {
 	FI_DEFAULT_PROFESSIONS,
 	IE_DEFAULT_PROFESSIONS,
 	MT_DEFAULT_PROFESSIONS,
+	NL_DEFAULT_PROFESSIONS,
 	NO_DEFAULT_PROFESSIONS,
 	PL_DEFAULT_PROFESSIONS,
 	SE_DEFAULT_PROFESSIONS,
@@ -58,6 +60,7 @@ import itCH from "../../messages/it-CH.json";
 import itIT from "../../messages/it-IT.json";
 import lt from "../../messages/lt.json";
 import lv from "../../messages/lv.json";
+import nl from "../../messages/nl.json";
 import no from "../../messages/no.json";
 import pl from "../../messages/pl.json";
 import se from "../../messages/se.json";
@@ -127,6 +130,7 @@ const CATALOGS: Record<Locale, unknown> = {
 	"sv-SE": mergeMessages(en, se as Record<string, unknown>),
 	"en-MT": mergeMessages(en, enMT as Record<string, unknown>),
 	"hr-HR": mergeMessages(en, hr as Record<string, unknown>),
+	"nl-NL": mergeMessages(en, nl as Record<string, unknown>),
 };
 
 /** Every message of a catalog by its dotted key (array items are indexed). */
@@ -959,5 +963,70 @@ describe("Malta's overrides", () => {
 		// The advertising rules the data page records.
 		expect(maltese.get("DataMt.sources.conditions.1")).toContain("S.L. 458.32");
 		expect(JSON.stringify(messagesFor("en-MT").DataMt)).not.toMatch(/certif/i);
+	});
+});
+
+describe("the Dutch texts", () => {
+	it("only override keys of the English catalog", () => {
+		const english = flatten(en);
+		expect([...flatten(nl).keys()].filter((key) => !english.has(key))).toEqual([]);
+	});
+
+	it("name every Dutch listing and kind of place, in every catalog and in Dutch", () => {
+		for (const catalog of [en, fr, de, es, it_, nl]) {
+			const labels = flatten(catalog);
+			for (const slug of allNlTaxonomySlugs()) {
+				expect(labels.get(`taxonomy.profession.${slug}`), slug).toBeTruthy();
+			}
+			for (const slug of ["apotheek", "ziekenhuis", "buitenpolikliniek"]) {
+				expect(labels.get(`taxonomy.listing.${slug}`), slug).toBeTruthy();
+			}
+		}
+		const dutch = flatten(nl);
+		expect(dutch.get("taxonomy.listing.apotheek")).toBe("Apotheken");
+		expect(dutch.get("taxonomy.listing.ziekenhuis")).toBe("Ziekenhuizen");
+		expect(dutch.get("taxonomy.profession.polikliniek")).toBe("Buitenpolikliniek");
+		expect(messagesFor("en").Search.markets.NL).toBe("Netherlands");
+		expect(messagesFor("fr").Search.markets.NL).toBe("Pays-Bas");
+	});
+
+	it("write the Netherlands' legal pages in Dutch, list every kind and credit RIVM as it asks", () => {
+		const dutch = flatten(messagesFor("nl-NL"));
+		const english = flatten(en);
+		for (const key of [
+			"LegalNoticeNl.title",
+			// "Privacy" is Dutch too.
+			"PrivacyNl.lead",
+			"TermsNl.title",
+			"AccessibilityNl.title",
+			"DataNl.title",
+		]) {
+			expect(dutch.get(key), key).toBeTruthy();
+			expect(dutch.get(key), key).not.toBe(english.get(key));
+		}
+		for (const code of NL_DEFAULT_PROFESSIONS) {
+			expect(dutch.get(`DataNl.coverage.kinds.${code}`), code).toBeTruthy();
+			expect(english.get(`DataNl.coverage.kinds.${code}`), code).toBeTruthy();
+		}
+		expect(dutch.get("HomePage.title")).not.toBe(english.get("HomePage.title"));
+		expect(dutch.get("LegalNoticeNl.lead")).toMatch(/3:15d/);
+		expect(dutch.get("PrivacyNl.authorityLink")).toMatch(/Autoriteit Persoonsgegevens/);
+		expect(dutch.get("DataNl.licence.list.0")).toContain("Bron: VZinfo.nl, RIVM");
+		// Places, never people: the pharmacists' BIG numbers are never read.
+		expect(dutch.get("PrivacyNl.sections.directory.body.1")).toMatch(/BIG/);
+		// The privacy notice never names a host, and keeps the data in the EEA.
+		expect(dutch.get("PrivacyNl.sections.recipients.body.0")).toContain(
+			"Europese Economische Ruimte",
+		);
+	});
+
+	it("give Astryx its words in Dutch and name every market in Dutch", () => {
+		const english = flatten(en);
+		const dutch = flatten(nl);
+		const astryx = [...english.keys()].filter((key) => key.startsWith("Astryx."));
+		expect(astryx.filter((key) => !dutch.has(key))).toEqual([]);
+		const markets = [...english.keys()].filter((key) => key.startsWith("Search.markets."));
+		expect(markets.filter((key) => !dutch.has(key))).toEqual([]);
+		expect(dutch.get("Search.markets.DE")).toBe("Duitsland");
 	});
 });

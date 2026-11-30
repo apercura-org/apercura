@@ -531,3 +531,36 @@ describe("Maltese pharmacy references", () => {
 		expect(parsePractitionerRef(practitionerRefOf(pharmacy))).toEqual(pharmacy);
 	});
 });
+
+describe("Dutch references", () => {
+	const pharmacy = { country: "NL", idScheme: "NL-KVK", nationalId: "990000000001" };
+	const hospital = { country: "NL", idScheme: "NL-RIVM", nationalId: "990101" };
+
+	it("read the `nl:` reference, a Dutch page address, and a key typed on a Dutch page", () => {
+		expect(parsePractitionerRef("nl:a990000000001")).toEqual(pharmacy);
+		expect(parsePractitionerRef(" NL: A990000000001 ")).toEqual(pharmacy);
+		for (const path of [
+			"https://apercura.org/nl/zorglocatie/voorbeeldapotheek-a990000000001",
+			"/nl/zorglocatie/voorbeeldapotheek-a990000000001/",
+		]) {
+			expect(parsePractitionerRef(path), path).toEqual(pharmacy);
+		}
+		expect(parsePractitionerRef("z990101", "NL")).toEqual(hospital);
+		// The numbers the pages print, typed on a Dutch page.
+		expect(parsePractitionerRef("9900 0000 0001", "NL")).toEqual(pharmacy);
+		expect(parsePractitionerRef("990101", "NL")).toEqual(hospital);
+		expect(parsePractitionerRef("nl:12345")).toBeNull();
+		expect(parsePractitionerRef("nl:")).toBeNull();
+	});
+
+	it("still read other markets' references on a Dutch page", () => {
+		expect(parsePractitionerRef("19999990013", "NL")?.country).toBe("FR");
+		expect(parsePractitionerRef("mt:dl001", "NL")?.country).toBe("MT");
+	});
+
+	it("write the reference back with its market", () => {
+		expect(practitionerRefOf(pharmacy)).toBe("nl:a990000000001");
+		expect(practitionerRefOf(hospital)).toBe("nl:z990101");
+		expect(parsePractitionerRef(practitionerRefOf(hospital))).toEqual(hospital);
+	});
+});

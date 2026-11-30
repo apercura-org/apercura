@@ -1,0 +1,5 @@
+9100901	The Hague	The Hague		52.07667	4.29861	P	PPLG	NL		11	0518			474292		0	Europe/Amsterdam	2026-11-01
+9100902	Scheveningen	Scheveningen		52.10461	4.27557	P	PPL	NL		11	0518			23000		0	Europe/Amsterdam	2026-11-01
+9100903	Hellevoetsluis	Hellevoetsluis		51.83167	4.13333	P	PPL	NL		11	1992			21927		0	Europe/Amsterdam	2026-11-01
+9100904	Sneek	Sneek		53.03297	5.6589	P	PPL	NL		02	1900			32811		0	Europe/Amsterdam	2026-11-01
+9100905	Leeuwarden	Leeuwarden		53.20139	5.80859	P	PPLA	NL		02	0080			124481		0	Europe/Amsterdam	2026-11-01

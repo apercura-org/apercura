@@ -55,7 +55,9 @@
 		"etl:mt": "bun src/cli.ts etl:mt",
 		"fixtures:mt": "bun fixtures/generate-mt.ts",
 		"etl:hr": "bun src/cli.ts etl:hr",
-		"fixtures:hr": "bun fixtures/generate-hr.ts"
+		"fixtures:hr": "bun fixtures/generate-hr.ts",
+		"etl:nl": "bun src/cli.ts etl:nl",
+		"fixtures:nl": "bun fixtures/generate-nl.ts"
 	},
 	"dependencies": {
 		"@apercura/core": "workspace:*",

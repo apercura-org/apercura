@@ -19,6 +19,7 @@ export const COMMANDS = [
 	"etl:se",
 	"etl:mt",
 	"etl:hr",
+	"etl:nl",
 	"etl:places",
 	"etl:place-names",
 	"etl:outbox",
@@ -109,6 +110,10 @@ Commands:
                 Otvorena dozvola; the insured-person counts, premises and ownership
                 are never read), placed in GeoNames' towns, municipalities and
                 settlements, rebuild read models.
+  etl:nl        Import Dutch pharmacies (IGJ's register of established pharmacists, CC0
+                1.0, one page per site, never a pharmacist) and hospital locations (RIVM,
+                VZinfo.nl), located at their BAG address (PDOK's location server, CC0
+                1.0, cached) and placed in CBS's municipalities, rebuild read models.
   etl:places    Import regions, departments, communes and arrondissements
                 (geo.api.gouv.fr), or with --country at the Austrian
                 Bundesländer and Gemeinden (Statistik Austria), or with --country gb
@@ -144,11 +149,14 @@ Commands:
                 towns, municipalities and Zagreb's city districts, with the settlements
                 and postcodes that locate the practices (GeoNames, CC BY 4.0). Run
                 once, then yearly.
+                boundaries, CC BY 4.0), or with --country nl the Dutch provinces and
+                municipalities (CBS's Gebieden in Nederland, CC BY 4.0; their centres from
+                PDOK's location server, CC0 1.0). Run once, then yearly.
   etl:place-names
                 Import the other names of a market's places from GeoNames (CC BY 4.0):
                 the localities inside its municipalities (Visby, Mölnlycke, Ivalo),
                 exonyms (Famagusta) and Cyrillic names (Нарва, Рига), which the search
-                finds the place by. --country se, fi, ee, lv, lt or cy (several, comma
+                finds the place by. --country se, fi, ee, lv, lt, cy or nl (several, comma
                 separated), after the market's places; --source-dir reads <CC>.txt and
                 <CC>-alternatenames.txt (or .zip) instead of downloading them.
   etl:outbox    Send pending cache invalidations to the web app.
@@ -300,6 +308,15 @@ Flags (etl:hr):
                           of the insurer's page. A list that cannot be read is left out
                           (exit code 3).
 
+Flags (etl:nl):
+  --sources <ids>         Lists to import: apotheken, ziekenhuizen (default ETL_NL_SOURCES, else
+                          both).
+                          As for etl:at. A list that cannot be read or fails its checks is left
+                          out and keeps its rows (exit code 3). --source-dir reads
+                          apothekersregister.csv, ziekenhuislocaties.xlsx, pdok.json (the location
+                          server's answers) and, when the Netherlands has no places yet,
+                          cbs-gebieden.json and pdok-gemeenten.json.
+
 Environment:
   DATABASE_URL_ETL (or DATABASE_URL), ETL_PROFESSIONS, ETL_ANS_URLS, ETL_AMELI_URL,
   ETL_FINESS_DATASET_URL, ETL_GEO_API_URL, ETL_GEOCODER_URL, ETL_SOURCE_DIR, ETL_WORK_DIR,
@@ -337,6 +354,8 @@ Environment:
   ETL_SE_PLACES_PAGE_URL, ETL_SE_SOURCE_DIR,
   ETL_MT_PHARMACIES_URL, ETL_MT_CATALOGUE_URL, ETL_MT_PLACES_URL, ETL_MT_SOURCE_DIR,
   ETL_HR_SOURCES, ETL_HR_PAGE_URL, ETL_HR_GEONAMES_URL, ETL_HR_POSTCODES_URL, ETL_HR_SOURCE_DIR,
+  ETL_NL_SOURCES, ETL_NL_APOTHEKEN_URL, ETL_NL_APOTHEKEN_PAGE_URL, ETL_NL_ZIEKENHUIZEN_URL,
+  ETL_NL_PDOK_URL, ETL_NL_PLACES_TABLE, ETL_NL_SOURCE_DIR,
   APP_URL and REVALIDATE_SECRET (cache revalidation).`;
 
 export {
@@ -357,6 +376,7 @@ export {
 	buildLtOptions,
 	buildLvOptions,
 	buildMtOptions,
+	buildNlOptions,
 	buildNoOptions,
 	buildPlOptions,
 	buildSeOptions,
@@ -376,6 +396,7 @@ export {
 	type LtOptions,
 	type LvOptions,
 	type MtOptions,
+	type NlOptions,
 	type NoOptions,
 	type PlOptions,
 	parseArgs,
@@ -398,6 +419,7 @@ export { type ItRunOutcome, runIt } from "./run-it";
 export { type LtRunOutcome, runLt } from "./run-lt";
 export { type LvRunOutcome, runLv } from "./run-lv";
 export { type MtRunOutcome, runMt } from "./run-mt";
+export { type NlRunOutcome, runNl } from "./run-nl";
 export { type NoRunOutcome, runNo } from "./run-no";
 export { type PlRunOutcome, runPl } from "./run-pl";
 export { runSe, type SeRunOutcome } from "./run-se";

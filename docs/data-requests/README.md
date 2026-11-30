@@ -12,9 +12,9 @@ Re-use of Public Sector Information Regulations 2015, or as a plain licence requ
 gives a right to re-use.
 
 Austria has its own request, prepared separately (`at.md`); the United Kingdom's, Czechia's,
-Spain's, Italy's, Germany's, Switzerland's, Estonia's, Poland's, Norway's, Finland's, Lithuania's, Slovenia's, Cyprus's, Latvia's, Sweden's and Malta's candidates are in
+Spain's, Italy's, Germany's, Switzerland's, Estonia's, Poland's, Norway's, Finland's, Lithuania's, Slovenia's, Cyprus's, Latvia's, Sweden's, Malta's and the Netherlands' candidates are in
 `gb.md`,
-`cz.md`, `es.md`, `it.md`, `de.md`, `ch.md`, `ee.md`, `pl.md`, `no.md`, `fi.md`, `lt.md`, `si.md`, `cy.md`, `lv.md`, `se.md` and `mt.md` (Spain opened from the register of centres,
+`cz.md`, `es.md`, `it.md`, `de.md`, `ch.md`, `ee.md`, `pl.md`, `no.md`, `fi.md`, `lt.md`, `si.md`, `cy.md`, `lv.md`, `se.md`, `mt.md` and `nl-big-register.md` (Spain opened from the register of centres,
 REGCESS, Italy from the Ministry of Health's lists of places, Germany from the statistical offices'
 directory of hospitals and the Länder's pharmacy lists, Switzerland from the FOPH's hospital
 figures and the cantons' lists, Estonia from the Health Board's register of providers and the State
@@ -24,7 +24,8 @@ Ministry of the Interior's addresses and the State Agency of Medicines' pharmaci
 Finnish Service Catalogue's public health service locations, Lithuania from VASPVT's licence
 register of institutions, Slovenia from the health insurer's lists of personal doctors, and Cyprus from the Ministry of
 Health's lists of pharmacies, state hospitals and health centres, Sweden from Läkemedelsverket's licensed pharmacies and
-Västra Götaland's health centres, and Malta from the Medicines Authority's licensed pharmacies; the requests below
+Västra Götaland's health centres, Malta from the Medicines Authority's licensed pharmacies, and the Netherlands from the IGJ's
+register of established pharmacists and RIVM's hospital locations; the requests below
 for their registers of people still stand).
 
 ## Tracking

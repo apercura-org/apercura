@@ -103,7 +103,8 @@
 			"CY": "Chipre",
 			"SE": "Suecia",
 			"MT": "Malta",
-			"HR": "Croacia"
+			"HR": "Croacia",
+			"NL": "Países Bajos"
 		}
 	},
 	"HomePage": {
@@ -743,6 +744,14 @@
 			"registrationNote": "El número de la farmacia en la lista de farmacias privadas de los Servicios Farmacéuticos.",
 			"operator": "Gestionado por",
 			"stateFacility": "El Estado (listas de hospitales y centros de salud públicos del Ministerio de Sanidad)"
+		},
+		"dutchFacts": {
+			"establishment": "Número de establecimiento KvK",
+			"establishmentNote": "El número de la farmacia en el registro mercantil neerlandés (Handelsregister), tal como lo indica el registro de la Inspección de Salud y Juventud.",
+			"location": "Número de centro del RIVM",
+			"locationNote": "El número del centro en la lista de centros hospitalarios del RIVM (VZinfo.nl).",
+			"register": "Registro",
+			"registered": "Inscrita en el registro de farmacéuticos establecidos de la Inspección de Salud y Juventud"
 		},
 		"swedishFacts": {
 			"gln": "GLN",
@@ -2069,7 +2078,13 @@
 			"obiteljska-medicina": "Medicina de familia",
 			"pedijatrija": "Pediatría",
 			"ginekologija": "Ginecología",
-			"dentalna-medicina": "Odontología"
+			"dentalna-medicina": "Odontología",
+			"apotheek": "Farmacia",
+			"apotheekvestiging": "Farmacia",
+			"ziekenhuis": "Hospital",
+			"ziekenhuislocatie": "Hospital",
+			"buitenpolikliniek": "Centro de consultas externas",
+			"polikliniek": "Centro de consultas externas"
 		},
 		"listing": {
 			"aerzte": "Médicos sin especialidad indicada",
@@ -2409,7 +2424,10 @@
 			"obiteljska-medicina": "Médicos de familia",
 			"pedijatrija": "Pediatras",
 			"ginekologija": "Ginecólogos",
-			"dentalna-medicina": "Dentistas"
+			"dentalna-medicina": "Dentistas",
+			"apotheek": "Farmacias",
+			"ziekenhuis": "Hospitales",
+			"buitenpolikliniek": "Centros de consultas externas"
 		},
 		"practiceKind": {
 			"office": "Consulta",
@@ -3446,7 +3464,10 @@
 			"SE-GLN": "GLN",
 			"SE-HSA": "HSA-id",
 			"MT-MA": "Licencia de farmacia",
-			"HR-HZZO": "Código de médico del HZZO"
+			"HR-HZZO": "Código de médico del HZZO",
+			"NL-KVK": "Número de establecimiento KvK",
+			"NL-IGJ": "Clave Apercura de una farmacia",
+			"NL-RIVM": "Número de centro del RIVM"
 		}
 	},
 	"Onboarding": {
@@ -12112,6 +12133,417 @@
 			],
 			"formTitle": "Ask for a page to be removed",
 			"formBody": "Give the address of the page and an email address where we can answer you."
+		}
+	},
+	"LegalNoticeNl": {
+		"metaTitle": "Legal notice (Netherlands) · Apercura",
+		"metaDescription": "Legal notice of the Dutch pages of Apercura: the service provider, its address, e-mail, trade register and VAT numbers (Dutch Civil Code, article 3:15d).",
+		"title": "Legal notice",
+		"lead": "Who provides the Dutch pages of Apercura (apercura.org/nl): the information that article 3:15d of the Dutch Civil Code (Burgerlijk Wetboek) asks a provider of an information society service to give.",
+		"sections": {
+			"provider": {
+				"heading": "Service provider (Civil Code, article 3:15d)",
+				"body": [
+					"The Dutch pages of Apercura are provided by the entity below: its name, its address of establishment, its e-mail address and, where they apply, its trade register and registration number and its VAT number. It runs the directory and answers for its content.",
+					"The provider is established in another state of the European Economic Area: its service follows the rules of that state within the coordinated field of the E-Commerce Directive, and this notice gives the information Dutch law asks for as well. No licence is required to run a directory, so no licensing authority is named."
+				]
+			},
+			"service": {
+				"heading": "The service",
+				"body": [
+					"A free directory of the Netherlands’ pharmacies, from the Health and Youth Care Inspectorate’s register of established pharmacists (Inspectie Gezondheidszorg en Jeugd, IGJ), and of its hospital locations and outpatient clinics, from RIVM’s list (VZinfo.nl), without advertising, with a space where a pharmacy or a hospital can complete its own page. Pages are places of care, never the pharmacists or other health professionals who work in them. No appointment is booked and no medicine is sold through Apercura."
+				]
+			},
+			"marketing": {
+				"heading": "Factual pages",
+				"body": [
+					"The pages are not advertising: they show facts from public lists (name, address, kind of place, identifiers) in a neutral order, without ratings, reviews, advertising or paid placement, in keeping with the Civil Code’s rules on unfair commercial practices (article 6:193a and following). No medicine is named or promoted, so the Medicines Act’s rules on advertising (Geneesmiddelenwet, chapter 9) are never engaged. A place of care that completes its page is bound by the same rules."
+				]
+			},
+			"editor": {
+				"heading": "Responsible for the content",
+				"body": [
+					"The person below is responsible for what the provider publishes. Information a place of care adds to its own page is its own responsibility; as a host of information provided by its users, the provider answers for it only under the conditions of the Digital Services Act (Regulation (EU) 2022/2065, article 6)."
+				]
+			},
+			"liability": {
+				"heading": "Content of the pages",
+				"body": [
+					"The directory is built from public lists (the Inspectorate’s register of established pharmacists, RIVM’s hospital locations), placed in the municipalities of Statistics Netherlands (CBS) and located at their address in the Key Register of Addresses and Buildings (BAG). It can be incomplete or out of date: check the information with the pharmacy or the hospital before you go. Every page says how to report an error."
+				]
+			},
+			"ip": {
+				"heading": "Code and data",
+				"body": [
+					"The source code of Apercura is published under the AGPL-3.0 licence. The Inspectorate’s register and the BAG are reused under Creative Commons Zero (CC0 1.0), RIVM’s hospital locations with the credit its publisher asks for (“Bron: VZinfo.nl, RIVM”), CBS’s municipalities and GeoNames’ place names under Creative Commons Attribution 4.0 (CC BY 4.0). The data page lists every source with its credit."
+				]
+			},
+			"review": {
+				"heading": "Status of this text",
+				"body": [
+					"This text is a draft, written before the legal entity was set up. It will be reviewed by a lawyer admitted in the Netherlands (advocaat) before the Dutch pages are announced."
+				]
+			}
+		},
+		"fields": {
+			"name": "Name",
+			"legalForm": "Legal form",
+			"registration": "Trade register and registration number",
+			"address": "Address",
+			"phone": "Phone",
+			"email": "E-mail address",
+			"vatId": "VAT number",
+			"editor": "Responsible for the content"
+		},
+		"dataLink": "Data and sources"
+	},
+	"PrivacyNl": {
+		"metaTitle": "Privacy (Netherlands) · Apercura",
+		"metaDescription": "What data the Dutch pages of Apercura process, where from, why and for how long, and your rights, objection included (GDPR articles 13, 14, 21).",
+		"title": "Privacy",
+		"lead": "What data the Dutch pages of Apercura process, where it comes from, why, for how long and by whom, and how to exercise your rights under the General Data Protection Regulation (GDPR, in Dutch the AVG) and its Dutch implementing act (Uitvoeringswet AVG).",
+		"sections": {
+			"controller": {
+				"heading": "Who is responsible",
+				"body": [
+					"The provider named in the legal notice is the controller of the directory, of the accounts of places of care, of claims and of the requests sent through the site."
+				]
+			},
+			"directory": {
+				"heading": "Directory: data about places of care",
+				"body": [
+					"Data: for a pharmacy, its official name, its visiting address, postcode and town and the Chamber of Commerce’s number of its establishment (KvK-vestigingsnummer), as the Inspectorate’s register publishes them; for a hospital location or an outpatient clinic, its name, its address, its kind and RIVM’s location number, as RIVM’s list publishes them; for both, the point of the address in the Key Register of Addresses and Buildings (BAG). A place that claims its page can add a presentation, languages, a photo and opening hours.",
+					"Never read nor stored: the names and BIG registration numbers of the pharmacists the register lists at each pharmacy, and the Chamber of Commerce number of the business that runs it. Neither list publishes telephone numbers or e-mail addresses.",
+					"Identifier: a page ends with the pharmacy’s establishment number or RIVM’s location number, or, for a pharmacy the register lists without an establishment number, a key derived from its address and name; never a person’s number.",
+					"Purpose: letting the public find a pharmacy or a hospital, where it is and what it is. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
+					"Retention: as long as the source lists the place. A page disappears when the source no longer lists it; a page removed after an objection is never published again.",
+					"Information: the data does not come from the places of care themselves (GDPR article 14). Writing to each of them would involve a disproportionate effort (article 14(5)(b)); this notice, the data page and a notice on every page make the information public."
+				]
+			},
+			"people": {
+				"heading": "Places of care, not people",
+				"body": [
+					"A Dutch page is a pharmacy or a hospital location, never a person’s profile: the register names a pharmacy once for each pharmacist established there, and the directory makes one page of the pharmacy, without the pharmacists. A pharmacy’s official name may still contain a person’s name (“Apotheek Voorbeeld”), and a pharmacy run by a sole trader is that person’s business; that information is then personal data of that person. Anyone it concerns can object, and the page is removed.",
+					"Nothing else about any person is collected: no BIG number, no citizen service number (BSN), no private address, no e-mail, no ratings and no reviews. No patient’s data, and no health data, is processed by the directory."
+				]
+			},
+			"sources": {
+				"heading": "Sources",
+				"body": [
+					"Pharmacies come from the Health and Youth Care Inspectorate’s register of established pharmacists (“Register van gevestigde apothekers”), published under Creative Commons Zero (CC0 1.0); hospital locations and outpatient clinics from RIVM’s list (“Ziekenhuislocaties”, VZinfo.nl), free to reuse with its credit; provinces and municipalities from Statistics Netherlands (CBS), under Creative Commons Attribution 4.0 (CC BY 4.0); addresses and their points from the Key Register of Addresses and Buildings (BAG, Kadaster), through PDOK’s location server, under CC0 1.0. Each source is credited:"
+				]
+			},
+			"balancing": {
+				"heading": "Legitimate interests assessment",
+				"body": [
+					"Purpose: patients need to know which pharmacies and hospitals exist where, a need the State already meets by publishing these lists for public reuse.",
+					"Necessity: only the place’s data from the lists is shown, data the publishers make public anyway, and less of it: no pharmacist is listed, no BIG number, nothing about private life, no ratings, no reviews.",
+					"Balance: a professional context, factual information, a neutral order, no advertising, the minimum of the lists’ fields, an objection that hides a page at once and keeps it from coming back, corrections at the source, and pages that follow every update of the lists. A pharmacy whose establishment the Inspectorate registers, or a hospital RIVM lists, expects to be found in a directory repeating that information. Weighing these points, the interests of patients prevail, and anyone a page concerns can object without giving a reason."
+				]
+			},
+			"accounts": {
+				"heading": "Accounts and claims",
+				"body": [
+					"Data: e-mail address, name, password (stored hashed), second authentication factor, the documents sent to claim a page (proof that the claimant runs the pharmacy or the hospital or acts for it) and team members.",
+					"Purposes: managing the account and checking that a page is claimed by the right place of care. Legal bases: performance of the terms of use (article 6(1)(b)) and the legitimate interests of securing the service (article 6(1)(f)).",
+					"Retention: the account is kept until it is deleted; supporting documents, encrypted, are erased 30 days after the decision."
+				]
+			},
+			"requests": {
+				"heading": "Error reports, objections and contact requests",
+				"body": [
+					"Data: the message, the contact e-mail address when one is given and the page concerned; for a “this is my page” request also the name and phone number. Free text is encrypted.",
+					"Purposes: correcting errors, applying objections and helping a place of care that cannot claim its page online. Legal bases: legitimate interests (article 6(1)(f)) and the right to object (article 21).",
+					"Retention: a report is deleted 6 months after it is closed, a rejected objection one year after its decision, a contact request 12 months after the last exchange. Once an objection is confirmed, or the holder of a claimed page removes it, the page and the data about it are deleted at once, the objection included; all that is kept is a record of the removal (the identifier of the page, the country, the reason, who recorded it and when), so that it is never published again."
+				]
+			},
+			"technical": {
+				"heading": "Technical data and cookies",
+				"body": [
+					"Only cookies strictly necessary to the service are set: the session of signed-in places of care and the chosen language. No advertising or audience measurement cookies, no trackers and no third-party pixels: the Telecommunications Act (Telecommunicatiewet, article 11.7a) asks no consent for them.",
+					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"recipients": {
+				"heading": "Recipients and processors",
+				"body": [
+					"Data is neither sold nor rented, and never used for advertising. Only the provider’s team and the processors below receive it, each for its own part, under a contract that meets GDPR article 28. Data is hosted in the European Economic Area. Maps are loaded from a tile server, which receives the visitor’s IP address like any website."
+				]
+			},
+			"transfers": {
+				"heading": "Transfers outside the European Economic Area",
+				"body": [
+					"Data is transferred outside the European Economic Area only under the safeguards of chapter V of the GDPR (an adequacy decision or standard contractual clauses). Any change of processor will be announced here before it takes effect."
+				]
+			},
+			"automated": {
+				"heading": "Automated decisions",
+				"body": [
+					"No decision about you is taken by automated means alone. A claim is decided by a person, who reads its documents."
+				]
+			},
+			"rights": {
+				"heading": "Your rights",
+				"body": [
+					"You can ask to access your data, to have it corrected or erased, to restrict its processing, to receive it in a portable format and to object to its processing. Write to the address below; you will get an answer within one month.",
+					"You can also lodge a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens), the Netherlands’ supervisory authority (GDPR article 77), or with the supervisory authority of the country where you live or work. A decision of the Autoriteit Persoonsgegevens can be challenged before the Dutch administrative courts."
+				]
+			},
+			"objection": {
+				"heading": "Objecting to a page (GDPR article 21)",
+				"body": [
+					"Anyone a page concerns can object to its publication at any time, without giving a reason. If the page is unclaimed, a form is enough: the page is hidden as soon as the request arrives, deleted after a light check, and the updates of the lists never publish it again. If it is claimed, its holder removes it from their space."
+				]
+			},
+			"changes": {
+				"heading": "Updates to this notice",
+				"body": [
+					"This notice is a draft. It will be reviewed by a lawyer admitted in the Netherlands and by the data protection officer; every version is dated."
+				]
+			}
+		},
+		"fields": {
+			"controller": "Controller",
+			"address": "Address",
+			"email": "Contact for requests",
+			"dpo": "Data protection officer",
+			"effectiveDate": "Effective date",
+			"hostingProvider": "Hosting provider (processor)",
+			"smtp": "E-mail delivery (processor)",
+			"authority": "Supervisory authority"
+		},
+		"objectLink": "How to object to a page",
+		"authorityLink": "The Dutch Data Protection Authority (Autoriteit Persoonsgegevens)",
+		"authorityAddress": "Autoriteit Persoonsgegevens, Postbus 93374, 2509 AJ Den Haag, 088 1805 250"
+	},
+	"TermsNl": {
+		"metaTitle": "Terms of use (Netherlands) · Apercura",
+		"metaDescription": "Terms of use of the Dutch pages of Apercura: a free, factual directory of pharmacies and hospital locations from public lists, without booking.",
+		"title": "Terms of use",
+		"lead": "The rules for using the Dutch pages of Apercura, for the public and for places of care alike.",
+		"sections": {
+			"service": {
+				"heading": "The service",
+				"body": [
+					"Apercura lists, free of charge, the pharmacies of the Health and Youth Care Inspectorate’s register of established pharmacists and the hospital locations and outpatient clinics of RIVM’s list. It lists places of care, not the pharmacists or other health professionals who work in them. It is a directory only: no appointment is booked and no medicine is sold through Apercura. It is run by the provider named in the legal notice.",
+					"Using the directory requires no account. Using the site means accepting these terms."
+				]
+			},
+			"content": {
+				"heading": "What the pages contain",
+				"body": [
+					"Pages show factual information from public lists, as they publish it, in a neutral order, without ratings, reviews, advertising or paid placement, and name no medicine.",
+					"The information may be incomplete or out of date: check it with the pharmacy or the hospital before you go. Every page says how to report an error."
+				]
+			},
+			"health": {
+				"heading": "Not medical advice",
+				"body": [
+					"Apercura gives no medical advice and is not an emergency service. In an emergency, call 112. For urgent care outside office hours, call your GP’s out-of-hours service (huisartsenpost); for medicines outside opening hours, the pharmacy on duty (dienstapotheek)."
+				]
+			},
+			"providers": {
+				"heading": "For places of care",
+				"body": [
+					"Claiming a page is free. It requires a document proving that the claimant runs the pharmacy or the hospital or acts for it, checked by a person before the page is handed over.",
+					"The holder of a page is responsible for the information they add. It must stay factual, accurate and up to date; it must not promote a medicine, nor name health professionals who have not agreed to it."
+				]
+			},
+			"removal": {
+				"heading": "Removing a page",
+				"body": [
+					"Anyone a page concerns can ask for it to be removed at any time: the data page explains how. A claimed page can only be removed by its holder."
+				]
+			},
+			"liability": {
+				"heading": "Liability",
+				"body": [
+					"The provider does its best to keep the service available and accurate, but cannot guarantee it. It is not responsible for the information places of care add to their pages. These limits will be specified during the legal review."
+				]
+			},
+			"ip": {
+				"heading": "Code and data",
+				"body": [
+					"The source code is published under the AGPL-3.0 licence. The Inspectorate’s register and the BAG are under CC0 1.0: anyone may reuse them, from their source or from these pages. RIVM’s hospital locations may be reused with the credit “Bron: VZinfo.nl, RIVM”, CBS’s municipalities under CC BY 4.0 with CBS’s credit."
+				]
+			},
+			"law": {
+				"heading": "Governing law and disputes",
+				"body": [
+					"The governing law will be specified during the legal review; the mandatory consumer protection rules of the country of residence always apply. In case of a dispute, first write to the contact address to look for an amicable solution."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Provider",
+			"effectiveDate": "Effective date",
+			"contact": "Contact"
+		}
+	},
+	"AccessibilityNl": {
+		"metaTitle": "Accessibility (Netherlands) · Apercura",
+		"metaDescription": "Accessibility of the Dutch pages of Apercura: the WCAG 2.2 AA target, what was checked, what remains, and how to report a problem.",
+		"title": "Accessibility",
+		"lead": "Apercura is designed for everyone, including older and low-vision people. This statement says where the Dutch pages stand.",
+		"sections": {
+			"scope": {
+				"heading": "Scope",
+				"body": [
+					"The Temporary Decree on the digital accessibility of government (Tijdelijk besluit digitale toegankelijkheid overheid) asks public sector bodies for accessible websites and an accessibility statement, and the act implementing the European Accessibility Act (Implementatiewet toegankelijkheidsvoorschriften producten en diensten) covers e-commerce and the other services it lists, not a free directory. Apercura is a private directory without public funding, so this statement is voluntary. Apercura’s provider aims for the same level on every page: WCAG 2.1 level AA (EN 301 549), and WCAG 2.2 AA beyond it."
+				]
+			},
+			"status": {
+				"heading": "Where the site stands",
+				"body": [
+					"The Dutch pages share the code of the other markets’ pages and their tests. The site partially meets WCAG 2.2 AA: this rests on a self-assessment and automated tests, not yet on a full audit, which is in progress."
+				]
+			},
+			"tests": {
+				"heading": "What was checked",
+				"list": [
+					"Automated axe-core checks (WCAG 2.0, 2.1 and 2.2 rules, levels A and AA) on every page type, at every release.",
+					"Keyboard-only journeys with a visible focus.",
+					"Body text of at least 18 px, targets of at least 44 px, nothing that relies on colour alone, no horizontal scrolling at 390 px."
+				]
+			},
+			"pending": {
+				"heading": "What remains to be checked",
+				"list": [
+					"A manual pass with the VoiceOver and NVDA screen readers, in Dutch.",
+					"A full audit against WCAG 2.2 AA on a sample of pages, including the Dutch texts."
+				]
+			},
+			"feedback": {
+				"heading": "Report a problem",
+				"body": [
+					"If a page or a feature is hard to use, write to the address below: say which page and what blocked you. We answer within one month and, where needed, give you the information in another form. Digitoegankelijk (digitoegankelijk.nl) explains the accessibility rules that apply in the Netherlands."
+				]
+			}
+		},
+		"fields": {
+			"contact": "Contact",
+			"date": "Date of this statement"
+		},
+		"authorityLink": "Digitoegankelijk (digitoegankelijk.nl)"
+	},
+	"DataNl": {
+		"metaTitle": "Data and sources (Netherlands) · Apercura",
+		"metaDescription": "Where the Dutch pages of Apercura come from (the Health and Youth Care Inspectorate, RIVM, CBS, the BAG), under which licence, and how to correct or remove a page.",
+		"title": "Data and sources",
+		"lead": "Every Dutch page is built from a public list. Here is where the data comes from, under which licence and credit, what is kept and why, when it was updated, and how to correct or remove a page.",
+		"status": {
+			"heading": "Last update",
+			"body": "The Health and Youth Care Inspectorate updates its register of established pharmacists every week, RIVM its list of hospital locations once a year; the directory reads both every week. A page changes only when its facts change at the source.",
+			"importedAt": "Last import",
+			"checkedAt": "Sources last checked",
+			"notImported": "The Dutch directory has not been imported yet on this site.",
+			"notImportedValue": "Not imported yet"
+		},
+		"sources": {
+			"heading": "Sources",
+			"body": "The Health and Youth Care Inspectorate publishes its register of established pharmacists under Creative Commons Zero (CC0 1.0), Kadaster the Key Register of Addresses and Buildings (BAG) likewise; RIVM publishes its hospital locations on VZinfo.nl, free to reuse with the credit “Bron: VZinfo.nl, RIVM”; Statistics Netherlands its municipalities under Creative Commons Attribution 4.0 (CC BY 4.0). Each credit below is printed word for word.",
+			"caption": "Data sources of the Dutch directory",
+			"columns": {
+				"source": "Source",
+				"use": "Used for",
+				"licence": "Licence and credit",
+				"frequency": "Updated"
+			},
+			"items": {
+				"nl-igj-apotheken": {
+					"use": "Pharmacies: official names, visiting addresses, postcodes, towns and KvK establishment numbers (never the pharmacists’ names or BIG numbers)",
+					"frequency": "Every week, by the Health and Youth Care Inspectorate"
+				},
+				"nl-rivm-ziekenhuizen": {
+					"use": "Hospital locations and outpatient clinics: names, addresses, kinds and RIVM’s location numbers",
+					"frequency": "Once a year, by RIVM (reference month March 2026)"
+				},
+				"nl-cbs-gebieden": {
+					"use": "Provinces and municipalities, and their populations",
+					"frequency": "Once a year, by Statistics Netherlands"
+				},
+				"nl-pdok-bag": {
+					"use": "The point of every address on the map, its municipality and its town, and each municipality’s centre",
+					"frequency": "Every day, by Kadaster; read for new addresses at every import"
+				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: the towns and villages inside each municipality (Scheveningen, Hellevoetsluis) and their names in other languages (Ljouwert)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
+				"map": {
+					"name": "Map data",
+					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
+					"use": "Maps on the pages",
+					"frequency": "Continuously"
+				}
+			},
+			"ccBy": "CC BY 4.0",
+			"cc0": "CC0 1.0",
+			"credit": "Free reuse with credit",
+			"odbl": "ODbL"
+		},
+		"licence": {
+			"heading": "The licences of the lists",
+			"body": [
+				"The Health and Youth Care Inspectorate publishes its register under Creative Commons Zero (CC0 1.0), as the Dutch government publishes its open data unless stated otherwise: anyone may copy, share and adapt it, for any purpose, without conditions."
+			],
+			"list": [
+				"RIVM’s hospital locations are free to reuse provided VZinfo.nl is clearly named, as the workbook’s explanation sheet says: every page built from them carries “Bron: VZinfo.nl, RIVM”.",
+				"Statistics Netherlands’ municipalities are reused under CC BY 4.0, with its credit (“Bron: CBS”); GeoNames’ place names likewise. The BAG, through PDOK, is under CC0 1.0, and is credited all the same.",
+				"Personal data: no licence is a legal basis for processing personal data. The directory lists places of care, never people: the register’s pharmacists are never read.",
+				"The pages show the lists’ facts without distorting them, and never use a publisher’s name to recommend Apercura."
+			],
+			"changesHeading": "What is kept, and why",
+			"changes": "The register lists every pharmacy where a pharmacist is established, once for each pharmacist. The directory keeps one page per pharmacy, with its official name, visiting address, postcode, town and establishment number, and never reads the pharmacists’ names or BIG numbers, nor the Chamber of Commerce number of the business. It leaves out the pharmacies of the Caribbean Netherlands (Bonaire, Sint Eustatius and Saba), which have no Dutch postcode and are not part of the market. Every pharmacy and hospital is located at its address in the BAG, else at the centre of its postcode, and placed in the municipality the BAG names.",
+			"licenceLink": "Creative Commons Zero (CC0 1.0)",
+			"datasetLink": "The register of established pharmacists (igj.nl)"
+		},
+		"coverage": {
+			"heading": "Places of care covered",
+			"body": [
+				"Pages are generated for every pharmacy of the Health and Youth Care Inspectorate’s register in the European Netherlands, community and hospital pharmacies alike, and for every hospital location and outpatient clinic of RIVM’s list.",
+				"Not listed: GPs, dentists, physiotherapists, psychologists, midwives, care homes and health professionals. The Netherlands has no open list of them: the BIG register is searched one person at a time and is not open data.",
+				"A pharmacy or a hospital is placed at its address in the BAG; the few the BAG does not know are placed at the centre of their postcode."
+			],
+			"kinds": {
+				"NL_HOSPITAL": "Hospital locations: general, academic and children’s hospitals (RIVM)",
+				"NL_OUTPATIENT_CLINIC": "Outpatient clinics a hospital runs away from its main sites (buitenpoliklinieken, RIVM)",
+				"NL_PHARMACY": "Pharmacies of the register of established pharmacists (IGJ)"
+			},
+			"kindsLabel": "Imported"
+		},
+		"identifiers": {
+			"heading": "Identifiers",
+			"body": [
+				"The address of every page ends with a key built from the place’s own identifier, so a page can be found and checked at its source:"
+			],
+			"list": [
+				"/nl/zorglocatie/voorbeeldapotheek-a990000000001: a pharmacy and its KvK establishment number, as the Inspectorate’s register gives it (990000000001).",
+				"/nl/zorglocatie/voorbeeld-ziekenhuis-z990101: a hospital location and its number in RIVM’s database (990101).",
+				"/nl/zorglocatie/ziekenhuisapotheek-voorbeeld-x3fa9c01b2e: a pharmacy the register lists without an establishment number, by a key derived from its address and name.",
+				"A person’s number (BIG, BSN) is never used."
+			]
+		},
+		"correct": {
+			"heading": "Correct an error",
+			"body": [
+				"The pages repeat the lists: a lasting correction is made at the source, and the page follows at the next import.",
+				"For anything else, use the form: we check every report."
+			],
+			"list": [
+				"A pharmacist reports a change of establishment, name or address of the pharmacy to the Health and Youth Care Inspectorate, which updates its register.",
+				"A hospital reports a change of location to RIVM (VZinfo.nl), which updates its list once a year."
+			],
+			"formTitle": "Report an error",
+			"formBody": "Give the address of the page and what is wrong."
+		},
+		"remove": {
+			"heading": "Remove a page",
+			"body": [
+				"Anyone a page concerns can object to its publication at any time, without giving a reason (GDPR article 21). An unclaimed page is hidden as soon as the request arrives and deleted after a light check; it never comes back with the updates of the lists. A claimed page is removed by its holder, from their space."
+			],
+			"formTitle": "Ask for a page to be removed",
+			"formBody": "Give the address of the page and an e-mail address where we can answer you."
 		}
 	}
 }

@@ -505,6 +505,26 @@ imports them too). The scheduler reruns the import every Friday at 05:30 UTC
 cannot be read, or its publisher or licence changed, the pages staying as they are
 ([data-import.md](./data-import.md#malta)).
 
+The Netherlands (`/nl`) has its own import, from the Health and Youth Care
+Inspectorate's register of established pharmacists (CC0 1.0) and RIVM's hospital
+locations (VZinfo.nl): about 2,200 pharmacies, hospitals and outpatient clinics,
+located at their BAG address through PDOK's location server. Import the places
+first, then dry-run it once:
+
+```sh
+apercura-compose run --rm --entrypoint "apercura etl:places" etl --country nl
+apercura-compose run --rm --entrypoint "apercura etl:nl" etl --dry-run
+apercura-compose run --rm --entrypoint "apercura etl:nl" etl
+apercura-compose run --rm --entrypoint "apercura etl:place-names" etl --country nl
+```
+
+The places are CBS's 12 provinces and 342 municipalities (CC BY 4.0) with PDOK's
+municipal centres (the first `etl:nl` imports them too). The first run asks PDOK
+for about 2,000 addresses (under a minute) and caches the answers; later runs ask
+only for new ones. The scheduler reruns the import every Sunday at 05:30 UTC
+(`ETL_NL_SCHEDULE_ARGS` adds flags); exit code `3` when a list was left out
+([data-import.md](./data-import.md#the-netherlands)).
+
 ## Scheduled jobs
 
 The `scheduler` service runs [`docker/crontab`](../docker/crontab) with

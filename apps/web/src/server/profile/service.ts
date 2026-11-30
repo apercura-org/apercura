@@ -15,6 +15,7 @@ import {
 	normalizeLtPostcode,
 	normalizeLvPostcode,
 	normalizeMtPostcode,
+	normalizeNlPostcode,
 	normalizeNoPostcode,
 	normalizePlPostcode,
 	normalizeSePostcode,
@@ -246,7 +247,9 @@ export async function setSiteHidden(
  * postcodes, by the settlement's name, in the page's municipality first; Slovenia,
  * whose municipalities carry the postcodes of their settlements (GURS), like Switzerland, and
  * Croatia, whose municipalities carry their settlements' postcodes (GeoNames); Malta by
- * the locality's English or Maltese name (`mtLocalityOfName`), else the closest one.
+ * the locality's English or Maltese name (`mtLocalityOfName`), else the closest one; the
+ * Netherlands, like Norway and Sweden, by the municipality of the postcode's places of care, else
+ * by the municipality's name.
  */
 export async function addOwnerSite(db: Database, practitionerId: number, input: OwnerSiteData) {
 	return db.transaction(async (tx) => {
@@ -294,7 +297,9 @@ export async function addOwnerSite(db: Database, practitionerId: number, input: 
 																			? (normalizeMtPostcode(input.postcode) ?? input.postcode)
 																			: country === "HR"
 																				? (normalizeHrPostcode(input.postcode) ?? input.postcode)
-																				: input.postcode;
+																				: country === "NL"
+																					? (normalizeNlPostcode(input.postcode) ?? input.postcode)
+																					: input.postcode;
 		if (!adapter.address.postcode.test(postcode)) throw new ProfileError("UNKNOWN_PLACE");
 		const district = country === "AT" ? /^1(\d{2})0$/.exec(postcode)?.[1] : undefined;
 		const [place] =
@@ -312,11 +317,11 @@ export async function addOwnerSite(db: Database, practitionerId: number, input: 
 						p.population DESC NULLS LAST, p.id
 					LIMIT 1
 				`)
-				: country === "NO" || country === "SE"
-					? // A Norwegian or Swedish address names its post town (`2050 Jessheim`, `417 05
-						// Göteborg`), not always its municipality (Ullensaker, Partille), and neither market's
-						// municipalities carry postcodes: the municipality the register's facilities of that
-						// postcode are in, else by its name.
+				: country === "NO" || country === "SE" || country === "NL"
+					? // A Norwegian, Swedish or Dutch address names its post town (`2050 Jessheim`, `417 05
+						// Göteborg`, `3221 AA Hellevoetsluis`), not always its municipality (Ullensaker,
+						// Partille, Voorne aan Zee), and no such market's municipalities carry postcodes: the
+						// municipality the register's facilities of that postcode are in, else by its name.
 						await tx.execute<{ id: number }>(sql`
 					WITH by_postcode AS (
 						SELECT s.place_id FROM directory.sites s

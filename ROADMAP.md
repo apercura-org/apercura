@@ -389,6 +389,27 @@ hospital or health centre is listed. Left:
   nutrition) on the page of their hospital, once hospitals are listed; the Sunday roster, if the
   Medicines Authority publishes it as open data.
 
+### 10a. The Netherlands (`/nl`): open, pharmacies and hospital locations
+
+Done in [#246](https://github.com/apercura-org/apercura/issues/246): `/nl` in Dutch (locale
+`nl-NL`, the Dutch catalog Belgium's `nl-BE` builds on), built weekly by `etl:nl` from the Health
+and Youth Care Inspectorate's register of established pharmacists (CC0 1.0: 1,964 pharmacy sites,
+one page per site, never a pharmacist) and RIVM's hospital locations (VZinfo.nl, "Bron: VZinfo.nl,
+RIVM": 112 hospitals, 136 outpatient clinics), located at their BAG address through PDOK (CC0 1.0)
+and placed in CBS's 342 municipalities (CC BY 4.0); a legal notice under article 3:15d of the Civil
+Code, a privacy notice under the GDPR and the UAVG with the article 14 information and the
+Autoriteit Persoonsgegevens, claims by documents, no booking
+([data import](./docs/data-import.md#the-netherlands),
+[ADR 0002](./docs/adr/0002-multi-country.md#netherlands-nl)). Left:
+
+- Have a lawyer admitted in the Netherlands review the legal notice, privacy notice, terms and
+  accessibility statement (in Dutch and in English), and a native speaker the Dutch catalog.
+- Send CIBG the letter of
+  [`docs/data-requests/nl-big-register.md`](./docs/data-requests/nl-big-register.md), to check the
+  BIG registration of whoever claims a page.
+- GPs, dentists and other practices: no open list (the LRZa has no bulk file and no licence).
+- A Frisian interface (`/nl-fy`), if asked for; Fryslân's place names already come from GeoNames.
+
 ### 10b. Other small open-data markets
 
 - Slovenia opened (section 15).

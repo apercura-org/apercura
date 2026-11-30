@@ -1420,3 +1420,88 @@ export function parseMtFacilitySegment(segment: string): MtFacilitySegment | nul
 	if (!key) return null;
 	return { ...key, namePart: dash < 0 ? "" : segment.slice(0, dash) };
 }
+
+/**
+ * Dutch identifiers. A page is a place of care, never a person:
+ * - a pharmacy of the Health and Youth Care Inspectorate's register of established pharmacists
+ *   (IGJ, "Register van gevestigde apothekers"), keyed by the Chamber of Commerce's number of
+ *   its establishment (KvK-vestigingsnummer, twelve digits, `000018005195`) where the register
+ *   gives one; the register lists a pharmacy once per pharmacist established there, and the
+ *   pharmacists' names and BIG numbers are never read;
+ * - a pharmacy the register lists without an establishment number (most hospital pharmacies),
+ *   keyed by ten hexadecimal digits the import derives from its postcode, address and name
+ *   (`3fa9c01b2e`): a renamed or moved one gets a new page;
+ * - a hospital location of RIVM's list (VZinfo, "Ziekenhuislocaties"), keyed by its location
+ *   number in RIVM's database (`Locnr`, six digits, `101804`).
+ * A page URL ends with the key after a letter naming its kind
+ * (`apotheek-groen-aalsmeer-a000018005195`, `ziekenhuisapotheek-x3fa9c01b2e`,
+ * `admiraal-de-ruyter-ziekenhuis-goes-z101804`), so the three never meet.
+ */
+export const NL_ID_SCHEMES = {
+	/** A pharmacy of the IGJ register: its KvK establishment number. */
+	"NL-KVK": { prefix: "a", pattern: /^\d{12}$/ },
+	/** A pharmacy of the IGJ register without one: a key derived from its address and name. */
+	"NL-IGJ": { prefix: "x", pattern: /^[0-9a-f]{10}$/ },
+	/** A hospital location of RIVM's list: its location number. */
+	"NL-RIVM": { prefix: "z", pattern: /^\d{6}$/ },
+} as const;
+
+export type NlIdScheme = keyof typeof NL_ID_SCHEMES;
+
+const NL_SCHEMES = Object.keys(NL_ID_SCHEMES) as NlIdScheme[];
+
+/** True when `value` is a key of a Dutch scheme (syntax only: the place may not exist). */
+export function isValidNlSourceId(scheme: string, value: string): boolean {
+	const entry = NL_ID_SCHEMES[scheme as NlIdScheme];
+	return entry ? entry.pattern.test(value) : false;
+}
+
+/** The key of a Dutch page as its URL ends (`a000018005195`, `x3fa9c01b2e`, `z101804`). */
+export function nlUrlKey(scheme: NlIdScheme, nationalId: string): string {
+	return `${NL_ID_SCHEMES[scheme].prefix}${nationalId}`;
+}
+
+/**
+ * Canonical path segment of a Dutch page: `{name}-{key}` (`apotheek-groen-aalsmeer-a000018005195`),
+ * the accents dropped (`Máxima` → `maxima`) and an apostrophe left out (`'s-Gravenhage` →
+ * `s-gravenhage`), as Dutch URLs write them.
+ */
+export function nlFacilitySlug(name: string, scheme: NlIdScheme, nationalId: string): string {
+	const key = nlUrlKey(scheme, nationalId);
+	const base = slugify(name).slice(0, 80).replace(/-+$/, "");
+	return base ? `${base}-${key}` : key;
+}
+
+export type NlFacilityKey = { idScheme: NlIdScheme; nationalId: string };
+
+/**
+ * Reads a Dutch key as its page URL ends (`a000018005195`, `X3FA9C01B2E`, `z101804`). Null for
+ * anything else.
+ */
+export function parseNlKey(token: string): NlFacilityKey | null {
+	const lower = token.trim().toLowerCase();
+	for (const idScheme of NL_SCHEMES) {
+		const { prefix, pattern } = NL_ID_SCHEMES[idScheme];
+		if (!lower.startsWith(prefix)) continue;
+		const nationalId = lower.slice(prefix.length);
+		if (pattern.test(nationalId)) return { idScheme, nationalId };
+	}
+	return null;
+}
+
+export type NlFacilitySegment = NlFacilityKey & {
+	/** Name part before the key, possibly empty. */
+	namePart: string;
+};
+
+/**
+ * Parses the last segment of a Dutch page URL (`{name}-{key}`). Returns null unless it ends with
+ * a valid key, so invalid URLs never reach the database.
+ */
+export function parseNlFacilitySegment(segment: string): NlFacilitySegment | null {
+	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(segment)) return null;
+	const dash = segment.lastIndexOf("-");
+	const key = parseNlKey(dash < 0 ? segment : segment.slice(dash + 1));
+	if (!key) return null;
+	return { ...key, namePart: dash < 0 ? "" : segment.slice(0, dash) };
+}

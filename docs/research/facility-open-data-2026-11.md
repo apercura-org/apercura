@@ -39,7 +39,7 @@ The verdicts were harmonised to this scale. Croatia's research notes said "possi
 | Denmark (dk)                | PARTIAL                  | SOR, nightly, 101,121 rows                                         | none stated ("frit tilgængelige")                  |
 | Croatia (hr)                | POSSIBLE                 | HZZO contracted providers; Zagreb layers                           | HZZO's Otvorena dozvola; Otvorena dozvola (Zagreb) |
 | Belgium (be)                | PARTIAL                  | Flanders care points; Wallonia care homes; AFMPS pharmacies        | Flemish free reuse; CC BY; AFMPS needs permission  |
-| Netherlands (nl)            | PARTIAL                  | IGJ pharmacy register; RIVM emergency hospitals                    | CC0; public domain                                 |
+| Netherlands (nl)            | PARTIAL (open, #246)     | IGJ pharmacy register; RIVM hospital locations (VZinfo.nl)         | CC0; free reuse with credit                        |
 | Sweden (se)                 | PARTIAL                  | Läkemedelsverket licensed pharmacies                               | CC BY 4.0                                          |
 | Malta (mt)                  | PARTIAL                  | Medicines Authority licensed pharmacies                            | CC BY 4.0                                          |
 | North Macedonia (mk)        | PARTIAL                  | MoH e-health institution register (2019); MALMED pharmacies (2021) | CC0                                                |
@@ -177,6 +177,26 @@ Hospitals, health centres and GPs are covered by HSE layers on GeoHive under CC 
 - acute hospital locations: the RIVM emergency-department survey, Public Domain Mark, about 80.
 
 The central register of all providers (LRZa, about 285,000 providers) is a search portal with no bulk file and no licence. Nursing homes, GP practices and clinics therefore have no open list.
+
+**Opened (#246, 2026-11-30)** from the IGJ register and, for hospitals, RIVM's full list of hospital
+locations on VZinfo.nl rather than the emergency-department survey below:
+
+- **VZinfo.nl "Ziekenhuislocaties 2026"** (RIVM). URL:
+  https://www.vzinfo.nl/documenten/ziekenhuislocaties-2026 (workbook
+  https://www.vzinfo.nl/sites/default/files/2026-11/Ziekenhuis_locaties_rivm_2026.xlsx). Terms, in
+  the workbook's "Toelichting" sheet, verbatim: "Informatie uit VZinfo.nl is vrij te gebruiken mits
+  duidelijk wordt verwezen naar VZinfo.nl"; credited "Bron: VZinfo.nl, RIVM". Reference month March
+  2026, yearly. Fields: Locnr, Organisatienummer, Naam, Organisatie, Straat, Nummer, Postcode, PC6,
+  Plaats, Bron, Organisatiesoort, Type. 248 locations: 97 general, 8 academic and 7 children's
+  hospitals, 136 outpatient clinics (buitenpoliklinieken). No person names, no coordinates.
+  **VERIFIED.**
+- The IGJ CSV of 26 November 2026, read in full: 2,200 lines, of which 231 blank (a pharmacist with
+  no site) and 1,969 sites; 1,865 sites carry a Vestigingsnummer, 104 (mostly hospital pharmacies)
+  none; 5 sites are in the Caribbean Netherlands (no Dutch postcode). **VERIFIED.**
+- Places: CBS StatLine "Gebieden in Nederland 2026" (86247NED, CC BY 4.0): 342 municipalities with
+  province and population. Points: PDOK's location server (BAG, CC0 1.0), per address and per
+  municipality. GeoNames' Dutch postcode file (NL_full, CC BY 4.0) was considered and set aside: it
+  names no municipality for Voorne aan Zee's postcodes (merged 2023). **VERIFIED.**
 
 - **IGJ "Register van gevestigde apothekers".**
   - Publisher: Inspectie Gezondheidszorg en Jeugd (art. 61(5) Geneesmiddelenwet).

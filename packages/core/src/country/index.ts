@@ -14,6 +14,7 @@ import { italy } from "./it";
 import { lithuania } from "./lt";
 import { latvia } from "./lv";
 import { malta } from "./mt";
+import { netherlands } from "./nl";
 import { norway } from "./no";
 import { poland } from "./pl";
 import { sweden } from "./se";
@@ -86,6 +87,14 @@ export {
 	mtLocalityOfName,
 	mtRegionOf,
 } from "./mt";
+export {
+	NL_HOSPITALS_AS_OF,
+	NL_PLACES_YEAR,
+	NL_PROVINCES,
+	NL_SCHEME_IDS,
+	netherlands,
+	nlProvinceOfCode,
+} from "./nl";
 export { NO_COUNTIES, NO_SCHEME_IDS, norway, OSLO_MUNICIPALITY } from "./no";
 export {
 	PL_OBTAINED_AT,
@@ -109,7 +118,7 @@ export * from "./types";
 
 /**
  * Adapters of the markets the code supports: France, Austria, the United Kingdom, Czechia, Spain,
- * Italy, Germany, Switzerland, Poland, Estonia, Ireland, Norway, Finland, Lithuania, Slovenia, Latvia, Sweden, Malta and Croatia.
+ * Italy, Germany, Switzerland, Poland, Estonia, Ireland, Norway, Finland, Lithuania, Slovenia, Latvia, Sweden, Malta, Croatia and the Netherlands.
  */
 export const COUNTRY_ADAPTERS: Readonly<Partial<Record<CountryCode, CountryAdapter>>> = {
 	FR: france,
@@ -132,6 +141,7 @@ export const COUNTRY_ADAPTERS: Readonly<Partial<Record<CountryCode, CountryAdapt
 	SE: sweden,
 	MT: malta,
 	HR: croatia,
+	NL: netherlands,
 };
 
 /** The adapter of a market, or an error naming a country the code does not support yet. */
@@ -141,7 +151,7 @@ export function countryAdapter(code: string): CountryAdapter {
 	return adapter;
 }
 
-/** The adapter whose pages live under a path segment (`fr`, `at`, `gb`, `cz`, `es`, `it`, `de`, `ch`, `pl`, `ee`, `no`, `ie`, `lt`, `si`, `cy`, `lv`, `se`, `mt`, `hr`), or undefined. */
+/** The adapter whose pages live under a path segment (`fr`, `at`, `gb`, `cz`, `es`, `it`, `de`, `ch`, `pl`, `ee`, `no`, `ie`, `lt`, `si`, `cy`, `lv`, `se`, `mt`, `hr`, `nl`), or undefined. */
 export function adapterOfSegment(segment: string): CountryAdapter | undefined {
 	return Object.values(COUNTRY_ADAPTERS).find((adapter) => adapter?.segment === segment);
 }

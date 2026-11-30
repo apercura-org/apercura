@@ -14,6 +14,7 @@ import { IT_SEARCH_ALIASES } from "./it";
 import { LT_SEARCH_ALIASES } from "./lt";
 import { LV_SEARCH_ALIASES } from "./lv";
 import { MT_SEARCH_ALIASES } from "./mt";
+import { NL_SEARCH_ALIASES } from "./nl";
 import { NO_SEARCH_ALIASES } from "./no";
 import { PL_SEARCH_ALIASES } from "./pl";
 import { SE_SEARCH_ALIASES } from "./se";
@@ -38,6 +39,7 @@ export {
 	LT_SEARCH_ALIASES,
 	LV_SEARCH_ALIASES,
 	MT_SEARCH_ALIASES,
+	NL_SEARCH_ALIASES,
 	NO_SEARCH_ALIASES,
 	PL_SEARCH_ALIASES,
 	SE_SEARCH_ALIASES,
@@ -66,7 +68,8 @@ export const SEARCH_ALIASES: Readonly<
 		| "CY"
 		| "LV"
 		| "SE"
-		| "MT",
+		| "MT"
+		| "NL",
 		SearchAliasTable
 	>
 > = {
@@ -90,4 +93,5 @@ export const SEARCH_ALIASES: Readonly<
 	LV: LV_SEARCH_ALIASES,
 	SE: SE_SEARCH_ALIASES,
 	MT: MT_SEARCH_ALIASES,
+	NL: NL_SEARCH_ALIASES,
 };

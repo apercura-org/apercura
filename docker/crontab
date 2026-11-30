@@ -165,3 +165,11 @@
 # `--sources opca,dent`. Exit codes: 1 failed, 2 blocked, 3 imported without a list that could
 # not be fetched or read (see docs/data-import.md, "Croatia").
 30 4 * * 0 apercura etl:hr $ETL_HR_SCHEDULE_ARGS
+
+# The Netherlands' pharmacies (the Health and Youth Care Inspectorate's register of established
+# pharmacists, CC0 1.0, renamed every week) and hospital locations (RIVM's list on VZinfo.nl), every
+# Sunday at 05:30 UTC, after Croatia's (one import at a time). New addresses are located through PDOK's location
+# server and cached, so a weekly run asks only for the few it has not seen. An unchanged pair of
+# files is skipped. ETL_NL_SCHEDULE_ARGS adds flags. Exit codes: 1 failed, 2 blocked, 3 imported
+# without a list that could not be fetched or read (see docs/data-import.md, "The Netherlands").
+30 5 * * 0 apercura etl:nl $ETL_NL_SCHEDULE_ARGS

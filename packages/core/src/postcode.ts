@@ -122,6 +122,28 @@ const MT_FORMAT: PostcodeFormat = {
 	area: { of: (code) => code.slice(0, 3), alone: () => null },
 };
 
+/**
+ * Dutch postcodes (PostNL): four digits, the first not 0, a space and two letters (`1431 LA`).
+ * The four digits alone are the postcode area (PC4) its places of care are found by; three
+ * digits or fewer are the start of one being typed. The letters alone are never a postcode.
+ */
+const NL_FORMAT: PostcodeFormat = {
+	full: (compact) => {
+		const match = /^([1-9]\d{3})([A-Z]{2})$/.exec(compact);
+		return match ? `${match[1]} ${match[2]}` : null;
+	},
+	area: {
+		of: (code) => code.slice(0, 4),
+		alone: (compact) => (/^[1-9]\d{3}$/.test(compact) ? compact : null),
+	},
+	prefix: (compact) =>
+		/^[1-9]\d{1,2}$/.test(compact)
+			? compact
+			: /^[1-9]\d{3}[A-Z]$/.test(compact)
+				? `${compact.slice(0, 4)} ${compact.slice(4)}`
+				: null,
+};
+
 /** Czech postcodes (PSČ): five digits written `385 01`, the first from 1 to 7. */
 const CZ_FORMAT: PostcodeFormat = {
 	...groupedFormat([3, 2], " ", /[1-7]/),
@@ -150,6 +172,7 @@ const FORMATS: Record<string, PostcodeFormat> = {
 	GB: GB_FORMAT,
 	IE: IE_FORMAT,
 	MT: MT_FORMAT,
+	NL: NL_FORMAT,
 };
 
 /**
@@ -183,7 +206,8 @@ function formatOf(country: string): PostcodeFormat | undefined {
  * - LV: `LV-1050` or `1050`; LT: `LT-01100` or `01100`;
  * - GB: `TR18 4EL`, or its outward code alone (`TR18`);
  * - IE: an Eircode (`D02 X285`), or its routing key alone (`D02`);
- * - MT: `MRS 2202`.
+ * - MT: `MRS 2202`;
+ * - NL: `1431 LA` or `1431LA`, or its area alone (`1431`).
  */
 export function parseSearchPostcode(country: string, raw: string): SearchPostcode | null {
 	const format = formatOf(country);

@@ -139,6 +139,11 @@ const PLACES: Record<MarketCountry, PlaceSuggestion[]> = {
 			kind: "department",
 		},
 	],
+	NL: [
+		populated(931_298, 90, "Amsterdam", "amsterdam", "noord-holland", "0363"),
+		populated(566_221, 91, "’s-Gravenhage", "s-gravenhage", "zuid-holland", "0518"),
+		populated(374_238, 92, "Utrecht", "utrecht", "utrecht", "0344"),
+	],
 };
 
 const LANDINGS = new Set([

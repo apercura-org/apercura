@@ -5,6 +5,7 @@ import {
 	eeKindSlugOf,
 	esKindSlugOf,
 	fiKindSlugOf,
+	nlKindSlugOf,
 	noKindSlugOf,
 	seKindSlugOf,
 } from "@apercura/core/taxonomy";
@@ -189,7 +190,7 @@ export default async function PractitionerPage({ params }: Props) {
 	const content = ownerContentOf(payload, photoUrl);
 	const professionSlug = payload.listingSlug ?? "";
 	// A Spanish centre's, German facility's, Estonian provider's, Norwegian establishment's,
-	// Cypriot or Swedish facility's kind has a singular label of its own ("Consultorio local",
+	// Cypriot, Swedish or Dutch facility's kind has a singular label of its own ("Consultorio local",
 	// "Reha-Klinik", "Perearstikeskus", "Legekontor", "Φαρμακείο", "Öppenvårdsapotek").
 	const professionLabel =
 		labels.profession(
@@ -200,6 +201,7 @@ export default async function PractitionerPage({ params }: Props) {
 				fiKindSlugOf(payload.professionCode) ??
 				cyKindSlugOf(payload.professionCode) ??
 				seKindSlugOf(payload.professionCode) ??
+				nlKindSlugOf(payload.professionCode) ??
 				professionSlugOf(payload.professionCode),
 			gender,
 		) ?? t("unknownProfession");
@@ -222,6 +224,9 @@ export default async function PractitionerPage({ params }: Props) {
 	const url = absoluteUrl(href, locale);
 
 	const slovenian = payload.country === "SI";
+	// Slovenia's, Croatia's and the Netherlands' addresses name their own town, not their
+	// municipality.
+	const ownTown = slovenian || payload.country === "HR" || payload.country === "NL";
 	const identifier = displayId(payload);
 	const { sources, slovenianDates } = await pageSourcesOf(page, locale);
 
@@ -314,10 +319,9 @@ export default async function PractitionerPage({ params }: Props) {
 							addressLine: marketLabel(site.site.addressLine, payload.country),
 							addressComplement: marketLabel(site.site.addressComplement, payload.country),
 							postcode: site.site.postcode,
-							placeName:
-								slovenian || payload.country === "HR"
-									? (site.site.locality ?? site.site.placeName)
-									: localityOf(site.site.placeName, payload.country),
+							placeName: ownTown
+								? (site.site.locality ?? site.site.placeName)
+								: localityOf(site.site.placeName, payload.country),
 							country: payload.country,
 							coordinates: site.coordinates,
 							phone: site.phone?.e164 ?? null,

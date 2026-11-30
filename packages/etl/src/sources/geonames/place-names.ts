@@ -67,6 +67,9 @@ export const GEONAMES_MARKETS: Readonly<Record<string, GeonamesMarket>> = {
 			codes: { "01": "3", "03": "4", "04": "1", "05": "5", "06": "6" },
 		},
 	},
+	// A municipality's CBS code (`0363`) is the locality's second-level code: Scheveningen in Den
+	// Haag's ('s-Gravenhage), the Frisian names of Fryslân's towns (Ljouwert).
+	NL: { container: { admin: 2, kind: "commune" } },
 };
 
 /** How far a locality may be from the place whose name it bears (its centre). */
@@ -92,6 +95,8 @@ export const NAME_LANGUAGES: ReadonlySet<string> = new Set([
 	"lt",
 	"fi",
 	"sv",
+	"nl",
+	"fy",
 	"no",
 	"nb",
 	"nn",

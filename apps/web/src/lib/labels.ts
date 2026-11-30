@@ -21,9 +21,12 @@ import {
 	isIeListingSlug,
 	isItListingSlug,
 	isMtListingSlug,
+	isNlListingSlug,
 	isNoListingSlug,
 	isSeListingSlug,
 	isSiListingSlug,
+	nlKindSlugOf,
+	nlProfessionOfListingSlug,
 	noKindSlugOf,
 	noProfessionOfListingSlug,
 	seKindSlugOf,
@@ -65,7 +68,7 @@ export async function getTaxonomyLabels(locale: Locale) {
 		 * practices", "Kardiologové", "Cardiólogos", "Farmacie", "Spitäler"). With its profession code, a Spanish centre listed under its kind's listing
 		 * reads as its own kind (a local surgery listed with the health centres reads "Consultorio
 		 * local"). A German facility, an Estonian provider, a Norwegian establishment, a Finnish service
-		 * location, a Cypriot or a Swedish facility reads as its kind ("Krankenhaus", "Apotheke", "Perearstikeskus", "Legekontor", "Terveysasema", "Φαρμακείο", "Öppenvårdsapotek"), its listing being plural.
+		 * location, a Cypriot, a Swedish or a Dutch facility reads as its kind ("Krankenhaus", "Apotheke", "Perearstikeskus", "Legekontor", "Terveysasema", "Φαρμακείο", "Öppenvårdsapotek"), its listing being plural.
 		 * A Slovenian doctor reads as their field ("Družinska medicina"): the list gives no gender
 		 * to choose between "družinski zdravnik" and "družinska zdravnica"; a Croatian one too
 		 * ("Obiteljska medicina"), for the same reason.
@@ -82,7 +85,8 @@ export async function getTaxonomyLabels(locale: Locale) {
 				isNoListingSlug(slug) ||
 				isFiListingSlug(slug) ||
 				isCyListingSlug(slug) ||
-				isSeListingSlug(slug)
+				isSeListingSlug(slug) ||
+				isNlListingSlug(slug)
 			) {
 				const kind = isDeListingSlug(slug)
 					? deKindSlugOf(professionCode ?? deProfessionOfListingSlug(slug))
@@ -94,7 +98,9 @@ export async function getTaxonomyLabels(locale: Locale) {
 								? fiKindSlugOf(professionCode ?? fiProfessionOfListingSlug(slug))
 								: isCyListingSlug(slug)
 									? cyKindSlugOf(professionCode ?? cyProfessionOfListingSlug(slug))
-									: seKindSlugOf(professionCode ?? seProfessionOfListingSlug(slug));
+									: isSeListingSlug(slug)
+										? seKindSlugOf(professionCode ?? seProfessionOfListingSlug(slug))
+										: nlKindSlugOf(professionCode ?? nlProfessionOfListingSlug(slug));
 				return (
 					(kind ? lookup(`profession.${kind}`) : null) ??
 					lookup(`profession.${slug}`) ??

@@ -14,6 +14,7 @@ import {
 	allLtListingSlugs,
 	allLvListingSlugs,
 	allMtListingSlugs,
+	allNlListingSlugs,
 	allNoListingSlugs,
 	allPlListingSlugs,
 	allSeListingSlugs,
@@ -54,6 +55,7 @@ const MARKETS = [
 	"SE",
 	"MT",
 	"HR",
+	"NL",
 ] as const satisfies readonly MarketCountry[];
 
 /** The listings of each market (France: its imported professions only). */
@@ -81,6 +83,7 @@ const LISTED: Record<MarketCountry, (slug: string) => boolean> = {
 	SE: (slug) => allSeListingSlugs().has(slug),
 	MT: (slug) => allMtListingSlugs().has(slug),
 	HR: (slug) => allHrListingSlugs().has(slug),
+	NL: (slug) => allNlListingSlugs().has(slug),
 };
 
 /** Slugs a market maps but does not list yet: France's professions not imported. */
@@ -105,6 +108,7 @@ const MAPPED: Record<MarketCountry, (slug: string) => boolean> = {
 	SE: () => false,
 	MT: () => false,
 	HR: () => false,
+	NL: () => false,
 };
 
 const listing = (slug: string): SearchTerm => ({ kind: "listing", slug });
@@ -652,6 +656,26 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["dentist", UNLISTED],
 		["sptar", UNLISTED],
 	],
+	NL: [
+		["apotheek", listing("apotheek")],
+		["Apotheken", listing("apotheek")],
+		["apotheker", listing("apotheek")],
+		["ziekenhuisapotheek", listing("apotheek")],
+		["ziekenhuis", listing("ziekenhuis")],
+		["Ziekenhuizen", listing("ziekenhuis")],
+		["spoedeisende hulp", listing("ziekenhuis")],
+		["UMC", listing("ziekenhuis")],
+		["polikliniek", listing("buitenpolikliniek")],
+		["buitenpoli", listing("buitenpolikliniek")],
+		// Not listed: no open list of GPs, dentists or physiotherapists.
+		["huisarts", UNLISTED],
+		["tandarts", UNLISTED],
+		["fysiotherapeut", UNLISTED],
+		// Visitors' languages.
+		["pharmacy", listing("apotheek")],
+		["hôpital", listing("ziekenhuis")],
+		["Apotheke", listing("apotheek")],
+	],
 };
 
 describe.each(MARKETS)("the everyday words of %s", (country) => {
@@ -683,6 +707,7 @@ describe("a name", () => {
 		["Horvat", "HR"],
 		["Exempel Storgatan", "SE"],
 		["Example Pharmacy Sliema", "MT"],
+		["Voorbeeldapotheek Centrum", "NL"],
 		["", "FR"],
 	] as const)("%j is a name search in %s", (word, country) => {
 		expect(resolveSearchTerm(word, country)).toBeNull();

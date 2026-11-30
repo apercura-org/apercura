@@ -51,7 +51,8 @@ type Expected = {
 		| "lv-LV"
 		| "sv-SE"
 		| "en-MT"
-		| "hr-HR";
+		| "hr-HR"
+		| "nl-NL";
 	/** The homes (`/fr` and the international `/`) print hreflang `fr-FR` and `x-default`. */
 	hreflang?: true;
 	/**
@@ -449,6 +450,33 @@ const PAGES: Expected[] = [
 		types: ["WebPage", "BreadcrumbList", "Pharmacy"],
 		lang: "en-MT",
 	},
+	// The Netherlands, indexed in Dutch: its home in the homes' cluster, a municipality's listing,
+	// a pharmacy and a hospital.
+	{
+		path: "/nl",
+		robots: "index, follow",
+		types: ["WebPage", "WebSite", "Organization"],
+		lang: "nl-NL",
+		hreflang: true,
+	},
+	{
+		path: "/nl/apotheek/noord-holland/amsterdam",
+		robots: "index, follow",
+		types: ["CollectionPage", "BreadcrumbList", "ItemList"],
+		lang: "nl-NL",
+	},
+	{
+		path: "/nl/zorglocatie/voorbeeldapotheek-centrum-a990000000001",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "Pharmacy"],
+		lang: "nl-NL",
+	},
+	{
+		path: "/nl/zorglocatie/voorbeeld-ziekenhuis-utrecht-z990101",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "Hospital"],
+		lang: "nl-NL",
+	},
 	// A canton without districts: its stand-in district's listing is never indexed.
 	{
 		path: "/ch/apotheke/canton-de-geneve",
@@ -641,6 +669,7 @@ const OG_LOCALES = {
 	"sv-SE": "sv_SE",
 	"en-MT": "en_MT",
 	"hr-HR": "hr_HR",
+	"nl-NL": "nl_NL",
 } as const;
 
 const FORBIDDEN_KEYS = ["aggregateRating", "review", "reviews", "ratingValue"];
@@ -729,7 +758,7 @@ for (const expected of PAGES) {
 		// facility's, an Italian place's) place would not fit with it.
 		if (!/ · Apercura$|^Apercura · /.test(title)) {
 			expect(expected.path).toMatch(
-				/^\/(?:fr(?:-[a-z]{2})?\/[a-z]+\/[a-z0-9-]+-\d{11}|at\/arzt\/[a-z0-9-]+-[a-z]{1,2}\d{1,9}|gb\/practice\/[a-z0-9-]+-[a-z0-9]{2,12}|cz\/zarizeni\/[a-z0-9-]+-\d{1,9}|es\/centro\/[a-z0-9-]+-\d{10}|it\/struttura\/[a-z0-9-]+-[fps]\d{1,8}|de\/einrichtung\/[a-z0-9-]+-(?:k|r|bb)[0-9a-f]{10}|de\/einrichtung\/[a-z0-9-]+-th\d{1,7}|ch(?:-fr|-it)?\/(?:einrichtung|etablissement|struttura)\/[a-z0-9-]+-[a-z]{1,3}\d{1,14}|pl\/placowka\/[a-z0-9-]+-\d{1,10}|lv\/iestade\/[a-z0-9-]+-[gas]\d{1,9}|fi\/toimipiste\/[a-z0-9-]+-[0-9a-f]{32}|mt\/facility\/[a-z0-9-]+-dl\d{3,4})$/,
+				/^\/(?:fr(?:-[a-z]{2})?\/[a-z]+\/[a-z0-9-]+-\d{11}|at\/arzt\/[a-z0-9-]+-[a-z]{1,2}\d{1,9}|gb\/practice\/[a-z0-9-]+-[a-z0-9]{2,12}|cz\/zarizeni\/[a-z0-9-]+-\d{1,9}|es\/centro\/[a-z0-9-]+-\d{10}|it\/struttura\/[a-z0-9-]+-[fps]\d{1,8}|de\/einrichtung\/[a-z0-9-]+-(?:k|r|bb)[0-9a-f]{10}|de\/einrichtung\/[a-z0-9-]+-th\d{1,7}|ch(?:-fr|-it)?\/(?:einrichtung|etablissement|struttura)\/[a-z0-9-]+-[a-z]{1,3}\d{1,14}|pl\/placowka\/[a-z0-9-]+-\d{1,10}|lv\/iestade\/[a-z0-9-]+-[gas]\d{1,9}|fi\/toimipiste\/[a-z0-9-]+-[0-9a-f]{32}|mt\/facility\/[a-z0-9-]+-dl\d{3,4}|nl\/zorglocatie\/[a-z0-9-]+-(?:a\d{12}|x[0-9a-f]{10}|z\d{6}))$/,
 			);
 			expect(`${title} · Apercura`.length).toBeGreaterThan(60);
 		}
@@ -756,7 +785,7 @@ for (const expected of PAGES) {
 			}));
 		if (expected.hreflang) {
 			// The homes of the open markets (Switzerland's three) and the international one.
-			expect(alternates).toHaveLength(23);
+			expect(alternates).toHaveLength(24);
 			expect(alternates).toEqual(
 				expect.arrayContaining([
 					{ rel: "alternate", hreflang: "fr-FR", href: `${origin}/fr` },
@@ -781,13 +810,14 @@ for (const expected of PAGES) {
 					{ rel: "alternate", hreflang: "sv-SE", href: `${origin}/se` },
 					{ rel: "alternate", hreflang: "en-MT", href: `${origin}/mt` },
 					{ rel: "alternate", hreflang: "hr-HR", href: `${origin}/hr` },
+					{ rel: "alternate", hreflang: "nl-NL", href: `${origin}/nl` },
 					{ rel: "alternate", hreflang: "x-default", href: origin },
 				]),
 			);
 		} else if (expected.everyMarket) {
 			// The same page under every open market's segment (Switzerland's three), its own URL
 			// included, and no x-default: the page has no international version.
-			expect(alternates).toHaveLength(22);
+			expect(alternates).toHaveLength(23);
 			expect(alternates).toContainEqual({
 				rel: "alternate",
 				hreflang: expected.lang ?? "fr-FR",
@@ -803,6 +833,7 @@ for (const expected of PAGES) {
 				"/gb/",
 				"/ie/",
 				"/mt/",
+				"/nl/",
 			]) {
 				expect(alternates.some((link) => link.href?.startsWith(`${origin}${prefix}`))).toBe(true);
 			}
@@ -843,7 +874,7 @@ for (const expected of PAGES) {
 		// place), others a generic image.
 		expect(page.meta("og:image")[0]).toMatch(
 			new RegExp(
-				`^${origin}/og/(?:praticien/(?:gb\\.|cz\\.|es\\.|it\\.|de\\.|ch\\.|pl\\.|fi\\.|lt\\.|lv\\.|mt\\.)?[a-z0-9-]+|[a-z-]+)\\.png$`,
+				`^${origin}/og/(?:praticien/(?:gb\\.|cz\\.|es\\.|it\\.|de\\.|ch\\.|pl\\.|fi\\.|lt\\.|lv\\.|mt\\.|nl\\.)?[a-z0-9-]+|[a-z-]+)\\.png$`,
 			),
 		);
 		expect(page.meta("twitter:card")).toEqual(["summary_large_image"]);
@@ -914,7 +945,9 @@ for (const expected of PAGES) {
 																					? "MT"
 																					: expected.path.startsWith("/hr")
 																						? "HR"
-																						: "FR",
+																						: expected.path.startsWith("/nl")
+																							? "NL"
+																							: "FR",
 			);
 			expect(address?.addressLocality ?? address?.postalCode, node["@id"]).toBeTruthy();
 		}
@@ -966,7 +999,9 @@ for (const expected of PAGES) {
 																									? `${origin}/mt`
 																									: lang === "hr-HR"
 																										? `${origin}/hr`
-																										: `${origin}/fr-${lang}`;
+																										: lang === "nl-NL"
+																											? `${origin}/nl`
+																											: `${origin}/fr-${lang}`;
 			expect(items[0]?.item).toBe(home);
 			items.forEach((item, index) => {
 				expect(item.position).toBe(index + 1);

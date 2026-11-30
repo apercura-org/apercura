@@ -4578,3 +4578,150 @@ insurer's exact layout (`PRIMJER`, `UZORAK`, codes from `5550001`), a team
 without a named doctor, the insurer's page with the four links, and GeoNames'
 real codes, names and points for one town in each county and three of Zagreb's
 districts, with a few settlements and postcodes.
+
+## The Netherlands
+
+`etl:nl` builds the Netherlands' directory (`/nl`, in Dutch) from the Health and
+Youth Care Inspectorate's register of established pharmacists and RIVM's list of
+hospital locations (issue #246,
+[ADR 0002](./adr/0002-multi-country.md#netherlands-nl)). Everything above about
+roles, ownership, the outbox and `--approve` applies, and the run is Cyprus's:
+each list on its own, so a list that cannot be read is left out (exit code 3) and
+keeps its pages; this section says what differs.
+
+```sh
+bun run etl:places --country nl          # once (etl:nl does it on its first run), then yearly
+bun run etl:nl                           # weekly
+bun run etl:nl --dry-run                 # everything, then roll back
+bun run etl:place-names --country nl     # after the places: GeoNames' localities (Scheveningen)
+bun run etl:nl --approve=<run_id> --source-dir <dir>   # accept a blocked run, on the files it kept
+```
+
+A Dutch page is a **pharmacy site or a hospital location, never a person**: the
+register lists each pharmacy once per pharmacist established there, with the
+pharmacist's name and BIG number, and only the pharmacy's columns are read. The
+BIG register stays the route for checking who claims a page
+([`docs/data-requests/nl-big-register.md`](./data-requests/nl-big-register.md)).
+
+### Sources
+
+Verified on 30 November 2026. Every credit is printed on every Dutch page and on
+the data sources page (`/nl/gegevens`), and kept in `netherlands.registries`
+(`packages/core/src/country/nl.ts`).
+
+| File                      | Distribution                                                                                                                              | Terms and credit                                                                                                                                     | Format, rows (30 November 2026)                        |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `apothekersregister.csv`  | [Register van gevestigde apothekers](https://www.igj.nl/documenten/2017/08/17/register-van-gevestigde-apothekers), its CSV renamed weekly | CC0 1.0 (igj.nl: "Tenzij anders vermeld … CC0"). Credited `Register van gevestigde apothekers: Inspectie Gezondheidszorg en Jeugd (IGJ), CC0 1.0; …` | CSV (`;`, UTF-8 with BOM, CRLF), 2,200 lines, 220 kB   |
+| `ziekenhuislocaties.xlsx` | [Ziekenhuislocaties 2026](https://www.vzinfo.nl/documenten/ziekenhuislocaties-2026) (RIVM, VZinfo.nl)                                     | "Informatie uit VZinfo.nl is vrij te gebruiken mits duidelijk wordt verwezen naar VZinfo.nl." Credited `Bron: VZinfo.nl, RIVM`                       | XLSX, 248 locations, 36 kB, reference month March 2026 |
+| `cbs-gebieden.json`       | CBS StatLine, [Gebieden in Nederland 2026](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86247NED/table) (OData `86247NED`)           | CC BY 4.0, `Bron: CBS`                                                                                                                               | JSON, 342 municipalities                               |
+| `pdok-gemeenten.json`     | PDOK Locatieserver, `type:gemeente` (four pages of 100)                                                                                   | CC0 1.0 (BAG, Kadaster)                                                                                                                              | JSON, 342 municipal centres                            |
+| `pdok.json` (offline)     | PDOK Locatieserver, `free` search per address (`type:adres`, else `type:postcode`)                                                        | CC0 1.0 (BAG, Kadaster)                                                                                                                              | One request per new address; cached                    |
+
+The register's CSV is renamed every week (`apothekersregister20261126.csv`): each
+run reads the document page for its link, unless `ETL_NL_APOTHEKEN_URL` names the
+file. RIVM's workbook gets a new address each year
+(`ETL_NL_ZIEKENHUIZEN_URL`; the default is the 2026 edition).
+
+### Kinds and fields
+
+- Pharmacies (`apotheek`): every row of the register with a pharmacy. Read:
+  `Vestigingsnummer`, `Officiëlenaam`, `Bezoekadres`, `Postcode`, `Plaats`.
+  Never read: `KvKnr` (the business's number: a sole trader's names a person),
+  `BIGregistratienr`, `Vrl`, `Tussenvg.`, `Achternaam` (the pharmacist). Blank
+  rows (a pharmacist without a site) are not counted; a pharmacy without a Dutch
+  postcode (Bonaire, Sint Eustatius, Saba) is skipped.
+- Hospitals (`ziekenhuis`): RIVM's types "Algemeen ziekenhuis", "Academisch
+  ziekenhuis" and "Kinderziekenhuis"; outpatient clinics (`buitenpolikliniek`):
+  "Buitenpolikliniek". Read: `Locnr`, `Naam`, `Straat`, `Nummer`, `Postcode`,
+  `Plaats`, `Type`; the explanation sheet's "Peildatum" is the list's reference
+  month (`stats.sources.ziekenhuizen.asOf`). Not printed: the organisation's name.
+- Listing slugs are singular (`apotheek`, `ziekenhuis`, `buitenpolikliniek`):
+  Germany's pharmacies are `apotheken`.
+
+### Identifiers
+
+- `NL-KVK`: a pharmacy's KvK establishment number, twelve digits as the register
+  writes them; a page URL ends with `-a000018005195`.
+- `NL-IGJ`: a pharmacy the register lists without one (104 rows, mostly hospital
+  pharmacies), keyed by ten hexadecimal digits of a hash of its postcode, street
+  and name (`-x3fa9c01b2e`): a renamed or moved one gets a new page.
+- `NL-RIVM`: a hospital location's number in RIVM's database (`Locnr`, six
+  digits, `-z101804`).
+
+### Places and precision
+
+`etl:places --country nl` (or the first `etl:nl`) imports CBS's twelve provinces
+as departments (`27` Noord-Holland, CBS's `PV27`; slug `noord-holland`) and its
+342 municipalities as communes (`0363` Amsterdam; slugs unique within a province,
+`s-gravenhage`, `sudwest-fryslan`), with their population and the centre PDOK's
+location server gives them. No postcode list is kept on the places: a postcode
+is found by the places of care at it (`sites_postcode_place_idx`), a four-digit
+area too (`1431`).
+
+Every address is asked of PDOK's location server, the BAG through Kadaster
+(CC0 1.0): by postcode and house number (the first number after the street's
+name, `Heidelberglaan 100 Kamer D00.204` → 100), else by postcode alone. The
+answer gives the point (`address` precision for an address, `street` for a
+postcode's centre), the municipality's CBS code, which places the page, and the
+town (woonplaats), which the address prints (`Hellevoetsluis`, in Voorne aan Zee).
+Answers are cached in `directory.geocode_cache` (provider `pdok`, keys
+`nl:1431LA:1`); an address found nowhere is asked again after 30 days. A place the
+BAG does not know is placed by the municipality its town names, else left out.
+
+The page prints the town the BAG gives, not the municipality: migration
+`0042_nl_market` adds `sites.commune_label` to the Dutch pages' read model as
+`locality` (as `0033` and `0041` do for Slovenia's post offices and Croatia's settlements), so `Voorbeeldsingel 3,
+3221 LM Hellevoetsluis` reads as the post writes it while the page is listed in
+Voorne aan Zee.
+
+GeoNames' Dutch postcode file (`NL_full`, CC BY 4.0) was considered and set aside:
+it names no municipality for the postcodes of Voorne aan Zee (a 2023 merger), and
+a point per postcode is coarser than the BAG's per address.
+
+### Guards
+
+Quarantine within 2% (never approvable), at least 100 lines and pharmacies and 5
+hospital locations (never approvable), and at most 10% (pharmacies) or 20%
+(hospitals) more or fewer rows than the last successful run that read the list
+(approvable). Then 98% of the places of care placed in their municipality and
+90% at their address or postcode (approvable), and the circuit breakers on the
+Netherlands' own pages as everywhere. A pharmacy missing from two registers in a
+row is removed, a hospital location from one edition.
+
+### Schedule and monitoring
+
+The scheduler runs `etl:nl` every Sunday at 05:30 UTC (`docker/crontab`);
+`ETL_NL_SCHEDULE_ARGS` adds flags. Exit codes as for Cyprus. An unchanged pair of
+files is skipped. Environment: `ETL_NL_SOURCES`, `ETL_NL_APOTHEKEN_URL`,
+`ETL_NL_APOTHEKEN_PAGE_URL`, `ETL_NL_ZIEKENHUIZEN_URL`, `ETL_NL_PDOK_URL`,
+`ETL_NL_PLACES_TABLE` (CBS's table of the year, `86247NED` for 2026) and
+`ETL_NL_SOURCE_DIR` (like `--source-dir`).
+
+### Measured run (files of 26 and 30 November 2026)
+
+A dry run over the live files, places imported first (12 provinces, 342
+municipalities, all with a centre): the register's 1,969 rows gave 1,964
+pharmacies (5 in the Caribbean Netherlands skipped, none quarantined), RIVM's 248
+rows 112 hospitals and 136 outpatient clinics. 2,007 distinct addresses asked of
+PDOK, all found: all 2,212 places of care placed by the municipality the BAG
+names, 2,190 at their address and 22 at their postcode's centre, none at a
+municipality's centre. 560 listing pages, 264 indexable. 47 seconds, most of it
+the location server; a second run reads every address from the cache.
+`etl:place-names --country nl` then gave 3,445 other names to 2,102 localities.
+
+### Local development
+
+```sh
+bun run --cwd packages/etl fixtures:nl                       # regenerate the synthetic fixtures
+bun run etl:places --country nl --source-dir packages/etl/fixtures/nl
+bun run etl:nl --source-dir packages/etl/fixtures/nl --offline
+ETL_TEST_DATABASE_URL=… bun run --cwd packages/etl test     # includes test/nl-integration.test.ts
+```
+
+The fixtures (`packages/etl/fixtures/nl`) are synthetic: made-up pharmacies in the
+register's exact CSV form (`Voorbeeldapotheek Centrum`, establishment numbers from
+`990000000001`, every row naming the made-up pharmacist `T. van Testpersoon`, BIG
+`99999999901`, which no page may show), a Caribbean row and a blank row, five
+made-up hospital locations in RIVM's workbook form, the location server's answers
+for their addresses (one address missing, located at its postcode), and the real
+municipalities' codes and names with rounded populations and centres.
