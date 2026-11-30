@@ -4,16 +4,39 @@
  * its own (DATABASE_URL_TEST): the search page's matching (`matchPlaces`) and the suggestions'
  * (`suggestPlaces`) agree, the postcodes of places that carry none are their places of care's,
  * and the lookup of a name across the other markets is one indexed query, bound in time, never
- * run for a text no place name normalises to. Synthetic rows only; skipped when the variable is
+ * run for a text no place name normalises to. An unknown place answers at once at production
+ * volumes (#255): every place lookup it runs stays on its indexes, in the plan PostgreSQL keeps
+ * for the statement after its first runs too. Synthetic rows only; skipped when the variable is
  * unset.
  */
 import { parseSearchQuery } from "@apercura/core";
 import postgres from "postgres";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { marketOf } from "~/i18n/locales";
 import { isolatedDatabase } from "~/test/isolated-database";
 
 const url = process.env.DATABASE_URL_TEST;
+
+/** The statements the app's pool sent, with their parameters, for their plans. */
+const sent = vi.hoisted(() => [] as { query: string; parameters: unknown[]; types: number[] }[]);
+
+// The app's pool, as `getSql()` makes it, recording each statement it sends. One connection:
+// a statement's plan becomes generic after five runs on a connection, and the tests see that plan.
+vi.mock("~/server/db", async () => {
+	const { default: postgres } = await import("postgres");
+	let pool: ReturnType<typeof postgres> | undefined;
+	const getSql = () => {
+		pool ??= postgres(process.env.DATABASE_URL as string, {
+			max: 1,
+			onnotice: () => {},
+			debug: (_connection, query, parameters, types) => {
+				sent.push({ query, parameters: parameters as unknown[], types: types as number[] });
+			},
+		});
+		return pool;
+	};
+	return { getSql, getDb: () => ({ $client: getSql() }) };
+});
 
 describe.skipIf(!url)("places by postcode and across markets (database)", () => {
 	const isolated = isolatedDatabase("search_places");
@@ -83,20 +106,41 @@ describe.skipIf(!url)("places by postcode and across markets (database)", () => 
 		await sites(await place("IE", "D02", "Dublin"), "D02 X285");
 		await sites(await place("MT", "MSD", "Msida"), "MSD 1000");
 
-		// Enough places in every market for the planner to choose its indexes.
+		// Production's volumes (#255): 100,000 places over the markets, regions among them,
+		// 300,000 other names (GeoNames' localities) and 300,000 places of care.
 		await sql`
 			INSERT INTO directory.places (country, kind, code, name, slug, postcodes)
-			SELECT c.code, 'commune', 'synthetic-' || g,
+			SELECT c.code, CASE WHEN g <= 12 THEN 'region' ELSE 'commune' END, 'synthetic-' || g,
 				-- Letters only: a figure in a name would match a postcode typed.
-				'Synthetic ' || translate(md5(g::text), '0123456789', 'ghijklmnop'),
+				'Synthetic ' || translate(md5(c.code || g), '0123456789', 'ghijklmnop'),
 				'synthetic-place-' || g, '{}'
 			FROM unnest(ARRAY['FR','AT','GB','CZ','ES','IT','DE','CH','EE','PL','NO','IE','FI','LT',
 				'SI','CY','LV','SE','MT','HR']) AS c(code)
-			CROSS JOIN generate_series(1, 1500) AS g
+			CROSS JOIN generate_series(1, 5000) AS g
+		`;
+		await sql`
+			INSERT INTO directory.place_names (place_id, country, name, source)
+			SELECT p.id, p.country,
+				(ARRAY['Nieder', 'Ober', 'Saint', 'Agios', 'Gornji', 'Kato'])[1 + n % 6] || ' '
+					|| translate(md5(p.id || '-' || n), '0123456789', 'ghijklmnop'),
+				'synthetic'
+			FROM directory.places p
+			CROSS JOIN generate_series(1, 3) AS n
+			WHERE p.code LIKE 'synthetic-%'
+		`;
+		await sql`
+			INSERT INTO directory.sites (source, source_key, kind, name, place_id, postcode)
+			-- A postcode of no market's format: never one a test types.
+			SELECT 'synthetic', p.id || '-' || n, 'office', 'Synthetic site', p.id, 'Q' || p.id
+			FROM directory.places p
+			CROSS JOIN generate_series(1, 3) AS n
+			WHERE p.code LIKE 'synthetic-%' AND p.kind = 'commune'
 		`;
 		await sql`ANALYZE directory.places`;
+		await sql`ANALYZE directory.place_names`;
 		await sql`ANALYZE directory.sites`;
-	});
+		// Migrating and writing production's volumes take longer than a hook's default 10 s.
+	}, 120_000);
 
 	afterAll(async () => {
 		await sql?.end();
@@ -216,16 +260,119 @@ describe.skipIf(!url)("places by postcode and across markets (database)", () => 
 		expect([...found.keys()]).toEqual(["FI"]);
 		expect(found.get("FI")?.map((row) => row.name)).toEqual(["Tampere"]);
 
-		// The plan: the B-tree on the normalised name, never a read of every place.
-		const [plan] = await sql<{ "QUERY PLAN": unknown }[]>`
-			EXPLAIN (FORMAT JSON)
-			SELECT p.id FROM directory.places p
-			WHERE p.country = ANY (${others}::text[])
-				AND p.kind IN ('commune', 'arrondissement', 'department') AND p.removed_at IS NULL
-				AND directory.text_norm(p.name) = ANY (ARRAY(SELECT directory.text_norm('Tampere')))
-		`;
-		const text = JSON.stringify(plan?.["QUERY PLAN"]);
-		expect(text).toContain("places_name_norm_idx");
-		expect(text).not.toContain('"Seq Scan"');
+		// The plan of the statement itself: the B-tree on the normalised name, never a read of
+		// every place.
+		const plan = await planOf((query) => query.includes("AS exact"));
+		expect(plan.text).toContain("places_name_norm_idx");
+		expect(plan.text).toContain("place_names_key_idx");
+		expect(plan.text).not.toContain('"Seq Scan"');
+		expect(plan.cost).toBeLessThan(JIT_ABOVE_COST);
+	});
+
+	/** The default `jit_above_cost`: a plan estimated above it is compiled first (#255). */
+	const JIT_ABOVE_COST = 100_000;
+
+	/**
+	 * The plan of the last statement the app sent that `matches`, with its parameters: the
+	 * generic one PostgreSQL keeps for it after five runs on a connection, when it is no costlier
+	 * than the plans for each run's parameters (`custom`, those of the first runs).
+	 */
+	const planOf = async (
+		matches: (query: string) => boolean,
+		mode: "generic" | "custom" = "generic",
+	) => {
+		const statement = sent.findLast(({ query }) => matches(query));
+		if (!statement) throw new Error("No such statement was sent");
+		const reserved = await sql.reserve();
+		try {
+			// The parameters' types as the app's statement declared them.
+			const types = await reserved<{ name: string }[]>`
+				SELECT t.oid::regtype::text AS name
+				FROM unnest(${statement.types}::oid[]) WITH ORDINALITY AS t(oid, n) ORDER BY t.n
+			`;
+			// In the simple protocol: its markers are the prepared statement's, not this message's.
+			await reserved
+				.unsafe(`PREPARE probe (${types.map(({ name }) => name).join(", ")}) AS ${statement.query}`)
+				.simple();
+			try {
+				await reserved.unsafe(`SET plan_cache_mode = force_${mode}_plan`);
+				// EXPLAIN EXECUTE takes no parameters of its own: the values, as the app sent them, as
+				// literals.
+				const values = statement.parameters
+					.map((value, index) =>
+						value === null
+							? `NULL::${types[index]?.name}`
+							: `'${String(value).replaceAll("'", "''")}'::${types[index]?.name}`,
+					)
+					.join(", ");
+				const [row] = await reserved
+					.unsafe<{ "QUERY PLAN": { Plan: { "Total Cost": number } }[] }[]>(
+						`EXPLAIN (FORMAT JSON) EXECUTE probe(${values})`,
+					)
+					.simple();
+				const plan = row?.["QUERY PLAN"][0]?.Plan;
+				return {
+					text: JSON.stringify(plan),
+					cost: plan?.["Total Cost"] ?? Number.POSITIVE_INFINITY,
+				};
+			} finally {
+				await reserved.unsafe("RESET plan_cache_mode");
+				await reserved.unsafe("DEALLOCATE probe");
+			}
+		} finally {
+			reserved.release();
+		}
+	};
+
+	/** What the search page runs for a place no market knows: the redirect, the place, the suggestions. */
+	const unknownPlace = async (locale: "fr" | "sv-SE" | "fi-FI", who: string, where: string) => {
+		const country = marketOf(locale);
+		const query = parseSearchQuery({ quoi: who, ou: where }, country);
+		const started = performance.now();
+		const target = await redirect.searchRedirect(query, 1, locale);
+		const { places } = await redirect.placesOfQuery(country, query);
+		const suggestions = await search.suggestPlaces(query.where || query.postcode || "", 5, country);
+		return { target, places, suggestions, ms: performance.now() - started };
+	};
+
+	it("answers an unknown place at once, at production volumes (#255)", async () => {
+		const cases = [
+			["sv-SE", "apotek", "zzqx"],
+			["fr", "dentiste", "zzqx"],
+			["sv-SE", "apotek", "98765"],
+			["fr", "dentiste", "99999"],
+			["fi-FI", "hammaslääkäri", "Tamperre"],
+		] as const;
+		// Eight rounds: from the sixth, each statement runs with its generic plan.
+		for (let round = 0; round < 8; round++) {
+			for (const [locale, who, where] of cases) {
+				const { target, places, suggestions, ms } = await unknownPlace(locale, who, where);
+				expect(target, where).toBeNull();
+				expect(places, where).toEqual([]);
+				// A near spelling still suggests the place meant.
+				expect(suggestions.map((place) => place.name)).toEqual(
+					where === "Tamperre" ? ["Tampere"] : [],
+				);
+				// Before #255: 0.7 to 1.2 s on this volume, seconds on production's.
+				expect(ms, `${where} in round ${round}`).toBeLessThan(250);
+			}
+		}
+	});
+
+	it("suggests places through their indexes, in the plan kept for the statement", async () => {
+		await search.suggestPlaces("Tamperre", 5, "FI");
+		const byName = await planOf((query) => query.includes("AS matched"));
+		expect(byName.text).toContain("places_name_trgm_idx");
+		expect(byName.text).toContain("place_names_key_trgm_idx");
+		expect(byName.text).not.toContain('"Seq Scan"');
+		expect(byName.cost).toBeLessThan(JIT_ABOVE_COST);
+
+		// A postcode being typed: its places' postcodes and their places of care's, by index too
+		// (an index range for a pattern needs its value: that statement keeps its custom plans).
+		expect(await suggested("FI", "331")).toEqual(["Tampere", "Nokia"]);
+		const byPostcode = await planOf((query) => query.includes("AS matched"), "custom");
+		expect(byPostcode.text).toContain("places_postcodes_trgm_idx");
+		expect(byPostcode.text).toContain("sites_postcode_place_idx");
+		expect(byPostcode.cost).toBeLessThan(JIT_ABOVE_COST);
 	});
 });

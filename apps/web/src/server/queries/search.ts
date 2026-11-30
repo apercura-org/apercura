@@ -49,7 +49,11 @@ import { getSql } from "../db";
 export const NAME_SIMILARITY_FLOOR = 0.7;
 
 /** Fragments joined by a separator. */
-function joined(sql: Sql, fragments: readonly PendingQuery<Row[]>[], separator: string) {
+function joined(
+	sql: Sql | TransactionSql,
+	fragments: readonly PendingQuery<Row[]>[],
+	separator: string,
+) {
 	const [head, ...rest] = fragments;
 	if (!head) return sql`NULL`;
 	return rest.reduce((all, fragment) => sql`${all}${sql.unsafe(separator)}${fragment}`, head);
@@ -231,9 +235,13 @@ const placeColumns = (alias: string, otherName = "NULL::text") => `
  * The kinds of places "Où ?" names, for the place alias `p` (a plain string: the codes are
  * constants): communes, arrondissements, departments, and the regions of the markets whose
  * regions have pages (`REGION_LISTING_MARKETS`: "London", "Lazio", "Ticino", "Scotland").
+ *
+ * The four kinds come first, as a plain `IN`: it implies the predicate of the places' name
+ * indexes (`places_name_norm_idx`, `places_name_trgm_idx`, 0043), which an `OR` of the kinds
+ * does not, and without which each lookup reads every place of its markets (#255).
  */
 const NAMED_KINDS = (alias: string) =>
-	`(${alias}.kind IN ('commune', 'arrondissement', 'department') OR (${alias}.kind = 'region' AND ${alias}.country IN (${[
+	`(${alias}.kind IN ('commune', 'arrondissement', 'department', 'region') AND (${alias}.kind <> 'region' OR ${alias}.country IN (${[
 		...REGION_LISTING_MARKETS,
 	]
 		.map((code) => `'${code}'`)
@@ -291,32 +299,42 @@ export async function suggestPlaces(
 	const prefix = searchPostcodePrefix(country, query);
 	if (!prefix && !isPlaceNameText(query)) return [];
 	const sql = getSql();
+	// The typed text's forms as expressions of the parameter, never columns of a CTE: the planner
+	// folds them into constants, which the trigram and postcode indexes need (#255).
+	const v = () => sql`directory.text_norm(${query})`;
+	const k = () => sql`directory.place_name_key(${query})`;
+	// The places matched, each way through its own index: by name, and while a postcode is being
+	// typed, by their postcodes and their places of care's.
+	const matches = [
+		sql`SELECT p.id FROM directory.places p
+			WHERE p.country = ${country} AND ${sql.unsafe(NAMED_KINDS("p"))} AND p.removed_at IS NULL
+				AND ${v()} <> '' AND ${v()} <% directory.text_norm(p.name)`,
+	];
+	if (prefix) {
+		matches.push(
+			sql`SELECT p.id FROM directory.places p
+				WHERE p.country = ${country} AND p.kind IN ('commune', 'arrondissement', 'department')
+					AND p.removed_at IS NULL
+					AND directory.postcode_words(p.postcodes) LIKE ${`% ${prefix}%`}
+					-- The index finds a word starting with the number; a postcode must start with it.
+					AND EXISTS (SELECT 1 FROM unnest(p.postcodes) AS pc WHERE pc LIKE ${`${prefix}%`})`,
+			sql`SELECT s.place_id FROM directory.sites s
+				JOIN directory.places p ON p.id = s.place_id
+				WHERE s.removed_at IS NULL AND s.place_id IS NOT NULL AND s.postcode IS NOT NULL
+					AND s.postcode LIKE ${`${prefix}%`}
+					AND p.country = ${country} AND p.kind IN ('commune', 'arrondissement')
+					AND p.removed_at IS NULL`,
+		);
+	}
 	const rows = await sql<(PlaceSuggestion & { matched: string })[]>`
-		WITH q AS (
-			SELECT directory.text_norm(${query}) AS v, directory.place_name_key(${query}) AS k,
-				${prefix}::text AS prefix
-		)
 		SELECT found.* FROM (
 			(SELECT ${sql.unsafe(placeColumns("p"))}, directory.text_norm(p.name) AS matched
 			FROM directory.places p
-			CROSS JOIN q
 			LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
 				AND d.code = p.department_code
-			WHERE p.country = ${country} AND ${sql.unsafe(NAMED_KINDS("p"))}
-				AND p.removed_at IS NULL
-				AND (
-					(q.v <> '' AND q.v <% directory.text_norm(p.name))
-					OR (q.prefix IS NOT NULL
-						AND directory.postcode_words(p.postcodes) LIKE '% ' || q.prefix || '%'
-						-- The index finds a word starting with the number; a postcode must start with it.
-						AND EXISTS (SELECT 1 FROM unnest(p.postcodes) AS pc WHERE pc LIKE q.prefix || '%'))
-					OR (q.prefix IS NOT NULL AND p.kind IN ('commune', 'arrondissement') AND p.id IN (
-						SELECT s.place_id FROM directory.sites s
-						WHERE s.removed_at IS NULL AND s.place_id IS NOT NULL AND s.postcode IS NOT NULL
-							AND s.postcode LIKE q.prefix || '%'))
-				)
-			ORDER BY (directory.text_norm(p.name) LIKE q.v || '%') DESC,
-				word_similarity(q.v, directory.text_norm(p.name)) DESC,
+			WHERE p.id IN (${joined(sql, matches, " UNION ")})
+			ORDER BY (directory.text_norm(p.name) LIKE ${v()} || '%') DESC,
+				word_similarity(${v()}, directory.text_norm(p.name)) DESC,
 				p.population DESC NULLS LAST, p.id
 			LIMIT ${limit})
 			UNION ALL
@@ -324,22 +342,19 @@ export async function suggestPlaces(
 			(SELECT * FROM (
 				SELECT DISTINCT ON (p.id) ${sql.unsafe(placeColumns("p", "n.name"))}, n.name_key AS matched
 				FROM directory.place_names n
-				CROSS JOIN q
 				JOIN directory.places p ON p.id = n.place_id
 				LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
 					AND d.code = p.department_code
-				WHERE n.country = ${country} AND q.k <> '' AND q.k <% n.name_key
+				WHERE n.country = ${country} AND ${k()} <> '' AND ${k()} <% n.name_key
 					AND p.removed_at IS NULL AND ${sql.unsafe(NAMED_KINDS("p"))}
-				ORDER BY p.id, (n.name_key LIKE q.k || '%') DESC, word_similarity(q.k, n.name_key) DESC,
-					(directory.text_norm(n.name) = '') = (q.v = '') DESC, n.name
+				ORDER BY p.id, (n.name_key LIKE ${k()} || '%') DESC, word_similarity(${k()}, n.name_key) DESC,
+					(directory.text_norm(n.name) = '') = (${v()} = '') DESC, n.name
 			) other
-			ORDER BY (other.matched LIKE (SELECT k FROM q) || '%') DESC,
-				word_similarity((SELECT k FROM q), other.matched) DESC,
+			ORDER BY (other.matched LIKE ${k()} || '%') DESC, word_similarity(${k()}, other.matched) DESC,
 				other.population DESC NULLS LAST, other.id
 			LIMIT ${limit})
 		) found
-		CROSS JOIN q
-		ORDER BY (found.matched LIKE q.k || '%') DESC, word_similarity(q.k, found.matched) DESC,
+		ORDER BY (found.matched LIKE ${k()} || '%') DESC, word_similarity(${k()}, found.matched) DESC,
 			(found.alias IS NULL) DESC, found.population DESC NULLS LAST, found.id
 	`;
 	return withoutPlacesOfCity(oncePerPlace(rows), country)
@@ -562,10 +577,17 @@ async function placesNamed(
 	// The name's forms as conditions the planner can estimate (#214): `= ANY (ARRAY(…))` is
 	// estimated at a thousand rows or more, a parallel plan whose workers cost 25 to 65 ms for a
 	// probe of a few rows. Without Estonia, the one form is an equality on the index's own
-	// expression; with it, a semi-join over the forms, the other markets kept to the exact name.
+	// expression; with it, an `IN` list of its seven forms, the other markets kept to the exact
+	// name. Not a semi-join over `unnest()`: once the statement's plan is generic (after five
+	// runs), the markets are a parameter, and the planner read every place of those markets
+	// through the index's first column and normalised each name to join it (#255). Each form of
+	// the list is a probe of the index on the market and the name, in any plan.
 	const name = countries.includes("EE")
-		? sql`directory.text_norm(p.name) = ANY (
-				SELECT directory.text_norm(${where} || kind) FROM unnest(${[...EE_PLACE_KINDS]}::text[]) AS kind)
+		? sql`directory.text_norm(p.name) IN (${joined(
+				sql,
+				EE_PLACE_KINDS.map((kind) => sql`directory.text_norm(${where + kind})`),
+				", ",
+			)})
 			AND CASE WHEN p.country = 'EE' THEN true ELSE directory.text_norm(p.name) = q.v END`
 		: sql`directory.text_norm(p.name) = directory.text_norm(${where})`;
 	const markets = countries as string[];
@@ -593,7 +615,10 @@ async function placesNamed(
 		JOIN directory.places p ON p.id = n.place_id
 		LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
 			AND d.code = p.department_code
-		WHERE n.country = ANY (${markets}::text[]) AND q.k <> '' AND n.name_key = q.k
+		-- The key as an expression of the parameter (a constant to the planner), not q.k: a probe
+		-- of place_names_key_idx on the market and the key.
+		WHERE n.country = ANY (${markets}::text[]) AND q.k <> ''
+			AND n.name_key = directory.place_name_key(${where})
 			AND ${sql.unsafe(NAMED_KINDS("p"))} AND p.removed_at IS NULL
 			AND (${hint}::text IS NULL OR p.department_code = ${hint}::text OR p.code = ${hint}::text)
 		-- The name in the script typed ("Фамагуста" or "Famagusta": one key).
