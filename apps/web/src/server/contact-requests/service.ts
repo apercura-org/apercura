@@ -89,6 +89,7 @@ export async function contactRequestQueue(db: Database, status: ContactRequestSt
 			createdAt: Date;
 			updatedAt: Date;
 			practitionerId: number;
+			country: string;
 			nationalId: string;
 			slug: string;
 			titleCode: string | null;
@@ -98,7 +99,7 @@ export async function contactRequestQueue(db: Database, status: ContactRequestSt
 		}[]
 	>`
 		SELECT r.id, r.status, r.created_at AS "createdAt", r.updated_at AS "updatedAt",
-			p.id AS "practitionerId", p.national_id AS "nationalId", p.slug,
+			p.id AS "practitionerId", p.national_id AS "nationalId", p.slug, p.country,
 			p.title_code AS "titleCode", p.first_name AS "firstName", p.last_name AS "lastName",
 			p.claim_status AS "claimStatus"
 		FROM directory.practitioner_contact_requests r

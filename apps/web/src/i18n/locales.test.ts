@@ -58,6 +58,7 @@ import {
 	marketOfSegment,
 	marketSegment,
 	OG_LOCALES,
+	practitionerPageLocale,
 	toLocale,
 } from "./locales";
 import { getPathname } from "./navigation";
@@ -1130,6 +1131,20 @@ describe("the markets a search can move to", () => {
 		expect(marketLocaleFor("MT", "en-IE")).toBe("en-MT");
 		expect(marketLocaleFor("IE", "en-MT")).toBe("en-IE");
 		expect(marketLocaleFor("FR", "en-MT")).toBe("en");
+	});
+
+	it("link a practitioner's page in its own market (#242)", () => {
+		// A French page from the Irish, British or Austrian practitioner space.
+		expect(practitionerPageLocale("FR", "en-IE")).toBe("en");
+		expect(practitionerPageLocale("FR", "en-GB")).toBe("en");
+		expect(practitionerPageLocale("FR", "de-AT")).toBe("de");
+		expect(practitionerPageLocale("IE", "fr")).toBe("en-IE");
+		// In its own market, the page keeps the reader's locale.
+		expect(practitionerPageLocale("FR", "fr")).toBe("fr");
+		expect(practitionerPageLocale("FR", "de")).toBe("de");
+		expect(practitionerPageLocale("IE", "en-IE")).toBe("en-IE");
+		// No market: the reader's locale.
+		expect(practitionerPageLocale("BE", "en-IE")).toBe("en-IE");
 	});
 
 	it("open in the visitor's language when the market offers it", () => {

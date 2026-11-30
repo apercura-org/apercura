@@ -24,8 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 async function Reports({ locale }: { locale: Locale }) {
 	await requirePlatformAdminPage(locale);
 	const t = await getTranslations({ locale, namespace: "Admin" });
-	prefetch(trpc.admin.removals.queue.queryOptions());
-	prefetch(trpc.admin.reports.queue.queryOptions({ status: "open" }));
+	// Awaited: the queues read them with `useQuery`, which must find them settled (~/trpc/server).
+	await Promise.all([
+		prefetch(trpc.admin.removals.queue.queryOptions()),
+		prefetch(trpc.admin.reports.queue.queryOptions({ status: "open" })),
+	]);
 	return (
 		<ProShell
 			locale={locale}

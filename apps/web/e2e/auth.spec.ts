@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import * as OTPAuth from "otpauth";
 import { axeViolations } from "./axe";
+import { ownClientAddress } from "./booking-helpers";
 import { latestEmailText } from "./mailpit";
 
 async function expectNoAxeViolations(page: Page) {
@@ -105,6 +106,9 @@ test("sign up, confirm the email, enrol TOTP, then sign in with password and cod
 	const email = `exemple.martin.${Date.now()}@example.test`;
 	const password = "une longue phrase de passe pour Apercura";
 	const usedCodes = new Set<string>();
+	// Its own client address: the sign-in limit of one client (5 a minute) is never spent by the
+	// other specs signing in beside this one.
+	await ownClientAddress(page);
 
 	// 1. Sign up.
 	await page.goto("/fr/pro/inscription");

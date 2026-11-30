@@ -5,8 +5,9 @@ import { hasBillingSectors } from "@apercura/core/taxonomy";
 import { Checkbox, Form, Notice, Switch, TextAreaField, TextField } from "@apercura/ui";
 import { useMutation } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { practitionerPageLocale, toLocale } from "~/i18n/locales";
 import { Link, useRouter } from "~/i18n/navigation";
 import type { OwnerContent } from "~/lib/owner-content";
 import { type ProfileInput, profileInputSchema } from "~/lib/profile-schema";
@@ -41,6 +42,7 @@ export function PageEditor({
 	canRemovePage: boolean;
 }) {
 	const t = useTranslations("Editor");
+	const locale = toLocale(useLocale());
 	const tProfile = useTranslations("Profile");
 	const router = useRouter();
 	const trpc = useTRPC();
@@ -223,6 +225,8 @@ export function PageEditor({
 				<p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-body">
 					<Link
 						href={{ pathname: "/praticien/[slug]", params: { slug: data.practitioner.slug } }}
+						// The page lives in its own market: a French one opens under France from `/ie`.
+						locale={practitionerPageLocale(data.practitioner.country, locale)}
 						className="link"
 					>
 						{t("viewPublic")}

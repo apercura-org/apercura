@@ -119,6 +119,7 @@ export async function removalQueue(db: Database) {
 			id: string;
 			createdAt: Date;
 			practitionerId: number;
+			country: string;
 			nationalId: string;
 			slug: string;
 			titleCode: string | null;
@@ -128,7 +129,7 @@ export async function removalQueue(db: Database) {
 		}[]
 	>`
 		SELECT r.id, r.created_at AS "createdAt", p.id AS "practitionerId", p.national_id AS "nationalId",
-			p.slug, p.title_code AS "titleCode", p.first_name AS "firstName", p.last_name AS "lastName",
+			p.slug, p.country, p.title_code AS "titleCode", p.first_name AS "firstName", p.last_name AS "lastName",
 			p.claim_status AS "claimStatus"
 		FROM directory.removal_requests r
 		JOIN directory.practitioners p ON p.id = r.practitioner_id
@@ -404,6 +405,7 @@ export async function reportQueue(db: Database, status: "open" | "resolved" | "d
 			status: string;
 			createdAt: Date;
 			practitionerId: number | null;
+			country: string | null;
 			nationalId: string | null;
 			slug: string | null;
 			titleCode: string | null;
@@ -412,7 +414,7 @@ export async function reportQueue(db: Database, status: "open" | "resolved" | "d
 		}[]
 	>`
 		SELECT r.id, r.kind, r.status, r.created_at AS "createdAt", p.id AS "practitionerId",
-			p.national_id AS "nationalId", p.slug, p.title_code AS "titleCode",
+			p.country, p.national_id AS "nationalId", p.slug, p.title_code AS "titleCode",
 			p.first_name AS "firstName", p.last_name AS "lastName"
 		FROM directory.reports r
 		LEFT JOIN directory.practitioners p ON p.id = r.practitioner_id

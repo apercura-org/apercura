@@ -78,6 +78,7 @@ export async function editorData(db: Database, practitionerId: number) {
 	const [practitioner] = await db
 		.select({
 			id: practitioners.id,
+			country: practitioners.country,
 			nationalId: practitioners.nationalId,
 			slug: practitioners.slug,
 			titleCode: practitioners.titleCode,
