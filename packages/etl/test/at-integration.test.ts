@@ -102,8 +102,8 @@ describe.skipIf(!url)("etl:at on synthetic fixtures, next to France", () => {
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
 		expect(totals.bySource).toEqual({
-			"AT-WIEN": 1105,
-			"AT-STMK": 602,
+			"AT-WIEN": 1107,
+			"AT-STMK": 604,
 			"AT-SBG": 352,
 			"AT-SBGZ": 62,
 		});
@@ -178,6 +178,36 @@ describe.skipIf(!url)("etl:at on synthetic fixtures, next to France", () => {
 			WHERE p.id_scheme = 'AT-WIEN' AND p.national_id = '900002'
 		`;
 		expect(quals?.codes).toEqual(["allgemeinmedizin", "innere-medizin-und-kardiologie"]);
+		// General practitioners holding another specialty: listed as GPs, the specialty kept.
+		const doctors = await sql<{ national_id: string; listing_slug: string; codes: string[] }[]>`
+			SELECT p.national_id, p.listing_slug, array_agg(q.code ORDER BY q.code) AS codes
+			FROM directory.practitioners p
+			JOIN directory.practitioner_qualifications q ON q.practitioner_id = p.id
+			WHERE p.country = 'AT' AND p.national_id IN ('900007', '900008', '800004', '800005')
+			GROUP BY p.national_id, p.listing_slug ORDER BY p.national_id
+		`;
+		expect(doctors).toEqual([
+			{
+				national_id: "800004",
+				listing_slug: "allgemeinmedizin",
+				codes: ["allgemein-und-familienmedizin", "anaesthesiologie-und-intensivmedizin"],
+			},
+			{
+				national_id: "800005",
+				listing_slug: "innere-medizin",
+				codes: ["allgemeinmedizin", "innere-medizin"],
+			},
+			{
+				national_id: "900007",
+				listing_slug: "allgemeinmedizin",
+				codes: ["allgemeinmedizin", "nuklearmedizin"],
+			},
+			{
+				national_id: "900008",
+				listing_slug: "kinderheilkunde",
+				codes: ["allgemein-und-familienmedizin", "kinder-und-jugendheilkunde"],
+			},
+		]);
 	});
 
 	it("skips unchanged lists, and a forced rerun changes nothing", async () => {
@@ -210,7 +240,7 @@ describe.skipIf(!url)("etl:at on synthetic fixtures, next to France", () => {
 		).toBe(0);
 		expect(
 			await count("directory.practitioners WHERE id_scheme = 'AT-STMK' AND status = 'active'"),
-		).toBe(602);
+		).toBe(604);
 	});
 
 	it("removes a doctor after two consecutive runs without them", async () => {

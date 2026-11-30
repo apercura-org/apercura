@@ -116,10 +116,12 @@ export function buildAtBatch(results: readonly ParseResult[]): AtBatch {
 		);
 		const first = ordered[0];
 		if (!first) continue;
-		const codes = ordered.map((row) =>
-			row.specialty.kind === "specialty" ? row.specialty.code : null,
+		const primary = primaryAtSpecialty(
+			ordered.map((row) => ({
+				code: row.specialty.kind === "specialty" ? row.specialty.code : null,
+				rank: row.rank,
+			})),
 		);
-		const primary = primaryAtSpecialty(codes);
 		people.push({
 			id_scheme: first.idScheme,
 			national_id: first.nationalId,

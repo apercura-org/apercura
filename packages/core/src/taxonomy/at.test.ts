@@ -66,16 +66,64 @@ describe("the Austrian taxonomy", () => {
 		for (const code of Object.keys(AT_SPECIALTIES)) expect(code).toMatch(/^[a-z0-9-]+$/);
 	});
 
+	const rows = (...codes: (string | null)[]) => codes.map((code) => ({ code, rank: null }));
+
 	it("lists a specialist who is also a general practitioner as the specialist", () => {
-		expect(primaryAtSpecialty(["allgemeinmedizin", "innere-medizin", "allgemeinmedizin"])).toBe(
+		expect(primaryAtSpecialty(rows("allgemeinmedizin", "innere-medizin", "allgemeinmedizin"))).toBe(
 			"innere-medizin",
 		);
-		expect(primaryAtSpecialty(["kardiologie", "urologie", "urologie"])).toBe("urologie");
-		expect(primaryAtSpecialty(["urologie", "kardiologie"])).toBe("kardiologie");
-		expect(primaryAtSpecialty(["allgemeinmedizin", "allgemein-und-familienmedizin"])).toBe(
+		expect(primaryAtSpecialty(rows("kardiologie", "urologie", "urologie"))).toBe("urologie");
+		expect(primaryAtSpecialty(rows("urologie", "kardiologie"))).toBe("kardiologie");
+		expect(primaryAtSpecialty(rows("allgemeinmedizin", "allgemein-und-familienmedizin"))).toBe(
 			"allgemein-und-familienmedizin",
 		);
-		expect(primaryAtSpecialty([null, null])).toBeNull();
+		expect(primaryAtSpecialty(rows(null, null))).toBeNull();
 		expect(primaryAtSpecialty([])).toBeNull();
+	});
+
+	it("lists a doctor as a general practitioner when the list ranks general practice first", () => {
+		// Vienna: Allgemeinmedizin at ordination 1 (the contracted one), Nuklearmedizin at 2.
+		expect(
+			primaryAtSpecialty([
+				{ code: "allgemeinmedizin", rank: 1 },
+				{ code: "nuklearmedizin", rank: 2 },
+			]),
+		).toBe("allgemeinmedizin");
+		// The specialist practice first: the specialist, even with the family-medicine title.
+		expect(
+			primaryAtSpecialty([
+				{ code: "allgemein-und-familienmedizin", rank: 2 },
+				{ code: "orthopaedie-und-orthopaedische-chirurgie", rank: 1 },
+			]),
+		).toBe("orthopaedie-und-orthopaedische-chirurgie");
+		// Both titles at the first practice: the specialist.
+		expect(
+			primaryAtSpecialty([
+				{ code: "innere-medizin-und-kardiologie", rank: 1 },
+				{ code: "allgemeinmedizin", rank: 1 },
+			]),
+		).toBe("innere-medizin-und-kardiologie");
+		// Rows without a known specialty do not rank.
+		expect(
+			primaryAtSpecialty([
+				{ code: null, rank: 1 },
+				{ code: "allgemeinmedizin", rank: 2 },
+				{ code: "radiologie", rank: 3 },
+			]),
+		).toBe("allgemeinmedizin");
+	});
+
+	it("lists a holder of the family-medicine title as a general practitioner in unranked lists", () => {
+		// Styria: "FA - Allgemeinmedizin und Familienmedizin" and "FA - Anästhesiologie und
+		// Intensivmedizin" at one main practice, in alphabetical order.
+		expect(
+			primaryAtSpecialty(
+				rows("allgemein-und-familienmedizin", "anaesthesiologie-und-intensivmedizin"),
+			),
+		).toBe("allgemein-und-familienmedizin");
+		// The general-practice title alone keeps the specialist.
+		expect(
+			primaryAtSpecialty(rows("allgemeinmedizin", "anaesthesiologie-und-intensivmedizin")),
+		).toBe("anaesthesiologie-und-intensivmedizin");
 	});
 });

@@ -498,11 +498,39 @@ without a street or postcode (18 in November 2026).
 the Styrian `AM - `/`FA - ` prefixes are dropped, `u.` reads `und`, known
 typos are corrected, and each label becomes a specialty code
 (`innere-medizin-und-kardiologie`) mapped to a German listing slug
-(`kardiologie`). A doctor with a specialty and general practice is listed as
-the specialist. "Approbierte Ärztin/Approbierter Arzt" and "unbekannt" are
+(`kardiologie`). "Approbierte Ärztin/Approbierter Arzt" and "unbekannt" are
 listed under `aerzte`, dentists under `zahnaerzte`. An unknown label is listed
 under `aerzte` and reported (`stats.taxonomy.unknownSpecialties`, and a
 "Taxonomy alert" line): add it to the taxonomy.
+
+A doctor holding general practice and another specialty (one row per
+specialty) gets one listing, `primaryAtSpecialty`; every specialty stays a
+qualification of the page. No list publishes the social-insurance contract
+(Kassenvertrag), so the listing reads what each list does say:
+
+- **Vienna** numbers each specialty's practice (`ordination/{n}` in the
+  chamber's link, a number per specialty even at one address) in the chamber's
+  order of the doctor's practices, a contracted practice first. The doctor is
+  a general practitioner when general practice is at the first one, else the
+  specialist.
+- **Styria and Salzburg** give a doctor's rows in the alphabetical order of
+  their specialties, which says nothing (`Allgemein…` sorts first; Salzburg's
+  `Kategorie` restates the row's `Fach`, Styria's `AM - `/`FA - ` prefix is
+  the same on all of a doctor's rows). The doctor is a general practitioner
+  when they hold the family-medicine title (Allgemein-/Allgemeinmedizin und
+  Familienmedizin), granted since 2025 only to doctors with 24 months of work
+  in primary care, six of them in the last two years (§ 262 ÄrzteG 1998); else
+  the specialist.
+
+Measured on the files downloaded on 30 November 2026, against the former rule (the
+specialist always): Vienna 110 of 554 such doctors move to `allgemeinmedizin`,
+Styria 122 of 721, Salzburg 0 of 73 (its list of June 2026 has no
+family-medicine title). On a sample of 85 Vienna doctors checked against the
+chamber's practice pages, every contract at a specialty practice was at the
+first one, so it never moves a contracted specialist.
+
+Styria and Salzburg publish no phone number (no field carries one); Vienna's
+`TELEFON` is imported.
 
 ### Schedule and monitoring
 

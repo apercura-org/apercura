@@ -47,6 +47,11 @@ export type AtPractice = {
 	point: SourcePoint | null;
 	/** The main practice (Hauptordination) when the list says which one it is. */
 	main: boolean;
+	/**
+	 * The list's own order of the doctor's practices, 1 first (Vienna's
+	 * ordination number); null when the list has none (see `AtSpecialtyRow`).
+	 */
+	rank: number | null;
 };
 
 export type QuarantinedLine = { lineNo: number; reason: string; sample: string };
