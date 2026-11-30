@@ -4547,7 +4547,7 @@ The pharmacy list and the hospital directory number nothing. A pharmacy or depot
 (`HR-HZZO-LJEK`) is keyed by ten hexadecimal digits derived from its
 institution's name and its address (postcode, street, number), a hospital
 (`HR-HZZO-BOL`) by ten derived from its name; the page address ends with `hrp`
-or `hrb` and the key (`/hr/lijecnik/ljekarna-primjer-hrp3fa9c01b2e`). A
+or `hrb` and the key (`/hr/ustanova/ljekarna-primjer-hrp3fa9c01b2e`). A
 pharmacy that moves or is renamed, or a renamed hospital, gets a new page, and
 the old one is removed after two runs without it. A pharmacy institution's
 seat (`sjedište`) is its registered office: skipped when the institution lists
