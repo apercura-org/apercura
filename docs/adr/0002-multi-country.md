@@ -902,6 +902,32 @@ specialties mapped to the market's own terms, with catalog labels under
   (`Zelina`) stays unplaced. An address in the City of Zagreb names no city district: it is put
   in the district that holds Zagreb's centre.
 
+#### What Croatia's `.xls` lists proved (#251)
+
+- **A legacy format needs no heavy dependency.** HZZO publishes its pharmacies and its hospital
+  directory only as Excel 97–2003 files (BIFF8 in an OLE2 compound file). The import reads them
+  with a small reader of its own (`packages/etl/src/lib/xls.ts`, about 400 lines with a writer for
+  fixtures), like its XLSX and shapefile readers: the compound file's sectors, FAT, DIFAT and mini
+  stream, then the shared strings (across `CONTINUE` records) and the cells. SheetJS's npm package
+  (`xlsx`, Apache-2.0, 7.5 MB unpacked) is frozen at 0.18.5 with published advisories, its fixes
+  shipped only from its own CDN; nothing else maintained and small reads BIFF8 in TypeScript.
+- **A list that numbers nothing is keyed by its own words.** Neither list numbers its rows: a
+  pharmacy or depot is keyed by ten hexadecimal digits derived from its institution's name and
+  address (`HR-HZZO-LJEK`, `…-hrp3fa9c01b2e`), a hospital by ten derived from its name
+  (`HR-HZZO-BOL`), as Cyprus's and the Netherlands' unnumbered places are. An institution's seat
+  beside its pharmacies is its office, not a pharmacy, and is skipped.
+- **A link can point where the file no longer is.** The page links `adresar bolnica.xls` under
+  `inline-files/`, which answers 404 (November 2026); the same file is served one folder up, and
+  the run tries that address once and says so.
+- **A post office places what a name cannot.** The pharmacy list abbreviates towns (`Sl. Brod`,
+  `V.Gorica`) and the hospital directory writes `Grad Zagreb`: an address whose town the places
+  do not know is placed at the settlement its postcode serves.
+- **Live dry run (30 November 2026).** The pharmacy list (dated September 2023) gave 1,164
+  pages from 1,360 lines (1,140 pharmacies, 24 depots; 196 seats beside their pharmacies skipped,
+  none quarantined), 1,153 placed (38 by their post office); the hospital directory (December
+  2025) 63 hospitals, all placed (5 by their post office). With the doctors and the other
+  institutions: 6,595 pages and 6,783 sites, 6,768 placed.
+
 #### What the Dutch opening proved (#246)
 
 - **A market ranked "claimed pages" can open with places instead of people.** The BIG register
@@ -1348,8 +1374,8 @@ nursing and primary-care laboratories.
   absent (UNVERIFIED).
 - **Verdict.** Open: a directory of contracted family doctors, paediatricians, gynaecologists and
   dentists, and of the outpatient specialist institutions and practices, home physiotherapy and
-  home nursing providers and primary-care laboratories HZZO contracts (#250). Next: the `.xls`
-  pharmacy and hospital lists once they can be read (#251).
+  home nursing providers and primary-care laboratories HZZO contracts (#250), and its
+  pharmacies and hospitals, read from its `.xls` files (#251).
 
 ### Cyprus (CY)
 

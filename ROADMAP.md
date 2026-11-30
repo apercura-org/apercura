@@ -644,7 +644,7 @@ Left:
   (the legitimate-interest assessment, the article 14 notice, AZOP), terms and data page, and the
   source statement against the Otvorena dozvola's conditions.
 - Have a native speaker proofread the Croatian catalog (`messages/hr.json`).
-- The `.xls` pharmacy and hospital lists once they can be read (#251). HZZO's lists of
+- The pharmacies and hospitals of HZZO's `.xls` lists are pages since #251. HZZO's lists of
   outpatient specialist care (with home physiotherapy), home nursing and laboratories are
   institutions' pages since #250 (about 670), next to the doctors'.
 - Send the request of [`docs/data-requests/hr-hzzo.md`](./docs/data-requests/hr-hzzo.md#how-to-ask)

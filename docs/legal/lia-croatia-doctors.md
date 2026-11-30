@@ -4,7 +4,9 @@ Status: **draft of 30 November 2026, to be reviewed by a lawyer qualified in Cro
 data protection officer before the Croatian pages are promoted.** Issues
 [#245](https://github.com/apercura-org/apercura/issues/245) (the doctors) and
 [#250](https://github.com/apercura-org/apercura/issues/250) (the private practices of HZZO's lists
-of institutions, named after their holders). Template: the ICO's three-part test
+of institutions, named after their holders) and
+[#251](https://github.com/apercura-org/apercura/issues/251) (the pharmacies, many named after
+their pharmacist: "Ljekarna Ana Horvat, mag. pharm."). Template: the ICO's three-part test
 (purpose, necessity, balancing), the one the EDPB's guidelines 1/2024 on article 6(1)(f) follow,
 as for Latvia ([`lia-latvia-gps.md`](lia-latvia-gps.md)) and Slovenia (the privacy notice of
 `/si`).
