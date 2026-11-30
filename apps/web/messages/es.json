@@ -271,6 +271,8 @@
 		"unlistedBody": "En Francia, el directorio incluye por ahora médicos, dentistas, matronas y enfermeros autónomos. Busque un nombre o explore el directorio.",
 		"departmentPlace": "Departamento",
 		"resultsHeading": "Resultados",
+		"establishmentsHeading": "Centros",
+		"establishmentsLead": "Los centros cuyo nombre coincide con su búsqueda.",
 		"range": "Resultados del {from} al {to}",
 		"count": "{count, plural, one {# resultado} many {# resultados} other {# resultados}}",
 		"countWhere": "{count, plural, one {# resultado en {where}} many {# resultados en {where}} other {# resultados en {where}}}",

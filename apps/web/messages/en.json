@@ -271,6 +271,8 @@
 		"unlistedBody": "In France, the directory lists doctors, dentists, midwives and self-employed nurses for now. Search for a name instead, or browse the directory.",
 		"departmentPlace": "Department",
 		"resultsHeading": "Results",
+		"establishmentsHeading": "Establishments",
+		"establishmentsLead": "The establishments whose name matches your search.",
 		"range": "Results {from} to {to}",
 		"count": "{count, plural, one {# result} other {# results}}",
 		"countWhere": "{count, plural, one {# result in {where}} other {# results in {where}}}",

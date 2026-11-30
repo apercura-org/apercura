@@ -205,6 +205,8 @@
 		"unlistedBody": "Latvijā katalogā pagaidām ir ģimenes ārstu prakses, slimnīcas un aptiekas; zobārstu, speciālistu un poliklīniku tajā nav. Meklējiet pēc iestādes nosaukuma vai pārlūkojiet katalogu.",
 		"departmentPlace": "Pašvaldība",
 		"resultsHeading": "Rezultāti",
+		"establishmentsHeading": "Iestādes",
+		"establishmentsLead": "Iestādes, kuru nosaukums atbilst jūsu meklējumam.",
 		"range": "Rezultāti no {from} līdz {to}",
 		"count": "{count, plural, zero {# rezultātu} one {# rezultāts} other {# rezultāti}}",
 		"countWhere": "{count, plural, zero {{where}: # rezultātu} one {{where}: # rezultāts} other {{where}: # rezultāti}}",

@@ -202,6 +202,8 @@
 		"unlistedBody": "Lietuvoje kataloge kol kas skelbiamos licencijuotos sveikatos priežiūros įstaigos: ligoninės, šeimos medicinos ir medicinos centrai, odontologijos klinikos, psichikos sveikatos centrai, reabilitacijos ir slaugos įstaigos, laboratorijos ir optometrijos kabinetai. Vaistinių ir atskirų gydytojų sąraše nėra. Geriau ieškokite įstaigos pavadinimo arba naršykite katalogą.",
 		"departmentPlace": "Savivaldybė",
 		"resultsHeading": "Rezultatai",
+		"establishmentsHeading": "Įstaigos",
+		"establishmentsLead": "Įstaigos, kurių pavadinimas atitinka jūsų paiešką.",
 		"range": "Rezultatai nuo {from} iki {to}",
 		"count": "{count, plural, one {# rezultatas} few {# rezultatai} many {# rezultato} other {# rezultatų}}",
 		"countWhere": "{count, plural, one {{where}: # rezultatas} few {{where}: # rezultatai} many {{where}: # rezultato} other {{where}: # rezultatų}}",

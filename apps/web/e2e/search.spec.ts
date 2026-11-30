@@ -32,6 +32,24 @@ test.describe("without JavaScript", () => {
 		await expect(page).toHaveURL(FICTIF_PAGE);
 	});
 
+	test("a name search lists the establishments it names, above the practitioners (#214)", async ({
+		page,
+	}) => {
+		// "Hôpital" need not be in the establishment's name, nor its accent.
+		await page.goto("/fr/recherche?quoi=H%C3%B4pital+Fictif&ou=Paris");
+		const establishments = page.getByRole("list", { name: "Établissements" });
+		await expect(establishments).toBeVisible();
+		const link = establishments.getByRole("link", { name: "Hopital Fictif de Test" });
+		await expect(link).toHaveAttribute(
+			"href",
+			/\/fr\/etablissement\/hopital-fictif-de-test-759999001$/,
+		);
+		await expect(establishments).toContainText("Paris 13e Arrondissement");
+		// A place elsewhere has none of them.
+		await page.goto("/fr/recherche?quoi=H%C3%B4pital+Fictif&ou=Lyon");
+		await expect(page.getByRole("list", { name: "Établissements" })).toHaveCount(0);
+	});
+
 	test("the home form submits Qui and Où and lands on results", async ({ page }) => {
 		await page.goto("/fr");
 		await page.getByLabel("Qui ?").fill("Essai");
@@ -667,6 +685,7 @@ test.describe("a capital or main city beside smaller places of the same name (#1
 
 for (const path of [
 	"/fr/recherche?quoi=Essai&ou=75015",
+	"/fr/recherche?quoi=H%C3%B4pital+Fictif",
 	"/fr/recherche",
 	"/fr/recherche?quoi=Zzzzzz",
 	"/fr/recherche?ou=Nullepart",

@@ -199,6 +199,8 @@
 		"unlistedBody": "Suomessa hakemistossa ovat toistaiseksi julkiset terveyspalvelupaikat, eivät niissä työskentelevät ammattilaiset: sairaalat, päivystys, terveysasemat, hammashoitolat, neuvolat, mielenterveys- ja päihdepalvelut, kuntoutus sekä laboratoriot ja kuvantaminen. Apteekit ja yksityiset lääkäriasemat eivät ole mukana. Hae palvelupaikan nimellä tai selaa hakemistoa.",
 		"departmentPlace": "Hyvinvointialue",
 		"resultsHeading": "Tulokset",
+		"establishmentsHeading": "Toimipaikat",
+		"establishmentsLead": "Toimipaikat, joiden nimi vastaa hakuasi.",
 		"range": "Tulokset {from}–{to}",
 		"count": "{count, plural, one {# tulos} other {# tulosta}}",
 		"countWhere": "{count, plural, one {{where}: # tulos} other {{where}: # tulosta}}",

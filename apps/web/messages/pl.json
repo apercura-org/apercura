@@ -199,6 +199,8 @@
 		"unlistedBody": "W Polsce katalog obejmuje zakłady lecznicze podmiotów leczniczych: szpitale, przychodnie i poradnie, gabinety stomatologiczne, rehabilitację, laboratoria, hospicja, zakłady opiekuńcze i sanatoria. Nie obejmuje indywidualnych ani grupowych praktyk lekarzy, lekarzy dentystów, pielęgniarek i położnych. Spróbuj wpisać nazwę placówki albo przeglądaj katalog.",
 		"departmentPlace": "Powiat",
 		"resultsHeading": "Wyniki",
+		"establishmentsHeading": "Placówki",
+		"establishmentsLead": "Placówki, których nazwa pasuje do wyszukiwania.",
 		"range": "Wyniki od {from} do {to}",
 		"count": "{count, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}",
 		"countWhere": "{count, plural, one {{where}: # wynik} few {{where}: # wyniki} many {{where}: # wyników} other {{where}: # wyniku}}",

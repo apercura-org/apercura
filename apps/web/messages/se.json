@@ -205,6 +205,8 @@
 		"unlistedBody": "I Sverige visar katalogen än så länge verksamheter, inte vårdpersonalen som arbetar där: apotek med tillstånd i hela landet och vårdcentraler i Västra Götaland. Sjukhus, tandvård, fysioterapi, psykologer och barnmorskor har ingen öppen nationell förteckning. Sök på en verksamhets namn i stället, eller bläddra i katalogen.",
 		"departmentPlace": "Län",
 		"resultsHeading": "Träffar",
+		"establishmentsHeading": "Verksamheter",
+		"establishmentsLead": "Verksamheterna vars namn matchar din sökning.",
 		"range": "Träff {from} till {to}",
 		"count": "{count, plural, one {# träff} other {# träffar}}",
 		"countWhere": "{count, plural, one {# träff i {where}} other {# träffar i {where}}}",

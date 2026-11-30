@@ -74,6 +74,23 @@ export async function ResultAction({ locale, place }: { locale: Locale; place: R
 	return <span className="text-ink-muted">{t("action.page")}</span>;
 }
 
+/** An establishment's next step in a search: call it, or why that is not possible. */
+export async function EstablishmentAction({
+	locale,
+	phone,
+}: {
+	locale: Locale;
+	phone: string | null;
+}) {
+	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	if (!phone) return <span className="text-ink-muted">{t("action.noPhone")}</span>;
+	return (
+		<a href={`tel:${withoutTrunkZero(phone)}`} className={`link ${standaloneLink} tabular`}>
+			{t("action.call", { phone: formatPhone(phone) })}
+		</a>
+	);
+}
+
 /** The list of results, named by the heading of its section. */
 export function ResultList({
 	labelledBy,
@@ -104,8 +121,10 @@ export function ResultItem({
 	action,
 }: {
 	name: string;
-	/** The practitioner's page. */
-	href: { pathname: "/praticien/[slug]"; params: { slug: string } };
+	/** The practitioner's page, or the establishment's. */
+	href:
+		| { pathname: "/praticien/[slug]"; params: { slug: string } }
+		| { pathname: "/etablissement/[slug]"; params: { slug: string } };
 	/** The profession as a neutral badge beside the name (search results). */
 	profession?: string | null;
 	/** The profession, and what sets the place apart (its kind, whether it takes new patients). */

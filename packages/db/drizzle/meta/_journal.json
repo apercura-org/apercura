@@ -274,6 +274,13 @@
       "when": 1796332150000,
       "tag": "0038_place_hub_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796418550000,
+      "tag": "0039_establishment_names",
+      "breakpoints": true
     }
   ]
 }

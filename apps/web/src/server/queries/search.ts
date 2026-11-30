@@ -7,8 +7,12 @@ import {
 	searchPostcodePrefix,
 } from "@apercura/core";
 import { countryAdapter } from "@apercura/core/country";
+import { CARE_KINDS } from "@apercura/core/taxonomy";
 import type { Sql } from "@apercura/db";
 import type { PendingQuery, Row, TransactionSql } from "postgres";
+import type { MarketCountry } from "~/i18n/locales";
+import { normalizeText } from "~/lib/listing-index";
+import { type NameQuery, nameQueriesOf } from "~/lib/name-query";
 import { isDepartmentCity } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
 import { bookingEnabled } from "../booking/config";
@@ -23,32 +27,146 @@ import { getSql } from "../db";
 
 /*
  * Names match with the trigram operator `<%` (served by the GIN index on
- * `search_docs.name_norm`): word similarity at or above
- * `pg_trgm.word_similarity_threshold` (0.6 by default). Of those, a name is kept when every
- * word typed starts one of its words ("dubo" for "Dubois", "mar dub" for "Dubois Marie"),
- * and these come first; otherwise only when its word similarity reaches
- * `NAME_SIMILARITY_FLOOR`: a near spelling ("dupond" for "Dupont"), not a name that merely
- * shares a few letters with the text ("kine" is not "Kintz").
+ * `search_docs.name_norm`, and on the establishments' names): word similarity at or above
+ * `pg_trgm.word_similarity_threshold` (0.6 by default) to the words a name must contain
+ * (`NameQuery.words`: every word of a person's name; an establishment's own name without the
+ * words of its kind, "Hôpital", "Presidio Ospedaliero", "Centro de Salud"). Of those, a name is
+ * kept when each of these words starts one of its words ("dubo" for "Dubois", "mar dub" for
+ * "Dubois Marie"; a word before the last may also be the initial a name carries, "Agostino
+ * Gemelli" for "Policlinico A. Gemelli"; a word of an establishment's name may also be a near
+ * spelling, "Lariboisière" for "Lariboisere"), otherwise only when its word similarity
+ * reaches `NAME_SIMILARITY_FLOOR`: a near spelling ("dupond" for "Dupont"), not a name that
+ * merely shares a few letters with the text ("kine" is not "Kintz", "dent" not "Denise").
+ *
+ * They rank by how fully they answer the text (`order`): the exact name first, then the names
+ * every word typed starts (its kind words included), then those the required words start,
+ * then the rest. Within a rank the caller's kind rank comes next where it has one (pharmacies
+ * after the other establishments), then `rest`: word similarity, similarity to the whole text
+ * (the name nearest in length first), the name.
  */
 
 /** Word similarity a name needs when the words typed do not all start its words. */
 export const NAME_SIMILARITY_FLOOR = 0.7;
 
+/** Fragments joined by a separator. */
+function joined(sql: Sql, fragments: readonly PendingQuery<Row[]>[], separator: string) {
+	const [head, ...rest] = fragments;
+	if (!head) return sql`NULL`;
+	return rest.reduce((all, fragment) => sql`${all}${sql.unsafe(separator)}${fragment}`, head);
+}
+
 /**
- * The name filter and order of a query against a normalised name column: the trigram match
- * the index serves, the token-prefix matches first, then the stricter similarity.
+ * True when every word of `words` (a normalised text) starts a word of `column`. With `loose`,
+ * a word before the last may instead be the initial a word of the name is, and, in an
+ * establishment's name (`facility`), a word of four letters or more a near spelling of one.
  */
-function nameMatch(sql: Sql, query: string, column: PendingQuery<Row[]>) {
-	const typed = sql`directory.text_norm(${query})`;
-	const prefix = sql`NOT EXISTS (
-		SELECT 1 FROM unnest(string_to_array(${typed}, ' ')) AS word
-		WHERE position(' ' || word IN ' ' || ${column}) = 0)`;
+function everyWordStarts(
+	sql: Sql,
+	words: PendingQuery<Row[]>,
+	column: PendingQuery<Row[]>,
+	loose: { facility: boolean } | null,
+) {
+	const looser = loose
+		? sql`AND NOT (w.n < cardinality(string_to_array(${words}, ' '))
+				AND position(' ' || left(w.word, 1) || ' ' IN ' ' || ${column} || ' ') > 0)
+			${loose.facility ? sql`AND NOT (length(w.word) >= 4 AND w.word <% ${column})` : sql``}`
+		: sql``;
+	return sql`NOT EXISTS (
+		SELECT 1 FROM unnest(string_to_array(${words}, ' ')) WITH ORDINALITY AS w(word, n)
+		WHERE position(' ' || w.word IN ' ' || ${column}) = 0 ${looser})`;
+}
+
+/**
+ * The name filter and rank of a text's name queries (`nameQueriesOf`: the text, and the name of
+ * the institution it names) against a normalised name column: the trigram match the index
+ * serves, the word rule above, and the rank's terms. `exact` are the normalised names an exact
+ * name is compared with (the column itself by default). `facility` tells the rows naming an
+ * establishment from those naming a person: an establishment's name is matched on its own words
+ * (`NameQuery.words`) and may be a near spelling of them; a person's always on every word
+ * typed, so "Hôpital Martin" never lists every Dr Martin.
+ */
+function nameMatch(
+	sql: Sql,
+	queries: readonly NameQuery[],
+	column: PendingQuery<Row[]>,
+	options: {
+		exact?: readonly PendingQuery<Row[]>[];
+		/** A row names an establishment: `true` for a column of establishments only. */
+		facility: PendingQuery<Row[]> | true;
+	},
+) {
+	const exact = options.exact ?? [column];
+	const parts = queries.map((query) => {
+		const words = sql`directory.text_norm(${query.words.join(" ")})`;
+		const full = sql`directory.text_norm(${query.full})`;
+		// A word before the last may be an initial ("Agostino" for "A."): the text with those
+		// words as initials ("a gemelli") also finds the name, through the same index.
+		const initials = [
+			...query.words.slice(0, -1).map((word) => normalizeText(word).slice(0, 1)),
+			query.words.at(-1) ?? "",
+		].join(" ");
+		// The required words are a part of every word typed: their match is the index's for both.
+		const gate =
+			query.words.length > 1
+				? sql`(${words} <% ${column} OR directory.text_norm(${initials}) <% ${column})`
+				: sql`${words} <% ${column}`;
+		const establishment = sql`(${everyWordStarts(sql, words, column, { facility: true })}
+			OR word_similarity(${words}, ${column}) >= ${NAME_SIMILARITY_FLOOR}::real)`;
+		const person = sql`(${everyWordStarts(sql, full, column, { facility: false })}
+			OR word_similarity(${full}, ${column}) >= ${NAME_SIMILARITY_FLOOR}::real)`;
+		const rule =
+			options.facility === true
+				? establishment
+				: sql`CASE WHEN ${options.facility} THEN ${establishment} ELSE ${person} END`;
+		return {
+			where: sql`(${gate} AND ${rule})`,
+			tier: sql`CASE WHEN ${joined(
+				sql,
+				exact.map((name) => sql`${name} = ${full}`),
+				" OR ",
+			)} THEN 0
+				WHEN ${everyWordStarts(sql, full, column, null)} THEN 1
+				WHEN ${everyWordStarts(sql, words, column, null)} THEN 2 ELSE 3 END`,
+			similarity: sql`word_similarity(${words}, ${column})`,
+			closeness: sql`similarity(${full}, ${column})`,
+		};
+	});
+	const all = (key: "where" | "tier" | "similarity" | "closeness", separator: string) =>
+		joined(
+			sql,
+			parts.map((part) => part[key]),
+			separator,
+		);
 	return {
-		where: sql`${typed} <% ${column}
-			AND (${prefix} OR word_similarity(${typed}, ${column}) >= ${NAME_SIMILARITY_FLOOR}::real)`,
-		order: sql`(${prefix}) DESC, word_similarity(${typed}, ${column}) DESC, ${column}`,
+		where: sql`(${all("where", " OR ")})`,
+		order: sql`LEAST(${all("tier", ", ")})`,
+		rest: sql`GREATEST(${all("similarity", ", ")}) DESC, GREATEST(${all("closeness", ", ")}) DESC,
+			${column}`,
 	};
 }
+
+/**
+ * The listings of pharmacies, ranked after the other establishments of a name ("Gemelli",
+ * "San Martino": the hospital before the pharmacies named after it, that would fill the
+ * suggestions), unless the text names a pharmacy: those then rank first by their words
+ * (`nameMatch`). France's pharmacists are people, ranked as the others.
+ */
+const PHARMACY_LISTINGS: string[] = [
+	...Object.entries(CARE_KINDS.pharmacy)
+		.filter(([market]) => market !== "FR")
+		.map(([, slug]) => slug),
+	"parafarmacie",
+];
+
+/** A search document's kind rank within a name rank: pharmacies after the rest. */
+const documentKindRank = (sql: Sql) =>
+	sql`coalesce(sd.listing_slug = ANY (${PHARMACY_LISTINGS}::text[]), false)`;
+
+/**
+ * Whether a search document names an establishment: the facilities of the markets that list
+ * them are pages of their own under their name alone, with no first name (`merge-ch.ts`).
+ */
+const documentNamesFacility = (sql: Sql) => sql`coalesce(sd.payload->>'firstName', '') = ''`;
 
 export type PractitionerSuggestion = {
 	id: number;
@@ -68,7 +186,9 @@ export async function suggestPractitioners(
 	country = "FR",
 ): Promise<PractitionerSuggestion[]> {
 	const sql = getSql();
-	const name = nameMatch(sql, query, sql`sd.name_norm`);
+	const name = nameMatch(sql, nameQueriesOf(query, country as MarketCountry), sql`sd.name_norm`, {
+		facility: documentNamesFacility(sql),
+	});
 	return sql<PractitionerSuggestion[]>`
 		SELECT sd.practitioner_id AS id, sd.payload->>'slug' AS slug,
 			sd.payload->>'titleCode' AS "titleCode", sd.payload->>'civilityCode' AS "civilityCode",
@@ -76,7 +196,7 @@ export async function suggestPractitioners(
 			sd.listing_slug AS "listingSlug", sd.payload->'site'->>'placeName' AS "placeName"
 		FROM directory.search_docs sd
 		WHERE sd.indexable AND sd.country = ${country} AND ${name.where}
-		ORDER BY ${name.order}, sd.practitioner_id
+		ORDER BY ${name.order}, ${documentKindRank(sql)}, ${name.rest}, sd.practitioner_id
 		LIMIT ${limit}
 	`;
 }
@@ -230,33 +350,75 @@ export type EstablishmentSuggestion = {
 	placeName: string | null;
 };
 
+export type EstablishmentResult = EstablishmentSuggestion & {
+	addressLine: string | null;
+	postcode: string | null;
+	/** E.164 phone, when the registry publishes one. */
+	phone: string | null;
+};
+
 /**
- * Establishments for "Qui ?": the places of care of a market with a public page (a slug, and
- * a practitioner with a page practising there, as the page itself asks), by name, matched as
- * practitioners' names are (`nameMatch`) on `sites_name_trgm_idx` (0035).
+ * Establishments by name: the places of care of a market with a public page (a slug, and a
+ * practitioner with a page practising there, as the page itself asks), matched as
+ * practitioners' names are (`nameMatch`) on both their names, the directory's and FINESS's
+ * (`site_name_norm`, its trigram index `sites_name_norm_trgm_idx`, 0039), hospitals first
+ * within a rank, then health centres, then the rest. With a place, those in it (its
+ * arrondissements, or the communes of a department), as a search's practitioners.
  */
-export async function suggestEstablishments(
-	query: string,
-	limit = 4,
-	country = "FR",
-): Promise<EstablishmentSuggestion[]> {
+export async function findEstablishments(input: {
+	query: string;
+	country?: string;
+	placeId?: number;
+	limit: number;
+}): Promise<EstablishmentResult[]> {
 	const sql = getSql();
-	const name = nameMatch(sql, query, sql`directory.text_norm(s.name)`);
-	const rows = await sql<EstablishmentSuggestion[]>`
-		SELECT s.slug, coalesce(s.finess_name, s.name) AS name, s.kind, pl.name AS "placeName"
+	const country = input.country ?? "FR";
+	const column = sql`directory.site_name_norm(s.finess_name, s.name)`;
+	const name = nameMatch(sql, nameQueriesOf(input.query, country as MarketCountry), column, {
+		exact: [sql`directory.text_norm(s.finess_name)`, sql`directory.text_norm(s.name)`],
+		facility: true,
+	});
+	const placeId = input.placeId ?? null;
+	const rows = await sql<EstablishmentResult[]>`
+		SELECT s.slug, coalesce(s.finess_name, s.name) AS name, s.kind, pl.name AS "placeName",
+			coalesce(s.geo_address_line, s.address_line) AS "addressLine", s.postcode, s.phone
 		FROM directory.sites s
 		JOIN directory.places pl ON pl.id = s.place_id
 		WHERE s.slug IS NOT NULL AND s.removed_at IS NULL AND pl.country = ${country}
 			AND ${name.where}
+			${
+				placeId
+					? sql`AND EXISTS (
+						SELECT 1 FROM directory.places target WHERE target.id = ${placeId}
+							AND (pl.id = target.id OR pl.parent_id = target.id
+								OR (target.kind = 'department' AND pl.department_code = target.code)))`
+					: sql``
+			}
 			AND EXISTS (
 				SELECT 1 FROM directory.activities a
 				JOIN directory.practitioner_pages pg ON pg.practitioner_id = a.practitioner_id
 				WHERE a.site_id = s.id AND a.removed_at IS NULL AND NOT a.hidden
 					AND a.practice_kind IN ('office', 'health_center', 'hospital'))
-		ORDER BY ${name.order}, s.id
-		LIMIT ${limit}
+		ORDER BY ${name.order},
+			CASE s.kind WHEN 'hospital' THEN 0 WHEN 'health_center' THEN 1 ELSE 2 END,
+			${name.rest}, s.id
+		LIMIT ${input.limit}
 	`;
-	return rows.map((row) => ({ ...row, name: label(row.name) ?? row.name }));
+	return rows.map((row) => ({
+		...row,
+		name: label(row.name) ?? row.name,
+		addressLine: label(row.addressLine),
+	}));
+}
+
+/** Establishments for "Qui ?" (`findEstablishments`), in the market searched. */
+export async function suggestEstablishments(
+	query: string,
+	limit = 4,
+	country = "FR",
+): Promise<EstablishmentSuggestion[]> {
+	const rows = await findEstablishments({ query, country, limit });
+	return rows.map(({ slug, name, kind, placeName }) => ({ slug, name, kind, placeName }));
 }
 
 /** The listing slugs of `slugs` whose market-wide hub exists in a market (`listingHubExists`). */
@@ -293,7 +455,15 @@ async function placesNamed(
 	limit: number,
 ): Promise<(PlaceSuggestion & { country: string })[]> {
 	if (countries.length === 0 || !isPlaceLookupText(where)) return [];
-	const kinds: string[] = countries.includes("EE") ? [...EE_PLACE_KINDS] : [""];
+	// The name's forms as conditions the planner can estimate (#214): `= ANY (ARRAY(…))` is
+	// estimated at a thousand rows or more, a parallel plan whose workers cost 25 to 65 ms for a
+	// probe of a few rows. Without Estonia, the one form is an equality on the index's own
+	// expression; with it, a semi-join over the forms, the other markets kept to the exact name.
+	const name = countries.includes("EE")
+		? sql`directory.text_norm(p.name) = ANY (
+				SELECT directory.text_norm(${where} || kind) FROM unnest(${[...EE_PLACE_KINDS]}::text[]) AS kind)
+			AND CASE WHEN p.country = 'EE' THEN true ELSE directory.text_norm(p.name) = q.v END`
+		: sql`directory.text_norm(p.name) = directory.text_norm(${where})`;
 	const rows = await sql<(PlaceSuggestion & { country: string; exact: boolean })[]>`
 		WITH q AS (SELECT directory.text_norm(${where}) AS v)
 		SELECT ${sql.unsafe(placeColumns("p"))}, p.country, directory.text_norm(p.name) = q.v AS exact
@@ -304,8 +474,7 @@ async function placesNamed(
 		WHERE p.country = ANY (${countries as string[]}::text[])
 			AND p.kind IN ('commune', 'arrondissement', 'department') AND p.removed_at IS NULL
 			AND q.v <> ''
-			AND directory.text_norm(p.name) = ANY (ARRAY(
-				SELECT directory.text_norm(${where} || kind) FROM unnest(${kinds}::text[]) AS kind))
+			AND ${name}
 			AND (${hint}::text IS NULL OR p.department_code = ${hint}::text OR p.code = ${hint}::text)
 		ORDER BY p.population DESC NULLS LAST, p.id
 		LIMIT ${limit}
@@ -534,14 +703,18 @@ export async function searchPractitioners(input: {
 	const point = input.near
 		? sql`ST_SetSRID(ST_MakePoint(${input.near.lon}, ${input.near.lat}), 4326)::geography`
 		: null;
-	const byName = name ? nameMatch(sql, name, sql`sd.name_norm`) : null;
+	const country = input.country ?? "FR";
+	const byName = name
+		? nameMatch(sql, nameQueriesOf(name, country as MarketCountry), sql`sd.name_norm`, {
+				facility: documentNamesFacility(sql),
+			})
+		: null;
 	const order = point
 		? sql`sd.location <-> ${point}, sd.practitioner_id`
 		: byName
-			? sql`${byName.order}, sd.practitioner_id`
+			? sql`${byName.order}, ${documentKindRank(sql)}, ${byName.rest}, sd.practitioner_id`
 			: sql`sd.name_norm, sd.practitioner_id`;
 	const offset = (input.page - 1) * SEARCH_PAGE_SIZE;
-	const country = input.country ?? "FR";
 	const online = bookingEnabled() && countryAdapter(country).features.booking;
 	const rows = await sql<SearchResult[]>`
 		SELECT sd.practitioner_id AS id, sd.payload->>'slug' AS slug,
