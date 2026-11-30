@@ -14,6 +14,7 @@ import {
 	formatPhoneLt,
 	formatPhoneLv,
 	formatPhoneMt,
+	formatPhoneNl,
 	formatPhoneNo,
 	formatPhonePl,
 	formatPhoneSe,
@@ -67,6 +68,7 @@ export function formatPhone(stored: string): string {
 	if (e164.startsWith("+420")) return formatPhoneCz(e164);
 	if (e164.startsWith("+370")) return formatPhoneLt(e164);
 	if (e164.startsWith("+356")) return formatPhoneMt(e164);
+	if (e164.startsWith("+31")) return formatPhoneNl(e164);
 	if (e164.startsWith("+34")) return formatPhoneEs(e164);
 	if (e164.startsWith("+39")) return formatPhoneIt(e164);
 	if (e164.startsWith("+49")) return formatPhoneDe(e164);
@@ -97,6 +99,13 @@ function townLine(postcode: string | null, placeName: string | null, country: st
 
 /** Markets whose addresses write the town before the postcode: the UK and Ireland (Eircode). */
 const TOWN_FIRST: ReadonlySet<string> = new Set(["GB", "IE"]);
+
+/**
+ * Markets whose town line is the site's own locality (`sites.commune_label`), not its place's name:
+ * Slovenia (the post office), Croatia (the settlement) and the Netherlands (the woonplaats the BAG
+ * gives).
+ */
+const TOWN_LINE_LOCALITY: ReadonlySet<string> = new Set(["SI", "HR", "NL"]);
 
 /** Markets whose town line writes the locality before the postcode, on one line: Malta (MaltaPost). */
 const LOCALITY_FIRST: ReadonlySet<string> = new Set(["MT"]);
@@ -156,12 +165,13 @@ export function addressLines(
 		].filter((line): line is string => Boolean(line?.trim()));
 	}
 	// A Slovenian address's town line is its post office (`3211 Škofja vas`), not the municipality;
-	// a Croatian one its settlement (`Veliki Zdenci`), not the town or municipality it is in.
+	// a Croatian one its settlement (`Veliki Zdenci`), not the town or municipality it is in; a
+	// Dutch one its town (woonplaats, `3221 LM Hellevoetsluis`), not the municipality.
 	const town = LOCALITY_FIRST.has(country)
 		? cardTownLine(site.postcode, site.placeName, country)
 		: townLine(
 				site.postcode,
-				country === "SI" || country === "HR" ? (site.locality ?? site.placeName) : site.placeName,
+				TOWN_LINE_LOCALITY.has(country) ? (site.locality ?? site.placeName) : site.placeName,
 				country,
 			);
 	return [

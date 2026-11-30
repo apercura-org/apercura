@@ -5,9 +5,9 @@ import { type Locale, type MarketCountry, marketOf } from "~/i18n/locales";
  * opening. Each market shows what its directory lists, in its own language: practitioners in
  * France, Austria, Slovenia and Croatia (their doctors) and Czechia (practices under a doctor's name, a
  * pharmacy); practices, facilities, pharmacies or hospitals in the UK, Spain, Italy, Germany,
- * Switzerland, Estonia, Poland, Ireland, Finland, Cyprus, Sweden and Malta, licensed institutions in Lithuania. The names
+ * Switzerland, Estonia, Poland, Ireland, Finland, Cyprus, Sweden, Malta and the Netherlands, licensed institutions in Lithuania. The names
  * and addresses say plainly that they are examples ("Exemple", "Muster", "Example", "Ejemplo",
- * "Esempio", "Příklad", "Näidis", "Przykład", "Esimerkki", "Pavyzdys", "Primer", "Zgled", "Primjer", "Παράδειγμα", "Exempel"), never a
+ * "Esempio", "Příklad", "Näidis", "Przykład", "Esimerkki", "Pavyzdys", "Primer", "Zgled", "Primjer", "Παράδειγμα", "Exempel", "Voorbeeld"), never a
  * real person, practice or place of care; the identifiers are shaped like the market's but
  * synthetic.
  *
@@ -561,6 +561,34 @@ const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH">, HomeSamples>> = {
 			gender: "other",
 			address: "8 Specimen Road, Birkirkara",
 			identifier: "DL 9025",
+			status: "claimed",
+		},
+	],
+	// The Netherlands: a pharmacy of the IGJ register (one page per site, never its pharmacist), a
+	// hospital and an outpatient clinic of RIVM's list, printed with their page key (synthetic).
+	NL: [
+		{
+			name: "Voorbeeldapotheek Centrum",
+			listing: "apotheek",
+			gender: "other",
+			address: "Voorbeeldstraat 12, Amsterdam",
+			identifier: "a990000000901",
+			status: "unclaimed",
+		},
+		{
+			name: "Voorbeeld Ziekenhuis",
+			listing: "ziekenhuis",
+			gender: "other",
+			address: "Proefziekenhuislaan 1, Utrecht",
+			identifier: "z990917",
+			status: "verified",
+		},
+		{
+			name: "Voorbeeld Polikliniek",
+			listing: "buitenpolikliniek",
+			gender: "other",
+			address: "Proefstraat 2, Goes",
+			identifier: "z990925",
 			status: "claimed",
 		},
 	],

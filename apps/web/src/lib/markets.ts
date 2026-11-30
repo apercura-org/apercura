@@ -37,6 +37,7 @@ export const MARKETS: readonly Market[] = [
 	{ country: "SE", status: "open", locale: MARKET_LOCALES.SE },
 	{ country: "MT", status: "open", locale: MARKET_LOCALES.MT },
 	{ country: "HR", status: "open", locale: MARKET_LOCALES.HR },
+	{ country: "NL", status: "open", locale: MARKET_LOCALES.NL },
 	{ country: "BE", status: "planned" },
 ];
 
@@ -48,7 +49,7 @@ export const MARKETS: readonly Market[] = [
  * (hospitals, nursing homes and pharmacies) and Estonia (healthcare providers holding an activity
  * licence, and pharmacies) and Ireland (pharmacies, nursing homes, hospitals and health
  * centres), Lithuania (VASPVT's licensed institutions), Sweden (licensed pharmacies and health
- * centres) and Malta (community pharmacies). Their page names a place of care,
+ * centres), Malta (community pharmacies) and the Netherlands (pharmacies and hospital locations). Their page names a place of care,
  * without a
  * person's name split into first and last names, a gender or a kind of practice to tell apart.
  */
@@ -69,6 +70,7 @@ export const PRACTICE_MARKETS: ReadonlySet<string> = new Set([
 	"LV",
 	"SE",
 	"MT",
+	"NL",
 ]);
 
 /** True when the market's pages are practices or facilities (`PRACTICE_MARKETS`). */

@@ -29,6 +29,9 @@ import itCH from "../../messages/it-CH.json";
 import itIT from "../../messages/it-IT.json";
 import lt from "../../messages/lt.json";
 import lv from "../../messages/lv.json";
+// The Dutch catalog over the English one (`nl.json`, the language's): the Netherlands' pages read it,
+// and Belgium's Dutch pages build on it.
+import nl from "../../messages/nl.json";
 import no from "../../messages/no.json";
 import pl from "../../messages/pl.json"; // Norway's texts over the English catalog, as Estonia's (`no.json`, named after the segment).
 // Sweden's texts over the English catalog, as Norway's (`se.json`, named after the segment).
@@ -97,6 +100,7 @@ const CATALOGS: Record<
 		| "sv-SE"
 		| "en-MT"
 		| "hr-HR"
+		| "nl-NL"
 	>,
 	unknown
 > = {
@@ -182,10 +186,13 @@ export function messagesFor(locale: Locale): Messages {
 																					: locale === "hr-HR"
 																						? // Croatia: the English catalog, with the Croatian texts on top.
 																							(mergeMessages(en, hr as Tree) as Messages)
-																						: (mergeMessages(
-																								en,
-																								CATALOGS[locale] as Tree,
-																							) as Messages);
+																						: locale === "nl-NL"
+																							? // The Netherlands: the English catalog, with the Dutch texts on top.
+																								(mergeMessages(en, nl as Tree) as Messages)
+																							: (mergeMessages(
+																									en,
+																									CATALOGS[locale] as Tree,
+																								) as Messages);
 		merged.set(locale, found);
 	}
 	return found;
@@ -247,3 +254,6 @@ export const IRISH_MARKET_OVERRIDES: unknown = enIE;
 
 /** Malta's overrides of the English catalog (`messages/en-MT.json`), for tests. */
 export const MALTESE_MARKET_OVERRIDES: unknown = enMT;
+
+/** The Dutch texts over the English catalog (`messages/nl.json`), for tests. */
+export const DUTCH_OVERRIDES: unknown = nl;

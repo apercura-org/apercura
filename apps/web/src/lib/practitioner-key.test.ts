@@ -506,3 +506,36 @@ describe("Maltese pharmacy keys", () => {
 		expect(displayId({ idScheme: "MT-MA", nationalId: "001" })).toBe("DL 001");
 	});
 });
+
+describe("Dutch keys", () => {
+	it("read a pharmacy's or hospital location's page segment, in the Netherlands only", () => {
+		expect(parsePractitionerKey("nl-NL", "voorbeeldapotheek-a990000000001")).toEqual({
+			country: "NL",
+			idScheme: "NL-KVK",
+			nationalId: "990000000001",
+			namePart: "voorbeeldapotheek",
+		});
+		expect(parsePractitionerKey("nl-NL", "voorbeeld-ziekenhuis-z990101")?.idScheme).toBe("NL-RIVM");
+		expect(parsePractitionerKey("nl-NL", "ziekenhuisapotheek-x3fa9c01b2e")?.idScheme).toBe(
+			"NL-IGJ",
+		);
+		expect(parsePractitionerKey("nl-NL", "voorbeeldapotheek-dl001")).toBeNull();
+		expect(parsePractitionerKey("nl-NL", "camille-exemple-19999990013")).toBeNull();
+		// Sweden never reads a Dutch pharmacy key as its own (its GLN keys are thirteen digits).
+		expect(parsePractitionerKey("sv-SE", "voorbeeldapotheek-a990000000001")).toBeNull();
+		expect(marketAdapter("nl-NL").features.booking).toBe(false);
+	});
+
+	it("mark a Dutch segment outside a locale, and print the page key", () => {
+		expect(marketSegmentOf("NL", "voorbeeldapotheek-a990000000001")).toBe(
+			"nl.voorbeeldapotheek-a990000000001",
+		);
+		expect(parseAnyPractitionerKey("nl.voorbeeldapotheek-a990000000001")).toMatchObject({
+			country: "NL",
+			idScheme: "NL-KVK",
+			nationalId: "990000000001",
+		});
+		expect(displayId({ idScheme: "NL-KVK", nationalId: "990000000001" })).toBe("a990000000001");
+		expect(displayId({ idScheme: "NL-RIVM", nationalId: "990101" })).toBe("z990101");
+	});
+});

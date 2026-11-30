@@ -28,6 +28,7 @@ type Pathnames = Record<
 				| "sv-SE"
 				| "en-MT"
 				| "hr-HR"
+				| "nl-NL"
 			>,
 			string
 	  >
@@ -334,6 +335,34 @@ function swedishPath(path: string): string {
 }
 
 /**
+ * The Dutch form of each English path segment (`/practitioner/[slug]/report` ->
+ * `/zorglocatie/[slug]/fout-melden`): a page is a pharmacy or a hospital location ("zorglocatie"),
+ * never a person, so an establishment's page is an organisation's. The first segments are the
+ * Dutch reserved segments of `@apercura/core/taxonomy` (`NL_RESERVED_SEGMENTS`, tested), which
+ * never name a listing. Belgium's Dutch pages can take the same words.
+ */
+export const DUTCH_SEGMENTS: Readonly<Record<string, string>> = {
+	search: "zoeken",
+	practitioner: "zorglocatie",
+	report: "fout-melden",
+	removal: "verwijderen",
+	"this-is-me": "dit-ben-ik",
+	establishment: "organisatie",
+	directory: "overzicht",
+	about: "over",
+	data: "gegevens",
+	accessibility: "toegankelijkheid",
+	privacy: "privacy",
+	"legal-notice": "juridische-informatie",
+	terms: "voorwaarden",
+};
+
+/** An English path with its segments in Dutch; parameters and unknown segments stay. */
+function dutchPath(path: string): string {
+	return path.replace(/[^/]+/g, (segment) => DUTCH_SEGMENTS[segment] ?? segment);
+}
+
+/**
  * The Spanish market's form of a Spanish path: a centre's page under `/centro` (Spain lists
  * centres, never people), so an establishment's page moves from `/centro` to `/organizacion`.
  * Every first segment is a Spanish reserved segment of `@apercura/core/taxonomy`
@@ -423,7 +452,9 @@ function swissMarketPath(path: string, person: string, facility: string): string
  *   segment is a Maltese reserved segment of `@apercura/core/taxonomy` (`MT_RESERVED_SEGMENTS`,
  *   tested);
  * - Croatia (`hr-HR`): the English paths with their segments in Croatian (`CROATIAN_SEGMENTS`), a
- *   doctor's page under `/lijecnik`.
+ *   doctor's page under `/lijecnik`;
+ * - the Netherlands (`nl-NL`): the English paths with their segments in Dutch (`DUTCH_SEGMENTS`),
+ *   a pharmacy's or hospital location's page under `/zorglocatie`.
  */
 function withMarkets<T extends Pathnames>(pathnames: T) {
 	return Object.fromEntries(
@@ -454,6 +485,7 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 						"sv-SE": swedishPath(value.en),
 						"en-MT": value.en.replace("/practitioner/", "/facility/"),
 						"hr-HR": croatianPath(value.en),
+						"nl-NL": dutchPath(value.en),
 					},
 		]),
 	) as {
@@ -481,6 +513,7 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 					"sv-SE": string;
 					"en-MT": string;
 					"hr-HR": string;
+					"nl-NL": string;
 				};
 	};
 }

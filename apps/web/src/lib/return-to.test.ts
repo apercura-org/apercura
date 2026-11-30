@@ -163,6 +163,18 @@ describe("returning to a Swiss claim", () => {
 		expect(parseReturnTo("/pro/revendiquer?rpps=mt:dl12")).toBeNull();
 		expect(parseReturnTo("/pro/revendiquer?rpps=mt:")).toBeNull();
 	});
+
+	it("accepts an `nl:` page key, never anything that looks like a path", () => {
+		for (const ref of ["nl:a990000000001", "nl:z990101", "nl:x3fa9c01b2e"]) {
+			expect(parseReturnTo(`/pro/revendiquer?rpps=${ref}`)).toEqual({
+				pathname: "/pro/revendiquer",
+				query: { rpps: ref },
+			});
+		}
+		expect(parseReturnTo("/pro/revendiquer?rpps=nl:a990000000001/..")).toBeNull();
+		expect(parseReturnTo("/pro/revendiquer?rpps=nl:a99")).toBeNull();
+		expect(parseReturnTo("/pro/revendiquer?rpps=nl:")).toBeNull();
+	});
 });
 
 describe("returning to an Estonian claim", () => {

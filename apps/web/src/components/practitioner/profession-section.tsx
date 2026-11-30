@@ -176,6 +176,10 @@ export async function ProfessionSection({
 	// registration number in the Pharmaceutical Services' list, a state hospital or health centre
 	// as the state's.
 	const cypriot = payload.country === "CY";
+	// The Netherlands lists places of care: a pharmacy by its KvK establishment number where the
+	// IGJ register gives one, a hospital location by RIVM's location number. The register's
+	// pharmacists are never read.
+	const dutch = payload.country === "NL";
 	// Sweden lists facilities: a pharmacy's GLN, its licence (Läkemedelsverket's case number and
 	// the day it took effect) and the company that holds it; a health centre's HSA-id and the care
 	// provider that runs it. A holder that is a person is never stored.
@@ -330,6 +334,28 @@ export async function ProfessionSection({
 							) : null
 						}
 					/>
+				) : dutch ? (
+					payload.idScheme === "NL-KVK" || payload.idScheme === "NL-RIVM" ? (
+						<Fact
+							label={
+								payload.idScheme === "NL-KVK"
+									? t("dutchFacts.establishment")
+									: t("dutchFacts.location")
+							}
+							value={
+								<>
+									<span className="tabular-nums">{payload.nationalId}</span>
+									<span className="mt-1 block text-meta text-ink-muted">
+										{payload.idScheme === "NL-KVK"
+											? t("dutchFacts.establishmentNote")
+											: t("dutchFacts.locationNote")}
+									</span>
+								</>
+							}
+						/>
+					) : (
+						<Fact label={t("dutchFacts.register")} value={t("dutchFacts.registered")} />
+					)
 				) : cypriot ? (
 					payload.idScheme === "CY-FARM" ? (
 						<Fact

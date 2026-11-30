@@ -1,0 +1,2208 @@
+{
+	"Metadata": {
+		"title": "Apercura",
+		"description": "Open overzicht van de zorg in Nederland: alle apotheken uit het register van de IGJ en alle ziekenhuislocaties van het RIVM.",
+		"proTitle": "Uw pagina bestaat al · Apercura",
+		"proDescription": "Apercura publiceert een feitelijke pagina voor elke apotheek uit het register van de IGJ en voor elke ziekenhuislocatie van het RIVM. Zoek uw pagina en claim die gratis.",
+		"searchTitle": "Zoeken · Apercura",
+		"galleryTitle": "Componentengalerij · Apercura",
+		"homeTitle": "Apercura · Apotheken en ziekenhuizen in Nederland"
+	},
+	"Site": {
+		"skipLink": "Naar de inhoud",
+		"wordmark": "Apercura",
+		"homeLink": "Apercura, startpagina",
+		"runningHead": "Open overzicht van de zorg in Nederland",
+		"navLabel": "Hoofdmenu",
+		"navPro": "Voor zorglocaties",
+		"navPatients": "Voor patiënten",
+		"folio": "Pagina {number}",
+		"externalLink": "opent een andere website",
+		"footer": {
+			"free": "Gratis voor zorglocaties en patiënten.",
+			"license": "Broncode onder de AGPL-3.0-licentie",
+			"noAds": "Geen beoordelingen, geen advertenties, geen betaalde rangschikking."
+		},
+		"folioRpps": "Nr. {rpps}",
+		"home": "Startpagina",
+		"breadcrumbs": "U bent hier",
+		"footerNav": {
+			"label": "Over Apercura",
+			"directory": "Overzicht",
+			"guides": "Gidsen",
+			"about": "Over",
+			"openSource": "Open source",
+			"data": "Gegevens en bronnen",
+			"accessibility": "Toegankelijkheid",
+			"privacy": "Privacy",
+			"legal": "Juridische informatie",
+			"terms": "Gebruiksvoorwaarden",
+			"international": "Apercura in andere landen"
+		},
+		"theme": {
+			"label": "Weergave",
+			"light": "Licht",
+			"dark": "Donker",
+			"system": "Zoals het systeem"
+		}
+	},
+	"LocaleSwitcher": {
+		"label": "Taal",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} other {Onbekende taal}}",
+		"current": "Taal: <value>{language}</value>"
+	},
+	"CountrySwitcher": {
+		"label": "Land",
+		"current": "Land: <value>{country}</value>"
+	},
+	"ErrorPages": {
+		"notFound": {
+			"metaTitle": "Pagina niet gevonden · Apercura",
+			"title": "Deze pagina bestaat niet",
+			"body": "Het adres is misschien verkeerd getypt, of de pagina is verwijderd. Zoek in het overzicht, of begin opnieuw bij een van de pagina’s hieronder.",
+			"rootBody": "Het adres is misschien verkeerd getypt, of de pagina is verwijderd. Kies een land om in het overzicht van dat land te zoeken.",
+			"nextHeading": "Elders op Apercura",
+			"home": "Startpagina",
+			"directory": "Overzicht per plaats",
+			"international": "Apercura in elk land"
+		},
+		"error": {
+			"metaTitle": "Pagina niet beschikbaar · Apercura",
+			"title": "Deze pagina kon niet worden getoond",
+			"body": "Er ging bij ons iets mis bij het opbouwen van deze pagina. Probeer het opnieuw; lukt het nog steeds niet, kom dan over een paar minuten terug.",
+			"retry": "Opnieuw proberen",
+			"home": "Terug naar de startpagina",
+			"reference": "Referentie voor support: {digest}"
+		}
+	},
+	"Search": {
+		"label": "Vind een apotheek of ziekenhuis",
+		"who": "Wat?",
+		"whoHint": "Naam, of bijvoorbeeld apotheek, ziekenhuis",
+		"where": "Waar?",
+		"whereHint": "Plaats, gemeente of postcode",
+		"submit": "Zoeken",
+		"market": "Land",
+		"markets": {
+			"FR": "Frankrijk",
+			"AT": "Oostenrijk",
+			"GB": "Verenigd Koninkrijk",
+			"CZ": "Tsjechië",
+			"IT": "Italië",
+			"CH": "Zwitserland",
+			"SI": "Slovenië",
+			"ES": "Spanje",
+			"DE": "Duitsland",
+			"LV": "Letland",
+			"LT": "Litouwen",
+			"EE": "Estland",
+			"PL": "Polen",
+			"NO": "Noorwegen",
+			"IE": "Ierland",
+			"FI": "Finland",
+			"CY": "Cyprus",
+			"SE": "Zweden",
+			"MT": "Malta",
+			"HR": "Kroatië",
+			"NL": "Nederland"
+		}
+	},
+	"HomePage": {
+		"title": "Vind een apotheek of ziekenhuis in Nederland",
+		"hook": "Elke apotheek uit het register van de IGJ heeft al een pagina, net als elke ziekenhuislocatie en buitenpolikliniek uit de lijst van RIVM.",
+		"figure": "{count, plural, one {# pagina, gratis voor iedereen.} other {# pagina’s, gratis voor iedereen.}}",
+		"quickAccess": "Snel naar",
+		"specimen": {
+			"intro": "Zo ziet een pagina eruit zoals de openbare registers haar invullen, voordat de zorglocatie haar claimt: bekende gegevens zijn ingevuld, en bij de andere staat duidelijk dat ze niet bekend zijn."
+		},
+		"howItWorks": {
+			"heading": "Zo werkt het",
+			"search": {
+				"title": "Zoeken",
+				"body": "Typ een naam of wat u zoekt, en een plaats of een postcode."
+			},
+			"page": {
+				"title": "Lees de pagina"
+			},
+			"contact": {
+				"title": "Bellen of afspraak maken",
+				"body": "Bel rechtstreeks vanaf de pagina, of maak online een afspraak waar dat kan."
+			}
+		},
+		"pillarsHeading": "Wat Apercura belooft",
+		"columns": {
+			"number": "Nr.",
+			"commitment": "Belofte"
+		},
+		"pillars": {
+			"free": {
+				"title": "Gratis",
+				"description": "Gratis voor zorglocaties en patiënten, zonder abonnement en zonder commissie."
+			},
+			"openSource": {
+				"title": "Open source",
+				"description": "De volledige broncode is gepubliceerd onder de AGPL-3.0-licentie."
+			},
+			"hostedInFrance": {
+				"title": "Gezondheidsgegevens opgeslagen in Frankrijk",
+				"description": "Gezondheidsgegevens worden in Frankrijk opgeslagen bij een HDS-gecertificeerde hostingpartij ({host}) en op applicatieniveau versleuteld."
+			},
+			"encrypted": {
+				"title": "Versleutelde gegevens",
+				"description": "Documenten voor een claim, foutmeldingen en, waar online afspraken mogelijk zijn, afspraken worden op applicatieniveau versleuteld."
+			},
+			"selfHostable": {
+				"title": "Zelf te hosten",
+				"description": "U kunt het hele platform zelf draaien met Docker, inclusief de import van de open data."
+			}
+		},
+		"registry": {
+			"heading": "Gebouwd op openbare registers",
+			"intro": "Elke pagina begint bij een openbare lijst: het Register van gevestigde apothekers van de Inspectie Gezondheidszorg en Jeugd (IGJ, CC0), met elke apotheek in Nederland, en de lijst van ziekenhuislocaties en buitenpoliklinieken van RIVM, gepubliceerd op VZinfo.nl (Bron: VZinfo.nl, RIVM). Provincies en gemeenten komen van het CBS. Huisartsen, tandartsen en individuele zorgverleners staan niet in de gids, omdat er geen open lijst van hen bestaat. Niemand betaalt om in de gids te staan.",
+			"doctors": "Artsen",
+			"dentists": "Tandartsen",
+			"midwives": "Verloskundigen",
+			"nurses": "Verpleegkundigen",
+			"withAddress": "Met een openbaar adres",
+			"count": "{count, number}",
+			"sourceLabel": "Bron",
+			"sourceName": "IGJ; RIVM (VZinfo.nl)",
+			"updatedLabel": "Cijfers per"
+		},
+		"pro": {
+			"heading": "Beheert u een apotheek of ziekenhuis?",
+			"body": "Uw pagina bestaat al. Claimen is gratis.",
+			"cta": "Vind onze pagina"
+		},
+		"tagline": "Open gids van apotheken en ziekenhuizen in Nederland, op basis van openbare registers.",
+		"status": "In ontwikkeling.",
+		"market": {
+			"listingsHeading": "Per soort zorglocatie",
+			"placesHeading": "Per provincie",
+			"moreListings": "Meer tonen"
+		}
+	},
+	"ProPage": {
+		"title": "De pagina van uw zorglocatie bestaat al.",
+		"lead": "Apercura publiceert een feitelijke pagina voor elke apotheek uit het register van de Inspectie Gezondheidszorg en Jeugd (IGJ) en voor elke ziekenhuislocatie en buitenpolikliniek uit de lijst van RIVM. Vind uw pagina, claim haar gratis en vul haar aan.",
+		"search": {
+			"label": "Vind de pagina van uw zorglocatie",
+			"field": "Naam van de apotheek of het ziekenhuis",
+			"hint": "De naam zoals het register hem vermeldt",
+			"submit": "Pagina zoeken"
+		},
+		"stepsHeading": "Uw pagina claimen in drie stappen",
+		"steps": {
+			"find": {
+				"title": "Vind de pagina van uw zorglocatie",
+				"description": "Zoek op de naam, of open de pagina en kies “Claim deze pagina”. Het formulier accepteert ook het einde van het adres van de pagina, het KvK-vestigingsnummer of het RIVM-locatienummer. De pagina is al ingevuld met open data uit openbare registers."
+			},
+			"verify": {
+				"title": "Laat zien dat u de zorglocatie vertegenwoordigt",
+				"description": "Maak een account aan met uw e-mailadres en een tweede factor, en stuur één document: een uittreksel uit het Handelsregister van de KvK, of een machtiging op het briefpapier van de organisatie. Een medewerker van ons team beoordeelt het, meestal binnen 48 uur. Geen document bij de hand? Neem contact met ons op via de pagina van de zorglocatie."
+			},
+			"complete": {
+				"title": "Vul de pagina aan",
+				"description": "Voeg een foto, openingstijden, talen en een presentatie van de zorglocatie toe. Apercura biedt in Nederland geen online afspraken."
+			}
+		},
+		"sampleHeading": "Zo ziet een pagina eruit voordat ze is geclaimd",
+		"sampleNote": "Verzonnen voorbeeld: deze zorglocatie bestaat niet.",
+		"factsHeading": "Feitelijk, en voor iedereen gelijk",
+		"facts": "De pagina’s bevatten alleen feitelijke gegevens. Geen beoordelingen, geen reclame en geen betaalde rangschikking: alle zorglocaties staan er op dezelfde manier in.",
+		"benefitsIntro": "Deze pagina is gebouwd op open data uit openbare registers. Claim haar om haar te controleren en aan te vullen:",
+		"benefits": [
+			"gratis, zonder abonnement of verplichtingen;",
+			"foto, openingstijden en talen;",
+			"een presentatie van de zorglocatie;",
+			"statistieken over wie de pagina bekijkt;",
+			"een deelpakket: link, QR-code en poster."
+		]
+	},
+	"SearchPage": {
+		"title": "Zoeken",
+		"query": "U zocht naar “{who}”",
+		"queryWhere": "U zocht naar “{who}” in “{where}”",
+		"queryOnlyWhere": "U zocht in “{where}”",
+		"emptyTitle": "Geen zorglocatie gevonden",
+		"emptyBody": "Controleer de spelling, probeer een plaats in de buurt of een algemener woord, zoals “apotheek”.",
+		"queryNear": "U zocht naar “{who}” bij u in de buurt",
+		"queryOnlyNear": "Zorglocaties bij u in de buurt (afstanden bij benadering)",
+		"startTitle": "Wat zoekt u?",
+		"startBody": "Typ de naam van een zorglocatie, of bijvoorbeeld apotheek of ziekenhuis, bij “Wat?”, en een plaats, gemeente of postcode bij “Waar?”. U kunt de gids ook per provincie en gemeente doorbladeren.",
+		"noMoreTitle": "Geen resultaten meer",
+		"browseDirectory": "Blader door de gids",
+		"rppsTitle": "Geen openbare pagina met het nummer {rpps}",
+		"rppsBody": "Dit nummer is niet geldig, of deze zorglocatie heeft geen openbare pagina: de gids toont alleen de apotheken uit het register van de IGJ en de ziekenhuislocaties uit de lijst van RIVM. Wie de zorglocatie beheert, kan de pagina toch vinden en claimen.",
+		"rppsPro": "Zorglocaties: vind uw pagina",
+		"ambiguousTitle": "Meerdere plaatsen heten “{where}”",
+		"ambiguousBody": "Kies de plaats die u bedoelt:",
+		"unknownPlaceTitle": "Wij kennen de plaats “{where}” niet",
+		"unknownPlaceSuggest": "Bedoelde u een van deze plaatsen?",
+		"unknownPlaceBody": "Controleer de spelling, of typ een postcode.",
+		"unlistedTitle": "“{who}” staat nog niet in de gids",
+		"unlistedBody": "In Nederland toont de gids voorlopig zorglocaties, niet de zorgverleners die er werken: de apotheken uit het register van de IGJ en de ziekenhuislocaties en buitenpoliklinieken uit de lijst van RIVM. Voor huisartsen, tandartsen, fysiotherapeuten, psychologen, verloskundigen en verpleeghuizen bestaat geen open lijst. Zoek in plaats daarvan op de naam van een zorglocatie, of blader door de gids.",
+		"regionalGapTitle": "{area}: nog niet gedekt",
+		"regionalGapBody": "{listing}: de open lijsten waarop de gids is gebouwd, dekken voorlopig alleen deze gebieden: {areas}. Zoek daar een plaats, of bekijk alle gedekte gebieden.",
+		"regionalGapBodyMany": "{listing}: de open lijsten waarop de gids is gebouwd, dekken voorlopig maar een deel van de gebieden ({count} in totaal), dit gebied nog niet. Bekijk alle gedekte gebieden.",
+		"regionalGapHub": "Bekijk de gedekte gebieden",
+		"departmentPlace": "Provincie",
+		"regionPlace": "Regio",
+		"resultsHeading": "Resultaten",
+		"establishmentsHeading": "Organisaties",
+		"establishmentsLead": "De organisaties waarvan de naam overeenkomt met uw zoekopdracht.",
+		"range": "Resultaten {from} tot {to}",
+		"count": "{count, plural, one {# resultaat} other {# resultaten}}",
+		"countWhere": "{count, plural, one {# resultaat in {where}} other {# resultaten in {where}}}",
+		"countNear": "{count, plural, one {# resultaat bij u in de buurt} other {# resultaten bij u in de buurt}}",
+		"countMore": "{count, plural, one {Meer dan # resultaat} other {Meer dan # resultaten}}",
+		"countMoreWhere": "{count, plural, one {Meer dan # resultaat in {where}} other {Meer dan # resultaten in {where}}}",
+		"countMoreNear": "{count, plural, one {Meer dan # resultaat bij u in de buurt} other {Meer dan # resultaten bij u in de buurt}}",
+		"orderName": "De resultaten staan op volgorde van hoe goed de naam overeenkomt, daarna alfabetisch. Niemand betaalt om hoger te staan.",
+		"orderNear": "De resultaten staan op volgorde van afstand tot u. Niemand betaalt om hoger te staan.",
+		"bookingNotOpen": "Apercura biedt in Nederland geen online afspraken: neem contact op met de zorglocatie.",
+		"action": {
+			"call": "Bel {phone}",
+			"establishment": "Via de organisatie",
+			"locum": "Waarnemer: geen directe afspraken",
+			"page": "Bekijk de pagina",
+			"noPhone": "Geen telefoonnummer gepubliceerd",
+			"nextFree": "Afspraak: {slot}"
+		},
+		"distance": "Ongeveer {km} km hiervandaan",
+		"pagination": "Pagina’s met resultaten",
+		"previous": "Vorige resultaten",
+		"next": "Meer resultaten",
+		"map": {
+			"show": "Op de kaart tonen",
+			"hide": "Kaart verbergen",
+			"region": "Kaart van de resultaten",
+			"fallback": "De kaart wordt geladen. De lijst hierboven bevat alle adressen."
+		},
+		"outsidePlace": "Ligt buiten {where}",
+		"bookingOpenSome": "Bij sommige zorglocaties kunt u online een afspraak maken: het eerstvolgende vrije tijdstip staat erbij. Bel de andere.",
+		"notCoveredTitle": "Apercura dekt {country} nog niet",
+		"notCoveredBody": "Voorlopig toont Apercura de zorglocaties in deze landen. Kies een land om daar te zoeken:"
+	},
+	"Practitioner": {
+		"rpps": "Nr.",
+		"status": {
+			"unclaimed": "Niet geclaimde pagina",
+			"claimed": "Geclaimde pagina",
+			"verified": "Gecontroleerde pagina"
+		},
+		"statusNote": {
+			"unclaimed": "Gebouwd op open data uit openbare registers. De zorglocatie heeft de pagina nog niet aangevuld.",
+			"verified": "Aangevuld door de zorglocatie, nadat de claim is gecontroleerd."
+		},
+		"notProvided": "Niet bekend",
+		"notProvidedList": "Niet bekend: {fields}",
+		"fields": {
+			"profession": "Soort zorglocatie",
+			"specialty": "Specialisme",
+			"address": "Adres",
+			"phone": "Telefoon",
+			"hours": "Openingstijden",
+			"languages": "Talen",
+			"convention": "Overeenkomst",
+			"booking": "Online afspraak",
+			"access": "Toegankelijkheid"
+		},
+		"sitesHeading": "Adres",
+		"directions": "Routebeschrijving",
+		"providers": {
+			"openStreetMap": "OpenStreetMap",
+			"appleMaps": "Apple Kaarten",
+			"googleMaps": "Google Maps"
+		},
+		"mapLabel": "Kaart: {place}",
+		"mapPin": "Locatie van {place}",
+		"source": {
+			"label": "Bron",
+			"name": "IGJ en RIVM (VZinfo.nl)",
+			"updated": "Bijgewerkt"
+		},
+		"action": {
+			"title": "Contact",
+			"book": {
+				"statement": "Online afspraken maken is mogelijk. Het is gratis en u hebt geen account nodig.",
+				"label": "Afspraak maken"
+			},
+			"call": {
+				"statement": "Apercura biedt in Nederland geen online afspraken. Neem contact op met de zorglocatie.",
+				"label": "Bel {phone}",
+				"labelAt": "Bel {place}, {phone}"
+			},
+			"establishment": {
+				"statement": "Afspraken worden gemaakt via {establishment}.",
+				"label": "Afspraak maken bij {establishment}"
+			},
+			"locum": {
+				"statement": "Deze arts werkt als waarnemer en is niet rechtstreeks te boeken.",
+				"hint": "Maak een afspraak bij de praktijk waar de waarnemer nu werkt."
+			}
+		},
+		"slots": {
+			"heading": "Kies een tijdstip",
+			"label": "Vrije tijden",
+			"now": "nu",
+			"unavailable": "niet beschikbaar",
+			"selected": "Gekozen: {slot}",
+			"emptyDay": "Geen vrije tijden op deze dag",
+			"slotLabel": "{day}, {time}",
+			"past": "voorbij"
+		},
+		"professions": {
+			"gp": "Huisarts",
+			"dentist": "Tandarts",
+			"midwife": "Verloskundige",
+			"physio": "Fysiotherapeut"
+		},
+		"specimen": "Voorbeeld, geen echte zorglocatie"
+	},
+	"Map": {
+		"map": "Kaart",
+		"marker": "Kaartmarkering",
+		"zoomIn": "Inzoomen",
+		"zoomOut": "Uitzoomen",
+		"resetBearing": "Sleep om de kaart te draaien, klik om het noorden weer boven te zetten",
+		"toggleAttribution": "Bronnen van de kaart tonen of verbergen",
+		"mapFeedback": "Opmerkingen over de kaart",
+		"logo": "MapLibre-logo",
+		"closePopup": "Sluiten",
+		"scrollZoomWindows": "Gebruik Ctrl + scrollen om op de kaart te zoomen",
+		"scrollZoomMac": "Gebruik ⌘ + scrollen om op de kaart te zoomen",
+		"twoFingers": "Gebruik twee vingers om de kaart te verplaatsen"
+	},
+	"PractitionerPage": {
+		"metaTitle": "{name}, {occupation} · Apercura",
+		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {het adres, de telefoon en de tarieven} other {het adres en de soort zorglocatie}}, uit de open data van de IGJ en RIVM.",
+		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {het adres, de telefoon en de tarieven} other {het adres en de soort zorglocatie}}, uit de open data van de IGJ en RIVM.",
+		"unknownProfession": "Zorglocatie",
+		"professionHeading": "De zorglocatie",
+		"otherQualifications": "Overige gegevens",
+		"fieldsOfCare": "Zorggebieden",
+		"ownership": "Eigendom",
+		"ownershipPublic": "Publiek",
+		"ownershipPrivate": "Particulier",
+		"practiceType": "Soort zorglocatie",
+		"switchboard": "{phone} (centrale)",
+		"establishment": "Organisatie",
+		"unnamedPlace": "Adres",
+		"asideLabel": "Over deze pagina",
+		"action": {
+			"callNotYetOpen": "Apercura biedt in Nederland geen online afspraken. Neem contact op met de zorglocatie voor een afspraak of een vraag.",
+			"establishmentLink": "Neem contact op met de organisatie",
+			"noPhone": "De lijst waarop deze pagina is gebouwd, vermeldt geen telefoonnummer.",
+			"noPhoneHint": "Zoek de contactgegevens op in <link>de gegevens van deze zorglocatie bij de bron</link>, of neem rechtstreeks contact op met de zorglocatie.",
+			"bookStatement": "Online afspraken maken is mogelijk. Het is gratis en u hebt geen account nodig.",
+			"bookNoSlot": "Online afspraken maken is mogelijk, maar de komende weken is er geen tijd vrij. Kijk later opnieuw, of bel de zorglocatie.",
+			"nextSlot": "Eerstvolgende vrije tijd",
+			"bookLabel": "Afspraak maken",
+			"orCall": "Of bel {phone}.",
+			"orCallAt": "Of bel {place}, {phone}."
+		},
+		"fees": {
+			"heading": "Tarieven en vergoeding",
+			"sector": "Overeenkomst",
+			"agreement": "Overeenkomst",
+			"optam": "Begrensde meerkosten (OPTAM)",
+			"optamNo": "Doet niet mee",
+			"carteVitale": "Carte Vitale",
+			"accepted": "Geaccepteerd",
+			"notAccepted": "Niet geaccepteerd",
+			"fromAmeli": "Deze gegevens komen uit het register van de zorgverzekering.",
+			"notMatched": "Deze zorglocatie kon niet met zekerheid worden teruggevonden in het register van de zorgverzekering, dus deze gegevens worden niet getoond.",
+			"regulatoryNotice": "De overeenkomst bepaalt hoe tarieven worden berekend en vergoed: controleer tarief en vergoeding voor uw afspraak op",
+			"regulatoryNoticeAgreement": "De overeenkomst bepaalt hoe tarieven worden berekend en vergoed: controleer tarief en vergoeding voor uw afspraak op",
+			"ameliLink": "ameli.fr, het register van de Assurance Maladie",
+			"source": "Assurance Maladie",
+			"sourceOwner": "De zorglocatie"
+		},
+		"claim": {
+			"heading": "Is dit uw zorglocatie?",
+			"line": "<link>Claim deze pagina</link>, gratis.",
+			"claimedBody": "De zorglocatie heeft deze pagina geclaimd: de claim is gecontroleerd, en de zorglocatie vult de pagina zelf aan.",
+			"contactLink": "Geen document bij de hand? Neem contact met ons op",
+			"optOutShort": "Vraag om verwijdering van deze pagina"
+		},
+		"report": {
+			"link": "Een fout melden"
+		},
+		"ring": {
+			"heading": "Andere zorglocaties: {occupation} in {place}"
+		},
+		"photoAlt": "Foto van {name}",
+		"metaTitleName": "{name} · Apercura",
+		"metaDescriptionBookable": "{name}, {occupation}: online afspraken, adres, telefoon en {fees, select, sector {de tarieven} other {de soort zorglocatie}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation} in {place}: online afspraken, adres, telefoon en {fees, select, sector {de tarieven} other {de soort zorglocatie}}.",
+		"dutchFacts": {
+			"establishment": "KvK-vestigingsnummer",
+			"establishmentNote": "Het nummer van de apotheek in het Handelsregister van de KvK, zoals het register van de Inspectie Gezondheidszorg en Jeugd (IGJ) het vermeldt.",
+			"location": "RIVM-locatienummer",
+			"locationNote": "Het nummer van de locatie in de lijst van ziekenhuislocaties van RIVM (VZinfo.nl).",
+			"register": "Register",
+			"registered": "Ingeschreven in het Register van gevestigde apothekers van de IGJ"
+		}
+	},
+	"Institutional": {
+		"toBeCompleted": "Wordt later ingevuld",
+		"legalDraftMark": "Concept: vóór de lancering door een jurist na te kijken",
+		"auditMark": "Voorlopige verklaring: wordt aangevuld na de handmatige audit",
+		"comingMark": "Binnenkort",
+		"placeholderNote": "Waarden in hoofdletters tussen dubbele accolades zijn nog niet bekend: ze worden ingevuld zodra de rechtspersoon en de contracten bestaan.",
+		"sourceDates": {
+			"label": "Datum van de bronnen",
+			"item": "{sources}: {value}",
+			"asOf": "stand van {date}",
+			"edition": "editie {edition}"
+		}
+	},
+	"AboutPage": {
+		"metaTitle": "Over · Apercura",
+		"metaDescription": "Apercura publiceert een gratis, feitelijke pagina voor elke apotheek en elke ziekenhuislocatie in Nederland, op basis van open data uit openbare registers.",
+		"title": "Over Apercura",
+		"lead": "Een open gids van de zorg in Nederland: elke apotheek, elk ziekenhuis en elke buitenpolikliniek uit de openbare lijsten.",
+		"sections": {
+			"what": {
+				"heading": "Wat Apercura doet",
+				"body": [
+					"Apercura publiceert een pagina voor elke apotheek in het Register van gevestigde apothekers van de Inspectie Gezondheidszorg en Jeugd (IGJ), en voor elke ziekenhuislocatie en buitenpolikliniek in de lijst van RIVM op VZinfo.nl. Er is één pagina per apotheek, nooit per apotheker.",
+					"Patiënten vinden alle zorglocaties, niet alleen die welke een platform betalen. Zorglocaties kunnen hun pagina gratis claimen, controleren en aanvullen. Apercura biedt in Nederland geen online afspraken."
+				]
+			},
+			"principles": {
+				"heading": "Uitgangspunten",
+				"list": [
+					"Alle zorglocaties staan er op dezelfde manier in, of ze Apercura nu gebruiken of niet.",
+					"Alleen feitelijke informatie: geen beoordelingen, geen recensies, geen reclame en geen betaalde rangschikking.",
+					"Gratis voor zorglocaties en patiënten, zonder abonnement en zonder commissie.",
+					"Elke pagina laat zien waar de gegevens vandaan komen en wanneer ze voor het laatst zijn bijgewerkt.",
+					"Zo weinig mogelijk gegevens, verzameld voor een vermeld doel en volgens plan verwijderd."
+				]
+			},
+			"how": {
+				"heading": "Waar de pagina’s vandaan komen",
+				"body": [
+					"De pagina’s worden elke week opgebouwd uit het Register van gevestigde apothekers van de IGJ (CC0 1.0) en uit de lijst van ziekenhuislocaties van RIVM op VZinfo.nl, die eens per jaar wordt bijgewerkt (Bron: VZinfo.nl, RIVM). Provincies en gemeenten komen van het CBS (CC BY 4.0); adressen worden op de kaart gezet via de BAG en de locatieserver van PDOK (CC0 1.0). De gegevenspagina noemt elke bron met licentie en datum."
+				]
+			},
+			"who": {
+				"heading": "Wie Apercura beheert",
+				"body": [
+					"Apercura is een project in het algemeen belang. Het is geen overheidsdienst en heeft geen band met de IGJ, RIVM, het CBS, het Kadaster of de ministeries."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Uitgever",
+			"contact": "Contact"
+		},
+		"links": {
+			"data": "Gegevens en bronnen",
+			"openSource": "Broncode en licentie"
+		}
+	},
+	"OpenSourcePage": {
+		"metaTitle": "Open source · Apercura",
+		"metaDescription": "De volledige broncode van Apercura is openbaar onder de AGPL-3.0-licentie. U kunt hem lezen, controleren of het hele platform zelf draaien.",
+		"title": "De code is openbaar.",
+		"lead": "Elke regel van Apercura is gepubliceerd onder de AGPL-3.0-licentie: u kunt hem lezen, controleren en het hele platform zelf draaien.",
+		"sections": {
+			"licence": {
+				"heading": "AGPL-3.0-licentie",
+				"body": [
+					"De AGPL-3.0 is een vrije softwarelicentie. Iedereen mag de code gebruiken, bestuderen, aanpassen en delen. Wie een aangepaste versie als onlinedienst aanbiedt, moet de wijzigingen onder dezelfde licentie publiceren."
+				]
+			},
+			"can": {
+				"heading": "Wat u kunt doen",
+				"list": [
+					"Lezen hoe elke pagina wordt opgebouwd en hoe de open data worden geïmporteerd.",
+					"Controleren hoe gegevens worden versleuteld en hoe lang ze worden bewaard.",
+					"Een probleem melden of een wijziging voorstellen in de openbare repository.",
+					"Het hele platform op uw eigen infrastructuur draaien met Docker, inclusief de import van de open data."
+				]
+			},
+			"selfHost": {
+				"heading": "Zelf draaien",
+				"body": [
+					"Een installatie met alleen de gids bevat geen gezondheidsgegevens. Afspraken zijn gezondheidsgegevens: als u afspraken voor anderen beheert, moet u de regels voor gezondheidsgegevens volgen die in uw land gelden. De gegevens van de IGJ en van PDOK mogen worden gebruikt onder CC0 1.0; die van het CBS onder CC BY 4.0, met bronvermelding; de lijst van ziekenhuislocaties van RIVM met de bronvermelding “Bron: VZinfo.nl, RIVM”."
+				]
+			}
+		},
+		"facts": {
+			"licence": "Licentie",
+			"licenceValue": "GNU Affero General Public License v3.0",
+			"repository": "Repository",
+			"data": "Gegevens van de gids"
+		},
+		"dataValue": "IGJ en PDOK onder CC0 1.0, CBS onder CC BY 4.0, RIVM met bronvermelding; zie de gegevenspagina",
+		"cta": {
+			"heading": "Lees de broncode",
+			"body": "De repository bevat de code, de documentatie en de handleiding om Apercura zelf te hosten.",
+			"link": "Open de repository"
+		}
+	},
+	"Listing": {
+		"count": "{count, plural, one {# zorglocatie} other {# zorglocaties}}",
+		"metaTitle": "{count, plural, one {{listing} in {place}: # zorglocatie · Apercura} other {{listing} in {place}: # zorglocaties · Apercura}}",
+		"metaTitlePage": "{listing} in {place}, pagina {page} · Apercura",
+		"metaDescription": "{count, plural, one {# zorglocatie onder “{occupation}” in {place}: {fees, select, sector {het adres, de telefoon en de tarieven} other {het adres}}, uit open data van openbare registers.} other {# zorglocaties onder “{occupation}” in {place}: {fees, select, sector {de adressen, telefoonnummers en tarieven} other {de adressen}}, uit open data van openbare registers.}}",
+		"title": "{listing} in {place}",
+		"lead": "{count, plural, one {De openbare registers vermelden # zorglocatie van deze soort in {place}.} other {De openbare registers vermelden # zorglocaties van deze soort in {place}.}}",
+		"practitionersHeading": "{count, plural, one {De zorglocatie} other {De # zorglocaties}}",
+		"practitionersIntro": "In alfabetische volgorde. Niemand betaalt om hier te staan, en niemand wordt gerangschikt.",
+		"rowFacts": "Overeenkomst: {sector} · Carte Vitale: {carteVitale}",
+		"rowFactsAgreement": "Overeenkomst: {sector} · Carte Vitale: {carteVitale}",
+		"columns": {
+			"practitioner": "Zorglocatie"
+		},
+		"pagination": {
+			"label": "Pagina’s van de lijst",
+			"previous": "Vorige pagina",
+			"next": "Volgende pagina",
+			"status": "Pagina {page} van {pages}",
+			"page": "<hidden>Pagina </hidden>{page}",
+			"jumps": "Ga naar pagina"
+		},
+		"facts": {
+			"heading": "In cijfers",
+			"intro": "Overeenkomsten komen uit het register van de zorgverzekering, voor de zorglocaties die daarin konden worden teruggevonden.",
+			"introAgreement": "Overeenkomsten komen uit het register van de zorgverzekering, voor de zorglocaties die daarin konden worden teruggevonden.",
+			"sectorUnknown": "Overeenkomst onbekend",
+			"agreementUnknown": "Overeenkomst onbekend",
+			"carteVitaleYes": "Accepteren de Carte Vitale",
+			"carteVitaleNo": "Accepteren de Carte Vitale niet",
+			"bookingNotOpen": "Nog niet mogelijk",
+			"sources": "IGJ, RIVM (VZinfo.nl), CBS"
+		},
+		"communesHeading": "{listing}: gemeenten in {place}",
+		"nearbyHeading": "{listing}: gemeenten in de buurt",
+		"allPlaces": "Alle plaatsen tonen",
+		"establishmentsHeading": "Organisaties in {place}",
+		"establishmentsIntro": "Ziekenhuizen, klinieken en gezondheidscentra waar zorglocaties onder “{occupation}” te vinden zijn.",
+		"allSpecialties": "Alle soorten zorglocaties in {place}",
+		"hubMetaTitle": "{count, plural, one {{listing} in Nederland: # zorglocatie · Apercura} other {{listing} in Nederland: # zorglocaties · Apercura}}",
+		"hubMetaDescription": "{count, plural, one {# zorglocatie onder “{occupation}” in Nederland, per provincie: {fees, select, sector {het adres, de telefoon en de tarieven} other {het adres}}, uit open data van openbare registers.} other {# zorglocaties onder “{occupation}” in Nederland, per provincie: {fees, select, sector {de adressen, telefoonnummers en tarieven} other {de adressen}}, uit open data van openbare registers.}}",
+		"hubTitle": "{listing} in Nederland",
+		"hubLead": "{count, plural, one {De openbare registers vermelden # zorglocatie van deze soort in Nederland.} other {De openbare registers vermelden # zorglocaties van deze soort in Nederland.}}",
+		"departmentsHeading": "{listing} per provincie",
+		"departmentsIntro": "Kies een provincie om de gemeenten en zorglocaties daar te zien.",
+		"browseDirectory": "Blader door de gids per plaats",
+		"metaTitleShort": "{listing} in {place} · Apercura",
+		"metaDescriptionPage": "{count, plural, one {Pagina {page} van {pages}: # zorglocatie onder “{occupation}” in {place}.} other {Pagina {page} van {pages}: # zorglocaties onder “{occupation}” in {place}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Pagina {page} van {pages}, {first} tot {last}: # zorglocatie onder “{occupation}” in {place}.} other {Pagina {page} van {pages}, {first} tot {last}: # zorglocaties onder “{occupation}” in {place}.}}",
+		"hubMetaTitleShort": "{listing} in Nederland · Apercura",
+		"authoritiesHeading": "{listing}: gemeenten in {place}"
+	},
+	"Directory": {
+		"metaTitle": "Gids van de zorg per plaats · Apercura",
+		"metaDescription": "De provincies en gemeenten van Nederland met hun apotheken en ziekenhuizen, uit open data van openbare registers.",
+		"title": "Gids per plaats",
+		"lead": "{count, plural, one {# zorglocatie per provincie en gemeente.} other {# zorglocaties per provincie en gemeente.}}",
+		"otherRegion": "Andere plaatsen",
+		"emptyTitle": "De gids is nog niet geïmporteerd",
+		"emptyBody": "De openbare registers zijn nog niet op deze server geïmporteerd. Kom terug na de volgende import.",
+		"placeMetaTitle": "Apotheken en ziekenhuizen in {place} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# zorglocatie in {place}, per soort, uit open data van openbare registers.} other {# zorglocaties in {place}, per soort, uit open data van openbare registers.}}",
+		"placeTitle": "Zorg in {place}",
+		"placeLead": "{count, plural, one {# zorglocatie in {place}.} other {# zorglocaties in {place}.}}",
+		"specialtiesHeading": "Per soort zorglocatie",
+		"communesHeading": "Gemeenten in {place}",
+		"arrondissementsHeading": "Per stadsdeel",
+		"establishmentsHeading": "Organisaties in {place}",
+		"placeMetaTitleShort": "Zorg in {place} · Apercura",
+		"authoritiesHeading": "Gemeenten in {place}",
+		"regionLink": "Alles in {place}"
+	},
+	"Establishment": {
+		"metaTitle": "{name} · Apercura",
+		"metaTitlePlace": "{name}, {place} · Apercura",
+		"metaDescription": "{count, plural, one {{name}: adres, centrale en # zorglocatie op deze plek, uit open data van openbare registers.} other {{name}: adres, centrale en # zorglocaties op deze plek, uit open data van openbare registers.}}",
+		"directory": "Gids",
+		"folio": "Nr. {finess}",
+		"lead": "{count, plural, one {{kind}. Het register vermeldt hier # zorglocatie.} other {{kind}. Het register vermeldt hier # zorglocaties.}}",
+		"addressHeading": "Adres",
+		"finess": "Nummer",
+		"action": {
+			"call": "Afspraken worden via de organisatie gemaakt. Bel de centrale en vraag naar de afdeling die u nodig hebt.",
+			"noPhone": "Voor deze organisatie is geen telefoonnummer gepubliceerd.",
+			"noPhoneHint": "Zoek de contactgegevens op de eigen website van de organisatie."
+		},
+		"practitionersHeading": "{count, plural, one {De zorglocatie hier} other {De # zorglocaties hier}}",
+		"practitionersIntro": "Per soort, in alfabetische volgorde.",
+		"otherProfessions": "Andere soorten",
+		"source": "IGJ, RIVM (VZinfo.nl)"
+	},
+	"SearchForm": {
+		"specialties": "Soorten zorglocaties",
+		"establishments": "Zorginstellingen",
+		"popularSpecialties": "Veelgezochte soorten zorglocaties",
+		"practitioners": "Zorglocaties",
+		"places": "Plaatsen",
+		"department": "Provincie",
+		"region": "Regio",
+		"nearMe": "Bij mij in de buurt",
+		"locating": "Uw locatie wordt bepaald…",
+		"geoDenied": "Locatiebepaling staat uit voor deze website. Typ in plaats daarvan een plaats of een postcode.",
+		"geoUnavailable": "Uw locatie kon niet worden bepaald. Typ in plaats daarvan een plaats of een postcode.",
+		"searching": "Zoeken…",
+		"noSuggestion": "Geen suggestie. Druk op Zoeken om alle resultaten te zien."
+	},
+	"OgImage": {
+		"runningHead": "Open overzicht van de zorg",
+		"titles": {
+			"medecin": "Elke ziekenhuislocatie in Nederland heeft al een pagina.",
+			"chirurgien-dentiste": "Elke apotheek in Nederland heeft al een pagina.",
+			"sage-femme": "Elke apotheek in Nederland heeft al een pagina.",
+			"infirmier": "Elke apotheek in Nederland heeft al een pagina.",
+			"annuaire": "Apotheken en ziekenhuizen, per soort en per plaats."
+		},
+		"footer": "Gratis · Open source · Geen beoordelingen, geen advertenties",
+		"practitioner": {
+			"folio": "Nr. {rpps}",
+			"alt": "{name}, {occupation}, {place}",
+			"altNoPlace": "{name}, {occupation}"
+		}
+	},
+	"taxonomy": {
+		"profession": {
+			"apotheek": "Apotheek",
+			"apotheekvestiging": "Apotheek",
+			"ziekenhuis": "Ziekenhuis",
+			"ziekenhuislocatie": "Ziekenhuis",
+			"buitenpolikliniek": "Buitenpolikliniek",
+			"polikliniek": "Buitenpolikliniek"
+		},
+		"listing": {
+			"apotheek": "Apotheken",
+			"ziekenhuis": "Ziekenhuizen",
+			"buitenpolikliniek": "Buitenpoliklinieken"
+		},
+		"practiceKind": {
+			"office": "Adres",
+			"health_center": "Gezondheidscentrum",
+			"hospital": "Ziekenhuis of kliniek",
+			"locum": "Waarnemer",
+			"non_clinical": "Niet-klinische activiteit"
+		}
+	},
+	"auth": {
+		"runningHead": "Omgeving voor zorglocaties",
+		"metadata": {
+			"signIn": "Inloggen · Apercura",
+			"signUp": "Een account aanmaken · Apercura",
+			"verifyEmail": "E-mailadres bevestigen · Apercura",
+			"challenge": "Bevestig dat u het bent · Apercura",
+			"security": "Beveiliging · Apercura",
+			"home": "Uw omgeving · Apercura"
+		},
+		"common": {
+			"email": "E-mailadres",
+			"password": "Wachtwoord",
+			"pending": "Even geduld",
+			"loading": "Bezig met laden",
+			"signOut": "Uitloggen",
+			"signingOut": "Bezig met uitloggen",
+			"totpCode": "Code van 6 cijfers uit uw authenticator-app"
+		},
+		"errors": {
+			"generic": "Er is iets misgegaan. Probeer het zo meteen opnieuw.",
+			"tooManyRequests": "Te veel pogingen. Wacht een minuut en probeer het dan opnieuw.",
+			"invalidCredentials": "Dit e-mailadres en dit wachtwoord horen niet bij elkaar.",
+			"emailNotVerified": "Bevestig eerst uw e-mailadres: we hebben u zojuist een nieuwe link gestuurd.",
+			"invalidCode": "Deze code is niet geldig. Controleer de code en probeer het opnieuw.",
+			"locked": "Te veel verkeerde codes. Wacht 15 minuten en log dan opnieuw in.",
+			"passwordTooShort": "Het wachtwoord is te kort: gebruik minstens 12 tekens.",
+			"passwordTooLong": "Het wachtwoord is te lang: gebruik hoogstens 128 tekens.",
+			"userExists": "Er bestaat al een account met dit e-mailadres. Log in plaats daarvan in.",
+			"invalidPassword": "Dit wachtwoord is niet juist.",
+			"mfaRequired": "Bevestig eerst met uw tweede factor dat u het bent.",
+			"lastFactor": "Voeg een andere tweede factor toe voordat u deze verwijdert: uw account moet er altijd één houden.",
+			"passkeyFailed": "De passkey kon niet worden gebruikt. Probeer het opnieuw, of gebruik uw wachtwoord en code.",
+			"accountFrozen": "Dit account is bevroren na een bezwaar tegen een pagina. Neem contact met ons op om het terug te krijgen met een nieuwe identiteitscontrole."
+		},
+		"signIn": {
+			"title": "Inloggen",
+			"lead": "De omgeving van uw zorglocatie: uw pagina, uw agenda, uw team.",
+			"asideFactor": "Elk account met toegang tot afspraken heeft een tweede factor nodig: een code uit een authenticator-app of een passkey.",
+			"asidePasskey": "Een passkey wordt bewaard op uw telefoon of computer en ontgrendeld met uw vingerafdruk, gezicht of pincode.",
+			"passwordHeading": "Met uw wachtwoord",
+			"submit": "Inloggen",
+			"passkeyHeading": "Met een passkey",
+			"passkeyHint": "Geen wachtwoord nodig: uw apparaat bevestigt dat u het bent.",
+			"passkey": "Inloggen met een passkey",
+			"noAccount": "Nog geen account?",
+			"signUpLink": "Een account aanmaken",
+			"totpHeading": "Voer uw code in",
+			"backupHeading": "Voer een reservecode in",
+			"totpLead": "Open uw authenticator-app en voer de code van 6 cijfers in die bij Apercura staat.",
+			"backupLead": "Elke reservecode werkt één keer. U hebt ze gekregen toen u uw authenticator-app instelde.",
+			"backupCode": "Reservecode",
+			"verify": "Bevestigen",
+			"useBackupCode": "Een reservecode gebruiken",
+			"useTotp": "De authenticator-app gebruiken",
+			"pscHeading": "Met Pro Santé Connect",
+			"pscHint": "Zodra de e-CPS-app of CPS-kaart via een claim aan uw account is gekoppeld, logt u daarmee in zonder extra code.",
+			"psc": "Inloggen met Pro Santé Connect",
+			"pscFailed": "Inloggen met Pro Santé Connect is niet gelukt. Koppel het eerst via uw claim aan uw account, of log in met uw wachtwoord."
+		},
+		"signUp": {
+			"title": "Een account aanmaken",
+			"lead": "Gratis voor zorglocaties en hun medewerkers.",
+			"asideSteps": "Drie stappen: maak het account aan, bevestig uw e-mailadres en stel daarna een tweede factor in.",
+			"asideFree": "Een account aanmaken verandert geen enkele openbare pagina. Het claimen van uw pagina komt daarna.",
+			"name": "Voor- en achternaam",
+			"emailHint": "We sturen een bevestigingslink naar dit adres.",
+			"passwordHint": "Minstens {min} tekens. Een lange zin is makkelijk te onthouden.",
+			"submit": "Het account aanmaken",
+			"haveAccount": "Hebt u al een account?",
+			"signInLink": "Inloggen",
+			"sentHeading": "Kijk in uw inbox",
+			"sentTitle": "We hebben een bevestigingslink gestuurd naar {email}.",
+			"sentBody": "Open de e-mail en volg de link binnen een uur. Log daarna in om uw tweede factor in te stellen.",
+			"sentHint": "Na een paar minuten nog niets ontvangen? Kijk in uw map met ongewenste e-mail, of log in: dan sturen we een nieuwe link."
+		},
+		"verifyEmail": {
+			"title": "E-mailadres bevestigen",
+			"successTitle": "Uw e-mailadres is bevestigd.",
+			"successBody": "Log in met uw wachtwoord om uw tweede factor in te stellen.",
+			"errorTitle": "Deze link werkt niet meer.",
+			"errorBody": "Misschien is hij verlopen of al gebruikt. Log in: dan sturen we u een nieuwe link.",
+			"signIn": "Inloggen"
+		},
+		"challenge": {
+			"title": "Bevestig dat u het bent",
+			"lead": "Uw account heeft een tweede factor: gebruik die om uw omgeving te openen.",
+			"aside": "Uw wachtwoord alleen is niet genoeg voor toegang tot afspraken.",
+			"passkeyHeading": "Met een passkey",
+			"passkeyLead": "Uw apparaat vraagt om uw vingerafdruk, gezicht of pincode.",
+			"passkey": "Mijn passkey gebruiken",
+			"totpHeading": "Met uw authenticator-app",
+			"otherHeading": "Bent u het niet, of hebt u geen toegang tot uw factor?",
+			"otherLead": "Log uit. Om een account terug te krijgen is een nieuwe identiteitscontrole nodig."
+		},
+		"security": {
+			"title": "Beveiliging",
+			"lead": "Hoe u inlogt, en waar u bent ingelogd.",
+			"enrolLead": "Nog één stap voor uw omgeving: stel een tweede factor in.",
+			"enrolTitle": "Kies een tweede factor om verder te gaan",
+			"enrolBody": "Apercura vraagt dit van elk account met toegang tot afspraken. Een authenticator-app en een passkey werken allebei; u kunt de andere later toevoegen.",
+			"continue": "Verder naar uw omgeving",
+			"actions": "Acties",
+			"totp": {
+				"heading": "Authenticator-app",
+				"lead": "Een app op uw telefoon (bijvoorbeeld FreeOTP, Aegis of Google Authenticator) toont elke 30 seconden een nieuwe code van 6 cijfers.",
+				"enabledTitle": "De authenticator-app is ingesteld.",
+				"enabledBody": "U wordt om een code gevraagd telkens als u met uw wachtwoord inlogt.",
+				"scanHeading": "1. Scan de QR-code",
+				"scanLead": "Voeg in uw authenticator-app een account toe en scan deze code. Lukt scannen niet, typ dan de instellingssleutel in.",
+				"qrLabel": "QR-code om Apercura aan uw authenticator-app toe te voegen",
+				"manualKey": "Instellingssleutel",
+				"codesHeading": "2. Bewaar uw reservecodes",
+				"codesLead": "Als u uw telefoon kwijtraakt, kunt u met elk van deze codes één keer inloggen. Druk ze af of bewaar ze in een wachtwoordbeheerder; ze worden alleen nu getoond.",
+				"confirmHeading": "3. Voer de code in die de app toont",
+				"confirm": "Inschakelen",
+				"password": "Uw wachtwoord",
+				"passwordHint": "We vragen er opnieuw om voordat de manier van inloggen verandert.",
+				"start": "De app instellen"
+			},
+			"passkeys": {
+				"heading": "Passkeys",
+				"lead": "Een passkey blijft op uw telefoon, computer of beveiligingssleutel en wordt ontgrendeld met uw vingerafdruk, gezicht of pincode. Niets in te typen, niets te stelen.",
+				"addedTitle": "De passkey is toegevoegd.",
+				"name": "Naam",
+				"added": "Toegevoegd op",
+				"unnamed": "Passkey",
+				"removeNamed": "{name} verwijderen",
+				"remove": "Verwijderen",
+				"none": "Nog geen passkey.",
+				"nameLabel": "Naam van de nieuwe passkey (optioneel)",
+				"nameHint": "Bijvoorbeeld: computer aan de balie.",
+				"add": "Een passkey toevoegen"
+			},
+			"sessions": {
+				"heading": "Waar u bent ingelogd",
+				"lead": "Een sessie eindigt na 12 uur zonder gebruik. Log elke sessie uit die u niet herkent.",
+				"device": "Apparaat",
+				"lastActive": "Laatst actief",
+				"unknownDevice": "Onbekend apparaat",
+				"current": "Deze sessie",
+				"revoke": "Uitloggen",
+				"everywhereHint": "Een apparaat kwijt of uw wachtwoord gedeeld? Log alle sessies uit, ook deze.",
+				"everywhere": "Overal uitloggen"
+			},
+			"data": {
+				"heading": "Uw gegevens",
+				"lead": "Een kopie van alles wat we over uw account bewaren, en het verwijderen ervan.",
+				"exportHeading": "Uw gegevens downloaden",
+				"exportBody": "Een JSON-bestand met uw account, inlogmethoden (nooit de geheimen ervan), sessies, zorglocaties, claims en de inhoud van de pagina.",
+				"export": "Mijn gegevens downloaden",
+				"deleteHeading": "Uw account verwijderen",
+				"deleteBody": "Uw account, sessies, claims en documenten worden verwijderd. Uw pagina gaat terug naar de gegevens uit het register: niet geclaimd, zonder uw inhoud of foto.",
+				"closeEffect": "Als een zorglocatie wordt gesloten, worden de geplande afspraken geannuleerd (patiënten krijgen bericht per e-mail), worden de agendalinks ingetrokken en worden de gegevens van patiënten binnen een dag gewist. Het toegangslogboek wordt een jaar bewaard.",
+				"practiceChoice": "Wat gebeurt er met {name}?",
+				"close": "De zorglocatie sluiten: de leden verliezen hun toegang",
+				"transfer": "Overdragen aan {name} ({email})",
+				"practiceAlone": "{name} wordt samen met uw account gesloten (u bent het enige lid).",
+				"confirmEmail": "Typ uw e-mailadres om te bevestigen",
+				"confirmEmailHint": "Verwijderen kan niet ongedaan worden gemaakt.",
+				"mismatch": "Dit is niet het e-mailadres van uw account.",
+				"hasTeam": "Kies wat er gebeurt met elke zorglocatie die een team heeft.",
+				"lastAdmin": "U bent de laatste beheerder van het platform: wijs eerst iemand anders aan.",
+				"failed": "Het account kon niet worden verwijderd. Probeer het zo meteen opnieuw.",
+				"delete": "Mijn account verwijderen"
+			}
+		},
+		"app": {
+			"title": "Uw omgeving",
+			"lead": "Ingelogd als {email}.",
+			"homeLink": "Apercura, startpagina",
+			"nav": {
+				"label": "Omgeving voor zorglocaties",
+				"home": "Uw omgeving",
+				"security": "Beveiliging",
+				"page": "Uw pagina",
+				"adminClaims": "Claims",
+				"adminReports": "Foutmeldingen",
+				"today": "Vandaag",
+				"agenda": "Agenda",
+				"team": "Team",
+				"menu": "Menu",
+				"stats": "Statistieken",
+				"share": "Delen",
+				"adminContacts": "Contactverzoeken",
+				"adminSection": "Beheer"
+			},
+			"practicesHeading": "Uw zorglocaties",
+			"columns": {
+				"practice": "Zorglocatie",
+				"role": "Uw rol",
+				"page": "Pagina",
+				"status": "Status",
+				"next": "Volgende stap"
+			},
+			"emptyTitle": "Nog geen zorglocatie",
+			"emptyBody": "Uw zorglocatie verschijnt hier zodra uw pagina is geclaimd en gecontroleerd.",
+			"emptyAction": "Mijn pagina zoeken",
+			"securityHeading": "Beveiliging van het account",
+			"securityBody": "Uw account is beveiligd met een tweede factor. Beheer uw authenticator-app, passkeys en sessies.",
+			"securityLink": "Beveiligingsinstellingen",
+			"claimsHeading": "Uw pagina en claims",
+			"editPage": "De pagina bewerken",
+			"openClaim": "De claim openen",
+			"adminRunningHead": "Beheer",
+			"agendaHeading": "Agenda",
+			"agendaBody": "Uw dag, uw week, de verzoeken die op antwoord wachten en de instellingen voor afspraken.",
+			"agendaLink": "De agenda van vandaag openen",
+			"invitationsHeading": "Uitnodigingen",
+			"invitationBody": "{practice} nodigt u uit om lid te worden van het team.",
+			"invitationLink": "Op de uitnodiging reageren",
+			"pageHeading": "Uw pagina",
+			"pageSummary": "{views, plural, =0 {Geen weergaven} one {# weergave} other {# weergaven}} in de afgelopen 30 dagen; pagina voor {score}% volledig.",
+			"statsLink": "Bekijk de statistieken en wat er nog ontbreekt",
+			"shareLink": "De pagina delen: link, QR-code, poster"
+		},
+		"roles": {
+			"owner": "Eigenaar",
+			"practitioner": "Zorgprofessional",
+			"assistant": "Assistent"
+		},
+		"email": {
+			"wordmark": "Apercura",
+			"runningHead": "Omgeving voor zorglocaties",
+			"footer": "Apercura: de open gids van de zorg in Nederland. Gratis en open source.",
+			"verify": {
+				"subject": "Bevestig uw e-mailadres",
+				"preview": "Bevestig uw e-mailadres om het aanmaken van uw Apercura-account af te ronden.",
+				"title": "Bevestig uw e-mailadres",
+				"greeting": "Beste {name},",
+				"body": "U hebt zojuist een Apercura-account aangemaakt. Bevestig dat dit adres van u is om verder te gaan.",
+				"action": "Mijn adres bevestigen",
+				"fallback": "Werkt de knop niet? Kopieer dan deze link naar uw browser:",
+				"expiry": "De link werkt een uur.",
+				"ignore": "Hebt u dit account niet aangemaakt? Negeer deze e-mail: er gebeurt niets."
+			}
+		}
+	},
+	"emails": {
+		"fallback": "Werkt de knop niet? Kopieer dan deze link naar uw browser:",
+		"claimRegistryLink": {
+			"subject": "Bevestig de claim van de pagina van een zorglocatie",
+			"title": "Is dit de zorglocatie {practitioner}?",
+			"body": [
+				"Iemand heeft gevraagd de pagina van {practitioner} op Apercura te mogen beheren. Deze e-mail is gestuurd naar het adres dat het openbare register voor deze zorglocatie publiceert.",
+				"Komt het verzoek van {practitioner}, open dan de link en bevestig het. De pagina is daarna gecontroleerd."
+			],
+			"action": "De claim bevestigen",
+			"notes": [
+				"De link werkt 24 uur.",
+				"Verwachtte u dit niet? Negeer deze e-mail: er verandert niets en de pagina blijft zoals hij is."
+			]
+		},
+		"claimReceived": {
+			"subject": "Uw claim wordt beoordeeld",
+			"title": "Uw claim wordt beoordeeld",
+			"body": [
+				"Beste {name},",
+				"We hebben uw claim en uw document ontvangen. Een medewerker van het Apercura-team controleert of u de zorglocatie beheert of namens haar optreedt.",
+				"We beoordelen claims binnen 48 uur op werkdagen."
+			]
+		},
+		"claimVerified": {
+			"subject": "Uw pagina is gecontroleerd",
+			"title": "Uw pagina is gecontroleerd",
+			"body": [
+				"Beste {name},",
+				"Uw pagina is nu gemarkeerd als gecontroleerd. Controleer de geïmporteerde gegevens, vul aan wat u wilt toevoegen (foto, openingstijden, talen) en publiceer daarna uw pagina."
+			],
+			"action": "Mijn pagina aanvullen"
+		},
+		"claimRejected": {
+			"subject": "Uw claim is niet aanvaard",
+			"title": "Uw claim is niet aanvaard",
+			"body": [
+				"Beste {name},",
+				"We konden uw claim niet bevestigen. Reden opgegeven door de beoordelaar: {reason}",
+				"U kunt vanuit uw omgeving een nieuwe claim openen, met een leesbaar document waaruit blijkt dat u de zorglocatie beheert of namens haar optreedt."
+			]
+		},
+		"claimSuperseded": {
+			"subject": "Uw toegang tot een pagina is ingetrokken",
+			"title": "Uw toegang tot een pagina is ingetrokken",
+			"body": [
+				"Beste {name},",
+				"Een ander account heeft aangetoond dat het optreedt voor de zorglocatie achter een pagina die uw account beheerde. Uw account is bevroren en de toegang tot de zorglocatie is ingetrokken.",
+				"Treedt u op voor deze zorglocatie, neem dan contact met ons op: uw account kan alleen worden hersteld met een nieuwe identiteitscontrole."
+			]
+		},
+		"removalReceived": {
+			"subject": "Uw verzoek tot verwijdering is ontvangen",
+			"title": "Uw verzoek tot verwijdering is ontvangen",
+			"body": [
+				"De pagina is vanaf nu verborgen: hij wordt niet meer getoond, geïndexeerd of in een overzicht opgenomen.",
+				"We controleren het verzoek en antwoorden binnen hoogstens een maand. Zodra het is bevestigd, wordt de pagina verwijderd; een verwijderde pagina komt bij de volgende import van het register niet terug."
+			]
+		},
+		"removalConfirmed": {
+			"subject": "De pagina is verwijderd",
+			"title": "De pagina is verwijderd",
+			"body": [
+				"De pagina die u ons vroeg te verwijderen, is van Apercura verwijderd. Hij komt bij de volgende import van het register niet terug."
+			]
+		},
+		"removalRejected": {
+			"subject": "Uw verzoek tot verwijdering is niet aanvaard",
+			"title": "Uw verzoek tot verwijdering is niet aanvaard",
+			"body": [
+				"We konden uw verzoek tot verwijdering niet bevestigen, daarom wordt de pagina weer getoond. Reden: {reason}",
+				"Beheert u de zorglocatie, dan kunt u de pagina ook claimen en hem zelf vanuit uw omgeving verwijderen."
+			]
+		},
+		"teamInvitation": {
+			"subject": "{inviter} nodigt u uit voor {practice}",
+			"title": "Word lid van het team van {practice}",
+			"body": [
+				"Goedendag,",
+				"{inviter} nodigt u uit om op Apercura lid te worden van {practice}, als {role}.",
+				"Om lid te worden logt u in of maakt u een account aan met dit e-mailadres, en stelt u daarna een tweede factor in (een authenticator-app of een passkey): die beschermt de gegevens van patiënten die u te zien krijgt."
+			],
+			"action": "Lid worden van het team",
+			"notes": [
+				"Deze uitnodiging werkt 48 uur.",
+				"Verwachtte u deze niet? Negeer deze e-mail: zonder u gebeurt er niets."
+			]
+		},
+		"contactReceived": {
+			"subject": "Uw verzoek is ontvangen",
+			"title": "Uw verzoek is ontvangen",
+			"body": [
+				"Goedendag,",
+				"We hebben uw verzoek over een pagina van de Apercura-gids ontvangen. Een medewerker van het team neemt contact met u op om te controleren of u voor de zorglocatie optreedt en om u te helpen de pagina te claimen.",
+				"Hebt u dit verzoek niet verstuurd? Negeer deze e-mail: er is geen pagina en geen account gewijzigd."
+			]
+		},
+		"adminClaims": {
+			"subject": "{count, plural, one {# claim te beoordelen} other {# claims te beoordelen}}",
+			"title": "{count, plural, one {Een claim wacht op een beslissing} other {# claims wachten op een beslissing}}",
+			"body": [
+				"{count, plural, one {Er is één claim ter beoordeling ingediend} other {Er zijn # claims ter beoordeling ingediend}} sinds de vorige melding.",
+				"De details staan in de wachtrij van de omgeving voor zorglocaties, achter uw tweede factor."
+			],
+			"action": "De claims openen"
+		},
+		"adminContactRequests": {
+			"subject": "{count, plural, one {# verzoek “Dit is onze zorglocatie”} other {# verzoeken “Dit is onze zorglocatie”}}",
+			"title": "{count, plural, one {Een contactverzoek wacht op antwoord} other {# contactverzoeken wachten op antwoord}}",
+			"body": [
+				"{count, plural, one {Een zorglocatie die haar pagina niet kan claimen, vraagt} other {# zorglocaties die hun pagina niet kunnen claimen, vragen}} om contact, sinds de vorige melding.",
+				"Hun gegevens zijn versleuteld en kunnen worden gelezen in de wachtrij van de omgeving voor zorglocaties."
+			],
+			"action": "De verzoeken openen"
+		}
+	},
+	"Profile": {
+		"presentationHeading": "Presentatie",
+		"practicalHeading": "Praktische informatie",
+		"fields": {
+			"languages": "Gesproken talen",
+			"accessibility": "Toegankelijkheid",
+			"website": "Website",
+			"fees": "Tarieven",
+			"paymentMethods": "Betaalmethoden"
+		},
+		"accessibility": {
+			"stepFree": "Drempelvrije toegang",
+			"lift": "Lift",
+			"parking": "Parkeren in de buurt"
+		},
+		"languages": {
+			"fr": "Frans",
+			"en": "Engels",
+			"es": "Spaans",
+			"de": "Duits",
+			"it": "Italiaans",
+			"pt": "Portugees",
+			"ar": "Arabisch",
+			"zh": "Chinees",
+			"ru": "Russisch",
+			"tr": "Turks",
+			"ro": "Roemeens",
+			"pl": "Pools",
+			"nl": "Nederlands",
+			"vi": "Vietnamees",
+			"fa": "Perzisch",
+			"he": "Hebreeuws",
+			"uk": "Oekraïens",
+			"lsf": "Franse Gebarentaal"
+		},
+		"paymentMethods": {
+			"card": "Pinpas",
+			"cash": "Contant",
+			"cheque": "Cheque",
+			"transfer": "Bankoverschrijving"
+		},
+		"fees": {
+			"range": "{min} tot {max}",
+			"fromOwner": "De tarieven zijn door de zorglocatie zelf opgegeven."
+		}
+	},
+	"Claim": {
+		"metadata": {
+			"start": "Een pagina claimen · Apercura",
+			"claim": "Uw claim · Apercura",
+			"emailLink": "Een claim bevestigen · Apercura"
+		},
+		"pending": "Even geduld",
+		"errors": {
+			"generic": "Er ging iets mis. Probeer het over een ogenblik opnieuw.",
+			"TOO_MANY": "Te veel claims voor vandaag. Probeer het morgen opnieuw.",
+			"ALREADY_OWNER": "Deze pagina is al van u.",
+			"FROZEN": "Dit account is bevroren en kan geen pagina claimen.",
+			"NOT_FOUND": "Geen enkele pagina heeft dit nummer.",
+			"INVALID_RPPS": "Dit nummer is niet geldig: vul het einde van het adres van de pagina in, bijvoorbeeld a990000000001 in apercura.org/nl/zorglocatie/voorbeeldapotheek-a990000000001, of het hele adres.",
+			"NOT_OPEN": "Deze claim is afgesloten en kan niet meer worden gewijzigd.",
+			"METHOD_UNAVAILABLE": "Deze methode is niet beschikbaar voor deze pagina.",
+			"TOO_MANY_ATTEMPTS": "Te veel pogingen met deze methode. Gebruik een andere.",
+			"NOT_SUBMITTABLE": "Voeg een document toe voordat u de claim ter controle verstuurt.",
+			"BAD_DOCUMENT": "Dit bestand kan niet worden gebruikt: stuur een PDF, JPEG, PNG of WebP van hoogstens 10 MB.",
+			"PSC_MISSING": "Pro Santé Connect heeft geen identiteit teruggegeven. Probeer het opnieuw."
+		},
+		"start": {
+			"title": "Uw pagina claimen",
+			"lead": "Een claim geldt voor de pagina van een zorglocatie, nooit voor een naam.",
+			"recordHeading": "De pagina die u claimt",
+			"unknownProfession": "Zorglocatie",
+			"viewPage": "De openbare pagina bekijken",
+			"contestTitle": "Deze pagina heeft al een bevestigde beheerder",
+			"contestBody": "Is het de pagina van uw organisatie (bijvoorbeeld omdat u geen toegang meer hebt tot het account), dan kunt u deze toch claimen: een medewerker van ons team bekijkt het document en beslist. Het herstellen van een account vraagt altijd om een nieuwe controle.",
+			"confirm": "Dit is onze zorglocatie: de claim starten",
+			"goToPage": "Naar onze pagina",
+			"findHeading": "De pagina van uw zorglocatie vinden",
+			"notFound": "Er is nog geen openbare pagina met dit nummer.",
+			"rppsLabel": "Nummer of adres van de pagina",
+			"rppsHint": "Bijvoorbeeld het einde van het adres van de pagina: a990000000001 in apercura.org/nl/zorglocatie/voorbeeldapotheek-a990000000001. U kunt ook het hele adres plakken.",
+			"find": "Onze pagina vinden",
+			"searchHint": "U kunt de pagina ook op naam zoeken:",
+			"searchLink": "zoeken in de gids",
+			"howHeading": "Zo controleren wij dat u het bent",
+			"factorNote": "Uw account heeft al een tweede factor: die is verplicht voor elke claim en beschermt de pagina vanaf dat moment.",
+			"contactLink": "Hebt u geen document bij de hand? Neem contact met ons op",
+			"optOutLink": "Gaat de pagina over u en wilt u liever niet openbaar zichtbaar zijn? Begin hier",
+			"identifierLabel": "Nummer"
+		},
+		"methods": {
+			"psc": {
+				"title": "Pro Santé Connect",
+				"short": "Pro Santé Connect",
+				"summary": "Met de e-CPS-app of de CPS-kaart. Direct bevestigd, en online afspraken maken kan meteen worden opengesteld.",
+				"lead": "Log in met de e-CPS-app of de CPS-kaart. De pagina wordt bevestigd zodra de identiteit overeenkomt met het nummer van de pagina.",
+				"action": "Doorgaan met Pro Santé Connect",
+				"hint": "U verlaat Apercura voor de pagina van Pro Santé Connect en komt daarna hier terug.",
+				"done": "Pro Santé Connect heeft de identiteit bevestigd."
+			},
+			"registry_email": {
+				"title": "Het e-mailadres van de zorglocatie",
+				"short": "E-mail uit het register",
+				"summary": "Een link naar het e-mailadres dat het register voor de zorglocatie publiceert. Bevestigd zodra u de link opent; online afspraken maken wordt 7 dagen later opengesteld.",
+				"lead": "Wij sturen een link naar {email}, het adres dat het register voor de zorglocatie publiceert. Open de link en bevestig.",
+				"action": "De link versturen",
+				"resend": "Opnieuw versturen",
+				"sent": "De link is verstuurd. Hij werkt 24 uur.",
+				"done": "De mailbox van de zorglocatie heeft de claim bevestigd."
+			},
+			"document": {
+				"title": "Een document dat ons team controleert",
+				"short": "Document",
+				"summary": "Een document waaruit blijkt dat u de apotheek of het ziekenhuis leidt of namens de organisatie optreedt: een uittreksel uit het Handelsregister van de KvK of een machtiging op het briefpapier van de organisatie. Een medewerker van ons team controleert het, meestal binnen 48 uur.",
+				"lead": "Stuur een document waaruit blijkt dat u de apotheek of het ziekenhuis leidt of namens de organisatie optreedt: een uittreksel uit het Handelsregister van de KvK of een machtiging op het briefpapier van de organisatie. Het wordt versleuteld voordat het wordt opgeslagen en 30 dagen na de beslissing verwijderd."
+			},
+			"phone_callback": {
+				"title": "Terugbellen",
+				"short": "Terugbellen",
+				"lead": "Tijdens de controle belt een medewerker van ons team de zorglocatie op {phone}, het nummer uit het register (nooit een nummer dat u ons geeft). Wie opneemt, leest de code voor die hier staat.",
+				"action": "Mijn code tonen",
+				"newCode": "Een nieuwe code tonen",
+				"hint": "Toon de code als u op de zorglocatie bent, of geef hem aan wie daar de telefoon opneemt. Een nieuwe code vervangt de vorige.",
+				"codeLabel": "Code om voor te lezen",
+				"codeHint": "Laat de code op het scherm staan of schrijf hem op: om veiligheidsredenen tonen wij hem alleen nu.",
+				"done": "Het terugbelgesprek heeft de claim bevestigd."
+			}
+		},
+		"check": {
+			"passed": "Klaar",
+			"failed": "Mislukt",
+			"pending": "Bezig",
+			"notStarted": "Niet begonnen",
+			"claim": {
+				"open": "Bezig",
+				"in_review": "In controle",
+				"verified": "Bevestigd",
+				"rejected": "Afgewezen",
+				"withdrawn": "Ingetrokken",
+				"superseded": "Ingetrokken na een bezwaar"
+			}
+		},
+		"workspace": {
+			"title": "Claim van {name}",
+			"lead": {
+				"open": "Toon met een van de methoden hieronder aan dat u deze zorglocatie vertegenwoordigt.",
+				"in_review": "Uw claim wordt gecontroleerd.",
+				"verified": "Volgende stap: vul uw pagina aan.",
+				"rejected": "Deze claim is niet geaccepteerd.",
+				"withdrawn": "Deze claim is ingetrokken.",
+				"superseded": "Deze claim is ingetrokken na een bezwaar."
+			}
+		},
+		"documents": {
+			"kind": {
+				"cps_card": "Machtiging op het briefpapier van de organisatie",
+				"ordre_attestation": "Uittreksel uit het Handelsregister van de KvK"
+			},
+			"kindLabel": "Soort document",
+			"add": "Een bestand kiezen",
+			"hint": "PDF, JPEG, PNG of WebP, hoogstens 10 MB. Maximaal 4 bestanden.",
+			"kilobytes": "kB"
+		},
+		"review": {
+			"title": "Ter controle versturen",
+			"lead": "Een medewerker van ons team controleert het document en antwoordt u per e-mail, binnen 48 uur op werkdagen.",
+			"submit": "Ter controle versturen",
+			"notYet": "Voeg eerst een document toe."
+		},
+		"withdraw": "Deze claim intrekken",
+		"status": {
+			"verified": "Uw pagina is bevestigd",
+			"bookingDelay": "De wachttijd van 7 dagen voordat online afspraken maken mogelijk is, eindigt op {date}.",
+			"continue": "Uw pagina aanvullen",
+			"in_review": "Uw claim wordt gecontroleerd",
+			"contestReview": "Deze pagina had al een bevestigde beheerder: een medewerker van ons team beslist op basis van uw document.",
+			"reviewBody": "Een medewerker van ons team controleert uw document en antwoordt u per e-mail.",
+			"rejected": "Deze claim is niet geaccepteerd",
+			"reason": "Reden: {reason}",
+			"withdrawn": "Deze claim is ingetrokken",
+			"superseded": "Deze claim is ingetrokken na een bezwaar",
+			"contestTitle": "Deze pagina heeft al een bevestigde beheerder",
+			"contestBody": "Een medewerker van ons team beslist op basis van uw document.",
+			"verifiedBadge": "Bevestigde pagina"
+		},
+		"emailLink": {
+			"title": "De claim bevestigen",
+			"lead": "Deze link is verstuurd naar het e-mailadres dat het openbare register voor de zorglocatie publiceert.",
+			"reading": "De link wordt gelezen…",
+			"invalidTitle": "Deze link werkt niet meer",
+			"invalidBody": "De link is verlopen (hij werkt 24 uur) of is al gebruikt. De zorglocatie kan vanuit haar claim een nieuwe sturen.",
+			"tooMany": "Te veel pogingen. Wacht een uur en probeer het dan opnieuw.",
+			"doneTitle": "De claim is bevestigd",
+			"doneBody": "De zorglocatie kan nu inloggen en de pagina aanvullen.",
+			"goToSpace": "Naar de omgeving van de zorglocatie",
+			"body": "Heeft deze zorglocatie gevraagd haar pagina op Apercura te beheren, bevestig dat dan. Zo niet, sluit deze pagina dan: er verandert niets.",
+			"confirm": "De claim bevestigen",
+			"pending": "Even geduld"
+		},
+		"withdrawDialog": {
+			"title": "Deze claim intrekken?",
+			"body": "De claim wordt definitief afgesloten: de bewijzen tellen niet meer mee en de documenten worden over 30 dagen verwijderd. U kunt later een nieuwe claim openen en de controle opnieuw beginnen.",
+			"confirm": "De claim intrekken",
+			"cancel": "De claim behouden"
+		},
+		"identifiers": {
+			"NL-KVK": "KvK-vestigingsnummer",
+			"NL-IGJ": "Apercura-sleutel van een apotheek",
+			"NL-RIVM": "RIVM-locatienummer"
+		}
+	},
+	"Onboarding": {
+		"metaTitle": "Uw pagina instellen · Apercura",
+		"title": "Uw pagina instellen",
+		"lead": "Drie stappen naar een volledige pagina voor {name}.",
+		"stepsLabel": "Stappen",
+		"stepNumber": "Stap {n} van {total}:",
+		"continue": "Doorgaan",
+		"pending": "Even geduld",
+		"publishFailed": "De pagina kon niet worden gepubliceerd. Probeer het over een ogenblik opnieuw.",
+		"fields": {
+			"name": "Naam",
+			"profession": "Soort zorglocatie"
+		},
+		"steps": {
+			"check": {
+				"label": "De geïmporteerde gegevens controleren",
+				"title": "De geïmporteerde gegevens controleren",
+				"lead": "Uw pagina is gebaseerd op een openbaar register. Controleer de naam, het soort en het adres van de zorglocatie.",
+				"sites": "Adressen",
+				"unnamed": "Adres zonder naam",
+				"hidden": "Verborgen",
+				"registryNote": "Klopt er iets niet? De blijvende correctie gebeurt bij de bron: het register van de IGJ voor een apotheek, de lijst van het RIVM voor een ziekenhuislocatie; de pagina volgt bij de volgende import. In de pagina-editor kunt u een adres verbergen of toevoegen."
+			},
+			"publish": {
+				"label": "Publiceren",
+				"title": "Uw pagina publiceren",
+				"lead": "Als u publiceert, verschijnen de presentatie, de talen en de praktische informatie op de openbare pagina. U kunt ze op elk moment wijzigen of verbergen.",
+				"already": "Uw pagina is gepubliceerd. Elke wijziging die u opslaat, staat meteen online.",
+				"edit": "Onze pagina bewerken",
+				"action": "Onze pagina publiceren",
+				"shareLead": "Maak uw pagina bekend: een link, een QR-code en een poster voor de wachtruimte liggen klaar.",
+				"shareLink": "Het deelpakket openen",
+				"statsLink": "De statistieken van de pagina bekijken"
+			}
+		}
+	},
+	"Editor": {
+		"metaTitle": "Uw pagina · Apercura",
+		"title": "Uw pagina",
+		"lead": "Vul de openbare pagina van {name} aan. Alleen platte tekst; wat u verbergt, wordt nooit getoond.",
+		"empty": {
+			"title": "Nog geen pagina om te bewerken",
+			"body": "Uw pagina verschijnt hier zodra uw claim is bevestigd.",
+			"action": "Onze pagina claimen"
+		},
+		"pending": "Even geduld",
+		"viewPublic": "De openbare pagina bekijken",
+		"jumpToPreview": "Naar het voorbeeld",
+		"formLabel": "Inhoud van de pagina",
+		"removed": {
+			"title": "Uw pagina is uit de gids verwijderd",
+			"body": "Niemand kan de pagina zien en de inhoud ervan is verwijderd. U kunt haar onderaan deze pagina herstellen: ze komt terug bij de volgende update van het register."
+		},
+		"unpublished": {
+			"title": "Uw inhoud is nog niet gepubliceerd",
+			"link": "Uw pagina afmaken"
+		},
+		"photo": {
+			"title": "Foto",
+			"lead": "Optioneel. Een foto van de zorglocatie of van de ingang.",
+			"current": "Huidige foto",
+			"none": "Geen foto.",
+			"add": "Een foto toevoegen",
+			"replace": "De foto vervangen",
+			"remove": "De foto verwijderen",
+			"hint": "JPEG, PNG of WebP, hoogstens 5 MB. Wij snijden de foto vierkant bij en verwijderen de metadata (locatie, apparaat)."
+		},
+		"visibility": {
+			"label": "{field} op de pagina tonen",
+			"shown": "Getoond"
+		},
+		"presentation": {
+			"title": "Presentatie",
+			"lead": "Alleen feitelijke informatie: geen getuigenissen, geen vergelijkingen.",
+			"headline": "Kopregel",
+			"headlineHint": "Eén regel onder het soort zorglocatie, hoogstens {max} tekens.",
+			"bio": "Presentatie",
+			"bioHint": "Platte tekst, hoogstens {max} tekens. Laat een lege regel tussen de alinea’s."
+		},
+		"languages": {
+			"title": "Gesproken talen"
+		},
+		"fees": {
+			"title": "Tarieven en vergoeding",
+			"lead": "Vereist voordat online afspraken maken mogelijk wordt: uw tarieven en de betaalmethoden die u accepteert.",
+			"requiredBadge": "Vereist voor afspraken",
+			"ameliPrefill": "Vooraf ingevuld uit het register van de Assurance Maladie. Uw eigen gegevens vervangen dit op de pagina.",
+			"sector": "Overeenkomst",
+			"agreement": "Tariefovereenkomst",
+			"notStated": "Niet opgegeven",
+			"optam": "Begrensde toeslagen (OPTAM)",
+			"optamNone": "Geen deelnemer",
+			"carteVitale": "Carte Vitale",
+			"carteVitaleYes": "Geaccepteerd",
+			"carteVitaleNo": "Niet geaccepteerd",
+			"itemsTitle": "Tarieven",
+			"noItem": "Nog geen tarief.",
+			"itemLabel": "Tarief {n}: wat",
+			"itemPlaceholder": "Consult",
+			"amount": "Bedrag (€)",
+			"maxAmount": "Tot (€)",
+			"removeItem": "Tarief {n} verwijderen",
+			"remove": "Verwijderen",
+			"addItem": "Een tarief toevoegen",
+			"note": "Opmerking over de tarieven",
+			"noteHint": "Bijvoorbeeld waar toeslagen van afhangen.",
+			"payments": "Geaccepteerde betaalmethoden",
+			"requiredHint": "Afspraken maken blijft gesloten tot er minstens één tarief en één betaalmethode zijn opgegeven."
+		},
+		"access": {
+			"title": "Toegankelijkheid",
+			"notes": "Informatie over de toegankelijkheid",
+			"notesHint": "Verdieping, ingang, openbaar vervoer."
+		},
+		"contact": {
+			"title": "Website en telefoon",
+			"website": "Website",
+			"websiteHint": "De website van de zorglocatie, beginnend met https://",
+			"showPhone": "Het telefoonnummer van de zorglocatie tonen",
+			"showPhoneHint": "Als het verborgen is, biedt de pagina niet meer aan de zorglocatie te bellen."
+		},
+		"failure": {
+			"generic": "Er ging iets mis. Probeer het over een ogenblik opnieuw.",
+			"invalid": "Sommige velden moeten worden verbeterd: zie de meldingen eronder.",
+			"lastSite": "Er moet minstens één adres zichtbaar blijven: een pagina zonder adres kan niet worden gepubliceerd.",
+			"unknownPlace": "Wij kennen deze postcode en deze plaats niet. Controleer ze.",
+			"badPhone": "Dit telefoonnummer is niet geldig.",
+			"photoTooLarge": "Deze foto is groter dan 5 MB.",
+			"photoUnsupported": "Dit bestand kan niet als foto worden gebruikt: stuur een JPEG, PNG of WebP."
+		},
+		"saved": "Opgeslagen. Uw openbare pagina is bijgewerkt.",
+		"savedDraft": "Opgeslagen. Publiceer uw pagina om dit te tonen.",
+		"save": "De pagina opslaan",
+		"lastSaved": "Laatst opgeslagen {date}",
+		"sites": {
+			"title": "Adressen",
+			"lead": "Kies welke adressen uw pagina toont. Adressen uit het register kunnen worden verborgen, maar niet gewijzigd.",
+			"unnamed": "Adres zonder naam",
+			"added": "Door u toegevoegd",
+			"shownNamed": "{name} op de pagina tonen",
+			"remove": "Verwijderen",
+			"registryNote": "Klopt een adres uit het register niet? De correctie gebeurt bij de bron: het register van de IGJ voor een apotheek, de lijst van het RIVM voor een ziekenhuislocatie; de pagina volgt bij de volgende import.",
+			"addTitle": "Een adres toevoegen",
+			"name": "Naam van de locatie",
+			"address": "Straat en huisnummer",
+			"postcode": "Postcode",
+			"city": "Plaats",
+			"phone": "Telefoon (optioneel)",
+			"phoneHint": "Het nummer van de zorglocatie, zoals het op de pagina wordt getoond.",
+			"add": "Het adres toevoegen"
+		},
+		"remove": {
+			"title": "Uw pagina verwijderen",
+			"lead": "De pagina verdwijnt uit de gids, de zoekresultaten en de zoekmachines, en komt bij de volgende import niet terug. De adressen, presentatie, foto, tarieven en statistieken worden meteen verwijderd; het account en de agenda blijven bestaan. U kunt de pagina hier herstellen: de pagina uit het register komt terug bij de volgende update, en u vult haar opnieuw aan.",
+			"action": "Onze pagina uit de gids verwijderen",
+			"restore": "Onze pagina herstellen",
+			"dialog": {
+				"title": "Uw pagina uit de gids verwijderen?",
+				"intro": "De pagina verdwijnt meteen uit de gids, de zoekresultaten en de zoekmachines. Deze inhoud wordt definitief verwijderd:",
+				"items": {
+					"places": "uw adressen",
+					"presentation": "uw presentatie (kopregel, beschrijving, talen, aandachtsgebieden)",
+					"photo": "uw foto",
+					"fees": "uw tarieven en betaalmethoden",
+					"statistics": "de statistieken van de pagina"
+				},
+				"restore": "Het account en de agenda blijven bestaan. Als u de pagina herstelt, komt ze terug uit het register bij de volgende import, en vult u haar opnieuw in.",
+				"understood": "Ik begrijp dat deze inhoud wordt verwijderd",
+				"confirm": "Onze pagina verwijderen",
+				"cancel": "Annuleren"
+			},
+			"busy": "De gids wordt op dit moment bijgewerkt door de import: uw pagina is niet gewijzigd. Probeer het over een paar minuten opnieuw."
+		},
+		"preview": {
+			"title": "Voorbeeld",
+			"note": "Nog niet opgeslagen",
+			"noSite": "Geen adres getoond.",
+			"unnamedPlace": "Adres"
+		},
+		"issues": {
+			"tooLong": "Deze tekst is te lang.",
+			"markup": "Alleen platte tekst: geen HTML, geen links tussen haakjes.",
+			"required": "Dit veld is verplicht.",
+			"range": "Het hoogste bedrag moet groter zijn dan het bedrag.",
+			"website": "Dit adres is geen website (https://…).",
+			"postcode": "Een Nederlandse postcode bestaat uit 4 cijfers en 2 letters (bijvoorbeeld 1234 AB).",
+			"invalid": "Deze waarde is niet geldig."
+		}
+	},
+	"Gdpr": {
+		"about": "Over de pagina van",
+		"rpps": "Nummer van de pagina",
+		"rppsHint": "Het einde van het adres van de pagina, bijvoorbeeld voorbeeldapotheek-a990000000001, of het volledige adres.",
+		"pending": "Even geduld",
+		"errors": {
+			"tooMany": "Te veel verzoeken vanaf deze verbinding. Probeer het over een uur opnieuw.",
+			"notFound": "Er is geen pagina met dit nummer.",
+			"claimed": "Deze pagina wordt beheerd door de zorglocatie zelf: alleen de beheerder kan hem verwijderen, vanuit de eigen omgeving.",
+			"invalid": "Controleer het formulier: er ontbreekt een veld of een veld is te lang.",
+			"generic": "Er is iets misgegaan. Probeer het zo meteen opnieuw."
+		},
+		"report": {
+			"metaTitle": "Een fout melden · Apercura",
+			"title": "Een fout melden",
+			"lead": "Vertel ons wat er niet klopt op deze pagina. Uw bericht wordt versleuteld en alleen door het Apercura-team gelezen.",
+			"doneTitle": "Dank u, uw melding is ontvangen",
+			"doneBody": "We controleren haar. Gegevens uit de openbare registers worden bij de bron verbeterd, bij de IGJ of het RIVM; we laten het u weten als u een adres hebt achtergelaten.",
+			"kind": "Wat klopt er niet?",
+			"kinds": {
+				"wrong_info": "Onjuiste gegevens (adres, telefoon, naam)",
+				"retired": "De zorglocatie is gesloten",
+				"deceased": "De zorglocatie bestaat niet meer",
+				"impersonation": "Iemand gebruikt deze pagina uit naam van de zorglocatie"
+			},
+			"message": "Details",
+			"messageHint": "Wat er niet klopt en, als u het weet, wat wel klopt.",
+			"contact": "Uw e-mailadres (optioneel)",
+			"contactHint": "Alleen om u te kunnen antwoorden.",
+			"privacy": "Vermeld geen gezondheidsgegevens.",
+			"submit": "De melding versturen"
+		},
+		"removal": {
+			"metaTitle": "Verwijdering van een pagina aanvragen · Apercura",
+			"title": "Verwijdering van deze pagina aanvragen",
+			"lead": "Op grond van artikel 21 van de AVG kunt u bezwaar maken tegen de publicatie van een pagina over u. Hij wordt verborgen zodra we het verzoek ontvangen en na een eenvoudige controle verwijderd.",
+			"doneTitle": "De pagina is verborgen",
+			"doneBody": "Hij wordt niet meer getoond, geïndexeerd of in een overzicht opgenomen. We controleren het verzoek en antwoorden per e-mail binnen hoogstens een maand. Zodra het is bevestigd, wordt de pagina definitief verwijderd en komt hij niet terug met de updates van de registers.",
+			"contact": "Uw e-mailadres",
+			"contactHint": "Om het verzoek met u te bevestigen. Het wordt versleuteld en nergens anders voor gebruikt.",
+			"message": "Bericht (optioneel)",
+			"messageHint": "Alles wat ons helpt het verzoek te controleren.",
+			"confirm": "De pagina gaat over mij of over de zorglocatie waarvoor ik optreed",
+			"privacy": "Een verwijderde pagina komt bij de volgende import van de registers niet terug.",
+			"submit": "De pagina verbergen en verwijderen",
+			"claimedTitle": "Deze pagina wordt beheerd door de zorglocatie zelf",
+			"claimedBody": "Alleen de beheerder kan hem verwijderen, via de paginabewerker in de eigen omgeving: de pagina verdwijnt dan meteen en komt niet terug met de updates van de registers.",
+			"claimedLink": "Onze pagina verwijderen vanuit de omgeving voor zorglocaties",
+			"alreadyTitle": "Een verzoek tot verwijdering wordt gecontroleerd",
+			"alreadyBody": "De pagina is al verborgen."
+		},
+		"contact": {
+			"metaTitle": "Dit is onze zorglocatie · Apercura",
+			"title": "Dit is onze zorglocatie",
+			"lead": "Kunt u de pagina van uw zorglocatie niet claimen met een document? Laat uw contactgegevens achter: een medewerker van het Apercura-team neemt contact met u op om te controleren of u voor de zorglocatie optreedt, en helpt u verder.",
+			"patientsTitle": "Dit formulier is alleen bedoeld voor de zorglocatie van deze pagina",
+			"patientsBody": "Het is niet bedoeld om een afspraak te maken of de zorglocatie te bereiken: gebruik daarvoor de contactgegevens op de pagina.",
+			"claimFirst": "Met een document waaruit blijkt dat u voor de zorglocatie optreedt, gaat claimen sneller:",
+			"claimFirstLink": "deze pagina claimen",
+			"rpps": "Nummer van de pagina",
+			"rppsHint": "Het nummer van de pagina waar u vandaan kwam. Het kan niet worden gewijzigd.",
+			"name": "Uw volledige naam",
+			"email": "Uw zakelijke e-mailadres",
+			"emailHint": "Om u te antwoorden. We sturen u ook een ontvangstbevestiging.",
+			"phone": "Uw telefoonnummer (optioneel)",
+			"phoneHint": "Als u liever wordt teruggebeld.",
+			"message": "Uw bericht",
+			"messageHint": "Vertel ons waarom online claimen voor u niet lukt.",
+			"privacy": "Uw gegevens en uw bericht worden versleuteld, alleen door het Apercura-team gelezen om u te antwoorden, en 12 maanden na het laatste contact verwijderd. Vermeld geen gezondheidsgegevens.",
+			"submit": "Mijn verzoek versturen",
+			"doneTitle": "Uw verzoek is ontvangen",
+			"doneBody": [
+				"Een medewerker van het Apercura-team neemt per e-mail of telefoon contact met u op om te controleren of u voor de zorglocatie optreedt, en helpt u daarna de pagina te claimen.",
+				"Er is zojuist een ontvangstbevestiging gestuurd naar het adres dat u hebt opgegeven."
+			],
+			"claimedTitle": "Deze pagina wordt al beheerd door de zorglocatie zelf",
+			"claimedBody": "De beheerder is gecontroleerd. Is dit uw pagina en hebt u er geen toegang meer toe, open dan een claim: het team beoordeelt die.",
+			"claimedLink": "Deze pagina claimen",
+			"withheldTitle": "Deze pagina is verborgen",
+			"withheldBody": "Een verzoek tot verwijdering wordt gecontroleerd.",
+			"errors": {
+				"proof": "De controle tegen robots is niet afgerond. Probeer het zo meteen opnieuw.",
+				"claimed": "Deze pagina wordt al beheerd door de zorglocatie zelf: open een claim."
+			}
+		}
+	},
+	"Stats": {
+		"metaTitle": "Statistieken · Omgeving voor zorglocaties · Apercura",
+		"title": "Statistieken",
+		"lead": "Weergaven van de pagina van {name}, de online afspraken en wat er nog ontbreekt.",
+		"summaryHeading": "In het kort",
+		"summary": {
+			"views": "Weergaven, afgelopen 30 dagen",
+			"bookings": "Online afspraken, afgelopen 12 weken",
+			"completion": "Pagina compleet"
+		},
+		"dailyHeading": "Weergaven per dag",
+		"noViews": "Geen weergaven geteld in de afgelopen 30 dagen. Weergaven worden geteld vanaf het moment dat de pagina is geclaimd.",
+		"chartTitle": "Weergaven per dag, afgelopen 30 dagen",
+		"chartSummary": "{total, plural, one {# weergave} other {# weergaven}} in 30 dagen; de meeste: {max} op {day}.",
+		"dailyTableToggle": "Bekijk de cijfers per dag",
+		"dailyCaption": "Weergaven per dag",
+		"columns": {
+			"day": "Dag",
+			"views": "Weergaven",
+			"week": "Week",
+			"bookings": "Online afspraken"
+		},
+		"weeklyHeading": "Per week",
+		"weeklyCaption": "Weergaven en online afspraken per week",
+		"weekOf": "Week van {date}",
+		"bookingsNote": "Afspraken die patiënten die week online maakten, of ze sindsdien hebben plaatsgevonden, zijn verzet of zijn geannuleerd.",
+		"checklistHeading": "Wat de pagina mist",
+		"checklistLead": "{done} van {total}: de pagina is voor {score}% compleet. Een complete pagina helpt patiënten te weten of ze kunnen komen.",
+		"checklist": {
+			"published": "Pagina gepubliceerd",
+			"photo": "Foto",
+			"bio": "Presentatie",
+			"languages": "Gesproken talen",
+			"fees": "Tarieven",
+			"paymentMethods": "Geaccepteerde betaalmethoden",
+			"accessibility": "Toegankelijkheid van de locatie",
+			"hours": "Openingstijden in de agenda",
+			"booking": "Online afspraken mogelijk"
+		},
+		"done": "Klaar",
+		"todo": "Te doen",
+		"fix": {
+			"editor": "Aanvullen",
+			"agenda": "De agenda instellen",
+			"askOwner": "In te stellen door de eigenaar van de zorglocatie"
+		},
+		"privacyHeading": "Hoe er geteld wordt",
+		"privacy": {
+			"counted": "Een weergave wordt geteld wanneer de pagina in een browser verschijnt, zonder cookie of identificatie: er wordt geen IP-adres, geen browser en geen bezoeker vastgelegd, alleen een totaal per dag.",
+			"excluded": "Robots en linkvoorbeelden worden niet geteld, een bezoeker wordt hoogstens eens per halfuur geteld, en browsers die vragen niet gevolgd te worden, worden helemaal niet geteld: de cijfers geven een orde van grootte.",
+			"kept": "De dagtotalen worden {months} maanden bewaard en daarna verwijderd."
+		},
+		"shareLink": "Maak de pagina bekend: het deelpakket",
+		"countedSince": "Geteld sinds {date}, de dag waarop uw claim is bevestigd: weergaven van daarvoor worden u niet getoond."
+	},
+	"Share": {
+		"metaTitle": "Uw pagina delen · Omgeving voor zorglocaties · Apercura",
+		"title": "Uw pagina delen",
+		"lead": "De link naar de pagina van {name}, de QR-code, een poster voor de wachtruimte en een badge voor uw website.",
+		"removedTitle": "Uw pagina is verwijderd",
+		"removedBody": "Ze wordt niet meer gepubliceerd: de link en de QR-code leiden naar een pagina die ontbreekt. Als u haar herstelt, komt ze terug bij de volgende wekelijkse update.",
+		"unpublishedTitle": "Uw pagina is nog niet gepubliceerd",
+		"unpublishedBody": "De link leidt naar de pagina uit het register, zonder wat u hebt toegevoegd. Publiceer de pagina, zodat patiënten en gedeelde links uw versie tonen.",
+		"unpublishedLink": "Publiceren vanuit de pagina-editor",
+		"linkHeading": "De link naar de pagina",
+		"linkLead": "Voor uw e-mailhandtekening, uw website of een bericht aan uw patiënten.",
+		"linkLabel": "Adres van de pagina",
+		"copy": "Kopiëren",
+		"copied": "Gekopieerd naar het klembord.",
+		"copyFailed": "Kopiëren is mislukt: selecteer de tekst en kopieer die zelf.",
+		"qrHeading": "De QR-code",
+		"qrLead": "Patiënten scannen de code met de camera van hun telefoon om de pagina te openen. Bestanden klaar om af te drukken, zwart op wit.",
+		"qrLabel": "QR-code naar {url}",
+		"downloadSvg": "Downloaden als SVG",
+		"downloadPng": "Downloaden als PNG",
+		"qrHint": "Laat de witte rand rond de code staan ({margin} modules) en druk de code minstens 2 cm breed af.",
+		"badgeHeading": "De badge voor uw website",
+		"badgeLead": "Een link “Vind ons op Apercura” om op uw website te plakken. Een afbeelding en een link, verder niets: geen script, geen cookie, geen volgen van bezoekers.",
+		"badgePreview": "Voorbeeld",
+		"badgeLabel": "HTML-code van de badge",
+		"badgeHint": "Plak de code op de pagina van uw website waar de badge moet verschijnen.",
+		"posterHeading": "De poster voor de wachtruimte",
+		"posterLead": "Een pagina om af te drukken, met de naam van de zorglocatie en de QR-code. Ze opent in een voorbeeld; druk haar af vanuit uw browser.",
+		"poster": {
+			"a4": "Poster op A4",
+			"a5": "Poster op A5",
+			"metaTitle": "Poster om af te drukken · Omgeving voor zorglocaties · Apercura",
+			"title": "Poster om af te drukken",
+			"lead": "Controleer het voorbeeld en druk daarna af. De poster is in het Frans, de taal van de patiënten die hem zullen lezen.",
+			"formatsLabel": "Formaat van de poster",
+			"print": "De poster afdrukken",
+			"back": "Terug naar het deelpakket",
+			"printHint": "Kies in het afdrukvenster het papierformaat van de poster en schaal 100%, zonder kop- en voetteksten.",
+			"sheetLabel": "Voorbeeld van de poster",
+			"sheet": {
+				"headlineBooking": "Maak online een afspraak",
+				"headlineFind": "Vind ons op Apercura",
+				"qrLabel": "QR-code naar de pagina van de zorglocatie op Apercura",
+				"scan": "Scan deze code met de camera van uw telefoon.",
+				"footBooking": "Gratis, zonder een account aan te maken.",
+				"footFind": "Adres, telefoonnummer en praktische informatie van de zorglocatie."
+			}
+		},
+		"badge": {
+			"lead": "Vind ons op"
+		}
+	},
+	"Astryx": {
+		"button": {
+			"loading": "Bezig met laden"
+		},
+		"calendar": {
+			"dayInRange": "{date}, binnen de periode",
+			"dayRangeEnd": "{date}, einde van de periode",
+			"dayRangeStart": "{date}, begin van de periode",
+			"dayRangeStartAndEnd": "{date}, begin en einde van de periode",
+			"daySelected": "{date}, geselecteerd",
+			"nextMonth": "Volgende maand",
+			"previousMonth": "Vorige maand",
+			"rangeClearedAnnounce": "Begindatum {date} gewist. Kies een begindatum.",
+			"rangeCompleteAnnounce": "Gekozen periode: {start} tot en met {end}.",
+			"rangeStartAnnounce": "Begindatum {date}. Kies een einddatum."
+		},
+		"contextMenu": {
+			"label": "Contextmenu"
+		},
+		"dateInput": {
+			"calendarDescription": "Datums volgen de {calendar}",
+			"chooseMonthYear": "{monthYear}, kies maand en jaar",
+			"clear": "{label} wissen",
+			"closeCalendar": "Kalender sluiten",
+			"dialogLabel": "Kies een datum",
+			"doneChoosingMonth": "Klaar",
+			"formatHint": "bijv. {example}",
+			"invalidDate": "Ongeldige datum",
+			"monthWheel": "Maand",
+			"nonexistentDate": "{named, select, yes {Voer een bestaande datum in ({calendar})} other {Voer een bestaande datum in}}",
+			"openCalendar": "Kalender openen",
+			"outOfRangeDate": "{bounds, select, both {Voer een datum in van {min} tot en met {max}} min {Voer een datum in vanaf {min}} max {Voer een datum in tot en met {max}} other {Voer een beschikbare datum in}}",
+			"placeholder": "Kies een datum",
+			"resetPicking": "Herstellen",
+			"savePicking": "Opslaan",
+			"toggleCalendarClose": "Kalender sluiten",
+			"yearWheel": "Jaar"
+		},
+		"dateTimeInput": {
+			"hourWheel": "Uur",
+			"meridiemAM": "a.m.",
+			"meridiemPM": "p.m.",
+			"meridiemWheel": "a.m./p.m.",
+			"minuteWheel": "Minuut",
+			"secondWheel": "Seconde",
+			"timeHint12h": "bijv. 2:30 p.m.",
+			"timeHint24h": "bijv. 14:30"
+		},
+		"dropdownMenu": {
+			"back": "Terug",
+			"backTo": "Terug naar {parent}",
+			"label": "Menu"
+		},
+		"field": {
+			"errorFallback": "Ongeldige waarde",
+			"labelTooltip": "Over {label}",
+			"optional": "Optioneel",
+			"required": "Verplicht"
+		},
+		"infoTip": {
+			"label": "Meer informatie"
+		},
+		"input": {
+			"readOnly": "Alleen-lezen",
+			"statusButton": {
+				"error": "Over de fout",
+				"success": "Over de bevestiging",
+				"warning": "Over de waarschuwing"
+			}
+		},
+		"inputClearButton": {
+			"tooltip": "Wissen"
+		},
+		"kbd": {
+			"key": {
+				"alt": "Alt",
+				"altShort": "Alt",
+				"backspace": "Backspace",
+				"command": "Command",
+				"control": "Control",
+				"controlShort": "Ctrl",
+				"down": "Pijl omlaag",
+				"enter": "Enter",
+				"escape": "Escape",
+				"escapeShort": "Esc",
+				"left": "Pijl links",
+				"plus": "Plus",
+				"right": "Pijl rechts",
+				"shift": "Shift",
+				"shiftShort": "Shift",
+				"tab": "Tab",
+				"up": "Pijl omhoog",
+				"windowsShort": "Win"
+			},
+			"shortcut": "{shortcut} + {key}"
+		},
+		"keyboardHint": {
+			"toNavigate": "om te navigeren"
+		},
+		"link": {
+			"newTab": "(opent in een nieuw tabblad)"
+		},
+		"popover": {
+			"close": "Venster sluiten"
+		},
+		"selector": {
+			"clearLabel": "{label} wissen",
+			"empty": "Geen opties",
+			"emptySearchResults": "Geen resultaten gevonden",
+			"placeholder": "Kies…",
+			"resultCount": "{count, number} {count, plural, one {resultaat} other {resultaten}}",
+			"searchOptions": "Opties doorzoeken",
+			"searchPlaceholder": "Zoeken…"
+		},
+		"spinner": {
+			"loading": "Bezig met laden"
+		},
+		"switch": {
+			"loading": "Bezig met laden"
+		},
+		"table": {
+			"label": "Tabel",
+			"noData": "Geen gegevens"
+		},
+		"tabList": {
+			"label": "Tabbladen"
+		},
+		"textArea": {
+			"charactersOverLimit": "{count, number} {count, plural, one {teken} other {tekens}} boven de limiet",
+			"charactersRemaining": "{count, number} {count, plural, one {teken} other {tekens}} over",
+			"counter": "{count, number}/{limit, number}"
+		},
+		"textInput": {
+			"clearLabel": "{label} wissen"
+		},
+		"timeInput": {
+			"clearLabel": "{label} wissen",
+			"invalidTime": "Ongeldige tijd",
+			"openPicker": "{label} openen",
+			"placeholder": "Kies een tijd"
+		},
+		"toast": {
+			"dismiss": "Melding sluiten",
+			"viewport": "Meldingen"
+		},
+		"token": {
+			"remove": "{label} verwijderen"
+		},
+		"typeahead": {
+			"clearSelection": "Selectie wissen",
+			"emptySearchResults": "Geen resultaten gevonden",
+			"loading": "Bezig met laden",
+			"resultCount": "{count, number} {count, plural, one {resultaat} other {resultaten}}",
+			"searchPlaceholder": "Zoeken…",
+			"searchResults": "Zoekresultaten",
+			"selectionCleared": "{label} gewist"
+		}
+	},
+	"LegalNoticeNl": {
+		"metaTitle": "Juridische informatie (Nederland) · Apercura",
+		"metaDescription": "Juridische informatie over de Nederlandse pagina’s van Apercura: de dienstverlener, het adres, het e-mailadres, het handelsregister- en inschrijvingsnummer en het btw-identificatienummer (Burgerlijk Wetboek, artikel 3:15d).",
+		"title": "Juridische informatie",
+		"lead": "Wie de Nederlandse pagina’s van Apercura (apercura.org/nl) aanbiedt: de gegevens die een verlener van een dienst van de informatiemaatschappij op grond van artikel 3:15d van het Burgerlijk Wetboek moet verstrekken.",
+		"sections": {
+			"provider": {
+				"heading": "Dienstverlener (Burgerlijk Wetboek, artikel 3:15d)",
+				"body": [
+					"De Nederlandse pagina’s van Apercura worden aangeboden door de hieronder genoemde entiteit: haar naam, het adres van haar vestiging, haar e-mailadres en, voor zover van toepassing, het handelsregister waarin zij is ingeschreven met haar inschrijvingsnummer, en haar btw-identificatienummer. Zij beheert de gids en is verantwoordelijk voor de inhoud ervan.",
+					"De dienstverlener is gevestigd in een andere staat van de Europese Economische Ruimte: binnen het gecoördineerde gebied van de richtlijn inzake elektronische handel volgt de dienst de regels van die staat, en deze informatie bevat daarnaast de gegevens die het Nederlandse recht voorschrijft. Voor het beheren van een gids is geen vergunning vereist; daarom wordt geen vergunningverlenende instantie genoemd."
+				]
+			},
+			"service": {
+				"heading": "De dienst",
+				"body": [
+					"Een gratis gids van de apotheken in Nederland, op basis van het Register van gevestigde apothekers van de Inspectie Gezondheidszorg en Jeugd (IGJ), en van de ziekenhuislocaties en buitenpoliklinieken in Nederland, op basis van de lijst van het RIVM (VZinfo.nl), zonder advertenties, met een ruimte waar een apotheek of een ziekenhuis de eigen pagina kan aanvullen. De pagina’s gaan over zorglocaties, nooit over de apothekers of andere zorgprofessionals die er werken. Via Apercura wordt geen afspraak gemaakt en geen geneesmiddel verkocht."
+				]
+			},
+			"marketing": {
+				"heading": "Feitelijke pagina’s",
+				"body": [
+					"De pagina’s zijn geen reclame: zij tonen feiten uit openbare lijsten (naam, adres, soort zorglocatie, identificatienummers) in een neutrale volgorde, zonder beoordelingen, recensies, advertenties of betaalde plaatsing, in overeenstemming met de regels van het Burgerlijk Wetboek over oneerlijke handelspraktijken (artikel 6:193a en volgende). Er wordt geen geneesmiddel genoemd of aangeprezen, zodat de reclameregels van de Geneesmiddelenwet (hoofdstuk 9) nooit van toepassing zijn. Een zorglocatie die haar pagina aanvult, is aan dezelfde regels gebonden."
+				]
+			},
+			"editor": {
+				"heading": "Verantwoordelijk voor de inhoud",
+				"body": [
+					"De hieronder genoemde persoon is verantwoordelijk voor wat de dienstverlener publiceert. Informatie die een zorglocatie aan haar eigen pagina toevoegt, valt onder haar eigen verantwoordelijkheid; als host van informatie die door haar gebruikers is verstrekt, is de dienstverlener daarvoor alleen aansprakelijk onder de voorwaarden van de Digitaledienstenverordening (Verordening (EU) 2022/2065, artikel 6)."
+				]
+			},
+			"liability": {
+				"heading": "Inhoud van de pagina’s",
+				"body": [
+					"De gids is samengesteld uit openbare lijsten (het Register van gevestigde apothekers van de Inspectie, de ziekenhuislocaties van het RIVM), ingedeeld in de gemeenten van het Centraal Bureau voor de Statistiek (CBS) en op hun adres gelokaliseerd in de Basisregistratie Adressen en Gebouwen (BAG). De gids kan onvolledig of verouderd zijn: controleer de informatie bij de apotheek of het ziekenhuis voordat u erheen gaat. Op elke pagina staat hoe u een fout kunt melden."
+				]
+			},
+			"ip": {
+				"heading": "Code en gegevens",
+				"body": [
+					"De broncode van Apercura is gepubliceerd onder de AGPL-3.0-licentie. Het register van de Inspectie en de BAG worden hergebruikt onder Creative Commons Zero (CC0 1.0), de ziekenhuislocaties van het RIVM met de bronvermelding die de uitgever vraagt (“Bron: VZinfo.nl, RIVM”), de gemeenten van het CBS en de plaatsnamen van GeoNames onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0). Op de pagina over gegevens staan alle bronnen met hun bronvermelding."
+				]
+			},
+			"review": {
+				"heading": "Status van deze tekst",
+				"body": [
+					"Deze tekst is een concept, geschreven voordat de juridische entiteit was opgericht. Hij wordt beoordeeld door een in Nederland ingeschreven advocaat voordat de Nederlandse pagina’s worden aangekondigd."
+				]
+			}
+		},
+		"fields": {
+			"name": "Naam",
+			"legalForm": "Rechtsvorm",
+			"registration": "Handelsregister en inschrijvingsnummer",
+			"address": "Adres",
+			"phone": "Telefoon",
+			"email": "E-mailadres",
+			"vatId": "Btw-identificatienummer",
+			"editor": "Verantwoordelijk voor de inhoud"
+		},
+		"dataLink": "Gegevens en bronnen"
+	},
+	"PrivacyNl": {
+		"metaTitle": "Privacy (Nederland) · Apercura",
+		"metaDescription": "Welke gegevens de Nederlandse pagina’s van Apercura verwerken, waar ze vandaan komen, waarom en hoe lang, en uw rechten, waaronder het recht van bezwaar (AVG, artikelen 13, 14 en 21).",
+		"title": "Privacy",
+		"lead": "Welke gegevens de Nederlandse pagina’s van Apercura verwerken, waar ze vandaan komen, waarom, hoe lang en door wie, en hoe u uw rechten uitoefent op grond van de Algemene verordening gegevensbescherming (AVG) en de Uitvoeringswet AVG (UAVG).",
+		"sections": {
+			"controller": {
+				"heading": "Wie is verantwoordelijk",
+				"body": [
+					"De dienstverlener die in de juridische informatie wordt genoemd, is de verwerkingsverantwoordelijke voor de gids, voor de accounts van zorglocaties, voor de claims en voor de verzoeken die via de site worden verzonden."
+				]
+			},
+			"directory": {
+				"heading": "Gids: gegevens over zorglocaties",
+				"body": [
+					"Gegevens: voor een apotheek de officiële naam, het bezoekadres, de postcode en de plaats en het vestigingsnummer van de Kamer van Koophandel (KvK-vestigingsnummer), zoals het register van de Inspectie die publiceert; voor een ziekenhuislocatie of een buitenpolikliniek de naam, het adres, de soort en het locatienummer van het RIVM, zoals de lijst van het RIVM die publiceert; voor beide het punt van het adres in de Basisregistratie Adressen en Gebouwen (BAG). Een zorglocatie die haar pagina claimt, kan een presentatie, talen, een foto en openingstijden toevoegen.",
+					"Nooit ingelezen of opgeslagen: de namen en BIG-registratienummers van de apothekers die het register bij elke apotheek vermeldt, en het KvK-nummer van de onderneming die de apotheek exploiteert. Geen van beide lijsten publiceert telefoonnummers of e-mailadressen.",
+					"Identificatiecode: een pagina eindigt op het vestigingsnummer van de apotheek of het locatienummer van het RIVM, of, voor een apotheek die het register zonder vestigingsnummer vermeldt, op een sleutel die is afgeleid van het adres en de naam; nooit op het nummer van een persoon.",
+					"Doel: het publiek in staat stellen een apotheek of een ziekenhuis te vinden, en te zien waar het is en wat het is. Rechtsgrond: gerechtvaardigd belang (artikel 6, lid 1, onder f, AVG), hieronder afgewogen.",
+					"Bewaartermijn: zolang de bron de zorglocatie vermeldt. Een pagina verdwijnt wanneer de bron de zorglocatie niet meer vermeldt; een pagina die na een bezwaar is verwijderd, wordt nooit opnieuw gepubliceerd.",
+					"Informatie: de gegevens zijn niet afkomstig van de zorglocaties zelf (artikel 14 AVG). Elke zorglocatie afzonderlijk aanschrijven zou een onevenredige inspanning vergen (artikel 14, lid 5, onder b); deze verklaring, de pagina over gegevens en een vermelding op elke pagina maken de informatie openbaar."
+				]
+			},
+			"people": {
+				"heading": "Zorglocaties, geen personen",
+				"body": [
+					"Een Nederlandse pagina is een apotheek of een ziekenhuislocatie, nooit het profiel van een persoon: het register vermeldt een apotheek één keer voor elke apotheker die er is gevestigd, en de gids maakt één pagina van de apotheek, zonder de apothekers. De officiële naam van een apotheek kan toch de naam van een persoon bevatten (“Apotheek Voorbeeld”), en een apotheek die als eenmanszaak wordt geëxploiteerd, is de onderneming van die persoon; die informatie is dan een persoonsgegeven van die persoon. Iedereen op wie zij betrekking heeft, kan bezwaar maken, en de pagina wordt verwijderd.",
+					"Over geen enkele persoon wordt iets anders verzameld: geen BIG-nummer, geen burgerservicenummer (BSN), geen privéadres, geen e-mailadres, geen beoordelingen en geen recensies. De gids verwerkt geen gegevens van patiënten en geen gezondheidsgegevens."
+				]
+			},
+			"sources": {
+				"heading": "Bronnen",
+				"body": [
+					"De apotheken komen uit het “Register van gevestigde apothekers” van de Inspectie Gezondheidszorg en Jeugd, gepubliceerd onder Creative Commons Zero (CC0 1.0); de ziekenhuislocaties en buitenpoliklinieken uit de lijst van het RIVM (“Ziekenhuislocaties”, VZinfo.nl), vrij herbruikbaar met bronvermelding; de provincies en gemeenten van het Centraal Bureau voor de Statistiek (CBS), onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0); de adressen en hun punten uit de Basisregistratie Adressen en Gebouwen (BAG, Kadaster), via de locatieserver van PDOK, onder CC0 1.0. Elke bron wordt vermeld:"
+				]
+			},
+			"balancing": {
+				"heading": "Afweging van het gerechtvaardigd belang",
+				"body": [
+					"Doel: patiënten moeten weten welke apotheken en ziekenhuizen er zijn en waar, een behoefte waarin de overheid al voorziet door deze lijsten voor openbaar hergebruik te publiceren.",
+					"Noodzakelijkheid: alleen de gegevens van de zorglocatie uit de lijsten worden getoond, gegevens die de uitgevers hoe dan ook openbaar maken, en minder daarvan: geen apotheker wordt vermeld, geen BIG-nummer, niets over het privéleven, geen beoordelingen, geen recensies.",
+					"Afweging: een professionele context, feitelijke informatie, een neutrale volgorde, geen advertenties, zo min mogelijk velden uit de lijsten, een bezwaar dat een pagina direct verbergt en voorkomt dat zij terugkomt, correcties bij de bron, en pagina’s die elke bijwerking van de lijsten volgen. Een apotheek waarvan de Inspectie de vestiging registreert, of een ziekenhuis dat het RIVM vermeldt, verwacht te worden gevonden in een gids die die informatie herhaalt. Na afweging van deze punten wegen de belangen van patiënten zwaarder, en iedereen op wie een pagina betrekking heeft, kan zonder opgaaf van redenen bezwaar maken."
+				]
+			},
+			"accounts": {
+				"heading": "Accounts en claims",
+				"body": [
+					"Gegevens: e-mailadres, naam, wachtwoord (gehasht opgeslagen), tweede authenticatiefactor, de documenten die zijn verzonden om een pagina te claimen (bewijs dat de aanvrager de apotheek of het ziekenhuis exploiteert of namens die organisatie handelt) en teamleden.",
+					"Doeleinden: het beheren van het account en het controleren of een pagina door de juiste zorglocatie wordt geclaimd. Rechtsgronden: de uitvoering van de gebruiksvoorwaarden (artikel 6, lid 1, onder b) en het gerechtvaardigd belang bij het beveiligen van de dienst (artikel 6, lid 1, onder f).",
+					"Bewaartermijn: het account wordt bewaard totdat het wordt verwijderd; bewijsstukken worden versleuteld bewaard en 30 dagen na de beslissing gewist."
+				]
+			},
+			"requests": {
+				"heading": "Foutmeldingen, bezwaren en contactverzoeken",
+				"body": [
+					"Gegevens: het bericht, het e-mailadres voor contact als dat wordt opgegeven en de betrokken pagina; bij een verzoek “dit is mijn pagina” ook de naam en het telefoonnummer. Vrije tekst wordt versleuteld.",
+					"Doeleinden: fouten corrigeren, bezwaren uitvoeren en een zorglocatie helpen die haar pagina niet online kan claimen. Rechtsgronden: gerechtvaardigd belang (artikel 6, lid 1, onder f) en het recht van bezwaar (artikel 21).",
+					"Bewaartermijn: een melding wordt 6 maanden na afsluiting verwijderd, een afgewezen bezwaar één jaar na de beslissing, een contactverzoek 12 maanden na het laatste contact. Zodra een bezwaar is bevestigd, of de beheerder van een geclaimde pagina haar verwijdert, worden de pagina en de gegevens daarover direct verwijderd, het bezwaar inbegrepen; alleen een registratie van de verwijdering wordt bewaard (de identificatiecode van de pagina, het land, de reden, wie de verwijdering heeft vastgelegd en wanneer), zodat de pagina nooit opnieuw wordt gepubliceerd."
+				]
+			},
+			"technical": {
+				"heading": "Technische gegevens en cookies",
+				"body": [
+					"Alleen cookies die strikt noodzakelijk zijn voor de dienst worden geplaatst: de sessie van ingelogde zorglocaties en de gekozen taal. Geen advertentie- of analysecookies, geen trackers en geen pixels van derden: voor deze noodzakelijke cookies vereist de Telecommunicatiewet (artikel 11.7a) geen toestemming.",
+					"Om misbruik te beperken worden IP-adressen met een functie met geheime sleutel omgezet voordat ze worden geteld, en nooit als zodanig opgeslagen; sessies registreren een ingekort IP-adres. Weergaven van geclaimde pagina’s worden geteld zonder cookie of identificatiecode, en alleen de beheerder van de pagina ziet ze."
+				]
+			},
+			"recipients": {
+				"heading": "Ontvangers en verwerkers",
+				"body": [
+					"Gegevens worden niet verkocht of verhuurd en nooit voor advertenties gebruikt. Alleen het team van de dienstverlener en de hieronder genoemde verwerkers ontvangen ze, elk voor het eigen deel, op grond van een overeenkomst die voldoet aan artikel 28 AVG. De gegevens worden gehost in de Europese Economische Ruimte. Kaarten worden geladen van een tegelserver, die zoals elke website het IP-adres van de bezoeker ontvangt."
+				]
+			},
+			"transfers": {
+				"heading": "Doorgiften buiten de Europese Economische Ruimte",
+				"body": [
+					"Gegevens worden alleen buiten de Europese Economische Ruimte doorgegeven met de waarborgen van hoofdstuk V van de AVG (een adequaatheidsbesluit of standaardcontractbepalingen). Elke wijziging van verwerker wordt hier aangekondigd voordat zij ingaat."
+				]
+			},
+			"automated": {
+				"heading": "Geautomatiseerde besluiten",
+				"body": [
+					"Er wordt geen besluit over u genomen dat uitsluitend op geautomatiseerde verwerking berust. Over een claim beslist een persoon, die de documenten leest."
+				]
+			},
+			"rights": {
+				"heading": "Uw rechten",
+				"body": [
+					"U kunt verzoeken om inzage in uw gegevens, om rectificatie of wissing ervan, om beperking van de verwerking en om ontvangst ervan in een overdraagbaar formaat, en u kunt bezwaar maken tegen de verwerking. Schrijf naar het onderstaande adres; u krijgt binnen één maand antwoord.",
+					"U kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens, de Nederlandse toezichthoudende autoriteit (artikel 77 AVG), of bij de toezichthoudende autoriteit van het land waar u woont of werkt. Een besluit van de Autoriteit Persoonsgegevens kan worden aangevochten bij de Nederlandse bestuursrechter."
+				]
+			},
+			"objection": {
+				"heading": "Bezwaar tegen een pagina (artikel 21 AVG)",
+				"body": [
+					"Iedereen op wie een pagina betrekking heeft, kan op elk moment en zonder opgaaf van redenen bezwaar maken tegen de publicatie ervan. Is de pagina niet geclaimd, dan volstaat een formulier: de pagina wordt verborgen zodra het verzoek binnenkomt, na een korte controle verwijderd, en de bijwerkingen van de lijsten publiceren haar nooit opnieuw. Is zij geclaimd, dan verwijdert de beheerder haar vanuit de eigen omgeving."
+				]
+			},
+			"changes": {
+				"heading": "Wijzigingen van deze verklaring",
+				"body": [
+					"Deze verklaring is een concept. Zij wordt beoordeeld door een in Nederland ingeschreven advocaat en door de functionaris voor gegevensbescherming; elke versie is gedateerd."
+				]
+			}
+		},
+		"fields": {
+			"controller": "Verwerkingsverantwoordelijke",
+			"address": "Adres",
+			"email": "Contact voor verzoeken",
+			"dpo": "Functionaris voor gegevensbescherming",
+			"effectiveDate": "Ingangsdatum",
+			"hostingProvider": "Hostingprovider (verwerker)",
+			"smtp": "Verzending van e-mail (verwerker)",
+			"authority": "Toezichthoudende autoriteit"
+		},
+		"objectLink": "Hoe u bezwaar maakt tegen een pagina",
+		"authorityLink": "De Autoriteit Persoonsgegevens",
+		"authorityAddress": "Autoriteit Persoonsgegevens, Postbus 93374, 2509 AJ Den Haag, 088 1805 250"
+	},
+	"TermsNl": {
+		"metaTitle": "Gebruiksvoorwaarden (Nederland) · Apercura",
+		"metaDescription": "Gebruiksvoorwaarden van de Nederlandse pagina’s van Apercura: een gratis, feitelijke gids van apotheken en ziekenhuislocaties op basis van openbare lijsten, zonder het boeken van afspraken.",
+		"title": "Gebruiksvoorwaarden",
+		"lead": "De regels voor het gebruik van de Nederlandse pagina’s van Apercura, zowel voor het publiek als voor zorglocaties.",
+		"sections": {
+			"service": {
+				"heading": "De dienst",
+				"body": [
+					"Apercura vermeldt kosteloos de apotheken uit het Register van gevestigde apothekers van de Inspectie Gezondheidszorg en Jeugd en de ziekenhuislocaties en buitenpoliklinieken uit de lijst van het RIVM. Apercura vermeldt zorglocaties, niet de apothekers of andere zorgprofessionals die er werken. Het is uitsluitend een gids: via Apercura wordt geen afspraak gemaakt en geen geneesmiddel verkocht. Apercura wordt beheerd door de dienstverlener die in de juridische informatie wordt genoemd.",
+					"Voor het gebruik van de gids is geen account nodig. Wie de site gebruikt, aanvaardt deze voorwaarden."
+				]
+			},
+			"content": {
+				"heading": "Wat de pagina’s bevatten",
+				"body": [
+					"De pagina’s tonen feitelijke informatie uit openbare lijsten, zoals die lijsten haar publiceren, in een neutrale volgorde, zonder beoordelingen, recensies, advertenties of betaalde plaatsing, en noemen geen geneesmiddel.",
+					"De informatie kan onvolledig of verouderd zijn: controleer haar bij de apotheek of het ziekenhuis voordat u erheen gaat. Op elke pagina staat hoe u een fout kunt melden."
+				]
+			},
+			"health": {
+				"heading": "Geen medisch advies",
+				"body": [
+					"Apercura geeft geen medisch advies en is geen spoeddienst. Bel in een noodgeval 112. Voor dringende zorg buiten kantooruren belt u de huisartsenpost; voor geneesmiddelen buiten openingstijden de dienstapotheek."
+				]
+			},
+			"providers": {
+				"heading": "Voor zorglocaties",
+				"body": [
+					"Een pagina claimen is gratis. Daarvoor is een document nodig waaruit blijkt dat de aanvrager de apotheek of het ziekenhuis exploiteert of namens die organisatie handelt; een persoon controleert dit document voordat de pagina wordt overgedragen.",
+					"De beheerder van een pagina is verantwoordelijk voor de informatie die hij of zij toevoegt. Die informatie moet feitelijk, juist en actueel blijven; zij mag geen geneesmiddel aanprijzen en geen zorgprofessionals noemen die daarmee niet hebben ingestemd."
+				]
+			},
+			"removal": {
+				"heading": "Een pagina verwijderen",
+				"body": [
+					"Iedereen op wie een pagina betrekking heeft, kan op elk moment om verwijdering ervan vragen: de pagina over gegevens legt uit hoe. Een geclaimde pagina kan alleen door de beheerder worden verwijderd."
+				]
+			},
+			"liability": {
+				"heading": "Aansprakelijkheid",
+				"body": [
+					"De dienstverlener spant zich in om de dienst beschikbaar en juist te houden, maar kan dat niet garanderen. De dienstverlener is niet verantwoordelijk voor de informatie die zorglocaties aan hun pagina’s toevoegen. Deze beperkingen worden bij de juridische toetsing nader uitgewerkt."
+				]
+			},
+			"ip": {
+				"heading": "Code en gegevens",
+				"body": [
+					"De broncode is gepubliceerd onder de AGPL-3.0-licentie. Het register van de Inspectie en de BAG vallen onder CC0 1.0: iedereen mag ze hergebruiken, vanuit de bron of vanaf deze pagina’s. De ziekenhuislocaties van het RIVM mogen worden hergebruikt met de bronvermelding “Bron: VZinfo.nl, RIVM”, de gemeenten van het CBS onder CC BY 4.0 met de bronvermelding van het CBS."
+				]
+			},
+			"law": {
+				"heading": "Toepasselijk recht en geschillen",
+				"body": [
+					"Het toepasselijke recht wordt bij de juridische toetsing vastgelegd; de dwingende regels ter bescherming van consumenten van het land waar u woont, zijn altijd van toepassing. Schrijf bij een geschil eerst naar het contactadres om een minnelijke oplossing te zoeken."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Dienstverlener",
+			"effectiveDate": "Ingangsdatum",
+			"contact": "Contact"
+		}
+	},
+	"AccessibilityNl": {
+		"metaTitle": "Toegankelijkheid (Nederland) · Apercura",
+		"metaDescription": "Toegankelijkheid van de Nederlandse pagina’s van Apercura: het doel WCAG 2.2 AA, wat is gecontroleerd, wat nog moet gebeuren en hoe u een probleem meldt.",
+		"title": "Toegankelijkheid",
+		"lead": "Apercura is ontworpen voor iedereen, ook voor ouderen en slechtzienden. Deze verklaring beschrijft hoe het met de Nederlandse pagina’s staat.",
+		"sections": {
+			"scope": {
+				"heading": "Toepassingsgebied",
+				"body": [
+					"Het Tijdelijk besluit digitale toegankelijkheid overheid vraagt van overheidsinstanties toegankelijke websites en een toegankelijkheidsverklaring, en de Implementatiewet toegankelijkheidsvoorschriften producten en diensten, die de Europese toegankelijkheidsakte uitvoert, geldt voor e-commerce en de andere diensten die zij noemt, niet voor een gratis gids. Apercura is een particuliere gids zonder overheidsfinanciering; deze verklaring is dus vrijwillig. De dienstverlener van Apercura streeft op elke pagina naar hetzelfde niveau: WCAG 2.1 niveau AA (EN 301 549), en daarboven WCAG 2.2 AA."
+				]
+			},
+			"status": {
+				"heading": "Stand van zaken",
+				"body": [
+					"De Nederlandse pagina’s delen de code en de tests van de pagina’s van de andere markten. De site voldoet gedeeltelijk aan WCAG 2.2 AA: dit berust op een zelfbeoordeling en geautomatiseerde tests, nog niet op een volledige audit; die audit is in uitvoering."
+				]
+			},
+			"tests": {
+				"heading": "Wat is gecontroleerd",
+				"list": [
+					"Geautomatiseerde controles met axe-core (regels van WCAG 2.0, 2.1 en 2.2, niveaus A en AA) op elk paginatype, bij elke release.",
+					"Gebruiksroutes met alleen het toetsenbord, met een zichtbare focus.",
+					"Lopende tekst van minstens 18 px, klikdoelen van minstens 44 px, niets dat alleen op kleur berust, geen horizontaal scrollen bij 390 px."
+				]
+			},
+			"pending": {
+				"heading": "Wat nog moet worden gecontroleerd",
+				"list": [
+					"Een handmatige controle met de schermlezers VoiceOver en NVDA, in het Nederlands.",
+					"Een volledige audit aan de hand van WCAG 2.2 AA op een steekproef van pagina’s, inclusief de Nederlandse teksten."
+				]
+			},
+			"feedback": {
+				"heading": "Een probleem melden",
+				"body": [
+					"Is een pagina of een functie moeilijk te gebruiken, schrijf dan naar het onderstaande adres en vermeld om welke pagina het gaat en wat u tegenhield. Wij antwoorden binnen één maand en geven u zo nodig de informatie in een andere vorm. Digitoegankelijk (digitoegankelijk.nl) legt uit welke toegankelijkheidsregels in Nederland gelden."
+				]
+			}
+		},
+		"fields": {
+			"contact": "Contact",
+			"date": "Datum van deze verklaring"
+		},
+		"authorityLink": "Digitoegankelijk (digitoegankelijk.nl)"
+	},
+	"DataNl": {
+		"metaTitle": "Gegevens en bronnen (Nederland) · Apercura",
+		"metaDescription": "Waar de Nederlandse pagina’s van Apercura vandaan komen (de Inspectie Gezondheidszorg en Jeugd, het RIVM, het CBS, de BAG), onder welke licentie, en hoe u een pagina laat corrigeren of verwijderen.",
+		"title": "Gegevens en bronnen",
+		"lead": "Elke Nederlandse pagina is opgebouwd uit een openbare lijst. Hier leest u waar de gegevens vandaan komen, onder welke licentie en bronvermelding, wat wordt bewaard en waarom, wanneer ze zijn bijgewerkt en hoe u een pagina laat corrigeren of verwijderen.",
+		"status": {
+			"heading": "Laatste bijwerking",
+			"body": "De Inspectie Gezondheidszorg en Jeugd werkt haar Register van gevestigde apothekers elke week bij, het RIVM zijn lijst van ziekenhuislocaties eenmaal per jaar; de gids leest beide elke week in. Een pagina verandert alleen wanneer haar gegevens bij de bron veranderen.",
+			"importedAt": "Laatste import",
+			"checkedAt": "Bronnen laatst gecontroleerd",
+			"notImported": "De Nederlandse gids is op deze site nog niet geïmporteerd.",
+			"notImportedValue": "Nog niet geïmporteerd"
+		},
+		"sources": {
+			"heading": "Bronnen",
+			"body": "De Inspectie Gezondheidszorg en Jeugd publiceert haar Register van gevestigde apothekers onder Creative Commons Zero (CC0 1.0), het Kadaster de Basisregistratie Adressen en Gebouwen (BAG) eveneens; het RIVM publiceert zijn ziekenhuislocaties op VZinfo.nl, vrij herbruikbaar met de bronvermelding “Bron: VZinfo.nl, RIVM”; het Centraal Bureau voor de Statistiek zijn gemeenten onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0). Elke bronvermelding hieronder wordt letterlijk weergegeven.",
+			"caption": "Gegevensbronnen van de Nederlandse gids",
+			"columns": {
+				"source": "Bron",
+				"use": "Gebruikt voor",
+				"licence": "Licentie en bronvermelding",
+				"frequency": "Bijgewerkt"
+			},
+			"items": {
+				"nl-igj-apotheken": {
+					"use": "Apotheken: officiële namen, bezoekadressen, postcodes, plaatsen en KvK-vestigingsnummers (nooit de namen of BIG-nummers van de apothekers)",
+					"frequency": "Elke week, door de Inspectie Gezondheidszorg en Jeugd"
+				},
+				"nl-rivm-ziekenhuizen": {
+					"use": "Ziekenhuislocaties en buitenpoliklinieken: namen, adressen, soorten en locatienummers van het RIVM",
+					"frequency": "Eenmaal per jaar, door het RIVM (peilmaand maart 2026)"
+				},
+				"nl-cbs-gebieden": {
+					"use": "Provincies en gemeenten, en hun inwonertallen",
+					"frequency": "Eenmaal per jaar, door het Centraal Bureau voor de Statistiek"
+				},
+				"nl-pdok-bag": {
+					"use": "Het punt van elk adres op de kaart, de gemeente en de woonplaats ervan, en het centrum van elke gemeente",
+					"frequency": "Dagelijks, door het Kadaster; bij elke import ingelezen voor nieuwe adressen"
+				},
+				"geonames": {
+					"use": "Andere namen van plaatsen, waarmee de zoekfunctie ze vindt: de plaatsen en dorpen binnen elke gemeente (Scheveningen, Hellevoetsluis) en hun namen in andere talen (Ljouwert)",
+					"frequency": "Doorlopend, door de bijdragers van GeoNames; opnieuw ingelezen wanneer de plaatsen worden geïmporteerd"
+				},
+				"map": {
+					"name": "Kaartgegevens",
+					"publisher": "Bijdragers van OpenStreetMap, kaarttegels van OpenFreeMap",
+					"use": "Kaarten op de pagina’s",
+					"frequency": "Doorlopend"
+				}
+			},
+			"ccBy": "CC BY 4.0",
+			"cc0": "CC0 1.0",
+			"credit": "Vrij hergebruik met bronvermelding",
+			"odbl": "ODbL"
+		},
+		"licence": {
+			"heading": "De licenties van de lijsten",
+			"body": [
+				"De Inspectie Gezondheidszorg en Jeugd publiceert haar register onder Creative Commons Zero (CC0 1.0), zoals de Nederlandse overheid haar open data publiceert tenzij anders vermeld: iedereen mag het register kopiëren, delen en bewerken, voor elk doel, zonder voorwaarden."
+			],
+			"list": [
+				"De ziekenhuislocaties van het RIVM zijn vrij herbruikbaar, mits VZinfo.nl duidelijk als bron wordt genoemd, zoals het toelichtingsblad van de werkmap vermeldt: elke pagina die erop is gebaseerd, vermeldt “Bron: VZinfo.nl, RIVM”.",
+				"De gemeenten van het Centraal Bureau voor de Statistiek worden hergebruikt onder CC BY 4.0, met de bijbehorende bronvermelding (“Bron: CBS”); de plaatsnamen van GeoNames eveneens. De BAG valt, via PDOK, onder CC0 1.0 en wordt toch als bron vermeld.",
+				"Persoonsgegevens: geen enkele licentie is een rechtsgrond voor de verwerking van persoonsgegevens. De gids vermeldt zorglocaties, nooit personen: de apothekers uit het register worden nooit ingelezen.",
+				"De pagina’s tonen de feiten uit de lijsten zonder ze te vertekenen, en gebruiken nooit de naam van een uitgever om Apercura aan te bevelen."
+			],
+			"changesHeading": "Wat wordt bewaard, en waarom",
+			"changes": "Het register vermeldt elke apotheek waar een apotheker is gevestigd, één keer voor elke apotheker. De gids houdt één pagina per apotheek aan, met de officiële naam, het bezoekadres, de postcode, de plaats en het vestigingsnummer, en leest nooit de namen of BIG-nummers van de apothekers in, noch het KvK-nummer van de onderneming. De apotheken van Caribisch Nederland (Bonaire, Sint Eustatius en Saba) worden niet opgenomen: zij hebben geen Nederlandse postcode en maken geen deel uit van de markt. Elke apotheek en elk ziekenhuis wordt gelokaliseerd op het adres in de BAG, en anders in het centrum van de postcode, en ingedeeld in de gemeente die de BAG noemt.",
+			"licenceLink": "Creative Commons Zero (CC0 1.0)",
+			"datasetLink": "Het Register van gevestigde apothekers (igj.nl)"
+		},
+		"coverage": {
+			"heading": "Opgenomen zorglocaties",
+			"body": [
+				"Er worden pagina’s aangemaakt voor elke apotheek uit het register van de Inspectie Gezondheidszorg en Jeugd in Europees Nederland, zowel openbare apotheken als ziekenhuisapotheken, en voor elke ziekenhuislocatie en buitenpolikliniek uit de lijst van het RIVM.",
+				"Niet opgenomen: huisartsen, tandartsen, fysiotherapeuten, psychologen, verloskundigen, verpleeg- en verzorgingshuizen en zorgprofessionals. Nederland heeft daarvan geen open lijst: in het BIG-register wordt per persoon gezocht en het is geen open data.",
+				"Een apotheek of een ziekenhuis wordt op het adres in de BAG geplaatst; de enkele die de BAG niet kent, worden in het centrum van hun postcode geplaatst."
+			],
+			"kinds": {
+				"NL_HOSPITAL": "Ziekenhuislocaties: algemene, academische en kinderziekenhuizen (RIVM)",
+				"NL_OUTPATIENT_CLINIC": "Poliklinieken die een ziekenhuis buiten zijn hoofdlocaties exploiteert (buitenpoliklinieken, RIVM)",
+				"NL_PHARMACY": "Apotheken uit het Register van gevestigde apothekers (IGJ)"
+			},
+			"kindsLabel": "Geïmporteerd"
+		},
+		"identifiers": {
+			"heading": "Identificatiecodes",
+			"body": [
+				"Het adres van elke pagina eindigt op een sleutel die is opgebouwd uit de eigen identificatiecode van de zorglocatie, zodat een pagina bij de bron kan worden teruggevonden en gecontroleerd:"
+			],
+			"list": [
+				"/nl/zorglocatie/voorbeeldapotheek-a990000000001: een apotheek en haar KvK-vestigingsnummer, zoals het register van de Inspectie dat vermeldt (990000000001).",
+				"/nl/zorglocatie/voorbeeld-ziekenhuis-z990101: een ziekenhuislocatie en haar nummer in de database van het RIVM (990101).",
+				"/nl/zorglocatie/ziekenhuisapotheek-voorbeeld-x3fa9c01b2e: een apotheek die het register zonder vestigingsnummer vermeldt, met een sleutel die is afgeleid van haar adres en naam.",
+				"Het nummer van een persoon (BIG, BSN) wordt nooit gebruikt."
+			]
+		},
+		"correct": {
+			"heading": "Een fout corrigeren",
+			"body": [
+				"De pagina’s herhalen de lijsten: een blijvende correctie wordt bij de bron aangebracht, en de pagina volgt bij de volgende import.",
+				"Gebruik voor al het andere het formulier: wij controleren elke melding."
+			],
+			"list": [
+				"Een apotheker meldt een wijziging van vestiging, naam of adres van de apotheek aan de Inspectie Gezondheidszorg en Jeugd, die haar register bijwerkt.",
+				"Een ziekenhuis meldt een wijziging van locatie aan het RIVM (VZinfo.nl), dat zijn lijst eenmaal per jaar bijwerkt."
+			],
+			"formTitle": "Een fout melden",
+			"formBody": "Vermeld het adres van de pagina en wat er niet klopt."
+		},
+		"remove": {
+			"heading": "Een pagina laten verwijderen",
+			"body": [
+				"Iedereen op wie een pagina betrekking heeft, kan op elk moment en zonder opgaaf van redenen bezwaar maken tegen de publicatie ervan (artikel 21 AVG). Een niet-geclaimde pagina wordt verborgen zodra het verzoek binnenkomt en na een korte controle verwijderd; zij komt nooit terug met de bijwerkingen van de lijsten. Een geclaimde pagina wordt door de beheerder verwijderd, vanuit de eigen omgeving."
+			],
+			"formTitle": "Verwijdering van een pagina aanvragen",
+			"formBody": "Vermeld het adres van de pagina en een e-mailadres waarop wij u kunnen antwoorden."
+		}
+	}
+}

@@ -914,3 +914,58 @@ describe("Malta's pages", () => {
 		expect(openDataSourcesOf("MT", [])).toEqual([]);
 	});
 });
+
+describe("the Netherlands' pages", () => {
+	it("serve the Dutch listings, without booking or French insurance facts", () => {
+		expect(isMarketListingSlug("nl-NL", "apotheek")).toBe(true);
+		expect(isMarketListingSlug("nl-NL", "ziekenhuis")).toBe(true);
+		expect(isMarketListingSlug("nl-NL", "buitenpolikliniek")).toBe(true);
+		expect(isMarketListingSlug("nl-NL", "apotheken")).toBe(false);
+		expect(isMarketListingSlug("nl-NL", "zorglocatie")).toBe(false);
+		expect(isMarketListingSlug("de-DE", "apotheek")).toBe(false);
+		expect(showsBillingFacts("nl-NL")).toBe(false);
+		expect(marketBooks("nl-NL")).toBe(false);
+		expect(professionSlugOf("NL_PHARMACY")).toBe("apotheek");
+	});
+
+	it("check province slugs and label places by name", () => {
+		expect(isDepartmentSlug("noord-holland", "NL")).toBe(true);
+		expect(isDepartmentSlug("27", "NL")).toBe(false);
+		expect(
+			placeLabel(
+				{ kind: "commune", code: "0518", name: "’s-Gravenhage", departmentCode: "28" },
+				"NL",
+			),
+		).toBe("’s-Gravenhage");
+	});
+
+	it("write Dutch addresses street, then postcode and town", () => {
+		const site = {
+			addressLine: "Voorbeeldstraat 12",
+			addressComplement: null,
+			postcode: "1012 AB",
+			placeName: "Amsterdam",
+		};
+		expect(addressLines(site, "NL")).toEqual(["Voorbeeldstraat 12", "1012 AB Amsterdam"]);
+		// The town the BAG names (woonplaats), not the municipality the page is listed in.
+		expect(
+			addressLines(
+				{ ...site, postcode: "3221 LM", placeName: "Voorne aan Zee", locality: "Hellevoetsluis" },
+				"NL",
+			),
+		).toEqual(["Voorbeeldstraat 12", "3221 LM Hellevoetsluis"]);
+		expect(formatPhone("+31201234567")).toBe("020 123 4567");
+	});
+
+	it("credit the list of the page, CBS and the BAG on every page", () => {
+		const pharmacy = openDataSourcesOf("NL", [{ source: "nl-igj-apotheken", site: null }]);
+		expect(pharmacy.map((source) => source.attribution)).toEqual([
+			"Register van gevestigde apothekers: Inspectie Gezondheidszorg en Jeugd (IGJ), CC0 1.0; bewerkt door Apercura",
+			"Provincies en gemeenten: Bron: CBS, CC BY 4.0",
+			"Adressen en ligging: BAG, Kadaster, via PDOK Locatieserver, CC0 1.0",
+		]);
+		const hospital = openDataSourcesOf("NL", [{ source: "nl-rivm-ziekenhuizen", site: null }]);
+		expect(hospital[0]?.attribution).toBe("Bron: VZinfo.nl, RIVM");
+		expect(openDataSourcesOf("NL", [])).toEqual([]);
+	});
+});
