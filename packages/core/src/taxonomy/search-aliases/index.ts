@@ -1,4 +1,5 @@
 import { AT_SEARCH_ALIASES } from "./at";
+import { BE_SEARCH_ALIASES } from "./be";
 import { CH_SEARCH_ALIASES } from "./ch";
 import { CY_SEARCH_ALIASES } from "./cy";
 import { CZ_SEARCH_ALIASES } from "./cz";
@@ -24,6 +25,7 @@ import type { SearchAliasTable } from "./types";
 export * from "./types";
 export {
 	AT_SEARCH_ALIASES,
+	BE_SEARCH_ALIASES,
 	CH_SEARCH_ALIASES,
 	CY_SEARCH_ALIASES,
 	CZ_SEARCH_ALIASES,
@@ -69,7 +71,8 @@ export const SEARCH_ALIASES: Readonly<
 		| "LV"
 		| "SE"
 		| "MT"
-		| "NL",
+		| "NL"
+		| "BE",
 		SearchAliasTable
 	>
 > = {
@@ -94,4 +97,5 @@ export const SEARCH_ALIASES: Readonly<
 	SE: SE_SEARCH_ALIASES,
 	MT: MT_SEARCH_ALIASES,
 	NL: NL_SEARCH_ALIASES,
+	BE: BE_SEARCH_ALIASES,
 };

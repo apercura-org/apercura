@@ -49,6 +49,10 @@ export const FACILITY_KIND_WORDS: Readonly<Record<SearchAliasLanguage, readonly 
 		"cantonal",
 		"ehpad",
 		"ems",
+		"repos",
+		"residence",
+		"mr",
+		"mrs",
 	],
 	en: [
 		"hospital",
@@ -237,6 +241,15 @@ export const FACILITY_KIND_WORDS: Readonly<Record<SearchAliasLanguage, readonly 
 		"locatie",
 		"stichting",
 		"zorggroep",
+		"woonzorgcentrum",
+		"wzc",
+		"rusthuis",
+		"campus",
+		"az",
+		"uz",
+		"psychiatrisch",
+		"cgg",
+		"thuisverpleging",
 	],
 };
 
