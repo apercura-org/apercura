@@ -2868,9 +2868,9 @@ listed.
 ### What is kept, and why
 
 Read from the establishments' file, by header name: organisation number, name,
-main industry code and its description, location address (street lines,
-postcode, post town, municipality number, country), closure date, owner, and
-the `telefon` number. Never read: e-mails, mobile numbers (`mobil`, often a
+main industry code and its description, auxiliary unit code (whether it is set),
+location address (street lines, postcode, post town, municipality number,
+country), closure date, owner, and the `telefon` number. Never read: e-mails, mobile numbers (`mobil`, often a
 person's), websites, postal addresses, staff numbers, registration dates. From
 the entities' file, for the owners of the establishments read: name, legal form,
 and whether it is bankrupt or being wound up.
@@ -2878,15 +2878,25 @@ and whether it is bankrupt or being wound up.
 The industry codes read (SN2025, Statistics Norway's NACE) and the listing each
 gives:
 
-| Code                   | Description                                                               | Listing (`/no/…`)                                  |
-| ---------------------- | ------------------------------------------------------------------------- | -------------------------------------------------- |
-| 86.101                 | Somatiske sykehustjenester                                                | `sykehus`                                          |
-| 86.102, 86.103, 86.104 | Psychiatric hospitals (adults, children), specialised addiction treatment | `psykisk-helsevern`                                |
-| 86.210                 | Allmennlegetjenester                                                      | `legekontorer`; `legevakter` when named a legevakt |
-| 86.221, 86.222         | Specialist medical practice, psychiatric practice                         | `legespesialister`                                 |
-| 86.230                 | Tannlegetjenester                                                         | `tannklinikker`                                    |
-| 87.102                 | Sykehjemstjenester                                                        | `sykehjem`                                         |
-| 47.730                 | Detaljhandel med apotekvarer                                              | `apotek`                                           |
+| Code                   | Description                                                               | Listing (`/no/…`)                                                        |
+| ---------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 86.101                 | Somatiske sykehustjenester                                                | `sykehus`; `legevakter` when named a legevakt                            |
+| 86.102, 86.103, 86.104 | Psychiatric hospitals (adults, children), specialised addiction treatment | `psykisk-helsevern`                                                      |
+| 86.210                 | Allmennlegetjenester                                                      | `legekontorer`; `legevakter` when named a legevakt, `legeakt`, `Akutten` |
+| 86.221, 86.222         | Specialist medical practice, psychiatric practice                         | `legespesialister`                                                       |
+| 86.230                 | Tannlegetjenester                                                         | `tannklinikker`                                                          |
+| 87.102                 | Sykehjemstjenester                                                        | `sykehjem`                                                               |
+| 47.730                 | Detaljhandel med apotekvarer                                              | `apotek`                                                                 |
+
+A **legevakt** (`noKindOf`, `packages/core/src/taxonomy/no.ts`) is an
+establishment named one under the GP code or under the hospital code, whoever
+runs it: a municipality (`Legevakten i Oslo`), an inter-municipal company, or a
+health trust (`Oslo universitetssykehus HF Oslo legevakt`, 86.101). The
+register's misspelling `legeakt` counts (`Kongsvinger kommune Glåmdal
+interkommunal legeakt`), and so does a GP code's unit named `Akutten` (`Harstad
+kommune - Akutten`, Harstad's inter-municipal legevakt); never a dental
+(`Tannlegevakt`) or psychiatric one (`Psykiatrisk legevakt`, mental health
+care), nor a pharmacy at a legevakt.
 
 Physiotherapy (86.950), psychologists (86.930), ambulances, health stations and
 the other codes are not read yet (ROADMAP.md): they are mostly sole
@@ -2910,7 +2920,18 @@ counts each reason):
    **patient hotel**, or the **prison health service** (`Fengselshelsetjenesten`,
    a prison's dental clinic or psychiatric outpatient clinic: inmates only); a
    dental code's **dental laboratory** (`Tannteknikk`, `Dentallaboratorium`,
-   `Tannproteser`) is no clinic either;
+   `Tannproteser`) is no clinic either; nor a health trust's **administrative
+   unit** (`Administrativ enhet`), **emergency call centre** (`AMK-sentral`),
+   **research unit** (`E-helseforskning`, `Forskning og undervisning`; a street
+   such as `Forskningsveien` is no research unit) or laboratory quality service
+   (`Noklus`); and an establishment the register marks as an **auxiliary unit**
+   (`hjelpeenhetskode`: a head office, office services, a canteen, IT, serving
+   its owner's other units: `Finnmarkssykehuset HF Administrativ enhet
+   Kirkenes`, `Helse Midt-Norge RHF Helseplattformen`, `Apotek 1 Gruppen
+   servicekontor`, `Nordlandssykehuset HF Foretaksstab/støttestjenester`) is
+   kept only when its name names a place of care, its health trust's hospital
+   name aside (`auxiliary-unit`; `Vatne legekontor` registered its own office as
+   one);
 5. its name is **not a person's practice** (`named-after-a-person`): a word
    naming a profession or a title on its own (`Lege Ola Nordmann AS`,
    `Dr. Hansen AS`, `Øyelege Kari Nordmann AS`, `Oralkirurg Kari Nordmann AS`,
@@ -3033,6 +3054,25 @@ lists 10 dental units instead of 6), and 119 units are left out: 70 kitchens, ca
 services, 15 allocation, service and training offices (the emergency network operator among
 them), 27 units of the prison health service and 7 patient hotels. The second run that misses
 them removes their pages, which the 1% breaker blocks: approve it.
+
+**Re-measured (files of 1 December 2026, #281).** 6,027 establishments kept (6,067 before).
+Three change kind, to emergency clinic: Oslo universitetssykehus HF Oslo legevakt (was a
+hospital), Kongsvinger kommune Glåmdal interkommunal legeakt and Harstad kommune - Akutten (were
+GP offices). 40 units are left out: 8 by name (Finnmarkssykehuset's three administrative units,
+two AMK centres, two research units, Noklus) and 32 more as auxiliary units (head offices, a
+health trust's staff and support units, office services, canteens, allocation teams, IT, a
+laboratory). Hospitals fall from 182 to 168, emergency clinics rise from 107 to 110.
+
+**Legevakter against the national register.** NKLM's list of legevakter
+(`Oversikt over legevakter i Norge`, Nasjonalt legevaktregister, 166 on 1 January 2026; no
+licence is stated, so it is read to measure and never imported) against the register's files:
+89 of the 166 have a legevakt page in one of their host municipalities (87 before #281). Of the
+77 left, 57 have no establishment of their own in the register: the host municipality runs the
+legevakt from its GP office, which is listed as a GP office (`Ål kommune legekontoret`,
+Helsetunvegen 17, is Hallingdal legevakt's address), or from a hospital. The other 20 exist in
+the register only as doctors' sole proprietorships named after a legevakt (`Røros legevakt`,
+owned by an `ENK`), which name a person and are never listed. Neither can be told from the
+register without listing GP offices or people as legevakter.
 
 ### Local development
 

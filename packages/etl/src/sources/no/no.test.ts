@@ -21,6 +21,7 @@ const candidate = (name: string, kind: string, ownerForm: string | null = "AS") 
 	name,
 	kind,
 	ownerForm,
+	auxiliary: false,
 	closed: false,
 	ownerWindingUp: false,
 	hasAddress: true,
@@ -106,6 +107,55 @@ describe("what the Norwegian import keeps", () => {
 		).toBeNull();
 	});
 
+	it("leaves out a health trust's administrative, call-centre and research units (#281)", () => {
+		// Real names of the register, listed as hospitals until #281.
+		for (const name of [
+			"FINNMARKSSYKEHUSET HF ADMINISTRATIV ENHET KIRKENES",
+			"FINNMARKSSYKEHUSET HF ADMINISTRATIV ENHET ALTA",
+			"VESTRE VIKEN HF AMK-SENTRAL",
+			"FINNMARKSSYKEHUSET HF AMK FINNMARKSSYKEHUSET (AKUTTMEDISI",
+			"UNIVERSITETSSYKEHUSET NORD-NORGE HF NASJONALT SENTER FOR E-HELSEFORSKNING",
+			"HARALDSPLASS DIAKONALE SYKEHUS AS AVD NOKLUS",
+		]) {
+			expect(exclusionOf(candidate(name, "NO_HOSPITAL", "SÆR")), name).toBe("not-a-place-of-care");
+		}
+		// A street is no research unit.
+		expect(
+			exclusionOf(
+				candidate("OSLO UNIVERSITETSSYKEHUS HF FORSKNINGSVEIEN - SOMATIKK", "NO_HOSPITAL", "SÆR"),
+			),
+		).toBeNull();
+	});
+
+	it("leaves out the register's auxiliary units unless they name a place of care (#281)", () => {
+		const auxiliary = (name: string, kind: string, ownerForm: string) => ({
+			...candidate(name, kind, ownerForm),
+			auxiliary: true,
+		});
+		// Real auxiliary units (hjelpeenhetskode 70.100, 82.100, 56.220, 62.100) kept until #281.
+		for (const [name, kind, form] of [
+			["HELSE MIDT-NORGE RHF HELSEPLATTFORMEN", "NO_HOSPITAL", "SÆR"],
+			// The health trust's hospital name is no place of care of the unit's own.
+			["NORDLANDSSYKEHUSET HF FORETAKSSTAB/STØTTESTJENESTER -NLSH", "NO_HOSPITAL", "SÆR"],
+			["ST OLAVS HOSPITAL HF ENHETER I PROFESSOR BROCHS GATE", "NO_HOSPITAL", "SÆR"],
+			["LOVISENBERG DRIFTSTJENESTER AS", "NO_HOSPITAL", "AS"],
+			["APOTEK 1 GRUPPEN SERVICEKONTOR", "NO_PHARMACY", "AS"],
+			["Q-APOTEKENE AS", "NO_PHARMACY", "AS"],
+			["ODONTIA GRUPPEN AS", "NO_DENTAL", "AS"],
+			["GJØVIK KOMMUNE FORPLEININGSTJENESTEN", "NO_NURSING_HOME", "ORGL"],
+			["NESODDEN KOMMUNE TILDELINGSTEAM", "NO_NURSING_HOME", "ORGL"],
+			["KRISTIANSAND KOMMUNE KOMMUNALE AKUTTMEDISINSKE TJENESTER", "NO_GP", "ORGL"],
+		] as const) {
+			expect(exclusionOf(auxiliary(name, kind, form)), name).toBe("auxiliary-unit");
+		}
+		// A practice that registered its own office as auxiliary stays.
+		expect(exclusionOf(auxiliary("VATNE LEGEKONTOR", "NO_GP", "ORGL"))).toBeNull();
+		// The same name without the auxiliary code is kept.
+		expect(
+			exclusionOf(candidate("GJØVIK KOMMUNE FORPLEININGSTJENESTEN", "NO_NURSING_HOME", "ORGL")),
+		).toBeNull();
+	});
+
 	it("keeps dental clinics by what dental clinics are called, never a dentist's own name", () => {
 		for (const name of [
 			"ORIS DENTAL AS AVD 171",
@@ -188,10 +238,10 @@ describe("the Norwegian files", () => {
 	it("read the register's establishments and their owners from the fixtures", async () => {
 		const dir = fixtures();
 		const result = await parseBrreg(join(dir, "underenheter.csv.gz"), join(dir, "enheter.csv.gz"));
-		expect(result.lines).toBe(163);
+		expect(result.lines).toBe(165);
 		expect(result.entityLines).toBe(157);
-		expect(result.candidates).toBe(162);
-		expect(result.rows).toHaveLength(153);
+		expect(result.candidates).toBe(164);
+		expect(result.rows).toHaveLength(154);
 		expect(result.quarantined).toEqual([]);
 		expect(result.counters).toEqual({ sharedPhones: 4, invalidPhones: 0, careOfLines: 1 });
 		const hospital = result.rows.find((row) => row.nationalId === NO_KEYS.hospital);
@@ -217,9 +267,15 @@ describe("the Norwegian files", () => {
 			NO_KEYS.namedAfterDoctor,
 			NO_KEYS.physiotherapy,
 			NO_KEYS.kitchen,
+			NO_KEYS.auxiliary,
 		]) {
 			expect(result.rows.some((row) => row.nationalId === key)).toBe(false);
 		}
+		expect(result.skipped["auxiliary-unit"]).toBe(1);
+		// A health trust's legevakt, under the hospital code, is a legevakt (#281).
+		expect(
+			result.rows.find((row) => row.nationalId === NO_KEYS.trustLegevakt)?.professionCode,
+		).toBe("NO_EMERGENCY");
 		// A dental chain's branch and "Tannhuset": dental clinics without "tannlege" in their name.
 		for (const key of [NO_KEYS.dentalChain, NO_KEYS.tannhuset]) {
 			expect(result.rows.find((row) => row.nationalId === key)?.professionCode).toBe("NO_DENTAL");

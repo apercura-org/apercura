@@ -11,8 +11,9 @@
  * or a public body. The establishments registered under a code the market lists are read, then
  * their owners from the entities' file, then `filters.ts` keeps the places of care. Read from
  * each record and nothing more: name, location address (street lines, postcode, post town,
- * municipality, country), industry code and description, closure date and the `telefon`
- * number; of the owner its name, legal form and whether it is bankrupt or being wound up.
+ * municipality, country), industry code and description, auxiliary unit code
+ * (`hjelpeenhetskode`, set on a unit that serves its owner: a head office, office services, a
+ * canteen), closure date and the `telefon` number; of the owner its name, legal form and whether it is bankrupt or being wound up.
  * E-mails, mobile numbers (`mobil`, often a person's), websites, postal addresses, staff
  * numbers and registration dates are never read.
  */
@@ -42,6 +43,7 @@ const ESTABLISHMENT_COLUMNS = {
 	name: "navn",
 	industry: "naeringskode1.kode",
 	industryLabel: "naeringskode1.beskrivelse",
+	auxiliary: "hjelpeenhetskode.kode",
 	phone: "telefon",
 	street: "beliggenhetsadresse.adresse",
 	postTown: "beliggenhetsadresse.poststed",
@@ -75,6 +77,7 @@ type Pending = {
 	kind: string;
 	industry: string;
 	industryLabel: string;
+	auxiliary: boolean;
 	phone: string;
 	street: string;
 	postTown: string;
@@ -144,6 +147,7 @@ export async function parseBrreg(
 			kind,
 			industry,
 			industryLabel: clean(fields[at.industryLabel]),
+			auxiliary: clean(fields[at.auxiliary]) !== "",
 			phone: clean(fields[at.phone]),
 			street: fields[at.street] ?? "",
 			postTown: clean(fields[at.postTown]),
@@ -175,6 +179,7 @@ export async function parseBrreg(
 		const reason = exclusionOf({
 			name: row.rawName,
 			kind: row.kind,
+			auxiliary: row.auxiliary,
 			ownerForm: owner?.form ?? null,
 			closed: row.closed,
 			ownerWindingUp: owner?.windingUp ?? false,

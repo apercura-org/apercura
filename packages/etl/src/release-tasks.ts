@@ -318,4 +318,28 @@ export const RELEASE_TASKS: readonly ReleaseTask[] = [
 		after: ["279-se-reimport-1"],
 		approve: { maxUnpublished: 0.05, sameFiles: true },
 	},
+	// #281: Norway's legevakter and administrative units. The first run changes three kinds (3 of
+	// 6,065 pages) and counts 40 units missing once; the second removes them (40 of 6,065 indexable
+	// pages, 0.66%, under the 1% breaker on the files of 1 December 2026). The bound, about twice
+	// that, covers a week of the register's own churn on top. Robust to a scheduled run having done
+	// the first one already.
+	{
+		id: "281-no-reimport-1",
+		command: "etl:no",
+		args: ["--force"],
+		reason:
+			"#281: legevakter run by a health trust, misspelt or named Akutten; auxiliary and administrative units left out, first run (3 kinds change)",
+		markets: ["NO"],
+		approve: { maxUnpublished: 0.015 },
+	},
+	{
+		id: "281-no-reimport-2",
+		command: "etl:no",
+		args: ["--force"],
+		reason:
+			"#281: second run, removes the 40 auxiliary, administrative and research units (40 of 6,065 indexable pages, 0.66%)",
+		markets: ["NO"],
+		after: ["281-no-reimport-1"],
+		approve: { maxUnpublished: 0.015 },
+	},
 ];
