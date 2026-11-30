@@ -16,6 +16,7 @@ const MENTAL_HEALTH = `/fi/toimipiste/esimerkkilan-mielenterveyskeskus-${key(3)}
 const HEALTH_CENTRE = `/fi/toimipiste/esimerkkilan-terveysasema-1-${key(100)}`;
 const DENTAL = `/fi/toimipiste/esimerkkilan-hammashoitola-1-${key(200)}`;
 const CHILD_HEALTH = `/fi/toimipiste/esimerkkipolun-neuvola-1-${key(300)}`;
+const IVALO_LABORATORY = `/fi/toimipiste/esimerkkilan-laboratorio-${key(5)}`;
 const TAMPERE_HEALTH_CENTRES = "/fi/terveysasemat/pirkanmaan-hyvinvointialue/tampere";
 
 test.use({ locale: "fi-FI" });
@@ -127,6 +128,26 @@ test("a listing of a municipality lists its locations, under its wellbeing servi
 	expect(await robotsOf(page)).toBe("index, follow");
 	await page.goto("/fi/terveysasemat/pirkanmaan-hyvinvointialue");
 	await expect(page.getByRole("heading", { level: 1 })).toContainText("Pirkanmaan hyvinvointialue");
+});
+
+test("an address prints its post office, not its municipality, everywhere (#278)", async ({
+	page,
+}) => {
+	// Ivalo, in Inari: the page, its JSON-LD, the listing's card and the search's.
+	await page.goto(IVALO_LABORATORY);
+	await expect(page.getByText("99800 Ivalo").first()).toBeVisible();
+	await expect(page.getByText("99800 Inari")).toHaveCount(0);
+	const address = (await graphOf(page)).find((item) => item.address)?.address;
+	expect(address).toMatchObject({ postalCode: "99800", addressLocality: "Ivalo" });
+	await page.goto("/fi/laboratoriot-ja-kuvantaminen/lapin-hyvinvointialue/inari");
+	await expect(page.getByText(/99800 Ivalo/).first()).toBeVisible();
+	await expect(page.getByText(/99800 Inari/)).toHaveCount(0);
+	await page.goto("/fi/haku?quoi=Esimerkkil%C3%A4n+laboratorio");
+	await expect(page.getByText(/99800 Ivalo/).first()).toBeVisible();
+	await expect(page.getByText(/99800 Inari/)).toHaveCount(0);
+	// Tampere's post office is its municipality: unchanged.
+	await page.goto(HOSPITAL);
+	await expect(page.getByText(/33520 Tampere/).first()).toBeVisible();
 });
 
 test("Helsinki, which organises its own care, has its department's page only", async ({ page }) => {

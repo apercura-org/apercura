@@ -119,10 +119,9 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 						coalesce(s.geo_address_line, s.address_line) AS address_line, s.postcode,
 						-- Without a registry phone, the practitioner's Ameli phone at that address (#290).
 						coalesce(s.phone, a.ameli_phone) AS phone, s.slug AS establishment_slug,
-						-- A Slovenian address's town line is its post office, a Croatian one its settlement,
-						-- not its municipality.
-						CASE WHEN s.country_code IN ('SI', 'HR') THEN coalesce(s.commune_label, pl.name)
-							ELSE pl.name END AS place_name
+						-- The town the address writes, as the page prints it (a post office, a settlement, a
+						-- woonplaats, a post town), else its municipality.
+						directory.address_town(s.country_code, s.commune_label, pl.name) AS place_name
 					FROM directory.practitioners p
 					JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
 						AND NOT a.hidden AND a.practice_kind IN ('office', 'health_center', 'hospital')

@@ -894,22 +894,24 @@ another name is read only where no place of the market bears the name typed
 (Kinsale the town, never Cork's locality of that name). The suggestions print the
 name typed, with the place it belongs to ("Tallaght · Dublin · County Dublin").
 
-| Source (`source`) | Markets                | What it gives                                                                                                                                              | Written by                                                                     |
-| ----------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `ie-places`       | IE                     | the gazetteer's localities inside each census town (Tallaght, Blanchardstown, Ballincollig), their Irish names, and `IE_MANUAL_ALIASES` (Douglas, Newpark) | `etl:places --country ie` (and backfilled by 0040 from `place_lookup.aliases`) |
-| `fi-places`       | FI                     | Statistics Finland's Swedish names of the municipalities (Vasa, Helsingfors, Åbo, Mariehamn), CC BY 4.0, already credited                                  | `etl:places --country fi` (and a first `etl:fi`)                               |
-| `geonames`        | SE, FI, EE, LV, LT, CY | GeoNames' populated places (seats, or 500 inhabitants and more) and their alternate names in the catalogs' languages and Russian, Ukrainian and Belarusian | `etl:place-names --country <cc>`                                               |
+| Source (`source`) | Markets                            | What it gives                                                                                                                                              | Written by                                                                     |
+| ----------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `ie-places`       | IE                                 | the gazetteer's localities inside each census town (Tallaght, Blanchardstown, Ballincollig), their Irish names, and `IE_MANUAL_ALIASES` (Douglas, Newpark) | `etl:places --country ie` (and backfilled by 0040 from `place_lookup.aliases`) |
+| `fi-places`       | FI                                 | Statistics Finland's Swedish names of the municipalities (Vasa, Helsingfors, Åbo, Mariehamn), CC BY 4.0, already credited                                  | `etl:places --country fi` (and a first `etl:fi`)                               |
+| `geonames`        | SE, FI, EE, LV, LT, CY, NL, BE, NO | GeoNames' populated places (seats, or 500 inhabitants and more) and their alternate names in the catalogs' languages and Russian, Ukrainian and Belarusian | `etl:place-names --country <cc>`                                               |
 
 GeoNames (`https://download.geonames.org/export/dump/<CC>.zip` and
 `.../alternatenames/<CC>.zip`) is published under **CC BY 4.0**; it is credited
 "GeoNames, geonames.org (CC BY 4.0)" with a link in the sources of the data
-pages and the privacy pages of the six markets, in every catalog. Historic names,
+pages and the privacy pages of the markets it is read for, in every catalog. Historic names,
 codes (IATA, UN/LOCODE), links and postal codes are left out. A locality is given
 to (`packages/etl/src/sources/geonames/place-names.ts`):
 
-- **SE, FI**: the municipality of its administrative code (the second-level code
-  is Sweden's `kommunkod`, the third-level code Finland's municipality code):
-  Visby → Gotland, Mölnlycke → Härryda, Södermalm → Stockholm, Ivalo → Inari;
+- **SE, FI, NO**: the municipality of its administrative code (the second-level
+  code is Sweden's `kommunkod` and Norway's `kommunenummer`, the third-level code
+  Finland's municipality code): Visby → Gotland, Mölnlycke → Härryda, Södermalm →
+  Stockholm, Ivalo → Inari, Jessheim → Ullensaker, Kirkenes → Sør-Varanger,
+  Sandvika → Bærum;
 - **EE, LV, LT, CY**: the nearest place within 25 km bearing one of its names
   (Narva linn for Narva, whose names include Нарва; Rīga for Riga; Λεμεσός for
   Limassol); **CY** else its district by its first-level code (Famagusta, outside
@@ -925,7 +927,7 @@ names (only current places are found).
 ```sh
 bun run db:migrate                              # 0040: the table, its indexes, two functions; copies Ireland's names
 bun run etl:places --country fi                 # Statistics Finland's Swedish names
-bun run etl:place-names --country se,fi,ee,lv,lt,cy   # GeoNames (a few MB per market), after each market's places
+bun run etl:place-names --country se,fi,ee,lv,lt,cy,no   # GeoNames (a few MB per market), after each market's places
 bun run etl:places --country ie                 # only for Kilkenny's Newpark (IE_MANUAL_ALIASES), then etl:ie
 bun run etl:ie                                  # re-places the nursing homes (Ballyraggett, Newpark)
 ```
@@ -943,7 +945,7 @@ Ballyragget, keys of five letters or more, one town only), and Newpark, a suburb
 inside Kilkenny's built-up area with no gazetteer point, is one of Kilkenny's
 other names.
 
-What this leaves out: GeoNames is read for the six markets above only; the other
+What this leaves out: GeoNames is read for the markets above only; the other
 markets' localities (the UK's suburbs outside OS Open Names' towns, Germany's
 Ortsteile) would take a rule of their own per market. A locality GeoNames counts
 under 500 inhabitants (and that seats no division) is not read.
@@ -3380,6 +3382,25 @@ at the municipality's point (`'city'`, `'centroid'`). The address prints the
 street, then the postcode and the post town (`2050 Jessheim`). No geocoder is
 called.
 
+The post town is the register's `poststed` (re-cased, stored as
+`sites.commune_label`), which is often not the municipality the page is listed
+in (Jessheim in Ullensaker, Kirkenes in Sør-Varanger, Sandvika in Bærum).
+Migration `0049_own_town_lines` adds it to Norway's, Sweden's and Finland's
+pages as `locality`, as `0033`, `0041` and `0042` do for Slovenia, Croatia and
+the Netherlands, where it is not the municipality's name (so a page whose address
+reads the same, in Oslo or Bergen, is not rewritten): the page, the listing
+cards, the search results and the JSON-LD `addressLocality` read the same town
+(`directory.writes_own_town` lists the markets, `directory.address_town` gives
+the town, `OWN_TOWN_MARKETS` in `apps/web/src/lib/practitioner-view.ts` is the
+same list). France is not listed: its commune label is the commune, the post
+town anyway.
+
+The search finds a town that is no municipality by GeoNames' other names
+(`etl:place-names --country no`, see "Cities that are a region, and the places'
+other names" above): Jessheim finds Ullensaker, Kirkenes Sør-Varanger. A name
+typed whole ranks first in the suggestions, whether it is a place's own or
+another of its names, so "Kirkenes" suggests Sør-Varanger before Birkenes.
+
 ### Guards
 
 On the source (`checkNoSource`): quarantine within 1% of the establishments
@@ -3863,7 +3884,10 @@ are its qualifications (`source = 'palvelu'`, the catalogue's words), its
 organiser too (`jarjestaja`). The phone is the first number the catalogue
 publishes: often a county's booking or advice line shared by its health centres,
 a public service number, kept. Names are the Finnish ones, else the Swedish; a
-post office in capitals is re-cased (`LAPUA` → `Lapua`).
+post office in capitals is re-cased (`LAPUA` → `Lapua`). The address prints its
+post office (`99800 Ivalo`, `22100 Mariehamn`), not the municipality the page is
+listed in (Inari, Maarianhamina), on the page, the cards, the search results and
+in JSON-LD (migration `0049_own_town_lines`, as for Norway).
 
 ### Places and precision
 
@@ -4924,7 +4948,10 @@ municipality, has the county's page only, like Paris.
 - A pharmacy is placed in the municipality its row names (`Kommun`, compared
   without case or spaces; the `Län` column's spellings vary, so the county comes
   from the municipality's code) and located at the municipality's point (`city`
-  precision: no map pin, distances approximate). Lantmäteriet's address points
+  precision: no map pin, distances approximate). Its address prints its post
+  town (`Ort`: `621 45 Visby`, `980 10 Vittangi`, `837 31 Järpen`), not the
+  municipality (Gotland, Kiruna, Åre), on the page, the cards and in JSON-LD
+  (migration `0049_own_town_lines`, as for Norway). Lantmäteriet's address points
   (Belägenhetsadress, CC BY 4.0) are ordered through Geotorget under extra terms:
   a follow-up ([`docs/data-requests/se.md`](./data-requests/se.md)).
 - A health centre is located at its own point (`address` precision, map pin;

@@ -74,7 +74,7 @@ Usage: apercura <command> [arguments]
   etl:place-names [flags]
                          Import the other names of a market's places from GeoNames (CC BY
                          4.0), which the search finds them by: --country se, fi, ee, lv, lt,
-                         cy, nl or be (several, comma separated), after the market's places
+                         cy, nl, be or no (several, comma separated), after the market's places
   etl:outbox             Send the pending cache tags to the app
   etl:release-tasks [--list]
                          Run the release tasks still pending: the one-off data operations a

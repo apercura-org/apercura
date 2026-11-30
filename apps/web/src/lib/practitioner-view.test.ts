@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 import type { SitePayload } from "~/server/queries/types";
-import { actionPlan, formatPhone, placeStep, type SiteView } from "./practitioner-view";
+import {
+	actionPlan,
+	addressLines,
+	formatPhone,
+	localityOf,
+	OWN_TOWN_MARKETS,
+	ownTown,
+	placeStep,
+	type SiteView,
+} from "./practitioner-view";
+import { postalAddress } from "./structured-data";
 
 let nextId = 1;
 
@@ -104,5 +114,63 @@ describe("actionPlan", () => {
 		expect(actionPlan([locum])).toEqual({ kind: "locum", site: locum });
 		const later = place("locum");
 		expect(actionPlan([place("office"), later])).toEqual({ kind: "locum", site: later });
+	});
+});
+
+describe("the town an address writes (#278)", () => {
+	/** A site whose own town (`locality`) is not the municipality it is listed in. */
+	const site = (postcode: string, placeName: string, locality: string | null) => ({
+		addressLine: "Eksempelveien 1",
+		addressComplement: null,
+		postcode,
+		placeName,
+		locality,
+	});
+	/** The JSON-LD address the page writes for a site, as the practitioner page builds it. */
+	const jsonLdLocality = (value: ReturnType<typeof site>, country: string) =>
+		postalAddress({
+			...value,
+			placeName: ownTown(value, country) ?? localityOf(value.placeName, country),
+			country,
+		}).addressLocality;
+
+	const CASES: [string, ReturnType<typeof site>, string, string][] = [
+		["NO", site("9901", "Sør-Varanger", "Kirkenes"), "9901 Kirkenes", "Kirkenes"],
+		["NO", site("2050", "Ullensaker", "Jessheim"), "2050 Jessheim", "Jessheim"],
+		["SE", site("621 45", "Gotland", "Visby"), "621 45 Visby", "Visby"],
+		["SE", site("980 10", "Kiruna", "Vittangi"), "980 10 Vittangi", "Vittangi"],
+		["FI", site("99800", "Inari", "Ivalo"), "99800 Ivalo", "Ivalo"],
+		["NL", site("8601 ZK", "Súdwest-Fryslân", "Sneek"), "8601 ZK Sneek", "Sneek"],
+		["SI", site("3211", "Celje", "Škofja vas"), "3211 Škofja vas", "Škofja vas"],
+	];
+	for (const [country, value, line, locality] of CASES) {
+		it(`prints ${locality}, not ${value.placeName} (${country}), on the page and in JSON-LD`, () => {
+			expect(addressLines(value, country)).toEqual(["Eksempelveien 1", line]);
+			expect(jsonLdLocality(value, country)).toBe(locality);
+		});
+	}
+
+	it("falls back to the municipality when the page carries no town", () => {
+		expect(addressLines(site("9901", "Sør-Varanger", null), "NO")).toEqual([
+			"Eksempelveien 1",
+			"9901 Sør-Varanger",
+		]);
+		expect(addressLines(site("621 45", "Gotland", " "), "SE")).toEqual([
+			"Eksempelveien 1",
+			"621 45 Gotland",
+		]);
+	});
+
+	it("keeps France, and every market not listed, on its place's name", () => {
+		expect(OWN_TOWN_MARKETS.has("FR")).toBe(false);
+		const french = site("75010", "Paris 10e Arrondissement", "Ailleurs");
+		expect(addressLines(french, "FR")).toEqual([
+			"Eksempelveien 1",
+			"75010 Paris 10e Arrondissement",
+		]);
+		expect(jsonLdLocality(french, "FR")).toBe("Paris 10e Arrondissement");
+		const vienna = site("1090", "Wien-Alsergrund", "Ailleurs");
+		expect(addressLines(vienna, "AT")).toEqual(["Eksempelveien 1", "1090 Wien"]);
+		expect(jsonLdLocality(vienna, "AT")).toBe("Wien");
 	});
 });

@@ -1,8 +1,10 @@
 /**
  * The read model of a page after every migration: `directory.practitioner_page_rows` (last
- * replaced by 0042) carries a site's own town as `locality` for Slovenia (the post office, 0033),
- * Croatia (the settlement, 0041) and the Netherlands (the woonplaats, 0042), and for no other
- * market, whose payloads stay byte for byte as they were.
+ * replaced by 0049) carries a site's own town as `locality` for Slovenia (the post office, 0033),
+ * Croatia (the settlement, 0041), the Netherlands (the woonplaats, 0042), Norway, Sweden and
+ * Finland (the post town, 0049), and for no other market, whose payloads stay byte for byte as they
+ * were;
+ * `directory.address_town` gives the listings and the search results the same town.
  *
  * Opt-in: it only runs when ETL_TEST_DATABASE_URL is set (CI sets it to a throwaway database with
  * the migrations applied). Its rows are its own and are deleted afterwards.
@@ -22,6 +24,21 @@ const CASES = [
 		id: "999999990003",
 		profession: "NL_PHARMACY",
 		town: "Hellevoetsluis",
+	},
+	{ country: "NO", scheme: "NO-ORGNR", id: "999999905", profession: "NO_DENTAL", town: "Jessheim" },
+	{
+		country: "SE",
+		scheme: "SE-GLN",
+		id: "7359999999906",
+		profession: "SE_PHARMACY",
+		town: "Visby",
+	},
+	{
+		country: "FI",
+		scheme: "FI-PTV",
+		id: "fi-locality-test-7",
+		profession: "FI_HEALTH_CENTRE",
+		town: "Ivalo",
 	},
 	{ country: "FR", scheme: "RPPS", id: "19999999904", profession: "10", town: "Ailleurs" },
 ] as const;
@@ -63,7 +80,7 @@ describe.skipIf(!url)("the page read model after every migration", () => {
 		await sql.end();
 	});
 
-	it("carries the town of Slovenia's, Croatia's and the Netherlands' sites, and no other's", async () => {
+	it("carries the town of Slovenia's, Croatia's, the Netherlands', Norway's, Sweden's and Finland's sites, and no other's", async () => {
 		const rows = await sql<{ country: string; site: Record<string, unknown> | null }[]>`
 			SELECT country, payload -> 'activities' -> 0 -> 'site' AS site
 			FROM directory.practitioner_page_rows(${ids}::integer[])
@@ -72,7 +89,33 @@ describe.skipIf(!url)("the page read model after every migration", () => {
 		expect(byCountry.SI?.locality).toBe("Škofja vas");
 		expect(byCountry.HR?.locality).toBe("Veliki Zdenci");
 		expect(byCountry.NL?.locality).toBe("Hellevoetsluis");
+		expect(byCountry.NO?.locality).toBe("Jessheim");
+		expect(byCountry.SE?.locality).toBe("Visby");
+		expect(byCountry.FI?.locality).toBe("Ivalo");
 		expect(byCountry.FR).toBeTruthy();
 		expect(byCountry.FR && "locality" in byCountry.FR).toBe(false);
+	});
+
+	it("gives the listings the town the page prints: the site's own, else its place's", async () => {
+		const rows = await sql<{ country: string; town: string | null }[]>`
+			SELECT c AS country, directory.address_town(c, 'Jessheim', 'Ullensaker') AS town
+			FROM unnest(ARRAY['SI', 'HR', 'NL', 'NO', 'SE', 'FR', 'AT', 'FI', 'BE']) AS c
+		`;
+		expect(Object.fromEntries(rows.map((row) => [row.country, row.town]))).toEqual({
+			SI: "Jessheim",
+			HR: "Jessheim",
+			NL: "Jessheim",
+			NO: "Jessheim",
+			SE: "Jessheim",
+			FR: "Ullensaker",
+			AT: "Ullensaker",
+			FI: "Jessheim",
+			BE: "Ullensaker",
+		});
+		const [fallback] = await sql<{ empty: string; none: string }[]>`
+			SELECT directory.address_town('NO', '', 'Ullensaker') AS empty,
+				directory.address_town('SE', NULL, 'Gotland') AS none
+		`;
+		expect(fallback).toEqual({ empty: "Ullensaker", none: "Gotland" });
 	});
 });

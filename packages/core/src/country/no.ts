@@ -6,6 +6,7 @@ import {
 	NO_PROFESSIONS,
 	noListingSlugFor,
 } from "../taxonomy/no";
+import { geonamesSource } from "./geonames";
 import type { CountryAdapter, IdentifierScheme } from "./types";
 
 /** The Norwegian Licence for Open Government Data, version 2.0, as data.norge.no names it. */
@@ -110,6 +111,9 @@ export const norway: CountryAdapter = {
 			attribution: "Fylker og kommuner: © Kartverket, CC BY 4.0",
 			provides: ["places"],
 		},
+		// The other names of its places, which the search finds them by (`etl:place-names`): the
+		// towns that are no municipality (Jessheim, Kirkenes, Sandvika).
+		geonamesSource(CC_BY_4, CC_BY_4_URL),
 	],
 	practitionerIds: [
 		scheme(

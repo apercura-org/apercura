@@ -1,0 +1,5 @@
+91010001	9101001	ru	Йессхейм						
+91010002	9101002	no	Sannvika						
+91010003	9101004	fi	Kirkkoniemi						
+91010004	9101004	se	Girkonjárga						
+91010005	9101004	iata	KKN						

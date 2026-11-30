@@ -43,6 +43,7 @@ import {
 	actionPlan,
 	localityOf,
 	marketLabel,
+	ownTown,
 	PLACES_SHOWN,
 	siteViews,
 } from "~/lib/practitioner-view";
@@ -283,9 +284,6 @@ export default async function PractitionerPage({ params }: Props) {
 	const url = absoluteUrl(href, locale);
 
 	const slovenian = payload.country === "SI";
-	// Slovenia's, Croatia's and the Netherlands' addresses name their own town, not their
-	// municipality.
-	const ownTown = slovenian || payload.country === "HR" || payload.country === "NL";
 	const identifier = displayId(payload);
 	const {
 		sources,
@@ -412,9 +410,11 @@ export default async function PractitionerPage({ params }: Props) {
 							addressLine: marketLabel(site.site.addressLine, payload.country),
 							addressComplement: marketLabel(site.site.addressComplement, payload.country),
 							postcode: site.site.postcode,
-							placeName: ownTown
-								? (site.site.locality ?? site.site.placeName)
-								: localityOf(site.site.placeName, payload.country),
+							// The town the address writes, as printed above it: its own where the page carries
+							// one (a post town, `Kirkenes`), else its place's.
+							placeName:
+								ownTown(site.site, payload.country) ??
+								localityOf(site.site.placeName, payload.country),
 							country: payload.country,
 							coordinates: site.coordinates,
 							phone: site.phone?.e164 ?? null,

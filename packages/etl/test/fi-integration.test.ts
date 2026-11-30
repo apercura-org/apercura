@@ -244,6 +244,30 @@ describe.skipIf(!url)("etl:fi on synthetic fixtures, next to France", () => {
 		expect(await count("directory.practitioner_pages WHERE country = 'FI'")).toBe(129);
 	});
 
+	it("gives a location's page its post office, not its municipality (#278)", async () => {
+		const site = async (index: number) => {
+			const [page] = await sql<{ site: Record<string, unknown> }[]>`
+				SELECT pg.payload -> 'activities' -> 0 -> 'site' AS site
+				FROM directory.practitioner_pages pg
+				JOIN directory.practitioners p ON p.id = pg.practitioner_id
+				WHERE p.country = 'FI' AND p.national_id = ${fixtureKey(3, index)}
+			`;
+			return page?.site;
+		};
+		// Ivalo, in Inari: the page prints `99800 Ivalo` (`locality`, migration 0049); Mariehamn
+		// writes its Swedish name, the place's being Finnish (Maarianhamina).
+		expect(await site(5)).toMatchObject({
+			postcode: "99800",
+			placeName: "Inari",
+			locality: "Ivalo",
+		});
+		expect(await site(6)).toMatchObject({ placeName: "Maarianhamina", locality: "Mariehamn" });
+		// A post office that is the municipality's name adds nothing: Tampere's page is unchanged.
+		const tampere = await site(1);
+		expect(tampere?.placeName).toBe("Tampere");
+		expect(tampere && "locality" in tampere).toBe(false);
+	});
+
 	it("skips an unchanged snapshot, and a forced rerun changes nothing", async () => {
 		expect((await runFinland(base)).status).toBe("skipped");
 		const before = await snapshot("FI");

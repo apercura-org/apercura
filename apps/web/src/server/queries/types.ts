@@ -31,8 +31,11 @@ export type SitePayload = {
 	establishmentName: string | null;
 	establishmentSlug: string | null;
 	/**
-	 * Slovenia only (migration 0033): the post office of the address (`Škofja vas`), its town line,
-	 * which is often not the municipality the practice is listed in (`placeName`).
+	 * The town the address writes, which is often not the municipality the place of care is listed
+	 * in (`placeName`): a Slovenian post office (`Škofja vas`, 0033), a Croatian settlement (0041),
+	 * a Dutch woonplaats (0042), a Norwegian, Swedish or Finnish post town (`Kirkenes`, `Visby`,
+	 * `Ivalo`, 0049, only where it is not the municipality's name). Carried only by the markets
+	 * `directory.writes_own_town` lists.
 	 */
 	locality?: string | null;
 };

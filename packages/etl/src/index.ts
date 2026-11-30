@@ -165,10 +165,10 @@ Commands:
                 CC BY 4.0). Run once, then yearly.
   etl:place-names
                 Import the other names of a market's places from GeoNames (CC BY 4.0):
-                the localities inside its municipalities (Visby, Mölnlycke, Ivalo),
-                exonyms (Famagusta) and Cyrillic names (Нарва, Рига), which the search
-                finds the place by. --country se, fi, ee, lv, lt, cy or nl (several, comma
-                separated), after the market's places; --source-dir reads <CC>.txt and
+                the localities inside its municipalities (Visby, Mölnlycke, Ivalo,
+                Jessheim), exonyms (Famagusta) and Cyrillic names (Нарва, Рига), which the
+                search finds the place by. --country se, fi, ee, lv, lt, cy, nl, be or no
+                (several, comma separated), after the market's places; --source-dir reads <CC>.txt and
                 <CC>-alternatenames.txt (or .zip) instead of downloading them.
   etl:outbox    Send pending cache invalidations to the web app. --markets nl,be
                 (comma separated) first enqueues those markets' tags (market:<cc>):

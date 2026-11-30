@@ -117,6 +117,18 @@ test("a town that is not a municipality is placed in the municipality the BAG na
 	await expect(page.getByText(/3221 LM Hellevoetsluis/).first()).toBeVisible();
 	await page.goto("/nl/apotheek/zuid-holland/voorne-aan-zee");
 	await expect(page.getByRole("link", { name: /Apotheek De Proefpolder/ }).first()).toBeVisible();
+	// The listing's card and the search's print the town too, as the page does (#278).
+	await expect(page.getByText(/3221 LM Hellevoetsluis/).first()).toBeVisible();
+	await expect(page.getByText(/3221 LM Voorne aan Zee/)).toHaveCount(0);
+	await page.goto("/nl/zoeken?quoi=De+Proefpolder");
+	await expect(page.getByText(/3221 LM Hellevoetsluis/).first()).toBeVisible();
+	await expect(page.getByText(/3221 LM Voorne aan Zee/)).toHaveCount(0);
+	const pharmacy = await page.goto(HELLEVOETSLUIS_PHARMACY);
+	expect(pharmacy?.status()).toBe(200);
+	const data = await graphOf(page);
+	expect(data.find((item) => item["@type"] === "Pharmacy")?.address).toMatchObject({
+		addressLocality: "Hellevoetsluis",
+	});
 });
 
 test("an address the BAG does not know is still listed, at its postcode", async ({ page }) => {

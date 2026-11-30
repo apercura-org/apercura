@@ -16,7 +16,8 @@
  *   linn"), which is compared without it;
  * - else by its administrative code (`container`): the place of that code that holds it, a
  *   Swedish municipality by the locality's second-level code (Visby, Mölnlycke and Södermalm in
- *   Gotland, Härryda and Stockholm), a Finnish one by its third-level code (Ivalo in Inari), a
+ *   Gotland, Härryda and Stockholm), a Norwegian one too (Kirkenes in Sør-Varanger, Jessheim in
+ *   Ullensaker), a Finnish one by its third-level code (Ivalo in Inari), a
  *   Cypriot district by its first-level code (Famagusta, whose town is outside the areas the
  *   census covers, in the district of Αμμόχωστος), a Belgian municipality by its fourth-level
  *   code, Statbel's NIS code (Borgerhout in Antwerpen).
@@ -74,6 +75,10 @@ export const GEONAMES_MARKETS: Readonly<Record<string, GeonamesMarket>> = {
 	// A municipality's NIS code (`11002`) is the locality's fourth-level code: Borgerhout in
 	// Antwerpen, Anvers and Antwerp for Antwerpen, Luik for Liège.
 	BE: { container: { admin: 4, kind: "commune" } },
+	// A municipality's number (`5605`, Kartverket's `kommunenummer` since the 2024 reform) is the
+	// locality's second-level code: Kirkenes in Sør-Varanger, Jessheim in Ullensaker, Sandvika in
+	// Bærum.
+	NO: { container: { admin: 2, kind: "commune" } },
 };
 
 /** How far a locality may be from the place whose name it bears (its centre). */
