@@ -21,6 +21,7 @@ import {
 } from "~/i18n/locales";
 import { getPathname, type Href } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
+import { countSuggestion } from "~/lib/audience-client";
 import { nearMeSlotId, searchFormId } from "~/lib/search-form-id";
 import { listingSuggestionHref } from "~/lib/search-who";
 import { useTRPC } from "~/trpc/client";
@@ -264,11 +265,14 @@ export function SearchForm({
 		: undefined;
 
 	// A listing, an establishment or a practitioner: straight to its page.
+	// Each choice counts its kind only (`listing`, `practitioner`…: the prefix of its id).
 	const chooseWho = (option: BookletComboOption) => {
+		countSuggestion(option.id);
 		if (option.href) router.push(option.href);
 	};
 	// A place fills "Où ?": the search is the next step.
-	const chooseWhere = () => {
+	const chooseWhere = (option: BookletComboOption) => {
+		countSuggestion(option.id);
 		document
 			.getElementById(formId)
 			?.querySelector<HTMLButtonElement>('button[type="submit"]')

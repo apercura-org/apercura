@@ -121,6 +121,8 @@ export function BookingLauncher({
 				onPointerEnter={() => void loadPanel()}
 				onFocus={() => void loadPanel()}
 				aria-haspopup="dialog"
+				// Counted as a booking started by the audience tracker (~/lib/audience).
+				data-pulse="booking"
 				className={className}
 			>
 				{label}

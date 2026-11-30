@@ -155,6 +155,26 @@ describe("environment validation messages", () => {
 		expect(issuesOf(serverSchema, { ...VALID, REPORT_RETENTION_MONTHS: "24" })).toEqual([]);
 	});
 
+	it("takes the audience measurement's two variables together, or neither", () => {
+		const umami = {
+			UMAMI_URL: "https://stats.apercura.example",
+			UMAMI_WEBSITE_ID: "4f2b8c1e-3a5d-4e6f-9a0b-1c2d3e4f5a6b",
+		};
+		expect(issuesOf(serverSchema, VALID)).toEqual([]);
+		expect(issuesOf(serverSchema, { ...PRODUCTION, ...umami })).toEqual([]);
+		expect(issuesOf(serverSchema, { ...VALID, UMAMI_URL: umami.UMAMI_URL })).toEqual([
+			"UMAMI_WEBSITE_ID is required with UMAMI_URL (audience measurement, docs/monitoring.md)",
+		]);
+		expect(issuesOf(serverSchema, { ...VALID, UMAMI_WEBSITE_ID: umami.UMAMI_WEBSITE_ID })).toEqual([
+			"UMAMI_URL is required with UMAMI_WEBSITE_ID (audience measurement, docs/monitoring.md)",
+		]);
+		expect(
+			issuesOf(serverSchema, { ...VALID, ...umami, UMAMI_WEBSITE_ID: "my-site" }).map(
+				(line) => line.split(":")[0],
+			),
+		).toEqual(["UMAMI_WEBSITE_ID"]);
+	});
+
 	it("names the client variables too", () => {
 		expect(issuesOf(clientSchema, { NEXT_PUBLIC_MAP_STYLE_URL: "tiles" })).toEqual([
 			"NEXT_PUBLIC_MAP_STYLE_URL: Invalid URL",

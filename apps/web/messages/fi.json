@@ -1837,6 +1837,15 @@
 					"Väärinkäytösten rajoittamiseksi IP-osoitteet muunnetaan avaimella suojatulla funktiolla ennen laskentaa, eikä niitä koskaan tallenneta sellaisinaan; järjestäjien istunnoista tallennetaan lyhennetty IP-osoite. Haltuun otettujen sivujen katselukerrat lasketaan ilman evästettä tai tunnistetta, ja vain sivun haltija näkee ne."
 				]
 			},
+			"audience": {
+				"heading": "Kävijämittaus",
+				"body": [
+					"Jotta tiedetään, miten sivustoa käytetään, ja sitä voidaan parantaa, käyntejä mitataan Umamilla, avoimen lähdekoodin ohjelmistolla, jota palvelun tarjoaja ylläpitää omalla palvelimellaan: mikään kolmas osapuoli ei saa tietoja, ja selaimesi on yhteydessä vain tähän sivustoon. Mitataan: vierailtu sivu ilman osoitteen parametreja (se, mitä haet, ei koskaan välity), sivusto, jolta tulit (vain sen verkkotunnus), näytön koko ja selaimen kieli sekä muutama nimetön tapahtuma: lähetetty haku (vain se, annettiinko erikoisala ja paikka), valitun ehdotuksen tyyppi, soittopainikkeen napsautus, varauksen aloittaminen, maan vaihtaminen ja sivu, jota ei löytynyt.",
+					"Koskaan ei mitata: ammattilaisten osiota, ajanvaraussivua, tilisivuja eikä mitään, mistä potilaan voisi tunnistaa. Evästeitä ei aseteta, eikä laitteellesi tallenneta mitään. IP-osoitteesi lyhennetään (sen viimeinen osa poistetaan) ennen kuin se lähtee sivuston palvelimelta; sitä käytetään vain maan ja kaupungin arvioimiseen ja saman kuukauden käyntien erottamiseen toisistaan, eikä sitä koskaan tallenneta. Tulokset ovat koostettuja tilastoja: niitä ei koskaan yhdistetä muihin tietoihin, käytetä kenenkään seuraamiseen sivustolta toiselle eikä luovuteta eteenpäin.",
+					"Mittaus on suunniteltu niin, ettei se edellytä suostumusta: sitä toteuttaa vain palvelun tarjoaja, se rajoittuu tiukasti kävijätilastojen tuottamiseen, eikä siinä käytetä evästeitä, tallenneta mitään laitteellesi tai seurata ketään sivustolta toiselle. Oikeusperuste: palvelun tarjoajan oikeutettu etu tietää, miten palvelua käytetään. Säilytysaika: 25 kuukautta, minkä jälkeen tiedot poistetaan.",
+					"Jos et halua tulla mitatuksi, ota selaimessasi käyttöön Global Privacy Control tai Do Not Track: silloin mitään ei lähetetä. Voit myös milloin tahansa vastustaa mittausta kirjoittamalla tällä sivulla mainittuun yhteysosoitteeseen."
+				]
+			},
 			"recipients": {
 				"heading": "Vastaanottajat ja käsittelijät",
 				"body": [

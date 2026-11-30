@@ -359,6 +359,15 @@
 					"Om misbruik te beperken, worden IP-adressen met een sleutelfunctie omgezet voordat ze worden geteld, en nooit als zodanig bewaard; sessies registreren een ingekort IP-adres. Bezoeken aan geclaimde pagina’s worden zonder cookie of identificator geteld, en alleen de houder van de pagina ziet ze."
 				]
 			},
+			"audience": {
+				"heading": "Bezoekersmeting",
+				"body": [
+					"Om te begrijpen hoe de site wordt gebruikt en om hem te verbeteren, worden bezoeken gemeten met Umami, opensourcesoftware die de dienstverlener op zijn eigen server draait: geen enkele derde ontvangt de gegevens, en uw browser communiceert alleen met deze site. Gemeten worden: de bezochte pagina, zonder de parameters in het adres (wat u zoekt, wordt nooit verzonden), de site waar u vandaan komt (alleen het domein), de schermgrootte en de taal van de browser, en enkele anonieme gebeurtenissen: een verzonden zoekopdracht (alleen of er een specialisme en een plaats zijn opgegeven), het soort gekozen suggestie, een klik op een belknop, het begin van een boeking, een wijziging van land, een niet-gevonden pagina.",
+					"Nooit gemeten worden: de omgeving voor zorgverleners, de afsprakenpagina, de accountpagina’s en niets wat een patiënt zou kunnen identificeren. Er wordt geen cookie geplaatst en er wordt niets op uw apparaat opgeslagen. Uw IP-adres wordt ingekort (het laatste deel wordt verwijderd) voordat het de server van de site verlaat; het wordt alleen gebruikt om het land en de stad te schatten en om bezoeken binnen dezelfde maand van elkaar te onderscheiden, en wordt nooit opgeslagen. De resultaten zijn geaggregeerde statistieken: ze worden nooit gecombineerd met andere gegevens, nooit gebruikt om iemand van de ene site naar de andere te volgen en nooit gedeeld.",
+					"Deze meting is zo opgezet dat er geen toestemming voor nodig is: ze wordt alleen door de dienstverlener uitgevoerd, is strikt beperkt tot het maken van bezoekersstatistieken, gebruikt geen cookie, slaat niets op uw apparaat op en volgt niemand van de ene site naar de andere. Rechtsgrond: het gerechtvaardigd belang van de dienstverlener om te weten hoe de dienst wordt gebruikt. Bewaartermijn: 25 maanden, waarna de gegevens worden gewist.",
+					"Wilt u niet gemeten worden, zet dan Global Privacy Control of Do Not Track aan in uw browser: dan wordt er helemaal niets verzonden. U kunt ook op elk moment bezwaar maken door te schrijven naar het contactadres op deze pagina."
+				]
+			},
 			"recipients": {
 				"heading": "Ontvangers en verwerkers",
 				"body": [

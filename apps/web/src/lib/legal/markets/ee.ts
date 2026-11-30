@@ -3,6 +3,7 @@ import { EE_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
 import type { MarketLegal } from "~/lib/legal/pages";
 import { getImportStatus } from "~/server/queries/registry";
 import {
+	audienceSection,
 	contactFacts,
 	controllerFacts,
 	dataSection,
@@ -131,6 +132,7 @@ export const estoniaLegal: MarketLegal = {
 				{ id: "accounts", prose: "accounts" },
 				{ id: "requests", prose: "requests" },
 				{ id: "technical", prose: "technical" },
+				audienceSection(),
 				{ id: "recipients", prose: "recipients", blocks: [recipientFacts] },
 				{ id: "transfers", prose: "transfers" },
 				{ id: "automated", prose: "automated" },

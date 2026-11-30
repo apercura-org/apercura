@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { AudienceScript } from "~/components/audience-script";
 import { SkipLink } from "~/components/skip-link";
 import { serverEnv } from "~/env";
 import { CATALOG_LANGUAGES, LOCALE_TAGS, type Locale } from "~/i18n/locales";
@@ -75,6 +76,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 			<head>
 				{/* Applies the stored colour theme before the first paint (~/lib/theme). */}
 				<script src="/theme.js" />
+				{/* The audience measurement, when it is on (~/lib/audience). */}
+				<AudienceScript />
 			</head>
 			<body className="flex min-h-dvh flex-col">
 				<SkipLink label={t("skipLink")} />

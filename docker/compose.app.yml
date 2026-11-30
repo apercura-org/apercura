@@ -50,6 +50,8 @@ x-image: &image
       GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
       BING_SITE_VERIFICATION: ${BING_SITE_VERIFICATION:-}
       HSTS_PRELOAD: ${HSTS_PRELOAD:-}
+      UMAMI_URL: ${UMAMI_URL:-}
+      UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
 
 # Where the database is; the image's entry point builds DATABASE_URL_JOBS and, for `migrate`,
 # DATABASE_URL_MIGRATE from these.
@@ -118,6 +120,10 @@ x-app-env: &app-env
   LEGAL_HOST_PHONE: ${LEGAL_HOST_PHONE:-}
   LEGAL_SMTP_PROVIDER: ${LEGAL_SMTP_PROVIDER:-}
   LEGAL_EFFECTIVE_DATE: ${LEGAL_EFFECTIVE_DATE:-}
+  # Audience measurement with Umami on the monitoring server (docs/monitoring.md): both or
+  # neither, and at build time too (the build args above). Unset, no page loads the tracker.
+  UMAMI_URL: ${UMAMI_URL:-}
+  UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
   SECURITY_CONTACT: ${SECURITY_CONTACT:-}
   SECURITY_POLICY_URL: ${SECURITY_POLICY_URL:-}
   GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}

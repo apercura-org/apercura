@@ -50,8 +50,11 @@ export interface LegalContext {
 	messages(namespace: InstitutionalNamespace | "Site" | "Institutional"): Promise<Messages>;
 	format: Awaited<ReturnType<typeof getFormatter>>;
 	facts: Record<LegalFact, LegalValue>;
-	/** The deployment's facts that decide what a page says (an HDS-certified host). */
-	env: { hdsHost: string | null };
+	/**
+	 * The deployment's facts that decide what a page says: an HDS-certified host, whether the
+	 * audience measurement is on (~/lib/audience).
+	 */
+	env: { hdsHost: string | null; audience: boolean };
 	/** The market's import status (null before the first import), read once per page. */
 	status(): Promise<LegalImportStatus>;
 	/** An import date (`YYYY-MM-DD`) in the locale's long form, in UTC. */
@@ -203,6 +206,8 @@ export interface SectionSpec {
 	blocks?: Block[];
 	/** Printed only until the legal review (`LEGAL_TEXTS_REVIEWED`). */
 	draftOnly?: boolean;
+	/** Printed only where this holds (the audience measurement, when it is on). */
+	when?: (ctx: LegalContext) => boolean;
 }
 
 export interface LegalPageSpec {

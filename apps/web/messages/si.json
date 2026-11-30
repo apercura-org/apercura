@@ -1731,6 +1731,15 @@
 					"Da omejimo zlorabe, naslove IP pred štetjem preoblikujemo s funkcijo s ključem in jih nikoli ne shranimo v izvirni obliki; seje zdravnikov beležijo okrnjen naslov IP. Ogledi prevzetih strani se štejejo brez piškotka ali identifikatorja, vidi pa jih le imetnik strani."
 				]
 			},
+			"audience": {
+				"heading": "Merjenje obiska",
+				"body": [
+					"Da bi razumeli, kako se spletno mesto uporablja, in ga izboljšali, obiske merimo z Umami, odprtokodno programsko opremo, ki jo upravljavec poganja na lastnem strežniku: nobena tretja oseba ne prejme podatkov, vaš brskalnik pa komunicira samo s tem spletnim mestom. Merimo: obiskano stran brez parametrov v naslovu (tisto, kar iščete, se nikoli ne pošlje), spletno mesto, s katerega prihajate (samo njegovo domeno), velikost zaslona in jezik brskalnika ter nekaj anonimnih dogodkov: poslano iskanje (samo to, ali sta bila navedena specialnost in kraj), vrsto izbranega predloga, klik na gumb za klic, začetek rezervacije, zamenjavo države, stran, ki je ni bilo mogoče najti.",
+					"Nikoli ne merimo: prostora za zdravnike, strani za naročanje, strani računa ali česar koli, kar bi lahko razkrilo identiteto pacienta. Ne nastavimo nobenega piškotka in v vaši napravi ne shranimo ničesar. Vaš naslov IP se skrajša (odstrani se njegov zadnji del), preden zapusti strežnik spletnega mesta; uporablja se samo za oceno države in mesta ter za razlikovanje obiskov v istem mesecu in se nikoli ne shrani. Rezultati so združeni statistični podatki: nikoli jih ne povezujemo z drugimi podatki, nikoli jih ne uporabljamo za sledenje komur koli z enega spletnega mesta na drugo in jih nikoli ne posredujemo drugim.",
+					"To merjenje je zasnovano tako, da ne zahteva privolitve: izvaja ga izključno upravljavec, strogo je omejeno na pripravo statistike obiska, ne uporablja piškotkov, v vaši napravi ne shrani ničesar in ne vključuje sledenja z enega spletnega mesta na drugo. Pravna podlaga: zakoniti interes upravljavca, da ve, kako se storitev uporablja. Rok hrambe: 25 mesecev, nato se podatki izbrišejo.",
+					"Če ne želite, da vas merimo, v brskalniku vklopite Global Privacy Control ali Do Not Track: takrat se ne pošlje nič. Merjenju lahko tudi kadar koli ugovarjate tako, da pišete na kontaktni naslov, naveden na tej strani."
+				]
+			},
 			"recipients": {
 				"heading": "Uporabniki in obdelovalci",
 				"body": [

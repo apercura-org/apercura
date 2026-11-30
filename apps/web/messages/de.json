@@ -1157,6 +1157,15 @@
 					"Statistiken beanspruchter Seiten: Jeder Aufruf erhöht die Tagessumme der Seite um eins, ohne Cookie und ohne Kennung; keine IP-Adresse und kein Browser wird gespeichert, und Browser, die nicht verfolgt werden möchten (Global Privacy Control, Do Not Track), werden nicht gezählt. Nur der Inhaber der Seite sieht diese Summen, die 13 Monate aufbewahrt werden."
 				]
 			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung erfüllt die Bedingungen, unter denen die französische Datenschutzbehörde (CNIL) die Reichweitenmessung von der Einwilligungspflicht ausnimmt (Artikel 82 des französischen Datenschutzgesetzes): Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und verfolgt niemanden über Websites hinweg. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
+				]
+			},
 			"rights": {
 				"heading": "Ihre Rechte",
 				"body": [
@@ -1457,6 +1466,15 @@
 				"body": [
 					"Es werden nur für den Dienst unbedingt erforderliche Cookies gesetzt: die Sitzung angemeldeter Ärztinnen und Ärzte und die gewählte Sprache. Keine Werbe- oder Reichweitenmessungs-Cookies, keine Tracker.",
 					"Zur Missbrauchsabwehr werden IP-Adressen vor dem Zählen mit einem geheimen Schlüssel umgewandelt und nie als solche gespeichert; Sitzungen speichern eine gekürzte IP-Adresse. Aufrufe beanspruchter Seiten werden ohne Cookie und ohne Kennung gezählt, und nur die Inhaberin oder der Inhaber der Seite sieht sie."
+				]
+			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
 				]
 			},
 			"recipients": {
@@ -4741,6 +4759,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; practice sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -5153,6 +5180,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -5532,6 +5568,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in places and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; place sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
 				]
 			},
 			"recipients": {
@@ -5932,6 +5977,15 @@
 					"Um Missbrauch zu begrenzen, werden IP-Adressen vor dem Zählen mit einer geheimen Schlüsselfunktion umgewandelt und nie als solche gespeichert; Sitzungen von Einrichtungen speichern eine gekürzte IP-Adresse. Aufrufe beanspruchter Seiten werden ohne Cookie und ohne Kennung gezählt, und nur die Inhaberin oder der Inhaber der Seite sieht sie."
 				]
 			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
+				]
+			},
 			"recipients": {
 				"heading": "Empfänger und Auftragsverarbeiter",
 				"body": [
@@ -6317,6 +6371,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in centres and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; centre sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
 				]
 			},
 			"recipients": {
@@ -6715,6 +6778,15 @@
 					"In Ihrem Browser wird nur gespeichert, was der Dienst technisch braucht: das Sitzungscookie angemeldeter Einrichtungen und, im lokalen Speicher des Browsers, die von Ihnen gewählte helle oder dunkle Darstellung, die nie an den Server gesendet wird. Keine Werbe- oder Reichweiten-Cookies, keine Tracker.",
 					"Art. 45c des Fernmeldegesetzes (FMG) verlangt, dass Sie erfahren, was auf Ihrem Gerät gespeichert wird und wozu, und dass Sie es ablehnen können: Sie können diese Elemente in den Einstellungen Ihres Browsers sperren oder löschen; die Anmeldung funktioniert dann nicht mehr.",
 					"Um Missbrauch einzuschränken, werden IP-Adressen vor dem Zählen mit einem geheimen Schlüssel umgewandelt und nie als solche gespeichert; Sitzungen der Einrichtungen speichern eine gekürzte IP-Adresse. Aufrufe beanspruchter Seiten werden ohne Cookie und ohne Kennung gezählt, und nur die Inhaberin oder der Inhaber der Seite sieht sie."
+				]
+			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
 				]
 			},
 			"recipients": {
@@ -7197,6 +7269,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; the sessions of places record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -7578,6 +7659,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in doctors and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; doctors’ sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
 				]
 			},
 			"recipients": {
@@ -8030,6 +8120,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; institution sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page's holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -8417,6 +8516,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in providers and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; provider sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
 				]
 			},
 			"recipients": {
@@ -8835,6 +8943,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in establishments and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; establishment sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
 				]
 			},
 			"recipients": {
@@ -9258,6 +9375,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; establishment sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -9668,6 +9794,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in facilities and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page's holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
 				]
 			},
 			"recipients": {
@@ -10123,6 +10258,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in organisers and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; organiser sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
 				]
 			},
 			"recipients": {
@@ -10685,6 +10829,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -11098,6 +11251,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -11509,6 +11671,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; pharmacy sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page's holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -11904,6 +12075,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in doctors and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; doctors’ sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
 				]
 			},
 			"recipients": {
@@ -12353,6 +12533,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -12762,6 +12951,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in places of care and the chosen language. No advertising or audience measurement cookies, no trackers and no third-party pixels: the Belgian cookie rule (article 10/2 of the Act of 30 July 2018, formerly article 129 of the Act of 13 June 2005 on electronic communications) asks no consent for them.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Reichweitenmessung",
+				"body": [
+					"Um zu verstehen, wie die Website genutzt wird, und sie zu verbessern, werden Besuche mit Umami gemessen, einer Open-Source-Software, die der Herausgeber auf seinem eigenen Server betreibt: Kein Dritter erhält die Daten, und Ihr Browser kommuniziert ausschließlich mit dieser Website. Gemessen werden: die aufgerufene Seite ohne ihre Parameter (wonach Sie suchen, wird nie übermittelt), die Website, von der Sie kommen (nur ihre Domain), die Bildschirmgröße und die Sprache des Browsers sowie einige anonyme Ereignisse: eine abgeschickte Suche (nur, ob ein Fachgebiet und ein Ort angegeben wurden), die Art des gewählten Vorschlags, ein Klick auf eine Anruf-Schaltfläche, der Beginn einer Buchung, ein Wechsel des Landes, eine nicht gefundene Seite.",
+					"Nie gemessen werden: der Bereich für Gesundheitsfachkräfte, die Terminseite, die Kontoseiten und alles, was eine Patientin oder einen Patienten identifizieren könnte. Es wird kein Cookie gesetzt und nichts auf Ihrem Gerät gespeichert. Ihre IP-Adresse wird gekürzt (ihr letzter Teil entfernt), bevor sie den Server der Website verlässt; sie dient nur dazu, Land und Stadt zu schätzen und Besuche innerhalb desselben Monats voneinander zu unterscheiden, und wird nie gespeichert. Die Ergebnisse sind aggregierte Statistiken: Sie werden nie mit anderen Daten verknüpft, nie genutzt, um jemanden von einer Website zur nächsten zu verfolgen, und nie weitergegeben.",
+					"Diese Messung ist so gestaltet, dass sie keine Einwilligung erfordert: Sie wird allein vom Herausgeber durchgeführt, ist streng auf die Erstellung von Besuchsstatistiken beschränkt und kommt ohne Cookie, ohne Speicherung auf Ihrem Gerät und ohne Verfolgung über Websites hinweg aus. Rechtsgrundlage: das berechtigte Interesse des Herausgebers, zu wissen, wie der Dienst genutzt wird. Speicherdauer: 25 Monate, danach werden die Daten gelöscht.",
+					"Wenn Sie nicht erfasst werden möchten, aktivieren Sie Global Privacy Control oder Do Not Track in Ihrem Browser: Dann wird überhaupt nichts gesendet. Sie können außerdem jederzeit widersprechen, indem Sie an die auf dieser Seite angegebene Kontaktadresse schreiben."
 				]
 			},
 			"recipients": {

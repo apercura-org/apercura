@@ -6,6 +6,7 @@ import { swissAttribution } from "~/lib/market";
 import { getImportStatus } from "~/server/queries/registry";
 import { getSwissCoverageTexts } from "~/server/queries/swiss-coverage";
 import {
+	audienceSection,
 	contactFacts,
 	controllerFacts,
 	dataSection,
@@ -166,6 +167,7 @@ export const switzerlandLegal: MarketLegal = {
 				{ id: "accounts", prose: "accounts" },
 				{ id: "requests", prose: "requests" },
 				{ id: "technical", prose: "technical" },
+				audienceSection(),
 				{ id: "recipients", prose: "recipients", blocks: [recipientFacts] },
 				{ id: "abroad", prose: "abroad" },
 				{ id: "automated", prose: "automated" },

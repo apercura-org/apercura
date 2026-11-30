@@ -4,6 +4,7 @@ import type { LegalContext, MarketLegal, SourceItem, SourceRow } from "~/lib/leg
 import { LINKS } from "~/lib/links";
 import { getImportStatus, type ImportStatus } from "~/server/queries/registry";
 import {
+	audienceSection,
 	contactFacts,
 	controllerFacts,
 	dataSection,
@@ -181,6 +182,7 @@ export const sloveniaLegal: MarketLegal = {
 				{ id: "accounts", prose: "accounts" },
 				{ id: "requests", prose: "requests" },
 				{ id: "technical", prose: "technical" },
+				audienceSection(),
 				{ id: "recipients", prose: "recipients", blocks: [recipientFacts] },
 				{ id: "transfers", prose: "transfers" },
 				{ id: "automated", prose: "automated" },
