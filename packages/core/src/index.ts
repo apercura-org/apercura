@@ -31,6 +31,7 @@ export { EE_POSTCODE, formatPhoneEe, normalizeEePostcode, toE164Ee } from "./pho
 export { ES_POSTCODE, formatPhoneEs, normalizeEsPostcode, toE164Es } from "./phone-es";
 export { FI_POSTCODE, formatPhoneFi, normalizeFiPostcode, toE164Fi } from "./phone-fi";
 export { formatPhoneGb, GB_POSTCODE, normalizeGbPostcode, toE164Gb } from "./phone-gb";
+export { formatPhoneHr, HR_POSTCODE, normalizeHrPostcode, toE164Hr } from "./phone-hr";
 export { findEircode, formatPhoneIe, IE_EIRCODE, normalizeEircode, toE164Ie } from "./phone-ie";
 export { formatPhoneIt, IT_POSTCODE, normalizeItPostcode, toE164It } from "./phone-it";
 export { formatPhoneLt, LT_POSTCODE, normalizeLtPostcode, toE164Lt } from "./phone-lt";
@@ -110,6 +111,9 @@ export {
 	type GbPracticeSegment,
 	gbPracticeSlug,
 	gbUrlKey,
+	HR_ID_SCHEME,
+	type HrPractitionerSegment,
+	hrPractitionerSlug,
 	IE_ID_SCHEMES,
 	type IeFacilityKey,
 	type IeFacilitySegment,
@@ -130,6 +134,7 @@ export {
 	isValidFiSourceId,
 	isValidGbSourceId,
 	isValidGln,
+	isValidHrSourceId,
 	isValidIeSourceId,
 	isValidItSourceId,
 	isValidLtSourceId,
@@ -186,6 +191,7 @@ export {
 	parseFiKey,
 	parseGbKey,
 	parseGbPracticeSegment,
+	parseHrPractitionerSegment,
 	parseIeFacilitySegment,
 	parseIeKey,
 	parseItKey,
@@ -214,6 +220,7 @@ export {
 	seFacilitySlug,
 	seUrlKey,
 	siPractitionerSlug,
+	slugifyHr,
 	slugifySl,
 } from "./slugs";
 export * from "./time";

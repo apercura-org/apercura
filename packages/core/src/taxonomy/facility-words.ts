@@ -194,6 +194,16 @@ export const FACILITY_KIND_WORDS: Readonly<Record<SearchAliasLanguage, readonly 
 	],
 	lt: ["ligonine", "vaistine", "klinika", "klinikos", "centras", "poliklinika", "universitetine"],
 	sl: ["bolnisnica", "lekarna", "zdravstveni", "dom", "klinika", "center", "splosna"],
+	hr: [
+		"bolnica",
+		"ljekarna",
+		"dom",
+		"zdravlja",
+		"ordinacija",
+		"ambulanta",
+		"poliklinika",
+		"klinika",
+	],
 	el: ["nosokomeio", "genika", "geniko", "farmakeio", "kentro", "ygeias", "kliniki"],
 	lv: ["slimnica", "aptieka", "klinika", "centrs", "veselibas", "universitates"],
 	sv: [

@@ -23,6 +23,10 @@ describe("postcodes typed in a search, per market", () => {
 		["SI", "2270", "2270"],
 		["SI", "SI-1000", "1000"],
 		["SI", "0270", null],
+		["HR", "10000", "10000"],
+		["HR", "HR-21000", "21000"],
+		["HR", "1000", null],
+		["HR", "01000", null],
 		["CY", "5281", "5281"],
 		["CY", "52811", null],
 		// Five figures.

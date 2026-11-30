@@ -17,6 +17,7 @@ import { allEsListingSlugs } from "./es";
 import { allFiListingSlugs } from "./fi";
 import { allListingSlugs } from "./fr";
 import { allGbListingSlugs } from "./gb";
+import { allHrListingSlugs } from "./hr";
 import { allIeListingSlugs } from "./ie";
 import { allItListingSlugs } from "./it";
 import { allLtListingSlugs } from "./lt";
@@ -28,6 +29,7 @@ import { allSeListingSlugs } from "./se";
 import { allSiListingSlugs } from "./si";
 
 const LISTINGS: Record<CareMarket, Set<string>> = {
+	HR: allHrListingSlugs(),
 	FR: allListingSlugs(),
 	AT: allAtListingSlugs(),
 	GB: allGbListingSlugs(),
@@ -122,5 +124,12 @@ describe("the kinds of care shared by the markets", () => {
 		expect(equivalentListing("druzinski-zdravnik", "SI", "FR")).toBe("medecin-generaliste");
 		expect(equivalentListing("pharmacien", "FR", "SI")).toBeNull();
 		expect(equivalentListing("cardiologue", "FR", "SI")).toBeNull();
+		// Croatia lists its contracted family doctors, paediatricians, gynaecologists and dentists.
+		expect(equivalentListing("chirurgien-dentiste", "FR", "HR")).toBe("dentalna-medicina");
+		expect(equivalentListing("zobozdravnik", "SI", "HR")).toBe("dentalna-medicina");
+		expect(equivalentListing("druzinski-zdravnik", "SI", "HR")).toBe("obiteljska-medicina");
+		expect(equivalentListing("pediatre", "FR", "HR")).toBe("pedijatrija");
+		expect(equivalentListing("ginekologija", "HR", "AT")).toBe("frauenheilkunde");
+		expect(equivalentListing("pharmacien", "FR", "HR")).toBeNull();
 	});
 });

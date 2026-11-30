@@ -32,6 +32,7 @@ export type CareMarket =
 	| "FI"
 	| "LT"
 	| "SI"
+	| "HR"
 	| "CY"
 	| "LV"
 	| "SE"
@@ -53,6 +54,7 @@ export const CARE_KINDS = {
 		CY: "kentra-ygeias",
 		LV: "gimenes-arstu-prakses",
 		SE: "vardcentraler",
+		HR: "obiteljska-medicina",
 	},
 	dentistry: {
 		FR: "chirurgien-dentiste",
@@ -66,6 +68,7 @@ export const CARE_KINDS = {
 		FI: "hammashoitolat",
 		LT: "odontologijos-klinikos",
 		SI: "zobozdravnik",
+		HR: "dentalna-medicina",
 	},
 	orthodontics: {
 		FR: "orthodontiste",
@@ -79,6 +82,7 @@ export const CARE_KINDS = {
 		FI: "hammashoitolat",
 		LT: "odontologijos-klinikos",
 		SI: "zobozdravnik",
+		HR: "dentalna-medicina",
 	},
 	pharmacy: {
 		FR: "pharmacien",
@@ -122,6 +126,7 @@ export const CARE_KINDS = {
 		PL: "poradnie-pediatryczne",
 		LT: "medicinos-centrai",
 		SI: "otroski-zdravnik",
+		HR: "pedijatrija",
 	},
 	gynaecology: {
 		FR: "gynecologue",
@@ -132,6 +137,7 @@ export const CARE_KINDS = {
 		FI: "sairaalat",
 		LT: "medicinos-centrai",
 		SI: "ginekolog",
+		HR: "ginekologija",
 	},
 	obstetrics: {
 		FR: "gynecologue-obstetricien",
@@ -142,6 +148,7 @@ export const CARE_KINDS = {
 		FI: "neuvolat",
 		LT: "medicinos-centrai",
 		SI: "ginekolog",
+		HR: "ginekologija",
 	},
 	midwifery: {
 		FR: "sage-femme",

@@ -136,6 +136,7 @@ const FORMATS: Record<string, PostcodeFormat> = {
 	CY: digitsFormat(4, false),
 	NO: digitsFormat(4),
 	SI: digitsFormat(4, false),
+	HR: digitsFormat(5, false),
 	DE: digitsFormat(5),
 	IT: digitsFormat(5),
 	ES: digitsFormat(5),
@@ -177,7 +178,7 @@ function formatOf(country: string): PostcodeFormat | undefined {
  * the market's postcodes have one; null when the text is not one of that market's postcodes.
  *
  * - CH, AT, NO, SI, CY: four digits (`8001`, `0150`, `2270`, `5281`);
- * - FR, DE, IT, ES, FI, EE: five digits (`33100`, `00184`);
+ * - FR, DE, IT, ES, FI, EE, HR: five digits (`33100`, `00184`, `10000`);
  * - SE: five digits, also written `411 22`; PL: `33-390` or `33390`; CZ: `385 01` or `38501`;
  * - LV: `LV-1050` or `1050`; LT: `LT-01100` or `01100`;
  * - GB: `TR18 4EL`, or its outward code alone (`TR18`);

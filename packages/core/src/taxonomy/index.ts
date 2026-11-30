@@ -10,6 +10,7 @@ export * from "./facility-words";
 export * from "./fi";
 export * from "./fr";
 export * from "./gb";
+export * from "./hr";
 export * from "./ie";
 export * from "./it";
 export * from "./lt";

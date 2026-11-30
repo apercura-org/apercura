@@ -21,6 +21,7 @@ const LANGUAGES: readonly GeoLanguage[] = [
 	"nb",
 	"fi",
 	"lt",
+	"hr",
 	"el",
 	"lv",
 	"sv",
