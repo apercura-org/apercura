@@ -320,6 +320,8 @@ it. It uses the same build as the web app.
 
 A blocked run is resolved by an operator: read `etl_runs.guards` and
 `stats.blockedExamples`, then run `bun run etl:fr --approve=<run_id>` once.
+A block a PR expected can be approved by its release task, within a bound
+([Release tasks](#release-tasks)).
 
 Self-hosting: `docker/compose.selfhost.yml` runs the import on demand
 (`docker compose … run --rm etl --department 75`) and weekly from its
@@ -379,6 +381,154 @@ and only the suppression left through two imports, the page back once it is with
 labels from a local mock of the geocoder). Dry runs
 commit nothing but the places reference data, imported before the merge when
 the table is empty.
+
+## Release tasks
+
+Some changes only reach the data through an import: a new rule that files a
+market's establishments differently, a market's first import, the places'
+other names. Nobody has a shell on the production server: it runs only
+`migrate` once per deploy, then the scheduler. So a PR does not leave
+"operator steps" any more. It appends **release tasks** to
+[`packages/etl/src/release-tasks.ts`](../packages/etl/src/release-tasks.ts),
+and the scheduler runs each one once, soon after the deploy that ships it:
+
+```sh
+bun run etl:release-tasks            # run the pending tasks (what the scheduler does)
+bun run etl:release-tasks --list     # every task's state, last attempt and detail
+```
+
+A task has a stable `id` (`<issue or PR>-<what>`), an `etl:*` command and its
+flags, and a `reason` that cites the PR. It may also have:
+
+- `markets`: the task runs only when one of these markets has places in the
+  database. Otherwise it is recorded `skipped` and never runs later. Every
+  task that re-imports a market sets it, so a self-hosted or fixture database
+  without that market is left alone.
+- `after`: tasks that must succeed (or be skipped) first. If one of them was
+  blocked or given up, this task is skipped.
+- `approve`: a bound on the circuit-breaker block the PR expected (below).
+
+### How a run goes
+
+`etl:release-tasks` reads `directory.release_task_runs` (migration 0044, one
+row per attempt: task, attempt, status, command, start, end, exit code, the
+`etl_runs` row it ended on, the run it approved, a detail).
+
+1. **Nothing pending**: one query, a log line, exit 0. No lock is taken.
+2. **Lock**: it takes the imports' advisory lock once for the whole batch. If
+   another import holds it, it logs that the pending tasks wait, records
+   nothing and exits 0. The next run (15 minutes later) tries again.
+3. **Each pending task, in the list's order, one at a time**, as its own
+   process (`bun /app/cli/etl.js <command> …` in the image). The command is
+   the market's `ETL_<CC>_SCHEDULE_ARGS` (`ETL_SCHEDULE_ARGS` for France)
+   followed by the task's flags, so an operator's narrower schedule is kept
+   unless the task names its own lists. The process runs under the runner's
+   lock: `ETL_IMPORT_LOCK_HOLDER` gives it the backend pid that holds the
+   lock, and `acquireImportLock` checks in `pg_locks` that this backend really
+   holds it. Otherwise the process refuses as if another import were running.
+   No scheduled import can start in the middle of the batch, and the steps of
+   a task (places, then import, then other names) are never interleaved with
+   another import.
+4. **Outcome** of each attempt:
+   - exit code 0: `succeeded`;
+   - exit code 2 with a blocked import run: approved within the task's bound
+     (below), otherwise `blocked`. A blocked task is never retried. It waits
+     for a person and does not hold up the tasks that do not depend on it;
+   - any other exit code (1 failed, 3 a list left out): `failed`. The batch
+     stops there, because the tasks after it may depend on it, and the next
+     run retries the task. After the third failed attempt the task is given up
+     and the batch goes on;
+   - an attempt still `running` when a run takes the lock died with its
+     process (a redeploy restarts the scheduler). It is recorded `interrupted`,
+     counts as a failed attempt and is retried.
+5. The lock is released. The output is a JSON line in the style of
+   `jobs:tick`: `{"job":"release-tasks","status":"done|idle|locked|off|failed|blocked","pending":…,"ran":[…]}`.
+   The exit code is 1 when a task failed and 2 when one was blocked, so the
+   scheduler's alerting sees them.
+
+### Approving within a bound
+
+A re-import that removes pages trips the 1% `breaker.unpublished` breaker on
+purpose (see [Pipeline](#pipeline), step 7), and a person used to approve it
+with `--approve=<run_id>`. A task may carry that approval itself, for the
+change its PR measured:
+
+```ts
+approve: { maxUnpublished: 0.04 }   // breaker.unpublished up to 4% of the market's indexable pages
+approve: { maxModified: 0.15 }      // breaker.modified up to 15% of its pages
+approve: { maxUnpublished: 0.18, sameFiles: true }
+```
+
+When the import exits with code 2, the runner reads the blocked `etl_runs`
+row. It approves only when **every** failed guard is a breaker that the bound
+names and the share measured in `stats.readModels.pages` is at or under the
+bound. A source guard, an integrity guard, a breaker without a bound, a share
+above the bound, or a run without page counts is recorded as `blocked`, with
+the guard's detail. It is never approved, and the task is not retried. Within
+the bound, the runner logs the measure and reruns the same command with
+`--approve=<the blocked run>` at once, so that the files are still the ones the
+blocked run saw. `sameFiles` keeps the download (`--work-dir`) and approves on
+it (`--source-dir`). Finland's live catalogue needs it: no two downloads of it
+are the same. If the approval fails (the files changed in between), the attempt
+is `failed` and the next run starts over. Set a bound at about twice the PR's
+measure, and only where the PR expected a block.
+
+A blocked task is resolved by a person, as before: read the import run named in
+the task's `detail` (`etl_runs.guards`, `stats.blockedExamples`), then approve
+it by hand, or append a new task with a new id and a bound that fits.
+
+### Writing a task
+
+- **Append only, and never rename.** The id is what the table remembers.
+  Renaming a task runs it again. Editing a task that already ran changes
+  nothing. To run something again, add a task with a new id.
+- **Name the task's markets** whenever it only makes sense with that market's
+  data. Leave `markets` out only for what every database needs (`etl:outbox`)
+  or for a market's first import, which runs everywhere as the scheduled import
+  would a few days later.
+- **Places before other names**: `etl:places --country <cc>`, then the
+  market's import, then `etl:place-names --country <cc>`, ordered with `after`.
+- **`--force`** when the change is in the code and not in the files: an
+  unchanged file otherwise ends the run as `skipped` and applies nothing.
+- `validateTasks` (run by every invocation and by the unit tests) rejects a
+  duplicate id, an `after` on a task that is not listed before, a bound that
+  is not a share, and a literal `--approve`.
+
+### Trigger: the scheduler, every 15 minutes
+
+The tasks run from the scheduler (`docker/crontab`,
+`*/15 * * * * apercura etl:release-tasks`) and not from `migrate`.
+
+- `migrate` gates the app's start (the app waits for it to succeed). An hour
+  of imports there would hold the deploy for an hour, and a failed import
+  would fail the deploy.
+- `migrate` runs as the superuser. The imports run as `apercura_etl`, which
+  cannot reach patient data.
+- Every 15 minutes is soon enough after a deploy, and costs nothing when
+  nothing is pending (one query on a small table, no lock). It is also the retry loop
+  for a failed task and for a run that found the lock taken.
+- Supercronic does not start a job again while its previous run is still
+  going, and the lock covers any other overlap.
+
+`ETL_RELEASE_TASKS=false` (`docker/compose.app.yml` passes it to the scheduler)
+turns the trigger off. The command then logs `off` and exits. The Docker smoke
+test sets it, because the stack imports the synthetic fixtures and must not
+download a real market. The smoke test still checks `--list` and the switch.
+CI's `etl` and `e2e` jobs never start the scheduler, so their fixture imports
+are neither repeated nor disturbed.
+
+### Tests
+
+`packages/etl/src/release-runner.test.ts` covers the checked-in list (valid,
+places before names), order and one-at-a-time, the lock passed to each import,
+idempotence (a second run is idle and takes no lock), the retry cap, lock
+contention, interrupted attempts, `markets` and `after`, and every approval
+case. `packages/etl/test/release-tasks-integration.test.ts` creates and
+migrates a fresh database next to `ETL_TEST_DATABASE_URL`'s. On the Maltese
+fixtures it runs places, then the import as real `etl:*` processes under the
+runner's lock, a skipped task and a failing one. It then checks the retries,
+the idle run, lock contention, and that a process given a pid that does not
+hold the lock refuses to run.
 
 ## Postcodes in the search (every market)
 

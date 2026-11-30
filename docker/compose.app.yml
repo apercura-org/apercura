@@ -1,7 +1,8 @@
 # Apercura's application stack, without its data services. See docs/self-hosting.md.
 #
 # Services: migrate (one-shot), app (one replica), valkey (the app's page cache, in memory,
-# bounded), scheduler (supercronic: jobs and the cache warm-up every 5 minutes, weekly import),
+# bounded), scheduler (supercronic: jobs and the cache warm-up every 5 minutes, release tasks
+# every 15, weekly import),
 # etl (profile `tools`, on demand), minio-init (one-shot bucket bootstrap).
 #
 # PostgreSQL (17 + PostGIS) and the S3 storage run elsewhere and outlive every deploy of this
@@ -241,6 +242,9 @@ services:
       ETL_HR_SCHEDULE_ARGS: ${ETL_HR_SCHEDULE_ARGS:-}
       ETL_NL_SCHEDULE_ARGS: ${ETL_NL_SCHEDULE_ARGS:-}
       ETL_BE_SCHEDULE_ARGS: ${ETL_BE_SCHEDULE_ARGS:-}
+      # Release tasks every 15 minutes (`etl:release-tasks`, docs/data-import.md): `false` turns
+      # them off.
+      ETL_RELEASE_TASKS: ${ETL_RELEASE_TASKS:-true}
       # Cache warm-up (`jobs:tick warm`, docs/self-hosting.md): requests INTERNAL_APP_URL as
       # APP_URL's host, a budget at a time; `false` turns it off.
       WARM_CACHE: ${WARM_CACHE:-true}

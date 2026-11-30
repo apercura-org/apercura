@@ -1,0 +1,259 @@
+/**
+ * Release tasks: the one-off data operations a deploy needs, run once, in this order, by
+ * `etl:release-tasks` (`./release-runner.ts`), which the scheduler starts every 15 minutes. They
+ * replace the "operator steps" a PR used to leave for someone with a shell on the server.
+ *
+ * Rules (docs/data-import.md, "Release tasks"):
+ * - Append only. A task's `id` is stable: it is what `directory.release_task_runs` remembers, so
+ *   renaming one runs it again, and editing a task that already ran changes nothing. To run a
+ *   task again (a new bound, a fixed import), add a new task with a new id.
+ * - Every task must be safe wherever the image is deployed: on a self-hosted or fixture database
+ *   a task that re-imports a market names it in `markets`, and is skipped when that market has no
+ *   places there.
+ * - `approve` only for a block the PR measured and expected, with the bound it measured.
+ */
+import type { Command } from "./index";
+
+/** The commands a release task may run: any import command but this one. */
+export type ReleaseTaskCommand = Exclude<Command, "etl:release-tasks">;
+
+/**
+ * How far a task may approve its own import's block (`--approve=<run_id>`), because the PR that
+ * queued it measured the change and expected the circuit breaker to stop it. The runner approves
+ * only when every failed guard of the blocked run is a breaker below its bound here; anything
+ * else (a source guard, a breaker without a bound, a share above it) is recorded as `blocked`
+ * and left to a person.
+ */
+export type ApprovalBound = {
+	/** Highest share of the market's indexable pages the run may unpublish (`breaker.unpublished`). */
+	maxUnpublished?: number;
+	/** Highest share of the market's pages the run may change (`breaker.modified`). */
+	maxModified?: number;
+	/**
+	 * Keep the downloaded files (`--work-dir`) and approve on them (`--source-dir`), for a source
+	 * whose every download differs (Finland's live catalogue): an approval needs the same files.
+	 */
+	sameFiles?: boolean;
+};
+
+export type ReleaseTask = {
+	/** Stable and unique: `<issue or PR>-<what>`. */
+	id: string;
+	command: ReleaseTaskCommand;
+	/** Added after the market's `ETL_<CC>_SCHEDULE_ARGS`, so they win over them. */
+	args: readonly string[];
+	/** Why, with the PR or issue number. */
+	reason: string;
+	/**
+	 * Markets (ISO codes) the task concerns: it runs only when at least one of them has places in
+	 * the database, and is skipped otherwise. Leave out for a task every database needs.
+	 */
+	markets?: readonly string[];
+	/** Tasks that must have succeeded first; when one of them cannot, this one is skipped. */
+	after?: readonly string[];
+	approve?: ApprovalBound;
+};
+
+export const RELEASE_TASKS: readonly ReleaseTask[] = [
+	{
+		id: "210-outbox",
+		command: "etl:outbox",
+		args: [],
+		reason:
+			"#210: migration 0035 repaired the +330… phone numbers; send the pages' cache tags still queued",
+	},
+	{
+		id: "227-at-reimport",
+		command: "etl:at",
+		args: ["--force"],
+		reason:
+			"#227: Austrian GPs with another specialty listed as GPs (about 232 of 10,400 pages, under the 10% breaker); --force because unchanged files would skip the run",
+		markets: ["AT"],
+	},
+	{
+		id: "229-pl-reimport",
+		command: "etl:pl",
+		args: ["--force"],
+		reason:
+			"#229: hospices filed by their main activity (about 200 pages change listing, under the 10% breaker); --force because an unchanged export would skip the run",
+		markets: ["PL"],
+	},
+	// #231: the kinds of care of NO, FI, LT, EE and IE. Kinds change on the first run; the pages no
+	// longer listed are removed by the second run that misses them, which unpublishes more than 1%
+	// of the market's indexable pages: the breaker blocks it and the PR approves it. The bounds are
+	// about twice the PR's measures. Each pair is robust to a scheduled run having done the first
+	// one already: the first task is then the one that blocks and is approved, the second changes
+	// nothing.
+	{
+		id: "231-no-reimport-1",
+		command: "etl:no",
+		args: ["--force"],
+		reason: "#231: Norwegian kinds of care, first run (+364 dental clinics)",
+		markets: ["NO"],
+		approve: { maxUnpublished: 0.04 },
+	},
+	{
+		id: "231-no-reimport-2",
+		command: "etl:no",
+		args: ["--force"],
+		reason: "#231: Norwegian kinds of care, second run (−119 units of about 6,000 pages, ~2%)",
+		markets: ["NO"],
+		after: ["231-no-reimport-1"],
+		approve: { maxUnpublished: 0.04 },
+	},
+	{
+		id: "231-fi-reimport-1",
+		command: "etl:fi",
+		args: ["--force"],
+		reason: "#231: Finnish wards grouped under their hospital, first run",
+		markets: ["FI"],
+		approve: { maxUnpublished: 0.18, sameFiles: true },
+	},
+	{
+		id: "231-fi-reimport-2",
+		command: "etl:fi",
+		args: ["--force"],
+		reason:
+			"#231: Finnish wards grouped under their hospital, second run (−474 units of 3,752 indexable pages, ~12.6%)",
+		markets: ["FI"],
+		after: ["231-fi-reimport-1"],
+		approve: { maxUnpublished: 0.18, sameFiles: true },
+	},
+	{
+		id: "231-lt-reimport-1",
+		command: "etl:lt",
+		args: ["--force"],
+		reason: "#231: Lithuanian kinds of care, first run (kinds change at once)",
+		markets: ["LT"],
+		approve: { maxUnpublished: 0.04 },
+	},
+	{
+		id: "231-lt-reimport-2",
+		command: "etl:lt",
+		args: ["--force"],
+		reason: "#231: Lithuanian kinds of care, second run (−116 of about 6,200 pages, ~2%)",
+		markets: ["LT"],
+		after: ["231-lt-reimport-1"],
+		approve: { maxUnpublished: 0.04 },
+	},
+	{
+		id: "231-ee-reimport",
+		command: "etl:ee",
+		args: ["--force"],
+		reason: "#231: Estonian kinds of care (27 kind changes, nothing removed: one run)",
+		markets: ["EE"],
+	},
+	{
+		// The PR approved with `etl:ie --approve=<id>` alone, which reads every list and so never
+		// sees the blocked run's files: the approval reruns with the task's own `--sources psi`.
+		id: "231-ie-reimport-1",
+		command: "etl:ie",
+		args: ["--force", "--sources", "psi"],
+		reason: "#231: Irish pharmacies (PSI), first run",
+		markets: ["IE"],
+		approve: { maxUnpublished: 0.06 },
+	},
+	{
+		id: "231-ie-reimport-2",
+		command: "etl:ie",
+		args: ["--force", "--sources", "psi"],
+		reason: "#231: Irish pharmacies (PSI), second run (−75 hospital and concourse pharmacies, ~3%)",
+		markets: ["IE"],
+		after: ["231-ie-reimport-1"],
+		approve: { maxUnpublished: 0.06 },
+	},
+	// #239: the places' other names. A market's places come before its other names (the GeoNames
+	// localities are matched to the places), so the two places imports run first.
+	{
+		id: "239-fi-places",
+		command: "etl:places",
+		args: ["--country", "fi"],
+		reason: "#239: Statistics Finland's Swedish names of the municipalities (Mariehamn)",
+		markets: ["FI"],
+	},
+	{
+		id: "239-ie-places",
+		command: "etl:places",
+		args: ["--country", "ie"],
+		reason: "#239: Kilkenny's Newpark alias",
+		markets: ["IE"],
+	},
+	{
+		id: "239-place-names",
+		command: "etl:place-names",
+		args: ["--country", "se,fi,ee,lv,lt,cy"],
+		reason: "#239: GeoNames' other names of the places (Visby, Helsingfors, Нарва, Limassol)",
+		markets: ["SE", "FI", "EE", "LV", "LT", "CY"],
+		after: ["239-fi-places"],
+	},
+	{
+		id: "239-ie-reimport",
+		command: "etl:ie",
+		args: ["--force"],
+		reason:
+			"#239: re-place the nursing homes (Ballyragget, Newpark); --force because unchanged lists would skip the run",
+		markets: ["IE"],
+		after: ["239-ie-places"],
+	},
+	// Croatia (#250, #251): the places carry the settlements and postcodes that place the new
+	// lists, then the nine lists (ETL_HR_SOURCES' default since #251).
+	{
+		id: "251-hr-places",
+		command: "etl:places",
+		args: ["--country", "hr"],
+		reason: "#250, #251: Croatian settlements and postcodes, which place the institutions",
+		markets: ["HR"],
+	},
+	{
+		id: "251-hr-import",
+		command: "etl:hr",
+		args: [],
+		reason:
+			"#250, #251: HZZO's outpatient specialists, home nursing, labs, pharmacies and hospitals next to the doctors (nine lists)",
+		markets: ["HR"],
+		after: ["251-hr-places"],
+	},
+	// The Netherlands (#246): a new market, so no `markets` condition; the scheduled import would
+	// open it on Sunday anyway.
+	{
+		id: "246-nl-places",
+		command: "etl:places",
+		args: ["--country", "nl"],
+		reason: "#246: the Dutch provinces and municipalities (CBS)",
+	},
+	{
+		id: "246-nl-import",
+		command: "etl:nl",
+		args: [],
+		reason: "#246: open /nl (IGJ's pharmacies, RIVM's hospital locations)",
+		after: ["246-nl-places"],
+	},
+	{
+		id: "246-nl-place-names",
+		command: "etl:place-names",
+		args: ["--country", "nl"],
+		reason: "#246: GeoNames' other names of the Dutch places (Scheveningen, Den Haag)",
+		after: ["246-nl-import"],
+	},
+	// Belgium (#247): a new market, as the Netherlands.
+	{
+		id: "247-be-places",
+		command: "etl:places",
+		args: ["--country", "be"],
+		reason: "#247: the Belgian provinces, municipalities, localities and postcodes (GeoNames)",
+	},
+	{
+		id: "247-be-import",
+		command: "etl:be",
+		args: [],
+		reason: "#247: open /be and /be-fr (Flanders' care facilities, Wallonia's care homes)",
+		after: ["247-be-places"],
+	},
+	{
+		id: "247-be-place-names",
+		command: "etl:place-names",
+		args: ["--country", "be"],
+		reason: "#247: GeoNames' other names of the Belgian places (Anvers, Luik, Gand)",
+		after: ["247-be-import"],
+	},
+];

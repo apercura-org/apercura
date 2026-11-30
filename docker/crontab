@@ -11,6 +11,15 @@
 # walk is over. Off with WARM_CACHE=false. Its advisory lock keeps one run at a time.
 2-59/5 * * * * apercura jobs:tick warm
 
+# Release tasks (packages/etl/src/release-tasks.ts): the one-off data operations a deploy needs
+# (a forced re-import, a market's first import), each run once, in order, soon after the deploy
+# that ships it. Nothing pending: one query and done, so every 15 minutes costs nothing. Pending
+# tasks run under the imports' advisory lock (a scheduled import that starts meanwhile exits as
+# for any other import running); another import holding it: the run waits for the next one.
+# Exit codes: 1 a task failed (retried by the next run, 3 attempts), 2 a task was blocked beyond
+# its approval bound (see docs/data-import.md, "Release tasks"). ETL_RELEASE_TASKS=false: off.
+*/15 * * * * apercura etl:release-tasks
+
 # Open data import, every Monday at 03:00 UTC. ETL_SCHEDULE_ARGS narrows it, e.g.
 # `--department 75`; empty imports all of France. Exit codes: 1 failed, 2 blocked (see
 # docs/data-import.md).

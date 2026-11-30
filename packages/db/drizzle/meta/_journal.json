@@ -309,6 +309,13 @@
       "when": 1796764150000,
       "tag": "0043_place_name_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1796850550000,
+      "tag": "0044_release_tasks",
+      "breakpoints": true
     }
   ]
 }

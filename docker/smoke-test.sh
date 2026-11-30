@@ -119,6 +119,9 @@ minio_password=$(hex)
 	# The scheduler's own cron never warms the cache here: the warm-up step below runs it
 	# explicitly, with WARM_CACHE=true, and would otherwise race it for the job's lock.
 	echo "WARM_CACHE=false"
+	# Nor runs the release tasks: they import real data (a market's first import) and would take
+	# the imports' lock from the fixture import below. The step at the end checks the command.
+	echo "ETL_RELEASE_TASKS=false"
 	if [ "$variant" = selfhost ]; then
 		echo "POSTGRES_PASSWORD=$postgres_password"
 	else
@@ -320,6 +323,10 @@ echo "/og/medecin.png, /og/praticien/$slug.png and /og/guides/medecin-traitant.p
 
 step "Scheduled jobs run in the scheduler"
 compose exec -T scheduler apercura jobs:tick | grep '"job":"tick"'
+
+step "Release tasks: the table exists, the import role reads it, the scheduler's switch holds"
+compose exec -T scheduler apercura etl:release-tasks --list | grep -q '"id": "210-outbox"'
+compose exec -T scheduler apercura etl:release-tasks | grep '"status":"off"'
 
 step "The cache warm-up walks the sitemaps through the app, as its public host"
 # Turned on for this run only (the scheduler's cron runs it disabled). A disabled run still
