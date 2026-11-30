@@ -90,11 +90,17 @@
 			"CZ": "Tšekki",
 			"IT": "Italia",
 			"CH": "Sveitsi",
+			"SI": "Slovenia",
 			"ES": "Espanja",
 			"DE": "Saksa",
+			"LV": "Latvia",
+			"LT": "Liettua",
 			"EE": "Viro",
 			"PL": "Puola",
+			"NO": "Norja",
+			"IE": "Irlanti",
 			"FI": "Suomi",
+			"CY": "Kypros",
 			"SE": "Ruotsi",
 			"MT": "Malta"
 		}
@@ -724,7 +730,11 @@
 			"laboratoriot-ja-kuvantaminen": "Laboratoriot ja kuvantaminen"
 		},
 		"practiceKind": {
-			"office": "Toimipiste"
+			"office": "Toimipiste",
+			"health_center": "Terveysasema",
+			"hospital": "Sairaala tai klinikka",
+			"locum": "Sijaisuus",
+			"non_clinical": "Muu kuin kliininen toiminta"
 		}
 	},
 	"booking": {
@@ -1634,7 +1644,59 @@
 		}
 	},
 	"Stats": {
-		"chartSummary": "{total, plural, one {# katselukerta} other {# katselukertaa}} 30 päivän aikana; eniten: {max}, {day}."
+		"metaTitle": "Tilastot · Hallintatila · Apercura",
+		"title": "Tilastot",
+		"lead": "Sivu {name}: katselukerrat, ajanvaraukset verkossa ja se, mitä sivulta vielä puuttuu.",
+		"summaryHeading": "Yhdellä silmäyksellä",
+		"summary": {
+			"views": "Katselukerrat, viimeiset 30 päivää",
+			"bookings": "Ajanvaraukset verkossa, viimeiset 12 viikkoa",
+			"completion": "Sivu valmiina"
+		},
+		"dailyHeading": "Katselukerrat päivittäin",
+		"noViews": "Viimeisten 30 päivän aikana ei laskettu katselukertoja. Katselukertoja lasketaan siitä hetkestä, kun sivu on otettu haltuun.",
+		"chartTitle": "Katselukerrat päivittäin, viimeiset 30 päivää",
+		"chartSummary": "{total, plural, one {# katselukerta} other {# katselukertaa}} 30 päivän aikana; eniten: {max}, {day}.",
+		"dailyTableToggle": "Näytä luvut päivä päivältä",
+		"dailyCaption": "Katselukerrat päivittäin",
+		"columns": {
+			"day": "Päivä",
+			"views": "Katselukerrat",
+			"week": "Viikko",
+			"bookings": "Ajanvaraukset verkossa"
+		},
+		"weeklyHeading": "Viikoittain",
+		"weeklyCaption": "Katselukerrat ja ajanvaraukset verkossa viikoittain",
+		"weekOf": "Viikko alkaen {date}",
+		"bookingsNote": "Ajat, jotka potilaat varasivat verkossa kyseisellä viikolla, riippumatta siitä, toteutuivatko ne vai onko niitä sittemmin siirretty tai peruttu.",
+		"checklistHeading": "Mitä sivulta puuttuu",
+		"checklistLead": "{done}/{total}: sivu on {score} % valmis. Valmis sivu auttaa potilaita tietämään, voivatko he tulla.",
+		"checklist": {
+			"published": "Sivu julkaistu",
+			"photo": "Kuva",
+			"bio": "Esittely",
+			"languages": "Palvelukielet",
+			"fees": "Hinnat",
+			"paymentMethods": "Hyväksytyt maksutavat",
+			"accessibility": "Paikan esteettömyys",
+			"hours": "Kalenterin aukioloajat",
+			"booking": "Ajanvaraus verkossa avoinna"
+		},
+		"done": "Valmis",
+		"todo": "Tekemättä",
+		"fix": {
+			"editor": "Täydennä",
+			"agenda": "Määritä kalenteri",
+			"askOwner": "Palvelupaikan haltija määrittää"
+		},
+		"privacyHeading": "Miten lasketaan",
+		"privacy": {
+			"counted": "Katselukerta lasketaan, kun sivu näkyy selaimessa, ilman evästettä tai tunnistetta: IP-osoitetta, selainta tai kävijää ei tallenneta, vain päiväkohtainen kokonaismäärä.",
+			"excluded": "Botteja ja linkkien esikatseluja ei lasketa, sama kävijä lasketaan enintään kerran puolessa tunnissa, eikä selaimia, jotka pyytävät, ettei niitä seurata, lasketa lainkaan: luvut ovat suuruusluokkia.",
+			"kept": "Päiväkohtaiset kokonaismäärät säilytetään {months} kuukautta, minkä jälkeen ne poistetaan."
+		},
+		"shareLink": "Kerro sivustasi: jakopaketti",
+		"countedSince": "Laskettu {date} alkaen, jolloin haltuunottopyyntösi vahvistettiin: sitä aiempia katselukertoja ei näytetä sinulle."
 	},
 	"LegalNoticeFi": {
 		"metaTitle": "Oikeudelliset tiedot · Apercura",
@@ -2239,5 +2301,57 @@
 			"tilastot siitä, kuka sivuanne katsoo;",
 			"jakopaketti: linkki, QR-koodi ja juliste."
 		]
+	},
+	"Share": {
+		"metaTitle": "Jaa sivuni · Hallintatila · Apercura",
+		"title": "Jaa sivuni",
+		"lead": "Sivun linkki, sen QR-koodi, odotustilan juliste ja merkki verkkosivustollesi: {name}.",
+		"removedTitle": "Sivusi on poistettu",
+		"removedBody": "Sitä ei enää julkaista: linkki ja QR-koodi johtavat sivulle, jota ei ole. Jos palautat sen, se palaa seuraavassa viikoittaisessa päivityksessä.",
+		"unpublishedTitle": "Sivuasi ei ole vielä julkaistu",
+		"unpublishedBody": "Linkki johtaa tietovarannon sivulle ilman lisäämiäsi tietoja. Julkaise sivusi, jotta potilaat ja jaot näyttävät sinun versiosi.",
+		"unpublishedLink": "Julkaise editorista",
+		"linkHeading": "Sivun linkki",
+		"linkLead": "Sähköpostisi allekirjoitukseen, verkkosivustollesi tai viestiin potilaillesi.",
+		"linkLabel": "Sivun osoite",
+		"copy": "Kopioi",
+		"copied": "Kopioitu leikepöydälle.",
+		"copyFailed": "Kopiointi epäonnistui: valitse teksti ja kopioi se itse.",
+		"qrHeading": "QR-koodi",
+		"qrLead": "Potilaat skannaavat sen puhelimensa kameralla avatakseen sivun. Tulostusvalmiit tiedostot, musta valkoisella.",
+		"qrLabel": "QR-koodi osoitteeseen {url}",
+		"downloadSvg": "Lataa SVG-muodossa",
+		"downloadPng": "Lataa PNG-muodossa",
+		"qrHint": "Jätä koodin ympärille valkoinen reunus ({margin} moduulia) ja tulosta se vähintään 2 cm leveäksi.",
+		"badgeHeading": "Merkki verkkosivustollesi",
+		"badgeLead": "”Löydä meidät Apercurasta” -linkki liitettäväksi verkkosivustollesi. Kuva ja linkki, ei muuta: ei skriptiä, ei evästettä, ei kävijöiden seurantaa.",
+		"badgePreview": "Esikatselu",
+		"badgeLabel": "Merkin HTML-koodi",
+		"badgeHint": "Liitä se verkkosivustosi sille sivulle, jolla merkin pitää näkyä.",
+		"posterHeading": "Odotustilan juliste",
+		"posterLead": "Tulostettava sivu, jossa on nimesi ja QR-koodi. Se avautuu esikatseluun; tulosta se selaimestasi.",
+		"poster": {
+			"a4": "A4-juliste",
+			"a5": "A5-juliste",
+			"metaTitle": "Tulostettava juliste · Hallintatila · Apercura",
+			"title": "Tulostettava juliste",
+			"lead": "Tarkista esikatselu ja tulosta sitten. Juliste on ranskaksi, sitä lukevien potilaiden kielellä.",
+			"formatsLabel": "Julisteen koko",
+			"print": "Tulosta juliste",
+			"back": "Takaisin jakopakettiin",
+			"printHint": "Valitse tulostusikkunassa julisteen paperikoko ja mittakaava 100 %, ilman ylä- ja alatunnisteita.",
+			"sheetLabel": "Julisteen esikatselu",
+			"sheet": {
+				"headlineBooking": "Varaa aika verkossa",
+				"headlineFind": "Löydä meidät Apercurasta",
+				"qrLabel": "QR-koodi palvelupaikan sivulle Apercurassa",
+				"scan": "Skannaa tämä koodi puhelimesi kameralla.",
+				"footBooking": "Maksuton, ilman käyttäjätilin luomista.",
+				"footFind": "Palvelupaikan osoite, puhelinnumero ja käytännön tiedot."
+			}
+		},
+		"badge": {
+			"lead": "Löydä meidät palvelusta"
+		}
 	}
 }

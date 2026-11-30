@@ -206,3 +206,16 @@ export function placeLabel(
 	if (place.kind === "arrondissement" || !place.departmentCode) return place.name;
 	return `${place.name} (${place.departmentCode})`;
 }
+
+/**
+ * What a suggested place says under its name: its department, so homonyms read apart. France
+ * prints the department's code with its name ("69 · Rhône"); every other market its name alone
+ * ("County Kerry", not Tailte Éireann's "70000"), for the reasons `placeLabel` gives.
+ */
+export function placeHint(
+	place: { departmentCode: string | null; departmentName: string | null },
+	country = "FR",
+): string {
+	const code = country === "FR" ? place.departmentCode : null;
+	return [code, place.departmentName].filter(Boolean).join(" · ");
+}

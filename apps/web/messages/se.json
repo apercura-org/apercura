@@ -644,32 +644,210 @@
 			"vardcentraler": "Vårdcentraler"
 		},
 		"practiceKind": {
-			"office": "Adress"
+			"office": "Adress",
+			"health_center": "Vårdcentral",
+			"hospital": "Sjukhus eller klinik",
+			"locum": "Vikarie",
+			"non_clinical": "Icke-klinisk verksamhet"
 		}
 	},
 	"Profile": {
+		"presentationHeading": "Presentation",
+		"practicalHeading": "Praktisk information",
+		"fields": {
+			"languages": "Språk som talas",
+			"accessibility": "Tillgänglighet",
+			"website": "Webbplats",
+			"fees": "Avgifter",
+			"paymentMethods": "Betalningssätt"
+		},
+		"accessibility": {
+			"stepFree": "Entré utan trappsteg",
+			"lift": "Hiss",
+			"parking": "Parkering i närheten"
+		},
+		"languages": {
+			"fr": "Franska",
+			"en": "Engelska",
+			"es": "Spanska",
+			"de": "Tyska",
+			"it": "Italienska",
+			"pt": "Portugisiska",
+			"ar": "Arabiska",
+			"zh": "Kinesiska",
+			"ru": "Ryska",
+			"tr": "Turkiska",
+			"ro": "Rumänska",
+			"pl": "Polska",
+			"nl": "Nederländska",
+			"vi": "Vietnamesiska",
+			"fa": "Persiska",
+			"he": "Hebreiska",
+			"uk": "Ukrainska",
+			"lsf": "Franskt teckenspråk"
+		},
+		"paymentMethods": {
+			"card": "Bankkort",
+			"cash": "Kontanter",
+			"cheque": "Check",
+			"transfer": "Banköverföring"
+		},
 		"fees": {
+			"range": "{min} till {max}",
 			"fromOwner": "Avgifterna har angetts av verksamheten."
 		}
 	},
 	"Editor": {
+		"metaTitle": "Er sida · Apercura",
+		"title": "Er sida",
+		"lead": "Komplettera den offentliga sidan för {name}. Bara ren text; det ni döljer visas aldrig.",
+		"empty": {
+			"title": "Ingen sida att redigera ännu",
+			"body": "Sidan visas här när ert övertagande har bekräftats.",
+			"action": "Ta över vår sida"
+		},
+		"pending": "Vänta lite",
+		"viewPublic": "Se den offentliga sidan",
+		"jumpToPreview": "Gå till förhandsvisningen",
+		"formLabel": "Sidans innehåll",
+		"removed": {
+			"title": "Er sida är borttagen från katalogen",
+			"body": "Ingen kan se den, och dess innehåll är raderat. Ni kan återställa den längst ner på den här sidan: den kommer tillbaka vid nästa veckovisa uppdatering av registret."
+		},
+		"unpublished": {
+			"title": "Ert innehåll är inte publicerat ännu",
+			"link": "Slutför sidan"
+		},
 		"photo": {
-			"lead": "Valfritt. En bild av verksamheten, eller av entrén."
+			"title": "Bild",
+			"lead": "Valfritt. En bild av verksamheten, eller av entrén.",
+			"current": "Nuvarande bild",
+			"none": "Ingen bild.",
+			"add": "Lägg till en bild",
+			"replace": "Byt bild",
+			"remove": "Ta bort bilden",
+			"hint": "JPEG, PNG eller WebP, högst 5 MB. Vi beskär den kvadratiskt och tar bort dess metadata (plats, enhet)."
+		},
+		"visibility": {
+			"label": "Visa {field} på sidan",
+			"shown": "Visas"
 		},
 		"presentation": {
-			"headlineHint": "En rad under typen av verksamhet, högst {max} tecken."
+			"title": "Presentation",
+			"lead": "Bara saklig information: inga omdömen, inga jämförelser.",
+			"headline": "Rubrik",
+			"headlineHint": "En rad under typen av verksamhet, högst {max} tecken.",
+			"bio": "Presentation",
+			"bioHint": "Ren text, högst {max} tecken. Lämna en tom rad mellan styckena."
+		},
+		"languages": {
+			"title": "Språk som talas"
+		},
+		"fees": {
+			"title": "Avgifter och ersättning",
+			"lead": "Krävs innan onlinebokning kan öppnas: era avgifter och de betalningssätt ni tar emot.",
+			"requiredBadge": "Krävs för bokning",
+			"ameliPrefill": "Förifyllt från Assurance Maladies register. Era egna uppgifter ersätter det på sidan.",
+			"sector": "Avtal",
+			"agreement": "Avtal",
+			"notStated": "Inte angivet",
+			"optam": "Begränsade tilläggsarvoden (OPTAM)",
+			"optamNone": "Ingår inte",
+			"carteVitale": "Carte Vitale",
+			"carteVitaleYes": "Godtas",
+			"carteVitaleNo": "Godtas inte",
+			"itemsTitle": "Avgifter",
+			"noItem": "Ingen avgift ännu.",
+			"itemLabel": "Avgift {n}: vad",
+			"itemPlaceholder": "Besök",
+			"amount": "Belopp (€)",
+			"maxAmount": "Upp till (€)",
+			"removeItem": "Ta bort avgift {n}",
+			"remove": "Ta bort",
+			"addItem": "Lägg till en avgift",
+			"note": "Anmärkning om avgifterna",
+			"noteHint": "Till exempel vad tilläggsavgifter beror på.",
+			"payments": "Betalningssätt som godtas",
+			"requiredHint": "Bokningen förblir stängd tills minst en avgift och ett betalningssätt har angetts."
+		},
+		"access": {
+			"title": "Tillgänglighet",
+			"notes": "Information om tillgänglighet",
+			"notesHint": "Våning, entré, kollektivtrafik."
 		},
 		"contact": {
+			"title": "Webbplats och telefon",
+			"website": "Webbplats",
 			"websiteHint": "Verksamhetens webbplats, börjar med https://",
 			"showPhone": "Visa verksamhetens telefonnummer",
 			"showPhoneHint": "När det är dolt föreslår sidan inte längre att man ringer verksamheten."
 		},
+		"failure": {
+			"generic": "Något gick fel. Försök igen om en stund.",
+			"invalid": "Några fält behöver rättas: se meddelandena under dem.",
+			"lastSite": "Minst en adress måste fortsätta att visas: en sida utan adress kan inte publiceras.",
+			"unknownPlace": "Vi känner inte till det här postnumret och den här orten. Kontrollera dem.",
+			"badPhone": "Telefonnumret är inte giltigt.",
+			"photoTooLarge": "Bilden är större än 5 MB.",
+			"photoUnsupported": "Den här filen kan inte användas som bild: skicka en JPEG, PNG eller WebP."
+		},
+		"saved": "Sparat. Den offentliga sidan är uppdaterad.",
+		"savedDraft": "Sparat. Publicera sidan för att visa det.",
+		"save": "Spara sidan",
+		"lastSaved": "Senast sparad {date}",
 		"sites": {
+			"title": "Adresser",
+			"lead": "Välj vilka adresser sidan visar. Adresser från registret kan döljas, men inte ändras.",
+			"unnamed": "Adress utan namn",
+			"added": "Tillagd av er",
+			"shownNamed": "Visa {name} på sidan",
+			"remove": "Ta bort",
 			"registryNote": "Är en adress från registret fel? Rättelsen görs hos källan: ett apotek anmäler ändringen till Läkemedelsverket, en vårdcentral till Västra Götalandsregionen; sidan följer efter vid nästa import.",
-			"phoneHint": "Verksamhetens nummer, så som det visas på sidan."
+			"addTitle": "Lägg till en adress",
+			"name": "Namn på stället",
+			"address": "Gatuadress",
+			"postcode": "Postnummer",
+			"city": "Ort",
+			"phone": "Telefon (valfritt)",
+			"phoneHint": "Verksamhetens nummer, så som det visas på sidan.",
+			"add": "Lägg till adressen"
+		},
+		"remove": {
+			"title": "Ta bort er sida",
+			"lead": "Sidan försvinner från katalogen, sökningarna och sökmotorerna, och kommer inte tillbaka vid nästa import. Dess adresser, presentation, bild, avgifter och statistik raderas direkt; kontot och kalendern finns kvar. Ni kan återställa den här: registrets sida kommer tillbaka vid nästa veckovisa uppdatering, och ni kompletterar den på nytt.",
+			"action": "Ta bort vår sida från katalogen",
+			"restore": "Återställ vår sida",
+			"dialog": {
+				"title": "Ta bort er sida från katalogen?",
+				"intro": "Sidan försvinner direkt från katalogen, sökningarna och sökmotorerna. Det här innehållet raderas för gott:",
+				"items": {
+					"places": "era adresser",
+					"presentation": "er presentation (rubrik, beskrivning, språk, kompetensområden)",
+					"photo": "er bild",
+					"fees": "era avgifter och betalningssätt",
+					"statistics": "sidans statistik"
+				},
+				"restore": "Kontot och kalendern finns kvar. Om ni återställer sidan kommer den tillbaka från registret vid nästa veckovisa import, och ni fyller i den på nytt.",
+				"understood": "Jag förstår att det här innehållet raderas",
+				"confirm": "Ta bort vår sida",
+				"cancel": "Avbryt"
+			},
+			"busy": "Katalogen uppdateras just nu av den veckovisa importen: er sida har inte ändrats. Försök igen om några minuter."
+		},
+		"preview": {
+			"title": "Förhandsvisning",
+			"note": "Inte sparat ännu",
+			"noSite": "Ingen adress visas.",
+			"unnamedPlace": "Adress"
 		},
 		"issues": {
-			"postcode": "Ett svenskt postnummer har 5 siffror (till exempel 111 22)."
+			"tooLong": "Texten är för lång.",
+			"markup": "Bara ren text: ingen HTML, inga länkar inom hakparenteser.",
+			"required": "Det här fältet är obligatoriskt.",
+			"range": "Det övre beloppet måste vara större än beloppet.",
+			"website": "Den här adressen är inte en webbplats (https://…).",
+			"postcode": "Ett svenskt postnummer har 5 siffror (till exempel 111 22).",
+			"invalid": "Värdet är inte giltigt."
 		}
 	},
 	"Claim": {
@@ -1558,6 +1736,38 @@
 		]
 	},
 	"emails": {
+		"fallback": "Om knappen inte fungerar, kopiera den här länken till webbläsaren:",
+		"claimRegistryLink": {
+			"subject": "Bekräfta övertagandet av en verksamhets sida",
+			"title": "Är det här verksamheten {practitioner}?",
+			"body": [
+				"Någon har bett om att få förvalta sidan för {practitioner} på Apercura. Det här meddelandet skickades till den adress som det offentliga registret publicerar för verksamheten.",
+				"Om begäran kommer från {practitioner}, öppna länken och bekräfta den. Sidan blir då bekräftad."
+			],
+			"action": "Bekräfta övertagandet",
+			"notes": [
+				"Länken fungerar i 24 timmar.",
+				"Väntade ni er inte det här? Bortse från meddelandet: ingenting ändras och sidan förblir som den är."
+			]
+		},
+		"claimReceived": {
+			"subject": "Ert övertagande är under kontroll",
+			"title": "Ert övertagande är under kontroll",
+			"body": [
+				"Hej {name},",
+				"Vi har tagit emot ert övertagande och dess dokument. En person i Apercuras team ringer verksamheten på numret i registret och frågar efter koden som visas i ert utrymme. Ha den till hands.",
+				"Vi kontrollerar övertaganden inom 48 timmar på vardagar."
+			]
+		},
+		"claimVerified": {
+			"subject": "Er sida är bekräftad",
+			"title": "Er sida är bekräftad",
+			"body": [
+				"Hej {name},",
+				"Er sida är nu märkt som bekräftad. Kontrollera de importerade uppgifterna, fyll i avgifter och betalningssätt och publicera sedan sidan."
+			],
+			"action": "Komplettera vår sida"
+		},
 		"claimRejected": {
 			"subject": "Ert övertagande godtogs inte",
 			"title": "Ert övertagande godtogs inte",
@@ -1566,11 +1776,424 @@
 				"Vi kunde inte bekräfta ert övertagande. Motivering från den som granskade ärendet: {reason}",
 				"Ni kan öppna ett nytt övertagande från verksamhetens utrymme, med ett läsbart dokument som visar att ni företräder verksamheten."
 			]
+		},
+		"claimSuperseded": {
+			"subject": "Er åtkomst till en sida har dragits in",
+			"title": "Er åtkomst till en sida har dragits in",
+			"body": [
+				"Hej {name},",
+				"Ett annat konto har visat att det företräder verksamheten bakom en sida som ert konto förvaltade. Ert konto är fryst och dess åtkomst till verksamheten har tagits bort.",
+				"Om ni företräder verksamheten, kontakta oss: kontot kan bara återställas med en ny identitetskontroll."
+			]
+		},
+		"removalReceived": {
+			"subject": "Er begäran om borttagning har tagits emot",
+			"title": "Er begäran om borttagning har tagits emot",
+			"body": [
+				"Sidan är dold från och med nu: den visas, indexeras och listas inte längre.",
+				"Vi kontrollerar begäran och svarar inom högst en månad. När den har bekräftats raderas sidan; en raderad sida kommer inte tillbaka vid nästa import av registret."
+			]
+		},
+		"removalConfirmed": {
+			"subject": "Sidan har raderats",
+			"title": "Sidan har raderats",
+			"body": [
+				"Sidan som ni bad oss ta bort har raderats från Apercura. Den kommer inte tillbaka vid nästa import av registret."
+			]
+		},
+		"removalRejected": {
+			"subject": "Er begäran om borttagning godtogs inte",
+			"title": "Er begäran om borttagning godtogs inte",
+			"body": [
+				"Vi kunde inte bekräfta er begäran om borttagning, så sidan visas igen. Motivering: {reason}",
+				"Om ni driver verksamheten kan ni också ta över sidan och ta bort den själva från ert utrymme."
+			]
+		},
+		"teamInvitation": {
+			"subject": "{inviter} bjuder in er till {practice}",
+			"title": "Gå med i teamet hos {practice}",
+			"body": [
+				"Hej,",
+				"{inviter} bjuder in er till {practice} på Apercura, som {role}.",
+				"För att gå med, logga in eller skapa ett konto med den här e-postadressen och konfigurera sedan en andra faktor (en autentiseringsapp eller en inloggningsnyckel): den skyddar patientuppgifterna som ni kommer att se."
+			],
+			"action": "Gå med i teamet",
+			"notes": [
+				"Inbjudan fungerar i 48 timmar.",
+				"Väntade ni er inte den? Bortse från meddelandet: ingenting händer utan er."
+			]
+		},
+		"contactReceived": {
+			"subject": "Er förfrågan har tagits emot",
+			"title": "Er förfrågan har tagits emot",
+			"body": [
+				"Hej,",
+				"Vi har tagit emot er förfrågan om en sida i Apercuras katalog. En person i teamet hör av sig för att kontrollera att ni företräder verksamheten och hjälpa er att ta över sidan.",
+				"Om ni inte har skickat den här förfrågan, bortse från meddelandet: ingen sida och inget konto har ändrats."
+			]
+		},
+		"adminClaims": {
+			"subject": "{count, plural, one {# övertagande att kontrollera} other {# övertaganden att kontrollera}}",
+			"title": "{count, plural, one {Ett övertagande väntar på beslut} other {# övertaganden väntar på beslut}}",
+			"body": [
+				"{count, plural, one {Ett övertagande har skickats för kontroll} other {# övertaganden har skickats för kontroll}} sedan förra aviseringen.",
+				"Detaljerna finns i kön i verksamhetens utrymme, bakom er andra faktor."
+			],
+			"action": "Öppna övertagandena"
+		},
+		"adminContactRequests": {
+			"subject": "{count, plural, one {# förfrågan ”Det här är vår verksamhet”} other {# förfrågningar ”Det här är vår verksamhet”}}",
+			"title": "{count, plural, one {En kontaktförfrågan väntar på svar} other {# kontaktförfrågningar väntar på svar}}",
+			"body": [
+				"{count, plural, one {En verksamhet som inte kan ta över sin sida ber} other {# verksamheter som inte kan ta över sin sida ber}} om att bli kontaktade, sedan förra aviseringen.",
+				"Deras uppgifter, krypterade, kan läsas i kön i verksamhetens utrymme."
+			],
+			"action": "Öppna förfrågningarna"
 		}
 	},
 	"auth": {
+		"runningHead": "Verksamhetens utrymme",
+		"metadata": {
+			"signIn": "Logga in · Apercura",
+			"signUp": "Skapa ett konto · Apercura",
+			"verifyEmail": "Bekräfta e-postadressen · Apercura",
+			"challenge": "Bekräfta att det är ni · Apercura",
+			"security": "Säkerhet · Apercura",
+			"home": "Ert utrymme · Apercura"
+		},
+		"common": {
+			"email": "E-postadress",
+			"password": "Lösenord",
+			"pending": "Vänta lite",
+			"loading": "Laddar",
+			"signOut": "Logga ut",
+			"signingOut": "Loggar ut",
+			"totpCode": "Den sexsiffriga koden från autentiseringsappen"
+		},
+		"errors": {
+			"generic": "Något gick fel. Försök igen om en stund.",
+			"tooManyRequests": "För många försök. Vänta en minut och försök igen.",
+			"invalidCredentials": "E-postadressen och lösenordet stämmer inte överens.",
+			"emailNotVerified": "Bekräfta först er e-postadress: vi har just skickat en ny länk.",
+			"invalidCode": "Koden är inte giltig. Kontrollera koden och försök igen.",
+			"locked": "För många felaktiga koder. Vänta 15 minuter och logga sedan in igen.",
+			"passwordTooShort": "Lösenordet är för kort: använd minst 12 tecken.",
+			"passwordTooLong": "Lösenordet är för långt: använd högst 128 tecken.",
+			"userExists": "Ett konto använder redan den här e-postadressen. Logga in i stället.",
+			"invalidPassword": "Lösenordet är inte rätt.",
+			"mfaRequired": "Bekräfta först att det är ni med er andra faktor.",
+			"lastFactor": "Lägg till en annan andra faktor innan ni tar bort den här: kontot måste alltid ha en kvar.",
+			"passkeyFailed": "Inloggningsnyckeln kunde inte användas. Försök igen, eller använd lösenord och kod.",
+			"accountFrozen": "Det här kontot är fryst efter en invändning mot en sida. Kontakta oss för att återställa det med en ny identitetskontroll."
+		},
+		"signIn": {
+			"title": "Logga in",
+			"lead": "Verksamhetens utrymme: er sida, er kalender, ert team.",
+			"asideFactor": "Varje konto som har åtkomst till tidsbokningar behöver en andra faktor: en kod från en autentiseringsapp eller en inloggningsnyckel.",
+			"asidePasskey": "En inloggningsnyckel sparas på telefonen eller datorn och låses upp med fingeravtryck, ansikte eller pinkod.",
+			"passwordHeading": "Med lösenord",
+			"submit": "Logga in",
+			"passkeyHeading": "Med en inloggningsnyckel",
+			"passkeyHint": "Inget lösenord behövs: enheten bekräftar att det är ni.",
+			"passkey": "Logga in med en inloggningsnyckel",
+			"noAccount": "Inget konto ännu?",
+			"signUpLink": "Skapa ett konto",
+			"totpHeading": "Ange koden",
+			"backupHeading": "Ange en reservkod",
+			"totpLead": "Öppna autentiseringsappen och ange den sexsiffriga kod som visas för Apercura.",
+			"backupLead": "Varje reservkod fungerar en gång. Ni fick dem när ni konfigurerade autentiseringsappen.",
+			"backupCode": "Reservkod",
+			"verify": "Bekräfta",
+			"useBackupCode": "Använd en reservkod i stället",
+			"useTotp": "Använd autentiseringsappen i stället",
+			"pscHeading": "Med Pro Santé Connect",
+			"pscHint": "När e-CPS-appen eller CPS-kortet har kopplats till kontot från ett övertagande loggar det in er utan någon ytterligare kod.",
+			"psc": "Logga in med Pro Santé Connect",
+			"pscFailed": "Inloggningen med Pro Santé Connect fungerade inte. Koppla det först till kontot från ert övertagande, eller logga in med lösenord."
+		},
+		"signUp": {
+			"title": "Skapa ett konto",
+			"lead": "Kostnadsfritt för verksamheter och deras medarbetare.",
+			"asideSteps": "Tre steg: skapa kontot, bekräfta e-postadressen och konfigurera sedan en andra faktor.",
+			"asideFree": "Att skapa ett konto ändrar ingen offentlig sida. Övertagandet av sidan kommer sedan.",
+			"name": "För- och efternamn",
+			"emailHint": "Vi skickar en bekräftelselänk till den här adressen.",
+			"passwordHint": "Minst {min} tecken. En lång mening är lätt att komma ihåg.",
+			"submit": "Skapa kontot",
+			"haveAccount": "Har ni redan ett konto?",
+			"signInLink": "Logga in",
+			"sentHeading": "Titta i inkorgen",
+			"sentTitle": "Vi har skickat en bekräftelselänk till {email}.",
+			"sentBody": "Öppna e-postmeddelandet och följ länken inom en timme. Logga sedan in för att konfigurera er andra faktor.",
+			"sentHint": "Har inget kommit efter några minuter? Titta i skräpposten, eller logga in: då skickar vi en ny länk."
+		},
+		"verifyEmail": {
+			"title": "Bekräfta e-postadressen",
+			"successTitle": "E-postadressen är bekräftad.",
+			"successBody": "Logga in med lösenordet för att konfigurera er andra faktor.",
+			"errorTitle": "Den här länken fungerar inte längre.",
+			"errorBody": "Den kan ha gått ut eller redan ha använts. Logga in: då skickar vi en ny länk.",
+			"signIn": "Logga in"
+		},
+		"challenge": {
+			"title": "Bekräfta att det är ni",
+			"lead": "Kontot har en andra faktor: använd den för att öppna ert utrymme.",
+			"aside": "Lösenordet räcker inte ensamt för att komma åt tidsbokningar.",
+			"passkeyHeading": "Med en inloggningsnyckel",
+			"passkeyLead": "Enheten ber om fingeravtryck, ansikte eller pinkod.",
+			"passkey": "Använd min inloggningsnyckel",
+			"totpHeading": "Med autentiseringsappen",
+			"otherHeading": "Inte ni, eller ingen åtkomst till er faktor?",
+			"otherLead": "Logga ut. Att återställa ett konto kräver en ny identitetskontroll."
+		},
+		"security": {
+			"title": "Säkerhet",
+			"lead": "Hur ni loggar in, och var ni är inloggade.",
+			"enrolLead": "Ett sista steg före ert utrymme: konfigurera en andra faktor.",
+			"enrolTitle": "Välj en andra faktor för att fortsätta",
+			"enrolBody": "Apercura kräver en för varje konto som har åtkomst till tidsbokningar. En autentiseringsapp eller en inloggningsnyckel fungerar båda; ni kan lägga till den andra senare.",
+			"continue": "Fortsätt till ert utrymme",
+			"actions": "Åtgärder",
+			"totp": {
+				"heading": "Autentiseringsapp",
+				"lead": "En app i telefonen (till exempel FreeOTP, Aegis eller Google Authenticator) visar en ny sexsiffrig kod var 30:e sekund.",
+				"enabledTitle": "Autentiseringsappen är konfigurerad.",
+				"enabledBody": "Ni ombeds ange en kod varje gång ni loggar in med lösenord.",
+				"scanHeading": "1. Skanna QR-koden",
+				"scanLead": "Lägg till ett konto i autentiseringsappen och skanna den här koden. Om ni inte kan skanna den, skriv in konfigurationsnyckeln.",
+				"qrLabel": "QR-kod för att lägga till Apercura i autentiseringsappen",
+				"manualKey": "Konfigurationsnyckel",
+				"codesHeading": "2. Spara reservkoderna",
+				"codesLead": "Om ni tappar bort telefonen kan ni logga in en gång med var och en av de här koderna. Skriv ut dem eller spara dem i en lösenordshanterare; de visas bara nu.",
+				"confirmHeading": "3. Ange koden som appen visar",
+				"confirm": "Aktivera",
+				"password": "Ert lösenord",
+				"passwordHint": "Vi frågar efter det igen innan sättet att logga in ändras.",
+				"start": "Konfigurera appen"
+			},
+			"passkeys": {
+				"heading": "Inloggningsnycklar",
+				"lead": "En inloggningsnyckel stannar på telefonen, datorn eller en säkerhetsnyckel och låses upp med fingeravtryck, ansikte eller pinkod. Inget att skriva, inget att stjäla.",
+				"addedTitle": "Inloggningsnyckeln har lagts till.",
+				"name": "Namn",
+				"added": "Tillagd",
+				"unnamed": "Inloggningsnyckel",
+				"removeNamed": "Ta bort {name}",
+				"remove": "Ta bort",
+				"none": "Ingen inloggningsnyckel ännu.",
+				"nameLabel": "Namn på den nya inloggningsnyckeln (valfritt)",
+				"nameHint": "Till exempel: datorn i receptionen.",
+				"add": "Lägg till en inloggningsnyckel"
+			},
+			"sessions": {
+				"heading": "Var ni är inloggade",
+				"lead": "En session avslutas efter 12 timmar utan användning. Logga ut alla sessioner ni inte känner igen.",
+				"device": "Enhet",
+				"lastActive": "Senast aktiv",
+				"unknownDevice": "Okänd enhet",
+				"current": "Den här sessionen",
+				"revoke": "Logga ut",
+				"everywhereHint": "Har ni tappat bort en enhet eller delat lösenordet? Logga ut alla sessioner, även den här.",
+				"everywhere": "Logga ut överallt"
+			},
+			"data": {
+				"heading": "Era uppgifter",
+				"lead": "En kopia av allt vi har om kontot, och radering av det.",
+				"exportHeading": "Ladda ner era uppgifter",
+				"exportBody": "En JSON-fil med kontot, inloggningsmetoderna (aldrig deras hemligheter), sessionerna, verksamheterna, övertagandena och sidans innehåll.",
+				"export": "Ladda ner mina uppgifter",
+				"deleteHeading": "Radera kontot",
+				"deleteBody": "Kontot, sessionerna, övertagandena och dokumenten raderas. Sidan återgår till uppgifterna i registret: inte övertagen, utan ert innehåll eller er bild.",
+				"closeEffect": "När en verksamhet stängs ställs dess kommande tidsbokningar in (patienterna får besked via e-post), dess kalenderlänkar återkallas och patienternas uppgifter raderas inom ett dygn. Åtkomstloggen sparas i ett år.",
+				"practiceChoice": "Vad händer med {name}?",
+				"close": "Stäng verksamheten: medlemmarna förlorar åtkomsten",
+				"transfer": "Lämna över den till {name} ({email})",
+				"practiceAlone": "{name} stängs tillsammans med kontot (ni är dess enda medlem).",
+				"confirmEmail": "Skriv er e-postadress för att bekräfta",
+				"confirmEmailHint": "Raderingen kan inte ångras.",
+				"mismatch": "Det här är inte kontots e-postadress.",
+				"hasTeam": "Välj vad som händer med varje verksamhet som har ett team.",
+				"lastAdmin": "Ni är plattformens sista administratör: utse en annan först.",
+				"failed": "Kontot kunde inte raderas. Försök igen om en stund.",
+				"delete": "Radera mitt konto"
+			}
+		},
+		"app": {
+			"title": "Ert utrymme",
+			"lead": "Inloggad som {email}.",
+			"homeLink": "Apercura, startsida",
+			"nav": {
+				"label": "Verksamhetens utrymme",
+				"home": "Ert utrymme",
+				"security": "Säkerhet",
+				"page": "Er sida",
+				"adminClaims": "Övertaganden",
+				"adminReports": "Felanmälningar",
+				"today": "I dag",
+				"agenda": "Kalender",
+				"team": "Team",
+				"menu": "Meny",
+				"stats": "Statistik",
+				"share": "Dela",
+				"adminContacts": "Kontaktförfrågningar",
+				"adminSection": "Administration"
+			},
+			"practicesHeading": "Era verksamheter",
+			"columns": {
+				"practice": "Verksamhet",
+				"role": "Er roll",
+				"page": "Sida",
+				"status": "Status",
+				"next": "Nästa steg"
+			},
+			"emptyTitle": "Ingen verksamhet ännu",
+			"emptyBody": "Verksamheten visas här när sidan har tagits över och bekräftats.",
+			"emptyAction": "Hitta vår sida",
+			"securityHeading": "Kontots säkerhet",
+			"securityBody": "Kontot skyddas av en andra faktor. Hantera autentiseringsappen, inloggningsnycklarna och sessionerna.",
+			"securityLink": "Säkerhetsinställningar",
+			"claimsHeading": "Er sida och era övertaganden",
+			"editPage": "Redigera sidan",
+			"openClaim": "Öppna övertagandet",
+			"adminRunningHead": "Administration",
+			"agendaHeading": "Kalender",
+			"agendaBody": "Er dag, er vecka, förfrågningarna att besvara och bokningsinställningarna.",
+			"agendaLink": "Öppna dagens kalender",
+			"invitationsHeading": "Inbjudningar",
+			"invitationBody": "{practice} bjuder in er till sitt team.",
+			"invitationLink": "Svara på inbjudan",
+			"pageHeading": "Er sida",
+			"pageSummary": "{views, plural, =0 {Inga visningar} one {# visning} other {# visningar}} de senaste 30 dagarna; sidan är {score} % komplett.",
+			"statsLink": "Se statistiken och vad som saknas",
+			"shareLink": "Dela sidan: länk, QR-kod, affisch"
+		},
+		"roles": {
+			"owner": "Ägare",
+			"practitioner": "Vårdpersonal",
+			"assistant": "Assistent"
+		},
 		"email": {
-			"footer": "Apercura: den öppna katalogen över vården i Sverige. Gratis och med öppen källkod."
+			"wordmark": "Apercura",
+			"runningHead": "Verksamhetens utrymme",
+			"footer": "Apercura: den öppna katalogen över vården i Sverige. Gratis och med öppen källkod.",
+			"verify": {
+				"subject": "Bekräfta er e-postadress",
+				"preview": "Bekräfta er e-postadress för att slutföra skapandet av ert konto på Apercura.",
+				"title": "Bekräfta er e-postadress",
+				"greeting": "Hej {name},",
+				"body": "Ni har just skapat ett konto på Apercura. Bekräfta att den här adressen är er för att fortsätta.",
+				"action": "Bekräfta min adress",
+				"fallback": "Om knappen inte fungerar, kopiera den här länken till webbläsaren:",
+				"expiry": "Länken fungerar i en timme.",
+				"ignore": "Har ni inte skapat det här kontot? Bortse från meddelandet: ingenting händer."
+			}
+		}
+	},
+	"Stats": {
+		"metaTitle": "Statistik · Verksamhetens utrymme · Apercura",
+		"title": "Statistik",
+		"lead": "Visningar av sidan för {name}, dess onlinebokningar och vad den fortfarande saknar.",
+		"summaryHeading": "I korthet",
+		"summary": {
+			"views": "Visningar, senaste 30 dagarna",
+			"bookings": "Onlinebokningar, senaste 12 veckorna",
+			"completion": "Sidan komplett"
+		},
+		"dailyHeading": "Visningar per dag",
+		"noViews": "Inga visningar räknade de senaste 30 dagarna. Visningar räknas från och med att sidan tas över.",
+		"chartTitle": "Visningar per dag, senaste 30 dagarna",
+		"chartSummary": "{total, plural, one {# visning} other {# visningar}} på 30 dagar; flest: {max} den {day}.",
+		"dailyTableToggle": "Se siffrorna dag för dag",
+		"dailyCaption": "Visningar per dag",
+		"columns": {
+			"day": "Dag",
+			"views": "Visningar",
+			"week": "Vecka",
+			"bookings": "Onlinebokningar"
+		},
+		"weeklyHeading": "Per vecka",
+		"weeklyCaption": "Visningar och onlinebokningar per vecka",
+		"weekOf": "Veckan som börjar {date}",
+		"bookingsNote": "Tider som patienter bokade online den veckan, oavsett om besöken har ägt rum, flyttats eller ställts in sedan dess.",
+		"checklistHeading": "Vad sidan saknar",
+		"checklistLead": "{done} av {total}: sidan är {score} % komplett. En komplett sida hjälper patienterna att veta om de kan komma.",
+		"checklist": {
+			"published": "Sidan publicerad",
+			"photo": "Bild",
+			"bio": "Presentation",
+			"languages": "Språk som talas",
+			"fees": "Avgifter",
+			"paymentMethods": "Betalningssätt som godtas",
+			"accessibility": "Ställets tillgänglighet",
+			"hours": "Öppettider i kalendern",
+			"booking": "Onlinebokning öppen"
+		},
+		"done": "Klart",
+		"todo": "Att göra",
+		"fix": {
+			"editor": "Komplettera",
+			"agenda": "Konfigurera kalendern",
+			"askOwner": "Anges av verksamhetens ägare"
+		},
+		"privacyHeading": "Hur det räknas",
+		"privacy": {
+			"counted": "En visning räknas när sidan visas i en webbläsare, utan kakor eller identifierare: ingen IP-adress, ingen webbläsare och ingen besökare registreras, bara en summa per dag.",
+			"excluded": "Robotar och länkförhandsvisningar räknas inte, en besökare räknas högst en gång per halvtimme, och webbläsare som ber om att inte spåras räknas inte alls: siffrorna visar en storleksordning.",
+			"kept": "Dagssummorna sparas i {months} månader och raderas sedan."
+		},
+		"shareLink": "Gör sidan känd: delningspaketet",
+		"countedSince": "Räknat sedan {date}, dagen då ert övertagande bekräftades: visningar från tiden före visas inte för er."
+	},
+	"Share": {
+		"metaTitle": "Dela vår sida · Verksamhetens utrymme · Apercura",
+		"title": "Dela vår sida",
+		"lead": "Länken till sidan för {name}, dess QR-kod, en affisch till väntrummet och en märkning till er webbplats.",
+		"removedTitle": "Er sida är borttagen",
+		"removedBody": "Den är inte längre publicerad: länken och QR-koden leder till en sida som saknas. Om ni återställer den kommer den tillbaka vid nästa veckovisa uppdatering.",
+		"unpublishedTitle": "Er sida är inte publicerad ännu",
+		"unpublishedBody": "Länken leder till registrets sida, utan det ni har lagt till. Publicera den så att patienter och delningar visar er version.",
+		"unpublishedLink": "Publicera från sidredigeringen",
+		"linkHeading": "Länken till sidan",
+		"linkLead": "Till er e-postsignatur, er webbplats eller ett meddelande till era patienter.",
+		"linkLabel": "Sidans adress",
+		"copy": "Kopiera",
+		"copied": "Kopierat till urklipp.",
+		"copyFailed": "Kopieringen misslyckades: markera texten och kopiera den för hand.",
+		"qrHeading": "QR-koden",
+		"qrLead": "Patienterna skannar den med mobilkameran för att öppna sidan. Filer redo att skriva ut, svart på vitt.",
+		"qrLabel": "QR-kod till {url}",
+		"downloadSvg": "Ladda ner som SVG",
+		"downloadPng": "Ladda ner som PNG",
+		"qrHint": "Behåll den vita marginalen runt koden ({margin} moduler) och skriv ut den minst 2 cm bred.",
+		"badgeHeading": "Märkningen till er webbplats",
+		"badgeLead": "En länk ”Hitta oss på Apercura” att klistra in på er webbplats. En bild och en länk, inget annat: inget skript, inga kakor, ingen spårning av besökare.",
+		"badgePreview": "Förhandsvisning",
+		"badgeLabel": "Märkningens HTML-kod",
+		"badgeHint": "Klistra in den på den sida på er webbplats där märkningen ska visas.",
+		"posterHeading": "Affischen till väntrummet",
+		"posterLead": "En sida att skriva ut med verksamhetens namn och QR-koden. Den öppnas i en förhandsvisning; skriv ut den från webbläsaren.",
+		"poster": {
+			"a4": "Affisch i A4",
+			"a5": "Affisch i A5",
+			"metaTitle": "Affisch att skriva ut · Verksamhetens utrymme · Apercura",
+			"title": "Affisch att skriva ut",
+			"lead": "Kontrollera förhandsvisningen och skriv sedan ut. Affischen är på franska, språket hos patienterna som kommer att läsa den.",
+			"formatsLabel": "Affischens storlek",
+			"print": "Skriv ut affischen",
+			"back": "Tillbaka till delningspaketet",
+			"printHint": "Välj affischens pappersstorlek och skala 100 % i utskriftsdialogen, utan sidhuvud och sidfot.",
+			"sheetLabel": "Förhandsvisning av affischen",
+			"sheet": {
+				"headlineBooking": "Boka tid online",
+				"headlineFind": "Hitta oss på Apercura",
+				"qrLabel": "QR-kod till verksamhetens sida på Apercura",
+				"scan": "Skanna koden med mobilkameran.",
+				"footBooking": "Kostnadsfritt, utan att skapa ett konto.",
+				"footFind": "Verksamhetens adress, telefonnummer och praktiska information."
+			}
+		},
+		"badge": {
+			"lead": "Hitta oss på"
 		}
 	}
 }

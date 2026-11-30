@@ -266,7 +266,8 @@ export function practitionerPageLocale(country: string, locale: Locale): Locale 
  * Austrian overrides (`messages/at.json`) where Austria words or rules differ; `en-GB`
  * reads the English catalog with the UK's overrides (`messages/gb.json`); `cs-CZ` reads the English
  * catalog with the Czech texts on top (`messages/cz.json`): every key shown under `/cz` is Czech,
- * the practitioner space's rarer screens fall back to English; `es-ES` reads the Spanish catalog
+ * only texts written for France (the agenda and team of its online booking, the practitioner
+ * landing) fall back to English (`catalog-fallbacks.test.ts` lists them); `es-ES` reads the Spanish catalog
  * with Spain's overrides (`messages/es-ES.json`: `es.json` is the Spanish language's catalog, the
  * one `/fr-es` reads), and `it-IT` the Italian catalog with Italy's overrides
  * (`messages/it-IT.json`: `it.json` is the one `/fr-it` reads), and `de-DE` the German catalog

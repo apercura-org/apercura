@@ -95,6 +95,12 @@
 			"DE": "Niemcy",
 			"FI": "Finlandia",
 			"SI": "Słowenia",
+			"LV": "Łotwa",
+			"LT": "Litwa",
+			"EE": "Estonia",
+			"NO": "Norwegia",
+			"IE": "Irlandia",
+			"CY": "Cypr",
 			"SE": "Szwecja",
 			"MT": "Malta"
 		}
@@ -1525,11 +1531,67 @@
 		}
 	},
 	"Stats": {
-		"chartSummary": "{total, plural, one {# wyświetlenie} few {# wyświetlenia} many {# wyświetleń} other {# wyświetlenia}} w ciągu 30 dni; najwięcej: {max} dnia {day}."
+		"metaTitle": "Statystyki · Strefa dla placówek · Apercura",
+		"title": "Statystyki",
+		"lead": "Wyświetlenia strony placówki {name}, jej rezerwacje online i to, czego jeszcze na niej brakuje.",
+		"summaryHeading": "W skrócie",
+		"summary": {
+			"views": "Wyświetlenia, ostatnie 30 dni",
+			"bookings": "Rezerwacje online, ostatnie 12 tygodni",
+			"completion": "Kompletność strony"
+		},
+		"dailyHeading": "Wyświetlenia dziennie",
+		"noViews": "Brak wyświetleń w ostatnich 30 dniach. Wyświetlenia są liczone od chwili przejęcia strony.",
+		"chartTitle": "Wyświetlenia dziennie, ostatnie 30 dni",
+		"chartSummary": "{total, plural, one {# wyświetlenie} few {# wyświetlenia} many {# wyświetleń} other {# wyświetlenia}} w ciągu 30 dni; najwięcej: {max} dnia {day}.",
+		"dailyTableToggle": "Zobacz dane dzień po dniu",
+		"dailyCaption": "Wyświetlenia dziennie",
+		"columns": {
+			"day": "Dzień",
+			"views": "Wyświetlenia",
+			"week": "Tydzień",
+			"bookings": "Rezerwacje online"
+		},
+		"weeklyHeading": "Tygodniowo",
+		"weeklyCaption": "Wyświetlenia i rezerwacje online w poszczególnych tygodniach",
+		"weekOf": "Tydzień od {date}",
+		"bookingsNote": "Wizyty zarezerwowane przez pacjentów online w danym tygodniu, niezależnie od tego, czy się odbyły, zostały przełożone czy od tego czasu odwołane.",
+		"checklistHeading": "Czego brakuje na stronie",
+		"checklistLead": "{done} z {total}: strona kompletna w {score}%. Kompletna strona pomaga pacjentom ocenić, czy mogą przyjść.",
+		"checklist": {
+			"published": "Strona opublikowana",
+			"photo": "Zdjęcie",
+			"bio": "Prezentacja",
+			"languages": "Języki",
+			"fees": "Ceny",
+			"paymentMethods": "Przyjmowane formy płatności",
+			"accessibility": "Dostępność miejsca",
+			"hours": "Godziny przyjęć w terminarzu",
+			"booking": "Rejestracja online otwarta"
+		},
+		"done": "Gotowe",
+		"todo": "Do zrobienia",
+		"fix": {
+			"editor": "Uzupełnij",
+			"agenda": "Skonfiguruj terminarz",
+			"askOwner": "Ustawia właściciel placówki"
+		},
+		"privacyHeading": "Jak liczymy",
+		"privacy": {
+			"counted": "Wyświetlenie jest liczone, gdy strona pojawi się w przeglądarce, bez plików cookie i bez identyfikatora: nie zapisujemy adresu IP, przeglądarki ani odwiedzającego, tylko sumę dzienną.",
+			"excluded": "Roboty i podglądy linków nie są liczone, odwiedzający jest liczony najwyżej raz na pół godziny, a przeglądarki, które proszą o brak śledzenia, nie są liczone wcale: dane pokazują rząd wielkości.",
+			"kept": "Sumy dzienne są przechowywane przez {months} mies., a potem usuwane."
+		},
+		"shareLink": "Daj znać o stronie: materiały do udostępniania",
+		"countedSince": "Liczone od {date}, dnia weryfikacji Twojego wniosku o przejęcie: wcześniejsze wyświetlenia nie są Ci pokazywane."
 	},
 	"taxonomy": {
 		"practiceKind": {
-			"office": "Placówka"
+			"office": "Placówka",
+			"health_center": "Centrum medyczne",
+			"hospital": "Szpital lub klinika",
+			"locum": "Zastępstwo",
+			"non_clinical": "Działalność niekliniczna"
 		},
 		"listing": {
 			"szpitale": "Szpitale",
@@ -2229,5 +2291,57 @@
 			"statystyki odwiedzin strony;",
 			"materiały do udostępniania: link, kod QR i plakat."
 		]
+	},
+	"Share": {
+		"metaTitle": "Udostępnij moją stronę · Strefa dla placówek · Apercura",
+		"title": "Udostępnij moją stronę",
+		"lead": "Link do strony placówki {name}, jej kod QR, plakat do poczekalni i odznaka na Twoją witrynę.",
+		"removedTitle": "Twoja strona została usunięta",
+		"removedBody": "Nie jest już opublikowana: link i kod QR prowadzą do nieistniejącej strony. Jeśli ją przywrócisz, wróci przy najbliższej cotygodniowej aktualizacji.",
+		"unpublishedTitle": "Twoja strona nie jest jeszcze opublikowana",
+		"unpublishedBody": "Link prowadzi do strony z danymi z rejestru, bez tego, co dodałeś. Opublikuj ją, aby pacjenci i osoby, którym ją udostępnisz, widzieli Twoją wersję.",
+		"unpublishedLink": "Opublikuj w edytorze",
+		"linkHeading": "Link do strony",
+		"linkLead": "Do podpisu e-mail, na Twoją witrynę lub do wiadomości dla pacjentów.",
+		"linkLabel": "Adres strony",
+		"copy": "Kopiuj",
+		"copied": "Skopiowano do schowka.",
+		"copyFailed": "Nie udało się skopiować: zaznacz tekst i skopiuj go ręcznie.",
+		"qrHeading": "Kod QR",
+		"qrLead": "Pacjenci skanują go aparatem w telefonie, aby otworzyć stronę. Pliki gotowe do druku, czarne na białym.",
+		"qrLabel": "Kod QR prowadzący do {url}",
+		"downloadSvg": "Pobierz jako SVG",
+		"downloadPng": "Pobierz jako PNG",
+		"qrHint": "Zostaw biały margines wokół kodu (modułów: {margin}) i wydrukuj go w szerokości co najmniej 2 cm.",
+		"badgeHeading": "Odznaka na Twoją witrynę",
+		"badgeLead": "Link „Znajdziesz mnie w Apercura” do wklejenia na Twojej witrynie. Obrazek i link, nic więcej: bez skryptów, bez plików cookie, bez śledzenia odwiedzających.",
+		"badgePreview": "Podgląd",
+		"badgeLabel": "Kod HTML odznaki",
+		"badgeHint": "Wklej go na tej stronie swojej witryny, na której ma się pojawić odznaka.",
+		"posterHeading": "Plakat do poczekalni",
+		"posterLead": "Strona do wydruku z Twoją nazwą i kodem QR. Otwiera się w podglądzie; wydrukuj ją z przeglądarki.",
+		"poster": {
+			"a4": "Plakat A4",
+			"a5": "Plakat A5",
+			"metaTitle": "Plakat do wydruku · Strefa dla placówek · Apercura",
+			"title": "Plakat do wydruku",
+			"lead": "Sprawdź podgląd, a potem wydrukuj. Plakat jest po francusku, w języku pacjentów, którzy będą go czytać.",
+			"formatsLabel": "Rozmiar plakatu",
+			"print": "Drukuj plakat",
+			"back": "Wróć do materiałów do udostępniania",
+			"printHint": "W oknie drukowania wybierz rozmiar papieru plakatu i skalę 100%, bez nagłówków i stopek.",
+			"sheetLabel": "Podgląd plakatu",
+			"sheet": {
+				"headlineBooking": "Umów wizytę online",
+				"headlineFind": "Znajdziesz mnie w Apercura",
+				"qrLabel": "Kod QR prowadzący do strony placówki w Apercura",
+				"scan": "Zeskanuj ten kod aparatem w telefonie.",
+				"footBooking": "Bezpłatnie, bez zakładania konta.",
+				"footFind": "Adres, numer telefonu i informacje praktyczne placówki."
+			}
+		},
+		"badge": {
+			"lead": "Znajdziesz mnie w"
+		}
 	}
 }

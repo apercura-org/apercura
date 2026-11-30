@@ -18,6 +18,7 @@ import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { resolveSearchTerm } from "~/lib/listing-index";
 import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
+import { placeHint } from "~/lib/places";
 import { cardTownLine } from "~/lib/practitioner-view";
 import { type RegionalGap, regionalGap } from "~/lib/regional-gap";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
@@ -288,8 +289,7 @@ async function PlaceList({
 									? t("regionPlace")
 									: [
 											candidate.alias ? candidate.name : null,
-											candidate.departmentCode,
-											candidate.departmentName,
+											placeHint(candidate, marketOf(locale)),
 										]
 											.filter(Boolean)
 											.join(" · ")}
