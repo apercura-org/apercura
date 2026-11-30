@@ -24,45 +24,45 @@ Research of 2026-11-27. The question: for each country, is there an official dat
 - **PARTIAL**: an open source exists but is regional, a single category, stale or without addresses; or a good national list exists but its licence still has to be confirmed or negotiated.
 - **NOT POSSIBLE**: no official, licensed, machine-readable list today.
 
-The verdicts were harmonised to this scale. Croatia's research notes said "possible, licence to be pinned down". It is graded **PARTIAL** here because the HZZO files state no licence.
+The verdicts were harmonised to this scale. Croatia's research notes said "possible, licence to be pinned down". It was graded **PARTIAL** because the HZZO files state no licence; on 30 November 2026 HZZO's own Otvorena dozvola was found to cover every dataset it authors, and Croatia is graded **POSSIBLE** (and opened, #245).
 
 ## Verdicts at a glance
 
-| Country                     | Verdict                  | Best open source                                                   | Licence                                           |
-| --------------------------- | ------------------------ | ------------------------------------------------------------------ | ------------------------------------------------- |
-| Lithuania (lt)              | POSSIBLE                 | VASPVT health-care licences, daily                                 | CC BY 4.0                                         |
-| Ireland (ie)                | POSSIBLE                 | PSI pharmacies, HIQA nursing homes, HSE GeoHive layers (2020)      | PSI re-use licence; CC BY 4.0                     |
-| Ukraine (ua)                | POSSIBLE                 | NHSU contracted care sites and pharmacies, weekly                  | CC BY 4.0                                         |
-| Norway (no)                 | POSSIBLE                 | Brønnøysund establishment register by NACE                         | NLOD 2.0                                          |
-| Finland (fi)                | POSSIBLE (public sector) | PTV national service catalogue                                     | CC0                                               |
-| Cyprus (cy)                 | POSSIBLE (small)         | Private pharmacies list; state hospitals and health centres        | CC BY 4.0                                         |
-| Denmark (dk)                | PARTIAL                  | SOR, nightly, 101,121 rows                                         | none stated ("frit tilgængelige")                 |
-| Croatia (hr)                | PARTIAL                  | HZZO contracted providers; Zagreb layers                           | none on HZZO; Otvorena dozvola on Zagreb          |
-| Belgium (be)                | PARTIAL                  | Flanders care points; Wallonia care homes; AFMPS pharmacies        | Flemish free reuse; CC BY; AFMPS needs permission |
-| Netherlands (nl)            | PARTIAL                  | IGJ pharmacy register; RIVM emergency hospitals                    | CC0; public domain                                |
-| Sweden (se)                 | PARTIAL                  | Läkemedelsverket licensed pharmacies                               | CC BY 4.0                                         |
-| Malta (mt)                  | PARTIAL                  | Medicines Authority licensed pharmacies                            | CC BY 4.0                                         |
-| North Macedonia (mk)        | PARTIAL                  | MoH e-health institution register (2019); MALMED pharmacies (2021) | CC0                                               |
-| Bulgaria (bg)               | PARTIAL                  | NZIS public registers (opendata.his.bg)                            | none stated                                       |
-| Moldova (md)                | PARTIAL                  | AMDM pharmacy licensing register                                   | CC BY-SA 4.0 per site footer, to confirm          |
-| Slovakia (sk)               | PARTIAL                  | Trnava and Banská Bystrica regional layers                         | CC BY                                             |
-| Hungary (hu)                | PARTIAL                  | NEAK contracted providers                                          | reuse by request and agreement                    |
-| Romania (ro)                | PARTIAL                  | CNAS provider lists (no addresses)                                 | CC BY 4.0                                         |
-| Greece (gr)                 | PARTIAL                  | MoH hospital contacts, 4 of 7 regions                              | CC BY                                             |
-| Turkey (tr)                 | PARTIAL                  | İzmir pharmacies and health facilities                             | CC BY 4.0                                         |
-| Serbia (rs)                 | PARTIAL                  | RFZO private pharmacies (host unreachable); Zrenjanin              | SODL 1.0                                          |
-| Portugal (pt)               | NOT POSSIBLE nationally  | municipal pharmacy lists only                                      | CC BY                                             |
-| Luxembourg (lu)             | NOT POSSIBLE             | Carte sanitaire hospital inventory, 10–15 sites                    | CC0                                               |
-| Iceland (is)                | NOT POSSIBLE             | none                                                               | —                                                 |
-| Liechtenstein (li)          | NOT POSSIBLE             | none                                                               | —                                                 |
-| Bosnia and Herzegovina (ba) | NOT POSSIBLE             | none                                                               | —                                                 |
-| Albania (al)                | NOT POSSIBLE             | none                                                               | —                                                 |
-| Kosovo (xk)                 | NOT POSSIBLE             | none                                                               | —                                                 |
-| Montenegro (me)             | NOT POSSIBLE             | none                                                               | —                                                 |
-| Andorra (ad)                | NOT POSSIBLE             | none (OSM only)                                                    | —                                                 |
-| Monaco (mc)                 | NOT POSSIBLE for now     | data.gouv.mc in maintenance (503), re-check                        | —                                                 |
-| San Marino (sm)             | NOT POSSIBLE             | none                                                               | —                                                 |
-| Vatican (va)                | NOT POSSIBLE             | one pharmacy                                                       | —                                                 |
+| Country                     | Verdict                  | Best open source                                                   | Licence                                            |
+| --------------------------- | ------------------------ | ------------------------------------------------------------------ | -------------------------------------------------- |
+| Lithuania (lt)              | POSSIBLE                 | VASPVT health-care licences, daily                                 | CC BY 4.0                                          |
+| Ireland (ie)                | POSSIBLE                 | PSI pharmacies, HIQA nursing homes, HSE GeoHive layers (2020)      | PSI re-use licence; CC BY 4.0                      |
+| Ukraine (ua)                | POSSIBLE                 | NHSU contracted care sites and pharmacies, weekly                  | CC BY 4.0                                          |
+| Norway (no)                 | POSSIBLE                 | Brønnøysund establishment register by NACE                         | NLOD 2.0                                           |
+| Finland (fi)                | POSSIBLE (public sector) | PTV national service catalogue                                     | CC0                                                |
+| Cyprus (cy)                 | POSSIBLE (small)         | Private pharmacies list; state hospitals and health centres        | CC BY 4.0                                          |
+| Denmark (dk)                | PARTIAL                  | SOR, nightly, 101,121 rows                                         | none stated ("frit tilgængelige")                  |
+| Croatia (hr)                | POSSIBLE                 | HZZO contracted providers; Zagreb layers                           | HZZO's Otvorena dozvola; Otvorena dozvola (Zagreb) |
+| Belgium (be)                | PARTIAL                  | Flanders care points; Wallonia care homes; AFMPS pharmacies        | Flemish free reuse; CC BY; AFMPS needs permission  |
+| Netherlands (nl)            | PARTIAL                  | IGJ pharmacy register; RIVM emergency hospitals                    | CC0; public domain                                 |
+| Sweden (se)                 | PARTIAL                  | Läkemedelsverket licensed pharmacies                               | CC BY 4.0                                          |
+| Malta (mt)                  | PARTIAL                  | Medicines Authority licensed pharmacies                            | CC BY 4.0                                          |
+| North Macedonia (mk)        | PARTIAL                  | MoH e-health institution register (2019); MALMED pharmacies (2021) | CC0                                                |
+| Bulgaria (bg)               | PARTIAL                  | NZIS public registers (opendata.his.bg)                            | none stated                                        |
+| Moldova (md)                | PARTIAL                  | AMDM pharmacy licensing register                                   | CC BY-SA 4.0 per site footer, to confirm           |
+| Slovakia (sk)               | PARTIAL                  | Trnava and Banská Bystrica regional layers                         | CC BY                                              |
+| Hungary (hu)                | PARTIAL                  | NEAK contracted providers                                          | reuse by request and agreement                     |
+| Romania (ro)                | PARTIAL                  | CNAS provider lists (no addresses)                                 | CC BY 4.0                                          |
+| Greece (gr)                 | PARTIAL                  | MoH hospital contacts, 4 of 7 regions                              | CC BY                                              |
+| Turkey (tr)                 | PARTIAL                  | İzmir pharmacies and health facilities                             | CC BY 4.0                                          |
+| Serbia (rs)                 | PARTIAL                  | RFZO private pharmacies (host unreachable); Zrenjanin              | SODL 1.0                                           |
+| Portugal (pt)               | NOT POSSIBLE nationally  | municipal pharmacy lists only                                      | CC BY                                              |
+| Luxembourg (lu)             | NOT POSSIBLE             | Carte sanitaire hospital inventory, 10–15 sites                    | CC0                                                |
+| Iceland (is)                | NOT POSSIBLE             | none                                                               | —                                                  |
+| Liechtenstein (li)          | NOT POSSIBLE             | none                                                               | —                                                  |
+| Bosnia and Herzegovina (ba) | NOT POSSIBLE             | none                                                               | —                                                  |
+| Albania (al)                | NOT POSSIBLE             | none                                                               | —                                                  |
+| Kosovo (xk)                 | NOT POSSIBLE             | none                                                               | —                                                  |
+| Montenegro (me)             | NOT POSSIBLE             | none                                                               | —                                                  |
+| Andorra (ad)                | NOT POSSIBLE             | none (OSM only)                                                    | —                                                  |
+| Monaco (mc)                 | NOT POSSIBLE for now     | data.gouv.mc in maintenance (503), re-check                        | —                                                  |
+| San Marino (sm)             | NOT POSSIBLE             | none                                                               | —                                                  |
+| Vatican (va)                | NOT POSSIBLE             | one pharmacy                                                       | —                                                  |
 
 ## Ranked shortlist
 
@@ -80,7 +80,7 @@ Ranked by licence certainty first, then national coverage, freshness, effort and
 ### One request away (national data exists, licence to confirm)
 
 7. **Denmark (dk).** SOR nightly CSV: 136 hospitals, 1,884 GP practices, 1,971 specialist practices, 1,607 dental practices, 563 pharmacies and branches, 811 nursing homes, with coordinates. About 7,000 care facilities after filtering. Effort **S** once cleared. Blocker: no licence text, only "frit tilgængelige"; ask sorpost@sundhedsdata.dk for written confirmation. The agency becomes Digital Sundhed Danmark on 1 December 2026, so URLs may move. Practices are often named after the doctor.
-8. **Croatia (hr).** HZZO contracted providers (October 2026, addresses): 2,275 GP teams, about 800 dental teams, about 1,200 pharmacies, about 60 hospitals, outpatient specialists; plus Zagreb's pharmacies (247) and institutions (47) under Otvorena dozvola with coordinates. About 5,000 facilities. Effort **M** (geocoding). Blocker: ask HZZO to tag its data.gov.hr datasets "Otvorena dozvola", or get a firm reading of the ZPPI reuse right. GP rows name the doctor.
+8. **Croatia (hr).** HZZO contracted providers (October 2026, addresses): 2,275 GP teams, about 800 dental teams, about 1,200 pharmacies, about 60 hospitals, outpatient specialists; plus Zagreb's pharmacies (247) and institutions (47) under Otvorena dozvola with coordinates. About 5,000 facilities. Effort **M** (geocoding). No blocker since 30 November 2026: HZZO's Otvorena dozvola covers its datasets. Opened with the four doctor lists (2,275 GPs, 283 paediatricians, 276 gynaecologists and 2,072 dentists in the October 2026 files), #245. GP rows name the doctor.
 9. **Belgium (be).** Flanders care points (5,516, Flemish free reuse licence) and Wallonia care homes (857, CC BY) are open now; AFMPS pharmacies (4,799 with coordinates) need prior permission to reproduce. About 6,400 open now, about 11,000 with AFMPS. Effort **M**. Risks: no open hospital list for Wallonia and Brussels; three languages.
 
 ### Single category or regional (worth it only as small add-ons)
@@ -103,7 +103,7 @@ Not possible today: Portugal, Luxembourg, Iceland, Liechtenstein, Bosnia and Her
 ### Requests worth sending
 
 - Denmark: sorpost@sundhedsdata.dk, written confirmation that SOR may be republished, with attribution.
-- Croatia: HZZO, tag the contracted-provider datasets "Otvorena dozvola".
+- Croatia: HZZO, tag the data.gov.hr copies of the contracted-provider datasets with the Otvorena dozvola that already covers them on hzzo.hr, and publish the `.xls` lists in a readable format.
 - Belgium: AFMPS, permission to reproduce the pharmacy list.
 - Finland: THL, a licence for the SOTE organisation register.
 - Norway: DMP, a licence for the pharmacy list.
@@ -559,7 +559,7 @@ national open list of pharmacies, private clinics or EOPYY-contracted providers.
 
 ## Croatia (hr)
 
-**Verdict: PARTIAL** (graded down from "possible" in the research notes: national lists exist, but the licence must be pinned down first).
+**Verdict: POSSIBLE** (first graded PARTIAL because the files state no licence; updated 30 November 2026: HZZO's Otvorena dozvola covers them, see below. Opened with the four lists of contracted doctors, #245).
 HZZO publishes current national lists of every contracted provider: GPs, paediatricians,
 gynaecologists, dentists, outpatient specialists, hospitals, pharmacies, labs and home nursing.
 They are dated October 2026 and carry addresses. The licence is the open question. The copies on
@@ -575,7 +575,8 @@ datasets "Otvorena dozvola", or rely on the ZPPI reuse right (see below).
     - Outpatient specialists "s adresama", October 2026. VERIFIED: 3 sheets, about 496 + 68 + 182 rows. Fields: institution or private-practice code and name (private practices are named after the doctor), location, street, activity.
     - Pharmacies: `Popis ugovorenih ljekarni u RH_1.xls`. Downloaded (293 KB BIFF). Pharmacy names are visible in the raw strings, but no xls parser was available, so the columns are **UNVERIFIED**.
     - Hospitals: `adresar bolnica.xls`, plus a beds and units workbook dated February 2026.
-  - Licence: none stated on the page. The data.gov.hr mirrors are stale (2023) and have `license_id = None`. Examples: https://data.gov.hr/ckan/dataset/adresar-zdravstvenih-ustanova-privatnih-praksi and https://data.gov.hr/ckan/dataset/lokacije-ordinacija-primarne-zdravstvene-za-tite (its `hzzo-net.hr/hackathon` CSV did not answer).
+  - Licence: **HZZO's Otvorena dozvola** (https://hzzo.hr/pravo-na-pristup-informacijama/otvorena-dozvola-za-ponovnu-uporabu-informacija-hrvatskog-zavoda, VERIFIED 2026-11-30). It covers "the contents published on the official website" of HZZO and every dataset HZZO authors, with their structure and metadata; reuse is free, commercial and non-commercial, including adaptation and combination with other data; the conditions are HZZO's statement of the source with the date of the last change, a link to the dataset, changes marked as such, and no implied endorsement. Without a statement of HZZO's own, the sentence is "Sadrži informacije tijela javne vlasti u skladu s Otvorenom dozvolom". The page itself does not repeat the licence, which is why the first pass found none.
+  - Earlier reading (superseded): none stated on the page. The data.gov.hr mirrors are stale (2023) and have `license_id = None`. Examples: https://data.gov.hr/ckan/dataset/adresar-zdravstvenih-ustanova-privatnih-praksi and https://data.gov.hr/ckan/dataset/lokacije-ordinacija-primarne-zdravstvene-za-tite (its `hzzo-net.hr/hackathon` CSV did not answer).
   - Statutory route: the ZPPI (Zakon o pravu na pristup informacijama, NN 25/13, 85/15, 69/22) makes published public-sector information reusable. The standard licences are set in the Pravilnik NN 67/17. Summary of the Information Commissioner (https://pristupinfo.hr/objavljena-hrvatska-dozvola-licenca-za-otvorene-podatke/): "Jedina obveza korisnika jest da pri uporabi informacija koje sadrže otvorenu dozvolu navede izvor". The default-reuse reading for files without a licence statement is **UNVERIFIED**.
   - Estimated rows: about 2,275 GP teams, about 800 dental teams, about 1,200 pharmacies (UNVERIFIED) and about 60 hospitals.
 - **Grad Zagreb, "Geoportal – ljekarne"**
