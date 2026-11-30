@@ -144,13 +144,14 @@ export default async function SearchPage({ params, searchParams }: Props) {
 	const locale: Locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
 	setRequestLocale(locale);
 	const raw = await searchParams;
-	const query = parseSearchQuery({
-		quoi: first(raw.quoi),
-		ou: first(raw.ou),
-		pres: first(raw.pres),
-	});
+	const chosen = marketOfSegment(first(raw.pays));
+	// "Où ?" is a postcode only in the format of the market searched.
+	const query = parseSearchQuery(
+		{ quoi: first(raw.quoi), ou: first(raw.ou), pres: first(raw.pres) },
+		chosen ?? marketOf(locale),
+	);
 	const page = pageOf(first(raw.page));
-	const outcome = await run(query, page, locale, marketOfSegment(first(raw.pays)));
+	const outcome = await run(query, page, locale, chosen);
 
 	const t = await getTranslations({ locale, namespace: "SearchPage" });
 

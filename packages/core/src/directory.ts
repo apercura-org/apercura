@@ -7,6 +7,7 @@
  * robots directive. Pages apply it before their first Suspense boundary so a
  * late `notFound()` can never turn into a 200.
  */
+import { parseSearchPostcode } from "./postcode";
 import type { PracticeKind } from "./taxonomy/types";
 
 export type RouteDecision<Page> =
@@ -130,7 +131,11 @@ export type SearchQuery = {
 	departmentHint?: string;
 	/** An 11-digit "Who?" is an RPPS lookup. */
 	rpps?: string;
-	/** Five digits in "Where?" are a postcode. */
+	/**
+	 * "Where?" as a postcode of the market searched, in its written form (`parseSearchPostcode`:
+	 * `75008` in France, `411 22` in Sweden, `TR18 4EL` or `TR18` in the UK). Never another
+	 * market's: `33100` is a Finnish postcode in Finland, and no postcode at all in France's search.
+	 */
 	postcode?: string;
 	/** Browser coordinates for "near me". */
 	near?: { lat: number; lon: number };
@@ -138,12 +143,18 @@ export type SearchQuery = {
 
 const DEPARTMENT_HINT = /\s*\((\d{2,3}|2[ab])\)\s*$/i;
 
-/** Normalizes the raw search parameters (`quoi`, `ou`, `pres`). Never throws. */
-export function parseSearchQuery(params: {
-	quoi?: string | null;
-	ou?: string | null;
-	pres?: string | null;
-}): SearchQuery {
+/**
+ * Normalizes the raw search parameters (`quoi`, `ou`, `pres`) of a search in a market (`country`,
+ * France by default): "Where?" is a postcode only in that market's format. Never throws.
+ */
+export function parseSearchQuery(
+	params: {
+		quoi?: string | null;
+		ou?: string | null;
+		pres?: string | null;
+	},
+	country = "FR",
+): SearchQuery {
 	const clean = (value: string | null | undefined) =>
 		(value ?? "").replace(/\s+/g, " ").trim().slice(0, 120);
 	const who = clean(params.quoi);
@@ -158,7 +169,8 @@ export function parseSearchQuery(params: {
 	}
 	const compactWho = who.replace(/\s/g, "");
 	if (/^\d{11}$/.test(compactWho)) query.rpps = compactWho;
-	if (/^\d{5}$/.test(where)) query.postcode = where;
+	const postcode = where ? parseSearchPostcode(country, where) : null;
+	if (postcode) query.postcode = postcode.code;
 
 	const near = /^(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/.exec(clean(params.pres));
 	if (near?.[1] && near[2]) {

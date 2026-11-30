@@ -40,6 +40,13 @@ export { formatPhoneNo, NO_POSTCODE, normalizeNoPostcode, toE164No } from "./pho
 export { formatPhonePl, normalizePlPostcode, PL_POSTCODE, toE164Pl } from "./phone-pl";
 export { formatPhoneSe, normalizeSePostcode, SE_POSTCODE, toE164Se } from "./phone-se";
 export { formatPhoneSi, normalizeSiPostcode, SI_POSTCODE, toE164Si } from "./phone-si";
+export {
+	isPlaceLookupText,
+	isPlaceNameText,
+	parseSearchPostcode,
+	type SearchPostcode,
+	searchPostcodePrefix,
+} from "./postcode";
 export * from "./profile";
 export { isValidRpps } from "./rpps";
 export {

@@ -1,6 +1,6 @@
 import { parseSearchQuery } from "@apercura/core";
 import { describe, expect, it, vi } from "vitest";
-import type { Locale, MarketCountry } from "~/i18n/locales";
+import { type Locale, type MarketCountry, marketOf } from "~/i18n/locales";
 import { listingLabel } from "~/lib/listing-index";
 import type { PlaceSuggestion } from "./queries/search";
 import { searchRedirect } from "./search-redirect";
@@ -215,9 +215,40 @@ const HUBS = new Set([
 	"community-pharmacies:mt",
 ]);
 
+const named = (country: MarketCountry, where: string) =>
+	PLACES[country].filter((candidate) => candidate.name.toLowerCase() === where.toLowerCase());
+
+/** The places of some postcodes, by market: `75008` and `33100` are French postcodes too. */
+const POSTCODES: Partial<Record<MarketCountry, Record<string, string>>> = {
+	FR: { "75008": "Paris", "33100": "Paris", "01100": "Paris" },
+	FI: { "33100": "Tampere" },
+};
+
+/** The markets the lookup across markets was asked about, by search (`acrossCalls`). */
+const acrossCalls: { countries: readonly MarketCountry[]; where: string }[] = [];
+
 vi.mock("./queries/search", () => ({
-	matchPlaces: async ({ country, where }: { country: MarketCountry; where: string }) =>
-		PLACES[country].filter((candidate) => candidate.name.toLowerCase() === where.toLowerCase()),
+	matchPlaces: async ({
+		country,
+		where,
+		postcode,
+	}: {
+		country: MarketCountry;
+		where: string;
+		postcode?: string;
+	}) => {
+		if (!postcode) return named(country, where);
+		const name = POSTCODES[country]?.[postcode];
+		return name ? named(country, name) : [];
+	},
+	matchPlacesAcross: async (countries: readonly MarketCountry[], where: string) => {
+		acrossCalls.push({ countries, where });
+		return new Map(
+			countries
+				.map((country) => [country, named(country, where)] as const)
+				.filter(([, places]) => places.length > 0),
+		);
+	},
 	landingTarget: async (listingSlug: string, target: PlaceSuggestion) =>
 		LANDINGS.has(`${listingSlug}@${target.name}`)
 			? { listingSlug, deptSlug: target.departmentSlug, communeSlug: target.slug }
@@ -236,7 +267,14 @@ const search = (
 	locale: Locale,
 	params: { quoi?: string; ou?: string; pres?: string },
 	options: { page?: number; chosen?: MarketCountry } = {},
-) => searchRedirect(parseSearchQuery(params), options.page ?? 1, locale, options.chosen ?? null);
+) =>
+	searchRedirect(
+		// As the proxy and the page read it: a postcode in the format of the market searched only.
+		parseSearchQuery(params, options.chosen ?? marketOf(locale)),
+		options.page ?? 1,
+		locale,
+		options.chosen ?? null,
+	);
 
 const listing = (locale: Locale, specialite: string, dept: string, commune: string) => ({
 	href: {
@@ -277,6 +315,41 @@ describe("a search for a place of Latvia", () => {
 		expect(await search("lv-LV", { quoi: "ģimenes ārsts", ou: "Rīga" })).toEqual(
 			listing("lv-LV", "gimenes-arstu-prakses", "riga", "riga"),
 		);
+	});
+});
+
+describe("a local postcode (#219)", () => {
+	it("is searched in the market of the page, never in France where it is a postcode too", async () => {
+		acrossCalls.length = 0;
+		expect(await search("fi-FI", { quoi: "hammaslääkäri", ou: "33100" })).toEqual(
+			listing("fi-FI", "hammashoitolat", "pirkanmaan-hyvinvointialue", "tampere"),
+		);
+		// No Swedish or Lithuanian place has it here: their own search says so.
+		expect(await search("sv-SE", { quoi: "apotek", ou: "75008" })).toBeNull();
+		expect(await search("lt-LT", { quoi: "odontologas", ou: "01100" })).toBeNull();
+		// Figures that are no postcode of the market: never looked up elsewhere either.
+		expect(await search("nb-NO", { ou: "75008" })).toBeNull();
+		expect(acrossCalls).toEqual([]);
+		// France's own postcodes stay French.
+		expect(await search("fr", { quoi: "dentiste", ou: "75008" })).toEqual({
+			href: { pathname: "/[specialite]/[dept]/[[...rest]]", params: expect.anything() },
+			locale: "fr",
+		});
+	});
+
+	it("never moves a text in another script to another market", async () => {
+		acrossCalls.length = 0;
+		expect(await search("et-EE", { quoi: "стоматолог", ou: "Нарва" })).toBeNull();
+		expect(await search("lv-LV", { quoi: "аптека", ou: "Рига" })).toBeNull();
+		expect(acrossCalls).toEqual([]);
+	});
+
+	it("looks a name the market does not know up in the other markets at once", async () => {
+		acrossCalls.length = 0;
+		// Sigulda: no main city of Europe (`@apercura/core/geo`), so nothing tells its market first.
+		await search("fr", { quoi: "dentiste", ou: "Sigulda" });
+		expect(acrossCalls).toHaveLength(1);
+		expect(acrossCalls[0]?.countries).not.toContain("FR");
 	});
 });
 

@@ -188,11 +188,11 @@ async function searchShortcut(request: NextRequest): Promise<NextResponse | null
 	const page = Number(params.get("page") ?? "1");
 	try {
 		const target = await searchRedirect(
-			parseSearchQuery({
-				quoi: params.get("quoi"),
-				ou: params.get("ou"),
-				pres: params.get("pres"),
-			}),
+			// "Où ?" is a postcode only in the format of the market searched.
+			parseSearchQuery(
+				{ quoi: params.get("quoi"), ou: params.get("ou"), pres: params.get("pres") },
+				chosen ?? marketOf(locale),
+			),
 			Number.isInteger(page) && page > 0 ? page : 1,
 			locale,
 			chosen,

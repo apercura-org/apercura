@@ -380,6 +380,72 @@ labels from a local mock of the geocoder). Dry runs
 commit nothing but the places reference data, imported before the merge when
 the table is empty.
 
+## Postcodes in the search (every market)
+
+A postcode typed in the search's "Où ?" is read **in the format of the market
+searched only** (`parseSearchPostcode`, `packages/core/src/postcode.ts`), the
+same way by the search page (`matchPlaces`) and the suggestions
+(`suggestPlaces`): `33100` is Tampere's in Finland, `75008` Uppsala's in Sweden,
+never a French postcode from those markets' pages, and a search never moves to
+another market because of a postcode (#219).
+
+| Markets                | Format read (written form stored)                         |
+| ---------------------- | --------------------------------------------------------- |
+| CH, AT, NO, SI, CY     | four figures (`8001`, `0150`, `2270`)                     |
+| FR, DE, IT, ES, FI, EE | five figures (`33100`, `00184`)                           |
+| SE                     | five figures, also written `411 22` (stored `411 22`)     |
+| PL                     | `33-390` or `33390` (stored `33-390`)                     |
+| CZ                     | `385 01` or `38501` (stored `385 01`)                     |
+| LV, LT                 | `LV-1050` or `1050`, `LT-01100` or `01100`                |
+| GB                     | `TR18 4EL`, or the outward code alone (`TR18`)            |
+| IE                     | an Eircode (`D02 X285`), or its routing key alone (`D02`) |
+| MT                     | `MRS 2202`                                                |
+
+The places of a postcode are, in this order (`placesByPostcode`,
+`apps/web/src/server/queries/search.ts`):
+
+1. the places whose own postcode list has it (`places.postcodes`, from the
+   places import): France (API Géo, Licence Ouverte), Switzerland (swisstopo's
+   locality directory), Slovenia, Cyprus (Cyprus Post's table) and, in
+   Germany, the postcode of each Gemeinde's seat only (GV-ISys);
+2. else the places its places of care are in, by the postcode their address
+   gives (`sites.postcode`, which every import stores in the market's written
+   form, from the market's own registry and under its licence, listed in its
+   section below). This is what answers a postcode in the markets whose places
+   carry no list: AT, CZ, DE (every code but the seat's), EE, ES, FI, GB, IE,
+   IT, LV, MT, NO, PL and SE. A place holding less than a tenth of the code's
+   places of care is left out (a misplaced address does not make the search
+   ask which place);
+3. else, for a whole UK postcode, Eircode or Maltese postcode, the places of
+   its area (outward code, routing key, letters), found the same two ways.
+
+Both steps are index lookups (`places_postcodes_idx`,
+`sites_postcode_place_idx`, migration 0037). Nothing has to be imported again:
+the postcodes of the places of care are already in the database, and
+`bun run db:migrate` (0037) creates the two indexes (a few seconds of write
+lock on `places` and `sites`).
+
+What this leaves out:
+
+- a postcode no place of care has (a rural code without a GP, a pharmacy or a
+  practice) is an unknown place in the markets of step 2: the search says so
+  and suggests names;
+- **Lithuania**: the VASPVT register's addresses seldom write a postcode (the
+  import keeps one when they do, `LT-44001`), so most Lithuanian postcodes
+  find no place yet.
+
+A full postcode list per place for the markets of step 2 would come from the
+GeoNames postal code dumps (`https://download.geonames.org/export/zip/<CC>.zip`,
+one per country; all 19 markets are published, refreshed daily), under
+**CC BY 4.0**: the import may use them if the data page of each market credits
+GeoNames with a link. Limits checked in their readme (November 2026): the UK
+file has the outward codes only (the full one, `GB_full.csv.zip`, is Royal Mail
+data), Ireland's and Malta's the first letters only (routing keys), and most
+countries' points are estimated by matching place names, so a code would be
+given to a place by its name within its region, not by its point alone. Not
+imported yet: it needs a `place_postcodes` table the places imports do not
+overwrite, and a source line on fourteen markets' data pages in every catalog.
+
 ## Austria
 
 `etl:at` builds Austria's directory (`/at`) from the open data of three Länder
