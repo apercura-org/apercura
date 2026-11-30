@@ -90,10 +90,17 @@
 			"CZ": "Tsjekkia",
 			"IT": "Italia",
 			"CH": "Sveits",
+			"SI": "Slovenia",
 			"ES": "Spania",
 			"DE": "Tyskland",
+			"LV": "Latvia",
+			"LT": "Litauen",
 			"EE": "Estland",
+			"PL": "Polen",
 			"NO": "Norge",
+			"IE": "Irland",
+			"FI": "Finland",
+			"CY": "Kypros",
 			"SE": "Sverige",
 			"MT": "Malta"
 		}
@@ -649,11 +656,56 @@
 			"apotek": "Apotek"
 		},
 		"practiceKind": {
-			"office": "Adresse"
+			"office": "Adresse",
+			"health_center": "Helsesenter",
+			"hospital": "Sykehus eller klinikk",
+			"locum": "Vikariat",
+			"non_clinical": "Ikke-klinisk virksomhet"
 		}
 	},
 	"Profile": {
+		"presentationHeading": "Presentasjon",
+		"practicalHeading": "Praktisk informasjon",
+		"fields": {
+			"languages": "Språk",
+			"accessibility": "Adkomst",
+			"website": "Nettsted",
+			"fees": "Priser",
+			"paymentMethods": "Betalingsmåter"
+		},
+		"accessibility": {
+			"stepFree": "Trinnfri adkomst",
+			"lift": "Heis",
+			"parking": "Parkering i nærheten"
+		},
+		"languages": {
+			"fr": "Fransk",
+			"en": "Engelsk",
+			"es": "Spansk",
+			"de": "Tysk",
+			"it": "Italiensk",
+			"pt": "Portugisisk",
+			"ar": "Arabisk",
+			"zh": "Kinesisk",
+			"ru": "Russisk",
+			"tr": "Tyrkisk",
+			"ro": "Rumensk",
+			"pl": "Polsk",
+			"nl": "Nederlandsk",
+			"vi": "Vietnamesisk",
+			"fa": "Persisk",
+			"he": "Hebraisk",
+			"uk": "Ukrainsk",
+			"lsf": "Fransk tegnspråk"
+		},
+		"paymentMethods": {
+			"card": "Bankkort",
+			"cash": "Kontanter",
+			"cheque": "Sjekk",
+			"transfer": "Bankoverføring"
+		},
 		"fees": {
+			"range": "{min} til {max}",
 			"fromOwner": "Prisene er oppgitt av virksomheten."
 		}
 	},
@@ -857,23 +909,156 @@
 		}
 	},
 	"Editor": {
+		"metaTitle": "Siden deres · Apercura",
+		"title": "Siden deres",
+		"lead": "Fullfør den offentlige siden til {name}. Bare ren tekst; det dere skjuler, vises aldri.",
+		"empty": {
+			"title": "Ingen side å redigere ennå",
+			"body": "Siden vises her så snart overtakelsen er bekreftet.",
+			"action": "Overta siden vår"
+		},
+		"pending": "Vent litt",
+		"viewPublic": "Se den offentlige siden",
+		"jumpToPreview": "Gå til forhåndsvisningen",
+		"formLabel": "Sidens innhold",
+		"removed": {
+			"title": "Siden er fjernet fra katalogen",
+			"body": "Ingen kan se den, og innholdet er slettet. Dere kan gjenopprette den nederst på denne siden: den kommer tilbake med neste ukentlige oppdatering av registeret."
+		},
+		"unpublished": {
+			"title": "Innholdet er ikke publisert ennå",
+			"link": "Fullfør oppsettet av siden"
+		},
 		"photo": {
-			"lead": "Valgfritt. Et bilde av virksomheten, eller av inngangen."
+			"title": "Bilde",
+			"lead": "Valgfritt. Et bilde av virksomheten, eller av inngangen.",
+			"current": "Nåværende bilde",
+			"none": "Ingen bilde.",
+			"add": "Legg til et bilde",
+			"replace": "Bytt bildet",
+			"remove": "Fjern bildet",
+			"hint": "JPEG, PNG eller WebP, høyst 5 MB. Vi beskjærer det kvadratisk og fjerner metadataene (plassering, enhet)."
+		},
+		"visibility": {
+			"label": "Vis {field} på siden",
+			"shown": "Vises"
 		},
 		"presentation": {
-			"headlineHint": "Én linje under virksomhetstypen, høyst {max} tegn."
+			"title": "Presentasjon",
+			"lead": "Bare faktaopplysninger: ingen omtaler, ingen sammenligninger.",
+			"headline": "Undertittel",
+			"headlineHint": "Én linje under virksomhetstypen, høyst {max} tegn.",
+			"bio": "Presentasjon",
+			"bioHint": "Ren tekst, høyst {max} tegn. La det være en tom linje mellom avsnittene."
+		},
+		"languages": {
+			"title": "Språk"
+		},
+		"fees": {
+			"title": "Priser og refusjon",
+			"lead": "Kreves før nettbestilling kan åpnes: prisene og betalingsmåtene dere tar imot.",
+			"requiredBadge": "Kreves for nettbestilling",
+			"ameliPrefill": "Forhåndsutfylt fra katalogen til Assurance Maladie. Det dere oppgir, erstatter det på siden.",
+			"sector": "Avtalesektor",
+			"agreement": "Avtale",
+			"notStated": "Ikke oppgitt",
+			"optam": "Begrensede tilleggshonorarer (OPTAM)",
+			"optamNone": "Ikke med",
+			"carteVitale": "Carte Vitale",
+			"carteVitaleYes": "Godtas",
+			"carteVitaleNo": "Godtas ikke",
+			"itemsTitle": "Priser",
+			"noItem": "Ingen pris ennå.",
+			"itemLabel": "Pris {n}: hva",
+			"itemPlaceholder": "Konsultasjon",
+			"amount": "Beløp (€)",
+			"maxAmount": "Opptil (€)",
+			"removeItem": "Fjern pris {n}",
+			"remove": "Fjern",
+			"addItem": "Legg til en pris",
+			"note": "Merknad om prisene",
+			"noteHint": "For eksempel hva tilleggshonorarene avhenger av.",
+			"payments": "Betalingsmåter som godtas",
+			"requiredHint": "Nettbestillingen er stengt til minst én pris og én betalingsmåte er oppgitt."
+		},
+		"access": {
+			"title": "Adkomst",
+			"notes": "Detaljer om adkomst",
+			"notesHint": "Etasje, inngang, kollektivtransport."
 		},
 		"contact": {
+			"title": "Nettsted og telefon",
+			"website": "Nettsted",
 			"websiteHint": "Virksomhetens nettsted, begynner med https://",
 			"showPhone": "Vis virksomhetens telefonnummer",
 			"showPhoneHint": "Når det er skjult, foreslår ikke siden lenger å ringe virksomheten."
 		},
+		"failure": {
+			"generic": "Noe gikk galt. Prøv igjen om et øyeblikk.",
+			"invalid": "Noen felt må rettes: se meldingene under dem.",
+			"lastSite": "Minst én adresse må fortsatt vises: en side uten adresse kan ikke publiseres.",
+			"unknownPlace": "Vi kjenner ikke dette postnummeret og poststedet. Sjekk dem.",
+			"badPhone": "Dette telefonnummeret er ikke gyldig.",
+			"photoTooLarge": "Dette bildet er større enn 5 MB.",
+			"photoUnsupported": "Denne filen kan ikke brukes som bilde: send en JPEG, PNG eller WebP."
+		},
+		"saved": "Lagret. Den offentlige siden er oppdatert.",
+		"savedDraft": "Lagret. Publiser siden for å vise den.",
+		"save": "Lagre siden",
+		"lastSaved": "Sist lagret {date}",
 		"sites": {
+			"title": "Adresser",
+			"lead": "Velg hvilke adresser siden viser. Adresser fra registeret kan skjules, ikke endres.",
+			"unnamed": "Adresse uten navn",
+			"added": "Lagt til av dere",
+			"shownNamed": "Vis {name} på siden",
+			"remove": "Fjern",
 			"registryNote": "Er en adresse fra registeret feil? Rettelsen gjøres i Enhetsregisteret, via Altinn; siden følger etter ved neste import.",
-			"phoneHint": "Virksomhetens nummer, slik det vises på siden."
+			"addTitle": "Legg til en adresse",
+			"name": "Navn på stedet",
+			"address": "Gateadresse",
+			"postcode": "Postnummer",
+			"city": "Poststed",
+			"phone": "Telefon (valgfritt)",
+			"phoneHint": "Virksomhetens nummer, slik det vises på siden.",
+			"add": "Legg til adressen"
+		},
+		"remove": {
+			"title": "Fjern siden",
+			"lead": "Siden forsvinner fra katalogen, søkene og søkemotorene, og kommer ikke tilbake med neste import. Adressene, presentasjonen, bildet, prisene og statistikken slettes med en gang; kontoen og kalenderen blir værende. Dere kan gjenopprette den her: registersiden kommer tilbake med neste ukentlige oppdatering, og dere fyller den ut på nytt.",
+			"action": "Fjern siden vår fra katalogen",
+			"restore": "Gjenopprett siden vår",
+			"dialog": {
+				"title": "Fjerne siden fra katalogen?",
+				"intro": "Siden forsvinner med en gang fra katalogen, søkene og søkemotorene. Dette innholdet slettes for godt:",
+				"items": {
+					"places": "adressene",
+					"presentation": "presentasjonen (undertittel, beskrivelse, språk, fagområder)",
+					"photo": "bildet",
+					"fees": "prisene og betalingsmåtene",
+					"statistics": "statistikken for siden"
+				},
+				"restore": "Kontoen og kalenderen blir værende. Hvis dere gjenoppretter siden, kommer den tilbake fra registeret med neste ukentlige import, og dere fyller den ut på nytt.",
+				"understood": "Vi forstår at dette innholdet slettes",
+				"confirm": "Fjern siden vår",
+				"cancel": "Avbryt"
+			},
+			"busy": "Katalogen oppdateres av den ukentlige importen: siden ble ikke endret. Prøv igjen om noen minutter."
+		},
+		"preview": {
+			"title": "Forhåndsvisning",
+			"note": "Ikke lagret ennå",
+			"noSite": "Ingen adresse vises.",
+			"unnamedPlace": "Adresse"
 		},
 		"issues": {
-			"postcode": "Et norsk postnummer har 4 sifre."
+			"tooLong": "Denne teksten er for lang.",
+			"markup": "Bare ren tekst: ingen HTML, ingen lenker i klammer.",
+			"required": "Dette feltet må fylles ut.",
+			"range": "Det høyeste beløpet må være større enn beløpet.",
+			"website": "Denne adressen er ikke et nettsted (https://…).",
+			"postcode": "Et norsk postnummer har 4 sifre.",
+			"invalid": "Denne verdien er ikke gyldig."
 		}
 	},
 	"Gdpr": {
@@ -1563,6 +1748,38 @@
 		]
 	},
 	"emails": {
+		"fallback": "Hvis knappen ikke virker, kopier denne lenken inn i nettleseren:",
+		"claimRegistryLink": {
+			"subject": "Bekreft overtakelsen av en side",
+			"title": "Er dette virksomheten {practitioner}?",
+			"body": [
+				"Noen har bedt om å forvalte Apercura-siden til {practitioner}. Denne e-posten ble sendt til adressen det nasjonale registeret publiserer for denne virksomheten.",
+				"Hvis forespørselen kommer fra {practitioner}, åpne lenken og bekreft den. Siden blir da bekreftet."
+			],
+			"action": "Bekreft overtakelsen",
+			"notes": [
+				"Lenken virker i 24 timer.",
+				"Ikke ventet? Se bort fra denne e-posten: ingenting endres, og siden forblir som den er."
+			]
+		},
+		"claimReceived": {
+			"subject": "Overtakelsen er til kontroll",
+			"title": "Overtakelsen er til kontroll",
+			"body": [
+				"Hei {name},",
+				"Vi har mottatt overtakelsen og dokumentene. Et medlem av Apercura-teamet ringer virksomheten på nummeret i det nasjonale registeret og spør etter koden som vises i området deres. Ha den for hånden.",
+				"Vi kontrollerer overtakelser innen 48 timer på virkedager."
+			]
+		},
+		"claimVerified": {
+			"subject": "Siden er bekreftet",
+			"title": "Siden er bekreftet",
+			"body": [
+				"Hei {name},",
+				"Siden har nå merket for bekreftet side. Kontroller de importerte opplysningene, fyll inn priser og betalingsmåter, og publiser så siden."
+			],
+			"action": "Fullfør siden"
+		},
 		"claimRejected": {
 			"subject": "Overtakelsen deres ble ikke godtatt",
 			"title": "Overtakelsen deres ble ikke godtatt",
@@ -1571,11 +1788,424 @@
 				"Vi kunne ikke bekrefte overtakelsen deres. Begrunnelse fra den som gikk gjennom saken: {reason}",
 				"Dere kan åpne en ny overtakelse fra virksomhetsområdet, med et lesbart dokument som viser at dere handler på virksomhetens vegne."
 			]
+		},
+		"claimSuperseded": {
+			"subject": "Tilgangen til en side er trukket tilbake",
+			"title": "Tilgangen til en side er trukket tilbake",
+			"body": [
+				"Hei {name},",
+				"En annen konto har vist at den tilhører virksomheten bak en side kontoen deres forvaltet. Kontoen deres er frosset, og tilgangen til virksomheten er fjernet.",
+				"Hvis dette er deres virksomhet, kontakt oss: kontoen kan bare gjenopprettes med en ny identitetskontroll."
+			]
+		},
+		"removalReceived": {
+			"subject": "Forespørselen om fjerning er mottatt",
+			"title": "Forespørselen om fjerning er mottatt",
+			"body": [
+				"Siden er skjult fra nå av: den vises, indekseres og listes ikke lenger.",
+				"Vi kontrollerer forespørselen og svarer innen høyst én måned. Når den er bekreftet, slettes siden; en slettet side kommer ikke tilbake med neste import av registeret."
+			]
+		},
+		"removalConfirmed": {
+			"subject": "Siden er slettet",
+			"title": "Siden er slettet",
+			"body": [
+				"Siden du ba oss fjerne, er slettet fra Apercura. Den kommer ikke tilbake med neste import av registeret."
+			]
+		},
+		"removalRejected": {
+			"subject": "Forespørselen om fjerning ble ikke godtatt",
+			"title": "Forespørselen om fjerning ble ikke godtatt",
+			"body": [
+				"Vi kunne ikke bekrefte forespørselen om fjerning, så siden vises igjen. Begrunnelse: {reason}",
+				"Hvis det er virksomhetens side og dere representerer den, kan dere også overta siden og fjerne den selv fra virksomhetsområdet."
+			]
+		},
+		"teamInvitation": {
+			"subject": "{inviter} inviterer dere til å bli med i {practice}",
+			"title": "Bli med i teamet til {practice}",
+			"body": [
+				"Hei,",
+				"{inviter} inviterer dere til å bli med i {practice} på Apercura, som {role}.",
+				"For å bli med, logg inn eller opprett en konto med denne e-postadressen, og sett så opp en andre faktor (en autentiseringsapp eller en passnøkkel): den beskytter pasientopplysningene dere får se."
+			],
+			"action": "Bli med i teamet",
+			"notes": [
+				"Denne invitasjonen virker i 48 timer.",
+				"Ventet dere den ikke? Se bort fra denne e-posten: ingenting skjer uten dere."
+			]
+		},
+		"contactReceived": {
+			"subject": "Forespørselen er mottatt",
+			"title": "Forespørselen er mottatt",
+			"body": [
+				"Hei,",
+				"Vi har mottatt forespørselen om en side i Apercura-katalogen. Et medlem av teamet tar kontakt for å kontrollere identiteten og hjelpe dere å overta siden.",
+				"Hvis dere ikke har sendt denne forespørselen, se bort fra denne e-posten: ingen side og ingen konto er endret."
+			]
+		},
+		"adminClaims": {
+			"subject": "{count, plural, one {# overtakelse til kontroll} other {# overtakelser til kontroll}}",
+			"title": "{count, plural, one {En overtakelse venter på avgjørelse} other {# overtakelser venter på avgjørelse}}",
+			"body": [
+				"{count, plural, one {Én overtakelse er sendt til kontroll} other {# overtakelser er sendt til kontroll}} siden forrige varsel.",
+				"Detaljene ligger i køen i virksomhetsområdet, bak den andre faktoren deres."
+			],
+			"action": "Åpne overtakelsene"
+		},
+		"adminContactRequests": {
+			"subject": "{count, plural, one {# forespørsel «Dette er vår virksomhet»} other {# forespørsler «Dette er vår virksomhet»}}",
+			"title": "{count, plural, one {En kontaktforespørsel venter på svar} other {# kontaktforespørsler venter på svar}}",
+			"body": [
+				"{count, plural, one {En virksomhet som ikke får overtatt siden sin, ber} other {# virksomheter som ikke får overtatt siden sin, ber}} om å bli kontaktet, siden forrige varsel.",
+				"Kontaktopplysningene, kryptert, kan leses i køen i virksomhetsområdet."
+			],
+			"action": "Åpne forespørslene"
 		}
 	},
 	"auth": {
+		"runningHead": "Virksomhetsområde",
+		"metadata": {
+			"signIn": "Logg inn · Apercura",
+			"signUp": "Opprett en konto · Apercura",
+			"verifyEmail": "Bekreftelse av e-postadresse · Apercura",
+			"challenge": "Bekreft at det er dere · Apercura",
+			"security": "Sikkerhet · Apercura",
+			"home": "Området deres · Apercura"
+		},
+		"common": {
+			"email": "E-postadresse",
+			"password": "Passord",
+			"pending": "Vent litt",
+			"loading": "Laster",
+			"signOut": "Logg ut",
+			"signingOut": "Logger ut",
+			"totpCode": "6-sifret kode fra autentiseringsappen"
+		},
+		"errors": {
+			"generic": "Noe gikk galt. Prøv igjen om et øyeblikk.",
+			"tooManyRequests": "For mange forsøk. Vent ett minutt, og prøv igjen.",
+			"invalidCredentials": "E-postadressen og passordet stemmer ikke overens.",
+			"emailNotVerified": "Bekreft e-postadressen først: vi har nettopp sendt dere en ny lenke.",
+			"invalidCode": "Denne koden er ikke gyldig. Sjekk koden og prøv igjen.",
+			"locked": "For mange feil koder. Vent 15 minutter, og logg inn igjen.",
+			"passwordTooShort": "Passordet er for kort: bruk minst 12 tegn.",
+			"passwordTooLong": "Passordet er for langt: bruk høyst 128 tegn.",
+			"userExists": "En konto bruker allerede denne e-postadressen. Logg inn i stedet.",
+			"invalidPassword": "Passordet er ikke riktig.",
+			"mfaRequired": "Bekreft først at det er dere, med den andre faktoren.",
+			"lastFactor": "Legg til en annen andre faktor før dere fjerner denne: kontoen må alltid ha minst én.",
+			"passkeyFailed": "Passnøkkelen kunne ikke brukes. Prøv igjen, eller bruk passord og kode.",
+			"accountFrozen": "Denne kontoen er frosset etter en innsigelse mot en side. Kontakt oss for å gjenopprette den med en ny identitetskontroll."
+		},
+		"signIn": {
+			"title": "Logg inn",
+			"lead": "Virksomhetsområdet: siden, kalenderen og teamet deres.",
+			"asideFactor": "Alle kontoer som har tilgang til timeavtaler, trenger en andre faktor: en kode fra en autentiseringsapp eller en passnøkkel.",
+			"asidePasskey": "En passnøkkel lagres på telefonen eller datamaskinen og låses opp med fingeravtrykk, ansikt eller PIN-kode.",
+			"passwordHeading": "Med passord",
+			"submit": "Logg inn",
+			"passkeyHeading": "Med passnøkkel",
+			"passkeyHint": "Ingen passord trengs: enheten bekrefter at det er dere.",
+			"passkey": "Logg inn med passnøkkel",
+			"noAccount": "Ingen konto ennå?",
+			"signUpLink": "Opprett en konto",
+			"totpHeading": "Skriv inn koden",
+			"backupHeading": "Skriv inn en reservekode",
+			"totpLead": "Åpne autentiseringsappen og skriv inn den 6-sifrede koden som vises for Apercura.",
+			"backupLead": "Hver reservekode virker én gang. Dere fikk dem da dere satte opp autentiseringsappen.",
+			"backupCode": "Reservekode",
+			"verify": "Bekreft",
+			"useBackupCode": "Bruk en reservekode i stedet",
+			"useTotp": "Bruk autentiseringsappen i stedet",
+			"pscHeading": "Med Pro Santé Connect",
+			"pscHint": "Når den er koblet til kontoen fra en overtakelse, logger e-CPS-appen eller CPS-kortet dere inn uten en ekstra kode.",
+			"psc": "Logg inn med Pro Santé Connect",
+			"pscFailed": "Innloggingen med Pro Santé Connect virket ikke. Koble den først til kontoen fra overtakelsen, eller logg inn med passord."
+		},
+		"signUp": {
+			"title": "Opprett en konto",
+			"lead": "Gratis for virksomheter og deres medarbeidere.",
+			"asideSteps": "Tre steg: opprett kontoen, bekreft e-postadressen, og sett så opp en andre faktor.",
+			"asideFree": "Å opprette en konto endrer ingen offentlig side. Overtakelsen av siden kommer etterpå.",
+			"name": "Fornavn og etternavn",
+			"emailHint": "Vi sender en bekreftelseslenke til denne adressen.",
+			"passwordHint": "Minst {min} tegn. En lang setning er lett å huske.",
+			"submit": "Opprett kontoen",
+			"haveAccount": "Har dere allerede en konto?",
+			"signInLink": "Logg inn",
+			"sentHeading": "Sjekk innboksen",
+			"sentTitle": "Vi har sendt en bekreftelseslenke til {email}.",
+			"sentBody": "Åpne e-posten og følg lenken innen en time. Logg så inn for å sette opp den andre faktoren.",
+			"sentHint": "Ingenting etter noen minutter? Sjekk søppelpostmappen, eller logg inn: vi sender en ny lenke."
+		},
+		"verifyEmail": {
+			"title": "Bekreftelse av e-postadresse",
+			"successTitle": "E-postadressen er bekreftet.",
+			"successBody": "Logg inn med passordet for å sette opp den andre faktoren.",
+			"errorTitle": "Denne lenken virker ikke lenger.",
+			"errorBody": "Den kan være utløpt eller allerede brukt. Logg inn: vi sender dere en ny lenke.",
+			"signIn": "Logg inn"
+		},
+		"challenge": {
+			"title": "Bekreft at det er dere",
+			"lead": "Kontoen har en andre faktor: bruk den for å åpne området deres.",
+			"aside": "Passordet alene er ikke nok for å få tilgang til timeavtaler.",
+			"passkeyHeading": "Med passnøkkel",
+			"passkeyLead": "Enheten ber om fingeravtrykk, ansikt eller PIN-kode.",
+			"passkey": "Bruk passnøkkelen min",
+			"totpHeading": "Med autentiseringsappen",
+			"otherHeading": "Ikke dere, eller ingen tilgang til faktoren?",
+			"otherLead": "Logg ut. Å gjenopprette en konto krever en ny identitetskontroll."
+		},
+		"security": {
+			"title": "Sikkerhet",
+			"lead": "Hvordan dere logger inn, og hvor dere er innlogget.",
+			"enrolLead": "Ett siste steg før området deres: sett opp en andre faktor.",
+			"enrolTitle": "Velg en andre faktor for å fortsette",
+			"enrolBody": "Apercura krever det av alle kontoer som har tilgang til timeavtaler. En autentiseringsapp og en passnøkkel virker begge; dere kan legge til den andre senere.",
+			"continue": "Fortsett til området deres",
+			"actions": "Handlinger",
+			"totp": {
+				"heading": "Autentiseringsapp",
+				"lead": "En app på telefonen (for eksempel FreeOTP, Aegis eller Google Authenticator) viser en ny 6-sifret kode hvert 30. sekund.",
+				"enabledTitle": "Autentiseringsappen er satt opp.",
+				"enabledBody": "Dere blir bedt om en kode hver gang dere logger inn med passord.",
+				"scanHeading": "1. Skann QR-koden",
+				"scanLead": "Legg til en konto i autentiseringsappen og skann denne koden. Hvis dere ikke kan skanne den, skriv inn oppsettnøkkelen.",
+				"qrLabel": "QR-kode for å legge til Apercura i autentiseringsappen",
+				"manualKey": "Oppsettnøkkel",
+				"codesHeading": "2. Ta vare på reservekodene",
+				"codesLead": "Hvis dere mister telefonen, lar hver av disse kodene dere logge inn én gang. Skriv dem ut eller lagre dem i en passordbehandler; de vises bare nå.",
+				"confirmHeading": "3. Skriv inn koden appen viser",
+				"confirm": "Slå på",
+				"password": "Passordet deres",
+				"passwordHint": "Vi ber om det igjen før vi endrer hvordan dere logger inn.",
+				"start": "Sett opp appen"
+			},
+			"passkeys": {
+				"heading": "Passnøkler",
+				"lead": "En passnøkkel blir på telefonen, datamaskinen eller sikkerhetsnøkkelen og låses opp med fingeravtrykk, ansikt eller PIN-kode. Ingenting å skrive, ingenting å stjele.",
+				"addedTitle": "Passnøkkelen er lagt til.",
+				"name": "Navn",
+				"added": "Lagt til",
+				"unnamed": "Passnøkkel",
+				"removeNamed": "Fjern {name}",
+				"remove": "Fjern",
+				"none": "Ingen passnøkkel ennå.",
+				"nameLabel": "Navn på den nye passnøkkelen (valgfritt)",
+				"nameHint": "For eksempel: datamaskinen på kontoret.",
+				"add": "Legg til en passnøkkel"
+			},
+			"sessions": {
+				"heading": "Hvor dere er innlogget",
+				"lead": "En økt avsluttes etter 12 timer uten bruk. Logg ut av alle økter dere ikke kjenner igjen.",
+				"device": "Enhet",
+				"lastActive": "Sist aktiv",
+				"unknownDevice": "Ukjent enhet",
+				"current": "Denne økten",
+				"revoke": "Logg ut",
+				"everywhereHint": "Mistet en enhet eller delt passordet? Logg ut av alle økter, også denne.",
+				"everywhere": "Logg ut overalt"
+			},
+			"data": {
+				"heading": "Dataene deres",
+				"lead": "En kopi av alt vi har om kontoen deres, og sletting av den.",
+				"exportHeading": "Last ned dataene deres",
+				"exportBody": "En JSON-fil med kontoen, innloggingsmetodene (aldri hemmelighetene deres), øktene, virksomhetene, overtakelsene og innholdet på siden.",
+				"export": "Last ned dataene mine",
+				"deleteHeading": "Slett kontoen",
+				"deleteBody": "Kontoen, øktene, overtakelsene og dokumentene slettes. Siden går tilbake til registerets opplysninger: ikke overtatt, uten innholdet eller bildet deres.",
+				"closeEffect": "Å avslutte en virksomhet avlyser de kommende timeavtalene (pasientene får beskjed på e-post), opphever kalenderlenkene og sletter pasientopplysningene innen ett døgn. Tilgangsloggen beholdes i ett år.",
+				"practiceChoice": "Hva skjer med {name}?",
+				"close": "Avslutt virksomheten: medlemmene mister tilgangen",
+				"transfer": "Overlat den til {name} ({email})",
+				"practiceAlone": "{name} avsluttes sammen med kontoen deres (dere er det eneste medlemmet).",
+				"confirmEmail": "Skriv inn e-postadressen for å bekrefte",
+				"confirmEmailHint": "Slettingen kan ikke angres.",
+				"mismatch": "Dette er ikke e-postadressen til kontoen.",
+				"hasTeam": "Velg hva som skjer med hver virksomhet som har et team.",
+				"lastAdmin": "Dere er den siste administratoren av plattformen: utnevn en annen først.",
+				"failed": "Kontoen kunne ikke slettes. Prøv igjen om et øyeblikk.",
+				"delete": "Slett kontoen min"
+			}
+		},
+		"app": {
+			"title": "Området deres",
+			"lead": "Innlogget som {email}.",
+			"homeLink": "Apercura, forside",
+			"nav": {
+				"label": "Virksomhetsområde",
+				"home": "Området deres",
+				"security": "Sikkerhet",
+				"page": "Siden deres",
+				"adminClaims": "Overtakelser",
+				"adminReports": "Feilmeldinger",
+				"today": "I dag",
+				"agenda": "Kalender",
+				"team": "Team",
+				"menu": "Meny",
+				"stats": "Statistikk",
+				"share": "Del",
+				"adminContacts": "Kontaktforespørsler",
+				"adminSection": "Administrasjon"
+			},
+			"practicesHeading": "Virksomhetene deres",
+			"columns": {
+				"practice": "Virksomhet",
+				"role": "Rollen deres",
+				"page": "Side",
+				"status": "Status",
+				"next": "Neste steg"
+			},
+			"emptyTitle": "Ingen virksomhet ennå",
+			"emptyBody": "Virksomheten vises her så snart siden er overtatt og bekreftet.",
+			"emptyAction": "Finn siden vår",
+			"securityHeading": "Kontosikkerhet",
+			"securityBody": "Kontoen er beskyttet med en andre faktor. Administrer autentiseringsappen, passnøklene og øktene.",
+			"securityLink": "Sikkerhetsinnstillinger",
+			"claimsHeading": "Siden og overtakelsene deres",
+			"editPage": "Rediger siden",
+			"openClaim": "Åpne overtakelsen",
+			"adminRunningHead": "Administrasjon",
+			"agendaHeading": "Kalender",
+			"agendaBody": "Dagen, uken, forespørslene som skal besvares og innstillingene for timebestilling.",
+			"agendaLink": "Åpne dagens kalender",
+			"invitationsHeading": "Invitasjoner",
+			"invitationBody": "{practice} inviterer dere til å bli med i teamet.",
+			"invitationLink": "Svar på invitasjonen",
+			"pageHeading": "Siden deres",
+			"pageSummary": "{views, plural, =0 {Ingen visninger} one {# visning} other {# visninger}} de siste 30 dagene; siden er {score} % fullført.",
+			"statsLink": "Se statistikken og hva som mangler",
+			"shareLink": "Del siden: lenke, QR-kode, plakat"
+		},
+		"roles": {
+			"owner": "Eier",
+			"practitioner": "Behandler",
+			"assistant": "Medarbeider"
+		},
 		"email": {
-			"footer": "Apercura: den åpne katalogen over helsetjenester i Norge. Gratis og med åpen kildekode."
+			"wordmark": "Apercura",
+			"runningHead": "Virksomhetsområde",
+			"footer": "Apercura: den åpne katalogen over helsetjenester i Norge. Gratis og med åpen kildekode.",
+			"verify": {
+				"subject": "Bekreft e-postadressen",
+				"preview": "Bekreft e-postadressen for å fullføre opprettelsen av Apercura-kontoen.",
+				"title": "Bekreft e-postadressen",
+				"greeting": "Hei {name},",
+				"body": "Dere har nettopp opprettet en Apercura-konto. Bekreft at denne adressen er deres for å fortsette.",
+				"action": "Bekreft adressen",
+				"fallback": "Hvis knappen ikke virker, kopier denne lenken inn i nettleseren:",
+				"expiry": "Lenken virker i én time.",
+				"ignore": "Har dere ikke opprettet denne kontoen? Se bort fra denne e-posten: ingenting skjer."
+			}
+		}
+	},
+	"Stats": {
+		"metaTitle": "Statistikk · Virksomhetsområde · Apercura",
+		"title": "Statistikk",
+		"lead": "Visninger av siden til {name}, nettbestillingene og hva siden fortsatt mangler.",
+		"summaryHeading": "Kort oppsummert",
+		"summary": {
+			"views": "Visninger, siste 30 dager",
+			"bookings": "Nettbestillinger, siste 12 uker",
+			"completion": "Siden fullført"
+		},
+		"dailyHeading": "Visninger per dag",
+		"noViews": "Ingen visninger telt de siste 30 dagene. Visninger telles fra siden er overtatt.",
+		"chartTitle": "Visninger per dag, siste 30 dager",
+		"chartSummary": "{total, plural, one {# visning} other {# visninger}} på 30 dager; flest: {max} den {day}.",
+		"dailyTableToggle": "Se tallene dag for dag",
+		"dailyCaption": "Visninger per dag",
+		"columns": {
+			"day": "Dag",
+			"views": "Visninger",
+			"week": "Uke",
+			"bookings": "Nettbestillinger"
+		},
+		"weeklyHeading": "Per uke",
+		"weeklyCaption": "Visninger og nettbestillinger per uke",
+		"weekOf": "Uken som starter {date}",
+		"bookingsNote": "Timer pasientene bestilte på nett den uken, enten de er gjennomført, flyttet eller avlyst siden.",
+		"checklistHeading": "Hva siden mangler",
+		"checklistLead": "{done} av {total}: siden er {score} % fullført. En fullstendig side hjelper pasientene å vite om de kan komme.",
+		"checklist": {
+			"published": "Siden er publisert",
+			"photo": "Bilde",
+			"bio": "Presentasjon",
+			"languages": "Språk",
+			"fees": "Priser",
+			"paymentMethods": "Betalingsmåter som godtas",
+			"accessibility": "Adkomst til stedet",
+			"hours": "Åpningstider i kalenderen",
+			"booking": "Nettbestilling åpen"
+		},
+		"done": "Gjort",
+		"todo": "Gjenstår",
+		"fix": {
+			"editor": "Fullfør",
+			"agenda": "Sett opp kalenderen",
+			"askOwner": "Settes av virksomhetens eier"
+		},
+		"privacyHeading": "Slik telles det",
+		"privacy": {
+			"counted": "En visning telles når siden vises i en nettleser, uten informasjonskapsel eller identifikator: ingen IP-adresse, ingen nettleser og ingen besøkende registreres, bare en sum per dag.",
+			"excluded": "Roboter og lenkeforhåndsvisninger telles ikke, en besøkende telles høyst én gang per halvtime, og nettlesere som ber om ikke å bli sporet, telles ikke i det hele tatt: tallene er en størrelsesorden.",
+			"kept": "Dagssummene beholdes i {months} måneder og slettes så."
+		},
+		"shareLink": "Gjør siden kjent: delingssettet",
+		"countedSince": "Telt siden {date}, dagen overtakelsen ble bekreftet: visninger fra før det vises ikke for dere."
+	},
+	"Share": {
+		"metaTitle": "Del siden · Virksomhetsområde · Apercura",
+		"title": "Del siden",
+		"lead": "Lenken til siden til {name}, QR-koden, en plakat til venterommet og et merke til nettstedet deres.",
+		"removedTitle": "Siden er fjernet",
+		"removedBody": "Den er ikke lenger publisert: lenken og QR-koden fører til en side som mangler. Hvis dere gjenoppretter den, kommer den tilbake med neste ukentlige oppdatering.",
+		"unpublishedTitle": "Siden er ikke publisert ennå",
+		"unpublishedBody": "Lenken fører til registersiden, uten det dere har lagt til. Publiser den, slik at pasienter og delinger viser deres versjon.",
+		"unpublishedLink": "Publiser fra sideredigeringen",
+		"linkHeading": "Lenken til siden",
+		"linkLead": "Til e-postsignaturen, nettstedet eller en melding til pasientene.",
+		"linkLabel": "Sidens adresse",
+		"copy": "Kopier",
+		"copied": "Kopiert til utklippstavlen.",
+		"copyFailed": "Kopieringen mislyktes: merk teksten og kopier den manuelt.",
+		"qrHeading": "QR-koden",
+		"qrLead": "Pasientene skanner den med telefonkameraet for å åpne siden. Filer klare til utskrift, svart på hvitt.",
+		"qrLabel": "QR-kode til {url}",
+		"downloadSvg": "Last ned som SVG",
+		"downloadPng": "Last ned som PNG",
+		"qrHint": "Behold den hvite margen rundt koden ({margin} moduler), og skriv den ut minst 2 cm bred.",
+		"badgeHeading": "Merket til nettstedet",
+		"badgeLead": "En «Finn oss på Apercura»-lenke å lime inn på nettstedet deres. Et bilde og en lenke, ingenting mer: ingen skript, ingen informasjonskapsel, ingen sporing av besøkende.",
+		"badgePreview": "Forhåndsvisning",
+		"badgeLabel": "HTML-koden til merket",
+		"badgeHint": "Lim den inn på siden på nettstedet der merket skal vises.",
+		"posterHeading": "Plakaten til venterommet",
+		"posterLead": "En side å skrive ut med navnet og QR-koden. Den åpnes i en forhåndsvisning; skriv den ut fra nettleseren.",
+		"poster": {
+			"a4": "A4-plakat",
+			"a5": "A5-plakat",
+			"metaTitle": "Plakat til utskrift · Virksomhetsområde · Apercura",
+			"title": "Plakat til utskrift",
+			"lead": "Sjekk forhåndsvisningen, og skriv så ut. Plakaten er på fransk, språket til pasientene som skal lese den.",
+			"formatsLabel": "Plakatstørrelse",
+			"print": "Skriv ut plakaten",
+			"back": "Tilbake til delingssettet",
+			"printHint": "Velg plakatens papirstørrelse og skala 100 % i utskriftsdialogen, uten topp- og bunntekst.",
+			"sheetLabel": "Forhåndsvisning av plakaten",
+			"sheet": {
+				"headlineBooking": "Bestill time på nett",
+				"headlineFind": "Finn oss på Apercura",
+				"qrLabel": "QR-kode til virksomhetens side på Apercura",
+				"scan": "Skann denne koden med telefonkameraet.",
+				"footBooking": "Gratis, uten å opprette en konto.",
+				"footFind": "Adresse, telefonnummer og praktisk informasjon om virksomheten."
+			}
+		},
+		"badge": {
+			"lead": "Finn oss på"
 		}
 	}
 }

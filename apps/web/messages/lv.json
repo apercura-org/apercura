@@ -639,7 +639,11 @@
 			"aptiekas": "Aptiekas"
 		},
 		"practiceKind": {
-			"office": "Veselības aprūpes iestāde"
+			"office": "Veselības aprūpes iestāde",
+			"health_center": "Veselības centrs",
+			"hospital": "Slimnīca vai klīnika",
+			"locum": "Aizvietošana",
+			"non_clinical": "Neklīniska darbība"
 		}
 	},
 	"booking": {
@@ -1545,7 +1549,59 @@
 		}
 	},
 	"Stats": {
-		"chartSummary": "{total, plural, zero {# skatījumu} one {# skatījums} other {# skatījumi}} 30 dienās; visvairāk: {max} ({day})."
+		"metaTitle": "Statistika · Sadaļa iestādēm · Apercura",
+		"title": "Statistika",
+		"lead": "Iestādes {name} lapas skatījumi, tās tiešsaistes pieraksti un tas, kas tai vēl trūkst.",
+		"summaryHeading": "Īsumā",
+		"summary": {
+			"views": "Skatījumi, pēdējās 30 dienas",
+			"bookings": "Tiešsaistes pieraksti, pēdējās 12 nedēļas",
+			"completion": "Lapas aizpildījums"
+		},
+		"dailyHeading": "Skatījumi dienā",
+		"noViews": "Pēdējās 30 dienās nav uzskaitīts neviens skatījums. Skatījumi tiek skaitīti no brīža, kad lapa ir pārņemta.",
+		"chartTitle": "Skatījumi dienā, pēdējās 30 dienas",
+		"chartSummary": "{total, plural, zero {# skatījumu} one {# skatījums} other {# skatījumi}} 30 dienās; visvairāk: {max} ({day}).",
+		"dailyTableToggle": "Skatīt skaitļus pa dienām",
+		"dailyCaption": "Skatījumi dienā",
+		"columns": {
+			"day": "Diena",
+			"views": "Skatījumi",
+			"week": "Nedēļa",
+			"bookings": "Tiešsaistes pieraksti"
+		},
+		"weeklyHeading": "Pa nedēļām",
+		"weeklyCaption": "Skatījumi un tiešsaistes pieraksti pa nedēļām",
+		"weekOf": "Nedēļa, kas sākas {date}",
+		"bookingsNote": "Vizītes, kurām pacienti tajā nedēļā pierakstījās tiešsaistē, neatkarīgi no tā, vai tās notika, tika pārceltas vai kopš tā laika atceltas.",
+		"checklistHeading": "Kas lapai trūkst",
+		"checklistLead": "{done} no {total}: lapa aizpildīta par {score} %. Pilnīga lapa palīdz pacientiem saprast, vai viņi var ierasties.",
+		"checklist": {
+			"published": "Lapa publicēta",
+			"photo": "Fotoattēls",
+			"bio": "Apraksts",
+			"languages": "Valodas",
+			"fees": "Cenas",
+			"paymentMethods": "Pieņemtie maksājumu veidi",
+			"accessibility": "Vietas piekļūstamība",
+			"hours": "Darba laiks kalendārā",
+			"booking": "Tiešsaistes pieraksts atvērts"
+		},
+		"done": "Izdarīts",
+		"todo": "Jāizdara",
+		"fix": {
+			"editor": "Papildināt",
+			"agenda": "Iestatīt kalendāru",
+			"askOwner": "Iestata iestādes īpašnieks"
+		},
+		"privacyHeading": "Kā tiek skaitīts",
+		"privacy": {
+			"counted": "Skatījums tiek uzskaitīts, kad lapa tiek parādīta pārlūkā, bez sīkdatnēm un identifikatoriem: netiek reģistrēta ne IP adrese, ne pārlūks, ne apmeklētājs, tikai kopsumma dienā.",
+			"excluded": "Roboti un saišu priekšskatījumi netiek skaitīti, viens apmeklētājs tiek skaitīts ne biežāk kā reizi pusstundā, un pārlūki, kas lūdz tos neizsekot, netiek skaitīti vispār: skaitļi parāda aptuvenu apjomu.",
+			"kept": "Dienas kopsummas tiek glabātas {months} mēnešus, pēc tam dzēstas."
+		},
+		"shareLink": "Pastāstiet par lapu: kopīgošanas materiāli",
+		"countedSince": "Skaitīts kopš {date} – dienas, kad jūsu pārņemšanas pieteikums tika pārbaudīts: iepriekšējie skatījumi jums netiek rādīti."
 	},
 	"LegalNoticeLv": {
 		"metaTitle": "Juridiskā informācija (Latvija) · Apercura",
@@ -2145,5 +2201,57 @@
 			"statistika par jūsu lapas apmeklējumiem;",
 			"materiāli kopīgošanai: saite, QR kods un plakāts."
 		]
+	},
+	"Share": {
+		"metaTitle": "Kopīgot manu lapu · Sadaļa iestādēm · Apercura",
+		"title": "Kopīgot manu lapu",
+		"lead": "Saite uz iestādes {name} lapu, tās QR kods, plakāts uzgaidāmajai telpai un nozīmīte jūsu tīmekļvietnei.",
+		"removedTitle": "Jūsu lapa ir izņemta no kataloga",
+		"removedBody": "Tā vairs nav publicēta: saite un QR kods ved uz neesošu lapu. Ja to atjaunosiet, tā atgriezīsies ar nākamo iknedēļas atjauninājumu.",
+		"unpublishedTitle": "Jūsu lapa vēl nav publicēta",
+		"unpublishedBody": "Saite ved uz lapu ar reģistra datiem, bez tā, ko pievienojāt. Publicējiet to, lai pacienti un kopīgotās saites rādītu jūsu versiju.",
+		"unpublishedLink": "Publicēt redaktorā",
+		"linkHeading": "Lapas saite",
+		"linkLead": "Jūsu e-pasta parakstam, tīmekļvietnei vai ziņai pacientiem.",
+		"linkLabel": "Lapas adrese",
+		"copy": "Kopēt",
+		"copied": "Nokopēts starpliktuvē.",
+		"copyFailed": "Neizdevās nokopēt: atlasiet tekstu un nokopējiet to manuāli.",
+		"qrHeading": "QR kods",
+		"qrLead": "Pacienti to noskenē ar tālruņa kameru, lai atvērtu lapu. Faili ir gatavi drukāšanai, melns uz balta.",
+		"qrLabel": "QR kods uz {url}",
+		"downloadSvg": "Lejupielādēt SVG formātā",
+		"downloadPng": "Lejupielādēt PNG formātā",
+		"qrHint": "Saglabājiet balto malu ap kodu ({margin} moduļi) un drukājiet to vismaz 2 cm platu.",
+		"badgeHeading": "Nozīmīte jūsu tīmekļvietnei",
+		"badgeLead": "Saite „Atrodiet mani Apercurā”, ko ielīmēt savā tīmekļvietnē. Attēls un saite, nekas vairāk: bez skriptiem, bez sīkdatnēm, bez apmeklētāju izsekošanas.",
+		"badgePreview": "Priekšskatījums",
+		"badgeLabel": "Nozīmītes HTML kods",
+		"badgeHint": "Ielīmējiet to savas tīmekļvietnes lapā, kur jāparādās nozīmītei.",
+		"posterHeading": "Plakāts uzgaidāmajai telpai",
+		"posterLead": "Drukājama lapa ar jūsu nosaukumu un QR kodu. Tā atveras priekšskatījumā; izdrukājiet to no pārlūka.",
+		"poster": {
+			"a4": "A4 plakāts",
+			"a5": "A5 plakāts",
+			"metaTitle": "Drukājams plakāts · Sadaļa iestādēm · Apercura",
+			"title": "Drukājams plakāts",
+			"lead": "Pārbaudiet priekšskatījumu un tad drukājiet. Plakāts ir franču valodā – valodā, kurā to lasīs pacienti.",
+			"formatsLabel": "Plakāta izmērs",
+			"print": "Drukāt plakātu",
+			"back": "Atpakaļ uz kopīgošanas materiāliem",
+			"printHint": "Drukāšanas logā izvēlieties plakāta papīra izmēru un 100 % mērogu, bez galvenēm un kājenēm.",
+			"sheetLabel": "Plakāta priekšskatījums",
+			"sheet": {
+				"headlineBooking": "Piesakieties vizītei tiešsaistē",
+				"headlineFind": "Atrodiet mani Apercurā",
+				"qrLabel": "QR kods uz iestādes lapu Apercurā",
+				"scan": "Noskenējiet šo kodu ar tālruņa kameru.",
+				"footBooking": "Bez maksas, bez konta izveides.",
+				"footFind": "Iestādes adrese, tālruņa numurs un praktiskā informācija."
+			}
+		},
+		"badge": {
+			"lead": "Atrodiet mani"
+		}
 	}
 }

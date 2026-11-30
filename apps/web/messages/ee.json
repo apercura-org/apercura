@@ -95,6 +95,12 @@
 			"EE": "Eesti",
 			"FI": "Soome",
 			"SI": "Sloveenia",
+			"LV": "Läti",
+			"LT": "Leedu",
+			"PL": "Poola",
+			"NO": "Norra",
+			"IE": "Iirimaa",
+			"CY": "Küpros",
 			"SE": "Rootsi",
 			"MT": "Malta"
 		}
@@ -733,7 +739,11 @@
 			"apteegid": "Apteegid"
 		},
 		"practiceKind": {
-			"office": "Tegevuskoht"
+			"office": "Tegevuskoht",
+			"health_center": "Tervisekeskus",
+			"hospital": "Haigla või kliinik",
+			"locum": "Asendustöö",
+			"non_clinical": "Mittekliiniline tegevus"
 		}
 	},
 	"booking": {
@@ -1641,7 +1651,59 @@
 		}
 	},
 	"Stats": {
-		"chartSummary": "{total, plural, one {# vaatamine} other {# vaatamist}} 30 päeva jooksul; kõige rohkem: {max}, {day}."
+		"metaTitle": "Statistika · Teenuseosutaja keskkond · Apercura",
+		"title": "Statistika",
+		"lead": "Lehe {name} vaatamised, veebibroneeringud ja see, mis lehelt veel puudub.",
+		"summaryHeading": "Ülevaade",
+		"summary": {
+			"views": "Vaatamised, viimased 30 päeva",
+			"bookings": "Veebibroneeringud, viimased 12 nädalat",
+			"completion": "Lehe täidetus"
+		},
+		"dailyHeading": "Vaatamised päevas",
+		"noViews": "Viimase 30 päeva jooksul ei loendatud ühtegi vaatamist. Vaatamisi loendatakse alates lehe ülevõtmisest.",
+		"chartTitle": "Vaatamised päevas, viimased 30 päeva",
+		"chartSummary": "{total, plural, one {# vaatamine} other {# vaatamist}} 30 päeva jooksul; kõige rohkem: {max}, {day}.",
+		"dailyTableToggle": "Vaata arve päevade kaupa",
+		"dailyCaption": "Vaatamised päevas",
+		"columns": {
+			"day": "Päev",
+			"views": "Vaatamised",
+			"week": "Nädal",
+			"bookings": "Veebibroneeringud"
+		},
+		"weeklyHeading": "Nädalate kaupa",
+		"weeklyCaption": "Vaatamised ja veebibroneeringud nädalas",
+		"weekOf": "Nädal alates {date}",
+		"bookingsNote": "Broneeringud, mille patsiendid sel nädalal veebis tegid, olenemata sellest, kas need toimusid, lükati edasi või on vahepeal tühistatud.",
+		"checklistHeading": "Mis lehelt puudub",
+		"checklistLead": "{done}/{total}: leht on {score}% ulatuses täidetud. Täielik leht aitab patsientidel mõista, kas nad saavad tulla.",
+		"checklist": {
+			"published": "Leht avaldatud",
+			"photo": "Foto",
+			"bio": "Tutvustus",
+			"languages": "Suhtluskeeled",
+			"fees": "Hinnad",
+			"paymentMethods": "Aktsepteeritud makseviisid",
+			"accessibility": "Tegevuskoha ligipääsetavus",
+			"hours": "Kalendri vastuvõtuajad",
+			"booking": "Veebibroneerimine avatud"
+		},
+		"done": "Tehtud",
+		"todo": "Teha",
+		"fix": {
+			"editor": "Täienda",
+			"agenda": "Seadista kalender",
+			"askOwner": "Määrab praksise omanik"
+		},
+		"privacyHeading": "Kuidas loendatakse",
+		"privacy": {
+			"counted": "Vaatamine loendatakse, kui leht kuvatakse brauseris, ilma küpsiste ja identifikaatoriteta: ei salvestata IP-aadressi, brauserit ega külastajat, ainult päevane koguarv.",
+			"excluded": "Roboteid ja lingieelvaateid ei loendata, külastaja loendatakse kõige rohkem kord pooltunnis ning brausereid, mis paluvad end mitte jälgida, ei loendata üldse: arvud näitavad suurusjärku.",
+			"kept": "Päevaseid koguarve säilitatakse {months} kuud, seejärel need kustutatakse."
+		},
+		"shareLink": "Tehke leht tuntuks: jagamise komplekt",
+		"countedSince": "Loendatud alates {date}, päevast, mil teie ülevõtmistaotlus kinnitati: varasemaid vaatamisi teile ei näidata."
 	},
 	"LegalNoticeEe": {
 		"metaTitle": "Õigusteave · Apercura",
@@ -2253,5 +2315,57 @@
 			"statistika selle kohta, kes teie lehte vaatavad;",
 			"jagamise komplekt: link, QR-kood ja plakat."
 		]
+	},
+	"Share": {
+		"metaTitle": "Jaga minu lehte · Teenuseosutaja keskkond · Apercura",
+		"title": "Jaga minu lehte",
+		"lead": "Lehe {name} link, selle QR-kood, ooteruumi plakat ja märk teie veebilehe jaoks.",
+		"removedTitle": "Teie leht on eemaldatud",
+		"removedBody": "See ei ole enam avaldatud: link ja QR-kood viivad puuduvale lehele. Kui selle taastate, ilmub see uuesti järgmise iganädalase uuendusega.",
+		"unpublishedTitle": "Teie leht ei ole veel avaldatud",
+		"unpublishedBody": "Link viib registri andmetel põhinevale lehele, ilma teie lisatud sisuta. Avaldage leht, et patsiendid ja jagamised näitaksid teie versiooni.",
+		"unpublishedLink": "Avalda redaktorist",
+		"linkHeading": "Lehe link",
+		"linkLead": "Teie e-kirja allkirja, veebilehe või patsientidele saadetava sõnumi jaoks.",
+		"linkLabel": "Lehe aadress",
+		"copy": "Kopeeri",
+		"copied": "Kopeeritud lõikelauale.",
+		"copyFailed": "Kopeerimine ei õnnestunud: valige tekst ja kopeerige see käsitsi.",
+		"qrHeading": "QR-kood",
+		"qrLead": "Patsiendid skannivad selle telefoni kaameraga, et leht avada. Failid on printimiseks valmis, must valgel.",
+		"qrLabel": "QR-kood aadressile {url}",
+		"downloadSvg": "Laadi alla SVG-vormingus",
+		"downloadPng": "Laadi alla PNG-vormingus",
+		"qrHint": "Jätke koodi ümber valge veeris ({margin} moodulit) ja printige see vähemalt 2 cm laiusena.",
+		"badgeHeading": "Märk teie veebilehe jaoks",
+		"badgeLead": "Link „Leia mind Apercurast“, mille saate oma veebilehele kleepida. Ainult pilt ja link: ei skripti, küpsiseid ega külastajate jälgimist.",
+		"badgePreview": "Eelvaade",
+		"badgeLabel": "Märgi HTML-kood",
+		"badgeHint": "Kleepige see oma veebilehe sellele lehele, kus märk peab olema nähtav.",
+		"posterHeading": "Ooteruumi plakat",
+		"posterLead": "Prinditav leht teie nime ja QR-koodiga. See avaneb eelvaates; printige see oma brauserist.",
+		"poster": {
+			"a4": "A4 plakat",
+			"a5": "A5 plakat",
+			"metaTitle": "Prinditav plakat · Teenuseosutaja keskkond · Apercura",
+			"title": "Prinditav plakat",
+			"lead": "Kontrollige eelvaadet ja printige. Plakat on prantsuse keeles, patsientide keeles, kes seda loevad.",
+			"formatsLabel": "Plakati suurus",
+			"print": "Prindi plakat",
+			"back": "Tagasi jagamise komplekti juurde",
+			"printHint": "Valige printimisaknas plakati paberi suurus ja mastaap 100%, ilma päiste ja jalusteta.",
+			"sheetLabel": "Plakati eelvaade",
+			"sheet": {
+				"headlineBooking": "Broneerige aeg veebis",
+				"headlineFind": "Leia mind Apercurast",
+				"qrLabel": "QR-kood teenuseosutaja lehele Apercuras",
+				"scan": "Skannige see kood oma telefoni kaameraga.",
+				"footBooking": "Tasuta, kontot looma ei pea.",
+				"footFind": "Praksise aadress, telefoninumber ja praktiline teave."
+			}
+		},
+		"badge": {
+			"lead": "Leia mind"
+		}
 	}
 }

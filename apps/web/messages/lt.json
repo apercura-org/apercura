@@ -90,14 +90,17 @@
 			"CZ": "Čekija",
 			"IT": "Italija",
 			"CH": "Šveicarija",
+			"SI": "Slovėnija",
 			"ES": "Ispanija",
 			"DE": "Vokietija",
+			"LV": "Latvija",
 			"LT": "Lietuva",
 			"EE": "Estija",
 			"PL": "Lenkija",
 			"NO": "Norvegija",
 			"IE": "Airija",
 			"FI": "Suomija",
+			"CY": "Kipras",
 			"SE": "Švedija",
 			"MT": "Malta"
 		}
@@ -642,7 +645,11 @@
 			"optometrijos-kabinetai": "Optometrijos kabinetai"
 		},
 		"practiceKind": {
-			"office": "Įstaiga"
+			"office": "Įstaiga",
+			"health_center": "Sveikatos centras",
+			"hospital": "Ligoninė arba klinika",
+			"locum": "Pavadavimas",
+			"non_clinical": "Neklinikinė veikla"
 		}
 	},
 	"booking": {
@@ -1548,7 +1555,59 @@
 		}
 	},
 	"Stats": {
-		"chartSummary": "{total, plural, one {# peržiūra} few {# peržiūros} many {# peržiūros} other {# peržiūrų}} per 30 dienų; daugiausia – {max}, {day}."
+		"metaTitle": "Statistika · Įstaigos paskyra · Apercura",
+		"title": "Statistika",
+		"lead": "Puslapio „{name}“ peržiūros, registracijos internetu ir tai, ko jame dar trūksta.",
+		"summaryHeading": "Trumpai",
+		"summary": {
+			"views": "Peržiūros per pastarąsias 30 dienų",
+			"bookings": "Registracijos internetu per pastarąsias 12 savaičių",
+			"completion": "Puslapio užpildymas"
+		},
+		"dailyHeading": "Peržiūros per dieną",
+		"noViews": "Per pastarąsias 30 dienų peržiūrų neužskaičiuota. Peržiūros skaičiuojamos nuo tada, kai puslapis perimamas.",
+		"chartTitle": "Peržiūros per dieną per pastarąsias 30 dienų",
+		"chartSummary": "{total, plural, one {# peržiūra} few {# peržiūros} many {# peržiūros} other {# peržiūrų}} per 30 dienų; daugiausia – {max}, {day}.",
+		"dailyTableToggle": "Žiūrėti skaičius pagal dienas",
+		"dailyCaption": "Peržiūros per dieną",
+		"columns": {
+			"day": "Diena",
+			"views": "Peržiūros",
+			"week": "Savaitė",
+			"bookings": "Registracijos internetu"
+		},
+		"weeklyHeading": "Pagal savaites",
+		"weeklyCaption": "Peržiūros ir registracijos internetu per savaitę",
+		"weekOf": "Savaitė nuo {date}",
+		"bookingsNote": "Vizitai, į kuriuos pacientai tą savaitę užsiregistravo internetu, nesvarbu, ar jie įvyko, ar nuo tada buvo perkelti ar atšaukti.",
+		"checklistHeading": "Ko puslapiui trūksta",
+		"checklistLead": "{done} iš {total}: puslapis užpildytas {score} %. Užpildytas puslapis padeda pacientams suprasti, ar jie gali atvykti.",
+		"checklist": {
+			"published": "Puslapis paskelbtas",
+			"photo": "Nuotrauka",
+			"bio": "Prisistatymas",
+			"languages": "Kalbos",
+			"fees": "Kainos",
+			"paymentMethods": "Priimami atsiskaitymo būdai",
+			"accessibility": "Vietos prieinamumas",
+			"hours": "Kalendoriaus darbo laikas",
+			"booking": "Registracija internetu atvira"
+		},
+		"done": "Atlikta",
+		"todo": "Reikia atlikti",
+		"fix": {
+			"editor": "Papildyti",
+			"agenda": "Nustatyti kalendorių",
+			"askOwner": "Nustato įstaigos savininkas"
+		},
+		"privacyHeading": "Kaip skaičiuojama",
+		"privacy": {
+			"counted": "Peržiūra užskaičiuojama, kai puslapis parodomas naršyklėje, be slapukų ir identifikatorių: neįrašomas nei IP adresas, nei naršyklė, nei lankytojas, tik bendra dienos suma.",
+			"excluded": "Robotai ir nuorodų peržiūros neskaičiuojamos, tas pats lankytojas užskaičiuojamas ne dažniau kaip kartą per pusvalandį, o naršyklės, prašančios jų nesekti, neskaičiuojamos visai: skaičiai yra apytiksliai.",
+			"kept": "Dienos sumos saugomos {months} mėn., paskui ištrinamos."
+		},
+		"shareLink": "Praneškite apie puslapį: dalijimosi rinkinys",
+		"countedSince": "Skaičiuojama nuo {date}, kai buvo patvirtintas jūsų perėmimas: ankstesnės peržiūros jums nerodomos."
 	},
 	"LegalNoticeLt": {
 		"metaTitle": "Teisinė informacija · Apercura",
@@ -2127,5 +2186,57 @@
 			"statistika apie tai, kas lankosi jūsų puslapyje;",
 			"dalijimosi rinkinys: nuoroda, QR kodas ir plakatas."
 		]
+	},
+	"Share": {
+		"metaTitle": "Dalintis mano puslapiu · Įstaigos paskyra · Apercura",
+		"title": "Dalintis mano puslapiu",
+		"lead": "Puslapio „{name}“ nuoroda, jo QR kodas, plakatas laukiamajam ir ženklelis jūsų svetainei.",
+		"removedTitle": "Jūsų puslapis pašalintas",
+		"removedBody": "Jis nebeskelbiamas: nuoroda ir QR kodas veda į neegzistuojantį puslapį. Jei jį atkursite, jis sugrįš po kito savaitinio atnaujinimo.",
+		"unpublishedTitle": "Jūsų puslapis dar nepaskelbtas",
+		"unpublishedBody": "Nuoroda veda į registro puslapį be to, ką pridėjote. Paskelbkite jį, kad pacientai ir bendrinimai rodytų jūsų versiją.",
+		"unpublishedLink": "Paskelbti redaktoriuje",
+		"linkHeading": "Puslapio nuoroda",
+		"linkLead": "Jūsų el. laiško parašui, svetainei arba žinutei pacientams.",
+		"linkLabel": "Puslapio adresas",
+		"copy": "Kopijuoti",
+		"copied": "Nukopijuota į iškarpinę.",
+		"copyFailed": "Nukopijuoti nepavyko: pažymėkite tekstą ir nukopijuokite jį patys.",
+		"qrHeading": "QR kodas",
+		"qrLead": "Pacientai nuskaito jį telefono kamera ir atveria puslapį. Failai paruošti spausdinti, juoda ant balto.",
+		"qrLabel": "QR kodas į {url}",
+		"downloadSvg": "Atsisiųsti SVG formatu",
+		"downloadPng": "Atsisiųsti PNG formatu",
+		"qrHint": "Palikite baltą paraštę aplink kodą (modulių: {margin}) ir spausdinkite jį ne siauresnį kaip 2 cm.",
+		"badgeHeading": "Ženklelis jūsų svetainei",
+		"badgeLead": "Nuoroda „Raskite mane Apercura“, kurią įklijuosite savo svetainėje. Tik paveikslėlis ir nuoroda: jokių skriptų, jokių slapukų, jokio lankytojų sekimo.",
+		"badgePreview": "Peržiūra",
+		"badgeLabel": "Ženklelio HTML kodas",
+		"badgeHint": "Įklijuokite jį tame savo svetainės puslapyje, kuriame turi būti rodomas ženklelis.",
+		"posterHeading": "Plakatas laukiamajam",
+		"posterLead": "Spausdinamas lapas su jūsų pavadinimu ir QR kodu. Jis atsiveria peržiūroje; spausdinkite jį iš naršyklės.",
+		"poster": {
+			"a4": "A4 plakatas",
+			"a5": "A5 plakatas",
+			"metaTitle": "Spausdinamas plakatas · Įstaigos paskyra · Apercura",
+			"title": "Spausdinamas plakatas",
+			"lead": "Patikrinkite peržiūrą, tada spausdinkite. Plakatas yra prancūzų kalba – ta kalba, kuria jį skaitys pacientai.",
+			"formatsLabel": "Plakato dydis",
+			"print": "Spausdinti plakatą",
+			"back": "Atgal į dalijimosi rinkinį",
+			"printHint": "Spausdinimo lange pasirinkite plakato popieriaus dydį ir 100 % mastelį, be antraščių ir poraščių.",
+			"sheetLabel": "Plakato peržiūra",
+			"sheet": {
+				"headlineBooking": "Užsiregistruokite internetu",
+				"headlineFind": "Raskite mane Apercura",
+				"qrLabel": "QR kodas į įstaigos puslapį Apercura",
+				"scan": "Nuskaitykite šį kodą telefono kamera.",
+				"footBooking": "Nemokamai, nekuriant paskyros.",
+				"footFind": "Įstaigos adresas, telefono numeris ir praktinė informacija."
+			}
+		},
+		"badge": {
+			"lead": "Raskite mane"
+		}
 	}
 }

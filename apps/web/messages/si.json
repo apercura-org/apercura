@@ -93,8 +93,14 @@
 			"SI": "Slovenija",
 			"ES": "Španija",
 			"DE": "Nemčija",
+			"LV": "Latvija",
+			"LT": "Litva",
 			"EE": "Estonija",
 			"PL": "Poljska",
+			"NO": "Norveška",
+			"IE": "Irska",
+			"FI": "Finska",
+			"CY": "Ciper",
 			"SE": "Švedska",
 			"MT": "Malta"
 		}
@@ -629,7 +635,11 @@
 	},
 	"taxonomy": {
 		"practiceKind": {
-			"office": "Ambulanta"
+			"office": "Ambulanta",
+			"health_center": "Zdravstveni dom",
+			"hospital": "Bolnišnica ali klinika",
+			"locum": "Nadomeščanje",
+			"non_clinical": "Neklinična dejavnost"
 		},
 		"listing": {
 			"druzinski-zdravnik": "Družinski zdravniki",
@@ -1548,7 +1558,59 @@
 		}
 	},
 	"Stats": {
-		"chartSummary": "{total, plural, one {# ogled} two {# ogleda} few {# ogledi} other {# ogledov}} v 30 dneh; največ: {max} dne {day}."
+		"metaTitle": "Statistika · Prostor za zdravnike · Apercura",
+		"title": "Statistika",
+		"lead": "Ogledi strani {name}, njeni spletni termini in kaj ji še manjka.",
+		"summaryHeading": "Na kratko",
+		"summary": {
+			"views": "Ogledi, zadnjih 30 dni",
+			"bookings": "Spletni termini, zadnjih 12 tednov",
+			"completion": "Izpolnjenost strani"
+		},
+		"dailyHeading": "Ogledi na dan",
+		"noViews": "V zadnjih 30 dneh ni bil zabeležen noben ogled. Ogledi se štejejo od trenutka, ko je stran prevzeta.",
+		"chartTitle": "Ogledi na dan, zadnjih 30 dni",
+		"chartSummary": "{total, plural, one {# ogled} two {# ogleda} few {# ogledi} other {# ogledov}} v 30 dneh; največ: {max} dne {day}.",
+		"dailyTableToggle": "Prikaži številke po dnevih",
+		"dailyCaption": "Ogledi na dan",
+		"columns": {
+			"day": "Dan",
+			"views": "Ogledi",
+			"week": "Teden",
+			"bookings": "Spletni termini"
+		},
+		"weeklyHeading": "Po tednih",
+		"weeklyCaption": "Ogledi in spletni termini po tednih",
+		"weekOf": "Teden od {date}",
+		"bookingsNote": "Termini, ki so jih pacienti ta teden rezervirali prek spleta, ne glede na to, ali so bili medtem opravljeni, prestavljeni ali odpovedani.",
+		"checklistHeading": "Kaj strani manjka",
+		"checklistLead": "{done} od {total}: stran je izpolnjena {score} %. Popolna stran pacientom pomaga ugotoviti, ali lahko pridejo.",
+		"checklist": {
+			"published": "Stran objavljena",
+			"photo": "Fotografija",
+			"bio": "Predstavitev",
+			"languages": "Jeziki, ki jih govorite",
+			"fees": "Cene",
+			"paymentMethods": "Sprejeti načini plačila",
+			"accessibility": "Dostopnost kraja",
+			"hours": "Ordinacijski čas v razporedu",
+			"booking": "Spletno naročanje odprto"
+		},
+		"done": "Opravljeno",
+		"todo": "Za dopolnitev",
+		"fix": {
+			"editor": "Dopolni",
+			"agenda": "Nastavi razpored",
+			"askOwner": "Nastavi lastnik ambulante"
+		},
+		"privacyHeading": "Kako štejemo",
+		"privacy": {
+			"counted": "Ogled se šteje, ko se stran prikaže v brskalniku, brez piškotka ali identifikatorja: ne beležimo naslova IP, brskalnika ali obiskovalca, le skupno število na dan.",
+			"excluded": "Roboti in predogledi povezav se ne štejejo, isti obiskovalec se šteje največ enkrat na pol ure, brskalniki, ki prosijo, naj jim ne sledimo, pa se sploh ne štejejo: številke so le okvirne.",
+			"kept": "Dnevne vsote hranimo {months} mesecev, nato jih izbrišemo."
+		},
+		"shareLink": "Povejte za svojo stran: gradivo za deljenje",
+		"countedSince": "Šteto od {date}, dneva, ko je bil vaš prevzem preverjen: ogledov pred tem vam ne prikažemo."
 	},
 	"LegalNoticeSi": {
 		"metaTitle": "Pravno obvestilo · Apercura",
@@ -2146,5 +2208,57 @@
 			"statistika ogledov vaše strani;",
 			"paket za deljenje: povezava, koda QR in plakat."
 		]
+	},
+	"Share": {
+		"metaTitle": "Delite svojo stran · Prostor za zdravnike · Apercura",
+		"title": "Delite svojo stran",
+		"lead": "Povezava do strani {name}, njena koda QR, plakat za čakalnico in značka za vaše spletno mesto.",
+		"removedTitle": "Vaša stran je odstranjena",
+		"removedBody": "Ni več objavljena: povezava in koda QR vodita na neobstoječo stran. Če jo obnovite, se vrne z naslednjo tedensko posodobitvijo.",
+		"unpublishedTitle": "Vaša stran še ni objavljena",
+		"unpublishedBody": "Povezava vodi na stran s podatki iz uradnega seznama, brez vsega, kar ste dodali. Objavite jo, da bodo pacienti in deljene povezave prikazovali vašo različico.",
+		"unpublishedLink": "Objavi v urejevalniku",
+		"linkHeading": "Povezava do strani",
+		"linkLead": "Za vaš e-poštni podpis, vaše spletno mesto ali sporočilo pacientom.",
+		"linkLabel": "Naslov strani",
+		"copy": "Kopiraj",
+		"copied": "Kopirano v odložišče.",
+		"copyFailed": "Kopiranje ni uspelo: označite besedilo in ga kopirajte ročno.",
+		"qrHeading": "Koda QR",
+		"qrLead": "Pacienti jo skenirajo s kamero telefona in odprejo stran. Datoteke so pripravljene za tisk, črno na belem.",
+		"qrLabel": "Koda QR do {url}",
+		"downloadSvg": "Prenesi kot SVG",
+		"downloadPng": "Prenesi kot PNG",
+		"qrHint": "Okoli kode pustite beli rob ({margin} modulov) in jo natisnite široko vsaj 2 cm.",
+		"badgeHeading": "Značka za vaše spletno mesto",
+		"badgeLead": "Povezava „Najdete me na Apercuri“, ki jo prilepite na svoje spletno mesto. Slika in povezava, nič drugega: brez skripte, brez piškotka, brez sledenja obiskovalcem.",
+		"badgePreview": "Predogled",
+		"badgeLabel": "Koda HTML značke",
+		"badgeHint": "Prilepite jo na tisto stran svojega spletnega mesta, kjer naj se značka prikaže.",
+		"posterHeading": "Plakat za čakalnico",
+		"posterLead": "Stran za tisk z vašim imenom in kodo QR. Odpre se v predogledu; natisnite jo iz brskalnika.",
+		"poster": {
+			"a4": "Plakat A4",
+			"a5": "Plakat A5",
+			"metaTitle": "Plakat za tisk · Prostor za zdravnike · Apercura",
+			"title": "Plakat za tisk",
+			"lead": "Preverite predogled in nato natisnite. Plakat je v francoščini, jeziku pacientov, ki ga bodo brali.",
+			"formatsLabel": "Velikost plakata",
+			"print": "Natisni plakat",
+			"back": "Nazaj na gradivo za deljenje",
+			"printHint": "V oknu za tiskanje izberite velikost papirja plakata in merilo 100 %, brez glav in nog.",
+			"sheetLabel": "Predogled plakata",
+			"sheet": {
+				"headlineBooking": "Naročite se prek spleta",
+				"headlineFind": "Najdete me na Apercuri",
+				"qrLabel": "Koda QR do strani zdravnika na Apercuri",
+				"scan": "Skenirajte to kodo s kamero telefona.",
+				"footBooking": "Brezplačno, brez ustvarjanja računa.",
+				"footFind": "Naslov, telefonska številka in praktični podatki ambulante."
+			}
+		},
+		"badge": {
+			"lead": "Najdete me na"
+		}
 	}
 }

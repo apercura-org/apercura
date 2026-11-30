@@ -90,12 +90,17 @@
 			"CZ": "Česko",
 			"IT": "Itálie",
 			"CH": "Švýcarsko",
+			"SI": "Slovinsko",
 			"ES": "Španělsko",
 			"DE": "Německo",
 			"LV": "Lotyšsko",
 			"LT": "Litva",
+			"EE": "Estonsko",
+			"PL": "Polsko",
+			"NO": "Norsko",
 			"IE": "Irsko",
 			"FI": "Finsko",
+			"CY": "Kypr",
 			"SE": "Švédsko",
 			"MT": "Malta"
 		}
@@ -499,7 +504,7 @@
 		"metaTitlePage": "{listing} – {place}, strana {page} · Apercura",
 		"metaDescription": "{count, plural, one {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {adresa, telefon a ceny} other {adresa a telefon}}, z Národního registru poskytovatelů zdravotních služeb.} few {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {adresy, telefony a ceny} other {adresy a telefony}}, z Národního registru poskytovatelů zdravotních služeb.} many {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {adresy, telefony a ceny} other {adresy a telefony}}, z Národního registru poskytovatelů zdravotních služeb.} other {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {adresy, telefony a ceny} other {adresy a telefony}}, z Národního registru poskytovatelů zdravotních služeb.}}",
 		"title": "{listing} – {place}",
-		"lead": "{count, plural, one {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii v lokalitě {place} # zařízení.} few {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii v lokalitě {place} # zařízení.} many {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii v lokalitě {place} # zařízení.} other {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii v lokalitě {place} # zařízení.}}",
+		"lead": "{count, plural, one {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii # zařízení v lokalitě {place}.} few {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii # zařízení v lokalitě {place}.} many {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii # zařízení v lokalitě {place}.} other {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii # zařízení v lokalitě {place}.}}",
 		"practitionersHeading": "{count, plural, one {Zařízení} few {# zařízení} many {# zařízení} other {# zařízení}}",
 		"practitionersIntro": "V abecedním pořadí. Nikdo neplatí za to, aby tu byl uveden, a nikdo není řazen výš.",
 		"rowFacts": "Smluvní vztah: {sector} · Karta pojištěnce: {carteVitale}",
@@ -617,7 +622,11 @@
 	},
 	"taxonomy": {
 		"practiceKind": {
-			"office": "Zdravotnické zařízení"
+			"office": "Zdravotnické zařízení",
+			"health_center": "Zdravotní středisko",
+			"hospital": "Nemocnice nebo klinika",
+			"locum": "Zástup",
+			"non_clinical": "Neklinická činnost"
 		},
 		"listing": {
 			"prakticky-lekar": "Praktičtí lékaři",
@@ -1603,7 +1612,59 @@
 		}
 	},
 	"Stats": {
-		"chartSummary": "{total, plural, one {# zobrazení} few {# zobrazení} many {# zobrazení} other {# zobrazení}} za 30 dní; nejvíce: {max} dne {day}."
+		"metaTitle": "Statistiky · Sekce pro poskytovatele · Apercura",
+		"title": "Statistiky",
+		"lead": "Zobrazení stránky {name}, objednávky online a co na ní ještě chybí.",
+		"summaryHeading": "Přehled",
+		"summary": {
+			"views": "Zobrazení za posledních 30 dní",
+			"bookings": "Objednávky online za posledních 12 týdnů",
+			"completion": "Vyplněnost stránky"
+		},
+		"dailyHeading": "Zobrazení po dnech",
+		"noViews": "Za posledních 30 dní nebylo započítáno žádné zobrazení. Zobrazení se počítají od okamžiku převzetí stránky.",
+		"chartTitle": "Zobrazení po dnech za posledních 30 dní",
+		"chartSummary": "{total, plural, one {# zobrazení} few {# zobrazení} many {# zobrazení} other {# zobrazení}} za 30 dní; nejvíce: {max} dne {day}.",
+		"dailyTableToggle": "Zobrazit čísla po jednotlivých dnech",
+		"dailyCaption": "Zobrazení po dnech",
+		"columns": {
+			"day": "Den",
+			"views": "Zobrazení",
+			"week": "Týden",
+			"bookings": "Objednávky online"
+		},
+		"weeklyHeading": "Po týdnech",
+		"weeklyCaption": "Zobrazení a objednávky online po týdnech",
+		"weekOf": "Týden od {date}",
+		"bookingsNote": "Termíny, které si pacienti v daném týdnu objednali online, ať už se uskutečnily, byly přesunuty, nebo mezitím zrušeny.",
+		"checklistHeading": "Co na stránce chybí",
+		"checklistLead": "{done} z {total}: stránka je vyplněná z {score} %. Úplná stránka pomáhá pacientům zjistit, zda mohou přijít.",
+		"checklist": {
+			"published": "Stránka zveřejněna",
+			"photo": "Fotografie",
+			"bio": "Představení",
+			"languages": "Jazyky",
+			"fees": "Ceny",
+			"paymentMethods": "Přijímané způsoby platby",
+			"accessibility": "Přístupnost místa",
+			"hours": "Ordinační hodiny v diáři",
+			"booking": "Objednávání online otevřeno"
+		},
+		"done": "Hotovo",
+		"todo": "Zbývá doplnit",
+		"fix": {
+			"editor": "Doplnit",
+			"agenda": "Nastavit diář",
+			"askOwner": "Nastavuje vlastník pracoviště"
+		},
+		"privacyHeading": "Jak se počítá",
+		"privacy": {
+			"counted": "Zobrazení se započítá, když se stránka zobrazí v prohlížeči, bez cookies a bez identifikátoru: neukládá se žádná IP adresa, žádný prohlížeč ani žádný návštěvník, jen součet za den.",
+			"excluded": "Roboti a náhledy odkazů se nezapočítávají, návštěvník se započítá nejvýše jednou za půl hodiny a prohlížeče, které žádají, aby nebyly sledovány, se nezapočítávají vůbec: čísla jsou orientační.",
+			"kept": "Denní součty se uchovávají {months, plural, one {# měsíc} few {# měsíce} many {# měsíce} other {# měsíců}}, pak se smažou."
+		},
+		"shareLink": "Dejte o stránce vědět: materiály ke sdílení",
+		"countedSince": "Počítáno od {date}, kdy bylo ověřeno převzetí vaší stránky: dřívější zobrazení se vám nezobrazují."
 	},
 	"LegalNoticeCz": {
 		"metaTitle": "Právní informace · Apercura",
@@ -2179,5 +2240,57 @@
 			"statistiky návštěvnosti vaší stránky;",
 			"materiály ke sdílení: odkaz, QR kód a plakát."
 		]
+	},
+	"Share": {
+		"metaTitle": "Sdílet stránku · Sekce pro poskytovatele · Apercura",
+		"title": "Sdílet stránku",
+		"lead": "Odkaz na stránku {name}, její QR kód, plakát do čekárny a odznak pro váš web.",
+		"removedTitle": "Vaše stránka je odstraněna",
+		"removedBody": "Už není zveřejněna: odkaz i QR kód vedou na neexistující stránku. Pokud ji obnovíte, vrátí se s další týdenní aktualizací.",
+		"unpublishedTitle": "Vaše stránka zatím není zveřejněna",
+		"unpublishedBody": "Odkaz vede na stránku z registru, bez toho, co jste doplnili. Zveřejněte ji, aby pacienti i sdílené odkazy ukazovaly vaši verzi.",
+		"unpublishedLink": "Zveřejnit v editoru",
+		"linkHeading": "Odkaz na stránku",
+		"linkLead": "Do e-mailového podpisu, na váš web nebo do zprávy pacientům.",
+		"linkLabel": "Adresa stránky",
+		"copy": "Kopírovat",
+		"copied": "Zkopírováno do schránky.",
+		"copyFailed": "Kopírování se nezdařilo: označte text a zkopírujte ho ručně.",
+		"qrHeading": "QR kód",
+		"qrLead": "Pacienti ho naskenují fotoaparátem telefonu a otevře se jim stránka. Soubory připravené k tisku, černá na bílé.",
+		"qrLabel": "QR kód odkazující na {url}",
+		"downloadSvg": "Stáhnout jako SVG",
+		"downloadPng": "Stáhnout jako PNG",
+		"qrHint": "Zachovejte bílý okraj kolem kódu ({margin, plural, one {# modul} few {# moduly} many {# modulu} other {# modulů}}) a tiskněte ho alespoň 2 cm široký.",
+		"badgeHeading": "Odznak pro váš web",
+		"badgeLead": "Odkaz „Najdete mě na Apercuře“, který vložíte na svůj web. Obrázek a odkaz, nic víc: žádný skript, žádné cookies, žádné sledování návštěvníků.",
+		"badgePreview": "Náhled",
+		"badgeLabel": "HTML kód odznaku",
+		"badgeHint": "Vložte ho na tu stránku svého webu, kde se má odznak zobrazit.",
+		"posterHeading": "Plakát do čekárny",
+		"posterLead": "Stránka k vytištění s vaším jménem a QR kódem. Otevře se v náhledu; vytiskněte ji z prohlížeče.",
+		"poster": {
+			"a4": "Plakát A4",
+			"a5": "Plakát A5",
+			"metaTitle": "Plakát k vytištění · Sekce pro poskytovatele · Apercura",
+			"title": "Plakát k vytištění",
+			"lead": "Zkontrolujte náhled a pak tiskněte. Plakát je ve francouzštině, v jazyce pacientů, kteří ho budou číst.",
+			"formatsLabel": "Velikost plakátu",
+			"print": "Vytisknout plakát",
+			"back": "Zpět na materiály ke sdílení",
+			"printHint": "V dialogu tisku zvolte velikost papíru podle plakátu a měřítko 100 %, bez záhlaví a zápatí.",
+			"sheetLabel": "Náhled plakátu",
+			"sheet": {
+				"headlineBooking": "Objednejte se online",
+				"headlineFind": "Najdete mě na Apercuře",
+				"qrLabel": "QR kód odkazující na stránku poskytovatele v Apercuře",
+				"scan": "Naskenujte tento kód fotoaparátem telefonu.",
+				"footBooking": "Zdarma, bez vytváření účtu.",
+				"footFind": "Adresa, telefonní číslo a praktické informace o zařízení."
+			}
+		},
+		"badge": {
+			"lead": "Najdete mě na"
+		}
 	}
 }
