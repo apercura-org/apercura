@@ -297,7 +297,9 @@ describe.skipIf(!url)("place hubs (database)", () => {
 			JOIN directory.places p ON p.country = 'DE' AND p.kind = 'commune'
 		`;
 		await sql`VACUUM ANALYZE directory.places, directory.sites, directory.landing_pages, directory.practitioners, directory.activities`;
-	});
+		// Writing that volume takes 3 to 6 s on a runner as busy as CI's and up to 9.5 s on a
+		// slower one (issue #271): more than a hook's default 10 s leaves room for.
+	}, 30_000);
 
 	afterAll(async () => {
 		await sql?.end();
