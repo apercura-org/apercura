@@ -6,6 +6,7 @@ import {
 	beListingSlugFor,
 	isBeListingSlug,
 } from "../taxonomy/be";
+import { BE_PROVINCES } from "./be-places";
 import { geonamesSource } from "./geonames";
 import type { CountryAdapter, IdentifierScheme } from "./types";
 
@@ -16,92 +17,14 @@ const FREE_REUSE_URL =
 const CC_BY_4 = "Creative Commons Attribution 4.0 International (CC BY 4.0)";
 const CC_BY_4_URL = "https://creativecommons.org/licenses/by/4.0/";
 
-/**
- * The provinces of Belgium and the Brussels-Capital Region, the market's departments, by their
- * code in Statbel's register of territorial units (NIS, `10000` Antwerpen … `90000` Namur, `04000`
- * the Brussels-Capital Region) and named as their province names itself, in its own language;
- * the Brussels-Capital Region in both of its. `geonames` is GeoNames' code of the same unit (its
- * ISO 3166-2 subdivision without `BE-`), which its places carry.
- */
-export const BE_PROVINCES: Readonly<
-	Record<string, { name: string; slug: string; geonames: string; language: "nl" | "fr" | "both" }>
-> = {
-	"10000": { name: "Antwerpen", slug: "antwerpen", geonames: "VAN", language: "nl" },
-	"20001": { name: "Vlaams-Brabant", slug: "vlaams-brabant", geonames: "VBR", language: "nl" },
-	"20002": { name: "Brabant wallon", slug: "brabant-wallon", geonames: "WBR", language: "fr" },
-	"30000": { name: "West-Vlaanderen", slug: "west-vlaanderen", geonames: "VWV", language: "nl" },
-	"40000": { name: "Oost-Vlaanderen", slug: "oost-vlaanderen", geonames: "VOV", language: "nl" },
-	"50000": { name: "Hainaut", slug: "hainaut", geonames: "WHT", language: "fr" },
-	"60000": { name: "Liège", slug: "liege", geonames: "WLG", language: "fr" },
-	"70000": { name: "Limburg", slug: "limburg", geonames: "VLI", language: "nl" },
-	"80000": { name: "Luxembourg", slug: "luxembourg", geonames: "WLX", language: "fr" },
-	"90000": { name: "Namur", slug: "namur", geonames: "WNA", language: "fr" },
-	"04000": {
-		name: "Bruxelles-Capitale / Brussel-Hoofdstad",
-		slug: "bruxelles-capitale-brussel-hoofdstad",
-		geonames: "BRU",
-		language: "both",
-	},
-};
-
-/** A province's NIS code from GeoNames' code of it (`VAN` → `10000`), or null. */
-export function beProvinceOfGeonames(code: string | null | undefined): string | null {
-	const wanted = (code ?? "").trim().toUpperCase();
-	return (
-		Object.entries(BE_PROVINCES).find(([, province]) => province.geonames === wanted)?.[0] ?? null
-	);
-}
-
-/**
- * The nineteen municipalities of the Brussels-Capital Region by their NIS code, under their two
- * official names, French first as most of their people speak it (`Ixelles / Elsene`); every other
- * Belgian municipality carries the name of its language area (GeoNames' name).
- */
-export const BE_BRUSSELS_MUNICIPALITIES: Readonly<Record<string, string>> = {
-	"21001": "Anderlecht",
-	"21002": "Auderghem / Oudergem",
-	"21003": "Berchem-Sainte-Agathe / Sint-Agatha-Berchem",
-	"21004": "Bruxelles / Brussel",
-	"21005": "Etterbeek",
-	"21006": "Evere",
-	"21007": "Forest / Vorst",
-	"21008": "Ganshoren",
-	"21009": "Ixelles / Elsene",
-	"21010": "Jette",
-	"21011": "Koekelberg",
-	"21012": "Molenbeek-Saint-Jean / Sint-Jans-Molenbeek",
-	"21013": "Saint-Gilles / Sint-Gillis",
-	"21014": "Saint-Josse-ten-Noode / Sint-Joost-ten-Node",
-	"21015": "Schaerbeek / Schaarbeek",
-	"21016": "Uccle / Ukkel",
-	"21017": "Watermael-Boitsfort / Watermaal-Bosvoorde",
-	"21018": "Woluwe-Saint-Lambert / Sint-Lambrechts-Woluwe",
-	"21019": "Woluwe-Saint-Pierre / Sint-Pieters-Woluwe",
-};
-
-/**
- * The nine municipalities of the German-speaking Community by their NIS code, under their German
- * name, the official one (GeoNames writes their French exonyms: `Amblève`, `La Calamine`).
- */
-export const BE_GERMAN_MUNICIPALITIES: Readonly<Record<string, string>> = {
-	"63001": "Amel",
-	"63012": "Büllingen",
-	"63013": "Bütgenbach",
-	"63023": "Eupen",
-	"63040": "Kelmis",
-	"63048": "Lontzen",
-	"63061": "Raeren",
-	"63067": "Sankt Vith",
-	"63087": "Burg-Reuland",
-};
-
-/**
- * The name a Belgian municipality's page carries: both official names in Brussels, the German one
- * in the German-speaking Community, else the name of its language area (`fallback`, GeoNames').
- */
-export function beMunicipalityName(code: string, fallback: string): string {
-	return BE_BRUSSELS_MUNICIPALITIES[code] ?? BE_GERMAN_MUNICIPALITIES[code] ?? fallback;
-}
+export {
+	BE_BRUSSELS_MUNICIPALITIES,
+	BE_GERMAN_MUNICIPALITIES,
+	BE_PROVINCE_NAMES,
+	BE_PROVINCES,
+	beMunicipalityName,
+	beProvinceOfGeonames,
+} from "./be-places";
 
 /**
  * Belgium has one time zone. A region code is a province's NIS code (`10000`, `04000`) or a

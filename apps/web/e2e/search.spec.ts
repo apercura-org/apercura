@@ -440,10 +440,10 @@ test.describe("a place of another market", () => {
 		// A doctor is not listed in Switzerland: its search, without the care it does not list.
 		["/fr/recherche?quoi=m%C3%A9decin&ou=Suisse", "/ch-fr"],
 		// A Swiss city in any language: Switzerland's listing, in the visitor's language.
-		["/fr/recherche?quoi=pharmacie&ou=Gen%C3%A8ve", "/ch-fr/apotheke/canton-de-geneve/geneve"],
-		["/fr/recherche?quoi=pharmacie&ou=Genf", "/ch-fr/apotheke/canton-de-geneve/geneve"],
+		["/fr/recherche?quoi=pharmacie&ou=Gen%C3%A8ve", "/ch-fr/pharmacies/canton-de-geneve/geneve"],
+		["/fr/recherche?quoi=pharmacie&ou=Genf", "/ch-fr/pharmacies/canton-de-geneve/geneve"],
 		["/gb/search?quoi=hospital&ou=Zurich", "/ch/spital/bezirk-zuerich/zuerich"],
-		["/it/cerca?quoi=ospedale&ou=Lugano", "/ch-it/spital/distretto-di-lugano/lugano"],
+		["/it/cerca?quoi=ospedale&ou=Lugano", "/ch-it/ospedali/distretto-di-lugano/lugano"],
 		["/at/suche?quoi=Pflegeheim&ou=Z%C3%BCrich", "/ch/pflegeheim/bezirk-zuerich/zuerich"],
 		// Estonia by name: its home, in Estonian.
 		["/fr/recherche?ou=Estonie", "/ee"],
@@ -497,7 +497,7 @@ test.describe("a place of another market", () => {
 		// Belgium by name, or a city of it: its pages, in French for a French reader, else in Dutch.
 		["/fr/recherche?ou=Belgique", "/be-fr"],
 		["/gb/search?ou=Belgium", "/be"],
-		["/fr/recherche?quoi=maison%20de%20repos&ou=Li%C3%A8ge", "/be-fr/woonzorgcentra/liege/liege"],
+		["/fr/recherche?quoi=maison%20de%20repos&ou=Li%C3%A8ge", "/be-fr/maisons-de-repos/liege/liege"],
 		["/gb/search?quoi=hospital&ou=Gent", "/be/ziekenhuizen/oost-vlaanderen/gent"],
 		// In the visitor's language when that market offers it: France in English.
 		["/gb/search?quoi=dentist&ou=Paris", "/fr-en/chirurgien-dentiste/75-paris"],

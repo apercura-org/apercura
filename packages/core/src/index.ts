@@ -1,6 +1,7 @@
 export * from "./booking";
 export * from "./claims";
 export * from "./directory";
+export * from "./localized-slugs";
 export {
 	type AccentDictionary,
 	addressKey,

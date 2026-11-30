@@ -26,7 +26,7 @@ const BUDGETS_KB: Record<string, number> = {
 	"/": 60,
 	// Switzerland (synthetic fixtures): a facility, a canton's listing, the French home.
 	"/ch/einrichtung/universitaetsspital-muster-basel-h225608997": 61,
-	"/ch-fr/apotheke/geneve": 60,
+	"/ch-fr/pharmacies/geneve": 60,
 	"/ch-fr": 60,
 	// Ireland (synthetic fixtures): its home and a county's listing; Irish labels stay out of
 	// the other markets' islands and theirs out of Ireland's.

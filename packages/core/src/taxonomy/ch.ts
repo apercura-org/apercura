@@ -15,11 +15,12 @@
  * never read.
  *
  * Labels are not stored here: they live in the i18n catalogs under `taxonomy.*`, keyed by
- * listing slug, like the other markets'. One slug per listing, in every language of the market
- * (France's pages keep their slugs under `/fr-en` too): German as Switzerland writes it, umlauts
- * spelled out, singular like France's. Slugs never collide with another market's (tested), so a
- * listing slug always names one market: Germany's and Austria's German slugs are plural
- * (`apotheken`), Switzerland's singular (`apotheke`).
+ * listing slug, like the other markets'. One slug per listing, its key in every language of the
+ * market: German as Switzerland writes it, umlauts spelled out, singular like France's. Slugs
+ * never collide with another market's (tested), so a listing slug always names one market:
+ * Germany's and Austria's German slugs are plural (`apotheken`), Switzerland's singular
+ * (`apotheke`). The French and Italian pages' URLs write each listing in their language
+ * (`CH_LISTING_SLUGS_BY_LANGUAGE`, `/ch-fr/pharmacies/…`, `/ch-it/farmacie/…`, #262).
  */
 
 /** General hospitals: centre care (K111 university hospitals, K112) and basic care (K121–K123). */
@@ -46,6 +47,37 @@ export const CH_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: bo
 	[CH_BIRTH_CENTRE]: { slug: "geburtshaus", enabled: true },
 	[CH_NURSING_HOME]: { slug: "pflegeheim", enabled: true },
 	[CH_PHARMACY]: { slug: "apotheke", enabled: true },
+};
+
+/**
+ * The URL slug of each listing on the French (`/ch-fr`) and Italian (`/ch-it`) pages, by its
+ * slug: the listing's French and Italian names as France's and Italy's pages print them (the
+ * `taxonomy.listing` labels of the French and Italian catalogs, tested in the web app), so
+ * `/ch-fr/pharmacies/…` and `/ch-it/farmacie/…` read as the German pages' `/ch/apotheke/…` do.
+ * The German slug stays the listing's key everywhere else (the read models, the catalogs, the
+ * search): only its URLs change (the web app's `~/lib/localized-slugs`).
+ */
+export const CH_LISTING_SLUGS_BY_LANGUAGE: Readonly<
+	Record<"fr" | "it", Readonly<Record<string, string>>>
+> = {
+	fr: {
+		spital: "hopitaux",
+		"psychiatrische-klinik": "cliniques-psychiatriques",
+		rehaklinik: "cliniques-de-readaptation",
+		spezialklinik: "cliniques-specialisees",
+		geburtshaus: "maisons-de-naissance",
+		pflegeheim: "etablissements-medico-sociaux",
+		apotheke: "pharmacies",
+	},
+	it: {
+		spital: "ospedali",
+		"psychiatrische-klinik": "cliniche-psichiatriche",
+		rehaklinik: "cliniche-di-riabilitazione",
+		spezialklinik: "cliniche-specializzate",
+		geburtshaus: "case-per-partorienti",
+		pflegeheim: "case-per-anziani",
+		apotheke: "farmacie",
+	},
 };
 
 export const CH_DEFAULT_PROFESSIONS = [

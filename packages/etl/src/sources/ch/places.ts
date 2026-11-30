@@ -20,7 +20,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { slugifyDe } from "@apercura/core";
+import { chCantonSlug, slugifyDe } from "@apercura/core";
 import { CH_CANTONS } from "@apercura/core/country";
 import type { Sql } from "../../lib/db";
 import { downloadFile } from "../../lib/files";
@@ -231,8 +231,11 @@ const centre = (points: readonly Point[]): Point | null =>
 				latitude: points.reduce((sum, point) => sum + point.latitude, 0) / points.length,
 			};
 
-/** A canton's slug: its first official name (`Bern / Berne` → `bern`), umlauts spelled out. */
-export const cantonSlug = (name: string) => slugifyDe(name.split("/")[0] ?? name);
+/**
+ * A canton's slug: its first official name (`Bern / Berne` → `bern`), umlauts spelled out. The
+ * same function names the stored slug the web app writes in each language (`languageSlugs`).
+ */
+export const cantonSlug = chCantonSlug;
 
 /**
  * The place rows of Switzerland. Existing slugs are kept; a renamed place gets a new slug and

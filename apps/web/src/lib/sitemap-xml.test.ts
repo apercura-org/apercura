@@ -170,12 +170,18 @@ describe("Switzerland's sitemap paths", () => {
 		expect(marketPagePath("ch", "/etablissement/x-1")).toBe("/ch/organisation/x-1");
 		expect(marketPagePath("ch-it", "/etablissement/x-1")).toBe("/ch-it/organizzazione/x-1");
 		expect(marketPagePath("ch", "/annuaire/zuerich")).toBe("/ch/verzeichnis/zuerich");
+		expect(marketPagePath("ch-fr", "/annuaire/zuerich")).toBe("/ch-fr/annuaire/zurich");
 		expect(marketPagePath("ch-fr", "/annuaire/canton-de-geneve/geneve")).toBe(
 			"/ch-fr/annuaire/canton-de-geneve/geneve",
 		);
+		// Each language's listing slugs and cantons' names (#262).
 		expect(marketPagePath("ch-it", "/spital/bezirk-zuerich/zuerich")).toBe(
-			"/ch-it/spital/bezirk-zuerich/zuerich",
+			"/ch-it/ospedali/bezirk-zuerich/zuerich",
 		);
+		expect(marketPagePath("ch", "/apotheke/geneve")).toBe("/ch/apotheke/genf");
+		expect(marketPagePath("ch-fr", "/apotheke/geneve")).toBe("/ch-fr/pharmacies/geneve");
+		expect(marketPagePath("ch-it", "/apotheke/geneve")).toBe("/ch-it/farmacie/ginevra");
+		expect(marketPagePath("ch-fr", "/apotheke")).toBe("/ch-fr/pharmacies");
 		expect(marketPagePath("ch", "/mentions-legales")).toBe("/ch/impressum");
 		expect(marketPagePath("ch-fr", "/mentions-legales")).toBe("/ch-fr/mentions-legales");
 		expect(marketPagePath("ch-it", "/donnees")).toBe("/ch-it/dati");

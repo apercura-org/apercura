@@ -9,7 +9,7 @@ import {
 import { CH_CANTONS } from "./ch-cantons";
 import type { CountryAdapter, IdentifierScheme, RegistrySource } from "./types";
 
-export { CH_CANTONS, chCantonOfNumber } from "./ch-cantons";
+export { CH_CANTON_NAMES, CH_CANTONS, chCantonOfNumber } from "./ch-cantons";
 
 /**
  * The edition of the FOPH's "Kennzahlen der Schweizer Spitäler" the import reads: the 2023

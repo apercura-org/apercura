@@ -545,7 +545,9 @@ export const routing = defineRouting({
 	/**
 	 * Internal (French) pathnames and their forms in the other locales. Listing
 	 * pages keep their market's slugs in every locale: they are data, not interface
-	 * text. Austria's and the UK's are derived from the German and English ones (`withMarkets`).
+	 * text; Switzerland's and Belgium's languages write them in their language in the public
+	 * URL only (~/lib/localized-slugs, applied by ~/i18n/navigation and the proxy). Austria's and
+	 * the UK's are derived from the German and English ones (`withMarkets`).
 	 */
 	pathnames: withMarkets({
 		"/": "/",
