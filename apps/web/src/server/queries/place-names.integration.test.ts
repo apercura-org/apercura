@@ -152,7 +152,11 @@ describe.skipIf(!url)(
 			CROSS JOIN generate_series(1, 1500) AS g
 		`;
 			await sql`ANALYZE directory.places`;
-			await sql`ANALYZE directory.place_names`;
+			// VACUUM too: it empties the pending list of the trigram index, as autovacuum does
+			// in production, and the planner prices that index differently before and after.
+			// After ANALYZE alone the plans depended on whether autovacuum had come by yet
+			// (issue #271).
+			await sql`VACUUM ANALYZE directory.place_names`;
 		});
 
 		afterAll(async () => {
@@ -258,7 +262,11 @@ describe.skipIf(!url)(
 			WHERE n.country = ANY (${others}::text[]) AND n.name_key = directory.place_name_key('Нарва')
 		`;
 			const text = JSON.stringify(plan?.["QUERY PLAN"]);
-			expect(text).toContain("place_names_key_idx");
+			// One index of the names, never a read of all of them. Which one depends on the
+			// volume: on these 30,000 names the trigram index is cheapest once its pending list is
+			// empty. places.integration.test.ts checks that the search's statement probes
+			// place_names_key_idx at production's volume.
+			expect(text).toMatch(/place_names_key(_trgm)?_idx/);
 			expect(text).not.toContain('"Seq Scan"');
 			const started = performance.now();
 			await search.matchPlacesAcross(others, "Нарва");
