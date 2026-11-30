@@ -90,8 +90,9 @@ export function ClaimWorkspace({
 	return (
 		<div className="flex flex-col gap-12">
 			<ClaimStatus data={data} />
-			{/* A verified outcome is the verified status below: say it once. */}
-			{pscOutcome && pscOutcome !== "verified" ? (
+			{/* A verified outcome is the verified status below: say it once. Only a claim whose
+			    market accepts Pro Santé Connect has an outcome of it to tell. */}
+			{pscOutcome && pscOutcome !== "verified" && has("psc") ? (
 				<Notice
 					tone={pscOutcome === "passed" ? "success" : "error"}
 					title={t(`psc.outcome.${pscOutcome}`)}

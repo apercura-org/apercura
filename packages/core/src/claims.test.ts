@@ -7,6 +7,7 @@ import {
 	canApprove,
 	canSubmitForReview,
 	claimPolicyOf,
+	marketOffers,
 	pscIdentifierOf,
 	pscMatchesRpps,
 	registryEmails,
@@ -166,6 +167,16 @@ describe("claim policy by market", () => {
 		).toEqual([]);
 		// An unknown market falls back to the document review, never to Pro Santé Connect.
 		expect(claimPolicyOf("DE").methods).toEqual(["document"]);
+	});
+
+	it("accepts Pro Santé Connect in France only, as its claim policy says", () => {
+		expect(marketOffers("FR", "psc")).toBe(true);
+		// No market given is France, as everywhere else in the claim rules.
+		expect(marketOffers(undefined, "psc")).toBe(true);
+		for (const country of ["AT", "GB", "DE", "CH", "IE", "XX"]) {
+			expect(marketOffers(country, "psc")).toBe(false);
+			expect(marketOffers(country, "document")).toBe(true);
+		}
 	});
 
 	it("lets an administrator approve an Austrian claim on the document alone", () => {

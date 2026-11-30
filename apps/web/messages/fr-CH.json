@@ -280,5 +280,10 @@
 			"les statistiques de consultation de votre page ;",
 			"un kit de partage : lien, QR code et affiche."
 		]
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura : l’annuaire ouvert des hôpitaux, cliniques, EMS et pharmacies de Suisse. Gratuit et open source."
+		}
 	}
 }

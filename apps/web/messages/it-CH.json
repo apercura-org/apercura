@@ -278,5 +278,10 @@
 			"le statistiche delle visite alla sua pagina;",
 			"un kit da condividere: link, codice QR e locandina."
 		]
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura: l’elenco aperto degli ospedali, delle cliniche, delle case per anziani e delle farmacie della Svizzera. Gratuito e open source."
+		}
 	}
 }

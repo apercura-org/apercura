@@ -34,6 +34,7 @@ import {
 	TYPE,
 } from "@formatjs/icu-messageformat-parser";
 import { describe, expect, it } from "vitest";
+import { LEGAL_MARKETS } from "~/lib/legal/markets";
 import at from "../../messages/at.json";
 import cy from "../../messages/cy.json";
 import cz from "../../messages/cz.json";
@@ -60,7 +61,14 @@ import pl from "../../messages/pl.json";
 import se from "../../messages/se.json";
 import si from "../../messages/si.json";
 import { mergeMessages, messagesFor, withoutEszett } from "./catalogs";
-import { CATALOG_LANGUAGES, LOCALES, type Locale, marketOf } from "./locales";
+import {
+	CATALOG_LANGUAGES,
+	LOCALES,
+	type Locale,
+	MARKET_COUNTRIES,
+	type MarketCountry,
+	marketOf,
+} from "./locales";
 
 /**
  * Austria's catalog is the German one with the Austrian overrides on top; the UK's the English
@@ -231,6 +239,100 @@ describe.each(LOCALES)("the professionals' page of %s", (locale) => {
 			expect(french).not.toContain(document);
 		});
 	}
+});
+
+/**
+ * France's procedures, registers and authorities: Pro Santé Connect and the cards it reads, the
+ * RPPS, the Assurance Maladie's facts, the ANS's and FINESS registers, the HDS certification,
+ * the CNIL, French law.
+ */
+const FRENCH_INSTITUTIONS =
+	/Pro Santé Connect|RPPS|e-CPS|\bCPS\b|Assurance Maladie|Carte Vitale|\bOPTAM\b|FINESS|Annuaire [Ss]anté|Agence du numérique en santé|\bHDS\b|\bCNIL\b|French law|French version/;
+
+/**
+ * Privacy, terms and legal notice wording outside France that names France on purpose, kept
+ * until the owner reviews it (#236): the provider is established in France, so French law and
+ * the CNIL are named next to the market's own law and authority. Legal wording is never
+ * rewritten without that review. Remove an entry once its text is settled.
+ */
+const LEGAL_WORDING_UNDER_REVIEW = new Set([
+	"en-IE PrivacyIe.cnilLink",
+	"en-IE PrivacyIe.sections.rights.body.1",
+	"en-IE TermsIe.sections.law.body.0",
+	"en-IE LegalNoticeIe.sections.origin.body.0",
+	"en-MT PrivacyMt.cnilLink",
+	"en-MT PrivacyMt.sections.rights.body.1",
+	"en-MT TermsMt.sections.law.body.0",
+	"en-MT LegalNoticeMt.sections.origin.body.0",
+]);
+
+/** Every catalog namespace a market's institutional pages read (their own, and any they cite). */
+function legalNamespaces(country: MarketCountry): Set<string> {
+	const found = new Set<string>();
+	const walk = (tree: unknown) => {
+		if (Array.isArray(tree)) for (const item of tree) walk(item);
+		else if (tree && typeof tree === "object") {
+			const record = tree as Record<string, unknown>;
+			for (const name of [record.namespace, record.ns]) {
+				if (typeof name === "string") found.add(name);
+			}
+			for (const value of Object.values(record)) walk(value);
+		}
+	};
+	walk(LEGAL_MARKETS[country].pages);
+	return found;
+}
+
+describe("the institutional pages outside France", () => {
+	const french = legalNamespaces("FR");
+
+	it.each(MARKET_COUNTRIES.filter((country) => country !== "FR"))(
+		"of %s read only their market's namespaces, never France's",
+		(country) => {
+			const namespaces = [...legalNamespaces(country)];
+			expect(namespaces).toHaveLength(5);
+			expect(namespaces.filter((name) => french.has(name))).toEqual([]);
+		},
+	);
+
+	it.each(LOCALES.filter((locale) => marketOf(locale) !== "FR"))(
+		"in %s name none of France's procedures, but for the legal wording under review",
+		(locale) => {
+			const messages = flatten(CATALOGS[locale]);
+			const leaks: string[] = [];
+			for (const namespace of legalNamespaces(marketOf(locale))) {
+				for (const [key, message] of messages) {
+					if (!key.startsWith(`${namespace}.`) || !FRENCH_INSTITUTIONS.test(message)) continue;
+					if (!LEGAL_WORDING_UNDER_REVIEW.has(`${locale} ${key}`)) leaks.push(key);
+				}
+			}
+			expect(leaks).toEqual([]);
+		},
+	);
+
+	it.each(LOCALES.filter((locale) => marketOf(locale) !== "FR"))(
+		"in %s send emails that name none of France's procedures, under the market's footer",
+		(locale) => {
+			const messages = flatten(CATALOGS[locale]);
+			const leaks = [...messages].filter(
+				([key, message]) =>
+					(key.startsWith("emails.") || key.startsWith("auth.email.")) &&
+					FRENCH_INSTITUTIONS.test(message),
+			);
+			expect(leaks).toEqual([]);
+			const frenchFooters = [fr, en, de, es, it_].map((catalog) =>
+				flatten(catalog).get("auth.email.footer"),
+			);
+			expect(frenchFooters).not.toContain(messages.get("auth.email.footer"));
+		},
+	);
+
+	it("keep the review list to wording that still names France", () => {
+		for (const entry of LEGAL_WORDING_UNDER_REVIEW) {
+			const [locale, key] = entry.split(" ") as [Locale, string];
+			expect(flatten(CATALOGS[locale]).get(key), entry).toMatch(FRENCH_INSTITUTIONS);
+		}
+	});
 });
 
 describe("the Austrian overrides", () => {

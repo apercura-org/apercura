@@ -1540,5 +1540,21 @@
 			"statistik över vem som ser sidan;",
 			"ett delningspaket: länk, QR-kod och affisch."
 		]
+	},
+	"emails": {
+		"claimRejected": {
+			"subject": "Ert övertagande godtogs inte",
+			"title": "Ert övertagande godtogs inte",
+			"body": [
+				"Hej {name},",
+				"Vi kunde inte bekräfta ert övertagande. Motivering från den som granskade ärendet: {reason}",
+				"Ni kan öppna ett nytt övertagande från verksamhetens utrymme, med ett läsbart dokument som visar att ni företräder verksamheten."
+			]
+		}
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura: den öppna katalogen över vården i Sverige. Gratis och med öppen källkod."
+		}
 	}
 }

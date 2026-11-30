@@ -275,5 +275,10 @@
 			"statistics on who views your page;",
 			"a share kit: link, QR code and poster."
 		]
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura: the open directory of GP practices, dental practices and pharmacies in the United Kingdom. Free and open source."
+		}
 	}
 }
