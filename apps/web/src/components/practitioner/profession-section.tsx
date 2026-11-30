@@ -241,6 +241,9 @@ export async function ProfessionSection({
 	// Slovenia lists its personal doctors: at each practice, the insurer's activity and whether
 	// the doctor still takes new patients, dated by the list it comes from.
 	const slovenian = payload.country === "SI";
+	// Croatia lists its contracted doctors as HZZO publishes them: the practice and its activity
+	// say it all, with no specialty or qualification of their own.
+	const croatian = payload.country === "HR";
 	// Latvia lists places: a GP practice names its GPs as the National Health Service publishes
 	// them; a pharmacy says whether it is a pharmacy or a branch.
 	const latvian = payload.country === "LV";
@@ -635,7 +638,7 @@ export async function ProfessionSection({
 							/>
 						) : null}
 					</>
-				) : slovenian ? null : czech ? (
+				) : slovenian || croatian ? null : czech ? (
 					<>
 						{payload.professionCode === CZ_SPECIALIST ? (
 							<Fact label={tP("fields.specialty")} value={czechSpecialty} />

@@ -27,6 +27,7 @@ type Pathnames = Record<
 				| "lv-LV"
 				| "sv-SE"
 				| "en-MT"
+				| "hr-HR"
 			>,
 			string
 	  >
@@ -217,6 +218,33 @@ export const SLOVENIAN_SEGMENTS: Readonly<Record<string, string>> = {
 	terms: "pogoji-uporabe",
 };
 
+/**
+ * The Croatian form of each English path segment (`/practitioner/[slug]/report` ->
+ * `/lijecnik/[slug]/prijava`): a doctor's page under `/lijecnik` (every page of HZZO's lists is
+ * a doctor's or a dentist's). The first segments are the Croatian reserved segments of
+ * `@apercura/core/taxonomy` (`HR_RESERVED_SEGMENTS`, tested), which never name a listing.
+ */
+export const CROATIAN_SEGMENTS: Readonly<Record<string, string>> = {
+	search: "trazilica",
+	practitioner: "lijecnik",
+	report: "prijava",
+	removal: "uklanjanje",
+	"this-is-me": "to-sam-ja",
+	establishment: "ustanova",
+	directory: "imenik",
+	about: "o-projektu",
+	data: "podaci",
+	accessibility: "pristupacnost",
+	privacy: "zastita-osobnih-podataka",
+	"legal-notice": "impresum",
+	terms: "uvjeti-koristenja",
+};
+
+/** An English path with its segments in Croatian; parameters and unknown segments stay. */
+function croatianPath(path: string): string {
+	return path.replace(/[^/]+/g, (segment) => CROATIAN_SEGMENTS[segment] ?? segment);
+}
+
 /** An English path with its segments in Slovenian; parameters and unknown segments stay. */
 function slovenianPath(path: string): string {
 	return path.replace(/[^/]+/g, (segment) => SLOVENIAN_SEGMENTS[segment] ?? segment);
@@ -393,7 +421,9 @@ function swissMarketPath(path: string, person: string, facility: string): string
  *   pharmacy's or health centre's page under `/verksamhet`;
  * - Malta (`en-MT`): Ireland's English paths, a pharmacy's page under `/facility`. Every first
  *   segment is a Maltese reserved segment of `@apercura/core/taxonomy` (`MT_RESERVED_SEGMENTS`,
- *   tested).
+ *   tested);
+ * - Croatia (`hr-HR`): the English paths with their segments in Croatian (`CROATIAN_SEGMENTS`), a
+ *   doctor's page under `/lijecnik`.
  */
 function withMarkets<T extends Pathnames>(pathnames: T) {
 	return Object.fromEntries(
@@ -423,6 +453,7 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 						"lv-LV": latvianPath(value.en),
 						"sv-SE": swedishPath(value.en),
 						"en-MT": value.en.replace("/practitioner/", "/facility/"),
+						"hr-HR": croatianPath(value.en),
 					},
 		]),
 	) as {
@@ -449,6 +480,7 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 					"lv-LV": string;
 					"sv-SE": string;
 					"en-MT": string;
+					"hr-HR": string;
 				};
 	};
 }

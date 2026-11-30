@@ -314,9 +314,10 @@ export default async function PractitionerPage({ params }: Props) {
 							addressLine: marketLabel(site.site.addressLine, payload.country),
 							addressComplement: marketLabel(site.site.addressComplement, payload.country),
 							postcode: site.site.postcode,
-							placeName: slovenian
-								? (site.site.locality ?? site.site.placeName)
-								: localityOf(site.site.placeName, payload.country),
+							placeName:
+								slovenian || payload.country === "HR"
+									? (site.site.locality ?? site.site.placeName)
+									: localityOf(site.site.placeName, payload.country),
 							country: payload.country,
 							coordinates: site.coordinates,
 							phone: site.phone?.e164 ?? null,

@@ -11,6 +11,7 @@ import {
 	normalizeEsPostcode,
 	normalizeFiPostcode,
 	normalizeGbPostcode,
+	normalizeHrPostcode,
 	normalizeLtPostcode,
 	normalizeLvPostcode,
 	normalizeMtPostcode,
@@ -243,7 +244,8 @@ export async function setSiteHidden(
  * UK, by the town's name (an Eircode is printed, never used to place), and Finland by the municipality's
  * name, the page's own wellbeing services county first; Lithuania, whose settlements carry no
  * postcodes, by the settlement's name, in the page's municipality first; Slovenia,
- * whose municipalities carry the postcodes of their settlements (GURS), like Switzerland; Malta by
+ * whose municipalities carry the postcodes of their settlements (GURS), like Switzerland, and
+ * Croatia, whose municipalities carry their settlements' postcodes (GeoNames); Malta by
  * the locality's English or Maltese name (`mtLocalityOfName`), else the closest one.
  */
 export async function addOwnerSite(db: Database, practitionerId: number, input: OwnerSiteData) {
@@ -290,7 +292,9 @@ export async function addOwnerSite(db: Database, practitionerId: number, input: 
 																		? (normalizeSePostcode(input.postcode) ?? input.postcode)
 																		: country === "MT"
 																			? (normalizeMtPostcode(input.postcode) ?? input.postcode)
-																			: input.postcode;
+																			: country === "HR"
+																				? (normalizeHrPostcode(input.postcode) ?? input.postcode)
+																				: input.postcode;
 		if (!adapter.address.postcode.test(postcode)) throw new ProfileError("UNKNOWN_PLACE");
 		const district = country === "AT" ? /^1(\d{2})0$/.exec(postcode)?.[1] : undefined;
 		const [place] =
@@ -473,7 +477,7 @@ export async function addOwnerSite(db: Database, practitionerId: number, input: 
 				`)
 															: await tx.execute<{ id: number }>(sql`
 					SELECT p.id FROM directory.places p
-					WHERE p.country = ${country === "CH" || country === "SI" ? country : "FR"}
+					WHERE p.country = ${country === "CH" || country === "SI" || country === "HR" ? country : "FR"}
 						AND p.kind IN ('commune', 'arrondissement') AND p.removed_at IS NULL
 						AND ${postcode} = ANY (p.postcodes)
 					ORDER BY (directory.text_norm(p.name) = directory.text_norm(${input.city})) DESC,

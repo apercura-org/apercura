@@ -1,0 +1,2249 @@
+{
+	"Metadata": {
+		"title": "Apercura",
+		"description": "Otvoreni imenik ugovornih liječnika u Hrvatskoj iz podataka HZZO-a: liječnici obiteljske medicine, pedijatri, ginekolozi i doktori dentalne medicine.",
+		"proTitle": "Vaša stranica već postoji · Apercura",
+		"proDescription": "Apercura objavljuje činjeničnu stranicu za svakog liječnika s HZZO-ovih popisa ugovornih liječnika. Pronađite svoju i besplatno je preuzmite.",
+		"searchTitle": "Pretraživanje · Apercura",
+		"galleryTitle": "Galerija komponenti · Apercura",
+		"homeTitle": "Apercura · Otvoreni imenik ugovornih liječnika u Hrvatskoj"
+	},
+	"Site": {
+		"skipLink": "Preskoči na sadržaj",
+		"wordmark": "Apercura",
+		"homeLink": "Apercura, početna stranica",
+		"runningHead": "Otvoreni imenik ugovornih liječnika u Hrvatskoj",
+		"navLabel": "Glavni izbornik",
+		"navPro": "Za liječnike",
+		"navPatients": "Za pacijente",
+		"folio": "Stranica {number}",
+		"externalLink": "otvara drugu mrežnu stranicu",
+		"footer": {
+			"free": "Besplatno za liječnike i pacijente.",
+			"license": "Izvorni kod pod licencom AGPL-3.0",
+			"noAds": "Bez ocjena, bez oglasa, bez plaćenog rangiranja."
+		},
+		"folioRpps": "Šifra HZZO {rpps}",
+		"home": "Početna",
+		"breadcrumbs": "Nalazite se ovdje",
+		"footerNav": {
+			"label": "O Apercuri",
+			"directory": "Imenik",
+			"guides": "Vodiči",
+			"about": "O projektu",
+			"openSource": "Otvoreni kod",
+			"data": "Podaci i izvori",
+			"accessibility": "Pristupačnost",
+			"privacy": "Zaštita osobnih podataka",
+			"legal": "Impresum",
+			"terms": "Uvjeti korištenja",
+			"international": "Apercura u drugim državama"
+		},
+		"theme": {
+			"label": "Tema",
+			"light": "Svijetla",
+			"dark": "Tamna",
+			"system": "Sustavna"
+		}
+	},
+	"LocaleSwitcher": {
+		"label": "Jezik",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} other {Nepoznat jezik}}",
+		"current": "Jezik: <value>{language}</value>"
+	},
+	"CountrySwitcher": {
+		"label": "Država",
+		"current": "Država: <value>{country}</value>"
+	},
+	"ErrorPages": {
+		"notFound": {
+			"metaTitle": "Stranica nije pronađena · Apercura",
+			"title": "Ova stranica ne postoji",
+			"body": "Adresa je možda pogrešno upisana ili je stranica uklonjena. Pretražite imenik ili krenite ispočetka s jedne od stranica u nastavku.",
+			"rootBody": "Adresa je možda pogrešno upisana ili je stranica uklonjena. Odaberite državu kako biste pretražili njezin imenik.",
+			"nextHeading": "Drugdje na Apercuri",
+			"home": "Početna stranica",
+			"directory": "Imenik po mjestima",
+			"international": "Apercura u svakoj državi"
+		},
+		"error": {
+			"metaTitle": "Stranica nije dostupna · Apercura",
+			"title": "Ova se stranica nije mogla prikazati",
+			"body": "Pri pripremi stranice došlo je do pogreške na našoj strani. Pokušajte ponovno; ako se pogreška ponovi, vratite se za nekoliko minuta.",
+			"retry": "Pokušaj ponovno",
+			"home": "Natrag na početnu stranicu",
+			"reference": "Oznaka za podršku: {digest}"
+		}
+	},
+	"Search": {
+		"label": "Pronađite liječnika",
+		"who": "Koga?",
+		"whoHint": "Ime ili vrsta liječnika: obiteljski liječnik, pedijatar, ginekolog, stomatolog",
+		"where": "Gdje?",
+		"whereHint": "Mjesto, grad ili općina",
+		"submit": "Traži",
+		"market": "Država",
+		"markets": {
+			"FR": "Francuska",
+			"AT": "Austrija",
+			"GB": "Ujedinjena Kraljevina",
+			"CZ": "Češka",
+			"IT": "Italija",
+			"CH": "Švicarska",
+			"SI": "Slovenija",
+			"ES": "Španjolska",
+			"DE": "Njemačka",
+			"LV": "Latvija",
+			"LT": "Litva",
+			"EE": "Estonija",
+			"PL": "Poljska",
+			"NO": "Norveška",
+			"IE": "Irska",
+			"FI": "Finska",
+			"CY": "Cipar",
+			"SE": "Švedska",
+			"MT": "Malta",
+			"HR": "Hrvatska"
+		}
+	},
+	"HomePage": {
+		"title": "Pronađite izabranog liječnika u Hrvatskoj",
+		"hook": "Svaki liječnik obiteljske medicine, pedijatar, ginekolog i doktor dentalne medicine s HZZO-ovih popisa ugovornih liječnika već ima svoju stranicu.",
+		"figure": "{count, plural, one {# stranica, besplatno za sve.} few {# stranice, besplatno za sve.} other {# stranica, besplatno za sve.}}",
+		"quickAccess": "Brzi pristup",
+		"specimen": {
+			"intro": "Ovako izgleda stranica kakvu ispunjavaju HZZO-ovi popisi prije nego što je liječnik preuzme: poznata polja su ispunjena, a za ostala je jasno napisano da nisu navedena."
+		},
+		"howItWorks": {
+			"heading": "Kako funkcionira",
+			"search": {
+				"title": "Pretražite",
+				"body": "Upišite ime ili ono što tražite te mjesto, grad ili općinu."
+			},
+			"page": {
+				"title": "Pročitajte stranicu"
+			},
+			"contact": {
+				"title": "Nazovite ili se naručite",
+				"body": "Nazovite izravno sa stranice ili se naručite putem interneta gdje je to moguće."
+			}
+		},
+		"pillarsHeading": "Na što se Apercura obvezuje",
+		"columns": {
+			"number": "Br.",
+			"commitment": "Obveza"
+		},
+		"pillars": {
+			"free": {
+				"title": "Besplatno",
+				"description": "Besplatno za liječnike i pacijente, bez pretplate i bez provizije."
+			},
+			"openSource": {
+				"title": "Otvoreni kod",
+				"description": "Cjelokupni izvorni kod objavljen je pod licencom AGPL-3.0."
+			},
+			"hostedInFrance": {
+				"title": "Zdravstveni podaci smješteni u Francuskoj",
+				"description": "Zdravstvene podatke u Francuskoj smješta pružatelj usluge s certifikatom HDS ({host}), a šifrirani su na razini aplikacije."
+			},
+			"encrypted": {
+				"title": "Šifrirani podaci",
+				"description": "Dokumenti za preuzimanje stranice, prijave pogrešaka i, gdje je otvoreno naručivanje putem interneta, termini šifrirani su na razini aplikacije."
+			},
+			"selfHostable": {
+				"title": "Vlastito pokretanje",
+				"description": "Cijelu platformu možete sami pokrenuti s Dockerom, uključujući uvoz otvorenih podataka."
+			}
+		},
+		"registry": {
+			"heading": "Iz HZZO-ovih popisa ugovornih liječnika",
+			"intro": "Svaka stranica polazi od popisa liječnika s kojima Hrvatski zavod za zdravstveno osiguranje (HZZO) ima ugovor, a koje HZZO objavljuje uz Otvorenu dozvolu. Nitko ne plaća za upis i nitko nije izostavljen.",
+			"doctors": "Liječnici",
+			"dentists": "Doktori dentalne medicine",
+			"midwives": "Primalje",
+			"nurses": "Samostalne medicinske sestre",
+			"withAddress": "S javnom adresom ordinacije",
+			"count": "{count, number}",
+			"sourceLabel": "Izvor",
+			"sourceName": "Popisi doktora ugovorenih s HZZO-om",
+			"updatedLabel": "Podaci od"
+		},
+		"pro": {
+			"heading": "Jeste li liječnik?",
+			"body": "Vaša stranica već postoji. Preuzimanje je besplatno.",
+			"cta": "Pronađi svoju stranicu"
+		},
+		"tagline": "Otvoreni imenik ugovornih liječnika u Hrvatskoj.",
+		"status": "U izradi.",
+		"market": {
+			"listingsHeading": "Po vrsti liječnika",
+			"placesHeading": "Po županijama",
+			"moreListings": "Prikaži više"
+		}
+	},
+	"ProPage": {
+		"title": "Vaša stranica već postoji.",
+		"lead": "Apercura objavljuje činjeničnu stranicu za svakog liječnika s HZZO-ovih popisa ugovornih liječnika. Pronađite svoju, besplatno je preuzmite i dopunite.",
+		"search": {
+			"label": "Pronađite svoju stranicu",
+			"field": "Vaše ime",
+			"hint": "Ime i prezime, kako su navedeni na HZZO-ovu popisu",
+			"submit": "Pronađi moju stranicu"
+		},
+		"stepsHeading": "Preuzimanje stranice u tri koraka",
+		"steps": {
+			"find": {
+				"title": "Pronađite svoju stranicu",
+				"description": "Pretražujte po imenu ili otvorite svoju stranicu i odaberite „Preuzmite ovu stranicu”. Obrazac prihvaća i broj s kraja adrese Vaše stranice (na primjer hr0123456) ili cijelu adresu. Stranica je već ispunjena otvorenim podacima HZZO-a."
+			},
+			"verify": {
+				"title": "Dokažite da ste to Vi",
+				"description": "Izradite račun s adresom e-pošte i drugim faktorom te pošaljite fotografiju ili sken licence Hrvatske liječničke komore ili Hrvatske komore dentalne medicine, ili potvrde doma zdravlja ili ordinacije da u njoj radite. Član našeg tima pregledava ga, obično u roku od 48 sati. Imate pitanja o preuzimanju? Pišite nam sa svoje stranice."
+			},
+			"complete": {
+				"title": "Dopunite je",
+				"description": "Dodajte fotografiju, jezike kojima govorite, radno vrijeme i tekst o svojoj ordinaciji. Apercura u Hrvatskoj ne nudi naručivanje putem interneta."
+			}
+		},
+		"sampleHeading": "Kako izgleda stranica prije preuzimanja",
+		"sampleNote": "Izmišljen primjer: ovaj liječnik ne postoji.",
+		"factsHeading": "Činjenično i jednako za sve",
+		"facts": "Stranice sadrže samo činjenične podatke. Bez ocjena, bez oglasa i bez plaćenog rangiranja: svaki je liječnik prikazan na isti način.",
+		"benefitsIntro": "Ova se stranica temelji na otvorenim podacima HZZO-a. Preuzmite je kako biste je provjerili i dopunili:",
+		"benefits": [
+			"besplatno, bez pretplate i bez obveza;",
+			"Vaša fotografija i jezici kojima govorite;",
+			"Vaše radno vrijeme i tekst o Vašoj ordinaciji;",
+			"statistika pregleda Vaše stranice;",
+			"paket za dijeljenje: poveznica, QR kod i plakat."
+		]
+	},
+	"SearchPage": {
+		"title": "Pretraživanje",
+		"query": "Tražili ste „{who}”",
+		"queryWhere": "Tražili ste „{who}” u mjestu „{where}”",
+		"queryOnlyWhere": "Tražili ste u mjestu „{where}”",
+		"emptyTitle": "Nijedan liječnik ne odgovara pretraživanju",
+		"emptyBody": "Provjerite pravopis, pokušajte s obližnjim mjestom ili s općenitijim pojmom, na primjer „liječnik” umjesto vrste liječnika.",
+		"queryNear": "Tražili ste „{who}” u Vašoj blizini",
+		"queryOnlyNear": "Liječnici u Vašoj blizini",
+		"startTitle": "Koga tražite?",
+		"startBody": "U polje „Koga?” upišite ime ili vrstu liječnika, na primjer obiteljski liječnik, pedijatar, ginekolog ili stomatolog, a u polje „Gdje?” mjesto, grad ili općinu. Imenik možete pregledavati i po županijama.",
+		"noMoreTitle": "Nema više rezultata",
+		"browseDirectory": "Pregledajte imenik",
+		"rppsTitle": "Za šifru {rpps} nema javne stranice",
+		"rppsBody": "Ovaj broj nije valjan ili liječnik nema javnu stranicu: navodimo samo liječnike s HZZO-ovih popisa ugovornih liječnika. Liječnik svoj zapis ipak može pronaći i preuzeti.",
+		"rppsPro": "Liječnici: pronađite svoj zapis",
+		"ambiguousTitle": "Više mjesta zove se „{where}”",
+		"ambiguousBody": "Odaberite ono koje ste mislili:",
+		"unknownPlaceTitle": "Ne poznajemo mjesto „{where}”",
+		"unknownPlaceSuggest": "Jeste li mislili na jedno od ovih mjesta?",
+		"unknownPlaceBody": "Provjerite pravopis ili upišite drugo mjesto.",
+		"unlistedTitle": "„{who}” još nije u imeniku",
+		"unlistedBody": "U Hrvatskoj imenik zasad navodi liječnike obiteljske medicine, pedijatre, ginekologe i doktore dentalne medicine s kojima HZZO ima ugovor. Potražite radije ime ili pregledajte imenik.",
+		"regionalGapTitle": "{area}: još nije obuhvaćeno",
+		"regionalGapBody": "{listing}: otvoreni popisi iz kojih nastaje imenik zasad obuhvaćaju samo ova područja: {areas}. Potražite mjesto na jednom od njih ili pogledajte sva obuhvaćena područja.",
+		"regionalGapBodyMany": "{listing}: otvoreni popisi iz kojih nastaje imenik zasad obuhvaćaju samo dio područja (ukupno {count}), a ovo još ne. Pogledajte sva obuhvaćena područja.",
+		"regionalGapHub": "Pogledajte obuhvaćena područja",
+		"departmentPlace": "Županija",
+		"regionPlace": "Regija",
+		"resultsHeading": "Rezultati",
+		"establishmentsHeading": "Ustanove",
+		"establishmentsLead": "Ustanove čiji naziv odgovara Vašem pretraživanju.",
+		"range": "Rezultati od {from} do {to}",
+		"count": "{count, plural, one {# rezultat} few {# rezultata} other {# rezultata}}",
+		"countWhere": "{count, plural, one {{where}: # rezultat} few {{where}: # rezultata} other {{where}: # rezultata}}",
+		"countNear": "{count, plural, one {# rezultat u Vašoj blizini} few {# rezultata u Vašoj blizini} other {# rezultata u Vašoj blizini}}",
+		"countMore": "{count, plural, one {Više od # rezultata} few {Više od # rezultata} other {Više od # rezultata}}",
+		"countMoreWhere": "{count, plural, one {{where}: više od # rezultata} few {{where}: više od # rezultata} other {{where}: više od # rezultata}}",
+		"countMoreNear": "{count, plural, one {Više od # rezultata u Vašoj blizini} few {Više od # rezultata u Vašoj blizini} other {Više od # rezultata u Vašoj blizini}}",
+		"orderName": "Rezultati su poredani prema podudarnosti s imenom, a zatim abecedno. Nitko ne plaća za više mjesto.",
+		"orderNear": "Rezultati su poredani prema udaljenosti od Vas. Nitko ne plaća za više mjesto.",
+		"bookingNotOpen": "Apercura u Hrvatskoj ne omogućuje naručivanje putem interneta: nazovite ordinaciju.",
+		"action": {
+			"call": "Nazovi {phone}",
+			"establishment": "Putem ustanove",
+			"locum": "Zamjena: bez izravnog naručivanja",
+			"page": "Otvori stranicu",
+			"noPhone": "Broj telefona nije objavljen",
+			"nextFree": "Naručite se: {slot}"
+		},
+		"distance": "{km} km od Vas",
+		"pagination": "Stranice s rezultatima",
+		"previous": "Prethodni rezultati",
+		"next": "Više rezultata",
+		"map": {
+			"show": "Prikaži na karti",
+			"hide": "Sakrij kartu",
+			"region": "Karta rezultata",
+			"fallback": "Karta se učitava. Popis iznad sadrži sve adrese."
+		},
+		"outsidePlace": "Izvan mjesta {where}",
+		"bookingOpenSome": "Neki liječnici omogućuju naručivanje putem interneta: prikazan je njihov prvi slobodan termin. Kod ostalih nazovite ordinaciju ili ustanovu.",
+		"notCoveredTitle": "Apercura još ne obuhvaća državu {country}",
+		"notCoveredBody": "Apercura zasad navodi liječnike u ovim državama. Odaberite jednu i pretražujte ondje:"
+	},
+	"Practitioner": {
+		"rpps": "Šifra liječnika (HZZO)",
+		"status": {
+			"unclaimed": "Nepreuzeta stranica",
+			"claimed": "Preuzeta stranica",
+			"verified": "Provjerena stranica"
+		},
+		"statusNote": {
+			"unclaimed": "Izrađeno iz otvorenih podataka HZZO-a. Liječnik stranicu još nije dopunio.",
+			"verified": "Dopunio ju je liječnik čiji je identitet provjeren."
+		},
+		"notProvided": "Nije navedeno",
+		"notProvidedList": "Nije navedeno: {fields}",
+		"fields": {
+			"profession": "Zanimanje",
+			"specialty": "Specijalnost",
+			"address": "Adresa ordinacije",
+			"phone": "Telefon",
+			"hours": "Radno vrijeme",
+			"languages": "Jezici",
+			"convention": "Ugovor s HZZO-om",
+			"booking": "Naručivanje putem interneta",
+			"access": "Pristup"
+		},
+		"sitesHeading": "Ordinacije",
+		"directions": "Put do ordinacije",
+		"providers": {
+			"openStreetMap": "OpenStreetMap",
+			"appleMaps": "Apple Karte",
+			"googleMaps": "Google Karte"
+		},
+		"mapLabel": "Karta: {place}",
+		"mapPin": "Lokacija: {place}",
+		"source": {
+			"label": "Izvor",
+			"name": "Hrvatski zavod za zdravstveno osiguranje (HZZO), Otvorena dozvola",
+			"updated": "Ažurirano"
+		},
+		"action": {
+			"title": "Naručivanje",
+			"book": {
+				"statement": "Naručivanje putem interneta je otvoreno. Besplatno je i ne zahtijeva korisnički račun.",
+				"label": "Naručite se"
+			},
+			"call": {
+				"statement": "Apercura u Hrvatskoj ne omogućuje naručivanje putem interneta. Za termin nazovite ordinaciju.",
+				"label": "Nazovite {phone}",
+				"labelAt": "Nazovite: {place}, {phone}"
+			},
+			"establishment": {
+				"statement": "Kod ovog liječnika naručujete se putem ustanove {establishment}.",
+				"label": "Naručite se u ustanovi {establishment}"
+			},
+			"locum": {
+				"statement": "Ovaj liječnik radi kao zamjenski liječnik i zamjenjuje druge liječnike. Izravno naručivanje kod njega nije moguće.",
+				"hint": "Naručite se u ordinaciji u kojoj trenutačno radi kao zamjena."
+			}
+		},
+		"slots": {
+			"heading": "Odaberite termin",
+			"label": "Slobodni termini",
+			"now": "sada",
+			"unavailable": "nije dostupno",
+			"selected": "Odabrano: {slot}",
+			"emptyDay": "Tog dana nema slobodnih termina",
+			"slotLabel": "{day}, {time}",
+			"past": "prošlo"
+		},
+		"professions": {
+			"gp": "Liječnik obiteljske medicine",
+			"dentist": "Doktor dentalne medicine",
+			"midwife": "Primalja",
+			"physio": "Fizioterapeut"
+		},
+		"specimen": "Primjer, nije stvaran liječnik"
+	},
+	"Map": {
+		"map": "Karta",
+		"marker": "Oznaka na karti",
+		"zoomIn": "Povećaj",
+		"zoomOut": "Smanji",
+		"resetBearing": "Povucite za okretanje karte, kliknite za vraćanje na sjever",
+		"toggleAttribution": "Prikaži ili sakrij zasluge za kartu",
+		"mapFeedback": "Povratne informacije o karti",
+		"logo": "Logotip MapLibre",
+		"closePopup": "Zatvori skočni prozor",
+		"scrollZoomWindows": "Za povećanje karte upotrijebite Ctrl + kotačić miša",
+		"scrollZoomMac": "Za povećanje karte upotrijebite ⌘ + kotačić miša",
+		"twoFingers": "Kartu pomičite s dva prsta"
+	},
+	"PractitionerPage": {
+		"metaTitle": "{name}, {occupation} · Apercura",
+		"metaTitlePlace": "{name}, {occupation}, {place} · Apercura",
+		"metaDescription": "{name}, {occupation}: ordinacije i adrese, iz otvorenih podataka HZZO-a.{fees, select, sector {} other {}}",
+		"metaDescriptionPlace": "{name}, {occupation}, {place}: ordinacije i adrese, iz otvorenih podataka HZZO-a.{fees, select, sector {} other {}}",
+		"unknownProfession": "Liječnik",
+		"professionHeading": "Zanimanje i kvalifikacije",
+		"otherQualifications": "Druge kvalifikacije",
+		"fieldsOfCare": "Područja rada",
+		"ownership": "Vlasništvo",
+		"ownershipPublic": "Javno",
+		"ownershipPrivate": "Privatno",
+		"practiceType": "Vrsta ordinacije",
+		"switchboard": "{phone} (centrala ustanove)",
+		"establishment": "Ustanova",
+		"unnamedPlace": "Ordinacija",
+		"asideLabel": "O ovoj stranici",
+		"action": {
+			"callNotYetOpen": "Apercura u Hrvatskoj ne omogućuje naručivanje putem interneta. Za termin nazovite ordinaciju.",
+			"establishmentLink": "Obratite se ustanovi",
+			"noPhone": "Za ovu ordinaciju nije objavljen broj telefona.",
+			"noPhoneHint": "Podatke o liječniku provjerite na <link>mrežnim stranicama HZZO-a</link> ili se izravno obratite ordinaciji.",
+			"bookStatement": "Naručivanje putem interneta je otvoreno. Besplatno je i ne zahtijeva korisnički račun.",
+			"bookNoSlot": "Naručivanje putem interneta je otvoreno, ali u sljedećim tjednima nema slobodnog termina. Pokušajte ponovno kasnije ili nazovite ordinaciju.",
+			"nextSlot": "Prvi slobodan termin",
+			"bookLabel": "Naručite se",
+			"orCall": "Ili nazovite {phone}.",
+			"orCallAt": "Ili nazovite: {place}, {phone}."
+		},
+		"fees": {
+			"heading": "Cijene i zdravstveno osiguranje",
+			"sector": "Ugovorni status",
+			"agreement": "Ugovor s HZZO-om",
+			"optam": "Ograničene nadoplate (OPTAM)",
+			"optamNo": "Nije uključen",
+			"carteVitale": "Iskaznica zdravstvenog osiguranja",
+			"accepted": "Prihvaća",
+			"notAccepted": "Ne prihvaća",
+			"fromAmeli": "Ovi podaci potječu iz HZZO-ovih popisa.",
+			"notMatched": "Liječnika nije bilo moguće pouzdano pronaći u HZZO-ovim popisima pa ove podatke ne prikazujemo.",
+			"regulatoryNotice": "Ugovorni status određuje kako se usluge plaćaju i pokrivaju osiguranjem: cijene i pokriće provjerite prije posjeta na",
+			"regulatoryNoticeAgreement": "Ugovor s HZZO-om određuje kako se usluge plaćaju i pokrivaju osiguranjem: cijene i pokriće provjerite prije posjeta na",
+			"ameliLink": "mrežnim stranicama HZZO-a",
+			"source": "Hrvatski zavod za zdravstveno osiguranje (HZZO)",
+			"sourceOwner": "Liječnik"
+		},
+		"claim": {
+			"heading": "Jeste li to Vi?",
+			"line": "<link>Preuzmite ovu stranicu</link>, besplatno.",
+			"claimedBody": "Liječnik je preuzeo ovu stranicu: njegov je identitet provjeren, a stranicu dopunjuje sam.",
+			"contactLink": "Imate pitanja o preuzimanju? Pišite nam",
+			"optOutShort": "Zatražite uklanjanje ove stranice"
+		},
+		"report": {
+			"link": "Prijavite pogrešku"
+		},
+		"ring": {
+			"heading": "Drugi liječnici: {occupation}, {place}"
+		},
+		"photoAlt": "Fotografija: {name}",
+		"metaTitleName": "{name} · Apercura",
+		"metaDescriptionBookable": "{name}, {occupation}: naručivanje putem interneta, adresa, kontakt i {fees, select, sector {ugovorni status} other {ugovor s HZZO-om}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation}, {place}: naručivanje putem interneta, adresa, kontakt i {fees, select, sector {ugovorni status} other {ugovor s HZZO-om}}."
+	},
+	"Institutional": {
+		"toBeCompleted": "Treba dopuniti",
+		"legalDraftMark": "Nacrt: prije pokretanja treba ga pregledati pravnik",
+		"auditMark": "Privremena izjava: dopunit će se nakon ručne revizije",
+		"comingMark": "Uskoro",
+		"placeholderNote": "Vrijednosti napisane velikim slovima između dvostrukih vitičastih zagrada još nisu poznate: popunit će se kada budu osnovani pravni subjekt i sklopljeni ugovori.",
+		"sourceDates": {
+			"label": "Datumi izvora",
+			"item": "{sources}: {value}",
+			"asOf": "stanje {date}",
+			"edition": "izdanje {edition}"
+		}
+	},
+	"AboutPage": {
+		"metaTitle": "O projektu · Apercura",
+		"metaDescription": "Apercura besplatno objavljuje činjeničnu stranicu za svakog liječnika s HZZO-ovih popisa ugovornih liječnika, iz javnih podataka.",
+		"title": "O projektu Apercura",
+		"lead": "Otvoreni imenik liječnika koje u Hrvatskoj možete izabrati u primarnoj zdravstvenoj zaštiti: liječnika obiteljske medicine, pedijatara, ginekologa i doktora dentalne medicine.",
+		"sections": {
+			"what": {
+				"heading": "Što radi Apercura",
+				"body": [
+					"Apercura objavljuje stranicu za svakog liječnika s popisa doktora ugovorenih u djelatnostima opće/obiteljske medicine, zdravstvene zaštite predškolske djece, zdravstvene zaštite žena i dentalne zdravstvene zaštite, koje objavljuje Hrvatski zavod za zdravstveno osiguranje (HZZO). Stranica navodi dom zdravlja ili ordinaciju u kojoj liječnik radi i njezinu adresu.",
+					"Pacijenti pronalaze svakog liječnika, ne samo one koji plaćaju neku platformu. Liječnici mogu besplatno preuzeti svoju stranicu, provjeriti je i dopuniti. U Hrvatskoj Apercura ne omogućuje naručivanje putem interneta."
+				]
+			},
+			"principles": {
+				"heading": "Načela",
+				"list": [
+					"Svaki je liječnik naveden na isti način, bez obzira na to koristi li Apercuru.",
+					"Samo činjenični podaci: bez ocjena, recenzija, oglasa i plaćenog rangiranja.",
+					"Besplatno za liječnike i pacijente, bez pretplate i bez provizije.",
+					"Svaka stranica navodi odakle potječu njezini podaci i kada su posljednji put ažurirani.",
+					"Samo nužni podaci, prikupljeni u navedenu svrhu i izbrisani u utvrđenim rokovima."
+				]
+			},
+			"how": {
+				"heading": "Odakle potječu stranice",
+				"body": [
+					"Stranice se svaki tjedan izrađuju iz HZZO-ovih popisa ugovorenih doktora, objavljenih uz HZZO-ovu Otvorenu dozvolu; županije, gradovi, općine i naselja potječu iz GeoNamesa (CC BY 4.0). Stranica s podacima navodi svaki izvor, njegovu licenciju i datum."
+				]
+			},
+			"who": {
+				"heading": "Tko vodi Apercuru",
+				"body": [
+					"Apercura je projekt od javnog interesa. Nije državna usluga i nije povezana s Ministarstvom zdravstva, HZZO-om, Hrvatskom liječničkom komorom, Hrvatskom komorom dentalne medicine ni drugim komorama."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Izdavač",
+			"contact": "Kontakt"
+		},
+		"links": {
+			"data": "Podaci i izvori",
+			"openSource": "Izvorni kod i licencija"
+		}
+	},
+	"OpenSourcePage": {
+		"metaTitle": "Otvoreni kod · Apercura",
+		"metaDescription": "Cjelokupni izvorni kod Apercure javan je pod licencom AGPL-3.0. Pročitajte ga, provjerite ga ili sami pokrenite cijelu platformu.",
+		"title": "Kod je javan.",
+		"lead": "Svaki redak Apercure objavljen je pod licencom AGPL-3.0: možete ga čitati, provjeravati i sami pokrenuti cijelu platformu.",
+		"sections": {
+			"licence": {
+				"heading": "Licenca AGPL-3.0",
+				"body": [
+					"AGPL-3.0 je licenca slobodnog softvera. Svatko smije koristiti, proučavati, mijenjati i dijeliti kod. Tko izmijenjenu inačicu nudi kao mrežnu uslugu, mora svoje izmjene objaviti pod istom licencom."
+				]
+			},
+			"can": {
+				"heading": "Što možete učiniti",
+				"list": [
+					"Pročitati kako nastaje svaka stranica i kako se uvoze otvoreni podaci.",
+					"Provjeriti kako će se šifrirati podaci pacijenata i koliko će se dugo čuvati.",
+					"Prijaviti problem ili predložiti izmjenu u javnom repozitoriju.",
+					"Pokrenuti cijelu platformu na vlastitoj infrastrukturi s Dockerom, uključujući uvoz otvorenih podataka."
+				]
+			},
+			"selfHost": {
+				"heading": "Vlastito pokretanje",
+				"body": [
+					"Postavljanje samo s imenikom ne sadrži zdravstvene podatke i može raditi kod bilo kojeg pružatelja smještaja. Termini su zdravstveni podaci: ako naručivanje vodite za druge, podatke mora smjestiti pružatelj usluge s certifikatom za zdravstvene podatke (HDS) u Francuskoj."
+				]
+			}
+		},
+		"facts": {
+			"licence": "Licenca",
+			"licenceValue": "GNU Affero General Public License v3.0",
+			"repository": "Repozitorij",
+			"data": "Podaci imenika"
+		},
+		"dataValue": "HZZO-ova Otvorena dozvola i CC BY 4.0, vidi stranicu s podacima",
+		"cta": {
+			"heading": "Pročitajte izvorni kod",
+			"body": "Repozitorij sadrži kod, dokumentaciju i vodič za vlastito pokretanje.",
+			"link": "Otvori repozitorij"
+		}
+	},
+	"Listing": {
+		"count": "{count, plural, one {# liječnik} few {# liječnika} other {# liječnika}}",
+		"metaTitle": "{count, plural, one {{listing} – {place}: # liječnik · Apercura} few {{listing} – {place}: # liječnika · Apercura} other {{listing} – {place}: # liječnika · Apercura}}",
+		"metaTitlePage": "{listing} – {place}, stranica {page} · Apercura",
+		"metaDescription": "{count, plural, one {# liječnik u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a: ordinacija i adresa{fees, select, sector {} other {}}.} few {# liječnika u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a: ordinacije i adrese{fees, select, sector {} other {}}.} other {# liječnika u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a: ordinacije i adrese{fees, select, sector {} other {}}.}}",
+		"title": "{listing} – {place}",
+		"lead": "{count, plural, one {HZZO-ovi popisi u ovoj kategoriji navode # liječnika s ordinacijom u mjestu {place}.} few {HZZO-ovi popisi u ovoj kategoriji navode # liječnika s ordinacijom u mjestu {place}.} other {HZZO-ovi popisi u ovoj kategoriji navode # liječnika s ordinacijom u mjestu {place}.}}",
+		"practitionersHeading": "{count, plural, one {Liječnik} few {# liječnika} other {# liječnika}}",
+		"practitionersIntro": "Abecednim redom. Nitko ne plaća da bude naveden i nitko nije rangiran više.",
+		"rowFacts": "Status: {sector} · Iskaznica: {carteVitale}",
+		"rowFactsAgreement": "Ugovor s HZZO-om: {sector} · Iskaznica: {carteVitale}",
+		"columns": {
+			"practitioner": "Liječnik"
+		},
+		"pagination": {
+			"label": "Stranice popisa",
+			"previous": "Prethodna stranica",
+			"next": "Sljedeća stranica",
+			"status": "Stranica {page} od {pages}",
+			"page": "<hidden>Stranica </hidden>{page}",
+			"jumps": "Idi na stranicu"
+		},
+		"facts": {
+			"heading": "U brojkama",
+			"intro": "Ugovorni status potječe iz HZZO-ovih popisa, za liječnike koje je u njima bilo moguće pronaći.",
+			"introAgreement": "Ugovori s HZZO-om potječu iz HZZO-ovih popisa, za liječnike koje je u njima bilo moguće pronaći.",
+			"sectorUnknown": "Ugovorni status nije poznat",
+			"agreementUnknown": "Ugovor s HZZO-om nije poznat",
+			"carteVitaleYes": "Prihvaćaju iskaznicu zdravstvenog osiguranja",
+			"carteVitaleNo": "Ne prihvaćaju iskaznicu zdravstvenog osiguranja",
+			"bookingNotOpen": "Još nije dostupno",
+			"sources": "HZZO, popisi ugovorenih doktora (Otvorena dozvola); GeoNames (CC BY 4.0)"
+		},
+		"communesHeading": "{listing}: gradovi i općine – {place}",
+		"nearbyHeading": "{listing}: obližnji gradovi i općine",
+		"allPlaces": "Prikaži sva mjesta",
+		"establishmentsHeading": "Ustanove – {place}",
+		"establishmentsIntro": "Bolnice, poliklinike i domovi zdravlja u kojima rade liječnici u kategoriji „{occupation}”.",
+		"allSpecialties": "Sve vrste liječnika – {place}",
+		"hubMetaTitle": "{count, plural, one {{listing} u Hrvatskoj: # liječnik · Apercura} few {{listing} u Hrvatskoj: # liječnika · Apercura} other {{listing} u Hrvatskoj: # liječnika · Apercura}}",
+		"hubMetaDescription": "{count, plural, one {# liječnik u kategoriji „{occupation}” u Hrvatskoj, po županijama, iz otvorenih podataka HZZO-a: ordinacija i adresa{fees, select, sector {} other {}}.} few {# liječnika u kategoriji „{occupation}” u Hrvatskoj, po županijama, iz otvorenih podataka HZZO-a: ordinacije i adrese{fees, select, sector {} other {}}.} other {# liječnika u kategoriji „{occupation}” u Hrvatskoj, po županijama, iz otvorenih podataka HZZO-a: ordinacije i adrese{fees, select, sector {} other {}}.}}",
+		"hubTitle": "{listing} u Hrvatskoj",
+		"hubLead": "{count, plural, one {HZZO-ovi popisi u ovoj kategoriji navode # liječnika s ordinacijom u Hrvatskoj.} few {HZZO-ovi popisi u ovoj kategoriji navode # liječnika s ordinacijom u Hrvatskoj.} other {HZZO-ovi popisi u ovoj kategoriji navode # liječnika s ordinacijom u Hrvatskoj.}}",
+		"departmentsHeading": "{listing} po županijama",
+		"departmentsIntro": "Odaberite županiju kako biste vidjeli njezine liječnike, gradove i općine.",
+		"browseDirectory": "Pregledajte imenik po mjestima",
+		"metaTitleShort": "{listing} – {place} · Apercura",
+		"metaDescriptionPage": "{count, plural, one {Stranica {page} od {pages}: # liječnik u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} few {Stranica {page} od {pages}: # liječnika u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} other {Stranica {page} od {pages}: # liječnika u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Stranica {page} od {pages}, od {first} do {last}: # liječnik u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} few {Stranica {page} od {pages}, od {first} do {last}: # liječnika u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} other {Stranica {page} od {pages}, od {first} do {last}: # liječnika u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.}}",
+		"hubMetaTitleShort": "{listing} u Hrvatskoj · Apercura",
+		"authoritiesHeading": "{listing}: gradovi i općine – {place}"
+	},
+	"Directory": {
+		"metaTitle": "Imenik liječnika po mjestima · Apercura",
+		"metaDescription": "Sve županije, gradovi i općine Hrvatske s liječnicima obiteljske medicine, pedijatrima, ginekolozima i doktorima dentalne medicine, iz otvorenih podataka HZZO-a.",
+		"title": "Imenik po mjestima",
+		"lead": "{count, plural, one {# liječnik s ordinacijom, po županijama.} few {# liječnika s ordinacijom, po županijama.} other {# liječnika s ordinacijom, po županijama.}}",
+		"otherRegion": "Druga mjesta",
+		"emptyTitle": "Imenik još nije uvezen",
+		"emptyBody": "HZZO-ovi popisi još nisu uvezeni na ovaj poslužitelj. Vratite se nakon sljedećeg uvoza.",
+		"placeMetaTitle": "Liječnici – {place} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# liječnik, {place}, po vrsti liječnika, iz otvorenih podataka HZZO-a.} few {# liječnika, {place}, po vrsti liječnika, iz otvorenih podataka HZZO-a.} other {# liječnika, {place}, po vrsti liječnika, iz otvorenih podataka HZZO-a.}}",
+		"placeTitle": "Liječnici – {place}",
+		"placeLead": "{count, plural, one {# liječnik s ordinacijom u mjestu {place}.} few {# liječnika s ordinacijom u mjestu {place}.} other {# liječnika s ordinacijom u mjestu {place}.}}",
+		"specialtiesHeading": "Po vrsti liječnika",
+		"communesHeading": "Gradovi i općine – {place}",
+		"arrondissementsHeading": "Po gradskim četvrtima",
+		"establishmentsHeading": "Ustanove – {place}",
+		"placeMetaTitleShort": "Liječnici – {place} · Apercura",
+		"authoritiesHeading": "Gradovi i općine – {place}",
+		"regionLink": "Sve u području {place}"
+	},
+	"Establishment": {
+		"metaTitle": "{name} · Apercura",
+		"metaTitlePlace": "{name}, {place} · Apercura",
+		"metaDescription": "{count, plural, one {{name}: adresa, centrala i # liječnik koji ovdje radi.} few {{name}: adresa, centrala i # liječnika koji ovdje rade.} other {{name}: adresa, centrala i # liječnika koji ovdje rade.}}",
+		"directory": "Imenik",
+		"folio": "FINESS {finess}",
+		"lead": "{count, plural, one {{kind}. Ovdje radi # liječnik.} few {{kind}. Ovdje rade # liječnika.} other {{kind}. Ovdje radi # liječnika.}}",
+		"addressHeading": "Adresa",
+		"finess": "Broj FINESS",
+		"action": {
+			"call": "Na pregled se naručujete putem ustanove. Nazovite centralu i pitajte za odjel koji Vam je potreban.",
+			"noPhone": "Za ovu ustanovu nije objavljen broj telefona.",
+			"noPhoneHint": "Kontaktne podatke potražite na njezinim mrežnim stranicama."
+		},
+		"practitionersHeading": "{count, plural, one {Liječnik koji ovdje radi} few {# liječnika koji ovdje rade} other {# liječnika koji ovdje rade}}",
+		"practitionersIntro": "Po specijalnosti, abecednim redom.",
+		"otherProfessions": "Druga zanimanja",
+		"source": "Annuaire Santé (ANS) i FINESS+"
+	},
+	"SearchForm": {
+		"specialties": "Vrste liječnika",
+		"establishments": "Ustanove",
+		"popularSpecialties": "Česte vrste liječnika",
+		"practitioners": "Liječnici",
+		"places": "Mjesta",
+		"department": "Županija",
+		"region": "Regija",
+		"nearMe": "U mojoj blizini",
+		"locating": "Tražimo Vašu lokaciju…",
+		"geoDenied": "Lokacija je za ovu stranicu isključena. Umjesto toga upišite mjesto, grad ili općinu.",
+		"geoUnavailable": "Vašu lokaciju nije bilo moguće pronaći. Umjesto toga upišite mjesto, grad ili općinu.",
+		"searching": "Pretraživanje…",
+		"noSuggestion": "Nema prijedloga. Pritisnite Traži za prikaz svih rezultata."
+	},
+	"OgImage": {
+		"runningHead": "Otvoreni imenik ugovornih liječnika",
+		"titles": {
+			"medecin": "Svaki liječnik već ima svoju stranicu.",
+			"chirurgien-dentiste": "Svaki doktor dentalne medicine već ima svoju stranicu.",
+			"sage-femme": "Svaka primalja već ima svoju stranicu.",
+			"infirmier": "Svaka samostalna medicinska sestra već ima svoju stranicu.",
+			"annuaire": "Liječnici po vrsti i po mjestu."
+		},
+		"footer": "Besplatno · Otvoreni kod · Bez ocjena i oglasa",
+		"practitioner": {
+			"folio": "Šifra {rpps}",
+			"alt": "{name}, {occupation}, {place}",
+			"altNoPlace": "{name}, {occupation}"
+		}
+	},
+	"taxonomy": {
+		"profession": {
+			"obiteljska-medicina": "Obiteljska medicina",
+			"pedijatrija": "Pedijatrija",
+			"ginekologija": "Ginekologija",
+			"dentalna-medicina": "Dentalna medicina"
+		},
+		"listing": {
+			"obiteljska-medicina": "Liječnici obiteljske medicine",
+			"pedijatrija": "Pedijatri",
+			"ginekologija": "Ginekolozi",
+			"dentalna-medicina": "Doktori dentalne medicine"
+		},
+		"practiceKind": {
+			"office": "Ordinacija",
+			"health_center": "Dom zdravlja",
+			"hospital": "Bolnica ili klinika",
+			"locum": "Zamjena",
+			"non_clinical": "Nekliničko djelovanje"
+		}
+	},
+	"booking": {
+		"panel": {
+			"code": {
+				"sendsLeft": "{count, plural, one {Možete zatražiti još # kod.} few {Možete zatražiti još # koda.} other {Možete zatražiti još # kodova.}}",
+				"invalid": "{count, plural, one {Kod nije točan. Preostao Vam je još # pokušaj.} few {Kod nije točan. Preostala su Vam još # pokušaja.} other {Kod nije točan. Preostalo Vam je još # pokušaja.}}"
+			}
+		},
+		"manage": {
+			"cutoffPassed": "{hours, plural, one {Izmjene putem interneta moguće su do # sata prije termina. Ako ga sada želite otkazati ili premjestiti, nazovite ordinaciju.} few {Izmjene putem interneta moguće su do # sata prije termina. Ako ga sada želite otkazati ili premjestiti, nazovite ordinaciju.} other {Izmjene putem interneta moguće su do # sati prije termina. Ako ga sada želite otkazati ili premjestiti, nazovite ordinaciju.}}"
+		}
+	},
+	"auth": {
+		"runningHead": "Prostor za liječnike",
+		"metadata": {
+			"signIn": "Prijava · Apercura",
+			"signUp": "Izradite račun · Apercura",
+			"verifyEmail": "Potvrda adrese e-pošte · Apercura",
+			"challenge": "Potvrdite da ste to Vi · Apercura",
+			"security": "Sigurnost · Apercura",
+			"home": "Vaš prostor · Apercura"
+		},
+		"common": {
+			"email": "Adresa e-pošte",
+			"password": "Lozinka",
+			"pending": "Pričekajte",
+			"loading": "Učitavanje",
+			"signOut": "Odjava",
+			"signingOut": "Odjavljivanje",
+			"totpCode": "Šesteroznamenkasti kod iz aplikacije za autentifikaciju"
+		},
+		"errors": {
+			"generic": "Došlo je do pogreške. Pokušajte ponovno za trenutak.",
+			"tooManyRequests": "Previše pokušaja. Pričekajte minutu i pokušajte ponovno.",
+			"invalidCredentials": "Adresa e-pošte i lozinka ne podudaraju se.",
+			"emailNotVerified": "Najprije potvrdite svoju adresu e-pošte: upravo smo Vam poslali novu poveznicu.",
+			"invalidCode": "Kod nije valjan. Provjerite ga i pokušajte ponovno.",
+			"locked": "Previše pogrešnih kodova. Pričekajte 15 minuta i ponovno se prijavite.",
+			"passwordTooShort": "Lozinka je prekratka: upotrijebite najmanje 12 znakova.",
+			"passwordTooLong": "Lozinka je preduga: upotrijebite najviše 128 znakova.",
+			"userExists": "Ovu adresu e-pošte već koristi drugi račun. Radije se prijavite.",
+			"invalidPassword": "Lozinka nije točna.",
+			"mfaRequired": "Najprije drugim faktorom potvrdite da ste to Vi.",
+			"lastFactor": "Prije uklanjanja ovog drugog faktora dodajte drugi: Vaš račun uvijek mora imati barem jedan.",
+			"passkeyFailed": "Pristupni ključ nije bilo moguće upotrijebiti. Pokušajte ponovno ili upotrijebite lozinku i kod.",
+			"accountFrozen": "Ovaj je račun zamrznut jer je preuzimanje stranice osporeno. Pišite nam kako biste ga vratili novom provjerom identiteta."
+		},
+		"signIn": {
+			"title": "Prijava",
+			"lead": "Vaš prostor za liječnike: Vaša stranica, Vaš raspored, Vaš tim.",
+			"asideFactor": "Svaki račun s pristupom terminima treba drugi faktor: kod iz aplikacije za autentifikaciju ili pristupni ključ.",
+			"asidePasskey": "Pristupni ključ pohranjen je na Vašem telefonu ili računalu, a otključavate ga otiskom prsta, licem ili PIN-om.",
+			"passwordHeading": "Lozinkom",
+			"submit": "Prijava",
+			"passkeyHeading": "Pristupnim ključem",
+			"passkeyHint": "Lozinka nije potrebna: Vaš uređaj potvrđuje da ste to Vi.",
+			"passkey": "Prijava pristupnim ključem",
+			"noAccount": "Još nemate račun?",
+			"signUpLink": "Izradite račun",
+			"totpHeading": "Upišite kod",
+			"backupHeading": "Upišite rezervni kod",
+			"totpLead": "Otvorite aplikaciju za autentifikaciju i upišite šesteroznamenkasti kod koji prikazuje za Apercuru.",
+			"backupLead": "Svaki rezervni kod vrijedi samo jednom. Dobili ste ih kada ste postavili aplikaciju za autentifikaciju.",
+			"backupCode": "Rezervni kod",
+			"verify": "Potvrdi",
+			"useBackupCode": "Radije upotrijebite rezervni kod",
+			"useTotp": "Radije upotrijebite aplikaciju za autentifikaciju",
+			"pscHeading": "Uslugom Pro Santé Connect",
+			"pscHint": "Nakon što je pri preuzimanju stranice povežete sa svojim računom, aplikacija e-CPS ili kartica CPS prijavljuje Vas bez dodatnog koda.",
+			"psc": "Prijava uslugom Pro Santé Connect",
+			"pscFailed": "Prijava uslugom Pro Santé Connect nije uspjela. Najprije je pri preuzimanju stranice povežite sa svojim računom ili se prijavite lozinkom."
+		},
+		"signUp": {
+			"title": "Izradite račun",
+			"lead": "Besplatno za liječnike i njihove suradnike.",
+			"asideSteps": "Tri koraka: izradite račun, potvrdite adresu e-pošte i postavite drugi faktor.",
+			"asideFree": "Izrada računa ne mijenja nijednu javnu stranicu. Preuzimanje Vaše stranice slijedi kasnije.",
+			"name": "Ime i prezime",
+			"emailHint": "Na ovu adresu šaljemo poveznicu za potvrdu.",
+			"passwordHint": "Najmanje {min} znakova. Dugu rečenicu lako je zapamtiti.",
+			"submit": "Izradi račun",
+			"haveAccount": "Već imate račun?",
+			"signInLink": "Prijava",
+			"sentHeading": "Provjerite svoj sandučić e-pošte",
+			"sentTitle": "Na adresu {email} poslali smo poveznicu za potvrdu.",
+			"sentBody": "Otvorite poruku i u roku od jednog sata slijedite poveznicu. Zatim se prijavite i postavite drugi faktor.",
+			"sentHint": "Nakon nekoliko minuta još ništa? Provjerite mapu neželjene pošte ili se prijavite: poslat ćemo Vam novu poveznicu."
+		},
+		"verifyEmail": {
+			"title": "Potvrda adrese e-pošte",
+			"successTitle": "Vaša je adresa e-pošte potvrđena.",
+			"successBody": "Prijavite se lozinkom i postavite drugi faktor.",
+			"errorTitle": "Ova poveznica više ne vrijedi.",
+			"errorBody": "Možda je istekla ili je već upotrijebljena. Prijavite se: poslat ćemo Vam novu poveznicu.",
+			"signIn": "Prijava"
+		},
+		"challenge": {
+			"title": "Potvrdite da ste to Vi",
+			"lead": "Vaš račun ima drugi faktor: njime otvorite svoj prostor.",
+			"aside": "Sama lozinka nije dovoljna za pristup terminima.",
+			"passkeyHeading": "Pristupnim ključem",
+			"passkeyLead": "Uređaj će Vas zatražiti otisak prsta, lice ili PIN.",
+			"passkey": "Upotrijebi moj pristupni ključ",
+			"totpHeading": "Aplikacijom za autentifikaciju",
+			"otherHeading": "Niste to Vi ili nemate pristup svom faktoru?",
+			"otherLead": "Odjavite se. Za obnovu računa potrebno je ponovno provjeriti Vaš identitet."
+		},
+		"security": {
+			"title": "Sigurnost",
+			"lead": "Kako se prijavljujete i gdje ste prijavljeni.",
+			"enrolLead": "Još jedan korak do Vašeg prostora: postavite drugi faktor.",
+			"enrolTitle": "Za nastavak odaberite drugi faktor",
+			"enrolBody": "Apercura ga zahtijeva za svaki račun s pristupom terminima. Može biti aplikacija za autentifikaciju ili pristupni ključ; drugu mogućnost možete dodati kasnije.",
+			"continue": "Nastavi u svoj prostor",
+			"actions": "Radnje",
+			"totp": {
+				"heading": "Aplikacija za autentifikaciju",
+				"lead": "Aplikacija na telefonu (na primjer FreeOTP, Aegis ili Google Authenticator) svakih 30 sekundi prikazuje novi šesteroznamenkasti kod.",
+				"enabledTitle": "Aplikacija za autentifikaciju je postavljena.",
+				"enabledBody": "Pri svakoj prijavi lozinkom upisat ćete i kod.",
+				"scanHeading": "1. Skenirajte QR kod",
+				"scanLead": "U aplikaciji za autentifikaciju dodajte račun i skenirajte ovaj kod. Ako ga ne možete skenirati, upišite ključ za postavljanje.",
+				"qrLabel": "QR kod za dodavanje Apercure u aplikaciju za autentifikaciju",
+				"manualKey": "Ključ za postavljanje",
+				"codesHeading": "2. Spremite rezervne kodove",
+				"codesLead": "Ako izgubite telefon, svakim se od ovih kodova možete prijaviti jednom. Ispišite ih ili ih spremite u upravitelj lozinki; prikazuju se samo sada.",
+				"confirmHeading": "3. Upišite kod koji prikazuje aplikacija",
+				"confirm": "Uključi",
+				"password": "Vaša lozinka",
+				"passwordHint": "Prije promjene načina prijave ponovno je tražimo.",
+				"start": "Postavi aplikaciju"
+			},
+			"passkeys": {
+				"heading": "Pristupni ključevi",
+				"lead": "Pristupni ključ ostaje na Vašem telefonu, računalu ili sigurnosnom ključu, a otključavate ga otiskom prsta, licem ili PIN-om. Ništa se ne upisuje, ništa se ne može ukrasti.",
+				"addedTitle": "Pristupni ključ je dodan.",
+				"name": "Naziv",
+				"added": "Dodano",
+				"unnamed": "Pristupni ključ",
+				"removeNamed": "Ukloni {name}",
+				"remove": "Ukloni",
+				"none": "Još nemate pristupni ključ.",
+				"nameLabel": "Naziv novog pristupnog ključa (neobvezno)",
+				"nameHint": "Na primjer: računalo u ordinaciji.",
+				"add": "Dodaj pristupni ključ"
+			},
+			"sessions": {
+				"heading": "Gdje ste prijavljeni",
+				"lead": "Sesija završava nakon 12 sati nekorištenja. Odjavite svaku sesiju koju ne prepoznajete.",
+				"device": "Uređaj",
+				"lastActive": "Posljednja aktivnost",
+				"unknownDevice": "Nepoznat uređaj",
+				"current": "Ova sesija",
+				"revoke": "Odjavi",
+				"everywhereHint": "Izgubili ste uređaj ili nekome povjerili lozinku? Odjavite se iz svih sesija, uključujući ovu.",
+				"everywhere": "Odjava sa svih uređaja"
+			},
+			"data": {
+				"heading": "Vaši podaci",
+				"lead": "Preslika svega što čuvamo o Vašem računu i njegovo brisanje.",
+				"exportHeading": "Preuzmite svoje podatke",
+				"exportBody": "Datoteka JSON s Vašim računom, načinima prijave (nikada s njihovim tajnama), sesijama, ordinacijama, preuzimanjima i sadržajem stranice.",
+				"export": "Preuzmi moje podatke",
+				"deleteHeading": "Izbrišite svoj račun",
+				"deleteBody": "Brišu se Vaš račun, sesije, preuzimanja i dokumenti. Vaša se stranica vraća na podatke iz službenog popisa: nepreuzeta, bez Vašeg sadržaja i fotografije.",
+				"closeEffect": "Zatvaranjem ordinacije otkazuju se njezini budući termini (pacijente o tome obavještavamo e-poštom), ukidaju se poveznice na njezine kalendare, a podaci njezinih pacijenata brišu se u roku od jednog dana. Evidencija pristupa čuva se godinu dana.",
+				"practiceChoice": "Što će biti s ordinacijom {name}?",
+				"close": "Zatvori ordinaciju: njezini članovi gube pristup",
+				"transfer": "Predaj je osobi {name} ({email})",
+				"practiceAlone": "Ordinacija {name} zatvara se zajedno s Vašim računom (Vi ste njezin jedini član).",
+				"confirmEmail": "Za potvrdu upišite svoju adresu e-pošte",
+				"confirmEmailHint": "Brisanje se ne može poništiti.",
+				"mismatch": "To nije adresa e-pošte Vašeg računa.",
+				"hasTeam": "Odaberite što će biti sa svakom ordinacijom koja ima tim.",
+				"lastAdmin": "Vi ste posljednji administrator platforme: najprije imenujte drugoga.",
+				"failed": "Račun nije bilo moguće izbrisati. Pokušajte ponovno za trenutak.",
+				"delete": "Izbriši moj račun"
+			}
+		},
+		"app": {
+			"title": "Vaš prostor",
+			"lead": "Prijavljeni ste kao {email}.",
+			"homeLink": "Apercura, početna stranica",
+			"nav": {
+				"label": "Prostor za liječnike",
+				"home": "Vaš prostor",
+				"security": "Sigurnost",
+				"page": "Vaša stranica",
+				"adminClaims": "Preuzimanja",
+				"adminReports": "Prijave pogrešaka",
+				"today": "Danas",
+				"agenda": "Raspored",
+				"team": "Tim",
+				"menu": "Izbornik",
+				"stats": "Statistika",
+				"share": "Dijeli",
+				"adminContacts": "Zahtjevi za kontakt",
+				"adminSection": "Administracija"
+			},
+			"practicesHeading": "Vaše ordinacije",
+			"columns": {
+				"practice": "Ordinacija",
+				"role": "Vaša uloga",
+				"page": "Stranica",
+				"status": "Stanje",
+				"next": "Sljedeći korak"
+			},
+			"emptyTitle": "Još nema ordinacija",
+			"emptyBody": "Vaša će se ordinacija prikazati ovdje kada Vaša stranica bude preuzeta i provjerena.",
+			"emptyAction": "Pronađi svoju stranicu",
+			"securityHeading": "Sigurnost računa",
+			"securityBody": "Vaš račun štiti drugi faktor. Upravljajte aplikacijom za autentifikaciju, pristupnim ključevima i sesijama.",
+			"securityLink": "Sigurnosne postavke",
+			"claimsHeading": "Vaša stranica i preuzimanja",
+			"editPage": "Uredi stranicu",
+			"openClaim": "Otvori preuzimanje",
+			"adminRunningHead": "Upravljanje",
+			"agendaHeading": "Raspored",
+			"agendaBody": "Vaš dan, Vaš tjedan, zahtjevi na koje trebate odgovoriti i postavke naručivanja.",
+			"agendaLink": "Otvori današnji raspored",
+			"invitationsHeading": "Pozivnice",
+			"invitationBody": "{practice} poziva Vas da se pridružite timu.",
+			"invitationLink": "Odgovori na pozivnicu",
+			"pageHeading": "Vaša stranica",
+			"pageSummary": "{views, plural, =0 {Bez pregleda} one {# pregled} few {# pregleda} other {# pregleda}} u posljednjih 30 dana; stranica je ispunjena {score} %.",
+			"statsLink": "Pogledajte statistiku i što nedostaje",
+			"shareLink": "Podijelite stranicu: poveznica, QR kod, plakat"
+		},
+		"roles": {
+			"owner": "Vlasnik",
+			"practitioner": "Liječnik",
+			"assistant": "Asistent"
+		},
+		"email": {
+			"wordmark": "Apercura",
+			"runningHead": "Prostor za liječnike",
+			"footer": "Apercura: otvoreni imenik ugovornih liječnika u Hrvatskoj. Besplatan i otvorenog koda.",
+			"verify": {
+				"subject": "Potvrdite svoju adresu e-pošte",
+				"preview": "Potvrdite svoju adresu e-pošte i dovršite izradu računa na Apercuri.",
+				"title": "Potvrdite svoju adresu e-pošte",
+				"greeting": "Poštovani/Poštovana {name},",
+				"body": "Upravo ste izradili račun na Apercuri. Za nastavak potvrdite da je ova adresa Vaša.",
+				"action": "Potvrdi moju adresu",
+				"fallback": "Ako gumb ne radi, kopirajte ovu poveznicu u preglednik:",
+				"expiry": "Poveznica vrijedi jedan sat.",
+				"ignore": "Niste Vi izradili ovaj račun? Zanemarite ovu poruku: ništa se neće dogoditi."
+			}
+		}
+	},
+	"emails": {
+		"fallback": "Ako gumb ne radi, kopirajte ovu poveznicu u preglednik:",
+		"claimRegistryLink": {
+			"subject": "Potvrdite preuzimanje stranice liječnika",
+			"title": "Je li ovo ordinacija koju vodi {practitioner}?",
+			"body": [
+				"Netko je zatražio upravljanje stranicom na Apercuri: {practitioner}. Ovu smo poruku poslali na adresu e-pošte koju javni registar objavljuje za ovu ordinaciju.",
+				"Ako zahtjev dolazi od osobe {practitioner}, otvorite poveznicu i potvrdite ga. Stranica će time biti provjerena."
+			],
+			"action": "Potvrdi preuzimanje",
+			"notes": [
+				"Poveznica vrijedi 24 sata.",
+				"Niste to očekivali? Zanemarite ovu poruku: ništa se ne mijenja i stranica ostaje kakva jest."
+			]
+		},
+		"claimReceived": {
+			"subject": "Vaš se zahtjev za preuzimanje pregledava",
+			"title": "Vaš se zahtjev za preuzimanje pregledava",
+			"body": [
+				"Poštovani/Poštovana {name},",
+				"Primili smo Vaš zahtjev za preuzimanje i dokumente. Član tima Apercure pregledat će ih i javiti Vam se e-poštom.",
+				"Zahtjeve pregledavamo u roku od 48 sati radnim danima."
+			]
+		},
+		"claimVerified": {
+			"subject": "Vaša je stranica provjerena",
+			"title": "Vaša je stranica provjerena",
+			"body": [
+				"Poštovani/Poštovana {name},",
+				"Vaša stranica sada ima oznaku provjerene stranice. Provjerite uvezene podatke, dopunite cijene i načine plaćanja, a zatim objavite stranicu."
+			],
+			"action": "Dopuni moju stranicu"
+		},
+		"claimRejected": {
+			"subject": "Vaš zahtjev za preuzimanje nije prihvaćen",
+			"title": "Vaš zahtjev za preuzimanje nije prihvaćen",
+			"body": [
+				"Poštovani/Poštovana {name},",
+				"Vaš zahtjev nismo mogli provjeriti. Razlog koji je naveo recenzent: {reason}",
+				"U svom prostoru možete otvoriti novi zahtjev za preuzimanje, s dobro čitljivim dokazom da ste liječnik s ove stranice."
+			]
+		},
+		"claimSuperseded": {
+			"subject": "Vaš je pristup stranici ukinut",
+			"title": "Vaš je pristup stranici ukinut",
+			"body": [
+				"Poštovani/Poštovana {name},",
+				"Drugi račun dokazao je da pripada liječniku sa stranice kojom je upravljao Vaš račun. Vaš je račun zamrznut, a njegov pristup ordinaciji ukinut.",
+				"Ako ste Vi liječnik s ove stranice, pišite nam: račun je moguće vratiti samo novom provjerom identiteta."
+			]
+		},
+		"removalReceived": {
+			"subject": "Primili smo Vaš zahtjev za uklanjanje",
+			"title": "Primili smo Vaš zahtjev za uklanjanje",
+			"body": [
+				"Stranica je od sada skrivena: više se ne prikazuje, ne indeksira i ne navodi u popisima.",
+				"Zahtjev ćemo provjeriti i odgovoriti najkasnije u roku od mjesec dana. Nakon potvrde stranicu brišemo; izbrisana se stranica ne vraća sljedećim uvozom HZZO-ovih popisa."
+			]
+		},
+		"removalConfirmed": {
+			"subject": "Stranica je izbrisana",
+			"title": "Stranica je izbrisana",
+			"body": [
+				"Stranica za čije ste uklanjanje podnijeli zahtjev izbrisana je s Apercure. Neće se vratiti sljedećim uvozom HZZO-ovih popisa."
+			]
+		},
+		"removalRejected": {
+			"subject": "Vaš zahtjev za uklanjanje nije prihvaćen",
+			"title": "Vaš zahtjev za uklanjanje nije prihvaćen",
+			"body": [
+				"Vaš zahtjev za uklanjanje nismo mogli potvrditi pa se stranica ponovno prikazuje. Razlog: {reason}",
+				"Ako ste liječnik s ove stranice, možete je i preuzeti te sami ukloniti u svom prostoru."
+			]
+		},
+		"teamInvitation": {
+			"subject": "{inviter} poziva Vas u tim {practice}",
+			"title": "Pridružite se timu {practice}",
+			"body": [
+				"Poštovani,",
+				"{inviter} poziva Vas da se na Apercuri pridružite timu {practice} u ulozi: {role}.",
+				"Za pridruživanje prijavite se ili izradite račun s ovom adresom e-pošte, a zatim postavite drugi faktor (aplikaciju za autentifikaciju ili pristupni ključ): on štiti podatke pacijenata koje ćete vidjeti."
+			],
+			"action": "Pridruži se timu",
+			"notes": [
+				"Pozivnica vrijedi 48 sati.",
+				"Niste je očekivali? Zanemarite ovu poruku: bez Vas se ništa neće dogoditi."
+			]
+		},
+		"contactReceived": {
+			"subject": "Primili smo Vaš zahtjev",
+			"title": "Primili smo Vaš zahtjev",
+			"body": [
+				"Poštovani,",
+				"Primili smo Vaš zahtjev u vezi sa stranicom u imeniku Apercura. Član tima javit će Vam se, provjeriti Vaš identitet i pomoći Vam preuzeti stranicu.",
+				"Ako niste Vi poslali ovaj zahtjev, zanemarite ovu poruku: nijedna stranica ni račun nisu promijenjeni."
+			]
+		},
+		"adminClaims": {
+			"subject": "{count, plural, one {Za pregled: # zahtjev za preuzimanje} few {Za pregled: # zahtjeva za preuzimanje} other {Za pregled: # zahtjeva za preuzimanje}}",
+			"title": "{count, plural, one {# zahtjev za preuzimanje čeka odluku} few {# zahtjeva za preuzimanje čekaju odluku} other {# zahtjeva za preuzimanje čeka odluku}}",
+			"body": [
+				"{count, plural, one {# zahtjev poslan je na pregled} few {# zahtjeva poslana su na pregled} other {# zahtjeva poslano je na pregled}} od posljednje obavijesti.",
+				"Pojedinosti su u redu čekanja u prostoru za liječnike, iza Vašeg drugog faktora."
+			],
+			"action": "Otvori zahtjeve"
+		},
+		"adminContactRequests": {
+			"subject": "{count, plural, one {# zahtjev „To sam ja”} few {# zahtjeva „To sam ja”} other {# zahtjeva „To sam ja”}}",
+			"title": "{count, plural, one {# zahtjev za kontakt čeka odgovor} few {# zahtjeva za kontakt čekaju odgovor} other {# zahtjeva za kontakt čeka odgovor}}",
+			"body": [
+				"{count, plural, one {# liječnik koji ne može preuzeti svoju stranicu traži} few {# liječnika koji ne mogu preuzeti svoju stranicu traže} other {# liječnika koji ne mogu preuzeti svoju stranicu traži}} kontakt od posljednje obavijesti.",
+				"Njihovi šifrirani podaci čitljivi su u redu čekanja u prostoru za liječnike."
+			],
+			"action": "Otvori zahtjeve"
+		}
+	},
+	"Profile": {
+		"presentationHeading": "Predstavljanje",
+		"practicalHeading": "Praktični podaci",
+		"fields": {
+			"languages": "Jezici",
+			"accessibility": "Pristup",
+			"website": "Mrežna stranica",
+			"fees": "Cijene",
+			"paymentMethods": "Načini plaćanja"
+		},
+		"accessibility": {
+			"stepFree": "Pristup bez stepenica",
+			"lift": "Dizalo",
+			"parking": "Parkiralište u blizini"
+		},
+		"languages": {
+			"fr": "francuski",
+			"en": "engleski",
+			"es": "španjolski",
+			"de": "njemački",
+			"it": "talijanski",
+			"pt": "portugalski",
+			"ar": "arapski",
+			"zh": "kineski",
+			"ru": "ruski",
+			"tr": "turski",
+			"ro": "rumunjski",
+			"pl": "poljski",
+			"nl": "nizozemski",
+			"vi": "vijetnamski",
+			"fa": "perzijski",
+			"he": "hebrejski",
+			"uk": "ukrajinski",
+			"lsf": "francuski znakovni jezik"
+		},
+		"paymentMethods": {
+			"card": "Bankovna kartica",
+			"cash": "Gotovina",
+			"cheque": "Ček",
+			"transfer": "Bankovni prijenos"
+		},
+		"fees": {
+			"range": "od {min} do {max}",
+			"fromOwner": "Cijene navodi sam liječnik."
+		}
+	},
+	"Claim": {
+		"metadata": {
+			"start": "Preuzimanje stranice · Apercura",
+			"claim": "Vaše preuzimanje stranice · Apercura",
+			"emailLink": "Potvrda preuzimanja · Apercura"
+		},
+		"pending": "Pričekajte",
+		"errors": {
+			"generic": "Došlo je do pogreške. Pokušajte ponovno za nekoliko trenutaka.",
+			"TOO_MANY": "Danas je bilo previše zahtjeva za preuzimanje. Pokušajte ponovno sutra.",
+			"ALREADY_OWNER": "Ova je stranica već Vaša.",
+			"FROZEN": "Ovaj je račun zamrznut i ne može preuzeti stranicu.",
+			"NOT_FOUND": "Nijedna stranica nema taj broj.",
+			"INVALID_RPPS": "Ovaj broj nije valjan: upišite broj s kraja adrese Vaše stranice (na primjer hr0123456), kraj adrese ili cijelu adresu.",
+			"NOT_OPEN": "Ovo je preuzimanje završeno: više se ne može mijenjati.",
+			"METHOD_UNAVAILABLE": "Ovaj način nije dostupan za ovu stranicu.",
+			"TOO_MANY_ATTEMPTS": "Ovim je načinom bilo previše pokušaja. Odaberite drugi.",
+			"NOT_SUBMITTABLE": "Prije slanja preuzimanja na pregled dodajte dokument.",
+			"BAD_DOCUMENT": "Ovu datoteku nije moguće upotrijebiti: pošaljite PDF, JPEG, PNG ili WebP veličine najviše 10 MB.",
+			"PSC_MISSING": "Pro Santé Connect nije vratio identitet. Pokušajte ponovno."
+		},
+		"start": {
+			"title": "Preuzmite svoju stranicu",
+			"lead": "Preuzimanje vrijedi za jednu stranicu, nikada za ime: osobe istog imena ne mogu međusobno preuzimati stranice.",
+			"recordHeading": "Stranica koju preuzimate",
+			"unknownProfession": "Zdravstveni radnik",
+			"viewPage": "Pogledaj javnu stranicu",
+			"contestTitle": "Ova stranica već ima provjerenog nositelja",
+			"contestBody": "Ako je stranica Vaša (na primjer jer ste izgubili pristup računu), ipak je možete preuzeti: Vaš dokument pregledava administrator i odlučuje. Vraćanje računa uvijek zahtijeva novu provjeru identiteta.",
+			"confirm": "To sam ja: započni preuzimanje",
+			"goToPage": "Na moju stranicu",
+			"findHeading": "Pronađite svoju stranicu po njezinu broju",
+			"notFound": "Nijedna javna stranica još nema taj broj.",
+			"rppsLabel": "Broj ili adresa Vaše stranice",
+			"rppsHint": "Broj je na kraju adrese Vaše stranice, na primjer hr0123456 u apercura.org/hr/lijecnik/ana-horvat-hr0123456. Možete zalijepiti i cijelu adresu.",
+			"find": "Pronađi moju stranicu",
+			"searchHint": "Stranicu možete potražiti i po imenu:",
+			"searchLink": "pretraživanje imenika",
+			"howHeading": "Kako provjeravamo da ste to Vi",
+			"factorNote": "Vaš račun već ima drugi faktor: obvezan je prije svakog preuzimanja i od tada štiti Vašu stranicu.",
+			"contactLink": "Nemate dokument pri ruci? Pišite nam",
+			"optOutLink": "Ovo je Vaša stranica i ne želite biti javno navedeni? Počnite ovdje",
+			"identifierLabel": "Broj stranice"
+		},
+		"methods": {
+			"psc": {
+				"title": "Pro Santé Connect",
+				"short": "Pro Santé Connect",
+				"summary": "Aplikacijom e-CPS ili karticom CPS. Provjera je trenutačna, a naručivanje putem interneta može se odmah otvoriti.",
+				"lead": "Prijavite se aplikacijom e-CPS ili karticom CPS. Stranica je provjerena čim se identitet podudara s njezinim brojem.",
+				"action": "Nastavi s Pro Santé Connect",
+				"hint": "Napuštate Apercuru radi stranice Pro Santé Connect, a zatim se vraćate ovamo.",
+				"done": "Pro Santé Connect potvrdio je Vaš identitet."
+			},
+			"registry_email": {
+				"title": "E-pošta ordinacije",
+				"short": "E-pošta iz registra",
+				"summary": "Poveznica poslana na adresu e-pošte koju registar objavljuje za Vašu ordinaciju ili dom zdravlja. Provjereno čim je otvorite; naručivanje se otvara 7 dana kasnije.",
+				"lead": "Poveznicu šaljemo na {email}, adresu koju registar objavljuje za Vašu ordinaciju. Otvorite je i potvrdite.",
+				"action": "Pošalji poveznicu",
+				"resend": "Pošalji ponovno",
+				"sent": "Poveznica je poslana. Vrijedi 24 sata.",
+				"done": "Sandučić e-pošte ordinacije potvrdio je preuzimanje."
+			},
+			"document": {
+				"title": "Dokument koji pregledava naš tim",
+				"short": "Dokument",
+				"summary": "Fotografija ili sken Vaše licence Hrvatske liječničke komore ili Hrvatske komore dentalne medicine, ili potvrde doma zdravlja ili ordinacije da u njoj radite. Član našeg tima pregledava ga, obično u roku od 48 sati.",
+				"lead": "Pošaljite fotografiju ili sken licence Hrvatske liječničke komore ili Hrvatske komore dentalne medicine, ili potvrde doma zdravlja ili ordinacije da u njoj radite. Prije pohrane se šifrira, a briše se 30 dana nakon odluke."
+			},
+			"phone_callback": {
+				"title": "Povratni poziv",
+				"short": "Povratni poziv",
+				"lead": "Tijekom pregleda član našeg tima nazvat će ordinaciju na {phone}, broj iz registra (nikada na broj koji nam Vi date). Tko se javi, pročita kod koji je prikazan ovdje.",
+				"action": "Prikaži moj kod",
+				"newCode": "Prikaži novi kod",
+				"hint": "Prikažite ga kada ste u ordinaciji ili ga dajte osobi koja se javlja na njezin telefon. Novim kodom prethodni prestaje vrijediti.",
+				"codeLabel": "Kod za čitanje",
+				"codeHint": "Ostavite ga na zaslonu ili ga zapišite: radi Vaše sigurnosti prikazujemo ga samo sada.",
+				"done": "Povratni poziv potvrdio je preuzimanje."
+			}
+		},
+		"check": {
+			"passed": "Uspješno",
+			"failed": "Neuspješno",
+			"pending": "U tijeku",
+			"notStarted": "Nije započeto",
+			"claim": {
+				"open": "U tijeku",
+				"in_review": "Na pregledu",
+				"verified": "Provjereno",
+				"rejected": "Odbijeno",
+				"withdrawn": "Povučeno",
+				"superseded": "Povučeno nakon spora"
+			}
+		},
+		"workspace": {
+			"title": "Preuzimanje stranice: {name}",
+			"lead": {
+				"open": "Jednim od načina u nastavku dokažite da ste Vi taj liječnik.",
+				"in_review": "Vaše je preuzimanje na pregledu.",
+				"verified": "Sljedeći korak: dopunite svoju stranicu.",
+				"rejected": "Ovo preuzimanje nije prihvaćeno.",
+				"withdrawn": "Ovo je preuzimanje povučeno.",
+				"superseded": "Ovo je preuzimanje povučeno nakon spora."
+			}
+		},
+		"psc": {
+			"outcome": {
+				"verified": "Pro Santé Connect potvrdio je Vaš identitet: Vaša je stranica provjerena.",
+				"passed": "Pro Santé Connect potvrdio je Vaš identitet. Administrator sada pregledava preuzimanje.",
+				"mismatch": "Identitet iz usluge Pro Santé Connect ne podudara se s brojem RPPS ove stranice.",
+				"error": "Usluga Pro Santé Connect nije dostupna ili je prijava otkazana. Pokušajte ponovno.",
+				"linkedElsewhere": "Ovaj je identitet Pro Santé Connect već povezan s drugim računom na Apercuri. Prijavite se uslugom Pro Santé Connect kako biste koristili taj račun."
+			}
+		},
+		"documents": {
+			"kind": {
+				"cps_card": "Licenca Hrvatske liječničke komore ili Hrvatske komore dentalne medicine",
+				"ordre_attestation": "Potvrda doma zdravlja ili ordinacije da u njoj radite"
+			},
+			"kindLabel": "Vrsta dokumenta",
+			"add": "Odaberite datoteku",
+			"hint": "PDF, JPEG, PNG ili WebP, najviše 10 MB. Najviše 4 datoteke.",
+			"kilobytes": "kB"
+		},
+		"review": {
+			"title": "Pošalji na pregled",
+			"lead": "Administrator pregledava Vaš dokument i zove ordinaciju. Odgovor dobivate e-poštom, u roku od 48 sati radnim danima.",
+			"submit": "Pošalji na pregled",
+			"notYet": "Najprije dodajte dokument."
+		},
+		"withdraw": "Povuci ovo preuzimanje",
+		"status": {
+			"verified": "Vaša je stranica provjerena",
+			"bookingDelay": "Sedmodnevno razdoblje čekanja prije naručivanja putem interneta završava {date}.",
+			"continue": "Dopunite svoju stranicu",
+			"in_review": "Vaše je preuzimanje na pregledu",
+			"contestReview": "Ova je stranica već imala provjerenog nositelja: o Vašem dokumentu odlučuje administrator.",
+			"reviewBody": "Član našeg tima pregledava Vaš dokument i javlja Vam se e-poštom.",
+			"rejected": "Ovo preuzimanje nije prihvaćeno",
+			"reason": "Razlog: {reason}",
+			"withdrawn": "Ovo je preuzimanje povučeno",
+			"superseded": "Ovo je preuzimanje povučeno nakon spora",
+			"contestTitle": "Ova stranica već ima provjerenog nositelja",
+			"contestBody": "O Vašem dokumentu odlučit će administrator.",
+			"verifiedBadge": "Provjerena stranica"
+		},
+		"emailLink": {
+			"title": "Potvrdite preuzimanje",
+			"lead": "Ova je poveznica poslana na adresu e-pošte koju nacionalni registar objavljuje za ordinaciju.",
+			"reading": "Čitanje poveznice…",
+			"invalidTitle": "Ova poveznica više ne vrijedi",
+			"invalidBody": "Istekla je (vrijedi 24 sata) ili je već upotrijebljena. Liječnik može iz svojeg preuzimanja poslati novu.",
+			"tooMany": "Previše pokušaja. Pričekajte sat vremena i pokušajte ponovno.",
+			"doneTitle": "Preuzimanje je potvrđeno",
+			"doneBody": "Liječnik se sada može prijaviti i dopuniti stranicu.",
+			"goToSpace": "U prostor za liječnike",
+			"body": "Ako je liječnik ove ordinacije zatražio upravljanje svojom stranicom na Apercuri, potvrdite to. U suprotnom zatvorite ovu stranicu: ništa se ne mijenja.",
+			"confirm": "Potvrdi preuzimanje",
+			"pending": "Pričekajte"
+		},
+		"withdrawDialog": {
+			"title": "Povući ovo preuzimanje?",
+			"body": "Preuzimanje se konačno zatvara: njegovi dokazi više ne vrijede, a dokumenti se brišu nakon 30 dana. Kasnije možete započeti novo preuzimanje, ponovno s provjerom.",
+			"confirm": "Povuci preuzimanje",
+			"cancel": "Zadrži preuzimanje"
+		},
+		"identifiers": {
+			"RPPS": "RPPS",
+			"AT-WIEN": "Popis Beča",
+			"AT-STMK": "Popis Štajerske",
+			"AT-SBG": "Popis Salzburga",
+			"AT-SBGZ": "Popis doktora dentalne medicine Salzburga",
+			"GB-ODS-GP": "Šifra ODS",
+			"GB-ODS-DENT": "Šifra ODS",
+			"GB-ODS-PHARM": "Šifra ODS",
+			"GB-PHS-GP": "Šifra Public Health Scotland",
+			"GB-PHS-DENT": "Šifra Public Health Scotland",
+			"GB-PHS-PHARM": "Šifra Public Health Scotland",
+			"GB-BSO-GP": "Broj ordinacije BSO",
+			"GB-BSO-DENT": "Stomatološka ordinacija BSO",
+			"CZ-NRPZS": "Broj ustanove NRPZS"
+		}
+	},
+	"Onboarding": {
+		"metaTitle": "Postavljanje stranice · Apercura",
+		"title": "Postavite svoju stranicu",
+		"lead": "{name}: tri koraka do potpune stranice.",
+		"stepsLabel": "Koraci",
+		"stepNumber": "Korak {n} od {total}:",
+		"continue": "Nastavi",
+		"pending": "Pričekajte",
+		"publishFailed": "Stranicu nije bilo moguće objaviti. Pokušajte ponovno za nekoliko trenutaka.",
+		"fields": {
+			"name": "Ime",
+			"profession": "Zanimanje"
+		},
+		"steps": {
+			"check": {
+				"label": "Provjerite preuzete podatke",
+				"title": "Provjerite preuzete podatke",
+				"lead": "Vaša se stranica temelji na popisima ugovorenih doktora koje objavljuje HZZO. Provjerite svoje ime, djelatnost i ordinacije.",
+				"sites": "Ordinacije",
+				"unnamed": "Mjesto bez naziva",
+				"hidden": "Skriveno",
+				"registryNote": "Nešto nije u redu? Trajni ispravak provodi dom zdravlja ili ordinacija koja podatke dostavlja HZZO-u; stranica se ažurira pri sljedećem tjednom uvozu. U uređivaču stranice ordinaciju možete sakriti ili dodati."
+			},
+			"booking": {
+				"label": "Radno vrijeme i naručivanje",
+				"title": "Radno vrijeme i naručivanje",
+				"lead": "Pacijenti se naručuju na Vašoj stranici kada otvorite svoj raspored. Prije nego što ga možete otvoriti, Vaša stranica mora navesti cijene i načine plaćanja koje prihvaćate.",
+				"fees": "Cijene",
+				"payments": "Načini plaćanja",
+				"done": "Navedeno",
+				"todo": "Za dopunu",
+				"deontology": "Zdravstveni radnik koji svoju djelatnost predstavlja na internetu navodi cijene i prihvaćene načine plaćanja.",
+				"editFees": "Dopuni cijene i načine plaćanja",
+				"settingsNote": "Mjesta, radno vrijeme i vrste termina postavljaju se u postavkama naručivanja.",
+				"waitingPeriod": "Razdoblje čekanja nakon provjere",
+				"waitingEnds": "Sedmodnevno razdoblje čekanja završava {date}",
+				"noWaiting": "Nema",
+				"settingsLink": "Postavi radno vrijeme i naručivanje"
+			},
+			"publish": {
+				"label": "Objava",
+				"title": "Objavite svoju stranicu",
+				"lead": "Objavom se na Vašoj javnoj stranici prikazuju predstavljanje, jezici, cijene i praktični podaci. U bilo kojem trenutku možete ih promijeniti ili sakriti.",
+				"already": "Vaša je stranica objavljena. Svaka spremljena promjena odmah je vidljiva na internetu.",
+				"edit": "Uredi moju stranicu",
+				"action": "Objavi moju stranicu",
+				"shareLead": "Recite drugima za svoju stranicu: pripremljeni su poveznica, QR kod i plakat za čekaonicu.",
+				"shareLink": "Otvori materijale za dijeljenje",
+				"statsLink": "Pogledaj statistiku stranice"
+			}
+		}
+	},
+	"Editor": {
+		"metaTitle": "Vaša stranica · Apercura",
+		"title": "Vaša stranica",
+		"lead": "Dopunite javnu stranicu: {name}. Samo običan tekst; ono što sakrijete nikada se ne prikazuje.",
+		"empty": {
+			"title": "Još nemate stranicu za uređivanje",
+			"body": "Vaša će se stranica prikazati ovdje kada Vaše preuzimanje bude provjereno.",
+			"action": "Preuzmi moju stranicu"
+		},
+		"pending": "Pričekajte",
+		"viewPublic": "Pogledaj javnu stranicu",
+		"jumpToPreview": "Na pregled",
+		"formLabel": "Sadržaj stranice",
+		"removed": {
+			"title": "Vaša je stranica uklonjena iz imenika",
+			"body": "Nitko je ne vidi, a njezin je sadržaj izbrisan. Možete je vratiti na dnu ove stranice: vratit će se sljedećim tjednim ažuriranjem popisa."
+		},
+		"unpublished": {
+			"title": "Vaš sadržaj još nije objavljen",
+			"link": "Dovršite postavljanje stranice"
+		},
+		"photo": {
+			"title": "Fotografija",
+			"lead": "Neobvezno. Novija fotografija lica, poput fotografije za osobnu iskaznicu.",
+			"current": "Trenutačna fotografija",
+			"none": "Bez fotografije.",
+			"add": "Dodaj fotografiju",
+			"replace": "Zamijeni fotografiju",
+			"remove": "Ukloni fotografiju",
+			"hint": "JPEG, PNG ili WebP, najviše 5 MB. Obrezujemo je na kvadrat i uklanjamo metapodatke (lokaciju, uređaj)."
+		},
+		"visibility": {
+			"label": "Prikaži na stranici: {field}",
+			"shown": "Prikazano"
+		},
+		"presentation": {
+			"title": "Predstavljanje",
+			"lead": "Samo činjenični podaci: bez svjedočanstava pacijenata i bez usporedbi s drugima.",
+			"headline": "Podnaslov",
+			"headlineHint": "Jedan redak ispod Vašeg zanimanja, najviše {max} znakova.",
+			"bio": "Predstavljanje",
+			"bioHint": "Običan tekst, najviše {max} znakova. Odlomke odvojite praznim retkom."
+		},
+		"languages": {
+			"title": "Jezici"
+		},
+		"fees": {
+			"title": "Cijene i zdravstveno osiguranje",
+			"lead": "Obvezno prije nego što se može otvoriti naručivanje putem interneta: Vaše cijene i načini plaćanja koje prihvaćate.",
+			"requiredBadge": "Obvezno za naručivanje",
+			"ameliPrefill": "Unaprijed ispunjeno iz imenika zdravstvenog osiguranja. Na stranici ga zamjenjuje Vaš podatak.",
+			"sector": "Ugovorni status",
+			"agreement": "Ugovor s HZZO-om",
+			"notStated": "Nije navedeno",
+			"optam": "Ograničene nadoplate (OPTAM)",
+			"optamNone": "Nije član",
+			"carteVitale": "Iskaznica zdravstvenog osiguranja",
+			"carteVitaleYes": "Prihvaća",
+			"carteVitaleNo": "Ne prihvaća",
+			"itemsTitle": "Cijene",
+			"noItem": "Još nema cijene.",
+			"itemLabel": "Cijena {n}: za što",
+			"itemPlaceholder": "Pregled",
+			"amount": "Iznos (€)",
+			"maxAmount": "Do (€)",
+			"removeItem": "Ukloni cijenu {n}",
+			"remove": "Ukloni",
+			"addItem": "Dodaj cijenu",
+			"note": "Napomena uz cijene",
+			"noteHint": "Na primjer, o čemu ovise nadoplate.",
+			"payments": "Prihvaćeni načini plaćanja",
+			"requiredHint": "Naručivanje ostaje zatvoreno dok ne navedete barem jednu cijenu i jedan način plaćanja."
+		},
+		"access": {
+			"title": "Pristup",
+			"notes": "Pojedinosti o pristupu",
+			"notesHint": "Kat, ulaz, javni prijevoz."
+		},
+		"contact": {
+			"title": "Mrežna stranica i telefon",
+			"website": "Mrežna stranica",
+			"websiteHint": "Mrežna stranica Vaše ordinacije, koja počinje s https://",
+			"showPhone": "Prikaži broj telefona ordinacije",
+			"showPhoneHint": "Ako je skriven, stranica više ne nudi poziv ordinaciji."
+		},
+		"failure": {
+			"generic": "Došlo je do pogreške. Pokušajte ponovno za nekoliko trenutaka.",
+			"invalid": "Neka polja treba ispraviti: pogledajte poruke ispod njih.",
+			"lastSite": "Barem jedno mjesto mora ostati prikazano: stranica bez mjesta ne može se objaviti.",
+			"unknownPlace": "Ne poznajemo ovaj poštanski broj i mjesto. Provjerite ih.",
+			"badPhone": "Ovaj broj telefona nije valjan.",
+			"photoTooLarge": "Ova je fotografija veća od 5 MB.",
+			"photoUnsupported": "Ovu datoteku nije moguće upotrijebiti kao fotografiju: pošaljite JPEG, PNG ili WebP."
+		},
+		"saved": "Spremljeno. Vaša je javna stranica ažurirana.",
+		"savedDraft": "Spremljeno. Objavite stranicu kako bi se promjene prikazale.",
+		"save": "Spremi stranicu",
+		"lastSaved": "Posljednji put spremljeno {date}",
+		"sites": {
+			"title": "Ordinacije",
+			"lead": "Odaberite koja mjesta prikazuje Vaša stranica. Mjesta s HZZO-ovih popisa možete sakriti, ali ih ne možete uređivati.",
+			"unnamed": "Mjesto bez naziva",
+			"added": "Dodali ste Vi",
+			"shownNamed": "Prikaži na stranici: {name}",
+			"remove": "Ukloni",
+			"registryNote": "Ordinacija s HZZO-ova popisa nije točna? Dom zdravlja ili ordinacija ispravlja je kod HZZO-a; stranica se ažurira pri sljedećem uvozu.",
+			"addTitle": "Dodaj mjesto",
+			"name": "Naziv mjesta",
+			"address": "Ulica i kućni broj",
+			"postcode": "Poštanski broj",
+			"city": "Mjesto",
+			"phone": "Telefon (neobvezno)",
+			"phoneHint": "Broj ordinacije, prikazan na stranici.",
+			"add": "Dodaj mjesto"
+		},
+		"remove": {
+			"title": "Uklonite svoju stranicu",
+			"lead": "Vaša stranica nestaje iz imenika, pretraživanja i internetskih tražilica i ne vraća se sljedećim uvozom. Njezina mjesta, predstavljanje, fotografija, cijene i statistika odmah se brišu; Vaš račun i raspored ostaju. Stranicu možete vratiti ovdje: stranica s popisa vraća se sljedećim tjednim ažuriranjem, a Vi je ponovno dopunjujete.",
+			"action": "Ukloni moju stranicu iz imenika",
+			"restore": "Vrati moju stranicu",
+			"dialog": {
+				"title": "Ukloniti Vašu stranicu iz imenika?",
+				"intro": "Vaša stranica odmah nestaje iz imenika, pretraživanja i internetskih tražilica. Ovaj se sadržaj trajno briše:",
+				"items": {
+					"places": "Vaše ordinacije",
+					"presentation": "Vaše predstavljanje (podnaslov, opis, jezici, područja rada)",
+					"photo": "Vaša fotografija",
+					"fees": "Vaše cijene i načini plaćanja",
+					"statistics": "statistika stranice"
+				},
+				"restore": "Vaš račun i raspored ostaju. Ako vratite stranicu, ona se sljedećim tjednim uvozom vraća s popisa, a Vi je ponovno ispunjavate.",
+				"understood": "Razumijem da se ovaj sadržaj briše",
+				"confirm": "Ukloni moju stranicu",
+				"cancel": "Odustani"
+			},
+			"busy": "Imenik se upravo ažurira tjednim uvozom: Vaša se stranica nije promijenila. Pokušajte ponovno za nekoliko minuta."
+		},
+		"preview": {
+			"title": "Pregled",
+			"note": "Još nije spremljeno",
+			"noSite": "Nijedno mjesto nije prikazano.",
+			"unnamedPlace": "Ordinacija"
+		},
+		"issues": {
+			"tooLong": "Ovaj je tekst predug.",
+			"markup": "Samo običan tekst: bez HTML-a i bez poveznica u zagradama.",
+			"required": "Ovo je polje obvezno.",
+			"range": "Gornji iznos mora biti veći od iznosa.",
+			"website": "Ova adresa nije mrežna stranica (https://…).",
+			"postcode": "Hrvatski poštanski broj ima 5 znamenki.",
+			"invalid": "Ova vrijednost nije valjana."
+		}
+	},
+	"Admin": {
+		"claims": {
+			"queueHeading": "{count, plural, one {# preuzimanje čeka} few {# preuzimanja čekaju} other {# preuzimanja čeka}}"
+		}
+	},
+	"Gdpr": {
+		"about": "U vezi sa stranicom",
+		"rpps": "Oznaka stranice",
+		"rppsHint": "Kraj adrese stranice, na primjer hr0123456 u apercura.org/hr/lijecnik/ana-primjer-hr0123456, ili cijela adresa.",
+		"pending": "Pričekajte",
+		"errors": {
+			"tooMany": "S ove je veze stiglo previše zahtjeva. Pokušajte ponovno za sat vremena.",
+			"notFound": "Nijedna stranica nema tu oznaku.",
+			"claimed": "Ovom stranicom upravlja sam liječnik: ukloniti je može samo on, u svom prostoru.",
+			"invalid": "Provjerite obrazac: jedno od polja nedostaje ili je predugo.",
+			"generic": "Došlo je do pogreške. Pokušajte ponovno za trenutak."
+		},
+		"report": {
+			"metaTitle": "Prijavite pogrešku · Apercura",
+			"title": "Prijavite pogrešku",
+			"lead": "Napišite nam što na ovoj stranici nije točno. Vaša je poruka šifrirana i čita je samo tim Apercure.",
+			"doneTitle": "Hvala, primili smo Vašu poruku",
+			"doneBody": "Provjerit ćemo je. Podatke s HZZO-ovih popisa treba ispraviti na izvoru: dom zdravlja ili ordinacija dostavlja ih HZZO-u. Ako ste ostavili adresu, obavijestit ćemo Vas.",
+			"kind": "Što nije točno?",
+			"kinds": {
+				"wrong_info": "Pogrešan podatak (adresa, telefon, ime)",
+				"retired": "Liječnik je otišao u mirovinu",
+				"deceased": "Liječnik je preminuo",
+				"impersonation": "Netko koristi ovu stranicu u ime liječnika"
+			},
+			"message": "Pojedinosti",
+			"messageHint": "Što nije točno i, ako znate, što je točno.",
+			"contact": "Vaša adresa e-pošte (neobvezno)",
+			"contactHint": "Samo kako bismo Vam mogli odgovoriti.",
+			"privacy": "Ne navodite nikakve podatke o zdravlju.",
+			"submit": "Pošalji poruku"
+		},
+		"removal": {
+			"metaTitle": "Zahtjev za uklanjanje stranice · Apercura",
+			"title": "Zatražite uklanjanje ove stranice",
+			"lead": "Na temelju članka 21. Opće uredbe o zaštiti podataka (GDPR) možete uložiti prigovor na objavu svoje stranice. Skrivamo je čim primimo zahtjev, a nakon kratke provjere brišemo je.",
+			"doneTitle": "Stranica je skrivena",
+			"doneBody": "Više se ne prikazuje, ne indeksira i ne navodi u popisima. Zahtjev ćemo provjeriti i odgovoriti e-poštom najkasnije u roku od mjesec dana. Nakon potvrde stranicu trajno brišemo i ne vraća se ažuriranjima HZZO-ovih popisa.",
+			"contact": "Vaša adresa e-pošte",
+			"contactHint": "Kako bismo zahtjev mogli potvrditi s Vama. Šifrirana je i ne koristimo je ni za što drugo.",
+			"message": "Poruka (neobvezno)",
+			"messageHint": "Bilo što što nam pomaže provjeriti zahtjev.",
+			"confirm": "Ja sam liječnik s ove stranice",
+			"privacy": "Izbrisana se stranica ne vraća sljedećim uvozom HZZO-ovih popisa.",
+			"submit": "Sakrij i ukloni stranicu",
+			"claimedTitle": "Ovom stranicom upravlja sam liječnik",
+			"claimedBody": "Ukloniti je može samo njezin nositelj, u uređivaču stranice u svom prostoru: stranica tada odmah nestaje i ne vraća se ažuriranjima HZZO-ovih popisa.",
+			"claimedLink": "Ukloni moju stranicu u prostoru za liječnike",
+			"alreadyTitle": "Zahtjev za uklanjanje se provjerava",
+			"alreadyBody": "Stranica je već skrivena."
+		},
+		"contact": {
+			"metaTitle": "To sam ja · Apercura",
+			"title": "To sam ja",
+			"lead": "Ne možete preuzeti svoju stranicu dokumentom? Ostavite nam svoje podatke: član tima Apercure javit će Vam se, provjeriti Vaš identitet i pomoći Vam.",
+			"patientsTitle": "Ovaj je obrazec namijenjen samo liječniku s ove stranice",
+			"patientsBody": "Nije namijenjen naručivanju na pregled ni kontaktu s ordinacijom: za to upotrijebite kontaktne podatke na stranici.",
+			"claimFirst": "S dokazom da ste liječnik s ove stranice preuzimanje je brže:",
+			"claimFirstLink": "preuzmite ovu stranicu",
+			"rpps": "Oznaka stranice",
+			"rppsHint": "Oznaka stranice s koje dolazite. Ne može se promijeniti.",
+			"name": "Vaše ime i prezime",
+			"email": "Vaša službena adresa e-pošte",
+			"emailHint": "Kako bismo Vam mogli odgovoriti. Poslat ćemo Vam i potvrdu primitka.",
+			"phone": "Vaš broj telefona (neobvezno)",
+			"phoneHint": "Ako želite da Vas nazovemo.",
+			"message": "Vaša poruka",
+			"messageHint": "Napišite nam zašto Vam preuzimanje putem interneta ne odgovara.",
+			"privacy": "Vaši podaci i poruka šifrirani su, čita ih samo tim Apercure kako bi Vam odgovorio, a brišemo ih 12 mjeseci nakon posljednje razmjene poruka. Ne navodite nikakve podatke o zdravlju.",
+			"submit": "Pošalji zahtjev",
+			"doneTitle": "Primili smo Vaš zahtjev",
+			"doneBody": [
+				"Član tima Apercure javit će Vam se e-poštom ili telefonom, provjeriti Vaš identitet i zatim Vam pomoći preuzeti stranicu.",
+				"Na adresu koju ste naveli upravo smo Vam poslali potvrdu primitka."
+			],
+			"claimedTitle": "Ovom stranicom već upravlja sam liječnik",
+			"claimedBody": "Njezin je nositelj provjeren. Ako je ovo Vaša stranica i više joj nemate pristup, otvorite zahtjev za preuzimanje: tim će ga pregledati.",
+			"claimedLink": "Preuzmite ovu stranicu",
+			"withheldTitle": "Ova je stranica skrivena",
+			"withheldBody": "Zahtjev za njezino uklanjanje se provjerava.",
+			"errors": {
+				"proof": "Zaštita od robota nije dovršena. Pokušajte ponovno za trenutak.",
+				"claimed": "Ovom stranicom već upravlja sam liječnik: otvorite zahtjev za preuzimanje."
+			}
+		}
+	},
+	"Agenda": {
+		"settings": {
+			"types": {
+				"areaAdded": "{count, plural, =0 {Nijedna nova općina.} one {Dodana je # općina.} few {Dodane su # općine.} other {Dodano je # općina.}}"
+			}
+		},
+		"log": {
+			"records": "{count, plural, one {# zapis} few {# zapisa} other {# zapisa}}"
+		}
+	},
+	"Stats": {
+		"metaTitle": "Statistika · Prostor za liječnike · Apercura",
+		"title": "Statistika",
+		"lead": "Pregledi stranice {name}, njezini termini putem interneta i što joj još nedostaje.",
+		"summaryHeading": "Ukratko",
+		"summary": {
+			"views": "Pregledi, posljednjih 30 dana",
+			"bookings": "Termini putem interneta, posljednjih 12 tjedana",
+			"completion": "Ispunjenost stranice"
+		},
+		"dailyHeading": "Pregledi po danu",
+		"noViews": "U posljednjih 30 dana nije zabilježen nijedan pregled. Pregledi se broje od trenutka preuzimanja stranice.",
+		"chartTitle": "Pregledi po danu, posljednjih 30 dana",
+		"chartSummary": "{total, plural, one {# pregled} few {# pregleda} other {# pregleda}} u 30 dana; najviše: {max}, dana {day}.",
+		"dailyTableToggle": "Prikaži brojke po danima",
+		"dailyCaption": "Pregledi po danu",
+		"columns": {
+			"day": "Dan",
+			"views": "Pregledi",
+			"week": "Tjedan",
+			"bookings": "Termini putem interneta"
+		},
+		"weeklyHeading": "Po tjednima",
+		"weeklyCaption": "Pregledi i termini putem interneta po tjednima",
+		"weekOf": "Tjedan od {date}",
+		"bookingsNote": "Termini koje su pacijenti tog tjedna rezervirali putem interneta, bez obzira na to jesu li u međuvremenu obavljeni, premješteni ili otkazani.",
+		"checklistHeading": "Što stranici nedostaje",
+		"checklistLead": "{done} od {total}: stranica je ispunjena {score} %. Potpuna stranica pomaže pacijentima procijeniti mogu li doći.",
+		"checklist": {
+			"published": "Stranica objavljena",
+			"photo": "Fotografija",
+			"bio": "Predstavljanje",
+			"languages": "Jezici kojima govorite",
+			"fees": "Cijene",
+			"paymentMethods": "Prihvaćeni načini plaćanja",
+			"accessibility": "Pristupačnost mjesta",
+			"hours": "Radno vrijeme u rasporedu",
+			"booking": "Naručivanje putem interneta otvoreno"
+		},
+		"done": "Obavljeno",
+		"todo": "Za dopunu",
+		"fix": {
+			"editor": "Dopuni",
+			"agenda": "Postavi raspored",
+			"askOwner": "Postavlja vlasnik ordinacije"
+		},
+		"privacyHeading": "Kako brojimo",
+		"privacy": {
+			"counted": "Pregled se broji kada se stranica prikaže u pregledniku, bez kolačića ili identifikatora: ne bilježimo IP adresu, preglednik ni posjetitelja, samo ukupan broj po danu.",
+			"excluded": "Roboti i pregledi poveznica ne broje se, isti se posjetitelj broji najviše jednom u pola sata, a preglednici koji traže da ih se ne prati uopće se ne broje: brojke su samo okvirne.",
+			"kept": "Dnevne zbrojeve čuvamo {months} mjeseci, a zatim ih brišemo."
+		},
+		"shareLink": "Recite drugima za svoju stranicu: materijali za dijeljenje",
+		"countedSince": "Broji se od {date}, dana kada je Vaše preuzimanje provjereno: preglede prije toga ne prikazujemo."
+	},
+	"Share": {
+		"metaTitle": "Podijelite svoju stranicu · Prostor za liječnike · Apercura",
+		"title": "Podijelite svoju stranicu",
+		"lead": "Poveznica na stranicu {name}, njezin QR kod, plakat za čekaonicu i značka za Vašu mrežnu stranicu.",
+		"removedTitle": "Vaša je stranica uklonjena",
+		"removedBody": "Više nije objavljena: poveznica i QR kod vode na nepostojeću stranicu. Ako je vratite, vraća se sljedećim tjednim ažuriranjem.",
+		"unpublishedTitle": "Vaša stranica još nije objavljena",
+		"unpublishedBody": "Poveznica vodi na stranicu s podacima iz službenog popisa, bez ičega što ste dodali. Objavite je kako bi pacijenti i podijeljene poveznice prikazivali Vašu inačicu.",
+		"unpublishedLink": "Objavi u uređivaču",
+		"linkHeading": "Poveznica na stranicu",
+		"linkLead": "Za Vaš potpis u e-pošti, Vašu mrežnu stranicu ili poruku pacijentima.",
+		"linkLabel": "Adresa stranice",
+		"copy": "Kopiraj",
+		"copied": "Kopirano u međuspremnik.",
+		"copyFailed": "Kopiranje nije uspjelo: označite tekst i kopirajte ga ručno.",
+		"qrHeading": "QR kod",
+		"qrLead": "Pacijenti ga skeniraju kamerom telefona i otvaraju stranicu. Datoteke su pripremljene za tisak, crno na bijelom.",
+		"qrLabel": "QR kod za {url}",
+		"downloadSvg": "Preuzmi kao SVG",
+		"downloadPng": "Preuzmi kao PNG",
+		"qrHint": "Oko koda ostavite bijeli rub ({margin} modula) i ispišite ga širine najmanje 2 cm.",
+		"badgeHeading": "Značka za Vašu mrežnu stranicu",
+		"badgeLead": "Poveznica „Pronađite me na Apercuri” koju zalijepite na svoju mrežnu stranicu. Slika i poveznica, ništa više: bez skripte, bez kolačića, bez praćenja posjetitelja.",
+		"badgePreview": "Pregled",
+		"badgeLabel": "HTML kod značke",
+		"badgeHint": "Zalijepite ga na onu stranicu svoje mrežne stranice na kojoj se značka treba prikazati.",
+		"posterHeading": "Plakat za čekaonicu",
+		"posterLead": "Stranica za ispis s Vašim imenom i QR kodom. Otvara se u pregledu; ispišite je iz preglednika.",
+		"poster": {
+			"a4": "Plakat A4",
+			"a5": "Plakat A5",
+			"metaTitle": "Plakat za ispis · Prostor za liječnike · Apercura",
+			"title": "Plakat za ispis",
+			"lead": "Provjerite pregled, a zatim ispišite. Plakat je na francuskom, jeziku pacijenata koji će ga čitati.",
+			"formatsLabel": "Veličina plakata",
+			"print": "Ispiši plakat",
+			"back": "Natrag na materijale za dijeljenje",
+			"printHint": "U prozoru za ispis odaberite veličinu papira plakata i mjerilo 100 %, bez zaglavlja i podnožja.",
+			"sheetLabel": "Pregled plakata",
+			"sheet": {
+				"headlineBooking": "Naručite se putem interneta",
+				"headlineFind": "Pronađite me na Apercuri",
+				"qrLabel": "QR kod za stranicu liječnika na Apercuri",
+				"scan": "Skenirajte ovaj kod kamerom telefona.",
+				"footBooking": "Besplatno, bez izrade korisničkog računa.",
+				"footFind": "Adresa, broj telefona i praktični podaci ordinacije."
+			}
+		},
+		"badge": {
+			"lead": "Pronađite me na"
+		}
+	},
+	"Astryx": {
+		"button": {
+			"loading": "Učitavanje"
+		},
+		"calendar": {
+			"dayInRange": "{date}, u razdoblju",
+			"dayRangeEnd": "{date}, kraj razdoblja",
+			"dayRangeStart": "{date}, početak razdoblja",
+			"dayRangeStartAndEnd": "{date}, početak i kraj razdoblja",
+			"daySelected": "{date}, odabrano",
+			"nextMonth": "Sljedeći mjesec",
+			"previousMonth": "Prethodni mjesec",
+			"rangeClearedAnnounce": "Početni datum {date} je poništen. Odaberite početni datum.",
+			"rangeCompleteAnnounce": "Odabrano razdoblje: od {start} do {end}.",
+			"rangeStartAnnounce": "Početni datum {date}. Odaberite završni datum."
+		},
+		"contextMenu": {
+			"label": "Kontekstni izbornik"
+		},
+		"dateInput": {
+			"calendarDescription": "Datumi su u kalendaru {calendar}",
+			"chooseMonthYear": "{monthYear}, odaberite mjesec i godinu",
+			"clear": "Očisti: {label}",
+			"closeCalendar": "Zatvori kalendar",
+			"dialogLabel": "Odaberite datum",
+			"doneChoosingMonth": "Gotovo",
+			"formatHint": "npr. {example}",
+			"invalidDate": "Nevaljan datum",
+			"monthWheel": "Mjesec",
+			"nonexistentDate": "{named, select, yes {Upišite postojeći datum ({calendar})} other {Upišite postojeći datum}}",
+			"openCalendar": "Otvori kalendar",
+			"outOfRangeDate": "{bounds, select, both {Upišite datum od {min} do {max}} min {Upišite datum od {min} nadalje} max {Upišite datum do {max}} other {Upišite dostupan datum}}",
+			"placeholder": "Odaberite datum",
+			"resetPicking": "Poništi",
+			"savePicking": "Spremi",
+			"toggleCalendarClose": "Zatvori kalendar",
+			"yearWheel": "Godina"
+		},
+		"dateTimeInput": {
+			"hourWheel": "Sat",
+			"meridiemAM": "AM",
+			"meridiemPM": "PM",
+			"meridiemWheel": "AM/PM",
+			"minuteWheel": "Minuta",
+			"secondWheel": "Sekunda",
+			"timeHint12h": "npr. 2:30 PM",
+			"timeHint24h": "npr. 14:30"
+		},
+		"dropdownMenu": {
+			"back": "Natrag",
+			"backTo": "Natrag na {parent}",
+			"label": "Izbornik"
+		},
+		"field": {
+			"errorFallback": "Nevaljana vrijednost",
+			"labelTooltip": "O polju {label}",
+			"optional": "Neobvezno",
+			"required": "Obvezno"
+		},
+		"infoTip": {
+			"label": "Više informacija"
+		},
+		"input": {
+			"readOnly": "Samo za čitanje",
+			"statusButton": {
+				"error": "Pojedinosti o pogrešci",
+				"success": "Pojedinosti o uspjehu",
+				"warning": "Pojedinosti o upozorenju"
+			}
+		},
+		"inputClearButton": {
+			"tooltip": "Očisti"
+		},
+		"kbd": {
+			"key": {
+				"alt": "Alt",
+				"altShort": "Alt",
+				"backspace": "Backspace",
+				"command": "Command",
+				"control": "Control",
+				"controlShort": "Ctrl",
+				"down": "Strelica dolje",
+				"enter": "Enter",
+				"escape": "Escape",
+				"escapeShort": "Esc",
+				"left": "Strelica lijevo",
+				"plus": "Plus",
+				"right": "Strelica desno",
+				"shift": "Shift",
+				"shiftShort": "Shift",
+				"tab": "Tab",
+				"up": "Strelica gore",
+				"windowsShort": "Win"
+			},
+			"shortcut": "{shortcut} + {key}"
+		},
+		"keyboardHint": {
+			"toNavigate": "za kretanje"
+		},
+		"link": {
+			"newTab": "(otvara se u novoj kartici)"
+		},
+		"popover": {
+			"close": "Zatvori skočni prozor"
+		},
+		"selector": {
+			"clearLabel": "Očisti: {label}",
+			"empty": "Nema mogućnosti",
+			"emptySearchResults": "Nema rezultata",
+			"placeholder": "Odaberite…",
+			"resultCount": "{count, number} {count, plural, one {rezultat} few {rezultata} other {rezultata}}",
+			"searchOptions": "Pretraživanje mogućnosti",
+			"searchPlaceholder": "Pretraživanje…"
+		},
+		"spinner": {
+			"loading": "Učitavanje"
+		},
+		"switch": {
+			"loading": "Učitavanje"
+		},
+		"table": {
+			"label": "Tablica",
+			"noData": "Nema podataka"
+		},
+		"tabList": {
+			"label": "Kartice"
+		},
+		"textArea": {
+			"charactersOverLimit": "{count, number} {count, plural, one {znak} few {znaka} other {znakova}} preko ograničenja",
+			"charactersRemaining": "Preostalo: {count, number} {count, plural, one {znak} few {znaka} other {znakova}}",
+			"counter": "{count, number}/{limit, number}"
+		},
+		"textInput": {
+			"clearLabel": "Očisti: {label}"
+		},
+		"timeInput": {
+			"clearLabel": "Očisti: {label}",
+			"invalidTime": "Nevaljano vrijeme",
+			"openPicker": "Otvori: {label}",
+			"placeholder": "Odaberite vrijeme"
+		},
+		"toast": {
+			"dismiss": "Zatvori obavijest",
+			"viewport": "Obavijesti"
+		},
+		"token": {
+			"remove": "Ukloni: {label}"
+		},
+		"typeahead": {
+			"clearSelection": "Očisti odabir",
+			"emptySearchResults": "Nema rezultata",
+			"loading": "Učitavanje",
+			"resultCount": "{count, number} {count, plural, one {rezultat} few {rezultata} other {rezultata}}",
+			"searchPlaceholder": "Pretraživanje…",
+			"searchResults": "Rezultati pretraživanja",
+			"selectionCleared": "Očišćeno: {label}"
+		}
+	},
+	"LegalNoticeHr": {
+		"metaTitle": "Impresum (Hrvatska) · Apercura",
+		"metaDescription": "Impresum hrvatskih stranica Apercure: pružatelj usluge, njegovi kontaktni podaci i upis u registar te osoba odgovorna za sadržaj (članak 6. Zakona o elektroničkoj trgovini).",
+		"title": "Impresum",
+		"lead": "Tko upravlja hrvatskim stranicama Apercure (apercura.org/hr), s općim podacima koje članak 6. Zakona o elektroničkoj trgovini od pružatelja usluga informacijskog društva traži da učini lako, izravno i trajno dostupnima.",
+		"sections": {
+			"provider": {
+				"heading": "Pružatelj usluge",
+				"body": [
+					"Hrvatskim stranicama Apercure upravlja subjekt naveden u nastavku. On vodi imenik i odgovara za njegov sadržaj."
+				]
+			},
+			"service": {
+				"heading": "Usluga",
+				"body": [
+					"Besplatan imenik liječnika koji imaju ugovor s Hrvatskim zavodom za zdravstveno osiguranje (HZZO) u primarnoj zdravstvenoj zaštiti (opća/obiteljska medicina, zdravstvena zaštita predškolske djece, zdravstvena zaštita žena i dentalna zdravstvena zaštita), izrađen iz popisa koje HZZO objavljuje, bez oglasa, s prostorom u kojem liječnik može dopuniti svoju stranicu. Putem Apercure u Hrvatskoj ne naručuje se nijedan termin."
+				]
+			},
+			"editor": {
+				"heading": "Osoba odgovorna za sadržaj",
+				"body": [
+					"Osoba navedena u nastavku odgovara za ono što upravitelj objavljuje. Za podatke koje liječnik doda na svoju stranicu odgovara sam liječnik; kao usluga koja pohranjuje podatke koje daju njezini korisnici, upravitelj za njih odgovara samo pod uvjetima Zakona o elektroničkoj trgovini i članka 6. Akta o digitalnim uslugama (Uredba (EU) 2022/2065)."
+				]
+			},
+			"liability": {
+				"heading": "Sadržaj stranica",
+				"body": [
+					"Imenik je izrađen iz popisa ugovorenih doktora koje Hrvatski zavod za zdravstveno osiguranje (HZZO) objavljuje na svojim mrežnim stranicama i koje svatko smije ponovno uporabiti na temelju njegove Otvorene dozvole. Popisi mogu biti nepotpuni ili zastarjeli: prije odlaska provjerite podatke u ordinaciji. Svaka stranica navodi kako prijaviti pogrešku."
+				]
+			},
+			"ip": {
+				"heading": "Kod i podaci",
+				"body": [
+					"Izvorni kod Apercure objavljen je pod licencom AGPL-3.0. Podaci imenika ponovno se uporabljuju na temelju HZZO-ove Otvorene dozvole i, za mjesta, licencije Creative Commons Imenovanje 4.0 međunarodna (CC BY 4.0): stranica s podacima navodi svaki izvor s navodom koji zahtijeva i izmjenama koje su na njemu učinjene."
+				]
+			},
+			"review": {
+				"heading": "Status ovog teksta",
+				"body": [
+					"Ovaj je tekst nacrt, napisan prije osnivanja pravnog subjekta. Prije najave hrvatskih stranica pregledat će ga pravnik kvalificiran u Hrvatskoj."
+				]
+			}
+		},
+		"fields": {
+			"name": "Naziv",
+			"legalForm": "Pravni oblik",
+			"address": "Sjedište",
+			"phone": "Telefon",
+			"email": "Adresa e-pošte",
+			"registration": "Registar i matični broj",
+			"vatId": "Identifikacijski broj za PDV",
+			"editor": "Odgovoran za sadržaj"
+		},
+		"dataLink": "Podaci i izvori"
+	},
+	"PrivacyHr": {
+		"metaTitle": "Zaštita osobnih podataka (Hrvatska) · Apercura",
+		"metaDescription": "Podaci koje obrađuju hrvatske stranice Apercure: izvori, svrhe, pravne osnove, procjena legitimnog interesa, rokovi čuvanja, primatelji i Vaša prava, uključujući prigovor (članci 13., 14. i 21. Opće uredbe o zaštiti podataka).",
+		"title": "Zaštita osobnih podataka",
+		"lead": "Koje podatke obrađuju hrvatske stranice Apercure, odakle potječu, zašto, koliko dugo i tko ih obrađuje te kako ostvariti svoja prava na temelju Opće uredbe o zaštiti podataka (GDPR) i Zakona o provedbi Opće uredbe o zaštiti podataka (Narodne novine, br. 42/18).",
+		"sections": {
+			"controller": {
+				"heading": "Tko je odgovoran",
+				"body": [
+					"Upravitelj naveden u impresumu voditelj je obrade za imenik, korisničke račune liječnika, preuzimanja stranica i zahtjeve poslane putem stranice."
+				]
+			},
+			"directory": {
+				"heading": "Imenik: podaci o liječnicima",
+				"body": [
+					"Podaci: ime i prezime liječnika kako ih objavljuju HZZO-ovi popisi ugovorenih doktora (prilagođena su samo velika slova), šifra koju HZZO dodjeljuje liječniku (šifra doktora), djelatnost popisa (opća/obiteljska medicina, zdravstvena zaštita predškolske djece, zdravstvena zaštita žena, dentalna zdravstvena zaštita) i ordinacija koju popis navodi: dom zdravlja ili koncesionar koji ima ugovor te adresa ordinacije (naselje, ulica i kućni broj, grad ili općina). Stranica je smještena u naselje adrese, ne na samu zgradu. Liječnik koji preuzme svoju stranicu može dodati predstavljanje, jezike, fotografiju i radno vrijeme.",
+					"Nikada se ne pohranjuju ni ne prikazuju, iako ih popisi objavljuju: broj osiguranih osoba koje su izabrale liječnika, nalazi li se ordinacija u domu zdravlja, u zakupu ili u vlastitom prostoru, je li ordinacija u javnom ili privatnom vlasništvu te HZZO-ov područni ured. Popisi ne navode broj telefona, e-poštu ni kućnu adresu, a o spolu liječnika ništa se ne bilježi. Tim koji popisi navode bez liječnika ne navodi se.",
+					"Identifikator: šifra koju HZZO dodjeljuje svakom liječniku (šifra doktora), na kraju adrese stranice.",
+					"Svrha: omogućiti javnosti da pronađe liječnika kojeg može izabrati u primarnoj zdravstvenoj zaštiti i mjesto gdje taj liječnik radi. Pravna osnova: legitimni interesi (članak 6. stavak 1. točka (f) Opće uredbe o zaštiti podataka), procijenjeni u nastavku.",
+					"Čuvanje: sve dok se liječnik nalazi na HZZO-ovim popisima. Stranica nestaje nakon dvaju tjednih ažuriranja u kojima liječnik više nije naveden; stranica uklonjena nakon prigovora nikada se više ne objavljuje.",
+					"Informiranje: podaci ne potječu od samih liječnika (članak 14. Opće uredbe o zaštiti podataka). Pisanje svakome od njih zahtijevalo bi nerazmjeran napor (članak 14. stavak 5. točka (b)); ova obavijest, stranica s podacima i obavijest na svakoj stranici čine te informacije javno dostupnima."
+				]
+			},
+			"sources": {
+				"heading": "Izvori",
+				"body": [
+					"Svaka stranica izrađena je iz popisa doktora ugovorenih u primarnoj zdravstvenoj zaštiti koje Hrvatski zavod za zdravstveno osiguranje (HZZO) objavljuje na svojim mrežnim stranicama i koje HZZO dopušta svakome ponovno uporabiti, uključujući u komercijalne svrhe, na temelju svoje Otvorene dozvole za ponovnu uporabu informacija, pod uvjetom da se navede izvor i označe izmjene. Mjesta potječu iz GeoNamesa, pod licencijom CC BY 4.0. Svaki se izvor ponovno uporabljuje uz svoj navod:"
+				]
+			},
+			"balancing": {
+				"heading": "Procjena legitimnog interesa",
+				"body": [
+					"Interes: svaka osigurana osoba u Hrvatskoj bira liječnika u primarnoj zdravstvenoj zaštiti (liječnika opće medicine, pedijatra za dijete predškolske dobi, ginekologa i doktora dentalne medicine) i treba znati koji liječnici imaju ugovor s HZZO-om i gdje rade: tu potrebu HZZO već zadovoljava objavljivanjem ovih popisa na svojim mrežnim stranicama, kako bi ih svatko mogao ponovno uporabiti.",
+					"Nužnost: prikazuju se samo profesionalni podaci s popisa, podaci koje ordinacija ionako javno objavljuje; ništa o privatnom životu, bez ocjena i bez recenzija. Polja koja stranici nisu potrebna, poput broja osiguranih osoba ili vrste prostora, izostavljena su.",
+					"Zaštitne mjere: neutralan redoslijed, bez oglasa, smještaj u naselje umjesto točne oznake na karti, prigovor kojim se stranica odmah skriva i sprječava njezin povratak, ispravci na izvoru te stranice koje prate svako ažuriranje popisa.",
+					"Očekivanja: liječnik koji ima ugovor s HZZO-om već je imenom, zajedno sa svojom ordinacijom i njezinom adresom, naveden na HZZO-ovim javnim popisima; imenik koji ponavlja te podatke može se očekivati. Odvagujući ove elemente, prevladava interes javnosti, a svaki liječnik može uložiti prigovor bez navođenja razloga."
+				]
+			},
+			"accounts": {
+				"heading": "Korisnički računi liječnika i preuzimanja stranica",
+				"body": [
+					"Podaci: adresa e-pošte, ime, lozinka (pohranjena u obliku sažetka), drugi faktor autentifikacije, dokumenti poslani za preuzimanje stranice (na primjer licenca Hrvatske liječničke komore ili Hrvatske komore dentalne medicine, ili potvrda doma zdravlja ili ordinacije) i članovi tima.",
+					"Svrhe: upravljanje računom i provjera da stranicu preuzima pravi liječnik; dokumente provjerava administrator. Pravne osnove: izvršavanje uvjeta korištenja (članak 6. stavak 1. točka (b)) i legitimni interesi osiguravanja usluge (članak 6. stavak 1. točka (f)).",
+					"Čuvanje: račun se čuva dok se ne izbriše; dokazni dokumenti, šifrirani, brišu se 30 dana nakon odluke."
+				]
+			},
+			"requests": {
+				"heading": "Prijave pogrešaka, prigovori i zahtjevi za kontakt",
+				"body": [
+					"Podaci: poruka, adresa e-pošte za kontakt ako je navedena i stranica na koju se odnosi; za zahtjev „To sam ja” i ime i broj telefona. Slobodni tekst je šifriran.",
+					"Svrhe: ispravljanje pogrešaka, primjena prigovora i pomoć liječniku koji svoju stranicu ne može preuzeti putem interneta. Pravne osnove: legitimni interesi (članak 6. stavak 1. točka (f)) i pravo na prigovor (članak 21.).",
+					"Čuvanje: prijava se briše 6 mjeseci nakon zatvaranja, odbijeni prigovor godinu dana nakon odluke, zahtjev za kontakt 12 mjeseci nakon posljednje razmjene poruka. Nakon potvrde prigovora, ili kada nositelj preuzete stranice ukloni stranicu, stranica i podaci o osobi odmah se brišu, uključujući prigovor; čuva se samo zapis o uklanjanju (identifikator stranice, država, razlog, tko ga je zabilježio i kada), kako se stranica nikada ponovno ne bi objavila. Nositelj koji ukloni svoju stranicu zadržava, samo u svojem računu i nikada javno, ime, zanimanje i identifikator prikazane u svom prostoru te svoje preuzimanje, sve dok se račun ne izbriše."
+				]
+			},
+			"technical": {
+				"heading": "Tehnički podaci i kolačići",
+				"body": [
+					"Postavljaju se samo kolačići nužni za rad usluge: sesija prijavljenih liječnika i odabrani jezik. Nema kolačića za oglašavanje ni za mjerenje posjećenosti, nema alata za praćenje.",
+					"Radi ograničavanja zlouporabe IP adrese se prije brojenja pretvaraju funkcijom s ključem i nikada se ne pohranjuju kao takve; sesije liječnika bilježe skraćenu IP adresu. Pregledi preuzetih stranica broje se bez kolačića ili identifikatora i vidi ih samo nositelj stranice."
+				]
+			},
+			"recipients": {
+				"heading": "Primatelji i izvršitelji obrade",
+				"body": [
+					"Podaci se ne prodaju niti iznajmljuju i nikada se ne koriste za oglašavanje. Primaju ih samo tim upravitelja i izvršitelji obrade navedeni u nastavku, svaki za svoj dio, na temelju ugovora koji ispunjava zahtjeve članka 28. Opće uredbe o zaštiti podataka. Karte se učitavaju s poslužitelja pločica, koji prima IP adresu posjetitelja kao i svaka mrežna stranica."
+				]
+			},
+			"transfers": {
+				"heading": "Prijenosi izvan Europske unije",
+				"body": [
+					"Imenik je smješten u Europskom gospodarskom prostoru. Podaci se izvan Europske unije i Europskog gospodarskog prostora prenose samo uz zaštitne mjere iz poglavlja V. Opće uredbe o zaštiti podataka (odluka o primjerenosti ili standardne ugovorne klauzule). Svaka promjena izvršitelja obrade najavit će se ovdje prije nego što stupi na snagu."
+				]
+			},
+			"automated": {
+				"heading": "Automatizirane odluke",
+				"body": [
+					"Nijedna odluka o Vama ne donosi se isključivo automatiziranim putem. O preuzimanju stranice odlučuje osoba koja čita priložene dokumente."
+				]
+			},
+			"rights": {
+				"heading": "Vaša prava",
+				"body": [
+					"Možete zatražiti pristup svojim podacima, njihov ispravak ili brisanje, ograničenje obrade, primitak u prenosivom obliku te uložiti prigovor na obradu. Pišite na adresu u nastavku; odgovor ćete dobiti u roku od mjesec dana.",
+					"Možete podnijeti i pritužbu hrvatskom nadzornom tijelu, Agenciji za zaštitu osobnih podataka (AZOP): Selska cesta 136, 10000 Zagreb, azop@azop.hr, www.azop.hr, ili nadzornom tijelu države Europske unije u kojoj živite ili radite."
+				]
+			},
+			"objection": {
+				"heading": "Prigovor na stranicu (članak 21. Opće uredbe o zaštiti podataka)",
+				"body": [
+					"Liječnik u bilo kojem trenutku može uložiti prigovor na objavu svoje stranice, bez navođenja razloga. Ako stranica nije preuzeta, dovoljan je obrazac: stranica se skriva čim zahtjev stigne, briše se nakon kratke provjere i ažuriranja popisa nikada je više ne objavljuju. Ako je preuzeta, njezin je nositelj uklanja u svom prostoru."
+				]
+			},
+			"changes": {
+				"heading": "Izmjene ove obavijesti",
+				"body": [
+					"Ova je obavijest nacrt. Pregledat će je pravnik kvalificiran u Hrvatskoj i službenik za zaštitu podataka; svaka je inačica datirana."
+				]
+			}
+		},
+		"fields": {
+			"controller": "Voditelj obrade",
+			"address": "Adresa",
+			"email": "Kontakt za zahtjeve",
+			"dpo": "Službenik za zaštitu podataka",
+			"effectiveDate": "Datum stupanja na snagu",
+			"hostingProvider": "Pružatelj usluge smještaja (izvršitelj obrade)",
+			"smtp": "Slanje e-pošte (izvršitelj obrade)"
+		},
+		"objectLink": "Kako uložiti prigovor na stranicu",
+		"authorityLink": "Podnesite pritužbu Agenciji za zaštitu osobnih podataka"
+	},
+	"TermsHr": {
+		"metaTitle": "Uvjeti korištenja (Hrvatska) · Apercura",
+		"metaDescription": "Uvjeti korištenja hrvatskih stranica Apercure: besplatan, činjeničan imenik liječnika koji imaju ugovor s Hrvatskim zavodom za zdravstveno osiguranje u primarnoj zdravstvenoj zaštiti, iz njegovih javnih popisa, bez naručivanja putem interneta.",
+		"title": "Uvjeti korištenja",
+		"lead": "Pravila korištenja hrvatskih stranica Apercure, jednako za javnost i za liječnike.",
+		"sections": {
+			"service": {
+				"heading": "Usluga",
+				"body": [
+					"Apercura besplatno navodi liječnike koje Hrvatski zavod za zdravstveno osiguranje (HZZO) navodi kao ugovorene u primarnoj zdravstvenoj zaštiti: opća/obiteljska medicina, zdravstvena zaštita predškolske djece, zdravstvena zaštita žena i dentalna zdravstvena zaštita. Riječ je samo o imeniku: putem Apercure u Hrvatskoj ne naručuje se nijedan termin, a liječnik se bira u ordinaciji. Uslugom upravlja upravitelj naveden u impresumu.",
+					"Za korištenje imenika nije potreban korisnički račun. Korištenjem stranice prihvaćate ove uvjete."
+				]
+			},
+			"content": {
+				"heading": "Što stranice sadrže",
+				"body": [
+					"Stranice prikazuju činjenične podatke iz HZZO-ovih javnih popisa, neutralnim redoslijedom, bez ocjena, recenzija, oglasa i plaćenog isticanja.",
+					"Podaci mogu biti nepotpuni ili zastarjeli: provjerite ih u ordinaciji. Svaka stranica navodi kako prijaviti pogrešku."
+				]
+			},
+			"health": {
+				"heading": "Nije liječnički savjet",
+				"body": [
+					"Apercura ne daje liječničke savjete i nije hitna služba. U hitnom slučaju nazovite 112 ili hitnu medicinsku pomoć na 194."
+				]
+			},
+			"practitioners": {
+				"heading": "Za liječnike",
+				"body": [
+					"Preuzimanje stranice je besplatno. Zahtijeva dokument koji dokazuje da je podnositelj liječnik sa stranice, a provjerava ga administrator prije nego što se stranica preda.",
+					"Nositelj stranice odgovoran je za podatke koje dodaje. Oni moraju ostati činjenični, točni i ažurni te poštovati pravila Hrvatske liječničke komore ili Hrvatske komore dentalne medicine o obavješćivanju javnosti: samo stručno točni podaci, bez obećanja rezultata, bez usporedbe s drugim liječnicima, bez svjedočanstava, bez cijena i bez promidžbe lijekova ili proizvoda."
+				]
+			},
+			"removal": {
+				"heading": "Uklanjanje stranice",
+				"body": [
+					"Liječnik u bilo kojem trenutku može zatražiti uklanjanje svoje stranice: stranica s podacima objašnjava kako. Preuzetu stranicu može ukloniti samo njezin nositelj."
+				]
+			},
+			"liability": {
+				"heading": "Odgovornost",
+				"body": [
+					"Upravitelj čini sve što može kako bi usluga bila dostupna i točna, ali to ne može jamčiti. Ne odgovara za podatke koje liječnici dodaju na svoje stranice. Ta će se ograničenja precizirati tijekom pravnog pregleda."
+				]
+			},
+			"ip": {
+				"heading": "Kod i podaci",
+				"body": [
+					"Izvorni kod objavljen je pod licencom AGPL-3.0. Podaci imenika ponovno se uporabljuju na temelju HZZO-ove Otvorene dozvole i licencije Creative Commons Imenovanje 4.0 međunarodna (CC BY 4.0)."
+				]
+			},
+			"law": {
+				"heading": "Mjerodavno pravo i sporovi",
+				"body": [
+					"Mjerodavno pravo i nadležni sudovi precizirat će se tijekom pravnog pregleda; obvezna pravila o zaštiti potrošača države prebivališta uvijek se primjenjuju. U slučaju spora najprije pišite na adresu za kontakt kako biste potražili sporazumno rješenje."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Upravitelj",
+			"effectiveDate": "Datum stupanja na snagu",
+			"contact": "Kontakt"
+		}
+	},
+	"AccessibilityHr": {
+		"metaTitle": "Pristupačnost (Hrvatska) · Apercura",
+		"metaDescription": "Pristupačnost hrvatskih stranica Apercure: cilj WCAG 2.2 AA, što je provjereno, što preostaje i kako prijaviti problem.",
+		"title": "Pristupačnost",
+		"lead": "Apercura je osmišljena za sve, uključujući starije i slabovidne osobe. Ova izjava navodi stanje hrvatskih stranica.",
+		"sections": {
+			"scope": {
+				"heading": "Područje primjene",
+				"body": [
+					"Zakon o pristupačnosti mrežnih stranica i programskih rješenja za pokretne uređaje tijela javnog sektora obvezuje tijela javnog sektora, a Apercura to nije. Propisi kojima se prenosi Europski akt o pristupačnosti obuhvaćaju usluge koje navode kada su gospodarska djelatnost, kao što su elektronička trgovina, bankarske usluge za potrošače i putnički prijevoz: ne i besplatan informativni imenik koji ništa ne prodaje i ništa ne naručuje. Ova je izjava stoga dobrovoljna, a njezin upravitelj na svakoj stranici teži istoj razini: WCAG 2.2, razina AA."
+				]
+			},
+			"status": {
+				"heading": "Stanje stranice",
+				"body": [
+					"Hrvatske stranice dijele kod i testove francuskih stranica. Stranica djelomično ispunjava WCAG 2.2 AA: to se temelji na samoprocjeni i automatiziranim testovima, a još ne na potpunoj reviziji, koja je u tijeku."
+				]
+			},
+			"tests": {
+				"heading": "Što je provjereno",
+				"list": [
+					"Automatizirane provjere axe-core (pravila WCAG 2.0, 2.1 i 2.2, razine A i AA) na svakoj vrsti stranice, pri svakom izdanju.",
+					"Kretanje samo tipkovnicom, s vidljivim fokusom.",
+					"Osnovni tekst od najmanje 18 px, ciljevi od najmanje 44 px, ništa što se oslanja samo na boju, bez vodoravnog pomicanja pri 390 px."
+				]
+			},
+			"pending": {
+				"heading": "Što još treba provjeriti",
+				"list": [
+					"Ručna provjera čitačima zaslona VoiceOver i NVDA, na hrvatskom.",
+					"Potpuna revizija prema WCAG 2.2 AA na uzorku stranica."
+				]
+			},
+			"feedback": {
+				"heading": "Prijavite problem",
+				"body": [
+					"Ako je neku stranicu ili funkciju teško koristiti, pišite na adresu u nastavku: navedite o kojoj je stranici riječ i što Vas je spriječilo. Odgovaramo u roku od mjesec dana i, prema potrebi, dajemo Vam informacije u drugom obliku."
+				]
+			}
+		},
+		"fields": {
+			"contact": "Kontakt",
+			"date": "Datum ove izjave"
+		}
+	},
+	"DataHr": {
+		"metaTitle": "Podaci i izvori (Hrvatska) · Apercura",
+		"metaDescription": "Odakle potječu hrvatske stranice Apercure: HZZO-ovi popisi ugovorenih doktora uz njegovu Otvorenu dozvolu i GeoNames pod licencijom CC BY 4.0, datumi ažuriranja, što stranica prikazuje te kako ispraviti ili ukloniti stranicu.",
+		"title": "Podaci i izvori",
+		"lead": "Svaka hrvatska stranica izrađena je iz javnih podataka koje njihovi izdavači dopuštaju svakome ponovno uporabiti. Ovdje je navedeno odakle potječu, uz koju licenciju i navod, što je izmijenjeno, kada su ažurirani, što stranica prikazuje i što nikada ne čuva te kako ispraviti ili ukloniti stranicu.",
+		"status": {
+			"heading": "Posljednje ažuriranje",
+			"body": "HZZO svoje popise ugovorenih doktora ažurira svaki mjesec; imenik ih provjerava svaki tjedan. Stranica se mijenja samo kada se njezini podaci promijene na popisima.",
+			"importedAt": "Posljednji uvoz",
+			"checkedAt": "Posljednja provjera izvora",
+			"listDate": "Podaci HZZO-ovih popisa",
+			"notImported": "Hrvatski imenik još nije uvezen na ovu stranicu.",
+			"notImportedValue": "Još nije uvezeno"
+		},
+		"sources": {
+			"heading": "Izvori",
+			"body": "HZZO na temelju svoje Otvorene dozvole svakome dopušta ponovnu uporabu informacija sa svojih mrežnih stranica, uključujući u komercijalne svrhe, pod uvjetom da se navede izvor s datumom i adresom informacije i da se svaka izmjena označi. GeoNames objavljuje svoje podatke pod licencijom Creative Commons Imenovanje 4.0 međunarodna (CC BY 4.0). Svaki je navod u nastavku otisnut doslovno.",
+			"caption": "Izvori podataka hrvatskog imenika",
+			"columns": {
+				"source": "Izvor",
+				"use": "Upotreba",
+				"licence": "Licencija i navod",
+				"frequency": "Ažuriranje"
+			},
+			"items": {
+				"hr-hzzo-opca": {
+					"use": "Liječnici opće/obiteljske medicine: imena, HZZO-ove šifre doktora, ordinacije i adrese njihovih ordinacija",
+					"frequency": "Svaki mjesec, HZZO"
+				},
+				"hr-hzzo-ped": {
+					"use": "Liječnici u zdravstvenoj zaštiti predškolske djece: imena, HZZO-ove šifre doktora, ordinacije i adrese njihovih ordinacija",
+					"frequency": "Svaki mjesec, HZZO"
+				},
+				"hr-hzzo-gin": {
+					"use": "Liječnici u zdravstvenoj zaštiti žena: imena, HZZO-ove šifre doktora, ordinacije i adrese njihovih ordinacija",
+					"frequency": "Svaki mjesec, HZZO"
+				},
+				"hr-hzzo-dent": {
+					"use": "Doktori dentalne medicine: imena, HZZO-ove šifre doktora, ordinacije i adrese njihovih ordinacija",
+					"frequency": "Svaki mjesec, HZZO"
+				},
+				"hr-geonames": {
+					"use": "Županije, gradovi i općine, gradske četvrti Zagreba i naselja, s njihovim središtima i poštanskim brojevima",
+					"frequency": "Neprekidno, GeoNames"
+				},
+				"map": {
+					"name": "Podaci karte",
+					"publisher": "Suradnici OpenStreetMapa, pločice OpenFreeMap",
+					"use": "Karte na stranicama",
+					"frequency": "Neprekidno"
+				}
+			},
+			"openLicence": "Otvorena dozvola (HZZO)",
+			"ccBy": "CC BY 4.0",
+			"odbl": "ODbL",
+			"changesHeading": "Što je izmijenjeno",
+			"changes": "HZZO-ovi popisi ponovno se uporabljuju uz ove izmjene: imena, ordinacije i ulice, koje su na popisima napisane velikim slovima, pišu se uobičajenim velikim i malim slovima; svaka je ordinacija pomoću GeoNamesa smještena u svoj grad ili općinu i u svoje naselje; liječnici s četiriju popisa okupljeni su u jedan imenik, jedna stranica po liječniku; timovi koje popisi navode bez liječnika izostavljeni su; stupci koji stranici nisu potrebni nikada se ne čitaju.",
+			"licenceTerms": "HZZO-ova Otvorena dozvola za ponovnu uporabu informacija"
+		},
+		"coverage": {
+			"heading": "Navedeni liječnici",
+			"body": [
+				"Stranica se izrađuje za svakog liječnika navedenog na četirima HZZO-ovim popisima doktora ugovorenih u primarnoj zdravstvenoj zaštiti, u djelatnosti svojeg popisa.",
+				"Nisu navedeni: specijalisti u izvanbolničkoj zaštiti, bolnice, ljekarne, zdravstvena njega u kući, laboratoriji, medicinske sestre i druga zdravstvena zanimanja, koje HZZO objavljuje na drugim popisima, kao ni timovi koje popisi navode bez liječnika. Liječnik koji nije naveden ipak može zatražiti vlastitu stranicu."
+			],
+			"kindsLabel": "Navedeni (HZZO-ov popis)",
+			"kinds": {
+				"HR_FAMILY_DOCTOR": "Liječnici opće/obiteljske medicine",
+				"HR_PAEDIATRICIAN": "Liječnici u zdravstvenoj zaštiti predškolske djece",
+				"HR_GYNAECOLOGIST": "Liječnici u zdravstvenoj zaštiti žena",
+				"HR_DENTIST": "Doktori dentalne medicine (dentalna zdravstvena zaštita)"
+			}
+		},
+		"pages": {
+			"heading": "Što stranica prikazuje",
+			"body": [
+				"Stranica je liječnik, imenovan kako ga HZZO objavljuje (prilagođena su samo velika slova), s HZZO-ovom šifrom doktora i djelatnošću svojeg popisa. Prikazuje ordinaciju koja ima ugovor (dom zdravlja ili koncesionar), adresu ordinacije (ulica i kućni broj, naselje, grad ili općina) i datum HZZO-ova popisa. Stranica je smještena u naselje svoje adrese, prema GeoNamesu: nema oznake na karti, a udaljenosti su približne.",
+				"Nikada se ne učitavaju u imenik niti pohranjuju, iako ih popisi objavljuju:"
+			],
+			"list": [
+				"broj osiguranih osoba koje su izabrale liječnika;",
+				"nalazi li se ordinacija u domu zdravlja, u zakupu ili u vlastitom prostoru;",
+				"je li ordinacija u javnom ili privatnom vlasništvu;",
+				"HZZO-ov područni ured;",
+				"adrese e-pošte, kućne adrese i spol. Popisi ne navode broj telefona."
+			]
+		},
+		"chamber": {
+			"heading": "Registri komora ne koriste se",
+			"body": [
+				"Hrvatska liječnička komora i Hrvatska komora dentalne medicine vode registre liječnika i doktora dentalne medicine. Oni se nikada ne čitaju, ne kopiraju niti koriste za dopunu stranice: svaka stranica potječe isključivo iz HZZO-ovih popisa."
+			]
+		},
+		"identifiers": {
+			"heading": "Identifikatori",
+			"body": [
+				"Adresa svake stranice završava šifrom koju HZZO dodjeljuje liječniku (šifra doktora), iza slova hr, tako da se stranica može pronaći i usporediti s popisima:"
+			],
+			"list": [
+				"/hr/lijecnik/ana-horvat-hr0123456: HZZO-ova šifra doktora 0123456.",
+				"Šifre domova zdravlja i koncesionara označavaju njihove ordinacije na stranici, nikada samu stranicu."
+			]
+		},
+		"correct": {
+			"heading": "Ispravite pogrešku",
+			"body": [
+				"Stranice ponavljaju HZZO-ove popise: trajni ispravak provodi se na izvoru, a stranica ga preuzima pri sljedećem uvozu.",
+				"Za sve ostalo upotrijebite obrazac: provjeravamo svaku prijavu."
+			],
+			"list": [
+				"Ime, ordinacija, adresa: dom zdravlja ili koncesionar prijavljuje promjenu HZZO-u, koji ažurira svoje popise.",
+				"Predstavljanje, jezici, fotografija, radno vrijeme: dodaje ih liječnik kada preuzme svoju stranicu."
+			],
+			"formTitle": "Prijavite pogrešku",
+			"formBody": "Navedite adresu stranice i što nije točno."
+		},
+		"remove": {
+			"heading": "Uklonite stranicu",
+			"body": [
+				"Liječnik u bilo kojem trenutku može uložiti prigovor na objavu svoje stranice, bez navođenja razloga (članak 21. Opće uredbe o zaštiti podataka). Nepreuzeta stranica skriva se čim zahtjev stigne i briše nakon kratke provjere; nikada se ne vraća ažuriranjima popisa. Preuzetu stranicu uklanja njezin nositelj, u svom prostoru."
+			],
+			"formTitle": "Zatražite uklanjanje stranice",
+			"formBody": "Navedite adresu stranice i adresu e-pošte na koju Vam možemo odgovoriti."
+		}
+	}
+}

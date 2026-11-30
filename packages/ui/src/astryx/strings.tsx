@@ -5,7 +5,7 @@ import { createContext, type ReactNode, useMemo } from "react";
 /**
  * The words Astryx's components say themselves ("Close", "Loading", "Clear {label}"), in the
  * page's language: a flat map of its message ids (`@astryx.dialog.close`) to ICU messages, from
- * the app's own catalogs. Astryx ships no Estonian, Lithuanian, Latvian or Slovenian, and leaves
+ * the app's own catalogs. Astryx ships no Estonian, Lithuanian, Latvian, Slovenian or Croatian, and leaves
  * some ids in English in every language; the catalogs cover them all.
  *
  * Kept apart from the components so the provider costs a page nothing but this context.

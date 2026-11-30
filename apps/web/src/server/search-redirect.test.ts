@@ -111,6 +111,10 @@ const PLACES: Record<MarketCountry, PlaceSuggestion[]> = {
 		place(60, "Ljubljana", "ljubljana", "osrednjeslovenska"),
 		place(61, "Maribor", "maribor", "podravska"),
 	],
+	HR: [
+		place(95, "Split", "split", "splitsko-dalmatinska"),
+		place(96, "Rijeka", "rijeka", "primorsko-goranska"),
+	],
 	CY: [
 		place(80, "Λεμεσός", "lemesos", "eparchia-lemesou", "5000"),
 		place(81, "Στρόβολος", "strovolos", "eparchia-lefkosias", "1012"),
@@ -183,6 +187,8 @@ const LANDINGS = new Set([
 	"zobozdravnik@Ljubljana",
 	"druzinski-zdravnik@Ljubljana",
 	"druzinski-zdravnik@Maribor",
+	"dentalna-medicina@Split",
+	"obiteljska-medicina@Rijeka",
 	"farmakeia@Λεμεσός",
 	"farmakeia@Στρόβολος",
 	"kentra-ygeias@Στρόβολος",
@@ -935,6 +941,17 @@ describe("a search for a European place outside the open markets", () => {
 		expect(await search("sl-SI", { quoi: "zobar", ou: "Celje" })).toBeNull();
 	});
 
+	it("never says Croatia is not covered: its places move the search to /hr, the care carried over", async () => {
+		expect(await search("fr", { quoi: "dentiste", ou: "Split" })).toEqual(
+			listing("hr-HR", "dentalna-medicina", "splitsko-dalmatinska", "split"),
+		);
+		expect(await search("en-GB", { quoi: "GP", ou: "Rijeka" })).toEqual(
+			listing("hr-HR", "obiteljska-medicina", "primorsko-goranska", "rijeka"),
+		);
+		// A Croatian city the places do not know: Croatia's search says so, not this page.
+		expect(await search("hr-HR", { quoi: "zubar", ou: "Osijek" })).toBeNull();
+	});
+
 	it("never says Malta is not covered: its localities move the search to /mt, in English", async () => {
 		expect(await search("fr", { ou: "Valletta" })).toEqual(searchPage("en-MT", { ou: "Valletta" }));
 		expect(await search("en-GB", { quoi: "pharmacy", ou: "Sliema" })).toEqual(
@@ -1024,6 +1041,9 @@ describe("a search for an open country by name", () => {
 		expect(await search("fr", { quoi: "dentiste", ou: "Slovénie" })).toEqual(
 			searchPage("sl-SI", { quoi: listingLabel("zobozdravnik", "sl-SI") ?? "" }),
 		);
+		// Croatia is open since #245: "Croatie", "Hrvatska" lead to /hr.
+		expect(await search("fr", { ou: "Croatie" })).toEqual({ href: "/", locale: "hr-HR" });
+		expect(await search("en-GB", { ou: "Hrvatska" })).toEqual({ href: "/", locale: "hr-HR" });
 		// Malta is open: "Malta", "Malte" lead to /mt, and pharmacies to its hub.
 		expect(await search("fr", { ou: "Malte" })).toEqual({ href: "/", locale: "en-MT" });
 		expect(await search("en-GB", { ou: "Malta" })).toEqual({ href: "/", locale: "en-MT" });

@@ -10,6 +10,7 @@ import { spainLegal } from "./es";
 import { finlandLegal } from "./fi";
 import { franceLegal } from "./fr";
 import { unitedKingdomLegal } from "./gb";
+import { croatiaLegal } from "./hr";
 import { irelandLegal } from "./ie";
 import { italyLegal } from "./it";
 import { lithuaniaLegal } from "./lt";
@@ -44,4 +45,5 @@ export const LEGAL_MARKETS: Readonly<Record<MarketCountry, MarketLegal>> = {
 	LV: latviaLegal,
 	SE: swedenLegal,
 	MT: maltaLegal,
+	HR: croatiaLegal,
 };

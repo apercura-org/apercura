@@ -55,8 +55,9 @@ describe.skipIf(!url)("places by postcode and across markets (database)", () => 
 		await place("FR", "33063", "Bordeaux", ["33000", "33100"]);
 		await place("FR", "75056", "Paris", ["75008"]);
 		await place("FR", "69123", "Lyon", ["01100"]);
-		// Their own postcode lists: Slovenia, Cyprus, Switzerland.
+		// Their own postcode lists: Slovenia, Croatia, Cyprus, Switzerland.
 		await place("SI", "202", "Ormož", ["2270"]);
+		await place("HR", "3193935", "Križevci", ["48260"]);
 		await place("CY", "5281", "Paralimni", ["5281"]);
 		await place("CH", "261", "Zürich", ["8001"]);
 		// Markets whose places carry none: their places of care's postcodes.
@@ -90,7 +91,7 @@ describe.skipIf(!url)("places by postcode and across markets (database)", () => 
 				'Synthetic ' || translate(md5(g::text), '0123456789', 'ghijklmnop'),
 				'synthetic-place-' || g, '{}'
 			FROM unnest(ARRAY['FR','AT','GB','CZ','ES','IT','DE','CH','EE','PL','NO','IE','FI','LT',
-				'SI','CY','LV','SE','MT']) AS c(code)
+				'SI','CY','LV','SE','MT','HR']) AS c(code)
 			CROSS JOIN generate_series(1, 1500) AS g
 		`;
 		await sql`ANALYZE directory.places`;
@@ -145,6 +146,7 @@ describe.skipIf(!url)("places by postcode and across markets (database)", () => 
 		["IE", "D02 X285", ["Dublin"]],
 		["IE", "D02", ["Dublin"]],
 		["MT", "MSD 1000", ["Msida"]],
+		["HR", "48260", ["Križevci"]],
 	];
 	for (const [country, typed, names] of POSTCODES) {
 		it(`finds “${typed}” in ${country}, in the search and its suggestions alike`, async () => {

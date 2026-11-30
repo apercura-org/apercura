@@ -8,6 +8,7 @@ import {
 	allEsTaxonomySlugs,
 	allFiTaxonomySlugs,
 	allGbListingSlugs,
+	allHrListingSlugs,
 	allIeListingSlugs,
 	allItListingSlugs,
 	allListingSlugs,
@@ -53,6 +54,7 @@ const MARKET_SLUGS: Readonly<Record<MarketCountry, ReadonlySet<string>>> = {
 	// Sweden names its kinds of facility by keys of their own too (`oppenvardsapotek`, `vardcentral`).
 	SE: allSeTaxonomySlugs(),
 	MT: allMtListingSlugs(),
+	HR: allHrListingSlugs(),
 };
 
 /** The `taxonomy` groups keyed by listing or profession slug. */

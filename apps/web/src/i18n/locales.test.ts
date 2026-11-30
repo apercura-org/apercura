@@ -8,6 +8,7 @@ import {
 	ES_RESERVED_SEGMENTS,
 	FI_RESERVED_SEGMENTS,
 	GB_RESERVED_SEGMENTS,
+	HR_RESERVED_SEGMENTS,
 	IE_RESERVED_SEGMENTS,
 	IT_RESERVED_SEGMENTS,
 	isAtListingSlug,
@@ -19,6 +20,7 @@ import {
 	isEsListingSlug,
 	isFiListingSlug,
 	isGbListingSlug,
+	isHrListingSlug,
 	isIeListingSlug,
 	isItListingSlug,
 	isListingSlug,
@@ -65,6 +67,7 @@ import { getPathname } from "./navigation";
 import { localePath } from "./paths";
 import {
 	type AppPathname,
+	CROATIAN_SEGMENTS,
 	CYPRIOT_SEGMENTS,
 	CZECH_SEGMENTS,
 	ESTONIAN_SEGMENTS,
@@ -107,6 +110,7 @@ const TRANSLATIONS = LOCALES.filter(
 		locale !== "lv-LV" &&
 		locale !== "sv-SE" &&
 		locale !== "en-MT" &&
+		locale !== "hr-HR" &&
 		marketOf(locale) !== "CH",
 );
 
@@ -148,6 +152,7 @@ describe("locale configuration", () => {
 			"lv-LV",
 			"sv-SE",
 			"en-MT",
+			"hr-HR",
 		]);
 		expect(routing.locales).toEqual(LOCALES);
 		expect(routing.defaultLocale).toBe("fr");
@@ -178,6 +183,7 @@ describe("locale configuration", () => {
 			"lv-LV": "/lv",
 			"sv-SE": "/se",
 			"en-MT": "/mt",
+			"hr-HR": "/hr",
 		});
 		expect(LOCALE_SEGMENTS).toEqual([
 			"fr",
@@ -205,6 +211,7 @@ describe("locale configuration", () => {
 			"lv",
 			"se",
 			"mt",
+			"hr",
 		]);
 		expect(LOCALE_MARKETS).toEqual({
 			fr: "FR",
@@ -232,6 +239,7 @@ describe("locale configuration", () => {
 			"lv-LV": "LV",
 			"sv-SE": "SE",
 			"en-MT": "MT",
+			"hr-HR": "HR",
 		});
 		expect(CATALOG_LANGUAGES["de-AT"]).toBe("de");
 		expect(CATALOG_LANGUAGES["lv-LV"]).toBe("lv");
@@ -272,6 +280,10 @@ describe("locale configuration", () => {
 		expect(CATALOG_LANGUAGES["en-MT"]).toBe("en");
 		expect(MARKET_LOCALES.MT).toBe("en-MT");
 		expect(marketLanguages("MT")).toEqual(["en-MT"]);
+		// Croatia: the English catalog with the Croatian texts on top, as Slovenia's.
+		expect(CATALOG_LANGUAGES["hr-HR"]).toBe("hr");
+		expect(MARKET_LOCALES.HR).toBe("hr-HR");
+		expect(marketLanguages("HR")).toEqual(["hr-HR"]);
 		for (const locale of LOCALES) {
 			expect(marketOf(locale), locale).toBe(LOCALE_MARKETS[locale]);
 			expect(locale.split("-")[0], locale).toBe(CATALOG_LANGUAGES[locale]);
@@ -326,6 +338,7 @@ describe("locale configuration", () => {
 			"lv-LV": "lv-LV",
 			"sv-SE": "sv-SE",
 			"en-MT": "en-MT",
+			"hr-HR": "hr-HR",
 		});
 		expect(OG_LOCALES).toEqual({
 			fr: "fr_FR",
@@ -353,6 +366,7 @@ describe("locale configuration", () => {
 			"lv-LV": "lv_LV",
 			"sv-SE": "sv_SE",
 			"en-MT": "en_MT",
+			"hr-HR": "hr_HR",
 		});
 		for (const locale of LOCALES) {
 			expect(Intl.DateTimeFormat.supportedLocalesOf([LOCALE_TAGS[locale]])).toEqual([
@@ -394,6 +408,7 @@ describe("locale configuration", () => {
 			"lv-LV",
 			"sv-SE",
 			"en-MT",
+			"hr-HR",
 		]);
 		expect(HREFLANGS).toEqual({
 			fr: "fr-FR",
@@ -417,6 +432,7 @@ describe("locale configuration", () => {
 			"lv-LV": "lv-LV",
 			"sv-SE": "sv-SE",
 			"en-MT": "en-MT",
+			"hr-HR": "hr-HR",
 		});
 		expect(routing.alternateLinks).toBe(false);
 		expect(robotsFor("fr", true)).toEqual({ index: true, follow: true });
@@ -442,6 +458,7 @@ describe("locale configuration", () => {
 		expect(robotsFor("lv-LV", true)).toEqual({ index: true, follow: true });
 		expect(robotsFor("sv-SE", true)).toEqual({ index: true, follow: true });
 		expect(robotsFor("en-MT", true)).toEqual({ index: true, follow: true });
+		expect(robotsFor("hr-HR", true)).toEqual({ index: true, follow: true });
 		for (const locale of TRANSLATIONS) {
 			expect(robotsFor(locale, true)).toEqual({ index: false, follow: true });
 		}
@@ -842,6 +859,37 @@ describe("locale configuration", () => {
 		expect(localePath("el-CY", "/[specialite]", { specialite: "farmakeia" })).toBe("/cy/farmakeia");
 	});
 
+	it("translates into Croatian only segments reserved in Croatia, a doctor under /lijecnik", () => {
+		for (const croatian of Object.values(CROATIAN_SEGMENTS)) {
+			expect(isHrListingSlug(croatian), croatian).toBe(false);
+		}
+		const firsts = Object.values(routing.pathnames)
+			.filter((entry) => typeof entry !== "string")
+			.map((entry) => entry["hr-HR"].split("/")[1] ?? "")
+			.filter((first) => first && !first.startsWith("["));
+		for (const first of firsts) expect(HR_RESERVED_SEGMENTS as readonly string[]).toContain(first);
+		const doctor = { slug: "ana-primjer-hr9990001" };
+		expect(localePath("hr-HR", "/praticien/[slug]", doctor)).toBe(
+			"/hr/lijecnik/ana-primjer-hr9990001",
+		);
+		expect(localePath("hr-HR", "/praticien/[slug]/retrait", doctor)).toBe(
+			"/hr/lijecnik/ana-primjer-hr9990001/uklanjanje",
+		);
+		expect(localePath("hr-HR", "/praticien/[slug]/signaler", doctor)).toBe(
+			"/hr/lijecnik/ana-primjer-hr9990001/prijava",
+		);
+		expect(localePath("hr-HR", "/annuaire")).toBe("/hr/imenik");
+		expect(localePath("hr-HR", "/recherche")).toBe("/hr/trazilica");
+		expect(localePath("hr-HR", "/mentions-legales")).toBe("/hr/impresum");
+		expect(localePath("hr-HR", "/confidentialite")).toBe("/hr/zastita-osobnih-podataka");
+		expect(localePath("hr-HR", "/conditions")).toBe("/hr/uvjeti-koristenja");
+		expect(localePath("hr-HR", "/accessibilite")).toBe("/hr/pristupacnost");
+		expect(localePath("hr-HR", "/donnees")).toBe("/hr/podaci");
+		expect(localePath("hr-HR", "/[specialite]", { specialite: "dentalna-medicina" })).toBe(
+			"/hr/dentalna-medicina",
+		);
+	});
+
 	it("translates into Slovenian only segments reserved in Slovenia, a doctor under /zdravnik", () => {
 		for (const slovenian of Object.values(SLOVENIAN_SEGMENTS)) {
 			expect(isSiListingSlug(slovenian), slovenian).toBe(false);
@@ -1073,6 +1121,7 @@ describe("the markets a search can move to", () => {
 			"LV",
 			"SE",
 			"MT",
+			"HR",
 		]);
 		expect(MARKET_COUNTRIES.map(marketSegment)).toEqual([
 			"fr",
@@ -1094,6 +1143,7 @@ describe("the markets a search can move to", () => {
 			"lv",
 			"se",
 			"mt",
+			"hr",
 		]);
 		for (const country of MARKET_COUNTRIES) {
 			expect(marketOfSegment(marketSegment(country))).toBe(country);

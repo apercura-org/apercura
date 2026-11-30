@@ -370,6 +370,9 @@ test.describe("a place of another market", () => {
 			"/mt/community-pharmacies/southern-harbour/valletta",
 		],
 		["/fr/recherche?ou=Malte", "/mt"],
+		// Croatia: "dentiste" on /fr for Split; Croatia by name, its home.
+		["/fr/recherche?quoi=dentiste&ou=Split", "/hr/dentalna-medicina/splitsko-dalmatinska/split"],
+		["/fr/recherche?ou=Croatie", "/hr"],
 		// Spain by name: its home, never "not covered yet".
 		["/fr/recherche?ou=Espagne", "/es"],
 		["/es/buscar?quoi=dentista&ou=Paris", "/fr-es/chirurgien-dentiste/75-paris"],
@@ -509,6 +512,7 @@ test.describe("the country searched", () => {
 			"Lettonie",
 			"Suède",
 			"Malte",
+			"Croatie",
 		]);
 		await country.selectOption({ label: "Royaume-Uni" });
 		// The places suggested are the UK's.
@@ -535,6 +539,8 @@ test.describe("the country searched", () => {
 		await expect(page.getByRole("combobox", { name: "Land" })).toHaveValue("fr");
 		await page.goto("/si/iskanje");
 		await expect(page.getByRole("combobox", { name: "Država" })).toHaveValue("si");
+		await page.goto("/hr/trazilica");
+		await expect(page.getByRole("combobox", { name: "Država" })).toHaveValue("hr");
 		// Switzerland, in each of its languages: one market, `ch`.
 		await page.goto("/ch/suche");
 		await expect(page.getByRole("combobox", { name: "Land" })).toHaveValue("ch");

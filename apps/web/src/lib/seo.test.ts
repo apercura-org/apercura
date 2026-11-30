@@ -146,6 +146,7 @@ describe("hreflang of the homes", () => {
 			"lv-LV": "https://apercura.org/lv",
 			"sv-SE": "https://apercura.org/se",
 			"en-MT": "https://apercura.org/mt",
+			"hr-HR": "https://apercura.org/hr",
 			"x-default": "https://apercura.org/",
 		});
 	});
@@ -180,6 +181,7 @@ describe("hreflang of the institutional pages", () => {
 			"lv-LV": "https://apercura.org/lv/par-projektu",
 			"sv-SE": "https://apercura.org/se/om",
 			"en-MT": "https://apercura.org/mt/about",
+			"hr-HR": "https://apercura.org/hr/o-projektu",
 		});
 	});
 

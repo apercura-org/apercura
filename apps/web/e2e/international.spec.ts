@@ -67,6 +67,10 @@ test.describe("the international home", () => {
 		const slovenia = countries.getByRole("link", { name: "Apercura Slovenia" });
 		await expect(slovenia).toHaveAttribute("href", "/si");
 		await expect(slovenia).toHaveAttribute("hreflang", "sl-SI");
+		// Croatia, open in Croatian at /hr.
+		const croatia = countries.getByRole("link", { name: "Apercura Croatia" });
+		await expect(croatia).toHaveAttribute("href", "/hr");
+		await expect(croatia).toHaveAttribute("hreflang", "hr-HR");
 		const cyprus = countries.getByRole("link", { name: "Apercura Cyprus" });
 		await expect(cyprus).toHaveAttribute("href", "/cy");
 		await expect(cyprus).toHaveAttribute("hreflang", "el-CY");

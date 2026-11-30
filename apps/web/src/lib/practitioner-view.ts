@@ -155,12 +155,13 @@ export function addressLines(
 			[site.addressComplement ?? site.placeName, site.postcode].filter(Boolean).join(", "),
 		].filter((line): line is string => Boolean(line?.trim()));
 	}
-	// A Slovenian address's town line is its post office (`3211 Škofja vas`), not the municipality.
+	// A Slovenian address's town line is its post office (`3211 Škofja vas`), not the municipality;
+	// a Croatian one its settlement (`Veliki Zdenci`), not the town or municipality it is in.
 	const town = LOCALITY_FIRST.has(country)
 		? cardTownLine(site.postcode, site.placeName, country)
 		: townLine(
 				site.postcode,
-				country === "SI" ? (site.locality ?? site.placeName) : site.placeName,
+				country === "SI" || country === "HR" ? (site.locality ?? site.placeName) : site.placeName,
 				country,
 			);
 	return [

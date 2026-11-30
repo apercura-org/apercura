@@ -118,6 +118,7 @@ test("the country menu, beside the language menu, moves to another market's home
 		"Lettland",
 		"Schweden",
 		"Malta",
+		"Kroatien",
 	]);
 	await expect(countries.getByRole("link", { name: "Frankreich" })).toHaveAttribute(
 		"aria-current",
@@ -159,6 +160,8 @@ test("the country menu, beside the language menu, moves to another market's home
 	await expect(countries.getByRole("link", { name: "Schweden" })).toHaveAttribute("href", "/se");
 	// Malta in English, its one language for now.
 	await expect(countries.getByRole("link", { name: "Malta" })).toHaveAttribute("href", "/mt");
+	// Croatia in Croatian, its only language.
+	await expect(countries.getByRole("link", { name: "Kroatien" })).toHaveAttribute("href", "/hr");
 	await countries.getByRole("link", { name: "Österreich" }).click();
 	await expect(page).toHaveURL(/\/at$/);
 	await expect(page.locator("html")).toHaveAttribute("lang", "de-AT");
@@ -226,6 +229,7 @@ test("Latvia's pages offer the country menu in Latvian, and no language menu", a
 		"Latvija",
 		"Zviedrija",
 		"Malta",
+		"Horvātija",
 	]);
 	await expect(countries.getByRole("link", { name: "Latvija" })).toHaveAttribute(
 		"aria-current",

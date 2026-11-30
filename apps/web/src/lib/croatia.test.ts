@@ -1,0 +1,184 @@
+import { describe, expect, it } from "vitest";
+import { inEveryLanguage, sitemapCountryOf } from "~/server/queries/sitemap-sql";
+import {
+	listingLabel,
+	resolveListing,
+	suggestListings,
+	translateSearchTerm,
+} from "./listing-index";
+import {
+	croatianAttribution,
+	croatianDate,
+	croatianSourcesOf,
+	HZZO_CHANGES,
+	openDataSourcesOf,
+	professionSlugOf,
+} from "./market";
+import { isDepartmentSlug } from "./places";
+import {
+	displayId,
+	marketSegmentOf,
+	parseAnyPractitionerKey,
+	parsePractitionerKey,
+} from "./practitioner-key";
+import { marketRef, parsePractitionerRef, practitionerRefOf } from "./practitioner-ref";
+import { addressLines, cardTownLine } from "./practitioner-view";
+import { MARKET_STATIC_PATHS, marketPagePath } from "./sitemap-xml";
+import { medicalSpecialtiesOf, practitionerNodes } from "./structured-data";
+
+/*
+ * What the Croatian pages (`/hr`, #245) read: a doctor's key and reference, an address written
+ * with its settlement, HZZO's credit with the date of its list and its address, the search's
+ * words, the sitemaps.
+ */
+
+const HZZO_PAGE =
+	"https://hzzo.hr/zdravstvena-zastita/zdravstvena-zastita-pokrivena-obveznim-zdravstvenim-osiguranjem/ugovoreni";
+
+describe("a Croatian doctor's key", () => {
+	it("is HZZO's doctor code after `hr`, leading zeros kept, read in Croatia only", () => {
+		const key = {
+			country: "HR",
+			idScheme: "HR-HZZO",
+			nationalId: "0185671",
+			namePart: "milan-buric",
+		};
+		expect(parsePractitionerKey("hr-HR", "milan-buric-hr0185671")).toEqual(key);
+		expect(parsePractitionerKey("hr-HR", "milan-buric-0185671")).toBeNull();
+		expect(parsePractitionerKey("hr-HR", "milan-buric-hr185671")).toBeNull();
+		expect(parsePractitionerKey("hr-HR", "miran-kolar-si7774")).toBeNull();
+		expect(parsePractitionerKey("sl-SI", "milan-buric-hr0185671")).toBeNull();
+		expect(parsePractitionerKey("de-AT", "milan-buric-hr0185671")).toBeNull();
+		expect(parseAnyPractitionerKey("milan-buric-hr0185671")).toEqual(key);
+		expect(marketSegmentOf("HR", "milan-buric-hr0185671")).toBe("milan-buric-hr0185671");
+		expect(displayId({ idScheme: "HR-HZZO", nationalId: "0185671" })).toBe("0185671");
+	});
+
+	it("reads as a reference alone, or at the end of a page address, never as another market's", () => {
+		const ref = { country: "HR", idScheme: "HR-HZZO", nationalId: "0185671" };
+		expect(parsePractitionerRef("hr0185671")).toEqual(ref);
+		expect(parsePractitionerRef(" HR0185671 ")).toEqual(ref);
+		expect(parsePractitionerRef("https://apercura.org/hr/lijecnik/milan-buric-hr0185671")).toEqual(
+			ref,
+		);
+		expect(practitionerRefOf(ref)).toBe("hr0185671");
+		expect(marketRef("hr0185671", "HR")).toBe("hr0185671");
+		expect(parsePractitionerRef("si7774")?.country).toBe("SI");
+		expect(parsePractitionerRef("w7983")?.country).toBe("AT");
+	});
+});
+
+describe("a Croatian practice's address", () => {
+	const site = {
+		addressLine: "Ulica Antuna Mihanovića 8",
+		addressComplement: null,
+		postcode: null,
+		placeName: "Grubišno Polje",
+		locality: "Veliki Zdenci",
+	};
+
+	it("is written with its settlement, not the town or municipality it is in", () => {
+		expect(addressLines(site, "HR")).toEqual(["Ulica Antuna Mihanovića 8", "Veliki Zdenci"]);
+		expect(addressLines({ ...site, postcode: "43293" }, "HR")).toEqual([
+			"Ulica Antuna Mihanovića 8",
+			"43293 Veliki Zdenci",
+		]);
+		expect(addressLines({ ...site, locality: undefined }, "HR")).toEqual([
+			"Ulica Antuna Mihanovića 8",
+			"Grubišno Polje",
+		]);
+		expect(cardTownLine("21000", "Split", "HR")).toBe("21000 Split");
+	});
+
+	it("is in a county, whose slug is a department's", () => {
+		expect(isDepartmentSlug("splitsko-dalmatinska", "HR")).toBe(true);
+		expect(isDepartmentSlug("grad-zagreb", "HR")).toBe(true);
+		expect(isDepartmentSlug("17", "HR")).toBe(false);
+	});
+});
+
+describe("HZZO's credit", () => {
+	it("is the sentence of its open licence, with the date of the newest list and its address", () => {
+		expect(croatianDate("2026-11-03")).toMatch(/^0?3\. 11\. 2026\.$/);
+		expect(croatianAttribution("hr-hzzo-opca", "2026-11-03")).toBe(
+			`Sadrži informacije tijela javne vlasti u skladu s Otvorenom dozvolom, ${croatianDate("2026-11-03")}, ${HZZO_PAGE} (${HZZO_CHANGES})`,
+		);
+		expect(croatianAttribution("hr-hzzo-opca", null)).toBe(
+			`Sadrži informacije tijela javne vlasti u skladu s Otvorenom dozvolom, ${HZZO_PAGE} (${HZZO_CHANGES})`,
+		);
+		const sources = croatianSourcesOf(["hr-hzzo-opca", "hr-hzzo-dent", "hr-hzzo-opca"], {
+			"hr-hzzo-opca": "2026-11-03",
+			"hr-hzzo-dent": "2026-11-12",
+		});
+		expect(sources).toHaveLength(2);
+		expect(sources[0]?.attribution).toContain(croatianDate("2026-11-12"));
+		expect(sources[1]?.attribution).toContain("GeoNames");
+		expect(croatianSourcesOf(["owner"])).toEqual([]);
+		expect(openDataSourcesOf("HR", [{ source: "hr-hzzo-gin" }], null, { dates: {} })).toHaveLength(
+			2,
+		);
+		expect(professionSlugOf("HR_DENTIST")).toBe("dentalna-medicina");
+	});
+});
+
+describe("Croatia's search words and pages", () => {
+	it("resolve in Croatia only, and carry another market's search over", () => {
+		expect(suggestListings("zubar", "hr-HR").map((entry) => entry.slug)).toEqual([
+			"dentalna-medicina",
+		]);
+		expect(resolveListing("pedijatar", "HR")).toBe("pedijatrija");
+		expect(resolveListing("Pedijatri", "AT")).toBeNull();
+		expect(translateSearchTerm("dentiste", "FR", "HR")).toEqual({
+			kind: "listing",
+			slug: "dentalna-medicina",
+		});
+		expect(translateSearchTerm("pharmacie", "FR", "HR")).toEqual({ kind: "unlisted" });
+		expect(listingLabel("ginekologija", "hr-HR")).toBeTruthy();
+	});
+
+	it("print doctors as physicians and dentists, with their field", () => {
+		expect(medicalSpecialtiesOf("pedijatrija")).toEqual(["https://schema.org/Pediatric"]);
+		const node = (professionCode: string) =>
+			practitionerNodes({
+				url: "https://apercura.org/hr/lijecnik/ana-primjer-hr9990001",
+				professionCode,
+				rpps: "9990001",
+				idScheme: "HR-HZZO",
+				country: "HR",
+				name: "Ana Primjer",
+				givenName: "Ana",
+				familyName: "Primjer",
+				honorificPrefix: null,
+				occupation: "Obiteljska medicina",
+				listingSlug: "obiteljska-medicina",
+				languages: [],
+				photoUrl: null,
+				website: null,
+				places: [],
+				bookingUrl: null,
+			})[0] as { "@type": string };
+		expect(node("HR_FAMILY_DOCTOR")["@type"]).toBe("IndividualPhysician");
+		expect(node("HR_PAEDIATRICIAN")["@type"]).toBe("IndividualPhysician");
+		expect(node("HR_GYNAECOLOGIST")["@type"]).toBe("IndividualPhysician");
+		expect(node("HR_DENTIST")["@type"]).toBe("Dentist");
+	});
+
+	it("have sitemaps of their own under /hr, with Croatian route segments", () => {
+		expect(marketPagePath("hr", "/")).toBe("/hr");
+		expect(marketPagePath("hr", "/praticien/ana-primjer-hr9990001")).toBe(
+			"/hr/lijecnik/ana-primjer-hr9990001",
+		);
+		expect(marketPagePath("hr", "/annuaire/splitsko-dalmatinska")).toBe(
+			"/hr/imenik/splitsko-dalmatinska",
+		);
+		expect(marketPagePath("hr", "/dentalna-medicina/splitsko-dalmatinska/split")).toBe(
+			"/hr/dentalna-medicina/splitsko-dalmatinska/split",
+		);
+		expect(marketPagePath("hr", "/mentions-legales")).toBe("/hr/impresum");
+		expect(MARKET_STATIC_PATHS.hr).toContain("/accessibilite");
+		expect(MARKET_STATIC_PATHS.hr).not.toContain("/pro");
+		expect(sitemapCountryOf("hr")).toBe("HR");
+		const chunk = { market: "hr", kind: "praticiens", chunk: 0, lastmod: "2026-11-30", urls: 3 };
+		expect(inEveryLanguage([chunk as never]).map((item) => item.market)).toEqual(["hr"]);
+	});
+});

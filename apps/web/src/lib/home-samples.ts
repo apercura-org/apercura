@@ -3,11 +3,11 @@ import { type Locale, type MarketCountry, marketOf } from "~/i18n/locales";
 /*
  * The fictitious pages a market's home shows: the specimen page and the sample stamps of the
  * opening. Each market shows what its directory lists, in its own language: practitioners in
- * France, Austria and Slovenia (their doctors) and Czechia (practices under a doctor's name, a
+ * France, Austria, Slovenia and Croatia (their doctors) and Czechia (practices under a doctor's name, a
  * pharmacy); practices, facilities, pharmacies or hospitals in the UK, Spain, Italy, Germany,
  * Switzerland, Estonia, Poland, Ireland, Finland, Cyprus, Sweden and Malta, licensed institutions in Lithuania. The names
  * and addresses say plainly that they are examples ("Exemple", "Muster", "Example", "Ejemplo",
- * "Esempio", "Příklad", "Näidis", "Przykład", "Esimerkki", "Pavyzdys", "Primer", "Zgled", "Παράδειγμα", "Exempel"), never a
+ * "Esempio", "Příklad", "Näidis", "Przykład", "Esimerkki", "Pavyzdys", "Primer", "Zgled", "Primjer", "Παράδειγμα", "Exempel"), never a
  * real person, practice or place of care; the identifiers are shaped like the market's but
  * synthetic.
  *
@@ -174,6 +174,34 @@ const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH">, HomeSamples>> = {
 			gender: "other",
 			address: "Zgledna ulica 8, 3000 Celje",
 			identifier: "99003",
+			status: "claimed",
+		},
+	],
+	// Croatia: HZZO's contracted doctors, each named as its list names them (synthetic seven-digit
+	// codes, as HZZO numbers its doctors).
+	HR: [
+		{
+			name: "Ana Primjer",
+			listing: "obiteljska-medicina",
+			gender: "other",
+			address: "Primjerna ulica 12, 10000 Zagreb",
+			identifier: "9990001",
+			status: "unclaimed",
+		},
+		{
+			name: "Marko Uzorak",
+			listing: "dentalna-medicina",
+			gender: "other",
+			address: "Uzorna cesta 3, 21000 Split",
+			identifier: "9990002",
+			status: "verified",
+		},
+		{
+			name: "Ivana Primjerić",
+			listing: "ginekologija",
+			gender: "other",
+			address: "Ogledna ulica 8, 31000 Osijek",
+			identifier: "9990003",
 			status: "claimed",
 		},
 	],

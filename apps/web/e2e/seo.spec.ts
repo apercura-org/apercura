@@ -17,6 +17,8 @@ import { parse } from "./seo-html";
 
 const OWNER = { rpps: "19999991383", slug: "ines-essaibm-19999991383" };
 const BOOKABLE = BOOKING_PRACTITIONERS.direct.slug;
+/** A Croatian family doctor of the synthetic fixtures (packages/etl/fixtures/hr). */
+const HR_DOCTOR = "/hr/lijecnik/ana-primjer-hr5550001";
 
 type Expected = {
 	path: string;
@@ -48,7 +50,8 @@ type Expected = {
 		| "el-CY"
 		| "lv-LV"
 		| "sv-SE"
-		| "en-MT";
+		| "en-MT"
+		| "hr-HR";
 	/** The homes (`/fr` and the international `/`) print hreflang `fr-FR` and `x-default`. */
 	hreflang?: true;
 	/**
@@ -312,6 +315,20 @@ const PAGES: Expected[] = [
 		robots: "index, follow",
 		types: ["WebPage", "BreadcrumbList", "IndividualPhysician", "MedicalClinic"],
 		lang: "sl-SI",
+	},
+	// Croatia, indexed in Croatian: its home in the homes' cluster, a doctor as a physician.
+	{
+		path: "/hr",
+		robots: "index, follow",
+		types: ["WebPage", "WebSite", "Organization"],
+		lang: "hr-HR",
+		hreflang: true,
+	},
+	{
+		path: HR_DOCTOR,
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "IndividualPhysician", "MedicalClinic"],
+		lang: "hr-HR",
 	},
 	// Switzerland, indexed in German, French and Italian: each home in the homes' cluster, every
 	// other page with its two other languages.
@@ -623,6 +640,7 @@ const OG_LOCALES = {
 	"lv-LV": "lv_LV",
 	"sv-SE": "sv_SE",
 	"en-MT": "en_MT",
+	"hr-HR": "hr_HR",
 } as const;
 
 const FORBIDDEN_KEYS = ["aggregateRating", "review", "reviews", "ratingValue"];
@@ -738,7 +756,7 @@ for (const expected of PAGES) {
 			}));
 		if (expected.hreflang) {
 			// The homes of the open markets (Switzerland's three) and the international one.
-			expect(alternates).toHaveLength(22);
+			expect(alternates).toHaveLength(23);
 			expect(alternates).toEqual(
 				expect.arrayContaining([
 					{ rel: "alternate", hreflang: "fr-FR", href: `${origin}/fr` },
@@ -762,13 +780,14 @@ for (const expected of PAGES) {
 					{ rel: "alternate", hreflang: "lv-LV", href: `${origin}/lv` },
 					{ rel: "alternate", hreflang: "sv-SE", href: `${origin}/se` },
 					{ rel: "alternate", hreflang: "en-MT", href: `${origin}/mt` },
+					{ rel: "alternate", hreflang: "hr-HR", href: `${origin}/hr` },
 					{ rel: "alternate", hreflang: "x-default", href: origin },
 				]),
 			);
 		} else if (expected.everyMarket) {
 			// The same page under every open market's segment (Switzerland's three), its own URL
 			// included, and no x-default: the page has no international version.
-			expect(alternates).toHaveLength(21);
+			expect(alternates).toHaveLength(22);
 			expect(alternates).toContainEqual({
 				rel: "alternate",
 				hreflang: expected.lang ?? "fr-FR",
@@ -893,7 +912,9 @@ for (const expected of PAGES) {
 																				? "SE"
 																				: expected.path.startsWith("/mt")
 																					? "MT"
-																					: "FR",
+																					: expected.path.startsWith("/hr")
+																						? "HR"
+																						: "FR",
 			);
 			expect(address?.addressLocality ?? address?.postalCode, node["@id"]).toBeTruthy();
 		}
@@ -943,7 +964,9 @@ for (const expected of PAGES) {
 																								? `${origin}/se`
 																								: lang === "en-MT"
 																									? `${origin}/mt`
-																									: `${origin}/fr-${lang}`;
+																									: lang === "hr-HR"
+																										? `${origin}/hr`
+																										: `${origin}/fr-${lang}`;
 			expect(items[0]?.item).toBe(home);
 			items.forEach((item, index) => {
 				expect(item.position).toBe(index + 1);
