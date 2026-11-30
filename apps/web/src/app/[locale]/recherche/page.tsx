@@ -2,6 +2,7 @@ import { parseSearchQuery, type SearchQuery } from "@apercura/core";
 import { type EuropeanCountry, europeanPlaceOf } from "@apercura/core/geo";
 import { buttonClass, EmptyState } from "@apercura/ui";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HomeSearch } from "~/components/home-search";
@@ -38,6 +39,7 @@ import {
 	isOpenMarket,
 	namedEuropeanPlace,
 	placesOfQuery,
+	SEARCH_CHECKED_HEADER,
 	searchRedirect,
 } from "~/server/search-redirect";
 
@@ -112,7 +114,10 @@ async function run(
 	chosen: MarketCountry | null,
 ): Promise<Outcome> {
 	const country = marketOf(locale);
-	const target = await searchRedirect(query, page, locale, chosen);
+	// The proxy has already looked this query up and found no page for it: never twice (#255).
+	// A client-side navigation the proxy did not see is looked up here.
+	const checked = (await headers()).get(SEARCH_CHECKED_HEADER) === "1";
+	const target = checked ? null : await searchRedirect(query, page, locale, chosen);
 	if (target) redirect(target);
 	if (query.rpps && country === "FR") return { kind: "rpps_missing", rpps: query.rpps };
 	const term = query.who ? resolveSearchTerm(query.who, country) : null;

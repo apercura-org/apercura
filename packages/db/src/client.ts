@@ -11,6 +11,11 @@ export type DatabaseOptions = {
 	idleTimeout?: number;
 	/** Seconds to wait for a connection before failing. */
 	connectTimeout?: number;
+	/**
+	 * Settings of every session of the pool, sent when it connects (no statement, no round trip):
+	 * `{ jit: "off" }` for the web app's lookups.
+	 */
+	settings?: Record<string, string>;
 };
 
 function connectionUrl(options: DatabaseOptions): string {
@@ -27,6 +32,7 @@ export function createSql(options: DatabaseOptions = {}) {
 		max: options.max ?? 10,
 		...(options.idleTimeout === undefined ? {} : { idle_timeout: options.idleTimeout }),
 		...(options.connectTimeout === undefined ? {} : { connect_timeout: options.connectTimeout }),
+		...(options.settings ? { connection: options.settings } : {}),
 		onnotice: () => {},
 	});
 }

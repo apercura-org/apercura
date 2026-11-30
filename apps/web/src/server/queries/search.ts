@@ -683,9 +683,12 @@ export async function matchPlacesAcross(
 	let rows: (PlaceSuggestion & { country: string })[];
 	try {
 		rows = await getSql().begin(async (tx) => {
-			await tx`SELECT set_config('statement_timeout', ${String(PLACES_ACROSS_TIMEOUT_MS)}, true)`;
-			// A probe of one index: starting parallel workers would cost more than the lookup.
-			await tx`SET LOCAL max_parallel_workers_per_gather = 0`;
+			// One statement for both settings (a round trip each before #255). A probe of one
+			// index: starting parallel workers would cost more than the lookup.
+			await tx`
+				SELECT set_config('statement_timeout', ${String(PLACES_ACROSS_TIMEOUT_MS)}, true),
+					set_config('max_parallel_workers_per_gather', '0', true)
+			`;
 			return placesNamed(tx, countries, where, departmentHint ?? null, 10 * countries.length);
 		});
 	} catch {

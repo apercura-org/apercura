@@ -21,6 +21,14 @@ import {
 	placeSiteCounts,
 	practitionerSlugByRpps,
 } from "./queries/search";
+import { timed } from "./server-timing";
+
+/**
+ * The request header the proxy gives a search page whose query it has looked up and found no
+ * page for (`searchRedirect` returned null): the page does not run the same lookups again
+ * (#255). The proxy removes any copy a client sends.
+ */
+export const SEARCH_CHECKED_HEADER = "x-apercura-search-checked";
 
 /** Where a search goes: a page, in a locale (another market's when the place is there). */
 export type SearchRedirect = { href: Href; locale: Locale };
@@ -85,12 +93,14 @@ async function likeliestPlaces(
 }
 
 async function placesIn(country: MarketCountry, query: SearchQuery): Promise<PlaceSuggestion[]> {
-	const places = await matchPlaces({
-		country,
-		where: query.where,
-		...(query.postcode ? { postcode: query.postcode } : {}),
-		...(query.departmentHint ? { departmentHint: query.departmentHint } : {}),
-	});
+	const places = await timed(query.postcode ? "postcode" : "places", () =>
+		matchPlaces({
+			country,
+			where: query.where,
+			...(query.postcode ? { postcode: query.postcode } : {}),
+			...(query.departmentHint ? { departmentHint: query.departmentHint } : {}),
+		}),
+	);
 	return likeliestPlaces(country, places, query);
 }
 
@@ -138,9 +148,11 @@ async function listingTargetOf(
 	place: PlaceSuggestion,
 	country: MarketCountry,
 ): Promise<{ target: LandingTarget; around: boolean } | null> {
-	const own = await landingTarget(listingSlug, place, country);
+	const own = await timed("listing", () => landingTarget(listingSlug, place, country));
 	if (own) return { target: own, around: false };
-	const department = await departmentLandingTarget(listingSlug, place, country);
+	const department = await timed("listing", () =>
+		departmentLandingTarget(listingSlug, place, country),
+	);
 	return department ? { target: department, around: true } : null;
 }
 
@@ -215,7 +227,9 @@ async function marketOfPlace(
 	if (query.postcode || !isPlaceNameText(query.where)) return null;
 
 	const others = MARKET_COUNTRIES.filter((country) => !first.includes(country));
-	const across = await matchPlacesAcross(others, query.where, query.departmentHint);
+	const across = await timed("across", () =>
+		matchPlacesAcross(others, query.where, query.departmentHint),
+	);
 	const markets = await Promise.all(
 		others
 			.filter((country) => across.has(country))
