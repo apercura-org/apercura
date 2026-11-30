@@ -37,6 +37,7 @@ export { formatPhoneIt, IT_POSTCODE, normalizeItPostcode, toE164It } from "./pho
 export { formatPhoneLt, LT_POSTCODE, normalizeLtPostcode, toE164Lt } from "./phone-lt";
 export { formatPhoneLv, LV_POSTCODE, normalizeLvPostcode, toE164Lv } from "./phone-lv";
 export { formatPhoneMt, MT_POSTCODE, normalizeMtPostcode, toE164Mt } from "./phone-mt";
+export { formatPhoneNl, NL_POSTCODE, normalizeNlPostcode, toE164Nl } from "./phone-nl";
 export { formatPhoneNo, NO_POSTCODE, normalizeNoPostcode, toE164No } from "./phone-no";
 export { formatPhonePl, normalizePlPostcode, PL_POSTCODE, toE164Pl } from "./phone-pl";
 export { formatPhoneSe, normalizeSePostcode, SE_POSTCODE, toE164Se } from "./phone-se";
@@ -140,6 +141,7 @@ export {
 	isValidLtSourceId,
 	isValidLvSourceId,
 	isValidMtSourceId,
+	isValidNlSourceId,
 	isValidNoOrgNumber,
 	isValidNoSourceId,
 	isValidPlSourceId,
@@ -165,10 +167,16 @@ export {
 	mtLicenceKey,
 	mtLicenceNumber,
 	mtUrlKey,
+	NL_ID_SCHEMES,
+	type NlFacilityKey,
+	type NlFacilitySegment,
+	type NlIdScheme,
 	NO_ID_SCHEMES,
 	type NoFacilityKey,
 	type NoFacilitySegment,
 	type NoIdScheme,
+	nlFacilitySlug,
+	nlUrlKey,
 	noFacilitySlug,
 	noOrgNumber,
 	noUrlKey,
@@ -201,6 +209,8 @@ export {
 	parseLvKey,
 	parseMtFacilitySegment,
 	parseMtKey,
+	parseNlFacilitySegment,
+	parseNlKey,
 	parseNoFacilitySegment,
 	parseNoKey,
 	parsePlFacilitySegment,
