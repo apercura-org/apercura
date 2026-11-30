@@ -67,10 +67,12 @@ const PRACTICE_KINDS: ReadonlySet<string> = new Set([
  * and service offices (`Tildelingskontor`, `Bestillerkontor`, `Serviceavdelinga`), a hospital's
  * patient hotel and its emergency radio network operator; and the prison health service
  * (`Fengselshelsetjenesten`, a prison's dental clinic or psychiatric outpatient clinic), which
- * only inmates reach.
+ * only inmates reach; a municipality's on-call doctor service for its nursing homes
+ * (`Sykehjemslegevakt Stavanger`), which no patient walks into, and a legevakt's car
+ * (`Skien kommune legevaktbil`, `bil` a whole word: never `Bilde-`, `Mobil`).
  */
 const NOT_CARE =
-	/holding|invest|consult|konsult|eiendom|kapital|vikar|management|rådgiv|regnskap|utleie|hovedkontor|administrasjon|administrativ|\badm\b|\bamk\b|forskning\b|noklus|kontortjenest|driftsservice|innkjøp|\bikt\b|sykehusbygg|sykehuspartner|pasientreiser|\bhemit\b|\bstab\b|prosjekt|\blager\b|vaskeri|konkursbo|avvikling|kjøkken|kantine|catering|matservice|matomsorg|tildelingskontor|tjenestekontor|søknadskontor|vedtakskontor|bestillerkontor|forvaltningsenhet|forvaltning (?:voksne|barn)|regional forvaltning|samhandlingskontor|opplæringskontor|serviceavdeling|servicefunksjon|pasienthotell|nødnett|fengsel/iu;
+	/holding|invest|consult|konsult|eiendom|kapital|vikar|management|rådgiv|regnskap|utleie|hovedkontor|administrasjon|administrativ|\badm\b|\bamk\b|forskning\b|noklus|kontortjenest|driftsservice|innkjøp|\bikt\b|sykehusbygg|sykehuspartner|pasientreiser|\bhemit\b|\bstab\b|prosjekt|\blager\b|vaskeri|konkursbo|avvikling|kjøkken|kantine|catering|matservice|matomsorg|tildelingskontor|tjenestekontor|søknadskontor|vedtakskontor|bestillerkontor|forvaltningsenhet|forvaltning (?:voksne|barn)|regional forvaltning|samhandlingskontor|opplæringskontor|serviceavdeling|servicefunksjon|pasienthotell|nødnett|fengsel|sykehjemslegevakt|legevaktbil|\bbil(?:en)?\b/iu;
 
 /**
  * A dental code's units that are no clinic: dental laboratories and denture makers

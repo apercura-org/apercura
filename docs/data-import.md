@@ -2924,7 +2924,10 @@ counts each reason):
    unit** (`Administrativ enhet`), **emergency call centre** (`AMK-sentral`),
    **research unit** (`E-helseforskning`, `Forskning og undervisning`; a street
    such as `Forskningsveien` is no research unit) or laboratory quality service
-   (`Noklus`); and an establishment the register marks as an **auxiliary unit**
+   (`Noklus`); nor a municipality's **on-call service for its nursing homes**
+   (`Sykehjemslegevakt Stavanger`: no patient walks in) or a **legevakt's car**
+   (`Skien kommune legevaktbil`, `bil` as a whole word); and an establishment the
+   register marks as an **auxiliary unit**
    (`hjelpeenhetskode`: a head office, office services, a canteen, IT, serving
    its owner's other units: `Finnmarkssykehuset HF Administrativ enhet
    Kirkenes`, `Helse Midt-Norge RHF Helseplattformen`, `Apotek 1 Gruppen
@@ -3055,17 +3058,20 @@ services, 15 allocation, service and training offices (the emergency network ope
 them), 27 units of the prison health service and 7 patient hotels. The second run that misses
 them removes their pages, which the 1% breaker blocks: approve it.
 
-**Re-measured (files of 1 December 2026, #281).** 6,027 establishments kept (6,067 before).
+**Re-measured (files of 1 December 2026, #281).** 6,025 establishments kept (6,067 before).
 Three change kind, to emergency clinic: Oslo universitetssykehus HF Oslo legevakt (was a
 hospital), Kongsvinger kommune Glåmdal interkommunal legeakt and Harstad kommune - Akutten (were
-GP offices). 40 units are left out: 8 by name (Finnmarkssykehuset's three administrative units,
-two AMK centres, two research units, Noklus) and 32 more as auxiliary units (head offices, a
+GP offices). 42 units are left out: 10 by name (Finnmarkssykehuset's three administrative units,
+two AMK centres, two research units, Noklus, Skien's legevakt car and Stavanger's on-call service
+for its nursing homes, both listed as legevakter) and 32 more as auxiliary units (head offices, a
 health trust's staff and support units, office services, canteens, allocation teams, IT, a
-laboratory). Hospitals fall from 182 to 168, emergency clinics rise from 107 to 110.
+laboratory). Hospitals fall from 182 to 168, emergency clinics rise from 107 to 108 (three more,
+two less). The second run unpublishes 42 of 6,065 indexable pages (0.69%).
 
 **Legevakter against the national register.** NKLM's list of legevakter
 (`Oversikt over legevakter i Norge`, Nasjonalt legevaktregister, 166 on 1 January 2026; no
-licence is stated, so it is read to measure and never imported) against the register's files:
+licence is stated, so it is read to measure and never imported; a request for its terms is in
+[`data-requests/no-nklm.md`](./data-requests/no-nklm.md)) against the register's files:
 89 of the 166 have a legevakt page in one of their host municipalities (87 before #281). Of the
 77 left, 57 have no establishment of their own in the register: the host municipality runs the
 legevakt from its GP office, which is listed as a GP office (`Ål kommune legekontoret`,

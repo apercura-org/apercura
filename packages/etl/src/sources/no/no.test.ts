@@ -127,6 +127,32 @@ describe("what the Norwegian import keeps", () => {
 		).toBeNull();
 	});
 
+	it("leaves out a legevakt's car and the nursing homes' on-call service, never a legevakt (#281)", () => {
+		// Real names of the register, listed as legevakter until #281.
+		for (const name of ["SYKEHJEMSLEGEVAKT STAVANGER", "SKIEN KOMMUNE LEGEVAKTBIL"]) {
+			expect(exclusionOf(candidate(name, "NO_EMERGENCY", "ORGL")), name).toBe(
+				"not-a-place-of-care",
+			);
+		}
+		expect(exclusionOf(candidate("EKSEMPEL KOMMUNE LEGEVAKT BIL", "NO_EMERGENCY", "ORGL"))).toBe(
+			"not-a-place-of-care",
+		);
+		// Real legevakter stay, and `bil` inside a word is no car.
+		for (const name of [
+			"STAVANGER LEGEVAKT AVD ARMAUER HANSENS VEI",
+			"SKIEN INTERKOMMUNALE LEGEVAKT",
+			"LEGEVAKTSENTRALEN",
+			"OSLO UNIVERSITETSSYKEHUS HF OSLO LEGEVAKT",
+			"LEGEVAKT MED HJEMMEBESØK, ONLINE OG DROPIN OSLO AS",
+		]) {
+			expect(exclusionOf(candidate(name, "NO_EMERGENCY", "ORGL")), name).toBeNull();
+		}
+		expect(
+			exclusionOf(candidate("EKSEMPEL HF BILDEDIAGNOSTIKK SYKEHUS", "NO_HOSPITAL", "SÆR")),
+		).toBeNull();
+		expect(exclusionOf(candidate("EKSEMPEL MOBIL TANNKLINIKK", "NO_DENTAL", "FYLK"))).toBeNull();
+	});
+
 	it("leaves out the register's auxiliary units unless they name a place of care (#281)", () => {
 		const auxiliary = (name: string, kind: string, ownerForm: string) => ({
 			...candidate(name, kind, ownerForm),
