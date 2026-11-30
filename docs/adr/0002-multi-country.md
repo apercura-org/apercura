@@ -805,7 +805,10 @@ specialties mapped to the market's own terms, with catalog labels under
   result to Excel: the unfiltered export (about 116 kB, updated daily) is the dataset, read as
   the page's own button reads it.
 - **Licensed is not open to the public.** Pharmacies whose name says "stängt för allmänheten" are
-  licensed but serve care homes or dose dispensing: they are left out and counted. A cell may list
+  licensed but serve care homes or dose dispensing: they are left out and counted. So are the
+  licensed pharmacies nobody walks into, which the register does not mark (#279): online,
+  dose-dispensing, veterinary and hospital pharmacies and the units that supply care, read from
+  the name or the holder's organisation number. A cell may list
   several GLNs (one truncated): the first valid one keys the page.
 - **Statistics Sweden's borders place without a geocoder.** SCB's simplified county and
   municipality borders (CC0 1.0) give the 21 counties (departments) and 290 municipalities

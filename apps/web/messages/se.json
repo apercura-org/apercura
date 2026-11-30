@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Hitta ett apotek eller en vårdcentral i Sverige",
-		"hook": "Varje apotek med tillstånd från Läkemedelsverket har redan en sida, liksom vårdcentralerna i Västra Götaland.",
+		"hook": "Varje apotek med tillstånd från Läkemedelsverket som patienter kan besöka har redan en sida, liksom vårdcentralerna i Västra Götaland.",
 		"figure": "{count, plural, one {# sida, gratis för alla.} other {# sidor, gratis för alla.}}",
 		"quickAccess": "Snabbval",
 		"specimen": {
@@ -446,7 +446,7 @@
 			"what": {
 				"heading": "Vad Apercura gör",
 				"body": [
-					"Apercura publicerar en sida för varje apotek som Läkemedelsverket har gett tillstånd att bedriva detaljhandel med läkemedel till konsument, och för varje vårdcentral i Västra Götalandsregionens Vårdval vårdcentral.",
+					"Apercura publicerar en sida för varje apotek som Läkemedelsverket har gett tillstånd att bedriva detaljhandel med läkemedel till konsument och som patienter kan besöka, och för varje vårdcentral i Västra Götalandsregionens Vårdval vårdcentral.",
 					"Patienter hittar alla verksamheter, inte bara dem som betalar en plattform. Verksamheterna kan ta över sin sida kostnadsfritt, kontrollera den och komplettera den. Apercura har ingen onlinebokning i Sverige."
 				]
 			},
@@ -1228,7 +1228,7 @@
 				"heading": "Katalogen: uppgifter om verksamheter",
 				"body": [
 					"Uppgifter: för ett apotek dess namn, besöksadress, GLN, tillstånd (Läkemedelsverkets diarienummer och den dag tillståndet började gälla) och det företag som innehar det, med organisationsnummer, så som registret publicerar dem; för en vårdcentral dess namn, adress, HSA-id och den vårdgivare som driver den, så som Västra Götalandsregionen publicerar dem. En verksamhet som tar över sin sida kan lägga till en presentation, språk, en bild och öppettider.",
-					"Sparas aldrig: en tillståndshavare vars organisationsnummer är ett personnummer, det vill säga en enskild näringsidkare, vars namn då utelämnas; de apotek som registret anger är stängda för allmänheten. Ingen av förteckningarna publicerar telefonnummer, e-postadresser eller namn på farmaceuter eller läkare.",
+					"Sparas aldrig: en tillståndshavare vars organisationsnummer är ett personnummer, det vill säga en enskild näringsidkare, vars namn då utelämnas; de apotek som registret anger är stängda för allmänheten samt e-handels-, distans-, dos-, djur- och sjukhusapotek och enheter som försörjer vården. Ingen av förteckningarna publicerar telefonnummer, e-postadresser eller namn på farmaceuter eller läkare.",
 					"Identifierare: en sida slutar med apotekets GLN eller vårdcentralens HSA-id, aldrig med någons personnummer.",
 					"Ändamål: att allmänheten ska kunna hitta ett apotek eller en vårdcentral, var den ligger och vem som driver den. Rättslig grund: berättigat intresse (dataskyddsförordningen artikel 6.1 f), bedömt nedan.",
 					"Lagringstid: så länge källan förtecknar verksamheten. En sida försvinner när källan inte längre förtecknar den; en sida som tagits bort efter en invändning publiceras aldrig igen.",
@@ -1513,14 +1513,14 @@
 				"Sidorna återger förteckningarnas uppgifter utan att förvränga dem, och använder aldrig en utgivares namn för att rekommendera Apercura."
 			],
 			"changesHeading": "Vad som behålls, och varför",
-			"changes": "Registret förtecknar varje apotek med tillstånd att sälja läkemedel till konsument. Katalogen behåller vart och ett med namn, besöksadress, kommun, GLN (det första giltiga när flera anges), tillstånd och tillståndshavare, och utelämnar de apotek som registret anger är stängda för allmänheten (”stängt för allmänheten”), som ingen patient kan besöka, samt tillståndshavare vars organisationsnummer är ett personnummer. Ett apotek placeras i sin kommun och visas vid kommunens punkt, inte vid sin adress: registret publicerar inga koordinater. En vårdcentral i Västra Götaland visas vid den punkt regionen publicerar och placeras i den kommun där punkten ligger.",
+			"changes": "Registret förtecknar varje apotek med tillstånd att sälja läkemedel till konsument. Katalogen behåller vart och ett med namn, besöksadress, kommun, GLN (det första giltiga när flera anges), tillstånd och tillståndshavare, och utelämnar de apotek som ingen patient kan besöka: de som registret anger är stängda för allmänheten (”stängt för allmänheten”) samt e-handels-, distans-, dos-, djur- och sjukhusapotek och enheter som försörjer vården, som registret inte märker ut och katalogen känner igen på namnet eller på tillståndshavaren. Den utelämnar även tillståndshavare vars organisationsnummer är ett personnummer. Ett apotek placeras i sin kommun och visas vid kommunens punkt, inte vid sin adress: registret publicerar inga koordinater. En vårdcentral i Västra Götaland visas vid den punkt regionen publicerar och placeras i den kommun där punkten ligger.",
 			"licenceLink": "Creative Commons Erkännande 4.0 (CC BY 4.0)",
 			"datasetLink": "Registret över apotek med tillstånd (lakemedelsverket.se)"
 		},
 		"coverage": {
 			"heading": "Verksamheter som ingår",
 			"body": [
-				"Sidor skapas för varje apotek med tillstånd från Läkemedelsverket, i hela Sverige, och för vårdcentralerna i de regioner som publicerar dem under en öppen licens: hittills bara Västra Götaland. Ingen annan region publicerar sina vårdcentraler under en öppen licens; de läggs till när de gör det.",
+				"Sidor skapas för varje apotek med tillstånd från Läkemedelsverket som patienter kan besöka, i hela Sverige, och för vårdcentralerna i de regioner som publicerar dem under en öppen licens: hittills bara Västra Götaland. Ingen annan region publicerar sina vårdcentraler under en öppen licens; de läggs till när de gör det.",
 				"Ingår inte: sjukhus, tandvård, fysioterapi, psykologer, barnmorskor, äldreboenden och vårdpersonal. Det finns ingen öppen nationell förteckning över dem: IVO:s vårdgivarregister, HSA-katalogen och Socialstyrelsens register över legitimerad hälso- och sjukvårdspersonal är inte öppna data.",
 				"Ett apotek placeras vid sin kommuns punkt: dess läge på kartan och dess avstånd är kommunens, aldrig adressens. En vårdcentral placeras vid sin egen punkt."
 			],

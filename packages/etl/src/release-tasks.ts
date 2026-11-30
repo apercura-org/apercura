@@ -296,4 +296,26 @@ export const RELEASE_TASKS: readonly ReleaseTask[] = [
 		reason:
 			"#275: expire the home figures and directory index of /nl, /be, /be-fr and /hr, cached empty before their first import",
 	},
+	// #279: Sweden lists only the pharmacies a patient walks into. The first run unpublishes the
+	// 37 others (2.23% of 1,662 indexable pages, measured on 1 December 2026: above the 1% breaker),
+	// the second removes them (nothing unpublished). Every download of the register differs, so an
+	// approval runs on the kept files.
+	{
+		id: "279-se-reimport-1",
+		command: "etl:se",
+		args: ["--force"],
+		reason:
+			"#279: online, dose-dispensing, veterinary and hospital pharmacies left out, first run (−37 of 1,662 indexable pages, 2.2%)",
+		markets: ["SE"],
+		approve: { maxUnpublished: 0.05, sameFiles: true },
+	},
+	{
+		id: "279-se-reimport-2",
+		command: "etl:se",
+		args: ["--force"],
+		reason: "#279: the same pharmacies removed, second run",
+		markets: ["SE"],
+		after: ["279-se-reimport-1"],
+		approve: { maxUnpublished: 0.05, sameFiles: true },
+	},
 ];

@@ -138,6 +138,8 @@ export const APOTEK_CASES = {
 	gotland: fixtureGln(10),
 	/** A municipality the boundaries do not know: quarantined, not placed. */
 	unknownMunicipality: fixtureGln(11),
+	/** An online pharmacy (`… E-handel`), at a warehouse: not listed. */
+	online: fixtureGln(13),
 } as const;
 
 /** The holder name of the sole trader, which must never be stored. */
@@ -203,6 +205,14 @@ function apotekRows(): string[][] {
 			"118 27",
 			"Stockholm",
 			APOTEK_CASES.closed,
+		),
+		row(
+			["Stockholm", "Stockholm"],
+			"Exempelapoteket E-handel",
+			"Exempellagret 3",
+			"118 28",
+			"Stockholm",
+			APOTEK_CASES.online,
 		),
 		row(
 			["Skåne", "Malmö"],

@@ -11209,7 +11209,7 @@
 				"heading": "Directory: data about facilities",
 				"body": [
 					"Data: for a pharmacy, its name, its visiting address, its GLN, its licence (the Swedish Medical Products Agency’s case number and the day it took effect) and the company that holds it, with its organisation number, as the register publishes them; for a health centre, its name, its address, its HSA-id and the care provider that runs it, as Västra Götalandsregionen publishes them. A facility that claims its page can add a presentation, languages, a photo and opening hours.",
-					"Never stored: a licence holder whose organisation number is a personal identity number (personnummer), that is a sole trader, whose name is then left out; the pharmacies the register says are closed to the public. Neither list publishes telephone numbers, e-mail addresses or the names of pharmacists or doctors.",
+					"Never stored: a licence holder whose organisation number is a personal identity number (personnummer), that is a sole trader, whose name is then left out; the pharmacies the register says are closed to the public, and the online, dose-dispensing, veterinary and hospital pharmacies and the units that supply care. Neither list publishes telephone numbers, e-mail addresses or the names of pharmacists or doctors.",
 					"Identifier: a page ends with the pharmacy’s GLN or the health centre’s HSA-id, never a person’s identity number.",
 					"Purpose: letting the public find a pharmacy or a health centre, where it is and who runs it. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
 					"Retention: as long as the source lists the facility. A page disappears when the source no longer lists it; a page removed after an objection is never published again.",
@@ -11494,14 +11494,14 @@
 				"The pages show the lists’ facts without distorting them, and never use a publisher’s name to recommend Apercura."
 			],
 			"changesHeading": "What is kept, and why",
-			"changes": "The register lists every pharmacy licensed to sell medicines to consumers. The directory keeps each one with its name, visiting address, municipality, GLN (the first valid one when several are given), licence and holder, and leaves out the pharmacies the register says are closed to the public (“stängt för allmänheten”), which no patient can visit, and the holder of a licence whose organisation number is a personal identity number. A pharmacy is placed in its municipality and shown at the municipality’s point, not at its address: the register publishes no coordinates. A health centre of Västra Götaland is shown at the point the region publishes and placed in the municipality that point lies in.",
+			"changes": "The register lists every pharmacy licensed to sell medicines to consumers. The directory keeps each one with its name, visiting address, municipality, GLN (the first valid one when several are given), licence and holder, and leaves out the pharmacies no patient can walk into: those the register says are closed to the public (“stängt för allmänheten”), and the online, dose-dispensing, veterinary and hospital pharmacies and the units that supply care, which the register does not mark and the directory recognises by their name or by the company that holds their licence. It also leaves out the holder of a licence whose organisation number is a personal identity number. A pharmacy is placed in its municipality and shown at the municipality’s point, not at its address: the register publishes no coordinates. A health centre of Västra Götaland is shown at the point the region publishes and placed in the municipality that point lies in.",
 			"licenceLink": "Creative Commons Attribution 4.0 (CC BY 4.0)",
 			"datasetLink": "The register of licensed pharmacies (lakemedelsverket.se)"
 		},
 		"coverage": {
 			"heading": "Facilities covered",
 			"body": [
-				"Pages are generated for every pharmacy licensed by the Swedish Medical Products Agency, in all of Sweden, and for the health centres of the regions that publish them under an open licence: Västra Götaland only so far. No other region publishes its health centres under an open licence; they will be added as they do.",
+				"Pages are generated for every pharmacy licensed by the Swedish Medical Products Agency that patients walk into, in all of Sweden, and for the health centres of the regions that publish them under an open licence: Västra Götaland only so far. No other region publishes its health centres under an open licence; they will be added as they do.",
 				"Not listed: hospitals, dental care, physiotherapy, psychologists, midwives, care homes and health professionals. Sweden has no open national list of them: the Health and Social Care Inspectorate’s register of care providers, the HSA directory and the National Board of Health and Welfare’s register of licensed health professionals are not open data.",
 				"A pharmacy is placed at its municipality’s point: its map position and its distance are those of the municipality, never of the address. A health centre is placed at its own point."
 			],

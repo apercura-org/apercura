@@ -11,7 +11,7 @@ import {
 } from "../../../fixtures/generate-se";
 import { checkSeSource, SE_LIMITS } from "../../guards";
 import { writeXlsxSheets } from "../../lib/xlsx";
-import { firstGln, legalPersonNumber, parseApotek } from "./apotek";
+import { firstGln, legalPersonNumber, NOT_WALK_IN_HOLDERS, notWalkIn, parseApotek } from "./apotek";
 import { placeSeList, SeLocator } from "./locate";
 import { buildSePlaceRows, parseScbBoundaries, scbShapeLink } from "./places";
 import { checkSeLicence, cleanText, excelDate, placeKey } from "./text";
@@ -67,11 +67,16 @@ describe("Läkemedelsverket's register of pharmacies", () => {
 
 	it("reads the export: closed pharmacies, repeated keys, holders and licences", async () => {
 		const result = await parseApotek(apotekWorkbook());
-		expect(result.skipped).toEqual({ "closed to the public": 1, "repeated GLN": 1 });
+		expect(result.skipped).toEqual({
+			"closed to the public": 1,
+			"online pharmacy": 1,
+			"repeated GLN": 1,
+		});
 		expect(result.quarantined.map((line) => line.reason)).toEqual(["no valid GLN"]);
 		expect(result.counters).toMatchObject({ severalGlns: 1, holdersOmitted: 1, noLicenceDate: 1 });
 		const byGln = new Map(result.rows.map((row) => [row.nationalId, row]));
 		expect(byGln.has(APOTEK_CASES.closed)).toBe(false);
+		expect(byGln.has(APOTEK_CASES.online)).toBe(false);
 		expect(byGln.get(APOTEK_CASES.stockholm)).toMatchObject({
 			idScheme: "SE-GLN",
 			professionCode: "SE_PHARMACY",
@@ -91,6 +96,66 @@ describe("Läkemedelsverket's register of pharmacies", () => {
 		expect(soleTrader?.qualifications.map((item) => item.source)).toEqual(["tillstand"]);
 		expect(JSON.stringify(result.rows)).not.toContain(SOLE_TRADER_HOLDER);
 		expect(JSON.stringify(result.rows)).not.toContain("811218");
+	});
+
+	it("leaves out, by name, the register's pharmacies nobody walks into", () => {
+		// The register's own names (30 November 2026), with a chain's holder number.
+		const chain = "556138-6532";
+		const cases: [string, ReturnType<typeof notWalkIn>][] = [
+			["VetApotek", "veterinary pharmacy"],
+			["VetApotek E-handel", "veterinary pharmacy"],
+			["Djurfarmacia Apoteket Trollet", "veterinary pharmacy"],
+			["Dosapoteket Örebro", "dose-dispensing pharmacy"],
+			["Sjukhusapoteket Malmö", "hospital pharmacy"],
+			["Sollentuna Sjukhusapotek", "hospital pharmacy"],
+			["Försörjningsenheten Staffanstorp", "supplies care"],
+			["Nationella Enheten Uppsala", "supplies care"],
+			["Kronans Apotek Enköping e-handel", "online pharmacy"],
+			["DOZ Apotek E-handel", "online pharmacy"],
+			["Apotek Hjärtat E-apotek", "online pharmacy"],
+			["e-apoteket Eskilstuna", "online pharmacy"],
+			["Distansapoteket Göteborg", "online pharmacy"],
+			["Distansapoteket Örebro Vård", "online pharmacy"],
+		];
+		for (const [name, reason] of cases)
+			expect([name, notWalkIn(name, chain)]).toEqual([name, reason]);
+	});
+
+	it("keeps the walk-in pharmacies whose names look alike", () => {
+		const walkIn = [
+			// Towns and districts: Vetlanda, Djurås, Djursholm, Djurgården.
+			"Kronans Apotek Vetlanda",
+			"Apotek Hjärtat ICA Maxi, Vetlanda",
+			"Apoteket Djurås",
+			"Kronans Apotek Djursholms Centrum",
+			"Apotek Hjärtat Djurgården, Linköping",
+			"Kronans Apotek Norra Djurgårdsstaden",
+			// A chain whose name starts with DOZ, and pharmacies in a hospital's entrance.
+			"DOZ Apotek Halmstad Jutaplatsen",
+			"Kronans Apotek Huddinge Sjukhus",
+			"Apotek Hjärtat, Skånes Universitetssjukhus, Lund",
+			"Kronans Apotek Carlanderska Sjukhuset",
+			"Apotek Hjärtat Postvägen 1, Ekshärad",
+			"Apoteket Sjöhästen",
+		];
+		for (const name of walkIn) expect([name, notWalkIn(name, "556787-2048")]).toEqual([name, null]);
+	});
+
+	it("leaves out, by holder, the companies whose every licence serves no one at the door", () => {
+		expect(notWalkIn("Apohem", "559094-8401")).toBe("online pharmacy");
+		expect(notWalkIn("Meds", "559093-4575")).toBe("online pharmacy");
+		expect(notWalkIn("Apotea Morgongåva", "556651-6489")).toBe("online pharmacy");
+		expect(notWalkIn("Medovia Sundsvall", "556633-4149")).toBe("supplies care");
+		expect(notWalkIn("ApoEx PV", "559491-7535")).toBe("supplies care");
+		expect(notWalkIn("Apotekstjänst Sverige AB", "556577-4097")).toBe("dose-dispensing pharmacy");
+		expect(notWalkIn("Apotek Swevet Sjöbo", "556621-5843")).toBe("veterinary pharmacy");
+		// A name says more than its holder; an unknown or personal holder says nothing.
+		expect(notWalkIn("Medovia Sjukhusapotek Stockholm", "556633-4149")).toBe("hospital pharmacy");
+		expect(notWalkIn("Apotea Sveavägen", null)).toBeNull();
+		expect(notWalkIn("Apoteket Ripan", "556138-6532")).toBeNull();
+		for (const number of NOT_WALK_IN_HOLDERS.keys()) {
+			expect(legalPersonNumber(number)).toBe(number);
+		}
 	});
 
 	it("refuses a filtered export and one without its columns", async () => {
