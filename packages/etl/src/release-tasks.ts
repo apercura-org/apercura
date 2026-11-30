@@ -10,6 +10,11 @@
  * - Every task must be safe wherever the image is deployed: on a self-hosted or fixture database
  *   a task that re-imports a market names it in `markets`, and is skipped when that market has no
  *   places there.
+ * - `markets` is for re-imports only, never for a market's first import. A skip is final: it is
+ *   recorded `skipped` and never looked at again, even once the market has places. A market's
+ *   opening tasks (its places, its import, its other names) therefore carry no `markets`
+ *   condition: on a database without the market they would be skipped for good, and the market
+ *   would never open (#273).
  * - `approve` only for a block the PR measured and expected, with the bound it measured.
  */
 import type { Command } from "./index";
@@ -46,7 +51,8 @@ export type ReleaseTask = {
 	reason: string;
 	/**
 	 * Markets (ISO codes) the task concerns: it runs only when at least one of them has places in
-	 * the database, and is skipped otherwise. Leave out for a task every database needs.
+	 * the database, and is skipped otherwise, for good. For re-imports only: leave out for a task
+	 * every database needs, and for a market's first import.
 	 */
 	markets?: readonly string[];
 	/** Tasks that must have succeeded first; when one of them cannot, this one is skipped. */
@@ -196,7 +202,9 @@ export const RELEASE_TASKS: readonly ReleaseTask[] = [
 		after: ["239-ie-places"],
 	},
 	// Croatia (#250, #251): the places carry the settlements and postcodes that place the new
-	// lists, then the nine lists (ETL_HR_SOURCES' default since #251).
+	// lists, then the nine lists (ETL_HR_SOURCES' default since #251). Their `markets` condition
+	// was a mistake: wherever Croatia had no places yet (production), both are skipped for good.
+	// Kept, as the list is append-only; `273-hr-*` below open Croatia.
 	{
 		id: "251-hr-places",
 		command: "etl:places",
@@ -255,5 +263,24 @@ export const RELEASE_TASKS: readonly ReleaseTask[] = [
 		args: ["--country", "be"],
 		reason: "#247: GeoNames' other names of the Belgian places (Anvers, Luik, Gand)",
 		after: ["247-be-import"],
+	},
+	// Croatia, again (#273): a new market in production, so no `markets` condition, as the
+	// Netherlands and Belgium. Where `251-hr-*` ran, these run the same imports again: the places
+	// are upserted, and an unchanged HZZO page skips the import. No `etl:place-names`: GeoNames'
+	// other names have no rule for Croatia, whose places import writes the settlements' names.
+	{
+		id: "273-hr-places",
+		command: "etl:places",
+		args: ["--country", "hr"],
+		reason:
+			"#273 (#250, #251): Croatian settlements and postcodes, which place the institutions; 251-hr-places was skipped where Croatia had no places",
+	},
+	{
+		id: "273-hr-import",
+		command: "etl:hr",
+		args: [],
+		reason:
+			"#273 (#250, #251): open /hr (HZZO's doctors and the nine lists); 251-hr-import was skipped where Croatia had no places",
+		after: ["273-hr-places"],
 	},
 ];

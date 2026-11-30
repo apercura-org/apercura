@@ -206,6 +206,55 @@ describe("the checked-in release tasks", () => {
 		expect(index("246-nl-places")).toBeLessThan(index("246-nl-place-names"));
 		expect(index("247-be-places")).toBeLessThan(index("247-be-place-names"));
 		expect(index("251-hr-places")).toBeLessThan(index("251-hr-import"));
+		expect(index("273-hr-places")).toBeLessThan(index("273-hr-import"));
+	});
+
+	// A skip is final: a market's first import with `markets` would never run where the market
+	// has no places yet (#273). Production as #264 found it: no Croatian, Dutch or Belgian places.
+	it("open a new market on a database with no places for it", async () => {
+		const opening = [
+			["etl:places", "--country", "hr"],
+			["etl:hr"],
+			["etl:places", "--country", "nl"],
+			["etl:nl"],
+			["etl:place-names", "--country", "nl"],
+			["etl:places", "--country", "be"],
+			["etl:be"],
+			["etl:place-names", "--country", "be"],
+		];
+		const older = ["FR", "AT", "PL", "NO", "FI", "LT", "EE", "IE", "SE", "LV", "CY"];
+		for (const markets of [older, []]) {
+			const db = fakeDb({ markets });
+			const { spawn, calls } = fakeSpawner();
+			const summary = await runReleaseTasks({
+				sql: db.sql,
+				tasks: RELEASE_TASKS,
+				spawn,
+				env: {},
+				log: quiet,
+			});
+			expect(summary).toMatchObject({ status: "done", pending: 0 });
+			const ran = calls.map((call) => call.argv);
+			for (const argv of opening) expect(ran).toContainEqual(argv);
+			const states = new Map(db.state.rows.map((row) => [row.taskId, row.status]));
+			for (const id of ["273-hr-places", "273-hr-import", "246-nl-import", "247-be-import"]) {
+				expect(states.get(id)).toBe("succeeded");
+			}
+			// The mistake kept for the record: skipped for good, and never run again.
+			expect(states.get("251-hr-places")).toBe("skipped");
+			expect(states.get("251-hr-import")).toBe("skipped");
+		}
+	});
+
+	it("record a skip as final: a market that gains places later does not run it again", async () => {
+		const db = fakeDb();
+		const tasks = [task("hr", { command: "etl:hr", markets: ["HR"] })];
+		await runReleaseTasks({ sql: db.sql, tasks, spawn: fakeSpawner().spawn, env: {}, log: quiet });
+		db.state.markets.add("HR");
+		const { spawn, calls } = fakeSpawner();
+		const summary = await runReleaseTasks({ sql: db.sql, tasks, spawn, env: {}, log: quiet });
+		expect(calls).toEqual([]);
+		expect(summary).toMatchObject({ status: "idle", pending: 0 });
 	});
 
 	it("rejects a duplicate id, a dependency listed after, a bound that is not a share", () => {
