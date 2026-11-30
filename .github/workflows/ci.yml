@@ -182,6 +182,7 @@ jobs:
           bun run etl:places --country hr --source-dir packages/etl/fixtures/hr
           bun run etl:hr --source-dir packages/etl/fixtures/hr --offline
       - name: Import the synthetic Dutch fixtures (places, then the lists)
+        run: |
           bun run etl:places --country nl --source-dir packages/etl/fixtures/nl
           bun run etl:nl --source-dir packages/etl/fixtures/nl --offline
       # After every market's places: the other names the search finds them by (#221).
@@ -436,6 +437,7 @@ jobs:
           bun run etl:places --country hr --source-dir packages/etl/fixtures/hr
           bun run etl:hr --source-dir packages/etl/fixtures/hr --offline --dry-run
       - name: Dry-run the Dutch import on the fixtures
+        run: |
           bun run etl:places --country nl --source-dir packages/etl/fixtures/nl
           bun run etl:nl --source-dir packages/etl/fixtures/nl --offline --dry-run
       - name: Import the other names of the Swedish places (GeoNames fixtures)

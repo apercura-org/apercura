@@ -316,6 +316,7 @@ Flags (etl:nl):
                           apothekersregister.csv, ziekenhuislocaties.xlsx, pdok.json (the location
                           server's answers) and, when the Netherlands has no places yet,
                           cbs-gebieden.json and pdok-gemeenten.json.
+
 Environment:
   DATABASE_URL_ETL (or DATABASE_URL), ETL_PROFESSIONS, ETL_ANS_URLS, ETL_AMELI_URL,
   ETL_FINESS_DATASET_URL, ETL_GEO_API_URL, ETL_GEOCODER_URL, ETL_SOURCE_DIR, ETL_WORK_DIR,
