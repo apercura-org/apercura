@@ -47,6 +47,8 @@ import {
 import { COMMANDS, type Command, USAGE } from "./index";
 import { connect } from "./lib/db";
 import { drainOutbox } from "./outbox";
+import { cliSpawner, listReleaseTasks, runReleaseTasks } from "./release-runner";
+import { RELEASE_TASKS } from "./release-tasks";
 import { runAt } from "./run-at";
 import { runBe } from "./run-be";
 import { runCh } from "./run-ch";
@@ -336,6 +338,27 @@ async function main(): Promise<number> {
 	if (!isCommand(command) || flags.has("help")) {
 		console.log(USAGE);
 		return command === undefined || flags.has("help") ? 0 : 1;
+	}
+
+	if (command === "etl:release-tasks") {
+		const sql = connect(resolveDatabaseUrl(process.env));
+		try {
+			if (flags.has("list")) {
+				console.log(JSON.stringify(await listReleaseTasks(sql, RELEASE_TASKS), null, 2));
+				return 0;
+			}
+			// Each task runs as this same entry point (`bun /app/cli/etl.js` in the image).
+			const summary = await runReleaseTasks({
+				sql,
+				tasks: RELEASE_TASKS,
+				spawn: cliSpawner(process.argv[1] ?? "packages/etl/src/cli.ts"),
+				log,
+			});
+			console.log(JSON.stringify(summary));
+			return summary.exitCode;
+		} finally {
+			await sql.end();
+		}
 	}
 
 	if (command === "etl:fr") {

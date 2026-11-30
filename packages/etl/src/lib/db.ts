@@ -17,24 +17,70 @@ export function connect(url: string): Sql {
 export const ETL_LOCK_KEY = IMPORT_LOCK_KEY;
 
 /**
+ * Environment variable through which `etl:release-tasks` hands the lock it holds to the import it
+ * starts: the backend pid of its connection that holds the lock. Internal, never set by hand.
+ */
+export const LOCK_HOLDER_ENV = "ETL_IMPORT_LOCK_HOLDER";
+
+/**
  * Takes the import's session advisory lock on a reserved connection, so two
  * imports never run at the same time. Returns a release function, or null when
  * another import holds the lock.
+ *
+ * Started by `etl:release-tasks` (`ETL_IMPORT_LOCK_HOLDER` set), an import runs under the lock its
+ * parent holds for the whole batch: it checks in `pg_locks` that this backend really holds it,
+ * and otherwise refuses as if another import held it.
  */
-export async function acquireImportLock(sql: Sql): Promise<(() => Promise<void>) | null> {
+export async function acquireImportLock(
+	sql: Sql,
+	env: NodeJS.ProcessEnv = process.env,
+): Promise<(() => Promise<void>) | null> {
+	const holder = env[LOCK_HOLDER_ENV];
+	if (holder) {
+		return (await importLockHeldBy(sql, Number(holder))) ? async () => {} : null;
+	}
+	const held = await holdImportLock(sql);
+	return held ? held.release : null;
+}
+
+/**
+ * Takes the import's lock as `acquireImportLock` does, and also returns the backend pid of the
+ * connection that holds it, for the imports `etl:release-tasks` starts under it.
+ */
+export async function holdImportLock(
+	sql: Sql,
+): Promise<{ pid: number; release: () => Promise<void> } | null> {
 	const reserved = await sql.reserve();
-	const [row] = await reserved<{ locked: boolean }[]>`
-		SELECT pg_try_advisory_lock(${ETL_LOCK_KEY}) AS locked
+	const [row] = await reserved<{ locked: boolean; pid: number }[]>`
+		SELECT pg_try_advisory_lock(${ETL_LOCK_KEY}) AS locked, pg_backend_pid() AS pid
 	`;
 	if (!row?.locked) {
 		reserved.release();
 		return null;
 	}
-	return async () => {
-		try {
-			await reserved`SELECT pg_advisory_unlock(${ETL_LOCK_KEY})`;
-		} finally {
-			reserved.release();
-		}
+	return {
+		pid: row.pid,
+		release: async () => {
+			try {
+				await reserved`SELECT pg_advisory_unlock(${ETL_LOCK_KEY})`;
+			} finally {
+				reserved.release();
+			}
+		},
 	};
+}
+
+/** Whether the backend `pid` holds the import's lock in this database (read from `pg_locks`). */
+export async function importLockHeldBy(sql: Sql, pid: number): Promise<boolean> {
+	if (!Number.isInteger(pid) || pid <= 0) return false;
+	const [row] = await sql<{ held: boolean }[]>`
+		SELECT EXISTS (
+			SELECT 1 FROM pg_locks
+			WHERE locktype = 'advisory' AND granted AND objsubid = 1 AND pid = ${pid}
+				AND database = (SELECT oid FROM pg_database WHERE datname = current_database())
+				AND classid = (${ETL_LOCK_KEY}::bigint >> 32)::oid
+				AND objid = (${ETL_LOCK_KEY}::bigint & 4294967295)::oid
+		) AS held
+	`;
+	return row?.held ?? false;
 }

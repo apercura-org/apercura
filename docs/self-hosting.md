@@ -11,7 +11,7 @@ takes a few minutes.
 | `migrate`    | Migrations, then the roles' passwords, then exits. Runs before the app at every `up`       |
 | `app`        | The web app (Next.js standalone server), one replica, published on `127.0.0.1:${APP_PORT}` |
 | `valkey`     | The app's page cache, in memory only, bounded (`CACHE_MAX_MEMORY`, 1 GB), not published    |
-| `scheduler`  | supercronic: `jobs:tick` and the cache warm-up every 5 minutes, the weekly import          |
+| `scheduler`  | supercronic: `jobs:tick`, cache warm-up (5 min), release tasks (15 min), weekly import     |
 | `etl`        | The import, on demand (`docker compose … run --rm etl`)                                    |
 | `minio`      | S3-compatible storage for photos and encrypted claim documents (not published on the host) |
 | `minio-init` | Creates the private bucket and an access key limited to it, then exits                     |
@@ -550,7 +550,7 @@ out ([data-import.md](./data-import.md#belgium)).
 The `scheduler` service runs [`docker/crontab`](../docker/crontab) with
 supercronic: `jobs:tick` every 5 minutes (expirations, reminders, the email
 outbox, next free slots, purges of patient data and claim documents, retention,
-expired rate-limit counters), the cache warm-up (below) and the weekly import. Each sub-job holds a Postgres advisory lock, so a slow run never
+expired rate-limit counters), the cache warm-up and the release tasks (below), and the weekly import. Each sub-job holds a Postgres advisory lock, so a slow run never
 overlaps the next. To run them by hand:
 
 ```sh
@@ -564,6 +564,43 @@ its own public name (no hairpin NAT), add an `extra_hosts` entry pointing the
 name to the host, e.g. `annuaire.example.org:host-gateway`, in an override file
 (`docker/compose.vps.yml` does it from `APP_HOST`, see [deploy-vps.md](./deploy-vps.md)).
 The import sends its tags straight to `http://app:3000` instead.
+
+### Release tasks
+
+Some releases need a one-off data operation once they are deployed: a forced
+re-import after a change of how a market's lists are read, a new market's
+first import, the places' other names. They are listed in
+[`packages/etl/src/release-tasks.ts`](../packages/etl/src/release-tasks.ts),
+and the scheduler runs the pending ones every 15 minutes
+(`apercura etl:release-tasks`). Each task runs once, in order, and the result
+is recorded in `directory.release_task_runs`. When nothing is pending, the run
+is one query. Your instance gets the same tasks as the project's own:
+
+- A task that re-imports a market is **skipped** when your database has no
+  places of that market. It is recorded as skipped and never runs later.
+- A task that opens a new market runs everywhere, as the scheduler's weekly
+  import of that market would a few days later.
+- An import runs with the market's `ETL_<CC>_SCHEDULE_ARGS` before the task's
+  own flags, so a narrower schedule (`--sources wien`) is kept unless the task
+  names its lists.
+
+Pending tasks run under the imports' lock. If another import holds it, the run
+changes nothing and the next run tries again. A scheduled import that starts
+while a task runs exits as it would next to any other import. A task that fails
+is retried by the next run, three attempts at most. To follow the tasks or check
+on them:
+
+```sh
+apercura-compose logs scheduler | grep -E 'Release task|"job":"release-tasks"'
+apercura-compose exec scheduler apercura etl:release-tasks --list
+```
+
+`ETL_RELEASE_TASKS=false` turns them off. Then run the commands of
+`release-tasks.ts` yourself, or run `etl:release-tasks` by hand with
+`ETL_RELEASE_TASKS=true`. A task blocked by a circuit breaker beyond its bound
+(exit code `2`) waits for you: review the import run named in its `detail`,
+then approve it as described in
+[data-import.md](./data-import.md#release-tasks).
 
 ### Cache warm-up
 
@@ -723,7 +760,9 @@ apercura-compose up -d --build
 ```
 
 The image is rebuilt, `migrate` applies the new migrations, then the app and
-the scheduler restart on the new version. Read the release notes first and take
+the scheduler restart on the new version. Within 15 minutes the scheduler runs
+the release's one-off data operations, if it has any
+([release tasks](#release-tasks)). Read the release notes first and take
 a backup: migrations only go forward, a rollback is a restore. Pages cached by
 the previous version are never served again (the page cache's keys carry the
 build id; Valkey evicts the old ones) and are regenerated on their first
@@ -843,8 +882,9 @@ without booking and without claim documents it has nothing to do.
 
 `docker/smoke-test.sh` builds the image, starts the stack under its own project
 name on port 3090 with throwaway secrets, imports the **synthetic** fixtures,
-checks the home page, a practitioner page, `/api/health`, `jobs:tick` and the
-import role's grants, then removes everything. It runs twice: `selfhost`, the
+checks the home page, a practitioner page, `/api/health`, `jobs:tick`, the
+release tasks' table and switch (the stack runs with `ETL_RELEASE_TASKS=false`)
+and the import role's grants, then removes everything. It runs twice: `selfhost`, the
 whole of `docker/compose.selfhost.yml`, and `external`, `docker/compose.app.yml`
 alone against a PostGIS and a MinIO started apart, fresh and without the init
 script (`migrate` starts while PostGIS is still initialising and waits for it),

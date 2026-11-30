@@ -24,6 +24,7 @@ export const COMMANDS = [
 	"etl:places",
 	"etl:place-names",
 	"etl:outbox",
+	"etl:release-tasks",
 ] as const;
 
 export type Command = (typeof COMMANDS)[number];
@@ -169,6 +170,13 @@ Commands:
                 separated), after the market's places; --source-dir reads <CC>.txt and
                 <CC>-alternatenames.txt (or .zip) instead of downloading them.
   etl:outbox    Send pending cache invalidations to the web app.
+  etl:release-tasks
+                Run the release tasks still pending (packages/etl/src/release-tasks.ts):
+                the one-off data operations a deploy needs, once, in order, under the
+                imports' lock, each attempt recorded in directory.release_task_runs and a
+                failed one retried by the next run (3 attempts). --list prints every
+                task's state instead. ETL_RELEASE_TASKS=false turns it off. Exit codes:
+                1 a task failed, 2 a task was blocked beyond its bound.
 
 Flags (etl:fr):
   --department <code>     Only merge practitioners with an activity in this department (e.g. 75).

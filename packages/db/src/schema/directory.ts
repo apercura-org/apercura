@@ -502,6 +502,39 @@ export const etlRuns = directory.table(
 	(table) => [index("etl_runs_source_status_idx").on(table.source, table.status, table.id)],
 );
 
+/**
+ * One row per attempt of a release task (`packages/etl/src/release-tasks.ts`): the one-off data
+ * operations a deploy needs, run by `etl:release-tasks` from the scheduler.
+ */
+export const releaseTaskRuns = directory.table(
+	"release_task_runs",
+	{
+		id: integer().primaryKey().generatedAlwaysAsIdentity(),
+		/** The task's stable id in `RELEASE_TASKS`. */
+		taskId: text().notNull(),
+		attempt: integer().notNull(),
+		/** running, succeeded, failed, blocked, skipped, interrupted. */
+		status: text().notNull(),
+		/** The command as run, without the database URL (e.g. `etl:no --force`). */
+		command: text().notNull(),
+		startedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+		finishedAt: timestamp({ withTimezone: true }),
+		exitCode: integer(),
+		/** The import run (`etl_runs`) the attempt ended on, if it started one. */
+		etlRunId: integer(),
+		/** The blocked run it approved within the task's bound, if any. */
+		approvedRunId: integer(),
+		detail: text(),
+	},
+	(table) => [
+		uniqueIndex("release_task_runs_task_attempt_uq").on(table.taskId, table.attempt),
+		check(
+			"release_task_runs_status_check",
+			sql`${table.status} in ('running', 'succeeded', 'failed', 'blocked', 'skipped', 'interrupted')`,
+		),
+	],
+);
+
 /** Geocoder results keyed by normalized address (`line|postcode|citycode`). */
 export const geocodeCache = directory.table("geocode_cache", {
 	addressKey: text().primaryKey(),
