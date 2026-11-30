@@ -156,3 +156,12 @@
 # or its publisher or licence changed), 2 blocked: the files are kept for --approve (see
 # docs/data-import.md, "Malta").
 30 5 * * 5 apercura etl:mt $ETL_MT_SCHEDULE_ARGS
+
+# Croatia's contracted doctors (the health insurer HZZO's lists of the family doctors,
+# paediatricians, gynaecologists and dentists it contracts, under its Otvorena dozvola, published
+# about once a month), every Sunday at 04:30 UTC, a day no other import runs (the same advisory
+# lock: one import at a time); four workbooks of under 300 kB each, two seconds apart, and an
+# unchanged set ends the run after its download. ETL_HR_SCHEDULE_ARGS narrows it, e.g.
+# `--sources opca,dent`. Exit codes: 1 failed, 2 blocked, 3 imported without a list that could
+# not be fetched or read (see docs/data-import.md, "Croatia").
+30 4 * * 0 apercura etl:hr $ETL_HR_SCHEDULE_ARGS

@@ -29,6 +29,8 @@ import {
 	fiListingSlugFor,
 	GB_PROFESSIONS,
 	gbListingSlugFor,
+	HR_PROFESSIONS,
+	hrListingSlugFor,
 	IE_PROFESSIONS,
 	IT_PROFESSIONS,
 	ieListingSlugFor,
@@ -114,7 +116,7 @@ export async function analyzeTables(tx: TransactionSql, tables: readonly string[
  * market (profession codes never collide: `10`… in France, `ARZT` in Austria, `GB_GP` in the UK,
  * `CZ_GP` in Czechia, `ES_DENTAL` in Spain, `DE_PHARMACY` in Germany,
  * `IT_PHARMACY` in Italy, `CH_HOSPITAL` in Switzerland, `EE_PHARMACY` in Estonia, `PL_HOSPITAL` in Poland,
- * `IE_PHARMACY` in Ireland, `FI_HOSPITAL` in Finland, `SI_DENTIST` in Slovenia, `LV_PHARMACY` in Latvia, `MT_PHARMACY` in Malta),
+ * `IE_PHARMACY` in Ireland, `FI_HOSPITAL` in Finland, `SI_DENTIST` in Slovenia, `LV_PHARMACY` in Latvia, `MT_PHARMACY` in Malta, `HR_DENTIST` in Croatia),
  * so an import of one market keeps the other's rows.
  */
 export async function syncTaxonomy(tx: TransactionSql): Promise<void> {
@@ -136,6 +138,7 @@ export async function syncTaxonomy(tx: TransactionSql): Promise<void> {
 		{ professions: LV_PROFESSIONS, specialties: {}, slugFor: lvListingSlugFor },
 		{ professions: SE_PROFESSIONS, specialties: {}, slugFor: seListingSlugFor },
 		{ professions: MT_PROFESSIONS, specialties: {}, slugFor: mtListingSlugFor },
+		{ professions: HR_PROFESSIONS, specialties: {}, slugFor: hrListingSlugFor },
 	];
 	for (const { professions, specialties, slugFor } of markets) {
 		for (const code of Object.keys(professions)) {

@@ -18,6 +18,7 @@ export const COMMANDS = [
 	"etl:lv",
 	"etl:se",
 	"etl:mt",
+	"etl:hr",
 	"etl:places",
 	"etl:place-names",
 	"etl:outbox",
@@ -103,6 +104,11 @@ Commands:
   etl:mt        Import Maltese community pharmacies from the Medicines Authority's
                 register of licensed pharmacies (data.gov.mt; CC BY 4.0), placed by
                 their point in the Planning Authority's localities, rebuild read models.
+  etl:hr        Import Croatian contracted doctors (family doctors, paediatricians,
+                gynaecologists, dentists) from the health insurer's lists (HZZO,
+                Otvorena dozvola; the insured-person counts, premises and ownership
+                are never read), placed in GeoNames' towns, municipalities and
+                settlements, rebuild read models.
   etl:places    Import regions, departments, communes and arrondissements
                 (geo.api.gouv.fr), or with --country at the Austrian
                 Bundesländer and Gemeinden (Statistik Austria), or with --country gb
@@ -134,7 +140,10 @@ Commands:
                 4.0), or with --country se the Swedish counties and municipalities (SCB's
                 digital boundaries, CC0 1.0), or with --country mt the Maltese regions,
                 districts (NSO) and localities (the Planning Authority's local council
-                boundaries, CC BY 4.0). Run once, then yearly.
+                boundaries, CC BY 4.0), or with --country hr the Croatian counties,
+                towns, municipalities and Zagreb's city districts, with the settlements
+                and postcodes that locate the practices (GeoNames, CC BY 4.0). Run
+                once, then yearly.
   etl:place-names
                 Import the other names of a market's places from GeoNames (CC BY 4.0):
                 the localities inside its municipalities (Visby, Mölnlycke, Ivalo),
@@ -280,6 +289,17 @@ Flags (etl:mt):
                           catalogue.json (and mt-local-councils.geojson when Malta has no
                           places yet).
 
+Flags (etl:hr):
+  --sources <ids>         Lists to import: opca (family medicine), ped (pre-school children),
+                          gin (women's health), dent (dentistry) (default ETL_HR_SOURCES,
+                          else all four).
+  --dry-run, --approve=<run_id>, --force, --source-dir <path>, --offline, --work-dir <path>
+                          As for etl:at. --source-dir reads hzzo-opca.xlsx, hzzo-ped.xlsx,
+                          hzzo-gin.xlsx and hzzo-dent.xlsx (and the places' hr-geonames.txt,
+                          hr-postcodes.txt and hr-places-state.json on a first run) instead
+                          of the insurer's page. A list that cannot be read is left out
+                          (exit code 3).
+
 Environment:
   DATABASE_URL_ETL (or DATABASE_URL), ETL_PROFESSIONS, ETL_ANS_URLS, ETL_AMELI_URL,
   ETL_FINESS_DATASET_URL, ETL_GEO_API_URL, ETL_GEOCODER_URL, ETL_SOURCE_DIR, ETL_WORK_DIR,
@@ -316,6 +336,7 @@ Environment:
   ETL_SE_SOURCES, ETL_SE_APOTEK_URL, ETL_SE_VARDCENTRALER_URL, ETL_SE_PLACES_URL,
   ETL_SE_PLACES_PAGE_URL, ETL_SE_SOURCE_DIR,
   ETL_MT_PHARMACIES_URL, ETL_MT_CATALOGUE_URL, ETL_MT_PLACES_URL, ETL_MT_SOURCE_DIR,
+  ETL_HR_SOURCES, ETL_HR_PAGE_URL, ETL_HR_GEONAMES_URL, ETL_HR_POSTCODES_URL, ETL_HR_SOURCE_DIR,
   APP_URL and REVALIDATE_SECRET (cache revalidation).`;
 
 export {
@@ -330,6 +351,7 @@ export {
 	buildFiOptions,
 	buildFrOptions,
 	buildGbOptions,
+	buildHrOptions,
 	buildIeOptions,
 	buildItOptions,
 	buildLtOptions,
@@ -348,6 +370,7 @@ export {
 	type FiOptions,
 	type FrOptions,
 	type GbOptions,
+	type HrOptions,
 	type IeOptions,
 	type ItOptions,
 	type LtOptions,
@@ -369,6 +392,7 @@ export { type EsRunOutcome, runEs } from "./run-es";
 export { type FiRunOutcome, runFi } from "./run-fi";
 export { type RunOutcome, runFr } from "./run-fr";
 export { type GbRunOutcome, runGb } from "./run-gb";
+export { type HrRunOutcome, runHr } from "./run-hr";
 export { type IeRunOutcome, runIe } from "./run-ie";
 export { type ItRunOutcome, runIt } from "./run-it";
 export { type LtRunOutcome, runLt } from "./run-lt";

@@ -1639,6 +1639,86 @@ export function checkSiPlaces(staged: { sites: number; placed: number }): GuardC
 }
 
 // ---------------------------------------------------------------------------
+// Croatia (`etl:hr`): the same verdicts, per list
+// ---------------------------------------------------------------------------
+
+/**
+ * Limits of the insurer's lists. They are published about once a month (the files of October
+ * 2026) and change a little every month (a doctor who retires, a team that gets a doctor), so a
+ * weekly run is allowed the Slovenian lists' room. The floors (about a third of each list in
+ * November 2026: 2,275 family doctors' rows, 283 paediatricians', 276 gynaecologists', 2,072
+ * dentists') stop an empty or truncated workbook.
+ */
+export const HR_LIMITS = {
+	fileSizeDelta: 0.15,
+	quarantineRatio: 0.01,
+	rowsDelta: 0.05,
+	/** Practices placed in their town, municipality or city district. */
+	minPlacedRatio: 0.98,
+	minRows: { opca: 700, ped: 90, gin: 90, dent: 650 } as Record<string, number>,
+} as const;
+
+/**
+ * Checks of one list before the merge: quarantine within 1% (never approvable), its floor of rows
+ * (never approvable), and the change of doctors and bytes since the last successful run that read
+ * it (approvable).
+ */
+export function checkHrSource(
+	source: string,
+	current: AtSourceStats & { bytes: number },
+	previous: (AtSourceStats & { bytes?: number }) | null,
+): GuardCheck[] {
+	const ratio = current.lines === 0 ? 1 : current.quarantined / current.lines;
+	const floor = HR_LIMITS.minRows[source] ?? 1;
+	const checks: GuardCheck[] = [
+		{
+			name: `${source}.quarantine`,
+			ok: current.lines > 0 && ratio <= HR_LIMITS.quarantineRatio,
+			approvable: false,
+			detail: `${current.quarantined} of ${current.lines} lines quarantined (${percent(ratio)})`,
+		},
+		{
+			name: `${source}.rows`,
+			ok: current.rows >= floor,
+			approvable: false,
+			detail: `${current.rows} rows (at least ${floor} expected)`,
+		},
+	];
+	if (previous) {
+		const rows = delta(current.people, previous.people);
+		checks.push({
+			name: `${source}.people`,
+			ok: rows <= HR_LIMITS.rowsDelta,
+			approvable: true,
+			detail: `${current.people} doctors vs ${previous.people} last time (${percent(rows)})`,
+		});
+		if (previous.bytes !== undefined) {
+			const size = delta(current.bytes, previous.bytes);
+			checks.push({
+				name: `${source}.size`,
+				ok: size <= HR_LIMITS.fileSizeDelta,
+				approvable: true,
+				detail: `${current.bytes} bytes vs ${previous.bytes} last time (${percent(size)})`,
+			});
+		}
+	}
+	return checks;
+}
+
+/** At least 98% of the practices placed in their town, municipality or city district (approvable). */
+export function checkHrPlaces(staged: { sites: number; placed: number }): GuardCheck[] {
+	const ratio = staged.sites === 0 ? 1 : staged.placed / staged.sites;
+	return [
+		{
+			name: "hr.places",
+			ok: ratio >= HR_LIMITS.minPlacedRatio,
+			approvable: true,
+			detail: `${staged.placed} of ${staged.sites} practices placed in their town or municipality (${percent(ratio)})`,
+		},
+	];
+}
+
+// ---------------------------------------------------------------------------
 // Cyprus (`etl:cy`): the same verdicts, on each of the three lists
 // ---------------------------------------------------------------------------
 
