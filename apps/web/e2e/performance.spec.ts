@@ -56,6 +56,10 @@ const BUDGETS_KB: Record<string, number> = {
 	"/mt/facility/example-valletta-pharmacy-dl901": 61,
 	"/mt/community-pharmacies/southern-harbour": 60,
 	"/mt": 60,
+	// The Netherlands (synthetic fixtures): a pharmacy, a municipality's listing, the home.
+	"/nl/zorglocatie/voorbeeldapotheek-centrum-a990000000001": 61,
+	"/nl/apotheek/noord-holland/amsterdam": 60,
+	"/nl": 60,
 };
 
 const manifest = JSON.parse(

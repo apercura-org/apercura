@@ -51,7 +51,8 @@ type Expected = {
 		| "lv-LV"
 		| "sv-SE"
 		| "en-MT"
-		| "hr-HR";
+		| "hr-HR"
+		| "nl-NL";
 	/** The homes (`/fr` and the international `/`) print hreflang `fr-FR` and `x-default`. */
 	hreflang?: true;
 	/**
@@ -449,6 +450,33 @@ const PAGES: Expected[] = [
 		types: ["WebPage", "BreadcrumbList", "Pharmacy"],
 		lang: "en-MT",
 	},
+	// The Netherlands, indexed in Dutch: its home in the homes' cluster, a municipality's listing,
+	// a pharmacy and a hospital.
+	{
+		path: "/nl",
+		robots: "index, follow",
+		types: ["WebPage", "WebSite", "Organization"],
+		lang: "nl-NL",
+		hreflang: true,
+	},
+	{
+		path: "/nl/apotheek/noord-holland/amsterdam",
+		robots: "index, follow",
+		types: ["CollectionPage", "BreadcrumbList", "ItemList"],
+		lang: "nl-NL",
+	},
+	{
+		path: "/nl/zorglocatie/voorbeeldapotheek-centrum-a990000000001",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "Pharmacy"],
+		lang: "nl-NL",
+	},
+	{
+		path: "/nl/zorglocatie/voorbeeld-ziekenhuis-utrecht-z990101",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "Hospital"],
+		lang: "nl-NL",
+	},
 	// A canton without districts: its stand-in district's listing is never indexed.
 	{
 		path: "/ch/apotheke/canton-de-geneve",
@@ -641,6 +669,7 @@ const OG_LOCALES = {
 	"sv-SE": "sv_SE",
 	"en-MT": "en_MT",
 	"hr-HR": "hr_HR",
+	"nl-NL": "nl_NL",
 } as const;
 
 const FORBIDDEN_KEYS = ["aggregateRating", "review", "reviews", "ratingValue"];
@@ -781,6 +810,7 @@ for (const expected of PAGES) {
 					{ rel: "alternate", hreflang: "sv-SE", href: `${origin}/se` },
 					{ rel: "alternate", hreflang: "en-MT", href: `${origin}/mt` },
 					{ rel: "alternate", hreflang: "hr-HR", href: `${origin}/hr` },
+					{ rel: "alternate", hreflang: "nl-NL", href: `${origin}/nl` },
 					{ rel: "alternate", hreflang: "x-default", href: origin },
 				]),
 			);
@@ -803,6 +833,7 @@ for (const expected of PAGES) {
 				"/gb/",
 				"/ie/",
 				"/mt/",
+				"/nl/",
 			]) {
 				expect(alternates.some((link) => link.href?.startsWith(`${origin}${prefix}`))).toBe(true);
 			}
@@ -914,7 +945,9 @@ for (const expected of PAGES) {
 																					? "MT"
 																					: expected.path.startsWith("/hr")
 																						? "HR"
-																						: "FR",
+																						: expected.path.startsWith("/nl")
+																							? "NL"
+																							: "FR",
 			);
 			expect(address?.addressLocality ?? address?.postalCode, node["@id"]).toBeTruthy();
 		}
@@ -966,7 +999,9 @@ for (const expected of PAGES) {
 																									? `${origin}/mt`
 																									: lang === "hr-HR"
 																										? `${origin}/hr`
-																										: `${origin}/fr-${lang}`;
+																										: lang === "nl-NL"
+																											? `${origin}/nl`
+																											: `${origin}/fr-${lang}`;
 			expect(items[0]?.item).toBe(home);
 			items.forEach((item, index) => {
 				expect(item.position).toBe(index + 1);
