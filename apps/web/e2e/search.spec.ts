@@ -373,6 +373,8 @@ test.describe("a place of another market", () => {
 		// Croatia: "dentiste" on /fr for Split; Croatia by name, its home.
 		["/fr/recherche?quoi=dentiste&ou=Split", "/hr/dentalna-medicina/splitsko-dalmatinska/split"],
 		["/fr/recherche?ou=Croatie", "/hr"],
+		// Croatia's institutions: a French laboratory search for Split (#250).
+		["/fr/recherche?quoi=biologiste&ou=Split", "/hr/laboratoriji/splitsko-dalmatinska/split"],
 		// Spain by name: its home, never "not covered yet".
 		["/fr/recherche?ou=Espagne", "/es"],
 		["/es/buscar?quoi=dentista&ou=Paris", "/fr-es/chirurgien-dentiste/75-paris"],
