@@ -1,9 +1,9 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "The open directory and free booking tool for every health practitioner in France.",
+		"description": "The open directory and free booking tool for doctors, dentists, midwives and self-employed nurses in France.",
 		"proTitle": "Your page already exists · Apercura",
-		"proDescription": "Apercura publishes a factual page for every health practitioner registered in France. Find yours and claim it for free.",
+		"proDescription": "Apercura publishes a factual page for every doctor, dentist, midwife and self-employed nurse registered in France. Find yours and claim it for free.",
 		"searchTitle": "Search · Apercura",
 		"galleryTitle": "Component gallery · Apercura",
 		"homeTitle": "Apercura · The open directory of health practitioners"
@@ -172,7 +172,7 @@
 			"body": "Your page already exists. Claiming it is free.",
 			"cta": "Find my page"
 		},
-		"tagline": "The open directory and free booking tool for every health practitioner in France.",
+		"tagline": "The open directory and free booking tool for doctors, dentists, midwives and self-employed nurses in France.",
 		"status": "Work in progress.",
 		"market": {
 			"listingsHeading": "By specialty",
@@ -211,7 +211,7 @@
 	},
 	"ProPage": {
 		"title": "Your page already exists.",
-		"lead": "Apercura publishes a factual page for every health practitioner registered in France, built from public data. Find yours, claim it for free and complete it.",
+		"lead": "Apercura publishes a factual page for every doctor, dentist, midwife and self-employed nurse registered in France, built from public data. Find yours, claim it for free and complete it.",
 		"search": {
 			"label": "Find your page",
 			"field": "Name or RPPS number",
@@ -269,6 +269,10 @@
 		"unknownPlaceBody": "Check the spelling, or type a postcode.",
 		"unlistedTitle": "“{who}” is not in the directory yet",
 		"unlistedBody": "In France, the directory lists doctors, dentists, midwives and self-employed nurses for now. Search for a name instead, or browse the directory.",
+		"regionalGapTitle": "{area}: not covered yet",
+		"regionalGapBody": "{listing}: the open lists this directory is built from cover only {areas} for now. Search a place there, or see every area covered.",
+		"regionalGapBodyMany": "{listing}: the open lists this directory is built from cover only some areas for now ({count} in all), not this one yet. See every area covered.",
+		"regionalGapHub": "See the areas covered",
 		"departmentPlace": "Department",
 		"resultsHeading": "Results",
 		"establishmentsHeading": "Establishments",
@@ -755,13 +759,19 @@
 		"legalDraftMark": "Draft: to be reviewed by a lawyer before launch",
 		"auditMark": "Interim statement: to be completed after the manual audit",
 		"comingMark": "Coming soon",
-		"placeholderNote": "Values written in capitals between double braces are not known yet: they will be filled in once the legal entity and the contracts exist."
+		"placeholderNote": "Values written in capitals between double braces are not known yet: they will be filled in once the legal entity and the contracts exist.",
+		"sourceDates": {
+			"label": "Source dates",
+			"item": "{sources}: {value}",
+			"asOf": "as of {date}",
+			"edition": "{edition} edition"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "About · Apercura",
-		"metaDescription": "Apercura publishes a free, factual page for every health practitioner registered in France, built from public open data.",
+		"metaDescription": "Apercura publishes a free, factual page for every doctor, dentist, midwife and self-employed nurse registered in France, built from public open data.",
 		"title": "About Apercura",
-		"lead": "An open directory of every health practitioner in France, and a free booking tool for those who want one.",
+		"lead": "An open directory of the doctors, dentists, midwives and self-employed nurses of France, and a free booking tool for those who want one.",
 		"sections": {
 			"what": {
 				"heading": "What Apercura does",
@@ -800,6 +810,24 @@
 		"links": {
 			"data": "Data and sources",
 			"openSource": "Source code and licence"
+		},
+		"market": {
+			"where": "{market, select, AT {in Austria} DE {in Germany} CH {in Switzerland} GB {in the United Kingdom} IE {in Ireland} MT {in Malta} ES {in Spain} IT {in Italy} other {in this country}}",
+			"metaDescription": "Apercura publishes a free, factual page for every entry of the open health registers it reads {where}.",
+			"lead": "An open directory of the care that public registers list {where}: free, factual and the same for all.",
+			"what": {
+				"heading": "What Apercura does",
+				"body": "Apercura publishes a page for every practice, facility or practitioner that the open registers it reads list {where}. Which kinds of care and which areas they cover is set out on the data page.",
+				"claim": "Patients find any listing, not only those who pay a platform. Those listed can claim their page for free, check it and complete it."
+			},
+			"how": {
+				"heading": "Where the pages come from",
+				"body": "The pages are built from these open sources: {sources}. The data page lists every source, its licence and its date."
+			},
+			"who": {
+				"heading": "Who runs Apercura",
+				"body": "Apercura is a public-interest project. It is not a government service and is not affiliated with the publishers of the registers it reads."
+			}
 		}
 	},
 	"OpenSourcePage": {

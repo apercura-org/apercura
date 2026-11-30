@@ -28,7 +28,13 @@ export {
 	chCantonOfNumber,
 	switzerland,
 } from "./ch";
-export { CY_DISTRICTS, CY_SCHEME_IDS, cyprus } from "./cy";
+export {
+	CY_DISTRICTS,
+	CY_PHARMACY_EDITION,
+	CY_SCHEME_IDS,
+	CY_STATE_LISTS_DATE,
+	cyprus,
+} from "./cy";
 export { CZ_REGIONS, czechia, PRAGUE_CODE, PRAGUE_DISTRICT_CODE } from "./cz";
 export { DE_PHARMACY_STATES, DE_SCHEME_IDS, DE_STATES, DESTATIS_YEAR, germany } from "./de";
 export { EE_COUNTIES, EE_PLACES_DATE, EE_SCHEME_IDS, estonia } from "./ee";

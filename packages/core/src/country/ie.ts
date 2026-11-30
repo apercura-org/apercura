@@ -178,6 +178,7 @@ export const ireland: CountryAdapter = {
 			licenceUrl: CC_BY_4_URL,
 			attribution:
 				"Source: Health Service Executive, Health Atlas Ireland, Hospitals – HSE Ireland (March 2020), via GeoHive, CC BY 4.0.",
+			asOf: IE_HSE_ATLAS_DATE,
 			provides: ["practitioners", "activities"],
 		},
 		{
@@ -189,6 +190,7 @@ export const ireland: CountryAdapter = {
 			licenceUrl: CC_BY_4_URL,
 			attribution:
 				"Source: Health Service Executive, Health Atlas Ireland, Health Centres – HSE Ireland (March 2020), via GeoHive, CC BY 4.0.",
+			asOf: IE_HSE_ATLAS_DATE,
 			provides: ["practitioners", "activities"],
 		},
 		{

@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "Åpen katalog over helsetjenester i Norge: sykehus, legekontorer, legevakter, tannklinikker, sykehjem og apotek fra Enhetsregisteret.",
 		"proTitle": "Siden deres finnes allerede · Apercura",
-		"proDescription": "Apercura publiserer en saklig side for hvert sykehus, legekontor, tannklinikk, sykehjem og apotek i Enhetsregisteret. Finn virksomhetens side og overta den gratis.",
+		"proDescription": "En saklig side for sykehus, legekontorer, tannklinikker, sykehjem og apotek i Enhetsregisteret, unntatt enkeltpersonforetak. Overta siden gratis.",
 		"searchTitle": "Søk · Apercura",
 		"galleryTitle": "Komponentgalleri · Apercura",
 		"homeTitle": "Apercura · Sykehus, leger, tannleger og apotek i Norge"
@@ -100,7 +100,7 @@
 	},
 	"HomePage": {
 		"title": "Finn sykehus, legekontor, tannlege eller apotek i Norge",
-		"hook": "Hvert sykehus, legekontor, tannklinikk, sykehjem og apotek i Enhetsregisteret har allerede en side.",
+		"hook": "Sykehus, legekontorer, tannklinikker, sykehjem og apotek i Enhetsregisteret har allerede en side, unntatt enkeltpersonforetak og praksiser som bærer en persons navn.",
 		"figure": "{count, plural, one {# side, gratis for alle.} other {# sider, gratis for alle.}}",
 		"quickAccess": "Snarveier",
 		"specimen": {
@@ -149,7 +149,7 @@
 		},
 		"registry": {
 			"heading": "Bygget på Enhetsregisteret",
-			"intro": "Hver side bygger på en virksomhet (underenhet) som Brønnøysundregistrenes Enhetsregister fører under en næringskode for helse eller apotek, publisert som åpne data under Norsk lisens for offentlige data (NLOD 2.0). Fylker, kommuner og adresser kommer fra Kartverket. En side beskriver en virksomhet, aldri helsepersonellet som arbeider der. Ingen betaler for å stå i katalogen.",
+			"intro": "Hver side bygger på en virksomhet (underenhet) som Brønnøysundregistrenes Enhetsregister fører under en næringskode for helse eller apotek, publisert som åpne data under Norsk lisens for offentlige data (NLOD 2.0). Fylker, kommuner og adresser kommer fra Kartverket. En side beskriver en virksomhet, aldri helsepersonellet som arbeider der. Enkeltpersonforetak og praksiser som bærer en persons navn, er ikke med. Ingen betaler for å stå i katalogen.",
 			"doctors": "Leger",
 			"dentists": "Tannleger",
 			"midwives": "Jordmødre",
@@ -196,6 +196,10 @@
 		"unknownPlaceBody": "Sjekk stavemåten, eller skriv et postnummer.",
 		"unlistedTitle": "«{who}» er ikke i katalogen ennå",
 		"unlistedBody": "I Norge viser katalogen foreløpig virksomheter, ikke helsepersonellet som arbeider i dem: sykehus, psykisk helsevern og rusbehandling, legekontorer, legevakter, legespesialister, tannklinikker, sykehjem og apotek. Søk etter navnet på en virksomhet, eller bla i katalogen.",
+		"regionalGapTitle": "{area}: ikke dekket ennå",
+		"regionalGapBody": "{listing}: De åpne listene katalogen bygger på, dekker foreløpig bare disse områdene: {areas}. Søk etter et sted der, eller se alle områdene som er dekket.",
+		"regionalGapBodyMany": "{listing}: De åpne listene katalogen bygger på, dekker foreløpig bare noen områder ({count} i alt), ikke dette ennå. Se alle områdene som er dekket.",
+		"regionalGapHub": "Se områdene som er dekket",
 		"departmentPlace": "Fylke",
 		"resultsHeading": "Treff",
 		"establishmentsHeading": "Institusjoner",
@@ -398,18 +402,24 @@
 		"legalDraftMark": "Utkast: skal gjennomgås av en advokat før lansering",
 		"auditMark": "Foreløpig erklæring: fullføres etter den manuelle revisjonen",
 		"comingMark": "Kommer snart",
-		"placeholderNote": "Verdier skrevet med store bokstaver mellom doble klammer er ikke kjent ennå: de fylles ut når den juridiske enheten og avtalene finnes."
+		"placeholderNote": "Verdier skrevet med store bokstaver mellom doble klammer er ikke kjent ennå: de fylles ut når den juridiske enheten og avtalene finnes.",
+		"sourceDates": {
+			"label": "Kildenes dato",
+			"item": "{sources}: {value}",
+			"asOf": "per {date}",
+			"edition": "utgave {edition}"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "Om · Apercura",
-		"metaDescription": "Apercura publiserer en gratis, saklig side for hvert sykehus, legekontor, tannklinikk, sykehjem og apotek i Norge, fra offentlige åpne data.",
+		"metaDescription": "Apercura publiserer en gratis, saklig side for sykehus, legekontorer, tannklinikker, sykehjem og apotek i Norge, fra offentlige åpne data.",
 		"title": "Om Apercura",
 		"lead": "En åpen katalog over helsetjenestene i Norge: sykehus, legekontorer og legevakter, legespesialister, tannklinikker, sykehjem og apotek.",
 		"sections": {
 			"what": {
 				"heading": "Hva Apercura gjør",
 				"body": [
-					"Apercura publiserer en side for hver virksomhet som Enhetsregisteret fører som sykehus, psykisk helsevern og rusbehandling, legekontor eller legevakt, legespesialist, tannklinikk, sykehjem eller apotek.",
+					"Apercura publiserer en side for hver virksomhet som Enhetsregisteret fører som sykehus, psykisk helsevern og rusbehandling, legekontor eller legevakt, legespesialist, tannklinikk, sykehjem eller apotek. Enkeltpersonforetak og praksiser som bærer en persons navn, er ikke med.",
 					"Pasienter finner alle virksomhetene, ikke bare dem som betaler en plattform. Virksomhetene kan overta siden sin gratis, kontrollere den og fullføre den. Apercura har ikke nettbestilling i Norge."
 				]
 			},

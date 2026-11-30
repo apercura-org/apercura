@@ -130,6 +130,27 @@ test("a profession France does not list yet says so instead of an empty name sea
 	expect(await axeViolations(page)).toEqual([]);
 });
 
+test("a kind listed only in some regions says the place is not covered yet, not a typo (#220)", async ({
+	page,
+}) => {
+	// Germany lists the pharmacies of Thüringen and Brandenburg only; München is in Bayern.
+	await page.goto(`/de/suche?quoi=Apotheke&ou=${encodeURIComponent("München")}`);
+	await expect(page.getByRole("heading", { name: "Bayern: noch nicht abgedeckt" })).toBeVisible();
+	await expect(page.getByText(/decken vorerst nur Brandenburg und Thüringen ab/)).toBeVisible();
+	await expect(page.getByText(/Schreibweise/)).toHaveCount(0);
+	await expect(page.getByRole("link", { name: "Abgedeckte Gebiete ansehen" })).toHaveAttribute(
+		"href",
+		"/de/apotheken",
+	);
+	expect(await axeViolations(page)).toEqual([]);
+	// Sweden lists the health centres of Västra Götaland only.
+	await page.goto(`/se/sok?quoi=${encodeURIComponent("vårdcentral")}&ou=Stockholm`);
+	await expect(
+		page.getByRole("heading", { name: "Stockholms län: inte täckt ännu" }),
+	).toBeVisible();
+	await expect(page.getByText(/Västra Götalands län/)).toBeVisible();
+});
+
 test.describe("the search bar over the results (#209)", () => {
 	test.use({ viewport: { width: 1280, height: 900 } });
 

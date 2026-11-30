@@ -1,7 +1,7 @@
 {
 	"Metadata": {
 		"description": "El directorio abierto de los hospitales, centros de salud, consultas, clínicas dentales y farmacias de España, según el registro del Ministerio de Sanidad.",
-		"proDescription": "Apercura publica una página factual para cada centro sanitario de España inscrito en el REGCESS. Encuentre la de su centro y reclámela gratis.",
+		"proDescription": "Una página factual para cada hospital, centro de salud, consulta, clínica dental y farmacia inscritos en el REGCESS. Reclame gratis la de su centro.",
 		"homeTitle": "Apercura · Centros de salud, dentistas y farmacias de España"
 	},
 	"Site": {
@@ -48,7 +48,7 @@
 		},
 		"registry": {
 			"heading": "Creada a partir del registro del Ministerio de Sanidad",
-			"intro": "Cada página parte del Registro General de centros, servicios y establecimientos sanitarios (REGCESS), que el Ministerio de Sanidad publica cada mes. Se enumeran centros, nunca profesionales a título individual. Nadie paga por figurar y nadie queda excluido.",
+			"intro": "Cada página parte del Registro General de centros, servicios y establecimientos sanitarios (REGCESS), que el Ministerio de Sanidad publica cada mes. Se enumeran centros, nunca profesionales a título individual. Nadie paga por figurar. Algunos tipos de centro del registro, como los de diagnóstico, diálisis o salud mental, aún no figuran.",
 			"sourceName": "REGCESS, Ministerio de Sanidad"
 		},
 		"pro": {

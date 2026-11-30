@@ -11,6 +11,13 @@ export interface ProvenanceNoteProps {
 	updatedLabel: string;
 	/** ISO date (YYYY-MM-DD) of the last refresh from the source. */
 	updatedAt: string;
+	/** "Source dates", in the page language: the label of `sourceDates`. */
+	sourceDatesLabel?: string;
+	/**
+	 * How old the source's own content is, where its publisher dates it behind the refresh
+	 * ("2024–2025 edition", "as of March 2018"), already worded.
+	 */
+	sourceDates?: string | null;
 	/** BCP 47 locale used to print the date. */
 	locale: string;
 	/** Screen-reader suffix for the external source link, e.g. "opens another site". */
@@ -20,7 +27,8 @@ export interface ProvenanceNoteProps {
 
 /**
  * Where facts come from and when they were last imported, printed under them like the source
- * line of a form: the register, then the date.
+ * line of a form: the register, then the date, then how old the register's own content is where
+ * its publisher dates it behind the import.
  */
 export function ProvenanceNote({
 	sourceLabel,
@@ -28,6 +36,8 @@ export function ProvenanceNote({
 	sourceHref,
 	updatedLabel,
 	updatedAt,
+	sourceDatesLabel,
+	sourceDates,
 	locale,
 	externalLabel,
 	className,
@@ -55,6 +65,12 @@ export function ProvenanceNote({
 				<span className="type-caption me-1.5 text-ink">{updatedLabel}</span>
 				<time dateTime={updatedAt}>{date}</time>
 			</span>
+			{sourceDates && sourceDatesLabel ? (
+				<span data-source-dates="">
+					<span className="type-caption me-1.5 text-ink">{sourceDatesLabel}</span>
+					{sourceDates}
+				</span>
+			) : null}
 		</p>
 	);
 }

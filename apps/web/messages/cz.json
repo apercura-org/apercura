@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "Otevřený adresář zdravotnických zařízení v Česku: praktičtí a dětští lékaři, zubní lékaři, specialisté, lékárny a další, z otevřených dat NRPZS.",
 		"proTitle": "Vaše stránka už existuje · Apercura",
-		"proDescription": "Apercura zveřejňuje věcnou stránku každého zdravotnického zařízení z Národního registru poskytovatelů zdravotních služeb. Najděte stránku svého zařízení a převezměte ji zdarma.",
+		"proDescription": "Věcná stránka každé ordinace, lékárny a služby domácí péče z Národního registru poskytovatelů zdravotních služeb. Převezměte stránku svého zařízení zdarma.",
 		"searchTitle": "Hledání · Apercura",
 		"galleryTitle": "Galerie komponent · Apercura",
 		"homeTitle": "Apercura · Lékaři, zubaři a lékárny v Česku"
@@ -102,7 +102,7 @@
 	},
 	"HomePage": {
 		"title": "Najděte lékaře, zubaře nebo lékárnu v Česku",
-		"hook": "Každá ordinace, lékárna a další zdravotnické zařízení z Národního registru poskytovatelů zdravotních služeb už má svou stránku.",
+		"hook": "Každá ordinace, lékárna a služba domácí péče z Národního registru poskytovatelů zdravotních služeb už má svou stránku.",
 		"figure": "{count, plural, one {# stránka, zdarma pro všechny.} few {# stránky, zdarma pro všechny.} many {# stránky, zdarma pro všechny.} other {# stránek, zdarma pro všechny.}}",
 		"quickAccess": "Rychlý přístup",
 		"specimen": {
@@ -151,7 +151,7 @@
 		},
 		"registry": {
 			"heading": "Z otevřených dat NRPZS",
-			"intro": "Každá stránka vychází z Národního registru poskytovatelů zdravotních služeb (NRPZS), který Ústav zdravotnických informací a statistiky ČR zveřejňuje jako otevřená data pod licencí CC BY 4.0. Kraje, okresy a obce pocházejí z RÚIAN (ČÚZK). Stránka popisuje zařízení, nikoli jednotlivé zdravotníky. Za zápis nikdo neplatí a nikdo není vynechán.",
+			"intro": "Každá stránka vychází z Národního registru poskytovatelů zdravotních služeb (NRPZS), který Ústav zdravotnických informací a statistiky ČR zveřejňuje jako otevřená data pod licencí CC BY 4.0. Kraje, okresy a obce pocházejí z RÚIAN (ČÚZK). Stránka popisuje zařízení, nikoli jednotlivé zdravotníky. Za zápis nikdo neplatí. Nemocnice, polikliniky, lázně a laboratoře adresář zatím neuvádí.",
 			"doctors": "Lékaři",
 			"dentists": "Zubní lékaři",
 			"midwives": "Porodní asistentky",
@@ -198,6 +198,10 @@
 		"unknownPlaceBody": "Zkontrolujte pravopis, nebo napište sousední obec.",
 		"unlistedTitle": "„{who}“ v adresáři zatím není",
 		"unlistedBody": "V Česku adresář zatím uvádí ordinace praktických, dětských a zubních lékařů, gynekologů a specialistů, lékárny, domácí péči, fyzioterapeuty, psychology, logopedy a porodní asistentky. Zkuste raději název zařízení, nebo procházejte adresář.",
+		"regionalGapTitle": "{area}: zatím nepokryto",
+		"regionalGapBody": "{listing}: otevřené seznamy, ze kterých adresář vzniká, zatím pokrývají jen tyto oblasti: {areas}. Hledejte místo v některé z nich, nebo si prohlédněte všechny pokryté oblasti.",
+		"regionalGapBodyMany": "{listing}: otevřené seznamy, ze kterých adresář vzniká, zatím pokrývají jen část oblastí (celkem {count}), tuto ještě ne. Prohlédněte si všechny pokryté oblasti.",
+		"regionalGapHub": "Zobrazit pokryté oblasti",
 		"departmentPlace": "Okres",
 		"resultsHeading": "Výsledky",
 		"establishmentsHeading": "Zařízení",
@@ -394,18 +398,24 @@
 		"legalDraftMark": "Návrh: před spuštěním ho musí posoudit právník",
 		"auditMark": "Předběžné prohlášení: doplní se po ručním auditu",
 		"comingMark": "Připravujeme",
-		"placeholderNote": "Údaje psané velkými písmeny ve dvojitých složených závorkách zatím nejsou známy: doplní se, jakmile vznikne právnická osoba a budou uzavřeny smlouvy."
+		"placeholderNote": "Údaje psané velkými písmeny ve dvojitých složených závorkách zatím nejsou známy: doplní se, jakmile vznikne právnická osoba a budou uzavřeny smlouvy.",
+		"sourceDates": {
+			"label": "Datum zdrojů",
+			"item": "{sources}: {value}",
+			"asOf": "{date}",
+			"edition": "vydání {edition}"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "O projektu · Apercura",
-		"metaDescription": "Apercura zdarma zveřejňuje věcnou stránku každého zdravotnického zařízení v Česku, postavenou na veřejných otevřených datech.",
+		"metaDescription": "Apercura zdarma zveřejňuje věcnou stránku každé ordinace, lékárny a služby domácí péče v Česku, postavenou na veřejných otevřených datech.",
 		"title": "O projektu Apercura",
 		"lead": "Otevřený adresář zdravotnických zařízení v Česku: ordinací, lékáren a dalších míst péče, která pacienti navštěvují.",
 		"sections": {
 			"what": {
 				"heading": "Co Apercura dělá",
 				"body": [
-					"Apercura zveřejňuje stránku každého zdravotnického zařízení, které pacienti navštěvují – praktických a dětských lékařů, zubařů, gynekologů, specialistů, lékáren, domácí péče, fyzioterapeutů, psychologů, logopedů a porodních asistentek – podle Národního registru poskytovatelů zdravotních služeb.",
+					"Apercura zveřejňuje stránku každého zdravotnického zařízení těchto druhů – praktických a dětských lékařů, zubařů, gynekologů, specialistů, lékáren, domácí péče, fyzioterapeutů, psychologů, logopedů a porodních asistentek – podle Národního registru poskytovatelů zdravotních služeb. Nemocnice, polikliniky, lázně a laboratoře zatím uvedeny nejsou.",
 					"Pacienti najdou jakékoli zařízení, nejen to, které platí nějaké platformě. Poskytovatelé mohou stránku svého zařízení zdarma převzít, zkontrolovat a doplnit. V Česku Apercura nenabízí objednávání online."
 				]
 			},

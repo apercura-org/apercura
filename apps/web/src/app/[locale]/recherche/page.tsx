@@ -7,6 +7,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HomeSearch } from "~/components/home-search";
 import { PageFrame } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
+import { RegionalGapNotice } from "~/components/regional-gap-notice";
 import { EstablishmentAction, ResultAction, ResultItem, ResultList } from "~/components/results";
 import { ResultsMap } from "~/components/results-map";
 import { clientEnv } from "~/env";
@@ -18,8 +19,10 @@ import { resolveSearchTerm } from "~/lib/listing-index";
 import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
 import { cardTownLine } from "~/lib/practitioner-view";
+import { type RegionalGap, regionalGap } from "~/lib/regional-gap";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import { whoFilter } from "~/lib/search-who";
+import { getListingCoverage } from "~/server/queries/hubs";
 import {
 	type EstablishmentResult,
 	findEstablishments,
@@ -88,6 +91,11 @@ type Outcome =
 	 * never practitioners whose name merely looks like the word (`whoFilter`).
 	 */
 	| { kind: "unlisted" }
+	/**
+	 * The care asked is listed in other areas of the market, not in the place's yet (pharmacies
+	 * in München, where Germany lists those of Thüringen and Brandenburg): a gap, not a typo.
+	 */
+	| { kind: "regional_gap"; listingSlug: string; gap: RegionalGap }
 	/** The place is in a country Apercura does not cover yet ("Berlin", "Allemagne"). */
 	| { kind: "not_covered"; country: EuropeanCountry };
 
@@ -162,6 +170,18 @@ async function run(
 		if (typed && !isOpenMarket(typed.country.code)) {
 			return { kind: "not_covered", country: typed.country };
 		}
+	}
+	// A kind of care the market lists only in some areas, searched outside them (no
+	// establishment named either).
+	if (
+		found.results.length === 0 &&
+		establishments.length === 0 &&
+		page === 1 &&
+		place &&
+		term?.kind === "listing"
+	) {
+		const gap = regionalGap(await getListingCoverage(country, term.slug), place.departmentCode);
+		if (gap) return { kind: "regional_gap", listingSlug: term.slug, gap };
 	}
 	return { kind: "results", ...found, establishments, placeName: place?.name ?? null };
 }
@@ -356,6 +376,10 @@ async function OutcomeView({
 			);
 		case "not_covered":
 			return <NotCovered locale={locale} country={outcome.country} />;
+		case "regional_gap":
+			return (
+				<RegionalGapNotice locale={locale} listingSlug={outcome.listingSlug} gap={outcome.gap} />
+			);
 		case "unlisted":
 			return (
 				<EmptyState

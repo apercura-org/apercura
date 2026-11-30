@@ -33,6 +33,7 @@ import type { Locale } from "~/i18n/routing";
 import { type FigureRow, homePlaces, listingRows } from "~/lib/home";
 import { getTaxonomyLabels } from "~/lib/labels";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
+import { sourceDatesLine } from "~/lib/source-dates";
 import { getHomeSources } from "~/server/queries/home";
 import { getDirectoryIndex, getMarketOverview } from "~/server/queries/hubs";
 import { getImportStatus, getRegistryFigures } from "~/server/queries/registry";
@@ -147,6 +148,8 @@ type Figures = {
 	sources: string;
 	/** Date (YYYY-MM-DD) of the last import, else of the latest page change. */
 	updatedAt: string | null;
+	/** How old the sources' own content is, where their publishers date it (`sourceDatesLine`). */
+	sourceDates: string | null;
 };
 
 /**
@@ -171,6 +174,7 @@ async function getFigures(locale: Locale): Promise<Figures | null> {
 			],
 			sources: t("registry.sourceName"),
 			updatedAt: figures.importedAt,
+			sourceDates: null,
 		};
 	}
 	const labels = await getTaxonomyLabels(locale);
@@ -199,7 +203,13 @@ async function getFigures(locale: Locale): Promise<Figures | null> {
 			.reduce((sum, row) => sum + row.practitionerCount, 0),
 	}));
 	if (rows.every((row) => row.count === 0)) return null;
-	return { rows, sources: sources ?? "", updatedAt: status?.importedAt ?? overview.updatedAt };
+	const tInstitutional = await getTranslations({ locale, namespace: "Institutional" });
+	return {
+		rows,
+		sources: sources ?? "",
+		updatedAt: status?.importedAt ?? overview.updatedAt,
+		sourceDates: sourceDatesLine(tInstitutional, locale, adapter.registries),
+	};
 }
 
 /**
@@ -211,6 +221,7 @@ export async function HomeSources({ locale }: { locale: Locale }) {
 	if (!figures) return null;
 	const t = await getTranslations({ locale, namespace: "HomePage" });
 	const swiss = marketOf(locale) === "CH" ? await getSwissCoverageTexts(locale) : null;
+	const tInstitutional = await getTranslations({ locale, namespace: "Institutional" });
 	return (
 		<section aria-labelledby="registry-heading" className={rhythm.section}>
 			<div className={rhythm.group}>
@@ -242,6 +253,8 @@ export async function HomeSources({ locale }: { locale: Locale }) {
 					source={figures.sources}
 					updatedLabel={t("registry.updatedLabel")}
 					updatedAt={figures.updatedAt}
+					sourceDatesLabel={tInstitutional("sourceDates.label")}
+					sourceDates={figures.sourceDates}
 				/>
 			) : null}
 		</section>

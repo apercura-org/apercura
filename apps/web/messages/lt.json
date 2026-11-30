@@ -200,6 +200,10 @@
 		"unknownPlaceBody": "Patikrinkite rašybą arba įrašykite kaimyninę vietovę ar savivaldybę.",
 		"unlistedTitle": "„{who}“ kataloge kol kas nėra",
 		"unlistedBody": "Lietuvoje kataloge kol kas skelbiamos licencijuotos sveikatos priežiūros įstaigos: ligoninės, šeimos medicinos ir medicinos centrai, odontologijos klinikos, psichikos sveikatos centrai, reabilitacijos ir slaugos įstaigos, laboratorijos ir optometrijos kabinetai. Vaistinių ir atskirų gydytojų sąraše nėra. Geriau ieškokite įstaigos pavadinimo arba naršykite katalogą.",
+		"regionalGapTitle": "{area}: kol kas neaprėpta",
+		"regionalGapBody": "{listing}: atviri sąrašai, iš kurių sudarytas katalogas, kol kas aprėpia tik šias teritorijas: {areas}. Ieškokite vietos vienoje iš jų arba peržiūrėkite visas aprėptas teritorijas.",
+		"regionalGapBodyMany": "{listing}: atviri sąrašai, iš kurių sudarytas katalogas, kol kas aprėpia tik dalį teritorijų (iš viso {count}), šios dar ne. Peržiūrėkite visas aprėptas teritorijas.",
+		"regionalGapHub": "Peržiūrėti aprėptas teritorijas",
 		"departmentPlace": "Savivaldybė",
 		"resultsHeading": "Rezultatai",
 		"establishmentsHeading": "Įstaigos",
@@ -397,13 +401,19 @@
 		"legalDraftMark": "Projektas: prieš paleidimą turi peržiūrėti teisininkas",
 		"auditMark": "Laikinoji deklaracija: bus papildyta po rankinio audito",
 		"comingMark": "Netrukus",
-		"placeholderNote": "Didžiosiomis raidėmis tarp dvigubų riestinių skliaustų parašytos reikšmės dar nežinomos: jos bus įrašytos, kai bus įsteigtas juridinis asmuo ir sudarytos sutartys."
+		"placeholderNote": "Didžiosiomis raidėmis tarp dvigubų riestinių skliaustų parašytos reikšmės dar nežinomos: jos bus įrašytos, kai bus įsteigtas juridinis asmuo ir sudarytos sutartys.",
+		"sourceDates": {
+			"label": "Šaltinių data",
+			"item": "{sources}: {value}",
+			"asOf": "{date}",
+			"edition": "leidimas {edition}"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "Apie projektą · Apercura",
 		"metaDescription": "Apercura skelbia nemokamą faktinį kiekvienos licencijuotos Lietuvos sveikatos priežiūros įstaigos veiklos vietos puslapį pagal viešus atviruosius duomenis.",
 		"title": "Apie Apercura",
-		"lead": "Atviras sveikatos priežiūros įstaigų katalogas ir nemokama registracijos priemonė tiems, kam jos reikia.",
+		"lead": "Atviras licencijuotų Lietuvos sveikatos priežiūros įstaigų katalogas: nemokamas, faktinis ir visiems vienodas.",
 		"sections": {
 			"what": {
 				"heading": "Ką daro Apercura",

@@ -197,6 +197,10 @@
 		"unknownPlaceBody": "Preverite črkovanje ali vpišite drug kraj.",
 		"unlistedTitle": "„{who}“ v imeniku še ni",
 		"unlistedBody": "V Sloveniji imenik zaenkrat navaja družinske zdravnike, otroške in šolske zdravnike, ginekologe in zobozdravnike, ki so lahko osebni zdravniki. Poiščite raje ime ali brskajte po imeniku.",
+		"regionalGapTitle": "{area}: še ni zajeto",
+		"regionalGapBody": "{listing}: odprti seznami, iz katerih nastaja imenik, za zdaj zajemajo le ta območja: {areas}. Poiščite kraj na enem od njih ali si oglejte vsa zajeta območja.",
+		"regionalGapBodyMany": "{listing}: odprti seznami, iz katerih nastaja imenik, za zdaj zajemajo le del območij (skupaj {count}), tega še ne. Oglejte si vsa zajeta območja.",
+		"regionalGapHub": "Oglejte si zajeta območja",
 		"departmentPlace": "Statistična regija",
 		"resultsHeading": "Rezultati",
 		"establishmentsHeading": "Ustanove",
@@ -406,7 +410,13 @@
 		"legalDraftMark": "Osnutek: pred zagonom ga mora pregledati pravnik",
 		"auditMark": "Začasna izjava: dopolnjena bo po ročnem pregledu",
 		"comingMark": "Kmalu",
-		"placeholderNote": "Vrednosti, zapisane z velikimi črkami med dvojnimi zavitimi oklepaji, še niso znane: dopolnili jih bomo, ko bo ustanovljena pravna oseba in bodo sklenjene pogodbe."
+		"placeholderNote": "Vrednosti, zapisane z velikimi črkami med dvojnimi zavitimi oklepaji, še niso znane: dopolnili jih bomo, ko bo ustanovljena pravna oseba in bodo sklenjene pogodbe.",
+		"sourceDates": {
+			"label": "Datum virov",
+			"item": "{sources}: {value}",
+			"asOf": "{date}",
+			"edition": "izdaja {edition}"
+		}
 	},
 	"AboutPage": {
 		"metaTitle": "O projektu · Apercura",
