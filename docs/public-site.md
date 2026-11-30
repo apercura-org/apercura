@@ -85,9 +85,14 @@ Switzerland (#154) has three market languages, each indexed: German under `/ch`
 `/ch-de/…` answers 301 to `/ch/…`. Each takes its language's route segments,
 with a facility's page under `/ch/einrichtung/…`, `/ch-fr/etablissement/…` and
 `/ch-it/struttura/…` and an establishment's under `/organisation`
-(`/organizzazione` in Italian); its listing slugs are German in all three
-(`/ch-fr/apotheke/geneve`), and every Swiss page names its two other languages
-as hreflang alternates. A path is read with its own locale's route table first
+(`/organizzazione` in Italian). Each language writes its own listing slugs and
+cantons' names (#262): `/ch/apotheke/genf`, `/ch-fr/pharmacies/geneve`,
+`/ch-it/farmacie/ginevra` are one page, the German listing slug and the canton's
+own slug staying its key in the database (`src/lib/localized-slugs.ts`); a
+district and a commune keep their one slug. A stored slug the language writes
+otherwise answers 308 to the language's URL (`/ch-fr/apotheke/geneve` →
+`/ch-fr/pharmacies/geneve`). Every Swiss page names its two other languages as
+hreflang alternates. A path is read with its own locale's route table first
 (`src/lib/own-pathname.ts`): `/fr/etablissement/…` is France's establishment
 page, never the Swiss French form of a facility's page.
 
@@ -233,10 +238,14 @@ route segments (`/be/zorglocatie/…`, `/be/overzicht`, `/be/zoeken`,
 segments (`/be-fr/etablissement/…`, `/be-fr/annuaire`, `/be-fr/recherche`,
 `/be-fr/mentions-legales`, `/be-fr/donnees`). A place of care's URL ends with its
 key (`…-v10265`, a Flemish facility's CoBRHA number; `…-w193088113`, a Walloon
-care home's SPW number). Listing slugs are Dutch and plural in both languages
-(`/be/woonzorgcentra/oost-vlaanderen/gent`, `/be-fr/woonzorgcentra/liege/liege`):
-the provinces and the Brussels-Capital Region are departments, the municipalities
-communes. A postcode is read as `9000` or `B-9000` on Belgium's pages only.
+care home's SPW number). Listing slugs are Dutch and plural on the Dutch pages,
+French on the French ones, and a province, the Brussels-Capital Region and a
+municipality of Brussels take their name in the page's language (#262):
+`/be/woonzorgcentra/luik/liege` and `/be-fr/maisons-de-repos/liege/liege` are one
+page, `/be/woonzorgcentra/brussel-hoofdstad/brussel` and
+`/be-fr/maisons-de-repos/bruxelles-capitale/bruxelles` another; the old URLs
+(`/be-fr/woonzorgcentra/…`) answer 308. The provinces and the Brussels-Capital
+Region are departments, the municipalities communes. A postcode is read as `9000` or `B-9000` on Belgium's pages only.
 
 Each segment follows the locale's prefix: `/fr/annuaire`, `/fr-de/verzeichnis`.
 

@@ -7,6 +7,7 @@ import { getPathname } from "./i18n/navigation";
 import { type Locale, routing } from "./i18n/routing";
 import { canonicalPath } from "./lib/canonical-path";
 import { croatianPageMove, institutionRoute } from "./lib/institution-path";
+import { slugMove, storedSlugPath } from "./lib/localized-slugs";
 import { isPagePath, marketPath, parseHosts } from "./lib/market-path";
 import { hasOwnStaticForm, ownPathnames } from "./lib/own-pathname";
 import { publicPageCacheControl } from "./lib/public-cache";
@@ -157,6 +158,16 @@ const permanent = (request: NextRequest) =>
 	request.method === "GET" || request.method === "HEAD" ? 301 : 308;
 
 /**
+ * The public form of a page path, in one hop: lowercase (`canonicalPath`), then its listing and
+ * place slugs in its language's (`slugMove`: `/ch-fr/apotheke/geneve` →
+ * `/ch-fr/pharmacies/geneve`, ~/lib/localized-slugs).
+ */
+function publicPath(pathname: string): string {
+	const lower = canonicalPath(pathname) ?? pathname;
+	return slugMove(lower) ?? lower;
+}
+
+/**
  * The redirect from any host other than APP_URL's to the same page there, moved to the
  * current scheme on the way (`apercura.fr/praticien/x` → `apercura.org/fr/praticien/x`).
  */
@@ -170,7 +181,7 @@ function offHostRedirect(request: NextRequest, canonical: URL, host: string): Ne
 	// `www.` of the canonical host is the same site: its home stays the international one.
 	const legacyRoot = legacy && host.toLowerCase() !== `www.${canonical.host}`;
 	const moved = marketPath(pathname, { legacyRoot })?.path ?? pathname;
-	const path = page ? (canonicalPath(moved) ?? moved) : moved;
+	const path = page ? publicPath(moved) : moved;
 	return NextResponse.redirect(
 		new URL(path + request.nextUrl.search, canonical),
 		permanent(request),
@@ -188,7 +199,7 @@ function marketRedirect(request: NextRequest): NextResponse | null {
 	const moved = marketPath(request.nextUrl.pathname, { legacyRoot: false });
 	if (!moved) return null;
 	const target = request.nextUrl.clone();
-	target.pathname = canonicalPath(moved.path) ?? moved.path;
+	target.pathname = publicPath(moved.path);
 	return NextResponse.redirect(target, moved.move === "locale" ? 307 : permanent(request));
 }
 
@@ -270,7 +281,9 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  * 3. The root `/` is the international home (`app/(international)`), outside the locales.
  * 4. Former scheme: unprefixed French paths and the old locale prefixes redirect under
  *    `/fr`, `/fr-en`… (`marketRedirect`).
- * 5. Canonical path: 308 to the lowercase form (`canonicalPath`).
+ * 5. Canonical path: 308 to the lowercase form (`canonicalPath`) written in its language's
+ *    listing and place slugs (`slugMove`: `/ch-fr/apotheke/…` → `/ch-fr/pharmacies/…`), in one
+ *    hop; a Croatian page under the other segment to its own (`croatianPageMove`).
  * 6. Search shortcuts: 307 to the page a query names.
  * 7. Locale routing (next-intl): every locale under its prefix (`/fr`, `/fr-en`, `/fr-de`…).
  *    Its redirects of a localized path in the wrong form (`/fr-en/annuaire` →
@@ -297,8 +310,9 @@ export default async function proxy(request: NextRequest) {
 	}
 	const moved = marketRedirect(request);
 	if (moved) return secured(moved, policy);
-	const path =
-		canonicalPath(request.nextUrl.pathname) ?? croatianPageMove(request.nextUrl.pathname);
+	const pathname = request.nextUrl.pathname;
+	const lowered = publicPath(pathname);
+	const path = lowered !== pathname ? lowered : croatianPageMove(pathname);
 	if (path) {
 		const target = request.nextUrl.clone();
 		target.pathname = path;
@@ -310,8 +324,10 @@ export default async function proxy(request: NextRequest) {
 		return answer;
 	};
 	if (shortcut.redirect) return timing(secured(shortcut.redirect, policy));
-	// A Croatian institution's page (`/hr/ustanova/…`) is served by the practitioner route.
-	const served = institutionRoute(request.nextUrl.pathname);
+	// A Croatian institution's page (`/hr/ustanova/…`) is served by the practitioner route, a
+	// listing or directory page in its language's slugs at its stored ones (`/ch-fr/pharmacies/…`
+	// by `/ch-fr/apotheke/…`).
+	const served = institutionRoute(pathname) ?? storedSlugPath(pathname);
 	const routed = served ? routedTo(request, served) : request;
 	const response = intlFor(routed.nextUrl.pathname)(withPolicy(routed, policy, shortcut.checked));
 	if (response.status === 307 && LOCALE_PREFIX.test(request.nextUrl.pathname)) {

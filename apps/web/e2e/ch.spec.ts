@@ -25,8 +25,44 @@ const SEARCH = { "de-CH": "suche", "fr-CH": "recherche", "it-CH": "cerca" } as c
 /** A facility's page in a language. */
 const facility = (locale: SwissLocale, slug: string) =>
 	`${PREFIX[locale]}/${FACILITY[locale]}/${slug}`;
-/** Any other page (a listing, a hub) in a language: listing and place slugs never change. */
-const page_ = (locale: SwissLocale, path: string) => `${PREFIX[locale]}${path}`;
+/**
+ * Each language's URL slug of the listings and cantons these pages use (#262): a listing under
+ * its French or Italian name, a canton under its official name in the language; a district and a
+ * commune keep their one slug.
+ */
+const LISTING_SLUGS: Record<SwissLocale, Record<string, string>> = {
+	"de-CH": {},
+	"fr-CH": {
+		spital: "hopitaux",
+		pflegeheim: "etablissements-medico-sociaux",
+		apotheke: "pharmacies",
+		geburtshaus: "maisons-de-naissance",
+	},
+	"it-CH": {
+		spital: "ospedali",
+		pflegeheim: "case-per-anziani",
+		apotheke: "farmacie",
+		geburtshaus: "case-per-partorienti",
+	},
+};
+const CANTON_SLUGS: Record<SwissLocale, Record<string, string>> = {
+	"de-CH": { geneve: "genf" },
+	"fr-CH": { zuerich: "zurich", bern: "berne", "basel-stadt": "bale-ville" },
+	"it-CH": { zuerich: "zurigo", geneve: "ginevra", bern: "berna", "basel-stadt": "basilea-citta" },
+};
+
+/**
+ * Any other page (a listing, a hub) in a language, from its stored slugs (`/apotheke/geneve`):
+ * the listing and the canton in the language's slugs (`/ch-fr/pharmacies/geneve`,
+ * `/ch-it/farmacie/ginevra`, `/ch/apotheke/genf`).
+ */
+const page_ = (locale: SwissLocale, path: string) => {
+	const [, first, top, ...rest] = path.split("/");
+	if (first === undefined) return PREFIX[locale];
+	const segments = [LISTING_SLUGS[locale][first] ?? first];
+	if (top !== undefined) segments.push(CANTON_SLUGS[locale][top] ?? top, ...rest);
+	return `${PREFIX[locale]}/${segments.join("/")}`;
+};
 
 const HOSPITAL = "stadtspital-musterberg-nord-h367757611";
 const BASEL = "universitaetsspital-muster-basel-h225608997";
@@ -44,7 +80,7 @@ const PHARMACY_GE = "pharmacie-de-l-exemple-gep876101869";
 /** What the raw lists name and the pages must never print (people, companies, e-mails). */
 const FORBIDDEN = ["Fittizio", "Fiduciaria", "Fiktiva", "Erika", "example.ch", "fixture_user"];
 
-/** Listing pages, the same slugs in every language. */
+/** Listing pages, by their stored slugs (each language writes its own, `page_`). */
 const LISTINGS = [
 	"",
 	"/spital",
@@ -289,7 +325,7 @@ test("Switzerland lists by canton, district and commune, and says which cantons 
 			exact: false,
 		}),
 	).toBeVisible();
-	await page.goto("/ch-fr/apotheke");
+	await page.goto("/ch-fr/pharmacies");
 	await expect(
 		page.getByText(
 			`Les pharmacies ne sont listées que pour les cantons ${COVERAGE.pharmaciesFr} : celles des autres cantons ne le sont pas encore.`,
@@ -344,9 +380,9 @@ test("a kind of facility in a place goes to its listing, a doctor is not listed 
 	await page.goto("/ch/suche?quoi=Spital&ou=Z%C3%BCrich");
 	await expect(page).toHaveURL(/\/ch\/spital\/bezirk-zuerich\/zuerich$/);
 	await page.goto("/ch-fr/recherche?quoi=pharmacie&ou=Gen%C3%A8ve");
-	await expect(page).toHaveURL(/\/ch-fr\/apotheke\/canton-de-geneve\/geneve$/);
+	await expect(page).toHaveURL(/\/ch-fr\/pharmacies\/canton-de-geneve\/geneve$/);
 	await page.goto("/ch-it/cerca?quoi=casa%20per%20anziani&ou=Zurigo");
-	await expect(page).toHaveURL(/\/ch-it\/pflegeheim\/bezirk-zuerich\/zuerich$/);
+	await expect(page).toHaveURL(/\/ch-it\/case-per-anziani\/bezirk-zuerich\/zuerich$/);
 	await page.goto("/ch/suche?quoi=Hausarzt");
 	await expect(page.getByText(/nicht aufgeführt|nicht erfasst|noch nicht/).first()).toBeVisible();
 	// It says what is listed instead, from the published lists.
@@ -360,10 +396,10 @@ test("a search from another market moves to Switzerland in the visitor's languag
 	page,
 }) => {
 	await page.goto("/fr/recherche?quoi=pharmacie&ou=Gen%C3%A8ve");
-	await expect(page).toHaveURL(/\/ch-fr\/apotheke\/canton-de-geneve\/geneve$/);
+	await expect(page).toHaveURL(/\/ch-fr\/pharmacies\/canton-de-geneve\/geneve$/);
 	await expect(page.locator("html")).toHaveAttribute("lang", "fr-CH");
 	await page.goto("/it/cerca?quoi=ospedale&ou=Lugano");
-	await expect(page).toHaveURL(/\/ch-it\/spital\/distretto-di-lugano\/lugano$/);
+	await expect(page).toHaveURL(/\/ch-it\/ospedali\/distretto-di-lugano\/lugano$/);
 	await page.goto("/gb/search?quoi=hospital&ou=Zurich");
 	await expect(page).toHaveURL(/\/ch\/spital\/bezirk-zuerich\/zuerich$/);
 	await page.goto("/fr/recherche?ou=Suisse");
@@ -405,6 +441,73 @@ test("`/ch-de` is Switzerland's German pages, for good", async ({ request }) => 
 	expect(new URL(response.headers().location ?? "", "http://x").pathname).toBe("/ch/spital");
 });
 
+test("each language's pages carry its own listing and canton slugs, linked by hreflang both ways", async ({
+	page,
+}) => {
+	const geneva: Record<SwissLocale, string> = {
+		"de-CH": "/ch/apotheke/genf",
+		"fr-CH": "/ch-fr/pharmacies/geneve",
+		"it-CH": "/ch-it/farmacie/ginevra",
+	};
+	expect(triplet((locale) => page_(locale, "/apotheke/geneve"))).toEqual(geneva);
+	for (const locale of LANGUAGES) {
+		expect((await page.goto(geneva[locale]))?.status()).toBe(200);
+		await expect(page.locator("html")).toHaveAttribute("lang", locale);
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			"href",
+			new RegExp(`${geneva[locale]}$`),
+		);
+		expect(await alternatesOf(page)).toEqual(geneva);
+		// The language picker leads to the same page in each language's slugs.
+		const menu = page
+			.locator("header nav")
+			.filter({ has: page.locator("summary") })
+			.last();
+		await menu.locator("summary").click();
+		for (const other of LANGUAGES) {
+			await expect(menu.locator(`a[hreflang="${other}"]`)).toHaveAttribute("href", geneva[other]);
+		}
+	}
+	// The listing's own links (trail, places) are in the language's slugs too.
+	await page.goto("/ch-it/farmacie");
+	await expect(page.locator('main a[href^="/ch-it/apotheke"]')).toHaveCount(0);
+	await expect(page.locator('main a[href="/ch-it/farmacie/ginevra"]').first()).toBeVisible();
+	await page.goto("/ch-fr/annuaire/geneve");
+	await expect(page.locator('main a[href^="/ch-fr/apotheke"]')).toHaveCount(0);
+	await expect(page.locator('main a[href^="/ch-fr/pharmacies/geneve"]').first()).toBeVisible();
+});
+
+test("an old URL moves to each language's slugs for good, in one hop", async ({ request }) => {
+	const moves: [string, string][] = [
+		// The old German slugs under /ch-fr and /ch-it.
+		["/ch-fr/apotheke", "/ch-fr/pharmacies"],
+		["/ch-fr/apotheke/geneve", "/ch-fr/pharmacies/geneve"],
+		["/ch-fr/apotheke/canton-de-geneve/geneve", "/ch-fr/pharmacies/canton-de-geneve/geneve"],
+		["/ch-fr/spital/zuerich", "/ch-fr/hopitaux/zurich"],
+		["/ch-it/spital/bezirk-zuerich/zuerich", "/ch-it/ospedali/bezirk-zuerich/zuerich"],
+		["/ch-it/pflegeheim/zuerich", "/ch-it/case-per-anziani/zurigo"],
+		["/ch-it/elenco/zuerich", "/ch-it/elenco/zurigo"],
+		// A canton under another language's name, on the German pages too.
+		["/ch/apotheke/geneve", "/ch/apotheke/genf"],
+		["/ch/verzeichnis/geneve", "/ch/verzeichnis/genf"],
+		// Upper case: lowercased and moved in the same hop.
+		["/CH-FR/Apotheke/Geneve", "/ch-fr/pharmacies/geneve"],
+	];
+	for (const [from, to] of moves) {
+		const response = await request.get(from, { maxRedirects: 0 });
+		expect(response.status(), from).toBe(308);
+		expect(new URL(response.headers().location ?? "", "http://x").pathname, from).toBe(to);
+		const target = await request.get(to, { maxRedirects: 0 });
+		expect(target.status(), to).toBe(200);
+	}
+	// `/ch-de` moves to the German pages' slugs in the same hop.
+	const alias = await request.get("/ch-de/apotheke/geneve", { maxRedirects: 0 });
+	expect(alias.status()).toBe(301);
+	expect(new URL(alias.headers().location ?? "", "http://x").pathname).toBe("/ch/apotheke/genf");
+	// Another language's slug is not this one's: no guess, a 404.
+	expect((await request.get("/ch-fr/ospedali", { maxRedirects: 0 })).status()).toBe(404);
+});
+
 test("Switzerland's sitemaps list its pages in each language at its paths", async ({ request }) => {
 	const index = await (await request.get("/sitemap.xml")).text();
 	for (const locale of LANGUAGES) {
@@ -419,6 +522,13 @@ test("Switzerland's sitemaps list its pages in each language at its paths", asyn
 		expect(listings).toContain(`${page_(locale, "/spital/bezirk-zuerich/zuerich")}</loc>`);
 		// The stand-in districts' listings are never indexed.
 		expect(listings).not.toContain(`${page_(locale, "/apotheke/canton-de-geneve")}</loc>`);
+		// The language's slugs only: no German listing slug under /ch-fr or /ch-it (#262).
+		if (locale !== "de-CH") {
+			expect(listings).not.toMatch(/\/(spital|pflegeheim|apotheke|geburtshaus)[/<]/);
+			const hubs = await (await request.get(`/sitemaps/${segment}/lieux-0.xml`)).text();
+			expect(hubs).toContain(`${page_(locale, `/${DIRECTORY[locale]}/zuerich`)}</loc>`);
+			expect(hubs).not.toContain(`/${DIRECTORY[locale]}/zuerich</loc>`);
+		}
 		const statics = await (await request.get(`/sitemaps/${segment}/pages-0.xml`)).text();
 		expect(statics).toContain(`${PREFIX[locale]}</loc>`);
 		expect(statics).not.toContain(`${PREFIX[locale]}/pro</loc>`);

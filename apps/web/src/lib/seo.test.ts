@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { Href } from "~/i18n/navigation";
 import { canonicalPath } from "./canonical-path";
 import { pickMessages } from "./client-messages";
 import { robotsFor } from "./robots";
@@ -242,10 +243,24 @@ describe("hreflang below the homes", () => {
 				"it-CH",
 			),
 		).toEqual({
+			// Each language's listing slug (#262); a district and a commune keep their one slug.
 			"de-CH": "https://apercura.org/ch/spital/bezirk-zuerich/zuerich",
-			"fr-CH": "https://apercura.org/ch-fr/spital/bezirk-zuerich/zuerich",
-			"it-CH": "https://apercura.org/ch-it/spital/bezirk-zuerich/zuerich",
+			"fr-CH": "https://apercura.org/ch-fr/hopitaux/bezirk-zuerich/zuerich",
+			"it-CH": "https://apercura.org/ch-it/ospedali/bezirk-zuerich/zuerich",
 		});
+		// A canton under its official name in each language, both ways.
+		const canton = {
+			pathname: "/[specialite]/[dept]/[[...rest]]",
+			params: { specialite: "apotheke", dept: "geneve", rest: undefined },
+		} satisfies Href;
+		const cantonAlternates = {
+			"de-CH": "https://apercura.org/ch/apotheke/genf",
+			"fr-CH": "https://apercura.org/ch-fr/pharmacies/geneve",
+			"it-CH": "https://apercura.org/ch-it/farmacie/ginevra",
+		};
+		for (const locale of ["de-CH", "fr-CH", "it-CH"] as const) {
+			expect(marketAlternates(canton, locale)).toEqual(cantonAlternates);
+		}
 		expect(marketAlternates("/mentions-legales", "fr-CH")).toEqual({
 			"de-CH": "https://apercura.org/ch/impressum",
 			"fr-CH": "https://apercura.org/ch-fr/mentions-legales",
@@ -254,6 +269,32 @@ describe("hreflang below the homes", () => {
 		expect(marketAlternates("/annuaire", "de-CH")?.["it-CH"]).toBe(
 			"https://apercura.org/ch-it/elenco",
 		);
+	});
+
+	it("links a Belgian listing to itself in Dutch and French, each in its own slugs", () => {
+		vi.stubEnv("APP_URL", "https://apercura.org");
+		const liege = {
+			pathname: "/[specialite]/[dept]/[[...rest]]",
+			params: { specialite: "woonzorgcentra", dept: "liege", rest: ["liege"] },
+		} satisfies Href;
+		const expected = {
+			"nl-BE": "https://apercura.org/be/woonzorgcentra/luik/liege",
+			"fr-BE": "https://apercura.org/be-fr/maisons-de-repos/liege/liege",
+		};
+		expect(marketAlternates(liege, "nl-BE")).toEqual(expected);
+		expect(marketAlternates(liege, "fr-BE")).toEqual(expected);
+		expect(
+			marketAlternates(
+				{
+					pathname: "/annuaire/[dept]/[commune]",
+					params: { dept: "bruxelles-capitale-brussel-hoofdstad", commune: "ixelles-elsene" },
+				},
+				"fr-BE",
+			),
+		).toEqual({
+			"nl-BE": "https://apercura.org/be/overzicht/brussel-hoofdstad/elsene",
+			"fr-BE": "https://apercura.org/be-fr/annuaire/bruxelles-capitale/ixelles",
+		});
 	});
 
 	it("gives no alternate to a market of one indexed language, nor to an interface translation", () => {

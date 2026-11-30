@@ -133,7 +133,8 @@ export const NETHERLANDS_SEGMENT = "nl";
 /**
  * The path segment of the Belgian market (`/be/woonzorgcentra/oost-vlaanderen/gent`): `/be` for its
  * Dutch pages (`nl-BE`), `/be-fr` for its French ones (`fr-BE`), as Switzerland's: both market
- * languages, indexed, with hreflang between them; `/be-nl` redirects to `/be`.
+ * languages, indexed, with hreflang between them, each in its own listing and place slugs
+ * (`/be-fr/maisons-de-repos/liege/liege`, ~/lib/localized-slugs); `/be-nl` redirects to `/be`.
  */
 export const BELGIUM_SEGMENT = "be";
 

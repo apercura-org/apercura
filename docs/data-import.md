@@ -4900,9 +4900,10 @@ mergers, which placing handles.
   read: `nom_dir`, `nom_repr_po` (people), `nom_po` and `bce_nne_id` (the
   organising body, a natural person for some), `mail` (often a person's), `fax`.
   Service flats (`RS`) and day centres (`CJ`) are left out.
-- Listing slugs are Dutch and plural, the same in both languages
-  (`/be/woonzorgcentra/…`, `/be-fr/woonzorgcentra/…`): the Netherlands' are
-  singular (`ziekenhuis`).
+- Listing slugs are Dutch and plural (`woonzorgcentra`): the Netherlands' are
+  singular (`ziekenhuis`). They stay the keys; the French pages write them in
+  French at the edge only (`/be-fr/maisons-de-repos/…`, #262), so an import
+  never changes a URL.
 
 ### Identifiers
 

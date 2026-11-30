@@ -1,6 +1,7 @@
 import { LOCALE_PREFIXES, LOCALES, type Locale } from "~/i18n/locales";
 import { routing } from "~/i18n/routing";
 import { institutionPath } from "~/lib/institution-path";
+import { localizedSlugPath } from "~/lib/localized-slugs";
 import type { SitemapChunk, SitemapMarket } from "~/server/queries/sitemap-sql";
 
 /** XML of sitemaps and sitemap indexes (sitemaps.org 0.9), without changefreq or priority. */
@@ -114,8 +115,9 @@ export const francePath = (path: string) =>
 /**
  * First segments of the internal (French) paths and their form in each locale
  * (`praticien` → `arzt` in Austria), from the routing table: the read models
- * store internal paths, the sitemaps print public ones. Listing slugs, place
- * slugs and dynamic segments are data and stay as they are.
+ * store internal paths, the sitemaps print public ones. Listing slugs, place slugs and dynamic
+ * segments are data and stay as they are here (`marketPagePath` writes Switzerland's and
+ * Belgium's in their language).
  */
 const FIRST_SEGMENTS: ReadonlyMap<string, Record<Locale, string>> = (() => {
 	const map = new Map<string, Record<Locale, string>>();
@@ -152,8 +154,9 @@ export function marketPagePath(market: SitemapMarket, path: string): string {
 	if (path === "/") return prefix;
 	const [, first = "", ...rest] = path.split("/");
 	const translated = FIRST_SEGMENTS.get(first)?.[locale] ?? first;
-	// A Croatian institution's page under its own segment (`/hr/ustanova/…`).
-	return institutionPath(`${prefix}/${[translated, ...rest].join("/")}`);
+	// A Croatian institution's page under its own segment (`/hr/ustanova/…`); a listing or a
+	// directory hub of Switzerland's and Belgium's languages in its language's slugs.
+	return localizedSlugPath(institutionPath(`${prefix}/${[translated, ...rest].join("/")}`));
 }
 
 /** Indexable pages that do not come from the read models, as French paths. */

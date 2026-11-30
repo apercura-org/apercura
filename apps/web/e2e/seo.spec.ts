@@ -379,18 +379,27 @@ const PAGES: Expected[] = [
 		{ robots: "index, follow", types: ["WebPage", "BreadcrumbList", "Pharmacy"] },
 	),
 	...swissPages(
+		// Each language's listing slug and canton name (#262).
 		{
 			"de-CH": "/ch/spital/zuerich",
-			"fr-CH": "/ch-fr/spital/zuerich",
-			"it-CH": "/ch-it/spital/zuerich",
+			"fr-CH": "/ch-fr/hopitaux/zurich",
+			"it-CH": "/ch-it/ospedali/zurigo",
 		},
 		{ robots: "index, follow", types: ["CollectionPage", "BreadcrumbList", "ItemList"] },
 	),
 	...swissPages(
 		{
 			"de-CH": "/ch/spital/bezirk-zuerich/zuerich",
-			"fr-CH": "/ch-fr/spital/bezirk-zuerich/zuerich",
-			"it-CH": "/ch-it/spital/bezirk-zuerich/zuerich",
+			"fr-CH": "/ch-fr/hopitaux/bezirk-zuerich/zuerich",
+			"it-CH": "/ch-it/ospedali/bezirk-zuerich/zuerich",
+		},
+		{ robots: "index, follow", types: ["CollectionPage", "BreadcrumbList", "ItemList"] },
+	),
+	...swissPages(
+		{
+			"de-CH": "/ch/apotheke/genf",
+			"fr-CH": "/ch-fr/pharmacies/geneve",
+			"it-CH": "/ch-it/farmacie/ginevra",
 		},
 		{ robots: "index, follow", types: ["CollectionPage", "BreadcrumbList", "ItemList"] },
 	),
@@ -512,7 +521,14 @@ const PAGES: Expected[] = [
 	...belgianPages(
 		{
 			"nl-BE": "/be/woonzorgcentra/oost-vlaanderen/gent",
-			"fr-BE": "/be-fr/woonzorgcentra/oost-vlaanderen/gent",
+			"fr-BE": "/be-fr/maisons-de-repos/flandre-orientale/gent",
+		},
+		{ robots: "index, follow", types: ["CollectionPage", "BreadcrumbList", "ItemList"] },
+	),
+	...belgianPages(
+		{
+			"nl-BE": "/be/woonzorgcentra/luik/liege",
+			"fr-BE": "/be-fr/maisons-de-repos/liege/liege",
 		},
 		{ robots: "index, follow", types: ["CollectionPage", "BreadcrumbList", "ItemList"] },
 	),

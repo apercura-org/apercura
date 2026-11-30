@@ -20,7 +20,14 @@ const BASTOGNE_HOME = "/be-fr/etablissement/residence-exemple-du-plateau-w182003
 const HOSPITAL = "/be/zorglocatie/voorbeeldziekenhuis-leuven-v99902";
 const MENTAL_HEALTH = "/be/geestelijke-gezondheidszorg/limburg/genk";
 const GENT_CARE_HOMES = "/be/woonzorgcentra/oost-vlaanderen/gent";
-const LIEGE_CARE_HOMES = "/be-fr/woonzorgcentra/liege/liege";
+const LIEGE_CARE_HOMES = "/be-fr/maisons-de-repos/liege/liege";
+/** The same listing on the Dutch pages: Liège's province under its Dutch name (#262). */
+const LIEGE_CARE_HOMES_NL = "/be/woonzorgcentra/luik/liege";
+/** The City of Brussels' care homes, in each language's names. */
+const BRUSSELS_CARE_HOMES = {
+	"nl-BE": "/be/woonzorgcentra/brussel-hoofdstad/brussel",
+	"fr-BE": "/be-fr/maisons-de-repos/bruxelles-capitale/bruxelles",
+} as const;
 
 const PAGES: readonly [string, "nl-BE" | "fr-BE"][] = [
 	["/be", "nl-BE"],
@@ -29,6 +36,10 @@ const PAGES: readonly [string, "nl-BE" | "fr-BE"][] = [
 	["/be/woonzorgcentra/oost-vlaanderen", "nl-BE"],
 	[GENT_CARE_HOMES, "nl-BE"],
 	[LIEGE_CARE_HOMES, "fr-BE"],
+	[LIEGE_CARE_HOMES_NL, "nl-BE"],
+	["/be-fr/maisons-de-repos", "fr-BE"],
+	["/be-fr/hopitaux", "fr-BE"],
+	[BRUSSELS_CARE_HOMES["fr-BE"], "fr-BE"],
 	["/be/ziekenhuizen", "nl-BE"],
 	[MENTAL_HEALTH, "nl-BE"],
 	[CARE_HOME, "nl-BE"],
@@ -38,6 +49,7 @@ const PAGES: readonly [string, "nl-BE" | "fr-BE"][] = [
 	[HOSPITAL, "nl-BE"],
 	["/be/overzicht", "nl-BE"],
 	["/be-fr/annuaire/hainaut", "fr-BE"],
+	["/be/overzicht/henegouwen", "nl-BE"],
 	["/be/over", "nl-BE"],
 	["/be-fr/a-propos", "fr-BE"],
 	["/be/zoeken?quoi=woonzorgcentrum", "nl-BE"],
@@ -144,7 +156,7 @@ test("a Walloon care home's page: its SPW number, its landline, its credit in ea
 test("the Walloon list's directors, representatives and e-mails never reach a page", async ({
 	request,
 }) => {
-	for (const path of [WALLOON_HOME, BASTOGNE_HOME, LIEGE_CARE_HOMES, "/be-fr/woonzorgcentra"]) {
+	for (const path of [WALLOON_HOME, BASTOGNE_HOME, LIEGE_CARE_HOMES, "/be-fr/maisons-de-repos"]) {
 		const html = await (await request.get(path)).text();
 		for (const word of NEVER_READ) expect(html, `${path} ${word}`).not.toContain(word);
 	}
@@ -156,7 +168,7 @@ test("a home of a municipality merged in 2025 is placed in today's municipality"
 	const response = await page.goto(BASTOGNE_HOME);
 	expect(response?.status()).toBe(200);
 	await expect(page.getByText(/6600 Bastogne/).first()).toBeVisible();
-	await page.goto("/be-fr/woonzorgcentra/luxembourg/bastogne");
+	await page.goto("/be-fr/maisons-de-repos/luxembourg/bastogne");
 	await expect(
 		page.getByRole("link", { name: /Résidence Exemple du Plateau/ }).first(),
 	).toBeVisible();
@@ -167,8 +179,10 @@ test("Brussels' municipalities carry both their names; a Flemish home there is l
 }) => {
 	await page.goto(LAKEN);
 	await expect(page.getByText(/1020 Bruxelles \/ Brussel/).first()).toBeVisible();
-	await page.goto("/be/woonzorgcentra/bruxelles-capitale-brussel-hoofdstad/bruxelles-brussel");
-	await expect(page.getByRole("link", { name: /WZC Voorbeeldhuis Laken/ }).first()).toBeVisible();
+	for (const path of Object.values(BRUSSELS_CARE_HOMES)) {
+		await page.goto(path);
+		await expect(page.getByRole("link", { name: /WZC Voorbeeldhuis Laken/ }).first()).toBeVisible();
+	}
 });
 
 test("a hospital and a mental-health centre read as their kind, a campus after its hospital", async ({
@@ -198,6 +212,70 @@ test("`/be-nl` is Belgium's Dutch pages, at `/be`", async ({ request }) => {
 	expect(new URL(response.headers().location ?? "", "http://localhost").pathname).toBe(
 		"/be/woonzorgcentra",
 	);
+	// In the Dutch pages' slugs, in the same hop.
+	const liege = await request.get("/be-nl/woonzorgcentra/liege/liege", { maxRedirects: 0 });
+	expect(liege.status()).toBe(301);
+	expect(new URL(liege.headers().location ?? "", "http://localhost").pathname).toBe(
+		LIEGE_CARE_HOMES_NL,
+	);
+});
+
+test("each language's listings carry its own slugs, linked by hreflang both ways", async ({
+	page,
+}) => {
+	const liege = { "nl-BE": LIEGE_CARE_HOMES_NL, "fr-BE": LIEGE_CARE_HOMES } as const;
+	for (const [locale, path] of Object.entries(liege)) {
+		expect((await page.goto(path))?.status()).toBe(200);
+		await expect(page.locator("html")).toHaveAttribute("lang", locale);
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			"href",
+			new RegExp(`${path}$`),
+		);
+		for (const [other, otherPath] of Object.entries(liege)) {
+			await expect(page.locator(`link[rel="alternate"][hreflang="${other}"]`)).toHaveAttribute(
+				"href",
+				new RegExp(`${otherPath}$`),
+			);
+		}
+	}
+	// The French listing's links stay in French slugs: its places, its trail.
+	await page.goto("/be-fr/maisons-de-repos");
+	await expect(page.locator('main a[href^="/be-fr/woonzorgcentra"]')).toHaveCount(0);
+	await expect(page.locator('main a[href="/be-fr/maisons-de-repos/anvers"]').first()).toBeVisible();
+	await page.goto(BRUSSELS_CARE_HOMES["fr-BE"]);
+	await expect(page.locator('link[rel="alternate"][hreflang="nl-BE"]')).toHaveAttribute(
+		"href",
+		new RegExp(`${BRUSSELS_CARE_HOMES["nl-BE"]}$`),
+	);
+});
+
+test("an old URL moves to each language's slugs for good, in one hop", async ({ request }) => {
+	const moves: [string, string][] = [
+		// The old Dutch slugs under /be-fr.
+		["/be-fr/woonzorgcentra", "/be-fr/maisons-de-repos"],
+		["/be-fr/woonzorgcentra/liege/liege", LIEGE_CARE_HOMES],
+		["/be-fr/woonzorgcentra/antwerpen/antwerpen", "/be-fr/maisons-de-repos/anvers/antwerpen"],
+		["/be-fr/ziekenhuizen/oost-vlaanderen/gent", "/be-fr/hopitaux/flandre-orientale/gent"],
+		[
+			"/be-fr/woonzorgcentra/bruxelles-capitale-brussel-hoofdstad/bruxelles-brussel",
+			BRUSSELS_CARE_HOMES["fr-BE"],
+		],
+		["/be-fr/annuaire/antwerpen", "/be-fr/annuaire/anvers"],
+		// A province or Brussels under its French name on the Dutch pages.
+		["/be/woonzorgcentra/liege/liege", LIEGE_CARE_HOMES_NL],
+		[
+			"/be/woonzorgcentra/bruxelles-capitale-brussel-hoofdstad/bruxelles-brussel",
+			BRUSSELS_CARE_HOMES["nl-BE"],
+		],
+		["/be/overzicht/hainaut", "/be/overzicht/henegouwen"],
+		["/BE-FR/Woonzorgcentra", "/be-fr/maisons-de-repos"],
+	];
+	for (const [from, to] of moves) {
+		const response = await request.get(from, { maxRedirects: 0 });
+		expect(response.status(), from).toBe(308);
+		expect(new URL(response.headers().location ?? "", "http://localhost").pathname, from).toBe(to);
+		expect((await request.get(to, { maxRedirects: 0 })).status(), to).toBe(200);
+	}
 });
 
 test("the homes are Belgium's, in Dutch and French, with their samples, alternates and sources", async ({
@@ -242,6 +320,11 @@ test("a search for a Belgian place and kind lands on its listing, in the visitor
 		// From another market, in that market's words and language.
 		["/fr/recherche?quoi=maison%20de%20repos&ou=Li%C3%A8ge", LIEGE_CARE_HOMES],
 		["/nl/zoeken?quoi=ziekenhuis&ou=Gent", "/be/ziekenhuizen/oost-vlaanderen/gent"],
+		["/be/zoeken?quoi=woonzorgcentrum&ou=Li%C3%A8ge", LIEGE_CARE_HOMES_NL],
+		[
+			"/be-fr/recherche?quoi=maison%20de%20repos&ou=Gent",
+			"/be-fr/maisons-de-repos/flandre-orientale/gent",
+		],
 		["/fr/recherche?ou=Belgique", "/be-fr"],
 	] as const) {
 		const response = await request.get(from, { maxRedirects: 0 });
@@ -276,4 +359,16 @@ test("the sitemaps list Belgium's pages under /sitemaps/be and /sitemaps/be-fr",
 	expect(await (await request.get("/sitemaps/be-fr/praticiens-0.xml")).text()).toContain(
 		`${CARE_HOME_FR}<`,
 	);
+	// Each language's listings and hubs in its own slugs, the old ones never (#262).
+	const dutch = await (await request.get("/sitemaps/be/listes-0.xml")).text();
+	expect(dutch).toContain(`${LIEGE_CARE_HOMES_NL}<`);
+	expect(dutch).toContain(`${BRUSSELS_CARE_HOMES["nl-BE"]}<`);
+	expect(dutch).not.toContain("/be/woonzorgcentra/liege");
+	const french = await (await request.get("/sitemaps/be-fr/listes-0.xml")).text();
+	expect(french).toContain(`${LIEGE_CARE_HOMES}<`);
+	expect(french).toContain(`${BRUSSELS_CARE_HOMES["fr-BE"]}<`);
+	expect(french).not.toMatch(/\/be-fr\/(woonzorgcentra|ziekenhuizen|thuisverpleging)[/<]/);
+	const hubs = await (await request.get("/sitemaps/be-fr/lieux-0.xml")).text();
+	expect(hubs).toContain("/be-fr/annuaire/anvers<");
+	expect(hubs).not.toContain("/be-fr/annuaire/antwerpen<");
 });

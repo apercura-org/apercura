@@ -15,11 +15,11 @@
  * Wallonia's hospitals have no open list: they are not covered yet.
  *
  * Labels are not stored here: they live in the i18n catalogs under `taxonomy.*`, keyed by listing
- * slug, like the other markets'. One slug per listing, in both languages of the market, as
- * Switzerland's (`/be/woonzorgcentra/…` and `/be-fr/woonzorgcentra/…`): Dutch, the language of
- * most of the market's people and of most of its lists, in the plural, since the Netherlands'
- * singular slugs (`ziekenhuis`) name the Dutch market. Slugs never collide with another market's
- * (tested).
+ * slug, like the other markets'. One slug per listing, its key in both languages of the market:
+ * Dutch, the language of most of the market's people and of most of its lists, in the plural,
+ * since the Netherlands' singular slugs (`ziekenhuis`) name the Dutch market. Slugs never collide
+ * with another market's (tested). The French pages' URLs write each listing in French
+ * (`BE_LISTING_SLUGS_BY_LANGUAGE`, `/be-fr/maisons-de-repos/…`, #262).
  */
 
 /** General hospitals (algemene ziekenhuizen), one page per campus. */
@@ -43,6 +43,26 @@ export const BE_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: bo
 	[BE_PSYCHIATRIC_CARE_HOME]: { slug: "psychiatrische-verzorgingstehuizen", enabled: true },
 	[BE_MENTAL_HEALTH_CENTRE]: { slug: "geestelijke-gezondheidszorg", enabled: true },
 	[BE_HOME_NURSING]: { slug: "thuisverpleging", enabled: true },
+};
+
+/**
+ * The URL slug of each listing on the French pages (`/be-fr`), by its slug: the listing's French
+ * name as France's pages print it (the `taxonomy.listing` labels of the French catalog, tested in
+ * the web app), so `/be-fr/maisons-de-repos/…` reads as the Dutch pages' `/be/woonzorgcentra/…`
+ * does. The Dutch slug stays the listing's key everywhere else (the read models, the catalogs,
+ * the search): only its URLs change (the web app's `~/lib/localized-slugs`).
+ */
+export const BE_LISTING_SLUGS_BY_LANGUAGE: Readonly<
+	Record<"fr", Readonly<Record<string, string>>>
+> = {
+	fr: {
+		ziekenhuizen: "hopitaux",
+		"psychiatrische-ziekenhuizen": "hopitaux-psychiatriques",
+		woonzorgcentra: "maisons-de-repos",
+		"psychiatrische-verzorgingstehuizen": "maisons-de-soins-psychiatriques",
+		"geestelijke-gezondheidszorg": "centres-de-sante-mentale",
+		thuisverpleging: "services-de-soins-infirmiers-a-domicile",
+	},
 };
 
 export const BE_DEFAULT_PROFESSIONS = [
