@@ -791,6 +791,17 @@
 			"item": "{sources} : {value}",
 			"asOf": "données de {date}",
 			"edition": "édition {edition}"
+		},
+		"errorLogs": {
+			"heading": "Journaux d’erreurs techniques",
+			"body": [
+				"Quand le site ou l’une de ses tâches de fond (tâches planifiées, imports de données ouvertes) échoue, un rapport d’erreur est conservé pour que le défaut puisse être trouvé et corrigé.",
+				"Données : le type d’erreur ; son message, seulement s’il s’agit d’un code technique fixe (tout autre message est remplacé par un texte de substitution, car un texte libre pourrait contenir des données personnelles) ; l’endroit du programme où l’erreur s’est produite (fichier, fonction, ligne) ; l’adresse de la page, identifiants remplacés et sans paramètres de requête, donc sans aucun terme de recherche ; l’heure ; la version du logiciel ; le nom et la version majeure de l’environnement d’exécution ou du navigateur.",
+				"Jamais enregistrés, par conception : les adresses IP, les cookies, les en-têtes des requêtes (hors type et longueur du contenu), le contenu des formulaires et le corps des requêtes, les identifiants de compte ou d’utilisateur, les noms, adresses e-mail, numéros de téléphone, données de santé, détails de rendez-vous et jetons. Chaque rapport est filtré sur le serveur du site avant d’être enregistré. Quand un script échoue dans votre navigateur, son rapport n’est envoyé qu’à ce site, qui le filtre puis le transmet : votre navigateur ne contacte jamais de tiers."
+			],
+			"basis": "Finalités : détecter, comprendre et corriger les dysfonctionnements, et garder le service sûr et disponible. Base légale : l’intérêt légitime (article 6.1.f du RGPD) ; ces rapports participent aussi à la sécurité du traitement (article 32).",
+			"storage": "Stockage : les rapports sont conservés dans Bugsink, un logiciel open source de suivi des erreurs que le responsable de traitement exploite lui-même sur son propre serveur de supervision, hébergé par l’hébergeur cité parmi les destinataires. Aucun service tiers de suivi des erreurs n’est utilisé, et les rapports ne sont communiqués à personne.",
+			"retention": "Durée : les rapports sont supprimés automatiquement au bout de 30 jours, et seuls les plus récents sont gardés dans cette limite. Si, malgré ces précautions, un rapport contient des données personnelles, il est supprimé dès que cela est constaté, et en tout état de cause au bout de 30 jours. Les droits décrits sur cette page s’appliquent aussi à ces rapports."
 		}
 	},
 	"AboutPage": {

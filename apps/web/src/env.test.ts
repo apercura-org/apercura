@@ -63,6 +63,34 @@ describe("environment validation messages", () => {
 		]);
 	});
 
+	it("leaves error tracking off by default and checks its DSN and rate in production", () => {
+		const parsed = serverSchema.parse(PRODUCTION);
+		expect(parsed.SENTRY_DSN).toBeUndefined();
+		expect(parsed.SENTRY_TRACES_SAMPLE_RATE).toBe(0);
+		expect(parsed.SENTRY_BROWSER_ERRORS).toBe(true);
+		const dsn = "https://0123abcd@errors.apercura.example/1";
+		expect(issuesOf(serverSchema, { ...PRODUCTION, SENTRY_DSN: dsn })).toEqual([]);
+		expect(
+			issuesOf(serverSchema, { ...PRODUCTION, SENTRY_DSN: "http://0123abcd@localhost:8000/1" }),
+		).toEqual([]);
+		expect(
+			issuesOf(serverSchema, {
+				...PRODUCTION,
+				SENTRY_DSN: "http://0123abcd@errors.apercura.example/1",
+			}),
+		).toEqual([
+			"SENTRY_DSN must use https:// in production (error reports cross to another server)",
+		]);
+		expect(
+			issuesOf(serverSchema, { ...PRODUCTION, SENTRY_DSN: "https://errors.apercura.example/" }),
+		).toEqual([
+			"SENTRY_DSN must look like https://<key>@<host>/<project id> (Bugsink: the project's settings)",
+		]);
+		expect(issuesOf(serverSchema, { ...PRODUCTION, SENTRY_TRACES_SAMPLE_RATE: "2" })).toHaveLength(
+			1,
+		);
+	});
+
 	it("leaves the legal variables optional outside production", () => {
 		expect(issuesOf(serverSchema, VALID)).toEqual([]);
 	});

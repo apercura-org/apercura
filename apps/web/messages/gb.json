@@ -282,5 +282,10 @@
 		"email": {
 			"footer": "Apercura: the open directory of GP practices, dental practices and pharmacies in the United Kingdom. Free and open source."
 		}
+	},
+	"Institutional": {
+		"errorLogs": {
+			"basis": "Purposes: detecting, understanding and fixing malfunctions, and keeping the service secure and available. Legal basis: legitimate interests (UK GDPR article 6(1)(f)); these reports are also part of securing the processing (article 32)."
+		}
 	}
 }

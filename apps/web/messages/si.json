@@ -426,6 +426,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "{date}",
 			"edition": "izdaja {edition}"
+		},
+		"errorLogs": {
+			"heading": "Tehnični dnevniki napak",
+			"body": [
+				"Ko spletno mesto ali katero od njegovih opravil v ozadju (načrtovana opravila, uvoz odprtih podatkov) ne uspe, shranimo poročilo o napaki, da lahko okvaro najdemo in odpravimo.",
+				"Podatki: vrsta napake; njeno sporočilo, le če gre za stalno tehnično kodo (vsako drugo sporočilo nadomesti nadomestno besedilo, saj bi prosto besedilo lahko vsebovalo osebne podatke); mesto v programu, kjer je prišlo do napake (datoteka, funkcija, vrstica); naslov strani z nadomeščenimi identifikatorji in brez parametrov poizvedbe, torej brez iskalnih izrazov; čas; različica programske opreme; ime in glavna različica izvajalnega okolja ali brskalnika.",
+				"Že po zasnovi se nikoli ne beležijo: naslovi IP, piškotki, glave zahtevkov (razen vrste in dolžine vsebine), vsebina obrazcev in telesa zahtevkov, identifikatorji računov ali uporabnikov, imena, e-poštni naslovi, telefonske številke, podatki o zdravju, podrobnosti terminov in žetoni. Vsako poročilo se pred shranjevanjem filtrira na lastnem strežniku spletnega mesta. Ko v vašem brskalniku ne uspe skript, se njegovo poročilo pošlje le temu spletnemu mestu, ki ga filtrira in posreduje naprej: vaš brskalnik nikoli ne vzpostavi stika s tretjo osebo."
+			],
+			"basis": "Namena: odkrivanje, razumevanje in odpravljanje motenj v delovanju ter ohranjanje varnosti in razpoložljivosti storitve. Pravna podlaga: zakoniti interes (točka (f) člena 6(1) GDPR); poročila so tudi del varnosti obdelave (člen 32).",
+			"storage": "Shranjevanje: poročila hranimo v Bugsinku, odprtokodni programski opremi za sledenje napakam, ki jo upravljavec sam poganja na lastnem nadzornem strežniku pri ponudniku gostovanja, navedenem med uporabniki. Zunanje storitve za sledenje napakam ne uporabljamo in poročil ne posredujemo nikomur.",
+			"retention": "Hramba: poročila se samodejno izbrišejo po 30 dneh, v tem času pa se hranijo le najnovejša. Če bi poročilo kljub tem previdnostnim ukrepom vsebovalo osebne podatke, ga izbrišemo takoj, ko to opazimo, v vsakem primeru pa po 30 dneh. Pravice, opisane na tej strani, veljajo tudi za ta poročila."
 		}
 	},
 	"AboutPage": {

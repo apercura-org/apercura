@@ -2,7 +2,7 @@ import { LEGAL_REVIEW_PLACEHOLDERS, transfersSection } from "~/lib/legal";
 import type { MarketLegal, SourceRow } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
 import { getRegistryStatus, type RegistryFile } from "~/server/queries/registry";
-import { audienceSection } from "./shared";
+import { audienceSection, errorLogsSection } from "./shared";
 
 /*
  * France's institutional pages, also shown in the interface translations (`/fr-en`, `/fr-de`,
@@ -135,6 +135,7 @@ export const franceLegal: MarketLegal = {
 				{ id: "transferts", prose: (ctx) => transfersSection(ctx.env.hdsHost) },
 				{ id: "cookies", prose: "cookies" },
 				audienceSection("mesure-audience"),
+				errorLogsSection("journaux-erreurs"),
 				{
 					id: "droits",
 					prose: "rights",

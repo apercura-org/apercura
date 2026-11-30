@@ -458,6 +458,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "stand van {date}",
 			"edition": "editie {edition}"
+		},
+		"errorLogs": {
+			"heading": "Technische foutlogboeken",
+			"body": [
+				"Als de site of een van haar achtergrondtaken (geplande taken, imports van open data) mislukt, wordt een foutrapport bewaard, zodat de storing kan worden gevonden en verholpen.",
+				"Gegevens: het type fout; de foutmelding, alleen als die een vaste technische code is (elke andere melding wordt vervangen door een plaatsaanduiding, omdat vrije tekst persoonsgegevens zou kunnen bevatten); de plek in het programma waar de fout optrad (bestand, functie, regel); het adres van de pagina, met vervangen identificatiegegevens en zonder queryparameters, dus zonder zoektermen; het tijdstip; de versie van de software; de naam en de hoofdversie van de runtime of de browser.",
+				"Door het ontwerp nooit vastgelegd: IP-adressen, cookies, verzoekheaders (behalve het type en de lengte van de inhoud), formulierinhoud en de inhoud van verzoeken, account- of gebruikers-ID’s, namen, e-mailadressen, telefoonnummers, gezondheidsgegevens, afspraakgegevens en tokens. Elk rapport wordt op de eigen server van de site gefilterd voordat het wordt opgeslagen. Als er in uw browser een script mislukt, wordt het rapport alleen naar deze site gestuurd, die het filtert en doorgeeft: uw browser maakt nooit contact met een derde partij."
+			],
+			"basis": "Doeleinden: storingen opsporen, begrijpen en verhelpen, en de dienst veilig en beschikbaar houden. Rechtsgrond: gerechtvaardigd belang (artikel 6, lid 1, onder f, AVG); deze rapporten maken ook deel uit van de beveiliging van de verwerking (artikel 32).",
+			"storage": "Opslag: de rapporten worden bewaard in Bugsink, opensourcesoftware voor het bijhouden van fouten die de verwerkingsverantwoordelijke zelf beheert op een eigen monitoringserver, gehost door de hostingprovider die bij de ontvangers wordt genoemd. Er wordt geen externe dienst voor foutopvolging gebruikt en de rapporten worden met niemand gedeeld.",
+			"retention": "Bewaartermijn: rapporten worden na 30 dagen automatisch verwijderd, en binnen die termijn worden alleen de recentste bewaard. Mocht een rapport ondanks deze voorzorgen toch persoonsgegevens bevatten, dan wordt het verwijderd zodra dat wordt opgemerkt, en in elk geval na 30 dagen. De rechten die op deze pagina worden beschreven, gelden ook voor deze rapporten."
 		}
 	},
 	"AboutPage": {

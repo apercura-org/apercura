@@ -84,6 +84,8 @@ main() {
 	}
 
 	log "building the image"
+	# The release the error reports are tagged with (docs/monitoring.md).
+	export SOURCE_COMMIT="$sha"
 	compose build || fail "image build failed (still running the previous containers)"
 	log "starting the stack (migrations first)"
 	compose up -d || fail "docker compose up failed (see: docker compose logs migrate app)"

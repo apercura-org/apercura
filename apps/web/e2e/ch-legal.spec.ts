@@ -116,12 +116,14 @@ test("the privacy notice has the nFADP sections, in each language", async ({ pag
 	for (const locale of LANGUAGES) {
 		await page.goto(PAGES.privacy[locale]);
 		const main = page.locator("main");
-		// The controller, the law it follows, the information owed, disclosure abroad, the
-		// objection, the rights and the GDPR for visitors in the EU: each a section with a heading.
+		// The controller, the law it follows, the information owed, the error logs, disclosure
+		// abroad, the objection, the rights and the GDPR for visitors in the EU: each a section with
+		// a heading.
 		for (const id of [
 			"controller",
 			"law",
 			"information",
+			"error-logs",
 			"abroad",
 			"objection",
 			"rights",

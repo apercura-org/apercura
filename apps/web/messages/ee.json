@@ -420,6 +420,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "{date}",
 			"edition": "väljaanne {edition}"
+		},
+		"errorLogs": {
+			"heading": "Tehnilised vealogid",
+			"body": [
+				"Kui veebisait või mõni selle taustatöö (ajastatud tööd, avaandmete import) ebaõnnestub, säilitatakse veaaruanne, et viga leida ja parandada.",
+				"Andmed: vea liik; veateade ainult siis, kui see on kindel tehniline kood (iga muu teade asendatakse kohatäitega, sest vabatekst võib sisaldada isikuandmeid); koht programmis, kus viga tekkis (fail, funktsioon, rida); lehe aadress, milles tunnused on asendatud ja päringuparameetrid eemaldatud, nii et otsingusõnu selles ei ole; kellaaeg; tarkvara versioon; käituskeskkonna või brauseri nimi ja põhiversioon.",
+				"Juba ülesehituse tõttu ei salvestata kunagi: IP-aadresse, küpsiseid, päringute päiseid (v.a sisu tüüp ja pikkus), vormide sisu ega päringute sisu, konto- ega kasutajatunnuseid, nimesid, e-posti aadresse, telefoninumbreid, terviseandmeid, vastuvõtuaegade üksikasju ega juurdepääsulube. Iga veaaruanne filtreeritakse enne salvestamist veebisaidi enda serveris. Kui teie brauseris ebaõnnestub skript, saadetakse selle veaaruanne ainult sellele veebisaidile, mis selle filtreerib ja edasi saadab: teie brauser ei võta kunagi ühendust kolmanda osapoolega."
+			],
+			"basis": "Eesmärgid: talitlushäirete avastamine, mõistmine ja parandamine ning teenuse turvalisena ja kättesaadavana hoidmine. Õiguslik alus: õigustatud huvi (IKÜM artikli 6 lõike 1 punkt f); need veaaruanded on ühtlasi osa töötlemise turvalisuse tagamisest (artikkel 32).",
+			"storage": "Säilitamiskoht: veaaruandeid hoitakse Bugsinkis, avatud lähtekoodiga veajälgimistarkvaras, mida vastutav töötleja käitab ise oma jälgimisserveris; serverit majutab andmete saajate seas nimetatud majutusteenuse osutaja. Välist veajälgimisteenust ei kasutata ja veaaruandeid ei jagata kellegagi.",
+			"retention": "Säilitamine: veaaruanded kustutatakse automaatselt 30 päeva pärast ja selle aja jooksul hoitakse alles ainult uusimad. Kui veaaruanne peaks nendele ettevaatusabinõudele vaatamata sisaldama isikuandmeid, kustutatakse see kohe, kui seda märgatakse, ja igal juhul 30 päeva pärast. Sellel lehel kirjeldatud õigused kehtivad ka nende veaaruannete kohta."
 		}
 	},
 	"AboutPage": {

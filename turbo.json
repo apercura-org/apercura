@@ -24,7 +24,9 @@
 		"CANONICAL_HOST_REDIRECT",
 		"LEGACY_HOSTS",
 		"DATABASE_POOL_MAX",
-		"CACHE_*"
+		"CACHE_*",
+		"SENTRY_*",
+		"SOURCE_COMMIT"
 	],
 	"tasks": {
 		"build": {

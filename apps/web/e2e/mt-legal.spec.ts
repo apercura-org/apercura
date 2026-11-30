@@ -78,6 +78,7 @@ test("the privacy notice has the GDPR sections, the IDPC and the CNIL, and keeps
 		"sources",
 		"legitimate-interests",
 		"objection",
+		"error-logs",
 		"transfers",
 		"rights",
 	]) {

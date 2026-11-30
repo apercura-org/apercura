@@ -41,6 +41,8 @@ type SubJob = (typeof SUB_JOBS)[number];
 
 async function main() {
 	await loadRootEnv();
+	const { initMonitoring } = await import("@apercura/monitoring/node");
+	initMonitoring({ service: "jobs" });
 	const command = (process.argv[2] ?? "tick") as SubJob;
 	if (!SUB_JOBS.includes(command)) {
 		console.error(`Unknown job "${command}". Use one of: ${SUB_JOBS.join(", ")}`);
@@ -115,7 +117,15 @@ async function main() {
 	}
 }
 
-main().catch((error) => {
-	console.error("Job failed:", error);
-	process.exitCode = 1;
-});
+// A failed job is reported to the error tracker when SENTRY_DSN is set (docs/monitoring.md).
+main()
+	.catch(async (error) => {
+		console.error("Job failed:", error);
+		process.exitCode = 1;
+		const { captureError } = await import("@apercura/monitoring/node");
+		captureError(error, { job: process.argv[2] ?? "tick" });
+	})
+	.finally(async () => {
+		const { flushMonitoring } = await import("@apercura/monitoring/node");
+		await flushMonitoring();
+	});

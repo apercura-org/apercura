@@ -42,7 +42,10 @@ const nextConfig: NextConfig = {
 	env: { SITE_BUILD_DATE: new Date().toISOString().slice(0, 10) },
 	reactStrictMode: true,
 	poweredByHeader: false,
-	transpilePackages: ["@apercura/core", "@apercura/db", "@apercura/ui"],
+	transpilePackages: ["@apercura/core", "@apercura/db", "@apercura/monitoring", "@apercura/ui"],
+	// The Sentry SDK (error tracking, docs/monitoring.md) loads as it is published, from
+	// node_modules: never bundled, never sent to a browser.
+	serverExternalPackages: ["@sentry/node", "@sentry/core"],
 	async redirects() {
 		// Browsers ask for /favicon.ico whatever the page says: the 48 px site icon.
 		return [{ source: "/favicon.ico", destination: "/icon/48", permanent: true }];

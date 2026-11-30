@@ -1,6 +1,14 @@
 import { TRPCError } from "@trpc/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { describeError, logProcedureError, redactErrorShape } from "./error-redaction";
+import {
+	describeError,
+	logProcedureError,
+	redactErrorShape,
+	reportProcedureError,
+} from "./error-redaction";
+
+const { captureError } = vi.hoisted(() => ({ captureError: vi.fn() }));
+vi.mock("@apercura/monitoring/node", () => ({ captureError }));
 
 const shape = (message: string) => ({
 	message,
@@ -55,5 +63,34 @@ describe("error redaction", () => {
 		expect(line).toContain("(23505)");
 		expect(line).not.toContain("example.test");
 		expect(describeError("a.patient@example.test")).toBe("string");
+	});
+});
+
+describe("error tracking of procedures", () => {
+	it("reports unexpected errors with the procedure's path, never business errors", () => {
+		captureError.mockClear();
+		const cause = new Error("connection lost");
+		reportProcedureError({
+			path: "booking.create",
+			type: "mutation",
+			error: new TRPCError({ code: "INTERNAL_SERVER_ERROR", cause }),
+		});
+		reportProcedureError({
+			path: "booking.create",
+			error: new TRPCError({ code: "CONFLICT", message: "SLOT_TAKEN" }),
+		});
+		reportProcedureError({
+			path: "a.patient@example.test",
+			error: new TRPCError({ code: "INTERNAL_SERVER_ERROR" }),
+		});
+		expect(captureError).toHaveBeenCalledTimes(2);
+		expect(captureError.mock.calls[0]).toEqual([
+			cause,
+			{ trpc_path: "booking.create", trpc_type: "mutation" },
+		]);
+		expect(captureError.mock.calls[1]?.[1]).toEqual({
+			trpc_path: undefined,
+			trpc_type: undefined,
+		});
 	});
 });

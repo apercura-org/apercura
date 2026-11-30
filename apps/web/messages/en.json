@@ -791,6 +791,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "as of {date}",
 			"edition": "{edition} edition"
+		},
+		"errorLogs": {
+			"heading": "Technical error logs",
+			"body": [
+				"When the site or one of its background tasks (scheduled jobs, imports of open data) fails, a report of the error is kept so that the fault can be found and fixed.",
+				"Data: the type of error; its message, only when it is a fixed technical code (any other message is replaced by a placeholder, as free text could contain personal data); where in the program the error occurred (file, function, line); the address of the page, with identifiers replaced and without its query string, so without any search terms; the time; the version of the software; the name and major version of the runtime or browser.",
+				"Never recorded, by design: IP addresses, cookies, request headers (other than the content type and length), form contents and request bodies, account or user identifiers, names, email addresses, phone numbers, health data, appointment details and tokens. Every report is filtered on the site’s own server before it is stored. When a script fails in your browser, its report is sent only to this site, which filters it and passes it on: your browser never contacts a third party."
+			],
+			"basis": "Purposes: detecting, understanding and fixing malfunctions, and keeping the service secure and available. Legal basis: legitimate interests (GDPR article 6(1)(f)); these reports are also part of securing the processing (article 32).",
+			"storage": "Storage: the reports are kept in Bugsink, open-source error-tracking software that the controller runs itself on its own monitoring server, hosted by the hosting provider named among the recipients. No outside error-tracking service is used, and the reports are shared with no one.",
+			"retention": "Retention: reports are deleted automatically after 30 days, and only the most recent are kept within that time. Should a report contain personal data despite these precautions, it is deleted as soon as this is noticed, and after 30 days in any case. The rights set out on this page apply to these reports as well."
 		}
 	},
 	"AboutPage": {

@@ -1,11 +1,49 @@
-# Apercura's monitoring tools, for a small server of their own (1 to 2 GB of RAM), apart from
-# production: nothing here holds patient data, and a monitoring tool that falls over takes
-# nothing of the site with it. See docs/monitoring.md.
+# Apercura's monitoring tools, for a small server of their own (2 GB of RAM for both tools, 1 GB
+# for one), apart from production: nothing here holds patient data, and a monitoring tool that
+# falls over takes nothing of the site with it. See docs/monitoring.md.
 #
-# Each tool is a block of services with its own database and volumes; Coolify deploys the
-# file as a Docker Compose resource (base directory /docker) and routes each public service to
-# its domain. Kept within what Coolify reads: only ${VAR}, ${VAR:-default} and ${VAR:?message},
-# no single-file bind mount, paths relative to this directory.
+# Each tool is a block of services with its own database, volumes and variables (prefixed with
+# the tool's name); Coolify deploys the file as a Docker Compose resource (base directory
+# /docker) and routes each public service to its domain:
+#
+#   Audience measurement   umami, umami-db, umami-retention              UMAMI_*     stats.<domain>
+#   Error tracking         bugsink, bugsink-db, bugsink-retention        BUGSINK_*   errors.<domain>
+#
+# Kept within what Coolify reads: only ${VAR}, ${VAR:-default} and ${VAR:?message}, no
+# single-file bind mount, paths relative to this directory.
+
+# Bugsink's settings, shared by its server and its retention task (see its block below).
+# BUGSINK_SECRET_KEY: 50 random characters or more (`openssl rand -base64 50`); changing it
+# signs everyone out.
+x-bugsink-env: &bugsink-env
+  SECRET_KEY: ${BUGSINK_SECRET_KEY:?set BUGSINK_SECRET_KEY (openssl rand -base64 50)}
+  DATABASE_URL: postgresql://bugsink:${BUGSINK_DB_PASSWORD:?set BUGSINK_DB_PASSWORD}@bugsink-db:5432/bugsink
+  # The public address, in the DSNs and the alert emails, e.g. https://errors.example.org.
+  BASE_URL: ${BUGSINK_BASE_URL:?set BUGSINK_BASE_URL (e.g. https://errors.example.org)}
+  # The first administrator, `email:password`, created on the first start only (no user yet);
+  # empty it once you have signed in.
+  CREATE_SUPERUSER: ${BUGSINK_CREATE_SUPERUSER:-}
+  # Behind Coolify's proxy (or another one terminating HTTPS): secure cookies, the client's
+  # address from X-Real-IP. `false` only to try it over plain http://localhost.
+  BEHIND_HTTPS_PROXY: ${BUGSINK_BEHIND_HTTPS_PROXY:-true}
+  PORT: "8000"
+  TIME_ZONE: ${BUGSINK_TIME_ZONE:-UTC}
+  # Only administrators add people; no one signs up.
+  USER_REGISTRATION: CB_ADMINS
+  TEAM_CREATION: CB_ADMINS
+  # No installation report sent to bugsink.com.
+  PHONEHOME: "false"
+  MAX_EVENT_AGE_DAYS: ${BUGSINK_RETENTION_DAYS:-30}
+  # Ingestion limits, per project and in all: a broken release cannot fill the disk.
+  MAX_EVENTS_PER_PROJECT_PER_5_MINUTES: ${BUGSINK_MAX_EVENTS_PER_5_MINUTES:-1000}
+  MAX_EVENTS_PER_PROJECT_PER_HOUR: ${BUGSINK_MAX_EVENTS_PER_HOUR:-5000}
+  SNAPPEA_NUM_WORKERS: "2"
+  # Alert emails (optional): an SMTP server with STARTTLS on 587.
+  EMAIL_HOST: ${BUGSINK_EMAIL_HOST:-}
+  EMAIL_HOST_USER: ${BUGSINK_EMAIL_HOST_USER:-}
+  EMAIL_HOST_PASSWORD: ${BUGSINK_EMAIL_HOST_PASSWORD:-}
+  EMAIL_PORT: ${BUGSINK_EMAIL_PORT:-587}
+  DEFAULT_FROM_EMAIL: ${BUGSINK_FROM_EMAIL:-Bugsink <bugsink@localhost>}
 
 services:
   # --- Umami: audience measurement (cookieless, first party) -------------------------------
@@ -132,5 +170,111 @@ services:
         max-size: 1m
         max-file: "2"
 
+  # --- Bugsink: error tracking (Sentry-SDK compatible, one container) ----------------------
+  #
+  # The app, its scheduled jobs and the import report to it when their SENTRY_DSN is set to a
+  # project of this instance; the browser's errors reach it through the app's relay
+  # (`/api/monitoring/error`), never directly. Route `errors.<domain>` to port 8000.
+  #
+  # Its database is PostgreSQL, as in Bugsink's own Compose sample: Bugsink's documentation
+  # warns that Docker volumes do not give SQLite in WAL mode the guarantees it needs, which
+  # rules out its SQLite option in a container. Events older than BUGSINK_RETENTION_DAYS (30,
+  # what the privacy policies state) are deleted every day by `bugsink-retention`; within that,
+  # each project keeps at most its own count (10,000 by default). Limits: about 768 MB in all
+  # at most (448 + 192 + 128); it idles at about 350 MB.
+  bugsink:
+    image: bugsink/bugsink:2.7.1
+    restart: unless-stopped
+    depends_on:
+      bugsink-db:
+        condition: service_healthy
+    environment: *bugsink-env
+    expose:
+      - "8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import requests; requests.get("http://localhost:8000/health/ready", timeout=5).raise_for_status()
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 448m
+          cpus: "1.0"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  bugsink-db:
+    image: postgres:18.7-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bugsink
+      POSTGRES_USER: bugsink
+      POSTGRES_PASSWORD: ${BUGSINK_DB_PASSWORD:?set BUGSINK_DB_PASSWORD}
+    # Small buffers for a small server.
+    command:
+      - postgres
+      - -c
+      - shared_buffers=32MB
+      - -c
+      - max_connections=30
+    volumes:
+      # PostgreSQL 18 keeps its data under /var/lib/postgresql/18/docker.
+      - bugsink-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bugsink -d bugsink"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 192m
+          cpus: "0.5"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  # Deletes the events older than BUGSINK_RETENTION_DAYS once a day (Bugsink only does so on
+  # demand), then sleeps.
+  bugsink-retention:
+    image: bugsink/bugsink:2.7.1
+    restart: unless-stopped
+    depends_on:
+      bugsink:
+        condition: service_healthy
+    environment: *bugsink-env
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while :; do
+          bugsink-manage delete_old_events || echo "delete_old_events failed; retrying tomorrow" >&2
+          sleep 86400
+        done
+    healthcheck:
+      disable: true
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+          cpus: "0.25"
+    logging:
+      driver: json-file
+      options:
+        max-size: 1m
+        max-file: "2"
+
 volumes:
   umami-db:
+  bugsink-db:

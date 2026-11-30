@@ -419,6 +419,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "{date}",
 			"edition": "izdevums {edition}"
+		},
+		"errorLogs": {
+			"heading": "Tehniskie kļūdu žurnāli",
+			"body": [
+				"Ja vietne vai kāds tās fona uzdevums (plānoti darbi, atvērto datu imports) cieš neveiksmi, tiek saglabāts kļūdas ziņojums, lai bojājumu varētu atrast un novērst.",
+				"Dati: kļūdas veids; tās paziņojums, tikai ja tas ir nemainīgs tehnisks kods (jebkurš cits paziņojums tiek aizstāts ar aizvietotājtekstu, jo brīvs teksts varētu saturēt personas datus); vieta programmā, kur kļūda radās (fails, funkcija, rinda); lapas adrese ar aizstātiem identifikatoriem un bez vaicājuma parametriem, tātad bez meklēšanas vārdiem; laiks; programmatūras versija; izpildes vides vai pārlūkprogrammas nosaukums un galvenā versija.",
+				"Jau pēc uzbūves ziņojumos nekad netiek iekļauti: IP adreses, sīkdatnes, pieprasījumu galvenes (izņemot satura veidu un garumu), veidlapu saturs un pieprasījumu saturs, kontu vai lietotāju identifikatori, vārdi, e-pasta adreses, tālruņa numuri, veselības dati, pierakstu informācija un piekļuves marķieri. Katrs ziņojums pirms saglabāšanas tiek filtrēts pašas vietnes serverī. Ja jūsu pārlūkprogrammā neizdodas skripts, tā ziņojums tiek nosūtīts tikai uz šo vietni, kas to filtrē un nodod tālāk: jūsu pārlūkprogramma nekad nesazinās ar trešajām personām."
+			],
+			"basis": "Nolūki: atklāt, izprast un novērst darbības traucējumus un uzturēt pakalpojumu drošu un pieejamu. Tiesiskais pamats: leģitīmās intereses (VDAR 6. panta 1. punkta f) apakšpunkts); šie ziņojumi ir arī daļa no apstrādes drošības (32. pants).",
+			"storage": "Glabāšanas vieta: ziņojumi tiek glabāti Bugsink – atvērtā koda kļūdu izsekošanas programmatūrā, ko pārzinis pats darbina savā uzraudzības serverī; serveri mitina saņēmēju vidū norādītais mitināšanas pakalpojuma sniedzējs. Netiek izmantots neviens ārējs kļūdu izsekošanas pakalpojums, un ziņojumi netiek nodoti nevienam.",
+			"retention": "Glabāšana: ziņojumi tiek automātiski dzēsti pēc 30 dienām, un šajā laikā tiek glabāti tikai jaunākie. Ja, neraugoties uz šiem piesardzības pasākumiem, ziņojumā būtu personas dati, tas tiek dzēsts, tiklīdz tas pamanīts, un jebkurā gadījumā pēc 30 dienām. Šajā lapā aprakstītās tiesības attiecas arī uz šiem ziņojumiem."
 		}
 	},
 	"AboutPage": {

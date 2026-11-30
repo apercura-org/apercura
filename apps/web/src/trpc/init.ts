@@ -5,7 +5,7 @@ import { z } from "zod";
 import { type Permissions, roleCan } from "~/server/auth/access";
 import { findMembership, isPlatformAdmin } from "~/server/auth/membership";
 import type { RateLimitRule } from "~/server/rate-limit";
-import { redactErrorShape } from "./error-redaction";
+import { redactErrorShape, reportProcedureError } from "./error-redaction";
 
 /** The parts of a Better Auth session the procedures rely on. */
 export interface SessionContext {
@@ -61,7 +61,11 @@ const t = initTRPC
 	.meta<ProcedureMeta>()
 	.create({
 		transformer: superjson,
-		errorFormatter: ({ shape, error }) => redactErrorShape(shape, error),
+		// Reports an unexpected error (once: each error is shaped once), then redacts it.
+		errorFormatter: ({ shape, error, path, type }) => {
+			reportProcedureError({ path, type, error });
+			return redactErrorShape(shape, error);
+		},
 	});
 
 export const createTRPCRouter = t.router;
