@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { AuthColumns, AuthFrame } from "~/components/pro/auth-frame";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { PscSignIn } from "~/components/pro/psc-sign-in";
 import { SignInForm } from "~/components/pro/sign-in-form";
 import { type Locale, marketOf } from "~/i18n/locales";
@@ -42,7 +43,13 @@ export default async function SignInPage({ params, searchParams }: Props) {
 	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "auth.signIn" });
 	return (
-		<AuthFrame locale={locale} pathname={PRO_ROUTES.signIn} title={t("title")} lead={t("lead")}>
+		<AuthFrame
+			locale={locale}
+			messages={PRO_MESSAGES.signIn}
+			pathname={PRO_ROUTES.signIn}
+			title={t("title")}
+			lead={t("lead")}
+		>
 			<AuthColumns
 				aside={
 					<>

@@ -507,11 +507,14 @@ root layout passes only the `Site` and `LocaleSwitcher` messages to the
 client: an island gets its own namespaces from `<ClientIsland>` (the whole
 catalogue would be serialized into every page), and wraps itself in
 `<TRPCReactProvider>` when it calls the API. `ProShell` and `AuthFrame` give
-the practitioner space the whole catalogue and the API client. The booking
-panel loads its API client with itself, on demand.
+the practitioner space the API client and, per page, only the namespaces its
+client components read (`PRO_MESSAGES`, checked against the pages' imports by
+`pro-messages.test.ts`). The booking panel loads its API client with itself, on
+demand.
 
 Budgets: `e2e/performance.spec.ts` bounds the first-load JavaScript a page adds
-to the framework runtime (60 KB gzip on practitioner and listing pages);
+to the framework runtime (60 KB gzip on practitioner and listing pages) and the
+HTML of the sign-in and sign-up pages (80 KB gzip, without the legal pages' text);
 `bun run lhci` (Lighthouse CI, mobile emulation, run by the e2e job) checks
 LCP ≤ 1.8 s, CLS ≤ 0.05, TBT ≤ 200 ms, SEO 100 and accessibility ≥ 95.
 

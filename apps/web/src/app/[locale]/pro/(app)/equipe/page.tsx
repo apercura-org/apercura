@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { NoPractice } from "~/components/pro/agenda/no-practice";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import { TeamManager } from "~/components/pro/team-manager";
@@ -27,7 +28,13 @@ async function Team({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "Team" });
 	const { practice } = await getProContext(access.session.user.id);
 	return (
-		<ProShell locale={locale} current={PRO_ROUTES.team} title={t("title")} lead={t("lead")}>
+		<ProShell
+			locale={locale}
+			messages={PRO_MESSAGES.team}
+			current={PRO_ROUTES.team}
+			title={t("title")}
+			lead={t("lead")}
+		>
 			{!practice ? (
 				<NoPractice locale={locale} />
 			) : practice.isOwner ? (

@@ -2,6 +2,7 @@ import { Badge, buttonClass, EmptyState, FieldList, FieldRow } from "@apercura/u
 import type { Metadata } from "next";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import { PublishButton } from "~/components/pro/publish-button";
@@ -37,7 +38,12 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 	if (!page) {
 		const tEditor = await getTranslations({ locale, namespace: "Editor" });
 		return (
-			<ProShell locale={locale} current={PRO_ROUTES.onboarding} title={t("title")}>
+			<ProShell
+				locale={locale}
+				messages={PRO_MESSAGES.onboarding}
+				current={PRO_ROUTES.onboarding}
+				title={t("title")}
+			>
 				<EmptyState
 					title={tEditor("empty.title")}
 					description={tEditor("empty.body")}
@@ -58,6 +64,7 @@ async function Onboarding({ locale, step }: { locale: Locale; step: Step }) {
 	return (
 		<ProShell
 			locale={locale}
+			messages={PRO_MESSAGES.onboarding}
 			current={PRO_ROUTES.onboarding}
 			title={t("title")}
 			lead={t("lead", { name: identity.name })}

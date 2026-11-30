@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { z } from "zod";
 import { ClaimWorkspace } from "~/components/pro/claim-workspace";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import type { Locale } from "~/i18n/routing";
@@ -49,6 +50,7 @@ async function Workspace({
 	return (
 		<ProShell
 			locale={locale}
+			messages={PRO_MESSAGES.claim}
 			current={PRO_ROUTES.claimStart}
 			title={t("workspace.title", { name })}
 			lead={t(`workspace.lead.${data.claim.status as "open"}`)}

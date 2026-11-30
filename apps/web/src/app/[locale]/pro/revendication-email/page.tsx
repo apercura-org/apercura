@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AuthFrame } from "~/components/pro/auth-frame";
 import { ClaimEmailConfirm } from "~/components/pro/claim-email-confirm";
 import { PerRequest } from "~/components/pro/per-request";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 
@@ -20,7 +21,13 @@ export default async function ClaimEmailPage({ params }: Props) {
 	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "Claim.emailLink" });
 	return (
-		<AuthFrame locale={locale} pathname={PRO_ROUTES.claimEmail} title={t("title")} lead={t("lead")}>
+		<AuthFrame
+			locale={locale}
+			messages={PRO_MESSAGES.claimEmail}
+			pathname={PRO_ROUTES.claimEmail}
+			title={t("title")}
+			lead={t("lead")}
+		>
 			<ClaimEmailConfirm />
 			<PerRequest />
 		</AuthFrame>

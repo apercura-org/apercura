@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { AuthColumns, AuthFrame } from "~/components/pro/auth-frame";
 import { ChallengeForm } from "~/components/pro/challenge-form";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
 import { PRO_ROUTES } from "~/lib/pro-routes";
@@ -33,7 +34,13 @@ export default async function ChallengePage({ params }: Props) {
 	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "auth.challenge" });
 	return (
-		<AuthFrame locale={locale} pathname={PRO_ROUTES.challenge} title={t("title")} lead={t("lead")}>
+		<AuthFrame
+			locale={locale}
+			messages={PRO_MESSAGES.challenge}
+			pathname={PRO_ROUTES.challenge}
+			title={t("title")}
+			lead={t("lead")}
+		>
 			<AuthColumns aside={<p>{t("aside")}</p>}>
 				<Suspense fallback={null}>
 					<Challenge locale={locale} />

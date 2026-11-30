@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { AgendaSettings } from "~/components/pro/agenda/agenda-settings";
 import { NoPractice } from "~/components/pro/agenda/no-practice";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import { Link } from "~/i18n/navigation";
@@ -30,6 +31,7 @@ async function Settings({ locale }: { locale: Locale }) {
 	return (
 		<ProShell
 			locale={locale}
+			messages={PRO_MESSAGES.agendaSettings}
 			current={PRO_ROUTES.agendaSettings}
 			title={t("title")}
 			lead={t("lead")}

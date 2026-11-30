@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { NoPractice } from "~/components/pro/agenda/no-practice";
 import { TodayView } from "~/components/pro/agenda/today-view";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import type { Locale } from "~/i18n/routing";
@@ -26,7 +27,12 @@ async function Today({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "Agenda.today" });
 	const { practice } = await getProContext(access.session.user.id);
 	return (
-		<ProShell locale={locale} current={PRO_ROUTES.today} title={t("title")}>
+		<ProShell
+			locale={locale}
+			messages={PRO_MESSAGES.today}
+			current={PRO_ROUTES.today}
+			title={t("title")}
+		>
 			{practice ? (
 				<TodayView organizationId={practice.organizationId} isOwner={practice.isOwner} />
 			) : (

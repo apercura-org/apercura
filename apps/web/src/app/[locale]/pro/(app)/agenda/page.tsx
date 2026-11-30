@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { NoPractice } from "~/components/pro/agenda/no-practice";
 import { WeekView } from "~/components/pro/agenda/week-view";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import type { Locale } from "~/i18n/routing";
@@ -26,7 +27,12 @@ async function Week({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "Agenda.week" });
 	const { practice } = await getProContext(access.session.user.id);
 	return (
-		<ProShell locale={locale} current={PRO_ROUTES.agenda} title={t("title")}>
+		<ProShell
+			locale={locale}
+			messages={PRO_MESSAGES.agenda}
+			current={PRO_ROUTES.agenda}
+			title={t("title")}
+		>
 			{practice ? (
 				<WeekView organizationId={practice.organizationId} isOwner={practice.isOwner} />
 			) : (
