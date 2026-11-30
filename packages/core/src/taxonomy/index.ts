@@ -6,6 +6,7 @@ export * from "./cz";
 export * from "./de";
 export * from "./ee";
 export * from "./es";
+export * from "./facility-words";
 export * from "./fi";
 export * from "./fr";
 export * from "./gb";

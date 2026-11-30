@@ -271,6 +271,8 @@
 		"unlistedBody": "Für Frankreich enthält das Verzeichnis vorerst Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Hebammen sowie selbstständige Pflegefachkräfte. Suchen Sie stattdessen nach einem Namen oder durchsuchen Sie das Verzeichnis.",
 		"departmentPlace": "Département",
 		"resultsHeading": "Ergebnisse",
+		"establishmentsHeading": "Einrichtungen",
+		"establishmentsLead": "Die Einrichtungen, deren Name zu Ihrer Suche passt.",
 		"range": "Ergebnisse {from} bis {to}",
 		"count": "{count, plural, one {# Ergebnis} other {# Ergebnisse}}",
 		"countWhere": "{count, plural, one {# Ergebnis in {where}} other {# Ergebnisse in {where}}}",

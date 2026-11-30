@@ -200,6 +200,8 @@
 		"unlistedBody": "V Česku adresář zatím uvádí ordinace praktických, dětských a zubních lékařů, gynekologů a specialistů, lékárny, domácí péči, fyzioterapeuty, psychology, logopedy a porodní asistentky. Zkuste raději název zařízení, nebo procházejte adresář.",
 		"departmentPlace": "Okres",
 		"resultsHeading": "Výsledky",
+		"establishmentsHeading": "Zařízení",
+		"establishmentsLead": "Zařízení, jejichž název odpovídá vašemu hledání.",
 		"range": "Výsledky {from} až {to}",
 		"count": "{count, plural, one {# výsledek} few {# výsledky} many {# výsledku} other {# výsledků}}",
 		"countWhere": "{count, plural, one {{where}: # výsledek} few {{where}: # výsledky} many {{where}: # výsledku} other {{where}: # výsledků}}",

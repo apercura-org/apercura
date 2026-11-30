@@ -38,6 +38,12 @@ export type SearchAliases = {
 	readonly listings: Readonly<Record<string, readonly string[]>>;
 	/** Words naming care the market does not list, with no slug of its own (pharmacies in Austria). */
 	readonly unlisted?: readonly string[];
+	/**
+	 * Proper names of one institution people type for its pages ("CHUV", "HUG"), keyed by that
+	 * word, with the name its pages carry: searched and suggested as a name (the word and its
+	 * name), never read as a listing.
+	 */
+	readonly institutions?: Readonly<Record<string, string>>;
 };
 
 /** A market's aliases by language. Every language of a market's table works on all its pages. */

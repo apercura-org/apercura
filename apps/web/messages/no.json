@@ -198,6 +198,8 @@
 		"unlistedBody": "I Norge viser katalogen foreløpig virksomheter, ikke helsepersonellet som arbeider i dem: sykehus, psykisk helsevern og rusbehandling, legekontorer, legevakter, legespesialister, tannklinikker, sykehjem og apotek. Søk etter navnet på en virksomhet, eller bla i katalogen.",
 		"departmentPlace": "Fylke",
 		"resultsHeading": "Treff",
+		"establishmentsHeading": "Institusjoner",
+		"establishmentsLead": "Institusjonene som har et navn som passer til søket ditt.",
 		"range": "Treff {from} til {to}",
 		"count": "{count, plural, one {# treff} other {# treff}}",
 		"countWhere": "{count, plural, one {# treff i {where}} other {# treff i {where}}}",

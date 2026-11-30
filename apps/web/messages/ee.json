@@ -199,6 +199,8 @@
 		"unlistedBody": "Eestis on kataloogis praegu tervishoiuteenuse osutajad, mitte nende juures töötavad tervishoiutöötajad: haiglad, perearstikeskused, hambaravi, eriarstiabi, õendusabi, ämmaemandusabi, füsioteraapia, psühholoogiline ravi, logopeedia ja apteegid. Otsige asutuse nime järgi või sirvige kataloogi.",
 		"departmentPlace": "Omavalitsus",
 		"resultsHeading": "Tulemused",
+		"establishmentsHeading": "Asutused",
+		"establishmentsLead": "Asutused, mille nimi vastab teie otsingule.",
 		"range": "Tulemused {from}–{to}",
 		"count": "{count, plural, one {# tulemus} other {# tulemust}}",
 		"countWhere": "{count, plural, one {{where}: # tulemus} other {{where}: # tulemust}}",

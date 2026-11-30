@@ -116,8 +116,6 @@ export const CH_SEARCH_ALIASES = {
 				"hôpital cantonal",
 				"hôpital régional",
 				"hôpital universitaire",
-				"CHUV",
-				"HUG",
 				"urgences",
 				"service des urgences",
 				"centre hospitalier",
@@ -187,6 +185,11 @@ export const CH_SEARCH_ALIASES = {
 			"opticien",
 			"vétérinaire",
 		],
+		// Each names one institution, not every hospital: its own pages (the HUG's sites).
+		institutions: {
+			CHUV: "Centre hospitalier universitaire vaudois",
+			HUG: "Hôpitaux universitaires de Genève",
+		},
 	},
 	it: {
 		listings: {

@@ -7,7 +7,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HomeSearch } from "~/components/home-search";
 import { PageFrame } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
-import { ResultAction, ResultItem, ResultList } from "~/components/results";
+import { EstablishmentAction, ResultAction, ResultItem, ResultList } from "~/components/results";
 import { ResultsMap } from "~/components/results-map";
 import { clientEnv } from "~/env";
 import { CATALOG_LANGUAGES, type MarketCountry, marketOf, marketOfSegment } from "~/i18n/locales";
@@ -21,6 +21,8 @@ import { cardTownLine } from "~/lib/practitioner-view";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import { whoFilter } from "~/lib/search-who";
 import {
+	type EstablishmentResult,
+	findEstablishments,
 	type PlaceSuggestion,
 	SEARCH_PAGE_SIZE,
 	type SearchResult,
@@ -57,6 +59,9 @@ const first = (value: string | string[] | undefined) =>
 /** Results pages beyond this are not served: refine the search instead. */
 const MAX_PAGE = 50;
 
+/** The establishments a name names, shown above the practitioners: the closest matches. */
+const ESTABLISHMENTS_SHOWN = 5;
+
 function pageOf(value: string | undefined): number {
 	const page = Number(value);
 	return Number.isInteger(page) && page >= 1 ? Math.min(page, MAX_PAGE) : 1;
@@ -67,8 +72,17 @@ type Outcome =
 	| { kind: "rpps_missing"; rpps: string }
 	| { kind: "unknown_place"; candidates: PlaceSuggestion[] }
 	| { kind: "ambiguous_place"; candidates: PlaceSuggestion[] }
-	/** The practitioners found, and the name of the place searched, when one was. */
-	| { kind: "results"; results: SearchResult[]; hasNext: boolean; placeName: string | null }
+	/**
+	 * The practitioners found, the establishments a name names (first page only), and the name
+	 * of the place searched, when one was.
+	 */
+	| {
+			kind: "results";
+			results: SearchResult[];
+			hasNext: boolean;
+			establishments: EstablishmentResult[];
+			placeName: string | null;
+	  }
 	/**
 	 * "Qui ?" names care the market does not list: said so, with the directory to browse, and
 	 * never practitioners whose name merely looks like the word (`whoFilter`).
@@ -115,21 +129,41 @@ async function run(
 	// Care the market does not list: nobody, rather than names that look like the word.
 	if (filter === null) return { kind: "unlisted" };
 
-	const found = await searchPractitioners({
-		country,
-		...filter,
-		...(place ? { placeId: place.id } : {}),
-		...(query.near ? { near: query.near } : {}),
-		page,
-	});
+	// A name also finds the establishments it names ("Hôpital Lariboisière"), above the
+	// practitioners, on the first page; near the visitor, the list is by distance only.
+	const byName = "name" in filter && page === 1 && !query.near ? filter.name : null;
+	const [found, establishments] = await Promise.all([
+		searchPractitioners({
+			country,
+			...filter,
+			...(place ? { placeId: place.id } : {}),
+			...(query.near ? { near: query.near } : {}),
+			page,
+		}),
+		byName
+			? findEstablishments({
+					query: byName,
+					country,
+					...(place ? { placeId: place.id } : {}),
+					limit: ESTABLISHMENTS_SHOWN,
+				})
+			: [],
+	]);
 	// "Qui ?" alone named a place of a country not covered yet, and nobody bears that name.
-	if (found.results.length === 0 && page === 1 && query.who && !place && !query.near) {
+	if (
+		found.results.length === 0 &&
+		establishments.length === 0 &&
+		page === 1 &&
+		query.who &&
+		!place &&
+		!query.near
+	) {
 		const typed = europeanPlaceOf(query.who);
 		if (typed && !isOpenMarket(typed.country.code)) {
 			return { kind: "not_covered", country: typed.country };
 		}
 	}
-	return { kind: "results", ...found, placeName: place?.name ?? null };
+	return { kind: "results", ...found, establishments, placeName: place?.name ?? null };
 }
 
 /** "Où ?" as typed, with its department hint. */
@@ -298,7 +332,7 @@ async function OutcomeView({
 				</div>
 			);
 		case "results":
-			if (outcome.results.length === 0) {
+			if (outcome.results.length === 0 && outcome.establishments.length === 0) {
 				return (
 					<EmptyState
 						title={page > 1 ? t("noMoreTitle") : t("emptyTitle")}
@@ -307,7 +341,19 @@ async function OutcomeView({
 					/>
 				);
 			}
-			return <Results locale={locale} outcome={outcome} query={query} page={page} />;
+			if (outcome.establishments.length === 0) {
+				return <Results locale={locale} outcome={outcome} query={query} page={page} />;
+			}
+			return (
+				<div className={rhythm.sections}>
+					<Establishments locale={locale} establishments={outcome.establishments} />
+					{outcome.results.length > 0 ? (
+						<Results locale={locale} outcome={outcome} query={query} page={page} />
+					) : (
+						<p className="text-body text-ink-muted">{t("emptyTitle")}</p>
+					)}
+				</div>
+			);
 		case "not_covered":
 			return <NotCovered locale={locale} country={outcome.country} />;
 		case "unlisted":
@@ -353,6 +399,48 @@ async function NotCovered({ locale, country }: { locale: Locale; country: Europe
 				))}
 			</ul>
 		</div>
+	);
+}
+
+/**
+ * The establishments a name names ("Hôpital Lariboisière"), drawn as the results are: the name
+ * as the link to the establishment's page, its kind beside it, its address, and its number.
+ */
+async function Establishments({
+	locale,
+	establishments,
+}: {
+	locale: Locale;
+	establishments: EstablishmentResult[];
+}) {
+	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	const labels = await getTaxonomyLabels(locale);
+	return (
+		<section aria-labelledby="establishments-heading" className={rhythm.section}>
+			<div className={rhythm.group}>
+				<h2 id="establishments-heading" className={sectionTitle}>
+					{t("establishmentsHeading")}
+				</h2>
+				<p className="max-w-[65ch] text-meta text-ink-muted">{t("establishmentsLead")}</p>
+			</div>
+			<ResultList labelledBy="establishments-heading">
+				{establishments.map((establishment) => (
+					<ResultItem
+						key={establishment.slug}
+						name={establishment.name}
+						href={{ pathname: "/etablissement/[slug]", params: { slug: establishment.slug } }}
+						profession={labels.practiceKind(establishment.kind)}
+						address={[
+							establishment.addressLine,
+							cardTownLine(establishment.postcode, establishment.placeName, marketOf(locale)),
+						]
+							.filter(Boolean)
+							.join(", ")}
+						action={<EstablishmentAction locale={locale} phone={establishment.phone} />}
+					/>
+				))}
+			</ResultList>
+		</section>
 	);
 }
 

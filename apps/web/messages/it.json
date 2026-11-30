@@ -271,6 +271,8 @@
 		"unlistedBody": "In Francia, l’elenco comprende per ora medici, dentisti, ostetriche e infermieri liberi professionisti. Cerchi un nome oppure sfogli l’elenco.",
 		"departmentPlace": "Dipartimento",
 		"resultsHeading": "Risultati",
+		"establishmentsHeading": "Strutture",
+		"establishmentsLead": "Le strutture il cui nome corrisponde alla ricerca.",
 		"range": "Risultati da {from} a {to}",
 		"count": "{count, plural, one {# risultato} many {# risultati} other {# risultati}}",
 		"countWhere": "{count, plural, one {# risultato a {where}} many {# risultati a {where}} other {# risultati a {where}}}",

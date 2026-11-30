@@ -271,6 +271,8 @@
 		"unlistedBody": "En France, l’annuaire recense pour l’instant les médecins, les chirurgiens-dentistes, les sages-femmes et les infirmiers libéraux. Cherchez plutôt un nom, ou parcourez l’annuaire.",
 		"departmentPlace": "Département",
 		"resultsHeading": "Résultats",
+		"establishmentsHeading": "Établissements",
+		"establishmentsLead": "Les établissements dont le nom correspond à votre recherche.",
 		"range": "Résultats {from} à {to}",
 		"count": "{count, plural, one {# résultat} many {# résultats} other {# résultats}}",
 		"countWhere": "{count, plural, one {# résultat à {where}} many {# résultats à {where}} other {# résultats à {where}}}",
