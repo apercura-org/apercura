@@ -102,6 +102,7 @@ export const CARE_KINDS = {
 		SE: "apoteken",
 		MT: "community-pharmacies",
 		NL: "apotheek",
+		HR: "ljekarne",
 	},
 	hospital: {
 		ES: "hospitales",
@@ -118,6 +119,7 @@ export const CARE_KINDS = {
 		LV: "slimnicas",
 		NL: "ziekenhuis",
 		BE: "ziekenhuizen",
+		HR: "bolnice",
 	},
 	"nursing-home": { CH: "pflegeheim", IE: "nursing-homes", BE: "woonzorgcentra" },
 	// Outpatient specialist care where a market lists it as one kind (Lithuania's medical centres,

@@ -215,13 +215,23 @@ async function runLocked(
 					const url = links?.[source];
 					if (links && !url) throw new Error(`the page links no ${source} list`);
 					if (links && index > 0) await sleep(POLITE_PAUSE_MS);
+					const download = (address: string) =>
+						downloadFile({
+							key,
+							url: address,
+							path: join(workDir, HR_SOURCE_FILES[source]),
+							text: false,
+						});
 					const file = options.sourceDir
 						? await inspectLocalFile(key, join(options.sourceDir, HR_SOURCE_FILES[source]), false)
-						: await downloadFile({
-								key,
-								url: url ?? "",
-								path: join(workDir, HR_SOURCE_FILES[source]),
-								text: false,
+						: await download(url ?? "").catch(async (error: unknown) => {
+								// The page links some files under `inline-files/` where the site no longer
+								// serves them (`adresar bolnica.xls`, November 2026), but serves the same file
+								// one folder up: that address is tried once, and the run says so.
+								const moved = (url ?? "").replace("/inline-files/", "/");
+								if (moved === url) throw error;
+								log(`${source}: ${url} failed, trying ${moved}`);
+								return download(moved);
 							});
 					if (file.bytes < FILE_BYTES.min || file.bytes > FILE_BYTES.max) {
 						throw new Error(`${file.bytes} bytes, outside ${FILE_BYTES.min}–${FILE_BYTES.max}`);

@@ -1395,11 +1395,13 @@ export const HR_SOURCE_FILES: Record<HrSourceId, string> = {
 	skzz: "hzzo-skzz.xlsx",
 	njega: "hzzo-njega.xlsx",
 	lab: "hzzo-lab.xlsx",
+	ljekarne: "hzzo-ljekarne.xls",
+	bolnice: "hzzo-bolnice.xls",
 };
 
 export type HrOptions = {
 	databaseUrl: string;
-	/** The lists to import (default: all seven: the four of doctors, the three of institutions). */
+	/** The lists to import (default: all nine: the four of doctors, the five of institutions). */
 	sources: HrSourceId[];
 	dryRun: boolean;
 	approveRunId: number | null;

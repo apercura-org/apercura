@@ -4440,6 +4440,7 @@ bun run etl:hr --dry-run                 # everything, then roll back
 bun run etl:hr                           # weekly
 bun run etl:hr --sources opca,dent       # some lists only
 bun run etl:hr --sources skzz,njega,lab  # the institutions only
+bun run etl:hr --sources ljekarne,bolnice # the pharmacies and hospitals (.xls) only
 bun run etl:hr --approve=<run_id>        # accept what a blocked run reported
 ```
 
@@ -4448,8 +4449,8 @@ gynaecologist or a dentist, named as the insurer publishes them, at the practice
 the list gives) or an **institution** of the insurer's other lists: a
 polyclinic, a specialist's private practice, a health centre or a public health
 institute of outpatient specialist care, a home physiotherapy or home nursing
-provider, a primary-care laboratory. Pharmacies and hospitals are not listed yet
-(see "What is left out").
+provider, a primary-care laboratory, a pharmacy (or a pharmacy's depot) or a
+hospital.
 
 ### Sources
 
@@ -4479,6 +4480,19 @@ November 2026):
 | Outpatient specialist care (`skzz`) | Ugovoreni sadržaji izvanbolničke specijalističko-konzilijarne zdravstvene zaštite s adresama – … | XLSX, three sheets (specialist care, MR/CT/ultrasound, home physiotherapy); 711 lines, 372 institutions |
 | Home nursing (`njega`)              | Popis ugovorenih zdravstvenih njega u RH                                                         | XLSX; 591 rows (one per provider and municipality served), 177 providers, a total row per provider      |
 | Primary-care laboratories (`lab`)   | Popis ugovorene laboratorijske dijagnostike na primarnoj razini zdravstvene zaštite              | XLSX; 120 rows, 120 laboratories                                                                        |
+
+The pharmacies and hospitals (#251), published only as legacy Excel files (Excel
+97–2003: BIFF8 in an OLE2 compound file), read by the import's own reader
+(`packages/etl/src/lib/xls.ts`, no dependency):
+
+| List (`--sources`)      | Link on the page               | Format, rows                                                                                            |
+| ----------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Pharmacies (`ljekarne`) | Popis ugovorenih ljekarni u RH | `.xls` dated 28 September 2023; 1,360 lines: 1,007 pharmacy units, 129 pharmacies, 24 depots, 200 seats |
+| Hospitals (`bolnice`)   | Adresar bolnica                | `.xls` dated 22 December 2025; 63 hospitals, clinics, special hospitals, health resorts and hospices    |
+
+The page links the hospital directory under `inline-files/`, where the site
+answers 404 (November 2026); a failed download whose address has `inline-files/`
+is tried once more one folder up, where the file is, and the run logs it.
 
 The places are GeoNames' (CC BY 4.0, "GeoNames, geonames.org"): its Croatian
 extract (`https://download.geonames.org/export/dump/HR.zip`) and postal codes
@@ -4529,6 +4543,18 @@ marks dropped: `ortodoncija20` → `ortodoncija`) a qualification
 another (`hr-hzzo-podrucje`). The same code in two lists (a home nursing
 provider that also does home physiotherapy) is two pages, one per list.
 
+The pharmacy list and the hospital directory number nothing. A pharmacy or depot
+(`HR-HZZO-LJEK`) is keyed by ten hexadecimal digits derived from its
+institution's name and its address (postcode, street, number), a hospital
+(`HR-HZZO-BOL`) by ten derived from its name; the page address ends with `hrp`
+or `hrb` and the key (`/hr/ustanova/ljekarna-primjer-hrp3fa9c01b2e`). A
+pharmacy that moves or is renamed, or a renamed hospital, gets a new page, and
+the old one is removed after two runs without it. A pharmacy institution's
+seat (`sjedište`) is its registered office: skipped when the institution lists
+pharmacies, kept when it lists nothing else (a health centre whose pharmacy is
+at its seat). The pharmacies' status (`ustanova`, `privatna ljekarna`, `zakup`)
+is never read.
+
 ### Minimisation and what is left out
 
 Each row is read for the regional office (to know its counties), the
@@ -4558,8 +4584,7 @@ legitimate-interest assessment covers them
 ([`lia-croatia-doctors.md`](./legal/lia-croatia-doctors.md)), and an objection
 suppresses the page under its own scheme.
 
-Not listed yet: the pharmacies and hospitals, published as `.xls` (BIFF) files
-the import cannot read yet (#251); the on-call pharmacies, palliative-care
+Not listed: the on-call pharmacies, palliative-care
 coordinators, patient transport, school medicine and occupational medicine
 lists, and the networks (`Mreža …`), which name no place to visit.
 
@@ -4597,7 +4622,8 @@ district nearest Zagreb's centre (Gornji grad – Medveščak), at city precisio
 Per list, as Slovenia's: quarantine within 1% (10% for the outpatient list,
 whose rows of several towns are quarantined) and a floor of rows (never
 approvable: 700 family doctors, 90 paediatricians, 90 gynaecologists, 650
-dentists, 220 outpatient rows, 200 home nursing rows, 40 laboratories), and at
+dentists, 220 outpatient rows, 200 home nursing rows, 40 laboratories, 400
+pharmacies, 20 hospitals), and at
 most 5% more or fewer pages or 15% more or fewer bytes than
 the last successful run that read it (approvable). At least 98% of the practices
 must be placed in their municipality (approvable). Then the market's circuit
@@ -4634,6 +4660,14 @@ municipality, 3 at their municipality's seat, 161 by their settlement in the
 county), 4 unplaced, whose town the list misspells or shortens (`Klanjac`,
 `Bedekovčica`, `Zelina`, `Biograd`). With the doctors: 5,368 pages, 5,556
 sites, 5,552 placed.
+
+With the pharmacies and hospitals (#251, dry run of 30 November 2026): 1,360
+pharmacy lines gave 1,164 pages (1,140 pharmacies, 24 depots; 196 seats beside
+their pharmacies skipped, 4 health centres' seats kept, none quarantined), 1,153
+placed (38 by their post office, the list writing their town `Sl. Brod` or
+`V.Gorica`), 11 unplaced; 63 hospitals, all placed (5 by their post office, the
+directory writing `Grad Zagreb`). Everything together: 6,595 pages, 6,783 sites,
+6,768 placed.
 
 ### Local development
 

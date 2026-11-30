@@ -80,9 +80,16 @@ export const HR_DOCTOR_LIST_IDS = [
 /**
  * HZZO's lists of contracted institutions and private practices, one registry each: outpatient
  * specialist care with addresses (with its sheets of diagnostics and of home physiotherapy), home
- * nursing, primary-care laboratories.
+ * nursing, primary-care laboratories, and the two published as legacy Excel files (`.xls`): the
+ * contracted pharmacies and the directory of hospitals.
  */
-export const HR_FACILITY_LIST_IDS = ["hr-hzzo-skzz", "hr-hzzo-njega", "hr-hzzo-lab"] as const;
+export const HR_FACILITY_LIST_IDS = [
+	"hr-hzzo-skzz",
+	"hr-hzzo-njega",
+	"hr-hzzo-lab",
+	"hr-hzzo-ljekarne",
+	"hr-hzzo-bolnice",
+] as const;
 
 /** Every list of HZZO the import reads. */
 export const HR_LIST_IDS = [...HR_DOCTOR_LIST_IDS, ...HR_FACILITY_LIST_IDS] as const;
@@ -100,6 +107,8 @@ const LIST_NAMES: Readonly<Record<HrListId, string>> = {
 	"hr-hzzo-njega": "Popis ugovorenih zdravstvenih njega u RH",
 	"hr-hzzo-lab":
 		"Popis ugovorene laboratorijske dijagnostike na primarnoj razini zdravstvene zaštite",
+	"hr-hzzo-ljekarne": "Popis ugovorenih ljekarni u RH",
+	"hr-hzzo-bolnice": "Adresar bolnica",
 };
 
 /** The name of each establishment's code, as its list heads it. */
@@ -108,6 +117,8 @@ const FACILITY_SCHEME_NAMES: Readonly<Record<HrFacilityIdScheme, string>> = {
 	"HR-HZZO-FIZIO": "Šifra ustanove/privatne prakse (HZZO, fizikalna terapija u kući)",
 	"HR-HZZO-NJEGA": "Šifra ustanove/privatne prakse (HZZO, zdravstvena njega u kući)",
 	"HR-HZZO-LAB": "Šifra ustanove/laboratorija privatne prakse (HZZO, laboratorijska dijagnostika)",
+	"HR-HZZO-LJEK": "Ključ ljekarne (Apercura, iz naziva i adrese u HZZO-ovu popisu ljekarni)",
+	"HR-HZZO-BOL": "Ključ bolnice (Apercura, iz naziva u HZZO-ovu adresaru bolnica)",
 };
 
 /**
@@ -128,8 +139,9 @@ function timeZoneOfRegion(code: string): string {
  * dentists, each at the practice the list names, placed in the counties, towns and
  * municipalities of GeoNames (CC BY 4.0). A page is a doctor, named as the insurer publishes
  * them, or an institution or private practice of its other lists (outpatient specialist care, home
- * physiotherapy, home nursing, primary-care laboratories), often named after the person who runs
- * it: a legitimate-interest assessment, an article 14 notice and removal on objection cover both.
+ * physiotherapy, home nursing, primary-care laboratories, pharmacies, hospitals), often named
+ * after the person who runs it: a legitimate-interest assessment, an article 14 notice and
+ * removal on objection cover both.
  * No booking and no e-identity claim: a page is claimed with documents checked by an
  * administrator.
  */

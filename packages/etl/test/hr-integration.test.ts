@@ -157,15 +157,15 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 		for (const made of dirs) rmSync(made, { recursive: true, force: true });
 	});
 
-	it("imports the places, the locator and the seven lists without touching France", async () => {
+	it("imports the places, the locator and the nine lists without touching France", async () => {
 		const france = await snapshot("FR");
 		const outcome = await runCroatia(base);
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.sites).toBe(415);
-		expect(totals.placed).toBe(415);
-		expect(totals.located).toBe(415);
+		expect(totals.sites).toBe(865);
+		expect(totals.placed).toBe(865);
+		expect(totals.located).toBe(865);
 		expect(totals.byProfession).toEqual({
 			HR_FAMILY_DOCTOR: 723,
 			HR_PAEDIATRICIAN: 102,
@@ -178,6 +178,9 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 			HR_HOME_PHYSIOTHERAPY: 2,
 			HR_HOME_NURSING: 112,
 			HR_LABORATORY: 47,
+			HR_PHARMACY: 424,
+			HR_PHARMACY_DEPOT: 1,
+			HR_HOSPITAL: 25,
 		});
 		// The team without a named doctor is no page.
 		expect((outcome.stats.sources as Record<string, { skipped: object }>).opca?.skipped).toEqual({
@@ -313,6 +316,32 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 				AND p.kind = 'department' AND p.code = '17'
 		`;
 		expect(listed?.indexable).toBe(true);
+	});
+
+	it("reads the pharmacies and hospitals of HZZO's .xls files, each a page at its address", async () => {
+		const [pharmacy] = await sql<{ slug: string; listing_slug: string; profession_code: string }[]>`
+			SELECT slug, listing_slug, profession_code FROM directory.practitioners
+			WHERE country = 'HR' AND id_scheme = 'HR-HZZO-LJEK' AND last_name = 'Ljekarna Petra Uzorak, mag. pharm.'
+		`;
+		expect(pharmacy).toMatchObject({ listing_slug: "ljekarne", profession_code: "HR_PHARMACY" });
+		expect(pharmacy?.slug).toMatch(/^ljekarna-petra-uzorak-mag-pharm-hrp[0-9a-f]{10}$/);
+		const [hospital] = await sql<{ national_id: string; listing_slug: string }[]>`
+			SELECT national_id, listing_slug FROM directory.practitioners
+			WHERE country = 'HR' AND id_scheme = 'HR-HZZO-BOL' AND last_name = 'Specijalna bolnica Primjer'
+		`;
+		expect(hospital?.listing_slug).toBe("bolnice");
+		const site = (await page(hospital?.national_id ?? ""))?.activities[0]?.site;
+		expect(site).toMatchObject({
+			addressLine: "Uzorna cesta 3",
+			postcode: "10000",
+			locality: "Zagreb",
+		});
+		// An institution's seat beside its pharmacy is no page of its own.
+		expect(
+			await count(
+				"directory.practitioners WHERE country = 'HR' AND id_scheme = 'HR-HZZO-LJEK' AND last_name = 'Ljekarna Primjer'",
+			),
+		).toBe(3);
 	});
 
 	it("lists Croatia by county and town", async () => {

@@ -11,8 +11,9 @@
  * A page of the insurer's other lists is an institution or a private practice: an outpatient
  * specialist one (a polyclinic, a specialist's private practice, a health centre or a public
  * health institute, listed together as outpatient specialist care, each read as its own kind), a
- * home physiotherapy provider, a home nursing provider or a primary-care laboratory. Their kinds
- * in the singular (`HR_KIND_SLUGS`) name them on their pages and cards.
+ * home physiotherapy provider, a home nursing provider, a primary-care laboratory, a pharmacy (or
+ * a pharmacy's depot) or a hospital. Their kinds in the singular (`HR_KIND_SLUGS`) name them on
+ * their pages and cards.
  *
  * Labels are not stored here: they live in the i18n catalogs under `taxonomy.*`, keyed by listing
  * slug, like the other markets'. Listing slugs are Croatian, without diacritics, and never
@@ -42,6 +43,12 @@ export const HR_HOME_PHYSIOTHERAPY = "HR_HOME_PHYSIOTHERAPY";
 export const HR_HOME_NURSING = "HR_HOME_NURSING";
 /** Primary-care medical biochemistry laboratories. */
 export const HR_LABORATORY = "HR_LABORATORY";
+/** Pharmacies of the list of contracted pharmacies (ljekarnička jedinica, ljekarna). */
+export const HR_PHARMACY = "HR_PHARMACY";
+/** Pharmacy depots of the same list (ljekarnički depo): a pharmacy's small dispensing point. */
+export const HR_PHARMACY_DEPOT = "HR_PHARMACY_DEPOT";
+/** Hospitals, clinics, special hospitals, health resorts and hospices of HZZO's directory. */
+export const HR_HOSPITAL = "HR_HOSPITAL";
 
 /** The listing of the outpatient specialist list's institutions and practices. */
 const HR_SPECIALIST_LISTING = "specijalisticka-zastita";
@@ -59,6 +66,9 @@ export const HR_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: bo
 	[HR_HOME_PHYSIOTHERAPY]: { slug: "fizikalna-terapija-u-kuci", enabled: true },
 	[HR_HOME_NURSING]: { slug: "zdravstvena-njega-u-kuci", enabled: true },
 	[HR_LABORATORY]: { slug: "laboratoriji", enabled: true },
+	[HR_PHARMACY]: { slug: "ljekarne", enabled: true },
+	[HR_PHARMACY_DEPOT]: { slug: "ljekarne", enabled: true },
+	[HR_HOSPITAL]: { slug: "bolnice", enabled: true },
 };
 
 /**
@@ -75,6 +85,9 @@ export const HR_KIND_SLUGS: Readonly<Record<string, string>> = {
 	[HR_HOME_PHYSIOTHERAPY]: "fizikalna-terapija-u-kuci",
 	[HR_HOME_NURSING]: "zdravstvena-njega-u-kuci",
 	[HR_LABORATORY]: "laboratorij",
+	[HR_PHARMACY]: "ljekarna",
+	[HR_PHARMACY_DEPOT]: "ljekarnicki-depo",
+	[HR_HOSPITAL]: "bolnica",
 };
 
 /** The kind slug of a Croatian establishment's profession (`HR_POLYCLINIC` → `poliklinika`), if any. */

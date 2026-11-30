@@ -2,11 +2,14 @@ import { describe, expect, it } from "vitest";
 import {
 	geonamesExtract,
 	HR_FIXTURE_PLACES_DATE,
+	hospitalRows,
 	laboratoryRows,
 	nursingRows,
 	outpatientWorkbook,
+	pharmacyRows,
 	postcodesFile,
 } from "../../../fixtures/generate-hr";
+import { writeXls } from "../../lib/xls";
 import { writeXlsx, writeXlsxSheets } from "../../lib/xlsx";
 import {
 	buildHrBatch,
@@ -16,10 +19,13 @@ import {
 } from "../../merge-hr";
 import {
 	activityLabel,
+	derivedKey,
 	outpatientLocations,
+	parseHospitalDirectory,
 	parseLaboratoryList,
 	parseNursingList,
 	parseOutpatientWorkbook,
+	parsePharmacyList,
 	streetOfCell,
 	tidy,
 	townsOf,
@@ -282,5 +288,64 @@ describe("an institution's page", () => {
 			/^hrs555100001-[0-9a-f]{8}$/,
 		);
 		expect(hrFacilitySiteKey("HR-HZZO-LAB", "555100001", location)).toMatch(/^hrl555100001-/);
+	});
+});
+
+describe("the lists published as .xls", () => {
+	it("reads a pharmacy per pharmacy and depot, never an institution's seat beside them", () => {
+		const result = parsePharmacyList(writeXls([{ name: "LJEKARNE", rows: pharmacyRows() }]));
+		expect(result.lines).toBe(426);
+		expect(result.skipped).toEqual({ note: 1, seat: 1 });
+		expect(result.quarantined).toEqual([]);
+		expect(result.rows).toHaveLength(425);
+		const own = result.rows.filter((row) => row.name === "Ljekarna Primjer");
+		expect(own.map((row) => [row.professionCode, row.locations[0]?.settlement])).toEqual([
+			["HR_PHARMACY", "Bjelovar"],
+			["HR_PHARMACY", "Grubišno Polje"],
+			["HR_PHARMACY_DEPOT", "Veliki Zdenci"],
+		]);
+		expect(own[0]).toMatchObject({
+			idScheme: "HR-HZZO-LJEK",
+			nationalId: derivedKey("Ljekarna Primjer", "43000", "Primjerna ulica", "9"),
+			office: "Bjelovar",
+			locations: [{ street: "Primjerna ulica", number: "9", postcode: "43000" }],
+		});
+		expect(own[0]?.nationalId).toMatch(/^[0-9a-f]{10}$/);
+		// A health centre listed by its seat alone: its pharmacy is there.
+		expect(result.rows.find((row) => row.name === "DZ Primjer")?.professionCode).toBe(
+			"HR_PHARMACY",
+		);
+		// Never the status (ustanova, privatna ljekarna, zakup).
+		expect(JSON.stringify(result.rows)).not.toMatch(/privatna ljekarna|ustanova"/);
+	});
+
+	it("reads a hospital per row of the directory, keyed by its name", () => {
+		const result = parseHospitalDirectory(
+			writeXls([{ name: "2021", rows: hospitalRows() }], { mini: true }),
+		);
+		expect(result.lines).toBe(25);
+		expect(result.quarantined).toEqual([]);
+		expect(result.rows[2]).toMatchObject({
+			idScheme: "HR-HZZO-BOL",
+			nationalId: derivedKey("SPECIJALNA BOLNICA PRIMJER"),
+			professionCode: "HR_HOSPITAL",
+			locations: [{ settlement: "Grad Zagreb", line: "Uzorna cesta 3", postcode: "10000" }],
+		});
+		expect(() => parseHospitalDirectory(writeXls([{ name: "x", rows: [["a"]] }]))).toThrow(
+			/header/,
+		);
+	});
+
+	it("places a hospital by its post office when the places do not know its town", () => {
+		const batch = buildHrBatch([], index(), [
+			parseHospitalDirectory(writeXls([{ name: "2021", rows: hospitalRows() }])),
+		]);
+		expect(batch.unplaced).toEqual({});
+		const zagreb = batch.sites.find((site) => site.address_line === "Uzorna cesta 3");
+		expect(zagreb).toMatchObject({ kind: "hospital", settlement: "Zagreb", postcode: "10000" });
+		expect(batch.placedBy.postcode).toBe(1);
+		expect(batch.people.find((person) => person.last_name.startsWith("Specijalna"))?.slug).toMatch(
+			/^specijalna-bolnica-primjer-hrb[0-9a-f]{10}$/,
+		);
 	});
 });

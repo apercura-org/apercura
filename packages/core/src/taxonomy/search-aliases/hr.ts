@@ -4,9 +4,9 @@ import type { SearchAliasTable } from "./types";
  * Croatia: everyday words for the four kinds of contracted doctor ("liječnik", "obiteljski
  * liječnik", "zubar", "pedijatar"), with their feminine, plural and inflected forms, which
  * Croatian builds rather than ending in "s", and for the institutions of the insurer's other
- * lists (a specialist, a polyclinic, an orthodontist, home nursing, a laboratory). Care the
- * insurer's lists read here do not cover (hospitals, pharmacies, emergency services) reads as
- * "not listed here yet". A short English list helps visitors who search in English.
+ * lists (a specialist, a polyclinic, an orthodontist, home nursing, a laboratory, a pharmacy, a
+ * hospital). Care the insurer's lists read here do not cover (emergency services, on-call
+ * pharmacies, opticians) reads as "not listed here yet". A short English list helps visitors who search in English.
  */
 export const HR_SEARCH_ALIASES = {
 	hr: {
@@ -127,16 +127,28 @@ export const HR_SEARCH_ALIASES = {
 				"medicinsko-biokemijski laboratorij",
 				"biokemijski laboratorij",
 			],
+			ljekarne: [
+				"ljekarna",
+				"ljekarnu",
+				"ljekarni",
+				"ljekarnik",
+				"ljekarnica",
+				"ljekarnički depo",
+				"apoteka",
+			],
+			bolnice: [
+				"bolnica",
+				"bolnicu",
+				"bolnici",
+				"klinika",
+				"klinički bolnički centar",
+				"KBC",
+				"opća bolnica",
+				"specijalna bolnica",
+				"lječilište",
+			],
 		},
-		unlisted: [
-			"bolnica",
-			"hitna",
-			"hitna pomoć",
-			"ljekarna",
-			"ljekarnik",
-			"dežurna ljekarna",
-			"optičar",
-		],
+		unlisted: ["hitna", "hitna pomoć", "dežurna ljekarna", "optičar"],
 	},
 	en: {
 		listings: {
@@ -148,7 +160,9 @@ export const HR_SEARCH_ALIASES = {
 			"fizikalna-terapija-u-kuci": ["physiotherapist", "physiotherapy", "home physiotherapy"],
 			"zdravstvena-njega-u-kuci": ["nurse", "home nursing", "home care"],
 			laboratoriji: ["laboratory", "lab", "blood test"],
+			ljekarne: ["pharmacy", "chemist", "drugstore"],
+			bolnice: ["hospital", "clinic"],
 		},
-		unlisted: ["hospital", "pharmacy"],
+		unlisted: ["emergency"],
 	},
 } as const satisfies SearchAliasTable;

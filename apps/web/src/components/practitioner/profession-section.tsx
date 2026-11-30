@@ -265,6 +265,11 @@ export async function ProfessionSection({
 			: [];
 	const croatianActivities = croatianOf("hr-hzzo-djelatnost");
 	const croatianAreas = croatianOf("hr-hzzo-podrucje");
+	// The pharmacies' and hospitals' lists number none of them: no code to print, only the list.
+	const croatianCode =
+		croatianInstitution &&
+		payload.idScheme !== "HR-HZZO-LJEK" &&
+		payload.idScheme !== "HR-HZZO-BOL";
 	// Latvia lists places: a GP practice names its GPs as the National Health Service publishes
 	// them; a pharmacy says whether it is a pharmacy or a branch.
 	const latvian = payload.country === "LV";
@@ -701,17 +706,21 @@ export async function ProfessionSection({
 					</>
 				) : croatianInstitution ? (
 					<>
-						<Fact
-							label={t("croatianFacts.code")}
-							value={
-								<>
-									<span className="tabular-nums">{identifier}</span>
-									<span className="mt-1 block text-meta text-ink-muted">
-										{t("croatianFacts.codeNote")}
-									</span>
-								</>
-							}
-						/>
+						{croatianCode ? (
+							<Fact
+								label={t("croatianFacts.code")}
+								value={
+									<>
+										<span className="tabular-nums">{identifier}</span>
+										<span className="mt-1 block text-meta text-ink-muted">
+											{t("croatianFacts.codeNote")}
+										</span>
+									</>
+								}
+							/>
+						) : (
+							<Fact label={t("croatianFacts.listed")} value={t("croatianFacts.listedValue")} />
+						)}
 						{croatianActivities.length > 0 ? (
 							<Fact
 								label={t("croatianFacts.activities")}

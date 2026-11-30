@@ -111,7 +111,15 @@ describe("the Croatian adapter", () => {
 			"HR-HZZO-FIZIO",
 			"HR-HZZO-NJEGA",
 			"HR-HZZO-LAB",
+			"HR-HZZO-LJEK",
+			"HR-HZZO-BOL",
 		]);
+		expect(parseHrKey("hrp3fa9c01b2e")).toEqual({
+			idScheme: "HR-HZZO-LJEK",
+			nationalId: "3fa9c01b2e",
+		});
+		expect(parseHrKey("HRB3FA9C01B2E")?.idScheme).toBe("HR-HZZO-BOL");
+		expect(parseHrKey("hrp3fa9c01b2")).toBeNull();
 		const slug = hrFacilitySlug("Poliklinika Đurđević", "HR-HZZO-SKZZ", "000103942");
 		expect(slug).toBe("poliklinika-durdevic-hrs000103942");
 		expect(parseHrPractitionerSegment(slug)).toEqual({

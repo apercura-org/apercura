@@ -40,12 +40,12 @@ GeoNames; a postcode is added where GeoNames gives the settlement only one.
 ## Not imported yet, and why
 
 The lists of outpatient specialist care (with home physiotherapy), home nursing and primary-care
-laboratories are imported since #250, as institutions' pages.
+laboratories are imported since #250, as institutions' pages, and the `.xls` pharmacy list and
+hospital directory since #251, read by the import's own BIFF8 reader.
 
-| Candidate                                       | What it would add                          | Why not now                                                                       | Follow-up |
-| ----------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------- | --------- |
-| Popis ugovorenih ljekarni u RH; Adresar bolnica | About 1,200 pharmacies, about 60 hospitals | Published as `.xls` (BIFF), which the import cannot read without a new dependency | #251      |
-| The Croatian Medical Chamber's directory (HLK)  | Every doctor, with specialties             | A search page, not open data                                                      | None      |
+| Candidate                                      | What it would add              | Why not now                  | Follow-up |
+| ---------------------------------------------- | ------------------------------ | ---------------------------- | --------- |
+| The Croatian Medical Chamber's directory (HLK) | Every doctor, with specialties | A search page, not open data | None      |
 
 ## How to ask
 

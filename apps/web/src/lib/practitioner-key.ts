@@ -23,6 +23,7 @@ import {
 	GB_ID_SCHEMES,
 	type GbIdScheme,
 	gbUrlKey,
+	hrUrlKey,
 	IE_ID_SCHEMES,
 	type IeIdScheme,
 	ieUrlKey,
@@ -373,6 +374,10 @@ export function parseAnyPractitionerKey(segment: string): PractitionerKey | null
  * (`v99910`, `w162063901`), for the same reason.
  */
 export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">): string {
+	// A Croatian pharmacy's or hospital's key is derived, not a number its list prints: its URL key.
+	if (key.idScheme === "HR-HZZO-LJEK" || key.idScheme === "HR-HZZO-BOL") {
+		return hrUrlKey(key.idScheme, key.nationalId);
+	}
 	if (NO_ID_SCHEMES[key.idScheme as NoIdScheme]) return noOrgNumber(key.nationalId);
 	if (CY_ID_SCHEMES[key.idScheme as CyIdScheme]) {
 		return cyUrlKey(key.idScheme as CyIdScheme, key.nationalId);

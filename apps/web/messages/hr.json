@@ -442,7 +442,9 @@
 			"code": "Šifra (HZZO)",
 			"codeNote": "Šifra koju HZZO dodjeljuje ustanovi ili privatnoj praksi na svojem popisu.",
 			"activities": "Ugovorene djelatnosti",
-			"areas": "Područje rada"
+			"areas": "Područje rada",
+			"listed": "HZZO",
+			"listedValue": "HZZO ga navodi kao ugovornog subjekta"
 		}
 	},
 	"Institutional": {
@@ -680,7 +682,12 @@
 			"specijalisticka-ordinacija": "Specijalistička ordinacija",
 			"dom-zdravlja": "Dom zdravlja",
 			"zavod-za-javno-zdravstvo": "Zavod za javno zdravstvo",
-			"laboratorij": "Laboratorij"
+			"laboratorij": "Laboratorij",
+			"ljekarne": "Ljekarna",
+			"bolnice": "Bolnica",
+			"ljekarna": "Ljekarna",
+			"ljekarnicki-depo": "Ljekarnički depo",
+			"bolnica": "Bolnica"
 		},
 		"listing": {
 			"obiteljska-medicina": "Liječnici obiteljske medicine",
@@ -690,7 +697,9 @@
 			"specijalisticka-zastita": "Specijalističko-konzilijarna zaštita",
 			"fizikalna-terapija-u-kuci": "Fizikalna terapija u kući",
 			"zdravstvena-njega-u-kuci": "Zdravstvena njega u kući",
-			"laboratoriji": "Laboratoriji"
+			"laboratoriji": "Laboratoriji",
+			"ljekarne": "Ljekarne",
+			"bolnice": "Bolnice"
 		},
 		"practiceKind": {
 			"office": "Ordinacija",
@@ -2205,20 +2214,28 @@
 				"hr-hzzo-lab": {
 					"use": "Medicinsko-biokemijski laboratoriji primarne zdravstvene zaštite: nazivi, HZZO-ove šifre i adrese",
 					"frequency": "Svaki mjesec, HZZO"
+				},
+				"hr-hzzo-ljekarne": {
+					"use": "Ugovorene ljekarne i ljekarnički depoi: nazivi i adrese (datoteka formata Excel 97–2003)",
+					"frequency": "Kada ga HZZO ažurira (u studenome 2026. datoteka iz rujna 2023.)"
+				},
+				"hr-hzzo-bolnice": {
+					"use": "Bolnice, klinike, specijalne bolnice, lječilišta i hospiciji: nazivi i adrese (datoteka formata Excel 97–2003)",
+					"frequency": "Kada ga HZZO ažurira"
 				}
 			},
 			"openLicence": "Otvorena dozvola (HZZO)",
 			"ccBy": "CC BY 4.0",
 			"odbl": "ODbL",
 			"changesHeading": "Što je izmijenjeno",
-			"changes": "HZZO-ovi popisi ponovno se uporabljuju uz ove izmjene: imena, ordinacije i ulice, koje su na popisima napisane velikim slovima, pišu se uobičajenim velikim i malim slovima; svaka je ordinacija i lokacija pomoću GeoNamesa smještena u svoj grad ili općinu i u svoje naselje; liječnici s četiriju popisa doktora okupljeni su u jedan imenik, jedna stranica po liječniku, a ustanove s ostalih popisa jedna stranica po ustanovi i popisu; timovi koje popisi navode bez liječnika i retci koji navode više mjesta bez zasebne adrese za svako izostavljeni su; oznake bilježaka uklonjene su iz naziva djelatnosti; stupci koji stranici nisu potrebni nikada se ne čitaju.",
+			"changes": "HZZO-ovi popisi ponovno se uporabljuju uz ove izmjene: imena, ordinacije i ulice, koje su na popisima napisane velikim slovima, pišu se uobičajenim velikim i malim slovima; svaka je ordinacija i lokacija pomoću GeoNamesa smještena u svoj grad ili općinu i u svoje naselje, ili, kada popis skraćuje naziv mjesta, u naselje svojeg poštanskog ureda; liječnici s četiriju popisa doktora okupljeni su u jedan imenik, jedna stranica po liječniku, ustanove s ostalih popisa jedna stranica po ustanovi i popisu, a ljekarne i bolnice jedna stranica po ljekarni, depou ili bolnici; timovi koje popisi navode bez liječnika, sjedišta ljekarničkih ustanova uz njihove ljekarne i retci koji navode više mjesta bez zasebne adrese za svako izostavljeni su; oznake bilježaka uklonjene su iz naziva djelatnosti; stupci koji stranici nisu potrebni nikada se ne čitaju.",
 			"licenceTerms": "HZZO-ova Otvorena dozvola za ponovnu uporabu informacija"
 		},
 		"coverage": {
 			"heading": "Navedeni liječnici i ustanove",
 			"body": [
-				"Stranica se izrađuje za svakog liječnika navedenog na četirima HZZO-ovim popisima doktora ugovorenih u primarnoj zdravstvenoj zaštiti, u djelatnosti svojeg popisa, te za svaku ustanovu ili privatnu praksu s njegovih popisa specijalističko-konzilijarne zaštite (s dijagnostikom i fizikalnom terapijom u kući), zdravstvene njege u kući i laboratorija primarne zdravstvene zaštite.",
-				"Nisu navedeni: bolnice, ljekarne, medicinske sestre i druga zdravstvena zanimanja, koje HZZO objavljuje na drugim popisima ili ih ne objavljuje, timovi koje popisi navode bez liječnika te retci specijalističko-konzilijarne zaštite koji navode više mjesta bez zasebne adrese za svako. Liječnik ili ustanova koji nisu navedeni ipak mogu zatražiti vlastitu stranicu."
+				"Stranica se izrađuje za svakog liječnika navedenog na četirima HZZO-ovim popisima doktora ugovorenih u primarnoj zdravstvenoj zaštiti, u djelatnosti svojeg popisa, za svaku ustanovu ili privatnu praksu s njegovih popisa specijalističko-konzilijarne zaštite (s dijagnostikom i fizikalnom terapijom u kući), zdravstvene njege u kući i laboratorija primarne zdravstvene zaštite te za svaku ljekarnu, ljekarnički depo i bolnicu s njegova popisa ugovorenih ljekarni i adresara bolnica.",
+				"Nisu navedeni: medicinske sestre i druga zdravstvena zanimanja, koje HZZO objavljuje na drugim popisima ili ih ne objavljuje, dežurne ljekarne, timovi koje popisi navode bez liječnika, sjedišta ljekarničkih ustanova koja nisu i sama ljekarne te retci specijalističko-konzilijarne zaštite koji navode više mjesta bez zasebne adrese za svako. Liječnik ili ustanova koji nisu navedeni ipak mogu zatražiti vlastitu stranicu."
 			],
 			"kindsLabel": "Navedeni (HZZO-ov popis)",
 			"kinds": {
@@ -2232,7 +2249,10 @@
 				"HR_PUBLIC_HEALTH_INSTITUTE": "Zavodi za javno zdravstvo (specijalističko-konzilijarna zaštita)",
 				"HR_HOME_PHYSIOTHERAPY": "Fizikalna terapija u kući",
 				"HR_HOME_NURSING": "Zdravstvena njega u kući",
-				"HR_LABORATORY": "Medicinsko-biokemijski laboratoriji primarne zdravstvene zaštite"
+				"HR_LABORATORY": "Medicinsko-biokemijski laboratoriji primarne zdravstvene zaštite",
+				"HR_PHARMACY": "Ljekarne",
+				"HR_PHARMACY_DEPOT": "Ljekarnički depoi",
+				"HR_HOSPITAL": "Bolnice, klinike, specijalne bolnice, lječilišta i hospiciji (Adresar bolnica)"
 			}
 		},
 		"pages": {
@@ -2265,6 +2285,7 @@
 			"list": [
 				"/hr/lijecnik/ana-horvat-hr0123456: HZZO-ova šifra doktora 0123456.",
 				"/hr/ustanova/poliklinika-primjer-hrs123456789: ustanova 123456789 s popisa specijalističko-konzilijarne zaštite (s); f označava fizikalnu terapiju u kući, n zdravstvenu njegu u kući, l laboratorije.",
+				"/hr/ustanova/ljekarna-primjer-hrp3fa9c01b2e: ljekarna (p) ili bolnica (b). Njihovi popisi ne navode šifre, pa se ključ izvodi iz naziva i adrese ljekarne ili iz naziva bolnice: ljekarna koja se preseli ili promijeni naziv, ili bolnica koja promijeni naziv, dobiva novu stranicu.",
 				"Šifre domova zdravlja i koncesionara s popisa doktora označavaju njihove ordinacije na stranici, nikada samu stranicu."
 			]
 		},

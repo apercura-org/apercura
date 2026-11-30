@@ -11,8 +11,11 @@ import {
 	HR_HEALTH_CENTRE,
 	HR_HOME_NURSING,
 	HR_HOME_PHYSIOTHERAPY,
+	HR_HOSPITAL,
 	HR_LABORATORY,
 	HR_PAEDIATRICIAN,
+	HR_PHARMACY,
+	HR_PHARMACY_DEPOT,
 	HR_POLYCLINIC,
 	HR_PUBLIC_HEALTH_INSTITUTE,
 	HR_RESERVED_SEGMENTS,
@@ -56,7 +59,13 @@ describe("the Croatian taxonomy", () => {
 			HR_HOME_PHYSIOTHERAPY,
 			HR_HOME_NURSING,
 			HR_LABORATORY,
+			HR_PHARMACY,
+			HR_PHARMACY_DEPOT,
+			HR_HOSPITAL,
 		]);
+		expect(hrListingSlugFor(HR_PHARMACY_DEPOT)).toBe("ljekarne");
+		expect(hrKindSlugOf(HR_PHARMACY_DEPOT)).toBe("ljekarnicki-depo");
+		expect(hrListingSlugFor(HR_HOSPITAL)).toBe("bolnice");
 		expect(hrProfessionOfListingSlug("dentalna-medicina")).toBe(HR_DENTIST);
 		expect(hrProfessionOfListingSlug("lijecnik")).toBeUndefined();
 	});

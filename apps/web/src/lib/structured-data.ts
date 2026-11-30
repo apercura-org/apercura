@@ -395,6 +395,7 @@ const MEDICAL_SPECIALTIES: Record<string, readonly MedicalSpecialty[]> = {
 	"fizikalna-terapija-u-kuci": ["https://schema.org/Physiotherapy"],
 	"zdravstvena-njega-u-kuci": ["https://schema.org/Nursing"],
 	laboratoriji: ["https://schema.org/LaboratoryScience"],
+	ljekarne: ["https://schema.org/PharmacySpecialty"],
 	// Sweden's facilities (Swedish listing slugs).
 	apoteken: ["https://schema.org/PharmacySpecialty"],
 	vardcentraler: ["https://schema.org/PrimaryCare"],
@@ -721,6 +722,9 @@ const PRACTICE_TYPES: Readonly<Record<string, PracticeType>> = {
 	HR_HOME_PHYSIOTHERAPY: "MedicalOrganization",
 	HR_HOME_NURSING: "MedicalOrganization",
 	HR_LABORATORY: "MedicalClinic",
+	HR_PHARMACY: "Pharmacy",
+	HR_PHARMACY_DEPOT: "Pharmacy",
+	HR_HOSPITAL: "Hospital",
 };
 
 /** The schema.org type of a market of practices' page subject (`PRACTICE_TYPES`), if any. */
