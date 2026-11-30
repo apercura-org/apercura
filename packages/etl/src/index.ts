@@ -19,6 +19,7 @@ export const COMMANDS = [
 	"etl:se",
 	"etl:mt",
 	"etl:places",
+	"etl:place-names",
 	"etl:outbox",
 ] as const;
 
@@ -134,6 +135,13 @@ Commands:
                 digital boundaries, CC0 1.0), or with --country mt the Maltese regions,
                 districts (NSO) and localities (the Planning Authority's local council
                 boundaries, CC BY 4.0). Run once, then yearly.
+  etl:place-names
+                Import the other names of a market's places from GeoNames (CC BY 4.0):
+                the localities inside its municipalities (Visby, Mölnlycke, Ivalo),
+                exonyms (Famagusta) and Cyrillic names (Нарва, Рига), which the search
+                finds the place by. --country se, fi, ee, lv, lt or cy (several, comma
+                separated), after the market's places; --source-dir reads <CC>.txt and
+                <CC>-alternatenames.txt (or .zip) instead of downloading them.
   etl:outbox    Send pending cache invalidations to the web app.
 
 Flags (etl:fr):

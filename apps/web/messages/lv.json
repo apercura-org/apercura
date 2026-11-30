@@ -208,6 +208,7 @@
 		"regionalGapBodyMany": "{listing}: atvērtie saraksti, no kuriem veidots katalogs, pagaidām aptver tikai daļu teritoriju (kopā {count}), šo vēl ne. Skatiet visas aptvertās teritorijas.",
 		"regionalGapHub": "Skatīt aptvertās teritorijas",
 		"departmentPlace": "Pašvaldība",
+		"regionPlace": "Reģions",
 		"resultsHeading": "Rezultāti",
 		"establishmentsHeading": "Iestādes",
 		"establishmentsLead": "Iestādes, kuru nosaukums atbilst jūsu meklējumam.",
@@ -602,6 +603,7 @@
 		"practitioners": "Iestādes",
 		"places": "Vietas",
 		"department": "Pašvaldība",
+		"region": "Reģions",
 		"nearMe": "Manā tuvumā",
 		"locating": "Nosakām jūsu atrašanās vietu…",
 		"geoDenied": "Atrašanās vietas noteikšana šai vietnei ir izslēgta. Ierakstiet pilsētas vai pagasta nosaukumu.",
@@ -1880,6 +1882,10 @@
 				"lv-var": {
 					"use": "Valstspilsētas, novadi, pilsētas un pagasti ar to centriem",
 					"frequency": "Regulāri, Valsts zemes dienests"
+				},
+				"geonames": {
+					"use": "Vietu citi nosaukumi, pēc kuriem meklēšana tās atrod: to nosaukumi citās valodās un kirilicā (Рига, Даугавпилс)",
+					"frequency": "Pastāvīgi, to atjaunina GeoNames līdzautori; tiek nolasīti no jauna, kad tiek importētas vietas"
 				},
 				"map": {
 					"name": "Kartes dati",

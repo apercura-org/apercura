@@ -208,6 +208,7 @@
 		"regionalGapBodyMany": "{listing}: De öppna förteckningar som katalogen bygger på täcker än så länge bara en del av områdena ({count} totalt), inte det här ännu. Se alla områden som täcks.",
 		"regionalGapHub": "Se områdena som täcks",
 		"departmentPlace": "Län",
+		"regionPlace": "Region",
 		"resultsHeading": "Träffar",
 		"establishmentsHeading": "Verksamheter",
 		"establishmentsLead": "Verksamheterna vars namn matchar din sökning.",
@@ -607,6 +608,7 @@
 		"practitioners": "Verksamheter",
 		"places": "Platser",
 		"department": "Län",
+		"region": "Region",
 		"nearMe": "Nära mig",
 		"locating": "Hittar din position …",
 		"geoDenied": "Positionen är avstängd för den här webbplatsen. Skriv en kommun i stället.",
@@ -1282,6 +1284,10 @@
 				"se-scb-granser": {
 					"use": "Län och kommuner, en punkt i varje kommun och den kommun som en vårdcentrals punkt ligger i",
 					"frequency": "När indelningen ändras, av SCB"
+				},
+				"geonames": {
+					"use": "Andra namn på orter, som sökningen hittar dem med: tätorterna i varje kommun (Visby, Mölnlycke, Södermalm) och deras namn på andra språk",
+					"frequency": "Löpande, av GeoNames bidragsgivare; läses på nytt när orterna importeras"
 				},
 				"map": {
 					"name": "Kartdata",

@@ -8,7 +8,8 @@
  *   as the census does, a city without "city and suburbs" (`Dublin`, `Cork`);
  * - Tailte Éireann's Centres of Population of the National Placenames Gazetteer (about 2,000
  *   points with their English and Irish names): a point inside a town's boundary makes its names
- *   other names of that town (`Tallaght` → Dublin, `Spiddal` → An Spidéal), for matching only.
+ *   other names of that town (`Tallaght` → Dublin, `Spiddal` → An Spidéal), which `etl:ie`
+ *   matches the lists' towns with and "Où ?" finds the town by (`directory.place_names`).
  *
  * A town's point and county are computed in PostGIS (as Italy's ISTAT points are transformed
  * there): its point is a point on its surface (a centroid falls outside a hundred concave or
@@ -23,6 +24,7 @@ import { slugify } from "@apercura/core";
 import { IE_COUNTIES, IE_PROVINCES } from "@apercura/core/country";
 import type { Sql, TransactionSql } from "../../lib/db";
 import { downloadFile } from "../../lib/files";
+import { type PlaceNameRow, type PlaceNamesStats, writePlaceNames } from "../../lib/place-names";
 import { type ExistingPlace, type PlaceRow, type PlacesStats, writePlaces } from "../../lib/places";
 import { cleanText, townKey, townName } from "./names";
 
@@ -117,6 +119,11 @@ export const IE_MANUAL_ALIASES: readonly {
 		why: "Waterford: Ferrybank (Co. Kilkenny) across the Suir and Ballybeg, inside its built-up area",
 	},
 	{ code: "31143", aliases: ["Ballytivnan"], why: "Sligo: a suburb inside its built-up area" },
+	{
+		code: "07661",
+		aliases: ["Newpark"],
+		why: "Kilkenny: a suburb inside its built-up area without a gazetteer point (HIQA's Kilkenny Care Centre)",
+	},
 	{
 		code: "01639",
 		aliases: ["Graiguecullen"],
@@ -544,21 +551,30 @@ export function townAliases(name: string, gazetteer: readonly string[], code: st
 	return aliases;
 }
 
+/** Every town's other names (`townAliases`), by its census code. */
+function ieTownAliases(sources: IePlaceSources, facts: readonly IeTownFacts[]) {
+	const byCode = new Map(facts.map((fact) => [fact.code, fact.aliases]));
+	return sources.towns.map((town) => ({
+		code: town.code,
+		aliases: townAliases(town.name, byCode.get(town.code) ?? [], town.code),
+	}));
+}
+
+/** The towns' other names as the search's (`directory.place_names`, source `ie-places`). */
+export function iePlaceNameRows(
+	towns: readonly { code: string; aliases: readonly string[] }[],
+): PlaceNameRow[] {
+	return towns.flatMap((town) =>
+		town.aliases.map((name) => ({ kind: "commune" as const, code: town.code, name, lang: null })),
+	);
+}
+
 /**
  * Writes the counties' and towns' boundaries and the towns' other names to
  * `directory.place_lookup` (only rows whose content changed).
  */
 async function writeIeLookup(sql: Sql, sources: IePlaceSources, facts: readonly IeTownFacts[]) {
-	const aliases = JSON.stringify(
-		sources.towns.map((town) => ({
-			code: town.code,
-			aliases: townAliases(
-				town.name,
-				facts.find((fact) => fact.code === town.code)?.aliases ?? [],
-				town.code,
-			),
-		})),
-	);
+	const aliases = JSON.stringify(ieTownAliases(sources, facts));
 	return sql.begin(async (tx) => {
 		await loadAreas(tx, sources);
 		const written = await tx`
@@ -597,7 +613,12 @@ export async function importIePlaces(
 	sql: Sql,
 	sources: IePlaceSources,
 	runId: number,
-): Promise<PlacesStats & { lookup: { written: number; areas: number; aliases: number } }> {
+): Promise<
+	PlacesStats & {
+		lookup: { written: number; areas: number; aliases: number };
+		names: PlaceNamesStats;
+	}
+> {
 	const facts = await computeIeTowns(sql, sources);
 	let communes = 0;
 	const stats = await writePlaces(
@@ -612,5 +633,11 @@ export async function importIePlaces(
 		{ regions: Object.keys(IE_PROVINCES).length, communes: 0, arrondissements: 0 },
 	);
 	const lookup = await writeIeLookup(sql, sources, facts);
-	return { ...stats, communes, lookup };
+	const names = await writePlaceNames(
+		sql,
+		"IE",
+		"ie-places",
+		iePlaceNameRows(ieTownAliases(sources, facts)),
+	);
+	return { ...stats, communes, lookup, names };
 }

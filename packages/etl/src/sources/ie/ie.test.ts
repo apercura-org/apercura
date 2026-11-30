@@ -395,6 +395,46 @@ describe("placing the Irish facilities", () => {
 		expect(place(["Nowhere"], "")).toBeNull();
 	});
 
+	it("reads a town spelt with a letter doubled or not, in its county only (#221)", () => {
+		const kilkenny = new IeLocator(
+			[
+				{
+					code: "07661",
+					name: "Kilkenny",
+					countyCode: "90000",
+					aliases: ["Newpark"],
+					counties: [],
+				},
+				{ code: "07666", name: "Ballyragget", countyCode: "90000", aliases: [], counties: [] },
+				{ code: "40001", name: "Bray", countyCode: "40000", aliases: [], counties: [] },
+			],
+			["90000", "40000"],
+		);
+		const place = (address: string[], countyCode = "90000") =>
+			kilkenny.placeByName(
+				facility({
+					street: null,
+					townColumn: null,
+					addressParts: address,
+					towns: [...address].reverse(),
+					countyCode,
+				}),
+			);
+		// HIQA's "Donoughmore, Ballyraggett, R95 YP63" (Brookhaven Nursing Home).
+		expect(place(["Donoughmore", "Ballyraggett"])).toMatchObject({
+			kind: "commune",
+			code: "07666",
+			by: "spelling",
+			city: "Ballyraggett",
+			street: "Donoughmore",
+		});
+		// HIQA's "Newpark Crescent, Newpark, R95 W2RP" (Kilkenny Care Centre): a suburb of Kilkenny.
+		expect(place(["Newpark Crescent", "Newpark"])).toMatchObject({ code: "07661", by: "alias" });
+		// Another county's town is never read so, nor a short name.
+		expect(place(["Ballyraggett"], "40000")).toMatchObject({ kind: "department", by: "county" });
+		expect(place(["Brray"], "40000")).toMatchObject({ kind: "department", by: "county" });
+	});
+
 	it("finds the town among an address's parts and prints the rest as the street", () => {
 		const row = facility({
 			street: null,

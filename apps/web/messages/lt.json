@@ -205,6 +205,7 @@
 		"regionalGapBodyMany": "{listing}: atviri sąrašai, iš kurių sudarytas katalogas, kol kas aprėpia tik dalį teritorijų (iš viso {count}), šios dar ne. Peržiūrėkite visas aprėptas teritorijas.",
 		"regionalGapHub": "Peržiūrėti aprėptas teritorijas",
 		"departmentPlace": "Savivaldybė",
+		"regionPlace": "Apskritis",
 		"resultsHeading": "Rezultatai",
 		"establishmentsHeading": "Įstaigos",
 		"establishmentsLead": "Įstaigos, kurių pavadinimas atitinka jūsų paiešką.",
@@ -593,6 +594,7 @@
 		"practitioners": "Įstaigos",
 		"places": "Vietovės",
 		"department": "Savivaldybė",
+		"region": "Apskritis",
 		"nearMe": "Netoli manęs",
 		"locating": "Nustatoma jūsų vieta…",
 		"geoDenied": "Šioje svetainėje vietos nustatymas išjungtas. Geriau įrašykite miestą arba gyvenvietę.",
@@ -1861,6 +1863,10 @@
 				"lt-adresu-registras": {
 					"use": "Apskritys, savivaldybės, seniūnijos ir gyvenamosios vietovės su gyvenamųjų vietovių ribomis, pagal kurias apskaičiuojamas kiekvienos gyvenamosios vietovės taškas",
 					"frequency": "Kas mėnesį (gyvenamosios vietovės) ir kasmet (ribos), VĮ Registrų centras"
+				},
+				"geonames": {
+					"use": "Kiti vietovių pavadinimai, pagal kuriuos paieška jas randa: jų pavadinimai kitomis kalbomis ir kirilica (Вильнюс, Каунас)",
+					"frequency": "Nuolat, atnaujina GeoNames bendraautoriai; nuskaitoma iš naujo importuojant vietoves"
 				},
 				"map": {
 					"name": "Žemėlapio duomenys",

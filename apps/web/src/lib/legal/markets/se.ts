@@ -52,6 +52,7 @@ const LICENCE_OF: Readonly<Record<string, "ccBy" | "cc0">> = {
 	"se-apotek": "ccBy",
 	"se-vgr-vardcentraler": "cc0",
 	"se-scb-granser": "cc0",
+	geonames: "ccBy",
 };
 
 export const swedenLegal: MarketLegal = {

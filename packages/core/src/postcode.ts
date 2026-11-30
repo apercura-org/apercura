@@ -213,13 +213,15 @@ export function searchPostcodePrefix(country: string, raw: string): string | nul
 }
 
 /**
- * Whether a text can name a place by its name: it has a letter the places' normalised names keep
- * (`directory.text_norm`: Latin letters, with or without accents, and Greek ones, written in Latin
- * letters first). A text in another script ("Нарва", "Рига") normalises to nothing, and nothing
- * is looked up for it: an empty name would read every place of every market.
+ * Whether a text can name a place by its name: it has a letter the places' names are matched by.
+ * Latin letters (with or without accents) and Greek ones are kept by `directory.text_norm`
+ * (Greek written in Latin letters first); Cyrillic ones by `directory.place_name_key` (0040),
+ * which writes them in Latin letters first, so "Нарва" and "Рига" are looked up among the
+ * places' other names (`directory.place_names`). A text in another script normalises to nothing,
+ * and nothing is looked up for it: an empty name would read every place of every market.
  */
 export function isPlaceNameText(raw: string): boolean {
-	return /[\p{Script=Latin}\p{Script=Greek}]/u.test(raw);
+	return /[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]/u.test(raw);
 }
 
 /**

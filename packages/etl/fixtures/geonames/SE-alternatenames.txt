@@ -1,0 +1,8 @@
+91000001	9100001	ru	Висбю						
+91000002	9100001	iata	VBY						
+91000003	9100001	de	Wisby				1		
+91000004	9100001	link	https://en.wikipedia.org/wiki/Visby						
+91000005	9100002	sv	Söder						
+91000006	9100002	en	Sodermalm						
+91000007	9100004	sv	Söder						
+91000008	9100005	ru	Мёльнлюкке						

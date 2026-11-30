@@ -18,6 +18,22 @@
 		},
 		{
 			"attributes": {
+				"LAD26CD": "E09000019",
+				"LAD26NM": "Islington",
+				"RGN26CD": "E12000007",
+				"CTRY26CD": "E92000001"
+			}
+		},
+		{
+			"attributes": {
+				"LAD26CD": "E09000033",
+				"LAD26NM": "Westminster",
+				"RGN26CD": "E12000007",
+				"CTRY26CD": "E92000001"
+			}
+		},
+		{
+			"attributes": {
 				"LAD26CD": "E08000025",
 				"LAD26NM": "Birmingham",
 				"RGN26CD": "E12000005",

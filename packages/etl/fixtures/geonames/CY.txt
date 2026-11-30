@@ -1,0 +1,2 @@
+9100501	Limassol	Limassol		34.68410	33.03790	P	PPLA	CY		05	5000			154000		0	Europe/Stockholm	2026-11-01
+9100502	Famagusta	Famagusta		35.12490	33.94140	P	PPLA	CY		01	3000			42526		0	Europe/Stockholm	2026-11-01

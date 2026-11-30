@@ -718,3 +718,48 @@ for (const path of [
 		expect(await axeViolations(page)).toEqual([]);
 	});
 }
+
+/*
+ * The places' other names (#221), over the SYNTHETIC fixtures: Ireland's gazetteer localities
+ * (packages/etl/fixtures/ie), Statistics Finland's Swedish names (fixtures/fi) and GeoNames'
+ * localities, exonyms and Cyrillic names (fixtures/geonames, `etl:place-names`).
+ */
+test.describe("a place found by another of its names (#221)", () => {
+	for (const [path, place] of [
+		["/ie/search?ou=Tallaght", "Dublin"],
+		["/ie/search?ou=Ballincollig", "Cork"],
+		["/se/sok?ou=Visby", "Gotland"],
+		["/se/sok?ou=S%C3%B6dermalm", "Stockholm"],
+		["/fi/haku?ou=Ivalo", "Inari"],
+		["/fi/haku?ou=Helsingfors", "Helsinki"],
+		[`/ee/otsing?ou=${encodeURIComponent("Нарва")}`, "Narva"],
+		[`/lv/meklet?ou=${encodeURIComponent("Рига")}`, "Rīga"],
+		[`/lt/paieska?ou=${encodeURIComponent("Вильнюс")}`, "Vilnius"],
+		["/cy/anazitisi?ou=Limassol", "Λεμεσός"],
+	] as const) {
+		test(`${decodeURIComponent(path)} lists the places of care of ${place}`, async ({ page }) => {
+			await page.goto(path);
+			await expect(page.locator("#results-heading")).toContainText(place);
+		});
+	}
+
+	test("a listing in a locality goes to its town's listing page", async ({ page }) => {
+		await page.goto("/ie/search?quoi=pharmacy&ou=Tallaght");
+		await expect(page).toHaveURL(/\/ie\/pharmacy\/dublin\/dublin$/);
+		// From the French pages: Finland's Helsinki, found by its Swedish name.
+		await page.goto("/fr/recherche?ou=Helsingfors");
+		await expect(page).toHaveURL(/\/fi\//);
+	});
+
+	test("the suggestions offer the other name, with the place it is in", async ({ page }) => {
+		await page.goto("/ie/search");
+		const where = searchField(page, "ou");
+		await where.click();
+		await where.pressSequentially("Tallag");
+		const option = page.getByRole("option", { name: /Tallaght/ });
+		await expect(option).toBeVisible();
+		await expect(option).toContainText("Dublin");
+		await option.click();
+		await expect(where).toHaveValue("Tallaght");
+	});
+});

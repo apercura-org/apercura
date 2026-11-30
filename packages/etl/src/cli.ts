@@ -83,6 +83,12 @@ import { fetchEsPlaceSources, importEsPlaces, readEsPlaceSources } from "./sourc
 import { fetchFiPlaceSources, importFiPlaces, readFiPlaceSources } from "./sources/fi/places";
 import { fetchPlaceSources, importPlaces, readPlaceSources } from "./sources/fr/places";
 import { fetchGbPlaceSources, importGbPlaces, readGbPlaceSources } from "./sources/gb/places";
+import {
+	fetchGeonames,
+	GEONAMES_MARKETS,
+	importGeonamesPlaceNames,
+	readGeonames,
+} from "./sources/geonames/place-names";
 import { fetchIePlaceSources, importIePlaces, readIePlaceSources } from "./sources/ie/places";
 import { fetchItPlaceSources, importItPlaces, readItPlaceSources } from "./sources/it/places";
 import { PoliteClient } from "./sources/lt/download";
@@ -386,6 +392,51 @@ async function main(): Promise<number> {
 
 	const sql = connect(resolveDatabaseUrl(process.env));
 	try {
+		if (command === "etl:place-names") {
+			const countries = String(flags.get("country") ?? "")
+				.split(",")
+				.map((code) => code.trim().toUpperCase())
+				.filter(Boolean);
+			const unknown = countries.filter((code) => !GEONAMES_MARKETS[code]);
+			if (countries.length === 0 || unknown.length > 0) {
+				throw new Error(
+					`--country: one or more of ${Object.keys(GEONAMES_MARKETS).join(", ").toLowerCase()} (got ${unknown.join(", ") || "none"})`,
+				);
+			}
+			const sourceDir = flags.get("source-dir");
+			for (const country of countries) {
+				const [run] = await sql<{ id: number }[]>`
+					INSERT INTO directory.etl_runs (source, status, scope)
+					VALUES (${`${country.toLowerCase()}-place-names`}, 'running', '{}'::jsonb) RETURNING id
+				`;
+				const dir =
+					typeof sourceDir === "string"
+						? null
+						: await mkdtemp(join(tmpdir(), `apercura-etl-geonames-${country.toLowerCase()}-`));
+				try {
+					const localities = dir
+						? await fetchGeonames(dir, country, process.env.ETL_GEONAMES_URL || undefined)
+						: await readGeonames(String(sourceDir), country);
+					const stats = await importGeonamesPlaceNames(sql, country, localities);
+					await sql`
+						UPDATE directory.etl_runs
+						SET status = 'succeeded', stats = ${JSON.stringify(stats)}::text::jsonb, finished_at = now()
+						WHERE id = ${run?.id ?? 0}
+					`;
+					log(`Place names of ${country} imported: ${JSON.stringify(stats)}`);
+				} catch (error) {
+					await sql`
+						UPDATE directory.etl_runs SET status = 'failed', finished_at = now(),
+							stats = ${JSON.stringify({ error: String(error) })}::text::jsonb
+						WHERE id = ${run?.id ?? 0}
+					`;
+					throw error;
+				} finally {
+					if (dir) await rm(dir, { recursive: true, force: true });
+				}
+			}
+			return 0;
+		}
 		if (command === "etl:places") {
 			const country = String(flags.get("country") ?? "fr").toLowerCase();
 			if (

@@ -192,7 +192,7 @@ describe.skipIf(!url)("places by postcode and across markets (database)", () => 
 		).toBeNull();
 	});
 
-	it("looks a Cyrillic name up nowhere, at once", async () => {
+	it("finds nothing, at once, for a Cyrillic name no place goes by", async () => {
 		const started = performance.now();
 		expect(await search.matchPlaces({ country: "EE", where: "Нарва" })).toEqual([]);
 		expect(await search.suggestPlaces("Нарва", 8, "EE")).toEqual([]);

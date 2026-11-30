@@ -46,6 +46,7 @@ const PTV_DATASET =
 const LICENCE_OF: Readonly<Record<string, "cc0" | "ccBy">> = {
 	"fi-ptv": "cc0",
 	"fi-tilastokeskus": "ccBy",
+	geonames: "ccBy",
 };
 
 export const finlandLegal: MarketLegal = {

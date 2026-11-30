@@ -274,6 +274,7 @@
 		"regionalGapBodyMany": "{listing}: Die offenen Listen, aus denen das Verzeichnis entsteht, decken vorerst nur einen Teil der Gebiete ab (insgesamt {count}), dieses noch nicht. Sehen Sie sich alle abgedeckten Gebiete an.",
 		"regionalGapHub": "Abgedeckte Gebiete ansehen",
 		"departmentPlace": "Département",
+		"regionPlace": "Region",
 		"resultsHeading": "Ergebnisse",
 		"establishmentsHeading": "Einrichtungen",
 		"establishmentsLead": "Die Einrichtungen, deren Name zu Ihrer Suche passt.",
@@ -1767,6 +1768,7 @@
 		"practitioners": "Gesundheitsfachkräfte",
 		"places": "Orte",
 		"department": "Département",
+		"region": "Region",
 		"nearMe": "In meiner Nähe",
 		"locating": "Standort wird ermittelt…",
 		"geoDenied": "Die Standortfreigabe ist für diese Website deaktiviert. Geben Sie stattdessen einen Ort oder eine Postleitzahl ein.",
@@ -7313,6 +7315,10 @@
 					"use": "State cities, municipalities, towns and parishes, with their centres",
 					"frequency": "Regularly, by the State Land Service"
 				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: their names in other languages and in Cyrillic letters (Рига, Даугавпилс)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
 				"map": {
 					"name": "Map data",
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
@@ -8134,6 +8140,10 @@
 					"use": "Counties, municipalities, elderships and settlements, with the settlements' boundaries, from which each settlement's point is computed",
 					"frequency": "Every month (settlements) and every year (boundaries), by VĮ Registrų centras"
 				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: their names in other languages and in Cyrillic letters (Вильнюс, Каунас)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
 				"map": {
 					"name": "Map data",
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
@@ -8529,6 +8539,10 @@
 					"use": "Counties, municipalities and settlements, and the centre of each settlement, where an address without a point is placed",
 					"frequency": "Every month, by the Land and Spatial Development Board"
 				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: their names in other languages and in Cyrillic letters (Нарва, Таллин)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
 				"map": {
 					"name": "Map data",
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
@@ -8539,6 +8553,7 @@
 			"ccByNcSa": "CC BY-NC-SA 3.0",
 			"cc0": "CC0 1.0",
 			"maru": "Land and Spatial Development Board’s open data licence",
+			"ccBy": "CC BY 4.0",
 			"odbl": "ODbL"
 		},
 		"licence": {
@@ -10223,6 +10238,10 @@
 					"use": "Municipalities, wellbeing services counties and regions, and the centre of each municipality, where a location without a point is placed",
 					"frequency": "Every year, by Statistics Finland"
 				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: the villages and localities inside each municipality (Ivalo) and their names in other languages",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
 				"map": {
 					"name": "Map data",
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
@@ -10791,6 +10810,10 @@
 					"use": "The municipalities and communities of the areas the census counted, and their population",
 					"frequency": "With each census, by the Statistical Service"
 				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: their names in other languages (Limassol, Famagusta)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
 				"map": {
 					"name": "Map data",
 					"publisher": "OpenStreetMap contributors, tiles from OpenFreeMap",
@@ -11191,6 +11214,10 @@
 				"se-scb-granser": {
 					"use": "Counties and municipalities, a point in each municipality, and the municipality a health centre’s point lies in",
 					"frequency": "When the divisions change, by Statistics Sweden"
+				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: the localities inside each municipality (Visby, Mölnlycke, Södermalm) and their names in other languages",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
 				},
 				"map": {
 					"name": "Map data",

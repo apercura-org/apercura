@@ -277,6 +277,8 @@ describe("UK places", () => {
 			"Cardiff",
 			"Glasgow",
 			"Edinburgh",
+			// OS Open Names' one London, in Westminster (the search reads London as its region).
+			"London",
 		]);
 		expect(towns.every((town) => town.srid === 27700)).toBe(true);
 		const ni = readOsniTowns(fixture("osni-place-names.csv"));

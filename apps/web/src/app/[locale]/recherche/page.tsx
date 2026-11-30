@@ -144,7 +144,7 @@ async function run(
 		searchPractitioners({
 			country,
 			...filter,
-			...(place ? { placeId: place.id } : {}),
+			...(place ? { placeId: place.id, placeKind: place.kind } : {}),
 			...(query.near ? { near: query.near } : {}),
 			page,
 		}),
@@ -280,11 +280,19 @@ async function PlaceList({
 						href={placeHref(query, candidate)}
 						className="link inline-flex min-h-11 flex-wrap items-baseline gap-x-2 py-2 text-body"
 					>
-						<span className="font-semibold">{candidate.name}</span>
+						<span className="font-semibold">{candidate.alias ?? candidate.name}</span>
 						<span className="text-meta text-ink-muted">
 							{candidate.kind === "department"
 								? t("departmentPlace")
-								: [candidate.departmentCode, candidate.departmentName].filter(Boolean).join(" · ")}
+								: candidate.kind === "region"
+									? t("regionPlace")
+									: [
+											candidate.alias ? candidate.name : null,
+											candidate.departmentCode,
+											candidate.departmentName,
+										]
+											.filter(Boolean)
+											.join(" · ")}
 						</span>
 					</Link>
 				</li>

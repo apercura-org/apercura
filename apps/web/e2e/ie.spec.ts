@@ -218,6 +218,22 @@ test("a wrong name part redirects to the canonical slug; another market's key is
 	expect((await page.goto(`/gb/practice/${path.split("/").at(-1)}`))?.status()).toBe(404);
 });
 
+test("a nursing home is listed in the town its address names, misspelt or by a suburb (#221)", async ({
+	page,
+}) => {
+	// HIQA writes "Ballyraggett" for Ballyragget, and "Newpark" (a suburb) for Kilkenny.
+	await page.goto("/ie/search?quoi=nursing%20home&ou=Ballyragget");
+	await expect(page).toHaveURL(/\/ie\/nursing-homes\/kilkenny\/ballyragget$/);
+	await expect(
+		page.getByRole("link", { name: /Fixture Haven Nursing Home/ }).first(),
+	).toBeVisible();
+	await page.goto("/ie/search?quoi=nursing%20home&ou=Kilkenny");
+	await expect(page).toHaveURL(/\/ie\/nursing-homes\/kilkenny\/kilkenny$/);
+	await expect(
+		page.getByRole("link", { name: /Kilkenny Fixture Care Centre/ }).first(),
+	).toBeVisible();
+});
+
 test("a search names Irish pages: pharmacy in Cork, Dublin, Ireland, and no GP", async ({
 	page,
 }) => {

@@ -202,6 +202,7 @@
 		"regionalGapBodyMany": "{listing}: avatud nimekirjad, millest kataloog on koostatud, katavad praegu ainult osa piirkondi (kokku {count}), seda veel mitte. Vaadake kõiki kaetud piirkondi.",
 		"regionalGapHub": "Vaata kaetud piirkondi",
 		"departmentPlace": "Omavalitsus",
+		"regionPlace": "Maakond",
 		"resultsHeading": "Tulemused",
 		"establishmentsHeading": "Asutused",
 		"establishmentsLead": "Asutused, mille nimi vastab teie otsingule.",
@@ -596,6 +597,7 @@
 		"practitioners": "Teenuseosutajad",
 		"places": "Kohad",
 		"department": "Omavalitsus",
+		"region": "Maakond",
 		"nearMe": "Minu lähedal",
 		"locating": "Teie asukohta otsitakse…",
 		"geoDenied": "Asukoha jagamine on selle veebilehe jaoks välja lülitatud. Kirjutage selle asemel koha nimi.",
@@ -1971,6 +1973,10 @@
 					"use": "Maakonnad, omavalitsused ja asustusüksused ning iga asustusüksuse keskpunkt, kuhu paigutatakse punktita aadress",
 					"frequency": "Iga kuu, Maa- ja Ruumiamet"
 				},
+				"geonames": {
+					"use": "Kohtade muud nimed, mille järgi otsing need leiab: nende nimed teistes keeltes ja kirillitsas (Нарва, Таллин)",
+					"frequency": "Pidevalt, GeoNamesi kaastöötajate poolt; loetakse uuesti kohtade importimisel"
+				},
 				"map": {
 					"name": "Kaardiandmed",
 					"publisher": "OpenStreetMapi kaastöötajad, kaardiplaadid OpenFreeMap",
@@ -1981,6 +1987,7 @@
 			"ccByNcSa": "CC BY-NC-SA 3.0",
 			"cc0": "CC0 1.0",
 			"maru": "Maa- ja Ruumiameti avaandmete litsents",
+			"ccBy": "CC BY 4.0",
 			"odbl": "ODbL"
 		},
 		"licence": {

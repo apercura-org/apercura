@@ -1,6 +1,7 @@
 import { slugifyDe } from "@apercura/core";
 import {
 	AT_STATES,
+	GB_LONDON_REGION,
 	GOTLAND_MUNICIPALITY,
 	HELSINKI_CODE,
 	LT_CITY_MUNICIPALITIES,
@@ -117,6 +118,20 @@ export const NOT_DEPARTMENT_CITY = (alias: string) =>
  * France's regions group its departments on the directory page only.
  */
 export const REGION_LISTING_MARKETS: ReadonlySet<string> = new Set(["GB", "IT", "CH", "PL", "LT"]);
+
+/**
+ * Regions that are a city, by market: a search for the city's name means the region, whose
+ * listing pages list the whole city and link to its parts. London (ONS `E12000007`) is 33 local
+ * authorities, and its one town of OS Open Names lies in Westminster: "London" lands on the
+ * region, not on Westminster's town. Only a market whose regions have pages
+ * (`REGION_LISTING_MARKETS`) can have one.
+ */
+export const CITY_IS_REGION: Readonly<Record<string, string>> = { GB: GB_LONDON_REGION };
+
+/** True for a region that is a city (`CITY_IS_REGION`: London). `code` is the region's. */
+export function isRegionCity(country: string, code: string): boolean {
+	return CITY_IS_REGION[country] === code;
+}
 
 /** Slugs of the Austrian Bundesländer (`wien`, `steiermark`, `niederoesterreich`…). */
 export const AT_STATE_SLUGS: ReadonlySet<string> = new Set(

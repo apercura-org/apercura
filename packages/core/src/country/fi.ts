@@ -6,6 +6,7 @@ import {
 	fiListingSlugFor,
 	isFiListingSlug,
 } from "../taxonomy/fi";
+import { geonamesSource } from "./geonames";
 import type { CountryAdapter, IdentifierScheme } from "./types";
 
 const CC0 = "Creative Commons CC0 1.0 Yleismaailmallinen (CC0 1.0)";
@@ -113,6 +114,8 @@ export const finland: CountryAdapter = {
 			attribution: `Lähde: Tilastokeskus, kuntapohjaiset tilastointialueet ${FI_PLACES_YEAR}`,
 			provides: ["places"],
 		},
+		// The other names of its places, which the search finds them by (`etl:place-names`).
+		geonamesSource(CC_BY_4, CC_BY_4_URL),
 	],
 	practitionerIds: [
 		scheme(

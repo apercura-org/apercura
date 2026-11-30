@@ -6,6 +6,7 @@ import {
 	LV_PROFESSIONS,
 	lvListingSlugFor,
 } from "../taxonomy/lv";
+import { geonamesSource } from "./geonames";
 import type { CountryAdapter, IdentifierScheme } from "./types";
 
 const CC0 = "CC0 1.0 Universal (Creative Commons Public Domain Dedication)";
@@ -190,6 +191,8 @@ export const latvia: CountryAdapter = {
 				"Izmantoti Valsts adrešu reģistra informācijas sistēmas dati (Valsts zemes dienests, CC BY 4.0), apvienoti ar citiem avotiem",
 			provides: ["places"],
 		},
+		// The other names of its places, which the search finds them by (`etl:place-names`).
+		geonamesSource(CC_BY_4, CC_BY_4_URL),
 	],
 	practitionerIds: [
 		scheme("LV-GP", "Medical institution code (GP practice)", "Veselības inspekcija"),

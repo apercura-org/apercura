@@ -14,6 +14,7 @@
 		"etl": "bun src/cli.ts",
 		"etl:fr": "bun src/cli.ts etl:fr",
 		"etl:places": "bun src/cli.ts etl:places",
+		"etl:place-names": "bun src/cli.ts etl:place-names",
 		"fixtures": "bun fixtures/generate.ts",
 		"typecheck": "tsc --noEmit",
 		"test": "vitest run",

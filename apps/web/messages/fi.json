@@ -202,6 +202,7 @@
 		"regionalGapBodyMany": "{listing}: avoimet luettelot, joista hakemisto kootaan, kattavat toistaiseksi vain osan alueista (yhteensä {count}), eivät vielä tätä. Katso kaikki mukana olevat alueet.",
 		"regionalGapHub": "Katso mukana olevat alueet",
 		"departmentPlace": "Hyvinvointialue",
+		"regionPlace": "Maakunta",
 		"resultsHeading": "Tulokset",
 		"establishmentsHeading": "Toimipaikat",
 		"establishmentsLead": "Toimipaikat, joiden nimi vastaa hakuasi.",
@@ -593,6 +594,7 @@
 		"practitioners": "Palvelupaikat",
 		"places": "Paikat",
 		"department": "Hyvinvointialue",
+		"region": "Maakunta",
 		"nearMe": "Lähelläni",
 		"locating": "Sijaintiasi haetaan…",
 		"geoDenied": "Sijainnin jakaminen on estetty tältä sivustolta. Kirjoita sen sijaan paikan nimi.",
@@ -1963,6 +1965,10 @@
 				"fi-tilastokeskus": {
 					"use": "Kunnat, hyvinvointialueet ja maakunnat sekä kunkin kunnan keskipiste, johon sijainniton palvelupaikka sijoitetaan",
 					"frequency": "Kerran vuodessa, Tilastokeskuksen toimesta"
+				},
+				"geonames": {
+					"use": "Paikkojen muut nimet, joilla haku löytää ne: kuntien kylät ja taajamat (Ivalo) ja niiden nimet muilla kielillä",
+					"frequency": "Jatkuvasti, GeoNamesin osallistujien päivittämänä; luetaan uudelleen, kun paikat tuodaan"
 				},
 				"map": {
 					"name": "Karttatiedot",

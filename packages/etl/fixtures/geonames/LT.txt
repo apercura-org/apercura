@@ -1,0 +1,2 @@
+9100401	Vilnius	Vilnius		54.68920	25.27980	P	PPLC	LT		65	13			542366		0	Europe/Stockholm	2026-11-01
+9100402	Kaunas	Kaunas		54.90270	23.90960	P	PPLA	LT		57	19			315993		0	Europe/Stockholm	2026-11-01

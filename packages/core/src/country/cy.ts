@@ -6,6 +6,7 @@ import {
 	cyListingSlugFor,
 	isCyListingSlug,
 } from "../taxonomy/cy";
+import { geonamesSource } from "./geonames";
 import type { CountryAdapter, IdentifierScheme } from "./types";
 
 /** The licence of every Cypriot source, as data.gov.cy names it. */
@@ -139,6 +140,8 @@ export const cyprus: CountryAdapter = {
 			attribution: "Δήμοι και κοινότητες: Στατιστική Υπηρεσία Κύπρου, Απογραφή 2021, CC BY 4.0",
 			provides: ["places"],
 		},
+		// The other names of its places, which the search finds them by (`etl:place-names`).
+		geonamesSource(CC_BY_4, CC_BY_4_URL),
 	],
 	practitionerIds: [
 		scheme(
