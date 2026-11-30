@@ -6,6 +6,7 @@ import { NOT_DEPARTMENT_CITY, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
 import { cacheTags } from "../cache-tags";
 import { getSql } from "../db";
+import { type PlaceAreaScope, placeArea } from "./place-area";
 import type { LandingPayload, PlaceRef, PractitionerLink } from "./types";
 
 export type LandingRow = {
@@ -88,16 +89,13 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 	if (!landing) return null;
 
 	const offset = (page - 1) * LISTING_PAGE_SIZE;
-	const placeId = place?.id ?? null;
-	const departmentCode = place?.kind === "department" ? place.code : null;
-	// A UK region lists the practices of its local authorities' places.
-	const regionCode = place?.kind === "region" ? place.code : null;
 	// The France-wide hub links to departments; it does not list practitioners.
 	const rows =
 		!place || offset >= landing.practitionerCount
 			? []
 			: await sql<ListedPractitioner[]>`
-				WITH members AS (
+				WITH area AS (${placeArea(sql, areaOf(country, place, isCity))}),
+				members AS (
 					SELECT DISTINCT ON (p.id) p.id, p.slug, p.title_code, p.civility_code, p.first_name,
 						p.last_name, p.listing_slug, p.billing_sector, p.optam, p.carte_vitale,
 						a.practice_kind, s.name AS site_name,
@@ -110,14 +108,9 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 					JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
 						AND NOT a.hidden AND a.practice_kind IN ('office', 'health_center', 'hospital')
 					JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+					JOIN area ON area.id = s.place_id
 					JOIN directory.places pl ON pl.id = s.place_id
 					WHERE p.indexable AND p.listing_slug = ${listingSlug} AND p.country = ${country}
-						AND (
-							s.place_id = ${placeId}
-							OR (${isCity} AND pl.parent_id = ${placeId})
-							OR (pl.department_code = ${departmentCode} AND pl.country = ${country})
-							OR (pl.region_code = ${regionCode} AND pl.country = ${country})
-						)
 					ORDER BY p.id, a.is_primary DESC, a.id
 				)
 				SELECT id, slug, title_code AS "titleCode", civility_code AS "civilityCode",
@@ -217,6 +210,18 @@ async function nearbyPlaces(
 	`;
 }
 
+/** The places a listing page of `place` lists the practitioners of (`placeArea`). */
+function areaOf(country: string, place: PlaceRef, isCity: boolean): PlaceAreaScope {
+	return {
+		placeId: place.id,
+		country,
+		isCity,
+		departmentCode: place.kind === "department" ? place.code : null,
+		// A region lists the practices of its places (a UK region: its local authorities').
+		regionCode: place.kind === "region" ? place.code : null,
+	};
+}
+
 /** Establishments (hospitals, health centres) where the listing's practitioners work in the place. */
 async function establishmentsOf(
 	country: string,
@@ -225,18 +230,18 @@ async function establishmentsOf(
 	isCity: boolean,
 ): Promise<EstablishmentLink[]> {
 	const sql = getSql();
-	const departmentCode = place.kind === "department" ? place.code : null;
+	// A region's listing links to the establishments placed on the region itself only.
+	const area = placeArea(sql, { ...areaOf(country, place, isCity), regionCode: null });
 	return sql<EstablishmentLink[]>`
+		WITH area AS (${area})
 		SELECT s.slug, coalesce(s.finess_name, s.name) AS name,
 			count(DISTINCT p.id)::integer AS "practitionerCount"
 		FROM directory.practitioners p
 		JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
 			AND NOT a.hidden AND a.practice_kind IN ('hospital', 'health_center')
 		JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL AND s.slug IS NOT NULL
-		JOIN directory.places pl ON pl.id = s.place_id
+		JOIN area ON area.id = s.place_id
 		WHERE p.indexable AND p.listing_slug = ${listingSlug} AND p.country = ${country}
-			AND (s.place_id = ${place.id} OR (${isCity} AND pl.parent_id = ${place.id})
-				OR (pl.department_code = ${departmentCode} AND pl.country = ${country}))
 		GROUP BY s.slug, coalesce(s.finess_name, s.name)
 		ORDER BY count(DISTINCT p.id) DESC, 2, 1
 		LIMIT 12
