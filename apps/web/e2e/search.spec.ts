@@ -60,6 +60,25 @@ test.describe("without JavaScript", () => {
 	});
 });
 
+test("a search answers with the durations of its lookups, never with the text searched (#255)", async ({
+	request,
+}) => {
+	const place = "Zzqxville";
+	const unknown = await request.get(`/se/sok?quoi=apotek&ou=${place}`, { maxRedirects: 0 });
+	expect(unknown.status()).toBe(200);
+	const timing = unknown.headers()["server-timing"] ?? "";
+	// The place in Sweden, then in the other markets, and the whole decision.
+	expect(timing).toMatch(/(^|, )places;dur=\d+\.\d;desc="1"/);
+	expect(timing).toMatch(/(^|, )across;dur=\d+\.\d;desc="1"/);
+	expect(timing).toMatch(/(^|, )redirect;dur=\d+\.\d;desc="1"/);
+	expect(timing.toLowerCase()).not.toContain("zzqx");
+	expect(timing).not.toContain("apotek");
+	// A redirect carries them too.
+	const found = await request.get("/fr/recherche?quoi=dentiste&ou=Glasgow", { maxRedirects: 0 });
+	expect(found.status()).toBe(307);
+	expect(found.headers()["server-timing"]).toMatch(/(^|, )redirect;dur=\d+\.\d;desc="1"/);
+});
+
 test("a specialty and a place redirect (307) to the listing page", async ({ request }) => {
 	const response = await request.get(
 		`/fr/recherche?quoi=${encodeURIComponent("Médecin généraliste")}&ou=75015`,

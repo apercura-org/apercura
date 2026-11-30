@@ -16,7 +16,8 @@ import {
 	noncePathPattern,
 	originOf,
 } from "./lib/security-headers";
-import { searchRedirect } from "./server/search-redirect";
+import { SEARCH_CHECKED_HEADER, searchRedirect } from "./server/search-redirect";
+import { timed, withServerTiming } from "./server/server-timing";
 
 const intl = createMiddleware(routing);
 
@@ -80,12 +81,25 @@ function pagePolicy(request: NextRequest): { csp: string; nonce?: string } {
  * The request Next.js renders: with the policy in its headers, Next.js reads
  * the nonce from it and puts it on its own scripts. Client-sent copies of
  * these headers are always replaced.
+ *
+ * A search this proxy has already looked up and found no page for (`searchChecked`) tells the
+ * page so (`SEARCH_CHECKED_HEADER`), which then does not run the same lookups again (#255). A
+ * client-sent copy of that header is always removed: only the proxy sets it.
  */
-function withPolicy(request: NextRequest, policy: { csp: string; nonce?: string }) {
-	if (!policy.nonce) return request;
+function withPolicy(
+	request: NextRequest,
+	policy: { csp: string; nonce?: string },
+	searchChecked = false,
+) {
+	const sent = request.headers.has(SEARCH_CHECKED_HEADER);
+	if (!policy.nonce && !searchChecked && !sent) return request;
 	const headers = new Headers(request.headers);
-	headers.set("content-security-policy", policy.csp);
-	headers.set("x-nonce", policy.nonce);
+	headers.delete(SEARCH_CHECKED_HEADER);
+	if (searchChecked) headers.set(SEARCH_CHECKED_HEADER, "1");
+	if (policy.nonce) {
+		headers.set("content-security-policy", policy.csp);
+		headers.set("x-nonce", policy.nonce);
+	}
 	return new NextRequest(request.url, { headers, method: request.method });
 }
 
@@ -185,32 +199,51 @@ const SEARCH_PATHS: Record<string, Locale> = Object.fromEntries(
 
 /**
  * A search query that names a page (an RPPS number, a specialty in a place, a place of another
- * market) answers a real 307, decided here before the page starts streaming.
+ * market) answers a real 307, decided here before the page starts streaming. Otherwise the page
+ * is told the query names none (`checked`), unless the lookup failed: the page then tries again.
+ * The lookups' durations go in the answer's `Server-Timing` header (#255): their names and
+ * durations only, never the text searched.
  */
-async function searchShortcut(request: NextRequest): Promise<NextResponse | null> {
+async function searchShortcut(request: NextRequest): Promise<{
+	redirect: NextResponse | null;
+	checked: boolean;
+	serverTiming: string | null;
+}> {
 	const locale = SEARCH_PATHS[request.nextUrl.pathname];
 	const params = request.nextUrl.searchParams;
 	const chosen = marketOfSegment(params.get("pays"));
 	const switching = chosen !== null && chosen !== (locale ? marketOf(locale) : null);
-	if (!locale || (!params.get("quoi") && !params.get("ou") && !switching)) return null;
-	const page = Number(params.get("page") ?? "1");
-	try {
-		const target = await searchRedirect(
-			// "Où ?" is a postcode only in the format of the market searched.
-			parseSearchQuery(
-				{ quoi: params.get("quoi"), ou: params.get("ou"), pres: params.get("pres") },
-				chosen ?? marketOf(locale),
-			),
-			Number.isInteger(page) && page > 0 ? page : 1,
-			locale,
-			chosen,
-		);
-		if (!target) return null;
-		return NextResponse.redirect(new URL(getPathname(target), request.url), 307);
-	} catch {
-		// The page applies the same rules; never fail a search in the proxy.
-		return null;
+	if (!locale || (!params.get("quoi") && !params.get("ou") && !switching)) {
+		return { redirect: null, checked: false, serverTiming: null };
 	}
+	const page = Number(params.get("page") ?? "1");
+	const { value: found, serverTiming } = await withServerTiming(() =>
+		timed("redirect", async () => {
+			try {
+				const target = await searchRedirect(
+					// "Où ?" is a postcode only in the format of the market searched.
+					parseSearchQuery(
+						{ quoi: params.get("quoi"), ou: params.get("ou"), pres: params.get("pres") },
+						chosen ?? marketOf(locale),
+					),
+					Number.isInteger(page) && page > 0 ? page : 1,
+					locale,
+					chosen,
+				);
+				return { target, failed: false };
+			} catch {
+				// The page applies the same rules; never fail a search in the proxy.
+				return { target: null, failed: true };
+			}
+		}),
+	);
+	return {
+		redirect: found.target
+			? NextResponse.redirect(new URL(getPathname(found.target), request.url), 307)
+			: null,
+		checked: !found.failed && !found.target,
+		serverTiming,
+	};
 }
 
 /** The public pages' Cache-Control on a page about to render (not on redirects). */
@@ -272,15 +305,19 @@ export default async function proxy(request: NextRequest) {
 		return secured(NextResponse.redirect(target, 308), policy);
 	}
 	const shortcut = await searchShortcut(request);
-	if (shortcut) return secured(shortcut, policy);
+	const timing = <T extends Response>(answer: T): T => {
+		if (shortcut.serverTiming) answer.headers.set("Server-Timing", shortcut.serverTiming);
+		return answer;
+	};
+	if (shortcut.redirect) return timing(secured(shortcut.redirect, policy));
 	// A Croatian institution's page (`/hr/ustanova/…`) is served by the practitioner route.
 	const served = institutionRoute(request.nextUrl.pathname);
 	const routed = served ? routedTo(request, served) : request;
-	const response = intlFor(routed.nextUrl.pathname)(withPolicy(routed, policy));
+	const response = intlFor(routed.nextUrl.pathname)(withPolicy(routed, policy, shortcut.checked));
 	if (response.status === 307 && LOCALE_PREFIX.test(request.nextUrl.pathname)) {
 		return secured(new NextResponse(null, { status: 308, headers: response.headers }), policy);
 	}
-	return cacheable(routed, secured(response, policy));
+	return timing(cacheable(routed, secured(response, policy)));
 }
 
 export const config = {

@@ -24,11 +24,15 @@ const sent = vi.hoisted(() => [] as { query: string; parameters: unknown[]; type
 // a statement's plan becomes generic after five runs on a connection, and the tests see that plan.
 vi.mock("~/server/db", async () => {
 	const { default: postgres } = await import("postgres");
+	const { APP_SESSION_SETTINGS } =
+		await vi.importActual<typeof import("~/server/db")>("~/server/db");
 	let pool: ReturnType<typeof postgres> | undefined;
 	const getSql = () => {
 		pool ??= postgres(process.env.DATABASE_URL as string, {
 			max: 1,
 			onnotice: () => {},
+			// The app's sessions, as `getDb()` opens them.
+			connection: APP_SESSION_SETTINGS,
 			debug: (_connection, query, parameters, types) => {
 				sent.push({ query, parameters: parameters as unknown[], types: types as number[] });
 			},
@@ -69,6 +73,10 @@ describe.skipIf(!url)("places by postcode and across markets (database)", () => 
 	beforeAll(async () => {
 		const database = await isolated.create();
 		sql = postgres(database, { max: 1, onnotice: () => {} });
+		// A server that compiles every plan, as production's does any plan estimated above
+		// `jit_above_cost` (#255): the app's sessions must never compile theirs. The sessions open
+		// after this, the app's among them, start with it.
+		await sql.unsafe(`ALTER DATABASE "${isolated.name}" SET jit_above_cost = 0`);
 		// The queries read the app's pool (`getSql`), created on first use from DATABASE_URL.
 		process.env.DATABASE_URL = database;
 		search = await import("./search");
@@ -334,6 +342,14 @@ describe.skipIf(!url)("places by postcode and across markets (database)", () => 
 		const suggestions = await search.suggestPlaces(query.where || query.postcode || "", 5, country);
 		return { target, places, suggestions, ms: performance.now() - started };
 	};
+
+	it("never compiles the app's queries, on a server that compiles every plan (#255)", async () => {
+		const { getSql } = await import("~/server/db");
+		const [app] = await getSql()<{ jit: string; threshold: string }[]>`
+			SELECT current_setting('jit') AS jit, current_setting('jit_above_cost') AS threshold
+		`;
+		expect(app).toEqual({ jit: "off", threshold: "0" });
+	});
 
 	it("answers an unknown place at once, at production volumes (#255)", async () => {
 		const cases = [

@@ -4,6 +4,20 @@ import { createDb, type Database, type Sql } from "@apercura/db";
 const globalForDb = globalThis as typeof globalThis & { apercuraDb?: Database };
 
 /**
+ * The app's sessions never compile their queries (JIT, #255). Its queries are index lookups of
+ * a few milliseconds; PostgreSQL compiles any plan estimated above `jit_above_cost`, and the
+ * compiled code is not kept with the plan: every run pays it again. A plan's estimate can cross
+ * that line with no change of the query (a generic plan, a table grown or bloated by an import),
+ * and the compilation then costs a page far more than the lookup: on a production volume with
+ * every plan compiled (`jit_above_cost` 0), the suggestions of an unknown place took 700-960 ms
+ * against 5-10 ms, and its search page 0.56 s against 0.02 s. Self-hosted, PostgreSQL runs the
+ * amd64 image (docker/compose.selfhost.yml), emulated on an arm64 host, where compiling is
+ * slower still.
+ * The import and the jobs keep their own pools and settings.
+ */
+export const APP_SESSION_SETTINGS = { jit: "off" };
+
+/**
  * The app's connection pool, created on first use (so builds and pages that
  * never query do not need DATABASE_URL) and kept across hot reloads. Auth and
  * the account tables go through Drizzle; the directory's set-based queries use
@@ -15,6 +29,7 @@ export function getDb(): Database {
 		max: Number(process.env.DATABASE_POOL_MAX ?? 10),
 		idleTimeout: 30,
 		connectTimeout: 10,
+		settings: APP_SESSION_SETTINGS,
 	});
 	return globalForDb.apercuraDb;
 }
