@@ -87,8 +87,8 @@ test("a Flemish care home's page: its CoBRHA number, its credits, a map pin, bot
 	await expect(page.getByText("VAZG99910", { exact: true }).first()).toBeVisible();
 	await expect(page.getByText(/Voorbeeldstraat 12/).first()).toBeVisible();
 	await expect(page.getByText(/9000 Gent/).first()).toBeVisible();
-	await expect(page.getByText(new RegExp(FLANDERS)).first()).toBeVisible();
-	await expect(page.getByText(new RegExp(PLACES.replace(/[()]/g, "\\$&"))).first()).toBeVisible();
+	await expect(page.getByText(FLANDERS).first()).toBeVisible();
+	await expect(page.getByText(PLACES).first()).toBeVisible();
 	for (const foreign of ["Carte Vitale", "RPPS", "ameli", "NHS", "KvK", "BIG", "RIVM"]) {
 		await expect(page.getByText(foreign, { exact: true })).toHaveCount(0);
 	}
@@ -136,13 +136,9 @@ test("a Walloon care home's page: its SPW number, its landline, its credit in ea
 	await expect(page.getByText("Numéro SPW", { exact: true })).toBeVisible();
 	await expect(page.getByText("162063901", { exact: true }).first()).toBeVisible();
 	await expect(page.getByText(/4000 Liège/).first()).toBeVisible();
-	await expect(
-		page.getByText(new RegExp(WALLONIA_FR.replace(/[()]/g, "\\$&"))).first(),
-	).toBeVisible();
+	await expect(page.getByText(WALLONIA_FR).first()).toBeVisible();
 	await page.goto(WALLOON_HOME_NL);
-	await expect(
-		page.getByText(new RegExp(WALLONIA_NL.replace(/[()]/g, "\\$&"))).first(),
-	).toBeVisible();
+	await expect(page.getByText(WALLONIA_NL).first()).toBeVisible();
 });
 
 test("the Walloon list's directors, representatives and e-mails never reach a page", async ({
