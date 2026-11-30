@@ -19,6 +19,7 @@ import { guideOgImageUrl } from "~/lib/guides/og";
 import { getTaxonomyLabels } from "~/lib/labels";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import { BRAND, pageMetadata, pickTitle } from "~/lib/seo";
+import { apercuraOrganizationNode } from "~/lib/site-entities";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, graph, webPageNode } from "~/lib/structured-data";
 
@@ -127,7 +128,6 @@ export default async function GuidePage({ params }: Props) {
 							name: t("editorialTeam"),
 							url: `${origin}${getPathname({ href: "/a-propos", locale })}`,
 						},
-						publisherName: BRAND,
 						citations: guide.sources.map((source) => ({
 							name: source.title,
 							url: source.url,
@@ -135,6 +135,8 @@ export default async function GuidePage({ params }: Props) {
 						})),
 						wordCount: guide.wordCount,
 					}),
+					// The publisher the article refers to, whole: the same node as on the homes.
+					apercuraOrganizationNode(),
 				])}
 			/>
 			<PageFrame

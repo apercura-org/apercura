@@ -106,6 +106,7 @@ export default async function InternationalHome() {
 						name: t("title"),
 						description: t("metaDescription"),
 						language: LOCALE_TAGS[INTERNATIONAL_LOCALE],
+						partOfSite: true,
 					}),
 					// The site's home page: where Google reads the site name and the logo.
 					...apercuraSiteNodes(),

@@ -4,7 +4,13 @@ import { getTranslations } from "next-intl/server";
 import type { ProseContent } from "~/components/institutional";
 import type { Href } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
-import { crossMarketAlternates, isCrossMarketPath, pageMetadata } from "./seo";
+import {
+	crossMarketAlternates,
+	DESCRIPTION_MAX,
+	fitText,
+	isCrossMarketPath,
+	pageMetadata,
+} from "./seo";
 
 export type InstitutionalNamespace =
 	| "AboutPage"
@@ -112,9 +118,10 @@ export async function localeOf(params: Promise<{ locale: string }>): Promise<Loc
 }
 
 /**
- * Title, description, robots (English stays noindex), canonical and hreflang of an institutional
- * page: the same page in every market (`crossMarketAlternates`) when it is written for none, else
- * the market's own languages (`marketAlternates`, in `pageMetadata`).
+ * Title, description (at most DESCRIPTION_MAX characters), robots (English stays noindex),
+ * canonical and hreflang of an institutional page: the same page in every market
+ * (`crossMarketAlternates`) when it is written for none, else the market's own languages
+ * (`marketAlternates`, in `pageMetadata`).
  */
 export async function institutionalMetadata(
 	params: Promise<{ locale: string }>,
@@ -130,7 +137,9 @@ export async function institutionalMetadata(
 		locale,
 		href,
 		title: t("metaTitle"),
-		description: t("metaDescription"),
+		// Some legal pages summarise themselves at length: cut at a word boundary here rather
+		// than mid-word by the search engine.
+		description: fitText([t("metaDescription")], DESCRIPTION_MAX),
 		indexable: true,
 		...(typeof href === "string" && isCrossMarketPath(href)
 			? { languages: crossMarketAlternates(href) }

@@ -843,14 +843,11 @@ for (const expected of PAGES) {
 		const ids = nodes.map((node) => node["@id"]).filter(Boolean);
 		expect(new Set(ids).size).toBe(ids.length);
 		for (const id of ids) expect(id?.startsWith(origin)).toBe(true);
-		// Internal references resolve within the graph, or name the site entities or
-		// another page's entity (an establishment's own page).
+		// Internal references resolve within the graph (the site entities included: only the homes
+		// say they are part of the website, and a guide prints its publisher whole), or name another
+		// page's entity (an establishment's own page).
 		for (const id of references(nodes)) {
-			const known =
-				ids.includes(id) ||
-				id === `${origin}/#website` ||
-				id === `${origin}/#organization` ||
-				/#establishment$/.test(id);
+			const known = ids.includes(id) || /#establishment$/.test(id);
 			expect(known, `unresolved reference ${id}`).toBe(true);
 		}
 		const keys = keysOf(data);
@@ -1213,6 +1210,7 @@ test.describe("status codes and redirects", () => {
 	}) => {
 		for (const path of [
 			"/fr/recherche?quoi=Exemple",
+			"/gb/search?quoi=Example",
 			"/fr/pro/connexion",
 			"/fr/praticien/camille-exemple-19999990013/signaler",
 			"/fr-en/practitioner/camille-exemple-19999990013/report",

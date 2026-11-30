@@ -36,6 +36,10 @@ const nextConfig: NextConfig = {
 	turbopack: {
 		rules: { "*.md": { type: "text" } },
 	},
+	// The day of the build (YYYY-MM-DD), inlined: the sitemap files of static pages
+	// (`international.xml`, `pages-0.xml`) change only with the code, so their `lastmod` in the
+	// sitemap index is the build's (~/lib/sitemap-xml).
+	env: { SITE_BUILD_DATE: new Date().toISOString().slice(0, 10) },
 	reactStrictMode: true,
 	poweredByHeader: false,
 	transpilePackages: ["@apercura/core", "@apercura/db", "@apercura/ui"],
@@ -86,7 +90,11 @@ const nextConfig: NextConfig = {
 			{ source: "/api/:path((?!admin/claim-documents/).*)", headers: api },
 			{ source: `/${notIndexed}`, headers: noindex },
 			{ source: `/${notIndexed}/:path*`, headers: noindex },
-			{ source: `${LOCALE_PREFIXES.fr}/recherche`, headers: noindex },
+			// Search results in every locale, at its own path (`/fr/recherche`, `/gb/search`…).
+			...routing.locales.map((locale) => ({
+				source: `${LOCALE_PREFIXES[locale]}${routing.pathnames["/recherche"][locale]}`,
+				headers: noindex,
+			})),
 			{ source: `/${anyPrefix}/pro/:path+`, headers: noindexNofollow },
 			...routing.locales.flatMap((locale) =>
 				forms.map((form) => ({

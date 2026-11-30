@@ -17,7 +17,6 @@ describe("articleJsonLd", () => {
 		image: `${ORIGIN}/og/guides/exemple.png`,
 		section: "Patients",
 		editorialTeam: { name: "Équipe éditoriale d’Apercura", url: `${ORIGIN}/fr/a-propos` },
-		publisherName: "Apercura",
 		citations: [
 			{
 				name: "Page d’exemple",
@@ -40,7 +39,8 @@ describe("articleJsonLd", () => {
 			articleSection: "Patients",
 			isAccessibleForFree: true,
 			wordCount: 900,
-			publisher: { "@type": "Organization", "@id": ids.organization(ORIGIN), name: "Apercura" },
+			// By its @id only: the guide prints the site's Organization whole beside it.
+			publisher: { "@id": ids.organization(ORIGIN) },
 		});
 	});
 

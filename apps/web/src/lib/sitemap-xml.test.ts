@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { inEveryLanguage, SITEMAP_MARKETS, sitemapCountryOf } from "~/server/queries/sitemap-sql";
 import { CROSS_MARKET_PATHS, sitemapAlternates } from "./seo";
-import { MARKET_STATIC_PATHS, marketPagePath } from "./sitemap-xml";
+import { MARKET_STATIC_PATHS, marketPagePath, sitemapIndexEntries } from "./sitemap-xml";
 
 describe("hreflang of the sitemaps", () => {
 	afterEach(() => {
@@ -282,5 +282,38 @@ describe("Malta's sitemap paths", () => {
 		expect(MARKET_STATIC_PATHS.mt).not.toContain("/pro");
 		expect(MARKET_STATIC_PATHS.mt).toContain("/accessibilite");
 		expect(sitemapCountryOf("mt")).toBe("MT");
+	});
+});
+
+describe("sitemap index entries", () => {
+	const origin = "https://apercura.example";
+	const chunks = [
+		{ market: "fr", kind: "praticiens", chunk: 0, lastmod: "2026-11-25" },
+		{ market: "at", kind: "listes", chunk: 1, lastmod: "2026-11-20" },
+	] as const;
+
+	it("dates every file: static pages by the build, chunks by their rows", () => {
+		const entries = sitemapIndexEntries({
+			origin,
+			markets: ["fr", "at"],
+			chunks,
+			staticLastmod: "2026-11-30",
+		});
+		expect(entries).toEqual([
+			{ loc: `${origin}/sitemaps/international.xml`, lastmod: "2026-11-30" },
+			{ loc: `${origin}/sitemaps/fr/pages-0.xml`, lastmod: "2026-11-30" },
+			{ loc: `${origin}/sitemaps/fr/praticiens-0.xml`, lastmod: "2026-11-25" },
+			{ loc: `${origin}/sitemaps/at/pages-0.xml`, lastmod: "2026-11-30" },
+			{ loc: `${origin}/sitemaps/at/listes-1.xml`, lastmod: "2026-11-20" },
+		]);
+	});
+
+	it("leaves the static files undated when the build date is unknown", () => {
+		expect(
+			sitemapIndexEntries({ origin, markets: ["fr"], chunks: [], staticLastmod: undefined }),
+		).toEqual([
+			{ loc: `${origin}/sitemaps/international.xml` },
+			{ loc: `${origin}/sitemaps/fr/pages-0.xml` },
+		]);
 	});
 });
