@@ -7,6 +7,7 @@
  * is installed, the remaining bypasses are disabled, and our own
  * `session.mfaVerifiedAt` is the only proof the app trusts.
  */
+import { LOCALE_PREFIXES, type Locale, type MarketCountry, marketOf } from "~/i18n/locales";
 
 export type MfaMethod = "totp" | "backup_code" | "passkey" | "psc";
 
@@ -80,6 +81,40 @@ export function pscRequestProblem(
 	if (!pscEnabled || body?.provider !== PSC_PROVIDER_ID) return "provider";
 	if (body.idToken !== undefined) return "id_token";
 	return null;
+}
+
+/** Where a Pro Santé Connect redirect comes back to: a claim's result route (linking). */
+const CLAIM_PSC_RETURN =
+	/^\/api\/pro\/claims\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/psc$/i;
+
+/**
+ * What decides whether a Pro Santé Connect request may start, read from the `callbackURL` it
+ * returns to: a sign-in returns to a page of a market (`/fr/pro/…`), whose market must accept
+ * it; linking returns to a claim's result route, whose practitioner's market must accept it.
+ * Null when the request names neither, so it is refused.
+ */
+export function pscReturnOf(
+	path: string,
+	callbackURL: unknown,
+): { market: MarketCountry } | { claimId: string } | null {
+	if (typeof callbackURL !== "string") return null;
+	let pathname: string;
+	try {
+		// A relative path, or an absolute URL whose origin Better Auth checks against its own.
+		pathname = new URL(callbackURL, "http://localhost").pathname;
+	} catch {
+		return null;
+	}
+	if (path === "/link-social") {
+		const claimId = CLAIM_PSC_RETURN.exec(pathname)?.[1];
+		return claimId ? { claimId: claimId.toLowerCase() } : null;
+	}
+	if (path !== "/sign-in/social") return null;
+	const prefix = `/${pathname.split("/")[1] ?? ""}`;
+	const locale = (Object.keys(LOCALE_PREFIXES) as Locale[]).find(
+		(candidate) => LOCALE_PREFIXES[candidate] === prefix,
+	);
+	return locale ? { market: marketOf(locale) } : null;
 }
 
 /**

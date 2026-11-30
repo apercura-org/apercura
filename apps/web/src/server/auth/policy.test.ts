@@ -13,6 +13,7 @@ import {
 	MFA_SESSION_PATHS,
 	mfaMethodOf,
 	pscRequestProblem,
+	pscReturnOf,
 	requiresStepUp,
 	SESSION_MAX_AGE_MS,
 	sessionTooOld,
@@ -66,6 +67,37 @@ describe("sign-in methods", () => {
 		expect(pscRequestProblem({ provider: "psc", idToken: { token: "x" } }, true)).toBe("id_token");
 		// Linking it to an account needs a session that proved a second factor.
 		expect(alwaysRequiresMfa("/link-social")).toBe(true);
+	});
+
+	it("reads the market a Pro Santé Connect sign-in returns to, from the page's prefix", () => {
+		expect(pscReturnOf("/sign-in/social", "/fr/pro/tableau-de-bord")).toEqual({ market: "FR" });
+		// France's interface translations are France's pages.
+		expect(pscReturnOf("/sign-in/social", "/fr-en/pro/tableau-de-bord")).toEqual({
+			market: "FR",
+		});
+		expect(pscReturnOf("/sign-in/social", "https://apercura.org/fr/pro")).toEqual({
+			market: "FR",
+		});
+		expect(pscReturnOf("/sign-in/social", "/gb/pro/tableau-de-bord")).toEqual({ market: "GB" });
+		expect(pscReturnOf("/sign-in/social", "/ch-fr/pro")).toEqual({ market: "CH" });
+		// No page of a market, no market: the request is refused.
+		for (const callbackURL of [undefined, 42, "", "/", "/pro/tableau-de-bord", "/xx/pro"]) {
+			expect(pscReturnOf("/sign-in/social", callbackURL)).toBeNull();
+		}
+	});
+
+	it("reads the claim a Pro Santé Connect link returns to, and nothing else", () => {
+		const id = "0b6f4c1e-7a1d-4f8e-9c2b-3d4e5f6a7b8c";
+		expect(pscReturnOf("/link-social", `/api/pro/claims/${id}/psc?locale=fr`)).toEqual({
+			claimId: id,
+		});
+		expect(pscReturnOf("/link-social", `/api/pro/claims/${id.toUpperCase()}/psc`)).toEqual({
+			claimId: id,
+		});
+		// The locale of the link never decides: the claim's practitioner does.
+		expect(pscReturnOf("/link-social", "/fr/pro/tableau-de-bord")).toBeNull();
+		expect(pscReturnOf("/link-social", "/api/pro/claims/not-a-uuid/psc")).toBeNull();
+		expect(pscReturnOf("/sign-in/email", "/fr/pro")).toBeNull();
 	});
 
 	it("counts a Pro Santé Connect sign-in as strong authentication, and no other OAuth callback", () => {

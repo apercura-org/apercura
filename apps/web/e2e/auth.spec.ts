@@ -50,6 +50,47 @@ for (const path of [
 	});
 }
 
+// Pro Santé Connect is configured in e2e (the mock provider, see playwright.config.ts), so its
+// absence outside France comes from the market's claim policy, not from the configuration.
+test("Pro Santé Connect is offered to sign in in France only", async ({ page }) => {
+	await page.goto("/fr/pro/connexion");
+	await expect(
+		page.getByRole("button", { name: "Se connecter avec Pro Santé Connect" }),
+	).toBeVisible();
+	await page.goto("/fr-en/pro/connexion");
+	await expect(page.getByRole("button", { name: "Sign in with Pro Santé Connect" })).toBeVisible();
+
+	for (const path of ["/gb/pro/connexion", "/at/pro/connexion", "/no/pro/connexion"]) {
+		await page.goto(path);
+		await expect(page.getByRole("textbox", { name: /e-?mail/i }), path).toBeVisible();
+		await expect(page.getByText(/Pro Santé Connect|e-CPS|\bCPS\b/), path).toHaveCount(0);
+	}
+	await page.goto("/gb/pro/connexion");
+	await expectNoAxeViolations(page);
+});
+
+test("the server starts a Pro Santé Connect sign-in only for a page of France", async ({
+	request,
+	baseURL,
+}) => {
+	const start = (callbackURL: string) =>
+		request.post("/api/auth/sign-in/social", {
+			data: { provider: "psc", callbackURL, errorCallbackURL: callbackURL },
+			headers: {
+				origin: new URL(baseURL as string).origin,
+				// Each request from its own address: the sign-in rate limit of one client is never
+				// shared with the browser tests running beside this one.
+				"x-forwarded-for": `10.236.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`,
+			},
+		});
+	const french = await start("/fr/pro/tableau-de-bord");
+	expect(french.ok(), await french.text()).toBe(true);
+	expect((await french.json()).url).toMatch(/^http:\/\/localhost:\d+\/auth\?/);
+	for (const callbackURL of ["/gb/pro/tableau-de-bord", "/at/pro", "/pro/tableau-de-bord"]) {
+		expect((await start(callbackURL)).status(), callbackURL).toBe(404);
+	}
+});
+
 test("a broken email link says so and offers to sign in", async ({ page }) => {
 	await page.goto("/fr/pro/verification-email?error=invalid_token");
 	await expect(page.getByText("Ce lien ne fonctionne plus.")).toBeVisible();

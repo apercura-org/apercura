@@ -278,5 +278,10 @@
 			"statistics on who views your page;",
 			"a share kit: link, QR code and poster."
 		]
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura: the open directory of Ireland's pharmacies, nursing homes, hospitals and health centres. Free and open source."
+		}
 	}
 }

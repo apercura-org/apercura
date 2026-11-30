@@ -1549,5 +1549,21 @@
 			"statistikk over hvem som ser siden;",
 			"et delingssett: lenke, QR-kode og plakat."
 		]
+	},
+	"emails": {
+		"claimRejected": {
+			"subject": "Overtakelsen deres ble ikke godtatt",
+			"title": "Overtakelsen deres ble ikke godtatt",
+			"body": [
+				"Hei {name},",
+				"Vi kunne ikke bekrefte overtakelsen deres. Begrunnelse fra den som gikk gjennom saken: {reason}",
+				"Dere kan åpne en ny overtakelse fra virksomhetsområdet, med et lesbart dokument som viser at dere handler på virksomhetens vegne."
+			]
+		}
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura: den åpne katalogen over helsetjenester i Norge. Gratis og med åpen kildekode."
+		}
 	}
 }

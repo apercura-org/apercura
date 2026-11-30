@@ -278,5 +278,10 @@
 			"statistics on who views your page;",
 			"a share kit: link, QR code and poster."
 		]
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura: the open directory of Malta's and Gozo's community pharmacies. Free and open source."
+		}
 	}
 }

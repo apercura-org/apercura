@@ -178,6 +178,17 @@ export function claimPolicyOf(country: string | null | undefined): ClaimPolicy {
 	return CLAIM_POLICIES[country] ?? DOCUMENT_REVIEW_POLICY;
 }
 
+/**
+ * Whether a market's claims accept a method, from its claim policy: Pro Santé Connect is
+ * offered, for claims and for signing in, only where this is true.
+ */
+export function marketOffers(
+	country: string | null | undefined,
+	method: VerificationMethodId,
+): boolean {
+	return claimPolicyOf(country).methods.includes(method);
+}
+
 /** Methods offered for a record, in the order the claim page lists them. */
 export function availableMethods(
 	subject: ClaimSubject,

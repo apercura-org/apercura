@@ -280,5 +280,10 @@
 			"Statistiken zu den Aufrufen Ihrer Seite;",
 			"ein Teilen-Paket: Link, QR-Code und Aushang."
 		]
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura: das offene Verzeichnis der Krankenhäuser, Kliniken und Apotheken in Deutschland. Kostenlos und Open Source."
+		}
 	}
 }

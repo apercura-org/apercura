@@ -1,5 +1,6 @@
 import "server-only";
-import { authSchema, user as userTable } from "@apercura/db/schema";
+import { marketOffers } from "@apercura/core";
+import { authSchema, claims, practitioners, user as userTable } from "@apercura/db/schema";
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { passkey } from "@better-auth/passkey";
 import { betterAuth } from "better-auth";
@@ -25,6 +26,7 @@ import {
 	OAUTH_PATHS,
 	PSC_PROVIDER_ID,
 	pscRequestProblem,
+	pscReturnOf,
 	requiresStepUp,
 	sessionTooOld,
 	TRUST_DEVICE_PATHS,
@@ -36,6 +38,23 @@ const HOUR = 60 * 60;
 
 /** Error code the client shows as "confirm with your second factor first". */
 const MFA_REQUIRED = "MFA_REQUIRED";
+
+/**
+ * Whether a Pro Santé Connect request comes from a market that accepts it (`claimPolicyOf`):
+ * the market of the page a sign-in returns to, or of the practitioner a linked claim is for.
+ */
+async function pscAcceptedFor(path: string, callbackURL: unknown): Promise<boolean> {
+	const target = pscReturnOf(path, callbackURL);
+	if (!target) return false;
+	if ("market" in target) return marketOffers(target.market, "psc");
+	const [row] = await getDb()
+		.select({ country: practitioners.country })
+		.from(claims)
+		.innerJoin(practitioners, eq(practitioners.id, claims.practitionerId))
+		.where(eq(claims.id, target.claimId))
+		.limit(1);
+	return row !== undefined && marketOffers(row.country, "psc");
+}
 
 function mfaRequired() {
 	return new APIError("FORBIDDEN", {
@@ -193,7 +212,11 @@ function createAuth() {
 				if (path === "/passkey/verify-registration" && body?.createSession) {
 					throw new APIError("BAD_REQUEST", { message: "createSession is not supported" });
 				}
-				if (OAUTH_PATHS.has(path) && pscRequestProblem(body, pscConfigured())) {
+				if (
+					OAUTH_PATHS.has(path) &&
+					(pscRequestProblem(body, pscConfigured()) ||
+						!(await pscAcceptedFor(path, body?.callbackURL)))
+				) {
 					throw new APIError("NOT_FOUND", { message: "Not found" });
 				}
 				const emailLimit = EMAIL_RATE_LIMITS[path];

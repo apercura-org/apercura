@@ -281,5 +281,10 @@
 			"le statistiche delle visite alla sua pagina;",
 			"un kit da condividere: link, codice QR e locandina."
 		]
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura: l’elenco aperto delle farmacie, degli ospedali e delle case di cura d’Italia. Gratuito e open source."
+		}
 	}
 }

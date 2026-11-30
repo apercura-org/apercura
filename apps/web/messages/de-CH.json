@@ -278,5 +278,10 @@
 			"Statistiken zu den Aufrufen Ihrer Seite;",
 			"ein Teilen-Paket: Link, QR-Code und Aushang."
 		]
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura: das offene Verzeichnis der Spitäler, Kliniken, Heime und Apotheken der Schweiz. Kostenlos und Open Source."
+		}
 	}
 }

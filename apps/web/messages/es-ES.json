@@ -281,5 +281,10 @@
 			"las estadísticas de visitas de su página;",
 			"un kit para compartir: enlace, código QR y cartel."
 		]
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura: el directorio abierto de los centros sanitarios y las farmacias de España. Gratuito y de código abierto."
+		}
 	}
 }
