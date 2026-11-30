@@ -818,6 +818,7 @@ specialties mapped to the market's own terms, with catalog labels under
 - **A new interface language over English, as Norway.** `sv-SE` reads the English catalog with the
   Swedish texts on top (`messages/se.json`), its route segments translated (`SWEDISH_SEGMENTS`).
   Finnish, Meänkieli and the Sámi languages (national minority languages) are follow-ups.
+
 #### What the Maltese opening proved (#176)
 
 - **One regulator's open register can open a small market.** The Medicines Authority publishes its
@@ -865,6 +866,33 @@ specialties mapped to the market's own terms, with catalog labels under
   settlement has one.
 - **A settlement is the town line again.** Migration `0041_hr_market` extends Slovenia's `locality`
   to Croatian pages (the settlement, often not the municipality); no other market's payload changes.
+
+#### What Croatia's institutions proved (#250)
+
+- **One market can hold people and places.** HZZO's lists of outpatient specialist care (with
+  its MR, CT and ultrasound units and home physiotherapy), home nursing and primary-care
+  laboratories name institutions and private practices, not doctors: each is a page of its own,
+  next to the doctors', under the same `/hr/lijecnik/` segment so no doctor's address changes. A
+  page is keyed by the institution's code in its list (nine digits) under one scheme per list
+  (`HR-HZZO-SKZZ`, `-FIZIO`, `-NJEGA`, `-LAB`), printed after `hr` and the list's letter
+  (`…-hrs340534052`), which no doctor's key (`hr` and seven digits) and no other market's
+  matches. An institution with several locations is one page with a site per location.
+- **A cell that names several towns is split only when it says which address is where.** 36 of
+  the outpatient list's 711 lines (October 2026) name several towns; those whose address cell
+  gives each town its own address (`Vladimira Nazora 21, Otočac; Stara cesta 43, Senj`) are
+  split, the others quarantined (codes only), with the 10 lines that carry no institution code:
+  the list's quarantine may reach 10% where the doctors' stays under 1%.
+- **A private practice named after its holder is personal data too.** Most specialists' practices,
+  home nursing providers and private laboratories carry their holder's name (`Med.lab. …`,
+  `Z.nj. …`): the doctors' legitimate-interest assessment covers them, the person's name is shown
+  only as part of the practice's, and an objection suppresses the page under its own scheme.
+- **Live dry run (30 November 2026).** 372 institutions from the outpatient workbook (97
+  polyclinics, 123 specialists' practices, 23 health centres, 23 public health institutes, 106
+  home physiotherapy providers; 665 rows read, 46 quarantined, 26 notes skipped), 177 home
+  nursing providers (591 rows, 177 totals skipped) and 120 laboratories; their 857 sites placed
+  but 4 (853), all at city precision: a place name the list misspells (`Klanjac`) or shortens
+  (`Zelina`) stays unplaced. An address in the City of Zagreb names no city district: it is put
+  in the district that holds Zagreb's centre.
 
 #### What the Dutch opening proved (#246)
 
@@ -1093,6 +1121,7 @@ claimed pages for clinicians later (a GMC licence).
   [`docs/data-requests/gb.md`](../data-requests/gb.md). An open licence settles copyright and
   database rights, not the UK GDPR: listing practices rests on legitimate interests with an
   article 14 notice (the privacy notice at `/gb/privacy`).
+
 - **Identifiers.** ODS codes: a GP practice a letter and 5 digits, a dental practice `V` and 5 or 6
   digits (7-character codes since February 2021, published without the added `0` for older
   practices), a pharmacy `F` and 4 characters (VERIFIED on the data). PHS and BSO number their
@@ -1172,6 +1201,7 @@ Salzburg, claimed pages elsewhere.
   [AT16], is in [`docs/data-requests/at.md`](../data-requests/at.md). An open licence settles
   copyright and database rights, not the GDPR: listing named doctors rests on legitimate interest
   with an art. 14 notice, as in France (the Datenschutzerklärung at `/at/datenschutz`).
+
 - **Health data.** GDPR and DSG; no hosting certification or localisation rule found. The
   Gesundheitstelematikgesetz 2012 binds health service providers exchanging data electronically
   and allows cloud storage only with state-of-the-art encryption (VERIFIED text [AT7]); whether it
@@ -1231,7 +1261,7 @@ Salzburg, claimed pages elsewhere.
 - **Registry.** The Bulgarian Medical Association's national register (eBLS): doctor search, ID
   (УИН), name, specialties (UNVERIFIED [BG1]). The insurance fund (NHIF) has a search of
   contracted GPs, specialists and dentists, no export (VERIFIED [BG2]). `searchable website
-  only`; data.egov.bg returned 403, so the licence of its outpatient-facility register is unknown
+only`; data.egov.bg returned 403, so the licence of its outpatient-facility register is unknown
   (UNVERIFIED [BG3]).
 - **Health data.** No hosting certification found (UNVERIFIED).
 - **Booking and advertising.** Doctors' ethics code: no use of a doctor's name for advertising,
@@ -1246,7 +1276,8 @@ Salzburg, claimed pages elsewhere.
 ### Croatia (HR)
 
 Open since 2026-11-30 (#245) at `/hr`: doctors' pages from HZZO's lists of contracted primary-care
-doctors.
+doctors, and since #250 institutions' pages from its lists of outpatient specialist care, home
+nursing and primary-care laboratories.
 
 - **Registry.** The Croatian Medical Chamber's directory of doctors is searchable by name or
   number; the Medical Practice Act makes it a public book (UNVERIFIED, page not fetched
@@ -1273,7 +1304,11 @@ doctors.
   change every month (`web_opca_102026.xlsx`): the import reads the page and follows the links by
   their titles. Only the doctor code, the names, the health centre or concessionaire, the
   activity and the address are read; the status, ownership and insured-person counts never are.
-  A row with no given name is a team without a named doctor and is left out.
+  A row with no given name is a team without a named doctor and is left out. From the three lists
+  of institutions (#250) only the institution's code, name and type, its activity (code and name,
+  footnote marks dropped), its location (town and street; a home nursing provider's seat with its
+  postcode) and the municipalities a home nursing provider serves are read; ownership, status,
+  the numbers of surgeries, nurses and physiotherapists, procedure codes and notes never are.
 - **Places.** GeoNames (CC BY 4.0): the 20 counties and the City of Zagreb as departments, the
   municipalities and towns (and Zagreb's 17 city districts, the unit HZZO's lists use there) as
   communes, the settlements and GeoNames' postcodes as the locator. DGU's administrative units are
@@ -1286,10 +1321,11 @@ doctors.
   the supervisory authority is the Agencija za zaštitu osobnih podataka (AZOP). Medical records
   live in the national health information infrastructure (CEZIH) under the health data act;
   nothing targets a directory that handles no patient data, as Croatia has no booking (UNVERIFIED
-  [HR6]). No hosting certification (none found). Doctors' names are personal data: as for
-  Slovenia, a legitimate-interest assessment (art. 6(1)(f)) and an article 14 notice in the
-  privacy notice, removal on objection (art. 21) through the page's form, and suppressions that
-  keep a page from coming back.
+  [HR6]). No hosting certification (none found). Doctors' names are personal data, and so are
+  the names of the private practices named after their holders: as for Slovenia, a
+  legitimate-interest assessment (art. 6(1)(f), `docs/legal/lia-croatia-doctors.md`) and an
+  article 14 notice in the privacy notice, removal on objection (art. 21) through the page's
+  form, and suppressions, under each page's scheme, that keep a page from coming back.
 - **Legal pages.** A legal notice with the general information the Zakon o elektroničkoj
   trgovini (art. 6) asks of a service provider (UNVERIFIED article number, for a lawyer); the
   privacy notice (GDPR arts. 13, 14 and 21); terms; a voluntary accessibility statement (the
@@ -1303,9 +1339,9 @@ doctors.
   (2021) [EU1]. eDoktor.hr (paid directory and booking), the public Portal zdravlja; Docplanner
   absent (UNVERIFIED).
 - **Verdict.** Open: a directory of contracted family doctors, paediatricians, gynaecologists and
-  dentists. Next: the establishment lists (outpatient specialists, home nursing, labs) as
-  establishment pages (#250), and the `.xls` pharmacy and hospital lists once they can be read
-  (#251).
+  dentists, and of the outpatient specialist institutions and practices, home physiotherapy and
+  home nursing providers and primary-care laboratories HZZO contracts (#250). Next: the `.xls`
+  pharmacy and hospital lists once they can be read (#251).
 
 ### Cyprus (CY)
 
@@ -1463,7 +1499,7 @@ Providers, in Czech.
 - **Registry.** Terhikki, public version JulkiTerhikki, run since 1 January 2026 by Lupa- ja
   valvontavirasto (LVV, formerly Valvira): name, 11-digit registration number, year of birth,
   right to practise, restrictions, qualification (VERIFIED [FI1][FI2]). `searchable website
-  only`: "one person at a time"; the full register only on request or permit (VERIFIED [FI1]).
+only`: "one person at a time"; the full register only on request or permit (VERIFIED [FI1]).
   LVV's CC BY 4.0 open data is aggregate counts, not individuals (UNVERIFIED [FI3]).
 - **Health data.** Act 784/2021 on client data in social and health care: systems are class A
   (Kanta-connected) or class B, the supplier must register a system before production use, and
@@ -1760,7 +1796,7 @@ Activities, in Lithuanian.
   Attribution 4.0" on the dataset page, "Atnaujinama: Kasdien" (VERIFIED [LT7], 2026-11-27); CSV per
   model on the portal and through the data store's API, which selects columns (`?select(…)`)
   [LT3][LT16]. VLK: `open data`, CC BY 4.0, yearly (VERIFIED [LT8]). Individuals: `searchable
-  website only`. Places: the Address Register of VĮ Registrų centras, CC BY 4.0 on each dataset
+website only`. Places: the Address Register of VĮ Registrų centras, CC BY 4.0 on each dataset
   page: settlements as text (dataset 1287, monthly) and their boundaries (dataset 1347, yearly),
   with the counties, municipalities and elderships, all read through the data store [LT12]
   (VERIFIED [LT9][LT10], 2026-11-27). The open address points (dataset 1351, CC BY 4.0) are a JSON
@@ -2306,7 +2342,7 @@ first. Ireland, planned as `/ie-en`, opened under `/ie`, and Malta, planned as `
 | 15  | Latvia         | `/lv`                     | Open: partial directory (GP practices, pharmacies)        | Opened 2026-11-27 (#166): NVD GP practices with the Ministry of the Interior's addresses (293, naming their GPs), hospitals (66) and the State Agency of Medicines' pharmacies (814), all CC0; VZD places; Latvian; booking off                                                 |
 | 16  | Netherlands    | `/nl`                     | Open: pharmacies, hospital locations                      | Opened 2026-11-30 (#246): the IGJ's register of established pharmacists under CC0 1.0 (1,964 pharmacy sites, never a pharmacist) and RIVM's hospital locations (248), CBS places, BAG addresses through PDOK; Dutch interface; BIG register still lookup-only; booking off      |
 | 17  | Portugal       | `/pt`                     | Claimed pages                                             | Registers public by law (Lei 2/2013) but no licence; Doctoralia                                                                                                                                                                                                                 |
-| 18  | Croatia        | `/hr`                     | Open: directory (contracted doctors)                      | Opened 2026-11-30 (#245): HZZO's lists of contracted GPs, paediatricians, gynaecologists and dentists under HZZO's Otvorena dozvola, GeoNames places; Croatian interface; booking off                                                                                           |
+| 18  | Croatia        | `/hr`                     | Open: directory (doctors and institutions)                | Opened 2026-11-30 (#245): HZZO's lists of contracted GPs, paediatricians, gynaecologists and dentists, then (#250) of outpatient specialists, home nursing and labs, under HZZO's Otvorena dozvola, GeoNames places; Croatian interface; booking off                            |
 | 19  | Cyprus         | `/cy`                     | Open: pharmacies, state hospitals, health centres         | Opened 2026-11-27 (#174): the Ministry of Health's lists on data.gov.cy under CC BY 4.0 (699: pharmacies, state hospitals and health centres), CYSTAT's census places; Greek interface; doctors' register unlicensed                                                            |
 | 20  | Romania        | `/ro`                     | Claimed pages                                             | CNAS lists are CC BY 4.0 but carry no address or specialty                                                                                                                                                                                                                      |
 | 21  | Denmark        | `/dk`                     | Claimed pages                                             | Lookup-only register; SOR could seed establishments                                                                                                                                                                                                                             |

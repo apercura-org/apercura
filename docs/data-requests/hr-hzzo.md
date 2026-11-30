@@ -39,12 +39,13 @@ GeoNames; a postcode is added where GeoNames gives the settlement only one.
 
 ## Not imported yet, and why
 
-| Candidate                                                                                    | What it would add                                   | Why not now                                                                                                                                  | Follow-up |
-| -------------------------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| Ugovoreni sadržaji izvanbolničke specijalističko-konzilijarne zdravstvene zaštite s adresama | About 750 outpatient specialist practices and units | Lists practices and polyclinics, not doctors: Croatia's pages are doctors' (`/hr/lijecnik/…`); an establishment needs its own pages and keys | #250      |
-| Popis ugovorenih zdravstvenih njega u RH; Popis ugovorenih laboratorija PZZ-a u RH           | About 300 home-nursing providers, 120 labs          | Same: establishments, not doctors                                                                                                            | #250      |
-| Popis ugovorenih ljekarni u RH; Adresar bolnica                                              | About 1,200 pharmacies, about 60 hospitals          | Published as `.xls` (BIFF), which the import cannot read without a new dependency                                                            | #251      |
-| The Croatian Medical Chamber's directory (HLK)                                               | Every doctor, with specialties                      | A search page, not open data                                                                                                                 | None      |
+The lists of outpatient specialist care (with home physiotherapy), home nursing and primary-care
+laboratories are imported since #250, as institutions' pages.
+
+| Candidate                                       | What it would add                          | Why not now                                                                       | Follow-up |
+| ----------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------------- | --------- |
+| Popis ugovorenih ljekarni u RH; Adresar bolnica | About 1,200 pharmacies, about 60 hospitals | Published as `.xls` (BIFF), which the import cannot read without a new dependency | #251      |
+| The Croatian Medical Chamber's directory (HLK)  | Every doctor, with specialties             | A search page, not open data                                                      | None      |
 
 ## How to ask
 
@@ -115,8 +116,7 @@ se informacije daju bez naknade (čl. 32.).
 **Zaštita podataka.** Riječ je o profesionalnim podacima koje HZZO javno objavljuje. Naša se obrada
 temelji na legitimnom interesu (članak 6. stavak 1. točka (f) Opće uredbe o zaštiti podataka):
 pomoći pacijentima da pronađu ugovornog liječnika. Djelatnike obavještavamo u skladu s člankom 14.
-(obavijest na svakoj stranici i u politici privatnosti) i uvažavamo prigovore u skladu s člankom
-21.
+(obavijest na svakoj stranici i u politici privatnosti) i uvažavamo prigovore u skladu s člankom 21.
 
 Odgovor očekujemo u roku od 15 dana (čl. 29. st. 4.). U slučaju odbijanja zahtjeva, molimo da
 navedete razloge i pravni lijek.

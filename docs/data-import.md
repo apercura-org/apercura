@@ -1218,7 +1218,7 @@ code (`Código Autonómico`) is not used.
   `000000000` stands for no number.
 - Names and streets are in capitals without most accents: `titleCaseEs`
   (`src/sources/es/names.ts`) cases them (`Centro de Salud de Albatera`, `Calle
-  Alcala, 10`, `S.L.`, `Dra.`); no accent is added.
+Alcala, 10`, `S.L.`, `Dra.`); no accent is added.
 - Types imported (`ES_CENTRE_TYPES` in `packages/core/src/taxonomy/es.ts`): C11
   to C14 hospitals, C231 health centres and C232 local surgeries (one listing,
   `centros-de-salud`), C21 doctors' practices and C22 other health professionals'
@@ -1713,7 +1713,7 @@ key (`source` per source: `de-destatis-khv`, `de-destatis-rhv`, `de-apo-th`,
   (`stats.sources.<source>.counters.sharedPhones`: 4 clinics in 2024).
 - Names: the legal form at the end is dropped (`gGmbH`, `SE & Co. KG`, `e. V.`…),
   and so are the directory's site labels (`Hauptstandort`, `Stationäre
-  Behandlung`); a hospital with several sites prints `{hospital} – {site}` when
+Behandlung`); a hospital with several sites prints `{hospital} – {site}` when
   the site's name adds something (`hospitalSiteName`). Nothing is re-cased.
 - Kinds (`deHospitalKind`, `packages/core/src/taxonomy/de.ts`): a hospital site
   whose every department is psychiatric or psychosomatic (`29xx`, `30xx`, `31xx`)
@@ -1745,7 +1745,7 @@ Places (`directory.places`, `country = 'DE'`), from GV-ISys, imported once:
   (`berlin` is the Kreis, `berlin-11` the Land);
 - **departments**: the 400 Kreise and kreisfreie Städte (`09162`), named the way
   people say them (`München` the city, `Landkreis München`, `Kreis
-  Dithmarschen`, `Rhein-Sieg-Kreis`, `Region Hannover`);
+Dithmarschen`, `Rhein-Sieg-Kreis`, `Region Hannover`);
 - **communes**: the 10,751 Gemeinden (`09162000`), slugged unique within their
   Kreis; the 202 uninhabited areas outside any Gemeinde (forests, lakes, coastal
   waters) are left out. A kreisfreie Stadt is a Kreis and a Gemeinde at once (its
@@ -2489,7 +2489,7 @@ Places (`directory.places`, `country = 'PL'`), from TERC and PRG, imported once:
   `1261`);
 - **communes**: the 2,479 gminas, coded by TERYT with their kind (`1206113`); a
   rural gmina named like another gmina of its powiat reads `Bolesławiec (gmina
-  wiejska)`. A city with powiat rights is a powiat and a gmina at once
+wiejska)`. A city with powiat rights is a powiat and a gmina at once
   (`1261011`): like a kreisfreie Stadt, its city page is its powiat's (the web app
   skips a gmina of a powiat numbered from 61). Each gmina's centre is an interior
   point of its boundary in PRG (the centroid of its largest ring when inside the
@@ -2701,8 +2701,8 @@ counts each reason):
    `Dr. Hansen AS`, `Øyelege Kari Nordmann AS`, `Oralkirurg Kari Nordmann AS`,
    `Tannlege Kari Nordmann`, misspelt `Tannelge` too; never a compound such as
    `legesenter` or `øyelegekontor`), or the plural first (`Legene Hansen og
-   Berg`, `Tannlegene Nordmann`, `Tannpleierne Bakke og Nesdal`; `Tannlegene i
-   Sentrum` is a place);
+Berg`, `Tannlegene Nordmann`, `Tannpleierne Bakke og Nesdal`; `Tannlegene i
+Sentrum` is a place);
 6. a GP, emergency, specialist or dental practice owned by anyone but a public
    body or a foundation (`KOMM`, `ORGL`, `KF`, `FYLK`, `FKF`, `STAT`, `SF`,
    `SÆR`, `IKS`, `KIRK`, `STI`) **names a place of care** (`legesenter`,
@@ -4027,8 +4027,8 @@ own line (`lv-vkcp`, `lv-zva`).
   `gimenes_arsts` qualifications (label: first and last name, sorted), shown under "Ģimenes
   ārsti". A GP who leaves a practice leaves its page at the next quarter.
 - **Names**: the legal form is dropped at either end (`, SIA`, `Sabiedrība ar ierobežotu
-  atbildību …`, `IK`, `PSIA`…), and so is a sole trader's legal name after a comma (`Rīgas
-  pilsētas … individuālais uzņēmums`), which names a person; a name in capitals is cased the
+atbildību …`, `IK`, `PSIA`…), and so is a sole trader's legal name after a comma (`Rīgas
+pilsētas … individuālais uzņēmums`), which names a person; a name in capitals is cased the
   Latvian way, words of three letters kept (`src/sources/lv/names.ts`). A pharmacy's name drops
   its owner, written first in the register (`SIA "Paraugu aptiekas" Paraugu aptieka 12`), even in
   the genitive or as a sole trader's legal name; a branch named only after its owner keeps the
@@ -4428,8 +4428,9 @@ boundaries.
 ## Croatia
 
 `etl:hr` builds Croatia's directory (`/hr`, in Croatian) from the health
-insurer's lists of the doctors it contracts in primary care (issue #245,
-[ADR 0002](./adr/0002-multi-country.md)). Everything above about roles,
+insurer's lists of the doctors it contracts in primary care (issue #245) and of
+the institutions it contracts for outpatient specialist care, home nursing and
+laboratory diagnostics (#250, [ADR 0002](./adr/0002-multi-country.md)). Everything above about roles,
 ownership, the outbox and `--approve` applies, and the per-list behaviour is
 Slovenia's; this section says what differs.
 
@@ -4438,13 +4439,17 @@ bun run etl:places --country hr          # once (etl:hr does it on its first run
 bun run etl:hr --dry-run                 # everything, then roll back
 bun run etl:hr                           # weekly
 bun run etl:hr --sources opca,dent       # some lists only
+bun run etl:hr --sources skzz,njega,lab  # the institutions only
 bun run etl:hr --approve=<run_id>        # accept what a blocked run reported
 ```
 
-A Croatian page is a **doctor**: a family doctor, a paediatrician, a
+A Croatian page is a **doctor** (a family doctor, a paediatrician, a
 gynaecologist or a dentist, named as the insurer publishes them, at the practice
-the list gives. Specialists, home nursing, laboratories, pharmacies and
-hospitals are not listed yet (see "What is left out").
+the list gives) or an **institution** of the insurer's other lists: a
+polyclinic, a specialist's private practice, a health centre or a public health
+institute of outpatient specialist care, a home physiotherapy or home nursing
+provider, a primary-care laboratory. Pharmacies and hospitals are not listed yet
+(see "What is left out").
 
 ### Sources
 
@@ -4466,6 +4471,15 @@ page's address (`croatia.registries`, `packages/core/src/country/hr.ts`).
 | Women's health (`gin`)      | Popis doktora ugovorenih u djelatnosti zdravstvene zaštite žena                    | XLSX; 276 rows, 224 named doctors, 52 teams      |
 | Dentistry (`dent`)          | Popis doktora ugovorenih u djelatnosti dentalne zdravstvene zaštite (polivalentne) | XLSX; 2,072 rows, 2,066 named doctors, 6 teams   |
 
+The lists of institutions (#250), dated by their files (27 October, 12 and 3
+November 2026):
+
+| List (`--sources`)                  | Link on the page                                                                                 | Format, rows                                                                                            |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Outpatient specialist care (`skzz`) | Ugovoreni sadržaji izvanbolničke specijalističko-konzilijarne zdravstvene zaštite s adresama – … | XLSX, three sheets (specialist care, MR/CT/ultrasound, home physiotherapy); 711 lines, 372 institutions |
+| Home nursing (`njega`)              | Popis ugovorenih zdravstvenih njega u RH                                                         | XLSX; 591 rows (one per provider and municipality served), 177 providers, a total row per provider      |
+| Primary-care laboratories (`lab`)   | Popis ugovorene laboratorijske dijagnostike na primarnoj razini zdravstvene zaštite              | XLSX; 120 rows, 120 laboratories                                                                        |
+
 The places are GeoNames' (CC BY 4.0, "GeoNames, geonames.org"): its Croatian
 extract (`https://download.geonames.org/export/dump/HR.zip`) and postal codes
 (`https://download.geonames.org/export/zip/HR.zip`), about 1.5 MB together.
@@ -4476,8 +4490,9 @@ its open download is a 219 MB INSPIRE file.
 ### Fetching
 
 The page is read once; the link of each list is found by the title written
-before it in its item, and a page that links a list twice, or not at all, fails
-the run rather than guessing. The four workbooks are downloaded one after the
+before it in its item: a page that links a list twice fails the run rather than
+guessing, and a list the page no longer links is left out of the run (exit code
+3), the others imported. The workbooks are downloaded one after the
 other, two seconds apart, with the import's identifying User-Agent, each
 size-checked (2 kB to 20 MB) and checksummed. A list that cannot be fetched or
 read is left out of the run and keeps its rows (exit code 3). The workbooks carry
@@ -4495,6 +4510,23 @@ keyed by the code of its institution or concession (`DZ / Koncesionari`,
 `Šifra`, nine digits) and a hash of its address: one site per practice, a health
 centre's (`O.DZ …`, `Dom zdravlja …`) or a private practice's.
 
+An institution is keyed by its code in its list (`Šifra ustanove/privatne
+prakse`, nine digits, leading zeros kept), under one scheme per list, so a list
+that cannot be read keeps its pages: `HR-HZZO-SKZZ` for outpatient specialist
+care (the specialist and diagnostics sheets), `HR-HZZO-FIZIO` for its home
+physiotherapy sheet, `HR-HZZO-NJEGA` for home nursing, `HR-HZZO-LAB` for the
+laboratories. The page address ends with `hr`, the list's letter and the code
+(`/hr/lijecnik/poliklinika-primjer-hrs555100001`; `f`, `n`, `l` for the others),
+which no doctor's key (`hr` and seven digits) matches. All the rows of a code in a
+list are one page: its kind is its first row's type (`pol` a polyclinic, `ppv`,
+`ppz` and `lab` a specialist's practice, `dz` a health centre, `zjz` a public
+health institute), each location a site keyed by the page's key and a hash of the
+location, each activity (`Šifra djelatnosti`, `Djelatnost`, the list's footnote
+marks dropped: `ortodoncija20` → `ortodoncija`) a qualification
+(`hr-hzzo-djelatnost`), and each municipality a home nursing provider serves
+another (`hr-hzzo-podrucje`). The same code in two lists (a home nursing
+provider that also does home physiotherapy) is two pages, one per list.
+
 ### Minimisation and what is left out
 
 Each row is read for the regional office (to know its counties), the
@@ -4506,12 +4538,28 @@ names a team, not a doctor (`OPĆA MEDICINA17 DZ BJELOVARSKO-BILOGORSKE ŽUP.`):
 it is skipped and counted (`team without a named doctor`). A quarantined line
 keeps its codes only, never a name.
 
-Not listed yet, each a follow-up: the outpatient specialists' list ("Ugovoreni
-sadržaji izvanbolničke specijalističko-konzilijarne zdravstvene zaštite s
-adresama"), which names institutions, not doctors; the home nursing and
-laboratory lists, also institutions (#250); and the pharmacies and hospitals,
-published as `.xls` (BIFF) files the import cannot read without a new dependency
-(#251).
+From the lists of institutions, each row is read for the office, the
+institution's code, name and type, its activity, its location (the town and
+the street and number in one cell; a home nursing provider's seat with its
+postcode, settlement, street and number; a laboratory's settlement,
+municipality, street and number) and, for home nursing, the municipality served.
+The ownership, the status (DZ, UST, PP), the numbers of surgeries, nurses and
+physiotherapists contracted, the diagnostic procedures' codes and the notes are
+never read into a row; a provider's total (`… UKUPNO`) and the notes under a
+table are skipped and counted. An outpatient row that names several towns
+(`Otočac, Senj`) is split only when its address cell gives each town its own
+address (`Vladimira Nazora 21, Otočac; Stara cesta 43, Senj`); otherwise it is
+quarantined (`several locations`), as is a row without an institution code. A
+home physiotherapy row names the towns a provider works in, without an address:
+one site per town. Many private practices carry their holder's name; the
+legitimate-interest assessment covers them
+([`lia-croatia-doctors.md`](./legal/lia-croatia-doctors.md)), and an objection
+suppresses the page under its own scheme.
+
+Not listed yet: the pharmacies and hospitals, published as `.xls` (BIFF) files
+the import cannot read yet (#251); the on-call pharmacies, palliative-care
+coordinators, patient transport, school medicine and occupational medicine
+lists, and the networks (`Mreža …`), which name no place to visit.
 
 ### Places and precision
 
@@ -4535,11 +4583,20 @@ settlement has exactly one (not in Zagreb, Split or Rijeka, which have several).
 The address's town line is the settlement (`sites.commune_label`, carried as
 `locality` by migration 0041, as 0033 does for Slovenia).
 
+An institution's location is placed the same way, its town standing for both
+the settlement and the municipality the outpatient list does not tell apart;
+when its office's counties hold no place of that name (`Pag i Novalja`, a
+provider of one office working across a county line), anywhere in Croatia. An
+address in the City of Zagreb names no city district: it is placed in the
+district nearest Zagreb's centre (Gornji grad – Medveščak), at city precision.
+
 ### Guards
 
-Per list, as Slovenia's: quarantine within 1% and a floor of rows (never
+Per list, as Slovenia's: quarantine within 1% (10% for the outpatient list,
+whose rows of several towns are quarantined) and a floor of rows (never
 approvable: 700 family doctors, 90 paediatricians, 90 gynaecologists, 650
-dentists), and at most 5% more or fewer doctors or 15% more or fewer bytes than
+dentists, 220 outpatient rows, 200 home nursing rows, 40 laboratories), and at
+most 5% more or fewer pages or 15% more or fewer bytes than
 the last successful run that read it (approvable). At least 98% of the practices
 must be placed in their municipality (approvable). Then the market's circuit
 breakers on its own pages.
@@ -4564,6 +4621,18 @@ settlement in their municipality, 3 at their municipality's seat, 3 by their
 settlement in the office's counties; 3,660 with a postcode. 461 indexable
 listing pages. The four downloads and the merge take about ten seconds.
 
+With the lists of institutions (#250, dry run of 30 November 2026): the
+outpatient workbook's 711 lines gave 665 rows and 372 institutions (97
+polyclinics, 123 specialists' practices, 23 health centres, 23 public health
+institutes, 106 home physiotherapy providers), 46 lines quarantined (36 naming
+several towns without an address each, 10 without a code) and 26 notes skipped;
+the home nursing list 591 rows and 177 providers (178 totals skipped); the
+laboratories 120. Their 857 sites: 853 placed (689 at their settlement in their
+municipality, 3 at their municipality's seat, 161 by their settlement in the
+county), 4 unplaced, whose town the list misspells or shortens (`Klanjac`,
+`Bedekovčica`, `Zelina`, `Biograd`). With the doctors: 5,368 pages, 5,556
+sites, 5,552 placed.
+
 ### Local development
 
 ```sh
@@ -4575,7 +4644,10 @@ ETL_TEST_DATABASE_URL=… bun run --cwd packages/etl test     # includes test/hr
 
 The fixtures (`packages/etl/fixtures/hr`) are synthetic: made-up doctors in the
 insurer's exact layout (`PRIMJER`, `UZORAK`, codes from `5550001`), a team
-without a named doctor, the insurer's page with the four links, and GeoNames'
+without a named doctor, made-up institutions in the three lists' layouts (codes
+from `555100001`: a polyclinic in two towns, a practice named after its made-up
+holder, a row of two towns split and one quarantined, home physiotherapy, home
+nursing with its totals, laboratories), the insurer's page with the seven links, and GeoNames'
 real codes, names and points for one town in each county and three of Zagreb's
 districts, with a few settlements and postcodes.
 

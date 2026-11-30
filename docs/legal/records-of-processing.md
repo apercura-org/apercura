@@ -77,7 +77,10 @@ Datu valsts inspekcija ([data import](../data-import.md#latvia)).
 **Croatia (`/hr`, #245).** The same processing for the Croatian directory, whose pages are
 doctors: the contracted family doctors, paediatricians, gynaecologists and dentists HZZO lists
 (HZZO's doctor code, first and family names, activity, the health centre or practice and its
-address; the insured-person counts, the practice's status and ownership are never stored). Legal
+address; the insured-person counts, the practice's status and ownership are never stored), and
+since #250 the institutions and private practices of its lists of outpatient specialist care,
+home nursing and laboratories, whose names often carry their holder's (the practice's name, code,
+contracted activities and locations; ownership and contracted staff counts never stored). Legal
 basis: legitimate interest, art. 6(1)(f), assessed in
 [`lia-croatia-doctors.md`](lia-croatia-doctors.md); art. 14 information by public measures
 (`/hr/zastita-osobnih-podataka`, `/hr/podaci`, a notice on every page), art. 14(5)(b); sources:
