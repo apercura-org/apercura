@@ -107,6 +107,8 @@ describe.skipIf(!url)("etl:nl on synthetic fixtures, next to France", () => {
 	});
 
 	it("imports the places, then every pharmacy site and hospital location, placed and located", async () => {
+		// The French import's tags stay queued (no APP_URL here): this run's are looked at alone.
+		await sql`TRUNCATE directory.invalidation_outbox`;
 		const outcome = await runNetherlands(base);
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
@@ -136,6 +138,24 @@ describe.skipIf(!url)("etl:nl on synthetic fixtures, next to France", () => {
 		expect((await place("990101"))?.listing_slug).toBe("ziekenhuis");
 		// The Caribbean pharmacy is outside the market.
 		expect(await place("990000000099")).toBeUndefined();
+	});
+
+	// #275: a market's first import, of facilities only (no practitioner list), well under the
+	// coarse threshold: the home figures, directory index and hubs it fills are expired by the
+	// market's own tags, and no other market's.
+	it("queues its market's tag and its places' hub tags for the views it fills", async () => {
+		const rows = await sql<{ tag: string }[]>`SELECT tag FROM directory.invalidation_outbox`;
+		const tags = rows.map((row) => row.tag);
+		expect(tags.length).toBeLessThan(20_000);
+		expect(tags).toContain("market:nl");
+		expect(tags.filter((tag) => tag.startsWith("market:"))).toEqual(["market:nl"]);
+		const provinces = await sql<{ id: number }[]>`
+			SELECT DISTINCT lp.place_id AS id FROM directory.landing_pages lp
+			JOIN directory.places d ON d.id = lp.place_id AND d.kind = 'department'
+			WHERE lp.country = 'NL'
+		`;
+		expect(provinces.length).toBeGreaterThan(0);
+		for (const { id } of provinces) expect(tags).toContain(`hub:${id}`);
 	});
 
 	it("never stores a pharmacist's name or BIG number", async () => {

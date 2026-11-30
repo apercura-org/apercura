@@ -335,7 +335,13 @@ The import sends its tags to `/api/revalidate` once it has committed
 20,000 of them the coarse `practitioner:*`, `listing:*`, `site:*` and `place:*`,
 which every page query carries too. With any change it also sends `sitemap`,
 the tag of every sitemap query: a precise tag (`practitioner:12`) never matches
-them, and an import always changes what they list.
+them, and an import always changes what they list. For the same reason the
+views that sum up a market or a place carry tags the drain derives from the
+precise ones (#275): the home's figures, the directory index and the listing
+coverage `market:<cc>`, a place hub `hub:<place id>`, and a place slug that
+resolves to nothing yet `market:<cc>` too. A market's import expires its own
+summaries, never another market's; before, they waited for a coarse tag, and a
+market's first import left them empty for weeks.
 
 - **Pages** are revalidated with the `max` profile (stale-while-revalidate): the
   next request for a page still gets the copy from before the import, once, and

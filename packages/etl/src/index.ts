@@ -169,7 +169,9 @@ Commands:
                 finds the place by. --country se, fi, ee, lv, lt, cy or nl (several, comma
                 separated), after the market's places; --source-dir reads <CC>.txt and
                 <CC>-alternatenames.txt (or .zip) instead of downloading them.
-  etl:outbox    Send pending cache invalidations to the web app.
+  etl:outbox    Send pending cache invalidations to the web app. --markets nl,be
+                (comma separated) first enqueues those markets' tags (market:<cc>):
+                their home figures and directory index are expired too.
   etl:release-tasks
                 Run the release tasks still pending (packages/etl/src/release-tasks.ts):
                 the one-off data operations a deploy needs, once, in order, under the

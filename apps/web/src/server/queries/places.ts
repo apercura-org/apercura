@@ -18,6 +18,16 @@ export type PlaceResolution =
 const PLACE_COLUMNS = `id, kind, code, name, slug, department_code AS "departmentCode"`;
 
 /**
+ * A slug no place bears yet: tagged with its market too, which the next places import of the
+ * market expires (#275). Only misses carry it, so a market's import never expires every page
+ * that resolves a place.
+ */
+function notFound(country: string): PlaceResolution {
+	cacheTag(cacheTags.market(country), cacheTags.coarse.market);
+	return { kind: "not_found" };
+}
+
+/**
  * Resolves `/{dept}[/{commune}]` slugs to the places of one market (`FR`,
  * `AT`, `GB`; in the UK the first slug may also name a region). Slugs are stored once and never recomputed: renamed places answer
  * through their aliases, merged communes through their successor, and the
@@ -49,7 +59,7 @@ export async function resolvePlace(
 			JOIN directory.places p ON p.id = a.place_id AND p.kind = ANY (${kinds}::text[])
 			WHERE a.country = ${country} AND a.department_code IS NULL AND a.slug = ${departmentSlug}
 		`;
-		if (!department) return { kind: "not_found" };
+		if (!department) return notFound(country);
 		moved = true;
 	}
 	cacheTag(cacheTags.place(department.id));
@@ -79,7 +89,7 @@ export async function resolvePlace(
 			WHERE a.country = ${country} AND a.department_code = ${department.code}
 				AND a.slug = ${placeSlug}
 		`;
-		if (!place) return { kind: "not_found" };
+		if (!place) return notFound(country);
 		moved = true;
 	}
 	cacheTag(cacheTags.place(place.id));

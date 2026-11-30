@@ -11,7 +11,16 @@ describe("cache tags", () => {
 			listing: `${cacheTags.listing("cardiologue", 75).split(":")[0]}:*`,
 			site: `${cacheTags.site(3).split(":")[0]}:*`,
 			place: `${cacheTags.place(75).split(":")[0]}:*`,
+			market: `${cacheTags.market("NL").split(":")[0]}:*`,
+			hub: `${cacheTags.hub(75).split(":")[0]}:*`,
 		});
+	});
+
+	it("scope a market's and a place's summaries as the import derives them (#275)", () => {
+		// packages/etl/src/outbox.ts (`enqueueScopeTags`): 'market:' || lower(country), 'hub:' || id.
+		expect(cacheTags.market("NL")).toBe("market:nl");
+		expect(cacheTags.market("be")).toBe("market:be");
+		expect(cacheTags.hub(42)).toBe("hub:42");
 	});
 
 	it("expire the sitemaps at once, pages stale-while-revalidate", () => {

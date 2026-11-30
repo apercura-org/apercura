@@ -46,10 +46,24 @@ describe("outbox drain and cache warm-up", () => {
 		const result = await drainOutbox(sql, { appUrl: "http://app:3000", secret: "s".repeat(32) });
 		expect(result).toMatchObject({ status: "done", sent: 2 });
 		expect(queries.at(-1)).toBe(restartQuery);
-		// The sitemaps' tag joins the others first (the fake database leaves it out).
-		expect(queries[0]).toMatch(
-			/^INSERT INTO directory\.invalidation_outbox \(tag\) SELECT \?::text WHERE EXISTS/,
+		// The market and hub tags, then the sitemaps' tag, join the others before anything is
+		// sent (the fake database leaves them out).
+		const scope = queries.findIndex((query) => query.startsWith("WITH pending AS"));
+		const sitemap = queries.findIndex((query) =>
+			/^INSERT INTO directory\.invalidation_outbox \(tag\) SELECT \?::text WHERE EXISTS/.test(
+				query,
+			),
 		);
+		const firstSend = queries.findIndex((query) => query.startsWith("SELECT id, tag"));
+		expect(scope).toBeGreaterThanOrEqual(0);
+		expect(scope).toBeLessThan(sitemap);
+		expect(sitemap).toBeLessThan(firstSend);
+	});
+
+	it("derives no market or hub tag from an empty outbox", async () => {
+		const { sql, queries } = fakeSql([]);
+		await drainOutbox(sql, { appUrl: "http://app:3000", secret: "s".repeat(32) });
+		expect(queries.some((query) => query.startsWith("WITH pending AS"))).toBe(false);
 	});
 
 	it("leaves the warm-up alone when nothing was sent", async () => {
