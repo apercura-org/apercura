@@ -89,6 +89,12 @@ describe("a Croatian institution's key", () => {
 		expect(parsePractitionerKey("hr-HR", "poliklinika-hrs5551000")).toBeNull();
 		expect(parsePractitionerKey("nl-NL", "poliklinika-primjer-hrs555100001")).toBeNull();
 		expect(displayId({ idScheme: "HR-HZZO-LAB", nationalId: "555300001" })).toBe("555300001");
+		// A pharmacy's or hospital's key is derived: the page prints its URL key, not a number.
+		expect(parsePractitionerKey("hr-HR", "ljekarna-primjer-hrp3fa9c01b2e")?.idScheme).toBe(
+			"HR-HZZO-LJEK",
+		);
+		expect(parsePractitionerRef("hrb3fa9c01b2e")?.idScheme).toBe("HR-HZZO-BOL");
+		expect(displayId({ idScheme: "HR-HZZO-LJEK", nationalId: "3fa9c01b2e" })).toBe("hrp3fa9c01b2e");
 		const ref = { country: "HR", idScheme: "HR-HZZO-NJEGA", nationalId: "555200001" };
 		expect(parsePractitionerRef("hrn555200001")).toEqual(ref);
 		expect(
@@ -248,7 +254,10 @@ describe("Croatia's search words and pages", () => {
 			kind: "listing",
 			slug: "dentalna-medicina",
 		});
-		expect(translateSearchTerm("pharmacie", "FR", "HR")).toEqual({ kind: "unlisted" });
+		expect(translateSearchTerm("pharmacie", "FR", "HR")).toEqual({
+			kind: "listing",
+			slug: "ljekarne",
+		});
 		expect(listingLabel("ginekologija", "hr-HR")).toBeTruthy();
 	});
 

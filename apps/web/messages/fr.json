@@ -775,7 +775,9 @@
 			"code": "Code HZZO",
 			"codeNote": "Le code que la HZZO donne à l’établissement ou au cabinet dans sa liste.",
 			"activities": "Activités sous contrat",
-			"areas": "Communes desservies"
+			"areas": "Communes desservies",
+			"listed": "HZZO",
+			"listedValue": "Inscrit par la HZZO, la caisse croate d’assurance maladie, comme conventionné"
 		}
 	},
 	"Institutional": {
@@ -2112,7 +2114,12 @@
 			"specijalisticka-ordinacija": "Cabinet de spécialiste",
 			"dom-zdravlja": "Centre de santé",
 			"zavod-za-javno-zdravstvo": "Institut de santé publique",
-			"laboratorij": "Laboratoire"
+			"laboratorij": "Laboratoire",
+			"ljekarne": "Pharmacie",
+			"bolnice": "Hôpital",
+			"ljekarna": "Pharmacie",
+			"ljekarnicki-depo": "Dépôt pharmaceutique",
+			"bolnica": "Hôpital"
 		},
 		"listing": {
 			"aerzte": "Médecins sans spécialité indiquée",
@@ -2465,7 +2472,9 @@
 			"specijalisticka-zastita": "Soins spécialisés ambulatoires",
 			"fizikalna-terapija-u-kuci": "Kinésithérapie à domicile",
 			"zdravstvena-njega-u-kuci": "Soins infirmiers à domicile",
-			"laboratoriji": "Laboratoires"
+			"laboratoriji": "Laboratoires",
+			"ljekarne": "Pharmacies",
+			"bolnice": "Hôpitaux"
 		},
 		"practiceKind": {
 			"office": "Cabinet",
@@ -12115,20 +12124,28 @@
 				"hr-hzzo-lab": {
 					"use": "Primary-care medical biochemistry laboratories: names, HZZO codes and addresses",
 					"frequency": "Every month, by HZZO"
+				},
+				"hr-hzzo-ljekarne": {
+					"use": "Contracted pharmacies and their depots: names and addresses (an Excel 97–2003 file)",
+					"frequency": "When HZZO updates it (the file of September 2023 in November 2026)"
+				},
+				"hr-hzzo-bolnice": {
+					"use": "Hospitals, clinics, special hospitals, health resorts and hospices: names and addresses (an Excel 97–2003 file)",
+					"frequency": "When HZZO updates it"
 				}
 			},
 			"openLicence": "Otvorena dozvola (HZZO)",
 			"ccBy": "CC BY 4.0",
 			"odbl": "ODbL",
 			"changesHeading": "What was changed",
-			"changes": "HZZO’s lists are reused with these changes: names, practices and streets, which the lists write in capitals, are written with their usual capitals; each practice and location is placed in its town or municipality and at its settlement with GeoNames; the doctors of the four lists of doctors are gathered in one directory, one page per doctor, and the institutions of the other lists one page per institution and list; teams the lists name without a doctor, and rows naming several towns without telling their addresses apart, are left out; the lists’ footnote marks are dropped from the activities; the columns a page does not need are never read.",
+			"changes": "HZZO’s lists are reused with these changes: names, practices and streets, which the lists write in capitals, are written with their usual capitals; each practice and location is placed in its town or municipality and at its settlement with GeoNames, or, where the list abbreviates its town, at its post office’s settlement; the doctors of the four lists of doctors are gathered in one directory, one page per doctor, the institutions of the other lists one page per institution and list, and the pharmacies and hospitals one page per pharmacy, depot or hospital; teams the lists name without a doctor, the seats of pharmacy institutions beside their pharmacies, and rows naming several towns without telling their addresses apart, are left out; the lists’ footnote marks are dropped from the activities; the columns a page does not need are never read.",
 			"licenceTerms": "HZZO’s open licence for the reuse of its information"
 		},
 		"coverage": {
 			"heading": "Doctors and institutions listed",
 			"body": [
-				"A page is generated for every doctor named in HZZO’s four lists of doctors contracted in primary care, under the kind of care of their list, and for every institution or private practice of its lists of outpatient specialist care (with its diagnostics and home physiotherapy), home nursing and primary-care laboratories.",
-				"Not listed: hospitals, pharmacies, nurses and the other health professions, which HZZO publishes in other lists or not at all, the teams the lists name without a doctor, and the outpatient rows that name several towns without telling their addresses apart. A doctor or an institution that is not listed can still ask for a page of its own."
+				"A page is generated for every doctor named in HZZO’s four lists of doctors contracted in primary care, under the kind of care of their list, for every institution or private practice of its lists of outpatient specialist care (with its diagnostics and home physiotherapy), home nursing and primary-care laboratories, and for every pharmacy, pharmacy depot and hospital of its list of contracted pharmacies and its directory of hospitals.",
+				"Not listed: nurses and the other health professions, which HZZO publishes in other lists or not at all, the on-call pharmacies, the teams the lists name without a doctor, the seats of pharmacy institutions that are not pharmacies themselves, and the outpatient rows that name several towns without telling their addresses apart. A doctor or an institution that is not listed can still ask for a page of its own."
 			],
 			"kindsLabel": "Listed (HZZO list)",
 			"kinds": {
@@ -12142,7 +12159,10 @@
 				"HR_PUBLIC_HEALTH_INSTITUTE": "Public health institutes (specijalističko-konzilijarna zaštita)",
 				"HR_HOME_PHYSIOTHERAPY": "Home physiotherapy providers (fizikalna terapija u kući)",
 				"HR_HOME_NURSING": "Home nursing providers (zdravstvena njega u kući)",
-				"HR_LABORATORY": "Primary-care laboratories (medicinsko-biokemijski laboratoriji)"
+				"HR_LABORATORY": "Primary-care laboratories (medicinsko-biokemijski laboratoriji)",
+				"HR_PHARMACY": "Pharmacies (ljekarne)",
+				"HR_PHARMACY_DEPOT": "Pharmacy depots (ljekarnički depoi)",
+				"HR_HOSPITAL": "Hospitals, clinics, special hospitals, health resorts and hospices (Adresar bolnica)"
 			}
 		},
 		"pages": {
@@ -12175,6 +12195,7 @@
 			"list": [
 				"/hr/lijecnik/ana-horvat-hr0123456: the HZZO doctor code 0123456.",
 				"/hr/ustanova/poliklinika-primjer-hrs123456789: the institution 123456789 of the list of outpatient specialist care (s); f stands for home physiotherapy, n for home nursing, l for laboratories.",
+				"/hr/ustanova/ljekarna-primjer-hrp3fa9c01b2e: a pharmacy (p) or a hospital (b). Their lists number neither, so the key is derived from the pharmacy’s name and address, or the hospital’s name: a pharmacy that moves or is renamed, or a renamed hospital, gets a new page.",
 				"The codes of the health centres and concessionaires of the lists of doctors identify their practices on the page, never the page itself."
 			]
 		},

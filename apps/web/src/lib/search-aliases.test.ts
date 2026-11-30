@@ -581,8 +581,10 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["stomatolog", listing("dentalna-medicina")],
 		["doktor dentalne medicine", listing("dentalna-medicina")],
 		["dentist", listing("dentalna-medicina")],
-		["ljekarna", UNLISTED],
-		["bolnica", UNLISTED],
+		["ljekarna", listing("ljekarne")],
+		["bolnica", listing("bolnice")],
+		["laboratorij", listing("laboratoriji")],
+		["poliklinika", listing("specijalisticka-zastita")],
 		["hitna pomoć", UNLISTED],
 	],
 	CY: [

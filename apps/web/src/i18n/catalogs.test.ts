@@ -803,7 +803,7 @@ describe("the Croatian texts", () => {
 			for (const slug of allHrTaxonomySlugs()) {
 				expect(messages.get(`taxonomy.profession.${slug}`), slug).toBeTruthy();
 			}
-			for (const key of ["code", "codeNote", "activities", "areas"]) {
+			for (const key of ["code", "codeNote", "activities", "areas", "listed", "listedValue"]) {
 				expect(messages.get(`PractitionerPage.croatianFacts.${key}`), key).toBeTruthy();
 			}
 		}
