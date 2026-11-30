@@ -11149,7 +11149,7 @@
 			"service": {
 				"heading": "The service",
 				"body": [
-					"A free directory of Sweden’s pharmacies licensed by the Swedish Medical Products Agency (Läkemedelsverket), and of the health centres (vårdcentraler) of the regions that publish them under an open licence, Västra Götaland so far, without advertising, with a space where a pharmacy or a health centre can complete its own page. Pages are facilities, never the health professionals who work in them. No appointment is booked and no medicine is sold through Apercura."
+					"A free directory of Sweden’s walk-in pharmacies licensed by the Swedish Medical Products Agency (Läkemedelsverket), and of the health centres (vårdcentraler) of the regions that publish them under an open licence, Västra Götaland so far, without advertising, with a space where a pharmacy or a health centre can complete its own page. Pages are facilities, never the health professionals who work in them. No appointment is booked and no medicine is sold through Apercura."
 				]
 			},
 			"marketing": {
@@ -11332,7 +11332,7 @@
 			"service": {
 				"heading": "The service",
 				"body": [
-					"Apercura lists, free of charge, the pharmacies licensed by the Swedish Medical Products Agency and the health centres of the regions that publish them under an open licence (Västra Götaland so far). It lists facilities, not the health professionals who work in them. It is a directory only: no appointment is booked and no medicine is sold through Apercura. It is run by the provider named in the legal notice.",
+					"Apercura lists, free of charge, the pharmacies licensed by the Swedish Medical Products Agency that patients can walk into, and the health centres of the regions that publish them under an open licence (Västra Götaland so far). It lists facilities, not the health professionals who work in them. It is a directory only: no appointment is booked and no medicine is sold through Apercura. It is run by the provider named in the legal notice.",
 					"Using the directory requires no account. Using the site means accepting these terms."
 				]
 			},
@@ -11509,7 +11509,7 @@
 			],
 			"kinds": {
 				"SE_HEALTH_CENTRE": "Health centres (vårdcentraler) of Västra Götaland’s primary care choice scheme",
-				"SE_PHARMACY": "Pharmacies licensed by the Swedish Medical Products Agency (öppenvårdsapotek)"
+				"SE_PHARMACY": "Walk-in pharmacies licensed by the Swedish Medical Products Agency (öppenvårdsapotek)"
 			},
 			"kindsLabel": "Imported"
 		},

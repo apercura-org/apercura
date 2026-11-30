@@ -1,9 +1,9 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "Öppen katalog över vården i Sverige: alla apotek med tillstånd från Läkemedelsverket och vårdcentralerna i Västra Götaland.",
+		"description": "Öppen katalog över vården i Sverige: alla apotek med tillstånd från Läkemedelsverket som patienter kan besöka och vårdcentralerna i Västra Götaland.",
 		"proTitle": "Er sida finns redan · Apercura",
-		"proDescription": "Apercura publicerar en saklig sida för varje apotek med tillstånd från Läkemedelsverket och för vårdcentralerna i Västra Götaland. Hitta er sida och ta över den kostnadsfritt.",
+		"proDescription": "En saklig sida för varje apotek med tillstånd som patienter kan besöka och för vårdcentralerna i Västra Götaland. Hitta er sida och ta över den gratis.",
 		"searchTitle": "Sök · Apercura",
 		"galleryTitle": "Komponentgalleri · Apercura",
 		"homeTitle": "Apercura · Apotek och vårdcentraler i Sverige"
@@ -439,7 +439,7 @@
 	},
 	"AboutPage": {
 		"metaTitle": "Om · Apercura",
-		"metaDescription": "Apercura publicerar en kostnadsfri, saklig sida för varje apotek med tillstånd i Sverige och för vårdcentralerna i Västra Götaland, från offentliga öppna data.",
+		"metaDescription": "Apercura publicerar en gratis, saklig sida för varje apotek i Sverige som patienter kan besöka och för vårdcentralerna i Västra Götaland, från öppna data.",
 		"title": "Om Apercura",
 		"lead": "En öppen katalog över vården i Sverige: apotek med tillstånd i hela landet och vårdcentraler där regionerna publicerar dem öppet.",
 		"sections": {
@@ -634,9 +634,9 @@
 		"runningHead": "Öppen katalog över vården",
 		"titles": {
 			"medecin": "Varje vårdcentral i Västra Götaland har redan en sida.",
-			"chirurgien-dentiste": "Varje apotek i Sverige har redan en sida.",
-			"sage-femme": "Varje apotek i Sverige har redan en sida.",
-			"infirmier": "Varje apotek i Sverige har redan en sida.",
+			"chirurgien-dentiste": "Varje apotek man kan besöka i Sverige har redan en sida.",
+			"sage-femme": "Varje apotek man kan besöka i Sverige har redan en sida.",
+			"infirmier": "Varje apotek man kan besöka i Sverige har redan en sida.",
 			"annuaire": "Apotek och vårdcentraler, efter typ och plats."
 		},
 		"footer": "Kostnadsfritt · Öppen källkod · Inga betyg, ingen reklam",
@@ -1166,7 +1166,7 @@
 			"service": {
 				"heading": "Tjänsten",
 				"body": [
-					"En kostnadsfri katalog över Sveriges apotek med tillstånd från Läkemedelsverket och över vårdcentralerna i de regioner som publicerar dem under en öppen licens, hittills Västra Götaland, utan reklam, med ett utrymme där ett apotek eller en vårdcentral kan komplettera sin egen sida. Sidorna beskriver verksamheter, aldrig vårdpersonalen som arbetar där. Inga tider bokas och inga läkemedel säljs via Apercura."
+					"En kostnadsfri katalog över Sveriges apotek med tillstånd från Läkemedelsverket som patienter kan besöka och över vårdcentralerna i de regioner som publicerar dem under en öppen licens, hittills Västra Götaland, utan reklam, med ett utrymme där ett apotek eller en vårdcentral kan komplettera sin egen sida. Sidorna beskriver verksamheter, aldrig vårdpersonalen som arbetar där. Inga tider bokas och inga läkemedel säljs via Apercura."
 				]
 			},
 			"marketing": {
@@ -1349,7 +1349,7 @@
 			"service": {
 				"heading": "Tjänsten",
 				"body": [
-					"Apercura förtecknar kostnadsfritt de apotek som har tillstånd från Läkemedelsverket och vårdcentralerna i de regioner som publicerar dem under en öppen licens (hittills Västra Götaland). Katalogen förtecknar verksamheter, inte vårdpersonalen som arbetar där. Den är bara en katalog: inga tider bokas och inga läkemedel säljs via Apercura. Den drivs av tjänsteleverantören som anges i den juridiska informationen.",
+					"Apercura förtecknar kostnadsfritt de apotek med tillstånd från Läkemedelsverket som patienter kan besöka, och vårdcentralerna i de regioner som publicerar dem under en öppen licens (hittills Västra Götaland). Katalogen förtecknar verksamheter, inte vårdpersonalen som arbetar där. Den är bara en katalog: inga tider bokas och inga läkemedel säljs via Apercura. Den drivs av tjänsteleverantören som anges i den juridiska informationen.",
 					"Det krävs inget konto för att använda katalogen. Den som använder webbplatsen godtar de här villkoren."
 				]
 			},
@@ -1526,7 +1526,7 @@
 			],
 			"kinds": {
 				"SE_HEALTH_CENTRE": "Vårdcentraler i Västra Götalandsregionens Vårdval vårdcentral",
-				"SE_PHARMACY": "Apotek med tillstånd från Läkemedelsverket (öppenvårdsapotek)"
+				"SE_PHARMACY": "Apotek med tillstånd från Läkemedelsverket som patienter kan besöka (öppenvårdsapotek)"
 			},
 			"kindsLabel": "Importeras"
 		},
@@ -1723,7 +1723,7 @@
 	},
 	"ProPage": {
 		"title": "Er verksamhets sida finns redan.",
-		"lead": "Apercura publicerar en saklig sida för varje apotek med tillstånd från Läkemedelsverket och för vårdcentralerna i Västra Götaland. Hitta er sida, ta över den kostnadsfritt och komplettera den.",
+		"lead": "Apercura publicerar en saklig sida för varje apotek med tillstånd från Läkemedelsverket som patienter kan besöka och för vårdcentralerna i Västra Götaland. Hitta er sida, ta över den kostnadsfritt och komplettera den.",
 		"search": {
 			"label": "Hitta verksamhetens sida",
 			"field": "Verksamhetens namn",
