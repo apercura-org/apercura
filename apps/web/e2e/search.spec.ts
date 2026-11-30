@@ -375,6 +375,8 @@ test.describe("a place of another market", () => {
 		["/fr/recherche?ou=Croatie", "/hr"],
 		// Croatia's institutions: a French laboratory search for Split (#250).
 		["/fr/recherche?quoi=biologiste&ou=Split", "/hr/laboratoriji/splitsko-dalmatinska/split"],
+		// Its pharmacies, read from HZZO's .xls list (#251).
+		["/fr/recherche?quoi=pharmacie&ou=Split", "/hr/ljekarne/splitsko-dalmatinska/split"],
 		// Spain by name: its home, never "not covered yet".
 		["/fr/recherche?ou=Espagne", "/es"],
 		["/es/buscar?quoi=dentista&ou=Paris", "/fr-es/chirurgien-dentiste/75-paris"],

@@ -20,6 +20,12 @@ const POLYCLINIC = "/hr/ustanova/poliklinika-primjer-hrs555100001";
 const NURSING = "/hr/ustanova/z-nj-uzorak-ana-hrn555200001";
 /** A primary-care laboratory in Split. */
 const LABORATORY = "/hr/ustanova/med-lab-uzorak-petra-hrl555300002";
+/** A private pharmacy in Split, named after its (made-up) pharmacist: a key derived from it. */
+const PHARMACY = "/hr/ustanova/ljekarna-petra-uzorak-mag-pharm-hrpd114d1f9f4";
+/** A pharmacy's depot in a village of Grubišno Polje. */
+const DEPOT = "/hr/ustanova/ljekarna-primjer-hrp90dcaedc83";
+/** A hospital the directory places in "Grad Zagreb", placed by its post office. */
+const HOSPITAL = "/hr/ustanova/specijalna-bolnica-primjer-hrb013b064bef";
 
 test.use({ locale: "hr-HR" });
 
@@ -42,6 +48,12 @@ const PAGES = [
 	"/hr/zdravstvena-njega-u-kuci/bjelovarsko-bilogorska",
 	"/hr/laboratoriji",
 	"/hr/fizikalna-terapija-u-kuci",
+	PHARMACY,
+	DEPOT,
+	HOSPITAL,
+	"/hr/ljekarne",
+	"/hr/ljekarne/splitsko-dalmatinska/split",
+	"/hr/bolnice",
 	"/hr/imenik",
 	"/hr/imenik/bjelovarsko-bilogorska",
 	"/hr/imenik/bjelovarsko-bilogorska/bjelovar",
@@ -222,6 +234,45 @@ test("an institution under the doctors' segment, or a doctor under the instituti
 	// The page's own links to them, too.
 	await page.goto(POLYCLINIC);
 	await expect(page.locator(`a[href="${POLYCLINIC}/prijava"]`).first()).toBeAttached();
+});
+
+test("a pharmacy's and a hospital's pages, read from HZZO's .xls files", async ({
+	page,
+	request,
+}) => {
+	// Under the institutions' segment; the doctors' moves there for good.
+	for (const path of [PHARMACY, HOSPITAL]) {
+		const old = await request.get(path.replace("/hr/ustanova/", "/hr/lijecnik/"), {
+			maxRedirects: 0,
+		});
+		expect([old.status(), old.headers().location]).toEqual([308, path]);
+	}
+	expect((await page.goto(PHARMACY))?.status()).toBe(200);
+	expect(page.url()).toMatch(/\/hr\/ustanova\/ljekarna-petra-uzorak-mag-pharm-hrpd114d1f9f4$/);
+	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+		"href",
+		/\/hr\/ustanova\/ljekarna-petra-uzorak-mag-pharm-hrpd114d1f9f4$/,
+	);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Ljekarna Petra Uzorak/);
+	await expect(page.getByText("Ljekarna", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText(/Ogledna obala 7/).first()).toBeVisible();
+	await expect(page.getByText(/^21000 Split$/).first()).toBeVisible();
+	// The list numbers no pharmacy: no HZZO code is printed, only that HZZO lists it.
+	await expect(page.getByText(/^Šifra koju HZZO dodjeljuje/)).toHaveCount(0);
+	await expect(page.getByText("HZZO ga navodi kao ugovornog subjekta").first()).toBeVisible();
+	const data = await graphOf(page);
+	expect(data.find((item) => item["@type"] === "Pharmacy")?.name).toMatch(/Ljekarna Petra Uzorak/);
+	expect(data.some((item) => item["@type"] === "IndividualPhysician")).toBe(false);
+	await page.goto(DEPOT);
+	await expect(page.getByText("Ljekarnički depo", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText(/Veliki Zdenci$/).first()).toBeVisible();
+	expect((await page.goto(HOSPITAL))?.status()).toBe(200);
+	expect(page.url()).toMatch(/\/hr\/ustanova\/specijalna-bolnica-primjer-hrb013b064bef$/);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Specijalna bolnica Primjer/);
+	await expect(page.getByText(/^10000 Zagreb$/).first()).toBeVisible();
+	expect((await graphOf(page)).some((item) => item["@type"] === "Hospital")).toBe(true);
+	await page.goto("/hr/trazilica?quoi=ljekarna&ou=Split");
+	await expect(page).toHaveURL(/\/hr\/ljekarne\/splitsko-dalmatinska\/split$/);
 });
 
 test("an institutions' listing names each one with its kind and address", async ({ page }) => {

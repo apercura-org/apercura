@@ -93,6 +93,8 @@ test("the privacy notice and the data page credit both sources, HZZO's with its 
 		/specijalističko-konzilijarne zdravstvene zaštite s adresama/,
 		/zdravstvenih njega/,
 		/laboratorijske dijagnostike/,
+		/ugovorenih ljekarni/,
+		/Adresar bolnica/,
 	]) {
 		await expect(page.getByRole("link", { name: list }).first()).toHaveAttribute(
 			"href",
