@@ -4,9 +4,26 @@
  */
 
 /** HZZO's lists of contracted doctors, as named in `--sources` and `ETL_HR_SOURCES`. */
-export const HR_SOURCE_IDS = ["opca", "ped", "gin", "dent"] as const;
+export const HR_DOCTOR_SOURCE_IDS = ["opca", "ped", "gin", "dent"] as const;
+
+export type HrDoctorSourceId = (typeof HR_DOCTOR_SOURCE_IDS)[number];
+
+/**
+ * HZZO's lists of contracted institutions and private practices (`./facilities.ts`): outpatient
+ * specialist care (with home physiotherapy), home nursing, primary-care laboratories.
+ */
+export const HR_FACILITY_SOURCE_IDS = ["skzz", "njega", "lab"] as const;
+
+export type HrFacilitySourceId = (typeof HR_FACILITY_SOURCE_IDS)[number];
+
+/** Every list the import reads. */
+export const HR_SOURCE_IDS = [...HR_DOCTOR_SOURCE_IDS, ...HR_FACILITY_SOURCE_IDS] as const;
 
 export type HrSourceId = (typeof HR_SOURCE_IDS)[number];
+
+/** True for a list of institutions (not of doctors). */
+export const isHrFacilitySource = (source: string): source is HrFacilitySourceId =>
+	(HR_FACILITY_SOURCE_IDS as readonly string[]).includes(source);
 
 /** `directory.activities.source` of each list (the adapter's registry id). */
 export const HR_LIST_SOURCE: Readonly<Record<HrSourceId, string>> = {
@@ -14,13 +31,16 @@ export const HR_LIST_SOURCE: Readonly<Record<HrSourceId, string>> = {
 	ped: "hr-hzzo-ped",
 	gin: "hr-hzzo-gin",
 	dent: "hr-hzzo-dent",
+	skzz: "hr-hzzo-skzz",
+	njega: "hr-hzzo-njega",
+	lab: "hr-hzzo-lab",
 };
 
 /** `directory.sites.source` of every practice: an institution's address is one place whatever its list. */
 export const HR_SITE_SOURCE = "hr-hzzo";
 
 export type HrRow = {
-	source: HrSourceId;
+	source: HrDoctorSourceId;
 	/** Row of the worksheet, from 1. */
 	lineNo: number;
 	/** The insurer's code of the doctor (`Šifra`, seven digits, leading zeros kept). */
@@ -48,7 +68,7 @@ export type HrRow = {
 export type QuarantinedLine = { lineNo: number; reason: string; sample: string };
 
 export type HrParseResult = {
-	source: HrSourceId;
+	source: HrDoctorSourceId;
 	/** Data lines of the worksheet (rows naming an institution or a doctor, or failing to). */
 	lines: number;
 	rows: HrRow[];
@@ -57,16 +77,16 @@ export type HrParseResult = {
 	skipped: Record<string, number>;
 };
 
-export const skip = (result: HrParseResult, reason: string) => {
+export const skip = (result: { skipped: Record<string, number> }, reason: string) => {
 	result.skipped[reason] = (result.skipped[reason] ?? 0) + 1;
 };
 
 /**
  * Quarantines a line. Its sample holds the line's codes only (institution, doctor): never a name,
- * so a stored sample names nobody, and a suppressed doctor's code drops it (`SuppressedLines`).
+ * so a stored sample names nobody, and a suppressed page's code drops it (`SuppressedLines`).
  */
 export const quarantine = (
-	result: HrParseResult,
+	result: { quarantined: QuarantinedLine[] },
 	lineNo: number,
 	reason: string,
 	codes: readonly string[],

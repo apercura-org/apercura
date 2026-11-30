@@ -22,29 +22,47 @@ const locator = () =>
 	});
 
 describe("the insurer's page", () => {
-	it("links the four lists of contracted doctors, by the title before each link", () => {
+	it("links the lists of contracted doctors and institutions, by the title before each link", () => {
 		const links = listLinks(listsPage(), "https://hzzo.hr/zdravstvena-zastita/ugovoreni");
 		expect(links).toEqual({
 			opca: "https://hzzo.hr/sites/default/files/web_opca_102026.xlsx",
 			ped: "https://hzzo.hr/sites/default/files/web_ped_102026.xlsx",
 			gin: "https://hzzo.hr/sites/default/files/web_gin_102026.xlsx",
 			dent: "https://hzzo.hr/sites/default/files/web_dent_102026.xlsx",
+			njega:
+				"https://hzzo.hr/sites/default/files/_Popis%20ugovorenih%20zdravstvenih%20njega%20u%20RH_102026.xlsx",
+			lab: "https://hzzo.hr/sites/default/files/Popis%20ugovorenih%20laboratorija%20PZZ-a%20u%20RH_102026.xlsx",
+			skzz: "https://hzzo.hr/sites/default/files/Ugovoreni%20sadr%C5%BEaji%20izvanbolni%C4%8Dke%20specijalisti%C4%8Dko-konzilijarne%20zdravstvene%20za%C5%A1tite%20s%20adresama%20-%20listopad%202026._2.xlsx",
 		});
-		expect(editionOfUrl(links.opca)).toBe("2026-10");
+		expect(editionOfUrl(links.opca ?? "")).toBe("2026-10");
+		expect(editionOfUrl(links.njega ?? "")).toBe("2026-10");
+		expect(editionOfUrl(links.skzz ?? "")).toBeNull();
 		expect(editionOfUrl("https://hzzo.hr/x/adresar%20bolnica.xls")).toBeNull();
 	});
 
-	it("reads only the lists that name doctors, and refuses a page without one of them", () => {
+	it("reads only the lists it imports, and leaves out a list the page no longer links", () => {
 		expect(
 			listOfTitle("Mreža javne zdravstvene službe u djelatnosti opće obiteljske medicine"),
 		).toBe(null);
 		expect(listOfTitle("Popis ugovorenih ljekarni u RH")).toBeNull();
 		expect(
+			listOfTitle("Postelje, specijalističke ordinacije, dijagnostičke jedinice - veljača 2026."),
+		).toBeNull();
+		expect(
 			listOfTitle(
 				"Popis doktora ugovorenih u djelatnosti dentalne zdravstvene zaštite (polivalentne)",
 			),
 		).toBe("dent");
-		expect(() => listLinks(listsPage().replace("web_gin_102026.xlsx", "x.pdf"))).toThrow(/gin/);
+		expect(
+			listOfTitle(
+				"Ugovoreni sadržaji izvanbolničke specijalističko-konzilijarne zdravstvene zaštite s adresama - listopad 2026.",
+			),
+		).toBe("skzz");
+		expect(listOfTitle("Popis ugovorenih zdravstvenih njega u RH")).toBe("njega");
+		expect(listOfTitle("Popis ugovorenih laboratorija PZZ-a u RH")).toBe("lab");
+		const withoutGin = listLinks(listsPage().replace("web_gin_102026.xlsx", "x.pdf"));
+		expect(withoutGin.gin).toBeUndefined();
+		expect(withoutGin.opca).toBeDefined();
 		const twice = listsPage().replace(
 			"</main>",
 			`<p>Popis doktora ugovorenih u djelatnosti zdravstvene zaštite žena (<a href="/b.xlsx">.xls</a>)</p></main>`,
@@ -264,6 +282,8 @@ describe("Croatia's places", () => {
 		);
 		const batch = buildHrBatch(results, new HrLocatorIndex(locator()));
 		expect(batch.people).toHaveLength(1608);
+		expect(batch.qualifications).toEqual([]);
+		expect(new Set(batch.people.map((person) => person.id_scheme))).toEqual(new Set(["HR-HZZO"]));
 		expect(batch.sites).toHaveLength(7);
 		expect(batch.unplaced).toEqual({});
 		expect(batch.people.find((person) => person.national_id === "5550003")).toMatchObject({

@@ -11,7 +11,11 @@ import { join } from "node:path";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { writeFixtures } from "../fixtures/generate";
-import { type HrFixtureOptions, writeHrFixtures } from "../fixtures/generate-hr";
+import {
+	type HrFixtureOptions,
+	type HrInstitutionFixtureOptions,
+	writeHrFixtures,
+} from "../fixtures/generate-hr";
 import { buildFrOptions, buildHrOptions } from "../src/config";
 import { runFr } from "../src/run-fr";
 import { runHr } from "../src/run-hr";
@@ -27,9 +31,12 @@ const FR_PLACE_FILES = [
 
 const tempDir = (name: string) => mkdtempSync(join(tmpdir(), `apercura-etl-${name}-test-`));
 
-function hrDir(options: HrFixtureOptions = {}): string {
+function hrDir(
+	options: HrFixtureOptions = {},
+	institutions: HrInstitutionFixtureOptions = {},
+): string {
 	const dir = tempDir("hr");
-	writeHrFixtures(dir, options);
+	writeHrFixtures(dir, options, institutions);
 	return dir;
 }
 
@@ -56,8 +63,8 @@ const runFrance = (dir: string, flags: Record<string, string | true> = {}) =>
 describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 	const sql = postgres(url ?? "", { max: 1, onnotice: () => {} });
 	const dirs: string[] = [];
-	const dir = (options: HrFixtureOptions = {}) => {
-		const made = hrDir(options);
+	const dir = (options: HrFixtureOptions = {}, institutions: HrInstitutionFixtureOptions = {}) => {
+		const made = hrDir(options, institutions);
 		dirs.push(made);
 		return made;
 	};
@@ -91,6 +98,25 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 			SELECT slug, first_name, last_name, profession_code, listing_slug, status, indexable,
 				missing_runs
 			FROM directory.practitioners WHERE country = 'HR' AND id_scheme = 'HR-HZZO' AND national_id = ${id}
+		`;
+		return row;
+	};
+	const institution = async (scheme: string, id: string) => {
+		const [row] = await sql<
+			{
+				slug: string;
+				first_name: string;
+				last_name: string;
+				profession_code: string;
+				listing_slug: string;
+				status: string;
+				indexable: boolean;
+				missing_runs: number;
+			}[]
+		>`
+			SELECT slug, first_name, last_name, profession_code, listing_slug, status, indexable,
+				missing_runs
+			FROM directory.practitioners WHERE country = 'HR' AND id_scheme = ${scheme} AND national_id = ${id}
 		`;
 		return row;
 	};
@@ -131,20 +157,27 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 		for (const made of dirs) rmSync(made, { recursive: true, force: true });
 	});
 
-	it("imports the places, the locator and the four lists without touching France", async () => {
+	it("imports the places, the locator and the seven lists without touching France", async () => {
 		const france = await snapshot("FR");
 		const outcome = await runCroatia(base);
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.sites).toBe(7);
-		expect(totals.placed).toBe(7);
-		expect(totals.located).toBe(7);
+		expect(totals.sites).toBe(415);
+		expect(totals.placed).toBe(415);
+		expect(totals.located).toBe(415);
 		expect(totals.byProfession).toEqual({
 			HR_FAMILY_DOCTOR: 723,
 			HR_PAEDIATRICIAN: 102,
 			HR_GYNAECOLOGIST: 101,
 			HR_DENTIST: 682,
+			HR_POLYCLINIC: 121,
+			HR_SPECIALIST_PRACTICE: 121,
+			HR_HEALTH_CENTRE: 1,
+			HR_PUBLIC_HEALTH_INSTITUTE: 1,
+			HR_HOME_PHYSIOTHERAPY: 2,
+			HR_HOME_NURSING: 112,
+			HR_LABORATORY: 47,
 		});
 		// The team without a named doctor is no page.
 		expect((outcome.stats.sources as Record<string, { skipped: object }>).opca?.skipped).toEqual({
@@ -224,6 +257,64 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 		).toBe(0);
 	});
 
+	it("makes each institution one page, with a site per location and its activities", async () => {
+		const polyclinic = await institution("HR-HZZO-SKZZ", "555100001");
+		expect(polyclinic).toMatchObject({
+			slug: "poliklinika-primjer-hrs555100001",
+			first_name: "",
+			last_name: "Poliklinika Primjer",
+			profession_code: "HR_POLYCLINIC",
+			listing_slug: "specijalisticka-zastita",
+			status: "active",
+			indexable: true,
+		});
+		const payload = (await page("555100001")) as
+			| (Awaited<ReturnType<typeof page>> & {
+					qualifications: { source: string; code: string; label: string }[];
+			  })
+			| undefined;
+		expect(
+			payload?.activities
+				.map((activity) => [activity.source, activity.site.locality, activity.site.addressLine])
+				.sort(),
+		).toEqual([
+			["hr-hzzo-skzz", "Rijeka", "Ogledni put 5"],
+			["hr-hzzo-skzz", "Split", "Ogledna obala 3"],
+		]);
+		expect(payload?.activities[0]?.site.name).toBeNull();
+		expect(payload?.qualifications.map((item) => [item.source, item.label])).toEqual([
+			["hr-hzzo-djelatnost", "oftalmologija"],
+			["hr-hzzo-djelatnost", "radiologija"],
+		]);
+		// One kind per list, each under its scheme and its letter.
+		expect(await institution("HR-HZZO-FIZIO", "555100006")).toMatchObject({
+			slug: "ustanova-za-zdravstvenu-njegu-u-kuci-primjer-hrf555100006",
+			listing_slug: "fizikalna-terapija-u-kuci",
+		});
+		expect(await institution("HR-HZZO-NJEGA", "555200001")).toMatchObject({
+			slug: "z-nj-uzorak-ana-hrn555200001",
+			listing_slug: "zdravstvena-njega-u-kuci",
+		});
+		expect(await institution("HR-HZZO-LAB", "555300002")).toMatchObject({
+			slug: "med-lab-uzorak-petra-hrl555300002",
+			listing_slug: "laboratoriji",
+		});
+		// A row of several towns whose addresses cannot be told apart makes no page.
+		expect(await institution("HR-HZZO-SKZZ", "555100004")).toBeUndefined();
+		const [run] = await sql<{ stats: { sources: Record<string, { quarantined: number }> } }[]>`
+			SELECT stats FROM directory.etl_runs WHERE source = 'hr' AND status = 'succeeded'
+			ORDER BY id DESC LIMIT 1
+		`;
+		expect(run?.stats.sources.skzz?.quarantined).toBe(2);
+		const [listed] = await sql<{ indexable: boolean }[]>`
+			SELECT lp.indexable FROM directory.landing_pages lp
+			JOIN directory.places p ON p.id = lp.place_id
+			WHERE lp.listing_slug = 'specijalisticka-zastita' AND p.country = 'HR'
+				AND p.kind = 'department' AND p.code = '17'
+		`;
+		expect(listed?.indexable).toBe(true);
+	});
+
 	it("lists Croatia by county and town", async () => {
 		const listing = async (slug: string, kind: string, code: string) => {
 			const [row] = await sql<{ indexable: boolean }[]>`
@@ -283,5 +374,38 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 				"directory.practitioners WHERE country = 'HR' AND national_id = '5550005' AND indexable",
 			),
 		).toBe(0);
+	});
+
+	it("keeps an institution's list left out, removes an institution missing twice and honours an objection", async () => {
+		const off = await runCroatia(base, { sources: "opca,ped,gin,dent", force: true });
+		expect(off.sourceErrors).toEqual({});
+		expect(await institution("HR-HZZO-LAB", "555300002")).toMatchObject({
+			status: "active",
+			missing_runs: 0,
+		});
+		const gone = dir({}, { without: ["555300002"] });
+		expect((await runCroatia(gone, { force: true })).status).toBe("succeeded");
+		expect(await institution("HR-HZZO-LAB", "555300002")).toMatchObject({ missing_runs: 1 });
+		expect((await runCroatia(gone, { force: true })).status).toBe("succeeded");
+		expect(await institution("HR-HZZO-LAB", "555300002")).toMatchObject({
+			status: "removed",
+			indexable: false,
+		});
+		expect(await page("555300002")).toBeUndefined();
+
+		// A private practice named after its nurse objects: the page goes under its own scheme, and
+		// a doctor's or another list's code of the same digits is not touched.
+		await sql`
+			INSERT INTO directory.suppressions (country, id_scheme, national_id, reason)
+			VALUES ('HR', 'HR-HZZO-NJEGA', '555200001', 'objection')
+		`;
+		expect((await runCroatia(base, { force: true })).status).toBe("succeeded");
+		expect(await page("555200001")).toBeUndefined();
+		expect(
+			await count(
+				"directory.practitioners WHERE country = 'HR' AND id_scheme = 'HR-HZZO-NJEGA' AND national_id = '555200001' AND indexable",
+			),
+		).toBe(0);
+		expect(await institution("HR-HZZO-NJEGA", "555200002")).toMatchObject({ status: "active" });
 	});
 });

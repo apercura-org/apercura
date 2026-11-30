@@ -115,6 +115,18 @@ const COMMON = new Set([
 	"praksa",
 	"poliklinika",
 	"ustanova",
+	"njega",
+	"njegu",
+	"kuci",
+	"zdravstvena",
+	"zdravstvenu",
+	"sestra",
+	"laboratorij",
+	"medicinsko",
+	"biokemijski",
+	"zavod",
+	"javno",
+	"zdravstvo",
 	"zupanije",
 	"zupanija",
 	"grada",
@@ -153,6 +165,17 @@ export function caseLabel(raw: string, proper: ReadonlyMap<string, string | null
 					result = lower;
 				} else if (ACRONYMS.has(folded)) {
 					result = word.toUpperCase();
+				} else if (/\p{L}\.\p{L}/u.test(word)) {
+					// Abbreviations run together (`MED.BIO.LAB.DZ`, `UST.ZA`): each part in small
+					// letters, an acronym in capitals, the first word's first part capitalised.
+					result = word
+						.split(".")
+						.map((part, index) => {
+							const key = foldWord(part);
+							if (ACRONYMS.has(key)) return part.toUpperCase();
+							return first && index === 0 ? capitalise(part) : part.toLocaleLowerCase("hr");
+						})
+						.join(".");
 				} else if (isOrdinal(word)) {
 					result = word;
 				} else if (first) {
