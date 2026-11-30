@@ -48,7 +48,7 @@
 	},
 	"LocaleSwitcher": {
 		"label": "Sprache",
-		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} other {Unbekannte Sprache}}",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} nl {Nederlands} other {Unbekannte Sprache}}",
 		"current": "Sprache: <value>{language}</value>"
 	},
 	"CountrySwitcher": {

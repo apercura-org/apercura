@@ -48,7 +48,7 @@
 	},
 	"LocaleSwitcher": {
 		"label": "Langue",
-		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} other {Langue inconnue}}",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} nl {Nederlands} other {Langue inconnue}}",
 		"current": "Langue : <value>{language}</value>"
 	},
 	"CountrySwitcher": {
@@ -756,7 +756,7 @@
 		},
 		"belgianFacts": {
 			"cobrha": "Numéro CoBRHA",
-			"cobrhaNote": "Le numéro de l’établissement dans CoBRHA, la base de données fédérale des prestataires de soins, tel que le Département Zorg de Flandre l’indique.",
+			"cobrhaNote": "Le numéro de l’établissement dans CoBRHA, la base de données fédérale des prestataires de soins, tel que le Departement Zorg de Flandre l’indique.",
 			"spw": "Numéro SPW",
 			"spwNote": "Le numéro de la maison de repos au Service public de Wallonie, tel que la liste des établissements pour aînés de l’AViQ l’indique."
 		},
