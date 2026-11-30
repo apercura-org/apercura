@@ -3,6 +3,8 @@ import { canonicalPath } from "./canonical-path";
 import { pickMessages } from "./client-messages";
 import { robotsFor } from "./robots";
 import {
+	CROSS_MARKET_PATHS,
+	crossMarketAlternates,
 	DESCRIPTION_MAX,
 	fitText,
 	homeAlternates,
@@ -10,6 +12,7 @@ import {
 	ogImageOf,
 	pickTitle,
 	shortPlaceName,
+	sitemapAlternates,
 	siteVerification,
 	TITLE_MAX,
 	withoutBrand,
@@ -141,6 +144,61 @@ describe("hreflang of the homes", () => {
 	});
 });
 
+describe("hreflang of the institutional pages", () => {
+	afterEach(() => {
+		vi.unstubAllEnvs();
+	});
+
+	it("links the about page of every open market in its language, without x-default", () => {
+		vi.stubEnv("APP_URL", "https://apercura.org");
+		expect(crossMarketAlternates("/a-propos")).toEqual({
+			"fr-FR": "https://apercura.org/fr/a-propos",
+			"de-AT": "https://apercura.org/at/ueber-uns",
+			"en-GB": "https://apercura.org/gb/about",
+			"cs-CZ": "https://apercura.org/cz/o-projektu",
+			"es-ES": "https://apercura.org/es/acerca-de",
+			"it-IT": "https://apercura.org/it/chi-siamo",
+			"de-DE": "https://apercura.org/de/ueber-uns",
+			"de-CH": "https://apercura.org/ch/ueber-uns",
+			"fr-CH": "https://apercura.org/ch-fr/a-propos",
+			"it-CH": "https://apercura.org/ch-it/chi-siamo",
+			"et-EE": "https://apercura.org/ee/projektist",
+			"pl-PL": "https://apercura.org/pl/o-projekcie",
+			"nb-NO": "https://apercura.org/no/om",
+			"en-IE": "https://apercura.org/ie/about",
+			"fi-FI": "https://apercura.org/fi/tietoa",
+			"lt-LT": "https://apercura.org/lt/apie",
+			"sl-SI": "https://apercura.org/si/o-projektu",
+			"el-CY": "https://apercura.org/cy/schetika",
+			"lv-LV": "https://apercura.org/lv/par-projektu",
+			"sv-SE": "https://apercura.org/se/om",
+			"en-MT": "https://apercura.org/mt/about",
+		});
+	});
+
+	it("gives the open source page the same set, in the homes' languages", () => {
+		vi.stubEnv("APP_URL", "https://apercura.org");
+		const alternates = crossMarketAlternates("/open-source");
+		const { "x-default": _, ...homes } = homeAlternates();
+		expect(Object.keys(alternates)).toEqual(Object.keys(homes));
+		expect(alternates["de-AT"]).toBe("https://apercura.org/at/open-source");
+		expect(alternates["en-IE"]).toBe("https://apercura.org/ie/open-source");
+		expect(alternates["it-CH"]).toBe("https://apercura.org/ch-it/open-source");
+	});
+
+	it("prints the head's set in the sitemaps: the homes', the institutional pages', no other", () => {
+		vi.stubEnv("APP_URL", "https://apercura.org");
+		expect(sitemapAlternates("/")).toEqual(homeAlternates());
+		for (const path of CROSS_MARKET_PATHS) {
+			expect(sitemapAlternates(path)).toEqual(crossMarketAlternates(path));
+		}
+		// Written for each market's sources and law: other pages.
+		for (const path of ["/donnees", "/accessibilite", "/mentions-legales", "/annuaire", "/pro"]) {
+			expect(sitemapAlternates(path)).toBeUndefined();
+		}
+	});
+});
+
 describe("hreflang below the homes", () => {
 	afterEach(() => {
 		vi.unstubAllEnvs();
@@ -225,6 +283,28 @@ describe("sitemap XML", () => {
 		expect(set).toContain("<loc>https://apercura.example/praticien/a&amp;b-19999990013</loc>");
 		expect(set).not.toMatch(/changefreq|priority/);
 		expect(set.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+		// No alternates: no xhtml namespace.
+		expect(set).not.toContain("xmlns:xhtml");
+	});
+
+	it("prints an entry's hreflang alternates as xhtml:link after its URL", () => {
+		const set = urlSetXml([
+			{
+				loc: "https://apercura.example/de/ueber-uns",
+				alternates: {
+					"de-DE": "https://apercura.example/de/ueber-uns",
+					"de-AT": "https://apercura.example/at/ueber-uns",
+				},
+			},
+			{ loc: "https://apercura.example/de/daten" },
+		]);
+		expect(set).toContain(
+			'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+		);
+		expect(set).toContain(
+			'<url><loc>https://apercura.example/de/ueber-uns</loc><xhtml:link rel="alternate" hreflang="de-DE" href="https://apercura.example/de/ueber-uns"/><xhtml:link rel="alternate" hreflang="de-AT" href="https://apercura.example/at/ueber-uns"/></url>',
+		);
+		expect(set).toContain("<url><loc>https://apercura.example/de/daten</loc></url>");
 	});
 });
 

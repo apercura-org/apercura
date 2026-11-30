@@ -9,7 +9,7 @@ import { parse } from "./seo-html";
  * Technical SEO of every public page type, read from the SERVER HTML (what
  * crawlers get): one title and description of the right length, a self
  * canonical, the robots policy, one parseable JSON-LD @graph of linked
- * entities, one h1, hreflang on the homes, and between the three languages of a Swiss page
+ * entities, one h1, hreflang on the homes and the institutional pages (about, open source), and between the three languages of a Swiss page
  * below them. Then status codes and the redirects of the former scheme and hosts (the
  * sitemaps are sitemap.spec.ts's). Against the
  * SYNTHETIC fixtures (fictitious people, RPPS 1999999xxxx).
@@ -56,6 +56,11 @@ type Expected = {
 	 * hreflang), and no other alternate.
 	 */
 	swiss?: { "de-CH": string; "fr-CH": string; "it-CH": string };
+	/**
+	 * An institutional page written for no market (about, open source): the same page in every
+	 * open market's language, as the homes, without `x-default`.
+	 */
+	everyMarket?: true;
 };
 
 /** Switzerland's three languages of one page, as `Expected` entries. */
@@ -529,7 +534,35 @@ const PAGES: Expected[] = [
 		types: ["WebPage", "BreadcrumbList", "Hospital"],
 	},
 	{ path: "/fr/pro", robots: "index, follow", types: ["WebPage"] },
-	{ path: "/fr/a-propos", robots: "index, follow", types: ["AboutPage", "BreadcrumbList"] },
+	{
+		path: "/fr/a-propos",
+		robots: "index, follow",
+		types: ["AboutPage", "BreadcrumbList"],
+		everyMarket: true,
+	},
+	// The same about and open source pages in other markets sharing a language: regional
+	// variants of one another, linked by hreflang rather than duplicates.
+	{
+		path: "/at/ueber-uns",
+		robots: "index, follow",
+		types: ["AboutPage", "BreadcrumbList"],
+		lang: "de-AT",
+		everyMarket: true,
+	},
+	{
+		path: "/ch-it/open-source",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList"],
+		lang: "it-CH",
+		everyMarket: true,
+	},
+	{
+		path: "/ie/open-source",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList"],
+		lang: "en-IE",
+		everyMarket: true,
+	},
 	{ path: "/fr/donnees", robots: "index, follow", types: ["WebPage", "BreadcrumbList"] },
 	{ path: "/fr/mentions-legales", robots: "index, follow", types: ["WebPage"] },
 	{ path: "/fr-en", robots: "noindex, follow", types: ["WebSite"], lang: "en" },
@@ -687,7 +720,8 @@ for (const expected of PAGES) {
 		expect(description?.length).toBeLessThanOrEqual(155);
 		expect(page.h1).toBe(1);
 
-		// Self canonical, absolute; robots by the indexing rules; hreflang on the homes only.
+		// Self canonical, absolute; robots by the indexing rules; hreflang on the homes, the
+		// institutional pages and the Swiss pages only.
 		const canonical = page.links.filter((link) => link.rel === "canonical");
 		expect(canonical).toHaveLength(1);
 		expect(new URL(canonical[0]?.href ?? "").pathname.replace(/\/$/, "")).toBe(
@@ -731,6 +765,29 @@ for (const expected of PAGES) {
 					{ rel: "alternate", hreflang: "x-default", href: origin },
 				]),
 			);
+		} else if (expected.everyMarket) {
+			// The same page under every open market's segment (Switzerland's three), its own URL
+			// included, and no x-default: the page has no international version.
+			expect(alternates).toHaveLength(21);
+			expect(alternates).toContainEqual({
+				rel: "alternate",
+				hreflang: expected.lang ?? "fr-FR",
+				href: `${origin}${expected.path}`,
+			});
+			for (const prefix of [
+				"/fr/",
+				"/at/",
+				"/de/",
+				"/ch/",
+				"/ch-fr/",
+				"/ch-it/",
+				"/gb/",
+				"/ie/",
+				"/mt/",
+			]) {
+				expect(alternates.some((link) => link.href?.startsWith(`${origin}${prefix}`))).toBe(true);
+			}
+			expect(alternates.map((link) => link.hreflang)).not.toContain("x-default");
 		} else if (expected.swiss && expected.robots === "index, follow") {
 			// The same Swiss page in its three languages, and nothing towards another market.
 			expect(alternates).toHaveLength(3);

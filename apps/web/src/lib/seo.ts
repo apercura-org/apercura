@@ -154,20 +154,59 @@ export type PageMetadataInput = {
 };
 
 /**
- * hreflang of the homes: every market's home in its indexed languages (Switzerland's three:
- * `/ch`, `/ch-fr`, `/ch-it`) and the international one (`x-default`, `/`), the country chooser
- * for every other visitor. Every home prints the same set. Below the homes, only a market of
- * several languages has alternates (`marketAlternates`); pages in other locales are `noindex`
- * (hreflang never points at them).
+ * The institutional pages every open market prints from its language's catalog, written for no
+ * market in particular (what the directory is, its principles, its licence): one page in each
+ * market's language, a regional variant of the others like the homes. The data and
+ * accessibility statements and the legal pages are written for each market's sources and law:
+ * other pages, without these alternates.
  */
-export function homeAlternates(): Record<string, string> {
+export const CROSS_MARKET_PATHS = ["/a-propos", "/open-source"] as const;
+
+export type CrossMarketPath = (typeof CROSS_MARKET_PATHS)[number];
+
+export const isCrossMarketPath = (path: string): path is CrossMarketPath =>
+	(CROSS_MARKET_PATHS as readonly string[]).includes(path);
+
+/** One page in every open market's indexed languages (`/at/ueber-uns`, `/de/ueber-uns`…). */
+function everyMarketAlternates(href: Href): Record<string, string> {
 	const languages: Record<string, string> = {};
 	for (const locale of INDEXABLE_LOCALES) {
 		const tag = HREFLANGS[locale];
-		if (tag) languages[tag] = absoluteUrl("/", locale);
+		if (tag) languages[tag] = absoluteUrl(href, locale);
 	}
-	languages["x-default"] = `${siteOrigin()}/`;
 	return languages;
+}
+
+/**
+ * hreflang of the homes: every market's home in its indexed languages (Switzerland's three:
+ * `/ch`, `/ch-fr`, `/ch-it`) and the international one (`x-default`, `/`), the country chooser
+ * for every other visitor. Every home prints the same set. Below the homes, the institutional
+ * pages share one set too (`crossMarketAlternates`); otherwise only a market of several
+ * languages has alternates (`marketAlternates`). Pages in other locales are `noindex`
+ * (hreflang never points at them).
+ */
+export function homeAlternates(): Record<string, string> {
+	return { ...everyMarketAlternates("/"), "x-default": `${siteOrigin()}/` };
+}
+
+/**
+ * hreflang of an institutional page (`CROSS_MARKET_PATHS`): the page in every open market's
+ * indexed languages, as the homes, so `/de/ueber-uns`, `/at/ueber-uns` and `/ch/ueber-uns` read
+ * as one page for Germany, Austria and Switzerland rather than as duplicates. No `x-default`:
+ * the page has no international version (the homes' `x-default` is the country chooser, another
+ * page). Every copy prints the same set, its own URL included.
+ */
+export function crossMarketAlternates(path: CrossMarketPath): Record<string, string> {
+	return everyMarketAlternates(path);
+}
+
+/**
+ * The hreflang alternates a sitemap prints beside an internal (French) path, the same set as the
+ * page's head: the homes' (`/`), an institutional page's, and none for any other page.
+ */
+export function sitemapAlternates(path: string): Record<string, string> | undefined {
+	if (path === "/") return homeAlternates();
+	return isCrossMarketPath(path) ? crossMarketAlternates(path) : undefined;
 }
 
 /**
@@ -192,8 +231,9 @@ export function marketAlternates(href: Href, locale: Locale): Record<string, str
  * and complete Open Graph and Twitter cards (Next.js replaces a parent's
  * `openGraph` instead of merging it, so every page states all of it).
  *
- * hreflang only between indexed pages (`languages`: the homes, and the pages of a market of
- * several languages, `marketAlternates`): pages in other locales are `noindex`.
+ * hreflang only between indexed pages (`languages`: the homes and the institutional pages,
+ * `crossMarketAlternates`, and the pages of a market of several languages, `marketAlternates`):
+ * pages in other locales are `noindex`.
  */
 export async function pageMetadata(input: PageMetadataInput): Promise<Metadata> {
 	const indexed = isIndexableLocale(input.locale) && input.indexable;

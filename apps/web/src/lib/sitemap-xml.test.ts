@@ -1,6 +1,26 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { inEveryLanguage, SITEMAP_MARKETS, sitemapCountryOf } from "~/server/queries/sitemap-sql";
+import { CROSS_MARKET_PATHS, sitemapAlternates } from "./seo";
 import { MARKET_STATIC_PATHS, marketPagePath } from "./sitemap-xml";
+
+describe("hreflang of the sitemaps", () => {
+	afterEach(() => {
+		vi.unstubAllEnvs();
+	});
+
+	it("lists every alternate of a home or an institutional page in a market's sitemap, reciprocally", () => {
+		vi.stubEnv("APP_URL", "https://apercura.org");
+		for (const path of ["/", ...CROSS_MARKET_PATHS]) {
+			const locs = SITEMAP_MARKETS.filter((market) =>
+				MARKET_STATIC_PATHS[market].includes(path),
+			).map((market) => `https://apercura.org${marketPagePath(market, path)}`);
+			// Every market lists the page, and its set names each market's URL, its own included.
+			expect(locs).toHaveLength(SITEMAP_MARKETS.length);
+			const { "x-default": _, ...languages } = sitemapAlternates(path) ?? {};
+			expect(Object.values(languages).sort()).toEqual([...locs].sort());
+		}
+	});
+});
 
 describe("market page paths of the sitemaps", () => {
 	it("keeps France's paths French under /fr", () => {
