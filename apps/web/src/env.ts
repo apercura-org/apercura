@@ -199,6 +199,16 @@ const serverFields = z.object({
 	GOOGLE_SITE_VERIFICATION: optionalString,
 	BING_SITE_VERIFICATION: optionalString,
 
+	/**
+	 * Audience measurement with a self-hosted Umami (~/lib/audience, docs/monitoring.md): its
+	 * address (`https://stats.example.org`) and the id of the website created there. Both or
+	 * neither: unset, no page loads the tracker and nothing is sent. Read at build time by the
+	 * static pages (whether they load the tracker) and at run time by `/api/pulse` (where it
+	 * forwards): set them in both places.
+	 */
+	UMAMI_URL: optionalUrl,
+	UMAMI_WEBSITE_ID: z.uuid().optional(),
+
 	FEATURE_BOOKING: z
 		.enum(["true", "false", "1", "0"])
 		.default("false")
@@ -247,6 +257,14 @@ export const LEGAL_REQUIRED_IN_PRODUCTION = [
  * SKIP_ENV_VALIDATION is set (CI, image builds: the check then runs at start).
  */
 export const serverSchema = serverFields.superRefine((env, context) => {
+	if (Boolean(env.UMAMI_URL) !== Boolean(env.UMAMI_WEBSITE_ID)) {
+		const missing = env.UMAMI_URL ? "UMAMI_WEBSITE_ID" : "UMAMI_URL";
+		context.addIssue({
+			code: "custom",
+			path: [missing],
+			message: `${missing} is required with ${missing === "UMAMI_URL" ? "UMAMI_WEBSITE_ID" : "UMAMI_URL"} (audience measurement, docs/monitoring.md)`,
+		});
+	}
 	if (env.NODE_ENV !== "production") return;
 	if (!env.BETTER_AUTH_SECRET) {
 		context.addIssue({

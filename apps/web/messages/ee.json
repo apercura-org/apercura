@@ -1837,6 +1837,15 @@
 					"Kuritarvituste piiramiseks teisendatakse IP-aadressid enne loendamist võtmega funktsiooniga ja neid ei salvestata kunagi algsel kujul; teenuse osutajate seansid salvestavad kärbitud IP-aadressi. Omandatud lehtede vaatamisi loetakse ilma küpsise ja tunnuseta ning neid näeb ainult lehe omanik."
 				]
 			},
+			"audience": {
+				"heading": "Külastatavuse mõõtmine",
+				"body": [
+					"Et mõista, kuidas saiti kasutatakse, ja seda paremaks muuta, mõõdetakse külastusi avatud lähtekoodiga tarkvaraga Umami, mida saidi haldaja käitab oma serveris: ükski kolmas isik andmeid ei saa ja teie brauser suhtleb ainult selle saidiga. Mõõdetakse külastatud lehte ilma aadressi parameetriteta (seda, mida otsite, ei saadeta kunagi), saiti, kust tulite (ainult selle domeeni), ekraani suurust ja brauseri keelt ning mõnda anonüümset sündmust: saadetud otsingut (ainult seda, kas eriala ja asukoht olid märgitud), valitud soovituse liiki, klõpsu helistamisnupul, broneerimise alustamist, riigi vahetamist ja leidmata lehte.",
+					"Kunagi ei mõõdeta spetsialistide keskkonda, broneeringulehte, kontolehti ega midagi, mis võimaldaks patsienti tuvastada. Küpsiseid ei kasutata ja teie seadmesse ei salvestata midagi. Teie IP-aadressi lühendatakse (selle viimane osa eemaldatakse), enne kui see saidi serverist lahkub; seda kasutatakse ainult riigi ja linna hindamiseks ning sama kuu külastuste eristamiseks ja seda ei salvestata kunagi. Tulemused on koondstatistika: seda ei ühendata kunagi muude andmetega, ei kasutata kunagi kellegi jälgimiseks ühelt saidilt teisele ega jagata kellegagi.",
+					"See mõõtmine on kavandatud nii, et see ei vaja nõusolekut: seda teeb ainult saidi haldaja, see piirdub rangelt külastusstatistika koostamisega, ei kasuta küpsiseid, ei salvesta teie seadmesse midagi ega jälgi kedagi ühelt saidilt teisele. Õiguslik alus: saidi haldaja õigustatud huvi teada, kuidas teenust kasutatakse. Säilitamisaeg: 25 kuud, mille järel andmed kustutatakse.",
+					"Mõõtmisest loobumiseks lülitage oma brauseris sisse Global Privacy Control või Do Not Track: siis ei saadeta üldse midagi. Samuti võite igal ajal esitada vastuväite, kirjutades sellel lehel märgitud kontaktaadressile."
+				]
+			},
 			"recipients": {
 				"heading": "Andmete saajad ja volitatud töötlejad",
 				"body": [

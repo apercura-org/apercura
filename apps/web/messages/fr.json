@@ -1157,6 +1157,15 @@
 					"Statistiques des pages revendiquées : chaque consultation ajoute un au total du jour de la page, sans cookie ni identifiant ; aucune adresse IP ni aucun navigateur n’est enregistré, et les navigateurs qui demandent à ne pas être suivis (Global Privacy Control, Do Not Track) ne sont pas comptés. Seul le titulaire de la page voit ces totaux, conservés 13 mois."
 				]
 			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure remplit les conditions dans lesquelles la CNIL exempte de consentement les traceurs de mesure d’audience (article 82 de la loi Informatique et Libertés) : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
+				]
+			},
 			"rights": {
 				"heading": "Vos droits",
 				"body": [
@@ -1455,6 +1464,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in practitioners and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; practitioner sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
 				]
 			},
 			"recipients": {
@@ -4739,6 +4757,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; practice sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -5151,6 +5178,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -5530,6 +5566,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in places and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; place sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
 				]
 			},
 			"recipients": {
@@ -5930,6 +5975,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -6315,6 +6369,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in centres and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; centre sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
 				]
 			},
 			"recipients": {
@@ -6713,6 +6776,15 @@
 					"Seul ce dont le service a techniquement besoin est enregistré dans votre navigateur : le cookie de session des établissements connectés et, dans le stockage local du navigateur, l’affichage clair ou sombre que vous avez choisi, qui n’est jamais envoyé au serveur. Aucun cookie publicitaire ni de mesure d’audience, aucun traceur.",
 					"L’art. 45c de la loi sur les télécommunications (LTC) demande que vous sachiez ce qui est enregistré sur votre appareil et pourquoi, et que vous puissiez le refuser : vous pouvez bloquer ou effacer ces éléments dans les réglages de votre navigateur ; la connexion ne fonctionne alors plus.",
 					"Pour limiter les abus, les adresses IP sont transformées par une fonction à clé secrète avant d’être comptées et ne sont jamais enregistrées telles quelles ; les sessions des établissements enregistrent une adresse IP tronquée. Les consultations des pages revendiquées sont comptées sans cookie ni identifiant, et seul le titulaire de la page les voit."
+				]
+			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
 				]
 			},
 			"recipients": {
@@ -7195,6 +7267,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; the sessions of places record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -7576,6 +7657,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in doctors and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; doctors’ sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
 				]
 			},
 			"recipients": {
@@ -8028,6 +8118,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; institution sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page's holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -8415,6 +8514,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in providers and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; provider sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
 				]
 			},
 			"recipients": {
@@ -8833,6 +8941,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in establishments and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; establishment sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
 				]
 			},
 			"recipients": {
@@ -9256,6 +9373,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; establishment sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -9666,6 +9792,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in facilities and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page's holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
 				]
 			},
 			"recipients": {
@@ -10121,6 +10256,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in organisers and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; organiser sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
 				]
 			},
 			"recipients": {
@@ -10683,6 +10827,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -11096,6 +11249,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -11507,6 +11669,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; pharmacy sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page's holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -11902,6 +12073,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in doctors and the chosen language. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; doctors’ sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
 				]
 			},
 			"recipients": {
@@ -12351,6 +12531,15 @@
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
+				]
+			},
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
@@ -12760,6 +12949,15 @@
 				"body": [
 					"Only cookies strictly necessary to the service are set: the session of signed-in places of care and the chosen language. No advertising or audience measurement cookies, no trackers and no third-party pixels: the Belgian cookie rule (article 10/2 of the Act of 30 July 2018, formerly article 129 of the Act of 13 June 2005 on electronic communications) asks no consent for them.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Mesure d’audience",
+				"body": [
+					"Pour savoir comment le site est utilisé et l’améliorer, les visites sont mesurées avec Umami, un logiciel libre que l’éditeur héberge lui-même sur son propre serveur : aucun tiers ne reçoit ces données, et votre navigateur ne s’adresse qu’à ce site. Sont mesurés : la page consultée, sans ses paramètres (ce que vous recherchez n’est jamais transmis), le site d’où vous venez (son domaine seulement), la taille de l’écran et la langue du navigateur, ainsi que quelques événements anonymes : une recherche lancée (seulement le fait qu’une spécialité et un lieu aient été indiqués ou non), le type de suggestion choisie, un clic sur un bouton d’appel, le début d’une prise de rendez-vous, un changement de pays, une page introuvable.",
+					"Ne sont jamais mesurés : l’espace des professionnels, la page de rendez-vous, les pages de compte, ni rien qui puisse identifier un patient. Aucun cookie n’est déposé et rien n’est enregistré sur votre appareil. Votre adresse IP est tronquée (sa dernière partie supprimée) avant de quitter le serveur du site ; elle ne sert qu’à estimer le pays et la ville et à distinguer les visites au sein d’un même mois, et n’est jamais conservée. Les résultats sont des statistiques agrégées : jamais recoupées avec d’autres données, jamais utilisées pour suivre quelqu’un d’un site à l’autre, jamais cédées.",
+					"Cette mesure est conçue pour ne nécessiter aucun consentement : mise en œuvre par l’éditeur seul, strictement limitée à la production de statistiques de fréquentation, sans cookie, sans rien enregistrer sur votre appareil et sans suivi d’un site à l’autre. Base légale : l’intérêt légitime de l’éditeur à connaître l’usage du service. Durée de conservation : 25 mois, au terme desquels les données sont supprimées.",
+					"Pour vous y opposer, activez Global Privacy Control ou Do Not Track dans votre navigateur : rien n’est alors envoyé. Vous pouvez aussi vous y opposer à tout moment en écrivant à l’adresse de contact indiquée sur cette page."
 				]
 			},
 			"recipients": {

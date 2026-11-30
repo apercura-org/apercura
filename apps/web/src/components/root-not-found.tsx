@@ -5,6 +5,7 @@ import { fontVariables } from "~/app/fonts";
 import { LOCALE_PREFIXES, LOCALE_TAGS } from "~/i18n/locales";
 import { INTERNATIONAL_LOCALE, MARKETS } from "~/lib/markets";
 import { standaloneLink } from "~/lib/rhythm";
+import { AudienceScript } from "./audience-script";
 import { PageFrame } from "./page-frame";
 import "~/app/globals.css";
 
@@ -45,6 +46,8 @@ export async function RootNotFound() {
 				 * inserts itself runs.
 				 */}
 				<script async src="/theme.js" />
+				{/* The audience tracker, when it is on, counting the 404 (~/lib/audience). */}
+				<AudienceScript notFound />
 				<header className="surface-paper">
 					<div className="mx-auto flex min-h-16 max-w-6xl items-center px-5 py-2 sm:px-8">
 						<a

@@ -4,6 +4,7 @@ import { MARKET_COUNTRIES, marketOf, marketSegment } from "~/i18n/locales";
 import { getPathname, type Href, Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
+import { AudienceScript } from "./audience-script";
 import { PageFrame } from "./page-frame";
 import { PublicPage } from "./public-page";
 
@@ -31,6 +32,8 @@ export async function NotFoundPage({ locale }: { locale: Locale }) {
 			 * runs it), it applies the stored theme and shows the theme control.
 			 */}
 			<script async src="/theme.js" />
+			{/* The same goes for the audience tracker, whose copy here also counts the 404. */}
+			<AudienceScript notFound />
 			<PageFrame title={t("title")} lead={t("body")}>
 				<BookletSearch
 					className="max-w-3xl"

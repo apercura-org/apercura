@@ -43,6 +43,9 @@ export async function CountryPicker({
 						href={market.href}
 						hrefLang={market.locale}
 						aria-current={market.country === here ? "true" : undefined}
+						// A change of country for the audience tracker (~/lib/audience); staying is none.
+						data-pulse={market.country === here ? undefined : "country"}
+						data-pulse-to={market.country === here ? undefined : market.country}
 						className={HEADER_MENU_ITEM}
 					>
 						{name(market.country)}

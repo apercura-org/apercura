@@ -1735,6 +1735,15 @@
 					"Siekiant riboti piktnaudžiavimą, IP adresai prieš juos skaičiuojant paverčiami raktu apsaugota funkcija ir niekada nesaugomi tokie, kokie yra; įstaigų seansuose įrašomas sutrumpintas IP adresas. Perimtų puslapių peržiūros skaičiuojamos be slapukų ir identifikatorių, jas mato tik puslapio valdytojas."
 				]
 			},
+			"audience": {
+				"heading": "Lankomumo matavimas",
+				"body": [
+					"Kad suprastume, kaip naudojamasi svetaine, ir galėtume ją tobulinti, apsilankymai matuojami naudojant atvirojo kodo programinę įrangą Umami, kurią paslaugos teikėjas valdo savo serveryje: jokia trečioji šalis duomenų negauna, o jūsų naršyklė bendrauja tik su šia svetaine. Matuojama: aplankytas puslapis be adreso parametrų (tai, ko ieškote, niekada neperduodama), svetainė, iš kurios atėjote (tik jos domenas), ekrano dydis ir naršyklės kalba, taip pat keli anoniminiai įvykiai: išsiųsta paieška (tik tai, ar buvo nurodyta specialybė ir vieta), pasirinkto pasiūlymo tipas, paspaudimas ant skambinimo mygtuko, rezervacijos pradžia, šalies pakeitimas, nerastas puslapis.",
+					"Niekada nematuojama: specialistų erdvė, vizito puslapis, paskyros puslapiai ir niekas, kas galėtų identifikuoti pacientą. Slapukai nenaudojami ir jūsų įrenginyje nieko neįrašoma. Jūsų IP adresas sutrumpinamas (pašalinama paskutinė jo dalis) prieš jam paliekant svetainės serverį; jis naudojamas tik šaliai ir miestui įvertinti bei to paties mėnesio apsilankymams atskirti ir niekada nesaugomas. Rezultatai yra apibendrinta statistika: ji niekada nesiejama su kitais duomenimis, niekada nenaudojama kam nors sekti iš vienos svetainės į kitą ir niekada niekam neperduodama.",
+					"Šis matavimas sukurtas taip, kad jam nereikėtų sutikimo: jį vykdo tik paslaugos teikėjas, jis griežtai apribotas lankomumo statistikos rengimu, nenaudoja slapukų, nieko neįrašo į jūsų įrenginį ir niekas nesekamas iš vienos svetainės į kitą. Teisinis pagrindas: teisėtas paslaugos teikėjo interesas žinoti, kaip naudojamasi paslauga. Saugojimo terminas: 25 mėnesiai, po kurių duomenys ištrinami.",
+					"Jei nenorite, kad jūsų apsilankymai būtų matuojami, naršyklėje įjunkite Global Privacy Control arba Do Not Track: tada nieko nesiunčiama. Taip pat bet kada galite nesutikti su matavimu, parašę šiame puslapyje nurodytu kontaktiniu adresu."
+				]
+			},
 			"recipients": {
 				"heading": "Gavėjai ir duomenų tvarkytojai",
 				"body": [

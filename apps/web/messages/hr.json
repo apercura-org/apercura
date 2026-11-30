@@ -1993,6 +1993,15 @@
 					"Radi ograničavanja zlouporabe IP adrese se prije brojenja pretvaraju funkcijom s ključem i nikada se ne pohranjuju kao takve; sesije liječnika bilježe skraćenu IP adresu. Pregledi preuzetih stranica broje se bez kolačića ili identifikatora i vidi ih samo nositelj stranice."
 				]
 			},
+			"audience": {
+				"heading": "Mjerenje posjećenosti",
+				"body": [
+					"Kako bismo razumjeli kako se stranica koristi i poboljšali je, posjeti se mjere alatom Umami, softverom otvorenog koda koji upravitelj pokreće na vlastitom poslužitelju: nijedna treća strana ne prima podatke, a Vaš preglednik komunicira samo s ovom stranicom. Mjere se: posjećena stranica bez parametara u adresi (ono što tražite nikada se ne šalje), stranica s koje dolazite (samo njezina domena), veličina zaslona i jezik preglednika te nekoliko anonimnih događaja: poslano pretraživanje (samo jesu li navedeni specijalnost i mjesto), vrsta odabranog prijedloga, klik na gumb za poziv, početak rezervacije, promjena zemlje, nepronađena stranica.",
+					"Nikada se ne mjere: prostor za liječnike, stranica za termine, stranice korisničkog računa ni išta što bi moglo identificirati pacijenta. Ne postavlja se nijedan kolačić i ništa se ne pohranjuje na Vašem uređaju. Vaša IP adresa skraćuje se (uklanja se njezin posljednji dio) prije nego što napusti poslužitelj stranice; služi samo za procjenu zemlje i grada i za razlikovanje posjeta unutar istog mjeseca te se nikada ne pohranjuje. Rezultati su skupni statistički podaci: nikada se ne povezuju s drugim podacima, nikada se ne koriste za praćenje bilo koga s jedne stranice na drugu i nikada se ne ustupaju drugima.",
+					"Ovo je mjerenje osmišljeno tako da ne zahtijeva privolu: provodi ga isključivo upravitelj, strogo je ograničeno na izradu statistike posjećenosti, bez kolačića, bez pohranjivanja ičega na Vašem uređaju i bez praćenja s jedne stranice na drugu. Pravna osnova: legitimni interes upravitelja da zna kako se usluga koristi. Rok čuvanja: 25 mjeseci, nakon čega se podaci brišu.",
+					"Ako ne želite da se Vaši posjeti mjere, uključite Global Privacy Control ili Do Not Track u svojem pregledniku: tada se ništa ne šalje. Možete i u bilo kojem trenutku uložiti prigovor tako da pišete na adresu za kontakt navedenu na ovoj stranici."
+				]
+			},
 			"recipients": {
 				"heading": "Primatelji i izvršitelji obrade",
 				"body": [

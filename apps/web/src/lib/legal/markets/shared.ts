@@ -117,6 +117,16 @@ export const sourceDatesRow: FactRow = {
  * The data page's first section: the dates of the last import and check, and of the sources
  * themselves where their publishers date them behind the import.
  */
+/**
+ * The audience measurement of the privacy pages (`sections.audience`), printed only where it is
+ * on (~/lib/audience): a deployment without Umami does not describe a measurement it never makes.
+ */
+export const audienceSection = (id = "audience"): SectionSpec => ({
+	id,
+	prose: "audience",
+	when: (ctx) => ctx.env.audience,
+});
+
 export const statusSection = (id = "updates"): SectionSpec => ({
 	id,
 	prose: { heading: "status.heading", body: ["status.body"] },

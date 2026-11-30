@@ -1268,6 +1268,15 @@
 					"För att begränsa missbruk omvandlas IP-adresser med en nyckelbaserad funktion innan de räknas, och de sparas aldrig som sådana; verksamheternas sessioner registrerar en förkortad IP-adress. Visningar av övertagna sidor räknas utan kaka eller identifierare, och bara sidans innehavare ser dem."
 				]
 			},
+			"audience": {
+				"heading": "Besöksmätning",
+				"body": [
+					"För att förstå hur webbplatsen används och kunna förbättra den mäts besök med Umami, programvara med öppen källkod som tjänsteleverantören kör på sin egen server: ingen tredje part tar emot uppgifterna, och din webbläsare kommunicerar bara med den här webbplatsen. Detta mäts: den besökta sidan utan parametrarna i adressen (det du söker efter skickas aldrig), webbplatsen du kom från (bara dess domän), skärmstorleken och webbläsarens språk samt några anonyma händelser: en skickad sökning (bara om en specialitet och en plats angavs), typen av valt förslag, ett klick på en ringknapp, en påbörjad bokning, ett byte av land, en sida som inte hittades.",
+					"Detta mäts aldrig: området för vårdpersonal, bokningssidan, kontosidorna eller något som skulle kunna identifiera en patient. Ingen kaka sätts och ingenting sparas på din enhet. Din IP-adress förkortas (den sista delen tas bort) innan den lämnar webbplatsens server; den används bara för att uppskatta land och stad och för att skilja besök åt inom samma månad, och sparas aldrig. Resultaten är aggregerad statistik: den samkörs aldrig med andra uppgifter, används aldrig för att följa någon från en webbplats till en annan och lämnas aldrig ut.",
+					"Mätningen är utformad så att den inte kräver samtycke: den utförs bara av tjänsteleverantören, är strikt begränsad till att ta fram besöksstatistik, använder inga kakor, sparar ingenting på din enhet och innebär ingen spårning från en webbplats till en annan. Rättslig grund: tjänsteleverantörens berättigade intresse av att veta hur tjänsten används. Lagringstid: 25 månader, därefter raderas uppgifterna.",
+					"Om du inte vill bli mätt kan du slå på Global Privacy Control eller Do Not Track i din webbläsare: då skickas ingenting alls. Du kan också när som helst invända genom att skriva till kontaktadressen som anges på den här sidan."
+				]
+			},
 			"recipients": {
 				"heading": "Mottagare och personuppgiftsbiträden",
 				"body": [

@@ -33,8 +33,9 @@
 #                                            weekly and monthly imports
 #
 # APP_URL, PUBLIC_HDS_HOST, NEXT_PUBLIC_MAP_STYLE_URL, the LEGAL_* facts of the legal pages,
-# the search engine verification tokens and HSTS_PRELOAD are read at build time: static pages
-# and headers bake them. Rebuild the image when they change.
+# the search engine verification tokens, HSTS_PRELOAD and the audience measurement's UMAMI_URL
+# and UMAMI_WEBSITE_ID (whether pages load /pulse.js) are read at build time: static pages and
+# headers bake them. Rebuild the image when they change.
 
 ARG NODE_VERSION=26.13.1
 ARG BUN_VERSION=1.4.5
@@ -78,6 +79,8 @@ ARG LEGAL_EFFECTIVE_DATE=
 ARG GOOGLE_SITE_VERIFICATION=
 ARG BING_SITE_VERIFICATION=
 ARG HSTS_PRELOAD=
+ARG UMAMI_URL=
+ARG UMAMI_WEBSITE_ID=
 # No database and no secrets at build time: pages that read data render on their first request.
 ENV NODE_ENV=production \
     SKIP_ENV_VALIDATION=1 \
@@ -100,7 +103,9 @@ ENV NODE_ENV=production \
     LEGAL_EFFECTIVE_DATE=${LEGAL_EFFECTIVE_DATE} \
     GOOGLE_SITE_VERIFICATION=${GOOGLE_SITE_VERIFICATION} \
     BING_SITE_VERIFICATION=${BING_SITE_VERIFICATION} \
-    HSTS_PRELOAD=${HSTS_PRELOAD}
+    HSTS_PRELOAD=${HSTS_PRELOAD} \
+    UMAMI_URL=${UMAMI_URL} \
+    UMAMI_WEBSITE_ID=${UMAMI_WEBSITE_ID}
 RUN bun run --cwd apps/web build
 RUN bun docker/build-cli.ts /out/cli
 

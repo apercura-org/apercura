@@ -1743,6 +1743,15 @@
 					"Lai ierobežotu ļaunprātīgu izmantošanu, IP adreses pirms uzskaites tiek pārveidotas ar atslēgas funkciju un nekad netiek glabātas sākotnējā veidā; vietu sesijās tiek reģistrēta saīsināta IP adrese. Pieteikto lapu skatījumi tiek skaitīti bez sīkdatnēm un identifikatoriem, un tos redz tikai lapas turētājs."
 				]
 			},
+			"audience": {
+				"heading": "Apmeklējuma mērīšana",
+				"body": [
+					"Lai saprastu, kā vietne tiek izmantota, un to uzlabotu, apmeklējumi tiek mērīti ar Umami – atvērtā pirmkoda programmatūru, ko pakalpojuma sniedzējs darbina savā serverī: neviena trešā persona datus nesaņem, un jūsu pārlūkprogramma sazinās tikai ar šo vietni. Tiek mērīts: apmeklētā lapa bez adreses parametriem (tas, ko meklējat, nekad netiek nosūtīts), vietne, no kuras atnācāt (tikai tās domēns), ekrāna izmērs un pārlūkprogrammas valoda, kā arī daži anonīmi notikumi: nosūtīta meklēšana (tikai tas, vai tika norādīta specialitāte un vieta), izvēlētā ieteikuma veids, klikšķis uz zvana pogas, rezervācijas sākšana, valsts maiņa, neatrasta lapa.",
+					"Nekad netiek mērīta: speciālistu sadaļa, vizītes lapa, konta lapas un nekas, kas varētu identificēt pacientu. Netiek iestatīta neviena sīkdatne, un jūsu ierīcē nekas netiek saglabāts. Jūsu IP adrese tiek saīsināta (tiek noņemta tās pēdējā daļa), pirms tā atstāj vietnes serveri; tā tiek izmantota tikai, lai aptuveni noteiktu valsti un pilsētu un nošķirtu apmeklējumus viena mēneša ietvaros, un nekad netiek glabāta. Rezultāti ir apkopota statistika: tā nekad netiek apvienota ar citiem datiem, nekad netiek izmantota, lai kādu izsekotu no vienas vietnes uz citu, un nekad netiek nodota citiem.",
+					"Šī mērīšana ir veidota tā, lai tai nebūtu nepieciešama piekrišana: to veic tikai pakalpojuma sniedzējs, tā ir stingri ierobežota ar apmeklējuma statistikas iegūšanu, neizmanto sīkdatnes, neko nesaglabā jūsu ierīcē un neveic izsekošanu no vienas vietnes uz citu. Juridiskais pamats: pakalpojuma sniedzēja leģitīmās intereses zināt, kā pakalpojums tiek izmantots. Glabāšanas termiņš: 25 mēneši, pēc kuriem dati tiek dzēsti.",
+					"Lai no tās atteiktos, ieslēdziet pārlūkprogrammā Global Privacy Control vai Do Not Track: tad netiek nosūtīts pilnīgi nekas. Jūs varat arī jebkurā laikā iebilst, rakstot uz šajā lapā norādīto kontaktadresi."
+				]
+			},
 			"recipients": {
 				"heading": "Saņēmēji un apstrādātāji",
 				"body": [
