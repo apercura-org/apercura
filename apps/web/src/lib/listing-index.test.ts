@@ -49,7 +49,10 @@ describe("listing index", () => {
 		expect(resolveListing("sages-femmes")).toBe("sage-femme");
 		expect(resolveListing("Infirmières")).toBe("infirmier");
 		expect(resolveListing("infirmière puéricultrice")).toBe("infirmier-puericulteur");
-		expect(resolveListing("cardiolo")).toBeNull();
+		// The start of a word is not that word, unless it is a typo away (#215: 8 letters, two
+		// edits from "cardiology").
+		expect(resolveListing("cardi")).toBeNull();
+		expect(resolveListing("cardiolo")).toBe("cardiologue");
 		expect(resolveListing("Dupont")).toBeNull();
 	});
 
@@ -60,7 +63,9 @@ describe("listing index", () => {
 		expect(resolveListing("Allgemeinmedizin", "AT")).toBe("allgemeinmedizin");
 		expect(resolveListing("Kardiologie", "AT")).toBe("kardiologie");
 		expect(resolveListing("Allgemeinmedizin", "FR")).not.toBe("allgemeinmedizin");
-		expect(resolveListing("cardiologue", "AT")).toBeNull();
+		// France's word is one edit from Austria's "Kardiologe", for the same care (#215).
+		expect(resolveListing("cardiologue", "AT")).toBe("kardiologie");
+		expect(resolveListing("médecin généraliste", "AT")).toBeNull();
 	});
 
 	it("suggests and resolves the UK's practice listings in the UK only", () => {
@@ -81,7 +86,9 @@ describe("listing index", () => {
 		expect(resolveListing("Praktický lékař", "CZ")).toBe("prakticky-lekar");
 		expect(resolveListing("Praktičtí lékaři", "CZ")).toBe("prakticky-lekar");
 		expect(resolveListing("zubni lekar", "CZ")).toBe("zubni-lekar");
-		expect(resolveListing("Kardiologové", "FR")).toBeNull();
+		// Czechia's word is a typo away from "cardiologue" only by the kind of care (#215).
+		expect(resolveListing("Kardiologové", "FR")).toBe("cardiologue");
+		expect(resolveListing("Praktický lékař", "FR")).toBeNull();
 		expect(suggestListings("Kardio", "fr").map((entry) => entry.slug)).not.toContain("kardiolog");
 	});
 

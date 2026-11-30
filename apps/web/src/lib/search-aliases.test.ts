@@ -671,9 +671,12 @@ describe("a name", () => {
 		expect(resolveSearchTerm("zubař", "FR")).toBeNull();
 		expect(resolveListing("Hausarzt", "GB")).toBeNull();
 		expect(resolveListing("GP", "AT")).toBe("allgemeinmedizin");
-		expect(resolveListing("dentiste", "CZ")).toBeNull();
+		expect(resolveListing("chirurgien-dentiste", "CZ")).toBeNull();
 		expect(resolveListing("zubař", "ES")).toBeNull();
-		expect(resolveListing("dentiste", "ES")).toBeNull();
+		// Unless it is a typo away from one of the market's own words, for the same care (#215):
+		// one edit from Czechia's English "dentist", from Spain's "dentista".
+		expect(resolveListing("dentiste", "CZ")).toBe("zubni-lekar");
+		expect(resolveListing("dentiste", "ES")).toBe("dentistas");
 		expect(resolveListing("zubař", "IT")).toBeNull();
 		expect(resolveListing("farmacia", "FR")).toBeNull();
 		expect(resolveListing("Spital", "AT")).toBeNull();

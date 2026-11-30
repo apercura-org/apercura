@@ -1,7 +1,7 @@
 /**
  * In-memory index of the listing labels (specialties and professions) for the
- * "Qui ?" search: suggestions by word prefix and exact resolution of a typed
- * label to its listing slug. Only the professions imported by default (v1
+ * "Qui ?" search: suggestions by word prefix and resolution of a typed label to
+ * its listing slug, exact first, else within a typo or two (`./typo-tolerance`). Only the professions imported by default (v1
  * scope) are offered, so a suggestion always leads to practitioners. Besides the
  * catalogs' labels, the words people type ("dentiste", "GP", "zubař") come from
  * each market's search aliases (`@apercura/core/taxonomy`, `SEARCH_ALIASES`).
@@ -40,9 +40,11 @@ import {
 	CATALOG_LANGUAGES,
 	LOCALES,
 	type Locale,
+	MARKET_COUNTRIES,
 	type MarketCountry,
 	marketOf,
 } from "~/i18n/locales";
+import { TypoIndex, TypoStartIndex } from "./typo-tolerance";
 
 const AT_LISTINGS: ReadonlySet<string> = allAtListingSlugs();
 const GB_LISTINGS: ReadonlySet<string> = allGbListingSlugs();
@@ -198,14 +200,35 @@ function prefixMatch(queryWords: string[], key: string): boolean {
 	return queryWords.every((word) => words.some((candidate) => candidate.startsWith(word)));
 }
 
-/** Listing labels matching the query by word prefix, shortest label first. */
+/**
+ * Listing labels matching the query by word prefix, shortest label first. When none does, those
+ * the words being typed start with a typo or two ("cardilo", "Kinderartz", "farmcia":
+ * `typedStartCost`), the closest only, so a tie suggests each of them.
+ */
 export function suggestListings(query: string, locale: Locale, limit = 5): ListingEntry[] {
 	const words = normalizeText(query).split(" ").filter(Boolean);
 	if (words.length === 0) return [];
-	return indexFor(locale)
-		.filter((entry) => entry.keys.some((key) => prefixMatch(words, key)))
-		.sort((a, b) => a.label.length - b.label.length || a.label.localeCompare(b.label, locale))
-		.slice(0, limit);
+	const byLabel = (a: ListingEntry, b: ListingEntry) =>
+		a.label.length - b.label.length || a.label.localeCompare(b.label, locale);
+	const matches = indexFor(locale).filter((entry) =>
+		entry.keys.some((key) => prefixMatch(words, key)),
+	);
+	if (matches.length > 0) return matches.sort(byLabel).slice(0, limit);
+	return typoStartIndexFor(locale).closest(words).sort(byLabel).slice(0, limit);
+}
+
+const typoStartIndexes = new Map<Locale, TypoStartIndex<ListingEntry>>();
+
+/** The keys of a locale's listings, for suggestions typed with a typo (`TypoStartIndex`). */
+function typoStartIndexFor(locale: Locale): TypoStartIndex<ListingEntry> {
+	let index = typoStartIndexes.get(locale);
+	if (!index) {
+		index = new TypoStartIndex(
+			indexFor(locale).flatMap((entry) => entry.keys.map((key) => [key, entry] as const)),
+		);
+		typoStartIndexes.set(locale, index);
+	}
+	return index;
 }
 
 /** `normalizeText`, with `ß` read as `ss` (a German word typed either way matches). */
@@ -405,16 +428,115 @@ function labelIndexFor(country: MarketCountry): Map<string, LabelMatch> {
  * list ("pharmacie" in France, "Apotheke" in Austria), or null (a name, most likely). Everyday
  * words of the market's search aliases come first, then the official labels in any language
  * of the market, in either gender, singular or plural, or the slug. Case, accents,
- * punctuation, a trailing "s" and a leading article do not matter.
+ * punctuation, a trailing "s" and a leading article do not matter. When nothing names it
+ * exactly, a near spelling of one listing's word does ("cardilogue", "farmcia": `TypoIndex`).
  */
 export function resolveSearchTerm(query: string, country: MarketCountry = "FR"): SearchTerm | null {
 	const forms = queryForms(query);
 	if (forms.length === 0) return null;
+	return exactTermIn(forms, country) ?? misspeltListingIn(forms, country);
+}
+
+/** What the forms of a query name exactly in a market's words (`resolveSearchTerm`), or null. */
+function exactTermIn(forms: string[], country: MarketCountry): SearchTerm | null {
 	const named = namedIn(forms, country);
 	if (named === null) return null;
 	return named !== UNLISTED && listedIn(named, country)
 		? { kind: "listing", slug: named }
 		: { kind: "unlisted" };
+}
+
+/**
+ * Every alias and label key of a market (`namedIn`'s), with what it names, for typo tolerance:
+ * the aliases first, as `namedIn` reads them.
+ */
+function buildTypoIndex(country: MarketCountry): TypoIndex<AliasTarget> {
+	const targets = new Map<string, AliasTarget>(aliasIndexFor(country));
+	for (const [key, match] of labelIndexFor(country)) {
+		if (!targets.has(key)) targets.set(key, match.slug);
+	}
+	return new TypoIndex(targets);
+}
+
+const typoIndexes = new Map<MarketCountry, TypoIndex<AliasTarget>>();
+
+let known: ReadonlyMap<string, ReadonlySet<CareKind>> | undefined;
+
+/**
+ * Every alias and label key of every market, the words spelt right somewhere, with the kinds of
+ * care they name there (none for care no market has a kind for).
+ */
+function knownWords(): ReadonlyMap<string, ReadonlySet<CareKind>> {
+	if (!known) {
+		const words = new Map<string, Set<CareKind>>();
+		const add = (key: string, slug: AliasTarget, country: MarketCountry) => {
+			const kinds = words.get(key) ?? new Set<CareKind>();
+			if (slug !== UNLISTED) for (const kind of careKindsOfListing(slug, country)) kinds.add(kind);
+			words.set(key, kinds);
+		};
+		for (const country of MARKET_COUNTRIES) {
+			for (const [key, target] of aliasIndexFor(country)) add(key, target, country);
+			for (const [key, match] of labelIndexFor(country)) add(key, match.slug, country);
+		}
+		known = words;
+	}
+	return known;
+}
+
+function typoIndexFor(country: MarketCountry): TypoIndex<AliasTarget> {
+	let index = typoIndexes.get(country);
+	if (!index) {
+		index = buildTypoIndex(country);
+		typoIndexes.set(country, index);
+	}
+	return index;
+}
+
+/**
+ * The slug a misspelt query names in a market's words: that of the one alias or label closest
+ * to it (`TypoIndex`: a typo or two, or the start of a long word), or null when none is close
+ * enough, or several naming different care are as close. It may be care the market does not
+ * list, or `UNLISTED` care: null then.
+ */
+function misspeltSlugIn(forms: string[], country: MarketCountry): string | null {
+	const key = `${country}\n${forms.join("\n")}`;
+	const cached = misspeltReadings.get(key);
+	if (cached !== undefined) return cached;
+	if (misspeltReadings.size >= MISSPELT_CACHE_SIZE) misspeltReadings.clear();
+	const slug = closestSlugIn(forms, country);
+	misspeltReadings.set(key, slug);
+	return slug;
+}
+
+/**
+ * The readings `misspeltSlugIn` found, by market and query forms: a search is read in several
+ * markets, the same text in each (`translateSearchTerm` from the page's market to every market
+ * knowing the place), and typed again letter by letter. Bounded: cleared when full.
+ */
+const misspeltReadings = new Map<string, string | null>();
+const MISSPELT_CACHE_SIZE = 10_000;
+
+function closestSlugIn(forms: string[], country: MarketCountry): string | null {
+	const [target, ...others] = typoIndexFor(country).closest(forms);
+	if (others.length > 0 || typeof target !== "string") return null;
+	// A word spelt right in another market is a typo here only for the same care ("dermatolog",
+	// Czech and Polish, for France's dermatologists): "Lungenarzt" is never Finland's hospitals.
+	const kinds = careKindsOfListing(target, country);
+	for (const form of forms) {
+		const named = knownWords().get(form);
+		if (named && !kinds.some((kind) => named.has(kind))) return null;
+	}
+	return target;
+}
+
+/**
+ * The listing of a market a misspelt query names ("cardilogue", "farmcia"), or null. Read only
+ * when nothing names the query exactly; a near spelling of care the market does not list stays
+ * a name, so a look-alike word never hides the people who bear it.
+ */
+function misspeltListingIn(forms: string[], country: MarketCountry): SearchTerm | null {
+	const slug = misspeltSlugIn(forms, country);
+	return slug !== null && listedIn(slug, country) ? { kind: "listing", slug } : null;
 }
 
 /** The listing slug of a market a query names (`resolveSearchTerm`), or null. */
@@ -533,12 +655,19 @@ export function translateSearchTerm(
 		const slug = narrowed === null ? equivalentListing(named, from, to) : narrowed;
 		if (typeof slug === "string" && listedIn(slug, to)) return { kind: "listing", slug };
 	}
-	const own = resolveSearchTerm(query, to);
+	const own = exactTermIn(forms, to);
 	if (own?.kind === "listing") return own;
 	// Care `from` does not list, which other markets' words in its languages name ("hôpital").
 	const slug = kindListingIn(forms, from, to);
 	if (typeof slug === "string") return { kind: "listing", slug };
-	return own ?? (named === null ? null : { kind: "unlisted" });
+	if (own) return own;
+	if (named !== null) return { kind: "unlisted" };
+	// Nothing names the query exactly: a near spelling in `from`'s words, carried over by kind
+	// of care ("kardiologue" typed on /fr, for Wien), else one in `to`'s own words.
+	const misspelt = misspeltSlugIn(forms, from);
+	const carried = misspelt === null ? null : equivalentListing(misspelt, from, to);
+	if (carried !== null && listedIn(carried, to)) return { kind: "listing", slug: carried };
+	return misspeltListingIn(forms, to);
 }
 
 /** The label of a listing in a locale (`dental-practices` → "Dental practices"), or null. */

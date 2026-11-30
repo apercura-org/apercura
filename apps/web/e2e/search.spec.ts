@@ -75,6 +75,26 @@ test("everyday words redirect (307) to their listing page, in every interface la
 	}
 });
 
+test("a misspelt specialty redirects (307) to its listing page, and is suggested (#215)", async ({
+	page,
+	request,
+}) => {
+	for (const typed of ["cardilogue", "kardiologue", "Cardiologe"]) {
+		const response = await request.get(`/fr/recherche?quoi=${typed}&ou=Paris`, {
+			maxRedirects: 0,
+		});
+		expect(response.status(), typed).toBe(307);
+		expect(response.headers().location, typed).toMatch(/\/fr\/cardiologue\/75-paris$/);
+	}
+	await page.goto("/fr");
+	await searchField(page, "quoi").pressSequentially("cardilogue");
+	await expect(
+		page.getByRole("group", { name: "Spécialités" }).getByRole("option", { name: "Cardiologue" }),
+	).toBeVisible();
+	// The text names care: nobody is suggested by a name that merely looks like it.
+	await expect(page.getByRole("group", { name: "Professionnels" })).toHaveCount(0);
+});
+
 test("a profession France does not list yet says so instead of an empty name search", async ({
 	page,
 }) => {
