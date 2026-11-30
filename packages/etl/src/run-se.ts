@@ -14,7 +14,7 @@
  * says so in `stats.sourceErrors`, and the command exits with code 3, as in Ireland. When no list
  * can be read the run fails and the pages stay as they are. Unchanged lists are skipped.
  */
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SE_HEALTH_CENTRE_COUNTIES } from "@apercura/core/country";
@@ -182,6 +182,11 @@ async function runLocked(
 						? await readFile(join(options.sourceDir, config.licence.file), "utf8")
 						: JSON.stringify(await fetchJson<unknown>(config.licence.url));
 					checkSeLicence(licence, config.licence.expected);
+					// Kept beside the list, so that a run on the kept files (`--work-dir`, then
+					// `--source-dir`: an approval on the same files) reads the licence it was checked with.
+					if (!options.sourceDir && workDir) {
+						await writeFile(join(workDir, config.licence.file), licence);
+					}
 					const file = options.sourceDir
 						? await inspectLocalFile(source, join(options.sourceDir, config.file), false)
 						: await downloadFile({

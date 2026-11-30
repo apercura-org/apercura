@@ -4410,6 +4410,26 @@ The export has no date of its own: the data page prints the run's day.
   was dropped in November 2026 (every holder is a company).
 - Pharmacies whose name says "(stängt för allmänheten)", licensed but closed to
   the public (dose dispensing, care homes), are not listed and are counted (4).
+- Only pharmacies a patient walks into are listed (#279). The register licenses
+  every öppenvårdsapotek, also those that serve no one at their door, and has no
+  field saying which (neither the export nor the search page's API,
+  `/api/pharmacy/search`). `notWalkIn` (`sources/se/apotek.ts`) reads it from the
+  name, then from the holder's organisation number for a company whose every
+  licence is of one kind, and counts each reason in `skipped` (December 2026):
+  - veterinary pharmacies (4): `VetApotek`, `Djurfarmacia`, Swevet;
+  - dose-dispensing pharmacies (2): `Dosapoteket`, Apotekstjänst;
+  - hospital pharmacies (6): `Sjukhusapotek(et)`, which serve the wards;
+  - units that supply care (12): `Försörjningsenheten`, `Nationella enheten`,
+    Medovia, ApoEx PV;
+  - online pharmacies (13): `e-handel`, `E-apotek`, `Distansapoteket`, Apohem,
+    Meds, Apotea's warehouses. They serve patients, but by post: a page has no
+    way yet to say "online only", and in its municipality's listing, with the
+    warehouse's address, it would send patients to a door that is not there.
+
+  The rules never match a town (`Vetlanda`, `Djurås`, `Djursholm`) or a walk-in
+  pharmacy in a hospital's entrance (`Kronans Apotek Huddinge Sjukhus`): the
+  unit tests hold the register's real names. TLV counted 1,399 physical
+  community pharmacies in September 2025, about 1,400 at the end of 2025.
 - A GLN cell listing several numbers (6, one truncated) keys the page by the
   first valid one (GS1 check digit); the others are not stored.
 - Health centres: name, HSA-id, operator (`foretag`: a company or Närhälsan, the
@@ -4470,6 +4490,12 @@ skipped, 1,447 listed, all placed by their municipality, none quarantined (one
 postcode `999 999` not printed, one pharmacy without a street). Health centres:
 215 lines, 215 listed: 200 placed by boundary, 8 by post town, 7 by the nearest
 boundary. 1,662 facilities in all, 363 listing pages, 181 of them indexable.
+
+Since #279 (register of 30 November 2026): 1,451 lines, 4 closed to the public
+and 37 pharmacies nobody walks into skipped (13 online, 12 supplying care, 6
+hospital, 4 veterinary, 2 dose-dispensing), 1,410 listed. The first re-import
+unpublishes the 37 pages (2.23% of 1,662 indexable, above the 1% breaker, so
+the release task approves up to 5% on the kept files); the second removes them.
 
 ### Local development
 

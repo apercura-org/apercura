@@ -153,7 +153,7 @@ describe.skipIf(!url)("etl:se on synthetic fixtures, next to France", () => {
 			rows: 29,
 			quarantined: 2,
 			placed: { kommun: 28, unplaced: 1 },
-			skipped: { "closed to the public": 1, "repeated GLN": 1 },
+			skipped: { "closed to the public": 1, "online pharmacy": 1, "repeated GLN": 1 },
 			counters: { holdersOmitted: 1, severalGlns: 1, noLicenceDate: 1 },
 		});
 		expect(sources.vardcentraler).toMatchObject({
@@ -195,6 +195,7 @@ describe.skipIf(!url)("etl:se on synthetic fixtures, next to France", () => {
 		]);
 		expect(await facility("SE-GLN", APOTEK_CASES.severalGlns)).toMatchObject({ place: "0180" });
 		expect(await facility("SE-GLN", APOTEK_CASES.closed)).toBeUndefined();
+		expect(await facility("SE-GLN", APOTEK_CASES.online)).toBeUndefined();
 		expect(await facility("SE-GLN", APOTEK_CASES.unknownMunicipality)).toBeUndefined();
 		expect(await facility("SE-GLN", APOTEK_CASES.lowerCounty)).toMatchObject({ county: "14" });
 		expect(await facility("SE-GLN", APOTEK_CASES.townCasing)).toMatchObject({
