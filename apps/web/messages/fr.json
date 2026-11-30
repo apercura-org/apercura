@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "L’annuaire ouvert et l’outil de prise de rendez-vous gratuit des médecins, dentistes, sages-femmes et infirmiers libéraux de France.",
 		"proTitle": "Votre page existe déjà · Apercura",
-		"proDescription": "Une page factuelle pour chaque médecin, dentiste, sage-femme et infirmier libéral que le registre national rattache à un lieu de soins en France. Retrouvez la vôtre et réclamez-la gratuitement.",
+		"proDescription": "Une page factuelle pour chaque médecin, dentiste, sage-femme et infirmier libéral que le registre rattache à un lieu de soins en France. Réclamez la vôtre.",
 		"searchTitle": "Recherche · Apercura",
 		"galleryTitle": "Galerie des composants · Apercura",
 		"homeTitle": "Apercura · L’annuaire ouvert des professionnels de santé"
@@ -795,7 +795,7 @@
 	},
 	"AboutPage": {
 		"metaTitle": "À propos · Apercura",
-		"metaDescription": "Apercura publie une page gratuite et factuelle pour chaque médecin, dentiste, sage-femme et infirmier libéral rattaché à un lieu de soins en France, à partir de données ouvertes.",
+		"metaDescription": "Une page factuelle, issue de données ouvertes, pour chaque médecin, dentiste, sage-femme et infirmier libéral rattaché à un lieu de soins en France.",
 		"title": "À propos d’Apercura",
 		"lead": "Un annuaire ouvert des médecins, chirurgiens-dentistes, sages-femmes et infirmiers libéraux de France, et un outil de rendez-vous gratuit pour ceux qui le souhaitent.",
 		"sections": {

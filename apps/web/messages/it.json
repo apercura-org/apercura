@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "L’elenco aperto e lo strumento di prenotazione gratuito per medici, dentisti, ostetriche e infermieri liberi professionisti in Francia.",
 		"proTitle": "La sua pagina esiste già · Apercura",
-		"proDescription": "Una pagina oggettiva per ogni medico, dentista, ostetrica e infermiere libero professionista che il registro nazionale collega a un luogo di cura in Francia. Trovi la sua e la rivendichi gratis.",
+		"proDescription": "Una pagina oggettiva per ogni medico, dentista, ostetrica e infermiere libero professionista collegato dal registro a un luogo di cura in Francia.",
 		"searchTitle": "Ricerca · Apercura",
 		"galleryTitle": "Galleria dei componenti · Apercura",
 		"homeTitle": "Apercura · L’elenco aperto dei professionisti sanitari"
@@ -795,7 +795,7 @@
 	},
 	"AboutPage": {
 		"metaTitle": "Informazioni · Apercura",
-		"metaDescription": "Pagine gratuite e oggettive per ogni medico, dentista, ostetrica e infermiere libero professionista collegato a un luogo di cura in Francia, da open data pubblici.",
+		"metaDescription": "Pagine gratuite e oggettive per ogni medico, dentista, ostetrica e infermiere libero professionista collegato a un luogo di cura in Francia, da open data.",
 		"title": "Informazioni su Apercura",
 		"lead": "Un elenco aperto dei medici, dentisti, ostetriche e infermieri liberi professionisti in Francia e uno strumento di prenotazione gratuito per chi lo desidera.",
 		"sections": {

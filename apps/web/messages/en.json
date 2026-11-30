@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "The open directory and free booking tool for doctors, dentists, midwives and self-employed nurses in France.",
 		"proTitle": "Your page already exists · Apercura",
-		"proDescription": "Apercura publishes a factual page for every doctor, dentist, midwife and self-employed nurse the national register attaches to a place of care in France. Find yours and claim it for free.",
+		"proDescription": "A factual page for every doctor, dentist, midwife and self-employed nurse the register attaches to a place of care in France. Claim yours for free.",
 		"searchTitle": "Search · Apercura",
 		"galleryTitle": "Component gallery · Apercura",
 		"homeTitle": "Apercura · The open directory of health practitioners"
@@ -795,7 +795,7 @@
 	},
 	"AboutPage": {
 		"metaTitle": "About · Apercura",
-		"metaDescription": "Apercura publishes a free, factual page for every doctor, dentist, midwife and self-employed nurse attached to a place of care in France, built from public open data.",
+		"metaDescription": "A free, factual page for every doctor, dentist, midwife and self-employed nurse attached to a place of care in France, built from public open data.",
 		"title": "About Apercura",
 		"lead": "An open directory of the doctors, dentists, midwives and self-employed nurses of France, and a free booking tool for those who want one.",
 		"sections": {

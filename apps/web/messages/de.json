@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "Das offene Verzeichnis und das kostenlose Buchungstool für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegekräfte in Frankreich.",
 		"proTitle": "Ihre Seite existiert bereits · Apercura",
-		"proDescription": "Sachliche Seiten für alle Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegekräfte, die das nationale Register einem Behandlungsort in Frankreich zuordnet. Beanspruchen Sie Ihre kostenlos.",
+		"proDescription": "Sachliche Seiten für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegekräfte, die das Register einem Behandlungsort in Frankreich zuordnet.",
 		"searchTitle": "Suche · Apercura",
 		"galleryTitle": "Komponentengalerie · Apercura",
 		"homeTitle": "Apercura · Das offene Verzeichnis der Gesundheitsfachkräfte"
@@ -795,7 +795,7 @@
 	},
 	"AboutPage": {
 		"metaTitle": "Über uns · Apercura",
-		"metaDescription": "Kostenlose, sachliche Seiten für die Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegefachkräfte, die einem Behandlungsort in Frankreich zugeordnet sind, erstellt aus offenen Daten.",
+		"metaDescription": "Kostenlose, sachliche Seiten für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegefachkräfte an einem Behandlungsort in Frankreich, aus offenen Daten.",
 		"title": "Über Apercura",
 		"lead": "Ein offenes Verzeichnis der Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegefachkräfte in Frankreich und ein kostenloses Buchungstool für alle, die eines möchten.",
 		"sections": {

@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "El directorio abierto y la herramienta de reserva gratuita para los médicos, dentistas, matronas y enfermeros autónomos de Francia.",
 		"proTitle": "Su página ya existe · Apercura",
-		"proDescription": "Una página factual para cada médico, dentista, matrona y enfermero autónomo que el registro nacional vincula a un lugar de atención en Francia. Encuentre la suya y reclámela gratuitamente.",
+		"proDescription": "Una página factual para cada médico, dentista, matrona y enfermero autónomo vinculado por el registro a un lugar de atención en Francia. Reclame la suya.",
 		"searchTitle": "Búsqueda · Apercura",
 		"galleryTitle": "Galería de componentes · Apercura",
 		"homeTitle": "Apercura · El directorio abierto de profesionales sanitarios"
@@ -795,7 +795,7 @@
 	},
 	"AboutPage": {
 		"metaTitle": "Acerca de · Apercura",
-		"metaDescription": "Apercura publica una página gratuita y factual para cada médico, dentista, matrona y enfermero liberal vinculado a un lugar de atención en Francia, a partir de datos abiertos.",
+		"metaDescription": "Una página gratuita y factual para cada médico, dentista, matrona y enfermero liberal vinculado a un lugar de atención en Francia, con datos abiertos.",
 		"title": "Acerca de Apercura",
 		"lead": "Un directorio abierto de los médicos, dentistas, matronas y enfermeros liberales de Francia y una herramienta de reserva gratuita para quienes la quieran.",
 		"sections": {
