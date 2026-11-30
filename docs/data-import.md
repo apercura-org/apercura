@@ -445,7 +445,11 @@ flags, and a `reason` that cites the PR. It may also have:
 - `markets`: the task runs only when one of these markets has places in the
   database. Otherwise it is recorded `skipped` and never runs later. Every
   task that re-imports a market sets it, so a self-hosted or fixture database
-  without that market is left alone.
+  without that market is left alone. It is for re-imports only, never for a
+  market's first import: the skip is final, so a market's opening tasks (its
+  places, its import, its other names) with `markets` would be skipped for
+  good on every database that does not have the market yet, production
+  included. Croatia's `251-hr-*` made that mistake, and `273-hr-*` open it.
 - `after`: tasks that must succeed (or be skipped) first. If one of them was
   blocked or given up, this task is skipped.
 - `approve`: a bound on the circuit-breaker block the PR expected (below).
