@@ -2267,3 +2267,115 @@ export function checkNlPlaces(placement: {
 		},
 	];
 }
+
+// ---------------------------------------------------------------------------
+// Belgium (`etl:be`): the same verdicts, on each of the two regions' lists
+// ---------------------------------------------------------------------------
+
+/**
+ * Limits of the Belgian lists. Floors catch an empty or broken file on a first run (Flanders' list
+ * of November 2026: 5,516 features, 1,166 sites of the kinds read; Wallonia's: 857 records, 583
+ * care homes); afterwards the change since the last successful run that read the list blocks a
+ * truncated one (approvable). Both are monthly and move little: 10% in rows, 30% in bytes.
+ */
+export const BE_LIMITS = {
+	quarantineRatio: 0.02,
+	floors: {
+		vlaanderen: { minLines: 200, minRows: 100, rowsDelta: 0.1, sizeDelta: 0.3 },
+		wallonie: { minLines: 100, minRows: 50, rowsDelta: 0.1, sizeDelta: 0.3 },
+	} as Readonly<
+		Record<string, { minLines: number; minRows: number; rowsDelta: number; sizeDelta: number }>
+	>,
+	/** Sites placed in their municipality (else left out). */
+	minPlacedRatio: 0.98,
+	/** Sites at the point their list gives (else at their municipality's centre). */
+	minLocatedRatio: 0.9,
+} as const;
+
+/**
+ * Checks of one Belgian list before the merge: quarantine within 2%, floors of lines and rows
+ * (never approvable), and at most the list's share more or fewer rows or bytes than the last
+ * successful run that read it (approvable).
+ */
+export function checkBeSource(
+	source: string,
+	current: AtSourceStats & { bytes: number },
+	previous: (AtSourceStats & { bytes?: number }) | null,
+): GuardCheck[] {
+	const floors = BE_LIMITS.floors[source] ?? {
+		minLines: 1,
+		minRows: 1,
+		rowsDelta: 0.2,
+		sizeDelta: 0.4,
+	};
+	const ratio = current.lines === 0 ? 1 : current.quarantined / current.lines;
+	const checks: GuardCheck[] = [
+		{
+			name: `${source}.quarantine`,
+			ok: current.lines > 0 && ratio <= BE_LIMITS.quarantineRatio,
+			approvable: false,
+			detail: `${current.quarantined} of ${current.lines} records quarantined (${percent(ratio)})`,
+		},
+		{
+			name: `${source}.lines`,
+			ok: current.lines >= floors.minLines,
+			approvable: false,
+			detail: `${current.lines} records (at least ${floors.minLines} expected)`,
+		},
+		{
+			name: `${source}.rows`,
+			ok: current.rows >= floors.minRows,
+			approvable: false,
+			detail: `${current.rows} places of care read (at least ${floors.minRows} expected)`,
+		},
+	];
+	if (previous) {
+		const rows = delta(current.rows, previous.rows);
+		checks.push({
+			name: `${source}.facilities`,
+			ok: rows <= floors.rowsDelta,
+			approvable: true,
+			detail: `${current.rows} places of care vs ${previous.rows} last time (${percent(rows)})`,
+		});
+		if (previous.bytes !== undefined) {
+			const size = delta(current.bytes, previous.bytes);
+			checks.push({
+				name: `${source}.size`,
+				ok: size <= floors.sizeDelta,
+				approvable: true,
+				detail: `${current.bytes} bytes vs ${previous.bytes} last time (${percent(size)})`,
+			});
+		}
+	}
+	return checks;
+}
+
+/**
+ * After placing: nearly every site must be placed in its municipality, and most at the point their
+ * list gives, or the places or the lists are not the expected ones (a places import missing, a
+ * list that lost its points).
+ */
+export function checkBePlaces(placement: {
+	atPoint: number;
+	centre: number;
+	unplaced: number;
+}): GuardCheck[] {
+	const placed = placement.atPoint + placement.centre;
+	const all = placed + placement.unplaced;
+	const ratio = all === 0 ? 1 : placed / all;
+	const located = placed === 0 ? 1 : placement.atPoint / placed;
+	return [
+		{
+			name: "be.places",
+			ok: ratio >= BE_LIMITS.minPlacedRatio,
+			approvable: true,
+			detail: `${placed} of ${all} places of care placed in their municipality (${percent(ratio)})`,
+		},
+		{
+			name: "be.points",
+			ok: located >= BE_LIMITS.minLocatedRatio,
+			approvable: true,
+			detail: `${placement.atPoint} of ${placed} places of care at their list's point (${percent(located)})`,
+		},
+	];
+}

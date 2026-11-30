@@ -38,7 +38,7 @@ export const BE_PROVINCES: Readonly<
 	"90000": { name: "Namur", slug: "namur", geonames: "WNA", language: "fr" },
 	"04000": {
 		name: "Bruxelles-Capitale / Brussel-Hoofdstad",
-		slug: "bruxelles-brussel",
+		slug: "bruxelles-capitale-brussel-hoofdstad",
 		geonames: "BRU",
 		language: "both",
 	},
@@ -78,6 +78,30 @@ export const BE_BRUSSELS_MUNICIPALITIES: Readonly<Record<string, string>> = {
 	"21018": "Woluwe-Saint-Lambert / Sint-Lambrechts-Woluwe",
 	"21019": "Woluwe-Saint-Pierre / Sint-Pieters-Woluwe",
 };
+
+/**
+ * The nine municipalities of the German-speaking Community by their NIS code, under their German
+ * name, the official one (GeoNames writes their French exonyms: `Amblève`, `La Calamine`).
+ */
+export const BE_GERMAN_MUNICIPALITIES: Readonly<Record<string, string>> = {
+	"63001": "Amel",
+	"63012": "Büllingen",
+	"63013": "Bütgenbach",
+	"63023": "Eupen",
+	"63040": "Kelmis",
+	"63048": "Lontzen",
+	"63061": "Raeren",
+	"63067": "Sankt Vith",
+	"63087": "Burg-Reuland",
+};
+
+/**
+ * The name a Belgian municipality's page carries: both official names in Brussels, the German one
+ * in the German-speaking Community, else the name of its language area (`fallback`, GeoNames').
+ */
+export function beMunicipalityName(code: string, fallback: string): string {
+	return BE_BRUSSELS_MUNICIPALITIES[code] ?? BE_GERMAN_MUNICIPALITIES[code] ?? fallback;
+}
 
 /**
  * Belgium has one time zone. A region code is a province's NIS code (`10000`, `04000`) or a

@@ -1,0 +1,58 @@
+810	Bruxelles-Capitale	Bruxelles-Capitale		50.5	4.5	A	ADM1	BE		BRU				0		50	Europe/Brussels	2026-11-01
+811	Flanders	Flanders		50.5	4.5	A	ADM1	BE		VLG				0		50	Europe/Brussels	2026-11-01
+812	Wallonia	Wallonia		50.5	4.5	A	ADM1	BE		WAL				0		50	Europe/Brussels	2026-11-01
+820	Provincie Antwerpen	Provincie Antwerpen		50.5	4.5	A	ADM2	BE		VLG	VAN			0		50	Europe/Brussels	2026-11-01
+821	Provincie Vlaams-Brabant	Provincie Vlaams-Brabant		50.5	4.5	A	ADM2	BE		VLG	VBR			0		50	Europe/Brussels	2026-11-01
+822	Province du Brabant Wallon	Province du Brabant Wallon		50.5	4.5	A	ADM2	BE		WAL	WBR			0		50	Europe/Brussels	2026-11-01
+823	Provincie West-Vlaanderen	Provincie West-Vlaanderen		50.5	4.5	A	ADM2	BE		VLG	VWV			0		50	Europe/Brussels	2026-11-01
+824	Provincie Oost-Vlaanderen	Provincie Oost-Vlaanderen		50.5	4.5	A	ADM2	BE		VLG	VOV			0		50	Europe/Brussels	2026-11-01
+825	Province du Hainaut	Province du Hainaut		50.5	4.5	A	ADM2	BE		WAL	WHT			0		50	Europe/Brussels	2026-11-01
+826	Province de Liège	Province de Liège		50.5	4.5	A	ADM2	BE		WAL	WLG			0		50	Europe/Brussels	2026-11-01
+827	Provincie Limburg	Provincie Limburg		50.5	4.5	A	ADM2	BE		VLG	VLI			0		50	Europe/Brussels	2026-11-01
+828	Province du Luxembourg	Province du Luxembourg		50.5	4.5	A	ADM2	BE		WAL	WLX			0		50	Europe/Brussels	2026-11-01
+829	Province de Namur	Province de Namur		50.5	4.5	A	ADM2	BE		WAL	WNA			0		50	Europe/Brussels	2026-11-01
+8210	Bruxelles-Capitale	Bruxelles-Capitale		50.5	4.5	A	ADM2	BE		BRU	BRU			0		50	Europe/Brussels	2026-11-01
+8311002	Antwerpen	Antwerpen		51.2663	4.37077	A	ADM4	BE		VLG	VAN	11	11002	525935		50	Europe/Brussels	2026-11-01
+8411002	Antwerpen	Antwerpen		51.2663	4.37077	P	PPLA4	BE		VLG	VAN	11	11002	525935		50	Europe/Brussels	2026-11-01
+8311055	Zoersel	Zoersel		51.2675	4.71262	A	ADM4	BE		VLG	VAN	11	11055	21944		50	Europe/Brussels	2026-11-01
+8411055	Zoersel	Zoersel		51.2675	4.71262	P	PPLA4	BE		VLG	VAN	11	11055	21944		50	Europe/Brussels	2026-11-01
+8311023	Kapellen	Kapellen		51.31463	4.4383	A	ADM4	BE		VLG	VAN	11	11023	26850		50	Europe/Brussels	2026-11-01
+8411023	Kapellen	Kapellen		51.31463	4.4383	P	PPLA4	BE		VLG	VAN	11	11023	26850		50	Europe/Brussels	2026-11-01
+8324062	Leuven	Leuven		50.87967	4.70078	A	ADM4	BE		VLG	VBR	24	24062	101624		50	Europe/Brussels	2026-11-01
+8424062	Leuven	Leuven		50.87967	4.70078	P	PPLA4	BE		VLG	VBR	24	24062	101624		50	Europe/Brussels	2026-11-01
+8325112	Wavre	Wavre		50.71925	4.59262	A	ADM4	BE		WAL	WBR	25	25112	34396		50	Europe/Brussels	2026-11-01
+8425112	Wavre	Wavre		50.71925	4.59262	P	PPLA4	BE		WAL	WBR	25	25112	34396		50	Europe/Brussels	2026-11-01
+8331005	Brugge	Brugge		51.25	3.21667	A	ADM4	BE		VLG	VWV	31	31005	118325		50	Europe/Brussels	2026-11-01
+8431005	Brugge	Brugge		51.25	3.21667	P	PPLA4	BE		VLG	VWV	31	31005	118325		50	Europe/Brussels	2026-11-01
+8334022	Kortrijk	Kortrijk		50.82803	3.26487	A	ADM4	BE		VLG	VWV	34	34022	77109		50	Europe/Brussels	2026-11-01
+8434022	Kortrijk	Kortrijk		50.82803	3.26487	P	PPLA4	BE		VLG	VWV	34	34022	77109		50	Europe/Brussels	2026-11-01
+8334040	Waregem	Waregem		50.88106	3.40259	A	ADM4	BE		VLG	VWV	34	34040	38266		50	Europe/Brussels	2026-11-01
+8434040	Waregem	Waregem		50.88106	3.40259	P	PPLA4	BE		VLG	VWV	34	34040	38266		50	Europe/Brussels	2026-11-01
+8344021	Gent	Gent		51.07304	3.73664	A	ADM4	BE		VLG	VOV	44	44021	262219		50	Europe/Brussels	2026-11-01
+8444021	Gent	Gent		51.07304	3.73664	P	PPLA4	BE		VLG	VOV	44	44021	262219		50	Europe/Brussels	2026-11-01
+8352011	Charleroi	Charleroi		50.413	4.44654	A	ADM4	BE		WAL	WHT	52	52011	202267		50	Europe/Brussels	2026-11-01
+8452011	Charleroi	Charleroi		50.413	4.44654	P	PPLA4	BE		WAL	WHT	52	52011	202267		50	Europe/Brussels	2026-11-01
+8362063	Liège	Liège		50.62564	5.59837	A	ADM4	BE		WAL	WLG	62	62063	197327		50	Europe/Brussels	2026-11-01
+8462063	Liège	Liège		50.62564	5.59837	P	PPLA4	BE		WAL	WLG	62	62063	197327		50	Europe/Brussels	2026-11-01
+8371016	Genk	Genk		50.96619	5.49511	A	ADM4	BE		VLG	VLI	71	71016	66227		50	Europe/Brussels	2026-11-01
+8471016	Genk	Genk		50.96619	5.49511	P	PPLA4	BE		VLG	VLI	71	71016	66227		50	Europe/Brussels	2026-11-01
+8371072	Hasselt	Hasselt		50.91498	5.33249	A	ADM4	BE		VLG	VLI	71	71072	80000		50	Europe/Brussels	2026-11-01
+8471072	Hasselt	Hasselt		50.91498	5.33249	P	PPLA4	BE		VLG	VLI	71	71072	80000		50	Europe/Brussels	2026-11-01
+8381001	Arlon	Arlon		49.67728	5.79505	A	ADM4	BE		WAL	WLX	81	81001	29858		50	Europe/Brussels	2026-11-01
+8481001	Arlon	Arlon		49.67728	5.79505	P	PPLA4	BE		WAL	WLX	81	81001	29858		50	Europe/Brussels	2026-11-01
+8382039	Bastogne	Bastogne		50.03219	5.7216	A	ADM4	BE		WAL	WLX	82	82039	15894		50	Europe/Brussels	2026-11-01
+8482039	Bastogne	Bastogne		50.03219	5.7216	P	PPLA4	BE		WAL	WLX	82	82039	15894		50	Europe/Brussels	2026-11-01
+8392094	Namur	Namur		50.46821	4.86729	A	ADM4	BE		WAL	WNA	92	92094	110779		50	Europe/Brussels	2026-11-01
+8492094	Namur	Namur		50.46821	4.86729	P	PPLA4	BE		WAL	WNA	92	92094	110779		50	Europe/Brussels	2026-11-01
+8393088	Walcourt	Walcourt		50.2539	4.43521	A	ADM4	BE		WAL	WNA	93	93088	18430		50	Europe/Brussels	2026-11-01
+8493088	Walcourt	Walcourt		50.2539	4.43521	P	PPLA4	BE		WAL	WNA	93	93088	18430		50	Europe/Brussels	2026-11-01
+8321004	City of Brussels	City of Brussels		50.85115	4.34526	A	ADM4	BE		BRU	BRU	21	21004	181726		50	Europe/Brussels	2026-11-01
+8421004	Brussel	Brussel		50.85115	4.34526	P	PPLA4	BE		BRU	BRU	21	21004	181726		50	Europe/Brussels	2026-11-01
+8321009	Ixelles	Ixelles		50.82157	4.37389	A	ADM4	BE		BRU	BRU	21	21009	86876		50	Europe/Brussels	2026-11-01
+8421009	Ixelles	Ixelles		50.82157	4.37389	P	PPLA4	BE		BRU	BRU	21	21009	86876		50	Europe/Brussels	2026-11-01
+8363023	Eupen	Eupen		50.6283	6.0368	A	ADM4	BE		WAL	WLG	63	63023	19762		50	Europe/Brussels	2026-11-01
+8463023	Eupen	Eupen		50.6283	6.0368	P	PPLA4	BE		WAL	WLG	63	63023	19762		50	Europe/Brussels	2026-11-01
+850	Borgerhout	Borgerhout		51.20957	4.43539	P	PPL	BE		VLG	VAN	11	11002	10000		50	Europe/Brussels	2026-11-01
+851	Heule	Heule		50.83752	3.23818	P	PPL	BE		VLG	VWV	34	34022	10000		50	Europe/Brussels	2026-11-01
+852	Laeken	Laeken		50.87585	4.34844	P	PPL	BE		BRU	BRU	21	21004	10000		50	Europe/Brussels	2026-11-01
+853	Bertogne	Bertogne		50.08364	5.66689	P	PPL	BE		WAL	WLX	82	82039	10000		50	Europe/Brussels	2026-11-01

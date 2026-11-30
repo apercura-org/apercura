@@ -25,9 +25,11 @@ import type { CountryAdapter, CountryCode } from "./types";
 export { AT_STATES, austria, VIENNA_CODE } from "./at";
 export {
 	BE_BRUSSELS_MUNICIPALITIES,
+	BE_GERMAN_MUNICIPALITIES,
 	BE_PROVINCES,
 	BE_SCHEME_IDS,
 	belgium,
+	beMunicipalityName,
 	beProvinceOfGeonames,
 } from "./be";
 export {

@@ -18,7 +18,8 @@
  *   Swedish municipality by the locality's second-level code (Visby, Mölnlycke and Södermalm in
  *   Gotland, Härryda and Stockholm), a Finnish one by its third-level code (Ivalo in Inari), a
  *   Cypriot district by its first-level code (Famagusta, whose town is outside the areas the
- *   census covers, in the district of Αμμόχωστος).
+ *   census covers, in the district of Αμμόχωστος), a Belgian municipality by its fourth-level
+ *   code, Statbel's NIS code (Borgerhout in Antwerpen).
  *
  * A name several localities give to different places stays with the largest when it has ten
  * times the people of the next one (Södermalm, Stockholm's district, not the hamlet of
@@ -40,7 +41,7 @@ export type GeonamesMarket = {
 	byName?: boolean;
 	/** Else to the place of their administrative code at this level, of this kind. */
 	container?: {
-		admin: 1 | 2 | 3;
+		admin: 1 | 2 | 3 | 4;
 		kind: "department" | "commune";
 		/** GeoNames' code to the place's, when they differ (Cyprus's districts). */
 		codes?: Readonly<Record<string, string>>;
@@ -70,6 +71,9 @@ export const GEONAMES_MARKETS: Readonly<Record<string, GeonamesMarket>> = {
 	// A municipality's CBS code (`0363`) is the locality's second-level code: Scheveningen in Den
 	// Haag's ('s-Gravenhage), the Frisian names of Fryslân's towns (Ljouwert).
 	NL: { container: { admin: 2, kind: "commune" } },
+	// A municipality's NIS code (`11002`) is the locality's fourth-level code: Borgerhout in
+	// Antwerpen, Anvers and Antwerp for Antwerpen, Luik for Liège.
+	BE: { container: { admin: 4, kind: "commune" } },
 };
 
 /** How far a locality may be from the place whose name it bears (its centre). */
@@ -120,8 +124,8 @@ export type GeonamesLocality = {
 	name: string;
 	longitude: number;
 	latitude: number;
-	/** First- to third-level administrative codes. */
-	admin: [string, string, string];
+	/** First- to fourth-level administrative codes. */
+	admin: [string, string, string, string];
 	population: number;
 	/** Its name and alternate names, with their language (null: none given). */
 	names: { name: string; lang: string | null }[];
@@ -146,7 +150,7 @@ function isNameWorthKeeping(name: string): boolean {
 
 /**
  * The populated places of a country extract (`<CC>.txt`, tab-separated: 0 id, 1 name,
- * 4 latitude, 5 longitude, 6 class, 7 code, 8 country, 10–12 admin1–3, 14 population) that are
+ * 4 latitude, 5 longitude, 6 class, 7 code, 8 country, 10–13 admin1–4, 14 population) that are
  * a seat or have 500 inhabitants, with their alternate names (`alternatenames/<CC>.txt`: 1 id,
  * 2 language, 3 name, 7 historic) in `NAME_LANGUAGES`.
  */
@@ -174,7 +178,7 @@ export function parseGeonames(
 			name,
 			latitude,
 			longitude,
-			admin: [fields[10] ?? "", fields[11] ?? "", fields[12] ?? ""],
+			admin: [fields[10] ?? "", fields[11] ?? "", fields[12] ?? "", fields[13] ?? ""],
 			population,
 			names: [{ name, lang: null }],
 		});

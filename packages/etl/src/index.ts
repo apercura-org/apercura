@@ -20,6 +20,7 @@ export const COMMANDS = [
 	"etl:mt",
 	"etl:hr",
 	"etl:nl",
+	"etl:be",
 	"etl:places",
 	"etl:place-names",
 	"etl:outbox",
@@ -114,6 +115,12 @@ Commands:
                 1.0, one page per site, never a pharmacist) and hospital locations (RIVM,
                 VZinfo.nl), located at their BAG address (PDOK's location server, CC0
                 1.0, cached) and placed in CBS's municipalities, rebuild read models.
+  etl:be        Import Belgian places of care: Flanders' hospitals, psychiatric hospitals,
+                care homes, psychiatric care homes, mental-health centres and home nursing
+                services (Departement Zorg, Modellicentie voor gratis hergebruik, "Bron:
+                VAZG") and Wallonia's care homes (AViQ via ODWB, CC BY 4.0; directors' and
+                representatives' names never read), at the lists' points, placed in GeoNames'
+                municipalities, rebuild read models.
   etl:places    Import regions, departments, communes and arrondissements
                 (geo.api.gouv.fr), or with --country at the Austrian
                 Bundesländer and Gemeinden (Statistik Austria), or with --country gb
@@ -151,7 +158,9 @@ Commands:
                 once, then yearly.
                 boundaries, CC BY 4.0), or with --country nl the Dutch provinces and
                 municipalities (CBS's Gebieden in Nederland, CC BY 4.0; their centres from
-                PDOK's location server, CC0 1.0). Run once, then yearly.
+                PDOK's location server, CC0 1.0), or with --country be the Belgian
+                provinces, municipalities (NIS codes), localities and postcodes (GeoNames,
+                CC BY 4.0). Run once, then yearly.
   etl:place-names
                 Import the other names of a market's places from GeoNames (CC BY 4.0):
                 the localities inside its municipalities (Visby, Mölnlycke, Ivalo),
@@ -317,6 +326,15 @@ Flags (etl:nl):
                           server's answers) and, when the Netherlands has no places yet,
                           cbs-gebieden.json and pdok-gemeenten.json.
 
+Flags (etl:be):
+  --sources <ids>         Lists to import: vlaanderen, wallonie (default ETL_BE_SOURCES, else
+                          both).
+                          As for etl:at. A list that cannot be read or fails its checks is left
+                          out and keeps its rows (exit code 3). --source-dir reads
+                          vazg-zorgvoorzieningen.json, aviq-etablissements-aines.json and, when
+                          Belgium has no places yet, be-geonames.txt, be-postcodes.txt and
+                          be-places-state.json.
+
 Environment:
   DATABASE_URL_ETL (or DATABASE_URL), ETL_PROFESSIONS, ETL_ANS_URLS, ETL_AMELI_URL,
   ETL_FINESS_DATASET_URL, ETL_GEO_API_URL, ETL_GEOCODER_URL, ETL_SOURCE_DIR, ETL_WORK_DIR,
@@ -356,11 +374,15 @@ Environment:
   ETL_HR_SOURCES, ETL_HR_PAGE_URL, ETL_HR_GEONAMES_URL, ETL_HR_POSTCODES_URL, ETL_HR_SOURCE_DIR,
   ETL_NL_SOURCES, ETL_NL_APOTHEKEN_URL, ETL_NL_APOTHEKEN_PAGE_URL, ETL_NL_ZIEKENHUIZEN_URL,
   ETL_NL_PDOK_URL, ETL_NL_PLACES_TABLE, ETL_NL_SOURCE_DIR,
+  ETL_BE_SOURCES, ETL_BE_VLAANDEREN_URL, ETL_BE_WALLONIE_URL, ETL_BE_GEONAMES_URL,
+  ETL_BE_POSTCODES_URL, ETL_BE_SOURCE_DIR,
   APP_URL and REVALIDATE_SECRET (cache revalidation).`;
 
 export {
 	type AtOptions,
+	type BeOptions,
 	buildAtOptions,
+	buildBeOptions,
 	buildChOptions,
 	buildCyOptions,
 	buildCzOptions,
@@ -404,6 +426,7 @@ export {
 	type SiOptions,
 } from "./config";
 export { type AtRunOutcome, runAt } from "./run-at";
+export { type BeRunOutcome, runBe } from "./run-be";
 export { type ChRunOutcome, runCh } from "./run-ch";
 export { type CyRunOutcome, runCy } from "./run-cy";
 export { type CzRunOutcome, runCz } from "./run-cz";
