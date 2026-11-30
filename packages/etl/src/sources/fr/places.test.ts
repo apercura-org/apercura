@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPlaceRows, type PlaceSources } from "./places";
+import { buildPlaceRows, formerCommuneTargets, type PlaceSources } from "./places";
 
 const sources: PlaceSources = {
 	regions: [{ code: "11", nom: "Île-de-France" }],
@@ -120,5 +120,33 @@ describe("buildPlaceRows", () => {
 			slug: "paris-nouveau",
 			previous_slug: "paris",
 		});
+	});
+});
+
+describe("formerCommuneTargets", () => {
+	it("maps a commune déléguée or associée to the commune that absorbed it (#261)", () => {
+		const targets = formerCommuneTargets([
+			{
+				nom: "Saint-Martin-des-Champs",
+				code: "50516",
+				type: "commune-deleguee",
+				chefLieu: "50025",
+			},
+			{ nom: "Saint-Pol-sur-Mer", code: "59540", type: "commune-associee", chefLieu: "59183" },
+		]);
+		expect(Object.fromEntries(targets)).toEqual({ "50516": "50025", "59540": "59183" });
+	});
+
+	it("leaves out a déléguée bearing its own commune's code, a missing chef-lieu and a conflict", () => {
+		const targets = formerCommuneTargets([
+			{ nom: "Annecy", code: "74010", type: "commune-deleguee", chefLieu: "74010" },
+			{ nom: "Sans chef-lieu", code: "01001", type: "commune-deleguee", chefLieu: null },
+			{ nom: "Deux fois", code: "02002", type: "commune-deleguee", chefLieu: "02100" },
+			{ nom: "Deux fois", code: "02002", type: "commune-associee", chefLieu: "02200" },
+			{ nom: "Deux fois", code: "02002", type: "commune-deleguee", chefLieu: "02100" },
+			{ nom: "Seynod", code: "74268", type: "commune-deleguee", chefLieu: "74010" },
+			{ nom: "Seynod", code: "74268", type: "commune-deleguee", chefLieu: "74010" },
+		]);
+		expect(Object.fromEntries(targets)).toEqual({ "74268": "74010" });
 	});
 });

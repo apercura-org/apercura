@@ -29,7 +29,13 @@ import type { SuppressedLinesSummary } from "../src/suppressions";
 
 const url = process.env.ETL_TEST_DATABASE_URL;
 const FIXTURES = join(import.meta.dirname, "..", "fixtures", "fr");
-const PLACE_FILES = ["regions.json", "departements.json", "communes.json", "arrondissements.json"];
+const PLACE_FILES = [
+	"regions.json",
+	"departements.json",
+	"communes.json",
+	"arrondissements.json",
+	"communes-deleguees.json",
+];
 
 function fixtureDir(people: Person[] = PEOPLE): string {
 	const dir = mkdtempSync(join(tmpdir(), "apercura-etl-test-"));
@@ -249,6 +255,14 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 			WHERE s.source_key IN ('R10999999000003', 'R10999999000004') ORDER BY s.source_key
 		`;
 		expect(places.map((row) => row.code)).toEqual(["75106", "75112"]);
+		// A structure filed under a former commune's code, with a postcode no commune has, is
+		// placed in the commune that absorbed it (#261).
+		const [former] = await sql<{ code: string }[]>`
+			SELECT pl.code FROM directory.sites s JOIN directory.places pl ON pl.id = s.place_id
+			WHERE s.source_key = 'R10999999000010'
+		`;
+		expect(former?.code).toBe("69029");
+		expect((outcome.stats.structures as { formerCommunes: number }).formerCommunes).toBe(1);
 		// The registry's "ChloE" regains the accent of the practitioner's first name.
 		const [site] = await sql<{ name: string }[]>`
 			SELECT name FROM directory.sites WHERE source_key = 'R10999999000004'

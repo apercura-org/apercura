@@ -173,7 +173,8 @@ export async function syncTaxonomy(tx: TransactionSql): Promise<void> {
  */
 export async function stageSites(
 	tx: TransactionSql,
-): Promise<{ structures: number; resolved: number }> {
+	formerCommunes: ReadonlyMap<string, string> = new Map(),
+): Promise<{ structures: number; resolved: number; formerCommunes: number }> {
 	await tx`
 		CREATE TEMP TABLE run_rpps ON COMMIT DROP AS
 		SELECT DISTINCT rpps FROM directory.stg_ans_activities
@@ -201,6 +202,21 @@ export async function stageSites(
 		WHERE p.country = 'FR' AND p.kind IN ('commune', 'arrondissement') AND p.code = rs.commune_code
 			AND p.removed_at IS NULL
 	`;
+	// 1b. The code of a former commune (déléguée or associée): the commune that absorbed
+	//     it. The registry keeps these codes for years after a merger, and their postcode
+	//     is often shared by several communes, so step 3 cannot place them (#261).
+	let formerResolved = 0;
+	if (formerCommunes.size > 0) {
+		const pairs = [...formerCommunes].map(([code, target]) => ({ code, target }));
+		const updated = await tx`
+			UPDATE run_sites rs SET place_id = p.id
+			FROM jsonb_to_recordset(${JSON.stringify(pairs)}::text::jsonb) AS f (code text, target text)
+			JOIN directory.places p ON p.country = 'FR' AND p.kind = 'commune' AND p.code = f.target
+				AND p.removed_at IS NULL
+			WHERE rs.place_id IS NULL AND rs.commune_code = f.code
+		`;
+		formerResolved = updated.count;
+	}
 	// 2. A whole PLM city (75056, 69123, 13055): its arrondissement by postcode.
 	await tx`
 		UPDATE run_sites rs SET place_id = x.child_id
@@ -241,7 +257,7 @@ export async function stageSites(
 	const [counts] = await tx<{ structures: number; resolved: number }[]>`
 		SELECT count(*)::integer AS structures, count(place_id)::integer AS resolved FROM run_sites
 	`;
-	return counts ?? { structures: 0, resolved: 0 };
+	return { ...(counts ?? { structures: 0, resolved: 0 }), formerCommunes: formerResolved };
 }
 
 /**

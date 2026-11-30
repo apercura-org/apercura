@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "Das offene Verzeichnis und das kostenlose Buchungstool für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegekräfte in Frankreich.",
 		"proTitle": "Ihre Seite existiert bereits · Apercura",
-		"proDescription": "Sachliche Seiten für alle in Frankreich registrierten Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegekräfte. Beanspruchen Sie Ihre kostenlos.",
+		"proDescription": "Sachliche Seiten für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegekräfte, die das Register einem Behandlungsort in Frankreich zuordnet.",
 		"searchTitle": "Suche · Apercura",
 		"galleryTitle": "Komponentengalerie · Apercura",
 		"homeTitle": "Apercura · Das offene Verzeichnis der Gesundheitsfachkräfte"
@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Finden Sie eine Gesundheitsfachkraft in Frankreich",
-		"hook": "Alle Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegekräfte haben bereits eine eigene Seite.",
+		"hook": "Alle Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegekräfte, die das Register einem Behandlungsort zuordnet, haben bereits eine eigene Seite.",
 		"figure": "{count, plural, one {# Eintrag, kostenlos für alle.} other {# Einträge, kostenlos für alle.}}",
 		"quickAccess": "Schnellzugriff",
 		"specimen": {
@@ -159,7 +159,7 @@
 		},
 		"registry": {
 			"heading": "Aus dem nationalen Register erstellt",
-			"intro": "Jede Seite basiert auf dem öffentlichen Register der Gesundheitsberufe. Niemand zahlt für einen Eintrag, und niemand wird ausgelassen.",
+			"intro": "Jede Seite basiert auf dem öffentlichen Register der Gesundheitsberufe, und niemand zahlt für einen Eintrag. Ärzte, die das Register keinem Behandlungsort zuordnet (Praxisvertretungen, Betriebsärzte, Vertrauensärzte der Krankenversicherung …), haben keine Seite: Das Verzeichnis zählt daher weniger als die nationale Statistik.",
 			"doctors": "Ärzte",
 			"dentists": "Zahnärzte",
 			"midwives": "Hebammen",
@@ -214,7 +214,7 @@
 	},
 	"ProPage": {
 		"title": "Ihre Seite existiert bereits.",
-		"lead": "Apercura veröffentlicht sachliche Seiten für alle in Frankreich registrierten Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegekräfte, erstellt aus öffentlichen Daten. Finden Sie Ihre Seite, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
+		"lead": "Apercura veröffentlicht sachliche Seiten für alle Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegekräfte, die das nationale Register einem Behandlungsort in Frankreich zuordnet, erstellt aus öffentlichen Daten. Finden Sie Ihre Seite, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
 		"search": {
 			"label": "Ihre Seite finden",
 			"field": "Name oder RPPS-Nummer",
@@ -795,14 +795,14 @@
 	},
 	"AboutPage": {
 		"metaTitle": "Über uns · Apercura",
-		"metaDescription": "Kostenlose, sachliche Seiten für die Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegefachkräfte in Frankreich, erstellt aus offenen Daten.",
+		"metaDescription": "Kostenlose, sachliche Seiten für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegefachkräfte an einem Behandlungsort in Frankreich, aus offenen Daten.",
 		"title": "Über Apercura",
 		"lead": "Ein offenes Verzeichnis der Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegefachkräfte in Frankreich und ein kostenloses Buchungstool für alle, die eines möchten.",
 		"sections": {
 			"what": {
 				"heading": "Was Apercura macht",
 				"body": [
-					"Apercura veröffentlicht eine Seite für alle in Frankreich registrierten Ärzte, Zahnärzte und Hebammen, erstellt aus dem nationalen Register der Gesundheitsberufe und weiteren öffentlichen offenen Daten.",
+					"Apercura veröffentlicht eine Seite für alle Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegefachkräfte, die das nationale Register der Gesundheitsberufe einer Praxis, einem Gesundheitszentrum oder einem Krankenhaus zuordnet, erstellt aus diesem Register und weiteren öffentlichen offenen Daten. Die Datenseite nennt, wer keine Seite hat.",
 					"Patienten finden jede Gesundheitsfachkraft, nicht nur diejenigen, die eine Plattform bezahlen. Gesundheitsfachkräfte können ihre Seite kostenlos beanspruchen, prüfen und vervollständigen. Die kostenlose Online-Terminbuchung ohne Patientenkonto wird später geöffnet."
 				]
 			},
@@ -973,6 +973,7 @@
 			"heading": "Welche Gesundheitsfachkräfte eine Seite haben",
 			"body": [
 				"Eine Gesundheitsfachkraft hat eine öffentliche Seite, wenn das Register sie mit mindestens einer für Patienten zugänglichen Tätigkeit (einer Praxis, einem Gesundheitszentrum oder einem Krankenhaus) an einer Adresse führt. Personen ohne festen Praxisort behalten einen Eintrag, den sie beanspruchen können, aber keine öffentliche Seite.",
+				"Daher haben keine öffentliche Seite: Eingetragene ohne gemeldete Tätigkeit (meist im Ruhestand), Praxisvertretungen und andere, die das Register keinem Ort zuordnet, sowie alle, die nur fern von vor Ort behandelten Patienten arbeiten: Arbeitsmedizin, Schulmedizin, Krankenversicherung, Behörden, Einrichtungen für ältere oder behinderte Menschen, Telekonsultation, Sanitätsdienst der Streitkräfte. Deshalb zählt das Verzeichnis weniger Ärzte als die Statistik der DREES, die Praxisvertretungen und diese Tätigkeiten einschließt.",
 				"Die Seiten zeigen nur Fakten in neutraler Reihenfolge: Es gibt keine Bewertungen, keine Rezensionen und kein bezahltes Ranking."
 			]
 		},

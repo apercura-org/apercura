@@ -8,7 +8,9 @@
  * real registry rows. Run with `bun run --cwd packages/etl fixtures`.
  *
  * The place files (communes, departments…) are a subset of the public
- * geo.api.gouv.fr data and are not generated.
+ * geo.api.gouv.fr data and are not generated; `communes-deleguees.json` adds
+ * one fictitious former commune (69999, absorbed by Bron) for
+ * `cabinetFormerCommune`.
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -288,6 +290,20 @@ const S: Record<string, Structure> = {
 		communeLabel: "Paris 15e  Arrondissement",
 		phone: "0199000109",
 	},
+	// Filed under the code of a former commune (a commune déléguée of Bron in
+	// `communes-deleguees.json`) with a postcode no commune has: placed in Bron.
+	cabinetFormerCommune: {
+		id: "R10999999000010",
+		name: "CABINET MEDICAL DE L'ANCIENNE COMMUNE",
+		number: "2",
+		typeCode: "R",
+		typeLabel: "Rue",
+		street: "DE LA FUSION",
+		postcode: "69990",
+		commune: "69999",
+		communeLabel: "Ancienne-Commune-Fictive",
+		phone: "0199000110",
+	},
 	entreprise: {
 		id: "R10999999000008",
 		name: "ENTREPRISE FICTIVE SA",
@@ -466,7 +482,10 @@ export const CASES: Person[] = [
 		last: "MODELE",
 		first: "JULIE",
 		profession: "10",
-		activities: [office(S.cabinetReunion as Structure, "SM53")],
+		activities: [
+			office(S.cabinetReunion as Structure, "SM53"),
+			office(S.cabinetFormerCommune as Structure, "SM53"),
+		],
 	},
 	// Homonyms in the same commune with the same specialty: Ameli must not match them.
 	{

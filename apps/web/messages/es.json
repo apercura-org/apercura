@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "El directorio abierto y la herramienta de reserva gratuita para los médicos, dentistas, matronas y enfermeros autónomos de Francia.",
 		"proTitle": "Su página ya existe · Apercura",
-		"proDescription": "Una página factual para cada médico, dentista, matrona y enfermero autónomo registrado en Francia. Encuentre la suya y reclámela gratuitamente.",
+		"proDescription": "Una página factual para cada médico, dentista, matrona y enfermero autónomo vinculado por el registro a un lugar de atención en Francia. Reclame la suya.",
 		"searchTitle": "Búsqueda · Apercura",
 		"galleryTitle": "Galería de componentes · Apercura",
 		"homeTitle": "Apercura · El directorio abierto de profesionales sanitarios"
@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Encuentre un profesional sanitario en Francia",
-		"hook": "Cada médico, dentista, matrona y enfermero autónomo ya tiene su página.",
+		"hook": "Cada médico, dentista, matrona y enfermero autónomo que el registro vincula a un lugar de atención ya tiene su página.",
 		"figure": "{count, plural, one {# ficha, gratuita para todos.} many {# de fichas, gratuitas para todos.} other {# fichas, gratuitas para todos.}}",
 		"quickAccess": "Acceso rápido",
 		"specimen": {
@@ -159,7 +159,7 @@
 		},
 		"registry": {
 			"heading": "Creada a partir del registro nacional",
-			"intro": "Cada página parte del registro público de profesionales sanitarios. Nadie paga por figurar y nadie queda excluido.",
+			"intro": "Cada página parte del registro público de profesionales sanitarios, y nadie paga por figurar. Los médicos que el registro no vincula a ningún lugar de atención (sustitutos, médicos del trabajo, médicos asesores del seguro de enfermedad…) no tienen página, por lo que el directorio cuenta menos que las estadísticas nacionales.",
 			"doctors": "Médicos",
 			"dentists": "Dentistas",
 			"midwives": "Matronas",
@@ -214,7 +214,7 @@
 	},
 	"ProPage": {
 		"title": "Su página ya existe.",
-		"lead": "Apercura publica una página factual para cada médico, dentista, matrona y enfermero autónomo registrado en Francia, creada a partir de datos públicos. Encuentre la suya, reclámela gratuitamente y complétela.",
+		"lead": "Apercura publica una página factual para cada médico, dentista, matrona y enfermero autónomo que el registro nacional vincula a un lugar de atención en Francia, creada a partir de datos públicos. Encuentre la suya, reclámela gratuitamente y complétela.",
 		"search": {
 			"label": "Encontrar su página",
 			"field": "Nombre o número RPPS",
@@ -795,14 +795,14 @@
 	},
 	"AboutPage": {
 		"metaTitle": "Acerca de · Apercura",
-		"metaDescription": "Apercura publica una página gratuita y factual para cada médico, dentista, matrona y enfermero liberal de Francia, a partir de datos abiertos.",
+		"metaDescription": "Una página gratuita y factual para cada médico, dentista, matrona y enfermero liberal vinculado a un lugar de atención en Francia, con datos abiertos.",
 		"title": "Acerca de Apercura",
 		"lead": "Un directorio abierto de los médicos, dentistas, matronas y enfermeros liberales de Francia y una herramienta de reserva gratuita para quienes la quieran.",
 		"sections": {
 			"what": {
 				"heading": "Qué hace Apercura",
 				"body": [
-					"Apercura publica una página para cada médico, dentista y matrona registrados en Francia, creada a partir del registro nacional de profesionales sanitarios y de otros datos públicos abiertos.",
+					"Apercura publica una página para cada médico, dentista, matrona y enfermero liberal que el registro nacional de profesionales sanitarios vincula a una consulta, un centro de salud o un hospital, creada a partir de ese registro y de otros datos públicos abiertos. La página de datos indica quién no la tiene.",
 					"Los pacientes encuentran a cualquier profesional sanitario, no solo a los que pagan una plataforma. Los profesionales pueden reclamar su página gratuitamente, comprobarla y completarla. Más adelante se abrirá la reserva en línea gratuita, sin cuenta de paciente."
 				]
 			},
@@ -973,6 +973,7 @@
 			"heading": "Qué profesionales sanitarios tienen una página",
 			"body": [
 				"Un profesional sanitario tiene una página pública cuando el registro lo incluye con al menos una actividad abierta a los pacientes (una consulta, un centro de salud o un hospital) en una dirección. Las personas sin un lugar de ejercicio fijo conservan una ficha que pueden reclamar, pero no tienen página pública.",
+				"Así, no tienen página pública: los inscritos sin actividad declarada (sobre todo jubilados), los sustitutos y demás profesionales que el registro no vincula a ningún lugar, y quienes solo trabajan lejos de pacientes atendidos en el lugar: salud laboral, medicina escolar, seguro de enfermedad, administraciones, centros para personas mayores o con discapacidad, teleconsulta, servicio de salud de las fuerzas armadas. Por eso el directorio cuenta menos médicos que las estadísticas de la DREES, que incluyen a los sustitutos y estas actividades.",
 				"Las páginas solo muestran datos, en un orden neutro: no hay valoraciones, ni opiniones, ni posicionamiento de pago."
 			]
 		},

@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "L’annuaire ouvert et l’outil de prise de rendez-vous gratuit des médecins, dentistes, sages-femmes et infirmiers libéraux de France.",
 		"proTitle": "Votre page existe déjà · Apercura",
-		"proDescription": "Une page factuelle pour chaque médecin, dentiste, sage-femme et infirmier libéral inscrit en France. Retrouvez la vôtre et réclamez-la gratuitement.",
+		"proDescription": "Une page factuelle pour chaque médecin, dentiste, sage-femme et infirmier libéral que le registre rattache à un lieu de soins en France. Réclamez la vôtre.",
 		"searchTitle": "Recherche · Apercura",
 		"galleryTitle": "Galerie des composants · Apercura",
 		"homeTitle": "Apercura · L’annuaire ouvert des professionnels de santé"
@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Trouvez un professionnel de santé en France",
-		"hook": "Chaque médecin, dentiste, sage-femme et infirmier libéral a déjà sa page.",
+		"hook": "Chaque médecin, dentiste, sage-femme et infirmier libéral que le registre rattache à un lieu de soins a déjà sa page.",
 		"figure": "{count, plural, one {# fiche, gratuite pour tous.} many {# de fiches, gratuites pour tous.} other {# fiches, gratuites pour tous.}}",
 		"quickAccess": "Accès rapide",
 		"specimen": {
@@ -159,7 +159,7 @@
 		},
 		"registry": {
 			"heading": "Construit à partir du registre national",
-			"intro": "Chaque page part du registre public des professionnels de santé. Personne ne paie pour y figurer, personne n’en est exclu.",
+			"intro": "Chaque page part du registre public des professionnels de santé, et personne ne paie pour y figurer. Les médecins que le registre ne rattache à aucun lieu de soins (remplaçants, médecins du travail, médecins-conseils…) n’ont pas de page : l’annuaire en compte donc moins que les statistiques nationales.",
 			"doctors": "Médecins",
 			"dentists": "Chirurgiens-dentistes",
 			"midwives": "Sages-femmes",
@@ -214,7 +214,7 @@
 	},
 	"ProPage": {
 		"title": "Votre page existe déjà.",
-		"lead": "Apercura publie une page factuelle pour chaque médecin, chirurgien-dentiste, sage-femme et infirmier libéral inscrit en France, à partir des données publiques. Retrouvez la vôtre, réclamez-la gratuitement et complétez-la.",
+		"lead": "Apercura publie une page factuelle pour chaque médecin, chirurgien-dentiste, sage-femme et infirmier libéral que le registre national rattache à un lieu de soins en France, à partir des données publiques. Retrouvez la vôtre, réclamez-la gratuitement et complétez-la.",
 		"search": {
 			"label": "Retrouver votre page",
 			"field": "Nom ou numéro RPPS",
@@ -795,14 +795,14 @@
 	},
 	"AboutPage": {
 		"metaTitle": "À propos · Apercura",
-		"metaDescription": "Apercura publie une page gratuite et factuelle pour chaque médecin, dentiste, sage-femme et infirmier libéral de France, à partir de données ouvertes.",
+		"metaDescription": "Une page factuelle, issue de données ouvertes, pour chaque médecin, dentiste, sage-femme et infirmier libéral rattaché à un lieu de soins en France.",
 		"title": "À propos d’Apercura",
 		"lead": "Un annuaire ouvert des médecins, chirurgiens-dentistes, sages-femmes et infirmiers libéraux de France, et un outil de rendez-vous gratuit pour ceux qui le souhaitent.",
 		"sections": {
 			"what": {
 				"heading": "Ce que fait Apercura",
 				"body": [
-					"Apercura publie une page pour chaque médecin, chirurgien-dentiste et sage-femme inscrit en France, à partir du registre national des professionnels de santé et d’autres données publiques ouvertes.",
+					"Apercura publie une page pour chaque médecin, chirurgien-dentiste, sage-femme et infirmier libéral que le registre national des professionnels de santé rattache à un cabinet, un centre de santé ou un hôpital, à partir de ce registre et d’autres données publiques ouvertes. La page des données précise qui n’en a pas.",
 					"Les patients trouvent n’importe quel professionnel, pas seulement ceux qui paient une plateforme. Les professionnels peuvent revendiquer leur page gratuitement, la vérifier et la compléter. La prise de rendez-vous en ligne, gratuite et sans compte patient, ouvrira plus tard."
 				]
 			},
@@ -973,6 +973,7 @@
 			"heading": "Quels professionnels ont une page",
 			"body": [
 				"Un professionnel a une page publique quand le registre le mentionne avec au moins une activité ouverte aux patients (cabinet, centre de santé ou hôpital) à une adresse. Les personnes sans lieu d’exercice fixe gardent une fiche qu’elles peuvent revendiquer, mais pas de page publique.",
+				"N’ont donc pas de page publique : les inscrits sans activité déclarée (des retraités pour la plupart), les remplaçants et les autres professionnels que le registre ne rattache à aucun lieu, et ceux qui n’exercent qu’en dehors des soins aux patients reçus sur place : santé au travail, médecine scolaire, Assurance Maladie, administrations, établissements pour personnes âgées ou handicapées, téléconsultation, Service de santé des armées. C’est pourquoi l’annuaire compte moins de médecins que les statistiques de la DREES, qui incluent les remplaçants et ces activités.",
 				"Les pages ne montrent que des faits, dans un ordre neutre : ni note, ni avis, ni classement payant."
 			]
 		},

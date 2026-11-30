@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "The open directory and free booking tool for doctors, dentists, midwives and self-employed nurses in France.",
 		"proTitle": "Your page already exists · Apercura",
-		"proDescription": "Apercura publishes a factual page for every doctor, dentist, midwife and self-employed nurse registered in France. Find yours and claim it for free.",
+		"proDescription": "A factual page for every doctor, dentist, midwife and self-employed nurse the register attaches to a place of care in France. Claim yours for free.",
 		"searchTitle": "Search · Apercura",
 		"galleryTitle": "Component gallery · Apercura",
 		"homeTitle": "Apercura · The open directory of health practitioners"
@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Find a health practitioner in France",
-		"hook": "Every doctor, dentist, midwife and self-employed nurse already has a page.",
+		"hook": "Every doctor, dentist, midwife and self-employed nurse the register attaches to a place of care already has a page.",
 		"figure": "{count, plural, one {# page, free for everyone.} other {# pages, free for everyone.}}",
 		"quickAccess": "Quick access",
 		"specimen": {
@@ -159,7 +159,7 @@
 		},
 		"registry": {
 			"heading": "Built from the national register",
-			"intro": "Each page starts from the public register of health professionals. Nobody pays to be listed, and nobody is left out.",
+			"intro": "Each page starts from the public register of health professionals, and nobody pays to be listed. Doctors the register attaches to no place of care (locums, occupational doctors, health insurance medical advisers…) have no page, so the directory counts fewer than the national statistics.",
 			"doctors": "Doctors",
 			"dentists": "Dentists",
 			"midwives": "Midwives",
@@ -214,7 +214,7 @@
 	},
 	"ProPage": {
 		"title": "Your page already exists.",
-		"lead": "Apercura publishes a factual page for every doctor, dentist, midwife and self-employed nurse registered in France, built from public data. Find yours, claim it for free and complete it.",
+		"lead": "Apercura publishes a factual page for every doctor, dentist, midwife and self-employed nurse the national register attaches to a place of care in France, built from public data. Find yours, claim it for free and complete it.",
 		"search": {
 			"label": "Find your page",
 			"field": "Name or RPPS number",
@@ -795,14 +795,14 @@
 	},
 	"AboutPage": {
 		"metaTitle": "About · Apercura",
-		"metaDescription": "Apercura publishes a free, factual page for every doctor, dentist, midwife and self-employed nurse registered in France, built from public open data.",
+		"metaDescription": "A free, factual page for every doctor, dentist, midwife and self-employed nurse attached to a place of care in France, built from public open data.",
 		"title": "About Apercura",
 		"lead": "An open directory of the doctors, dentists, midwives and self-employed nurses of France, and a free booking tool for those who want one.",
 		"sections": {
 			"what": {
 				"heading": "What Apercura does",
 				"body": [
-					"Apercura publishes a page for every doctor, dentist and midwife registered in France, built from the national register of health professionals and other public open data.",
+					"Apercura publishes a page for every doctor, dentist, midwife and self-employed nurse the national register of health professionals attaches to a practice, a health centre or a hospital, built from that register and other public open data. The data page says who has none.",
 					"Patients find any practitioner, not only those who pay a platform. Practitioners can claim their page for free, check it and complete it. Free online booking, without a patient account, will open later."
 				]
 			},
@@ -973,6 +973,7 @@
 			"heading": "Which practitioners have a page",
 			"body": [
 				"A practitioner has a public page when the register lists them with at least one activity open to patients (a practice, a health centre or a hospital) at an address. People without a fixed place of practice keep a record they can claim, but no public page.",
+				"So these have no public page: people registered without a declared activity (retired practitioners, mostly), locums and others the register attaches to no place, and those who only work away from patients seen on site: occupational health, school medicine, the health insurance, public administrations, homes for older or disabled people, teleconsultation companies, the armed forces' health service. This is why the directory counts fewer doctors than the DREES statistics, which include locums and these activities.",
 				"Pages show facts only, in a neutral order: there are no ratings, no reviews and no paid ranking."
 			]
 		},
