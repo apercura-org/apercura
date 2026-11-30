@@ -145,6 +145,41 @@ export const placeLookup = directory.table(
 	],
 );
 
+/**
+ * The other names a place goes by, which "Où ?" finds it by when no place of its market bears
+ * the name: the other official language's name of a municipality (Statistics Finland's Swedish
+ * names: `Vasa`, `Helsingfors`), the localities inside a town (Ireland's gazetteer: `Tallaght`
+ * in Dublin) or a municipality (GeoNames: `Visby` in Gotland, `Ivalo` in Inari), exonyms
+ * (`Famagusta`) and names in other scripts (`Нарва`, `Рига`). Each source writes its own rows
+ * only (`source`), so a places import never removes another source's names; a removed place
+ * keeps its rows and is not found. Matched by `name_key` (`directory.place_name_key`, 0040).
+ */
+export const placeNames = directory.table(
+	"place_names",
+	{
+		id: integer().primaryKey().generatedAlwaysAsIdentity(),
+		placeId: integer()
+			.notNull()
+			.references(() => places.id, { onDelete: "cascade" }),
+		/** Market of the place. */
+		country: text().notNull(),
+		/** The name as its source writes it (`Mölnlycke`, `Нарва`). */
+		name: text().notNull(),
+		/** The name as it is matched: `directory.place_name_key(name)`. */
+		nameKey: text().notNull().generatedAlwaysAs(sql`directory.place_name_key(name)`),
+		/** Who gave the name: `ie-gazetteer`, `fi-tilastokeskus`, `geonames`. */
+		source: text().notNull(),
+		/** ISO 639 language of the name, when its source gives one. */
+		lang: text(),
+		createdAt: createdAt(),
+	},
+	(table) => [
+		uniqueIndex("place_names_uq").on(table.placeId, table.source, table.name),
+		index("place_names_key_idx").on(table.country, table.nameKey),
+		index("place_names_source_idx").on(table.country, table.source),
+	],
+);
+
 // ---------------------------------------------------------------------------
 // Practitioners
 // ---------------------------------------------------------------------------

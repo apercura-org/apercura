@@ -61,6 +61,10 @@ Usage: apercura <command> [arguments]
                          regions, municipalities, towns and parishes; --country se: the Swedish
                          counties and municipalities; --country mt: the Maltese regions,
                          districts and localities)
+  etl:place-names [flags]
+                         Import the other names of a market's places from GeoNames (CC BY
+                         4.0), which the search finds them by: --country se, fi, ee, lv, lt
+                         or cy (several, comma separated), after the market's places
   etl:outbox             Send the pending cache tags to the app
   scheduler              Run jobs:tick and the cache warm-up every 5 minutes and the open data
                          imports (supercronic)
@@ -119,7 +123,7 @@ jobs | jobs:tick)
 	jobs_database_url
 	exec bun /app/cli/jobs.js "$@"
 	;;
-etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:places | etl:outbox)
+etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:places | etl:place-names | etl:outbox)
 	# The import only uses APP_URL to send cache tags to the app: inside a private network it
 	# can reach it directly (INTERNAL_APP_URL, e.g. http://app:3000) instead of the public URL.
 	if [ -n "${INTERNAL_APP_URL:-}" ]; then

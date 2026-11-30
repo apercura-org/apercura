@@ -25,6 +25,7 @@ import { slugify } from "@apercura/core";
 import { FI_PLACES_YEAR } from "@apercura/core/country";
 import type { Sql, TransactionSql } from "../../lib/db";
 import { downloadFile } from "../../lib/files";
+import { type PlaceNameRow, type PlaceNamesStats, writePlaceNames } from "../../lib/place-names";
 import { type ExistingPlace, type PlaceRow, type PlacesStats, writePlaces } from "../../lib/places";
 import type { ShpRing } from "../../lib/shapefile";
 import { interiorPoint } from "../it/places";
@@ -272,13 +273,34 @@ export function buildFiPlaceRows(sources: FiPlaceSources, existing: ExistingPlac
 	return rows;
 }
 
-/** Upserts Finland's places (country `FI`); no other market's are read or touched. */
+/**
+ * The municipalities' Swedish names where they differ from the Finnish ones (`Vasa` for Vaasa,
+ * `Helsingfors`, `Åbo`, `Mariehamn` for Maarianhamina), which "Où ?" finds them by
+ * (`directory.place_names`, source `fi-places`).
+ */
+export function fiPlaceNameRows(sources: Pick<FiPlaceSources, "municipalities">): PlaceNameRow[] {
+	return sources.municipalities
+		.filter((item) => item.nameSv && item.nameSv !== item.name)
+		.map((item) => ({ kind: "commune" as const, code: item.code, name: item.nameSv, lang: "sv" }));
+}
+
+/**
+ * Upserts Finland's places (country `FI`) and their Swedish names; no other market's are read or
+ * touched.
+ */
 export async function importFiPlaces(
 	sql: Sql,
 	sources: FiPlaceSources,
 	runId: number,
 	log: (message: string) => void = () => {},
-): Promise<PlacesStats & { located: number; year: number | null; expectedYear: number }> {
+): Promise<
+	PlacesStats & {
+		located: number;
+		year: number | null;
+		expectedYear: number;
+		names: PlaceNamesStats;
+	}
+> {
 	if (sources.year !== FI_PLACES_YEAR) {
 		log(
 			`fi places: the statistical areas are of ${sources.year ?? "an unknown year"}, the credit says ${FI_PLACES_YEAR}: raise FI_PLACES_YEAR (packages/core/src/country/fi.ts)`,
@@ -295,8 +317,10 @@ export async function importFiPlaces(
 			arrondissements: 0,
 		},
 	);
+	const names = await writePlaceNames(sql, "FI", "fi-places", fiPlaceNameRows(sources));
 	return {
 		...stats,
+		names,
 		located: sources.municipalities.filter((item) => item.longitude !== null).length,
 		year: sources.year,
 		expectedYear: FI_PLACES_YEAR,

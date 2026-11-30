@@ -76,6 +76,8 @@ const cityPlace = (city: City, index: number): PlaceSuggestion => ({
 	departmentCode: null,
 	departmentName: null,
 	departmentSlug: city.departmentSlug,
+	regionCode: null,
+	alias: null,
 	population: city.population?.[0] ?? null,
 });
 
@@ -88,6 +90,8 @@ const villagePlace = (city: City, index: number): PlaceSuggestion => ({
 	departmentCode: null,
 	departmentName: null,
 	departmentSlug: "elsewhere",
+	regionCode: null,
+	alias: null,
 	population: city.population?.[1] ?? null,
 });
 

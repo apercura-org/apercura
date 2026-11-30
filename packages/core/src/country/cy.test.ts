@@ -47,7 +47,9 @@ describe("the Cypriot adapter", () => {
 			expect(registry.licence).toBe("Creative Commons Attribution 4.0 International (CC BY 4.0)");
 			expect(registry.licenceUrl).toMatch(/^https:\/\/creativecommons\.org\/licenses\/by\/4\.0/);
 			expect(registry.attribution).toMatch(/CC BY 4\.0/);
-			expect(registry.url).toMatch(/^https:\/\/www\.data\.gov\.cy\/el\/dataset\//);
+			if (registry.id !== "geonames") {
+				expect(registry.url).toMatch(/^https:\/\/www\.data\.gov\.cy\/el\/dataset\//);
+			}
 		}
 		expect(cyprus.registries.map((registry) => registry.id)).toEqual([
 			"cy-farmakeia",
@@ -55,6 +57,7 @@ describe("the Cypriot adapter", () => {
 			"cy-kentra-ygeias",
 			"cy-tk",
 			"cy-apografi",
+			"geonames",
 		]);
 		// The lists the pages are built from say they were changed, as CC BY 4.0 asks.
 		expect(cyprus.registries.find((r) => r.id === "cy-farmakeia")?.attribution).toBe(

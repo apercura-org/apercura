@@ -41,11 +41,12 @@ const MEDRE_DATASET =
 	estonia.registries.find((source) => source.id === "ee-medre")?.url ?? CC_BY_NC_SA_3_LEGALCODE;
 
 /** The licence of each Estonian source, as the data page names it. */
-const LICENCE_OF: Readonly<Record<string, "ccByNcSa" | "cc0" | "maru">> = {
+const LICENCE_OF: Readonly<Record<string, "ccByNcSa" | "cc0" | "maru" | "ccBy">> = {
 	"ee-medre": "ccByNcSa",
 	"ee-ravimiamet": "cc0",
 	"ee-ads": "cc0",
 	"ee-ehak": "maru",
+	geonames: "ccBy",
 };
 
 export const estoniaLegal: MarketLegal = {

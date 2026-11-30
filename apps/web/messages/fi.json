@@ -198,6 +198,7 @@
 		"unlistedTitle": "”{who}” ei ole vielä hakemistossa",
 		"unlistedBody": "Suomessa hakemistossa ovat toistaiseksi julkiset terveyspalvelupaikat, eivät niissä työskentelevät ammattilaiset: sairaalat, päivystys, terveysasemat, hammashoitolat, neuvolat, mielenterveys- ja päihdepalvelut, kuntoutus sekä laboratoriot ja kuvantaminen. Apteekit ja yksityiset lääkäriasemat eivät ole mukana. Hae palvelupaikan nimellä tai selaa hakemistoa.",
 		"departmentPlace": "Hyvinvointialue",
+		"regionPlace": "Maakunta",
 		"resultsHeading": "Tulokset",
 		"establishmentsHeading": "Toimipaikat",
 		"establishmentsLead": "Toimipaikat, joiden nimi vastaa hakuasi.",
@@ -583,6 +584,7 @@
 		"practitioners": "Palvelupaikat",
 		"places": "Paikat",
 		"department": "Hyvinvointialue",
+		"region": "Maakunta",
 		"nearMe": "Lähelläni",
 		"locating": "Sijaintiasi haetaan…",
 		"geoDenied": "Sijainnin jakaminen on estetty tältä sivustolta. Kirjoita sen sijaan paikan nimi.",
@@ -1953,6 +1955,10 @@
 				"fi-tilastokeskus": {
 					"use": "Kunnat, hyvinvointialueet ja maakunnat sekä kunkin kunnan keskipiste, johon sijainniton palvelupaikka sijoitetaan",
 					"frequency": "Kerran vuodessa, Tilastokeskuksen toimesta"
+				},
+				"geonames": {
+					"use": "Paikkojen muut nimet, joilla haku löytää ne: kuntien kylät ja taajamat (Ivalo) ja niiden nimet muilla kielillä",
+					"frequency": "Jatkuvasti, GeoNamesin osallistujien päivittämänä; luetaan uudelleen, kun paikat tuodaan"
 				},
 				"map": {
 					"name": "Karttatiedot",

@@ -5,7 +5,9 @@
  *   the town is looked for among the county's census towns by name (or a part of a compound
  *   name, `Stranorlar` in Ballybofey-Stranorlar), then by their other names (the gazetteer's
  *   localities, `Tallaght` in Dublin), trying the town column first, then the address's parts
- *   from the end; else the only town of that name or other name in the whole country, when its
+ *   from the end; else the county's only town whose name is spelt the same once doubled letters
+ *   are read as one (`Ballyraggett` for Ballyragget); else the only town of that name or other
+ *   name in the whole country, when its
  *   built-up area reaches into the list's county across the border (Athlone, a Westmeath town,
  *   for a pharmacy in Monksland whose register says Co. Roscommon); else the county itself
  *   (placed, not located). It is located at its town's point (city precision, no map pin);
@@ -30,6 +32,7 @@ export type IeTownEntry = {
 export type IePlacedBy =
 	| "town"
 	| "alias"
+	| "spelling"
 	| "otherCounty"
 	| "county"
 	| "point"
@@ -69,10 +72,18 @@ class KeyIndex {
 /** The keys a town is matched by: its name and its compound name's parts. */
 const nameKeys = (name: string) => [townKey(name), ...compoundParts(name).map(townKey)];
 
+/**
+ * A town key with its doubled letters read as one (`ballyraggett` → `balyraget`, as
+ * `ballyragget`): how a list's spelling with a letter doubled or not is still matched. Only keys
+ * of five letters or more, so a short name is never read as another.
+ */
+export const spellingKey = (key: string) => (key.length >= 5 ? key.replace(/(.)\1+/g, "$1") : "");
+
 export class IeLocator {
 	private readonly towns = new Map<string, IeTownEntry>();
 	private readonly namesByCounty = new Map<string, KeyIndex>();
 	private readonly aliasesByCounty = new Map<string, KeyIndex>();
+	private readonly spellingsByCounty = new Map<string, KeyIndex>();
 	private readonly names = new KeyIndex();
 	private readonly aliases = new KeyIndex();
 	private readonly counties: ReadonlySet<string>;
@@ -85,9 +96,12 @@ export class IeLocator {
 			this.namesByCounty.set(town.countyCode, names);
 			const aliases = this.aliasesByCounty.get(town.countyCode) ?? new KeyIndex();
 			this.aliasesByCounty.set(town.countyCode, aliases);
+			const spellings = this.spellingsByCounty.get(town.countyCode) ?? new KeyIndex();
+			this.spellingsByCounty.set(town.countyCode, spellings);
 			for (const key of nameKeys(town.name)) {
 				names.add(key, town.code);
 				this.names.add(key, town.code);
+				spellings.add(spellingKey(key), town.code);
 			}
 			for (const alias of town.aliases) {
 				aliases.add(townKey(alias), town.code);
@@ -140,6 +154,12 @@ export class IeLocator {
 			if (byName) return { code: byName, by: "town" as const, candidate };
 			const byAlias = aliases?.only(key);
 			if (byAlias) return { code: byAlias, by: "alias" as const, candidate };
+		}
+		// Only once no candidate names a town as written: `Donoughmore, Ballyraggett`.
+		const spellings = this.spellingsByCounty.get(county);
+		for (const candidate of facility.towns) {
+			const bySpelling = spellings?.only(spellingKey(townKey(candidate)));
+			if (bySpelling) return { code: bySpelling, by: "spelling" as const, candidate };
 		}
 		return null;
 	}

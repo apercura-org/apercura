@@ -25,6 +25,8 @@ const place = (
 	departmentCode: null,
 	departmentName: null,
 	departmentSlug,
+	regionCode: null,
+	alias: null,
 	population: null,
 });
 
@@ -337,10 +339,19 @@ describe("a local postcode (#219)", () => {
 		});
 	});
 
-	it("never moves a text in another script to another market", async () => {
+	it("looks a Cyrillic name up in the other markets' other names, and stays when none has it", async () => {
 		acrossCalls.length = 0;
+		// Нарва and Рига are found by their other names (`directory.place_names`, #221): one
+		// indexed lookup across the other markets when the market searched has none.
 		expect(await search("et-EE", { quoi: "стоматолог", ou: "Нарва" })).toBeNull();
 		expect(await search("lv-LV", { quoi: "аптека", ou: "Рига" })).toBeNull();
+		expect(acrossCalls.map((call) => call.countries.includes("EE"))).toEqual([false, true]);
+		expect(acrossCalls[1]?.countries).not.toContain("LV");
+	});
+
+	it("never looks a text in a script no place name reads up", async () => {
+		acrossCalls.length = 0;
+		expect(await search("et-EE", { quoi: "hambaarst", ou: "ナルヴァ" })).toBeNull();
 		expect(acrossCalls).toEqual([]);
 	});
 

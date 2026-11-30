@@ -20,6 +20,7 @@
 	"SearchForm": {
 		"practitioners": "Practices",
 		"department": "Local authority",
+		"region": "Region",
 		"geoDenied": "Location is turned off for this site. Type a town instead.",
 		"geoUnavailable": "Your location could not be found. Type a town instead."
 	},
@@ -32,6 +33,7 @@
 		"unknownPlaceBody": "Check the spelling, or type a nearby town.",
 		"unlistedBody": "In the United Kingdom, the directory lists GP practices, dental practices and pharmacies for now. Search for a practice name instead, or browse the directory.",
 		"departmentPlace": "Local authority",
+		"regionPlace": "Region",
 		"bookingNotOpen": "Apercura does not offer online booking in the UK: call the practice.",
 		"outsidePlace": "Outside {where}"
 	},

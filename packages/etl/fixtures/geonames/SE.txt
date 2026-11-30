@@ -1,0 +1,6 @@
+9100001	Visby	Visby		57.64090	18.29600	P	PPLA	SE		09	0980			23402		0	Europe/Stockholm	2026-11-01
+9100002	Södermalm	Södermalm		59.31280	18.07580	P	PPLX	SE		26	0180			127323		0	Europe/Stockholm	2026-11-01
+9100003	Södermalm	Södermalm		57.73000	12.99000	P	PPLX	SE		28	1490			0		0	Europe/Stockholm	2026-11-01
+9100004	Södermalm	Södermalm		58.28300	12.28800	P	PPLX	SE		28	1488			1200		0	Europe/Stockholm	2026-11-01
+9100005	Mölnlycke	Mölnlycke		57.65890	12.11790	P	PPLA2	SE		28	1401			17579		0	Europe/Stockholm	2026-11-01
+9100006	Gotland	Gotland		57.46840	18.48670	A	ADM2	SE		09	0980			61000		0	Europe/Stockholm	2026-11-01

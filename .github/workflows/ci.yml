@@ -177,6 +177,9 @@ jobs:
         run: |
           bun run etl:places --country mt --source-dir packages/etl/fixtures/mt
           bun run etl:mt --source-dir packages/etl/fixtures/mt --offline
+      # After every market's places: the other names the search finds them by (#221).
+      - name: Import the synthetic other names of places (GeoNames)
+        run: bun run etl:place-names --country se,fi,ee,lv,lt,cy --source-dir packages/etl/fixtures/geonames
       - name: Install Chromium
         working-directory: apps/web
         run: bunx playwright install --with-deps chromium
@@ -421,6 +424,8 @@ jobs:
         run: |
           bun run etl:places --country mt --source-dir packages/etl/fixtures/mt
           bun run etl:mt --source-dir packages/etl/fixtures/mt --offline --dry-run
+      - name: Import the other names of the Swedish places (GeoNames fixtures)
+        run: bun run etl:place-names --country se --source-dir packages/etl/fixtures/geonames
       - name: Integration test (import twice, guards, removals, suppressions)
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE DATABASE apercura_test"

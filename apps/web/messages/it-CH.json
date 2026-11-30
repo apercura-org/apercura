@@ -21,6 +21,7 @@
 		"practitioners": "Strutture",
 		"establishments": "Ospedali e cliniche",
 		"department": "Distretto",
+		"region": "Cantone",
 		"geoDenied": "La posizione è disattivata per questo sito. Scriva un Comune.",
 		"geoUnavailable": "Non è stato possibile trovare la sua posizione. Scriva un Comune."
 	},
@@ -32,6 +33,7 @@
 		"startBody": "Scriva il nome di una struttura, o ospedale, clinica, casa per anziani o farmacia, in «Chi?», e un Comune, un distretto o un Cantone in «Dove?». Può anche consultare l’elenco per Cantone e distretto.",
 		"unknownPlaceBody": "Controlli l’ortografia o scriva un Comune vicino.",
 		"departmentPlace": "Distretto",
+		"regionPlace": "Cantone",
 		"bookingNotOpen": "Apercura non offre la prenotazione online in Svizzera: contatti la struttura.",
 		"outsidePlace": "Fuori da {where}",
 		"rppsBody": "Questa chiave non è valida o la struttura non ha una pagina pubblica: l’elenco comprende solo ospedali, cliniche, case per anziani e farmacie. Chi dirige una struttura può comunque trovare e rivendicare la sua pagina.",

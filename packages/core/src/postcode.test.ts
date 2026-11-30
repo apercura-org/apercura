@@ -121,15 +121,18 @@ describe("postcodes being typed", () => {
 });
 
 describe("place names", () => {
-	it("are looked up in Latin or Greek letters, never in another script", () => {
+	it("are looked up in Latin, Greek or Cyrillic letters, never in another script", () => {
 		expect(isPlaceNameText("Tallinn")).toBe(true);
 		expect(isPlaceNameText("Λεμεσός")).toBe(true);
 		expect(isPlaceNameText("Kraków")).toBe(true);
-		expect(isPlaceNameText("Нарва")).toBe(false);
-		expect(isPlaceNameText("Вильнюс")).toBe(false);
+		// Cyrillic is looked up among the places' other names (`directory.place_name_key`).
+		expect(isPlaceNameText("Нарва")).toBe(true);
+		expect(isPlaceNameText("Вильнюс")).toBe(true);
+		expect(isPlaceNameText("ナルヴァ")).toBe(false);
 		expect(isPlaceNameText("75008")).toBe(false);
 		expect(isPlaceLookupText("75008")).toBe(true);
-		expect(isPlaceLookupText("Рига")).toBe(false);
+		expect(isPlaceLookupText("Рига")).toBe(true);
+		expect(isPlaceLookupText("リガ")).toBe(false);
 	});
 });
 

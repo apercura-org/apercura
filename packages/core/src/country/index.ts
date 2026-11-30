@@ -35,7 +35,7 @@ export { EE_COUNTIES, EE_PLACES_DATE, EE_SCHEME_IDS, estonia } from "./ee";
 export { ES_COMMUNITIES, ES_PROVINCE_COMMUNITIES, spain } from "./es";
 export { FI_COUNTIES, FI_PLACES_YEAR, FI_SCHEME_IDS, finland, HELSINKI_CODE } from "./fi";
 export { france } from "./fr";
-export { GB_NATIONS, GB_REGIONS, gbNationOf, unitedKingdom } from "./gb";
+export { GB_LONDON_REGION, GB_NATIONS, GB_REGIONS, gbNationOf, unitedKingdom } from "./gb";
 export {
 	IE_CENSUS_YEAR,
 	IE_COUNTIES,

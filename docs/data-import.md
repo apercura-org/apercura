@@ -446,6 +446,88 @@ given to a place by its name within its region, not by its point alone. Not
 imported yet: it needs a `place_postcodes` table the places imports do not
 overwrite, and a source line on fourteen markets' data pages in every catalog.
 
+## Cities that are a region, and the places' other names (every market)
+
+**A city that is a region.** A region of a market whose regions have pages
+(`REGION_LISTING_MARKETS`: GB, IT, CH, PL, LT) is found by its name ("Lazio",
+"Ticino", "Scotland") and lands on its listing page, which lists all its places
+of care and links to its departments. Where a commune bears its region's name
+inside it, the commune wins ("Zürich" is the city, not the canton), except for a
+region that _is_ the city (`CITY_IS_REGION`, `apps/web/src/lib/places.ts`):
+**London** (ONS `E12000007`). OS Open Names has one point called London, in
+Westminster, so its town is Westminster's (41 practices); "London" now means the
+region (33 local authorities, about 4,600 practices), whose page links to its
+boroughs. A search for a name in London reads every borough's practices. Other
+large cities were checked: Birmingham, Manchester, Leeds, Glasgow and Cardiff are
+one authority each, whose post town holds nearly all its practices; Dublin and
+Cork are census towns that already include their suburbs (and now their
+localities, below); Paris, Wien, Praha and the other department cities keep their
+rule (their city page is their department's).
+
+**Other names.** "Où ?" also finds a place by another of its names, in the search
+page (`matchPlaces`, and `matchPlacesAcross` for the other markets) and in the
+suggestions (`suggestPlaces`) alike, from `directory.place_names` (migration
+0040): one row per name, written by the source that gives it, matched by
+`directory.place_name_key(name)` (`text_norm` after Cyrillic letters are written
+in Latin ones, so "Нарва" has a key). A market's own names always come first:
+another name is read only where no place of the market bears the name typed
+(Kinsale the town, never Cork's locality of that name). The suggestions print the
+name typed, with the place it belongs to ("Tallaght · Dublin · County Dublin").
+
+| Source (`source`) | Markets                | What it gives                                                                                                                                              | Written by                                                                     |
+| ----------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `ie-places`       | IE                     | the gazetteer's localities inside each census town (Tallaght, Blanchardstown, Ballincollig), their Irish names, and `IE_MANUAL_ALIASES` (Douglas, Newpark) | `etl:places --country ie` (and backfilled by 0040 from `place_lookup.aliases`) |
+| `fi-places`       | FI                     | Statistics Finland's Swedish names of the municipalities (Vasa, Helsingfors, Åbo, Mariehamn), CC BY 4.0, already credited                                  | `etl:places --country fi` (and a first `etl:fi`)                               |
+| `geonames`        | SE, FI, EE, LV, LT, CY | GeoNames' populated places (seats, or 500 inhabitants and more) and their alternate names in the catalogs' languages and Russian, Ukrainian and Belarusian | `etl:place-names --country <cc>`                                               |
+
+GeoNames (`https://download.geonames.org/export/dump/<CC>.zip` and
+`.../alternatenames/<CC>.zip`) is published under **CC BY 4.0**; it is credited
+"GeoNames, geonames.org (CC BY 4.0)" with a link in the sources of the data
+pages and the privacy pages of the six markets, in every catalog. Historic names,
+codes (IATA, UN/LOCODE), links and postal codes are left out. A locality is given
+to (`packages/etl/src/sources/geonames/place-names.ts`):
+
+- **SE, FI**: the municipality of its administrative code (the second-level code
+  is Sweden's `kommunkod`, the third-level code Finland's municipality code):
+  Visby → Gotland, Mölnlycke → Härryda, Södermalm → Stockholm, Ivalo → Inari;
+- **EE, LV, LT, CY**: the nearest place within 25 km bearing one of its names
+  (Narva linn for Narva, whose names include Нарва; Rīga for Riga; Λεμεσός for
+  Limassol); **CY** else its district by its first-level code (Famagusta, outside
+  the areas the census covers, → Επαρχία Αμμοχώστου).
+
+A name several localities give to different places stays with the largest when
+it has ten times the people of the next one (Södermalm is Stockholm's district,
+not Härnösand's hamlet), else with each (the search asks which). Each source
+replaces its own rows only, in one transaction, and refuses to empty them: no
+places import removes another source's names, and a removed place keeps its
+names (only current places are found).
+
+```sh
+bun run db:migrate                              # 0040: the table, its indexes, two functions; copies Ireland's names
+bun run etl:places --country fi                 # Statistics Finland's Swedish names
+bun run etl:place-names --country se,fi,ee,lv,lt,cy   # GeoNames (a few MB per market), after each market's places
+bun run etl:places --country ie                 # only for Kilkenny's Newpark (IE_MANUAL_ALIASES), then etl:ie
+bun run etl:ie                                  # re-places the nursing homes (Ballyraggett, Newpark)
+```
+
+`ETL_GEONAMES_URL` overrides `https://download.geonames.org/export/dump`;
+`--source-dir` reads `<CC>.txt` and `<CC>-alternatenames.txt` (or `.zip`), as the
+fixtures do (`packages/etl/fixtures/geonames`, synthetic rows in GeoNames' format).
+GeoNames changes daily; reading it again monthly, or after a places import, is
+enough.
+
+Ireland's nursing homes are placed by the town their address names
+(`IeLocator`, `packages/etl/src/sources/ie/locate.ts`): a town spelt with a
+letter doubled or not is also read in its county ("Ballyraggett" for
+Ballyragget, keys of five letters or more, one town only), and Newpark, a suburb
+inside Kilkenny's built-up area with no gazetteer point, is one of Kilkenny's
+other names.
+
+What this leaves out: GeoNames is read for the six markets above only; the other
+markets' localities (the UK's suburbs outside OS Open Names' towns, Germany's
+Ortsteile) would take a rule of their own per market. A locality GeoNames counts
+under 500 inhabitants (and that seats no division) is not read.
+
 ## Austria
 
 `etl:at` builds Austria's directory (`/at`) from the open data of three Länder

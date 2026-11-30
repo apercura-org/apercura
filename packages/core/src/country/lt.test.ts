@@ -25,14 +25,17 @@ describe("the Lithuanian adapter", () => {
 		expect(lithuania.registries.map((registry) => registry.id)).toEqual([
 			"lt-vaspvt",
 			"lt-adresu-registras",
+			"geonames",
 		]);
-		for (const registry of lithuania.registries) {
+		for (const registry of lithuania.registries.filter((source) => source.id !== "geonames")) {
 			expect(registry.licence).toContain("CC BY 4.0");
 			expect(registry.attribution).toMatch(/^Šaltinis: /);
 			expect(registry.attribution).toContain("CC BY 4.0");
 		}
 		expect(lithuania.registries[0]?.provides).toContain("practitioners");
 		expect(lithuania.registries[1]?.provides).toEqual(["places"]);
+		// The places' other names (Вильнюс), credited as GeoNames asks.
+		expect(lithuania.registries[2]?.attribution).toBe("GeoNames, geonames.org (CC BY 4.0)");
 	});
 
 	it("has one time zone and refuses codes that are not Lithuanian", () => {

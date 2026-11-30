@@ -232,14 +232,21 @@ export function SearchForm({
 						title: tForm("places"),
 						options: whereResults.data.places.map((place) => ({
 							id: `place:${place.id}`,
-							label: place.name,
-							textValue: place.departmentCode
-								? `${place.name} (${place.departmentCode})`
-								: place.name,
+							label: place.alias ?? place.name,
+							// Another name is searched as typed: it finds its place ("Tallaght").
+							textValue: place.alias
+								? place.alias
+								: place.departmentCode
+									? `${place.name} (${place.departmentCode})`
+									: place.name,
 							detail:
 								place.kind === "department"
 									? tForm("department")
-									: [place.departmentCode, place.departmentName].filter(Boolean).join(" · "),
+									: place.kind === "region"
+										? tForm("region")
+										: [place.alias ? place.name : null, place.departmentCode, place.departmentName]
+												.filter(Boolean)
+												.join(" · "),
 						})),
 					},
 				];

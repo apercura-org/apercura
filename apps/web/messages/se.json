@@ -204,6 +204,7 @@
 		"unlistedTitle": "”{who}” finns inte i katalogen ännu",
 		"unlistedBody": "I Sverige visar katalogen än så länge verksamheter, inte vårdpersonalen som arbetar där: apotek med tillstånd i hela landet och vårdcentraler i Västra Götaland. Sjukhus, tandvård, fysioterapi, psykologer och barnmorskor har ingen öppen nationell förteckning. Sök på en verksamhets namn i stället, eller bläddra i katalogen.",
 		"departmentPlace": "Län",
+		"regionPlace": "Region",
 		"resultsHeading": "Träffar",
 		"establishmentsHeading": "Verksamheter",
 		"establishmentsLead": "Verksamheterna vars namn matchar din sökning.",
@@ -597,6 +598,7 @@
 		"practitioners": "Verksamheter",
 		"places": "Platser",
 		"department": "Län",
+		"region": "Region",
 		"nearMe": "Nära mig",
 		"locating": "Hittar din position …",
 		"geoDenied": "Positionen är avstängd för den här webbplatsen. Skriv en kommun i stället.",
@@ -1272,6 +1274,10 @@
 				"se-scb-granser": {
 					"use": "Län och kommuner, en punkt i varje kommun och den kommun som en vårdcentrals punkt ligger i",
 					"frequency": "När indelningen ändras, av SCB"
+				},
+				"geonames": {
+					"use": "Andra namn på orter, som sökningen hittar dem med: tätorterna i varje kommun (Visby, Mölnlycke, Södermalm) och deras namn på andra språk",
+					"frequency": "Löpande, av GeoNames bidragsgivare; läses på nytt när orterna importeras"
 				},
 				"map": {
 					"name": "Kartdata",

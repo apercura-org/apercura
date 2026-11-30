@@ -38,7 +38,7 @@ describe("the Latvian adapter", () => {
 
 	it("names its sources with their licence and credit", () => {
 		const ids = latvia.registries.map((registry) => registry.id);
-		expect(ids).toEqual(["lv-nvd-gp", "lv-vkcp", "lv-zva", "lv-var"]);
+		expect(ids).toEqual(["lv-nvd-gp", "lv-vkcp", "lv-zva", "lv-var", "geonames"]);
 		for (const registry of latvia.registries) {
 			expect(registry.attribution).toBeTruthy();
 			expect(registry.licenceUrl).toMatch(/^https:\/\/creativecommons\.org\//);

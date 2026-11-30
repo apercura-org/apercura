@@ -150,6 +150,14 @@ function targetRank(market: PlaceMarket): number {
 	return market.around ? 1 : 2;
 }
 
+/**
+ * 1 when a market's places bear the name typed, 0 when they were found by another of their names
+ * (`directory.place_names`): a place called so outranks one also known so.
+ */
+function ownNameRank(market: PlaceMarket): number {
+	return market.found.places.some((place) => place.alias === null) ? 1 : 0;
+}
+
 /** The largest population among a market's places, or null when one of them has none. */
 function populationOf(found: { places: PlaceSuggestion[] }): number | null {
 	let largest = 0;
@@ -170,8 +178,10 @@ function populationOf(found: { places: PlaceSuggestion[] }): number | null {
  *    only ever read in the market searched, `parseSearchPostcode`: `33100` in Finland is Tampere's,
  *    never Bordeaux's);
  * 3. else, for a place name only (never a postcode, a number or a text no place name normalises
- *    to, such as "Нарва"), the other markets that know a place of that name, in one indexed query
- *    bound in time (`matchPlacesAcross`): the one with a listing page for the care asked there,
+ *    to), the other markets that know a place of that name, in one indexed query
+ *    bound in time (`matchPlacesAcross`, other names included: "Helsingfors" is Finland's): a
+ *    market whose place bears the name itself, then the one with a listing page for the care
+ *    asked there,
  *    then the largest place when every one carries its population (most markets publish none),
  *    then the order of the markets. A listing page of the place itself ranks above its
  *    department's.
@@ -222,6 +232,7 @@ async function marketOfPlace(
 		.map((market, order) => ({ market, order, population: populations[order] ?? 0 }))
 		.sort(
 			(a, b) =>
+				ownNameRank(b.market) - ownNameRank(a.market) ||
 				targetRank(b.market) - targetRank(a.market) ||
 				(byPopulation ? b.population - a.population : 0) ||
 				a.order - b.order,

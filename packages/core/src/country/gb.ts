@@ -33,6 +33,13 @@ export const GB_REGIONS: Readonly<Record<string, { name: string; nation: string 
 	N92000002: { name: "Northern Ireland", nation: "N92000002" },
 };
 
+/**
+ * London's region (ONS `E12000007`): its 33 local authorities (the City of London and the 32
+ * boroughs) are London. OS Open Names has one point named London, in Westminster, so the town
+ * of that name is one borough's: a search for London means the region.
+ */
+export const GB_LONDON_REGION = "E12000007";
+
 /** The four nations (ONS country codes). */
 export const GB_NATIONS: Readonly<Record<string, string>> = {
 	E92000001: "England",

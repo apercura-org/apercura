@@ -87,6 +87,8 @@ export const searchRouter = createTRPCRouter({
 					id: place.id,
 					kind: place.kind,
 					name: place.name,
+					// The other name it was found by ("Tallaght" for Dublin), shown and searched.
+					alias: place.alias,
 					// Austrian and UK places are known by name: no Statistik Austria or ONS code to print.
 					departmentCode: country === "FR" ? place.departmentCode : null,
 					departmentName: place.departmentName,

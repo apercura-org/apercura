@@ -6,6 +6,7 @@ import {
 	SE_PROFESSIONS,
 	seListingSlugFor,
 } from "../taxonomy/se";
+import { geonamesSource } from "./geonames";
 import type { CountryAdapter, IdentifierScheme } from "./types";
 
 const CC_BY_4 = "Creative Commons Erkännande 4.0 Internationell (CC BY 4.0)";
@@ -144,6 +145,8 @@ export const sweden: CountryAdapter = {
 			attribution: "Län och kommuner: Källa: SCB, CC0 1.0",
 			provides: ["places"],
 		},
+		// The other names of its places, which the search finds them by (`etl:place-names`).
+		geonamesSource(CC_BY_4, CC_BY_4_URL),
 	],
 	practitionerIds: [
 		scheme(

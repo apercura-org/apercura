@@ -6,9 +6,12 @@ import {
 	eeListingSlugFor,
 	isEeListingSlug,
 } from "../taxonomy/ee";
+import { geonamesSource } from "./geonames";
 import type { CountryAdapter, IdentifierScheme } from "./types";
 
 /** The Health Board's licence, as andmed.eesti.ee names it ("jurisdiktsiooniga sidumata"). */
+const CC_BY_4 = "Creative Commons Autorile viitamine 4.0 Rahvusvaheline (CC BY 4.0)";
+const CC_BY_4_URL = "https://creativecommons.org/licenses/by/4.0/deed.et";
 const CC_BY_NC_SA_3 =
 	"Creative Commons Autorile viitamine-Mitteäriline eesmärk-Jagamine samadel tingimustel 3.0 Jurisdiktsiooniga sidumata (CC BY-NC-SA 3.0)";
 const CC_BY_NC_SA_3_URL = "https://creativecommons.org/licenses/by-nc-sa/3.0/deed.et";
@@ -138,6 +141,8 @@ export const estonia: CountryAdapter = {
 			attribution: `Haldus- ja asustusjaotus: Maa- ja Ruumiamet ${estonianDate(EE_PLACES_DATE)}`,
 			provides: ["places"],
 		},
+		// The other names of its places, which the search finds them by (`etl:place-names`).
+		geonamesSource(CC_BY_4, CC_BY_4_URL),
 	],
 	practitionerIds: [
 		scheme("EE-TTL", "Activity licence number", "Terviseamet (Health Board)"),

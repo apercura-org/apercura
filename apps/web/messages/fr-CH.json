@@ -21,6 +21,7 @@
 		"practitioners": "Établissements",
 		"establishments": "Hôpitaux et cliniques",
 		"department": "District",
+		"region": "Canton",
 		"geoDenied": "La localisation est désactivée pour ce site. Saisissez une commune.",
 		"geoUnavailable": "Votre position n’a pas pu être trouvée. Saisissez une commune."
 	},
@@ -32,6 +33,7 @@
 		"startBody": "Saisissez le nom d’un établissement, ou hôpital, clinique, EMS ou pharmacie, dans « Qui ? », et une commune, un district ou un canton dans « Où ? ». Vous pouvez aussi parcourir l’annuaire par canton et par district.",
 		"unknownPlaceBody": "Vérifiez l’orthographe ou saisissez une commune voisine.",
 		"departmentPlace": "District",
+		"regionPlace": "Canton",
 		"bookingNotOpen": "Apercura ne propose pas la prise de rendez-vous en ligne en Suisse : contactez l’établissement.",
 		"outsidePlace": "Hors de {where}",
 		"rppsBody": "Cette clé n’est pas valide ou l’établissement n’a pas de page publique : l’annuaire ne recense que des hôpitaux, cliniques, EMS et pharmacies. Qui dirige un établissement peut tout de même trouver et revendiquer sa page.",

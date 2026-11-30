@@ -142,6 +142,35 @@ test("a London practice is listed in its borough, without a town", async ({ page
 	await expect(page.getByRole("link", { name: "Camden" }).first()).toBeVisible();
 });
 
+test("London is its region: every borough's GP practices, and its boroughs (#221)", async ({
+	page,
+}) => {
+	// OS Open Names' one town called London is in Westminster: the search means the region.
+	await page.goto("/gb/search?quoi=GP%20practice&ou=London");
+	await expect(page).toHaveURL(/\/gb\/gp-practices\/london$/);
+	for (const practice of [
+		/Westminster Example Surgery/i,
+		/Regent Example Practice/i,
+		/Angel Example Medical Centre/i,
+		/Kentish Example Practice/i,
+	]) {
+		await expect(page.getByRole("link", { name: practice }).first()).toBeVisible();
+	}
+	for (const borough of ["Camden", "Islington", "Westminster"]) {
+		await expect(page.getByRole("link", { name: new RegExp(`^${borough}`) }).first()).toBeVisible();
+	}
+	// A name searched in London: the practices of every borough, not Westminster's town alone.
+	await page.goto("/gb/search?quoi=Angel%20Example&ou=London");
+	await expect(
+		page.getByRole("link", { name: /Angel Example Medical Centre/i }).first(),
+	).toBeVisible();
+	await page.goto("/gb/search");
+	const where = page.locator('main search input[name="ou"]');
+	await where.click();
+	await where.pressSequentially("Londo");
+	await expect(page.getByRole("option", { name: /^London/ })).toHaveCount(1);
+});
+
 test("each market lists only its own pages and slugs", async ({ page }) => {
 	expect((await page.goto("/fr/gp-practices"))?.status()).toBe(404);
 	expect((await page.goto("/gb/medecin-generaliste"))?.status()).toBe(404);

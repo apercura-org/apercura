@@ -6,6 +6,7 @@ import {
 	LT_PROFESSIONS,
 	ltListingSlugFor,
 } from "../taxonomy/lt";
+import { geonamesSource } from "./geonames";
 import type { CountryAdapter } from "./types";
 
 const CC_BY_4 = "Creative Commons Attribution 4.0 (CC BY 4.0)";
@@ -104,6 +105,8 @@ export const lithuania: CountryAdapter = {
 				"Šaltinis: VĮ Registrų centras, Lietuvos Respublikos adresų registras (data.gov.lt), CC BY 4.0 (gyvenamųjų vietovių taškus apskaičiavo Apercura)",
 			provides: ["places"],
 		},
+		// The other names of its places, which the search finds them by (`etl:place-names`).
+		geonamesSource(CC_BY_4, CC_BY_4_URL),
 	],
 	practitionerIds: [
 		{
