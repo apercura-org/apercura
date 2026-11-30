@@ -72,23 +72,43 @@ const localized = (page: keyof typeof routing.pathnames, locale: Locale) => {
 /**
  * Pages never measured, in every locale: the practitioner space and its accounts (everything below
  * `/pro`; `/pro` itself is the public presentation page), the appointment page (its token is in
- * the fragment, never sent, but the page is a patient's), the component gallery. As a pattern's
- * source, so the tracker carries the same rule.
+ * the fragment, never sent, but the page is a patient's), the component gallery.
  */
-export const EXCLUDED_PATHS_SOURCE = `^(?:${[
-	...new Set(
-		routing.locales.flatMap((locale) => {
-			const prefix = escapeRegExp(LOCALE_PREFIXES[locale]);
-			return [
-				`${prefix}${escapeRegExp(localized("/pro", locale))}/`,
-				`${prefix}${escapeRegExp(localized("/rdv", locale))}(?:/|$)`,
-				`${prefix}/(?:_|%5f)ui(?:/|$)`,
-			];
-		}),
-	),
-].join("|")})`;
+export const EXCLUDED_PATHS_SOURCE = (() => {
+	// The locale prefixes that share each excluded page's form (`/pro/`, `/rdv`): one group each.
+	const prefixesBySuffix = new Map<string, string[]>();
+	for (const locale of routing.locales) {
+		for (const suffix of [
+			`${escapeRegExp(localized("/pro", locale))}/`,
+			`${escapeRegExp(localized("/rdv", locale))}(?:/|$)`,
+			"/(?:_|%5f)ui(?:/|$)",
+		]) {
+			const prefixes = prefixesBySuffix.get(suffix) ?? [];
+			prefixes.push(escapeRegExp(LOCALE_PREFIXES[locale].slice(1)));
+			prefixesBySuffix.set(suffix, prefixes);
+		}
+	}
+	const alternatives = [...prefixesBySuffix].map(
+		([suffix, prefixes]) => `/(?:${[...new Set(prefixes)].join("|")})${suffix}`,
+	);
+	return `^(?:${alternatives.join("|")})`;
+})();
 
 const EXCLUDED_PATHS = new RegExp(EXCLUDED_PATHS_SOURCE, "i");
+
+/**
+ * The tracker's copy of that rule, shorter for its size: the same pages under any first segment
+ * (`/<anything>/pro/…`, `/<anything>/rdv`). It may leave out more than the server's, never less;
+ * the server's rule is the one that decides.
+ */
+export const TRACKER_EXCLUDED_SOURCE = `^/[^/]+(?:${[
+	...new Set(
+		routing.locales.flatMap((locale) => [
+			`${escapeRegExp(localized("/pro", locale))}/`,
+			`${escapeRegExp(localized("/rdv", locale))}(?:/|$)`,
+		]),
+	),
+].join("|")})`;
 
 /** A segment that is no page of ours and may be someone's: an email, a phone or file number. */
 const PERSONAL_SEGMENT = /@|^[\d\s+().-]{6,}$/;
@@ -254,8 +274,16 @@ export function audienceHit(body: unknown, ownHost: string | null): AudienceHit 
 	};
 }
 
+/** Leading whitespace and blank lines out: what the browser downloads is all code. */
+const minify = (code: string) =>
+	code
+		.split("\n")
+		.map((line) => line.trim())
+		.filter(Boolean)
+		.join("\n");
+
 /**
- * The tracker, plain ES5 with no dependency, served as `/pulse.js` (about 0.7 KB gzip). It
+ * The tracker, plain ES5 with no dependency, served as `/pulse.js` (under 1 KB gzip). It
  * - sends nothing at all when the browser asks not to be tracked (GPC, DNT);
  * - posts a page view for the first page and for each client-side navigation to another path
  *   (`history.pushState`, back and forward), never for a change of query string or fragment;
@@ -269,79 +297,45 @@ export function audienceHit(body: unknown, ownHost: string | null): AudienceHit 
  * Every request goes to our own origin, without credentials and without a referrer.
  */
 export function audienceScript(): string {
-	return `(function () {
-	var w = window, d = document, n = navigator;
-	var script = d.currentScript;
-	var notFound = !!script && /[?&]e=404\\b/.test(script.src);
-	if (w.pulse) {
-		if (notFound) w.pulse("404");
-		return;
+	// Short names: every byte ships to every visitor. `v` the page view, `e` an event, `x` the post.
+	return minify(`(function () {
+	var w = window, d = document, n = navigator, l = location;
+	var s = d.currentScript, nf = !!s && /[?&]e=404\\b/.test(s.src);
+	if (w.pulse) return nf && w.pulse("404");
+	if (n.globalPrivacyControl === true || n.doNotTrack === "1" || w.doNotTrack === "1") return w.pulse = function () {};
+	var no = new RegExp(${JSON.stringify(TRACKER_EXCLUDED_SOURCE)}, "i"), r = d.referrer, last;
+	function x(b) {
+	if (no.test(b.p)) return;
+	try {
+	fetch(${JSON.stringify(AUDIENCE_COLLECT_PATH)}, { method: "POST", keepalive: true, credentials: "omit", referrerPolicy: "no-referrer", body: JSON.stringify(b) }).catch(function () {});
+	} catch (_) {}
 	}
-	if (n.globalPrivacyControl === true || n.doNotTrack === "1" || w.doNotTrack === "1") {
-		w.pulse = function () {};
-		return;
+	function v() {
+	if (l.pathname === last) return;
+	last = l.pathname;
+	x({ p: last, s: screen.width + "x" + screen.height, l: n.language, r: r || undefined });
+	r = "";
 	}
-	var excluded = new RegExp(${JSON.stringify(EXCLUDED_PATHS_SOURCE)}, "i");
-	var first = true;
-	var last = null;
-	function send(body) {
-		if (excluded.test(body.p)) return;
-		try {
-			fetch(${JSON.stringify(AUDIENCE_COLLECT_PATH)}, {
-				method: "POST",
-				keepalive: true,
-				credentials: "omit",
-				cache: "no-store",
-				referrerPolicy: "no-referrer",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(body)
-			}).catch(function () {});
-		} catch (error) {}
-	}
-	function view() {
-		var path = location.pathname;
-		if (path === last) return;
-		last = path;
-		var body = { p: path, s: screen.width + "x" + screen.height, l: n.language };
-		if (first && d.referrer) body.r = d.referrer;
-		first = false;
-		send(body);
-	}
-	function event(name, data) {
-		send({ p: location.pathname, e: name, d: data });
-	}
-	w.pulse = event;
+	function e(name, data) { x({ p: l.pathname, e: name, d: data }); }
+	w.pulse = e;
 	var push = history.pushState;
-	history.pushState = function () {
-		var result = push.apply(this, arguments);
-		view();
-		return result;
-	};
-	w.addEventListener("popstate", view);
-	view();
-	if (notFound) event("404");
-	var queued = w.pulseq || [];
-	w.pulseq = { push: function (args) { event(args[0], args[1]); } };
-	for (var i = 0; i < queued.length; i++) event(queued[i][0], queued[i][1]);
-	d.addEventListener("click", function (click) {
-		var target = click.target;
-		var marked = target && target.closest && target.closest("[data-pulse],a[href^='tel:']");
-		if (!marked) return;
-		var name = marked.getAttribute("data-pulse");
-		if (name === "country") event(name, { to: marked.getAttribute("data-pulse-to") });
-		else event(name || "call");
+	history.pushState = function () { var result = push.apply(this, arguments); v(); return result; };
+	w.addEventListener("popstate", v);
+	v();
+	if (nf) e("404");
+	var q = w.pulseq || [];
+	w.pulseq = { push: function (a) { e(a[0], a[1]); } };
+	for (var i = 0; i < q.length; i++) w.pulseq.push(q[i]);
+	d.addEventListener("click", function (c) {
+	var m = c.target && c.target.closest && c.target.closest("[data-pulse],a[href^='tel:']");
+	if (!m) return;
+	var name = m.getAttribute("data-pulse") || "call";
+	e(name, name === "country" ? { to: m.getAttribute("data-pulse-to") } : undefined);
 	}, true);
-	d.addEventListener("submit", function (submit) {
-		var form = submit.target;
-		var who = form && form.elements && form.elements.namedItem("quoi");
-		if (!who) return;
-		var where = form.elements.namedItem("ou");
-		var near = form.querySelector("[data-near-me]");
-		event("search", {
-			who: !!(who.value && who.value.trim()),
-			where: !!((where && where.value && where.value.trim()) || (near && near.value))
-		});
+	d.addEventListener("submit", function (f) {
+	var t = f.target, el = t && t.elements, who = el && el.namedItem("quoi"), where = el && el.namedItem("ou"), near = who && t.querySelector("[data-near-me]");
+	if (who) e("search", { who: !!who.value.trim(), where: !!((where && where.value.trim()) || (near && near.value)) });
 	}, true);
 })();
-`;
+`);
 }

@@ -1,4 +1,5 @@
 import { runInNewContext } from "node:vm";
+import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import {
 	audienceConfig,
@@ -7,7 +8,7 @@ import {
 	audiencePath,
 	audienceReferrer,
 	audienceScript,
-	EXCLUDED_PATHS_SOURCE,
+	TRACKER_EXCLUDED_SOURCE,
 } from "./audience";
 
 const WEBSITE = "4f2b8c1e-3a5d-4e6f-9a0b-1c2d3e4f5a6b";
@@ -262,6 +263,12 @@ function runTracker(options: {
 }
 
 describe("the tracker (/pulse.js)", () => {
+	it("stays under 1 KB gzip", () => {
+		const size = gzipSync(audienceScript()).length;
+		console.info(`/pulse.js: ${audienceScript().length} B, ${size} B gzip`);
+		expect(size).toBeLessThanOrEqual(1024);
+	});
+
 	it("posts the first page's path, screen, language and referrer to our origin only", () => {
 		const { posts } = runTracker({
 			path: "/fr/psychiatre/75-paris",
@@ -303,7 +310,8 @@ describe("the tracker (/pulse.js)", () => {
 		const { posts, history } = runTracker({ path: "/fr/pro/agenda" });
 		history.pushState(null, "", "/fr/rdv#token");
 		expect(posts).toEqual([]);
-		expect(new RegExp(EXCLUDED_PATHS_SOURCE, "i").test("/fr/pro/agenda")).toBe(true);
+		expect(new RegExp(TRACKER_EXCLUDED_SOURCE, "i").test("/fr-en/pro/agenda")).toBe(true);
+		expect(new RegExp(TRACKER_EXCLUDED_SOURCE, "i").test("/fr-en/pro")).toBe(false);
 	});
 
 	it("counts the queued events, a 404 copy's event, phone clicks and search forms", () => {
