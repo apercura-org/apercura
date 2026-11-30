@@ -176,6 +176,7 @@
 		},
 		"methods": {
 			"document": {
+				"title": "Un documento revisado por nuestro equipo",
 				"summary": "Un documento que demuestre que dirige el centro o actúa en su nombre: la autorización sanitaria de funcionamiento del centro, o su número de colegiado con una carta con membrete del centro. Un miembro de nuestro equipo lo revisa, normalmente en un plazo de 48 horas.",
 				"lead": "Envíe un documento que demuestre que dirige el centro o actúa en su nombre: la autorización sanitaria de funcionamiento, o su colegiación profesional con una carta con membrete del centro. Se cifra antes de almacenarse y se elimina 30 días después de la decisión."
 			}
@@ -248,6 +249,30 @@
 		}
 	},
 	"ProPage": {
+		"title": "La página de su centro ya existe.",
+		"lead": "Apercura publica una página factual para cada centro sanitario de España inscrito en el REGCESS, el registro del Ministerio de Sanidad. Encuentre la de su centro, reclámela gratis y complétela.",
+		"search": {
+			"label": "Encontrar la página de su centro",
+			"field": "Nombre del centro",
+			"hint": "El nombre con el que figura en el REGCESS",
+			"submit": "Encontrar la página"
+		},
+		"steps": {
+			"find": {
+				"title": "Encuentre la página de su centro",
+				"description": "Busque por nombre, o abra la página y siga «Reclamar esta página». El formulario también acepta el código REGCESS del centro (10 cifras, por ejemplo 1328900001) o la dirección de la página. La página ya está rellenada con los datos del registro."
+			},
+			"verify": {
+				"title": "Demuestre que actúa en nombre del centro",
+				"description": "Cree una cuenta con su correo electrónico y un segundo factor, y envíe un documento: la autorización sanitaria de funcionamiento del centro, o su número de colegiado con una carta con membrete del centro. Un miembro de nuestro equipo lo revisa, normalmente en un plazo de 48 horas. ¿No tiene un documento a mano? Contáctenos desde la página del centro."
+			},
+			"complete": {
+				"title": "Complétela",
+				"description": "Añada una foto, su horario, los idiomas que se hablan, su sitio web y la información de accesibilidad. Apercura no ofrece reserva de citas en línea en España."
+			}
+		},
+		"sampleNote": "Ejemplo ficticio: este centro no existe.",
+		"facts": "Las páginas solo contienen información factual. Sin valoraciones, sin publicidad y sin clasificación de pago: todos los centros figuran de la misma manera.",
 		"benefitsIntro": "Esta página se ha creado a partir del registro del Ministerio de Sanidad. Reclámela para comprobarla y completarla:",
 		"benefits": [
 			"gratis, sin suscripción ni compromiso;",

@@ -1164,7 +1164,7 @@
 				"done": "Schránka zařízení žádost potvrdila."
 			},
 			"document": {
-				"title": "Doklad a telefonát",
+				"title": "Doklad posouzený naším týmem",
 				"short": "Doklad",
 				"summary": "Doklad, že za zařízení jednáte: rozhodnutí krajského úřadu o udělení oprávnění k poskytování zdravotních služeb, nebo výpis z obchodního rejstříku s plnou mocí na hlavičkovém papíře zařízení. Člen našeho týmu jej obvykle do 48 hodin zkontroluje.",
 				"lead": "Pošlete doklad, že za zařízení jednáte: rozhodnutí o udělení oprávnění k poskytování zdravotních služeb, nebo výpis z obchodního rejstříku s plnou mocí na hlavičkovém papíře zařízení. Před uložením je zašifrován a 30 dní po rozhodnutí smazán."
@@ -2132,6 +2132,33 @@
 		}
 	},
 	"ProPage": {
+		"title": "Stránka vašeho zařízení už existuje.",
+		"lead": "Apercura zveřejňuje věcnou stránku každého zdravotnického zařízení z Národního registru poskytovatelů zdravotních služeb. Najděte stránku svého zařízení, převezměte ji zdarma a doplňte ji.",
+		"search": {
+			"label": "Najít stránku zařízení",
+			"field": "Název zařízení",
+			"hint": "Název, pod kterým je zařízení v registru",
+			"submit": "Najít stránku"
+		},
+		"stepsHeading": "Převzetí stránky ve třech krocích",
+		"steps": {
+			"find": {
+				"title": "Najděte stránku svého zařízení",
+				"description": "Hledejte podle názvu, nebo otevřete stránku a zvolte „Převzít tuto stránku“. Formulář přijme i číslo zařízení na konci adresy jeho stránky (například 39781) nebo celou adresu. Stránka je už vyplněná otevřenými daty NRPZS."
+			},
+			"verify": {
+				"title": "Doložte, že za zařízení jednáte",
+				"description": "Založte si účet s e-mailovou adresou a druhým faktorem a pošlete doklad: rozhodnutí krajského úřadu o udělení oprávnění k poskytování zdravotních služeb, nebo výpis z obchodního rejstříku s plnou mocí na hlavičkovém papíře zařízení. Člen našeho týmu jej obvykle do 48 hodin zkontroluje. Nemáte po ruce doklad? Napište nám ze stránky zařízení."
+			},
+			"complete": {
+				"title": "Doplňte ji",
+				"description": "Přidejte fotografii, ordinační hodiny, jazyky, kterými mluvíte, váš web a informace o přístupnosti. Online objednávání Apercura v Česku nenabízí."
+			}
+		},
+		"sampleHeading": "Jak vypadá stránka před převzetím",
+		"sampleNote": "Smyšlený příklad: toto zařízení neexistuje.",
+		"factsHeading": "Věcně a pro všechny stejně",
+		"facts": "Stránky obsahují jen věcné informace. Žádná hodnocení, žádná reklama ani placené pořadí: každé zařízení je uvedeno stejně.",
 		"benefitsIntro": "Tato stránka vychází z otevřených dat NRPZS. Převezměte ji, abyste ji mohli zkontrolovat a doplnit:",
 		"benefits": [
 			"zdarma, bez předplatného a bez závazků;",

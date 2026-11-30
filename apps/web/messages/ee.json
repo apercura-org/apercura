@@ -1200,7 +1200,7 @@
 				"done": "Asutuse postkast kinnitas taotluse."
 			},
 			"document": {
-				"title": "Dokument ja telefonikõne",
+				"title": "Dokument, mille vaatab läbi meie meeskond",
 				"short": "Dokument",
 				"summary": "Dokument, mis näitab, et tegutsete teenuseosutaja nimel: Terviseameti või Ravimiameti tegevusluba, või äriregistri väljavõte koos volikirjaga asutuse kirjaplangil. Meie meeskonna liige vaatab selle läbi, tavaliselt 48 tunni jooksul.",
 				"lead": "Saatke dokument, mis näitab, et tegutsete teenuseosutaja nimel: Terviseameti või Ravimiameti tegevusluba, või äriregistri väljavõte koos volikirjaga asutuse kirjaplangil. See krüpteeritakse enne salvestamist ja kustutatakse 30 päeva pärast otsust."
@@ -2201,6 +2201,33 @@
 		}
 	},
 	"ProPage": {
+		"title": "Teie asutuse leht on juba olemas.",
+		"lead": "Apercura avaldab lehe igale Terviseameti tegevusloaga tervishoiuteenuse osutajale ja igale üldapteegile. Leidke oma asutuse leht, võtke see tasuta üle ja täiendage seda.",
+		"search": {
+			"label": "Leidke oma asutuse leht",
+			"field": "Asutuse nimi",
+			"hint": "Nimi, millega asutus on registris",
+			"submit": "Leia leht"
+		},
+		"stepsHeading": "Lehe ülevõtmine kolme sammuga",
+		"steps": {
+			"find": {
+				"title": "Leidke oma asutuse leht",
+				"description": "Otsige nime järgi või avage leht ja valige „Võta see leht üle”. Vorm võtab vastu ka lehe aadressi lõpus oleva tähise (näiteks l01909) või kogu aadressi. Leht on juba täidetud Terviseameti ja Ravimiameti avaandmetega."
+			},
+			"verify": {
+				"title": "Näidake, et tegutsete asutuse nimel",
+				"description": "Looge konto oma e-posti aadressi ja teise teguriga ning saatke dokument: Terviseameti või Ravimiameti tegevusluba või äriregistri väljavõte koos volikirjaga asutuse kirjaplangil. Meie meeskonna liige vaatab selle läbi, tavaliselt 48 tunni jooksul. Dokumenti ei ole käepärast? Võtke meiega ühendust asutuse lehelt."
+			},
+			"complete": {
+				"title": "Täiendage lehte",
+				"description": "Lisage foto, lahtiolekuajad, suhtluskeeled, veebileht ja teave ligipääsetavuse kohta. Veebipõhist broneerimist Apercura Eestis ei paku."
+			}
+		},
+		"sampleHeading": "Milline näeb leht välja enne ülevõtmist",
+		"sampleNote": "Väljamõeldud näide: sellist teenuseosutajat ei ole olemas.",
+		"factsHeading": "Faktipõhine ja kõigile ühesugune",
+		"facts": "Lehtedel on ainult faktiline teave. Pole hinnanguid, reklaami ega tasulist järjestust: iga asutus on esitatud ühtemoodi.",
 		"benefitsIntro": "See leht on koostatud Terviseameti ja Ravimiameti avaandmetest. Võtke see üle, et seda kontrollida ja täiendada:",
 		"benefits": [
 			"tasuta, ilma tellimuse ja kohustusteta;",

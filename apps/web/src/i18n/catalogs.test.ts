@@ -60,7 +60,7 @@ import pl from "../../messages/pl.json";
 import se from "../../messages/se.json";
 import si from "../../messages/si.json";
 import { mergeMessages, messagesFor, withoutEszett } from "./catalogs";
-import { CATALOG_LANGUAGES, LOCALES, type Locale } from "./locales";
+import { CATALOG_LANGUAGES, LOCALES, type Locale, marketOf } from "./locales";
 
 /**
  * Austria's catalog is the German one with the Austrian overrides on top; the UK's the English
@@ -207,6 +207,30 @@ describe.each(LOCALES)("the %s catalog", (locale) => {
 	it("falls back to English for nothing: the merged catalog is the catalog", () => {
 		expect(flatten(messagesFor(locale))).toEqual(target);
 	});
+});
+
+/** France's claim procedures, which no other market offers (`claimPolicyOf`). */
+const FRENCH_PROCEDURES = /Pro Santé Connect|RPPS|e-CPS|\bCPS\b/;
+
+describe.each(LOCALES)("the professionals' page of %s", (locale) => {
+	const messages = [...flatten(CATALOGS[locale])].filter(([key]) => key.startsWith("ProPage."));
+
+	if (marketOf(locale) === "FR") {
+		it("names France's claim procedures", () => {
+			expect(messages.some(([, message]) => FRENCH_PROCEDURES.test(message))).toBe(true);
+		});
+	} else {
+		it("names none of France's claim procedures, and no phone call on the claim page", () => {
+			const leaks = messages.filter(([, message]) => FRENCH_PROCEDURES.test(message));
+			expect(leaks).toEqual([]);
+			// Outside France a claim is a document reviewed by a person, and nothing else.
+			const document = flatten(CATALOGS[locale]).get("Claim.methods.document.title");
+			const french = [fr, en, de, es, it_].map((catalog) =>
+				flatten(catalog).get("Claim.methods.document.title"),
+			);
+			expect(french).not.toContain(document);
+		});
+	}
 });
 
 describe("the Austrian overrides", () => {

@@ -710,7 +710,7 @@
 				"done": "Virksomhetens e-postkasse bekreftet overtakelsen."
 			},
 			"document": {
-				"title": "Et dokument og en telefonsamtale",
+				"title": "Et dokument som teamet vårt går gjennom",
 				"short": "Dokument",
 				"summary": "Et dokument som viser at dere driver virksomheten eller handler på dens vegne: en firmaattest fra Brønnøysundregistrene, eller en fullmakt på virksomhetens brevark. Et medlem av teamet vårt går gjennom det, vanligvis innen 48 timer.",
 				"lead": "Send et dokument som viser at dere driver virksomheten eller handler på dens vegne: en firmaattest fra Brønnøysundregistrene, eller en fullmakt på virksomhetens brevark. Det krypteres før det lagres, og slettes 30 dager etter avgjørelsen."
@@ -1514,6 +1514,33 @@
 		}
 	},
 	"ProPage": {
+		"title": "Virksomhetens side finnes allerede.",
+		"lead": "Apercura publiserer en saklig side for hvert sykehus, legekontor, tannklinikk, sykehjem og apotek i Enhetsregisteret. Finn virksomhetens side, overta den gratis og fullfør den.",
+		"search": {
+			"label": "Finn virksomhetens side",
+			"field": "Virksomhetens navn",
+			"hint": "Navnet slik det står i Enhetsregisteret",
+			"submit": "Finn siden"
+		},
+		"stepsHeading": "Overta siden i tre trinn",
+		"steps": {
+			"find": {
+				"title": "Finn virksomhetens side",
+				"description": "Søk etter navnet, eller åpne siden og velg «Overta denne siden». Skjemaet tar også imot organisasjonsnummeret (ni sifre, for eksempel 910 000 039) eller sidens adresse. Siden er allerede fylt ut med Enhetsregisterets åpne data."
+			},
+			"verify": {
+				"title": "Vis at dere handler for virksomheten",
+				"description": "Opprett en konto med e-postadressen deres og en andre faktor, og send et dokument: en firmaattest fra Brønnøysundregistrene eller en fullmakt på virksomhetens brevark. Et medlem av teamet vårt går gjennom det, vanligvis innen 48 timer. Får dere ikke overtatt siden? Kontakt oss fra virksomhetens side."
+			},
+			"complete": {
+				"title": "Fullfør siden",
+				"description": "Legg til bilde, åpningstider, språk og en presentasjon av virksomheten. Apercura tilbyr ikke timebestilling på nett i Norge."
+			}
+		},
+		"sampleHeading": "Slik ser en side ut før den overtas",
+		"sampleNote": "Oppdiktet eksempel: denne virksomheten finnes ikke.",
+		"factsHeading": "Saklig, og likt for alle",
+		"facts": "Sidene inneholder bare saklige opplysninger. Ingen vurderinger, ingen reklame og ingen betalt rangering: alle virksomheter vises på samme måte.",
 		"benefitsIntro": "Denne siden er bygget på Enhetsregisterets åpne data. Overta den for å kontrollere og fullføre den:",
 		"benefits": [
 			"gratis, uten abonnement eller binding;",

@@ -1108,7 +1108,7 @@
 				"done": "E-poštni predal ambulante je potrdil prevzem."
 			},
 			"document": {
-				"title": "Dokument in telefonski klic",
+				"title": "Dokument, ki ga pregleda naša ekipa",
 				"short": "Dokument",
 				"summary": "Fotografija ali sken vaše licence Zdravniške zbornice Slovenije ali potrdila izvajalca, da delate v ambulanti. Član naše ekipe ga pregleda, običajno v 48 urah.",
 				"lead": "Pošljite fotografijo ali sken licence Zdravniške zbornice Slovenije ali potrdila izvajalca, da delate v ambulanti. Pred shranjevanjem se šifrira in se izbriše 30 dni po odločitvi."
@@ -2099,6 +2099,33 @@
 		}
 	},
 	"ProPage": {
+		"title": "Vaša stran že obstaja.",
+		"lead": "Apercura objavi stvarno stran za vsakega zdravnika s seznamov osebnih zdravnikov ZZZS. Poiščite svojo, jo brezplačno prevzemite in dopolnite.",
+		"search": {
+			"label": "Poiščite svojo stran",
+			"field": "Vaše ime",
+			"hint": "Ime in priimek, kot sta na seznamu ZZZS",
+			"submit": "Poišči mojo stran"
+		},
+		"stepsHeading": "Prevzem strani v treh korakih",
+		"steps": {
+			"find": {
+				"title": "Poiščite svojo stran",
+				"description": "Iščite po imenu ali odprite svojo stran in izberite „Prevzemite to stran“. Obrazec sprejme tudi številko na koncu naslova vaše strani (na primer si12345) ali celoten naslov. Stran je že izpolnjena z odprtimi podatki ZZZS."
+			},
+			"verify": {
+				"title": "Dokažite, da ste to vi",
+				"description": "Ustvarite račun z e-poštnim naslovom in drugim dejavnikom ter pošljite fotografijo ali sken licence Zdravniške zbornice Slovenije ali potrdila izvajalca, da delate v ambulanti. Član naše ekipe ga pregleda, običajno v 48 urah. Imate vprašanja o prevzemu? Pišite nam s svoje strani."
+			},
+			"complete": {
+				"title": "Dopolnite jo",
+				"description": "Dodajte fotografijo, jezike, ki jih govorite, ordinacijski čas in besedilo o vaši ambulanti. Spletnega naročanja Apercura v Sloveniji ne ponuja."
+			}
+		},
+		"sampleHeading": "Kako je videti stran pred prevzemom",
+		"sampleNote": "Izmišljen primer: ta zdravnik ne obstaja.",
+		"factsHeading": "Stvarno in enako za vse",
+		"facts": "Strani vsebujejo le stvarne podatke. Brez ocen, brez oglasov in brez plačanega razvrščanja: vsak zdravnik je prikazan enako.",
 		"benefitsIntro": "Ta stran temelji na odprtih podatkih ZZZS. Prevzemite jo, da jo boste lahko preverili in dopolnili:",
 		"benefits": [
 			"brezplačno, brez naročnine in brez obveznosti;",

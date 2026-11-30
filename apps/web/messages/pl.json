@@ -1085,7 +1085,7 @@
 				"done": "Skrzynka placówki potwierdziła wniosek."
 			},
 			"document": {
-				"title": "Dokument i rozmowa telefoniczna",
+				"title": "Dokument sprawdzany przez nasz zespół",
 				"short": "Dokument",
 				"summary": "Dokument potwierdzający, że działasz w imieniu placówki: zaświadczenie o wpisie do Rejestru Podmiotów Wykonujących Działalność Leczniczą albo odpis z KRS lub wydruk z CEIDG wraz z pełnomocnictwem na papierze firmowym podmiotu leczniczego. Członek naszego zespołu zwykle sprawdza go w ciągu 48 godzin.",
 				"lead": "Wyślij dokument potwierdzający, że działasz w imieniu placówki: zaświadczenie o wpisie do Rejestru Podmiotów Wykonujących Działalność Leczniczą albo odpis z KRS lub wydruk z CEIDG wraz z pełnomocnictwem na papierze firmowym podmiotu leczniczego. Przed zapisaniem jest szyfrowany, a 30 dni po decyzji usuwany."
@@ -2182,6 +2182,33 @@
 		}
 	},
 	"ProPage": {
+		"title": "Strona Twojej placówki już istnieje.",
+		"lead": "Apercura publikuje rzeczową stronę każdego zakładu leczniczego wpisanego do Rejestru Podmiotów Wykonujących Działalność Leczniczą. Znajdź stronę swojej placówki, przejmij ją bezpłatnie i uzupełnij.",
+		"search": {
+			"label": "Znajdź stronę placówki",
+			"field": "Nazwa placówki",
+			"hint": "Nazwa, pod którą placówka figuruje w RPWDL",
+			"submit": "Znajdź stronę"
+		},
+		"stepsHeading": "Przejęcie strony w trzech krokach",
+		"steps": {
+			"find": {
+				"title": "Znajdź stronę swojej placówki",
+				"description": "Wyszukaj po nazwie albo otwórz stronę i wybierz „Przejmij tę stronę”. Formularz przyjmuje też numer placówki z końca adresu jej strony (na przykład 900001) albo cały adres. Strona jest już wypełniona otwartymi danymi RPWDL."
+			},
+			"verify": {
+				"title": "Wykaż, że działasz w imieniu placówki",
+				"description": "Załóż konto z adresem e-mail i drugim składnikiem, a następnie wyślij dokument: zaświadczenie o wpisie do RPWDL albo odpis z KRS lub wydruk z CEIDG wraz z pełnomocnictwem na papierze firmowym podmiotu leczniczego. Członek naszego zespołu zwykle sprawdza go w ciągu 48 godzin. Nie masz pod ręką dokumentu? Napisz do nas ze strony placówki."
+			},
+			"complete": {
+				"title": "Uzupełnij ją",
+				"description": "Dodaj zdjęcie, godziny otwarcia, języki, w których przyjmujecie pacjentów, stronę internetową i informacje o dostępności. Apercura nie oferuje w Polsce rezerwacji wizyt online."
+			}
+		},
+		"sampleHeading": "Jak wygląda strona przed przejęciem",
+		"sampleNote": "Fikcyjny przykład: ta placówka nie istnieje.",
+		"factsHeading": "Rzeczowo i jednakowo dla wszystkich",
+		"facts": "Strony zawierają wyłącznie informacje rzeczowe. Bez ocen, bez reklam i bez płatnych pozycji: każda placówka jest przedstawiona w ten sam sposób.",
 		"benefitsIntro": "Ta strona powstała na podstawie otwartych danych RPWDL. Przejmij ją, aby ją sprawdzić i uzupełnić:",
 		"benefits": [
 			"bezpłatnie, bez abonamentu i bez zobowiązań;",

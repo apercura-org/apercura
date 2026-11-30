@@ -725,7 +725,7 @@
 				"done": "Verksamhetens e-postlåda bekräftade övertagandet."
 			},
 			"document": {
-				"title": "Ett dokument och ett telefonsamtal",
+				"title": "Ett dokument som vårt team granskar",
 				"short": "Dokument",
 				"summary": "Ett dokument som visar att ni driver verksamheten eller företräder den: ett registreringsbevis från Bolagsverket, Läkemedelsverkets beslut om tillstånd eller en fullmakt på verksamhetens brevpapper. En person i vårt team granskar det, oftast inom 48 timmar.",
 				"lead": "Skicka ett dokument som visar att ni driver verksamheten eller företräder den: ett registreringsbevis från Bolagsverket, Läkemedelsverkets beslut om tillstånd eller en fullmakt på verksamhetens brevpapper. Det krypteras innan det sparas och raderas 30 dagar efter beslutet."
@@ -1505,6 +1505,33 @@
 		}
 	},
 	"ProPage": {
+		"title": "Er verksamhets sida finns redan.",
+		"lead": "Apercura publicerar en saklig sida för varje apotek med tillstånd från Läkemedelsverket och för vårdcentralerna i Västra Götaland. Hitta er sida, ta över den kostnadsfritt och komplettera den.",
+		"search": {
+			"label": "Hitta verksamhetens sida",
+			"field": "Verksamhetens namn",
+			"hint": "Namnet som registret anger",
+			"submit": "Hitta sidan"
+		},
+		"stepsHeading": "Ta över sidan i tre steg",
+		"steps": {
+			"find": {
+				"title": "Hitta verksamhetens sida",
+				"description": "Sök på namnet, eller öppna sidan och välj ”Ta över den här sidan”. Formuläret tar också emot slutet av sidans adress, apotekets GLN eller vårdcentralens HSA-id, eller hela adressen. Sidan är redan ifylld med offentliga registers öppna data."
+			},
+			"verify": {
+				"title": "Visa att ni företräder verksamheten",
+				"description": "Skapa ett konto med er e-postadress och en andra faktor och skicka ett dokument: ett registreringsbevis från Bolagsverket, Läkemedelsverkets beslut om tillstånd eller en fullmakt på verksamhetens brevpapper. En person i vårt team granskar det, oftast inom 48 timmar. Har ni inget dokument till hands? Kontakta oss från verksamhetens sida."
+			},
+			"complete": {
+				"title": "Komplettera sidan",
+				"description": "Lägg till bild, öppettider, språk och en presentation av verksamheten. Apercura erbjuder inte tidsbokning på nätet i Sverige."
+			}
+		},
+		"sampleHeading": "Så ser en sida ut innan den tas över",
+		"sampleNote": "Påhittat exempel: den här verksamheten finns inte.",
+		"factsHeading": "Saklig, och likadan för alla",
+		"facts": "Sidorna innehåller bara sakliga uppgifter. Inga omdömen, ingen reklam och ingen betald rangordning: alla verksamheter visas på samma sätt.",
 		"benefitsIntro": "Den här sidan bygger på offentliga registers öppna data. Ta över den för att kontrollera och komplettera den:",
 		"benefits": [
 			"kostnadsfritt, utan abonnemang eller bindningstid;",

@@ -173,6 +173,7 @@
 		},
 		"methods": {
 			"document": {
+				"title": "Ein Dokument, von unserem Team geprüft",
 				"summary": "Ein Dokument, das belegt, dass Sie die Einrichtung führen oder in ihrem Auftrag handeln: die Betriebsbewilligung der Einrichtung oder ein Schreiben auf ihrem Briefpapier, das Sie dazu ermächtigt. Ein Mitglied unseres Teams prüft es, in der Regel innerhalb von 48 Stunden.",
 				"lead": "Senden Sie ein Dokument, das belegt, dass Sie die Einrichtung führen oder in ihrem Auftrag handeln: die Betriebsbewilligung der Einrichtung oder ein Schreiben auf ihrem Briefpapier, das Sie dazu ermächtigt. Es wird vor der Speicherung verschlüsselt und 30 Tage nach dem Entscheid gelöscht."
 			}
@@ -245,6 +246,30 @@
 		}
 	},
 	"ProPage": {
+		"title": "Die Seite Ihrer Einrichtung existiert bereits.",
+		"lead": "Apercura veröffentlicht eine sachliche Seite für jedes Spital, jede Klinik, jedes Alters- und Pflegeheim und jede Apotheke der offenen Listen der Schweiz. Finden Sie die Seite Ihrer Einrichtung, beanspruchen Sie sie kostenlos und ergänzen Sie sie.",
+		"search": {
+			"label": "Die Seite Ihrer Einrichtung finden",
+			"field": "Name der Einrichtung",
+			"hint": "Der Name, wie ihn die Liste führt",
+			"submit": "Seite finden"
+		},
+		"steps": {
+			"find": {
+				"title": "Die Seite Ihrer Einrichtung finden",
+				"description": "Suchen Sie nach dem Namen, oder öffnen Sie die Seite und folgen Sie «Diese Seite beanspruchen». Das Formular nimmt auch die Adresse der Seite oder ihr Ende mit vorangestelltem ch: (zum Beispiel ch:h123456789). Die Seite ist bereits mit den offenen Daten des Bundes und der Kantone ausgefüllt."
+			},
+			"verify": {
+				"title": "Zeigen Sie, dass Sie für die Einrichtung handeln",
+				"description": "Legen Sie ein Konto mit Ihrer E-Mail-Adresse und einem zweiten Faktor an und senden Sie ein Dokument: die Betriebsbewilligung der Einrichtung oder ein Schreiben auf ihrem Briefpapier, das Sie dazu ermächtigt. Ein Mitglied unseres Teams prüft es, in der Regel innerhalb von 48 Stunden. Kein Dokument zur Hand? Kontaktieren Sie uns über die Seite der Einrichtung."
+			},
+			"complete": {
+				"title": "Ergänzen Sie die Seite",
+				"description": "Ergänzen Sie ein Foto, Ihre Öffnungszeiten, die gesprochenen Sprachen, Ihre Website und die Angaben zur Barrierefreiheit. Eine Online-Terminbuchung bietet Apercura in der Schweiz nicht an."
+			}
+		},
+		"sampleNote": "Fiktives Beispiel: Diese Einrichtung gibt es nicht.",
+		"facts": "Die Seiten enthalten ausschliesslich sachliche Informationen. Es gibt keine Bewertungen, keine Werbung und kein bezahltes Ranking: Alle Einrichtungen werden gleich dargestellt.",
 		"benefitsIntro": "Diese Seite wurde aus den offenen Daten des Bundes und der Kantone erstellt. Beanspruchen Sie sie, um sie zu prüfen und zu ergänzen:",
 		"benefits": [
 			"kostenlos, ohne Abonnement und ohne Verpflichtung;",

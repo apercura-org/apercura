@@ -1106,7 +1106,7 @@
 				"done": "Iestādes pastkastīte apstiprināja pieteikumu."
 			},
 			"document": {
-				"title": "Dokuments un tālruņa zvans",
+				"title": "Dokuments, ko pārbauda mūsu komanda",
 				"short": "Dokuments",
 				"summary": "Dokuments, kas apliecina, ka rīkojaties iestādes vārdā: līgums ar Nacionālo veselības dienestu, izziņa no Ārstniecības iestāžu reģistra vai aptiekas speciālā atļauja (licence), vai arī Uzņēmumu reģistra izziņa ar pilnvaru uz iestādes veidlapas. Mūsu komandas loceklis to parasti pārbauda 48 stundu laikā.",
 				"lead": "Nosūtiet dokumentu, kas apliecina, ka rīkojaties iestādes vārdā: līgumu ar Nacionālo veselības dienestu, izziņu no Ārstniecības iestāžu reģistra vai aptiekas speciālo atļauju (licenci), vai arī Uzņēmumu reģistra izziņu ar pilnvaru uz iestādes veidlapas. Pirms saglabāšanas tas tiek šifrēts, un 30 dienas pēc lēmuma tas tiek dzēsts."
@@ -2094,6 +2094,33 @@
 		}
 	},
 	"ProPage": {
+		"title": "Jūsu iestādes lapa jau ir izveidota.",
+		"lead": "Apercura publicē faktu lapu par ģimenes ārstu praksēm, slimnīcām un aptiekām no valsts atvērtajiem datiem. Atrodiet savas iestādes lapu, pārņemiet to bez maksas un papildiniet.",
+		"search": {
+			"label": "Atrodiet iestādes lapu",
+			"field": "Iestādes nosaukums",
+			"hint": "Nosaukums, ar kādu iestāde ir reģistrā",
+			"submit": "Atrast lapu"
+		},
+		"stepsHeading": "Lapas pārņemšana trīs soļos",
+		"steps": {
+			"find": {
+				"title": "Atrodiet savas iestādes lapu",
+				"description": "Meklējiet pēc nosaukuma vai atveriet lapu un izvēlieties „Pārņemt šo lapu”. Veidlapa pieņem arī kodu lapas adreses beigās (piemēram, g010000006) vai visu adresi. Lapa jau ir aizpildīta ar valsts atvērtajiem datiem."
+			},
+			"verify": {
+				"title": "Pierādiet, ka rīkojaties iestādes vārdā",
+				"description": "Izveidojiet kontu ar savu e-pasta adresi un otro faktoru, tad nosūtiet dokumentu: līgumu ar Nacionālo veselības dienestu, izziņu no Ārstniecības iestāžu reģistra vai aptiekas speciālo atļauju (licenci), vai arī Uzņēmumu reģistra izziņu ar pilnvaru uz iestādes veidlapas. Mūsu komandas loceklis to parasti pārbauda 48 stundu laikā. Nav dokumenta pie rokas? Rakstiet mums no iestādes lapas."
+			},
+			"complete": {
+				"title": "Papildiniet to",
+				"description": "Pievienojiet fotoattēlu, darba laiku, valodas, kurās runājat, tīmekļvietni un informāciju par piekļūstamību. Pierakstu tiešsaistē Apercura Latvijā nepiedāvā."
+			}
+		},
+		"sampleHeading": "Kā lapa izskatās pirms pārņemšanas",
+		"sampleNote": "Izdomāts piemērs: šāda iestāde nepastāv.",
+		"factsHeading": "Fakti, vienādi visiem",
+		"facts": "Lapās ir tikai faktu informācija. Nav vērtējumu, reklāmas vai maksas reitinga: katra iestāde ir parādīta vienādi.",
 		"benefitsIntro": "Šī lapa ir izveidota no valsts atvērtajiem datiem. Pārņemiet to, lai to pārbaudītu un papildinātu:",
 		"benefits": [
 			"bez maksas, bez abonementa un bez saistībām;",

@@ -1191,7 +1191,7 @@
 				"done": "Palvelupaikan postilaatikko vahvisti pyynnön."
 			},
 			"document": {
-				"title": "Asiakirja ja puhelu",
+				"title": "Asiakirja, jonka tiimimme käy läpi",
 				"short": "Asiakirja",
 				"summary": "Asiakirja, joka osoittaa, että toimit palvelupaikan järjestäjän puolesta: valtakirja tai tehtävänkuvaus järjestäjän (esimerkiksi hyvinvointialueen) asiakirjapohjalla tai virallinen päätös, jossa sinut nimetään yksikön vastuuhenkilöksi. Tiimimme jäsen käy sen läpi, yleensä 48 tunnin kuluessa.",
 				"lead": "Lähetä asiakirja, joka osoittaa, että toimit palvelupaikan järjestäjän puolesta: valtakirja tai tehtävänkuvaus järjestäjän (esimerkiksi hyvinvointialueen) asiakirjapohjalla tai virallinen päätös, jossa sinut nimetään yksikön vastuuhenkilöksi. Se salataan ennen tallennusta ja poistetaan 30 päivän kuluttua päätöksestä."
@@ -2188,6 +2188,33 @@
 		}
 	},
 	"ProPage": {
+		"title": "Palvelupaikkasi sivu on jo olemassa.",
+		"lead": "Apercura julkaisee sivun jokaisesta Suomi.fi-palvelutietovarannossa kuvatusta julkisesta terveyspalvelupaikasta. Löydä palvelupaikkasi sivu, ota se maksutta haltuun ja täydennä sitä.",
+		"search": {
+			"label": "Löydä palvelupaikkasi sivu",
+			"field": "Palvelupaikan nimi",
+			"hint": "Nimi, jolla palvelupaikka on palvelutietovarannossa",
+			"submit": "Löydä sivu"
+		},
+		"stepsHeading": "Sivun haltuunotto kolmessa vaiheessa",
+		"steps": {
+			"find": {
+				"title": "Löydä palvelupaikkasi sivu",
+				"description": "Hae nimellä tai avaa sivu ja valitse ”Ota tämä sivu haltuun”. Lomake hyväksyy myös sivun osoitteen lopussa olevan tunnisteen tai koko osoitteen. Sivu on jo täytetty Suomi.fi-palvelutietovarannon tiedoilla."
+			},
+			"verify": {
+				"title": "Osoita, että toimit järjestäjän puolesta",
+				"description": "Luo käyttäjätili sähköpostiosoitteella ja toisella tekijällä ja lähetä asiakirja: valtakirja tai tehtävänkuvaus järjestäjän (esimerkiksi hyvinvointialueen) asiakirjapohjalla tai virallinen päätös, jossa sinut nimetään yksikön vastuuhenkilöksi. Tiimimme jäsen käy sen läpi, yleensä 48 tunnin kuluessa. Eikö asiakirjaa ole käsillä? Ota meihin yhteyttä palvelupaikan sivulta."
+			},
+			"complete": {
+				"title": "Täydennä sivua",
+				"description": "Lisää kuva, aukioloajat, palvelukielet, verkkosivu ja esteettömyystiedot. Apercura ei tarjoa Suomessa ajanvarausta verkossa."
+			}
+		},
+		"sampleHeading": "Miltä sivu näyttää ennen haltuunottoa",
+		"sampleNote": "Kuvitteellinen esimerkki: tätä palvelupaikkaa ei ole olemassa.",
+		"factsHeading": "Asiallinen ja kaikille sama",
+		"facts": "Sivuilla on vain asiatietoja. Ei arvioita, ei mainoksia eikä maksullista järjestystä: jokainen palvelupaikka esitetään samalla tavalla.",
 		"benefitsIntro": "Tämä sivu on koottu Suomi.fi-palvelutietovarannosta. Ottakaa se haltuun tarkistaaksenne ja täydentääksenne sitä:",
 		"benefits": [
 			"maksuton, ilman tilausta ja sitoumuksia;",

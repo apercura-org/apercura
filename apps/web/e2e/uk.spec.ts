@@ -229,3 +229,25 @@ test("a UK practice's Open Graph image is found by its marked segment", async ({
 	expect(response.headers()["content-type"]).toBe("image/png");
 	expect((await request.get("/og/praticien/the-example-surgery-a99001.png")).status()).toBe(404);
 });
+
+test("the professionals' page describes the UK's claim, never France's procedures", async ({
+	page,
+}) => {
+	const response = await page.goto("/gb/pro");
+	expect(response?.status()).toBe(200);
+	await expect(page.locator("html")).toHaveAttribute("lang", "en-GB");
+	await expect(
+		page.getByRole("heading", { level: 1, name: "Your practice's page already exists." }),
+	).toBeVisible();
+	const text = ((await page.locator("main").textContent()) ?? "").replace(/\s+/g, " ");
+	for (const foreign of ["Pro Santé Connect", "RPPS", "e-CPS", "CPS card", "French"]) {
+		expect(text, `/gb/pro mentions ${foreign}`).not.toContain(foreign);
+	}
+	// The UK's path: the ODS code, a document a person reviews, and no online booking.
+	expect(text).toContain("ODS code");
+	expect(text).toContain("an NHS contract or a letter from the commissioner");
+	expect(text).toContain("A member of our team reviews it");
+	expect(text).toContain("Online booking is not offered in the UK.");
+	await expect(page.getByLabel("Practice name")).toBeVisible();
+	expect(await axeViolations(page)).toEqual([]);
+});
