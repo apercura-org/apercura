@@ -2,18 +2,31 @@ import { describe, expect, it } from "vitest";
 import { claimPolicyOf } from "../claims";
 import { formatPhoneHr, normalizeHrPostcode, toE164Hr } from "../phone-hr";
 import {
+	HR_FACILITY_ID_SCHEMES,
 	HR_ID_SCHEME,
+	hrFacilitySlug,
 	hrPractitionerSlug,
 	isValidHrSourceId,
 	parseAtPractitionerSegment,
+	parseCyFacilitySegment,
 	parseCzFacilitySegment,
+	parseHrKey,
 	parseHrPractitionerSegment,
+	parseNlFacilitySegment,
 	parsePractitionerSegment,
 	parseSiPractitionerSegment,
 	slugifyHr,
 } from "../slugs";
 import { isHrListingSlug } from "../taxonomy/hr";
-import { adapterOfSegment, croatia, HR_COUNTIES, HR_LIST_IDS, HZZO_LISTS_PAGE } from "./index";
+import {
+	adapterOfSegment,
+	croatia,
+	HR_COUNTIES,
+	HR_DOCTOR_LIST_IDS,
+	HR_FACILITY_LIST_IDS,
+	HR_LIST_IDS,
+	HZZO_LISTS_PAGE,
+} from "./index";
 
 describe("the Croatian adapter", () => {
 	it("is a Croatian-language directory market without booking or e-identity claims", () => {
@@ -46,11 +59,16 @@ describe("the Croatian adapter", () => {
 		expect(HR_COUNTIES["21"]).toBe("Grad Zagreb");
 	});
 
-	it("names the insurer's four lists under its Otvorena dozvola, and GeoNames under CC BY 4.0", () => {
+	it("names the insurer's lists under its Otvorena dozvola, and GeoNames under CC BY 4.0", () => {
 		expect(croatia.registries.map((source) => source.id)).toEqual([...HR_LIST_IDS, "hr-geonames"]);
+		expect(HR_LIST_IDS).toEqual([...HR_DOCTOR_LIST_IDS, ...HR_FACILITY_LIST_IDS]);
 		for (const id of HR_LIST_IDS) {
 			const list = croatia.registries.find((source) => source.id === id);
-			expect(list?.provides).toEqual(["practitioners", "activities"]);
+			expect(list?.provides).toEqual(
+				(HR_FACILITY_LIST_IDS as readonly string[]).includes(id)
+					? ["establishments", "activities"]
+					: ["practitioners", "activities"],
+			);
 			expect(list?.url).toBe(HZZO_LISTS_PAGE);
 			expect(list?.licence).toContain("Otvorena dozvola");
 			expect(list?.attribution).toBe(
@@ -63,7 +81,10 @@ describe("the Croatian adapter", () => {
 	});
 
 	it("keys a doctor by the insurer's seven-digit code, in a segment no other market parses", () => {
-		expect(croatia.practitionerIds.map((scheme) => scheme.id)).toEqual([HR_ID_SCHEME]);
+		expect(croatia.practitionerIds.map((scheme) => scheme.id)).toEqual([
+			HR_ID_SCHEME,
+			...HR_FACILITY_ID_SCHEMES,
+		]);
 		expect(isValidHrSourceId("0185671")).toBe(true);
 		expect(isValidHrSourceId("185671")).toBe(false);
 		expect(isValidHrSourceId("01856710")).toBe(false);
@@ -82,6 +103,45 @@ describe("the Croatian adapter", () => {
 		expect(parsePractitionerSegment(slug)).toBeNull();
 		expect(parseSiPractitionerSegment(slug)).toBeNull();
 		expect(hrPractitionerSlug("", "", "0000007")).toBe("hr0000007");
+	});
+
+	it("keys an establishment by its code after a letter naming its list, never as a doctor", () => {
+		expect(HR_FACILITY_ID_SCHEMES).toEqual([
+			"HR-HZZO-SKZZ",
+			"HR-HZZO-FIZIO",
+			"HR-HZZO-NJEGA",
+			"HR-HZZO-LAB",
+		]);
+		const slug = hrFacilitySlug("Poliklinika Đurđević", "HR-HZZO-SKZZ", "000103942");
+		expect(slug).toBe("poliklinika-durdevic-hrs000103942");
+		expect(parseHrPractitionerSegment(slug)).toEqual({
+			idScheme: "HR-HZZO-SKZZ",
+			nationalId: "000103942",
+			namePart: "poliklinika-durdevic",
+		});
+		expect(parseHrKey("HRN200420046")).toEqual({
+			idScheme: "HR-HZZO-NJEGA",
+			nationalId: "200420046",
+		});
+		expect(parseHrKey("hrf200220020")?.idScheme).toBe("HR-HZZO-FIZIO");
+		expect(parseHrKey("hrl900019050")?.idScheme).toBe("HR-HZZO-LAB");
+		expect(parseHrKey("hr0185671")?.idScheme).toBe(HR_ID_SCHEME);
+		// A doctor's seven digits after a list's letter, or nine after `hr`, are nobody's key.
+		expect(parseHrKey("hrs0185671")).toBeNull();
+		expect(parseHrKey("hr000103942")).toBeNull();
+		expect(parseHrKey("hrx000103942")).toBeNull();
+		expect(parseHrPractitionerSegment("poliklinika-hrs00010394")).toBeNull();
+		expect(hrFacilitySlug("", "HR-HZZO-LAB", "900019050")).toBe("hrl900019050");
+		for (const parse of [
+			parseCzFacilitySegment,
+			parseAtPractitionerSegment,
+			parsePractitionerSegment,
+			parseSiPractitionerSegment,
+			parseCyFacilitySegment,
+			parseNlFacilitySegment,
+		]) {
+			expect(parse(slug), parse.name).toBeNull();
+		}
 	});
 
 	it("writes Croatian letters without their marks, đ as d", () => {

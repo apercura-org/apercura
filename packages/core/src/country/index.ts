@@ -57,6 +57,8 @@ export { GB_LONDON_REGION, GB_NATIONS, GB_REGIONS, gbNationOf, unitedKingdom } f
 export {
 	croatia,
 	HR_COUNTIES,
+	HR_DOCTOR_LIST_IDS,
+	HR_FACILITY_LIST_IDS,
 	HR_LIST_IDS,
 	type HrListId,
 	HZZO_LISTS_PAGE,
