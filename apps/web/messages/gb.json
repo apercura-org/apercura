@@ -170,6 +170,7 @@
 		},
 		"methods": {
 			"document": {
+				"title": "A document reviewed by our team",
 				"summary": "A document that shows you act for the practice: an NHS contract or a letter from the commissioner (ICB, health board or BSO) naming the practice, or a professional registration (GMC, GDC, GPhC) with a letter on the practice's letterhead. A member of our team reviews it, usually within 48 hours.",
 				"lead": "Send a document that shows you act for the practice: an NHS contract or a letter from its commissioner naming the practice, or your professional registration with a letter on the practice's letterhead. It is encrypted before it is stored, and deleted 30 days after the decision."
 			}
@@ -242,6 +243,30 @@
 		}
 	},
 	"ProPage": {
+		"title": "Your practice's page already exists.",
+		"lead": "Apercura publishes a factual page for every NHS GP practice, dental practice and pharmacy in the UK, built from NHS open data. Find your practice's page, claim it for free and complete it.",
+		"search": {
+			"label": "Find your practice's page",
+			"field": "Practice name",
+			"hint": "The name the NHS lists for the practice",
+			"submit": "Find the page"
+		},
+		"steps": {
+			"find": {
+				"title": "Find your practice's page",
+				"description": "Search by name, or open the page and follow “Claim this page”. The claim form also takes the practice's ODS code (for example A81001) or the page's address. The page is already filled with NHS open data."
+			},
+			"verify": {
+				"title": "Show that you act for the practice",
+				"description": "Create an account with your email address and a second factor, then send a document: an NHS contract or a letter from the commissioner (ICB, health board or BSO) naming the practice, or a professional registration (GMC, GDC, GPhC) with a letter on the practice's letterhead. A member of our team reviews it, usually within 48 hours. No document to hand? Contact us from the practice's page."
+			},
+			"complete": {
+				"title": "Complete it",
+				"description": "Add a photo, your opening hours, the languages spoken, your website and accessibility details. Online booking is not offered in the UK."
+			}
+		},
+		"sampleNote": "Fictitious example: this practice does not exist.",
+		"facts": "Pages carry factual information only. There are no ratings, no ads and no paid ranking: every practice is listed the same way.",
 		"benefitsIntro": "This page is built from NHS open data. Claim it to check and complete it:",
 		"benefits": [
 			"free, with no subscription or commitment;",

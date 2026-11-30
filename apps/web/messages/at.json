@@ -153,6 +153,7 @@
 		},
 		"methods": {
 			"document": {
+				"title": "Ein Nachweis, von unserem Team geprüft",
 				"summary": "Ein Foto Ihres Ausweises der Ärztekammer oder Zahnärztekammer oder einer Bestätigung Ihrer Eintragung in die Ärzteliste. Ein Mitglied unseres Teams prüft ihn, in der Regel innerhalb von 48 Stunden.",
 				"lead": "Senden Sie ein Foto Ihres Ausweises der Ärztekammer oder Zahnärztekammer oder einer Bestätigung Ihrer Eintragung in die Ärzteliste. Es wird vor dem Speichern verschlüsselt und 30 Tage nach der Entscheidung gelöscht."
 			}
@@ -225,6 +226,25 @@
 		}
 	},
 	"ProPage": {
+		"lead": "Apercura veröffentlicht eine sachliche Seite für jede Ärztin und jeden Arzt der offenen Ärztelisten der Länder. Finden Sie Ihre Seite, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
+		"search": {
+			"field": "Ihr Name",
+			"hint": "Vor- und Nachname, wie in der Ärzteliste"
+		},
+		"steps": {
+			"find": {
+				"description": "Suchen Sie nach Ihrem Namen, oder öffnen Sie Ihre Seite und folgen Sie „Diese Seite beanspruchen“. Das Formular nimmt auch die Kennung am Ende der Adresse Ihrer Seite (zum Beispiel w7983) oder die ganze Adresse. Die Seite ist bereits mit den Angaben der Ärzteliste ausgefüllt."
+			},
+			"verify": {
+				"description": "Legen Sie ein Konto mit Ihrer E-Mail-Adresse und einem zweiten Faktor an und senden Sie ein Foto Ihres Ausweises der Ärztekammer oder Zahnärztekammer oder eine Bestätigung Ihrer Eintragung in die Ärzteliste. Ein Mitglied unseres Teams prüft den Nachweis, in der Regel innerhalb von 48 Stunden. Fragen zur Beanspruchung? Kontaktieren Sie uns über Ihre Seite."
+			},
+			"complete": {
+				"title": "Vervollständigen Sie Ihre Seite",
+				"description": "Ergänzen Sie Ihr Foto, Ihre Honorare, die gesprochenen Sprachen, Ihre Ordinationszeiten und einen Text über Ihre Ordination. Eine Online-Terminbuchung bietet Apercura in Österreich nicht an."
+			}
+		},
+		"sampleNote": "Fiktives Beispiel: Diese Ärztin oder diesen Arzt gibt es nicht.",
+		"facts": "Die Seiten enthalten ausschließlich sachliche Informationen. Es gibt keine Bewertungen, keine Werbung und kein bezahltes Ranking: Alle Ärztinnen und Ärzte werden gleich dargestellt.",
 		"benefitsIntro": "Diese Seite basiert auf den offenen Ärztelisten der Länder. Beanspruchen Sie sie, um sie zu prüfen und zu vervollständigen:",
 		"benefits": [
 			"kostenlos, ohne Abonnement und ohne Verpflichtung;",

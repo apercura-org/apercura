@@ -173,6 +173,7 @@
 		},
 		"methods": {
 			"document": {
+				"title": "Un document examiné par notre équipe",
 				"summary": "Un document qui prouve que vous dirigez l’établissement ou agissez pour son compte : l’autorisation d’exploiter de l’établissement, ou une lettre sur son papier à en-tête qui vous y autorise. Un membre de notre équipe l’examine, en général sous 48 heures.",
 				"lead": "Envoyez un document qui prouve que vous dirigez l’établissement ou agissez pour son compte : l’autorisation d’exploiter de l’établissement, ou une lettre sur son papier à en-tête qui vous y autorise. Il est chiffré avant d’être conservé et supprimé 30 jours après la décision."
 			}
@@ -245,6 +246,32 @@
 		}
 	},
 	"ProPage": {
+		"title": "La page de votre établissement existe déjà.",
+		"lead": "Apercura publie une page factuelle pour chaque hôpital, clinique, EMS et pharmacie des listes ouvertes de Suisse. Trouvez celle de votre établissement, revendiquez-la gratuitement et complétez-la.",
+		"search": {
+			"label": "Trouver la page de votre établissement",
+			"field": "Nom de l’établissement",
+			"hint": "Le nom tel que la liste l’indique",
+			"submit": "Trouver la page"
+		},
+		"stepsHeading": "Revendiquer sa page, en trois étapes",
+		"steps": {
+			"find": {
+				"title": "Trouvez la page de votre établissement",
+				"description": "Cherchez par nom, ou ouvrez la page et suivez « Revendiquer cette page ». Le formulaire accepte aussi l’adresse de la page, ou sa fin précédée de ch: (par exemple ch:h123456789). La page est déjà remplie avec les données ouvertes de la Confédération et des cantons."
+			},
+			"verify": {
+				"title": "Montrez que vous agissez pour l’établissement",
+				"description": "Créez un compte avec votre adresse e-mail et un second facteur, puis envoyez un document : l’autorisation d’exploiter de l’établissement, ou une lettre sur son papier à en-tête qui vous y autorise. Un membre de notre équipe l’examine, en général sous 48 heures. Pas de document sous la main ? Contactez-nous depuis la page de l’établissement."
+			},
+			"complete": {
+				"title": "Complétez-la",
+				"description": "Ajoutez une photo, vos horaires, les langues parlées, votre site web et les informations d’accessibilité. Apercura ne propose pas de prise de rendez-vous en ligne en Suisse."
+			}
+		},
+		"sampleHeading": "À quoi ressemble une page avant revendication",
+		"sampleNote": "Exemple fictif : cet établissement n’existe pas.",
+		"facts": "Les pages ne portent que des informations factuelles. Ni notes, ni publicité, ni classement payant : chaque établissement figure de la même façon.",
 		"benefitsIntro": "Cette page a été créée d’après les données ouvertes de la Confédération et des cantons. Revendiquez-la pour la vérifier et la compléter :",
 		"benefits": [
 			"gratuit, sans abonnement ni engagement ;",

@@ -1107,7 +1107,7 @@
 				"done": "Įstaigos pašto dėžutė patvirtino prašymą."
 			},
 			"document": {
-				"title": "Dokumentas ir skambutis",
+				"title": "Dokumentas, kurį patikrina mūsų komanda",
 				"short": "Dokumentas",
 				"summary": "Dokumentas, įrodantis, kad atstovaujate įstaigai: VASPVT išduotos licencijos kopija arba Juridinių asmenų registro išrašas su įgaliojimu įstaigos blanke. Mūsų komandos narys paprastai jį patikrina per 48 valandas.",
 				"lead": "Atsiųskite dokumentą, įrodantį, kad atstovaujate įstaigai: VASPVT išduotos licencijos kopiją arba Juridinių asmenų registro išrašą su įgaliojimu įstaigos blanke. Prieš išsaugant jis užšifruojamas ir ištrinamas praėjus 30 dienų po sprendimo."
@@ -2074,6 +2074,33 @@
 		}
 	},
 	"ProPage": {
+		"title": "Jūsų įstaigos puslapis jau yra.",
+		"lead": "Apercura skelbia faktinį kiekvienos licencijuotos sveikatos priežiūros įstaigos veiklos vietos puslapį pagal VASPVT licencijų duomenis. Raskite savo įstaigos puslapį, nemokamai jį perimkite ir papildykite.",
+		"search": {
+			"label": "Raskite įstaigos puslapį",
+			"field": "Įstaigos pavadinimas",
+			"hint": "Pavadinimas, kuriuo įstaiga įrašyta licencijų duomenyse",
+			"submit": "Rasti puslapį"
+		},
+		"stepsHeading": "Puslapio perėmimas trimis žingsniais",
+		"steps": {
+			"find": {
+				"title": "Raskite savo įstaigos puslapį",
+				"description": "Ieškokite pagal pavadinimą arba atidarykite puslapį ir pasirinkite „Perimti šį puslapį“. Formoje taip pat galite įvesti įstaigos kodą iš puslapio adreso pabaigos (pavyzdžiui, 9000-90000009) arba visą adresą. Puslapis jau užpildytas VASPVT licencijų duomenimis."
+			},
+			"verify": {
+				"title": "Įrodykite, kad atstovaujate įstaigai",
+				"description": "Susikurkite paskyrą su el. pašto adresu ir antruoju veiksniu, tada atsiųskite dokumentą: VASPVT išduotos licencijos kopiją arba Juridinių asmenų registro išrašą su įgaliojimu įstaigos blanke. Mūsų komandos narys paprastai jį patikrina per 48 valandas. Turite klausimų dėl perėmimo? Susisiekite su mumis iš įstaigos puslapio."
+			},
+			"complete": {
+				"title": "Papildykite jį",
+				"description": "Pridėkite nuotrauką, kainas ir kalbas, kuriomis bendraujate. Registracijos internetu Apercura Lietuvoje kol kas nesiūlo."
+			}
+		},
+		"sampleHeading": "Kaip puslapis atrodo prieš perėmimą",
+		"sampleNote": "Išgalvotas pavyzdys: tokios įstaigos nėra.",
+		"factsHeading": "Faktai, vienodi visiems",
+		"facts": "Puslapiuose pateikiama tik faktinė informacija. Jokių vertinimų, reklamos ar mokamų reitingų: kiekviena įstaiga pateikiama vienodai.",
 		"benefitsIntro": "Šis puslapis sukurtas pagal VASPVT licencijų duomenis. Perimkite jį, kad galėtumėte patikrinti ir papildyti:",
 		"benefits": [
 			"nemokamai, be prenumeratos ir be įsipareigojimų;",

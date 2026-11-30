@@ -173,6 +173,7 @@
 		},
 		"methods": {
 			"document": {
+				"title": "A document reviewed by our team",
 				"summary": "A document that shows you run the facility or act for it: its certificate of registration (PSI or HIQA), or a letter on its letterhead authorising you. A member of our team reviews it, usually within 48 hours.",
 				"lead": "Send a document that shows you run the facility or act for it: its certificate of registration (PSI or HIQA), or a letter on its letterhead authorising you. It is encrypted before it is stored, and deleted 30 days after the decision."
 			}
@@ -245,6 +246,30 @@
 		}
 	},
 	"ProPage": {
+		"title": "Your facility's page already exists.",
+		"lead": "Apercura publishes a factual page for every registered pharmacy and nursing home in Ireland, and for the HSE's hospitals and health centres, built from Ireland's public registers. Find your facility's page, claim it for free and complete it.",
+		"search": {
+			"label": "Find your facility's page",
+			"field": "Facility name",
+			"hint": "The name the register lists for the facility",
+			"submit": "Find the page"
+		},
+		"steps": {
+			"find": {
+				"title": "Find your facility's page",
+				"description": "Search by name, or open the page and follow “Claim this page”. The claim form also takes the page's address, or its key after ie: (for example ie:p1234). The page is already filled with the registers' public data."
+			},
+			"verify": {
+				"title": "Show that you act for the facility",
+				"description": "Create an account with your email address and a second factor, then send a document: the facility's certificate of registration (PSI or HIQA), or a letter on its letterhead authorising you. A member of our team reviews it, usually within 48 hours. No document to hand? Contact us from the facility's page."
+			},
+			"complete": {
+				"title": "Complete it",
+				"description": "Add a photo, your opening hours, the languages spoken, your website and accessibility details. Online booking is not offered in Ireland."
+			}
+		},
+		"sampleNote": "Fictitious example: this facility does not exist.",
+		"facts": "Pages carry factual information only. There are no ratings, no ads and no paid ranking: every facility is listed the same way.",
 		"benefitsIntro": "This page is built from Ireland's public registers. Claim it to check and complete it:",
 		"benefits": [
 			"free, with no subscription or commitment;",

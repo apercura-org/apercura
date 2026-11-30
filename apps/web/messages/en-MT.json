@@ -173,6 +173,7 @@
 		},
 		"methods": {
 			"document": {
+				"title": "A document reviewed by our team",
 				"summary": "A document that shows you run the pharmacy or act for it: its pharmacy licence from the Medicines Authority, or a letter on its letterhead authorising you. A member of our team reviews it, usually within 48 hours.",
 				"lead": "Send a document that shows you run the pharmacy or act for it: its pharmacy licence from the Medicines Authority, or a letter on its letterhead authorising you. It is encrypted before it is stored, and deleted 30 days after the decision."
 			}
@@ -245,6 +246,30 @@
 		}
 	},
 	"ProPage": {
+		"title": "Your pharmacy's page already exists.",
+		"lead": "Apercura publishes a factual page for every licensed community pharmacy in Malta and Gozo, built from the Medicines Authority's register. Find your pharmacy's page, claim it for free and complete it.",
+		"search": {
+			"label": "Find your pharmacy's page",
+			"field": "Pharmacy name",
+			"hint": "The name the Medicines Authority lists",
+			"submit": "Find the page"
+		},
+		"steps": {
+			"find": {
+				"title": "Find your pharmacy's page",
+				"description": "Search by name, or open the page and follow “Claim this page”. The claim form also takes the pharmacy's licence number (for example DL 001) or the page's address. The page is already filled with the register's data."
+			},
+			"verify": {
+				"title": "Show that you run the pharmacy",
+				"description": "Create an account with your email address and a second factor, then send a document: the pharmacy licence from the Medicines Authority, or a letter on the pharmacy's letterhead authorising you. A member of our team reviews it, usually within 48 hours. No document to hand? Contact us from the pharmacy's page."
+			},
+			"complete": {
+				"title": "Complete it",
+				"description": "Add a photo, your opening hours, the languages spoken, your website and accessibility details. Online booking is not offered in Malta."
+			}
+		},
+		"sampleNote": "Fictitious example: this pharmacy does not exist.",
+		"facts": "Pages carry factual information only. There are no ratings, no ads and no paid ranking: every pharmacy is listed the same way.",
 		"benefitsIntro": "This page is built from the Medicines Authority's register of licensed pharmacies. Claim it to check and complete it:",
 		"benefits": [
 			"free, with no subscription or commitment;",

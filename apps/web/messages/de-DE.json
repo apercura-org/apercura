@@ -175,6 +175,7 @@
 		},
 		"methods": {
 			"document": {
+				"title": "Ein Nachweis, von unserem Team geprüft",
 				"summary": "Ein Nachweis, dass Sie die Einrichtung leiten oder in ihrem Namen handeln: ein Auszug aus dem Handelsregister oder Vereinsregister des Trägers, die Betriebserlaubnis der Apotheke, oder ein Schreiben auf dem Briefkopf der Einrichtung, das Ihre Funktion nennt. Ein Mitglied unseres Teams prüft ihn, in der Regel innerhalb von 48 Stunden.",
 				"lead": "Senden Sie einen Nachweis, dass Sie die Einrichtung leiten oder in ihrem Namen handeln: einen Registerauszug des Trägers, die Betriebserlaubnis der Apotheke oder ein Schreiben auf dem Briefkopf der Einrichtung. Er wird vor dem Speichern verschlüsselt und 30 Tage nach der Entscheidung gelöscht."
 			}
@@ -247,6 +248,30 @@
 		}
 	},
 	"ProPage": {
+		"title": "Die Seite Ihrer Einrichtung existiert bereits.",
+		"lead": "Apercura veröffentlicht eine sachliche Seite für jedes Krankenhaus und jede Reha-Klinik des amtlichen Krankenhausverzeichnisses und für die Apotheken in Thüringen und Brandenburg. Finden Sie die Seite Ihrer Einrichtung, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
+		"search": {
+			"label": "Die Seite Ihrer Einrichtung finden",
+			"field": "Name der Einrichtung",
+			"hint": "Der Name, wie ihn das Verzeichnis führt",
+			"submit": "Seite finden"
+		},
+		"steps": {
+			"find": {
+				"title": "Die Seite Ihrer Einrichtung finden",
+				"description": "Suchen Sie nach dem Namen, oder öffnen Sie die Seite und folgen Sie „Diese Seite beanspruchen“. Das Formular nimmt auch die Kennung am Ende der Adresse der Seite (zum Beispiel k0a1b2c3d4e) oder die ganze Adresse. Die Seite ist bereits mit den Angaben der offenen Verzeichnisse ausgefüllt."
+			},
+			"verify": {
+				"title": "Zeigen Sie, dass Sie für die Einrichtung handeln",
+				"description": "Legen Sie ein Konto mit Ihrer E-Mail-Adresse und einem zweiten Faktor an und senden Sie einen Nachweis: einen Auszug aus dem Handelsregister oder Vereinsregister des Trägers, die Betriebserlaubnis der Apotheke oder ein Schreiben auf dem Briefkopf der Einrichtung, das Ihre Funktion nennt. Ein Mitglied unseres Teams prüft ihn, in der Regel innerhalb von 48 Stunden. Kein Nachweis zur Hand? Kontaktieren Sie uns über die Seite der Einrichtung."
+			},
+			"complete": {
+				"title": "Vervollständigen Sie die Seite",
+				"description": "Ergänzen Sie ein Foto, Ihre Öffnungs- und Sprechzeiten, die gesprochenen Sprachen, Ihre Website und Angaben zur Barrierefreiheit. Eine Online-Terminbuchung bietet Apercura in Deutschland nicht an."
+			}
+		},
+		"sampleNote": "Fiktives Beispiel: Diese Einrichtung gibt es nicht.",
+		"facts": "Die Seiten enthalten ausschließlich sachliche Informationen. Es gibt keine Bewertungen, keine Werbung und kein bezahltes Ranking: Alle Einrichtungen werden gleich dargestellt.",
 		"benefitsIntro": "Diese Seite beruht auf offenen amtlichen Verzeichnissen. Beanspruchen Sie sie, um sie zu prüfen und zu vervollständigen:",
 		"benefits": [
 			"kostenlos, ohne Abonnement und ohne Verpflichtung;",

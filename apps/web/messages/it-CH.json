@@ -173,6 +173,7 @@
 		},
 		"methods": {
 			"document": {
+				"title": "Un documento esaminato dal nostro team",
 				"summary": "Un documento che dimostri che dirige la struttura o agisce per suo conto: l’autorizzazione d’esercizio della struttura, oppure una lettera su carta intestata della struttura che la autorizza. Un membro del nostro team lo esamina, di solito entro 48 ore.",
 				"lead": "Invii un documento che dimostri che dirige la struttura o agisce per suo conto: l’autorizzazione d’esercizio della struttura, oppure una lettera su carta intestata della struttura che la autorizza. Viene cifrato prima di essere conservato ed eliminato 30 giorni dopo la decisione."
 			}
@@ -245,6 +246,30 @@
 		}
 	},
 	"ProPage": {
+		"title": "La pagina della sua struttura esiste già.",
+		"lead": "Apercura pubblica una pagina oggettiva per ogni ospedale, clinica, casa per anziani e farmacia degli elenchi aperti della Svizzera. Trovi quella della sua struttura, la rivendichi gratuitamente e la completi.",
+		"search": {
+			"label": "Trovare la pagina della sua struttura",
+			"field": "Nome della struttura",
+			"hint": "Il nome come lo riporta l’elenco",
+			"submit": "Trovare la pagina"
+		},
+		"steps": {
+			"find": {
+				"title": "Trovi la pagina della sua struttura",
+				"description": "Cerchi per nome, oppure apra la pagina e segua «Rivendicare questa pagina». Il modulo accetta anche l’indirizzo della pagina, o la sua fine preceduta da ch: (per esempio ch:h123456789). La pagina è già compilata con i dati aperti della Confederazione e dei Cantoni."
+			},
+			"verify": {
+				"title": "Dimostri che agisce per la struttura",
+				"description": "Crei un account con il suo indirizzo e-mail e un secondo fattore, poi invii un documento: l’autorizzazione d’esercizio della struttura, oppure una lettera su carta intestata della struttura che la autorizza. Un membro del nostro team lo esamina, di solito entro 48 ore. Non ha un documento a portata di mano? Ci contatti dalla pagina della struttura."
+			},
+			"complete": {
+				"title": "La completi",
+				"description": "Aggiunga una foto, gli orari, le lingue parlate, il suo sito web e le informazioni sull’accessibilità. Apercura non offre la prenotazione online in Svizzera."
+			}
+		},
+		"sampleNote": "Esempio fittizio: questa struttura non esiste.",
+		"facts": "Le pagine riportano solo informazioni oggettive. Niente valutazioni, niente pubblicità, nessuna classifica a pagamento: ogni struttura figura allo stesso modo.",
 		"benefitsIntro": "Questa pagina è stata creata dai dati aperti della Confederazione e dei Cantoni. La rivendichi per verificarla e completarla:",
 		"benefits": [
 			"gratis, senza abbonamento né impegno;",

@@ -246,3 +246,34 @@ test("a German facility's Open Graph image is found by its marked segment", asyn
 	expect(response.headers()["content-type"]).toBe("image/png");
 	expect((await request.get("/og/praticien/beispiel-apotheke-th9001.png")).status()).toBe(404);
 });
+
+test("the professionals' page describes Germany's claim, never France's procedures", async ({
+	page,
+}) => {
+	const response = await page.goto("/de/pro");
+	expect(response?.status()).toBe(200);
+	await expect(page.locator("html")).toHaveAttribute("lang", "de-DE");
+	await expect(
+		page.getByRole("heading", { level: 1, name: "Die Seite Ihrer Einrichtung existiert bereits." }),
+	).toBeVisible();
+	const text = ((await page.locator("main").textContent()) ?? "").replace(/\s+/g, " ");
+	for (const foreign of ["Pro Santé Connect", "RPPS", "e-CPS", "französisch", "Frankreich"]) {
+		expect(text, `/de/pro mentions ${foreign}`).not.toContain(foreign);
+	}
+	// Germany's path: the page's key, a document a person reviews, and no online booking.
+	expect(text).toContain("die Kennung am Ende der Adresse der Seite");
+	expect(text).toContain("Handelsregister oder Vereinsregister des Trägers");
+	expect(text).toContain("Ein Mitglied unseres Teams prüft ihn");
+	expect(text).toContain("Eine Online-Terminbuchung bietet Apercura in Deutschland nicht an.");
+	await expect(page.getByLabel("Name der Einrichtung")).toBeVisible();
+	expect(await axeViolations(page)).toEqual([]);
+});
+
+test("France's professionals' page keeps Pro Santé Connect and the RPPS", async ({ page }) => {
+	await page.goto("/fr/pro");
+	const text = ((await page.locator("main").textContent()) ?? "").replace(/\s+/g, " ");
+	expect(text).toContain("Pro Santé Connect");
+	expect(text).toContain("RPPS");
+	await page.goto("/fr-de/pro");
+	expect(await page.locator("main").textContent()).toContain("RPPS-Nummer");
+});
