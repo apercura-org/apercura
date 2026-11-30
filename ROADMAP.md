@@ -283,10 +283,11 @@ theirs where the register gives it. Left:
 - Warsaw's districts as places, once the register codes most units by district (two thirds carry
   the city's code only today).
 
-### 6. Belgium (`/be-fr`, `/be-nl`, `/be-de`) and Luxembourg (`/lu-fr`, `/lu-de`): claimed pages
+### 6. Belgium (`/be`, `/be-fr`) and Luxembourg (`/lu-fr`, `/lu-de`): claimed pages for people
 
 - Belgium: no page for a practitioner who has not opted in (DPA decision 149/2023); never ask
-  patients for their national register number. Dutch interface (`nl`) for Flanders.
+  patients for their national register number. Its places of care are open since #247 (section
+  10a-bis), under `/be` in Dutch and `/be-fr` in French.
 - Luxembourg: check the Collège médical charter (no priority placement) and the rule on
   directories for other health professions.
 
@@ -409,6 +410,28 @@ Autoriteit Persoonsgegevens, claims by documents, no booking
   BIG registration of whoever claims a page.
 - GPs, dentists and other practices: no open list (the LRZa has no bulk file and no licence).
 - A Frisian interface (`/nl-fy`), if asked for; Fryslân's place names already come from GeoNames.
+
+### 10a-bis. Belgium (`/be`, `/be-fr`): open, places of care
+
+Done in [#247](https://github.com/apercura-org/apercura/issues/247): `/be` in Dutch (locale
+`nl-BE`, over the Netherlands' Dutch catalog) and `/be-fr` in French (`fr-BE`), built monthly by
+`etl:be` from Flanders' care facilities recognised by the Department of Care (Modellicentie voor
+gratis hergebruik, "Bron: VAZG": 98 hospital campuses, 43 psychiatric hospital campuses, 808 care
+homes, 39 psychiatric care homes, 83 mental-health centre sites, 87 home nursing services) and
+Wallonia's care homes (AViQ via ODWB, CC BY 4.0: 583), placed in GeoNames' 565 municipalities; a
+legal notice under article XII.6 of the Code of Economic Law, a privacy notice under the GDPR and
+the Act of 30 July 2018 naming the Data Protection Authority, claims by documents, no booking
+([data import](./docs/data-import.md#belgium),
+[ADR 0002](./docs/adr/0002-multi-country.md#belgium-be)). Practitioners stay opt-in (DPA decision
+149/2023). Left:
+
+- Have a lawyer admitted in Belgium review the legal notice, privacy notice, terms and
+  accessibility statement in Dutch and French, and native speakers the `nl-BE` and `fr-BE` texts.
+- Send the AFMPS the letter of
+  [`docs/data-requests/be-afmps.md`](./docs/data-requests/be-afmps.md) for the 4,799 pharmacies.
+- Brussels' and Wallonia's hospitals, Wallonia's mental-health services and home nursing, the
+  German-speaking Community's care homes: no open list yet.
+- A German interface (`/be-de`) once a German-language list is open.
 
 ### 10b. Other small open-data markets
 

@@ -48,7 +48,7 @@
 	},
 	"LocaleSwitcher": {
 		"label": "Taal",
-		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} other {Onbekende taal}}",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} nl {Nederlands} other {Onbekende taal}}",
 		"current": "Taal: <value>{language}</value>"
 	},
 	"CountrySwitcher": {
@@ -104,7 +104,8 @@
 			"SE": "Zweden",
 			"MT": "Malta",
 			"HR": "Kroatië",
-			"NL": "Nederland"
+			"NL": "Nederland",
+			"BE": "België"
 		}
 	},
 	"HomePage": {

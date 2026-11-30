@@ -38,7 +38,7 @@ The verdicts were harmonised to this scale. Croatia's research notes said "possi
 | Cyprus (cy)                 | POSSIBLE (small)         | Private pharmacies list; state hospitals and health centres        | CC BY 4.0                                          |
 | Denmark (dk)                | PARTIAL                  | SOR, nightly, 101,121 rows                                         | none stated ("frit tilgængelige")                  |
 | Croatia (hr)                | POSSIBLE                 | HZZO contracted providers; Zagreb layers                           | HZZO's Otvorena dozvola; Otvorena dozvola (Zagreb) |
-| Belgium (be)                | PARTIAL                  | Flanders care points; Wallonia care homes; AFMPS pharmacies        | Flemish free reuse; CC BY; AFMPS needs permission  |
+| Belgium (be)                | PARTIAL (open, #247)     | Flanders care points; Wallonia care homes; AFMPS pharmacies        | Flemish free reuse; CC BY; AFMPS needs permission  |
 | Netherlands (nl)            | PARTIAL (open, #246)     | IGJ pharmacy register; RIVM hospital locations (VZinfo.nl)         | CC0; free reuse with credit                        |
 | Sweden (se)                 | PARTIAL                  | Läkemedelsverket licensed pharmacies                               | CC BY 4.0                                          |
 | Malta (mt)                  | PARTIAL                  | Medicines Authority licensed pharmacies                            | CC BY 4.0                                          |
@@ -227,7 +227,9 @@ locations on VZinfo.nl rather than the emergency-department survey below:
 
 ## Belgium (be)
 
-**Verdict: PARTIAL**, close to possible.
+**Verdict: PARTIAL**, close to possible. **Opened (#247, 2026-11-30)** from the Flemish and Walloon
+lists below: 1,158 Flemish sites of six kinds and 583 Walloon care homes; the AFMPS letter is
+[`docs/data-requests/be-afmps.md`](../data-requests/be-afmps.md) (not sent).
 
 - Open and licensed: Flanders (about 5,500 care points, free re-use model licence) and Wallonia (857 elderly-care homes, CC BY).
 - National pharmacy list (4,799 with coordinates): published by the AFMPS/FAGG, but its website notice demands prior authorisation for reproduction. Ask for a written licence. Our reading, UNVERIFIED: the federal reuse law of 4 May 2016, as amended, should make it reusable.

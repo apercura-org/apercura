@@ -27,7 +27,8 @@ export type SitemapKind = (typeof SITEMAP_KINDS)[number];
 
 /**
  * The markets with sitemaps, by the path segment of each indexed language: one per market, and
- * Switzerland's three (`ch`, `ch-fr`, `ch-it`), each the same pages at its own paths. A market
+ * Switzerland's three (`ch`, `ch-fr`, `ch-it`) and Belgium's two (`be`, `be-fr`), each the same pages at
+ * its own paths. A market
  * missing here has no sitemap at all: its chunks are dropped (`inEveryLanguage`).
  */
 export const SITEMAP_MARKETS = [
@@ -54,6 +55,8 @@ export const SITEMAP_MARKETS = [
 	"mt",
 	"hr",
 	"nl",
+	"be",
+	"be-fr",
 ] as const;
 export type SitemapMarket = (typeof SITEMAP_MARKETS)[number];
 

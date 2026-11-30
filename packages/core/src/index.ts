@@ -17,6 +17,7 @@ export {
 } from "./normalize";
 export * from "./pagination";
 export { formatPhoneAt, toE164At } from "./phone-at";
+export { BE_POSTCODE, formatPhoneBe, isBeMobile, normalizeBePostcode, toE164Be } from "./phone-be";
 export { CH_POSTCODE, formatPhoneCh, normalizeChPostcode, toE164Ch } from "./phone-ch";
 export {
 	CY_POSTCODE,
@@ -64,6 +65,13 @@ export {
 	type AtIdScheme,
 	type AtPractitionerSegment,
 	atPractitionerSlug,
+	BE_ID_SCHEMES,
+	type BeFacilityKey,
+	type BeFacilitySegment,
+	type BeIdScheme,
+	beDisplayId,
+	beFacilitySlug,
+	beUrlKey,
 	CH_ID_SCHEMES,
 	type ChFacilityKey,
 	type ChFacilitySegment,
@@ -126,6 +134,7 @@ export {
 	ieFacilitySlug,
 	ieUrlKey,
 	isValidAtSourceId,
+	isValidBeSourceId,
 	isValidChSourceId,
 	isValidCySourceId,
 	isValidCzSourceId,
@@ -184,6 +193,8 @@ export {
 	type PlFacilitySegment,
 	type PractitionerSegment,
 	parseAtPractitionerSegment,
+	parseBeFacilitySegment,
+	parseBeKey,
 	parseChFacilitySegment,
 	parseChKey,
 	parseCyFacilitySegment,

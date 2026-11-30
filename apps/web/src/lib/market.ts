@@ -1,5 +1,6 @@
 import {
 	austria,
+	belgium,
 	CH_ATTRIBUTION_DATE,
 	croatia,
 	cyprus,
@@ -30,6 +31,7 @@ import {
 } from "@apercura/core/country";
 import {
 	AT_PROFESSIONS,
+	BE_PROFESSIONS,
 	CH_PROFESSIONS,
 	CY_PROFESSIONS,
 	CZ_PROFESSIONS,
@@ -96,7 +98,7 @@ export function marketBooks(locale: Locale): boolean {
  * `IT_PHARMACY` → `farmacie`, `DE_PHARMACY` → `apotheken`, `CH_HOSPITAL` → `spital`,
  * `EE_PHARMACY` → `apteegid`, `NO_PHARMACY` → `apotek`,
  * `IE_PHARMACY` → `pharmacy`, `LT_DENTAL` → `odontologijos-klinikos`, `SI_DENTIST` → `zobozdravnik`, `CY_PHARMACY` → `farmakeia`, `SE_PHARMACY` → `apoteken`,
- * `MT_PHARMACY` → `community-pharmacies`, `HR_DENTIST` → `dentalna-medicina`, `NL_PHARMACY` → `apotheek`).
+ * `MT_PHARMACY` → `community-pharmacies`, `HR_DENTIST` → `dentalna-medicina`, `NL_PHARMACY` → `apotheek`, `BE_CARE_HOME` → `woonzorgcentra`).
  */
 export function professionSlugOf(code: string): string {
 	return (
@@ -121,6 +123,7 @@ export function professionSlugOf(code: string): string {
 		MT_PROFESSIONS[code]?.slug ??
 		HR_PROFESSIONS[code]?.slug ??
 		NL_PROFESSIONS[code]?.slug ??
+		BE_PROFESSIONS[code]?.slug ??
 		""
 	);
 }
@@ -739,6 +742,30 @@ export function dutchSourcesOf(
 		.map((registry) => ({ name: registry.name, attribution: registry.attribution ?? "" }));
 }
 
+/** The places' source of every Belgian page: GeoNames' provinces, municipalities and postcodes. */
+export const BE_PLACE_SOURCE_IDS: readonly string[] = ["be-geonames"];
+
+/**
+ * The sources a Belgian page is built from, with the credit each asks for, in the page's language
+ * where its publisher words it in that language (`attributions`): its list (Flanders' care
+ * facilities, "Bron: VAZG", or AViQ's establishments for older people, CC BY 4.0) and GeoNames'
+ * places.
+ */
+export function belgianSourcesOf(
+	activitySources: readonly (string | undefined)[],
+	language: string,
+): { name: string; attribution: string }[] {
+	const listed = activitySources.filter((source): source is string => Boolean(source));
+	if (listed.length === 0) return [];
+	const ids = new Set([...listed, ...BE_PLACE_SOURCE_IDS]);
+	return belgium.registries
+		.filter((registry) => ids.has(registry.id) && registry.attribution)
+		.map((registry) => ({
+			name: registry.name,
+			attribution: registry.attributions?.[language] ?? registry.attribution ?? "",
+		}));
+}
+
 /** The sources of the HSE's Health Atlas, a March 2020 snapshot (`IE_HSE_ATLAS_DATE`). */
 export const IE_HSE_SOURCES: ReadonlySet<string> = new Set([
 	"ie-hse-hospitals",
@@ -753,7 +780,7 @@ export const IE_HSE_SOURCES: ReadonlySet<string> = new Set([
  * IODL 2.0 and CC BY 4.0, Germany's Destatis, CC BY 4.0 and dl-de/by-2-0 sources, Switzerland's,
  * Estonia's CC BY-NC-SA 3.0, CC0 and Land Board sources, Ireland's re-use conditions and CC BY 4.0, Lithuania's CC BY 4.0,
  * Sweden's CC BY 4.0 and CC0 lists, Malta's CC BY 4.0, the Netherlands' CC0, RIVM and CC BY 4.0
- * sources); empty for
+ * sources, Belgium's free-reuse and CC BY 4.0 lists); empty for
  * France, whose provenance line is the catalog's. `sourceDate` dates Spain's REGCESS line,
  * Italy's list and the obtaining of Poland's register, `producedAt` the production of Poland's.
  */
@@ -813,6 +840,12 @@ export function openDataSourcesOf(
 	if (country === "SE") return swedishSourcesOf(activities.map((activity) => activity.source));
 	if (country === "MT") return malteseSourcesOf(activities.map((activity) => activity.source));
 	if (country === "NL") return dutchSourcesOf(activities.map((activity) => activity.source));
+	if (country === "BE") {
+		return belgianSourcesOf(
+			activities.map((activity) => activity.source),
+			language,
+		);
+	}
 	if (country === "CH") {
 		return activities.length > 0
 			? swissSourcesOf(

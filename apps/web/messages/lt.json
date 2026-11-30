@@ -48,7 +48,7 @@
 	},
 	"LocaleSwitcher": {
 		"label": "Kalba",
-		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} other {Nežinoma kalba}}",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} nl {Nederlands} other {Nežinoma kalba}}",
 		"current": "Kalba: <value>{language}</value>"
 	},
 	"CountrySwitcher": {
@@ -104,7 +104,8 @@
 			"SE": "Švedija",
 			"MT": "Malta",
 			"HR": "Kroatija",
-			"NL": "Nyderlandai"
+			"NL": "Nyderlandai",
+			"BE": "Belgija"
 		}
 	},
 	"HomePage": {

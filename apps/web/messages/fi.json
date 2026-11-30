@@ -48,7 +48,7 @@
 	},
 	"LocaleSwitcher": {
 		"label": "Kieli",
-		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} other {Tuntematon kieli}}",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} nl {Nederlands} other {Tuntematon kieli}}",
 		"current": "Kieli: <value>{language}</value>"
 	},
 	"CountrySwitcher": {
@@ -104,7 +104,8 @@
 			"SE": "Ruotsi",
 			"MT": "Malta",
 			"HR": "Kroatia",
-			"NL": "Alankomaat"
+			"NL": "Alankomaat",
+			"BE": "Belgia"
 		}
 	},
 	"HomePage": {

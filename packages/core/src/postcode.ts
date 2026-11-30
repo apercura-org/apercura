@@ -154,6 +154,7 @@ const CZ_FORMAT: PostcodeFormat = {
 const FORMATS: Record<string, PostcodeFormat> = {
 	FR: digitsFormat(5),
 	AT: digitsFormat(4, false),
+	BE: digitsFormat(4, false),
 	CH: digitsFormat(4, false),
 	CY: digitsFormat(4, false),
 	NO: digitsFormat(4),
@@ -200,7 +201,8 @@ function formatOf(country: string): PostcodeFormat | undefined {
  * The postcode a text typed in "Où ?" is in a market, in its written form, with its area where
  * the market's postcodes have one; null when the text is not one of that market's postcodes.
  *
- * - CH, AT, NO, SI, CY: four digits (`8001`, `0150`, `2270`, `5281`);
+ * - CH, AT, BE, NO, SI, CY: four digits (`8001`, `0150`, `9000`, `2270`, `5281`), `B-9000` too in
+ *   Belgium;
  * - FR, DE, IT, ES, FI, EE, HR: five digits (`33100`, `00184`, `10000`);
  * - SE: five digits, also written `411 22`; PL: `33-390` or `33390`; CZ: `385 01` or `38501`;
  * - LV: `LV-1050` or `1050`; LT: `LT-01100` or `01100`;

@@ -701,6 +701,12 @@ const PRACTICE_TYPES: Readonly<Record<string, PracticeType>> = {
 	NL_PHARMACY: "Pharmacy",
 	NL_HOSPITAL: "Hospital",
 	NL_OUTPATIENT_CLINIC: "MedicalClinic",
+	BE_HOSPITAL: "Hospital",
+	BE_PSYCHIATRIC_HOSPITAL: "Hospital",
+	BE_CARE_HOME: "MedicalOrganization",
+	BE_PSYCHIATRIC_CARE_HOME: "MedicalOrganization",
+	BE_MENTAL_HEALTH_CENTRE: "MedicalClinic",
+	BE_HOME_NURSING: "MedicalOrganization",
 };
 
 /** The schema.org type of a market of practices' page subject (`PRACTICE_TYPES`), if any. */

@@ -1,5 +1,6 @@
 import {
 	allAtListingSlugs,
+	allBeListingSlugs,
 	allChListingSlugs,
 	allCyTaxonomySlugs,
 	allCzListingSlugs,
@@ -58,6 +59,7 @@ const MARKET_SLUGS: Readonly<Record<MarketCountry, ReadonlySet<string>>> = {
 	HR: allHrListingSlugs(),
 	// The Netherlands names its kinds of place by keys of their own (`apotheekvestiging`).
 	NL: allNlTaxonomySlugs(),
+	BE: allBeListingSlugs(),
 };
 
 /** The `taxonomy` groups keyed by listing or profession slug. */

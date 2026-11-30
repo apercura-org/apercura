@@ -37,7 +37,8 @@ export type CareMarket =
 	| "LV"
 	| "SE"
 	| "MT"
-	| "NL";
+	| "NL"
+	| "BE";
 
 export const CARE_KINDS = {
 	"general-practice": {
@@ -116,8 +117,9 @@ export const CARE_KINDS = {
 		CY: "nosokomeia",
 		LV: "slimnicas",
 		NL: "ziekenhuis",
+		BE: "ziekenhuizen",
 	},
-	"nursing-home": { CH: "pflegeheim", IE: "nursing-homes" },
+	"nursing-home": { CH: "pflegeheim", IE: "nursing-homes", BE: "woonzorgcentra" },
 	// Outpatient specialist care where a market lists it as one kind (Lithuania's medical centres,
 	// Czechia's specialists whose field has no listing of its own, the Netherlands' outpatient clinics).
 	"specialist-care": {
@@ -173,6 +175,7 @@ export const CARE_KINDS = {
 		EE: "oendusabi",
 		PL: "pielegniarki-i-polozne",
 		LT: "slauga",
+		BE: "thuisverpleging",
 	},
 	physiotherapy: {
 		FR: "masseur-kinesitherapeute",
@@ -191,6 +194,7 @@ export const CARE_KINDS = {
 		PL: "poradnie-psychologiczne",
 		FI: "mielenterveys-ja-paihdepalvelut",
 		LT: "psichikos-sveikatos-centrai",
+		BE: "geestelijke-gezondheidszorg",
 	},
 	"speech-therapy": {
 		FR: "orthophoniste",
@@ -333,6 +337,7 @@ export const CARE_KINDS = {
 		NO: "psykisk-helsevern",
 		FI: "mielenterveys-ja-paihdepalvelut",
 		LT: "psichikos-sveikatos-centrai",
+		BE: "psychiatrische-ziekenhuizen",
 	},
 	"child-psychiatry": {
 		FR: "pedopsychiatre",

@@ -45,6 +45,8 @@ Usage: apercura <command> [arguments]
                          doctors, paediatricians, gynaecologists and dentists, Otvorena dozvola)
   etl:nl [flags]         Import the Dutch pharmacies (IGJ's register of established
                          pharmacists, CC0 1.0) and hospital locations (RIVM, VZinfo.nl)
+  etl:be [flags]         Import the Belgian places of care (Flanders' care facilities,
+                         Modellicentie voor gratis hergebruik; Wallonia's care homes, CC BY 4.0)
   etl:places [flags]     Import the communes, departments and regions (--country at: the
                          Austrian Bundesländer and Gemeinden; --country gb: the UK regions,
                          local authorities and towns; --country cz: the Czech regions,
@@ -67,11 +69,12 @@ Usage: apercura <command> [arguments]
                          districts and localities; --country hr: the Croatian counties, towns,
                          municipalities and Zagreb's city districts, with the settlements and
                          postcodes that locate the practices, from GeoNames; --country nl: the
-                         Dutch provinces and municipalities)
+                         Dutch provinces and municipalities; --country be: the Belgian
+                         provinces, municipalities, localities and postcodes, from GeoNames)
   etl:place-names [flags]
                          Import the other names of a market's places from GeoNames (CC BY
                          4.0), which the search finds them by: --country se, fi, ee, lv, lt,
-                         cy or nl (several, comma separated), after the market's places
+                         cy, nl or be (several, comma separated), after the market's places
   etl:outbox             Send the pending cache tags to the app
   scheduler              Run jobs:tick and the cache warm-up every 5 minutes and the open data
                          imports (supercronic)
@@ -130,7 +133,7 @@ jobs | jobs:tick)
 	jobs_database_url
 	exec bun /app/cli/jobs.js "$@"
 	;;
-etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:hr | etl:nl | etl:places | etl:place-names | etl:outbox)
+etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:hr | etl:nl | etl:be | etl:places | etl:place-names | etl:outbox)
 	# The import only uses APP_URL to send cache tags to the app: inside a private network it
 	# can reach it directly (INTERNAL_APP_URL, e.g. http://app:3000) instead of the public URL.
 	if [ -n "${INTERNAL_APP_URL:-}" ]; then

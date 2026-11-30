@@ -48,7 +48,7 @@
 	},
 	"LocaleSwitcher": {
 		"label": "Valoda",
-		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} other {Nezināma valoda}}",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} nl {Nederlands} other {Nezināma valoda}}",
 		"current": "Valoda: <value>{language}</value>"
 	},
 	"CountrySwitcher": {
@@ -104,7 +104,8 @@
 			"SE": "Zviedrija",
 			"MT": "Malta",
 			"HR": "Horvātija",
-			"NL": "Nīderlande"
+			"NL": "Nīderlande",
+			"BE": "Beļģija"
 		}
 	},
 	"HomePage": {

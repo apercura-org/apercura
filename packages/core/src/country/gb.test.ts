@@ -149,6 +149,7 @@ describe("the United Kingdom adapter", () => {
 			"MT",
 			"HR",
 			"NL",
+			"BE",
 		]);
 	});
 });

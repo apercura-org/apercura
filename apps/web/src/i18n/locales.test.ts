@@ -1,5 +1,6 @@
 import {
 	AT_RESERVED_SEGMENTS,
+	BE_RESERVED_SEGMENTS,
 	CH_RESERVED_SEGMENTS,
 	CY_RESERVED_SEGMENTS,
 	CZ_RESERVED_SEGMENTS,
@@ -12,6 +13,7 @@ import {
 	IE_RESERVED_SEGMENTS,
 	IT_RESERVED_SEGMENTS,
 	isAtListingSlug,
+	isBeListingSlug,
 	isChListingSlug,
 	isCyListingSlug,
 	isCzListingSlug,
@@ -114,7 +116,8 @@ const TRANSLATIONS = LOCALES.filter(
 		locale !== "en-MT" &&
 		locale !== "hr-HR" &&
 		locale !== "nl-NL" &&
-		marketOf(locale) !== "CH",
+		marketOf(locale) !== "CH" &&
+		marketOf(locale) !== "BE",
 );
 
 /** Pathnames without a catch-all segment, with example params. */
@@ -157,6 +160,8 @@ describe("locale configuration", () => {
 			"en-MT",
 			"hr-HR",
 			"nl-NL",
+			"nl-BE",
+			"fr-BE",
 		]);
 		expect(routing.locales).toEqual(LOCALES);
 		expect(routing.defaultLocale).toBe("fr");
@@ -189,6 +194,8 @@ describe("locale configuration", () => {
 			"en-MT": "/mt",
 			"hr-HR": "/hr",
 			"nl-NL": "/nl",
+			"nl-BE": "/be",
+			"fr-BE": "/be-fr",
 		});
 		expect(LOCALE_SEGMENTS).toEqual([
 			"fr",
@@ -218,6 +225,8 @@ describe("locale configuration", () => {
 			"mt",
 			"hr",
 			"nl",
+			"be",
+			"be-fr",
 		]);
 		expect(LOCALE_MARKETS).toEqual({
 			fr: "FR",
@@ -247,6 +256,8 @@ describe("locale configuration", () => {
 			"en-MT": "MT",
 			"hr-HR": "HR",
 			"nl-NL": "NL",
+			"nl-BE": "BE",
+			"fr-BE": "BE",
 		});
 		expect(CATALOG_LANGUAGES["de-AT"]).toBe("de");
 		expect(CATALOG_LANGUAGES["lv-LV"]).toBe("lv");
@@ -295,6 +306,12 @@ describe("locale configuration", () => {
 		expect(CATALOG_LANGUAGES["nl-NL"]).toBe("nl");
 		expect(MARKET_LOCALES.NL).toBe("nl-NL");
 		expect(marketLanguages("NL")).toEqual(["nl-NL"]);
+		// Belgium: Dutch at the market's own segment, over the Dutch catalog with Belgium's overrides,
+		// French beside it, over the French catalog with Belgium's.
+		expect(CATALOG_LANGUAGES["nl-BE"]).toBe("nl");
+		expect(CATALOG_LANGUAGES["fr-BE"]).toBe("fr");
+		expect(MARKET_LOCALES.BE).toBe("nl-BE");
+		expect(marketLanguages("BE")).toEqual(["nl-BE", "fr-BE"]);
 		for (const locale of LOCALES) {
 			expect(marketOf(locale), locale).toBe(LOCALE_MARKETS[locale]);
 			expect(locale.split("-")[0], locale).toBe(CATALOG_LANGUAGES[locale]);
@@ -351,6 +368,8 @@ describe("locale configuration", () => {
 			"en-MT": "en-MT",
 			"hr-HR": "hr-HR",
 			"nl-NL": "nl-NL",
+			"nl-BE": "nl-BE",
+			"fr-BE": "fr-BE",
 		});
 		expect(OG_LOCALES).toEqual({
 			fr: "fr_FR",
@@ -380,6 +399,8 @@ describe("locale configuration", () => {
 			"en-MT": "en_MT",
 			"hr-HR": "hr_HR",
 			"nl-NL": "nl_NL",
+			"nl-BE": "nl_BE",
+			"fr-BE": "fr_BE",
 		});
 		for (const locale of LOCALES) {
 			expect(Intl.DateTimeFormat.supportedLocalesOf([LOCALE_TAGS[locale]])).toEqual([
@@ -423,6 +444,8 @@ describe("locale configuration", () => {
 			"en-MT",
 			"hr-HR",
 			"nl-NL",
+			"nl-BE",
+			"fr-BE",
 		]);
 		expect(HREFLANGS).toEqual({
 			fr: "fr-FR",
@@ -448,6 +471,8 @@ describe("locale configuration", () => {
 			"en-MT": "en-MT",
 			"hr-HR": "hr-HR",
 			"nl-NL": "nl-NL",
+			"nl-BE": "nl-BE",
+			"fr-BE": "fr-BE",
 		});
 		expect(routing.alternateLinks).toBe(false);
 		expect(robotsFor("fr", true)).toEqual({ index: true, follow: true });
@@ -475,6 +500,8 @@ describe("locale configuration", () => {
 		expect(robotsFor("en-MT", true)).toEqual({ index: true, follow: true });
 		expect(robotsFor("hr-HR", true)).toEqual({ index: true, follow: true });
 		expect(robotsFor("nl-NL", true)).toEqual({ index: true, follow: true });
+		expect(robotsFor("nl-BE", true)).toEqual({ index: true, follow: true });
+		expect(robotsFor("fr-BE", true)).toEqual({ index: true, follow: true });
 		for (const locale of TRANSLATIONS) {
 			expect(robotsFor(locale, true)).toEqual({ index: false, follow: true });
 		}
@@ -804,6 +831,34 @@ describe("locale configuration", () => {
 		expect(localePath("nl-NL", "/donnees")).toBe("/nl/gegevens");
 		expect(localePath("nl-NL", "/accessibilite")).toBe("/nl/toegankelijkheid");
 		expect(localePath("nl-NL", "/[specialite]", { specialite: "apotheek" })).toBe("/nl/apotheek");
+		// Belgium: the Netherlands' Dutch first segments under /be, Switzerland's French ones under
+		// /be-fr, all reserved, never a Belgian listing slug; a place's page under /zorglocatie and
+		// /etablissement.
+		for (const locale of ["nl-BE", "fr-BE"] as const) {
+			for (const pathname of simple.filter((pathname) => !pathname.startsWith("/["))) {
+				const [first] = getPathname({ href: hrefOf(pathname) as never, locale })
+					.split("/")
+					.filter(Boolean)
+					.slice(1);
+				if (!first) continue;
+				expect(BE_RESERVED_SEGMENTS as readonly string[], `${locale} ${pathname}`).toContain(first);
+				expect(isBeListingSlug(first), `${locale} ${pathname}`).toBe(false);
+			}
+		}
+		expect(localePath("nl-BE", "/praticien/[slug]", { slug: "wzc-voorbeeldhof-v99910" })).toBe(
+			"/be/zorglocatie/wzc-voorbeeldhof-v99910",
+		);
+		expect(localePath("fr-BE", "/praticien/[slug]", { slug: "residence-exemple-w162063901" })).toBe(
+			"/be-fr/etablissement/residence-exemple-w162063901",
+		);
+		expect(localePath("nl-BE", "/annuaire")).toBe("/be/overzicht");
+		expect(localePath("fr-BE", "/annuaire")).toBe("/be-fr/annuaire");
+		expect(localePath("nl-BE", "/mentions-legales")).toBe("/be/juridische-informatie");
+		expect(localePath("fr-BE", "/mentions-legales")).toBe("/be-fr/mentions-legales");
+		// Listing slugs are the same in both languages of the market.
+		expect(localePath("fr-BE", "/[specialite]", { specialite: "woonzorgcentra" })).toBe(
+			"/be-fr/woonzorgcentra",
+		);
 		// The UK keeps its practice pages.
 		expect(localePath("en-GB", "/praticien/[slug]", { slug: "x-a81001" })).toBe(
 			"/gb/practice/x-a81001",
@@ -1159,6 +1214,7 @@ describe("the markets a search can move to", () => {
 			"MT",
 			"HR",
 			"NL",
+			"BE",
 		]);
 		expect(MARKET_COUNTRIES.map(marketSegment)).toEqual([
 			"fr",
@@ -1182,6 +1238,7 @@ describe("the markets a search can move to", () => {
 			"mt",
 			"hr",
 			"nl",
+			"be",
 		]);
 		for (const country of MARKET_COUNTRIES) {
 			expect(marketOfSegment(marketSegment(country))).toBe(country);
@@ -1200,6 +1257,8 @@ describe("the markets a search can move to", () => {
 		expect(marketOfSegment("no")).toBe("NO");
 		expect(marketOfSegment("cy")).toBe("CY");
 		expect(marketOfSegment("ch-fr")).toBeNull();
+		expect(marketOfSegment("be")).toBe("BE");
+		expect(marketOfSegment("be-fr")).toBeNull();
 		expect(marketOfSegment("ie")).toBe("IE");
 		expect(marketOfSegment("lt")).toBe("LT");
 		expect(marketOfSegment("lv")).toBe("LV");
@@ -1232,7 +1291,12 @@ describe("the markets a search can move to", () => {
 		expect(practitionerPageLocale("FR", "de")).toBe("de");
 		expect(practitionerPageLocale("IE", "en-IE")).toBe("en-IE");
 		// No market: the reader's locale.
-		expect(practitionerPageLocale("BE", "en-IE")).toBe("en-IE");
+		expect(practitionerPageLocale("DK", "en-IE")).toBe("en-IE");
+		// Belgium: in French for a French reader, else in Dutch.
+		expect(practitionerPageLocale("BE", "fr")).toBe("fr-BE");
+		expect(practitionerPageLocale("BE", "fr-CH")).toBe("fr-BE");
+		expect(practitionerPageLocale("BE", "nl-NL")).toBe("nl-BE");
+		expect(practitionerPageLocale("BE", "en-IE")).toBe("nl-BE");
 	});
 
 	it("open in the visitor's language when the market offers it", () => {

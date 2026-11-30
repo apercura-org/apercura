@@ -6,6 +6,10 @@ import { HZZO_LISTS_PAGE } from "@apercura/core/country";
 import { parseProfessionList } from "@apercura/core/taxonomy";
 import { DEFAULT_AT_PLACES_URL } from "./sources/at/places";
 import { AT_SOURCE_IDS, type AtSourceId } from "./sources/at/types";
+import { DEFAULT_BE_VLAANDEREN_URL } from "./sources/be/flanders";
+import { GEONAMES_BE_URLS } from "./sources/be/places";
+import { BE_SOURCE_IDS, type BeSourceId } from "./sources/be/types";
+import { DEFAULT_BE_WALLONIE_URL } from "./sources/be/wallonia";
 import { CH_SOURCE_IDS, type ChSourceId, chSourceUrlVariable } from "./sources/ch/sources";
 import { DEFAULT_CY_CENSUS_URL, DEFAULT_CY_POSTCODES_URL } from "./sources/cy/places";
 import { CY_SOURCE_IDS, type CySourceId } from "./sources/cy/types";
@@ -1825,6 +1829,87 @@ export function buildNlOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		ziekenhuizenUrl: env.ETL_NL_ZIEKENHUIZEN_URL || DEFAULT_NL_ZIEKENHUIZEN_URL,
 		pdokUrl: places.pdok,
 		placesTable: places.table,
+		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
+		appUrl: offline ? null : env.APP_URL || null,
+		revalidateSecret: env.REVALIDATE_SECRET || null,
+	};
+}
+
+// ---------------------------------------------------------------------------
+// Belgium (`etl:be`)
+// ---------------------------------------------------------------------------
+
+export type BeOptions = {
+	databaseUrl: string;
+	dryRun: boolean;
+	approveRunId: number | null;
+	force: boolean;
+	sourceDir: string | null;
+	offline: boolean;
+	/** The lists to import (default: both). */
+	sources: BeSourceId[];
+	/** Flanders' care facilities, the OGC API's items (`ETL_BE_VLAANDEREN_URL`). */
+	vlaanderenUrl: string;
+	/** Wallonia's establishments for older people, ODWB's JSON export (`ETL_BE_WALLONIE_URL`). */
+	wallonieUrl: string;
+	/**
+	 * GeoNames' Belgian extract and postal codes, for a first run without places
+	 * (`ETL_BE_GEONAMES_URL`, `ETL_BE_POSTCODES_URL`).
+	 */
+	placesUrls: { geonames: string; postcodes: string };
+	today: string;
+	workDir: string | null;
+	appUrl: string | null;
+	revalidateSecret: string | null;
+};
+
+/** Parses a comma-separated list of Belgian lists (`vlaanderen,wallonie`); throws on unknown ones. */
+export function parseBeSources(value: string | null | undefined): BeSourceId[] {
+	if (!value) return [...BE_SOURCE_IDS];
+	const sources = value
+		.split(",")
+		.map((source) => source.trim())
+		.filter(Boolean);
+	for (const source of sources) {
+		if (!(BE_SOURCE_IDS as readonly string[]).includes(source)) {
+			throw new Error(`Unknown Belgian source "${source}" (one of ${BE_SOURCE_IDS.join(", ")})`);
+		}
+	}
+	if (sources.length === 0) throw new Error("At least one Belgian source is required");
+	return [...new Set(sources)] as BeSourceId[];
+}
+
+/** Today in Brussels, `YYYY-MM-DD`. */
+export function todayInBrussels(now: Date = new Date()): string {
+	return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Brussels" }).format(now);
+}
+
+/** The URLs of GeoNames' Belgian files, overridable from the environment. */
+export function bePlacesUrls(env: NodeJS.ProcessEnv): BeOptions["placesUrls"] {
+	return {
+		geonames: env.ETL_BE_GEONAMES_URL || GEONAMES_BE_URLS.geonames,
+		postcodes: env.ETL_BE_POSTCODES_URL || GEONAMES_BE_URLS.postcodes,
+	};
+}
+
+export function buildBeOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEnv): BeOptions {
+	const approve = flagString(flags, "approve");
+	if (approve !== null && !/^\d+$/.test(approve)) {
+		throw new Error(`--approve needs a run id, got ${approve}`);
+	}
+	const offline = flags.has("offline");
+	return {
+		databaseUrl: resolveDatabaseUrl(env),
+		dryRun: flags.has("dry-run"),
+		approveRunId: approve === null ? null : Number(approve),
+		force: flags.has("force"),
+		sourceDir: flagString(flags, "source-dir") ?? env.ETL_BE_SOURCE_DIR ?? null,
+		offline,
+		sources: parseBeSources(flagString(flags, "sources") ?? env.ETL_BE_SOURCES),
+		vlaanderenUrl: env.ETL_BE_VLAANDEREN_URL || DEFAULT_BE_VLAANDEREN_URL,
+		wallonieUrl: env.ETL_BE_WALLONIE_URL || DEFAULT_BE_WALLONIE_URL,
+		placesUrls: bePlacesUrls(env),
+		today: todayInBrussels(),
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
 		appUrl: offline ? null : env.APP_URL || null,
 		revalidateSecret: env.REVALIDATE_SECRET || null,

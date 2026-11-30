@@ -1,4 +1,5 @@
 import {
+	allBeListingSlugs,
 	allChListingSlugs,
 	allCyTaxonomySlugs,
 	allCzListingSlugs,
@@ -17,6 +18,7 @@ import {
 	allPlListingSlugs,
 	allSeTaxonomySlugs,
 	allSiListingSlugs,
+	BE_DEFAULT_PROFESSIONS,
 	CY_DEFAULT_PROFESSIONS,
 	DE_DEFAULT_PROFESSIONS,
 	EE_DEFAULT_PROFESSIONS,
@@ -52,6 +54,7 @@ import es from "../../messages/es.json";
 import esES from "../../messages/es-ES.json";
 import fi from "../../messages/fi.json";
 import fr from "../../messages/fr.json";
+import frBE from "../../messages/fr-BE.json";
 import frCH from "../../messages/fr-CH.json";
 import gb from "../../messages/gb.json";
 import hr from "../../messages/hr.json";
@@ -61,6 +64,7 @@ import itIT from "../../messages/it-IT.json";
 import lt from "../../messages/lt.json";
 import lv from "../../messages/lv.json";
 import nl from "../../messages/nl.json";
+import nlBE from "../../messages/nl-BE.json";
 import no from "../../messages/no.json";
 import pl from "../../messages/pl.json";
 import se from "../../messages/se.json";
@@ -131,6 +135,14 @@ const CATALOGS: Record<Locale, unknown> = {
 	"en-MT": mergeMessages(en, enMT as Record<string, unknown>),
 	"hr-HR": mergeMessages(en, hr as Record<string, unknown>),
 	"nl-NL": mergeMessages(en, nl as Record<string, unknown>),
+	"nl-BE": mergeMessages(
+		mergeMessages(en, nl as Record<string, unknown>),
+		nlBE as Record<string, unknown>,
+	),
+	"fr-BE": mergeMessages(
+		mergeMessages(en, fr as Record<string, unknown>),
+		frBE as Record<string, unknown>,
+	),
 };
 
 /** Every message of a catalog by its dotted key (array items are indexed). */
@@ -1028,5 +1040,89 @@ describe("the Dutch texts", () => {
 		const markets = [...english.keys()].filter((key) => key.startsWith("Search.markets."));
 		expect(markets.filter((key) => !dutch.has(key))).toEqual([]);
 		expect(dutch.get("Search.markets.DE")).toBe("Duitsland");
+	});
+});
+
+describe("the Belgian texts", () => {
+	it("only override keys of the English catalog", () => {
+		const english = flatten(en);
+		for (const overrides of [nlBE, frBE]) {
+			expect([...flatten(overrides).keys()].filter((key) => !english.has(key))).toEqual([]);
+		}
+	});
+
+	it("name every Belgian listing in every catalog, in Dutch on /be and in French on /be-fr", () => {
+		for (const catalog of [
+			en,
+			fr,
+			de,
+			es,
+			it_,
+			mergeMessages(nl, nlBE as Record<string, unknown>),
+		]) {
+			const labels = flatten(catalog);
+			for (const slug of allBeListingSlugs()) {
+				expect(labels.get(`taxonomy.profession.${slug}`), slug).toBeTruthy();
+				expect(labels.get(`taxonomy.listing.${slug}`), slug).toBeTruthy();
+			}
+		}
+		expect(flatten(messagesFor("nl-BE")).get("taxonomy.listing.woonzorgcentra")).toBe(
+			"Woonzorgcentra",
+		);
+		expect(flatten(messagesFor("fr-BE")).get("taxonomy.listing.woonzorgcentra")).toBe(
+			"Maisons de repos",
+		);
+		// Belgium is named in every catalog that names the markets.
+		for (const catalog of [en, fr, de, es, it_, nl, cz, ee, pl, no, fi, lt, si, cy, lv, se, hr]) {
+			expect(flatten(catalog).get("Search.markets.BE")).toBeTruthy();
+		}
+		expect(messagesFor("en").Search.markets.BE).toBe("Belgium");
+		expect(messagesFor("nl-BE").Search.markets.BE).toBe("België");
+		expect(messagesFor("fr-BE").Search.markets.BE).toBe("Belgique");
+	});
+
+	it("write Belgium's legal pages in Dutch and in French, under Belgian law", () => {
+		const english = flatten(en);
+		for (const locale of ["nl-BE", "fr-BE"] as const) {
+			const texts = flatten(messagesFor(locale));
+			for (const key of [
+				"LegalNoticeBe.lead",
+				"PrivacyBe.lead",
+				"TermsBe.lead",
+				"AccessibilityBe.lead",
+				"DataBe.lead",
+				"AboutPage.lead",
+				"HomePage.title",
+			]) {
+				expect(texts.get(key), `${locale} ${key}`).toBeTruthy();
+				expect(texts.get(key), `${locale} ${key}`).not.toBe(english.get(key));
+			}
+			expect(texts.get("LegalNoticeBe.lead"), locale).toMatch(/XII\.6/);
+			for (const code of BE_DEFAULT_PROFESSIONS) {
+				expect(texts.get(`DataBe.coverage.kinds.${code}`), `${locale} ${code}`).toBeTruthy();
+			}
+			// What is not covered yet is said plainly: Brussels' and Wallonia's hospitals.
+			expect(texts.get("DataBe.coverage.notCovered.0"), locale).toMatch(/Bru[sx]+el/);
+			expect(texts.get("AboutPage.sections.what.body.0"), locale).toMatch(/Bru[sx]+el/);
+			// The practitioners' ruling of the Data Protection Authority.
+			expect(texts.get("PrivacyBe.sections.people.body.0"), locale).toContain("149/2023");
+		}
+		expect(flatten(messagesFor("nl-BE")).get("PrivacyBe.authorityLink")).toMatch(
+			/Gegevensbeschermingsautoriteit/,
+		);
+		expect(flatten(messagesFor("fr-BE")).get("PrivacyBe.authorityLink")).toMatch(
+			/Autorité de protection des données/,
+		);
+		// Nothing about the Netherlands or France slips through the overrides.
+		for (const [locale, foreign] of [
+			["nl-BE", /\b(?:IGJ|RIVM|KvK|BIG-register|Nederland)\b/],
+			["fr-BE", /\b(?:RPPS|Ameli|Carte Vitale|Pro Santé Connect|en France)\b/],
+		] as const) {
+			const texts = flatten(messagesFor(locale));
+			const leaks = ["HomePage.title", "HomePage.lead", "Metadata.description", "AboutPage.lead"]
+				.map((key) => texts.get(key) ?? "")
+				.filter((text) => foreign.test(text));
+			expect(leaks, locale).toEqual([]);
+		}
 	});
 });

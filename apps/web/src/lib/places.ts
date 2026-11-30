@@ -152,7 +152,8 @@ export const AT_STATE_SLUGS: ReadonlySet<string> = new Set(
  * Lithuania: the slug of a municipality or of a county (`vilniaus-miesto-savivaldybe`,
  * `vilniaus-apskritis`). Cyprus: the slug of a district (`eparchia-lefkosias`). Sweden: the slug of a county
  * (`stockholms-lan`, `skane-lan`). Malta: the slug of a district (`northern-harbour`, `gozo-and-comino`). The
- * Netherlands: the slug of a province (`noord-holland`, `fryslan`).
+ * Netherlands: the slug of a province (`noord-holland`, `fryslan`). Belgium: the slug of a province or of
+ * the Brussels-Capital Region (`oost-vlaanderen`, `liege`).
  */
 export function isDepartmentSlug(slug: string, country = "FR"): boolean {
 	if (country === "AT") return AT_STATE_SLUGS.has(slug);
@@ -175,7 +176,8 @@ export function isDepartmentSlug(slug: string, country = "FR"): boolean {
 		country === "SE" ||
 		country === "MT" ||
 		country === "HR" ||
-		country === "NL"
+		country === "NL" ||
+		country === "BE"
 	) {
 		return isPlaceSlug(slug);
 	}

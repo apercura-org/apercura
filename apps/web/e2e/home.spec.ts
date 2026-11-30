@@ -33,6 +33,8 @@ const HOMES = [
 	"/mt",
 	"/hr",
 	"/nl",
+	"/be",
+	"/be-fr",
 ];
 
 /** The opening's title, then the sections' headings in order: the directory first, after the search. */

@@ -1,0 +1,779 @@
+{
+	"Metadata": {
+		"description": "L’annuaire ouvert des établissements de soins de Belgique : hôpitaux, maisons de repos et services de soins des listes ouvertes de Flandre et de Wallonie.",
+		"proDescription": "Apercura publie une page factuelle pour chaque établissement de soins des listes ouvertes de Flandre et de Wallonie. Trouvez celle de votre établissement et revendiquez-la gratuitement.",
+		"homeTitle": "Apercura · Hôpitaux et maisons de repos de Belgique"
+	},
+	"Site": {
+		"runningHead": "Annuaire ouvert des établissements de soins de Belgique",
+		"navPro": "Pour les établissements de soins",
+		"footer": {
+			"free": "Gratuit pour les établissements de soins et pour les patients."
+		},
+		"folioRpps": "Clé {rpps}"
+	},
+	"Search": {
+		"label": "Trouver un hôpital, une maison de repos ou un service de soins",
+		"whoHint": "Nom de l’établissement, ou hôpital, maison de repos, santé mentale",
+		"whereHint": "Commune, province ou code postal"
+	},
+	"SearchForm": {
+		"practitioners": "Établissements",
+		"establishments": "Hôpitaux",
+		"department": "Province",
+		"region": "Région",
+		"geoDenied": "La localisation est désactivée pour ce site. Saisissez une commune.",
+		"geoUnavailable": "Votre position n’a pas pu être trouvée. Saisissez une commune."
+	},
+	"SearchPage": {
+		"emptyTitle": "Aucun établissement ne correspond",
+		"emptyBody": "Vérifiez l’orthographe, essayez une commune voisine ou un terme plus large, comme « hôpital ».",
+		"queryOnlyNear": "Établissements autour de vous (distances approximatives)",
+		"startTitle": "Que cherchez-vous ?",
+		"startBody": "Saisissez le nom d’un établissement, ou hôpital, maison de repos ou soins à domicile, dans « Qui ? », et une commune ou un code postal dans « Où ? ». Vous pouvez aussi parcourir l’annuaire par province et par commune.",
+		"unknownPlaceBody": "Vérifiez l’orthographe ou saisissez une commune voisine.",
+		"departmentPlace": "Province",
+		"regionPlace": "Région",
+		"bookingNotOpen": "Apercura ne propose pas la prise de rendez-vous en ligne en Belgique : contactez l’établissement.",
+		"outsidePlace": "Hors de {where}",
+		"rppsBody": "Cette clé n’est pas valide ou l’établissement n’a pas de page publique : l’annuaire ne recense que les établissements des listes ouvertes de Flandre et de Wallonie. Qui dirige un établissement peut tout de même trouver et revendiquer sa page.",
+		"unlistedBody": "En Belgique, l’annuaire recense des établissements, pas les professionnels qui y travaillent : les hôpitaux, hôpitaux psychiatriques, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile de Flandre, et les maisons de repos de Wallonie. Les médecins, dentistes, pharmacies et autres professionnels n’y figurent pas (encore). Cherchez plutôt le nom d’un établissement, ou parcourez l’annuaire.",
+		"distance": "À environ {km} km"
+	},
+	"HomePage": {
+		"title": "Trouvez un hôpital, une maison de repos ou un service de soins en Belgique",
+		"hook": "Chaque établissement des listes ouvertes de Flandre et de Wallonie a déjà sa page : hôpitaux, maisons de repos, centres de santé mentale et soins infirmiers à domicile.",
+		"pillars": {
+			"free": {
+				"description": "Gratuit pour les établissements de soins et pour les patients, sans abonnement ni commission."
+			}
+		},
+		"registry": {
+			"heading": "Construit sur les listes ouvertes des régions",
+			"intro": "Chaque page part d’une liste publique : les établissements agréés par le Departement Zorg de Flandre (Bron: VAZG) et les maisons de repos de Wallonie de la liste de l’AViQ (CC BY 4.0). Les hôpitaux de Bruxelles et de Wallonie, les pharmacies et les professionnels n’y figurent pas encore, faute de liste ouverte. Personne ne paie pour y figurer et personne n’en est exclu.",
+			"sourceName": "Departement Zorg (VAZG) ; AViQ (ODWB)"
+		},
+		"pro": {
+			"heading": "Vous dirigez un hôpital, une maison de repos ou un service de soins ?",
+			"body": "La page de votre établissement existe déjà. La revendiquer est gratuit."
+		},
+		"tagline": "L’annuaire ouvert des établissements de soins de Belgique.",
+		"market": {
+			"listingsHeading": "Par type d’établissement",
+			"placesHeading": "Par province"
+		},
+		"specimen": {
+			"intro": "Voici une page telle que les listes ouvertes des régions la remplissent, avant que l’établissement la revendique : les champs connus sont remplis, les autres disent qu’ils ne sont pas renseignés."
+		}
+	},
+	"Practitioner": {
+		"rpps": "Clé de la page",
+		"specimen": "Exemple, pas un établissement réel",
+		"statusNote": {
+			"unclaimed": "Créée d’après les listes ouvertes de Flandre et de Wallonie. L’établissement n’a pas encore complété cette page.",
+			"verified": "Complétée par l’établissement, dont la revendication a été vérifiée."
+		},
+		"fields": {
+			"profession": "Type d’établissement",
+			"address": "Adresse"
+		},
+		"source": {
+			"name": "Source : Departement Zorg (VAZG) et AViQ"
+		},
+		"action": {
+			"call": {
+				"statement": "Apercura ne propose pas la prise de rendez-vous en ligne en Belgique. Contactez l’établissement."
+			}
+		},
+		"sitesHeading": "Adresse"
+	},
+	"PractitionerPage": {
+		"metaTitle": "{name}, {occupation} · Apercura",
+		"metaTitlePlace": "{name}, {occupation} à {place} · Apercura",
+		"metaDescription": "{name}, {occupation} : {fees, select, sector {adresse, téléphone et tarifs} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.",
+		"metaDescriptionPlace": "{name}, {occupation} à {place} : {fees, select, sector {adresse, téléphone et tarifs} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.",
+		"unknownProfession": "Établissement de soins",
+		"professionHeading": "Établissement",
+		"unnamedPlace": "Établissement",
+		"asideLabel": "Sur cette page",
+		"action": {
+			"callNotYetOpen": "Apercura ne propose pas la prise de rendez-vous en ligne en Belgique. Pour tout renseignement, contactez l’établissement.",
+			"noPhone": "La liste dont cette page est tirée n’indique pas de numéro de téléphone pour cet établissement."
+		},
+		"claim": {
+			"heading": "C’est votre établissement ?",
+			"claimedBody": "L’établissement a revendiqué cette page : sa revendication a été vérifiée et c’est lui qui la complète.",
+			"contactLink": "Pas de document sous la main ? Contactez-nous"
+		},
+		"ring": {
+			"heading": "Autres établissements : {occupation} à {place}"
+		}
+	},
+	"Listing": {
+		"count": "{count, plural, one {# établissement} many {# établissements} other {# établissements}}",
+		"metaTitle": "{count, plural, one {{listing} à {place} : # établissement · Apercura} many {{listing} à {place} : # établissements · Apercura} other {{listing} à {place} : # établissements · Apercura}}",
+		"metaDescription": "{count, plural, one {# établissement recensé comme {occupation} à {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} many {# établissements recensés comme {occupation} à {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} other {# établissements recensés comme {occupation} à {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.}}",
+		"lead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type à {place}.} many {Les listes ouvertes comptent # établissements de ce type à {place}.} other {Les listes ouvertes comptent # établissements de ce type à {place}.}}",
+		"practitionersHeading": "{count, plural, one {L’établissement} many {Les # établissements} other {Les # établissements}}",
+		"columns": {
+			"practitioner": "Établissement"
+		},
+		"facts": {
+			"sources": "Departement Zorg (VAZG), AViQ, GeoNames"
+		},
+		"communesHeading": "{listing} : communes de {place}",
+		"nearbyHeading": "{listing} : communes voisines",
+		"hubMetaTitle": "{count, plural, one {{listing} en Belgique : # établissement · Apercura} many {{listing} en Belgique : # établissements · Apercura} other {{listing} en Belgique : # établissements · Apercura}}",
+		"hubMetaDescription": "{count, plural, one {# établissement recensé comme {occupation} en Belgique, par province : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.} many {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.} other {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.}}",
+		"hubTitle": "{listing} en Belgique",
+		"hubLead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type en Belgique.} many {Les listes ouvertes comptent # établissements de ce type en Belgique.} other {Les listes ouvertes comptent # établissements de ce type en Belgique.}}",
+		"departmentsHeading": "{listing} par province",
+		"departmentsIntro": "Choisissez une province pour voir ses communes et ses établissements.",
+		"metaDescriptionPage": "{count, plural, one {Page {page} sur {pages} : # établissement recensé comme {occupation} à {place}.} many {Page {page} sur {pages} : # établissements recensés comme {occupation} à {place}.} other {Page {page} sur {pages} : # établissements recensés comme {occupation} à {place}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Page {page} sur {pages}, de {first} à {last} : # établissement recensé comme {occupation} à {place}.} many {Page {page} sur {pages}, de {first} à {last} : # établissements recensés comme {occupation} à {place}.} other {Page {page} sur {pages}, de {first} à {last} : # établissements recensés comme {occupation} à {place}.}}",
+		"hubMetaTitleShort": "{listing} en Belgique · Apercura",
+		"allSpecialties": "Tous les types d’établissement à {place}"
+	},
+	"Directory": {
+		"metaTitle": "Annuaire des établissements de soins par lieu · Apercura",
+		"metaDescription": "Les provinces et les communes de Belgique avec leurs hôpitaux, maisons de repos et services de soins, d’après les listes ouvertes de Flandre et de Wallonie.",
+		"lead": "{count, plural, one {# établissement, par province et par commune.} many {# établissements, par province et par commune.} other {# établissements, par province et par commune.}}",
+		"otherRegion": "Autres lieux",
+		"emptyBody": "Les listes ouvertes de Belgique n’ont pas encore été importées ici. Revenez après le prochain import.",
+		"placeMetaTitle": "Hôpitaux et maisons de repos à {place} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# établissement de soins à {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.} many {# établissements de soins à {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.} other {# établissements de soins à {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.}}",
+		"placeTitle": "Établissements de soins à {place}",
+		"placeLead": "{count, plural, one {# établissement à {place}.} many {# établissements à {place}.} other {# établissements à {place}.}}",
+		"specialtiesHeading": "Par type d’établissement",
+		"communesHeading": "Communes de {place}",
+		"placeMetaTitleShort": "Établissements de soins à {place} · Apercura"
+	},
+	"Establishment": {
+		"source": "Departement Zorg (VAZG), AViQ"
+	},
+	"OgImage": {
+		"runningHead": "Annuaire ouvert des établissements de soins",
+		"practitioner": {
+			"folio": "Clé {rpps}"
+		},
+		"titles": {
+			"medecin": "Chaque hôpital de la liste flamande a déjà sa page.",
+			"chirurgien-dentiste": "Chaque maison de repos de Flandre et de Wallonie a déjà sa page.",
+			"sage-femme": "Chaque maison de repos de Flandre et de Wallonie a déjà sa page.",
+			"infirmier": "Chaque service de soins infirmiers à domicile de Flandre a déjà sa page.",
+			"annuaire": "Hôpitaux, maisons de repos et services de soins, par type et par lieu."
+		}
+	},
+	"OpenSourcePage": {
+		"sections": {
+			"selfHost": {
+				"body": [
+					"Un déploiement en annuaire seul ne contient aucune donnée de santé et peut tourner chez n’importe quel hébergeur. Les rendez-vous sont des données de santé : si vous gérez des rendez-vous pour d’autres personnes, suivez les règles sur les données de santé de votre pays. La liste flamande des établissements de soins peut être réutilisée sous la licence type flamande de réutilisation gratuite, avec la mention « Bron: VAZG » ; la liste de l’AViQ et les lieux de GeoNames sous CC BY 4.0, avec leur mention."
+				]
+			}
+		},
+		"dataValue": "Departement Zorg sous la licence type flamande de réutilisation gratuite, AViQ et GeoNames sous CC BY 4.0 ; voir la page des données"
+	},
+	"Editor": {
+		"sites": {
+			"registryNote": "Une adresse de la liste est fausse ? La correction se fait à la source : le Departement Zorg pour un établissement flamand, l’AViQ pour une maison de repos wallonne ; la page suit au prochain import."
+		},
+		"issues": {
+			"postcode": "Un code postal belge compte 4 chiffres (par exemple 4000)."
+		}
+	},
+	"taxonomy": {
+		"practiceKind": {
+			"office": "Établissement"
+		}
+	},
+	"Claim": {
+		"errors": {
+			"NOT_FOUND": "Aucune page n’a cette clé.",
+			"INVALID_RPPS": "Cette clé n’est pas valide : c’est la fin de l’adresse de la page de votre établissement (une lettre et des chiffres, par exemple w162063901), ou l’adresse complète."
+		},
+		"start": {
+			"lead": "Une revendication porte sur la page d’un établissement, jamais sur un nom.",
+			"contestBody": "S’il s’agit de celle de votre établissement (par exemple, vous avez perdu l’accès à votre compte), vous pouvez tout de même la revendiquer : un administrateur examine votre document et décide. Récupérer un compte demande toujours une nouvelle vérification.",
+			"findHeading": "Trouvez la page de votre établissement",
+			"notFound": "Aucune page publique n’a encore cette clé.",
+			"rppsLabel": "Clé ou adresse de la page",
+			"rppsHint": "L’adresse de la page de votre établissement, par exemple apercura.org/be-fr/etablissement/residence-exemple-des-saules-w162063901, ou sa fin (w162063901).",
+			"contactLink": "Pas de document sous la main ? Contactez-nous"
+		},
+		"methods": {
+			"document": {
+				"title": "Un document examiné par notre équipe",
+				"summary": "Un document qui prouve que vous dirigez l’établissement ou agissez pour son compte : un extrait de la Banque-Carrefour des Entreprises (BCE), l’agrément de l’établissement, ou une lettre sur son papier à en-tête qui vous y autorise. Un membre de notre équipe l’examine, en général sous 48 heures.",
+				"lead": "Envoyez un document qui prouve que vous dirigez l’établissement ou agissez pour son compte : un extrait de la Banque-Carrefour des Entreprises (BCE), l’agrément de l’établissement, ou une lettre sur son papier à en-tête qui vous y autorise. Il est chiffré avant d’être conservé et supprimé 30 jours après la décision."
+			}
+		},
+		"documents": {
+			"kind": {
+				"cps_card": "Lettre sur le papier à en-tête de l’établissement",
+				"ordre_attestation": "Extrait de la BCE ou agrément de l’établissement"
+			}
+		},
+		"status": {
+			"contestReview": "Cette page avait déjà un titulaire vérifié : un administrateur statue sur votre document.",
+			"reviewBody": "Un membre de notre équipe examine votre document et vous écrit par e-mail.",
+			"contestBody": "Un administrateur statuera sur votre document."
+		}
+	},
+	"Gdpr": {
+		"rpps": "Clé de la page",
+		"rppsHint": "La fin de l’adresse de la page (par exemple residence-exemple-des-saules-w162063901) ou l’adresse complète.",
+		"errors": {
+			"notFound": "Aucune page n’a cette clé."
+		},
+		"report": {
+			"doneBody": "Nous vérifions le signalement. Les données se corrigent à la source, auprès du Departement Zorg ou de l’AViQ ; nous vous prévenons si vous nous avez laissé une adresse."
+		},
+		"removal": {
+			"doneBody": "Elle n’est plus affichée, indexée ni listée. Nous vérifions la demande et vous répondons par e-mail dans un délai d’un mois au plus. Si elle est confirmée, la page est supprimée définitivement et ne revient pas avec les mises à jour des listes ouvertes.",
+			"privacy": "Une page supprimée ne revient pas au prochain import des listes ouvertes.",
+			"claimedBody": "Seul son titulaire peut la retirer, depuis l’éditeur de page de son espace : la page disparaît alors aussitôt et ne revient pas avec les mises à jour des listes ouvertes."
+		},
+		"contact": {
+			"lead": "Vous ne pouvez pas revendiquer la page de votre établissement avec un document ? Laissez-nous vos coordonnées : un membre de l’équipe Apercura vous contacte pour vérifier que vous agissez pour le compte de l’établissement et vous aider.",
+			"claimFirst": "Avec un document qui prouve que vous agissez pour le compte de l’établissement, la revendication est plus rapide :",
+			"rpps": "Clé de la page"
+		}
+	},
+	"emails": {
+		"claimReceived": {
+			"body": [
+				"Bonjour {name},",
+				"Nous avons bien reçu votre revendication et ses documents. Un membre de l’équipe Apercura les examine et vous écrit par e-mail.",
+				"Nous examinons les revendications sous 48 heures les jours ouvrables."
+			]
+		},
+		"claimRejected": {
+			"body": [
+				"Bonjour {name},",
+				"Nous n’avons pas pu vérifier votre revendication. Motif indiqué : {reason}",
+				"Vous pouvez ouvrir une nouvelle revendication depuis votre espace, avec un document lisible qui prouve que vous agissez pour le compte de l’établissement."
+			]
+		},
+		"removalReceived": {
+			"body": [
+				"La page est masquée dès maintenant : elle n’est plus affichée, indexée ni listée.",
+				"Nous vérifions la demande et vous répondons dans un délai d’un mois au plus. Si elle est confirmée, la page est supprimée ; une page supprimée ne revient pas au prochain import des listes ouvertes."
+			]
+		},
+		"removalConfirmed": {
+			"body": [
+				"La page dont vous avez demandé le retrait a été supprimée d’Apercura. Elle ne reviendra pas au prochain import des listes ouvertes."
+			]
+		}
+	},
+	"Onboarding": {
+		"steps": {
+			"check": {
+				"lead": "Votre page part des listes ouvertes de Flandre et de Wallonie. Vérifiez le nom de l’établissement, son type et son adresse.",
+				"registryNote": "Quelque chose ne va pas ? La correction durable se fait à la source, auprès du Departement Zorg pour un établissement flamand ou de l’AViQ pour une maison de repos wallonne ; la page la reprend au prochain import. Vous pouvez masquer une adresse ou en ajouter une dans l’éditeur de page."
+			}
+		}
+	},
+	"ProPage": {
+		"title": "La page de votre établissement existe déjà.",
+		"lead": "Apercura publie une page factuelle pour chaque établissement des listes ouvertes de Flandre et de Wallonie : hôpitaux, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile. Trouvez celle de votre établissement, revendiquez-la gratuitement et complétez-la.",
+		"search": {
+			"label": "Trouver la page de votre établissement",
+			"field": "Nom de l’établissement",
+			"hint": "Le nom tel que la liste l’indique",
+			"submit": "Trouver la page"
+		},
+		"stepsHeading": "Revendiquer sa page, en trois étapes",
+		"steps": {
+			"find": {
+				"title": "Trouvez la page de votre établissement",
+				"description": "Cherchez par nom, ou ouvrez la page et suivez « Revendiquer cette page ». Le formulaire accepte aussi l’adresse de la page, ou sa fin (par exemple w162063901). La page est déjà remplie avec les listes ouvertes des régions."
+			},
+			"verify": {
+				"title": "Montrez que vous agissez pour l’établissement",
+				"description": "Créez un compte avec votre adresse e-mail et un second facteur, puis envoyez un document : un extrait de la Banque-Carrefour des Entreprises, l’agrément de l’établissement, ou une lettre sur son papier à en-tête qui vous y autorise. Un membre de notre équipe l’examine, en général sous 48 heures. Pas de document sous la main ? Contactez-nous depuis la page de l’établissement."
+			},
+			"complete": {
+				"title": "Complétez-la",
+				"description": "Ajoutez une photo, vos horaires, les langues parlées, votre site web et les informations d’accessibilité. Apercura ne propose pas de prise de rendez-vous en ligne en Belgique."
+			}
+		},
+		"sampleHeading": "À quoi ressemble une page avant revendication",
+		"sampleNote": "Exemple fictif : cet établissement n’existe pas.",
+		"facts": "Les pages ne portent que des informations factuelles. Ni notes, ni publicité, ni classement payant : chaque établissement figure de la même façon.",
+		"benefitsIntro": "Cette page a été créée d’après les listes ouvertes de Flandre et de Wallonie. Revendiquez-la pour la vérifier et la compléter :",
+		"benefits": [
+			"gratuit, sans abonnement ni engagement ;",
+			"votre photo, vos horaires et les langues parlées ;",
+			"votre site web et les informations d’accessibilité ;",
+			"les statistiques de consultation de votre page ;",
+			"un kit de partage : lien, QR code et affiche."
+		]
+	},
+	"auth": {
+		"email": {
+			"footer": "Apercura : l’annuaire ouvert des établissements de soins de Belgique. Gratuit et open source."
+		}
+	},
+	"AboutPage": {
+		"metaTitle": "À propos · Apercura",
+		"metaDescription": "Apercura publie une page gratuite et factuelle pour chaque établissement de soins des listes ouvertes de Flandre et de Wallonie : hôpitaux, maisons de repos et services de soins.",
+		"title": "À propos d’Apercura",
+		"lead": "Un annuaire ouvert des soins en Belgique : les hôpitaux, maisons de repos et services de soins des listes ouvertes des régions.",
+		"sections": {
+			"what": {
+				"heading": "Ce que fait Apercura",
+				"body": [
+					"Apercura publie une page pour chaque établissement de la liste des établissements agréés par le Departement Zorg de Flandre (hôpitaux généraux et psychiatriques par campus, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile), et pour chaque maison de repos de Wallonie de la liste de l’AViQ. Une page par établissement, jamais par professionnel. Pas encore couverts : les hôpitaux de Bruxelles et de Wallonie et les pharmacies, faute de liste ouverte. Les professionnels de santé ne figurent dans l’annuaire que s’ils s’inscrivent eux-mêmes et revendiquent une page.",
+					"Les patients trouvent tous les établissements, pas seulement ceux qui paient une plateforme. Les établissements peuvent revendiquer leur page gratuitement, la vérifier et la compléter. Apercura ne propose pas de prise de rendez-vous en ligne en Belgique."
+				]
+			},
+			"principles": {
+				"heading": "Principes",
+				"list": [
+					"Tous les établissements figurent de la même façon, qu’ils utilisent Apercura ou non.",
+					"Des informations factuelles uniquement : ni notes, ni avis, ni publicité, ni classement payant.",
+					"Gratuit pour les établissements et pour les patients, sans abonnement ni commission.",
+					"Chaque page indique d’où viennent ses données et quand elles ont été mises à jour.",
+					"Le moins de données possible, collectées pour une finalité annoncée et supprimées selon un calendrier."
+				]
+			},
+			"how": {
+				"heading": "D’où viennent les pages",
+				"body": [
+					"Les pages sont construites chaque mois à partir de la liste des établissements agréés par le Departement Zorg, publiée par Digitaal Vlaanderen sous la licence type flamande de réutilisation gratuite (Bron: VAZG), et de la liste des établissements pour aînés de l’AViQ, republiée par Open Data Wallonie-Bruxelles (CC BY 4.0). Les provinces, communes et codes postaux viennent de GeoNames (CC BY 4.0). La page des données cite chaque source avec sa licence et sa date, et ce qui n’est pas encore couvert."
+				]
+			},
+			"who": {
+				"heading": "Qui fait Apercura",
+				"body": [
+					"Apercura est un projet d’intérêt général. Ce n’est pas un service public et il n’est lié ni au Departement Zorg, ni à l’AViQ, ni aux régions, ni à l’État fédéral."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Éditeur",
+			"contact": "Contact"
+		},
+		"links": {
+			"data": "Données et sources",
+			"openSource": "Code source et licence"
+		}
+	},
+	"LegalNoticeBe": {
+		"metaTitle": "Mentions légales (Belgique) · Apercura",
+		"metaDescription": "Mentions légales des pages belges d’Apercura : le prestataire, son adresse, son e-mail, ses numéros d’entreprise et de TVA (Code de droit économique, article XII.6).",
+		"title": "Mentions légales",
+		"lead": "Qui fournit les pages belges d’Apercura (apercura.org/be et apercura.org/be-fr) : les informations que l’article XII.6 du Code de droit économique demande au prestataire d’un service de la société de l’information.",
+		"sections": {
+			"provider": {
+				"heading": "Prestataire (Code de droit économique, article XII.6)",
+				"body": [
+					"Les pages belges d’Apercura sont fournies par l’entité ci-dessous : son nom, son adresse géographique, son adresse e-mail et, s’il y a lieu, son numéro d’entreprise à la Banque-Carrefour des Entreprises (BCE) ou le registre du commerce où elle est inscrite, et son numéro de TVA. Elle exploite l’annuaire et répond de son contenu.",
+					"Le prestataire est établi dans un autre État de l’Espace économique européen : son service suit les règles de cet État dans le domaine coordonné de la directive sur le commerce électronique, et ces mentions donnent aussi les informations que demande le droit belge. Aucune autorisation n’est requise pour exploiter un annuaire ; aucune autorité d’agrément n’est donc indiquée."
+				]
+			},
+			"service": {
+				"heading": "Le service",
+				"body": [
+					"Un annuaire gratuit des établissements de soins de Belgique, d’après les listes ouvertes que publient ses régions : les hôpitaux, hôpitaux psychiatriques, maisons de repos (woonzorgcentra), maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile de Flandre agréés par le Departement Zorg, et les maisons de repos de Wallonie de la liste de l’AViQ. Il ne contient aucune publicité et donne à chaque établissement un espace pour compléter sa page. Les pages portent sur des établissements, jamais sur les professionnels qui y travaillent. Aucun rendez-vous n’est pris et aucun médicament n’est vendu par Apercura."
+				]
+			},
+			"marketing": {
+				"heading": "Des pages factuelles",
+				"body": [
+					"Les pages ne sont pas de la publicité : elles montrent les faits de listes publiques (nom, adresse, type d’établissement, numéros) dans un ordre neutre, sans notes, avis, publicité ni classement payant, dans le respect des règles du livre VI du Code de droit économique sur les pratiques commerciales déloyales. Aucun médicament n’est nommé ni promu. Un établissement qui complète sa page est tenu aux mêmes règles."
+				]
+			},
+			"editor": {
+				"heading": "Responsable du contenu",
+				"body": [
+					"La personne ci-dessous est responsable de ce que publie le prestataire. Les informations qu’un établissement ajoute à sa propre page relèvent de sa responsabilité ; en tant qu’hébergeur d’informations fournies par ses utilisateurs, le prestataire n’en répond que dans les conditions du règlement sur les services numériques (règlement (UE) 2022/2065, article 6)."
+				]
+			},
+			"liability": {
+				"heading": "Contenu des pages",
+				"body": [
+					"L’annuaire est construit à partir de listes publiques (les établissements de soins agréés par le Departement Zorg de Flandre, les établissements pour aînés de Wallonie que publie l’AViQ), placés dans les communes de Belgique telles que les donne GeoNames. Il peut être incomplet ou dépassé : vérifiez les informations auprès de l’établissement avant de vous déplacer. Chaque page indique comment signaler une erreur."
+				]
+			},
+			"ip": {
+				"heading": "Code et données",
+				"body": [
+					"Le code source d’Apercura est publié sous licence AGPL-3.0. La liste flamande des établissements de soins est réutilisée sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik) avec la mention que demande son éditeur (« Bron: VAZG »), la liste de l’AViQ et les lieux de GeoNames sous Creative Commons Attribution 4.0 (CC BY 4.0). La page des données cite chaque source avec sa mention."
+				]
+			},
+			"review": {
+				"heading": "Statut de ce texte",
+				"body": [
+					"Ce texte est un projet, rédigé avant la création de l’entité juridique. Il sera relu par un avocat inscrit en Belgique avant l’annonce des pages belges."
+				]
+			}
+		},
+		"fields": {
+			"name": "Nom",
+			"legalForm": "Forme juridique",
+			"registration": "Numéro d’entreprise (BCE) ou registre du commerce",
+			"address": "Adresse",
+			"phone": "Téléphone",
+			"email": "Adresse e-mail",
+			"vatId": "Numéro de TVA",
+			"editor": "Responsable du contenu"
+		},
+		"dataLink": "Données et sources"
+	},
+	"PrivacyBe": {
+		"metaTitle": "Confidentialité (Belgique) · Apercura",
+		"metaDescription": "Quelles données traitent les pages belges d’Apercura, d’où elles viennent, pourquoi et combien de temps, et vos droits, dont l’opposition (RGPD, articles 13, 14 et 21).",
+		"title": "Confidentialité",
+		"lead": "Quelles données traitent les pages belges d’Apercura, d’où elles viennent, pourquoi, combien de temps et par qui, et comment exercer vos droits selon le règlement général sur la protection des données (RGPD) et la loi du 30 juillet 2018 relative à la protection des personnes physiques à l’égard des traitements de données à caractère personnel.",
+		"sections": {
+			"controller": {
+				"heading": "Qui est responsable",
+				"body": [
+					"Le prestataire nommé dans les mentions légales est responsable du traitement de l’annuaire, des comptes des établissements, des revendications et des demandes envoyées par le site."
+				]
+			},
+			"directory": {
+				"heading": "Annuaire : données sur les établissements",
+				"body": [
+					"Données : pour un site de la liste flamande, son nom et celui de son établissement, son adresse, son type, son point sur la carte et le numéro de son établissement dans CoBRHA, la base de données fédérale des prestataires de soins, tels que le Departement Zorg les publie ; pour une maison de repos de la liste wallonne, son nom, son adresse, son point, son téléphone fixe et son numéro au Service public de Wallonie, tels que l’AViQ les publie. Un établissement qui revendique sa page peut ajouter une présentation, des langues, une photo et des horaires.",
+					"Jamais lus ni conservés : les noms des directeurs des maisons de repos wallonnes et des représentants de leurs pouvoirs organisateurs, les noms et numéros d’entreprise de ces pouvoirs organisateurs, les adresses e-mail et les numéros de fax ; un numéro de GSM n’est jamais conservé. La liste flamande ne publie ni nom de personne, ni numéro de téléphone, ni adresse e-mail.",
+					"Numéro : une page se termine par le numéro CoBRHA de son établissement (avec une clé du site quand l’établissement en a plusieurs) ou par le numéro de sa maison de repos au Service public de Wallonie ; jamais par le numéro d’une personne.",
+					"Finalité : permettre au public de trouver un établissement de soins, savoir où il se trouve et ce qu’il est. Base juridique : l’intérêt légitime (RGPD, article 6, paragraphe 1, f), mis en balance ci-dessous.",
+					"Durée : tant que la source cite l’établissement. Une page disparaît quand la source ne le cite plus ; une page supprimée après une opposition n’est plus jamais publiée.",
+					"Information : les données ne viennent pas des établissements eux-mêmes (RGPD, article 14). Écrire à chacun d’eux exigerait des efforts disproportionnés (article 14, paragraphe 5, b) ; cette notice, la page des données et une mention sur chaque page rendent l’information publique."
+				]
+			},
+			"people": {
+				"heading": "Des établissements, pas des personnes",
+				"body": [
+					"Une page belge est un établissement de soins, jamais le profil d’une personne. Dans sa décision 149/2023, l’Autorité de protection des données a jugé qu’une plateforme de rendez-vous qui listait des professionnels de santé non inscrits ne pouvait se fonder sur l’intérêt légitime. Apercura ne liste donc aucun professionnel, quelle que soit la source : un professionnel n’apparaît qu’en s’inscrivant et en revendiquant une page.",
+					"Le nom d’un établissement peut toutefois contenir le nom d’une personne, et une maison de repos peut être exploitée par une personne physique ; ces informations sont alors des données personnelles de cette personne. Toute personne concernée peut s’y opposer, et la page est supprimée. Rien d’autre n’est collecté sur personne : ni numéro de registre national, ni adresse privée, ni notes, ni avis. L’annuaire ne traite aucune donnée de patient ni aucune donnée de santé."
+				]
+			},
+			"sources": {
+				"heading": "Sources",
+				"body": [
+					"Les établissements de Flandre viennent de la liste des établissements de soins agréés par le Departement Zorg, publiée par Digitaal Vlaanderen sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik) ; les maisons de repos de Wallonie de la liste des établissements pour aînés de l’AViQ, republiée par Open Data Wallonie-Bruxelles (ODWB) sous Creative Commons Attribution 4.0 (CC BY 4.0) ; les provinces, communes, localités et codes postaux de GeoNames, sous CC BY 4.0. Chaque source est citée :"
+				]
+			},
+			"balancing": {
+				"heading": "Mise en balance de l’intérêt légitime",
+				"body": [
+					"Finalité : les patients et leurs proches ont besoin de savoir quels hôpitaux, maisons de repos et services de soins existent et où, un besoin auquel les régions répondent déjà en publiant ces listes pour leur réutilisation publique.",
+					"Nécessité : seules les données de l’établissement issues des listes sont affichées, des données que les éditeurs rendent publiques de toute façon, et moins encore : aucune personne, aucun directeur, aucun représentant, aucun numéro de GSM, rien sur la vie privée, ni notes, ni avis.",
+					"Balance : un contexte professionnel, des informations factuelles, un ordre neutre, aucune publicité, le minimum des champs des listes, une opposition qui masque aussitôt la page et l’empêche de revenir, des corrections à la source et des pages qui suivent chaque mise à jour des listes. Un établissement qu’une région agrée et cite publiquement s’attend à figurer dans un annuaire qui reprend ces informations. Tout bien pesé, l’intérêt des patients l’emporte, et toute personne concernée par une page peut s’y opposer sans motif."
+				]
+			},
+			"accounts": {
+				"heading": "Comptes et revendications",
+				"body": [
+					"Données : adresse e-mail, nom, mot de passe (conservé haché), second facteur d’authentification, les documents envoyés pour revendiquer une page (preuve que le demandeur dirige l’établissement ou agit pour son compte) et les membres de l’équipe.",
+					"Finalités : gérer le compte et vérifier qu’une page est revendiquée par le bon établissement. Bases juridiques : l’exécution des conditions d’utilisation (article 6, paragraphe 1, b) et l’intérêt légitime de sécuriser le service (article 6, paragraphe 1, f).",
+					"Durée : le compte est conservé jusqu’à sa suppression ; les pièces justificatives, chiffrées, sont effacées 30 jours après la décision."
+				]
+			},
+			"requests": {
+				"heading": "Signalements, oppositions et demandes de contact",
+				"body": [
+					"Données : le message, l’adresse e-mail de contact si elle est donnée et la page concernée ; pour une demande « c’est ma page », aussi le nom et le numéro de téléphone. Le texte libre est chiffré.",
+					"Finalités : corriger les erreurs, appliquer les oppositions et aider un établissement qui ne peut pas revendiquer sa page en ligne. Bases juridiques : l’intérêt légitime (article 6, paragraphe 1, f) et le droit d’opposition (article 21).",
+					"Durée : un signalement est supprimé 6 mois après sa clôture, une opposition rejetée un an après la décision, une demande de contact 12 mois après le dernier échange. Dès qu’une opposition est confirmée, ou que le titulaire d’une page revendiquée la retire, la page et les données qui la concernent sont supprimées aussitôt, opposition comprise ; seule une trace du retrait est conservée (le numéro de la page, le pays, le motif, qui l’a enregistrée et quand), pour qu’elle ne soit plus jamais publiée."
+				]
+			},
+			"technical": {
+				"heading": "Données techniques et cookies",
+				"body": [
+					"Seuls les cookies strictement nécessaires au service sont déposés : la session des établissements connectés et la langue choisie. Aucun cookie publicitaire ou de mesure d’audience, aucun traceur, aucun pixel tiers : la règle belge sur les cookies (article 10/2 de la loi du 30 juillet 2018, anciennement article 129 de la loi du 13 juin 2005 relative aux communications électroniques) n’exige pas de consentement pour eux.",
+					"Pour limiter les abus, les adresses IP sont transformées par une fonction à clé avant d’être comptées, et jamais conservées telles quelles ; les sessions enregistrent une adresse IP tronquée. Les consultations des pages revendiquées sont comptées sans cookie ni identifiant, et seul le titulaire de la page les voit."
+				]
+			},
+			"recipients": {
+				"heading": "Destinataires et sous-traitants",
+				"body": [
+					"Les données ne sont ni vendues ni louées, et jamais utilisées pour de la publicité. Seuls l’équipe du prestataire et les sous-traitants ci-dessous les reçoivent, chacun pour sa part, sous un contrat conforme à l’article 28 du RGPD. Les données sont hébergées dans l’Espace économique européen. Les cartes sont chargées depuis un serveur de tuiles, qui reçoit l’adresse IP du visiteur comme tout site web."
+				]
+			},
+			"transfers": {
+				"heading": "Transferts hors de l’Espace économique européen",
+				"body": [
+					"Les données ne sont transférées hors de l’Espace économique européen qu’avec les garanties du chapitre V du RGPD (une décision d’adéquation ou des clauses contractuelles types). Tout changement de sous-traitant sera annoncé ici avant de prendre effet."
+				]
+			},
+			"automated": {
+				"heading": "Décisions automatisées",
+				"body": [
+					"Aucune décision vous concernant n’est prise par des moyens uniquement automatisés. Une revendication est tranchée par une personne, qui lit ses documents."
+				]
+			},
+			"rights": {
+				"heading": "Vos droits",
+				"body": [
+					"Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, la limitation de leur traitement, leur portabilité et vous opposer à leur traitement. Écrivez à l’adresse ci-dessous ; vous recevrez une réponse dans un délai d’un mois.",
+					"Vous pouvez aussi introduire une plainte auprès de l’Autorité de protection des données, l’autorité de contrôle belge (RGPD, article 77), ou auprès de l’autorité de contrôle du pays où vous vivez ou travaillez. Une décision de l’Autorité de protection des données peut faire l’objet d’un recours devant la Cour des marchés."
+				]
+			},
+			"objection": {
+				"heading": "S’opposer à une page (RGPD, article 21)",
+				"body": [
+					"Toute personne concernée par une page peut s’opposer à sa publication à tout moment, sans motif. Si la page n’est pas revendiquée, un formulaire suffit : la page est masquée dès réception de la demande, supprimée après une vérification légère, et les mises à jour des listes ne la publient plus jamais. Si elle est revendiquée, son titulaire la retire depuis son espace."
+				]
+			},
+			"changes": {
+				"heading": "Mises à jour de cette notice",
+				"body": [
+					"Cette notice est un projet. Elle sera relue par un avocat inscrit en Belgique et par le délégué à la protection des données ; chaque version est datée."
+				]
+			}
+		},
+		"fields": {
+			"controller": "Responsable du traitement",
+			"address": "Adresse",
+			"email": "Contact pour les demandes",
+			"dpo": "Délégué à la protection des données",
+			"effectiveDate": "Date d’entrée en vigueur",
+			"hostingProvider": "Hébergeur (sous-traitant)",
+			"smtp": "Envoi des e-mails (sous-traitant)",
+			"authority": "Autorité de contrôle"
+		},
+		"objectLink": "Comment s’opposer à une page",
+		"authorityLink": "L’Autorité de protection des données",
+		"authorityAddress": "Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles"
+	},
+	"TermsBe": {
+		"metaTitle": "Conditions d’utilisation (Belgique) · Apercura",
+		"metaDescription": "Conditions d’utilisation des pages belges d’Apercura : un annuaire gratuit et factuel des établissements de soins d’après des listes publiques, sans prise de rendez-vous.",
+		"title": "Conditions d’utilisation",
+		"lead": "Les règles d’utilisation des pages belges d’Apercura, pour le public comme pour les établissements.",
+		"sections": {
+			"service": {
+				"heading": "Le service",
+				"body": [
+					"Apercura recense gratuitement les établissements de soins des listes ouvertes des régions de Belgique : les hôpitaux, hôpitaux psychiatriques, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile de Flandre agréés par le Departement Zorg, et les maisons de repos de Wallonie de la liste de l’AViQ. Il recense des établissements, pas les professionnels qui y travaillent. Ce n’est qu’un annuaire : aucun rendez-vous n’est pris et aucun médicament n’est vendu par Apercura. Il est exploité par le prestataire nommé dans les mentions légales.",
+					"L’annuaire s’utilise sans compte. Utiliser le site vaut acceptation de ces conditions."
+				]
+			},
+			"content": {
+				"heading": "Ce que contiennent les pages",
+				"body": [
+					"Les pages montrent des informations factuelles issues de listes publiques, telles qu’elles les publient, dans un ordre neutre, sans notes, avis, publicité ni classement payant, et ne nomment aucun médicament.",
+					"Les informations peuvent être incomplètes ou dépassées : vérifiez-les auprès de l’établissement avant de vous déplacer. Chaque page indique comment signaler une erreur."
+				]
+			},
+			"health": {
+				"heading": "Pas un avis médical",
+				"body": [
+					"Apercura ne donne aucun avis médical et n’est pas un service d’urgence. En cas d’urgence, appelez le 112. En dehors des heures de bureau, appelez le médecin de garde (1733) ; pour des médicaments, la pharmacie de garde (0903 99 000 ou www.pharmacie.be)."
+				]
+			},
+			"providers": {
+				"heading": "Pour les établissements",
+				"body": [
+					"Revendiquer une page est gratuit. Il faut un document prouvant que le demandeur dirige l’établissement ou agit pour son compte, vérifié par une personne avant que la page lui soit confiée.",
+					"Le titulaire d’une page répond des informations qu’il ajoute. Elles doivent rester factuelles, exactes et à jour ; elles ne peuvent promouvoir aucun médicament ni nommer des professionnels qui n’y ont pas consenti."
+				]
+			},
+			"removal": {
+				"heading": "Retirer une page",
+				"body": [
+					"Toute personne concernée par une page peut en demander le retrait à tout moment : la page des données explique comment. Une page revendiquée ne peut être retirée que par son titulaire."
+				]
+			},
+			"liability": {
+				"heading": "Responsabilité",
+				"body": [
+					"Le prestataire fait de son mieux pour que le service soit disponible et exact, sans pouvoir le garantir. Il ne répond pas des informations que les établissements ajoutent à leurs pages. Ces limites seront précisées lors de la relecture juridique."
+				]
+			},
+			"ip": {
+				"heading": "Code et données",
+				"body": [
+					"Le code source est publié sous licence AGPL-3.0. La liste flamande des établissements de soins peut être réutilisée sous la licence type flamande de réutilisation gratuite avec la mention « Bron: VAZG », la liste de l’AViQ et les lieux de GeoNames sous CC BY 4.0 avec leur mention."
+				]
+			},
+			"law": {
+				"heading": "Droit applicable et litiges",
+				"body": [
+					"Le droit applicable sera précisé lors de la relecture juridique ; les règles impératives de protection du consommateur du pays de résidence s’appliquent toujours. En cas de litige, écrivez d’abord à l’adresse de contact pour chercher une solution amiable."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Prestataire",
+			"effectiveDate": "Date d’entrée en vigueur",
+			"contact": "Contact"
+		}
+	},
+	"AccessibilityBe": {
+		"metaTitle": "Accessibilité (Belgique) · Apercura",
+		"metaDescription": "Accessibilité des pages belges d’Apercura : l’objectif WCAG 2.2 AA, ce qui a été vérifié, ce qui reste à faire et comment signaler un problème.",
+		"title": "Accessibilité",
+		"lead": "Apercura est conçu pour tous, y compris les personnes âgées et malvoyantes. Cette déclaration dit où en sont les pages belges.",
+		"sections": {
+			"scope": {
+				"heading": "Champ d’application",
+				"body": [
+					"La loi du 19 juillet 2018 relative à l’accessibilité des sites internet et des applications mobiles des organismes du secteur public, et les décrets des régions et communautés qui font de même, s’imposent aux organismes publics ; la loi du 3 avril 2024 transposant l’acte européen sur l’accessibilité (directive (UE) 2019/882) vise le commerce électronique et les autres services qu’elle énumère, pas un annuaire gratuit. Apercura est un annuaire privé sans financement public : cette déclaration est donc volontaire. Le prestataire d’Apercura vise le même niveau sur chaque page : WCAG 2.1 niveau AA (EN 301 549), et au-delà WCAG 2.2 AA."
+				]
+			},
+			"status": {
+				"heading": "Où en est le site",
+				"body": [
+					"Les pages belges partagent le code et les tests des pages des autres marchés. Le site est partiellement conforme aux WCAG 2.2 AA : cela repose sur une auto-évaluation et des tests automatisés, pas encore sur un audit complet, qui est en cours."
+				]
+			},
+			"tests": {
+				"heading": "Ce qui a été vérifié",
+				"list": [
+					"Des contrôles automatisés axe-core (règles WCAG 2.0, 2.1 et 2.2, niveaux A et AA) sur chaque type de page, à chaque version.",
+					"Des parcours au clavier seul, avec un focus visible.",
+					"Un texte courant d’au moins 18 px, des cibles d’au moins 44 px, rien qui ne repose sur la seule couleur, pas de défilement horizontal à 390 px."
+				]
+			},
+			"pending": {
+				"heading": "Ce qui reste à vérifier",
+				"list": [
+					"Un passage manuel avec les lecteurs d’écran VoiceOver et NVDA, en néerlandais et en français.",
+					"Un audit complet au regard des WCAG 2.2 AA sur un échantillon de pages, textes néerlandais et français compris."
+				]
+			},
+			"feedback": {
+				"heading": "Signaler un problème",
+				"body": [
+					"Si une page ou une fonction est difficile à utiliser, écrivez à l’adresse ci-dessous : dites quelle page et ce qui vous a bloqué. Nous répondons dans un délai d’un mois et, au besoin, vous donnons l’information sous une autre forme. Si notre réponse ne vous satisfait pas, Unia, le Centre interfédéral pour l’égalité des chances, reçoit les signalements d’obstacles à l’accessibilité rencontrés par les personnes en situation de handicap."
+				]
+			}
+		},
+		"fields": {
+			"contact": "Contact",
+			"date": "Date de cette déclaration"
+		},
+		"authorityLink": "Unia (unia.be)"
+	},
+	"DataBe": {
+		"metaTitle": "Données et sources (Belgique) · Apercura",
+		"metaDescription": "D’où viennent les pages belges d’Apercura (le Departement Zorg de Flandre, l’AViQ, GeoNames), sous quelle licence, ce qui n’est pas encore couvert, et comment corriger ou retirer une page.",
+		"title": "Données et sources",
+		"lead": "Chaque page belge est construite à partir d’une liste publique. Voici d’où viennent les données, sous quelle licence et quelle mention, ce qui est conservé et pourquoi, ce qui n’est pas encore couvert, quand elles ont été mises à jour, et comment corriger ou retirer une page.",
+		"status": {
+			"heading": "Dernière mise à jour",
+			"body": "Le Departement Zorg de Flandre met à jour sa liste des établissements de soins agréés chaque mois, et la liste wallonne des établissements pour aînés est republiée par ODWB quand elle change ; l’annuaire lit les deux chaque mois. Une page ne change que lorsque ses informations changent à la source.",
+			"importedAt": "Dernier import",
+			"checkedAt": "Dernière vérification des sources",
+			"notImported": "L’annuaire belge n’a pas encore été importé sur ce site.",
+			"notImportedValue": "Pas encore importé"
+		},
+		"sources": {
+			"heading": "Sources",
+			"body": "La Flandre publie sa liste des établissements de soins agréés par le Departement Zorg sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik), avec la mention « Bron: VAZG » ; la liste des établissements pour aînés de Wallonie de l’AViQ est republiée par Open Data Wallonie-Bruxelles sous Creative Commons Attribution 4.0 (CC BY 4.0) ; GeoNames publie ses lieux sous CC BY 4.0. Chaque mention ci-dessous est reproduite mot pour mot.",
+			"caption": "Sources de données de l’annuaire belge",
+			"columns": {
+				"source": "Source",
+				"use": "Utilisée pour",
+				"licence": "Licence et mention",
+				"frequency": "Mise à jour"
+			},
+			"items": {
+				"be-vazg-zorg": {
+					"use": "Les campus des hôpitaux généraux et psychiatriques, les maisons de repos, les maisons de soins psychiatriques, les sites des centres de santé mentale et les services de soins infirmiers à domicile de Flandre : noms, adresses, types, points et numéros CoBRHA",
+					"frequency": "Chaque mois, par le Departement Zorg, via l’API OGC de Digitaal Vlaanderen"
+				},
+				"be-aviq-aines": {
+					"use": "Les maisons de repos de Wallonie : noms, adresses, points, téléphones fixes et numéros au Service public de Wallonie (jamais les noms des directeurs ni des représentants)",
+					"frequency": "Chaque mois, par l’AViQ, via Open Data Wallonie-Bruxelles"
+				},
+				"be-geonames": {
+					"use": "Les provinces, les communes (avec leur code INS de Statbel), leurs localités et codes postaux, qui placent chaque site dans sa commune",
+					"frequency": "En continu, par les contributeurs de GeoNames ; relu quand les lieux sont importés"
+				},
+				"geonames": {
+					"use": "D’autres noms des lieux, par lesquels la recherche les trouve : les anciennes communes et districts de chaque commune (Borgerhout, Laeken) et leurs noms dans d’autres langues (Antwerpen, Luik)",
+					"frequency": "En continu, par les contributeurs de GeoNames ; relu quand les lieux sont importés"
+				},
+				"map": {
+					"name": "Données cartographiques",
+					"publisher": "Contributeurs d’OpenStreetMap, tuiles d’OpenFreeMap",
+					"use": "Les cartes des pages",
+					"frequency": "En continu"
+				}
+			},
+			"freeReuse": "Modellicentie gratis hergebruik",
+			"ccBy": "CC BY 4.0",
+			"odbl": "ODbL"
+		},
+		"licence": {
+			"heading": "Les licences des listes",
+			"body": [
+				"La Flandre publie sa liste des établissements de soins sous sa licence type de réutilisation gratuite : chacun peut la reproduire, la diffuser, l’adapter et l’utiliser gratuitement, pour toute fin licite, commerciale ou non, à condition de citer la source comme l’éditeur le demande (« Bron: VAZG »), de ne revendiquer aucun statut officiel et de respecter la protection des données."
+			],
+			"list": [
+				"La liste des établissements pour aînés de l’AViQ est réutilisée sous CC BY 4.0, avec sa mention ; les lieux de GeoNames de même.",
+				"Données personnelles : aucune licence n’est une base juridique pour traiter des données personnelles. L’annuaire liste des établissements, jamais des personnes : les directeurs et représentants de la liste wallonne ne sont jamais lus.",
+				"Les pages montrent les informations des listes sans les déformer, et n’utilisent jamais le nom d’un éditeur pour recommander Apercura."
+			],
+			"changesHeading": "Ce qui est conservé, et pourquoi",
+			"changes": "La liste flamande compte un point par site et par type de soins. L’annuaire garde une page par site des types qu’il recense (le campus d’un hôpital général ou psychiatrique, une maison de repos, une maison de soins psychiatriques, le site d’un centre de santé mentale, un service de soins infirmiers à domicile), nommé d’après son établissement quand son propre nom ne dit que son type ; il laisse de côté les services d’un hôpital (urgences, maternité, scanners), qui sont des caractéristiques de ses campus, ainsi que les centres de court séjour, centres de soins de jour, centres de services locaux, logements à assistance et l’aide familiale. La liste wallonne compte des maisons de repos, des résidences-services et des centres d’accueil de jour : l’annuaire garde les maisons de repos et ne lit jamais les noms de leurs directeurs, représentants ou pouvoirs organisateurs, leurs adresses e-mail ni leurs numéros de GSM. Chaque site est placé au point que donne sa liste, dans la commune qu’indiquent les lieux et codes postaux de GeoNames.",
+			"freeReuseLink": "La licence type flamande de réutilisation gratuite (vlaanderen.be)",
+			"flandersLink": "La liste flamande des établissements de soins agréés (metadata.vlaanderen.be)",
+			"walloniaLink": "Les établissements pour aînés de Wallonie (odwb.be)"
+		},
+		"coverage": {
+			"heading": "Établissements couverts",
+			"body": [
+				"Une page est créée pour chaque établissement des types ci-dessous dans les deux listes régionales : les établissements flamands agréés par le Departement Zorg (y compris ceux qu’il agrée à Bruxelles), et les maisons de repos wallonnes de la liste de l’AViQ.",
+				"Un établissement est placé au point que donne sa liste ; les rares sans point sont placés au centre de leur commune."
+			],
+			"kinds": {
+				"BE_HOSPITAL": "Hôpitaux généraux, une page par campus (Flandre)",
+				"BE_PSYCHIATRIC_HOSPITAL": "Hôpitaux psychiatriques, une page par campus (Flandre)",
+				"BE_CARE_HOME": "Maisons de repos : woonzorgcentra (Flandre) et maisons de repos (Wallonie)",
+				"BE_PSYCHIATRIC_CARE_HOME": "Maisons de soins psychiatriques (Flandre)",
+				"BE_MENTAL_HEALTH_CENTRE": "Centres de santé mentale, une page par site (Flandre)",
+				"BE_HOME_NURSING": "Services de soins infirmiers à domicile (Flandre)"
+			},
+			"kindsLabel": "Importés",
+			"notCoveredHeading": "Pas encore couverts",
+			"notCovered": [
+				"Les hôpitaux de Bruxelles et de Wallonie : il n’en existe aucune liste ouverte, ils n’ont donc pas encore de page.",
+				"Les services de santé mentale et de soins à domicile de Wallonie, et les maisons de repos de la Communauté germanophone : aucune liste ouverte non plus.",
+				"Les pharmacies : la liste nationale de l’Agence fédérale des médicaments et des produits de santé (AFMPS) ne peut être reproduite sans son autorisation préalable. Une demande est en préparation.",
+				"Les professionnels de santé (médecins, dentistes, infirmiers, kinésithérapeutes et autres) : conformément à la décision 149/2023 de l’Autorité de protection des données, aucun professionnel ne figure dans l’annuaire sauf s’il s’inscrit et revendique une page."
+			]
+		},
+		"identifiers": {
+			"heading": "Numéros",
+			"body": [
+				"L’adresse de chaque page se termine par une clé construite à partir du numéro propre de l’établissement, pour qu’une page puisse être retrouvée et vérifiée à sa source :"
+			],
+			"list": [
+				"/be/zorglocatie/wzc-voorbeeldhof-v99910 : un établissement flamand et le numéro de son établissement dans CoBRHA (VAZG99910).",
+				"/be/zorglocatie/az-voorbeeld-campus-proefveld-v99901s0c3a30 : l’un des sites d’un établissement flamand, par son numéro CoBRHA et une clé du site tirée de son type et de son adresse.",
+				"/be-fr/etablissement/residence-exemple-des-saules-w162063901 : une maison de repos wallonne et son numéro au Service public de Wallonie (162063901).",
+				"Le numéro d’une personne (numéro de registre national, numéro INAMI) n’est jamais utilisé."
+			]
+		},
+		"correct": {
+			"heading": "Corriger une erreur",
+			"body": [
+				"Les pages reprennent les listes : une correction durable se fait à la source, et la page suit au prochain import.",
+				"Pour tout le reste, utilisez le formulaire : nous vérifions chaque signalement."
+			],
+			"list": [
+				"Un établissement flamand signale un changement de nom, d’adresse ou d’agrément au Departement Zorg, qui met à jour sa liste.",
+				"Une maison de repos wallonne signale un changement à l’AViQ, qui met à jour sa liste des établissements pour aînés."
+			],
+			"formTitle": "Signaler une erreur",
+			"formBody": "Indiquez l’adresse de la page et ce qui est faux."
+		},
+		"remove": {
+			"heading": "Retirer une page",
+			"body": [
+				"Toute personne concernée par une page peut s’opposer à sa publication à tout moment, sans motif (RGPD, article 21). Une page non revendiquée est masquée dès réception de la demande et supprimée après une vérification légère ; elle ne revient jamais avec les mises à jour des listes. Une page revendiquée est retirée par son titulaire, depuis son espace."
+			],
+			"formTitle": "Demander le retrait d’une page",
+			"formBody": "Indiquez l’adresse de la page et une adresse e-mail où nous pouvons vous répondre."
+		}
+	}
+}

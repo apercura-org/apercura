@@ -1505,3 +1505,92 @@ export function parseNlFacilitySegment(segment: string): NlFacilitySegment | nul
 	if (!key) return null;
 	return { ...key, namePart: dash < 0 ? "" : segment.slice(0, dash) };
 }
+
+/**
+ * Belgian identifiers. A page is a place of care, never a person:
+ * - a site of Flanders' care facilities recognised by the Department of Care (Departement Zorg,
+ *   "Bron: VAZG"), keyed by its facility's number in CoBRHA, the federal database of care
+ *   providers (`WVG_VAZG10265` → `10265`), where that facility has one site among the kinds
+ *   listed; a facility with several (a hospital's campuses, a mental-health centre's sites) keys
+ *   each one by that number, `s` and six hexadecimal digits the import derives from the site's
+ *   kind and address (`10265s3fa9c0`): a moved site gets a new page;
+ * - a care home of Wallonia's establishments for older people (AViQ), keyed by the digits of its
+ *   number at the Public Service of Wallonia (`MR/193088113` → `193088113`).
+ * A page URL ends with the key after a letter naming its list (`campus-elim-v10265s3fa9c0`,
+ * `residence-des-saules-w193088113`), so the two never meet.
+ */
+export const BE_ID_SCHEMES = {
+	/** A Flemish care facility's site: its CoBRHA number, and a site key where it has several. */
+	"BE-VAZG": { prefix: "v", pattern: /^[1-9]\d{3,6}(?:s[0-9a-f]{6})?$/ },
+	/** A Walloon care home: the digits of its number at the Public Service of Wallonia. */
+	"BE-AVIQ": { prefix: "w", pattern: /^\d{9}$/ },
+} as const;
+
+export type BeIdScheme = keyof typeof BE_ID_SCHEMES;
+
+const BE_SCHEMES = Object.keys(BE_ID_SCHEMES) as BeIdScheme[];
+
+/** True when `value` is a key of a Belgian scheme (syntax only: the place may not exist). */
+export function isValidBeSourceId(scheme: string, value: string): boolean {
+	const entry = BE_ID_SCHEMES[scheme as BeIdScheme];
+	return entry ? entry.pattern.test(value) : false;
+}
+
+/** The key of a Belgian page as its URL ends (`v10265`, `v10265s3fa9c0`, `w193088113`). */
+export function beUrlKey(scheme: BeIdScheme, nationalId: string): string {
+	return `${BE_ID_SCHEMES[scheme].prefix}${nationalId}`;
+}
+
+/**
+ * Canonical path segment of a Belgian page: `{name}-{key}` (`wzc-voorbeeld-v10106`), the accents
+ * dropped (`Résidence` → `residence`) and an apostrophe left out (`L'Abbaye` → `l-abbaye`).
+ */
+export function beFacilitySlug(name: string, scheme: BeIdScheme, nationalId: string): string {
+	const key = beUrlKey(scheme, nationalId);
+	const base = slugify(name).slice(0, 80).replace(/-+$/, "");
+	return base ? `${base}-${key}` : key;
+}
+
+export type BeFacilityKey = { idScheme: BeIdScheme; nationalId: string };
+
+/**
+ * Reads a Belgian key as its page URL ends (`v10265`, `V10265S3FA9C0`, `w193088113`). Null for
+ * anything else.
+ */
+export function parseBeKey(token: string): BeFacilityKey | null {
+	const lower = token.trim().toLowerCase();
+	for (const idScheme of BE_SCHEMES) {
+		const { prefix, pattern } = BE_ID_SCHEMES[idScheme];
+		if (!lower.startsWith(prefix)) continue;
+		const nationalId = lower.slice(prefix.length);
+		if (pattern.test(nationalId)) return { idScheme, nationalId };
+	}
+	return null;
+}
+
+export type BeFacilitySegment = BeFacilityKey & {
+	/** Name part before the key, possibly empty. */
+	namePart: string;
+};
+
+/**
+ * Parses the last segment of a Belgian page URL (`{name}-{key}`). Returns null unless it ends with
+ * a valid key, so invalid URLs never reach the database.
+ */
+export function parseBeFacilitySegment(segment: string): BeFacilitySegment | null {
+	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(segment)) return null;
+	const dash = segment.lastIndexOf("-");
+	const key = parseBeKey(dash < 0 ? segment : segment.slice(dash + 1));
+	if (!key) return null;
+	return { ...key, namePart: dash < 0 ? "" : segment.slice(0, dash) };
+}
+
+/**
+ * The number a Belgian page prints: a Flemish site's facility as CoBRHA writes it (`VAZG10265`,
+ * its site key left out), a Walloon care home's as the Public Service of Wallonia does
+ * (`193088113`).
+ */
+export function beDisplayId(scheme: BeIdScheme, nationalId: string): string {
+	if (scheme === "BE-VAZG") return `VAZG${nationalId.replace(/s[0-9a-f]{6}$/, "")}`;
+	return nationalId;
+}

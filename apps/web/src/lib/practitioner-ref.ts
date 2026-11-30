@@ -1,6 +1,9 @@
 import {
 	AT_ID_SCHEMES,
 	type AtIdScheme,
+	BE_ID_SCHEMES,
+	type BeIdScheme,
+	beUrlKey,
 	CH_ID_SCHEMES,
 	type ChIdScheme,
 	CY_ID_SCHEMES,
@@ -43,6 +46,7 @@ import {
 	noUrlKey,
 	PL_ID_SCHEME,
 	parseAtPractitionerSegment,
+	parseBeFacilitySegment,
 	parseChFacilitySegment,
 	parseCyFacilitySegment,
 	parseCzFacilitySegment,
@@ -234,6 +238,28 @@ function mtRef(segment: string): PractitionerRef | null {
 	return parsed
 		? { country: "MT", idScheme: parsed.idScheme, nationalId: parsed.nationalId }
 		: null;
+}
+
+/** The prefix of a Belgian reference (`be:v99910`): a page key names no market by itself. */
+const BE_REF = "be:";
+
+/** A Belgian page address's first segment: its Dutch pages (`/be`) or its French ones (`/be-fr`). */
+const BE_PATH = /^be(?:-[a-z]{2})?$/;
+
+/**
+ * A Belgian place of care from the end of a page address or slug, or from its key (`v99910`,
+ * `v99901s0c3a30`, `w162063901`), or from the number its page prints: a Flemish facility's CoBRHA
+ * number as CoBRHA writes it (`vazg99910`, the caller drops spaces and case) or a Walloon care
+ * home's SPW number (nine digits, `mr/162063901` as the list writes it).
+ */
+function beRef(segment: string): PractitionerRef | null {
+	const parsed = parseBeFacilitySegment(segment);
+	if (parsed) return { country: "BE", idScheme: parsed.idScheme, nationalId: parsed.nationalId };
+	const cobrha = /^(?:wvg_)?vazg([1-9]\d{3,6})$/.exec(segment)?.[1];
+	if (cobrha) return { country: "BE", idScheme: "BE-VAZG", nationalId: cobrha };
+	const spw = /^(?:mr\/)?(\d{9})$/.exec(segment)?.[1];
+	if (spw) return { country: "BE", idScheme: "BE-AVIQ", nationalId: spw };
+	return null;
 }
 
 /** The prefix of a Dutch reference (`nl:a990000000001`): a page key names no market by itself. */
@@ -433,6 +459,9 @@ export function parsePractitionerRef(
 	if (trimmed.toLowerCase().startsWith(MT_REF)) {
 		return mtRef(trimmed.slice(MT_REF.length).replace(/\s+/g, "").toLowerCase());
 	}
+	if (trimmed.toLowerCase().startsWith(BE_REF)) {
+		return beRef(trimmed.slice(BE_REF.length).replace(/\s+/g, "").toLowerCase());
+	}
 	if (trimmed.toLowerCase().startsWith(NL_REF)) {
 		return nlRef(trimmed.slice(NL_REF.length).replace(/\s+/g, "").toLowerCase());
 	}
@@ -473,6 +502,11 @@ export function parsePractitionerRef(
 	if ((path.length > 1 && path[0]?.toLowerCase() === "nl") || market === "NL") {
 		const dutch = nlRef(compact);
 		if (dutch) return dutch;
+	}
+	// A page address of Belgium in either of its languages, or a key typed on a Belgian page.
+	if ((path.length > 1 && BE_PATH.test(path[0]?.toLowerCase() ?? "")) || market === "BE") {
+		const belgian = beRef(compact);
+		if (belgian) return belgian;
 	}
 	// A page address of Switzerland in any of its languages, or a key typed on a Swiss page.
 	if ((path.length > 1 && CH_PATH.test(path[0]?.toLowerCase() ?? "")) || market === "CH") {
@@ -561,7 +595,7 @@ export function parsePractitionerRef(
 /**
  * The short reference of a practitioner (`19999990013`, `w7983`, `gb:a81001`, `cz:39781`,
  * `es:1328000001`, `it:f9000001`, `de:k0a1b2c3d4e`, `ch:h123456789`, `ee:l01909`, `pl:290629`, `ie:p10000612`, `fi:b18aa7f87eca4b97a8e8b438d2e29427`,
- * `lt:5271-12679435`, `si7774`, `hr0185671`, `se:a7312446003969`, `mt:dl001`, `nl:a990000000001`), as `parsePractitionerRef` reads it.
+ * `lt:5271-12679435`, `si7774`, `hr0185671`, `se:a7312446003969`, `mt:dl001`, `nl:a990000000001`, `be:v99910`), as `parsePractitionerRef` reads it.
  */
 export function practitionerRefOf(practitioner: { idScheme: string; nationalId: string }): string {
 	if (CH_ID_SCHEMES[practitioner.idScheme as ChIdScheme]) {
@@ -578,6 +612,9 @@ export function practitionerRefOf(practitioner: { idScheme: string; nationalId: 
 	}
 	if (MT_ID_SCHEMES[practitioner.idScheme as MtIdScheme]) {
 		return `${MT_REF}${mtUrlKey(practitioner.nationalId)}`;
+	}
+	if (BE_ID_SCHEMES[practitioner.idScheme as BeIdScheme]) {
+		return `${BE_REF}${beUrlKey(practitioner.idScheme as BeIdScheme, practitioner.nationalId)}`;
 	}
 	if (NL_ID_SCHEMES[practitioner.idScheme as NlIdScheme]) {
 		return `${NL_REF}${nlUrlKey(practitioner.idScheme as NlIdScheme, practitioner.nationalId)}`;

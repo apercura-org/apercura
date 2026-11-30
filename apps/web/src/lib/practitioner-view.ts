@@ -1,5 +1,6 @@
 import {
 	formatPhoneAt,
+	formatPhoneBe,
 	formatPhoneCh,
 	formatPhoneCy,
 	formatPhoneCz,
@@ -69,6 +70,7 @@ export function formatPhone(stored: string): string {
 	if (e164.startsWith("+370")) return formatPhoneLt(e164);
 	if (e164.startsWith("+356")) return formatPhoneMt(e164);
 	if (e164.startsWith("+31")) return formatPhoneNl(e164);
+	if (e164.startsWith("+32")) return formatPhoneBe(e164);
 	if (e164.startsWith("+34")) return formatPhoneEs(e164);
 	if (e164.startsWith("+39")) return formatPhoneIt(e164);
 	if (e164.startsWith("+49")) return formatPhoneDe(e164);

@@ -48,7 +48,7 @@
 	},
 	"LocaleSwitcher": {
 		"label": "Sprache",
-		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} other {Unbekannte Sprache}}",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} nl {Nederlands} other {Unbekannte Sprache}}",
 		"current": "Sprache: <value>{language}</value>"
 	},
 	"CountrySwitcher": {
@@ -104,7 +104,8 @@
 			"SE": "Schweden",
 			"MT": "Malta",
 			"HR": "Kroatien",
-			"NL": "Niederlande"
+			"NL": "Niederlande",
+			"BE": "Belgien"
 		}
 	},
 	"HomePage": {
@@ -753,6 +754,12 @@
 			"register": "Register",
 			"registered": "Eingetragen im Register der niedergelassenen Apotheker der Gesundheitsaufsicht (IGJ)"
 		},
+		"belgianFacts": {
+			"cobrha": "CoBRHA-Nummer",
+			"cobrhaNote": "Die Nummer der Pflegeeinrichtung in CoBRHA, der föderalen Datenbank der Gesundheitsdienstleister, wie das flämische Departement Zorg sie führt.",
+			"spw": "SPW-Nummer",
+			"spwNote": "Die Nummer des Pflegeheims beim Öffentlichen Dienst der Wallonie, wie die Liste der Einrichtungen für Senioren der AViQ sie angibt."
+		},
 		"swedishFacts": {
 			"gln": "GLN",
 			"glnNote": "Die Global Location Number der Apotheke, wie das Register der schwedischen Arzneimittelbehörde sie angibt.",
@@ -823,7 +830,7 @@
 			"openSource": "Quellcode und Lizenz"
 		},
 		"market": {
-			"where": "{market, select, AT {in Österreich} DE {in Deutschland} CH {in der Schweiz} GB {im Vereinigten Königreich} IE {in Irland} MT {auf Malta} ES {in Spanien} IT {in Italien} other {in diesem Land}}",
+			"where": "{market, select, AT {in Österreich} DE {in Deutschland} CH {in der Schweiz} GB {im Vereinigten Königreich} IE {in Irland} MT {auf Malta} ES {in Spanien} IT {in Italien} BE {in Belgien} other {in diesem Land}}",
 			"metaDescription": "Apercura veröffentlicht eine kostenlose, sachliche Seite für jeden Eintrag der offenen Gesundheitsregister, die es {where} liest.",
 			"lead": "Ein offenes Verzeichnis der Gesundheitsversorgung, die öffentliche Register {where} aufführen: kostenlos, sachlich und für alle gleich.",
 			"what": {
@@ -2086,7 +2093,13 @@
 			"ziekenhuis": "Krankenhaus",
 			"ziekenhuislocatie": "Krankenhaus",
 			"buitenpolikliniek": "Ambulanz",
-			"polikliniek": "Ambulanz"
+			"polikliniek": "Ambulanz",
+			"ziekenhuizen": "Krankenhaus",
+			"psychiatrische-ziekenhuizen": "Psychiatrisches Krankenhaus",
+			"woonzorgcentra": "Pflegeheim",
+			"psychiatrische-verzorgingstehuizen": "Psychiatrisches Pflegeheim",
+			"geestelijke-gezondheidszorg": "Zentrum für psychische Gesundheit",
+			"thuisverpleging": "Häuslicher Pflegedienst"
 		},
 		"listing": {
 			"aerzte": "Ärztinnen und Ärzte ohne Fachangabe",
@@ -2429,7 +2442,13 @@
 			"dentalna-medicina": "Zahnärztinnen und Zahnärzte",
 			"apotheek": "Apotheken",
 			"ziekenhuis": "Krankenhäuser",
-			"buitenpolikliniek": "Ambulanzen"
+			"buitenpolikliniek": "Ambulanzen",
+			"ziekenhuizen": "Krankenhäuser",
+			"psychiatrische-ziekenhuizen": "Psychiatrische Krankenhäuser",
+			"woonzorgcentra": "Pflegeheime",
+			"psychiatrische-verzorgingstehuizen": "Psychiatrische Pflegeheime",
+			"geestelijke-gezondheidszorg": "Zentren für psychische Gesundheit",
+			"thuisverpleging": "Häusliche Pflegedienste"
 		},
 		"practiceKind": {
 			"office": "Praxis",
@@ -3469,7 +3488,9 @@
 			"HR-HZZO": "HZZO-Arztcode",
 			"NL-KVK": "KvK-Niederlassungsnummer",
 			"NL-IGJ": "Apercura-Schlüssel einer Apotheke",
-			"NL-RIVM": "RIVM-Standortnummer"
+			"NL-RIVM": "RIVM-Standortnummer",
+			"BE-VAZG": "CoBRHA-Nummer (Flandern)",
+			"BE-AVIQ": "SPW-Nummer (Wallonie)"
 		}
 	},
 	"Onboarding": {
@@ -12537,6 +12558,421 @@
 			"list": [
 				"A pharmacist reports a change of establishment, name or address of the pharmacy to the Health and Youth Care Inspectorate, which updates its register.",
 				"A hospital reports a change of location to RIVM (VZinfo.nl), which updates its list once a year."
+			],
+			"formTitle": "Report an error",
+			"formBody": "Give the address of the page and what is wrong."
+		},
+		"remove": {
+			"heading": "Remove a page",
+			"body": [
+				"Anyone a page concerns can object to its publication at any time, without giving a reason (GDPR article 21). An unclaimed page is hidden as soon as the request arrives and deleted after a light check; it never comes back with the updates of the lists. A claimed page is removed by its holder, from their space."
+			],
+			"formTitle": "Ask for a page to be removed",
+			"formBody": "Give the address of the page and an e-mail address where we can answer you."
+		}
+	},
+	"LegalNoticeBe": {
+		"metaTitle": "Legal notice (Belgium) · Apercura",
+		"metaDescription": "Legal notice of the Belgian pages of Apercura: the service provider, its address, e-mail, company and VAT numbers (Code of Economic Law, article XII.6).",
+		"title": "Legal notice",
+		"lead": "Who provides the Belgian pages of Apercura (apercura.org/be and apercura.org/be-fr): the information that article XII.6 of the Belgian Code of Economic Law asks a provider of an information society service to give.",
+		"sections": {
+			"provider": {
+				"heading": "Service provider (Code of Economic Law, article XII.6)",
+				"body": [
+					"The Belgian pages of Apercura are provided by the entity below: its name, its geographical address, its e-mail address and, where they apply, its company number in the Crossroads Bank for Enterprises (KBO/BCE) or the trade register where it is registered, and its VAT number. It runs the directory and answers for its content.",
+					"The provider is established in another state of the European Economic Area: its service follows the rules of that state within the coordinated field of the E-Commerce Directive, and this notice gives the information Belgian law asks for as well. No licence is required to run a directory, so no licensing authority is named."
+				]
+			},
+			"service": {
+				"heading": "The service",
+				"body": [
+					"A free directory of Belgium’s places of care, from the open lists its regions publish: Flanders’ hospitals, psychiatric hospitals, care homes, psychiatric care homes, mental-health centres and home nursing services recognised by the Department of Care (Departement Zorg), and Wallonia’s care homes listed by AViQ. It carries no advertising and gives each place of care a space to complete its own page. Pages are places of care, never the health professionals who work in them. No appointment is booked and no medicine is sold through Apercura."
+				]
+			},
+			"marketing": {
+				"heading": "Factual pages",
+				"body": [
+					"The pages are not advertising: they show facts from public lists (name, address, kind of place, identifiers) in a neutral order, without ratings, reviews, advertising or paid placement, in keeping with the rules of Book VI of the Code of Economic Law on unfair commercial practices. No medicine is named or promoted. A place of care that completes its page is bound by the same rules."
+				]
+			},
+			"editor": {
+				"heading": "Responsible for the content",
+				"body": [
+					"The person below is responsible for what the provider publishes. Information a place of care adds to its own page is its own responsibility; as a host of information provided by its users, the provider answers for it only under the conditions of the Digital Services Act (Regulation (EU) 2022/2065, article 6)."
+				]
+			},
+			"liability": {
+				"heading": "Content of the pages",
+				"body": [
+					"The directory is built from public lists (Flanders’ care facilities recognised by the Department of Care, Wallonia’s establishments for older people published by AViQ), placed in Belgium’s municipalities as GeoNames gives them. It can be incomplete or out of date: check the information with the place of care before you go. Every page says how to report an error."
+				]
+			},
+			"ip": {
+				"heading": "Code and data",
+				"body": [
+					"The source code of Apercura is published under the AGPL-3.0 licence. Flanders’ list of care facilities is reused under the Flemish model licence for free reuse (Modellicentie voor gratis hergebruik) with the credit its publisher asks for (“Bron: VAZG”), AViQ’s list of establishments for older people and GeoNames’ places under Creative Commons Attribution 4.0 (CC BY 4.0). The data page lists every source with its credit."
+				]
+			},
+			"review": {
+				"heading": "Status of this text",
+				"body": [
+					"This text is a draft, written before the legal entity was set up. It will be reviewed by a lawyer admitted in Belgium before the Belgian pages are announced."
+				]
+			}
+		},
+		"fields": {
+			"name": "Name",
+			"legalForm": "Legal form",
+			"registration": "Company number (KBO/BCE) or trade register",
+			"address": "Address",
+			"phone": "Phone",
+			"email": "E-mail address",
+			"vatId": "VAT number",
+			"editor": "Responsible for the content"
+		},
+		"dataLink": "Data and sources"
+	},
+	"PrivacyBe": {
+		"metaTitle": "Privacy (Belgium) · Apercura",
+		"metaDescription": "What data the Belgian pages of Apercura process, where from, why and for how long, and your rights, objection included (GDPR articles 13, 14, 21).",
+		"title": "Privacy",
+		"lead": "What data the Belgian pages of Apercura process, where it comes from, why, for how long and by whom, and how to exercise your rights under the General Data Protection Regulation (GDPR) and the Belgian Act of 30 July 2018 on the protection of natural persons with regard to the processing of personal data.",
+		"sections": {
+			"controller": {
+				"heading": "Who is responsible",
+				"body": [
+					"The provider named in the legal notice is the controller of the directory, of the accounts of places of care, of claims and of the requests sent through the site."
+				]
+			},
+			"directory": {
+				"heading": "Directory: data about places of care",
+				"body": [
+					"Data: for a site of Flanders’ list, its name and its facility’s, its address, its kind, its point on the map and its facility’s number in CoBRHA, the federal database of care providers, as the Department of Care publishes them; for a care home of Wallonia’s list, its name, its address, its point, its landline and its number at the Public Service of Wallonia, as AViQ publishes them. A place that claims its page can add a presentation, languages, a photo and opening hours.",
+					"Never read nor stored: the names of the Walloon homes’ directors and of their organising bodies’ representatives, the organising bodies’ names and company numbers, e-mail addresses and fax numbers; a mobile number is never kept. Flanders’ list publishes no name of a person, telephone number or e-mail address.",
+					"Identifier: a page ends with the CoBRHA number of its facility (with a key of the site where the facility has several) or the number of its care home at the Public Service of Wallonia; never a person’s number.",
+					"Purpose: letting the public find a place of care, where it is and what it is. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
+					"Retention: as long as the source lists the place. A page disappears when the source no longer lists it; a page removed after an objection is never published again.",
+					"Information: the data does not come from the places of care themselves (GDPR article 14). Writing to each of them would involve a disproportionate effort (article 14(5)(b)); this notice, the data page and a notice on every page make the information public."
+				]
+			},
+			"people": {
+				"heading": "Places of care, not people",
+				"body": [
+					"A Belgian page is a place of care, never a person’s profile. In its decision 149/2023, the Data Protection Authority held that a booking platform listing practitioners who had not signed up could not rely on legitimate interests. Apercura therefore lists no practitioner from any source: a practitioner appears only by signing up and claiming a page.",
+					"A place of care’s name may still contain a person’s name, and a care home may be run by a natural person; that information is then personal data of that person. Anyone it concerns can object, and the page is removed. Nothing else about any person is collected: no national register number, no private address, no ratings and no reviews. No patient’s data, and no health data, is processed by the directory."
+				]
+			},
+			"sources": {
+				"heading": "Sources",
+				"body": [
+					"Flanders’ places of care come from the list of care facilities recognised by the Department of Care, published by Digitaal Vlaanderen under the Flemish model licence for free reuse (Modellicentie voor gratis hergebruik); Wallonia’s care homes from AViQ’s list of establishments for older people, republished by Open Data Wallonie-Bruxelles (ODWB) under Creative Commons Attribution 4.0 (CC BY 4.0); provinces, municipalities, localities and postcodes from GeoNames, under CC BY 4.0. Each source is credited:"
+				]
+			},
+			"balancing": {
+				"heading": "Legitimate interests assessment",
+				"body": [
+					"Purpose: patients and their families need to know which hospitals, care homes and care services exist where, a need the regions already meet by publishing these lists for public reuse.",
+					"Necessity: only the place’s data from the lists is shown, data the publishers make public anyway, and less of it: no person is listed, no director, no representative, no mobile number, nothing about private life, no ratings, no reviews.",
+					"Balance: a professional context, factual information, a neutral order, no advertising, the minimum of the lists’ fields, an objection that hides a page at once and keeps it from coming back, corrections at the source, and pages that follow every update of the lists. A place of care that a region recognises and lists publicly expects to be found in a directory repeating that information. Weighing these points, the interests of patients prevail, and anyone a page concerns can object without giving a reason."
+				]
+			},
+			"accounts": {
+				"heading": "Accounts and claims",
+				"body": [
+					"Data: e-mail address, name, password (stored hashed), second authentication factor, the documents sent to claim a page (proof that the claimant runs the place of care or acts for it) and team members.",
+					"Purposes: managing the account and checking that a page is claimed by the right place of care. Legal bases: performance of the terms of use (article 6(1)(b)) and the legitimate interests of securing the service (article 6(1)(f)).",
+					"Retention: the account is kept until it is deleted; supporting documents, encrypted, are erased 30 days after the decision."
+				]
+			},
+			"requests": {
+				"heading": "Error reports, objections and contact requests",
+				"body": [
+					"Data: the message, the contact e-mail address when one is given and the page concerned; for a “this is my page” request also the name and phone number. Free text is encrypted.",
+					"Purposes: correcting errors, applying objections and helping a place of care that cannot claim its page online. Legal bases: legitimate interests (article 6(1)(f)) and the right to object (article 21).",
+					"Retention: a report is deleted 6 months after it is closed, a rejected objection one year after its decision, a contact request 12 months after the last exchange. Once an objection is confirmed, or the holder of a claimed page removes it, the page and the data about it are deleted at once, the objection included; all that is kept is a record of the removal (the identifier of the page, the country, the reason, who recorded it and when), so that it is never published again."
+				]
+			},
+			"technical": {
+				"heading": "Technical data and cookies",
+				"body": [
+					"Only cookies strictly necessary to the service are set: the session of signed-in places of care and the chosen language. No advertising or audience measurement cookies, no trackers and no third-party pixels: the Belgian cookie rule (article 10/2 of the Act of 30 July 2018, formerly article 129 of the Act of 13 June 2005 on electronic communications) asks no consent for them.",
+					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"recipients": {
+				"heading": "Recipients and processors",
+				"body": [
+					"Data is neither sold nor rented, and never used for advertising. Only the provider’s team and the processors below receive it, each for its own part, under a contract that meets GDPR article 28. Data is hosted in the European Economic Area. Maps are loaded from a tile server, which receives the visitor’s IP address like any website."
+				]
+			},
+			"transfers": {
+				"heading": "Transfers outside the European Economic Area",
+				"body": [
+					"Data is transferred outside the European Economic Area only under the safeguards of chapter V of the GDPR (an adequacy decision or standard contractual clauses). Any change of processor will be announced here before it takes effect."
+				]
+			},
+			"automated": {
+				"heading": "Automated decisions",
+				"body": [
+					"No decision about you is taken by automated means alone. A claim is decided by a person, who reads its documents."
+				]
+			},
+			"rights": {
+				"heading": "Your rights",
+				"body": [
+					"You can ask to access your data, to have it corrected or erased, to restrict its processing, to receive it in a portable format and to object to its processing. Write to the address below; you will get an answer within one month.",
+					"You can also lodge a complaint with the Data Protection Authority (Gegevensbeschermingsautoriteit, Autorité de protection des données), Belgium’s supervisory authority (GDPR article 77), or with the supervisory authority of the country where you live or work. A decision of the Data Protection Authority can be appealed before the Market Court."
+				]
+			},
+			"objection": {
+				"heading": "Objecting to a page (GDPR article 21)",
+				"body": [
+					"Anyone a page concerns can object to its publication at any time, without giving a reason. If the page is unclaimed, a form is enough: the page is hidden as soon as the request arrives, deleted after a light check, and the updates of the lists never publish it again. If it is claimed, its holder removes it from their space."
+				]
+			},
+			"changes": {
+				"heading": "Updates to this notice",
+				"body": [
+					"This notice is a draft. It will be reviewed by a lawyer admitted in Belgium and by the data protection officer; every version is dated."
+				]
+			}
+		},
+		"fields": {
+			"controller": "Controller",
+			"address": "Address",
+			"email": "Contact for requests",
+			"dpo": "Data protection officer",
+			"effectiveDate": "Effective date",
+			"hostingProvider": "Hosting provider (processor)",
+			"smtp": "E-mail delivery (processor)",
+			"authority": "Supervisory authority"
+		},
+		"objectLink": "How to object to a page",
+		"authorityLink": "The Data Protection Authority (Belgium)",
+		"authorityAddress": "Data Protection Authority, Rue de la Presse 35, 1000 Brussels"
+	},
+	"TermsBe": {
+		"metaTitle": "Terms of use (Belgium) · Apercura",
+		"metaDescription": "Terms of use of the Belgian pages of Apercura: a free, factual directory of places of care from public lists, without booking.",
+		"title": "Terms of use",
+		"lead": "The rules for using the Belgian pages of Apercura, for the public and for places of care alike.",
+		"sections": {
+			"service": {
+				"heading": "The service",
+				"body": [
+					"Apercura lists, free of charge, the places of care of the open lists of Belgium’s regions: Flanders’ hospitals, psychiatric hospitals, care homes, psychiatric care homes, mental-health centres and home nursing services recognised by the Department of Care, and Wallonia’s care homes listed by AViQ. It lists places of care, not the health professionals who work in them. It is a directory only: no appointment is booked and no medicine is sold through Apercura. It is run by the provider named in the legal notice.",
+					"Using the directory requires no account. Using the site means accepting these terms."
+				]
+			},
+			"content": {
+				"heading": "What the pages contain",
+				"body": [
+					"Pages show factual information from public lists, as they publish it, in a neutral order, without ratings, reviews, advertising or paid placement, and name no medicine.",
+					"The information may be incomplete or out of date: check it with the place of care before you go. Every page says how to report an error."
+				]
+			},
+			"health": {
+				"heading": "Not medical advice",
+				"body": [
+					"Apercura gives no medical advice and is not an emergency service. In an emergency, call 112. Outside office hours, call the GP on duty (1733); for medicines, the pharmacy on duty (0903 99 000 or www.pharmacie.be)."
+				]
+			},
+			"providers": {
+				"heading": "For places of care",
+				"body": [
+					"Claiming a page is free. It requires a document proving that the claimant runs the place of care or acts for it, checked by a person before the page is handed over.",
+					"The holder of a page is responsible for the information they add. It must stay factual, accurate and up to date; it must not promote a medicine, nor name health professionals who have not agreed to it."
+				]
+			},
+			"removal": {
+				"heading": "Removing a page",
+				"body": [
+					"Anyone a page concerns can ask for it to be removed at any time: the data page explains how. A claimed page can only be removed by its holder."
+				]
+			},
+			"liability": {
+				"heading": "Liability",
+				"body": [
+					"The provider does its best to keep the service available and accurate, but cannot guarantee it. It is not responsible for the information places of care add to their pages. These limits will be specified during the legal review."
+				]
+			},
+			"ip": {
+				"heading": "Code and data",
+				"body": [
+					"The source code is published under the AGPL-3.0 licence. Flanders’ list of care facilities may be reused under the Flemish model licence for free reuse with the credit “Bron: VAZG”, AViQ’s list and GeoNames’ places under CC BY 4.0 with their credits."
+				]
+			},
+			"law": {
+				"heading": "Governing law and disputes",
+				"body": [
+					"The governing law will be specified during the legal review; the mandatory consumer protection rules of the country of residence always apply. In case of a dispute, first write to the contact address to look for an amicable solution."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Provider",
+			"effectiveDate": "Effective date",
+			"contact": "Contact"
+		}
+	},
+	"AccessibilityBe": {
+		"metaTitle": "Accessibility (Belgium) · Apercura",
+		"metaDescription": "Accessibility of the Belgian pages of Apercura: the WCAG 2.2 AA target, what was checked, what remains, and how to report a problem.",
+		"title": "Accessibility",
+		"lead": "Apercura is designed for everyone, including older and low-vision people. This statement says where the Belgian pages stand.",
+		"sections": {
+			"scope": {
+				"heading": "Scope",
+				"body": [
+					"The Act of 19 July 2018 on the accessibility of public sector bodies’ websites and mobile applications, and the regional and community decrees that do the same, bind public sector bodies; the Act of 3 April 2024 transposing the European Accessibility Act (Directive (EU) 2019/882) covers e-commerce and the other services it lists, not a free directory. Apercura is a private directory without public funding, so this statement is voluntary. Apercura’s provider aims for the same level on every page: WCAG 2.1 level AA (EN 301 549), and WCAG 2.2 AA beyond it."
+				]
+			},
+			"status": {
+				"heading": "Where the site stands",
+				"body": [
+					"The Belgian pages share the code of the other markets’ pages and their tests. The site partially meets WCAG 2.2 AA: this rests on a self-assessment and automated tests, not yet on a full audit, which is in progress."
+				]
+			},
+			"tests": {
+				"heading": "What was checked",
+				"list": [
+					"Automated axe-core checks (WCAG 2.0, 2.1 and 2.2 rules, levels A and AA) on every page type, at every release.",
+					"Keyboard-only journeys with a visible focus.",
+					"Body text of at least 18 px, targets of at least 44 px, nothing that relies on colour alone, no horizontal scrolling at 390 px."
+				]
+			},
+			"pending": {
+				"heading": "What remains to be checked",
+				"list": [
+					"A manual pass with the VoiceOver and NVDA screen readers, in Dutch and in French.",
+					"A full audit against WCAG 2.2 AA on a sample of pages, including the Dutch and French texts."
+				]
+			},
+			"feedback": {
+				"heading": "Report a problem",
+				"body": [
+					"If a page or a feature is hard to use, write to the address below: say which page and what blocked you. We answer within one month and, where needed, give you the information in another form. If our answer does not satisfy you, Unia, the interfederal equal opportunities centre, takes reports of accessibility barriers faced by people with disabilities."
+				]
+			}
+		},
+		"fields": {
+			"contact": "Contact",
+			"date": "Date of this statement"
+		},
+		"authorityLink": "Unia (unia.be)"
+	},
+	"DataBe": {
+		"metaTitle": "Data and sources (Belgium) · Apercura",
+		"metaDescription": "Where the Belgian pages of Apercura come from (Flanders’ Department of Care, Wallonia’s AViQ, GeoNames), under which licence, what is not covered yet, and how to correct or remove a page.",
+		"title": "Data and sources",
+		"lead": "Every Belgian page is built from a public list. Here is where the data comes from, under which licence and credit, what is kept and why, what is not covered yet, when it was updated, and how to correct or remove a page.",
+		"status": {
+			"heading": "Last update",
+			"body": "Flanders’ Department of Care updates its list of recognised care facilities every month, and Wallonia’s list of establishments for older people is republished by ODWB as it changes; the directory reads both every month. A page changes only when its facts change at the source.",
+			"importedAt": "Last import",
+			"checkedAt": "Sources last checked",
+			"notImported": "The Belgian directory has not been imported yet on this site.",
+			"notImportedValue": "Not imported yet"
+		},
+		"sources": {
+			"heading": "Sources",
+			"body": "Flanders publishes its list of care facilities recognised by the Department of Care under the Flemish model licence for free reuse (Modellicentie voor gratis hergebruik), with the credit “Bron: VAZG”; AViQ’s list of Wallonia’s establishments for older people is republished by Open Data Wallonie-Bruxelles under Creative Commons Attribution 4.0 (CC BY 4.0); GeoNames publishes its places under CC BY 4.0. Each credit below is printed word for word.",
+			"caption": "Data sources of the Belgian directory",
+			"columns": {
+				"source": "Source",
+				"use": "Used for",
+				"licence": "Licence and credit",
+				"frequency": "Updated"
+			},
+			"items": {
+				"be-vazg-zorg": {
+					"use": "Flanders’ general and psychiatric hospital campuses, care homes, psychiatric care homes, mental-health centre sites and home nursing services: names, addresses, kinds, points and CoBRHA numbers",
+					"frequency": "Every month, by the Department of Care, through Digitaal Vlaanderen’s OGC API"
+				},
+				"be-aviq-aines": {
+					"use": "Wallonia’s care homes (maisons de repos): names, addresses, points, landlines and numbers at the Public Service of Wallonia (never the directors’ or representatives’ names)",
+					"frequency": "Every month, by AViQ, through Open Data Wallonie-Bruxelles"
+				},
+				"be-geonames": {
+					"use": "Provinces, municipalities (with Statbel’s NIS codes), their localities and postcodes, which place every site in its municipality",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: the former municipalities and districts inside each municipality (Borgerhout, Laeken) and their names in other languages (Anvers, Luik)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
+				"map": {
+					"name": "Map data",
+					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
+					"use": "Maps on the pages",
+					"frequency": "Continuously"
+				}
+			},
+			"freeReuse": "Modellicentie gratis hergebruik",
+			"ccBy": "CC BY 4.0",
+			"odbl": "ODbL"
+		},
+		"licence": {
+			"heading": "The licences of the lists",
+			"body": [
+				"Flanders publishes its list of care facilities under its model licence for free reuse: anyone may reproduce, share, adapt and use it, for any lawful purpose, commercial or not, free of charge, provided the source is credited as the publisher asks (“Bron: VAZG”), no official status is claimed, and data protection law is respected."
+			],
+			"list": [
+				"AViQ’s list of establishments for older people is reused under CC BY 4.0, with its credit; GeoNames’ places likewise.",
+				"Personal data: no licence is a legal basis for processing personal data. The directory lists places of care, never people: the Walloon list’s directors and representatives are never read.",
+				"The pages show the lists’ facts without distorting them, and never use a publisher’s name to recommend Apercura."
+			],
+			"changesHeading": "What is kept, and why",
+			"changes": "Flanders’ list holds one point per site and kind of care. The directory keeps one page per site of the kinds it lists (a general or psychiatric hospital’s campus, a care home, a psychiatric care home, a mental-health centre’s site, a home nursing service), named after its facility where the site’s own name only says its kind; it leaves out a hospital’s services (emergency department, maternity, scanners), which are features of its campuses, and the short-stay, day-care and local service centres, assisted living and family care. Wallonia’s list holds care homes, service flats and day centres: the directory keeps the care homes (maisons de repos), and never reads the names of their directors, representatives or organising bodies, their e-mail addresses or their mobile numbers. Every site is placed at the point its list gives, in the municipality GeoNames’ places and postcodes tell.",
+			"freeReuseLink": "The Flemish model licence for free reuse (vlaanderen.be)",
+			"flandersLink": "Flanders’ list of recognised care facilities (metadata.vlaanderen.be)",
+			"walloniaLink": "Wallonia’s establishments for older people (odwb.be)"
+		},
+		"coverage": {
+			"heading": "Places of care covered",
+			"body": [
+				"Pages are generated for every place of care of the kinds below in the two regional lists: Flemish places recognised by the Department of Care (including those it recognises in Brussels), and Walloon care homes listed by AViQ.",
+				"A place of care is placed at the point its list gives; the few without one are placed at the centre of their municipality."
+			],
+			"kinds": {
+				"BE_HOSPITAL": "General hospitals, one page per campus (Flanders)",
+				"BE_PSYCHIATRIC_HOSPITAL": "Psychiatric hospitals, one page per campus (Flanders)",
+				"BE_CARE_HOME": "Care homes: woonzorgcentra (Flanders) and maisons de repos (Wallonia)",
+				"BE_PSYCHIATRIC_CARE_HOME": "Psychiatric care homes (Flanders)",
+				"BE_MENTAL_HEALTH_CENTRE": "Mental-health centres, one page per site (Flanders)",
+				"BE_HOME_NURSING": "Home nursing services (Flanders)"
+			},
+			"kindsLabel": "Imported",
+			"notCoveredHeading": "Not covered yet",
+			"notCovered": [
+				"Hospitals in Brussels and in Wallonia: no open list of them exists, so they have no page yet.",
+				"Wallonia’s mental-health services and home nursing, and the German-speaking Community’s care homes: no open list either.",
+				"Pharmacies: the national list of the Federal Agency for Medicines and Health Products (FAMHP) may not be reproduced without its prior permission. A request is being prepared.",
+				"Practitioners (doctors, dentists, nurses, physiotherapists and others): following the Data Protection Authority’s decision 149/2023, no practitioner is listed unless they sign up and claim a page."
+			]
+		},
+		"identifiers": {
+			"heading": "Identifiers",
+			"body": [
+				"The address of every page ends with a key built from the place’s own identifier, so a page can be found and checked at its source:"
+			],
+			"list": [
+				"/be/zorglocatie/wzc-voorbeeldhof-v99910: a Flemish place of care and its facility’s number in CoBRHA (VAZG99910).",
+				"/be/zorglocatie/az-voorbeeld-campus-proefveld-v99901s0c3a30: one of several sites of a Flemish facility, by its CoBRHA number and a key of the site derived from its kind and address.",
+				"/be-fr/etablissement/residence-exemple-des-saules-w162063901: a Walloon care home and its number at the Public Service of Wallonia (162063901).",
+				"A person’s number (national register number, INAMI/RIZIV number) is never used."
+			]
+		},
+		"correct": {
+			"heading": "Correct an error",
+			"body": [
+				"The pages repeat the lists: a lasting correction is made at the source, and the page follows at the next import.",
+				"For anything else, use the form: we check every report."
+			],
+			"list": [
+				"A Flemish place of care reports a change of name, address or recognition to the Department of Care (Departement Zorg), which updates its list.",
+				"A Walloon care home reports a change to AViQ, which updates its list of establishments for older people."
 			],
 			"formTitle": "Report an error",
 			"formBody": "Give the address of the page and what is wrong."

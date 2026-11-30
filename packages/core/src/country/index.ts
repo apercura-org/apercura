@@ -1,4 +1,5 @@
 import { austria } from "./at";
+import { belgium } from "./be";
 import { switzerland } from "./ch";
 import { cyprus } from "./cy";
 import { czechia } from "./cz";
@@ -22,6 +23,15 @@ import { slovenia } from "./si";
 import type { CountryAdapter, CountryCode } from "./types";
 
 export { AT_STATES, austria, VIENNA_CODE } from "./at";
+export {
+	BE_BRUSSELS_MUNICIPALITIES,
+	BE_GERMAN_MUNICIPALITIES,
+	BE_PROVINCES,
+	BE_SCHEME_IDS,
+	belgium,
+	beMunicipalityName,
+	beProvinceOfGeonames,
+} from "./be";
 export {
 	CH_ATTRIBUTION_DATE,
 	CH_CANTONS,
@@ -118,7 +128,7 @@ export * from "./types";
 
 /**
  * Adapters of the markets the code supports: France, Austria, the United Kingdom, Czechia, Spain,
- * Italy, Germany, Switzerland, Poland, Estonia, Ireland, Norway, Finland, Lithuania, Slovenia, Latvia, Sweden, Malta, Croatia and the Netherlands.
+ * Italy, Germany, Switzerland, Poland, Estonia, Ireland, Norway, Finland, Lithuania, Slovenia, Latvia, Sweden, Malta, Croatia, the Netherlands and Belgium.
  */
 export const COUNTRY_ADAPTERS: Readonly<Partial<Record<CountryCode, CountryAdapter>>> = {
 	FR: france,
@@ -142,6 +152,7 @@ export const COUNTRY_ADAPTERS: Readonly<Partial<Record<CountryCode, CountryAdapt
 	MT: malta,
 	HR: croatia,
 	NL: netherlands,
+	BE: belgium,
 };
 
 /** The adapter of a market, or an error naming a country the code does not support yet. */
@@ -151,7 +162,7 @@ export function countryAdapter(code: string): CountryAdapter {
 	return adapter;
 }
 
-/** The adapter whose pages live under a path segment (`fr`, `at`, `gb`, `cz`, `es`, `it`, `de`, `ch`, `pl`, `ee`, `no`, `ie`, `lt`, `si`, `cy`, `lv`, `se`, `mt`, `hr`, `nl`), or undefined. */
+/** The adapter whose pages live under a path segment (`fr`, `at`, `gb`, `cz`, `es`, `it`, `de`, `ch`, `pl`, `ee`, `no`, `ie`, `lt`, `si`, `cy`, `lv`, `se`, `mt`, `hr`, `nl`, `be`), or undefined. */
 export function adapterOfSegment(segment: string): CountryAdapter | undefined {
 	return Object.values(COUNTRY_ADAPTERS).find((adapter) => adapter?.segment === segment);
 }

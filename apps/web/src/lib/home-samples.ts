@@ -67,7 +67,7 @@ const FRANCE: HomeSamples = [
 	},
 ];
 
-const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH">, HomeSamples>> = {
+const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH" | "BE">, HomeSamples>> = {
 	FR: FRANCE,
 	// Austria: doctors and dentists of the Länder's lists (Wien, Steiermark, Salzburg).
 	AT: [
@@ -681,11 +681,76 @@ const SWITZERLAND: Readonly<Record<"de-CH" | "fr-CH" | "it-CH", HomeSamples>> = 
 	],
 };
 
-/** The samples a locale's home shows: its market's, in Switzerland its language's too. */
+/**
+ * Belgium, in each of its languages: a Flemish hospital campus and mental-health centre (the
+ * Department of Care's list, keyed by their CoBRHA number) and a Walloon care home (AViQ's list,
+ * keyed by its number at the Public Service of Wallonia), printed with their page key (synthetic).
+ */
+const BELGIUM: Readonly<Record<"nl-BE" | "fr-BE", HomeSamples>> = {
+	"nl-BE": [
+		{
+			name: "WZC Voorbeeldhof",
+			listing: "woonzorgcentra",
+			gender: "other",
+			address: "Voorbeeldstraat 12, 9000 Gent",
+			identifier: "v99990",
+			status: "unclaimed",
+		},
+		{
+			name: "AZ Voorbeeld, Campus Proefveld",
+			listing: "ziekenhuizen",
+			gender: "other",
+			address: "Proefveldlaan 1, 2000 Antwerpen",
+			identifier: "v99991s0a1b2c",
+			status: "verified",
+		},
+		{
+			name: "CGG Voorbeeldregio",
+			listing: "geestelijke-gezondheidszorg",
+			gender: "other",
+			address: "Voorbeeldplein 4, 3500 Hasselt",
+			identifier: "v99992",
+			status: "claimed",
+		},
+	],
+	"fr-BE": [
+		{
+			name: "Résidence de l’Exemple",
+			listing: "woonzorgcentra",
+			gender: "other",
+			address: "Rue de l’Exemple 62, 4000 Liège",
+			identifier: "w162063999",
+			status: "unclaimed",
+		},
+		{
+			name: "AZ Voorbeeld, Campus Proefveld",
+			listing: "ziekenhuizen",
+			gender: "other",
+			address: "Proefveldlaan 1, 2000 Antwerpen",
+			identifier: "v99991s0a1b2c",
+			status: "verified",
+		},
+		{
+			name: "Home Exemple Sainte-Anne",
+			listing: "woonzorgcentra",
+			gender: "other",
+			address: "Avenue de l’Exemple 3, 5000 Namur",
+			identifier: "w192094998",
+			status: "claimed",
+		},
+	],
+};
+
+/** The samples a locale's home shows: its market's, in Switzerland and Belgium its language's too. */
 export function homeSamples(locale: Locale): HomeSamples {
 	if (locale === "de-CH" || locale === "fr-CH" || locale === "it-CH") return SWITZERLAND[locale];
+	if (locale === "nl-BE" || locale === "fr-BE") return BELGIUM[locale];
 	const market = marketOf(locale);
-	return market === "CH" ? SWITZERLAND["de-CH"] : SAMPLES[market];
+	return market === "CH"
+		? SWITZERLAND["de-CH"]
+		: market === "BE"
+			? BELGIUM["nl-BE"]
+			: SAMPLES[market];
 }
 
 /** The specimen page: the unclaimed sample, as its directory fills it. */

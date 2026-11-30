@@ -48,7 +48,7 @@
 	},
 	"LocaleSwitcher": {
 		"label": "Språk",
-		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} other {Okänt språk}}",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} nl {Nederlands} other {Okänt språk}}",
 		"current": "Språk: <value>{language}</value>"
 	},
 	"CountrySwitcher": {
@@ -104,7 +104,8 @@
 			"SE": "Sverige",
 			"MT": "Malta",
 			"HR": "Kroatien",
-			"NL": "Nederländerna"
+			"NL": "Nederländerna",
+			"BE": "Belgien"
 		}
 	},
 	"HomePage": {

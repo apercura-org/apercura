@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { allAtListingSlugs } from "./at";
+import { allBeListingSlugs } from "./be";
 import {
 	CARE_KINDS,
 	type CareMarket,
@@ -51,6 +52,7 @@ const LISTINGS: Record<CareMarket, Set<string>> = {
 	SE: allSeListingSlugs(),
 	MT: allMtListingSlugs(),
 	NL: allNlListingSlugs(),
+	BE: allBeListingSlugs(),
 };
 
 describe("the kinds of care shared by the markets", () => {

@@ -42,7 +42,8 @@
 		"etl:se": "bun packages/etl/src/cli.ts etl:se",
 		"etl:mt": "bun packages/etl/src/cli.ts etl:mt",
 		"etl:hr": "bun packages/etl/src/cli.ts etl:hr",
-		"etl:nl": "bun packages/etl/src/cli.ts etl:nl"
+		"etl:nl": "bun packages/etl/src/cli.ts etl:nl",
+		"etl:be": "bun packages/etl/src/cli.ts etl:be"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.9",

@@ -176,7 +176,8 @@ export const STATIC_PATHS = [
  * Italy (`/it/accessibilita`), Germany (`/de/barrierefreiheit`), Switzerland, Estonia
  * (`/ee/ligipaasetavus`), Ireland (`/ie/accessibility`), Lithuania (`/lt/prieinamumas`), Slovenia
  * (`/si/dostopnost`), Latvia (`/lv/pieklustamiba`), Malta (`/mt/accessibility`), Croatia
- * (`/hr/pristupacnost`) and the Netherlands (`/nl/toegankelijkheid`), voluntary statements.
+ * (`/hr/pristupacnost`), the Netherlands (`/nl/toegankelijkheid`) and Belgium (`/be/toegankelijkheid`,
+ * `/be-fr/accessibilite`), voluntary statements.
  */
 export const MARKET_STATIC_PATHS: Record<SitemapMarket, readonly string[]> = {
 	fr: STATIC_PATHS,
@@ -202,4 +203,6 @@ export const MARKET_STATIC_PATHS: Record<SitemapMarket, readonly string[]> = {
 	mt: STATIC_PATHS.filter((path) => path !== "/pro"),
 	hr: STATIC_PATHS.filter((path) => path !== "/pro"),
 	nl: STATIC_PATHS.filter((path) => path !== "/pro"),
+	be: STATIC_PATHS.filter((path) => path !== "/pro"),
+	"be-fr": STATIC_PATHS.filter((path) => path !== "/pro"),
 };

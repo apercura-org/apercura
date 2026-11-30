@@ -19,6 +19,7 @@ import esES from "../../messages/es-ES.json";
 // Finland's texts over the English catalog, as Czechia's (`fi.json`, named after the segment).
 import fi from "../../messages/fi.json";
 import fr from "../../messages/fr.json";
+import frBE from "../../messages/fr-BE.json";
 import frCH from "../../messages/fr-CH.json";
 import gb from "../../messages/gb.json";
 // Croatia's texts over the English catalog, as Slovenia's (`hr.json`, named after the segment).
@@ -32,6 +33,8 @@ import lv from "../../messages/lv.json";
 // The Dutch catalog over the English one (`nl.json`, the language's): the Netherlands' pages read it,
 // and Belgium's Dutch pages build on it.
 import nl from "../../messages/nl.json";
+// Belgium's overrides of the Dutch and French catalogs (`nl-BE.json`, `fr-BE.json`).
+import nlBE from "../../messages/nl-BE.json";
 import no from "../../messages/no.json";
 import pl from "../../messages/pl.json"; // Norway's texts over the English catalog, as Estonia's (`no.json`, named after the segment).
 // Sweden's texts over the English catalog, as Norway's (`se.json`, named after the segment).
@@ -101,6 +104,8 @@ const CATALOGS: Record<
 		| "en-MT"
 		| "hr-HR"
 		| "nl-NL"
+		| "nl-BE"
+		| "fr-BE"
 	>,
 	unknown
 > = {
@@ -189,10 +194,22 @@ export function messagesFor(locale: Locale): Messages {
 																						: locale === "nl-NL"
 																							? // The Netherlands: the English catalog, with the Dutch texts on top.
 																								(mergeMessages(en, nl as Tree) as Messages)
-																							: (mergeMessages(
-																									en,
-																									CATALOGS[locale] as Tree,
-																								) as Messages);
+																							: locale === "nl-BE"
+																								? // Belgium in Dutch: the Dutch texts over the English catalog, with Belgium's on top.
+																									(mergeMessages(
+																										mergeMessages(en, nl as Tree),
+																										nlBE as Tree,
+																									) as Messages)
+																								: locale === "fr-BE"
+																									? // Belgium in French: the French catalog, with Belgium's overrides on top.
+																										(mergeMessages(
+																											messagesFor("fr") as Tree,
+																											frBE as Tree,
+																										) as Messages)
+																									: (mergeMessages(
+																											en,
+																											CATALOGS[locale] as Tree,
+																										) as Messages);
 		merged.set(locale, found);
 	}
 	return found;
@@ -257,3 +274,9 @@ export const MALTESE_MARKET_OVERRIDES: unknown = enMT;
 
 /** The Dutch texts over the English catalog (`messages/nl.json`), for tests. */
 export const DUTCH_OVERRIDES: unknown = nl;
+
+/** Belgium's overrides of the Dutch and French catalogs (`nl-BE.json`, `fr-BE.json`), for tests. */
+export const BELGIAN_MARKET_OVERRIDES: Readonly<Record<"nl-BE" | "fr-BE", unknown>> = {
+	"nl-BE": nlBE,
+	"fr-BE": frBE,
+};

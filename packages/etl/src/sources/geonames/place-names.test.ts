@@ -91,7 +91,7 @@ describe("GeoNames' localities", () => {
 		name,
 		longitude: 0,
 		latitude: 0,
-		admin: ["", "", ""],
+		admin: ["", "", "", ""],
 		population,
 		names: [{ name, lang: null }],
 	});
