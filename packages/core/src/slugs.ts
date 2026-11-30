@@ -1037,6 +1037,11 @@ export function parseSiPractitionerSegment(segment: string): SiPractitionerSegme
  * institution or practice (`s`), a home physiotherapy provider (`f`), a home nursing provider
  * (`n`), a primary-care laboratory (`l`). An institution with several locations is one page with
  * several sites. The letters keep the lists' pages apart from each other and from the doctors'.
+ *
+ * The lists of pharmacies and hospitals number neither: a pharmacy or depot (`p`) is keyed by ten
+ * hexadecimal digits the import derives from its institution's name and its address, a hospital
+ * (`b`) by ten derived from its name (`…-hrp3fa9c01b2e`), so a moved or renamed pharmacy, or a
+ * renamed hospital, gets a new page.
  */
 export const HR_ID_SCHEME = "HR-HZZO";
 
@@ -1052,6 +1057,10 @@ export const HR_ID_SCHEMES = {
 	"HR-HZZO-NJEGA": { prefix: "hrn", pattern: /^\d{9}$/ },
 	/** A laboratory of the list of contracted primary-care laboratories. */
 	"HR-HZZO-LAB": { prefix: "hrl", pattern: /^\d{9}$/ },
+	/** A pharmacy or depot of the list of contracted pharmacies: a key derived from its name and address. */
+	"HR-HZZO-LJEK": { prefix: "hrp", pattern: /^[0-9a-f]{10}$/ },
+	/** A hospital of HZZO's directory of hospitals: a key derived from its name. */
+	"HR-HZZO-BOL": { prefix: "hrb", pattern: /^[0-9a-f]{10}$/ },
 } as const;
 
 export type HrIdScheme = keyof typeof HR_ID_SCHEMES;

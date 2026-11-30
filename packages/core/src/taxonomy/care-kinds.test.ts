@@ -134,6 +134,6 @@ describe("the kinds of care shared by the markets", () => {
 		expect(equivalentListing("druzinski-zdravnik", "SI", "HR")).toBe("obiteljska-medicina");
 		expect(equivalentListing("pediatre", "FR", "HR")).toBe("pedijatrija");
 		expect(equivalentListing("ginekologija", "HR", "AT")).toBe("frauenheilkunde");
-		expect(equivalentListing("pharmacien", "FR", "HR")).toBeNull();
+		expect(equivalentListing("pharmacien", "FR", "HR")).toBe("ljekarne");
 	});
 });
