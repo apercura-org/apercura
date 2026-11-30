@@ -420,6 +420,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "{date}",
 			"edition": "wydanie {edition}"
+		},
+		"errorLogs": {
+			"heading": "Techniczne dzienniki błędów",
+			"body": [
+				"Gdy serwis lub jedno z jego zadań w tle (zadania zaplanowane, import otwartych danych) zakończy się błędem, zachowywany jest raport o błędzie, aby można było znaleźć i usunąć usterkę.",
+				"Dane: rodzaj błędu; jego komunikat, tylko gdy jest stałym kodem technicznym (każdy inny komunikat zastępuje się tekstem zastępczym, bo dowolny tekst mógłby zawierać dane osobowe); miejsce w programie, w którym wystąpił błąd (plik, funkcja, wiersz); adres strony z zastąpionymi identyfikatorami i bez parametrów zapytania, a więc bez wyszukiwanych fraz; czas; wersja oprogramowania; nazwa i główna wersja środowiska uruchomieniowego lub przeglądarki.",
+				"Z założenia nigdy nie są zapisywane: adresy IP, pliki cookie, nagłówki żądań (poza typem i długością treści), treść formularzy i treść żądań, identyfikatory kont lub użytkowników, imiona i nazwiska, adresy e-mail, numery telefonów, dane o zdrowiu, szczegóły wizyt ani tokeny. Każdy raport jest filtrowany na własnym serwerze serwisu, zanim zostanie zapisany. Gdy w Twojej przeglądarce nie powiedzie się skrypt, jego raport trafia wyłącznie do tego serwisu, który go filtruje i przekazuje dalej: Twoja przeglądarka nigdy nie łączy się z podmiotem trzecim."
+			],
+			"basis": "Cele: wykrywanie, zrozumienie i usuwanie usterek oraz utrzymanie bezpieczeństwa i dostępności usługi. Podstawa prawna: prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO); raporty te są również częścią bezpieczeństwa przetwarzania (art. 32 RODO).",
+			"storage": "Miejsce przechowywania: raporty są przechowywane w Bugsink, otwartoźródłowym oprogramowaniu do śledzenia błędów, które administrator sam utrzymuje na własnym serwerze monitorującym, hostowanym przez dostawcę hostingu wskazanego wśród odbiorców. Nie korzystamy z żadnej zewnętrznej usługi śledzenia błędów, a raporty nie są nikomu udostępniane.",
+			"retention": "Okres przechowywania: raporty są automatycznie usuwane po 30 dniach, a w tym czasie przechowywane są tylko najnowsze. Jeśli mimo tych środków ostrożności raport zawierałby dane osobowe, zostanie usunięty, gdy tylko zostanie to zauważone, a w każdym razie po 30 dniach. Prawa opisane na tej stronie dotyczą również tych raportów."
 		}
 	},
 	"AboutPage": {

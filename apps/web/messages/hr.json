@@ -458,6 +458,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "stanje {date}",
 			"edition": "izdanje {edition}"
+		},
+		"errorLogs": {
+			"heading": "Tehnički zapisnici o pogreškama",
+			"body": [
+				"Kad mrežna stranica ili neki od njezinih pozadinskih zadataka (zakazani poslovi, uvoz otvorenih podataka) ne uspije, čuva se izvješće o pogrešci kako bi se kvar mogao pronaći i ispraviti.",
+				"Podaci: vrsta pogreške; njezina poruka, samo ako je riječ o stalnom tehničkom kodu (svaka druga poruka zamjenjuje se zamjenskim tekstom jer bi slobodan tekst mogao sadržavati osobne podatke); mjesto u programu na kojem je pogreška nastala (datoteka, funkcija, redak); adresa stranice sa zamijenjenim identifikatorima i bez parametara upita, dakle bez pojmova pretraživanja; vrijeme; verzija softvera; naziv i glavna verzija izvršnog okruženja ili preglednika.",
+				"Već zbog samog ustroja nikada se ne bilježe: IP adrese, kolačići, zaglavlja zahtjeva (osim vrste i duljine sadržaja), sadržaj obrazaca i tijela zahtjeva, identifikatori računa ili korisnika, imena, adrese e-pošte, telefonski brojevi, podaci o zdravlju, pojedinosti o terminima i tokeni. Svako se izvješće prije pohrane filtrira na vlastitom poslužitelju mrežne stranice. Kad u vašem pregledniku ne uspije skripta, njezino se izvješće šalje samo ovoj mrežnoj stranici, koja ga filtrira i prosljeđuje: vaš preglednik nikada ne kontaktira treće strane."
+			],
+			"basis": "Svrhe: otkrivanje, razumijevanje i ispravljanje kvarova te održavanje usluge sigurnom i dostupnom. Pravna osnova: legitimni interesi (članak 6. stavak 1. točka (f) GDPR-a); ta su izvješća i dio sigurnosti obrade (članak 32.).",
+			"storage": "Pohrana: izvješća se čuvaju u Bugsinku, softveru otvorenog koda za praćenje pogrešaka koji voditelj obrade sam vodi na vlastitom nadzornom poslužitelju, smještenom kod pružatelja usluge smještaja navedenog među primateljima. Ne koristi se nijedna vanjska usluga praćenja pogrešaka i izvješća se nikome ne dostavljaju.",
+			"retention": "Čuvanje: izvješća se automatski brišu nakon 30 dana, a unutar tog roka čuvaju se samo najnovija. Ako bi izvješće unatoč tim mjerama opreza sadržavalo osobne podatke, briše se čim se to uoči, a u svakom slučaju nakon 30 dana. Prava opisana na ovoj stranici vrijede i za ta izvješća."
 		}
 	},
 	"AboutPage": {

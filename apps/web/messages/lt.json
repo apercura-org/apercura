@@ -414,6 +414,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "{date}",
 			"edition": "leidimas {edition}"
+		},
+		"errorLogs": {
+			"heading": "Techniniai klaidų žurnalai",
+			"body": [
+				"Kai svetainė ar kuri nors jos foninė užduotis (suplanuotos užduotys, atvirųjų duomenų importas) nepavyksta, išsaugoma klaidos ataskaita, kad gedimą būtų galima rasti ir ištaisyti.",
+				"Duomenys: klaidos tipas; jos pranešimas, tik jei tai nekintamas techninis kodas (bet koks kitas pranešimas pakeičiamas pakaitiniu tekstu, nes laisvame tekste galėtų būti asmens duomenų); vieta programoje, kurioje įvyko klaida (failas, funkcija, eilutė); puslapio adresas su pakeistais identifikatoriais ir be užklausos parametrų, taigi be paieškos žodžių; laikas; programinės įrangos versija; vykdymo aplinkos ar naršyklės pavadinimas ir pagrindinė versija.",
+				"Dėl pačios sandaros niekada neįrašomi: IP adresai, slapukai, užklausų antraštės (išskyrus turinio tipą ir ilgį), formų turinys ir užklausų turinys, paskyrų ar naudotojų identifikatoriai, vardai ir pavardės, el. pašto adresai, telefono numeriai, sveikatos duomenys, vizitų informacija ir prieigos raktai. Kiekviena ataskaita prieš išsaugant filtruojama pačios svetainės serveryje. Kai jūsų naršyklėje nepavyksta scenarijus, jo ataskaita siunčiama tik šiai svetainei, kuri ją filtruoja ir perduoda toliau: jūsų naršyklė niekada nesikreipia į trečiąsias šalis."
+			],
+			"basis": "Tikslai: aptikti, suprasti ir ištaisyti veikimo sutrikimus ir užtikrinti, kad paslauga būtų saugi ir prieinama. Teisinis pagrindas: teisėtas interesas (BDAR 6 straipsnio 1 dalies f punktas); šios ataskaitos taip pat yra duomenų tvarkymo saugumo dalis (32 straipsnis).",
+			"storage": "Saugojimo vieta: ataskaitos saugomos atvirojo kodo klaidų stebėjimo programinėje įrangoje Bugsink, kurią duomenų valdytojas pats eksploatuoja savo stebėsenos serveryje, o šį serverį talpina tarp gavėjų nurodytas prieglobos paslaugų teikėjas. Jokia išorinė klaidų stebėjimo paslauga nenaudojama, ataskaitos niekam neperduodamos.",
+			"retention": "Saugojimo terminas: ataskaitos automatiškai ištrinamos po 30 dienų, o per šį laikotarpį saugomos tik naujausios. Jei, nepaisant šių atsargumo priemonių, ataskaitoje būtų asmens duomenų, ji ištrinama vos tai pastebėjus ir bet kuriuo atveju po 30 dienų. Šiame puslapyje aprašytos teisės taikomos ir šioms ataskaitoms."
 		}
 	},
 	"AboutPage": {

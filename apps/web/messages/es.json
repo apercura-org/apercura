@@ -791,6 +791,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "datos de {date}",
 			"edition": "edición {edition}"
+		},
+		"errorLogs": {
+			"heading": "Registros técnicos de errores",
+			"body": [
+				"Cuando el sitio o una de sus tareas en segundo plano (tareas programadas, importaciones de datos abiertos) falla, se guarda un informe del error para poder localizar y corregir el fallo.",
+				"Datos: el tipo de error; su mensaje, solo cuando es un código técnico fijo (cualquier otro mensaje se sustituye por un texto genérico, ya que un texto libre podría contener datos personales); el punto del programa en que se produjo el error (archivo, función, línea); la dirección de la página, con los identificadores sustituidos y sin parámetros de consulta, es decir, sin términos de búsqueda; la hora; la versión del software; el nombre y la versión principal del entorno de ejecución o del navegador.",
+				"Nunca se registran, por diseño: direcciones IP, cookies, cabeceras de las solicitudes (salvo el tipo y la longitud del contenido), contenidos de formularios y cuerpos de las solicitudes, identificadores de cuenta o de usuario, nombres, direcciones de correo electrónico, números de teléfono, datos de salud, detalles de citas ni tokens. Cada informe se filtra en el propio servidor del sitio antes de guardarse. Cuando un script falla en su navegador, el informe se envía solo a este sitio, que lo filtra y lo transmite: su navegador nunca contacta con terceros."
+			],
+			"basis": "Finalidades: detectar, entender y corregir fallos de funcionamiento, y mantener el servicio seguro y disponible. Base jurídica: el interés legítimo (artículo 6.1.f del RGPD); estos informes forman parte además de la seguridad del tratamiento (artículo 32).",
+			"storage": "Almacenamiento: los informes se guardan en Bugsink, un software de código abierto de seguimiento de errores que el responsable gestiona directamente en su propio servidor de supervisión, alojado por el proveedor de alojamiento indicado entre los destinatarios. No se utiliza ningún servicio externo de seguimiento de errores y los informes no se comunican a nadie.",
+			"retention": "Conservación: los informes se borran automáticamente a los 30 días, y dentro de ese plazo solo se conservan los más recientes. Si, pese a estas precauciones, un informe contuviera datos personales, se borraría en cuanto se detectara y, en cualquier caso, a los 30 días. Los derechos descritos en esta página se aplican también a estos informes."
 		}
 	},
 	"AboutPage": {

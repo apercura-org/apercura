@@ -317,6 +317,22 @@ and every document or message they decrypt is written to
 | `PSC_MOCK_PORT`         | Port of the mock Pro Santé Connect provider (`apps/web/e2e/mock-psc.ts`).                                                                                                                                                                                                                                             |
 | `CI`                    | Set by CI: retries, no server reuse, GitHub reporter.                                                                                                                                                                                                                                                                 |
 
+## Error tracking
+
+Off unless `SENTRY_DSN` is set: no SDK started, no browser reporter served, no request sent
+anywhere. Read at run time by the app, the scheduler and the import (`docker/compose.app.yml`
+passes them to all three); the app checks them at start-up (`apps/web/src/env.ts`). Setting up
+the Bugsink server and what reports contain: [monitoring.md](monitoring.md).
+
+| Variable                    | Role                                                                                                                                                                                                                                                                                               |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SENTRY_DSN`                | DSN of the project on the self-hosted Bugsink, `https://<key>@errors.example.org/<project id>`. In production it must use `https://` (a tracker on the same machine, `localhost`, may use `http://`). Unset or empty: error tracking is off.                                                       |
+| `SENTRY_ENVIRONMENT`        | Environment the reports are filed under (default `production`; e.g. `staging` for a second instance reporting to the same project).                                                                                                                                                                |
+| `SENTRY_RELEASE`            | Release the reports are tagged with. Default: `SOURCE_COMMIT`.                                                                                                                                                                                                                                     |
+| `SOURCE_COMMIT`             | The git commit the image was built from: a build argument of `docker/Dockerfile`, which Coolify sets and `docker/deploy-vps.sh` passes. Becomes the default release.                                                                                                                               |
+| `SENTRY_TRACES_SAMPLE_RATE` | Share of requests traced, 0 to 1 (default 0: errors only, no trace). Keep it low (0.01 to 0.05) if you turn it on: Bugsink stores traces as events. Traces are scrubbed like errors.                                                                                                               |
+| `SENTRY_BROWSER_ERRORS`     | `false` keeps the browser's error reporter out of `/theme.js` and closes `/api/monitoring/error` (404), while the server still reports (default `true`). The reporter adds 428 bytes gzip to `/theme.js` and posts to our own origin only: the Content-Security-Policy stays `connect-src 'self'`. |
+
 ## Backups and monitoring
 
 | Variable                     | Role                                                                                                                        |

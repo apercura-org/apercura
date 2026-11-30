@@ -417,6 +417,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "{date}",
 			"edition": "painos {edition}"
+		},
+		"errorLogs": {
+			"heading": "Tekniset virhelokit",
+			"body": [
+				"Kun sivusto tai jokin sen taustatehtävistä (ajastetut tehtävät, avoimen datan tuonnit) epäonnistuu, virheestä tallennetaan raportti, jotta vika voidaan löytää ja korjata.",
+				"Tiedot: virheen tyyppi; sen viesti vain, jos se on kiinteä tekninen koodi (muut viestit korvataan paikkamerkillä, koska vapaa teksti voisi sisältää henkilötietoja); kohta ohjelmassa, jossa virhe tapahtui (tiedosto, funktio, rivi); sivun osoite, josta tunnisteet on korvattu ja kyselyparametrit poistettu, joten siinä ei ole hakusanoja; ajankohta; ohjelmiston versio; ajoympäristön tai selaimen nimi ja pääversio.",
+				"Jo rakenteensa vuoksi raportteihin ei koskaan tallennu: IP-osoitteita, evästeitä, pyyntöjen otsakkeita (sisällön tyyppiä ja pituutta lukuun ottamatta), lomakkeiden sisältöä tai pyyntöjen runkoja, tili- tai käyttäjätunnisteita, nimiä, sähköpostiosoitteita, puhelinnumeroita, terveystietoja, ajanvarausten tietoja eikä tunnistetokeneita. Jokainen raportti suodatetaan sivuston omalla palvelimella ennen tallennusta. Kun selaimessasi epäonnistuu skripti, raportti lähetetään vain tälle sivustolle, joka suodattaa sen ja välittää eteenpäin: selaimesi ei koskaan ota yhteyttä kolmanteen osapuoleen."
+			],
+			"basis": "Tarkoitukset: toimintahäiriöiden havaitseminen, selvittäminen ja korjaaminen sekä palvelun pitäminen turvallisena ja käytettävissä. Oikeusperuste: oikeutettu etu (GDPR 6 artiklan 1 kohdan f alakohta); raportit ovat myös osa käsittelyn turvallisuutta (32 artikla).",
+			"storage": "Säilytyspaikka: raportit säilytetään Bugsinkissä, avoimen lähdekoodin virheenseurantaohjelmistossa, jota rekisterinpitäjä ylläpitää itse omalla valvontapalvelimellaan; palvelimen tarjoaa vastaanottajien joukossa mainittu palvelinpalvelun tarjoaja. Ulkopuolista virheenseurantapalvelua ei käytetä, eikä raportteja luovuteta kenellekään.",
+			"retention": "Säilytysaika: raportit poistetaan automaattisesti 30 päivän kuluttua, ja sinä aikana säilytetään vain uusimmat. Jos raportti näistä varotoimista huolimatta sisältäisi henkilötietoja, se poistetaan heti, kun asia huomataan, ja joka tapauksessa 30 päivän kuluttua. Tällä sivulla kuvatut oikeudet koskevat myös näitä raportteja."
 		}
 	},
 	"AboutPage": {

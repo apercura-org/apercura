@@ -419,6 +419,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "per {date}",
 			"edition": "utgave {edition}"
+		},
+		"errorLogs": {
+			"heading": "Tekniske feillogger",
+			"body": [
+				"Når nettstedet eller en av bakgrunnsoppgavene (planlagte jobber, import av åpne data) feiler, lagres en feilrapport slik at feilen kan finnes og rettes.",
+				"Opplysninger: feiltypen; feilmeldingen, bare når den er en fast teknisk kode (alle andre meldinger erstattes med en plassholder, fordi fritekst kan inneholde personopplysninger); stedet i programmet der feilen oppsto (fil, funksjon, linje); adressen til siden, med identifikatorer erstattet og uten spørreparametere, altså uten søkeord; tidspunktet; programvareversjonen; navn og hovedversjon på kjøremiljøet eller nettleseren.",
+				"Aldri registrert, allerede gjennom utformingen: IP-adresser, informasjonskapsler, forespørselshoder (unntatt innholdstype og -lengde), skjemainnhold og innholdet i forespørsler, konto- eller brukeridentifikatorer, navn, e-postadresser, telefonnumre, helseopplysninger, timedetaljer og tokener. Hver rapport filtreres på nettstedets egen server før den lagres. Når et skript feiler i nettleseren din, sendes rapporten bare til dette nettstedet, som filtrerer den og sender den videre: nettleseren din kontakter aldri en tredjepart."
+			],
+			"basis": "Formål: å oppdage, forstå og rette feil og holde tjenesten sikker og tilgjengelig. Behandlingsgrunnlag: berettiget interesse (personvernforordningen artikkel 6 nr. 1 bokstav f); rapportene er også en del av sikkerheten ved behandlingen (artikkel 32).",
+			"storage": "Lagring: rapportene oppbevares i Bugsink, programvare med åpen kildekode for feilsporing, som den behandlingsansvarlige selv drifter på en egen overvåkingsserver hos driftsleverandøren som er nevnt blant mottakerne. Ingen ekstern feilsporingstjeneste brukes, og rapportene deles ikke med noen.",
+			"retention": "Lagringstid: rapportene slettes automatisk etter 30 dager, og innenfor denne fristen beholdes bare de nyeste. Skulle en rapport likevel inneholde personopplysninger, slettes den så snart det oppdages, og uansett etter 30 dager. Rettighetene som er beskrevet på denne siden, gjelder også for disse rapportene."
 		}
 	},
 	"AboutPage": {

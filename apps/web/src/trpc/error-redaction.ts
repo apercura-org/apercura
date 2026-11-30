@@ -1,3 +1,5 @@
+import { describeError } from "@apercura/monitoring";
+import { captureError } from "@apercura/monitoring/node";
 import type { TRPCError } from "@trpc/server";
 
 /*
@@ -26,21 +28,31 @@ export function redactErrorShape<Shape extends ErrorShape>(shape: Shape, error: 
 }
 
 /**
- * A log line for an unexpected error, without its message: the error class,
- * the PostgreSQL SQLSTATE or Node.js code when there is one, and the first
- * stack frame of our own code.
+ * A log line for an unexpected error, without its message: the error class, the PostgreSQL
+ * SQLSTATE or Node.js code when there is one, and the first stack frame of our own code. The
+ * error reports apply the same rule (@apercura/monitoring).
  */
-export function describeError(error: unknown): string {
-	if (!(error instanceof Error)) return typeof error;
-	const code = (error as { code?: unknown }).code;
-	const frame = error.stack
-		?.split("\n")
-		.slice(1)
-		.map((line) => line.trim())
-		.find((line) => line.startsWith("at ") && !line.includes("node_modules"));
-	return [error.name, typeof code === "string" ? `(${code})` : null, frame ?? null]
-		.filter(Boolean)
-		.join(" ");
+export { describeError };
+
+/**
+ * An unexpected error of a procedure, for the error tracker (a no-op without SENTRY_DSN): the
+ * procedure's path as a tag; the message goes through the tracker's scrubber, which keeps
+ * business codes only. Business errors (`SLOT_TAKEN`, a bad input) are not reported.
+ */
+export function reportProcedureError({
+	path,
+	type,
+	error,
+}: {
+	path?: string | undefined;
+	type?: string | undefined;
+	error: TRPCError;
+}) {
+	if (error.code !== "INTERNAL_SERVER_ERROR") return;
+	captureError(error.cause ?? error, {
+		trpc_path: path && /^[\w.]{1,120}$/.test(path) ? path : undefined,
+		trpc_type: type,
+	});
 }
 
 /** tRPC `onError`: unexpected errors only, never the input nor the error message in production. */

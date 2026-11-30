@@ -424,6 +424,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "per {date}",
 			"edition": "utgåva {edition}"
+		},
+		"errorLogs": {
+			"heading": "Tekniska felloggar",
+			"body": [
+				"När webbplatsen eller någon av dess bakgrundsuppgifter (schemalagda jobb, import av öppna data) misslyckas sparas en felrapport, så att felet kan hittas och åtgärdas.",
+				"Uppgifter: feltypen; felmeddelandet, bara när det är en fast teknisk kod (alla andra meddelanden ersätts med en platshållare, eftersom fritext skulle kunna innehålla personuppgifter); var i programmet felet uppstod (fil, funktion, rad); sidans adress, med identifierare ersatta och utan frågeparametrar, alltså utan sökord; tidpunkten; programvarans version; namn och huvudversion på körmiljön eller webbläsaren.",
+				"Registreras aldrig, redan genom utformningen: IP-adresser, kakor, förfrågningshuvuden (utom innehållets typ och längd), formulärinnehåll och förfrågningars innehåll, konto- eller användaridentifierare, namn, e-postadresser, telefonnummer, hälsouppgifter, uppgifter om bokade tider och tokens. Varje rapport filtreras på webbplatsens egen server innan den sparas. När ett skript misslyckas i din webbläsare skickas rapporten bara till den här webbplatsen, som filtrerar den och skickar den vidare: din webbläsare kontaktar aldrig någon tredje part."
+			],
+			"basis": "Ändamål: att upptäcka, förstå och åtgärda fel och hålla tjänsten säker och tillgänglig. Rättslig grund: berättigat intresse (dataskyddsförordningen artikel 6.1 f); rapporterna är också en del av säkerheten i behandlingen (artikel 32).",
+			"storage": "Lagring: rapporterna förvaras i Bugsink, programvara med öppen källkod för felspårning, som den personuppgiftsansvarige själv driver på en egen övervakningsserver hos det webbhotell som anges bland mottagarna. Ingen extern felspårningstjänst används, och rapporterna lämnas inte ut till någon.",
+			"retention": "Lagringstid: rapporterna raderas automatiskt efter 30 dagar, och inom den tiden sparas bara de senaste. Skulle en rapport trots dessa försiktighetsåtgärder innehålla personuppgifter raderas den så snart det upptäcks, och i alla händelser efter 30 dagar. De rättigheter som beskrivs på den här sidan gäller även dessa rapporter."
 		}
 	},
 	"AboutPage": {

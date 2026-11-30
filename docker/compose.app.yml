@@ -52,6 +52,17 @@ x-image: &image
       HSTS_PRELOAD: ${HSTS_PRELOAD:-}
       UMAMI_URL: ${UMAMI_URL:-}
       UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
+      # The commit being deployed (Coolify sets it; docker/deploy-vps.sh too): the release of
+      # the error reports.
+      SOURCE_COMMIT: ${SOURCE_COMMIT:-}
+
+# Error tracking (docs/monitoring.md): off unless SENTRY_DSN is set, for the app, the scheduler
+# and the import alike.
+x-monitoring-env: &monitoring-env
+  SENTRY_DSN: ${SENTRY_DSN:-}
+  SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-production}
+  SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-0}
+  SENTRY_BROWSER_ERRORS: ${SENTRY_BROWSER_ERRORS:-true}
 
 # Where the database is; the image's entry point builds DATABASE_URL_JOBS and, for `migrate`,
 # DATABASE_URL_MIGRATE from these.
@@ -164,7 +175,8 @@ services:
     command: ["serve"]
     restart: unless-stopped
     # One replica (see docs/self-hosting.md, "Page cache"). Pages are cached in valkey.
-    environment: *app-env
+    environment:
+      <<: [*app-env, *monitoring-env]
     ports:
       - "${APP_BIND:-127.0.0.1}:${APP_PORT:-3000}:3000"
     volumes:
@@ -225,7 +237,7 @@ services:
     healthcheck:
       disable: true
     environment:
-      <<: [*app-env, *etl-env, *db-address]
+      <<: [*app-env, *etl-env, *db-address, *monitoring-env]
       ETL_SCHEDULE_ARGS: ${ETL_SCHEDULE_ARGS:-}
       ETL_AT_SCHEDULE_ARGS: ${ETL_AT_SCHEDULE_ARGS:-}
       ETL_GB_SCHEDULE_ARGS: ${ETL_GB_SCHEDULE_ARGS:-}
@@ -281,7 +293,7 @@ services:
     healthcheck:
       disable: true
     environment:
-      <<: *etl-env
+      <<: [*etl-env, *monitoring-env]
       APP_URL: ${APP_URL}
       REVALIDATE_SECRET: ${REVALIDATE_SECRET}
     depends_on:

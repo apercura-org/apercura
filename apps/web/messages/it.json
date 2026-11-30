@@ -791,6 +791,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "aggiornato a {date}",
 			"edition": "edizione {edition}"
+		},
+		"errorLogs": {
+			"heading": "Registri tecnici degli errori",
+			"body": [
+				"Quando il sito o una delle sue attività in background (attività pianificate, importazioni di dati aperti) non va a buon fine, si conserva un rapporto dell’errore per poter individuare e correggere il guasto.",
+				"Dati: il tipo di errore; il suo messaggio, solo se è un codice tecnico fisso (ogni altro messaggio è sostituito da un testo generico, perché un testo libero potrebbe contenere dati personali); il punto del programma in cui si è verificato l’errore (file, funzione, riga); l’indirizzo della pagina, con gli identificativi sostituiti e senza parametri di query, quindi senza termini di ricerca; l’ora; la versione del software; il nome e la versione principale dell’ambiente di esecuzione o del browser.",
+				"Mai registrati, per progettazione: indirizzi IP, cookie, intestazioni delle richieste (salvo tipo e lunghezza del contenuto), contenuti dei moduli e corpi delle richieste, identificativi di account o di utente, nomi, indirizzi e-mail, numeri di telefono, dati sanitari, dettagli degli appuntamenti e token. Ogni rapporto è filtrato sul server del sito prima di essere conservato. Quando uno script non funziona nel suo browser, il rapporto è inviato solo a questo sito, che lo filtra e lo trasmette: il suo browser non contatta mai terzi."
+			],
+			"basis": "Finalità: individuare, comprendere e correggere i malfunzionamenti e mantenere il servizio sicuro e disponibile. Base giuridica: legittimo interesse (articolo 6, paragrafo 1, lettera f) del GDPR); questi rapporti contribuiscono anche alla sicurezza del trattamento (articolo 32).",
+			"storage": "Archiviazione: i rapporti sono conservati in Bugsink, un software open source di tracciamento degli errori che il titolare del trattamento gestisce direttamente su un proprio server di monitoraggio, ospitato dal fornitore di hosting indicato tra i destinatari. Non si usa alcun servizio esterno di tracciamento degli errori e i rapporti non sono comunicati a nessuno.",
+			"retention": "Conservazione: i rapporti sono cancellati automaticamente dopo 30 giorni, ed entro questo limite si conservano solo i più recenti. Se, nonostante queste precauzioni, un rapporto contenesse dati personali, sarà cancellato non appena accertato e comunque dopo 30 giorni. I diritti descritti in questa pagina valgono anche per questi rapporti."
 		}
 	},
 	"AboutPage": {

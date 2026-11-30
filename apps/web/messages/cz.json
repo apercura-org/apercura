@@ -413,6 +413,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "{date}",
 			"edition": "vydání {edition}"
+		},
+		"errorLogs": {
+			"heading": "Technické záznamy o chybách",
+			"body": [
+				"Když web nebo některá z jeho úloh na pozadí (plánované úlohy, importy otevřených dat) selže, uchováme hlášení o chybě, abychom závadu mohli najít a opravit.",
+				"Údaje: typ chyby; její zpráva, jen pokud jde o pevný technický kód (každá jiná zpráva se nahradí zástupným textem, protože volný text by mohl obsahovat osobní údaje); místo v programu, kde k chybě došlo (soubor, funkce, řádek); adresa stránky s nahrazenými identifikátory a bez parametrů dotazu, tedy bez hledaných výrazů; čas; verze softwaru; název a hlavní verze běhového prostředí nebo prohlížeče.",
+				"Už svou konstrukcí se nikdy nezaznamenávají: IP adresy, cookies, hlavičky požadavků (kromě typu a délky obsahu), obsah formulářů a těla požadavků, identifikátory účtů či uživatelů, jména, e-mailové adresy, telefonní čísla, údaje o zdraví, podrobnosti o termínech a tokeny. Každé hlášení se před uložením filtruje na vlastním serveru webu. Když ve vašem prohlížeči selže skript, jeho hlášení se odešle jen na tento web, který ho vyfiltruje a předá dál: váš prohlížeč nikdy nekontaktuje žádnou třetí stranu."
+			],
+			"basis": "Účely: odhalit, pochopit a opravit poruchy a udržet službu bezpečnou a dostupnou. Právní základ: oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR); tato hlášení jsou zároveň součástí zabezpečení zpracování (čl. 32).",
+			"storage": "Uložení: hlášení se uchovávají v Bugsinku, open-source softwaru pro sledování chyb, který správce sám provozuje na vlastním monitorovacím serveru u poskytovatele hostingu uvedeného mezi příjemci. Žádnou externí službu pro sledování chyb nepoužíváme a hlášení nikomu nepředáváme.",
+			"retention": "Doba uchování: hlášení se automaticky mažou po 30 dnech a v rámci této lhůty se uchovávají jen ta nejnovější. Pokud by hlášení navzdory těmto opatřením obsahovalo osobní údaje, smažeme ho, jakmile to zjistíme, a v každém případě po 30 dnech. Práva popsaná na této stránce platí i pro tato hlášení."
 		}
 	},
 	"AboutPage": {

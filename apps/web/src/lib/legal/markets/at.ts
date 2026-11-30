@@ -7,6 +7,7 @@ import {
 	contactFacts,
 	controllerFacts,
 	dataSection,
+	errorLogsSection,
 	facts,
 	hostFacts,
 	mapRow,
@@ -80,6 +81,7 @@ export const austriaLegal: MarketLegal = {
 				{ id: "anliegen", prose: "requests" },
 				{ id: "technik", prose: "technical" },
 				audienceSection("reichweitenmessung"),
+				errorLogsSection("fehlerprotokolle"),
 				{ id: "empfaenger", prose: "recipients", blocks: [recipientFacts] },
 				{ id: "uebermittlung", prose: "transfers" },
 				{

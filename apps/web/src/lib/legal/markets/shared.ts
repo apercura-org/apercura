@@ -5,6 +5,7 @@ import type {
 	Block,
 	FactRow,
 	LegalContext,
+	ProseRef,
 	SectionSpec,
 	SourceItem,
 	SourceRow,
@@ -89,6 +90,32 @@ export const recipientFacts: Block = facts(
 	{ label: "fields.hostingProvider", fact: "hostName" },
 	{ label: "fields.smtp", fact: "smtpProvider" },
 );
+
+/**
+ * The privacy notice's technical error logs, the same on every market's page: what an error
+ * report holds and never holds, why, where it is kept and for how long. The text lives once per
+ * catalog (`Institutional.errorLogs`); where the law differs (UK GDPR, Switzerland's DSG), the
+ * market's catalog words its own `basis`. The anchor follows the page's own (`error-logs`, or
+ * the French and Austrian pages' words).
+ */
+export const errorLogsSection = (id = "error-logs"): SectionSpec => ({
+	id,
+	prose: ERROR_LOGS_PROSE,
+});
+
+/** The error logs' text, read from `Institutional.errorLogs` (one object, so tests can find it). */
+export const ERROR_LOGS_PROSE = {
+	heading: async (ctx: LegalContext) => (await ctx.messages("Institutional"))("errorLogs.heading"),
+	body: async (ctx: LegalContext) => {
+		const t = await ctx.messages("Institutional");
+		return [
+			...(t.raw("errorLogs.body") as string[]),
+			t("errorLogs.basis"),
+			t("errorLogs.storage"),
+			t("errorLogs.retention"),
+		];
+	},
+} satisfies ProseRef;
 
 /** The terms' service: the publisher and the effective date. */
 export const serviceFacts: Block = facts(

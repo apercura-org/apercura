@@ -791,6 +791,17 @@
 			"item": "{sources}: {value}",
 			"asOf": "Stand {date}",
 			"edition": "Ausgabe {edition}"
+		},
+		"errorLogs": {
+			"heading": "Technische Fehlerprotokolle",
+			"body": [
+				"Schlägt die Website oder eine ihrer Hintergrundaufgaben (geplante Aufgaben, Importe offener Daten) fehl, wird ein Fehlerbericht gespeichert, damit der Fehler gefunden und behoben werden kann.",
+				"Daten: die Art des Fehlers; seine Meldung nur, wenn sie ein fester technischer Code ist (jede andere Meldung wird durch einen Platzhalter ersetzt, da freier Text personenbezogene Daten enthalten könnte); die Stelle im Programm, an der der Fehler auftrat (Datei, Funktion, Zeile); die Adresse der Seite, mit ersetzten Kennungen und ohne Abfrageparameter, also ohne Suchbegriffe; der Zeitpunkt; die Version der Software; Name und Hauptversion der Laufzeitumgebung oder des Browsers.",
+				"Schon durch die technische Gestaltung nie erfasst: IP-Adressen, Cookies, Anfrage-Header (außer Inhaltstyp und -länge), Formularinhalte und Anfrageinhalte, Konto- oder Nutzerkennungen, Namen, E-Mail-Adressen, Telefonnummern, Gesundheitsdaten, Termindetails und Tokens. Jeder Bericht wird auf dem eigenen Server der Website gefiltert, bevor er gespeichert wird. Schlägt in Ihrem Browser ein Skript fehl, geht sein Bericht nur an diese Website, die ihn filtert und weiterleitet: Ihr Browser kontaktiert nie einen Dritten."
+			],
+			"basis": "Zwecke: Störungen erkennen, verstehen und beheben und den Dienst sicher und verfügbar halten. Rechtsgrundlage: berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO); die Berichte dienen zugleich der Sicherheit der Verarbeitung (Art. 32 DSGVO).",
+			"storage": "Speicherort: Die Berichte liegen in Bugsink, einer Open-Source-Software zur Fehlerverfolgung, die der Verantwortliche selbst auf einem eigenen Überwachungsserver betreibt; den Server stellt der unter den Empfängern genannte Hosting-Anbieter bereit. Es wird kein externer Fehlerverfolgungsdienst genutzt, und die Berichte werden an niemanden weitergegeben.",
+			"retention": "Speicherdauer: Berichte werden nach 30 Tagen automatisch gelöscht, und innerhalb dieser Frist werden nur die jüngsten aufbewahrt. Sollte ein Bericht trotz dieser Vorkehrungen personenbezogene Daten enthalten, wird er gelöscht, sobald dies bemerkt wird, spätestens aber nach 30 Tagen. Die auf dieser Seite beschriebenen Rechte gelten auch für diese Berichte."
 		}
 	},
 	"AboutPage": {

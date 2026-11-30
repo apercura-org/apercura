@@ -3,6 +3,12 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+	captureError,
+	captureFailure,
+	flushMonitoring,
+	initMonitoring,
+} from "@apercura/monitoring/node";
+import {
 	bePlacesUrls,
 	buildAtOptions,
 	buildBeOptions,
@@ -763,12 +769,21 @@ async function main(): Promise<number> {
 	}
 }
 
-main().then(
-	(code) => {
-		process.exitCode = code;
-	},
-	(error: unknown) => {
-		console.error(error instanceof Error ? (error.stack ?? error.message) : error);
-		process.exitCode = 1;
-	},
-);
+// With SENTRY_DSN set, an import that throws or fails (exit code 1) is reported to the error
+// tracker (docs/monitoring.md); a blocked import (2) or a missing list (3) is an operator's
+// decision, not an error. A no-op without it.
+const command = process.argv[2];
+initMonitoring({ service: "etl" });
+main()
+	.then(
+		(code) => {
+			process.exitCode = code;
+			if (code === 1) captureFailure("ETL_FAILED", { command });
+		},
+		(error: unknown) => {
+			console.error(error instanceof Error ? (error.stack ?? error.message) : error);
+			process.exitCode = 1;
+			captureError(error, { command });
+		},
+	)
+	.finally(() => flushMonitoring());

@@ -209,6 +209,28 @@ const serverFields = z.object({
 	UMAMI_URL: optionalUrl,
 	UMAMI_WEBSITE_ID: z.uuid().optional(),
 
+	/**
+	 * Error tracking (docs/monitoring.md): the DSN of a project on a self-hosted Bugsink (or any
+	 * server that speaks Sentry's protocol), `https://<key>@errors.example.org/<project>`. Unset,
+	 * nothing is started and no report leaves: the server SDK, the browser reporter in /theme.js
+	 * and /api/monitoring/error are all off. Reports are scrubbed of personal data before they
+	 * leave (packages/monitoring).
+	 */
+	SENTRY_DSN: optionalUrl,
+	/** The reports' environment (`production` by default, e.g. `staging`). */
+	SENTRY_ENVIRONMENT: optionalString,
+	/** The release the reports are tagged with; defaults to SOURCE_COMMIT (the image's commit). */
+	SENTRY_RELEASE: optionalString,
+	/** The commit the image was built from, set by the build (docker/Dockerfile). */
+	SOURCE_COMMIT: optionalString,
+	/** Share of requests traced, 0 (the default: errors only) to 1; keep it low (0.01 to 0.05). */
+	SENTRY_TRACES_SAMPLE_RATE: z.coerce.number().min(0).max(1).default(0),
+	/** `false` keeps the browser reporter out of /theme.js while the server still reports. */
+	SENTRY_BROWSER_ERRORS: z
+		.enum(["true", "false", "1", "0"])
+		.default("true")
+		.transform((value) => value === "true" || value === "1"),
+
 	FEATURE_BOOKING: z
 		.enum(["true", "false", "1", "0"])
 		.default("false")
@@ -223,6 +245,30 @@ const serverFields = z.object({
 		.default("true")
 		.transform((value) => value === "true" || value === "1"),
 });
+
+const LOOPBACK_HOST = /^(?:localhost|127\.\d+\.\d+\.\d+|\[::1\])$/;
+
+/**
+ * Why a production SENTRY_DSN cannot be used, or null: it must name a public key and a numeric
+ * project, and reach the tracker over HTTPS (reports cross to another server), unless the
+ * tracker runs on this machine.
+ */
+export function sentryDsnProblem(dsn: string | undefined): string | null {
+	if (!dsn) return null;
+	let url: URL;
+	try {
+		url = new URL(dsn);
+	} catch {
+		return "SENTRY_DSN must be a URL";
+	}
+	if (!/^\w+$/.test(url.username) || !/^\/(?:[^?#]*\/)?\d+$/.test(url.pathname)) {
+		return "SENTRY_DSN must look like https://<key>@<host>/<project id> (Bugsink: the project's settings)";
+	}
+	if (url.protocol !== "https:" && !LOOPBACK_HOST.test(url.hostname)) {
+		return "SENTRY_DSN must use https:// in production (error reports cross to another server)";
+	}
+	return null;
+}
 
 /** Secrets that sign or derive keys: guessable values would make them pointless. */
 const SECRETS = [
@@ -296,6 +342,10 @@ export const serverSchema = serverFields.superRefine((env, context) => {
 			message:
 				"LEGAL_DPO_CONTACT is required in production when FEATURE_BOOKING is on (GDPR art. 37)",
 		});
+	}
+	const dsnProblem = sentryDsnProblem(env.SENTRY_DSN);
+	if (dsnProblem) {
+		context.addIssue({ code: "custom", path: ["SENTRY_DSN"], message: dsnProblem });
 	}
 	const smtp = smtpUrlProblem(env);
 	if (smtp) {

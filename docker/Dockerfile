@@ -35,7 +35,8 @@
 # APP_URL, PUBLIC_HDS_HOST, NEXT_PUBLIC_MAP_STYLE_URL, the LEGAL_* facts of the legal pages,
 # the search engine verification tokens, HSTS_PRELOAD and the audience measurement's UMAMI_URL
 # and UMAMI_WEBSITE_ID (whether pages load /pulse.js) are read at build time: static pages and
-# headers bake them. Rebuild the image when they change.
+# headers bake them. Rebuild the image when they change. SOURCE_COMMIT (the git commit, set by
+# Coolify and docker/deploy-vps.sh) tags the error reports' release.
 
 ARG NODE_VERSION=26.13.1
 ARG BUN_VERSION=1.4.5
@@ -54,6 +55,7 @@ COPY apps/web/package.json apps/web/
 COPY packages/core/package.json packages/core/
 COPY packages/db/package.json packages/db/
 COPY packages/etl/package.json packages/etl/
+COPY packages/monitoring/package.json packages/monitoring/
 COPY packages/ui/package.json packages/ui/
 RUN --mount=type=cache,target=/root/.bun/install/cache bun install --frozen-lockfile
 
@@ -140,6 +142,10 @@ COPY --from=build --chown=node:node /repo/apps/web/.next/static ./apps/web/.next
 COPY --from=build /out/cli ./cli
 COPY --from=build /repo/packages/db/drizzle ./drizzle
 RUN mkdir -p /app/apps/web/.next/cache && chown node:node /app/apps/web/.next/cache
+# The commit the image is built from: the release error reports are tagged with
+# (docs/monitoring.md). Last, so a new commit rebuilds this one layer only.
+ARG SOURCE_COMMIT=
+ENV SOURCE_COMMIT=${SOURCE_COMMIT}
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
