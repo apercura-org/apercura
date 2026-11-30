@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { allowedEdits, editDistance, TypoIndex, TypoStartIndex } from "./typo-tolerance";
+import {
+	allowedEdits,
+	editDistance,
+	letterMask,
+	TypoIndex,
+	TypoStartIndex,
+} from "./typo-tolerance";
 
 describe("editDistance", () => {
 	it("counts insertions, deletions, substitutions and swaps of neighbours", () => {
@@ -9,6 +15,15 @@ describe("editDistance", () => {
 		expect(editDistance("kinderartz", "kinderarzt", 2)).toBe(1);
 		expect(editDistance("dermatolog", "dermatologue", 2)).toBe(2);
 		expect(editDistance("same", "same", 0)).toBe(0);
+	});
+
+	it("never lets the letter sets reject a pair within the edits allowed", () => {
+		const differing = (a: string, b: string) =>
+			(letterMask(a) ^ letterMask(b)).toString(2).replaceAll("0", "").length;
+		// A substitution changes at most two letters of the set, a swap none.
+		expect(differing("medina", "medica")).toBeLessThanOrEqual(2);
+		expect(differing("kinderartz", "kinderarzt")).toBe(0);
+		expect(differing("kardiologue", "cardiologue")).toBe(2);
 	});
 
 	it("stops past the edits allowed", () => {

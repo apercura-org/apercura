@@ -47,37 +47,76 @@ function mostEdits(length: number): number {
 export function editDistance(a: string, b: string, max: number): number {
 	if (a === b) return 0;
 	if (Math.abs(a.length - b.length) > max) return max + 1;
-	let previous2: number[] = [];
-	let previous: number[] = Array.from({ length: b.length + 1 }, (_, j) => j);
+	const width = b.length + 1;
+	if (rows.length < width * 3) rows = new Int32Array(width * 3);
+	// Three rows of the matrix in one reused buffer: two rows back, the previous, the current.
+	let before = 0;
+	let previous = width;
+	let current = 2 * width;
+	for (let j = 0; j < width; j++) rows[previous + j] = j;
 	for (let i = 1; i <= a.length; i++) {
-		const current: number[] = [i];
+		rows[current] = i;
 		let rowMin = i;
+		const letter = a.charCodeAt(i - 1);
 		for (let j = 1; j <= b.length; j++) {
-			const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+			const cost = letter === b.charCodeAt(j - 1) ? 0 : 1;
 			let value = Math.min(
-				(previous[j] ?? 0) + 1,
-				(current[j - 1] ?? 0) + 1,
-				(previous[j - 1] ?? 0) + cost,
+				(rows[previous + j] ?? 0) + 1,
+				(rows[current + j - 1] ?? 0) + 1,
+				(rows[previous + j - 1] ?? 0) + cost,
 			);
-			if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
-				value = Math.min(value, (previous2[j - 2] ?? 0) + 1);
+			if (
+				i > 1 &&
+				j > 1 &&
+				letter === b.charCodeAt(j - 2) &&
+				a.charCodeAt(i - 2) === b.charCodeAt(j - 1)
+			) {
+				value = Math.min(value, (rows[before + j - 2] ?? 0) + 1);
 			}
-			current[j] = value;
-			rowMin = Math.min(rowMin, value);
+			rows[current + j] = value;
+			if (value < rowMin) rowMin = value;
 		}
 		if (rowMin > max) return max + 1;
-		previous2 = previous;
-		previous = current;
+		[before, previous, current] = [previous, current, before];
 	}
-	const distance = previous[b.length] ?? max + 1;
+	const distance = rows[previous + b.length] ?? max + 1;
 	return distance > max ? max + 1 : distance;
 }
 
+/** The buffer of `editDistance`'s rows, grown as needed, never shrunk. */
+let rows = new Int32Array(3 * 64);
+
+/**
+ * The letters a word holds, one bit each (`a`–`z`, digits folded onto the remaining bits). One
+ * edit adds or removes at most two letters from the set, so two words whose sets differ by more
+ * than twice the edits allowed are too far apart, without measuring them.
+ */
+export function letterMask(word: string): number {
+	let mask = 0;
+	for (let i = 0; i < word.length; i++) {
+		const code = word.charCodeAt(i);
+		mask |= 1 << (code >= 97 ? (code - 97) % 32 : 26 + (code % 6));
+	}
+	return mask;
+}
+
+function bitCount(value: number): number {
+	let bits = value - ((value >>> 1) & 0x55555555);
+	bits = (bits & 0x33333333) + ((bits >>> 2) & 0x33333333);
+	return (((bits + (bits >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
+}
+
 /** The cost of reading a typed word as a key's word, or null when it is too far. */
-function wordCost(typed: string, key: string, last: boolean): number | null {
+function wordCost(
+	typed: string,
+	typedMask: number,
+	key: string,
+	keyMask: number,
+	last: boolean,
+): number | null {
 	if (typed === key) return 0;
 	const allowed = allowedEdits(typed.length, key.length);
-	if (allowed > 0) {
+	if (allowed > 0 && bitCount(typedMask ^ keyMask) <= 2 * allowed) {
 		const distance = editDistance(typed, key, allowed);
 		if (distance <= allowed) return distance;
 	}
@@ -103,7 +142,7 @@ function startCost(typed: string, key: string): number | null {
 	return best;
 }
 
-type TypoKey<T> = { words: string[]; target: T };
+type TypoKey<T> = { words: string[]; masks: number[]; target: T };
 
 function push<K, V>(map: Map<K, V[]>, key: K, value: V): void {
 	const values = map.get(key);
@@ -125,7 +164,7 @@ export class TypoIndex<T> {
 		for (const [key, target] of entries) {
 			const words = key.split(" ").filter(Boolean);
 			if (words.length === 0) continue;
-			const entry = { words, target };
+			const entry = { words, masks: words.map(letterMask), target };
 			push(this.buckets, `${words.length}:${key.length}`, entry);
 			const last = words.at(-1) ?? "";
 			if (last.length > MIN_PREFIX_LENGTH) {
@@ -145,9 +184,9 @@ export class TypoIndex<T> {
 		for (const form of forms) {
 			const words = form.split(" ").filter(Boolean);
 			if (words.length === 0) continue;
-			const candidates = this.candidatesOf(words, form.length);
-			for (const key of candidates) {
-				const cost = this.cost(words, key.words);
+			const masks = words.map(letterMask);
+			for (const key of this.candidatesOf(words, form.length)) {
+				const cost = this.cost(words, masks, key);
 				if (cost === null || cost > best) continue;
 				if (cost < best) {
 					best = cost;
@@ -160,27 +199,31 @@ export class TypoIndex<T> {
 	}
 
 	/** The keys a query of these words and length may be close to. */
-	private candidatesOf(words: string[], length: number): TypoKey<T>[] {
-		const candidates = new Set<TypoKey<T>>();
+	private *candidatesOf(words: string[], length: number): Generator<TypoKey<T>> {
 		const spread = words.reduce((sum, word) => sum + mostEdits(word.length), 0);
 		if (spread > 0) {
 			for (let size = length - spread; size <= length + spread; size++) {
-				for (const key of this.buckets.get(`${words.length}:${size}`) ?? []) candidates.add(key);
+				yield* this.buckets.get(`${words.length}:${size}`) ?? [];
 			}
 		}
-		// A truncated long word may stop any number of letters short: the keys it starts.
+		// A truncated long word may stop any number of letters short: the keys it starts (a key
+		// met twice costs the same twice, and `closest` keeps each target once).
 		const last = words.at(-1) ?? "";
 		if (last.length >= MIN_PREFIX_LENGTH) {
-			const start = `${words.length}:${last.slice(0, MIN_PREFIX_LENGTH)}`;
-			for (const key of this.starts.get(start) ?? []) candidates.add(key);
+			yield* this.starts.get(`${words.length}:${last.slice(0, MIN_PREFIX_LENGTH)}`) ?? [];
 		}
-		return [...candidates];
 	}
 
-	private cost(words: string[], key: string[]): number | null {
+	private cost(words: string[], masks: number[], key: TypoKey<T>): number | null {
 		let total = 0;
-		for (const [index, word] of words.entries()) {
-			const cost = wordCost(word, key[index] ?? "", index === words.length - 1);
+		for (let index = 0; index < words.length; index++) {
+			const cost = wordCost(
+				words[index] ?? "",
+				masks[index] ?? 0,
+				key.words[index] ?? "",
+				key.masks[index] ?? 0,
+				index === words.length - 1,
+			);
 			if (cost === null) return null;
 			total += cost;
 		}

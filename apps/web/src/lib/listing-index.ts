@@ -499,6 +499,24 @@ function typoIndexFor(country: MarketCountry): TypoIndex<AliasTarget> {
  * list, or `UNLISTED` care: null then.
  */
 function misspeltSlugIn(forms: string[], country: MarketCountry): string | null {
+	const key = `${country}\n${forms.join("\n")}`;
+	const cached = misspeltReadings.get(key);
+	if (cached !== undefined) return cached;
+	if (misspeltReadings.size >= MISSPELT_CACHE_SIZE) misspeltReadings.clear();
+	const slug = closestSlugIn(forms, country);
+	misspeltReadings.set(key, slug);
+	return slug;
+}
+
+/**
+ * The readings `misspeltSlugIn` found, by market and query forms: a search is read in several
+ * markets, the same text in each (`translateSearchTerm` from the page's market to every market
+ * knowing the place), and typed again letter by letter. Bounded: cleared when full.
+ */
+const misspeltReadings = new Map<string, string | null>();
+const MISSPELT_CACHE_SIZE = 10_000;
+
+function closestSlugIn(forms: string[], country: MarketCountry): string | null {
 	const [target, ...others] = typoIndexFor(country).closest(forms);
 	if (others.length > 0 || typeof target !== "string") return null;
 	// A word spelt right in another market is a typo here only for the same care ("dermatolog",
