@@ -248,4 +248,64 @@ describe.skipIf(!url)("etl:release-tasks on a fresh database", () => {
 		`;
 		expect(detail?.detail).toMatch(/breaker\.modified .* is above the task's bound 1\.00%/);
 	});
+
+	it("retries a task cut short by redeploys, interruptions being no failures (#297)", async () => {
+		const tasks: ReleaseTask[] = [
+			...TASKS,
+			{ id: "t-redeployed", command: "etl:outbox", args: [], reason: "test: cut short" },
+			{
+				id: "t-after-redeployed",
+				command: "etl:outbox",
+				args: [],
+				reason: "test: skipped after it",
+				after: ["t-redeployed"],
+			},
+		];
+		// Before #297: three interruptions gave the task up and skipped the one after it. Then a
+		// fourth attempt was left running by the last redeploy.
+		await sql`
+			INSERT INTO directory.release_task_runs (task_id, attempt, status, command, detail, finished_at)
+			VALUES
+				('t-redeployed', 1, 'interrupted', 'etl:outbox', 'interrupted (its process ended)', now()),
+				('t-redeployed', 2, 'interrupted', 'etl:outbox', 'interrupted (its process ended)', now()),
+				('t-redeployed', 3, 'interrupted', 'etl:outbox', 'interrupted (its process ended)', now()),
+				('t-after-redeployed', 1, 'skipped', 'etl:outbox', 't-redeployed was given up', now())
+		`;
+		await sql`
+			INSERT INTO directory.release_task_runs (task_id, attempt, status, command)
+			VALUES ('t-redeployed', 4, 'running', 'etl:outbox')
+		`;
+
+		const summary = await run(tasks);
+		expect(summary).toMatchObject({ status: "done", exitCode: 0, pending: 0 });
+		expect(summary.ran.map((entry) => [entry.id, entry.status])).toEqual([
+			["t-redeployed", "succeeded"],
+			["t-after-redeployed", "succeeded"],
+		]);
+		expect(
+			(await rows())
+				.filter((row) => row.taskId.includes("redeployed"))
+				.map((row) => [row.taskId, row.attempt, row.status]),
+		).toEqual([
+			["t-redeployed", 1, "interrupted"],
+			["t-redeployed", 2, "interrupted"],
+			["t-redeployed", 3, "interrupted"],
+			["t-after-redeployed", 1, "skipped"],
+			["t-redeployed", 4, "interrupted"],
+			["t-redeployed", 5, "succeeded"],
+			["t-after-redeployed", 2, "succeeded"],
+		]);
+		const listed = await listReleaseTasks(sql, tasks);
+		expect(listed.find((entry) => entry.id === "t-redeployed")).toMatchObject({
+			state: "succeeded",
+			attempts: 5,
+			failures: 0,
+			interruptions: 4,
+		});
+		expect(listed.find((entry) => entry.id === "t-broken")).toMatchObject({
+			state: "gave_up",
+			failures: 3,
+			interruptions: 0,
+		});
+	});
 });

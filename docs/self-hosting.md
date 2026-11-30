@@ -587,8 +587,10 @@ is one query. Your instance gets the same tasks as the project's own:
 Pending tasks run under the imports' lock. If another import holds it, the run
 changes nothing and the next run tries again. A scheduled import that starts
 while a task runs exits as it would next to any other import. A task that fails
-is retried by the next run, three attempts at most. To follow the tasks or check
-on them:
+is retried by the next run, three failures at most. A task cut short by a
+restart of the scheduler (a redeploy) is retried too, and that is no failure:
+it is given up only after ten interruptions. To follow the tasks or check on
+them:
 
 ```sh
 apercura-compose logs scheduler | grep -E 'Release task|"job":"release-tasks"'
