@@ -78,7 +78,14 @@ import {
 	STG_QUALIFICATION_COLUMNS,
 } from "./sources/fr/annuaire-sante";
 import { loadFiness, resolveLatestFinessUrl } from "./sources/fr/finess";
-import { fetchPlaceSources, importPlaces, readPlaceSources } from "./sources/fr/places";
+import {
+	fetchFormerCommunes,
+	fetchPlaceSources,
+	formerCommuneTargets,
+	importPlaces,
+	readFormerCommunes,
+	readPlaceSources,
+} from "./sources/fr/places";
 import { SuppressedLines } from "./suppressions";
 
 export type RunStatus = "succeeded" | "failed" | "blocked" | "skipped" | "dry_run";
@@ -415,6 +422,11 @@ async function runLocked(
 			);
 		}
 
+		// Former communes (déléguées, associées): structures still filed under their code are
+		// placed in the commune that absorbed them. Optional: without them those few
+		// structures fall back to their postcode.
+		const formerCommunes = await loadFormerCommunes(options, log);
+
 		// 6. Merge, in one transaction.
 		const ctx = {
 			runId,
@@ -425,7 +437,7 @@ async function runLocked(
 		const merged = await sql.begin(async (tx) => {
 			await syncTaxonomy(tx);
 			const merge: Record<string, unknown> = {};
-			merge.structures = await timer.run("resolve places", () => stageSites(tx));
+			merge.structures = await timer.run("resolve places", () => stageSites(tx, formerCommunes));
 			merge.siteNameAccents = await restoreSiteNameAccents(tx);
 			merge.ownNameAccents = await timer.run("own name accents", () =>
 				restoreOwnNameAccentsInSites(tx),
@@ -525,6 +537,19 @@ function requireFile(files: Map<string, SourceFile>, key: string): SourceFile {
 	const file = files.get(key);
 	if (!file) throw new Error(`Missing source file: ${key}`);
 	return file;
+}
+
+async function loadFormerCommunes(options: FrOptions, log: Logger): Promise<Map<string, string>> {
+	try {
+		return formerCommuneTargets(
+			options.sourceDir
+				? await readFormerCommunes(options.sourceDir)
+				: await fetchFormerCommunes(options.geoApiUrl),
+		);
+	} catch (error) {
+		log(`Warning: former communes unavailable, placed by postcode only (${String(error)})`);
+		return new Map();
+	}
 }
 
 async function acquireFiles(

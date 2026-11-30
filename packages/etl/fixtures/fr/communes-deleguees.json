@@ -1,0 +1,14 @@
+[
+	{
+		"nom": "Annecy-le-Vieux",
+		"code": "74011",
+		"type": "commune-deleguee",
+		"chefLieu": "74010"
+	},
+	{
+		"nom": "Ancienne-Commune-Fictive",
+		"code": "69999",
+		"type": "commune-deleguee",
+		"chefLieu": "69029"
+	}
+]

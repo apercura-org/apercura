@@ -3,7 +3,7 @@
 		"title": "Apercura",
 		"description": "L’elenco aperto e lo strumento di prenotazione gratuito per medici, dentisti, ostetriche e infermieri liberi professionisti in Francia.",
 		"proTitle": "La sua pagina esiste già · Apercura",
-		"proDescription": "Una pagina oggettiva per ogni medico, dentista, ostetrica e infermiere libero professionista iscritto in Francia. Trovi la sua e la rivendichi gratis.",
+		"proDescription": "Una pagina oggettiva per ogni medico, dentista, ostetrica e infermiere libero professionista che il registro nazionale collega a un luogo di cura in Francia. Trovi la sua e la rivendichi gratis.",
 		"searchTitle": "Ricerca · Apercura",
 		"galleryTitle": "Galleria dei componenti · Apercura",
 		"homeTitle": "Apercura · L’elenco aperto dei professionisti sanitari"
@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Trovi un professionista sanitario in Francia",
-		"hook": "Ogni medico, dentista, ostetrica e infermiere libero professionista ha già la sua pagina.",
+		"hook": "Ogni medico, dentista, ostetrica e infermiere libero professionista che il registro collega a un luogo di cura ha già la sua pagina.",
 		"figure": "{count, plural, one {# scheda, gratuita per tutti.} many {# di schede, gratuite per tutti.} other {# schede, gratuite per tutti.}}",
 		"quickAccess": "Accesso rapido",
 		"specimen": {
@@ -159,7 +159,7 @@
 		},
 		"registry": {
 			"heading": "Creata a partire dal registro nazionale",
-			"intro": "Ogni pagina parte dal registro pubblico dei professionisti sanitari. Nessuno paga per esservi elencato e nessuno viene escluso.",
+			"intro": "Ogni pagina parte dal registro pubblico dei professionisti sanitari, e nessuno paga per esservi elencato. I medici che il registro non collega ad alcun luogo di cura (sostituti, medici del lavoro, medici fiduciari dell’assicurazione malattia…) non hanno una pagina: per questo l’elenco ne conta meno delle statistiche nazionali.",
 			"doctors": "Medici",
 			"dentists": "Dentisti",
 			"midwives": "Ostetriche",
@@ -214,7 +214,7 @@
 	},
 	"ProPage": {
 		"title": "La sua pagina esiste già.",
-		"lead": "Apercura pubblica una pagina oggettiva per ogni medico, dentista, ostetrica e infermiere libero professionista iscritto in Francia, creata a partire da dati pubblici. Trovi la sua, la rivendichi gratuitamente e la completi.",
+		"lead": "Apercura pubblica una pagina oggettiva per ogni medico, dentista, ostetrica e infermiere libero professionista che il registro nazionale collega a un luogo di cura in Francia, creata a partire da dati pubblici. Trovi la sua, la rivendichi gratuitamente e la completi.",
 		"search": {
 			"label": "Trovare la sua pagina",
 			"field": "Nome o numero RPPS",
@@ -795,14 +795,14 @@
 	},
 	"AboutPage": {
 		"metaTitle": "Informazioni · Apercura",
-		"metaDescription": "Pagine gratuite e oggettive per ogni medico, dentista, ostetrica e infermiere libero professionista in Francia, da open data pubblici.",
+		"metaDescription": "Pagine gratuite e oggettive per ogni medico, dentista, ostetrica e infermiere libero professionista collegato a un luogo di cura in Francia, da open data pubblici.",
 		"title": "Informazioni su Apercura",
 		"lead": "Un elenco aperto dei medici, dentisti, ostetriche e infermieri liberi professionisti in Francia e uno strumento di prenotazione gratuito per chi lo desidera.",
 		"sections": {
 			"what": {
 				"heading": "Che cosa fa Apercura",
 				"body": [
-					"Apercura pubblica una pagina per ogni medico, dentista e ostetrica iscritti in Francia, creata a partire dal registro nazionale dei professionisti sanitari e da altri open data pubblici.",
+					"Apercura pubblica una pagina per ogni medico, dentista, ostetrica e infermiere libero professionista che il registro nazionale dei professionisti sanitari collega a uno studio, un centro sanitario o un ospedale, creata a partire da quel registro e da altri open data pubblici. La pagina dei dati indica chi non ne ha una.",
 					"I pazienti trovano qualsiasi professionista, non solo quelli che pagano una piattaforma. I professionisti possono rivendicare gratuitamente la propria pagina, verificarla e completarla. La prenotazione online gratuita, senza account paziente, aprirà più avanti."
 				]
 			},
@@ -973,6 +973,7 @@
 			"heading": "Quali professionisti hanno una pagina",
 			"body": [
 				"Un professionista ha una pagina pubblica quando il registro lo riporta con almeno un’attività aperta ai pazienti (uno studio, un centro sanitario o un ospedale) a un indirizzo. Le persone senza una sede di esercizio fissa conservano una scheda che possono rivendicare, ma nessuna pagina pubblica.",
+				"Non hanno quindi una pagina pubblica: gli iscritti senza attività dichiarata (perlopiù pensionati), i sostituti e gli altri che il registro non collega ad alcun luogo, e chi lavora solo lontano dai pazienti ricevuti in sede: medicina del lavoro, medicina scolastica, assicurazione malattia, amministrazioni, strutture per anziani o persone con disabilità, teleconsulto, servizio sanitario delle forze armate. Per questo l’elenco conta meno medici delle statistiche della DREES, che includono i sostituti e queste attività.",
 				"Le pagine mostrano solo informazioni oggettive, in un ordine neutro: non ci sono valutazioni, recensioni né posizionamenti a pagamento."
 			]
 		},

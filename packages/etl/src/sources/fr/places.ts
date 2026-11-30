@@ -6,7 +6,12 @@
  * arrondissement its name, unique within the department (`-{insee}` suffix on a
  * collision). A rename keeps the old slug as an alias (308). A commune missing
  * from the source is marked removed, never deleted.
+ *
+ * Former communes (communes déléguées and associées of a merger) are not
+ * places: `etl:fr` reads them on every run to place a structure the registry
+ * still files under one of their codes in the commune that absorbed it.
  */
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { communeSlug, departmentSlug, regionSlug } from "@apercura/core";
@@ -25,6 +30,17 @@ export type GeoCommune = {
 	codeDepartement?: string | null;
 	codeRegion?: string | null;
 	population?: number | null;
+};
+
+/**
+ * A commune déléguée or associée (`/communes_associees_deleguees`): a former
+ * commune merged into `chefLieu`, the current commune that holds it.
+ */
+export type GeoFormerCommune = {
+	nom: string;
+	code: string;
+	type?: string;
+	chefLieu?: string | null;
 };
 
 export type GeoDepartment = { nom: string; code: string; codeRegion?: string | null };
@@ -74,6 +90,45 @@ export async function fetchPlaceSources(geoApiUrl: string): Promise<PlaceSources
 		),
 	]);
 	return { regions, departements, communes, arrondissements };
+}
+
+/** The former communes (déléguées and associées) and the commune that absorbed each. */
+export async function fetchFormerCommunes(geoApiUrl: string): Promise<GeoFormerCommune[]> {
+	const base = geoApiUrl.replace(/\/$/, "");
+	return fetchJson<GeoFormerCommune[]>(
+		`${base}/communes_associees_deleguees?fields=nom,code,type,chefLieu`,
+	);
+}
+
+/** The former communes of `--source-dir`, or none when the file is absent. */
+export async function readFormerCommunes(dir: string): Promise<GeoFormerCommune[]> {
+	const path = join(dir, SOURCE_DIR_FILES.formerCommunes);
+	if (!existsSync(path)) return [];
+	return JSON.parse(await readFile(path, "utf8")) as GeoFormerCommune[];
+}
+
+/**
+ * Former commune code -> code of the commune that absorbed it. A code that is
+ * also its own chef-lieu (the commune déléguée that bears the new commune's
+ * code) is left out: it already resolves as a commune. So is a code the source
+ * gives two different chefs-lieux.
+ */
+export function formerCommuneTargets(list: readonly GeoFormerCommune[]): Map<string, string> {
+	const targets = new Map<string, string>();
+	const conflicting = new Set<string>();
+	for (const former of list) {
+		const code = former.code?.trim();
+		const target = former.chefLieu?.trim();
+		if (!code || !target || code === target || conflicting.has(code)) continue;
+		const known = targets.get(code);
+		if (known && known !== target) {
+			targets.delete(code);
+			conflicting.add(code);
+			continue;
+		}
+		targets.set(code, target);
+	}
+	return targets;
 }
 
 export async function readPlaceSources(dir: string): Promise<PlaceSources> {

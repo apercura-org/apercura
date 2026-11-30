@@ -84,6 +84,8 @@ export const SOURCE_DIR_FILES = {
 	departements: "departements.json",
 	communes: "communes.json",
 	arrondissements: "arrondissements.json",
+	/** Optional: the communes déléguées and associées (`/communes_associees_deleguees`). */
+	formerCommunes: "communes-deleguees.json",
 } as const;
 
 export type AnsFileKey = keyof typeof DEFAULT_ANS_URLS;

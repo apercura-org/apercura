@@ -68,9 +68,15 @@ The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`,
    SQL, as a second line of defense).
 6. **Merge**, set-based, in **one transaction** so that the circuit breakers
    can roll everything back:
-   - places of structures: published commune code, then the arrondissement of
-     a whole Paris/Lyon/Marseille code by postcode, then the only commune of the
-     postcode. The department is always read from `places`;
+   - places of structures: published commune code, then the commune that
+     absorbed a former commune (a commune déléguée or associée, read on every
+     run from geo.api's `/communes_associees_deleguees`, or
+     `communes-deleguees.json` in `--source-dir`; optional), then the
+     arrondissement of a whole Paris/Lyon/Marseille code by postcode, then the
+     only commune of the postcode. The registry keeps former codes for years
+     after a merger (Seynod, Pringy and Annecy-le-Vieux in Annecy), and their
+     postcode is often shared, so without that step their doctors had no
+     public page (#261). The department is always read from `places`;
    - `sites` keyed by the ANS structure id, `practitioners` by RPPS (slug
      `{prenom-nom}-{rpps}` set once at creation), `activities` by a hash of
      (RPPS, structure, mode, role, sector, genre), qualifications replaced per
@@ -198,6 +204,42 @@ department are merged, with all their activities. A practitioner is never
 least one activity of kind `office`, `health_center` or `hospital` at a site
 attached to a commune. People without a fixed place keep a record (they can
 claim it from `/pro`) but no public page.
+
+### Coverage of doctors against DREES (#261)
+
+The home page counts indexable practitioners, so it shows fewer doctors than
+DREES, which counted 242,185 active doctors on 1 January 2026 (237,214 a year
+earlier): every doctor with at least one current activity in France,
+self-employed or salaried, locums included, at any age; without students,
+interns, _docteurs juniors_, volunteers and the armed forces' health service
+only ([field of the tables](https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Lisez-moi%20drees_demographie_des_professionnels_de_sant%C3%A9.pdf)).
+Measured on the `Personne_activite` file of 29/11/2026, doctors only
+(`--professions=10 --offline`, whole country):
+
+| Doctors (`Code profession` 10)                                                                   | Count   |
+| ------------------------------------------------------------------------------------------------ | ------- |
+| Distinct RPPS in the file                                                                        | 401,742 |
+| No activity line at all (retired or not practising): never counted by DREES                      | 164,272 |
+| Civil doctors with a current activity or practice mode (about DREES's field)                     | 249,828 |
+| of which a practice mode but no structure, role or sector (locums, salaried without a workplace) | 18,077  |
+| of which activities, none open to patients at a placed site (below)                              | 19,919  |
+| of which indexable                                                                               | 211,832 |
+| Students and _docteurs juniors_ (category E) indexable, not counted by DREES                     | 3,734   |
+| Armed forces doctors (category M) indexable                                                      | 726     |
+| **Indexable doctors**                                                                            | 216,292 |
+
+The activities closed to patients are those `practiceKindFor` classes as
+`non_clinical`: occupational health (sector SA13, role FON-29), teleconsultation
+companies (SA64), care homes for older or disabled people (SA17, SA16), the
+armed forces' other structures (SA06), the health insurance's medical advisers
+(SA24, FON-19), ministries, school medicine, public health, blood transfusion,
+industry, and the self-employed SAMU regulators at a hospital (FON-32). No
+specialty, sector, role or genre code of the file is unmapped, no line is
+quarantined, and every RPPS gives one practitioner. Before #261, 237 doctors
+whose only public place was filed under a former commune's code were left out
+too (216,097 indexable); 42 remain, at the four merged communes geo.api does
+not list as déléguées (Metz-Tessy, Olonne-sur-Mer, Saint-Géréon, Vallouise) or
+with a postcode alone that several communes share.
 
 Landing pages exist from 1 practitioner, are indexable from 3 and are only
 deindexed below 2. Lyon and Marseille get a city page grouping their
