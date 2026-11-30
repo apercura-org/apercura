@@ -21,6 +21,7 @@ import {
 	fiLocationKind,
 } from "@apercura/core/taxonomy";
 import { USER_AGENT } from "../../lib/files";
+import { groupHospitalUnits } from "./hospitals";
 import { inFinland, tm35finToWgs84 } from "./tm35fin";
 import {
 	emptyResult,
@@ -529,6 +530,7 @@ export function parsePtv(data: Buffer): ParseResult {
 			qualifications,
 		});
 	});
-	result.rows = rows;
+	// A hospital's wards and clinics are one page, the hospital's (`hospitals.ts`).
+	result.rows = groupHospitalUnits(rows, result);
 	return result;
 }

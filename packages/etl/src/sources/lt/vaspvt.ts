@@ -19,7 +19,12 @@ import { join } from "node:path";
 import { isValidLtSourceId } from "@apercura/core";
 import { type LtService, ltKindOfServices } from "@apercura/core/taxonomy";
 import type { LtAddressIndex } from "./address";
-import { isIndividualEnterprise, ltDisplayName, withoutPremises } from "./names";
+import {
+	isIndividualEnterprise,
+	isSchoolOrSportsFacility,
+	ltDisplayName,
+	withoutPremises,
+} from "./names";
 import { readModel, readModelRows } from "./tables";
 import {
 	emptyResult,
@@ -194,6 +199,10 @@ export async function parseVaspvt(dir: string, index: LtAddressIndex): Promise<P
 		const registered = institution?.name ?? licenceNames.get(group.first.institution)?.name;
 		if (!registered) {
 			quarantine(result, group.first.lineNo, "no name", key);
+			continue;
+		}
+		if (isSchoolOrSportsFacility(registered, institution?.legalForm ?? null)) {
+			skip(result, "school or sports facility");
 			continue;
 		}
 		if (!institution) result.counters.namesFromLicence++;

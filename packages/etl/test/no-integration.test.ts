@@ -139,8 +139,8 @@ describe.skipIf(!url)("etl:no on synthetic fixtures, next to France", () => {
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.establishments).toBe(150);
-		expect(totals.atAddress).toBe(149);
+		expect(totals.establishments).toBe(152);
+		expect(totals.atAddress).toBe(151);
 		expect(totals.atPostcode).toBe(1);
 		expect(totals.unlocated).toBe(0);
 		expect(totals.byProfession).toEqual({
@@ -149,20 +149,20 @@ describe.skipIf(!url)("etl:no on synthetic fixtures, next to France", () => {
 			NO_GP: 29,
 			NO_EMERGENCY: 1,
 			NO_SPECIALIST: 29,
-			NO_DENTAL: 30,
+			NO_DENTAL: 32,
 			NO_NURSING_HOME: 29,
 			NO_PHARMACY: 30,
 		});
 		expect(outcome.stats.sources).toMatchObject({
 			brreg: {
-				lines: 160,
-				candidates: 159,
-				rows: 151,
+				lines: 163,
+				candidates: 162,
+				rows: 153,
 				quarantined: 0,
 				skipped: {
 					"sole-proprietorship": 1,
 					"named-after-a-person": 2,
-					"not-a-place-of-care": 2,
+					"not-a-place-of-care": 3,
 					"no-place-of-care-in-name": 1,
 					"winding-up": 1,
 					closed: 1,
@@ -171,7 +171,7 @@ describe.skipIf(!url)("etl:no on synthetic fixtures, next to France", () => {
 			},
 		});
 		expect(outcome.stats.batch).toMatchObject({
-			placement: { address: 149, postcode: 1, municipality: 0, unplaced: 1 },
+			placement: { address: 151, postcode: 1, municipality: 0, unplaced: 1 },
 		});
 		expect(await snapshot("FR")).toEqual(france);
 		const places = async (kind: string) =>
@@ -283,8 +283,8 @@ describe.skipIf(!url)("etl:no on synthetic fixtures, next to France", () => {
 		expect((await listing("tannklinikker", "commune", "3209"))?.n).toBeGreaterThan(0);
 		expect((await listing("apotek", "commune", "5501"))?.indexable).toBe(true);
 		expect(await count("directory.landing_pages WHERE key = 'apotek:no'")).toBe(1);
-		expect(await count("directory.search_docs WHERE country = 'NO'")).toBe(150);
-		expect(await count("directory.practitioner_pages WHERE country = 'NO'")).toBe(150);
+		expect(await count("directory.search_docs WHERE country = 'NO'")).toBe(152);
+		expect(await count("directory.practitioner_pages WHERE country = 'NO'")).toBe(152);
 	});
 
 	it("skips unchanged files, and a forced rerun changes nothing", async () => {

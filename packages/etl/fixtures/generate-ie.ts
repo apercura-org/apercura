@@ -267,6 +267,12 @@ export const PSI_CASES = {
 	manualAlias: "9006",
 	/** A name in capitals, cased. */
 	upperCase: "9007",
+	/** A hospital's pharmacy department: no community pharmacy, left out. */
+	hospitalPharmacy: "9008",
+	/** An HSE hospital pharmacy: left out too. */
+	hsePharmacy: "9009",
+	/** A community pharmacy on a hospital's concourse: kept. */
+	hospitalConcourse: "9010",
 } as const;
 
 export function psiWorkbook({ terms = true }: { terms?: boolean } = {}): Buffer {
@@ -342,6 +348,30 @@ export function psiWorkbook({ terms = true }: { terms?: boolean } = {}): Buffer 
 			["Example Street", "", ""],
 			"Cork",
 			"T12 X908",
+			"Co. Cork",
+		),
+		row(
+			PSI_CASES.hospitalPharmacy,
+			"Pharmacy Department, Example University Hospital",
+			["Example Road", "", ""],
+			"Cork",
+			"T12 X909",
+			"Co. Cork",
+		),
+		row(
+			PSI_CASES.hsePharmacy,
+			"H.S.E. Pharmacy, Example Community Hospital",
+			["Example Road", "", ""],
+			"Galway",
+			"H91 X910",
+			"Co. Galway",
+		),
+		row(
+			PSI_CASES.hospitalConcourse,
+			"Example Late Night Pharmacy",
+			["The Concourse", "Example University Hospital", ""],
+			"Cork",
+			"T12 X911",
 			"Co. Cork",
 		),
 	];

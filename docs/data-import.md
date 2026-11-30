@@ -2108,7 +2108,11 @@ reads it.
   applies: a hospital (a specialist care licence of a regional, central, general,
   local, special or rehabilitation hospital), a family practice (a general
   practice licence), a dental clinic (specialist care whose every service is
-  dental), another specialist provider, then nursing care (nursing hospitals
+  dental, oral and maxillofacial day surgery included, or anaesthesia, `T0289`
+  and `T0266`, which a dental clinic holds to sedate its patients: Tallinna
+  Hambakliinik, Kesklinna Hambakliinik), another specialist provider (a chain
+  of many specialties with dental clinics among its places, such as Meliva,
+  stays one: a provider is one page under one kind), then nursing care (nursing hospitals
   included), midwifery, physiotherapy, psychological treatment and speech
   therapy. A provider whose only licences are ambulance services is not listed
   (`skipped["ambulance only"]`).
@@ -2215,6 +2219,11 @@ scratch directory), offline:
 | Places     | 2,755 sites (341 providers have several), all in their settlement: 2,722 at their address, 33 at their settlement's centre; 1 place left out (unknown settlement), so 1 provider unlisted                                        |
 | Indexable  | 1,986 provider pages; 373 indexable listing pages of 1,138                                                                                                                                                                       |
 | Places     | 15 counties, 78 municipalities, 4,715 settlements (EHAK, 1 November 2026)                                                                                                                                                        |
+
+**Re-measured (files of 30 November 2026, #222).** 27 of 1,518 providers move from specialist
+care to dental clinics (their only other service is anaesthesia or oral and maxillofacial day
+surgery: Tallinna Hambakliinik, Kesklinna Hambakliinik, Kliinik32…). Meliva, a chain of some 50
+specialties whose dental clinics are a few of its 30 places, stays a specialist provider.
 
 ### Local development
 
@@ -2596,17 +2605,31 @@ counts each reason):
 4. its name names **no holding, investment, consulting, property, locum,
    purchasing, IT, building or administrative unit**, nor a bankrupt's estate
    (`not-a-place-of-care`: a health trust registers its purchasing and IT units
-   under hospital codes);
+   under hospital codes); nor, whoever owns it, a **kitchen, canteen or meal
+   service** (`Sentralkjøkkenet`, `Felleskjøkkenet i Seljord kommune`,
+   `Kjøkken og kantine`, `Matservice`: municipalities register them under the
+   nursing home code), an **allocation or service office** (`Tildelingskontor`,
+   `Bestillerkontor`, `Forvaltningsenheten`, `Serviceavdelinga`), a hospital's
+   **patient hotel**, or the **prison health service** (`Fengselshelsetjenesten`,
+   a prison's dental clinic or psychiatric outpatient clinic: inmates only); a
+   dental code's **dental laboratory** (`Tannteknikk`, `Dentallaboratorium`,
+   `Tannproteser`) is no clinic either;
 5. its name is **not a person's practice** (`named-after-a-person`): a word
    naming a profession or a title on its own (`Lege Ola Nordmann AS`,
-   `Dr. Hansen AS`, `Øyelege Kari Nordmann AS`, never a compound such as
+   `Dr. Hansen AS`, `Øyelege Kari Nordmann AS`, `Oralkirurg Kari Nordmann AS`,
+   `Tannlege Kari Nordmann`, misspelt `Tannelge` too; never a compound such as
    `legesenter` or `øyelegekontor`), or the plural first (`Legene Hansen og
-   Berg`, `Tannlegene Nordmann`; `Tannlegene i Sentrum` is a place);
+   Berg`, `Tannlegene Nordmann`, `Tannpleierne Bakke og Nesdal`; `Tannlegene i
+   Sentrum` is a place);
 6. a GP, emergency, specialist or dental practice owned by anyone but a public
    body or a foundation (`KOMM`, `ORGL`, `KF`, `FYLK`, `FKF`, `STAT`, `SF`,
    `SÆR`, `IKS`, `KIRK`, `STI`) **names a place of care** (`legesenter`,
    `legekontor`, `klinikk`, `tannlegesenter`, `tannhelse`, `spesialistsenter`…;
-   `no-place-of-care-in-name`); a pharmacy names an `apotek` (`not-a-pharmacy`).
+   `no-place-of-care-in-name`); a dental practice may also name itself as dental
+   clinics do (`Oris Dental`, `Tannhuset`, `Tannklinik` with one k,
+   `Kjeveortopedi`, `Oralkirurgi`, `Tannmedisin`, `Melodent`, `Hvite smil`;
+   `DENTAL_PLACE`, read for the dental code only); a pharmacy names an `apotek`
+   (`not-a-pharmacy`).
 
 A second establishment of the same kind, name and street in a municipality (a
 practice registered by its company and by its partnership) is the same place:
@@ -2707,6 +2730,13 @@ scratch directory), offline:
 | Indexable | 5,821 establishment pages; 668 indexable listing pages of 1,761                                                                                                                                                                                                                                                                                                                                   |
 | Places    | 15 counties, 357 municipalities                                                                                                                                                                                                                                                                                                                                                                   |
 
+**Re-measured (files of 30 November 2026, #222).** 6,068 establishments kept (5,823 before): 364
+dental clinics named as dental clinics are (`Oris Dental`, `Tannhuset`, `Tannklinik`; Lillehammer
+lists 10 dental units instead of 6), and 119 units are left out: 70 kitchens, canteens and meal
+services, 15 allocation, service and training offices (the emergency network operator among
+them), 27 units of the prison health service and 7 patient hotels. The second run that misses
+them removes their pages, which the 1% breaker blocks: approve it.
+
 ### Local development
 
 ```sh
@@ -2724,7 +2754,8 @@ municipalities of five counties, generated deterministically by
 pharmacy whose address is not in the file, a care-of line, a sole
 proprietorship, a company named after a doctor, a practice named after its
 dentists, a holding company, a practice without a care word, physiotherapy, a
-bankrupt owner, a purchasing unit, a closed nursing home, a unit on Svalbard, and
+bankrupt owner, a purchasing unit, a closed nursing home, a unit on Svalbard, a
+municipal central kitchen, a dental chain's branch and a "Tannhuset" clinic, and
 e-mails and mobile numbers (to check they are never stored), with filler rows
 above the floors. Never commit real rows. `test/no-integration.test.ts` imports
 them next to the French fixtures: France untouched both ways, names, kinds,
@@ -2791,6 +2822,17 @@ upgrade or an affiliate link on Irish pharmacy pages would breach the condition
 
 ### Minimisation and what is left out
 
+- PSI: hospital and hospice **pharmacy departments** are left out
+  (`isHospitalPharmacy`, `skipped["hospital pharmacy"]`; 75 in November 2026):
+  registered as retail pharmacy businesses, they dispense to the hospital's own
+  patients ("Pharmacy Department, Beaumont Hospital", "Department of Pharmacy -
+  University Hospital Limerick", "H.S.E. Pharmacy, St. Camillus Hospital", a
+  trading name naming the hospital, hospice or infirmary). A pharmacy whose name
+  says it is a hospital's department, or whose address line does ("The Galway
+  Clinic, Pharmacy Department"), is one; a community pharmacy that only stands in
+  a hospital ("St. James's Late Night Pharmacy, The Concourse, St. James's
+  Hospital") or in the village of Hospital, Co. Limerick, is kept. The hospital
+  itself has its page from the HSE's layer.
 - PSI: `RPB Owner` (the company owning the pharmacy, at times a sole trader's
   name) is never read; the superintendent pharmacist is not in the extract. A
   trading name is shown as published (one in capitals is cased: 15 in November
@@ -2899,6 +2941,10 @@ addresses naming no town); health centres 798 of 914 in a town, 116 in their
 county at their own point. 1,274 listing pages, 318 indexable. A second run
 skips; a forced one changes nothing.
 
+**Re-measured (files of 30 November 2026, #222).** 75 of the PSI's 2,003 rows are hospital or
+hospice pharmacy departments and are left out (1,928 pharmacies); the second run that misses
+them removes their pages, which the 1% breaker blocks: approve it.
+
 ### Local development
 
 ```sh
@@ -2909,8 +2955,10 @@ ETL_TEST_DATABASE_URL=… bun run --cwd packages/etl test     # includes test/ie
 ```
 
 The fixtures (`packages/etl/fixtures/ie`) are synthetic: made-up facilities in
-each list's exact format (the PSI's two sheets, HIQA's CSV with invented people
-the tests check are never stored, the HSE's GeoJSON with its swapped fields),
+each list's exact format (the PSI's two sheets, with two hospital pharmacy
+departments left out and a pharmacy on a hospital's concourse kept, HIQA's CSV
+with invented people the tests check are never stored, the HSE's GeoJSON with
+its swapped fields),
 with the real counties' and census towns' codes and names but made-up
 rectangular boundaries, and invented Eircodes of the right form.
 
@@ -3013,21 +3061,49 @@ health service:
    market lists: schools, pupil and student welfare and student health care, day
    care, home care and home hospital teams, group homes and housing services,
    social services, offices and customer service points, Kela's points, transport,
-   occupational health, supplies distribution;
+   occupational health, supplies distribution (a university hospital,
+   `yliopistollinen sairaala`, is no school);
 2. else from its name, the most specific first: an emergency clinic (`paivystys`),
    a dental clinic (`hammashoitolat`), a maternity and child health clinic or
    family centre (`neuvolat`), mental health and substance abuse services
    (`mielenterveys-ja-paihdepalvelut`), a laboratory or imaging unit
-   (`laboratoriot-ja-kuvantaminen`), rehabilitation (`kuntoutus`), a hospital, its
-   wards and outpatient clinics as the catalogue describes them one by one
-   (`sairaalat`), a health centre or sote centre (`terveysasemat`);
+   (`laboratoriot-ja-kuvantaminen`, a sampling point `näytteenoton lähipalvelu`
+   included), rehabilitation (`kuntoutus`), a hospital or one of its wards and
+   outpatient clinics (`sairaalat`, grouped below), a health centre or sote centre
+   (`terveysasemat`);
 3. else from the classes of its health services: `P5.5` emergency, `P5.10` dental,
    `P5.2` child health, `P5.4` examinations, `P5.6` specialised care, `P5.7` mental
    health, `P5.13` rehabilitation; never primary care (`P5.1`) alone, which the
    organisers also give home care, social services and supplies distribution.
 
+**One page per hospital** (`groupHospitalUnits`, `src/sources/fi/hospitals.ts`,
+issue #222). The catalogue describes a hospital ward by ward and clinic by
+clinic: Tays Keskussairaala is 117 service locations ("Endokrinologian
+poliklinikka, Tays Keskussairaala", "Kriisiosasto, Tays Keskussairaala"…) and
+none for the hospital itself, so a city's hospital listing was a list of wards
+(Tampere: 142) and the hospital could not be found under its name. Each location
+of the hospital kind is put under the hospital its name names: after a comma or
+a colon (the last such part; a university hospital's abbreviation only as the
+last part, so "Psykoosityöryhmä, Tyks, Salo" stays Tyks's team in Salo), or
+first, in the genitive, when the catalogue names that hospital in the nominative
+elsewhere ("Lapin keskussairaalan äitiyspoliklinikka", "OYSin Dialyysiyksikkö",
+which "Oulun yliopistollinen sairaala (OYS)" names); a ward naming no hospital
+("Kirurgian osasto 2") joins the one hospital at its street address, if exactly
+one is there. One page per hospital name and municipality: the hospital's own
+location when the catalogue has one (its id, address and phone), else, for two
+units or more, the unit with the lowest id at the address most of its units
+share, named after the hospital and without a phone (a ward's number is not the
+hospital's); a lone unit keeps its own name. Every unit's health services are
+the page's. The units grouped have no page of their own
+(`skipped["hospital unit"]`). A page that takes a hospital's name keeps its key,
+so its former URL redirects (308) to the new slug. Known limit: the page of a
+hospital the catalogue does not describe takes a unit's id, so it changes if
+that unit leaves the catalogue; wards and clinics naming no hospital and at no
+hospital's address (health centre wards, municipal geriatric clinics) stay
+pages of the hospital kind.
+
 Left out, counted in `stats.sources.ptv.skipped`: other organisation types, no
-kind, no address, abroad, unpublished. The health services given at a location
+kind, no address, abroad, unpublished, a hospital's units. The health services given at a location
 are its qualifications (`source = 'palvelu'`, the catalogue's words), its
 organiser too (`jarjestaja`). The phone is the first number the catalogue
 publishes: often a county's booking or advice line shared by its health centres,
@@ -3106,6 +3182,15 @@ taken that day (the run quoted in the pull request):
 | Places    | 19 regions (Åland included), 23 wellbeing services counties, Helsinki and Åland, 308 municipalities, every one located                                                                                     |
 | Known gap | of the 2,104 locations whose name says health centre, hospital, dental clinic or neuvola among the catalogue's 38,182, 127 link no health-class service and are not read (some wards of Tyks, for example) |
 
+**Hospitals re-measured (catalogue of 30 November 2026, #222).** 916 locations of the hospital
+kind became 424 hospital pages: 474 wards and clinics are grouped under their hospital (Tampere's
+142 "hospitals" are 9 now, Tays Keskussairaala one page with the 50 health services of its 117
+units), 22 sampling points are laboratories, and the two university hospitals the school filter
+dropped (Kuopion yliopistollinen sairaala, Oulun yliopistollinen sairaala) are listed again, with
+two of OYS's emergency clinics. 3,288 locations in all (3,756 before, -12.5%, within the 15%
+guard). The grouped units are removed by the second run that misses them, which the 1% breaker
+blocks: approve it.
+
 ### Local development
 
 ```sh
@@ -3121,7 +3206,9 @@ around their centres), generated by `packages/etl/fixtures/generate-fi.ts`:
 made-up locations and organisations (ids from `e5e0…`), an e-mail address (to
 check it is never stored), a booking line shared by 40 dental clinics, a location
 without a point, a school, a library, a company's clinic, a location abroad, an
-unpublished one, one in an unknown municipality and one without a name. Never
+unpublished one, one in an unknown municipality and one without a name, three
+units of the central hospital (after a comma, in the genitive, at its address)
+and a hospital described by two units only. Never
 commit real rows. The anchors the end-to-end tests use: Esimerkkilän keskussairaala
 (Tampere, `…0001`), Esimerkkilän yhteispäivystys (`…0002`), Esimerkkilän
 terveysasema 1 (Tampere, `…0100`), Esimerkkilän hammashoitola 1 (Turku, `…0200`),
@@ -3185,17 +3272,32 @@ columns it reads only (`?select(…)`). Nothing tries to get around the limit.
 - The services of an address are the rows of `IstaigosPaslauga` of a live licence
   (`licenzija`) at that address (`veiklos_adresas`), each with its setting in
   `PaslauguNustatymas` (mode, group, level, type) and its name in `Paslauga`.
-- The kind is `ltKindOfServices` (`packages/core/src/taxonomy/lt.ts`), the most specific first:
-  inpatient services (mode `2`) make a hospital (`ligonines`); family medicine a primary care
-  centre (`seimos-medicina`); outpatient medical services at the secondary or tertiary level a
-  medical centre (`medicinos-centrai`); dental or oral care a dental clinic
-  (`odontologijos-klinikos`); then mental health (`psichikos-sveikatos-centrai`), other medical
-  services (medical centre), laboratories (`laboratorijos`), nursing and midwifery (`slauga`),
-  rehabilitation, physiotherapy and massage (`reabilitacija`) and optometrists
-  (`optometrijos-kabinetai`). An address with no current licence, only a suspended one, or only
-  services patients do not visit for care (public health services, ambulance services, a
-  pharmacist's extended practice, tissue banks, biobanks), is left out and counted by reason in
-  `stats.sources.vaspvt.skipped`.
+- The kind is `ltKindOfServices` (`packages/core/src/taxonomy/lt.ts`), once the public health
+  services are set aside (mode `0` with no group: compulsory hygiene, first-aid and addiction
+  training, pest control, whose names must not read as mental health care), the most specific
+  first: acute or specialised inpatient services (mode `2`) make a hospital (`ligonines`), but
+  resuscitation and intensive care alone do not (polyclinics and day surgery clinics hold its
+  first level: Antakalnio poliklinika), nor nursing beds; family medicine a primary care centre
+  (`seimos-medicina`); inpatient supportive treatment, nursing or palliative care nursing care
+  (`slauga`: a nursing hospital, as Estonia lists them); dental or oral care a dental clinic
+  (`odontologijos-klinikos`) when the address's only other medical services at the secondary or
+  tertiary level are those a dental clinic holds (anaesthesia for sedation, maxillofacial
+  surgery; prosthodontics, `Ortopedinė odontologija`, which the register files with the
+  medical services, is dental); outpatient medical services at the secondary or tertiary level
+  a medical centre (`medicinos-centrai`); then mental health (`psichikos-sveikatos-centrai`),
+  other medical services (medical centre), laboratories (`laboratorijos`), nursing and
+  midwifery (`slauga`), rehabilitation, physiotherapy and massage (`reabilitacija`) and
+  optometrists (`optometrijos-kabinetai`). An address with no current licence, only a
+  suspended one, or only services patients do not visit for care (public health services,
+  ambulance services, a pharmacist's extended practice, tissue banks, biobanks), is left out
+  and counted by reason in `stats.sources.vaspvt.skipped`.
+- A school, a kindergarten or a sports facility is left out (`isSchoolOrSportsFacility`,
+  `skipped["school or sports facility"]`): the register licenses the nurse, physiotherapist or
+  doctor it employs for its own pupils or athletes (a kindergarten's nurse, a municipal sports
+  centre's or a pool's kinesiotherapist). Read from the name: a kindergarten or gymnasium
+  (`lopšelis`, `darželis`, `gimnazija`), a budget institution (legal form `950`) named a school
+  (`mokykla`), a sports centre, club or school, a physical culture centre or a pool, unless its
+  name also names care (`Alytaus medicininės reabilitacijos ir sporto centras`).
 - Every licensed service of the address is stored as a qualification (`source = 'paslauga'`, the
   label as published), shown on the page.
 - The name is the institution's (`Istaiga.ja_pavadinimas`), else, for an institution missing from
@@ -3305,6 +3407,14 @@ about 29 seconds, peak RSS 354 MB.
 | Listing pages | 1,807, 533 indexable (9 country, 85 county, 277 municipality, 162 settlement)                                                                                                          |
 | Places        | 10 counties, 60 municipalities, 20,880 settlements (20 without a boundary, so without a point)                                                                                         |
 
+**Kinds re-measured (files of 30 November 2026, #222).** Of 6,886 pages, 491 change: 290 dental
+clinics filed as medical centres become dental clinics; 84 hospitals become primary care centres
+(31, Antakalnio poliklinika among them), nursing care (39: nursing hospitals and primary care
+centres with nursing beds) or medical centres (14: day surgery clinics); 116 are left out (81
+public health bureaus and training providers, 35 schools, kindergartens and sports centres);
+6,770 remain. The second run that misses the pages left out removes them, which the 1% breaker
+blocks: approve it.
+
 ### Local development
 
 ```sh
@@ -3315,7 +3425,9 @@ ETL_TEST_DATABASE_URL=… bun run --cwd packages/etl test     # includes test/lt
 
 The fixtures (`packages/etl/fixtures/lt`) are synthetic: made-up institutions ("Pavyzdys") in the
 register's exact model formats, with invented legal entity codes and seat addresses the tests
-check are never stored, and a few counties, municipalities, elderships and settlements with
+check are never stored, a polyclinic with first-level resuscitation, a dental clinic with
+anaesthesia and prosthodontics, a nursing hospital, a public health bureau, a sports centre and
+a kindergarten (#222), and a few counties, municipalities, elderships and settlements with
 simple boundaries. Never commit real rows.
 
 ## Slovenia

@@ -81,33 +81,86 @@ const isRehabilitation = (name: string) =>
 const isNursing = (name: string) => /slaug|akušerio praktika|paliatyv/.test(lower(name));
 
 /**
- * The kind of a Lithuanian activity address from the services licensed there, the most
- * specific first: inpatient services make a hospital; family medicine a primary care centre;
- * outpatient medical services at the secondary or tertiary level a medical centre; dental and
- * oral care a dental clinic; then mental health, other medical services (imaging, day surgery,
- * dietetics), laboratories, nursing and midwifery, rehabilitation and optometry. Null for an
- * address that patients do not visit for care: public health services alone (hygiene training,
- * pest control), an ambulance service, a pharmacist's extended practice (pharmacies are licensed
- * by another authority, whose list is not open), a tissue bank or a biobank.
+ * Public health services (mode `0`, no group and no type): compulsory hygiene, first-aid and
+ * addiction training, pest control, health impact assessment. A municipality's public health
+ * bureau gives them; no patient visits for care, and their names ("…psichiką veikiančių
+ * medžiagų…") must not read as mental health care.
  */
-export function ltKindOfServices(services: readonly LtService[]): string | null {
+const isPublicHealth = (service: LtService) =>
+	service.mode === "0" && service.group === "" && service.type === "";
+
+/**
+ * Resuscitation and intensive care (`Reanimacija ir intensyvioji terapija I-I`, `Bendroji
+ * intensyvioji priežiūra`): its first level is licensed wherever patients are sedated or
+ * operated on (polyclinics, day surgery and dental clinics), so on its own it makes no hospital.
+ */
+const isIntensiveCare = (name: string) => /reanimacij|intensyvi/.test(lower(name));
+
+/** Inpatient supportive treatment, nursing and palliative care: a nursing hospital's beds. */
+const isInpatientNursing = (name: string) =>
+	/palaikom(?:asis|ojo) gydym|slaug|paliatyv/.test(lower(name));
+
+/**
+ * Dental and oral care: the dental and oral care groups (`2`, `3`), and the dental services the
+ * register files with the medical ones (`Ortopedinė odontologija`, prosthodontics) or names so
+ * (`Dantų techniko praktika`).
+ */
+const isDental = (service: LtService) =>
+	service.group === "2" || service.group === "3" || /odontolog|dantų/.test(lower(service.name));
+
+/**
+ * The medical services a dental clinic holds next to its dental care: anaesthesia (sedation)
+ * and maxillofacial surgery. Beside dental care they make no medical centre.
+ */
+const isDentalCompanion = (name: string) => /anesteziolog|reanimatolog|žandikaul/.test(lower(name));
+
+/**
+ * The kind of a Lithuanian activity address from the services licensed there, once its public
+ * health services are set aside (`isPublicHealth`), the most specific first:
+ *
+ * 1. acute or specialised inpatient services make a hospital; resuscitation and intensive care
+ *    alone do not (polyclinics and day surgery clinics hold it), nor nursing beds (3.);
+ * 2. family medicine makes a primary care centre (one with nursing beds included);
+ * 3. inpatient nursing, supportive treatment or palliative care makes nursing care (a nursing
+ *    hospital, as Estonia lists its nursing hospitals);
+ * 4. dental care makes a dental clinic when its only other medical services at the secondary or
+ *    tertiary level are those a dental clinic holds (`isDentalCompanion`); other outpatient
+ *    medical services at those levels make a medical centre;
+ * 5. then mental health, other medical services (imaging, day surgery, dietetics, an address
+ *    with intensive care only), laboratories, nursing and midwifery, rehabilitation and
+ *    optometry.
+ *
+ * Null for an address that patients do not visit for care: public health services alone
+ * (hygiene training, pest control), an ambulance service, a pharmacist's extended practice
+ * (pharmacies are licensed by another authority, whose list is not open), a tissue bank or a
+ * biobank.
+ */
+export function ltKindOfServices(licensed: readonly LtService[]): string | null {
+	const services = licensed.filter((service) => !isPublicHealth(service));
 	if (services.length === 0) return null;
 	const names = services.map((service) => service.name);
-	if (services.some((service) => service.mode === "2")) return LT_HOSPITAL;
-	if (names.some((name) => lower(name) === "šeimos medicina")) return LT_PRIMARY_CARE;
+	const inpatient = services.filter((service) => service.mode === "2");
 	if (
-		services.some(
-			(service) =>
-				service.mode === "1" &&
-				service.group === "1" &&
-				(service.level === "2" || service.level === "3"),
-		)
+		inpatient.some((service) => !isIntensiveCare(service.name) && !isInpatientNursing(service.name))
 	) {
+		return LT_HOSPITAL;
+	}
+	if (names.some((name) => lower(name) === "šeimos medicina")) return LT_PRIMARY_CARE;
+	if (inpatient.some((service) => isInpatientNursing(service.name))) return LT_NURSING;
+	const dental = services.some(isDental);
+	const secondary = services.filter(
+		(service) =>
+			service.mode === "1" &&
+			service.group === "1" &&
+			(service.level === "2" || service.level === "3") &&
+			!isDental(service),
+	);
+	if (dental && secondary.every((service) => isDentalCompanion(service.name))) return LT_DENTAL;
+	if (secondary.length > 0) return LT_SPECIALIST;
+	if (names.some(isMentalHealth)) return LT_MENTAL_HEALTH;
+	if (services.some((service) => service.group === "1") || inpatient.length > 0) {
 		return LT_SPECIALIST;
 	}
-	if (services.some((service) => service.group === "2" || service.group === "3")) return LT_DENTAL;
-	if (names.some(isMentalHealth)) return LT_MENTAL_HEALTH;
-	if (services.some((service) => service.group === "1")) return LT_SPECIALIST;
 	if (names.some(isLaboratory)) return LT_LABORATORY;
 	if (
 		services.some((service) => service.mode === "3" && service.type === "4") ||

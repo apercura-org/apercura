@@ -355,6 +355,19 @@ export const LT_SERVICE_ROWS: [string, string, string, string, string, string, s
 	["10", "3", "95", "", "0", "", "Optometrininko praktika"],
 	["11", "0", "99", "", "0", "", "privalomasis higienos įgūdžių mokymas"],
 	["12", "1", "42", "1", "2", "", "Dermatovenerologija"],
+	["13", "2", "61", "", "2", "", "Reanimacija ir intensyvioji terapija I-II (suaugusiųjų)"],
+	["14", "1", "43", "1", "2", "", "Anesteziologija ir reanimatologija"],
+	["15", "1", "44", "1", "2", "", "Ortopedinė odontologija"],
+	[
+		"16",
+		"0",
+		"98",
+		"",
+		"0",
+		"",
+		"privalomasis mokymas apie alkoholio, narkotinių ir psichotropinių ar kitų psichiką veikiančių medžiagų vartojimo poveikį žmogaus sveikatai",
+	],
+	["17", "2", "62", "", "1", "", "Palaikomasis gydymas ir slauga"],
 ];
 
 /** An institution of the fixtures and its activity addresses. */
@@ -535,6 +548,87 @@ export const LT_ANCHORS: LtCase[] = [
 	},
 ];
 
+/**
+ * The cases of the kinds read from services and names (#222), after the fillers so that the
+ * other rows keep their ids.
+ */
+export const LT_KIND_CASES: LtCase[] = [
+	{
+		// A polyclinic: family medicine, specialists and first-level resuscitation, no hospital.
+		id: 9013,
+		name: "Viešoji įstaiga Pavyzdžio poliklinika",
+		licenceName: "VšĮ Pavyzdžio poliklinika",
+		legalForm: "150",
+		licence: "current",
+		addresses: [
+			{
+				code: "90000014",
+				text: "Vilniaus apskr. Vilniaus miesto sav. Vilniaus m. Poliklinikos g. 14",
+				services: ["1", "2", "13"],
+			},
+		],
+	},
+	{
+		// A dental clinic with anaesthesia and prosthodontics, filed with medical services.
+		id: 9014,
+		name: "UAB „Pavyzdžio dantų klinika“",
+		licenceName: "UAB „Pavyzdžio dantų klinika“",
+		legalForm: "310",
+		licence: "current",
+		addresses: [
+			{
+				code: "90000015",
+				text: "Kauno m. sav., Kauno m., Dantų g. 15",
+				services: ["3", "4", "14", "15"],
+			},
+		],
+	},
+	{
+		// A nursing hospital: supportive treatment and nursing beds, an outpatient cardiologist.
+		id: 9015,
+		name: "VšĮ Pavyzdžio palaikomojo gydymo ir slaugos ligoninė",
+		licenceName: "VšĮ Pavyzdžio palaikomojo gydymo ir slaugos ligoninė",
+		legalForm: "150",
+		licence: "current",
+		addresses: [
+			{ code: "90000016", text: "Kauno m. sav., Kauno m., Slaugos g. 16", services: ["17", "2"] },
+		],
+	},
+	{
+		// A public health bureau: compulsory training only, left out.
+		id: 9016,
+		name: "Pavyzdžio miesto savivaldybės visuomenės sveikatos biuras",
+		licenceName: "Pavyzdžio miesto savivaldybės visuomenės sveikatos biuras",
+		legalForm: "950",
+		licence: "current",
+		addresses: [
+			{ code: "90000017", text: "Kauno m. sav., Kauno m., Biuro g. 17", services: ["11", "16"] },
+		],
+	},
+	{
+		// A municipal sports centre's kinesiotherapist, for its athletes: left out.
+		id: 9017,
+		name: "Pavyzdžio rajono sporto centras",
+		licenceName: "Pavyzdžio rajono sporto centras",
+		legalForm: "950",
+		licence: "current",
+		addresses: [
+			{ code: "90000018", text: "Kauno m. sav., Kauno m., Sporto g. 18", services: ["7"] },
+		],
+	},
+	{
+		// A kindergarten's nurse, for its children: left out.
+		id: 9018,
+		name: "Pavyzdžio lopšelis-darželis „Pavyzdukas“",
+		licenceName: "Pavyzdžio lopšelis-darželis „Pavyzdukas“",
+		legalForm: "950",
+		licence: "current",
+		addresses: [
+			{ code: "90000019", text: "Kauno m. sav., Kauno m., Darželio g. 19", services: ["6"] },
+		],
+	},
+];
+
 /** The kinds the fillers cycle through (service setting ids). */
 const FILLER_SERVICES = [["3"], ["2", "12"], ["6"], ["1"], ["7"], ["8"], ["3", "4"], ["9"]];
 const FILLER_TOWNS = [
@@ -570,7 +664,7 @@ export type LtFixtureSet = {
 };
 
 export const LT_INSTITUTIONS: LtFixtureSet = {
-	cases: [...LT_ANCHORS, ...ltFillers(330)],
+	cases: [...LT_ANCHORS, ...ltFillers(330), ...LT_KIND_CASES],
 	pastAddresses: 700,
 };
 

@@ -33,7 +33,7 @@ import {
 	townName,
 } from "./names";
 import { townAliases } from "./places";
-import { parsePsi, psiCorrectAt, psiStreet } from "./psi";
+import { isHospitalPharmacy, parsePsi, psiCorrectAt, psiStreet } from "./psi";
 import type { IeFacility } from "./types";
 
 describe("Irish names", () => {
@@ -122,6 +122,48 @@ describe("the PSI's register", () => {
 		const upper = result.rows.find((row) => row.nationalId === PSI_CASES.upperCase);
 		expect(upper).toMatchObject({ name: "Sample Chemist", street: "1 Example Square" });
 		expect(result.counters.namesCased).toBe(1);
+	});
+
+	it("leaves out hospital pharmacy departments, never a shop in a hospital", async () => {
+		const result = await parsePsi(psiWorkbook());
+		const ids = result.rows.map((row) => row.nationalId);
+		expect(ids).not.toContain(PSI_CASES.hospitalPharmacy);
+		expect(ids).not.toContain(PSI_CASES.hsePharmacy);
+		expect(ids).toContain(PSI_CASES.hospitalConcourse);
+		expect(result.skipped["hospital pharmacy"]).toBe(2);
+	});
+
+	it("tells a hospital's pharmacy from a community pharmacy", () => {
+		expect(
+			isHospitalPharmacy("Pharmacy Department, Beaumont Hospital", ["Beaumont Road"], "Beaumont"),
+		).toBe(true);
+		expect(
+			isHospitalPharmacy("Department of Pharmacy - University Hospital Limerick", [], "Dooradoyle"),
+		).toBe(true);
+		expect(
+			isHospitalPharmacy("The Galway Clinic", ["Pharmacy Department", "Doughiska"], "Galway City"),
+		).toBe(true);
+		expect(isHospitalPharmacy("H.S.E. Pharmacy", ["St. Stephen's Hospital"], "Glanmire")).toBe(
+			true,
+		);
+		expect(isHospitalPharmacy("Clontarf Hospital Pharmacy", ["Castle Avenue"], "Clontarf")).toBe(
+			true,
+		);
+		expect(isHospitalPharmacy("Pharmacy Department, St. Francis Hospice", [], "Raheny")).toBe(true);
+		expect(
+			isHospitalPharmacy(
+				"St. James's Late Night Pharmacy",
+				["The Concourse", "St. James's Hospital"],
+				"James's Street",
+			),
+		).toBe(false);
+		expect(isHospitalPharmacy("Hospital Allcare Pharmacy", ["Main Street"], "Hospital")).toBe(
+			false,
+		);
+		expect(isHospitalPharmacy("Cedar Pharmacy", ["The Cedar Clinic"], "Portlaoise")).toBe(false);
+		expect(isHospitalPharmacy("McCabes Pharmacy", ["Bray Primary Care Centre"], "Bray")).toBe(
+			false,
+		);
 	});
 
 	it("leaves the list out when its terms changed", async () => {

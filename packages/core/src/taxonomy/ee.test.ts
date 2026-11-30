@@ -55,6 +55,17 @@ describe("the Estonian taxonomy", () => {
 		expect(eeProviderKind([licence("31", ["T0296"])])).toBe(EE_SPEECH_THERAPY);
 	});
 
+	it("files a dental clinic licensed for anaesthesia as dental", () => {
+		// Tallinna Hambakliinik: dental care, oral surgery, orthodontics and anaesthesia.
+		expect(eeProviderKind([licence("1", ["T0003", "T0082", "T0289", "T0292"])])).toBe(EE_DENTAL);
+		expect(eeProviderKind([licence("1", ["T0003"]), licence("1", ["T0289"])])).toBe(EE_DENTAL);
+		// Oral and maxillofacial day surgery is dental too.
+		expect(eeProviderKind([licence("1", ["T0003", "T0203", "T0206"])])).toBe(EE_DENTAL);
+		// Anaesthesia alone, or next to another specialty, is specialist care.
+		expect(eeProviderKind([licence("1", ["T0289"])])).toBe(EE_SPECIALIST);
+		expect(eeProviderKind([licence("1", ["T0003", "T0289", "T0077"])])).toBe(EE_SPECIALIST);
+	});
+
 	it("lists no ambulance service", () => {
 		expect(eeProviderKind([licence("3", ["T0014"])])).toBeNull();
 		expect(eeProviderKind([])).toBeNull();

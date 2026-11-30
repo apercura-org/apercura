@@ -5,9 +5,11 @@ import {
 	municipalitiesGeojson,
 	ptvSnapshot,
 } from "../../../fixtures/generate-fi";
+import { groupHospitalUnits, hospitalOf } from "./hospitals";
 import { buildFiPlaceRows, parseFiPlaces } from "./places";
 import { isHealthClass, parsePtv, postOfficeName, serviceClassCode } from "./ptv";
 import { inFinland, tm35finToWgs84, wgs84ToTm35fin } from "./tm35fin";
+import { emptyResult, type FiLocation } from "./types";
 
 const correspondence = (target: string, rows: [string, string, string, string][]) =>
 	Buffer.from(
@@ -67,6 +69,7 @@ describe("the Finnish Service Catalogue", () => {
 			"organisation:Company": 1,
 			abroad: 1,
 			unpublished: 1,
+			"hospital unit": 4,
 		});
 		expect(result.quarantined).toEqual([
 			{ lineNo: FI_LOCATIONS.locations.length, reason: "name", sample: fixtureKey(3, 906) },
@@ -90,6 +93,20 @@ describe("the Finnish Service Catalogue", () => {
 			{ source: "palvelu", code: fixtureKey(1, 11), label: "Laboratoriopalvelut" },
 			{ source: "jarjestaja", code: fixtureKey(2, 3), label: "Esimerkkilän sairaanhoitopiiri" },
 		]);
+		// The hospital's wards and clinics are its page, not pages of their own.
+		for (const index of [8, 9, 10, 12]) {
+			expect(
+				result.rows.some((row) => row.nationalId === fixtureKey(3, index)),
+				String(index),
+			).toBe(false);
+		}
+		// A hospital described by its units only: one page, named after it, without a ward's phone.
+		expect(result.rows.find((row) => row.nationalId === fixtureKey(3, 11))).toMatchObject({
+			professionCode: "FI_HOSPITAL",
+			name: "Esimerkkilän yliopistollinen sairaala",
+			street: "Esimerkkisairaalankatu 2",
+			phone: null,
+		});
 		// No e-mail address is ever read.
 		expect(JSON.stringify(result.rows)).not.toContain("example.test");
 		// A name that says nothing: its specialised care tells a hospital's unit.
@@ -111,6 +128,87 @@ describe("the Finnish Service Catalogue", () => {
 
 	it("refuses a file that is not a snapshot", () => {
 		expect(() => parsePtv(Buffer.from("{}"))).toThrow(/apercura-ptv-snapshot/);
+	});
+});
+
+describe("the catalogue's hospitals", () => {
+	it("reads the hospital a ward or a clinic names", () => {
+		expect(hospitalOf("Lapin keskussairaala")).toEqual({
+			hospital: "Lapin keskussairaala",
+			itself: true,
+		});
+		expect(hospitalOf("Kirurgian osasto 3ABD, Ahveniston sairaala")).toEqual({
+			hospital: "Ahveniston sairaala",
+			itself: false,
+		});
+		expect(
+			hospitalOf("Tyks Orto poliklinikka, Tyks Orto Kirurginen sairaala, Turku")?.hospital,
+		).toBe("Tyks Orto Kirurginen sairaala");
+		expect(hospitalOf("Endokrinologian poliklinikka, Tays Keskussairaala")?.hospital).toBe(
+			"Tays Keskussairaala",
+		);
+		expect(hospitalOf("Seksitautien poliklinikka, Tyks")?.hospital).toBe("Tyks");
+		expect(hospitalOf("OYSin Dialyysiyksikkö")?.hospital).toBe("OYS");
+		// In the genitive, only a hospital the catalogue names in the nominative.
+		const known = new Set(["lapin keskussairaala"]);
+		expect(hospitalOf("Lapin keskussairaalan äitiyspoliklinikka", known)?.hospital).toBe(
+			"Lapin keskussairaala",
+		);
+		expect(hospitalOf("Uuden lastensairaalan magneetti", known)).toBeNull();
+		// A hospital's team in another town, a day ward, a ward naming no hospital: none.
+		expect(hospitalOf("Psykoosityöryhmä, Tyks, Salo")).toBeNull();
+		expect(hospitalOf("Operatiivinen päiväsairaala 2N", known)).toBeNull();
+		expect(hospitalOf("Kirurgian osasto 2")).toBeNull();
+	});
+
+	it("makes one page of a hospital and its units", () => {
+		const location = (id: string, name: string, street: string, phone: string | null = null) =>
+			({
+				source: "ptv",
+				lineNo: Number.parseInt(id, 16),
+				nationalId: id.padStart(32, "0"),
+				professionCode: "FI_HOSPITAL",
+				name,
+				street,
+				postcode: "33520",
+				city: "Tampere",
+				municipality: "837",
+				longitude: 23.8,
+				latitude: 61.5,
+				phone,
+				qualifications: [
+					{ source: "palvelu", code: `s${id}`, label: `Palvelu ${id}` },
+					{ source: "jarjestaja", code: "org", label: "Pirkanmaan hyvinvointialue" },
+				],
+			}) satisfies FiLocation;
+		const result = emptyResult("ptv");
+		const rows = groupHospitalUnits(
+			[
+				location("3", "Kriisiosasto, Tays Keskussairaala", "Arkkiatrinkuja 1", "+358331165000"),
+				location("2", "Endokrinologian poliklinikka, Tays Keskussairaala", "Elämänaukio 2"),
+				location("4", "Neurologian poliklinikka, Tays Keskussairaala", "Elämänaukio 2"),
+				location("5", "Teho-osasto", "Elämänaukio 2"),
+				location("6", "Lapin keskussairaala", "Ounasrinteentie 22", "+358163281"),
+				location("7", "Lapin keskussairaalan kirurgian poliklinikka", "Ounasrinteentie 22"),
+				location("8", "Seksitautien poliklinikka", "Hatanpäänkatu 3"),
+			],
+			result,
+		);
+		expect(rows.map((row) => [row.nationalId.replace(/^0+/, ""), row.name, row.phone])).toEqual([
+			// No location for Tays itself: its unit with the lowest id where most of them are.
+			["2", "Tays Keskussairaala", null],
+			["6", "Lapin keskussairaala", "+358163281"],
+			["8", "Seksitautien poliklinikka", null],
+		]);
+		expect(rows[0]?.qualifications.map((item) => item.label)).toEqual([
+			"Palvelu 2",
+			"Palvelu 3",
+			"Palvelu 4",
+			"Palvelu 5",
+			"Pirkanmaan hyvinvointialue",
+		]);
+		expect(rows[0]?.street).toBe("Elämänaukio 2");
+		expect(result.skipped).toEqual({ "hospital unit": 4 });
 	});
 });
 

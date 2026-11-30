@@ -10,7 +10,7 @@
  * numbers are in a range of their own, and rows the import must never list are there on purpose
  * (a sole proprietorship named after its owner, a company named after a doctor, a holding
  * company, an owner in bankruptcy, a closed establishment, a purchasing unit of a health trust, a
- * unit on Svalbard, physiotherapy), with e-mails, mobile numbers and care-of lines the tests check
+ * unit on Svalbard, physiotherapy, a municipal kitchen), with e-mails, mobile numbers and care-of lines the tests check
  * are never stored. Never commit real rows. Deterministic: the same files on every run. Run with
  * `bun run --cwd packages/etl fixtures:no`.
  *
@@ -298,7 +298,7 @@ const INDUSTRY: Readonly<Record<string, string>> = {
 };
 
 /** The fixture's organisation numbers, in order. */
-const FIXTURE_IDS = orgNumbers(91_000_000, 35);
+const FIXTURE_IDS = orgNumbers(91_000_000, 40);
 const fixtureId = (index: number) => FIXTURE_IDS[index] ?? "";
 const UUS_ULLEVAL = fixtureId(0);
 const UUS = fixtureId(1);
@@ -335,6 +335,11 @@ const CLOSED = fixtureId(31);
 const SVALBARD = fixtureId(32);
 const PARTNERS = fixtureId(33);
 const PARTNERS_DA = fixtureId(34);
+const KITCHEN = fixtureId(35);
+const DENTAL_CHAIN = fixtureId(36);
+const DENTAL_CHAIN_AS = fixtureId(37);
+const TANNHUSET = fixtureId(38);
+const TANNHUSET_AS = fixtureId(39);
 
 /** The pages the tests look for, and the rows they must never find. */
 export const NO_KEYS = {
@@ -358,6 +363,9 @@ export const NO_KEYS = {
 	closed: CLOSED,
 	svalbard: SVALBARD,
 	partners: PARTNERS,
+	kitchen: KITCHEN,
+	dentalChain: DENTAL_CHAIN,
+	tannhuset: TANNHUSET,
 } as const;
 
 const place = (municipality: string) => {
@@ -588,6 +596,38 @@ export const NO_ESTABLISHMENTS: NoFixtureEstablishment[] = [
 		"BERGEN",
 		PARTNERS_DA,
 	),
+	// A municipality's central kitchen, registered under the nursing home code: no place of care.
+	est(
+		KITCHEN,
+		"EKSEMPEL KOMMUNE SENTRALKJØKKEN",
+		"87.102",
+		"4601",
+		["Eksempelveien 30"],
+		"5003",
+		"BERGEN",
+		KOMMUNE_BERGEN,
+	),
+	// A dental chain's branch and a clinic named "Tannhuset": dental clinics, kept.
+	est(
+		DENTAL_CHAIN,
+		"EKSEMPEL DENTAL AS AVD 171 JESSHEIM",
+		"86.230",
+		"3209",
+		["Eksempelvegen 31"],
+		"2050",
+		"JESSHEIM",
+		DENTAL_CHAIN_AS,
+	),
+	est(
+		TANNHUSET,
+		"TANNHUSET EKSEMPEL AS",
+		"86.230",
+		"3209",
+		["Eksempelvegen 32"],
+		"2050",
+		"JESSHEIM",
+		TANNHUSET_AS,
+	),
 ];
 
 export const NO_ENTITIES: NoFixtureEntity[] = [
@@ -606,6 +646,8 @@ export const NO_ENTITIES: NoFixtureEntity[] = [
 	{ id: MEDICAL_AS, name: "EKSEMPEL MEDICAL AS", form: "AS" },
 	{ id: KONKURS_AS, name: "EKSEMPEL PRIVATSYKEHUS AS", form: "AS", bankrupt: true },
 	{ id: PARTNERS_DA, name: "TANNLEGENE EKSEMPELSEN OG PRØVE DA", form: "DA" },
+	{ id: DENTAL_CHAIN_AS, name: "EKSEMPEL DENTAL AS", form: "AS" },
+	{ id: TANNHUSET_AS, name: "TANNHUSET EKSEMPEL AS", form: "AS" },
 ];
 
 /** Fillers: places of care of every kind across the municipalities, for the guards' floors. */

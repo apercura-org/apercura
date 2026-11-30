@@ -380,7 +380,12 @@
 			"channelIds": [
 				"e5e00003-0000-4000-8000-000000000001",
 				"e5e00003-0000-4000-8000-000000000002",
-				"e5e00003-0000-4000-8000-000000000007"
+				"e5e00003-0000-4000-8000-000000000007",
+				"e5e00003-0000-4000-8000-000000000008",
+				"e5e00003-0000-4000-8000-000000000009",
+				"e5e00003-0000-4000-8000-000000000010",
+				"e5e00003-0000-4000-8000-000000000011",
+				"e5e00003-0000-4000-8000-000000000012"
 			]
 		},
 		{
@@ -420,7 +425,12 @@
 			],
 			"classes": ["P5.4"],
 			"generalDescriptionId": null,
-			"channelIds": ["e5e00003-0000-4000-8000-000000000001", "e5e00003-0000-4000-8000-000000000005"]
+			"channelIds": [
+				"e5e00003-0000-4000-8000-000000000001",
+				"e5e00003-0000-4000-8000-000000000005",
+				"e5e00003-0000-4000-8000-000000000009",
+				"e5e00003-0000-4000-8000-000000000012"
+			]
 		},
 		{
 			"id": "e5e00001-0000-4000-8000-000000000012",
@@ -890,6 +900,282 @@
 				{
 					"id": "e5e00001-0000-4000-8000-000000000013",
 					"name": "Kirjastopalvelut"
+				}
+			],
+			"publishingStatus": "Published"
+		},
+		{
+			"id": "e5e00003-0000-4000-8000-000000000008",
+			"organizationId": "e5e00002-0000-4000-8000-000000000003",
+			"names": [
+				{
+					"language": "fi",
+					"value": "Kirurgian osasto 1, Esimerkkilän keskussairaala",
+					"type": "Name"
+				}
+			],
+			"addresses": [
+				{
+					"type": "Location",
+					"subType": "Single",
+					"country": "FI",
+					"streetAddress": {
+						"street": [
+							{
+								"language": "fi",
+								"value": "Esimerkkisairaalantie"
+							}
+						],
+						"streetNumber": "1",
+						"postalCode": "33520",
+						"postOffice": [
+							{
+								"language": "fi",
+								"value": "TAMPERE"
+							}
+						],
+						"municipality": {
+							"code": "837",
+							"name": []
+						},
+						"latitude": "6823606.869",
+						"longitude": "328201.255",
+						"coordinateState": "Ok"
+					}
+				}
+			],
+			"phoneNumbers": [
+				{
+					"type": "Phone",
+					"prefixNumber": null,
+					"number": "+358 3 990 0008",
+					"isFinnishServiceNumber": false,
+					"serviceChargeType": "Chargeable",
+					"language": "fi"
+				}
+			],
+			"emails": [],
+			"services": [
+				{
+					"id": "e5e00001-0000-4000-8000-000000000008",
+					"name": "Erikoissairaanhoidon poliklinikka"
+				}
+			],
+			"publishingStatus": "Published"
+		},
+		{
+			"id": "e5e00003-0000-4000-8000-000000000009",
+			"organizationId": "e5e00002-0000-4000-8000-000000000003",
+			"names": [
+				{
+					"language": "fi",
+					"value": "Esimerkkilän keskussairaalan sisätautien poliklinikka",
+					"type": "Name"
+				}
+			],
+			"addresses": [
+				{
+					"type": "Location",
+					"subType": "Single",
+					"country": "FI",
+					"streetAddress": {
+						"street": [
+							{
+								"language": "fi",
+								"value": "Esimerkkisairaalantie"
+							}
+						],
+						"streetNumber": "1",
+						"postalCode": "33520",
+						"postOffice": [
+							{
+								"language": "fi",
+								"value": "TAMPERE"
+							}
+						],
+						"municipality": {
+							"code": "837",
+							"name": []
+						},
+						"latitude": "6823606.869",
+						"longitude": "328201.255",
+						"coordinateState": "Ok"
+					}
+				}
+			],
+			"phoneNumbers": [],
+			"emails": [],
+			"services": [
+				{
+					"id": "e5e00001-0000-4000-8000-000000000008",
+					"name": "Erikoissairaanhoidon poliklinikka"
+				},
+				{
+					"id": "e5e00001-0000-4000-8000-000000000011",
+					"name": "Laboratoriopalvelut"
+				}
+			],
+			"publishingStatus": "Published"
+		},
+		{
+			"id": "e5e00003-0000-4000-8000-000000000010",
+			"organizationId": "e5e00002-0000-4000-8000-000000000003",
+			"names": [
+				{
+					"language": "fi",
+					"value": "Kirurgian osasto 2",
+					"type": "Name"
+				}
+			],
+			"addresses": [
+				{
+					"type": "Location",
+					"subType": "Single",
+					"country": "FI",
+					"streetAddress": {
+						"street": [
+							{
+								"language": "fi",
+								"value": "Esimerkkisairaalantie"
+							}
+						],
+						"streetNumber": "1",
+						"postalCode": "33520",
+						"postOffice": [
+							{
+								"language": "fi",
+								"value": "TAMPERE"
+							}
+						],
+						"municipality": {
+							"code": "837",
+							"name": []
+						},
+						"latitude": "6823606.869",
+						"longitude": "328201.255",
+						"coordinateState": "Ok"
+					}
+				}
+			],
+			"phoneNumbers": [],
+			"emails": [],
+			"services": [
+				{
+					"id": "e5e00001-0000-4000-8000-000000000008",
+					"name": "Erikoissairaanhoidon poliklinikka"
+				}
+			],
+			"publishingStatus": "Published"
+		},
+		{
+			"id": "e5e00003-0000-4000-8000-000000000011",
+			"organizationId": "e5e00002-0000-4000-8000-000000000003",
+			"names": [
+				{
+					"language": "fi",
+					"value": "Silmätautien poliklinikka, Esimerkkilän yliopistollinen sairaala",
+					"type": "Name"
+				}
+			],
+			"addresses": [
+				{
+					"type": "Location",
+					"subType": "Single",
+					"country": "FI",
+					"streetAddress": {
+						"street": [
+							{
+								"language": "fi",
+								"value": "Esimerkkisairaalankatu"
+							}
+						],
+						"streetNumber": "2",
+						"postalCode": "90220",
+						"postOffice": [
+							{
+								"language": "fi",
+								"value": "OULU"
+							}
+						],
+						"municipality": {
+							"code": "564",
+							"name": []
+						},
+						"latitude": "7211012.305",
+						"longitude": "427807.024",
+						"coordinateState": "Ok"
+					}
+				}
+			],
+			"phoneNumbers": [
+				{
+					"type": "Phone",
+					"prefixNumber": null,
+					"number": "+358 8 990 0011",
+					"isFinnishServiceNumber": false,
+					"serviceChargeType": "Chargeable",
+					"language": "fi"
+				}
+			],
+			"emails": [],
+			"services": [
+				{
+					"id": "e5e00001-0000-4000-8000-000000000008",
+					"name": "Erikoissairaanhoidon poliklinikka"
+				}
+			],
+			"publishingStatus": "Published"
+		},
+		{
+			"id": "e5e00003-0000-4000-8000-000000000012",
+			"organizationId": "e5e00002-0000-4000-8000-000000000003",
+			"names": [
+				{
+					"language": "fi",
+					"value": "Korvatautien osasto, Esimerkkilän yliopistollinen sairaala",
+					"type": "Name"
+				}
+			],
+			"addresses": [
+				{
+					"type": "Location",
+					"subType": "Single",
+					"country": "FI",
+					"streetAddress": {
+						"street": [
+							{
+								"language": "fi",
+								"value": "Esimerkkisairaalankatu"
+							}
+						],
+						"streetNumber": "2",
+						"postalCode": "90220",
+						"postOffice": [
+							{
+								"language": "fi",
+								"value": "OULU"
+							}
+						],
+						"municipality": {
+							"code": "564",
+							"name": []
+						},
+						"latitude": "7211012.305",
+						"longitude": "427807.024",
+						"coordinateState": "Ok"
+					}
+				}
+			],
+			"phoneNumbers": [],
+			"emails": [],
+			"services": [
+				{
+					"id": "e5e00001-0000-4000-8000-000000000008",
+					"name": "Erikoissairaanhoidon poliklinikka"
+				},
+				{
+					"id": "e5e00001-0000-4000-8000-000000000011",
+					"name": "Laboratoriopalvelut"
 				}
 			],
 			"publishingStatus": "Published"

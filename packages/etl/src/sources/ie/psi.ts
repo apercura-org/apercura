@@ -8,6 +8,13 @@
  * Eircode (printed only) and the county. Never read: the `RPB Owner` column (the company owning
  * the business, sometimes a sole trader's own name). The terms sheet must still carry the
  * conditions the import relies on, or the list is left out of the run ("terms changed").
+ *
+ * The register also holds the pharmacy departments of hospitals and hospices ("Pharmacy
+ * Department, Beaumont Hospital", "H.S.E. Pharmacy, St. Camillus Hospital"): registered as retail
+ * pharmacy businesses, they dispense to the hospital's own patients and are no community pharmacy
+ * a patient walks into. They are left out (`skipped["hospital pharmacy"]`, `isHospitalPharmacy`);
+ * a community pharmacy that only stands in a hospital ("St. James's Late Night Pharmacy, The
+ * Concourse, St. James's Hospital") or in the village of Hospital, Co. Limerick, is kept.
  */
 import { IE_ID_SCHEMES, normalizeEircode } from "@apercura/core";
 import { ieCountyOfName } from "@apercura/core/country";
@@ -79,6 +86,32 @@ export async function checkPsiTerms(data: Buffer): Promise<void> {
 	}
 }
 
+/** A hospital's pharmacy department named as such, in the name or an address line. */
+const PHARMACY_DEPARTMENT = /\bpharmacy\s+department\b|\bdepartment\s+of\s+pharmacy\b/i;
+
+/** The HSE's own pharmacies, which serve its hospitals (`H.S.E. Pharmacy - St. Finbarr's Hospital`). */
+const HSE_PHARMACY = /^h\.?\s?s\.?\s?e\.?\s+pharmacy\b/i;
+
+/** A hospital, a hospice or an infirmary named in a pharmacy's own name. */
+const HOSPITAL_WORD = /\b(?:hospitals?|hospice|infirmary)\b/i;
+
+/**
+ * True when a registered pharmacy is a hospital's or a hospice's own (its pharmacy department,
+ * an HSE hospital pharmacy, or a trading name that names the hospital), not a community pharmacy.
+ * The word "Hospital" is not counted when it is the pharmacy's town (Hospital, Co. Limerick); an
+ * address line that names a hospital alone is not enough (a shop on a hospital's concourse).
+ */
+export function isHospitalPharmacy(
+	name: string,
+	streets: readonly string[],
+	town: string,
+): boolean {
+	if ([name, ...streets].some((text) => PHARMACY_DEPARTMENT.test(text))) return true;
+	if (HSE_PHARMACY.test(name.trim())) return true;
+	const own = townKey(town) === "hospital" ? name.replace(/\bhospital\b/gi, " ") : name;
+	return HOSPITAL_WORD.test(own);
+}
+
 /** Street lines joined with ", ", without a line that is the town (`Main Street, Lusk` → `Main Street`). */
 export function psiStreet(parts: readonly string[], town: string): string | null {
 	const key = townKey(town);
@@ -131,15 +164,19 @@ export async function parsePsi(data: Buffer): Promise<ParseResult> {
 			continue;
 		}
 		seen.add(id);
-		if (name !== trimPunctuation(cleanText(cell("Trading Name")))) count(result, "namesCased");
 		const town = titleCaseIfUpper(trimPunctuation(cell("Town")));
+		const streets = [cell("Street 1"), cell("Street 2"), cell("Street 3")];
+		if (isHospitalPharmacy(name, streets, town)) {
+			skip(result, "hospital pharmacy");
+			continue;
+		}
+		if (name !== trimPunctuation(cleanText(cell("Trading Name")))) count(result, "namesCased");
 		const county = cell("County");
 		const countyCode = ieCountyOfName(county);
 		if (!countyCode) count(result, "unknownCounty");
 		const rawEircode = cell("Eircode");
 		const eircode = normalizeEircode(rawEircode);
 		if (rawEircode && !eircode) count(result, "invalidEircodes");
-		const streets = [cell("Street 1"), cell("Street 2"), cell("Street 3")];
 		// A Dublin postal district is where the pharmacy is when the town column is empty.
 		const district = /^dublin\s*\d{1,2}w?$/i.test(county) ? county : "";
 		result.rows.push({

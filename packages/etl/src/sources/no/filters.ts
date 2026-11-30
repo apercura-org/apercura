@@ -54,20 +54,45 @@ const PRACTICE_KINDS: ReadonlySet<string> = new Set([
 	"NO_DENTAL",
 ]);
 
-/** Units that are not places of care, whatever code they registered. */
+/**
+ * Units that are not places of care, whatever code they registered: holding, consulting,
+ * property and administrative units; a municipality's or a health trust's kitchens, canteens
+ * and meal services (`Sentralkjøkkenet`, `Kjøkken og kantine`, `Matservice`), its allocation
+ * and service offices (`Tildelingskontor`, `Bestillerkontor`, `Serviceavdelinga`), a hospital's
+ * patient hotel and its emergency radio network operator; and the prison health service
+ * (`Fengselshelsetjenesten`, a prison's dental clinic or psychiatric outpatient clinic), which
+ * only inmates reach.
+ */
 const NOT_CARE =
-	/holding|invest|consult|konsult|eiendom|kapital|vikar|management|rådgiv|regnskap|utleie|hovedkontor|administrasjon|\badm\b|kontortjenest|driftsservice|innkjøp|\bikt\b|sykehusbygg|sykehuspartner|pasientreiser|\bhemit\b|\bstab\b|prosjekt|\blager\b|vaskeri|konkursbo|avvikling/iu;
+	/holding|invest|consult|konsult|eiendom|kapital|vikar|management|rådgiv|regnskap|utleie|hovedkontor|administrasjon|\badm\b|kontortjenest|driftsservice|innkjøp|\bikt\b|sykehusbygg|sykehuspartner|pasientreiser|\bhemit\b|\bstab\b|prosjekt|\blager\b|vaskeri|konkursbo|avvikling|kjøkken|kantine|catering|matservice|matomsorg|tildelingskontor|tjenestekontor|søknadskontor|vedtakskontor|bestillerkontor|forvaltningsenhet|forvaltning (?:voksne|barn)|regional forvaltning|samhandlingskontor|opplæringskontor|serviceavdeling|servicefunksjon|pasienthotell|nødnett|fengsel/iu;
+
+/**
+ * A dental code's units that are no clinic: dental laboratories and denture makers
+ * (`Tannteknikk`, `Dentallaboratorium`, `Tannproteser`, `Dental Keram`), which make for
+ * dentists and see no patient.
+ */
+const DENTAL_LABORATORY = /tekni[sk]|laborator|\blab\b|protese|keram/iu;
 
 /**
  * A word naming a profession or a title on its own: a person's practice. Compounds
  * (`legesenter`, `tannlegevakt`, `øyelegekontor`) never match.
  */
 const PERSON_WORD =
-	/^(?:\p{L}*lege|dr|doktor|psykiater|psykolog|spesialist|kjeveortoped|kiropraktor|fysioterapeut|jordmor)$/u;
+	/^(?:\p{L}*lege|dr|doktor|psykiater|psykolog|spesialist|kjeveortoped|kiropraktor|fysioterapeut|jordmor|oralkirurg|kirurg|endodontist|periodontist|protetiker|tannpleier|tannelge|tannleg)$/u;
 
 /** Words naming a place of care in a practice's name. */
 const CARE_PLACE =
 	/lege(?:senter|kontor|vakt|grupp|samarbeid|tjenest|tenest|hus|klinikk|praksis|ne\b)|fastleg|helse(?:senter|hus)|medisinsk(?:e)? senter|klinikk|sykehus|sjukehus|tannlege(?:senter|kontor|praksis|klinikk|huset|ne\b|r\b)|tannklinikk|tannhelse|tannsenter|tannregulering|kjeveortopedisk|spesialistsenter|spesialistklinikk|spesialistene|legespesialist|øyelegekontor|øyeleger|øyesenter|\bdps\b|poliklinikk/iu;
+
+/**
+ * Words naming a dental clinic, read for a dental code only: what dental clinics are called
+ * beyond `tannlegesenter` and `tannklinikk`, a chain's name included (`Oris Dental`,
+ * `Tannhuset`, `Tannklinik` with one k, `Kjeveortopedi`, `Oralkirurgi`, `Melodent`, `Hvite
+ * smil`). A word starting a person's title (`Tannlege Kari Nordmann`) is left out before
+ * (`namedAfterPerson`); `student`, `president` are no dental word.
+ */
+const DENTAL_PLACE =
+	/dental|(?<!stu|resi|presi|acci|inci)dent|tann|odont|kjeveort|orto?dont|orthodont|oral\s*-?\s*(?:kirurg|helse|care|rehab|protet)|oralkir|oralis|maxill|\bsmil/iu;
 
 /** A pharmacy's name. */
 const PHARMACY_NAME = /apotek/iu;
@@ -80,10 +105,12 @@ const words = (name: string) =>
 		.filter(Boolean);
 
 /**
- * A practice named after its doctors or dentists: `Legene Hansen og Olsen`, `Tannlegene Berg`
- * (the plural at the start, then a name, not a preposition: `Tannlegene i Sentrum` is a place).
+ * A practice named after its doctors, dentists or dental hygienists: `Legene Hansen og Olsen`,
+ * `Tannlegene Berg`, `Tannpleierne Bakke og Nesdal` (the plural at the start, then a name, not a
+ * preposition: `Tannlegene i Sentrum` is a place).
  */
-const NAMED_PARTNERS = /^(?:tann)?leg[ae]ne\s+(?!(?:i|på|ved|og|for|til|på)\s)\S/iu;
+const NAMED_PARTNERS =
+	/^(?:(?:tann)?leg[ae]ne|tannpleierne|tannpleiarane)\s+(?!(?:i|på|ved|og|for|til|på)\s)\S/iu;
 
 /** True when the name reads as a person's practice (`Lege Ola Nordmann AS`, `Legene Hansen og Olsen`). */
 export function namedAfterPerson(name: string): boolean {
@@ -107,6 +134,9 @@ export function exclusionOf(candidate: Candidate): string | null {
 	if (candidate.ownerWindingUp) return "winding-up";
 	if (!candidate.hasAddress) return "no-address";
 	if (NOT_CARE.test(candidate.name)) return "not-a-place-of-care";
+	if (candidate.kind === "NO_DENTAL" && DENTAL_LABORATORY.test(candidate.name)) {
+		return "not-a-place-of-care";
+	}
 	if (namedAfterPerson(candidate.name)) return "named-after-a-person";
 	if (candidate.kind === "NO_PHARMACY" && !PHARMACY_NAME.test(candidate.name)) {
 		return "not-a-pharmacy";
@@ -114,7 +144,8 @@ export function exclusionOf(candidate: Candidate): string | null {
 	if (
 		PRACTICE_KINDS.has(candidate.kind) &&
 		!PUBLIC_OWNER_FORMS.has(candidate.ownerForm) &&
-		!CARE_PLACE.test(candidate.name)
+		!CARE_PLACE.test(candidate.name) &&
+		!(candidate.kind === "NO_DENTAL" && DENTAL_PLACE.test(candidate.name))
 	) {
 		return "no-place-of-care-in-name";
 	}
