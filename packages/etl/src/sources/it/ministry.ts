@@ -24,7 +24,16 @@ import {
 	itFacilityKindOf,
 } from "@apercura/core/taxonomy";
 import { parseQuotedRecord } from "../../lib/text";
-import { hospitalNameIt, parapharmacyNameIt, pharmacyNameIt, streetIt, titleCaseIt } from "./names";
+import {
+	type HospitalNameContext,
+	hospitalNameIt,
+	hospitalNameWords,
+	IT_HOSPITAL_NAME_WIDTH,
+	parapharmacyNameIt,
+	pharmacyNameIt,
+	streetIt,
+	titleCaseIt,
+} from "./names";
 import {
 	emptyResult,
 	IT_CARE_AREA_SOURCE,
@@ -415,10 +424,12 @@ export function parsePostiLetto(
 	const content = typeof data === "string" ? data : decodeLines(data);
 	const records = semicolonRecords(content);
 	const { index, width } = readHeader(records, POSTI_LETTO_COLUMNS, "hospital bed counts");
+	const lines = [...records];
+	const vocabulary = hospitalVocabulary(lines, index);
 	const places = new Map<string, ItPlace>();
 	const beds = new Map<string, Map<string, number>>();
 	let year: number | null = null;
-	for (const { lineNo, fields } of records) {
+	for (const { lineNo, fields } of lines) {
 		result.lines++;
 		const get = (name: (typeof POSTI_LETTO_COLUMNS)[number]) => text(fields[index[name]]);
 		const id = get("Codice struttura");
@@ -448,8 +459,15 @@ export function parsePostiLetto(
 			quarantine(result, lineNo, "no facility type", id);
 			continue;
 		}
+		const rawName = fields[index["Denominazione struttura"]] ?? "";
+		// A name that fills its field was cut: its last word is completed or left out.
+		const cut = isCutHospitalName(rawName);
+		const context: HospitalNameContext | undefined = cut
+			? { city: get("Comune"), vocabulary }
+			: undefined;
+		if (cut) result.counters.namesCut++;
 		const row = readPlace(result, lineNo, source, id, {
-			name: hospitalNameIt(get("Denominazione struttura")),
+			name: hospitalNameIt(get("Denominazione struttura"), context),
 			street: get("Indirizzo"),
 			hamlet: "",
 			postcode: "",
@@ -489,6 +507,33 @@ export function parsePostiLetto(
 		result.rows.push(row);
 	}
 	return { ...result, year };
+}
+
+/** True when a hospital's name, as the file pads it, fills its field: its end may be lost. */
+export function isCutHospitalName(raw: string): boolean {
+	return raw.replace(/\s+$/, "").length >= IT_HOSPITAL_NAME_WIDTH;
+}
+
+/**
+ * The words a cut hospital name can be completed with: those of the file's names that fill
+ * less than their field, with how often each is read.
+ */
+function hospitalVocabulary(
+	lines: readonly { fields: string[] }[],
+	index: Columns<(typeof POSTI_LETTO_COLUMNS)[number]>,
+): Map<string, number> {
+	const vocabulary = new Map<string, number>();
+	const seen = new Set<string>();
+	for (const { fields } of lines) {
+		const raw = fields[index["Denominazione struttura"]] ?? "";
+		const key = `${fields[index["Codice struttura"]] ?? ""}|${raw}`;
+		if (seen.has(key)) continue;
+		seen.add(key);
+		if (isCutHospitalName(raw)) continue;
+		for (const word of hospitalNameWords(text(raw)))
+			vocabulary.set(word, (vocabulary.get(word) ?? 0) + 1);
+	}
+	return vocabulary;
 }
 
 /** Reads the fields every list shares into a place, or quarantines the line. */

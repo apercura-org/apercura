@@ -1639,6 +1639,15 @@ code (`Código Autonómico`) is not used.
 - Names and streets are in capitals without most accents: `titleCaseEs`
   (`src/sources/es/names.ts`) cases them (`Centro de Salud de Albatera`, `Calle
 Alcala, 10`, `S.L.`, `Dra.`); no accent is added.
+- The Comunidad de Madrid registers its pharmacies under their regional number
+  (about 1,780 rows whose `Nombre Centro` is `1000`, the same as their
+  `Código Autonómico`), with no other name. Such a pharmacy is named after its
+  address, `Farmacia Avenida de Oporto 15, Madrid` (`esNumberedPharmacyName`,
+  the municipality's article put first: `Las Rozas de Madrid`). No owner's name
+  is printed that the register does not give as the centre's name
+  (`stats.sources.regcess-e.counters.pharmaciesNamedByAddress`).
+- A renamed centre takes the slug of its new name. Its URL still ends with the
+  same `CCN`, so the old address resolves and redirects (308) to the new one.
 - Types imported (`ES_CENTRE_TYPES` in `packages/core/src/taxonomy/es.ts`): C11
   to C14 hospitals, C231 health centres and C232 local surgeries (one listing,
   `centros-de-salud`), C21 doctors' practices and C22 other health professionals'
@@ -1876,6 +1885,32 @@ never used as a key (nor read: below).
   name is **never stored**, not even as the "source" name;
   `stats.sources.{list}.counters.namesShortened` counts the shortened names. A
   hospital named after a person keeps the name ("Casa di Cura Prof. …").
+- **Hospital names cut at 40 characters.** Every ministry dataset that names a
+  hospital (beds per facility or per site, the local health units' hospitals,
+  the hospital trusts) holds the HSP.11 name in 40 characters, so about 100
+  names lose their end ("FONDAZ.IRCCS CA' GRANDA - OSPEDALE MAGGI"); no open
+  list gives them whole. `hospitalNameIt` writes out the abbreviations
+  (`FONDAZ.`, `IST.`, `NAZ.`, `OSP.`, `AZ.`, `P.O.`, `A.O.`, `A.O.U.`, …;
+  `expandHospitalName`) and, for a name that fills its field, completes the cut
+  word (`completeCutName`): from the municipality when the last words begin it
+  ("… - MILAN" in Milano), from an earlier word of the name, from a word
+  hospitals' names end in ("MAGGI" → "Maggiore", agreeing "Privato" or
+  "Privata" with the word before), or from the most frequent word of the file's
+  uncut names it begins. A cut word of three letters or more that none of them
+  completes is kept as it is, since it is often whole ("Villa Laura"). One of
+  one or two letters goes, with the separators and particles it leaves
+  dangling; an unclosed bracket or quotation mark goes too.
+  `stats.sources.posti-letto.counters.namesCut` counts them.
+- A renamed place takes the slug of its new name. Its URL still ends with the
+  same key, so the old address resolves and redirects (308) to the new one.
+- **Closed shops.** A shop's closing is its line's `data_fine_validita`, which
+  the run reads (above); the lists carry no other status. On 1 December 2026,
+  7,162 parapharmacies were open in the ministry's file, against 4,107 in the
+  trade's count (Assosalute, April 2025; plus 525 supermarket "corners"). About
+  160 open lines share their address with another open line in the same
+  municipality, often a later holder of the same shop. They are kept, because
+  a shopping centre can hold two, but some are closed shops that the ministry
+  never ended.
 - GDPR objections: the lines of a suppressed code are dropped while parsing
   (`stats.suppressedLines`), and the purge of #116/#118 runs in the merge, as in
   the other markets.

@@ -132,6 +132,16 @@ test("hospitals, dental clinics and pharmacies are Hospital, Dentist and Pharmac
 	expect((await graphOf(page)).some((item) => item["@type"] === "Pharmacy")).toBe(true);
 });
 
+test("a Madrid pharmacy registered by its number is named after its address", async ({ page }) => {
+	const response = await page.goto("/es/centro/1000-1328900013");
+	expect(response?.url()).toMatch(
+		/\/es\/centro\/farmacia-avenida-de-la-prueba-15-madrid-1328900013$/,
+	);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+		/Farmacia Avenida de la Prueba 15, Madrid/,
+	);
+});
+
 test("a wrong name part redirects to the canonical Spanish slug", async ({ page }) => {
 	const response = await page.goto("/es/centro/nombre-erroneo-1328900001");
 	expect(response?.url()).toMatch(/\/es\/centro\/clinica-dental-ejemplo-centro-1328900001$/);

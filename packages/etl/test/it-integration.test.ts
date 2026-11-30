@@ -312,6 +312,27 @@ describe.skipIf(!url)("etl:it on synthetic fixtures, next to France and Czechia"
 		expect(await snapshot("IT")).toEqual(before);
 	});
 
+	it("completes a cut hospital name, and the page takes the slug of its new name", async () => {
+		// As production stands before #291: the name cut at 40 characters, and its slug.
+		await sql`
+			UPDATE directory.practitioners
+			SET last_name = 'Fondaz.Irccs Ist.Fittizio - Ospedale Mag',
+				last_name_source = 'Fondaz.Irccs Ist.Fittizio - Ospedale Mag',
+				slug = 'fondaz-irccs-ist-fittizio-ospedale-mag-s990012', source_hash = 'before-291'
+			WHERE country = 'IT' AND id_scheme = 'IT-HSP' AND national_id = '990012'
+		`;
+		const outcome = await runItaly(base, { force: true });
+		expect(outcome.status).toBe("succeeded");
+		expect(outcome.stats.practitioners).toEqual({ inserted: 0, updated: 1 });
+		expect(await place("IT-HSP", "990012")).toMatchObject({
+			last_name: "Fondazione IRCCS Istituto Fittizio - Ospedale Maggiore",
+			slug: "fondazione-irccs-istituto-fittizio-ospedale-maggiore-s990012",
+		});
+		expect(await place("IT-HSP", "990013")).toMatchObject({
+			last_name: "Fondazione IRCCS Istituto Nazionale Fittizio Prova - Milano",
+		});
+	});
+
 	it("keeps the register's coordinates only when asked", async () => {
 		// Moving every pin is a change to review: the run is blocked, and writes nothing.
 		const outcome = await runItaly(base, { "dry-run": true, "register-coordinates": true });

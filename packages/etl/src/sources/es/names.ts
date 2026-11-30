@@ -242,6 +242,17 @@ export const ES_WAY_TYPES: Readonly<Record<string, string>> = {
  * already starts with its type (`CALLE MAYOR`) is not doubled.
  */
 export function esStreet(wayType: string, name: string, number: string): string | null {
+	const parts = esStreetParts(wayType, name, number);
+	if (!parts) return null;
+	return parts.number ? `${parts.line}, ${parts.number}` : parts.line;
+}
+
+/** The address line of a centre in two parts: the way (`Calle Alcala`) and its number (`10`). */
+function esStreetParts(
+	wayType: string,
+	name: string,
+	number: string,
+): { line: string; number: string | null } | null {
 	const street = titleCaseEs(name);
 	if (!street) return null;
 	const type = ES_WAY_TYPES[wayType.trim().toUpperCase()] ?? null;
@@ -259,7 +270,42 @@ export function esStreet(wayType: string, name: string, number: string): string 
 		.replace(/\s+/g, " ")
 		.replace(/^[\s,-]+|[\s,-]+$/g, "")
 		.trim();
-	if (!cleaned) return line;
+	if (!cleaned) return { line, number: null };
 	const written = /^S\/?N[º°]?$/i.test(cleaned) ? "s/n" : titleCaseEs(cleaned);
-	return `${line}, ${written}`;
+	return { line, number: written };
+}
+
+/**
+ * A municipality as a name reads it: the register writes the article last (`Rozas de Madrid,
+ * Las`, `Escorial, El`, `Hospitalet de Llobregat, L'`), a name puts it first (`Las Rozas de
+ * Madrid`, `L'Hospitalet de Llobregat`).
+ */
+export function esTownName(city: string): string {
+	const value = city.replace(/\s+/g, " ").trim();
+	const match = /^(.+),\s*(El|La|Los|Las|L'|Els|Les|Es|Sa|Ses|O|A|Os|As)$/iu.exec(value);
+	if (!match?.[1] || !match[2]) return value;
+	const article = capitalise(match[2].toLocaleLowerCase("es"));
+	return article.endsWith("'") ? `${article}${match[1]}` : `${article} ${match[1]}`;
+}
+
+/**
+ * The name of a pharmacy the register names by a number only. The Comunidad de Madrid's rows
+ * give its own pharmacy number (`1000`) as the centre's name and no other: the page is named
+ * after where the pharmacy is (`Farmacia Avenida de Oporto 15, Madrid`), as no owner's name is
+ * published that the register does not give as the name. Null when the register's name is a
+ * real one (it has a letter), or when no street is given.
+ */
+export function esNumberedPharmacyName(
+	rawName: string,
+	wayType: string,
+	wayName: string,
+	number: string,
+	city: string,
+): string | null {
+	if (/\p{L}/u.test(rawName)) return null;
+	const parts = esStreetParts(wayType, wayName, number);
+	if (!parts) return null;
+	const street = parts.number ? `${parts.line} ${parts.number}` : parts.line;
+	const town = esTownName(city);
+	return town ? `Farmacia ${street}, ${town}` : `Farmacia ${street}`;
 }

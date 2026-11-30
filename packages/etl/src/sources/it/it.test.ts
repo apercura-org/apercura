@@ -13,6 +13,7 @@ import { buildItBatch } from "../../merge-it";
 import {
 	decodeEntities,
 	decodeLines,
+	isCutHospitalName,
 	isoDateIt,
 	italianPoint,
 	parseFarmacie,
@@ -22,6 +23,8 @@ import {
 	repairMojibake,
 } from "./ministry";
 import {
+	completeCutName,
+	expandHospitalName,
 	hospitalNameIt,
 	parapharmacyNameIt,
 	pharmacyNameIt,
@@ -94,6 +97,106 @@ describe("Italian names", () => {
 		);
 		expect(hospitalNameIt("ICS MAUGERI SPA SOCIETA' BENEFIT").name).toBe("ICS Maugeri");
 		expect(placeNameIt("OSPEDALE DOTT. ESEMPIO", false).name).toBe("OSPEDALE DOTT. ESEMPIO");
+	});
+
+	it("write out a hospital's abbreviations", () => {
+		const cases: [string, string][] = [
+			["FONDAZ.IRCCS CA' GRANDA", "Fondazione IRCCS Ca' Granda"],
+			["FOND.IRCCS IST.NAZ.NEUROLOGICO", "Fondazione IRCCS Istituto Nazionale Neurologico"],
+			[
+				'FOND.IRCCS "ISTIT.NAZ.LE TUMORI"MILANO',
+				"Fondazione IRCCS “Istituto Nazionale Tumori” Milano",
+			],
+			["AZ.OSP.SAN CAMILLO-FORLANINI", "Azienda Ospedaliera San Camillo-Forlanini"],
+			[
+				"AZ. OSP. UNIV. POLICLINICO TOR VERGATA",
+				"Azienda Ospedaliera Universitaria Policlinico Tor Vergata",
+			],
+			["PRESIDIO OSPED. V. BUZZI - MILANO", "Presidio Ospedaliero V. Buzzi - Milano"],
+			["PRESIDI OSPED. RIUNITI", "Presidi Ospedalieri Riuniti"],
+			["IGRECO OSP. RIUNITI MADONNA DELLA CATENA", "Igreco Ospedali Riuniti Madonna della Catena"],
+			["OSP.LE SS.TRINITA'-ROMANO DI LOMBARDIA", "Ospedale Ss.Trinità-Romano di Lombardia"],
+			["OSP. S.GIUSEPPE MARINO", "Ospedale S.Giuseppe Marino"],
+			["P.O. TROPEA", "Presidio Ospedaliero Tropea"],
+			["A.O.U. CAGLIARI", "Azienda Ospedaliero-Universitaria Cagliari"],
+			["A.O. per l'Emergenza Cannizzaro", "Azienda Ospedaliera per l'Emergenza Cannizzaro"],
+			// "A.O.R.N." is not written out.
+			["A.O.R.N. SANTOBONO-PAUSILIPON", "A.O.R.N. Santobono-Pausilipon"],
+			["C. DI CURA M.D. BARBANTINI", "Casa di Cura M.D. Barbantini"],
+			[
+				"CEN.S. MARIA ALLA PINETA  F. DON GNOCCHI",
+				"Centro S. Maria alla Pineta Fondazione Don Gnocchi",
+			],
+			["POLICLINICO A. GEMELLI E C.I.C.", "Policlinico A. Gemelli e C.I.C."],
+			["OSPEDALE CA' GRANDA-NIGUARDA - MILANO", "Ospedale Ca' Granda-Niguarda - Milano"],
+			["OSPEDALE BRINDISI 'PERRINO'", "Ospedale Brindisi “Perrino”"],
+		];
+		for (const [raw, name] of cases) expect(hospitalNameIt(raw).name, raw).toBe(name);
+		expect(expandHospitalName("P.O. UMBERTO I (EX A.O.)")).toBe(
+			"PRESIDIO OSPEDALIERO UMBERTO I (EX AZIENDA OSPEDALIERA)",
+		);
+	});
+
+	it("complete a hospital's name cut at the end of its field, or leave the cut word out", () => {
+		const vocabulary = new Map([
+			["LUIGI", 3],
+			["CHIARA", 2],
+		]);
+		const cut = (raw: string, city: string) => completeCutName(raw, { city, vocabulary });
+		// By the municipality, its words begun by the name's last ones.
+		expect(cut("ISTITUTO ORTOPEDICO GAETANO PINI - MILAN", "MILANO")).toBe(
+			"ISTITUTO ORTOPEDICO GAETANO PINI - MILANO",
+		);
+		expect(cut("FOND.IRCCS IST.NAZ.NEUROLOGICO C.BESTA-M", "MILANO")).toBe(
+			"FOND.IRCCS IST.NAZ.NEUROLOGICO C.BESTA-MILANO",
+		);
+		expect(cut("PRESIDIO OSPEDALIERO SAN VITO AL TAGLIAM", "SAN VITO AL TAGLIAMENTO")).toBe(
+			"PRESIDIO OSPEDALIERO SAN VITO AL TAGLIAMENTO",
+		);
+		// A surname after a capitalised particle is not the municipality.
+		expect(cut("CENTRO PARAPLEGICI OSTIA ' Gennaro Di Ro", "ROMA")).toBe(
+			"CENTRO PARAPLEGICI OSTIA Gennaro",
+		);
+		// By an earlier word of the name, a hospital's word, or a word of the file.
+		expect(cut("OSPEDALE MICHELE FERRERO E PIETRO FERRER", "VERDUNO")).toBe(
+			"OSPEDALE MICHELE FERRERO E PIETRO FERRERO",
+		);
+		expect(cut("FONDAZ.IRCCS CA' GRANDA - OSPEDALE MAGGI", "MILANO")).toBe(
+			"FONDAZ.IRCCS CA' GRANDA - OSPEDALE MAGGIORE",
+		);
+		expect(cut("CASA DI CURA VILLA ERBOSA OSPEDALE PRIVA", "BOLOGNA")).toBe(
+			"CASA DI CURA VILLA ERBOSA OSPEDALE PRIVATO",
+		);
+		expect(cut("AZIENDA OSPEDALIERO UNIVERSITARIA S.LUIG", "ORBASSANO")).toBe(
+			"AZIENDA OSPEDALIERO UNIVERSITARIA S.LUIGI",
+		);
+		expect(cut("OSPEDALE PRIVATO ACCREDITATO VILLA CHIAR", "CASALECCHIO DI RENO")).toBe(
+			"OSPEDALE PRIVATO ACCREDITATO VILLA CHIARA",
+		);
+		// A word of three letters or more is kept: it is often whole.
+		expect(cut("FONDAZIONE IRCCS SAN GERARDO DEI TINTORI", "MONZA")).toBe(
+			"FONDAZIONE IRCCS SAN GERARDO DEI TINTORI",
+		);
+		// One or two letters go, with what they leave dangling.
+		expect(cut("PRESIDIO OSPEDALIERO IMOLA - CASTEL S. P", "IMOLA")).toBe(
+			"PRESIDIO OSPEDALIERO IMOLA - CASTEL",
+		);
+		expect(cut("PRESIDIO OSPEDALIERO SANTA MARIA DEGLI A", "PORDENONE")).toBe(
+			"PRESIDIO OSPEDALIERO SANTA MARIA",
+		);
+		expect(cut("A.O.OO.RR.S.GIOVANNI DI DIO E RUGGI D`AR", "SALERNO")).toBe(
+			"A.O.OO.RR.S.GIOVANNI DI DIO E RUGGI",
+		);
+		expect(cut("CASA DI CURA PRIVATA SAN LORENZINO S.P.A", "CESENA")).toBe(
+			"CASA DI CURA PRIVATA SAN LORENZINO S.P.A",
+		);
+		// An unclosed bracket or quotation mark goes.
+		expect(cut('OSPEDALE PRIVATO "SAN PIER DAMIANO HOSPI', "FAENZA")).toBe(
+			"OSPEDALE PRIVATO SAN PIER DAMIANO HOSPITAL",
+		);
+		expect(cut("PRESIDIO OSPEDALIERO AZIENDALE (AUSL PAR", "FIDENZA")).toBe(
+			"PRESIDIO OSPEDALIERO AZIENDALE",
+		);
 	});
 
 	it("name a parapharmacy as one", () => {
@@ -250,6 +353,14 @@ describe("the hospital bed counts", () => {
 		expect(row("990004")?.name).toBe("Casa di Cura “Modello”");
 		expect(row("990005")?.name).toBe("Università di Esempio Policlinico");
 		expect(row("990006")?.name).toBe("Casa di Cura Sant'Esempio");
+	});
+
+	it("completes the names cut at the end of their field", () => {
+		expect(isCutHospitalName("OSPEDALE ESEMPIO                        ")).toBe(false);
+		expect(isCutHospitalName("FONDAZ.IRCCS IST.FITTIZIO - OSPEDALE MAG")).toBe(true);
+		expect(result.counters.namesCut).toBe(2);
+		expect(row("990012")?.name).toBe("Fondazione IRCCS Istituto Fittizio - Ospedale Maggiore");
+		expect(row("990013")?.name).toBe("Fondazione IRCCS Istituto Nazionale Fittizio Prova - Milano");
 	});
 });
 

@@ -8,7 +8,7 @@ import {
 } from "../../../fixtures/generate-es";
 import { writeXlsx } from "../../lib/xlsx";
 import { buildEsBatch } from "../../merge-es";
-import { esStreet, titleCaseEs } from "./names";
+import { esNumberedPharmacyName, esStreet, esTownName, titleCaseEs } from "./names";
 import { buildEsPlaceRows, esPlaceSlug, esPlacesUrl, parseEsPlaces } from "./places";
 import { centreCode, esDependencyOf, MAX_PHONE_ROWS, parseRegcess } from "./regcess";
 
@@ -86,6 +86,20 @@ describe("the REGCESS extracts", async () => {
 		});
 		expect(byId(ES_ANCHORS.localClinic)?.professionCode).toBe("ES_LOCAL_CLINIC");
 		expect(c2.counters.psychologistsByName).toBeGreaterThan(10);
+	});
+
+	it("names a pharmacy the register names by a number after its address", () => {
+		expect(byId(ES_ANCHORS.numberedPharmacy)).toMatchObject({
+			professionCode: "ES_PHARMACY",
+			name: "Farmacia Avenida de la Prueba 15, Madrid",
+			street: "Avenida de la Prueba, 15",
+		});
+		expect(e.counters.pharmaciesNamedByAddress).toBe(1);
+		expect(byId(ES_ANCHORS.pharmacy)?.name).toBe("Farmacia Ejemplo Mayor");
+		const batch = buildEsBatch([e]);
+		expect(
+			batch.people.find((person) => person.national_id === ES_ANCHORS.numberedPharmacy)?.slug,
+		).toBe(`farmacia-avenida-de-la-prueba-15-madrid-${ES_ANCHORS.numberedPharmacy}`);
 	});
 
 	it("drops a number more than three centres share", () => {
@@ -186,6 +200,26 @@ describe("Spanish names and streets", () => {
 		expect(esStreet("XYZ", "MAYOR", "")).toBe("Mayor");
 		expect(esStreet("PLAZA", "MAYOR", "NÃ?Âº 5")).toBe("Plaza Mayor, Nº 5");
 		expect(esStreet("CALLE", "", "1")).toBeNull();
+	});
+
+	it("puts a municipality's article first", () => {
+		expect(esTownName("Rozas de Madrid, Las")).toBe("Las Rozas de Madrid");
+		expect(esTownName("Escorial, El")).toBe("El Escorial");
+		expect(esTownName("Hospitalet de Llobregat, L'")).toBe("L'Hospitalet de Llobregat");
+		expect(esTownName("Coruña, A")).toBe("A Coruña");
+		expect(esTownName("Alicante/Alacant")).toBe("Alicante/Alacant");
+		expect(esTownName("Madrid")).toBe("Madrid");
+	});
+
+	it("names a pharmacy known by a number only after its street and town", () => {
+		expect(esNumberedPharmacyName("1000", "AVDA", "DE OPORTO", "15", "Madrid")).toBe(
+			"Farmacia Avenida de Oporto 15, Madrid",
+		);
+		expect(esNumberedPharmacyName("2283", "CALLE", "MAYOR", "S/N", "Rozas de Madrid, Las")).toBe(
+			"Farmacia Calle Mayor s/n, Las Rozas de Madrid",
+		);
+		expect(esNumberedPharmacyName("ANA MARIA EJEMPLO", "CALLE", "MAYOR", "1", "Madrid")).toBeNull();
+		expect(esNumberedPharmacyName("1000", "CALLE", "", "1", "Madrid")).toBeNull();
 	});
 });
 
