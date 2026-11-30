@@ -39,11 +39,10 @@ test("browsing and searching sends no beacon, reaches no third party and sets no
 	page.on("request", (request) => requests.push(request.url()));
 
 	await page.goto("/fr");
-	await page.waitForLoadState("networkidle");
-	const who = page.getByRole("combobox", { name: /qui|quoi/i }).first();
-	await who.fill("médecin généraliste");
-	await page.keyboard.press("Escape");
-	await who.press("Enter");
+	await page.getByLabel("Qui ?").fill("Essai");
+	await page.getByLabel("Où ?").fill("75015");
+	await page.getByRole("button", { name: "Chercher" }).click();
+	await expect(page).toHaveURL(/\/recherche\?quoi=Essai&ou=75015/);
 	await page.waitForLoadState("networkidle");
 	await page.goto("/fr/annuaire");
 	await page.waitForLoadState("networkidle");
