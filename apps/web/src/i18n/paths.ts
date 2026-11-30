@@ -1,3 +1,4 @@
+import { institutionPath } from "~/lib/institution-path";
 import { LOCALE_PREFIXES, type Locale } from "./locales";
 import { type AppPathname, routing } from "./routing";
 
@@ -20,5 +21,6 @@ export function localePath(
 		return encodeURIComponent(value);
 	});
 	const prefix = LOCALE_PREFIXES[locale];
-	return path === "/" ? prefix : `${prefix}${path}`;
+	// A Croatian institution's page is published under its own segment (~/lib/institution-path).
+	return path === "/" ? prefix : institutionPath(`${prefix}${path}`);
 }

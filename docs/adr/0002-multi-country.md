@@ -872,7 +872,15 @@ specialties mapped to the market's own terms, with catalog labels under
 - **One market can hold people and places.** HZZO's lists of outpatient specialist care (with
   its MR, CT and ultrasound units and home physiotherapy), home nursing and primary-care
   laboratories name institutions and private practices, not doctors: each is a page of its own,
-  next to the doctors', under the same `/hr/lijecnik/` segment so no doctor's address changes. A
+  served by the practitioner route but published under `/hr/ustanova/` ("institution", the
+  Croatian form of the establishment route, unused in Croatia), while the doctors stay under
+  `/hr/lijecnik/` ("doctor"). The page's key tells the two apart, so the segment is a function of
+  the slug alone: every link, canonical URL and sitemap entry is written under its segment
+  (`apps/web/src/lib/institution-path.ts`, applied by the navigation helpers and the sitemaps),
+  the proxy serves `/hr/ustanova/…` (sub-pages included) through the practitioner route, and a
+  page under the other segment moves there with a 308. The FINESS-shaped establishment route was
+  not reused: its data, header and JSON-LD are an establishment's with practitioners, not a
+  page of the directory. A
   page is keyed by the institution's code in its list (nine digits) under one scheme per list
   (`HR-HZZO-SKZZ`, `-FIZIO`, `-NJEGA`, `-LAB`), printed after `hr` and the list's letter
   (`…-hrs340534052`), which no doctor's key (`hr` and seven digits) and no other market's

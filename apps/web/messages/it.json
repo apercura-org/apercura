@@ -12174,7 +12174,7 @@
 			],
 			"list": [
 				"/hr/lijecnik/ana-horvat-hr0123456: the HZZO doctor code 0123456.",
-				"/hr/lijecnik/poliklinika-primjer-hrs123456789: the institution 123456789 of the list of outpatient specialist care (s); f stands for home physiotherapy, n for home nursing, l for laboratories.",
+				"/hr/ustanova/poliklinika-primjer-hrs123456789: the institution 123456789 of the list of outpatient specialist care (s); f stands for home physiotherapy, n for home nursing, l for laboratories.",
 				"The codes of the health centres and concessionaires of the lists of doctors identify their practices on the page, never the page itself."
 			]
 		},

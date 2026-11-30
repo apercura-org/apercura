@@ -2264,7 +2264,7 @@
 			],
 			"list": [
 				"/hr/lijecnik/ana-horvat-hr0123456: HZZO-ova šifra doktora 0123456.",
-				"/hr/lijecnik/poliklinika-primjer-hrs123456789: ustanova 123456789 s popisa specijalističko-konzilijarne zaštite (s); f označava fizikalnu terapiju u kući, n zdravstvenu njegu u kući, l laboratorije.",
+				"/hr/ustanova/poliklinika-primjer-hrs123456789: ustanova 123456789 s popisa specijalističko-konzilijarne zaštite (s); f označava fizikalnu terapiju u kući, n zdravstvenu njegu u kući, l laboratorije.",
 				"Šifre domova zdravlja i koncesionara s popisa doktora označavaju njihove ordinacije na stranici, nikada samu stranicu."
 			]
 		},

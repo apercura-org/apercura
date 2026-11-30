@@ -15,11 +15,11 @@ const VILLAGE = "/hr/lijecnik/ana-uzorak-hr5550002";
 /** A dentist in Split. */
 const DENTIST = "/hr/lijecnik/sime-primjerovic-hr5550007";
 /** A polyclinic of the outpatient specialist list, in Split and Rijeka. */
-const POLYCLINIC = "/hr/lijecnik/poliklinika-primjer-hrs555100001";
+const POLYCLINIC = "/hr/ustanova/poliklinika-primjer-hrs555100001";
 /** A home nursing provider named after its (made-up) nurse, in Bjelovar. */
-const NURSING = "/hr/lijecnik/z-nj-uzorak-ana-hrn555200001";
+const NURSING = "/hr/ustanova/z-nj-uzorak-ana-hrn555200001";
 /** A primary-care laboratory in Split. */
-const LABORATORY = "/hr/lijecnik/med-lab-uzorak-petra-hrl555300002";
+const LABORATORY = "/hr/ustanova/med-lab-uzorak-petra-hrl555300002";
 
 test.use({ locale: "hr-HR" });
 
@@ -168,27 +168,80 @@ test("a home nursing provider's page names the municipalities it serves", async 
 test("an institution's key never reads as a doctor's, nor a doctor's as an institution's", async ({
 	page,
 }) => {
-	const response = await page.goto("/hr/lijecnik/pogresno-hrs555100001");
-	expect(response?.url()).toMatch(/\/hr\/lijecnik\/poliklinika-primjer-hrs555100001$/);
-	await page.goto(LABORATORY);
+	const response = await page.goto("/hr/ustanova/pogresno-hrs555100001");
+	expect(response?.url()).toMatch(/\/hr\/ustanova\/poliklinika-primjer-hrs555100001$/);
+	const lab = await page.goto(LABORATORY);
+	expect(lab?.status()).toBe(200);
+	expect(page.url()).toMatch(/\/hr\/ustanova\/med-lab-uzorak-petra-hrl555300002$/);
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Med\.lab\.Uzorak Petra/);
 	await expect(page.getByText("Laboratorij", { exact: true }).first()).toBeVisible();
+	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+		"href",
+		/\/hr\/ustanova\/med-lab-uzorak-petra-hrl555300002$/,
+	);
+	const types = (await graphOf(page)).map((item) => item["@type"]);
+	expect(types).toContain("MedicalClinic");
+	expect(types).not.toContain("IndividualPhysician");
 	// A code of one list under another list's letter, or a doctor's code under a letter: no page.
-	expect((await page.goto("/hr/lijecnik/primjer-hrn555100001"))?.status()).toBe(404);
-	expect((await page.goto("/hr/lijecnik/primjer-hrs5550001"))?.status()).toBe(404);
+	expect((await page.goto("/hr/ustanova/primjer-hrn555100001"))?.status()).toBe(404);
+	expect((await page.goto("/hr/ustanova/primjer-hrs5550001"))?.status()).toBe(404);
 	// A row naming two towns without an address each makes no page.
-	expect((await page.goto("/hr/lijecnik/dom-zdravlja-uzorak-hrs555100004"))?.status()).toBe(404);
+	expect((await page.goto("/hr/ustanova/dom-zdravlja-uzorak-hrs555100004"))?.status()).toBe(404);
+});
+
+test("an institution under the doctors' segment, or a doctor under the institutions', moves for good", async ({
+	page,
+	request,
+}) => {
+	const moved = async (from: string) => {
+		const response = await request.get(from, { maxRedirects: 0 });
+		return [response.status(), response.headers().location];
+	};
+	expect(await moved("/hr/lijecnik/poliklinika-primjer-hrs555100001")).toEqual([
+		308,
+		"/hr/ustanova/poliklinika-primjer-hrs555100001",
+	]);
+	expect(await moved("/hr/lijecnik/med-lab-uzorak-petra-hrl555300002/prijava")).toEqual([
+		308,
+		"/hr/ustanova/med-lab-uzorak-petra-hrl555300002/prijava",
+	]);
+	expect(await moved("/hr/ustanova/ana-primjer-hr5550001")).toEqual([
+		308,
+		"/hr/lijecnik/ana-primjer-hr5550001",
+	]);
+	expect((await request.get(FAMILY_DOCTOR, { maxRedirects: 0 })).status()).toBe(200);
+	// The objection, error and "this is me" forms of an institution live under its segment.
+	for (const sub of ["prijava", "uklanjanje", "to-sam-ja"]) {
+		const response = await page.goto(`${POLYCLINIC}/${sub}`);
+		expect(response?.status(), sub).toBe(200);
+		await expect(page.getByRole("link", { name: /Poliklinika Primjer/ }).first()).toHaveAttribute(
+			"href",
+			/\/hr\/ustanova\/poliklinika-primjer-hrs555100001$/,
+		);
+	}
+	// The page's own links to them, too.
+	await page.goto(POLYCLINIC);
+	await expect(page.locator(`a[href="${POLYCLINIC}/prijava"]`).first()).toBeAttached();
 });
 
 test("an institutions' listing names each one with its kind and address", async ({ page }) => {
 	await page.goto("/hr/specijalisticka-zastita/splitsko-dalmatinska/split");
 	const row = page
 		.getByRole("listitem")
-		.filter({ has: page.locator('a[href$="/poliklinika-primjer-hrs555100001"]') });
+		.filter({ has: page.locator('a[href="/hr/ustanova/poliklinika-primjer-hrs555100001"]') });
 	await expect(row).toContainText(/Ogledna obala 3/);
 	// The kind of practice a doctor's card prints ("Ordinacija") is no institution's.
 	await expect(row).not.toContainText(/Ordinacija|Dom zdravlja ·/);
 	expect(await robotsOf(page)).toBe("index, follow");
+	// A search by its name finds it at its own address.
+	await page.goto("/hr/trazilica?quoi=Poliklinika%20Primjer");
+	const found = page.locator('a[href^="/hr/ustanova/poliklinika-primjer-hrs555100001"]');
+	if ((await found.count()) === 0) {
+		await expect(page).toHaveURL(/\/hr\/ustanova\/poliklinika-primjer-hrs555100001/);
+	} else {
+		await expect(found.first()).toBeAttached();
+	}
+	await expect(page.locator('a[href^="/hr/lijecnik/poliklinika-primjer"]')).toHaveCount(0);
 	await page.goto("/hr/trazilica?quoi=laboratorij&ou=Split");
 	await expect(page).toHaveURL(/\/hr\/laboratoriji\/splitsko-dalmatinska\/split$/);
 	await page.goto("/hr/trazilica?quoi=ortodont");
@@ -224,6 +277,7 @@ test("Croatia's sitemaps list its pages at their Croatian paths", async ({ reque
 	expect(pages).toContain("/hr/pristupacnost");
 	const doctors = await (await request.get("/sitemaps/hr/praticiens-0.xml")).text();
 	expect(doctors).toContain("/hr/lijecnik/ana-primjer-hr5550001");
-	expect(doctors).toContain("/hr/lijecnik/poliklinika-primjer-hrs555100001");
+	expect(doctors).toContain("/hr/ustanova/poliklinika-primjer-hrs555100001");
+	expect(doctors).not.toContain("/hr/lijecnik/poliklinika-primjer");
 	expect(doctors).not.toContain("/praticien/");
 });

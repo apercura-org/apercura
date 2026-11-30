@@ -4516,8 +4516,10 @@ that cannot be read keeps its pages: `HR-HZZO-SKZZ` for outpatient specialist
 care (the specialist and diagnostics sheets), `HR-HZZO-FIZIO` for its home
 physiotherapy sheet, `HR-HZZO-NJEGA` for home nursing, `HR-HZZO-LAB` for the
 laboratories. The page address ends with `hr`, the list's letter and the code
-(`/hr/lijecnik/poliklinika-primjer-hrs555100001`; `f`, `n`, `l` for the others),
-which no doctor's key (`hr` and seven digits) matches. All the rows of a code in a
+(`/hr/ustanova/poliklinika-primjer-hrs555100001`; `f`, `n`, `l` for the others),
+which no doctor's key (`hr` and seven digits) matches. An institution is published
+under `/hr/ustanova/`, a doctor under `/hr/lijecnik/`; a page under the other
+segment answers a 308 to its own. All the rows of a code in a
 list are one page: its kind is its first row's type (`pol` a polyclinic, `ppv`,
 `ppz` and `lab` a specialist's practice, `dz` a health centre, `zjz` a public
 health institute), each location a site keyed by the page's key and a hash of the

@@ -6,6 +6,7 @@ import { LOCALE_PREFIXES, LOCALE_SEGMENTS, marketOf, marketOfSegment } from "./i
 import { getPathname } from "./i18n/navigation";
 import { type Locale, routing } from "./i18n/routing";
 import { canonicalPath } from "./lib/canonical-path";
+import { croatianPageMove, institutionRoute } from "./lib/institution-path";
 import { isPagePath, marketPath, parseHosts } from "./lib/market-path";
 import { hasOwnStaticForm, ownPathnames } from "./lib/own-pathname";
 import { publicPageCacheControl } from "./lib/public-cache";
@@ -86,6 +87,13 @@ function withPolicy(request: NextRequest, policy: { csp: string; nonce?: string 
 	headers.set("content-security-policy", policy.csp);
 	headers.set("x-nonce", policy.nonce);
 	return new NextRequest(request.url, { headers, method: request.method });
+}
+
+/** The request as the router reads it at another path (a rewrite: the address stays). */
+function routedTo(request: NextRequest, pathname: string) {
+	const url = request.nextUrl.clone();
+	url.pathname = pathname;
+	return new NextRequest(url, { headers: request.headers, method: request.method });
 }
 
 function secured<T extends Response>(response: T, policy: { csp: string }): T {
@@ -256,7 +264,8 @@ export default async function proxy(request: NextRequest) {
 	}
 	const moved = marketRedirect(request);
 	if (moved) return secured(moved, policy);
-	const path = canonicalPath(request.nextUrl.pathname);
+	const path =
+		canonicalPath(request.nextUrl.pathname) ?? croatianPageMove(request.nextUrl.pathname);
 	if (path) {
 		const target = request.nextUrl.clone();
 		target.pathname = path;
@@ -264,11 +273,14 @@ export default async function proxy(request: NextRequest) {
 	}
 	const shortcut = await searchShortcut(request);
 	if (shortcut) return secured(shortcut, policy);
-	const response = intlFor(request.nextUrl.pathname)(withPolicy(request, policy));
+	// A Croatian institution's page (`/hr/ustanova/…`) is served by the practitioner route.
+	const served = institutionRoute(request.nextUrl.pathname);
+	const routed = served ? routedTo(request, served) : request;
+	const response = intlFor(routed.nextUrl.pathname)(withPolicy(routed, policy));
 	if (response.status === 307 && LOCALE_PREFIX.test(request.nextUrl.pathname)) {
 		return secured(new NextResponse(null, { status: 308, headers: response.headers }), policy);
 	}
-	return cacheable(request, secured(response, policy));
+	return cacheable(routed, secured(response, policy));
 }
 
 export const config = {

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { getPathname } from "~/i18n/navigation";
+import { localePath } from "~/i18n/paths";
 import { inEveryLanguage, sitemapCountryOf } from "~/server/queries/sitemap-sql";
+import { croatianPageMove, institutionRoute, isInstitutionSlug } from "./institution-path";
 import {
 	listingLabel,
 	resolveListing,
@@ -97,7 +100,7 @@ describe("a Croatian institution's key", () => {
 	it("prints an institution as a clinic or an organisation, never as a person", () => {
 		const node = (professionCode: string, listingSlug: string) =>
 			practitionerNodes({
-				url: "https://apercura.org/hr/lijecnik/poliklinika-primjer-hrs555100001",
+				url: "https://apercura.org/hr/ustanova/poliklinika-primjer-hrs555100001",
 				professionCode,
 				rpps: "555100001",
 				idScheme: "HR-HZZO-SKZZ",
@@ -136,6 +139,48 @@ describe("a Croatian institution's key", () => {
 		expect(
 			openDataSourcesOf("HR", [{ source: "hr-hzzo-lab" }], null, { dates: {} })[0]?.name,
 		).toContain("laboratorijske dijagnostike");
+	});
+});
+
+describe("a Croatian institution's address", () => {
+	it("is under /hr/ustanova, a doctor's under /hr/lijecnik, each moving to its own", () => {
+		const href = (pathname: string, slug: string) =>
+			getPathname({ href: { pathname, params: { slug } } as never, locale: "hr-HR" });
+		expect(href("/praticien/[slug]", "poliklinika-primjer-hrs555100001")).toBe(
+			"/hr/ustanova/poliklinika-primjer-hrs555100001",
+		);
+		expect(href("/praticien/[slug]/signaler", "laboratorij-hrl555300001")).toBe(
+			"/hr/ustanova/laboratorij-hrl555300001/prijava",
+		);
+		expect(href("/praticien/[slug]/c-est-moi", "z-nj-uzorak-ana-hrn555200001")).toBe(
+			"/hr/ustanova/z-nj-uzorak-ana-hrn555200001/to-sam-ja",
+		);
+		expect(href("/praticien/[slug]", "ana-primjer-hr5550001")).toBe(
+			"/hr/lijecnik/ana-primjer-hr5550001",
+		);
+		expect(localePath("hr-HR", "/praticien/[slug]/retrait", { slug: "fizio-hrf555100006" })).toBe(
+			"/hr/ustanova/fizio-hrf555100006/uklanjanje",
+		);
+		expect(marketPagePath("hr", "/praticien/poliklinika-primjer-hrs555100001")).toBe(
+			"/hr/ustanova/poliklinika-primjer-hrs555100001",
+		);
+		expect(isInstitutionSlug("ana-primjer-hr5550001")).toBe(false);
+		// A request under the institutions' segment is served by the practitioner route.
+		expect(institutionRoute("/hr/ustanova/poliklinika-primjer-hrs555100001/prijava")).toBe(
+			"/hr/lijecnik/poliklinika-primjer-hrs555100001/prijava",
+		);
+		expect(institutionRoute("/hr/ustanova/ana-primjer-hr5550001")).toBeNull();
+		expect(institutionRoute("/fr/etablissement/hopital-exemple-750000001")).toBeNull();
+		// The other segment moves there for good, sub-pages included; nothing else moves.
+		expect(croatianPageMove("/hr/lijecnik/poliklinika-primjer-hrs555100001")).toBe(
+			"/hr/ustanova/poliklinika-primjer-hrs555100001",
+		);
+		expect(croatianPageMove("/hr/ustanova/ana-primjer-hr5550001/prijava")).toBe(
+			"/hr/lijecnik/ana-primjer-hr5550001/prijava",
+		);
+		expect(croatianPageMove("/hr/lijecnik/ana-primjer-hr5550001")).toBeNull();
+		expect(croatianPageMove("/hr/ustanova/poliklinika-primjer-hrs555100001")).toBeNull();
+		expect(croatianPageMove("/hr/ustanova/nepoznato")).toBeNull();
 	});
 });
 
