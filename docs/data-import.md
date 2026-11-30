@@ -4725,3 +4725,160 @@ register's exact CSV form (`Voorbeeldapotheek Centrum`, establishment numbers fr
 made-up hospital locations in RIVM's workbook form, the location server's answers
 for their addresses (one address missing, located at its postcode), and the real
 municipalities' codes and names with rounded populations and centres.
+
+## Belgium
+
+`etl:be` builds Belgium's directory (`/be` in Dutch, `/be-fr` in French) from the
+open lists of two of its regions: Flanders' care facilities recognised by the
+Department of Care, and Wallonia's establishments for older people (issue #247,
+[ADR 0002](./adr/0002-multi-country.md#belgium-be)). Everything above about
+roles, ownership, the outbox and `--approve` applies, and the run is the
+Netherlands': each list on its own, so a list that cannot be read is left out
+(exit code 3) and keeps its pages; this section says what differs.
+
+```sh
+bun run etl:places --country be          # once (etl:be does it on its first run), then yearly
+bun run etl:be                           # monthly
+bun run etl:be --dry-run                 # everything, then roll back
+bun run etl:place-names --country be     # after the places: GeoNames' other names (Anvers, Luik)
+bun run etl:be --approve=<run_id> --source-dir <dir>   # accept a blocked run, on the files it kept
+```
+
+A Belgian page is a **place of care, never a person**: the Data Protection
+Authority's decision 149/2023 keeps practitioners opt-in (claimed pages only), and
+Wallonia's list's directors and representatives are never read. Brussels' and
+Wallonia's hospitals have no open list, and the national list of pharmacies needs
+the AFMPS's permission
+([`docs/data-requests/be-afmps.md`](./data-requests/be-afmps.md)): the data pages
+say they are not covered yet.
+
+### Sources
+
+Verified on 30 November 2026. Every credit is printed on every Belgian page and on
+the data sources pages (`/be/gegevens`, `/be-fr/donnees`), and kept in
+`belgium.registries` (`packages/core/src/country/be.ts`).
+
+| File                             | Distribution                                                                                                                                                                                                                                               | Terms and credit                                                                                                                                                                                                                                                                                               | Format, rows (30 November 2026)          |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `vazg-zorgvoorzieningen.json`    | [Zorgvoorzieningen erkend door het Departement Zorg](https://metadata.vlaanderen.be/srv/api/records/9531f406-ca7c-4987-9e8b-37de471a57b3), Digitaal Vlaanderen's OGC API (`collections/POI/items`, `PRODUCT = 'GezondheidszorgEnWoonzorg'`, `limit=10000`) | [Modellicentie voor gratis hergebruik](https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik) (any lawful use, commercial included, with the credit the publisher specifies). Credited `Bron: VAZG` | GeoJSON (WGS84), 5,516 features, 10.3 MB |
+| `aviq-etablissements-aines.json` | [Établissements pour aînés](https://www.odwb.be/explore/dataset/etab-aines-31370/) (AViQ, Direction des Aînés; ODWB's JSON export)                                                                                                                         | CC BY 4.0 (ODWB and the Public Service of Wallonia's metadata). Credited `Établissements pour aînés : AViQ, Direction des Aînés (Service public de Wallonie), via ODWB, CC BY 4.0 ; modifié par Apercura`                                                                                                      | JSON, 857 records, 1 MB                  |
+| `be-geonames.txt`                | GeoNames' [`BE.zip`](https://download.geonames.org/export/dump/BE.zip)                                                                                                                                                                                     | CC BY 4.0, `GeoNames, geonames.org`                                                                                                                                                                                                                                                                            | TSV, 565 municipalities, 12,416 places   |
+| `be-postcodes.txt`               | GeoNames' postal [`BE.zip`](https://download.geonames.org/export/zip/BE.zip)                                                                                                                                                                               | CC BY 4.0, `GeoNames, geonames.org`                                                                                                                                                                                                                                                                            | TSV, 2,785 postal localities             |
+
+Flanders' list is republished monthly; Wallonia's export carries the date of its
+last processing on ODWB, while its records' `date_trans` is 13 October 2023 (the
+Public Service of Wallonia's last transfer): its NIS codes predate the 2025
+mergers, which placing handles.
+
+### Kinds and fields
+
+- Flanders (`BE-VAZG`): the Department of Care's kinds `AlgemeenZiekenhuis`
+  (`ziekenhuizen`, a hospital campus), `PsychiatrischZiekenhuis`
+  (`psychiatrische-ziekenhuizen`), `Woonzorgcentrum` (`woonzorgcentra`),
+  `PsychiatrischVerzorgingstehuis` (`psychiatrische-verzorgingstehuizen`),
+  `CentrumGeestelijkeGezondheidszorg` (`geestelijke-gezondheidszorg`) and
+  `DienstThuisverpleging` (`thuisverpleging`). Read: `NAAM`, `ALTNAAM` (the
+  facility's name, for a campus or a site whose own name only says its kind),
+  `STRAAT`, `HUISNUMMER`, `BUSNUMMER`, `POSTCODE`, `POITYPE_NAAM`, `LINK2` (the
+  facility's CoBRHA record, `…/hcoid/WVG_VAZG10265`) and the point. Not read:
+  `GEMEENTE` (often in French or a former municipality's name), and every other
+  kind: a hospital's services (emergency, maternity, scanners: features of its
+  campus), short stays, day centres, local service centres, assisted living,
+  family care. A name in capitals is printed in mixed case, its abbreviations
+  kept (`WZC De Populier Geraardsbergen`).
+- Wallonia (`BE-AVIQ`): the care homes (`type_et` `MR`, listed with Flanders'
+  woonzorgcentra). Read: `spw_id`, `nom_et` (without its `(MR)`), `adresse`,
+  `cpostal`, `comm_ins`, `gps_lat`, `gps_lon`, `tel` (a landline only). Never
+  read: `nom_dir`, `nom_repr_po` (people), `nom_po` and `bce_nne_id` (the
+  organising body, a natural person for some), `mail` (often a person's), `fax`.
+  Service flats (`RS`) and day centres (`CJ`) are left out.
+- Listing slugs are Dutch and plural, the same in both languages
+  (`/be/woonzorgcentra/…`, `/be-fr/woonzorgcentra/…`): the Netherlands' are
+  singular (`ziekenhuis`).
+
+### Identifiers
+
+- `BE-VAZG`: a Flemish facility's number in CoBRHA, the federal database of care
+  providers (`WVG_VAZG10265` → `10265`, a page URL ending `-v10265`). A facility
+  with several sites of the kinds read (a hospital's campuses, a mental-health
+  centre's sites) keys each one by that number, `s` and six hexadecimal digits of
+  a hash of its kind, postcode and street (`-v10265s3fa9c0`): a moved site gets a
+  new page. The page prints the number as CoBRHA does (`VAZG10265`).
+- `BE-AVIQ`: a Walloon care home's number at the Public Service of Wallonia
+  (`MR/193088113` → `193088113`, `-w193088113`).
+
+### Places and precision
+
+`etl:places --country be` (or the first `etl:be`) imports GeoNames' ten provinces
+and the Brussels-Capital Region as departments, by their NIS code (`10000`
+Antwerpen … `90000` Namur, `04000` the Brussels-Capital Region, slug
+`bruxelles-capitale-brussel-hoofdstad`), and its 565 municipalities of 2025 as
+communes, by their NIS code (`44021` Gent), each with its postcodes. A
+municipality is named in its language area's language (GeoNames' name), the
+nineteen of Brussels under both their names (`Bruxelles / Brussel`), the nine of
+the German-speaking Community under their German ones (`Kelmis`, `Sankt Vith`).
+The same run writes the locator (`directory.meta`, `be:locator`): GeoNames'
+populated places with their municipality, and every postcode's localities, each
+in the municipality of its nearest populated place; and gives every locality's
+name to its municipality in the search (`directory.place_names`, source
+`be-places`: Borgerhout in Antwerpen, Laeken in Bruxelles / Brussel).
+
+A site is placed in the municipality whose NIS code its list gives, when the code
+is current; else in its postcode's only municipality; else, among its postcode's
+municipalities, the one whose locality is nearest to the site's point; else, the
+postcode unknown, the municipality of the locality nearest to its point within
+about 15 km. It is located at its list's point (`address` precision, a map pin),
+else at its municipality's centre (`city`). The address prints the municipality
+(`Groenebriel 1`, `9000 Gent`).
+
+### Guards
+
+Quarantine within 2% (never approvable), at least 200 records and 100 sites in
+Flanders' list and 100 records and 50 care homes in Wallonia's (never
+approvable), and at most 10% more or fewer sites, 30% more or fewer bytes, than
+the last successful run that read the list (approvable). Then 98% of the sites
+placed in their municipality and 90% at their list's point (approvable), and the
+circuit breakers on Belgium's own pages as everywhere. A site missing from two
+editions in a row is removed.
+
+### Schedule and monitoring
+
+The scheduler runs `etl:be` on the first Sunday of the month at 06:30 UTC
+(`docker/crontab`); `ETL_BE_SCHEDULE_ARGS` adds flags. Exit codes as for Cyprus.
+An unchanged pair of files is skipped. Environment: `ETL_BE_SOURCES`
+(`vlaanderen,wallonie`), `ETL_BE_VLAANDEREN_URL`, `ETL_BE_WALLONIE_URL`,
+`ETL_BE_GEONAMES_URL`, `ETL_BE_POSTCODES_URL` and `ETL_BE_SOURCE_DIR` (like
+`--source-dir`).
+
+### Measured run (files of 30 November 2026)
+
+A dry run over the live files, places imported first (11 departments, 565
+municipalities carrying 1,174 postcodes, 11,912 locality names): Flanders' 5,516
+features gave 1,158 sites (4,350 of kinds not listed, 8 repeated sites, none
+quarantined): 98 general hospital campuses, 43 psychiatric hospital campuses, 808
+care homes, 39 psychiatric care homes, 83 mental-health centre sites and 87 home
+nursing services, all with a point. Wallonia's 857 records gave 583 care homes
+(196 service flats and 78 day centres left out, none quarantined), 579 with a
+point. All 1,741 sites placed: 575 by their NIS code, 1,166 by their postcode;
+1,737 at their list's point, 4 at their municipality's centre. 785 listing pages,
+231 indexable. `etl:place-names --country be` then gave 4,009 other names to
+2,255 localities.
+
+### Local development
+
+```sh
+bun run --cwd packages/etl fixtures:be                       # regenerate the synthetic fixtures
+bun run etl:places --country be --source-dir packages/etl/fixtures/be
+bun run etl:be --source-dir packages/etl/fixtures/be --offline
+ETL_TEST_DATABASE_URL=… bun run --cwd packages/etl test     # includes test/be-integration.test.ts
+```
+
+The fixtures (`packages/etl/fixtures/be`) are synthetic: made-up places of care in
+the OGC API's and ODWB's exact forms (`WZC Voorbeeldhof`, `Résidence Exemple des
+Saules`, CoBRHA numbers from `99901`, SPW numbers ending in `9xx`), a hospital with
+two campuses and its emergency department, a mental-health centre whose own name
+only says its kind, a name in capitals, a home in Laeken and one in Borgerhout, a
+Walloon home of Bastogne's former municipality, one without a point and one with a
+mobile number, every Walloon record naming the made-up director `Testdirecteur
+Exemple` that no page may show; and GeoNames' real codes, names and points for one
+municipality at least in each province.

@@ -223,6 +223,21 @@ listing slugs are Dutch, in the singular (`/nl/apotheek/noord-holland/amsterdam`
 provinces are departments, its municipalities communes. A postcode is read as
 `1431 LA`, `1431LA` or its area `1431`.
 
+Belgium (#247) is two locales, as Switzerland: `nl-BE` under `/be` (the English
+catalog with the Dutch texts and Belgium's overrides on top, `messages/nl.json` and
+`messages/nl-BE.json`) and `fr-BE` under `/be-fr` (the French catalog with
+Belgium's overrides, `messages/fr-BE.json`), each the hreflang alternate of the
+other; `/be-nl/…` redirects to `/be/…`. The Dutch pages take the Netherlands'
+route segments (`/be/zorglocatie/…`, `/be/overzicht`, `/be/zoeken`,
+`/be/juridische-informatie`, `/be/gegevens`), the French ones Switzerland's French
+segments (`/be-fr/etablissement/…`, `/be-fr/annuaire`, `/be-fr/recherche`,
+`/be-fr/mentions-legales`, `/be-fr/donnees`). A place of care's URL ends with its
+key (`…-v10265`, a Flemish facility's CoBRHA number; `…-w193088113`, a Walloon
+care home's SPW number). Listing slugs are Dutch and plural in both languages
+(`/be/woonzorgcentra/oost-vlaanderen/gent`, `/be-fr/woonzorgcentra/liege/liege`):
+the provinces and the Brussels-Capital Region are departments, the municipalities
+communes. A postcode is read as `9000` or `B-9000` on Belgium's pages only.
+
 Each segment follows the locale's prefix: `/fr/annuaire`, `/fr-de/verzeichnis`.
 
 Only French pages are indexed in v1 (`INDEXABLE_LOCALES`): pages in the other

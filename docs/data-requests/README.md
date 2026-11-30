@@ -24,8 +24,10 @@ Ministry of the Interior's addresses and the State Agency of Medicines' pharmaci
 Finnish Service Catalogue's public health service locations, Lithuania from VASPVT's licence
 register of institutions, Slovenia from the health insurer's lists of personal doctors, and Cyprus from the Ministry of
 Health's lists of pharmacies, state hospitals and health centres, Sweden from Läkemedelsverket's licensed pharmacies and
-Västra Götaland's health centres, Malta from the Medicines Authority's licensed pharmacies, and the Netherlands from the IGJ's
-register of established pharmacists and RIVM's hospital locations; the requests below
+Västra Götaland's health centres, Malta from the Medicines Authority's licensed pharmacies, the Netherlands from the IGJ's
+register of established pharmacists and RIVM's hospital locations, and Belgium from Flanders'
+recognised care facilities and Wallonia's care homes, its national pharmacy list waiting on
+`be-afmps.md`; the requests below
 for their registers of people still stand).
 
 ## Tracking
@@ -42,6 +44,7 @@ Update a row the day something happens. Status: `not sent`, `sent`, `extended`, 
 | Czechia (3)        | Czech Medical Chamber list: [cz.md](cz.md#how-to-ask)                                         | Česká lékařská komora                            | Email                                 | None (Act No. 220/1991 Coll., § 6a publication): licence request     | not sent |           |        |         |
 | United Kingdom (4) | LRMP: [GMC licence quote](#united-kingdom-gmc-licence-quote)                                  | GMC registration data team                       | Email                                 | Commercial licence; RPSI 2015, reg. 6, in the alternative (doubtful) | not sent |           |        |         |
 | Belgium (6)        | INAMI list of care providers: [be-inami.md](be-inami.md)                                      | INAMI, DPO                                       | Email and registered post             | Law of 4 May 2016, art. 11                                           | not sent |           |        |         |
+| Belgium (6)        | Pharmacies open to the public: [be-afmps.md](be-afmps.md)                                     | AFMPS/FAGG, DG Inspection                        | Email and registered post             | Law of 4 May 2016, art. 11 (prior permission of the site's notice)   | not sent |           |        |         |
 | Luxembourg (7)     | Register of doctors: [lu-college-medical.md](lu-college-medical.md)                           | Collège médical, copy Ministry of Health         | Email                                 | Law of 29 November 2021, art. 4 (Collège uncertain, Ministry yes)    | not sent |           |        |         |
 | Spain (8)          | REPS: [es-reps.md](es-reps.md)                                                                | Ministry of Health, DG Ordenación Profesional    | General electronic registry, or email | Ley 37/2007, art. 10                                                 | not sent |           |        |         |
 | Spain (8)          | Register of colegiados: [es-cgcom.md](es-cgcom.md)                                            | CGCOM, copy DPO                                  | Email and burofax                     | None under Ley 37/2007; access under Ley 19/2013, art. 17            | not sent |           |        |         |

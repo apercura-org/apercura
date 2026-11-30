@@ -525,6 +525,26 @@ only for new ones. The scheduler reruns the import every Sunday at 05:30 UTC
 (`ETL_NL_SCHEDULE_ARGS` adds flags); exit code `3` when a list was left out
 ([data-import.md](./data-import.md#the-netherlands)).
 
+Belgium (`/be` in Dutch, `/be-fr` in French) has its own import, from Flanders'
+care facilities recognised by the Department of Care (Modellicentie voor gratis
+hergebruik, "Bron: VAZG") and Wallonia's care homes (AViQ via ODWB, CC BY 4.0):
+about 1,750 hospitals, care homes, mental-health centres and home nursing
+services, each at the point its list gives. Import the places first, then
+dry-run it once:
+
+```sh
+apercura-compose run --rm --entrypoint "apercura etl:places" etl --country be
+apercura-compose run --rm --entrypoint "apercura etl:be" etl --dry-run
+apercura-compose run --rm --entrypoint "apercura etl:be" etl
+apercura-compose run --rm --entrypoint "apercura etl:place-names" etl --country be
+```
+
+The places are GeoNames' 10 provinces, the Brussels-Capital Region and the 565
+municipalities of 2025 with their postcodes (CC BY 4.0; the first `etl:be` imports
+them too). The scheduler reruns the import on the first Sunday of the month at
+06:30 UTC (`ETL_BE_SCHEDULE_ARGS` adds flags); exit code `3` when a list was left
+out ([data-import.md](./data-import.md#belgium)).
+
 ## Scheduled jobs
 
 The `scheduler` service runs [`docker/crontab`](../docker/crontab) with
