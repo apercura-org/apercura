@@ -5,6 +5,7 @@ import { NOT_DEPARTMENT_CITY, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
 import { cacheTags } from "../cache-tags";
 import { getSql, hasDatabaseUrl } from "../db";
+import { placeArea } from "./place-area";
 import type { PlaceRef } from "./types";
 
 /*
@@ -143,18 +144,24 @@ export async function getPlaceHub(
 					`
 					: [];
 
-	const departmentCode = place.kind === "department" ? place.code : null;
+	// The place's ids first, then the sites with a page of each (sites_page_place_idx, #225). A
+	// region's hub lists the establishments placed on the region itself only, as before.
+	const area = placeArea(sql, {
+		placeId: place.id,
+		country,
+		isCity,
+		departmentCode: place.kind === "department" ? place.code : null,
+		regionCode: null,
+	});
 	const establishments = await sql<EstablishmentCount[]>`
+		WITH area AS (${area})
 		SELECT s.slug, coalesce(s.finess_name, s.name) AS name,
 			count(DISTINCT p.id)::integer AS "practitionerCount"
-		FROM directory.sites s
-		JOIN directory.places pl ON pl.id = s.place_id
+		FROM area
+		JOIN directory.sites s ON s.place_id = area.id AND s.slug IS NOT NULL AND s.removed_at IS NULL
 		JOIN directory.activities a ON a.site_id = s.id AND a.removed_at IS NULL AND NOT a.hidden
 			AND a.practice_kind IN ('hospital', 'health_center')
 		JOIN directory.practitioners p ON p.id = a.practitioner_id AND p.indexable
-		WHERE s.slug IS NOT NULL AND s.removed_at IS NULL
-			AND (s.place_id = ${place.id} OR (${isCity} AND pl.parent_id = ${place.id})
-				OR (pl.department_code = ${departmentCode} AND pl.country = ${country}))
 		GROUP BY s.slug, coalesce(s.finess_name, s.name)
 		ORDER BY count(DISTINCT p.id) DESC, 2, 1
 		LIMIT 24

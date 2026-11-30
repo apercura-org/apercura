@@ -267,6 +267,13 @@
       "when": 1796245750000,
       "tag": "0037_postcode_search",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796332150000,
+      "tag": "0038_place_hub_indexes",
+      "breakpoints": true
     }
   ]
 }
