@@ -52,7 +52,7 @@ import {
 } from "./config";
 import { COMMANDS, type Command, USAGE } from "./index";
 import { connect } from "./lib/db";
-import { drainOutbox } from "./outbox";
+import { drainOutbox, enqueueMarketTags } from "./outbox";
 import { cliSpawner, listReleaseTasks, runReleaseTasks } from "./release-runner";
 import { RELEASE_TASKS } from "./release-tasks";
 import { runAt } from "./run-at";
@@ -756,6 +756,18 @@ async function main(): Promise<number> {
 			});
 			log(`Revalidation: ${JSON.stringify(outbox)}`);
 			return 0;
+		}
+		// `--markets nl,be`: expire the views that sum up these markets (home figures, directory
+		// index) even with nothing else pending, as a release task does once a fix ships (#275).
+		const markets = String(flags.get("markets") ?? "")
+			.split(",")
+			.map((code) => code.trim().toLowerCase())
+			.filter(Boolean);
+		const invalid = markets.filter((code) => !/^[a-z]{2}$/.test(code));
+		if (invalid.length > 0)
+			throw new Error(`--markets: two-letter codes (got ${invalid.join(", ")})`);
+		if (markets.length > 0) {
+			log(`Market tags enqueued: ${await enqueueMarketTags(sql, markets)}`);
 		}
 		const outbox = await drainOutbox(sql, {
 			appUrl: process.env.APP_URL || null,

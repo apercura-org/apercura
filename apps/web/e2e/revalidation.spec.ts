@@ -170,3 +170,75 @@ test("a small import's precise tags refresh the sitemaps too", async ({ request,
 	expect(drain(baseURL)).toMatchObject({ coarse: false, status: "done" });
 	expect((await snapshot(request)).indexLastmod).toBe("2031-06-16");
 });
+
+/** The text of a page between two markers of its HTML, tags left out. */
+async function between(
+	request: APIRequestContext,
+	path: string,
+	from: string,
+	to: string,
+): Promise<string> {
+	const html = await text(request, path);
+	const start = html.indexOf(from);
+	expect(start, `${path}: ${from}`).toBeGreaterThanOrEqual(0);
+	const end = html.indexOf(to, start + from.length);
+	return html
+		.slice(start, end > start ? end : start + 2_000)
+		.replace(/<[^>]*>/g, " ")
+		.replace(/\s+/g, " ");
+}
+
+// #275: a market's import well under the coarse threshold (the Netherlands', of facilities only)
+// sends its listing tags alone; the home's figures, the directory index and the hub, cached as
+// they were before it, follow from the market and hub tags the drain derives from them.
+test("a market's small import refreshes its home, directory index and hubs", async ({
+	request,
+	baseURL,
+}) => {
+	test.setTimeout(120_000);
+	if (!baseURL) throw new Error("no base URL");
+	const [province] = await sql<{ id: number }[]>`
+		SELECT id FROM directory.places WHERE country = 'NL' AND kind = 'department'
+			AND slug = 'zuid-holland'
+	`;
+	if (!province) throw new Error("Import packages/etl/fixtures/nl first.");
+	const keys = ["apotheek:nl", `apotheek:${province.id}`];
+	const views = async () => ({
+		home: await between(request, "/nl", 'id="listings-heading"', 'id="specimen-heading"'),
+		index: await between(request, "/nl/overzicht", 'href="/nl/overzicht/zuid-holland"', "</li>"),
+		hub: await between(
+			request,
+			"/nl/overzicht/zuid-holland",
+			'href="/nl/apotheek/zuid-holland"',
+			"</li>",
+		),
+	});
+	const bump = async (by: number) => {
+		await sql`
+			UPDATE directory.landing_pages SET practitioner_count = practitioner_count + ${by}
+			WHERE key = ANY (${keys}::text[])
+		`;
+		await sql`
+			INSERT INTO directory.invalidation_outbox (tag)
+			SELECT 'listing:' || unnest(${keys}::text[])
+			ON CONFLICT (tag) DO NOTHING
+		`;
+	};
+	drain(baseURL);
+	await views();
+	const before = await views();
+	try {
+		await bump(1000);
+		// Still the cached answers: what follows is the revalidation's doing.
+		expect(await views()).toEqual(before);
+		expect(drain(baseURL)).toMatchObject({ coarse: false, status: "done" });
+		for (const view of ["home", "index", "hub"] as const) {
+			await expect
+				.poll(async () => (await views())[view], { timeout: 30_000, message: view })
+				.not.toBe(before[view]);
+		}
+	} finally {
+		await bump(-1000);
+		drain(baseURL);
+	}
+});

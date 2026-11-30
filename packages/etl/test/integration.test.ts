@@ -23,7 +23,7 @@ import {
 } from "../fixtures/generate";
 import { buildFrOptions } from "../src/config";
 import { parseQuotedRecord } from "../src/lib/text";
-import { COARSE_TAG_THRESHOLD, drainOutbox } from "../src/outbox";
+import { COARSE_TAG_THRESHOLD, drainOutbox, enqueueMarketTags } from "../src/outbox";
 import { runFr } from "../src/run-fr";
 import type { SuppressedLinesSummary } from "../src/suppressions";
 
@@ -707,12 +707,14 @@ describe.skipIf(!url)("outbox drain against the database", () => {
 			expect(empty).toMatchObject({ pending: 0, status: "done" });
 			expect(app.requests).toEqual([]);
 
-			// Precise tags never match the sitemap queries' tags: `sitemap` goes with them.
+			// Precise tags never match the sitemap queries' tags: `sitemap` goes with them, and so
+			// does the market's tag (#275).
 			await enqueue(["practitioner:12", "listing:medecin-generaliste:fr"]);
 			const precise = await drainOutbox(sql, { appUrl: app.url, secret });
-			expect(precise).toMatchObject({ coarse: false, status: "done", sent: 3 });
+			expect(precise).toMatchObject({ coarse: false, status: "done", sent: 4 });
 			expect(app.requests.flat().sort()).toEqual([
 				"listing:medecin-generaliste:fr",
+				"market:fr",
 				"practitioner:12",
 				"sitemap",
 			]);
@@ -728,13 +730,16 @@ describe.skipIf(!url)("outbox drain against the database", () => {
 			const coarse = await drainOutbox(sql, { appUrl: app.url, secret });
 			expect(coarse).toMatchObject({ coarse: true, status: "done" });
 			expect(app.requests).toHaveLength(1);
-			expect(app.requests[0]?.sort()).toEqual([
+			// The derived market and hub tags go coarse with the others.
+			expect(app.requests[0]?.filter((tag) => !/^(market|hub):/.test(tag)).sort()).toEqual([
 				"listing:*",
 				"place:*",
 				"practitioner:*",
 				"site:*",
 				"sitemap",
 			]);
+			expect(app.requests[0]).toContain("hub:*");
+			expect(app.requests[0]?.every((tag) => tag === "sitemap" || tag.endsWith(":*"))).toBe(true);
 			const [left] = await sql<{ n: number }[]>`
 				SELECT count(*)::integer AS n FROM directory.invalidation_outbox
 			`;
@@ -746,12 +751,78 @@ describe.skipIf(!url)("outbox drain against the database", () => {
 
 	it("keeps the sitemaps' tag for the next drain when the app is unreachable", async () => {
 		await sql`TRUNCATE directory.invalidation_outbox`;
-		await enqueue(["practitioner:12"]);
+		// No such practitioner: no market tag is derived from it.
+		await enqueue(["practitioner:999999999"]);
 		const result = await drainOutbox(sql, { appUrl: null, secret: null });
 		expect(result).toMatchObject({ status: "skipped", pending: 2 });
 		const rows = await sql<{ tag: string }[]>`
 			SELECT tag FROM directory.invalidation_outbox ORDER BY tag
 		`;
-		expect(rows.map((row) => row.tag)).toEqual(["practitioner:12", "sitemap"]);
+		expect(rows.map((row) => row.tag)).toEqual(["practitioner:999999999", "sitemap"]);
+	});
+
+	// #275: the views that sum up a market or a place carry no precise tag; below the coarse
+	// threshold only these derived tags reach them.
+	it("derives the market and hub tags of what the pending tags changed", async () => {
+		const [commune] = await sql<{ id: number; department_id: number }[]>`
+			SELECT c.id, d.id AS department_id FROM directory.places c
+			JOIN directory.places d ON d.country = c.country AND d.kind = 'department'
+				AND d.code = c.department_code
+			WHERE c.country = 'FR' AND c.kind = 'commune'
+			LIMIT 1
+		`;
+		// A site's market is its place's, whatever its country_code (French sites may carry 99000
+		// there): one such site first, if the fixtures have one.
+		const [site] = await sql<{ id: number; country: string }[]>`
+			SELECT s.id, lower(pl.country) AS country FROM directory.sites s
+			JOIN directory.places pl ON pl.id = s.place_id
+			ORDER BY coalesce(s.country_code, '') ~ '^[A-Z]{2}$', s.id
+			LIMIT 1
+		`;
+		expect(commune).toBeDefined();
+		expect(site).toBeDefined();
+		const app = await startRevalidateMock();
+		try {
+			await sql`TRUNCATE directory.invalidation_outbox`;
+			await enqueue([
+				`listing:pharmacie:${commune?.department_id}`,
+				"listing:kardiologie:at",
+				`place:${commune?.id}`,
+				`site:${site?.id}`,
+				"practitioner:999999999",
+				// Coarse tags name no market or place.
+				"listing:*",
+			]);
+			const result = await drainOutbox(sql, { appUrl: app.url, secret });
+			expect(result).toMatchObject({ status: "done", coarse: false });
+			const sent = app.requests.flat();
+			expect(sent).toEqual(
+				expect.arrayContaining([
+					"market:fr",
+					"market:at",
+					`market:${site?.country}`,
+					`hub:${commune?.department_id}`,
+					`hub:${commune?.id}`,
+				]),
+			);
+			expect(sent.filter((tag) => tag.startsWith("market:")).sort()).toEqual(
+				[...new Set(["market:at", "market:fr", `market:${site?.country}`])].sort(),
+			);
+			expect(sent.filter((tag) => tag.startsWith("hub:")).sort()).toEqual(
+				[`hub:${commune?.department_id}`, `hub:${commune?.id}`].sort(),
+			);
+		} finally {
+			await app.close();
+		}
+	});
+
+	it("enqueues a market's tags on demand (`etl:outbox --markets`)", async () => {
+		await sql`TRUNCATE directory.invalidation_outbox`;
+		expect(await enqueueMarketTags(sql, ["NL", "be", "nl"])).toBe(2);
+		const rows = await sql<{ tag: string }[]>`
+			SELECT tag FROM directory.invalidation_outbox ORDER BY tag
+		`;
+		expect(rows.map((row) => row.tag)).toEqual(["market:be", "market:nl"]);
+		await sql`TRUNCATE directory.invalidation_outbox`;
 	});
 });

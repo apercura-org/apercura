@@ -34,7 +34,12 @@ export type DirectoryIndex = { available: boolean; regions: RegionGroup[] };
  */
 export async function getDirectoryIndex(country = "FR"): Promise<DirectoryIndex> {
 	"use cache";
-	cacheTag(cacheTags.coarse.listing, cacheTags.coarse.place);
+	cacheTag(
+		cacheTags.coarse.listing,
+		cacheTags.coarse.place,
+		cacheTags.market(country),
+		cacheTags.coarse.market,
+	);
 	if (!hasDatabaseUrl()) {
 		cacheLife("minutes");
 		return { available: false, regions: [] };
@@ -96,7 +101,12 @@ export async function getPlaceHub(
 ): Promise<PlaceHub> {
 	"use cache";
 	cacheLife("weeks");
-	cacheTag(cacheTags.coarse.listing, cacheTags.place(place.id));
+	cacheTag(
+		cacheTags.coarse.listing,
+		cacheTags.place(place.id),
+		cacheTags.hub(place.id),
+		cacheTags.coarse.hub,
+	);
 	const sql = getSql();
 
 	const listings = await sql<ListingCount[]>`
@@ -207,7 +217,12 @@ export type MarketOverview = {
  */
 export async function getMarketOverview(country: string, limit = 12): Promise<MarketOverview> {
 	"use cache";
-	cacheTag(cacheTags.coarse.listing, cacheTags.coarse.practitioner);
+	cacheTag(
+		cacheTags.coarse.listing,
+		cacheTags.coarse.practitioner,
+		cacheTags.market(country),
+		cacheTags.coarse.market,
+	);
 	if (!hasDatabaseUrl()) {
 		cacheLife("minutes");
 		return { available: false, professions: [], listings: [], updatedAt: null };
@@ -253,6 +268,8 @@ export async function getListingCoverage(
 		cacheTags.coarse.listing,
 		cacheTags.coarse.place,
 		cacheTags.listing(listingSlug, null, country),
+		cacheTags.market(country),
+		cacheTags.coarse.market,
 	);
 	if (!hasDatabaseUrl()) {
 		cacheLife("minutes");

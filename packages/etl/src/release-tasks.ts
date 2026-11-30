@@ -283,4 +283,17 @@ export const RELEASE_TASKS: readonly ReleaseTask[] = [
 			"#273 (#250, #251): open /hr (HZZO's doctors and the nine lists); 251-hr-import was skipped where Croatia had no places",
 		after: ["273-hr-places"],
 	},
+	// #275: the first imports of the Netherlands, Belgium and Croatia never expired the views that
+	// sum up a market (home figures, directory index), which only a coarse tag reached. Imports
+	// now send `market:<cc>` and `hub:<place id>`; this sends the three markets' tags once. Listed
+	// after Croatia's opening import but not `after` it: a blocked Croatian import must not keep
+	// the Dutch and Belgian homes empty. No `markets` condition: where a market has no data, its
+	// tags expire nothing.
+	{
+		id: "275-market-tags",
+		command: "etl:outbox",
+		args: ["--markets=nl,be,hr"],
+		reason:
+			"#275: expire the home figures and directory index of /nl, /be, /be-fr and /hr, cached empty before their first import",
+	},
 ];

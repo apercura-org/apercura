@@ -149,6 +149,14 @@ The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`,
    `sitemap` (queued with the others, so it waits with them when the app is
    unreachable), which the app expires at once: the sitemaps list the new pages
    on the next request ([public-site.md](./public-site.md#revalidation-after-an-import)).
+   It also derives, from the precise tags queued, the tags of the views that sum
+   up a market or a place, which no precise tag reaches (#275): `market:<cc>`
+   (lowercase) for each market a queued listing page, place, site or
+   practitioner belongs to (the home's figures, the directory index), and
+   `hub:<place id>` for each place whose listing pages changed, each changed
+   place and its department (the place hubs). Every producer is covered, the
+   places imports included; `etl:outbox --markets nl,be` queues a market's tag
+   by hand.
 
 A session advisory lock prevents two imports from running at the same time.
 Every run, whatever its outcome, is recorded in `directory.etl_runs` (status

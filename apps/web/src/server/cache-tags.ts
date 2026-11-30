@@ -18,6 +18,17 @@ export const cacheTags = {
 	site: (id: number) => `site:${id}`,
 	place: (id: number) => `place:${id}`,
 	/**
+	 * A market's summaries (home figures, directory index): the import derives it from the
+	 * listing, place, site and practitioner tags of the market it changed (#275), so one market's
+	 * import never expires another's. Lowercase, as in `listing:kardiologie:at`.
+	 */
+	market: (country: string) => `market:${country.toLowerCase()}`,
+	/**
+	 * A place hub: the import derives it from the listing tags of the place and from the place's
+	 * own changes, and those of its communes for a department (#275).
+	 */
+	hub: (placeId: number) => `hub:${placeId}`,
+	/**
 	 * Every sitemap query: expired when the app changes what is indexable, and sent by the
 	 * import with any change.
 	 */
@@ -27,6 +38,8 @@ export const cacheTags = {
 		listing: "listing:*",
 		site: "site:*",
 		place: "place:*",
+		market: "market:*",
+		hub: "hub:*",
 	},
 } as const;
 

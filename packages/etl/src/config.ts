@@ -155,6 +155,7 @@ const VALUE_FLAGS = new Set([
 	"sources",
 	"country",
 	"as-of",
+	"markets",
 ]);
 
 const flagString = (flags: ParsedArgs["flags"], name: string): string | null => {
