@@ -1116,6 +1116,9 @@ Salzburg, claimed pages elsewhere.
 - **Market.** Bulgarian. 29,656 doctors, 7,373 dentists, 29,160 nurses (2020) [EU1].
   Superdoc.bg (paid per doctor); Docplanner absent (VERIFIED [BG5]).
 - **Verdict.** Claimed pages only.
+- **Blocked on** the request for a CC BY 4.0 statement for the NZIS registers of pharmacies,
+  hospitals and outpatient facilities ([`docs/data-requests/bg-nzis.md`](../data-requests/bg-nzis.md),
+  not sent).
 
 ### Croatia (HR)
 
@@ -1253,6 +1256,8 @@ Providers, in Czech.
   found (UNVERIFIED).
 - **Verdict.** Claimed pages only; SOR could feed establishment pages once its terms are
   confirmed with the publisher.
+- **Blocked on** the request for written permission and a licence for SOR
+  ([`docs/data-requests/dk-sor.md`](../data-requests/dk-sor.md), not sent).
 
 ### Estonia (EE)
 
