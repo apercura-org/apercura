@@ -1,4 +1,4 @@
-import { isValidRpps, type SearchQuery } from "@apercura/core";
+import { isPlaceNameText, isValidRpps, type SearchQuery } from "@apercura/core";
 import { type EuropeanPlace, europeanPlaceOf, isEuropeanCityOf } from "@apercura/core/geo";
 import {
 	type Locale,
@@ -16,6 +16,7 @@ import {
 	landingTarget,
 	listingHubExists,
 	matchPlaces,
+	matchPlacesAcross,
 	type PlaceSuggestion,
 	placeSiteCounts,
 	practitionerSlugByRpps,
@@ -160,12 +161,22 @@ function populationOf(found: { places: PlaceSuggestion[] }): number | null {
 }
 
 /**
- * The market a place typed in "Où ?" is searched in, among the open markets knowing a place of
- * that name ("Bergen": Norway's city and a German Gemeinde): the country whose city `named` is
- * (`@apercura/core/geo`, Europe's main cities: Bergen is Norway's), then `home`, then a market
- * with a listing page for the care asked there, then the largest place when every one carries
- * its population (most markets publish none), then the order of the markets. A listing page
- * of the place itself ranks above its department's. Null when no market knows the place.
+ * The market a place typed in "Où ?" is searched in. A search stays in its market (`home`) unless
+ * the place clearly belongs to another one:
+ *
+ * 1. the market whose main city the name is (`named`, `@apercura/core/geo`: "Bergen" is Norway's
+ *    city, not the German Gemeinde), when that market knows it;
+ * 2. else `home`, when it knows the place: its name, or a postcode of that market (a postcode is
+ *    only ever read in the market searched, `parseSearchPostcode`: `33100` in Finland is Tampere's,
+ *    never Bordeaux's);
+ * 3. else, for a place name only (never a postcode, a number or a text no place name normalises
+ *    to, such as "Нарва"), the other markets that know a place of that name, in one indexed query
+ *    bound in time (`matchPlacesAcross`): the one with a listing page for the care asked there,
+ *    then the largest place when every one carries its population (most markets publish none),
+ *    then the order of the markets. A listing page of the place itself ranks above its
+ *    department's.
+ *
+ * Null when no market knows the place.
  */
 async function marketOfPlace(
 	query: SearchQuery,
@@ -173,27 +184,44 @@ async function marketOfPlace(
 	here: MarketCountry,
 	named: EuropeanPlace | null,
 ): Promise<PlaceMarket | null> {
-	const candidate = async (country: MarketCountry): Promise<PlaceMarket | null> => {
-		const found = await placesOfQuery(country, query);
-		if (found.places.length === 0) return null;
+	const withTarget = async (
+		country: MarketCountry,
+		found: { places: PlaceSuggestion[]; where: string },
+	): Promise<PlaceMarket> => {
 		const term = query.who ? translateSearchTerm(query.who, here, country) : null;
 		const place = found.places.length === 1 ? found.places[0] : undefined;
 		const listing =
 			term?.kind === "listing" && place ? await listingTargetOf(term.slug, place, country) : null;
 		return { country, found, target: listing?.target ?? null, around: listing?.around ?? false };
 	};
-	const markets = (
-		await Promise.all([home, ...MARKET_COUNTRIES.filter((other) => other !== home)].map(candidate))
-	).filter((market): market is PlaceMarket => market !== null);
+	const city =
+		named?.kind === "city" && isOpenMarket(named.country.code) ? named.country.code : null;
+	const first = city && city !== home ? [city, home] : [home];
+	const own = await Promise.all(first.map((country) => placesOfQuery(country, query)));
+	for (const [index, found] of own.entries()) {
+		const country = first[index];
+		if (country && found.places.length > 0) return withTarget(country, found);
+	}
+	if (query.postcode || !isPlaceNameText(query.where)) return null;
+
+	const others = MARKET_COUNTRIES.filter((country) => !first.includes(country));
+	const across = await matchPlacesAcross(others, query.where, query.departmentHint);
+	const markets = await Promise.all(
+		others
+			.filter((country) => across.has(country))
+			.map(async (country) =>
+				withTarget(country, {
+					places: await likeliestPlaces(country, across.get(country) ?? [], query),
+					where: query.where,
+				}),
+			),
+	);
 	const populations = markets.map(({ found }) => populationOf(found));
 	const byPopulation = populations.every((population) => population !== null);
-	const city = named?.kind === "city" ? named.country.code : null;
 	const ranked = markets
 		.map((market, order) => ({ market, order, population: populations[order] ?? 0 }))
 		.sort(
 			(a, b) =>
-				Number(b.market.country === city) - Number(a.market.country === city) ||
-				Number(b.market.country === home) - Number(a.market.country === home) ||
 				targetRank(b.market) - targetRank(a.market) ||
 				(byPopulation ? b.population - a.population : 0) ||
 				a.order - b.order,
@@ -208,9 +236,10 @@ async function marketOfPlace(
  * and again by the page for client-side navigations.
  *
  * A search runs in the market of its page (`locale`), or the one the visitor chose in the form
- * (`chosen`, the `pays` parameter). The place is looked up in every open market, and the search
- * runs in the likeliest that knows it (`marketOfPlace`: that market first, but "Bergen" is
- * Norway's city, not a German Gemeinde), in the visitor's language when that market offers it
+ * (`chosen`, the `pays` parameter), whose format alone reads "Où ?" as a postcode (`query`, parsed
+ * for that market). It stays there unless the place clearly belongs to another market
+ * (`marketOfPlace`: "Bergen" is Norway's city, not a German Gemeinde; a place name that market
+ * does not know, found elsewhere), in the visitor's language when that market offers it
  * (`marketLocaleFor`): "Qui ?" is carried over by kind of care (`translateSearchTerm`), to the
  * listing page of the place when there is one, else to its department's when that one lists
  * the care (`listingTargetOf`), else to that market's search with the place set (and the

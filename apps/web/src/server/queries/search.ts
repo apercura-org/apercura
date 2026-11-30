@@ -1,8 +1,14 @@
 import "server-only";
 
+import {
+	isPlaceLookupText,
+	isPlaceNameText,
+	parseSearchPostcode,
+	searchPostcodePrefix,
+} from "@apercura/core";
 import { countryAdapter } from "@apercura/core/country";
 import type { Sql } from "@apercura/db";
-import type { PendingQuery, Row } from "postgres";
+import type { PendingQuery, Row, TransactionSql } from "postgres";
 import { isDepartmentCity } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
 import { bookingEnabled } from "../booking/config";
@@ -95,19 +101,27 @@ const placeColumns = (alias: string) => `
 
 /**
  * Places for "Où ?": names starting with the query first, then by word
- * similarity, then by population, so the largest homonym comes first. A
- * number of 2 to 5 digits is also matched against the start of the postcodes, through the
- * trigram index on `postcode_words` (0035): the two matches are one BitmapOr of two indexes,
- * never a read of every place of the market.
+ * similarity, then by population, so the largest homonym comes first.
+ *
+ * A whole postcode of the market (`parseSearchPostcode`: `33100` in Finland, `411 22` in Sweden,
+ * `TR18` in the UK) suggests exactly the places the search finds for it (`placesByPostcode`), so
+ * the suggestions and the search page never disagree. The start of one (`searchPostcodePrefix`:
+ * `690`, `411 2`, `33-3`) is matched against the start of the places' postcodes, through the
+ * trigram index on `postcode_words` (0035), and of their places of care's, through
+ * `sites_postcode_place_idx` (0037): never a read of every place of the market. A text no place
+ * name can normalise to ("Нарва") suggests nothing, without a query.
  */
 export async function suggestPlaces(
 	query: string,
 	limit = 8,
 	country = "FR",
 ): Promise<PlaceSuggestion[]> {
+	if (parseSearchPostcode(country, query)) return placesByPostcode(country, query, limit);
+	const prefix = searchPostcodePrefix(country, query);
+	if (!prefix && !isPlaceNameText(query)) return [];
 	const sql = getSql();
 	return sql<PlaceSuggestion[]>`
-		WITH q AS (SELECT directory.text_norm(${query}) AS v)
+		WITH q AS (SELECT directory.text_norm(${query}) AS v, ${prefix}::text AS prefix)
 		SELECT ${sql.unsafe(placeColumns("p"))}
 		FROM directory.places p
 		CROSS JOIN q
@@ -116,17 +130,96 @@ export async function suggestPlaces(
 		WHERE p.country = ${country} AND p.kind IN ('commune', 'arrondissement', 'department')
 			AND p.removed_at IS NULL
 			AND (
-				q.v <% directory.text_norm(p.name)
-				OR (q.v ~ '^[0-9]{2,5}$'
-					AND directory.postcode_words(p.postcodes) LIKE '% ' || q.v || '%'
+				(q.v <> '' AND q.v <% directory.text_norm(p.name))
+				OR (q.prefix IS NOT NULL
+					AND directory.postcode_words(p.postcodes) LIKE '% ' || q.prefix || '%'
 					-- The index finds a word starting with the number; a postcode must start with it.
-					AND EXISTS (SELECT 1 FROM unnest(p.postcodes) AS pc WHERE pc LIKE q.v || '%'))
+					AND EXISTS (SELECT 1 FROM unnest(p.postcodes) AS pc WHERE pc LIKE q.prefix || '%'))
+				OR (q.prefix IS NOT NULL AND p.kind <> 'department' AND p.id IN (
+					SELECT s.place_id FROM directory.sites s
+					WHERE s.removed_at IS NULL AND s.place_id IS NOT NULL AND s.postcode IS NOT NULL
+						AND s.postcode LIKE q.prefix || '%'))
 			)
 		ORDER BY (directory.text_norm(p.name) LIKE q.v || '%') DESC,
 			word_similarity(q.v, directory.text_norm(p.name)) DESC,
 			p.population DESC NULLS LAST, p.id
 		LIMIT ${limit}
 	`;
+}
+
+/**
+ * The places of a postcode of a market ("Où ?" read by `parseSearchPostcode`), largest first:
+ *
+ * 1. the places whose own postcodes have it (France's, Switzerland's, Slovenia's and Cyprus's
+ *    postcode lists, the seat's in Germany), the arrondissement of a Paris, Lyon or Marseille
+ *    postcode rather than its city;
+ * 2. else the places its places of care are in, by the postcode their address gives (each import
+ *    stores it in the market's written form): what finds `33100` in Tampere, `411 22` in Göteborg
+ *    or `LV-1050` in Rīga in a market whose places carry no postcode list. A place holding less
+ *    than a tenth of the code's places of care (an address misplaced, a code at a border) is left
+ *    out, so a stray address does not make the search ask which place;
+ * 3. else, for a whole UK postcode, Eircode or Maltese postcode, the places of its area alone
+ *    (`TR18` for `TR18 4EL`, `D02` for `D02 X285`), found the same two ways; an area typed alone
+ *    goes there directly.
+ *
+ * Every step is an index lookup (`places_postcodes_idx`, `sites_postcode_place_idx`).
+ */
+export async function placesByPostcode(
+	country: string,
+	typed: string,
+	limit = 10,
+): Promise<PlaceSuggestion[]> {
+	const postcode = parseSearchPostcode(country, typed);
+	if (!postcode) return [];
+	const sql = getSql();
+	const own = (code: string) => sql<PlaceSuggestion[]>`
+		SELECT ${sql.unsafe(placeColumns("p"))}
+		FROM directory.places p
+		LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
+			AND d.code = p.department_code
+		WHERE p.country = ${country} AND p.kind IN ('commune', 'arrondissement')
+			AND p.removed_at IS NULL AND p.postcodes @> ARRAY[${code}]::text[]
+			AND NOT (p.kind = 'commune' AND EXISTS (
+				SELECT 1 FROM directory.places a
+				WHERE a.parent_id = p.id AND a.kind = 'arrondissement'
+					AND a.postcodes @> ARRAY[${code}]::text[]))
+		ORDER BY p.population DESC NULLS LAST, p.id
+		LIMIT ${limit}
+	`;
+	const ofSites = (pattern: string) => sql<PlaceSuggestion[]>`
+		WITH hits AS (
+			SELECT s.place_id, count(*)::integer AS sites
+			FROM directory.sites s
+			WHERE s.removed_at IS NULL AND s.place_id IS NOT NULL AND s.postcode IS NOT NULL
+				AND s.postcode LIKE ${pattern}
+			GROUP BY s.place_id
+		), ranked AS (
+			SELECT p.id, p.kind, p.code, p.name, p.slug, p.department_code, p.population, p.country,
+				h.sites, max(h.sites) OVER () AS top
+			FROM hits h
+			JOIN directory.places p ON p.id = h.place_id
+			WHERE p.country = ${country} AND p.kind IN ('commune', 'arrondissement')
+				AND p.removed_at IS NULL
+		)
+		SELECT ${sql.unsafe(placeColumns("p"))}
+		FROM ranked p
+		LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
+			AND d.code = p.department_code
+		WHERE p.sites * 10 >= p.top
+		ORDER BY p.sites DESC, p.population DESC NULLS LAST, p.id
+		LIMIT ${limit}
+	`;
+	const full = postcode.code === postcode.area ? null : postcode.code;
+	if (full) {
+		const places = await own(full);
+		if (places.length > 0) return places;
+		const located = await ofSites(full);
+		if (located.length > 0) return located;
+	}
+	if (!postcode.area) return [];
+	const places = await own(postcode.area);
+	if (places.length > 0) return places;
+	return ofSites(`${postcode.area} %`);
 }
 
 export type EstablishmentSuggestion = {
@@ -186,8 +279,55 @@ export async function listingHubsOf(
 const EE_PLACE_KINDS = ["", " linn", " vald", " alev", " alevik", " küla", " linnaosa"] as const;
 
 /**
- * Places a "Où ?" text names exactly: a postcode, or a name (optionally
- * narrowed by a department code). Several rows mean homonyms.
+ * The places of some markets a name names exactly (its normalised form, optionally narrowed by
+ * a department code), with their market: one probe of `places_name_norm_idx` (0037) for all of
+ * them. Estonia's places carry their kind in their name ("Tartu linn", "Haabneeme alevik", "Rae
+ * vald", "Pirita linnaosa"), which nobody types: there, the name alone names them too. Nothing
+ * is looked up for a text no name normalises to (`isPlaceLookupText`: "Нарва").
+ */
+async function placesNamed(
+	sql: Sql | TransactionSql,
+	countries: readonly string[],
+	where: string,
+	hint: string | null,
+	limit: number,
+): Promise<(PlaceSuggestion & { country: string })[]> {
+	if (countries.length === 0 || !isPlaceLookupText(where)) return [];
+	const kinds: string[] = countries.includes("EE") ? [...EE_PLACE_KINDS] : [""];
+	const rows = await sql<(PlaceSuggestion & { country: string; exact: boolean })[]>`
+		WITH q AS (SELECT directory.text_norm(${where}) AS v)
+		SELECT ${sql.unsafe(placeColumns("p"))}, p.country, directory.text_norm(p.name) = q.v AS exact
+		FROM directory.places p
+		CROSS JOIN q
+		LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
+			AND d.code = p.department_code
+		WHERE p.country = ANY (${countries as string[]}::text[])
+			AND p.kind IN ('commune', 'arrondissement', 'department') AND p.removed_at IS NULL
+			AND q.v <> ''
+			AND directory.text_norm(p.name) = ANY (ARRAY(
+				SELECT directory.text_norm(${where} || kind) FROM unnest(${kinds}::text[]) AS kind))
+			AND (${hint}::text IS NULL OR p.department_code = ${hint}::text OR p.code = ${hint}::text)
+		ORDER BY p.population DESC NULLS LAST, p.id
+		LIMIT ${limit}
+	`;
+	// Only Estonia's names are read with their kind after them.
+	return rows
+		.filter((row) => row.exact || row.country === "EE")
+		.map(({ exact: _, ...place }) => place);
+}
+
+/**
+ * "Paris" and "Wien" name both a commune and its department: the commune, whose pages are the
+ * department's anyway.
+ */
+function withoutDepartmentOfCity<T extends PlaceSuggestion>(rows: T[]): T[] {
+	const communes = rows.filter((row) => row.kind !== "department");
+	return communes.length > 0 ? communes : rows;
+}
+
+/**
+ * Places a "Où ?" text names exactly in a market: a postcode of that market (`placesByPostcode`),
+ * or a name (optionally narrowed by a department code). Several rows mean homonyms.
  */
 export async function matchPlaces(input: {
 	country?: string;
@@ -195,46 +335,53 @@ export async function matchPlaces(input: {
 	postcode?: string;
 	departmentHint?: string;
 }): Promise<PlaceSuggestion[]> {
-	const sql = getSql();
-	const hint = input.departmentHint ?? null;
 	const country = input.country ?? "FR";
-	if (input.postcode) {
-		// The arrondissement of a Paris/Lyon/Marseille postcode, else its communes.
-		return sql<PlaceSuggestion[]>`
-			SELECT ${sql.unsafe(placeColumns("p"))}
-			FROM directory.places p
-			LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
-			AND d.code = p.department_code
-			WHERE p.country = ${country} AND p.kind IN ('commune', 'arrondissement')
-				AND p.removed_at IS NULL AND p.postcodes @> ARRAY[${input.postcode}]::text[]
-				AND NOT (p.kind = 'commune' AND EXISTS (
-					SELECT 1 FROM directory.places a
-					WHERE a.parent_id = p.id AND a.kind = 'arrondissement'
-						AND a.postcodes @> ARRAY[${input.postcode}]::text[]))
-			ORDER BY p.population DESC NULLS LAST, p.id
-			LIMIT 10
-		`;
+	if (input.postcode) return placesByPostcode(country, input.postcode);
+	const rows = await placesNamed(
+		getSql(),
+		[country],
+		input.where,
+		input.departmentHint ?? null,
+		10,
+	);
+	return withoutDepartmentOfCity(rows.map(({ country: _, ...place }) => place));
+}
+
+/** How long the lookup of a name across the other markets may take before it is given up. */
+export const PLACES_ACROSS_TIMEOUT_MS = 1500;
+
+/**
+ * The places a name names exactly in other markets than the one searched, by market: one query
+ * for all of them (`placesNamed`), bound by `PLACES_ACROSS_TIMEOUT_MS` (the statement timeout of
+ * its transaction): a lookup that takes longer finds nothing, and the search stays in its market. What the redirect asks when the
+ * market searched knows no place of that name ("Glasgow" from France).
+ */
+export async function matchPlacesAcross(
+	countries: readonly string[],
+	where: string,
+	departmentHint?: string,
+): Promise<Map<string, PlaceSuggestion[]>> {
+	const found = new Map<string, PlaceSuggestion[]>();
+	if (countries.length === 0 || !isPlaceNameText(where)) return found;
+	let rows: (PlaceSuggestion & { country: string })[];
+	try {
+		rows = await getSql().begin(async (tx) => {
+			await tx`SELECT set_config('statement_timeout', ${String(PLACES_ACROSS_TIMEOUT_MS)}, true)`;
+			// A probe of one index: starting parallel workers would cost more than the lookup.
+			await tx`SET LOCAL max_parallel_workers_per_gather = 0`;
+			return placesNamed(tx, countries, where, departmentHint ?? null, 10 * countries.length);
+		});
+	} catch {
+		// Cancelled by the timeout (or the database is unreachable): no other market knows it.
+		return found;
 	}
-	// Estonia's places carry their kind in their name ("Tartu linn", "Haabneeme alevik", "Rae
-	// vald", "Pirita linnaosa"), which nobody types: the name alone names them too.
-	const kinds: string[] = country === "EE" ? [...EE_PLACE_KINDS] : [""];
-	const rows = await sql<PlaceSuggestion[]>`
-		SELECT ${sql.unsafe(placeColumns("p"))}
-		FROM directory.places p
-		LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
-			AND d.code = p.department_code
-		WHERE p.country = ${country} AND p.kind IN ('commune', 'arrondissement', 'department')
-			AND p.removed_at IS NULL
-			AND directory.text_norm(p.name) = ANY (
-				SELECT directory.text_norm(${input.where} || kind) FROM unnest(${kinds}::text[]) AS kind)
-			AND (${hint}::text IS NULL OR p.department_code = ${hint}::text OR p.code = ${hint}::text)
-		ORDER BY p.population DESC NULLS LAST, p.id
-		LIMIT 10
-	`;
-	// "Paris" and "Wien" name both a commune and its department: keep the commune,
-	// whose pages are the department's anyway.
-	const communes = rows.filter((row) => row.kind !== "department");
-	return communes.length > 0 ? communes : rows;
+	for (const { country, ...place } of rows) {
+		const places = found.get(country) ?? [];
+		if (places.length < 10) places.push(place);
+		found.set(country, places);
+	}
+	for (const [country, places] of found) found.set(country, withoutDepartmentOfCity(places));
+	return found;
 }
 
 /**
