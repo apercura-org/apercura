@@ -172,7 +172,8 @@ export function isDepartmentSlug(slug: string, country = "FR"): boolean {
 		country === "CY" ||
 		country === "LV" ||
 		country === "SE" ||
-		country === "MT"
+		country === "MT" ||
+		country === "HR"
 	) {
 		return isPlaceSlug(slug);
 	}

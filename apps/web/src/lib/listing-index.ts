@@ -17,6 +17,7 @@ import {
 	allEsListingSlugs,
 	allFiListingSlugs,
 	allGbListingSlugs,
+	allHrListingSlugs,
 	allIeListingSlugs,
 	allItListingSlugs,
 	allLtListingSlugs,
@@ -64,10 +65,11 @@ const CY_LISTINGS: ReadonlySet<string> = allCyListingSlugs();
 const LV_LISTINGS: ReadonlySet<string> = allLvListingSlugs();
 const SE_LISTINGS: ReadonlySet<string> = allSeListingSlugs();
 const MT_LISTINGS: ReadonlySet<string> = allMtListingSlugs();
+const HR_LISTINGS: ReadonlySet<string> = allHrListingSlugs();
 
 /**
  * True when a listing slug belongs to the market of `locale` (France's, Austria's, the UK's,
- * Czechia's, Spain's, Italy's, Germany's, Switzerland's, Estonia's, Lithuania's, Poland's, Norway's, Ireland's, Slovenia's, Sweden's or Malta's taxonomy).
+ * Czechia's, Spain's, Italy's, Germany's, Switzerland's, Estonia's, Lithuania's, Poland's, Norway's, Ireland's, Slovenia's, Sweden's, Malta's or Croatia's taxonomy).
  */
 function inMarket(slug: string, locale: Locale): boolean {
 	if (marketOf(locale) === "AT") return AT_LISTINGS.has(slug);
@@ -88,6 +90,7 @@ function inMarket(slug: string, locale: Locale): boolean {
 	if (marketOf(locale) === "LV") return LV_LISTINGS.has(slug);
 	if (marketOf(locale) === "SE") return SE_LISTINGS.has(slug);
 	if (marketOf(locale) === "MT") return MT_LISTINGS.has(slug);
+	if (marketOf(locale) === "HR") return HR_LISTINGS.has(slug);
 	const profession = professionOfListingSlug(slug);
 	return Boolean(profession && FR_PROFESSIONS[profession]?.enabled);
 }
@@ -135,7 +138,7 @@ function buildIndex(locale: Locale): ListingEntry[] {
 	const listing = taxonomy.listing as Record<string, string>;
 	const professions = taxonomy.profession as Record<string, string>;
 	// A Czech, Spanish, Italian, German, Swiss, Estonian, Polish, Norwegian, Irish, Finnish,
-	// Lithuanian, Slovenian, Cypriot, Latvian, Swedish or Maltese listing is plural ("Kardiologové", "Farmacias",
+	// Lithuanian, Slovenian, Cypriot, Latvian, Swedish, Maltese or Croatian listing is plural ("Kardiologové", "Farmacias",
 	// "Farmacie", "Apotheken", "Spitäler", "Apteegid", "Ligoninės", "Zobozdravniki", "Aptiekas", "Apoteken",
 	// "Community pharmacies"),
 	// its profession label singular or a field ("Kardiolog", "Farmacia", "Apotheke", "Spital",
@@ -157,6 +160,7 @@ function buildIndex(locale: Locale): ListingEntry[] {
 		"LV",
 		"SE",
 		"MT",
+		"HR",
 	].includes(marketOf(locale));
 	// The everyday words of the locale's language suggest their listing too ("Hausarzt" →
 	// Allgemeinmedizin).

@@ -43,7 +43,7 @@ const SITEMAP_MS_PER_URL = 100;
  * under its segment (France in French, Austria in German, the UK in English, Czechia in Czech,
  * Spain in Spanish, Italy in Italian, Germany in German, Switzerland in its three, Estonia in
  * Estonian, Poland in
- * Polish, Norway in Norwegian, Ireland in English, Finland in Finnish, Lithuania in Lithuanian, Slovenia in Slovenian, Cyprus in Greek, Latvia in Latvian, Sweden in Swedish, Malta in English). Interface
+ * Polish, Norway in Norwegian, Ireland in English, Finland in Finnish, Lithuania in Lithuanian, Slovenia in Slovenian, Cyprus in Greek, Latvia in Latvian, Sweden in Swedish, Malta in English, Croatia in Croatian). Interface
  * translations (/fr-de, /fr-es…) are never listed.
  */
 const SITEMAP_GROUPS = [
@@ -69,6 +69,7 @@ const SITEMAP_GROUPS = [
 	"lv",
 	"se",
 	"mt",
+	"hr",
 ] as const;
 type SitemapGroup = (typeof SITEMAP_GROUPS)[number];
 
@@ -247,12 +248,12 @@ test("the index lists valid chunks of unique URLs, each under its market's segme
 		entries.map((entry) => [entry.url.replace(/\/$/, ""), entry.alternates]),
 	);
 	const about = alternatesOf.get(`${origin}/at/ueber-uns`) ?? {};
-	expect(Object.keys(about)).toHaveLength(21);
+	expect(Object.keys(about)).toHaveLength(22);
 	expect(about["de-DE"]).toBe(`${origin}/de/ueber-uns`);
 	expect(about["de-CH"]).toBe(`${origin}/ch/ueber-uns`);
 	expect(about["x-default"]).toBeUndefined();
-	expect(Object.keys(alternatesOf.get(`${origin}/ie/open-source`) ?? {})).toHaveLength(21);
-	expect(Object.keys(alternatesOf.get(origin) ?? {})).toHaveLength(22);
+	expect(Object.keys(alternatesOf.get(`${origin}/ie/open-source`) ?? {})).toHaveLength(22);
+	expect(Object.keys(alternatesOf.get(origin) ?? {})).toHaveLength(23);
 	expect(alternatesOf.get(`${origin}/de/daten`)).toEqual({});
 	for (const entry of entries) {
 		for (const [hreflang, href] of Object.entries(entry.alternates)) {

@@ -1024,6 +1024,59 @@ export function parseSiPractitionerSegment(segment: string): SiPractitionerSegme
 }
 
 /**
+ * Croatian identifiers: the health insurer (HZZO) numbers every doctor of its lists of contracted
+ * doctors (`Šifra` of the doctor, seven digits that may start with zeros: `0185671`), the page's
+ * key, printed in the URL after `hr` so a Croatian page's segment never reads as another market's
+ * (`/hr/lijecnik/milan-buric-hr0185671`). The institutions' codes (`DZ / Koncesionari`, `Šifra`)
+ * key their practices, never a page.
+ */
+export const HR_ID_SCHEME = "HR-HZZO";
+
+/** True for an HZZO doctor code: seven digits, leading zeros kept (syntax only). */
+export function isValidHrSourceId(value: string): boolean {
+	return /^\d{7}$/.test(value);
+}
+
+/**
+ * {@link slugify} for Croatian text: `č`, `ć`, `š`, `ž` lose their marks (`Šibenik` →
+ * `sibenik`), and `đ`, which has none to lose, is written `d` (`Đakovo` → `dakovo`).
+ */
+export function slugifyHr(text: string): string {
+	return slugify(text.replace(/đ/g, "d").replace(/Đ/g, "D"));
+}
+
+/**
+ * Canonical path segment of a Croatian doctor's page: `{ime-prezime}-hr{code}`
+ * (`milan-buric-hr0185671`), diacritics dropped.
+ */
+export function hrPractitionerSlug(
+	firstName: string,
+	lastName: string,
+	nationalId: string,
+): string {
+	const key = `hr${nationalId}`;
+	const name = slugifyHr(`${firstName} ${lastName}`).slice(0, 80).replace(/-+$/, "");
+	return name ? `${name}-${key}` : key;
+}
+
+export type HrPractitionerSegment = {
+	idScheme: typeof HR_ID_SCHEME;
+	nationalId: string;
+	/** Name part before the key, possibly empty. */
+	namePart: string;
+};
+
+/**
+ * Parses the last segment of a Croatian doctor's URL (`{ime-prezime}-hr{code}`). Returns null
+ * unless it ends with `hr` and a valid HZZO code, so invalid URLs never reach the database.
+ */
+export function parseHrPractitionerSegment(segment: string): HrPractitionerSegment | null {
+	const match = /^(?:([a-z0-9]+(?:-[a-z0-9]+)*)-)?hr(\d{7})$/.exec(segment);
+	if (!match) return null;
+	return { idScheme: HR_ID_SCHEME, nationalId: match[2] ?? "", namePart: match[1] ?? "" };
+}
+
+/**
  * Cypriot identifiers: one scheme per publisher, so a list that fails to import keeps its rows.
  * A private pharmacy of the Pharmaceutical Services' list is keyed by the list's registration
  * number (ΑΜ, `1197`); the list's other identifying columns, the pharmacist's name and home

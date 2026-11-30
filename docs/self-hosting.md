@@ -436,6 +436,25 @@ reruns the import every Wednesday at 05:30 UTC (`ETL_SI_SCHEDULE_ARGS=--sources 
 keeps it to some lists); exit code `3` as for Austria
 ([data-import.md](./data-import.md#slovenia)).
 
+Croatia (`/hr`) has its own import, from the health insurer's lists of the
+doctors it contracts in primary care (HZZO, under its Otvorena dozvola, about
+4,700 family doctors, paediatricians, gynaecologists and dentists). Import the
+places first, then dry-run it once:
+
+```sh
+apercura-compose run --rm --entrypoint "apercura etl:places" etl --country hr
+apercura-compose run --rm --entrypoint "apercura etl:hr" etl --dry-run
+apercura-compose run --rm --entrypoint "apercura etl:hr" etl
+```
+
+The places are GeoNames' (CC BY 4.0, about 1.5 MB downloaded once; the first
+`etl:hr` imports them too): the counties, the towns and municipalities and
+Zagreb's city districts, and a locator of settlements and postcodes kept in the
+database; rerun `etl:places --country hr` once a year. The scheduler reruns the
+import every Sunday at 04:30 UTC (`ETL_HR_SCHEDULE_ARGS=--sources opca,dent`
+keeps it to some lists); exit code `3` as for Austria
+([data-import.md](./data-import.md#croatia)).
+
 Latvia (`/lv`) has its own import, from three CC0 lists of data.gov.lv: the
 National Health Service's GP practices (with the Ministry of the Interior's
 addresses), the hospitals of that list and the State Agency of Medicines'

@@ -1,6 +1,8 @@
 /**
  * Import configuration: environment variables and command-line flags.
  */
+
+import { HZZO_LISTS_PAGE } from "@apercura/core/country";
 import { parseProfessionList } from "@apercura/core/taxonomy";
 import { DEFAULT_AT_PLACES_URL } from "./sources/at/places";
 import { AT_SOURCE_IDS, type AtSourceId } from "./sources/at/types";
@@ -26,6 +28,8 @@ import {
 } from "./sources/gb/places";
 import { DEFAULT_GB_POSTCODES_URL } from "./sources/gb/postcodes";
 import { GB_SOURCE_IDS, type GbSourceId } from "./sources/gb/types";
+import { GEONAMES_HR_URLS } from "./sources/hr/places";
+import { HR_SOURCE_IDS, type HrSourceId } from "./sources/hr/types";
 import { IE_SOURCE_IDS, type IeSourceId, ieSourceUrlVariable } from "./sources/ie/types";
 import { defaultItPlacesUrl } from "./sources/it/places";
 import { IT_SOURCE_IDS, type ItSourceId } from "./sources/it/types";
@@ -1365,6 +1369,92 @@ export function buildSiOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		pageUrl: env.ETL_SI_PAGE_URL || ZZZS_LISTS_PAGE,
 		placesUrl: env.ETL_SI_PLACES_URL || GURS_WFS,
 		today: todayInLjubljana(),
+		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
+		appUrl: offline ? null : env.APP_URL || null,
+		revalidateSecret: env.REVALIDATE_SECRET || null,
+	};
+}
+
+// ---------------------------------------------------------------------------
+// Croatia (`etl:hr`)
+// ---------------------------------------------------------------------------
+
+/** File names expected in `--source-dir` for `etl:hr` (fixtures, offline runs). */
+export const HR_SOURCE_FILES: Record<HrSourceId, string> = {
+	opca: "hzzo-opca.xlsx",
+	ped: "hzzo-ped.xlsx",
+	gin: "hzzo-gin.xlsx",
+	dent: "hzzo-dent.xlsx",
+};
+
+export type HrOptions = {
+	databaseUrl: string;
+	/** The lists to import (default: all four). */
+	sources: HrSourceId[];
+	dryRun: boolean;
+	approveRunId: number | null;
+	force: boolean;
+	sourceDir: string | null;
+	offline: boolean;
+	/** The insurer's page linking the lists' workbooks (`ETL_HR_PAGE_URL`). */
+	pageUrl: string;
+	/**
+	 * GeoNames' Croatian extract and postal codes, for a first run without places
+	 * (`ETL_HR_GEONAMES_URL`, `ETL_HR_POSTCODES_URL`).
+	 */
+	placesUrls: { geonames: string; postcodes: string };
+	today: string;
+	workDir: string | null;
+	appUrl: string | null;
+	revalidateSecret: string | null;
+};
+
+/** Parses a comma-separated list of the insurer's lists (`opca,dent`); throws on unknown ones. */
+export function parseHrSources(value: string | undefined | null): HrSourceId[] {
+	if (!value) return [...HR_SOURCE_IDS];
+	const sources = value
+		.split(",")
+		.map((source) => source.trim())
+		.filter(Boolean);
+	for (const source of sources) {
+		if (!(HR_SOURCE_IDS as readonly string[]).includes(source)) {
+			throw new Error(`Unknown Croatian source: ${source} (known: ${HR_SOURCE_IDS.join(", ")})`);
+		}
+	}
+	if (sources.length === 0) throw new Error("At least one Croatian source is required");
+	return [...new Set(sources)] as HrSourceId[];
+}
+
+/** Today in Zagreb, `YYYY-MM-DD`. */
+export function todayInZagreb(now: Date = new Date()): string {
+	return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zagreb" }).format(now);
+}
+
+/** The URLs of GeoNames' Croatian files, overridable from the environment. */
+export function hrPlacesUrls(env: NodeJS.ProcessEnv): HrOptions["placesUrls"] {
+	return {
+		geonames: env.ETL_HR_GEONAMES_URL || GEONAMES_HR_URLS.geonames,
+		postcodes: env.ETL_HR_POSTCODES_URL || GEONAMES_HR_URLS.postcodes,
+	};
+}
+
+export function buildHrOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEnv): HrOptions {
+	const approve = flagString(flags, "approve");
+	if (approve !== null && !/^\d+$/.test(approve)) {
+		throw new Error(`--approve needs a run id, got ${approve}`);
+	}
+	const offline = flags.has("offline");
+	return {
+		databaseUrl: resolveDatabaseUrl(env),
+		sources: parseHrSources(flagString(flags, "sources") ?? env.ETL_HR_SOURCES),
+		dryRun: flags.has("dry-run"),
+		approveRunId: approve === null ? null : Number(approve),
+		force: flags.has("force"),
+		sourceDir: flagString(flags, "source-dir") ?? env.ETL_HR_SOURCE_DIR ?? null,
+		offline,
+		pageUrl: env.ETL_HR_PAGE_URL || HZZO_LISTS_PAGE,
+		placesUrls: hrPlacesUrls(env),
+		today: todayInZagreb(),
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
 		appUrl: offline ? null : env.APP_URL || null,
 		revalidateSecret: env.REVALIDATE_SECRET || null,

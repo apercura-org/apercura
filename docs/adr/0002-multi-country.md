@@ -1,8 +1,8 @@
 # ADR 0002: Multi-country foundation and European market study
 
-- Status: accepted; France, Austria, the United Kingdom, Czechia, Spain, Italy, Germany, Switzerland, Estonia, Poland, Norway, Ireland, Finland, Lithuania and Slovenia are open
+- Status: accepted; France, Austria, the United Kingdom, Czechia, Spain, Italy, Germany, Switzerland, Estonia, Poland, Norway, Ireland, Finland, Lithuania, Slovenia, Cyprus, Latvia, Sweden, Malta and Croatia are open
 - Date: 2026-11-22; section 2 amended 2026-11-25; Austria opened 2026-11-25; the United Kingdom opened 2026-11-25; Czechia opened 2026-11-26; Spain opened 2026-11-26; Italy opened 2026-11-26; Germany opened 2026-11-26; Switzerland opened 2026-11-27; section 2 amended for Switzerland 2026-11-27; Poland opened 2026-11-27; Estonia opened 2026-11-27; Norway opened 2026-11-27; Ireland opened 2026-11-27; Finland opened 2026-11-27; Lithuania opened 2026-11-27; Slovenia opened 2026-11-27
-- Issue: #45; section 2: #81; market study: #82 (2026-11-25); Austria: #107; United Kingdom: #125; Czechia: #131; Spain: #148; Italy: #150; Germany: #152; Switzerland: #154; Estonia: #165; Poland: #164; Norway: #172; Ireland: #171; Finland: #173; Lithuania: #170; Slovenia: #167
+- Issue: #45; section 2: #81; market study: #82 (2026-11-25); Austria: #107; United Kingdom: #125; Czechia: #131; Spain: #148; Italy: #150; Germany: #152; Switzerland: #154; Estonia: #165; Poland: #164; Norway: #172; Ireland: #171; Finland: #173; Lithuania: #170; Slovenia: #167; Croatia: #245
 
 ## Context
 
@@ -40,11 +40,11 @@ interfaces of France's pages live under `/fr-en`, `/fr-de`, `/fr-es` and
 Until a market opens, its pages are `noindex`, absent from the sitemaps and
 announced by no hreflang (`INDEXABLE_LOCALES = ["fr", "de-AT", "en-GB", "cs-CZ",
 "es-ES", "it-IT", "de-DE", "de-CH", "fr-CH", "it-CH", "et-EE", "pl-PL", "nb-NO", "en-IE", "fi-FI", "lt-LT",
-"sl-SI", "el-CY", "lv-LV", "sv-SE", "en-MT"]`
-since Malta opened: France in French, Austria in German, the UK in British English, Czechia in
+"sl-SI", "el-CY", "lv-LV", "sv-SE", "en-MT", "hr-HR"]`
+since Croatia opened: France in French, Austria in German, the UK in British English, Czechia in
 Czech, Spain in Spanish, Italy in Italian, Germany in German, Switzerland in German, French and
 Italian, Estonia in Estonian, Poland in Polish, Norway in Norwegian Bokmål, Ireland in English,
-Finland in Finnish, Lithuania in Lithuanian, Slovenia in Slovenian, Cyprus in Greek, Latvia in Latvian, Sweden in Swedish, Malta in English). A locale becomes indexable only
+Finland in Finnish, Lithuania in Lithuanian, Slovenia in Slovenian, Cyprus in Greek, Latvia in Latvian, Sweden in Swedish, Malta in English, Croatia in Croatian). A locale becomes indexable only
 with its market, because a German page of a French
 directory is not what a German searching for a doctor near Munich expects.
 
@@ -81,6 +81,7 @@ first domain, only redirects.
 | `/lv/…`                                        | Latvia, in Latvian (open since #166)                            | yes               |
 | `/se/…`                                        | Sweden, in Swedish (open since #175)                            | yes               |
 | `/mt/…`                                        | Malta, in English (open since #176)                             | yes               |
+| `/hr/…`                                        | Croatia, in Croatian (open since #245)                          | yes               |
 | `/be-fr/…`, `/be-nl/…`                         | Later: a market in each of its official languages               | once open         |
 
 The rule is `/{market}` for a market's main language and
@@ -194,7 +195,7 @@ for everything that differs per market. Adapters are pure: no network, no
 database. France wraps the code the app already used; Austria (#107) is the
 first market written against the interface, the United Kingdom (#125) the second, Czechia (#131) the
 third, Spain (#148) the fourth, Italy (#150) the fifth, Germany (#152) the sixth, Switzerland (#154) the seventh, Estonia (#165) the eighth, Poland (#164) the ninth, Norway (#172) the tenth, Ireland (#171) the eleventh, Finland (#173) the twelfth, Lithuania (#170) the thirteenth,
-Slovenia (#167) the fourteenth, Cyprus (#174) the fifteenth, Latvia (#166) the sixteenth, Sweden (#175) the seventeenth, Malta (#176) the eighteenth.
+Slovenia (#167) the fourteenth, Cyprus (#174) the fifteenth, Latvia (#166) the sixteenth, Sweden (#175) the seventeenth, Malta (#176) the eighteenth, Croatia (#245) the nineteenth.
 
 | Member               | France                                                                    | Austria                                                                                                                         | United Kingdom                                                                                                                                                                                     | Czechia                                                                                                                                        | Spain                                                                                                                                             | Italy                                                                                                                                                                                                | Germany                                                                                                                                                                                                                            | Switzerland                                                                                                                                                                                                                                                                                                                    | Estonia                                                                                                                                                                                                                                                                                                                     | Poland                                                                                                                                                                                                                                                                | Norway                                                                                                                                                                                                                                                                  | Ireland                                                                                                                                                                                                                                                                                                                                                                               | Finland                                                                                                                                                                                                                   | Lithuania                                                                                                                                                                                                                                                                  | Slovenia                                                                                                                                                                  | Cyprus                                                                                                                                                                                                                                                                                                       | Latvia                                                                                                                                                                                                                                                                    | Sweden                                                                                                                                                              | Malta                                                                                                                                                                                                                                                            |
 | -------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -836,6 +837,26 @@ specialties mapped to the market's own terms, with catalog labels under
   UK's `pharmacies` nor Ireland's `pharmacy`. Malta was planned under `/mt-en` and opened under
   `/mt`; a Maltese interface goes under `/mt-mt`.
 
+#### What the Croatian opening proved (#245)
+
+- **A publisher's own licence page can settle what a portal leaves blank.** The data.gov.hr
+  copies of HZZO's lists read "Nije navedena", but HZZO's Otvorena dozvola covers everything on
+  its website: the four lists of contracted doctors open Croatia with one page per doctor, as
+  Slovenia, credited with HZZO's sentence, the list's date, the page's URL and the changes made.
+- **A monthly page of renamed files.** The lists' file names carry the month (`web_opca_102026.xlsx`):
+  a run reads HZZO's page once and follows each list by its link text, one download at a time.
+- **Teams are not people.** 207 of 4,906 rows (October 2026) name a team, not a doctor (no given
+  name: `OPĆA MEDICINA17 DZ …`); they are skipped and counted. 4,699 doctors remain, none in two
+  lists, and HZZO's institution code is one per team, so each doctor has one practice.
+- **GeoNames can place a market without a register service.** DGU's units are open but served only
+  as a large GML download; GeoNames' counties, 572 second-level divisions (Zagreb's 17 city
+  districts, the unit HZZO's lists use there) and about 12,400 settlements with their postcodes
+  placed every practice of the live lists: 4,693 at their settlement in their municipality, 6 by
+  their municipality's seat or their county, none unplaced. A postcode is printed only where the
+  settlement has one.
+- **A settlement is the town line again.** Migration `0041_hr_market` extends Slovenia's `locality`
+  to Croatian pages (the settlement, often not the municipality); no other market's payload changes.
+
 ## What is known per market
 
 Research of November 2026, from the sources listed at the end, extended on
@@ -1122,24 +1143,67 @@ Salzburg, claimed pages elsewhere.
 
 ### Croatia (HR)
 
+Open since 2026-11-30 (#245) at `/hr`: doctors' pages from HZZO's lists of contracted primary-care
+doctors.
+
 - **Registry.** The Croatian Medical Chamber's directory of doctors is searchable by name or
   number; the Medical Practice Act makes it a public book (UNVERIFIED, page not fetched
-  [HR1][HR2]). Other chambers not checked. The health insurance fund (HZZO) publishes XLSX lists
-  of contracted primary-care doctors (GPs, paediatricians, gynaecologists, dentists; October
-  2026): doctor code, name, public or private, patient count, practice address (VERIFIED [HR3]).
-- **Access and licence.** The HZZO files are mirrored on data.gov.hr, but their licence field
-  reads "Nije navedena" (not specified) (VERIFIED [HR4]); whether the national Otvorena dozvola
-  applies by default is UNVERIFIED [HR5]. So: bulk files, licence not found.
-- **Health data.** Medical records live in the national health information infrastructure
-  (CEZIH) under the health data act; nothing found that targets a third-party booking site
-  (UNVERIFIED [HR6]).
+  [HR1][HR2]): not used. The health insurance fund (Hrvatski zavod za zdravstveno osiguranje,
+  HZZO) publishes about thirty lists of contracted providers on one page, refreshed monthly
+  (files dated October 2026): four XLSX lists of contracted primary-care doctors (general and
+  family medicine, preschool children, women's health, dental care) with the doctor's code,
+  family and given names, the health centre or concessionaire's code and name, the practice's
+  status and ownership, the number of insured persons and the practice address (settlement,
+  street, number, municipality or Zagreb city district); no postcode, phone or e-mail (VERIFIED
+  2026-11-30 [HR3]). The other lists are establishments, not doctors: outpatient specialist
+  practices with addresses, home nursing and labs (XLSX), pharmacies and the hospital directory
+  (`.xls`, BIFF).
+- **Access and licence.** HZZO's **Otvorena dozvola** (its open licence for the reuse of its
+  information) covers the contents published on its website and every dataset it authors, with
+  their structure and metadata: free, unlimited in time and place, commercial and non-commercial
+  reuse, adaptation and combination allowed; conditions: HZZO's statement of the source with the
+  date of the last change, a link to the dataset, changes marked as such in the source statement,
+  no implied endorsement; without a statement of HZZO's own, "Sadrži informacije tijela javne
+  vlasti u skladu s Otvorenom dozvolom" with a visible link (VERIFIED 2026-11-30 [HR8]). The
+  data.gov.hr mirrors still read "Nije navedena" (not specified) and carry old files (VERIFIED
+  [HR4]): they are not read. Every page prints the sentence, the date of the list and the page's
+  URL, and says what Apercura changed (capitalisation, placing). The four lists' file names
+  change every month (`web_opca_102026.xlsx`): the import reads the page and follows the links by
+  their titles. Only the doctor code, the names, the health centre or concessionaire, the
+  activity and the address are read; the status, ownership and insured-person counts never are.
+  A row with no given name is a team without a named doctor and is left out.
+- **Places.** GeoNames (CC BY 4.0): the 20 counties and the City of Zagreb as departments, the
+  municipalities and towns (and Zagreb's 17 city districts, the unit HZZO's lists use there) as
+  communes, the settlements and GeoNames' postcodes as the locator. DGU's administrative units are
+  under the Otvorena dozvola too, but its open INSPIRE services serve them only as a 219 MB GML
+  download (its WFS is disabled; the RPJ WFS needs an agreement), and the register of geographic
+  names' open WFS gives points without the units they are in (VERIFIED 2026-11-30 [HR9]). A
+  practice is placed in its municipality and at its settlement's point (city precision), never at
+  the building.
+- **Health data.** The GDPR and the Zakon o provedbi Opće uredbe o zaštiti podataka (NN 42/18);
+  the supervisory authority is the Agencija za zaštitu osobnih podataka (AZOP). Medical records
+  live in the national health information infrastructure (CEZIH) under the health data act;
+  nothing targets a directory that handles no patient data, as Croatia has no booking (UNVERIFIED
+  [HR6]). No hosting certification (none found). Doctors' names are personal data: as for
+  Slovenia, a legitimate-interest assessment (art. 6(1)(f)) and an article 14 notice in the
+  privacy notice, removal on objection (art. 21) through the page's form, and suppressions that
+  keep a page from coming back.
+- **Legal pages.** A legal notice with the general information the Zakon o elektroničkoj
+  trgovini (art. 6) asks of a service provider (UNVERIFIED article number, for a lawyer); the
+  privacy notice (GDPR arts. 13, 14 and 21); terms; a voluntary accessibility statement (the
+  Zakon o pristupačnosti mrežnih stranica i programskih rješenja za pokretne uređaje tijela javnog
+  sektora binds public sector bodies); the data page. All in Croatian. Drafts, for a lawyer
+  qualified in Croatia.
 - **Booking and advertising.** The chamber's ethics code and its 2019 rulebook on informing the
-  public ban self-promotion; factual information is allowed (UNVERIFIED [HR7]).
+  public ban self-promotion; factual information is allowed (UNVERIFIED [HR7]). Neutral order, no
+  advertising, no booking.
 - **Market.** Croatian. 14,529 doctors (2021), 3,526 dentists (2020), about 28,000 nurses
   (2021) [EU1]. eDoktor.hr (paid directory and booking), the public Portal zdravlja; Docplanner
   absent (UNVERIFIED).
-- **Verdict.** Claimed pages only today; one written answer from HZZO on the licence would make
-  it a directory from open data for contracted primary care.
+- **Verdict.** Open: a directory of contracted family doctors, paediatricians, gynaecologists and
+  dentists. Next: the establishment lists (outpatient specialists, home nursing, labs) as
+  establishment pages (#250), and the `.xls` pharmacy and hospital lists once they can be read
+  (#251).
 
 ### Cyprus (CY)
 
@@ -2133,7 +2197,7 @@ first. Ireland, planned as `/ie-en`, opened under `/ie`, and Malta, planned as `
 | 15  | Latvia         | `/lv`                        | Open: partial directory (GP practices, pharmacies)        | Opened 2026-11-27 (#166): NVD GP practices with the Ministry of the Interior's addresses (293, naming their GPs), hospitals (66) and the State Agency of Medicines' pharmacies (814), all CC0; VZD places; Latvian; booking off                                                 |
 | 16  | Netherlands    | `/nl`                        | Claimed pages                                             | BIG register is CC0 but one lookup at a time and without addresses; courts accepted ZorgkaartNederland; needs Dutch                                                                                                                                                             |
 | 17  | Portugal       | `/pt`                        | Claimed pages                                             | Registers public by law (Lei 2/2013) but no licence; Doctoralia                                                                                                                                                                                                                 |
-| 18  | Croatia        | `/hr`                        | Claimed pages, directory if HZZO confirms                 | HZZO lists have names and addresses, licence "not specified"                                                                                                                                                                                                                    |
+| 18  | Croatia        | `/hr`                        | Open: directory (contracted doctors)                      | Opened 2026-11-30 (#245): HZZO's lists of contracted GPs, paediatricians, gynaecologists and dentists under HZZO's Otvorena dozvola, GeoNames places; Croatian interface; booking off                                                                                           |
 | 19  | Cyprus         | `/cy`                        | Open: pharmacies, state hospitals, health centres         | Opened 2026-11-27 (#174): the Ministry of Health's lists on data.gov.cy under CC BY 4.0 (699: pharmacies, state hospitals and health centres), CYSTAT's census places; Greek interface; doctors' register unlicensed                                                            |
 | 20  | Romania        | `/ro`                        | Claimed pages                                             | CNAS lists are CC BY 4.0 but carry no address or specialty                                                                                                                                                                                                                      |
 | 21  | Denmark        | `/dk`                        | Claimed pages                                             | Lookup-only register; SOR could seed establishments                                                                                                                                                                                                                             |
@@ -2195,12 +2259,12 @@ Germany's §393 SGB V.
   Czechia's in Czech (`/cz`), Spain's in Spanish (`/es`), Italy's in Italian (`/it`),
   Germany's in German (`/de`), Switzerland's in German, French and Italian (`/ch`, `/ch-fr`,
   `/ch-it`), Estonia's in Estonian (`/ee`), Poland's in Polish (`/pl`), Norway's in Norwegian Bokmål (`/no`), Ireland's in English (`/ie`) and Latvia's in Latvian (`/lv`), Finland's in Finnish
-  (`/fi`), Lithuania's in Lithuanian (`/lt`), Slovenia's in Slovenian (`/si`) and Malta's in English (`/mt`), every interface translation stays `noindex`.
+  (`/fi`), Lithuania's in Lithuanian (`/lt`), Slovenia's in Slovenian (`/si`), Malta's in English (`/mt`) and Croatia's in Croatian (`/hr`), every interface translation stays `noindex`.
 - New markets plug in through an adapter, an ETL source and a path segment on
   apercura.org, without changing the French code paths.
 - Only a handful of markets publish practitioners under a reuse licence
   (Austria's Vienna and Styria lists, Czechia, Poland, and partially Malta,
-  Estonia, Slovenia, open with its personal doctors, and Latvia, whose GPs are named on their practices' pages); the United Kingdom, Spain, Italy, Germany, Switzerland, Ireland, and
+  Estonia, Slovenia, open with its personal doctors, Croatia, open with its contracted doctors, and Latvia, whose GPs are named on their practices' pages); the United Kingdom, Spain, Italy, Germany, Switzerland, Ireland, and
   Poland (whose practices wait for a legal opinion), Finland (a national service catalogue),
   Lithuania and Malta (the Medicines Authority's pharmacies) publish
   practices, centres, places and facilities, not people. Everywhere else a market opens
@@ -2532,6 +2596,8 @@ Market study (#82), labelled by country, all checked on 2026-11-25:
 - HR5. Information Commissioner, Otvorena dozvola: <https://pristupinfo.hr/objavljena-hrvatska-dozvola-licenca-za-otvorene-podatke/>
 - HR6. Zakon o podacima i informacijama u zdravstvu (NN 14/2019): <https://narodne-novine.nn.hr/clanci/sluzbeni/2019_02_14_269.html>
 - HR7. Croatian Medical Chamber, 2019 rulebook on informing the public: <https://www.hlk.hr/EasyEdit/UserFiles/Pravilnici/2019-2020/2-pravilnik-o-nacinu-isticanja-naziva-i-obavjestavanja-javnosti-o-radu-pruzatelja-zdr-usluga-3122019-stupio-na-snagu-13122019.pdf>
+- HR8. HZZO, Otvorena dozvola za ponovnu uporabu informacija: <https://hzzo.hr/pravo-na-pristup-informacijama/otvorena-dozvola-za-ponovnu-uporabu-informacija-hrvatskog-zavoda>
+- HR9. DGU, open data and INSPIRE services: <https://dgu.gov.hr/otvoreni-podaci/6116>; register of geographic names WFS: <https://rgi.dgu.hr/geoserver/wfshr/wfs?SERVICE=WFS&REQUEST=GetCapabilities&version=2.0.0>
 - RO1. Registrul medicilor din România: <https://regmed.cmr.ro/registrul-medicilor>
 - RO2. data.gov.ro, Lista furnizori (CNAS): <https://data.gov.ro/dataset/lista-furnizori>
 - RO3. data.gov.ro API, package metadata: <https://data.gov.ro/api/3/action/package_show?id=lista-furnizori>

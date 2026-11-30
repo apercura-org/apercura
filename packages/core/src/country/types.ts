@@ -1,6 +1,6 @@
 /**
  * Everything that differs from one country market to the next, behind one
- * interface. France, Austria, the United Kingdom, Czechia, Spain, Italy, Germany, Switzerland, Poland, Estonia, Norway, Ireland, Finland, Lithuania, Slovenia, Latvia, Sweden and Malta are implemented; docs/adr/0002-multi-country.md
+ * interface. France, Austria, the United Kingdom, Czechia, Spain, Italy, Germany, Switzerland, Poland, Estonia, Norway, Ireland, Finland, Lithuania, Slovenia, Latvia, Sweden, Malta and Croatia are implemented; docs/adr/0002-multi-country.md
  * lists what is known about every other European market.
  *
  * Adapters are pure data and pure functions: no network, no database. Imports
@@ -28,6 +28,7 @@ export const COUNTRY_CODES = [
 	"LV",
 	"SE",
 	"MT",
+	"HR",
 ] as const;
 
 export type CountryCode = (typeof COUNTRY_CODES)[number];

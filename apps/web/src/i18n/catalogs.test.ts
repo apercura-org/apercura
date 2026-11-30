@@ -6,6 +6,7 @@ import {
 	allEeTaxonomySlugs,
 	allEsTaxonomySlugs,
 	allFiTaxonomySlugs,
+	allHrListingSlugs,
 	allIeListingSlugs,
 	allItListingSlugs,
 	allLtListingSlugs,
@@ -51,6 +52,7 @@ import fi from "../../messages/fi.json";
 import fr from "../../messages/fr.json";
 import frCH from "../../messages/fr-CH.json";
 import gb from "../../messages/gb.json";
+import hr from "../../messages/hr.json";
 import it_ from "../../messages/it.json";
 import itCH from "../../messages/it-CH.json";
 import itIT from "../../messages/it-IT.json";
@@ -124,6 +126,7 @@ const CATALOGS: Record<Locale, unknown> = {
 	"lv-LV": mergeMessages(en, lv as Record<string, unknown>),
 	"sv-SE": mergeMessages(en, se as Record<string, unknown>),
 	"en-MT": mergeMessages(en, enMT as Record<string, unknown>),
+	"hr-HR": mergeMessages(en, hr as Record<string, unknown>),
 };
 
 /** Every message of a catalog by its dotted key (array items are indexed). */
@@ -765,6 +768,31 @@ describe("the Slovenian texts", () => {
 		expect(page.accepts).not.toBe(messagesFor("en").PractitionerPage.slovenia.accepts);
 		expect(page.asOf).toContain("{date}");
 		expect(JSON.stringify(si)).not.toMatch(/ÚZIS|ČÚZK|Ministerstvo zdravotnictví|Národní registr/);
+	});
+});
+
+describe("the Croatian texts", () => {
+	it("only override keys of the English catalog", () => {
+		const english = flatten(en);
+		expect([...flatten(hr).keys()].filter((key) => !english.has(key))).toEqual([]);
+	});
+
+	it("name every Croatian listing and kind of doctor in every catalog", () => {
+		for (const slug of allHrListingSlugs()) {
+			for (const catalog of [en, fr, de, es, it_, hr]) {
+				expect(flatten(catalog).get(`taxonomy.listing.${slug}`), slug).toBeTruthy();
+				expect(flatten(catalog).get(`taxonomy.profession.${slug}`), slug).toBeTruthy();
+			}
+		}
+	});
+
+	it("credit HZZO's lists with the sentence of its open licence, and name no Slovenian source", () => {
+		const english = flatten(en);
+		expect(english.get("DataHr.sources.body")).toContain("Otvorena dozvola");
+		expect(JSON.stringify(hr)).not.toMatch(/ZZZS|GURS|Informacijski pooblaščenec/);
+		for (const catalog of [en, fr, de, es, it_]) {
+			expect(flatten(catalog).get("Search.markets.HR")).toBeTruthy();
+		}
 	});
 });
 

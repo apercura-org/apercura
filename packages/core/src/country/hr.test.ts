@@ -1,0 +1,136 @@
+import { describe, expect, it } from "vitest";
+import { claimPolicyOf } from "../claims";
+import { formatPhoneHr, normalizeHrPostcode, toE164Hr } from "../phone-hr";
+import {
+	HR_ID_SCHEME,
+	hrPractitionerSlug,
+	isValidHrSourceId,
+	parseAtPractitionerSegment,
+	parseCzFacilitySegment,
+	parseHrPractitionerSegment,
+	parsePractitionerSegment,
+	parseSiPractitionerSegment,
+	slugifyHr,
+} from "../slugs";
+import { isHrListingSlug } from "../taxonomy/hr";
+import { adapterOfSegment, croatia, HR_COUNTIES, HR_LIST_IDS, HZZO_LISTS_PAGE } from "./index";
+
+describe("the Croatian adapter", () => {
+	it("is a Croatian-language directory market without booking or e-identity claims", () => {
+		expect(croatia.code).toBe("HR");
+		expect(croatia.segment).toBe("hr");
+		expect(croatia.defaultLocale).toBe("hr");
+		expect(croatia.features).toEqual({ directory: true, booking: false, eIdentityClaim: false });
+		expect(adapterOfSegment("hr")).toBe(croatia);
+		expect(claimPolicyOf("HR").methods).toEqual(["document"]);
+	});
+
+	it("claims no health-data hosting certification", () => {
+		expect(croatia.healthDataHosting.regime).not.toBe("HDS");
+		expect(croatia.healthDataHosting.basis).toMatch(/^No hosting certification/);
+	});
+
+	it("has one time zone and refuses codes that are not counties or GeoNames places", () => {
+		expect(croatia.timeZones).toEqual(["Europe/Zagreb"]);
+		for (const code of ["1", "17", "21", "3190259"]) {
+			expect(croatia.timeZoneOf(code)).toBe("Europe/Zagreb");
+		}
+		for (const code of ["0", "22", "HR01", ""]) {
+			expect(() => croatia.timeZoneOf(code), code).toThrow(RangeError);
+		}
+	});
+
+	it("knows the twenty counties and the City of Zagreb", () => {
+		expect(Object.keys(HR_COUNTIES)).toHaveLength(21);
+		expect(HR_COUNTIES["17"]).toBe("Splitsko-dalmatinska");
+		expect(HR_COUNTIES["21"]).toBe("Grad Zagreb");
+	});
+
+	it("names the insurer's four lists under its Otvorena dozvola, and GeoNames under CC BY 4.0", () => {
+		expect(croatia.registries.map((source) => source.id)).toEqual([...HR_LIST_IDS, "hr-geonames"]);
+		for (const id of HR_LIST_IDS) {
+			const list = croatia.registries.find((source) => source.id === id);
+			expect(list?.provides).toEqual(["practitioners", "activities"]);
+			expect(list?.url).toBe(HZZO_LISTS_PAGE);
+			expect(list?.licence).toContain("Otvorena dozvola");
+			expect(list?.attribution).toBe(
+				"Sadrži informacije tijela javne vlasti u skladu s Otvorenom dozvolom",
+			);
+		}
+		const places = croatia.registries.at(-1);
+		expect(places?.provides).toEqual(["places"]);
+		expect(places?.licence).toContain("CC BY 4.0");
+	});
+
+	it("keys a doctor by the insurer's seven-digit code, in a segment no other market parses", () => {
+		expect(croatia.practitionerIds.map((scheme) => scheme.id)).toEqual([HR_ID_SCHEME]);
+		expect(isValidHrSourceId("0185671")).toBe(true);
+		expect(isValidHrSourceId("185671")).toBe(false);
+		expect(isValidHrSourceId("01856710")).toBe(false);
+		const slug = hrPractitionerSlug("Biserka", "Hirkić", "0189227");
+		expect(slug).toBe("biserka-hirkic-hr0189227");
+		expect(parseHrPractitionerSegment(slug)).toEqual({
+			idScheme: HR_ID_SCHEME,
+			nationalId: "0189227",
+			namePart: "biserka-hirkic",
+		});
+		expect(parseHrPractitionerSegment("hr0189227")?.namePart).toBe("");
+		expect(parseHrPractitionerSegment("biserka-hirkic-0189227")).toBeNull();
+		expect(parseHrPractitionerSegment("biserka-hirkic-hr189227")).toBeNull();
+		expect(parseCzFacilitySegment(slug)).toBeNull();
+		expect(parseAtPractitionerSegment(slug)).toBeNull();
+		expect(parsePractitionerSegment(slug)).toBeNull();
+		expect(parseSiPractitionerSegment(slug)).toBeNull();
+		expect(hrPractitionerSlug("", "", "0000007")).toBe("hr0000007");
+	});
+
+	it("writes Croatian letters without their marks, đ as d", () => {
+		expect(slugifyHr("Đurđica Šimić Žagar")).toBe("durdica-simic-zagar");
+		expect(slugifyHr("Splitsko-dalmatinska")).toBe("splitsko-dalmatinska");
+		expect(slugifyHr("Ćosić")).toBe("cosic");
+	});
+
+	it("normalizes and prints Croatian phone numbers", () => {
+		expect(toE164Hr("01 234 5678")).toBe("+38512345678");
+		expect(toE164Hr("+385 1 234 5678")).toBe("+38512345678");
+		expect(toE164Hr("00385 91 123 4567")).toBe("+385911234567");
+		expect(toE164Hr("021/123-456")).toBe("+38521123456");
+		expect(toE164Hr("0800 1234")).toBe("+3858001234");
+		expect(toE164Hr("+43 1 234567")).toBe("+431234567");
+		expect(toE164Hr("12345")).toBeNull();
+		expect(toE164Hr("")).toBeNull();
+		expect(formatPhoneHr("+38512345678")).toBe("01 234 5678");
+		expect(formatPhoneHr("+38521123456")).toBe("021 123 456");
+		expect(formatPhoneHr("+385911234567")).toBe("091 123 4567");
+		expect(formatPhoneHr("+3858001234")).toBe("0800 1234");
+		expect(formatPhoneHr("+431234567")).toBe("+431234567");
+	});
+
+	it("reads five-digit postcodes and prints an address street first", () => {
+		expect(normalizeHrPostcode("10000")).toBe("10000");
+		expect(normalizeHrPostcode("HR-21000")).toBe("21000");
+		expect(normalizeHrPostcode("21000.0")).toBe("21000");
+		expect(normalizeHrPostcode("1000")).toBeNull();
+		expect(normalizeHrPostcode("01000")).toBeNull();
+		expect(
+			croatia.address.lines({ street: "Antuna Mihanovića 8", postcode: "43000", city: "Bjelovar" }),
+		).toEqual(["Antuna Mihanovića 8", "43000 Bjelovar"]);
+		expect(croatia.address.lines({ street: null, postcode: null, city: "Nova Rača" })).toEqual([
+			"Nova Rača",
+		]);
+		expect(isHrListingSlug("dentalna-medicina")).toBe(true);
+	});
+
+	it("names the market's own legal bases", () => {
+		const bases = croatia.legalPages.map((page) => page.basis).join(" ");
+		expect(bases).toContain("Zakon o elektroničkoj trgovini");
+		expect(bases).toContain("NN 42/18");
+		expect(bases).not.toMatch(/LCEN|DSGVO|CNIL|ZEPT/);
+		expect(croatia.legalPages.map((page) => page.id)).toEqual([
+			"legal-notice",
+			"privacy",
+			"terms",
+			"accessibility",
+		]);
+	});
+});

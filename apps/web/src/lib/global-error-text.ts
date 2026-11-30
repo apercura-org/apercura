@@ -114,6 +114,14 @@ export const GLOBAL_ERROR_TEXT: Record<CatalogLanguage, GlobalErrorText> = {
 		home: "Nazaj na domačo stran",
 		reference: "Oznaka za podporo: {digest}",
 	},
+	hr: {
+		metaTitle: "Stranica nije dostupna · Apercura",
+		title: "Ova se stranica nije mogla prikazati",
+		body: "Pri pripremi stranice došlo je do pogreške na našoj strani. Pokušajte ponovno; ako se pogreška ponovi, vratite se za nekoliko minuta.",
+		retry: "Pokušaj ponovno",
+		home: "Natrag na početnu stranicu",
+		reference: "Oznaka za podršku: {digest}",
+	},
 	el: {
 		metaTitle: "Η σελίδα δεν είναι διαθέσιμη · Apercura",
 		title: "Δεν ήταν δυνατό να εμφανιστεί αυτή η σελίδα",

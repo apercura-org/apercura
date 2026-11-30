@@ -8,6 +8,7 @@ import {
 	allEsListingSlugs,
 	allFiListingSlugs,
 	allGbListingSlugs,
+	allHrListingSlugs,
 	allIeListingSlugs,
 	allItListingSlugs,
 	allLtListingSlugs,
@@ -52,6 +53,7 @@ const MARKETS = [
 	"LV",
 	"SE",
 	"MT",
+	"HR",
 ] as const satisfies readonly MarketCountry[];
 
 /** The listings of each market (France: its imported professions only). */
@@ -78,6 +80,7 @@ const LISTED: Record<MarketCountry, (slug: string) => boolean> = {
 	LV: (slug) => allLvListingSlugs().has(slug),
 	SE: (slug) => allSeListingSlugs().has(slug),
 	MT: (slug) => allMtListingSlugs().has(slug),
+	HR: (slug) => allHrListingSlugs().has(slug),
 };
 
 /** Slugs a market maps but does not list yet: France's professions not imported. */
@@ -101,6 +104,7 @@ const MAPPED: Record<MarketCountry, (slug: string) => boolean> = {
 	LV: () => false,
 	SE: () => false,
 	MT: () => false,
+	HR: () => false,
 };
 
 const listing = (slug: string): SearchTerm => ({ kind: "listing", slug });
@@ -558,6 +562,21 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["bolnišnica", UNLISTED],
 		["urgenca", UNLISTED],
 	],
+	HR: [
+		["liječnik", listing("obiteljska-medicina")],
+		["obiteljski liječnik", listing("obiteljska-medicina")],
+		["doktor opće medicine", listing("obiteljska-medicina")],
+		["GP", listing("obiteljska-medicina")],
+		["pedijatar", listing("pedijatrija")],
+		["ginekologinja", listing("ginekologija")],
+		["zubar", listing("dentalna-medicina")],
+		["stomatolog", listing("dentalna-medicina")],
+		["doktor dentalne medicine", listing("dentalna-medicina")],
+		["dentist", listing("dentalna-medicina")],
+		["ljekarna", UNLISTED],
+		["bolnica", UNLISTED],
+		["hitna pomoć", UNLISTED],
+	],
 	CY: [
 		["φαρμακείο", listing("farmakeia")],
 		["Φαρμακείο", listing("farmakeia")],
@@ -660,6 +679,8 @@ describe("a name", () => {
 		["Example Pharmacy Cork", "IE"],
 		["Ana Primer", "SI"],
 		["Kolar", "SI"],
+		["Ana Primjer", "HR"],
+		["Horvat", "HR"],
 		["Exempel Storgatan", "SE"],
 		["Example Pharmacy Sliema", "MT"],
 		["", "FR"],
@@ -682,6 +703,7 @@ describe("a name", () => {
 		expect(resolveListing("Spital", "AT")).toBeNull();
 		expect(resolveListing("zubař", "CH")).toBeNull();
 		expect(resolveListing("zubař", "SI")).toBeNull();
+		expect(resolveListing("Hausarzt", "HR")).toBeNull();
 		expect(resolveListing("zobar", "CZ")).toBeNull();
 	});
 });
@@ -703,6 +725,8 @@ describe("the suggestions of “Qui ?”", () => {
 		expect(slugs("casa per an", "it-CH")).toEqual(["pflegeheim"]);
 		expect(slugs("zoba", "sl-SI")).toEqual(["zobozdravnik"]);
 		expect(slugs("osebni zdr", "sl-SI")).toEqual(["druzinski-zdravnik"]);
+		expect(slugs("zuba", "hr-HR")).toEqual(["dentalna-medicina"]);
+		expect(slugs("obiteljski lij", "hr-HR")).toEqual(["obiteljska-medicina"]);
 		expect(slugs("médecin trait", "fr")).toEqual(["medecin-generaliste"]);
 		expect(slugs("dentist", "en")).toContain("chirurgien-dentiste");
 		expect(slugs("φαρμακ", "el-CY")).toEqual(["farmakeia"]);

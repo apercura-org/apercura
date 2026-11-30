@@ -393,6 +393,7 @@ hospital or health centre is listed. Left:
 
 - Slovenia opened (section 15).
 - Latvia (`/lv`): open, see below.
+- Croatia (`/hr`): open, see below.
 
 #### Latvia (`/lv`): open, GP practices, hospitals and pharmacies
 
@@ -581,6 +582,31 @@ documents, no booking ([data import](./docs/data-import.md#slovenia),
   market of doctors' pages needs its own page handling.
 - Booking stays off.
 
+### 15b. Croatia (`/hr`): open, directory of contracted doctors
+
+Done in [#245](https://github.com/apercura-org/apercura/issues/245): `/hr` in Croatian (`hr-HR`),
+built weekly by `etl:hr` from HZZO's four lists of contracted doctors (general and family
+medicine, preschool children, women's health, dental care) under HZZO's Otvorena dozvola: one page
+per doctor (about 4,700), each with the health centre or practice and its address, placed in the
+counties and municipalities (Zagreb's city districts) of GeoNames (CC BY 4.0) at their
+settlement's point (city precision), with HZZO's source statement, the list's date and URL and the
+changes made on every page, a legal notice, a GDPR privacy notice with the legitimate-interest
+assessment ([`docs/legal/lia-croatia-doctors.md`](./docs/legal/lia-croatia-doctors.md)) and the
+article 14 information, claims by documents, no booking
+([data import](./docs/data-import.md#croatia), [ADR 0002](./docs/adr/0002-multi-country.md#croatia-hr)).
+Left:
+
+- Have a Croatian lawyer review the legal notice (Zakon o elektroničkoj trgovini), privacy notice
+  (the legitimate-interest assessment, the article 14 notice, AZOP), terms and data page, and the
+  source statement against the Otvorena dozvola's conditions.
+- Have a native speaker proofread the Croatian catalog (`messages/hr.json`).
+- HZZO's establishment lists (outpatient specialist practices, home nursing, labs) as
+  establishment pages (#250), and the `.xls` pharmacy and hospital lists once they can be read
+  (#251).
+- Send the request of [`docs/data-requests/hr-hzzo.md`](./docs/data-requests/hr-hzzo.md#how-to-ask)
+  (founder): the portal's licence field, stable addresses, readable pharmacy and hospital lists.
+- Booking stays off.
+
 ### 14. Cyprus (`/cy`): open, directory of pharmacies, state hospitals and health centres
 
 Done in [#174](https://github.com/apercura-org/apercura/issues/174): `/cy` in Greek (`el-CY`),
@@ -636,9 +662,9 @@ is listed. Left:
 
 ### Later
 
-The Netherlands, Portugal, Croatia, Romania, Denmark, Slovakia,
+The Netherlands, Portugal, Romania, Denmark, Slovakia,
 Hungary, Bulgaria, Iceland and Liechtenstein open with claimed pages when there is demand.
-Croatia (HZZO) becomes a directory if its publisher confirms an open licence, and Cyprus adds
+Cyprus adds
 its doctors if the Medical Council's register is published under one. Booking in Finland waits for a ruling on whether a booking site is a registered system
 connected to Kanta, and Greece for a legal opinion on Law 3418/2005 art. 17.
 

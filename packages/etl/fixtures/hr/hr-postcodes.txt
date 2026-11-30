@@ -1,0 +1,8 @@
+HR	43000	Bjelovar	Županija	01			Bjelovar		45.8986	16.8423	4
+HR	43290	Grubišno Polje	Županija	01			Grubišno Polje		45.7	17.1667	4
+HR	43293	Veliki Zdenci	Županija	01			Grubišno Polje		45.65	17.1167	4
+HR	21000	Split	Županija	15			Split		43.5089	16.4392	4
+HR	10000	Zagreb	Županija	21			Zagreb		45.8144	15.978	4
+HR	10010	Zagreb	Županija	21			Zagreb		45.7833	15.9667	4
+HR	51000	Rijeka	Županija	12			Rijeka		45.3431	14.4092	4
+HR	43282	Primjerno Selo	Županija	01			Grubišno Polje		45.72	17.2	4

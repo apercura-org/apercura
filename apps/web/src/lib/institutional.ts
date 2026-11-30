@@ -110,7 +110,12 @@ export type InstitutionalNamespace =
 	| "PrivacyMt"
 	| "TermsMt"
 	| "AccessibilityMt"
-	| "DataMt";
+	| "DataMt"
+	| "LegalNoticeHr"
+	| "PrivacyHr"
+	| "TermsHr"
+	| "AccessibilityHr"
+	| "DataHr";
 
 /**
  * The markets whose catalog writes the about page itself, in the market's language, for its own
@@ -131,6 +136,7 @@ export const OWN_ABOUT_MARKETS: ReadonlySet<MarketCountry> = new Set<MarketCount
 	"CY",
 	"LV",
 	"SE",
+	"HR",
 ]);
 
 /** True when the about page of `locale` reads `AboutPage.market`, not its catalog's own text. */

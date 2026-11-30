@@ -1,4 +1,8 @@
 import {
+	HR_DENTIST,
+	HR_FAMILY_DOCTOR,
+	HR_GYNAECOLOGIST,
+	HR_PAEDIATRICIAN,
 	SI_CHILDREN_DOCTOR,
 	SI_DENTIST,
 	SI_FAMILY_DOCTOR,
@@ -382,6 +386,11 @@ const MEDICAL_SPECIALTIES: Record<string, readonly MedicalSpecialty[]> = {
 	"otroski-zdravnik": ["https://schema.org/Pediatric"],
 	ginekolog: ["https://schema.org/Gynecologic"],
 	zobozdravnik: ["https://schema.org/Dentistry"],
+	// Croatia's contracted doctors (Croatian listing slugs).
+	"obiteljska-medicina": ["https://schema.org/PrimaryCare"],
+	pedijatrija: ["https://schema.org/Pediatric"],
+	ginekologija: ["https://schema.org/Gynecologic"],
+	"dentalna-medicina": ["https://schema.org/Dentistry"],
 	// Sweden's facilities (Swedish listing slugs).
 	apoteken: ["https://schema.org/PharmacySpecialty"],
 	vardcentraler: ["https://schema.org/PrimaryCare"],
@@ -839,13 +848,17 @@ export function practitionerNodes(input: PractitionerInput): Thing[] {
 		].map(compact);
 	}
 	// Physicians: French profession 10, Austrian ARZT, Slovenia's family, children's and school
-	// doctors and gynaecologists. Dentists: 40, ZAHNARZT, SI_DENTIST.
+	// doctors and gynaecologists, Croatia's family doctors, paediatricians and gynaecologists.
+	// Dentists: 40, ZAHNARZT, SI_DENTIST, HR_DENTIST.
 	if (
 		input.professionCode === "10" ||
 		input.professionCode === "ARZT" ||
 		input.professionCode === SI_FAMILY_DOCTOR ||
 		input.professionCode === SI_CHILDREN_DOCTOR ||
-		input.professionCode === SI_GYNAECOLOGIST
+		input.professionCode === SI_GYNAECOLOGIST ||
+		input.professionCode === HR_FAMILY_DOCTOR ||
+		input.professionCode === HR_PAEDIATRICIAN ||
+		input.professionCode === HR_GYNAECOLOGIST
 	) {
 		person = {
 			"@type": "IndividualPhysician",
@@ -857,7 +870,8 @@ export function practitionerNodes(input: PractitionerInput): Thing[] {
 	} else if (
 		input.professionCode === "40" ||
 		input.professionCode === "ZAHNARZT" ||
-		input.professionCode === SI_DENTIST
+		input.professionCode === SI_DENTIST ||
+		input.professionCode === HR_DENTIST
 	) {
 		person = {
 			"@type": "Dentist",

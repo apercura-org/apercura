@@ -29,6 +29,7 @@ describe("country adapters", () => {
 			"LV",
 			"SE",
 			"MT",
+			"HR",
 		]);
 		expect(COUNTRY_CODES).toEqual([
 			"FR",
@@ -50,6 +51,7 @@ describe("country adapters", () => {
 			"LV",
 			"SE",
 			"MT",
+			"HR",
 		]);
 	});
 

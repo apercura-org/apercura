@@ -24,6 +24,7 @@ export type SearchAliasLanguage =
 	| "fi"
 	| "lt"
 	| "sl"
+	| "hr"
 	| "el"
 	| "lv"
 	| "sv";

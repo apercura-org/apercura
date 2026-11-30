@@ -1,0 +1,287 @@
+/**
+ * End-to-end Croatian import over the SYNTHETIC fixtures (`fixtures/generate-hr.ts`), next to the
+ * French ones, against a real PostgreSQL + PostGIS database with the migrations applied.
+ *
+ * Opt-in and DESTRUCTIVE for the directory tables: it only runs when ETL_TEST_DATABASE_URL is
+ * set (CI sets it to a throwaway service container).
+ */
+import { copyFileSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import postgres from "postgres";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { writeFixtures } from "../fixtures/generate";
+import { type HrFixtureOptions, writeHrFixtures } from "../fixtures/generate-hr";
+import { buildFrOptions, buildHrOptions } from "../src/config";
+import { runFr } from "../src/run-fr";
+import { runHr } from "../src/run-hr";
+
+const url = process.env.ETL_TEST_DATABASE_URL;
+const FR_FIXTURES = join(import.meta.dirname, "..", "fixtures", "fr");
+const FR_PLACE_FILES = [
+	"regions.json",
+	"departements.json",
+	"communes.json",
+	"arrondissements.json",
+];
+
+const tempDir = (name: string) => mkdtempSync(join(tmpdir(), `apercura-etl-${name}-test-`));
+
+function hrDir(options: HrFixtureOptions = {}): string {
+	const dir = tempDir("hr");
+	writeHrFixtures(dir, options);
+	return dir;
+}
+
+function frDir(): string {
+	const dir = tempDir("fr");
+	writeFixtures(dir);
+	for (const name of FR_PLACE_FILES) copyFileSync(join(FR_FIXTURES, name), join(dir, name));
+	return dir;
+}
+
+const offline = (dir: string, flags: Record<string, string | true>) =>
+	new Map<string, string | true>([
+		["source-dir", dir],
+		["offline", true],
+		...Object.entries(flags),
+	]);
+
+const env = () => ({ DATABASE_URL_ETL: url });
+const runCroatia = (dir: string, flags: Record<string, string | true> = {}) =>
+	runHr(buildHrOptions(offline(dir, flags), env()), () => {});
+const runFrance = (dir: string, flags: Record<string, string | true> = {}) =>
+	runFr(buildFrOptions(offline(dir, flags), env()), () => {});
+
+describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
+	const sql = postgres(url ?? "", { max: 1, onnotice: () => {} });
+	const dirs: string[] = [];
+	const dir = (options: HrFixtureOptions = {}) => {
+		const made = hrDir(options);
+		dirs.push(made);
+		return made;
+	};
+	const base = dir();
+	const count = async (query: string) => {
+		const [row] = await sql.unsafe<{ n: number }[]>(`SELECT count(*)::integer AS n FROM ${query}`);
+		return row?.n ?? 0;
+	};
+	const snapshot = async (country: string) => {
+		const [row] = await sql<{ people: number; indexable: number; pages: number; hash: string }[]>`
+			SELECT count(*)::integer AS people, count(*) FILTER (WHERE p.indexable)::integer AS indexable,
+				(SELECT count(*) FROM directory.practitioner_pages WHERE country = ${country})::integer AS pages,
+				md5(string_agg(p.id || ':' || p.updated_at, ',' ORDER BY p.id)) AS hash
+			FROM directory.practitioners p WHERE p.country = ${country}
+		`;
+		return row;
+	};
+	const doctor = async (id: string) => {
+		const [row] = await sql<
+			{
+				slug: string;
+				first_name: string;
+				last_name: string;
+				profession_code: string;
+				listing_slug: string;
+				status: string;
+				indexable: boolean;
+				missing_runs: number;
+			}[]
+		>`
+			SELECT slug, first_name, last_name, profession_code, listing_slug, status, indexable,
+				missing_runs
+			FROM directory.practitioners WHERE country = 'HR' AND id_scheme = 'HR-HZZO' AND national_id = ${id}
+		`;
+		return row;
+	};
+	const page = async (id: string) => {
+		const [row] = await sql<{ payload: Record<string, unknown> }[]>`
+			SELECT pg.payload FROM directory.practitioner_pages pg
+			JOIN directory.practitioners p ON p.id = pg.practitioner_id
+			WHERE p.country = 'HR' AND p.national_id = ${id}
+		`;
+		return row?.payload as
+			| {
+					activities: {
+						source: string;
+						sectorCode: string | null;
+						site: {
+							name: string;
+							addressLine: string | null;
+							postcode: string | null;
+							locality: string;
+							placeName: string;
+						};
+					}[];
+			  }
+			| undefined;
+	};
+
+	beforeAll(async () => {
+		await sql.unsafe(`
+			TRUNCATE directory.etl_runs, directory.invalidation_outbox, directory.geocode_cache,
+				directory.suppressions, directory.places RESTART IDENTITY CASCADE
+		`);
+		await sql`DELETE FROM directory.meta WHERE key = 'hr:locator'`;
+		expect((await runFrance(frDir())).status).toBe("succeeded");
+	});
+
+	afterAll(async () => {
+		await sql.end();
+		for (const made of dirs) rmSync(made, { recursive: true, force: true });
+	});
+
+	it("imports the places, the locator and the four lists without touching France", async () => {
+		const france = await snapshot("FR");
+		const outcome = await runCroatia(base);
+		expect(outcome.status).toBe("succeeded");
+		expect(outcome.sourceErrors).toEqual({});
+		const totals = outcome.stats.totals as Record<string, unknown>;
+		expect(totals.sites).toBe(7);
+		expect(totals.placed).toBe(7);
+		expect(totals.located).toBe(7);
+		expect(totals.byProfession).toEqual({
+			HR_FAMILY_DOCTOR: 723,
+			HR_PAEDIATRICIAN: 102,
+			HR_GYNAECOLOGIST: 101,
+			HR_DENTIST: 682,
+		});
+		// The team without a named doctor is no page.
+		expect((outcome.stats.sources as Record<string, { skipped: object }>).opca?.skipped).toEqual({
+			"team without a named doctor": 1,
+		});
+		expect(await doctor("5559901")).toBeUndefined();
+		expect(await snapshot("FR")).toEqual(france);
+		expect(await count("directory.places WHERE country = 'HR' AND kind = 'department'")).toBe(21);
+		expect(await count("directory.places WHERE country = 'HR' AND kind = 'commune'")).toBe(25);
+		expect(await count("directory.meta WHERE key = 'hr:locator'")).toBe(1);
+		// The City of Zagreb is found as "Zagreb", a village in its municipality.
+		expect(
+			await count(
+				"directory.place_names n JOIN directory.places p ON p.id = n.place_id WHERE n.country = 'HR' AND n.name = 'Zagreb' AND p.kind = 'department' AND p.code = '21'",
+			),
+		).toBe(1);
+		expect(
+			await count(
+				"directory.place_names n JOIN directory.places p ON p.id = n.place_id WHERE n.country = 'HR' AND n.name = 'Veliki Zdenci' AND p.code = '3199514'",
+			),
+		).toBe(1);
+		const [run] = await sql<{ files: Record<string, { lastModified: string }> }[]>`
+			SELECT files FROM directory.etl_runs WHERE source = 'hr' ORDER BY id DESC LIMIT 1
+		`;
+		expect(run?.files["hr-hzzo-opca"]?.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+		expect(run?.files["hr-geonames"]?.lastModified).toBe("2026-11-20");
+		const croatia = await snapshot("HR");
+		expect((await runFrance(frDir(), { force: true })).status).toBe("succeeded");
+		expect(await snapshot("HR")).toEqual(croatia);
+	});
+
+	it("names each doctor and places each practice at its settlement", async () => {
+		expect(await doctor("5550003")).toMatchObject({
+			slug: "marija-ogledni-primjernic-hr5550003",
+			first_name: "Marija",
+			last_name: "Ogledni-Primjernić",
+			profession_code: "HR_FAMILY_DOCTOR",
+			listing_slug: "obiteljska-medicina",
+			indexable: true,
+		});
+		// A code with a leading zero keeps it.
+		expect((await doctor("0555008"))?.slug).toBe("nikolina-ogledic-hr0555008");
+		const villager = await page("5550002");
+		expect(villager?.activities.map((a) => [a.sectorCode, a.source])).toEqual([
+			["opca", "hr-hzzo-opca"],
+		]);
+		// A village of Grubišno Polje: the address says the village, the place is the town.
+		expect(villager?.activities[0]?.site).toMatchObject({
+			addressLine: null,
+			postcode: "43293",
+			locality: "Veliki Zdenci",
+			placeName: "Grubišno Polje",
+		});
+		expect((await page("5550001"))?.activities[0]?.site).toMatchObject({
+			name: "O.DZ Primjer lok.Bjelovar-om.",
+			addressLine: "Primjerna ulica 8",
+			postcode: "43000",
+			locality: "Bjelovar",
+		});
+		// Zagreb has several post offices: no postcode is guessed; the district is the place.
+		expect((await page("5550006"))?.activities[0]?.site).toMatchObject({
+			postcode: null,
+			locality: "Zagreb",
+			placeName: "Trešnjevka - sjever",
+		});
+		expect((await page("5550004"))?.activities[0]?.site?.placeName).toBe("Umag");
+		// Nothing the page does not need: no phone, no e-mail, never the building.
+		expect(
+			await count(
+				"directory.sites WHERE source = 'hr-hzzo' AND (phone IS NOT NULL OR email IS NOT NULL OR geo_precision <> 'city')",
+			),
+		).toBe(0);
+		expect(
+			await count(
+				"directory.practitioner_pages WHERE country = 'FR' AND payload::text LIKE '%\"locality\"%'",
+			),
+		).toBe(0);
+	});
+
+	it("lists Croatia by county and town", async () => {
+		const listing = async (slug: string, kind: string, code: string) => {
+			const [row] = await sql<{ indexable: boolean }[]>`
+				SELECT lp.indexable FROM directory.landing_pages lp
+				JOIN directory.places p ON p.id = lp.place_id
+				WHERE lp.listing_slug = ${slug} AND p.country = 'HR' AND p.kind = ${kind} AND p.code = ${code}
+			`;
+			return row;
+		};
+		expect((await listing("obiteljska-medicina", "department", "7"))?.indexable).toBe(true);
+		expect((await listing("obiteljska-medicina", "commune", "3203981"))?.indexable).toBe(true);
+		expect(await count("directory.search_docs WHERE country = 'HR'")).toBe(
+			await count("directory.practitioners WHERE country = 'HR' AND status = 'active'"),
+		);
+	});
+
+	it("skips unchanged lists, and a forced rerun changes nothing", async () => {
+		expect((await runCroatia(base)).status).toBe("skipped");
+		const before = await snapshot("HR");
+		const forced = await runCroatia(base, { force: true });
+		expect(forced.status).toBe("succeeded");
+		expect(forced.stats.practitioners).toEqual({ inserted: 0, updated: 0 });
+		expect(forced.stats.sites).toEqual({ inserted: 0, updated: 0 });
+		expect(await snapshot("HR")).toEqual(before);
+		expect((await runCroatia(base, { "dry-run": true })).status).toBe("dry_run");
+		expect(await snapshot("HR")).toEqual(before);
+	});
+
+	it("keeps a list left out as it was", async () => {
+		const without = dir();
+		rmSync(join(without, "hzzo-dent.xlsx"));
+		const outcome = await runCroatia(without);
+		expect(outcome.status).toBe("succeeded");
+		expect(Object.keys(outcome.sourceErrors)).toEqual(["dent"]);
+		expect(await doctor("5550007")).toMatchObject({ status: "active", missing_runs: 0 });
+		const off = await runCroatia(base, { sources: "opca,ped,gin", force: true });
+		expect(off.sourceErrors).toEqual({});
+		expect(await doctor("5550007")).toMatchObject({ status: "active", missing_runs: 0 });
+	});
+
+	it("removes a doctor missing from their list twice, and honours an objection at once", async () => {
+		const gone = dir({ without: ["5550006"] });
+		expect((await runCroatia(gone, { force: true })).status).toBe("succeeded");
+		expect(await doctor("5550006")).toMatchObject({ status: "active", missing_runs: 1 });
+		expect((await runCroatia(gone, { force: true })).status).toBe("succeeded");
+		expect(await doctor("5550006")).toMatchObject({ status: "removed", indexable: false });
+		expect(await page("5550006")).toBeUndefined();
+
+		await sql`
+			INSERT INTO directory.suppressions (country, id_scheme, national_id, reason)
+			VALUES ('HR', 'HR-HZZO', '5550005', 'objection')
+		`;
+		expect((await runCroatia(base, { force: true })).status).toBe("succeeded");
+		expect(await page("5550005")).toBeUndefined();
+		expect(
+			await count(
+				"directory.practitioners WHERE country = 'HR' AND national_id = '5550005' AND indexable",
+			),
+		).toBe(0);
+	});
+});

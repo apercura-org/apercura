@@ -157,6 +157,19 @@ Slovenian too (`/si/druzinski-zdravnik/osrednjeslovenska`). A doctor's page list
 each practice with its ZZZS activities and, for each, whether the doctor takes
 new patients, with the date of the insurer's list it comes from.
 
+Croatia (#245) has one market language, indexed: Croatian under `/hr`
+(`hr-HR`, the English catalog with `messages/hr.json` on top, as Slovenia's;
+plurals `one`, `few` and `other`). Its route segments are Croatian
+(`CROATIAN_SEGMENTS` in `routing.ts`): a doctor's page under
+`/hr/lijecnik/{ime-prezime}-hr{code}` (HZZO's seven-digit doctor code), an
+establishment's under `/hr/ustanova`, `/hr/imenik`, `/hr/trazilica`,
+`/hr/o-projektu`, `/hr/podaci`, `/hr/pristupacnost`,
+`/hr/zastita-osobnih-podataka`, `/hr/impresum` and `/hr/uvjeti-koristenja`;
+its listing slugs are Croatian (`/hr/obiteljska-medicina/splitsko-dalmatinska/split`).
+A doctor's page lists each practice (the health centre or private practice
+and its address, with the settlement as its town line), credited with HZZO's
+source statement, the list's date and URL.
+
 Cyprus (#174) is `/cy`, in Greek (`el-CY`, the English catalog with the Greek
 texts on top, `messages/cy.json`). Its route segments are the English ones in
 Greek written in Latin letters (`CYPRIOT_SEGMENTS` in `src/i18n/routing.ts`): a

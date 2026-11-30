@@ -148,7 +148,7 @@ describe.skipIf(!url)(
 			SELECT ${dublin}, c.code,
 				'Synthetic ' || translate(md5(c.code || g::text), '0123456789', 'ghijklmnop'), 'test'
 			FROM unnest(ARRAY['FR','AT','GB','CZ','ES','IT','DE','CH','EE','PL','NO','IE','FI','LT',
-				'SI','CY','LV','SE','MT']) AS c(code)
+				'SI','CY','LV','SE','MT','HR']) AS c(code)
 			CROSS JOIN generate_series(1, 1500) AS g
 		`;
 			await sql`ANALYZE directory.places`;

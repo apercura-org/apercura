@@ -41,6 +41,8 @@ Usage: apercura <command> [arguments]
                          Västra Götaland's health centres
   etl:mt [flags]         Import the Maltese community pharmacies (the Medicines Authority's
                          register of licensed pharmacies, CC BY 4.0)
+  etl:hr [flags]         Import the Croatian contracted doctors (HZZO's lists of family
+                         doctors, paediatricians, gynaecologists and dentists, Otvorena dozvola)
   etl:places [flags]     Import the communes, departments and regions (--country at: the
                          Austrian Bundesländer and Gemeinden; --country gb: the UK regions,
                          local authorities and towns; --country cz: the Czech regions,
@@ -60,7 +62,9 @@ Usage: apercura <command> [arguments]
                          districts, municipalities and communities; --country lv: the Latvian
                          regions, municipalities, towns and parishes; --country se: the Swedish
                          counties and municipalities; --country mt: the Maltese regions,
-                         districts and localities)
+                         districts and localities; --country hr: the Croatian counties, towns,
+                         municipalities and Zagreb's city districts, with the settlements and
+                         postcodes that locate the practices, from GeoNames)
   etl:place-names [flags]
                          Import the other names of a market's places from GeoNames (CC BY
                          4.0), which the search finds them by: --country se, fi, ee, lv, lt
@@ -123,7 +127,7 @@ jobs | jobs:tick)
 	jobs_database_url
 	exec bun /app/cli/jobs.js "$@"
 	;;
-etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:places | etl:place-names | etl:outbox)
+etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:hr | etl:places | etl:place-names | etl:outbox)
 	# The import only uses APP_URL to send cache tags to the app: inside a private network it
 	# can reach it directly (INTERNAL_APP_URL, e.g. http://app:3000) instead of the public URL.
 	if [ -n "${INTERNAL_APP_URL:-}" ]; then

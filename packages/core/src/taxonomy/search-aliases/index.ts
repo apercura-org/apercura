@@ -8,6 +8,7 @@ import { ES_SEARCH_ALIASES } from "./es";
 import { FI_SEARCH_ALIASES } from "./fi";
 import { FR_SEARCH_ALIASES } from "./fr";
 import { GB_SEARCH_ALIASES } from "./gb";
+import { HR_SEARCH_ALIASES } from "./hr";
 import { IE_SEARCH_ALIASES } from "./ie";
 import { IT_SEARCH_ALIASES } from "./it";
 import { LT_SEARCH_ALIASES } from "./lt";
@@ -31,6 +32,7 @@ export {
 	FI_SEARCH_ALIASES,
 	FR_SEARCH_ALIASES,
 	GB_SEARCH_ALIASES,
+	HR_SEARCH_ALIASES,
 	IE_SEARCH_ALIASES,
 	IT_SEARCH_ALIASES,
 	LT_SEARCH_ALIASES,
@@ -60,6 +62,7 @@ export const SEARCH_ALIASES: Readonly<
 		| "FI"
 		| "LT"
 		| "SI"
+		| "HR"
 		| "CY"
 		| "LV"
 		| "SE"
@@ -82,6 +85,7 @@ export const SEARCH_ALIASES: Readonly<
 	FI: FI_SEARCH_ALIASES,
 	LT: LT_SEARCH_ALIASES,
 	SI: SI_SEARCH_ALIASES,
+	HR: HR_SEARCH_ALIASES,
 	CY: CY_SEARCH_ALIASES,
 	LV: LV_SEARCH_ALIASES,
 	SE: SE_SEARCH_ALIASES,

@@ -1,7 +1,58 @@
-# Croatia: HZZO, re-use of the lists of contracted primary-care doctors
+# Croatia: HZZO, re-use of the lists of contracted doctors
 
-> Ready to send. Checked 2026-11-25. Not legal advice. Tracking: [README](README.md). Have a
+> Updated 2026-11-30 for issue #245. Not legal advice. Tracking: [README](README.md). Have a
 > native speaker proofread the Croatian text before sending.
+
+**Status: the licence is settled; Croatia opens (`/hr`).** HZZO's _Otvorena dozvola za ponovnu
+uporabu informacija Hrvatskog zavoda za zdravstveno osiguranje_ covers "the contents published on
+the official website of the Croatian Health Insurance Fund" and every dataset HZZO authors,
+including their structure and metadata. It allows reuse free of charge, without limit of time or
+place, for commercial and non-commercial purposes, including adapting the data and combining it
+with other data. Its conditions: give HZZO's statement of the source as HZZO words it, with the
+date of the last change; link the dataset (its URI); mark every change, edit or reworking as such
+in the source statement; never imply that HZZO endorses the reuse. Where HZZO gives no statement
+of its own, the licence asks for the sentence "Sadrži informacije tijela javne vlasti u skladu s
+Otvorenom dozvolom" with a visible link
+([licence](https://hzzo.hr/pravo-na-pristup-informacijama/otvorena-dozvola-za-ponovnu-uporabu-informacija-hrvatskog-zavoda),
+read on 30 November 2026). The data.gov.hr mirrors still read "Nije navedena": they are stale
+copies, not the files Apercura reads. The letter below is no longer needed for the licence; it
+stays ready for the requests that remain (see "How to ask").
+
+## Imported
+
+| List                                                                                                                                                                             | Publisher                                       | Terms                   | Credit printed                                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Popis doktora ugovorenih u djelatnosti opće obiteljske medicine, zdravstvene zaštite predškolske djece, zdravstvene zaštite žena, dentalne zdravstvene zaštite (four XLSX files) | Hrvatski zavod za zdravstveno osiguranje (HZZO) | HZZO's Otvorena dozvola | `Sadrži informacije tijela javne vlasti u skladu s Otvorenom dozvolom`, the date of the list, the page's URL, and the changes made |
+| GeoNames: Croatia's counties, municipalities and towns, Zagreb's city districts, settlements and postcodes                                                                       | GeoNames                                        | CC BY 4.0               | The GeoNames credit                                                                                                                |
+
+Read into a row: the HZZO doctor code, the doctor's family and given names, the code and name of
+the health centre (dom zdravlja) or concessionaire the doctor works for, the activity (the list),
+and the practice's address (settlement, street, number, municipality or Zagreb city district).
+Never read: the regional office (only to tell two homonymous municipalities apart), the practice's
+status (health centre, lease, own premises), its ownership, and the number of insured persons. A
+row without a given name is a team with no named doctor (about 200 rows) and is left out. The
+lists have no e-mail, phone, private address or gender.
+
+The changes the source statement marks: names and addresses are written in Croatian capitalisation
+instead of capitals; each practice is placed in its municipality and at its settlement with
+GeoNames; a postcode is added where GeoNames gives the settlement only one.
+
+## Not imported yet, and why
+
+| Candidate                                                                                    | What it would add                                   | Why not now                                                                                                                                  | Follow-up |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Ugovoreni sadržaji izvanbolničke specijalističko-konzilijarne zdravstvene zaštite s adresama | About 750 outpatient specialist practices and units | Lists practices and polyclinics, not doctors: Croatia's pages are doctors' (`/hr/lijecnik/…`); an establishment needs its own pages and keys | #250      |
+| Popis ugovorenih zdravstvenih njega u RH; Popis ugovorenih laboratorija PZZ-a u RH           | About 300 home-nursing providers, 120 labs          | Same: establishments, not doctors                                                                                                            | #250      |
+| Popis ugovorenih ljekarni u RH; Adresar bolnica                                              | About 1,200 pharmacies, about 60 hospitals          | Published as `.xls` (BIFF), which the import cannot read without a new dependency                                                            | #251      |
+| The Croatian Medical Chamber's directory (HLK)                                               | Every doctor, with specialties                      | A search page, not open data                                                                                                                 | None      |
+
+## How to ask
+
+The letter below was written to settle the licence, which HZZO's Otvorena dozvola now does. Before
+sending it, rewrite its "Dozvola" paragraph into three requests: (1) tag the HZZO datasets on
+data.gov.hr with the Otvorena dozvola and refresh them, (2) keep the four lists at stable addresses
+(their file names change every month: `web_opca_102026.xlsx`), (3) publish the pharmacy and hospital
+lists as `.xlsx` or CSV as well as `.xls`.
 
 | Item              | Value                                                                                                                                                                                   |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -21,11 +72,11 @@
   status, ownership, number of insured persons, **practice address**, codes; no phone (VERIFIED). No
   statute was found that makes these lists a public register; they are published as public
   information.
-- **The licence is the issue.** The data.gov.hr copies show "Nije navedena" (`license_id: null`)
-  and link to 2018 files, while Pravilnik NN 67/2017, art. 4(4), says data on the open-data portal
-  are published under the open licence, and HZZO's own Otvorena dozvola allows commercial re-use
-  with attribution (VERIFIED). The letter asks HZZO to confirm the open licence for the current
-  files and to fix the portal metadata.
+- **The licence was the issue; it is settled.** The data.gov.hr copies show "Nije navedena"
+  (`license_id: null`) and link to old files, but HZZO's own Otvorena dozvola covers everything on
+  its website and every dataset it authors, and allows commercial reuse with attribution and marked
+  changes (VERIFIED, 30 November 2026). The letter now only asks HZZO to fix the portal metadata,
+  keep stable addresses and publish its `.xls` lists in a readable format.
 - ZPPI, art. 30(1)(1), excludes information restricted under art. 15 (including personal data);
   these lists are already published by HZZO, so access is not restricted.
 
@@ -122,7 +173,7 @@ Yours faithfully,
 
 {{PUBLICATION_DIRECTOR}}, for {{PUBLISHER_NAME}}
 
-## Sources (checked 2026-11-25)
+## Sources (checked 2026-11-25; licence read again 2026-11-30)
 
 - Zakon o pravu na pristup informacijama: <https://www.zakon.hr/z/126/Zakon-o-pravu-na-pristup-informacijama>
 - Zakon o obveznom zdravstvenom osiguranju, art. 97:

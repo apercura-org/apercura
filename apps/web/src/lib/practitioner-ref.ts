@@ -20,6 +20,7 @@ import {
 	GB_ID_SCHEMES,
 	type GbIdScheme,
 	gbUrlKey,
+	HR_ID_SCHEME,
 	IE_ID_SCHEMES,
 	type IeIdScheme,
 	IT_ID_SCHEMES,
@@ -47,6 +48,7 @@ import {
 	parseEsCentreSegment,
 	parseFiFacilitySegment,
 	parseGbPracticeSegment,
+	parseHrPractitionerSegment,
 	parseIeFacilitySegment,
 	parseItPlaceSegment,
 	parseLtFacilitySegment,
@@ -264,6 +266,17 @@ function siRef(segment: string): PractitionerRef | null {
 }
 
 /**
+ * A Croatian doctor from the end of a page address or slug, or from its key alone (`hr0185671`):
+ * the key names its market by its `hr` letters and seven digits, so it needs no prefix.
+ */
+function hrRef(segment: string): PractitionerRef | null {
+	const parsed = parseHrPractitionerSegment(segment);
+	return parsed
+		? { country: "HR", idScheme: parsed.idScheme, nationalId: parsed.nationalId }
+		: null;
+}
+
+/**
  * The prefix of a Cypriot reference (`cy:f101`, `cy:m3fa9c01b2e`): a pharmacy's key alone would
  * read like an Austrian list key.
  */
@@ -324,7 +337,8 @@ const CH_PATH = /^ch(?:-[a-z]{2})?$/;
  * centre code in Spain (`es:1328000001`), `it:` and the list letter and ministry code in Italy
  * (`it:f9000001`), `de:` and the source letters and key in Germany (`de:k0a1b2c3d4e`,
  * `de:th9001`), `ch:` and the list letters and key in Switzerland (`ch:h123456789`), `si` and the
- * insurer's number in Slovenia (`si7774`, the end of a Slovenian page address). A page
+ * insurer's number in Slovenia (`si7774`, the end of a Slovenian page address), `hr` and HZZO's
+ * doctor code in Croatia (`hr0185671`). A page
  * `de:th9001`), `ch:` and the list letters and key in Switzerland (`ch:h123456789`), `ee:` and
  * the source letters and key in Estonia (`ee:l01909`, `ee:ap457`), `pl:` and the RPWDL
  * establishment number in Poland (`pl:290629`), `no:` and the organisation
@@ -469,6 +483,10 @@ export function parsePractitionerRef(
 	// market's key starts with `si` and a digit.
 	const slovenian = siRef(compact);
 	if (slovenian) return slovenian;
+	// A Croatian doctor's key (`hr0185671`), alone or at the end of a page address: no other
+	// market's key is `hr` and seven digits.
+	const croatian = hrRef(compact);
+	if (croatian) return croatian;
 	// A page address of Cyprus (`/cy/monada/…`), or a key typed on a Cypriot page.
 	if ((path.length > 1 && path[0]?.toLowerCase() === "cy") || market === "CY") {
 		const cypriot = cyRef(compact);
@@ -515,7 +533,7 @@ export function parsePractitionerRef(
 /**
  * The short reference of a practitioner (`19999990013`, `w7983`, `gb:a81001`, `cz:39781`,
  * `es:1328000001`, `it:f9000001`, `de:k0a1b2c3d4e`, `ch:h123456789`, `ee:l01909`, `pl:290629`, `ie:p10000612`, `fi:b18aa7f87eca4b97a8e8b438d2e29427`,
- * `lt:5271-12679435`, `si7774`, `se:a7312446003969`, `mt:dl001`), as `parsePractitionerRef` reads it.
+ * `lt:5271-12679435`, `si7774`, `hr0185671`, `se:a7312446003969`, `mt:dl001`), as `parsePractitionerRef` reads it.
  */
 export function practitionerRefOf(practitioner: { idScheme: string; nationalId: string }): string {
 	if (CH_ID_SCHEMES[practitioner.idScheme as ChIdScheme]) {
@@ -539,6 +557,7 @@ export function practitionerRefOf(practitioner: { idScheme: string; nationalId: 
 		return `${FI_REF}${practitioner.nationalId}`;
 	if (practitioner.idScheme === LT_ID_SCHEME) return `${LT_REF}${practitioner.nationalId}`;
 	if (practitioner.idScheme === SI_ID_SCHEME) return `si${practitioner.nationalId}`;
+	if (practitioner.idScheme === HR_ID_SCHEME) return `hr${practitioner.nationalId}`;
 	if (practitioner.idScheme === ES_ID_SCHEME) return `${ES_REF}${practitioner.nationalId}`;
 	if (IT_ID_SCHEMES[practitioner.idScheme as ItIdScheme]) {
 		return `${IT_REF}${itUrlKey(practitioner.idScheme as ItIdScheme, practitioner.nationalId)}`;

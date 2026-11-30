@@ -36,6 +36,7 @@ export const MARKETS: readonly Market[] = [
 	{ country: "LV", status: "open", locale: MARKET_LOCALES.LV },
 	{ country: "SE", status: "open", locale: MARKET_LOCALES.SE },
 	{ country: "MT", status: "open", locale: MARKET_LOCALES.MT },
+	{ country: "HR", status: "open", locale: MARKET_LOCALES.HR },
 	{ country: "BE", status: "planned" },
 ];
 

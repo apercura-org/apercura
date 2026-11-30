@@ -17,6 +17,7 @@ import {
 	isEsListingSlug,
 	isFiListingSlug,
 	isGbListingSlug,
+	isHrListingSlug,
 	isIeListingSlug,
 	isItListingSlug,
 	isMtListingSlug,
@@ -66,7 +67,8 @@ export async function getTaxonomyLabels(locale: Locale) {
 		 * local"). A German facility, an Estonian provider, a Norwegian establishment, a Finnish service
 		 * location, a Cypriot or a Swedish facility reads as its kind ("Krankenhaus", "Apotheke", "Perearstikeskus", "Legekontor", "Terveysasema", "Φαρμακείο", "Öppenvårdsapotek"), its listing being plural.
 		 * A Slovenian doctor reads as their field ("Družinska medicina"): the list gives no gender
-		 * to choose between "družinski zdravnik" and "družinska zdravnica".
+		 * to choose between "družinski zdravnik" and "družinska zdravnica"; a Croatian one too
+		 * ("Obiteljska medicina"), for the same reason.
 		 */
 		occupation: (
 			slug: string | null | undefined,
@@ -117,6 +119,7 @@ export async function getTaxonomyLabels(locale: Locale) {
 				isChListingSlug(slug) ||
 				isIeListingSlug(slug) ||
 				isSiListingSlug(slug) ||
+				isHrListingSlug(slug) ||
 				isMtListingSlug(slug)
 					? lookup(`profession.${slug}`)
 					: null) ?? lookup(`listing.${slug}`, { gender })

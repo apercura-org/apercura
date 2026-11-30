@@ -40,6 +40,10 @@ const BUDGETS_KB: Record<string, number> = {
 	"/si/zdravnik/ana-primer-si90001": 61,
 	"/si/druzinski-zdravnik/osrednjeslovenska/ljubljana": 60,
 	"/si": 60,
+	// Croatia (synthetic fixtures): a doctor, a town's listing, the home.
+	"/hr/lijecnik/ana-primjer-hr5550001": 61,
+	"/hr/obiteljska-medicina/bjelovarsko-bilogorska/bjelovar": 60,
+	"/hr": 60,
 	// Latvia (synthetic fixtures): a pharmacy (its phone, its map), a parish's listing, the home.
 	// About 35.1, 30.6 and 31.9 KB, as Switzerland's.
 	"/lv/iestade/paraugu-aptieka-1-a900001": 61,

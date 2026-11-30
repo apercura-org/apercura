@@ -5,7 +5,7 @@ first), Austria ([below](#austria)), the United Kingdom
 ([below](#united-kingdom)), Czechia ([below](#czechia)), Spain
 ([below](#spain)), Italy ([below](#italy)), Germany ([below](#germany)),
 Switzerland ([below](#switzerland)), Estonia ([below](#estonia)), Poland ([below](#poland)), Norway ([below](#norway)), Ireland ([below](#ireland)), Lithuania
-([below](#lithuania)), Slovenia ([below](#slovenia)), Cyprus ([below](#cyprus)) and Latvia ([below](#latvia)). It is a Bun CLI that runs as a
+([below](#lithuania)), Slovenia ([below](#slovenia)), Cyprus ([below](#cyprus)), Latvia ([below](#latvia)) and Croatia ([below](#croatia)). It is a Bun CLI that runs as a
 scheduled task next to the app, with its own database role that cannot reach
 patient data. Each market's import writes the shared `directory` schema with
 its own `country` and never reads or writes another market's rows.
@@ -4424,3 +4424,157 @@ the register's exact JSON form (`Example Valletta Pharmacy`, licences from
 `DL 901`, invented phones), with the rows the import must skip or quarantine, a
 catalogue record, and the real localities' codes with made-up rectangular
 boundaries.
+
+## Croatia
+
+`etl:hr` builds Croatia's directory (`/hr`, in Croatian) from the health
+insurer's lists of the doctors it contracts in primary care (issue #245,
+[ADR 0002](./adr/0002-multi-country.md)). Everything above about roles,
+ownership, the outbox and `--approve` applies, and the per-list behaviour is
+Slovenia's; this section says what differs.
+
+```sh
+bun run etl:places --country hr          # once (etl:hr does it on its first run), then yearly
+bun run etl:hr --dry-run                 # everything, then roll back
+bun run etl:hr                           # weekly
+bun run etl:hr --sources opca,dent       # some lists only
+bun run etl:hr --approve=<run_id>        # accept what a blocked run reported
+```
+
+A Croatian page is a **doctor**: a family doctor, a paediatrician, a
+gynaecologist or a dentist, named as the insurer publishes them, at the practice
+the list gives. Specialists, home nursing, laboratories, pharmacies and
+hospitals are not listed yet (see "What is left out").
+
+### Sources
+
+Verified on 30 November 2026 on the insurer's page of contracted providers,
+`https://hzzo.hr/zdravstvena-zastita/zdravstvena-zastita-pokrivena-obveznim-zdravstvenim-osiguranjem/ugovoreni`.
+The Hrvatski zavod za zdravstveno osiguranje (HZZO) publishes about thirty
+workbooks there, at addresses that change with each edition
+(`web_opca_102026.xlsx`). Its _Otvorena dozvola za ponovnu uporabu informacija_
+covers everything on its website and every dataset it authors: reuse, also
+commercial, is free, with the credit "Sadrži informacije tijela javne vlasti u
+skladu s Otvorenom dozvolom", the date and the address of the information, and
+the changes marked. The pages print that credit with the list's date and the
+page's address (`croatia.registries`, `packages/core/src/country/hr.ts`).
+
+| List (`--sources`)          | Link on the page                                                                   | Format, rows (files of 3 November 2026)          |
+| --------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Family medicine (`opca`)    | Popis doktora ugovorenih u djelatnosti opće obiteljske medicine                    | XLSX; 2,275 rows, 2,169 named doctors, 106 teams |
+| Pre-school children (`ped`) | Popis doktora ugovorenih u djelatnosti zdravstvene zaštite predškolske djece       | XLSX; 283 rows, 240 named doctors, 43 teams      |
+| Women's health (`gin`)      | Popis doktora ugovorenih u djelatnosti zdravstvene zaštite žena                    | XLSX; 276 rows, 224 named doctors, 52 teams      |
+| Dentistry (`dent`)          | Popis doktora ugovorenih u djelatnosti dentalne zdravstvene zaštite (polivalentne) | XLSX; 2,072 rows, 2,066 named doctors, 6 teams   |
+
+The places are GeoNames' (CC BY 4.0, "GeoNames, geonames.org"): its Croatian
+extract (`https://download.geonames.org/export/dump/HR.zip`) and postal codes
+(`https://download.geonames.org/export/zip/HR.zip`), about 1.5 MB together.
+The State Geodetic Administration's register of spatial units (DGU, also under
+an open licence) is not used: its web feature service needs an agreement, and
+its open download is a 219 MB INSPIRE file.
+
+### Fetching
+
+The page is read once; the link of each list is found by the title written
+before it in its item, and a page that links a list twice, or not at all, fails
+the run rather than guessing. The four workbooks are downloaded one after the
+other, two seconds apart, with the import's identifying User-Agent, each
+size-checked (2 kB to 20 MB) and checksummed. A list that cannot be fetched or
+read is left out of the run and keeps its rows (exit code 3). The workbooks carry
+no date of their own: a list is dated by its file's `Last-Modified`, recorded as
+its `lastModified`; the month its address names (`_102026`) is kept as the
+list's `edition` in the run's stats.
+
+### Identifiers and deduplication
+
+A doctor is keyed by the insurer's seven-digit code (`Šifra` of `DOKTOR`,
+`HR-HZZO`), leading zeros kept (`0185671`); the page address ends with `hr` and
+the code (`/hr/lijecnik/milan-buric-hr0185671`). A code appears in one list
+only, once (November 2026), so a doctor's kind is their list's. A practice is
+keyed by the code of its institution or concession (`DZ / Koncesionari`,
+`Šifra`, nine digits) and a hash of its address: one site per practice, a health
+centre's (`O.DZ …`, `Dom zdravlja …`) or a private practice's.
+
+### Minimisation and what is left out
+
+Each row is read for the regional office (to know its counties), the
+institution's code and name, the doctor's code and names, and the address
+(settlement, street, number, town or municipality). The premises' status (DZ,
+zakup, vlastiti prostor), the ownership (Javno, Privatno) and the number of
+insured persons are never read into a row. A row whose given name is empty
+names a team, not a doctor (`OPĆA MEDICINA17 DZ BJELOVARSKO-BILOGORSKE ŽUP.`):
+it is skipped and counted (`team without a named doctor`). A quarantined line
+keeps its codes only, never a name.
+
+Not listed yet, each a follow-up: the outpatient specialists' list ("Ugovoreni
+sadržaji izvanbolničke specijalističko-konzilijarne zdravstvene zaštite s
+adresama"), which names institutions, not doctors; the home nursing and
+laboratory lists, also institutions (#250); and the pharmacies and hospitals,
+published as `.xls` (BIFF) files the import cannot read without a new dependency
+(#251).
+
+### Places and precision
+
+`etl:places --country hr` (or the first `etl:hr`) imports the 20 counties and
+the City of Zagreb as departments (`1`–`21`, by their official codes), and
+GeoNames' 572 second-level divisions as communes: the towns and municipalities,
+and the City of Zagreb's 17 city districts, which the lists name as a Zagreb
+practice's municipality. Istria's bilingual names are written in Croatian
+(`Umag`, not `Umag-Umago`). The settlements (about 12,400, with their postcodes)
+are kept as a locator in `directory.meta` (`hr:locator`), and written to
+`directory.place_names` (source `hr-places`) so the search finds a village in its
+municipality; "Zagreb" finds the City of Zagreb.
+
+A practice is placed in the town, municipality or district its row names, among
+the counties of the insurer's regional office (`PU Zagreb`: the City of Zagreb
+and Zagreb County), at its settlement's point; without the settlement, at its
+municipality's seat; with an unknown municipality, at its settlement found by
+name in the office's counties. Precision is always `city`: the lists give no
+coordinates, and no geocoder is called. A postcode is written only where the
+settlement has exactly one (not in Zagreb, Split or Rijeka, which have several).
+The address's town line is the settlement (`sites.commune_label`, carried as
+`locality` by migration 0041, as 0033 does for Slovenia).
+
+### Guards
+
+Per list, as Slovenia's: quarantine within 1% and a floor of rows (never
+approvable: 700 family doctors, 90 paediatricians, 90 gynaecologists, 650
+dentists), and at most 5% more or fewer doctors or 15% more or fewer bytes than
+the last successful run that read it (approvable). At least 98% of the practices
+must be placed in their municipality (approvable). Then the market's circuit
+breakers on its own pages.
+
+### Schedule and monitoring
+
+The scheduler runs `etl:hr` every Sunday at 04:30 UTC, a day no other import
+runs (`ETL_HR_SCHEDULE_ARGS` passes it flags); the lists change about once a
+month, and an unchanged set of files ends the run after its download. Exit
+codes: 1 failed, 2 blocked, 3 imported without a list that could not be fetched
+or read. Environment: `ETL_HR_SOURCES`, `ETL_HR_PAGE_URL`, `ETL_HR_GEONAMES_URL`,
+`ETL_HR_POSTCODES_URL` and `ETL_HR_SOURCE_DIR` (like `--source-dir`).
+
+### Measured run (files of 3 November 2026)
+
+A dry run over the live page and files, GeoNames' places imported first (21
+departments, 572 communes, 12,406 settlements, 11,483 other names): 4,906 lines,
+4,699 named doctors (2,169 family doctors, 240 paediatricians, 224
+gynaecologists, 2,066 dentists), 207 teams without a named doctor skipped, none
+quarantined. 4,699 practices, all placed and located: 4,693 at their
+settlement in their municipality, 3 at their municipality's seat, 3 by their
+settlement in the office's counties; 3,660 with a postcode. 461 indexable
+listing pages. The four downloads and the merge take about ten seconds.
+
+### Local development
+
+```sh
+bun run --cwd packages/etl fixtures:hr                       # regenerate the synthetic fixtures
+bun run etl:places --country hr --source-dir packages/etl/fixtures/hr
+bun run etl:hr --source-dir packages/etl/fixtures/hr --offline
+ETL_TEST_DATABASE_URL=… bun run --cwd packages/etl test     # includes test/hr-integration.test.ts
+```
+
+The fixtures (`packages/etl/fixtures/hr`) are synthetic: made-up doctors in the
+insurer's exact layout (`PRIMJER`, `UZORAK`, codes from `5550001`), a team
+without a named doctor, the insurer's page with the four links, and GeoNames'
+real codes, names and points for one town in each county and three of Zagreb's
+districts, with a few settlements and postcodes.

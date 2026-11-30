@@ -14,6 +14,7 @@ import esES from "../../messages/es-ES.json";
 import fi from "../../messages/fi.json";
 import fr from "../../messages/fr.json";
 import frCH from "../../messages/fr-CH.json";
+import hr from "../../messages/hr.json";
 import it_ from "../../messages/it.json";
 import itCH from "../../messages/it-CH.json";
 import itIT from "../../messages/it-IT.json";
@@ -73,11 +74,12 @@ const OWN_LAYERS: Readonly<Record<Exclude<Locale, "en" | "en-GB" | "en-IE" | "en
 		"el-CY": [cy],
 		"lv-LV": [lv],
 		"sv-SE": [se],
+		"hr-HR": [hr],
 	};
 
 /** Market suffixes of the namespaces of a market's own pages (`PrivacyCz`, `DataSe`, `ImpressumAt`). */
 const LEGAL_NAMESPACE =
-	/^(?:LegalNotice|Impressum|Privacy|Terms|Accessibility|Data)(At|Gb|Cz|Es|It|De|Ch|Ee|Pl|No|Ie|Fi|Lt|Si|Cy|Lv|Se|Mt)$/;
+	/^(?:LegalNotice|Impressum|Privacy|Terms|Accessibility|Data)(At|Gb|Cz|Es|It|De|Ch|Ee|Pl|No|Ie|Fi|Lt|Si|Cy|Lv|Se|Mt|Hr)$/;
 
 /**
  * Parts of the catalog only some markets' pages read, by key prefix (the longest prefix wins).

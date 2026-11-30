@@ -1,6 +1,7 @@
 import {
 	austria,
 	CH_ATTRIBUTION_DATE,
+	croatia,
 	cyprus,
 	czechia,
 	DE_PHARMACY_STATES,
@@ -8,6 +9,7 @@ import {
 	estonia,
 	finland,
 	germany,
+	HZZO_LISTS_PAGE,
 	ireland,
 	italy,
 	latvia,
@@ -36,6 +38,7 @@ import {
 	ES_PROFESSIONS,
 	FI_PROFESSIONS,
 	GB_PROFESSIONS,
+	HR_PROFESSIONS,
 	hasBillingSectors,
 	IE_PROFESSIONS,
 	IT_PROFESSIONS,
@@ -91,7 +94,7 @@ export function marketBooks(locale: Locale): boolean {
  * `IT_PHARMACY` → `farmacie`, `DE_PHARMACY` → `apotheken`, `CH_HOSPITAL` → `spital`,
  * `EE_PHARMACY` → `apteegid`, `NO_PHARMACY` → `apotek`,
  * `IE_PHARMACY` → `pharmacy`, `LT_DENTAL` → `odontologijos-klinikos`, `SI_DENTIST` → `zobozdravnik`, `CY_PHARMACY` → `farmakeia`, `SE_PHARMACY` → `apoteken`,
- * `MT_PHARMACY` → `community-pharmacies`).
+ * `MT_PHARMACY` → `community-pharmacies`, `HR_DENTIST` → `dentalna-medicina`).
  */
 export function professionSlugOf(code: string): string {
 	return (
@@ -114,6 +117,7 @@ export function professionSlugOf(code: string): string {
 		LV_PROFESSIONS[code]?.slug ??
 		SE_PROFESSIONS[code]?.slug ??
 		MT_PROFESSIONS[code]?.slug ??
+		HR_PROFESSIONS[code]?.slug ??
 		""
 	);
 }
@@ -559,6 +563,72 @@ export function slovenianSourcesOf(
 	];
 }
 
+/** GeoNames, whose counties, municipalities and settlements place Croatia's doctors. */
+export const HR_PLACES_SOURCE_ID = "hr-geonames";
+
+/** A date (`YYYY-MM-DD`) as Croatia writes it (`3. 11. 2026.`), whatever the interface. */
+export function croatianDate(date: string): string {
+	return new Intl.DateTimeFormat("hr-HR", {
+		day: "numeric",
+		month: "numeric",
+		year: "numeric",
+		timeZone: "UTC",
+	}).format(new Date(`${date.slice(0, 10)}T00:00:00Z`));
+}
+
+/**
+ * The attribution of a Croatian source, word for word. HZZO's open licence (Otvorena dozvola)
+ * asks for its sentence, the date of the information and the address it was taken from:
+ * "Sadrži informacije tijela javne vlasti u skladu s Otvorenom dozvolom" followed by the date of
+ * the list the last Croatian import read, written in Croatian, and the HZZO page that links the
+ * lists, then the changes Apercura made, which the licence asks the source statement to mark
+ * (`HZZO_CHANGES`). Without a date the line is the sentence, the address and the changes.
+ * GeoNames' line is its credit alone.
+ */
+export function croatianAttribution(sourceId: string, date: string | null | undefined): string {
+	const attribution =
+		croatia.registries.find((source) => source.id === sourceId)?.attribution ?? "";
+	if (!attribution || !sourceId.startsWith("hr-hzzo-")) return attribution;
+	const statement = [attribution, date ? croatianDate(date) : null, HZZO_LISTS_PAGE]
+		.filter(Boolean)
+		.join(", ");
+	return `${statement} (${HZZO_CHANGES})`;
+}
+
+/** The changes to HZZO's lists, marked in its source statement as the Otvorena dozvola asks. */
+export const HZZO_CHANGES =
+	"izmijenjeno: imena i adrese zapisani malim i velikim slovima, ordinacije smještene prema GeoNames";
+
+/**
+ * The sources a Croatian doctor's page is built from, with the attribution each requires: the
+ * HZZO list of each of its practices (`hr-hzzo-opca`, `hr-hzzo-ped`, `hr-hzzo-gin`,
+ * `hr-hzzo-dent`, one line for all, dated by the newest list of the page) and GeoNames, whose
+ * counties, municipalities and settlements place it. `dates` holds the date of each list's data
+ * (`directory.etl_runs.files`, by source id).
+ */
+export function croatianSourcesOf(
+	activitySources: readonly (string | undefined)[],
+	dates: Readonly<Record<string, string>> = {},
+): { name: string; attribution: string }[] {
+	const lists = [...new Set(activitySources.filter((id): id is string => Boolean(id)))].filter(
+		(id) => id.startsWith("hr-hzzo-"),
+	);
+	if (lists.length === 0) return [];
+	const newest = lists
+		.map((id) => dates[id])
+		.filter((date): date is string => Boolean(date))
+		.sort()
+		.at(-1);
+	const names = croatia.registries
+		.filter((registry) => lists.includes(registry.id))
+		.map((registry) => registry.name);
+	const places = croatia.registries.find((registry) => registry.id === HR_PLACES_SOURCE_ID);
+	return [
+		{ name: names.join("; "), attribution: croatianAttribution(lists[0] ?? "", newest) },
+		...(places ? [{ name: places.name, attribution: places.attribution ?? "" }] : []),
+	];
+}
+
 /** The State Land Service's address register, which places every Latvian page. */
 const LV_PLACES_REGISTRY = "lv-var";
 
@@ -674,7 +744,7 @@ export function openDataSourcesOf(
 		language?: string;
 		sources?: readonly string[];
 		producedAt?: string | null;
-		/** Slovenia: the date of each list's data, by source id. */
+		/** Slovenia and Croatia: the date of each list's data, by source id. */
 		dates?: Readonly<Record<string, string>>;
 	} = {},
 ): { name: string; attribution: string }[] {
@@ -702,6 +772,12 @@ export function openDataSourcesOf(
 	if (country === "IE") return irishSourcesOf(activities.map((activity) => activity.source));
 	if (country === "SI") {
 		return slovenianSourcesOf(
+			activities.map((activity) => activity.source),
+			dates,
+		);
+	}
+	if (country === "HR") {
+		return croatianSourcesOf(
 			activities.map((activity) => activity.source),
 			dates,
 		);

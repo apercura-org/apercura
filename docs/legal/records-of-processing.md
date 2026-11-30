@@ -74,6 +74,17 @@ Interior's Information Centre's and the State Agency of Medicines' lists (CC0 1.
 Land Service's address register (CC BY 4.0); supervisory authority for Latvian data subjects:
 Datu valsts inspekcija ([data import](../data-import.md#latvia)).
 
+**Croatia (`/hr`, #245).** The same processing for the Croatian directory, whose pages are
+doctors: the contracted family doctors, paediatricians, gynaecologists and dentists HZZO lists
+(HZZO's doctor code, first and family names, activity, the health centre or practice and its
+address; the insured-person counts, the practice's status and ownership are never stored). Legal
+basis: legitimate interest, art. 6(1)(f), assessed in
+[`lia-croatia-doctors.md`](lia-croatia-doctors.md); art. 14 information by public measures
+(`/hr/zastita-osobnih-podataka`, `/hr/podaci`, a notice on every page), art. 14(5)(b); sources:
+HZZO's lists under its Otvorena dozvola and GeoNames (CC BY 4.0); supervisory authority for
+Croatian data subjects: Agencija za zaštitu osobnih podataka (AZOP)
+([data import](../data-import.md#croatia)).
+
 ### C-2. Practitioner and team accounts
 
 | Field             | Content                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |

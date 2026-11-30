@@ -102,7 +102,8 @@
 			"FI": "Finlandia",
 			"CY": "Cipro",
 			"SE": "Svezia",
-			"MT": "Malta"
+			"MT": "Malta",
+			"HR": "Croazia"
 		}
 	},
 	"HomePage": {
@@ -2064,7 +2065,11 @@
 			"oppenvardsapotek": "Farmacia aperta al pubblico",
 			"vardcentraler": "Centro di salute",
 			"vardcentral": "Centro di salute",
-			"community-pharmacies": "Farmacia territoriale"
+			"community-pharmacies": "Farmacia territoriale",
+			"obiteljska-medicina": "Medicina di famiglia",
+			"pedijatrija": "Pediatria",
+			"ginekologija": "Ginecologia",
+			"dentalna-medicina": "Odontoiatria"
 		},
 		"listing": {
 			"aerzte": "Medici senza specialità indicata",
@@ -2400,7 +2405,11 @@
 			"kentra-ygeias": "Centri sanitari",
 			"farmakeia": "Farmacie",
 			"apoteken": "Farmacie",
-			"vardcentraler": "Centri di salute"
+			"vardcentraler": "Centri di salute",
+			"obiteljska-medicina": "Medici di famiglia",
+			"pedijatrija": "Pediatri",
+			"ginekologija": "Ginecologi",
+			"dentalna-medicina": "Dentisti"
 		},
 		"practiceKind": {
 			"office": "Studio",
@@ -3436,7 +3445,8 @@
 			"CY-MOH": "Chiave Apercura di una struttura pubblica",
 			"SE-GLN": "GLN",
 			"SE-HSA": "HSA-id",
-			"MT-MA": "Licenza di farmacia"
+			"MT-MA": "Licenza di farmacia",
+			"HR-HZZO": "Codice medico HZZO"
 		}
 	},
 	"Onboarding": {
@@ -11701,6 +11711,406 @@
 			"heading": "Remove a page",
 			"body": [
 				"Anyone a page is about can object to its publication at any time, without giving a reason (GDPR article 21). An unclaimed page is hidden as soon as the request arrives and deleted after a light check; it never comes back with the imports of the register. A claimed page is removed by its holder, from their space. Every page also has its own removal form."
+			],
+			"formTitle": "Ask for a page to be removed",
+			"formBody": "Give the address of the page and an email address where we can answer you."
+		}
+	},
+	"LegalNoticeHr": {
+		"metaTitle": "Legal notice (Croatia) · Apercura",
+		"metaDescription": "Legal notice of the Croatian pages of Apercura: the service provider, its contact details and registration, and the person responsible for the content (article 6 of the Electronic Commerce Act).",
+		"title": "Legal notice",
+		"lead": "Who operates the Croatian pages of Apercura (apercura.org/hr), with the general information article 6 of the Electronic Commerce Act (Zakon o elektroničkoj trgovini) asks a provider of information society services to make easily, directly and permanently available.",
+		"sections": {
+			"provider": {
+				"heading": "Service provider",
+				"body": [
+					"The Croatian pages of Apercura are operated by the entity below. It runs the directory and answers for its content."
+				]
+			},
+			"service": {
+				"heading": "The service",
+				"body": [
+					"A free directory of the doctors who hold a contract with the Croatian Health Insurance Fund (HZZO) in primary care (general and family medicine, health care of preschool children, health care of women and dental care), built from the lists HZZO publishes, without advertising, with a space where a doctor can complete their own page. No appointment is booked through Apercura in Croatia."
+				]
+			},
+			"editor": {
+				"heading": "Person responsible for the content",
+				"body": [
+					"The person below is responsible for what the operator publishes. Information a doctor adds to their own page is their own responsibility; as a service that stores information provided by its users, the operator answers for it only under the conditions of the Electronic Commerce Act and of article 6 of the Digital Services Act (Regulation (EU) 2022/2065)."
+				]
+			},
+			"liability": {
+				"heading": "Content of the pages",
+				"body": [
+					"The directory is built from the lists of contracted doctors that the Croatian Health Insurance Fund (HZZO) publishes on its website and lets anyone reuse under its open licence (Otvorena dozvola). The lists can be incomplete or out of date: check with the practice before you go. Every page says how to report an error."
+				]
+			},
+			"ip": {
+				"heading": "Code and data",
+				"body": [
+					"The source code of Apercura is published under the AGPL-3.0 licence. The directory data is reused under HZZO’s open licence (Otvorena dozvola) and, for places, under the Creative Commons Attribution 4.0 International licence (CC BY 4.0): the data page lists every source with the attribution it requires and the changes made to it."
+				]
+			},
+			"review": {
+				"heading": "Status of this text",
+				"body": [
+					"This text is a draft, written before the legal entity was set up. It will be reviewed by a lawyer qualified in Croatia before the Croatian pages are announced."
+				]
+			}
+		},
+		"fields": {
+			"name": "Name",
+			"legalForm": "Legal form",
+			"address": "Registered office",
+			"phone": "Phone",
+			"email": "Email address",
+			"registration": "Register and registration number",
+			"vatId": "VAT identification number",
+			"editor": "Responsible for the content"
+		},
+		"dataLink": "Data and sources"
+	},
+	"PrivacyHr": {
+		"metaTitle": "Personal data protection (Croatia) · Apercura",
+		"metaDescription": "Data processed by the Croatian pages of Apercura: sources, purposes, legal bases, the legitimate interests assessment, retention, recipients and your rights, including objection (GDPR articles 13, 14 and 21).",
+		"title": "Personal data protection",
+		"lead": "What data the Croatian pages of Apercura process, where it comes from, why, for how long and by whom, and how to exercise your rights under the General Data Protection Regulation (GDPR) and the Act on the Implementation of the General Data Protection Regulation (Zakon o provedbi Opće uredbe o zaštiti podataka, Narodne novine No. 42/18).",
+		"sections": {
+			"controller": {
+				"heading": "Who is responsible",
+				"body": [
+					"The operator named in the legal notice is the controller of the directory, of doctors’ accounts, of claims and of the requests sent through the site."
+				]
+			},
+			"directory": {
+				"heading": "Directory: data about doctors",
+				"body": [
+					"Data: the doctor’s first and last name as HZZO’s lists of contracted doctors publish it (only the capitals adjusted), the code HZZO gives the doctor (šifra doktora), the kind of care of the list (general and family medicine, health care of preschool children, health care of women, dental care) and the practice the list names: the health centre or concessionaire holding the contract and the address of the surgery (settlement, street and number, town or municipality). A page is placed at the settlement of the address, not at the building. A doctor who claims their page can add a presentation, languages, a photo and opening hours.",
+					"Never stored or shown, although the lists publish them: the number of insured persons who have chosen the doctor, whether the surgery is in a health centre, rented or the doctor’s own premises, whether the practice is public or private, and HZZO’s regional office. The lists give no telephone number, e-mail or home address, and nothing is recorded about the doctor’s gender. A team the lists name without a doctor is not listed.",
+					"Identifier: the code HZZO gives each doctor (šifra doktora), at the end of the page’s address.",
+					"Purpose: letting the public find a doctor they can choose in primary care and where that doctor works. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
+					"Retention: as long as the doctor appears in HZZO’s lists. A page disappears after two weekly updates in which the doctor is no longer listed; a page removed after an objection is never published again.",
+					"Information: the data does not come from the doctors themselves (GDPR article 14). Writing to each of them would involve a disproportionate effort (article 14(5)(b)); this notice, the data page and a notice on every page make the information public."
+				]
+			},
+			"sources": {
+				"heading": "Sources",
+				"body": [
+					"Every page is built from the lists of doctors contracted in primary care that the Croatian Health Insurance Fund (HZZO) publishes on its website, which HZZO lets anyone reuse, including commercially, under its open licence (Otvorena dozvola za ponovnu uporabu informacija), provided the source is credited and the changes are marked. Places come from GeoNames, under CC BY 4.0. Each source is reused with its attribution:"
+				]
+			},
+			"balancing": {
+				"heading": "Legitimate interests assessment",
+				"body": [
+					"Interest: every insured person in Croatia chooses a doctor in primary care (a general practitioner, a paediatrician for a preschool child, a gynaecologist and a dentist), and needs to know which doctors hold a contract with HZZO and where they work: a need HZZO already meets by publishing these lists on its website for anyone to reuse.",
+					"Necessity: only the professional data of the lists is shown, the data a practice makes public anyway; nothing about private life, no ratings, no reviews. The fields a page does not need, such as the number of insured persons or the kind of premises, are left out.",
+					"Safeguards: a neutral order, no advertising, a place at the settlement rather than a map pin, an objection that hides a page at once and keeps it from coming back, corrections at the source, and pages that follow every update of the lists.",
+					"Expectations: a doctor contracted by HZZO is already named, with their practice and its address, on HZZO’s public lists; a directory repeating that information is to be expected. Weighing these points, the interest of the public prevails, and any doctor can object without giving a reason."
+				]
+			},
+			"accounts": {
+				"heading": "Doctors’ accounts and claims",
+				"body": [
+					"Data: email address, name, password (stored hashed), second authentication factor, the documents sent to claim a page (for example the licence of the Croatian Medical Chamber or of the Croatian Dental Chamber, or a confirmation from the health centre or the practice) and team members.",
+					"Purposes: managing the account and checking that a page is claimed by the right doctor; the documents are checked by an administrator. Legal bases: performance of the terms of use (article 6(1)(b)) and the legitimate interests of securing the service (article 6(1)(f)).",
+					"Retention: the account is kept until it is deleted; supporting documents, encrypted, are erased 30 days after the decision."
+				]
+			},
+			"requests": {
+				"heading": "Error reports, objections and contact requests",
+				"body": [
+					"Data: the message, the contact email address when one is given and the page concerned; for a “this is me” request also the name and phone number. Free text is encrypted.",
+					"Purposes: correcting errors, applying objections and helping a doctor who cannot claim their page online. Legal bases: legitimate interests (article 6(1)(f)) and the right to object (article 21).",
+					"Retention: a report is deleted 6 months after it is closed, a rejected objection one year after its decision, a contact request 12 months after the last exchange. Once an objection is confirmed, or the holder of a claimed page removes it, the page and the data about the person are deleted at once, the objection included; all that is kept is a record of the removal (the identifier of the page, the country, the reason, who recorded it and when), so that it is never published again. A holder who removes their page keeps, in their account only and never published, the name, profession and identifier shown in their space and their claim, until the account is deleted."
+				]
+			},
+			"technical": {
+				"heading": "Technical data and cookies",
+				"body": [
+					"Only cookies strictly necessary to the service are set: the session of signed-in doctors and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; doctors’ sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"recipients": {
+				"heading": "Recipients and processors",
+				"body": [
+					"Data is neither sold nor rented, and never used for advertising. Only the operator’s team and the processors below receive it, each for its own part, under a contract that meets GDPR article 28. Maps are loaded from a tile server, which receives the visitor’s IP address like any website."
+				]
+			},
+			"transfers": {
+				"heading": "Transfers outside the European Union",
+				"body": [
+					"The directory is hosted in the European Economic Area. Data is transferred outside the European Union and the European Economic Area only under the safeguards of chapter V of the GDPR (an adequacy decision or standard contractual clauses). Any change of processor will be announced here before it takes effect."
+				]
+			},
+			"automated": {
+				"heading": "Automated decisions",
+				"body": [
+					"No decision about you is taken by automated means alone. A claim is decided by a person, who reads its documents."
+				]
+			},
+			"rights": {
+				"heading": "Your rights",
+				"body": [
+					"You can ask to access your data, to have it corrected or erased, to restrict its processing, to receive it in a portable format and to object to its processing. Write to the address below; you will get an answer within one month.",
+					"You can also lodge a complaint with the Croatian supervisory authority, the Personal Data Protection Agency (Agencija za zaštitu osobnih podataka, AZOP): Selska cesta 136, 10000 Zagreb, azop@azop.hr, www.azop.hr, or with the authority of the country of the European Union where you live or work."
+				]
+			},
+			"objection": {
+				"heading": "Objecting to a page (GDPR article 21)",
+				"body": [
+					"A doctor can object to the publication of their page at any time, without giving a reason. If the page is unclaimed, a form is enough: the page is hidden as soon as the request arrives, deleted after a light check, and the updates of the lists never publish it again. If it is claimed, its holder removes it from their space."
+				]
+			},
+			"changes": {
+				"heading": "Updates to this notice",
+				"body": [
+					"This notice is a draft. It will be reviewed by a lawyer qualified in Croatia and by the data protection officer; every version is dated."
+				]
+			}
+		},
+		"fields": {
+			"controller": "Controller",
+			"address": "Address",
+			"email": "Contact for requests",
+			"dpo": "Data protection officer",
+			"effectiveDate": "Effective date",
+			"hostingProvider": "Hosting provider (processor)",
+			"smtp": "Email delivery (processor)"
+		},
+		"objectLink": "How to object to a page",
+		"authorityLink": "Lodge a complaint with the Personal Data Protection Agency"
+	},
+	"TermsHr": {
+		"metaTitle": "Terms of use (Croatia) · Apercura",
+		"metaDescription": "Terms of use of the Croatian pages of Apercura: a free, factual directory of the doctors contracted by the Croatian Health Insurance Fund in primary care, from its public lists, without online booking.",
+		"title": "Terms of use",
+		"lead": "The rules for using the Croatian pages of Apercura, for the public and for doctors alike.",
+		"sections": {
+			"service": {
+				"heading": "The service",
+				"body": [
+					"Apercura lists, free of charge, the doctors the Croatian Health Insurance Fund (HZZO) names as contracted in primary care: general and family medicine, health care of preschool children, health care of women and dental care. It is a directory only: no appointment is booked through Apercura in Croatia, and choosing a doctor is done with the practice. It is run by the operator named in the legal notice.",
+					"Using the directory requires no account. Using the site means accepting these terms."
+				]
+			},
+			"content": {
+				"heading": "What the pages contain",
+				"body": [
+					"Pages show factual information from HZZO’s public lists, in a neutral order, without ratings, reviews, advertising or paid placement.",
+					"The information may be incomplete or out of date: check it with the practice. Every page says how to report an error."
+				]
+			},
+			"health": {
+				"heading": "Not medical advice",
+				"body": [
+					"Apercura gives no medical advice and is not an emergency service. In an emergency, call 112 or the emergency medical service on 194."
+				]
+			},
+			"practitioners": {
+				"heading": "For doctors",
+				"body": [
+					"Claiming a page is free. It requires a document proving that the claimant is the doctor of the page, checked by an administrator before the page is handed over.",
+					"The holder of a page is responsible for the information they add. It must stay factual, accurate and up to date, and respect the rules of the Croatian Medical Chamber or of the Croatian Dental Chamber on informing the public: professionally correct information only, no promise of results, no comparison with other doctors, no testimonials, no prices and no promotion of medicines or products."
+				]
+			},
+			"removal": {
+				"heading": "Removing a page",
+				"body": [
+					"A doctor can ask for their page to be removed at any time: the data page explains how. A claimed page can only be removed by its holder."
+				]
+			},
+			"liability": {
+				"heading": "Liability",
+				"body": [
+					"The operator does its best to keep the service available and accurate, but cannot guarantee it. It is not responsible for the information doctors add to their pages. These limits will be specified during the legal review."
+				]
+			},
+			"ip": {
+				"heading": "Code and data",
+				"body": [
+					"The source code is published under the AGPL-3.0 licence. Directory data is reused under HZZO’s open licence (Otvorena dozvola) and the Creative Commons Attribution 4.0 International licence (CC BY 4.0)."
+				]
+			},
+			"law": {
+				"heading": "Governing law and disputes",
+				"body": [
+					"The governing law and the competent courts will be specified during the legal review; the mandatory consumer protection rules of the country of residence always apply. In case of a dispute, first write to the contact address to look for an amicable solution."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Operator",
+			"effectiveDate": "Effective date",
+			"contact": "Contact"
+		}
+	},
+	"AccessibilityHr": {
+		"metaTitle": "Accessibility (Croatia) · Apercura",
+		"metaDescription": "Accessibility of the Croatian pages of Apercura: the WCAG 2.2 AA target, what was checked, what remains, and how to report a problem.",
+		"title": "Accessibility",
+		"lead": "Apercura is designed for everyone, including older and low-vision people. This statement says where the Croatian pages stand.",
+		"sections": {
+			"scope": {
+				"heading": "Scope",
+				"body": [
+					"The Act on the Accessibility of Websites and Mobile Applications of Public Sector Bodies (Zakon o pristupačnosti mrežnih stranica i programskih rješenja za pokretne uređaje tijela javnog sektora) binds public sector bodies, which Apercura is not. The rules transposing the European Accessibility Act cover the services they list when they are an economic activity, such as e-commerce, consumer banking and passenger transport: not a free information directory that sells nothing and books nothing. This statement is therefore voluntary, and its operator aims at the same standard on every page: WCAG 2.2 level AA."
+				]
+			},
+			"status": {
+				"heading": "Where the site stands",
+				"body": [
+					"The Croatian pages share the code of the French pages and their tests. The site partially meets WCAG 2.2 AA: this rests on a self-assessment and automated tests, not yet on a full audit, which is in progress."
+				]
+			},
+			"tests": {
+				"heading": "What was checked",
+				"list": [
+					"Automated axe-core checks (WCAG 2.0, 2.1 and 2.2 rules, levels A and AA) on every page type, at every release.",
+					"Keyboard-only journeys with a visible focus.",
+					"Body text of at least 18 px, targets of at least 44 px, nothing that relies on colour alone, no horizontal scrolling at 390 px."
+				]
+			},
+			"pending": {
+				"heading": "What remains to be checked",
+				"list": [
+					"A manual pass with the VoiceOver and NVDA screen readers, in Croatian.",
+					"A full audit against WCAG 2.2 AA on a sample of pages."
+				]
+			},
+			"feedback": {
+				"heading": "Report a problem",
+				"body": [
+					"If a page or a feature is hard to use, write to the address below: say which page and what blocked you. We answer within one month and, where needed, give you the information in another form."
+				]
+			}
+		},
+		"fields": {
+			"contact": "Contact",
+			"date": "Date of this statement"
+		}
+	},
+	"DataHr": {
+		"metaTitle": "Data and sources (Croatia) · Apercura",
+		"metaDescription": "Where the Croatian pages of Apercura come from: HZZO’s lists of contracted doctors under its open licence and GeoNames under CC BY 4.0, update dates, what a page shows, and how to correct or remove a page.",
+		"title": "Data and sources",
+		"lead": "Every Croatian page is built from public data that its publishers let anyone reuse. Here is where it comes from, under which licence and attribution, what was changed, when it was updated, what a page shows and never keeps, and how to correct or remove a page.",
+		"status": {
+			"heading": "Last update",
+			"body": "HZZO updates its lists of contracted doctors every month; the directory checks them every week. A page changes only when its facts change in the lists.",
+			"importedAt": "Last import",
+			"checkedAt": "Sources last checked",
+			"listDate": "Data of HZZO’s lists",
+			"notImported": "The Croatian directory has not been imported yet on this site.",
+			"notImportedValue": "Not imported yet"
+		},
+		"sources": {
+			"heading": "Sources",
+			"body": "HZZO lets anyone reuse the information on its website, including commercially, under its open licence (Otvorena dozvola), provided the source is credited with the date and address of the information and any change is marked. GeoNames releases its data under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). Each attribution below is printed word for word.",
+			"caption": "Data sources of the Croatian directory",
+			"columns": {
+				"source": "Source",
+				"use": "Used for",
+				"licence": "Licence and attribution",
+				"frequency": "Updated"
+			},
+			"items": {
+				"hr-hzzo-opca": {
+					"use": "Doctors of general and family medicine: names, HZZO doctor codes, practices and the addresses of their surgeries",
+					"frequency": "Every month, by HZZO"
+				},
+				"hr-hzzo-ped": {
+					"use": "Doctors of the health care of preschool children: names, HZZO doctor codes, practices and the addresses of their surgeries",
+					"frequency": "Every month, by HZZO"
+				},
+				"hr-hzzo-gin": {
+					"use": "Doctors of the health care of women: names, HZZO doctor codes, practices and the addresses of their surgeries",
+					"frequency": "Every month, by HZZO"
+				},
+				"hr-hzzo-dent": {
+					"use": "Doctors of dental care: names, HZZO doctor codes, practices and the addresses of their surgeries",
+					"frequency": "Every month, by HZZO"
+				},
+				"hr-geonames": {
+					"use": "Counties, towns and municipalities, the districts of Zagreb and the settlements, with their centres and postcodes",
+					"frequency": "Continuously, by GeoNames"
+				},
+				"map": {
+					"name": "Map data",
+					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
+					"use": "Maps on the pages",
+					"frequency": "Continuously"
+				}
+			},
+			"openLicence": "Otvorena dozvola (HZZO)",
+			"ccBy": "CC BY 4.0",
+			"odbl": "ODbL",
+			"changesHeading": "What was changed",
+			"changes": "HZZO’s lists are reused with these changes: names, practices and streets, which the lists write in capitals, are written with their usual capitals; each practice is placed in its town or municipality and at its settlement with GeoNames; the doctors of the four lists are gathered in one directory, one page per doctor; teams the lists name without a doctor are left out; the columns a page does not need are never read.",
+			"licenceTerms": "HZZO’s open licence for the reuse of its information"
+		},
+		"coverage": {
+			"heading": "Doctors listed",
+			"body": [
+				"A page is generated for every doctor named in HZZO’s four lists of doctors contracted in primary care, under the kind of care of their list.",
+				"Not listed: outpatient specialists, hospitals, pharmacies, home nursing, laboratories, nurses and the other health professions, which HZZO publishes in other lists, and the teams the lists name without a doctor. A doctor who is not listed can still ask for a page of their own."
+			],
+			"kindsLabel": "Listed (HZZO list)",
+			"kinds": {
+				"HR_FAMILY_DOCTOR": "Doctors of general and family medicine (opća/obiteljska medicina)",
+				"HR_PAEDIATRICIAN": "Doctors of the health care of preschool children (zdravstvena zaštita predškolske djece)",
+				"HR_GYNAECOLOGIST": "Doctors of the health care of women (zdravstvena zaštita žena)",
+				"HR_DENTIST": "Doctors of dental care (dentalna zdravstvena zaštita)"
+			}
+		},
+		"pages": {
+			"heading": "What a page shows",
+			"body": [
+				"A page is a doctor, named as HZZO publishes them (only the capitals adjusted), with their HZZO doctor code and the kind of care of their list. It shows the practice that holds the contract (a health centre or a concessionaire), the address of the surgery (street and number, settlement, town or municipality) and the date of HZZO’s list. A page is placed at the settlement of its address, from GeoNames: it carries no map pin, and distances are approximate.",
+				"Never read into the directory or stored, although the lists publish them:"
+			],
+			"list": [
+				"the number of insured persons who have chosen the doctor;",
+				"whether the surgery is in a health centre, rented or the doctor’s own premises;",
+				"whether the practice is public or private;",
+				"HZZO’s regional office;",
+				"e-mail addresses, private addresses and gender. The lists give no telephone number."
+			]
+		},
+		"chamber": {
+			"heading": "The chambers’ registers are not used",
+			"body": [
+				"The Croatian Medical Chamber (Hrvatska liječnička komora) and the Croatian Dental Chamber (Hrvatska komora dentalne medicine) keep the registers of doctors and dentists. They are never read, copied or used to complete a page: every page comes from HZZO’s lists alone."
+			]
+		},
+		"identifiers": {
+			"heading": "Identifiers",
+			"body": [
+				"The address of every page ends with the code HZZO gives the doctor (šifra doktora), after the letters hr, so a page can be found and checked against the lists:"
+			],
+			"list": [
+				"/hr/lijecnik/ana-horvat-hr0123456: the HZZO doctor code 0123456.",
+				"The codes of the health centres and concessionaires identify their practices on the page, never the page itself."
+			]
+		},
+		"correct": {
+			"heading": "Correct an error",
+			"body": [
+				"The pages repeat HZZO’s lists: a lasting correction is made at the source, and the page follows at the next import.",
+				"For anything else, use the form: we check every report."
+			],
+			"list": [
+				"Name, practice, address: the health centre or the concessionaire reports the change to HZZO, which updates its lists.",
+				"Presentation, languages, photo, opening hours: the doctor adds them by claiming their page."
+			],
+			"formTitle": "Report an error",
+			"formBody": "Give the address of the page and what is wrong."
+		},
+		"remove": {
+			"heading": "Remove a page",
+			"body": [
+				"A doctor can object to the publication of their page at any time, without giving a reason (GDPR article 21). An unclaimed page is hidden as soon as the request arrives and deleted after a light check; it never comes back with the updates of the lists. A claimed page is removed by its holder, from their space."
 			],
 			"formTitle": "Ask for a page to be removed",
 			"formBody": "Give the address of the page and an email address where we can answer you."
