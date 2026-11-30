@@ -444,7 +444,7 @@ and the scheduler runs each one once, soon after the deploy that ships it:
 
 ```sh
 bun run etl:release-tasks            # run the pending tasks (what the scheduler does)
-bun run etl:release-tasks --list     # every task's state, last attempt and detail
+bun run etl:release-tasks --list     # every task's state, failures, interruptions, last attempt
 ```
 
 A task has a stable `id` (`<issue or PR>-<what>`), an `etl:*` command and its
@@ -459,7 +459,8 @@ flags, and a `reason` that cites the PR. It may also have:
   good on every database that does not have the market yet, production
   included. Croatia's `251-hr-*` made that mistake, and `273-hr-*` open it.
 - `after`: tasks that must succeed (or be skipped) first. If one of them was
-  blocked or given up, this task is skipped.
+  blocked or given up, this task is skipped. The skip holds only while that
+  task stays given up: one that runs again (below) takes this task with it.
 - `approve`: a bound on the circuit-breaker block the PR expected (below).
 
 ### How a run goes
@@ -490,11 +491,21 @@ row per attempt: task, attempt, status, command, start, end, exit code, the
      for a person and does not hold up the tasks that do not depend on it;
    - any other exit code (1 failed, 3 a list left out): `failed`. The batch
      stops there, because the tasks after it may depend on it, and the next
-     run retries the task. After the third failed attempt the task is given up
-     and the batch goes on;
+     run retries the task. After the third failure the task is given up and
+     the batch goes on;
    - an attempt still `running` when a run takes the lock died with its
-     process (a redeploy restarts the scheduler). It is recorded `interrupted`,
-     counts as a failed attempt and is retried.
+     process (a redeploy restarts the scheduler). It is recorded `interrupted`
+     and retried. An interruption is not a failure: a long task (Finland's
+     re-import takes about 30 minutes) may be cut short by several deploys in a
+     row. Interruptions have their own cap, 10, only so that a task that kills
+     its process every time (out of memory) does not run forever; the tenth
+     gives the task up, with exit code 1 like a failure. The run tells a dead
+     attempt from a live one by the lock: it marks `running` rows only once it
+     holds the lock, and a live attempt's run holds it until it ends (a session
+     lock, released by Postgres when that process and its connection are gone).
+     Before #297 interruptions counted as failures. A task given up by them
+     alone (fewer than three `failed` attempts) is pending again, and so is a
+     task skipped because it was given up: no new task id is needed.
 5. The lock is released. The output is a JSON line in the style of
    `jobs:tick`: `{"job":"release-tasks","status":"done|idle|locked|off|failed|blocked","pending":…,"ran":[…]}`.
    The exit code is 1 when a task failed and 2 when one was blocked, so the

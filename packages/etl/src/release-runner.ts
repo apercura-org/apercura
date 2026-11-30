@@ -9,7 +9,11 @@
  *   `acquireImportLock`). Another import holding it: the run stops at once, changes nothing,
  *   and the next one tries again.
  * - A failed attempt stops the batch (the tasks after it may depend on it) and is retried by the
- *   next run, `MAX_ATTEMPTS` attempts in all; then the task is given up and the batch goes on.
+ *   next run, `MAX_ATTEMPTS` failures in all; then the task is given up and the batch goes on.
+ * - An attempt left `running` by a process that is gone (every deploy restarts the scheduler) is
+ *   recorded `interrupted` and retried. It is no failure: interruptions have their own, larger cap
+ *   (`MAX_INTERRUPTIONS`), only so that a task that kills its process every time (out of memory)
+ *   does not run forever.
  * - A blocked import is approved (`--approve=<run_id>`) only within the task's `approve` bound;
  *   beyond it, or without one, the task is recorded `blocked` and left to a person.
  */
@@ -21,8 +25,15 @@ import type { GuardCheck } from "./guards";
 import { holdImportLock, LOCK_HOLDER_ENV, type Sql } from "./lib/db";
 import type { ApprovalBound, ReleaseTask, ReleaseTaskCommand } from "./release-tasks";
 
-/** Attempts of a task that fails (or is interrupted) before it is given up. */
+/** Failed attempts of a task before it is given up. */
 export const MAX_ATTEMPTS = 3;
+
+/**
+ * Interrupted attempts (their process ended, mostly by a redeploy) before a task is given up. Not
+ * failures: a long task may be interrupted by several deploys in a row. The cap only stops a task
+ * that kills its process every time.
+ */
+export const MAX_INTERRUPTIONS = 10;
 
 export type AttemptStatus =
 	| "running"
@@ -32,13 +43,30 @@ export type AttemptStatus =
 	| "skipped"
 	| "interrupted";
 
-/** What `release_task_runs` says about a task. */
-export type TaskState =
-	| { kind: "pending"; attempts: number }
-	| { kind: "succeeded" | "skipped" | "blocked"; attempts: number }
-	| { kind: "gave_up"; attempts: number };
+/**
+ * What `release_task_runs` says about a task: `attempts` recorded (the last attempt's number),
+ * of which `failures` failed and `interruptions` were interrupted.
+ */
+export type TaskState = {
+	kind: "pending" | "succeeded" | "skipped" | "blocked" | "gave_up";
+	attempts: number;
+	failures: number;
+	interruptions: number;
+};
 
-export type AttemptRow = { taskId: string; status: AttemptStatus };
+export type AttemptRow = {
+	taskId: string;
+	status: AttemptStatus;
+	/** The attempt's number; the row's rank among the task's rows when left out. */
+	attempt?: number;
+	detail?: string | null;
+};
+
+/** The caps of `taskStates`. */
+export type Caps = { maxAttempts?: number; maxInterruptions?: number };
+
+/** The `detail` of a task skipped because a task it runs after was given up. */
+const givenUpDetail = (dependency: string) => `${dependency} was given up`;
 
 /** Starts `etl:*` with these arguments and environment; resolves to its exit code. */
 export type Spawner = (argv: string[], env: NodeJS.ProcessEnv) => Promise<number>;
@@ -54,33 +82,55 @@ export type ReleaseSummary = {
 	exitCode: number;
 };
 
-/** The state of every task from its attempts (failed and interrupted ones count). */
+/**
+ * The state of every task from its attempts. Failures (`failed`) and interruptions
+ * (`interrupted`) are counted apart, each against its own cap; a `running` row counts as neither
+ * (the runner records it `interrupted` once it holds the lock).
+ *
+ * A skip because a task it runs after "was given up" holds only while that task is still given
+ * up: one given up by interruptions before they had their own cap (#297) is pending again, and so
+ * is the task skipped after it.
+ */
 export function taskStates(
 	tasks: readonly ReleaseTask[],
 	rows: readonly AttemptRow[],
-	maxAttempts = MAX_ATTEMPTS,
+	caps: Caps = {},
 ): Map<string, TaskState> {
+	const maxAttempts = caps.maxAttempts ?? MAX_ATTEMPTS;
+	const maxInterruptions = caps.maxInterruptions ?? MAX_INTERRUPTIONS;
 	const states = new Map<string, TaskState>();
 	for (const task of tasks) {
 		const own = rows.filter((row) => row.taskId === task.id);
-		const attempts = own.filter(
-			(row) => row.status === "failed" || row.status === "interrupted",
-		).length;
+		const attempts = own.reduce(
+			(last, row, index) => Math.max(last, row.attempt ?? index + 1),
+			own.length,
+		);
+		const failures = own.filter((row) => row.status === "failed").length;
+		const interruptions = own.filter((row) => row.status === "interrupted").length;
+		const counts = { attempts, failures, interruptions };
 		const final = own.find(
-			(row) => row.status === "succeeded" || row.status === "skipped" || row.status === "blocked",
+			(row) =>
+				row.status === "succeeded" ||
+				row.status === "blocked" ||
+				(row.status === "skipped" && !voidSkip(task, row, states)),
 		);
 		if (final) {
-			states.set(task.id, {
-				kind: final.status as "succeeded" | "skipped" | "blocked",
-				attempts,
-			});
-		} else if (attempts >= maxAttempts) {
-			states.set(task.id, { kind: "gave_up", attempts });
+			states.set(task.id, { kind: final.status as TaskState["kind"], ...counts });
+		} else if (failures >= maxAttempts || interruptions >= maxInterruptions) {
+			states.set(task.id, { kind: "gave_up", ...counts });
 		} else {
-			states.set(task.id, { kind: "pending", attempts });
+			states.set(task.id, { kind: "pending", ...counts });
 		}
 	}
 	return states;
+}
+
+/** A skip for a dependency given up that no longer is (`states` holds the tasks before). */
+function voidSkip(task: ReleaseTask, row: AttemptRow, states: Map<string, TaskState>): boolean {
+	const dependency = (task.after ?? []).find((id) => row.detail === givenUpDetail(id));
+	if (!dependency) return false;
+	const state = states.get(dependency)?.kind;
+	return state !== "gave_up" && state !== "blocked";
 }
 
 /** Checks the list: unique ids, dependencies on earlier tasks only, sane bounds. */
@@ -205,6 +255,7 @@ export type RunOptions = {
 	env?: NodeJS.ProcessEnv;
 	log?: Logger;
 	maxAttempts?: number;
+	maxInterruptions?: number;
 };
 
 type Outcome = {
@@ -221,6 +272,8 @@ export async function runReleaseTasks(options: RunOptions): Promise<ReleaseSumma
 	const env = options.env ?? process.env;
 	const log = options.log ?? console.log;
 	const maxAttempts = options.maxAttempts ?? MAX_ATTEMPTS;
+	const maxInterruptions = options.maxInterruptions ?? MAX_INTERRUPTIONS;
+	const caps = { maxAttempts, maxInterruptions };
 	validateTasks(tasks);
 	const summary = (
 		status: ReleaseSummary["status"],
@@ -240,13 +293,14 @@ export async function runReleaseTasks(options: RunOptions): Promise<ReleaseSumma
 	}
 
 	const readRows = () => sql<AttemptRow[]>`
-		SELECT task_id AS "taskId", status FROM directory.release_task_runs ORDER BY id
+		SELECT task_id AS "taskId", status, attempt, detail FROM directory.release_task_runs ORDER BY id
 	`;
 	const pendingOf = (states: Map<string, TaskState>) =>
 		tasks.filter((task) => states.get(task.id)?.kind === "pending");
 	// A row left `running` by a run that died (a redeploy) counts as pending here: the lock below
-	// tells it apart from a live run.
-	const initial = pendingOf(taskStates(tasks, await readRows(), maxAttempts));
+	// tells it apart from a live run, which holds it until it ends (a session lock: Postgres
+	// releases it with the connection of the process that took it).
+	const initial = pendingOf(taskStates(tasks, await readRows(), caps));
 	if (initial.length === 0) {
 		log("Release tasks: nothing pending");
 		return summary("idle", 0);
@@ -263,16 +317,26 @@ export async function runReleaseTasks(options: RunOptions): Promise<ReleaseSumma
 	const ran: ReleaseSummary["ran"] = [];
 	let status: ReleaseSummary["status"] = "done";
 	try {
-		// The lock is ours: a `running` row is an attempt that died with its process.
+		// The lock is ours, so no attempt is live: a `running` row is one that died with its process.
 		const stale = await sql<{ taskId: string }[]>`
 			UPDATE directory.release_task_runs
 			SET status = 'interrupted', finished_at = now(), detail = 'interrupted (its process ended)'
 			WHERE status = 'running'
 			RETURNING task_id AS "taskId"
 		`;
-		for (const row of stale) log(`Release task ${row.taskId}: the last attempt was interrupted`);
 
-		let states = taskStates(tasks, await readRows(), maxAttempts);
+		let states = taskStates(tasks, await readRows(), caps);
+		for (const row of stale) {
+			const state = states.get(row.taskId);
+			const count = `${state?.interruptions ?? 1} of ${maxInterruptions} interruptions`;
+			if (state?.kind === "gave_up") {
+				// A task that ends its process every time (out of memory): alerted as a failure.
+				log(`Release task ${row.taskId}: the last attempt was interrupted (${count}); given up`);
+				status = "failed";
+			} else {
+				log(`Release task ${row.taskId}: the last attempt was interrupted (${count}); retried`);
+			}
+		}
 		const pending = pendingOf(states);
 		log(`Release tasks: ${pending.length} pending (${pending.map((task) => task.id).join(", ")})`);
 
@@ -292,18 +356,18 @@ export async function runReleaseTasks(options: RunOptions): Promise<ReleaseSumma
 				});
 				log(`Release task ${task.id}: skipped (${skip})`);
 				ran.push({ id: task.id, status: "skipped", exitCode: null, seconds: 0 });
-				states = taskStates(tasks, await readRows(), maxAttempts);
+				states = taskStates(tasks, await readRows(), caps);
 				continue;
 			}
 
 			log(
-				`Release task ${task.id} (attempt ${attempt} of ${maxAttempts}): ${taskArgv(task, env).join(" ")} — ${task.reason}`,
+				`Release task ${task.id} (attempt ${attempt}; so far ${state.failures} of ${maxAttempts} failures, ${state.interruptions} of ${maxInterruptions} interruptions): ${taskArgv(task, env).join(" ")} — ${task.reason}`,
 			);
 			const started = performance.now();
 			const outcome = await runTask(sql, task, attempt, env, run, lock.pid, log);
 			const seconds = Math.round((performance.now() - started) / 100) / 10;
 			ran.push({ id: task.id, status: outcome.status, exitCode: outcome.exitCode, seconds });
-			states = taskStates(tasks, await readRows(), maxAttempts);
+			states = taskStates(tasks, await readRows(), caps);
 
 			if (outcome.status === "succeeded") {
 				log(`Release task ${task.id}: succeeded in ${seconds} s`);
@@ -318,7 +382,7 @@ export async function runReleaseTasks(options: RunOptions): Promise<ReleaseSumma
 			if (status !== "blocked") status = "failed";
 			if (states.get(task.id)?.kind === "gave_up") {
 				log(
-					`Release task ${task.id}: failed (${outcome.detail}); given up after ${maxAttempts} attempts`,
+					`Release task ${task.id}: failed (${outcome.detail}); given up after ${maxAttempts} failures`,
 				);
 				continue;
 			}
@@ -330,7 +394,7 @@ export async function runReleaseTasks(options: RunOptions): Promise<ReleaseSumma
 	} finally {
 		await lock.release();
 	}
-	const left = pendingOf(taskStates(tasks, await readRows(), maxAttempts)).length;
+	const left = pendingOf(taskStates(tasks, await readRows(), caps)).length;
 	return summary(status, left, ran);
 }
 
@@ -343,7 +407,7 @@ async function skipReason(
 	for (const dependency of task.after ?? []) {
 		const state = states.get(dependency);
 		if (state?.kind === "blocked" || state?.kind === "gave_up") {
-			return `${dependency} ${state.kind === "blocked" ? "was blocked" : "was given up"}`;
+			return state.kind === "blocked" ? `${dependency} was blocked` : givenUpDetail(dependency);
 		}
 	}
 	if (task.markets && task.markets.length > 0) {
@@ -510,11 +574,7 @@ async function record(
 }
 
 /** Every task and its state, for `etl:release-tasks --list`. */
-export async function listReleaseTasks(
-	sql: Sql,
-	tasks: readonly ReleaseTask[],
-	maxAttempts = MAX_ATTEMPTS,
-) {
+export async function listReleaseTasks(sql: Sql, tasks: readonly ReleaseTask[], caps: Caps = {}) {
 	const rows = await sql<
 		(AttemptRow & {
 			attempt: number;
@@ -528,14 +588,17 @@ export async function listReleaseTasks(
 			finished_at AS "finishedAt", exit_code AS "exitCode", detail
 		FROM directory.release_task_runs ORDER BY id
 	`;
-	const states = taskStates(tasks, rows, maxAttempts);
+	const states = taskStates(tasks, rows, caps);
 	return tasks.map((task) => {
 		const last = rows.filter((row) => row.taskId === task.id).at(-1);
+		const state = states.get(task.id);
 		return {
 			id: task.id,
 			command: [task.command, ...task.args].join(" "),
-			state: states.get(task.id)?.kind ?? "pending",
-			attempts: states.get(task.id)?.attempts ?? 0,
+			state: state?.kind ?? "pending",
+			attempts: state?.attempts ?? 0,
+			failures: state?.failures ?? 0,
+			interruptions: state?.interruptions ?? 0,
 			last: last
 				? {
 						status: last.status,

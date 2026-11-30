@@ -176,8 +176,9 @@ Commands:
                 Run the release tasks still pending (packages/etl/src/release-tasks.ts):
                 the one-off data operations a deploy needs, once, in order, under the
                 imports' lock, each attempt recorded in directory.release_task_runs and a
-                failed one retried by the next run (3 attempts). --list prints every
-                task's state instead. ETL_RELEASE_TASKS=false turns it off. Exit codes:
+                failed one retried by the next run (3 failures; an attempt cut short by
+                a redeploy is no failure, 10 at most). --list prints every task's state
+                instead. ETL_RELEASE_TASKS=false turns it off. Exit codes:
                 1 a task failed, 2 a task was blocked beyond its bound.
 
 Flags (etl:fr):

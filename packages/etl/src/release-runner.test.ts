@@ -7,8 +7,10 @@ import { describe, expect, it } from "vitest";
 import type { GuardCheck } from "./guards";
 import type { Sql } from "./lib/db";
 import {
+	type AttemptRow,
 	type BlockedRun,
 	MAX_ATTEMPTS,
+	MAX_INTERRUPTIONS,
 	runReleaseTasks,
 	type Spawner,
 	taskStates,
@@ -42,8 +44,15 @@ function fakeDb(options: { markets?: string[]; lockHeld?: boolean } = {}) {
 	const text = (strings: TemplateStringsArray) => strings.join("?").replace(/\s+/g, " ").trim();
 	const tag = (strings: TemplateStringsArray, ...values: unknown[]): Promise<unknown[]> => {
 		const query = text(strings);
-		if (query.startsWith('SELECT task_id AS "taskId", status FROM')) {
-			return Promise.resolve(state.rows.map(({ taskId, status }) => ({ taskId, status })));
+		if (query.startsWith('SELECT task_id AS "taskId", status, attempt, detail FROM')) {
+			return Promise.resolve(
+				state.rows.map(({ taskId, status, attempt, detail }) => ({
+					taskId,
+					status,
+					attempt,
+					detail,
+				})),
+			);
 		}
 		if (query.startsWith("UPDATE directory.release_task_runs SET status = 'interrupted'")) {
 			const stale = state.rows.filter((row) => row.status === "running");
@@ -274,18 +283,120 @@ describe("task states", () => {
 			{ taskId: "a", status: "succeeded" },
 			{ taskId: "b", status: "interrupted" },
 		]);
-		expect(states.get("a")).toEqual({ kind: "succeeded", attempts: 1 });
-		expect(states.get("b")).toEqual({ kind: "pending", attempts: 1 });
-		expect(states.get("c")).toEqual({ kind: "pending", attempts: 0 });
+		expect(states.get("a")).toEqual({
+			kind: "succeeded",
+			attempts: 2,
+			failures: 1,
+			interruptions: 0,
+		});
+		expect(states.get("b")).toEqual({
+			kind: "pending",
+			attempts: 1,
+			failures: 0,
+			interruptions: 1,
+		});
+		expect(states.get("c")).toEqual({
+			kind: "pending",
+			attempts: 0,
+			failures: 0,
+			interruptions: 0,
+		});
 	});
 
-	it("give a task up after its last failed or interrupted attempt", () => {
-		const rows = [
-			{ taskId: "a", status: "failed" as const },
-			{ taskId: "a", status: "interrupted" as const },
-			{ taskId: "a", status: "failed" as const },
+	it("give a task up after its third failure; interruptions are no failures", () => {
+		const rows: AttemptRow[] = [
+			{ taskId: "a", status: "failed" },
+			{ taskId: "a", status: "interrupted" },
+			{ taskId: "a", status: "failed" },
+			{ taskId: "a", status: "interrupted" },
 		];
-		expect(taskStates(tasks, rows).get("a")).toEqual({ kind: "gave_up", attempts: MAX_ATTEMPTS });
+		expect(taskStates(tasks, rows).get("a")).toEqual({
+			kind: "pending",
+			attempts: 4,
+			failures: 2,
+			interruptions: 2,
+		});
+		expect(taskStates(tasks, [...rows, { taskId: "a", status: "failed" }]).get("a")).toEqual({
+			kind: "gave_up",
+			attempts: 5,
+			failures: MAX_ATTEMPTS,
+			interruptions: 2,
+		});
+	});
+
+	it("give a task up after its tenth interruption, a process that ends every time", () => {
+		const interrupted = (count: number): AttemptRow[] =>
+			Array.from({ length: count }, () => ({ taskId: "a", status: "interrupted" }));
+		expect(taskStates(tasks, interrupted(MAX_INTERRUPTIONS - 1)).get("a")?.kind).toBe("pending");
+		expect(taskStates(tasks, interrupted(MAX_INTERRUPTIONS)).get("a")).toEqual({
+			kind: "gave_up",
+			attempts: MAX_INTERRUPTIONS,
+			failures: 0,
+			interruptions: MAX_INTERRUPTIONS,
+		});
+		expect(MAX_INTERRUPTIONS).toBeGreaterThan(MAX_ATTEMPTS);
+	});
+
+	it("count neither a running attempt nor a blocked one as a failure", () => {
+		const states = taskStates(tasks, [
+			{ taskId: "a", status: "running" },
+			{ taskId: "b", status: "failed" },
+			{ taskId: "b", status: "blocked" },
+		]);
+		expect(states.get("a")).toEqual({
+			kind: "pending",
+			attempts: 1,
+			failures: 0,
+			interruptions: 0,
+		});
+		expect(states.get("b")).toEqual({
+			kind: "blocked",
+			attempts: 2,
+			failures: 1,
+			interruptions: 0,
+		});
+	});
+
+	it("number the next attempt after the last recorded one", () => {
+		const states = taskStates(tasks, [
+			{ taskId: "a", status: "interrupted", attempt: 2 },
+			{ taskId: "a", status: "interrupted", attempt: 5 },
+		]);
+		expect(states.get("a")).toEqual({
+			kind: "pending",
+			attempts: 5,
+			failures: 0,
+			interruptions: 2,
+		});
+	});
+
+	it("retry a task given up by interruptions alone, and the task skipped after it", () => {
+		// Recorded before #297: three interruptions gave `a` up, and `b` was skipped after it.
+		const chain = [task("a"), task("b", { after: ["a"] }), task("c", { after: ["b"] })];
+		const rows: AttemptRow[] = [
+			{ taskId: "a", status: "interrupted", attempt: 1 },
+			{ taskId: "a", status: "interrupted", attempt: 2 },
+			{ taskId: "a", status: "interrupted", attempt: 3 },
+			{ taskId: "b", status: "skipped", attempt: 1, detail: "a was given up" },
+			{ taskId: "c", status: "skipped", attempt: 1, detail: "no places of FI in this database" },
+		];
+		const states = taskStates(chain, rows);
+		expect(states.get("a")?.kind).toBe("pending");
+		expect(states.get("b")).toEqual({
+			kind: "pending",
+			attempts: 1,
+			failures: 0,
+			interruptions: 0,
+		});
+		// Any other skip stays final.
+		expect(states.get("c")?.kind).toBe("skipped");
+
+		// Given up by real failures: the skip after it holds.
+		const failed = rows.map(
+			(row): AttemptRow => (row.taskId === "a" ? { ...row, status: "failed" } : row),
+		);
+		expect(taskStates(chain, failed).get("a")?.kind).toBe("gave_up");
+		expect(taskStates(chain, failed).get("b")?.kind).toBe("skipped");
 	});
 });
 
@@ -449,6 +560,162 @@ describe("runReleaseTasks", () => {
 		expect(db.state.rows.map((row) => [row.attempt, row.status])).toEqual([
 			[1, "interrupted"],
 			[2, "succeeded"],
+		]);
+	});
+
+	it("does not count interruptions as failures: a task interrupted by many deploys still runs", async () => {
+		const db = fakeDb();
+		// Five deploys in a row ended the attempt: four already recorded interrupted, the last one
+		// left running.
+		for (let attempt = 1; attempt <= 5; attempt++) {
+			db.state.rows.push({
+				id: attempt,
+				taskId: "long",
+				attempt,
+				status: attempt < 5 ? "interrupted" : "running",
+				command: "etl:fi --force",
+				exitCode: null,
+				etlRunId: null,
+				approvedRunId: null,
+				detail: null,
+			});
+		}
+		const messages: string[] = [];
+		const { spawn, calls } = fakeSpawner();
+		const summary = await runReleaseTasks({
+			sql: db.sql,
+			tasks: [task("long", { command: "etl:fi", args: ["--force"] }), task("next")],
+			spawn,
+			env: {},
+			log: (message) => messages.push(message),
+		});
+		expect(calls.map((call) => call.argv[0])).toEqual(["etl:fi", "etl:outbox"]);
+		expect(summary).toMatchObject({ status: "done", exitCode: 0, pending: 0 });
+		expect(
+			db.state.rows.filter((row) => row.taskId === "long").map((row) => [row.attempt, row.status]),
+		).toEqual([
+			[1, "interrupted"],
+			[2, "interrupted"],
+			[3, "interrupted"],
+			[4, "interrupted"],
+			[5, "interrupted"],
+			[6, "succeeded"],
+		]);
+		const log = messages.join("\n");
+		expect(log).toMatch(
+			/long: the last attempt was interrupted \(5 of 10 interruptions\); retried/,
+		);
+		expect(log).toMatch(/attempt 6; so far 0 of 3 failures, 5 of 10 interruptions/);
+	});
+
+	it("gives a task up at its tenth interruption, alerts, and goes on with the batch", async () => {
+		const db = fakeDb();
+		for (let attempt = 1; attempt <= MAX_INTERRUPTIONS; attempt++) {
+			db.state.rows.push({
+				id: attempt,
+				taskId: "oom",
+				attempt,
+				status: attempt < MAX_INTERRUPTIONS ? "interrupted" : "running",
+				command: "etl:fi",
+				exitCode: null,
+				etlRunId: null,
+				approvedRunId: null,
+				detail: null,
+			});
+		}
+		const messages: string[] = [];
+		const { spawn, calls } = fakeSpawner();
+		const summary = await runReleaseTasks({
+			sql: db.sql,
+			tasks: [
+				task("oom", { command: "etl:fi" }),
+				task("after-oom", { after: ["oom"] }),
+				task("next"),
+			],
+			spawn,
+			env: {},
+			log: (message) => messages.push(message),
+		});
+		expect(calls.map((call) => call.argv[0])).toEqual(["etl:outbox"]);
+		expect(summary).toMatchObject({ status: "failed", exitCode: 1, pending: 0 });
+		expect(summary.ran.map((entry) => [entry.id, entry.status])).toEqual([
+			["after-oom", "skipped"],
+			["next", "succeeded"],
+		]);
+		expect(messages.join("\n")).toMatch(
+			/oom: the last attempt was interrupted \(10 of 10 interruptions\); given up/,
+		);
+	});
+
+	it("never marks an attempt interrupted while another process holds the lock", async () => {
+		const db = fakeDb({ lockHeld: true });
+		db.state.rows.push({
+			id: 1,
+			taskId: "long",
+			attempt: 1,
+			status: "running",
+			command: "etl:fi",
+			exitCode: null,
+			etlRunId: null,
+			approvedRunId: null,
+			detail: null,
+		});
+		const { spawn, calls } = fakeSpawner();
+		const summary = await runReleaseTasks({
+			sql: db.sql,
+			tasks: [task("long", { command: "etl:fi" })],
+			spawn,
+			env: {},
+			log: quiet,
+		});
+		// The live attempt keeps its row and runs alone.
+		expect(summary).toMatchObject({ status: "locked", pending: 1 });
+		expect(calls).toHaveLength(0);
+		expect(db.state.rows.map((row) => row.status)).toEqual(["running"]);
+	});
+
+	it("runs again a task given up by interruptions before #297, and the task skipped after it", async () => {
+		const db = fakeDb();
+		for (let attempt = 1; attempt <= 3; attempt++) {
+			db.state.rows.push({
+				id: attempt,
+				taskId: "fi",
+				attempt,
+				status: "interrupted",
+				command: "etl:fi",
+				exitCode: null,
+				etlRunId: null,
+				approvedRunId: null,
+				detail: "interrupted (its process ended)",
+			});
+		}
+		db.state.rows.push({
+			id: 4,
+			taskId: "fi-names",
+			attempt: 1,
+			status: "skipped",
+			command: "etl:place-names",
+			exitCode: null,
+			etlRunId: null,
+			approvedRunId: null,
+			detail: "fi was given up",
+		});
+		const { spawn, calls } = fakeSpawner();
+		const summary = await runReleaseTasks({
+			sql: db.sql,
+			tasks: [
+				task("fi", { command: "etl:fi" }),
+				task("fi-names", { command: "etl:place-names", after: ["fi"] }),
+			],
+			spawn,
+			env: {},
+			log: quiet,
+		});
+		expect(calls.map((call) => call.argv[0])).toEqual(["etl:fi", "etl:place-names"]);
+		expect(summary).toMatchObject({ status: "done", pending: 0 });
+		expect(db.state.rows.slice(4).map((row) => [row.taskId, row.attempt, row.status])).toEqual([
+			["fi", 4, "succeeded"],
+			["fi-names", 2, "succeeded"],
 		]);
 	});
 
