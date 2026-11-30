@@ -181,9 +181,12 @@ jobs:
         run: |
           bun run etl:places --country hr --source-dir packages/etl/fixtures/hr
           bun run etl:hr --source-dir packages/etl/fixtures/hr --offline
+      - name: Import the synthetic Dutch fixtures (places, then the lists)
+          bun run etl:places --country nl --source-dir packages/etl/fixtures/nl
+          bun run etl:nl --source-dir packages/etl/fixtures/nl --offline
       # After every market's places: the other names the search finds them by (#221).
       - name: Import the synthetic other names of places (GeoNames)
-        run: bun run etl:place-names --country se,fi,ee,lv,lt,cy --source-dir packages/etl/fixtures/geonames
+        run: bun run etl:place-names --country se,fi,ee,lv,lt,cy,nl --source-dir packages/etl/fixtures/geonames
       - name: Install Chromium
         working-directory: apps/web
         run: bunx playwright install --with-deps chromium
@@ -432,6 +435,9 @@ jobs:
         run: |
           bun run etl:places --country hr --source-dir packages/etl/fixtures/hr
           bun run etl:hr --source-dir packages/etl/fixtures/hr --offline --dry-run
+      - name: Dry-run the Dutch import on the fixtures
+          bun run etl:places --country nl --source-dir packages/etl/fixtures/nl
+          bun run etl:nl --source-dir packages/etl/fixtures/nl --offline --dry-run
       - name: Import the other names of the Swedish places (GeoNames fixtures)
         run: bun run etl:place-names --country se --source-dir packages/etl/fixtures/geonames
       - name: Integration test (import twice, guards, removals, suppressions)

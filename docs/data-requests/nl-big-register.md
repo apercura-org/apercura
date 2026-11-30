@@ -1,6 +1,11 @@
 # Netherlands: CIBG, bulk use of the public BIG-register data
 
 > Ready to send. Checked 2026-11-25. Not legal advice. Tracking: [README](README.md).
+>
+> The Netherlands opened on 2026-11-30 (#246) with places, not people: the IGJ's register of
+> established pharmacists (CC0 1.0, one page per pharmacy, the pharmacists never read) and RIVM's
+> hospital locations. This request still stands: it is the route for checking the BIG registration
+> of whoever claims a page, and for any later listing of practitioners.
 
 | Item              | Value                                                                                                                                                                                                 |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
