@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { InvitationAnswer } from "~/components/pro/invitation-answer";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import { Link } from "~/i18n/navigation";
@@ -109,7 +110,12 @@ async function Invitation({ locale, id }: { locale: Locale; id: string }) {
 			body = <EmptyState title={t("not_found.title")} description={t("not_found.body")} />;
 	}
 	return (
-		<ProShell locale={locale} current={PRO_ROUTES.home} title={t("title")}>
+		<ProShell
+			locale={locale}
+			messages={PRO_MESSAGES.invitation}
+			current={PRO_ROUTES.home}
+			title={t("title")}
+		>
 			{body}
 		</ProShell>
 	);

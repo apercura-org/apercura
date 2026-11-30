@@ -81,3 +81,37 @@ for (const [path, budget] of Object.entries(BUDGETS_KB)) {
 		expect(bytes / 1024, sizes.join("\n")).toBeLessThanOrEqual(budget);
 	});
 }
+
+/*
+ * HTML budgets of the practitioner space's sign-in and sign-up pages, gzip: their forms get only
+ * the messages they read (`PRO_MESSAGES`), not the whole catalogue with every market's privacy
+ * policy and terms (334 KB gzip before #240; a public page weighs 23 to 55 KB).
+ */
+const HTML_BUDGETS_KB: Record<string, number> = {
+	"/fr/pro/connexion": 80,
+	"/fr/pro/inscription": 80,
+	"/gb/pro/connexion": 80,
+	"/ie/pro/inscription": 80,
+};
+
+const privacyLead = (locale: string) =>
+	(
+		JSON.parse(
+			readFileSync(fileURLToPath(new URL(`../messages/${locale}.json`, import.meta.url)), "utf8"),
+		) as { PrivacyPage: { lead: string } }
+	).PrivacyPage.lead;
+const PRIVACY_LEADS = [privacyLead("fr"), privacyLead("en")];
+
+for (const [path, budget] of Object.entries(HTML_BUDGETS_KB)) {
+	test(`${path} weighs at most ${budget} KB of HTML (gzip), without the privacy policy`, async ({
+		request,
+	}) => {
+		const response = await request.get(path);
+		expect(response.status()).toBe(200);
+		const html = await response.text();
+		expect(gzipSync(html).length / 1024).toBeLessThanOrEqual(budget);
+		for (const lead of PRIVACY_LEADS) expect(html).not.toContain(lead);
+		// The legal pages' namespaces (`PrivacyPage`, `PrivacyIe`, `TermsGb`, `DataCh`...).
+		expect(html).not.toMatch(/\b(?:Privacy|Terms|Data)(?:Page|[A-Z][a-z])\b/);
+	});
+}

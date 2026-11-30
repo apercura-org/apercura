@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { AdminReports } from "~/components/pro/admin-reports";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import type { Locale } from "~/i18n/routing";
@@ -28,6 +29,7 @@ async function Reports({ locale }: { locale: Locale }) {
 	return (
 		<ProShell
 			locale={locale}
+			messages={PRO_MESSAGES.adminReports}
 			current={PRO_ROUTES.adminReports}
 			title={t("reports.title")}
 			lead={t("reports.lead")}

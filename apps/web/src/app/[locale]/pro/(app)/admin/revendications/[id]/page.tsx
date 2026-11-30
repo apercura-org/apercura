@@ -6,6 +6,7 @@ import { getFormatter, getTranslations, setRequestLocale } from "next-intl/serve
 import { Suspense } from "react";
 import { z } from "zod";
 import { ClaimDecision, PhoneCallback } from "~/components/pro/admin-claim-actions";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import { MARKET_LOCALES, marketOf } from "~/i18n/locales";
@@ -52,7 +53,12 @@ async function Detail({ locale, id }: { locale: Locale; id: string }) {
 		value ? format.dateTime(new Date(value), { dateStyle: "medium", timeStyle: "short" }) : null;
 
 	return (
-		<ProShell locale={locale} current={PRO_ROUTES.adminClaims} title={t("claim.title", { name })}>
+		<ProShell
+			locale={locale}
+			messages={PRO_MESSAGES.adminClaim}
+			current={PRO_ROUTES.adminClaims}
+			title={t("claim.title", { name })}
+		>
 			<p>
 				<Link href={PRO_ROUTES.adminClaims} className="link">
 					{t("claim.back")}

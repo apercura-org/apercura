@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { AdminContacts } from "~/components/pro/admin-contacts";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import type { Locale } from "~/i18n/routing";
@@ -27,6 +28,7 @@ async function Contacts({ locale }: { locale: Locale }) {
 	return (
 		<ProShell
 			locale={locale}
+			messages={PRO_MESSAGES.adminContacts}
 			current={PRO_ROUTES.adminContacts}
 			title={t("contacts.title")}
 			lead={t("contacts.lead")}

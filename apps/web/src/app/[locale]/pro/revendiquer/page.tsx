@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { ClaimStartButton } from "~/components/pro/claim-start";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import { MARKET_LOCALES, marketOf } from "~/i18n/locales";
@@ -72,6 +73,7 @@ async function Start({ locale, rpps }: { locale: Locale; rpps: string | null }) 
 	return (
 		<ProShell
 			locale={locale}
+			messages={PRO_MESSAGES.claimStart}
 			current={PRO_ROUTES.claimStart}
 			title={t("start.title")}
 			lead={t("start.lead")}

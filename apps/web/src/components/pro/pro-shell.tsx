@@ -11,6 +11,7 @@ import { getServerSession } from "~/server/auth/session";
 import { getProContext } from "~/server/pro-context";
 import { TRPCReactProvider } from "~/trpc/client";
 import { ProMenu } from "./pro-menu";
+import { PRO_MESSAGES } from "./pro-messages";
 import { ProNav, type ProNavGroup, type ProNavItem } from "./pro-nav";
 import { SignOutButton } from "./sign-out-button";
 
@@ -22,6 +23,11 @@ interface ProShellProps {
 	lead?: string;
 	/** Hidden while the account has no second factor: there is nowhere else to go yet. */
 	showNav?: boolean;
+	/**
+	 * What the page's client components read (`PRO_MESSAGES`), never the whole catalogue: the
+	 * shell adds its own (`PRO_MESSAGES.shell`).
+	 */
+	messages?: readonly string[];
 	children: ReactNode;
 }
 
@@ -32,6 +38,7 @@ export async function ProShell({
 	title,
 	lead,
 	showNav = true,
+	messages = [],
 	children,
 }: ProShellProps) {
 	const t = await getTranslations({ locale, namespace: "auth" });
@@ -67,9 +74,9 @@ export async function ProShell({
 		{ title: label, isHeaderHidden: true, items },
 		...(admin.length > 0 ? [{ title: t("app.nav.adminSection"), items: admin }] : []),
 	];
-	// The practitioner space is never indexed and full of forms: it gets the whole catalogue and the API client.
+	// The pages call the API: they get the API client, and the messages their client parts read.
 	return (
-		<ClientIsland locale={locale} namespaces="all">
+		<ClientIsland locale={locale} namespaces={[...PRO_MESSAGES.shell, ...messages]}>
 			<TRPCReactProvider>
 				<header>
 					<div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-2 sm:px-8">

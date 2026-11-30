@@ -13,14 +13,23 @@ interface AuthFrameProps {
 	pathname: ProRoute;
 	title: string;
 	lead?: string;
+	/** What the page's client components read (`PRO_MESSAGES`), never the whole catalogue. */
+	messages: readonly string[];
 	children: ReactNode;
 }
 
 /** Sign-in, sign-up and confirmation pages: the title and its lead, then the form, on the page frame. */
-export async function AuthFrame({ locale, pathname, title, lead, children }: AuthFrameProps) {
-	// The practitioner space is never indexed and full of forms: it gets the whole catalogue and the API client.
+export async function AuthFrame({
+	locale,
+	pathname,
+	title,
+	lead,
+	messages,
+	children,
+}: AuthFrameProps) {
+	// The forms call the API: the page gets the API client and the messages its forms read.
 	return (
-		<ClientIsland locale={locale} namespaces="all">
+		<ClientIsland locale={locale} namespaces={messages}>
 			<TRPCReactProvider>
 				<SiteHeader locale={locale} href={pathname} />
 				<main id="main" tabIndex={-1} className="flex-1 outline-none">

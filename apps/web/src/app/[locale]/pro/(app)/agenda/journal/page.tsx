@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { AccessLog } from "~/components/pro/agenda/access-log";
 import { NoPractice } from "~/components/pro/agenda/no-practice";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import type { Locale } from "~/i18n/routing";
@@ -27,7 +28,13 @@ async function Log({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "Agenda.log" });
 	const { practice } = await getProContext(access.session.user.id);
 	return (
-		<ProShell locale={locale} current={PRO_ROUTES.accessLog} title={t("title")} lead={t("lead")}>
+		<ProShell
+			locale={locale}
+			messages={PRO_MESSAGES.accessLog}
+			current={PRO_ROUTES.accessLog}
+			title={t("title")}
+			lead={t("lead")}
+		>
 			{!practice ? (
 				<NoPractice locale={locale} />
 			) : practice.isOwner ? (

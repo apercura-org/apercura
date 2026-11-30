@@ -3,6 +3,7 @@ import { buttonClass, EmptyState, Notice } from "@apercura/ui";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import { ShareKit } from "~/components/pro/share-kit";
@@ -34,7 +35,12 @@ async function Share({ locale }: { locale: Locale }) {
 	const page = await ownedPage(access.session.user.id, locale);
 	if (!page) {
 		return (
-			<ProShell locale={locale} current={PRO_ROUTES.share} title={t("title")}>
+			<ProShell
+				locale={locale}
+				messages={PRO_MESSAGES.share}
+				current={PRO_ROUTES.share}
+				title={t("title")}
+			>
 				<EmptyState
 					title={tEditor("empty.title")}
 					description={tEditor("empty.body")}
@@ -51,6 +57,7 @@ async function Share({ locale }: { locale: Locale }) {
 	return (
 		<ProShell
 			locale={locale}
+			messages={PRO_MESSAGES.share}
 			current={PRO_ROUTES.share}
 			title={t("title")}
 			lead={t("lead", { name: page.identity.name })}

@@ -1,0 +1,30 @@
+/**
+ * The messages the practitioner space's client components read, by page: each page passes its
+ * entry to `<ProShell>` or `<AuthFrame>`, which serialize only those namespaces into the page
+ * (never the whole catalogue, with its legal pages). `pro-messages.test.ts` checks every page
+ * lists what the client components it renders read.
+ */
+export const PRO_MESSAGES = {
+	/** The signed-in header: the sign-out button. `<ProShell>` adds it to every page's. */
+	shell: ["auth.common"],
+	signIn: ["auth"],
+	signUp: ["auth"],
+	challenge: ["auth"],
+	security: ["auth"],
+	verifyEmail: [],
+	claimEmail: ["Claim.emailLink"],
+	claimStart: ["Claim"],
+	claim: ["Claim"],
+	invitation: ["Invitation"],
+	onboarding: ["Onboarding"],
+	pageEditor: ["Editor", "Profile", "Practitioner", "PractitionerPage", "Site", "taxonomy"],
+	share: ["Share"],
+	today: ["Agenda.common", "Agenda.today", "Agenda.add", "Agenda.entry"],
+	agenda: ["Agenda.common", "Agenda.week", "Agenda.add", "Agenda.entry"],
+	agendaSettings: ["Agenda.common", "Agenda.settings"],
+	accessLog: ["Agenda.common", "Agenda.log"],
+	team: ["Team", "Agenda.common", "auth.roles"],
+	adminClaim: ["Admin.claim"],
+	adminReports: ["Admin.reports"],
+	adminContacts: ["Admin.contacts"],
+} as const satisfies Record<string, readonly string[]>;

@@ -13,8 +13,9 @@ import { forMarket } from "~/lib/market-messages";
  * call the API also wrap themselves in `<TRPCReactProvider>`, imported where
  * used: a client module imported here would ship with every page.
  *
- * `namespaces="all"` passes the whole catalogue: the practitioner space,
- * which is never indexed and has many forms.
+ * `namespaces="all"` passes the whole catalogue: the component gallery only
+ * (`/_ui`, which production builds answer with 404). The practitioner space
+ * lists its pages' namespaces (`PRO_MESSAGES`).
  */
 export async function ClientIsland({
 	locale,

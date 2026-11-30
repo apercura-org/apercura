@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import { SecuritySettings } from "~/components/pro/security-settings";
@@ -32,6 +33,7 @@ async function Security({ locale }: { locale: Locale }) {
 	return (
 		<ProShell
 			locale={locale}
+			messages={PRO_MESSAGES.security}
 			current={PRO_ROUTES.security}
 			title={t("title")}
 			lead={ready ? t("lead") : t("enrolLead")}

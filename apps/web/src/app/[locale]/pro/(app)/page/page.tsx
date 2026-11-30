@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { PageEditor } from "~/components/pro/page-editor";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { ProShell } from "~/components/pro/pro-shell";
 import { ProShellFallback } from "~/components/pro/pro-shell-fallback";
 import { Link } from "~/i18n/navigation";
@@ -29,6 +30,7 @@ async function Editor({ locale }: { locale: Locale }) {
 	return (
 		<ProShell
 			locale={locale}
+			messages={PRO_MESSAGES.pageEditor}
 			current={PRO_ROUTES.pageEditor}
 			title={t("title")}
 			lead={page ? t("lead", { name: page.identity.name }) : undefined}

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { AuthFrame } from "~/components/pro/auth-frame";
+import { PRO_MESSAGES } from "~/components/pro/pro-messages";
 import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
@@ -52,7 +53,12 @@ export default async function VerifyEmailPage({ params, searchParams }: Props) {
 	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "auth.verifyEmail" });
 	return (
-		<AuthFrame locale={locale} pathname={PRO_ROUTES.verifyEmail} title={t("title")}>
+		<AuthFrame
+			locale={locale}
+			messages={PRO_MESSAGES.verifyEmail}
+			pathname={PRO_ROUTES.verifyEmail}
+			title={t("title")}
+		>
 			<Suspense fallback={null}>
 				<Outcome locale={locale} searchParams={searchParams} />
 			</Suspense>
