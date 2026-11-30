@@ -217,6 +217,7 @@ test("the home is Sweden's, in Swedish, with Swedish samples and its coverage", 
 		"Malta",
 		"Kroatien",
 		"Nederländerna",
+		"Belgien",
 	]);
 	await expect(countries.getByRole("link", { name: "Sverige" })).toHaveAttribute(
 		"aria-current",

@@ -52,7 +52,9 @@ type Expected = {
 		| "sv-SE"
 		| "en-MT"
 		| "hr-HR"
-		| "nl-NL";
+		| "nl-NL"
+		| "nl-BE"
+		| "fr-BE";
 	/** The homes (`/fr` and the international `/`) print hreflang `fr-FR` and `x-default`. */
 	hreflang?: true;
 	/**
@@ -60,12 +62,26 @@ type Expected = {
 	 * hreflang), and no other alternate.
 	 */
 	swiss?: { "de-CH": string; "fr-CH": string; "it-CH": string };
+	/** A Belgian page below the homes: the same page in Dutch and in French, and no other alternate. */
+	belgian?: { "nl-BE": string; "fr-BE": string };
 	/**
 	 * An institutional page written for no market (about, open source): the same page in every
 	 * open market's language, as the homes, without `x-default`.
 	 */
 	everyMarket?: true;
 };
+
+/** Belgium's two languages of one page, as `Expected` entries. */
+const belgianPages = (
+	paths: { "nl-BE": string; "fr-BE": string },
+	expected: Omit<Expected, "path" | "lang" | "belgian">,
+): Expected[] =>
+	(["nl-BE", "fr-BE"] as const).map((lang) => ({
+		...expected,
+		path: paths[lang],
+		lang,
+		belgian: paths,
+	}));
 
 /** Switzerland's three languages of one page, as `Expected` entries. */
 const swissPages = (
@@ -477,6 +493,43 @@ const PAGES: Expected[] = [
 		types: ["WebPage", "BreadcrumbList", "Hospital"],
 		lang: "nl-NL",
 	},
+	// Belgium, indexed in Dutch and in French: its homes in the homes' cluster, a municipality's
+	// listing, a Flemish care home and a Walloon one.
+	{
+		path: "/be",
+		robots: "index, follow",
+		types: ["WebPage", "WebSite", "Organization"],
+		lang: "nl-BE",
+		hreflang: true,
+	},
+	{
+		path: "/be-fr",
+		robots: "index, follow",
+		types: ["WebPage", "WebSite", "Organization"],
+		lang: "fr-BE",
+		hreflang: true,
+	},
+	...belgianPages(
+		{
+			"nl-BE": "/be/woonzorgcentra/oost-vlaanderen/gent",
+			"fr-BE": "/be-fr/woonzorgcentra/oost-vlaanderen/gent",
+		},
+		{ robots: "index, follow", types: ["CollectionPage", "BreadcrumbList", "ItemList"] },
+	),
+	...belgianPages(
+		{
+			"nl-BE": "/be/zorglocatie/wzc-voorbeeldhof-v99910",
+			"fr-BE": "/be-fr/etablissement/wzc-voorbeeldhof-v99910",
+		},
+		{ robots: "index, follow", types: ["WebPage", "BreadcrumbList", "MedicalOrganization"] },
+	),
+	...belgianPages(
+		{
+			"nl-BE": "/be/zorglocatie/residence-exemple-des-saules-w162063901",
+			"fr-BE": "/be-fr/etablissement/residence-exemple-des-saules-w162063901",
+		},
+		{ robots: "index, follow", types: ["WebPage", "BreadcrumbList", "MedicalOrganization"] },
+	),
 	// A canton without districts: its stand-in district's listing is never indexed.
 	{
 		path: "/ch/apotheke/canton-de-geneve",
@@ -670,6 +723,8 @@ const OG_LOCALES = {
 	"en-MT": "en_MT",
 	"hr-HR": "hr_HR",
 	"nl-NL": "nl_NL",
+	"nl-BE": "nl_BE",
+	"fr-BE": "fr_BE",
 } as const;
 
 const FORBIDDEN_KEYS = ["aggregateRating", "review", "reviews", "ratingValue"];
@@ -758,7 +813,7 @@ for (const expected of PAGES) {
 		// facility's, an Italian place's) place would not fit with it.
 		if (!/ · Apercura$|^Apercura · /.test(title)) {
 			expect(expected.path).toMatch(
-				/^\/(?:fr(?:-[a-z]{2})?\/[a-z]+\/[a-z0-9-]+-\d{11}|at\/arzt\/[a-z0-9-]+-[a-z]{1,2}\d{1,9}|gb\/practice\/[a-z0-9-]+-[a-z0-9]{2,12}|cz\/zarizeni\/[a-z0-9-]+-\d{1,9}|es\/centro\/[a-z0-9-]+-\d{10}|it\/struttura\/[a-z0-9-]+-[fps]\d{1,8}|de\/einrichtung\/[a-z0-9-]+-(?:k|r|bb)[0-9a-f]{10}|de\/einrichtung\/[a-z0-9-]+-th\d{1,7}|ch(?:-fr|-it)?\/(?:einrichtung|etablissement|struttura)\/[a-z0-9-]+-[a-z]{1,3}\d{1,14}|pl\/placowka\/[a-z0-9-]+-\d{1,10}|lv\/iestade\/[a-z0-9-]+-[gas]\d{1,9}|fi\/toimipiste\/[a-z0-9-]+-[0-9a-f]{32}|mt\/facility\/[a-z0-9-]+-dl\d{3,4}|nl\/zorglocatie\/[a-z0-9-]+-(?:a\d{12}|x[0-9a-f]{10}|z\d{6}))$/,
+				/^\/(?:fr(?:-[a-z]{2})?\/[a-z]+\/[a-z0-9-]+-\d{11}|at\/arzt\/[a-z0-9-]+-[a-z]{1,2}\d{1,9}|gb\/practice\/[a-z0-9-]+-[a-z0-9]{2,12}|cz\/zarizeni\/[a-z0-9-]+-\d{1,9}|es\/centro\/[a-z0-9-]+-\d{10}|it\/struttura\/[a-z0-9-]+-[fps]\d{1,8}|de\/einrichtung\/[a-z0-9-]+-(?:k|r|bb)[0-9a-f]{10}|de\/einrichtung\/[a-z0-9-]+-th\d{1,7}|ch(?:-fr|-it)?\/(?:einrichtung|etablissement|struttura)\/[a-z0-9-]+-[a-z]{1,3}\d{1,14}|pl\/placowka\/[a-z0-9-]+-\d{1,10}|lv\/iestade\/[a-z0-9-]+-[gas]\d{1,9}|fi\/toimipiste\/[a-z0-9-]+-[0-9a-f]{32}|mt\/facility\/[a-z0-9-]+-dl\d{3,4}|nl\/zorglocatie\/[a-z0-9-]+-(?:a\d{12}|x[0-9a-f]{10}|z\d{6})|be(?:-fr)?\/(?:zorglocatie|etablissement)\/[a-z0-9-]+-(?:v\d{4,7}(?:s[0-9a-f]{6})?|w\d{9}))$/,
 			);
 			expect(`${title} · Apercura`.length).toBeGreaterThan(60);
 		}
@@ -785,7 +840,7 @@ for (const expected of PAGES) {
 			}));
 		if (expected.hreflang) {
 			// The homes of the open markets (Switzerland's three) and the international one.
-			expect(alternates).toHaveLength(24);
+			expect(alternates).toHaveLength(26);
 			expect(alternates).toEqual(
 				expect.arrayContaining([
 					{ rel: "alternate", hreflang: "fr-FR", href: `${origin}/fr` },
@@ -811,13 +866,15 @@ for (const expected of PAGES) {
 					{ rel: "alternate", hreflang: "en-MT", href: `${origin}/mt` },
 					{ rel: "alternate", hreflang: "hr-HR", href: `${origin}/hr` },
 					{ rel: "alternate", hreflang: "nl-NL", href: `${origin}/nl` },
+					{ rel: "alternate", hreflang: "nl-BE", href: `${origin}/be` },
+					{ rel: "alternate", hreflang: "fr-BE", href: `${origin}/be-fr` },
 					{ rel: "alternate", hreflang: "x-default", href: origin },
 				]),
 			);
 		} else if (expected.everyMarket) {
 			// The same page under every open market's segment (Switzerland's three), its own URL
 			// included, and no x-default: the page has no international version.
-			expect(alternates).toHaveLength(23);
+			expect(alternates).toHaveLength(25);
 			expect(alternates).toContainEqual({
 				rel: "alternate",
 				hreflang: expected.lang ?? "fr-FR",
@@ -834,6 +891,8 @@ for (const expected of PAGES) {
 				"/ie/",
 				"/mt/",
 				"/nl/",
+				"/be/",
+				"/be-fr/",
 			]) {
 				expect(alternates.some((link) => link.href?.startsWith(`${origin}${prefix}`))).toBe(true);
 			}
@@ -847,6 +906,18 @@ for (const expected of PAGES) {
 						rel: "alternate",
 						hreflang,
 						href: `${origin}${expected.swiss?.[hreflang] ?? ""}`,
+					})),
+				),
+			);
+		} else if (expected.belgian && expected.robots === "index, follow") {
+			// The same Belgian page in Dutch and in French, and nothing towards another market.
+			expect(alternates).toHaveLength(2);
+			expect(alternates).toEqual(
+				expect.arrayContaining(
+					(["nl-BE", "fr-BE"] as const).map((hreflang) => ({
+						rel: "alternate",
+						hreflang,
+						href: `${origin}${expected.belgian?.[hreflang] ?? ""}`,
 					})),
 				),
 			);
@@ -874,7 +945,7 @@ for (const expected of PAGES) {
 		// place), others a generic image.
 		expect(page.meta("og:image")[0]).toMatch(
 			new RegExp(
-				`^${origin}/og/(?:praticien/(?:gb\\.|cz\\.|es\\.|it\\.|de\\.|ch\\.|pl\\.|fi\\.|lt\\.|lv\\.|mt\\.|nl\\.)?[a-z0-9-]+|[a-z-]+)\\.png$`,
+				`^${origin}/og/(?:praticien/(?:gb\\.|cz\\.|es\\.|it\\.|de\\.|ch\\.|pl\\.|fi\\.|lt\\.|lv\\.|mt\\.|nl\\.|be\\.)?[a-z0-9-]+|[a-z-]+)\\.png$`,
 			),
 		);
 		expect(page.meta("twitter:card")).toEqual(["summary_large_image"]);
@@ -947,7 +1018,9 @@ for (const expected of PAGES) {
 																						? "HR"
 																						: expected.path.startsWith("/nl")
 																							? "NL"
-																							: "FR",
+																							: expected.path.startsWith("/be")
+																								? "BE"
+																								: "FR",
 			);
 			expect(address?.addressLocality ?? address?.postalCode, node["@id"]).toBeTruthy();
 		}
@@ -1001,7 +1074,11 @@ for (const expected of PAGES) {
 																										? `${origin}/hr`
 																										: lang === "nl-NL"
 																											? `${origin}/nl`
-																											: `${origin}/fr-${lang}`;
+																											: lang === "nl-BE"
+																												? `${origin}/be`
+																												: lang === "fr-BE"
+																													? `${origin}/be-fr`
+																													: `${origin}/fr-${lang}`;
 			expect(items[0]?.item).toBe(home);
 			items.forEach((item, index) => {
 				expect(item.position).toBe(index + 1);

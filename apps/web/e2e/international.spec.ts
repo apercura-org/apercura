@@ -53,6 +53,11 @@ test.describe("the international home", () => {
 		const netherlands = countries.getByRole("link", { name: "Apercura Netherlands" });
 		await expect(netherlands).toHaveAttribute("href", "/nl");
 		await expect(netherlands).toHaveAttribute("hreflang", "nl-NL");
+		// Belgium, open in Dutch at /be, and in French beside it.
+		const belgium = countries.getByRole("link", { name: "Apercura Belgium" });
+		await expect(belgium).toHaveAttribute("href", "/be");
+		await expect(belgium).toHaveAttribute("hreflang", "nl-BE");
+		await expect(countries.locator('a[href="/be-fr"]')).toHaveText("Français");
 		// Switzerland, open in German at /ch, and in French and Italian beside it.
 		const switzerland = countries.getByRole("link", { name: "Apercura Switzerland" });
 		await expect(switzerland).toHaveAttribute("href", "/ch");
@@ -98,17 +103,15 @@ test.describe("the international home", () => {
 		// France in Italian and Switzerland in Italian both read "Italiano"; Switzerland in French
 		// "Français".
 		await expect(countries.getByRole("link", { name: "Italiano", exact: true })).toHaveCount(2);
+		// France in French is the country's own link; Switzerland and Belgium read "Français".
+		await expect(countries.getByRole("link", { name: "Français", exact: true })).toHaveCount(2);
 		await expect(countries.locator('a[href="/fr-it"]').filter({ hasText: "Italiano" })).toHaveCount(
 			1,
 		);
 		await expect(countries.locator('a[href="/ch-it"]')).toHaveText("Italiano");
 		await expect(countries.locator('a[href="/ch-fr"]')).toHaveText("Français");
-		// Planned countries are text: no page exists for them, so none can be thin.
-		for (const country of ["Belgium"]) {
-			await expect(countries.getByText(country, { exact: true })).toBeVisible();
-			await expect(countries.getByRole("link", { name: country })).toHaveCount(0);
-		}
-		await expect(countries.getByText("Coming soon")).toHaveCount(1);
+		// Every planned country is open now: none is announced as coming.
+		await expect(countries.getByText("Coming soon")).toHaveCount(0);
 
 		// The pages about Apercura, in English.
 		const more = page.getByRole("region", { name: "Learn more" });
