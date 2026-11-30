@@ -144,6 +144,19 @@ const PLACES: Record<MarketCountry, PlaceSuggestion[]> = {
 		populated(566_221, 91, "’s-Gravenhage", "s-gravenhage", "zuid-holland", "0518"),
 		populated(374_238, 92, "Utrecht", "utrecht", "utrecht", "0344"),
 	],
+	// Belgium's municipalities: Brussels' carry both their names, found by either (place names).
+	BE: [
+		populated(262_219, 100, "Gent", "gent", "oost-vlaanderen", "44021"),
+		populated(197_327, 101, "Liège", "liege", "liege", "62063"),
+		populated(
+			181_726,
+			102,
+			"Bruxelles / Brussel",
+			"bruxelles-brussel",
+			"bruxelles-capitale-brussel-hoofdstad",
+			"21004",
+		),
+	],
 };
 
 const LANDINGS = new Set([
@@ -207,6 +220,9 @@ const LANDINGS = new Set([
 	"vardcentraler@Göteborg",
 	"community-pharmacies@Valletta",
 	"community-pharmacies@Sliema",
+	"woonzorgcentra@Gent",
+	"woonzorgcentra@Liège",
+	"ziekenhuizen@Gent",
 ]);
 
 /*
@@ -228,13 +244,19 @@ const HUBS = new Set([
 	"community-pharmacies:mt",
 ]);
 
+/** The places a name names: their own name, or one of a bilingual name's two (`Bruxelles / Brussel`). */
 const named = (country: MarketCountry, where: string) =>
-	PLACES[country].filter((candidate) => candidate.name.toLowerCase() === where.toLowerCase());
+	PLACES[country].filter((candidate) =>
+		[candidate.name, ...candidate.name.split(" / ")].some(
+			(name) => name.toLowerCase() === where.toLowerCase(),
+		),
+	);
 
 /** The places of some postcodes, by market: `75008` and `33100` are French postcodes too. */
 const POSTCODES: Partial<Record<MarketCountry, Record<string, string>>> = {
 	FR: { "75008": "Paris", "33100": "Paris", "01100": "Paris" },
 	FI: { "33100": "Tampere" },
+	BE: { "9000": "Gent", "4000": "Liège" },
 };
 
 /** The markets the lookup across markets was asked about, by search (`acrossCalls`). */
@@ -839,7 +861,7 @@ describe("a search for a European place outside the open markets", () => {
 		expect(await search("fr", { quoi: "dentiste", ou: "Budapest" })).toBeNull();
 		expect(await search("fr", { quoi: "dentiste", ou: "Debrecen" })).toBeNull();
 		expect(await search("fr", { quoi: "dentiste", ou: "Hongrie" })).toBeNull();
-		expect(await search("fr", { ou: "Bruxelles" })).toBeNull();
+		expect(await search("fr", { ou: "Copenhague" })).toBeNull();
 		expect(await search("fr", { quoi: "dentiste", ou: "Szeged" })).toBeNull();
 		expect(await search("en-GB", { quoi: "dentist", ou: "Hungary" })).toBeNull();
 		// Even when another market was chosen in the form: this page says so.
@@ -1082,6 +1104,40 @@ describe("a search for an open country by name", () => {
 		);
 		expect(await search("fr", { quoi: "pharmacie", ou: "Suisse" })).toEqual(
 			searchPage("fr-CH", { quoi: listingLabel("apotheke", "fr-CH") ?? "" }),
+		);
+	});
+});
+
+describe("a search for a place of Belgium", () => {
+	it("moves to Belgium's listing from any market, in Dutch or French as the visitor reads", async () => {
+		expect(await search("fr", { quoi: "maison de repos", ou: "Liège" })).toEqual(
+			listing("fr-BE", "woonzorgcentra", "liege", "liege"),
+		);
+		expect(await search("nl-NL", { quoi: "ziekenhuis", ou: "Gent" })).toEqual(
+			listing("nl-BE", "ziekenhuizen", "oost-vlaanderen", "gent"),
+		);
+		expect(await search("en-GB", { quoi: "care home", ou: "Gent" })).toEqual(
+			listing("nl-BE", "woonzorgcentra", "oost-vlaanderen", "gent"),
+		);
+		// Brussels is a Belgian city: its search, in the visitor's language.
+		expect(await search("fr", { ou: "Bruxelles" })).toEqual(
+			searchPage("fr-BE", { ou: "Bruxelles" }),
+		);
+	});
+
+	it("reads four digits as a Belgian postcode on Belgium's pages only", async () => {
+		expect(await search("nl-BE", { quoi: "woonzorgcentrum", ou: "9000" })).toEqual(
+			listing("nl-BE", "woonzorgcentra", "oost-vlaanderen", "gent"),
+		);
+		expect(await search("fr-BE", { quoi: "maison de repos", ou: "B-4000" })).toEqual(
+			listing("fr-BE", "woonzorgcentra", "liege", "liege"),
+		);
+		// The same digits on another market's pages are that market's postcode, never Belgium's.
+		expect(await search("de-AT", { quoi: "Pflegeheim", ou: "9000" })).toBeNull();
+		expect(await search("fr", { quoi: "maison de repos", ou: "9000" })).toBeNull();
+		// Unless the visitor chose Belgium in the form.
+		expect(await search("fr", { quoi: "maison de repos", ou: "9000" }, { chosen: "BE" })).toEqual(
+			listing("fr-BE", "woonzorgcentra", "oost-vlaanderen", "gent"),
 		);
 	});
 });

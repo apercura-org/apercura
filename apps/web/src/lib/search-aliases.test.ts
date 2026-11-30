@@ -1,5 +1,6 @@
 import {
 	allAtListingSlugs,
+	allBeListingSlugs,
 	allChListingSlugs,
 	allCyListingSlugs,
 	allCzListingSlugs,
@@ -56,6 +57,7 @@ const MARKETS = [
 	"MT",
 	"HR",
 	"NL",
+	"BE",
 ] as const satisfies readonly MarketCountry[];
 
 /** The listings of each market (France: its imported professions only). */
@@ -84,6 +86,7 @@ const LISTED: Record<MarketCountry, (slug: string) => boolean> = {
 	MT: (slug) => allMtListingSlugs().has(slug),
 	HR: (slug) => allHrListingSlugs().has(slug),
 	NL: (slug) => allNlListingSlugs().has(slug),
+	BE: (slug) => allBeListingSlugs().has(slug),
 };
 
 /** Slugs a market maps but does not list yet: France's professions not imported. */
@@ -109,6 +112,7 @@ const MAPPED: Record<MarketCountry, (slug: string) => boolean> = {
 	MT: () => false,
 	HR: () => false,
 	NL: () => false,
+	BE: () => false,
 };
 
 const listing = (slug: string): SearchTerm => ({ kind: "listing", slug });
@@ -675,6 +679,32 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["pharmacy", listing("apotheek")],
 		["hôpital", listing("ziekenhuis")],
 		["Apotheke", listing("apotheek")],
+	],
+	BE: [
+		["woonzorgcentrum", listing("woonzorgcentra")],
+		["rusthuis", listing("woonzorgcentra")],
+		["WZC", listing("woonzorgcentra")],
+		["maison de repos", listing("woonzorgcentra")],
+		["MRS", listing("woonzorgcentra")],
+		["ziekenhuis", listing("ziekenhuizen")],
+		["hôpital", listing("ziekenhuizen")],
+		["spoed", listing("ziekenhuizen")],
+		["PZ", listing("psychiatrische-ziekenhuizen")],
+		["hôpital psychiatrique", listing("psychiatrische-ziekenhuizen")],
+		["PVT", listing("psychiatrische-verzorgingstehuizen")],
+		["CGG", listing("geestelijke-gezondheidszorg")],
+		["centre de santé mentale", listing("geestelijke-gezondheidszorg")],
+		["thuisverpleging", listing("thuisverpleging")],
+		["soins infirmiers à domicile", listing("thuisverpleging")],
+		// Not listed: practitioners are opt-in, the pharmacies' national list is not open.
+		["huisarts", UNLISTED],
+		["tandarts", UNLISTED],
+		["apotheek", UNLISTED],
+		["pharmacie", UNLISTED],
+		["médecin généraliste", UNLISTED],
+		// Visitors' languages.
+		["care home", listing("woonzorgcentra")],
+		["hospital", listing("ziekenhuizen")],
 	],
 };
 

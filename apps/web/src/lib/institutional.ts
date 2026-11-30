@@ -120,12 +120,18 @@ export type InstitutionalNamespace =
 	| "PrivacyNl"
 	| "TermsNl"
 	| "AccessibilityNl"
-	| "DataNl";
+	| "DataNl"
+	| "LegalNoticeBe"
+	| "PrivacyBe"
+	| "TermsBe"
+	| "AccessibilityBe"
+	| "DataBe";
 
 /**
  * The markets whose catalog writes the about page itself, in the market's language, for its own
  * sources: France's (the language catalogs' text) and each market with a catalog of its own over
- * the English one. Every other market (Austria, Germany, Switzerland, the UK, Ireland, Malta,
+ * the English one, and Belgium, whose Dutch and French overrides (`nl-BE.json`, `fr-BE.json`)
+ * write its about page in full in both languages. Every other market (Austria, Germany, Switzerland, the UK, Ireland, Malta,
  * Spain, Italy) borrows a language's catalog, whose about text is France's: its page reads the
  * market-neutral `AboutPage.market` texts instead, with the market's own sources in them.
  */
@@ -143,6 +149,7 @@ export const OWN_ABOUT_MARKETS: ReadonlySet<MarketCountry> = new Set<MarketCount
 	"SE",
 	"HR",
 	"NL",
+	"BE",
 ]);
 
 /** True when the about page of `locale` reads `AboutPage.market`, not its catalog's own text. */

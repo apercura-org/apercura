@@ -1,6 +1,9 @@
 import {
 	AT_ID_SCHEMES,
 	type AtIdScheme,
+	BE_ID_SCHEMES,
+	type BeIdScheme,
+	beUrlKey,
 	CH_ID_SCHEMES,
 	type ChIdScheme,
 	CY_ID_SCHEMES,
@@ -36,6 +39,7 @@ import {
 	nlUrlKey,
 	noOrgNumber,
 	parseAtPractitionerSegment,
+	parseBeFacilitySegment,
 	parseChFacilitySegment,
 	parseCyFacilitySegment,
 	parseCzFacilitySegment,
@@ -92,7 +96,9 @@ export type PractitionerKey = {
  * `exempel-vardcentral-v2321000131e000000007600`, the unit's HSA-id), `{name}-dl{licence}` in Malta
  * (`example-pharmacy-dl001`), `{name}-{kind}{key}` in the Netherlands
  * (`voorbeeldapotheek-a990000000001`, the KvK establishment number; `voorbeeld-ziekenhuis-z990101`,
- * RIVM's location number). Null for anything else,
+ * RIVM's location number), `{name}-{list}{key}` in Belgium (`wzc-voorbeeldhof-v99910`, a Flemish
+ * site's CoBRHA number; `residence-exemple-w162063901`, a Walloon care home's SPW number). Null for
+ * anything else,
  * so malformed or other-market URLs never reach the database.
  */
 export function parsePractitionerKey(locale: Locale, segment: string): PractitionerKey | null {
@@ -167,6 +173,10 @@ export function parsePractitionerKey(locale: Locale, segment: string): Practitio
 	}
 	if (country === "NL") {
 		const parsed = parseNlFacilitySegment(segment);
+		return parsed ? { country, ...parsed } : null;
+	}
+	if (country === "BE") {
+		const parsed = parseBeFacilitySegment(segment);
 		return parsed ? { country, ...parsed } : null;
 	}
 	if (country === "GB") {
@@ -275,6 +285,9 @@ export const MT_SEGMENT_MARKER = "mt.";
  */
 export const NL_SEGMENT_MARKER = "nl.";
 
+/** The marker of a Belgian page's segment outside a locale (`be.{slug}`). */
+export const BE_SEGMENT_MARKER = "be.";
+
 /** The marker of each market whose segments are marked outside a locale. */
 const SEGMENT_MARKERS: Readonly<Partial<Record<MarketCountry, string>>> = {
 	GB: GB_SEGMENT_MARKER,
@@ -294,6 +307,7 @@ const SEGMENT_MARKERS: Readonly<Partial<Record<MarketCountry, string>>> = {
 	SE: SE_SEGMENT_MARKER,
 	MT: MT_SEGMENT_MARKER,
 	NL: NL_SEGMENT_MARKER,
+	BE: BE_SEGMENT_MARKER,
 };
 
 /**
@@ -353,7 +367,8 @@ export function parseAnyPractitionerKey(segment: string): PractitionerKey | null
  * (`7312446003969`) and the HSA-id of a health centre (`SE2321000131-E000000007600`), as their
  * registers print them; in Malta the pharmacy's licence number as the Medicines Authority writes
  * it (`DL 001`); in the Netherlands the key of the page URL (`a990000000001`, `z990101`), since a
- * bare establishment or location number names neither list.
+ * bare establishment or location number names neither list; in Belgium the key of the page URL
+ * (`v99910`, `w162063901`), for the same reason.
  */
 export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">): string {
 	if (NO_ID_SCHEMES[key.idScheme as NoIdScheme]) return noOrgNumber(key.nationalId);
@@ -365,6 +380,9 @@ export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">)
 	if (MT_ID_SCHEMES[key.idScheme as MtIdScheme]) return mtLicenceNumber(key.nationalId);
 	if (NL_ID_SCHEMES[key.idScheme as NlIdScheme]) {
 		return nlUrlKey(key.idScheme as NlIdScheme, key.nationalId);
+	}
+	if (BE_ID_SCHEMES[key.idScheme as BeIdScheme]) {
+		return beUrlKey(key.idScheme as BeIdScheme, key.nationalId);
 	}
 	if (EE_ID_SCHEMES[key.idScheme as EeIdScheme]) {
 		return eeUrlKey(key.idScheme as EeIdScheme, key.nationalId);

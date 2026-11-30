@@ -29,6 +29,8 @@ type Pathnames = Record<
 				| "en-MT"
 				| "hr-HR"
 				| "nl-NL"
+				| "nl-BE"
+				| "fr-BE"
 			>,
 			string
 	  >
@@ -339,7 +341,7 @@ function swedishPath(path: string): string {
  * `/zorglocatie/[slug]/fout-melden`): a page is a pharmacy or a hospital location ("zorglocatie"),
  * never a person, so an establishment's page is an organisation's. The first segments are the
  * Dutch reserved segments of `@apercura/core/taxonomy` (`NL_RESERVED_SEGMENTS`, tested), which
- * never name a listing. Belgium's Dutch pages can take the same words.
+ * never name a listing. Belgium's Dutch pages take the same words (`BE_RESERVED_SEGMENTS`).
  */
 export const DUTCH_SEGMENTS: Readonly<Record<string, string>> = {
 	search: "zoeken",
@@ -454,7 +456,10 @@ function swissMarketPath(path: string, person: string, facility: string): string
  * - Croatia (`hr-HR`): the English paths with their segments in Croatian (`CROATIAN_SEGMENTS`), a
  *   doctor's page under `/lijecnik`;
  * - the Netherlands (`nl-NL`): the English paths with their segments in Dutch (`DUTCH_SEGMENTS`),
- *   a pharmacy's or hospital location's page under `/zorglocatie`.
+ *   a pharmacy's or hospital location's page under `/zorglocatie`;
+ * - Belgium: the Netherlands' Dutch paths under `/be` (`nl-BE`, a place of care under
+ *   `/zorglocatie`), and Switzerland's French ones under `/be-fr` (`fr-BE`, under `/etablissement`,
+ *   an establishment under `/organisation`).
  */
 function withMarkets<T extends Pathnames>(pathnames: T) {
 	return Object.fromEntries(
@@ -486,6 +491,8 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 						"en-MT": value.en.replace("/practitioner/", "/facility/"),
 						"hr-HR": croatianPath(value.en),
 						"nl-NL": dutchPath(value.en),
+						"nl-BE": dutchPath(value.en),
+						"fr-BE": swissMarketPath(value.fr, "praticien", "etablissement"),
 					},
 		]),
 	) as {
@@ -514,6 +521,8 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 					"en-MT": string;
 					"hr-HR": string;
 					"nl-NL": string;
+					"nl-BE": string;
+					"fr-BE": string;
 				};
 	};
 }

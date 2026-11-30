@@ -173,3 +173,11 @@
 # files is skipped. ETL_NL_SCHEDULE_ARGS adds flags. Exit codes: 1 failed, 2 blocked, 3 imported
 # without a list that could not be fetched or read (see docs/data-import.md, "The Netherlands").
 30 5 * * 0 apercura etl:nl $ETL_NL_SCHEDULE_ARGS
+
+# Belgium's places of care (Flanders' care facilities recognised by the Department of Care,
+# Modellicentie voor gratis hergebruik, "Bron: VAZG"; Wallonia's care homes, AViQ via ODWB, CC BY
+# 4.0), on the first Sunday of the month at 06:30 UTC, after the Netherlands' (one import at a
+# time). Both lists change monthly; an unchanged pair of files is skipped. ETL_BE_SCHEDULE_ARGS
+# adds flags. Exit codes: 1 failed, 2 blocked, 3 imported without a list that could not be
+# fetched or read (see docs/data-import.md, "Belgium").
+30 6 1-7 * 0 apercura etl:be $ETL_BE_SCHEDULE_ARGS

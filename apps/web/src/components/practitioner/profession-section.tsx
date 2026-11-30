@@ -1,3 +1,4 @@
+import { type BeIdScheme, beDisplayId } from "@apercura/core";
 import { IE_HSE_ATLAS_DATE } from "@apercura/core/country";
 import {
 	CZ_SPECIALIST,
@@ -180,6 +181,10 @@ export async function ProfessionSection({
 	// IGJ register gives one, a hospital location by RIVM's location number. The register's
 	// pharmacists are never read.
 	const dutch = payload.country === "NL";
+	// Belgium lists places of care: a Flemish site by its facility's number in CoBRHA (the federal
+	// database of care providers, as the Department of Care lists it), a Walloon care home by its
+	// number at the Public Service of Wallonia. No person's name is ever read.
+	const belgian = payload.country === "BE";
 	// Sweden lists facilities: a pharmacy's GLN, its licence (Läkemedelsverket's case number and
 	// the day it took effect) and the company that holds it; a health centre's HSA-id and the care
 	// provider that runs it. A holder that is a person is never stored.
@@ -332,6 +337,24 @@ export async function ProfessionSection({
 							lithuanianServices.length > 0 ? (
 								<span lang="lt">{lithuanianServices.join(", ")}</span>
 							) : null
+						}
+					/>
+				) : belgian ? (
+					<Fact
+						label={
+							payload.idScheme === "BE-VAZG" ? t("belgianFacts.cobrha") : t("belgianFacts.spw")
+						}
+						value={
+							<>
+								<span className="tabular-nums">
+									{beDisplayId(payload.idScheme as BeIdScheme, payload.nationalId)}
+								</span>
+								<span className="mt-1 block text-meta text-ink-muted">
+									{payload.idScheme === "BE-VAZG"
+										? t("belgianFacts.cobrhaNote")
+										: t("belgianFacts.spwNote")}
+								</span>
+							</>
 						}
 					/>
 				) : dutch ? (

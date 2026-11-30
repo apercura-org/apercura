@@ -2,6 +2,7 @@ import { countryAdapter } from "@apercura/core/country";
 import {
 	AT_DENTIST,
 	AT_DOCTOR,
+	BE_DEFAULT_PROFESSIONS,
 	CH_DEFAULT_PROFESSIONS,
 	CY_DEFAULT_PROFESSIONS,
 	CZ_DEFAULT_PROFESSIONS,
@@ -145,6 +146,7 @@ const COUNTED: Readonly<Record<Exclude<MarketCountry, "FR" | "AT">, readonly str
 	MT: MT_DEFAULT_PROFESSIONS,
 	HR: HR_DEFAULT_PROFESSIONS,
 	NL: NL_DEFAULT_PROFESSIONS,
+	BE: BE_DEFAULT_PROFESSIONS,
 };
 
 type Figures = {

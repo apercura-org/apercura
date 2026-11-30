@@ -85,10 +85,20 @@ export function listingRows(
  * two HSE layers from one, Slovenia's three from the insurer alone, Croatia's four from HZZO alone,
  * and Latvia's are better known
  * by who publishes them (the National Health Service, the State Agency of Medicines) than by their
- * datasets' titles, as are Sweden's pharmacies and health centres, from two publishers, and the
- * Netherlands' (the Inspectorate, RIVM).
+ * datasets' titles, as are Sweden's pharmacies and health centres, from two publishers, the
+ * Netherlands' (the Inspectorate, RIVM) and Belgium's (Flanders' Department of Care, AViQ).
  */
-const BY_PUBLISHER: ReadonlySet<string> = new Set(["GB", "CH", "IE", "SI", "LV", "SE", "HR", "NL"]);
+const BY_PUBLISHER: ReadonlySet<string> = new Set([
+	"GB",
+	"CH",
+	"IE",
+	"SI",
+	"LV",
+	"SE",
+	"HR",
+	"NL",
+	"BE",
+]);
 
 /**
  * The sources a market's figures and specimen credit: the registries that provide its

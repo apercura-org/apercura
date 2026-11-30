@@ -240,6 +240,7 @@ services:
       ETL_MT_SCHEDULE_ARGS: ${ETL_MT_SCHEDULE_ARGS:-}
       ETL_HR_SCHEDULE_ARGS: ${ETL_HR_SCHEDULE_ARGS:-}
       ETL_NL_SCHEDULE_ARGS: ${ETL_NL_SCHEDULE_ARGS:-}
+      ETL_BE_SCHEDULE_ARGS: ${ETL_BE_SCHEDULE_ARGS:-}
       # Cache warm-up (`jobs:tick warm`, docs/self-hosting.md): requests INTERNAL_APP_URL as
       # APP_URL's host, a budget at a time; `false` turns it off.
       WARM_CACHE: ${WARM_CACHE:-true}

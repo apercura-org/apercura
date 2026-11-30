@@ -63,6 +63,8 @@ const NEW_MARKET_LOCALES = [
 	"en-MT",
 	"hr-HR",
 	"nl-NL",
+	"nl-BE",
+	"fr-BE",
 ] as const;
 
 /** The locales of the former scheme. */
@@ -215,6 +217,20 @@ describe("marketPath: every page of the former scheme has a new address", () => 
 		expect(move("/ch", false)).toBeNull();
 		expect(move("/ch-fr/annuaire", false)).toBeNull();
 		expect(move("/ch-it/elenco", false)).toBeNull();
+	});
+
+	it("moves `/be-nl` to Belgium's Dutch pages at `/be`, for good, on every host", () => {
+		for (const legacyRoot of [false, true]) {
+			expect(move("/be-nl", legacyRoot)).toBe("/be");
+			expect(move("/be-nl/woonzorgcentra/oost-vlaanderen/gent", legacyRoot)).toBe(
+				"/be/woonzorgcentra/oost-vlaanderen/gent",
+			);
+			expect(move("/BE-NL/zorglocatie/wzc-voorbeeldhof-v99910", legacyRoot)).toBe(
+				"/be/zorglocatie/wzc-voorbeeldhof-v99910",
+			);
+		}
+		expect(move("/be", false)).toBeNull();
+		expect(move("/be-fr/annuaire", false)).toBeNull();
 	});
 });
 

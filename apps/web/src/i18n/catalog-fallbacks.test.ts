@@ -13,6 +13,7 @@ import es from "../../messages/es.json";
 import esES from "../../messages/es-ES.json";
 import fi from "../../messages/fi.json";
 import fr from "../../messages/fr.json";
+import frBE from "../../messages/fr-BE.json";
 import frCH from "../../messages/fr-CH.json";
 import hr from "../../messages/hr.json";
 import it_ from "../../messages/it.json";
@@ -21,6 +22,7 @@ import itIT from "../../messages/it-IT.json";
 import lt from "../../messages/lt.json";
 import lv from "../../messages/lv.json";
 import nl from "../../messages/nl.json";
+import nlBE from "../../messages/nl-BE.json";
 import no from "../../messages/no.json";
 import pl from "../../messages/pl.json";
 import se from "../../messages/se.json";
@@ -77,11 +79,13 @@ const OWN_LAYERS: Readonly<Record<Exclude<Locale, "en" | "en-GB" | "en-IE" | "en
 		"sv-SE": [se],
 		"hr-HR": [hr],
 		"nl-NL": [nl],
+		"nl-BE": [nl, nlBE],
+		"fr-BE": [fr, frBE],
 	};
 
 /** Market suffixes of the namespaces of a market's own pages (`PrivacyCz`, `DataSe`, `ImpressumAt`). */
 const LEGAL_NAMESPACE =
-	/^(?:LegalNotice|Impressum|Privacy|Terms|Accessibility|Data)(At|Gb|Cz|Es|It|De|Ch|Ee|Pl|No|Ie|Fi|Lt|Si|Cy|Lv|Se|Mt|Hr|Nl)$/;
+	/^(?:LegalNotice|Impressum|Privacy|Terms|Accessibility|Data)(At|Gb|Cz|Es|It|De|Ch|Ee|Pl|No|Ie|Fi|Lt|Si|Cy|Lv|Se|Mt|Hr|Nl|Be)$/;
 
 /**
  * Parts of the catalog only some markets' pages read, by key prefix (the longest prefix wins).
@@ -140,6 +144,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"PractitionerPage.finnishFacts": ["FI"],
 	"PractitionerPage.cypriotFacts": ["CY"],
 	"PractitionerPage.dutchFacts": ["NL"],
+	"PractitionerPage.belgianFacts": ["BE"],
 	"PractitionerPage.swedishFacts": ["SE"],
 	"PractitionerPage.licensedServices": ["LT"],
 	"PractitionerPage.facilityType": ["IT"],

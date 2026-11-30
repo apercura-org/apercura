@@ -1,4 +1,5 @@
 import {
+	BELGIUM_SEGMENT,
 	FRANCE_SEGMENT,
 	LEGACY_LOCALE_SEGMENTS,
 	LOCALE_SEGMENTS,
@@ -31,7 +32,8 @@ export type MarketMove =
 	| "sitemap"
 	/**
 	 * A prefix people type for a market's main language, which lives at the market's own segment:
-	 * `/ch-de/…` is `/ch/…` (Switzerland's German pages), for good.
+	 * `/ch-de/…` is `/ch/…` (Switzerland's German pages), `/be-nl/…` is `/be/…` (Belgium's Dutch
+	 * pages), for good.
 	 */
 	| "alias";
 
@@ -51,6 +53,7 @@ const CURRENT_PREFIXES = new Set(LOCALE_SEGMENTS);
  */
 export const MARKET_LANGUAGE_ALIASES: Readonly<Record<string, string>> = {
 	[`${SWITZERLAND_SEGMENT}-de`]: SWITZERLAND_SEGMENT,
+	[`${BELGIUM_SEGMENT}-nl`]: BELGIUM_SEGMENT,
 };
 const LEGACY_PREFIXES = new Set<string>(LEGACY_LOCALE_SEGMENTS);
 
@@ -70,7 +73,8 @@ export function isPagePath(pathname: string): boolean {
  *   host of the French site (`legacyRoot`), where `/es/…`, `/it/…` and `/de/…` were the Spanish,
  *   Italian and German interfaces of France's pages.
  * - `/fr/…`, `/fr-en/…`, `/es/…`, `/it/…`, `/de/…`… are current paths: unchanged.
- * - `/ch-de/…` moves to `/ch/…` for good: Switzerland's German pages live at its own segment
+ * - `/ch-de/…` moves to `/ch/…` and `/be-nl/…` to `/be/…` for good: Switzerland's German pages
+ *   and Belgium's Dutch ones live at their market's own segment
  *   (`MARKET_LANGUAGE_ALIASES`).
  * - Any other page (`/praticien/…`, `/annuaire`, `/cardiologue/75-paris`,
  *   `/pro/connexion`, `/mentions-legales`…) moves under `/fr`.

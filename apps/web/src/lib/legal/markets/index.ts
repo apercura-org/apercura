@@ -1,6 +1,7 @@
 import type { MarketCountry } from "~/i18n/locales";
 import type { MarketLegal } from "~/lib/legal/pages";
 import { austriaLegal } from "./at";
+import { belgiumLegal } from "./be";
 import { switzerlandLegal } from "./ch";
 import { cyprusLegal } from "./cy";
 import { czechiaLegal } from "./cz";
@@ -48,4 +49,5 @@ export const LEGAL_MARKETS: Readonly<Record<MarketCountry, MarketLegal>> = {
 	MT: maltaLegal,
 	HR: croatiaLegal,
 	NL: netherlandsLegal,
+	BE: belgiumLegal,
 };
