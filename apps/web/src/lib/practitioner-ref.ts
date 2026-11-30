@@ -23,7 +23,9 @@ import {
 	GB_ID_SCHEMES,
 	type GbIdScheme,
 	gbUrlKey,
-	HR_ID_SCHEME,
+	HR_ID_SCHEMES,
+	type HrIdScheme,
+	hrUrlKey,
 	IE_ID_SCHEMES,
 	type IeIdScheme,
 	IT_ID_SCHEMES,
@@ -312,8 +314,9 @@ function siRef(segment: string): PractitionerRef | null {
 }
 
 /**
- * A Croatian doctor from the end of a page address or slug, or from its key alone (`hr0185671`):
- * the key names its market by its `hr` letters and seven digits, so it needs no prefix.
+ * A Croatian page from the end of a page address or slug, or from its key alone (`hr0185671`, a
+ * doctor; `hrs340534052`, an institution): the key names its market by its `hr` letters and its
+ * digits, so it needs no prefix.
  */
 function hrRef(segment: string): PractitionerRef | null {
 	const parsed = parseHrPractitionerSegment(segment);
@@ -545,8 +548,8 @@ export function parsePractitionerRef(
 	// market's key starts with `si` and a digit.
 	const slovenian = siRef(compact);
 	if (slovenian) return slovenian;
-	// A Croatian doctor's key (`hr0185671`), alone or at the end of a page address: no other
-	// market's key is `hr` and seven digits.
+	// A Croatian key (`hr0185671`, `hrs340534052`), alone or at the end of a page address: no
+	// other market's key is `hr` and digits, or `hr`, a letter and digits.
 	const croatian = hrRef(compact);
 	if (croatian) return croatian;
 	// A page address of Cyprus (`/cy/monada/…`), or a key typed on a Cypriot page.
@@ -595,7 +598,7 @@ export function parsePractitionerRef(
 /**
  * The short reference of a practitioner (`19999990013`, `w7983`, `gb:a81001`, `cz:39781`,
  * `es:1328000001`, `it:f9000001`, `de:k0a1b2c3d4e`, `ch:h123456789`, `ee:l01909`, `pl:290629`, `ie:p10000612`, `fi:b18aa7f87eca4b97a8e8b438d2e29427`,
- * `lt:5271-12679435`, `si7774`, `hr0185671`, `se:a7312446003969`, `mt:dl001`, `nl:a990000000001`, `be:v99910`), as `parsePractitionerRef` reads it.
+ * `lt:5271-12679435`, `si7774`, `hr0185671`, `hrs340534052`, `se:a7312446003969`, `mt:dl001`, `nl:a990000000001`, `be:v99910`), as `parsePractitionerRef` reads it.
  */
 export function practitionerRefOf(practitioner: { idScheme: string; nationalId: string }): string {
 	if (CH_ID_SCHEMES[practitioner.idScheme as ChIdScheme]) {
@@ -625,7 +628,9 @@ export function practitionerRefOf(practitioner: { idScheme: string; nationalId: 
 		return `${FI_REF}${practitioner.nationalId}`;
 	if (practitioner.idScheme === LT_ID_SCHEME) return `${LT_REF}${practitioner.nationalId}`;
 	if (practitioner.idScheme === SI_ID_SCHEME) return `si${practitioner.nationalId}`;
-	if (practitioner.idScheme === HR_ID_SCHEME) return `hr${practitioner.nationalId}`;
+	if (HR_ID_SCHEMES[practitioner.idScheme as HrIdScheme]) {
+		return hrUrlKey(practitioner.idScheme as HrIdScheme, practitioner.nationalId);
+	}
 	if (practitioner.idScheme === ES_ID_SCHEME) return `${ES_REF}${practitioner.nationalId}`;
 	if (IT_ID_SCHEMES[practitioner.idScheme as ItIdScheme]) {
 		return `${IT_REF}${itUrlKey(practitioner.idScheme as ItIdScheme, practitioner.nationalId)}`;

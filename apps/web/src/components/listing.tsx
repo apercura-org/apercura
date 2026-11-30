@@ -1,5 +1,5 @@
 import { pager } from "@apercura/core";
-import { listingHasBillingSectors } from "@apercura/core/taxonomy";
+import { isHrFacilityListingSlug, listingHasBillingSectors } from "@apercura/core/taxonomy";
 import { Fact, FactList, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { type CountLink, LinkColumns, ShortList } from "~/components/link-columns";
@@ -165,8 +165,9 @@ export async function PractitionerResults({
 					.join(", ");
 				const occupation = [
 					labels.occupation(row.listingSlug, genderOf(row.civilityCode)),
-					// A UK practice, Czech facility or Spanish centre is its premises: no kind of place.
-					row.practiceKind && !listsPractices(country)
+					// A UK practice, Czech facility, Spanish centre or Croatian institution is its premises: no
+					// kind of place.
+					row.practiceKind && !listsPractices(country) && !isHrFacilityListingSlug(row.listingSlug)
 						? labels.practiceKind(row.practiceKind)
 						: null,
 					// Slovenia: whether the doctor takes new patients, as the insurer's list says.

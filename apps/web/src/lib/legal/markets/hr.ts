@@ -27,9 +27,9 @@ import {
  * information article 6 of the Electronic Commerce Act (Zakon o elektroničkoj trgovini) asks a
  * service provider to make permanently available; the privacy notice carries, as Slovenia's
  * does, the legitimate-interest assessment, the article 14 notice and the article 21 objection a
- * directory of named doctors needs; the hosting provider appears among the processors of the
- * privacy page, never with a location. Every text is a draft for the owner's and a Croatian
- * lawyer's review.
+ * directory of named doctors, and of private practices named after their holders, needs; the
+ * hosting provider appears among the processors of the privacy page, never with a location.
+ * Every text is a draft for the owner's and a Croatian lawyer's review.
  */
 
 /**
@@ -43,10 +43,10 @@ const AZOP_COMPLAINT = "https://azop.hr/zahtjev-za-utvrdivanje-povrede-prava/";
 const HZZO_LICENCE =
 	"https://hzzo.hr/pravo-na-pristup-informacijama/otvorena-dozvola-za-ponovnu-uporabu-informacija-hrvatskog-zavoda";
 
-/** The key of the one credit line the four HZZO lists share. */
+/** The key of the one credit line the HZZO lists share. */
 const HZZO_CREDIT = "hr-hzzo";
 
-/** The kinds of doctor listed, in the taxonomy's order. */
+/** The kinds of doctor and institution listed, in the taxonomy's order. */
 const LISTED_KINDS = Object.keys(HR_PROFESSIONS);
 
 /**
@@ -76,7 +76,7 @@ type Credit = {
 };
 
 /**
- * Every distinct credit of the Croatian sources, once each: the four HZZO lists share the
+ * Every distinct credit of the Croatian sources, once each: the HZZO lists share the
  * sentence HZZO's open licence asks for, dated by the newest list's data and followed by the page
  * they are published on; GeoNames keeps its own line.
  */
@@ -87,7 +87,7 @@ function croatianCredits(status: ImportStatus | null): Credit[] {
 	if (first) {
 		credits.push({
 			key: HZZO_CREDIT,
-			name: "Popisi doktora ugovorenih s HZZO-om",
+			name: "Popisi ugovornih subjekata HZZO-a",
 			publisher: first.publisher,
 			href: first.url,
 			licenceHref: first.licenceUrl ?? HZZO_LICENCE,

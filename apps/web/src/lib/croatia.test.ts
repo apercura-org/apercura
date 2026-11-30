@@ -68,6 +68,77 @@ describe("a Croatian doctor's key", () => {
 	});
 });
 
+describe("a Croatian institution's key", () => {
+	it("is its code in its list after `hr` and the list's letter, never read as a doctor's", () => {
+		const key = {
+			country: "HR",
+			idScheme: "HR-HZZO-SKZZ",
+			nationalId: "555100001",
+			namePart: "poliklinika-primjer",
+		};
+		expect(parsePractitionerKey("hr-HR", "poliklinika-primjer-hrs555100001")).toEqual(key);
+		expect(parseAnyPractitionerKey("poliklinika-primjer-hrs555100001")).toEqual(key);
+		expect(parsePractitionerKey("hr-HR", "z-nj-uzorak-ana-hrn555200001")?.idScheme).toBe(
+			"HR-HZZO-NJEGA",
+		);
+		expect(parsePractitionerKey("hr-HR", "laboratorij-hrl555300001")?.idScheme).toBe("HR-HZZO-LAB");
+		expect(parsePractitionerKey("hr-HR", "fizio-hrf555100006")?.idScheme).toBe("HR-HZZO-FIZIO");
+		expect(parsePractitionerKey("hr-HR", "poliklinika-hrs5551000")).toBeNull();
+		expect(parsePractitionerKey("nl-NL", "poliklinika-primjer-hrs555100001")).toBeNull();
+		expect(displayId({ idScheme: "HR-HZZO-LAB", nationalId: "555300001" })).toBe("555300001");
+		const ref = { country: "HR", idScheme: "HR-HZZO-NJEGA", nationalId: "555200001" };
+		expect(parsePractitionerRef("hrn555200001")).toEqual(ref);
+		expect(
+			parsePractitionerRef("https://apercura.org/hr/lijecnik/z-nj-uzorak-ana-hrn555200001"),
+		).toEqual(ref);
+		expect(practitionerRefOf(ref)).toBe("hrn555200001");
+	});
+
+	it("prints an institution as a clinic or an organisation, never as a person", () => {
+		const node = (professionCode: string, listingSlug: string) =>
+			practitionerNodes({
+				url: "https://apercura.org/hr/lijecnik/poliklinika-primjer-hrs555100001",
+				professionCode,
+				rpps: "555100001",
+				idScheme: "HR-HZZO-SKZZ",
+				country: "HR",
+				name: "Poliklinika Primjer",
+				givenName: "",
+				familyName: "Poliklinika Primjer",
+				honorificPrefix: null,
+				occupation: "Poliklinika",
+				listingSlug,
+				languages: [],
+				photoUrl: null,
+				website: null,
+				places: [],
+				bookingUrl: null,
+			})[0] as { "@type": string };
+		expect(node("HR_POLYCLINIC", "specijalisticka-zastita")["@type"]).toBe("MedicalClinic");
+		expect(node("HR_LABORATORY", "laboratoriji")["@type"]).toBe("MedicalClinic");
+		expect(node("HR_HOME_NURSING", "zdravstvena-njega-u-kuci")["@type"]).toBe(
+			"MedicalOrganization",
+		);
+		expect(medicalSpecialtiesOf("laboratoriji")).toEqual(["https://schema.org/LaboratoryScience"]);
+		expect(professionSlugOf("HR_LABORATORY")).toBe("laboratoriji");
+	});
+
+	it("is found by its kind's everyday words", () => {
+		expect(resolveListing("poliklinika", "HR")).toBe("specijalisticka-zastita");
+		expect(resolveListing("ortodont", "HR")).toBe("specijalisticka-zastita");
+		expect(resolveListing("laboratorij", "HR")).toBe("laboratoriji");
+		expect(resolveListing("kućna njega", "HR")).toBe("zdravstvena-njega-u-kuci");
+		expect(resolveListing("fizioterapeut", "HR")).toBe("fizikalna-terapija-u-kuci");
+		expect(translateSearchTerm("infirmier", "FR", "HR")).toEqual({
+			kind: "listing",
+			slug: "zdravstvena-njega-u-kuci",
+		});
+		expect(
+			openDataSourcesOf("HR", [{ source: "hr-hzzo-lab" }], null, { dates: {} })[0]?.name,
+		).toContain("laboratorijske dijagnostike");
+	});
+});
+
 describe("a Croatian practice's address", () => {
 	const site = {
 		addressLine: "Ulica Antuna Mihanovića 8",

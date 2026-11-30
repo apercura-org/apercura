@@ -223,9 +223,11 @@ export const SLOVENIAN_SEGMENTS: Readonly<Record<string, string>> = {
 
 /**
  * The Croatian form of each English path segment (`/practitioner/[slug]/report` ->
- * `/lijecnik/[slug]/prijava`): a doctor's page under `/lijecnik` (every page of HZZO's lists is
- * a doctor's or a dentist's). The first segments are the Croatian reserved segments of
- * `@apercura/core/taxonomy` (`HR_RESERVED_SEGMENTS`, tested), which never name a listing.
+ * `/lijecnik/[slug]/prijava`): a page under `/lijecnik`, a doctor's or a dentist's, and an
+ * institution's of HZZO's other lists too (a polyclinic, home nursing, a laboratory), so the
+ * doctors' addresses stay as they were published. The first segments are the Croatian reserved
+ * segments of `@apercura/core/taxonomy` (`HR_RESERVED_SEGMENTS`, tested), which never name a
+ * listing.
  */
 export const CROATIAN_SEGMENTS: Readonly<Record<string, string>> = {
 	search: "trazilica",

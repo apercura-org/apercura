@@ -8,6 +8,7 @@ import {
 	allEsTaxonomySlugs,
 	allFiTaxonomySlugs,
 	allHrListingSlugs,
+	allHrTaxonomySlugs,
 	allIeListingSlugs,
 	allItListingSlugs,
 	allLtListingSlugs,
@@ -793,11 +794,17 @@ describe("the Croatian texts", () => {
 		expect([...flatten(hr).keys()].filter((key) => !english.has(key))).toEqual([]);
 	});
 
-	it("name every Croatian listing and kind of doctor in every catalog", () => {
-		for (const slug of allHrListingSlugs()) {
-			for (const catalog of [en, fr, de, es, it_, hr]) {
-				expect(flatten(catalog).get(`taxonomy.listing.${slug}`), slug).toBeTruthy();
-				expect(flatten(catalog).get(`taxonomy.profession.${slug}`), slug).toBeTruthy();
+	it("name every Croatian listing, kind of doctor and kind of institution in every catalog", () => {
+		for (const catalog of [en, fr, de, es, it_, hr]) {
+			const messages = flatten(catalog);
+			for (const slug of allHrListingSlugs()) {
+				expect(messages.get(`taxonomy.listing.${slug}`), slug).toBeTruthy();
+			}
+			for (const slug of allHrTaxonomySlugs()) {
+				expect(messages.get(`taxonomy.profession.${slug}`), slug).toBeTruthy();
+			}
+			for (const key of ["code", "codeNote", "activities", "areas"]) {
+				expect(messages.get(`PractitionerPage.croatianFacts.${key}`), key).toBeTruthy();
 			}
 		}
 	});

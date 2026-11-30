@@ -145,6 +145,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"PractitionerPage.cypriotFacts": ["CY"],
 	"PractitionerPage.dutchFacts": ["NL"],
 	"PractitionerPage.belgianFacts": ["BE"],
+	"PractitionerPage.croatianFacts": ["HR"],
 	"PractitionerPage.swedishFacts": ["SE"],
 	"PractitionerPage.licensedServices": ["LT"],
 	"PractitionerPage.facilityType": ["IT"],

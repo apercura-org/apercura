@@ -606,9 +606,10 @@ export const HZZO_CHANGES =
 	"izmijenjeno: imena i adrese zapisani malim i velikim slovima, ordinacije smještene prema GeoNames";
 
 /**
- * The sources a Croatian doctor's page is built from, with the attribution each requires: the
- * HZZO list of each of its practices (`hr-hzzo-opca`, `hr-hzzo-ped`, `hr-hzzo-gin`,
- * `hr-hzzo-dent`, one line for all, dated by the newest list of the page) and GeoNames, whose
+ * The sources a Croatian page is built from, with the attribution each requires: the HZZO list
+ * of each of its practices (`hr-hzzo-opca`, `hr-hzzo-ped`, `hr-hzzo-gin`, `hr-hzzo-dent` for a
+ * doctor, `hr-hzzo-skzz`, `hr-hzzo-njega`, `hr-hzzo-lab` for an institution; one line for all,
+ * dated by the newest list of the page) and GeoNames, whose
  * counties, municipalities and settlements place it. `dates` holds the date of each list's data
  * (`directory.etl_runs.files`, by source id).
  */

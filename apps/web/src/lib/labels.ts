@@ -10,6 +10,7 @@ import {
 	fiKindSlugOf,
 	fiProfessionOfListingSlug,
 	isBeListingSlug,
+	hrKindSlugOf,
 	isChListingSlug,
 	isCyListingSlug,
 	isCzListingSlug,
@@ -72,7 +73,8 @@ export async function getTaxonomyLabels(locale: Locale) {
 		 * location, a Cypriot, a Swedish or a Dutch facility reads as its kind ("Krankenhaus", "Apotheke", "Perearstikeskus", "Legekontor", "Terveysasema", "Φαρμακείο", "Öppenvårdsapotek"), its listing being plural.
 		 * A Slovenian doctor reads as their field ("Družinska medicina"): the list gives no gender
 		 * to choose between "družinski zdravnik" and "družinska zdravnica"; a Croatian one too
-		 * ("Obiteljska medicina"), for the same reason.
+		 * ("Obiteljska medicina"), for the same reason. A Croatian institution reads as its kind
+		 * ("Poliklinika", "Laboratorij").
 		 */
 		occupation: (
 			slug: string | null | undefined,
@@ -108,6 +110,10 @@ export async function getTaxonomyLabels(locale: Locale) {
 					lookup(`listing.${slug}`, { gender })
 				);
 			}
+			// A Croatian institution reads as its kind ("Poliklinika", "Laboratorij"), a doctor as
+			// their field.
+			const croatianKind = isHrListingSlug(slug) ? hrKindSlugOf(professionCode) : null;
+			if (croatianKind) return lookup(`profession.${croatianKind}`) ?? lookup(`listing.${slug}`);
 			if (isEsListingSlug(slug)) {
 				const kind =
 					professionCode && ES_PROFESSIONS[professionCode]?.slug === slug
