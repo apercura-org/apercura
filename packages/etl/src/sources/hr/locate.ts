@@ -16,7 +16,9 @@ export type HrPlacedBy =
 	/** Its town or municipality by name, at its seat (the settlement is unknown). */
 	| "commune"
 	/** Its settlement by name in its county, the municipality's name being unknown. */
-	| "countySettlement";
+	| "countySettlement"
+	/** The post office's settlement, the town's name being unknown to the places. */
+	| "postcode";
 
 export type HrLocation = {
 	/** The commune's GeoNames code: the practice's place. */
@@ -79,6 +81,7 @@ const NEARBY = 0.15 * 0.15;
 export class HrLocatorIndex {
 	private readonly communesByName = new Map<string, HrLocatorCommune[]>();
 	private readonly settlementsByName = new Map<string, HrLocatorSettlement[]>();
+	private readonly settlementsByPostcode = new Map<string, HrLocatorSettlement[]>();
 	private readonly communes = new Map<string, HrLocatorCommune>();
 	/** Folded words of the places' names, and their spelling (`zdenci` → `Zdenci`). */
 	readonly proper = new Map<string, string | null>();
@@ -93,6 +96,12 @@ export class HrLocatorIndex {
 		for (const settlement of locator.settlements) {
 			const key = foldLabel(settlement.name);
 			this.settlementsByName.set(key, [...(this.settlementsByName.get(key) ?? []), settlement]);
+			for (const postcode of settlement.postcodes) {
+				this.settlementsByPostcode.set(postcode, [
+					...(this.settlementsByPostcode.get(postcode) ?? []),
+					settlement,
+				]);
+			}
 			this.learn(settlement.name);
 		}
 	}
@@ -118,21 +127,24 @@ export class HrLocatorIndex {
 	 * Locates one practice: its commune by the list's name in the office's counties; then its
 	 * settlement by name in that commune (else in its county, nearest the commune's seat); else the
 	 * commune's seat. Without a commune of that name, the settlement by name in the counties gives
-	 * the commune. Null when neither name is known.
+	 * the commune. Null when neither name is known. A postcode the row gives (a hospital's, which
+	 * names no office) picks, among settlements of one name, those it serves.
 	 */
 	locate(row: {
 		office: string;
 		settlement: string | null;
 		municipality: string | null;
+		postcode?: string | null;
 	}): HrLocation | null {
 		const counties = countiesOfOffice(row.office);
 		const inCounties = <T extends { county: string }>(items: readonly T[]) =>
 			counties ? items.filter((item) => counties.includes(item.county)) : [...items];
 		const settlementKey = row.settlement ? foldLabel(row.settlement) : "";
 		const municipalityKey = row.municipality ? foldLabel(row.municipality) : "";
-		const settlements = settlementKey
-			? inCounties(this.settlementsByName.get(settlementKey) ?? [])
-			: [];
+		const named = settlementKey ? inCounties(this.settlementsByName.get(settlementKey) ?? []) : [];
+		const postcode = row.postcode ?? "";
+		const served = postcode ? named.filter((item) => item.postcodes.includes(postcode)) : [];
+		const settlements = served.length > 0 ? served : named;
 		const commune = municipalityKey
 			? this.pickCommune(inCounties(this.communesByName.get(municipalityKey) ?? []), settlements)
 			: undefined;
@@ -183,6 +195,35 @@ export class HrLocatorIndex {
 			};
 		}
 		return null;
+	}
+
+	/**
+	 * Locates a place by its postcode alone, when its list writes the town in a way the places do
+	 * not (`Sl. Brod`, `V.Gorica`, `Grad Zagreb`): the most populous settlement the post office
+	 * serves, in its commune. Null for a postcode no settlement has.
+	 */
+	locateByPostcode(postcode: string | null | undefined): HrLocation | null {
+		if (!postcode) return null;
+		const settlement = [...(this.settlementsByPostcode.get(postcode) ?? [])].sort(
+			(a, b) =>
+				Number(Boolean(b.commune)) - Number(Boolean(a.commune)) || b.population - a.population,
+		)[0];
+		if (!settlement) return null;
+		// A settlement without a commune of its own (a city of districts): the nearest one of its county.
+		const commune =
+			settlement.commune ??
+			this.locator.communes
+				.filter((candidate) => candidate.county === settlement.county)
+				.sort((a, b) => squared(a, settlement) - squared(b, settlement))[0]?.code;
+		if (!commune) return null;
+		return {
+			commune,
+			longitude: settlement.longitude,
+			latitude: settlement.latitude,
+			by: "postcode",
+			settlement: settlement.name,
+			postcode,
+		};
 	}
 
 	/** Of several communes of one name, the one holding a settlement of the practice's name. */

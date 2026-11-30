@@ -33,6 +33,9 @@ describe("the insurer's page", () => {
 				"https://hzzo.hr/sites/default/files/_Popis%20ugovorenih%20zdravstvenih%20njega%20u%20RH_102026.xlsx",
 			lab: "https://hzzo.hr/sites/default/files/Popis%20ugovorenih%20laboratorija%20PZZ-a%20u%20RH_102026.xlsx",
 			skzz: "https://hzzo.hr/sites/default/files/Ugovoreni%20sadr%C5%BEaji%20izvanbolni%C4%8Dke%20specijalisti%C4%8Dko-konzilijarne%20zdravstvene%20za%C5%A1tite%20s%20adresama%20-%20listopad%202026._2.xlsx",
+			ljekarne:
+				"https://hzzo.hr/sites/default/files/inline-files/Popis%20ugovorenih%20ljekarni%20u%20RH_1.xls",
+			bolnice: "https://hzzo.hr/sites/default/files/inline-files/adresar%20bolnica.xls",
 		});
 		expect(editionOfUrl(links.opca ?? "")).toBe("2026-10");
 		expect(editionOfUrl(links.njega ?? "")).toBe("2026-10");
@@ -44,7 +47,9 @@ describe("the insurer's page", () => {
 		expect(
 			listOfTitle("Mreža javne zdravstvene službe u djelatnosti opće obiteljske medicine"),
 		).toBe(null);
-		expect(listOfTitle("Popis ugovorenih ljekarni u RH")).toBeNull();
+		expect(listOfTitle("Popis ugovorenih ljekarni u RH")).toBe("ljekarne");
+		expect(listOfTitle("Popis dežurnih ljekarni u RH")).toBeNull();
+		expect(listOfTitle("Adresar bolnica")).toBe("bolnice");
 		expect(
 			listOfTitle("Postelje, specijalističke ordinacije, dijagnostičke jedinice - veljača 2026."),
 		).toBeNull();

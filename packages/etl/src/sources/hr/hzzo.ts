@@ -32,6 +32,8 @@ export function listOfTitle(title: string): HrSourceId | null {
 		return text.includes("s adresama") ? "skzz" : null;
 	}
 	if (text.startsWith("popis ugovorenih zdravstvenih njega")) return "njega";
+	if (text.startsWith("popis ugovorenih ljekarni")) return "ljekarne";
+	if (text.startsWith("adresar bolnica")) return "bolnice";
 	if (
 		text.startsWith("popis ugovorene laboratorijske dijagnostike") ||
 		text.startsWith("popis ugovorenih laboratorija")

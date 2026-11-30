@@ -15,6 +15,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeXls, type XlsCell } from "../src/lib/xls";
 import { writeXlsx, writeXlsxSheets } from "../src/lib/xlsx";
 
 export const HR_FIXTURES = join(import.meta.dirname, "hr");
@@ -425,6 +426,8 @@ ${item("Mreža javne zdravstvene službe u djelatnosti opće obiteljske medicine
 ${item("Popis ugovorenih zdravstvenih njega u RH", "/sites/default/files/_Popis%20ugovorenih%20zdravstvenih%20njega%20u%20RH_102026.xlsx")}
 ${item("Popis ugovorene laboratorijske dijagnostike na primarnoj razini zdravstvene zaštite", "/sites/default/files/Popis%20ugovorenih%20laboratorija%20PZZ-a%20u%20RH_102026.xlsx")}
 ${item("Popis ugovorenih ljekarni u RH", "/sites/default/files/inline-files/Popis%20ugovorenih%20ljekarni%20u%20RH_1.xls")}
+${item("Popis dežurnih ljekarni u RH", "/sites/default/files/inline-files/Popis%20de%C5%BEurnih%20ljekarni%20u%20RH.xls")}
+${item("Adresar bolnica", "/sites/default/files/inline-files/adresar%20bolnica.xls")}
 ${item("Postelje, specijalističke ordinacije, dijagnostičke jedinice, mjesta dnevne bolnice - veljača 2026.", "/sites/default/files/Postelje%2C%20specijalisti%C4%8Dke%20ordinacije.xlsx")}
 ${item("Ugovoreni sadržaji izvanbolničke specijalističko-konzilijarne zdravstvene zaštite s adresama - listopad 2026.", "/sites/default/files/Ugovoreni%20sadr%C5%BEaji%20izvanbolni%C4%8Dke%20specijalisti%C4%8Dko-konzilijarne%20zdravstvene%20za%C5%A1tite%20s%20adresama%20-%20listopad%202026._2.xlsx")}
 </ul></main></body></html>
@@ -824,6 +827,135 @@ export function laboratoryRows(options: HrInstitutionFixtureOptions = {}): strin
 	];
 }
 
+/**
+ * The list of contracted pharmacies (`.xls`): a title, its header, then one row per seat, pharmacy
+ * and depot. Hand-written: an institution with its seat and a pharmacy at the same address, a
+ * pharmacy in another town and a depot (`Ljekarna Primjer`); a private pharmacy named after its
+ * made-up pharmacist; a health centre listed by its seat alone (kept: its pharmacy); then 420
+ * fillers above the guards' floor, and the list's note.
+ */
+export function pharmacyRows(options: HrInstitutionFixtureOptions = {}): XlsCell[][] {
+	const without = new Set(options.without ?? []);
+	const row = (
+		office: string,
+		name: string,
+		status: string,
+		form: string,
+		postcode: number,
+		post: string,
+		street: string,
+		number: string,
+	): XlsCell[] => [office, name, status, form, postcode, post, street, number, office];
+	const rows = [
+		row(
+			"Bjelovar",
+			"Ljekarna Primjer",
+			"ustanova",
+			"sjedište",
+			43000,
+			"Bjelovar",
+			"Primjerna ulica",
+			"9",
+		),
+		row(
+			"Bjelovar",
+			"Ljekarna Primjer",
+			"ustanova",
+			"ljekarnička jedinica",
+			43000,
+			"Bjelovar",
+			"Primjerna ulica",
+			"9",
+		),
+		row(
+			"Bjelovar",
+			"Ljekarna Primjer",
+			"ustanova",
+			"ljekarnička jedinica",
+			43290,
+			"Grubišno Polje",
+			"Uzorna ulica",
+			"2",
+		),
+		row(
+			"Bjelovar",
+			"Ljekarna Primjer",
+			"ustanova",
+			"ljek. depo",
+			43293,
+			"Veliki Zdenci",
+			"Ogledna ulica",
+			"bb",
+		),
+		row(
+			"Split",
+			"Ljekarna Petra Uzorak, mag. pharm.",
+			"privatna ljekarna",
+			"ljekarna",
+			21000,
+			"Split",
+			"Ogledna obala",
+			"7",
+		),
+		row("Zagreb", "DZ Primjer", "ustanova", "sjedište", 10000, "Zagreb", "Uzorna cesta", "4"),
+		...Array.from({ length: 420 }, (_, index) => {
+			const [town, office] = FILLER_TOWN(index);
+			return row(
+				office,
+				`Ljekarna Uzorak ${index + 1}`,
+				"ustanova",
+				"ljekarnička jedinica",
+				0,
+				town,
+				"Ogledna ulica",
+				String(index + 1),
+			);
+		}),
+	].filter((cells) => !without.has(String(cells[1])));
+	return [
+		["POPIS UGOVORENIH LJEKARNI"],
+		[
+			"Regionalni ured/područna služba sjedišta ljekarne      (naziv)",
+			"Naziv ustanove / privatne prakse",
+			"Status (ustanova/ privatna ljekarna / zakup)",
+			"organizacijski oblik (sjedište, ljekarnička jedinica, ljek. depo, ljekarna)",
+			"HPT broj",
+			"HPT naziv",
+			"Ulica",
+			"Kućni broj",
+			"Regionalni ured/područna služba ljekarničke jedinice/ depoa/ ljekarne",
+		],
+		...rows,
+		["*Primjerna županija"],
+	];
+}
+
+/**
+ * HZZO's directory of hospitals (`.xls`): its header, then three hand-written hospitals (one in
+ * the City of Zagreb, whose place the directory writes `Grad Zagreb`) and 22 fillers.
+ */
+export function hospitalRows(options: HrInstitutionFixtureOptions = {}): XlsCell[][] {
+	const without = new Set(options.without ?? []);
+	const rows: XlsCell[][] = [
+		["KLINIČKI BOLNIČKI CENTAR PRIMJER", 21000, "SPLIT", "OGLEDNA 1"],
+		["OPĆA BOLNICA UZORAK", 43000, "BJELOVAR", "PRIMJERNA ULICA 12"],
+		["SPECIJALNA BOLNICA PRIMJER", 10000, "Grad Zagreb", "Uzorna cesta 3"],
+		...Array.from({ length: 22 }, (_, index): XlsCell[] => {
+			const [town] = FILLER_TOWN(index);
+			return [
+				`OPĆA BOLNICA PRIMJER ${index + 1}`,
+				0,
+				town.toLocaleUpperCase("hr"),
+				`UZORNA ${index + 1}`,
+			];
+		}),
+	].filter((cells) => !without.has(String(cells[0])));
+	return [
+		["RB", "Ustanova", "Pošta", "Mjesto", "Adresa"],
+		...rows.map((cells, index) => [index + 1, ...cells.map((cell) => (cell === 0 ? null : cell))]),
+	];
+}
+
 /** Writes the fixtures to `dir` (by default `fixtures/hr/`). */
 export function writeHrFixtures(
 	dir = HR_FIXTURES,
@@ -847,6 +979,14 @@ export function writeHrFixtures(
 		writeXlsxSheets([{ name: "31.10.2026", rows: laboratoryRows(institutions) }], {
 			deflate: true,
 		}),
+	);
+	writeFileSync(
+		join(dir, "hzzo-ljekarne.xls"),
+		writeXls([{ name: "LJEKARNE", rows: pharmacyRows(institutions) }], { sstLimit: 2048 }),
+	);
+	writeFileSync(
+		join(dir, "hzzo-bolnice.xls"),
+		writeXls([{ name: "2021", rows: hospitalRows(institutions) }], { mini: true }),
 	);
 	writeFileSync(join(dir, "hzzo-ugovoreni.html"), listsPage());
 	writeFileSync(join(dir, "hr-geonames.txt"), geonamesExtract());

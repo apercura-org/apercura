@@ -1647,7 +1647,8 @@ export function checkSiPlaces(staged: { sites: number; placed: number }): GuardC
  * 2026) and change a little every month (a doctor who retires, a team that gets a doctor), so a
  * weekly run is allowed the Slovenian lists' room. The floors (about a third of each list in
  * November 2026: 2,275 family doctors' rows, 283 paediatricians', 276 gynaecologists', 2,072
- * dentists'; 663 outpatient specialist rows, 591 home nursing rows and 120 laboratories) stop an
+ * dentists'; 663 outpatient specialist rows, 591 home nursing rows, 120 laboratories, 1,157
+ * pharmacies and 63 hospitals) stop an
  * empty or truncated workbook. The outpatient list writes some rows for several towns at once
  * without telling their addresses apart (36 of 711 lines in November 2026, quarantined): its
  * quarantine may reach 10%.
@@ -1667,6 +1668,8 @@ export const HR_LIMITS = {
 		skzz: 220,
 		njega: 200,
 		lab: 40,
+		ljekarne: 400,
+		bolnice: 20,
 	} as Record<string, number>,
 } as const;
 

@@ -10,9 +10,10 @@ export type HrDoctorSourceId = (typeof HR_DOCTOR_SOURCE_IDS)[number];
 
 /**
  * HZZO's lists of contracted institutions and private practices (`./facilities.ts`): outpatient
- * specialist care (with home physiotherapy), home nursing, primary-care laboratories.
+ * specialist care (with home physiotherapy), home nursing, primary-care laboratories, and the
+ * pharmacies and hospitals it publishes as legacy Excel files (`.xls`).
  */
-export const HR_FACILITY_SOURCE_IDS = ["skzz", "njega", "lab"] as const;
+export const HR_FACILITY_SOURCE_IDS = ["skzz", "njega", "lab", "ljekarne", "bolnice"] as const;
 
 export type HrFacilitySourceId = (typeof HR_FACILITY_SOURCE_IDS)[number];
 
@@ -34,6 +35,8 @@ export const HR_LIST_SOURCE: Readonly<Record<HrSourceId, string>> = {
 	skzz: "hr-hzzo-skzz",
 	njega: "hr-hzzo-njega",
 	lab: "hr-hzzo-lab",
+	ljekarne: "hr-hzzo-ljekarne",
+	bolnice: "hr-hzzo-bolnice",
 };
 
 /** `directory.sites.source` of every practice: an institution's address is one place whatever its list. */

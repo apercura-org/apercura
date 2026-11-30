@@ -20,7 +20,12 @@ import {
 	hrPractitionerSlug,
 	hrUrlKey,
 } from "@apercura/core";
-import { HR_ACTIVITIES, HR_HEALTH_CENTRE, hrListingSlugFor } from "@apercura/core/taxonomy";
+import {
+	HR_ACTIVITIES,
+	HR_HEALTH_CENTRE,
+	HR_HOSPITAL,
+	hrListingSlugFor,
+} from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
 import type {
 	HrFacilityLocation,
@@ -54,7 +59,7 @@ export type HrSite = {
 	source_key: string;
 	/** The institution's name for a doctor's practice; none for an institution's own site (its page's). */
 	name: string | null;
-	kind: "office" | "health_center";
+	kind: "office" | "health_center" | "hospital";
 	address_line: string | null;
 	postcode: string | null;
 	/** The settlement (`Veliki Zdenci`): the address's town line, never the municipality. */
@@ -107,6 +112,8 @@ export const HR_FACILITY_ACTIVITY: Readonly<Record<HrFacilityIdScheme, string>> 
 	"HR-HZZO-FIZIO": "fizio",
 	"HR-HZZO-NJEGA": "njega",
 	"HR-HZZO-LAB": "lab",
+	"HR-HZZO-LJEK": "ljekarne",
+	"HR-HZZO-BOL": "bolnice",
 };
 
 /**
@@ -297,7 +304,12 @@ function buildFacilities(
 			listing_slug: hrListingSlugFor(first.professionCode),
 			slug: hrFacilitySlug(name, idScheme, nationalId),
 		});
-		const kind = first.professionCode === HR_HEALTH_CENTRE ? "health_center" : "office";
+		const kind =
+			first.professionCode === HR_HEALTH_CENTRE
+				? "health_center"
+				: first.professionCode === HR_HOSPITAL
+					? "hospital"
+					: "office";
 		for (const row of own) {
 			for (const where of row.locations) {
 				const siteKey = hrFacilitySiteKey(idScheme, nationalId, where);
@@ -305,10 +317,16 @@ function buildFacilities(
 				if (!site) {
 					// In the counties of the institution's office, else anywhere: a provider of one office
 					// also works across a county line (`Pag i Novalja`, Zadar's and Lika-Senj's).
-					const place = { settlement: where.settlement, municipality: where.municipality };
+					const place = {
+						settlement: where.settlement,
+						municipality: where.municipality,
+						postcode: where.postcode,
+					};
 					const location =
 						locator.locate({ office: row.office, ...place }) ??
-						locator.locate({ office: "", ...place });
+						locator.locate({ office: "", ...place }) ??
+						// A town the list abbreviates (`Sl. Brod`): its post office's settlement.
+						locator.locateByPostcode(where.postcode);
 					countPlacement(batch, location?.by, row.office);
 					site = {
 						source_key: siteKey,

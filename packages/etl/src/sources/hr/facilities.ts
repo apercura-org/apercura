@@ -9,23 +9,33 @@
  * - home nursing ("Popis ugovorenih zdravstvenih njega u RH"): one row per provider and
  *   municipality it serves, with the provider's seat, and a total row per provider;
  * - primary-care laboratories ("Popis ugovorenih laboratorija PZZ-a u RH"): one row per
- *   laboratory.
+ *   laboratory;
+ * - contracted pharmacies ("Popis ugovorenih ljekarni u RH") and the directory of hospitals
+ *   ("Adresar bolnica"), published as legacy Excel files (`.xls`, read by `../../lib/xls.ts`):
+ *   one row per seat, pharmacy or depot, and one per hospital.
  *
  * A row names an institution or a private practice, never a doctor apart from it: a page is the
- * institution, keyed by its code in the list (`Šifra ustanove/privatne prakse`). Pure parsing
- * here; the run fetches, the batch (`../../merge-hr.ts`) groups the rows of one code into a page.
+ * institution, keyed by its code in the list (`Šifra ustanove/privatne prakse`), or, for the
+ * pharmacies and hospitals, which their lists number not, by a key derived from their words.
+ * Pure parsing here; the run fetches, the batch (`../../merge-hr.ts`) groups the rows of one code
+ * into a page.
  *
  * What a page does not need is never read into a row: the ownership (Državno, Privatno), the
  * status of the premises, the number of contracted surgeries, nurses or physiotherapists, the
  * diagnostic procedures' codes and the lists' notes.
  */
+import { createHash } from "node:crypto";
 import type { HrFacilityIdScheme } from "@apercura/core";
 import {
 	HR_HOME_NURSING,
 	HR_HOME_PHYSIOTHERAPY,
+	HR_HOSPITAL,
 	HR_LABORATORY,
+	HR_PHARMACY,
+	HR_PHARMACY_DEPOT,
 	hrSpecialistKindOfType,
 } from "@apercura/core/taxonomy";
+import { xlsRows } from "../../lib/xls";
 import { xlsxRows, xlsxSheets } from "../../lib/xlsx";
 import { codeOf } from "./hzzo";
 import { foldLabel } from "./names";
@@ -496,6 +506,195 @@ export async function parseLaboratoryList(archive: Buffer): Promise<HrFacilityPa
 	return result;
 }
 
+/** A key the import derives from a pharmacy's or hospital's own words: ten hexadecimal digits. */
+export function derivedKey(...parts: readonly (string | null | undefined)[]): string {
+	return createHash("sha256")
+		.update(parts.map((part) => foldLabel(part ?? "")).join("|"))
+		.digest("hex")
+		.slice(0, 10);
+}
+
+const PHARMACY_COLUMNS = {
+	name: startsWith("naziv ustanove"),
+	form: startsWith("organizacijski oblik"),
+	postcode: is("hpt broj"),
+	post: is("hpt naziv"),
+	street: is("ulica"),
+	number: is("kucni broj"),
+	office: startsWith("regionalni ured podrucna sluzba ljekarnicke jedinice"),
+};
+
+/** The organisational forms of the pharmacy list, folded, and what each row is. */
+const PHARMACY_FORMS: Readonly<Record<string, "seat" | "pharmacy" | "depot">> = {
+	sjediste: "seat",
+	"ljekarnicka jedinica": "pharmacy",
+	ljekarna: "pharmacy",
+	"ljek depo": "depot",
+	"ljekarnicki depo": "depot",
+};
+
+/**
+ * Parses the list of contracted pharmacies (`.xls`): one row per pharmacy, depot or seat of a
+ * pharmacy institution. A pharmacy (`ljekarnička jedinica`, `ljekarna`) or a depot (`ljek. depo`)
+ * is a page, keyed by a key derived from its institution's name and its address (the list numbers
+ * none): a renamed or moved pharmacy gets a new page. An institution's seat (`sjedište`) is its
+ * registered office, not a pharmacy, and is skipped, unless the institution has no other row (a
+ * health centre whose pharmacy is at its seat). Status (`ustanova`, `privatna ljekarna`, `zakup`)
+ * is never read. Throws when the file has no header with the list's columns.
+ */
+export function parsePharmacyList(data: Buffer): HrFacilityParseResult {
+	const result: HrFacilityParseResult = {
+		source: "ljekarne",
+		lines: 0,
+		rows: [],
+		quarantined: [],
+		skipped: {},
+	};
+	let columns: ReturnType<typeof headerColumns<keyof typeof PHARMACY_COLUMNS>> = null;
+	let previous: string[] | null = null;
+	const seats: HrFacilityRow[] = [];
+	const institutionsWithPharmacies = new Set<string>();
+	for (const { rowNo, cells } of xlsRows(data)) {
+		if (!columns) {
+			columns = headerColumns(previous, cells, PHARMACY_COLUMNS);
+			previous = cells;
+			continue;
+		}
+		if (cells.every((value) => value.trim() === "")) continue;
+		if (isNote(cells)) {
+			skip(result, "note");
+			continue;
+		}
+		const cell = (index: number) => tidy(cells[index]);
+		result.lines++;
+		const name = cell(columns.name);
+		const post = cell(columns.post) || null;
+		const street = cell(columns.street) || null;
+		const number = cell(columns.number) || null;
+		const postcodeCell = cell(columns.postcode);
+		const postcode = /^[1-5]\d{4}$/.test(postcodeCell) ? postcodeCell : null;
+		const nationalId = derivedKey(name, postcodeCell, street, number);
+		const codes = [nationalId];
+		const form = PHARMACY_FORMS[foldLabel(cell(columns.form))];
+		if (!form) {
+			quarantine(result, rowNo, "organisational form", codes);
+			continue;
+		}
+		if (!/\p{L}/u.test(name)) {
+			quarantine(result, rowNo, "institution name", codes);
+			continue;
+		}
+		if (!post || !street) {
+			quarantine(result, rowNo, "address", codes);
+			continue;
+		}
+		const row: HrFacilityRow = {
+			source: "ljekarne",
+			lineNo: rowNo,
+			sheet: "",
+			idScheme: "HR-HZZO-LJEK",
+			nationalId,
+			name,
+			professionCode: form === "depot" ? HR_PHARMACY_DEPOT : HR_PHARMACY,
+			// The office of the pharmacy itself (`Zagreb*`: Zagreb County's), not of its seat.
+			office: cell(columns.office)
+				.replace(/\*+$/, "")
+				.replace(/^Sl\. /, "Slavonski "),
+			locations: [{ settlement: post, municipality: post, line: null, street, number, postcode }],
+			activity: null,
+			area: null,
+		};
+		if (form === "seat") {
+			seats.push(row);
+			continue;
+		}
+		institutionsWithPharmacies.add(foldLabel(name));
+		result.rows.push(row);
+	}
+	if (!columns) throw new Error("no header rows with the list's columns");
+	for (const seat of seats) {
+		if (institutionsWithPharmacies.has(foldLabel(seat.name))) skip(result, "seat");
+		else result.rows.push(seat);
+	}
+	return result;
+}
+
+const HOSPITAL_COLUMNS = {
+	name: is("ustanova"),
+	postcode: is("posta"),
+	place: is("mjesto"),
+	address: is("adresa"),
+};
+
+/**
+ * Parses HZZO's directory of hospitals (`adresar bolnica.xls`): one row per hospital, clinic,
+ * special hospital, health resort or hospice, with its post office and address. A hospital is
+ * keyed by a key derived from its name (the directory numbers its rows, not its hospitals): one
+ * that moves keeps its page, a renamed one gets a new page. Throws when the file has no header
+ * with the directory's columns.
+ */
+export function parseHospitalDirectory(data: Buffer): HrFacilityParseResult {
+	const result: HrFacilityParseResult = {
+		source: "bolnice",
+		lines: 0,
+		rows: [],
+		quarantined: [],
+		skipped: {},
+	};
+	let columns: ReturnType<typeof headerColumns<keyof typeof HOSPITAL_COLUMNS>> = null;
+	let previous: string[] | null = null;
+	for (const { rowNo, cells } of xlsRows(data)) {
+		if (!columns) {
+			columns = headerColumns(previous, cells, HOSPITAL_COLUMNS);
+			previous = cells;
+			continue;
+		}
+		if (cells.every((value) => value.trim() === "")) continue;
+		if (isNote(cells)) {
+			skip(result, "note");
+			continue;
+		}
+		const cell = (index: number) => tidy(cells[index]);
+		result.lines++;
+		const name = cell(columns.name);
+		const nationalId = derivedKey(name);
+		if (!/\p{L}/u.test(name)) {
+			quarantine(result, rowNo, "institution name", []);
+			continue;
+		}
+		const place = cell(columns.place) || null;
+		if (!place) {
+			quarantine(result, rowNo, "address", [nationalId]);
+			continue;
+		}
+		const postcodeCell = cell(columns.postcode);
+		result.rows.push({
+			source: "bolnice",
+			lineNo: rowNo,
+			sheet: "",
+			idScheme: "HR-HZZO-BOL",
+			nationalId,
+			name,
+			professionCode: HR_HOSPITAL,
+			office: "",
+			locations: [
+				{
+					settlement: place,
+					municipality: place,
+					line: cell(columns.address) || null,
+					street: null,
+					number: null,
+					postcode: /^[1-5]\d{4}$/.test(postcodeCell) ? postcodeCell : null,
+				},
+			],
+			activity: null,
+			area: null,
+		});
+	}
+	if (!columns) throw new Error("no header rows with the directory's columns");
+	return result;
+}
+
 /** The schemes each list's pages are keyed by (the outpatient workbook's home physiotherapy apart). */
 export const HR_FACILITY_SCHEMES_OF: Readonly<
 	Record<HrFacilitySourceId, readonly HrFacilityIdScheme[]>
@@ -503,6 +702,8 @@ export const HR_FACILITY_SCHEMES_OF: Readonly<
 	skzz: ["HR-HZZO-SKZZ", "HR-HZZO-FIZIO"],
 	njega: ["HR-HZZO-NJEGA"],
 	lab: ["HR-HZZO-LAB"],
+	ljekarne: ["HR-HZZO-LJEK"],
+	bolnice: ["HR-HZZO-BOL"],
 };
 
 /** The parser of each list of institutions. */
@@ -512,4 +713,6 @@ export const HR_FACILITY_PARSERS: Readonly<
 	skzz: parseOutpatientWorkbook,
 	njega: parseNursingList,
 	lab: parseLaboratoryList,
+	ljekarne: async (data) => parsePharmacyList(data),
+	bolnice: async (data) => parseHospitalDirectory(data),
 };
