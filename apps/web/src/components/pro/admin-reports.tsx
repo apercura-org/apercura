@@ -17,8 +17,9 @@ import {
 	Tabs,
 } from "@apercura/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { practitionerPageLocale, toLocale } from "~/i18n/locales";
 import { Link } from "~/i18n/navigation";
 import { useTRPC } from "~/trpc/client";
 
@@ -28,6 +29,7 @@ type Revealed = { id: string; lines: { label: string; value: string }[] };
 export function AdminReports() {
 	const t = useTranslations("Admin.reports");
 	const format = useFormatter();
+	const locale = toLocale(useLocale());
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
 	const removals = useQuery(trpc.admin.removals.queue.queryOptions());
@@ -110,6 +112,8 @@ export function AdminReports() {
 											<DataTableCell>
 												<Link
 													href={{ pathname: "/praticien/[slug]", params: { slug: item.slug } }}
+													// The page lives in its own market: a French one opens under France from `/ie`.
+													locale={practitionerPageLocale(item.country, locale)}
 													className="link"
 												>
 													{item.firstName} {item.lastName}
@@ -180,6 +184,8 @@ export function AdminReports() {
 												{item.slug ? (
 													<Link
 														href={{ pathname: "/praticien/[slug]", params: { slug: item.slug } }}
+														// The page lives in its own market: a French one opens under France from `/ie`.
+														locale={practitionerPageLocale(item.country ?? "", locale)}
 														className="link"
 													>
 														{item.firstName} {item.lastName}

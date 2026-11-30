@@ -251,6 +251,17 @@ export function marketLocaleFor(country: MarketCountry, visitor: Locale): Locale
 }
 
 /**
+ * The locale to link a practitioner's page in from a page in `locale`: the page lives in its own
+ * market (`marketLocaleFor`), so a French page linked from `/ie` opens in France's English, not
+ * at an `/ie/…` path that does not exist. A country without a market keeps `locale`.
+ */
+export function practitionerPageLocale(country: string, locale: Locale): Locale {
+	return MARKET_COUNTRIES.includes(country as MarketCountry)
+		? marketLocaleFor(country as MarketCountry, locale)
+		: locale;
+}
+
+/**
  * The language of each locale's catalog: `de-AT` reads the German catalog, with
  * Austrian overrides (`messages/at.json`) where Austria words or rules differ; `en-GB`
  * reads the English catalog with the UK's overrides (`messages/gb.json`); `cs-CZ` reads the English

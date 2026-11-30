@@ -32,13 +32,20 @@ export function HydrateClient({ children }: { children: ReactNode }) {
 	return <HydrationBoundary state={dehydrate(getQueryClient())}>{children}</HydrationBoundary>;
 }
 
+/**
+ * Starts a query on the server for the client components under `<HydrateClient>`. Await it
+ * before rendering them when they read it with `useQuery`: a query still pending when the cache
+ * is handed over may be resolved in the server's HTML and not yet in the browser's first render,
+ * a hydration mismatch (#242). Never throws: a failed query is fetched again by the client.
+ */
 // biome-ignore lint/suspicious/noExplicitAny: matches any procedure's query options.
-export function prefetch<T extends ReturnType<TRPCQueryOptions<any>>>(queryOptions: T) {
+export function prefetch<T extends ReturnType<TRPCQueryOptions<any>>>(
+	queryOptions: T,
+): Promise<void> {
 	const queryClient = getQueryClient();
 	if (queryOptions.queryKey[1]?.type === "infinite") {
 		// biome-ignore lint/suspicious/noExplicitAny: infinite options share the same shape at runtime.
-		void queryClient.prefetchInfiniteQuery(queryOptions as any);
-	} else {
-		void queryClient.prefetchQuery(queryOptions);
+		return queryClient.prefetchInfiniteQuery(queryOptions as any);
 	}
+	return queryClient.prefetchQuery(queryOptions);
 }

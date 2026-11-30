@@ -17,8 +17,9 @@ import {
 	Tabs,
 } from "@apercura/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { type Key, useState } from "react";
+import { practitionerPageLocale, toLocale } from "~/i18n/locales";
 import { Link } from "~/i18n/navigation";
 import { useTRPC } from "~/trpc/client";
 
@@ -47,6 +48,7 @@ type Revealed = {
 export function AdminContacts() {
 	const t = useTranslations("Admin.contacts");
 	const format = useFormatter();
+	const locale = toLocale(useLocale());
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
 	const [status, setStatus] = useState<Status>("new");
@@ -105,6 +107,8 @@ export function AdminContacts() {
 												<DataTableCell>
 													<Link
 														href={{ pathname: "/praticien/[slug]", params: { slug: request.slug } }}
+														// The page lives in its own market: a French one opens under France from `/ie`.
+														locale={practitionerPageLocale(request.country, locale)}
 														className="link"
 													>
 														{request.firstName} {request.lastName}
