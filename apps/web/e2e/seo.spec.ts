@@ -785,7 +785,7 @@ for (const expected of PAGES) {
 			}));
 		if (expected.hreflang) {
 			// The homes of the open markets (Switzerland's three) and the international one.
-			expect(alternates).toHaveLength(23);
+			expect(alternates).toHaveLength(24);
 			expect(alternates).toEqual(
 				expect.arrayContaining([
 					{ rel: "alternate", hreflang: "fr-FR", href: `${origin}/fr` },
@@ -817,7 +817,7 @@ for (const expected of PAGES) {
 		} else if (expected.everyMarket) {
 			// The same page under every open market's segment (Switzerland's three), its own URL
 			// included, and no x-default: the page has no international version.
-			expect(alternates).toHaveLength(22);
+			expect(alternates).toHaveLength(23);
 			expect(alternates).toContainEqual({
 				rel: "alternate",
 				hreflang: expected.lang ?? "fr-FR",
