@@ -1,9 +1,9 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "L’elenco aperto e lo strumento di prenotazione gratuito per medici, dentisti, ostetriche e infermieri liberi professionisti in Francia.",
+		"description": "L’elenco aperto e lo strumento di prenotazione gratuito per medici, dentisti, ostetriche, infermieri, fisioterapisti, podologi, logopedisti e ortottisti.",
 		"proTitle": "La sua pagina esiste già · Apercura",
-		"proDescription": "Una pagina oggettiva per ogni medico, dentista, ostetrica e infermiere libero professionista collegato dal registro a un luogo di cura in Francia.",
+		"proDescription": "Una pagina oggettiva per ogni medico, dentista, ostetrica e paramedico libero professionista collegato dal registro a un luogo di cura in Francia.",
 		"searchTitle": "Ricerca · Apercura",
 		"galleryTitle": "Galleria dei componenti · Apercura",
 		"homeTitle": "Apercura · L’elenco aperto dei professionisti sanitari"
@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Trovi un professionista sanitario in Francia",
-		"hook": "Ogni medico, dentista, ostetrica e infermiere libero professionista che il registro collega a un luogo di cura ha già la sua pagina.",
+		"hook": "Ogni medico, dentista e ostetrica, e ogni infermiere, fisioterapista, podologo, logopedista e ortottista libero professionista che il registro collega a un luogo di cura ha già la sua pagina.",
 		"figure": "{count, plural, one {# scheda, gratuita per tutti.} many {# di schede, gratuite per tutti.} other {# schede, gratuite per tutti.}}",
 		"quickAccess": "Accesso rapido",
 		"specimen": {
@@ -164,7 +164,12 @@
 			"dentists": "Dentisti",
 			"midwives": "Ostetriche",
 			"nurses": "Infermieri liberi professionisti",
-			"withAddress": "Con un indirizzo pubblico dello studio",
+			"physiotherapists": "Fisioterapisti liberi professionisti",
+			"chiropodists": "Podologi liberi professionisti",
+			"speechTherapists": "Logopedisti liberi professionisti",
+			"orthoptists": "Ortottisti liberi professionisti",
+			"total": "Schede in totale",
+			"withAddress": "Di cui con un indirizzo pubblico dello studio",
 			"count": "{count, number}",
 			"sourceLabel": "Fonte",
 			"sourceName": "Annuaire Santé, Agence du numérique en santé",
@@ -175,7 +180,7 @@
 			"body": "La sua pagina esiste già. Rivendicarla è gratuito.",
 			"cta": "Trovare la mia pagina"
 		},
-		"tagline": "L’elenco aperto e lo strumento di prenotazione gratuito per medici, dentisti, ostetriche e infermieri liberi professionisti in Francia.",
+		"tagline": "L’elenco aperto e lo strumento di prenotazione gratuito per medici, dentisti e ostetriche, e per infermieri, fisioterapisti, podologi, logopedisti e ortottisti liberi professionisti in Francia.",
 		"status": "Lavori in corso.",
 		"market": {
 			"listingsHeading": "Per specialità",
@@ -214,7 +219,7 @@
 	},
 	"ProPage": {
 		"title": "La sua pagina esiste già.",
-		"lead": "Apercura pubblica una pagina oggettiva per ogni medico, dentista, ostetrica e infermiere libero professionista che il registro nazionale collega a un luogo di cura in Francia, creata a partire da dati pubblici. Trovi la sua, la rivendichi gratuitamente e la completi.",
+		"lead": "Apercura pubblica una pagina oggettiva per ogni medico, dentista e ostetrica, e per ogni infermiere, fisioterapista, podologo, logopedista e ortottista libero professionista, che il registro nazionale collega a un luogo di cura in Francia, creata a partire da dati pubblici. Trovi la sua, la rivendichi gratuitamente e la completi.",
 		"search": {
 			"label": "Trovare la sua pagina",
 			"field": "Nome o numero RPPS",
@@ -271,7 +276,7 @@
 		"unknownPlaceSuggest": "Intendeva uno di questi luoghi?",
 		"unknownPlaceBody": "Verifichi l’ortografia o digiti un codice postale.",
 		"unlistedTitle": "«{who}» non è ancora nell’elenco",
-		"unlistedBody": "In Francia, l’elenco comprende per ora medici, dentisti, ostetriche e infermieri liberi professionisti. Cerchi un nome oppure sfogli l’elenco.",
+		"unlistedBody": "In Francia, l’elenco comprende per ora medici, dentisti e ostetriche, e infermieri, fisioterapisti, podologi, logopedisti e ortottisti liberi professionisti. Cerchi un nome oppure sfogli l’elenco.",
 		"regionalGapTitle": "{area}: zona non ancora coperta",
 		"regionalGapBody": "{listing}: le liste aperte da cui nasce l’elenco coprono per ora solo {areas}. Cerchi un luogo in quelle zone oppure veda tutte le zone coperte.",
 		"regionalGapBodyMany": "{listing}: le liste aperte da cui nasce l’elenco coprono per ora solo alcune zone ({count} in tutto), non ancora questa. Veda tutte le zone coperte.",
@@ -663,6 +668,7 @@
 			"source": "Annuaire santé, Assurance Maladie",
 			"sourceOwner": "Il professionista"
 		},
+		"phoneSource": "Telefono: elenco sanitario dell’Assurance Maladie, in mancanza di un numero nel registro",
 		"claim": {
 			"heading": "È lei?",
 			"line": "<link>Rivendicare questa pagina</link>, è gratuito.",
@@ -807,14 +813,14 @@
 	},
 	"AboutPage": {
 		"metaTitle": "Informazioni · Apercura",
-		"metaDescription": "Pagine gratuite e oggettive per ogni medico, dentista, ostetrica e infermiere libero professionista collegato a un luogo di cura in Francia, da open data.",
+		"metaDescription": "Pagine gratuite e oggettive per ogni medico, dentista, ostetrica e professionista sanitario libero collegato a un luogo di cura in Francia, da open data.",
 		"title": "Informazioni su Apercura",
-		"lead": "Un elenco aperto dei medici, dentisti, ostetriche e infermieri liberi professionisti in Francia e uno strumento di prenotazione gratuito per chi lo desidera.",
+		"lead": "Un elenco aperto dei medici, dentisti e ostetriche, e degli infermieri, fisioterapisti, podologi, logopedisti e ortottisti liberi professionisti in Francia e uno strumento di prenotazione gratuito per chi lo desidera.",
 		"sections": {
 			"what": {
 				"heading": "Che cosa fa Apercura",
 				"body": [
-					"Apercura pubblica una pagina per ogni medico, dentista, ostetrica e infermiere libero professionista che il registro nazionale dei professionisti sanitari collega a uno studio, un centro sanitario o un ospedale, creata a partire da quel registro e da altri open data pubblici. La pagina dei dati indica chi non ne ha una.",
+					"Apercura pubblica una pagina per ogni medico, dentista e ostetrica, e per ogni infermiere, fisioterapista, podologo, logopedista e ortottista libero professionista, che il registro nazionale dei professionisti sanitari collega a uno studio, un centro sanitario o un ospedale, creata a partire da quel registro e da altri open data pubblici. La pagina dei dati indica chi non ne ha una.",
 					"I pazienti trovano qualsiasi professionista, non solo quelli che pagano una piattaforma. I professionisti possono rivendicare gratuitamente la propria pagina, verificarla e completarla. La prenotazione online gratuita, senza account paziente, aprirà più avanti."
 				]
 			},
@@ -1105,7 +1111,7 @@
 			"practitioners": {
 				"heading": "Elenco: i dati sui professionisti sanitari",
 				"body": [
-					"Dati: cognome, nome, titolo, numero RPPS, professione, specialità e competenze, luoghi e modalità di esercizio, numeri di telefono pubblicati, settore di convenzionamento con l’assicurazione sanitaria (conventionnement), adesione all’OPTAM e accettazione della Carte Vitale. Un professionista che rivendica la propria pagina può aggiungervi orari, onorari, lingue, una foto e una presentazione.",
+					"Dati: cognome, nome, titolo, numero RPPS, professione, specialità e competenze, luoghi e modalità di esercizio, numeri di telefono pubblicati (dal registro o, in mancanza, per lo stesso professionista allo stesso indirizzo, dall’elenco dell’Assurance Maladie), settore di convenzionamento con l’assicurazione sanitaria (conventionnement), adesione all’OPTAM e accettazione della Carte Vitale. Un professionista che rivendica la propria pagina può aggiungervi orari, onorari, lingue, una foto e una presentazione.",
 					"Fonti: l’Annuaire Santé dell’Agence du numérique en santé, il registro FINESS e l’elenco dell’Assurance Maladie, riutilizzati con Licence Ouverte 2.0 e aggiornati ogni settimana.",
 					"Finalità: permettere al pubblico di trovare un professionista sanitario, i suoi luoghi di esercizio e il modo di contattarlo. Base giuridica: il legittimo interesse a informare il pubblico a partire da dati pubblici (articolo 6.1.f del GDPR).",
 					"Durata: finché il professionista figura nei registri pubblici. Una pagina non rivendicata scompare dopo due aggiornamenti settimanali in cui il professionista non figura più nel registro; una pagina rimossa a seguito di opposizione è cancellata subito e non viene mai più ripubblicata: resta solo una traccia della rimozione (il numero RPPS, il paese, il motivo, chi l’ha registrata e quando).",
@@ -1778,7 +1784,7 @@
 	},
 	"Directory": {
 		"metaTitle": "Elenco dei professionisti sanitari per luogo · Apercura",
-		"metaDescription": "Tutti i dipartimenti della Francia con i loro professionisti sanitari, dal registro nazionale: medici, dentisti, ostetriche e infermieri.",
+		"metaDescription": "Tutti i dipartimenti della Francia con i loro professionisti sanitari, dal registro nazionale: medici, dentisti, ostetriche, infermieri, fisioterapisti…",
 		"title": "Elenco per luogo",
 		"lead": "{count, plural, one {# professionista con una sede di esercizio, per dipartimento.} many {# di professionisti con una sede di esercizio, per dipartimento.} other {# professionisti con una sede di esercizio, per dipartimento.}}",
 		"otherRegion": "Altre sedi",

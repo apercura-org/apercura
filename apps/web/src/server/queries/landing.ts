@@ -100,7 +100,8 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 						p.last_name, p.listing_slug, p.billing_sector, p.optam, p.carte_vitale,
 						a.practice_kind, s.name AS site_name,
 						coalesce(s.geo_address_line, s.address_line) AS address_line, s.postcode,
-						s.phone, s.slug AS establishment_slug,
+						-- Without a registry phone, the practitioner's Ameli phone at that address (#290).
+						coalesce(s.phone, a.ameli_phone) AS phone, s.slug AS establishment_slug,
 						-- A Slovenian address's town line is its post office, a Croatian one its settlement,
 						-- not its municipality.
 						CASE WHEN s.country_code IN ('SI', 'HR') THEN coalesce(s.commune_label, pl.name)

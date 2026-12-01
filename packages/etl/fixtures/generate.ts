@@ -130,6 +130,7 @@ const PROFESSIONS: Record<string, string> = {
 	"50": "Sage-Femme",
 	"60": "Infirmier",
 	"70": "Masseur-Kinésithérapeute",
+	"93": "Psychologue",
 	"99": "Autre",
 };
 
@@ -303,6 +304,19 @@ const S: Record<string, Structure> = {
 		commune: "69999",
 		communeLabel: "Ancienne-Commune-Fictive",
 		phone: "0199000110",
+	},
+	// A physiotherapy practice whose registry line has no phone: the Ameli directory's, at the
+	// same street address, fills it in (#290).
+	cabinetKine15: {
+		id: "R10999999000011",
+		name: "CABINET DE KINESITHERAPIE DU MOUVEMENT",
+		number: "7",
+		typeCode: "R",
+		typeLabel: "Rue",
+		street: "DE LA REEDUCATION",
+		postcode: "75015",
+		commune: "75115",
+		communeLabel: "Paris 15e  Arrondissement",
 	},
 	entreprise: {
 		id: "R10999999000008",
@@ -515,13 +529,33 @@ export const CASES: Person[] = [
 		profession: "10",
 		activities: [office(S.cabinet15b as Structure, "SM53")],
 	},
-	// Out of scope: a physiotherapist (not imported by default) and a non-health professional (99).
+	// A self-employed physiotherapist (#290), whose practice has no registry phone, and a
+	// salaried one, at the hospital only: not imported at all.
 	{
 		n: 16,
 		civility: "M",
-		last: "HORS-CHAMP",
+		last: "MOUVEMENT",
 		first: "MARC",
 		profession: "70",
+		activities: [office(S.cabinetKine15 as Structure)],
+	},
+	{
+		n: 21,
+		civility: "MME",
+		last: "REEDUC",
+		first: "SARAH",
+		profession: "70",
+		activities: [
+			{ structure: S.hopital13, mode: "S", sector: "SA01", role: "FON-33", genre: "GENR01" },
+		],
+	},
+	// Out of scope: a psychologist (mapped, not imported) and a non-health professional (99).
+	{
+		n: 22,
+		civility: "M",
+		last: "HORS-CHAMP",
+		first: "PAUL",
+		profession: "93",
 		activities: [office(S.cabinet15 as Structure)],
 	},
 	{ n: 17, civility: "MME", last: "AUTRE", first: "NINA", profession: "99", activities: [{}] },
@@ -892,6 +926,8 @@ function ameliRows(): string[] {
 		cv = "true",
 		apcv = "false",
 		company = "",
+		phone = "0199000101",
+		street = "12 RUE DE L EXEMPLE",
 	) =>
 		q([
 			last,
@@ -910,8 +946,8 @@ function ameliRows(): string[] {
 				: type === "2"
 					? "Auxiliaires médicaux"
 					: "Médecins généralistes et spécialistes",
-			"0199000101",
-			"12 RUE DE L EXEMPLE",
+			phone,
+			street,
 			"",
 			"",
 			postcode,
@@ -961,8 +997,25 @@ function ameliRows(): string[] {
 		// Two rows for one person that disagree: ambiguous, nothing is stored.
 		row("MAQUETTE", "LAURA", gp, "1", "75015", "PARIS", "1"),
 		row("MAQUETTE", "LAURA", gp, "1", "75015", "PARIS", "3", "3"),
-		// Physiotherapist: not imported, so the row is not even staged.
-		row("HORS-CHAMP", "MARC", ["26", "Masseur-kinésithérapeute"], "2", "75015", "PARIS", "1"),
+		// Physiotherapist (#290): unique match, and the phone of his practice, which the registry
+		// does not publish, at the same street written another way.
+		row(
+			"MOUVEMENT",
+			"MARC",
+			["26", "Masseur-kinésithérapeute"],
+			"2",
+			"75015",
+			"PARIS",
+			"1",
+			"",
+			"true",
+			"false",
+			"",
+			"0199000116",
+			"7 R DE LA REEDUCATION",
+		),
+		// Pharmacist: not imported, so the row is not even staged.
+		row("HORS-CHAMP", "PAUL", ["50", "Pharmacien"], "4", "75015", "PARIS", "1"),
 		// Nurse: unique match, contracted (Pauline Soignante, Paris 15e).
 		row("SOIGNANTE", "PAULINE", ["24", "Infirmier"], "2", "75015", "PARIS", "1"),
 		// CEDEX postcode: commune not resolvable, no match.

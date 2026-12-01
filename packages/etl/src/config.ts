@@ -3,7 +3,7 @@
  */
 
 import { HZZO_LISTS_PAGE } from "@apercura/core/country";
-import { parseProfessionList } from "@apercura/core/taxonomy";
+import { parseProfessionEnv, parseProfessionList } from "@apercura/core/taxonomy";
 import type { Closure } from "./closures";
 import { DEFAULT_AT_PLACES_URL } from "./sources/at/places";
 import { AT_SOURCE_IDS, type AtSourceId } from "./sources/at/types";
@@ -200,9 +200,14 @@ export function buildFrOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		throw new Error(`--approve needs a run id, got ${approve}`);
 	}
 	const offline = flags.has("offline");
+	const professions = flagString(flags, "professions");
 	return {
 		databaseUrl: resolveDatabaseUrl(env),
-		professions: parseProfessionList(flagString(flags, "professions") ?? env.ETL_PROFESSIONS),
+		// The flag is taken as written; the variable reads the pre-#290 default as today's.
+		professions:
+			professions === null
+				? parseProfessionEnv(env.ETL_PROFESSIONS)
+				: parseProfessionList(professions),
 		department: department?.toUpperCase() ?? null,
 		dryRun: flags.has("dry-run"),
 		approveRunId: approve === null ? null : Number(approve),

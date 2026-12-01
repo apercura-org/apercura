@@ -59,6 +59,8 @@ describe("quoted records (Ameli)", () => {
 						city: "PARIS",
 						optionCode: "3",
 						billingSector: "3",
+						phone: "01 99 00 00 42",
+						street: "12 RUE EXEMPLE",
 					}[key],
 			);
 		expect(ameliRow(row({}), index, 2)).toEqual([
@@ -72,16 +74,40 @@ describe("quoted records (Ameli)", () => {
 			"false",
 			"3",
 			"3",
+			"+33199000042",
+			"12 RUE EXEMPLE",
 		]);
-		// Physiotherapists (26) are not imported; nurses (24) are.
-		expect(ameliRow(row({ specialtyCode: "26" }), index, 3)).toBeNull();
+		// Pharmacists (50) and opticians (64) are not imported; nurses (24) and, since #290,
+		// physiotherapists (26) are.
+		expect(ameliRow(row({ specialtyCode: "50" }), index, 3)).toBeNull();
+		expect(ameliRow(row({ specialtyCode: "64" }), index, 3)).toBeNull();
+		expect(ameliRow(row({ specialtyCode: "26" }), index, 3)?.[3]).toBe("26");
 		expect(
-			ameliRow(row({ specialtyCode: "24", optionCode: "", billingSector: "1" }), index, 3),
-		).toEqual([3, "EXEMPLE", "CAMILLE", "24", "75015", "PARIS", "true", "false", "1", null]);
+			ameliRow(
+				row({ specialtyCode: "24", optionCode: "", billingSector: "1", phone: "", street: "" }),
+				index,
+				3,
+			),
+		).toEqual([
+			3,
+			"EXEMPLE",
+			"CAMILLE",
+			"24",
+			"75015",
+			"PARIS",
+			"true",
+			"false",
+			"1",
+			null,
+			null,
+			null,
+		]);
 		expect(ameliRow(row({ postcode: "DAX" }), index, 4)).toBe("invalid");
 		expect(
-			ameliRow(row({ billingSector: "Secteur 2", optionCode: "OPTAM" }), index, 5)?.slice(8),
+			ameliRow(row({ billingSector: "Secteur 2", optionCode: "OPTAM" }), index, 5)?.slice(8, 10),
 		).toEqual([null, null]);
+		// A number that is not a French one is dropped, the row kept.
+		expect(ameliRow(row({ phone: "12" }), index, 6)?.[10]).toBeNull();
 	});
 });
 

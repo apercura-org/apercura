@@ -218,8 +218,8 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 		await sql.end();
 	});
 
-	it("imports the fixtures, then adds nurses to the scope without tripping the guards", async () => {
-		// A directory imported before nurses were in the default scope.
+	it("imports the fixtures, then adds nurses and physiotherapists to the scope without tripping the guards", async () => {
+		// A directory imported before nurses and physiotherapists were in the default scope.
 		const before = await run(base, { professions: "10,40,50" });
 		expect(before.status).toBe("succeeded");
 		expect(await count("directory.practitioners WHERE status = 'active'")).toBe(215);
@@ -230,14 +230,17 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 		// Nothing compared with the narrower scope, and adding pages is no change to review.
 		expect(outcome.guards.filter((check) => !check.ok)).toEqual([]);
 		expect(outcome.guards.map((check) => check.name)).not.toContain("staging.rows");
-		expect((outcome.stats.readModels as { pages: { inserted: number } }).pages.inserted).toBe(2);
+		// Two nurses and one physiotherapist (#290).
+		expect((outcome.stats.readModels as { pages: { inserted: number } }).pages.inserted).toBe(3);
 		expect(outcome.stats.taxonomy).toMatchObject({
-			outOfScopeLines: { "70": 1 },
-			notLiberalLines: { "60": 2 },
+			// A psychologist is mapped but not imported.
+			outOfScopeLines: { "93": 1 },
+			// A salaried nurse's two lines and a salaried physiotherapist's.
+			notLiberalLines: { "60": 2, "70": 1 },
 		});
-		expect(await count("directory.practitioners WHERE status = 'active'")).toBe(217);
-		expect(await count("directory.practitioners WHERE indexable")).toBe(214);
-		expect(await count("directory.practitioner_pages")).toBe(217);
+		expect(await count("directory.practitioners WHERE status = 'active'")).toBe(218);
+		expect(await count("directory.practitioners WHERE indexable")).toBe(215);
+		expect(await count("directory.practitioner_pages")).toBe(218);
 		// The locum, the registration without activity and the occupational doctor.
 		expect(
 			await count(
@@ -245,7 +248,7 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 			),
 		).toBe(3);
 		expect(await count("directory.landing_pages WHERE indexable")).toBeGreaterThan(0);
-		expect(await count("directory.practitioners WHERE ameli_matched_at IS NOT NULL")).toBe(5);
+		expect(await count("directory.practitioners WHERE ameli_matched_at IS NOT NULL")).toBe(6);
 		expect(await count("directory.sites WHERE geo_source = 'finess'")).toBe(2);
 		expect(await count("directory.sites WHERE slug IS NOT NULL")).toBe(2);
 		expect(await count("directory.invalidation_outbox")).toBeGreaterThan(0);
@@ -302,6 +305,51 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 				`directory.search_docs sd JOIN directory.practitioners p ON p.id = sd.practitioner_id WHERE p.national_id = '${fakeRpps(18)}' AND sd.indexable`,
 			),
 		).toBe(1);
+
+		// Physiotherapists (#290): self-employed activities only, their own listing, Ameli's
+		// agreement; the salaried one is not imported.
+		const [physio] = await sql<
+			{ listing_slug: string; indexable: boolean; billing_sector: string | null }[]
+		>`
+			SELECT listing_slug, indexable, billing_sector FROM directory.practitioners
+			WHERE national_id = ${fakeRpps(16)}
+		`;
+		expect(physio).toEqual({
+			listing_slug: "masseur-kinesitherapeute",
+			indexable: true,
+			billing_sector: "1",
+		});
+		expect(await count(`directory.practitioners WHERE national_id = '${fakeRpps(21)}'`)).toBe(0);
+		expect(
+			await count("directory.landing_pages WHERE listing_slug = 'masseur-kinesitherapeute'"),
+		).toBeGreaterThan(0);
+
+		// The registry publishes no phone for his practice: the page shows Ameli's for him at the
+		// same street ("7 R DE LA REEDUCATION" for "7 Rue de la Rééducation"), with its source.
+		const [page] = await sql<{ site: { phone: string; phoneKind: string; phoneSource: string } }[]>`
+			SELECT pg.payload->'activities'->0->'site' AS site
+			FROM directory.practitioner_pages pg
+			JOIN directory.practitioners p ON p.id = pg.practitioner_id
+			WHERE p.national_id = ${fakeRpps(16)}
+		`;
+		expect(page?.site).toMatchObject({
+			phone: "+33199000116",
+			phoneKind: "direct",
+			phoneSource: "ameli",
+		});
+		// Camille Exemple's Ameli row gives her practice's street too, but the registry publishes
+		// that practice's phone: her page keeps it, without a source of its own.
+		const [registry] = await sql<{ site: Record<string, unknown> }[]>`
+			SELECT pg.payload->'activities'->0->'site' AS site
+			FROM directory.practitioner_pages pg
+			JOIN directory.practitioners p ON p.id = pg.practitioner_id
+			WHERE p.national_id = ${fakeRpps(1)}
+		`;
+		expect(registry?.site.phone).toBe("+33199000101");
+		expect(registry?.site).not.toHaveProperty("phoneSource");
+		expect((outcome.stats.ameli as { phones: { byProfession: unknown } }).phones).toMatchObject({
+			byProfession: { "70": { practitioners: 1, registry: 0, ameliOnly: 1 } },
+		});
 	});
 
 	it("skips unchanged sources, and a forced rerun changes nothing", async () => {
@@ -343,7 +391,7 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 			outcome.guards.find((check) => check.name === "personneActivite.final_newline")?.ok,
 		).toBe(false);
 		expect(await count("directory.practitioner_pages")).toBe(pages);
-		expect(await count("directory.practitioners WHERE status = 'active'")).toBe(217);
+		expect(await count("directory.practitioners WHERE status = 'active'")).toBe(218);
 	});
 
 	it("removes a practitioner after two consecutive runs without them", async () => {

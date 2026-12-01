@@ -131,6 +131,12 @@ const ISCO_CATEGORIES: Readonly<Record<string, string>> = {
 	"50": "2222",
 	"60": "2221",
 	"69": "2221",
+	// #290: physiotherapists; health professionals not elsewhere classified (podiatrists);
+	// audiologists and speech therapists; optometrists and ophthalmic opticians (orthoptists).
+	"70": "2264",
+	"80": "2269",
+	"91": "2266",
+	"92": "2267",
 };
 
 /** The ISCO-08 unit group of a profession as a `CategoryCode` naming its code set. */
@@ -918,7 +924,8 @@ export function practitionerNodes(input: PractitionerInput): Thing[] {
 			hasOccupation: {
 				"@type": "Occupation",
 				name: input.occupation,
-				// ISCO-08 2222: midwifery professionals; 2221: nursing professionals.
+				// ISCO-08 2222: midwifery professionals; 2221: nursing professionals; 2264, 2269, 2266,
+				// 2267: the paramedical professions (`ISCO_CATEGORIES`).
 				occupationalCategory: iscoCategory(input.professionCode),
 			},
 			address: localBusiness.address,

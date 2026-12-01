@@ -25,10 +25,14 @@ import type {
 } from "./types";
 
 /**
- * Profession codes imported by default: physicians, dental surgeons, midwives
- * and nurses (self-employed practice only, see `activityInScope`).
+ * Profession codes imported by default: physicians, dental surgeons and midwives,
+ * then, for their self-employed practice only (see `activityInScope`), nurses,
+ * physiotherapists, chiropodists, speech therapists and orthoptists (#290): the
+ * health professions of the public health code that patients see directly and
+ * the Assurance Maladie contracts with. The other registered professions stay
+ * mapped but opt-in (docs/data-import.md, "Professions").
  */
-export const FR_DEFAULT_PROFESSIONS = ["10", "40", "50", "60"] as const;
+export const FR_DEFAULT_PROFESSIONS = ["10", "40", "50", "60", "70", "80", "91", "92"] as const;
 
 /**
  * Code 99 ("autre") is never imported: those people are not health professionals.
@@ -57,19 +61,22 @@ export const FR_PROFESSIONS: Readonly<Record<string, ProfessionEntry>> = {
 	// own listing would only split the nurse listings); a run counts its lines in
 	// `stats.taxonomy.outOfScopeLines`.
 	"69": { slug: "infirmier-psychiatrique", enabled: false, liberalOnly: true },
-	"70": { slug: "masseur-kinesitherapeute", enabled: false },
+	// Physiotherapists, chiropodists, speech therapists and orthoptists (#290): self-employed
+	// practice only, as nurses. Their salaried activities (hospitals, rehabilitation centres,
+	// care homes) are not booked by patients.
+	"70": { slug: "masseur-kinesitherapeute", enabled: true, liberalOnly: true },
 	"71": { slug: "osteopathe", enabled: false },
 	"72": { slug: "psychotherapeute", enabled: false },
 	"73": { slug: "chiropracteur", enabled: false },
-	"80": { slug: "pedicure-podologue", enabled: false },
+	"80": { slug: "pedicure-podologue", enabled: true, liberalOnly: true },
 	"81": { slug: "orthoprothesiste", enabled: false },
 	"82": { slug: "podo-orthesiste", enabled: false },
 	"83": { slug: "orthopediste-orthesiste", enabled: false },
 	"84": { slug: "oculariste", enabled: false },
 	"85": { slug: "epithesiste", enabled: false },
 	"86": { slug: "technicien-de-laboratoire-medical", enabled: false },
-	"91": { slug: "orthophoniste", enabled: false },
-	"92": { slug: "orthoptiste", enabled: false },
+	"91": { slug: "orthophoniste", enabled: true, liberalOnly: true },
+	"92": { slug: "orthoptiste", enabled: true, liberalOnly: true },
 	"93": { slug: "psychologue", enabled: false },
 	"94": { slug: "ergotherapeute", enabled: false },
 	"95": { slug: "dieteticien", enabled: false },
@@ -480,8 +487,9 @@ export const FR_LIBERAL_MODE = "L";
 
 /**
  * True when an activity line of this profession is imported: always, except
- * for the professions imported for their self-employed practice only (nurses),
- * whose salaried and voluntary activities are left out.
+ * for the professions imported for their self-employed practice only (nurses,
+ * physiotherapists, chiropodists, speech therapists, orthoptists), whose
+ * salaried and voluntary activities are left out.
  */
 export function activityInScope(
 	professionCode: string,
@@ -567,7 +575,8 @@ export function professionOfListingSlug(slug: string): string | undefined {
  * Throws on unknown codes and on excluded ones (99).
  */
 export function parseProfessionList(value: string | undefined): string[] {
-	const codes = (value ?? FR_DEFAULT_PROFESSIONS.join(","))
+	// Unset or blank (`ETL_PROFESSIONS=` in an environment file): the default list.
+	const codes = (value?.trim() ? value : FR_DEFAULT_PROFESSIONS.join(","))
 		.split(",")
 		.map((code) => code.trim())
 		.filter(Boolean);
@@ -586,14 +595,35 @@ export function parseProfessionList(value: string | undefined): string[] {
 }
 
 /**
+ * The default list before #290. The environment templates (`.env.example`,
+ * `docker/.env.selfhost.example`) wrote it out, and deployments copied it as is into their
+ * variables, where it meant "the default" rather than a choice.
+ */
+export const FR_LEGACY_DEFAULT_PROFESSIONS = ["10", "40", "50", "60"] as const;
+
+/**
+ * `ETL_PROFESSIONS`: as `parseProfessionList`, except that the pre-#290 default
+ * (`FR_LEGACY_DEFAULT_PROFESSIONS`, in any order) reads as today's default, so a deployment
+ * that copied the old template imports the professions added since without a manual step.
+ * To import exactly those four, pass `--professions 10,40,50,60` (`ETL_SCHEDULE_ARGS`).
+ */
+export function parseProfessionEnv(value: string | undefined): string[] {
+	const codes = parseProfessionList(value);
+	return codes.join(",") === FR_LEGACY_DEFAULT_PROFESSIONS.join(",")
+		? parseProfessionList(undefined)
+		: codes;
+}
+
+/**
  * Ameli (Cnam) specialty codes mapped to the listing slugs they are compatible
  * with, used to check that an Ameli row and an RPPS practitioner have the same
  * kind of practice. The first slug is the natural one; the others cover known
  * overlaps (a specialist dentist billing as a dentist, a doctor without a
  * recorded specialty billing as a general practitioner…). The loader keeps
  * only the rows of these codes, so codes of professions that are not imported
- * (physiotherapists, pharmacies, labs…) are absent on purpose. Nurses (`24`)
- * are listed under every nurse slug: Ameli has one code for all of them.
+ * (pharmacies, labs, opticians…) are absent on purpose. Nurses (`24`) are
+ * listed under every nurse slug: Ameli has one code for all of them; advanced
+ * practice nurses also have their own (`86`).
  */
 export const FR_AMELI_SPECIALTY_SLUGS: Readonly<Record<string, readonly string[]>> = {
 	"01": ["medecin-generaliste", "medecin"],
@@ -627,6 +657,10 @@ export const FR_AMELI_SPECIALTY_SLUGS: Readonly<Record<string, readonly string[]
 		"infirmier-anesthesiste",
 		"infirmier-psychiatrique",
 	],
+	"26": ["masseur-kinesitherapeute"],
+	"27": ["pedicure-podologue"],
+	"28": ["orthophoniste"],
+	"29": ["orthoptiste"],
 	"31": ["medecin-reeducateur"],
 	"32": ["neurologue"],
 	"33": ["psychiatre"],
@@ -663,6 +697,7 @@ export const FR_AMELI_SPECIALTY_SLUGS: Readonly<Record<string, readonly string[]
 	"83": ["urgentiste"],
 	"84": ["medecin-vasculaire"],
 	"85": ["allergologue"],
+	"86": ["infirmier-en-pratique-avancee", "infirmier"],
 };
 
 /** True when an Ameli specialty code may describe a practitioner with this listing slug. */

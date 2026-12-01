@@ -198,20 +198,25 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["Zahnaerztin", listing("chirurgien-dentiste")],
 		["médico de cabecera", listing("medecin-generaliste")],
 		["medico di base", listing("medecin-generaliste")],
-		// Professions France maps but does not import yet.
-		["kinésithérapeute", UNLISTED],
-		["kiné", UNLISTED],
-		["kinesitherapie", UNLISTED],
+		// The paramedical professions France imports since #290, in everyday words too.
+		["kinésithérapeute", listing("masseur-kinesitherapeute")],
+		["kiné", listing("masseur-kinesitherapeute")],
+		["kine", listing("masseur-kinesitherapeute")],
+		["kinesitherapie", listing("masseur-kinesitherapeute")],
+		["physio", listing("masseur-kinesitherapeute")],
+		["physiotherapist", listing("masseur-kinesitherapeute")],
+		["Physiotherapeut", listing("masseur-kinesitherapeute")],
+		["fisioterapeuta", listing("masseur-kinesitherapeute")],
+		["orthophoniste", listing("orthophoniste")],
+		["podologue", listing("pedicure-podologue")],
+		["pédicure-podologue", listing("pedicure-podologue")],
+		["Orthoptiste", listing("orthoptiste")],
+		// Professions France maps but does not import.
 		["pharmacie", UNLISTED],
 		["pharmacien", UNLISTED],
 		["Pharmacienne", UNLISTED],
 		["psychologue", UNLISTED],
-		["orthophoniste", UNLISTED],
-		["podologue", UNLISTED],
-		["pédicure-podologue", UNLISTED],
 		["ostéopathe", UNLISTED],
-		["Orthoptiste", UNLISTED],
-		["physiotherapist", UNLISTED],
 	],
 	AT: [
 		["Hausarzt", listing("allgemeinmedizin")],
@@ -809,13 +814,18 @@ describe("the suggestions of “Qui ?”", () => {
 		expect(slugs("obiteljski lij", "hr-HR")).toEqual(["obiteljska-medicina"]);
 		expect(slugs("médecin trait", "fr")).toEqual(["medecin-generaliste"]);
 		expect(slugs("dentist", "en")).toContain("chirurgien-dentiste");
+		// #290: physiotherapists, chiropodists and speech therapists are listed in France.
+		expect(slugs("kiné", "fr")).toEqual(["masseur-kinesitherapeute"]);
+		expect(slugs("physio", "en")).toEqual(["masseur-kinesitherapeute"]);
+		expect(slugs("podolog", "fr")).toEqual(["pedicure-podologue"]);
+		expect(slugs("orthophon", "fr")).toEqual(["orthophoniste"]);
 		expect(slugs("φαρμακ", "el-CY")).toEqual(["farmakeia"]);
 		expect(slugs("Κέντρο Υγ", "el-CY")).toEqual(["kentra-ygeias"]);
 		expect(slugs("νοσοκ", "el-CY")).toEqual(["nosokomeia"]);
 	});
 
 	it("never offer care the market does not list", () => {
-		expect(slugs("kiné", "fr")).toEqual([]);
+		expect(slugs("psycholog", "fr")).toEqual([]);
 		expect(slugs("pharmacie", "fr")).toEqual([]);
 		expect(slugs("Apotheke", "de-AT")).toEqual([]);
 		expect(slugs("optician", "en-GB")).toEqual([]);

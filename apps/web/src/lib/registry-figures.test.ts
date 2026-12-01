@@ -9,15 +9,16 @@ describe("register figures", () => {
 			.map(([code]) => code);
 		// Enabling a profession must give it a line on the home page.
 		expect(Object.keys(FIGURE_PROFESSIONS).sort()).toEqual(enabled.sort());
-		expect(countedProfessions()).toEqual(["10", "40", "50", "60"]);
+		expect(countedProfessions()).toEqual(["10", "40", "50", "60", "70", "80", "91", "92"]);
 	});
 
-	it("print the professions in order, with nurses, and sum the addresses", () => {
+	it("print the professions in order, with nurses and physiotherapists, their total and the addresses", () => {
 		const figures = shapeRegistryFigures(
 			[
 				{ professionCode: "60", practitioners: 7, withAddress: 6 },
 				{ professionCode: "10", practitioners: 120, withAddress: 100 },
 				{ professionCode: "50", practitioners: 4, withAddress: 4 },
+				{ professionCode: "70", practitioners: 9, withAddress: 8 },
 				// Not counted on the home page (not enabled).
 				{ professionCode: "21", practitioners: 99, withAddress: 99 },
 			],
@@ -29,10 +30,27 @@ describe("register figures", () => {
 				{ key: "dentists", count: 0 },
 				{ key: "midwives", count: 4 },
 				{ key: "nurses", count: 7 },
+				{ key: "physiotherapists", count: 9 },
+				{ key: "chiropodists", count: 0 },
+				{ key: "speechTherapists", count: 0 },
+				{ key: "orthoptists", count: 0 },
 			],
-			withAddress: 110,
+			total: 140,
+			withAddress: 118,
 			importedAt: "2026-11-25",
 		});
+	});
+
+	it("count a total that is the sum of the professions, of which the addresses are a share (#290)", () => {
+		const figures = shapeRegistryFigures(
+			[
+				{ professionCode: "10", practitioners: 216_218, withAddress: 214_000 },
+				{ professionCode: "40", practitioners: 48_931, withAddress: 48_900 },
+			],
+			"2026-11-25",
+		);
+		expect(figures?.total).toBe(216_218 + 48_931);
+		expect(figures?.withAddress).toBeLessThanOrEqual(figures?.total ?? 0);
 	});
 
 	it("reads counts that the database returns as strings (bigint)", () => {
@@ -47,6 +65,7 @@ describe("register figures", () => {
 			"2026-11-25",
 		);
 		expect(figures?.professions[0]).toEqual({ key: "doctors", count: 12 });
+		expect(figures?.total).toBe(12);
 		expect(figures?.withAddress).toBe(3);
 	});
 

@@ -2,7 +2,10 @@
  * Annuaire santé Ameli (Cnam): `;`-separated CSV, UTF-8 with BOM, quoted
  * fields. It has no RPPS, so rows are matched to practitioners strictly in SQL
  * (normalized names + same commune + compatible specialty, unique 1:1 only).
+ * Its phone and street line serve one purpose: the phone of a practice the
+ * registry publishes none for, at the same street address (#290).
  */
+import { toE164Fr } from "@apercura/core";
 import { FR_AMELI_SPECIALTY_SLUGS } from "@apercura/core/taxonomy";
 import { type CopyValue, openCopy } from "../../lib/copy";
 import type { Sql } from "../../lib/db";
@@ -19,6 +22,8 @@ export const AMELI_COLUMNS = {
 	city: "coordonnees_ville",
 	optionCode: "option_tarifaire_code",
 	billingSector: "secteur_conventionnel_code",
+	phone: "coordonnees_num_tel",
+	street: "coordonnees_voie",
 } as const;
 
 export const STG_AMELI_COLUMNS = [
@@ -32,6 +37,8 @@ export const STG_AMELI_COLUMNS = [
 	"apcv",
 	"billing_sector",
 	"option_code",
+	"phone",
+	"street",
 ] as const;
 
 type Index = Record<keyof typeof AMELI_COLUMNS, number>;
@@ -61,6 +68,8 @@ export function ameliRow(
 		nullIfEmpty(fields[index.apcv]),
 		billingSector && /^[0-3]$/.test(billingSector) ? billingSector : null,
 		optionCode && /^[34]$/.test(optionCode) ? optionCode : null,
+		toE164Fr(fields[index.phone]),
+		nullIfEmpty(fields[index.street]),
 	];
 }
 

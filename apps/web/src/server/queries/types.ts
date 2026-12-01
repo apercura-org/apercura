@@ -21,6 +21,12 @@ export type SitePayload = {
 	phone: string | null;
 	/** `direct`, or `switchboard` for a number shared by many practitioners. */
 	phoneKind: string | null;
+	/**
+	 * France (migration 0045, #290): `ameli` when `phone` is not the registry's (it publishes none
+	 * for the site) but the one the Ameli directory gives for this practitioner at this address.
+	 * Absent for a registry phone.
+	 */
+	phoneSource?: "ameli";
 	finessEt: string | null;
 	establishmentName: string | null;
 	establishmentSlug: string | null;

@@ -1,9 +1,9 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "Das offene Verzeichnis und das kostenlose Buchungstool für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegekräfte in Frankreich.",
+		"description": "Offenes Verzeichnis und kostenloses Buchungstool für Ärzte, Zahnärzte, Hebammen, Pflegekräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten.",
 		"proTitle": "Ihre Seite existiert bereits · Apercura",
-		"proDescription": "Sachliche Seiten für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegekräfte, die das Register einem Behandlungsort in Frankreich zuordnet.",
+		"proDescription": "Sachliche Seiten für Ärzte, Zahnärzte, Hebammen und freiberufliche Gesundheitsfachberufe, die das Register einem Behandlungsort in Frankreich zuordnet.",
 		"searchTitle": "Suche · Apercura",
 		"galleryTitle": "Komponentengalerie · Apercura",
 		"homeTitle": "Apercura · Das offene Verzeichnis der Gesundheitsfachkräfte"
@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Finden Sie eine Gesundheitsfachkraft in Frankreich",
-		"hook": "Alle Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegekräfte, die das Register einem Behandlungsort zuordnet, haben bereits eine eigene Seite.",
+		"hook": "Alle Ärzte, Zahnärzte und Hebammen sowie alle freiberuflichen Pflegekräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten, die das Register einem Behandlungsort zuordnet, haben bereits eine eigene Seite.",
 		"figure": "{count, plural, one {# Eintrag, kostenlos für alle.} other {# Einträge, kostenlos für alle.}}",
 		"quickAccess": "Schnellzugriff",
 		"specimen": {
@@ -164,7 +164,12 @@
 			"dentists": "Zahnärzte",
 			"midwives": "Hebammen",
 			"nurses": "Freiberufliche Pflegekräfte",
-			"withAddress": "Mit öffentlicher Praxisadresse",
+			"physiotherapists": "Freiberufliche Physiotherapeuten",
+			"chiropodists": "Freiberufliche Podologen",
+			"speechTherapists": "Freiberufliche Logopäden",
+			"orthoptists": "Freiberufliche Orthoptisten",
+			"total": "Seiten insgesamt",
+			"withAddress": "Davon mit öffentlicher Praxisadresse",
 			"count": "{count, number}",
 			"sourceLabel": "Quelle",
 			"sourceName": "Annuaire Santé, Agence du numérique en santé",
@@ -175,7 +180,7 @@
 			"body": "Ihre Seite existiert bereits. Die Beanspruchung ist kostenlos.",
 			"cta": "Meine Seite finden"
 		},
-		"tagline": "Das offene Verzeichnis und das kostenlose Buchungstool für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegekräfte in Frankreich.",
+		"tagline": "Das offene Verzeichnis und das kostenlose Buchungstool für Ärzte, Zahnärzte und Hebammen sowie freiberufliche Pflegekräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten in Frankreich.",
 		"status": "In Arbeit.",
 		"market": {
 			"listingsHeading": "Nach Fachgebiet",
@@ -214,7 +219,7 @@
 	},
 	"ProPage": {
 		"title": "Ihre Seite existiert bereits.",
-		"lead": "Apercura veröffentlicht sachliche Seiten für alle Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegekräfte, die das nationale Register einem Behandlungsort in Frankreich zuordnet, erstellt aus öffentlichen Daten. Finden Sie Ihre Seite, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
+		"lead": "Apercura veröffentlicht sachliche Seiten für alle Ärzte, Zahnärzte und Hebammen sowie alle freiberuflichen Pflegekräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten, die das nationale Register einem Behandlungsort in Frankreich zuordnet, erstellt aus öffentlichen Daten. Finden Sie Ihre Seite, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
 		"search": {
 			"label": "Ihre Seite finden",
 			"field": "Name oder RPPS-Nummer",
@@ -271,7 +276,7 @@
 		"unknownPlaceSuggest": "Meinten Sie einen dieser Orte?",
 		"unknownPlaceBody": "Schreibweise prüfen oder eine Postleitzahl eingeben.",
 		"unlistedTitle": "„{who}“ ist noch nicht im Verzeichnis",
-		"unlistedBody": "Für Frankreich enthält das Verzeichnis vorerst Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Hebammen sowie selbstständige Pflegefachkräfte. Suchen Sie stattdessen nach einem Namen oder durchsuchen Sie das Verzeichnis.",
+		"unlistedBody": "Für Frankreich enthält das Verzeichnis vorerst Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Hebammen sowie selbstständige Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten. Suchen Sie stattdessen nach einem Namen oder durchsuchen Sie das Verzeichnis.",
 		"regionalGapTitle": "{area}: noch nicht abgedeckt",
 		"regionalGapBody": "{listing}: Die offenen Listen, aus denen das Verzeichnis entsteht, decken vorerst nur {areas} ab. Suchen Sie einen Ort dort, oder sehen Sie sich alle abgedeckten Gebiete an.",
 		"regionalGapBodyMany": "{listing}: Die offenen Listen, aus denen das Verzeichnis entsteht, decken vorerst nur einen Teil der Gebiete ab (insgesamt {count}), dieses noch nicht. Sehen Sie sich alle abgedeckten Gebiete an.",
@@ -663,6 +668,7 @@
 			"source": "Annuaire santé, Assurance Maladie",
 			"sourceOwner": "Die Gesundheitsfachkraft"
 		},
+		"phoneSource": "Telefon: Gesundheitsverzeichnis der Assurance Maladie, da das Register keine Nummer nennt",
 		"claim": {
 			"heading": "Sind Sie das?",
 			"line": "<link>Diese Seite beanspruchen</link>, kostenlos.",
@@ -807,14 +813,14 @@
 	},
 	"AboutPage": {
 		"metaTitle": "Über uns · Apercura",
-		"metaDescription": "Kostenlose, sachliche Seiten für Ärzte, Zahnärzte, Hebammen und freiberufliche Pflegefachkräfte an einem Behandlungsort in Frankreich, aus offenen Daten.",
+		"metaDescription": "Kostenlose, sachliche Seiten für Ärzte, Zahnärzte, Hebammen und freiberufliche Gesundheitsfachberufe in Frankreich, aus offenen Daten.",
 		"title": "Über Apercura",
-		"lead": "Ein offenes Verzeichnis der Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegefachkräfte in Frankreich und ein kostenloses Buchungstool für alle, die eines möchten.",
+		"lead": "Ein offenes Verzeichnis der Ärzte, Zahnärzte und Hebammen sowie der freiberuflichen Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten in Frankreich und ein kostenloses Buchungstool für alle, die eines möchten.",
 		"sections": {
 			"what": {
 				"heading": "Was Apercura macht",
 				"body": [
-					"Apercura veröffentlicht eine Seite für alle Ärzte, Zahnärzte, Hebammen und freiberuflichen Pflegefachkräfte, die das nationale Register der Gesundheitsberufe einer Praxis, einem Gesundheitszentrum oder einem Krankenhaus zuordnet, erstellt aus diesem Register und weiteren öffentlichen offenen Daten. Die Datenseite nennt, wer keine Seite hat.",
+					"Apercura veröffentlicht eine Seite für alle Ärzte, Zahnärzte und Hebammen sowie alle freiberuflichen Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten, die das nationale Register der Gesundheitsberufe einer Praxis, einem Gesundheitszentrum oder einem Krankenhaus zuordnet, erstellt aus diesem Register und weiteren öffentlichen offenen Daten. Die Datenseite nennt, wer keine Seite hat.",
 					"Patienten finden jede Gesundheitsfachkraft, nicht nur diejenigen, die eine Plattform bezahlen. Gesundheitsfachkräfte können ihre Seite kostenlos beanspruchen, prüfen und vervollständigen. Die kostenlose Online-Terminbuchung ohne Patientenkonto wird später geöffnet."
 				]
 			},
@@ -1105,7 +1111,7 @@
 			"practitioners": {
 				"heading": "Verzeichnis: Daten über Gesundheitsfachkräfte",
 				"body": [
-					"Daten: Name, Vorname, Anrede, RPPS-Nummer, Beruf, Fachgebiete und Fachkenntnisse, Orte und Formen der Berufsausübung, veröffentlichte Telefonnummern, Sektor der Vertragsbindung mit der Krankenversicherung (secteur de conventionnement), OPTAM-Teilnahme und Akzeptanz der Carte Vitale. Eine Gesundheitsfachkraft, die ihre Seite beansprucht, kann dort ihre Sprechzeiten, ihre Honorare, ihre Sprachen, ein Foto und eine Vorstellung ergänzen.",
+					"Daten: Name, Vorname, Anrede, RPPS-Nummer, Beruf, Fachgebiete und Fachkenntnisse, Orte und Formen der Berufsausübung, veröffentlichte Telefonnummern (aus dem Register oder, wenn es keine nennt, für dieselbe Fachkraft an derselben Adresse aus dem Verzeichnis der Assurance Maladie), Sektor der Vertragsbindung mit der Krankenversicherung (secteur de conventionnement), OPTAM-Teilnahme und Akzeptanz der Carte Vitale. Eine Gesundheitsfachkraft, die ihre Seite beansprucht, kann dort ihre Sprechzeiten, ihre Honorare, ihre Sprachen, ein Foto und eine Vorstellung ergänzen.",
 					"Quellen: das Annuaire Santé der Agence du numérique en santé, das FINESS-Verzeichnis und das Verzeichnis der Assurance Maladie, weiterverwendet unter der Licence Ouverte 2.0 und jede Woche aktualisiert.",
 					"Zweck: der Öffentlichkeit ermöglichen, eine Gesundheitsfachkraft, ihre Praxisorte und die Art, sie zu erreichen, zu finden. Rechtsgrundlage: das berechtigte Interesse, die Öffentlichkeit auf Grundlage öffentlicher Daten zu informieren (Artikel 6 Abs. 1 lit. f DSGVO).",
 					"Speicherdauer: solange die Gesundheitsfachkraft in den öffentlichen Registern geführt wird. Eine nicht beanspruchte Seite verschwindet nach zwei wöchentlichen Aktualisierungen, in denen die Gesundheitsfachkraft nicht mehr im Register steht; eine nach einem Widerspruch entfernte Seite wird sofort gelöscht und nie wieder veröffentlicht: Aufbewahrt wird nur ein Vermerk über die Entfernung (die RPPS-Nummer, das Land, der Grund, wer ihn erfasst hat und wann).",
@@ -1780,7 +1786,7 @@
 	},
 	"Directory": {
 		"metaTitle": "Verzeichnis der Gesundheitsfachkräfte nach Ort · Apercura",
-		"metaDescription": "Alle Départements Frankreichs mit ihren Gesundheitsfachkräften, aus dem nationalen Register: Ärzte, Zahnärzte, Hebammen und Pflegefachkräfte.",
+		"metaDescription": "Alle Départements Frankreichs mit ihren Gesundheitsfachkräften aus dem nationalen Register: Ärzte, Zahnärzte, Hebammen, Pflegekräfte, Physiotherapeuten…",
 		"title": "Verzeichnis nach Ort",
 		"lead": "{count, plural, one {# Gesundheitsfachkraft mit Praxisort, nach Département.} other {# Gesundheitsfachkräfte mit Praxisort, nach Département.}}",
 		"otherRegion": "Weitere Orte",

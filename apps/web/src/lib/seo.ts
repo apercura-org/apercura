@@ -78,6 +78,9 @@ export function ogImageOf(professionCode: string): OgImage {
 	if (professionCode === "40") return "chirurgien-dentiste";
 	if (professionCode === "50") return "sage-femme";
 	if (professionCode === "60" || professionCode === "69") return "infirmier";
+	// Physiotherapists, chiropodists, speech therapists and orthoptists (#290): the directory's
+	// image, never a doctor's.
+	if (["70", "80", "91", "92"].includes(professionCode)) return "annuaire";
 	return "medecin";
 }
 

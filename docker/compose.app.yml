@@ -145,7 +145,8 @@ x-etl-env: &etl-env
   DATABASE_URL_ETL: postgres://apercura_etl:${APERCURA_ETL_DB_PASSWORD:?set APERCURA_ETL_DB_PASSWORD}@${APERCURA_DB_HOST:-postgres}:${APERCURA_DB_PORT:-5432}/${APERCURA_DB_NAME:-apercura}
   # Where the import sends its cache tags, inside the stack's network.
   INTERNAL_APP_URL: ${INTERNAL_APP_URL:-http://app:3000}
-  ETL_PROFESSIONS: ${ETL_PROFESSIONS:-10,40,50,60}
+  # Empty: the default list of the code (`FR_DEFAULT_PROFESSIONS`, docs/data-import.md#professions).
+  ETL_PROFESSIONS: ${ETL_PROFESSIONS:-}
 
 services:
   # Waits for the database, applies pending migrations, then the roles' passwords below (LOGIN

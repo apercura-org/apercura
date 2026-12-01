@@ -135,13 +135,16 @@ test("a misspelt specialty redirects (307) to its listing page, and is suggested
 test("a profession France does not list yet says so instead of an empty name search", async ({
 	page,
 }) => {
-	await page.goto(`/fr/recherche?quoi=${encodeURIComponent("kinésithérapeute")}&ou=Paris`);
+	await page.goto(`/fr/recherche?quoi=${encodeURIComponent("ostéopathe")}&ou=Paris`);
 	await expect(
-		page.getByRole("heading", { name: "« kinésithérapeute » n’est pas encore dans l’annuaire" }),
+		page.getByRole("heading", { name: "« ostéopathe » n’est pas encore dans l’annuaire" }),
 	).toBeVisible();
 	await expect(
 		page.getByRole("heading", { name: "Aucun professionnel ne correspond" }),
 	).toHaveCount(0);
+	// Physiotherapists are listed since #290.
+	await page.goto(`/fr/recherche?quoi=${encodeURIComponent("kinésithérapeute")}`);
+	await expect(page.getByRole("heading", { name: /pas encore dans l’annuaire/ })).toHaveCount(0);
 	await page.goto("/fr-en/search?quoi=pharmacy");
 	await expect(
 		page.getByRole("heading", { name: "“pharmacy” is not in the directory yet" }),
@@ -289,12 +292,28 @@ test.describe("suggestions lead straight to a page (#209)", () => {
 		expect(await axeViolations(page)).toEqual([]);
 	});
 
-	test("“kine” in Lyon names care France does not list, never look-alike names", async ({
+	test("“kine” suggests the physiotherapists and goes to their hub, never look-alike names (#290)", async ({
 		page,
 	}) => {
-		await page.goto("/fr/recherche?quoi=kine&ou=lyon");
+		await page.goto("/fr");
+		await searchField(page, "quoi").pressSequentially("kine");
+		const specialties = page.getByRole("group", { name: "Spécialités" });
 		await expect(
-			page.getByRole("heading", { name: "« kine » n’est pas encore dans l’annuaire" }),
+			specialties.getByRole("option", { name: "Masseur-kinésithérapeute" }),
+		).toBeVisible();
+		// The text names care, so no practitioner is suggested by a name that looks like it.
+		await expect(page.getByRole("group", { name: "Professionnels" })).toHaveCount(0);
+		await page.keyboard.press("ArrowDown");
+		await page.keyboard.press("Enter");
+		await expect(page).toHaveURL(/\/fr\/masseur-kinesitherapeute$/);
+	});
+
+	test("“osteo” in Lyon names care France does not list, never look-alike names", async ({
+		page,
+	}) => {
+		await page.goto("/fr/recherche?quoi=osteo&ou=lyon");
+		await expect(
+			page.getByRole("heading", { name: "« osteo » n’est pas encore dans l’annuaire" }),
 		).toBeVisible();
 		await expect(page.getByRole("list", { name: "Résultats" })).toHaveCount(0);
 		await expect(
@@ -302,7 +321,7 @@ test.describe("suggestions lead straight to a page (#209)", () => {
 		).toBeVisible();
 		// Nor in the suggestions: the text names care, so no practitioner is suggested by name.
 		await searchField(page, "quoi").fill("");
-		await searchField(page, "quoi").pressSequentially("kine");
+		await searchField(page, "quoi").pressSequentially("osteo");
 		await expect(page.getByText("Aucune suggestion.", { exact: false })).toBeVisible();
 		await expect(page.getByRole("group", { name: "Professionnels" })).toHaveCount(0);
 	});

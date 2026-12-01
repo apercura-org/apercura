@@ -979,6 +979,8 @@ export async function matchAmeli(tx: TransactionSql) {
 			(a.apcv = 'true') AS apcv,
 			a.billing_sector,
 			CASE a.option_code WHEN '3' THEN 'optam' WHEN '4' THEN 'optam_aco' END AS optam,
+			a.phone,
+			directory.street_match_key(a.street) AS street_key,
 			NULL::integer AS place_id
 		FROM directory.stg_ameli a
 	`;
@@ -1067,6 +1069,33 @@ export async function matchAmeli(tx: TransactionSql) {
 		WHERE p.country = 'FR' AND p.ameli_matched_at IS NOT NULL
 			AND NOT EXISTS (SELECT 1 FROM ameli_matches m WHERE m.practitioner_id = p.id)
 	`;
+	const phones = await matchAmeliPhones(tx);
+	// Practitioners without any site that Ameli lists at a practice (docs/data-import.md, "No
+	// address from Ameli"): counted only, for the register's keeper.
+	const [{ without_structure: withoutStructure } = { without_structure: 0 }] = await tx<
+		{ without_structure: number }[]
+	>`
+		WITH keyed AS (
+			SELECT p.id, directory.match_key(p.last_name_source) AS last_key,
+				directory.match_key(p.first_name_source) AS first_key, p.listing_slug,
+				EXISTS (
+					SELECT 1 FROM directory.activities a
+					WHERE a.practitioner_id = p.id AND a.removed_at IS NULL AND a.site_id IS NOT NULL
+				) AS placed
+			FROM directory.practitioners p
+			WHERE p.country = 'FR' AND p.status = 'active' AND p.listing_slug IS NOT NULL
+		),
+		counted AS (
+			SELECT k.*, count(*) OVER (PARTITION BY k.last_key, k.first_key, k.listing_slug) AS namesakes
+			FROM keyed k
+		)
+		SELECT count(DISTINCT c.id)::integer AS without_structure
+		FROM counted c
+		JOIN run_ameli ra ON ra.last_key = c.last_key AND ra.first_key = c.first_key
+		JOIN directory.taxonomy_ameli_specialties t
+			ON t.ameli_code = ra.specialty_code AND t.listing_slug = c.listing_slug
+		WHERE NOT c.placed AND c.namesakes = 1
+	`;
 	const [counts] = await tx<{ resolved: number; groups: number; matched: number }[]>`
 		SELECT (SELECT count(*) FROM run_ameli WHERE place_id IS NOT NULL)::integer AS resolved,
 			(SELECT count(*) FROM ameli_groups)::integer AS groups,
@@ -1079,7 +1108,90 @@ export async function matchAmeli(tx: TransactionSql) {
 		matched: counts?.matched ?? 0,
 		updated: updated.count,
 		cleared: cleared.count,
+		phones,
+		withoutStructure,
 		skipped: false,
+	};
+}
+
+/**
+ * The Ameli phone of a matched practitioner at each of their registry places (#290): a row of
+ * a group the practitioner matched (same names, commune and compatible specialty, unique 1:1)
+ * whose street line gives the site's street key (`directory.street_match_key`, the registry's
+ * line or the BAN's). An activity whose rows give different numbers gets none. Stored on the
+ * activity (`ameli_phone`); a page shows it only where the site has no registry phone
+ * (`practitioner_page_rows`). Every number no longer matched is cleared. Returns the activities
+ * holding one, and per profession those whose page shows it, against those of all the
+ * profession's imported activities at a place that show a phone at all.
+ */
+export async function matchAmeliPhones(tx: TransactionSql) {
+	await tx`
+		CREATE TEMP TABLE ameli_phones ON COMMIT DROP AS
+		SELECT a.id AS activity_id, min(ra.phone) AS phone
+		FROM ameli_matches m
+		JOIN ameli_candidates c ON c.practitioner_id = m.practitioner_id
+		JOIN ameli_groups g ON g.group_id = c.group_id
+		JOIN run_ameli ra ON ra.last_key = g.last_key AND ra.first_key = g.first_key
+			AND ra.place_id = g.place_id AND ra.specialty_code = g.specialty_code
+		JOIN directory.activities a ON a.practitioner_id = m.practitioner_id
+			AND a.removed_at IS NULL AND a.source = 'ans'
+		JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL AND s.place_id = g.place_id
+		WHERE ra.phone IS NOT NULL AND ra.street_key IS NOT NULL
+			AND (ra.street_key = directory.street_match_key(s.address_line)
+				OR ra.street_key = directory.street_match_key(s.geo_address_line))
+		GROUP BY a.id
+		HAVING count(DISTINCT ra.phone) = 1
+	`;
+	await tx`ALTER TABLE ameli_phones ADD PRIMARY KEY (activity_id)`;
+	const stored = await tx`
+		UPDATE directory.activities a SET ameli_phone = x.phone, updated_at = now()
+		FROM ameli_phones x
+		WHERE a.id = x.activity_id AND a.ameli_phone IS DISTINCT FROM x.phone
+	`;
+	const cleared = await tx`
+		UPDATE directory.activities a SET ameli_phone = NULL, updated_at = now()
+		WHERE a.ameli_phone IS NOT NULL
+			AND NOT EXISTS (SELECT 1 FROM ameli_phones x WHERE x.activity_id = a.id)
+	`;
+	const coverage = await tx<
+		{ profession_code: string; practitioners: number; registry: number; ameli_only: number }[]
+	>`
+		WITH per_practitioner AS (
+			SELECT p.id, p.profession_code,
+				bool_or(s.phone IS NOT NULL) AS registry,
+				bool_or(s.phone IS NULL AND a.ameli_phone IS NOT NULL) AS ameli
+			FROM directory.practitioners p
+			JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+				AND NOT a.hidden AND a.practice_kind IN ('office', 'health_center', 'hospital')
+			JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+			WHERE p.country = 'FR' AND p.indexable
+			GROUP BY p.id, p.profession_code
+		)
+		SELECT profession_code,
+			count(*)::integer AS practitioners,
+			count(*) FILTER (WHERE registry)::integer AS registry,
+			count(*) FILTER (WHERE NOT registry AND ameli)::integer AS ameli_only
+		FROM per_practitioner
+		GROUP BY profession_code
+		ORDER BY profession_code
+	`;
+	const [{ held } = { held: 0 }] = await tx<{ held: number }[]>`
+		SELECT count(*)::integer AS held FROM ameli_phones
+	`;
+	return {
+		activities: held,
+		updated: stored.count,
+		cleared: cleared.count,
+		/**
+		 * Indexable practitioners per profession: those with a registry phone at a patient-facing
+		 * place, and those with none whose page shows an Ameli phone instead.
+		 */
+		byProfession: Object.fromEntries(
+			coverage.map((row) => [
+				row.profession_code,
+				{ practitioners: row.practitioners, registry: row.registry, ameliOnly: row.ameli_only },
+			]),
+		),
 	};
 }
 

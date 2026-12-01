@@ -107,6 +107,10 @@ export const stgAmeli = directory.table("stg_ameli", {
 	apcv: text(),
 	billingSector: text(),
 	optionCode: text(),
+	/** E.164, French numbers only (#290). */
+	phone: text(),
+	/** Street line as published (`coordonnees_voie`). */
+	street: text(),
 });
 
 /** Lines rejected while parsing (count and samples are reported in etl_runs). */

@@ -16,6 +16,7 @@ import {
 	hasBillingSectors,
 	listingHasBillingSectors,
 	listingSlugFor,
+	parseProfessionEnv,
 	parseProfessionList,
 	practiceKindFor,
 	RESERVED_SEGMENTS,
@@ -23,12 +24,20 @@ import {
 import { PRACTICE_KINDS } from "./types";
 
 describe("professions", () => {
-	it("enables exactly physicians, dental surgeons, midwives and nurses by default", () => {
+	it("enables physicians, dental surgeons, midwives, nurses and four paramedical professions by default", () => {
 		const enabled = Object.entries(FR_PROFESSIONS)
 			.filter(([, entry]) => entry.enabled)
 			.map(([code]) => code);
 		expect(enabled.sort()).toEqual([...FR_DEFAULT_PROFESSIONS]);
-		expect([...FR_DEFAULT_PROFESSIONS]).toEqual(["10", "40", "50", "60"]);
+		// #290: physiotherapists, chiropodists, speech therapists and orthoptists.
+		expect([...FR_DEFAULT_PROFESSIONS]).toEqual(["10", "40", "50", "60", "70", "80", "91", "92"]);
+	});
+
+	it("keeps the professions outside the public health code's patient-facing ones opt-in", () => {
+		// Pharmacists, psychologists, the protected titles, the professions Ameli does not contract.
+		for (const code of ["21", "71", "72", "73", "93", "94", "95", "96"]) {
+			expect(FR_PROFESSIONS[code]?.enabled, code).toBe(false);
+		}
 	});
 
 	it("keeps the retired psychiatric nurse code out of the default scope", () => {
@@ -37,11 +46,14 @@ describe("professions", () => {
 		expect(parseProfessionList("60,69")).toEqual(["60", "69"]);
 	});
 
-	it("imports nurses for their self-employed activities only", () => {
-		expect(activityInScope("60", "L")).toBe(true);
+	it("imports nurses and paramedical professions for their self-employed activities only", () => {
+		for (const code of ["60", "70", "80", "91", "92"]) {
+			expect(activityInScope(code, "L"), code).toBe(true);
+		}
 		for (const mode of ["S", "B", "I", null, undefined, ""]) {
-			expect(activityInScope("60", mode), String(mode)).toBe(false);
-			expect(activityInScope("69", mode), String(mode)).toBe(false);
+			for (const code of ["60", "69", "70", "80", "91", "92"]) {
+				expect(activityInScope(code, mode), `${code} ${String(mode)}`).toBe(false);
+			}
 		}
 		for (const code of ["10", "40", "50"]) {
 			expect(activityInScope(code, "S")).toBe(true);
@@ -54,8 +66,32 @@ describe("professions", () => {
 		expect(() => parseProfessionList("10,99")).toThrow(/never imported/);
 	});
 
+	it("reads the pre-#290 default in ETL_PROFESSIONS as today's default", () => {
+		const defaults = parseProfessionList(undefined);
+		expect(parseProfessionEnv("10,40,50,60")).toEqual(defaults);
+		expect(parseProfessionEnv(" 60,50, 40,10 ")).toEqual(defaults);
+		expect(parseProfessionEnv(undefined)).toEqual(defaults);
+		expect(parseProfessionEnv("")).toEqual(defaults);
+		// Any other list is a choice, kept as is.
+		expect(parseProfessionEnv("10,40")).toEqual(["10", "40"]);
+		expect(parseProfessionEnv("10,40,50,60,69")).toEqual(["10", "40", "50", "60", "69"]);
+		expect(() => parseProfessionEnv("99")).toThrow();
+	});
+
 	it("parses, deduplicates and sorts profession lists", () => {
-		expect(parseProfessionList(undefined)).toEqual(["10", "40", "50", "60"]);
+		expect(parseProfessionList(undefined)).toEqual([
+			"10",
+			"40",
+			"50",
+			"60",
+			"70",
+			"80",
+			"91",
+			"92",
+		]);
+		// A blank variable (`ETL_PROFESSIONS=`) is the default list too.
+		expect(parseProfessionList("")).toEqual(parseProfessionList(undefined));
+		expect(parseProfessionList("  ")).toEqual(parseProfessionList(undefined));
 		expect(parseProfessionList(" 50, 10,10 ")).toEqual(["10", "50"]);
 		expect(parseProfessionList("60")).toEqual(["60"]);
 		expect(() => parseProfessionList("12")).toThrow(/Unknown profession/);
@@ -147,6 +183,13 @@ describe("specialty slugs", () => {
 		expect(ameliSpecialtyCompatible("24", "infirmier")).toBe(true);
 		expect(ameliSpecialtyCompatible("24", "sage-femme")).toBe(false);
 		expect(ameliSpecialtyCompatible("01", "infirmier")).toBe(false);
+		// #290: the paramedical professions have one code each.
+		expect(ameliSpecialtyCompatible("26", "masseur-kinesitherapeute")).toBe(true);
+		expect(ameliSpecialtyCompatible("27", "pedicure-podologue")).toBe(true);
+		expect(ameliSpecialtyCompatible("28", "orthophoniste")).toBe(true);
+		expect(ameliSpecialtyCompatible("29", "orthoptiste")).toBe(true);
+		expect(ameliSpecialtyCompatible("26", "orthophoniste")).toBe(false);
+		expect(ameliSpecialtyCompatible("86", "infirmier-en-pratique-avancee")).toBe(true);
 	});
 
 	it("states fees as sectors for physicians only", () => {

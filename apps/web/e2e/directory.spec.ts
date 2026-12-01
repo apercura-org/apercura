@@ -15,6 +15,8 @@ const SMALL_LANDING = "/fr/cardiologue/75-paris";
 /** A self-employed nurse (fixture 18), contracted according to Ameli. */
 const NURSE = "/fr/praticien/pauline-soignante-19999990187";
 const NURSE_LANDING = "/fr/infirmier/75-paris/paris-15e-arrondissement";
+/** A self-employed physiotherapist (fixture 16) whose only phone is Ameli's (#290). */
+const PHYSIOTHERAPIST = "/fr/praticien/marc-mouvement-19999990161";
 
 const PAGES = [
 	OFFICE,
@@ -107,6 +109,22 @@ test("a nurse's page states the agreement without a sector or OPTAM", async ({ p
 			.first(),
 	).toBeVisible();
 	await expect(page.locator("main").getByText(/secteur/i)).toHaveCount(0);
+});
+
+test("a physiotherapist's page shows Ameli's phone where the register has none, and says so (#290)", async ({
+	page,
+}) => {
+	await page.goto(PHYSIOTHERAPIST);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Marc Mouvement/);
+	await expect(page.locator('a[href="tel:+33199000116"]').first()).toBeVisible();
+	await expect(
+		page.getByText(
+			"Téléphone : annuaire santé de l’Assurance Maladie, faute de numéro au registre",
+		),
+	).toBeVisible();
+	// A practice whose phone is the register's names no other source for it.
+	await page.goto(OFFICE);
+	await expect(page.getByText(/faute de numéro au registre/)).toHaveCount(0);
 });
 
 test("a hospital practitioner is reached through the establishment page", async ({ page }) => {
@@ -238,17 +256,35 @@ test("the home page's register figures come from the directory, nurses included"
 			.textContent();
 		return Number((text ?? "").replace(/\D/g, ""));
 	};
-	const counts = {
-		doctors: await value("Médecins"),
-		dentists: await value("Chirurgiens-dentistes"),
-		midwives: await value("Sages-femmes"),
-		nurses: await value("Infirmiers libéraux"),
-	};
-	// Every profession of the fixtures has practitioners with a public page.
-	for (const count of Object.values(counts)) expect(count).toBeGreaterThan(0);
-	const withAddress = await value("Avec une adresse d’exercice publique");
+	// One row per imported profession, in the default list's order (#290), each counted.
+	const labels = await figures.locator("dt").allTextContents();
+	expect(labels).toEqual([
+		"Médecins",
+		"Chirurgiens-dentistes",
+		"Sages-femmes",
+		"Infirmiers libéraux",
+		"Masseurs-kinésithérapeutes libéraux",
+		"Pédicures-podologues libéraux",
+		"Orthophonistes libéraux",
+		"Orthoptistes libéraux",
+		"Total des fiches",
+		"Dont fiches avec une adresse d’exercice publique",
+	]);
+	const counts = await Promise.all(labels.slice(0, -2).map((label) => value(label)));
+	// The fixtures' doctors, dentists, midwives, nurses and physiotherapists have public pages.
+	for (const count of counts.slice(0, 5)) expect(count).toBeGreaterThan(0);
+	// The total is the hero's count of pages, whatever the fixtures hold or other tests changed;
+	// the professions add up to at most it, and the pages with an address are a share of it.
+	const total = await value("Total des fiches");
+	const lead = await page
+		.getByText(/fiches, gratuites pour tous\./)
+		.first()
+		.textContent();
+	expect(Number((lead ?? "").split("fiches")[0]?.replace(/\D/g, ""))).toBe(total);
+	expect(counts.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(total);
+	const withAddress = await value("Dont fiches avec une adresse d’exercice publique");
 	expect(withAddress).toBeGreaterThan(0);
-	expect(withAddress).toBeLessThanOrEqual(Object.values(counts).reduce((a, b) => a + b, 0));
+	expect(withAddress).toBeLessThanOrEqual(total);
 	// Dated with the last import, not a frozen snapshot.
 	await expect(figures.locator(`time[datetime="${importedAt}"]`)).toBeVisible();
 });

@@ -1,9 +1,9 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "El directorio abierto y la herramienta de reserva gratuita para los médicos, dentistas, matronas y enfermeros autónomos de Francia.",
+		"description": "Directorio abierto y herramienta de reserva gratuita para médicos, dentistas, matronas, enfermeros, fisios, podólogos, logopedas y ortoptistas de Francia.",
 		"proTitle": "Su página ya existe · Apercura",
-		"proDescription": "Una página factual para cada médico, dentista, matrona y enfermero autónomo vinculado por el registro a un lugar de atención en Francia. Reclame la suya.",
+		"proDescription": "Una página factual para cada médico, dentista, matrona y profesional paramédico autónomo vinculado por el registro a un lugar de atención en Francia.",
 		"searchTitle": "Búsqueda · Apercura",
 		"galleryTitle": "Galería de componentes · Apercura",
 		"homeTitle": "Apercura · El directorio abierto de profesionales sanitarios"
@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Encuentre un profesional sanitario en Francia",
-		"hook": "Cada médico, dentista, matrona y enfermero autónomo que el registro vincula a un lugar de atención ya tiene su página.",
+		"hook": "Cada médico, dentista y matrona, y cada enfermero, fisioterapeuta, podólogo, logopeda y ortoptista autónomo que el registro vincula a un lugar de atención ya tiene su página.",
 		"figure": "{count, plural, one {# ficha, gratuita para todos.} many {# de fichas, gratuitas para todos.} other {# fichas, gratuitas para todos.}}",
 		"quickAccess": "Acceso rápido",
 		"specimen": {
@@ -164,7 +164,12 @@
 			"dentists": "Dentistas",
 			"midwives": "Matronas",
 			"nurses": "Enfermeros autónomos",
-			"withAddress": "Con una dirección pública de consulta",
+			"physiotherapists": "Fisioterapeutas autónomos",
+			"chiropodists": "Podólogos autónomos",
+			"speechTherapists": "Logopedas autónomos",
+			"orthoptists": "Ortoptistas autónomos",
+			"total": "Total de fichas",
+			"withAddress": "De ellas, con una dirección pública de consulta",
 			"count": "{count, number}",
 			"sourceLabel": "Fuente",
 			"sourceName": "Annuaire Santé, Agence du numérique en santé",
@@ -175,7 +180,7 @@
 			"body": "Su página ya existe. Reclamarla es gratuito.",
 			"cta": "Encontrar mi página"
 		},
-		"tagline": "El directorio abierto y la herramienta de reserva gratuita para los médicos, dentistas, matronas y enfermeros autónomos de Francia.",
+		"tagline": "El directorio abierto y la herramienta de reserva gratuita para los médicos, dentistas y matronas, y los enfermeros, fisioterapeutas, podólogos, logopedas y ortoptistas autónomos de Francia.",
 		"status": "Trabajo en curso.",
 		"market": {
 			"listingsHeading": "Por especialidad",
@@ -214,7 +219,7 @@
 	},
 	"ProPage": {
 		"title": "Su página ya existe.",
-		"lead": "Apercura publica una página factual para cada médico, dentista, matrona y enfermero autónomo que el registro nacional vincula a un lugar de atención en Francia, creada a partir de datos públicos. Encuentre la suya, reclámela gratuitamente y complétela.",
+		"lead": "Apercura publica una página factual para cada médico, dentista y matrona, y para cada enfermero, fisioterapeuta, podólogo, logopeda y ortoptista autónomo, que el registro nacional vincula a un lugar de atención en Francia, creada a partir de datos públicos. Encuentre la suya, reclámela gratuitamente y complétela.",
 		"search": {
 			"label": "Encontrar su página",
 			"field": "Nombre o número RPPS",
@@ -271,7 +276,7 @@
 		"unknownPlaceSuggest": "¿Se refería a uno de estos lugares?",
 		"unknownPlaceBody": "Compruebe la ortografía o escriba un código postal.",
 		"unlistedTitle": "«{who}» todavía no figura en el directorio",
-		"unlistedBody": "En Francia, el directorio incluye por ahora médicos, dentistas, matronas y enfermeros autónomos. Busque un nombre o explore el directorio.",
+		"unlistedBody": "En Francia, el directorio incluye por ahora médicos, dentistas y matronas, y enfermeros, fisioterapeutas, podólogos, logopedas y ortoptistas autónomos. Busque un nombre o explore el directorio.",
 		"regionalGapTitle": "{area}: zona aún sin cubrir",
 		"regionalGapBody": "{listing}: las listas abiertas de las que se nutre el directorio solo cubren por ahora {areas}. Busque un lugar en esas zonas o consulte todas las zonas cubiertas.",
 		"regionalGapBodyMany": "{listing}: las listas abiertas de las que se nutre el directorio solo cubren por ahora algunas zonas ({count} en total), todavía no esta. Consulte todas las zonas cubiertas.",
@@ -663,6 +668,7 @@
 			"source": "Annuaire santé, Assurance Maladie",
 			"sourceOwner": "El profesional sanitario"
 		},
+		"phoneSource": "Teléfono: directorio sanitario de la Assurance Maladie, a falta de número en el registro",
 		"claim": {
 			"heading": "¿Es usted?",
 			"line": "<link>Reclamar esta página</link>, es gratis.",
@@ -807,14 +813,14 @@
 	},
 	"AboutPage": {
 		"metaTitle": "Acerca de · Apercura",
-		"metaDescription": "Una página gratuita y factual para cada médico, dentista, matrona y enfermero liberal vinculado a un lugar de atención en Francia, con datos abiertos.",
+		"metaDescription": "Una página gratuita y factual para cada médico, dentista, matrona y paramédico liberal vinculado a un lugar de atención en Francia, con datos abiertos.",
 		"title": "Acerca de Apercura",
-		"lead": "Un directorio abierto de los médicos, dentistas, matronas y enfermeros liberales de Francia y una herramienta de reserva gratuita para quienes la quieran.",
+		"lead": "Un directorio abierto de los médicos, dentistas y matronas, y de los enfermeros, fisioterapeutas, podólogos, logopedas y ortoptistas liberales de Francia, y una herramienta de reserva gratuita para quienes la quieran.",
 		"sections": {
 			"what": {
 				"heading": "Qué hace Apercura",
 				"body": [
-					"Apercura publica una página para cada médico, dentista, matrona y enfermero liberal que el registro nacional de profesionales sanitarios vincula a una consulta, un centro de salud o un hospital, creada a partir de ese registro y de otros datos públicos abiertos. La página de datos indica quién no la tiene.",
+					"Apercura publica una página para cada médico, dentista y matrona, y para cada enfermero, fisioterapeuta, podólogo, logopeda y ortoptista liberal, que el registro nacional de profesionales sanitarios vincula a una consulta, un centro de salud o un hospital, creada a partir de ese registro y de otros datos públicos abiertos. La página de datos indica quién no la tiene.",
 					"Los pacientes encuentran a cualquier profesional sanitario, no solo a los que pagan una plataforma. Los profesionales pueden reclamar su página gratuitamente, comprobarla y completarla. Más adelante se abrirá la reserva en línea gratuita, sin cuenta de paciente."
 				]
 			},
@@ -1105,7 +1111,7 @@
 			"practitioners": {
 				"heading": "Directorio: los datos sobre los profesionales de salud",
 				"body": [
-					"Datos: apellidos, nombre, tratamiento, número RPPS, profesión, especialidades y competencias, lugares y modalidades de ejercicio, teléfonos publicados, sector de concierto con el seguro de enfermedad (conventionnement), adhesión a la OPTAM y aceptación de la Carte Vitale. Un profesional de salud que reclama su página puede añadir su horario, sus honorarios, sus idiomas, una foto y una presentación.",
+					"Datos: apellidos, nombre, tratamiento, número RPPS, profesión, especialidades y competencias, lugares y modalidades de ejercicio, teléfonos publicados (por el registro o, en su defecto, para el mismo profesional en la misma dirección, por el directorio de la Assurance Maladie), sector de concierto con el seguro de enfermedad (conventionnement), adhesión a la OPTAM y aceptación de la Carte Vitale. Un profesional de salud que reclama su página puede añadir su horario, sus honorarios, sus idiomas, una foto y una presentación.",
 					"Fuentes: el Annuaire Santé de la Agence du numérique en santé, el registro FINESS y el directorio de la Assurance Maladie, reutilizados bajo la Licence Ouverte 2.0 y actualizados cada semana.",
 					"Finalidad: permitir al público encontrar a un profesional de salud, sus lugares de ejercicio y la forma de contactarlo. Base jurídica: el interés legítimo de informar al público a partir de datos públicos (artículo 6.1.f del RGPD).",
 					"Plazo: mientras el profesional figure en los registros públicos. Una página no reclamada desaparece tras dos actualizaciones semanales en las que el profesional ya no figura en el registro; una página retirada por oposición se suprime de inmediato y no se vuelve a publicar nunca: solo se conserva un registro de la retirada (el número RPPS, el país, el motivo, quién lo anotó y cuándo).",
@@ -1778,7 +1784,7 @@
 	},
 	"Directory": {
 		"metaTitle": "Directorio de profesionales sanitarios por lugar · Apercura",
-		"metaDescription": "Todos los departamentos de Francia con sus profesionales sanitarios, a partir del registro nacional: médicos, dentistas, matronas y enfermeros.",
+		"metaDescription": "Todos los departamentos de Francia con sus profesionales sanitarios, a partir del registro nacional: médicos, dentistas, matronas, enfermeros, fisios…",
 		"title": "Directorio por lugar",
 		"lead": "{count, plural, one {# profesional sanitario con lugar de ejercicio, por departamento.} many {# de profesionales sanitarios con lugar de ejercicio, por departamento.} other {# profesionales sanitarios con lugar de ejercicio, por departamento.}}",
 		"otherRegion": "Otros lugares",

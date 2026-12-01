@@ -167,8 +167,17 @@ async function getFigures(locale: Locale): Promise<Figures | null> {
 	const t = await getTranslations({ locale, namespace: "HomePage" });
 	const country = marketOf(locale);
 	if (country === "FR") {
-		const figures = await getRegistryFigures();
+		const [figures, overview] = await Promise.all([
+			getRegistryFigures(),
+			getMarketOverview(country),
+		]);
 		if (!figures) return null;
+		// The total is the hero's count of pages, read from the same cached overview so the two
+		// never differ, whichever cache an edit expired first; the pages with an address are a
+		// share of it, and their label says so (#290).
+		const total = overview.available
+			? overview.professions.reduce((sum, row) => sum + row.practitionerCount, 0)
+			: figures.total;
 		return {
 			rows: [
 				...figures.professions.map((profession) => ({
@@ -176,6 +185,7 @@ async function getFigures(locale: Locale): Promise<Figures | null> {
 					label: t(`registry.${profession.key}`),
 					count: profession.count,
 				})),
+				{ key: "total", label: t("registry.total"), count: total },
 				{ key: "withAddress", label: t("registry.withAddress"), count: figures.withAddress },
 			],
 			sources: t("registry.sourceName"),
