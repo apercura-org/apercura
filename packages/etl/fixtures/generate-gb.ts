@@ -103,6 +103,10 @@ const OPEN_NAMES: [string, string, string, string, string, string, number, numbe
 	["osgb4000000074580391", "Glasgow", "", "", "", "City", 260107, 665646],
 	["osgb4000000074558316", "Edinburgh", "", "", "", "City", 325847, 674007],
 	["osgb4000000074559954", "Kentish Town", "", "", "", "Suburban Area", 529066, 185193],
+	// Two villages of one name in two authorities, far from every place of care: the search asks
+	// which one is meant, and each choice leads to its own (#288).
+	["osgb4000000099000002", "Newton", "", "", "", "Village", 436000, 527000],
+	["osgb4000000099000003", "Newton", "", "", "", "Village", 399000, 293000],
 ];
 
 /** The OSNI gazetteer: real Northern Irish town names and Irish Grid points. */

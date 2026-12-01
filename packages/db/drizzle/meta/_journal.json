@@ -323,6 +323,13 @@
       "when": 1796936950000,
       "tag": "0045_fr_paramedical_ameli_phones",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1797023350000,
+      "tag": "0046_search_name_indexes",
+      "breakpoints": true
     }
   ]
 }

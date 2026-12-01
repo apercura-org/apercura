@@ -202,10 +202,12 @@ describe("Cyprus's places", () => {
 			"1000",
 			"1012",
 			"1013",
+			"1307",
 			"3100",
 			"4000",
 			"5000",
 			"6000",
+			"6203",
 		]);
 		// Famagusta and Kyrenia: postcodes, but no census count.
 		expect(sources.postcodesLeftOut).toBe(2);

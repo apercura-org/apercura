@@ -279,6 +279,9 @@ describe("UK places", () => {
 			"Edinburgh",
 			// OS Open Names' one London, in Westminster (the search reads London as its region).
 			"London",
+			// Two villages of one name, in Stockton-on-Tees and Birmingham (#288).
+			"Newton",
+			"Newton",
 		]);
 		expect(towns.every((town) => town.srid === 27700)).toBe(true);
 		const ni = readOsniTowns(fixture("osni-place-names.csv"));

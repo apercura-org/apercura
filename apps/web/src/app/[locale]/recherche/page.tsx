@@ -3,6 +3,7 @@ import { type EuropeanCountry, europeanPlaceOf } from "@apercura/core/geo";
 import { buttonClass, EmptyState } from "@apercura/ui";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { connection } from "next/server";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HomeSearch } from "~/components/home-search";
@@ -29,6 +30,7 @@ import {
 	type EstablishmentResult,
 	findEstablishments,
 	type PlaceSuggestion,
+	practiceSitesNamed,
 	SEARCH_PAGE_SIZE,
 	type SearchResult,
 	searchPractitioners,
@@ -88,6 +90,11 @@ type Outcome =
 			hasNext: boolean;
 			establishments: EstablishmentResult[];
 			placeName: string | null;
+			/**
+			 * The search the list answers when it is not the one typed: the place "Qui ?" named,
+			 * listed as "Où ?" would list it (its pages' links are that search's).
+			 */
+			listed?: SearchQuery;
 	  }
 	/**
 	 * "Qui ?" names care the market does not list: said so, with the directory to browse, and
@@ -113,6 +120,10 @@ async function run(
 	locale: Locale,
 	chosen: MarketCountry | null,
 ): Promise<Outcome> {
+	// The request's own render only: with `partialPrefetching`, Next.js renders each page a second
+	// time beside it (the runtime prefetch of client navigations), which ran every lookup below
+	// twice per search (#288). That render stops here.
+	await connection();
 	const country = marketOf(locale);
 	// The proxy has already looked this query up and found no page for it: never twice (#255).
 	// A client-side navigation the proxy did not see is looked up here.
@@ -146,10 +157,20 @@ async function run(
 	// A name also finds the establishments it names ("Hôpital Lariboisière"), above the
 	// practitioners, on the first page; near the visitor, the list is by distance only.
 	const byName = "name" in filter && page === 1 && !query.near ? filter.name : null;
+	// A place of care without a page of its own, named as an establishment ("Zdravstveni dom
+	// Tolmin", "ZD Ljubljana"): the practitioners who work there, rather than names (#288).
+	const siteIds =
+		"name" in filter
+			? await practiceSitesNamed({
+					query: filter.name,
+					country,
+					...(place ? { placeId: place.id } : {}),
+				})
+			: [];
 	const [found, establishments] = await Promise.all([
 		searchPractitioners({
 			country,
-			...filter,
+			...(siteIds.length > 0 ? { siteIds } : filter),
 			...(place ? { placeId: place.id, placeKind: place.kind } : {}),
 			...(query.near ? { near: query.near } : {}),
 			page,
@@ -175,6 +196,27 @@ async function run(
 		const typed = europeanPlaceOf(query.who);
 		if (typed && !isOpenMarket(typed.country.code)) {
 			return { kind: "not_covered", country: typed.country };
+		}
+		// "Qui ?" alone named one place of this market and nobody bears that name ("Scuol"): its
+		// places of care, as "Où ?" would have listed them (#288).
+		const named = (await placesOfQuery(country, { who: "", where: query.who })).places;
+		const town = named.length === 1 ? named[0] : undefined;
+		if (town) {
+			const inTown = await searchPractitioners({
+				country,
+				placeId: town.id,
+				placeKind: town.kind,
+				page,
+			});
+			if (inTown.results.length > 0) {
+				return {
+					kind: "results",
+					...inTown,
+					establishments: [],
+					placeName: town.name,
+					listed: { who: "", where: query.who },
+				};
+			}
 		}
 	}
 	// A kind of care the market lists only in some areas, searched outside them (no
@@ -213,7 +255,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
 	const chosen = marketOfSegment(first(raw.pays));
 	// "Où ?" is a postcode only in the format of the market searched.
 	const query = parseSearchQuery(
-		{ quoi: first(raw.quoi), ou: first(raw.ou), pres: first(raw.pres) },
+		{ quoi: first(raw.quoi), ou: first(raw.ou), lieu: first(raw.lieu), pres: first(raw.pres) },
 		chosen ?? marketOf(locale),
 	);
 	const page = pageOf(first(raw.page));
@@ -238,6 +280,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
 								idPrefix="search"
 								defaultWho={query.who}
 								defaultWhere={typedWhere(query)}
+								defaultPlaceId={query.placeId}
 								compact
 							/>
 						</div>
@@ -263,14 +306,24 @@ function querySummary(
 	return null;
 }
 
-/** The same search with another place typed in "Où ?". */
-function placeHref(query: SearchQuery, candidate: PlaceSuggestion) {
-	const where = candidate.departmentCode
-		? `${candidate.name} (${candidate.departmentCode})`
-		: candidate.name;
+/**
+ * The same search in one of the places offered: its name in "Où ?" (with its department's code
+ * in France, as its suggestions write it: "Saint-Denis (93)") and the place itself (`lieu`, its
+ * id), which names it alone among the places of that name in every market, two of one
+ * department included (#288).
+ */
+function placeHref(query: SearchQuery, candidate: PlaceSuggestion, country: MarketCountry) {
+	const where =
+		country === "FR" && candidate.departmentCode
+			? `${candidate.name} (${candidate.departmentCode})`
+			: candidate.name;
 	return {
 		pathname: "/recherche" as const,
-		query: query.who ? { quoi: query.who, ou: where } : { ou: where },
+		query: {
+			...(query.who ? { quoi: query.who } : {}),
+			ou: where,
+			lieu: String(candidate.id),
+		},
 	};
 }
 
@@ -289,7 +342,7 @@ async function PlaceList({
 			{candidates.map((candidate) => (
 				<li key={candidate.id}>
 					<Link
-						href={placeHref(query, candidate)}
+						href={placeHref(query, candidate, marketOf(locale))}
 						className="link inline-flex min-h-11 flex-wrap items-baseline gap-x-2 py-2 text-body"
 					>
 						<span className="font-semibold">{candidate.alias ?? candidate.name}</span>
@@ -381,13 +434,20 @@ async function OutcomeView({
 				);
 			}
 			if (outcome.establishments.length === 0) {
-				return <Results locale={locale} outcome={outcome} query={query} page={page} />;
+				return (
+					<Results locale={locale} outcome={outcome} query={outcome.listed ?? query} page={page} />
+				);
 			}
 			return (
 				<div className={rhythm.sections}>
 					<Establishments locale={locale} establishments={outcome.establishments} />
 					{outcome.results.length > 0 ? (
-						<Results locale={locale} outcome={outcome} query={query} page={page} />
+						<Results
+							locale={locale}
+							outcome={outcome}
+							query={outcome.listed ?? query}
+							page={page}
+						/>
 					) : (
 						<p className="text-body text-ink-muted">{t("emptyTitle")}</p>
 					)}
@@ -508,6 +568,7 @@ async function Results({
 	const pageQuery = (target: number) => ({
 		...(query.who ? { quoi: query.who } : {}),
 		...(where ? { ou: where } : {}),
+		...(where && query.placeId ? { lieu: String(query.placeId) } : {}),
 		...(query.near ? { pres: `${query.near.lat},${query.near.lon}` } : {}),
 		...(target > 1 ? { page: String(target) } : {}),
 	});

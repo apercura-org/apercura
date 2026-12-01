@@ -10,7 +10,10 @@ const TESTS = ["src/**/*.test.ts", "cache-handler/**/*.test.ts"];
  * integration files they doubled the setup of those files (beyond the 10 s of a hook, issue
  * #271) and their own timings measured the load of the others.
  */
-const PRODUCTION_VOLUMES = ["src/server/queries/places.integration.test.ts"];
+const PRODUCTION_VOLUMES = [
+	"src/server/queries/places.integration.test.ts",
+	"src/server/queries/search-volumes.integration.test.ts",
+];
 
 export default defineConfig({
 	// Markdown files (the guides) are imported as their text, as Turbopack does in the app.

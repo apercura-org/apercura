@@ -167,7 +167,8 @@ describe.skipIf(!url)("etl:cy on synthetic fixtures, next to France", () => {
 			{ code: "5", name: "Επαρχία Λεμεσού", slug: "eparchia-lemesou" },
 			{ code: "6", name: "Επαρχία Πάφου", slug: "eparchia-pafou" },
 		]);
-		expect(await count("directory.places WHERE country = 'CY' AND kind = 'commune'")).toBe(7);
+		// Seven towns and the two communities called Αγία Μαρίνα (#288).
+		expect(await count("directory.places WHERE country = 'CY' AND kind = 'commune'")).toBe(9);
 		expect(
 			await count("directory.places WHERE country = 'CY' AND code IN ('3000', '2000', '100001')"),
 		).toBe(0);

@@ -146,6 +146,40 @@ describe("search query", () => {
 		expect(parseSearchQuery({ ou: "Ajaccio (2a)" }).departmentHint).toBe("2A");
 	});
 
+	it("reads every market's department codes as a hint, never a name in brackets (#288)", () => {
+		for (const [ou, where, hint] of [
+			["Keswick (E06000063)", "Keswick", "E06000063"],
+			["Newtown (40000)", "Newtown", "40000"],
+			["Αγία Μαρίνα Χρυσοχούς (6)", "Αγία Μαρίνα Χρυσοχούς", "6"],
+			["Villanueva (06)", "Villanueva", "06"],
+			["San Giovanni (084)", "San Giovanni", "084"],
+			["Birštonas (12)", "Birštonas", "12"],
+			["Pohled (CZ0631)", "Pohled", "CZ0631"],
+		] as const) {
+			expect(parseSearchQuery({ ou }, "GB"), ou).toMatchObject({ where, departmentHint: hint });
+		}
+		for (const ou of ["Küsnacht (ZH)", "Rabat (Gozo)", "Rabat (Malta)", "Paris (centre ville)"]) {
+			expect(parseSearchQuery({ ou }), ou).toEqual({ who: "", where: ou });
+		}
+	});
+
+	it("reads the place chosen among homonyms, with a place typed only (#288)", () => {
+		expect(parseSearchQuery({ ou: "Keswick", lieu: "4217" }, "GB")).toEqual({
+			who: "",
+			where: "Keswick",
+			placeId: 4217,
+		});
+		expect(parseSearchQuery({ ou: "Paris (75)", lieu: " 12 " })).toMatchObject({
+			where: "Paris",
+			departmentHint: "75",
+			placeId: 12,
+		});
+		for (const lieu of ["0", "-3", "12a", "99999999999", "", "1.5"]) {
+			expect(parseSearchQuery({ ou: "Keswick", lieu }).placeId, lieu).toBeUndefined();
+		}
+		expect(parseSearchQuery({ lieu: "4217" }).placeId).toBeUndefined();
+	});
+
 	it("reads browser coordinates and ignores invalid ones", () => {
 		expect(parseSearchQuery({ pres: "48.8566,2.3522" }).near).toEqual({
 			lat: 48.8566,

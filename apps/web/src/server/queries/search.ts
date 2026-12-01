@@ -48,6 +48,14 @@ import { getSql } from "../db";
 /** Word similarity a name needs when the words typed do not all start its words. */
 export const NAME_SIMILARITY_FLOOR = 0.7;
 
+/**
+ * A text as `directory.text_norm` normalises it, computed once per run of the statement (an
+ * InitPlan), whatever its plan: a value the trigram indexes still take as their key.
+ */
+function normalisedOnce(sql: Sql, text: string) {
+	return sql`(SELECT directory.text_norm(${text}))`;
+}
+
 /** Fragments joined by a separator. */
 function joined(
 	sql: Sql | TransactionSql,
@@ -88,6 +96,12 @@ function everyWordStarts(
  * establishment from those naming a person: an establishment's name is matched on its own words
  * (`NameQuery.words`) and may be a near spelling of them; a person's always on every word
  * typed, so "Hôpital Martin" never lists every Dr Martin.
+ *
+ * Each text is normalised once per run, in a scalar subquery (`normalisedOnce`), never row by
+ * row: `text_norm` is inlined into its expression (unaccent, a regular expression), which a
+ * statement's generic plan, the one PostgreSQL keeps after its first five runs on a connection,
+ * evaluated again for every candidate row, in the filter and in each rank's word rule: 450 to
+ * 660 ms for the 24,000 candidates of "Anna" in France, against 90 ms (#288).
  */
 function nameMatch(
 	sql: Sql,
@@ -101,8 +115,8 @@ function nameMatch(
 ) {
 	const exact = options.exact ?? [column];
 	const parts = queries.map((query) => {
-		const words = sql`directory.text_norm(${query.words.join(" ")})`;
-		const full = sql`directory.text_norm(${query.full})`;
+		const words = normalisedOnce(sql, query.words.join(" "));
+		const full = normalisedOnce(sql, query.full);
 		// A word before the last may be an initial ("Agostino" for "A."): the text with those
 		// words as initials ("a gemelli") also finds the name, through the same index.
 		const initials = [
@@ -110,10 +124,16 @@ function nameMatch(
 			query.words.at(-1) ?? "",
 		].join(" ");
 		// The required words are a part of every word typed: their match is the index's for both.
+		// Only an establishment's name carries an initial ("Policlinico A. Gemelli"): the initials
+		// are looked up among the establishments alone (`search_docs_facility_name_trgm_idx`), never
+		// among every person who shares a surname and a letter with the text (#288).
+		const byInitials = sql`${normalisedOnce(sql, initials)} <% ${column}`;
 		const gate =
-			query.words.length > 1
-				? sql`(${words} <% ${column} OR directory.text_norm(${initials}) <% ${column})`
-				: sql`${words} <% ${column}`;
+			query.words.length < 2
+				? sql`${words} <% ${column}`
+				: options.facility === true
+					? sql`(${words} <% ${column} OR ${byInitials})`
+					: sql`(${words} <% ${column} OR (${byInitials} AND ${options.facility}))`;
 		const establishment = sql`(${everyWordStarts(sql, words, column, { facility: true })}
 			OR word_similarity(${words}, ${column}) >= ${NAME_SIMILARITY_FLOOR}::real)`;
 		const person = sql`(${everyWordStarts(sql, full, column, { facility: false })}
@@ -162,6 +182,13 @@ const PHARMACY_LISTINGS: string[] = [
 	"parafarmacie",
 ];
 
+/**
+ * The search documents of one market, as the names' trigram indexes key them (0046): a lookup
+ * by name reads its market's candidates only, never every market's (#288).
+ */
+const documentInMarket = (sql: Sql, country: string) =>
+	sql`sd.country = ${country} AND ARRAY[sd.country] @> ARRAY[${country}]::text[]`;
+
 /** A search document's kind rank within a name rank: pharmacies after the rest. */
 const documentKindRank = (sql: Sql) =>
 	sql`coalesce(sd.listing_slug = ANY (${PHARMACY_LISTINGS}::text[]), false)`;
@@ -199,7 +226,7 @@ export async function suggestPractitioners(
 			sd.payload->>'firstName' AS "firstName", sd.payload->>'lastName' AS "lastName",
 			sd.listing_slug AS "listingSlug", sd.payload->'site'->>'placeName' AS "placeName"
 		FROM directory.search_docs sd
-		WHERE sd.indexable AND sd.country = ${country} AND ${name.where}
+		WHERE sd.indexable AND ${documentInMarket(sql, country)} AND ${name.where}
 		ORDER BY ${name.order}, ${documentKindRank(sql)}, ${name.rest}, sd.practitioner_id
 		LIMIT ${limit}
 	`;
@@ -525,6 +552,60 @@ export async function findEstablishments(input: {
 	}));
 }
 
+/** How many places of care a name may name (`practiceSitesNamed`): one health centre's units. */
+const PRACTICE_SITES_NAMED = 50;
+
+/**
+ * The places of care without a page of their own (health centres and hospitals) that a text
+ * names as an establishment's name, in a market (and a place): "Zdravstveni dom Tolmin", "ZD
+ * Ljubljana" (#288). Slovenia's doctors work at their health centre, whose name is on each of
+ * their pages but has no page itself: the search lists the doctors who work there
+ * (`searchPractitioners` with `siteIds`).
+ *
+ * Only the names every word typed starts, or the name itself (`nameMatch`'s first two ranks:
+ * "ZD Ljubljana" is Zdravstveni dom Ljubljana, never every place of care of Ljubljana), and of
+ * those the best ranked; none for a text that does not word an establishment's name
+ * (`NameQuery.facility`: a person's name names nobody's workplace). Through
+ * `sites_practice_name_trgm_idx` (0046).
+ */
+export async function practiceSitesNamed(input: {
+	query: string;
+	country: string;
+	placeId?: number;
+}): Promise<number[]> {
+	const queries = nameQueriesOf(input.query, input.country as MarketCountry);
+	if (!queries.some((query) => query.facility)) return [];
+	const sql = getSql();
+	const column = sql`directory.site_name_norm(s.finess_name, s.name)`;
+	const name = nameMatch(sql, queries, column, {
+		exact: [sql`directory.text_norm(s.finess_name)`, sql`directory.text_norm(s.name)`],
+		facility: true,
+	});
+	const placeId = input.placeId ?? null;
+	const rows = await sql<{ id: number; tier: number }[]>`
+		SELECT s.id, ${name.order} AS tier
+		FROM directory.sites s
+		JOIN directory.places pl ON pl.id = s.place_id
+		WHERE s.slug IS NULL AND s.removed_at IS NULL AND s.kind IN ('health_center', 'hospital')
+			AND pl.country = ${input.country} AND ${name.where}
+			${
+				placeId
+					? sql`AND EXISTS (
+						SELECT 1 FROM directory.places target WHERE target.id = ${placeId}
+							AND (pl.id = target.id OR pl.parent_id = target.id
+								OR (target.kind = 'department' AND pl.department_code = target.code)
+								OR (target.kind = 'region' AND pl.country = target.country
+									AND pl.region_code = target.code)))`
+					: sql``
+			}
+		ORDER BY 2, s.id
+		LIMIT ${PRACTICE_SITES_NAMED}
+	`;
+	const best = rows[0]?.tier;
+	if (best === undefined || best > 1) return [];
+	return rows.filter((row) => row.tier === best).map((row) => Number(row.id));
+}
+
 /** Establishments for "Qui ?" (`findEstablishments`), in the market searched. */
 export async function suggestEstablishments(
 	query: string,
@@ -555,8 +636,19 @@ export async function listingHubsOf(
 const EE_PLACE_KINDS = ["", " linn", " vald", " alev", " alevik", " küla", " linnaosa"] as const;
 
 /**
+ * A place's name that ends with a qualifier in brackets ("Küsnacht (ZH)", "Rabat (Gozo)"), and
+ * its name before the qualifier, normalised: the predicate and the expression of
+ * `places_bracketed_name_idx` (0046), written as the index writes them so the planner uses it.
+ */
+const BRACKETED_NAME = String.raw`p.name ~ '\)\s*$'`;
+const NAME_BEFORE_BRACKETS = String.raw`directory.text_norm(regexp_replace(p.name, '\s*\([^()]*\)\s*$', ''))`;
+
+/** What narrows the places of a name: a department's code (`(75)`), the place chosen (`lieu`). */
+type PlaceNarrowing = { hint?: string | null; placeId?: number | null };
+
+/**
  * The places of some markets a name names exactly (its normalised form, optionally narrowed by
- * a department code), with their market: one probe of `places_name_norm_idx` (0037) for all of
+ * a department code or to the place chosen among homonyms), with their market: one probe of `places_name_norm_idx` (0037) for all of
  * them. Estonia's places carry their kind in their name ("Tartu linn", "Haabneeme alevik", "Rae
  * vald", "Pirita linnaosa"), which nobody types: there, the name alone names them too.
  *
@@ -570,10 +662,16 @@ async function placesNamed(
 	sql: Sql | TransactionSql,
 	countries: readonly string[],
 	where: string,
-	hint: string | null,
+	narrow: PlaceNarrowing,
 	limit: number,
 ): Promise<(PlaceSuggestion & { country: string })[]> {
 	if (countries.length === 0 || !isPlaceLookupText(where)) return [];
+	// A department's code or the place's own, in any market's case (`E06000063`, `osni49`), and
+	// the place chosen among homonyms: conditions on the few rows the name finds.
+	const hint = narrow.hint?.toUpperCase() ?? null;
+	const narrowed = sql`(${hint}::text IS NULL OR upper(p.department_code) = ${hint}::text
+		OR upper(p.code) = ${hint}::text)
+		AND (${narrow.placeId ?? null}::integer IS NULL OR p.id = ${narrow.placeId ?? null}::integer)`;
 	// The name's forms as conditions the planner can estimate (#214): `= ANY (ARRAY(…))` is
 	// estimated at a thousand rows or more, a parallel plan whose workers cost 25 to 65 ms for a
 	// probe of a few rows. Without Estonia, the one form is an equality on the index's own
@@ -591,11 +689,14 @@ async function placesNamed(
 			AND CASE WHEN p.country = 'EE' THEN true ELSE directory.text_norm(p.name) = q.v END`
 		: sql`directory.text_norm(p.name) = directory.text_norm(${where})`;
 	const markets = countries as string[];
-	const rows = await sql<(PlaceSuggestion & { country: string; exact: boolean })[]>`
+	const rows = await sql<
+		(PlaceSuggestion & { country: string; exact: boolean; bracketed: boolean })[]
+	>`
 		WITH q AS (
 			SELECT directory.text_norm(${where}) AS v, directory.place_name_key(${where}) AS k
 		)
-		(SELECT ${sql.unsafe(placeColumns("p"))}, p.country, directory.text_norm(p.name) = q.v AS exact
+		(SELECT ${sql.unsafe(placeColumns("p"))}, p.country, directory.text_norm(p.name) = q.v AS exact,
+			false AS bracketed
 		FROM directory.places p
 		CROSS JOIN q
 		LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
@@ -604,12 +705,12 @@ async function placesNamed(
 			AND ${sql.unsafe(NAMED_KINDS("p"))} AND p.removed_at IS NULL
 			AND q.v <> ''
 			AND ${name}
-			AND (${hint}::text IS NULL OR p.department_code = ${hint}::text OR p.code = ${hint}::text)
+			AND ${narrowed}
 		ORDER BY p.population DESC NULLS LAST, p.id
 		LIMIT ${limit})
 		UNION ALL
 		(SELECT DISTINCT ON (p.population, p.id) ${sql.unsafe(placeColumns("p", "n.name"))}, p.country,
-			true AS exact
+			true AS exact, false AS bracketed
 		FROM directory.place_names n
 		CROSS JOIN q
 		JOIN directory.places p ON p.id = n.place_id
@@ -620,44 +721,70 @@ async function placesNamed(
 		WHERE n.country = ANY (${markets}::text[]) AND q.k <> ''
 			AND n.name_key = directory.place_name_key(${where})
 			AND ${sql.unsafe(NAMED_KINDS("p"))} AND p.removed_at IS NULL
-			AND (${hint}::text IS NULL OR p.department_code = ${hint}::text OR p.code = ${hint}::text)
+			AND ${narrowed}
 		-- The name in the script typed ("Фамагуста" or "Famagusta": one key).
 		ORDER BY p.population DESC NULLS LAST, p.id, (directory.text_norm(n.name) = '') = (q.v = '') DESC,
 			n.name
 		LIMIT ${limit})
+		UNION ALL
+		-- The names with a qualifier in brackets, by the name before it ("Küsnacht" for "Küsnacht
+		-- (ZH)", "Rabat" for "Rabat (Gozo)"): a probe of places_bracketed_name_idx (0046).
+		(SELECT ${sql.unsafe(placeColumns("p"))}, p.country, false AS exact, true AS bracketed
+		FROM directory.places p
+		CROSS JOIN q
+		LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
+			AND d.code = p.department_code
+		WHERE p.country = ANY (${markets}::text[])
+			AND ${sql.unsafe(NAMED_KINDS("p"))} AND p.removed_at IS NULL
+			AND q.v <> ''
+			AND ${sql.unsafe(BRACKETED_NAME)}
+			AND ${sql.unsafe(NAME_BEFORE_BRACKETS)} = directory.text_norm(${where})
+			AND ${narrowed}
+		ORDER BY p.population DESC NULLS LAST, p.id
+		LIMIT ${limit})
 	`;
-	// Only Estonia's names are read with their kind after them; another name only where no place
-	// of the market bears the name.
+	// Only Estonia's names are read with their kind after them. A name with a qualifier in
+	// brackets only where no place of the market bears the name itself; another name only where
+	// no place of the market bears the name, with or without a qualifier.
+	const own = new Set(
+		rows.filter((row) => row.alias === null && !row.bracketed).map((row) => row.country),
+	);
 	const named = new Set(rows.filter((row) => row.alias === null).map((row) => row.country));
 	return oncePerPlace(
 		rows.filter(
 			(row) =>
-				(row.alias === null && (row.exact || row.country === "EE")) ||
+				(row.alias === null && !row.bracketed && (row.exact || row.country === "EE")) ||
+				(row.bracketed && !own.has(row.country)) ||
 				(row.alias !== null && !named.has(row.country)),
 		),
-	).map(({ exact: _, ...place }) => place);
+	).map(({ exact: _, bracketed: __, ...place }) => place);
 }
 
 /**
  * Places a "Où ?" text names exactly in a market: a postcode of that market (`placesByPostcode`),
- * or a name (optionally narrowed by a department code), its own or another of its names
- * (`placesNamed`), as `placesMeant` reads them. Several rows mean homonyms.
+ * or a name (optionally narrowed by a department code, or to the place chosen among its
+ * homonyms), its own or another of its names (`placesNamed`), as `placesMeant` reads them.
+ * Several rows mean homonyms.
  */
 export async function matchPlaces(input: {
 	country?: string;
 	where: string;
 	postcode?: string;
 	departmentHint?: string;
+	/** The place chosen among homonyms (`lieu`): kept alone when it bears the name. */
+	placeId?: number;
 }): Promise<PlaceSuggestion[]> {
 	const country = input.country ?? "FR";
 	if (input.postcode) return placesByPostcode(country, input.postcode);
-	const rows = await placesNamed(
-		getSql(),
-		[country],
-		input.where,
-		input.departmentHint ?? null,
-		10,
-	);
+	const hint = input.departmentHint ?? null;
+	const sql = getSql();
+	// The place chosen, when it bears the name typed in this market; else (the name edited since,
+	// another market chosen, a place since removed) every place of the name, as without it.
+	const chosen = input.placeId
+		? await placesNamed(sql, [country], input.where, { hint, placeId: input.placeId }, 10)
+		: [];
+	const rows =
+		chosen.length > 0 ? chosen : await placesNamed(sql, [country], input.where, { hint }, 10);
 	return placesMeant(
 		rows.map(({ country: _, ...place }) => place),
 		country,
@@ -689,7 +816,13 @@ export async function matchPlacesAcross(
 				SELECT set_config('statement_timeout', ${String(PLACES_ACROSS_TIMEOUT_MS)}, true),
 					set_config('max_parallel_workers_per_gather', '0', true)
 			`;
-			return placesNamed(tx, countries, where, departmentHint ?? null, 10 * countries.length);
+			return placesNamed(
+				tx,
+				countries,
+				where,
+				{ hint: departmentHint ?? null },
+				10 * countries.length,
+			);
 		});
 	} catch {
 		// Cancelled by the timeout (or the database is unreachable): no other market knows it.
@@ -844,8 +977,14 @@ export const SEARCH_PAGE_SIZE = 20;
 /**
  * One page of results. Filters combine: a name (`nameMatch`), a listing slug, a
  * place (any of the practitioner's places, its arrondissement's city or its
- * department). Ordered by distance near a point, else by name similarity,
+ * department), the places of care a name names (`siteIds`, `practiceSitesNamed`: the
+ * practitioners who work there). Ordered by distance near a point, else by name similarity,
  * else alphabetically. Returns one extra row to tell whether a next page exists.
+ *
+ * The page's rows are chosen first, on the search documents alone (and their place of practice
+ * in the place searched, which filters them); only those rows then read the place they show and
+ * their next free time (#288): a common name ("Anna", every Anna of France) used to join a place
+ * of care to each of its thousands of matches before keeping twenty-one.
  */
 export async function searchPractitioners(input: {
 	/** Market searched (`FR` by default). */
@@ -855,6 +994,8 @@ export async function searchPractitioners(input: {
 	placeId?: number;
 	/** The place's kind: a region's practitioners are those of its departments. */
 	placeKind?: PlaceSuggestion["kind"];
+	/** Places of care: the practitioners who work at one of them (`practiceSitesNamed`). */
+	siteIds?: readonly number[];
 	near?: { lat: number; lon: number };
 	page: number;
 }): Promise<{ results: SearchResult[]; hasNext: boolean }> {
@@ -862,6 +1003,7 @@ export async function searchPractitioners(input: {
 	const name = input.name?.trim() || null;
 	const listingSlug = input.listingSlug ?? null;
 	const placeId = input.placeId ?? null;
+	const siteIds = input.siteIds ? [...input.siteIds] : null;
 	// A region (London): any of its departments, which every search document of a place of care
 	// there carries (`place_ids`, 0036); one lookup of its departments first.
 	const regionAreas =
@@ -884,11 +1026,13 @@ export async function searchPractitioners(input: {
 				facility: documentNamesFacility(sql),
 			})
 		: null;
-	const order = point
-		? sql`sd.location <-> ${point}, sd.practitioner_id`
-		: byName
-			? sql`${byName.order}, ${documentKindRank(sql)}, ${byName.rest}, sd.practitioner_id`
-			: sql`sd.name_norm, sd.practitioner_id`;
+	// Over the documents, then again over the page's rows (`sd` in both).
+	const order = () =>
+		point
+			? sql`sd.location <-> ${point}, sd.practitioner_id`
+			: byName
+				? sql`${byName.order}, ${documentKindRank(sql)}, ${byName.rest}, sd.practitioner_id`
+				: sql`sd.name_norm, sd.practitioner_id`;
 	const offset = (input.page - 1) * SEARCH_PAGE_SIZE;
 	const online = bookingEnabled() && countryAdapter(country).features.booking;
 	const rows = await sql<SearchResult[]>`
@@ -897,30 +1041,63 @@ export async function searchPractitioners(input: {
 			sd.payload->>'firstName' AS "firstName", sd.payload->>'lastName' AS "lastName",
 			sd.listing_slug AS "listingSlug",
 			shown.place_name AS "placeName", shown.practice_kind AS "practiceKind",
-			coalesce(local.found, false) AS "inPlace",
+			coalesce(sd.local_found, false) AS "inPlace",
 			shown.name AS "siteName", shown.address_line AS "addressLine", shown.postcode,
 			shown.phone, shown.phone_kind AS "phoneKind", shown.slug AS "establishmentSlug",
 			ST_Y(coalesce(shown.location, sd.location)::geometry) AS lat,
 			ST_X(coalesce(shown.location, sd.location)::geometry) AS lon,
 			${point ? sql`ST_Distance(sd.location, ${point})` : sql`NULL::float8`} AS distance,
 			booking.next_free_at AS "nextFreeAt", booking.time_zone AS "bookingTimeZone"
-		FROM directory.search_docs sd
-		-- With a place, the practitioner's place of practice there.
-		LEFT JOIN LATERAL (
-			SELECT true AS found, s.id AS site_id, a.practice_kind
-			FROM directory.activities a
-			JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
-			JOIN directory.places pl ON pl.id = s.place_id
-			JOIN directory.places target ON target.id = ${placeId}
-			WHERE a.practitioner_id = sd.practitioner_id AND a.removed_at IS NULL AND NOT a.hidden
-				AND a.practice_kind IN ('office', 'health_center', 'hospital', 'locum')
-				AND (pl.id = target.id OR pl.parent_id = target.id
-					OR (target.kind = 'department' AND pl.department_code = target.code)
-					OR (target.kind = 'region' AND pl.country = target.country
-						AND pl.region_code = target.code))
-			ORDER BY a.is_primary DESC, a.id
-			LIMIT 1
-		) local ON true
+		FROM (
+			SELECT sd.practitioner_id, sd.payload, sd.listing_slug, sd.location, sd.name_norm,
+				local.found AS local_found, local.site_id AS local_site_id,
+				local.practice_kind AS local_practice_kind
+			FROM directory.search_docs sd
+			-- With a place, the practitioner's place of practice there. Without one, none: a generic
+			-- plan would otherwise look one up for every row before finding no place (#288).
+			${
+				placeId
+					? sql`LEFT JOIN LATERAL (
+						SELECT true AS found, s.id AS site_id, a.practice_kind
+						FROM directory.activities a
+						JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+						JOIN directory.places pl ON pl.id = s.place_id
+						JOIN directory.places target ON target.id = ${placeId}
+						WHERE a.practitioner_id = sd.practitioner_id AND a.removed_at IS NULL AND NOT a.hidden
+							AND a.practice_kind IN ('office', 'health_center', 'hospital', 'locum')
+							AND (pl.id = target.id OR pl.parent_id = target.id
+								OR (target.kind = 'department' AND pl.department_code = target.code)
+								OR (target.kind = 'region' AND pl.country = target.country
+									AND pl.region_code = target.code))
+						ORDER BY a.is_primary DESC, a.id
+						LIMIT 1
+					) local ON true`
+					: sql`LEFT JOIN LATERAL (
+						SELECT NULL::boolean AS found, NULL::integer AS site_id, NULL::text AS practice_kind
+					) local ON true`
+			}
+			WHERE sd.indexable AND ${documentInMarket(sql, country)}
+				${byName ? sql`AND ${byName.where}` : sql``}
+				${listingSlug ? sql`AND sd.listing_slug = ${listingSlug}` : sql``}
+				${
+					siteIds
+						? sql`AND sd.practitioner_id IN (
+							SELECT a.practitioner_id FROM directory.activities a
+							WHERE a.site_id = ANY (${siteIds}::integer[]) AND a.removed_at IS NULL
+								AND NOT a.hidden)`
+						: sql``
+				}
+				${
+					regionAreas
+						? sql`AND sd.place_ids && ${regionAreas}::integer[] AND local.found`
+						: placeId
+							? sql`AND sd.place_ids @> ARRAY[${placeId}]::integer[] AND local.found`
+							: sql``
+				}
+				${point ? sql`AND sd.location IS NOT NULL` : sql``}
+			ORDER BY ${order()}
+			LIMIT ${SEARCH_PAGE_SIZE + 1} OFFSET ${offset}
+		) sd
 		-- The place printed: that one, else the primary place of the read model.
 		LEFT JOIN LATERAL (
 			SELECT s.name, coalesce(s.geo_address_line, s.address_line) AS address_line, s.postcode,
@@ -934,7 +1111,7 @@ export async function searchPractitioners(input: {
 				CASE WHEN s.phone IS NULL AND ameli.phone IS NOT NULL THEN 'direct' ELSE s.phone_kind END
 					AS phone_kind,
 				s.slug, s.location,
-				coalesce(local.practice_kind, sd.payload->'site'->>'practiceKind') AS practice_kind
+				coalesce(sd.local_practice_kind, sd.payload->'site'->>'practiceKind') AS practice_kind
 			FROM directory.sites s
 			LEFT JOIN directory.places pl ON pl.id = s.place_id
 			LEFT JOIN LATERAL (
@@ -944,7 +1121,7 @@ export async function searchPractitioners(input: {
 				ORDER BY x.id
 				LIMIT 1
 			) ameli ON true
-			WHERE s.id = coalesce(local.site_id, (sd.payload->'site'->>'id')::integer)
+			WHERE s.id = coalesce(sd.local_site_id, (sd.payload->'site'->>'id')::integer)
 		) shown ON true
 		-- Online booking: the denormalized next free time, when an agenda is open.
 		${
@@ -961,19 +1138,7 @@ export async function searchPractitioners(input: {
 					SELECT NULL::timestamptz AS next_free_at, NULL::text AS time_zone
 				) booking ON true`
 		}
-		WHERE sd.indexable AND sd.country = ${country}
-			${byName ? sql`AND ${byName.where}` : sql``}
-			${listingSlug ? sql`AND sd.listing_slug = ${listingSlug}` : sql``}
-			${
-				regionAreas
-					? sql`AND sd.place_ids && ${regionAreas}::integer[] AND local.found`
-					: placeId
-						? sql`AND sd.place_ids @> ARRAY[${placeId}]::integer[] AND local.found`
-						: sql``
-			}
-			${point ? sql`AND sd.location IS NOT NULL` : sql``}
-		ORDER BY ${order}
-		LIMIT ${SEARCH_PAGE_SIZE + 1} OFFSET ${offset}
+		ORDER BY ${order()}
 	`;
 	return {
 		results: rows.slice(0, SEARCH_PAGE_SIZE).map((row) => ({

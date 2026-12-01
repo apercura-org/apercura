@@ -12,6 +12,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { isolatedDatabase } from "~/test/isolated-database";
 import {
 	findEstablishments,
+	practiceSitesNamed,
 	searchPractitioners,
 	suggestEstablishments,
 	suggestPractitioners,
@@ -158,6 +159,31 @@ describe.skipIf(!url)("search by name (database)", () => {
 			"psychiatrische-klinik",
 		);
 		await facility("CH", "Hugo Apotheke", "apotheke");
+
+		// Estonia and Poland (#288): institutions named by a word that also names their kind.
+		await facility("EE", "Põhja-Eesti Regionaalhaigla", "haiglad");
+		await facility("EE", "Tartu Ülikooli Kliinikum", "haiglad");
+		await facility("EE", "Ida-Viru Keskhaigla", "haiglad");
+		await facility("PL", "MEDYCZNE LABORATORIUM DIAGNOSTYKA", "diagnostyka");
+		await facility("PL", "Laboratorium Analiz Medycznych", "diagnostyka");
+
+		// Slovenia (#288): doctors at a health centre with no page of its own.
+		const tolmin = await place("SI", "commune", "128", "Tolmin");
+		const zdTolmin = await site(tolmin, "Zdravstveni dom Tolmin", {
+			slug: null,
+			kind: "health_center",
+		});
+		const privateTolmin = await site(tolmin, "Zasebna ambulanta Tolmin", {
+			slug: null,
+			kind: "office",
+		});
+		await practitioner("Novak", "Ana", { country: "SI", siteId: zdTolmin, placeIds: [tolmin] });
+		await practitioner("Kranjc", "Luka", { country: "SI", siteId: zdTolmin, placeIds: [tolmin] });
+		await practitioner("Zupan", "Eva", {
+			country: "SI",
+			siteId: privateTolmin,
+			placeIds: [tolmin],
+		});
 	});
 
 	afterAll(async () => {
@@ -232,6 +258,45 @@ describe.skipIf(!url)("search by name (database)", () => {
 		// A person's name keeps every word typed, kind words included.
 		expect(await names("Hôpital Martin", "FR")).toEqual([]);
 		expect((await names("Martin", "FR")).sort()).toEqual(["Martin", "Martin"]);
+	});
+
+	it("finds an institution by the word of its kind it is known by (#288)", async () => {
+		expect((await names("Regionaalhaigla", "EE"))[0]).toBe("Põhja-Eesti Regionaalhaigla");
+		expect((await names("PERH", "EE"))[0]).toBe("Põhja-Eesti Regionaalhaigla");
+		expect((await names("Kliinikum", "EE"))[0]).toBe("Tartu Ülikooli Kliinikum");
+		const found = await searchPractitioners({ country: "PL", name: "Diagnostyka", page: 1 });
+		expect(found.results.map((row) => row.lastName)).toEqual(["MEDYCZNE LABORATORIUM DIAGNOSTYKA"]);
+	});
+
+	it("lists the doctors of a health centre named as such, never by a person's name (#288)", async () => {
+		const sites = async (query: string) => practiceSitesNamed({ query, country: "SI" });
+		const [zd] = await sites("Zdravstveni dom Tolmin");
+		expect(zd).toBeDefined();
+		expect(await sites("ZD Tolmin")).toEqual([zd]);
+		// Not a person's name, not another market's, not a place of care with a page of its own.
+		expect(await sites("Ana Novak")).toEqual([]);
+		expect(await practiceSitesNamed({ query: "ZD Tolmin", country: "HR" })).toEqual([]);
+		expect(await practiceSitesNamed({ query: "Hôpital Lariboisière", country: "FR" })).toEqual([]);
+		const doctors = await searchPractitioners({ country: "SI", siteIds: [zd as number], page: 1 });
+		expect(doctors.results.map((row) => row.lastName)).toEqual(["Kranjc", "Novak"]);
+		expect(doctors.results.map((row) => row.siteName)).toEqual([
+			"Zdravstveni dom Tolmin",
+			"Zdravstveni dom Tolmin",
+		]);
+	});
+
+	it("looks the initials of a name up among the establishments only (#288)", async () => {
+		// "Agostino Gemelli" finds "A. Gemelli" (above), "Denise Martin" finds Denise Martin, a
+		// person's name with its first name's initial too; the initials themselves are looked up
+		// among the establishments only (search-volumes.integration.test.ts reads the plan).
+		expect(
+			(await searchPractitioners({ country: "FR", name: "Denise Martin", page: 1 })).results.map(
+				(row) => row.firstName,
+			),
+		).toEqual(["Denise"]);
+		expect(await names("Agostino Gemelli", "IT")).toEqual([
+			"Fondazione Policlinico Universitario A. Gemelli IRCCS",
+		]);
 	});
 
 	it("lists the establishments of the place searched, and the practitioners there", async () => {

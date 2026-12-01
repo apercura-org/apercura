@@ -200,6 +200,11 @@ export const PL_SEARCH_ALIASES = {
 			"poradnie-chorob-wewnetrznych": ["choroby wewnętrzne", "geriatra", "geriatria"],
 		},
 		unlisted: ["apteka", "apteki", "farmaceuta", "pogotowie", "karetka", "ratownictwo medyczne"],
+		// The lab chain people know by its name, also the field's word (the `diagnostyka` listing):
+		// its laboratories first, as the register names them (#288).
+		institutions: {
+			Diagnostyka: "Medyczne Laboratorium Diagnostyka",
+		},
 	},
 	en: {
 		listings: {

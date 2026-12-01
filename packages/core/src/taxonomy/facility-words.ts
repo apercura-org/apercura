@@ -197,7 +197,20 @@ export const FACILITY_KIND_WORDS: Readonly<Record<SearchAliasLanguage, readonly 
 		"keskus",
 	],
 	lt: ["ligonine", "vaistine", "klinika", "klinikos", "centras", "poliklinika", "universitetine"],
-	sl: ["bolnisnica", "lekarna", "zdravstveni", "dom", "klinika", "center", "splosna"],
+	// "ZD Ljubljana", "ZP Bovec": a health centre (zdravstveni dom) and its station (#288).
+	sl: [
+		"bolnisnica",
+		"lekarna",
+		"zdravstveni",
+		"zdravstvena",
+		"dom",
+		"postaja",
+		"zd",
+		"zp",
+		"klinika",
+		"center",
+		"splosna",
+	],
 	hr: [
 		"bolnica",
 		"ljekarna",

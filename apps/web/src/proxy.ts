@@ -234,7 +234,12 @@ async function searchShortcut(request: NextRequest): Promise<{
 				const target = await searchRedirect(
 					// "Où ?" is a postcode only in the format of the market searched.
 					parseSearchQuery(
-						{ quoi: params.get("quoi"), ou: params.get("ou"), pres: params.get("pres") },
+						{
+							quoi: params.get("quoi"),
+							ou: params.get("ou"),
+							lieu: params.get("lieu"),
+							pres: params.get("pres"),
+						},
 						chosen ?? marketOf(locale),
 					),
 					Number.isInteger(page) && page > 0 ? page : 1,

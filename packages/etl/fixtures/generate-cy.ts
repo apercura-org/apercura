@@ -112,6 +112,30 @@ export const CY_UNITS: {
 		postcodes: ["8010", "8020"],
 		population: 37297,
 	},
+	// Two communities of one name in two districts, of about one size: the search asks which one
+	// is meant, and each choice leads to its own (#288).
+	{
+		code: "1307",
+		census: "Αγία Μαρίνα",
+		name: "Αγία Μαρίνα",
+		latin: "Agia Marina",
+		district: "Λευκωσία",
+		latitude: 35.0436,
+		longitude: 33.0381,
+		postcodes: ["2722"],
+		population: 612,
+	},
+	{
+		code: "6203",
+		census: "Αγία Μαρίνα",
+		name: "Αγία Μαρίνα",
+		latin: "Agia Marina",
+		district: "Πάφος",
+		latitude: 34.9856,
+		longitude: 32.3628,
+		postcodes: ["8854"],
+		population: 598,
+	},
 	// Not counted by the census: no place.
 	{
 		code: "3000",
