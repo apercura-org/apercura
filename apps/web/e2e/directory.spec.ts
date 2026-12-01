@@ -256,23 +256,32 @@ test("the home page's register figures come from the directory, nurses included"
 			.textContent();
 		return Number((text ?? "").replace(/\D/g, ""));
 	};
-	const counts = {
-		doctors: await value("Médecins"),
-		dentists: await value("Chirurgiens-dentistes"),
-		midwives: await value("Sages-femmes"),
-		nurses: await value("Infirmiers libéraux"),
-		physiotherapists: await value("Masseurs-kinésithérapeutes libéraux"),
-	};
-	// Every profession of the fixtures has practitioners with a public page.
-	for (const count of Object.values(counts)) expect(count).toBeGreaterThan(0);
-	// The total is the hero's count of pages; the pages with an address are a share of it (#290).
+	// One row per imported profession, in the default list's order (#290), each counted.
+	const labels = await figures.locator("dt").allTextContents();
+	expect(labels).toEqual([
+		"Médecins",
+		"Chirurgiens-dentistes",
+		"Sages-femmes",
+		"Infirmiers libéraux",
+		"Masseurs-kinésithérapeutes libéraux",
+		"Pédicures-podologues libéraux",
+		"Orthophonistes libéraux",
+		"Orthoptistes libéraux",
+		"Total des fiches",
+		"Dont fiches avec une adresse d’exercice publique",
+	]);
+	const counts = await Promise.all(labels.slice(0, -2).map((label) => value(label)));
+	// The fixtures' doctors, dentists, midwives, nurses and physiotherapists have public pages.
+	for (const count of counts.slice(0, 5)) expect(count).toBeGreaterThan(0);
+	// The total is the hero's count of pages, whatever the fixtures hold or other tests changed;
+	// the professions add up to at most it, and the pages with an address are a share of it.
 	const total = await value("Total des fiches");
-	expect(total).toBeGreaterThanOrEqual(Object.values(counts).reduce((a, b) => a + b, 0));
 	const lead = await page
 		.getByText(/fiches, gratuites pour tous\./)
 		.first()
 		.textContent();
 	expect(Number((lead ?? "").split("fiches")[0]?.replace(/\D/g, ""))).toBe(total);
+	expect(counts.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(total);
 	const withAddress = await value("Dont fiches avec une adresse d’exercice publique");
 	expect(withAddress).toBeGreaterThan(0);
 	expect(withAddress).toBeLessThanOrEqual(total);

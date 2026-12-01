@@ -4,7 +4,8 @@
 --
 -- - `activities.ameli_phone`: the Ameli phone of the practitioner at the site's street address,
 --   written by the import's strict Ameli matching (`matchAmeli`), cleared when it no longer
---   matches. Never a claim's callback number: claims read the site's registry phone.
+--   matches. Never a claim's callback number: claims read the site's registry phone. The
+--   import's role may update it (column grant, as for the activity columns it owns).
 -- - `stg_ameli.phone`, `stg_ameli.street`: the Ameli row's phone (E.164) and street line.
 -- - `directory.street_match_key()`: the house number and the significant words of a street line,
 --   without street types, articles and repetition indices, so the registry's `12 bis Avenue de la
@@ -20,6 +21,11 @@ SET LOCAL lock_timeout = '5s';
 ALTER TABLE "directory"."activities" ADD COLUMN "ameli_phone" text;--> statement-breakpoint
 ALTER TABLE "directory"."stg_ameli" ADD COLUMN "phone" text;--> statement-breakpoint
 ALTER TABLE "directory"."stg_ameli" ADD COLUMN "street" text;--> statement-breakpoint
+
+-- The import updates activities column by column (0004): it owns this one too. Nothing else is
+-- widened: the app and the read-only role already read the table; `stg_ameli` is granted whole.
+GRANT UPDATE (ameli_phone) ON directory.activities TO apercura_etl;
+--> statement-breakpoint
 
 CREATE OR REPLACE FUNCTION directory.street_match_key(value text)
 RETURNS text

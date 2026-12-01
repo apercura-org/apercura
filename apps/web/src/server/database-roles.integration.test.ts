@@ -129,6 +129,10 @@ describe.skipIf(!url)("database roles (database)", () => {
 			).toBe(false);
 		}
 		expect(await canColumn("apercura_etl", "directory.activities", "hidden", "UPDATE")).toBe(false);
+		// The Ameli phone is the import's own (#290, migration 0045).
+		expect(await canColumn("apercura_etl", "directory.activities", "ameli_phone", "UPDATE")).toBe(
+			true,
+		);
 		for (const table of ["practitioner_profiles", "practitioner_slug_aliases", "suppressions"]) {
 			expect(await can("apercura_etl", `directory.${table}`, "UPDATE"), table).toBe(false);
 		}
