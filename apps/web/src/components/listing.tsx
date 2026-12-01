@@ -35,9 +35,16 @@ import type { LandingPayload } from "~/server/queries/types";
 /** How many places the narrowing shows before its disclosure. */
 const PLACES_SHOWN = 6;
 
-/** The home's figures, and a hub's: large numbers in a row, each with a hairline at its start. */
+/**
+ * The home's figures, and a hub's: large numbers, each with a hairline at its start. Two columns
+ * on a phone, then as many 10.5rem columns as fit, sharing the row: three at 768 px, five from
+ * 1024 px. A market with a few figures holds them in one row; one with many (France's ten)
+ * wraps to more rows rather than squeezing each figure under its label's width (#318). The
+ * number sits at the foot of its column, so a label on two lines never lifts it out of line
+ * with its neighbours.
+ */
 export const FIGURES_GRID =
-	"grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-3 lg:grid-flow-col lg:grid-cols-none lg:auto-cols-fr [&>div]:justify-between [&>div]:border-s [&>div]:border-rule-soft [&>div]:ps-4";
+	"grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))] [&>div]:justify-between [&>div]:border-s [&>div]:border-rule-soft [&>div]:ps-4";
 
 /**
  * The computed facts of a listing: agreement sectors (or, for professions
