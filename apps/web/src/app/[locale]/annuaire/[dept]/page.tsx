@@ -6,7 +6,7 @@ import { PlaceHub } from "~/components/place-hub";
 import { marketOf } from "~/i18n/locales";
 import { permanentRedirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
-import { isDepartmentSlug, placeLabel } from "~/lib/places";
+import { isDepartmentSlug, placeInText, placeName } from "~/lib/places";
 import { DESCRIPTION_MAX, fitText, pageMetadata, pickTitle, shortPlaceName } from "~/lib/seo";
 import { databaseAvailable } from "~/server/db";
 import { getPlaceHub, sampleDepartmentSlugs } from "~/server/queries/hubs";
@@ -53,10 +53,15 @@ async function resolve(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-	const { locale, country, department, hub, href } = await resolve(params);
+	const { locale, department, hub, href } = await resolve(params);
 	const t = await getTranslations({ locale, namespace: "Directory" });
-	const place = placeLabel(department, country);
-	const short = placeLabel({ ...department, name: shortPlaceName(department.name) }, country);
+	const tListing = await getTranslations({ locale, namespace: "Listing" });
+	const place = placeInText(department, locale, tListing);
+	const short = placeInText(
+		{ ...department, name: shortPlaceName(department.name) },
+		locale,
+		tListing,
+	);
 	return pageMetadata({
 		locale,
 		href,
@@ -83,7 +88,7 @@ export default async function DepartmentHub({ params }: Props) {
 			hub={hub}
 			trail={[
 				{ label: t("title"), href: "/annuaire" },
-				{ label: department.name, href },
+				{ label: placeName(department, locale), href },
 			]}
 		/>
 	);

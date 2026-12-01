@@ -220,6 +220,13 @@ export const practitioners = directory.table(
 		/** Consecutive import runs in which the person was absent from the source. */
 		missingRuns: smallint().notNull().default(0),
 		removedAt: timestamp({ withTimezone: true }),
+		/**
+		 * A removed page that its source now lists as part of another place (a Walloon home's site at
+		 * the home's own address, #280): its URL answers a permanent redirect to that place's page.
+		 */
+		mergedIntoId: integer().references((): AnyPgColumn => practitioners.id, {
+			onDelete: "set null",
+		}),
 		billingSector: text(),
 		optam: text(),
 		carteVitale: boolean(),
@@ -247,6 +254,10 @@ export const practitioners = directory.table(
 		uniqueIndex("practitioners_national_id_uq").on(table.country, table.idScheme, table.nationalId),
 		uniqueIndex("practitioners_slug_uq").on(table.slug),
 		index("practitioners_primary_place_idx").on(table.primaryPlaceId),
+		// The purge deletes practitioners: their merged pages' pointers are found by this index.
+		index("practitioners_merged_into_idx")
+			.on(table.mergedIntoId)
+			.where(sql`${table.mergedIntoId} IS NOT NULL`),
 		index("practitioners_listing_idx")
 			.on(table.listingSlug, table.primaryPlaceId)
 			.where(sql`${table.indexable}`),

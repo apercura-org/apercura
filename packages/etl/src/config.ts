@@ -1884,7 +1884,10 @@ export type BeOptions = {
 	sources: BeSourceId[];
 	/** Flanders' care facilities, the OGC API's items (`ETL_BE_VLAANDEREN_URL`). */
 	vlaanderenUrl: string;
-	/** Wallonia's establishments for older people, ODWB's JSON export (`ETL_BE_WALLONIE_URL`). */
+	/**
+	 * Wallonia's establishments for older people, the Public Service of Wallonia's CSV download
+	 * (`ETL_BE_WALLONIE_URL`; ODWB's JSON export of the same dataset is read too).
+	 */
 	wallonieUrl: string;
 	/**
 	 * GeoNames' Belgian extract and postal codes, for a first run without places

@@ -10,7 +10,7 @@ import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname, Link } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
-import { placeLabel } from "~/lib/places";
+import { placeLabel, placeName } from "~/lib/places";
 import { standaloneLink } from "~/lib/rhythm";
 import { CONTENT_LANGUAGES, pageMetadata } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
@@ -68,7 +68,7 @@ export default async function DirectoryPage({ params }: PageProps<"/[locale]/ann
 						name: t("title"),
 						items: index.regions.flatMap((region) =>
 							region.departments.map((department) => ({
-								name: placeLabel(department, marketOf(locale)),
+								name: placeLabel(department, marketOf(locale), locale),
 								url: `${origin}${getPathname({
 									href: { pathname: "/annuaire/[dept]", params: { dept: department.slug } },
 									locale,
@@ -90,13 +90,15 @@ export default async function DirectoryPage({ params }: PageProps<"/[locale]/ann
 						<PageSection
 							key={region.code || "none"}
 							id={`region-${region.code || "none"}`}
-							title={region.name || t("otherRegion")}
+							title={
+								region.name ? placeName({ kind: "region", ...region }, locale) : t("otherRegion")
+							}
 						>
 							<CountLinks
 								locale={locale}
 								items={region.departments.map((department) => ({
 									key: department.id,
-									label: placeLabel(department, marketOf(locale)),
+									label: placeLabel(department, marketOf(locale), locale),
 									href: { pathname: "/annuaire/[dept]", params: { dept: department.slug } },
 									count: department.practitionerCount,
 								}))}
@@ -107,7 +109,7 @@ export default async function DirectoryPage({ params }: PageProps<"/[locale]/ann
 										href={{ pathname: "/annuaire/[dept]", params: { dept: region.slug } }}
 										className={`link ${standaloneLink} text-body`}
 									>
-										{t("regionLink", { place: region.name })}
+										{t("regionLink", { place: placeName({ kind: "region", ...region }, locale) })}
 									</Link>
 								</p>
 							) : null}

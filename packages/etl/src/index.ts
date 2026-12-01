@@ -119,9 +119,10 @@ Commands:
   etl:be        Import Belgian places of care: Flanders' hospitals, psychiatric hospitals,
                 care homes, psychiatric care homes, mental-health centres and home nursing
                 services (Departement Zorg, Modellicentie voor gratis hergebruik, "Bron:
-                VAZG") and Wallonia's care homes (AViQ via ODWB, CC BY 4.0; directors' and
-                representatives' names never read), at the lists' points, placed in GeoNames'
-                municipalities, rebuild read models.
+                VAZG") and Wallonia's care homes (AViQ via the Public Service of Wallonia,
+                CC BY 4.0; a home's site at its own address merged into its page; directors'
+                and representatives' names never read), at the lists' points, placed in
+                GeoNames' municipalities, rebuild read models.
   etl:places    Import regions, departments, communes and arrondissements
                 (geo.api.gouv.fr), or with --country at the Austrian
                 Bundesländer and Gemeinden (Statistik Austria), or with --country gb
@@ -344,7 +345,7 @@ Flags (etl:be):
                           both).
                           As for etl:at. A list that cannot be read or fails its checks is left
                           out and keeps its rows (exit code 3). --source-dir reads
-                          vazg-zorgvoorzieningen.json, aviq-etablissements-aines.json and, when
+                          vazg-zorgvoorzieningen.json, spw-etab-aines.csv and, when
                           Belgium has no places yet, be-geonames.txt, be-postcodes.txt and
                           be-places-state.json.
 

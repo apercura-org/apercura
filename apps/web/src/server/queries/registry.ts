@@ -34,6 +34,7 @@ type RunRow = {
 	importedAt: string;
 	checkedAt: string;
 	files: Record<string, { lastModified?: string | null } | null> | null;
+	sources?: Record<string, { listDate?: string | null } | null> | null;
 };
 
 /** `Last-Modified` header (HTTP date) to an ISO date, or null when unreadable. */
@@ -59,8 +60,15 @@ export async function getRegistryStatus(): Promise<RegistryStatus | null> {
 	return { ...status, files };
 }
 
-/** An import's status: dates of the last import and check, and of every file it read. */
-export type ImportStatus = Omit<RegistryStatus, "files"> & { files: Record<string, string> };
+/**
+ * An import's status: dates of the last import and check, of every file it read, and of the lists
+ * that date their own records (`listDates`, by source: Wallonia's extraction date), which can be
+ * far behind the import.
+ */
+export type ImportStatus = Omit<RegistryStatus, "files"> & {
+	files: Record<string, string>;
+	listDates: Record<string, string>;
+};
 
 /**
  * The status of one market's import (`directory.etl_runs.source`: `fr`, `at`, `gb`, `cz`, `es`, `it`, `de`, `ch`, `ee`, `pl`, `no`, `fi`, `lt`, `cy`, `lv`, `se`): when it last
@@ -104,9 +112,10 @@ export async function getImportStatus(
 			to_char(ok.finished_at AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS "importedAt",
 			to_char(coalesce(checked.finished_at, ok.finished_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD')
 				AS "checkedAt",
-			ok.files
+			ok.files,
+			ok.stats -> 'sources' AS sources
 		FROM (
-			SELECT finished_at, files FROM directory.etl_runs
+			SELECT finished_at, files, stats FROM directory.etl_runs
 			WHERE source = ${source} AND status = 'succeeded' AND finished_at IS NOT NULL
 			ORDER BY id DESC LIMIT 1
 		) ok
@@ -122,7 +131,12 @@ export async function getImportStatus(
 		const date = isoDate(file?.lastModified);
 		if (date) files[key] = date;
 	}
-	return { importedAt: row.importedAt, checkedAt: row.checkedAt, files };
+	const listDates: Record<string, string> = {};
+	for (const [key, source] of Object.entries(row.sources ?? {})) {
+		const date = source?.listDate;
+		if (typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date)) listDates[key] = date;
+	}
+	return { importedAt: row.importedAt, checkedAt: row.checkedAt, files, listDates };
 }
 
 /**

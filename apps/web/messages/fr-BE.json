@@ -51,7 +51,7 @@
 		"registry": {
 			"heading": "Construit sur les listes ouvertes des régions",
 			"intro": "Chaque page part d’une liste publique : les établissements agréés par le Departement Zorg de Flandre (Bron: VAZG) et les maisons de repos de Wallonie de la liste de l’AViQ (CC BY 4.0). Les hôpitaux de Bruxelles et de Wallonie, les pharmacies et les professionnels n’y figurent pas encore, faute de liste ouverte. Personne ne paie pour y figurer et personne n’en est exclu.",
-			"sourceName": "Departement Zorg (VAZG) ; AViQ (ODWB)"
+			"sourceName": "Departement Zorg (VAZG) ; AViQ (Service public de Wallonie)"
 		},
 		"pro": {
 			"heading": "Vous dirigez un hôpital, une maison de repos ou un service de soins ?",
@@ -111,9 +111,9 @@
 	},
 	"Listing": {
 		"count": "{count, plural, one {# établissement} many {# établissements} other {# établissements}}",
-		"metaTitle": "{count, plural, one {{listing} à {place} : # établissement · Apercura} many {{listing} à {place} : # établissements · Apercura} other {{listing} à {place} : # établissements · Apercura}}",
-		"metaDescription": "{count, plural, one {# établissement recensé comme {occupation} à {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} many {# établissements recensés comme {occupation} à {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} other {# établissements recensés comme {occupation} à {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.}}",
-		"lead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type à {place}.} many {Les listes ouvertes comptent # établissements de ce type à {place}.} other {Les listes ouvertes comptent # établissements de ce type à {place}.}}",
+		"metaTitle": "{count, plural, one {{listing} {place} : # établissement · Apercura} many {{listing} {place} : # établissements · Apercura} other {{listing} {place} : # établissements · Apercura}}",
+		"metaDescription": "{count, plural, one {# établissement recensé comme {occupation} {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} many {# établissements recensés comme {occupation} {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} other {# établissements recensés comme {occupation} {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.}}",
+		"lead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type {place}.} many {Les listes ouvertes comptent # établissements de ce type {place}.} other {Les listes ouvertes comptent # établissements de ce type {place}.}}",
 		"practitionersHeading": "{count, plural, one {L’établissement} many {Les # établissements} other {Les # établissements}}",
 		"columns": {
 			"practitioner": "Établissement"
@@ -121,7 +121,7 @@
 		"facts": {
 			"sources": "Departement Zorg (VAZG), AViQ, GeoNames"
 		},
-		"communesHeading": "{listing} : communes de {place}",
+		"communesHeading": "{listing} : communes {place}",
 		"nearbyHeading": "{listing} : communes voisines",
 		"hubMetaTitle": "{count, plural, one {{listing} en Belgique : # établissement · Apercura} many {{listing} en Belgique : # établissements · Apercura} other {{listing} en Belgique : # établissements · Apercura}}",
 		"hubMetaDescription": "{count, plural, one {# établissement recensé comme {occupation} en Belgique, par province : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.} many {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.} other {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.}}",
@@ -129,10 +129,15 @@
 		"hubLead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type en Belgique.} many {Les listes ouvertes comptent # établissements de ce type en Belgique.} other {Les listes ouvertes comptent # établissements de ce type en Belgique.}}",
 		"departmentsHeading": "{listing} par province",
 		"departmentsIntro": "Choisissez une province pour voir ses communes et ses établissements.",
-		"metaDescriptionPage": "{count, plural, one {Page {page} sur {pages} : # établissement recensé comme {occupation} à {place}.} many {Page {page} sur {pages} : # établissements recensés comme {occupation} à {place}.} other {Page {page} sur {pages} : # établissements recensés comme {occupation} à {place}.}}",
-		"metaDescriptionPageRange": "{count, plural, one {Page {page} sur {pages}, de {first} à {last} : # établissement recensé comme {occupation} à {place}.} many {Page {page} sur {pages}, de {first} à {last} : # établissements recensés comme {occupation} à {place}.} other {Page {page} sur {pages}, de {first} à {last} : # établissements recensés comme {occupation} à {place}.}}",
+		"metaDescriptionPage": "{count, plural, one {Page {page} sur {pages} : # établissement recensé comme {occupation} {place}.} many {Page {page} sur {pages} : # établissements recensés comme {occupation} {place}.} other {Page {page} sur {pages} : # établissements recensés comme {occupation} {place}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Page {page} sur {pages}, de {first} à {last} : # établissement recensé comme {occupation} {place}.} many {Page {page} sur {pages}, de {first} à {last} : # établissements recensés comme {occupation} {place}.} other {Page {page} sur {pages}, de {first} à {last} : # établissements recensés comme {occupation} {place}.}}",
 		"hubMetaTitleShort": "{listing} en Belgique · Apercura",
-		"allSpecialties": "Tous les types d’établissement à {place}"
+		"allSpecialties": "Tous les types d’établissement {place}",
+		"metaTitlePage": "{listing} {place}, page {page} · Apercura",
+		"title": "{listing} {place}",
+		"establishmentsHeading": "Établissements {place}",
+		"metaTitleShort": "{listing} {place} · Apercura",
+		"authoritiesHeading": "{listing} : autorités locales {place}"
 	},
 	"Directory": {
 		"metaTitle": "Annuaire des établissements de soins par lieu · Apercura",
@@ -140,13 +145,15 @@
 		"lead": "{count, plural, one {# établissement, par province et par commune.} many {# établissements, par province et par commune.} other {# établissements, par province et par commune.}}",
 		"otherRegion": "Autres lieux",
 		"emptyBody": "Les listes ouvertes de Belgique n’ont pas encore été importées ici. Revenez après le prochain import.",
-		"placeMetaTitle": "Hôpitaux et maisons de repos à {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# établissement de soins à {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.} many {# établissements de soins à {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.} other {# établissements de soins à {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.}}",
-		"placeTitle": "Établissements de soins à {place}",
-		"placeLead": "{count, plural, one {# établissement à {place}.} many {# établissements à {place}.} other {# établissements à {place}.}}",
+		"placeMetaTitle": "Hôpitaux et maisons de repos {place} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# établissement de soins {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.} many {# établissements de soins {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.} other {# établissements de soins {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.}}",
+		"placeTitle": "Établissements de soins {place}",
+		"placeLead": "{count, plural, one {# établissement {place}.} many {# établissements {place}.} other {# établissements {place}.}}",
 		"specialtiesHeading": "Par type d’établissement",
-		"communesHeading": "Communes de {place}",
-		"placeMetaTitleShort": "Établissements de soins à {place} · Apercura"
+		"communesHeading": "Communes {place}",
+		"placeMetaTitleShort": "Établissements de soins {place} · Apercura",
+		"establishmentsHeading": "Établissements {place}",
+		"authoritiesHeading": "Autorités locales {place}"
 	},
 	"Establishment": {
 		"source": "Departement Zorg (VAZG), AViQ"
@@ -342,7 +349,7 @@
 			"how": {
 				"heading": "D’où viennent les pages",
 				"body": [
-					"Les pages sont construites chaque mois à partir de la liste des établissements agréés par le Departement Zorg, publiée par Digitaal Vlaanderen sous la licence type flamande de réutilisation gratuite (Bron: VAZG), et de la liste des établissements pour aînés de l’AViQ, republiée par Open Data Wallonie-Bruxelles (CC BY 4.0). Les provinces, communes et codes postaux viennent de GeoNames (CC BY 4.0). La page des données cite chaque source avec sa licence et sa date, et ce qui n’est pas encore couvert."
+					"Les pages sont construites chaque mois à partir de la liste des établissements agréés par le Departement Zorg, publiée par Digitaal Vlaanderen sous la licence type flamande de réutilisation gratuite (Bron: VAZG), et de la liste des établissements pour aînés de l’AViQ, publiée par le Service public de Wallonie (CC BY 4.0). Les provinces, communes et codes postaux viennent de GeoNames (CC BY 4.0). La page des données cite chaque source avec sa licence et sa date, et ce qui n’est pas encore couvert."
 				]
 			},
 			"who": {
@@ -456,7 +463,7 @@
 			"sources": {
 				"heading": "Sources",
 				"body": [
-					"Les établissements de Flandre viennent de la liste des établissements de soins agréés par le Departement Zorg, publiée par Digitaal Vlaanderen sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik) ; les maisons de repos de Wallonie de la liste des établissements pour aînés de l’AViQ, republiée par Open Data Wallonie-Bruxelles (ODWB) sous Creative Commons Attribution 4.0 (CC BY 4.0) ; les provinces, communes, localités et codes postaux de GeoNames, sous CC BY 4.0. Chaque source est citée :"
+					"Les établissements de Flandre viennent de la liste des établissements de soins agréés par le Departement Zorg, publiée par Digitaal Vlaanderen sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik) ; les maisons de repos de Wallonie de la liste des établissements pour aînés de l’AViQ, publiée par le Service public de Wallonie sur le Géoportail de la Wallonie sous Creative Commons Attribution 4.0 (CC BY 4.0) ; les provinces, communes, localités et codes postaux de GeoNames, sous CC BY 4.0. Chaque source est citée :"
 				]
 			},
 			"balancing": {
@@ -668,15 +675,16 @@
 		"lead": "Chaque page belge est construite à partir d’une liste publique. Voici d’où viennent les données, sous quelle licence et quelle mention, ce qui est conservé et pourquoi, ce qui n’est pas encore couvert, quand elles ont été mises à jour, et comment corriger ou retirer une page.",
 		"status": {
 			"heading": "Dernière mise à jour",
-			"body": "Le Departement Zorg de Flandre met à jour sa liste des établissements de soins agréés chaque mois, et la liste wallonne des établissements pour aînés est republiée par ODWB quand elle change ; l’annuaire lit les deux chaque mois. Une page ne change que lorsque ses informations changent à la source.",
+			"body": "Le Departement Zorg de Flandre met à jour sa liste des établissements de soins agréés chaque mois. La liste wallonne des établissements pour aînés est extraite par le Service public de Wallonie sans calendrier annoncé : la date de ses données figure ci-dessous. L’annuaire lit les deux chaque mois, et une page ne change que lorsque ses informations changent à la source.",
 			"importedAt": "Dernier import",
 			"checkedAt": "Dernière vérification des sources",
+			"walloniaDate": "Date de la liste wallonne (AViQ)",
 			"notImported": "L’annuaire belge n’a pas encore été importé sur ce site.",
 			"notImportedValue": "Pas encore importé"
 		},
 		"sources": {
 			"heading": "Sources",
-			"body": "La Flandre publie sa liste des établissements de soins agréés par le Departement Zorg sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik), avec la mention « Bron: VAZG » ; la liste des établissements pour aînés de Wallonie de l’AViQ est republiée par Open Data Wallonie-Bruxelles sous Creative Commons Attribution 4.0 (CC BY 4.0) ; GeoNames publie ses lieux sous CC BY 4.0. Chaque mention ci-dessous est reproduite mot pour mot.",
+			"body": "La Flandre publie sa liste des établissements de soins agréés par le Departement Zorg sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik), avec la mention « Bron: VAZG » ; la liste des établissements pour aînés de Wallonie de l’AViQ est publiée par le Service public de Wallonie sous Creative Commons Attribution 4.0 (CC BY 4.0) ; GeoNames publie ses lieux sous CC BY 4.0. Chaque mention ci-dessous est reproduite mot pour mot.",
 			"caption": "Sources de données de l’annuaire belge",
 			"columns": {
 				"source": "Source",
@@ -691,7 +699,7 @@
 				},
 				"be-aviq-aines": {
 					"use": "Les maisons de repos de Wallonie : noms, adresses, points, téléphones fixes et numéros au Service public de Wallonie (jamais les noms des directeurs ni des représentants)",
-					"frequency": "Chaque mois, par l’AViQ, via Open Data Wallonie-Bruxelles"
+					"frequency": "Quand le Service public de Wallonie l’extrait à nouveau, sans calendrier annoncé (la date de ses données figure sous « Dernière mise à jour ») ; relue chaque mois"
 				},
 				"be-geonames": {
 					"use": "Les provinces, les communes (avec leur code INS de Statbel), leurs localités et codes postaux, qui placent chaque site dans sa commune",
@@ -726,7 +734,7 @@
 			"changes": "La liste flamande compte un point par site et par type de soins. L’annuaire garde une page par site des types qu’il recense (le campus d’un hôpital général ou psychiatrique, une maison de repos, une maison de soins psychiatriques, le site d’un centre de santé mentale, un service de soins infirmiers à domicile), nommé d’après son établissement quand son propre nom ne dit que son type ; il laisse de côté les services d’un hôpital (urgences, maternité, scanners), qui sont des caractéristiques de ses campus, ainsi que les centres de court séjour, centres de soins de jour, centres de services locaux, logements à assistance et l’aide familiale. La liste wallonne compte des maisons de repos, des résidences-services et des centres d’accueil de jour : l’annuaire garde les maisons de repos et ne lit jamais les noms de leurs directeurs, représentants ou pouvoirs organisateurs, leurs adresses e-mail ni leurs numéros de GSM. Chaque site est placé au point que donne sa liste, dans la commune qu’indiquent les lieux et codes postaux de GeoNames.",
 			"freeReuseLink": "La licence type flamande de réutilisation gratuite (vlaanderen.be)",
 			"flandersLink": "La liste flamande des établissements de soins agréés (metadata.vlaanderen.be)",
-			"walloniaLink": "Les établissements pour aînés de Wallonie (odwb.be)"
+			"walloniaLink": "Les établissements pour aînés de Wallonie (geoportail.wallonie.be)"
 		},
 		"coverage": {
 			"heading": "Établissements couverts",

@@ -1,3 +1,4 @@
+import { localizedPlaceName } from "@apercura/core";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { MARKET_COUNTRIES, type MarketCountry, marketOf } from "~/i18n/locales";
@@ -114,16 +115,22 @@ export const searchRouter = createTRPCRouter({
 			await limitSuggestions(ctx);
 			const country = input.market ?? marketOf(input.locale);
 			const places = input.q.length >= 2 ? await suggestPlaces(input.q, 8, country) : [];
+			// A Belgian province or Swiss canton in the form's language (`Luik`, `Genf`, #280).
+			const language = input.locale.split("-")[0] ?? input.locale;
+			const named = (kind: string, code: string | null, name: string) =>
+				code ? localizedPlaceName(country, language, { kind, code, name }) : name;
 			return {
 				places: places.map((place) => ({
 					id: place.id,
 					kind: place.kind,
-					name: place.name,
+					name: named(place.kind, place.code, place.name),
 					// The other name it was found by ("Tallaght" for Dublin), shown and searched.
 					alias: place.alias,
 					// Austrian and UK places are known by name: no Statistik Austria or ONS code to print.
 					departmentCode: country === "FR" ? place.departmentCode : null,
-					departmentName: place.departmentName,
+					departmentName: place.departmentName
+						? named("department", place.departmentCode, place.departmentName)
+						: null,
 				})),
 			};
 		}),

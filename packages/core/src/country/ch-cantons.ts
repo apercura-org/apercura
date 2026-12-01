@@ -39,7 +39,8 @@ export const CH_CANTONS: Readonly<Record<string, { number: number; name: string 
  * The official names of the cantons in German, French and Italian, by abbreviation: the Federal
  * Constitution names each canton in each of its language versions (art. 1: `Genf`, `Genève`,
  * `Ginevra`). Each language's pages name a canton's URL in their own language (the web app's
- * `~/lib/localized-slugs`); the page itself keeps `CH_CANTONS`' name, as its source writes it.
+ * `~/lib/localized-slugs`) and names the canton in it (`localizedPlaceName`, #280); the database
+ * keeps `CH_CANTONS`' name, as its source writes it.
  */
 export const CH_CANTON_NAMES: Readonly<Record<string, { de: string; fr: string; it: string }>> = {
 	ZH: { de: "Zürich", fr: "Zurich", it: "Zurigo" },

@@ -37,7 +37,7 @@ import { genderOf, getTaxonomyLabels, inSentence } from "~/lib/labels";
 import { professionFees, professionSlugOf, showsBillingFacts } from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
 import { ownerContentOf } from "~/lib/owner-content";
-import { isDepartmentCity } from "~/lib/places";
+import { isDepartmentCity, placeName } from "~/lib/places";
 import { displayId, identityOf, parsePractitionerKey } from "~/lib/practitioner-key";
 import {
 	actionPlan,
@@ -68,7 +68,11 @@ import {
 } from "~/lib/structured-data";
 import { databaseAvailable } from "~/server/db";
 import { practitionerOgImageOf } from "~/server/og/practitioner-image";
-import { getPractitionerPage, samplePractitionerSlugs } from "~/server/queries/practitioner";
+import {
+	getMergedPractitionerSlug,
+	getPractitionerPage,
+	samplePractitionerSlugs,
+} from "~/server/queries/practitioner";
 import { photoUrl } from "~/server/storage";
 
 /** The first request of a page waits for the complete page, never a shell. */
@@ -103,6 +107,16 @@ async function resolve(params: Props["params"]) {
 	const segment = parsePractitionerKey(locale, slug);
 	if (!segment) notFound();
 	const page = await getPractitionerPage(identityOf(segment));
+	if (!page) {
+		// A page merged into another (a Walloon home's site at the home's address, #280) moves there.
+		const merged = await getMergedPractitionerSlug(identityOf(segment));
+		if (merged) {
+			permanentRedirect({
+				href: { pathname: "/praticien/[slug]", params: { slug: merged } },
+				locale,
+			});
+		}
+	}
 	const decision = practitionerRoute(
 		slug,
 		page && {
@@ -142,7 +156,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	);
 	// A London practice is listed in its borough, without a town: the borough names its place.
 	const locality = page.commune ?? (listsPractices(payload.country) ? page.department : null);
-	const place = locality ? shortPlaceName(locality.name) : null;
+	const place = locality ? shortPlaceName(placeName(locality, locale)) : null;
 	const href = { pathname: "/praticien/[slug]", params: { slug: page.slug } } as const;
 	// The description only mentions online booking when the agenda is open.
 	const bookable = page.booking.open;
@@ -330,7 +344,7 @@ export default async function PractitionerPage({ params }: Props) {
 	}
 	if (payload.listingSlug && page.department && page.listings.department) {
 		trail.push({
-			label: page.department.name,
+			label: placeName(page.department, locale),
 			href: {
 				pathname: "/[specialite]/[dept]/[[...rest]]",
 				params: { specialite: payload.listingSlug, dept: page.department.slug, rest: undefined },
@@ -345,7 +359,7 @@ export default async function PractitionerPage({ params }: Props) {
 		!isDepartmentCity(payload.country, page.commune.code)
 	) {
 		trail.push({
-			label: page.commune.name,
+			label: placeName(page.commune, locale),
 			href: {
 				pathname: "/[specialite]/[dept]/[[...rest]]",
 				params: {
@@ -544,7 +558,7 @@ export default async function PractitionerPage({ params }: Props) {
 									labels.listing(payload.listingSlug, gender) ?? listingLabel,
 									locale,
 								),
-								place: page.commune.name,
+								place: placeName(page.commune, locale),
 							})}
 							items={page.neighbours.map((neighbour) => ({
 								key: neighbour.id,

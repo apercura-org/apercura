@@ -216,6 +216,33 @@ export async function getPractitionerPage(
 }
 
 /**
+ * The slug of the page a removed page was merged into (`practitioners.merged_into_id`, migration
+ * 0045: a Walloon care home's site at the home's own address, which had a page of its own), for
+ * its URL's permanent redirect; null when the page was not merged, or its target has no page.
+ * Tagged by both practitioners: either one's next import change expires it.
+ */
+export async function getMergedPractitionerSlug(
+	key: Pick<PractitionerKey, "country" | "idScheme" | "nationalId">,
+): Promise<string | null> {
+	"use cache";
+	cacheTag(cacheTags.coarse.practitioner);
+	const { country, idScheme, nationalId } = key;
+	const [row] = await getSql()<{ id: number; targetId: number | null; slug: string | null }[]>`
+		SELECT p.id, t.id AS "targetId", pg.slug
+		FROM directory.practitioners p
+		LEFT JOIN directory.practitioners t ON t.id = p.merged_into_id AND t.status = 'active'
+		LEFT JOIN directory.practitioner_pages pg ON pg.practitioner_id = t.id
+		WHERE p.country = ${country} AND p.id_scheme = ${idScheme} AND p.national_id = ${nationalId}
+			AND p.status = 'removed'
+	`;
+	if (row) cacheTag(cacheTags.practitioner(row.id));
+	if (row?.targetId) cacheTag(cacheTags.practitioner(row.targetId));
+	if (row?.slug) cacheLife("max");
+	else cacheLife("days");
+	return row?.slug ?? null;
+}
+
+/**
  * A few practitioner slugs prerendered at build time (`generateStaticParams`
  * needs at least one with `ensureStatic`). Every other page is rendered on its
  * first request and cached.

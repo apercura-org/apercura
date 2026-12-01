@@ -43,7 +43,7 @@ export const BE_SOURCES: Readonly<
 /** File names in `--source-dir` (fixtures, offline runs) and the work directory. */
 export const BE_FILES: Readonly<Record<BeSourceId, string>> = {
 	vlaanderen: "vazg-zorgvoorzieningen.json",
-	wallonie: "aviq-etablissements-aines.json",
+	wallonie: "spw-etab-aines.csv",
 };
 
 export type BeFacility = {
@@ -79,6 +79,17 @@ export type ParseResult = {
 	quarantined: QuarantinedLine[];
 	/** Rows left out on purpose, by reason (a kind not listed, a second row of one site…). */
 	skipped: Record<string, number>;
+	/**
+	 * Places of an earlier edition that are now another place's page, by key: a Walloon home's
+	 * site at the home's own address (`skipped["site at its home's address"]`). Their pages are
+	 * removed at once and redirect to the place they were merged into (`markBeMerged`).
+	 */
+	mergedInto: { nationalId: string; into: string }[];
+	/**
+	 * The date the list's records are of (`YYYY-MM-DD`), when the list dates them: Wallonia's
+	 * extraction date (`DATE_TRANS`), which the data page prints.
+	 */
+	listDate: string | null;
 	counters: {
 		/** Rows of each kind listed, by profession code. */
 		kinds: Record<string, number>;
@@ -93,6 +104,8 @@ export const emptyResult = (source: BeSourceId): ParseResult => ({
 	rows: [],
 	quarantined: [],
 	skipped: {},
+	mergedInto: [],
+	listDate: null,
 	counters: { kinds: {}, withPoint: 0 },
 });
 

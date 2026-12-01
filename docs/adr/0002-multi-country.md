@@ -980,7 +980,8 @@ specialties mapped to the market's own terms, with catalog labels under
   nothing against pages of places of care built from lists their regions publish as open data.
   Belgium opens with Flanders' care facilities recognised by the Department of Care (Digitaal
   Vlaanderen's OGC API, monthly, Modellicentie voor gratis hergebruik, "Bron: VAZG" [BE8]) and
-  Wallonia's establishments for older people (AViQ, republished by ODWB, CC BY 4.0 [BE7]); its
+  Wallonia's establishments for older people (AViQ, published by the Public Service of Wallonia,
+  CC BY 4.0 [BE7]; read from ODWB's copy until #280, frozen from October 2023 to November 2026); its
   practitioners stay opt-in (section 4, checklist item 2). The dry run of 30 November 2026 read
   5,516 Flemish features (1,158 sites of the kinds listed: 98 general hospital campuses, 43
   psychiatric hospital campuses, 808 care homes, 39 psychiatric care homes, 83 mental-health centre
@@ -1043,7 +1044,8 @@ engine a URL in another language than its page. Amended 2026-11-30:
   are exonyms (`Amblève`), not official ones, so they are not used for URLs. A facility's or an
   establishment's slug is its own name as its source writes it, with its key: a proper name is not
   translated, and the page's route segment already says the language (`/ch-fr/etablissement/…`).
-  The pages still print a place's name as its source writes it ("Genève" under `/ch`).
+  The pages still printed a place's name as its source writes it ("Genève" under `/ch`) until
+  #280, below.
 - **Old URLs move in one hop.** A stored slug a language writes otherwise answers a 308 to the
   language's URL (`/ch-fr/apotheke/geneve` → `/ch-fr/pharmacies/geneve`, `/ch-it/spital/geneve` →
   `/ch-it/ospedali/ginevra`, `/ch/apotheke/geneve` → `/ch/apotheke/genf`,
@@ -1051,6 +1053,31 @@ engine a URL in another language than its page. Amended 2026-11-30:
   `/be/woonzorgcentra/liege` → `/be/woonzorgcentra/luik`), lowercasing and the `/ch-de` and
   `/be-nl` aliases included in the same hop. Links, canonical URLs, hreflang alternates, the
   language picker, the search's redirects and the sitemaps write the new URLs only.
+
+#### Each language's own place names, and a province said as one (#280, amends #262)
+
+#262 localised the slugs, not the names: `/be/woonzorgcentra/luik` was titled "Woonzorgcentra in
+Liège", `/be-fr/maisons-de-repos/flandre-orientale` "Maisons de repos à Oost-Vlaanderen",
+`/ch-fr/hopitaux/zurich` "Hôpitaux à Zürich". And a province shares its name with its chief town:
+"Maisons de repos à Liège" was the province (174 homes) and the city (31) alike, and "à Hainaut"
+is not French. Amended 2026-12-01:
+
+- **A page names a place as its URL does.** The places whose slugs each language writes take
+  their name in the page's language too, from the same tables (`@apercura/core`'s
+  `localizedPlaceName`, the web app's `placeName`): a Belgian province and the Brussels-Capital
+  Region (`Luik`, `Flandre orientale`, `Brussel-Hoofdstad`), a municipality of Brussels (`Elsene`
+  on `/be`, `Ixelles` on `/be-fr`), a Swiss canton (`Genf`, `Zurich`, `Ginevra`): in titles,
+  trails, lists of places, the homes, the search's suggestions and its coverage message. The
+  database keeps its one name. Every other place keeps its one name, for the reasons its slug
+  does (`Gent` on `/be-fr` too).
+- **Belgium's texts take a place with its preposition.** Its listing and hub texts say `{place}`
+  where the other markets say "à {place}" or "in {place}", and the place comes with its
+  preposition (`Listing.placeIn`): "dans la province de Liège", "dans la province d’Anvers",
+  "dans la province du Brabant wallon", "dans la Région de Bruxelles-Capitale", "à Liège"; "in de
+  provincie Luik", "in het Brussels Hoofdstedelijk Gewest", "in Liège". France tells its
+  departments from its towns by their code ("Rhône (69)"), Ireland by their name ("County
+  Cork"); a Belgian province has no code a reader knows and no such name, so it is said as one.
+  Switzerland's cantons are named in the language and still read "à Zurich": a follow-up.
 
 ## What is known per market
 
@@ -2658,7 +2685,7 @@ Market study (#82), labelled by country, all checked on 2026-11-25:
 - BE4. Departement Zorg, open data: <https://www.departementzorg.be/nl/open-data>
 - BE5. Autorité de protection des données, decision 149/2023: <https://www.autoriteprotectiondonnees.be/publications/decision-quant-au-fond-n-149-2023.pdf>
 - BE6. Ordre des médecins, opinion a166020 on e-reputation: <https://ordomedic.be/fr/avis/telematique/internet/e-reputation-evaluation-des-medecins-sur-des-plates-formes-accessibles-par-internet>
-- BE7. AViQ, Établissements pour aînés (ETAB_AINES_31370), on ODWB, CC BY 4.0: <https://www.odwb.be/explore/dataset/etab-aines-31370/>; metadata of the Public Service of Wallonia: <https://metawal.wallonie.be/geonetwork/srv/api/records/6bb4a41f-8477-4a0c-95f9-7d2807ee0589>
+- BE7. AViQ, Établissements pour aînés (ETAB_AINES_31370), CC BY 4.0: the Public Service of Wallonia's record <https://geoportail.wallonie.be/catalogue/6bb4a41f-8477-4a0c-95f9-7d2807ee0589.html> and download <https://geoservices.wallonie.be/geotraitement/spwdatadownload/results/6bb4a41f-8477-4a0c-95f9-7d2807ee0589/ETAB_AINES_31370.csv>; metadata: <https://metawal.wallonie.be/geonetwork/srv/api/records/6bb4a41f-8477-4a0c-95f9-7d2807ee0589>; ODWB's copy, stale since October 2023: <https://www.odwb.be/explore/dataset/etab-aines-31370/>
 - BE8. Digitaal Vlaanderen, Zorgvoorzieningen erkend door het Departement Zorg (metadata, Modellicentie voor gratis hergebruik, "Bron: VAZG"): <https://metadata.vlaanderen.be/srv/api/records/9531f406-ca7c-4987-9e8b-37de471a57b3>
 - NL1. BIG-register, about: <https://www.bigregister.nl/over-het-big-register>
 - NL2. data.overheid.nl, BIG-register systeemkoppeling: <https://data.overheid.nl/dataset/big-register-systeemkoppeling>

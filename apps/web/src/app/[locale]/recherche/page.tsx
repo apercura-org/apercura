@@ -20,7 +20,7 @@ import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { resolveSearchTerm } from "~/lib/listing-index";
 import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
-import { placeHint } from "~/lib/places";
+import { placeHint, placeName } from "~/lib/places";
 import { cardTownLine } from "~/lib/practitioner-view";
 import { listAreas, mayHaveRegionalGap, type RegionalGap, regionalGap } from "~/lib/regional-gap";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
@@ -345,15 +345,15 @@ async function PlaceList({
 						href={placeHref(query, candidate, marketOf(locale))}
 						className="link inline-flex min-h-11 flex-wrap items-baseline gap-x-2 py-2 text-body"
 					>
-						<span className="font-semibold">{candidate.alias ?? candidate.name}</span>
+						<span className="font-semibold">{candidate.alias ?? placeName(candidate, locale)}</span>
 						<span className="text-meta text-ink-muted">
 							{candidate.kind === "department"
 								? t("departmentPlace")
 								: candidate.kind === "region"
 									? t("regionPlace")
 									: [
-											candidate.alias ? candidate.name : null,
-											placeHint(candidate, marketOf(locale)),
+											candidate.alias ? placeName(candidate, locale) : null,
+											placeHint(candidate, marketOf(locale), locale),
 										]
 											.filter(Boolean)
 											.join(" · ")}

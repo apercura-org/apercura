@@ -90,7 +90,7 @@ test("the privacy notice and the data page credit every source word for word", a
 		await page.goto(path);
 		await expect(page.getByText(FLANDERS, { exact: true }).first()).toBeVisible();
 		await expect(page.getByText(PLACES, { exact: true }).first()).toBeVisible();
-		await expect(page.getByText(/AViQ, Direction des Aînés/).first()).toBeVisible();
+		await expect(page.getByText(/Agence pour une Vie de Qualité \(AViQ\)/).first()).toBeVisible();
 	}
 });
 
@@ -104,10 +104,11 @@ test("the data page links the licences and the lists, and says plainly what is n
 	await expect(
 		page.getByRole("link", { name: /metadata\.vlaanderen\.be/ }).first(),
 	).toHaveAttribute("href", /metadata\.vlaanderen\.be/);
-	await expect(page.getByRole("link", { name: /odwb\.be/ }).first()).toHaveAttribute(
-		"href",
-		/odwb\.be/,
-	);
+	// The Public Service of Wallonia's own record of the list, not ODWB's copy of it (#280).
+	await expect(
+		page.getByRole("link", { name: /geoportail\.wallonie\.be/ }).first(),
+	).toHaveAttribute("href", /geoportail\.wallonie\.be/);
+	await expect(page.getByRole("link", { name: /odwb\.be/ })).toHaveCount(0);
 	const notCovered = page.locator("#not-covered");
 	await expect(notCovered).toContainText(/Brussel/);
 	await expect(notCovered).toContainText(/Wallonië/);
@@ -115,6 +116,22 @@ test("the data page links the licences and the lists, and says plainly what is n
 	await expect(page.locator("#remove form")).toBeVisible();
 	await page.goto("/be-fr/donnees");
 	await expect(page.locator("#not-covered")).toContainText(/hôpitaux de Bruxelles et de Wallonie/);
+});
+
+test("the data page dates the Walloon list as the list does, and claims no monthly update (#280)", async ({
+	page,
+}) => {
+	// The fixture's records are of 30 November 2026 (`DATE_TRANS`).
+	await page.goto("/be-fr/donnees");
+	const updates = page.locator("#updates");
+	await expect(updates).toContainText("Date de la liste wallonne (AViQ)");
+	await expect(updates.locator('time[datetime="2026-11-30"]')).toBeVisible();
+	await expect(updates).toContainText(/sans calendrier annoncé/);
+	await expect(page.getByText(/Chaque mois, par l’AViQ/)).toHaveCount(0);
+	await page.goto("/be/gegevens");
+	await expect(page.locator("#updates")).toContainText("Datum van de Waalse lijst (AViQ)");
+	await expect(page.locator('#updates time[datetime="2026-11-30"]')).toBeVisible();
+	await expect(page.getByText(/Elke maand, door het AViQ/)).toHaveCount(0);
 });
 
 test("the accessibility statement is voluntary and links Unia", async ({ page }) => {

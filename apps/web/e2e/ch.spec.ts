@@ -351,6 +351,22 @@ test("Switzerland lists by canton, district and commune, and says which cantons 
 	await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
 });
 
+test("each language names the cantons in its own words, as their URLs do (#280)", async ({
+	page,
+}) => {
+	const headings: [string, RegExp][] = [
+		["/ch-fr/hopitaux/zurich", /^Hôpitaux à Zurich$/],
+		["/ch-it/farmacie/ginevra", /Ginevra$/],
+		["/ch/apotheke/genf", /Genf$/],
+	];
+	for (const [path, heading] of headings) {
+		expect((await page.goto(path))?.status(), path).toBe(200);
+		await expect(page.getByRole("heading", { level: 1 }), path).toHaveText(heading);
+	}
+	await page.goto(`/ch-it/${DIRECTORY["it-CH"]}`);
+	await expect(page.getByRole("heading", { name: /^Zurigo/ }).first()).toBeVisible();
+});
+
 test("the directory groups the districts by canton", async ({ page }) => {
 	await page.goto("/ch/verzeichnis");
 	await expect(page.getByRole("heading", { name: /Zürich/ }).first()).toBeVisible();
