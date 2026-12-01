@@ -152,6 +152,10 @@
 				"title": "Verschlüsselte Daten",
 				"description": "Nachweise, Fehlermeldungen und, wo die Online-Buchung offen ist, Termine werden auf Anwendungsebene verschlüsselt."
 			},
+			"noTracking": {
+				"title": "Kein Tracking",
+				"description": "Lesen und suchen Sie ohne Konto und ohne Cookie. Keine Werbung, keine Tracker von Dritten, und Gesundheitsdaten dienen nie Werbung, KI-Profiling oder Partnern."
+			},
 			"selfHostable": {
 				"title": "Selbst hostbar",
 				"description": "Betreiben Sie die gesamte Plattform selbst mit Docker, einschließlich Import der offenen Daten."
@@ -844,6 +848,16 @@
 			"be-geonames": {
 				"name": "GeoNames: Provinzen, Gemeinden, Ortschaften und Postleitzahlen Belgiens"
 			}
+		},
+		"noTracking": {
+			"heading": "Kein Tracking",
+			"body": [
+				"Seiten lesen und suchen braucht kein Konto und setzt kein Cookie: Die auf dieser Seite beschriebenen Cookies werden nur bei der Anmeldung im Bereich für Gesundheitsfachkräfte gesetzt oder, wo die Online-Buchung geöffnet ist, beim Absenden des Buchungsformulars. Keine Werbung, keine Tracker und keine Skripte von Dritten: Jedes Skript der Seiten kommt von dieser Website.",
+				"Ihr Gerät speichert nur eines mehr, wenn Sie es wählen: die helle oder dunkle Darstellung, im lokalen Speicher Ihres Browsers. Sie wird nie an die Website gesendet, und Sie können sie in den Einstellungen Ihres Browsers löschen.",
+				"Nur die Karten kommen nicht von dieser Website: Ihre Kacheln werden von einem Kachelserver geladen, der wie jede Website Ihre IP-Adresse erhält, aber kein Cookie und keine Konto- oder Termindaten.",
+				"Gesundheitsdaten werden nie für Werbung, für Profiling oder durch künstliche Intelligenz verwendet und nie verkauft oder an Partner weitergegeben."
+			],
+			"audience": "Die unten beschriebene Reichweitenmessung folgt denselben Regeln: kein Cookie, nichts auf Ihrem Gerät gespeichert, keine Dritten und nur zusammengefasste Statistiken."
 		}
 	},
 	"AboutPage": {
@@ -869,6 +883,20 @@
 					"Minimale Daten, für einen angegebenen Zweck erhoben und planmäßig gelöscht."
 				]
 			},
+			"noTracking": {
+				"heading": "Kein Tracking",
+				"body": [
+					"Diese Regeln gelten auf jeder öffentlichen Seite, in jedem Land; die Datenschutzerklärung nennt die Einzelheiten."
+				],
+				"list": [
+					"Seiten lesen und suchen setzt kein Cookie und braucht kein Konto. Wo die Online-Buchung geöffnet ist, buchen Sie ebenfalls ohne Konto, und ein einziges, unbedingt erforderliches Cookie wird erst beim Absenden des Buchungsformulars gesetzt, für 24 Stunden.",
+					"Keine Werbung, keine Tracker und keine Skripte von Dritten: Jedes Skript der Seiten kommt von dieser Website.",
+					"Gesundheitsdaten werden nie für Werbung, für Profiling oder durch künstliche Intelligenz verwendet und nie verkauft oder an Partner weitergegeben.",
+					"Misst die Website ihre Reichweite, dann auf ihrem eigenen Server, ohne Cookie und ohne Ihre Suchbegriffe, und sie behält nur zusammengefasste Statistiken.",
+					"Außer diesem Buchungs-Cookie speichert Ihr Gerät nur die helle oder dunkle Darstellung, falls Sie eine wählen, und sie wird nie an die Website gesendet.",
+					"Nur die Karten kommen nicht von dieser Website: Ihre Kacheln werden von einem Kachelserver geladen, der wie jede Website Ihre IP-Adresse erhält, aber kein Cookie."
+				]
+			},
 			"how": {
 				"heading": "Woher die Seiten stammen",
 				"body": [
@@ -888,6 +916,7 @@
 		},
 		"links": {
 			"data": "Daten und Quellen",
+			"privacy": "Datenschutzerklärung",
 			"openSource": "Quellcode und Lizenz"
 		},
 		"market": {
@@ -1206,7 +1235,7 @@
 			"cookies": {
 				"heading": "Cookies",
 				"body": [
-					"Es werden nur Cookies gesetzt, die für den Dienst unbedingt erforderlich sind: die Sitzung angemeldeter Gesundheitsfachkräfte, die gewählte Sprache und ein Cookie, das eine laufende Buchung auf einen Browser beschränkt (24 Stunden). Keine Cookies für Werbung oder Reichweitenmessung, keine Tracker: Daher ist kein Einwilligungsbanner nötig.",
+					"Es werden nur Cookies gesetzt, die für den Dienst unbedingt erforderlich sind: die Sitzung angemeldeter Gesundheitsfachkräfte und ein Cookie, das eine laufende Buchung auf einen Browser beschränkt (24 Stunden) und erst beim Absenden des Buchungsformulars gesetzt wird. Keine Cookies für Werbung oder Reichweitenmessung, keine Tracker: Daher ist kein Einwilligungsbanner nötig.",
 					"Statistiken beanspruchter Seiten: Jeder Aufruf erhöht die Tagessumme der Seite um eins, ohne Cookie und ohne Kennung; keine IP-Adresse und kein Browser wird gespeichert, und Browser, die nicht verfolgt werden möchten (Global Privacy Control, Do Not Track), werden nicht gezählt. Nur der Inhaber der Seite sieht diese Summen, die 13 Monate aufbewahrt werden."
 				]
 			},
@@ -1517,7 +1546,7 @@
 			"technical": {
 				"heading": "Technische Daten und Cookies",
 				"body": [
-					"Es werden nur für den Dienst unbedingt erforderliche Cookies gesetzt: die Sitzung angemeldeter Ärztinnen und Ärzte und die gewählte Sprache. Keine Werbe- oder Reichweitenmessungs-Cookies, keine Tracker.",
+					"Es werden nur für den Dienst unbedingt erforderliche Cookies gesetzt: die Sitzung angemeldeter Ärztinnen und Ärzte. Keine Werbe- oder Reichweitenmessungs-Cookies, keine Tracker.",
 					"Zur Missbrauchsabwehr werden IP-Adressen vor dem Zählen mit einem geheimen Schlüssel umgewandelt und nie als solche gespeichert; Sitzungen speichern eine gekürzte IP-Adresse. Aufrufe beanspruchter Seiten werden ohne Cookie und ohne Kennung gezählt, und nur die Inhaberin oder der Inhaber der Seite sieht sie."
 				]
 			},
@@ -4827,7 +4856,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in practices and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in practices. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; practice sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -5248,7 +5277,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in facilities and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in facilities. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -5638,7 +5667,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in places and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in places. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; place sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -6045,7 +6074,7 @@
 			"technical": {
 				"heading": "Technische Daten und Cookies",
 				"body": [
-					"Es werden nur Cookies gesetzt, die für den Dienst unbedingt erforderlich sind (§ 25 Abs. 2 TDDDG): die Sitzung angemeldeter Einrichtungen und die gewählte Sprache. Keine Werbe- oder Reichweitenmessungs-Cookies, keine Tracker.",
+					"Es werden nur Cookies gesetzt, die für den Dienst unbedingt erforderlich sind (§ 25 Abs. 2 TDDDG): die Sitzung angemeldeter Einrichtungen. Keine Werbe- oder Reichweitenmessungs-Cookies, keine Tracker.",
 					"Um Missbrauch zu begrenzen, werden IP-Adressen vor dem Zählen mit einer geheimen Schlüsselfunktion umgewandelt und nie als solche gespeichert; Sitzungen von Einrichtungen speichern eine gekürzte IP-Adresse. Aufrufe beanspruchter Seiten werden ohne Cookie und ohne Kennung gezählt, und nur die Inhaberin oder der Inhaber der Seite sieht sie."
 				]
 			},
@@ -6441,7 +6470,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in centres and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in centres. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; centre sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -7341,7 +7370,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in places and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in places. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; the sessions of places record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -7733,7 +7762,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in doctors and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in doctors. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; doctors’ sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -8192,7 +8221,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in institutions and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in institutions. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; institution sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page's holder sees them."
 				]
 			},
@@ -8590,7 +8619,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in providers and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in providers. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; provider sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -9017,7 +9046,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in establishments and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in establishments. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; establishment sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -9447,7 +9476,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in establishments and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in establishments. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; establishment sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -9872,7 +9901,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in facilities and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in facilities. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page's holder sees them."
 				]
 			},
@@ -10336,7 +10365,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in organisers and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in organisers. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; organiser sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -10905,7 +10934,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in facilities and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in facilities. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -11327,7 +11356,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in facilities and the chosen language. No advertising or audience measurement cookies, no trackers and no third-party pixels.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in facilities. No advertising or audience measurement cookies, no trackers and no third-party pixels.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; facility sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -11747,7 +11776,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in pharmacies and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in pharmacies. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; pharmacy sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page's holder sees them."
 				]
 			},
@@ -12153,7 +12182,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in doctors and the chosen language. No advertising or audience measurement cookies, no trackers.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in doctors. No advertising or audience measurement cookies, no trackers.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; doctors’ sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -12618,7 +12647,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in places of care and the chosen language. No advertising or audience measurement cookies, no trackers and no third-party pixels: the Telecommunications Act (Telecommunicatiewet, article 11.7a) asks no consent for them.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in places of care. No advertising or audience measurement cookies, no trackers and no third-party pixels: the Telecommunications Act (Telecommunicatiewet, article 11.7a) asks no consent for them.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},
@@ -13038,7 +13067,7 @@
 			"technical": {
 				"heading": "Technical data and cookies",
 				"body": [
-					"Only cookies strictly necessary to the service are set: the session of signed-in places of care and the chosen language. No advertising or audience measurement cookies, no trackers and no third-party pixels: the Belgian cookie rule (article 10/2 of the Act of 30 July 2018, formerly article 129 of the Act of 13 June 2005 on electronic communications) asks no consent for them.",
+					"Only cookies strictly necessary to the service are set: the session of signed-in places of care. No advertising or audience measurement cookies, no trackers and no third-party pixels: the Belgian cookie rule (article 10/2 of the Act of 30 July 2018, formerly article 129 of the Act of 13 June 2005 on electronic communications) asks no consent for them.",
 					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
 				]
 			},

@@ -64,8 +64,9 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/a-propo
 	const t = await getTranslations({ locale, namespace: "AboutPage" });
 	const own = await proseSections(locale, "AboutPage");
 	const market = aboutReadsMarketTexts(locale) ? await marketTexts(locale) : null;
-	const section = (key: "what" | "principles" | "how" | "who") =>
-		market && key !== "principles" ? market.section(key) : own(key);
+	// The principles and the "no tracking" rules hold for every market: always the catalog's own.
+	const section = (key: "what" | "principles" | "noTracking" | "how" | "who") =>
+		market && key !== "principles" && key !== "noTracking" ? market.section(key) : own(key);
 	const facts = legalFacts(serverEnv);
 	const link = "link inline-flex min-h-11 items-center text-body font-semibold";
 
@@ -85,6 +86,14 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/a-propo
 			>
 				<ProseSection id="ce-que-fait-apercura" content={section("what")} />
 				<ProseSection id="principes" content={section("principles")} />
+				{/* What the site never does to its visitors (#316), the privacy policy holding the details. */}
+				<ProseSection id="sans-pistage" content={section("noTracking")}>
+					<p>
+						<Link href="/confidentialite" className={link}>
+							{t("links.privacy")}
+						</Link>
+					</p>
+				</ProseSection>
 				<ProseSection id="sources" content={section("how")}>
 					<p>
 						<Link href="/donnees" className={link}>

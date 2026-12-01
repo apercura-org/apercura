@@ -152,6 +152,10 @@
 				"title": "Krypterte data",
 				"description": "Dokumenter for overtakelse av en side, feilmeldinger og, der nettbestilling er åpen, timebestillinger krypteres på applikasjonsnivå."
 			},
+			"noTracking": {
+				"title": "Ingen sporing",
+				"description": "Les og søk uten konto og uten informasjonskapsler. Ingen reklame, ingen sporing fra tredjeparter, og helseopplysninger brukes aldri til reklame eller profilering med KI og gis aldri til partnere."
+			},
 			"selfHostable": {
 				"title": "Kan driftes selv",
 				"description": "Hele plattformen kan kjøres med Docker på egen infrastruktur, import av åpne data inkludert."
@@ -432,6 +436,16 @@
 			"basis": "Formål: å oppdage, forstå og rette feil og holde tjenesten sikker og tilgjengelig. Behandlingsgrunnlag: berettiget interesse (personvernforordningen artikkel 6 nr. 1 bokstav f); rapportene er også en del av sikkerheten ved behandlingen (artikkel 32).",
 			"storage": "Lagring: rapportene oppbevares i Bugsink, programvare med åpen kildekode for feilsporing, som den behandlingsansvarlige selv drifter på en egen overvåkingsserver hos driftsleverandøren som er nevnt blant mottakerne. Ingen ekstern feilsporingstjeneste brukes, og rapportene deles ikke med noen.",
 			"retention": "Lagringstid: rapportene slettes automatisk etter 30 dager, og innenfor denne fristen beholdes bare de nyeste. Skulle en rapport likevel inneholde personopplysninger, slettes den så snart det oppdages, og uansett etter 30 dager. Rettighetene som er beskrevet på denne siden, gjelder også for disse rapportene."
+		},
+		"noTracking": {
+			"heading": "Ingen sporing",
+			"body": [
+				"Å lese sidene og søke krever ingen konto og setter ingen informasjonskapsel: informasjonskapslene som beskrives på denne siden, settes bare ved innlogging i virksomhetenes område eller, der timebestilling på nett er åpen, når bestillingsskjemaet sendes. Ingen reklame, ingen sporing og ingen skript fra tredjeparter: hvert skript sidene kjører, kommer fra dette nettstedet.",
+				"Enheten din lagrer bare én ting til, hvis du velger det: den lyse eller mørke visningen, i nettleserens lokale lagring. Den sendes aldri til nettstedet, og du kan slette den i nettleserens innstillinger.",
+				"Bare kartene kommer ikke fra dette nettstedet: kartflisene lastes fra en kartflisserver, som mottar IP-adressen din slik ethvert nettsted gjør, men ingen informasjonskapsel og ingen konto- eller timeopplysninger.",
+				"Helseopplysninger brukes aldri til reklame, til profilering eller av kunstig intelligens, og blir aldri solgt eller gitt videre til partnere."
+			],
+			"audience": "Besøksmålingen som beskrives nedenfor, følger de samme reglene: ingen informasjonskapsel, ingenting lagret på enheten din, ingen tredjeparter og bare samlet statistikk."
 		}
 	},
 	"AboutPage": {
@@ -457,6 +471,20 @@
 					"Så lite data som mulig, samlet inn for et oppgitt formål og slettet etter plan."
 				]
 			},
+			"noTracking": {
+				"heading": "Ingen sporing",
+				"body": [
+					"Disse reglene gjelder på hver offentlige side, i hvert land; personvernerklæringen gir detaljene."
+				],
+				"list": [
+					"Å lese sidene og søke setter ingen informasjonskapsel og krever ingen konto. Der timebestilling på nett er åpen, bestiller du også uten konto, og én eneste strengt nødvendig informasjonskapsel settes først når du sender bestillingsskjemaet, i 24 timer.",
+					"Ingen reklame, ingen sporing og ingen skript fra tredjeparter: hvert skript sidene kjører, kommer fra dette nettstedet.",
+					"Helseopplysninger brukes aldri til reklame, til profilering eller av kunstig intelligens, og blir aldri solgt eller gitt videre til partnere.",
+					"Hvis nettstedet måler besøk, gjør det det på sin egen server, uten informasjonskapsel og uten det du søker etter, og beholder bare samlet statistikk.",
+					"Utenom denne bestillingskapselen lagrer enheten din bare den lyse eller mørke visningen du velger, hvis du velger en, og den sendes aldri til nettstedet.",
+					"Bare kartene kommer ikke fra dette nettstedet: kartflisene lastes fra en kartflisserver, som mottar IP-adressen din slik ethvert nettsted gjør, men ingen informasjonskapsel."
+				]
+			},
 			"how": {
 				"heading": "Hvor sidene kommer fra",
 				"body": [
@@ -476,6 +504,7 @@
 		},
 		"links": {
 			"data": "Data og kilder",
+			"privacy": "Personvernerklæring",
 			"openSource": "Kildekode og lisens"
 		}
 	},
@@ -1288,7 +1317,7 @@
 			"technical": {
 				"heading": "Tekniske data og informasjonskapsler",
 				"body": [
-					"Bare informasjonskapsler som er strengt nødvendige for tjenesten, settes: økten til innloggede virksomheter og valgt språk. Ingen informasjonskapsler for reklame eller måling av publikum, ingen sporing.",
+					"Bare informasjonskapsler som er strengt nødvendige for tjenesten, settes: økten til innloggede virksomheter. Ingen informasjonskapsler for reklame eller måling av publikum, ingen sporing.",
 					"For å begrense misbruk omdannes IP-adresser med en nøkkelbasert funksjon før de telles, og lagres aldri som de er; virksomhetenes økter registrerer en avkortet IP-adresse. Visninger av overtatte sider telles uten informasjonskapsel eller identifikator, og bare sidens innehaver ser dem."
 				]
 			},

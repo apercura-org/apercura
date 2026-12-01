@@ -152,6 +152,10 @@
 				"title": "Szyfrowane dane",
 				"description": "Dokumenty, zgłoszenia błędów oraz – tam, gdzie działa rezerwacja online – wizyty są szyfrowane na poziomie aplikacji."
 			},
+			"noTracking": {
+				"title": "Bez śledzenia",
+				"description": "Przeglądaj i szukaj bez konta i bez plików cookie. Żadnych reklam ani narzędzi śledzących podmiotów trzecich, a dane o zdrowiu nigdy nie służą reklamie, profilowaniu przez AI ani partnerom."
+			},
 			"hostedInFrance": {
 				"title": "Dane zdrowotne przechowywane we Francji",
 				"description": "Dane zdrowotne przechowuje we Francji dostawca hostingu z certyfikatem HDS ({host}) i są one szyfrowane na poziomie aplikacji."
@@ -433,6 +437,16 @@
 			"basis": "Cele: wykrywanie, zrozumienie i usuwanie usterek oraz utrzymanie bezpieczeństwa i dostępności usługi. Podstawa prawna: prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO); raporty te są również częścią bezpieczeństwa przetwarzania (art. 32 RODO).",
 			"storage": "Miejsce przechowywania: raporty są przechowywane w Bugsink, otwartoźródłowym oprogramowaniu do śledzenia błędów, które administrator sam utrzymuje na własnym serwerze monitorującym, hostowanym przez dostawcę hostingu wskazanego wśród odbiorców. Nie korzystamy z żadnej zewnętrznej usługi śledzenia błędów, a raporty nie są nikomu udostępniane.",
 			"retention": "Okres przechowywania: raporty są automatycznie usuwane po 30 dniach, a w tym czasie przechowywane są tylko najnowsze. Jeśli mimo tych środków ostrożności raport zawierałby dane osobowe, zostanie usunięty, gdy tylko zostanie to zauważone, a w każdym razie po 30 dniach. Prawa opisane na tej stronie dotyczą również tych raportów."
+		},
+		"noTracking": {
+			"heading": "Bez śledzenia",
+			"body": [
+				"Przeglądanie stron i wyszukiwanie nie wymaga konta i nie zapisuje żadnego pliku cookie: pliki cookie opisane na tej stronie zapisują się tylko przy logowaniu do przestrzeni placówek albo, tam gdzie rezerwacja online jest otwarta, po wysłaniu formularza rezerwacji. Żadnych reklam, narzędzi śledzących ani skryptów podmiotów trzecich: każdy skrypt uruchamiany przez strony pochodzi z tego serwisu.",
+				"Twoje urządzenie przechowuje jeszcze tylko jedno, jeśli to wybierzesz: jasny lub ciemny wygląd, w pamięci lokalnej przeglądarki. Nigdy nie jest on wysyłany do serwisu i możesz go usunąć w ustawieniach przeglądarki.",
+				"Tylko mapy nie pochodzą z tego serwisu: ich kafelki są pobierane z serwera kafelków, który – jak każda strona internetowa – otrzymuje Twój adres IP, ale żadnego pliku cookie ani danych konta czy wizyty.",
+				"Dane o zdrowiu nigdy nie są wykorzystywane do reklamy, profilowania ani przez sztuczną inteligencję i nigdy nie są sprzedawane ani przekazywane partnerom."
+			],
+			"audience": "Opisany niżej pomiar oglądalności podlega tym samym zasadom: bez plików cookie, nic nie jest zapisywane na Twoim urządzeniu, bez podmiotów trzecich i tylko zbiorcze statystyki."
 		}
 	},
 	"AboutPage": {
@@ -458,6 +472,20 @@
 					"Tylko niezbędne dane, zbierane w określonym celu i usuwane w ustalonych terminach."
 				]
 			},
+			"noTracking": {
+				"heading": "Bez śledzenia",
+				"body": [
+					"Te zasady obowiązują na każdej publicznej stronie, w każdym kraju; szczegóły podaje polityka prywatności."
+				],
+				"list": [
+					"Przeglądanie stron i wyszukiwanie nie zapisuje żadnego pliku cookie i nie wymaga konta. Tam, gdzie rezerwacja online jest otwarta, rezerwujesz również bez konta, a jeden niezbędny plik cookie zapisuje się dopiero po wysłaniu formularza rezerwacji, na 24 godziny.",
+					"Żadnych reklam, narzędzi śledzących ani skryptów podmiotów trzecich: każdy skrypt uruchamiany przez strony pochodzi z tego serwisu.",
+					"Dane o zdrowiu nigdy nie są wykorzystywane do reklamy, profilowania ani przez sztuczną inteligencję i nigdy nie są sprzedawane ani przekazywane partnerom.",
+					"Jeśli serwis mierzy oglądalność, robi to na własnym serwerze, bez plików cookie i bez tego, czego szukasz, i przechowuje tylko zbiorcze statystyki.",
+					"Poza tym plikiem cookie rezerwacji Twoje urządzenie przechowuje tylko wybrany przez Ciebie jasny lub ciemny wygląd, jeśli go wybierzesz, i nigdy nie jest on wysyłany do serwisu.",
+					"Tylko mapy nie pochodzą z tego serwisu: ich kafelki są pobierane z serwera kafelków, który – jak każda strona internetowa – otrzymuje Twój adres IP, ale żadnego pliku cookie."
+				]
+			},
 			"how": {
 				"heading": "Skąd pochodzą strony",
 				"body": [
@@ -477,6 +505,7 @@
 		},
 		"links": {
 			"data": "Dane i źródła",
+			"privacy": "Polityka prywatności",
 			"openSource": "Kod źródłowy i licencja"
 		}
 	},
@@ -1817,7 +1846,7 @@
 			"technical": {
 				"heading": "Dane techniczne i pliki cookie",
 				"body": [
-					"Używane są wyłącznie pliki cookie niezbędne do działania usługi: sesja zalogowanych placówek i wybrany język. Żadnych plików cookie reklamowych ani statystycznych, żadnych narzędzi śledzących.",
+					"Używane są wyłącznie pliki cookie niezbędne do działania usługi: sesja zalogowanych placówek. Żadnych plików cookie reklamowych ani statystycznych, żadnych narzędzi śledzących.",
 					"Aby ograniczyć nadużycia, adresy IP są przekształcane funkcją z kluczem przed zliczeniem i nigdy nie są zapisywane w postaci jawnej; sesje placówek zapisują skrócony adres IP. Wyświetlenia przejętych stron są liczone bez plików cookie i identyfikatorów, a widzi je tylko posiadacz strony."
 				]
 			},

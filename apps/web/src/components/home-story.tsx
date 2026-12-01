@@ -1,6 +1,7 @@
 import {
 	buttonClass,
 	CodeIcon,
+	EyeOffIcon,
 	HeartIcon,
 	type IconProps,
 	LockIcon,
@@ -21,7 +22,7 @@ import { SampleStamp } from "./sample-stamp";
 
 /*
  * The sections of the home that tell what Apercura is, the same for every market: how it works
- * beside the sample stamp, the four commitments, and the closing band for practitioners.
+ * beside the sample stamp, the five commitments, and the closing band for practitioners.
  */
 
 /** The three steps of a visit, in order. The second reads the sample stamp beside them. */
@@ -83,10 +84,11 @@ const PILLAR_ICONS: Readonly<Record<Pillar["key"], ComponentType<IconProps>>> = 
 	openSource: CodeIcon,
 	hostedInFrance: LockIcon,
 	encrypted: LockIcon,
+	noTracking: EyeOffIcon,
 	selfHostable: ServerIcon,
 };
 
-/** The four commitments, a row of icon, title and text. */
+/** The five commitments, a row of icon, title and text (three, then two, on a wide screen). */
 export async function HomePillars({
 	locale,
 	hdsHost,
@@ -100,7 +102,7 @@ export async function HomePillars({
 			<h2 id="pillars-heading" className={sectionTitle}>
 				{t("pillarsHeading")}
 			</h2>
-			<ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+			<ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
 				{getPillars(hdsHost).map((pillar) => {
 					const Icon = PILLAR_ICONS[pillar.key];
 					return (

@@ -152,6 +152,10 @@
 				"title": "Krüpteeritud andmed",
 				"description": "Lehe ülevõtmise dokumendid, veateated ja seal, kus veebibroneerimine on avatud, ka broneeringud krüpteeritakse rakenduse tasemel."
 			},
+			"noTracking": {
+				"title": "Jälgimiseta",
+				"description": "Sirvige ja otsige ilma konto ja küpsisteta. Reklaame ega kolmandate osapoolte jälgijaid pole ning terviseandmeid ei kasutata kunagi reklaamiks ega tehisintellektiga profiilianalüüsiks ega anta partneritele."
+			},
 			"selfHostable": {
 				"title": "Ise majutatav",
 				"description": "Kogu platvormi saab ise käitada Dockeriga, koos avaandmete impordiga."
@@ -438,6 +442,16 @@
 			"geonames": {
 				"name": "GeoNames: asustusüksused ja nende muud nimed"
 			}
+		},
+		"noTracking": {
+			"heading": "Jälgimiseta",
+			"body": [
+				"Lehtede lugemine ja otsimine ei nõua kontot ega salvesta ühtegi küpsist: sellel lehel kirjeldatud küpsised salvestatakse ainult teenuse osutajate alasse sisselogimisel või, kus veebibroneerimine on avatud, broneerimisvormi saatmisel. Ei reklaame, jälgijaid ega kolmandate osapoolte skripte: iga skript, mida lehed käitavad, tuleb sellelt saidilt.",
+				"Teie seade säilitab veel ainult ühe asja, kui te selle valite: heleda või tumeda kuva, brauseri kohalikus salvestusruumis. Seda ei saadeta kunagi saidile ja saate selle brauseri seadetes kustutada.",
+				"Ainult kaardid ei tule sellelt saidilt: nende plaadid laaditakse kaardiplaatide serverist, mis saab nagu iga veebisait teie IP-aadressi, kuid mitte ühtegi küpsist ega konto- või broneeringuandmeid.",
+				"Terviseandmeid ei kasutata kunagi reklaamiks, profiilianalüüsiks ega tehisintellektiga ning neid ei müüda ega anta kunagi partneritele."
+			],
+			"audience": "Allpool kirjeldatud külastatavuse mõõtmine järgib samu reegleid: ei küpsiseid, teie seadmesse ei salvestata midagi, ei kolmandaid osapooli ja ainult koondstatistika."
 		}
 	},
 	"AboutPage": {
@@ -463,6 +477,20 @@
 					"Minimaalselt andmeid, kogutud kindlaks eesmärgiks ja kustutatud ettenähtud aja järel."
 				]
 			},
+			"noTracking": {
+				"heading": "Jälgimiseta",
+				"body": [
+					"Need reeglid kehtivad igal avalikul lehel ja igas riigis; üksikasjad on privaatsuspoliitikas."
+				],
+				"list": [
+					"Lehtede lugemine ja otsimine ei salvesta ühtegi küpsist ega nõua kontot. Kus veebibroneerimine on avatud, broneerite samuti ilma kontota ning üksainus hädavajalik küpsis salvestatakse alles broneerimisvormi saatmisel, 24 tunniks.",
+					"Ei reklaame, jälgijaid ega kolmandate osapoolte skripte: iga skript, mida lehed käitavad, tuleb sellelt saidilt.",
+					"Terviseandmeid ei kasutata kunagi reklaamiks, profiilianalüüsiks ega tehisintellektiga ning neid ei müüda ega anta kunagi partneritele.",
+					"Kui sait mõõdab külastatavust, teeb ta seda oma serveris, ilma küpsiseta ja ilma teie otsinguteta, ning säilitab ainult koondstatistikat.",
+					"Peale selle broneerimisküpsise säilitab teie seade ainult teie valitud heleda või tumeda kuva, kui te selle valite, ja seda ei saadeta kunagi saidile.",
+					"Ainult kaardid ei tule sellelt saidilt: nende plaadid laaditakse kaardiplaatide serverist, mis saab nagu iga veebisait teie IP-aadressi, kuid mitte ühtegi küpsist."
+				]
+			},
 			"how": {
 				"heading": "Kust lehed pärinevad",
 				"body": [
@@ -482,6 +510,7 @@
 		},
 		"links": {
 			"data": "Andmed ja allikad",
+			"privacy": "Privaatsuspoliitika",
 			"openSource": "Lähtekood ja litsents"
 		}
 	},
@@ -1851,7 +1880,7 @@
 			"technical": {
 				"heading": "Tehnilised andmed ja küpsised",
 				"body": [
-					"Kasutatakse ainult teenuse jaoks hädavajalikke küpsiseid: sisse loginud teenuse osutajate seanss ja valitud keel. Reklaami- ega külastusmõõtmise küpsiseid ega jälgijaid ei kasutata.",
+					"Kasutatakse ainult teenuse jaoks hädavajalikke küpsiseid: sisse loginud teenuse osutajate seanss. Reklaami- ega külastusmõõtmise küpsiseid ega jälgijaid ei kasutata.",
 					"Kuritarvituste piiramiseks teisendatakse IP-aadressid enne loendamist võtmega funktsiooniga ja neid ei salvestata kunagi algsel kujul; teenuse osutajate seansid salvestavad kärbitud IP-aadressi. Omandatud lehtede vaatamisi loetakse ilma küpsise ja tunnuseta ning neid näeb ainult lehe omanik."
 				]
 			},

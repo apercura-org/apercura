@@ -63,8 +63,9 @@ for (const path of HOMES) {
 		await expect(
 			page.locator('section[aria-labelledby="specimen-heading"] figure .stamp'),
 		).toHaveCount(1);
-		// Four commitments everywhere, none naming a hosting regime or place.
-		await expect(page.locator('section[aria-labelledby="pillars-heading"] li')).toHaveCount(4);
+		// Five commitments everywhere, "no tracking" among them (#316), none naming a hosting
+		// regime or place.
+		await expect(page.locator('section[aria-labelledby="pillars-heading"] li')).toHaveCount(5);
 		await expect(page.locator('section[aria-labelledby="pillars-heading"]')).not.toContainText(
 			"HDS",
 		);

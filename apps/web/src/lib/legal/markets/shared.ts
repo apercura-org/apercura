@@ -117,6 +117,31 @@ export const ERROR_LOGS_PROSE = {
 	},
 } satisfies ProseRef;
 
+/**
+ * The privacy notice's "no tracking" section (#316), the same on every market's page and the
+ * same rules as the home's pillar and the about page: no cookie nor account to read and search,
+ * no tracker nor third-party script, the theme the one thing kept on the device, the map tiles the
+ * one other origin, health data never used for advertising, profiling or AI. Where the audience
+ * measurement is on, one more paragraph points to its section, which follows it. The text lives
+ * once per catalog (`Institutional.noTracking`); `e2e/no-tracking.spec.ts` checks it in a browser.
+ */
+export const noTrackingSection = (id = "no-tracking"): SectionSpec => ({
+	id,
+	prose: NO_TRACKING_PROSE,
+});
+
+/** The "no tracking" text, read from `Institutional.noTracking` (one object, so tests can find it). */
+export const NO_TRACKING_PROSE = {
+	heading: async (ctx: LegalContext) => (await ctx.messages("Institutional"))("noTracking.heading"),
+	body: async (ctx: LegalContext) => {
+		const t = await ctx.messages("Institutional");
+		return [
+			...(t.raw("noTracking.body") as string[]),
+			...(ctx.env.audience ? [t("noTracking.audience")] : []),
+		];
+	},
+} satisfies ProseRef;
+
 /** The terms' service: the publisher and the effective date. */
 export const serviceFacts: Block = facts(
 	{ label: "fields.publisher", fact: "publisherName" },

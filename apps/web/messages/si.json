@@ -152,6 +152,10 @@
 				"title": "Šifrirani podatki",
 				"description": "Dokazila za prevzem, sporočila o napakah in, kjer je odprto spletno naročanje, tudi termini so šifrirani na ravni aplikacije."
 			},
+			"noTracking": {
+				"title": "Brez sledenja",
+				"description": "Brskajte in iščite brez računa in brez piškotkov. Brez oglasov in sledilnikov tretjih oseb, zdravstveni podatki pa se nikoli ne uporabljajo za oglaševanje ali profiliranje z UI in se ne dajejo partnerjem."
+			},
 			"hostedInFrance": {
 				"title": "Zdravstveni podatki, gostovani v Franciji",
 				"description": "Zdravstvene podatke v Franciji gosti ponudnik s certifikatom HDS ({host}), šifrirani pa so na ravni aplikacije."
@@ -439,6 +443,16 @@
 			"basis": "Namena: odkrivanje, razumevanje in odpravljanje motenj v delovanju ter ohranjanje varnosti in razpoložljivosti storitve. Pravna podlaga: zakoniti interes (točka (f) člena 6(1) GDPR); poročila so tudi del varnosti obdelave (člen 32).",
 			"storage": "Shranjevanje: poročila hranimo v Bugsinku, odprtokodni programski opremi za sledenje napakam, ki jo upravljavec sam poganja na lastnem nadzornem strežniku pri ponudniku gostovanja, navedenem med uporabniki. Zunanje storitve za sledenje napakam ne uporabljamo in poročil ne posredujemo nikomur.",
 			"retention": "Hramba: poročila se samodejno izbrišejo po 30 dneh, v tem času pa se hranijo le najnovejša. Če bi poročilo kljub tem previdnostnim ukrepom vsebovalo osebne podatke, ga izbrišemo takoj, ko to opazimo, v vsakem primeru pa po 30 dneh. Pravice, opisane na tej strani, veljajo tudi za ta poročila."
+		},
+		"noTracking": {
+			"heading": "Brez sledenja",
+			"body": [
+				"Branje strani in iskanje ne zahtevata računa in ne nastavita nobenega piškotka: piškotki, opisani na tej strani, se nastavijo le ob prijavi v prostor za zdravnike ali, kjer je spletno naročanje odprto, ob pošiljanju obrazca za naročilo. Brez oglasov, brez sledilnikov in brez skript tretjih oseb: vsaka skripta, ki jo strani izvajajo, prihaja s tega spletnega mesta.",
+				"Vaša naprava hrani le še eno stvar, če jo izberete: svetli ali temni prikaz, v lokalni shrambi brskalnika. Nikoli se ne pošlje spletnemu mestu, izbrišete pa ga lahko v nastavitvah brskalnika.",
+				"Le zemljevidi ne prihajajo s tega spletnega mesta: njihove ploščice se naložijo s strežnika ploščic, ki kot vsako spletno mesto prejme vaš naslov IP, vendar nobenega piškotka in nobenih podatkov o računu ali naročilu.",
+				"Zdravstveni podatki se nikoli ne uporabljajo za oglaševanje, za profiliranje ali z umetno inteligenco ter se nikoli ne prodajajo ali posredujejo partnerjem."
+			],
+			"audience": "Merjenje obiska, opisano spodaj, sledi istim pravilom: brez piškotkov, na vaši napravi se nič ne shrani, brez tretjih oseb in le zbirne statistike."
 		}
 	},
 	"AboutPage": {
@@ -464,6 +478,20 @@
 					"Le nujni podatki, zbrani za navedeni namen in izbrisani v določenih rokih."
 				]
 			},
+			"noTracking": {
+				"heading": "Brez sledenja",
+				"body": [
+					"Ta pravila veljajo na vsaki javni strani, v vsaki državi; podrobnosti navaja politika zasebnosti."
+				],
+				"list": [
+					"Branje strani in iskanje ne nastavita nobenega piškotka in ne zahtevata računa. Kjer je spletno naročanje odprto, se tudi naročite brez računa, en sam nujno potreben piškotek pa se nastavi šele, ko pošljete obrazec za naročilo, za 24 ur.",
+					"Brez oglasov, brez sledilnikov in brez skript tretjih oseb: vsaka skripta, ki jo strani izvajajo, prihaja s tega spletnega mesta.",
+					"Zdravstveni podatki se nikoli ne uporabljajo za oglaševanje, za profiliranje ali z umetno inteligenco ter se nikoli ne prodajajo ali posredujejo partnerjem.",
+					"Če spletno mesto meri obisk, to počne na lastnem strežniku, brez piškotka in brez tega, kar iščete, in hrani le zbirne statistike.",
+					"Poleg tega piškotka za naročilo vaša naprava hrani le svetli ali temni prikaz, ki ga izberete, če ga izberete, in ta se nikoli ne pošlje spletnemu mestu.",
+					"Le zemljevidi ne prihajajo s tega spletnega mesta: njihove ploščice se naložijo s strežnika ploščic, ki kot vsako spletno mesto prejme vaš naslov IP, vendar nobenega piškotka."
+				]
+			},
 			"how": {
 				"heading": "Od kod so strani",
 				"body": [
@@ -483,6 +511,7 @@
 		},
 		"links": {
 			"data": "Podatki in viri",
+			"privacy": "Politika zasebnosti",
 			"openSource": "Izvorna koda in licenca"
 		}
 	},
@@ -1740,7 +1769,7 @@
 			"technical": {
 				"heading": "Tehnični podatki in piškotki",
 				"body": [
-					"Nastavimo le piškotke, nujno potrebne za delovanje storitve: sejo prijavljenih zdravnikov in izbrani jezik. Brez oglasnih piškotkov in piškotkov za merjenje obiska, brez sledilnikov.",
+					"Nastavimo le piškotke, nujno potrebne za delovanje storitve: sejo prijavljenih zdravnikov. Brez oglasnih piškotkov in piškotkov za merjenje obiska, brez sledilnikov.",
 					"Da omejimo zlorabe, naslove IP pred štetjem preoblikujemo s funkcijo s ključem in jih nikoli ne shranimo v izvirni obliki; seje zdravnikov beležijo okrnjen naslov IP. Ogledi prevzetih strani se štejejo brez piškotka ali identifikatorja, vidi pa jih le imetnik strani."
 				]
 			},

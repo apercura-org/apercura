@@ -29,6 +29,7 @@ describe("getPillars", () => {
 			"free",
 			"openSource",
 			"encrypted",
+			"noTracking",
 			"selfHostable",
 		]);
 	});

@@ -41,7 +41,9 @@
 				"SECURITY_POLICY_URL",
 				"HSTS_PRELOAD",
 				"GOOGLE_SITE_VERIFICATION",
-				"BING_SITE_VERIFICATION"
+				"BING_SITE_VERIFICATION",
+				"UMAMI_URL",
+				"UMAMI_WEBSITE_ID"
 			],
 			"outputs": [".next/**", "!.next/cache/**", "dist/**"]
 		},
