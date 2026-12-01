@@ -79,6 +79,7 @@ import { runSe } from "./run-se";
 import { runSi } from "./run-si";
 import {
 	DEFAULT_AT_PLACES_URL,
+	DEFAULT_AT_POSTCODES_URL,
 	fetchGemeinden,
 	importAtPlaces,
 	readGemeinden,
@@ -733,6 +734,8 @@ async function main(): Promise<number> {
 																												: await fetchGemeinden(
 																														process.env.ETL_AT_PLACES_URL ||
 																															DEFAULT_AT_PLACES_URL,
+																														process.env.ETL_AT_POSTCODES_URL ||
+																															DEFAULT_AT_POSTCODES_URL,
 																													),
 																											runId,
 																										)

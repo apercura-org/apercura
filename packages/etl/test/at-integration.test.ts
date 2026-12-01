@@ -142,6 +142,55 @@ describe.skipIf(!url)("etl:at on synthetic fixtures, next to France", () => {
 		expect(salzburg[0]?.lon).toBeGreaterThan(12.9);
 		expect(salzburg[0]?.lon).toBeLessThan(13.2);
 		expect(await count("directory.sites WHERE source LIKE 'at-%' AND place_id IS NULL")).toBe(0);
+		// A town name that its own postcode and point both contradict gives way to the point
+		// (#289): the first filler dentist names Hallein, at a 5020 address and point in Salzburg.
+		const [dentist] = await sql<{ code: string; postcodes: string[] }[]>`
+			SELECT p.code, p.postcodes FROM directory.sites s JOIN directory.places p ON p.id = s.place_id
+			WHERE s.source = 'at-sbg-zahn' AND s.address_line = 'Fillerweg 1'
+		`;
+		expect(dentist).toEqual({ code: "50101", postcodes: ["5020", "5023", "5026"] });
+		expect(
+			await count(
+				"directory.sites WHERE source = 'at-sbg' AND commune_label = 'Hallein' AND place_id = (SELECT id FROM directory.places WHERE country = 'AT' AND code = '50203' AND kind = 'commune')",
+			),
+		).toBe(1);
+	});
+
+	it("prints two doctorates and reads the dentists' names surname first (#289)", async () => {
+		const people = await sql<
+			{ national_id: string; title_code: string; first_name: string; last_name: string }[]
+		>`
+			SELECT national_id, title_code, first_name, last_name FROM directory.practitioners
+			WHERE country = 'AT' AND id_scheme = 'AT-SBGZ' AND last_name IN ('Zahnbeispiel', 'Probezahn')
+			ORDER BY last_name
+		`;
+		expect(
+			people.map(({ title_code, first_name, last_name }) => [title_code, first_name, last_name]),
+		).toEqual([
+			["DR", "Tom", "Probezahn"],
+			["DDR", "Nora", "Zahnbeispiel"],
+		]);
+	});
+
+	it("lists a GP of a general-practice-only practice as a GP, shown at a GP practice (#289)", async () => {
+		const [hanna] = await sql<{ listing_slug: string; primary_skill: string; codes: string[] }[]>`
+			SELECT p.listing_slug,
+				(SELECT a.skill_code FROM directory.activities a WHERE a.practitioner_id = p.id AND a.is_primary) AS primary_skill,
+				(SELECT array_agg(q.code ORDER BY q.code) FROM directory.practitioner_qualifications q WHERE q.practitioner_id = p.id) AS codes
+			FROM directory.practitioners p
+			WHERE p.country = 'AT' AND p.id_scheme = 'AT-SBG' AND p.last_name = 'Beispieler'
+		`;
+		expect(hanna).toEqual({
+			listing_slug: "allgemeinmedizin",
+			primary_skill: "allgemeinmedizin",
+			codes: ["allgemeinmedizin", "innere-medizin"],
+		});
+		// Every Austrian page shows a practice of the specialty it is listed under.
+		expect(
+			await count(
+				"directory.practitioners p JOIN directory.activities a ON a.practitioner_id = p.id AND a.is_primary WHERE p.country = 'AT' AND p.primary_specialty_code IS NOT NULL AND a.skill_code IS DISTINCT FROM p.primary_specialty_code",
+			),
+		).toBe(0);
 	});
 
 	it("builds Austria's read models under its own country", async () => {

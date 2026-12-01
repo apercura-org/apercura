@@ -241,7 +241,7 @@ async function runLocked(
 					sql,
 					options.sourceDir
 						? await readGemeinden(options.sourceDir)
-						: await fetchGemeinden(options.placesUrl),
+						: await fetchGemeinden(options.placesUrl, options.postcodesUrl),
 					runId,
 				),
 			);

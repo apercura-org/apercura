@@ -202,6 +202,25 @@ export async function fetchJson<T>(url: string, attempts = 3): Promise<T> {
 	throw new Error(`GET ${url} failed after ${attempts} attempts`, { cause: lastError });
 }
 
+/** GET a small text document (a CSV list) with retries. */
+export async function fetchText(url: string, attempts = 3): Promise<string> {
+	let lastError: unknown;
+	for (let attempt = 1; attempt <= attempts; attempt++) {
+		try {
+			const response = await fetch(url, {
+				headers: { "user-agent": USER_AGENT },
+				signal: AbortSignal.timeout(JSON_TIMEOUT_MS),
+			});
+			if (!response.ok) throw new Error(`GET ${url} answered ${response.status}`);
+			return await response.text();
+		} catch (error) {
+			lastError = error;
+			if (attempt < attempts) await sleep(1_000 * attempt);
+		}
+	}
+	throw new Error(`GET ${url} failed after ${attempts} attempts`, { cause: lastError });
+}
+
 export const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export { USER_AGENT };

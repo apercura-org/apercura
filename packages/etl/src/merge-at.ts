@@ -11,6 +11,7 @@
 import { atPractitionerSlug } from "@apercura/core";
 import { atListingSlugFor, primaryAtSpecialty } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { MAIN_ROLE } from "./merge";
 import type { AtPractice, ParseResult } from "./sources/at/types";
 
 export type AtPerson = {
@@ -50,6 +51,12 @@ export type AtActivity = {
 	national_id: string;
 	site_key: string;
 	skill_code: string | null;
+	/**
+	 * `main` (`MAIN_ROLE`) at the practice the page shows, when a person's practices
+	 * name different specialties: the first one of the specialty they are listed under
+	 * (a GP who is a psychiatrist elsewhere is shown at a GP practice, #289). Else null.
+	 */
+	role_code: string | null;
 };
 
 export type AtQualification = {
@@ -120,6 +127,7 @@ export function buildAtBatch(results: readonly ParseResult[]): AtBatch {
 			ordered.map((row) => ({
 				code: row.specialty.kind === "specialty" ? row.specialty.code : null,
 				rank: row.rank,
+				practice: row.siteKey,
 			})),
 		);
 		people.push({
@@ -137,6 +145,7 @@ export function buildAtBatch(results: readonly ParseResult[]): AtBatch {
 			slug: atPractitionerSlug(first.firstName, first.lastName, first.idScheme, first.nationalId),
 		});
 		const seenCodes = new Set<string>();
+		const own: AtActivity[] = [];
 		for (const row of ordered) {
 			const code =
 				row.specialty.kind === "specialty"
@@ -174,18 +183,25 @@ export function buildAtBatch(results: readonly ParseResult[]): AtBatch {
 			const rowCode = row.specialty.kind === "specialty" ? row.specialty.code : null;
 			const existing = activities.get(activityKey);
 			if (!existing) {
-				activities.set(activityKey, {
+				const activity: AtActivity = {
 					source: row.source,
 					source_key: activityKey,
 					id_scheme: row.idScheme,
 					national_id: row.nationalId,
 					site_key: row.siteKey,
 					skill_code: rowCode,
-				});
+					role_code: null,
+				};
+				activities.set(activityKey, activity);
+				own.push(activity);
 			} else if (rowCode && rowCode === primary) {
 				// Several specialties at one practice: the activity names the primary one.
 				existing.skill_code = rowCode;
 			}
+		}
+		if (primary && own.some((activity) => activity.skill_code !== primary)) {
+			const shown = own.find((activity) => activity.skill_code === primary);
+			if (shown) shown.role_code = MAIN_ROLE;
 		}
 	}
 	return {
@@ -221,7 +237,7 @@ const SITE_COLUMNS = `source text, source_key text, name text, address_line text
 	city text, state_code text, district integer, phone text, x double precision,
 	y double precision, srid integer`;
 const ACTIVITY_COLUMNS = `source text, source_key text, id_scheme text, national_id text,
-	site_key text, skill_code text`;
+	site_key text, skill_code text, role_code text`;
 const QUALIFICATION_COLUMNS = "id_scheme text, national_id text, code text, label text";
 
 /**
@@ -230,7 +246,9 @@ const QUALIFICATION_COLUMNS = "id_scheme text, national_id text, code text, labe
  * to WGS 84) and resolves their places:
  * 1. Vienna: the district of the address;
  * 2. elsewhere: the only Gemeinde of the Bundesland with the address's town
- *    name, else the Gemeinde whose centre is nearest to the practice.
+ *    name, unless the address's postcode and the practice's point both say
+ *    otherwise;
+ * 3. else the Gemeinde of the Bundesland whose centre is nearest to the practice.
  */
 export async function stageAt(tx: TransactionSql, batch: AtBatch) {
 	await tx.unsafe(`CREATE TEMP TABLE at_people (${PEOPLE_COLUMNS}) ON COMMIT DROP`);
@@ -288,9 +306,13 @@ export async function stageAt(tx: TransactionSql, batch: AtBatch) {
 		WHERE s.district IS NOT NULL AND p.country = 'AT' AND p.kind = 'arrondissement'
 			AND p.code = '9' || lpad(s.district::text, 2, '0') || '01' AND p.removed_at IS NULL
 	`;
-	await tx`
-		UPDATE at_sites s SET place_id = x.place_id
-		FROM (
+	// The town name is trusted unless the address's own postcode is not one of that Gemeinde's
+	// and the practice's point lies more than 5 km from its centre: then the name is the slip
+	// ("Stadtplatz 10, 5550 Bischofshofen" at a point in Radstadt, #289), and the point places
+	// the practice (step 3). A town name contradicted by one of the two only (a postcode typo, a
+	// point off its address) still wins.
+	const [named] = await tx<{ overruled: number }[]>`
+		WITH named AS (
 			SELECT s.source, s.source_key, min(p.id) AS place_id
 			FROM at_sites s
 			JOIN directory.places p ON p.country = 'AT' AND p.kind = 'commune'
@@ -299,8 +321,23 @@ export async function stageAt(tx: TransactionSql, batch: AtBatch) {
 			WHERE s.place_id IS NULL AND s.city IS NOT NULL
 			GROUP BY s.source, s.source_key
 			HAVING count(*) = 1
-		) x
-		WHERE x.source = s.source AND x.source_key = s.source_key
+		),
+		checked AS (
+			SELECT n.source, n.source_key, n.place_id,
+				s.location IS NULL OR s.postcode IS NULL OR cardinality(p.postcodes) = 0
+					OR s.postcode = ANY (p.postcodes) OR p.centroid IS NULL
+					OR ST_DWithin(p.centroid, s.location, 5000) AS trusted
+			FROM named n
+			JOIN at_sites s ON s.source = n.source AND s.source_key = n.source_key
+			JOIN directory.places p ON p.id = n.place_id
+		),
+		placed AS (
+			UPDATE at_sites s SET place_id = c.place_id
+			FROM checked c
+			WHERE c.source = s.source AND c.source_key = s.source_key AND c.trusted
+			RETURNING s.source_key
+		)
+		SELECT count(*) FILTER (WHERE NOT trusted)::integer AS overruled FROM checked
 	`;
 	await tx`
 		UPDATE at_sites s SET place_id = n.id
@@ -331,6 +368,8 @@ export async function stageAt(tx: TransactionSql, batch: AtBatch) {
 		sites: counts?.sites ?? 0,
 		located: counts?.located ?? 0,
 		placed: counts?.placed ?? 0,
+		/** Town names left aside because the postcode and the point both say otherwise. */
+		townOverruled: named?.overruled ?? 0,
 		suppressed: suppressed.count,
 	};
 }
@@ -435,7 +474,8 @@ export async function mergeAtPractitioners(tx: TransactionSql) {
 export async function mergeAtActivities(tx: TransactionSql, schemes: readonly string[]) {
 	await tx`
 		CREATE TEMP TABLE run_at_activities ON COMMIT DROP AS
-		SELECT a.source, a.source_key, p.id AS practitioner_id, s.id AS site_id, a.skill_code
+		SELECT a.source, a.source_key, p.id AS practitioner_id, s.id AS site_id, a.skill_code,
+			a.role_code
 		FROM at_activities a
 		JOIN directory.practitioners p ON p.country = 'AT' AND p.id_scheme = a.id_scheme
 			AND p.national_id = a.national_id
@@ -445,17 +485,19 @@ export async function mergeAtActivities(tx: TransactionSql, schemes: readonly st
 	await tx`ANALYZE run_at_activities`;
 	const rows = await tx<Returned>`
 		INSERT INTO directory.activities AS act (
-			practitioner_id, site_id, source, source_key, skill_type_code, skill_code, practice_kind,
-			source_hash, source_seen_at
+			practitioner_id, site_id, source, source_key, skill_type_code, skill_code, role_code,
+			practice_kind, source_hash, source_seen_at
 		)
 		SELECT r.practitioner_id, r.site_id, r.source, r.source_key,
-			CASE WHEN r.skill_code IS NULL THEN NULL ELSE 'S' END, r.skill_code, 'office',
-			md5(concat_ws('|', r.practitioner_id, r.site_id, r.skill_code)), now()
+			CASE WHEN r.skill_code IS NULL THEN NULL ELSE 'S' END, r.skill_code, r.role_code, 'office',
+			-- concat_ws skips a null role: the hash of an activity without one is unchanged.
+			md5(concat_ws('|', r.practitioner_id, r.site_id, r.skill_code, r.role_code)), now()
 		FROM run_at_activities r
 		ON CONFLICT (source, source_key) DO UPDATE SET
 			site_id = excluded.site_id,
 			skill_type_code = excluded.skill_type_code,
 			skill_code = excluded.skill_code,
+			role_code = excluded.role_code,
 			practice_kind = excluded.practice_kind,
 			source_hash = excluded.source_hash,
 			source_seen_at = excluded.source_seen_at,

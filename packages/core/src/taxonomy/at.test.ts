@@ -126,4 +126,30 @@ describe("the Austrian taxonomy", () => {
 			primaryAtSpecialty(rows("allgemeinmedizin", "anaesthesiologie-und-intensivmedizin")),
 		).toBe("anaesthesiologie-und-intensivmedizin");
 	});
+
+	it("lists a doctor with a general-practice-only practice as a general practitioner (#289)", () => {
+		// Salzburg: a GP at a primary care unit (general practice only there) who also holds
+		// psychiatry at another practice.
+		expect(
+			primaryAtSpecialty([
+				{ code: "allgemeinmedizin", rank: null, practice: "mittersill" },
+				{ code: "allgemeinmedizin", rank: null, practice: "wals" },
+				{ code: "psychiatrie", rank: null, practice: "wals" },
+			]),
+		).toBe("allgemeinmedizin");
+		// A practice of the other specialty only as well: the specialist, as before.
+		expect(
+			primaryAtSpecialty([
+				{ code: "unfallchirurgie", rank: null, practice: "elsbethen" },
+				{ code: "allgemeinmedizin", rank: null, practice: "salzburg" },
+			]),
+		).toBe("unfallchirurgie");
+		// Both specialties at every practice: the specialist.
+		expect(
+			primaryAtSpecialty([
+				{ code: "allgemeinmedizin", rank: null, practice: "a" },
+				{ code: "innere-medizin", rank: null, practice: "a" },
+			]),
+		).toBe("innere-medizin");
+	});
 });

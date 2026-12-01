@@ -246,6 +246,12 @@ export type AtSpecialtyRow = {
 	 * nothing about the practice.
 	 */
 	rank: number | null;
+	/**
+	 * The practice the row is at (the list's key of the location), when the
+	 * caller knows it: an unranked doctor with a practice of general medicine
+	 * only and none of the other specialty only practises general medicine.
+	 */
+	practice?: string;
 };
 
 /**
@@ -258,7 +264,10 @@ export type AtSpecialtyRow = {
  *    general practice when every row of the lowest rank is general practice,
  *    else the specialist;
  * 2. when it does not (Styria, Salzburg), by the family-medicine title, which
- *    is only granted to doctors working in primary care;
+ *    is only granted to doctors working in primary care, or by a practice
+ *    where the list gives general practice only while no practice gives the
+ *    other specialty only (a GP of a primary care unit who also holds a
+ *    psychiatry title at another practice);
  * 3. otherwise as the specialist (a specialist who also holds the general
  *    practice title is looked for as the specialist).
  *
@@ -266,7 +275,9 @@ export type AtSpecialtyRow = {
  * then the code. Null when no row names a known specialty.
  */
 export function primaryAtSpecialty(rows: readonly AtSpecialtyRow[]): string | null {
-	const known = rows.filter((row): row is { code: string; rank: number | null } => !!row.code);
+	const known = rows.filter(
+		(row): row is AtSpecialtyRow & { code: string } => row.code !== null && row.code !== "",
+	);
 	const general = known.filter((row) => isGeneralPractice(row.code));
 	const specialist = known.filter((row) => !isGeneralPractice(row.code));
 	if (general.length === 0 || specialist.length === 0) return mostRows(known);
@@ -275,8 +286,25 @@ export function primaryAtSpecialty(rows: readonly AtSpecialtyRow[]): string | nu
 	const practisesGeneralMedicine =
 		firstRank !== null
 			? known.every((row) => row.rank !== firstRank || isGeneralPractice(row.code))
-			: general.some((row) => row.code === FAMILY_MEDICINE);
+			: general.some((row) => row.code === FAMILY_MEDICINE) || hasGeneralOnlyPractice(known);
 	return mostRows(practisesGeneralMedicine ? general : specialist);
+}
+
+/**
+ * True when one of the doctor's practices lists general practice only and none
+ * lists the other specialty only. Rows without a practice say nothing.
+ */
+function hasGeneralOnlyPractice(rows: readonly (AtSpecialtyRow & { code: string })[]): boolean {
+	const kinds = new Map<string, Set<boolean>>();
+	for (const row of rows) {
+		if (row.practice === undefined) continue;
+		const set = kinds.get(row.practice) ?? new Set<boolean>();
+		set.add(isGeneralPractice(row.code));
+		kinds.set(row.practice, set);
+	}
+	const only = (general: boolean) =>
+		[...kinds.values()].some((set) => set.size === 1 && set.has(general));
+	return only(true) && !only(false);
 }
 
 /** The code with the most rows, then the first code. */

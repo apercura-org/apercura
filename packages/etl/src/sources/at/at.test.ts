@@ -17,8 +17,8 @@ import { checkAtPlaces, checkAtSource } from "../../guards";
 import { readDbf, readShpPoints, writeDbf, writeShpPoints } from "../../lib/shapefile";
 import { readZipEntries, writeStoredZip } from "../../lib/zip";
 import { buildAtBatch } from "../../merge-at";
-import { atNameKey, isTitleToken, splitFullName, titleCodeOf } from "./names";
-import { buildAtPlaceRows, parseGemeinden } from "./places";
+import { atNameKey, isTitleToken, splitFullName, splitSurnameFirst, titleCodeOf } from "./names";
+import { buildAtPlaceRows, parseAtPostcodes, parseGemeinden } from "./places";
 import { parseSalzburg } from "./salzburg";
 import { parseSteiermark } from "./steiermark";
 import { parseWien } from "./wien";
@@ -56,6 +56,97 @@ describe("Austrian names", () => {
 		expect(titleCodeOf("MR Dr.")).toBe("DR");
 		expect(titleCodeOf("MUDr.")).toBe("DR");
 		expect(titleCodeOf("Mag.")).toBeNull();
+	});
+
+	it("keeps two doctorates apart from one (#289)", () => {
+		for (const titles of [
+			"DDr.",
+			"Priv.-Doz. DDr. M.Sc.",
+			"Dr.Dr.",
+			"Mag. DDr.",
+			"Priv.Doz. DDDr.",
+		])
+			expect(titleCodeOf(titles), titles).toBe("DDR");
+		for (const titles of [
+			"Dr.",
+			"Dr. med. dent.",
+			"Dr.med.univ.",
+			"Mag. Dr.",
+			"MDDr.",
+			"Dr-medic",
+			"Dr.-Ing.",
+		])
+			expect(titleCodeOf(titles), titles).toBe("DR");
+		expect(titleCodeOf("Prim. Univ.-Prof. DDr.")).toBe("PR");
+		expect(titleCodeOf("ZA")).toBeNull();
+		expect(titleCodeOf("Dipl.-Stom.")).toBeNull();
+	});
+
+	it("reads the Salzburg dentists' names, surname first (#289)", () => {
+		const read = (raw: string) => {
+			const name = splitSurnameFirst(raw);
+			return name && [name.titles, name.firstName, name.lastName];
+		};
+		// The real list's shapes, as published on 12 June 2026.
+		expect(read("DDr. Latscher Stephan")).toEqual(["DDr.", "Stephan", "Latscher"]);
+		expect(read("Dr. Breitfuss Susanne")).toEqual(["Dr.", "Susanne", "Breitfuss"]);
+		expect(read("Priv.-Doz. DDr. Webersberger Ulrike, M.Sc.")).toEqual([
+			"Priv.-Doz. DDr. M.Sc.",
+			"Ulrike",
+			"Webersberger",
+		]);
+		expect(read("Dr. Schönleitner Roland Johannes")).toEqual([
+			"Dr.",
+			"Roland Johannes",
+			"Schönleitner",
+		]);
+		expect(read("Dr. Täubl- Neureiter Herta")).toEqual(["Dr.", "Herta", "Täubl-Neureiter"]);
+		expect(read("ZA van der Velden Abraham, MSc")).toEqual(["ZA MSc", "Abraham", "van der Velden"]);
+		expect(read("Dr. Di Bora Jakob")).toEqual(["Dr.", "Jakob", "Di Bora"]);
+		expect(read("Dr. Wiedemann Ena MSc")).toEqual(["Dr. MSc", "Ena", "Wiedemann"]);
+		expect(read("Novsak Domen, dr. med. dent.")).toEqual(["dr. med. dent.", "Domen", "Novsak"]);
+		expect(read("Dr.Wimmer Lukas")).toEqual(["Dr.", "Lukas", "Wimmer"]);
+		expect(read("Dr. medic stom. Rasch Emmerich")).toEqual([
+			"Dr. medic stom.",
+			"Emmerich",
+			"Rasch",
+		]);
+		expect(read("Dr-medic Luca George-Dan")).toEqual(["Dr-medic", "George-Dan", "Luca"]);
+		expect(read("Dr. Deuring Erwin jun.")).toEqual(["Dr.", "Erwin", "Deuring jun."]);
+		expect(read("DDr. PETER Torsten")).toEqual(["DDr.", "Torsten", "PETER"]);
+		expect(read("Minich Willi")).toEqual(["", "Willi", "Minich"]);
+		// A row naming two people reads as the first.
+		expect(read("Dr. Schwaiger Benjamin und Dr. Christian Schwaiger")).toEqual([
+			"Dr.",
+			"Benjamin",
+			"Schwaiger",
+		]);
+		// Rows written given name first: a known given name, then a word that is none.
+		expect(read("DDr. Johannes Hubner")).toEqual(["DDr.", "Johannes", "Hubner"]);
+		expect(read("ZÄ Marie-Theres Roderer")).toEqual(["ZÄ", "Marie-Theres", "Roderer"]);
+		expect(read("Dr. med. dent. Ida Maria Hamminger")).toEqual([
+			"Dr. med. dent.",
+			"Ida Maria",
+			"Hamminger",
+		]);
+		expect(read("ZÄ Kristina Havaic Zlibanovic , dr. med. dent.")).toEqual([
+			"ZÄ dr. med. dent.",
+			"Kristina",
+			"Havaic Zlibanovic",
+		]);
+		expect(read("Dr.Hassan Alshoutaiui")).toEqual(["Dr.", "Hassan", "Alshoutaiui"]);
+		// Given names only the dentists' list has (`DENTISTS_ONLY`).
+		expect(read("Dr. Claudine Yumbu-Kondi , BA")).toEqual(["Dr. BA", "Claudine", "Yumbu-Kondi"]);
+		expect(read("ZÄ Nikolina Borovickic dr. med. dent.")).toEqual([
+			"ZÄ dr. med. dent.",
+			"Nikolina",
+			"Borovickic",
+		]);
+		// Two given names: the list's own order, surname first.
+		expect(read("Dr. Erdem Musa")).toEqual(["Dr.", "Musa", "Erdem"]);
+		expect(read("Dr. Laszlo Heinrich")).toEqual(["Dr.", "Heinrich", "Laszlo"]);
+		expect(read("Dr. Prim.")).toBeNull();
+		expect(read(" ")).toBeNull();
 	});
 
 	it("derives a stable 9-digit key from the names", () => {
@@ -138,7 +229,8 @@ describe("the Salzburg lists", () => {
 	it("reads doctors with their gender, group practice and EPSG:31258 point", () => {
 		const result = parseSalzburg(sbgJson(SBG_CASES), "doctors");
 		expect(result.rows).toHaveLength(SBG_CASES.length);
-		const [first, second, third] = result.rows;
+		const [first, second] = result.rows;
+		const third = result.rows.find((row) => row.lastName === "Mustermann");
 		expect(first?.nationalId).toBe(second?.nationalId);
 		expect(first).toMatchObject({
 			idScheme: "AT-SBG",
@@ -155,11 +247,36 @@ describe("the Salzburg lists", () => {
 
 	it("reads dentists from one name field", () => {
 		const result = parseSalzburg(dentistsJson(SBG_DENTISTS), "dentists");
-		expect(result.rows.map((row) => [row.firstName, row.lastName, row.professionCode])).toEqual([
-			["Nora", "Zahnbeispiel", "ZAHNARZT"],
-			["Tom", "Probezahn", "ZAHNARZT"],
+		expect(
+			result.rows.map((row) => [row.titleCode, row.firstName, row.lastName, row.professionCode]),
+		).toEqual([
+			["DDR", "Nora", "Zahnbeispiel", "ZAHNARZT"],
+			["DR", "Tom", "Probezahn", "ZAHNARZT"],
 		]);
 		expect(result.rows[0]?.postcode).toBe("5020");
+	});
+
+	it("keeps the dentists' keys, and so their pages, once their names read right (#289)", () => {
+		const dentist = (name: string) => ({
+			name,
+			street: "Fiktivweg",
+			hnr: "1",
+			plz: 5550,
+			ort: "Radstadt",
+			point: [459864, 249506] as [number, number],
+		});
+		const result = parseSalzburg(
+			dentistsJson([dentist("DDr. Latscher Stephan"), dentist("Dr. Breitfuss Susanne")]),
+			"dentists",
+		);
+		// The keys of https://apercura.org/at/arzt/latscher-stephan-sz576932708 and
+		// https://apercura.org/at/arzt/breitfuss-susanne-sz443386651.
+		expect(
+			result.rows.map((row) => [row.nationalId, row.titleCode, row.firstName, row.lastName]),
+		).toEqual([
+			["576932708", "DDR", "Stephan", "Latscher"],
+			["443386651", "DR", "Susanne", "Breitfuss"],
+		]);
 	});
 });
 
@@ -203,10 +320,26 @@ describe("grouping the lists", () => {
 			primary_specialty_code: "innere-medizin",
 			listing_slug: "innere-medizin",
 		});
+		// Salzburg: general practice only at one practice, general practice and internal medicine
+		// at the other: a GP (#289, a PVZ GP who is also a psychiatrist elsewhere).
+		expect(batch.people.find((row) => row.last_name === "Beispieler")).toMatchObject({
+			id_scheme: "AT-SBG",
+			primary_specialty_code: "allgemeinmedizin",
+			listing_slug: "allgemeinmedizin",
+		});
 		// The other specialty stays a secondary one.
 		const codes = (id: string) =>
 			batch.qualifications.filter((row) => row.national_id === id).map((row) => row.code);
 		expect(codes("900007")).toEqual(["allgemeinmedizin", "nuklearmedizin"]);
+		// Her page shows the general practice, whichever activity was created first (#289).
+		expect(
+			batch.activities
+				.filter((row) => row.national_id === "900007")
+				.map((row) => [row.skill_code, row.role_code]),
+		).toEqual([
+			["allgemeinmedizin", "main"],
+			["nuklearmedizin", null],
+		]);
 		expect(codes("800004")).toEqual([
 			"allgemein-und-familienmedizin",
 			"anaesthesiologie-und-intensivmedizin",
@@ -232,6 +365,10 @@ describe("grouping the lists", () => {
 			(row) => row.id_scheme === "AT-SBG" && row.site_key.endsWith("9800002"),
 		);
 		expect(hanna).toHaveLength(1);
+		// Every practice of hers is a general practice: no practice needs to be told apart.
+		expect(
+			batch.activities.filter((row) => row.id_scheme === "AT-SBG" && row.role_code !== null),
+		).toEqual([]);
 		expect(batch.unknownSpecialties).toEqual({});
 		expect(batch.keyCollisions).toBe(0);
 	});
@@ -288,6 +425,32 @@ describe("Austrian places", () => {
 			{ kind: "commune", code: "60101", name: "Graz", slug: "graz-stadt", departmentCode: "6" },
 		]);
 		expect(kept.find((row) => row.code === "60101")?.slug).toBe("graz-stadt");
+	});
+
+	it("gives each Gemeinde the postcodes of Statistik Austria's Gemeindeliste", () => {
+		const postcodes = parseAtPostcodes(
+			[
+				"Gemeindeliste sortiert nach Gemeindekennziffer, Gebietsstand 2026;;;;;",
+				"Erstellt am:;26.11.2026 08:47:08;;;;",
+				"Gemeindekennziffer;Gemeindename;Gemeindecode;Status;PLZ des Gem.Amtes;weitere Postleitzahlen",
+				"50404;Bischofshofen;50404;ST;5500;",
+				"50417;Radstadt;50417;ST;5550;8974",
+				"60101;Graz;60101;SR;8010;8020 8036",
+			].join("\r\n"),
+		);
+		expect(postcodes.get("50417")).toEqual(["5550", "8974"]);
+		expect(postcodes.get("50404")).toEqual(["5500"]);
+		const withPostcodes = buildAtPlaceRows(
+			parseGemeinden(JSON.parse(gemeindenJson()), postcodes),
+			[],
+		);
+		expect(withPostcodes.find((row) => row.code === "60101")?.postcodes).toEqual([
+			"8010",
+			"8020",
+			"8036",
+		]);
+		expect(withPostcodes.find((row) => row.code === "50203")?.postcodes).toEqual([]);
+		expect(() => parseAtPostcodes("<html>Not found</html>")).toThrow(/Gemeindeliste/);
 	});
 
 	it("refuses a layer without Gemeinden", () => {

@@ -33,7 +33,7 @@
 	},
 	"HomePage": {
 		"title": "Finden Sie eine Ärztin oder einen Arzt in Österreich",
-		"hook": "Finden Sie Ärztinnen und Ärzte mit Ordination in Wien, der Steiermark und Salzburg: Alle Einträge der offenen Ärztelisten haben bereits eine Seite.",
+		"hook": "Finden Sie Ärztinnen und Ärzte mit Ordination in Wien, der Steiermark und Salzburg, Zahnärztinnen und Zahnärzte vorerst nur in Salzburg: Alle Einträge der offenen Listen haben bereits eine Seite.",
 		"pillars": {
 			"free": {
 				"description": "Kostenlos für Ärztinnen, Ärzte und Patienten, ohne Abonnement und ohne Provision."
@@ -41,7 +41,7 @@
 		},
 		"registry": {
 			"heading": "Aus den offenen Ärztelisten der Länder erstellt",
-			"intro": "Jede Seite basiert auf den Ärztelisten, die die Stadt Wien, das Land Steiermark und das Land Salzburg als offene Daten veröffentlichen (CC BY 4.0). Niemand zahlt für einen Eintrag, und niemand wird ausgelassen.",
+			"intro": "Jede Seite basiert auf den Ärztelisten, die die Stadt Wien, das Land Steiermark und das Land Salzburg als offene Daten veröffentlichen, und auf der Zahnärzteliste des Landes Salzburg (CC BY 4.0). Die anderen sechs Bundesländer veröffentlichen noch keine offene Liste. Niemand zahlt für einen Eintrag, und niemand wird ausgelassen.",
 			"doctors": "Ärztinnen und Ärzte",
 			"dentists": "Zahnärztinnen und Zahnärzte"
 		},

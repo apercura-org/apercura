@@ -7,18 +7,21 @@
  * Doctors: `Titel`, `Vorname`, `Nachname`, `TitelNachg`, `Strasse`, `HNR`,
  * `PLZ`, `Ort`, `Fach`, `Kategorie`, `Gruppenpraxis` (the group practice's
  * name), `GeschlechtCode` (M/W), `ADRCD` (address register code).
- * Dentists: `Name` (titles and full name), the same address fields.
+ * Dentists: `Name` (titles and full name, mostly surname first: "DDr.
+ * Latscher Stephan", see `splitSurnameFirst`), the same address fields.
  * Neither list publishes a phone number. `Kategorie` ("Arzt für
  * Allgemeinmedizin", "Facharzt") restates the row's `Fach`.
  *
  * Neither list numbers its people: the key is derived from the names (and the
  * gender for doctors), see `atNameKey`. A person with several rows (specialties,
- * practices) is one page.
+ * practices) is one page. A dentist's key is derived from the name as it was
+ * first read, the last word taken for the family name (`splitFullName`), so that
+ * reading the names in their right order kept every page and its address.
  */
 import { createHash } from "node:crypto";
 import { AT_DENTIST, AT_DOCTOR, atSpecialtyCodeOf } from "@apercura/core/taxonomy";
 import { z } from "zod";
-import { atNameKey, displayNames, splitFullName, titleCodeOf } from "./names";
+import { atNameKey, displayNames, splitFullName, splitSurnameFirst, titleCodeOf } from "./names";
 import { type AtSourceId, type ParseResult, quarantine } from "./types";
 
 const text = z
@@ -105,25 +108,28 @@ export function parseSalzburg(text: string, kind: "doctors" | "dentists"): Parse
 		let firstName: string;
 		let lastName: string;
 		let civility: "M" | "MME" | null = null;
+		let nationalId: string;
 		if (kind === "doctors") {
 			titles = [a.Titel, a.TitelNachg].filter(Boolean).join(" ");
 			firstName = a.Vorname;
 			lastName = a.Nachname;
 			const gender = a.GeschlechtCode.toUpperCase();
 			civility = gender === "W" ? "MME" : gender === "M" ? "M" : null;
+			nationalId = atNameKey(lastName, firstName, civility ?? "");
 		} else {
-			const name = splitFullName(a.Name);
-			if (!name) {
+			const name = splitSurnameFirst(a.Name);
+			const keyed = splitFullName(a.Name);
+			if (!name || !keyed?.lastName) {
 				quarantine(result, lineNo, "no name", raw);
 				continue;
 			}
 			({ titles, firstName, lastName } = name);
+			nationalId = atNameKey(keyed.lastName, keyed.firstName);
 		}
 		if (!lastName) {
 			quarantine(result, lineNo, "no name", raw);
 			continue;
 		}
-		const nationalId = atNameKey(lastName, firstName, kind === "doctors" ? (civility ?? "") : "");
 		const geometry = feature.data.geometry;
 		const display = displayNames(firstName, lastName);
 		result.rows.push({

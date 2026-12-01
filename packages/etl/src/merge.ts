@@ -1197,9 +1197,10 @@ export async function matchAmeliPhones(tx: TransactionSql) {
 
 /**
  * The `role_code` of the activity at a provider's main place, where a market's source names
- * several places and its merge can tell the main one (Estonia: `merge-ee.ts`). It wins the
- * primary activity over the order the activities were created in. No other market writes it
- * (France's role codes are `FON-…`).
+ * several places and its merge can tell the main one (Estonia: `merge-ee.ts`; Austria, a practice
+ * of the specialty a doctor is listed under: `merge-at.ts`). It wins the primary activity over the
+ * order the activities were created in. No other market writes it (France's role codes are
+ * `FON-…`).
  */
 export const MAIN_ROLE = "main";
 
