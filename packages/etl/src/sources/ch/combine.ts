@@ -9,6 +9,8 @@
  *   cantons' hospitals are not read at all, so no page doubles a FOPH site.
  * - A nursing home two cantons list (Basel-Landschaft lists homes of Basel-Stadt on its list) is
  *   one page: the list of the canton it lies in, crediting the other.
+ * - A facility known closed (`src/closures.ts`) has no page, and neither has its twin on another
+ *   list: a canton's hospital that is a closed FOPH site, a home another list gives closed.
  */
 import { slugifyDe } from "@apercura/core";
 import { CH_HOSPITAL_KINDS, CH_NURSING_HOME } from "@apercura/core/taxonomy";
@@ -35,6 +37,8 @@ export type CombineStats = {
 	placedBy: Record<string, number>;
 	/** Sites of the FOPH's figures given a point by a canton's list. */
 	bagWithPoint: number;
+	/** Rows of a list left out because they are a closed facility of another list. */
+	twinsOfClosed: number;
 };
 
 const tokens = (key: string) =>
@@ -169,6 +173,7 @@ const credit = (row: ChFacility, source: ChSourceId) => {
 export function combineChLists(
 	results: readonly ParseResult<ChSourceId>[],
 	locator: ChLocator,
+	closed: readonly ChFacility<ChSourceId>[] = [],
 ): { facilities: LocatedFacility[]; stats: CombineStats } {
 	const stats: CombineStats = {
 		mergedIntoBag: {},
@@ -176,6 +181,7 @@ export function combineChLists(
 		homesMerged: 0,
 		placedBy: {},
 		bagWithPoint: 0,
+		twinsOfClosed: 0,
 	};
 	const hospitalKinds = new Set(CH_HOSPITAL_KINDS);
 	const withBag = results.some((result) => result.source === "bag");
@@ -204,9 +210,15 @@ export function combineChLists(
 		result.rows.splice(0, result.rows.length, ...kept);
 	}
 
+	// The closed facilities, located like the others: only to recognise their twins.
+	const closedSites = new Set<LocatedFacility>();
+	for (const row of closed) {
+		const location = locator.locate(row);
+		if (location) closedSites.add({ ...row, location });
+	}
 	const bag = located.filter((row) => row.source === "bag");
 	const bagByPlace = new Map<string, LocatedFacility[]>();
-	for (const site of bag) {
+	for (const site of [...bag, ...[...closedSites].filter((row) => row.source === "bag")]) {
 		for (const key of [`c${site.location.communeCode}`, `p${site.location.postcode}`]) {
 			const list = bagByPlace.get(key) ?? [];
 			list.push(site);
@@ -214,7 +226,9 @@ export function combineChLists(
 		}
 	}
 	const facilities: LocatedFacility[] = [...bag];
-	const homes: LocatedFacility[] = [];
+	const homes: LocatedFacility[] = [...closedSites].filter(
+		(row) => row.professionCode === CH_NURSING_HOME,
+	);
 	for (const row of located) {
 		if (row.source === "bag") continue;
 		if (hospitalKinds.has(row.professionCode)) {
@@ -223,6 +237,10 @@ export function combineChLists(
 				...(bagByPlace.get(`p${row.location.postcode}`) ?? []),
 			];
 			const site = bestMatch(candidates, row);
+			if (site && closedSites.has(site)) {
+				stats.twinsOfClosed++;
+				continue;
+			}
 			if (site) {
 				if (site.location.precision === "city" && row.location.precision === "address") {
 					site.location = { ...site.location, point: row.location.point, precision: "address" };
@@ -247,6 +265,10 @@ export function combineChLists(
 		}
 		if (row.professionCode === CH_NURSING_HOME) {
 			const twin = bestMatch(homes, row);
+			if (twin && closedSites.has(twin)) {
+				stats.twinsOfClosed++;
+				continue;
+			}
 			if (twin) {
 				stats.homesMerged++;
 				// Keep the list of the canton the home lies in.

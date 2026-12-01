@@ -945,6 +945,7 @@ export const CH_LIMITS = {
 		"bs-spitaeler": { minLines: 3, minRows: 3 },
 		"bs-heime": { minLines: 8, minRows: 8 },
 		"zh-heime": { minLines: 30, minRows: 30 },
+		"zh-stadt-heime": { minLines: 10, minRows: 5 },
 		"ju-institutions": { minLines: 8, minRows: 4 },
 	} as Readonly<Record<string, { minLines: number; minRows: number }>>,
 	/** Sites placed in their commune. */

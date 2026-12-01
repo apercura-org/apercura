@@ -284,7 +284,8 @@
 		"source": {
 			"label": "Källa",
 			"name": "Läkemedelsverket och Västra Götalandsregionen",
-			"updated": "Uppdaterad"
+			"updated": "Uppdaterad",
+			"retrieved": "Hämtad"
 		},
 		"action": {
 			"title": "Kontakt",

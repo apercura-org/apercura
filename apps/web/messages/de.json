@@ -350,7 +350,8 @@
 		"source": {
 			"label": "Quelle",
 			"name": "Annuaire Santé, Agence du numérique en santé",
-			"updated": "Aktualisiert"
+			"updated": "Aktualisiert",
+			"retrieved": "Abgerufen"
 		},
 		"action": {
 			"title": "Termine",
@@ -7026,6 +7027,10 @@
 				"ch-zh-heime": {
 					"use": "Alters- und Pflegeheime des Kantons Zürich: Namen, Adressen",
 					"frequency": "Wenn der Kanton seine Liste aktualisiert"
+				},
+				"ch-zh-stadt-heime": {
+					"use": "Die Gesundheitszentren für das Alter der Stadt Zürich, jedes an seiner eigenen Adresse: Namen, Adressen, Telefonnummern",
+					"frequency": "Wenn die Stadt ihre Liste aktualisiert"
 				},
 				"ch-ju-institutions": {
 					"use": "Spitäler und Alters- und Pflegeheime des Kantons Jura: Namen, Adressen",

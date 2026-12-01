@@ -284,7 +284,8 @@
 		"source": {
 			"label": "Zdroj",
 			"name": "Národní registr poskytovatelů zdravotních služeb (ÚZIS ČR), CC BY 4.0",
-			"updated": "Aktualizováno"
+			"updated": "Aktualizováno",
+			"retrieved": "Staženo"
 		},
 		"action": {
 			"title": "Objednání",

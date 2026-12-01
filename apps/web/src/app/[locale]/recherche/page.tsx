@@ -21,7 +21,7 @@ import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
 import { placeHint } from "~/lib/places";
 import { cardTownLine } from "~/lib/practitioner-view";
-import { mayHaveRegionalGap, type RegionalGap, regionalGap } from "~/lib/regional-gap";
+import { listAreas, mayHaveRegionalGap, type RegionalGap, regionalGap } from "~/lib/regional-gap";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import { whoFilter } from "~/lib/search-who";
 import { getListingCoverage } from "~/server/queries/hubs";
@@ -187,7 +187,12 @@ async function run(
 		term?.kind === "listing" &&
 		mayHaveRegionalGap(country)
 	) {
-		const gap = regionalGap(await getListingCoverage(country, term.slug), place.departmentCode);
+		const coverage = await getListingCoverage(country, term.slug);
+		const gap = regionalGap(
+			coverage.departments,
+			place.departmentCode,
+			listAreas(country, coverage.registries),
+		);
 		if (gap) return { kind: "regional_gap", listingSlug: term.slug, gap };
 	}
 	return { kind: "results", ...found, establishments, placeName: place?.name ?? null };

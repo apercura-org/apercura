@@ -284,7 +284,8 @@
 		"source": {
 			"label": "Avots",
 			"name": "Nacionālais veselības dienests, Iekšlietu ministrijas Informācijas centrs, Zāļu valsts aģentūra (data.gov.lv, CC0 1.0)",
-			"updated": "Atjaunināts"
+			"updated": "Atjaunināts",
+			"retrieved": "Iegūts"
 		},
 		"action": {
 			"title": "Pieraksts",

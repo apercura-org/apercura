@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { type CoverageDepartment, mayHaveRegionalGap, regionalGap } from "./regional-gap";
+import {
+	type CoverageDepartment,
+	listAreas,
+	mayHaveRegionalGap,
+	regionalGap,
+} from "./regional-gap";
 
 const department = (
 	code: string,
@@ -67,5 +72,43 @@ describe("regionalGap", () => {
 		expect(mayHaveRegionalGap("FI")).toBe(false);
 		// Markets whose lists are regional.
 		for (const country of ["AT", "DE", "CH", "SE"]) expect(mayHaveRegionalGap(country)).toBe(true);
+	});
+
+	// #287: a Brandenburg pharmacy once placed in Vorpommern-Greifswald made the search claim
+	// Mecklenburg-Vorpommern; the covered Länder are those of the lists, not where rows landed.
+	const misplaced = [
+		...germany,
+		department("13075", "Vorpommern-Greifswald", true, ["13", "Mecklenburg-Vorpommern"]),
+	];
+
+	it("names the regions of the kind's lists, never one a misplaced facility lies in", () => {
+		const areas = listAreas("DE", ["de-apo-bb", "de-apo-th"]);
+		expect(areas).toEqual(["12", "16"]);
+		expect(regionalGap(misplaced, "09162", areas)?.covered).toEqual([
+			{ code: "12", name: "Brandenburg" },
+			{ code: "16", name: "Thüringen" },
+		]);
+		// Where a facility is listed, the search lists it: no gap there either way.
+		expect(regionalGap(misplaced, "13075", areas)).toBeNull();
+	});
+
+	it("names the cantons of Switzerland's lists, not those their homes lie in", () => {
+		const switzerland = [
+			department("1101", "Bezirk Bucheggberg", true, ["SO", "Solothurn"]),
+			department("241", "Jura bernois", true, ["BE", "Bern / Berne"]),
+			department("2225", "District de Lausanne", false, ["VD", "Vaud"]),
+		];
+		const areas = listAreas("CH", ["ch-be-heime", "ch-zh-stadt-heime"]);
+		expect(areas).toEqual(["BE", "ZH"]);
+		expect(regionalGap(switzerland, "2225", areas)?.covered).toEqual([
+			{ code: "BE", name: "Bern / Berne" },
+		]);
+	});
+
+	it("reads the listing pages alone where a list is national or the market has no regional lists", () => {
+		expect(listAreas("DE", ["de-apo-bb", "de-destatis-khv"])).toBeNull();
+		expect(listAreas("CH", ["ch-bag-kzp", "ch-be-spitaeler"])).toBeNull();
+		expect(listAreas("AT", ["at-aekooe"])).toBeNull();
+		expect(listAreas("DE", [])).toBeNull();
 	});
 });

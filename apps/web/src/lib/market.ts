@@ -302,6 +302,22 @@ const DE_REGISTRY_OF_SOURCE: Readonly<Record<string, string>> = {
 	"de-destatis-rhv": "de-destatis-khv",
 };
 
+/**
+ * The registries a page's facts come from, by id: its activities' sources (a German clinic's
+ * `de-destatis-rhv` is the hospital directory's other sheet) and the lists credited on it
+ * (`quelle`: a Swiss canton's hospital list merged into a FOPH site).
+ */
+export function pageRegistryIds(
+	activitySources: readonly (string | undefined)[],
+	credited: readonly string[] = [],
+): string[] {
+	const ids = new Set<string>(credited);
+	for (const source of activitySources) {
+		if (source) ids.add(DE_REGISTRY_OF_SOURCE[source] ?? source);
+	}
+	return [...ids];
+}
+
 /** The Destatis municipalities' directory, which places every German facility. */
 const DE_PLACES_REGISTRY = "de-destatis-gv";
 

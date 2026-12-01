@@ -307,6 +307,65 @@ comes back with the next run. To honour an objection received outside the
 site, insert the suppression (`reason = 'objection'`, `created_by` = who
 decided): the next run deletes the page and its data.
 
+## Closures
+
+Germany's directory of hospitals describes the 31st of December of its
+reporting year and is published some eighteen months later; Switzerland's
+hospital figures are those of 2023. A hospital that closed since is still in
+them, and its page would go on giving its phone and its emergency care as if it
+were open (#287). Two things answer it.
+
+**The data's own date.** A source whose publisher dates it behind the import
+says so (`RegistrySource.asOf` in `packages/core/src/country/`): Germany's
+directory `DESTATIS_AS_OF` (`2024-12-31`), the FOPH's figures
+`CH_HOSPITAL_FIGURES_YEAR` (2023). A facility page built from one prints its
+date under its sources ("Stand 31. Dezember 2024"), and the import's day as the
+day the page retrieved it ("Abgerufen"), never as the data's; the market's
+listings and home print the same line. An import that reads a newer edition of
+the German directory logs it and records `stats.sources.khv.editionAhead`:
+raise `DESTATIS_REPORTING_YEAR` with it, and review the closures.
+
+**A checked-in list of closures.** `packages/etl/src/sources/de/closures.ts`
+and `packages/etl/src/sources/ch/closures.ts` list the facilities known closed
+since their source's date, or that stopped all inpatient care (an outpatient
+centre left on the site is not a hospital). Each entry gives the facility's
+key in its list (the end of its page's URL: `…-k1a884746fe` is `1a884746fe`),
+the name its list gives it, its town, the day the closure took effect, and the
+public statement of it (the operator's or an authority's where there is one,
+else a public broadcaster's or a reputable paper's), with a second source when
+the first is a report. The lists are versioned and reviewed with the code;
+`closureListProblems` (`src/closures.ts`) checks every entry in the tests.
+
+The import applies the list before staging, the way it applies suppressions: a
+closed facility's rows are dropped, its twin on another Swiss list is dropped
+too (a canton's hospital merged into a closed FOPH site), and its page is
+removed in the same run, whatever the count of absences
+(`stats.closed`; a claimed page is kept and counted for review, as for an
+absence). A removed page answers 404 and leaves the listings, like every
+removed page. An entry:
+
+- applies from its closing day on, so a closure announced for a date to come
+  may be listed early (`stats.closures.pending`); add it only once the date is
+  firm, since announced closures are often postponed;
+- applies only while its key holds the name it records: an entry whose key
+  holds another name is logged and left out (`stats.closures.renamed`), never
+  applied to the wrong facility;
+- is reported absent once its source no longer lists the facility (a newer
+  edition dropped it, `stats.closures.absent`): it can then be deleted.
+
+The entries in force are part of what a run reads (`stats.closures.digest`): a
+new entry, or one whose day has come, runs the import on unchanged files, and
+`--approve` refuses a blocked run whose closures changed since. To list a
+closure, add the entry and let the next scheduled run (or a release task) apply
+it; to withdraw one, delete it, and the next run lists the facility again.
+
+The lists were seeded on 1 December 2026 from the Bündnis Klinikrettung's list
+of closures and gesundheitsmarkt.de's tracker for Germany (neither cited
+alone), and from news reports for Switzerland, where no list of closures
+exists: 34 German sites and 4 Swiss ones. InEK's register of hospital sites
+(krankenhausstandorte.de) records each site's end of validity, but its download
+needs a registered account and is not used.
+
 ## Data ownership
 
 The import owns the registry columns and never touches practitioner data:
@@ -1971,10 +2030,16 @@ its municipality key; Berlin's and Hamburg's rows carry a district's
 statistical code and are read as their city (`11000000`, `02000000`). Else by
 its town's name in its Land (the variants of a two-part or bracketed name:
 `Cottbus/Chóśebuz`, `Am Mellensee (OT Sperenberg)`), the homonym nearest its
-point when it has one; else, when one Gemeinde in Germany bears the name, that
-one (two 2024 sites are filed under the Land of their hospital's seat: Mainz's
-university hospital's site in Wiesbaden); else the Gemeinde whose centre is
-nearest its point in its Land, within 15 km; else its Kreis.
+point when it has one; else, for a site without a point, when one Gemeinde in
+Germany bears the name, that one (two 2024 sites are filed under the Land of
+their hospital's seat: Mainz's university hospital's site in Wiesbaden); else
+the Gemeinde whose centre is nearest its point in its Land, within 15 km; else
+its Kreis. A facility with a point is never placed in another Land by its name
+(#287): Brandenburg's list shortens 14621 Schönwalde-Glien to "Schönwalde",
+the name of a single Gemeinde in Vorpommern, and its point places it in
+Havelland. A name in its own Land still wins over a point far from it: a list's
+point can be wrong (Schulzendorf's Apotheke am Rathaus is pinned in Brandenburg
+an der Havel), its town seldom is.
 
 The directory publishes **no coordinates**: a hospital or clinic is located at
 its Gemeinde's geographic centre (GV-ISys's `Mittelpunktkoordinaten`):
@@ -2092,11 +2157,11 @@ each kind, the cantons whose list has at least one published facility (see
 [Coverage on the pages](#coverage-on-the-pages)), so a list that is left out,
 turned off or never imported is never claimed:
 
-| Kind of facility                  | Where                                                                                                                                                                |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hospitals, clinics, birth centres | Every canton (the FOPH's figures, every hospital and clinic and their sites); Bern, Geneva, Basel-Stadt and Jura add their own lists' points, phones and a few units |
-| Nursing homes                     | Zürich, Bern, Geneva, Basel-Stadt, Basel-Landschaft and Jura (a few homes just across their borders, on their lists, too)                                            |
-| Pharmacies                        | Basel-Landschaft (every pharmacy with an operating licence) and Geneva (only the pharmacies that vaccinate: no open list of all of them)                             |
+| Kind of facility                  | Where                                                                                                                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hospitals, clinics, birth centres | Every canton (the FOPH's figures, every hospital and clinic and their sites); Bern, Geneva, Basel-Stadt and Jura add their own lists' points, phones and a few units            |
+| Nursing homes                     | Zürich (the canton's list, and the city's for its own homes), Bern, Geneva, Basel-Stadt, Basel-Landschaft and Jura (a few homes just across their borders, on their lists, too) |
+| Pharmacies                        | Basel-Landschaft (every pharmacy with an operating licence) and Geneva (only the pharmacies that vaccinate: no open list of all of them)                                        |
 
 ### Sources
 
@@ -2109,21 +2174,22 @@ credit is printed on the pages built from the list and on the data sources page
 languages, and kept in `switzerland.registries`
 (`packages/core/src/country/ch.ts`).
 
-| List (`--sources`)                           | Distribution                                                                                                                                                                                                                                   | Terms and credit                                                                                                                        | Format, rows (27 November 2026)                                                                                                                                                                   |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FOPH hospital figures 2023 (`bag`)           | `kzp23_data.xlsx` of [Kennzahlen der Schweizer Spitäler 2023](https://opendata.swiss/de/dataset/kennzahlen-der-schweizer-spitaler-2023), from `spitalstatistik-ld.bagapps.ch` (the distribution's `opendata.bagnet.ch` answered 503 for a day) | `terms_by`; the workbook: "Auszugsweiser Abdruck unter Quellenangabe gestattet"; "Quelle: © Bundesamt für Gesundheit (BAG), …"          | XLSX, sheets `KZ2023_KZP23` (275 hospitals) and `Standorte_KZ2023_KZP23` (596 sites, 8 of them a hospital's administration, not read); yearly, the edition is fixed in `CH_HOSPITAL_FIGURES_YEAR` |
-| Bern hospitals (`be-spitaeler`)              | the canton's web feature service, layer `SPITAL_SPITKLIN_VW_8200`, GeoJSON                                                                                                                                                                     | `terms_open`; the canton's terms: "Freie Nutzung. Quellenangabe ist Pflicht"; "Spitäler und Kliniken © Gesundheitsamt des Kantons Bern" | 72 sites, WGS 84 points, four flags (acute, psychiatry, rehabilitation, birth)                                                                                                                    |
-| Bern homes (`be-heime`)                      | the same service, layer `ILV_STOALTER_VW_20214`                                                                                                                                                                                                | `terms_open`, the same terms; "… © Amt für Integration und Soziales des Kantons Bern"                                                   | 269 homes, phone, operator (e-mail not read)                                                                                                                                                      |
-| Geneva hospitals (`ge-hopitaux`)             | SITG `DAS_HOPITAUX_CLINIQUES-geojson.zip`                                                                                                                                                                                                      | `terms_open`; SITG's conditions, level A (free access): « Source : Portail des données SITG (État de Genève), téléchargé en date du … » | 40 entries, 23 read (hospitals and clinics; the HUG's outpatient consultations are departments)                                                                                                   |
-| Geneva nursing homes (`ge-ems`)              | SITG `DAS_EMS-geojson.zip`                                                                                                                                                                                                                     | as above                                                                                                                                | 54 EMS, keyed by the cantonal address id `IDPADR`                                                                                                                                                 |
-| Geneva pharmacies (`ge-pharmacies`)          | SITG's service `GEO_SANTE_VACCINATION_PHARM`, GeoJSON                                                                                                                                                                                          | as above                                                                                                                                | 132 pharmacies that vaccinate                                                                                                                                                                     |
-| Basel-Landschaft pharmacies (`bl-apotheken`) | data.bl.ch dataset 10320, GeoJSON export                                                                                                                                                                                                       | `terms_by`; "Quelle: Kanton Basel-Landschaft, Amt für Gesundheit (data.bl.ch)"                                                          | 48 pharmacies, keyed by the business's GLN; the responsible pharmacist's names are not read                                                                                                       |
-| Basel-Landschaft homes (`bl-heime`)          | data.bl.ch dataset 10310                                                                                                                                                                                                                       | as above                                                                                                                                | 33 homes with their commune number (some in Basel-Stadt)                                                                                                                                          |
-| Basel-Stadt hospitals (`bs-spitaeler`)       | `api.geo.bs.ch/stac/v1/download/SPTL/latest/geojson` (a ZIP)                                                                                                                                                                                   | `terms_by` (CC BY 4.0); "Quelle: Kanton Basel-Stadt (geo.bs.ch), CC BY 4.0"                                                             | 13 hospitals with category and emergency department                                                                                                                                               |
-| Basel-Stadt homes (`bs-heime`)               | `…/APFH/latest/geojson`                                                                                                                                                                                                                        | as above                                                                                                                                | 50 entries, 43 read (day centres left out)                                                                                                                                                        |
-| Zürich homes (`zh-heime`)                    | `KTZH_00003102_00006486.csv` of [Alters- und Pflegeheime Kanton Zürich](https://opendata.swiss/de/dataset/alters-und-pflegeheime-kanton-zurich)                                                                                                | `terms_open`; "Quelle: Kanton Zürich, Gesundheitsdirektion, …"                                                                          | yearly figures in long format (32,781 lines, 2019–2025): the homes of the latest year (212), keyed by their id                                                                                    |
-| Jura institutions (`ju-institutions`)        | `SSA_19_04_Institutions_de_soins_et_de_sante.zip` (geo.jura.ch)                                                                                                                                                                                | `terms_by`, level A; « © Géodonnées de la République et Canton du Jura »                                                                | a shapefile (Windows-1252, LV95 multipoints), 35 entries, 18 read (hospitals, EMS, medicalised homes, birth centre)                                                                               |
-| Places                                       | the BFS commune register's API (`agvchapp.bfs.admin.ch/api/communes/snapshot?date=…`) and swisstopo's postcode directory (`ortschaftenverzeichnis_plz_4326.csv.zip`)                                                                           | `terms_open`; "Quelle: BFS – Amtliches Gemeindeverzeichnis der Schweiz", "© swisstopo"                                                  | 26 cantons, 144 districts (9 stand-ins), 2,110 communes; 5,717 locality parts                                                                                                                     |
+| List (`--sources`)                           | Distribution                                                                                                                                                                                                                                   | Terms and credit                                                                                                                        | Format, rows (27 November 2026)                                                                                                                                                                                              |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FOPH hospital figures 2023 (`bag`)           | `kzp23_data.xlsx` of [Kennzahlen der Schweizer Spitäler 2023](https://opendata.swiss/de/dataset/kennzahlen-der-schweizer-spitaler-2023), from `spitalstatistik-ld.bagapps.ch` (the distribution's `opendata.bagnet.ch` answered 503 for a day) | `terms_by`; the workbook: "Auszugsweiser Abdruck unter Quellenangabe gestattet"; "Quelle: © Bundesamt für Gesundheit (BAG), …"          | XLSX, sheets `KZ2023_KZP23` (275 hospitals) and `Standorte_KZ2023_KZP23` (596 sites, 8 of them a hospital's administration, not read); yearly, the edition is fixed in `CH_HOSPITAL_FIGURES_YEAR`                            |
+| Bern hospitals (`be-spitaeler`)              | the canton's web feature service, layer `SPITAL_SPITKLIN_VW_8200`, GeoJSON                                                                                                                                                                     | `terms_open`; the canton's terms: "Freie Nutzung. Quellenangabe ist Pflicht"; "Spitäler und Kliniken © Gesundheitsamt des Kantons Bern" | 72 sites, WGS 84 points, four flags (acute, psychiatry, rehabilitation, birth)                                                                                                                                               |
+| Bern homes (`be-heime`)                      | the same service, layer `ILV_STOALTER_VW_20214`                                                                                                                                                                                                | `terms_open`, the same terms; "… © Amt für Integration und Soziales des Kantons Bern"                                                   | 269 homes, phone, operator (e-mail not read)                                                                                                                                                                                 |
+| Geneva hospitals (`ge-hopitaux`)             | SITG `DAS_HOPITAUX_CLINIQUES-geojson.zip`                                                                                                                                                                                                      | `terms_open`; SITG's conditions, level A (free access): « Source : Portail des données SITG (État de Genève), téléchargé en date du … » | 40 entries, 23 read (hospitals and clinics; the HUG's outpatient consultations are departments)                                                                                                                              |
+| Geneva nursing homes (`ge-ems`)              | SITG `DAS_EMS-geojson.zip`                                                                                                                                                                                                                     | as above                                                                                                                                | 54 EMS, keyed by the cantonal address id `IDPADR`                                                                                                                                                                            |
+| Geneva pharmacies (`ge-pharmacies`)          | SITG's service `GEO_SANTE_VACCINATION_PHARM`, GeoJSON                                                                                                                                                                                          | as above                                                                                                                                | 132 pharmacies that vaccinate                                                                                                                                                                                                |
+| Basel-Landschaft pharmacies (`bl-apotheken`) | data.bl.ch dataset 10320, GeoJSON export                                                                                                                                                                                                       | `terms_by`; "Quelle: Kanton Basel-Landschaft, Amt für Gesundheit (data.bl.ch)"                                                          | 48 pharmacies, keyed by the business's GLN; the responsible pharmacist's names are not read                                                                                                                                  |
+| Basel-Landschaft homes (`bl-heime`)          | data.bl.ch dataset 10310                                                                                                                                                                                                                       | as above                                                                                                                                | 33 homes with their commune number (some in Basel-Stadt)                                                                                                                                                                     |
+| Basel-Stadt hospitals (`bs-spitaeler`)       | `api.geo.bs.ch/stac/v1/download/SPTL/latest/geojson` (a ZIP)                                                                                                                                                                                   | `terms_by` (CC BY 4.0); "Quelle: Kanton Basel-Stadt (geo.bs.ch), CC BY 4.0"                                                             | 13 hospitals with category and emergency department                                                                                                                                                                          |
+| Basel-Stadt homes (`bs-heime`)               | `…/APFH/latest/geojson`                                                                                                                                                                                                                        | as above                                                                                                                                | 50 entries, 43 read (day centres left out)                                                                                                                                                                                   |
+| Zürich homes (`zh-heime`)                    | `KTZH_00003102_00006486.csv` of [Alters- und Pflegeheime Kanton Zürich](https://opendata.swiss/de/dataset/alters-und-pflegeheime-kanton-zurich)                                                                                                | `terms_open`; "Quelle: Kanton Zürich, Gesundheitsdirektion, …"                                                                          | yearly figures in long format (32,781 lines, 2019–2025): the homes of the latest year (212), keyed by their id                                                                                                               |
+| Zürich city homes (`zh-stadt-heime`)         | the city's web feature service `ogd.stadt-zuerich.ch/wfs/geoportal/Gesundheitszentrum`, layer `poi_gesundheitszentrum_view`, GeoJSON ([Gesundheitszentren](https://data.stadt-zuerich.ch/dataset/geo_gesundheitszentrum))                      | CC0 1.0 (`terms_open`); "Quelle: Stadt Zürich, Gesundheitszentren für das Alter (data.stadt-zuerich.ch)"                                | 50 entries (1 December 2026), 37 read: the department's care centres and nursing flats, WGS 84 points and phones; its administration, training and other departments' entries left out, as are managers and e-mail addresses |
+| Jura institutions (`ju-institutions`)        | `SSA_19_04_Institutions_de_soins_et_de_sante.zip` (geo.jura.ch)                                                                                                                                                                                | `terms_by`, level A; « © Géodonnées de la République et Canton du Jura »                                                                | a shapefile (Windows-1252, LV95 multipoints), 35 entries, 18 read (hospitals, EMS, medicalised homes, birth centre)                                                                                                          |
+| Places                                       | the BFS commune register's API (`agvchapp.bfs.admin.ch/api/communes/snapshot?date=…`) and swisstopo's postcode directory (`ortschaftenverzeichnis_plz_4326.csv.zip`)                                                                           | `terms_open`; "Quelle: BFS – Amtliches Gemeindeverzeichnis der Schweiz", "© swisstopo"                                                  | 26 cantons, 144 districts (9 stand-ins), 2,110 communes; 5,717 locality parts                                                                                                                                                |
 
 `ETL_CH_<ID>_URL` (`ETL_CH_BAG_URL`, `ETL_CH_ZH_HEIME_URL`…) overrides a list's
 address, `ETL_CH_POSTCODES_URL` and `ETL_CH_COMMUNES_URL` the places'. Bern's
@@ -2158,7 +2224,10 @@ Geneva's hospitals and clinics still come from the FOPH's figures, without the
 points and phones the canton's list adds, and the pages say so on their own:
 they stop naming Geneva for the kinds it no longer has.
 
-The import does not work around the block. Until SITG allows the server, turn
+The block is by address, not by request: on 1 December 2026 the three
+addresses answered 200 to the import's own headers and user agent from a
+residential connection, while production's requests get the 406 page. The
+import does not work around the block. Until SITG allows the server, turn
 the three lists off so the monthly run exits 0 and an exit code 3 means a new
 problem again:
 
@@ -2192,14 +2261,22 @@ figures (`registry`, `sitemap`, `practitioner:*`): the import sends `sitemap`
 with any change, so the first visitor after a run that adds or drops a list
 reads the new coverage.
 
+The search's message for a place whose canton has no list of the kind ("not
+covered yet") names the covered cantons the same way: the cantons of the
+registries of the kind's published facilities (`listAreas`,
+`apps/web/src/lib/regional-gap.ts`), never the cantons those facilities lie in,
+since a list holds a few homes across its border (Bern's two in Solothurn). So
+does Germany's for pharmacies, by Land (`DE_LIST_STATES`): a misplaced pharmacy
+once made it claim Mecklenburg-Vorpommern (#287).
+
 ### Identifiers and deduplication
 
 One scheme per list (`CH-BAG`, `CH-BE-SPITAL`, `CH-BE-PH`, `CH-GE-HOP`,
 `CH-GE-EMS`, `CH-GE-PHARM`, `CH-BL-PHARM`, `CH-BL-PH`, `CH-BS-SPITAL`,
-`CH-BS-PH`, `CH-ZH-PH`, `CH-JU`), and the URL names it
+`CH-BS-PH`, `CH-ZH-PH`, `CH-ZH-GFA`, `CH-JU`), and the URL names it
 (`/ch/einrichtung/stadtspital-musterberg-nord-h367757611`). The FOPH's figures
 number nothing, and Bern's, Geneva's hospitals', Basel-Stadt's and Jura's ids
-look renumbered at each export (1 to n): their key is derived from the canton, the name, the
+look renumbered at each export (1 to n), and Zürich city's list has no number of its own: their key is derived from the canton, the name, the
 street and the postcode (FNV-1a, nine digits, as Salzburg's in Austria), so a
 renamed or moved facility gets a new page and the old one goes after two
 runs. Stable numbers are used where a list has them: a Basel-Landschaft
@@ -2219,6 +2296,17 @@ in a run, the cantons' hospitals are not read and keep their pages, so none
 doubles a FOPH site. A home two cantons list (Basel-Landschaft lists some of
 Basel-Stadt's) is one page, its own canton's (3 homes).
 
+The canton of Zürich's list counts the city's own homes (the Gesundheitszentren
+für das Alter and their nursing flats) as one business, "Gesundheitszentren
+für das Alter der Stadt Zürich", at its administration's address (#287). When
+the city's list is read and gives homes, that entry is left out and its page is
+removed in the same run (`stats.replaced`, `stats.closed`); the city's 37 homes
+have pages of their own. With the city's list turned off or unreadable, the
+canton's entry stays.
+
+A facility known closed (`src/sources/ch/closures.ts`,
+[Closures](#closures)) has no page, and neither has its twin on a canton's list.
+
 ### Places and precision
 
 A canton is a region (`ZH`), a district a department (its BFS number), a
@@ -2231,7 +2319,11 @@ indexed, since they repeat the canton's.
 
 A facility is placed with swisstopo's postcode directory: by the commune
 number its list gives (Basel-Landschaft's homes), else its postcode and
-locality, else the locality in its canton (a post-office box's postcode,
+locality (for a canton's list, the postcode's part in that canton first: 4052
+and 4053 Basel reach into Münchenstein and Binningen, 3365 Grasswil into Aeschi
+SO, and Bern's homes there are Bern's, #287; not the FOPH's figures, whose
+canton is that of 2023 and files Moutier's hospital, in Jura since 2026, under
+Bern), else the locality in its canton (a post-office box's postcode,
 `3000 Bern 60`), else its point (Geneva's hospitals give no postcode), else a
 neighbouring postcode (`8058 Zürich-Flughafen`). It is located at its list's
 coordinates (`address` precision, a map pin: Bern, Geneva, Basel-Landschaft,

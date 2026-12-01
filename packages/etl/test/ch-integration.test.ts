@@ -12,6 +12,7 @@ import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { writeFixtures } from "../fixtures/generate";
 import { generateChFixtures } from "../fixtures/generate-ch";
+import type { Closure, ClosureReport } from "../src/closures";
 import { buildChOptions, buildFrOptions } from "../src/config";
 import { runCh } from "../src/run-ch";
 import { runFr } from "../src/run-fr";
@@ -143,13 +144,13 @@ describe.skipIf(!url)("etl:ch on synthetic fixtures, next to France", () => {
 		rmSync(base, { recursive: true, force: true });
 	});
 
-	it("imports the places and the twelve lists without touching France", async () => {
+	it("imports the places and the thirteen lists without touching France", async () => {
 		const france = await snapshot("FR");
 		const outcome = await runSwitzerland(base);
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.facilities).toBe(209);
+		expect(totals.facilities).toBe(214);
 		expect(totals.unlocated).toBe(0);
 		expect(totals.byProfession).toEqual({
 			CH_HOSPITAL: 64,
@@ -157,7 +158,7 @@ describe.skipIf(!url)("etl:ch on synthetic fixtures, next to France", () => {
 			CH_REHAB_CLINIC: 1,
 			CH_SPECIALTY_CLINIC: 3,
 			CH_BIRTH_CENTRE: 4,
-			CH_NURSING_HOME: 97,
+			CH_NURSING_HOME: 102,
 			CH_PHARMACY: 28,
 		});
 		expect(await snapshot("FR")).toEqual(france);
@@ -248,7 +249,7 @@ describe.skipIf(!url)("etl:ch on synthetic fixtures, next to France", () => {
 
 	it("lists Switzerland by canton, district and commune; a stand-in district is never indexed", async () => {
 		expect((await listing("pflegeheim", "commune", "261"))?.indexable).toBe(true);
-		expect((await listing("pflegeheim", "region", "ZH"))?.n).toBe(32);
+		expect((await listing("pflegeheim", "region", "ZH"))?.n).toBe(37);
 		expect((await listing("pflegeheim", "department", "112"))?.indexable).toBe(true);
 		// Geneva has no districts: "Canton de Genève" repeats the canton's listing, noindex.
 		const geneva = await listing("apotheke", "region", "GE");
@@ -336,6 +337,57 @@ describe.skipIf(!url)("etl:ch on synthetic fixtures, next to France", () => {
 		// A partial run never makes the next one skip.
 		expect((await runSwitzerland(base)).status).toBe("succeeded");
 		rmSync(dir, { recursive: true, force: true });
+	});
+
+	it("gives Zürich city's homes pages of their own, and removes the canton's single entry for them at once", async () => {
+		const entry = String(0xa0000001);
+		const cityHomes = () =>
+			count("directory.practitioners WHERE id_scheme = 'CH-ZH-GFA' AND status = 'active'");
+		expect(await cityHomes()).toBe(6);
+		expect(await facility("CH-ZH-PH", entry)).toBeUndefined();
+		// Without the city's list, the canton's entry is a home like the others.
+		const canton = await runSwitzerland(base, { sources: "-zh-stadt-heime", force: true });
+		expect(canton.status).toBe("succeeded");
+		expect(await facility("CH-ZH-PH", entry)).toMatchObject({
+			status: "active",
+			last_name: "Gesundheitszentren für das Alter der Stadt Zürich",
+		});
+		const city = await runSwitzerland(base, { force: true });
+		expect(city.status).toBe("succeeded");
+		expect(city.stats.closed).toEqual({ removed: 1, claimedNeedingReview: 0 });
+		expect(await facility("CH-ZH-PH", entry)).toMatchObject({
+			status: "removed",
+			indexable: false,
+		});
+		expect(await cityHomes()).toBe(6);
+	});
+
+	it("removes a site known closed at once, and lists it again once its entry goes", async () => {
+		const target = await facility("CH-BAG", CLINICA);
+		expect(target?.status).toBe("active");
+		const closures: Closure[] = [
+			{
+				idScheme: "CH-BAG",
+				nationalId: CLINICA,
+				name: target?.last_name ?? "",
+				town: "Lugano",
+				closedOn: "2025-09-30",
+				source: "https://www.example.org/clinica-esempio-chiude",
+			},
+		];
+		const withClosures = (list: Closure[]) =>
+			runCh({ ...buildChOptions(offline(base, {}), env()), closures: list }, () => {});
+		const closed = await withClosures(closures);
+		expect(closed.status).toBe("succeeded");
+		expect(closed.stats.closed).toEqual({ removed: 1, claimedNeedingReview: 0 });
+		expect((closed.stats.closures as ClosureReport).applied).toHaveLength(1);
+		expect(await facility("CH-BAG", CLINICA)).toMatchObject({
+			status: "removed",
+			indexable: false,
+		});
+		expect((await withClosures(closures)).status).toBe("skipped");
+		expect((await withClosures([])).status).toBe("succeeded");
+		expect((await facility("CH-BAG", CLINICA))?.status).toBe("active");
 	});
 
 	it("always honours an objection: the facility is dropped and nothing else is kept", async () => {

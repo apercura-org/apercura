@@ -1,10 +1,10 @@
-import { cyprus, ireland } from "@apercura/core/country";
+import { cyprus, germany, ireland, switzerland } from "@apercura/core/country";
 import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "~/i18n/catalogs";
 import { asOfDate, datedSources, sourceDatesLine } from "./source-dates";
 
-const translator = (locale: "en" | "el-CY" | "en-IE") =>
+const translator = (locale: "en" | "el-CY" | "en-IE" | "de" | "de-CH") =>
 	createTranslator({ locale, messages: messagesFor(locale), namespace: "Institutional" });
 
 describe("source dates", () => {
@@ -36,5 +36,16 @@ describe("source dates", () => {
 	it("says nothing for sources kept current, or not imported", () => {
 		expect(sourceDatesLine(translator("en"), "en", [])).toBeNull();
 		expect(sourceDatesLine(translator("en"), "en", cyprus.registries, ["cy-tk"])).toBeNull();
+	});
+
+	it("dates Germany's directory of hospitals and the FOPH's figures to their own day, not the import's (#287)", () => {
+		const de = sourceDatesLine(translator("de"), "de", germany.registries, ["de-destatis-khv"]);
+		expect(de).toContain("31. Dezember 2024");
+		// A pharmacy's page draws on its Land's list alone, which is kept current.
+		expect(sourceDatesLine(translator("de"), "de", germany.registries, ["de-apo-th"])).toBeNull();
+		const ch = sourceDatesLine(translator("de-CH"), "de-CH", switzerland.registries, [
+			"ch-bag-kzp",
+		]);
+		expect(ch).toContain("2023");
 	});
 });

@@ -268,7 +268,9 @@ export async function getMarketOverview(country: string, limit = 12): Promise<Ma
 /**
  * Every department of a market, with its region, and whether a listing slug has someone in it
  * there: where the market lists that kind of care (`regionalGap`, `lib/regional-gap.ts`). Read
- * from the listing pages, so only what an import published counts.
+ * from the listing pages, so only what an import published counts. With them, the registries of
+ * the kind's published pages (their current activities' sources), whose own regions are the
+ * areas a regional list covers (`listAreas`).
  *
  * Cached for days and tagged like the home's figures and the kind's hub: the import sends
  * `sitemap` with any change, so a list imported for a new region counts from its first import.
@@ -276,7 +278,7 @@ export async function getMarketOverview(country: string, limit = 12): Promise<Ma
 export async function getListingCoverage(
 	country: string,
 	listingSlug: string,
-): Promise<CoverageDepartment[]> {
+): Promise<{ departments: CoverageDepartment[]; registries: string[] }> {
 	"use cache";
 	cacheTag(
 		cacheTags.sitemap,
@@ -288,10 +290,20 @@ export async function getListingCoverage(
 	);
 	if (!hasDatabaseUrl()) {
 		cacheLife("minutes");
-		return [];
+		return { departments: [], registries: [] };
 	}
 	cacheLife("days");
-	return getSql()<CoverageDepartment[]>`
+	const sql = getSql();
+	const registries = await sql<{ registry: string }[]>`
+		SELECT DISTINCT a.source AS registry
+		FROM directory.practitioner_pages pg
+		JOIN directory.practitioners p ON p.id = pg.practitioner_id AND p.status = 'active'
+			AND p.withheld_at IS NULL
+		JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+		WHERE pg.country = ${country} AND p.listing_slug = ${listingSlug}
+		ORDER BY 1
+	`;
+	const departments = await sql<CoverageDepartment[]>`
 		SELECT d.code, d.name, coalesce(r.code, '') AS "regionCode",
 			coalesce(r.name, '') AS "regionName",
 			EXISTS (
@@ -304,4 +316,5 @@ export async function getListingCoverage(
 		WHERE d.country = ${country} AND d.kind = 'department' AND d.removed_at IS NULL
 		ORDER BY d.code
 	`;
+	return { departments, registries: registries.map((row) => row.registry) };
 }

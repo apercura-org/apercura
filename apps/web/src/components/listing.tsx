@@ -1,4 +1,5 @@
 import { pager } from "@apercura/core";
+import { countryAdapter } from "@apercura/core/country";
 import { isHrFacilityListingSlug, listingHasBillingSectors } from "@apercura/core/taxonomy";
 import { Fact, FactList, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
@@ -9,10 +10,12 @@ import { marketOf } from "~/i18n/locales";
 import { getPathname, type Href, Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
-import { showsBillingFacts } from "~/lib/market";
+import { pageRegistryIds, showsBillingFacts } from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
 import { cardTownLine } from "~/lib/practitioner-view";
 import { rhythm } from "~/lib/rhythm";
+import { datedSources, sourceDatesLine } from "~/lib/source-dates";
+import { getListingCoverage } from "~/server/queries/hubs";
 import type { ListedPractitioner } from "~/server/queries/landing";
 import type { LandingPayload } from "~/server/queries/types";
 
@@ -67,6 +70,21 @@ export async function ListingFacts({
 			<span className="tabular">{t("count", { count: value })}</span>
 		);
 	const grid = figures ? FIGURES_GRID : undefined;
+	// The listing's sources that their publishers date behind the import (Germany's directory of
+	// hospitals, the FOPH's 2023 figures), read from its published facilities: a pharmacy listing
+	// never gives the hospitals' date (#287). Queried only where the market has such a source.
+	const tInstitutional = await getTranslations({ locale, namespace: "Institutional" });
+	const country = marketOf(locale);
+	const { registries } = countryAdapter(country);
+	const sourceDates =
+		datedSources(registries).length > 0
+			? sourceDatesLine(
+					tInstitutional,
+					locale,
+					registries,
+					pageRegistryIds((await getListingCoverage(country, listingSlug)).registries),
+				)
+			: null;
 	const provenance = (
 		<ProvenanceNote
 			locale={locale}
@@ -74,6 +92,8 @@ export async function ListingFacts({
 			source={t("facts.sources")}
 			updatedLabel={tP("source.updated")}
 			updatedAt={updatedAt}
+			sourceDatesLabel={tInstitutional("sourceDates.label")}
+			sourceDates={sourceDates}
 		/>
 	);
 	const missing = (fields: string) => tP("notProvidedList", { fields });

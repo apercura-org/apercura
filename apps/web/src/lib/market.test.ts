@@ -11,6 +11,7 @@ import {
 	listingFees,
 	marketBooks,
 	openDataSourcesOf,
+	pageRegistryIds,
 	professionFees,
 	professionSlugOf,
 	showsBillingFacts,
@@ -967,5 +968,16 @@ describe("the Netherlands' pages", () => {
 		const hospital = openDataSourcesOf("NL", [{ source: "nl-rivm-ziekenhuizen", site: null }]);
 		expect(hospital[0]?.attribution).toBe("Bron: VZinfo.nl, RIVM");
 		expect(openDataSourcesOf("NL", [])).toEqual([]);
+	});
+});
+
+describe("pageRegistryIds", () => {
+	it("names the registries of a page's facts: its activities' and the lists credited on it", () => {
+		// A German clinic's sheet is the hospital directory's other sheet.
+		expect(pageRegistryIds(["de-destatis-rhv", undefined])).toEqual(["de-destatis-khv"]);
+		expect(pageRegistryIds(["ch-bag-kzp"], ["ch-be-spitaeler"])).toEqual([
+			"ch-be-spitaeler",
+			"ch-bag-kzp",
+		]);
 	});
 });

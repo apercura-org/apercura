@@ -162,6 +162,8 @@ test("a hospital's page: its facts in the page's language, Swiss formats, no boo
 	]) {
 		await expect(page.getByText(attribution, { exact: false }).first()).toBeVisible();
 	}
+	// The figures describe 2023, not the import's day (#287).
+	await expect(page.getByText(/Stand 2023/).first()).toBeVisible();
 	for (const foreign of ["Carte Vitale", "RPPS", "ameli", "NHS", "Assurance Maladie"]) {
 		await expect(page.getByText(foreign, { exact: false })).toHaveCount(0);
 	}

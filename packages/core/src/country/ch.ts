@@ -48,6 +48,7 @@ export const CH_LIST_CANTONS: Readonly<Record<string, string>> = {
 	"ch-bs-spitaeler": "BS",
 	"ch-bs-heime": "BS",
 	"ch-zh-heime": "ZH",
+	"ch-zh-stadt-heime": "ZH",
 	"ch-ju-institutions": "JU",
 };
 
@@ -108,6 +109,10 @@ const SCHEME_NAMES: Readonly<Record<ChIdScheme, { name: string; issuer: string }
 		name: "Identifier of the home (hexadecimal, read as a number)",
 		issuer: "Kanton Zürich, Gesundheitsdirektion",
 	},
+	"CH-ZH-GFA": {
+		name: "Key derived from the home's name and address",
+		issuer: "Stadt Zürich, Gesundheitszentren für das Alter",
+	},
 	"CH-JU": {
 		name: "Key derived from the institution's name and address",
 		issuer: "République et Canton du Jura, Institutions de soins et de santé",
@@ -138,6 +143,8 @@ const REGISTRIES: readonly RegistrySource[] = [
 			fr: `Source : © Office fédéral de la santé publique (OFSP), Chiffres-clés des hôpitaux suisses ${CH_HOSPITAL_FIGURES_YEAR}`,
 			it: `Fonte: © Ufficio federale della sanità pubblica (UFSP), Cifre chiave degli ospedali svizzeri ${CH_HOSPITAL_FIGURES_YEAR}`,
 		},
+		// The figures describe the hospitals of their year, not the import's day.
+		asOf: String(CH_HOSPITAL_FIGURES_YEAR),
 		provides: ["practitioners", "activities"],
 	},
 	{
@@ -249,6 +256,16 @@ const REGISTRIES: readonly RegistrySource[] = [
 		licenceUrl: TERMS_OPEN_URL,
 		attribution:
 			"Quelle: Kanton Zürich, Gesundheitsdirektion, Alters- und Pflegeheime Kanton Zürich",
+		provides: ["practitioners", "activities"],
+	},
+	{
+		id: "ch-zh-stadt-heime",
+		name: "Gesundheitszentren für das Alter (Stadt Zürich)",
+		publisher: "Stadt Zürich, Gesundheits- und Umweltdepartement",
+		url: "https://data.stadt-zuerich.ch/dataset/geo_gesundheitszentrum",
+		licence: `${TERMS_OPEN} Stadt Zürich: CC0 1.0`,
+		licenceUrl: TERMS_OPEN_URL,
+		attribution: "Quelle: Stadt Zürich, Gesundheitszentren für das Alter (data.stadt-zuerich.ch)",
 		provides: ["practitioners", "activities"],
 	},
 	{

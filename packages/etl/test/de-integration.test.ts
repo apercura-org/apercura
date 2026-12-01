@@ -19,6 +19,7 @@ import {
 	writeDeFixtures,
 } from "../fixtures/generate-de";
 import { writeEsFixtures } from "../fixtures/generate-es";
+import type { Closure, ClosureReport } from "../src/closures";
 import { buildDeOptions, buildEsOptions, buildFrOptions } from "../src/config";
 import { runDe } from "../src/run-de";
 import { runEs } from "../src/run-es";
@@ -416,6 +417,41 @@ describe.skipIf(!url)("etl:de on synthetic fixtures, next to France and Spain", 
 		).toBe(0);
 		expect((await runGermany(base, { force: true })).status).toBe("succeeded");
 		expect((await facility("Beispiel-Apotheke"))?.status).toBe("active");
+	});
+
+	it("removes a hospital known closed at once, and lists it again once its entry goes", async () => {
+		const name = "Universitätsklinikum Beispielstadt – Campus Nord";
+		const target = await facility(name);
+		expect(target?.status).toBe("active");
+		const closure = (entryName: string): Closure => ({
+			idScheme: target?.id_scheme ?? "",
+			nationalId: target?.national_id ?? "",
+			name: entryName,
+			town: "Beispielstadt",
+			closedOn: "2025-05-28",
+			source: "https://www.example.org/campus-nord-schliesst",
+		});
+		const withClosures = (closures: Closure[]) =>
+			runDe({ ...buildDeOptions(offline(base, {}), env()), closures }, () => {});
+		// An entry whose key holds another name is reported, never applied.
+		const renamed = await withClosures([closure("Klinik Anderswo")]);
+		expect(renamed.status).toBe("succeeded");
+		expect((renamed.stats.closures as ClosureReport).renamed).toHaveLength(1);
+		expect((await facility(name))?.status).toBe("active");
+		// Unchanged files, a new list in force: the run is not skipped, and the page goes at once.
+		const closed = await withClosures([closure(name)]);
+		expect(closed.status).toBe("succeeded");
+		expect(closed.stats.closed).toEqual({ removed: 1, claimedNeedingReview: 0 });
+		expect((await facility(name))?.status).toBe("removed");
+		expect(
+			await count(
+				`directory.practitioner_pages pg JOIN directory.practitioners p ON p.id = pg.practitioner_id WHERE p.country = 'DE' AND p.national_id = '${target?.national_id}'`,
+			),
+		).toBe(0);
+		expect((await withClosures([closure(name)])).status).toBe("skipped");
+		// Without the entry the next run lists it again.
+		expect((await withClosures([])).status).toBe("succeeded");
+		expect((await facility(name))?.status).toBe("active");
 	});
 
 	it("always honours an objection: the rows are dropped and nothing else is kept", async () => {

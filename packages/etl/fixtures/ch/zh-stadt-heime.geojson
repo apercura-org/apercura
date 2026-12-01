@@ -1,0 +1,258 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "poi_id": 900,
+    "name": "Gesundheitszentrum für das Alter Muster",
+    "da": "Gesundheitszentren für das Alter",
+    "dep": "Gesundheits- und Umweltdepartement",
+    "adresse": "Fiktivweg 1",
+    "plz": "8008",
+    "ort": "Zürich",
+    "tel": "+41 44 999 71 10",
+    "mail": "erika.fiktiva@example.ch",
+    "bemerkung": "Leitung: Erika Fiktiva",
+    "www": "https://www.example.ch"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.556,
+     47.355
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "poi_id": 901,
+    "name": "Gesundheitszentrum für das Alter Beispiel",
+    "da": "Gesundheitszentren für das Alter",
+    "dep": "Gesundheits- und Umweltdepartement",
+    "adresse": "Fiktivweg 2",
+    "plz": "8001",
+    "ort": "Zürich",
+    "tel": "+41 44 999 71 11",
+    "mail": "erika.fiktiva@example.ch",
+    "bemerkung": "Leitung: Erika Fiktiva",
+    "www": "https://www.example.ch"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.5427,
+     47.3724
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "poi_id": 902,
+    "name": "Gesundheitszentrum für das Alter Modell",
+    "da": "Gesundheitszentren für das Alter",
+    "dep": "Gesundheits- und Umweltdepartement",
+    "adresse": "Fiktivweg 3",
+    "plz": "8008",
+    "ort": "Zürich",
+    "tel": "+41 44 999 71 12",
+    "mail": "erika.fiktiva@example.ch",
+    "bemerkung": "Leitung: Erika Fiktiva",
+    "www": "https://www.example.ch"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.558,
+     47.3564
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "poi_id": 903,
+    "name": "Gesundheitszentrum für das Alter Fiktiv",
+    "da": "Gesundheitszentren für das Alter",
+    "dep": "Gesundheits- und Umweltdepartement",
+    "adresse": "Fiktivweg 4",
+    "plz": "8001",
+    "ort": "Zürich",
+    "tel": "+41 44 999 71 13",
+    "mail": "erika.fiktiva@example.ch",
+    "bemerkung": "Leitung: Erika Fiktiva",
+    "www": "https://www.example.ch"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.5447,
+     47.3738
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "poi_id": 904,
+    "name": "Pflegewohngruppe Exempel ",
+    "da": "Gesundheitszentren für das Alter",
+    "dep": "Gesundheits- und Umweltdepartement",
+    "adresse": "Fiktivweg 5",
+    "plz": "8008",
+    "ort": "Zürich",
+    "tel": "+41 44 999 71 14",
+    "mail": "erika.fiktiva@example.ch",
+    "bemerkung": "Leitung: Erika Fiktiva",
+    "www": "https://www.example.ch"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.56,
+     47.3578
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "poi_id": 905,
+    "name": "Pflegewohngruppen Muster",
+    "da": "Gesundheitszentren für das Alter",
+    "dep": "Gesundheits- und Umweltdepartement",
+    "adresse": "Fiktivweg 6",
+    "plz": "8001",
+    "ort": "Zürich",
+    "tel": "+41 44 999 71 15",
+    "mail": "erika.fiktiva@example.ch",
+    "bemerkung": "Leitung: Erika Fiktiva",
+    "www": "https://www.example.ch"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.5467,
+     47.3717
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "poi_id": 900,
+    "name": "Gesundheitszentrum für das Alter Muster",
+    "da": "Gesundheitszentren für das Alter",
+    "dep": "Gesundheits- und Umweltdepartement",
+    "adresse": "Fiktivweg 1",
+    "plz": "8008",
+    "ort": "Zürich",
+    "tel": "+41 44 999 71 99",
+    "mail": "erika.fiktiva@example.ch",
+    "bemerkung": "Leitung: Erika Fiktiva",
+    "www": "https://www.example.ch"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.556,
+     47.355
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "poi_id": 907,
+    "name": "Gesundheitszentren für das Alter",
+    "da": "Gesundheitszentren für das Alter",
+    "dep": "Gesundheits- und Umweltdepartement",
+    "adresse": "Fiktivweg 8",
+    "plz": "8001",
+    "ort": "Zürich",
+    "tel": "+41 44 999 71 17",
+    "mail": "erika.fiktiva@example.ch",
+    "bemerkung": "Leitung: Erika Fiktiva",
+    "www": "https://www.example.ch"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.5417,
+     47.3731
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "poi_id": 908,
+    "name": "Pflegewohngruppen",
+    "da": "Gesundheitszentren für das Alter",
+    "dep": "Gesundheits- und Umweltdepartement",
+    "adresse": "Fiktivweg 9",
+    "plz": "8001",
+    "ort": "Zürich",
+    "tel": "+41 44 999 71 18",
+    "mail": "erika.fiktiva@example.ch",
+    "bemerkung": "Leitung: Erika Fiktiva",
+    "www": "https://www.example.ch"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.5427,
+     47.3738
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "poi_id": 909,
+    "name": "Ausbildung",
+    "da": "Gesundheitszentren für das Alter",
+    "dep": "Gesundheits- und Umweltdepartement",
+    "adresse": "Fiktivweg 10",
+    "plz": "8001",
+    "ort": "Zürich",
+    "tel": "+41 44 999 71 19",
+    "mail": "erika.fiktiva@example.ch",
+    "bemerkung": "Leitung: Erika Fiktiva",
+    "www": "https://www.example.ch"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.5437,
+     47.3745
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "poi_id": 910,
+    "name": "Gesundheitszentrum Muster",
+    "da": "Städtische Gesundheitsdienste",
+    "dep": "Gesundheits- und Umweltdepartement",
+    "adresse": "Fiktivweg 11",
+    "plz": "8008",
+    "ort": "Zürich",
+    "tel": "+41 44 999 71 20",
+    "mail": "erika.fiktiva@example.ch",
+    "bemerkung": "Leitung: Erika Fiktiva",
+    "www": "https://www.example.ch"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     8.559,
+     47.355
+    ]
+   }
+  }
+ ]
+}
