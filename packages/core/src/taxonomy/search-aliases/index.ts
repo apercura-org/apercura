@@ -21,6 +21,7 @@ import { NO_SEARCH_ALIASES } from "./no";
 import { PL_SEARCH_ALIASES } from "./pl";
 import { SE_SEARCH_ALIASES } from "./se";
 import { SI_SEARCH_ALIASES } from "./si";
+import { SK_SEARCH_ALIASES } from "./sk";
 import type { SearchAliasTable } from "./types";
 
 export * from "./types";
@@ -48,6 +49,7 @@ export {
 	PL_SEARCH_ALIASES,
 	SE_SEARCH_ALIASES,
 	SI_SEARCH_ALIASES,
+	SK_SEARCH_ALIASES,
 };
 
 /** The search aliases of each open market. */
@@ -75,7 +77,8 @@ export const SEARCH_ALIASES: Readonly<
 		| "MT"
 		| "NL"
 		| "BE"
-		| "DK",
+		| "DK"
+		| "SK",
 		SearchAliasTable
 	>
 > = {
@@ -102,4 +105,5 @@ export const SEARCH_ALIASES: Readonly<
 	NL: NL_SEARCH_ALIASES,
 	DK: DK_SEARCH_ALIASES,
 	BE: BE_SEARCH_ALIASES,
+	SK: SK_SEARCH_ALIASES,
 };

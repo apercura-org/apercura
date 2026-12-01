@@ -39,7 +39,8 @@ export type CareMarket =
 	| "MT"
 	| "NL"
 	| "BE"
-	| "DK";
+	| "DK"
+	| "SK";
 
 export const CARE_KINDS = {
 	"general-practice": {
@@ -58,6 +59,7 @@ export const CARE_KINDS = {
 		LV: "gimenes-arstu-prakses",
 		SE: "vardcentraler",
 		HR: "obiteljska-medicina",
+		SK: "vseobecni-lekari-pre-dospelych",
 	},
 	dentistry: {
 		FR: "chirurgien-dentiste",
@@ -72,6 +74,7 @@ export const CARE_KINDS = {
 		LT: "odontologijos-klinikos",
 		SI: "zobozdravnik",
 		HR: "dentalna-medicina",
+		SK: "zubne-ambulancie",
 	},
 	orthodontics: {
 		FR: "orthodontiste",
@@ -86,6 +89,7 @@ export const CARE_KINDS = {
 		LT: "odontologijos-klinikos",
 		SI: "zobozdravnik",
 		HR: "dentalna-medicina",
+		SK: "zubne-ambulancie",
 	},
 	pharmacy: {
 		FR: "pharmacien",
@@ -105,6 +109,7 @@ export const CARE_KINDS = {
 		NL: "apotheek",
 		HR: "ljekarne",
 		DK: "apoteker",
+		SK: "lekarne",
 	},
 	hospital: {
 		ES: "hospitales",
@@ -122,6 +127,7 @@ export const CARE_KINDS = {
 		NL: "ziekenhuis",
 		BE: "ziekenhuizen",
 		HR: "bolnice",
+		SK: "nemocnice",
 	},
 	"nursing-home": { CH: "pflegeheim", IE: "nursing-homes", BE: "woonzorgcentra" },
 	// Outpatient specialist care where a market lists it as one kind (Lithuania's medical centres,
@@ -132,6 +138,7 @@ export const CARE_KINDS = {
 		LT: "medicinos-centrai",
 		NL: "buitenpolikliniek",
 		HR: "specijalisticka-zastita",
+		SK: "ine-specializovane-ambulancie",
 	},
 	paediatrics: {
 		FR: "pediatre",
@@ -142,6 +149,7 @@ export const CARE_KINDS = {
 		LT: "medicinos-centrai",
 		SI: "otroski-zdravnik",
 		HR: "pedijatrija",
+		SK: "vseobecni-lekari-pre-deti-a-dorast",
 	},
 	gynaecology: {
 		FR: "gynecologue",
@@ -153,6 +161,7 @@ export const CARE_KINDS = {
 		LT: "medicinos-centrai",
 		SI: "ginekolog",
 		HR: "ginekologija",
+		SK: "gynekologicke-ambulancie",
 	},
 	obstetrics: {
 		FR: "gynecologue-obstetricien",
@@ -164,6 +173,7 @@ export const CARE_KINDS = {
 		LT: "medicinos-centrai",
 		SI: "ginekolog",
 		HR: "ginekologija",
+		SK: "gynekologicke-ambulancie",
 	},
 	midwifery: {
 		FR: "sage-femme",
@@ -183,6 +193,7 @@ export const CARE_KINDS = {
 		LT: "slauga",
 		BE: "thuisverpleging",
 		HR: "zdravstvena-njega-u-kuci",
+		SK: "domaca-osetrovatelska-starostlivost",
 	},
 	physiotherapy: {
 		FR: "masseur-kinesitherapeute",
@@ -203,6 +214,7 @@ export const CARE_KINDS = {
 		FI: "mielenterveys-ja-paihdepalvelut",
 		LT: "psichikos-sveikatos-centrai",
 		BE: "geestelijke-gezondheidszorg",
+		SK: "klinicki-psychologovia",
 	},
 	"speech-therapy": {
 		FR: "orthophoniste",
@@ -221,6 +233,7 @@ export const CARE_KINDS = {
 		FI: "sairaalat",
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
+		SK: "ocne-ambulancie",
 	},
 	"ear-nose-throat": {
 		FR: "orl",
@@ -231,6 +244,7 @@ export const CARE_KINDS = {
 		FI: "sairaalat",
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
+		SK: "orl-ambulancie",
 	},
 	dermatology: {
 		FR: "dermatologue",
@@ -240,6 +254,7 @@ export const CARE_KINDS = {
 		PL: "poradnie-dermatologiczne",
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
+		SK: "kozne-ambulancie",
 	},
 	cardiology: {
 		FR: "cardiologue",
@@ -249,6 +264,7 @@ export const CARE_KINDS = {
 		PL: "poradnie-kardiologiczne",
 		FI: "sairaalat",
 		LT: "medicinos-centrai",
+		SK: "kardiologicke-ambulancie",
 	},
 	pneumology: {
 		FR: "pneumologue",
@@ -316,6 +332,7 @@ export const CARE_KINDS = {
 		PL: "poradnie-chorob-wewnetrznych",
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
+		SK: "interne-ambulancie",
 	},
 	allergology: {
 		FR: "allergologue",
@@ -342,6 +359,7 @@ export const CARE_KINDS = {
 		FI: "sairaalat",
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
+		SK: "neurologicke-ambulancie",
 	},
 	psychiatry: {
 		FR: "psychiatre",
@@ -355,6 +373,7 @@ export const CARE_KINDS = {
 		LT: "psichikos-sveikatos-centrai",
 		BE: "psychiatrische-ziekenhuizen",
 		HR: "specijalisticka-zastita",
+		SK: "psychiatricke-ambulancie",
 	},
 	"child-psychiatry": {
 		FR: "pedopsychiatre",
@@ -365,6 +384,7 @@ export const CARE_KINDS = {
 		NO: "psykisk-helsevern",
 		FI: "mielenterveys-ja-paihdepalvelut",
 		LT: "psichikos-sveikatos-centrai",
+		SK: "psychiatricke-ambulancie",
 	},
 	orthopaedics: {
 		FR: "chirurgien-orthopediste",
@@ -375,12 +395,14 @@ export const CARE_KINDS = {
 		FI: "sairaalat",
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
+		SK: "ortopedicke-ambulancie",
 	},
 	"trauma-surgery": {
 		FR: "chirurgien-orthopediste",
 		AT: "unfallchirurgie",
 		ES: "traumatologos",
 		PL: "poradnie-ortopedyczne",
+		SK: "chirurgicke-ambulancie",
 	},
 	"general-surgery": {
 		FR: "chirurgien-general",
@@ -390,6 +412,7 @@ export const CARE_KINDS = {
 		PL: "poradnie-chirurgiczne",
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
+		SK: "chirurgicke-ambulancie",
 	},
 	"visceral-surgery": {
 		FR: "chirurgien-visceral",
@@ -452,6 +475,7 @@ export const CARE_KINDS = {
 		FI: "laboratoriot-ja-kuvantaminen",
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
+		SK: "laboratoria-a-zobrazovacie-vysetrenia",
 	},
 	"nuclear-medicine": {
 		FR: "medecin-nucleaire",
@@ -467,6 +491,7 @@ export const CARE_KINDS = {
 		FI: "laboratoriot-ja-kuvantaminen",
 		LT: "laboratorijos",
 		HR: "laboratoriji",
+		SK: "laboratoria-a-zobrazovacie-vysetrenia",
 	},
 	genetics: { FR: "geneticien", AT: "medizinische-genetik", CZ: "genetik", ES: "geneticistas" },
 	rehabilitation: {
@@ -478,6 +503,7 @@ export const CARE_KINDS = {
 		FI: "kuntoutus",
 		LT: "reabilitacija",
 		HR: "specijalisticka-zastita",
+		SK: "fyziatria-a-rehabilitacia",
 	},
 	"occupational-medicine": {
 		FR: "medecin-du-travail",
