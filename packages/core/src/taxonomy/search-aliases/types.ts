@@ -10,7 +10,11 @@
  * its spelling with `ae`, `oe`, `ue`, and `ß` matches `ss`.
  */
 
-/** Languages a market's aliases are written in: its interface languages (catalog languages). */
+/**
+ * Languages a market's aliases are written in: its interface languages (catalog languages), and
+ * Russian in Estonia and Latvia, where about a quarter of people read it (no interface yet). A
+ * word in Cyrillic letters is compared in Latin ones (`transliterateCyrillic`).
+ */
 export type SearchAliasLanguage =
 	| "fr"
 	| "en"
@@ -28,7 +32,8 @@ export type SearchAliasLanguage =
 	| "el"
 	| "lv"
 	| "sv"
-	| "nl";
+	| "nl"
+	| "ru";
 
 export type SearchAliases = {
 	/**

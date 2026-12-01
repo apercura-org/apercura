@@ -2390,6 +2390,21 @@ reads it.
   their address and services. **Never read into a row, so never stored**: the
   Business Register code, the legal (seat) address and every health worker (the
   `tootajad` element is cut out of each record before anything else is read).
+  The legal address is only compared with the places, to tell the main one.
+- The main place of a provider with several (341 in November 2026), whose town
+  gives the page its title, breadcrumb and JSON-LD address
+  (`packages/etl/src/sources/ee/main-site.ts`): the register writes the places
+  licence by licence, the first often a branch (Viljandi Haigla's office in
+  Tartu). The main place is, in order, the one at the legal address or in its
+  building (`Tiigi tn 8/1` for `Tiigi tn 8`), one in a town the name names
+  ("Viljandi Haigla", "Tallinna Lastehaigla", "Raplamaa Haigla"), the one more
+  licences name, one in the legal address's town, the one with more services,
+  then the register's first. On the register of 30 November 2026: the legal
+  address 209, its building 20, the name's town 3, licences 22, the seat's town
+  35, services 10, the register's order 42 (ties). Its activity carries
+  `role_code = 'main'`, which `recomputeDerived` ranks first; every place stays
+  on the page and in its own town's listings. Licences come before the seat's
+  town: a sole trader's legal address is often their home.
 - Read from the pharmacies' export: name, address, address id, kind, licence
   number, place of business code and phone. **Never read**: the responsible
   pharmacist (`Pädev isik`), fax, e-mail and licence holder. A number shared by
@@ -2400,7 +2415,8 @@ reads it.
   "Ida-Viru Keskhaigla"), as Germany drops `GmbH`; a name the register writes in
   capitals only is re-cased word by word ("SIHTASUTUS AHTME HAIGLA" → "Ahtme
   Haigla"), abbreviations such as `HIV` kept; mixed case is printed as published
-  ("Erapolikliinik PRAXIS").
+  ("Erapolikliinik PRAXIS"); quotes around the whole name go with the legal form
+  (`aktsiaselts "Põlva Haigla"` → "Põlva Haigla").
 - Kinds (`eeProviderKind`, `packages/core/src/taxonomy/ee.ts`), the first that
   applies: a hospital (a specialist care licence of a regional, central, general,
   local, special or rehabilitation hospital), a family practice (a general

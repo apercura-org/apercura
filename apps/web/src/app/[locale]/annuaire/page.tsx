@@ -44,12 +44,6 @@ export default async function DirectoryPage({ params }: PageProps<"/[locale]/ann
 	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "Directory" });
 	const index = await getDirectoryIndex(marketOf(locale));
-	const total = index.regions.reduce(
-		(sum, region) =>
-			sum +
-			region.departments.reduce((inner, department) => inner + department.practitionerCount, 0),
-		0,
-	);
 
 	const trail: TrailItem[] = [{ label: t("title"), href: "/annuaire" }];
 	const url = absoluteUrl("/annuaire", locale);
@@ -87,7 +81,7 @@ export default async function DirectoryPage({ params }: PageProps<"/[locale]/ann
 			<PageFrame
 				trail={<Trail locale={locale} items={trail} />}
 				title={t("title")}
-				lead={t("lead", { count: total })}
+				lead={t("lead", { count: index.total })}
 			>
 				{index.regions.length === 0 ? (
 					<EmptyState title={t("emptyTitle")} description={t("emptyBody")} />

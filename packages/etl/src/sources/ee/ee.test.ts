@@ -57,6 +57,13 @@ describe("Estonian names and addresses", () => {
 		expect(providerName("KOHTLA-JÄRVE TERVIS OÜ")).toBe("Kohtla-Järve Tervis");
 		expect(providerName("AS Fertilitas Haiglaapteek")).toBe("Fertilitas Haiglaapteek");
 		expect(providerName("FIE Näidis Näide")).toBe("Näidis Näide");
+		// Quotes around the whole name go with the legal form; quotes inside it stay.
+		expect(providerName('aktsiaselts "Põlva Haigla"')).toBe("Põlva Haigla");
+		expect(providerName('Osaühing "DANMED"')).toBe("Danmed");
+		expect(providerName('"K 3 HAMBARAVI OÜ"')).toBe("K 3 Hambaravi");
+		expect(providerName('Osaühing Jõgeva Sotsiaalkeskus "Elukaar"')).toBe(
+			'Jõgeva Sotsiaalkeskus "Elukaar"',
+		);
 		// Mixed case is kept as published; a legal form alone stays.
 		expect(providerName("Erapolikliinik PRAXIS")).toBe("Erapolikliinik PRAXIS");
 		expect(providerName("Linda HIV Sihtasutus")).toBe("Linda HIV");
@@ -111,6 +118,8 @@ describe("the Health Board's register", () => {
 	it("keys a provider by its first licence and keeps its places, licences and services", () => {
 		const hospital = byName("Näidise Haigla");
 		expect(hospital).toMatchObject({ nationalId: "00011", professionCode: "EE_HOSPITAL" });
+		// The place at its legal address first, although the register writes the village first.
+		expect(result.counters.mainPlace).toEqual({ "legal address": 1 });
 		expect(hospital?.locations.map((location) => location.address)).toEqual([
 			"Tartu maakond, Tartu linn, Tartu linn, Näidise tn 1",
 			"Tartu maakond, Tartu linn, Ilmatsalu küla",
@@ -135,7 +144,7 @@ describe("the Health Board's register", () => {
 		expect(byName("Näidise Logopeed")?.professionCode).toBe("EE_SPEECH_THERAPY");
 	});
 
-	it("never reads the health workers, the registry code or the legal address", () => {
+	it("never keeps the health workers, the registry code or the legal address", () => {
 		const text = JSON.stringify(result);
 		expect(text).not.toMatch(/D99001|Mari|Jaan|19999999|90099901|registriaadress/);
 	});

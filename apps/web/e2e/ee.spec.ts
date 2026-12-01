@@ -89,9 +89,14 @@ test("a hospital's page: its activity licence numbers, its kind, its services, n
 	);
 	await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
 
+	// Its main place is its seat in Tartu, though the register writes a village's ward first
+	// (#282): the title, the breadcrumb and the structured data name Tartu.
+	await expect(page).toHaveTitle(/Tartu/);
+	await expect(page).not.toHaveTitle(/Ilmatsalu/);
 	const data = await graphOf(page);
 	const hospital = data.find((item) => item["@type"] === "Hospital");
 	expect(hospital.name).toBe("Näidise Haigla");
+	expect(hospital.address).toMatchObject({ streetAddress: "Näidise tn 1", postalCode: "50410" });
 	expect(hospital.identifier).toMatchObject({ propertyID: "EE-TTL", value: "00011" });
 	expect(hospital.potentialAction).toBeUndefined();
 	expect(
@@ -162,6 +167,12 @@ test("a search for an Estonian place and kind lands on its listing", async ({ re
 		["/ee/otsing?quoi=apteek&ou=Tartu", "/ee/apteegid/tartu-linn/tartu-linn"],
 		// From another market, in that market's words.
 		["/fr/recherche?quoi=pharmacie&ou=Tallinn", "/ee/apteegid/tallinn"],
+		// In Russian, which about a quarter of Estonia reads (#282).
+		[`/ee/otsing?quoi=${encodeURIComponent("аптека")}&ou=Tallinn`, "/ee/apteegid/tallinn"],
+		[
+			`/ee/otsing?quoi=${encodeURIComponent("семейный врач")}&ou=Tallinn`,
+			"/ee/perearstikeskused/tallinn",
+		],
 	] as const) {
 		const response = await request.get(from, { maxRedirects: 0 });
 		expect(response.status(), from).toBe(307);

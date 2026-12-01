@@ -59,6 +59,7 @@ export {
 	slugifyEl,
 	slugifyNo,
 	slugifyPl,
+	transliterateCyrillic,
 	transliterateGreek,
 } from "./slugify";
 export {

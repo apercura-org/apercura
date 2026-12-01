@@ -9,18 +9,22 @@
  *
  * Read: the name, and per licence (`tegevusluba`) its number (`L01909`), validity, kind of
  * licence and of hospital, and its places of activity (`tegevuskoht`) with their address and
- * services. Never read: the Business Register code and the legal address (a page needs
- * neither, and a sole trader's code names the person), and the health workers (`tootajad`,
- * names and registration codes of people), cut out of each record before anything else is.
+ * services. The legal address is read to tell which place is the provider's main one
+ * (`./main-site.ts`), and never kept: no row, stat or page carries it. Never read: the Business
+ * Register code (a page needs none, and a sole trader's code names the person), and the health
+ * workers (`tootajad`, names and registration codes of people), cut out of each record before
+ * anything else is.
  *
  * A provider is keyed by its lowest-numbered licence in force (the register's immutable
  * licence designation). A place of activity whose only services are school health (`T0001`,
  * a nurse at a school, for its pupils) or ambulance (`T0014`) is no place a patient visits, and
  * one without a county and municipality (a mobile unit: `Eesti Vabariik`) none a page can show:
- * both are left out, and a provider left with none is not listed.
+ * both are left out, and a provider left with none is not listed. A provider's places come main
+ * place first (`orderPlaces`), the others after it.
  */
 import { EE_LICENCE_KINDS, type EeLicence, eeProviderKind } from "@apercura/core/taxonomy";
 import { decodeXml } from "../../lib/xlsx";
+import { orderPlaces } from "./main-site";
 import { addressParts, clean, firstAddress, providerName } from "./names";
 import {
 	type EeLocation,
@@ -120,7 +124,10 @@ export function parseMedre(data: Buffer | string, asOf: string): ParseResult {
 			skip(result, "ambulance only");
 			continue;
 		}
-		const locations = new Map<string, EeLocation>();
+		const locations = new Map<
+			string,
+			EeLocation & { licences: Set<string>; serviceCodes: Set<string> }
+		>();
 		const services = new Map<string, string>();
 		for (const licence of licences) {
 			if (licence.kind === EE_LICENCE_KINDS.ambulance) continue;
@@ -137,14 +144,39 @@ export function parseMedre(data: Buffer | string, asOf: string): ParseResult {
 					if (!services.has(service.code)) services.set(service.code, service.name);
 				}
 				const key = place.address.toLocaleLowerCase("et");
-				if (!locations.has(key)) {
-					locations.set(key, { address: place.address, adrId: null, phone: null });
+				let location = locations.get(key);
+				if (!location) {
+					location = {
+						address: place.address,
+						adrId: null,
+						phone: null,
+						licences: new Set(),
+						serviceCodes: new Set(),
+					};
+					locations.set(key, location);
 				}
+				location.licences.add(licence.number);
+				for (const service of place.services) location.serviceCodes.add(service.code);
 			}
 		}
 		if (locations.size === 0) {
 			skip(result, "no place a patient visits");
 			continue;
+		}
+		// The legal address is compared with the places, never kept.
+		const ordered = orderPlaces(
+			[...locations.values()].map((location) => ({
+				location,
+				address: location.address,
+				licences: location.licences.size,
+				services: location.serviceCodes.size,
+			})),
+			name,
+			text(record.replace(/<tegevusload>[\s\S]*<\/tegevusload>/, ""), "aadress") || null,
+		);
+		if (locations.size > 1) {
+			result.counters.mainPlace[ordered.reason] =
+				(result.counters.mainPlace[ordered.reason] ?? 0) + 1;
 		}
 		const sorted = [...licences].sort((a, b) => a.number.localeCompare(b.number));
 		const qualifications: EeQualification[] = [
@@ -168,7 +200,11 @@ export function parseMedre(data: Buffer | string, asOf: string): ParseResult {
 			nationalId: (sorted[0]?.number ?? "").slice(1),
 			professionCode,
 			name,
-			locations: [...locations.values()],
+			locations: ordered.places.map(({ location: { address, adrId, phone } }) => ({
+				address,
+				adrId,
+				phone,
+			})),
 			qualifications,
 		});
 	}

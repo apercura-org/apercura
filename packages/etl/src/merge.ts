@@ -1084,6 +1084,14 @@ export async function matchAmeli(tx: TransactionSql) {
 }
 
 /**
+ * The `role_code` of the activity at a provider's main place, where a market's source names
+ * several places and its merge can tell the main one (Estonia: `merge-ee.ts`). It wins the
+ * primary activity over the order the activities were created in. No other market writes it
+ * (France's role codes are `FON-…`).
+ */
+export const MAIN_ROLE = "main";
+
+/**
  * Primary activity, primary place, switchboard phones, orphan sites and
  * `indexable`. Sites are removed and `indexable` recomputed for the run's
  * market only (`ctx.country` and its site sources): another market's scope and
@@ -1102,6 +1110,8 @@ export async function recomputeDerived(
 				-- commune (breadcrumb, ring of neighbours, title), and an office without one
 				-- must not hide a hospital that has one.
 				ORDER BY (a.site_id IS NULL), (s.place_id IS NULL OR s.removed_at IS NOT NULL),
+					-- The main place a market's merge told (MAIN_ROLE): false everywhere else.
+					(a.role_code IS NOT DISTINCT FROM ${MAIN_ROLE}) DESC,
 					CASE a.practice_kind WHEN 'office' THEN 0 WHEN 'health_center' THEN 1
 						WHEN 'hospital' THEN 2 WHEN 'locum' THEN 3 ELSE 4 END,
 					(a.mode_code = 'L') DESC NULLS LAST,

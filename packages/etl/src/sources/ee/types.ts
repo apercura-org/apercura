@@ -89,6 +89,11 @@ export type ParseResult = {
 		sharedPhones: number;
 		/** Places whose published number is not a plausible Estonian one. */
 		invalidPhones: number;
+		/**
+		 * Providers with several places, by how their main place was told (`./main-site.ts`):
+		 * `legal address`, `building`, `named town`, `seat town` or `register`.
+		 */
+		mainPlace: Record<string, number>;
 	};
 };
 
@@ -99,7 +104,7 @@ export const emptyResult = (source: EeSourceId): ParseResult => ({
 	quarantined: [],
 	skipped: {},
 	edition: null,
-	counters: { sharedPhones: 0, invalidPhones: 0 },
+	counters: { sharedPhones: 0, invalidPhones: 0, mainPlace: {} },
 });
 
 export const skip = (result: ParseResult, reason: string, count = 1) => {

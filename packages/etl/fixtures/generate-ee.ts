@@ -213,11 +213,19 @@ export const EE_NAMED_PROVIDERS: EeProviderCase[] = [
 	provider({
 		registryCode: "90099901",
 		name: "SIHTASUTUS NÄIDISE HAIGLA",
+		// Its seat: the main place, although the register writes a village's ward first.
+		legalAddress: `${TARTU}, 50410`,
 		licences: [
 			{
 				number: "L00012",
 				...NURSING,
-				places: [{ address: TARTU, services: [["T0204", "koduõendusteenus"]] }],
+				places: [
+					{
+						address: "Tartu maakond, Tartu linn, Ilmatsalu küla",
+						services: [["T0204", "koduõendusteenus"]],
+					},
+					{ address: TARTU, services: [["T0204", "koduõendusteenus"]] },
+				],
 			},
 			{
 				number: "L00011",

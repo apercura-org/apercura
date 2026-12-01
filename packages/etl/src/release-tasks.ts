@@ -366,4 +366,29 @@ export const RELEASE_TASKS: readonly ReleaseTask[] = [
 		after: ["277-fi-reimport-1"],
 		approve: { maxUnpublished: 0.05, sameFiles: true },
 	},
+	// #282: the main place of the 341 Estonian providers with several is now told from the
+	// register (legal address, then the town of the name, then licences), and marked on its
+	// activity. Measured on the live register of 30 November 2026: 345 of 1,986 pages change
+	// (17.4%: the 341 marked, and 5 names without their quotes, Põlva Haigla in both), which the
+	// 10% breaker blocks; nothing is unpublished. The register is rebuilt every night: the
+	// approval reads the files of the blocked run.
+	{
+		id: "282-ee-reimport",
+		command: "etl:ee",
+		args: ["--force"],
+		reason:
+			"#282: Estonian providers' main place (161 of 341 multi-site providers change, 124 of them their town; 345 of 1,986 pages, 17.4%)",
+		markets: ["EE"],
+		approve: { maxModified: 0.35, sameFiles: true },
+	},
+	// #282: the directory index's total now counts a practitioner once, not once per department
+	// of their places (Estonia: 1,986, not 2,370). Expire every market's cached index; where a
+	// market has no data, its tag expires nothing.
+	{
+		id: "282-market-tags",
+		command: "etl:outbox",
+		args: ["--markets=fr,at,gb,cz,es,it,de,ch,ee,pl,no,ie,fi,lt,si,hr,cy,lv,se,mt,nl,be"],
+		reason:
+			"#282: expire every market's directory index, whose total counted multi-site practitioners several times",
+	},
 ];

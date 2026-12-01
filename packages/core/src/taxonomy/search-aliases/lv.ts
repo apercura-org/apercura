@@ -3,7 +3,9 @@ import type { SearchAliasTable } from "./types";
 /**
  * Latvia: everyday words for the places the market lists ("ģimenes ārsts", "ģimenes daktere",
  * "slimnīca", "aptieka") and the names the lists use ("ģimenes ārsta prakse", "aptiekas
- * filiāle"), with short English and French lists for visitors who search in those languages.
+ * filiāle"), in Russian too ("больница", "аптека", "семейный врач"), for the quarter of the
+ * population who read it (typed in Cyrillic, compared in Latin letters), with short English and
+ * French lists for visitors who search in those languages.
  * Specialists, dentists, polyclinics and the other places of care are not listed (the Health
  * Inspectorate's registers are lookup only): they read as "not listed here yet".
  */
@@ -112,5 +114,58 @@ export const LV_SEARCH_ALIASES = {
 			aptiekas: ["pharmacie", "pharmacien"],
 		},
 		unlisted: ["dentiste", "kiné", "sage-femme", "spécialiste"],
+	},
+	ru: {
+		listings: {
+			"gimenes-arstu-prakses": [
+				"семейный врач",
+				"семейные врачи",
+				"семейного врача",
+				"семейному врачу",
+				"семейный доктор",
+				"терапевт",
+				"педиатр",
+				"детский врач",
+				"врач",
+				"доктор",
+			],
+			slimnicas: [
+				"больница",
+				"больницы",
+				"больнице",
+				"клиническая больница",
+				"университетская больница",
+				"госпиталь",
+				"стационар",
+				"приёмный покой",
+				"приемный покой",
+				"травмпункт",
+				"роддом",
+				"родильный дом",
+			],
+			aptiekas: ["аптека", "аптеки", "аптеку", "фармацевт", "лекарства"],
+		},
+		unlisted: [
+			"стоматолог",
+			"зубной врач",
+			"ортодонт",
+			"гинеколог",
+			"кардиолог",
+			"дерматолог",
+			"окулист",
+			"офтальмолог",
+			"невролог",
+			"уролог",
+			"психиатр",
+			"психолог",
+			"физиотерапевт",
+			"массажист",
+			"акушерка",
+			"медсестра",
+			"лаборатория",
+			"оптика",
+			"поликлиника",
+			"специалист",
+		],
 	},
 } as const satisfies SearchAliasTable;

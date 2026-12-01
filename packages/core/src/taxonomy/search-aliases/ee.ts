@@ -6,9 +6,11 @@ import type { SearchAliasTable } from "./types";
  * them ("perearsti", "haigla"). Estonia lists providers, not the health workers registered
  * with them: a search for a person reads as the provider's kind (a family doctor's practice for
  * "perearst"). A specialist's field ("kardioloog", "silmaarst") leads to the providers of
- * specialist care, which the pages list with their services. English and French lists help
- * visitors who search in those languages. Russian, widely spoken in Estonia, comes with the
- * Russian interface (ROADMAP.md).
+ * specialist care, which the pages list with their services. Russian words, for the quarter of
+ * the population who read Russian ("больница", "аптека", "семейный врач", "стоматолог"), work
+ * before a Russian interface does (ROADMAP.md): typed in Cyrillic, they are compared in Latin
+ * letters. A polyclinic ("поликлиника") is, in Estonia, a hospital's or a centre's specialists'
+ * outpatient clinic. English and French lists help visitors who search in those languages.
  */
 export const EE_SEARCH_ALIASES = {
 	et: {
@@ -127,6 +129,79 @@ export const EE_SEARCH_ALIASES = {
 			"psuhholoogiline-ravi": ["psychologue"],
 			logopeedia: ["orthophoniste"],
 			apteegid: ["pharmacie", "pharmacien"],
+		},
+	},
+	ru: {
+		listings: {
+			haiglad: [
+				"больница",
+				"больницы",
+				"больнице",
+				"госпиталь",
+				"приёмный покой",
+				"приемный покой",
+				"отделение экстренной медицины",
+				"травмпункт",
+				"роддом",
+				"родильный дом",
+				"родильное отделение",
+			],
+			perearstikeskused: [
+				"семейный врач",
+				"семейные врачи",
+				"семейного врача",
+				"семейному врачу",
+				"семейный доктор",
+				"семейная медицина",
+				"центр семейных врачей",
+				"центр здоровья",
+				"терапевт",
+				"врач",
+				"доктор",
+			],
+			hambaravi: [
+				"стоматолог",
+				"стоматологи",
+				"стоматология",
+				"стоматологическая клиника",
+				"зубной врач",
+				"зубной",
+				"ортодонт",
+			],
+			eriarstiabi: [
+				"поликлиника",
+				"специалист",
+				"врач-специалист",
+				"кардиолог",
+				"окулист",
+				"офтальмолог",
+				"глазной врач",
+				"дерматолог",
+				"гинеколог",
+				"лор",
+				"детский врач",
+				"педиатр",
+				"психиатр",
+				"невролог",
+				"ортопед",
+				"уролог",
+				"хирург",
+				"эндокринолог",
+			],
+			oendusabi: [
+				"медсестра",
+				"медсестры",
+				"медсёстры",
+				"медбрат",
+				"сестринский уход",
+				"уход на дому",
+				"больница сестринского ухода",
+			],
+			ammaemandusabi: ["акушерка", "акушерки", "роды на дому"],
+			fusioteraapia: ["физиотерапевт", "физиотерапия", "реабилитация", "лечебная физкультура"],
+			"psuhholoogiline-ravi": ["психолог", "психологи", "клинический психолог", "психотерапевт"],
+			logopeedia: ["логопед", "логопеды", "логопедия"],
+			apteegid: ["аптека", "аптеки", "аптеку", "фармацевт", "провизор", "лекарства"],
 		},
 	},
 } as const satisfies SearchAliasTable;
