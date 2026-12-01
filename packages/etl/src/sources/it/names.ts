@@ -108,7 +108,7 @@ function restoreAccents(value: string): string {
 		value
 			// A quoted name ("PO AVEZZANO 'S. FILIPPO E NICOLA'") keeps its quotes, as quotation marks.
 			.replace(
-				/(^|\s)['`]\s*([^'`]+?)['`](?=\s|$)/gu,
+				/(^|\s)['`]\s*([^'`]+?)\s*['`](?=\s|$)/gu,
 				(_match, space: string, quoted: string) => `${space}“${quoted}”`,
 			)
 			.replace(/"\s*([^"]+?)\s*"/g, "“$1”")
@@ -370,6 +370,7 @@ const HOSPITAL_ABBREVIATIONS: readonly [RegExp, string][] = [
 	[/\bAZ\.\s*/giu, "AZIENDA "],
 	[/\b(AZIENDA\s+)OSP(?:ED|EDAL)?\.\s*/giu, "$1OSPEDALIERA "],
 	[/\b(PRESIDIO\s+)OSP(?:ED|EDAL)?\.\s*/giu, "$1OSPEDALIERO "],
+	[/\b(STABILIMENTO\s+)OSP(?:ED|EDAL)?\.\s*/giu, "$1OSPEDALIERO "],
 	[/\b(PRESIDI\s+)OSP(?:ED|EDAL)?\.\s*/giu, "$1OSPEDALIERI "],
 	[/\b(OSPEDALIERA\s+)UNIV\.\s*/giu, "$1UNIVERSITARIA "],
 	[/\bOSP(?:ED)?\.\s*(?=RIUNITI\b)/giu, "OSPEDALI "],

@@ -1905,12 +1905,21 @@ never used as a key (nor read: below).
   same key, so the old address resolves and redirects (308) to the new one.
 - **Closed shops.** A shop's closing is its line's `data_fine_validita`, which
   the run reads (above); the lists carry no other status. On 1 December 2026,
-  7,162 parapharmacies were open in the ministry's file, against 4,107 in the
+  7,161 parapharmacies were open in the ministry's file, against 4,107 in the
   trade's count (Assosalute, April 2025; plus 525 supermarket "corners"). About
   160 open lines share their address with another open line in the same
   municipality, often a later holder of the same shop. They are kept, because
   a shopping centre can hold two, but some are closed shops that the ministry
-  never ended.
+  never ended. The file ends about 330 lines a year, so closings are recorded,
+  if late. A sample of 20 open lines checked on the web (1 December 2026)
+  found 13 shops trading, 2 most likely closed (one replaced by another shop
+  under the same VAT number, one sole trader's business ceased) and 5 with no
+  sign either way: roughly 10% to 35% closed. The rest of the gap is
+  definitional: the ministry lists every shop authorised to sell
+  non-prescription medicines, supermarket corners included (at least 300 open
+  lines are named after a chain: Conad, Coop, Auchan…), which the trade counts
+  apart. Nothing in the file tells a closed shop from an open one, so none is
+  filtered.
 - GDPR objections: the lines of a suppressed code are dropped while parsing
   (`stats.suppressedLines`), and the purge of #116/#118 runs in the merge, as in
   the other markets.

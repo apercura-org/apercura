@@ -130,6 +130,8 @@ describe("Italian names", () => {
 			["POLICLINICO A. GEMELLI E C.I.C.", "Policlinico A. Gemelli e C.I.C."],
 			["OSPEDALE CA' GRANDA-NIGUARDA - MILANO", "Ospedale Ca' Granda-Niguarda - Milano"],
 			["OSPEDALE BRINDISI 'PERRINO'", "Ospedale Brindisi “Perrino”"],
+			["CASA DI CURA ' LA MADONNINA '", "Casa di Cura “La Madonnina”"],
+			["STABILIMENTO OSPED. S. AGATA MILITELLO", "Stabilimento Ospedaliero S. Agata Militello"],
 		];
 		for (const [raw, name] of cases) expect(hospitalNameIt(raw).name, raw).toBe(name);
 		expect(expandHospitalName("P.O. UMBERTO I (EX A.O.)")).toBe(
