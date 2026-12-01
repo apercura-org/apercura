@@ -50,10 +50,15 @@ export const DK_POSTCODE = /^[1-9]\d{3}$/;
 /**
  * A postcode as published (`8800`, ` 8800 `, `DK-8800`, `DK 8800`) in its written form, four
  * digits (`8800`); null when it is not one (an empty cell, a Faroese or Greenlandic code of three
- * digits).
+ * digits). The country prefix is stripped with string operations, not a pattern of optional
+ * spaces around an optional dash, so a long run of spaces is read in linear time.
  */
 export function normalizeDkPostcode(raw: string | null | undefined): string | null {
 	if (!raw) return null;
-	const match = /^(?:DK\s*-?\s*)?([1-9]\d{3})$/i.exec(raw.trim());
-	return match?.[1] ?? null;
+	let rest = raw.trim();
+	if (rest.slice(0, 2).toUpperCase() === "DK") {
+		rest = rest.slice(2).trimStart();
+		if (rest.startsWith("-")) rest = rest.slice(1).trimStart();
+	}
+	return DK_POSTCODE.test(rest) ? rest : null;
 }

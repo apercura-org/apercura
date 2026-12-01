@@ -97,6 +97,24 @@ describe("Danish phone numbers and postcodes", () => {
 		expect(normalizeDkPostcode("3900")).toBe("3900");
 		expect(normalizeDkPostcode("100")).toBeNull();
 		expect(normalizeDkPostcode("")).toBeNull();
+		expect(normalizeDkPostcode("DK 8800")).toBe("8800");
+		expect(normalizeDkPostcode("dk - 8800")).toBe("8800");
+		expect(normalizeDkPostcode("DK8800")).toBe("8800");
+		expect(normalizeDkPostcode("DK--8800")).toBeNull();
+		expect(normalizeDkPostcode("DK-0800")).toBeNull();
+		expect(normalizeDkPostcode("SE-8800")).toBeNull();
+		expect(normalizeDkPostcode("8800 Viborg")).toBeNull();
+	});
+
+	it("reads a long adversarial postcode in linear time", () => {
+		// Spaces around a dash after "DK", then a character that fails: a backtracking pattern of
+		// optional spaces would take quadratic time on it.
+		const spaces = " ".repeat(50_000);
+		const started = performance.now();
+		expect(normalizeDkPostcode(`DK${spaces}-${spaces}x`)).toBeNull();
+		expect(normalizeDkPostcode(`DK${spaces}${spaces}8800!`)).toBeNull();
+		expect(normalizeDkPostcode(`DK${spaces}-${spaces}8800`)).toBe("8800");
+		expect(performance.now() - started).toBeLessThan(100);
 	});
 
 	it("reads a postcode typed in the search, and its start", () => {
