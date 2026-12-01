@@ -146,7 +146,7 @@ describe.skipIf(!url)("etl:gb on synthetic fixtures, next to France and Austria"
 			"GB-PHS-GP": 42,
 			"GB-PHS-DENT": 51,
 			"GB-PHS-PHARM": 61,
-			"GB-BSO-GP": 17,
+			"GB-BSO-GP": 18,
 			"GB-BSO-DENT": 17,
 		});
 		expect(await snapshot("FR")).toEqual(france);
@@ -178,7 +178,7 @@ describe.skipIf(!url)("etl:gb on synthetic fixtures, next to France and Austria"
 			slug: "fictional-medical-centre-a99002",
 		});
 		expect(await practice("GB-ODS-GP", "A99009")).toMatchObject({
-			last_name: "9 Placeholder Road",
+			last_name: "GP practice, 9 Placeholder Road",
 		});
 		expect(await practice("GB-BSO-GP", "901")).toMatchObject({
 			last_name: "Example Group Practice",
@@ -230,7 +230,35 @@ describe.skipIf(!url)("etl:gb on synthetic fixtures, next to France and Austria"
 			precision: "city",
 			geo_source: "centroid",
 		});
+		// No town in its address ("Placeholder Health Centre, Sample Road, BT35 9ZW"): the town in
+		// which the other sites of its postcode sector are placed, never the district (#286).
+		expect(await siteOf("gb-bso-gp", "903")).toMatchObject({ place: "Newry", kind: "commune" });
 		expect(await count("directory.sites WHERE source LIKE 'gb-%' AND place_id IS NULL")).toBe(0);
+	});
+
+	it("lists a dispensing GP practice once, as a GP practice that dispenses (#286)", async () => {
+		expect(await practice("GB-PHS-PHARM", "89001")).toBeUndefined();
+		const surgery = await practice("GB-PHS-GP", "89001");
+		expect(
+			await count(
+				`directory.practitioner_qualifications WHERE practitioner_id = ${surgery?.id ?? 0}
+					AND source = 'gb-dispensing'`,
+			),
+		).toBe(1);
+		const [page] = await sql<{ dispensing: boolean }[]>`
+			SELECT payload -> 'qualifications' @> '[{"source": "gb-dispensing"}]'::jsonb AS dispensing
+			FROM directory.practitioner_pages WHERE practitioner_id = ${surgery?.id ?? 0}
+		`;
+		expect(page?.dispensing).toBe(true);
+		// Scottish pharmacies are named by their trading name, never their contractor company.
+		expect(await practice("GB-PHS-PHARM", "8999")).toMatchObject({
+			last_name: "Example Chemists",
+		});
+		expect(
+			await count(
+				"directory.practitioners WHERE id_scheme = 'GB-PHS-PHARM' AND last_name ~* '\\mltd\\M'",
+			),
+		).toBe(0);
 	});
 
 	it("builds the UK's read models, with region listings", async () => {

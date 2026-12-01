@@ -795,6 +795,10 @@
 			"ringHeading": "Other institutions: {occupation} in {place}",
 			"metaDescription": "{name}, {occupation}: locations and addresses, from HZZO’s open data.",
 			"metaDescriptionPlace": "{name}, {occupation} in {place}: locations and addresses, from HZZO’s open data."
+		},
+		"britishFacts": {
+			"dispensing": "Dispensing",
+			"dispensingValue": "Also dispenses medicines to its patients: Public Health Scotland lists it among the dispensers"
 		}
 	},
 	"Institutional": {
@@ -4688,7 +4692,7 @@
 			"service": {
 				"heading": "The service",
 				"body": [
-					"A free directory of NHS GP practices, dental practices and pharmacies in England, Wales, Scotland and Northern Ireland, built from open government data, without advertising, with a space where a practice can complete its own page. No appointment is booked through Apercura in the United Kingdom."
+					"A free directory of NHS GP practices, and of dental practices and pharmacies in England, Wales, Scotland and Northern Ireland, built from open government data, without advertising, with a space where a practice can complete its own page. No appointment is booked through Apercura in the United Kingdom."
 				]
 			},
 			"editor": {
@@ -4863,7 +4867,7 @@
 	},
 	"TermsGb": {
 		"metaTitle": "Terms of use (United Kingdom) · Apercura",
-		"metaDescription": "Terms of use of the UK pages of Apercura: a free, factual directory of NHS GP practices, dental practices and pharmacies, without online booking.",
+		"metaDescription": "Terms of use of the UK pages of Apercura: a free, factual directory of NHS GP practices, and of dental practices and pharmacies, without online booking.",
 		"title": "Terms of use",
 		"lead": "The rules for using the UK pages of Apercura, for the public and for practices alike.",
 		"sections": {
@@ -4999,7 +5003,7 @@
 					"frequency": "Every night, by NHS England (data supplied weekly by the NHS Business Services Authority)"
 				},
 				"gb-ods-dent": {
-					"use": "NHS dental practices of England and Wales: names, addresses, postcodes",
+					"use": "Dental practices of England and Wales, whether or not they hold an NHS contract: names, addresses, postcodes",
 					"frequency": "Every night, by NHS England (data supplied monthly by NHS Dental Services)"
 				},
 				"gb-ods-pharm": {
@@ -10026,7 +10030,7 @@
 		"dates": {
 			"heading": "How old each list is",
 			"body": [
-				"Each list is as old as its publisher's last edition, and the HSE's is old: its Health Atlas gave its layers of hospitals and health centres to GeoHive in March 2020, and no more recent open list of the HSE's facilities was found. The HSE's 2017 list on data.ehealthireland.ie is older still and can no longer be downloaded; the CSO's 2026 “Distance to Services” layers give distances to services, not a list of facilities. A hospital or health centre opened, renamed or closed since March 2020 is therefore missing or out of date here: its page says so."
+				"Each list is as old as its publisher's last edition, and the HSE's is old: its Health Atlas gave its layers of hospitals and health centres to GeoHive in March 2020, and no more recent open list of the HSE's facilities was found. The HSE's 2017 list on data.ehealthireland.ie is older still and can no longer be downloaded; the CSO's 2026 “Distance to Services” layers give distances to services, not a list of facilities. A hospital or health centre opened, renamed or closed since March 2020 is therefore missing or out of date here, and its page says so, unless it is on our list of known changes, corrected by hand from each hospital's own page: a facility listed twice is shown once (Temple Street), and a renamed or moved one is shown under its new name and address (Barrington's Hospital, now Bon Secours Hospital Limerick at Ballysimon). The list is in our open source code, and a change you know of can be reported with the form below."
 			],
 			"psi": "PSI register of pharmacies",
 			"hiqa": "HIQA register of nursing homes",

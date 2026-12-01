@@ -71,6 +71,11 @@ export type ParseResult = {
 	skipped: Record<string, number>;
 	/** Practices whose published name named a person (shown under their premises or street). */
 	minimised: number;
+	/**
+	 * The dispenser list's GP practices (their PHS practice codes): left out of the pharmacies,
+	 * shown on their GP practice's page as dispensing.
+	 */
+	dispensingPractices?: string[];
 };
 
 export const emptyResult = (source: GbSourceId): ParseResult => ({

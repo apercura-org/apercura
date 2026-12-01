@@ -51,6 +51,7 @@ import {
 	buildGbBatch,
 	markGbMissing,
 	mergeGbActivities,
+	mergeGbDispensing,
 	mergeGbPractitioners,
 	mergeGbSites,
 	stageGb,
@@ -315,10 +316,14 @@ async function runLocked(
 					log(`${source}: left out of this run (${sourceErrors[source]})`);
 					continue;
 				}
-				// Counted as the list holds them: a suppression never looks like a shrinking list.
-				const people = new Set(
-					result.rows.map((row) => (row.main ? `${row.idScheme}:${row.nationalId}` : row.siteKey)),
-				).size;
+				// Counted as the list holds them: a suppression never looks like a shrinking list, nor
+				// do the dispenser list's GP practices, listed under their GP practice instead (#286).
+				const people =
+					new Set(
+						result.rows.map((row) =>
+							row.main ? `${row.idScheme}:${row.nationalId}` : row.siteKey,
+						),
+					).size + (result.dispensingPractices?.length ?? 0);
 				const rowCount = result.rows.length;
 				// GDPR objections: the rows of a suppressed key are dropped here, before anything is
 				// staged, and so are quarantined samples that name one (#116).
@@ -397,6 +402,7 @@ async function runLocked(
 			sites: batch.sites.length,
 			orphanBranches: batch.orphanBranches,
 			duplicates: batch.duplicates,
+			dispensingPractices: batch.dispensing?.length ?? null,
 		};
 
 		// 4. Postcodes: Code-Point Open, read for the practices' postcodes only.
@@ -449,6 +455,7 @@ async function runLocked(
 			const sites = await timer.run("merge sites", () => mergeGbSites(tx));
 			merge.sites = { inserted: sites.inserted, updated: sites.updated };
 			merge.practitioners = await timer.run("merge practices", () => mergeGbPractitioners(tx));
+			merge.dispensing = await mergeGbDispensing(tx, batch.dispensing);
 			merge.activities = await timer.run("merge activities", () =>
 				mergeGbActivities(tx, schemes, siteSources),
 			);

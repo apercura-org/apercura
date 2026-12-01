@@ -16,7 +16,7 @@
 
 import { type GbIdScheme, isValidGbSourceId, normalizeGbPostcode, toE164Gb } from "@apercura/core";
 import { GB_DENTAL_PRACTICE, GB_GP_PRACTICE, GB_PHARMACY } from "@apercura/core/taxonomy";
-import { namesAPerson, practiceDisplayName, titleCaseGb } from "./names";
+import { namesAPerson, PRACTICE_KIND_NAMES, practiceDisplayName, titleCaseGb } from "./names";
 import {
 	CROWN_DEPENDENCY,
 	csvRecords,
@@ -141,7 +141,12 @@ export function parseOdsPractices(
 			.map(field)
 			.filter((line): line is string => line !== null);
 		const town = field(fields[COL.town]);
-		const { name, minimised } = practiceDisplayName(fields[COL.name], lines, town);
+		const { name, minimised } = practiceDisplayName(
+			fields[COL.name],
+			lines,
+			town,
+			PRACTICE_KIND_NAMES[list.professionCode],
+		);
 		if (minimised) result.minimised++;
 		result.rows.push({
 			source: list.siteSource,

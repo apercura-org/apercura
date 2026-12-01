@@ -18,7 +18,13 @@ import { createHash } from "node:crypto";
 import { isValidGbSourceId, normalizeGbPostcode, toE164Gb } from "@apercura/core";
 import { GB_DENTAL_PRACTICE, GB_GP_PRACTICE } from "@apercura/core/taxonomy";
 import { mapColumns } from "../../lib/text";
-import { isPremisesName, namesAPerson, practiceDisplayName, titleCaseGb } from "./names";
+import {
+	isPremisesName,
+	namesAPerson,
+	PRACTICE_KIND_NAMES,
+	practiceDisplayName,
+	titleCaseGb,
+} from "./names";
 import { SECURE_SETTING } from "./ods";
 import {
 	csvRecords,
@@ -92,11 +98,14 @@ export function parseBsoGp(data: Buffer | string): ParseResult {
 		// The last line is the town or a street: both are tried to place the practice, and the
 		// commissioning group names Belfast for the city's practices.
 		const town = lines.length > 1 ? (lines.at(-1) ?? null) : null;
-		const { name, minimised } = practiceDisplayName(get("name"), lines, town);
-		// The street: the lines that are neither the town nor the name shown.
-		const streetLines = lines.filter(
-			(line) => !namesAPerson(line) && !(isPremisesName(line) && titleCaseGb(line) === name),
+		const { name, minimised } = practiceDisplayName(
+			get("name"),
+			lines,
+			town,
+			PRACTICE_KIND_NAMES[GB_GP_PRACTICE],
 		);
+		// The street: the lines that are neither the town nor the name shown.
+		const streetLines = lines.filter((line) => !namesAPerson(line) && titleCaseGb(line) !== name);
 		if (minimised) result.minimised++;
 		const lcg = get("lcg");
 		result.rows.push({
@@ -111,12 +120,14 @@ export function parseBsoGp(data: Buffer | string): ParseResult {
 			siteName: null,
 			street: streetLines.length > 0 ? streetLines.map(titleCaseGb).join(", ") : null,
 			town: town ? titleCaseGb(town) : null,
-			// Every part of every line, last first (`Conlig, Newtownards`, `Newcastle, Co Down`).
+			// Every part of every line, the last line first, each line's parts in order: a village
+			// before its post town (`Brookeborough, Enniskillen`, `Conlig, Newtownards`), so that it
+			// is listed in the village; a county is no part (`Newcastle, Co Down`).
 			localities: [
 				...lines
 					.filter((line) => !namesAPerson(line))
 					.reverse()
-					.flatMap((line) => line.split(",").reverse())
+					.flatMap((line) => line.split(","))
 					.map((part) => part.trim())
 					.filter(
 						(part) => part && !/^co\.?\s/i.test(part) && part.toUpperCase() !== town?.toUpperCase(),
@@ -177,7 +188,12 @@ export function parseBsoDental(data: Buffer | string): ParseResult {
 		const rest = town ? parts.slice(0, -1) : parts;
 		const premises = rest[0] && isPremisesName(rest[0]) ? rest[0] : null;
 		const streetLines = premises ? rest.slice(1) : rest;
-		const { name, minimised } = practiceDisplayName(premises, streetLines, town);
+		const { name, minimised } = practiceDisplayName(
+			premises,
+			streetLines,
+			town,
+			PRACTICE_KIND_NAMES[GB_DENTAL_PRACTICE],
+		);
 		if (minimised) result.minimised++;
 		result.rows.push({
 			source: "gb-bso-dent",

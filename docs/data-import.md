@@ -1249,6 +1249,27 @@ gets a new key, so a new page; the old one is removed after two runs.
   `stats.sources.{list}.minimised` counts them. Nearly every Northern Irish GP
   practice is published under its partners' names: its own name is its first
   address line.
+- **A name that is only an address** (`27 WEST ROAD`, `UNIT 2`, published so or
+  taken from the address lines, `isAddressName`) is given the practice's kind
+  first (`Dental practice, 27 West Road`, `GP practice, Unit 2, Example Shopping
+  Centre`), so that it reads as a practice and does not sort before every named
+  one; a name that brackets its kind after the address is turned round
+  (`543 - 547 ANLABY ROAD [THE DENTAL PRACTICE]` → `The Dental Practice, 543-547
+  Anlaby Road`). A name with a word of a practice (`121 Pharmacy`, `130 Dental`)
+  is a name (#286).
+- **Scottish pharmacies** are published under their contractor company's name
+  (`BOOTS UK LTD` 170 times, `DispLocationName`): each is named after its
+  trading name (`contractorBrand`: a chain's brand, `Boots`, `Well`, `Rowlands
+  Pharmacy`; else the company's name without its legal form when it is a
+  pharmacy's, `Kemnay Pharmacy`; else `Pharmacy`, so that a holding company or a
+  person is never named) and the place that tells it apart: its town, else its
+  locality, its street, its address line (`Boots, Bearsden`, `Pharmacy, Annan`;
+  `contractorPharmacyNames`, #286).
+- **Dispensing GP practices** are listed by Public Health Scotland among the
+  dispensers under their GP practice code (five digits; a pharmacy's has four):
+  they are left out of the pharmacies (`skipped`, `dispensingPractices`) and
+  their GP practice's page says it dispenses (`practitioner_qualifications`,
+  `source = 'gb-dispensing'`), only when the run read both lists (#286).
 - Quarantined lines keep their **code only** (never a name).
 - Left out (`stats.sources.{list}.skipped`): inactive and closed practices,
   prescribing cost centres that are not GP practices, appliance contractors,
@@ -1288,7 +1309,13 @@ It is placed (`stageGb` in `src/merge-gb.ts`):
    (`BT20` → Ards and North Down);
 2. in the town of that authority named like the address's post town, else like
    one of its locality lines; without an authority (Northern Ireland, a postcode
-   too new for Code-Point Open), the only town of the nation with that name;
+   too new for Code-Point Open), the only town of the nation with that name; a
+   village is tried before its post town (`Brookeborough, Enniskillen`);
+   in Northern Ireland, whose GP list often gives no town (`Erne Health Centre,
+   Erne Road, BT74 6NN`), else the town in which every other site of the same
+   postcode sector (`BT74 6`), else district (`BT74`), is placed by its address
+   (`placed_by = 'postcode area'`, #286): never the district while a town is
+   known;
 3. else in the authority's town nearest to the postcode, within 3 km;
 4. else in the authority itself (London's boroughs list their practices there).
 
@@ -3452,7 +3479,21 @@ contains its re-use and advertising conditions, or a GeoHive item whose
 its pages kept, and says why in `stats.sourceErrors`. The PSI's "correct at"
 date is the date the data page prints (`files.psi.lastModified`); HIQA's is its
 export's `Last-Modified`; the HSE's layers say "March 2020" on every page they
-build, because no later open list of the HSE's facilities was found.
+build, because no later open list of the HSE's facilities was found (data.gov.ie
+searched again on 1 December 2026; since late 2026 the layers also answer "Token
+Required", so a run leaves them out and keeps their pages).
+
+**The HSE snapshot's override list.** Known changes since March 2020 are
+corrected by hand in `sources/ie/overrides.ts` (`IE_HSE_OVERRIDES`), each entry
+with its reason and the public page that shows it: a facility listed twice or
+closed is removed (Temple Street, listed under two names), a renamed one takes
+its new name (CHI at Temple Street and Crumlin, UPMC's Aut Even, Whitfield and
+Sports Surgery Clinic), a moved one its new address and point (Barrington's
+Hospital, George's Quay → Bon Secours Hospital Limerick, Ballysimon, September
+2025). A page keeps its key and its slug. The list is applied to a layer's rows
+when the run reads it (`applyIeOverrides`), and to the stored pages when it
+does not (`applyIeOverridesToPages` in `merge-ie.ts`, idempotent), so that a
+correction holds either way. Append only, one entry per facility (#286).
 
 **The PSI's advertising condition.** The register may not be used "for the
 principal purpose of advertising or promoting a particular product or service".

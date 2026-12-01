@@ -54,7 +54,15 @@ export type GbBatch = {
 	orphanBranches: number;
 	/** Lines of a practice already read from the same list (first kept). */
 	duplicates: number;
+	/**
+	 * The Scottish GP practices that dispense (`GB-PHS-GP` codes), when the run read both the GP
+	 * list and the dispenser list; null otherwise (their pages keep what they show).
+	 */
+	dispensing: string[] | null;
 };
+
+/** `directory.practitioner_qualifications.source` of a GP practice that dispenses medicines. */
+export const GB_DISPENSING_SOURCE = "gb-dispensing";
 
 const personKey = (row: Pick<GbPractice, "idScheme" | "nationalId">) =>
 	`${row.idScheme}:${row.nationalId}`;
@@ -124,13 +132,48 @@ export function buildGbBatch(results: readonly ParseResult[]): GbBatch {
 			addSite(row);
 		}
 	}
+	const gpList = results.some((result) => result.source === "phs-gp");
+	const dispensers = results.find((result) => result.source === "phs-pharm");
 	return {
 		people: [...people.values()],
 		sites: [...sites.values()],
 		activities: [...activities.values()],
 		orphanBranches,
 		duplicates,
+		dispensing:
+			gpList && dispensers
+				? (dispensers.dispensingPractices ?? []).filter((code) => people.has(`GB-PHS-GP:${code}`))
+				: null,
 	};
+}
+
+/**
+ * Marks the Scottish GP practices that dispense medicines (`GB_DISPENSING_SOURCE`), and unmarks
+ * those that no longer do; only when the run read both lists (`batch.dispensing`). Their
+ * practitioners' `updated_at` moves, so that their pages are rebuilt.
+ */
+export async function mergeGbDispensing(tx: TransactionSql, dispensing: string[] | null) {
+	if (dispensing === null) return null;
+	const removed = await tx<{ id: number }[]>`
+		DELETE FROM directory.practitioner_qualifications q
+		USING directory.practitioners p
+		WHERE q.practitioner_id = p.id AND q.source = ${GB_DISPENSING_SOURCE}
+			AND p.country = 'GB' AND NOT (p.id_scheme = 'GB-PHS-GP' AND p.national_id = ANY (${dispensing}::text[]))
+		RETURNING q.practitioner_id AS id
+	`;
+	const added = await tx<{ id: number }[]>`
+		INSERT INTO directory.practitioner_qualifications (practitioner_id, source, type_code, code, label)
+		SELECT p.id, ${GB_DISPENSING_SOURCE}, 'S', 'dispensing', NULL
+		FROM directory.practitioners p
+		WHERE p.country = 'GB' AND p.id_scheme = 'GB-PHS-GP' AND p.national_id = ANY (${dispensing}::text[])
+		ON CONFLICT DO NOTHING
+		RETURNING practitioner_id AS id
+	`;
+	const changed = [...removed, ...added].map((row) => row.id);
+	if (changed.length > 0) {
+		await tx`UPDATE directory.practitioners SET updated_at = now() WHERE id = ANY (${changed}::int[])`;
+	}
+	return { added: added.length, removed: removed.length };
 }
 
 /** Inserts rows into a temporary table, a JSON array per statement. */
@@ -168,7 +211,8 @@ const NEAREST_TOWN_METRES = 3_000;
  *    the Northern Irish district the list names;
  * 2. the town of the authority with the address's post town name, else with one of its
  *    locality lines (Northern Ireland: any town of Northern Ireland with that name, which also
- *    gives the authority);
+ *    gives the authority); in Northern Ireland, else the town in which every other site of the
+ *    same postcode sector (`BT74 6`), else district (`BT74`), is placed by its address;
  * 3. else the authority's town nearest to the postcode, within 3 km;
  * 4. else the local authority itself (London's boroughs list their practices there).
  */
@@ -310,6 +354,31 @@ export async function stageGb(
 		) x
 		WHERE x.source = s.source AND x.source_key = s.source_key
 	`;
+	// Northern Ireland, whose postcodes cannot be located with open data, and whose GP list often
+	// gives no town ("Erne Health Centre, Erne Road, BT74 6NN"): the town in which the lists'
+	// other sites of the same postcode sector (`BT74 6`), else district (`BT74`), are all placed by
+	// their address. Never the district itself while a town is known (#286).
+	for (const area of [
+		"left(s.postcode, length(s.postcode) - 2)",
+		"split_part(s.postcode, ' ', 1)",
+	]) {
+		await tx.unsafe(`
+			WITH placed AS (
+				SELECT ${area} AS area, s.place_id
+				FROM gb_sites s
+				JOIN directory.places p ON p.id = s.place_id AND p.kind = 'commune'
+				WHERE s.postcode LIKE 'BT%'
+			), areas AS (
+				SELECT area, min(place_id) AS place_id FROM placed
+				GROUP BY area HAVING count(DISTINCT place_id) = 1
+			)
+			UPDATE gb_sites s SET place_id = a.place_id, lad_code = p.department_code,
+				placed_by = 'postcode area'
+			FROM areas a
+			JOIN directory.places p ON p.id = a.place_id
+			WHERE s.place_id IS NULL AND s.postcode LIKE 'BT%' AND ${area} = a.area
+		`);
+	}
 	// 3. The nearest town of the authority, close enough to be the one.
 	await tx`
 		UPDATE gb_sites s SET place_id = n.id
