@@ -53,6 +53,7 @@ export const LOCALES = [
 	"nl-BE",
 	"fr-BE",
 	"da-DK",
+	"sk-SK",
 ] as const;
 
 export type Locale = (typeof LOCALES)[number];
@@ -134,13 +135,19 @@ export const NETHERLANDS_SEGMENT = "nl";
 /**
  * The path segment of the Belgian market (`/be/woonzorgcentra/oost-vlaanderen/gent`): `/be` for its
  * Dutch pages (`nl-BE`), `/be-fr` for its French ones (`fr-BE`), as Switzerland's: both market
- * languages, indexed, with hreflang between them, each in its own listing and place slugs
+ * languages, indexed; and `sk-SK` Slovakia's, in Slovak, under `/sk`, with hreflang between them, each in its own listing and place slugs
  * (`/be-fr/maisons-de-repos/liege/liege`, ~/lib/localized-slugs); `/be-nl` redirects to `/be`.
  */
 export const BELGIUM_SEGMENT = "be";
 
 /** The path segment of the Danish market (`/dk/apoteker/midtjylland/viborg`). */
 export const DENMARK_SEGMENT = "dk";
+
+/**
+ * The path segment of the Slovak market (`/sk/lekarne/banska-bystrica/zvolen`): the facilities and
+ * pharmacies of the two regions whose registers are open (Banská Bystrica and Trnava).
+ */
+export const SLOVAKIA_SEGMENT = "sk";
 
 /**
  * The URL prefix of each interface locale: `/{market}` for the market's own
@@ -179,11 +186,12 @@ export const LOCALE_PREFIXES = {
 	"nl-BE": `/${BELGIUM_SEGMENT}`,
 	"fr-BE": `/${BELGIUM_SEGMENT}-fr`,
 	"da-DK": `/${DENMARK_SEGMENT}`,
+	"sk-SK": `/${SLOVAKIA_SEGMENT}`,
 } as const satisfies Record<Locale, `/${string}`>;
 
 /**
  * The market whose pages a locale shows (ISO 3166-1 alpha-2): France for `fr`
- * and its interface translations, Austria for `de-AT`, the UK for `en-GB`, Czechia for `cs-CZ`, Spain for `es-ES`, Italy for `it-IT`, Germany for `de-DE`, Switzerland for `de-CH`, `fr-CH` and `it-CH`, Estonia for `et-EE`, Poland for `pl-PL`, Norway for `nb-NO`, Ireland for `en-IE`, Finland for `fi-FI`, Lithuania for `lt-LT`, Slovenia for `sl-SI`, Cyprus for `el-CY`, Latvia for `lv-LV`, Sweden for `sv-SE`, Malta for `en-MT`, Croatia for `hr-HR`, the Netherlands for `nl-NL`, Belgium for `nl-BE` and `fr-BE`, Denmark for `da-DK`. Every query of a public
+ * and its interface translations, Austria for `de-AT`, the UK for `en-GB`, Czechia for `cs-CZ`, Spain for `es-ES`, Italy for `it-IT`, Germany for `de-DE`, Switzerland for `de-CH`, `fr-CH` and `it-CH`, Estonia for `et-EE`, Poland for `pl-PL`, Norway for `nb-NO`, Ireland for `en-IE`, Finland for `fi-FI`, Lithuania for `lt-LT`, Slovenia for `sl-SI`, Cyprus for `el-CY`, Latvia for `lv-LV`, Sweden for `sv-SE`, Malta for `en-MT`, Croatia for `hr-HR`, the Netherlands for `nl-NL`, Belgium for `nl-BE` and `fr-BE`, Slovakia for `sk-SK`, Denmark for `da-DK`. Every query of a public
  * page is scoped to it, so a market never lists another market's practitioners.
  */
 export const LOCALE_MARKETS = {
@@ -217,6 +225,7 @@ export const LOCALE_MARKETS = {
 	"nl-BE": "BE",
 	"fr-BE": "BE",
 	"da-DK": "DK",
+	"sk-SK": "SK",
 } as const satisfies Record<Locale, string>;
 
 export type MarketCountry = (typeof LOCALE_MARKETS)[Locale];
@@ -232,7 +241,7 @@ export function marketOf(locale: Locale): MarketCountry {
  * The locale of a market's own language (`FR` → `fr`, `AT` → `de-AT`, `GB` → `en-GB`,
  * `CZ` → `cs-CZ`, `ES` → `es-ES`, `IT` → `it-IT`, `DE` → `de-DE`, `PL` → `pl-PL`, `FI` → `fi-FI`, `LT` → `lt-LT`, `LV` → `lv-LV`, `CH` → `de-CH`: German under `/ch`, the
  * search's `pays` value; a French or Italian reader lands on `/ch-fr` or `/ch-it` through
- * `marketLocaleFor`), `EE` → `et-EE`, `NO` → `nb-NO`, `IE` → `en-IE`, `SI` → `sl-SI`, `CY` → `el-CY`, `SE` → `sv-SE`, `MT` → `en-MT`, `HR` → `hr-HR`, `NL` → `nl-NL`, `BE` → `nl-BE` (Dutch under `/be`; a French reader lands on `/be-fr` through `marketLocaleFor`), `DK` → `da-DK`.
+ * `marketLocaleFor`), `EE` → `et-EE`, `NO` → `nb-NO`, `IE` → `en-IE`, `SI` → `sl-SI`, `CY` → `el-CY`, `SE` → `sv-SE`, `MT` → `en-MT`, `HR` → `hr-HR`, `NL` → `nl-NL`, `BE` → `nl-BE` (Dutch under `/be`; a French reader lands on `/be-fr` through `marketLocaleFor`), `SK` → `sk-SK`, `DK` → `da-DK`.
  */
 export const MARKET_LOCALES: Record<MarketCountry, Locale> = {
 	FR: "fr",
@@ -258,6 +267,7 @@ export const MARKET_LOCALES: Record<MarketCountry, Locale> = {
 	NL: "nl-NL",
 	BE: "nl-BE",
 	DK: "da-DK",
+	SK: "sk-SK",
 };
 
 /** The open markets, France first: the order a search looks a place up in after its own. */
@@ -329,6 +339,8 @@ export function practitionerPageLocale(country: string, locale: Locale): Locale 
  * the Dutch texts and Belgium's overrides on top (`messages/nl.json`, `messages/nl-BE.json`), and
  * `fr-BE` the French catalog with Belgium's overrides (`messages/fr-BE.json`); `da-DK` reads the
  * English catalog with the Danish texts on top (`messages/da.json`, the Danish language's catalog).
+ * `fr-BE` the French catalog with Belgium's overrides (`messages/fr-BE.json`); `sk-SK` reads the English catalog
+ * with the Slovak texts on top (`messages/sk.json`).
  */
 export const CATALOG_LANGUAGES = {
 	fr: "fr",
@@ -361,6 +373,7 @@ export const CATALOG_LANGUAGES = {
 	"nl-BE": "nl",
 	"fr-BE": "fr",
 	"da-DK": "da",
+	"sk-SK": "sk",
 } as const satisfies Record<Locale, string>;
 
 /** The first path segment of each locale's pages (`fr`, `fr-en`…). */
@@ -380,7 +393,7 @@ export const LEGACY_LOCALE_SEGMENTS = ["en", "de", "es", "it"] as const satisfie
  * language (France in French, Austria in German, the UK in English, Czechia in Czech, Spain in
  * Spanish, Italy in Italian, Germany in German, Switzerland in each of its three languages, Estonia in
  * Estonian, Poland in
- * Polish, Norway in Norwegian, Ireland in English, Lithuania in Lithuanian, Slovenia in Slovenian, Cyprus in Greek, Latvia in Latvian, Sweden in Swedish, Malta in English, Croatia in Croatian, the Netherlands in Dutch, Belgium in Dutch and French, Denmark in Danish). Interface translations
+ * Polish, Norway in Norwegian, Ireland in English, Lithuania in Lithuanian, Slovenia in Slovenian, Cyprus in Greek, Latvia in Latvian, Sweden in Swedish, Malta in English, Croatia in Croatian, the Netherlands in Dutch, Belgium in Dutch and French, Slovakia in Slovak, Denmark in Danish). Interface translations
  * of a market's pages (`/fr-de`) stay `noindex`, out of the sitemaps and without hreflang.
  */
 export const INDEXABLE_LOCALES: readonly Locale[] = [
@@ -410,6 +423,7 @@ export const INDEXABLE_LOCALES: readonly Locale[] = [
 	"nl-BE",
 	"fr-BE",
 	"da-DK",
+	"sk-SK",
 ];
 
 /**
@@ -452,6 +466,7 @@ export const HREFLANGS: Partial<Record<Locale, string>> = {
 	"nl-BE": "nl-BE",
 	"fr-BE": "fr-BE",
 	"da-DK": "da-DK",
+	"sk-SK": "sk-SK",
 };
 
 /** BCP 47 tag used to format dates and numbers, and as the content language (JSON-LD). */
@@ -486,6 +501,7 @@ export const LOCALE_TAGS: Record<Locale, string> = {
 	"nl-BE": "nl-BE",
 	"fr-BE": "fr-BE",
 	"da-DK": "da-DK",
+	"sk-SK": "sk-SK",
 };
 
 /** Open Graph locales (`og:locale`). */
@@ -520,6 +536,7 @@ export const OG_LOCALES: Record<Locale, string> = {
 	"nl-BE": "nl_BE",
 	"fr-BE": "fr_BE",
 	"da-DK": "da_DK",
+	"sk-SK": "sk_SK",
 };
 
 export function isLocale(value: unknown): value is Locale {

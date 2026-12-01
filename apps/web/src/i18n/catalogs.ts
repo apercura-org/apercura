@@ -42,6 +42,8 @@ import pl from "../../messages/pl.json"; // Norway's texts over the English cata
 // Sweden's texts over the English catalog, as Norway's (`se.json`, named after the segment).
 import se from "../../messages/se.json";
 import si from "../../messages/si.json";
+// Slovakia's texts over the English catalog, as Croatia's (`sk.json`, named after the segment).
+import sk from "../../messages/sk.json";
 import type { Locale } from "./locales";
 
 /** The shape of every catalog: the English source catalog's. */
@@ -109,6 +111,7 @@ const CATALOGS: Record<
 		| "nl-BE"
 		| "fr-BE"
 		| "da-DK"
+		| "sk-SK"
 	>,
 	unknown
 > = {
@@ -203,7 +206,10 @@ export function messagesFor(locale: Locale): Messages {
 																										mergeMessages(en, nl as Tree),
 																										nlBE as Tree,
 																									) as Messages)
-																								: locale === "fr-BE"
+																								: locale === "sk-SK"
+																									? // Slovakia: the English catalog, with the Slovak texts on top.
+																										(mergeMessages(en, sk as Tree) as Messages)
+																									: locale === "fr-BE"
 																									? // Belgium in French: the French catalog, with Belgium's overrides on top.
 																										(mergeMessages(
 																											messagesFor("fr") as Tree,
@@ -244,6 +250,9 @@ export const SLOVENIAN_OVERRIDES: unknown = si;
 
 /** The Croatian texts over the English catalog (`messages/hr.json`), for tests. */
 export const CROATIAN_OVERRIDES: unknown = hr;
+
+/** The Slovak texts over the English catalog (`messages/sk.json`), for tests. */
+export const SLOVAK_OVERRIDES: unknown = sk;
 
 /** The Latvian texts over the English catalog (`messages/lv.json`), for tests. */
 export const LATVIAN_OVERRIDES: unknown = lv;
