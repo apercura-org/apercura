@@ -15,6 +15,8 @@ const SMALL_LANDING = "/fr/cardiologue/75-paris";
 /** A self-employed nurse (fixture 18), contracted according to Ameli. */
 const NURSE = "/fr/praticien/pauline-soignante-19999990187";
 const NURSE_LANDING = "/fr/infirmier/75-paris/paris-15e-arrondissement";
+/** A self-employed physiotherapist (fixture 16) whose only phone is Ameli's (#290). */
+const PHYSIOTHERAPIST = "/fr/praticien/marc-mouvement-19999990161";
 
 const PAGES = [
 	OFFICE,
@@ -107,6 +109,22 @@ test("a nurse's page states the agreement without a sector or OPTAM", async ({ p
 			.first(),
 	).toBeVisible();
 	await expect(page.locator("main").getByText(/secteur/i)).toHaveCount(0);
+});
+
+test("a physiotherapist's page shows Ameli's phone where the register has none, and says so (#290)", async ({
+	page,
+}) => {
+	await page.goto(PHYSIOTHERAPIST);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Marc Mouvement/);
+	await expect(page.locator('a[href="tel:+33199000116"]').first()).toBeVisible();
+	await expect(
+		page.getByText(
+			"Téléphone : annuaire santé de l’Assurance Maladie, faute de numéro au registre",
+		),
+	).toBeVisible();
+	// A practice whose phone is the register's names no other source for it.
+	await page.goto(OFFICE);
+	await expect(page.getByText(/faute de numéro au registre/)).toHaveCount(0);
 });
 
 test("a hospital practitioner is reached through the establishment page", async ({ page }) => {
@@ -250,7 +268,10 @@ test("the home page's register figures come from the directory, nurses included"
 	// The total is the hero's count of pages; the pages with an address are a share of it (#290).
 	const total = await value("Total des fiches");
 	expect(total).toBeGreaterThanOrEqual(Object.values(counts).reduce((a, b) => a + b, 0));
-	const lead = await page.getByText(/fiches, gratuites pour tous\./).first().textContent();
+	const lead = await page
+		.getByText(/fiches, gratuites pour tous\./)
+		.first()
+		.textContent();
 	expect(Number((lead ?? "").split("fiches")[0]?.replace(/\D/g, ""))).toBe(total);
 	const withAddress = await value("Dont fiches avec une adresse d’exercice publique");
 	expect(withAddress).toBeGreaterThan(0);

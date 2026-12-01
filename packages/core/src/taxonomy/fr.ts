@@ -595,6 +595,26 @@ export function parseProfessionList(value: string | undefined): string[] {
 }
 
 /**
+ * The default list before #290. The environment templates (`.env.example`,
+ * `docker/.env.selfhost.example`) wrote it out, and deployments copied it as is into their
+ * variables, where it meant "the default" rather than a choice.
+ */
+export const FR_LEGACY_DEFAULT_PROFESSIONS = ["10", "40", "50", "60"] as const;
+
+/**
+ * `ETL_PROFESSIONS`: as `parseProfessionList`, except that the pre-#290 default
+ * (`FR_LEGACY_DEFAULT_PROFESSIONS`, in any order) reads as today's default, so a deployment
+ * that copied the old template imports the professions added since without a manual step.
+ * To import exactly those four, pass `--professions 10,40,50,60` (`ETL_SCHEDULE_ARGS`).
+ */
+export function parseProfessionEnv(value: string | undefined): string[] {
+	const codes = parseProfessionList(value);
+	return codes.join(",") === FR_LEGACY_DEFAULT_PROFESSIONS.join(",")
+		? parseProfessionList(undefined)
+		: codes;
+}
+
+/**
  * Ameli (Cnam) specialty codes mapped to the listing slugs they are compatible
  * with, used to check that an Ameli row and an RPPS practitioner have the same
  * kind of practice. The first slug is the natural one; the others cover known

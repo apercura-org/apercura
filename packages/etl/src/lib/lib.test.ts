@@ -88,7 +88,20 @@ describe("quoted records (Ameli)", () => {
 				index,
 				3,
 			),
-		).toEqual([3, "EXEMPLE", "CAMILLE", "24", "75015", "PARIS", "true", "false", "1", null, null, null]);
+		).toEqual([
+			3,
+			"EXEMPLE",
+			"CAMILLE",
+			"24",
+			"75015",
+			"PARIS",
+			"true",
+			"false",
+			"1",
+			null,
+			null,
+			null,
+		]);
 		expect(ameliRow(row({ postcode: "DAX" }), index, 4)).toBe("invalid");
 		expect(
 			ameliRow(row({ billingSector: "Secteur 2", optionCode: "OPTAM" }), index, 5)?.slice(8, 10),

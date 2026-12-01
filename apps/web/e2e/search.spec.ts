@@ -135,13 +135,16 @@ test("a misspelt specialty redirects (307) to its listing page, and is suggested
 test("a profession France does not list yet says so instead of an empty name search", async ({
 	page,
 }) => {
-	await page.goto(`/fr/recherche?quoi=${encodeURIComponent("kinésithérapeute")}&ou=Paris`);
+	await page.goto(`/fr/recherche?quoi=${encodeURIComponent("ostéopathe")}&ou=Paris`);
 	await expect(
-		page.getByRole("heading", { name: "« kinésithérapeute » n’est pas encore dans l’annuaire" }),
+		page.getByRole("heading", { name: "« ostéopathe » n’est pas encore dans l’annuaire" }),
 	).toBeVisible();
 	await expect(
 		page.getByRole("heading", { name: "Aucun professionnel ne correspond" }),
 	).toHaveCount(0);
+	// Physiotherapists are listed since #290.
+	await page.goto(`/fr/recherche?quoi=${encodeURIComponent("kinésithérapeute")}`);
+	await expect(page.getByRole("heading", { name: /pas encore dans l’annuaire/ })).toHaveCount(0);
 	await page.goto("/fr-en/search?quoi=pharmacy");
 	await expect(
 		page.getByRole("heading", { name: "“pharmacy” is not in the directory yet" }),

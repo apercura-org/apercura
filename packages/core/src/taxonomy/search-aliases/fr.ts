@@ -165,7 +165,7 @@ export const FR_SEARCH_ALIASES = {
 			rhumatologue: ["rhumato", "rhumatologie"],
 			urgentiste: ["médecin urgentiste", "médecine d'urgence"],
 			urologue: ["uro", "urologie"],
-			// Not imported yet: "not listed here yet".
+			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
 			pharmacien: ["pharmacie", "pharmacienne", "pharmacie de garde", "officine"],
 			"masseur-kinesitherapeute": [
 				"kiné",
@@ -234,7 +234,7 @@ export const FR_SEARCH_ALIASES = {
 			hematologue: ["haematologist", "hematology", "haematology"],
 			"biologiste-medical": ["lab", "laboratory", "medical laboratory"],
 			urgentiste: ["emergency doctor"],
-			// Not imported yet: "not listed here yet".
+			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
 			pharmacien: ["pharmacy", "pharmacist", "chemist"],
 			"masseur-kinesitherapeute": [
 				"physio",
@@ -277,7 +277,7 @@ export const FR_SEARCH_ALIASES = {
 			"sage-femme": ["Hebamme"],
 			infirmier: ["Krankenschwester", "Krankenpfleger", "Pflegekraft"],
 			orthodontiste: ["Kieferorthopäde", "Kieferorthopädin"],
-			// Not imported yet: "not listed here yet".
+			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
 			pharmacien: ["Apotheke", "Apotheker", "Apothekerin"],
 			"masseur-kinesitherapeute": ["Physiotherapeut", "Physiotherapeutin", "Physiotherapie"],
 			psychologue: ["Psychologe", "Psychologin"],
@@ -296,7 +296,7 @@ export const FR_SEARCH_ALIASES = {
 			orl: ["otorrino", "otorrinolaringólogo"],
 			"sage-femme": ["matrona", "comadrona"],
 			infirmier: ["enfermero", "enfermera"],
-			// Not imported yet: "not listed here yet".
+			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
 			pharmacien: ["farmacia", "farmacéutico", "farmacéutica"],
 			"masseur-kinesitherapeute": ["fisioterapeuta", "fisioterapia"],
 			psychologue: ["psicólogo", "psicóloga"],
@@ -315,7 +315,7 @@ export const FR_SEARCH_ALIASES = {
 			orl: ["otorino", "otorinolaringoiatra"],
 			"sage-femme": ["ostetrica"],
 			infirmier: ["infermiere", "infermiera"],
-			// Not imported yet: "not listed here yet".
+			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
 			pharmacien: ["farmacia", "farmacista"],
 			"masseur-kinesitherapeute": ["fisioterapista", "fisioterapia"],
 			psychologue: ["psicologo", "psicologa"],

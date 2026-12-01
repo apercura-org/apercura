@@ -173,6 +173,12 @@ surgeons, midwives, nurses, and since #290 physiotherapists
 therapists (orthophonistes) and orthoptists. Every other registered profession
 is mapped (slug and labels) but opt-in; `99` is never imported.
 
+`ETL_PROFESSIONS=10,40,50,60`, the default before #290 that the environment
+templates wrote out and deployments copied, reads as the default too
+(`parseProfessionEnv`): such a deployment imports the four added professions
+without anyone editing its variables. To import exactly those four, pass the
+flag, which is taken as written: `ETL_SCHEDULE_ARGS="--professions 10,40,50,60"`.
+
 - **Nurses (`60`), physiotherapists (`70`), chiropodists (`80`), speech
   therapists (`91`) and orthoptists (`92`) are imported for their
   self-employed practice only**: a `Personne_activite` line of theirs is kept
@@ -204,14 +210,14 @@ in the extract of 29/11/2026, self-employed with a structure: 89,195
 physiotherapists (Ameli lists 89,063), 14,253 chiropodists, 24,641 speech
 therapists and 4,003 orthoptists. The professions left out, and why:
 
-| Code                     | Profession                                              | Self-employed with a structure | Why not imported                                                                                                                                                                                                 |
-| ------------------------ | ------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `21`                     | Pharmacists                                             | 27,134                         | A pharmacy is a place, not a practitioner's practice: it needs its own pages (FINESS establishments), as in the other markets.                                                                                    |
-| `93`                     | Psychologists                                           | 40,118                         | Not a health profession of the public health code (a title protected by law 85-772); not contracted with the Assurance Maladie outside Mon soutien psy, so no Ameli list to match; 39,549 of its register lines have no practice mode. |
-| `71`, `72`, `73`         | Osteopaths, psychotherapists, chiropractors             | 34,116, 11,404, 1,747          | Protected titles, not health professions: listing them would present them as such; 5% of their self-employed lines have a phone.                                                                          |
-| `94`, `95`, `96`         | Occupational therapists, dieticians, psychomotricians   | 4,368, 8,485, 7,577            | Mostly salaried, not contracted with the Assurance Maladie (no Ameli list to match), so no fees facts; candidates for a later step.                                                                              |
-| `26`, `28`, `81`–`85`    | Hearing aid specialists, opticians, orthotists…         | 2,256, 9,703, 1,340            | Shops and fitters of medical devices, listed as businesses by Ameli; out of the directory's scope.                                                                                                               |
-| `31`, `32`, `35`–`39`, `41`, `86`, `98` | Assistants, technicians, social workers   | under 400 each                 | Salaried support roles patients do not book.                                                                                                                                                                     |
+| Code                                    | Profession                                            | Self-employed with a structure | Why not imported                                                                                                                                                                                                                       |
+| --------------------------------------- | ----------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `21`                                    | Pharmacists                                           | 27,134                         | A pharmacy is a place, not a practitioner's practice: it needs its own pages (FINESS establishments), as in the other markets.                                                                                                         |
+| `93`                                    | Psychologists                                         | 40,118                         | Not a health profession of the public health code (a title protected by law 85-772); not contracted with the Assurance Maladie outside Mon soutien psy, so no Ameli list to match; 39,549 of its register lines have no practice mode. |
+| `71`, `72`, `73`                        | Osteopaths, psychotherapists, chiropractors           | 34,116, 11,404, 1,747          | Protected titles, not health professions: listing them would present them as such; 5% of their self-employed lines have a phone.                                                                                                       |
+| `94`, `95`, `96`                        | Occupational therapists, dieticians, psychomotricians | 4,368, 8,485, 7,577            | Mostly salaried, not contracted with the Assurance Maladie (no Ameli list to match), so no fees facts; candidates for a later step.                                                                                                    |
+| `26`, `28`, `81`–`85`                   | Hearing aid specialists, opticians, orthotists…       | 2,256, 9,703, 1,340            | Shops and fitters of medical devices, listed as businesses by Ameli; out of the directory's scope.                                                                                                                                     |
+| `31`, `32`, `35`–`39`, `41`, `86`, `98` | Assistants, technicians, social workers               | under 400 each                 | Salaried support roles patients do not book.                                                                                                                                                                                           |
 
 `stats.taxonomy.outOfScopeLines` counts the skipped lines of mapped
 professions outside the list (by code), and `stats.taxonomy.notLiberalLines`
@@ -228,6 +234,12 @@ Removing one unpublishes its pages, which trips the 1% breaker unless it is a
 small share: approve it with `--approve=<run_id>` once reviewed. A directory
 that imported nurses before the self-employed-only rule loses their salaried
 activities on the next run, which can also trip the breakers.
+
+The first run with the #290 professions, measured in a dry run on the files of
+1 December 2026 against an import of 30 November: 142,277 new pages (131,664
+indexable: 393,979 → 525,643), none unpublished, and 108,609 of the 631,257
+existing pages changed (17.2%), most of them for the Ameli phone they gain. That
+trips the 10% breaker; release task `290-fr-reimport` approves it up to 35%.
 
 ### `--department`
 
@@ -321,6 +333,20 @@ the registry's phone (`registryPhones`). `stats.ameli.phones` gives the
 activities holding one and, per profession, the indexable practitioners with a
 registry phone and those whose only phone is Ameli's.
 
+Measured on the files of 1 December 2026 (dry run, 241,644 activities holding
+an Ameli phone), the share of indexable practitioners whose page shows a phone:
+
+| Profession               | Pages   | Registry phone | With Ameli's |
+| ------------------------ | ------- | -------------- | ------------ |
+| Physicians (`10`)        | 216,332 | 75.7%          | 85.9%        |
+| Dental surgeons (`40`)   | 48,945  | 32.2%          | 67.5%        |
+| Midwives (`50`)          | 25,455  | 77.3%          | 90.8%        |
+| Nurses (`60`)            | 103,258 | 23.7%          | 69.7%        |
+| Physiotherapists (`70`)  | 88,842  | 30.2%          | 68.7%        |
+| Chiropodists (`80`)      | 14,179  | 52.5%          | 77.2%        |
+| Speech therapists (`91`) | 24,633  | 2.8%           | 69.4%        |
+| Orthoptists (`92`)       | 3,999   | 4.9%           | 62.1%        |
+
 **No address from Ameli (#290).** At least 7,000 people Ameli lists at a
 practice have an RPPS record without any structure (doctors 2,028, dentists
 1,320, midwives 63, nurses 2,419, physiotherapists 1,090, chiropodists 105,
@@ -349,7 +375,7 @@ can still claim their record from `/pro` and add their place of practice. Each
 run counts them (`stats.ameli.withoutStructure`: active practitioners without
 any site whose names and a compatible specialty match an Ameli row, and no
 other practitioner's), so the gap can be reported to the ANS, whose register
-it is.
+it is: 5,233 on the files of 1 December 2026, the eight professions together.
 
 ## Removed practitioners
 
@@ -494,7 +520,7 @@ it. It uses the same build as the web app.
    runtime) whose run command is `bun run etl:fr`, in the Paris zone, attached
    to the same PostgreSQL add-on. Give it only these environment variables:
    `DATABASE_URL_ETL` (role `apercura_etl`), `APP_URL`, `REVALIDATE_SECRET`,
-   `ETL_PROFESSIONS` (default `10,40,50,60`) and optionally `ETL_WORK_DIR`.
+   `ETL_PROFESSIONS` (unset: the default list) and optionally `ETL_WORK_DIR`.
    Size it for the measured peak memory below plus headroom; the task needs
    about 1.2 GB of temporary disk for the downloads.
 2. Clever Tasks do not run `clevercloud/cron.json` themselves: the web app's

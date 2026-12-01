@@ -16,6 +16,7 @@ import {
 	hasBillingSectors,
 	listingHasBillingSectors,
 	listingSlugFor,
+	parseProfessionEnv,
 	parseProfessionList,
 	practiceKindFor,
 	RESERVED_SEGMENTS,
@@ -65,8 +66,29 @@ describe("professions", () => {
 		expect(() => parseProfessionList("10,99")).toThrow(/never imported/);
 	});
 
+	it("reads the pre-#290 default in ETL_PROFESSIONS as today's default", () => {
+		const defaults = parseProfessionList(undefined);
+		expect(parseProfessionEnv("10,40,50,60")).toEqual(defaults);
+		expect(parseProfessionEnv(" 60,50, 40,10 ")).toEqual(defaults);
+		expect(parseProfessionEnv(undefined)).toEqual(defaults);
+		expect(parseProfessionEnv("")).toEqual(defaults);
+		// Any other list is a choice, kept as is.
+		expect(parseProfessionEnv("10,40")).toEqual(["10", "40"]);
+		expect(parseProfessionEnv("10,40,50,60,69")).toEqual(["10", "40", "50", "60", "69"]);
+		expect(() => parseProfessionEnv("99")).toThrow();
+	});
+
 	it("parses, deduplicates and sorts profession lists", () => {
-		expect(parseProfessionList(undefined)).toEqual(["10", "40", "50", "60", "70", "80", "91", "92"]);
+		expect(parseProfessionList(undefined)).toEqual([
+			"10",
+			"40",
+			"50",
+			"60",
+			"70",
+			"80",
+			"91",
+			"92",
+		]);
 		// A blank variable (`ETL_PROFESSIONS=`) is the default list too.
 		expect(parseProfessionList("")).toEqual(parseProfessionList(undefined));
 		expect(parseProfessionList("  ")).toEqual(parseProfessionList(undefined));

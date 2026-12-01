@@ -50,7 +50,12 @@ describe("a misspelt specialty (#215)", () => {
 
 	it("leaves an exact word as it was: its listing, or care the market does not list", () => {
 		expect(resolveListing("cardiologue", "FR")).toBe("cardiologue");
-		expect(resolveSearchTerm("kine", "FR")).toEqual({ kind: "unlisted" });
+		// Physiotherapists are listed since #290; osteopaths are not.
+		expect(resolveSearchTerm("kine", "FR")).toEqual({
+			kind: "listing",
+			slug: "masseur-kinesitherapeute",
+		});
+		expect(resolveSearchTerm("osteo", "FR")).toEqual({ kind: "unlisted" });
 		expect(translateSearchTerm("cardiologue", "FR", "GB")).toEqual({ kind: "unlisted" });
 	});
 

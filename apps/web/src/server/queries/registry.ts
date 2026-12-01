@@ -157,7 +157,7 @@ export async function getRegistryFigures(): Promise<RegistryFigures | null> {
 						AND nullif(btrim(s.address_line), '') IS NOT NULL
 				))::int AS "withAddress"
 			FROM directory.practitioners p
-			-- The pages the hero counts (`getMarketOverview`): indexable and not withheld, so the
+			-- The pages the hero counts (getMarketOverview): indexable and not withheld, so the
 			-- block's total is the hero's figure (#290).
 			JOIN directory.practitioner_pages pg ON pg.practitioner_id = p.id AND pg.indexable
 			WHERE p.country = 'FR' AND p.profession_code = ANY(${countedProfessions()}::text[])
