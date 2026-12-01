@@ -2497,3 +2497,105 @@ export function checkDkPlaces(placement: {
 		},
 	];
 }
+
+// ---------------------------------------------------------------------------
+// Slovakia (`etl:sk`): the same verdicts, per layer
+// ---------------------------------------------------------------------------
+
+/**
+ * Limits of the regions' layers. Floors catch an empty or truncated layer (about 30% of each in
+ * December 2026: the Banská Bystrica region's 3,256 facilities and 271 pharmacies, the Trnava
+ * region's 1,930 and 243; see `docs/data-import.md`, "Slovakia"); afterwards the change since
+ * the last successful run that read a layer blocks a truncated one (approvable). The Banská
+ * Bystrica layers are rebuilt every night, and practices open and close a few at a time: 10% in
+ * pages, 30% in bytes. Trnava's have not changed since 2025.
+ */
+export const SK_LIMITS = {
+	quarantineRatio: 0.02,
+	sizeDelta: 0.3,
+	rowsDelta: 0.1,
+	/** Facilities placed in their municipality (else left out). */
+	minPlacedRatio: 0.98,
+	floors: {
+		"bbsk-zariadenia": { minLines: 1_000, minRows: 850 },
+		"bbsk-lekarne": { minLines: 80, minRows: 80 },
+		"ttsk-zariadenia": { minLines: 500, minRows: 450 },
+		"ttsk-lekarne": { minLines: 70, minRows: 70 },
+	} as Readonly<Record<string, { minLines: number; minRows: number }>>,
+} as const;
+
+/**
+ * Checks of one Slovak layer before the merge: quarantine within 2%, floors of features and pages
+ * (never approvable), and at most 10% more or fewer pages or 30% more or fewer bytes than the
+ * last successful run that read it (approvable).
+ */
+export function checkSkSource(
+	source: string,
+	current: AtSourceStats & { bytes: number },
+	previous: (AtSourceStats & { bytes?: number }) | null,
+): GuardCheck[] {
+	const floors = SK_LIMITS.floors[source] ?? { minLines: 1, minRows: 1 };
+	const ratio = current.lines === 0 ? 1 : current.quarantined / current.lines;
+	const checks: GuardCheck[] = [
+		{
+			name: `${source}.quarantine`,
+			ok: current.lines > 0 && ratio <= SK_LIMITS.quarantineRatio,
+			approvable: false,
+			detail: `${current.quarantined} of ${current.lines} features quarantined (${percent(ratio)})`,
+		},
+		{
+			name: `${source}.lines`,
+			ok: current.lines >= floors.minLines,
+			approvable: false,
+			detail: `${current.lines} features in the layer (at least ${floors.minLines} expected)`,
+		},
+		{
+			name: `${source}.rows`,
+			ok: current.rows >= floors.minRows,
+			approvable: false,
+			detail: `${current.rows} facilities read (at least ${floors.minRows} expected)`,
+		},
+	];
+	if (previous) {
+		const rows = delta(current.people, previous.people);
+		checks.push({
+			name: `${source}.people`,
+			ok: rows <= SK_LIMITS.rowsDelta,
+			approvable: true,
+			detail: `${current.people} facilities vs ${previous.people} last time (${percent(rows)})`,
+		});
+		if (previous.bytes !== undefined) {
+			const size = delta(current.bytes, previous.bytes);
+			checks.push({
+				name: `${source}.size`,
+				ok: size <= SK_LIMITS.sizeDelta,
+				approvable: true,
+				detail: `${current.bytes} bytes vs ${previous.bytes} last time (${percent(size)})`,
+			});
+		}
+	}
+	return checks;
+}
+
+/**
+ * After placing: nearly every facility must be placed in its municipality, or the layers or the
+ * places are not the expected ones (a places import missing, a municipality renamed).
+ */
+export function checkSkPlaces(placement: {
+	byCode: number;
+	byName: number;
+	byPostcode: number;
+	unplaced: number;
+}): GuardCheck[] {
+	const placed = placement.byCode + placement.byName + placement.byPostcode;
+	const all = placed + placement.unplaced;
+	const ratio = all === 0 ? 1 : placed / all;
+	return [
+		{
+			name: "sk.places",
+			ok: ratio >= SK_LIMITS.minPlacedRatio,
+			approvable: true,
+			detail: `${placed} of ${all} facilities placed in their municipality (${percent(ratio)})`,
+		},
+	];
+}

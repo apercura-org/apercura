@@ -62,6 +62,8 @@
 		"fixtures:be": "bun fixtures/generate-be.ts",
 		"etl:dk": "bun src/cli.ts etl:dk",
 		"fixtures:dk": "bun fixtures/generate-dk.ts",
+		"etl:sk": "bun src/cli.ts etl:sk",
+		"fixtures:sk": "bun fixtures/generate-sk.ts",
 		"etl:release-tasks": "bun src/cli.ts etl:release-tasks"
 	},
 	"dependencies": {

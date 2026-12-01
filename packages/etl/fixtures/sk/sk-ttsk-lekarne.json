@@ -1,0 +1,1057 @@
+{
+	"features": [
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99501,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 1",
+				"F_adresa_": "Hlavná 1, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.37881,
+				"F_poloha_dĺžka_": 17.585890000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"F_mobil_": "+421 900 000 011",
+				"F_email_": "lekaren@example.org",
+				"F_názov_prevádzkovateľa_": "Vzor Farm s.r.o.",
+				"ObjectId": 1
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99502,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 2",
+				"F_adresa_": "Hlavná 2, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.197689999999994,
+				"F_poloha_dĺžka_": 17.72652,
+				"F_telefón_": null,
+				"ObjectId": 2
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99503,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 3",
+				"F_adresa_": "Hlavná 3, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01454,
+				"F_poloha_dĺžka_": 17.632240000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 3
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99504,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 4",
+				"F_adresa_": "Hlavná 4, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42448,
+				"F_poloha_dĺžka_": 17.80326,
+				"F_telefón_": null,
+				"ObjectId": 4
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99505,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 5",
+				"F_adresa_": "Hlavná 5, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38081,
+				"F_poloha_dĺžka_": 17.58869,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 5
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99506,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 6",
+				"F_adresa_": "Hlavná 6, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.19969,
+				"F_poloha_dĺžka_": 17.72932,
+				"F_telefón_": null,
+				"ObjectId": 6
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99507,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 7",
+				"F_adresa_": "Hlavná 7, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01654,
+				"F_poloha_dĺžka_": 17.63504,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 7
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99508,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 8",
+				"F_adresa_": "Hlavná 8, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42648,
+				"F_poloha_dĺžka_": 17.801160000000003,
+				"F_telefón_": null,
+				"ObjectId": 8
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99509,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 9",
+				"F_adresa_": "Hlavná 9, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38281,
+				"F_poloha_dĺžka_": 17.58659,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 9
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99510,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 10",
+				"F_adresa_": "Hlavná 10, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.20169,
+				"F_poloha_dĺžka_": 17.727220000000003,
+				"F_telefón_": null,
+				"ObjectId": 10
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99511,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 11",
+				"F_adresa_": "Hlavná 11, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.018539999999994,
+				"F_poloha_dĺžka_": 17.63294,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 11
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99512,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 12",
+				"F_adresa_": "Hlavná 12, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42298,
+				"F_poloha_dĺžka_": 17.80396,
+				"F_telefón_": null,
+				"ObjectId": 12
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99513,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 13",
+				"F_adresa_": "Hlavná 13, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.37931,
+				"F_poloha_dĺžka_": 17.58939,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 13
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99514,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 14",
+				"F_adresa_": "Hlavná 14, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.19819,
+				"F_poloha_dĺžka_": 17.73002,
+				"F_telefón_": null,
+				"ObjectId": 14
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99515,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 15",
+				"F_adresa_": "Hlavná 15, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01504,
+				"F_poloha_dĺžka_": 17.630840000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 15
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99516,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 16",
+				"F_adresa_": "Hlavná 16, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42498,
+				"F_poloha_dĺžka_": 17.80186,
+				"F_telefón_": null,
+				"ObjectId": 16
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99517,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 17",
+				"F_adresa_": "Hlavná 17, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38131,
+				"F_poloha_dĺžka_": 17.587290000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 17
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99518,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 18",
+				"F_adresa_": "Hlavná 18, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.20019,
+				"F_poloha_dĺžka_": 17.72792,
+				"F_telefón_": null,
+				"ObjectId": 18
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99519,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 19",
+				"F_adresa_": "Hlavná 19, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.017039999999994,
+				"F_poloha_dĺžka_": 17.63364,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 19
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99520,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 20",
+				"F_adresa_": "Hlavná 20, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42698,
+				"F_poloha_dĺžka_": 17.804660000000002,
+				"F_telefón_": null,
+				"ObjectId": 20
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99521,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 21",
+				"F_adresa_": "Hlavná 21, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38331,
+				"F_poloha_dĺžka_": 17.59009,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 21
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99522,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 22",
+				"F_adresa_": "Hlavná 22, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.202189999999995,
+				"F_poloha_dĺžka_": 17.725820000000002,
+				"F_telefón_": null,
+				"ObjectId": 22
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99523,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 23",
+				"F_adresa_": "Hlavná 23, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01354,
+				"F_poloha_dĺžka_": 17.63154,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 23
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99524,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 24",
+				"F_adresa_": "Hlavná 24, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42348,
+				"F_poloha_dĺžka_": 17.802560000000003,
+				"F_telefón_": null,
+				"ObjectId": 24
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99525,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 25",
+				"F_adresa_": "Hlavná 25, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.37981,
+				"F_poloha_dĺžka_": 17.58799,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 25
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99526,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 26",
+				"F_adresa_": "Hlavná 26, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.19869,
+				"F_poloha_dĺžka_": 17.72862,
+				"F_telefón_": null,
+				"ObjectId": 26
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99527,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 27",
+				"F_adresa_": "Hlavná 27, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.015539999999994,
+				"F_poloha_dĺžka_": 17.63434,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 27
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99528,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 28",
+				"F_adresa_": "Hlavná 28, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42548,
+				"F_poloha_dĺžka_": 17.80536,
+				"F_telefón_": null,
+				"ObjectId": 28
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99529,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 29",
+				"F_adresa_": "Hlavná 29, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38181,
+				"F_poloha_dĺžka_": 17.585890000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 29
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99530,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 30",
+				"F_adresa_": "Hlavná 30, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.200689999999994,
+				"F_poloha_dĺžka_": 17.72652,
+				"F_telefón_": null,
+				"ObjectId": 30
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99531,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 31",
+				"F_adresa_": "Hlavná 31, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01754,
+				"F_poloha_dĺžka_": 17.632240000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 31
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99532,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 32",
+				"F_adresa_": "Hlavná 32, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42748,
+				"F_poloha_dĺžka_": 17.80326,
+				"F_telefón_": null,
+				"ObjectId": 32
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99533,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 33",
+				"F_adresa_": "Hlavná 33, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38381,
+				"F_poloha_dĺžka_": 17.58869,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 33
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99534,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 34",
+				"F_adresa_": "Hlavná 34, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.19719,
+				"F_poloha_dĺžka_": 17.72932,
+				"F_telefón_": null,
+				"ObjectId": 34
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99535,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 35",
+				"F_adresa_": "Hlavná 35, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.014039999999994,
+				"F_poloha_dĺžka_": 17.63504,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 35
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99536,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 36",
+				"F_adresa_": "Hlavná 36, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42398,
+				"F_poloha_dĺžka_": 17.801160000000003,
+				"F_telefón_": null,
+				"ObjectId": 36
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99537,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 37",
+				"F_adresa_": "Hlavná 37, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38031,
+				"F_poloha_dĺžka_": 17.58659,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 37
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99538,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 38",
+				"F_adresa_": "Hlavná 38, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.199189999999994,
+				"F_poloha_dĺžka_": 17.727220000000003,
+				"F_telefón_": null,
+				"ObjectId": 38
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99539,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 39",
+				"F_adresa_": "Hlavná 39, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01604,
+				"F_poloha_dĺžka_": 17.63294,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 39
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99540,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 40",
+				"F_adresa_": "Hlavná 40, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42598,
+				"F_poloha_dĺžka_": 17.80396,
+				"F_telefón_": null,
+				"ObjectId": 40
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99541,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 41",
+				"F_adresa_": "Hlavná 41, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38231,
+				"F_poloha_dĺžka_": 17.58939,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 41
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99542,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 42",
+				"F_adresa_": "Hlavná 42, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.20119,
+				"F_poloha_dĺžka_": 17.73002,
+				"F_telefón_": null,
+				"ObjectId": 42
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99543,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 43",
+				"F_adresa_": "Hlavná 43, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01804,
+				"F_poloha_dĺžka_": 17.630840000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 43
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99544,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 44",
+				"F_adresa_": "Hlavná 44, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42798,
+				"F_poloha_dĺžka_": 17.80186,
+				"F_telefón_": null,
+				"ObjectId": 44
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99545,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 45",
+				"F_adresa_": "Hlavná 45, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.37881,
+				"F_poloha_dĺžka_": 17.587290000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 45
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99546,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 46",
+				"F_adresa_": "Hlavná 46, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.197689999999994,
+				"F_poloha_dĺžka_": 17.72792,
+				"F_telefón_": null,
+				"ObjectId": 46
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99547,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 47",
+				"F_adresa_": "Hlavná 47, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01454,
+				"F_poloha_dĺžka_": 17.63364,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 47
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99548,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 48",
+				"F_adresa_": "Hlavná 48, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42448,
+				"F_poloha_dĺžka_": 17.804660000000002,
+				"F_telefón_": null,
+				"ObjectId": 48
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99549,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 49",
+				"F_adresa_": "Hlavná 49, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38081,
+				"F_poloha_dĺžka_": 17.59009,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 49
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99550,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 50",
+				"F_adresa_": "Hlavná 50, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.19969,
+				"F_poloha_dĺžka_": 17.725820000000002,
+				"F_telefón_": null,
+				"ObjectId": 50
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99551,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 51",
+				"F_adresa_": "Hlavná 51, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01654,
+				"F_poloha_dĺžka_": 17.63154,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 51
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99552,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 52",
+				"F_adresa_": "Hlavná 52, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42648,
+				"F_poloha_dĺžka_": 17.802560000000003,
+				"F_telefón_": null,
+				"ObjectId": 52
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99553,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 53",
+				"F_adresa_": "Hlavná 53, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38281,
+				"F_poloha_dĺžka_": 17.58799,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 53
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99554,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 54",
+				"F_adresa_": "Hlavná 54, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.20169,
+				"F_poloha_dĺžka_": 17.72862,
+				"F_telefón_": null,
+				"ObjectId": 54
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99555,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 55",
+				"F_adresa_": "Hlavná 55, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.018539999999994,
+				"F_poloha_dĺžka_": 17.63434,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 55
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99556,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 56",
+				"F_adresa_": "Hlavná 56, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42298,
+				"F_poloha_dĺžka_": 17.80536,
+				"F_telefón_": null,
+				"ObjectId": 56
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99557,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 57",
+				"F_adresa_": "Hlavná 57, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.37931,
+				"F_poloha_dĺžka_": 17.585890000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 57
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99558,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 58",
+				"F_adresa_": "Hlavná 58, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.19819,
+				"F_poloha_dĺžka_": 17.72652,
+				"F_telefón_": null,
+				"ObjectId": 58
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99559,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 59",
+				"F_adresa_": "Hlavná 59, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01504,
+				"F_poloha_dĺžka_": 17.632240000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 59
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99560,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 60",
+				"F_adresa_": "Hlavná 60, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42498,
+				"F_poloha_dĺžka_": 17.80326,
+				"F_telefón_": null,
+				"ObjectId": 60
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99561,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 61",
+				"F_adresa_": "Hlavná 61, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38131,
+				"F_poloha_dĺžka_": 17.58869,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 61
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99562,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 62",
+				"F_adresa_": "Hlavná 62, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.20019,
+				"F_poloha_dĺžka_": 17.72932,
+				"F_telefón_": null,
+				"ObjectId": 62
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99563,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 63",
+				"F_adresa_": "Hlavná 63, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.017039999999994,
+				"F_poloha_dĺžka_": 17.63504,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 63
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99564,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 64",
+				"F_adresa_": "Hlavná 64, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42698,
+				"F_poloha_dĺžka_": 17.801160000000003,
+				"F_telefón_": null,
+				"ObjectId": 64
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99565,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 65",
+				"F_adresa_": "Hlavná 65, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38331,
+				"F_poloha_dĺžka_": 17.58659,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 65
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99566,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 66",
+				"F_adresa_": "Hlavná 66, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.202189999999995,
+				"F_poloha_dĺžka_": 17.727220000000003,
+				"F_telefón_": null,
+				"ObjectId": 66
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99567,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 67",
+				"F_adresa_": "Hlavná 67, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01354,
+				"F_poloha_dĺžka_": 17.63294,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 67
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99568,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 68",
+				"F_adresa_": "Hlavná 68, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42348,
+				"F_poloha_dĺžka_": 17.80396,
+				"F_telefón_": null,
+				"ObjectId": 68
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99569,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 69",
+				"F_adresa_": "Hlavná 69, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.37981,
+				"F_poloha_dĺžka_": 17.58939,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 69
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99570,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 70",
+				"F_adresa_": "Hlavná 70, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.19869,
+				"F_poloha_dĺžka_": 17.73002,
+				"F_telefón_": null,
+				"ObjectId": 70
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99571,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 71",
+				"F_adresa_": "Hlavná 71, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.015539999999994,
+				"F_poloha_dĺžka_": 17.630840000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 71
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99572,
+				"F_okres_": "Hlohovec",
+				"F_obec_": "Hlohovec",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 72",
+				"F_adresa_": "Hlavná 72, 92001 Hlohovec, Slovenská republika",
+				"F_poloha_šírka_": 48.42548,
+				"F_poloha_dĺžka_": 17.80186,
+				"F_telefón_": null,
+				"ObjectId": 72
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99573,
+				"F_okres_": "Trnava",
+				"F_obec_": "Trnava",
+				"F_typ_lekárne_": "verejná lekáreň",
+				"F_názov_": "Lekáreň Príklad 73",
+				"F_adresa_": "Hlavná 73, 91701 Trnava, Slovenská republika",
+				"F_poloha_šírka_": 48.38181,
+				"F_poloha_dĺžka_": 17.587290000000003,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 73
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99574,
+				"F_okres_": "Galanta",
+				"F_obec_": "Galanta",
+				"F_typ_lekárne_": "pobočka verejnej lekárne",
+				"F_názov_": "Lekáreň Príklad 74",
+				"F_adresa_": "Hlavná 74, 92401 Galanta, Slovenská republika",
+				"F_poloha_šírka_": 48.200689999999994,
+				"F_poloha_dĺžka_": 17.72792,
+				"F_telefón_": null,
+				"ObjectId": 74
+			}
+		},
+		{
+			"attributes": {
+				"F_ID_lekárne_": 99575,
+				"F_okres_": "Dunajská Streda",
+				"F_obec_": "Dunajská Streda",
+				"F_typ_lekárne_": "výdajňa zdravotníckych pomôcok",
+				"F_názov_": "Lekáreň Príklad 75",
+				"F_adresa_": "Hlavná 75, 92901 Dunajská Streda, Slovenská republika",
+				"F_poloha_šírka_": 48.01754,
+				"F_poloha_dĺžka_": 17.63364,
+				"F_telefón_": "+421 33 555 30 30",
+				"ObjectId": 75
+			}
+		}
+	]
+}

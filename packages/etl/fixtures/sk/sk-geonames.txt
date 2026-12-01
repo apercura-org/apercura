@@ -1,0 +1,38 @@
+3343954	Banska Bystrica	Banska Bystrica		48.5	19.5	A	ADM1	SK		01				0		300	Europe/Bratislava	2026-01-01
+3343955	Bratislava	Bratislava		48.33333	17.16667	A	ADM1	SK		02				0		300	Europe/Bratislava	2026-01-01
+865084	Kosice	Kosice		48.66667	21.33333	A	ADM1	SK		03				0		300	Europe/Bratislava	2026-01-01
+3343956	Nitra	Nitra		48.16667	18.33333	A	ADM1	SK		04				0		300	Europe/Bratislava	2026-01-01
+865085	Presov	Presov		49.16667	21.25	A	ADM1	SK		05				0		300	Europe/Bratislava	2026-01-01
+3343957	Trencin	Trencin		48.83333	18.25	A	ADM1	SK		06				0		300	Europe/Bratislava	2026-01-01
+3343958	Trnava	Trnava		48.41667	17.66667	A	ADM1	SK		07				0		300	Europe/Bratislava	2026-01-01
+3056506	Zilina	Zilina		49.16667	19.16667	A	ADM1	SK		08				0		300	Europe/Bratislava	2026-01-01
+3061185	Okres Banská Bystrica	Okres Banska Bystrica		48.73333	19.15	A	ADM2	SK		01	601			110931		300	Europe/Bratislava	2026-01-01
+8986285	Okres Detva	Okres Detva		48.55985	19.42044	A	ADM2	SK		01	604			32270		300	Europe/Bratislava	2026-01-01
+3058984	Okres Lučenec	Okres Lucenec		48.33333	19.66667	A	ADM2	SK		01	606			73849		300	Europe/Bratislava	2026-01-01
+3056458	Okres Zvolen	Okres Zvolen		48.58333	19.13333	A	ADM2	SK		01	611			68925		300	Europe/Bratislava	2026-01-01
+8986283	Okres Bratislava I	Okres Bratislava I		48.14653	17.10584	A	ADM2	SK		02	101			40610		300	Europe/Bratislava	2026-01-01
+8986335	Košice I	Kosice I		48.72914	21.25004	A	ADM2	SK		03	802			67908		300	Europe/Bratislava	2026-01-01
+3058529	Okres Nitra	Okres Nitra		48.31667	18.08333	A	ADM2	SK		04	403			161025		300	Europe/Bratislava	2026-01-01
+723818	Okres Prešov	Okres Presov		49	21.25	A	ADM2	SK		05	707			174286		300	Europe/Bratislava	2026-01-01
+3057139	Okres Trenčín	Okres Trencin		48.8952	18.04264	A	ADM2	SK		06	309			114381		300	Europe/Bratislava	2026-01-01
+3060307	Okres Dunajská Streda	Okres Dunajska Streda		47.99635	17.60937	A	ADM2	SK		07	201			121028		300	Europe/Bratislava	2026-01-01
+3060218	Okres Galanta	Okres Galanta		48.2	17.71667	A	ADM2	SK		07	202			93952		300	Europe/Bratislava	2026-01-01
+3060093	Okres Hlohovec	Okres Hlohovec		48.41667	17.75	A	ADM2	SK		07	203			45229		300	Europe/Bratislava	2026-01-01
+3057122	Okres Trnava	Okres Trnava		48.36667	17.6	A	ADM2	SK		07	207			131644		300	Europe/Bratislava	2026-01-01
+3056507	Okres Žilina	Okres Zilina		49.22303	18.74044	A	ADM2	SK		08	511			157281		300	Europe/Bratislava	2026-01-01
+12057205	Banská Bystrica	Banska Bystrica		48.73675	19.1294	A	ADM3	SK		01	601	508438		78484		300	Europe/Bratislava	2026-01-01
+12059168	Detva	Detva		48.55603	19.41698	A	ADM3	SK		01	604	518263		14751		300	Europe/Bratislava	2026-01-01
+12057328	Lučenec	Lucenec		48.33198	19.67355	A	ADM3	SK		01	606	511218		27991		300	Europe/Bratislava	2026-01-01
+12059161	Zvolen	Zvolen		48.55436	19.1718	A	ADM3	SK		01	611	518158		42476		300	Europe/Bratislava	2026-01-01
+12058721	Sliač	Sliac		48.63102	19.06955	A	ADM3	SK		01	611	518808		4980		300	Europe/Bratislava	2026-01-01
+12058426	Kováčová	Kovacova		48.60593	19.08917	A	ADM3	SK		01	611	518506		1552		300	Europe/Bratislava	2026-01-01
+12058083	Bratislava-Staré Mesto	Bratislava-Stare Mesto		48.15145	17.10072	A	ADM3	SK		02	101	528595		40610		300	Europe/Bratislava	2026-01-01
+12058600	Košice-Staré Mesto	Kosice-Stare Mesto		48.72567	21.2614	A	ADM3	SK		03	802	598186		20751		300	Europe/Bratislava	2026-01-01
+12056817	Nitra	Nitra		48.30132	18.08766	A	ADM3	SK		04	403	500011		77048		300	Europe/Bratislava	2026-01-01
+12057877	Prešov	Presov		48.99398	21.24404	A	ADM3	SK		05	707	524140		89138		300	Europe/Bratislava	2026-01-01
+12057144	Trenčín	Trencin		48.89683	18.04872	A	ADM3	SK		06	309	505820		55537		300	Europe/Bratislava	2026-01-01
+12056883	Dunajská Streda	Dunajska Streda		48.01604	17.63294	A	ADM3	SK		07	201	501433		22643		300	Europe/Bratislava	2026-01-01
+12057039	Galanta	Galanta		48.19969	17.72792	A	ADM3	SK		07	202	503665		15029		300	Europe/Bratislava	2026-01-01
+12058492	Hlohovec	Hlohovec		48.42548	17.80326	A	ADM3	SK		07	203	507032		21715		300	Europe/Bratislava	2026-01-01
+12056894	Trnava	Trnava		48.38131	17.58799	A	ADM3	SK		07	207	506745		65382		300	Europe/Bratislava	2026-01-01
+12058413	Žilina	Zilina		49.22151	18.75216	A	ADM3	SK		08	511	517402		80978		300	Europe/Bratislava	2026-01-01

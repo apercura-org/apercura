@@ -198,3 +198,12 @@
 # ETL_DK_SCHEDULE_ARGS adds flags. Exit codes: 1 failed, 2 blocked (see docs/data-import.md,
 # "Denmark").
 30 6 * * 6 apercura etl:dk $ETL_DK_SCHEDULE_ARGS
+
+# Slovakia's health facilities and pharmacies (the eVÚC registers of the Banská Bystrica region,
+# CC BY, rebuilt every night, and of the Trnava region, CC BY 4.0, last edited in 2025), every
+# Wednesday at 06:30 UTC, after Slovenia's (one import at a time). Four ArcGIS layers, a few
+# megabytes in all, read one request at a time; each layer's item must still name its open
+# licence. Unchanged layers end the run. ETL_SK_SCHEDULE_ARGS narrows it, e.g. `--sources
+# bbsk-zariadenia,bbsk-lekarne`. Exit codes: 1 failed, 2 blocked, 3 imported without a layer that
+# could not be fetched or read, or whose licence changed (see docs/data-import.md, "Slovakia").
+30 6 * * 3 apercura etl:sk $ETL_SK_SCHEDULE_ARGS

@@ -217,6 +217,8 @@ describe("the checked-in release tasks", () => {
 		expect(index("251-hr-places")).toBeLessThan(index("251-hr-import"));
 		expect(index("273-hr-places")).toBeLessThan(index("273-hr-import"));
 		expect(index("295-dk-open-1")).toBeLessThan(index("295-dk-open-2"));
+		expect(index("296-sk-open-1")).toBeLessThan(index("296-sk-open-2"));
+		expect(index("296-sk-open-2")).toBeLessThan(index("296-sk-open-3"));
 	});
 
 	// A skip is final: a market's first import with `markets` would never run where the market
@@ -233,6 +235,9 @@ describe("the checked-in release tasks", () => {
 			["etl:place-names", "--country", "be"],
 			["etl:places", "--country", "dk"],
 			["etl:dk"],
+			["etl:places", "--country", "sk"],
+			["etl:sk"],
+			["etl:place-names", "--country", "sk"],
 		];
 		const older = ["FR", "AT", "PL", "NO", "FI", "LT", "EE", "IE", "SE", "LV", "CY"];
 		for (const markets of [older, []]) {
@@ -256,6 +261,9 @@ describe("the checked-in release tasks", () => {
 				"247-be-import",
 				"295-dk-open-1",
 				"295-dk-open-2",
+				"296-sk-open-1",
+				"296-sk-open-2",
+				"296-sk-open-3",
 			]) {
 				expect(states.get(id)).toBe("succeeded");
 			}

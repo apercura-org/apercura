@@ -79,13 +79,18 @@ export const GEONAMES_MARKETS: Readonly<Record<string, GeonamesMarket>> = {
 	// locality's second-level code: Kirkenes in Sør-Varanger, Jessheim in Ullensaker, Sandvika in
 	// Bærum.
 	NO: { container: { admin: 2, kind: "commune" } },
+	// A municipality's code (`518263`, the Statistical Office's) is the locality's third-level
+	// code: Podbrezová's parts, the Hungarian names of the south's towns (Dunaszerdahely for
+	// Dunajská Streda, Losonc for Lučenec).
+	SK: { container: { admin: 3, kind: "commune" } },
 };
 
 /** How far a locality may be from the place whose name it bears (its centre). */
 export const NAME_KM = 25;
 
 /**
- * The languages whose names are kept: those of the markets and of Apercura's catalogs, and
+ * The languages whose names are kept: those of the markets and of Apercura’s catalogs (Hungarian
+ * for the south of Slovakia, whose towns have Hungarian names), and
  * Russian, Ukrainian and Belarusian, in which the Baltic cities are often written; plus the names
  * GeoNames gives no language. Codes, links and postal codes (`iata`, `link`, `post`…) are not
  * languages and are never kept.
@@ -110,6 +115,8 @@ export const NAME_LANGUAGES: ReadonlySet<string> = new Set([
 	"nb",
 	"nn",
 	"sl",
+	"sk",
+	"hu",
 	"el",
 	"tr",
 	"se",
