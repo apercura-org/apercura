@@ -531,7 +531,12 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   has none (Latvia's hospitals and GP practices beside its pharmacies); "call
   where a number is given" from one in twenty; otherwise the address and the
   way there (Slovenia, Croatia, Lithuania). The catalogs select on `phone`
-  (`yes`, `no`) and `phones` (`most`, `some`, `other`).
+  (`yes`, `no`) and `phones` (`most`, `some`, `other`). Measured on the live
+  sources (December 2026): Latvia 803 of 1,174 pages, its 293 GP practices
+  without any; Estonia 468 of 1,984 (pharmacies only); Czechia 15,244 of
+  33,193 (594 of 2,528 pharmacies, the others printing a chain's head office);
+  Slovenia, Croatia and Lithuania none, their lists having no phone column.
+  France's Ameli phones count as the pages show them.
 - One JSON-LD `@graph` per page (`src/lib/structured-data.ts`, typed with
   `schema-dts`), with `@id`s made of the canonical URL and a fragment:
   `IndividualPhysician` (doctors), `Dentist`, `Person` with `hasOccupation`

@@ -86,7 +86,7 @@
 		"placeIn": "{kind, select, department {{code, select, 04000 {in het Brussels Hoofdstedelijk Gewest} other {in de provincie {name}}}} other {in {name}}}",
 		"metaTitle": "{count, plural, one {{listing} {place}: # zorgvoorziening · Apercura} other {{listing} {place}: # zorgvoorzieningen · Apercura}}",
 		"metaTitlePage": "{listing} {place}, pagina {page} · Apercura",
-		"metaDescription": "{count, plural, one {# zorgvoorziening onder “{occupation}” {place}: {fees, select, sector {het adres, de telefoon en de tarieven} other {het adres}}, uit de open lijsten van de gewesten.} other {# zorgvoorzieningen onder “{occupation}” {place}: {fees, select, sector {de adressen, telefoonnummers en tarieven} other {de adressen}}, uit de open lijsten van de gewesten.}}",
+		"metaDescription": "{count, plural, one {# zorgvoorziening onder “{occupation}” {place}: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres}}, uit de open lijsten van de gewesten.} other {# zorgvoorzieningen onder “{occupation}” {place}: {fees, select, sector {{phone, select, yes {de adressen, telefoonnummers en tarieven} other {de adressen en tarieven}}} other {de adressen}}, uit de open lijsten van de gewesten.}}",
 		"title": "{listing} {place}",
 		"lead": "{count, plural, one {De open lijsten vermelden # zorgvoorziening van deze soort {place}.} other {De open lijsten vermelden # zorgvoorzieningen van deze soort {place}.}}",
 		"communesHeading": "{listing}: gemeenten {place}",

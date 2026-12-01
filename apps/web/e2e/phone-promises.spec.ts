@@ -31,12 +31,14 @@ test.describe("a market where no page has a phone", () => {
 		expect(await description(page)).not.toMatch(/telefon|skambin/i);
 		await expect(page).toHaveTitle(/, ligoninė,/);
 		await expect(page).not.toHaveTitle(/ligoninės/);
-		await expect(page.locator("main").getByText("Ligoninė", { exact: true }).first()).toBeVisible();
-		await expect(page.locator("main").getByText("Ligoninės", { exact: true })).toHaveCount(0);
+		// The badge under the name; the breadcrumb's link to the listing stays plural.
+		await expect(page.locator("main p", { hasText: /^Ligoninė$/ }).first()).toBeVisible();
+		await expect(page.locator("main p", { hasText: /^Ligoninės$/ })).toHaveCount(0);
 	});
 
 	test("its search says to contact a place, not to call it", async ({ page }) => {
-		await page.goto(`/lt/paieska?quoi=${encodeURIComponent("odontologas")}`);
+		// A name: a kind of care alone leads to its listing, not to the results.
+		await page.goto(`/lt/paieska?quoi=${encodeURIComponent("Pavyzdžio")}`);
 		await expect(page.locator("main")).toContainText("kreipkitės tiesiai į įstaigą");
 		await expect(page.locator("main")).not.toContainText(/skambinkite/i);
 	});
@@ -81,7 +83,8 @@ test.describe("Latvia: pharmacies have phones, hospitals none", () => {
 	test("a hospital's title and badge name its kind in the singular", async ({ page }) => {
 		await page.goto("/lv/iestade/paraugu-regionala-slimnica-s9004");
 		await expect(page).toHaveTitle(/, slimnīca,/);
-		await expect(page.locator("main").getByText("Slimnīcas", { exact: true })).toHaveCount(0);
+		await expect(page.locator("main p", { hasText: /^Slimnīca$/ }).first()).toBeVisible();
+		await expect(page.locator("main p", { hasText: /^Slimnīcas$/ })).toHaveCount(0);
 		expect(await description(page)).not.toMatch(/tālr/i);
 	});
 
@@ -123,9 +126,10 @@ test.describe("the sources' publishers in the page's language", () => {
 		const context = await browser.newContext({ locale: "et-EE" });
 		const page = await context.newPage();
 		await page.goto("/ee/andmed");
-		await expect(
-			page.getByText("GeoNames: asustusüksused ja nende muud nimed", { exact: true }),
-		).toBeVisible();
+		// The dataset's title is a link, whose text also says it opens elsewhere.
+		await expect(page.locator("main")).toContainText(
+			"GeoNames: asustusüksused ja nende muud nimed",
+		);
 		await expect(page.locator("main")).not.toContainText("populated places");
 		await context.close();
 	});

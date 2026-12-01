@@ -39,6 +39,7 @@ describe.skipIf(!url)("getPhoneCoverage (database)", () => {
 			indexable?: boolean;
 			practiceKind?: string;
 			hidden?: boolean;
+			ameliPhone?: string;
 			profile?: { showPhone: boolean; published: boolean };
 		} = {},
 	) => {
@@ -59,9 +60,10 @@ describe.skipIf(!url)("getPhoneCoverage (database)", () => {
 			RETURNING id
 		`;
 		await sql`
-			INSERT INTO directory.activities (practitioner_id, site_id, source, source_key, practice_kind, hidden)
-			VALUES (${person?.id as number}, ${site?.id as number}, 'test', ${key},
-				${options.practiceKind ?? "office"}, ${options.hidden ?? false})
+			INSERT INTO directory.activities (
+				practitioner_id, site_id, source, source_key, practice_kind, hidden, ameli_phone
+			) VALUES (${person?.id as number}, ${site?.id as number}, 'test', ${key},
+				${options.practiceKind ?? "office"}, ${options.hidden ?? false}, ${options.ameliPhone ?? null})
 		`;
 		if (options.profile) {
 			await sql`
@@ -95,6 +97,10 @@ describe.skipIf(!url)("getPhoneCoverage (database)", () => {
 		await page("LV", "slimnicas", "+37167000005", {
 			profile: { showPhone: false, published: false },
 		});
+		// France: the Ameli phone the page shows where the register gives none (0045).
+		await page("FR", "kinesitherapeute", "+33100000000");
+		await page("FR", "kinesitherapeute", null, { ameliPhone: "+33100000001" });
+		await page("FR", "kinesitherapeute", null);
 	}, 120_000);
 
 	afterAll(async () => {
@@ -120,5 +126,12 @@ describe.skipIf(!url)("getPhoneCoverage (database)", () => {
 		expect(phoneReach(coverage)).toBe("some");
 		expect(phoneReach(coverage.listings.aptiekas ?? { pages: 0, withPhone: 0 })).toBe("most");
 		expect(phoneReach(coverage.listings.slimnicas ?? { pages: 0, withPhone: 0 })).toBe("some");
+	});
+
+	it("counts France's Ameli phones, which the pages show where the register has none", async () => {
+		const { getPhoneCoverage } = await import("./hubs");
+		const coverage = await getPhoneCoverage("FR");
+		expect(coverage.listings.kinesitherapeute).toEqual({ pages: 3, withPhone: 2 });
+		expect(phoneReach(coverage)).toBe("most");
 	});
 });
