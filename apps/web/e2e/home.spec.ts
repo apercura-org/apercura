@@ -73,3 +73,76 @@ for (const path of HOMES) {
 		expect(await axeViolations(page)).toEqual([]);
 	});
 }
+
+/**
+ * The figures read one by one (#318): at a desktop and a phone width, the text of each figure,
+ * its label and its number, stays inside its own column, so no two labels run into each other.
+ * The text's own extent is measured (a range over it), not its box: a word wider than its
+ * column overflows the box without growing it.
+ */
+const FIGURE_WIDTHS = [
+	{ width: 1280, height: 800 },
+	{ width: 390, height: 844 },
+];
+
+for (const path of HOMES) {
+	test(`${path} prints its figures without overlapping labels`, async ({ page }) => {
+		await page.goto(path);
+		const figures = page.locator('section[aria-labelledby="registry-heading"] dl > div');
+		for (const size of FIGURE_WIDTHS) {
+			await page.setViewportSize(size);
+			await expect(figures.first()).toBeVisible();
+			const boxes = await figures.evaluateAll((facts) =>
+				facts.map((fact) => {
+					const extent = (node: Element) => {
+						const range = document.createRange();
+						range.selectNodeContents(node);
+						const { left, right, top, bottom } = range.getBoundingClientRect();
+						return { left, right, top, bottom };
+					};
+					const { left, right } = fact.getBoundingClientRect();
+					const label = fact.querySelector("dt");
+					const value = fact.querySelector("dd");
+					return {
+						name: label?.textContent ?? "",
+						column: { left, right },
+						label: label ? extent(label) : null,
+						value: value ? extent(value) : null,
+					};
+				}),
+			);
+			const at = `${path} at ${size.width} px`;
+			// Half a pixel of slack for subpixel layout.
+			const slack = 0.5;
+			const labels = boxes.flatMap((box) => (box.label ? [{ name: box.name, ...box.label }] : []));
+			expect(labels, `${at}: every figure has a label`).toHaveLength(boxes.length);
+			for (const [index, a] of labels.entries()) {
+				for (const b of labels.slice(index + 1)) {
+					const overlap =
+						a.left < b.right - slack &&
+						b.left < a.right - slack &&
+						a.top < b.bottom - slack &&
+						b.top < a.bottom - slack;
+					expect(overlap, `${at}: the label "${a.name}" overlaps "${b.name}"`).toBe(false);
+				}
+			}
+			for (const box of boxes) {
+				for (const [part, extent] of [
+					["label", box.label],
+					["number", box.value],
+				] as const) {
+					expect(extent, `${at}: "${box.name}" has a ${part}`).not.toBeNull();
+					if (!extent) continue;
+					expect(
+						extent.left,
+						`${at}: the ${part} of "${box.name}" starts in its column`,
+					).toBeGreaterThanOrEqual(box.column.left - slack);
+					expect(
+						extent.right,
+						`${at}: the ${part} of "${box.name}" ends in its column`,
+					).toBeLessThanOrEqual(box.column.right + slack);
+				}
+			}
+		}
+	});
+}

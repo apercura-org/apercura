@@ -19,11 +19,18 @@ const isEmpty = (value: ReactNode) =>
 	value === false ||
 	(typeof value === "string" && value.trim() === "");
 
-/** One fact of a `FactList`: its label over its value, a `<dt>` and its `<dd>`. */
+/**
+ * One fact of a `FactList`: its label over its value, a `<dt>` and its `<dd>`. A label wider than
+ * its column (a German, Finnish or Lithuanian compound in a narrow figure) breaks at a hyphen in
+ * the page's language, else anywhere, and never runs into the next fact. Only long words are
+ * hyphenated (ten letters, four on each side): a short one moves to the next line whole.
+ */
 export function Fact({ label, value }: FactProps) {
 	return (
 		<div className="flex min-w-0 flex-col gap-1">
-			<dt className="text-body text-ink-muted">{label}</dt>
+			<dt className="text-body text-ink-muted hyphens-auto [hyphenate-limit-chars:10_4_4] [overflow-wrap:break-word]">
+				{label}
+			</dt>
 			<dd className="text-body text-ink [overflow-wrap:break-word]">{value}</dd>
 		</div>
 	);
