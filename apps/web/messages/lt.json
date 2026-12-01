@@ -273,6 +273,7 @@
 			"access": "Patekimas"
 		},
 		"sitesHeading": "Adresas",
+		"otherSites": "{count, plural, one {# kita vieta} few {# kitos vietos} many {# kitos vietos} other {# kitų vietų}}",
 		"directions": "Maršrutas",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

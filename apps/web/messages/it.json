@@ -344,6 +344,7 @@
 			"access": "Accesso"
 		},
 		"sitesHeading": "Sedi di esercizio",
+		"otherSites": "{count, plural, one {# altra sede} many {# di altre sedi} other {# altre sedi}}",
 		"directions": "Indicazioni stradali",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

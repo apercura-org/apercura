@@ -2948,6 +2948,27 @@ SP ZOZ, a budget unit, a research institute or a company at least 51% public)
 and, for an operator that is not a natural person, the entity's name
 (`podmiot`).
 
+Each place of care is listed by its **own** cells, not by the establishment's
+(issue #283): `classifyPlSite` reads the cells at its address, else those of the
+units there. A laboratory network whose one GP clinic made it a GP clinic lists
+its GP clinic among the GP clinics and its collection points among the
+laboratories; a hospital's clinic in another town is listed as a clinic there; a
+place whose only cells are emergency or transport teams, school nurses or blood
+banks (an ambulance base) is a `non_clinical` activity, neither shown nor listed.
+The import writes the listing on the activity (`activities.listing_slug`), which
+`refresh_landing_pages()` reads before the page's own (migration 0047). An
+outpatient establishment's page takes the kind most of its places are
+(`plEstablishmentKindOfSites`), its own on a tie; a hospital or other inpatient
+establishment keeps its own. Because a page can be listed under several kinds in
+one place, the hubs, the directory and the homes' tiles count from
+`directory.place_counts` (distinct pages per place and per market), never from
+the sum of a place's listings.
+
+A page shows its first 20 places of care in full (`PLACES_SHOWN`, every market)
+and sums up the others by region (by department where a market has no regional
+listings) and listing, each line a link to that listing: ALAB's 830 collection
+points made a 3.1 MB page.
+
 The search finds an establishment by its operator's name too: the register
 names many hospitals after their entity ("Szpital", Miodowa 14, of "Szpital
 Powiatowy w Zawierciu"; "Uniwersyteckie Lecznictwo Szpitalne" of "Szpital

@@ -273,6 +273,7 @@
 			"access": "Tillgänglighet"
 		},
 		"sitesHeading": "Adress",
+		"otherSites": "{count, plural, one {# annan plats} other {# andra platser}}",
 		"directions": "Vägbeskrivning",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

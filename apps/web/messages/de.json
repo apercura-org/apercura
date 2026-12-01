@@ -344,6 +344,7 @@
 			"access": "Zugang"
 		},
 		"sitesHeading": "Praxisorte",
+		"otherSites": "{count, plural, one {# weiterer Ort} other {# weitere Orte}}",
 		"directions": "Anfahrt",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

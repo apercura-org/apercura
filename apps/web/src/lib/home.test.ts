@@ -29,6 +29,20 @@ describe("homePlaces", () => {
 		]);
 	});
 
+	it("counts a region's own distinct practitioners when it has them (#283)", () => {
+		// A laboratory network with collection points in both powiats counts once in its voivodeship.
+		const places = homePlaces("PL", [
+			{
+				code: "02",
+				name: "dolnośląskie",
+				slug: "dolnoslaskie",
+				practitionerCount: 5,
+				departments: [department(1, "Legnica", 4), department(2, "powiat bolesławiecki", 3)],
+			},
+		]);
+		expect(places).toEqual([{ key: "02", label: "dolnośląskie", slug: "dolnoslaskie", count: 5 }]);
+	});
+
 	it("lists every department elsewhere, in the directory's order", () => {
 		const places = homePlaces("AT", [
 			{

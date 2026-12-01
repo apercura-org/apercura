@@ -310,6 +310,7 @@
 			"access": "Pristup"
 		},
 		"sitesHeading": "Ordinacije",
+		"otherSites": "{count, plural, one {# druga lokacija} few {# druge lokacije} other {# drugih lokacija}}",
 		"directions": "Put do ordinacije",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

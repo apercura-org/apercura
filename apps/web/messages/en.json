@@ -344,6 +344,7 @@
 			"access": "Access"
 		},
 		"sitesHeading": "Places of practice",
+		"otherSites": "{count, plural, one {# other place} other {# other places}}",
 		"directions": "Directions",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

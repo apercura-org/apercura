@@ -11,7 +11,12 @@ import { join } from "node:path";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { writeCzFixtures } from "../fixtures/generate-cz";
-import { PL_FACILITIES, type PlFixtureSet, writePlFixtures } from "../fixtures/generate-pl";
+import {
+	PL_CHAIN_POINTS,
+	PL_FACILITIES,
+	type PlFixtureSet,
+	writePlFixtures,
+} from "../fixtures/generate-pl";
 import { buildCzOptions, buildPlOptions } from "../src/config";
 import { runCz } from "../src/run-cz";
 import { runPl } from "../src/run-pl";
@@ -139,13 +144,14 @@ describe.skipIf(!url)("etl:pl on synthetic fixtures, next to Czechia", () => {
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.establishments).toBe(1_016);
+		expect(totals.establishments).toBe(1_017);
 		expect(totals.byProfession).toMatchObject({
 			PL_HOSPITAL: 2,
 			PL_PRIMARY_CARE: 4,
 			PL_SPECIALIST: 2,
 			PL_HOSPICE: 2,
-			PL_DIAGNOSTICS: 4,
+			// The laboratory network with one GP clinic (900020) is a laboratory (issue #283).
+			PL_DIAGNOSTICS: 5,
 			PL_DENTAL: 1_002,
 		});
 		expect(outcome.stats.producedAt).toBe("2026-11-27");
@@ -187,6 +193,8 @@ describe.skipIf(!url)("etl:pl on synthetic fixtures, next to Czechia", () => {
 		`;
 		expect(facts).toEqual([
 			{ source: "forma", code: "PUBLIC", label: null },
+			{ source: "komorka", code: "1100", label: "Poradnia kardiologiczna" },
+			{ source: "komorka", code: "3112", label: "Zespół ratownictwa medycznego podstawowy" },
 			{ source: "komorka", code: "4000", label: "Oddział chorób wewnętrznych" },
 			{ source: "komorka", code: "4500", label: "Oddział chirurgiczny ogólny" },
 			{ source: "komorka", code: "4902", label: "Szpitalny oddział ratunkowy" },
@@ -224,7 +232,13 @@ describe.skipIf(!url)("etl:pl on synthetic fixtures, next to Czechia", () => {
 
 	it("places sites in their gmina by TERYT code, cities' parts in the city", async () => {
 		expect(await sitesOf("900001")).toMatchObject([
+			{
+				place: "Skawina",
+				code: "1206113",
+				name: "Szpital Przykładowy - Dział Ratownictwa Medycznego",
+			},
 			{ place: "Warszawa", code: "1465011", precision: "city", phone: "+48221234567" },
+			{ place: "Legnica", code: "0262011", name: "Szpital Przykładowy - Poradnia Kardiologiczna" },
 		]);
 		expect(await sitesOf("900003")).toMatchObject([{ place: "Skawina", code: "1206113" }]);
 		const clinic = await sitesOf("900004");
@@ -246,6 +260,91 @@ describe.skipIf(!url)("etl:pl on synthetic fixtures, next to Czechia", () => {
 		expect(await count("directory.search_docs WHERE country = 'PL'")).toBe(
 			await count("directory.practitioners WHERE country = 'PL' AND status = 'active'"),
 		);
+	});
+
+	it("lists each place by its own cells, and counts a page once in a place (issue #283)", async () => {
+		// The hospital's wards in Warsaw, its cardiology clinic in Legnica, and its ambulance base in
+		// Skawina, which no listing shows.
+		expect((await listing("szpitale", "commune", "1465011"))?.n).toBe(1);
+		expect(await listing("szpitale", "commune", "0262011")).toBeUndefined();
+		expect(await listing("szpitale", "commune", "1206113")).toBeUndefined();
+		expect((await listing("poradnie-kardiologiczne", "commune", "0262011"))?.n).toBe(1);
+		const kinds = await sql<{ city: string; kind: string; listing: string | null }[]>`
+			SELECT pl.name AS city, a.practice_kind AS kind, a.listing_slug AS listing
+			FROM directory.practitioners p
+			JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+			JOIN directory.sites s ON s.id = a.site_id
+			JOIN directory.places pl ON pl.id = s.place_id
+			WHERE p.country = 'PL' AND p.national_id = '900001'
+			ORDER BY pl.name
+		`;
+		expect(kinds).toEqual([
+			{ city: "Legnica", kind: "office", listing: "poradnie-kardiologiczne" },
+			{ city: "Skawina", kind: "non_clinical", listing: null },
+			{ city: "Warszawa", kind: "office", listing: "szpitale" },
+		]);
+		// The laboratory network: a laboratory, its GP clinic among the GP clinics in Kraków, its
+		// collection points among the laboratories only.
+		expect(await establishment("900020")).toMatchObject({
+			profession_code: "PL_DIAGNOSTICS",
+			listing_slug: "diagnostyka",
+		});
+		const listed = await sql<{ listing: string; n: number }[]>`
+			SELECT coalesce(a.listing_slug, p.listing_slug) AS listing, count(*)::integer AS n
+			FROM directory.practitioners p
+			JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+			WHERE p.country = 'PL' AND p.national_id = '900020'
+			GROUP BY 1 ORDER BY 1
+		`;
+		expect(listed).toEqual([
+			{ listing: "diagnostyka", n: PL_CHAIN_POINTS },
+			{ listing: "przychodnie-poz", n: 1 },
+		]);
+		expect((await listing("przychodnie-poz", "commune", "1261011"))?.n).toBe(1);
+		expect((await listing("diagnostyka", "commune", "0262011"))?.n).toBe(1);
+		// Kraków: the network once, though it is listed there as a GP clinic and as a laboratory.
+		const [krakow] = await sql<{ place: number; listings: number }[]>`
+			SELECT pc.practitioner_count AS place,
+				(SELECT sum(lp.practitioner_count)::integer FROM directory.landing_pages lp
+					WHERE lp.place_id = pl.id) AS listings
+			FROM directory.place_counts pc
+			JOIN directory.places pl ON pl.id = pc.place_id
+			WHERE pl.country = 'PL' AND pl.kind = 'commune' AND pl.code = '1261011'
+		`;
+		expect(krakow?.listings).toBe((krakow?.place ?? 0) + 1);
+		// The market: each page once, whatever its places and listings.
+		const [market] = await sql<{ n: number; listings: number }[]>`
+			SELECT pc.practitioner_count AS n,
+				(SELECT sum(practitioner_count)::integer FROM directory.landing_pages
+					WHERE country = 'PL' AND place_id IS NULL) AS listings
+			FROM directory.place_counts pc WHERE pc.key = 'pl' AND pc.place_id IS NULL
+		`;
+		expect(market?.n).toBe(
+			await count(
+				`directory.practitioners p WHERE p.country = 'PL' AND p.indexable
+				AND p.listing_slug IS NOT NULL AND EXISTS (
+					SELECT 1 FROM directory.activities a JOIN directory.sites s ON s.id = a.site_id
+					WHERE a.practitioner_id = p.id AND a.removed_at IS NULL AND NOT a.hidden
+						AND a.practice_kind = 'office' AND s.place_id IS NOT NULL)`,
+			),
+		);
+		expect(market?.listings).toBeGreaterThan(market?.n ?? 0);
+		// Czechia, whose pages each have one listing: every count is its listings' sum, as before
+		// (migration 0045 keeps every other market's listings and counts).
+		const czech = await sql<{ key: string; n: number; listings: number }[]>`
+			SELECT pc.key, pc.practitioner_count AS n,
+				(SELECT sum(lp.practitioner_count)::integer FROM directory.landing_pages lp
+					WHERE lp.country = 'CZ' AND coalesce(lp.place_id, 0) = coalesce(pc.place_id, 0))
+					AS listings
+			FROM directory.place_counts pc WHERE pc.country = 'CZ'
+		`;
+		expect(czech.length).toBeGreaterThan(5);
+		expect(czech.filter((row) => row.n !== row.listings)).toEqual([]);
+		expect(
+			await count(
+				"directory.landing_pages lp WHERE lp.country = 'CZ' AND lp.place_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM directory.place_counts pc WHERE pc.place_id = lp.place_id)",
+			),
+		).toBe(0);
 	});
 
 	it("files a GP clinic with a home hospice team as a GP clinic (issue #224)", async () => {

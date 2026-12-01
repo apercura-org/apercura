@@ -273,6 +273,7 @@
 			"access": "Dostop"
 		},
 		"sitesHeading": "Ambulante",
+		"otherSites": "{count, plural, one {# druga lokacija} two {# drugi lokaciji} few {# druge lokacije} other {# drugih lokacij}}",
 		"directions": "Pot do ambulante",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

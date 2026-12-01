@@ -269,6 +269,7 @@
 			"access": "Πρόσβαση"
 		},
 		"sitesHeading": "Διεύθυνση",
+		"otherSites": "{count, plural, one {# ακόμη τοποθεσία} other {# ακόμη τοποθεσίες}}",
 		"directions": "Οδηγίες διαδρομής",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

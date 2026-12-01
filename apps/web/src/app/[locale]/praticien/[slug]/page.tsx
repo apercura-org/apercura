@@ -15,8 +15,9 @@ import { PractitionerHeader, ProvenanceNote } from "@apercura/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { JsonLd } from "~/components/json-ld";
+import { LinkColumns } from "~/components/link-columns";
 import { FeesSection, PracticalSection, PresentationSection } from "~/components/owner-sections";
 import { PageFrame } from "~/components/page-frame";
 import { LinkRows } from "~/components/practitioner/link-rows";
@@ -38,7 +39,13 @@ import { listsPractices } from "~/lib/markets";
 import { ownerContentOf } from "~/lib/owner-content";
 import { isDepartmentCity } from "~/lib/places";
 import { displayId, identityOf, parsePractitionerKey } from "~/lib/practitioner-key";
-import { actionPlan, localityOf, marketLabel, siteViews } from "~/lib/practitioner-view";
+import {
+	actionPlan,
+	localityOf,
+	marketLabel,
+	PLACES_SHOWN,
+	siteViews,
+} from "~/lib/practitioner-view";
 import { rhythm, sectionTitle } from "~/lib/rhythm";
 import {
 	CONTENT_LANGUAGES,
@@ -234,6 +241,27 @@ export default async function PractitionerPage({ params }: Props) {
 				: site,
 		);
 	const plan = actionPlan(sites);
+	// The first places in full; the others summed up by region and listing (`otherPlaces`).
+	const shown = sites.slice(0, PLACES_SHOWN);
+	const format = await getFormatter({ locale });
+	const otherPlaces = page.otherPlaces.map((group) => ({
+		key: `${group.placeId}:${group.listingSlug ?? ""}`,
+		label: [group.listingSlug ? labels.listing(group.listingSlug) : null, group.placeName]
+			.filter(Boolean)
+			.join(", "),
+		// The listing they are in there, else the place's directory.
+		href: getPathname({
+			href:
+				group.listed && group.listingSlug
+					? {
+							pathname: "/[specialite]/[dept]/[[...rest]]",
+							params: { specialite: group.listingSlug, dept: group.placeSlug, rest: undefined },
+						}
+					: { pathname: "/annuaire/[dept]", params: { dept: group.placeSlug } },
+			locale,
+		}),
+		count: group.siteCount,
+	}));
 	const claimed = payload.claimStatus === "claimed";
 	// The stamp's ink: outlined while unclaimed, hatched while a claim is checked, solid once verified.
 	const status = claimed ? "verified" : payload.claimStatus === "pending" ? "claimed" : "unclaimed";
@@ -362,7 +390,7 @@ export default async function PractitionerPage({ params }: Props) {
 						languages: content.languages,
 						photoUrl: content.photoUrl,
 						website: content.website,
-						places: sites.map((site) => ({
+						places: shown.map((site) => ({
 							siteId: site.site.id,
 							practiceKind: site.practiceKind,
 							// As printed on the place's card: a LocalBusiness needs a name.
@@ -428,7 +456,7 @@ export default async function PractitionerPage({ params }: Props) {
 							<h2 id="sites-heading" className={sectionTitle}>
 								{institution ? t("croatianFacts.sitesHeading") : tP("sitesHeading")}
 							</h2>
-							{sites.map((site, index) => (
+							{shown.map((site, index) => (
 								<PlaceCard
 									key={site.site.id}
 									site={site}
@@ -446,6 +474,18 @@ export default async function PractitionerPage({ params }: Props) {
 									}
 								/>
 							))}
+							{otherPlaces.length > 0 ? (
+								<div className={rhythm.group}>
+									<h3 id="other-sites-heading" className="type-subtitle text-ink">
+										{tP("otherSites", { count: sites.length - shown.length })}
+									</h3>
+									<LinkColumns
+										items={otherPlaces}
+										count={(value) => format.number(value)}
+										columns={3}
+									/>
+								</div>
+							) : null}
 						</section>
 						<ProfessionSection
 							page={page}

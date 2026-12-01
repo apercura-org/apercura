@@ -218,6 +218,12 @@ test("a market's small import refreshes its home, directory index and hubs", asy
 			UPDATE directory.landing_pages SET practitioner_count = practitioner_count + ${by}
 			WHERE key = ANY (${keys}::text[])
 		`;
+		// The counts the listing refresh rebuilds with them (`place_counts`, #283): the directory
+		// index's total and the province's line read these.
+		await sql`
+			UPDATE directory.place_counts SET practitioner_count = practitioner_count + ${by}
+			WHERE key = ANY (${["nl", String(province.id)]}::text[])
+		`;
 		await sql`
 			INSERT INTO directory.invalidation_outbox (tag)
 			SELECT 'listing:' || unnest(${keys}::text[])

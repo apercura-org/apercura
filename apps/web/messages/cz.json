@@ -273,6 +273,7 @@
 			"access": "Přístup"
 		},
 		"sitesHeading": "Adresa",
+		"otherSites": "{count, plural, one {# další místo} few {# další místa} many {# dalšího místa} other {# dalších míst}}",
 		"directions": "Navigace",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

@@ -11,8 +11,10 @@ import type { PlaceRef } from "./types";
 
 /*
  * Place hubs (`/annuaire`, `/annuaire/{dept}`, `/annuaire/{dept}/{commune}`).
- * Every practitioner has exactly one listing slug, so summing the
- * `landing_pages` counts of a place gives its number of distinct practitioners.
+ * A place's (and a market's) number of distinct practitioners is its `place_counts` row, kept
+ * with the listings by `directory.refresh_landing_pages`: a Polish establishment is listed under
+ * the kind of each of its places, so the sum of a place's listing counts would count it once per
+ * kind it has there (#283).
  */
 
 export type ListingCount = { listingSlug: string; practitionerCount: number; indexable: boolean };
@@ -22,6 +24,12 @@ export type RegionGroup = {
 	name: string;
 	/** Slug of the region, where it has pages of its own (the UK), else empty. */
 	slug: string;
+	/**
+	 * Distinct practitioners with a place in the region, where it has pages of its own (else 0):
+	 * not the sum of its departments, which counts a practitioner with places in several of them
+	 * once in each (a laboratory network's collection points across a voivodeship, #283).
+	 */
+	practitionerCount: number;
 	departments: PlaceCount[];
 };
 
@@ -29,9 +37,10 @@ export type DirectoryIndex = {
 	available: boolean;
 	regions: RegionGroup[];
 	/**
-	 * Distinct practitioners of the market: the sum of its country-wide listing pages. Not the
-	 * sum of the departments, which counts a practitioner with places in several of them once in
-	 * each (an Estonian provider with sites in four municipalities).
+	 * Distinct practitioners of the market (its `place_counts` row). Not the sum of the
+	 * departments, which counts a practitioner with places in several of them once in each (an
+	 * Estonian provider with sites in four municipalities), nor of its country-wide listings,
+	 * which counts a Polish establishment once per kind of its places (#283).
 	 */
 	total: number;
 };
@@ -56,23 +65,28 @@ export async function getDirectoryIndex(country = "FR"): Promise<DirectoryIndex>
 	cacheLife("weeks");
 	const sql = getSql();
 	const [totals] = await sql<{ total: number }[]>`
-		SELECT coalesce(sum(practitioner_count), 0)::integer AS total
-		FROM directory.landing_pages
+		SELECT coalesce(max(practitioner_count), 0)::integer AS total
+		FROM directory.place_counts
 		WHERE place_id IS NULL AND country = ${country}
 	`;
 	const rows = await sql<
-		(PlaceCount & { regionCode: string; regionName: string; regionSlug: string })[]
+		(PlaceCount & {
+			regionCode: string;
+			regionName: string;
+			regionSlug: string;
+			regionCount: number;
+		})[]
 	>`
 		SELECT d.id, d.kind, d.code, d.name, d.slug, d.department_code AS "departmentCode",
-			sum(lp.practitioner_count)::integer AS "practitionerCount",
+			pc.practitioner_count AS "practitionerCount",
 			coalesce(r.code, '') AS "regionCode", coalesce(r.name, '') AS "regionName",
-			coalesce(r.slug, '') AS "regionSlug"
-		FROM directory.landing_pages lp
-		JOIN directory.places d ON d.id = lp.place_id AND d.kind = 'department'
+			coalesce(r.slug, '') AS "regionSlug", coalesce(rc.practitioner_count, 0) AS "regionCount"
+		FROM directory.place_counts pc
+		JOIN directory.places d ON d.id = pc.place_id AND d.kind = 'department'
 			AND d.country = ${country}
 		LEFT JOIN directory.places r ON r.country = d.country AND r.kind = 'region'
 			AND r.code = d.region_code
-		GROUP BY d.id, r.code, r.name, r.slug
+		LEFT JOIN directory.place_counts rc ON rc.place_id = r.id
 		-- UK authorities, Czech districts, Spanish and Italian provinces, German Kreise, Swiss
 		-- districts, Estonian and Lithuanian municipalities by name (their ONS, NUTS, INE, ISTAT, AGS,
 		-- BFS, EHAK and Address Register codes are no order a reader knows); Polish powiats by name, the
@@ -82,13 +96,15 @@ export async function getDirectoryIndex(country = "FR"): Promise<DirectoryIndex>
 				WHEN d.country IN ('GB', 'CZ', 'ES', 'IT', 'DE', 'CH', 'EE', 'NO', 'IE', 'FI', 'LT', 'SI', 'CY', 'LV', 'SE', 'HR') THEN d.name ELSE d.code END
 	`;
 	const regions: RegionGroup[] = [];
-	for (const { regionCode, regionName, regionSlug, ...department } of rows) {
+	for (const { regionCode, regionName, regionSlug, regionCount, ...department } of rows) {
 		let region = regions.at(-1);
 		if (!region || region.code !== regionCode) {
+			const listed = REGION_LISTING_MARKETS.has(country);
 			region = {
 				code: regionCode,
 				name: regionName,
-				slug: REGION_LISTING_MARKETS.has(country) ? regionSlug : "",
+				slug: listed ? regionSlug : "",
+				practitionerCount: listed ? (regionCount ?? 0) : 0,
 				departments: [],
 			};
 			regions.push(region);
@@ -130,42 +146,42 @@ export async function getPlaceHub(
 		WHERE place_id = ${place.id}
 		ORDER BY practitioner_count DESC, listing_slug
 	`;
-	const total = listings.reduce((sum, listing) => sum + listing.practitionerCount, 0);
+	const [counted] = await sql<{ total: number }[]>`
+		SELECT practitioner_count AS total FROM directory.place_counts WHERE place_id = ${place.id}
+	`;
+	const total = counted?.total ?? 0;
 
 	const places =
 		place.kind === "region"
 			? // A UK region: its local authorities.
 				await sql<PlaceCount[]>`
 					SELECT p.id, p.kind, p.code, p.name, p.slug, p.department_code AS "departmentCode",
-						sum(lp.practitioner_count)::integer AS "practitionerCount"
-					FROM directory.landing_pages lp
-					JOIN directory.places p ON p.id = lp.place_id AND p.kind = 'department'
+						pc.practitioner_count AS "practitionerCount"
+					FROM directory.place_counts pc
+					JOIN directory.places p ON p.id = pc.place_id AND p.kind = 'department'
 					WHERE p.country = ${country} AND p.region_code = ${place.code}
-					GROUP BY p.id
-					ORDER BY sum(lp.practitioner_count) DESC, p.name, p.id
+					ORDER BY pc.practitioner_count DESC, p.name, p.id
 				`
 			: place.kind === "department"
 				? await sql<PlaceCount[]>`
 					SELECT p.id, p.kind, p.code, p.name, p.slug, p.department_code AS "departmentCode",
-						sum(lp.practitioner_count)::integer AS "practitionerCount"
-					FROM directory.landing_pages lp
-					JOIN directory.places p ON p.id = lp.place_id
+						pc.practitioner_count AS "practitionerCount"
+					FROM directory.place_counts pc
+					JOIN directory.places p ON p.id = pc.place_id
 					LEFT JOIN directory.places parent ON parent.id = p.parent_id
 					WHERE p.country = ${country} AND p.department_code = ${place.code}
 						AND (p.kind = 'commune' OR (p.kind = 'arrondissement'
 							AND NOT (${sql.unsafe(NOT_DEPARTMENT_CITY("parent"))})))
 						AND ${sql.unsafe(NOT_DEPARTMENT_CITY("p"))}
-					GROUP BY p.id
-					ORDER BY sum(lp.practitioner_count) DESC, p.name, p.id
+					ORDER BY pc.practitioner_count DESC, p.name, p.id
 				`
 				: isCity
 					? await sql<PlaceCount[]>`
 						SELECT p.id, p.kind, p.code, p.name, p.slug, p.department_code AS "departmentCode",
-							sum(lp.practitioner_count)::integer AS "practitionerCount"
-						FROM directory.landing_pages lp
-						JOIN directory.places p ON p.id = lp.place_id
+							pc.practitioner_count AS "practitionerCount"
+						FROM directory.place_counts pc
+						JOIN directory.places p ON p.id = pc.place_id
 						WHERE p.parent_id = ${place.id} AND p.kind = 'arrondissement'
-						GROUP BY p.id
 						ORDER BY p.code
 					`
 					: [];

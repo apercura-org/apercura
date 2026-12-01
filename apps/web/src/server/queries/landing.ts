@@ -1,6 +1,7 @@
 import "server-only";
 
 import { LISTING_PAGE_SIZE } from "@apercura/core";
+import type { Sql } from "@apercura/db";
 import { cacheLife, cacheTag } from "next/cache";
 import { NOT_DEPARTMENT_CITY, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
@@ -67,6 +68,22 @@ export type LandingScope = {
 };
 
 /**
+ * Markets whose activities carry a listing of their own (`activities.listing_slug`, which
+ * `directory.refresh_landing_pages` reads first): a Polish establishment's places are listed by
+ * their own kinds, a laboratory network's GP clinic among the GP clinics and its collection points
+ * among the laboratories (#283). Every other market lists an activity under its practitioner's
+ * listing, with the query it always had.
+ */
+const SITE_LISTING_MARKETS: ReadonlySet<string> = new Set(["PL"]);
+
+/** The condition that an activity `a` of practitioner `p` is listed under `listingSlug`. */
+function listedUnder(sql: Sql, country: string, listingSlug: string) {
+	return SITE_LISTING_MARKETS.has(country)
+		? sql`p.listing_slug IS NOT NULL AND coalesce(a.listing_slug, p.listing_slug) = ${listingSlug}`
+		: sql`p.listing_slug = ${listingSlug}`;
+}
+
+/**
  * One page of a listing (`listing slug x place`): the read-model row from
  * `landing_pages` (null when the listing has no practitioner there), its
  * practitioners in alphabetical order, nearby places and establishments.
@@ -112,7 +129,7 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 					JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
 					JOIN area ON area.id = s.place_id
 					JOIN directory.places pl ON pl.id = s.place_id
-					WHERE p.indexable AND p.listing_slug = ${listingSlug} AND p.country = ${country}
+					WHERE p.indexable AND ${listedUnder(sql, country, listingSlug)} AND p.country = ${country}
 					ORDER BY p.id, a.is_primary DESC, a.id
 				)
 				SELECT id, slug, title_code AS "titleCode", civility_code AS "civilityCode",

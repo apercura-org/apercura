@@ -344,6 +344,7 @@
 			"access": "Accès"
 		},
 		"sitesHeading": "Lieux d’exercice",
+		"otherSites": "{count, plural, one {# autre lieu} many {# autres lieux} other {# autres lieux}}",
 		"directions": "Itinéraire",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

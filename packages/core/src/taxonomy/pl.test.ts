@@ -10,6 +10,7 @@ import { allItListingSlugs } from "./it";
 import {
 	allPlListingSlugs,
 	classifyPlEstablishment,
+	classifyPlSite,
 	isPlListingSlug,
 	PL_DENTAL,
 	PL_DIAGNOSTICS,
@@ -25,6 +26,7 @@ import {
 	PL_RESIDENTIAL,
 	PL_SPA,
 	PL_SPECIALIST,
+	plEstablishmentKindOfSites,
 	plListingSlugFor,
 	plProfessionOfListingSlug,
 	plSpecialtyOfCell,
@@ -160,5 +162,73 @@ describe("the Polish taxonomy", () => {
 		expect(plProfessionOfListingSlug("szpitale")).toBe(PL_HOSPITAL);
 		expect(plProfessionOfListingSlug("stomatologia")).toBe(PL_DENTAL);
 		expect(plProfessionOfListingSlug("poradnie-kardiologiczne")).toBeUndefined();
+	});
+});
+
+describe("the kind of a place of a Polish establishment (issue #283)", () => {
+	const kind = (professionCode: string, specialtyCode: string | null = null) => ({
+		professionCode,
+		specialtyCode,
+	});
+	// The cells of a laboratory network, of a hospital and of a care home, all places together.
+	const NETWORK = ["0010", "7100", "7110"];
+	const HOSPITAL = ["1100", "3112", "4000", "4902", "6000"];
+	const CARE_HOME = ["1300", "5000"];
+
+	it("keeps an inpatient establishment's kind where none of its cells is an inpatient one", () => {
+		// A 24-hour rehabilitation centre the register files with outpatient codes only.
+		expect(classifyPlSite("2", ["1300"], ["1300", "7100"])).toEqual(kind(PL_RESIDENTIAL));
+		expect(classifyPlSite("1", ["7100"], ["1100", "7100"])).toEqual(kind(PL_HOSPITAL));
+	});
+
+	it("reads a place from its own cells", () => {
+		// A laboratory network's collection point, and its one GP clinic.
+		expect(classifyPlSite("3", ["7110"], NETWORK)).toEqual(kind(PL_DIAGNOSTICS));
+		expect(classifyPlSite("3", ["0010", "7100"], NETWORK)).toEqual(kind(PL_PRIMARY_CARE));
+		// A hospital's wards are a hospital; its clinic in another town is a clinic.
+		expect(classifyPlSite("1", ["4000", "4902"], HOSPITAL)).toEqual(kind(PL_HOSPITAL));
+		expect(classifyPlSite("1", ["1100"], HOSPITAL)).toEqual(kind(PL_SPECIALIST, "kardiologia"));
+		expect(classifyPlSite("1", ["6000"], HOSPITAL)).toEqual(kind(PL_SPA));
+		// A care home's clinic is a clinic; its ward is a care home.
+		expect(classifyPlSite("2", ["1300"], CARE_HOME)).toEqual(kind(PL_REHABILITATION));
+		expect(classifyPlSite("2", ["5000"], CARE_HOME)).toEqual(kind(PL_LONG_TERM_CARE));
+	});
+
+	it("leaves out a place nobody visits, whatever its establishment", () => {
+		// The ambulance base of the hospital in Elbląg, in Pasłęk.
+		expect(classifyPlSite("1", ["3112"], HOSPITAL)).toMatchObject({ professionCode: null });
+		expect(classifyPlSite("1", ["3112", "9240"], HOSPITAL)).toMatchObject({ professionCode: null });
+		expect(classifyPlSite("3", ["0040"], NETWORK)).toMatchObject({ professionCode: null });
+		expect(classifyPlSite("3", ["8000"], NETWORK)).toMatchObject({ professionCode: null });
+		// An emergency team at the hospital's own address does not make its wards less of one.
+		expect(classifyPlSite("1", ["3112", "4000"], HOSPITAL)).toEqual(kind(PL_HOSPITAL));
+		// No cell read: the establishment's own kind.
+		expect(classifyPlSite("1", [], HOSPITAL)).toEqual(kind(PL_HOSPITAL));
+	});
+
+	it("gives an outpatient establishment the kind most of its places are", () => {
+		const points = Array.from({ length: 830 }, () => kind(PL_DIAGNOSTICS));
+		expect(
+			plEstablishmentKindOfSites("3", kind(PL_PRIMARY_CARE), [kind(PL_PRIMARY_CARE), ...points]),
+		).toEqual(kind(PL_DIAGNOSTICS));
+		// Its own kind among the most frequent: its own. A tie its places do not share: the first
+		// place's, so the page is in one of its listings (a multi-field clinic of two addresses).
+		expect(
+			plEstablishmentKindOfSites("3", kind(PL_SPECIALIST), [
+				kind(PL_SPECIALIST, "kardiologia"),
+				kind(PL_SPECIALIST, "neurologia"),
+			]),
+		).toEqual(kind(PL_SPECIALIST, "kardiologia"));
+		expect(
+			plEstablishmentKindOfSites("3", kind(PL_DENTAL), [kind(PL_DENTAL), kind(PL_DIAGNOSTICS)]),
+		).toEqual(kind(PL_DENTAL));
+		// A hospital with clinics in other towns stays a hospital.
+		expect(
+			plEstablishmentKindOfSites("1", kind(PL_HOSPITAL), [
+				kind(PL_HOSPITAL),
+				kind(PL_SPECIALIST, "kardiologia"),
+				kind(PL_SPECIALIST, "kardiologia"),
+			]),
+		).toEqual(kind(PL_HOSPITAL));
 	});
 });
