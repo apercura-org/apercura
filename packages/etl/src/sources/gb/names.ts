@@ -121,8 +121,10 @@ export function titleCaseGb(value: string | null | undefined): string {
 	let previous = "";
 	return text.replace(/[\p{L}\p{N}']+/gu, (word, offset: number) => {
 		// A name starts the text, a bracket, a line part, or follows a house number (`5 The Green`).
-		const first =
-			index++ === 0 || /[(/,]\s*$/.test(text.slice(0, offset)) || /^\d+[A-Z]?$/i.test(previous);
+		// The two characters before the word only (spaces are single): reading the whole text
+		// before each word was quadratic on a long one.
+		const before = text.slice(Math.max(0, offset - 2), offset);
+		const first = index++ === 0 || /[(/,] ?$/.test(before) || /^\d+[A-Z]?$/i.test(previous);
 		previous = word;
 		return word
 			.split("-")
@@ -208,9 +210,13 @@ export function practiceDisplayName(
 const NAME_WORDS =
 	/\b(SURGERY|SURGERIES|PRACTICE|MEDICAL|HEALTH|HEALTHCARE|CLINIC|CARE|DENTAL|DENTISTS?|DENTISTRY|ORTHODONTICS?|SMILES?|TEETH|TOOTH|PHARMACY|PHARMACIST|PHARMACISTS|CHEMISTS?|DISPENSARY|MEDDYGFA|DEINTYDDFA|FFERYLLFA)\b/i;
 
-/** A line that only names a unit or a floor of a building (`UNIT 2`, `2ND FLOOR`, `UNIT 5 6`). */
+/**
+ * A line that only names a unit or a floor of a building (`UNIT 2`, `2ND FLOOR`, `UNIT 5 6`,
+ * `UNITS 3-4`). Each number after the first follows a separator or a space, so that a run of
+ * digits is read one way only: no backtracking on a long one (CodeQL js/redos).
+ */
 const UNIT_ONLY =
-	/^(?:(?:UNITS?|SUITE|SHOP|KIOSK|BLOCK|FLAT)(?:\s*[-&/,]?\s*\d+[A-Z]?)+|(?:\d+(?:ST|ND|RD|TH)|GROUND|FIRST|SECOND|THIRD|UPPER|LOWER)\s+FLOOR)$/i;
+	/^(?:(?:UNITS?|SUITE|SHOP|KIOSK|BLOCK|FLAT)\s*\d+[A-Z]?(?:(?:\s*[-&/,]\s*|\s+)\d+[A-Z]?)*|(?:\d+(?:ST|ND|RD|TH)|GROUND|FIRST|SECOND|THIRD|UPPER|LOWER)\s+FLOOR)$/i;
 
 /**
  * True when a name is an address rather than a name: it starts with a house number or a unit
@@ -276,8 +282,40 @@ const CHAIN_BRANDS: readonly (readonly [RegExp, string])[] = [
 ];
 
 /** A company's legal form and bracketed qualifiers at the end of its name (`(RETAIL) LTD`, `PLC`). */
-const LEGAL_FORM =
-	/(?:[\s,]+(?:LTD|LIMITED|PLC|LLP|\((?:RETAIL|UK|SCOTLAND|PHARMACISTS|PHARMACIES|CHEMISTS)\))\.?)+$/i;
+const LEGAL_FORMS = [
+	"LTD",
+	"LIMITED",
+	"PLC",
+	"LLP",
+	"(RETAIL)",
+	"(UK)",
+	"(SCOTLAND)",
+	"(PHARMACISTS)",
+	"(PHARMACIES)",
+	"(CHEMISTS)",
+];
+
+const isSeparator = (char: string | undefined) => char === "," || (!!char && /\s/.test(char));
+
+/**
+ * A company's name without the legal forms at its end, each after a space or a comma (`EXAMPLE
+ * (RETAIL) LTD.` -> `EXAMPLE`). Plain string logic, from the end: linear on any input, where a
+ * regular expression repeating `[\s,]+` before each form backtracked (CodeQL js/redos).
+ */
+function stripLegalForm(text: string): string {
+	let end = text.length;
+	for (;;) {
+		const stop = text[end - 1] === "." ? end - 1 : end;
+		const tail = text.slice(Math.max(0, stop - 16), stop).toUpperCase();
+		const form = LEGAL_FORMS.find((candidate) => tail.endsWith(candidate));
+		if (!form) break;
+		let start = stop - form.length;
+		if (!isSeparator(text[start - 1])) break;
+		while (start > 0 && isSeparator(text[start - 1])) start--;
+		end = start;
+	}
+	return text.slice(0, end);
+}
 
 /**
  * Words of a pharmacy's trading name (`KEMNAY PHARMACY`, `M & D GREEN DISPENSING CHEMIST`, `THE
@@ -307,11 +345,9 @@ export function contractorBrand(contractor: string): string {
 	for (const [pattern, brand] of CHAIN_BRANDS) if (pattern.test(upper)) return brand;
 	// A trailing bracket names a holding company or a branch (`NEILSTON PHARMACY LTD (EXAMPLE
 	// HOLDING LTD)`): left out, then the legal form.
-	const bare = text
-		.replace(LEGAL_FORM, "")
-		.replace(/\s*[([{][^()[\]{}]*[)\]}]$/, "")
-		.replace(LEGAL_FORM, "")
-		.trim();
+	const bare = stripLegalForm(
+		stripLegalForm(text).replace(/\s*[([{][^()[\]{}]*[)\]}]$/, ""),
+	).trim();
 	if (!bare || !PHARMACY_WORDS.test(bare) || namesAPerson(bare)) return GENERIC_PHARMACY;
 	return titleCaseGb(bare);
 }

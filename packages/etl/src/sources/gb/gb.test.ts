@@ -93,10 +93,33 @@ describe("UK names", () => {
 		});
 	});
 
+	it("read a long adversarial name in linear time (CodeQL js/redos)", () => {
+		const started = performance.now();
+		for (const text of [
+			`SHOP${"0".repeat(50_000)}!`,
+			`UNIT ${"1 ".repeat(25_000)}!`,
+			`UNIT 1${" - 1".repeat(15_000)}!`,
+			`${"1 ".repeat(25_000)}[`,
+			`${"(".repeat(25_000)}LTD`,
+			`X${", LTD".repeat(10_000)} X`,
+		]) {
+			isAddressName(text);
+			practiceDisplayName(text, [text], "Sampleton", PRACTICE_KIND_NAMES.GB_DENTAL);
+			contractorBrand(text);
+			contractorPharmacyNames([
+				{ contractor: text, lines: [text], localities: [text], town: null },
+			]);
+		}
+		expect(performance.now() - started).toBeLessThan(2_000);
+	});
+
 	it("never name a practice after a bare address: its kind comes first (#286)", () => {
 		expect(isAddressName("27 WEST ROAD")).toBe(true);
 		expect(isAddressName("UNIT 2")).toBe(true);
 		expect(isAddressName("2ND FLOOR")).toBe(true);
+		expect(isAddressName("UNIT 5 6")).toBe(true);
+		expect(isAddressName("UNITS 3-4")).toBe(true);
+		expect(isAddressName("SHOP 2A, 3")).toBe(true);
 		expect(isAddressName("121 PHARMACY")).toBe(false);
 		expect(isAddressName("323 DURHAM ROAD DENTAL PRACTICE")).toBe(false);
 		expect(isAddressName("THE EXAMPLE SURGERY")).toBe(false);
