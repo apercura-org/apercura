@@ -16,7 +16,14 @@
 import { type GbIdScheme, isValidGbSourceId, normalizeGbPostcode, toE164Gb } from "@apercura/core";
 import { GB_DENTAL_PRACTICE, GB_GP_PRACTICE, GB_PHARMACY } from "@apercura/core/taxonomy";
 import { mapColumns } from "../../lib/text";
-import { practiceDisplayName, titleCaseGb } from "./names";
+import {
+	type ContractorPharmacy,
+	contractorPharmacyNames,
+	isAddressName,
+	PRACTICE_KIND_NAMES,
+	practiceDisplayName,
+	titleCaseGb,
+} from "./names";
 import { SECURE_SETTING } from "./ods";
 import {
 	CROWN_DEPENDENCY,
@@ -90,6 +97,7 @@ export function parsePhs(source: PhsSource, data: Buffer | string): ParseResult 
 	const text = typeof data === "string" ? data : decodeText(data);
 	let columns: Record<string, number> | null = null;
 	const seen = new Set<string>();
+	const contractors: (ContractorPharmacy & { row: GbPractice })[] = [];
 	for (const { lineNo, fields } of csvRecords(text)) {
 		if (columns === null) {
 			columns = mapColumns(source, fields, COLUMNS[source] as Record<string, string>);
@@ -110,6 +118,13 @@ export function parsePhs(source: PhsSource, data: Buffer | string): ParseResult 
 			continue;
 		}
 		seen.add(code);
+		// A dispensing GP practice dispenses under its practice code (five digits; a pharmacy's
+		// has four): it is listed once, as the GP practice, which shows that it dispenses.
+		if (source === "phs-pharm" && DISPENSING_PRACTICE_CODE.test(code)) {
+			skip(result, "dispensing GP practice (listed as a GP practice)");
+			result.dispensingPractices = [...(result.dispensingPractices ?? []), code];
+			continue;
+		}
 		const published = get("name");
 		if (SECURE_SETTING.test(published ?? "")) {
 			skip(result, "secure setting (prison, removal centre)");
@@ -146,7 +161,12 @@ export function parsePhs(source: PhsSource, data: Buffer | string): ParseResult 
 			lines = town ? all.slice(0, -1) : all;
 			localities = lines.slice(1);
 		}
-		const { name, minimised } = practiceDisplayName(published, lines, town);
+		const { name, minimised } = practiceDisplayName(
+			published,
+			lines,
+			town,
+			PRACTICE_KIND_NAMES[list.professionCode],
+		);
 		if (minimised) result.minimised++;
 		const council = source === "phs-dent" ? get("council") : null;
 		const row: GbPractice = {
@@ -169,10 +189,25 @@ export function parsePhs(source: PhsSource, data: Buffer | string): ParseResult 
 			main: true,
 		};
 		result.rows.push(row);
+		if (source === "phs-pharm" && published && !minimised && !isAddressName(published)) {
+			contractors.push({ row, contractor: published, lines, localities, town });
+		}
 	}
 	if (columns === null) throw new Error(`${source}: empty file`);
+	// The dispenser list names each pharmacy after its contractor company ("BOOTS UK LTD" 170
+	// times): each is named after its trading name and the place that tells it apart, from each
+	// other and from the pharmacies named by their address (`Pharmacy, 9 High Street`).
+	const named = new Set(contractors.map((entry) => entry.row));
+	const reserved = result.rows.filter((row) => !named.has(row)).map((row) => row.name);
+	contractorPharmacyNames(contractors, reserved).forEach((name, index) => {
+		const entry = contractors[index];
+		if (entry && name) entry.row.name = name;
+	});
 	return result;
 }
+
+/** A GP practice's code in the dispenser list (five digits; a pharmacy's has four). */
+const DISPENSING_PRACTICE_CODE = /^\d{5}$/;
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 

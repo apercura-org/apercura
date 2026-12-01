@@ -15,6 +15,7 @@ import { ieFacilitySlug } from "@apercura/core";
 import { ieListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
 import type { IeCombined, LocatedIeFacility } from "./sources/ie/combine";
+import { IE_HSE_OVERRIDES, type IeOverride } from "./sources/ie/overrides";
 import { IE_SOURCES, type IeSourceId } from "./sources/ie/types";
 
 export type IePerson = {
@@ -468,4 +469,56 @@ export async function markIeMissing(tx: TransactionSql, sources: readonly IeSour
 		removed: removed.count,
 		claimedNeedingReview: review?.count ?? 0,
 	};
+}
+
+/**
+ * The override list's corrections (`IE_HSE_OVERRIDES`) on the stored pages of the HSE layers
+ * the run did not read (a layer read has them applied to its rows already): a removed facility's
+ * page is removed (an owner-claimed one is kept), a renamed one takes its new name, a moved one
+ * its new address and point (address precision). Idempotent: a page already corrected is left
+ * as it is. Returns the sites it changed, whose cache tags must be expired.
+ */
+export async function applyIeOverridesToPages(
+	tx: TransactionSql,
+	loaded: readonly IeSourceId[],
+	overrides: readonly IeOverride[] = IE_HSE_OVERRIDES,
+) {
+	const pending = overrides.filter((entry) => !loaded.includes(entry.source));
+	let removed = 0;
+	let renamed = 0;
+	const siteIds: number[] = [];
+	for (const entry of pending) {
+		if (entry.action === "remove") {
+			const rows = await tx`
+				UPDATE directory.practitioners SET status = 'removed', removed_at = now(),
+					indexable = false, updated_at = now()
+				WHERE country = 'IE' AND id_scheme = ${entry.idScheme} AND national_id = ${entry.nationalId}
+					AND status = 'active' AND claim_status = 'unclaimed'
+			`;
+			removed += rows.count;
+			continue;
+		}
+		const rows = await tx`
+			UPDATE directory.practitioners SET last_name = ${entry.name}, last_name_source = ${entry.name},
+				source_hash = NULL, updated_at = now()
+			WHERE country = 'IE' AND id_scheme = ${entry.idScheme} AND national_id = ${entry.nationalId}
+				AND last_name IS DISTINCT FROM ${entry.name}
+		`;
+		renamed += rows.count;
+		const moved = entry.moved;
+		if (!moved) continue;
+		const sites = await tx<{ id: number }[]>`
+			UPDATE directory.sites SET address_line = ${moved.street}, postcode = ${moved.eircode},
+				location = ST_SetSRID(ST_MakePoint(${moved.longitude}, ${moved.latitude}), 4326)::geography,
+				geo_precision = 'address', geo_source = 'source', source_hash = NULL,
+				address_hash = md5(concat_ws('|', ${moved.street}::text, ${moved.eircode}::text,
+					${moved.latitude}::text, ${moved.longitude}::text)),
+				updated_at = now()
+			WHERE source = ${IE_SOURCES[entry.source].registry} AND source_key = ${entry.nationalId}
+				AND (address_line IS DISTINCT FROM ${moved.street} OR postcode IS DISTINCT FROM ${moved.eircode})
+			RETURNING id
+		`;
+		siteIds.push(...sites.map((site) => site.id));
+	}
+	return { removed, renamed, moved: siteIds.length, siteIds };
 }

@@ -1,11 +1,11 @@
 {
 	"Metadata": {
-		"description": "The open directory of NHS GP practices and dental practices in the United Kingdom, and of pharmacies in England, Scotland and Wales, from NHS open data.",
-		"proDescription": "A factual page for every NHS GP and dental practice in the UK, and every pharmacy in England, Scotland and Wales. Claim your practice's page for free.",
+		"description": "The open directory of NHS GP practices and of dental practices in the United Kingdom, and of pharmacies in England, Scotland and Wales, from NHS open data.",
+		"proDescription": "A factual page for every NHS GP practice and every dental practice in the UK, and every pharmacy in England, Scotland and Wales. Claim your practice's page for free.",
 		"homeTitle": "Apercura · GP practices, dentists and pharmacies in the UK"
 	},
 	"Site": {
-		"runningHead": "Open directory of NHS practices in the United Kingdom",
+		"runningHead": "Open directory of practices in the United Kingdom",
 		"navPro": "For practices",
 		"footer": {
 			"free": "Free for practices and patients."
@@ -39,7 +39,7 @@
 	},
 	"HomePage": {
 		"title": "Find a GP practice, dentist or pharmacy in the UK",
-		"hook": "Every NHS GP practice and dental practice in England, Scotland, Wales and Northern Ireland already has a page, as does every pharmacy in England, Scotland and Wales.",
+		"hook": "Every NHS GP practice, and every dental practice the NHS lists, in England, Scotland, Wales and Northern Ireland already has a page, as does every pharmacy in England, Scotland and Wales.",
 		"pillars": {
 			"free": {
 				"description": "Free for practices and patients, with no subscription and no commission."
@@ -53,7 +53,7 @@
 			"heading": "Do you run a GP practice, dental practice or pharmacy?",
 			"body": "Your practice's page already exists. Claiming it is free."
 		},
-		"tagline": "The open directory of NHS GP practices, dental practices and pharmacies in the UK.",
+		"tagline": "The open directory of GP practices, dental practices and pharmacies in the UK, from NHS open data.",
 		"market": {
 			"listingsHeading": "By type of practice",
 			"placesHeading": "By region and nation"
@@ -85,9 +85,9 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {address, phone and fees} other {address, phone and NHS details}}, from NHS open data.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {address, phone and fees} other {address, phone and NHS details}}, from NHS open data.",
-		"unknownProfession": "NHS practice",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {address, phone and fees} other {address, phone and practice details}}, from NHS open data.",
+		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {address, phone and fees} other {address, phone and practice details}}, from NHS open data.",
+		"unknownProfession": "Practice",
 		"professionHeading": "Practice",
 		"unnamedPlace": "Branch surgery",
 		"asideLabel": "About this page",
@@ -107,7 +107,7 @@
 	"Listing": {
 		"count": "{count, plural, one {# practice} other {# practices}}",
 		"metaTitle": "{count, plural, one {{listing} in {place}: # practice · Apercura} other {{listing} in {place}: # practices · Apercura}}",
-		"metaDescription": "{count, plural, one {# NHS practice listed as {occupation} in {place}: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.} other {# NHS practices listed as {occupation} in {place}: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.}}",
+		"metaDescription": "{count, plural, one {# practice listed as {occupation} in {place}: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.} other {# practices listed as {occupation} in {place}: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.}}",
 		"lead": "{count, plural, one {The NHS open data lists # practice under this heading in {place}.} other {The NHS open data lists # practices under this heading in {place}.}}",
 		"practitionersHeading": "{count, plural, one {The practice} other {The # practices}}",
 		"columns": {
@@ -120,25 +120,25 @@
 		"nearbyHeading": "{listing}: nearby towns",
 		"authoritiesHeading": "{listing}: local authorities of {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} in the UK: # practice · Apercura} other {{listing} in the UK: # practices · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# NHS practice listed as {occupation} in the UK, by region and nation: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.} other {# NHS practices listed as {occupation} in the UK, by region and nation: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.}}",
+		"hubMetaDescription": "{count, plural, one {# practice listed as {occupation} in the UK, by region and nation: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.} other {# practices listed as {occupation} in the UK, by region and nation: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.}}",
 		"hubTitle": "{listing} in the UK",
 		"hubLead": "{count, plural, one {The NHS open data lists # practice under this heading in the United Kingdom.} other {The NHS open data lists # practices under this heading in the United Kingdom.}}",
 		"departmentsHeading": "{listing} by region and nation",
 		"departmentsIntro": "Choose England's region or a nation to see its local authorities and practices.",
-		"metaDescriptionPage": "{count, plural, one {Page {page} of {pages}: # NHS practice listed as {occupation} in {place}.} other {Page {page} of {pages}: # NHS practices listed as {occupation} in {place}.}}",
-		"metaDescriptionPageRange": "{count, plural, one {Page {page} of {pages}, {first} to {last}: # NHS practice listed as {occupation} in {place}.} other {Page {page} of {pages}, {first} to {last}: # NHS practices listed as {occupation} in {place}.}}",
+		"metaDescriptionPage": "{count, plural, one {Page {page} of {pages}: # practice listed as {occupation} in {place}.} other {Page {page} of {pages}: # practices listed as {occupation} in {place}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Page {page} of {pages}, {first} to {last}: # practice listed as {occupation} in {place}.} other {Page {page} of {pages}, {first} to {last}: # practices listed as {occupation} in {place}.}}",
 		"hubMetaTitleShort": "{listing} in the UK · Apercura",
 		"allSpecialties": "Every type of practice in {place}"
 	},
 	"Directory": {
-		"metaTitle": "Directory of NHS practices by place · Apercura",
-		"metaDescription": "The UK's regions, nations and local authorities with their NHS GP and dental practices, and pharmacies outside Northern Ireland, from NHS open data.",
+		"metaTitle": "Directory of practices by place · Apercura",
+		"metaDescription": "The UK's regions, nations and local authorities with their NHS GP practices, dental practices, and pharmacies outside Northern Ireland, from NHS open data.",
 		"lead": "{count, plural, one {# practice, by region, nation and local authority.} other {# practices, by region, nation and local authority.}}",
 		"otherRegion": "Other places",
 		"emptyBody": "The NHS lists have not been imported on this server yet. Come back after the next import.",
 		"placeMetaTitle": "GP practices, dentists and pharmacies in {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# NHS practice in {place}, by type, from NHS open data.} other {# NHS practices in {place}, by type, from NHS open data.}}",
-		"placeTitle": "NHS practices in {place}",
+		"placeMetaDescription": "{count, plural, one {# practice in {place}, by type, from NHS open data.} other {# practices in {place}, by type, from NHS open data.}}",
+		"placeTitle": "Practices in {place}",
 		"placeLead": "{count, plural, one {# practice in {place}.} other {# practices in {place}.}}",
 		"specialtiesHeading": "By type of practice",
 		"communesHeading": "Towns of {place}",
@@ -146,7 +146,7 @@
 		"placeMetaTitleShort": "Practices in {place} · Apercura"
 	},
 	"OgImage": {
-		"runningHead": "Open directory of NHS practices",
+		"runningHead": "Open directory of UK practices",
 		"practitioner": {
 			"folio": "Code {rpps}"
 		}
@@ -246,7 +246,7 @@
 	},
 	"ProPage": {
 		"title": "Your practice's page already exists.",
-		"lead": "Apercura publishes a factual page for every NHS GP practice, dental practice and pharmacy in the UK, built from NHS open data. Find your practice's page, claim it for free and complete it.",
+		"lead": "Apercura publishes a factual page for every NHS GP practice, and every dental practice and pharmacy the NHS lists in the UK, built from NHS open data. Find your practice's page, claim it for free and complete it.",
 		"search": {
 			"label": "Find your practice's page",
 			"field": "Practice name",

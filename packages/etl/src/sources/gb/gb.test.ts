@@ -5,7 +5,16 @@ import { GB_FIXTURES } from "../../../fixtures/generate-gb";
 import { checkGbPlaces, checkGbSource } from "../../guards";
 import { buildGbBatch } from "../../merge-gb";
 import { niDentalKey, parseBsoDental, parseBsoGp } from "./bso";
-import { isPremisesName, namesAPerson, practiceDisplayName, titleCaseGb } from "./names";
+import {
+	contractorBrand,
+	contractorPharmacyNames,
+	isAddressName,
+	isPremisesName,
+	namesAPerson,
+	PRACTICE_KIND_NAMES,
+	practiceDisplayName,
+	titleCaseGb,
+} from "./names";
 import { parseOdsBranches, parseOdsPractices } from "./ods";
 import { latestResourceUrl, parsePhs, periodOfName } from "./phs";
 import { parseLadLookup, readOpenNames, readOsniTowns } from "./places";
@@ -83,6 +92,89 @@ describe("UK names", () => {
 			minimised: false,
 		});
 	});
+
+	it("never name a practice after a bare address: its kind comes first (#286)", () => {
+		expect(isAddressName("27 WEST ROAD")).toBe(true);
+		expect(isAddressName("UNIT 2")).toBe(true);
+		expect(isAddressName("2ND FLOOR")).toBe(true);
+		expect(isAddressName("121 PHARMACY")).toBe(false);
+		expect(isAddressName("323 DURHAM ROAD DENTAL PRACTICE")).toBe(false);
+		expect(isAddressName("THE EXAMPLE SURGERY")).toBe(false);
+		const dental = PRACTICE_KIND_NAMES.GB_DENTAL;
+		expect(practiceDisplayName("27 WEST ROAD", ["27 WEST ROAD"], "Sampleton", dental)).toEqual({
+			name: "Dental practice, 27 West Road",
+			minimised: false,
+		});
+		expect(
+			practiceDisplayName("UNIT 2", ["UNIT 2", "EXAMPLE SHOPPING CENTRE"], "Sampleton", dental),
+		).toEqual({ name: "Dental practice, Unit 2, Example Shopping Centre", minimised: false });
+		expect(
+			practiceDisplayName("543 - 547 SAMPLE ROAD [THE DENTAL PRACTICE]", [], "Hull", dental),
+		).toEqual({ name: "The Dental Practice, 543-547 Sample Road", minimised: false });
+		// A person's name gives way to the street, which reads as a practice too.
+		expect(
+			practiceDisplayName("MR B SAMPLE", ["9 PLACEHOLDER ROAD"], "Stockton", "GP practice"),
+		).toEqual({ name: "GP practice, 9 Placeholder Road", minimised: true });
+		// Without a kind (other callers), the address is kept as it was.
+		expect(practiceDisplayName("27 WEST ROAD", [], "Sampleton")).toEqual({
+			name: "27 West Road",
+			minimised: false,
+		});
+	});
+
+	it("name a Scottish pharmacy by its trading name, never its contractor's (#286)", () => {
+		expect(contractorBrand("BOOTS UK LTD")).toBe("Boots");
+		expect(contractorBrand("BESTWAY NATIONAL CHEMISTS LTD")).toBe("Well");
+		expect(contractorBrand("L ROWLAND & CO (RETAIL) LTD")).toBe("Rowlands Pharmacy");
+		expect(contractorBrand("WM MORRISON SUPERMARKET PLC")).toBe("Morrisons Pharmacy");
+		expect(contractorBrand("SAMPLETON PHARMACY LTD")).toBe("Sampleton Pharmacy");
+		expect(contractorBrand("THE EXAMPLE CHEMICAL COMPANY LTD")).toBe(
+			"The Example Chemical Company",
+		);
+		// A holding company, a company named after people, a sole trader: no name a patient knows.
+		expect(contractorBrand("EXAMPLE NORTH ELEVEN LTD")).toBe("Pharmacy");
+		expect(contractorBrand("A & B SAMPLE LTD")).toBe("Pharmacy");
+		expect(contractorBrand("ANNE EXAMPLE")).toBe("Pharmacy");
+		// What follows the legal form after a dash can name a person: never kept.
+		expect(contractorBrand("SAMPLE PHARMACY LTD- A PERSON")).toBe("Sample Pharmacy");
+		expect(contractorBrand("SAMPLE PHARMACY LTD (EXAMPLE HOLDING LTD)")).toBe("Sample Pharmacy");
+		expect(contractorBrand("A B SAMPLE & SON LTD (PHARMACY} LTD")).toBe("Pharmacy");
+
+		const pharmacy = (contractor: string, lines: string[], town: string) => ({
+			contractor,
+			lines,
+			localities: lines.slice(1),
+			town,
+		});
+		expect(
+			contractorPharmacyNames([
+				pharmacy("BOOTS UK LTD", ["1 SAMPLE STREET"], "BEARSDEN"),
+				pharmacy("BOOTS UK LTD", ["277 EXAMPLE ROAD"], "GLASGOW"),
+				pharmacy("BOOTS UK LTD", ["9 OTHER ROAD", "MILNGAVIE"], "GLASGOW"),
+				pharmacy("SAMPLETON PHARMACY LTD", ["2 MAIN STREET"], "SAMPLETON"),
+				pharmacy("ANNE EXAMPLE", ["3 HIGH STREET"], "ANNAN"),
+				pharmacy("EXAMPLE NORTH ELEVEN LTD", ["4 HIGH STREET"], "GLASGOW"),
+				pharmacy("EXAMPLE NORTH ELEVEN LTD", ["5 LOW STREET"], "GLASGOW"),
+				// The same address line in two towns, each with other pharmacies of the same name.
+				pharmacy("A SAMPLE LTD", ["8 HIGH STREET"], "DUMBARTON"),
+				pharmacy("B SAMPLE LTD", ["8 HIGH STREET"], "SAMPLETON"),
+				pharmacy("C SAMPLE LTD", ["9 HIGH STREET"], "DUMBARTON"),
+				pharmacy("D SAMPLE LTD", ["9 HIGH STREET"], "SAMPLETON"),
+			]),
+		).toEqual([
+			"Boots, Bearsden",
+			"Boots, Example Road",
+			"Boots, Milngavie",
+			"Sampleton Pharmacy",
+			"Pharmacy, Annan",
+			"Pharmacy, 4 High Street",
+			"Pharmacy, Low Street",
+			"Pharmacy, 8 High Street, Dumbarton",
+			"Pharmacy, 8 High Street, Sampleton",
+			"Pharmacy, 9 High Street, Dumbarton",
+			"Pharmacy, 9 High Street, Sampleton",
+		]);
+	});
 });
 
 describe("the ODS reports", () => {
@@ -108,7 +200,10 @@ describe("the ODS reports", () => {
 			name: "Fictional Medical Centre",
 			minimised: true,
 		});
-		expect(byCode.get("A99009")).toMatchObject({ name: "9 Placeholder Road", minimised: true });
+		expect(byCode.get("A99009")).toMatchObject({
+			name: "GP practice, 9 Placeholder Road",
+			minimised: true,
+		});
 		expect(byCode.has("A99003")).toBe(false);
 		expect(byCode.has("Y99004")).toBe(false);
 		expect(byCode.get("A99008")?.localities).toEqual(["Yarm"]);
@@ -133,7 +228,7 @@ describe("the ODS reports", () => {
 		const dental = parseOdsPractices("ods-dent", fixture("egdpprac.csv"));
 		expect(dental.skipped).toEqual({ "secure setting (prison, removal centre)": 1 });
 		expect(dental.rows.find((row) => row.nationalId === "V99002")?.name).toBe(
-			"11 Placeholder Road",
+			"Dental practice, 11 Placeholder Road",
 		);
 		const pharmacies = parseOdsPractices("ods-pharm", fixture("edispensary.csv"));
 		expect(pharmacies.skipped).toEqual({ "not a pharmacy (appliance contractor)": 1 });
@@ -181,10 +276,20 @@ describe("Public Health Scotland's lists", () => {
 		const result = parsePhs("phs-pharm", fixture("phs-dispensers.csv"));
 		expect(result.rows[0]).toMatchObject({
 			nationalId: "8999",
-			name: "Example Chemists Ltd",
+			name: "Example Chemists",
 			street: "4 Sample Street",
 			town: "Glasgow",
 		});
+	});
+
+	it("leave the dispensing GP practices out of the pharmacies, and say which they are (#286)", () => {
+		const result = parsePhs("phs-pharm", fixture("phs-dispensers.csv"));
+		expect(result.dispensingPractices).toEqual(["89001"]);
+		expect(result.rows.some((row) => row.nationalId === "89001")).toBe(false);
+		const batch = buildGbBatch([parsePhs("phs-gp", fixture("phs-gp.csv")), result]);
+		expect(batch.dispensing).toEqual(["89001"]);
+		// Without the GP list, the run cannot tell: the pages keep what they show.
+		expect(buildGbBatch([result]).dispensing).toBeNull();
 	});
 
 	it("fail on a missing column", () => {
@@ -229,7 +334,7 @@ describe("Public Health Scotland's lists", () => {
 describe("the Business Services Organisation's lists", () => {
 	it("show a GP practice under its own name, never its partners'", () => {
 		const result = parseBsoGp(fixture("bso-gp.csv"));
-		expect(result.rows).toHaveLength(17);
+		expect(result.rows).toHaveLength(18);
 		expect(result.rows[0]).toMatchObject({
 			idScheme: "GB-BSO-GP",
 			nationalId: "901",
@@ -252,7 +357,10 @@ describe("the Business Services Organisation's lists", () => {
 			ladName: "Belfast",
 			phone: "+442896496007",
 		});
-		expect(result.rows[1]).toMatchObject({ name: "8 Placeholder Street", town: "Newry" });
+		expect(result.rows[1]).toMatchObject({
+			name: "Dental practice, 8 Placeholder Street",
+			town: "Newry",
+		});
 		expect(niDentalKey("1 Road, Town", "BT1 1AA")).toBe(niDentalKey("1 ROAD,  TOWN", "BT11AA"));
 		expect(niDentalKey("1 Road, Town", "BT1 1AA")).toMatch(/^[0-9a-f]{10}$/);
 	});

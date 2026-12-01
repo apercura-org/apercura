@@ -52,8 +52,11 @@ export async function ProfessionSection({
 	// Czechia lists facilities: no person, but a specialist's practice has its field and every
 	// facility the fields of care the register gives it ("obory péče").
 	const czech = payload.country === "CZ";
-	// The UK lists practices: no specialty, no other qualification, no person.
+	// The UK lists practices: no specialty, no other qualification, no person; a Scottish GP
+	// practice that dispenses says so (it is not listed again as a pharmacy).
 	const practice = payload.country === "GB";
+	const dispensing =
+		practice && payload.qualifications.some((item) => item.source === "gb-dispensing");
 	// Italy lists places: a pharmacy's type when it is a branch or a dispensary, a hospital's type
 	// and its areas of inpatient care with their beds, as the Ministry of Health names them.
 	const italian = payload.country === "IT";
@@ -293,7 +296,11 @@ export async function ProfessionSection({
 					label={croatianInstitution ? t("croatianFacts.kind") : tP("fields.profession")}
 					value={professionLabel}
 				/>
-				{practice ? null : swedish ? (
+				{practice ? (
+					dispensing ? (
+						<Fact label={t("britishFacts.dispensing")} value={t("britishFacts.dispensingValue")} />
+					) : null
+				) : swedish ? (
 					<>
 						<Fact
 							label={

@@ -9,6 +9,7 @@
 import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import type { IeIdScheme } from "@apercura/core";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { writeFixtures } from "../fixtures/generate";
@@ -21,8 +22,10 @@ import {
 } from "../fixtures/generate-ie";
 import { buildFrOptions, buildIeOptions } from "../src/config";
 import { connect } from "../src/lib/db";
+import { applyIeOverridesToPages } from "../src/merge-ie";
 import { runFr } from "../src/run-fr";
 import { runIe } from "../src/run-ie";
+import type { IeOverride } from "../src/sources/ie/overrides";
 import { importIePlaces, readIePlaceSources } from "../src/sources/ie/places";
 
 const url = process.env.ETL_TEST_DATABASE_URL;
@@ -392,5 +395,64 @@ describe.skipIf(!url)("etl:ie on synthetic fixtures, next to France", () => {
 				`directory.sites WHERE source = 'ie-psi' AND source_key = '${PSI_CASES.compound}'`,
 			),
 		).toBe(0);
+	});
+
+	it("corrects the stored HSE pages by the override list when the layers are not read (#286)", async () => {
+		const keyOf = async (name: string) => {
+			const [row] = await sql<{ id_scheme: IeIdScheme; national_id: string }[]>`
+				SELECT id_scheme, national_id FROM directory.practitioners
+				WHERE country = 'IE' AND last_name = ${name}
+			`;
+			if (!row) throw new Error(`no page named ${name}`);
+			return row;
+		};
+		const hospital = await keyOf("Saint Example's Hospital");
+		const centre = await keyOf("Example Road Health Centre");
+		const overrides: IeOverride[] = [
+			{
+				source: "hse-hospitals",
+				idScheme: hospital.id_scheme,
+				nationalId: hospital.national_id,
+				action: "replace",
+				reason: "test: moved and renamed",
+				evidence: "https://example.org/moved",
+				name: "Example Moved Hospital",
+				moved: {
+					addressParts: ["New Road", "Killarney"],
+					street: "New Road",
+					eircode: "V93 X0X0",
+					latitude: 52.06,
+					longitude: -9.5,
+				},
+			},
+			{
+				source: "hse-health-centres",
+				idScheme: centre.id_scheme,
+				nationalId: centre.national_id,
+				action: "remove",
+				reason: "test: closed",
+				evidence: "https://example.org/closed",
+			},
+		];
+		const apply = () => sql.begin((tx) => applyIeOverridesToPages(tx, ["psi", "hiqa"], overrides));
+		expect(await apply()).toMatchObject({ removed: 1, renamed: 1, moved: 1 });
+		expect(await facility(hospital.id_scheme, hospital.national_id)).toMatchObject({
+			last_name: "Example Moved Hospital",
+			address_line: "New Road",
+			postcode: "V93 X0X0",
+			status: "active",
+		});
+		expect(await facility(centre.id_scheme, centre.national_id)).toMatchObject({
+			status: "removed",
+			indexable: false,
+		});
+		// Idempotent: a page already corrected is left as it is.
+		expect(await apply()).toMatchObject({ removed: 0, renamed: 0, moved: 0 });
+		// A layer the run read has the overrides applied to its rows already: its pages are left.
+		expect(
+			await sql.begin((tx) =>
+				applyIeOverridesToPages(tx, ["hse-hospitals", "hse-health-centres"], overrides),
+			),
+		).toMatchObject({ removed: 0, renamed: 0, moved: 0 });
 	});
 });

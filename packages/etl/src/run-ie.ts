@@ -47,6 +47,7 @@ import {
 	unpublishedExamples,
 } from "./merge";
 import {
+	applyIeOverridesToPages,
 	buildIeBatch,
 	markIeMissing,
 	mergeIeActivities,
@@ -62,6 +63,7 @@ import { combineIeLists, type IePlacedList, placeIeList } from "./sources/ie/com
 import { parseHiqa } from "./sources/ie/hiqa";
 import { checkHseItem, parseHseLayer } from "./sources/ie/hse";
 import { loadIeLocator, locateIePoints } from "./sources/ie/locate";
+import { applyIeOverrides } from "./sources/ie/overrides";
 import { fetchIePlaceSources, importIePlaces, readIePlaceSources } from "./sources/ie/places";
 import { parsePsi } from "./sources/ie/psi";
 import { IE_SOURCES, type IeSourceId, type ParseResult } from "./sources/ie/types";
@@ -289,7 +291,7 @@ async function runLocked(
 							? await parsePsi(data)
 							: source === "hiqa"
 								? parseHiqa(data.toString("utf8"))
-								: parseHseLayer(source, data.toString("utf8"));
+								: applyIeOverrides(parseHseLayer(source, data.toString("utf8")));
 				} catch (error) {
 					const text = message(error);
 					leaveOut(source, /^(?:licence|terms) changed/.test(text) ? text : `parse: ${text}`);
@@ -423,6 +425,12 @@ async function runLocked(
 				mergeIeQualifications(tx),
 			);
 			merge.absences = await markIeMissing(tx, loaded);
+			const overridden = await applyIeOverridesToPages(tx, loaded);
+			merge.overrides = {
+				removed: overridden.removed,
+				renamed: overridden.renamed,
+				moved: overridden.moved,
+			};
 			merge.suppressions = await applySuppressions(tx, runId);
 			// Statistics for what this transaction wrote, which autovacuum cannot see (#90).
 			await timer.run("analyze merged tables", () => analyzeTables(tx, MERGED_TABLES));
@@ -435,7 +443,11 @@ async function runLocked(
 			const examples = await unpublishedExamples(tx, "IE");
 			const models = await timer.run("read models", () => refreshReadModels(tx, runId, "IE"));
 			merge.readModels = models;
-			merge.siteTags = await enqueueSiteTags(tx, runId, [...sites.ids, ...derived.removedSites]);
+			merge.siteTags = await enqueueSiteTags(tx, runId, [
+				...sites.ids,
+				...derived.removedSites,
+				...overridden.siteIds,
+			]);
 			await timer.run("analyze read models", () => analyzeTables(tx, READ_MODEL_TABLES));
 			const orphans = await timer.run("orphan check", () => orphanedPages(tx, "IE"));
 			merge.orphans = orphans.count;

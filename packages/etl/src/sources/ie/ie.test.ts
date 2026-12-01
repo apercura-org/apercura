@@ -32,9 +32,10 @@ import {
 	townKey,
 	townName,
 } from "./names";
+import { applyIeOverrides, IE_HSE_OVERRIDES } from "./overrides";
 import { townAliases } from "./places";
 import { isHospitalPharmacy, parsePsi, psiCorrectAt, psiStreet } from "./psi";
-import type { IeFacility } from "./types";
+import { emptyResult, type IeFacility } from "./types";
 
 describe("Irish names", () => {
 	it("repairs text encoded twice and leaves the rest alone", () => {
@@ -520,5 +521,56 @@ describe("placing the Irish facilities", () => {
 		const alone = combineIeLists(lists(false), locator);
 		expect(alone.facilities.map((row) => row.nationalId)).toEqual(["223456789"]);
 		expect(alone.spared).toEqual([{ idScheme: "IE-HSE-HOSP", nationalId: "123456789" }]);
+	});
+});
+
+describe("the HSE snapshot's override list (#286)", () => {
+	const hospital = (nationalId: string, name: string) =>
+		facility({
+			source: "hse-hospitals",
+			idScheme: "IE-HSE-HOSP",
+			nationalId,
+			professionCode: "IE_HOSPITAL",
+			name,
+			matchNames: [facilityMatchKey(name)],
+		});
+
+	it("keys every entry to one HSE facility, with the page that shows the change", () => {
+		const keys = IE_HSE_OVERRIDES.map((entry) => `${entry.idScheme}:${entry.nationalId}`);
+		expect(new Set(keys).size).toBe(keys.length);
+		for (const entry of IE_HSE_OVERRIDES) {
+			expect(entry.idScheme).toMatch(/^IE-HSE-/);
+			expect(entry.evidence).toMatch(/^https:\/\//);
+		}
+	});
+
+	it("leaves out a duplicate, renames and moves the others, keeps the rest", () => {
+		const result = applyIeOverrides({
+			...emptyResult("hse-hospitals"),
+			rows: [
+				hospital("241269023", "Children's University Hospital, Temple Street"),
+				hospital("158087843", "Temple Street Children's University Hospital"),
+				hospital("573399289", "Barrington's Hospital"),
+				hospital("123456789", "Exampleton Community Hospital"),
+			],
+		});
+		expect(result.rows.map((row) => [row.nationalId, row.name])).toEqual([
+			["241269023", "CHI at Temple Street"],
+			["573399289", "Bon Secours Hospital Limerick"],
+			["123456789", "Exampleton Community Hospital"],
+		]);
+		const limerick = result.rows[1];
+		expect(limerick).toMatchObject({
+			eircode: "V94 9D36",
+			towns: ["Limerick", "Ballysimon", "Towlerton"],
+		});
+		expect(limerick?.matchNames).toContain(facilityMatchKey("Bon Secours Hospital Limerick"));
+		expect(result.skipped["closed or listed twice (override list)"]).toBe(1);
+		expect(result.counters.correctedByOverride).toBe(2);
+	});
+
+	it("leaves a list without overrides as it is", () => {
+		const result = { ...emptyResult("psi"), rows: [facility({})] };
+		expect(applyIeOverrides(result)).toBe(result);
 	});
 });

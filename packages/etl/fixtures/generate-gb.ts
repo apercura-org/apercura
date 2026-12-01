@@ -585,8 +585,24 @@ export function writeGbFixtures(dir: string, set: GbFixtureSet = GB_PRACTICES) {
 				"S37000034",
 				"S01000004",
 			],
+			// A dispensing GP practice, under its practice code: shown on its GP practice's page.
+			[
+				"89001",
+				"EXAMPLE MEDICAL CENTRE",
+				"EXAMPLE MEDICAL CENTRE",
+				"1 SAMPLE STREET",
+				"GLASGOW",
+				"NA",
+				"G1 1ZZ",
+				"0141 496 0001",
+				"100",
+				"S08000031",
+				"S37000034",
+				"S01000001",
+			],
+			// Pharmacy codes have four digits (a GP practice's five).
 			...Array.from({ length: GB_FILLERS.scotlandPharmacies }, (_, index) => [
-				String(89000 + index),
+				String(9000 + index),
 				`FILLER EXAMPLE CHEMIST ${pad(index, 3)}`,
 				`${index + 10} FILLER CHEMIST STREET`,
 				"EDINBURGH",
@@ -637,6 +653,18 @@ export function writeGbFixtures(dir: string, set: GbFixtureSet = GB_PRACTICES) {
 				"BT8 9ZZ",
 				"South Eastern",
 				"4000",
+				"",
+			],
+			// No town in the address: placed in the town of its postcode sector's other sites.
+			[
+				"903",
+				"Dr. MOCK & PARTNERS",
+				"PLACEHOLDER HEALTH CENTRE",
+				"SAMPLE ROAD",
+				"NULL",
+				"BT35 9ZW",
+				"Southern",
+				"3000",
 				"",
 			],
 			...Array.from({ length: GB_FILLERS.niGp }, (_, index) => [
