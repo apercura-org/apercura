@@ -36,6 +36,7 @@ export const LEGAL_HREFS: Readonly<Record<LegalPageKind, LegalHref>> = {
 export interface Messages {
 	(key: string, values?: Record<string, string | number | Date>): string;
 	raw(key: string): unknown;
+	has(key: string): boolean;
 }
 
 /** The import status a data page prints: the dates of the last import and check. */

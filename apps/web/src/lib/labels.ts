@@ -22,6 +22,8 @@ import {
 	isHrListingSlug,
 	isIeListingSlug,
 	isItListingSlug,
+	isLtListingSlug,
+	isLvListingSlug,
 	isMtListingSlug,
 	isNlListingSlug,
 	isNoListingSlug,
@@ -71,6 +73,8 @@ export async function getTaxonomyLabels(locale: Locale) {
 		 * reads as its own kind (a local surgery listed with the health centres reads "Consultorio
 		 * local"). A German facility, an Estonian provider, a Norwegian establishment, a Finnish service
 		 * location, a Cypriot, a Swedish or a Dutch facility reads as its kind ("Krankenhaus", "Apotheke", "Perearstikeskus", "Legekontor", "Terveysasema", "Φαρμακείο", "Öppenvårdsapotek"), its listing being plural.
+		 * A Latvian or Lithuanian institution reads as its kind ("Slimnīca", "Ligoninė"), its listing
+		 * being plural ("Slimnīcas", "Ligoninės").
 		 * A Slovenian doctor reads as their field ("Družinska medicina"): the list gives no gender
 		 * to choose between "družinski zdravnik" and "družinska zdravnica"; a Croatian one too
 		 * ("Obiteljska medicina"), for the same reason. A Croatian institution reads as its kind
@@ -134,7 +138,9 @@ export async function getTaxonomyLabels(locale: Locale) {
 				isSiListingSlug(slug) ||
 				isHrListingSlug(slug) ||
 				isMtListingSlug(slug) ||
-				isBeListingSlug(slug)
+				isBeListingSlug(slug) ||
+				isLvListingSlug(slug) ||
+				isLtListingSlug(slug)
 					? lookup(`profession.${slug}`)
 					: null) ?? lookup(`listing.${slug}`, { gender })
 			);

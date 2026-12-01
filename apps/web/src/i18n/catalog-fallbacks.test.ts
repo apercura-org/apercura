@@ -167,6 +167,14 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"Listing.croatian": ["HR"],
 	// A place with its preposition, where a province shares its chief town's name (`placeInText`).
 	"Listing.placeIn": ["BE"],
+	// A registry's name or publisher in a page's language, on the data and privacy pages of the
+	// markets that print it (`inPageLanguage`, `components/legal-page.tsx`).
+	"Institutional.registries.cz-nrpzs": ["CZ"],
+	"Institutional.registries.at-wien": ["AT"],
+	"Institutional.registries.at-sbg": ["AT"],
+	"Institutional.registries.at-sbg-zahn": ["AT"],
+	"Institutional.registries.geonames": ["BE", "CY", "EE", "FI", "LT", "LV", "NL", "SE"],
+	"Institutional.registries.be-geonames": ["BE"],
 	// Read by no locale's pages: the root page outside every market (in English and French), the
 	// development gallery (`/_ui`, not served in production), and the platform staff's screens.
 	International: [],

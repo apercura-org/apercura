@@ -126,8 +126,8 @@
 				"title": "Lees de pagina"
 			},
 			"contact": {
-				"title": "Bellen of afspraak maken",
-				"body": "Bel rechtstreeks vanaf de pagina, of maak online een afspraak waar dat kan."
+				"title": "{phones, select, most {Bellen of afspraak maken} some {Bellen of erheen gaan} other {De weg vinden}}",
+				"body": "{phones, select, most {Bel rechtstreeks vanaf de pagina, of maak online een afspraak waar dat kan.} some {Bel vanaf de pagina als die een nummer geeft, of zoek het adres en de route op.} other {Op de pagina vindt u het adres en de route.}}"
 			}
 		},
 		"pillarsHeading": "Wat Apercura belooft",
@@ -281,7 +281,7 @@
 			"fallback": "De kaart wordt geladen. De lijst hierboven bevat alle adressen."
 		},
 		"outsidePlace": "Ligt buiten {where}",
-		"bookingOpenSome": "Bij sommige zorglocaties kunt u online een afspraak maken: het eerstvolgende vrije tijdstip staat erbij. Bel de andere.",
+		"bookingOpenSome": "Bij sommige zorglocaties kunt u online een afspraak maken: het eerstvolgende vrije tijdstip staat erbij. {phone, select, yes {Bel de andere.} other {Neem met de andere rechtstreeks contact op.}}",
 		"notCoveredTitle": "Apercura dekt {country} nog niet",
 		"notCoveredBody": "Voorlopig toont Apercura de zorglocaties in deze landen. Kies een land om daar te zoeken:"
 	},
@@ -380,8 +380,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {het adres, de telefoon en de tarieven} other {het adres en de soort zorglocatie}}, uit de open data van de IGJ en RIVM.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {het adres, de telefoon en de tarieven} other {het adres en de soort zorglocatie}}, uit de open data van de IGJ en RIVM.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres en de soort zorglocatie}}, uit de open data van de IGJ en RIVM.",
+		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres en de soort zorglocatie}}, uit de open data van de IGJ en RIVM.",
 		"unknownProfession": "Zorglocatie",
 		"professionHeading": "De zorglocatie",
 		"otherQualifications": "Overige gegevens",
@@ -438,8 +438,8 @@
 		},
 		"photoAlt": "Foto van {name}",
 		"metaTitleName": "{name} · Apercura",
-		"metaDescriptionBookable": "{name}, {occupation}: online afspraken, adres, telefoon en {fees, select, sector {de tarieven} other {de soort zorglocatie}}.",
-		"metaDescriptionBookablePlace": "{name}, {occupation} in {place}: online afspraken, adres, telefoon en {fees, select, sector {de tarieven} other {de soort zorglocatie}}.",
+		"metaDescriptionBookable": "{name}, {occupation}: online afspraken, {phone, select, yes {adres, telefoon en} other {adres en}} {fees, select, sector {de tarieven} other {de soort zorglocatie}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation} in {place}: online afspraken, {phone, select, yes {adres, telefoon en} other {adres en}} {fees, select, sector {de tarieven} other {de soort zorglocatie}}.",
 		"dutchFacts": {
 			"establishment": "KvK-vestigingsnummer",
 			"establishmentNote": "Het nummer van de apotheek in het Handelsregister van de KvK, zoals het register van de Inspectie Gezondheidszorg en Jeugd (IGJ) het vermeldt.",
@@ -471,6 +471,14 @@
 			"basis": "Doeleinden: storingen opsporen, begrijpen en verhelpen, en de dienst veilig en beschikbaar houden. Rechtsgrond: gerechtvaardigd belang (artikel 6, lid 1, onder f, AVG); deze rapporten maken ook deel uit van de beveiliging van de verwerking (artikel 32).",
 			"storage": "Opslag: de rapporten worden bewaard in Bugsink, opensourcesoftware voor het bijhouden van fouten die de verwerkingsverantwoordelijke zelf beheert op een eigen monitoringserver, gehost door de hostingprovider die bij de ontvangers wordt genoemd. Er wordt geen externe dienst voor foutopvolging gebruikt en de rapporten worden met niemand gedeeld.",
 			"retention": "Bewaartermijn: rapporten worden na 30 dagen automatisch verwijderd, en binnen die termijn worden alleen de recentste bewaard. Mocht een rapport ondanks deze voorzorgen toch persoonsgegevens bevatten, dan wordt het verwijderd zodra dat wordt opgemerkt, en in elk geval na 30 dagen. De rechten die op deze pagina worden beschreven, gelden ook voor deze rapporten."
+		},
+		"registries": {
+			"geonames": {
+				"name": "GeoNames: woonplaatsen en hun andere namen"
+			},
+			"be-geonames": {
+				"name": "GeoNames: provincies, gemeenten, plaatsen en postcodes van België"
+			}
 		}
 	},
 	"AboutPage": {
@@ -563,7 +571,7 @@
 		"count": "{count, plural, one {# zorglocatie} other {# zorglocaties}}",
 		"metaTitle": "{count, plural, one {{listing} in {place}: # zorglocatie · Apercura} other {{listing} in {place}: # zorglocaties · Apercura}}",
 		"metaTitlePage": "{listing} in {place}, pagina {page} · Apercura",
-		"metaDescription": "{count, plural, one {# zorglocatie onder “{occupation}” in {place}: {fees, select, sector {het adres, de telefoon en de tarieven} other {het adres}}, uit open data van openbare registers.} other {# zorglocaties onder “{occupation}” in {place}: {fees, select, sector {de adressen, telefoonnummers en tarieven} other {de adressen}}, uit open data van openbare registers.}}",
+		"metaDescription": "{count, plural, one {# zorglocatie onder “{occupation}” in {place}: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres}}, uit open data van openbare registers.} other {# zorglocaties onder “{occupation}” in {place}: {fees, select, sector {{phone, select, yes {de adressen, telefoonnummers en tarieven} other {de adressen en tarieven}}} other {de adressen}}, uit open data van openbare registers.}}",
 		"title": "{listing} in {place}",
 		"lead": "{count, plural, one {De openbare registers vermelden # zorglocatie van deze soort in {place}.} other {De openbare registers vermelden # zorglocaties van deze soort in {place}.}}",
 		"practitionersHeading": "{count, plural, one {De zorglocatie} other {De # zorglocaties}}",
@@ -599,7 +607,7 @@
 		"establishmentsIntro": "Ziekenhuizen, klinieken en gezondheidscentra waar zorglocaties onder “{occupation}” te vinden zijn.",
 		"allSpecialties": "Alle soorten zorglocaties in {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} in Nederland: # zorglocatie · Apercura} other {{listing} in Nederland: # zorglocaties · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# zorglocatie onder “{occupation}” in Nederland, per provincie: {fees, select, sector {het adres, de telefoon en de tarieven} other {het adres}}, uit open data van openbare registers.} other {# zorglocaties onder “{occupation}” in Nederland, per provincie: {fees, select, sector {de adressen, telefoonnummers en tarieven} other {de adressen}}, uit open data van openbare registers.}}",
+		"hubMetaDescription": "{count, plural, one {# zorglocatie onder “{occupation}” in Nederland, per provincie: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres}}, uit open data van openbare registers.} other {# zorglocaties onder “{occupation}” in Nederland, per provincie: {fees, select, sector {{phone, select, yes {de adressen, telefoonnummers en tarieven} other {de adressen en tarieven}}} other {de adressen}}, uit open data van openbare registers.}}",
 		"hubTitle": "{listing} in Nederland",
 		"hubLead": "{count, plural, one {De openbare registers vermelden # zorglocatie van deze soort in Nederland.} other {De openbare registers vermelden # zorglocaties van deze soort in Nederland.}}",
 		"departmentsHeading": "{listing} per provincie",
@@ -634,7 +642,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: adres, centrale en # zorglocatie op deze plek, uit open data van openbare registers.} other {{name}: adres, centrale en # zorglocaties op deze plek, uit open data van openbare registers.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {adres, centrale en} other {adres en}} # zorglocatie op deze plek, uit open data van openbare registers.} other {{name}: {phone, select, yes {adres, centrale en} other {adres en}} # zorglocaties op deze plek, uit open data van openbare registers.}}",
 		"directory": "Gids",
 		"folio": "Nr. {finess}",
 		"lead": "{count, plural, one {{kind}. Het register vermeldt hier # zorglocatie.} other {{kind}. Het register vermeldt hier # zorglocaties.}}",

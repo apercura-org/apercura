@@ -90,8 +90,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} à {place} · Apercura",
-		"metaDescription": "{name}, {occupation} : {fees, select, sector {adresse, téléphone et tarifs} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.",
-		"metaDescriptionPlace": "{name}, {occupation} à {place} : {fees, select, sector {adresse, téléphone et tarifs} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.",
+		"metaDescription": "{name}, {occupation} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.",
+		"metaDescriptionPlace": "{name}, {occupation} à {place} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.",
 		"unknownProfession": "Établissement de soins",
 		"professionHeading": "Établissement",
 		"unnamedPlace": "Établissement",
@@ -112,7 +112,7 @@
 	"Listing": {
 		"count": "{count, plural, one {# établissement} many {# établissements} other {# établissements}}",
 		"metaTitle": "{count, plural, one {{listing} {place} : # établissement · Apercura} many {{listing} {place} : # établissements · Apercura} other {{listing} {place} : # établissements · Apercura}}",
-		"metaDescription": "{count, plural, one {# établissement recensé comme {occupation} {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} many {# établissements recensés comme {occupation} {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} other {# établissements recensés comme {occupation} {place} : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.}}",
+		"metaDescription": "{count, plural, one {# établissement recensé comme {occupation} {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} many {# établissements recensés comme {occupation} {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} other {# établissements recensés comme {occupation} {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.}}",
 		"lead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type {place}.} many {Les listes ouvertes comptent # établissements de ce type {place}.} other {Les listes ouvertes comptent # établissements de ce type {place}.}}",
 		"practitionersHeading": "{count, plural, one {L’établissement} many {Les # établissements} other {Les # établissements}}",
 		"columns": {
@@ -124,7 +124,7 @@
 		"communesHeading": "{listing} : communes {place}",
 		"nearbyHeading": "{listing} : communes voisines",
 		"hubMetaTitle": "{count, plural, one {{listing} en Belgique : # établissement · Apercura} many {{listing} en Belgique : # établissements · Apercura} other {{listing} en Belgique : # établissements · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# établissement recensé comme {occupation} en Belgique, par province : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.} many {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.} other {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {adresses, téléphones et tarifs} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.}}",
+		"hubMetaDescription": "{count, plural, one {# établissement recensé comme {occupation} en Belgique, par province : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.} many {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.} other {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.}}",
 		"hubTitle": "{listing} en Belgique",
 		"hubLead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type en Belgique.} many {Les listes ouvertes comptent # établissements de ce type en Belgique.} other {Les listes ouvertes comptent # établissements de ce type en Belgique.}}",
 		"departmentsHeading": "{listing} par province",

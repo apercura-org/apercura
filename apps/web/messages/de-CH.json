@@ -88,8 +88,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {Adresse, Telefon und Tarife} other {Adresse und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {Adresse, Telefon und Tarife} other {Adresse und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Tarife} other {Adresse und Tarife}}} other {Adresse und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.",
+		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Tarife} other {Adresse und Tarife}}} other {Adresse und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.",
 		"unknownProfession": "Gesundheitseinrichtung",
 		"professionHeading": "Einrichtung",
 		"unnamedPlace": "Einrichtung",
@@ -110,7 +110,7 @@
 	"Listing": {
 		"count": "{count, plural, one {# Einrichtung} other {# Einrichtungen}}",
 		"metaTitle": "{count, plural, one {{listing} in {place}: # Einrichtung · Apercura} other {{listing} in {place}: # Einrichtungen · Apercura}}",
-		"metaDescription": "{count, plural, one {# Einrichtung als {occupation} in {place} aufgeführt: {fees, select, sector {Adressen, Telefonnummern und Tarife} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.} other {# Einrichtungen als {occupation} in {place} aufgeführt: {fees, select, sector {Adressen, Telefonnummern und Tarife} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.}}",
+		"metaDescription": "{count, plural, one {# Einrichtung als {occupation} in {place} aufgeführt: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Tarife} other {Adressen und Tarife}}} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.} other {# Einrichtungen als {occupation} in {place} aufgeführt: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Tarife} other {Adressen und Tarife}}} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.}}",
 		"lead": "{count, plural, one {Die offenen Listen führen # Einrichtung dieser Art in {place}.} other {Die offenen Listen führen # Einrichtungen dieser Art in {place}.}}",
 		"practitionersHeading": "{count, plural, one {Die Einrichtung} other {Die # Einrichtungen}}",
 		"columns": {
@@ -123,7 +123,7 @@
 		"nearbyHeading": "{listing}: Nachbargemeinden",
 		"authoritiesHeading": "{listing}: Bezirke von {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} in der Schweiz: # Einrichtung · Apercura} other {{listing} in der Schweiz: # Einrichtungen · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# Einrichtung als {occupation} in der Schweiz aufgeführt, nach Kanton: {fees, select, sector {Adressen, Telefonnummern und Tarife} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.} other {# Einrichtungen als {occupation} in der Schweiz aufgeführt, nach Kanton: {fees, select, sector {Adressen, Telefonnummern und Tarife} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.}}",
+		"hubMetaDescription": "{count, plural, one {# Einrichtung als {occupation} in der Schweiz aufgeführt, nach Kanton: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Tarife} other {Adressen und Tarife}}} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.} other {# Einrichtungen als {occupation} in der Schweiz aufgeführt, nach Kanton: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Tarife} other {Adressen und Tarife}}} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.}}",
 		"hubTitle": "{listing} in der Schweiz",
 		"hubLead": "{count, plural, one {Die offenen Listen führen # Einrichtung dieser Art in der Schweiz.} other {Die offenen Listen führen # Einrichtungen dieser Art in der Schweiz.}}",
 		"departmentsHeading": "{listing} nach Kanton",

@@ -126,8 +126,8 @@
 				"title": "Peržiūrėkite puslapį"
 			},
 			"contact": {
-				"title": "Skambinkite arba užsiregistruokite",
-				"body": "Skambinkite tiesiai iš puslapio arba užsiregistruokite internetu, kur tai įmanoma."
+				"title": "{phones, select, most {Skambinkite arba užsiregistruokite} some {Skambinkite arba atvykite} other {Raskite kelią}}",
+				"body": "{phones, select, most {Skambinkite tiesiai iš puslapio arba užsiregistruokite internetu, kur tai įmanoma.} some {Skambinkite iš puslapio, jei jame nurodytas telefono numeris, arba raskite adresą ir kelią.} other {Puslapyje rasite adresą ir kelią iki įstaigos.}}"
 			}
 		},
 		"pillarsHeading": "Ką Apercura įsipareigoja",
@@ -244,7 +244,7 @@
 			"fallback": "Žemėlapis įkeliamas. Sąraše viršuje yra visi adresai."
 		},
 		"outsidePlace": "Už vietovės {where} ribų",
-		"bookingOpenSome": "Kai kurios įstaigos priima registraciją internetu: rodome artimiausią laisvą laiką. Į kitas skambinkite.",
+		"bookingOpenSome": "Kai kurios įstaigos priima registraciją internetu: rodome artimiausią laisvą laiką. {phone, select, yes {Į kitas skambinkite.} other {Į kitas kreipkitės tiesiogiai.}}",
 		"notCoveredTitle": "Apercura kol kas neapima {country}",
 		"notCoveredBody": "Kol kas Apercura skelbia šių šalių sveikatos priežiūros įstaigas ir specialistus. Pasirinkite šalį ir ieškokite joje:"
 	},
@@ -427,6 +427,11 @@
 			"basis": "Tikslai: aptikti, suprasti ir ištaisyti veikimo sutrikimus ir užtikrinti, kad paslauga būtų saugi ir prieinama. Teisinis pagrindas: teisėtas interesas (BDAR 6 straipsnio 1 dalies f punktas); šios ataskaitos taip pat yra duomenų tvarkymo saugumo dalis (32 straipsnis).",
 			"storage": "Saugojimo vieta: ataskaitos saugomos atvirojo kodo klaidų stebėjimo programinėje įrangoje Bugsink, kurią duomenų valdytojas pats eksploatuoja savo stebėsenos serveryje, o šį serverį talpina tarp gavėjų nurodytas prieglobos paslaugų teikėjas. Jokia išorinė klaidų stebėjimo paslauga nenaudojama, ataskaitos niekam neperduodamos.",
 			"retention": "Saugojimo terminas: ataskaitos automatiškai ištrinamos po 30 dienų, o per šį laikotarpį saugomos tik naujausios. Jei, nepaisant šių atsargumo priemonių, ataskaitoje būtų asmens duomenų, ji ištrinama vos tai pastebėjus ir bet kuriuo atveju po 30 dienų. Šiame puslapyje aprašytos teisės taikomos ir šioms ataskaitoms."
+		},
+		"registries": {
+			"geonames": {
+				"name": "GeoNames: gyvenamosios vietovės ir kiti jų pavadinimai"
+			}
 		}
 	},
 	"AboutPage": {
@@ -590,7 +595,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: adresas, registratūra ir # čia veikianti įstaiga.} few {{name}: adresas, registratūra ir # čia veikiančios įstaigos.} many {{name}: adresas, registratūra ir # čia veikiančios įstaigos.} other {{name}: adresas, registratūra ir # čia veikiančių įstaigų.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {adresas, registratūra ir} other {adresas ir}} # čia veikianti įstaiga.} few {{name}: {phone, select, yes {adresas, registratūra ir} other {adresas ir}} # čia veikiančios įstaigos.} many {{name}: {phone, select, yes {adresas, registratūra ir} other {adresas ir}} # čia veikiančios įstaigos.} other {{name}: {phone, select, yes {adresas, registratūra ir} other {adresas ir}} # čia veikiančių įstaigų.}}",
 		"directory": "Katalogas",
 		"folio": "Nr. {finess}",
 		"lead": "{count, plural, one {{kind}. Čia veikia # įstaiga.} few {{kind}. Čia veikia # įstaigos.} many {{kind}. Čia veikia # įstaigos.} other {{kind}. Čia veikia # įstaigų.}}",

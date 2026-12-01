@@ -126,8 +126,8 @@
 				"title": "Preberite stran"
 			},
 			"contact": {
-				"title": "Pokličite ali se naročite",
-				"body": "Pokličite neposredno s strani ali se naročite prek spleta, kjer je to mogoče."
+				"title": "{phones, select, most {Pokličite ali se naročite} some {Pokličite ali se oglasite} other {Poiščite pot}}",
+				"body": "{phones, select, most {Pokličite neposredno s strani ali se naročite prek spleta, kjer je to mogoče.} some {Pokličite s strani, kjer je navedena telefonska številka, ali poiščite naslov in pot.} other {Na strani najdete naslov in navodila za pot.}}"
 			}
 		},
 		"pillarsHeading": "K čemu se zavezuje Apercura",
@@ -224,7 +224,7 @@
 		"countMoreNear": "{count, plural, one {Več kot # rezultat v vaši bližini} two {Več kot # rezultata v vaši bližini} few {Več kot # rezultati v vaši bližini} other {Več kot # rezultatov v vaši bližini}}",
 		"orderName": "Rezultati so razvrščeni po ujemanju z imenom, nato po abecedi. Za višje mesto nihče ne plača.",
 		"orderNear": "Rezultati so razvrščeni po oddaljenosti od vas. Za višje mesto nihče ne plača.",
-		"bookingNotOpen": "Apercura v Sloveniji ne omogoča spletnega naročanja: pokličite ambulanto.",
+		"bookingNotOpen": "Apercura v Sloveniji ne omogoča spletnega naročanja: {phone, select, yes {pokličite ambulanto.} other {obrnite se neposredno na ambulanto.}}",
 		"action": {
 			"call": "Pokliči {phone}",
 			"establishment": "Prek ustanove",
@@ -244,7 +244,7 @@
 			"fallback": "Zemljevid se nalaga. Zgornji seznam vsebuje vse naslove."
 		},
 		"outsidePlace": "Zunaj kraja {where}",
-		"bookingOpenSome": "Nekateri zdravniki omogočajo spletno naročanje: prikazan je njihov prvi prosti termin. Pri drugih pokličite ambulanto ali ustanovo.",
+		"bookingOpenSome": "Nekateri zdravniki omogočajo spletno naročanje: prikazan je njihov prvi prosti termin. {phone, select, yes {Pri drugih pokličite ambulanto ali ustanovo.} other {Pri drugih se obrnite neposredno na ambulanto ali ustanovo.}}",
 		"notCoveredTitle": "Apercura še ne pokriva {country}",
 		"notCoveredBody": "Apercura zaenkrat navaja zdravnike v teh državah. Izberite eno in iščite tam:"
 	},
@@ -602,7 +602,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: naslov, centrala in # zdravnik, ki dela tukaj.} two {{name}: naslov, centrala in # zdravnika, ki delata tukaj.} few {{name}: naslov, centrala in # zdravniki, ki delajo tukaj.} other {{name}: naslov, centrala in # zdravnikov, ki delajo tukaj.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {naslov, centrala in} other {naslov in}} # zdravnik, ki dela tukaj.} two {{name}: {phone, select, yes {naslov, centrala in} other {naslov in}} # zdravnika, ki delata tukaj.} few {{name}: {phone, select, yes {naslov, centrala in} other {naslov in}} # zdravniki, ki delajo tukaj.} other {{name}: {phone, select, yes {naslov, centrala in} other {naslov in}} # zdravnikov, ki delajo tukaj.}}",
 		"directory": "Imenik",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. Tukaj dela # zdravnik.} two {{kind}. Tukaj delata # zdravnika.} few {{kind}. Tukaj delajo # zdravniki.} other {{kind}. Tukaj dela # zdravnikov.}}",

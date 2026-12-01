@@ -200,6 +200,14 @@ const ONE_MARKET: Readonly<Record<string, MarketCountry>> = { "Listing.croatian.
 /** Gendered labels may take a `gender` argument the English source does not need. */
 const GENDERED = /^taxonomy\.(profession|listing|practiceKind)\./;
 
+/**
+ * Texts that name a phone only when there is one (`~/lib/phone-reach`) receive a `phone`
+ * argument, which a catalog uses only where its wording names a phone: a text that names none
+ * ("contact the facility") needs no variant.
+ */
+const PHONE_AWARE =
+	/^(PractitionerPage\.metaDescription|Listing\.(metaDescription|hubMetaDescription)$|Establishment\.metaDescription$|SearchPage\.booking(NotOpen|OpenSome)$)/;
+
 const source = flatten(en);
 
 describe.each(LOCALES)("the %s catalog", (locale) => {
@@ -215,9 +223,14 @@ describe.each(LOCALES)("the %s catalog", (locale) => {
 		for (const [key, message] of target) {
 			const reference = shapeOf(source.get(key) ?? "");
 			const shape = shapeOf(message);
-			const args = [...shape.args].filter((arg) => !(GENDERED.test(key) && arg === "gender"));
+			const optional = (arg: string) =>
+				(GENDERED.test(key) && arg === "gender") || (PHONE_AWARE.test(key) && arg === "phone");
+			const args = [...shape.args].filter((arg) => !optional(arg));
+			const expected = [...reference.args].filter(
+				(arg) => !(PHONE_AWARE.test(key) && arg === "phone"),
+			);
 			if (
-				args.sort().join() !== [...reference.args].sort().join() ||
+				args.sort().join() !== expected.sort().join() ||
 				[...shape.tags].sort().join() !== [...reference.tags].sort().join()
 			) {
 				mismatches.push(key);

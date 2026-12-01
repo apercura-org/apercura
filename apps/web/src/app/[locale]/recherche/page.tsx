@@ -20,6 +20,7 @@ import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { resolveSearchTerm } from "~/lib/listing-index";
 import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
+import { rowsPhoneArg } from "~/lib/phone-reach";
 import { placeHint, placeName } from "~/lib/places";
 import { cardTownLine } from "~/lib/practitioner-view";
 import { listAreas, mayHaveRegionalGap, type RegionalGap, regionalGap } from "~/lib/regional-gap";
@@ -601,9 +602,10 @@ async function Results({
 				</div>
 				<p className="max-w-[65ch] text-meta text-ink-muted">
 					{query.near ? t("orderNear") : t("orderName")}{" "}
+					{/* "Call" only when most of the places listed give a number. */}
 					{outcome.results.some((result) => result.nextFreeAt)
-						? t("bookingOpenSome")
-						: t("bookingNotOpen")}
+						? t("bookingOpenSome", { phone: rowsPhoneArg(outcome.results) })
+						: t("bookingNotOpen", { phone: rowsPhoneArg(outcome.results) })}
 				</p>
 			</div>
 			<ResultsMap

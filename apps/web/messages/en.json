@@ -126,8 +126,8 @@
 				"title": "Read the page"
 			},
 			"contact": {
-				"title": "Call or book",
-				"body": "Call straight from the page, or book online where it is offered."
+				"title": "{phones, select, most {Call or book} some {Call or visit} other {Find the way}}",
+				"body": "{phones, select, most {Call straight from the page, or book online where it is offered.} some {Call from the page where it gives a number, or find the address and the way there.} other {Find the address and the way there on the page.}}"
 			}
 		},
 		"pillarsHeading": "What Apercura commits to",
@@ -295,7 +295,7 @@
 		"countMoreNear": "{count, plural, one {More than # result near you} other {More than # results near you}}",
 		"orderName": "Results are listed by how closely the name matches, then alphabetically. Nobody pays to appear higher.",
 		"orderNear": "Results are listed by distance from you. Nobody pays to appear higher.",
-		"bookingNotOpen": "Online booking is not open yet: call the practice, or contact the establishment.",
+		"bookingNotOpen": "Online booking is not open yet: {phone, select, yes {call the practice, or contact the establishment.} other {contact the practice or the establishment.}}",
 		"action": {
 			"call": "Call {phone}",
 			"establishment": "Through the establishment",
@@ -315,7 +315,7 @@
 			"fallback": "The map is loading. The list above has every address."
 		},
 		"outsidePlace": "Practises outside {where}",
-		"bookingOpenSome": "Some practitioners take online bookings: their next free time is shown. For the others, call the practice or contact the establishment.",
+		"bookingOpenSome": "Some practitioners take online bookings: their next free time is shown. For the others, {phone, select, yes {call the practice or contact the establishment.} other {contact the practice or the establishment.}}",
 		"notCoveredTitle": "Apercura does not cover {country} yet",
 		"notCoveredBody": "For now, Apercura lists the practitioners of these countries. Choose one to search there:"
 	},
@@ -824,6 +824,26 @@
 			"basis": "Purposes: detecting, understanding and fixing malfunctions, and keeping the service secure and available. Legal basis: legitimate interests (GDPR article 6(1)(f)); these reports are also part of securing the processing (article 32).",
 			"storage": "Storage: the reports are kept in Bugsink, open-source error-tracking software that the controller runs itself on its own monitoring server, hosted by the hosting provider named among the recipients. No outside error-tracking service is used, and the reports are shared with no one.",
 			"retention": "Retention: reports are deleted automatically after 30 days, and only the most recent are kept within that time. Should a report contain personal data despite these precautions, it is deleted as soon as this is noticed, and after 30 days in any case. The rights set out on this page apply to these reports as well."
+		},
+		"registries": {
+			"cz-nrpzs": {
+				"publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR) and the Ministry of Health of the Czech Republic"
+			},
+			"at-wien": {
+				"publisher": "Stadt Wien (data from the Ärztekammer für Wien)"
+			},
+			"at-sbg": {
+				"publisher": "Land Salzburg (list of the Ärztekammer für Salzburg)"
+			},
+			"at-sbg-zahn": {
+				"publisher": "Land Salzburg (list of the Zahnärztekammer)"
+			},
+			"geonames": {
+				"name": "GeoNames: populated places and alternate names"
+			},
+			"be-geonames": {
+				"name": "GeoNames: provinces, municipalities, localities and postcodes of Belgium"
+			}
 		}
 	},
 	"AboutPage": {
@@ -1838,7 +1858,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: address, switchboard and the # practitioner who work there, from the national register.} other {{name}: address, switchboard and the # practitioners who work there, from the national register.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {address, switchboard and} other {address and}} the # practitioner who work there, from the national register.} other {{name}: {phone, select, yes {address, switchboard and} other {address and}} the # practitioners who work there, from the national register.}}",
 		"directory": "Directory",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. The national register lists # practitioner working here.} other {{kind}. The national register lists # practitioners working here.}}",

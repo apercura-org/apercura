@@ -126,8 +126,8 @@
 				"title": "Apskatiet lapu"
 			},
 			"contact": {
-				"title": "Zvaniet vai piesakieties",
-				"body": "Zvaniet tieši no lapas vai piesakieties tiešsaistē, kur tas ir iespējams."
+				"title": "{phones, select, most {Zvaniet vai piesakieties} some {Zvaniet vai dodieties uz vietu} other {Atrodiet ceļu}}",
+				"body": "{phones, select, most {Zvaniet tieši no lapas vai piesakieties tiešsaistē, kur tas ir iespējams.} some {Zvaniet no lapas, ja tajā norādīts tālruņa numurs, vai atrodiet adresi un ceļu.} other {Lapā atradīsiet adresi un norādes, kā nokļūt.}}"
 			}
 		},
 		"pillarsHeading": "Ko Apercura apņemas",
@@ -224,7 +224,7 @@
 		"countMoreNear": "{count, plural, zero {Vairāk nekā # rezultātu jūsu tuvumā} one {Vairāk nekā # rezultātu jūsu tuvumā} other {Vairāk nekā # rezultātu jūsu tuvumā}}",
 		"orderName": "Rezultāti sakārtoti pēc tā, cik precīzi atbilst nosaukums, pēc tam alfabētiski. Neviens nemaksā par augstāku vietu.",
 		"orderNear": "Rezultāti sakārtoti pēc attāluma no jums. Neviens nemaksā par augstāku vietu.",
-		"bookingNotOpen": "Apercura Latvijā nepiedāvā pierakstu tiešsaistē: zvaniet iestādei.",
+		"bookingNotOpen": "Apercura Latvijā nepiedāvā pierakstu tiešsaistē: {phone, select, yes {zvaniet iestādei.} other {sazinieties ar iestādi tieši.}}",
 		"action": {
 			"call": "Zvanīt: {phone}",
 			"establishment": "Ar slimnīcas starpniecību",
@@ -244,7 +244,7 @@
 			"fallback": "Karte ielādējas. Sarakstā augstāk ir visas adreses."
 		},
 		"outsidePlace": "Ārpus vietas „{where}”",
-		"bookingOpenSome": "Dažas iestādes pieņem pierakstu tiešsaistē: rādām to tuvāko brīvo laiku. Pārējām iestādēm zvaniet.",
+		"bookingOpenSome": "Dažas iestādes pieņem pierakstu tiešsaistē: rādām to tuvāko brīvo laiku. {phone, select, yes {Pārējām iestādēm zvaniet.} other {Ar pārējām iestādēm sazinieties tieši.}}",
 		"notCoveredTitle": "Apercura vēl nav pieejama {country}",
 		"notCoveredBody": "Pagaidām Apercura aptver iestādes šajās valstīs. Izvēlieties valsti, lai meklētu tajā:"
 	},
@@ -343,8 +343,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation}, {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {adrese, tālrunis un cenas} other {adrese un tālrunis}}, no valsts atvērtajiem datiem (data.gov.lv).",
-		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {adrese, tālrunis un cenas} other {adrese un tālrunis}}, no valsts atvērtajiem datiem (data.gov.lv).",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {adrese, tālrunis un cenas} other {adrese un cenas}}} other {{phone, select, yes {adrese un tālrunis} other {adrese}}}}, no valsts atvērtajiem datiem (data.gov.lv).",
+		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {{phone, select, yes {adrese, tālrunis un cenas} other {adrese un cenas}}} other {{phone, select, yes {adrese un tālrunis} other {adrese}}}}, no valsts atvērtajiem datiem (data.gov.lv).",
 		"unknownProfession": "Veselības aprūpes iestāde",
 		"professionHeading": "Iestāde",
 		"otherQualifications": "Citas kvalifikācijas",
@@ -432,6 +432,11 @@
 			"basis": "Nolūki: atklāt, izprast un novērst darbības traucējumus un uzturēt pakalpojumu drošu un pieejamu. Tiesiskais pamats: leģitīmās intereses (VDAR 6. panta 1. punkta f) apakšpunkts); šie ziņojumi ir arī daļa no apstrādes drošības (32. pants).",
 			"storage": "Glabāšanas vieta: ziņojumi tiek glabāti Bugsink – atvērtā koda kļūdu izsekošanas programmatūrā, ko pārzinis pats darbina savā uzraudzības serverī; serveri mitina saņēmēju vidū norādītais mitināšanas pakalpojuma sniedzējs. Netiek izmantots neviens ārējs kļūdu izsekošanas pakalpojums, un ziņojumi netiek nodoti nevienam.",
 			"retention": "Glabāšana: ziņojumi tiek automātiski dzēsti pēc 30 dienām, un šajā laikā tiek glabāti tikai jaunākie. Ja, neraugoties uz šiem piesardzības pasākumiem, ziņojumā būtu personas dati, tas tiek dzēsts, tiklīdz tas pamanīts, un jebkurā gadījumā pēc 30 dienām. Šajā lapā aprakstītās tiesības attiecas arī uz šiem ziņojumiem."
+		},
+		"registries": {
+			"geonames": {
+				"name": "GeoNames: apdzīvotās vietas un to citi nosaukumi"
+			}
 		}
 	},
 	"AboutPage": {
@@ -524,7 +529,7 @@
 		"count": "{count, plural, zero {# iestāžu} one {# iestāde} other {# iestādes}}",
 		"metaTitle": "{count, plural, zero {{listing} – {place}: # iestāžu · Apercura} one {{listing} – {place}: # iestāde · Apercura} other {{listing} – {place}: # iestādes · Apercura}}",
 		"metaTitlePage": "{listing} – {place}, {page}. lapa · Apercura",
-		"metaDescription": "{count, plural, zero {{place}: # iestāžu sadaļā „{occupation}”, {fees, select, sector {adreses, tālruņi un cenas} other {adreses un tālruņi}}, no valsts atvērtajiem datiem.} one {{place}: # iestāde sadaļā „{occupation}”, {fees, select, sector {adrese, tālrunis un cenas} other {adrese un tālrunis}}, no valsts atvērtajiem datiem.} other {{place}: # iestādes sadaļā „{occupation}”, {fees, select, sector {adreses, tālruņi un cenas} other {adreses un tālruņi}}, no valsts atvērtajiem datiem.}}",
+		"metaDescription": "{count, plural, zero {{place}: # iestāžu sadaļā „{occupation}”, {fees, select, sector {{phone, select, yes {adreses, tālruņi un cenas} other {adreses un cenas}}} other {{phone, select, yes {adreses un tālruņi} other {adreses}}}}, no valsts atvērtajiem datiem.} one {{place}: # iestāde sadaļā „{occupation}”, {fees, select, sector {{phone, select, yes {adrese, tālrunis un cenas} other {adrese un cenas}}} other {{phone, select, yes {adrese un tālrunis} other {adrese}}}}, no valsts atvērtajiem datiem.} other {{place}: # iestādes sadaļā „{occupation}”, {fees, select, sector {{phone, select, yes {adreses, tālruņi un cenas} other {adreses un cenas}}} other {{phone, select, yes {adreses un tālruņi} other {adreses}}}}, no valsts atvērtajiem datiem.}}",
 		"title": "{listing} – {place}",
 		"lead": "{count, plural, zero {{place}: valsts atvērtajos datos šajā sadaļā ir # iestāžu.} one {{place}: valsts atvērtajos datos šajā sadaļā ir # iestāde.} other {{place}: valsts atvērtajos datos šajā sadaļā ir # iestādes.}}",
 		"practitionersHeading": "{count, plural, zero {# iestāžu} one {# iestāde} other {# iestādes}}",
@@ -560,7 +565,7 @@
 		"establishmentsIntro": "Slimnīcas, klīnikas un veselības centri, kuros strādā speciālisti no sadaļas „{occupation}”.",
 		"allSpecialties": "Visi iestāžu veidi – {place}",
 		"hubMetaTitle": "{count, plural, zero {{listing} Latvijā: # iestāžu · Apercura} one {{listing} Latvijā: # iestāde · Apercura} other {{listing} Latvijā: # iestādes · Apercura}}",
-		"hubMetaDescription": "{count, plural, zero {# iestāžu sadaļā „{occupation}” Latvijā, pa pašvaldībām: {fees, select, sector {adreses, tālruņi un cenas} other {adreses un tālruņi}}, no valsts atvērtajiem datiem.} one {# iestāde sadaļā „{occupation}” Latvijā, pa pašvaldībām: {fees, select, sector {adrese, tālrunis un cenas} other {adrese un tālrunis}}, no valsts atvērtajiem datiem.} other {# iestādes sadaļā „{occupation}” Latvijā, pa pašvaldībām: {fees, select, sector {adreses, tālruņi un cenas} other {adreses un tālruņi}}, no valsts atvērtajiem datiem.}}",
+		"hubMetaDescription": "{count, plural, zero {# iestāžu sadaļā „{occupation}” Latvijā, pa pašvaldībām: {fees, select, sector {{phone, select, yes {adreses, tālruņi un cenas} other {adreses un cenas}}} other {{phone, select, yes {adreses un tālruņi} other {adreses}}}}, no valsts atvērtajiem datiem.} one {# iestāde sadaļā „{occupation}” Latvijā, pa pašvaldībām: {fees, select, sector {{phone, select, yes {adrese, tālrunis un cenas} other {adrese un cenas}}} other {{phone, select, yes {adrese un tālrunis} other {adrese}}}}, no valsts atvērtajiem datiem.} other {# iestādes sadaļā „{occupation}” Latvijā, pa pašvaldībām: {fees, select, sector {{phone, select, yes {adreses, tālruņi un cenas} other {adreses un cenas}}} other {{phone, select, yes {adreses un tālruņi} other {adreses}}}}, no valsts atvērtajiem datiem.}}",
 		"hubTitle": "{listing} Latvijā",
 		"hubLead": "{count, plural, zero {Valsts atvērtajos datos šajā sadaļā Latvijā ir # iestāžu.} one {Valsts atvērtajos datos šajā sadaļā Latvijā ir # iestāde.} other {Valsts atvērtajos datos šajā sadaļā Latvijā ir # iestādes.}}",
 		"departmentsHeading": "{listing} pa pašvaldībām",
@@ -596,7 +601,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, zero {{name}: adrese, centrālais tālrunis un # ārstu, kas tur strādā, no valsts reģistra.} one {{name}: adrese, centrālais tālrunis un # ārsts, kas tur strādā, no valsts reģistra.} other {{name}: adrese, centrālais tālrunis un # ārsti, kas tur strādā, no valsts reģistra.}}",
+		"metaDescription": "{count, plural, zero {{name}: {phone, select, yes {adrese, centrālais tālrunis un} other {adrese un}} # ārstu, kas tur strādā, no valsts reģistra.} one {{name}: {phone, select, yes {adrese, centrālais tālrunis un} other {adrese un}} # ārsts, kas tur strādā, no valsts reģistra.} other {{name}: {phone, select, yes {adrese, centrālais tālrunis un} other {adrese un}} # ārsti, kas tur strādā, no valsts reģistra.}}",
 		"directory": "Katalogs",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, zero {{kind}. Valsts reģistrā norādīts # ārstu, kas strādā šeit.} one {{kind}. Valsts reģistrā norādīts # ārsts, kas strādā šeit.} other {{kind}. Valsts reģistrā norādīti # ārsti, kas strādā šeit.}}",

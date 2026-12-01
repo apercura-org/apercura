@@ -1,6 +1,8 @@
 import "server-only";
 
+import { PUBLIC_PRACTICE_KINDS } from "@apercura/core";
 import { cacheLife, cacheTag } from "next/cache";
+import type { PhoneCount } from "~/lib/phone-reach";
 import { NOT_DEPARTMENT_CITY, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
 import type { CoverageDepartment } from "~/lib/regional-gap";
@@ -279,6 +281,54 @@ export async function getMarketOverview(country: string, limit = 12): Promise<Ma
 		FROM directory.practitioner_pages WHERE indexable AND country = ${country}
 	`;
 	return { available: true, professions, listings, updatedAt: latest?.updatedAt ?? null };
+}
+
+export type PhoneCoverage = PhoneCount & {
+	/** The same count for each listing of the market, by listing slug. */
+	listings: Record<string, PhoneCount>;
+};
+
+/**
+ * How many of a market's indexable pages show a phone, in all and by listing: what its home
+ * says of calling (`phoneReach`), and what a listing's hub promises in its description. A page
+ * shows a phone when one of its public places has a number and its owner has not hidden it
+ * from the published page, as the page decides (`pageShowsPhone`). Read from the tables the
+ * pages are built from, as the home's register figures are (`getRegistryFigures`): their
+ * indexes, not the pages' payloads, which France's half a million pages would make slow.
+ * Cached like the home's figures, and expired with the market's import.
+ */
+export async function getPhoneCoverage(country: string): Promise<PhoneCoverage> {
+	"use cache";
+	cacheTag(cacheTags.coarse.practitioner, cacheTags.market(country), cacheTags.coarse.market);
+	if (!hasDatabaseUrl()) {
+		cacheLife("minutes");
+		return { pages: 0, withPhone: 0, listings: {} };
+	}
+	cacheLife("days");
+	const rows = await getSql()<{ listingSlug: string | null; pages: number; withPhone: number }[]>`
+		SELECT p.listing_slug AS "listingSlug", count(*)::integer AS pages,
+			count(*) FILTER (WHERE (pr.published_at IS NULL OR pr.show_phone) AND EXISTS (
+				SELECT 1 FROM directory.activities a
+				JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+				WHERE a.practitioner_id = p.id AND a.removed_at IS NULL AND NOT a.hidden
+					AND a.practice_kind = ANY(${[...PUBLIC_PRACTICE_KINDS]}::text[])
+					AND nullif(btrim(s.phone), '') IS NOT NULL
+			))::integer AS "withPhone"
+		FROM directory.practitioners p
+		LEFT JOIN directory.practitioner_profiles pr ON pr.practitioner_id = p.id
+		WHERE p.country = ${country} AND p.status = 'active' AND p.indexable
+			AND p.withheld_at IS NULL
+		GROUP BY p.listing_slug
+	`;
+	const coverage: PhoneCoverage = { pages: 0, withPhone: 0, listings: {} };
+	for (const row of rows) {
+		coverage.pages += row.pages;
+		coverage.withPhone += row.withPhone;
+		if (row.listingSlug) {
+			coverage.listings[row.listingSlug] = { pages: row.pages, withPhone: row.withPhone };
+		}
+	}
+	return coverage;
 }
 
 /**

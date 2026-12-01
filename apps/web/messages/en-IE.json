@@ -87,8 +87,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {address, phone and fees} other {address, phone and type of facility}}, from Ireland's public registers.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {address, phone and fees} other {address, phone and type of facility}}, from Ireland's public registers.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address, phone and type of facility} other {address and type of facility}}}}, from Ireland's public registers.",
+		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address, phone and type of facility} other {address and type of facility}}}}, from Ireland's public registers.",
 		"unknownProfession": "Health facility",
 		"professionHeading": "Facility",
 		"unnamedPlace": "Facility",
@@ -109,7 +109,7 @@
 	"Listing": {
 		"count": "{count, plural, one {# facility} other {# facilities}}",
 		"metaTitle": "{count, plural, one {{listing} in {place}: # facility · Apercura} other {{listing} in {place}: # facilities · Apercura}}",
-		"metaDescription": "{count, plural, one {# facility listed as {occupation} in {place}: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from Ireland's public registers.} other {# facilities listed as {occupation} in {place}: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from Ireland's public registers.}}",
+		"metaDescription": "{count, plural, one {# facility listed as {occupation} in {place}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from Ireland's public registers.} other {# facilities listed as {occupation} in {place}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from Ireland's public registers.}}",
 		"lead": "{count, plural, one {The public registers list # facility of this kind in {place}.} other {The public registers list # facilities of this kind in {place}.}}",
 		"practitionersHeading": "{count, plural, one {The facility} other {The # facilities}}",
 		"columns": {
@@ -121,7 +121,7 @@
 		"communesHeading": "{listing}: towns of {place}",
 		"nearbyHeading": "{listing}: nearby towns",
 		"hubMetaTitle": "{count, plural, one {{listing} in Ireland: # facility · Apercura} other {{listing} in Ireland: # facilities · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# facility listed as {occupation} in Ireland, by county: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from Ireland's public registers.} other {# facilities listed as {occupation} in Ireland, by county: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from Ireland's public registers.}}",
+		"hubMetaDescription": "{count, plural, one {# facility listed as {occupation} in Ireland, by county: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from Ireland's public registers.} other {# facilities listed as {occupation} in Ireland, by county: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from Ireland's public registers.}}",
 		"hubTitle": "{listing} in Ireland",
 		"hubLead": "{count, plural, one {The public registers list # facility of this kind in Ireland.} other {The public registers list # facilities of this kind in Ireland.}}",
 		"departmentsHeading": "{listing} by county",

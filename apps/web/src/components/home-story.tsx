@@ -9,10 +9,13 @@ import {
 import NextLink from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ComponentType } from "react";
+import { marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
+import { marketPhoneReach } from "~/lib/phone-reach";
 import { getPillars, type Pillar } from "~/lib/pillars";
 import { rhythm, sectionTitle } from "~/lib/rhythm";
+import { getPhoneCoverage } from "~/server/queries/hubs";
 import { iconWell } from "./home-tiles";
 import { SampleStamp } from "./sample-stamp";
 
@@ -24,14 +27,24 @@ import { SampleStamp } from "./sample-stamp";
 /** The three steps of a visit, in order. The second reads the sample stamp beside them. */
 const STEPS = ["search", "page", "contact"] as const;
 
-/** How it works: three numbered steps, beside the sample stamp (a page as the register fills it). */
+/**
+ * How it works: three numbered steps, beside the sample stamp (a page as the register fills it).
+ * The last step says "call" only as far as the market's pages have phones (`marketPhoneReach`):
+ * where few or none do, it points to the address and the way there.
+ */
 export async function HomeHowItWorks({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "HomePage" });
+	const phones = marketPhoneReach(await getPhoneCoverage(marketOf(locale)));
+	const title = {
+		search: t("howItWorks.search.title"),
+		page: t("howItWorks.page.title"),
+		contact: t("howItWorks.contact.title", { phones }),
+	};
 	const body = {
 		search: t("howItWorks.search.body"),
 		// The market's own words on what its pages hold before they are claimed.
 		page: t("specimen.intro"),
-		contact: t("howItWorks.contact.body"),
+		contact: t("howItWorks.contact.body", { phones }),
 	};
 	return (
 		<section
@@ -53,7 +66,7 @@ export async function HomeHowItWorks({ locale }: { locale: Locale }) {
 								{index + 1}
 							</span>
 							<div className="flex max-w-[60ch] flex-col gap-1 pt-2">
-								<h3 className="type-subtitle text-ink">{t(`howItWorks.${step}.title`)}</h3>
+								<h3 className="type-subtitle text-ink">{title[step]}</h3>
 								<p className="text-body text-ink-muted">{body[step]}</p>
 							</div>
 						</li>

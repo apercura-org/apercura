@@ -47,6 +47,7 @@ import {
 	type Messages,
 	type ProseRef,
 	type SectionSpec,
+	type SourceRow,
 	type TextRef,
 	type TextsRef,
 } from "~/lib/legal/pages";
@@ -67,6 +68,32 @@ async function messages(locale: Locale, namespace: string): Promise<Messages> {
 		locale,
 		namespace: namespace as "AboutPage",
 	})) as unknown as Messages;
+}
+
+/**
+ * The sources as the page's language names them: a registry whose name or publisher the
+ * catalogs word (`Institutional.registries.<id>.name`, `.publisher`) takes those words, in the
+ * page's language, instead of the registry's own (an English dataset title on an Estonian page,
+ * a publisher joined by English words on a Czech one). The others keep theirs and their `lang`.
+ */
+async function inPageLanguage<T extends { name: string; publisher: string; lang?: string }>(
+	ctx: LegalContext,
+	items: readonly T[],
+	idOf: (item: T) => string,
+): Promise<T[]> {
+	const t = await ctx.messages("Institutional");
+	return items.map((item) => {
+		const name = `registries.${idOf(item)}.name`;
+		const publisher = `registries.${idOf(item)}.publisher`;
+		if (!t.has(name) && !t.has(publisher)) return item;
+		return {
+			...item,
+			name: t.has(name) ? t(name) : item.name,
+			publisher: t.has(publisher) ? t(publisher) : item.publisher,
+			// Now in the page's language; the attribution keeps its own.
+			lang: undefined,
+		};
+	});
 }
 
 async function text(ref: TextRef, ctx: LegalContext): Promise<string> {
@@ -240,7 +267,7 @@ async function BlockView({
 		case "sourceList":
 			return (
 				<ul className="flex max-w-[65ch] flex-col gap-4">
-					{(await block.items(ctx)).map((source) => (
+					{(await inPageLanguage(ctx, await block.items(ctx), (item) => item.id)).map((source) => (
 						<li key={source.id} className="flex flex-col gap-1 text-body text-ink">
 							<ExternalLink href={source.url} externalLabel={external}>
 								{source.lang ? <span lang={source.lang}>{source.name}</span> : source.name}
@@ -269,7 +296,9 @@ async function BlockView({
 				text(block.columns.use, ctx),
 				text(block.columns.licence, ctx),
 				text(block.columns.last, ctx),
-				block.rows(ctx),
+				Promise.resolve(block.rows(ctx)).then((items) =>
+					inPageLanguage(ctx, items, (item: SourceRow) => item.key),
+				),
 			]);
 			return (
 				<DataTable caption={caption} captionHidden stacked>

@@ -1,0 +1,132 @@
+import { expect, type Page, test } from "@playwright/test";
+
+/*
+ * No text promises a phone where there is none (#284), against the SYNTHETIC fixtures of every
+ * market (packages/etl/fixtures): the home's last step follows the share of the market's pages
+ * with a phone, and a page's, a listing's or a search's description names a phone only when
+ * there is one. Also the words of the same pages that were English or plural where they should
+ * not be: the Czech data page's publisher, the Baltic institutions' kind.
+ */
+
+const description = (page: Page) =>
+	page.locator('meta[name="description"]').getAttribute("content");
+
+/** The home's "How it works" section. */
+const howItWorks = (page: Page) => page.locator('section[aria-labelledby="specimen-heading"]');
+
+test.describe("a market where no page has a phone", () => {
+	test.use({ locale: "lt-LT" });
+
+	test("its home points to the address and the way there, never to a call", async ({ page }) => {
+		await page.goto("/lt");
+		const steps = howItWorks(page);
+		await expect(steps.getByRole("heading", { name: "Raskite kelią", level: 3 })).toBeVisible();
+		await expect(steps).not.toContainText(/Skambinkite|telefon/i);
+	});
+
+	test("its institution's description, title and badge name no phone and the kind in the singular", async ({
+		page,
+	}) => {
+		await page.goto("/lt/istaiga/vsi-pavyzdzio-ligonine-9002-90000003");
+		expect(await description(page)).not.toMatch(/telefon|skambin/i);
+		await expect(page).toHaveTitle(/, ligoninė,/);
+		await expect(page).not.toHaveTitle(/ligoninės/);
+		await expect(page.locator("main").getByText("Ligoninė", { exact: true }).first()).toBeVisible();
+		await expect(page.locator("main").getByText("Ligoninės", { exact: true })).toHaveCount(0);
+	});
+
+	test("its search says to contact a place, not to call it", async ({ page }) => {
+		await page.goto(`/lt/paieska?quoi=${encodeURIComponent("odontologas")}`);
+		await expect(page.locator("main")).toContainText("kreipkitės tiesiai į įstaigą");
+		await expect(page.locator("main")).not.toContainText(/skambinkite/i);
+	});
+});
+
+test.describe("pages without a phone in other markets", () => {
+	const cases: [string, string, RegExp][] = [
+		["en-GB", "/gb/practice/example-dental-practice-v99001", /phone/i],
+		["en-IE", "/ie/facility/example-pharmacy-blanchardstown-p9001", /phone/i],
+		["sl-SI", "/si/zdravnik/ana-primer-si90001", /telefon|pokli/i],
+	];
+	for (const [locale, path, words] of cases) {
+		test(`${path} (${locale}) promises no phone in its description`, async ({ browser }) => {
+			const context = await browser.newContext({ locale });
+			const page = await context.newPage();
+			const response = await page.goto(path);
+			expect(response?.status()).toBe(200);
+			expect(await description(page)).not.toMatch(words);
+			await context.close();
+		});
+	}
+
+	test("a page with a phone still names it", async ({ browser }) => {
+		const context = await browser.newContext({ locale: "en-GB" });
+		const page = await context.newPage();
+		await page.goto("/gb/practice/the-example-surgery-a99001");
+		expect(await description(page)).toMatch(/phone/);
+		await context.close();
+	});
+});
+
+test.describe("Latvia: pharmacies have phones, hospitals none", () => {
+	test.use({ locale: "lv-LV" });
+
+	test("the hospitals' hub promises no phone, the pharmacies' does", async ({ page }) => {
+		await page.goto("/lv/slimnicas");
+		expect(await description(page)).not.toMatch(/tālr/i);
+		await page.goto("/lv/aptiekas");
+		expect(await description(page)).toMatch(/tālr/i);
+	});
+
+	test("a hospital's title and badge name its kind in the singular", async ({ page }) => {
+		await page.goto("/lv/iestade/paraugu-regionala-slimnica-s9004");
+		await expect(page).toHaveTitle(/, slimnīca,/);
+		await expect(page.locator("main").getByText("Slimnīcas", { exact: true })).toHaveCount(0);
+		expect(await description(page)).not.toMatch(/tālr/i);
+	});
+
+	test("the home says to call where a page gives a number", async ({ page }) => {
+		await page.goto("/lv");
+		await expect(
+			howItWorks(page).getByRole("heading", { name: "Zvaniet vai dodieties uz vietu", level: 3 }),
+		).toBeVisible();
+	});
+});
+
+test.describe("the sources' publishers in the page's language", () => {
+	test("the Czech data page names its publishers in Czech", async ({ browser }) => {
+		const context = await browser.newContext({ locale: "cs-CZ" });
+		const page = await context.newPage();
+		await page.goto("/cz/data");
+		await expect(
+			page.getByText(
+				"Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR) a Ministerstvo zdravotnictví ČR",
+				{ exact: true },
+			),
+		).toBeVisible();
+		await expect(page.locator("main")).not.toContainText("Ministry of Health");
+		await context.close();
+	});
+
+	test("the Austrian data page names Vienna's list in German", async ({ browser }) => {
+		const context = await browser.newContext({ locale: "de-AT" });
+		const page = await context.newPage();
+		await page.goto("/at/daten");
+		await expect(
+			page.getByText("Stadt Wien (Daten der Ärztekammer für Wien)", { exact: true }),
+		).toBeVisible();
+		await expect(page.locator("main")).not.toContainText("data from the");
+		await context.close();
+	});
+
+	test("the Estonian data page names GeoNames' places in Estonian", async ({ browser }) => {
+		const context = await browser.newContext({ locale: "et-EE" });
+		const page = await context.newPage();
+		await page.goto("/ee/andmed");
+		await expect(
+			page.getByText("GeoNames: asustusüksused ja nende muud nimed", { exact: true }),
+		).toBeVisible();
+		await expect(page.locator("main")).not.toContainText("populated places");
+		await context.close();
+	});
+});

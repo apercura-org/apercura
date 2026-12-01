@@ -37,6 +37,7 @@ import { genderOf, getTaxonomyLabels, inSentence } from "~/lib/labels";
 import { professionFees, professionSlugOf, showsBillingFacts } from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
 import { ownerContentOf } from "~/lib/owner-content";
+import { pageShowsPhone, phoneArg } from "~/lib/phone-reach";
 import { isDepartmentCity, placeName } from "~/lib/places";
 import { displayId, identityOf, parsePractitionerKey } from "~/lib/practitioner-key";
 import {
@@ -166,6 +167,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		occupation,
 		place: place ?? "",
 		fees: professionFees(locale, payload.professionCode) ? "sector" : "other",
+		// The description names a phone only when the page shows one.
+		phone: phoneArg(pageShowsPhone(payload)),
 	};
 	// A Croatian institution's description names its locations, never a doctor's practices.
 	const institution = payload.country === "HR" && isHrFacilityProfession(payload.professionCode);

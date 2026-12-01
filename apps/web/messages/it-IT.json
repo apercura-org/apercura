@@ -90,8 +90,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} a {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {indirizzo, telefono e tariffe} other {indirizzo e tipo di struttura}}, secondo i dati aperti del Ministero della Salute.",
-		"metaDescriptionPlace": "{name}, {occupation} a {place}: {fees, select, sector {indirizzo, telefono e tariffe} other {indirizzo e tipo di struttura}}, secondo i dati aperti del Ministero della Salute.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {indirizzo, telefono e tariffe} other {indirizzo e tariffe}}} other {indirizzo e tipo di struttura}}, secondo i dati aperti del Ministero della Salute.",
+		"metaDescriptionPlace": "{name}, {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzo, telefono e tariffe} other {indirizzo e tariffe}}} other {indirizzo e tipo di struttura}}, secondo i dati aperti del Ministero della Salute.",
 		"unknownProfession": "Struttura sanitaria",
 		"professionHeading": "Struttura",
 		"fieldsOfCare": "Aree di ricovero",
@@ -113,7 +113,7 @@
 	"Listing": {
 		"count": "{count, plural, one {# struttura} many {# di strutture} other {# strutture}}",
 		"metaTitle": "{count, plural, one {{listing} a {place}: # struttura · Apercura} many {{listing} a {place}: # di strutture · Apercura} other {{listing} a {place}: # strutture · Apercura}}",
-		"metaDescription": "{count, plural, one {# struttura registrata come {occupation} a {place}: {fees, select, sector {indirizzi, telefoni e tariffe} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} many {# di strutture registrate come {occupation} a {place}: {fees, select, sector {indirizzi, telefoni e tariffe} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} other {# strutture registrate come {occupation} a {place}: {fees, select, sector {indirizzi, telefoni e tariffe} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.}}",
+		"metaDescription": "{count, plural, one {# struttura registrata come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} many {# di strutture registrate come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} other {# strutture registrate come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.}}",
 		"lead": "{count, plural, one {I dati del Ministero della Salute contano # struttura di questo tipo a {place}.} many {I dati del Ministero della Salute contano # di strutture di questo tipo a {place}.} other {I dati del Ministero della Salute contano # strutture di questo tipo a {place}.}}",
 		"practitionersHeading": "{count, plural, one {La struttura} many {Le # di strutture} other {Le # strutture}}",
 		"columns": {
@@ -126,7 +126,7 @@
 		"nearbyHeading": "{listing}: comuni vicini",
 		"authoritiesHeading": "{listing}: province di {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} in Italia: # struttura · Apercura} many {{listing} in Italia: # di strutture · Apercura} other {{listing} in Italia: # strutture · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# struttura registrata come {occupation} in Italia, per regione: {fees, select, sector {indirizzi, telefoni e tariffe} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} many {# di strutture registrate come {occupation} in Italia, per regione: {fees, select, sector {indirizzi, telefoni e tariffe} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} other {# strutture registrate come {occupation} in Italia, per regione: {fees, select, sector {indirizzi, telefoni e tariffe} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.}}",
+		"hubMetaDescription": "{count, plural, one {# struttura registrata come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} many {# di strutture registrate come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} other {# strutture registrate come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.}}",
 		"hubTitle": "{listing} in Italia",
 		"hubLead": "{count, plural, one {I dati del Ministero della Salute contano # struttura di questo tipo in Italia.} many {I dati del Ministero della Salute contano # di strutture di questo tipo in Italia.} other {I dati del Ministero della Salute contano # strutture di questo tipo in Italia.}}",
 		"departmentsHeading": "{listing} per regione",
