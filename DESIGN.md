@@ -53,7 +53,7 @@ Light, dark, or the system's (the default), chosen in the footer and remembered 
 
 - **Scale.** Astryx's type scale from an 18 px base, ratio 1.2. Body text is 18 px or more on patient surfaces, at most 65 ch wide.
 - **Files.** `apps/web/src/fonts/allo/build.sh` cuts the variable font to what the site sets (weights 400 to 700, latin and latin-ext, plus `tnum`, `case`, `cv03`, `cv04`) and vendors it with `OFL.txt`. `apps/web/src/app/fonts.ts` loads it from the site's own origin with `font-display: swap`; the latin file is preloaded. The fallback in `apps/web/src/app/fonts.css` is Arial scaled to Allo's metrics, so the swap does not reflow.
-- **Open Graph images** use static cuts in `apps/web/src/fonts/allo/og`, listed in `apps/web/src/server/og/font-files.ts`.
+- **Open Graph images** use static cuts in `apps/web/src/fonts/allo/og`, listed in `apps/web/src/server/og/font-files.ts`. Allo draws no Greek: Cyprus's images take it from Noto Sans cuts in `apps/web/src/fonts/noto-sans/og` (SIL OFL 1.1), never from a font fetched at render time. Each image is printed in the language of the page that shares it.
 - **Legibility.** Body copy turns on the tailed l and the serifed I (`cv03`, `cv04`), so Il1 never read alike.
 - **Figures.** Times, fees, counts, phone and register numbers use tabular figures.
 - Hierarchy comes from size, weight and space, never colour. No capitals for emphasis, no tracked-out labels, no kicker above a heading.

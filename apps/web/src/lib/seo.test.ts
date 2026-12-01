@@ -11,6 +11,7 @@ import {
 	homeAlternates,
 	marketAlternates,
 	ogImageOf,
+	ogImageUrl,
 	pickTitle,
 	shortPlaceName,
 	sitemapAlternates,
@@ -18,6 +19,7 @@ import {
 	TITLE_MAX,
 	withoutBrand,
 } from "./seo";
+import { siteOrigin } from "./site-url";
 import { francePath, sitemapIndexXml, urlSetXml } from "./sitemap-xml";
 
 describe("Open Graph images", () => {
@@ -42,6 +44,15 @@ describe("Open Graph images", () => {
 		expect(ogImageOf("IE_PHARMACY")).toBe("annuaire");
 		expect(ogImageOf("IE_HEALTH_CENTRE")).toBe("annuaire");
 		expect(ogImageOf("MT_PHARMACY")).toBe("annuaire");
+	});
+
+	it("prints the image in the page's locale, the directory's where it has no profession's", () => {
+		const origin = siteOrigin();
+		expect(ogImageUrl("medecin", "fr")).toBe(`${origin}/og/medecin.png`);
+		expect(ogImageUrl("medecin", "en")).toBe(`${origin}/og/fr-en.medecin.png`);
+		expect(ogImageUrl("annuaire", "el-CY")).toBe(`${origin}/og/cy.annuaire.png`);
+		expect(ogImageUrl("medecin", "en-GB")).toBe(`${origin}/og/gb.annuaire.png`);
+		expect(ogImageUrl("infirmier", "fr-CH")).toBe(`${origin}/og/ch-fr.annuaire.png`);
 	});
 });
 

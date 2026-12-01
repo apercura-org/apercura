@@ -150,6 +150,9 @@
 	},
 	"OgImage": {
 		"runningHead": "Elenco aperto delle strutture sanitarie",
+		"titles": {
+			"annuaire": "Ospedali, cliniche, case per anziani e farmacie, per tipo e per luogo."
+		},
 		"practitioner": {
 			"folio": "Chiave {rpps}"
 		}

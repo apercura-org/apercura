@@ -12,6 +12,7 @@ import {
 	OG_LOCALES,
 } from "~/i18n/locales";
 import type { Href } from "~/i18n/navigation";
+import { type OgImage, ogImageFile, ogImagesOf } from "./og-files";
 import { robotsFor } from "./robots";
 import { absoluteUrl, siteOrigin } from "./site-url";
 
@@ -45,8 +46,8 @@ export { OG_LOCALES };
 /** BCP 47 language tags of the page content (JSON-LD `inLanguage`). */
 export const CONTENT_LANGUAGES: Record<Locale, string> = LOCALE_TAGS;
 
-/** One static Open Graph image per profession, plus one for every other page. */
-export type OgImage = "medecin" | "chirurgien-dentiste" | "sage-femme" | "infirmier" | "annuaire";
+/** One static Open Graph image per profession, plus one for every other page (./og-files). */
+export type { OgImage };
 
 export function ogImageOf(professionCode: string): OgImage {
 	// A UK practice: the directory's image (the profession images speak of France's practitioners).
@@ -84,11 +85,38 @@ export function ogImageOf(professionCode: string): OgImage {
 	return "medecin";
 }
 
-export const ogImageUrl = (image: OgImage) => `${siteOrigin()}/og/${image}.png`;
+/**
+ * The generic Open Graph image of a page in `locale` (`app/og/[image]`), printed in its language:
+ * the directory's for a profession the locale has no image of.
+ */
+export function ogImageUrl(image: OgImage, locale: Locale): string {
+	const shown = ogImagesOf(locale).includes(image) ? image : "annuaire";
+	return `${siteOrigin()}/og/${ogImageFile(shown, locale)}`;
+}
+
+/**
+ * The generic Open Graph image of a page in `locale`, as metadata: 1200 × 630, with its text
+ * alternative from the catalog it is printed from.
+ */
+export async function localeOgImage(locale: Locale, name: OgImage = "annuaire") {
+	const image = ogImagesOf(locale).includes(name) ? name : "annuaire";
+	const t = await getTranslations({ locale, namespace: "OgImage" });
+	return {
+		url: ogImageUrl(image, locale),
+		width: 1200,
+		height: 630,
+		alt: t(`titles.${image}`),
+		type: "image/png",
+	};
+}
 
 /** The Open Graph image of one practitioner page (`app/og/praticien/[file]`). */
-export const practitionerOgImageUrl = (slug: string) =>
-	`${siteOrigin()}/og/praticien/${encodeURIComponent(slug)}.png`;
+export const practitionerOgImageUrl = (segment: string) =>
+	`${siteOrigin()}/og/praticien/${encodeURIComponent(segment)}.png`;
+
+/** The Open Graph image of one establishment page (`app/og/etablissement/[file]`). */
+export const establishmentOgImageUrl = (segment: string) =>
+	`${siteOrigin()}/og/etablissement/${encodeURIComponent(segment)}.png`;
 
 /** A page's own Open Graph image, shown before its generic one (`image`). */
 export type OwnOgImage = { url: string; alt: string };
@@ -246,6 +274,7 @@ export async function pageMetadata(input: PageMetadataInput): Promise<Metadata> 
 	const languages = input.languages ?? marketAlternates(input.href, input.locale);
 	return documentMetadata({
 		url: absoluteUrl(input.href, input.locale),
+		locale: input.locale,
 		ogLocale: OG_LOCALES[input.locale],
 		title: input.title,
 		description: input.description,
@@ -263,6 +292,8 @@ export async function pageMetadata(input: PageMetadataInput): Promise<Metadata> 
  */
 export async function documentMetadata(input: {
 	url: string;
+	/** The page's language: its generic image and the image's text alternative are printed in it. */
+	locale: Locale;
 	ogLocale: string;
 	title: string;
 	description: string;
@@ -272,16 +303,7 @@ export async function documentMetadata(input: {
 	type?: "website" | "profile";
 	languages?: Record<string, string>;
 }): Promise<Metadata> {
-	const name = input.image ?? "annuaire";
-	// The images are printed in French (shared on French results): so is their text alternative.
-	const tImage = await getTranslations({ locale: "fr", namespace: "OgImage" });
-	const image = {
-		url: ogImageUrl(name),
-		width: 1200,
-		height: 630,
-		alt: tImage(`titles.${name}`),
-		type: "image/png",
-	};
+	const image = await localeOgImage(input.locale, input.image);
 	// Crawlers take the first image they can read: the page's own, else the generic one.
 	const images = input.ownImage
 		? [{ ...image, url: input.ownImage.url, alt: input.ownImage.alt }, image]
@@ -307,7 +329,8 @@ export async function documentMetadata(input: {
 			card: "summary_large_image",
 			title: input.title,
 			description: input.description,
-			images: [images[0]?.url ?? image.url],
+			// The first Open Graph image, with its text alternative (`twitter:image:alt`).
+			images: [{ url: images[0]?.url ?? image.url, alt: images[0]?.alt ?? image.alt }],
 		},
 	};
 }

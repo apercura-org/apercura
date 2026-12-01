@@ -148,6 +148,9 @@
 	},
 	"OgImage": {
 		"runningHead": "Open directory of health facilities",
+		"titles": {
+			"annuaire": "Pharmacies, nursing homes, hospitals and health centres, by kind and by place."
+		},
 		"practitioner": {
 			"folio": "Key {rpps}"
 		}

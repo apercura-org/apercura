@@ -51,6 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
 		verification: siteVerification(serverEnv),
 		...(await documentMetadata({
 			url: `${siteOrigin()}/`,
+			locale: INTERNATIONAL_LOCALE,
 			ogLocale: OG_LOCALES[INTERNATIONAL_LOCALE],
 			title: t("metaTitle"),
 			description: t("metaDescription"),

@@ -39,6 +39,7 @@ import {
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, establishmentNode, graph, ids, webPageNode } from "~/lib/structured-data";
 import { databaseAvailable } from "~/server/db";
+import { establishmentOgImageOf } from "~/server/og/establishment-image";
 import { getEstablishment, sampleEstablishmentSlugs } from "~/server/queries/establishment";
 
 export const ensureStatic = "navigation";
@@ -96,6 +97,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			DESCRIPTION_MAX,
 		),
 		indexable,
+		// The establishment's own card first; the directory's image as the fallback.
+		ownImage: await establishmentOgImageOf(page, locale),
 	});
 }
 

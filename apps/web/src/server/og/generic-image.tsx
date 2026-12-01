@@ -1,22 +1,15 @@
+import "server-only";
+
 import { paletteHex } from "@apercura/ui/tokens";
+import { cacheLife } from "next/cache";
 import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
+import type { Locale } from "~/i18n/locales";
 import { lockupHeightFor, OgLockup } from "~/lib/brand-image";
-import { OG_FONT_FAMILY } from "~/server/og/font-files";
-import { ogFonts } from "~/server/og/fonts";
-
-/**
- * One static Open Graph image per profession (and one for listings):
- * `/og/medecin.png`, `/og/chirurgien-dentiste.png`, `/og/sage-femme.png`,
- * `/og/infirmier.png`, `/og/annuaire.png`. Prerendered at build time. Practitioner
- * pages have their own (`/og/praticien/{slug}.png`), with these as the fallback.
- */
-const IMAGES = ["medecin", "chirurgien-dentiste", "sage-femme", "infirmier", "annuaire"] as const;
-type ImageName = (typeof IMAGES)[number];
-
-export function generateStaticParams() {
-	return IMAGES.map((image) => ({ image: `${image}.png` }));
-}
+import type { OgImage } from "~/lib/og-files";
+import { OG_FONT_FAMILY } from "./font-files";
+import { ogFonts } from "./fonts";
+import { compactPng } from "./png";
 
 /**
  * The neutral print: white paper, graphite ink, hairlines and the quiet shade. No stamp: nothing
@@ -30,15 +23,20 @@ const {
 	ruleSoft: RULE,
 } = paletteHex;
 
-export async function GET(_request: Request, { params }: RouteContext<"/og/[image]">) {
-	const { image } = await params;
-	const name = image.replace(/\.png$/, "") as ImageName;
-	if (!IMAGES.includes(name)) return new Response("Not found", { status: 404 });
-	// Shared on French search results and social networks: printed in French.
-	const t = await getTranslations({ locale: "fr", namespace: "OgImage" });
+/**
+ * A generic Open Graph image (`/og/[image]`) as a palette PNG (./png): the running head, the
+ * lockup, the image's title and the footer of the locale's own catalog (`OgImage`), with the faces
+ * in the repository (./fonts). Cached for good: it changes only with a deploy, whose build renders
+ * it again.
+ */
+export async function genericOgImage(image: OgImage, locale: Locale): Promise<Uint8Array> {
+	"use cache";
+	cacheLife("max");
+	const t = await getTranslations({ locale, namespace: "OgImage" });
 	const fonts = await ogFonts();
-	return new ImageResponse(
+	const response = new ImageResponse(
 		<div
+			lang={locale}
 			style={{
 				width: "100%",
 				height: "100%",
@@ -79,7 +77,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/og/[imag
 						lineHeight: 1.2,
 					}}
 				>
-					{t(`titles.${name}`)}
+					{t(`titles.${image}`)}
 				</div>
 			</div>
 			<div
@@ -102,4 +100,5 @@ export async function GET(_request: Request, { params }: RouteContext<"/og/[imag
 			fonts,
 		},
 	);
+	return compactPng(response);
 }

@@ -148,6 +148,9 @@
 	},
 	"OgImage": {
 		"runningHead": "Open directory of pharmacies",
+		"titles": {
+			"annuaire": "Community pharmacies in Malta and Gozo, by place."
+		},
 		"practitioner": {
 			"folio": "Licence {rpps}"
 		}

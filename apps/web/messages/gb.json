@@ -147,6 +147,9 @@
 	},
 	"OgImage": {
 		"runningHead": "Open directory of UK practices",
+		"titles": {
+			"annuaire": "GP practices, dentists and pharmacies in the UK, by kind and by place."
+		},
 		"practitioner": {
 			"folio": "Code {rpps}"
 		}
