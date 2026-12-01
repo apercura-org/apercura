@@ -53,6 +53,7 @@ const LICENCE_OF: Readonly<Record<string, "nlod" | "ccBy">> = {
 	"no-brreg": "nlod",
 	"no-adresser": "ccBy",
 	"no-kommuner": "ccBy",
+	geonames: "ccBy",
 };
 
 export const norwayLegal: MarketLegal = {

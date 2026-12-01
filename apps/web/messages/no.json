@@ -1499,6 +1499,10 @@
 					"use": "Fylker og kommuner, og et punkt i hver kommune",
 					"frequency": "Når inndelingen endres, av Kartverket"
 				},
+				"geonames": {
+					"use": "Andre navn på steder, som søket finner dem med: tettstedene i hver kommune (Jessheim, Kirkenes, Sandvika) og navnene deres på andre språk",
+					"frequency": "Løpende, av GeoNames' bidragsytere; leses på nytt når stedene importeres"
+				},
 				"map": {
 					"name": "Kartdata",
 					"publisher": "OpenStreetMap-bidragsytere, kartfliser fra OpenFreeMap",

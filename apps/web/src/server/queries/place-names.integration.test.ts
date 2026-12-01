@@ -130,6 +130,18 @@ describe.skipIf(!url)(
 			const vaasa = await place("FI", "commune", "905", "Vaasa", { department: "15" });
 			await otherName(vaasa, "FI", "Vasa", "fi-places");
 
+			// Norway (#278): towns that are no municipality, Birkenes, a municipality "Kirkenes"
+			// resembles, and a place whose own name starts with a town's.
+			const ullensaker = await place("NO", "commune", "3209", "Ullensaker", { department: "32" });
+			await otherName(ullensaker, "NO", "Jessheim");
+			const sorVaranger = await place("NO", "commune", "5605", "Sør-Varanger", {
+				department: "56",
+			});
+			await otherName(sorVaranger, "NO", "Kirkenes");
+			await otherName(sorVaranger, "NO", "Girkonjárga");
+			await place("NO", "commune", "4216", "Birkenes", { department: "42" });
+			await place("NO", "commune", "3299", "Jessheim Nord", { department: "32" });
+
 			// The Baltic cities in Cyrillic letters, Famagusta in its district.
 			const narva = await place("EE", "commune", "0511", "Narva linn", { department: "0511" });
 			await otherName(narva, "EE", "Нарва");
@@ -228,6 +240,28 @@ describe.skipIf(!url)(
 				expect(await suggested(country, typed)).toEqual([[name, alias]]);
 			});
 		}
+
+		it("finds a Norwegian town that is no municipality in its municipality (#278)", async () => {
+			expect(await matched("NO", "Jessheim")).toEqual([["commune", "Ullensaker", "Jessheim"]]);
+			expect(await matched("NO", "Kirkenes")).toEqual([["commune", "Sør-Varanger", "Kirkenes"]]);
+			expect(await matched("NO", "Girkonjárga")).toEqual([
+				["commune", "Sør-Varanger", "Girkonjárga"],
+			]);
+		});
+
+		it("suggests a name typed whole before the names it only resembles (#278)", async () => {
+			// Kirkenes, a town of Sør-Varanger, before Birkenes, a municipality.
+			expect(await suggested("NO", "Kirkenes")).toEqual([
+				["Sør-Varanger", "Kirkenes"],
+				["Birkenes", null],
+			]);
+			// Jessheim, Ullensaker's town, before a place whose own name only starts with it.
+			const jessheim = await suggested("NO", "Jessheim");
+			expect(jessheim[0]).toEqual(["Ullensaker", "Jessheim"]);
+			expect(jessheim).toContainEqual(["Jessheim Nord", null]);
+			// A place's own name typed whole still comes first.
+			expect((await suggested("NO", "Birkenes"))[0]).toEqual(["Birkenes", null]);
+		});
 
 		it("suggests another name being typed, in the script typed", async () => {
 			expect(await suggested("IE", "Tallag")).toEqual([["Dublin", "Tallaght"]]);

@@ -295,6 +295,30 @@ describe.skipIf(!url)("etl:no on synthetic fixtures, next to France", () => {
 		expect(await count("directory.practitioner_pages WHERE country = 'NO'")).toBe(153);
 	});
 
+	it("gives an establishment's page its post town, not its municipality (#278)", async () => {
+		// Jessheim, in Ullensaker: the page prints `2050 Jessheim` (`locality`, migration 0049).
+		const [page] = await sql<{ site: { postcode: string; placeName: string; locality: string } }[]>`
+			SELECT pg.payload -> 'activities' -> 0 -> 'site' AS site
+			FROM directory.practitioner_pages pg
+			JOIN directory.practitioners p ON p.id = pg.practitioner_id
+			WHERE p.country = 'NO' AND p.national_id = ${NO_KEYS.dental}
+		`;
+		expect(page?.site).toMatchObject({
+			postcode: "2050",
+			placeName: "Ullensaker",
+			locality: "Jessheim",
+		});
+		// A post town that is the municipality's name adds nothing: Oslo's page is not rewritten.
+		const [oslo] = await sql<{ site: Record<string, unknown> }[]>`
+			SELECT pg.payload -> 'activities' -> 0 -> 'site' AS site
+			FROM directory.practitioner_pages pg
+			JOIN directory.practitioners p ON p.id = pg.practitioner_id
+			WHERE p.country = 'NO' AND p.national_id = ${NO_KEYS.hospital}
+		`;
+		expect(oslo?.site.placeName).toBe("Oslo");
+		expect(oslo && "locality" in oslo.site).toBe(false);
+	});
+
 	it("skips unchanged files, and a forced rerun changes nothing", async () => {
 		expect((await runNorway(base)).status).toBe("skipped");
 		const before = await snapshot("NO");

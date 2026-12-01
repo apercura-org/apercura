@@ -109,6 +109,23 @@ test("a pharmacy is shown at its municipality, without a map pin", async ({ page
 	await expect(page.locator(".maplibregl-map")).toHaveCount(0);
 });
 
+test("a pharmacy's address prints its post town, not its municipality, everywhere (#278)", async ({
+	page,
+}) => {
+	// Visby, in Gotland: the page, its JSON-LD, the listing's card and the search's.
+	await page.goto(GOTLAND_PHARMACY);
+	await expect(page.getByText("621 49 Visby").first()).toBeVisible();
+	await expect(page.getByText("621 49 Gotland")).toHaveCount(0);
+	const pharmacy = (await graphOf(page)).find((item) => item["@type"] === "Pharmacy");
+	expect(pharmacy?.address).toMatchObject({ postalCode: "621 49", addressLocality: "Visby" });
+	await page.goto("/se/apoteken/gotlands-lan");
+	await expect(page.getByText(/621 49 Visby/).first()).toBeVisible();
+	await expect(page.getByText(/621 49 Gotland/)).toHaveCount(0);
+	await page.goto("/se/sok?quoi=Exempelapoteket+Visby");
+	await expect(page.getByText(/621 49 Visby/).first()).toBeVisible();
+	await expect(page.getByText(/621 49 Gotland/)).toHaveCount(0);
+});
+
 test("a holder who is a person is never shown, and a pharmacy closed to the public is not listed", async ({
 	page,
 	request,

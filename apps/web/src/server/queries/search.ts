@@ -353,40 +353,47 @@ export async function suggestPlaces(
 					AND p.removed_at IS NULL`,
 		);
 	}
-	const rows = await sql<(PlaceSuggestion & { matched: string })[]>`
+	// A name typed whole comes first, a place's own or another of its names, before the names it
+	// only resembles: "Kirkenes", a town of Sør-Varanger, before Birkenes, a municipality.
+	const rows = await sql<(PlaceSuggestion & { matched: string; exact: boolean })[]>`
 		SELECT found.* FROM (
-			(SELECT ${sql.unsafe(placeColumns("p"))}, directory.text_norm(p.name) AS matched
+			(SELECT ${sql.unsafe(placeColumns("p"))}, directory.text_norm(p.name) AS matched,
+				directory.text_norm(p.name) = ${v()} AS exact
 			FROM directory.places p
 			LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
 				AND d.code = p.department_code
 			WHERE p.id IN (${joined(sql, matches, " UNION ")})
-			ORDER BY (directory.text_norm(p.name) LIKE ${v()} || '%') DESC,
+			ORDER BY (directory.text_norm(p.name) = ${v()}) DESC,
+				(directory.text_norm(p.name) LIKE ${v()} || '%') DESC,
 				word_similarity(${v()}, directory.text_norm(p.name)) DESC,
 				p.population DESC NULLS LAST, p.id
 			LIMIT ${limit})
 			UNION ALL
 			-- Their other names, the best-matching one of each place, in the script typed.
 			(SELECT * FROM (
-				SELECT DISTINCT ON (p.id) ${sql.unsafe(placeColumns("p", "n.name"))}, n.name_key AS matched
+				SELECT DISTINCT ON (p.id) ${sql.unsafe(placeColumns("p", "n.name"))}, n.name_key AS matched,
+					n.name_key = ${k()} AS exact
 				FROM directory.place_names n
 				JOIN directory.places p ON p.id = n.place_id
 				LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
 					AND d.code = p.department_code
 				WHERE n.country = ${country} AND ${k()} <> '' AND ${k()} <% n.name_key
 					AND p.removed_at IS NULL AND ${sql.unsafe(NAMED_KINDS("p"))}
-				ORDER BY p.id, (n.name_key LIKE ${k()} || '%') DESC, word_similarity(${k()}, n.name_key) DESC,
+				ORDER BY p.id, (n.name_key = ${k()}) DESC, (n.name_key LIKE ${k()} || '%') DESC,
+					word_similarity(${k()}, n.name_key) DESC,
 					(directory.text_norm(n.name) = '') = (${v()} = '') DESC, n.name
 			) other
-			ORDER BY (other.matched LIKE ${k()} || '%') DESC, word_similarity(${k()}, other.matched) DESC,
-				other.population DESC NULLS LAST, other.id
+			ORDER BY other.exact DESC, (other.matched LIKE ${k()} || '%') DESC,
+				word_similarity(${k()}, other.matched) DESC, other.population DESC NULLS LAST, other.id
 			LIMIT ${limit})
 		) found
-		ORDER BY (found.matched LIKE ${k()} || '%') DESC, word_similarity(${k()}, found.matched) DESC,
-			(found.alias IS NULL) DESC, found.population DESC NULLS LAST, found.id
+		ORDER BY found.exact DESC, (found.matched LIKE ${k()} || '%') DESC,
+			word_similarity(${k()}, found.matched) DESC, (found.alias IS NULL) DESC,
+			found.population DESC NULLS LAST, found.id
 	`;
 	return withoutPlacesOfCity(oncePerPlace(rows), country)
 		.slice(0, limit)
-		.map(({ matched: _, ...place }) => place);
+		.map(({ matched: _, exact: __, ...place }) => place);
 }
 
 /**
@@ -519,7 +526,8 @@ export async function findEstablishments(input: {
 	});
 	const placeId = input.placeId ?? null;
 	const rows = await sql<EstablishmentResult[]>`
-		SELECT s.slug, coalesce(s.finess_name, s.name) AS name, s.kind, pl.name AS "placeName",
+		SELECT s.slug, coalesce(s.finess_name, s.name) AS name, s.kind,
+			directory.address_town(s.country_code, s.commune_label, pl.name) AS "placeName",
 			coalesce(s.geo_address_line, s.address_line) AS "addressLine", s.postcode, s.phone
 		FROM directory.sites s
 		JOIN directory.places pl ON pl.id = s.place_id
@@ -1101,10 +1109,9 @@ export async function searchPractitioners(input: {
 		-- The place printed: that one, else the primary place of the read model.
 		LEFT JOIN LATERAL (
 			SELECT s.name, coalesce(s.geo_address_line, s.address_line) AS address_line, s.postcode,
-				-- A Slovenian address's town line is its post office, a Croatian one its settlement, not
-				-- its municipality.
-				CASE WHEN s.country_code IN ('SI', 'HR') THEN coalesce(s.commune_label, pl.name)
-					ELSE pl.name END AS place_name,
+				-- The town the address writes, as the page prints it (a post office, a settlement, a
+				-- woonplaats, a post town), else its municipality.
+				directory.address_town(s.country_code, s.commune_label, pl.name) AS place_name,
 				-- Without a registry phone, the practitioner's Ameli phone at that address (#290), as
 				-- their page shows it.
 				coalesce(s.phone, ameli.phone) AS phone,

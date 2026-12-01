@@ -179,6 +179,41 @@ test("the home is Norway's, in Norwegian, with Norwegian samples", async ({ page
 	await expect(page.getByRole("navigation", { name: "Land" })).toBeVisible();
 });
 
+test("an address prints its post town, not its municipality, everywhere (#278)", async ({
+	page,
+}) => {
+	// Jessheim, in Ullensaker: the page, its JSON-LD, the listing's card and the search's.
+	await page.goto(DENTAL);
+	await expect(page.getByText("2050 Jessheim").first()).toBeVisible();
+	await expect(page.getByText("2050 Ullensaker")).toHaveCount(0);
+	const dentist = (await graphOf(page)).find((item) => item["@type"] === "Dentist");
+	expect(dentist?.address).toMatchObject({ postalCode: "2050", addressLocality: "Jessheim" });
+	await page.goto("/no/tannklinikker/akershus/ullensaker");
+	await expect(page.getByText(/2050 Jessheim/).first()).toBeVisible();
+	await expect(page.getByText(/2050 Ullensaker/)).toHaveCount(0);
+	await page.goto("/no/sok?quoi=Tannhuset+Eksempel");
+	await expect(page.getByText(/2050 Jessheim/).first()).toBeVisible();
+	await expect(page.getByText(/2050 Ullensaker/)).toHaveCount(0);
+	// Oslo's post town is its municipality: unchanged.
+	await page.goto(HOSPITAL);
+	await expect(page.getByText(/0450 Oslo/).first()).toBeVisible();
+});
+
+test("a Norwegian town that is no municipality finds its municipality (#278)", async ({
+	request,
+}) => {
+	// GeoNames' other names (`etl:place-names --country no`, packages/etl/fixtures/geonames).
+	for (const [from, to] of [
+		["/no/sok?quoi=tannlege&ou=Jessheim", "/no/tannklinikker/akershus/ullensaker"],
+		["/no/sok?quoi=apotek&ou=Sandvika", "/no/apotek/akershus/baerum"],
+	] as const) {
+		const response = await request.get(from, { maxRedirects: 0 });
+		expect(response.status(), from).toBe(307);
+		const location = new URL(response.headers().location ?? "", "http://localhost");
+		expect(location.pathname + location.search, from).toBe(to);
+	}
+});
+
 test("a search for a Norwegian place and kind lands on its listing", async ({ request }) => {
 	for (const [from, to] of [
 		["/no/sok?quoi=tannlege&ou=Ullensaker", "/no/tannklinikker/akershus/ullensaker"],

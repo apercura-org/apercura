@@ -102,13 +102,6 @@ function townLine(postcode: string | null, placeName: string | null, country: st
 /** Markets whose addresses write the town before the postcode: the UK and Ireland (Eircode). */
 const TOWN_FIRST: ReadonlySet<string> = new Set(["GB", "IE"]);
 
-/**
- * Markets whose town line is the site's own locality (`sites.commune_label`), not its place's name:
- * Slovenia (the post office), Croatia (the settlement) and the Netherlands (the woonplaats the BAG
- * gives).
- */
-const TOWN_LINE_LOCALITY: ReadonlySet<string> = new Set(["SI", "HR", "NL"]);
-
 /** Markets whose town line writes the locality before the postcode, on one line: Malta (MaltaPost). */
 const LOCALITY_FIRST: ReadonlySet<string> = new Set(["MT"]);
 
@@ -133,6 +126,24 @@ export function cardTownLine(
 	)
 		.filter(Boolean)
 		.join(" ");
+}
+
+/**
+ * Markets whose addresses write their own town (`sites.commune_label`, the page's `locality`), not
+ * the municipality the place is listed in: Slovenia (the post office), Croatia (the settlement),
+ * the Netherlands (the woonplaats the BAG gives), Norway, Sweden and Finland (the post town, the
+ * post office). The same list
+ * as `directory.writes_own_town` (migration 0049), which gives the listings and the search
+ * results their town (`directory.address_town`); an integration test keeps the two equal.
+ */
+export const OWN_TOWN_MARKETS: ReadonlySet<string> = new Set(["SI", "HR", "NL", "NO", "SE", "FI"]);
+
+/** The town a site's address writes in a market of `OWN_TOWN_MARKETS`, when its page carries it. */
+export function ownTown(
+	site: Pick<Partial<SitePayload>, "locality">,
+	country: string,
+): string | null {
+	return OWN_TOWN_MARKETS.has(country) ? site.locality?.trim() || null : null;
 }
 
 /** The locality of an address as written in its market: a Vienna district is `Wien`. */
@@ -166,16 +177,14 @@ export function addressLines(
 			[site.addressComplement ?? site.placeName, site.postcode].filter(Boolean).join(", "),
 		].filter((line): line is string => Boolean(line?.trim()));
 	}
-	// A Slovenian address's town line is its post office (`3211 Škofja vas`), not the municipality;
-	// a Croatian one its settlement (`Veliki Zdenci`), not the town or municipality it is in; a
-	// Dutch one its town (woonplaats, `3221 LM Hellevoetsluis`), not the municipality.
+	// The town the address writes where the market writes one (`OWN_TOWN_MARKETS`): a Slovenian
+	// post office (`3211 Škofja vas`), a Croatian settlement (`Veliki Zdenci`), a Dutch
+	// woonplaats (`3221 LM Hellevoetsluis`), a Norwegian, Swedish or Finnish post town (`9901
+	// Kirkenes`, `621 45 Visby`, `99800 Ivalo`), not the municipality the place is listed in. The listings and the search
+	// results read the same town (`directory.address_town`).
 	const town = LOCALITY_FIRST.has(country)
 		? cardTownLine(site.postcode, site.placeName, country)
-		: townLine(
-				site.postcode,
-				TOWN_LINE_LOCALITY.has(country) ? (site.locality ?? site.placeName) : site.placeName,
-				country,
-			);
+		: townLine(site.postcode, ownTown(site, country) ?? site.placeName, country);
 	return [
 		marketLabel(site.addressLine, country),
 		marketLabel(site.addressComplement, country),

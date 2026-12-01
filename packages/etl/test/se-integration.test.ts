@@ -212,6 +212,21 @@ describe.skipIf(!url)("etl:se on synthetic fixtures, next to France", () => {
 		});
 	});
 
+	it("gives a pharmacy's page its post town, not its municipality (#278)", async () => {
+		// Visby, in Gotland: the page prints `621 49 Visby` (`locality`, migration 0049).
+		const [page] = await sql<{ site: { postcode: string; placeName: string; locality: string } }[]>`
+			SELECT pg.payload -> 'activities' -> 0 -> 'site' AS site
+			FROM directory.practitioner_pages pg
+			JOIN directory.practitioners p ON p.id = pg.practitioner_id
+			WHERE p.country = 'SE' AND p.id_scheme = 'SE-GLN' AND p.national_id = ${APOTEK_CASES.gotland}
+		`;
+		expect(page?.site).toMatchObject({
+			postcode: "621 49",
+			placeName: "Gotland",
+			locality: "Visby",
+		});
+	});
+
 	it("never stores a sole trader holder", async () => {
 		expect(await qualifications("SE-GLN", APOTEK_CASES.soleTrader)).toEqual([
 			{ source: "tillstand", code: expect.any(String), label: "2020-03-01" },

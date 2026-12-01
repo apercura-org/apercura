@@ -1,12 +1,17 @@
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { fiPlaceNameRows } from "../fi/places";
 import { iePlaceNameRows } from "../ie/places";
 import {
+	GEONAMES_MARKETS,
 	type GeonamesLocality,
 	geonamesNameRows,
 	nameGroupKey,
 	parseGeonames,
+	readGeonames,
 } from "./place-names";
+
+const FIXTURES = join(import.meta.dirname, "..", "..", "..", "fixtures", "geonames");
 
 /** A line of a GeoNames country extract. */
 const feature = (
@@ -113,6 +118,22 @@ describe("GeoNames' localities", () => {
 			{ kind: "commune", code: "0180", name: "Södermalm", lang: null },
 			{ kind: "commune", code: "1440", name: "Berg", lang: null },
 			{ kind: "commune", code: "1490", name: "Berg", lang: null },
+		]);
+	});
+
+	it("reads Norway's towns with their municipality's number, the code its places carry (#278)", async () => {
+		expect(GEONAMES_MARKETS.NO).toEqual({ container: { admin: 2, kind: "commune" } });
+		const localities = await readGeonames(FIXTURES, "NO");
+		// A seat without a population is kept (Sandvika, Bærum's), a hamlet of its name is not.
+		expect(localities.map((entry) => [entry.name, entry.admin[1]])).toEqual([
+			["Jessheim", "3209"],
+			["Sandvika", "3201"],
+			["Kirkenes", "5605"],
+		]);
+		expect(localities[2]?.names.map((entry) => entry.name)).toEqual([
+			"Kirkenes",
+			"Kirkkoniemi",
+			"Girkonjárga",
 		]);
 	});
 

@@ -9634,6 +9634,10 @@
 					"use": "Counties and municipalities, and a point in each municipality",
 					"frequency": "When the divisions change, by Kartverket"
 				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: the towns inside each municipality (Jessheim, Kirkenes, Sandvika) and their names in other languages",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
 				"map": {
 					"name": "Map data",
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
