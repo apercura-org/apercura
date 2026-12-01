@@ -243,9 +243,13 @@ const CELLS = {
 		[4740, 4759],
 	],
 	diagnostics: [[7000, 7999]],
-	/** Emergency medical teams, sanitary transport, air rescue: nobody visits them. */
+	/**
+	 * Emergency medical teams, sanitary transport (9240–9241, the code still printed on old
+	 * cells), medical transport, air rescue: nobody visits them.
+	 */
 	transport: [
 		[3100, 3299],
+		[9240, 9241],
 		[9250, 9259],
 	],
 	/** Blood banks and blood donation centres. */
@@ -356,6 +360,90 @@ export function classifyPlEstablishment(
 	if (has("diagnostics")) return result(PL_DIAGNOSTICS);
 	if (has("spa")) return result(PL_SPA);
 	return result(PL_OTHER);
+}
+
+/**
+ * What one place of care of an establishment is, from the establishment's kind of activity and
+ * the part VIII codes of the cells at that address (else of the units there): a laboratory
+ * network with one GP clinic is a collection point at each of its other addresses, a hospital's
+ * ambulance base is no hospital (issue #283).
+ * - A place whose cells are all school nurses, emergency teams, sanitary transport or blood banks
+ *   is not visited (`professionCode: null`), whatever its establishment.
+ * - A place of a hospital (kind 1) without a ward or spa ward, when the establishment has one
+ *   elsewhere, is read as outpatient care (a hospital's clinic in another town); a place of other
+ *   inpatient care (kind 2) without an inpatient cell, when the establishment has one elsewhere,
+ *   likewise (a care home's clinic). An inpatient establishment none of whose cells is an inpatient
+ *   one (a 24-hour rehabilitation centre filed with outpatient codes) keeps its kind everywhere.
+ * - Otherwise as its establishment would be with these cells (`classifyPlEstablishment`).
+ */
+export function classifyPlSite(
+	activityKind: string | null | undefined,
+	cellCodes: readonly string[],
+	establishmentCellCodes: readonly string[],
+): PlClassification {
+	const numbers = (values: readonly string[]) =>
+		values.filter((code) => /^\d{4}$/.test(code)).map((code) => Number(code));
+	const codes = numbers(cellCodes);
+	const all = numbers(establishmentCellCodes);
+	const has = (kinds: readonly CellKind[], among: readonly number[] = codes) =>
+		among.some((code) => kinds.some((kind) => inRanges(code, CELLS[kind])));
+	if (
+		codes.length > 0 &&
+		codes.every((code) => NOT_VISITED.some((kind) => inRanges(code, CELLS[kind])))
+	) {
+		return classifyPlEstablishment("3", cellCodes);
+	}
+	const kind = (activityKind ?? "").trim();
+	const hospitalCells: readonly CellKind[] = ["ward", "spa"];
+	if (codes.length > 0 && kind === "1" && !has(hospitalCells) && has(hospitalCells, all)) {
+		return classifyPlEstablishment("3", cellCodes);
+	}
+	const inpatientCells: readonly CellKind[] = [
+		"ward",
+		"longTerm",
+		"spa",
+		"addiction",
+		"hospice",
+		"hospiceOnSite",
+		"palliativeWard",
+	];
+	if (codes.length > 0 && kind === "2" && !has(inpatientCells) && has(inpatientCells, all)) {
+		return classifyPlEstablishment("3", cellCodes);
+	}
+	return classifyPlEstablishment(activityKind, cellCodes);
+}
+
+/**
+ * The kind of an outpatient establishment's page, from the kinds of its places of care
+ * (`classifyPlSite`): the kind most of them are, the establishment's own (`classifyPlEstablishment`
+ * on all its cells) when it is one of the most frequent, or on a tie when one of its places has
+ * it; else, on a tie, the first place's. The page is always in the listing of one of its places. A laboratory network whose
+ * one GP clinic made it a GP clinic is a laboratory (issue #283). An inpatient establishment
+ * (kind 1 or 2) keeps its own kind: a hospital with clinics in other towns is a hospital.
+ */
+export function plEstablishmentKindOfSites(
+	activityKind: string | null | undefined,
+	own: { professionCode: string; specialtyCode: string | null },
+	sites: readonly { professionCode: string; specialtyCode: string | null }[],
+): { professionCode: string; specialtyCode: string | null } {
+	const kind = (activityKind ?? "").trim();
+	if (kind === "1" || kind === "2" || sites.length === 0) return own;
+	const counts = new Map<string, { count: number; value: (typeof sites)[number] }>();
+	for (const site of sites) {
+		const key = `${site.professionCode}|${site.specialtyCode ?? ""}`;
+		const entry = counts.get(key);
+		if (entry) entry.count++;
+		else counts.set(key, { count: 1, value: site });
+	}
+	const top = Math.max(...[...counts.values()].map((entry) => entry.count));
+	const ownKey = `${own.professionCode}|${own.specialtyCode ?? ""}`;
+	if ((counts.get(ownKey)?.count ?? 0) === top) return own;
+	const leaders = [...counts.entries()].filter(([, entry]) => entry.count === top);
+	// A tie: its own kind where one of its places has it, else the first place's of the most
+	// frequent (a clinic of two fields at two addresses), so that the page is in its own listing.
+	if (leaders.length > 1 && counts.has(ownKey)) return own;
+	const [, leader] = leaders[0] as [string, { count: number; value: (typeof sites)[number] }];
+	return { professionCode: leader.value.professionCode, specialtyCode: leader.value.specialtyCode };
 }
 
 /** A specialist clinic with this many fields that have a listing, or more, lists as a specialist clinic. */

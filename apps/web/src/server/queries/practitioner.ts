@@ -2,7 +2,9 @@ import "server-only";
 
 import { countryAdapter } from "@apercura/core/country";
 import { cacheLife, cacheTag } from "next/cache";
+import { REGION_LISTING_MARKETS } from "~/lib/places";
 import type { PractitionerKey } from "~/lib/practitioner-key";
+import { PLACES_SHOWN, siteViews } from "~/lib/practitioner-view";
 import { bookingEnabled } from "../booking/config";
 import { cacheTags } from "../cache-tags";
 import { getSql } from "../db";
@@ -23,12 +25,29 @@ export type PractitionerPage = {
 	/** The next six practitioners of the same listing in the commune (ring by md5(RPPS)). */
 	neighbours: PractitionerLink[];
 	/**
+	 * The places of care the page does not show in full (after the first `PLACES_SHOWN`), by
+	 * region (a department where the market has no regional listings) and by the listing they
+	 * are in there: a laboratory network's 830 collection points in sixteen lines (#283).
+	 */
+	otherPlaces: OtherPlaces[];
+	/**
 	 * Online booking: open when the practitioner has an open agenda, FEATURE_BOOKING is on and
 	 * the practitioner's market supports booking (never in Austria).
 	 * `nextFreeAt` (ISO instant) is the denormalized next free slot, read in `timeZone`. The
 	 * booking module revalidates the page's tag whenever either changes.
 	 */
 	booking: { open: boolean; nextFreeAt: string | null; timeZone: string | null };
+};
+
+/** Places of care of a page in one region (or department) and one listing. */
+export type OtherPlaces = {
+	placeId: number;
+	placeName: string;
+	placeSlug: string;
+	listingSlug: string | null;
+	siteCount: number;
+	/** The listing has a page there (`landing_pages`): the line links to it. */
+	listed: boolean;
 };
 
 type PageRow = {
@@ -141,6 +160,39 @@ export async function getPractitionerPage(
 		}
 	}
 
+	// The places the page does not show, summed up by region and listing.
+	const others = siteViews(payload)
+		.slice(PLACES_SHOWN)
+		.map((view) => view.site.id);
+	const byRegion = REGION_LISTING_MARKETS.has(country);
+	const otherPlaces =
+		others.length === 0
+			? []
+			: await sql<OtherPlaces[]>`
+				WITH places AS (
+					SELECT g.id, g.name, g.slug,
+						coalesce(a.listing_slug, p.listing_slug) AS listing_slug, s.id AS site_id
+					FROM directory.activities a
+					JOIN directory.practitioners p ON p.id = a.practitioner_id
+					JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+					JOIN directory.places pl ON pl.id = s.place_id
+					JOIN directory.places g ON g.country = pl.country
+						AND g.kind = ${byRegion ? "region" : "department"}
+						AND g.code = ${byRegion ? sql`pl.region_code` : sql`pl.department_code`}
+					WHERE a.practitioner_id = ${row.practitionerId} AND a.removed_at IS NULL
+						AND NOT a.hidden AND s.id = ANY (${others}::integer[])
+				)
+				SELECT id AS "placeId", name AS "placeName", slug AS "placeSlug",
+					listing_slug AS "listingSlug", count(DISTINCT site_id)::integer AS "siteCount",
+					EXISTS (
+						SELECT 1 FROM directory.landing_pages lp
+						WHERE lp.key = places.listing_slug || ':' || places.id
+					) AS listed
+				FROM places
+				GROUP BY id, name, slug, listing_slug
+				ORDER BY count(DISTINCT site_id) DESC, name, listing_slug
+			`;
+
 	return {
 		practitionerId: row.practitionerId,
 		slug: row.slug,
@@ -151,6 +203,7 @@ export async function getPractitionerPage(
 		department,
 		listings,
 		neighbours,
+		otherPlaces,
 		booking: {
 			open:
 				bookingEnabled() &&

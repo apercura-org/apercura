@@ -12,6 +12,8 @@ const HOSPITAL = "/pl/placowka/szpital-przykladowy-900001";
 const DENTAL = "/pl/placowka/gabinet-stomatologiczny-900002";
 const CARDIOLOGY = "/pl/placowka/poradnia-kardiologiczna-wzorzec-900003";
 const CLINIC = "/pl/placowka/przychodnia-rodzinna-wzorzec-900004";
+/** A laboratory network of 900 collection points and one GP clinic (issue #283). */
+const CHAIN = "/pl/placowka/laboratorium-siec-przyklad-900020";
 
 test.use({ locale: "pl-PL" });
 
@@ -30,6 +32,7 @@ const PAGES = [
 	DENTAL,
 	CARDIOLOGY,
 	CLINIC,
+	CHAIN,
 	"/pl/katalog",
 	"/pl/katalog/powiat-boleslawiecki",
 	"/pl/katalog/powiat-boleslawiecki/boleslawiec-gmina-wiejska",
@@ -162,6 +165,41 @@ test("a GP clinic with a home hospice team lists as a GP clinic (issue #224)", a
 	await page.goto("/pl/hospicja/powiat-boleslawiecki");
 	await expect(page.getByRole("link", { name: /Hospicjum Domowe Wzorzec/ })).toBeVisible();
 	await expect(page.getByRole("link", { name: /Przychodnia Lekarska Wzorzec/ })).toHaveCount(0);
+});
+
+test("each place of an establishment is listed by its own cells (issue #283)", async ({ page }) => {
+	// The hospital's cardiology clinic in Legnica is a cardiology clinic there, its ambulance base
+	// in Skawina is neither listed nor shown.
+	await page.goto("/pl/poradnie-kardiologiczne/legnica");
+	await expect(page.getByRole("link", { name: /Szpital Przykładowy/ }).first()).toBeVisible();
+	await page.goto(HOSPITAL);
+	await expect(page.getByText("Sercowa 3", { exact: false }).first()).toBeVisible();
+	await expect(page.getByText("Karetkowa", { exact: false })).toHaveCount(0);
+	// The laboratory network's collection points are laboratories, not GP clinics.
+	await page.goto("/pl/diagnostyka/legnica");
+	await expect(
+		page.getByRole("link", { name: /Laboratorium Sieć Przykład/ }).first(),
+	).toBeVisible();
+	await page.goto("/pl/przychodnie-poz/legnica");
+	await expect(page.getByRole("link", { name: /Laboratorium Sieć Przykład/ })).toHaveCount(0);
+});
+
+test("a laboratory network's page shows its first places and sums up the others (issue #283)", async ({
+	page,
+}) => {
+	await page.goto(CHAIN);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Laboratorium Sieć Przykład/);
+	// 901 places: 20 shown, the 881 others by voivodeship and listing, each line a link to it.
+	await expect(page.getByRole("heading", { name: "881 innych miejsc" })).toBeVisible();
+	const lines = page.locator('h3:has-text("881 innych miejsc") + ul a');
+	await expect(lines.first()).toHaveAttribute(
+		"href",
+		/\/pl\/diagnostyka\/(?:mazowieckie|malopolskie|dolnoslaskie)$/,
+	);
+	expect(await lines.count()).toBeLessThanOrEqual(6);
+	await expect(page.getByText("Pobraniowa 900", { exact: false })).toHaveCount(0);
+	const clinic = (await graphOf(page)).filter((item) => item["@type"] !== "BreadcrumbList");
+	expect(JSON.stringify(clinic)).not.toContain("Pobraniowa 900");
 });
 
 test("everyday words go straight to their Polish listing", async ({ page }) => {

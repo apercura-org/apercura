@@ -28,6 +28,14 @@ export type PlSite = {
 	phone: string | null;
 	/** A unit's own name, for the places after the first one of an operator that is not a person. */
 	name: string | null;
+	/**
+	 * What the place is, from the cells at its address (`classifyPlSite`): its profession code,
+	 * or null for a place nobody visits (an ambulance base, a school nurse's room), which is
+	 * neither shown nor listed.
+	 */
+	professionCode: string | null;
+	/** Listing field of a specialist clinic place, else null. */
+	specialtyCode: string | null;
 };
 
 /** A cell's kind (part VIII code) and its label in the ministry's dictionary. */
@@ -87,6 +95,12 @@ export type ParseResult = {
 		/** Active units and cells read. */
 		units: number;
 		cells: number;
+		/** Places nobody visits (only emergency teams, transport, school nurses, blood banks). */
+		sitesNotVisited: number;
+		/** Places listed under another kind than their establishment's page. */
+		sitesOfAnotherKind: number;
+		/** Outpatient establishments whose page takes the kind most of their places are. */
+		kindsFromSites: number;
 	};
 };
 
@@ -106,6 +120,9 @@ export const emptyResult = (): ParseResult => ({
 		withoutGmina: 0,
 		units: 0,
 		cells: 0,
+		sitesNotVisited: 0,
+		sitesOfAnotherKind: 0,
+		kindsFromSites: 0,
 	},
 });
 

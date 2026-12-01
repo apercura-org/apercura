@@ -20,7 +20,14 @@ export const HOME_PLACES_LIMIT = 30;
 
 type DepartmentLike = PlaceRef & { practitionerCount: number };
 
-type RegionLike = { code: string; name: string; slug: string; departments: DepartmentLike[] };
+type RegionLike = {
+	code: string;
+	name: string;
+	slug: string;
+	/** The region's own count of distinct practitioners (`getDirectoryIndex`), when it has one. */
+	practitionerCount?: number;
+	departments: DepartmentLike[];
+};
 
 export type HomePlace = { key: string; label: string; slug: string; count: number };
 
@@ -39,7 +46,10 @@ export function homePlaces(country: string, regions: readonly RegionLike[]): Hom
 				key: region.code,
 				label: region.name,
 				slug: region.slug,
-				count: region.departments.reduce((sum, item) => sum + item.practitionerCount, 0),
+				// Each practitioner once, though their places be in several of its departments (#283).
+				count:
+					region.practitionerCount ||
+					region.departments.reduce((sum, item) => sum + item.practitionerCount, 0),
 			}))
 			.filter((place) => place.count > 0);
 	}

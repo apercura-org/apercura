@@ -273,6 +273,7 @@
 			"access": "Esteettömyys"
 		},
 		"sitesHeading": "Toimipisteet",
+		"otherSites": "{count, plural, one {# muu toimipiste} other {# muuta toimipistettä}}",
 		"directions": "Reittiohjeet",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

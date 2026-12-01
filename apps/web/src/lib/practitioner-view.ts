@@ -214,6 +214,13 @@ function toView(activity: ActivityPayload & { site: SitePayload }, country: stri
 }
 
 /**
+ * How many places of care a page shows in full, with their cards and in its structured data. The
+ * others are summed up by region, each line linking to the listing they are in there: a
+ * laboratory network's page listed some 830 collection points, 3.1 MB of HTML (#283).
+ */
+export const PLACES_SHOWN = 20;
+
+/**
  * The places shown on a practitioner page: public activities at a place, one
  * card per place, primary activity first (the read model already orders them).
  */

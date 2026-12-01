@@ -179,7 +179,7 @@
 		"status": "W budowie.",
 		"market": {
 			"listingsHeading": "Według rodzaju",
-			"placesHeading": "Według województwa",
+			"placesHeading": "Według województwa, w którym placówka ma miejsce udzielania świadczeń",
 			"moreListings": "Pokaż więcej"
 		}
 	},
@@ -273,6 +273,7 @@
 			"access": "Dostępność"
 		},
 		"sitesHeading": "Adres",
+		"otherSites": "{count, plural, one {# inne miejsce} few {# inne miejsca} many {# innych miejsc} other {# innego miejsca}}",
 		"directions": "Wskazówki dojazdu",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",
@@ -576,7 +577,7 @@
 		"metaTitle": "Katalog placówek medycznych według miejsca · Apercura",
 		"metaDescription": "Wszystkie województwa i powiaty Polski z placówkami medycznymi z Rejestru Podmiotów Wykonujących Działalność Leczniczą: szpitale, przychodnie, poradnie, gabinety stomatologiczne i inne.",
 		"title": "Katalog według miejsca",
-		"lead": "{count, plural, one {# placówka według województwa i powiatu.} few {# placówki według województwa i powiatu.} many {# placówek według województwa i powiatu.} other {# placówki według województwa i powiatu.}}",
+		"lead": "{count, plural, one {# placówka według województwa i powiatu; placówka z miejscami w kilku z nich jest liczona w każdym.} few {# placówki według województwa i powiatu; placówka z miejscami w kilku z nich jest liczona w każdym.} many {# placówek według województwa i powiatu; placówka z miejscami w kilku z nich jest liczona w każdym.} other {# placówki według województwa i powiatu; placówka z miejscami w kilku z nich jest liczona w każdym.}}",
 		"otherRegion": "Inne",
 		"emptyTitle": "Katalog nie został jeszcze zaimportowany",
 		"emptyBody": "Rejestr RPWDL nie został jeszcze wczytany na tym serwerze. Wróć po następnym imporcie.",

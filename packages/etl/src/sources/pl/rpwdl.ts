@@ -26,7 +26,12 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { normalizePlPostcode, toE164Pl } from "@apercura/core";
-import { classifyPlEstablishment } from "@apercura/core/taxonomy";
+import {
+	classifyPlEstablishment,
+	classifyPlSite,
+	plEstablishmentKindOfSites,
+	plListingSlugFor,
+} from "@apercura/core/taxonomy";
 import { MissingColumnsError, readQuotedRecords } from "../../lib/text";
 import { zipEntries, zipEntryStream } from "../../lib/zip";
 import {
@@ -289,6 +294,12 @@ const addressKey = (address: Address) =>
 		(address.flat ?? "").toLocaleLowerCase("pl"),
 	].join("|");
 
+const addTo = (map: Map<string, Set<string>>, key: string, item: string) => {
+	const set = map.get(key);
+	if (set) set.add(item);
+	else map.set(key, new Set([item]));
+};
+
 const siteKeyOf = (establishment: string, key: string) =>
 	`${establishment}:${createHash("sha256").update(key).digest("hex").slice(0, 10)}`;
 
@@ -339,6 +350,10 @@ export async function parseRpwdl(dir: string, asOf: string): Promise<ParseResult
 		own: Address;
 		sites: Map<string, Address>;
 		cells: Map<string, string>;
+		/** The part VIII codes of the active cells at each address (by address key). */
+		cellsAt: Map<string, Set<string>>;
+		/** The active units at each address (by address key). */
+		unitsAt: Map<string, Set<string>>;
 		beds: number;
 	};
 	const pending = new Map<string, Pending>();
@@ -405,6 +420,8 @@ export async function parseRpwdl(dir: string, asOf: string): Promise<ParseResult
 			},
 			sites: new Map(),
 			cells: new Map(),
+			cellsAt: new Map(),
+			unitsAt: new Map(),
 			beds: 0,
 		});
 	}
@@ -412,6 +429,8 @@ export async function parseRpwdl(dir: string, asOf: string): Promise<ParseResult
 	// 3. Units and cells: the places of care, the kinds of cells and the beds.
 	const units = new Set<string>();
 	const unitNames = new Map<string, string>();
+	/** The part VIII codes of each active unit's active cells, wherever the cells are. */
+	const unitCells = new Map<string, Set<string>>();
 	for await (const row of records(join(dir, RPWDL_FILES.units), RPWDL_FILES.units, UNIT_COLUMNS)) {
 		const establishment = pending.get(row.get("establishment") ?? "");
 		if (!establishment || row.width < 0) continue;
@@ -441,6 +460,7 @@ export async function parseRpwdl(dir: string, asOf: string): Promise<ParseResult
 		};
 		const key = addressKey(address);
 		if (!establishment.sites.has(key)) establishment.sites.set(key, address);
+		if (unit) addTo(establishment.unitsAt, key, unit);
 	}
 	for await (const row of records(join(dir, RPWDL_FILES.cells), RPWDL_FILES.cells, CELL_COLUMNS)) {
 		const establishment = pending.get(row.get("establishment") ?? "");
@@ -474,6 +494,10 @@ export async function parseRpwdl(dir: string, asOf: string): Promise<ParseResult
 		};
 		const key = addressKey(address);
 		if (!establishment.sites.has(key)) establishment.sites.set(key, address);
+		if (code && /^\d{4}$/.test(code)) {
+			addTo(establishment.cellsAt, key, code);
+			addTo(unitCells, row.get("unit") ?? "", code);
+		}
 	}
 
 	// 4. Every published number with the count of its establishments: a chain's number is shared.
@@ -509,6 +533,19 @@ export async function parseRpwdl(dir: string, asOf: string): Promise<ParseResult
 		for (const [key, address] of addresses) {
 			const city = address.city ?? establishment.own.city;
 			if (!city) continue;
+			// A place is what its own cells are: those at its address, else those of the units
+			// there; a place without either is what its establishment is.
+			let siteCodes = establishment.cellsAt.get(key);
+			if (!siteCodes) {
+				const fromUnits = new Set<string>();
+				for (const unit of establishment.unitsAt.get(key) ?? []) {
+					for (const code of unitCells.get(unit) ?? []) fromUnits.add(code);
+				}
+				if (fromUnits.size > 0) siteCodes = fromUnits;
+			}
+			const own = siteCodes
+				? classifyPlSite(establishment.kind, [...siteCodes].sort(), cellCodes)
+				: classification;
 			const gminaCode = gminaOfTeryt(address.teryt);
 			if (!gminaCode) result.counters.withoutGmina++;
 			let phone = toE164Pl(address.phone);
@@ -528,15 +565,51 @@ export async function parseRpwdl(dir: string, asOf: string): Promise<ParseResult
 				// A unit's name says which hospital or clinic of a group a place is; a natural
 				// person's units may carry their name, so theirs are never read.
 				name: naturalPerson ? null : address.unitName,
+				professionCode: own.professionCode,
+				specialtyCode: own.professionCode === null ? null : own.specialtyCode,
 			});
 		}
-		if (sites.length === 0) {
+		// The places patients visit first, in the register's order: the first one is the page's.
+		sites.sort((a, b) => Number(a.professionCode === null) - Number(b.professionCode === null));
+		const visited = sites.filter(
+			(site): site is PlSite & { professionCode: string } => site.professionCode !== null,
+		);
+		if (visited.length === 0) {
+			// Cells of no use to patients everywhere but in the codes read: none is a page.
+			if (sites.length > 0) {
+				skip(result, "emergency or transport teams only");
+				continue;
+			}
 			quarantine(result, establishment.lineNo, "no place of care", establishment.id);
 			continue;
 		}
+		const kind = plEstablishmentKindOfSites(establishment.kind, classification, visited);
+		if (kind.professionCode !== classification.professionCode) result.counters.kindsFromSites++;
+		const listingOf = (code: string, specialty: string | null) =>
+			plListingSlugFor(code, specialty) ?? code;
+		const pageListing = listingOf(kind.professionCode, kind.specialtyCode);
+		for (const site of sites) {
+			if (site.professionCode === null) result.counters.sitesNotVisited++;
+			else if (listingOf(site.professionCode, site.specialtyCode) !== pageListing) {
+				result.counters.sitesOfAnotherKind++;
+			}
+		}
 		let name = establishment.name;
-		if (naturalPerson && entity?.name) {
-			const words = personNameWords(entity.name, vocabulary);
+		let operator = naturalPerson ? null : (entity?.name ?? null);
+		if (entity?.name) {
+			// A natural person's or a partnership's name is a person's; a company named after its
+			// partners ("S. Przykład, D. Wzorcowy sp. z o.o.") names them by their initials: those
+			// are taken out of its establishment's name and of the operator printed.
+			const words = personNameWords(entity.name, vocabulary, { initialedOnly: !naturalPerson });
+			if (words.length > 0 && !naturalPerson) {
+				const plain = withoutPersonName(entity.name, words);
+				operator = hasWords(plain) ? plain : null;
+				for (const site of sites) {
+					if (!site.name) continue;
+					const unitName = withoutPersonName(site.name, words);
+					site.name = hasWords(unitName) ? unitName : null;
+				}
+			}
 			if (words.length > 0) {
 				const stripped = withoutPersonName(establishment.name, words);
 				if (stripped !== establishment.name.replace(/\s+/g, " ").trim()) {
@@ -558,15 +631,15 @@ export async function parseRpwdl(dir: string, asOf: string): Promise<ParseResult
 		const row: PlEstablishment = {
 			lineNo: establishment.lineNo,
 			nationalId: establishment.id,
-			professionCode: classification.professionCode,
-			specialtyCode: classification.specialtyCode,
+			professionCode: kind.professionCode,
+			specialtyCode: kind.specialtyCode,
 			name,
 			activityKind:
 				establishment.kind && /^[123]$/.test(establishment.kind) ? establishment.kind : null,
 			cells,
 			beds: establishment.beds,
 			ownership: isPublicForm(entity?.form) ? "public" : "private",
-			operator: naturalPerson ? null : (entity?.name ?? null),
+			operator,
 			sites: sites.map((site, index) => (index === 0 ? { ...site, name: null } : site)),
 			naturalPerson,
 		};

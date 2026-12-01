@@ -273,6 +273,7 @@
 			"access": "Ligipääs"
 		},
 		"sitesHeading": "Tegevuskohad",
+		"otherSites": "{count, plural, one {# muu tegevuskoht} other {# muud tegevuskohta}}",
 		"directions": "Teejuhised",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

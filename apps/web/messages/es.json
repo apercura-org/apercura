@@ -344,6 +344,7 @@
 			"access": "Acceso"
 		},
 		"sitesHeading": "Lugares de ejercicio",
+		"otherSites": "{count, plural, one {# lugar más} many {# de lugares más} other {# lugares más}}",
 		"directions": "Cómo llegar",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

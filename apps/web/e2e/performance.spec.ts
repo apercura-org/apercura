@@ -91,6 +91,28 @@ for (const [path, budget] of Object.entries(BUDGETS_KB)) {
 }
 
 /*
+ * HTML budgets of the pages with the most places of care, raw and gzip: a page shows its first
+ * places in full and sums up the others by region (`PLACES_SHOWN`), so a laboratory network of 901
+ * places weighs about as much as a hospital (153 KB raw, 24 KB gzip, against 116 and 21 KB). Every
+ * place in full made ALAB's page 3.1 MB of HTML, 7 to 10 s to load (#283).
+ */
+const PLACE_PAGE_BUDGETS_KB: Record<string, { raw: number; gzip: number }> = {
+	"/pl/placowka/laboratorium-siec-przyklad-900020": { raw: 200, gzip: 40 },
+};
+
+for (const [path, budget] of Object.entries(PLACE_PAGE_BUDGETS_KB)) {
+	test(`${path} weighs at most ${budget.raw} KB of HTML (${budget.gzip} KB gzip)`, async ({
+		request,
+	}) => {
+		const response = await request.get(path);
+		expect(response.status()).toBe(200);
+		const html = await response.body();
+		expect(html.length / 1024).toBeLessThanOrEqual(budget.raw);
+		expect(gzipSync(html).length / 1024).toBeLessThanOrEqual(budget.gzip);
+	});
+}
+
+/*
  * HTML budgets of the practitioner space's sign-in and sign-up pages, gzip: their forms get only
  * the messages they read (`PRO_MESSAGES`), not the whole catalogue with every market's privacy
  * policy and terms (334 KB gzip before #240; a public page weighs 23 to 55 KB).

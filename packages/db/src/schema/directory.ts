@@ -456,6 +456,12 @@ export const activities = directory.table(
 		skillCode: text(),
 		registrationAuthority: text(),
 		practiceKind: text().notNull(),
+		/**
+		 * The listing this place is in, when it is not the practitioner's own: a Polish
+		 * establishment's place is listed by its own cells (a laboratory network's GP clinic among
+		 * the GP clinics, #283). Null everywhere else: the practitioner's `listing_slug`.
+		 */
+		listingSlug: text(),
 		isPrimary: boolean().notNull().default(false),
 		/** App-owned: hidden by the practitioner on the public page. */
 		hidden: boolean().notNull().default(false),
@@ -645,6 +651,22 @@ export const landingPages = directory.table(
 		index("landing_pages_country_idx").on(table.country, table.id).where(sql`${table.indexable}`),
 	],
 );
+
+/**
+ * How many distinct practitioners (Poland: establishments) a place lists, all listings together,
+ * and the market (`place_id` null): the count of a place hub, of a place's tile on a market's
+ * home and directory, and of the directory's lead. Summing a place's `landing_pages` counts would
+ * count twice a page listed under two kinds there (a Polish establishment's places are listed by
+ * their own kinds, #283), and the market's sum would count a page once in every place it has a
+ * site in. Rebuilt with the listings by `directory.refresh_landing_pages`.
+ */
+export const placeCounts = directory.table("place_counts", {
+	/** `{place id | lowercase country}`, as the end of a `landing_pages` key. */
+	key: text().primaryKey(),
+	country: text().notNull(),
+	placeId: integer().references(() => places.id, { onDelete: "cascade" }),
+	practitionerCount: integer().notNull(),
+});
 
 /**
  * Rebuilds of the listing counts (`directory.refresh_landing_pages`) the app could not run at

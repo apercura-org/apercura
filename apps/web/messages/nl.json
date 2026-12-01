@@ -310,6 +310,7 @@
 			"access": "Toegankelijkheid"
 		},
 		"sitesHeading": "Adres",
+		"otherSites": "{count, plural, one {# andere locatie} other {# andere locaties}}",
 		"directions": "Routebeschrijving",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

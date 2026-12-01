@@ -197,6 +197,8 @@ const CELL_LABELS: Record<string, string> = {
 	"4000": "Oddział chorób wewnętrznych",
 	"4500": "Oddział chirurgiczny ogólny",
 	"4902": "Szpitalny oddział ratunkowy",
+	"3112": "Zespół ratownictwa medycznego podstawowy",
+	"7100": "Medyczne laboratorium diagnostyczne (laboratorium)",
 	"7110": "Punkt pobrań materiałów do badań",
 	"9450": "Gabinet diagnostyczno-zabiegowy",
 };
@@ -226,8 +228,15 @@ export type PlCase = {
 	name: string;
 	address: PlAddress;
 	ended?: string;
-	/** Units with their cells (part VIII codes and beds); the first unit at `address` by default. */
-	units: { name?: string; address?: PlAddress; cells: [string, number][] }[];
+	/**
+	 * Units with their cells (part VIII codes and beds, and the cell's own address when it is not
+	 * its unit's, as a laboratory's collection points); the first unit at `address` by default.
+	 */
+	units: {
+		name?: string;
+		address?: PlAddress;
+		cells: ([string, number] | [string, number, PlAddress])[];
+	}[];
 };
 
 export type PlFixtureSet = {
@@ -294,6 +303,22 @@ const at = (
 	phone: string | null = null,
 ): PlAddress => ({ teryt, street, building, postcode, city, phone });
 
+/** How many collection points the laboratory network of the fixtures has (more than ALAB's 830). */
+export const PL_CHAIN_POINTS = 900;
+
+/** The collection points of the network, spread over the fixtures' gminas in turn. */
+const CHAIN_POINTS = Array.from({ length: PL_CHAIN_POINTS }, (_, index) => {
+	const places = [
+		{ teryt: "1261011", city: "Kraków", postcode: "31-005" },
+		{ teryt: "1465011", city: "Warszawa", postcode: "00-951" },
+		{ teryt: "0262011", city: "Legnica", postcode: "59-221" },
+		{ teryt: "0201011", city: "Bolesławiec", postcode: "59-701" },
+		{ teryt: "1206114", city: "Skawina", postcode: "32-051" },
+		{ teryt: "1206022", city: "Czernichów", postcode: "32-071" },
+	];
+	return places[index % places.length] as (typeof places)[number];
+});
+
 /** The named cases the tests check; the fillers follow (`fillers`). */
 export const PL_CASES: PlCase[] = [
 	{
@@ -311,6 +336,20 @@ export const PL_CASES: PlCase[] = [
 					["4500", 20],
 					["4902", 0],
 				],
+			},
+			{
+				// Its ambulance base in another town: nobody visits it, so no hospital is listed
+				// there (issue #283).
+				name: "Szpital Przykładowy - Dział Ratownictwa Medycznego",
+				address: at("1206114", "Skawina", "Karetkowa", "25", "32-050"),
+				cells: [["3112", 0]],
+			},
+			{
+				// Its cardiology clinic in another town: listed among the cardiology clinics there,
+				// not among the hospitals.
+				name: "Szpital Przykładowy - Poradnia Kardiologiczna",
+				address: at("0262011", "Legnica", "Sercowa", "3", "59-220", "76 850 30 03"),
+				cells: [["1100", 0]],
 			},
 		],
 	},
@@ -478,6 +517,32 @@ export const PL_CASES: PlCase[] = [
 		}),
 	),
 	{
+		// A laboratory network of one GP clinic and many collection points, each at its own
+		// address (issue #283): a laboratory, whose collection points are listed as such, and
+		// whose page shows a bounded number of its places.
+		id: 900020,
+		book: "990005",
+		kind: "3",
+		name: "Laboratorium Sieć Przykład",
+		address: at("1261011", "Kraków", "Laboratoryjna", "100", "31-004", "12 300 00 20"),
+		units: [
+			{
+				cells: [
+					["7100", 0],
+					["0010", 0],
+				],
+			},
+			{
+				name: "Punkty pobrań Sieć Przykład",
+				cells: CHAIN_POINTS.map((point, index): [string, number, PlAddress] => [
+					"7110",
+					0,
+					at(point.teryt, point.city, "Pobraniowa", String(index + 1), point.postcode),
+				]),
+			},
+		],
+	},
+	{
 		// Removal test: dropped from the register in later runs.
 		id: 901001,
 		book: "990003",
@@ -608,7 +673,7 @@ export function rpwdlArchive(set: PlFixtureSet = PL_FACILITIES): Buffer {
 				null,
 				null,
 			]);
-			for (const [code, beds] of unit.cells) {
+			for (const [code, beds, cellAddress] of unit.cells) {
 				cellId++;
 				cells.push([
 					item.book,
@@ -621,7 +686,7 @@ export function rpwdlArchive(set: PlFixtureSet = PL_FACILITIES): Buffer {
 					CELL_LABELS[code] ?? code,
 					code,
 					CELL_LABELS[code] ?? code,
-					...addressCells(address),
+					...addressCells(cellAddress ?? address),
 					beds,
 					...BEDS.slice(1).map(() => 0),
 					"2010-01-01",

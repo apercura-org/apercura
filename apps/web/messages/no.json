@@ -273,6 +273,7 @@
 			"access": "Adkomst"
 		},
 		"sitesHeading": "Adresse",
+		"otherSites": "{count, plural, one {# annet sted} other {# andre steder}}",
 		"directions": "Veibeskrivelse",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

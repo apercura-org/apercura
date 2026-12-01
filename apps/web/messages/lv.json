@@ -273,6 +273,7 @@
 			"access": "Piekļuve"
 		},
 		"sitesHeading": "Adrese",
+		"otherSites": "{count, plural, zero {# citu vietu} one {# cita vieta} other {# citas vietas}}",
 		"directions": "Maršruts",
 		"providers": {
 			"openStreetMap": "OpenStreetMap",

@@ -40,6 +40,10 @@ export type PlActivity = {
 	national_id: string;
 	site_key: string;
 	skill_code: string | null;
+	/** The listing the place is in, by its own cells (`sites[].professionCode`); null for none. */
+	listing_slug: string | null;
+	/** `office`, or `non_clinical` for a place nobody visits (neither shown nor listed). */
+	practice_kind: "office" | "non_clinical";
 };
 
 export type PlQualification = {
@@ -87,7 +91,11 @@ export function buildPlBatch(result: ParseResult): PlBatch {
 				source_key: `${row.nationalId}@${site.key}`,
 				national_id: row.nationalId,
 				site_key: site.key,
-				skill_code: row.specialtyCode,
+				skill_code: site.professionCode ? site.specialtyCode : null,
+				listing_slug: site.professionCode
+					? plListingSlugFor(site.professionCode, site.specialtyCode)
+					: null,
+				practice_kind: site.professionCode ? "office" : "non_clinical",
 			});
 		}
 		const fact = (source: string, typeCode: string, code: string, label: string | null) =>
@@ -127,7 +135,8 @@ const PEOPLE_COLUMNS = `national_id text, name text, profession_code text,
 	primary_specialty_code text, listing_slug text, slug text`;
 const SITE_COLUMNS = `source_key text, name text, address_line text, postcode text, city text,
 	gmina_code text, simc text, phone text`;
-const ACTIVITY_COLUMNS = "source_key text, national_id text, site_key text, skill_code text";
+const ACTIVITY_COLUMNS =
+	"source_key text, national_id text, site_key text, skill_code text, listing_slug text, practice_kind text";
 const QUALIFICATION_COLUMNS =
 	"national_id text, source text, type_code text, code text, label text";
 
@@ -334,7 +343,8 @@ export async function mergePlPractitioners(tx: TransactionSql) {
 export async function mergePlActivities(tx: TransactionSql) {
 	await tx`
 		CREATE TEMP TABLE run_pl_activities ON COMMIT DROP AS
-		SELECT a.source_key, p.id AS practitioner_id, s.id AS site_id, a.skill_code
+		SELECT a.source_key, p.id AS practitioner_id, s.id AS site_id, a.skill_code, a.listing_slug,
+			a.practice_kind
 		FROM pl_activities a
 		JOIN directory.practitioners p ON p.country = 'PL' AND p.id_scheme = ${PL_ID_SCHEME}
 			AND p.national_id = a.national_id
@@ -345,17 +355,21 @@ export async function mergePlActivities(tx: TransactionSql) {
 	const rows = await tx<Returned>`
 		INSERT INTO directory.activities AS act (
 			practitioner_id, site_id, source, source_key, skill_type_code, skill_code, practice_kind,
-			source_hash, source_seen_at
+			listing_slug, source_hash, source_seen_at
 		)
 		SELECT r.practitioner_id, r.site_id, ${PL_SITE_SOURCE}, r.source_key,
-			CASE WHEN r.skill_code IS NULL THEN NULL ELSE 'S' END, r.skill_code, 'office',
-			md5(concat_ws('|', r.practitioner_id, r.site_id, r.skill_code)), now()
+			CASE WHEN r.skill_code IS NULL THEN NULL ELSE 'S' END, r.skill_code, r.practice_kind,
+			r.listing_slug,
+			md5(concat_ws('|', r.practitioner_id, r.site_id, r.skill_code, r.practice_kind,
+				r.listing_slug)),
+			now()
 		FROM run_pl_activities r
 		ON CONFLICT (source, source_key) DO UPDATE SET
 			site_id = excluded.site_id,
 			skill_type_code = excluded.skill_type_code,
 			skill_code = excluded.skill_code,
 			practice_kind = excluded.practice_kind,
+			listing_slug = excluded.listing_slug,
 			source_hash = excluded.source_hash,
 			source_seen_at = excluded.source_seen_at,
 			removed_at = NULL,
