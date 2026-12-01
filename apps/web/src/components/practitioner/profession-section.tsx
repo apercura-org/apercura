@@ -189,6 +189,10 @@ export async function ProfessionSection({
 	// database of care providers, as the Department of Care lists it), a Walloon care home by its
 	// number at the Public Service of Wallonia. No person's name is ever read.
 	const belgian = payload.country === "BE";
+	// Denmark lists the Medicines Agency's pharmacies and their branches: a pharmacy by its number,
+	// a branch by its pharmacy's and its own, as the agency's list numbers them. The pharmacist who
+	// holds the licence is never read.
+	const danish = payload.country === "DK";
 	// Sweden lists facilities: a pharmacy's GLN, its licence (Läkemedelsverket's case number and
 	// the day it took effect) and the company that holds it; a health centre's HSA-id and the care
 	// provider that runs it. A holder that is a person is never stored.
@@ -403,6 +407,26 @@ export async function ProfessionSection({
 					) : (
 						<Fact label={t("dutchFacts.register")} value={t("dutchFacts.registered")} />
 					)
+				) : danish ? (
+					<Fact
+						label={
+							payload.nationalId.includes("f")
+								? t("danishFacts.branchNumber")
+								: t("danishFacts.pharmacyNumber")
+						}
+						value={
+							<>
+								<span className="tabular-nums">{identifier}</span>
+								<span className="mt-1 block text-meta text-ink-muted">
+									{payload.nationalId.includes("f")
+										? t("danishFacts.branchNote", {
+												pharmacy: payload.nationalId.split("f")[0] ?? "",
+											})
+										: t("danishFacts.pharmacyNote")}
+								</span>
+							</>
+						}
+					/>
 				) : cypriot ? (
 					payload.idScheme === "CY-FARM" ? (
 						<Fact

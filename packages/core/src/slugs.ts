@@ -10,7 +10,7 @@
  * - Establishment: `{name}-{finess}`.
  */
 import { isValidRpps } from "./rpps";
-import { slugify, slugifyDe, slugifyEl, slugifyNo, slugifyPl } from "./slugify";
+import { slugify, slugifyDa, slugifyDe, slugifyEl, slugifyNo, slugifyPl } from "./slugify";
 
 /** Builds the canonical path segment of a practitioner page. */
 export function practitionerSlug(firstName: string, lastName: string, rpps: string): string {
@@ -1684,4 +1684,96 @@ export function parseBeFacilitySegment(segment: string): BeFacilitySegment | nul
 export function beDisplayId(scheme: BeIdScheme, nationalId: string): string {
 	if (scheme === "BE-VAZG") return `VAZG${nationalId.replace(/s[0-9a-f]{6}$/, "")}`;
 	return nationalId;
+}
+
+/**
+ * Danish identifiers. A page is a pharmacy or one of its branches, never a person: the Danish
+ * Medicines Agency (Lægemiddelstyrelsen) numbers every pharmacy licence (apoteksnummer, `3`) and
+ * each branch a pharmacy runs under it (filialnummer, `1`), in its list of the units that dispense
+ * prescriptions ("Liste over receptekspederende enheder"). The key is the pharmacy's number, and
+ * the branch's after `f` (`3`, `3f1`); a page URL ends with it after the letters `ap`
+ * (`viborg-svane-apotek-ap3`, `viborg-raadhus-apotek-ap3f1`). The pharmacist who holds the
+ * licence is never named: the list names the pharmacy.
+ */
+export const DK_ID_SCHEMES = {
+	/** A pharmacy, or a branch, of the Medicines Agency's list: its numbers. */
+	"DK-LMST": { prefix: "ap", pattern: /^[1-9]\d{0,3}(?:f[1-9]\d{0,2})?$/ },
+} as const;
+
+export type DkIdScheme = keyof typeof DK_ID_SCHEMES;
+
+/** True when `value` is a key of the Danish scheme (syntax only: the pharmacy may not exist). */
+export function isValidDkSourceId(scheme: string, value: string): boolean {
+	const entry = DK_ID_SCHEMES[scheme as DkIdScheme];
+	return entry ? entry.pattern.test(value) : false;
+}
+
+/**
+ * The key of a unit of the Medicines Agency's list from its pharmacy number and, for a branch,
+ * its branch number as the list writes them (`3` and empty → `3`, `3` and `1` → `3f1`, leading
+ * zeros dropped); null when they are not numbers.
+ */
+export function dkPharmacyKey(
+	pharmacyNumber: string | number | null | undefined,
+	branchNumber?: string | number | null,
+): string | null {
+	const pharmacy = /^0*([1-9]\d{0,3})$/.exec(String(pharmacyNumber ?? "").trim())?.[1];
+	if (!pharmacy) return null;
+	const rawBranch = String(branchNumber ?? "").trim();
+	if (!rawBranch || /^0+$/.test(rawBranch)) return pharmacy;
+	const branch = /^0*([1-9]\d{0,2})$/.exec(rawBranch)?.[1];
+	return branch ? `${pharmacy}f${branch}` : null;
+}
+
+/** The pharmacy number of a Danish key (`3f1` → `3`): a branch's pharmacy. */
+export function dkPharmacyNumberOf(nationalId: string): string {
+	return nationalId.split("f")[0] ?? nationalId;
+}
+
+/** The number a Danish page prints: the pharmacy's (`3`), a branch's with its own (`3-1`). */
+export function dkDisplayId(nationalId: string): string {
+	return nationalId.replace("f", "-");
+}
+
+/** The key of a Danish page as its URL ends (`ap3`, `ap3f1`). */
+export function dkUrlKey(nationalId: string): string {
+	return `${DK_ID_SCHEMES["DK-LMST"].prefix}${nationalId}`;
+}
+
+/**
+ * Canonical path segment of a Danish page: `{name}-{key}` (`viborg-svane-apotek-ap3`), the Danish
+ * letters spelled out (`Rådhus` → `raadhus`, `Løve` → `loeve`).
+ */
+export function dkFacilitySlug(name: string, nationalId: string): string {
+	const key = dkUrlKey(nationalId);
+	const base = slugifyDa(name).slice(0, 80).replace(/-+$/, "");
+	return base ? `${base}-${key}` : key;
+}
+
+export type DkFacilityKey = { idScheme: DkIdScheme; nationalId: string };
+
+/** Reads a Danish key as its page URL ends (`ap3`, `AP3F1`). Null for anything else. */
+export function parseDkKey(token: string): DkFacilityKey | null {
+	const lower = token.trim().toLowerCase();
+	const { prefix, pattern } = DK_ID_SCHEMES["DK-LMST"];
+	if (!lower.startsWith(prefix)) return null;
+	const nationalId = lower.slice(prefix.length);
+	return pattern.test(nationalId) ? { idScheme: "DK-LMST", nationalId } : null;
+}
+
+export type DkFacilitySegment = DkFacilityKey & {
+	/** Name part before the key, possibly empty. */
+	namePart: string;
+};
+
+/**
+ * Parses the last segment of a Danish page URL (`{name}-{key}`). Returns null unless it ends with
+ * a valid key, so invalid URLs never reach the database.
+ */
+export function parseDkFacilitySegment(segment: string): DkFacilitySegment | null {
+	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(segment)) return null;
+	const dash = segment.lastIndexOf("-");
+	const key = parseDkKey(dash < 0 ? segment : segment.slice(dash + 1));
+	if (!key) return null;
+	return { ...key, namePart: dash < 0 ? "" : segment.slice(0, dash) };
 }

@@ -60,6 +60,10 @@ const BUDGETS_KB: Record<string, number> = {
 	"/nl/zorglocatie/voorbeeldapotheek-centrum-a990000000001": 61,
 	"/nl/apotheek/noord-holland/amsterdam": 60,
 	"/nl": 60,
+	// Denmark (synthetic fixtures): a pharmacy, a municipality's listing, the home.
+	"/dk/virksomhed/koebenhavn-eksempel-apotek-ap9001": 61,
+	"/dk/apoteker/oestdanmark/koebenhavn": 60,
+	"/dk": 60,
 };
 
 const manifest = JSON.parse(

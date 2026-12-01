@@ -29,6 +29,12 @@ describe("postcodes typed in a search, per market", () => {
 		["HR", "01000", null],
 		["CY", "5281", "5281"],
 		["CY", "52811", null],
+		["DK", "8800", "8800"],
+		["DK", "DK-8800", "8800"],
+		["DK", "dk 1264", "1264"],
+		["DK", "0800", null],
+		["DK", "88001", null],
+		["DK", "880", null],
 		// Five figures.
 		["FR", "75008", "75008"],
 		["FR", "7500", null],
@@ -147,6 +153,10 @@ describe("the search query's postcode", () => {
 		expect(parseSearchQuery({ ou: "01100" }, "LT").postcode).toBe("LT-01100");
 		expect(parseSearchQuery({ ou: "2270" }, "SI").postcode).toBe("2270");
 		expect(parseSearchQuery({ ou: "5281" }, "CY").postcode).toBe("5281");
+		// A Danish postcode is read in Denmark only, never in France or Finland (#230).
+		expect(parseSearchQuery({ ou: "8800" }, "DK").postcode).toBe("8800");
+		expect(parseSearchQuery({ ou: "8800" }, "FR").postcode).toBeUndefined();
+		expect(parseSearchQuery({ ou: "33100" }, "DK").postcode).toBeUndefined();
 		expect(parseSearchQuery({ ou: "2270" }, "FR").postcode).toBeUndefined();
 		expect(parseSearchQuery({ ou: "33-390" }, "FR").postcode).toBeUndefined();
 		expect(parseSearchQuery({ ou: "75008" }).postcode).toBe("75008");

@@ -49,6 +49,7 @@ test.describe("pages without a phone in other markets", () => {
 		["en-GB", "/gb/practice/example-dental-practice-v99001", /phone/i],
 		["en-IE", "/ie/facility/example-pharmacy-blanchardstown-p9001", /phone/i],
 		["sl-SI", "/si/zdravnik/ana-primer-si90001", /telefon|pokli/i],
+		["da-DK", "/dk/virksomhed/koebenhavn-eksempel-apotek-ap9001", /telefon|\bring\b/i],
 	];
 	for (const [locale, path, words] of cases) {
 		test(`${path} (${locale}) promises no phone in its description`, async ({ browser }) => {

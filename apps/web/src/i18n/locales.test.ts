@@ -116,6 +116,7 @@ const TRANSLATIONS = LOCALES.filter(
 		locale !== "en-MT" &&
 		locale !== "hr-HR" &&
 		locale !== "nl-NL" &&
+		locale !== "da-DK" &&
 		marketOf(locale) !== "CH" &&
 		marketOf(locale) !== "BE",
 );
@@ -162,6 +163,7 @@ describe("locale configuration", () => {
 			"nl-NL",
 			"nl-BE",
 			"fr-BE",
+			"da-DK",
 		]);
 		expect(routing.locales).toEqual(LOCALES);
 		expect(routing.defaultLocale).toBe("fr");
@@ -196,6 +198,7 @@ describe("locale configuration", () => {
 			"nl-NL": "/nl",
 			"nl-BE": "/be",
 			"fr-BE": "/be-fr",
+			"da-DK": "/dk",
 		});
 		expect(LOCALE_SEGMENTS).toEqual([
 			"fr",
@@ -227,6 +230,7 @@ describe("locale configuration", () => {
 			"nl",
 			"be",
 			"be-fr",
+			"dk",
 		]);
 		expect(LOCALE_MARKETS).toEqual({
 			fr: "FR",
@@ -258,6 +262,7 @@ describe("locale configuration", () => {
 			"nl-NL": "NL",
 			"nl-BE": "BE",
 			"fr-BE": "BE",
+			"da-DK": "DK",
 		});
 		expect(CATALOG_LANGUAGES["de-AT"]).toBe("de");
 		expect(CATALOG_LANGUAGES["lv-LV"]).toBe("lv");
@@ -370,6 +375,7 @@ describe("locale configuration", () => {
 			"nl-NL": "nl-NL",
 			"nl-BE": "nl-BE",
 			"fr-BE": "fr-BE",
+			"da-DK": "da-DK",
 		});
 		expect(OG_LOCALES).toEqual({
 			fr: "fr_FR",
@@ -401,6 +407,7 @@ describe("locale configuration", () => {
 			"nl-NL": "nl_NL",
 			"nl-BE": "nl_BE",
 			"fr-BE": "fr_BE",
+			"da-DK": "da_DK",
 		});
 		for (const locale of LOCALES) {
 			expect(Intl.DateTimeFormat.supportedLocalesOf([LOCALE_TAGS[locale]])).toEqual([
@@ -446,6 +453,7 @@ describe("locale configuration", () => {
 			"nl-NL",
 			"nl-BE",
 			"fr-BE",
+			"da-DK",
 		]);
 		expect(HREFLANGS).toEqual({
 			fr: "fr-FR",
@@ -473,6 +481,7 @@ describe("locale configuration", () => {
 			"nl-NL": "nl-NL",
 			"nl-BE": "nl-BE",
 			"fr-BE": "fr-BE",
+			"da-DK": "da-DK",
 		});
 		expect(routing.alternateLinks).toBe(false);
 		expect(robotsFor("fr", true)).toEqual({ index: true, follow: true });
@@ -1215,6 +1224,7 @@ describe("the markets a search can move to", () => {
 			"HR",
 			"NL",
 			"BE",
+			"DK",
 		]);
 		expect(MARKET_COUNTRIES.map(marketSegment)).toEqual([
 			"fr",
@@ -1239,6 +1249,7 @@ describe("the markets a search can move to", () => {
 			"hr",
 			"nl",
 			"be",
+			"dk",
 		]);
 		for (const country of MARKET_COUNTRIES) {
 			expect(marketOfSegment(marketSegment(country))).toBe(country);
@@ -1291,7 +1302,7 @@ describe("the markets a search can move to", () => {
 		expect(practitionerPageLocale("FR", "de")).toBe("de");
 		expect(practitionerPageLocale("IE", "en-IE")).toBe("en-IE");
 		// No market: the reader's locale.
-		expect(practitionerPageLocale("DK", "en-IE")).toBe("en-IE");
+		expect(practitionerPageLocale("PT", "en-IE")).toBe("en-IE");
 		// Belgium: in French for a French reader, else in Dutch.
 		expect(practitionerPageLocale("BE", "fr")).toBe("fr-BE");
 		expect(practitionerPageLocale("BE", "fr-CH")).toBe("fr-BE");

@@ -54,7 +54,7 @@ describe("homeSamples", () => {
 		expect(specimenOf("it-CH").name).toBe("Ospedale dell’Esempio");
 		// Swiss Standard German writes no "ß".
 		expect(JSON.stringify(homeSamples("de-CH"))).not.toContain("ß");
-		expect(new Set(LOCALES.map((locale) => marketOf(locale))).size).toBe(22);
+		expect(new Set(LOCALES.map((locale) => marketOf(locale))).size).toBe(23);
 		// Belgium's samples are in each of its languages.
 		expect(specimenOf("nl-BE").name).toBe("WZC Voorbeeldhof");
 		expect(specimenOf("fr-BE").name).toBe("Résidence de l’Exemple");

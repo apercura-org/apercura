@@ -24,7 +24,8 @@ export type GeoLanguage =
 	| "el"
 	| "lv"
 	| "sv"
-	| "nl";
+	| "nl"
+	| "da";
 
 export interface EuropeanCountry {
 	/** ISO 3166-1 alpha-2, uppercase ("DE"; the UK is "GB"). */
@@ -85,6 +86,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Krievija",
 			sv: "Ryssland",
 			nl: "Rusland",
+			da: "Rusland",
 		},
 		covered: {
 			en: "Russia",
@@ -104,6 +106,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Krievijā",
 			sv: "Ryssland",
 			nl: "Rusland",
+			da: "Rusland",
 		},
 		aliases: [
 			"Россия",
@@ -195,6 +198,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Turcija",
 			sv: "Turkiet",
 			nl: "Turkije",
+			da: "Tyrkiet",
 		},
 		covered: {
 			en: "Turkey",
@@ -214,6 +218,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Turcijā",
 			sv: "Turkiet",
 			nl: "Turkije",
+			da: "Tyrkiet",
 		},
 		aliases: ["Türkiye", "Turkiye", "Republic of Türkiye"],
 		cities: [
@@ -262,6 +267,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Vācija",
 			sv: "Tyskland",
 			nl: "Duitsland",
+			da: "Tyskland",
 		},
 		covered: {
 			en: "Germany",
@@ -281,6 +287,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Vācijā",
 			sv: "Tyskland",
 			nl: "Duitsland",
+			da: "Tyskland",
 		},
 		aliases: [
 			"BRD",
@@ -369,6 +376,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Lielbritānija",
 			sv: "Storbritannien",
 			nl: "Verenigd Koninkrijk",
+			da: "Storbritannien",
 		},
 		covered: {
 			en: "the United Kingdom",
@@ -388,6 +396,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Lielbritānijā",
 			sv: "Storbritannien",
 			nl: "het Verenigd Koninkrijk",
+			da: "Storbritannien",
 		},
 		aliases: [
 			"UK",
@@ -481,6 +490,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Francija",
 			sv: "Frankrike",
 			nl: "Frankrijk",
+			da: "Frankrig",
 		},
 		covered: {
 			en: "France",
@@ -500,6 +510,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Francijā",
 			sv: "Frankrike",
 			nl: "Frankrijk",
+			da: "Frankrig",
 		},
 		aliases: ["République française"],
 		cities: [
@@ -556,6 +567,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Itālija",
 			sv: "Italien",
 			nl: "Italië",
+			da: "Italien",
 		},
 		covered: {
 			en: "Italy",
@@ -575,6 +587,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Itālijā",
 			sv: "Italien",
 			nl: "Italië",
+			da: "Italien",
 		},
 		aliases: ["Repubblica Italiana"],
 		cities: [
@@ -635,6 +648,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Spānija",
 			sv: "Spanien",
 			nl: "Spanje",
+			da: "Spanien",
 		},
 		covered: {
 			en: "Spain",
@@ -654,6 +668,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Spānijā",
 			sv: "Spanien",
 			nl: "Spanje",
+			da: "Spanien",
 		},
 		aliases: ["Espanya", "Reino de España"],
 		cities: [
@@ -711,6 +726,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Ukraina",
 			sv: "Ukraina",
 			nl: "Oekraïne",
+			da: "Ukraine",
 		},
 		covered: {
 			en: "Ukraine",
@@ -730,6 +746,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Ukrainā",
 			sv: "Ukraina",
 			nl: "Oekraïne",
+			da: "Ukraine",
 		},
 		aliases: ["Україна", "Ukraina"],
 		cities: [
@@ -823,6 +840,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Polija",
 			sv: "Polen",
 			nl: "Polen",
+			da: "Polen",
 		},
 		covered: {
 			en: "Poland",
@@ -842,6 +860,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Polijā",
 			sv: "Polen",
 			nl: "Polen",
+			da: "Polen",
 		},
 		aliases: ["Polska", "Rzeczpospolita Polska"],
 		cities: [
@@ -892,6 +911,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Rumānija",
 			sv: "Rumänien",
 			nl: "Roemenië",
+			da: "Rumænien",
 		},
 		covered: {
 			en: "Romania",
@@ -911,6 +931,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Rumānijā",
 			sv: "Rumänien",
 			nl: "Roemenië",
+			da: "Rumænien",
 		},
 		aliases: ["România", "Rumania"],
 		cities: [
@@ -955,6 +976,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Nīderlande",
 			sv: "Nederländerna",
 			nl: "Nederland",
+			da: "Nederlandene",
 		},
 		covered: {
 			en: "the Netherlands",
@@ -974,6 +996,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Nīderlandē",
 			sv: "Nederländerna",
 			nl: "Nederland",
+			da: "Nederlandene",
 		},
 		aliases: [
 			"Nederland",
@@ -1030,6 +1053,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Beļģija",
 			sv: "Belgien",
 			nl: "België",
+			da: "Belgien",
 		},
 		covered: {
 			en: "Belgium",
@@ -1049,6 +1073,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Beļģijā",
 			sv: "Belgien",
 			nl: "België",
+			da: "Belgien",
 		},
 		aliases: ["België", "Belgique", "Belgien"],
 		cities: [
@@ -1090,6 +1115,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Čehija",
 			sv: "Tjeckien",
 			nl: "Tsjechië",
+			da: "Tjekkiet",
 		},
 		covered: {
 			en: "Czechia",
@@ -1109,6 +1135,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Čehijā",
 			sv: "Tjeckien",
 			nl: "Tsjechië",
+			da: "Tjekkiet",
 		},
 		aliases: [
 			"Czech Republic",
@@ -1165,6 +1192,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Zviedrija",
 			sv: "Sverige",
 			nl: "Zweden",
+			da: "Sverige",
 		},
 		covered: {
 			en: "Sweden",
@@ -1184,6 +1212,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Zviedrijā",
 			sv: "Sverige",
 			nl: "Zweden",
+			da: "Sverige",
 		},
 		aliases: ["Sverige", "Konungariket Sverige", "Ruoŧŧa", "Ruotsi", "Kingdom of Sweden"],
 		cities: [
@@ -1245,6 +1274,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Portugāle",
 			sv: "Portugal",
 			nl: "Portugal",
+			da: "Portugal",
 		},
 		covered: {
 			en: "Portugal",
@@ -1264,6 +1294,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Portugālē",
 			sv: "Portugal",
 			nl: "Portugal",
+			da: "Portugal",
 		},
 		aliases: ["República Portuguesa"],
 		cities: [
@@ -1307,6 +1338,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Grieķija",
 			sv: "Grekland",
 			nl: "Griekenland",
+			da: "Grækenland",
 		},
 		covered: {
 			en: "Greece",
@@ -1326,6 +1358,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Grieķijā",
 			sv: "Grekland",
 			nl: "Griekenland",
+			da: "Grækenland",
 		},
 		aliases: ["Ελλάδα", "Ελλάς", "Elláda", "Hellas"],
 		cities: [
@@ -1388,6 +1421,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Ungārija",
 			sv: "Ungern",
 			nl: "Hongarije",
+			da: "Ungarn",
 		},
 		covered: {
 			en: "Hungary",
@@ -1407,6 +1441,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Ungārijā",
 			sv: "Ungern",
 			nl: "Hongarije",
+			da: "Ungarn",
 		},
 		aliases: ["Magyarország"],
 		cities: [
@@ -1449,6 +1484,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Baltkrievija",
 			sv: "Belarus",
 			nl: "Belarus",
+			da: "Hviderusland",
 		},
 		covered: {
 			en: "Belarus",
@@ -1468,6 +1504,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Baltkrievijā",
 			sv: "Belarus",
 			nl: "Belarus",
+			da: "Hviderusland",
 		},
 		aliases: ["Беларусь", "Белоруссия", "Bélarus", "Weißrussland", "Byelorussia"],
 		cities: [
@@ -1506,6 +1543,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Austrija",
 			sv: "Österrike",
 			nl: "Oostenrijk",
+			da: "Østrig",
 		},
 		covered: {
 			en: "Austria",
@@ -1525,6 +1563,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Austrijā",
 			sv: "Österrike",
 			nl: "Oostenrijk",
+			da: "Østrig",
 		},
 		aliases: ["Republik Österreich"],
 		cities: [
@@ -1565,6 +1604,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Šveice",
 			sv: "Schweiz",
 			nl: "Zwitserland",
+			da: "Schweiz",
 		},
 		covered: {
 			en: "Switzerland",
@@ -1584,6 +1624,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Šveicē",
 			sv: "Schweiz",
 			nl: "Zwitserland",
+			da: "Schweiz",
 		},
 		aliases: ["Schweiz", "Suisse", "Svizzera", "Svizra", "Confédération suisse", "Helvetia"],
 		cities: [
@@ -1626,6 +1667,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Serbija",
 			sv: "Serbien",
 			nl: "Servië",
+			da: "Serbien",
 		},
 		covered: {
 			en: "Serbia",
@@ -1645,6 +1687,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Serbijā",
 			sv: "Serbien",
 			nl: "Servië",
+			da: "Serbien",
 		},
 		aliases: ["Srbija", "Србија"],
 		cities: [
@@ -1686,6 +1729,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Bulgārija",
 			sv: "Bulgarien",
 			nl: "Bulgarije",
+			da: "Bulgarien",
 		},
 		covered: {
 			en: "Bulgaria",
@@ -1705,6 +1749,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Bulgārijā",
 			sv: "Bulgarien",
 			nl: "Bulgarije",
+			da: "Bulgarien",
 		},
 		aliases: ["България", "Balgariya"],
 		cities: [
@@ -1746,6 +1791,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Dānija",
 			sv: "Danmark",
 			nl: "Denemarken",
+			da: "Danmark",
 		},
 		covered: {
 			en: "Denmark",
@@ -1765,6 +1811,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Dānijā",
 			sv: "Danmark",
 			nl: "Denemarken",
+			da: "Danmark",
 		},
 		aliases: ["Danmark"],
 		cities: [
@@ -1814,6 +1861,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Somija",
 			sv: "Finland",
 			nl: "Finland",
+			da: "Finland",
 		},
 		covered: {
 			en: "Finland",
@@ -1833,6 +1881,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Somijā",
 			sv: "Finland",
 			nl: "Finland",
+			da: "Finland",
 		},
 		aliases: ["Suomi", "Suomen tasavalta", "Republiken Finland", "Republic of Finland"],
 		cities: [
@@ -1890,6 +1939,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Norvēģija",
 			sv: "Norge",
 			nl: "Noorwegen",
+			da: "Norge",
 		},
 		covered: {
 			en: "Norway",
@@ -1909,6 +1959,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Norvēģijā",
 			sv: "Norge",
 			nl: "Noorwegen",
+			da: "Norge",
 		},
 		aliases: ["Norge", "Noreg", "Norga", "Kongeriket Norge", "Kingdom of Norway"],
 		cities: [
@@ -1960,6 +2011,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Slovākija",
 			sv: "Slovakien",
 			nl: "Slowakije",
+			da: "Slovakiet",
 		},
 		covered: {
 			en: "Slovakia",
@@ -1979,6 +2031,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Slovākijā",
 			sv: "Slovakien",
 			nl: "Slowakije",
+			da: "Slovakiet",
 		},
 		aliases: ["Slovak Republic", "Slovenská republika"],
 		cities: [
@@ -2021,6 +2074,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Īrija",
 			sv: "Irland",
 			nl: "Ierland",
+			da: "Irland",
 		},
 		covered: {
 			en: "Ireland",
@@ -2040,6 +2094,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Īrijā",
 			sv: "Irland",
 			nl: "Ierland",
+			da: "Irland",
 		},
 		aliases: ["Éire", "Republic of Ireland", "République d’Irlande"],
 		cities: [
@@ -2080,6 +2135,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Horvātija",
 			sv: "Kroatien",
 			nl: "Kroatië",
+			da: "Kroatien",
 		},
 		covered: {
 			en: "Croatia",
@@ -2099,6 +2155,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Horvātijā",
 			sv: "Kroatien",
 			nl: "Kroatië",
+			da: "Kroatien",
 		},
 		aliases: ["Hrvatska"],
 		cities: [
@@ -2135,6 +2192,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Bosnija un Hercegovina",
 			sv: "Bosnien och Hercegovina",
 			nl: "Bosnië en Herzegovina",
+			da: "Bosnien-Hercegovina",
 		},
 		covered: {
 			en: "Bosnia and Herzegovina",
@@ -2154,6 +2212,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Bosnijā un Hercegovinā",
 			sv: "Bosnien och Hercegovina",
 			nl: "Bosnië en Herzegovina",
+			da: "Bosnien-Hercegovina",
 		},
 		aliases: [
 			"Bosna i Hercegovina",
@@ -2197,6 +2256,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Lietuva",
 			sv: "Litauen",
 			nl: "Litouwen",
+			da: "Litauen",
 		},
 		covered: {
 			en: "Lithuania",
@@ -2216,6 +2276,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Lietuvā",
 			sv: "Litauen",
 			nl: "Litouwen",
+			da: "Litauen",
 		},
 		aliases: ["Lietuva"],
 		cities: [
@@ -2248,6 +2309,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Albānija",
 			sv: "Albanien",
 			nl: "Albanië",
+			da: "Albanien",
 		},
 		covered: {
 			en: "Albania",
@@ -2267,6 +2329,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Albānijā",
 			sv: "Albanien",
 			nl: "Albanië",
+			da: "Albanien",
 		},
 		aliases: ["Shqipëria", "Shqipëri"],
 		cities: [
@@ -2300,6 +2363,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Moldova",
 			sv: "Moldavien",
 			nl: "Moldavië",
+			da: "Moldova",
 		},
 		covered: {
 			en: "Moldova",
@@ -2319,6 +2383,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Moldovā",
 			sv: "Moldavien",
 			nl: "Moldavië",
+			da: "Moldova",
 		},
 		aliases: ["Republica Moldova", "Republic of Moldova", "Moldau", "Moldawien", "Moldāvija"],
 		cities: [
@@ -2353,6 +2418,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Slovēnija",
 			sv: "Slovenien",
 			nl: "Slovenië",
+			da: "Slovenien",
 		},
 		covered: {
 			en: "Slovenia",
@@ -2372,6 +2438,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Slovēnijā",
 			sv: "Slovenien",
 			nl: "Slovenië",
+			da: "Slovenien",
 		},
 		aliases: ["Slovenija"],
 		cities: [
@@ -2405,6 +2472,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Latvija",
 			sv: "Lettland",
 			nl: "Letland",
+			da: "Letland",
 		},
 		covered: {
 			en: "Latvia",
@@ -2424,6 +2492,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Latvijā",
 			sv: "Lettland",
 			nl: "Letland",
+			da: "Letland",
 		},
 		aliases: ["Latvija"],
 		cities: [
@@ -2456,6 +2525,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Ziemeļmaķedonija",
 			sv: "Nordmakedonien",
 			nl: "Noord-Macedonië",
+			da: "Nordmakedonien",
 		},
 		covered: {
 			en: "North Macedonia",
@@ -2475,6 +2545,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Ziemeļmaķedonijā",
 			sv: "Nordmakedonien",
 			nl: "Noord-Macedonië",
+			da: "Nordmakedonien",
 		},
 		aliases: [
 			"Северна Македонија",
@@ -2520,6 +2591,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Kosova",
 			sv: "Kosovo",
 			nl: "Kosovo",
+			da: "Kosovo",
 		},
 		covered: {
 			en: "Kosovo",
@@ -2539,6 +2611,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Kosovā",
 			sv: "Kosovo",
 			nl: "Kosovo",
+			da: "Kosovo",
 		},
 		aliases: ["Kosova", "Kosovë", "Косово"],
 		cities: [
@@ -2572,6 +2645,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Igaunija",
 			sv: "Estland",
 			nl: "Estland",
+			da: "Estland",
 		},
 		covered: {
 			en: "Estonia",
@@ -2591,6 +2665,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Igaunijā",
 			sv: "Estland",
 			nl: "Estland",
+			da: "Estland",
 		},
 		aliases: ["Eesti", "Eesti Vabariik", "Republic of Estonia", "Эстония"],
 		cities: [
@@ -2632,6 +2707,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Kipra",
 			sv: "Cypern",
 			nl: "Cyprus",
+			da: "Cypern",
 		},
 		covered: {
 			en: "Cyprus",
@@ -2651,6 +2727,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Kiprā",
 			sv: "Cypern",
 			nl: "Cyprus",
+			da: "Cypern",
 		},
 		aliases: ["Κύπρος", "Kýpros", "Kıbrıs"],
 		cities: [
@@ -2681,6 +2758,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Luksemburga",
 			sv: "Luxemburg",
 			nl: "Luxemburg",
+			da: "Luxembourg",
 		},
 		covered: {
 			en: "Luxembourg",
@@ -2700,6 +2778,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Luksemburgā",
 			sv: "Luxemburg",
 			nl: "Luxemburg",
+			da: "Luxembourg",
 		},
 		aliases: ["Lëtzebuerg", "Grand-Duché de Luxembourg"],
 		cities: [
@@ -2739,6 +2818,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Melnkalne",
 			sv: "Montenegro",
 			nl: "Montenegro",
+			da: "Montenegro",
 		},
 		covered: {
 			en: "Montenegro",
@@ -2758,6 +2838,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Melnkalnē",
 			sv: "Montenegro",
 			nl: "Montenegro",
+			da: "Montenegro",
 		},
 		aliases: ["Crna Gora", "Црна Гора"],
 		cities: [
@@ -2791,6 +2872,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Malta",
 			sv: "Malta",
 			nl: "Malta",
+			da: "Malta",
 		},
 		covered: {
 			en: "Malta",
@@ -2810,6 +2892,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Maltā",
 			sv: "Malta",
 			nl: "Malta",
+			da: "Malta",
 		},
 		aliases: ["Repubblika ta' Malta", "Republic of Malta", "Maltese Islands", "Gżejjer Maltin"],
 		// Malta's localities as its pages name them (the NSO's names, with their Maltese letters),
@@ -2854,6 +2937,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Islande",
 			sv: "Island",
 			nl: "IJsland",
+			da: "Island",
 		},
 		covered: {
 			en: "Iceland",
@@ -2873,6 +2957,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Islandē",
 			sv: "Island",
 			nl: "IJsland",
+			da: "Island",
 		},
 		aliases: ["Ísland"],
 		cities: [
@@ -2903,6 +2988,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Andora",
 			sv: "Andorra",
 			nl: "Andorra",
+			da: "Andorra",
 		},
 		covered: {
 			en: "Andorra",
@@ -2922,6 +3008,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Andorā",
 			sv: "Andorra",
 			nl: "Andorra",
+			da: "Andorra",
 		},
 		aliases: ["Principat d’Andorra"],
 		cities: [
@@ -2952,6 +3039,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Lihtenšteina",
 			sv: "Liechtenstein",
 			nl: "Liechtenstein",
+			da: "Liechtenstein",
 		},
 		covered: {
 			en: "Liechtenstein",
@@ -2971,6 +3059,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Lihtenšteinā",
 			sv: "Liechtenstein",
 			nl: "Liechtenstein",
+			da: "Liechtenstein",
 		},
 		aliases: ["Fürstentum Liechtenstein"],
 		cities: [["Vaduz", "Vaduca"], ["Schaan"], ["Triesen"], ["Balzers"], ["Eschen"]],
@@ -2995,6 +3084,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Monako",
 			sv: "Monaco",
 			nl: "Monaco",
+			da: "Monaco",
 		},
 		covered: {
 			en: "Monaco",
@@ -3014,6 +3104,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Monako",
 			sv: "Monaco",
 			nl: "Monaco",
+			da: "Monaco",
 		},
 		aliases: ["Principauté de Monaco"],
 		cities: [
@@ -3042,6 +3133,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Sanmarīno",
 			sv: "San Marino",
 			nl: "San Marino",
+			da: "San Marino",
 		},
 		covered: {
 			en: "San Marino",
@@ -3061,6 +3153,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Sanmarīno",
 			sv: "San Marino",
 			nl: "San Marino",
+			da: "San Marino",
 		},
 		aliases: ["Repubblica di San Marino"],
 		cities: [
@@ -3090,6 +3183,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Vatikāns",
 			sv: "Vatikanstaten",
 			nl: "Vaticaanstad",
+			da: "Vatikanstaten",
 		},
 		covered: {
 			en: "Vatican City",
@@ -3109,6 +3203,7 @@ export const EUROPEAN_COUNTRIES: readonly EuropeanCountry[] = [
 			lv: "Vatikānā",
 			sv: "Vatikanstaten",
 			nl: "Vaticaanstad",
+			da: "Vatikanstaten",
 		},
 		aliases: [
 			"Vatican",

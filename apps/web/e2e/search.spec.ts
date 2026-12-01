@@ -518,6 +518,10 @@ test.describe("a place of another market", () => {
 		["/gb/search?ou=Belgium", "/be"],
 		["/fr/recherche?quoi=maison%20de%20repos&ou=Li%C3%A8ge", "/be-fr/maisons-de-repos/liege/liege"],
 		["/gb/search?quoi=hospital&ou=Gent", "/be/ziekenhuizen/oost-vlaanderen/gent"],
+		// Denmark by name, or a city of it: its pages, in Danish; "pharmacie" carried over from France.
+		["/fr/recherche?ou=Danemark", "/dk"],
+		["/gb/search?ou=Denmark", "/dk"],
+		["/fr/recherche?quoi=pharmacie&ou=Aarhus", "/dk/apoteker/midtjylland/aarhus"],
 		// In the visitor's language when that market offers it: France in English.
 		["/gb/search?quoi=dentist&ou=Paris", "/fr-en/chirurgien-dentiste/75-paris"],
 		// The UK lists no cardiologists: its search, with the place set.
@@ -568,6 +572,7 @@ test.describe("the country searched", () => {
 			"Croatie",
 			"Pays-Bas",
 			"Belgique",
+			"Danemark",
 		]);
 		await country.selectOption({ label: "Royaume-Uni" });
 		// The places suggested are the UK's.
@@ -648,6 +653,7 @@ test.describe("a place in a country Apercura does not cover yet", () => {
 		["Malte", "/mt"],
 		["Pays-Bas", "/nl"],
 		["Belgique", "/be-fr"],
+		["Danemark", "/dk"],
 	] as const;
 
 	test("“dentiste” in Budapest says so, lists the open countries, and passes axe", async ({

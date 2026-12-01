@@ -74,6 +74,7 @@ const SITEMAP_GROUPS = [
 	"nl",
 	"be",
 	"be-fr",
+	"dk",
 ] as const;
 type SitemapGroup = (typeof SITEMAP_GROUPS)[number];
 
@@ -243,6 +244,9 @@ test("the index lists valid chunks of unique URLs, each under its market's segme
 	// Belgium's files under /be and /be-fr, one set per language.
 	expect(chunks).toContain(`${origin}/sitemaps/be/praticiens-0.xml`);
 	expect(chunks).toContain(`${origin}/sitemaps/be-fr/praticiens-0.xml`);
+	// Denmark's files under /dk.
+	expect(chunks).toContain(`${origin}/sitemaps/dk/pages-0.xml`);
+	expect(chunks).toContain(`${origin}/sitemaps/dk/praticiens-0.xml`);
 	for (const chunk of chunks) expect(sitemapGroupOf(chunk, origin), chunk).not.toBeNull();
 	for (const lastmod of indexXml.matchAll(LASTMOD)) {
 		expect(lastmod[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -258,12 +262,12 @@ test("the index lists valid chunks of unique URLs, each under its market's segme
 		entries.map((entry) => [entry.url.replace(/\/$/, ""), entry.alternates]),
 	);
 	const about = alternatesOf.get(`${origin}/at/ueber-uns`) ?? {};
-	expect(Object.keys(about)).toHaveLength(25);
+	expect(Object.keys(about)).toHaveLength(26);
 	expect(about["de-DE"]).toBe(`${origin}/de/ueber-uns`);
 	expect(about["de-CH"]).toBe(`${origin}/ch/ueber-uns`);
 	expect(about["x-default"]).toBeUndefined();
-	expect(Object.keys(alternatesOf.get(`${origin}/ie/open-source`) ?? {})).toHaveLength(25);
-	expect(Object.keys(alternatesOf.get(origin) ?? {})).toHaveLength(26);
+	expect(Object.keys(alternatesOf.get(`${origin}/ie/open-source`) ?? {})).toHaveLength(26);
+	expect(Object.keys(alternatesOf.get(origin) ?? {})).toHaveLength(27);
 	expect(alternatesOf.get(`${origin}/de/daten`)).toEqual({});
 	for (const entry of entries) {
 		for (const [hreflang, href] of Object.entries(entry.alternates)) {
@@ -298,6 +302,8 @@ test("the index lists valid chunks of unique URLs, each under its market's segme
 	expect(urls).toContain(`${origin}/se/data`);
 	expect(urls).toContain(`${origin}/nl`);
 	expect(urls).toContain(`${origin}/nl/gegevens`);
+	expect(urls).toContain(`${origin}/dk`);
+	expect(urls).toContain(`${origin}/dk/data`);
 	expect(urls).toContain(`${origin}/nl/zorglocatie/voorbeeldapotheek-centrum-a990000000001`);
 	expect(urls).toContain(`${origin}/be`);
 	expect(urls).toContain(`${origin}/be-fr/donnees`);

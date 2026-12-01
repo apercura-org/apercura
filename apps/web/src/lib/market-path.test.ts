@@ -65,6 +65,7 @@ const NEW_MARKET_LOCALES = [
 	"nl-NL",
 	"nl-BE",
 	"fr-BE",
+	"da-DK",
 ] as const;
 
 /** The locales of the former scheme. */

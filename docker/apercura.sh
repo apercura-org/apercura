@@ -47,6 +47,8 @@ Usage: apercura <command> [arguments]
                          pharmacists, CC0 1.0) and hospital locations (RIVM, VZinfo.nl)
   etl:be [flags]         Import the Belgian places of care (Flanders' care facilities,
                          Modellicentie voor gratis hergebruik; Wallonia's care homes, CC BY 4.0)
+  etl:dk [flags]         Import the Danish pharmacies and their branches (the Medicines
+                         Agency's list, "Kilde: Lægemiddelstyrelsen")
   etl:places [flags]     Import the communes, departments and regions (--country at: the
                          Austrian Bundesländer and Gemeinden; --country gb: the UK regions,
                          local authorities and towns; --country cz: the Czech regions,
@@ -137,7 +139,7 @@ jobs | jobs:tick)
 	jobs_database_url
 	exec bun /app/cli/jobs.js "$@"
 	;;
-etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:hr | etl:nl | etl:be | etl:places | etl:place-names | etl:outbox | etl:release-tasks)
+etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:hr | etl:nl | etl:be | etl:dk | etl:places | etl:place-names | etl:outbox | etl:release-tasks)
 	# The import only uses APP_URL to send cache tags to the app: inside a private network it
 	# can reach it directly (INTERNAL_APP_URL, e.g. http://app:3000) instead of the public URL.
 	if [ -n "${INTERNAL_APP_URL:-}" ]; then

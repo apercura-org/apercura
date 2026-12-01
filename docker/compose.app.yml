@@ -261,6 +261,7 @@ services:
       ETL_HR_SCHEDULE_ARGS: ${ETL_HR_SCHEDULE_ARGS:-}
       ETL_NL_SCHEDULE_ARGS: ${ETL_NL_SCHEDULE_ARGS:-}
       ETL_BE_SCHEDULE_ARGS: ${ETL_BE_SCHEDULE_ARGS:-}
+      ETL_DK_SCHEDULE_ARGS: ${ETL_DK_SCHEDULE_ARGS:-}
       # Release tasks every 15 minutes (`etl:release-tasks`, docs/data-import.md): `false` turns
       # them off.
       ETL_RELEASE_TASKS: ${ETL_RELEASE_TASKS:-true}

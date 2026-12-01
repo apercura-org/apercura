@@ -351,6 +351,13 @@
       "when": 1797282550000,
       "tag": "0049_own_town_lines",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1797368950000,
+      "tag": "0050_dk_market",
+      "breakpoints": true
     }
   ]
 }

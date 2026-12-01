@@ -14,6 +14,7 @@ import {
 	allCyListingSlugs,
 	allCzListingSlugs,
 	allDeListingSlugs,
+	allDkListingSlugs,
 	allEeListingSlugs,
 	allEsListingSlugs,
 	allFiListingSlugs,
@@ -70,10 +71,11 @@ const MT_LISTINGS: ReadonlySet<string> = allMtListingSlugs();
 const HR_LISTINGS: ReadonlySet<string> = allHrListingSlugs();
 const NL_LISTINGS: ReadonlySet<string> = allNlListingSlugs();
 const BE_LISTINGS: ReadonlySet<string> = allBeListingSlugs();
+const DK_LISTINGS: ReadonlySet<string> = allDkListingSlugs();
 
 /**
  * True when a listing slug belongs to the market of `locale` (France's, Austria's, the UK's,
- * Czechia's, Spain's, Italy's, Germany's, Switzerland's, Estonia's, Lithuania's, Poland's, Norway's, Ireland's, Slovenia's, Sweden's, Malta's, Croatia's, the Netherlands' or Belgium's taxonomy).
+ * Czechia's, Spain's, Italy's, Germany's, Switzerland's, Estonia's, Lithuania's, Poland's, Norway's, Ireland's, Slovenia's, Sweden's, Malta's, Croatia's, the Netherlands', Belgium's or Denmark's taxonomy).
  */
 function inMarket(slug: string, locale: Locale): boolean {
 	if (marketOf(locale) === "AT") return AT_LISTINGS.has(slug);
@@ -97,6 +99,7 @@ function inMarket(slug: string, locale: Locale): boolean {
 	if (marketOf(locale) === "HR") return HR_LISTINGS.has(slug);
 	if (marketOf(locale) === "NL") return NL_LISTINGS.has(slug);
 	if (marketOf(locale) === "BE") return BE_LISTINGS.has(slug);
+	if (marketOf(locale) === "DK") return DK_LISTINGS.has(slug);
 	const profession = professionOfListingSlug(slug);
 	return Boolean(profession && FR_PROFESSIONS[profession]?.enabled);
 }
@@ -170,6 +173,7 @@ function buildIndex(locale: Locale): ListingEntry[] {
 		"HR",
 		"NL",
 		"BE",
+		"DK",
 	].includes(marketOf(locale));
 	// The everyday words of the locale's language suggest their listing too ("Hausarzt" →
 	// Allgemeinmedizin).

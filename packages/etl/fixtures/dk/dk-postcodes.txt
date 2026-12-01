@@ -1,0 +1,31 @@
+DK	1050	København K	Region Hovedstaden	17	København	101			55.6806	12.5857	6
+DK	1550	København V	Region Hovedstaden	17	København	101			55.6761	12.5695	6
+DK	2100	København Ø	Region Hovedstaden	17	København	101			55.7072	12.572	6
+DK	2200	København N	Region Hovedstaden	17	København	101			55.6948	12.5503	6
+DK	2300	København S	Region Hovedstaden	17	København	101			55.6511	12.603	6
+DK	2500	Valby	Region Hovedstaden	17	København	101			55.661	12.5006	6
+DK	1800	Frederiksberg C	Region Hovedstaden	17	Frederiksberg Kommune	147			55.6707	12.5345	6
+DK	2000	Frederiksberg	Region Hovedstaden	17	Frederiksberg Kommune	147			55.6825	12.5179	6
+DK	2820	Gentofte	Region Hovedstaden	17	Gentofte Kommune	157			55.751	12.5302	6
+DK	2900	Hellerup	Region Hovedstaden	17	Gentofte Kommune	157			55.7344	12.5601	6
+DK	2920	Charlottenlund	Region Hovedstaden	17	Gentofte Kommune	157			55.7582	12.573	6
+DK	4600	Køge	Region Sjælland	20	Køge Kommune	259			55.4624	12.1696	6
+DK	4681	Herfølge	Region Sjælland	20	Køge Kommune	259			55.4109	12.1414	6
+DK	5000	Odense C	Region Syddanmark	21	Odense Kommune	461			55.4028	10.392	6
+DK	5200	Odense V	Region Syddanmark	21	Odense Kommune	461			55.3953	10.3289	6
+DK	5230	Odense M	Region Syddanmark	21	Odense Kommune	461			55.381	10.4017	6
+DK	6700	Esbjerg	Region Syddanmark	21	Esbjerg Kommune	561			55.4732	8.4592	6
+DK	6705	Esbjerg Ø	Region Syddanmark	21	Esbjerg Kommune	561			55.4886	8.4965	6
+DK	6760	Ribe	Region Syddanmark	21	Esbjerg Kommune	561			55.3209	8.7714	6
+DK	6000	Kolding	Region Syddanmark	21	Kolding Kommune	621			55.4924	9.4798	6
+DK	6070	Christiansfeld	Region Syddanmark	21	Kolding Kommune	621			55.3609	9.4699	6
+DK	8000	Aarhus C	Region Midtjylland	18	Aarhus Kommune	751			56.1535	10.2034	6
+DK	8200	Aarhus N	Region Midtjylland	18	Aarhus Kommune	751			56.1888	10.1901	6
+DK	8260	Viby J	Region Midtjylland	18	Aarhus Kommune	751			56.1284	10.1421	6
+DK	8270	Højbjerg	Region Midtjylland	18	Aarhus Kommune	751			56.1119	10.1907	6
+DK	8800	Viborg	Region Midtjylland	18	Viborg Kommune	791			56.4451	9.3909	6
+DK	8830	Tjele	Region Midtjylland	18	Viborg Kommune	791			56.502	9.6119	6
+DK	8850	Bjerringbro	Region Midtjylland	18	Viborg Kommune	791			56.379	9.6515	6
+DK	9000	Aalborg	North Denmark Region	19	Ålborg Kommune	851			57.0394	9.9135	6
+DK	9200	Aalborg SV	North Denmark Region	19	Ålborg Kommune	851			57.0116	9.8702	6
+DK	9400	Nørresundby	North Denmark Region	19	Ålborg Kommune	851			57.0698	9.9249	6

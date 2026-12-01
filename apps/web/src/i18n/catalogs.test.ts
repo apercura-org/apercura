@@ -4,6 +4,7 @@ import {
 	allCyTaxonomySlugs,
 	allCzListingSlugs,
 	allDeTaxonomySlugs,
+	allDkTaxonomySlugs,
 	allEeTaxonomySlugs,
 	allEsTaxonomySlugs,
 	allFiTaxonomySlugs,
@@ -22,6 +23,7 @@ import {
 	BE_DEFAULT_PROFESSIONS,
 	CY_DEFAULT_PROFESSIONS,
 	DE_DEFAULT_PROFESSIONS,
+	DK_DEFAULT_PROFESSIONS,
 	EE_DEFAULT_PROFESSIONS,
 	FI_DEFAULT_PROFESSIONS,
 	IE_DEFAULT_PROFESSIONS,
@@ -44,6 +46,7 @@ import { LEGAL_MARKETS } from "~/lib/legal/markets";
 import at from "../../messages/at.json";
 import cy from "../../messages/cy.json";
 import cz from "../../messages/cz.json";
+import da from "../../messages/da.json";
 import de from "../../messages/de.json";
 import deCH from "../../messages/de-CH.json";
 import deDE from "../../messages/de-DE.json";
@@ -144,6 +147,7 @@ const CATALOGS: Record<Locale, unknown> = {
 		mergeMessages(en, fr as Record<string, unknown>),
 		frBE as Record<string, unknown>,
 	),
+	"da-DK": mergeMessages(en, da as Record<string, unknown>),
 };
 
 /** Every message of a catalog by its dotted key (array items are indexed). */
@@ -1154,5 +1158,70 @@ describe("the Belgian texts", () => {
 				.filter((text) => foreign.test(text));
 			expect(leaks, locale).toEqual([]);
 		}
+	});
+});
+
+describe("the Danish texts", () => {
+	it("only override keys of the English catalog", () => {
+		const english = flatten(en);
+		expect([...flatten(da).keys()].filter((key) => !english.has(key))).toEqual([]);
+	});
+
+	it("name every Danish listing and kind of pharmacy, in every catalog and in Danish", () => {
+		for (const catalog of [en, fr, de, es, it_, da]) {
+			const labels = flatten(catalog);
+			for (const slug of allDkTaxonomySlugs()) {
+				const label =
+					labels.get(`taxonomy.profession.${slug}`) ?? labels.get(`taxonomy.listing.${slug}`);
+				expect(label, slug).toBeTruthy();
+			}
+			expect(labels.get("taxonomy.listing.apoteker")).toBeTruthy();
+		}
+		const danish = flatten(da);
+		expect(danish.get("taxonomy.listing.apoteker")).toBe("Apoteker");
+		expect(danish.get("taxonomy.profession.apoteksfilial")).toBe("Apoteksfilial");
+		// Denmark is named in every catalog that names the markets.
+		for (const catalog of [en, fr, de, es, it_, nl, cz, ee, pl, no, fi, lt, si, cy, lv, se, hr]) {
+			expect(flatten(catalog).get("Search.markets.DK")).toBeTruthy();
+		}
+		expect(messagesFor("en").Search.markets.DK).toBe("Denmark");
+		expect(messagesFor("fr").Search.markets.DK).toBe("Danemark");
+		expect(messagesFor("da-DK").Search.markets.DK).toBe("Danmark");
+	});
+
+	it("write Denmark's legal pages in Danish, list every kind and credit the Medicines Agency as it asks", () => {
+		const danish = flatten(messagesFor("da-DK"));
+		const english = flatten(en);
+		for (const key of [
+			"LegalNoticeDk.title",
+			"PrivacyDk.lead",
+			"TermsDk.title",
+			"AccessibilityDk.title",
+			"DataDk.title",
+			"HomePage.title",
+			"AboutPage.lead",
+		]) {
+			expect(danish.get(key), key).toBeTruthy();
+			expect(danish.get(key), key).not.toBe(english.get(key));
+		}
+		for (const code of DK_DEFAULT_PROFESSIONS) {
+			expect(danish.get(`DataDk.coverage.kinds.${code}`), code).toBeTruthy();
+			expect(english.get(`DataDk.coverage.kinds.${code}`), code).toBeTruthy();
+		}
+		expect(danish.get("LegalNoticeDk.lead")).toMatch(/e-handelslovens § 7/);
+		expect(danish.get("PrivacyDk.authorityLink")).toBe("Datatilsynet");
+		// The permission, word for word, and the credit it asks for.
+		expect(danish.get("DataDk.licence.body.0")).toContain(
+			"hvis du udtrykkeligt angiver Lægemiddelstyrelsen som kilde",
+		);
+		expect(danish.get("DataDk.licence.list.0")).toContain("Kilde: Lægemiddelstyrelsen");
+		// Places, never people: the pharmacist who holds the licence is never named.
+		expect(danish.get("PrivacyDk.sections.directory.body.1")).toMatch(/farmaceut/);
+		// The privacy notice never names a host, keeps the data in the EEA, and describes no
+		// language cookie (the site sets none).
+		expect(danish.get("PrivacyDk.sections.recipients.body.0")).toContain(
+			"Det Europæiske Økonomiske Samarbejdsområde",
+		);
+		expect(danish.get("PrivacyDk.sections.technical.body.0")).not.toMatch(/sprog/);
 	});
 });

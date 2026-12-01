@@ -7,6 +7,7 @@ import {
 	normalizeCyPostcode,
 	normalizeCzPostcode,
 	normalizeDePostcode,
+	normalizeDkPostcode,
 	normalizeEePostcode,
 	normalizeEircode,
 	normalizeEsPostcode,
@@ -303,7 +304,10 @@ export async function addOwnerSite(db: Database, practitionerId: number, input: 
 																					: country === "BE"
 																						? (normalizeBePostcode(input.postcode) ??
 																							input.postcode)
-																						: input.postcode;
+																						: country === "DK"
+																							? (normalizeDkPostcode(input.postcode) ??
+																								input.postcode)
+																							: input.postcode;
 		if (!adapter.address.postcode.test(postcode)) throw new ProfileError("UNKNOWN_PLACE");
 		const district = country === "AT" ? /^1(\d{2})0$/.exec(postcode)?.[1] : undefined;
 		const [place] =

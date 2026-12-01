@@ -1,0 +1,2230 @@
+{
+	"Metadata": {
+		"title": "Apercura",
+		"description": "Åbent register over apotekerne i Danmark: alle apoteker og apoteksfilialer på Lægemiddelstyrelsens liste, som man kan gå ind fra gaden.",
+		"proTitle": "Jeres side findes allerede · Apercura",
+		"proDescription": "En saglig side for hvert apotek og hver apoteksfilial på Lægemiddelstyrelsens liste. Find jeres side, og overtag den gratis.",
+		"searchTitle": "Søg · Apercura",
+		"galleryTitle": "Komponentgalleri · Apercura",
+		"homeTitle": "Apercura · Apoteker i Danmark"
+	},
+	"Site": {
+		"skipLink": "Gå til indholdet",
+		"wordmark": "Apercura",
+		"homeLink": "Apercura, forside",
+		"runningHead": "Åbent register over apotekerne i Danmark",
+		"navLabel": "Hovedmenu",
+		"navPro": "For apoteker",
+		"navPatients": "For borgere",
+		"folio": "Side {number}",
+		"externalLink": "åbner et andet websted",
+		"footer": {
+			"free": "Gratis for apoteker og borgere.",
+			"license": "Kildekode under AGPL-3.0-licensen",
+			"noAds": "Ingen bedømmelser, ingen reklamer, ingen betalt placering."
+		},
+		"folioRpps": "Nr. {rpps}",
+		"home": "Forside",
+		"breadcrumbs": "Du er her",
+		"footerNav": {
+			"label": "Om Apercura",
+			"directory": "Oversigt",
+			"guides": "Vejledninger",
+			"about": "Om",
+			"openSource": "Åben kildekode",
+			"data": "Data og kilder",
+			"accessibility": "Tilgængelighed",
+			"privacy": "Privatliv",
+			"legal": "Juridisk information",
+			"terms": "Vilkår for brug",
+			"international": "Apercura i andre lande"
+		},
+		"theme": {
+			"label": "Udseende",
+			"light": "Lyst",
+			"dark": "Mørkt",
+			"system": "Som systemet"
+		}
+	},
+	"LocaleSwitcher": {
+		"label": "Sprog",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} nl {Nederlands} other {Ukendt sprog}}",
+		"current": "Sprog: <value>{language}</value>"
+	},
+	"CountrySwitcher": {
+		"label": "Land",
+		"current": "Land: <value>{country}</value>"
+	},
+	"ErrorPages": {
+		"notFound": {
+			"metaTitle": "Siden findes ikke · Apercura",
+			"title": "Denne side findes ikke",
+			"body": "Adressen er måske stavet forkert, eller siden er blevet fjernet. Søg i oversigten, eller start forfra fra en af siderne nedenfor.",
+			"rootBody": "Adressen er måske stavet forkert, eller siden er blevet fjernet. Vælg et land for at søge i dets oversigt.",
+			"nextHeading": "Andre steder på Apercura",
+			"home": "Forsiden",
+			"directory": "Oversigt efter sted",
+			"international": "Apercura i hvert land"
+		},
+		"error": {
+			"metaTitle": "Siden er ikke tilgængelig · Apercura",
+			"title": "Denne side kunne ikke vises",
+			"body": "Noget gik galt hos os, da siden skulle bygges. Prøv igen; virker det stadig ikke, så kom tilbage om et par minutter.",
+			"retry": "Prøv igen",
+			"home": "Tilbage til forsiden",
+			"reference": "Reference til support: {digest}"
+		}
+	},
+	"Search": {
+		"label": "Find et apotek",
+		"who": "Hvad?",
+		"whoHint": "Navn, eller for eksempel apotek, filial",
+		"where": "Hvor?",
+		"whereHint": "By, kommune eller postnummer",
+		"submit": "Søg",
+		"market": "Land",
+		"markets": {
+			"FR": "Frankrig",
+			"AT": "Østrig",
+			"GB": "Storbritannien",
+			"CZ": "Tjekkiet",
+			"IT": "Italien",
+			"CH": "Schweiz",
+			"SI": "Slovenien",
+			"ES": "Spanien",
+			"DE": "Tyskland",
+			"LV": "Letland",
+			"LT": "Litauen",
+			"EE": "Estland",
+			"PL": "Polen",
+			"NO": "Norge",
+			"IE": "Irland",
+			"FI": "Finland",
+			"CY": "Cypern",
+			"SE": "Sverige",
+			"MT": "Malta",
+			"HR": "Kroatien",
+			"NL": "Nederlandene",
+			"BE": "Belgien",
+			"DK": "Danmark"
+		}
+	},
+	"HomePage": {
+		"title": "Find et apotek i Danmark",
+		"hook": "Hvert apotek og hver apoteksfilial på Lægemiddelstyrelsens liste, som man kan gå ind fra gaden, har allerede en side.",
+		"figure": "{count, plural, one {# side, gratis for alle.} other {# sider, gratis for alle.}}",
+		"quickAccess": "Genveje",
+		"specimen": {
+			"intro": "Sådan ser en side ud, når den offentlige liste har udfyldt den, før apoteket overtager den: kendte oplysninger er udfyldt, og de andre siger tydeligt, at oplysningen mangler."
+		},
+		"howItWorks": {
+			"heading": "Sådan virker det",
+			"search": {
+				"title": "Søg",
+				"body": "Skriv et navn eller det, du leder efter, og en by eller et postnummer."
+			},
+			"page": {
+				"title": "Læs siden"
+			},
+			"contact": {
+				"title": "{phones, select, most {Ring eller book} some {Ring eller tag derhen} other {Find vej}}",
+				"body": "{phones, select, most {Ring direkte fra siden, eller book online, hvor det tilbydes.} some {Ring fra siden, når den oplyser et nummer, eller find adressen og vejen derhen.} other {På siden finder du adressen og vejen derhen.}}"
+			}
+		},
+		"pillarsHeading": "Det lover Apercura",
+		"columns": {
+			"number": "Nr.",
+			"commitment": "Løfte"
+		},
+		"pillars": {
+			"free": {
+				"title": "Gratis",
+				"description": "Gratis for apoteker og borgere, uden abonnement og uden provision."
+			},
+			"openSource": {
+				"title": "Åben kildekode",
+				"description": "Al kildekode er offentliggjort under AGPL-3.0-licensen."
+			},
+			"hostedInFrance": {
+				"title": "Sundhedsdata hostes i Frankrig",
+				"description": "Sundhedsdata hostes i Frankrig hos en HDS-certificeret udbyder ({host}) og krypteres på applikationsniveau."
+			},
+			"encrypted": {
+				"title": "Krypterede oplysninger",
+				"description": "Dokumenter til at overtage en side, fejlmeldinger og, hvor onlinebooking er åben, tidsbestillinger krypteres på applikationsniveau."
+			},
+			"noTracking": {
+				"title": "Ingen sporing",
+				"description": "Læs og søg uden konto og uden cookies. Ingen reklamer, ingen sporing fra tredjeparter, og helbredsoplysninger bruges aldrig til reklame eller AI-profilering og gives aldrig videre til partnere."
+			},
+			"selfHostable": {
+				"title": "Kan drives på egen server",
+				"description": "Hele platformen kan køres med Docker på egen infrastruktur, import af åbne data inklusive."
+			}
+		},
+		"registry": {
+			"heading": "Bygget på en offentlig liste",
+			"intro": "Hver side tager udgangspunkt i Lægemiddelstyrelsens liste over receptekspederende enheder, som dækker hele Danmark: apotekerne og deres filialer. Netapoteker uden en skranke er udeladt. Læger, tandlæger, sygehuse og andre behandlingssteder er ikke med i oversigten endnu: deres nationale register (SOR) har ingen åben licens. Regioner, kommuner og postnumre kommer fra GeoNames. Ingen betaler for at være med i oversigten.",
+			"doctors": "Læger",
+			"dentists": "Tandlæger",
+			"midwives": "Jordemødre",
+			"nurses": "Sygeplejersker",
+			"withAddress": "Heraf med en offentlig adresse",
+			"sourceLabel": "Kilde",
+			"sourceName": "Lægemiddelstyrelsen",
+			"updatedLabel": "Tal pr."
+		},
+		"pro": {
+			"heading": "Driver I et apotek?",
+			"body": "Jeres side findes allerede. Det er gratis at overtage den.",
+			"cta": "Find vores side"
+		},
+		"tagline": "Åbent register over apotekerne i Danmark, fra Lægemiddelstyrelsens liste.",
+		"status": "Under udarbejdelse.",
+		"market": {
+			"listingsHeading": "Efter type",
+			"placesHeading": "Efter region",
+			"moreListings": "Vis flere"
+		}
+	},
+	"ProPage": {
+		"title": "Jeres apoteks side findes allerede.",
+		"lead": "Apercura udgiver en saglig side for hvert apotek og hver apoteksfilial på Lægemiddelstyrelsens liste, som man kan gå ind fra gaden. Find jeres side, overtag den gratis, og supplér den.",
+		"search": {
+			"label": "Find apotekets side",
+			"field": "Apotekets navn",
+			"hint": "Navnet, som det står på Lægemiddelstyrelsens liste",
+			"submit": "Find siden"
+		},
+		"stepsHeading": "Overtag siden i tre skridt",
+		"steps": {
+			"find": {
+				"title": "Find apotekets side",
+				"description": "Søg på navnet, eller åbn siden, og vælg »Overtag denne side«. Formularen tager også imod slutningen af sidens adresse (for eksempel ap3) eller hele adressen. Siden er allerede udfyldt med oplysningerne fra Lægemiddelstyrelsens liste."
+			},
+			"verify": {
+				"title": "Vis, at I handler på apotekets vegne",
+				"description": "Opret en konto med jeres e-mailadresse og en anden faktor, og send et dokument: en udskrift fra CVR, Lægemiddelstyrelsens apoteksbevilling eller en fuldmagt på apotekets brevpapir. En person fra vores team gennemgår det, som regel inden for 48 timer. Har I ikke et dokument ved hånden? Kontakt os fra apotekets side."
+			},
+			"complete": {
+				"title": "Supplér siden",
+				"description": "Tilføj billede, åbningstider, sprog og en præsentation af apoteket. Apercura tilbyder ikke onlinebooking i Danmark."
+			}
+		},
+		"sampleHeading": "Sådan ser en side ud, før den overtages",
+		"sampleNote": "Opdigtet eksempel: dette apotek findes ikke.",
+		"factsHeading": "Saglig, og ens for alle",
+		"facts": "Siderne indeholder kun saglige oplysninger. Ingen bedømmelser, ingen reklamer og ingen betalt rangordning: alle apoteker vises på samme måde.",
+		"benefitsIntro": "Denne side bygger på en offentlig liste. Overtag den for at kontrollere og supplere den:",
+		"benefits": [
+			"gratis, uden abonnement og uden binding;",
+			"billede, åbningstider og sprog;",
+			"en præsentation af apoteket;",
+			"statistik over, hvem der ser siden;",
+			"en delepakke: link, QR-kode og plakat."
+		]
+	},
+	"SearchPage": {
+		"title": "Søg",
+		"query": "Du søgte efter »{who}«",
+		"queryWhere": "Du søgte efter »{who}« i »{where}«",
+		"queryOnlyWhere": "Du søgte i »{where}«",
+		"emptyTitle": "Intet apotek passer til søgningen",
+		"emptyBody": "Kontrollér stavningen, prøv en kommune i nærheden eller et bredere ord som »apotek«.",
+		"queryNear": "Du søgte efter »{who}« i nærheden af dig",
+		"queryOnlyNear": "Apoteker i nærheden af dig (omtrentlige afstande)",
+		"startTitle": "Hvad leder du efter?",
+		"startBody": "Skriv navnet på et apotek, eller for eksempel apotek eller filial, i »Hvad?«, og en by, en kommune eller et postnummer i »Hvor?«. Du kan også gennemse oversigten efter region og kommune.",
+		"noMoreTitle": "Ikke flere resultater",
+		"browseDirectory": "Gennemse oversigten",
+		"rppsTitle": "Ingen offentlig side har nummeret {rpps}",
+		"rppsBody": "Nummeret er ikke gyldigt, eller apoteket har ingen offentlig side: oversigten viser kun apoteker og filialer fra Lægemiddelstyrelsens liste. Den, der driver apoteket, kan stadig finde og overtage siden.",
+		"rppsPro": "Apoteker: find jeres side",
+		"ambiguousTitle": "Flere steder hedder »{where}«",
+		"ambiguousBody": "Vælg det, du mener:",
+		"unknownPlaceTitle": "Vi kender ikke stedet »{where}«",
+		"unknownPlaceSuggest": "Mente du et af disse steder?",
+		"unknownPlaceBody": "Kontrollér stavningen, eller skriv et postnummer.",
+		"unlistedTitle": "»{who}« er ikke med i oversigten endnu",
+		"unlistedBody": "I Danmark viser oversigten indtil videre apoteker, ikke de ansatte, der arbejder der: alle apoteker og apoteksfilialer på Lægemiddelstyrelsens liste. Læger, tandlæger, sygehuse, fysioterapeuter og psykologer har intet åbent nationalt register endnu. Søg på et apoteks navn i stedet, eller gennemse oversigten.",
+		"regionalGapTitle": "{area}: ikke dækket endnu",
+		"regionalGapBody": "{listing}: De åbne lister, oversigten bygger på, dækker indtil videre kun disse områder: {areas}. Søg et sted der, eller se alle de områder, der er dækket.",
+		"regionalGapBodyMany": "{listing}: De åbne lister, oversigten bygger på, dækker indtil videre kun en del af områderne ({count} i alt), ikke dette endnu. Se alle de områder, der er dækket.",
+		"regionalGapHub": "Se de områder, der er dækket",
+		"departmentPlace": "Region",
+		"regionPlace": "Region",
+		"resultsHeading": "Resultater",
+		"establishmentsHeading": "Virksomheder",
+		"establishmentsLead": "De virksomheder, hvis navn passer til din søgning.",
+		"range": "Resultat {from} til {to}",
+		"count": "{count, plural, one {# resultat} other {# resultater}}",
+		"countWhere": "{count, plural, one {# resultat i {where}} other {# resultater i {where}}}",
+		"countNear": "{count, plural, one {# resultat i nærheden af dig} other {# resultater i nærheden af dig}}",
+		"countMore": "{count, plural, one {Mere end # resultat} other {Mere end # resultater}}",
+		"countMoreWhere": "{count, plural, one {Mere end # resultat i {where}} other {Mere end # resultater i {where}}}",
+		"countMoreNear": "{count, plural, one {Mere end # resultat i nærheden af dig} other {Mere end # resultater i nærheden af dig}}",
+		"orderName": "Resultaterne er ordnet efter, hvor godt navnet passer, og derefter alfabetisk. Ingen betaler for at komme højere op.",
+		"orderNear": "Resultaterne er ordnet efter afstand fra dig. Ingen betaler for at komme højere op.",
+		"bookingNotOpen": "Apercura har ingen onlinebooking i Danmark: {phone, select, yes {ring til apoteket, eller gå forbi.} other {kontakt apoteket direkte.}}",
+		"action": {
+			"call": "Ring {phone}",
+			"establishment": "Via virksomheden",
+			"locum": "Vikar: ingen direkte booking",
+			"page": "Se siden",
+			"noPhone": "Intet telefonnummer offentliggjort",
+			"nextFree": "Book: {slot}"
+		},
+		"distance": "Ca. {km} km væk",
+		"pagination": "Sider med resultater",
+		"previous": "Forrige resultater",
+		"next": "Flere resultater",
+		"map": {
+			"show": "Vis på kort",
+			"hide": "Skjul kortet",
+			"region": "Kort over resultaterne",
+			"fallback": "Kortet indlæses. Listen ovenfor har alle adresser."
+		},
+		"outsidePlace": "Ligger uden for {where}",
+		"bookingOpenSome": "Nogle apoteker tager imod onlinebookinger: deres næste ledige tid vises. {phone, select, yes {Ring til de andre.} other {Kontakt de andre direkte.}}",
+		"notCoveredTitle": "Apercura dækker ikke {country} endnu",
+		"notCoveredBody": "Indtil videre viser Apercura stederne i disse lande. Vælg et for at søge der:"
+	},
+	"Practitioner": {
+		"rpps": "Nr.",
+		"status": {
+			"unclaimed": "Side, der ikke er overtaget",
+			"claimed": "Overtaget side",
+			"verified": "Bekræftet side"
+		},
+		"statusNote": {
+			"unclaimed": "Bygget på Lægemiddelstyrelsens offentlige liste. Apoteket har ikke suppleret siden endnu.",
+			"verified": "Suppleret af apoteket, efter at overtagelsen er kontrolleret."
+		},
+		"notProvided": "Ikke oplyst",
+		"notProvidedList": "Ikke oplyst: {fields}",
+		"fields": {
+			"profession": "Type",
+			"specialty": "Speciale",
+			"address": "Adresse",
+			"phone": "Telefon",
+			"hours": "Åbningstider",
+			"languages": "Sprog",
+			"convention": "Overenskomst",
+			"booking": "Onlinebooking",
+			"access": "Tilgængelighed"
+		},
+		"sitesHeading": "Adresse",
+		"otherSites": "{count, plural, one {# andet sted} other {# andre steder}}",
+		"directions": "Rutevejledning",
+		"providers": {
+			"openStreetMap": "OpenStreetMap",
+			"appleMaps": "Apple Kort",
+			"googleMaps": "Google Maps"
+		},
+		"mapLabel": "Kort: {place}",
+		"mapPin": "Placering af {place}",
+		"source": {
+			"label": "Kilde",
+			"name": "Lægemiddelstyrelsen",
+			"updated": "Opdateret",
+			"retrieved": "Hentet"
+		},
+		"action": {
+			"title": "Kontakt",
+			"book": {
+				"statement": "Onlinebooking er åben. Det er gratis og kræver ingen konto.",
+				"label": "Book en tid"
+			},
+			"call": {
+				"statement": "Apercura har ingen onlinebooking i Danmark. Kontakt apoteket, eller gå forbi.",
+				"label": "Ring {phone}",
+				"labelAt": "Ring til {place}, {phone}"
+			},
+			"establishment": {
+				"statement": "Tider bookes via {establishment}.",
+				"label": "Book hos {establishment}"
+			},
+			"locum": {
+				"statement": "Denne læge er vikar og kan ikke bookes direkte.",
+				"hint": "Book en tid i den praksis, hvor vikaren arbejder lige nu."
+			}
+		},
+		"slots": {
+			"heading": "Vælg en tid",
+			"label": "Ledige tider",
+			"now": "nu",
+			"unavailable": "ikke ledig",
+			"selected": "Valgt: {slot}",
+			"emptyDay": "Ingen ledige tider denne dag",
+			"past": "forbi"
+		},
+		"professions": {
+			"gp": "Praktiserende læge",
+			"dentist": "Tandlæge",
+			"midwife": "Jordemoder",
+			"physio": "Fysioterapeut"
+		},
+		"specimen": "Eksempel, ikke et rigtigt apotek"
+	},
+	"Map": {
+		"map": "Kort",
+		"marker": "Kortmarkør",
+		"zoomIn": "Zoom ind",
+		"zoomOut": "Zoom ud",
+		"resetBearing": "Træk for at dreje kortet, klik for at vende nord opad",
+		"toggleAttribution": "Vis eller skjul kortets kilder",
+		"mapFeedback": "Kommentarer til kortet",
+		"logo": "MapLibre-logo",
+		"closePopup": "Luk",
+		"scrollZoomWindows": "Brug Ctrl + rul for at zoome i kortet",
+		"scrollZoomMac": "Brug ⌘ + rul for at zoome i kortet",
+		"twoFingers": "Brug to fingre til at flytte kortet"
+	},
+	"PractitionerPage": {
+		"metaTitle": "{name}, {occupation} · Apercura",
+		"metaTitlePlace": "{name}, {occupation} i {place} · Apercura",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {adresse, telefon og priser} other {adresse og priser}}} other {adresse og type apotek}}, fra Lægemiddelstyrelsens liste.",
+		"metaDescriptionPlace": "{name}, {occupation} i {place}: {fees, select, sector {{phone, select, yes {adresse, telefon og priser} other {adresse og priser}}} other {adresse og type apotek}}, fra Lægemiddelstyrelsens liste.",
+		"unknownProfession": "Apotek",
+		"professionHeading": "Apoteket",
+		"otherQualifications": "Øvrige oplysninger",
+		"fieldsOfCare": "Behandlingsområder",
+		"ownership": "Ejerform",
+		"ownershipPublic": "Offentlig",
+		"ownershipPrivate": "Privat",
+		"practiceType": "Type",
+		"switchboard": "{phone} (omstilling)",
+		"establishment": "Virksomhed",
+		"unnamedPlace": "Adresse",
+		"asideLabel": "Om denne side",
+		"action": {
+			"callNotYetOpen": "Apercura har ingen onlinebooking i Danmark. Kontakt apoteket, eller gå forbi.",
+			"establishmentLink": "Kontakt virksomheden",
+			"noPhone": "Listen, som siden bygger på, oplyser intet telefonnummer.",
+			"noPhoneHint": "Find oplysningerne hos <link>kilden</link>, eller kontakt apoteket direkte.",
+			"bookStatement": "Onlinebooking er åben. Det er gratis og kræver ingen konto.",
+			"bookNoSlot": "Onlinebooking er åben, men der er ingen ledige tider de næste uger. Kig igen senere, eller ring til stedet.",
+			"nextSlot": "Næste ledige tid",
+			"bookLabel": "Book en tid",
+			"orCall": "Eller ring {phone}.",
+			"orCallAt": "Eller ring til {place}, {phone}."
+		},
+		"fees": {
+			"heading": "Priser og tilskud",
+			"sector": "Overenskomst",
+			"agreement": "Overenskomst",
+			"optam": "Begrænsede tillægshonorarer (OPTAM)",
+			"optamNo": "Ikke tilsluttet",
+			"carteVitale": "Carte Vitale",
+			"accepted": "Accepteres",
+			"notAccepted": "Accepteres ikke",
+			"fromAmeli": "Oplysningerne kommer fra sygesikringens register.",
+			"notMatched": "Stedet kunne ikke findes med sikkerhed i sygesikringens register, så oplysningerne vises ikke.",
+			"regulatoryNotice": "Overenskomsten afgør, hvordan priser opkræves og refunderes: kontrollér pris og tilskud før besøget på",
+			"regulatoryNoticeAgreement": "Overenskomsten afgør, hvordan priser opkræves og refunderes: kontrollér pris og tilskud før besøget på",
+			"ameliLink": "ameli.fr, Assurance Maladies register",
+			"source": "Assurance Maladie",
+			"sourceOwner": "Apoteket"
+		},
+		"claim": {
+			"heading": "Er det jeres apotek?",
+			"line": "<link>Overtag denne side</link>, gratis.",
+			"claimedBody": "Apoteket har overtaget denne side: overtagelsen er kontrolleret, og apoteket supplerer selv siden.",
+			"contactLink": "Har I ikke et dokument ved hånden? Kontakt os",
+			"optOutShort": "Bed om at få siden fjernet"
+		},
+		"report": {
+			"link": "Meld en fejl"
+		},
+		"ring": {
+			"heading": "Andre steder: {occupation} i {place}"
+		},
+		"photoAlt": "Billede af {name}",
+		"metaTitleName": "{name} · Apercura",
+		"metaDescriptionBookable": "{name}, {occupation}: onlinebooking, {phone, select, yes {adresse, telefon og } other {adresse og }}{fees, select, sector {priser} other {type apotek}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation} i {place}: onlinebooking, {phone, select, yes {adresse, telefon og } other {adresse og }}{fees, select, sector {priser} other {type apotek}}.",
+		"danishFacts": {
+			"pharmacyNumber": "Apoteksnummer",
+			"pharmacyNote": "Apotekets nummer på Lægemiddelstyrelsens liste over receptekspederende enheder.",
+			"branchNumber": "Filialnummer",
+			"branchNote": "Filial af apotek nr. {pharmacy}: et mindre apotek, som apoteket driver et andet sted under sin bevilling, nummereret efter det på Lægemiddelstyrelsens liste."
+		}
+	},
+	"Institutional": {
+		"toBeCompleted": "Udfyldes senere",
+		"legalDraftMark": "Udkast: skal gennemgås af en advokat før lanceringen",
+		"auditMark": "Foreløbig erklæring: suppleres efter den manuelle gennemgang",
+		"comingMark": "Kommer snart",
+		"placeholderNote": "Værdier skrevet med versaler mellem dobbelte krøllede parenteser kendes ikke endnu: de udfyldes, når den juridiske enhed og aftalerne findes.",
+		"sourceDates": {
+			"label": "Kildernes dato",
+			"asOf": "pr. {date}",
+			"edition": "udgave {edition}"
+		},
+		"errorLogs": {
+			"heading": "Tekniske fejllogge",
+			"body": [
+				"Når webstedet eller en af dets baggrundsopgaver (planlagte job, import af åbne data) fejler, gemmes en fejlrapport, så fejlen kan findes og rettes.",
+				"Oplysninger: fejltypen; fejlmeddelelsen, kun når den er en fast teknisk kode (alle andre meddelelser erstattes af en pladsholder, da fritekst kunne indeholde personoplysninger); hvor i programmet fejlen opstod (fil, funktion, linje); sidens adresse, med identifikatorer erstattet og uden forespørgselsparametre, altså uden søgeord; tidspunktet; softwarens version; navn og hovedversion på kørselsmiljøet eller browseren.",
+				"Registreres aldrig, allerede gennem udformningen: IP-adresser, cookies, forespørgselshoveder (bortset fra indholdets type og længde), formularindhold og forespørgslers indhold, konto- eller brugeridentifikatorer, navne, e-mailadresser, telefonnumre, helbredsoplysninger, oplysninger om bookede tider og tokens. Hver rapport filtreres på webstedets egen server, før den gemmes. Når et script fejler i din browser, sendes rapporten kun til dette websted, som filtrerer den og sender den videre: din browser kontakter aldrig en tredjepart."
+			],
+			"basis": "Formål: at opdage, forstå og rette fejl og holde tjenesten sikker og tilgængelig. Retsgrundlag: legitime interesser (databeskyttelsesforordningens artikel 6, stk. 1, litra f); rapporterne er også en del af sikkerheden ved behandlingen (artikel 32).",
+			"storage": "Opbevaring: rapporterne opbevares i Bugsink, software med åben kildekode til fejlsporing, som den dataansvarlige selv driver på en egen overvågningsserver hos den hostingudbyder, der er nævnt blandt modtagerne. Der bruges ingen ekstern fejlsporingstjeneste, og rapporterne videregives ikke til nogen.",
+			"retention": "Opbevaringstid: rapporterne slettes automatisk efter 30 dage, og inden for den tid gemmes kun de seneste. Skulle en rapport trods disse forholdsregler indeholde personoplysninger, slettes den, så snart det opdages, og under alle omstændigheder efter 30 dage. De rettigheder, der er beskrevet på denne side, gælder også disse rapporter."
+		},
+		"registries": {
+			"geonames": {
+				"name": "GeoNames: byer og deres andre navne"
+			}
+		},
+		"noTracking": {
+			"heading": "Ingen sporing",
+			"body": [
+				"At læse siderne og søge kræver ingen konto og sætter ingen cookie: de cookies, der er beskrevet på denne side, sættes kun ved login i apotekernes område eller, hvor onlinebooking er åben, når bookingformularen sendes. Ingen reklamer, ingen sporing og ingen scripts fra tredjeparter: hvert script, siderne kører, kommer fra dette websted.",
+				"Din enhed gemmer kun én ting mere, hvis du vælger den: det lyse eller mørke udseende, i browserens lokale lager. Det sendes aldrig til webstedet, og du kan slette det i browserens indstillinger.",
+				"Kun kortene kommer ikke fra dette websted: deres kortfliser indlæses fra en kortserver, som modtager din IP-adresse som ethvert websted, men ingen cookie og ingen konto- eller bookingoplysninger.",
+				"Helbredsoplysninger bruges aldrig til reklame, til profilering eller af kunstig intelligens og sælges eller gives aldrig videre til partnere."
+			],
+			"audience": "Trafikmålingen, der er beskrevet nedenfor, følger de samme regler: ingen cookie, intet gemt på din enhed, ingen tredjepart og kun samlede statistikker."
+		}
+	},
+	"AboutPage": {
+		"metaTitle": "Om · Apercura",
+		"metaDescription": "Apercura udgiver en gratis, saglig side for hvert apotek og hver apoteksfilial i Danmark, som man kan gå ind fra gaden, fra Lægemiddelstyrelsens liste.",
+		"title": "Om Apercura",
+		"lead": "Et åbent register over apotekerne i Danmark: alle apoteker og deres filialer på Lægemiddelstyrelsens liste.",
+		"sections": {
+			"what": {
+				"heading": "Hvad Apercura gør",
+				"body": [
+					"Apercura udgiver en side for hvert apotek og hver apoteksfilial på Lægemiddelstyrelsens liste over receptekspederende enheder, som man kan gå ind fra gaden. Netapoteker uden en skranke er udeladt.",
+					"Borgere finder alle apoteker, ikke kun dem, der betaler en platform. Apotekerne kan overtage deres side gratis, kontrollere den og supplere den. Apercura har ingen onlinebooking i Danmark."
+				]
+			},
+			"principles": {
+				"heading": "Principper",
+				"list": [
+					"Alle apoteker vises på samme måde, uanset om de bruger Apercura eller ej.",
+					"Kun saglige oplysninger: ingen bedømmelser, ingen anmeldelser, ingen reklamer og ingen betalt placering.",
+					"Gratis for apoteker og borgere, uden abonnement og uden provision.",
+					"Hver side viser, hvor oplysningerne kommer fra, og hvornår de sidst blev opdateret.",
+					"Så få data som muligt, indsamlet til et angivet formål og slettet efter en plan."
+				]
+			},
+			"noTracking": {
+				"heading": "Ingen sporing",
+				"body": [
+					"Disse regler gælder på hver offentlig side, i hvert land; privatlivspolitikken giver detaljerne."
+				],
+				"list": [
+					"At læse siderne og søge sætter ingen cookie og kræver ingen konto. Hvor onlinebooking er åben, booker du også uden konto, og en enkelt strengt nødvendig cookie sættes først, når du sender bookingformularen, i 24 timer.",
+					"Ingen reklamer, ingen sporing og ingen scripts fra tredjeparter: hvert script, siderne kører, kommer fra dette websted.",
+					"Helbredsoplysninger bruges aldrig til reklame, til profilering eller af kunstig intelligens og sælges eller gives aldrig videre til partnere.",
+					"Hvis webstedet måler sine besøg, gør det det på sin egen server, uden cookie og uden det, du søger efter, og gemmer kun samlede statistikker.",
+					"Ud over den bookingcookie gemmer din enhed kun det lyse eller mørke udseende, du vælger, hvis du vælger et, og det sendes aldrig til webstedet.",
+					"Kun kortene kommer ikke fra dette websted: deres kortfliser indlæses fra en kortserver, som modtager din IP-adresse som ethvert websted, men ingen cookie."
+				]
+			},
+			"how": {
+				"heading": "Hvor siderne kommer fra",
+				"body": [
+					"Siderne bygges fra Lægemiddelstyrelsens liste over receptekspederende enheder, som genbruges med Lægemiddelstyrelsen angivet som kilde; regioner, kommuner og postnumre kommer fra GeoNames (CC BY 4.0). Listen læses hver uge. Datasiden viser hver kilde med vilkår og dato."
+				]
+			},
+			"who": {
+				"heading": "Hvem driver Apercura",
+				"body": [
+					"Apercura er et projekt i offentlighedens interesse. Det er ikke en offentlig tjeneste og har ingen forbindelse til Lægemiddelstyrelsen, Sundhedsdatastyrelsen, Danmarks Apotekerforening eller regionerne."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Udgiver",
+			"contact": "Kontakt"
+		},
+		"links": {
+			"data": "Data og kilder",
+			"privacy": "Privatlivspolitik",
+			"openSource": "Kildekode og licens"
+		}
+	},
+	"OpenSourcePage": {
+		"metaTitle": "Åben kildekode · Apercura",
+		"metaDescription": "Al kildekode i Apercura er offentlig under AGPL-3.0-licensen. Læs den, gennemgå den, eller kør hele platformen selv.",
+		"title": "Koden er offentlig.",
+		"lead": "Hver linje i Apercura er offentliggjort under AGPL-3.0-licensen: du kan læse den, gennemgå den og køre hele platformen selv.",
+		"sections": {
+			"licence": {
+				"heading": "AGPL-3.0-licensen",
+				"body": [
+					"AGPL-3.0 er en fri softwarelicens. Alle må bruge, studere, ændre og dele koden. Den, der tilbyder en ændret version som onlinetjeneste, skal offentliggøre ændringerne under samme licens."
+				]
+			},
+			"can": {
+				"heading": "Hvad du kan gøre",
+				"list": [
+					"Læse, hvordan hver side bygges, og hvordan de åbne data importeres.",
+					"Kontrollere, hvordan oplysninger krypteres, og hvor længe de gemmes.",
+					"Melde et problem eller foreslå en ændring i det offentlige kodelager.",
+					"Køre hele platformen på egen infrastruktur med Docker, import af åbne data inklusive."
+				]
+			},
+			"selfHost": {
+				"heading": "Drive den selv",
+				"body": [
+					"En installation med kun oversigten indeholder ingen helbredsoplysninger. Tidsbestillinger er helbredsoplysninger: hvis du driver tidsbestilling for andre, skal du følge de regler for helbredsoplysninger, der gælder i dit land. Lægemiddelstyrelsens liste må anvendes med Lægemiddelstyrelsen udtrykkeligt angivet som kilde; GeoNames’ data under CC BY 4.0."
+				]
+			}
+		},
+		"facts": {
+			"licence": "Licens",
+			"licenceValue": "GNU Affero General Public License v3.0",
+			"repository": "Kodelager",
+			"data": "Oversigtens data"
+		},
+		"dataValue": "Lægemiddelstyrelsens liste med kildeangivelse, GeoNames under CC BY 4.0, se datasiden",
+		"cta": {
+			"heading": "Læs kildekoden",
+			"body": "Kodelageret indeholder koden, dokumentationen og vejledningen til egen drift.",
+			"link": "Åbn kodelageret"
+		}
+	},
+	"Listing": {
+		"count": "{count, plural, one {# apotek} other {# apoteker}}",
+		"metaTitle": "{count, plural, one {{listing} i {place}: # apotek · Apercura} other {{listing} i {place}: # apoteker · Apercura}}",
+		"metaTitlePage": "{listing} i {place}, side {page} · Apercura",
+		"metaDescription": "{count, plural, one {# apotek under »{occupation}« i {place}: {fees, select, sector {{phone, select, yes {adresse, telefon og priser} other {adresse og priser}}} other {adresse og type}}, fra Lægemiddelstyrelsens liste.} other {# apoteker under »{occupation}« i {place}: {fees, select, sector {{phone, select, yes {adresser, telefonnumre og priser} other {adresser og priser}}} other {adresser og typer}}, fra Lægemiddelstyrelsens liste.}}",
+		"title": "{listing} i {place}",
+		"lead": "{count, plural, one {Lægemiddelstyrelsens liste nævner # apotek eller filial i {place}.} other {Lægemiddelstyrelsens liste nævner # apoteker og filialer i {place}.}}",
+		"practitionersHeading": "{count, plural, one {Apoteket} other {De # apoteker}}",
+		"practitionersIntro": "I alfabetisk rækkefølge. Ingen betaler for at stå her, og ingen rangordnes.",
+		"rowFacts": "Overenskomst: {sector} · Carte Vitale: {carteVitale}",
+		"rowFactsAgreement": "Overenskomst: {sector} · Carte Vitale: {carteVitale}",
+		"columns": {
+			"practitioner": "Apotek"
+		},
+		"pagination": {
+			"label": "Sider i listen",
+			"previous": "Forrige side",
+			"next": "Næste side",
+			"status": "Side {page} af {pages}",
+			"page": "<hidden>Side </hidden>{page}",
+			"jumps": "Gå til side"
+		},
+		"facts": {
+			"heading": "I tal",
+			"intro": "Overenskomster kommer fra sygesikringens register, for de steder, der kunne findes der.",
+			"introAgreement": "Overenskomster kommer fra sygesikringens register, for de steder, der kunne findes der.",
+			"sectorUnknown": "Overenskomst ukendt",
+			"agreementUnknown": "Overenskomst ukendt",
+			"carteVitaleYes": "Tager imod Carte Vitale",
+			"carteVitaleNo": "Tager ikke imod Carte Vitale",
+			"bookingNotOpen": "Ikke åben endnu",
+			"sources": "Lægemiddelstyrelsen, GeoNames"
+		},
+		"communesHeading": "{listing}: kommuner i {place}",
+		"nearbyHeading": "{listing}: kommuner i nærheden",
+		"allPlaces": "Vis alle steder",
+		"establishmentsHeading": "Virksomheder i {place}",
+		"establishmentsIntro": "Sygehuse, klinikker og sundhedshuse, hvor der findes steder under »{occupation}«.",
+		"allSpecialties": "Alle typer i {place}",
+		"hubMetaTitle": "{count, plural, one {{listing} i Danmark: # apotek · Apercura} other {{listing} i Danmark: # apoteker · Apercura}}",
+		"hubMetaDescription": "{count, plural, one {# apotek under »{occupation}« i Danmark, efter region: {fees, select, sector {{phone, select, yes {adresse, telefon og priser} other {adresse og priser}}} other {adresse}}, fra Lægemiddelstyrelsens liste.} other {# apoteker under »{occupation}« i Danmark, efter region: {fees, select, sector {{phone, select, yes {adresser, telefonnumre og priser} other {adresser og priser}}} other {adresser}}, fra Lægemiddelstyrelsens liste.}}",
+		"hubTitle": "{listing} i Danmark",
+		"hubLead": "{count, plural, one {Lægemiddelstyrelsens liste nævner # apotek eller filial i Danmark.} other {Lægemiddelstyrelsens liste nævner # apoteker og filialer i Danmark.}}",
+		"departmentsHeading": "{listing} efter region",
+		"departmentsIntro": "Vælg en region for at se kommunerne og apotekerne der.",
+		"browseDirectory": "Gennemse oversigten efter sted",
+		"metaTitleShort": "{listing} i {place} · Apercura",
+		"metaDescriptionPage": "{count, plural, one {Side {page} af {pages}: # apotek under »{occupation}« i {place}.} other {Side {page} af {pages}: # apoteker under »{occupation}« i {place}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Side {page} af {pages}, {first} til {last}: # apotek under »{occupation}« i {place}.} other {Side {page} af {pages}, {first} til {last}: # apoteker under »{occupation}« i {place}.}}",
+		"hubMetaTitleShort": "{listing} i Danmark · Apercura",
+		"authoritiesHeading": "{listing}: kommuner i {place}"
+	},
+	"Directory": {
+		"metaTitle": "Oversigt over apoteker efter sted · Apercura",
+		"metaDescription": "Danmarks regioner og kommuner med deres apoteker og apoteksfilialer, fra Lægemiddelstyrelsens liste.",
+		"title": "Oversigt efter sted",
+		"lead": "{count, plural, one {# apotek efter region og kommune.} other {# apoteker efter region og kommune.}}",
+		"otherRegion": "Andre steder",
+		"emptyTitle": "Oversigten er ikke importeret endnu",
+		"emptyBody": "Lægemiddelstyrelsens liste er ikke importeret på denne server endnu. Kom tilbage efter den næste import.",
+		"placeMetaTitle": "Apoteker i {place} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# apotek i {place}, efter type, fra Lægemiddelstyrelsens liste.} other {# apoteker i {place}, efter type, fra Lægemiddelstyrelsens liste.}}",
+		"placeTitle": "Apoteker i {place}",
+		"placeLead": "{count, plural, one {# apotek i {place}.} other {# apoteker i {place}.}}",
+		"specialtiesHeading": "Efter type",
+		"communesHeading": "Kommuner i {place}",
+		"arrondissementsHeading": "Efter bydel",
+		"establishmentsHeading": "Virksomheder i {place}",
+		"placeMetaTitleShort": "Apoteker i {place} · Apercura",
+		"authoritiesHeading": "Kommuner i {place}",
+		"regionLink": "Alt i {place}"
+	},
+	"Establishment": {
+		"metaTitle": "{name} · Apercura",
+		"metaTitlePlace": "{name}, {place} · Apercura",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {adresse, omstilling og} other {adresse og}} # sted på adressen, fra offentlige lister.} other {{name}: {phone, select, yes {adresse, omstilling og} other {adresse og}} # steder på adressen, fra offentlige lister.}}",
+		"directory": "Oversigt",
+		"folio": "Nr. {finess}",
+		"lead": "{count, plural, one {{kind}. Listen nævner # sted her.} other {{kind}. Listen nævner # steder her.}}",
+		"addressHeading": "Adresse",
+		"finess": "Nummer",
+		"action": {
+			"call": "Tider bookes via virksomheden. Ring til omstillingen, og spørg efter den afdeling, du har brug for.",
+			"noPhone": "Der er ikke offentliggjort et telefonnummer for denne virksomhed.",
+			"noPhoneHint": "Find kontaktoplysningerne på virksomhedens eget websted."
+		},
+		"practitionersHeading": "{count, plural, one {Stedet her} other {De # steder her}}",
+		"practitionersIntro": "Efter type, i alfabetisk rækkefølge.",
+		"otherProfessions": "Andre typer",
+		"source": "Lægemiddelstyrelsen"
+	},
+	"SearchForm": {
+		"specialties": "Typer",
+		"establishments": "Virksomheder",
+		"popularSpecialties": "Almindelige typer",
+		"practitioners": "Apoteker",
+		"places": "Steder",
+		"department": "Region",
+		"region": "Region",
+		"nearMe": "I nærheden",
+		"locating": "Finder din position …",
+		"geoDenied": "Positionen er slået fra for dette websted. Skriv en by eller et postnummer i stedet.",
+		"geoUnavailable": "Din position kunne ikke findes. Skriv en by eller et postnummer i stedet.",
+		"searching": "Søger …",
+		"noSuggestion": "Ingen forslag. Tryk på Søg for at se alle resultater."
+	},
+	"OgImage": {
+		"runningHead": "Åbent register over apotekerne",
+		"titles": {
+			"medecin": "Hvert apotek i Danmark har allerede en side.",
+			"chirurgien-dentiste": "Hvert apotek i Danmark har allerede en side.",
+			"sage-femme": "Hvert apotek i Danmark har allerede en side.",
+			"infirmier": "Hvert apotek i Danmark har allerede en side.",
+			"annuaire": "Apoteker og apoteksfilialer, efter type og sted."
+		},
+		"footer": "Gratis · Åben kildekode · Ingen bedømmelser, ingen reklamer",
+		"practitioner": {
+			"folio": "Nr. {rpps}"
+		}
+	},
+	"taxonomy": {
+		"profession": {
+			"folkeapotek": "Apotek",
+			"apoteksfilial": "Apoteksfilial"
+		},
+		"listing": {
+			"apoteker": "Apoteker"
+		},
+		"practiceKind": {
+			"office": "Adresse",
+			"health_center": "Sundhedshus",
+			"hospital": "Sygehus eller klinik",
+			"locum": "Vikar",
+			"non_clinical": "Ikke-klinisk virksomhed"
+		}
+	},
+	"auth": {
+		"runningHead": "Apotekets område",
+		"metadata": {
+			"signIn": "Log ind · Apercura",
+			"signUp": "Opret en konto · Apercura",
+			"verifyEmail": "Bekræft e-mailadressen · Apercura",
+			"challenge": "Bekræft, at det er jer · Apercura",
+			"security": "Sikkerhed · Apercura",
+			"home": "Jeres område · Apercura"
+		},
+		"common": {
+			"email": "E-mailadresse",
+			"password": "Adgangskode",
+			"pending": "Vent lidt",
+			"loading": "Indlæser",
+			"signOut": "Log ud",
+			"signingOut": "Logger ud",
+			"totpCode": "Den sekscifrede kode fra godkendelsesappen"
+		},
+		"errors": {
+			"generic": "Noget gik galt. Prøv igen om lidt.",
+			"tooManyRequests": "For mange forsøg. Vent et minut, og prøv igen.",
+			"invalidCredentials": "E-mailadressen og adgangskoden passer ikke sammen.",
+			"emailNotVerified": "Bekræft først jeres e-mailadresse: vi har netop sendt et nyt link.",
+			"invalidCode": "Koden er ikke gyldig. Kontrollér koden, og prøv igen.",
+			"locked": "For mange forkerte koder. Vent 15 minutter, og log derefter ind igen.",
+			"passwordTooShort": "Adgangskoden er for kort: brug mindst 12 tegn.",
+			"passwordTooLong": "Adgangskoden er for lang: brug højst 128 tegn.",
+			"userExists": "En konto bruger allerede denne e-mailadresse. Log ind i stedet.",
+			"invalidPassword": "Adgangskoden er ikke rigtig.",
+			"mfaRequired": "Bekræft først, at det er jer, med jeres anden faktor.",
+			"lastFactor": "Tilføj en anden faktor, før I fjerner denne: kontoen skal altid have en tilbage.",
+			"passkeyFailed": "Adgangsnøglen kunne ikke bruges. Prøv igen, eller brug adgangskode og kode.",
+			"accountFrozen": "Denne konto er spærret efter en indsigelse mod en side. Kontakt os for at gendanne den med en ny identitetskontrol."
+		},
+		"signIn": {
+			"title": "Log ind",
+			"lead": "Apotekets område: jeres side, jeres kalender, jeres team.",
+			"asideFactor": "Hver konto med adgang til tidsbestillinger skal have en anden faktor: en kode fra en godkendelsesapp eller en adgangsnøgle.",
+			"asidePasskey": "En adgangsnøgle gemmes på telefonen eller computeren og låses op med fingeraftryk, ansigt eller pinkode.",
+			"passwordHeading": "Med adgangskode",
+			"submit": "Log ind",
+			"passkeyHeading": "Med en adgangsnøgle",
+			"passkeyHint": "Ingen adgangskode er nødvendig: enheden bekræfter, at det er jer.",
+			"passkey": "Log ind med en adgangsnøgle",
+			"noAccount": "Ingen konto endnu?",
+			"signUpLink": "Opret en konto",
+			"totpHeading": "Indtast koden",
+			"backupHeading": "Indtast en reservekode",
+			"totpLead": "Åbn godkendelsesappen, og indtast den sekscifrede kode, der vises for Apercura.",
+			"backupLead": "Hver reservekode virker én gang. I fik dem, da I indstillede godkendelsesappen.",
+			"backupCode": "Reservekode",
+			"verify": "Bekræft",
+			"useBackupCode": "Brug en reservekode i stedet",
+			"useTotp": "Brug godkendelsesappen i stedet",
+			"pscHeading": "Med Pro Santé Connect",
+			"pscHint": "Når e-CPS-appen eller CPS-kortet er knyttet til kontoen fra en overtagelse, logger det jer ind uden yderligere kode.",
+			"psc": "Log ind med Pro Santé Connect",
+			"pscFailed": "Login med Pro Santé Connect virkede ikke. Knyt det først til kontoen fra jeres overtagelse, eller log ind med adgangskode."
+		},
+		"signUp": {
+			"title": "Opret en konto",
+			"lead": "Gratis for apoteker og deres medarbejdere.",
+			"asideSteps": "Tre skridt: opret kontoen, bekræft e-mailadressen, og indstil derefter en anden faktor.",
+			"asideFree": "At oprette en konto ændrer ingen offentlig side. Overtagelsen af siden kommer bagefter.",
+			"name": "For- og efternavn",
+			"emailHint": "Vi sender et bekræftelseslink til denne adresse.",
+			"passwordHint": "Mindst {min} tegn. En lang sætning er nem at huske.",
+			"submit": "Opret kontoen",
+			"haveAccount": "Har I allerede en konto?",
+			"signInLink": "Log ind",
+			"sentHeading": "Kig i indbakken",
+			"sentTitle": "Vi har sendt et bekræftelseslink til {email}.",
+			"sentBody": "Åbn e-mailen, og følg linket inden for en time. Log derefter ind for at indstille jeres anden faktor.",
+			"sentHint": "Er der intet kommet efter et par minutter? Kig i spamfilteret, eller log ind: så sender vi et nyt link."
+		},
+		"verifyEmail": {
+			"title": "Bekræft e-mailadressen",
+			"successTitle": "E-mailadressen er bekræftet.",
+			"successBody": "Log ind med adgangskoden for at indstille jeres anden faktor.",
+			"errorTitle": "Dette link virker ikke længere.",
+			"errorBody": "Det kan være udløbet eller allerede brugt. Log ind: så sender vi et nyt link.",
+			"signIn": "Log ind"
+		},
+		"challenge": {
+			"title": "Bekræft, at det er jer",
+			"lead": "Kontoen har en anden faktor: brug den for at åbne jeres område.",
+			"aside": "Adgangskoden alene er ikke nok til at få adgang til tidsbestillinger.",
+			"passkeyHeading": "Med en adgangsnøgle",
+			"passkeyLead": "Enheden beder om fingeraftryk, ansigt eller pinkode.",
+			"passkey": "Brug min adgangsnøgle",
+			"totpHeading": "Med godkendelsesappen",
+			"otherHeading": "Ikke jer, eller ingen adgang til jeres faktor?",
+			"otherLead": "Log ud. Gendannelse af en konto kræver en ny identitetskontrol."
+		},
+		"security": {
+			"title": "Sikkerhed",
+			"lead": "Hvordan I logger ind, og hvor I er logget ind.",
+			"enrolLead": "Et sidste skridt før jeres område: indstil en anden faktor.",
+			"enrolTitle": "Vælg en anden faktor for at fortsætte",
+			"enrolBody": "Apercura kræver en for hver konto med adgang til tidsbestillinger. En godkendelsesapp eller en adgangsnøgle virker begge; I kan tilføje den anden senere.",
+			"continue": "Fortsæt til jeres område",
+			"actions": "Handlinger",
+			"totp": {
+				"heading": "Godkendelsesapp",
+				"lead": "En app på telefonen (for eksempel FreeOTP, Aegis eller Google Authenticator) viser en ny sekscifret kode hvert 30. sekund.",
+				"enabledTitle": "Godkendelsesappen er indstillet.",
+				"enabledBody": "I bliver bedt om en kode, hver gang I logger ind med adgangskode.",
+				"scanHeading": "1. Scan QR-koden",
+				"scanLead": "Tilføj en konto i godkendelsesappen, og scan denne kode. Kan I ikke scanne den, så skriv opsætningsnøglen ind.",
+				"qrLabel": "QR-kode til at tilføje Apercura i godkendelsesappen",
+				"manualKey": "Opsætningsnøgle",
+				"codesHeading": "2. Gem reservekoderne",
+				"codesLead": "Hvis I mister telefonen, kan I logge ind én gang med hver af disse koder. Udskriv dem, eller gem dem i en adgangskodeadministrator; de vises kun nu.",
+				"confirmHeading": "3. Indtast koden, som appen viser",
+				"confirm": "Aktivér",
+				"password": "Jeres adgangskode",
+				"passwordHint": "Vi spørger igen, før måden at logge ind på ændres.",
+				"start": "Indstil appen"
+			},
+			"passkeys": {
+				"heading": "Adgangsnøgler",
+				"lead": "En adgangsnøgle bliver på telefonen, computeren eller en sikkerhedsnøgle og låses op med fingeraftryk, ansigt eller pinkode. Intet at skrive, intet at stjæle.",
+				"addedTitle": "Adgangsnøglen er tilføjet.",
+				"name": "Navn",
+				"added": "Tilføjet",
+				"unnamed": "Adgangsnøgle",
+				"removeNamed": "Fjern {name}",
+				"remove": "Fjern",
+				"none": "Ingen adgangsnøgle endnu.",
+				"nameLabel": "Navn på den nye adgangsnøgle (valgfrit)",
+				"nameHint": "For eksempel: computeren ved skranken.",
+				"add": "Tilføj en adgangsnøgle"
+			},
+			"sessions": {
+				"heading": "Hvor I er logget ind",
+				"lead": "En session afsluttes efter 12 timer uden brug. Log alle sessioner ud, som I ikke kender.",
+				"device": "Enhed",
+				"lastActive": "Sidst aktiv",
+				"unknownDevice": "Ukendt enhed",
+				"current": "Denne session",
+				"revoke": "Log ud",
+				"everywhereHint": "Har I mistet en enhed eller delt adgangskoden? Log alle sessioner ud, også denne.",
+				"everywhere": "Log ud overalt"
+			},
+			"data": {
+				"heading": "Jeres oplysninger",
+				"lead": "En kopi af alt, hvad vi har om kontoen, og sletning af den.",
+				"exportHeading": "Download jeres oplysninger",
+				"exportBody": "En JSON-fil med kontoen, loginmetoderne (aldrig deres hemmeligheder), sessionerne, apotekerne, overtagelserne og sidens indhold.",
+				"export": "Download mine oplysninger",
+				"deleteHeading": "Slet kontoen",
+				"deleteBody": "Kontoen, sessionerne, overtagelserne og dokumenterne slettes. Siden vender tilbage til oplysningerne fra listen: ikke overtaget, uden jeres indhold eller billede.",
+				"closeEffect": "Når et sted lukkes, aflyses dets kommende tidsbestillinger (borgerne får besked via e-mail), dets kalenderlinks tilbagekaldes, og borgernes oplysninger slettes inden for et døgn. Adgangsloggen gemmes i et år.",
+				"practiceChoice": "Hvad sker der med {name}?",
+				"close": "Luk stedet: medlemmerne mister adgangen",
+				"transfer": "Overdrag det til {name} ({email})",
+				"practiceAlone": "{name} lukkes sammen med kontoen (I er det eneste medlem).",
+				"confirmEmail": "Skriv jeres e-mailadresse for at bekræfte",
+				"confirmEmailHint": "Sletningen kan ikke fortrydes.",
+				"mismatch": "Dette er ikke kontoens e-mailadresse.",
+				"hasTeam": "Vælg, hvad der sker med hvert sted, der har et team.",
+				"lastAdmin": "I er platformens sidste administrator: udpeg en anden først.",
+				"failed": "Kontoen kunne ikke slettes. Prøv igen om lidt.",
+				"delete": "Slet min konto"
+			}
+		},
+		"app": {
+			"title": "Jeres område",
+			"lead": "Logget ind som {email}.",
+			"homeLink": "Apercura, forside",
+			"nav": {
+				"label": "Apotekets område",
+				"home": "Jeres område",
+				"security": "Sikkerhed",
+				"page": "Jeres side",
+				"adminClaims": "Overtagelser",
+				"adminReports": "Fejlmeldinger",
+				"today": "I dag",
+				"agenda": "Kalender",
+				"team": "Team",
+				"menu": "Menu",
+				"stats": "Statistik",
+				"share": "Del",
+				"adminContacts": "Kontakthenvendelser",
+				"adminSection": "Administration"
+			},
+			"practicesHeading": "Jeres steder",
+			"columns": {
+				"practice": "Sted",
+				"role": "Jeres rolle",
+				"page": "Side",
+				"status": "Status",
+				"next": "Næste skridt"
+			},
+			"emptyTitle": "Intet apotek endnu",
+			"emptyBody": "Apoteket vises her, når siden er overtaget og bekræftet.",
+			"emptyAction": "Find vores side",
+			"securityHeading": "Kontoens sikkerhed",
+			"securityBody": "Kontoen er beskyttet af en anden faktor. Administrér godkendelsesappen, adgangsnøglerne og sessionerne.",
+			"securityLink": "Sikkerhedsindstillinger",
+			"claimsHeading": "Jeres side og jeres overtagelser",
+			"editPage": "Redigér siden",
+			"openClaim": "Åbn overtagelsen",
+			"adminRunningHead": "Administration",
+			"agendaHeading": "Kalender",
+			"agendaBody": "Jeres dag, jeres uge, henvendelserne der skal besvares, og bookingindstillingerne.",
+			"agendaLink": "Åbn dagens kalender",
+			"invitationsHeading": "Invitationer",
+			"invitationBody": "{practice} inviterer jer til sit team.",
+			"invitationLink": "Svar på invitationen",
+			"pageHeading": "Jeres side",
+			"pageSummary": "{views, plural, =0 {Ingen visninger} one {# visning} other {# visninger}} de seneste 30 dage; siden er {score} % komplet.",
+			"statsLink": "Se statistikken, og hvad der mangler",
+			"shareLink": "Del siden: link, QR-kode, plakat"
+		},
+		"roles": {
+			"owner": "Ejer",
+			"practitioner": "Farmaceut",
+			"assistant": "Assistent"
+		},
+		"email": {
+			"wordmark": "Apercura",
+			"runningHead": "Apotekets område",
+			"footer": "Apercura: det åbne register over apotekerne i Danmark. Gratis og med åben kildekode.",
+			"verify": {
+				"subject": "Bekræft jeres e-mailadresse",
+				"preview": "Bekræft jeres e-mailadresse for at gøre oprettelsen af jeres konto på Apercura færdig.",
+				"title": "Bekræft jeres e-mailadresse",
+				"greeting": "Hej {name}",
+				"body": "I har netop oprettet en konto på Apercura. Bekræft, at denne adresse er jeres, for at fortsætte.",
+				"action": "Bekræft min adresse",
+				"fallback": "Hvis knappen ikke virker, så kopiér dette link ind i browseren:",
+				"expiry": "Linket virker i en time.",
+				"ignore": "Har I ikke oprettet denne konto? Se bort fra e-mailen: intet sker."
+			}
+		}
+	},
+	"emails": {
+		"fallback": "Hvis knappen ikke virker, så kopiér dette link ind i browseren:",
+		"claimRegistryLink": {
+			"subject": "Bekræft overtagelsen af et apoteks side",
+			"title": "Er dette apoteket {practitioner}?",
+			"body": [
+				"Nogen har bedt om at administrere siden for {practitioner} på Apercura. Denne e-mail blev sendt til den adresse, som det offentlige register oplyser for stedet.",
+				"Hvis anmodningen kommer fra {practitioner}, så åbn linket, og bekræft den. Siden bliver så bekræftet."
+			],
+			"action": "Bekræft overtagelsen",
+			"notes": [
+				"Linket virker i 24 timer.",
+				"Ventede I ikke denne e-mail? Se bort fra den: intet ændres, og siden forbliver, som den er."
+			]
+		},
+		"claimReceived": {
+			"subject": "Jeres overtagelse er under kontrol",
+			"title": "Jeres overtagelse er under kontrol",
+			"body": [
+				"Hej {name}",
+				"Vi har modtaget jeres overtagelse og dens dokumenter. En person fra Apercuras team gennemgår dem og vender tilbage, hvis noget mangler.",
+				"Vi kontrollerer overtagelser inden for 48 timer på hverdage."
+			]
+		},
+		"claimVerified": {
+			"subject": "Jeres side er bekræftet",
+			"title": "Jeres side er bekræftet",
+			"body": [
+				"Hej {name}",
+				"Jeres side er nu mærket som bekræftet. Kontrollér de importerede oplysninger, udfyld priser og betalingsmåder, og offentliggør derefter siden."
+			],
+			"action": "Supplér vores side"
+		},
+		"claimRejected": {
+			"subject": "Jeres overtagelse blev ikke godkendt",
+			"title": "Jeres overtagelse blev ikke godkendt",
+			"body": [
+				"Hej {name}",
+				"Vi kunne ikke bekræfte jeres overtagelse. Begrundelse fra den, der gennemgik sagen: {reason}",
+				"I kan åbne en ny overtagelse fra apotekets område, med et læsbart dokument, der viser, at I handler på apotekets vegne."
+			]
+		},
+		"claimSuperseded": {
+			"subject": "Jeres adgang til en side er trukket tilbage",
+			"title": "Jeres adgang til en side er trukket tilbage",
+			"body": [
+				"Hej {name}",
+				"En anden konto har vist, at den handler på vegne af apoteket bag en side, som jeres konto administrerede. Jeres konto er spærret, og dens adgang til apoteket er fjernet.",
+				"Hvis I handler på apotekets vegne, så kontakt os: kontoen kan kun gendannes med en ny identitetskontrol."
+			]
+		},
+		"removalReceived": {
+			"subject": "Din anmodning om fjernelse er modtaget",
+			"title": "Din anmodning om fjernelse er modtaget",
+			"body": [
+				"Siden er skjult fra nu af: den vises, indekseres og står ikke længere på lister.",
+				"Vi kontrollerer anmodningen og svarer inden for højst en måned. Når den er bekræftet, slettes siden; en slettet side kommer ikke tilbage ved næste import af listen."
+			]
+		},
+		"removalConfirmed": {
+			"subject": "Siden er slettet",
+			"title": "Siden er slettet",
+			"body": [
+				"Den side, du bad os fjerne, er slettet fra Apercura. Den kommer ikke tilbage ved næste import af listen."
+			]
+		},
+		"removalRejected": {
+			"subject": "Din anmodning om fjernelse blev ikke godkendt",
+			"title": "Din anmodning om fjernelse blev ikke godkendt",
+			"body": [
+				"Vi kunne ikke bekræfte din anmodning om fjernelse, så siden vises igen. Begrundelse: {reason}",
+				"Hvis du driver apoteket, kan du også overtage siden og selv fjerne den fra dit område."
+			]
+		},
+		"teamInvitation": {
+			"subject": "{inviter} inviterer dig til {practice}",
+			"title": "Bliv en del af teamet hos {practice}",
+			"body": [
+				"Hej",
+				"{inviter} inviterer dig til {practice} på Apercura, som {role}.",
+				"For at deltage skal du logge ind eller oprette en konto med denne e-mailadresse og derefter indstille en anden faktor (en godkendelsesapp eller en adgangsnøgle): den beskytter de oplysninger om borgere, du kommer til at se."
+			],
+			"action": "Bliv en del af teamet",
+			"notes": [
+				"Invitationen virker i 48 timer.",
+				"Ventede du den ikke? Se bort fra denne e-mail: intet sker uden dig."
+			]
+		},
+		"contactReceived": {
+			"subject": "Din henvendelse er modtaget",
+			"title": "Din henvendelse er modtaget",
+			"body": [
+				"Hej",
+				"Vi har modtaget din henvendelse om en side i Apercuras oversigt. En person fra teamet vender tilbage for at kontrollere, at du handler på apotekets vegne, og hjælpe dig med at overtage siden.",
+				"Hvis du ikke har sendt denne henvendelse, så se bort fra denne e-mail: ingen side og ingen konto er ændret."
+			]
+		},
+		"adminClaims": {
+			"subject": "{count, plural, one {# overtagelse at kontrollere} other {# overtagelser at kontrollere}}",
+			"title": "{count, plural, one {En overtagelse venter på en afgørelse} other {# overtagelser venter på en afgørelse}}",
+			"body": [
+				"{count, plural, one {En overtagelse er sendt til kontrol} other {# overtagelser er sendt til kontrol}} siden den sidste påmindelse.",
+				"Detaljerne står i køen i apotekets område, bag din anden faktor."
+			],
+			"action": "Åbn overtagelserne"
+		},
+		"adminContactRequests": {
+			"subject": "{count, plural, one {# henvendelse »Det er vores apotek«} other {# henvendelser »Det er vores apotek«}}",
+			"title": "{count, plural, one {En kontakthenvendelse venter på svar} other {# kontakthenvendelser venter på svar}}",
+			"body": [
+				"{count, plural, one {Et apotek, der ikke kan overtage sin side, beder} other {# apoteker, der ikke kan overtage deres side, beder}} om at blive kontaktet, siden den sidste påmindelse.",
+				"Deres oplysninger, krypteret, kan læses i køen i apotekets område."
+			],
+			"action": "Åbn henvendelserne"
+		}
+	},
+	"Profile": {
+		"presentationHeading": "Præsentation",
+		"practicalHeading": "Praktiske oplysninger",
+		"fields": {
+			"languages": "Sprog",
+			"accessibility": "Tilgængelighed",
+			"website": "Websted",
+			"fees": "Priser",
+			"paymentMethods": "Betalingsmåder"
+		},
+		"accessibility": {
+			"stepFree": "Indgang uden trappetrin",
+			"lift": "Elevator",
+			"parking": "Parkering i nærheden"
+		},
+		"languages": {
+			"fr": "Fransk",
+			"en": "Engelsk",
+			"es": "Spansk",
+			"de": "Tysk",
+			"it": "Italiensk",
+			"pt": "Portugisisk",
+			"ar": "Arabisk",
+			"zh": "Kinesisk",
+			"ru": "Russisk",
+			"tr": "Tyrkisk",
+			"ro": "Rumænsk",
+			"pl": "Polsk",
+			"nl": "Nederlandsk",
+			"vi": "Vietnamesisk",
+			"fa": "Persisk",
+			"he": "Hebraisk",
+			"uk": "Ukrainsk",
+			"lsf": "Fransk tegnsprog"
+		},
+		"paymentMethods": {
+			"card": "Betalingskort",
+			"cash": "Kontanter",
+			"cheque": "Check",
+			"transfer": "Bankoverførsel"
+		},
+		"fees": {
+			"range": "{min} til {max}",
+			"fromOwner": "Priserne er oplyst af apoteket."
+		}
+	},
+	"Claim": {
+		"metadata": {
+			"start": "Overtag en side · Apercura",
+			"claim": "Jeres overtagelse · Apercura",
+			"emailLink": "Bekræft en overtagelse · Apercura"
+		},
+		"pending": "Vent lidt",
+		"errors": {
+			"generic": "Noget gik galt. Prøv igen om lidt.",
+			"TOO_MANY": "For mange anmodninger om overtagelse i dag. Prøv igen i morgen.",
+			"ALREADY_OWNER": "Denne side er allerede jeres.",
+			"FROZEN": "Denne konto er spærret og kan ikke overtage en side.",
+			"NOT_FOUND": "Ingen side har dette nummer.",
+			"INVALID_RPPS": "Nummeret er ikke gyldigt: skriv slutningen af sidens adresse, for eksempel ap3 i apercura.org/dk/virksomhed/eksempel-apotek-ap3, eller hele adressen.",
+			"NOT_OPEN": "Denne overtagelse er afsluttet og kan ikke længere ændres.",
+			"METHOD_UNAVAILABLE": "Denne metode findes ikke for denne side.",
+			"TOO_MANY_ATTEMPTS": "For mange forsøg med denne metode. Brug en anden.",
+			"NOT_SUBMITTABLE": "Vedhæft et dokument, før I sender overtagelsen til kontrol.",
+			"BAD_DOCUMENT": "Denne fil kan ikke bruges: send en PDF, JPEG, PNG eller WebP på højst 10 MB.",
+			"PSC_MISSING": "Pro Santé Connect returnerede ingen identitet. Prøv igen."
+		},
+		"start": {
+			"title": "Overtag jeres side",
+			"lead": "En overtagelse gælder et apoteks side, aldrig et navn.",
+			"recordHeading": "Siden, I vil overtage",
+			"unknownProfession": "Apotek",
+			"viewPage": "Se den offentlige side",
+			"contestTitle": "Denne side har allerede en bekræftet ejer",
+			"contestBody": "Hvis det er jeres apoteks side (for eksempel fordi I har mistet adgangen til kontoen), kan I alligevel overtage den: en administrator gennemgår dokumentet og afgør sagen. Gendannelse af en konto kræver altid en ny kontrol.",
+			"confirm": "Det er vores apotek: start overtagelsen",
+			"goToPage": "Gå til vores side",
+			"findHeading": "Find apotekets side",
+			"notFound": "Ingen offentlig side har dette nummer endnu.",
+			"rppsLabel": "Sidens nummer eller adresse",
+			"rppsHint": "For eksempel slutningen af sidens adresse: ap3 i apercura.org/dk/virksomhed/eksempel-apotek-ap3. I kan også indsætte hele adressen.",
+			"find": "Find vores side",
+			"searchHint": "I kan også søge efter siden med navnet:",
+			"searchLink": "søg i oversigten",
+			"howHeading": "Sådan kontrollerer vi, at det er jer",
+			"factorNote": "Kontoen har allerede en anden faktor: den kræves før en overtagelse, og den beskytter siden fra da af.",
+			"contactLink": "Har I ikke et dokument ved hånden? Kontakt os",
+			"optOutLink": "Handler siden om jer, og vil I hellere ikke være synlige offentligt? Start her",
+			"identifierLabel": "Nummer"
+		},
+		"methods": {
+			"psc": {
+				"title": "Pro Santé Connect",
+				"short": "Pro Santé Connect",
+				"summary": "Med e-CPS-appen eller CPS-kortet. Bekræftes med det samme, og onlinebooking kan åbnes straks.",
+				"lead": "Log ind med e-CPS-appen eller CPS-kortet. Siden bekræftes, så snart identiteten passer med sidens nummer.",
+				"action": "Fortsæt med Pro Santé Connect",
+				"hint": "I forlader Apercura for Pro Santé Connects side og kommer derefter tilbage hertil.",
+				"done": "Pro Santé Connect bekræftede identiteten."
+			},
+			"registry_email": {
+				"title": "Apotekets e-mail",
+				"short": "E-mail fra registret",
+				"summary": "Et link sendt til den e-mailadresse, som registret offentliggør for stedet. Bekræftes, så snart I åbner det; onlinebooking åbnes 7 dage senere.",
+				"lead": "Vi sender et link til {email}, den adresse, som registret offentliggør for stedet. Åbn det, og bekræft.",
+				"action": "Send linket",
+				"resend": "Send det igen",
+				"sent": "Linket er sendt. Det virker i 24 timer.",
+				"done": "Stedets indbakke bekræftede overtagelsen."
+			},
+			"document": {
+				"title": "Et dokument, som vores team gennemgår",
+				"short": "Dokument",
+				"summary": "Et dokument, der viser, at I driver apoteket eller handler på dets vegne: en udskrift fra CVR, Lægemiddelstyrelsens apoteksbevilling eller en fuldmagt på apotekets brevpapir. En person i vores team gennemgår det, som regel inden for 48 timer.",
+				"lead": "Send et dokument, der viser, at I driver apoteket eller handler på dets vegne: en udskrift fra CVR, Lægemiddelstyrelsens apoteksbevilling eller en fuldmagt på apotekets brevpapir. Det krypteres, før det gemmes, og slettes 30 dage efter afgørelsen."
+			},
+			"phone_callback": {
+				"title": "Opringning",
+				"short": "Opringning",
+				"lead": "Under kontrollen ringer en person fra vores team til stedet på {phone}, nummeret i registret (aldrig et nummer, I giver os). Den, der svarer, læser koden op, som vises her.",
+				"action": "Vis min kode",
+				"newCode": "Vis en ny kode",
+				"hint": "Vis den, når I er på stedet, eller giv den til den, der tager telefonen der. En ny kode erstatter den forrige.",
+				"codeLabel": "Kode, der skal læses op",
+				"codeHint": "Lad den stå på skærmen, eller skriv den ned: af sikkerhedshensyn vises den kun nu.",
+				"done": "Opringningen bekræftede overtagelsen."
+			}
+		},
+		"check": {
+			"passed": "Færdig",
+			"failed": "Mislykkedes",
+			"pending": "I gang",
+			"notStarted": "Ikke påbegyndt",
+			"claim": {
+				"open": "I gang",
+				"in_review": "Under kontrol",
+				"verified": "Bekræftet",
+				"rejected": "Afvist",
+				"withdrawn": "Trukket tilbage",
+				"superseded": "Trukket tilbage efter en indsigelse"
+			}
+		},
+		"workspace": {
+			"title": "Overtagelse af {name}",
+			"lead": {
+				"open": "Vis med en af metoderne nedenfor, at I handler på vegne af dette apotek.",
+				"in_review": "Overtagelsen er under kontrol.",
+				"verified": "Næste skridt: supplér siden.",
+				"rejected": "Denne overtagelse blev ikke godkendt.",
+				"withdrawn": "Denne overtagelse blev trukket tilbage.",
+				"superseded": "Denne overtagelse blev trukket tilbage efter en indsigelse."
+			}
+		},
+		"documents": {
+			"kind": {
+				"cps_card": "Fuldmagt på apotekets brevpapir",
+				"ordre_attestation": "Udskrift fra CVR eller Lægemiddelstyrelsens apoteksbevilling"
+			},
+			"kindLabel": "Type dokument",
+			"add": "Vælg en fil",
+			"hint": "PDF, JPEG, PNG eller WebP, højst 10 MB. Op til 4 filer.",
+			"kilobytes": "kB"
+		},
+		"review": {
+			"title": "Send til kontrol",
+			"lead": "En administrator kontrollerer dokumentet og skriver til jer via e-mail inden for 48 timer på hverdage.",
+			"submit": "Send til kontrol",
+			"notYet": "Vedhæft først et dokument."
+		},
+		"withdraw": "Træk denne overtagelse tilbage",
+		"status": {
+			"verified": "Siden er bekræftet",
+			"bookingDelay": "Ventetiden på 7 dage før onlinebooking slutter {date}.",
+			"continue": "Supplér siden",
+			"in_review": "Overtagelsen er under kontrol",
+			"contestReview": "Denne side havde allerede en bekræftet ejer: en administrator afgør sagen ud fra jeres dokument.",
+			"reviewBody": "En person fra vores team gennemgår jeres dokument og skriver til jer via e-mail.",
+			"rejected": "Denne overtagelse blev ikke godkendt",
+			"reason": "Begrundelse: {reason}",
+			"withdrawn": "Denne overtagelse blev trukket tilbage",
+			"superseded": "Denne overtagelse blev trukket tilbage efter en indsigelse",
+			"contestTitle": "Denne side har allerede en bekræftet ejer",
+			"contestBody": "En administrator afgør sagen ud fra jeres dokument.",
+			"verifiedBadge": "Bekræftet side"
+		},
+		"emailLink": {
+			"title": "Bekræft overtagelsen",
+			"lead": "Dette link blev sendt til den e-mailadresse, som det offentlige register oplyser for stedet.",
+			"reading": "Læser linket …",
+			"invalidTitle": "Dette link virker ikke længere",
+			"invalidBody": "Det er udløbet (det virker i 24 timer) eller allerede brugt. Stedet kan sende et nyt fra sin overtagelse.",
+			"tooMany": "For mange forsøg. Vent en time, og prøv igen.",
+			"doneTitle": "Overtagelsen er bekræftet",
+			"doneBody": "Stedet kan nu logge ind og supplere siden.",
+			"goToSpace": "Gå til apotekets område",
+			"body": "Hvis dette sted har bedt om at administrere sin side på Apercura, så bekræft det. Ellers kan I lukke siden: intet ændres.",
+			"confirm": "Bekræft overtagelsen",
+			"pending": "Vent lidt"
+		},
+		"withdrawDialog": {
+			"title": "Træk denne overtagelse tilbage?",
+			"body": "Overtagelsen lukkes for altid: beviserne tæller ikke længere, og dokumenterne slettes om 30 dage. I kan åbne en ny overtagelse senere og starte kontrollen forfra.",
+			"confirm": "Træk overtagelsen tilbage",
+			"cancel": "Behold overtagelsen"
+		}
+	},
+	"Onboarding": {
+		"metaTitle": "Kom i gang med siden · Apercura",
+		"title": "Kom i gang med siden",
+		"lead": "Tre skridt til en komplet side for {name}.",
+		"stepsLabel": "Skridt",
+		"stepNumber": "Skridt {n} af {total}:",
+		"continue": "Fortsæt",
+		"pending": "Vent lidt",
+		"publishFailed": "Siden kunne ikke offentliggøres. Prøv igen om lidt.",
+		"fields": {
+			"name": "Navn",
+			"profession": "Type"
+		},
+		"steps": {
+			"check": {
+				"label": "Kontrollér de importerede oplysninger",
+				"title": "Kontrollér de importerede oplysninger",
+				"lead": "Siden tager udgangspunkt i Lægemiddelstyrelsens liste. Kontrollér apotekets navn, type og adresse.",
+				"sites": "Adresser",
+				"unnamed": "Adresse uden navn",
+				"hidden": "Skjult",
+				"registryNote": "Noget forkert? Den varige rettelse sker ved kilden: apoteket melder ændringen til Lægemiddelstyrelsen, og siden følger med, når listen udkommer i en ny udgave. I sideredigeringen kan I skjule eller tilføje en adresse."
+			},
+			"publish": {
+				"label": "Offentliggør",
+				"title": "Offentliggør siden",
+				"lead": "Når I offentliggør, vises præsentationen, sprogene og de praktiske oplysninger på den offentlige side. I kan ændre eller skjule dem når som helst.",
+				"already": "Siden er offentliggjort. Hver ændring, I gemmer, vises med det samme.",
+				"edit": "Redigér siden",
+				"action": "Offentliggør siden",
+				"shareLead": "Gør siden kendt: et link, en QR-kode og en plakat til butikken ligger klar.",
+				"shareLink": "Åbn delepakken",
+				"statsLink": "Se statistikken for siden"
+			}
+		}
+	},
+	"Editor": {
+		"metaTitle": "Jeres side · Apercura",
+		"title": "Jeres side",
+		"lead": "Supplér den offentlige side for {name}. Kun ren tekst; det, I skjuler, vises aldrig.",
+		"empty": {
+			"title": "Ingen side at redigere endnu",
+			"body": "Siden vises her, når jeres overtagelse er bekræftet.",
+			"action": "Overtag vores side"
+		},
+		"pending": "Vent lidt",
+		"viewPublic": "Se den offentlige side",
+		"jumpToPreview": "Gå til forhåndsvisningen",
+		"formLabel": "Sidens indhold",
+		"removed": {
+			"title": "Jeres side er fjernet fra oversigten",
+			"body": "Ingen kan se den, og dens indhold er slettet. I kan gendanne den nederst på denne side: den kommer tilbage, når listen næste gang læses."
+		},
+		"unpublished": {
+			"title": "Jeres indhold er ikke offentliggjort endnu",
+			"link": "Gør siden færdig"
+		},
+		"photo": {
+			"title": "Billede",
+			"lead": "Valgfrit. Et billede af apoteket eller af indgangen.",
+			"current": "Nuværende billede",
+			"none": "Intet billede.",
+			"add": "Tilføj et billede",
+			"replace": "Skift billede",
+			"remove": "Fjern billedet",
+			"hint": "JPEG, PNG eller WebP, højst 5 MB. Vi beskærer det kvadratisk og fjerner dets metadata (sted, enhed)."
+		},
+		"visibility": {
+			"label": "Vis {field} på siden",
+			"shown": "Vises"
+		},
+		"presentation": {
+			"title": "Præsentation",
+			"lead": "Kun saglige oplysninger: ingen anbefalinger, ingen sammenligninger.",
+			"headline": "Overskrift",
+			"headlineHint": "En linje under typen, højst {max} tegn.",
+			"bio": "Præsentation",
+			"bioHint": "Ren tekst, højst {max} tegn. Lad en tom linje stå mellem afsnittene."
+		},
+		"languages": {
+			"title": "Sprog"
+		},
+		"fees": {
+			"title": "Priser og tilskud",
+			"lead": "Kræves, før onlinebooking kan åbnes: jeres priser og de betalingsmåder, I tager imod.",
+			"requiredBadge": "Kræves for booking",
+			"ameliPrefill": "Udfyldt på forhånd fra Assurance Maladies register. Jeres egne oplysninger erstatter det på siden.",
+			"sector": "Overenskomst",
+			"agreement": "Overenskomst",
+			"notStated": "Ikke oplyst",
+			"optam": "Begrænsede tillægshonorarer (OPTAM)",
+			"optamNone": "Ikke tilsluttet",
+			"carteVitale": "Carte Vitale",
+			"carteVitaleYes": "Accepteres",
+			"carteVitaleNo": "Accepteres ikke",
+			"itemsTitle": "Priser",
+			"noItem": "Ingen pris endnu.",
+			"itemLabel": "Pris {n}: hvad",
+			"itemPlaceholder": "Rådgivning",
+			"amount": "Beløb (€)",
+			"maxAmount": "Op til (€)",
+			"removeItem": "Fjern pris {n}",
+			"remove": "Fjern",
+			"addItem": "Tilføj en pris",
+			"note": "Bemærkning om priserne",
+			"noteHint": "For eksempel hvad tillæg afhænger af.",
+			"payments": "Betalingsmåder, der accepteres",
+			"requiredHint": "Bookingen forbliver lukket, indtil mindst én pris og én betalingsmåde er oplyst."
+		},
+		"access": {
+			"title": "Tilgængelighed",
+			"notes": "Oplysninger om tilgængelighed",
+			"notesHint": "Etage, indgang, offentlig transport."
+		},
+		"contact": {
+			"title": "Websted og telefon",
+			"website": "Websted",
+			"websiteHint": "Apotekets websted, der begynder med https://",
+			"showPhone": "Vis apotekets telefonnummer",
+			"showPhoneHint": "Når det er skjult, foreslår siden ikke længere at ringe til apoteket."
+		},
+		"failure": {
+			"generic": "Noget gik galt. Prøv igen om lidt.",
+			"invalid": "Nogle felter skal rettes: se meddelelserne under dem.",
+			"lastSite": "Mindst én adresse skal blive ved med at blive vist: en side uden adresse kan ikke offentliggøres.",
+			"unknownPlace": "Vi kender ikke dette postnummer og denne by. Kontrollér dem.",
+			"badPhone": "Telefonnummeret er ikke gyldigt.",
+			"photoTooLarge": "Billedet er større end 5 MB.",
+			"photoUnsupported": "Denne fil kan ikke bruges som billede: send en JPEG, PNG eller WebP."
+		},
+		"saved": "Gemt. Den offentlige side er opdateret.",
+		"savedDraft": "Gemt. Offentliggør siden for at vise det.",
+		"save": "Gem siden",
+		"lastSaved": "Sidst gemt {date}",
+		"sites": {
+			"title": "Adresser",
+			"lead": "Vælg, hvilke adresser siden viser. Adresser fra listen kan skjules, men ikke ændres.",
+			"unnamed": "Adresse uden navn",
+			"added": "Tilføjet af jer",
+			"shownNamed": "Vis {name} på siden",
+			"remove": "Fjern",
+			"registryNote": "Er en adresse fra listen forkert? Rettelsen sker ved kilden: apoteket melder ændringen til Lægemiddelstyrelsen, og siden følger med ved næste udgave af listen.",
+			"addTitle": "Tilføj en adresse",
+			"name": "Stedets navn",
+			"address": "Gadeadresse",
+			"postcode": "Postnummer",
+			"city": "By",
+			"phone": "Telefon (valgfrit)",
+			"phoneHint": "Apotekets nummer, som det vises på siden.",
+			"add": "Tilføj adressen"
+		},
+		"remove": {
+			"title": "Fjern jeres side",
+			"lead": "Siden forsvinder fra oversigten, søgningerne og søgemaskinerne og kommer ikke tilbage ved næste import. Dens adresser, præsentation, billede, priser og statistik slettes med det samme; kontoen og kalenderen bliver. I kan gendanne den her: listens side kommer tilbage ved næste import, og I supplerer den igen.",
+			"action": "Fjern vores side fra oversigten",
+			"restore": "Gendan vores side",
+			"dialog": {
+				"title": "Fjern jeres side fra oversigten?",
+				"intro": "Siden forsvinder med det samme fra oversigten, søgningerne og søgemaskinerne. Dette indhold slettes for altid:",
+				"items": {
+					"places": "jeres adresser",
+					"presentation": "jeres præsentation (overskrift, beskrivelse, sprog, kompetencer)",
+					"photo": "jeres billede",
+					"fees": "jeres priser og betalingsmåder",
+					"statistics": "sidens statistik"
+				},
+				"restore": "Kontoen og kalenderen bliver. Hvis I gendanner siden, kommer den tilbage fra listen ved næste import, og I udfylder den igen.",
+				"understood": "Jeg forstår, at dette indhold slettes",
+				"confirm": "Fjern vores side",
+				"cancel": "Annullér"
+			},
+			"busy": "Oversigten opdateres lige nu af importen: jeres side er ikke ændret. Prøv igen om et par minutter."
+		},
+		"preview": {
+			"title": "Forhåndsvisning",
+			"note": "Ikke gemt endnu",
+			"noSite": "Ingen adresse vises.",
+			"unnamedPlace": "Adresse"
+		},
+		"issues": {
+			"tooLong": "Teksten er for lang.",
+			"markup": "Kun ren tekst: ingen HTML, ingen links i kantede parenteser.",
+			"required": "Dette felt skal udfyldes.",
+			"range": "Det øvre beløb skal være større end beløbet.",
+			"website": "Denne adresse er ikke et websted (https://…).",
+			"postcode": "Et dansk postnummer har 4 cifre (for eksempel 8000).",
+			"invalid": "Værdien er ikke gyldig."
+		}
+	},
+	"Gdpr": {
+		"about": "Om siden for",
+		"rpps": "Sidens nummer",
+		"rppsHint": "Slutningen af sidens adresse, for eksempel eksempel-apotek-ap3, eller hele adressen.",
+		"pending": "Vent lidt",
+		"errors": {
+			"tooMany": "For mange anmodninger fra denne forbindelse. Prøv igen om en time.",
+			"notFound": "Ingen side har dette nummer.",
+			"claimed": "Denne side administreres af apoteket: kun apoteket kan fjerne den, fra sit område.",
+			"invalid": "Kontrollér formularen: et felt mangler eller er for langt.",
+			"generic": "Noget gik galt. Prøv igen om lidt."
+		},
+		"report": {
+			"metaTitle": "Meld en fejl · Apercura",
+			"title": "Meld en fejl",
+			"lead": "Fortæl os, hvad der er forkert på denne side. Beskeden krypteres og læses kun af Apercuras team.",
+			"doneTitle": "Tak, meldingen er modtaget",
+			"doneBody": "Vi kontrollerer den. Oplysninger fra Lægemiddelstyrelsens liste rettes ved kilden; vi vender tilbage, hvis du har oplyst en adresse.",
+			"kind": "Hvad er forkert?",
+			"kinds": {
+				"wrong_info": "Forkert oplysning (adresse, telefon, navn)",
+				"retired": "Apoteket er lukket",
+				"deceased": "Apoteket findes ikke længere",
+				"impersonation": "Nogen bruger denne side i apotekets navn"
+			},
+			"message": "Detaljer",
+			"messageHint": "Hvad der er forkert, og hvad der er rigtigt, hvis du ved det.",
+			"contact": "Din e-mailadresse (valgfrit)",
+			"contactHint": "Kun for at kunne svare dig.",
+			"privacy": "Skriv ingen helbredsoplysninger.",
+			"submit": "Send meldingen"
+		},
+		"removal": {
+			"metaTitle": "Bed om at få en side fjernet · Apercura",
+			"title": "Bed om at få denne side fjernet",
+			"lead": "Efter databeskyttelsesforordningens artikel 21 kan du gøre indsigelse mod, at en side om dig offentliggøres. Den skjules, så snart vi modtager anmodningen, og slettes efter en enkel kontrol.",
+			"doneTitle": "Siden er skjult",
+			"doneBody": "Den vises, indekseres og står ikke længere på lister. Vi kontrollerer anmodningen og svarer via e-mail inden for højst en måned. Når den er bekræftet, slettes siden for altid og kommer ikke tilbage med nye udgaver af listen.",
+			"contact": "Din e-mailadresse",
+			"contactHint": "For at bekræfte anmodningen med dig. Den krypteres og bruges ikke til andet.",
+			"message": "Besked (valgfrit)",
+			"messageHint": "Alt, der hjælper os med at kontrollere anmodningen.",
+			"confirm": "Siden handler om mig eller det apotek, jeg handler på vegne af",
+			"privacy": "En slettet side kommer ikke tilbage ved næste import af listen.",
+			"submit": "Skjul og fjern siden",
+			"claimedTitle": "Denne side administreres af apoteket",
+			"claimedBody": "Kun indehaveren kan fjerne den, fra sideredigeringen i sit område: siden forsvinder så med det samme og kommer ikke tilbage med nye udgaver af listen.",
+			"claimedLink": "Fjern vores side fra apotekets område",
+			"alreadyTitle": "En anmodning om fjernelse kontrolleres",
+			"alreadyBody": "Siden er allerede skjult."
+		},
+		"contact": {
+			"metaTitle": "Det er vores apotek · Apercura",
+			"title": "Det er vores apotek",
+			"lead": "Kan I ikke overtage apotekets side med et dokument? Efterlad jeres kontaktoplysninger: en person fra Apercuras team vender tilbage for at kontrollere, at I handler på apotekets vegne, og hjælper jer.",
+			"patientsTitle": "Denne formular er kun for apoteket på denne side",
+			"patientsBody": "Den er ikke til at bestille tid eller kontakte apoteket: brug kontaktoplysningerne på siden til det.",
+			"claimFirst": "Med et dokument, der viser, at I handler på apotekets vegne, går overtagelsen hurtigere:",
+			"claimFirstLink": "overtag denne side",
+			"rpps": "Sidens nummer",
+			"rppsHint": "Nummeret på den side, du kom fra. Det kan ikke ændres.",
+			"name": "Dit fulde navn",
+			"email": "Din e-mailadresse på arbejdet",
+			"emailHint": "For at kunne svare dig. Vi sender også en kvittering.",
+			"phone": "Dit telefonnummer (valgfrit)",
+			"phoneHint": "Hvis du hellere vil ringes op.",
+			"message": "Din besked",
+			"messageHint": "Fortæl os, hvorfor overtagelse online ikke virker for jer.",
+			"privacy": "Oplysningerne og beskeden krypteres, læses kun af Apercuras team for at svare dig og slettes 12 måneder efter den sidste kontakt. Skriv ingen helbredsoplysninger.",
+			"submit": "Send henvendelsen",
+			"doneTitle": "Henvendelsen er modtaget",
+			"doneBody": [
+				"En person fra Apercuras team vender tilbage via e-mail eller telefon for at kontrollere, at I handler på apotekets vegne, og hjælper jer derefter med at overtage siden.",
+				"En kvittering er netop sendt til den adresse, du oplyste."
+			],
+			"claimedTitle": "Denne side administreres allerede af apoteket",
+			"claimedBody": "Indehaveren er kontrolleret. Hvis det er jeres side, og I ikke længere har adgang til den, så åbn en overtagelse: teamet gennemgår den.",
+			"claimedLink": "Overtag denne side",
+			"withheldTitle": "Denne side er skjult",
+			"withheldBody": "En anmodning om fjernelse kontrolleres.",
+			"errors": {
+				"proof": "Robotkontrollen blev ikke gennemført. Prøv igen om lidt.",
+				"claimed": "Denne side administreres allerede af apoteket: åbn en overtagelse."
+			}
+		}
+	},
+	"Stats": {
+		"metaTitle": "Statistik · Apotekets område · Apercura",
+		"title": "Statistik",
+		"lead": "Visninger af siden for {name}, dens onlinebookinger, og hvad den stadig mangler.",
+		"summaryHeading": "Kort fortalt",
+		"summary": {
+			"views": "Visninger, seneste 30 dage",
+			"bookings": "Onlinebookinger, seneste 12 uger",
+			"completion": "Siden komplet"
+		},
+		"dailyHeading": "Visninger pr. dag",
+		"noViews": "Ingen visninger talt de seneste 30 dage. Visninger tælles fra det øjeblik, siden overtages.",
+		"chartTitle": "Visninger pr. dag, seneste 30 dage",
+		"chartSummary": "{total, plural, one {# visning} other {# visninger}} på 30 dage; flest: {max} den {day}.",
+		"dailyTableToggle": "Se tallene dag for dag",
+		"dailyCaption": "Visninger pr. dag",
+		"columns": {
+			"day": "Dag",
+			"views": "Visninger",
+			"week": "Uge",
+			"bookings": "Onlinebookinger"
+		},
+		"weeklyHeading": "Pr. uge",
+		"weeklyCaption": "Visninger og onlinebookinger pr. uge",
+		"weekOf": "Ugen, der begynder {date}",
+		"bookingsNote": "Tider, som borgere bookede online den uge, uanset om besøgene har fundet sted, er flyttet eller aflyst siden.",
+		"checklistHeading": "Hvad siden mangler",
+		"checklistLead": "{done} af {total}: siden er {score} % komplet. En komplet side hjælper borgerne med at vide, om de kan komme.",
+		"checklist": {
+			"published": "Siden offentliggjort",
+			"photo": "Billede",
+			"bio": "Præsentation",
+			"languages": "Sprog",
+			"fees": "Priser",
+			"paymentMethods": "Betalingsmåder, der accepteres",
+			"accessibility": "Stedets tilgængelighed",
+			"hours": "Åbningstider i kalenderen",
+			"booking": "Onlinebooking åben"
+		},
+		"done": "Færdig",
+		"todo": "Mangler",
+		"fix": {
+			"editor": "Supplér",
+			"agenda": "Indstil kalenderen",
+			"askOwner": "Angives af apotekets ejer"
+		},
+		"privacyHeading": "Sådan tælles det",
+		"privacy": {
+			"counted": "En visning tælles, når siden vises i en browser, uden cookies eller identifikatorer: ingen IP-adresse, ingen browser og ingen besøgende registreres, kun en sum pr. dag.",
+			"excluded": "Robotter og linkforhåndsvisninger tælles ikke, en besøgende tælles højst én gang hver halve time, og browsere, der beder om ikke at blive sporet, tælles slet ikke: tallene viser en størrelsesorden.",
+			"kept": "Dagssummerne gemmes i {months} måneder og slettes derefter."
+		},
+		"shareLink": "Gør siden kendt: delepakken",
+		"countedSince": "Talt siden {date}, den dag jeres overtagelse blev bekræftet: visninger fra før vises ikke for jer."
+	},
+	"Share": {
+		"metaTitle": "Del vores side · Apotekets område · Apercura",
+		"title": "Del vores side",
+		"lead": "Linket til siden for {name}, dens QR-kode, en plakat til butikken og et mærke til jeres websted.",
+		"removedTitle": "Jeres side er fjernet",
+		"removedBody": "Den er ikke længere offentliggjort: linket og QR-koden fører til en side, der mangler. Hvis I gendanner den, kommer den tilbage ved næste import af listen.",
+		"unpublishedTitle": "Jeres side er ikke offentliggjort endnu",
+		"unpublishedBody": "Linket fører til listens side, uden det, I har tilføjet. Offentliggør den, så borgere og delinger viser jeres version.",
+		"unpublishedLink": "Offentliggør fra sideredigeringen",
+		"linkHeading": "Linket til siden",
+		"linkLead": "Til jeres e-mailsignatur, jeres websted eller en besked til jeres kunder.",
+		"linkLabel": "Sidens adresse",
+		"copy": "Kopiér",
+		"copied": "Kopieret til udklipsholderen.",
+		"copyFailed": "Kopieringen mislykkedes: markér teksten, og kopiér den manuelt.",
+		"qrHeading": "QR-koden",
+		"qrLead": "Kunderne scanner den med mobilkameraet for at åbne siden. Filer klar til udskrift, sort på hvidt.",
+		"qrLabel": "QR-kode til {url}",
+		"downloadSvg": "Download som SVG",
+		"downloadPng": "Download som PNG",
+		"qrHint": "Behold den hvide margen omkring koden ({margin} moduler), og udskriv den mindst 2 cm bred.",
+		"badgeHeading": "Mærket til jeres websted",
+		"badgeLead": "Et link »Find os på Apercura« til at indsætte på jeres websted. Et billede og et link, intet andet: intet script, ingen cookies, ingen sporing af besøgende.",
+		"badgePreview": "Forhåndsvisning",
+		"badgeLabel": "Mærkets HTML-kode",
+		"badgeHint": "Indsæt den på den side på jeres websted, hvor mærket skal vises.",
+		"posterHeading": "Plakaten til butikken",
+		"posterLead": "En side til udskrift med apotekets navn og QR-koden. Den åbnes i en forhåndsvisning; udskriv den fra browseren.",
+		"poster": {
+			"a4": "Plakat i A4",
+			"a5": "Plakat i A5",
+			"metaTitle": "Plakat til udskrift · Apotekets område · Apercura",
+			"title": "Plakat til udskrift",
+			"lead": "Kontrollér forhåndsvisningen, og udskriv derefter. Plakaten er på fransk, sproget hos de borgere, der skal læse den.",
+			"formatsLabel": "Plakatens størrelse",
+			"print": "Udskriv plakaten",
+			"back": "Tilbage til delepakken",
+			"printHint": "Vælg plakatens papirstørrelse og skala 100 % i udskriftsdialogen, uden sidehoved og sidefod.",
+			"sheetLabel": "Forhåndsvisning af plakaten"
+		},
+		"badge": {
+			"lead": "Find os på"
+		}
+	},
+	"Astryx": {
+		"button": {
+			"loading": "Indlæser"
+		},
+		"calendar": {
+			"dayInRange": "{date}, i intervallet",
+			"dayRangeEnd": "{date}, intervallets slutning",
+			"dayRangeStart": "{date}, intervallets begyndelse",
+			"dayRangeStartAndEnd": "{date}, intervallets begyndelse og slutning",
+			"daySelected": "{date}, valgt",
+			"nextMonth": "Næste måned",
+			"previousMonth": "Forrige måned",
+			"rangeClearedAnnounce": "Startdatoen {date} er ryddet. Vælg en startdato.",
+			"rangeCompleteAnnounce": "Valgt interval: {start} til {end}.",
+			"rangeStartAnnounce": "Startdato {date}. Vælg en slutdato."
+		},
+		"contextMenu": {
+			"label": "Genvejsmenu"
+		},
+		"dateInput": {
+			"calendarDescription": "Datoerne følger {calendar}",
+			"chooseMonthYear": "{monthYear}, vælg måned og år",
+			"clear": "Ryd {label}",
+			"closeCalendar": "Luk kalenderen",
+			"dialogLabel": "Vælg dato",
+			"doneChoosingMonth": "Færdig",
+			"formatHint": "f.eks. {example}",
+			"invalidDate": "Ugyldig dato",
+			"monthWheel": "Måned",
+			"nonexistentDate": "{named, select, yes {Angiv en dato, der findes ({calendar})} other {Angiv en dato, der findes}}",
+			"openCalendar": "Åbn kalenderen",
+			"outOfRangeDate": "{bounds, select, both {Angiv en dato fra {min} til {max}} min {Angiv en dato fra og med {min}} max {Angiv en dato til og med {max}} other {Angiv en ledig dato}}",
+			"placeholder": "Vælg en dato",
+			"resetPicking": "Nulstil",
+			"savePicking": "Gem",
+			"toggleCalendarClose": "Luk kalenderen",
+			"yearWheel": "År"
+		},
+		"dateTimeInput": {
+			"hourWheel": "Time",
+			"meridiemAM": "AM",
+			"meridiemPM": "PM",
+			"meridiemWheel": "AM/PM",
+			"minuteWheel": "Minut",
+			"secondWheel": "Sekund",
+			"timeHint12h": "f.eks. 2:30 PM",
+			"timeHint24h": "f.eks. 14:30"
+		},
+		"dropdownMenu": {
+			"back": "Tilbage",
+			"backTo": "Tilbage til {parent}",
+			"label": "Menu"
+		},
+		"field": {
+			"errorFallback": "Ugyldig værdi",
+			"labelTooltip": "Om {label}",
+			"optional": "Valgfrit",
+			"required": "Skal udfyldes"
+		},
+		"infoTip": {
+			"label": "Flere oplysninger"
+		},
+		"input": {
+			"readOnly": "Skrivebeskyttet",
+			"statusButton": {
+				"error": "Om fejlen",
+				"success": "Om bekræftelsen",
+				"warning": "Om advarslen"
+			}
+		},
+		"inputClearButton": {
+			"tooltip": "Ryd"
+		},
+		"kbd": {
+			"key": {
+				"alt": "Alt",
+				"altShort": "Alt",
+				"backspace": "Tilbage",
+				"command": "Command",
+				"control": "Control",
+				"controlShort": "Ctrl",
+				"down": "Pil ned",
+				"enter": "Enter",
+				"escape": "Escape",
+				"escapeShort": "Esc",
+				"left": "Pil venstre",
+				"plus": "Plus",
+				"right": "Pil højre",
+				"shift": "Skift",
+				"shiftShort": "Skift",
+				"tab": "Tab",
+				"up": "Pil op",
+				"windowsShort": "Win"
+			},
+			"shortcut": "{shortcut} + {key}"
+		},
+		"keyboardHint": {
+			"toNavigate": "for at navigere"
+		},
+		"link": {
+			"newTab": "(åbner i en ny fane)"
+		},
+		"popover": {
+			"close": "Luk boksen"
+		},
+		"selector": {
+			"clearLabel": "Ryd {label}",
+			"empty": "Ingen valgmuligheder",
+			"emptySearchResults": "Ingen resultater",
+			"placeholder": "Vælg…",
+			"resultCount": "{count, number} {count, plural, one {resultat} other {resultater}}",
+			"searchOptions": "Søg blandt valgmulighederne",
+			"searchPlaceholder": "Søg…"
+		},
+		"spinner": {
+			"loading": "Indlæser"
+		},
+		"switch": {
+			"loading": "Indlæser"
+		},
+		"table": {
+			"label": "Tabel",
+			"noData": "Ingen data"
+		},
+		"tabList": {
+			"label": "Faner"
+		},
+		"textArea": {
+			"charactersOverLimit": "{count, number} {count, plural, one {tegn} other {tegn}} over grænsen",
+			"charactersRemaining": "{count, number} {count, plural, one {tegn} other {tegn}} tilbage",
+			"counter": "{count, number}/{limit, number}"
+		},
+		"textInput": {
+			"clearLabel": "Ryd {label}"
+		},
+		"timeInput": {
+			"clearLabel": "Ryd {label}",
+			"invalidTime": "Ugyldigt tidspunkt",
+			"openPicker": "Åbn {label}",
+			"placeholder": "Vælg et tidspunkt"
+		},
+		"toast": {
+			"dismiss": "Luk meddelelsen",
+			"viewport": "Meddelelser"
+		},
+		"token": {
+			"remove": "Fjern {label}"
+		},
+		"typeahead": {
+			"clearSelection": "Ryd valget",
+			"emptySearchResults": "Ingen resultater",
+			"loading": "Indlæser",
+			"resultCount": "{count, number} {count, plural, one {resultat} other {resultater}}",
+			"searchPlaceholder": "Søg…",
+			"searchResults": "Søgeresultater",
+			"selectionCleared": "{label} er ryddet"
+		}
+	},
+	"LegalNoticeDk": {
+		"metaTitle": "Juridisk information (Danmark) · Apercura",
+		"metaDescription": "Juridisk information om Apercuras danske sider: tjenesteyderen, dens adresse, e-mail, CVR-nummer og momsnummer (e-handelslovens § 7).",
+		"title": "Juridisk information",
+		"lead": "Hvem der står bag Apercuras danske sider (apercura.org/dk): de oplysninger, som e-handelslovens § 7 kræver, at en udbyder af en informationssamfundstjeneste giver.",
+		"sections": {
+			"provider": {
+				"heading": "Tjenesteyder (e-handelslovens § 7)",
+				"body": [
+					"Apercuras danske sider udbydes af enheden nedenfor: dens navn, dens geografiske adresse, dens e-mailadresse og, hvor de gælder, dens CVR-nummer og dens momsnummer. Den driver oversigten og står inde for dens indhold.",
+					"Tjenesteyderen er etableret i en anden stat i Det Europæiske Økonomiske Samarbejdsområde: dens tjeneste følger reglerne i den stat inden for e-handelsdirektivets koordinerede område, og denne side giver også de oplysninger, som dansk ret kræver. Der kræves ingen tilladelse for at drive en oversigt, så der nævnes ingen tilladelsesmyndighed."
+				]
+			},
+			"service": {
+				"heading": "Tjenesten",
+				"body": [
+					"En gratis oversigt over Danmarks apoteker og deres filialer, fra Lægemiddelstyrelsens liste over receptekspederende enheder, uden reklamer, med et område, hvor et apotek kan supplere sin egen side. Siderne handler om apoteker, aldrig om de farmaceuter eller andre ansatte, der arbejder der. Der bookes ingen tider, og der sælges ingen lægemidler gennem Apercura."
+				]
+			},
+			"marketing": {
+				"heading": "Saglige sider",
+				"body": [
+					"Siderne er ikke reklame: de viser oplysninger fra en offentlig liste (navn, adresse, type apotek, nummer) i en neutral rækkefølge, uden bedømmelser, anmeldelser, reklamer eller betalt placering, i overensstemmelse med markedsføringsloven. Intet lægemiddel nævnes eller fremhæves, så lægemiddellovens regler om reklame for lægemidler bringes aldrig i spil. Et apotek, der supplerer sin side, er bundet af de samme regler."
+				]
+			},
+			"editor": {
+				"heading": "Ansvarlig for indholdet",
+				"body": [
+					"Personen nedenfor er ansvarlig for det, tjenesteyderen offentliggør. Oplysninger, som et apotek selv tilføjer på sin side, er apotekets eget ansvar; som vært for oplysninger fra sine brugere hæfter tjenesteyderen kun for dem på de betingelser, der følger af forordningen om digitale tjenester (forordning (EU) 2022/2065, artikel 6)."
+				]
+			},
+			"liability": {
+				"heading": "Sidernes indhold",
+				"body": [
+					"Oversigten bygger på en offentlig liste (Lægemiddelstyrelsens liste over receptekspederende enheder), placeret i GeoNames’ kommuner og postnumre. Den kan være ufuldstændig eller forældet: kontrollér oplysningerne med apoteket, før du tager derhen. Hver side fortæller, hvordan man melder en fejl."
+				]
+			},
+			"ip": {
+				"heading": "Kode og data",
+				"body": [
+					"Apercuras kildekode er offentliggjort under AGPL-3.0-licensen. Lægemiddelstyrelsens liste genbruges med Lægemiddelstyrelsens tilladelse til at anvende og citere indhold, når styrelsen udtrykkeligt angives som kilde (»Kilde: Lægemiddelstyrelsen«); GeoNames’ stednavne under Creative Commons Navngivelse 4.0 (CC BY 4.0). Styrelsens logo bruges aldrig. Datasiden viser hver kilde med dens kildeangivelse."
+				]
+			},
+			"review": {
+				"heading": "Tekstens status",
+				"body": [
+					"Denne tekst er et udkast, skrevet før den juridiske enhed blev oprettet. Den gennemgås af en advokat med beskikkelse i Danmark, før de danske sider annonceres."
+				]
+			}
+		},
+		"fields": {
+			"name": "Navn",
+			"legalForm": "Selskabsform",
+			"registration": "CVR-nummer",
+			"address": "Adresse",
+			"phone": "Telefon",
+			"email": "E-mailadresse",
+			"vatId": "Momsnummer",
+			"editor": "Ansvarlig for indholdet"
+		},
+		"dataLink": "Data og kilder"
+	},
+	"PrivacyDk": {
+		"metaTitle": "Privatliv (Danmark) · Apercura",
+		"metaDescription": "Hvilke oplysninger Apercuras danske sider behandler, hvorfra, hvorfor og hvor længe, og dine rettigheder, herunder retten til indsigelse (databeskyttelsesforordningens artikel 13, 14 og 21).",
+		"title": "Privatliv",
+		"lead": "Hvilke oplysninger Apercuras danske sider behandler, hvor de kommer fra, hvorfor, hvor længe og af hvem, og hvordan du bruger dine rettigheder efter databeskyttelsesforordningen og databeskyttelsesloven.",
+		"sections": {
+			"controller": {
+				"heading": "Hvem er ansvarlig",
+				"body": [
+					"Den tjenesteyder, der er nævnt i den juridiske information, er dataansvarlig for oversigten, for apotekernes konti, for overtagelser og for de henvendelser, der sendes via webstedet."
+				]
+			},
+			"directory": {
+				"heading": "Oversigten: oplysninger om apoteker",
+				"body": [
+					"Oplysninger: for et apotek eller en filial dets navn, dets gadeadresse, postnummer og postdistrikt, dets type (apotek eller filial) og dets nummer på Lægemiddelstyrelsens liste, sådan som listen offentliggør dem; postnummerets punkt i GeoNames. Et apotek, der overtager sin side, kan tilføje en præsentation, sprog, et billede og åbningstider.",
+					"Læses og gemmes aldrig: navnet på den farmaceut, der har apoteksbevillingen, og som listen ikke oplyser. Listen offentliggør hverken telefonnumre eller e-mailadresser.",
+					"Identifikator: en side ender med apotekets nummer på listen og en filials nummer efter det; aldrig en persons nummer.",
+					"Formål: at lade offentligheden finde et apotek, hvor det ligger, og hvad det er. Retsgrundlag: legitime interesser (databeskyttelsesforordningens artikel 6, stk. 1, litra f), afvejet nedenfor.",
+					"Opbevaring: så længe listen nævner apoteket. En side forsvinder, når listen ikke længere nævner apoteket; en side, der er fjernet efter en indsigelse, offentliggøres aldrig igen.",
+					"Oplysning: oplysningerne kommer ikke fra apotekerne selv (databeskyttelsesforordningens artikel 14). At skrive til hvert af dem ville kræve en uforholdsmæssig stor indsats (artikel 14, stk. 5, litra b); denne politik, datasiden og en meddelelse på hver side gør oplysningerne offentlige."
+				]
+			},
+			"people": {
+				"heading": "Apoteker, ikke personer",
+				"body": [
+					"En dansk side er et apotek eller en filial, aldrig en persons profil: listen nævner apoteket, aldrig den farmaceut, der har dets bevilling. Et apoteks navn kan alligevel indeholde en persons navn, og en apoteksbevilling har en person som indehaver; den slags oplysninger er så personoplysninger om den person. Enhver, som de vedrører, kan gøre indsigelse, og siden fjernes.",
+					"Der indsamles intet andet om nogen person: intet autorisations-ID, intet CPR-nummer, ingen privatadresse, ingen e-mail, ingen bedømmelser og ingen anmeldelser. Oversigten behandler ingen oplysninger om borgere og ingen helbredsoplysninger."
+				]
+			},
+			"sources": {
+				"heading": "Kilder",
+				"body": [
+					"Apotekerne og deres filialer kommer fra Lægemiddelstyrelsens liste over receptekspederende enheder, som genbruges med styrelsens tilladelse til at anvende og citere indhold, når styrelsen udtrykkeligt angives som kilde; regioner, kommuner, byer og postnumre fra GeoNames, under Creative Commons Navngivelse 4.0 (CC BY 4.0). Hver kilde angives:"
+				]
+			},
+			"balancing": {
+				"heading": "Afvejning af legitime interesser",
+				"body": [
+					"Formål: borgere har brug for at vide, hvilke apoteker der findes hvor, et behov, som Lægemiddelstyrelsen allerede imødekommer ved at offentliggøre denne liste.",
+					"Nødvendighed: kun apotekets oplysninger fra listen vises, oplysninger, som styrelsen under alle omstændigheder offentliggør, og færre af dem: ingen farmaceut nævnes, intet autorisations-ID, intet om privatlivet, ingen bedømmelser, ingen anmeldelser.",
+					"Afvejning: en faglig sammenhæng, saglige oplysninger, en neutral rækkefølge, ingen reklamer, et minimum af listens felter, en indsigelse, der straks skjuler en side og forhindrer, at den kommer tilbage, rettelser ved kilden og sider, der følger hver ny udgave af listen. Et apotek, som styrelsen nævner, forventer at blive fundet i en oversigt, der gentager disse oplysninger. Når disse punkter vejes, går borgernes interesser forud, og enhver, som en side vedrører, kan gøre indsigelse uden at begrunde det."
+				]
+			},
+			"accounts": {
+				"heading": "Konti og overtagelser",
+				"body": [
+					"Oplysninger: e-mailadresse, navn, adgangskode (gemt som hash), anden godkendelsesfaktor, de dokumenter, der sendes for at overtage en side (bevis for, at den, der overtager, driver apoteket eller handler på dets vegne), og teammedlemmer.",
+					"Formål: at administrere kontoen og kontrollere, at en side overtages af det rigtige apotek. Retsgrundlag: opfyldelse af vilkårene for brug (artikel 6, stk. 1, litra b) og de legitime interesser i at sikre tjenesten (artikel 6, stk. 1, litra f).",
+					"Opbevaring: kontoen gemmes, indtil den slettes; dokumentation, krypteret, slettes 30 dage efter afgørelsen."
+				]
+			},
+			"requests": {
+				"heading": "Fejlmeldinger, indsigelser og kontakthenvendelser",
+				"body": [
+					"Oplysninger: beskeden, kontaktadressen, når en sådan er oplyst, og den pågældende side; for en henvendelse »Det er vores apotek« også navn og telefonnummer. Fritekst krypteres.",
+					"Formål: at rette fejl, gennemføre indsigelser og hjælpe et apotek, der ikke kan overtage sin side online. Retsgrundlag: legitime interesser (artikel 6, stk. 1, litra f) og retten til indsigelse (artikel 21).",
+					"Opbevaring: en fejlmelding slettes 6 måneder efter, at den er lukket, en afvist indsigelse et år efter afgørelsen, en kontakthenvendelse 12 måneder efter den sidste kontakt. Når en indsigelse er bekræftet, eller indehaveren af en overtaget side fjerner den, slettes siden og oplysningerne om den med det samme, indsigelsen inklusive; der gemmes kun en registrering af fjernelsen (sidens identifikator, landet, begrundelsen, hvem der registrerede den, og hvornår), så den aldrig offentliggøres igen."
+				]
+			},
+			"technical": {
+				"heading": "Tekniske oplysninger og cookies",
+				"body": [
+					"Der sættes kun cookies, der er strengt nødvendige for tjenesten: sessionen for apoteker, der er logget ind. Ingen cookies til reklame eller trafikmåling, ingen sporing og ingen pixels fra tredjeparter: cookiebekendtgørelsen kræver intet samtykke til cookies, der er strengt nødvendige for en tjeneste, som brugeren beder om. Din enhed gemmer også det lyse eller mørke udseende, du vælger, hvis du vælger et; det sendes aldrig til webstedet.",
+					"For at begrænse misbrug omdannes IP-adresser med en nøglebaseret funktion, før de tælles, og de gemmes aldrig som sådan; sessioner registrerer en afkortet IP-adresse. Visninger af overtagne sider tælles uden cookie eller identifikator, og kun sidens indehaver ser dem."
+				]
+			},
+			"audience": {
+				"heading": "Trafikmåling",
+				"body": [
+					"For at forstå, hvordan webstedet bruges, og forbedre det, måles besøg med Umami, software med åben kildekode, som udgiveren driver på sin egen server: ingen tredjepart modtager oplysningerne, og din browser taler kun med dette websted. Det, der måles: den besøgte side uden forespørgselsparametre (det, du søger efter, sendes aldrig), det websted, du kom fra (kun domænet), skærmstørrelsen og browserens sprog samt nogle få hændelser: en sendt søgning (kun om en type sted og et sted var angivet), den slags forslag, der blev valgt, et klik på en ring-knap, et skift af land, en side, der ikke blev fundet.",
+					"Det, der aldrig måles: apotekernes område, kontosider og alt, der kunne identificere en borger. Der sættes ingen cookie, og intet gemmes på din enhed. Din IP-adresse afkortes (den sidste del fjernes), før den forlader webstedets server, bruges kun til at anslå land og by og til at skelne besøg inden for samme måned og gemmes aldrig. Resultaterne er samlede statistikker: de kombineres aldrig med andre oplysninger, bruges aldrig til at følge nogen fra et websted til et andet og deles aldrig.",
+					"Denne måling er udformet, så den ikke kræver samtykke: den foretages af udgiveren alene, er strengt begrænset til at frembringe statistik over trafikken, uden cookie, uden noget gemt på din enhed og uden sporing fra et websted til et andet. Retsgrundlag: udgiverens legitime interesse i at vide, hvordan tjenesten bruges. Opbevaring: 25 måneder, hvorefter oplysningerne slettes.",
+					"For at fravælge det skal du slå Global Privacy Control eller Do Not Track til i din browser: så sendes der slet intet. Du kan også når som helst gøre indsigelse ved at skrive til kontaktadressen på denne side."
+				]
+			},
+			"recipients": {
+				"heading": "Modtagere og databehandlere",
+				"body": [
+					"Oplysningerne hverken sælges eller udlejes og bruges aldrig til reklame. Kun tjenesteyderens team og databehandlerne nedenfor modtager dem, hver for sin del, under en aftale, der opfylder databeskyttelsesforordningens artikel 28. Oplysningerne hostes i Det Europæiske Økonomiske Samarbejdsområde. Kort indlæses fra en kortserver, som modtager den besøgendes IP-adresse som ethvert websted."
+				]
+			},
+			"transfers": {
+				"heading": "Overførsler uden for Det Europæiske Økonomiske Samarbejdsområde",
+				"body": [
+					"Oplysninger overføres kun uden for Det Europæiske Økonomiske Samarbejdsområde med de garantier, som databeskyttelsesforordningens kapitel V kræver (en afgørelse om tilstrækkeligt beskyttelsesniveau eller standardkontraktbestemmelser). Enhver ændring af databehandler oplyses her, før den træder i kraft."
+				]
+			},
+			"automated": {
+				"heading": "Automatiske afgørelser",
+				"body": [
+					"Ingen afgørelse om dig træffes alene ved automatisk behandling. En overtagelse afgøres af en person, som læser dens dokumenter."
+				]
+			},
+			"rights": {
+				"heading": "Dine rettigheder",
+				"body": [
+					"Du kan bede om indsigt i dine oplysninger, om at få dem rettet eller slettet, om at begrænse behandlingen, om at modtage dem i et overførbart format og gøre indsigelse mod behandlingen. Skriv til adressen nedenfor; du får svar inden for en måned.",
+					"Du kan også klage til Datatilsynet, Danmarks tilsynsmyndighed (databeskyttelsesforordningens artikel 77), eller til tilsynsmyndigheden i det land, hvor du bor eller arbejder. Datatilsynets afgørelser kan indbringes for domstolene."
+				]
+			},
+			"objection": {
+				"heading": "Indsigelse mod en side (databeskyttelsesforordningens artikel 21)",
+				"body": [
+					"Enhver, som en side vedrører, kan til enhver tid gøre indsigelse mod dens offentliggørelse uden at begrunde det. Er siden ikke overtaget, er en formular nok: siden skjules, så snart anmodningen kommer, slettes efter en enkel kontrol, og nye udgaver af listen offentliggør den aldrig igen. Er den overtaget, fjerner indehaveren den fra sit område."
+				]
+			},
+			"changes": {
+				"heading": "Ændringer af denne politik",
+				"body": [
+					"Denne politik er et udkast. Den gennemgås af en advokat med beskikkelse i Danmark og af databeskyttelsesrådgiveren; hver version dateres."
+				]
+			}
+		},
+		"fields": {
+			"controller": "Dataansvarlig",
+			"address": "Adresse",
+			"email": "Kontakt for henvendelser",
+			"dpo": "Databeskyttelsesrådgiver",
+			"effectiveDate": "Gældende fra",
+			"hostingProvider": "Hostingudbyder (databehandler)",
+			"smtp": "Afsendelse af e-mail (databehandler)",
+			"authority": "Tilsynsmyndighed"
+		},
+		"objectLink": "Sådan gør du indsigelse mod en side",
+		"authorityLink": "Datatilsynet",
+		"authorityAddress": "Datatilsynet, Carl Jacobsens Vej 35, 2500 Valby, 33 19 32 00"
+	},
+	"TermsDk": {
+		"metaTitle": "Vilkår for brug (Danmark) · Apercura",
+		"metaDescription": "Vilkår for brug af Apercuras danske sider: en gratis, saglig oversigt over apoteker og deres filialer fra Lægemiddelstyrelsens liste, uden booking.",
+		"title": "Vilkår for brug",
+		"lead": "Reglerne for brug af Apercuras danske sider, for offentligheden og for apotekerne.",
+		"sections": {
+			"service": {
+				"heading": "Tjenesten",
+				"body": [
+					"Apercura viser gratis apotekerne og filialerne på Lægemiddelstyrelsens liste over receptekspederende enheder. Den viser apoteker, ikke de farmaceuter eller andre ansatte, der arbejder der. Den er kun en oversigt: der bookes ingen tider, og der sælges ingen lægemidler gennem Apercura. Den drives af den tjenesteyder, der er nævnt i den juridiske information.",
+					"Det kræver ingen konto at bruge oversigten. At bruge webstedet betyder at acceptere disse vilkår."
+				]
+			},
+			"content": {
+				"heading": "Hvad siderne indeholder",
+				"body": [
+					"Siderne viser saglige oplysninger fra en offentlig liste, sådan som den offentliggør dem, i en neutral rækkefølge, uden bedømmelser, anmeldelser, reklamer eller betalt placering, og nævner intet lægemiddel.",
+					"Oplysningerne kan være ufuldstændige eller forældede: kontrollér dem med apoteket, før du tager derhen. Hver side fortæller, hvordan man melder en fejl."
+				]
+			},
+			"health": {
+				"heading": "Ikke lægefaglig rådgivning",
+				"body": [
+					"Apercura giver ingen lægefaglig rådgivning og er ikke en akuttjeneste. Ring 112 ved fare for liv. Har du brug for en læge uden for din egen læges åbningstid, så ring til lægevagten (1813 i Region Hovedstaden); har du brug for medicin uden for åbningstiden, så find et vagtapotek."
+				]
+			},
+			"providers": {
+				"heading": "For apoteker",
+				"body": [
+					"Det er gratis at overtage en side. Det kræver et dokument, der viser, at den, der overtager, driver apoteket eller handler på dets vegne, og som en person kontrollerer, før siden overdrages.",
+					"Indehaveren af en side er ansvarlig for de oplysninger, han eller hun tilføjer. De skal være saglige, korrekte og opdaterede; de må ikke fremhæve et lægemiddel og ikke nævne ansatte, som ikke har givet deres samtykke."
+				]
+			},
+			"removal": {
+				"heading": "Fjernelse af en side",
+				"body": [
+					"Enhver, som en side vedrører, kan til enhver tid bede om at få den fjernet: datasiden forklarer hvordan. En overtaget side kan kun fjernes af sin indehaver."
+				]
+			},
+			"liability": {
+				"heading": "Ansvar",
+				"body": [
+					"Tjenesteyderen gør sit bedste for at holde tjenesten tilgængelig og korrekt, men kan ikke garantere det. Den er ikke ansvarlig for de oplysninger, apotekerne tilføjer på deres sider. Disse grænser præciseres ved den juridiske gennemgang."
+				]
+			},
+			"ip": {
+				"heading": "Kode og data",
+				"body": [
+					"Kildekoden er offentliggjort under AGPL-3.0-licensen. Lægemiddelstyrelsen tillader, at dens indhold anvendes og citeres, når styrelsen udtrykkeligt angives som kilde (»Kilde: Lægemiddelstyrelsen«); dens logo må ikke bruges. GeoNames’ stednavne er under CC BY 4.0, med kildeangivelse til GeoNames."
+				]
+			},
+			"law": {
+				"heading": "Lovvalg og tvister",
+				"body": [
+					"Lovvalget præciseres ved den juridiske gennemgang; de ufravigelige forbrugerbeskyttelsesregler i bopælslandet gælder altid. Opstår der en tvist, så skriv først til kontaktadressen for at finde en mindelig løsning."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Tjenesteyder",
+			"effectiveDate": "Gældende fra",
+			"contact": "Kontakt"
+		}
+	},
+	"AccessibilityDk": {
+		"metaTitle": "Tilgængelighed (Danmark) · Apercura",
+		"metaDescription": "Tilgængeligheden af Apercuras danske sider: målet WCAG 2.2 AA, hvad der er kontrolleret, hvad der mangler, og hvordan man melder et problem.",
+		"title": "Tilgængelighed",
+		"lead": "Apercura er lavet til alle, også ældre og svagtseende. Denne erklæring fortæller, hvor de danske sider står.",
+		"sections": {
+			"scope": {
+				"heading": "Omfang",
+				"body": [
+					"Webtilgængelighedsloven pålægger offentlige myndigheder at have tilgængelige websteder og en tilgængelighedserklæring, og den lov, der gennemfører den europæiske tilgængelighedslov, omfatter e-handel og de andre tjenester, den nævner, ikke en gratis oversigt. Apercura er en privat oversigt uden offentlig støtte, så denne erklæring er frivillig. Apercuras tjenesteyder sigter mod samme niveau på hver side: WCAG 2.1 niveau AA (EN 301 549) og derudover WCAG 2.2 AA."
+				]
+			},
+			"status": {
+				"heading": "Hvor webstedet står",
+				"body": [
+					"De danske sider deler kode og tests med de andre markeders sider. Webstedet opfylder delvist WCAG 2.2 AA: det bygger på en egen vurdering og automatiske tests, endnu ikke på en fuld gennemgang, som er i gang."
+				]
+			},
+			"tests": {
+				"heading": "Hvad der er kontrolleret",
+				"list": [
+					"Automatiske axe-core-kontroller (regler fra WCAG 2.0, 2.1 og 2.2, niveau A og AA) på hver sidetype, ved hver udgivelse.",
+					"Forløb kun med tastatur, med synligt fokus.",
+					"Brødtekst på mindst 18 px, klikflader på mindst 44 px, intet, der kun bygger på farve, ingen vandret rulning ved 390 px."
+				]
+			},
+			"pending": {
+				"heading": "Hvad der mangler at blive kontrolleret",
+				"list": [
+					"En manuel gennemgang med skærmlæserne VoiceOver og NVDA, på dansk.",
+					"En fuld gennemgang efter WCAG 2.2 AA af et udvalg af sider, de danske tekster inklusive."
+				]
+			},
+			"feedback": {
+				"heading": "Meld et problem",
+				"body": [
+					"Hvis en side eller en funktion er svær at bruge, så skriv til adressen nedenfor: fortæl, hvilken side og hvad der stoppede dig. Vi svarer inden for en måned og giver dig om nødvendigt oplysningerne i en anden form. Digitaliseringsstyrelsen forklarer de regler om tilgængelighed, der gælder i Danmark."
+				]
+			}
+		},
+		"fields": {
+			"contact": "Kontakt",
+			"date": "Dato for denne erklæring"
+		},
+		"authorityLink": "Webtilgængelighed, Digitaliseringsstyrelsen (digst.dk)"
+	},
+	"DataDk": {
+		"metaTitle": "Data og kilder (Danmark) · Apercura",
+		"metaDescription": "Hvor Apercuras danske sider kommer fra (Lægemiddelstyrelsen, GeoNames), på hvilke vilkår, og hvordan man retter eller fjerner en side.",
+		"title": "Data og kilder",
+		"lead": "Hver dansk side bygger på en offentlig liste. Her står, hvor oplysningerne kommer fra, på hvilke vilkår og med hvilken kildeangivelse, hvad der gemmes og hvorfor, hvornår de sidst blev opdateret, og hvordan man retter eller fjerner en side.",
+		"status": {
+			"heading": "Seneste opdatering",
+			"body": "Lægemiddelstyrelsen udgiver med nogle måneders mellemrum en ny udgave af sin liste over receptekspederende enheder, dateret på sin side; oversigten læser styrelsens side hver uge. En side ændres kun, når dens oplysninger ændres på listen.",
+			"importedAt": "Seneste import",
+			"checkedAt": "Kilderne sidst kontrolleret",
+			"listDate": "Dato for styrelsens liste",
+			"notImported": "Den danske oversigt er ikke importeret endnu på dette websted.",
+			"notImportedValue": "Ikke importeret endnu"
+		},
+		"sources": {
+			"heading": "Kilder",
+			"body": "Lægemiddelstyrelsen tillader, at indhold fra dens hjemmeside og publikationer anvendes og citeres, når styrelsen udtrykkeligt angives som kilde; GeoNames offentliggør sine stednavne under Creative Commons Navngivelse 4.0 (CC BY 4.0). Hver kildeangivelse nedenfor gengives ordret.",
+			"caption": "Datakilder for den danske oversigt",
+			"columns": {
+				"source": "Kilde",
+				"use": "Bruges til",
+				"licence": "Vilkår og kildeangivelse",
+				"frequency": "Opdateres"
+			},
+			"items": {
+				"dk-lmst-apoteker": {
+					"use": "Apoteker og deres filialer: navne, gadeadresser, postnumre, postdistrikter, typer og numre (aldrig navnet på den farmaceut, der har bevillingen)",
+					"frequency": "Med nogle måneders mellemrum, af Lægemiddelstyrelsen"
+				},
+				"dk-geonames": {
+					"use": "Regioner, de 98 kommuner og deres postnumre, som placerer hvert apotek i dets kommune, og postnumrenes punkter",
+					"frequency": "Løbende, af GeoNames’ bidragydere; læses igen, når stederne importeres"
+				},
+				"geonames": {
+					"use": "Andre navne på steder, som søgningen finder dem ved: byerne og landsbyerne i hver kommune (Hellerup, Skagen)",
+					"frequency": "Løbende, af GeoNames’ bidragydere; læses igen, når stederne importeres"
+				},
+				"map": {
+					"name": "Kortdata",
+					"publisher": "OpenStreetMaps bidragydere, kortfliser fra OpenFreeMap",
+					"use": "Kort på siderne",
+					"frequency": "Løbende"
+				}
+			},
+			"permission": "Styrelsens tilladelse, med kilden angivet",
+			"ccBy": "CC BY 4.0",
+			"odbl": "ODbL"
+		},
+		"licence": {
+			"heading": "Listens vilkår",
+			"body": [
+				"Lægemiddelstyrelsens side om ophavsret siger: »Du må gerne anvende og citere indhold fra vores hjemmeside og publikationer m.m., hvis du udtrykkeligt angiver Lægemiddelstyrelsen som kilde.«"
+			],
+			"list": [
+				"Hver side, der bygger på listen, angiver »Kilde: Lægemiddelstyrelsen«, sådan som styrelsen beder om, og det gør denne side også.",
+				"Styrelsens logo bruges aldrig: dens side om ophavsret forbeholder det styrelsen.",
+				"GeoNames’ stednavne genbruges under CC BY 4.0, med kildeangivelse til GeoNames.",
+				"Personoplysninger: ingen tilladelse til at genbruge indhold er et retsgrundlag for at behandle personoplysninger. Oversigten viser apoteker, aldrig personer: listen nævner ingen farmaceut.",
+				"Siderne gengiver listens oplysninger uden at fordreje dem og bruger aldrig styrelsens navn til at anbefale Apercura."
+			],
+			"changesHeading": "Hvad der gemmes, og hvorfor",
+			"changes": "Listen nævner hver enhed, der ekspederer recepter: apotekerne, dem, der drives under en tillægsbevilling, deres filialer og netapotekerne. Oversigten gemmer én side pr. apotek og pr. filial, med navn, gadeadresse, postnummer, postdistrikt og numre, og angiver for hver, hvad det er: et apotek eller en filial af et apotek. Den udelader netapotekerne, som ikke har en skranke, man kan gå ind til. Hvert apotek placeres i sit postnummers kommune og vises ved postnummerets punkt: listen oplyser ingen koordinater.",
+			"licenceLink": "Lægemiddelstyrelsens vilkår om ophavsret (laegemiddelstyrelsen.dk)",
+			"datasetLink": "Listen over receptekspederende enheder (laegemiddelstyrelsen.dk)"
+		},
+		"coverage": {
+			"heading": "Steder, der er dækket",
+			"body": [
+				"Der laves sider for hvert apotek og hver filial på Lægemiddelstyrelsens liste, som man kan gå ind fra gaden, i Danmark.",
+				"Ikke med: apoteksudsalg, håndkøbsudsalg og medicinudleveringssteder, som listen ikke nævner; netapoteker; praktiserende læger, tandlæger, sygehuse og andre behandlingssteder. Deres nationale register (SOR, Sundhedsvæsenets Organisationsregister) har endnu ingen åben licens, og der er sendt en anmodning om genbrug.",
+				"Færøerne og Grønland er ikke en del af det danske marked."
+			],
+			"kinds": {
+				"DK_PHARMACY": "Apoteker, under en apoteksbevilling eller en tillægsbevilling (Lægemiddelstyrelsen)",
+				"DK_PHARMACY_BRANCH": "Apoteksfilialer, som et apotek driver et andet sted under sin bevilling (Lægemiddelstyrelsen)"
+			},
+			"kindsLabel": "Importeret"
+		},
+		"identifiers": {
+			"heading": "Identifikatorer",
+			"body": [
+				"Adressen på hver side ender med en nøgle, der er bygget af apotekets numre på listen, så en side kan findes og kontrolleres ved kilden:"
+			],
+			"list": [
+				"/dk/virksomhed/eksempel-apotek-ap3: et apotek og dets nummer på Lægemiddelstyrelsens liste (3).",
+				"/dk/virksomhed/eksempel-apotek-filial-ap3f1: filial nr. 1 af apotek nr. 3.",
+				"En persons nummer (CPR, autorisations-ID) bruges aldrig."
+			]
+		},
+		"correct": {
+			"heading": "Ret en fejl",
+			"body": [
+				"Siderne gentager listen: en varig rettelse sker ved kilden, og siden følger med ved næste import.",
+				"Brug formularen til alt andet: vi kontrollerer hver melding."
+			],
+			"list": [
+				"Et apotek melder en ændring af navn eller adresse til Lægemiddelstyrelsen, som opdaterer listen i sin næste udgave."
+			],
+			"formTitle": "Meld en fejl",
+			"formBody": "Oplys sidens adresse, og hvad der er forkert."
+		},
+		"remove": {
+			"heading": "Fjern en side",
+			"body": [
+				"Enhver, som en side vedrører, kan til enhver tid gøre indsigelse mod dens offentliggørelse uden at begrunde det (databeskyttelsesforordningens artikel 21). En side, der ikke er overtaget, skjules, så snart anmodningen kommer, og slettes efter en enkel kontrol; den kommer aldrig tilbage med nye udgaver af listen. En overtaget side fjernes af sin indehaver fra sit område."
+			],
+			"formTitle": "Bed om at få en side fjernet",
+			"formBody": "Oplys sidens adresse og en e-mailadresse, hvor vi kan svare dig."
+		}
+	}
+}

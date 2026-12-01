@@ -2,6 +2,7 @@ import { isHrDerivedScheme, practitionerRoute } from "@apercura/core";
 import {
 	cyKindSlugOf,
 	deKindSlugOf,
+	dkKindSlugOf,
 	eeKindSlugOf,
 	esKindSlugOf,
 	fiKindSlugOf,
@@ -228,9 +229,9 @@ export default async function PractitionerPage({ params }: Props) {
 	const content = ownerContentOf(payload, photoUrl);
 	const professionSlug = payload.listingSlug ?? "";
 	// A Spanish centre's, German facility's, Estonian provider's, Norwegian establishment's,
-	// Cypriot, Swedish or Dutch facility's, or Croatian institution's kind has a singular label of
-	// its own ("Consultorio local", "Reha-Klinik", "Perearstikeskus", "Legekontor", "Φαρμακείο",
-	// "Öppenvårdsapotek", "Poliklinika").
+	// Cypriot, Swedish, Dutch or Danish facility's, or Croatian institution's kind has a singular
+	// label of its own ("Consultorio local", "Reha-Klinik", "Perearstikeskus", "Legekontor",
+	// "Φαρμακείο", "Öppenvårdsapotek", "Apoteksfilial", "Poliklinika").
 	const professionLabel =
 		labels.profession(
 			esKindSlugOf(payload.professionCode) ??
@@ -241,6 +242,7 @@ export default async function PractitionerPage({ params }: Props) {
 				cyKindSlugOf(payload.professionCode) ??
 				seKindSlugOf(payload.professionCode) ??
 				nlKindSlugOf(payload.professionCode) ??
+				dkKindSlugOf(payload.professionCode) ??
 				hrKindSlugOf(payload.professionCode) ??
 				professionSlugOf(payload.professionCode),
 			gender,

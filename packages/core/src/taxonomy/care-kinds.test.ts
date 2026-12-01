@@ -13,6 +13,7 @@ import { allChListingSlugs } from "./ch";
 import { allCyListingSlugs } from "./cy";
 import { allCzListingSlugs } from "./cz";
 import { allDeListingSlugs } from "./de";
+import { allDkListingSlugs } from "./dk";
 import { allEeListingSlugs } from "./ee";
 import { allEsListingSlugs } from "./es";
 import { allFiListingSlugs } from "./fi";
@@ -53,6 +54,7 @@ const LISTINGS: Record<CareMarket, Set<string>> = {
 	MT: allMtListingSlugs(),
 	NL: allNlListingSlugs(),
 	BE: allBeListingSlugs(),
+	DK: allDkListingSlugs(),
 };
 
 describe("the kinds of care shared by the markets", () => {

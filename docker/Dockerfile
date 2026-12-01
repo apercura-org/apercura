@@ -29,6 +29,7 @@
 #   docker run … apercura etl:hr [flags]     Croatian HZZO contracted doctors open data import
 #   docker run … apercura etl:nl [flags]     Dutch IGJ pharmacies and RIVM hospital locations import
 #   docker run … apercura etl:be [flags]     Belgian care facilities (Flanders) and care homes (Wallonia) import
+#   docker run … apercura etl:dk [flags]     Danish Medicines Agency pharmacies and branches import
 #   docker run … apercura scheduler          supercronic: jobs and cache warm-up every 5 minutes,
 #                                            weekly and monthly imports
 #

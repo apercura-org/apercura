@@ -77,6 +77,25 @@ export function slugifyNo(text: string): string {
 	return slugify(text.replace(/[øØđĐŧŦŋŊ]/g, (char) => NORWEGIAN_LETTERS[char] ?? char));
 }
 
+/** Danish letters, spelled out as Danish writes them without the letters. */
+const DANISH_LETTERS: Record<string, string> = {
+	æ: "ae",
+	Æ: "ae",
+	ø: "oe",
+	Ø: "oe",
+	å: "aa",
+	Å: "aa",
+};
+
+/**
+ * {@link slugify} for Danish text: `æ`, `ø` and `å` are spelled out (`Køge` -> `koege`,
+ * `Tårnby` -> `taarnby`, `Næstved` -> `naestved`), as Danish writes them without the letters
+ * (Aabenraa, Aarhus); `ø` would otherwise be lost and `å` read `a`.
+ */
+export function slugifyDa(text: string): string {
+	return slugify(text.replace(/[æÆøØåÅ]/g, (char) => DANISH_LETTERS[char] ?? char));
+}
+
 /** Greek letters in Latin ones, as ELOT 743 (ISO 843, transcription) writes them. */
 const GREEK_LETTERS: Record<string, string> = {
 	α: "a",

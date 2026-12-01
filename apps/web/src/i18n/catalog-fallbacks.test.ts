@@ -4,6 +4,7 @@ import { forMarket } from "~/lib/market-messages";
 import at from "../../messages/at.json";
 import cy from "../../messages/cy.json";
 import cz from "../../messages/cz.json";
+import da from "../../messages/da.json";
 import de from "../../messages/de.json";
 import deCH from "../../messages/de-CH.json";
 import deDE from "../../messages/de-DE.json";
@@ -81,11 +82,12 @@ const OWN_LAYERS: Readonly<Record<Exclude<Locale, "en" | "en-GB" | "en-IE" | "en
 		"nl-NL": [nl],
 		"nl-BE": [nl, nlBE],
 		"fr-BE": [fr, frBE],
+		"da-DK": [da],
 	};
 
 /** Market suffixes of the namespaces of a market's own pages (`PrivacyCz`, `DataSe`, `ImpressumAt`). */
 const LEGAL_NAMESPACE =
-	/^(?:LegalNotice|Impressum|Privacy|Terms|Accessibility|Data)(At|Gb|Cz|Es|It|De|Ch|Ee|Pl|No|Ie|Fi|Lt|Si|Cy|Lv|Se|Mt|Hr|Nl|Be)$/;
+	/^(?:LegalNotice|Impressum|Privacy|Terms|Accessibility|Data)(At|Gb|Cz|Es|It|De|Ch|Ee|Pl|No|Ie|Fi|Lt|Si|Cy|Lv|Se|Mt|Hr|Nl|Be|Dk)$/;
 
 /**
  * Parts of the catalog only some markets' pages read, by key prefix (the longest prefix wins).
@@ -153,6 +155,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"PractitionerPage.cypriotFacts": ["CY"],
 	"PractitionerPage.dutchFacts": ["NL"],
 	"PractitionerPage.belgianFacts": ["BE"],
+	"PractitionerPage.danishFacts": ["DK"],
 	"PractitionerPage.croatianFacts": ["HR"],
 	"PractitionerPage.swedishFacts": ["SE"],
 	"PractitionerPage.britishFacts": ["GB"],
@@ -173,7 +176,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"Institutional.registries.at-wien": ["AT"],
 	"Institutional.registries.at-sbg": ["AT"],
 	"Institutional.registries.at-sbg-zahn": ["AT"],
-	"Institutional.registries.geonames": ["BE", "CY", "EE", "FI", "LT", "LV", "NL", "SE"],
+	"Institutional.registries.geonames": ["BE", "CY", "DK", "EE", "FI", "LT", "LV", "NL", "SE"],
 	"Institutional.registries.be-geonames": ["BE"],
 	// Read by no locale's pages: the root page outside every market (in English and French), the
 	// development gallery (`/_ui`, not served in production), and the platform staff's screens.

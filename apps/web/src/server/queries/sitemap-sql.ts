@@ -57,6 +57,7 @@ export const SITEMAP_MARKETS = [
 	"nl",
 	"be",
 	"be-fr",
+	"dk",
 ] as const;
 export type SitemapMarket = (typeof SITEMAP_MARKETS)[number];
 
