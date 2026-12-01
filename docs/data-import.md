@@ -497,8 +497,8 @@ Some changes only reach the data through an import: a new rule that files a
 market's establishments differently, a market's first import, the places'
 other names. Nobody has a shell on the production server: it runs only
 `migrate` once per deploy, then the scheduler. So a PR does not leave
-"operator steps" any more. It appends **release tasks** to
-[`packages/etl/src/release-tasks.ts`](../packages/etl/src/release-tasks.ts),
+"operator steps" any more. It adds **release tasks**, one file each, to
+[`packages/etl/src/release-tasks/`](../packages/etl/src/release-tasks/),
 and the scheduler runs each one once, soon after the deploy that ships it:
 
 ```sh
@@ -532,7 +532,7 @@ row per attempt: task, attempt, status, command, start, end, exit code, the
 2. **Lock**: it takes the imports' advisory lock once for the whole batch. If
    another import holds it, it logs that the pending tasks wait, records
    nothing and exits 0. The next run (15 minutes later) tries again.
-3. **Each pending task, in the list's order, one at a time**, as its own
+3. **Each pending task, in order (below), one at a time**, as its own
    process (`bun /app/cli/etl.js <command> …` in the image). The command is
    the market's `ETL_<CC>_SCHEDULE_ARGS` (`ETL_SCHEDULE_ARGS` for France)
    followed by the task's flags, so an operator's narrower schedule is kept
@@ -599,13 +599,50 @@ measure, and only where the PR expected a block.
 
 A blocked task is resolved by a person, as before: read the import run named in
 the task's `detail` (`etl_runs.guards`, `stats.blockedExamples`), then approve
-it by hand, or append a new task with a new id and a bound that fits.
+it by hand, or add a new task with a new id and a bound that fits.
 
 ### Writing a task
 
+A task is a file of `packages/etl/src/release-tasks/` that default-exports it,
+named `<order>-<id>.ts`. A new task's `<order>` is the issue or PR number its id
+starts with, on four figures: `0305-305-se-reimport.ts` holds the task
+`305-se-reimport`.
+
+```ts
+import type { ReleaseTask } from "../release-tasks";
+
+export default {
+	id: "305-se-reimport",
+	command: "etl:se",
+	args: ["--force"],
+	reason: "#305: …",
+	markets: ["SE"],
+} satisfies ReleaseTask;
+```
+
+Nothing else is edited: no list, no import. Two PRs never share an issue
+number, so two PRs adding tasks at the same time never add the same file nor
+touch the same line, and never conflict. The rules are also in the
+directory's [README](../packages/etl/src/release-tasks/README.md).
+
+- **Order**: tasks run by the number of their file name, then by name. Files
+  `0001` to `0037` are the tasks of the single list the files replaced (#304),
+  numbered by their place in it; every later file is numbered by its issue, so
+  it runs after the tasks of earlier issues. Several tasks of one issue run in
+  the order of their names (`-1`, `-2`). Order among unrelated tasks hardly
+  matters: a real dependency is written with `after`.
+- **Gathering**: `packages/etl/src/release-tasks.ts` gathers the files with a
+  Bun macro (`release-task-files.ts`, imported `with { type: "macro" }`). Bun
+  runs it when it transpiles the registry, under `bun` as when
+  `docker/build-cli.ts` bundles the image's CLI, and writes the tasks into the
+  code as data: the image carries neither the directory nor a list of imports.
+  Vitest reads the same files at run time. A file out of the pattern, without a
+  default export, or whose id is not its name's, fails the tests, the CLI and
+  the image's build rather than being left out.
 - **Append only, and never rename.** The id is what the table remembers.
   Renaming a task runs it again. Editing a task that already ran changes
-  nothing. To run something again, add a task with a new id.
+  nothing. To run something again, add a task with a new id. Never renumber or
+  remove a file.
 - **Name the task's markets** whenever it only makes sense with that market's
   data. Leave `markets` out only for what every database needs (`etl:outbox`)
   or for a market's first import, which runs everywhere as the scheduled import
@@ -643,7 +680,11 @@ are neither repeated nor disturbed.
 
 ### Tests
 
-`packages/etl/src/release-runner.test.ts` covers the checked-in list (valid,
+`packages/etl/src/release-tasks.test.ts` pins the ids of files `0001` to
+`0037` in their order, checks that every later file is numbered by its issue,
+that every file is gathered, and that the CLI Bun bundles carries the same
+tasks, in the same order, as the files.
+`packages/etl/src/release-runner.test.ts` covers the checked-in tasks (valid,
 places before names), order and one-at-a-time, the lock passed to each import,
 idempotence (a second run is idle and takes no lock), the retry cap, lock
 contention, interrupted attempts, `markets` and `after`, and every approval

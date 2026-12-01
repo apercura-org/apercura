@@ -78,7 +78,7 @@ Usage: apercura <command> [arguments]
   etl:outbox             Send the pending cache tags to the app
   etl:release-tasks [--list]
                          Run the release tasks still pending: the one-off data operations a
-                         deploy needs (packages/etl/src/release-tasks.ts), once, in order;
+                         deploy needs (packages/etl/src/release-tasks/), once, in order;
                          --list prints their state (the scheduler runs it every 15 minutes)
   scheduler              Run jobs:tick and the cache warm-up every 5 minutes and the open data
                          imports (supercronic)

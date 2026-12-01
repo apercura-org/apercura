@@ -173,7 +173,7 @@ Commands:
                 (comma separated) first enqueues those markets' tags (market:<cc>):
                 their home figures and directory index are expired too.
   etl:release-tasks
-                Run the release tasks still pending (packages/etl/src/release-tasks.ts):
+                Run the release tasks still pending (packages/etl/src/release-tasks/):
                 the one-off data operations a deploy needs, once, in order, under the
                 imports' lock, each attempt recorded in directory.release_task_runs and a
                 failed one retried by the next run (3 failures; an attempt cut short by

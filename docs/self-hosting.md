@@ -570,8 +570,8 @@ The import sends its tags straight to `http://app:3000` instead.
 Some releases need a one-off data operation once they are deployed: a forced
 re-import after a change of how a market's lists are read, a new market's
 first import, the places' other names. They are listed in
-[`packages/etl/src/release-tasks.ts`](../packages/etl/src/release-tasks.ts),
-and the scheduler runs the pending ones every 15 minutes
+[`packages/etl/src/release-tasks/`](../packages/etl/src/release-tasks/), one
+file per task, and the scheduler runs the pending ones every 15 minutes
 (`apercura etl:release-tasks`). Each task runs once, in order, and the result
 is recorded in `directory.release_task_runs`. When nothing is pending, the run
 is one query. Your instance gets the same tasks as the project's own:
@@ -597,8 +597,8 @@ apercura-compose logs scheduler | grep -E 'Release task|"job":"release-tasks"'
 apercura-compose exec scheduler apercura etl:release-tasks --list
 ```
 
-`ETL_RELEASE_TASKS=false` turns them off. Then run the commands of
-`release-tasks.ts` yourself, or run `etl:release-tasks` by hand with
+`ETL_RELEASE_TASKS=false` turns them off. Then run the commands of the
+files in `release-tasks/` yourself, in the order of their names, or run `etl:release-tasks` by hand with
 `ETL_RELEASE_TASKS=true`. A task blocked by a circuit breaker beyond its bound
 (exit code `2`) waits for you: review the import run named in its `detail`,
 then approve it as described in
