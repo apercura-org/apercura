@@ -150,6 +150,9 @@
 	},
 	"OgImage": {
 		"runningHead": "Offenes Verzeichnis der Krankenhäuser und Kliniken",
+		"titles": {
+			"annuaire": "Krankenhäuser, Kliniken und Apotheken, nach Art und nach Ort."
+		},
 		"practitioner": {
 			"folio": "Kennung {rpps}"
 		}

@@ -9,7 +9,7 @@ import { serverEnv } from "~/env";
 import { CATALOG_LANGUAGES, LOCALE_TAGS, type Locale } from "~/i18n/locales";
 import { routing } from "~/i18n/routing";
 import { pickMessages } from "~/lib/client-messages";
-import { BRAND, OG_LOCALES, ogImageUrl, SITE_VIEWPORT, siteVerification } from "~/lib/seo";
+import { BRAND, localeOgImage, OG_LOCALES, SITE_VIEWPORT, siteVerification } from "~/lib/seo";
 import { siteOrigin } from "~/lib/site-url";
 import { fontVariables } from "../fonts";
 import "../globals.css";
@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 		return {};
 	}
 	const t = await getTranslations({ locale, namespace: "Metadata" });
+	// The directory's image, in the page's language.
+	const image = await localeOgImage(locale);
 	// Defaults for the pages that set no metadata of their own (search, forms, the
 	// practitioner space); public pages state all of it through `pageMetadata`.
 	return {
@@ -43,9 +45,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 			type: "website",
 			siteName: BRAND,
 			locale: OG_LOCALES[locale],
-			images: [{ url: ogImageUrl("annuaire"), width: 1200, height: 630 }],
+			images: [image],
 		},
-		twitter: { card: "summary_large_image" },
+		twitter: { card: "summary_large_image", images: [{ url: image.url, alt: image.alt }] },
 		// Search Console and Bing Webmaster Tools, when their tokens are configured.
 		verification: siteVerification(serverEnv),
 	};

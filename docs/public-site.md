@@ -537,24 +537,40 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   `medicalSpecialty` only takes the schema.org enumeration;
   `ReserveAction` only when booking is open; photo, website, languages and
   opening hours only from the owner; never a rating or a review.
-- Open Graph: one static image per profession,
-  `/og/{medecin|chirurgien-dentiste|sage-femme|infirmier|annuaire}.png`; site
+- Open Graph: a static image per locale, printed in the page's language from
+  its catalog (`OgImage`), with its text alternative (`og:image:alt`,
+  `twitter:image:alt`) from the same catalog: the directory's in every locale
+  (`/og/annuaire.png` in French, `/og/{segment}.annuaire.png` in the others,
+  `gb.annuaire.png`, `fr-en.annuaire.png`, `ch-fr.annuaire.png`), and one per
+  profession of France's register in France's languages
+  (`/og/{medecin|chirurgien-dentiste|sage-femme|infirmier}.png`,
+  `/og/fr-en.medecin.png`…). `src/lib/og-files.ts` names them,
+  `src/app/og/[image]` prerenders them at build time as palette PNGs (about
+  15 to 21 KB). `twitter:image` is the page's first `og:image`. Site
   icons `/icon.svg` (the favicon, light or dark with the browser's scheme),
   `/icon/{48,192,512}`, `/apple-icon`, the manifest's maskable
   `/brand/apercura-maskable-{192,512}.png` and `/manifest.webmanifest` (the
   logo: DESIGN.md, "Logo").
 - Practitioner pages have their own card, `/og/praticien/{slug}.png`
-  (`src/app/og/praticien/[file]`, `src/server/og/practitioner-image.tsx`),
+  (`src/app/og/praticien/[file]`, `src/server/og/practitioner-image.tsx`,
+  drawn by `src/server/og/card.tsx`),
   listed first with the profession's image as the fallback: 1200 × 630, the
   name, the profession or specialty, the commune, the RPPS number and the
   Apercura lockup, graphite ink on white paper (the site's own contrast pairs),
-  in French like the other images. The photo only when the owner published one
-  on the page. Fonts are static Allo cuts vendored in `apps/web/src/fonts/allo/og`, read
-  on disk, never fetched.
-  The PNG is cached (`"use cache"`) with the page's tags (`practitioner:{id}`,
+  in the page's language: the market's own under the page's segment
+  (`gb.{slug}`), another of the market's locales under its own segment
+  (`fr-en.{slug}`, `ch-fr.{slug}`). The photo only when the owner published one
+  on the page. Fonts are static Allo cuts vendored in `apps/web/src/fonts/allo/og`
+  and, for Greek, which Allo does not draw, Noto Sans cuts in
+  `apps/web/src/fonts/noto-sans/og`: read on disk, never fetched.
+  The PNG is cached (`"use cache"`) per language with the page's tags (`practitioner:{id}`,
   `practitioner:*` and those of its commune and listing), so an import or an
   owner's edit renders it again; an unknown, malformed or withheld page answers
   404.
+- Establishment pages have their own card the same way,
+  `/og/etablissement/{slug}.png` (`fr-en.{slug}` in English…): the name, the
+  kind, the commune and the FINESS number, cached as the page is (the site's
+  tag, weekly).
 - Opening hours: the JSON-LD builder accepts owner-entered hours
   (`openingHoursSpecification`), but nothing enters them yet. The booking
   agenda's weekly windows (`care.availability_rules`) are when patients may

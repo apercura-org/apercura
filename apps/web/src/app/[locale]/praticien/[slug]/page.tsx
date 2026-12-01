@@ -202,6 +202,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 					nationalId: payload.nationalId,
 				},
 				page.slug,
+				locale,
 			)) ?? undefined,
 		type: "profile",
 	});

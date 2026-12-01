@@ -1,44 +1,28 @@
 import "server-only";
 
-import { paletteHex } from "@apercura/ui/tokens";
 import { cacheLife, cacheTag } from "next/cache";
-import { ImageResponse } from "next/og";
 import { getTranslations } from "next-intl/server";
-import { MARKET_LOCALES } from "~/i18n/locales";
-import { lockupHeightFor, OgLockup } from "~/lib/brand-image";
+import { LOCALE_TAGS, type Locale } from "~/i18n/locales";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { professionSlugOf } from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
+import { localizedCardSegment } from "~/lib/og-files";
 import { placeName } from "~/lib/places";
 import { displayId, marketSegmentOf, type PractitionerKey } from "~/lib/practitioner-key";
 import { type OwnOgImage, practitionerOgImageUrl, shortPlaceName } from "~/lib/seo";
 import { cacheTags } from "~/server/cache-tags";
 import { getPractitionerPage } from "~/server/queries/practitioner";
 import { getStorage, storageConfigured } from "~/server/storage";
-import { OG_FONT_FAMILY } from "./font-files";
-import { ogFonts } from "./fonts";
+import { renderCard } from "./card";
 
 /**
- * The Open Graph image of one practitioner page (`/og/praticien/{slug}.png`, 1200 × 630):
- * name, profession or specialty, commune and the Apercura lockup, in French like the profession
- * images. The photo only when the owner published one on the page. Rendered once and cached
- * with the page's own tags, so an import or an owner's edit that changes the page renders it
- * again.
- *
- * Colours: graphite ink (`ink`, about 15:1) and the muted ink (`inkMuted`, ≥ 4.5:1) on white
- * paper and its shade, the site's own pairs.
+ * The Open Graph image of one practitioner page (`/og/praticien/{segment}.png`, ./card): name,
+ * profession or specialty, commune and the Apercura lockup, in the language of the page that
+ * shares it (the market's own under its segment, `gb.{slug}`, another of the market's locales
+ * under its own, `fr-en.{slug}`, `ch-fr.{slug}`: ~/lib/og-files). The photo only when the owner
+ * published one on the page. Rendered once per language and cached with the page's own tags, so
+ * an import or an owner's edit that changes the page renders it again.
  */
-
-export const OG_WIDTH = 1200;
-export const OG_HEIGHT = 630;
-
-const {
-	paper: PAPER,
-	paperShade: SHADE,
-	ink: INK,
-	inkMuted: INK_MUTED,
-	ruleSoft: RULE,
-} = paletteHex;
 
 /** The identity of a page in its market (what an image URL names). */
 export type OgKey = Pick<PractitionerKey, "country" | "idScheme" | "nationalId">;
@@ -53,14 +37,16 @@ export type PractitionerCard = {
 };
 
 /**
- * The card of a practitioner page, or null when there is no page to share: unknown, removed,
- * or withheld while a removal request is checked.
+ * The card of a practitioner page in `locale` (one of its market's), or null when there is no
+ * page to share: unknown, removed, or withheld while a removal request is checked.
  */
-export async function practitionerCard(key: OgKey): Promise<PractitionerCard | null> {
+export async function practitionerCard(
+	key: OgKey,
+	locale: Locale,
+): Promise<PractitionerCard | null> {
 	const page = await getPractitionerPage(key);
 	if (!page || page.payload.withheld) return null;
 	const { payload } = page;
-	const locale = MARKET_LOCALES[key.country];
 	const labels = await getTaxonomyLabels(locale);
 	const t = await getTranslations({ locale, namespace: "PractitionerPage" });
 	const gender = genderOf(payload.civilityCode);
@@ -81,16 +67,22 @@ export async function practitionerCard(key: OgKey): Promise<PractitionerCard | n
 }
 
 /**
- * The page's own image for its metadata: the card's URL and its text alternative (in French,
- * as printed), or null when there is no card (the page then shows its profession's image).
+ * The page's own image for its metadata in `locale`: the card's URL in that language and its
+ * text alternative, or null when there is no card (the page then shows its generic image).
  */
-export async function practitionerOgImageOf(key: OgKey, slug: string): Promise<OwnOgImage | null> {
-	const card = await practitionerCard(key);
+export async function practitionerOgImageOf(
+	key: OgKey,
+	slug: string,
+	locale: Locale,
+): Promise<OwnOgImage | null> {
+	const card = await practitionerCard(key, locale);
 	if (!card) return null;
-	const t = await getTranslations({ locale: MARKET_LOCALES[key.country], namespace: "OgImage" });
+	const t = await getTranslations({ locale, namespace: "OgImage" });
 	const values = { name: card.name, occupation: card.occupation, place: card.place ?? "" };
 	return {
-		url: practitionerOgImageUrl(marketSegmentOf(key.country, slug)),
+		url: practitionerOgImageUrl(
+			localizedCardSegment(locale, marketSegmentOf(key.country, slug), slug),
+		),
 		alt: card.place ? t("practitioner.alt", values) : t("practitioner.altNoPlace", values),
 	};
 }
@@ -110,23 +102,15 @@ async function photoDataUrl(key: string | null): Promise<string | null> {
 	}
 }
 
-/** Long names get a smaller size so they hold on two lines. */
-export function nameSize(name: string, withPhoto: boolean): number {
-	const room = withPhoto ? 22 : 28;
-	if (name.length <= room) return 84;
-	if (name.length <= room * 1.4) return 68;
-	return 56;
-}
-
 /**
- * The PNG of a practitioner's card, cached until the page's tags expire: the practitioner's
- * own (`practitioner:{id}`, or the coarse `practitioner:*`) and those of the page's commune
- * and listing, carried over from `getPractitionerPage`.
+ * The PNG of a practitioner's card in `locale`, cached until the page's tags expire: the
+ * practitioner's own (`practitioner:{id}`, or the coarse `practitioner:*`) and those of the
+ * page's commune and listing, carried over from `getPractitionerPage`.
  */
-export async function practitionerOgImage(key: OgKey): Promise<Uint8Array | null> {
+export async function practitionerOgImage(key: OgKey, locale: Locale): Promise<Uint8Array | null> {
 	"use cache";
 	cacheTag(cacheTags.coarse.practitioner);
-	const card = await practitionerCard(key);
+	const card = await practitionerCard(key, locale);
 	if (!card) {
 		// Same as the page's own miss: a page can appear with the next import.
 		cacheLife("days");
@@ -136,93 +120,18 @@ export async function practitionerOgImage(key: OgKey): Promise<Uint8Array | null
 	const page = await getPractitionerPage(key);
 	if (page) cacheTag(cacheTags.practitioner(page.practitionerId));
 
-	const [t, fonts, photo] = await Promise.all([
-		getTranslations({ locale: MARKET_LOCALES[key.country], namespace: "OgImage" }),
-		ogFonts(["latin", "latin-ext"]),
+	const [t, photo] = await Promise.all([
+		getTranslations({ locale, namespace: "OgImage" }),
 		photoDataUrl(card.photoKey),
 	]);
-	const response = new ImageResponse(
-		<div
-			style={{
-				width: "100%",
-				height: "100%",
-				display: "flex",
-				flexDirection: "column",
-				justifyContent: "space-between",
-				background: PAPER,
-				color: INK,
-				fontFamily: OG_FONT_FAMILY,
-			}}
-		>
-			<div style={{ display: "flex", padding: "56px 80px 0" }}>
-				<div
-					style={{
-						display: "flex",
-						flexGrow: 1,
-						justifyContent: "space-between",
-						alignItems: "center",
-						paddingBottom: 16,
-						borderBottom: `2px solid ${RULE}`,
-						fontSize: 26,
-						fontWeight: 500,
-						color: INK_MUTED,
-						letterSpacing: 0,
-					}}
-				>
-					<div style={{ display: "flex" }}>{t("runningHead")}</div>
-					<OgLockup height={lockupHeightFor(34)} />
-				</div>
-			</div>
-			<div style={{ display: "flex", alignItems: "center", gap: 48, padding: "0 80px" }}>
-				{photo ? (
-					// biome-ignore lint/performance/noImgElement: rendered to a PNG by next/og, not a page.
-					<img
-						src={photo}
-						alt=""
-						width={240}
-						height={240}
-						style={{ width: 240, height: 240, borderRadius: 8, border: `2px solid ${RULE}` }}
-					/>
-				) : null}
-				<div style={{ display: "flex", flexDirection: "column", gap: 20, flexShrink: 1 }}>
-					<div
-						style={{
-							display: "flex",
-							fontSize: nameSize(card.name, photo !== null),
-							fontWeight: 600,
-							letterSpacing: -2,
-							lineHeight: 1.05,
-						}}
-					>
-						{card.name}
-					</div>
-					<div style={{ display: "flex", fontSize: 44, fontWeight: 500, lineHeight: 1.2 }}>
-						{card.occupation}
-					</div>
-					{card.place ? (
-						<div style={{ display: "flex", fontSize: 38, fontWeight: 500, color: INK_MUTED }}>
-							{card.place}
-						</div>
-					) : null}
-				</div>
-			</div>
-			<div
-				style={{
-					display: "flex",
-					justifyContent: "space-between",
-					padding: "28px 80px 32px",
-					background: SHADE,
-					borderTop: `2px solid ${RULE}`,
-					fontSize: 28,
-					fontWeight: 500,
-					color: INK_MUTED,
-				}}
-			>
-				<div style={{ display: "flex" }}>{t("footer")}</div>
-				<div style={{ display: "flex" }}>{t("practitioner.folio", { rpps: card.rpps })}</div>
-			</div>
-		</div>,
-		{ width: OG_WIDTH, height: OG_HEIGHT, fonts },
-	);
-	return new Uint8Array(await response.arrayBuffer());
+	return renderCard({
+		lang: LOCALE_TAGS[locale],
+		runningHead: t("runningHead"),
+		name: card.name,
+		occupation: card.occupation,
+		place: card.place,
+		footer: t("footer"),
+		folio: t("practitioner.folio", { rpps: card.rpps }),
+		photo,
+	});
 }

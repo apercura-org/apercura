@@ -151,6 +151,9 @@
 	},
 	"OgImage": {
 		"runningHead": "Directorio abierto de centros sanitarios",
+		"titles": {
+			"annuaire": "Hospitales, centros de salud, clínicas dentales y farmacias, por tipo y por lugar."
+		},
 		"practitioner": {
 			"folio": "Código {rpps}"
 		}

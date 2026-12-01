@@ -150,6 +150,9 @@
 	},
 	"OgImage": {
 		"runningHead": "Annuaire ouvert des établissements de santé",
+		"titles": {
+			"annuaire": "Hôpitaux, cliniques, EMS et pharmacies, par type et par lieu."
+		},
 		"practitioner": {
 			"folio": "Clé {rpps}"
 		}

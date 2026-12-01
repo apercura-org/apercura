@@ -1,5 +1,7 @@
 import { signRevalidation } from "@apercura/core/revalidation";
 import { type APIRequestContext, expect, test } from "@playwright/test";
+import type { Locale } from "../src/i18n/locales";
+import { ogImageFile, ogImagesOf } from "../src/lib/og-files";
 import { E2E_BOOKING_ENV } from "./booking-env";
 import { BOOKING_PRACTITIONERS } from "./booking-seed";
 import { testDb } from "./pro";
@@ -958,12 +960,19 @@ for (const expected of PAGES) {
 		// A practitioner page shows its own card (`/og/praticien/{slug}.png`, `gb.{slug}` for a UK
 		// practice, `cz.{slug}` for a Czech facility, `es.{slug}` for a Spanish centre, `it.{slug}`
 		// for an Italian place, `de.{slug}` for a German facility, `lv.{slug}` for a Latvian
-		// place), others a generic image.
-		expect(page.meta("og:image")[0]).toMatch(
+		// place, `ch-fr.{slug}` for a Swiss facility in French), an establishment page its own
+		// (`/og/etablissement/{slug}.png`), others a generic image.
+		const images = page.meta("og:image");
+		expect(images[0]).toMatch(
 			new RegExp(
-				`^${origin}/og/(?:praticien/(?:gb\\.|cz\\.|es\\.|it\\.|de\\.|ch\\.|pl\\.|fi\\.|lt\\.|lv\\.|mt\\.|nl\\.|be\\.)?[a-z0-9-]+|[a-z-]+)\\.png$`,
+				`^${origin}/og/(?:(?:praticien|etablissement)/(?:(?:gb|cz|es|it|de|ch|pl|fi|lt|lv|mt|nl|be|[a-z]{2}-[a-z]{2})\\.)?[a-z0-9-]+|(?:[a-z]{2}(?:-[a-z]{2})?\\.)?[a-z-]+)\\.png$`,
 			),
 		);
+		// The generic image, last, is printed in the page's language (e2e/og-images.spec.ts).
+		const lang = (expected.lang ?? "fr") as Locale;
+		const generic = ogImagesOf(lang).map((image) => `${origin}/og/${ogImageFile(image, lang)}`);
+		expect(generic).toContain(images.at(-1));
+		expect(page.meta("twitter:image")).toEqual([images[0]]);
 		expect(page.meta("twitter:card")).toEqual(["summary_large_image"]);
 
 		// One JSON-LD graph (client navigation may keep another route in a hidden

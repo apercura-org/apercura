@@ -128,6 +128,9 @@
 	},
 	"OgImage": {
 		"runningHead": "Offenes Ärzteverzeichnis für Österreich",
+		"titles": {
+			"annuaire": "Ärztinnen und Ärzte, nach Fachgebiet und nach Ort."
+		},
 		"practitioner": {
 			"folio": "Kennung {rpps}"
 		}

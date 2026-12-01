@@ -153,6 +153,9 @@
 	},
 	"OgImage": {
 		"runningHead": "Elenco aperto delle strutture sanitarie",
+		"titles": {
+			"annuaire": "Farmacie, parafarmacie, ospedali e case di cura, per tipo e per luogo."
+		},
 		"practitioner": {
 			"folio": "Codice {rpps}"
 		}

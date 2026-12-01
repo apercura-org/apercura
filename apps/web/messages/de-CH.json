@@ -150,6 +150,9 @@
 	},
 	"OgImage": {
 		"runningHead": "Offenes Verzeichnis der Gesundheitseinrichtungen",
+		"titles": {
+			"annuaire": "Spitäler, Kliniken, Heime und Apotheken, nach Art und nach Ort."
+		},
 		"practitioner": {
 			"folio": "Schlüssel {rpps}"
 		}
