@@ -13,6 +13,9 @@
  * 2. neither it nor its owner is closed, bankrupt or being wound up;
  * 3. it has a location address in Norway;
  * 4. its name names no holding, investment, consulting, property, locum or administrative unit;
+ *    nor is it an auxiliary unit (`hjelpeenhetskode`: a head office, office services, a canteen,
+ *    IT, a laboratory serving its owner) unless its name names a place of care, its health
+ *    trust's hospital name aside;
  * 5. its name is not a person's practice (`Lege Ola Nordmann AS`, `Dr. Hansen AS`,
  *    `Øyelege Kari Nordmann AS`, `Tannlegene Hansen og Berg`): a word naming a profession alone,
  *    never part of a compound (`legesenter`, `øyelegekontor` are fine), or the plural first;
@@ -56,15 +59,20 @@ const PRACTICE_KINDS: ReadonlySet<string> = new Set([
 
 /**
  * Units that are not places of care, whatever code they registered: holding, consulting,
- * property and administrative units; a municipality's or a health trust's kitchens, canteens
+ * property and administrative units (`Finnmarkssykehuset HF Administrativ enhet Kirkenes`); a
+ * health trust's emergency call centre (`AMK-sentral`), research units (`Nasjonalt senter for
+ * e-helseforskning`, `Forskning og undervisning`; never a street, `Forskningsveien`) and its
+ * laboratory quality service (`Noklus`); a municipality's or a health trust's kitchens, canteens
  * and meal services (`Sentralkjøkkenet`, `Kjøkken og kantine`, `Matservice`), its allocation
  * and service offices (`Tildelingskontor`, `Bestillerkontor`, `Serviceavdelinga`), a hospital's
  * patient hotel and its emergency radio network operator; and the prison health service
  * (`Fengselshelsetjenesten`, a prison's dental clinic or psychiatric outpatient clinic), which
- * only inmates reach.
+ * only inmates reach; a municipality's on-call doctor service for its nursing homes
+ * (`Sykehjemslegevakt Stavanger`), which no patient walks into, and a legevakt's car
+ * (`Skien kommune legevaktbil`, `bil` a whole word: never `Bilde-`, `Mobil`).
  */
 const NOT_CARE =
-	/holding|invest|consult|konsult|eiendom|kapital|vikar|management|rådgiv|regnskap|utleie|hovedkontor|administrasjon|\badm\b|kontortjenest|driftsservice|innkjøp|\bikt\b|sykehusbygg|sykehuspartner|pasientreiser|\bhemit\b|\bstab\b|prosjekt|\blager\b|vaskeri|konkursbo|avvikling|kjøkken|kantine|catering|matservice|matomsorg|tildelingskontor|tjenestekontor|søknadskontor|vedtakskontor|bestillerkontor|forvaltningsenhet|forvaltning (?:voksne|barn)|regional forvaltning|samhandlingskontor|opplæringskontor|serviceavdeling|servicefunksjon|pasienthotell|nødnett|fengsel/iu;
+	/holding|invest|consult|konsult|eiendom|kapital|vikar|management|rådgiv|regnskap|utleie|hovedkontor|administrasjon|administrativ|\badm\b|\bamk\b|forskning\b|noklus|kontortjenest|driftsservice|innkjøp|\bikt\b|sykehusbygg|sykehuspartner|pasientreiser|\bhemit\b|\bstab\b|prosjekt|\blager\b|vaskeri|konkursbo|avvikling|kjøkken|kantine|catering|matservice|matomsorg|tildelingskontor|tjenestekontor|søknadskontor|vedtakskontor|bestillerkontor|forvaltningsenhet|forvaltning (?:voksne|barn)|regional forvaltning|samhandlingskontor|opplæringskontor|serviceavdeling|servicefunksjon|pasienthotell|nødnett|fengsel|sykehjemslegevakt|legevaktbil|\bbil(?:en)?\b/iu;
 
 /**
  * A dental code's units that are no clinic: dental laboratories and denture makers
@@ -117,9 +125,20 @@ export function namedAfterPerson(name: string): boolean {
 	return NAMED_PARTNERS.test(name.trim()) || words(name).some((word) => PERSON_WORD.test(word));
 }
 
+/**
+ * A word naming a hospital (`Nordlandssykehuset`, `Universitetssjukehus`): in an auxiliary unit's
+ * name it is its health trust's, not a place of care of the unit's own.
+ */
+const HOSPITAL_WORD = /\p{L}*s[yj]u?kehus\p{L}*/giu;
+
 export type Candidate = {
 	name: string;
 	kind: string;
+	/**
+	 * The register marks the unit as auxiliary (`hjelpeenhetskode`): it serves its owner's other
+	 * units, not the public.
+	 */
+	auxiliary: boolean;
 	ownerForm: string | null;
 	closed: boolean;
 	ownerWindingUp: boolean;
@@ -134,6 +153,13 @@ export function exclusionOf(candidate: Candidate): string | null {
 	if (candidate.ownerWindingUp) return "winding-up";
 	if (!candidate.hasAddress) return "no-address";
 	if (NOT_CARE.test(candidate.name)) return "not-a-place-of-care";
+	// An auxiliary unit (a head office, office services, a canteen, IT: `Nordlandssykehuset HF
+	// Foretaksstab/støttestjenester`, `Apotek 1 Gruppen servicekontor`, `Helse Midt-Norge RHF
+	// Helseplattformen`) is kept only when its name names a place of care, its health trust's name
+	// aside: a few practices register their own office as auxiliary (`Vatne legekontor`).
+	if (candidate.auxiliary && !CARE_PLACE.test(candidate.name.replace(HOSPITAL_WORD, ""))) {
+		return "auxiliary-unit";
+	}
 	if (candidate.kind === "NO_DENTAL" && DENTAL_LABORATORY.test(candidate.name)) {
 		return "not-a-place-of-care";
 	}

@@ -41,12 +41,36 @@ describe("the Norwegian taxonomy", () => {
 		expect(noKindOf("86.222", "Eksempel psykiatri")).toBe(NO_SPECIALIST);
 		// A dental emergency clinic is a dental clinic.
 		expect(noKindOf("86.230", "Eksempel tannlegevakt")).toBe(NO_DENTAL);
+		expect(noKindOf("86.210", "TANNLEGEVAKT EKSEMPEL")).toBe(NO_GP);
 		expect(noKindOf("87.102", "Eksempel sykehjem")).toBe(NO_NURSING_HOME);
 		expect(noKindOf("47.730", "Eksempel apotek")).toBe(NO_PHARMACY);
 		// Physiotherapy, psychologists, ambulances and the other codes are not listed.
 		for (const code of ["86.950", "86.930", "86.921", "86.942", "47.740", "86.2", ""]) {
 			expect(noKindOf(code, "Eksempel")).toBeNull();
 		}
+	});
+
+	it("files a legevakt as one whoever runs it, misspelt or named the emergency clinic (#281)", () => {
+		// Real names of the register: a health trust's legevakt under the hospital code, a
+		// municipality's under the GP code, misspelt or named `Akutten`.
+		expect(noKindOf("86.101", "OSLO UNIVERSITETSSYKEHUS HF OSLO LEGEVAKT")).toBe(NO_EMERGENCY);
+		expect(noKindOf("86.210", "KONGSVINGER KOMMUNE GLÅMDAL INTERKOMMUNAL LEGEAKT")).toBe(
+			NO_EMERGENCY,
+		);
+		expect(noKindOf("86.210", "HARSTAD KOMMUNE - AKUTTEN")).toBe(NO_EMERGENCY);
+		expect(noKindOf("86.210", "OSLO KOMMUNE HELSEETATEN LEGEVAKTEN I OSLO")).toBe(NO_EMERGENCY);
+		// A psychiatric emergency service is mental health care, under either code.
+		expect(noKindOf("86.102", "HELSE BERGEN HF BERGEN PSYKIATRISKE LEGEVAKT")).toBe(
+			NO_MENTAL_HEALTH,
+		);
+		expect(noKindOf("86.101", "EKSEMPEL HF PSYKIATRISK LEGEVAKT")).toBe(NO_HOSPITAL);
+		// `Akutten` only under the GP code, and never a compound: a hospital's emergency department
+		// is the hospital.
+		expect(noKindOf("86.101", "EKSEMPEL HF AKUTTEN")).toBe(NO_HOSPITAL);
+		expect(noKindOf("86.101", "HELSE BERGEN HF AKUTTPOSTEN BERGEN HELSEHUS")).toBe(NO_HOSPITAL);
+		expect(noKindOf("86.210", "EKSEMPEL KOMMUNE AKUTTMEDISINSKE TJENESTER")).toBe(NO_GP);
+		// A pharmacy at a legevakt is a pharmacy.
+		expect(noKindOf("47.730", "BOOTS APOTEK DRAMMEN LEGEVAKT")).toBe(NO_PHARMACY);
 	});
 
 	it("lists every kind under its own listing", () => {

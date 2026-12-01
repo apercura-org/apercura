@@ -6,10 +6,10 @@
  * Coordinating Register for Legal Entities (Enhetsregisteret), told by the main industry code it
  * registered (Standard for næringsgruppering, SN2025, Statistics Norway's version of NACE):
  * somatic hospitals, psychiatric hospitals and specialised addiction treatment, general practice
- * (an emergency clinic, legevakt, by its name), specialist medical practice, dental practice,
- * nursing homes and pharmacies. An industry code is the unit's own declaration, not a licence:
- * the import keeps an establishment only when its name and owner read as a place of care
- * (`packages/etl/src/sources/no/filters.ts`).
+ * (an emergency clinic, legevakt, by its name, also when a health trust runs it), specialist
+ * medical practice, dental practice, nursing homes and pharmacies. An industry code is the unit's
+ * own declaration, not a licence: the import keeps an establishment only when its name and owner
+ * read as a place of care (`packages/etl/src/sources/no/filters.ts`).
  *
  * Labels are not stored here: they live in the i18n catalogs under `taxonomy.*`, keyed by
  * listing slug, like the other markets'. Listing slugs are Norwegian, `ø` written `o`, and never
@@ -26,7 +26,10 @@ export const NO_HOSPITAL = "NO_HOSPITAL";
 export const NO_MENTAL_HEALTH = "NO_MENTAL_HEALTH";
 /** General practice (86.210): GP offices and medical centres (legekontor, legesenter). */
 export const NO_GP = "NO_GP";
-/** Emergency primary care (86.210, named legevakt): the municipalities' out-of-hours clinics. */
+/**
+ * Emergency primary care (86.210 or 86.101, named legevakt): the municipalities' out-of-hours
+ * clinics, and the one a health trust runs (Oslo universitetssykehus HF Oslo legevakt).
+ */
 export const NO_EMERGENCY = "NO_EMERGENCY";
 /** Specialist medical practice (86.221, 86.222): private specialists and outpatient centres. */
 export const NO_SPECIALIST = "NO_SPECIALIST";
@@ -68,7 +71,8 @@ export const NO_KIND_SLUGS: Readonly<Record<string, string>> = {
 
 /**
  * The industry codes (SN2025) the import reads, and the kind each lists as. General practice
- * (86.210) lists as emergency primary care when the establishment is named a legevakt.
+ * (86.210) and a hospital code (86.101) list as emergency primary care when the establishment is
+ * named a legevakt (`noKindOf`).
  */
 export const NO_INDUSTRY_KINDS: Readonly<Record<string, string>> = {
 	"86.101": NO_HOSPITAL,
@@ -83,16 +87,39 @@ export const NO_INDUSTRY_KINDS: Readonly<Record<string, string>> = {
 	"47.730": NO_PHARMACY,
 };
 
-/** An emergency clinic's name (`Valdres legevakt`, `Legevakten i Bergen`), not a dental one's. */
-const EMERGENCY_NAME = /(?<!tann)legevakt/i;
+/**
+ * An emergency clinic's name (`Valdres legevakt`, `Legevakten i Bergen`), the register's
+ * misspelling `legeakt` too (`Kongsvinger kommune Glåmdal interkommunal legeakt`); not a dental
+ * one's (`Tannlegevakt`), nor a veterinary one's (`Dyrlegevakten`), nor a psychiatric emergency
+ * service, which a health trust registers as mental health care (`Helse Bergen HF Bergen
+ * psykiatriske legevakt`).
+ */
+const EMERGENCY_NAME = /(?<!tann|dyr)legev?akt/iu;
+const PSYCHIATRIC = /psykiatri/iu;
+
+/**
+ * A GP code's unit that a municipality names after what it is, the emergency clinic
+ * (`Harstad kommune - Akutten`, Harstad's inter-municipal legevakt): the definite form only, never
+ * a compound (`Akuttmedisinske tjenester`, `Akuttposten`).
+ */
+const EMERGENCY_UNIT = /\bakutten\b/iu;
 
 /**
  * The kind of an establishment from its main industry code and its name, or null when the code
- * is not one the market lists.
+ * is not one the market lists. A unit named a legevakt is an emergency clinic under the GP code
+ * and under the hospital code (a health trust runs Oslo's: `Oslo universitetssykehus HF Oslo
+ * legevakt`), never under the dental, mental health or pharmacy codes.
  */
 export function noKindOf(industryCode: string, name: string): string | null {
 	const kind = NO_INDUSTRY_KINDS[industryCode] ?? null;
-	if (kind === NO_GP && EMERGENCY_NAME.test(name)) return NO_EMERGENCY;
+	if (
+		(kind === NO_GP || kind === NO_HOSPITAL) &&
+		EMERGENCY_NAME.test(name) &&
+		!PSYCHIATRIC.test(name)
+	) {
+		return NO_EMERGENCY;
+	}
+	if (kind === NO_GP && EMERGENCY_UNIT.test(name)) return NO_EMERGENCY;
 	return kind;
 }
 
