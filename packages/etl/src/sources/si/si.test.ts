@@ -8,8 +8,8 @@ import {
 } from "../../../fixtures/generate-si";
 import { buildSiOptions, parseSiSources, SI_SOURCE_FILES } from "../../config";
 import { checkSiPlaces, checkSiSource } from "../../guards";
+import { AreaIndex, bboxCentre, contains, type PolygonGeometry } from "../../lib/geometry";
 import { buildSiBatch, siPracticeKind, siSiteKey } from "../../merge-si";
-import { AreaIndex, bboxCentre, contains, type PolygonGeometry } from "./geometry";
 import { SiLocatorIndex } from "./locate";
 import { caseLabel, houseNumber, splitDoctorName, splitStreet } from "./names";
 import {

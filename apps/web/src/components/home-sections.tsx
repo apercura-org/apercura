@@ -33,6 +33,7 @@ import { TextLink } from "~/components/text-link";
 import { type MarketCountry, marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
+import { mixedCount } from "~/lib/croatian-wording";
 import { type FigureRow, homePlaces, listingRows } from "~/lib/home";
 import { getTaxonomyLabels } from "~/lib/labels";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
@@ -96,7 +97,8 @@ export async function HomeDirectory({ locale }: { locale: Locale }) {
 			count: place.count,
 		}))
 		.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
-	const count = (value: number) => tListing("count", { count: value });
+	// A listing's tile counts in its own words, a place's (Croatia: doctors and institutions) in pages.
+	const count = mixedCount(tListing, country);
 	const more = t("market.moreListings");
 	return (
 		<section aria-labelledby="listings-heading" className="flex flex-col gap-10 md:gap-12">

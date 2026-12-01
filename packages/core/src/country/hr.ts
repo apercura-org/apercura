@@ -36,6 +36,18 @@ const HZZO_ATTRIBUTION = "Sadrži informacije tijela javne vlasti u skladu s Otv
 
 const HZZO = "Hrvatski zavod za zdravstveno osiguranje (HZZO)";
 
+/** The Government's open licence (Otvorena dozvola), under which the City and the DGU publish. */
+const OTVORENA_DOZVOLA_GOV = "Otvorena dozvola";
+const OTVORENA_DOZVOLA_GOV_URL = "https://data.gov.hr/otvorena-dozvola";
+
+/**
+ * The two sources that place a Zagreb institution whose list writes only "Zagreb" in the city
+ * district of its street (`etl:places --country hr`): the State Geodetic Administration's
+ * addresses and the City of Zagreb's districts, both under the Otvorena dozvola. An import that
+ * placed its pages with them records the day they were read under these ids.
+ */
+export const HR_STREET_SOURCE_IDS = ["hr-dgu-adrese", "hr-zagreb-cetvrti"] as const;
+
 /**
  * The twenty counties (županije) and the City of Zagreb, by their official code (1–21): the
  * departments of Croatia's places, each holding its towns and municipalities (the City of Zagreb
@@ -173,6 +185,26 @@ export const croatia: CountryAdapter = {
 			licence: "Creative Commons Imenovanje 4.0 međunarodna (CC BY 4.0)",
 			licenceUrl: "https://creativecommons.org/licenses/by/4.0/deed.hr",
 			attribution: "GeoNames, geonames.org (CC BY 4.0)",
+			provides: ["places"],
+		},
+		{
+			id: "hr-dgu-adrese",
+			name: "Adrese (INSPIRE): kućni brojevi, ulice i naselja",
+			publisher: "Državna geodetska uprava (DGU)",
+			url: "https://geoportal.dgu.hr/services/atom/ad/xml",
+			licence: OTVORENA_DOZVOLA_GOV,
+			licenceUrl: OTVORENA_DOZVOLA_GOV_URL,
+			attribution: HZZO_ATTRIBUTION,
+			provides: ["places"],
+		},
+		{
+			id: "hr-zagreb-cetvrti",
+			name: "Gradske četvrti – prostorna jedinica mjesne samouprave za područje Grada Zagreba",
+			publisher: "Grad Zagreb",
+			url: "https://data.zagreb.hr/dataset/9c52e229-09bf-4569-8e01-37f338070d02",
+			licence: OTVORENA_DOZVOLA_GOV,
+			licenceUrl: OTVORENA_DOZVOLA_GOV_URL,
+			attribution: HZZO_ATTRIBUTION,
 			provides: ["places"],
 		},
 	],

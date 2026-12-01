@@ -25,12 +25,15 @@ export async function NextStepCard({
 	booking,
 	practitionerId,
 	practitionerName,
+	institution = false,
 }: {
 	plan: ReturnType<typeof actionPlan>;
 	locale: Locale;
 	booking: PractitionerPage["booking"];
 	practitionerId: number;
 	practitionerName: string;
+	/** A Croatian institution's page: its notices speak of the institution, not of a practice. */
+	institution?: boolean;
 }) {
 	const t = await getTranslations({ locale, namespace: "PractitionerPage" });
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
@@ -141,7 +144,7 @@ export async function NextStepCard({
 					kind="notice"
 					title={title}
 					isNotice
-					statement={t("action.noPhone")}
+					statement={institution ? t("croatianFacts.noPhone") : t("action.noPhone")}
 					hint={
 						// The Ameli directory is French: another market's page has no such pointer.
 						marketOf(locale) === "FR"

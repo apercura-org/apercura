@@ -15,8 +15,11 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { type ShpRing, writeDbf, writeShpPolygons } from "../src/lib/shapefile";
+import { HTRS96_TM, laeaEuropeToLonLat, transverseMercatorToLonLat } from "../src/lib/utm";
 import { writeXls, type XlsCell } from "../src/lib/xls";
 import { writeXlsx, writeXlsxSheets } from "../src/lib/xlsx";
+import { writeStoredZip } from "../src/lib/zip";
 
 export const HR_FIXTURES = join(import.meta.dirname, "hr");
 
@@ -153,6 +156,172 @@ export function postcodesFile(): string {
 			"\t",
 		),
 	).join("\n")}\n`;
+}
+
+/**
+ * Three of Zagreb's districts as the city's shapefile names them, each a box of longitudes and
+ * latitudes (`[west, south, east, north]`) around its GeoNames point: invented outlines.
+ */
+export const HR_FIXTURE_DISTRICTS: [string, [number, number, number, number]][] = [
+	["Donji grad", [15.96, 45.8, 15.99, 45.82]],
+	["Trešnjevka - sjever", [15.92, 45.79, 15.96, 45.8]],
+	["Novi Zagreb - zapad", [15.92, 45.76, 15.99, 45.79]],
+];
+
+/**
+ * The register's invented addresses: settlement, street, house numbers, longitude, latitude.
+ * Primjerna ulica crosses from Donji grad (1–10) into Trešnjevka – sjever (11–20); Uzorna cesta
+ * and Ulica Ivana Uzorka lie in one district each; "Avenija Velika Gorica" is a Zagreb street
+ * named after a town of Zagreb County, whose own street is Zagrebačka ulica.
+ */
+export const HR_FIXTURE_ADDRESSES: [string, string, number[], number, number][] = [
+	["Zagreb", "Primjerna ulica", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 15.975, 45.81],
+	["Zagreb", "Primjerna ulica", [11, 12, 13, 14, 15, 16, 17, 18, 19, 20], 15.94, 45.795],
+	["Zagreb", "Uzorna cesta", [1, 2, 3, 4, 5, 6], 15.95, 45.775],
+	["Zagreb", "Ulica Ivana Uzorka", [1, 2, 3, 4], 15.97, 45.815],
+	["Zagreb", "Avenija Velika Gorica", [1, 3, 5, 7], 15.93, 45.795],
+	["Velika Gorica", "Zagrebačka ulica", [1, 2, 3], 16.08333, 45.7],
+];
+
+/** Projected coordinates of a point: `toLonLat` inverted by Newton's method (fixtures only). */
+function project(
+	toLonLat: (x: number, y: number) => { longitude: number; latitude: number },
+	longitude: number,
+	latitude: number,
+	start: [number, number],
+): [number, number] {
+	let [x, y] = start;
+	for (let step = 0; step < 20; step++) {
+		const at = toLonLat(x, y);
+		const dx = toLonLat(x + 1, y);
+		const dy = toLonLat(x, y + 1);
+		const a = dx.longitude - at.longitude;
+		const b = dy.longitude - at.longitude;
+		const c = dx.latitude - at.latitude;
+		const d = dy.latitude - at.latitude;
+		const errorLon = longitude - at.longitude;
+		const errorLat = latitude - at.latitude;
+		const det = a * d - b * c;
+		x += (d * errorLon - b * errorLat) / det;
+		y += (a * errorLat - c * errorLon) / det;
+	}
+	return [x, y];
+}
+
+/** Windows-1250, the code page of the city's shapefile, for the letters its names use. */
+const windows1250 = (text: string) =>
+	Buffer.from(
+		[...text].map(
+			(letter) =>
+				({
+					Š: 0x8a,
+					š: 0x9a,
+					Ž: 0x8e,
+					ž: 0x9e,
+					Č: 0xc8,
+					č: 0xe8,
+					Ć: 0xc6,
+					ć: 0xe6,
+					Đ: 0xd0,
+					đ: 0xf0,
+				})[letter] ?? letter.charCodeAt(0),
+		),
+	);
+
+/** Zagreb's districts as the city publishes them: a ZIP of a polygon shapefile in HTRS96/TM. */
+export function districtsArchive(): Buffer {
+	const polygons = HR_FIXTURE_DISTRICTS.map(([, [west, south, east, north]]): ShpRing[] => {
+		const corner = (longitude: number, latitude: number) => {
+			const [x, y] = project(
+				(e, n) => transverseMercatorToLonLat(e, n, HTRS96_TM),
+				longitude,
+				latitude,
+				[458_000, 5_073_000],
+			);
+			return { x, y };
+		};
+		// Clockwise, the first point repeated last.
+		const ring = [
+			corner(west, south),
+			corner(west, north),
+			corner(east, north),
+			corner(east, south),
+			corner(west, south),
+		];
+		return [ring];
+	});
+	const dbf = writeDbf(
+		[
+			{ name: "JMS_MB", type: "C", length: 6 },
+			{ name: "JMS_IME", type: "C", length: 150 },
+		],
+		HR_FIXTURE_DISTRICTS.map(([name], index) => ({
+			JMS_MB: String(index + 1).padStart(5, "0"),
+			JMS_IME: name,
+		})),
+		{ encoding: windows1250 },
+	);
+	return writeStoredZip(
+		[
+			{ name: "RPJ_GC.shp", data: writeShpPolygons(polygons) },
+			{ name: "RPJ_GC.dbf", data: dbf },
+		],
+		{ deflate: true },
+	);
+}
+
+const GML_HEAD =
+	'<?xml version="1.0" encoding="UTF-8"?><wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:ad="http://inspire.ec.europa.eu/schemas/ad/4.0" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:gn="http://inspire.ec.europa.eu/schemas/gn/4.0" xmlns:xlink="http://www.w3.org/1999/xlink">';
+
+/** A street's or settlement's feature of the register's GML (`level`: an administrative unit's). */
+const nameFeature = (feature: string, id: number, name: string, level = "4thOrder") =>
+	`<wfs:member><ad:${feature} gml:id="${feature}.${id}"><ad:name><gn:GeographicalName><gn:spelling><gn:SpellingOfName><gn:text>${name}</gn:text></gn:SpellingOfName></gn:spelling></gn:GeographicalName></ad:name>${feature === "AdminUnitName" ? `<ad:level xlink:href="http://inspire.ec.europa.eu/codelist/AdministrativeHierarchyLevel/${level}"/>` : ""}</ad:${feature}></wfs:member>`;
+
+/**
+ * The State Geodetic Administration's addresses as its INSPIRE download publishes them: a ZIP of
+ * `Address.gml` (each house number with its point in ETRS89-LAEA, northing first), and the
+ * streets and settlements it refers to.
+ */
+export function addressesArchive(): Buffer {
+	const streets = [...new Set(HR_FIXTURE_ADDRESSES.map(([, street]) => street))];
+	const settlements = [...new Set(HR_FIXTURE_ADDRESSES.map(([settlement]) => settlement))];
+	const members: string[] = [];
+	let id = 1;
+	for (const [settlement, street, numbers, longitude, latitude] of HR_FIXTURE_ADDRESSES) {
+		const [easting, northing] = project(
+			laeaEuropeToLonLat,
+			longitude,
+			latitude,
+			[4_800_000, 2_500_000],
+		);
+		for (const number of numbers) {
+			members.push(
+				`<wfs:member><ad:Address gml:id="Address.${id++}"><ad:position><ad:GeographicPosition><ad:geometry><gml:Point srsName="http://www.opengis.net/def/crs/EPSG/0/3035"><gml:pos>${northing.toFixed(3)} ${easting.toFixed(3)}</gml:pos></gml:Point></ad:geometry></ad:GeographicPosition></ad:position><ad:locator><ad:AddressLocator><ad:designator><ad:LocatorDesignator><ad:designator>${number}</ad:designator></ad:LocatorDesignator></ad:designator></ad:AddressLocator></ad:locator><ad:component xlink:href="#ThoroughfareName.${streets.indexOf(street) + 1}"/><ad:component xlink:href="#AdminUnitName.${settlements.indexOf(settlement) + 1}"/><ad:component xlink:href="#AdminUnitName.999"/></ad:Address></wfs:member>`,
+			);
+		}
+	}
+	const file = (body: string) => Buffer.from(`${GML_HEAD}${body}</wfs:FeatureCollection>`);
+	return writeStoredZip(
+		[
+			{
+				name: "ThoroughfareName.gml",
+				data: file(
+					streets.map((name, index) => nameFeature("ThoroughfareName", index + 1, name)).join(""),
+				),
+			},
+			{
+				name: "AdminUnitName.gml",
+				data: file(
+					[
+						...settlements.map((name, index) => nameFeature("AdminUnitName", index + 1, name)),
+						nameFeature("AdminUnitName", 999, "Hrvatska", "1stOrder"),
+					].join(""),
+				),
+			},
+			{ name: "Address.gml", data: file(members.join("")) },
+		],
+		{ deflate: true },
+	);
 }
 
 /** An institution (DZ / Koncesionari): code, name, office, address. */
@@ -897,6 +1066,28 @@ export function pharmacyRows(options: HrInstitutionFixtureOptions = {}): XlsCell
 			"Ogledna obala",
 			"7",
 		),
+		// Zagreb's pharmacies, all at post office 10000 "Zagreb": placed in the district of their
+		// street and number, or in the city as a whole for a street the register lacks; and one
+		// whose list wrote its street's last words as its town, in Zagreb County.
+		...(
+			[
+				[10000, "Zagreb", "Primjerna ulica", "3"],
+				[10000, "Zagreb", "Primjerna ulica", "14"],
+				[10000, "Zagreb", "Nepoznata ulica", "1"],
+				[10410, "Velika Gorica", "Avenija Velika Gorica", "5"],
+			] as const
+		).map(([postcode, post, street, number]) =>
+			row(
+				"Zagreb",
+				"Ljekarna Ogledna",
+				"ustanova",
+				"ljekarnička jedinica",
+				postcode,
+				post,
+				street,
+				number,
+			),
+		),
 		row("Zagreb", "DZ Primjer", "ustanova", "sjedište", 10000, "Zagreb", "Uzorna cesta", "4"),
 		...Array.from({ length: 420 }, (_, index) => {
 			const [town, office] = FILLER_TOWN(index);
@@ -992,6 +1183,8 @@ export function writeHrFixtures(
 	writeFileSync(join(dir, "hr-geonames.txt"), geonamesExtract());
 	writeFileSync(join(dir, "hr-postcodes.txt"), postcodesFile());
 	writeFileSync(join(dir, "hr-places-state.json"), `{ "date": "${HR_FIXTURE_PLACES_DATE}" }\n`);
+	writeFileSync(join(dir, "hr-dgu-addresses.zip"), addressesArchive());
+	writeFileSync(join(dir, "hr-zagreb-districts.zip"), districtsArchive());
 }
 
 if (import.meta.main) {

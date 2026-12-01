@@ -162,6 +162,8 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"Listing.pharmacyCoverage": ["DE"],
 	"Listing.gpCoverage": ["LV"],
 	"Listing.healthCentreCoverage": ["SE"],
+	// Croatia's listings of institutions, and its places' counts of doctors and institutions.
+	"Listing.croatian": ["HR"],
 	// Read by no locale's pages: the root page outside every market (in English and French), the
 	// development gallery (`/_ui`, not served in production), and the platform staff's screens.
 	International: [],

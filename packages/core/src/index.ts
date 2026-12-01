@@ -142,6 +142,7 @@ export {
 	type ItPlaceSegment,
 	ieFacilitySlug,
 	ieUrlKey,
+	isHrDerivedScheme,
 	isValidAtSourceId,
 	isValidBeSourceId,
 	isValidChSourceId,

@@ -20,7 +20,8 @@ export function LinkColumns({
 	columns = 4,
 }: {
 	items: readonly CountLink[];
-	count: (value: number) => string;
+	/** The count of a link, in words (its key tells a listing from a place). */
+	count: (value: number, key: string | number) => string;
 	columns?: keyof typeof COLUMNS;
 }) {
 	return (
@@ -30,7 +31,7 @@ export function LinkColumns({
 				<li key={item.key} className="min-h-11 py-2.5 text-body">
 					<TextLink href={item.href}>{item.label}</TextLink>{" "}
 					<span className="whitespace-nowrap tabular text-meta text-ink-muted">
-						{count(item.count)}
+						{count(item.count, item.key)}
 					</span>
 				</li>
 			))}
@@ -50,7 +51,8 @@ export function ShortList({
 	columns = 4,
 }: {
 	items: readonly CountLink[];
-	count: (value: number) => string;
+	/** The count of a link, in words (its key tells a listing from a place). */
+	count: (value: number, key: string | number) => string;
 	/** The disclosure's label ("Show more"). */
 	more: string;
 	shown?: number;

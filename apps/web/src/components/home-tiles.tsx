@@ -70,7 +70,7 @@ function Tiles({
 	closing,
 }: {
 	items: readonly CountLink[];
-	count: (value: number) => string;
+	count: (value: number, key: string | number) => string;
 	/** Each tile's kind of care, from its key (a listing's slug). Places have none. */
 	icons: boolean;
 	/** A last tile after the items: the directory by place, on a hub. */
@@ -93,7 +93,9 @@ function Tiles({
 							<span className="text-body font-medium leading-snug [overflow-wrap:anywhere] group-hover:underline">
 								{item.label}
 							</span>
-							<span className="tabular text-meta text-ink-muted">{count(item.count)}</span>
+							<span className="tabular text-meta text-ink-muted">
+								{count(item.count, item.key)}
+							</span>
 						</span>
 					</NextLink>
 				</li>
@@ -128,7 +130,7 @@ function ShortTiles({
 	closing,
 }: {
 	items: readonly CountLink[];
-	count: (value: number) => string;
+	count: (value: number, key: string | number) => string;
 	more: string;
 	shown: number;
 	icons: boolean;
@@ -167,7 +169,7 @@ export function SpecialtyTiles({
 	shown = 8,
 }: {
 	items: readonly CountLink[];
-	count: (value: number) => string;
+	count: (value: number, key: string | number) => string;
 	/** The disclosure's label ("Show more"). */
 	more: string;
 	shown?: number;
@@ -187,7 +189,7 @@ export function PlaceTiles({
 	shown = 11,
 }: {
 	items: readonly CountLink[];
-	count: (value: number) => string;
+	count: (value: number, key: string | number) => string;
 	more: string;
 	closing: { label: string; href: string };
 	shown?: number;
@@ -215,7 +217,7 @@ export function PlaceColumns({
 	shown = 16,
 }: {
 	items: readonly CountLink[];
-	count: (value: number) => string;
+	count: (value: number, key: string | number) => string;
 	more: string;
 	shown?: number;
 }) {
@@ -226,7 +228,7 @@ export function PlaceColumns({
 				<li key={place.key} className="min-h-11 break-inside-avoid py-2 text-body">
 					<TextLink href={place.href}>{place.label}</TextLink>{" "}
 					<span className="whitespace-nowrap tabular text-meta text-ink-muted">
-						{count(place.count)}
+						{count(place.count, place.key)}
 					</span>
 				</li>
 			))}

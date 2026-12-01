@@ -5059,9 +5059,21 @@ is tried once more one folder up, where the file is, and the run logs it.
 The places are GeoNames' (CC BY 4.0, "GeoNames, geonames.org"): its Croatian
 extract (`https://download.geonames.org/export/dump/HR.zip`) and postal codes
 (`https://download.geonames.org/export/zip/HR.zip`), about 1.5 MB together.
-The State Geodetic Administration's register of spatial units (DGU, also under
-an open licence) is not used: its web feature service needs an agreement, and
-its open download is a 219 MB INSPIRE file.
+Zagreb's streets (#292) come from two more files, both under the Government's
+Otvorena dozvola (`https://data.gov.hr/otvorena-dozvola`), credited with its
+sentence, the day they were read and their address:
+
+- the State Geodetic Administration's addresses (Državna geodetska uprava,
+  INSPIRE download "Adrese",
+  `https://geoportal.dgu.hr/services/atom/INSPIRE_Addresses_(AD).zip`, about
+  90 MB, updated weekly): every house number with its point (ETRS89-LAEA), its
+  street and its settlement, GML streamed from the archive (2.6 GB inflated,
+  never held whole);
+- the City of Zagreb's districts (data.zagreb.hr, "Gradske četvrti – prostorna
+  jedinica mjesne samouprave za područje Grada Zagreba", a 250 kB shapefile in
+  HTRS96/TM), whose seventeen polygons GeoNames names alike.
+
+The register's web feature service, which needs an agreement, is not used.
 
 ### Fetching
 
@@ -5160,7 +5172,13 @@ practice's municipality. Istria's bilingual names are written in Croatian
 (`Umag`, not `Umag-Umago`). The settlements (about 12,400, with their postcodes)
 are kept as a locator in `directory.meta` (`hr:locator`), and written to
 `directory.place_names` (source `hr-places`) so the search finds a village in its
-municipality; "Zagreb" finds the City of Zagreb.
+municipality; "Zagreb" finds the City of Zagreb. The locator also keeps Zagreb's
+streets: each house number of the register is put in the district whose polygon
+holds its point, and a street wholly in one district keeps that district, a
+street across districts its house numbers and their districts (5,213 streets,
+91 across districts, December 2026); with the streets of Zagreb County's
+settlements, by name. Points are never kept: a practice stays at its district's
+point. The locator is about 2 MB; reading the archive takes about 8 s and 700 MB.
 
 A practice is placed in the town, municipality or district its row names, among
 the counties of the insurer's regional office (`PU Zagreb`: the City of Zagreb
@@ -5175,9 +5193,24 @@ The address's town line is the settlement (`sites.commune_label`, carried as
 An institution's location is placed the same way, its town standing for both
 the settlement and the municipality the outpatient list does not tell apart;
 when its office's counties hold no place of that name (`Pag i Novalja`, a
-provider of one office working across a county line), anywhere in Croatia. An
-address in the City of Zagreb names no city district: it is placed in the
-district nearest Zagreb's centre (Gornji grad – Medveščak), at city precision.
+provider of one office working across a county line), anywhere in Croatia.
+
+A list that writes only the city ("Zagreb", "Grad Zagreb": the pharmacies, the
+hospitals, some outpatient care) names no city district (#292). Such a practice
+is put in the district of its street and house number, the register's street
+matched word for word, else in another form of its words (`Kišpatićeva` for
+`Ulica Mije Kišpatića`, `Av. G. Šuška` for `Avenija Gojka Šuška`), else with
+fewer of them; on a street across districts by its number, or by its
+neighbours' of the same side when they agree. When the district cannot be told
+(a street the register does not know, a street of two districts without a
+number), the practice is in the City of Zagreb as a whole: its site's place is
+the department `21`, listed on the city's pages and on none of its districts',
+never in a district picked by default. Its post office is the list's (`10000`),
+never one GeoNames gives a settlement of the city (`10000 Sljeme`). A practice
+of the Zagreb office that the list puts in a town of Zagreb County whose name
+is the last word of its street (`Avenija Dubrava 49, 10342 Dubrava`) is moved
+to Zagreb when that street is Zagreb's word for word and none of the town's
+streets in the register is it, without the town's post office.
 
 ### Guards
 
@@ -5198,7 +5231,8 @@ runs (`ETL_HR_SCHEDULE_ARGS` passes it flags); the lists change about once a
 month, and an unchanged set of files ends the run after its download. Exit
 codes: 1 failed, 2 blocked, 3 imported without a list that could not be fetched
 or read. Environment: `ETL_HR_SOURCES`, `ETL_HR_PAGE_URL`, `ETL_HR_GEONAMES_URL`,
-`ETL_HR_POSTCODES_URL` and `ETL_HR_SOURCE_DIR` (like `--source-dir`).
+`ETL_HR_POSTCODES_URL`, `ETL_HR_ADDRESSES_URL`, `ETL_HR_DISTRICTS_URL` and
+`ETL_HR_SOURCE_DIR` (like `--source-dir`).
 
 ### Measured run (files of 3 November 2026)
 
@@ -5230,6 +5264,17 @@ placed (38 by their post office, the list writing their town `Sl. Brod` or
 `V.Gorica`), 11 unplaced; 63 hospitals, all placed (5 by their post office, the
 directory writing `Grad Zagreb`). Everything together: 6,595 pages, 6,783 sites,
 6,768 placed.
+
+With Zagreb's streets (#292, HZZO's files and the register's addresses as
+downloaded on 1 December 2026): of the 358 sites whose list writes only the
+city, 323 are placed in the district of their street and 35 in the City of
+Zagreb as a whole (16 home physiotherapy providers without a street, 9
+outpatient sites, 8 pharmacies, 1 hospital, and 1 family doctor whose row has
+no street); one pharmacy (`Avenija Dubrava 49`) moves from the municipality of
+Dubrava to Zagreb. Zagreb's 222 pharmacies, 201 of them in Gornji grad –
+Medveščak before, are now spread over 17 districts (Medveščak 14), 8 in the
+city as a whole; its 13 hospitals over 6 districts, 1 in the city. The dry run
+changes 334 of 6,595 pages (5.06%) and unpublishes none.
 
 ### Local development
 

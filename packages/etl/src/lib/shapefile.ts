@@ -17,7 +17,9 @@ export type DbfTable = { fields: DbfField[]; records: Record<string, string>[] }
  */
 export function readDbf(
 	data: Buffer,
-	{ encoding = "utf-8" }: { encoding?: "utf-8" | "windows-1252" | "windows-1257" } = {},
+	{
+		encoding = "utf-8",
+	}: { encoding?: "utf-8" | "windows-1250" | "windows-1252" | "windows-1257" } = {},
 ): DbfTable {
 	if (data.length < 33) throw new Error("DBF file too short");
 	const count = data.readUInt32LE(4);
@@ -96,11 +98,14 @@ export function readShpPoints(data: Buffer): ShpPoint[] {
 	return points;
 }
 
-/** Writes a .dbf of text fields: fixtures only. */
+/**
+ * Writes a .dbf of text fields: fixtures only. `encoding` names Node's encoding of the text, or
+ * encodes it (a code page Node lacks, Windows-1250).
+ */
 export function writeDbf(
 	fields: readonly DbfField[],
 	records: readonly Record<string, string>[],
-	{ encoding = "utf8" }: { encoding?: "utf8" | "latin1" } = {},
+	{ encoding = "utf8" }: { encoding?: "utf8" | "latin1" | ((text: string) => Buffer) } = {},
 ) {
 	const headerLength = 32 + fields.length * 32 + 1;
 	const recordLength = 1 + fields.reduce((sum, field) => sum + field.length, 0);
@@ -120,7 +125,10 @@ export function writeDbf(
 	records.forEach((record, index) => {
 		let offset = headerLength + index * recordLength + 1;
 		for (const field of fields) {
-			const value = Buffer.from(record[field.name] ?? "", encoding).subarray(0, field.length);
+			const text = record[field.name] ?? "";
+			const value = (
+				typeof encoding === "function" ? encoding(text) : Buffer.from(text, encoding)
+			).subarray(0, field.length);
 			value.copy(data, offset);
 			offset += field.length;
 		}

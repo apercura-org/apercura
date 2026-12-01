@@ -1,4 +1,4 @@
-import { practitionerRoute } from "@apercura/core";
+import { isHrDerivedScheme, practitionerRoute } from "@apercura/core";
 import {
 	cyKindSlugOf,
 	deKindSlugOf,
@@ -30,6 +30,7 @@ import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname, permanentRedirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
+import { croatianSourceDates } from "~/lib/croatian-wording";
 import { relatedGuides } from "~/lib/guides/catalog";
 import { genderOf, getTaxonomyLabels, inSentence } from "~/lib/labels";
 import { professionFees, professionSlugOf, showsBillingFacts } from "~/lib/market";
@@ -144,10 +145,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		place: place ?? "",
 		fees: professionFees(locale, payload.professionCode) ? "sector" : "other",
 	};
+	// A Croatian institution's description names its locations, never a doctor's practices.
+	const institution = payload.country === "HR" && isHrFacilityProfession(payload.professionCode);
 	const descriptionOf = (withPlace: boolean) =>
 		bookable
 			? t(withPlace ? "metaDescriptionBookablePlace" : "metaDescriptionBookable", values)
-			: t(withPlace ? "metaDescriptionPlace" : "metaDescription", values);
+			: institution
+				? t(
+						withPlace ? "croatianFacts.metaDescriptionPlace" : "croatianFacts.metaDescription",
+						values,
+					)
+				: t(withPlace ? "metaDescriptionPlace" : "metaDescription", values);
 	return pageMetadata({
 		locale,
 		href,
@@ -237,8 +245,37 @@ export default async function PractitionerPage({ params }: Props) {
 	// municipality.
 	const ownTown = slovenian || payload.country === "HR" || payload.country === "NL";
 	const identifier = displayId(payload);
-	const { sources, slovenianDates, sourceDates } = await pageSourcesOf(page, locale);
+	const {
+		sources,
+		slovenianDates,
+		sourceDates: registryDates,
+		croatianDates,
+	} = await pageSourcesOf(page, locale);
 	const tInstitutional = await getTranslations({ locale, namespace: "Institutional" });
+	// Croatia: the date of each HZZO list the page comes from, beside the day of the import (a
+	// pharmacy's list may be years older than the import that read it).
+	const sourceDates =
+		payload.country === "HR"
+			? croatianSourceDates(
+					tInstitutional,
+					locale,
+					payload.activities.map((activity) => activity.source),
+					croatianDates,
+				)
+			: registryDates;
+	// A Croatian institution's identifier: HZZO's code of it, or, for a pharmacy or a hospital,
+	// which HZZO numbers neither, the key of its page, said to be Apercura's.
+	const identifierLabel = institution
+		? isHrDerivedScheme(payload.idScheme)
+			? t("croatianFacts.pageKey")
+			: t("croatianFacts.code")
+		: tP("rpps");
+	const statusNote =
+		status === "claimed"
+			? undefined
+			: institution
+				? t(status === "verified" ? "croatianFacts.verifiedNote" : "croatianFacts.unclaimedNote")
+				: tP(`statusNote.${status}`);
 
 	// Where the facts come from, once, under them: each source by name, with its attribution
 	// word for word where an open licence (CC BY 4.0, the OGL) asks for it, and the date of the
@@ -360,10 +397,10 @@ export default async function PractitionerPage({ params }: Props) {
 						name={name}
 						profession={listingLabel}
 						rpps={identifier}
-						rppsLabel={tP("rpps")}
+						rppsLabel={identifierLabel}
 						status={status}
 						statusLabel={tP(`status.${status}`)}
-						statusNote={status === "claimed" ? undefined : tP(`statusNote.${status}`)}
+						statusNote={statusNote}
 						headline={content.headline}
 						address={sites[0]?.addressLines.join(", ")}
 						photo={
@@ -381,6 +418,7 @@ export default async function PractitionerPage({ params }: Props) {
 								booking={page.booking}
 								practitionerId={page.practitionerId}
 								practitionerName={name}
+								institution={institution}
 							/>
 						</div>
 					</div>
@@ -388,7 +426,7 @@ export default async function PractitionerPage({ params }: Props) {
 						<PresentationSection bio={content.bio} headingId="presentation-heading" />
 						<section aria-labelledby="sites-heading" className={rhythm.blocks}>
 							<h2 id="sites-heading" className={sectionTitle}>
-								{tP("sitesHeading")}
+								{institution ? t("croatianFacts.sitesHeading") : tP("sitesHeading")}
 							</h2>
 							{sites.map((site, index) => (
 								<PlaceCard
@@ -461,7 +499,7 @@ export default async function PractitionerPage({ params }: Props) {
 					{page.commune ? (
 						<LinkRows
 							id="ring-heading"
-							heading={t("ring.heading", {
+							heading={t(institution ? "croatianFacts.ringHeading" : "ring.heading", {
 								occupation: inSentence(
 									labels.listing(payload.listingSlug, gender) ?? listingLabel,
 									locale,

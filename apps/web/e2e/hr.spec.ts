@@ -24,7 +24,7 @@ const LABORATORY = "/hr/ustanova/med-lab-uzorak-petra-hrl555300002";
 const PHARMACY = "/hr/ustanova/ljekarna-petra-uzorak-mag-pharm-hrpd114d1f9f4";
 /** A pharmacy's depot in a village of Grubišno Polje. */
 const DEPOT = "/hr/ustanova/ljekarna-primjer-hrp90dcaedc83";
-/** A hospital the directory places in "Grad Zagreb", placed by its post office. */
+/** A hospital the directory places in "Grad Zagreb", placed in the district of its street. */
 const HOSPITAL = "/hr/ustanova/specijalna-bolnica-primjer-hrb013b064bef";
 
 test.use({ locale: "hr-HR" });
@@ -331,4 +331,66 @@ test("Croatia's sitemaps list its pages at their Croatian paths", async ({ reque
 	expect(doctors).toContain("/hr/ustanova/poliklinika-primjer-hrs555100001");
 	expect(doctors).not.toContain("/hr/lijecnik/poliklinika-primjer");
 	expect(doctors).not.toContain("/praticien/");
+});
+
+test("an institution speaks as one: its key, its notes, its counts, its list's date (#292)", async ({
+	page,
+}) => {
+	await page.goto(PHARMACY);
+	const main = page.locator("main");
+	// A pharmacy's key is Apercura's, said so; never "Šifra liječnika", never "the doctor".
+	await expect(page.getByText("Ključ stranice (Apercura)").first()).toBeVisible();
+	await expect(page.getByText(/Ustanova stranicu još nije dopunila/).first()).toBeVisible();
+	await expect(page.getByRole("heading", { name: "Lokacije" })).toBeVisible();
+	await expect(page.getByText("Vrsta ustanove", { exact: true }).first()).toBeVisible();
+	await expect(main.getByText(/liječni/i)).toHaveCount(0);
+	// Its list's own date beside the day of the import.
+	await expect(
+		page.getByText(/Popis ugovorenih ljekarni u RH: stanje \d+\. \S+ \d{4}\./),
+	).toBeVisible();
+	await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+		"content",
+		/lokacije i adrese/,
+	);
+	// No HZZO identifier claimed for a key Apercura derives.
+	const pharmacy = (await graphOf(page)).find((item) => item["@type"] === "Pharmacy");
+	expect(pharmacy?.identifier).toBeUndefined();
+	await page.goto(HOSPITAL);
+	expect(
+		(await graphOf(page)).find((item) => item["@type"] === "Hospital")?.identifier,
+	).toBeUndefined();
+	// HZZO's own code of a polyclinic keeps its name.
+	await page.goto(POLYCLINIC);
+	await expect(page.getByText("Šifra (HZZO)").first()).toBeVisible();
+
+	// Listings of institutions count institutions; doctors' listings count doctors.
+	await page.goto("/hr/ljekarne/splitsko-dalmatinska/split");
+	await expect(page.getByText(/navode \d+ ustanov\S* s lokacijom u mjestu Split/)).toBeVisible();
+	await expect(main.getByText(/\d+ liječni|s ordinacijom/)).toHaveCount(0);
+	await page.goto("/hr/obiteljska-medicina/bjelovarsko-bilogorska/bjelovar");
+	await expect(page.getByText(/navode \d+ liječnika s ordinacijom/)).toBeVisible();
+	// The home: a listing's tile in its own words, never a pharmacy counted as a doctor.
+	await page.goto("/hr");
+	await expect(
+		page
+			.locator('a[href="/hr/ljekarne"]')
+			.filter({ hasText: /ustanov/ })
+			.first(),
+	).toBeVisible();
+	await expect(page.locator('a[href="/hr/ljekarne"]').filter({ hasText: /liječnik/ })).toHaveCount(
+		0,
+	);
+});
+
+test("a Zagreb institution is in the district of its street, else in the city as a whole (#292)", async ({
+	page,
+}) => {
+	// The hospital's directory writes only "Grad Zagreb": its street's district, never Sljeme.
+	await page.goto(HOSPITAL);
+	await expect(page.getByText("Novi Zagreb - zapad").first()).toBeVisible();
+	await expect(page.getByText(/Sljeme/)).toHaveCount(0);
+	// The pharmacies on the city's listing: by district, and one in the city as a whole.
+	await page.goto("/hr/ljekarne/grad-zagreb");
+	await expect(page.getByText("Ljekarna Ogledna").first()).toBeVisible();
+	await expect(page.getByText(/Gornji grad - Medveščak/)).toHaveCount(0);
 });

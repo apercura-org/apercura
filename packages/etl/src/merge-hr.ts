@@ -64,7 +64,13 @@ export type HrSite = {
 	postcode: string | null;
 	/** The settlement (`Veliki Zdenci`): the address's town line, never the municipality. */
 	settlement: string | null;
+	/** The town, municipality or city district (GeoNames' code): the site's place. */
 	commune: string | null;
+	/**
+	 * The county (official code), the site's place when it has no commune: a Zagreb institution
+	 * whose district cannot be told is in the City of Zagreb as a whole.
+	 */
+	county: string | null;
 	longitude: number | null;
 	latitude: number | null;
 	placed_by: HrPlacedBy | null;
@@ -243,6 +249,7 @@ export function buildHrBatch(
 						locator.caseText(row.settlement) ??
 						locator.caseText(row.municipality),
 					commune: location?.commune ?? null,
+					county: location?.county ?? null,
 					longitude: location?.longitude ?? null,
 					latitude: location?.latitude ?? null,
 					placed_by: location?.by ?? null,
@@ -321,6 +328,9 @@ function buildFacilities(
 						settlement: where.settlement,
 						municipality: where.municipality,
 						postcode: where.postcode,
+						street: where.street,
+						number: where.number,
+						line: where.line,
 					};
 					const location =
 						locator.locate({ office: row.office, ...place }) ??
@@ -335,13 +345,17 @@ function buildFacilities(
 						address_line: where.line
 							? locator.caseText(where.line)
 							: locator.streetLine(where.street, where.number),
-						// The list's post office, else the settlement's when it has one.
-						postcode: where.postcode ?? location?.postcode ?? null,
+						// The list's post office, else the settlement's when it has one; never the post
+						// office of a town the practice was moved out of.
+						postcode: location?.moved
+							? location.postcode
+							: (where.postcode ?? location?.postcode ?? null),
 						settlement:
 							location?.settlement ??
 							locator.caseText(where.settlement) ??
 							locator.caseText(where.municipality),
 						commune: location?.commune ?? null,
+						county: location?.county ?? null,
 						longitude: location?.longitude ?? null,
 						latitude: location?.latitude ?? null,
 						placed_by: location?.by ?? null,
@@ -407,8 +421,8 @@ const PEOPLE_COLUMNS = `id_scheme text, national_id text, first_name text, last_
 	first_name_source text, last_name_source text, profession_code text,
 	primary_specialty_code text, listing_slug text, slug text`;
 const SITE_COLUMNS = `source_key text, name text, kind text, address_line text, postcode text,
-	settlement text, commune text, longitude double precision, latitude double precision,
-	placed_by text`;
+	settlement text, commune text, county text, longitude double precision,
+	latitude double precision, placed_by text`;
 const ACTIVITY_COLUMNS = `source text, source_key text, id_scheme text, national_id text,
 	site_key text, activity_code text, practice_kind text`;
 const QUALIFICATION_COLUMNS = `id_scheme text, national_id text, source text, type_code text,
@@ -428,7 +442,7 @@ export async function stageHr(tx: TransactionSql, batch: HrBatch) {
 	await insertJson(tx, "hr_people", PEOPLE_COLUMNS, batch.people);
 	await insertJson(
 		tx,
-		"hr_sites (source_key, name, kind, address_line, postcode, settlement, commune, longitude, latitude, placed_by)",
+		"hr_sites (source_key, name, kind, address_line, postcode, settlement, commune, county, longitude, latitude, placed_by)",
 		SITE_COLUMNS,
 		batch.sites,
 	);
@@ -468,6 +482,15 @@ export async function stageHr(tx: TransactionSql, batch: HrBatch) {
 		UPDATE hr_sites s SET place_id = p.id
 		FROM directory.places p
 		WHERE p.country = 'HR' AND p.kind = 'commune' AND p.code = s.commune
+			AND p.removed_at IS NULL
+	`;
+	// A site of a county as a whole (a Zagreb institution whose district cannot be told): the
+	// county is its place, listed on the county's pages and on none of its towns'.
+	await tx`
+		UPDATE hr_sites s SET place_id = p.id
+		FROM directory.places p
+		WHERE s.commune IS NULL AND s.county IS NOT NULL
+			AND p.country = 'HR' AND p.kind = 'department' AND p.code = s.county
 			AND p.removed_at IS NULL
 	`;
 	await tx`ANALYZE hr_sites`;

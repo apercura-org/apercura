@@ -16,6 +16,7 @@ import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname, type Href } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
+import { forListing } from "~/lib/croatian-wording";
 import { guidesForListing } from "~/lib/guides/catalog";
 import { getTaxonomyLabels, inSentence } from "~/lib/labels";
 import {
@@ -78,7 +79,7 @@ async function resolve(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale, listingSlug, data, indexable, href } = await resolve(params);
-	const t = await getTranslations({ locale, namespace: "Listing" });
+	const t = forListing(await getTranslations({ locale, namespace: "Listing" }), listingSlug);
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(listingSlug) ?? listingSlug;
 	const count = data.landing.practitionerCount;
@@ -100,7 +101,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SpecialtyHub({ params }: Props) {
 	const { locale, country, listingSlug, data, href } = await resolve(params);
 	setRequestLocale(locale);
-	const t = await getTranslations({ locale, namespace: "Listing" });
+	const t = forListing(await getTranslations({ locale, namespace: "Listing" }), listingSlug);
 	const tHome = await getTranslations({ locale, namespace: "HomePage" });
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(listingSlug) ?? listingSlug;

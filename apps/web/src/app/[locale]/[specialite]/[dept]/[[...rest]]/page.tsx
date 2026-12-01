@@ -18,6 +18,7 @@ import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname, type Href, Link, permanentRedirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
+import { forListing } from "~/lib/croatian-wording";
 import { guidesForListing } from "~/lib/guides/catalog";
 import { getTaxonomyLabels, inSentence } from "~/lib/labels";
 import {
@@ -168,7 +169,10 @@ function nameRange(rows: readonly { firstName: string; lastName: string }[]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const resolved = await resolve(params);
 	const { locale, data, page, pages } = resolved;
-	const t = await getTranslations({ locale, namespace: "Listing" });
+	const t = forListing(
+		await getTranslations({ locale, namespace: "Listing" }),
+		resolved.listingSlug,
+	);
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(resolved.listingSlug) ?? resolved.listingSlug;
 	const place = placeLabel(resolved.place, resolved.country);
@@ -216,7 +220,7 @@ export default async function LandingPage({ params }: Props) {
 	const { locale, country, data, department, place, placeSlug, listingSlug, page, pages } =
 		resolved;
 	setRequestLocale(locale);
-	const t = await getTranslations({ locale, namespace: "Listing" });
+	const t = forListing(await getTranslations({ locale, namespace: "Listing" }), listingSlug);
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(listingSlug) ?? listingSlug;
 	const placeName = placeLabel(place, country);
@@ -314,6 +318,7 @@ export default async function LandingPage({ params }: Props) {
 				{data.nearby.length > 0 ? (
 					<PlaceChoice
 						locale={locale}
+						listingSlug={listingSlug}
 						id="nearby-heading"
 						title={
 							isRegion

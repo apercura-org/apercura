@@ -10,6 +10,7 @@ import {
 	estonia,
 	finland,
 	germany,
+	HR_STREET_SOURCE_IDS,
 	HZZO_LISTS_PAGE,
 	ireland,
 	italy,
@@ -602,24 +603,29 @@ export function croatianDate(date: string): string {
  * The attribution of a Croatian source, word for word. HZZO's open licence (Otvorena dozvola)
  * asks for its sentence, the date of the information and the address it was taken from:
  * "Sadrži informacije tijela javne vlasti u skladu s Otvorenom dozvolom" followed by the date of
- * the list the last Croatian import read, written in Croatian, and the HZZO page that links the
- * lists, then the changes Apercura made, which the licence asks the source statement to mark
- * (`HZZO_CHANGES`). Without a date the line is the sentence, the address and the changes.
- * GeoNames' line is its credit alone.
+ * the list (each list its own: the pharmacies' may be years older than the others'), written in
+ * Croatian, and the HZZO page that links the lists, then the changes Apercura made, which the
+ * licence asks the source statement to mark (`HZZO_CHANGES`). Without a date the line is the
+ * sentence, the address and the changes. The State Geodetic Administration's addresses and the
+ * City of Zagreb's districts, under the Government's Otvorena dozvola, carry the same sentence,
+ * the day they were read and their own address. GeoNames' line is its credit alone.
  */
 export function croatianAttribution(sourceId: string, date: string | null | undefined): string {
-	const attribution =
-		croatia.registries.find((source) => source.id === sourceId)?.attribution ?? "";
-	if (!attribution || !sourceId.startsWith("hr-hzzo-")) return attribution;
-	const statement = [attribution, date ? croatianDate(date) : null, HZZO_LISTS_PAGE]
-		.filter(Boolean)
-		.join(", ");
-	return `${statement} (${HZZO_CHANGES})`;
+	const source = croatia.registries.find((item) => item.id === sourceId);
+	const attribution = source?.attribution ?? "";
+	if (!attribution) return attribution;
+	const dated = (address: string) =>
+		[attribution, date ? croatianDate(date) : null, address].filter(Boolean).join(", ");
+	if (sourceId.startsWith("hr-hzzo-")) return `${dated(HZZO_LISTS_PAGE)} (${HZZO_CHANGES})`;
+	if ((HR_STREET_SOURCE_IDS as readonly string[]).includes(sourceId) && source) {
+		return dated(source.url);
+	}
+	return attribution;
 }
 
 /** The changes to HZZO's lists, marked in its source statement as the Otvorena dozvola asks. */
 export const HZZO_CHANGES =
-	"izmijenjeno: imena i adrese zapisani malim i velikim slovima, ordinacije smještene prema GeoNames";
+	"izmijenjeno: imena i adrese zapisani malim i velikim slovima, ordinacije smještene prema GeoNames, a zagrebačke ustanove prema adresama DGU-a i gradskim četvrtima Grada Zagreba";
 
 /**
  * The sources a Croatian page is built from, with the attribution each requires: the HZZO list

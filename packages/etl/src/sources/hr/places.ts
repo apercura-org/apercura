@@ -14,7 +14,9 @@
  * Settlements (naselja) are no pages: they locate the insurer's practices (`./locate.ts`) and are
  * found by name in the search (`directory.place_names`, source `hr-places`), in their town or
  * municipality. They are kept as one document, the locator, in `directory.meta` (`hr:locator`),
- * written by the same command.
+ * written by the same command, with Zagreb's streets and the district of each of their house
+ * numbers (`./streets.ts`, from the State Geodetic Administration's addresses and the City of
+ * Zagreb's districts).
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -26,6 +28,13 @@ import { type PlaceNameRow, type PlaceNamesStats, writePlaceNames } from "../../
 import { type ExistingPlace, type PlaceRow, type PlacesStats, writePlaces } from "../../lib/places";
 import { readZipEntries } from "../../lib/zip";
 import { foldLabel } from "./names";
+import {
+	boxAround,
+	buildHrStreets,
+	HR_STREET_URLS,
+	type HrStreets,
+	readZagrebDistricts,
+} from "./streets";
 
 /** GeoNames' Croatian files: the country extract and the postal codes (ZIP archives). */
 export const GEONAMES_HR_URLS = {
@@ -33,10 +42,18 @@ export const GEONAMES_HR_URLS = {
 	postcodes: "https://download.geonames.org/export/zip/HR.zip",
 } as const;
 
-/** The files of `--source-dir` (the archives' `HR.txt`, unpacked, or the archives themselves). */
+/** Every file the places are read from: GeoNames', the register's addresses, Zagreb's districts. */
+export const HR_PLACES_URLS = { ...GEONAMES_HR_URLS, ...HR_STREET_URLS } as const;
+
+/**
+ * The files of `--source-dir` (GeoNames' archives' `HR.txt`, unpacked, or the archives
+ * themselves; the register's addresses and Zagreb's districts as published, ZIP archives).
+ */
 export const HR_PLACE_FILES = {
 	geonames: "hr-geonames.txt",
 	postcodes: "hr-postcodes.txt",
+	addresses: "hr-dgu-addresses.zip",
+	districts: "hr-zagreb-districts.zip",
 } as const;
 
 /** The date the places were read (`{ "date": "YYYY-MM-DD" }`). */
@@ -122,6 +139,8 @@ export type HrPlaceSources = {
 	geonames: string;
 	/** The postal codes (GeoNames' postal `HR.txt`). */
 	postcodes: string;
+	/** The register's addresses (DGU's INSPIRE archive) and Zagreb's districts (a shapefile's ZIP). */
+	streets?: { addresses: Buffer; districts: Buffer };
 };
 
 /** A settlement of the locator: where a practice of the insurer's lists is put. */
@@ -150,7 +169,31 @@ export type HrLocator = {
 	date: string;
 	communes: HrLocatorCommune[];
 	settlements: HrLocatorSettlement[];
+	/**
+	 * Zagreb's streets and districts (`./streets.ts`); absent from a locator written before them,
+	 * whose Zagreb practices that name only the city are put in the city as a whole.
+	 */
+	streets?: HrStreets;
 };
+
+/** About 2 km, in degrees: the margin around Zagreb County's settlements whose streets are kept. */
+const AROUND_MARGIN = 0.02;
+
+/**
+ * Zagreb's streets and districts for a locator, from the register's addresses and the city's
+ * districts: the settlements around Zagreb are Zagreb County's (code 1), as GeoNames places them.
+ */
+export async function buildHrLocatorStreets(
+	locator: HrLocator,
+	files: { addresses: Buffer; districts: Buffer },
+): Promise<HrStreets> {
+	const districts = readZagrebDistricts(files.districts, locator.communes);
+	const around = boxAround(
+		locator.settlements.filter((settlement) => settlement.county === "1"),
+		AROUND_MARGIN,
+	);
+	return buildHrStreets(files.addresses, districts, around);
+}
 
 const round = (value: number) => Math.round(value * 1e6) / 1e6;
 
@@ -292,7 +335,20 @@ function textOf(data: Buffer): string {
 	return found.data.toString("utf8");
 }
 
-/** Reads the files saved in a directory (fixtures, `--source-dir`). */
+/** A file of `dir`, or null when it is not there. */
+async function readIfThere(path: string): Promise<Buffer | null> {
+	try {
+		return await readFile(path);
+	} catch (error) {
+		if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+		throw error;
+	}
+}
+
+/**
+ * Reads the files saved in a directory (fixtures, `--source-dir`); the register's addresses and
+ * Zagreb's districts when both are there.
+ */
 export async function readHrPlaceSources(dir: string): Promise<HrPlaceSources> {
 	const state = JSON.parse(await readFile(join(dir, HR_PLACES_STATE_FILE), "utf8")) as {
 		date?: unknown;
@@ -300,20 +356,26 @@ export async function readHrPlaceSources(dir: string): Promise<HrPlaceSources> {
 	if (typeof state.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(state.date)) {
 		throw new Error(`${HR_PLACES_STATE_FILE}: no date`);
 	}
+	const addresses = await readIfThere(join(dir, HR_PLACE_FILES.addresses));
+	const districts = await readIfThere(join(dir, HR_PLACE_FILES.districts));
 	return {
 		date: state.date,
 		geonames: textOf(await readFile(join(dir, HR_PLACE_FILES.geonames))),
 		postcodes: textOf(await readFile(join(dir, HR_PLACE_FILES.postcodes))),
+		...(addresses && districts ? { streets: { addresses, districts } } : {}),
 	};
 }
 
-/** Downloads GeoNames' two Croatian archives into `dir`, one after the other, then reads them. */
+/**
+ * Downloads the places' four archives into `dir` (GeoNames' two, the register's addresses,
+ * Zagreb's districts), one after the other, then reads them.
+ */
 export async function fetchHrPlaceSources(
 	dir: string,
 	today: string,
-	urls: { geonames: string; postcodes: string } = GEONAMES_HR_URLS,
+	urls: Record<keyof typeof HR_PLACE_FILES, string> = HR_PLACES_URLS,
 ): Promise<HrPlaceSources> {
-	for (const key of ["geonames", "postcodes"] as const) {
+	for (const key of ["geonames", "postcodes", "addresses", "districts"] as const) {
 		await downloadFile({
 			key: `hr-${key}`,
 			url: urls[key],
@@ -424,12 +486,20 @@ export async function importHrPlaces(
 	sql: Sql,
 	sources: HrPlaceSources,
 	runId: number,
-): Promise<PlacesStats & { settlements: number; names: PlaceNamesStats }> {
+): Promise<
+	PlacesStats & {
+		settlements: number;
+		names: PlaceNamesStats;
+		streets: { zagreb: number; acrossDistricts: number; around: number } | null;
+	}
+> {
 	const locator = buildHrLocator(sources);
 	const counties = new Set(locator.communes.map((commune) => commune.county));
 	const empty = Object.keys(HR_COUNTIES).filter((code) => !counties.has(code));
 	if (empty.length > 0)
 		throw new Error(`counties without towns or municipalities: ${empty.join(", ")}`);
+	// Before anything is written: a broken archive leaves the places and the locator as they were.
+	if (sources.streets) locator.streets = await buildHrLocatorStreets(locator, sources.streets);
 	const stats = await writePlaces(
 		sql,
 		"HR",
@@ -443,7 +513,18 @@ export async function importHrPlaces(
 		VALUES (${HR_LOCATOR_KEY}, ${JSON.stringify(locator)}, now())
 		ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = now()
 	`;
-	return { ...stats, settlements: locator.settlements.length, names };
+	// Zagreb's streets in all its settlements, those across districts, the settlements around it.
+	const zagrebStreets = Object.values(locator.streets?.zagreb ?? {}).flatMap((named) =>
+		Object.values(named),
+	);
+	const streets = locator.streets
+		? {
+				zagreb: zagrebStreets.length,
+				acrossDistricts: zagrebStreets.filter(Array.isArray).length,
+				around: Object.keys(locator.streets.around).length,
+			}
+		: null;
+	return { ...stats, settlements: locator.settlements.length, names, streets };
 }
 
 /** The locator written by `importHrPlaces`, or null before Croatia's places are imported. */

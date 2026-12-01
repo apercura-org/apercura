@@ -1,3 +1,4 @@
+import { isHrDerivedScheme } from "@apercura/core";
 import {
 	HR_DENTIST,
 	HR_FAMILY_DOCTOR,
@@ -828,11 +829,10 @@ export function practitionerNodes(input: PractitionerInput): Thing[] {
 		}),
 	);
 	const placeRefs = places.map((place) => ref((place as { "@id": string })["@id"]));
-	const identifier: PropertyValue = {
-		"@type": "PropertyValue",
-		propertyID: input.idScheme ?? "RPPS",
-		value: input.rpps,
-	};
+	// A key Apercura derives (a Croatian pharmacy's or hospital's) is nobody's identifier: none.
+	const identifier: PropertyValue | undefined = isHrDerivedScheme(input.idScheme)
+		? undefined
+		: { "@type": "PropertyValue", propertyID: input.idScheme ?? "RPPS", value: input.rpps };
 	const common = {
 		"@id": practitionerSubjectId(input.url, input.professionCode),
 		url: input.url,

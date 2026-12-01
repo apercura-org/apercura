@@ -20,6 +20,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { HR_ID_SCHEME } from "@apercura/core";
+import { HR_STREET_SOURCE_IDS } from "@apercura/core/country";
 import { HR_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
 import { HR_SOURCE_FILES, type HrOptions } from "./config";
 import {
@@ -158,6 +159,7 @@ async function runLocked(
 	const sourceErrors: Record<string, string> = {};
 	let files: SourceFile[] = [];
 	let placesDate: string | null = null;
+	let placedByStreets = false;
 	const createdWorkDir = !options.workDir;
 	const workDir = options.workDir ?? (await mkdtemp(join(tmpdir(), "apercura-etl-hr-")));
 
@@ -177,8 +179,12 @@ async function runLocked(
 				},
 			]),
 		);
-		// The day the places the doctors were placed with were read.
+		// The day the places the doctors were placed with were read; with Zagreb's streets, the day
+		// the register's addresses and the city's districts were read too (the same command).
 		if (placesDate) fileInfo["hr-geonames"] = { lastModified: placesDate };
+		if (placesDate && placedByStreets) {
+			for (const id of HR_STREET_SOURCE_IDS) fileInfo[id] = { lastModified: placesDate };
+		}
 		await sql`
 			UPDATE directory.etl_runs SET
 				status = ${status},
@@ -288,6 +294,7 @@ async function runLocked(
 		}
 		if (!locator) return await finish("failed", "no Croatian places to locate the practices");
 		placesDate = locator.date;
+		placedByStreets = Boolean(locator.streets);
 		const index = new HrLocatorIndex(locator);
 
 		// 3. Parse and check each list.

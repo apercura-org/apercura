@@ -35,7 +35,7 @@ import {
 } from "./sources/gb/places";
 import { DEFAULT_GB_POSTCODES_URL } from "./sources/gb/postcodes";
 import { GB_SOURCE_IDS, type GbSourceId } from "./sources/gb/types";
-import { GEONAMES_HR_URLS } from "./sources/hr/places";
+import { HR_PLACES_URLS } from "./sources/hr/places";
 import { HR_SOURCE_IDS, type HrSourceId } from "./sources/hr/types";
 import { IE_SOURCE_IDS, type IeSourceId, ieSourceUrlVariable } from "./sources/ie/types";
 import { defaultItPlacesUrl } from "./sources/it/places";
@@ -1434,10 +1434,11 @@ export type HrOptions = {
 	/** The insurer's page linking the lists' workbooks (`ETL_HR_PAGE_URL`). */
 	pageUrl: string;
 	/**
-	 * GeoNames' Croatian extract and postal codes, for a first run without places
-	 * (`ETL_HR_GEONAMES_URL`, `ETL_HR_POSTCODES_URL`).
+	 * GeoNames' Croatian extract and postal codes, the State Geodetic Administration's addresses
+	 * and Zagreb's districts, for a first run without places (`ETL_HR_GEONAMES_URL`,
+	 * `ETL_HR_POSTCODES_URL`, `ETL_HR_ADDRESSES_URL`, `ETL_HR_DISTRICTS_URL`).
 	 */
-	placesUrls: { geonames: string; postcodes: string };
+	placesUrls: { geonames: string; postcodes: string; addresses: string; districts: string };
 	today: string;
 	workDir: string | null;
 	appUrl: string | null;
@@ -1465,11 +1466,13 @@ export function todayInZagreb(now: Date = new Date()): string {
 	return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zagreb" }).format(now);
 }
 
-/** The URLs of GeoNames' Croatian files, overridable from the environment. */
+/** The URLs of the Croatian places' files, overridable from the environment. */
 export function hrPlacesUrls(env: NodeJS.ProcessEnv): HrOptions["placesUrls"] {
 	return {
-		geonames: env.ETL_HR_GEONAMES_URL || GEONAMES_HR_URLS.geonames,
-		postcodes: env.ETL_HR_POSTCODES_URL || GEONAMES_HR_URLS.postcodes,
+		geonames: env.ETL_HR_GEONAMES_URL || HR_PLACES_URLS.geonames,
+		postcodes: env.ETL_HR_POSTCODES_URL || HR_PLACES_URLS.postcodes,
+		addresses: env.ETL_HR_ADDRESSES_URL || HR_PLACES_URLS.addresses,
+		districts: env.ETL_HR_DISTRICTS_URL || HR_PLACES_URLS.districts,
 	};
 }
 

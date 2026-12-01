@@ -9,6 +9,12 @@ import { ResultAction, ResultItem, ResultList } from "~/components/results";
 import { marketOf } from "~/i18n/locales";
 import { getPathname, type Href, Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
+import {
+	croatianListsOfListing,
+	croatianSourceDates,
+	forListing,
+	mixedCount,
+} from "~/lib/croatian-wording";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { pageRegistryIds, showsBillingFacts } from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
@@ -17,6 +23,7 @@ import { rhythm } from "~/lib/rhythm";
 import { datedSources, sourceDatesLine } from "~/lib/source-dates";
 import { getListingCoverage } from "~/server/queries/hubs";
 import type { ListedPractitioner } from "~/server/queries/landing";
+import { getImportStatus } from "~/server/queries/registry";
 import type { LandingPayload } from "~/server/queries/types";
 
 /*
@@ -54,7 +61,7 @@ export async function ListingFacts({
 	 */
 	figures?: boolean;
 }) {
-	const t = await getTranslations({ locale, namespace: "Listing" });
+	const t = forListing(await getTranslations({ locale, namespace: "Listing" }), listingSlug);
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
 	const labels = await getTaxonomyLabels(locale);
 	const bySector = listingHasBillingSectors(listingSlug);
@@ -76,15 +83,24 @@ export async function ListingFacts({
 	const tInstitutional = await getTranslations({ locale, namespace: "Institutional" });
 	const country = marketOf(locale);
 	const { registries } = countryAdapter(country);
+	// Croatia: the date of the HZZO list the listing comes from (each list its own, kept by the
+	// import), beside the day of the import.
 	const sourceDates =
-		datedSources(registries).length > 0
-			? sourceDatesLine(
+		country === "HR"
+			? croatianSourceDates(
 					tInstitutional,
 					locale,
-					registries,
-					pageRegistryIds((await getListingCoverage(country, listingSlug)).registries),
+					croatianListsOfListing(listingSlug),
+					(await getImportStatus("hr"))?.files ?? {},
 				)
-			: null;
+			: datedSources(registries).length > 0
+				? sourceDatesLine(
+						tInstitutional,
+						locale,
+						registries,
+						pageRegistryIds((await getListingCoverage(country, listingSlug)).registries),
+					)
+				: null;
 	const provenance = (
 		<ProvenanceNote
 			locale={locale}
@@ -312,13 +328,19 @@ export async function Pagination({
 
 type HrefCount = { key: string | number; label: string; href: Href; count: number };
 
-async function countLinks(locale: Locale, items: readonly HrefCount[]) {
+/**
+ * The links and their count: a listing's own words (`listingSlug`: its places, its
+ * establishments), else each link's (`mixedCount`: a place's listings, its places).
+ */
+async function countLinks(locale: Locale, items: readonly HrefCount[], listingSlug?: string) {
 	const t = await getTranslations({ locale, namespace: "Listing" });
 	return {
 		links: items.map(
 			(item): CountLink => ({ ...item, href: getPathname({ href: item.href, locale }) }),
 		),
-		count: (value: number) => t("count", { count: value }),
+		count: listingSlug
+			? (value: number) => forListing(t, listingSlug)("count", { count: value })
+			: mixedCount(t, marketOf(locale)),
 	};
 }
 
@@ -326,11 +348,14 @@ async function countLinks(locale: Locale, items: readonly HrefCount[]) {
 export async function CountLinks({
 	locale,
 	items,
+	listingSlug,
 }: {
 	locale: Locale;
 	items: readonly HrefCount[];
+	/** The listing the links narrow, whose words count them; none for a place's links. */
+	listingSlug?: string;
 }) {
-	const { links, count } = await countLinks(locale, items);
+	const { links, count } = await countLinks(locale, items, listingSlug);
 	return <LinkColumns items={links} count={count} columns={3} />;
 }
 
@@ -341,11 +366,14 @@ export async function CountLinks({
  */
 export async function PlaceChoice({
 	locale,
+	listingSlug,
 	id,
 	title,
 	items,
 }: {
 	locale: Locale;
+	/** The listing whose places these are: its words count them. */
+	listingSlug: string;
 	/** The heading's id, which names the navigation. */
 	id: string;
 	title: string;
@@ -355,6 +383,7 @@ export async function PlaceChoice({
 	const { links, count } = await countLinks(
 		locale,
 		[...items].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, locale)),
+		listingSlug,
 	);
 	return (
 		<nav aria-labelledby={id} className={rhythm.group}>
