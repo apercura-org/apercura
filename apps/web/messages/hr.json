@@ -1,12 +1,12 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "Otvoreni imenik ugovornih liječnika i ustanova u Hrvatskoj iz podataka HZZO-a: liječnici obiteljske medicine, pedijatri, ginekolozi i doktori dentalne medicine, poliklinike, njega u kući, laboratoriji, ljekarne i bolnice.",
+		"description": "Otvoreni imenik liječnika i ustanova s ugovorom s HZZO-om: obiteljska medicina, pedijatrija, ginekologija, stomatologija, ljekarne i bolnice.",
 		"proTitle": "Vaša stranica već postoji · Apercura",
 		"proDescription": "Apercura objavljuje činjeničnu stranicu za svakog liječnika s HZZO-ovih popisa ugovornih liječnika. Pronađite svoju i besplatno je preuzmite.",
 		"searchTitle": "Pretraživanje · Apercura",
 		"galleryTitle": "Galerija komponenti · Apercura",
-		"homeTitle": "Apercura · Otvoreni imenik ugovornih liječnika i ustanova u Hrvatskoj"
+		"homeTitle": "Apercura · Imenik ugovornih liječnika i ustanova u Hrvatskoj"
 	},
 	"Site": {
 		"skipLink": "Preskoči na sadržaj",
@@ -639,7 +639,7 @@
 	},
 	"Directory": {
 		"metaTitle": "Imenik liječnika i ustanova po mjestima · Apercura",
-		"metaDescription": "Sve županije, gradovi i općine Hrvatske s liječnicima i ustanovama s HZZO-ovih popisa: obiteljska medicina, pedijatrija, ginekologija, dentalna medicina, specijalistička zaštita, njega u kući, laboratoriji, ljekarne i bolnice.",
+		"metaDescription": "Županije, gradovi i općine Hrvatske s liječnicima i ustanovama s HZZO-ovih popisa, od obiteljske medicine do ljekarni i bolnica.",
 		"title": "Imenik po mjestima",
 		"lead": "{count, plural, one {# stranica liječnika i ustanova, po županijama.} few {# stranice liječnika i ustanova, po županijama.} other {# stranica liječnika i ustanova, po županijama.}}",
 		"otherRegion": "Druga mjesta",
