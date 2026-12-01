@@ -9,6 +9,7 @@ import { lockupHeightFor, OgLockup } from "~/lib/brand-image";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { professionSlugOf } from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
+import { placeName } from "~/lib/places";
 import { displayId, marketSegmentOf, type PractitionerKey } from "~/lib/practitioner-key";
 import { type OwnOgImage, practitionerOgImageUrl, shortPlaceName } from "~/lib/seo";
 import { cacheTags } from "~/server/cache-tags";
@@ -72,7 +73,7 @@ export async function practitionerCard(key: OgKey): Promise<PractitionerCard | n
 		place: (() => {
 			// A London practice is listed in its borough, without a town.
 			const locality = page.commune ?? (listsPractices(payload.country) ? page.department : null);
-			return locality ? shortPlaceName(locality.name) : null;
+			return locality ? shortPlaceName(placeName(locality, locale)) : null;
 		})(),
 		rpps: displayId(payload),
 		photoKey: payload.profile?.photoKey ?? null,

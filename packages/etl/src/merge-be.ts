@@ -46,10 +46,19 @@ export type BeActivity = {
 	site_key: string;
 };
 
+/** A place an earlier edition listed on its own and its list now merges into another. */
+export type BeMerge = {
+	id_scheme: BeIdScheme;
+	national_id: string;
+	/** The place it is now part of, in the same scheme. */
+	into_national_id: string;
+};
+
 export type BeBatch = {
 	people: BePerson[];
 	sites: BeSite[];
 	activities: BeActivity[];
+	merged: BeMerge[];
 	/** How the sites were placed and located, and what was left out. */
 	placement: {
 		/** By the NIS code the list gives. */
@@ -75,11 +84,19 @@ export function buildBeBatch(results: readonly ParseResult[], index: BePlacement
 		people: [],
 		sites: [],
 		activities: [],
+		merged: [],
 		placement: { byCode: 0, byPostcode: 0, byPoint: 0, atPoint: 0, centre: 0, unplaced: 0 },
 		bySource: {},
 	};
 	for (const result of results) {
-		const { siteSource } = BE_SOURCES[result.source];
+		const { siteSource, scheme } = BE_SOURCES[result.source];
+		for (const merge of result.mergedInto) {
+			batch.merged.push({
+				id_scheme: scheme,
+				national_id: merge.nationalId,
+				into_national_id: merge.into,
+			});
+		}
 		const counts = { rows: result.rows.length, withPoint: 0, placed: 0 };
 		batch.bySource[result.source] = counts;
 		for (const row of result.rows) {
@@ -149,6 +166,7 @@ const SITE_COLUMNS = `source text, source_key text, address_line text, postcode 
 	placed_by text`;
 const ACTIVITY_COLUMNS =
 	"source text, source_key text, id_scheme text, national_id text, site_key text";
+const MERGE_COLUMNS = "id_scheme text, national_id text, into_national_id text";
 
 const SCHEMES = Object.keys(BE_ID_SCHEMES);
 
@@ -160,6 +178,7 @@ export async function stageBe(tx: TransactionSql, batch: BeBatch) {
 			location geography(Point, 4326)) ON COMMIT DROP`,
 	);
 	await tx.unsafe(`CREATE TEMP TABLE be_activities (${ACTIVITY_COLUMNS}) ON COMMIT DROP`);
+	await tx.unsafe(`CREATE TEMP TABLE be_merged (${MERGE_COLUMNS}) ON COMMIT DROP`);
 	await insertJson(tx, "be_people", PEOPLE_COLUMNS, batch.people);
 	await insertJson(
 		tx,
@@ -168,9 +187,11 @@ export async function stageBe(tx: TransactionSql, batch: BeBatch) {
 		batch.sites,
 	);
 	await insertJson(tx, "be_activities", ACTIVITY_COLUMNS, batch.activities);
+	await insertJson(tx, "be_merged", MERGE_COLUMNS, batch.merged);
 	await tx`ALTER TABLE be_people ADD PRIMARY KEY (id_scheme, national_id)`;
 	await tx`ALTER TABLE be_sites ADD PRIMARY KEY (source, source_key)`;
 	await tx`ALTER TABLE be_activities ADD PRIMARY KEY (source, source_key)`;
+	await tx`ALTER TABLE be_merged ADD PRIMARY KEY (id_scheme, national_id)`;
 	// The municipality the site is placed in, and its name as the address's town.
 	await tx`
 		UPDATE be_sites s SET place_id = p.id, city = p.name
@@ -215,6 +236,14 @@ export async function stageBe(tx: TransactionSql, batch: BeBatch) {
 			SELECT 1 FROM be_activities a WHERE a.source = s.source AND a.site_key = s.source_key
 		)
 	`;
+	// A merge into a place this run does not list (left out, or suppressed) is no merge: the page
+	// is then counted missing, as any other.
+	await tx`
+		DELETE FROM be_merged m
+		WHERE NOT EXISTS (
+			SELECT 1 FROM be_people p WHERE p.id_scheme = m.id_scheme AND p.national_id = m.into_national_id
+		)
+	`;
 	const [staged] = await tx<
 		{ people: number; sites: number; placed: number; located: number; atPoint: number }[]
 	>`
@@ -235,6 +264,8 @@ export async function stageBe(tx: TransactionSql, batch: BeBatch) {
 		placement: batch.placement,
 		/** Sites whose municipality the places no longer hold: left out. */
 		homeless: homeless.length,
+		/** Places merged into another this run lists. */
+		merged: batch.merged.length,
 		suppressed: suppressed.count,
 	};
 }
@@ -324,14 +355,42 @@ export async function mergeBePractitioners(tx: TransactionSql) {
 			source_seen_at = excluded.source_seen_at,
 			missing_runs = 0,
 			removed_at = NULL,
+			merged_into_id = NULL,
 			status = CASE WHEN p.status = 'removed' THEN 'active' ELSE p.status END,
 			updated_at = now()
 		WHERE p.source_hash IS DISTINCT FROM excluded.source_hash
 			OR p.missing_runs > 0
 			OR p.status = 'removed'
+			OR p.merged_into_id IS NOT NULL
 		RETURNING p.id, (xmax = 0) AS inserted
 	`;
 	return split(rows);
+}
+
+/**
+ * Merged places (a Walloon home's site at the home's own address): an earlier edition's page of
+ * one is removed at once, without waiting for `BE_MISSING_RUNS` (the list says where it went, it
+ * is not missing), and points at the page it was merged into, which its URL now redirects to
+ * (migration 0048). A removed page keeps its pointer up to date; an owner-claimed one is kept, and
+ * counted for review as a missing one would be.
+ */
+export async function markBeMerged(tx: TransactionSql) {
+	const rows = await tx<{ id: number; removed: boolean }[]>`
+		UPDATE directory.practitioners p SET
+			status = 'removed',
+			removed_at = coalesce(p.removed_at, now()),
+			indexable = false,
+			merged_into_id = t.id,
+			updated_at = now()
+		FROM be_merged m
+		JOIN directory.practitioners t ON t.country = 'BE' AND t.id_scheme = m.id_scheme
+			AND t.national_id = m.into_national_id AND t.status = 'active'
+		WHERE p.country = 'BE' AND p.id_scheme = m.id_scheme AND p.national_id = m.national_id
+			AND p.status IN ('active', 'removed') AND p.claim_status = 'unclaimed'
+			AND (p.status = 'active' OR p.merged_into_id IS DISTINCT FROM t.id)
+		RETURNING p.id, (p.removed_at = now()) AS removed
+	`;
+	return { removed: rows.filter((row) => row.removed).length, pointed: rows.length };
 }
 
 /**

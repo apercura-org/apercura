@@ -86,7 +86,7 @@ export async function HomeDirectory({ locale }: { locale: Locale }) {
 	}));
 	if (listings.length === 0) return null;
 	// The busiest first, as the listings: the short list shows them.
-	const places = homePlaces(country, index.regions)
+	const places = homePlaces(country, index.regions, locale)
 		.map((place) => ({
 			key: place.key,
 			label: place.label,

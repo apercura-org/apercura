@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import postgres from "postgres";
 import { axeViolations } from "./axe";
 
 /*
@@ -75,9 +76,9 @@ const graphOf = async (page: Page) =>
 /** Each source's credit (adapter `belgium.registries`), word for word. */
 const FLANDERS = "Bron: VAZG";
 const WALLONIA_FR =
-	"Établissements pour aînés : AViQ, Direction des Aînés (Service public de Wallonie), via ODWB, CC BY 4.0 ; modifié par Apercura";
+	"Source : Agence pour une Vie de Qualité (AViQ) - Etablissements pour ainés (hors territoire de la Communauté germanophone), CC BY 4.0 ; modifié par Apercura";
 const WALLONIA_NL =
-	"Établissements pour aînés: AViQ, Direction des Aînés (Waalse Overheidsdienst), via ODWB, CC BY 4.0; bewerkt door Apercura";
+	"Bron: Agence pour une Vie de Qualité (AViQ) - Etablissements pour ainés (hors territoire de la Communauté germanophone), CC BY 4.0; bewerkt door Apercura";
 const PLACES = "GeoNames, geonames.org (CC BY 4.0)";
 
 /** What the Walloon fixture writes in the columns the import never reads. */
@@ -160,6 +161,130 @@ test("the Walloon list's directors, representatives and e-mails never reach a pa
 		const html = await (await request.get(path)).text();
 		for (const word of NEVER_READ) expect(html, `${path} ${word}`).not.toContain(word);
 	}
+});
+
+test("a home's site at the home's own address is the home's page; a site elsewhere has its own (#280)", async ({
+	page,
+	request,
+}) => {
+	// The Namur home's second site, at another address, has a page of its own.
+	const site = await page.goto("/be-fr/etablissement/home-exemple-sainte-anne-site-2-w192094907");
+	expect(site?.status()).toBe(200);
+	await expect(page.getByText(/Rue du Second Site 7/).first()).toBeVisible();
+	// The Liège home's site at its address never had one: an unknown page.
+	expect((await request.get("/be-fr/etablissement/les-saules-exemple-w162063906")).status()).toBe(
+		404,
+	);
+});
+
+test("a page merged into its home's moves there for good (#280)", async ({ request }) => {
+	// What the import leaves of a page an earlier edition listed on its own, once the list gives it
+	// as its home's site at the home's address (packages/etl, `markBeMerged`): removed, pointing at
+	// the home's page. A number no other test asks for: the answer for an unknown page is cached,
+	// and the site the list merges (162063906) is asked for as one above.
+	const url = process.env.DATABASE_URL;
+	if (!url) throw new Error("DATABASE_URL is required");
+	const sql = postgres(url, { max: 1, onnotice: () => {} });
+	const nationalId = "162063908";
+	try {
+		await sql`
+			INSERT INTO directory.practitioners (
+				country, id_scheme, national_id, first_name, last_name, first_name_source,
+				last_name_source, profession_code, listing_slug, slug, status, removed_at, merged_into_id
+			)
+			SELECT 'BE', 'BE-AVIQ', ${nationalId}, '', 'Les Saules Exemple', '', 'Les Saules Exemple',
+				p.profession_code, p.listing_slug, ${`les-saules-exemple-w${nationalId}`}, 'removed', now(),
+				p.id
+			FROM directory.practitioners p
+			WHERE p.country = 'BE' AND p.id_scheme = 'BE-AVIQ' AND p.national_id = '162063901'
+			ON CONFLICT DO NOTHING
+		`;
+		const moves: [string, string][] = [
+			[`/be-fr/etablissement/les-saules-exemple-w${nationalId}`, WALLOON_HOME],
+			[`/be/zorglocatie/les-saules-exemple-w${nationalId}`, WALLOON_HOME_NL],
+		];
+		for (const [from, to] of moves) {
+			const response = await request.get(from, { maxRedirects: 0 });
+			expect(response.status(), from).toBe(308);
+			// One target: Next.js may repeat an identical Location header on a page's redirect.
+			const targets = new Set(
+				(response.headers().location ?? "")
+					.split(/,\s*/)
+					.map((location) => new URL(location, "http://localhost").pathname),
+			);
+			expect([...targets], from).toEqual([to]);
+		}
+	} finally {
+		await sql`
+			DELETE FROM directory.practitioners
+			WHERE country = 'BE' AND id_scheme = 'BE-AVIQ' AND national_id = ${nationalId}
+		`;
+		await sql.end();
+	}
+});
+
+test("each language names the provinces, Brussels and its municipalities in its own words (#280)", async ({
+	page,
+}) => {
+	const headings: [string, string][] = [
+		// A province's listing is the province's, never its chief town's.
+		[LIEGE_CARE_HOMES_NL.replace(/\/liege$/, ""), "Woonzorgcentra in de provincie Luik"],
+		["/be-fr/maisons-de-repos/liege", "Maisons de repos dans la province de Liège"],
+		[
+			"/be-fr/maisons-de-repos/flandre-orientale",
+			"Maisons de repos dans la province de Flandre orientale",
+		],
+		["/be-fr/maisons-de-repos/anvers", "Maisons de repos dans la province d’Anvers"],
+		[LIEGE_CARE_HOMES, "Maisons de repos à Liège"],
+		[LIEGE_CARE_HOMES_NL, "Woonzorgcentra in Liège"],
+		[
+			"/be-fr/maisons-de-repos/bruxelles-capitale",
+			"Maisons de repos dans la Région de Bruxelles-Capitale",
+		],
+		[
+			"/be/woonzorgcentra/brussel-hoofdstad",
+			"Woonzorgcentra in het Brussels Hoofdstedelijk Gewest",
+		],
+		[BRUSSELS_CARE_HOMES["fr-BE"], "Maisons de repos à Bruxelles"],
+		[BRUSSELS_CARE_HOMES["nl-BE"], "Woonzorgcentra in Brussel"],
+		["/be/overzicht/henegouwen", "Zorg in de provincie Henegouwen"],
+		["/be-fr/annuaire/hainaut", "Établissements de soins dans la province de Hainaut"],
+	];
+	for (const [path, heading] of headings) {
+		expect((await page.goto(path))?.status(), path).toBe(200);
+		await expect(page.getByRole("heading", { level: 1 }), path).toHaveText(heading);
+	}
+	// The trail and the title name the province in the page's language.
+	await page.goto("/be-fr/maisons-de-repos/flandre-orientale/gent");
+	await expect(
+		page
+			.getByRole("navigation", { name: "Vous êtes ici" })
+			.getByRole("link", { name: "Flandre orientale" }),
+	).toBeVisible();
+	await expect(page).toHaveTitle(/Maisons de repos à Gent/);
+	await page.goto(LIEGE_CARE_HOMES_NL);
+	await expect(
+		page.locator("main").getByRole("link", { name: "Luik", exact: true }).first(),
+	).toBeVisible();
+	// The homes list the provinces under their names in the language.
+	await page.goto("/be");
+	await expect(
+		page
+			.locator("main")
+			.getByRole("link", { name: /^Luik\b/ })
+			.first(),
+	).toBeVisible();
+	await expect(page.locator("main").getByRole("link", { name: /^Liège\b/ })).toHaveCount(0);
+	await page.goto("/be-fr");
+	await expect(
+		page
+			.locator("main")
+			.getByRole("link", { name: /^Flandre orientale\b/ })
+			.first(),
+	).toBeVisible();
+	await expect(page.locator("main").getByRole("link", { name: /^Oost-Vlaanderen\b/ })).toHaveCount(
+		0,
+	);
 });
 
 test("a home of a municipality merged in 2025 is placed in today's municipality", async ({
@@ -341,7 +466,8 @@ test("a search for a Belgian place and kind lands on its listing, in the visitor
 
 test("a hospital searched in Wallonia says the area is not covered yet", async ({ page }) => {
 	await page.goto("/be/zoeken?quoi=ziekenhuis&ou=Li%C3%A8ge");
-	await expect(page.getByText(/Liège: nog niet gedekt/).first()).toBeVisible();
+	// Liège's province under its Dutch name (#280).
+	await expect(page.getByText(/Luik: nog niet gedekt/).first()).toBeVisible();
 	await page.goto("/be-fr/recherche?quoi=h%C3%B4pital&ou=Namur");
 	await expect(page.getByText(/Namur/).first()).toBeVisible();
 	expect(await axeViolations(page)).toEqual([]);

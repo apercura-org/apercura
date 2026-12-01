@@ -1,12 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
 	BE_FIXTURE_MUNICIPALITIES,
+	BE_FIXTURE_WALLOON_DATE,
 	FLEMISH_SITES,
 	flemishCollection,
 	geonamesExtract,
 	NEVER_READ,
 	postcodesFile,
 	WALLOON_HOMES,
+	walloonCsv,
 	walloonRecords,
 } from "../../../fixtures/generate-be";
 import { checkBePlaces, checkBeSource } from "../../guards";
@@ -19,7 +21,14 @@ import {
 	buildBePlaceRows,
 	placeBeFacility,
 } from "./places";
-import { parseWallonia, spwNumber, walloonName, walloonStreet } from "./wallonia";
+import {
+	isHomeAddress,
+	parseWallonia,
+	spwNumber,
+	streetKey,
+	walloonName,
+	walloonStreet,
+} from "./wallonia";
 
 const locator = buildBeLocator({
 	date: "2026-11-30",
@@ -28,7 +37,7 @@ const locator = buildBeLocator({
 });
 const index = buildBePlacementIndex(locator);
 const flanders = parseFlanders(JSON.stringify(flemishCollection()));
-const wallonia = parseWallonia(JSON.stringify(walloonRecords()));
+const wallonia = parseWallonia(walloonCsv());
 
 describe("Flanders' care facilities", () => {
 	it("reads the facility's CoBRHA number from its record's link", () => {
@@ -109,8 +118,12 @@ describe("Wallonia's establishments for older people", () => {
 		expect(walloonName("Résidence des Saules (MR)")).toBe("Résidence des Saules");
 		expect(walloonStreet("Rue de Morialmé, 62")).toBe("Rue de Morialmé 62");
 		expect(wallonia.quarantined).toEqual([]);
-		expect(wallonia.skipped).toEqual({ "service flats": 27, "day centre": 27 });
-		expect(wallonia.rows).toHaveLength(61);
+		expect(wallonia.skipped).toEqual({
+			"service flats": 27,
+			"day centre": 27,
+			"site at its home's address": 1,
+		});
+		expect(wallonia.rows).toHaveLength(62);
 		expect(wallonia.rows.every((row) => row.professionCode === "BE_CARE_HOME")).toBe(true);
 	});
 
@@ -125,12 +138,64 @@ describe("Wallonia's establishments for older people", () => {
 	it("keeps a home without a point, for its municipality's centre", () => {
 		const home = wallonia.rows.find((row) => row.nationalId === "193088904");
 		expect(home).toMatchObject({ longitude: null, latitude: null });
-		expect(wallonia.counters.withPoint).toBe(60);
+		expect(wallonia.counters.withPoint).toBe(61);
+	});
+
+	it("reads ODWB's JSON export of the same list as the Public Service's CSV", () => {
+		const json = parseWallonia(JSON.stringify(walloonRecords()));
+		expect(json.rows).toEqual(wallonia.rows);
+		expect(json.mergedInto).toEqual(wallonia.mergedInto);
+		expect(json.listDate).toBe(wallonia.listDate);
+	});
+
+	it("dates the list by its records' extraction", () => {
+		expect(wallonia.listDate).toBe(BE_FIXTURE_WALLOON_DATE);
+	});
+
+	it("merges a home's site at the home's own address into the home, and keeps a site elsewhere", () => {
+		expect(wallonia.mergedInto).toEqual([{ nationalId: "162063906", into: "162063901" }]);
+		expect(wallonia.rows.some((row) => row.nationalId === "162063906")).toBe(false);
+		expect(wallonia.rows.find((row) => row.nationalId === "192094907")).toMatchObject({
+			name: "Home Exemple Sainte-Anne - Site 2",
+			street: "Rue du Second Site 7",
+			phone: null,
+		});
+	});
+
+	it("tells a home's own address by its street or its point", () => {
+		expect(streetKey("Grand'Route 274")).toBe(streetKey("Grand Route 274"));
+		expect(streetKey("Rue de l'Hôpital 19")).toBe("ruedelhopital19");
+		const home = {
+			source: "wallonie" as const,
+			lineNo: 1,
+			idScheme: "BE-AVIQ" as const,
+			nationalId: "152011800",
+			professionCode: "BE_CARE_HOME",
+			name: "Les Jours Heureux",
+			street: "Rue des Chevaliers du Travail 89",
+			postcode: "6042",
+			municipalityCode: "52011",
+			longitude: 4.462232,
+			latitude: 50.435757,
+			phone: null,
+		};
+		const site = { ...home, nationalId: "152011118", street: "Rue du Chevalier du Travail 89" };
+		expect(isHomeAddress(site, home)).toBe(true);
+		// The same point but another postcode, or another street 140 m away: another place.
+		expect(isHomeAddress({ ...site, postcode: "6040" }, home)).toBe(false);
+		expect(
+			isHomeAddress(
+				{ ...site, street: "Rue de l'Hospice 11", longitude: 4.4634, latitude: 50.4368 },
+				home,
+			),
+		).toBe(false);
+		expect(isHomeAddress({ ...site, longitude: null, latitude: null }, home)).toBe(false);
 	});
 
 	it("refuses a file that is not the list", () => {
 		expect(() => parseWallonia("{}")).toThrow(/older people/);
 		expect(() => parseWallonia("[]")).toThrow(/no record/);
+		expect(() => parseWallonia("A;B\n1;2\n")).toThrow(/SPW_ID/);
 	});
 });
 

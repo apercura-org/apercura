@@ -60,9 +60,9 @@ const practitionerIds: IdentifierScheme[] = (Object.keys(BE_ID_SCHEMES) as BeIdS
  *   Modellicentie voor gratis hergebruik, credit "Bron: VAZG"): its general and psychiatric
  *   hospitals, care homes, psychiatric care homes, mental-health centres and home nursing
  *   services, each at its point;
- * - Wallonia's establishments for older people (AViQ's Direction des Aînés, republished by the
- *   Walloon open-data portal ODWB, CC BY 4.0): its care homes (maisons de repos), each at its
- *   point. Directors' and representatives' names are never read.
+ * - Wallonia's establishments for older people (AViQ's Direction des Aînés, published by the
+ *   Public Service of Wallonia on Géoportail de la Wallonie, CC BY 4.0): its care homes (maisons de
+ *   repos), each at its point. Directors' and representatives' names are never read.
  * Placed in GeoNames' provinces and municipalities (CC BY 4.0), whose codes are Statbel's.
  *
  * Places only, never people: the Data Protection Authority's decision 149/2023 found that listing
@@ -94,15 +94,17 @@ export const belgium: CountryAdapter = {
 		{
 			id: "be-aviq-aines",
 			name: "Établissements pour aînés (hors territoire de la Communauté germanophone)",
-			publisher: "AViQ, Direction des Aînés, via Open Data Wallonie-Bruxelles (ODWB)",
-			url: "https://www.odwb.be/explore/dataset/etab-aines-31370/",
+			publisher:
+				"AViQ, Direction des Aînés, via the Public Service of Wallonia (Géoportail de la Wallonie)",
+			url: "https://geoportail.wallonie.be/catalogue/6bb4a41f-8477-4a0c-95f9-7d2807ee0589.html",
 			licence: CC_BY_4,
 			licenceUrl: CC_BY_4_URL,
+			// The credit its metadata record asks for ("Source : …"), with the licence and the change.
 			attribution:
-				"Établissements pour aînés : AViQ, Direction des Aînés (Service public de Wallonie), via ODWB, CC BY 4.0 ; modifié par Apercura",
+				"Source : Agence pour une Vie de Qualité (AViQ) - Etablissements pour ainés (hors territoire de la Communauté germanophone), CC BY 4.0 ; modifié par Apercura",
 			attributions: {
-				fr: "Établissements pour aînés : AViQ, Direction des Aînés (Service public de Wallonie), via ODWB, CC BY 4.0 ; modifié par Apercura",
-				nl: "Établissements pour aînés: AViQ, Direction des Aînés (Waalse Overheidsdienst), via ODWB, CC BY 4.0; bewerkt door Apercura",
+				fr: "Source : Agence pour une Vie de Qualité (AViQ) - Etablissements pour ainés (hors territoire de la Communauté germanophone), CC BY 4.0 ; modifié par Apercura",
+				nl: "Bron: Agence pour une Vie de Qualité (AViQ) - Etablissements pour ainés (hors territoire de la Communauté germanophone), CC BY 4.0; bewerkt door Apercura",
 			},
 			provides: ["practitioners", "activities"],
 		},

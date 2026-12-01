@@ -6,7 +6,7 @@ import { PlaceHub } from "~/components/place-hub";
 import { marketOf } from "~/i18n/locales";
 import { type Href, permanentRedirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
-import { isDepartmentSlug, isPlaceSlug, placeLabel } from "~/lib/places";
+import { isDepartmentSlug, isPlaceSlug, placeInText, placeName } from "~/lib/places";
 import { DESCRIPTION_MAX, fitText, pageMetadata, pickTitle, shortPlaceName } from "~/lib/seo";
 import { databaseAvailable } from "~/server/db";
 import { getPlaceHub } from "~/server/queries/hubs";
@@ -65,10 +65,11 @@ async function resolve(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-	const { locale, country, place, hub, href } = await resolve(params);
+	const { locale, place, hub, href } = await resolve(params);
 	const t = await getTranslations({ locale, namespace: "Directory" });
-	const name = placeLabel(place, country);
-	const short = placeLabel({ ...place, name: shortPlaceName(place.name) }, country);
+	const tListing = await getTranslations({ locale, namespace: "Listing" });
+	const name = placeInText(place, locale, tListing);
+	const short = placeInText({ ...place, name: shortPlaceName(place.name) }, locale, tListing);
 	return pageMetadata({
 		locale,
 		href,
@@ -99,10 +100,10 @@ export default async function CommuneHub({ params }: Props) {
 			trail={[
 				{ label: t("title"), href: "/annuaire" },
 				{
-					label: department.name,
+					label: placeName(department, locale),
 					href: { pathname: "/annuaire/[dept]", params: { dept: department.slug } },
 				},
-				{ label: place.name, href },
+				{ label: placeName(place, locale), href },
 			]}
 		/>
 	);

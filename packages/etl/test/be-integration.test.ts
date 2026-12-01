@@ -11,7 +11,13 @@ import { join } from "node:path";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { writeFixtures } from "../fixtures/generate";
-import { flemishCollection, NEVER_READ, writeBeFixtures } from "../fixtures/generate-be";
+import {
+	flemishCollection,
+	NEVER_READ,
+	walloonCsv,
+	walloonRecords,
+	writeBeFixtures,
+} from "../fixtures/generate-be";
 import { buildBeOptions, buildFrOptions } from "../src/config";
 import { runBe } from "../src/run-be";
 import { runFr } from "../src/run-fr";
@@ -112,7 +118,8 @@ describe.skipIf(!url)("etl:be on synthetic fixtures, next to France", () => {
 			FROM directory.places WHERE country = 'BE'
 		`;
 		expect(places).toEqual({ departments: 11, communes: 20 });
-		expect((await snapshot())?.people).toBe(173);
+		// 174 places: a home's site at the home's own address is the home's page (merged).
+		expect((await snapshot())?.people).toBe(174);
 
 		expect(await place("99910")).toMatchObject({
 			slug: "wzc-voorbeeldhof-v99910",
@@ -179,5 +186,53 @@ describe.skipIf(!url)("etl:be on synthetic fixtures, next to France", () => {
 		expect((await place("162063901"))?.status).toBe("active");
 		expect((await runBelgium(base, { force: true })).status).toBe("succeeded");
 		expect((await place("99910"))?.status).toBe("active");
+	});
+
+	it("merges a page into its home's when the list makes it the home's site at its address, and redirects it there", async () => {
+		const pointer = async (nationalId: string) => {
+			const [row] = await sql<{ status: string; indexable: boolean; into: string | null }[]>`
+				SELECT p.status, p.indexable, t.national_id AS into
+				FROM directory.practitioners p
+				LEFT JOIN directory.practitioners t ON t.id = p.merged_into_id
+				WHERE p.country = 'BE' AND p.id_scheme = 'BE-AVIQ' AND p.national_id = ${nationalId}
+			`;
+			return row;
+		};
+		// An earlier edition listed the site as a home of its own: a page of its own.
+		const dir = beDir();
+		const records = walloonRecords().map((record) =>
+			(record as { spw_id: string }).spw_id === "MR/162063906"
+				? { ...record, etat: "OUV", lien_et: null }
+				: record,
+		);
+		writeFileSync(join(dir, "spw-etab-aines.csv"), walloonCsv(records));
+		expect((await runBelgium(dir, { force: true })).status).toBe("succeeded");
+		expect(await pointer("162063906")).toEqual({ status: "active", indexable: true, into: null });
+
+		// The list now gives it as the Liège home's site at the home's address: removed at once,
+		// pointing at the home's page, which stays.
+		const merged = await runBelgium(base, { force: true });
+		expect(merged.status).toBe("succeeded");
+		expect(merged.stats.merged).toEqual({ removed: 1, pointed: 1 });
+		expect(await pointer("162063906")).toEqual({
+			status: "removed",
+			indexable: false,
+			into: "162063901",
+		});
+		expect((await place("162063901"))?.status).toBe("active");
+		const [page] = await sql<{ n: number }[]>`
+			SELECT count(*)::integer AS n FROM directory.practitioner_pages pg
+			JOIN directory.practitioners p ON p.id = pg.practitioner_id
+			WHERE p.country = 'BE' AND p.national_id = '162063906'
+		`;
+		expect(page?.n).toBe(0);
+		// A second run changes nothing.
+		const again = await runBelgium(base, { force: true });
+		expect(again.stats.merged).toEqual({ removed: 0, pointed: 0 });
+
+		// Listed on its own again: its page comes back, without the pointer.
+		expect((await runBelgium(dir, { force: true })).status).toBe("succeeded");
+		expect(await pointer("162063906")).toEqual({ status: "active", indexable: true, into: null });
+		expect((await runBelgium(base, { force: true })).status).toBe("succeeded");
 	});
 });

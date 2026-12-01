@@ -39,7 +39,8 @@ export const BE_PROVINCES: Readonly<
  * named in both languages by the Constitution (art. 5, `Luik` / `Liège`, `Henegouwen` /
  * `Hainaut`), the Region by the Special Act on the Brussels institutions (`Brussel-Hoofdstad` /
  * `Bruxelles-Capitale`). Each language's pages name a province's URL in their own language
- * (`~/lib/localized-slugs` of the web app); the page itself keeps `BE_PROVINCES`' name.
+ * (`~/lib/localized-slugs` of the web app) and names the province in it (`localizedPlaceName`,
+ * #280); the database keeps `BE_PROVINCES`' name.
  */
 export const BE_PROVINCE_NAMES: Readonly<Record<string, { nl: string; fr: string }>> = {
 	"10000": { nl: "Antwerpen", fr: "Anvers" },

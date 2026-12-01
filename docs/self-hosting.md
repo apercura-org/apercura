@@ -527,9 +527,9 @@ only for new ones. The scheduler reruns the import every Sunday at 05:30 UTC
 
 Belgium (`/be` in Dutch, `/be-fr` in French) has its own import, from Flanders'
 care facilities recognised by the Department of Care (Modellicentie voor gratis
-hergebruik, "Bron: VAZG") and Wallonia's care homes (AViQ via ODWB, CC BY 4.0):
-about 1,750 hospitals, care homes, mental-health centres and home nursing
-services, each at the point its list gives. Import the places first, then
+hergebruik, "Bron: VAZG") and Wallonia's care homes (AViQ via the Public Service
+of Wallonia, CC BY 4.0): about 1,700 hospitals, care homes, mental-health centres
+and home nursing services, each at the point its list gives. Import the places first, then
 dry-run it once:
 
 ```sh

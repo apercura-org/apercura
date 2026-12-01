@@ -1,4 +1,4 @@
-import { slugifyDe } from "@apercura/core";
+import { localizedPlaceName, slugifyDe } from "@apercura/core";
 import {
 	AT_STATES,
 	GB_LONDON_REGION,
@@ -9,6 +9,7 @@ import {
 	OSLO_MUNICIPALITY,
 	PRAGUE_CODE,
 } from "@apercura/core/country";
+import { type Locale, marketOf } from "~/i18n/locales";
 import type { PlaceRef } from "~/server/queries/types";
 
 /**
@@ -201,15 +202,62 @@ export function isPlaceSlug(slug: string): boolean {
  * code, nor a Cypriot district, municipality or community by its CYSTAT code, nor a Swedish county or municipality by its SCB code, nor a Maltese district or locality by its NSO code, and Vienna's and Prague's
  * districts say their city
  * ("Wien-Alsergrund", "Praha 8").
+ *
+ * With the page's `locale`, the name is the one the page's language gives the place where its
+ * market names it in each of its languages (`placeName`: Belgium's provinces, Switzerland's
+ * cantons).
  */
 export function placeLabel(
 	place: Pick<PlaceRef, "kind" | "code" | "name" | "departmentCode">,
 	country = "FR",
+	locale?: Locale,
 ): string {
-	if (country !== "FR") return place.name;
-	if (place.kind === "department") return `${place.name} (${place.code})`;
-	if (place.kind === "arrondissement" || !place.departmentCode) return place.name;
-	return `${place.name} (${place.departmentCode})`;
+	const name = locale ? placeName(place, locale) : place.name;
+	if (country !== "FR") return name;
+	if (place.kind === "department") return `${name} (${place.code})`;
+	if (place.kind === "arrondissement" || !place.departmentCode) return name;
+	return `${name} (${place.departmentCode})`;
+}
+
+/**
+ * A place's name in the page's language (#280): a Belgian province, the Brussels-Capital Region
+ * and its municipalities in Dutch on `/be` and in French on `/be-fr` (`Luik`, `Flandre orientale`,
+ * `Elsene`), a Swiss canton in the language of `/ch`, `/ch-fr` or `/ch-it` (`Genf`, `Genève`,
+ * `Ginevra`), as their URL slugs are; every other place under its one stored name.
+ */
+export function placeName(place: Pick<PlaceRef, "kind" | "code" | "name">, locale: Locale): string {
+	return localizedPlaceName(marketOf(locale), locale.split("-")[0] ?? locale, place);
+}
+
+/**
+ * Markets whose listing and hub texts take the place with its preposition (`Listing.placeIn`),
+ * because a province and its chief town share a name: "Maisons de repos dans la province de
+ * Liège" (174) and "Maisons de repos à Liège" (31), "Woonzorgcentra in de provincie Luik".
+ */
+const PLACE_PHRASE_MARKETS: ReadonlySet<string> = new Set(["BE"]);
+
+/** `Listing.placeIn`'s values: next-intl's translator of that one message. */
+// biome-ignore lint/suspicious/noExplicitAny: next-intl's translators type their keys strictly.
+type PlaceInTranslator = (key: "placeIn", values: any) => string;
+
+/**
+ * The place as a listing's or a hub's texts take it (`{place}`): where its market names the kind
+ * of place in the sentence (`PLACE_PHRASE_MARKETS`), the place with its preposition, which the
+ * market's texts then leave out ("Maisons de repos {place}"): "dans la province de Liège",
+ * "dans la Région de Bruxelles-Capitale", "à Liège"; else its label.
+ */
+export function placeInText(
+	place: Pick<PlaceRef, "kind" | "code" | "name" | "departmentCode">,
+	locale: Locale,
+	t: PlaceInTranslator,
+): string {
+	const country = marketOf(locale);
+	if (!PLACE_PHRASE_MARKETS.has(country)) return placeLabel(place, country, locale);
+	return t("placeIn", {
+		kind: place.kind === "department" ? "department" : "other",
+		code: place.code,
+		name: placeName(place, locale),
+	});
 }
 
 /**
@@ -220,7 +268,15 @@ export function placeLabel(
 export function placeHint(
 	place: { departmentCode: string | null; departmentName: string | null },
 	country = "FR",
+	locale?: Locale,
 ): string {
 	const code = country === "FR" ? place.departmentCode : null;
-	return [code, place.departmentName].filter(Boolean).join(" · ");
+	const name =
+		locale && place.departmentName && place.departmentCode
+			? placeName(
+					{ kind: "department", code: place.departmentCode, name: place.departmentName },
+					locale,
+				)
+			: place.departmentName;
+	return [code, name].filter(Boolean).join(" · ");
 }

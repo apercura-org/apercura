@@ -89,7 +89,8 @@ with a facility's page under `/ch/einrichtung/…`, `/ch-fr/etablissement/…` a
 cantons' names (#262): `/ch/apotheke/genf`, `/ch-fr/pharmacies/geneve`,
 `/ch-it/farmacie/ginevra` are one page, the German listing slug and the canton's
 own slug staying its key in the database (`src/lib/localized-slugs.ts`); a
-district and a commune keep their one slug. A stored slug the language writes
+district and a commune keep their one slug. A canton is named in the page's
+language too (#280: "Zurich" on `/ch-fr`, "Ginevra" on `/ch-it`, `placeName`). A stored slug the language writes
 otherwise answers 308 to the language's URL (`/ch-fr/apotheke/geneve` →
 `/ch-fr/pharmacies/geneve`). Every Swiss page names its two other languages as
 hreflang alternates. A path is read with its own locale's route table first
@@ -244,7 +245,12 @@ municipality of Brussels take their name in the page's language (#262):
 `/be/woonzorgcentra/luik/liege` and `/be-fr/maisons-de-repos/liege/liege` are one
 page, `/be/woonzorgcentra/brussel-hoofdstad/brussel` and
 `/be-fr/maisons-de-repos/bruxelles-capitale/bruxelles` another; the old URLs
-(`/be-fr/woonzorgcentra/…`) answer 308. The provinces and the Brussels-Capital
+(`/be-fr/woonzorgcentra/…`) answer 308. The pages name them in their language
+too (#280: "Luik", "Flandre orientale", "Elsene"), and say a province or the
+Region as one: "Woonzorgcentra in de provincie Luik", "Maisons de repos dans la
+province de Liège" (`Listing.placeIn`), never "à Liège", which is the city's
+page. A Walloon home's site merged into its home's page answers 308 there
+(`practitioners.merged_into_id`). The provinces and the Brussels-Capital
 Region are departments, the municipalities communes. A postcode is read as `9000` or `B-9000` on Belgium's pages only.
 
 Each segment follows the locale's prefix: `/fr/annuaire`, `/fr-de/verzeichnis`.

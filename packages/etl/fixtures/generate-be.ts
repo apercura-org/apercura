@@ -1,7 +1,8 @@
 /**
  * Generates the SYNTHETIC fixtures in `fixtures/be/` and `fixtures/geonames/BE*.txt`: Flanders'
  * recognised care facilities as Digitaal Vlaanderen's OGC API answers them (a GeoJSON feature
- * collection), Wallonia's establishments for older people as ODWB exports them (a JSON array), and
+ * collection), Wallonia's establishments for older people as the Public Service of Wallonia's CSV
+ * download gives them (`;`-separated, a BOM, column names in capitals), and
  * GeoNames' Belgian extract, postal codes and alternate names, filled with fictitious places of
  * care.
  *
@@ -853,7 +854,14 @@ type WalloonHome = {
 	tel: string | null;
 	point: boolean;
 	at: string;
+	/** A site of another home (`ETAT = OUV_SITE`): the home's SPW number (`LIEN_ET`). */
+	siteOf?: string;
+	/** At the point of this home (its SPW number), not one of its own. */
+	pointOf?: string;
 };
+
+/** The date the Walloon fixture's records say they were extracted (`DATE_TRANS`). */
+export const BE_FIXTURE_WALLOON_DATE = "2026-11-30";
 
 /** The Walloon care homes the end-to-end tests read by name and key. */
 export const WALLOON_HOMES: WalloonHome[] = [
@@ -919,6 +927,36 @@ export const WALLOON_HOMES: WalloonHome[] = [
 		point: true,
 		at: "81001",
 	},
+	// A site of the Liège home at the home's own address, its street spelt otherwise: merged into
+	// the home's page.
+	{
+		spw: "MR/162063906",
+		type: "MR",
+		name: "Les Saules Exemple (MR)",
+		address: "Rue de l'Exemples, 62",
+		postcode: 4000,
+		locality: "LIEGE",
+		nis: "62063",
+		tel: "-",
+		point: true,
+		at: "62063",
+		siteOf: "MR/162063901",
+		pointOf: "MR/162063901",
+	},
+	// A site of the Namur home at another address: a page of its own.
+	{
+		spw: "MR/192094907",
+		type: "MR",
+		name: "Home Exemple Sainte-Anne - Site 2 (MR)",
+		address: "Rue du Second Site, 7",
+		postcode: 5000,
+		locality: "NAMUR",
+		nis: "92094",
+		tel: "-",
+		point: true,
+		at: "92094",
+		siteOf: "MR/192094902",
+	},
 ];
 
 /** The Walloon municipalities the generated homes are spread over. */
@@ -945,16 +983,21 @@ export function walloonRecords(): object[] {
 			at: nis,
 		});
 	}
+	const pointOf = (home: WalloonHome, index: number): [number, number] => {
+		const at = home.pointOf ? homes.findIndex((other) => other.spw === home.pointOf) : -1;
+		const source = at >= 0 ? homes[at] : undefined;
+		return source ? near(source.at, at + 50) : near(home.at, index + 50);
+	};
 	return homes.map((home, index) => {
-		const [longitude, latitude] = near(home.at, index + 50);
+		const [longitude, latitude] = pointOf(home, index);
 		return {
 			objectid: 9_000 + index,
 			spw_id: home.spw,
-			inami: 99_000_000 + index,
+			inami: home.siteOf ? null : 99_000_000 + index,
 			type_et: home.type,
-			impl: "MONO",
-			etat: "OUV",
-			lien_et: null,
+			impl: home.siteOf ? "MULTI" : "MONO",
+			etat: home.siteOf ? "OUV_SITE" : "OUV",
+			lien_et: home.siteOf ?? null,
 			nom_et: home.name,
 			adresse: home.address,
 			cpostal: home.postcode,
@@ -977,11 +1020,27 @@ export function walloonRecords(): object[] {
 			prov_ins: 6,
 			arr_ins: Number(home.nis.slice(0, 2)),
 			comm_ins: Number(home.nis),
-			et_spw_id_tri: home.spw,
-			date_trans: "2023-10-13T09:39:51+00:00",
-			geo_point_2d: home.point ? { lon: longitude, lat: latitude } : null,
+			et_spw_id_tri: home.siteOf ?? home.spw,
+			date_trans: `${BE_FIXTURE_WALLOON_DATE}T16:21:20`,
 		};
 	});
+}
+
+/**
+ * Wallonia's list as the Public Service of Wallonia's CSV download writes it: a BOM, `;`, every
+ * value quoted, column names in capitals, an empty value for none.
+ */
+export function walloonCsv(records: object[] = walloonRecords()): string {
+	const columns = Object.keys(records[0] ?? {});
+	const quote = (value: unknown) =>
+		`"${value === null || value === undefined ? "" : String(value).replaceAll('"', '""')}"`;
+	const lines = [
+		columns.map((column) => column.toUpperCase()).join(";"),
+		...records.map((record) =>
+			columns.map((column) => quote((record as Record<string, unknown>)[column])).join(";"),
+		),
+	];
+	return `\uFEFF${lines.join("\r\n")}\r\n`;
 }
 
 export function writeBeFixtures(dir = BE_FIXTURES): void {
@@ -990,10 +1049,7 @@ export function writeBeFixtures(dir = BE_FIXTURES): void {
 		join(dir, "vazg-zorgvoorzieningen.json"),
 		`${JSON.stringify(flemishCollection(), null, 1)}\n`,
 	);
-	writeFileSync(
-		join(dir, "aviq-etablissements-aines.json"),
-		`${JSON.stringify(walloonRecords(), null, 1)}\n`,
-	);
+	writeFileSync(join(dir, "spw-etab-aines.csv"), walloonCsv());
 	writeFileSync(join(dir, "be-geonames.txt"), geonamesExtract());
 	writeFileSync(join(dir, "be-postcodes.txt"), postcodesFile());
 	writeFileSync(join(dir, "be-places-state.json"), `{ "date": "${BE_FIXTURE_PLACES_DATE}" }\n`);

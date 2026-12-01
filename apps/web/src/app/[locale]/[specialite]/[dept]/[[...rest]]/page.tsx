@@ -27,7 +27,13 @@ import {
 	listingCoverageOf,
 	listingFees,
 } from "~/lib/market";
-import { isDepartmentSlug, isPlaceSlug, placeLabel } from "~/lib/places";
+import {
+	isDepartmentSlug,
+	isPlaceSlug,
+	placeName as localPlaceName,
+	placeInText,
+	placeLabel,
+} from "~/lib/places";
 import { standaloneLink } from "~/lib/rhythm";
 import {
 	CONTENT_LANGUAGES,
@@ -175,10 +181,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	);
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(resolved.listingSlug) ?? resolved.listingSlug;
-	const place = placeLabel(resolved.place, resolved.country);
-	const short = placeLabel(
+	// A province says so where it shares its name with its chief town ("dans la province de Liège").
+	const place = placeInText(resolved.place, locale, t);
+	const short = placeInText(
 		{ ...resolved.place, name: shortPlaceName(resolved.place.name) },
-		resolved.country,
+		locale,
+		t,
 	);
 	const count = data.landing.practitionerCount;
 	const values = {
@@ -223,7 +231,7 @@ export default async function LandingPage({ params }: Props) {
 	const t = forListing(await getTranslations({ locale, namespace: "Listing" }), listingSlug);
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(listingSlug) ?? listingSlug;
-	const placeName = placeLabel(place, country);
+	const placeName = placeInText(place, locale, t);
 	const count = data.landing.practitionerCount;
 	// Germany's pharmacies (two Länder) and Sweden's health centres (one region): said under the title.
 	const coverage = listingCoverageOf(locale, listingSlug);
@@ -240,10 +248,16 @@ export default async function LandingPage({ params }: Props) {
 
 	const trail: TrailItem[] = [
 		{ label: listing, href: { pathname: "/[specialite]", params: { specialite: listingSlug } } },
-		{ label: department.name, href: landingHref(listingSlug, department.slug, null) },
+		{
+			label: localPlaceName(department, locale),
+			href: landingHref(listingSlug, department.slug, null),
+		},
 	];
 	if (!isTop && placeSlug) {
-		trail.push({ label: place.name, href: landingHref(listingSlug, department.slug, placeSlug) });
+		trail.push({
+			label: localPlaceName(place, locale),
+			href: landingHref(listingSlug, department.slug, placeSlug),
+		});
 	}
 	if (page > 1) {
 		trail.push({ label: t("pagination.status", { page, pages }), href: resolved.href });
@@ -329,7 +343,7 @@ export default async function LandingPage({ params }: Props) {
 						}
 						items={data.nearby.map((item) => ({
 							key: item.id,
-							label: placeLabel(item, country),
+							label: placeLabel(item, country, locale),
 							href: landingHref(
 								listingSlug,
 								item.departmentSlug,

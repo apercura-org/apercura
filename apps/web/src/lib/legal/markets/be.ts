@@ -15,10 +15,10 @@ import {
 	recipientFacts,
 	registryRow,
 	serviceFacts,
+	sourceDatesRow,
 	sourcesSection,
 	sourcesTable,
 	statementFacts,
-	statusSection,
 	TERMS_FACTS,
 } from "./shared";
 
@@ -30,8 +30,10 @@ import {
  * privacy page. The privacy notice follows the GDPR with the Act of 30 July 2018 and names the Data
  * Protection Authority, whose decision 149/2023 is why practitioners are never listed unless they
  * sign up. The data page says what is kept from Flanders' care facilities (Modellicentie voor
- * gratis hergebruik, "Bron: VAZG") and Wallonia's establishments for older people (CC BY 4.0), and
- * says plainly what is not covered yet: Brussels' and Wallonia's hospitals and the pharmacies.
+ * gratis hergebruik, "Bron: VAZG") and Wallonia's establishments for older people (CC BY 4.0), the
+ * date the Walloon list's records are of (its extraction date, which its publisher does not
+ * schedule), and says plainly what is not covered yet: Brussels' and Wallonia's hospitals and the
+ * pharmacies.
  * Every text is a draft for the owner's and a Belgian lawyer's review.
  */
 
@@ -243,7 +245,33 @@ export const belgiumLegal: MarketLegal = {
 		data: {
 			namespace: "DataBe",
 			sections: [
-				statusSection(),
+				{
+					id: "updates",
+					prose: { heading: "status.heading", body: ["status.body"] },
+					blocks: [
+						facts(
+							{
+								label: "status.importedAt",
+								importDate: "importedAt",
+								empty: "status.notImportedValue",
+							},
+							{
+								label: "status.checkedAt",
+								importDate: "checkedAt",
+								empty: "status.notImportedValue",
+							},
+							// The date the Walloon list's records were extracted, as the list gives it: an import
+							// date alone would make a list its publisher no longer refreshes look current.
+							{
+								label: "status.walloniaDate",
+								date: async () => (await getImportStatus("be"))?.listDates.wallonie ?? null,
+								empty: "status.notImportedValue",
+							},
+							sourceDatesRow,
+						),
+						{ kind: "importStatus" },
+					],
+				},
 				sourcesSection(
 					sourcesTable((ctx) => [
 						...belgium.registries.map((source) => {
@@ -284,7 +312,9 @@ export const belgiumLegal: MarketLegal = {
 								},
 								{
 									kind: "external",
-									href: WALLONIA?.url ?? "https://www.odwb.be",
+									href:
+										WALLONIA?.url ??
+										"https://geoportail.wallonie.be/catalogue/6bb4a41f-8477-4a0c-95f9-7d2807ee0589.html",
 									label: "licence.walloniaLink",
 									inline: true,
 								},

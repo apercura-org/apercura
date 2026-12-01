@@ -47,6 +47,7 @@ import {
 } from "./merge";
 import {
 	buildBeBatch,
+	markBeMerged,
 	markBeMissing,
 	mergeBeActivities,
 	mergeBePractitioners,
@@ -81,6 +82,8 @@ type SourceStats = {
 	bytes: number;
 	skipped: Record<string, number>;
 	counters: ParseResult["counters"];
+	/** The date the list's records are of, when it dates them (the data page prints it). */
+	listDate?: string | null;
 };
 
 type PreviousBeRun = {
@@ -280,12 +283,20 @@ async function runLocked(
 					bytes: file.bytes,
 					skipped: result.skipped,
 					counters: result.counters,
+					listDate: result.listDate,
 				};
 				sourceStats[source] = current;
 				for (const line of result.quarantined.slice(0, 20)) {
 					quarantineSamples.push({ source, lineNo: line.lineNo, reason: line.reason });
 				}
-				const before = await previousSourceStats(sql, source);
+				const previousStats = await previousSourceStats(sql, source);
+				// A file from another address (the Walloon list moved from ODWB's JSON to the Public
+				// Service of Wallonia's CSV, #280) has another size for the same records: its rows are
+				// compared, never its bytes.
+				const before =
+					previousStats && previousStats.url !== file.url
+						? { ...previousStats, bytes: undefined }
+						: previousStats;
 				const checks = checkBeSource(source, current, before);
 				const broken = checks.filter((check) => !check.ok && !check.approvable);
 				guards.push(...checks);
@@ -353,6 +364,7 @@ async function runLocked(
 			merge.sites = { inserted: sites.inserted, updated: sites.updated };
 			merge.practitioners = await timer.run("merge places of care", () => mergeBePractitioners(tx));
 			merge.activities = await timer.run("merge activities", () => mergeBeActivities(tx, loaded));
+			merge.merged = await markBeMerged(tx);
 			merge.absences = await markBeMissing(tx, loaded);
 			merge.suppressions = await applySuppressions(tx, runId);
 			// Statistics for what this transaction wrote, which autovacuum cannot see (#90).
@@ -449,16 +461,23 @@ async function previousBeRun(sql: Sql): Promise<PreviousBeRun | null> {
 	return row && !row.partial ? { id: row.id, files: row.files } : null;
 }
 
-/** A list's stats in the last successful run that read it (it may have been left out since). */
-async function previousSourceStats(sql: Sql, source: BeSourceId): Promise<SourceStats | null> {
-	const [row] = await sql<{ stats: SourceStats }[]>`
-		SELECT stats -> 'sources' -> ${source} AS stats FROM directory.etl_runs
+/**
+ * A list's stats in the last successful run that read it (it may have been left out since), with
+ * the address its file was downloaded from.
+ */
+async function previousSourceStats(
+	sql: Sql,
+	source: BeSourceId,
+): Promise<(SourceStats & { url: string | null }) | null> {
+	const [row] = await sql<{ stats: SourceStats; url: string | null }[]>`
+		SELECT stats -> 'sources' -> ${source} AS stats, files -> ${source} ->> 'url' AS url
+		FROM directory.etl_runs
 		WHERE source = 'be' AND status = 'succeeded' AND stats -> 'sources' ? ${source}
 			AND NOT coalesce(stats -> 'sourceErrors' ? ${source}, false)
 		ORDER BY id DESC
 		LIMIT 1
 	`;
-	return row?.stats ?? null;
+	return row?.stats ? { ...row.stats, url: row.url } : null;
 }
 
 /** `--approve=<id>`: the run must be a blocked Belgian run that saw exactly the same files. */

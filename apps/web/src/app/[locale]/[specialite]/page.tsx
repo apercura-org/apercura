@@ -134,7 +134,7 @@ export default async function SpecialtyHub({ params }: Props) {
 		.sort((a, b) => b.practitionerCount - a.practitionerCount || a.name.localeCompare(b.name))
 		.map((department) => ({
 			key: department.id,
-			label: placeLabel(department, country),
+			label: placeLabel(department, country, locale),
 			href: getPathname({ href: departmentHref(department.slug), locale }),
 			count: department.practitionerCount,
 		}));
@@ -166,7 +166,7 @@ export default async function SpecialtyHub({ params }: Props) {
 						url,
 						name: t("departmentsHeading", { listing }),
 						items: data.nearby.map((department) => ({
-							name: placeLabel(department, country),
+							name: placeLabel(department, country, locale),
 							url: `${origin}${getPathname({ href: departmentHref(department.slug), locale })}`,
 						})),
 					}),

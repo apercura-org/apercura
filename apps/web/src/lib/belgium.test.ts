@@ -1,4 +1,6 @@
+import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
+import { messagesFor } from "~/i18n/catalogs";
 import { inEveryLanguage, sitemapCountryOf } from "~/server/queries/sitemap-sql";
 import { listingLabel, resolveListing, translateSearchTerm } from "./listing-index";
 import {
@@ -9,7 +11,7 @@ import {
 	professionSlugOf,
 	showsBillingFacts,
 } from "./market";
-import { isDepartmentSlug, placeLabel } from "./places";
+import { isDepartmentSlug, placeHint, placeInText, placeLabel, placeName } from "./places";
 import {
 	displayId,
 	marketAdapter,
@@ -54,6 +56,65 @@ describe("Belgium's pages", () => {
 				"BE",
 			),
 		).toBe("Bruxelles / Brussel");
+	});
+
+	it("name provinces, the Brussels-Capital Region and Brussels' municipalities in the page's language (#280)", () => {
+		const liege = {
+			kind: "department" as const,
+			code: "60000",
+			name: "Liège",
+			departmentCode: "60000",
+		};
+		const eastFlanders = { ...liege, code: "40000", name: "Oost-Vlaanderen" };
+		const ixelles = {
+			kind: "commune" as const,
+			code: "21009",
+			name: "Ixelles / Elsene",
+			departmentCode: "04000",
+		};
+		expect(placeLabel(liege, "BE", "nl-BE")).toBe("Luik");
+		expect(placeLabel(eastFlanders, "BE", "fr-BE")).toBe("Flandre orientale");
+		expect(placeName(ixelles, "nl-BE")).toBe("Elsene");
+		expect(placeName(ixelles, "fr-BE")).toBe("Ixelles");
+		expect(placeHint({ departmentCode: "60000", departmentName: "Liège" }, "BE", "nl-BE")).toBe(
+			"Luik",
+		);
+	});
+
+	it("say a province's listing is the province's, not its chief town's (#280)", () => {
+		const say = (locale: "fr-BE" | "nl-BE") => {
+			const t = createTranslator({ locale, messages: messagesFor(locale), namespace: "Listing" });
+			return (place: { kind: "department" | "commune"; code: string; name: string }) =>
+				t("title", {
+					listing: "X",
+					place: placeInText({ ...place, departmentCode: null }, locale, t),
+				});
+		};
+		const titleFr = say("fr-BE");
+		expect(titleFr({ kind: "department", code: "60000", name: "Liège" })).toBe(
+			"X dans la province de Liège",
+		);
+		expect(titleFr({ kind: "commune", code: "62063", name: "Liège" })).toBe("X à Liège");
+		expect(titleFr({ kind: "department", code: "10000", name: "Antwerpen" })).toBe(
+			"X dans la province d’Anvers",
+		);
+		expect(titleFr({ kind: "department", code: "20002", name: "Brabant wallon" })).toBe(
+			"X dans la province du Brabant wallon",
+		);
+		expect(titleFr({ kind: "department", code: "50000", name: "Hainaut" })).toBe(
+			"X dans la province de Hainaut",
+		);
+		expect(titleFr({ kind: "department", code: "04000", name: "Bruxelles-Capitale" })).toBe(
+			"X dans la Région de Bruxelles-Capitale",
+		);
+		const titleNl = say("nl-BE");
+		expect(titleNl({ kind: "department", code: "60000", name: "Liège" })).toBe(
+			"X in de provincie Luik",
+		);
+		expect(titleNl({ kind: "commune", code: "62063", name: "Liège" })).toBe("X in Liège");
+		expect(titleNl({ kind: "department", code: "04000", name: "Brussel-Hoofdstad" })).toBe(
+			"X in het Brussels Hoofdstedelijk Gewest",
+		);
 	});
 
 	it("write Belgian addresses street, then postcode and municipality, and Belgian phones", () => {

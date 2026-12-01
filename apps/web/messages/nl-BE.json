@@ -29,7 +29,7 @@
 		"registry": {
 			"heading": "Gebouwd op de open lijsten van de gewesten",
 			"intro": "Elke pagina begint bij een openbare lijst: de zorgvoorzieningen die het Vlaamse Departement Zorg erkent (Bron: VAZG) en de Waalse woonzorgcentra uit de lijst van het AViQ (CC BY 4.0). Ziekenhuizen in Brussel en Wallonië, apotheken en individuele zorgverleners staan er nog niet in, omdat er geen open lijst van bestaat. Niemand betaalt om in de gids te staan.",
-			"sourceName": "Departement Zorg (VAZG); AViQ (ODWB)"
+			"sourceName": "Departement Zorg (VAZG); AViQ (Waalse Overheidsdienst)"
 		},
 		"pro": {
 			"heading": "Beheert u een ziekenhuis, woonzorgcentrum of zorgdienst?"
@@ -82,12 +82,32 @@
 		"hubLead": "{count, plural, one {De open lijsten vermelden # zorgvoorziening van deze soort in België.} other {De open lijsten vermelden # zorgvoorzieningen van deze soort in België.}}",
 		"departmentsHeading": "{listing} per provincie",
 		"departmentsIntro": "Kies een provincie om de gemeenten en zorgvoorzieningen daar te zien.",
-		"hubMetaTitleShort": "{listing} in België · Apercura"
+		"hubMetaTitleShort": "{listing} in België · Apercura",
+		"placeIn": "{kind, select, department {{code, select, 04000 {in het Brussels Hoofdstedelijk Gewest} other {in de provincie {name}}}} other {in {name}}}",
+		"metaTitle": "{count, plural, one {{listing} {place}: # zorgvoorziening · Apercura} other {{listing} {place}: # zorgvoorzieningen · Apercura}}",
+		"metaTitlePage": "{listing} {place}, pagina {page} · Apercura",
+		"metaDescription": "{count, plural, one {# zorgvoorziening onder “{occupation}” {place}: {fees, select, sector {het adres, de telefoon en de tarieven} other {het adres}}, uit de open lijsten van de gewesten.} other {# zorgvoorzieningen onder “{occupation}” {place}: {fees, select, sector {de adressen, telefoonnummers en tarieven} other {de adressen}}, uit de open lijsten van de gewesten.}}",
+		"title": "{listing} {place}",
+		"lead": "{count, plural, one {De open lijsten vermelden # zorgvoorziening van deze soort {place}.} other {De open lijsten vermelden # zorgvoorzieningen van deze soort {place}.}}",
+		"communesHeading": "{listing}: gemeenten {place}",
+		"establishmentsHeading": "Organisaties {place}",
+		"allSpecialties": "Alle soorten zorgvoorzieningen {place}",
+		"metaTitleShort": "{listing} {place} · Apercura",
+		"metaDescriptionPage": "{count, plural, one {Pagina {page} van {pages}: # zorgvoorziening onder “{occupation}” {place}.} other {Pagina {page} van {pages}: # zorgvoorzieningen onder “{occupation}” {place}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Pagina {page} van {pages}, {first} tot {last}: # zorgvoorziening onder “{occupation}” {place}.} other {Pagina {page} van {pages}, {first} tot {last}: # zorgvoorzieningen onder “{occupation}” {place}.}}",
+		"authoritiesHeading": "{listing}: gemeenten {place}"
 	},
 	"Directory": {
 		"metaDescription": "De provincies en gemeenten van België met hun ziekenhuizen, woonzorgcentra en zorgdiensten, uit de open lijsten van de gewesten.",
 		"lead": "{count, plural, one {# zorgvoorziening per provincie en gemeente.} other {# zorgvoorzieningen per provincie en gemeente.}}",
-		"placeMetaTitle": "Ziekenhuizen en woonzorgcentra in {place} · Apercura"
+		"placeMetaTitle": "Ziekenhuizen en woonzorgcentra {place} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# zorgvoorziening {place}, per soort, uit de open lijsten van de gewesten.} other {# zorgvoorzieningen {place}, per soort, uit de open lijsten van de gewesten.}}",
+		"placeTitle": "Zorg {place}",
+		"placeLead": "{count, plural, one {# zorgvoorziening {place}.} other {# zorgvoorzieningen {place}.}}",
+		"communesHeading": "Gemeenten {place}",
+		"establishmentsHeading": "Organisaties {place}",
+		"placeMetaTitleShort": "Zorg {place} · Apercura",
+		"authoritiesHeading": "Gemeenten {place}"
 	},
 	"Establishment": {
 		"source": "Departement Zorg (VAZG), AViQ"
@@ -211,7 +231,7 @@
 			"how": {
 				"heading": "Waar de pagina’s vandaan komen",
 				"body": [
-					"De pagina’s worden elke maand opgebouwd uit de lijst van zorgvoorzieningen die het Departement Zorg erkent, gepubliceerd door Digitaal Vlaanderen onder de Modellicentie voor gratis hergebruik (Bron: VAZG), en uit de lijst van voorzieningen voor ouderen van het AViQ, opnieuw gepubliceerd door Open Data Wallonie-Bruxelles (CC BY 4.0). Provincies, gemeenten en postcodes komen van GeoNames (CC BY 4.0). De gegevenspagina noemt elke bron met licentie en datum, en wat nog niet gedekt is."
+					"De pagina’s worden elke maand opgebouwd uit de lijst van zorgvoorzieningen die het Departement Zorg erkent, gepubliceerd door Digitaal Vlaanderen onder de Modellicentie voor gratis hergebruik (Bron: VAZG), en uit de lijst van voorzieningen voor ouderen van het AViQ, gepubliceerd door de Waalse Overheidsdienst (CC BY 4.0). Provincies, gemeenten en postcodes komen van GeoNames (CC BY 4.0). De gegevenspagina noemt elke bron met licentie en datum, en wat nog niet gedekt is."
 				]
 			},
 			"who": {
@@ -325,7 +345,7 @@
 			"sources": {
 				"heading": "Bronnen",
 				"body": [
-					"De Vlaamse zorgvoorzieningen komen uit de lijst van zorgvoorzieningen die het Departement Zorg erkent, gepubliceerd door Digitaal Vlaanderen onder de Modellicentie voor gratis hergebruik; de Waalse woonzorgcentra uit de lijst van voorzieningen voor ouderen van het AViQ, opnieuw gepubliceerd door Open Data Wallonie-Bruxelles (ODWB) onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0); provincies, gemeenten, deelgemeenten en postcodes van GeoNames, onder CC BY 4.0. Elke bron wordt vermeld:"
+					"De Vlaamse zorgvoorzieningen komen uit de lijst van zorgvoorzieningen die het Departement Zorg erkent, gepubliceerd door Digitaal Vlaanderen onder de Modellicentie voor gratis hergebruik; de Waalse woonzorgcentra uit de lijst van voorzieningen voor ouderen van het AViQ, gepubliceerd door de Waalse Overheidsdienst op het Géoportail de la Wallonie onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0); provincies, gemeenten, deelgemeenten en postcodes van GeoNames, onder CC BY 4.0. Elke bron wordt vermeld:"
 				]
 			},
 			"balancing": {
@@ -537,15 +557,16 @@
 		"lead": "Elke Belgische pagina is opgebouwd uit een openbare lijst. Hier leest u waar de gegevens vandaan komen, onder welke licentie en bronvermelding, wat bewaard wordt en waarom, wat nog niet gedekt is, wanneer ze zijn bijgewerkt en hoe u een pagina verbetert of laat verwijderen.",
 		"status": {
 			"heading": "Laatste bijwerking",
-			"body": "Het Vlaamse Departement Zorg werkt zijn lijst van erkende zorgvoorzieningen elke maand bij, en de Waalse lijst van voorzieningen voor ouderen wordt door ODWB opnieuw gepubliceerd wanneer ze verandert; de gids leest beide elke maand. Een pagina verandert alleen wanneer haar gegevens bij de bron veranderen.",
+			"body": "Het Vlaamse Departement Zorg werkt zijn lijst van erkende zorgvoorzieningen elke maand bij. De Waalse lijst van voorzieningen voor ouderen wordt door de Waalse Overheidsdienst opnieuw gepubliceerd zonder aangekondigd schema: de datum van haar gegevens staat hieronder. De gids leest beide elke maand, en een pagina verandert alleen wanneer haar gegevens bij de bron veranderen.",
 			"importedAt": "Laatste import",
 			"checkedAt": "Bronnen laatst gecontroleerd",
+			"walloniaDate": "Datum van de Waalse lijst (AViQ)",
 			"notImported": "De Belgische gids is op deze site nog niet geïmporteerd.",
 			"notImportedValue": "Nog niet geïmporteerd"
 		},
 		"sources": {
 			"heading": "Bronnen",
-			"body": "Vlaanderen publiceert zijn lijst van zorgvoorzieningen die het Departement Zorg erkent onder de Modellicentie voor gratis hergebruik, met de bronvermelding “Bron: VAZG”; de lijst van Waalse voorzieningen voor ouderen van het AViQ wordt door Open Data Wallonie-Bruxelles opnieuw gepubliceerd onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0); GeoNames publiceert zijn plaatsen onder CC BY 4.0. Elke bronvermelding hieronder staat er woord voor woord.",
+			"body": "Vlaanderen publiceert zijn lijst van zorgvoorzieningen die het Departement Zorg erkent onder de Modellicentie voor gratis hergebruik, met de bronvermelding “Bron: VAZG”; de lijst van Waalse voorzieningen voor ouderen van het AViQ wordt door de Waalse Overheidsdienst gepubliceerd onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0); GeoNames publiceert zijn plaatsen onder CC BY 4.0. Elke bronvermelding hieronder staat er woord voor woord.",
 			"caption": "Gegevensbronnen van de Belgische gids",
 			"columns": {
 				"source": "Bron",
@@ -560,7 +581,7 @@
 				},
 				"be-aviq-aines": {
 					"use": "De Waalse woonzorgcentra (maisons de repos): namen, adressen, punten, vaste telefoonnummers en nummers bij de Waalse Overheidsdienst (nooit de namen van directeurs of vertegenwoordigers)",
-					"frequency": "Elke maand, door het AViQ, via Open Data Wallonie-Bruxelles"
+					"frequency": "Wanneer de Waalse Overheidsdienst ze opnieuw publiceert, zonder aangekondigd schema (de datum van haar gegevens staat onder “Laatste bijwerking”); elke maand gelezen"
 				},
 				"be-geonames": {
 					"use": "Provincies, gemeenten (met hun NIS-code van Statbel), hun deelgemeenten en postcodes, die elke vestiging in haar gemeente plaatsen",
@@ -595,7 +616,7 @@
 			"changes": "De Vlaamse lijst bevat één punt per vestiging en soort zorg. De gids bewaart één pagina per vestiging van de soorten die hij vermeldt (de campus van een algemeen of psychiatrisch ziekenhuis, een woonzorgcentrum, een psychiatrisch verzorgingstehuis, de vestiging van een centrum voor geestelijke gezondheidszorg, een dienst voor thuisverpleging), genoemd naar haar voorziening als haar eigen naam alleen haar soort zegt; hij laat de diensten van een ziekenhuis weg (spoed, materniteit, scanners), die kenmerken van zijn campussen zijn, en ook de centra voor kortverblijf, dagverzorgingscentra, lokale dienstencentra, assistentiewoningen en de gezinszorg. De Waalse lijst bevat woonzorgcentra, serviceflats en dagcentra: de gids bewaart de woonzorgcentra (maisons de repos) en leest nooit de namen van hun directeurs, vertegenwoordigers of inrichtende machten, hun e-mailadressen of hun gsm-nummers. Elke vestiging staat op het punt dat haar lijst geeft, in de gemeente die de plaatsen en postcodes van GeoNames aanwijzen.",
 			"freeReuseLink": "De Modellicentie voor gratis hergebruik (vlaanderen.be)",
 			"flandersLink": "De Vlaamse lijst van erkende zorgvoorzieningen (metadata.vlaanderen.be)",
-			"walloniaLink": "De Waalse voorzieningen voor ouderen (odwb.be)"
+			"walloniaLink": "De Waalse voorzieningen voor ouderen (geoportail.wallonie.be)"
 		},
 		"coverage": {
 			"heading": "Gedekte zorgvoorzieningen",

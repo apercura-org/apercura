@@ -1,6 +1,7 @@
 import type { RegistrySource } from "@apercura/core/country";
+import type { Locale } from "~/i18n/locales";
 import type { PlaceRef } from "~/server/queries/types";
-import { placeLabel, REGION_LISTING_MARKETS } from "./places";
+import { placeLabel, placeName, REGION_LISTING_MARKETS } from "./places";
 
 /*
  * The rules of the one home every market renders (`app/[locale]/page.tsx`), kept pure so they
@@ -36,15 +37,21 @@ export type HomePlace = { key: string; label: string; slug: string; count: numbe
  * pages of their own (the UK's regions and nations, Italy's regions, Switzerland's cantons);
  * else the departments (Austria's Bundesländer, Czechia's districts, Spain's provinces), the
  * largest {@link HOME_PLACES_LIMIT} only in France, Germany and Estonia. Directory order, or the largest
- * first when cut. Places without anyone listed are left out.
+ * first when cut. Places without anyone listed are left out. With the page's `locale`, each is
+ * named in its language where its market names it in each (`placeName`: Belgium's provinces,
+ * Switzerland's cantons).
  */
-export function homePlaces(country: string, regions: readonly RegionLike[]): HomePlace[] {
+export function homePlaces(
+	country: string,
+	regions: readonly RegionLike[],
+	locale?: Locale,
+): HomePlace[] {
 	if (REGION_LISTING_MARKETS.has(country)) {
 		return regions
 			.filter((region) => region.slug)
 			.map((region) => ({
 				key: region.code,
-				label: region.name,
+				label: locale ? placeName({ kind: "region", ...region }, locale) : region.name,
 				slug: region.slug,
 				// Each practitioner once, though their places be in several of its departments (#283).
 				count:
@@ -58,7 +65,7 @@ export function homePlaces(country: string, regions: readonly RegionLike[]): Hom
 		.filter((department) => department.practitionerCount > 0)
 		.map((department) => ({
 			key: String(department.id),
-			label: placeLabel(department, country),
+			label: placeLabel(department, country, locale),
 			slug: department.slug,
 			count: department.practitionerCount,
 		}));

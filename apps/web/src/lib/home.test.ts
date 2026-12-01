@@ -71,6 +71,30 @@ describe("homePlaces", () => {
 		);
 	});
 
+	it("names Belgium's provinces and Switzerland's cantons in the page's language (#280)", () => {
+		const provinces = [
+			department(1, "Liège", 174, "60000"),
+			department(2, "Oost-Vlaanderen", 120, "40000"),
+		];
+		const belgium = [{ code: "", name: "", slug: "", departments: provinces }];
+		expect(homePlaces("BE", belgium, "nl-BE").map((place) => place.label)).toEqual([
+			"Luik",
+			"Oost-Vlaanderen",
+		]);
+		expect(homePlaces("BE", belgium, "fr-BE").map((place) => place.label)).toEqual([
+			"Liège",
+			"Flandre orientale",
+		]);
+		const geneva = {
+			code: "GE",
+			name: "Genève",
+			slug: "geneve",
+			departments: [department(3, "Genève", 12)],
+		};
+		expect(homePlaces("CH", [geneva], "it-CH")[0]?.label).toBe("Ginevra");
+		expect(homePlaces("CH", [geneva], "de-CH")[0]?.label).toBe("Genf");
+	});
+
 	it("leaves out places without anyone listed, and lists nothing before the first import", () => {
 		expect(
 			homePlaces("ES", [

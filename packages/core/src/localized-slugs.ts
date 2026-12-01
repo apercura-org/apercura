@@ -130,3 +130,32 @@ export function languageSlugs(market: string, language: string): LanguageSlugs |
 export function localizedSlugLanguages(): Record<LocalizedSlugMarket, string[]> {
 	return { CH: Object.keys(LANGUAGES.CH), BE: Object.keys(LANGUAGES.BE) };
 }
+
+/** A place as a page names it: its kind, its code in its market and its stored name. */
+export type NamedPlace = { kind: string; code: string; name: string };
+
+/**
+ * A place's name in a language of a market of several languages, where the market names it in
+ * each, as its URL slug already is (#280): a Belgian province or the Brussels-Capital Region under
+ * its official name in the language (`BE_PROVINCE_NAMES`: `Luik` on `/be`, `Flandre orientale`
+ * on `/be-fr`), a municipality of Brussels under its name in the language
+ * (`BE_BRUSSELS_MUNICIPALITIES`: `Elsene`, `Ixelles`), a Swiss canton under its official name in
+ * the language (`CH_CANTON_NAMES`: `Genf`, `Genève`, `Ginevra`). Every other place keeps its stored
+ * name, in every language and market, for the reasons the slugs give.
+ */
+export function localizedPlaceName(market: string, language: string, place: NamedPlace): string {
+	if (market === "BE" && (language === "nl" || language === "fr")) {
+		if (place.kind === "department") return BE_PROVINCE_NAMES[place.code]?.[language] ?? place.name;
+		const brussels = place.kind === "commune" ? BE_BRUSSELS_MUNICIPALITIES[place.code] : undefined;
+		if (brussels) {
+			// "Ixelles / Elsene": French first, Dutch second; a name without a slash is both.
+			const [fr = brussels, nl = fr] = brussels.split(" / ");
+			return language === "fr" ? fr : nl;
+		}
+		return place.name;
+	}
+	if (market === "CH" && (language === "de" || language === "fr" || language === "it")) {
+		if (place.kind === "region") return CH_CANTON_NAMES[place.code]?.[language] ?? place.name;
+	}
+	return place.name;
+}

@@ -5,6 +5,7 @@ import {
 	chCantonSlug,
 	type LanguageSlugs,
 	languageSlugs,
+	localizedPlaceName,
 	localizedSlugLanguages,
 } from "./localized-slugs";
 import { slugify } from "./slugify";
@@ -158,4 +159,52 @@ describe("place slugs by language", () => {
 			});
 		}
 	}
+});
+
+describe("place names by language (#280)", () => {
+	const name = (market: string, language: string, kind: string, code: string, stored: string) =>
+		localizedPlaceName(market, language, { kind, code, name: stored });
+
+	it("names Belgium's provinces and the Brussels-Capital Region in the page's language", () => {
+		expect(name("BE", "nl", "department", "60000", "Liège")).toBe("Luik");
+		expect(name("BE", "nl", "department", "50000", "Hainaut")).toBe("Henegouwen");
+		expect(name("BE", "fr", "department", "40000", "Oost-Vlaanderen")).toBe("Flandre orientale");
+		expect(name("BE", "fr", "department", "10000", "Antwerpen")).toBe("Anvers");
+		const brussels = BE_PROVINCES["04000"]?.name ?? "";
+		expect(name("BE", "fr", "department", "04000", brussels)).toBe("Bruxelles-Capitale");
+		expect(name("BE", "nl", "department", "04000", brussels)).toBe("Brussel-Hoofdstad");
+		for (const [code, names] of Object.entries(BE_PROVINCE_NAMES)) {
+			expect(name("BE", "nl", "department", code, "x")).toBe(names.nl);
+			expect(name("BE", "fr", "department", code, "x")).toBe(names.fr);
+		}
+	});
+
+	it("names Brussels' municipalities in the page's language, every other one as stored", () => {
+		expect(name("BE", "fr", "commune", "21009", "Ixelles / Elsene")).toBe("Ixelles");
+		expect(name("BE", "nl", "commune", "21009", "Ixelles / Elsene")).toBe("Elsene");
+		expect(name("BE", "nl", "commune", "21001", "Anderlecht")).toBe("Anderlecht");
+		// Liège the city keeps its one name: Luik is the Dutch name of its province here.
+		expect(name("BE", "nl", "commune", "62063", "Liège")).toBe("Liège");
+		expect(name("BE", "fr", "commune", "44021", "Gent")).toBe("Gent");
+		expect(Object.keys(BE_BRUSSELS_MUNICIPALITIES)).toHaveLength(19);
+	});
+
+	it("names Switzerland's cantons in the page's language, its districts and communes as stored", () => {
+		expect(name("CH", "fr", "region", "ZH", "Zürich")).toBe("Zurich");
+		expect(name("CH", "it", "region", "GE", "Genève")).toBe("Ginevra");
+		expect(name("CH", "de", "region", "GE", "Genève")).toBe("Genf");
+		expect(name("CH", "de", "region", "BE", "Bern / Berne")).toBe("Bern");
+		expect(name("CH", "fr", "region", "VS", "Valais / Wallis")).toBe("Valais");
+		for (const code of Object.keys(CH_CANTONS)) {
+			expect(name("CH", "it", "region", code, "x")).toBe(CH_CANTON_NAMES[code]?.it);
+		}
+		expect(name("CH", "fr", "department", "112", "Bezirk Zürich")).toBe("Bezirk Zürich");
+		expect(name("CH", "fr", "commune", "261", "Zürich")).toBe("Zürich");
+	});
+
+	it("leaves every other market's places as stored", () => {
+		expect(name("NL", "nl", "department", "26", "Utrecht")).toBe("Utrecht");
+		expect(name("FR", "fr", "department", "69", "Rhône")).toBe("Rhône");
+		expect(name("BE", "en", "department", "60000", "Liège")).toBe("Liège");
+	});
 });

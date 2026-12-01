@@ -8,7 +8,7 @@ import { marketOf } from "~/i18n/locales";
 import { getPathname, type Href } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { getTaxonomyLabels } from "~/lib/labels";
-import { placeLabel } from "~/lib/places";
+import { placeInText, placeLabel } from "~/lib/places";
 import { CONTENT_LANGUAGES } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, graph, ids, itemListNode, webPageNode } from "~/lib/structured-data";
@@ -35,8 +35,10 @@ export async function PlaceHub({
 	hub: PlaceHubData;
 }) {
 	const t = await getTranslations({ locale, namespace: "Directory" });
+	const tListing = await getTranslations({ locale, namespace: "Listing" });
 	const labels = await getTaxonomyLabels(locale);
-	const name = placeLabel(place, marketOf(locale));
+	// A province says so where it shares its name with its chief town ("dans la province de Liège").
+	const name = placeInText(place, locale, tListing);
 	const isDepartment = place.kind === "department";
 	// A UK region's hub lists its local authorities, each a hub of its own.
 	const isRegion = place.kind === "region";
@@ -106,7 +108,7 @@ export async function PlaceHub({
 							locale={locale}
 							items={hub.places.map((item) => ({
 								key: item.id,
-								label: placeLabel(item, marketOf(locale)),
+								label: placeLabel(item, marketOf(locale), locale),
 								href:
 									item.kind === "department"
 										? { pathname: "/annuaire/[dept]", params: { dept: item.slug } }

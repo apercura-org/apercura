@@ -1812,7 +1812,8 @@
 			"columns": {
 				"practitioner": "Centros"
 			}
-		}
+		},
+		"placeIn": "{kind, select, department {{code, select, 04000 {in the Brussels-Capital Region} other {in the province of {name}}}} other {in {name}}}"
 	},
 	"Directory": {
 		"metaTitle": "Directorio de profesionales sanitarios por lugar · Apercura",
@@ -12978,7 +12979,7 @@
 			"sources": {
 				"heading": "Sources",
 				"body": [
-					"Flanders’ places of care come from the list of care facilities recognised by the Department of Care, published by Digitaal Vlaanderen under the Flemish model licence for free reuse (Modellicentie voor gratis hergebruik); Wallonia’s care homes from AViQ’s list of establishments for older people, republished by Open Data Wallonie-Bruxelles (ODWB) under Creative Commons Attribution 4.0 (CC BY 4.0); provinces, municipalities, localities and postcodes from GeoNames, under CC BY 4.0. Each source is credited:"
+					"Flanders’ places of care come from the list of care facilities recognised by the Department of Care, published by Digitaal Vlaanderen under the Flemish model licence for free reuse (Modellicentie voor gratis hergebruik); Wallonia’s care homes from AViQ’s list of establishments for older people, published by the Public Service of Wallonia on Géoportail de la Wallonie under Creative Commons Attribution 4.0 (CC BY 4.0); provinces, municipalities, localities and postcodes from GeoNames, under CC BY 4.0. Each source is credited:"
 				]
 			},
 			"balancing": {
@@ -13190,15 +13191,16 @@
 		"lead": "Every Belgian page is built from a public list. Here is where the data comes from, under which licence and credit, what is kept and why, what is not covered yet, when it was updated, and how to correct or remove a page.",
 		"status": {
 			"heading": "Last update",
-			"body": "Flanders’ Department of Care updates its list of recognised care facilities every month, and Wallonia’s list of establishments for older people is republished by ODWB as it changes; the directory reads both every month. A page changes only when its facts change at the source.",
+			"body": "Flanders’ Department of Care updates its list of recognised care facilities every month. Wallonia’s list of establishments for older people is extracted by the Public Service of Wallonia on no announced schedule: the date of its records is below. The directory reads both every month, and a page changes only when its facts change at the source.",
 			"importedAt": "Last import",
 			"checkedAt": "Sources last checked",
+			"walloniaDate": "Date of Wallonia’s list (AViQ)",
 			"notImported": "The Belgian directory has not been imported yet on this site.",
 			"notImportedValue": "Not imported yet"
 		},
 		"sources": {
 			"heading": "Sources",
-			"body": "Flanders publishes its list of care facilities recognised by the Department of Care under the Flemish model licence for free reuse (Modellicentie voor gratis hergebruik), with the credit “Bron: VAZG”; AViQ’s list of Wallonia’s establishments for older people is republished by Open Data Wallonie-Bruxelles under Creative Commons Attribution 4.0 (CC BY 4.0); GeoNames publishes its places under CC BY 4.0. Each credit below is printed word for word.",
+			"body": "Flanders publishes its list of care facilities recognised by the Department of Care under the Flemish model licence for free reuse (Modellicentie voor gratis hergebruik), with the credit “Bron: VAZG”; AViQ’s list of Wallonia’s establishments for older people is published by the Public Service of Wallonia under Creative Commons Attribution 4.0 (CC BY 4.0); GeoNames publishes its places under CC BY 4.0. Each credit below is printed word for word.",
 			"caption": "Data sources of the Belgian directory",
 			"columns": {
 				"source": "Source",
@@ -13213,7 +13215,7 @@
 				},
 				"be-aviq-aines": {
 					"use": "Wallonia’s care homes (maisons de repos): names, addresses, points, landlines and numbers at the Public Service of Wallonia (never the directors’ or representatives’ names)",
-					"frequency": "Every month, by AViQ, through Open Data Wallonie-Bruxelles"
+					"frequency": "Whenever the Public Service of Wallonia extracts it again, on no announced schedule (the date of its records is under “Last update”); read every month"
 				},
 				"be-geonames": {
 					"use": "Provinces, municipalities (with Statbel’s NIS codes), their localities and postcodes, which place every site in its municipality",
@@ -13248,7 +13250,7 @@
 			"changes": "Flanders’ list holds one point per site and kind of care. The directory keeps one page per site of the kinds it lists (a general or psychiatric hospital’s campus, a care home, a psychiatric care home, a mental-health centre’s site, a home nursing service), named after its facility where the site’s own name only says its kind; it leaves out a hospital’s services (emergency department, maternity, scanners), which are features of its campuses, and the short-stay, day-care and local service centres, assisted living and family care. Wallonia’s list holds care homes, service flats and day centres: the directory keeps the care homes (maisons de repos), and never reads the names of their directors, representatives or organising bodies, their e-mail addresses or their mobile numbers. Every site is placed at the point its list gives, in the municipality GeoNames’ places and postcodes tell.",
 			"freeReuseLink": "The Flemish model licence for free reuse (vlaanderen.be)",
 			"flandersLink": "Flanders’ list of recognised care facilities (metadata.vlaanderen.be)",
-			"walloniaLink": "Wallonia’s establishments for older people (odwb.be)"
+			"walloniaLink": "Wallonia’s establishments for older people (geoportail.wallonie.be)"
 		},
 		"coverage": {
 			"heading": "Places of care covered",
