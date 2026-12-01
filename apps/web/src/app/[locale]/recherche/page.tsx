@@ -21,7 +21,7 @@ import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
 import { placeHint } from "~/lib/places";
 import { cardTownLine } from "~/lib/practitioner-view";
-import { type RegionalGap, regionalGap } from "~/lib/regional-gap";
+import { mayHaveRegionalGap, type RegionalGap, regionalGap } from "~/lib/regional-gap";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import { whoFilter } from "~/lib/search-who";
 import { getListingCoverage } from "~/server/queries/hubs";
@@ -178,13 +178,14 @@ async function run(
 		}
 	}
 	// A kind of care the market lists only in some areas, searched outside them (no
-	// establishment named either).
+	// establishment named either). Never in a market of one national source (Finland).
 	if (
 		found.results.length === 0 &&
 		establishments.length === 0 &&
 		page === 1 &&
 		place &&
-		term?.kind === "listing"
+		term?.kind === "listing" &&
+		mayHaveRegionalGap(country)
 	) {
 		const gap = regionalGap(await getListingCoverage(country, term.slug), place.departmentCode);
 		if (gap) return { kind: "regional_gap", listingSlug: term.slug, gap };

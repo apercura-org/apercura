@@ -16,6 +16,7 @@
 			"generalDescriptionId": null,
 			"channelIds": [
 				"e5e00003-0000-4000-8000-000000000006",
+				"e5e00003-0000-4000-8000-000000000013",
 				"e5e00003-0000-4000-8000-000000000100",
 				"e5e00003-0000-4000-8000-000000000101",
 				"e5e00003-0000-4000-8000-000000000102",
@@ -76,6 +77,7 @@
 				"e5e00003-0000-4000-8000-000000000157",
 				"e5e00003-0000-4000-8000-000000000158",
 				"e5e00003-0000-4000-8000-000000000159",
+				"e5e00003-0000-4000-8000-000000000907",
 				"e5e00003-0000-4000-8000-000000000902",
 				"e5e00003-0000-4000-8000-000000000903",
 				"e5e00003-0000-4000-8000-000000000904",
@@ -95,6 +97,7 @@
 			"classes": ["P5.1"],
 			"generalDescriptionId": null,
 			"channelIds": [
+				"e5e00003-0000-4000-8000-000000000013",
 				"e5e00003-0000-4000-8000-000000000100",
 				"e5e00003-0000-4000-8000-000000000101",
 				"e5e00003-0000-4000-8000-000000000102",
@@ -457,6 +460,19 @@
 			"classes": ["P20"],
 			"generalDescriptionId": null,
 			"channelIds": ["e5e00003-0000-4000-8000-000000000007", "e5e00003-0000-4000-8000-000000000901"]
+		},
+		{
+			"id": "e5e00001-0000-4000-8000-000000000014",
+			"names": [
+				{
+					"language": "fi",
+					"value": "Lastensuojelu",
+					"type": "Name"
+				}
+			],
+			"classes": ["P3.8", "P5.5"],
+			"generalDescriptionId": null,
+			"channelIds": ["e5e00003-0000-4000-8000-000000000908"]
 		}
 	],
 	"organizations": [
@@ -470,6 +486,7 @@
 				}
 			],
 			"type": "Region",
+			"businessCode": null,
 			"parentId": null
 		},
 		{
@@ -482,6 +499,7 @@
 				}
 			],
 			"type": "Municipality",
+			"businessCode": null,
 			"parentId": null
 		},
 		{
@@ -494,6 +512,7 @@
 				}
 			],
 			"type": "RegionalOrganization",
+			"businessCode": null,
 			"parentId": null
 		},
 		{
@@ -506,6 +525,33 @@
 				}
 			],
 			"type": "Company",
+			"businessCode": null,
+			"parentId": null
+		},
+		{
+			"id": "e5e00002-0000-4000-8000-000000000005",
+			"names": [
+				{
+					"language": "fi",
+					"value": "Esimerkki-Suomen hyvinvointialue",
+					"type": "Name"
+				}
+			],
+			"type": "Organization",
+			"businessCode": "3221318-2",
+			"parentId": null
+		},
+		{
+			"id": "e5e00002-0000-4000-8000-000000000006",
+			"names": [
+				{
+					"language": "fi",
+					"value": "Esimerkkiyhdistys ry",
+					"type": "Name"
+				}
+			],
+			"type": "Organization",
+			"businessCode": "0000001-9",
 			"parentId": null
 		}
 	],
@@ -1176,6 +1222,60 @@
 				{
 					"id": "e5e00001-0000-4000-8000-000000000011",
 					"name": "Laboratoriopalvelut"
+				}
+			],
+			"publishingStatus": "Published"
+		},
+		{
+			"id": "e5e00003-0000-4000-8000-000000000013",
+			"organizationId": "e5e00002-0000-4000-8000-000000000005",
+			"names": [
+				{
+					"language": "fi",
+					"value": "Esimerkki-Suomen sosiaali- ja terveysasema",
+					"type": "Name"
+				}
+			],
+			"addresses": [
+				{
+					"type": "Location",
+					"subType": "Single",
+					"country": "FI",
+					"streetAddress": {
+						"street": [
+							{
+								"language": "fi",
+								"value": "Esimerkkiraitti"
+							}
+						],
+						"streetNumber": "5",
+						"postalCode": "62100",
+						"postOffice": [
+							{
+								"language": "fi",
+								"value": "LAPUA"
+							}
+						],
+						"municipality": {
+							"code": "408",
+							"name": []
+						},
+						"latitude": "6988719.512",
+						"longitude": "297665.064",
+						"coordinateState": "Ok"
+					}
+				}
+			],
+			"phoneNumbers": [],
+			"emails": [],
+			"services": [
+				{
+					"id": "e5e00001-0000-4000-8000-000000000001",
+					"name": "Lääkärin vastaanotto"
+				},
+				{
+					"id": "e5e00001-0000-4000-8000-000000000002",
+					"name": "Hoitajan vastaanotto"
 				}
 			],
 			"publishingStatus": "Published"
@@ -8636,6 +8736,106 @@
 				{
 					"id": "e5e00001-0000-4000-8000-000000000006",
 					"name": "Lastenneuvola"
+				}
+			],
+			"publishingStatus": "Published"
+		},
+		{
+			"id": "e5e00003-0000-4000-8000-000000000907",
+			"organizationId": "e5e00002-0000-4000-8000-000000000006",
+			"names": [
+				{
+					"language": "fi",
+					"value": "Esimerkkiyhdistyksen vastaanotto",
+					"type": "Name"
+				}
+			],
+			"addresses": [
+				{
+					"type": "Location",
+					"subType": "Single",
+					"country": "FI",
+					"streetAddress": {
+						"street": [
+							{
+								"language": "fi",
+								"value": "Yhdistyksentie"
+							}
+						],
+						"streetNumber": "1",
+						"postalCode": "00100",
+						"postOffice": [
+							{
+								"language": "fi",
+								"value": "HELSINKI"
+							}
+						],
+						"municipality": {
+							"code": "091",
+							"name": []
+						},
+						"latitude": "6672118.380",
+						"longitude": "385611.317",
+						"coordinateState": "Ok"
+					}
+				}
+			],
+			"phoneNumbers": [],
+			"emails": [],
+			"services": [
+				{
+					"id": "e5e00001-0000-4000-8000-000000000001",
+					"name": "Lääkärin vastaanotto"
+				}
+			],
+			"publishingStatus": "Published"
+		},
+		{
+			"id": "e5e00003-0000-4000-8000-000000000908",
+			"organizationId": "e5e00002-0000-4000-8000-000000000002",
+			"names": [
+				{
+					"language": "fi",
+					"value": "Esimerkkilän nuorten vastaanotto",
+					"type": "Name"
+				}
+			],
+			"addresses": [
+				{
+					"type": "Location",
+					"subType": "Single",
+					"country": "FI",
+					"streetAddress": {
+						"street": [
+							{
+								"language": "fi",
+								"value": "Esimerkkikuja"
+							}
+						],
+						"streetNumber": "8",
+						"postalCode": "00530",
+						"postOffice": [
+							{
+								"language": "fi",
+								"value": "HELSINKI"
+							}
+						],
+						"municipality": {
+							"code": "091",
+							"name": []
+						},
+						"latitude": "6672118.380",
+						"longitude": "385611.317",
+						"coordinateState": "Ok"
+					}
+				}
+			],
+			"phoneNumbers": [],
+			"emails": [],
+			"services": [
+				{
+					"id": "e5e00001-0000-4000-8000-000000000014",
+					"name": "Lastensuojelu"
 				}
 			],
 			"publishingStatus": "Published"

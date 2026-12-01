@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type CoverageDepartment, regionalGap } from "./regional-gap";
+import { type CoverageDepartment, mayHaveRegionalGap, regionalGap } from "./regional-gap";
 
 const department = (
 	code: string,
@@ -60,5 +60,12 @@ describe("regionalGap", () => {
 		expect(regionalGap(none, "09162")).toBeNull();
 		expect(regionalGap(germany, "99999")).toBeNull();
 		expect(regionalGap(germany, null)).toBeNull();
+	});
+
+	it("is never asked in a market of one national source (#277)", () => {
+		// Finland: the Service Catalogue covers every wellbeing services county.
+		expect(mayHaveRegionalGap("FI")).toBe(false);
+		// Markets whose lists are regional.
+		for (const country of ["AT", "DE", "CH", "SE"]) expect(mayHaveRegionalGap(country)).toBe(true);
 	});
 });

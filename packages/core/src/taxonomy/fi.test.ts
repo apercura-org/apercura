@@ -16,6 +16,7 @@ import {
 	FI_KIND_SLUGS,
 	FI_LABORATORY,
 	FI_MENTAL_HEALTH,
+	FI_ORGANISER_BUSINESS_IDS,
 	FI_PROFESSIONS,
 	FI_PUBLIC_ORGANIZATION_TYPES,
 	FI_REHABILITATION,
@@ -25,7 +26,10 @@ import {
 	fiListingSlugFor,
 	fiLocationKind,
 	fiProfessionOfListingSlug,
+	isFiHealthService,
 	isFiListingSlug,
+	isFiPublicOrganiser,
+	isFiSpecialisedCareOrganiser,
 } from "./fi";
 import { allListingSlugs } from "./fr";
 import { allGbListingSlugs } from "./gb";
@@ -101,6 +105,149 @@ describe("the Finnish taxonomy", () => {
 			FI_LABORATORY,
 		);
 		expect(fiLocationKind(["Näytteenotto, Esimerkkilä"], [service("P5.6")])).toBe(FI_LABORATORY);
+	});
+
+	// The audit of 1 December 2026 (#277): real names and services of the catalogue.
+	describe("the kinds the audit found wrong (#277)", () => {
+		const childWelfare: FiService = {
+			classes: ["P3.6", "P3", "P3.8", "P5.5"],
+			name: "Lastensuojelu",
+		};
+		const studentHealth: FiService = {
+			classes: ["P5", "P5.1", "P5.9"],
+			name: "Opiskeluterveydenhuolto",
+		};
+		const contraception: FiService = { classes: ["P5", "P5.2", "P5.1"], name: "Raskauden ehkäisy" };
+
+		it("lists no child welfare unit, though Helsinki files it under emergency care", () => {
+			for (const name of [
+				// 8961c425-c25b-4e11-ae23-88d0fa27ddcc, filed as päivystys.
+				"Auroranmäen erityisen huolenpidon yksikkö Nova",
+				"Naulakallion lastenkoti",
+				"Naulakallion lastenkoti osasto Leppälä",
+				"Naulakallion lastenkodin päihdeosasto 1",
+				// Reception units: a practice by name, child welfare by service.
+				"Nuorten vastaanotto Pukinmäki",
+				"Perhevastaanotto",
+			]) {
+				expect(fiLocationKind([name], [childWelfare]), name).toBeNull();
+			}
+			// Child welfare is no health service, so a children's home is none by its services too.
+			expect(fiLocationKind(["Toivo 2"], [childWelfare])).toBeNull();
+			expect(isFiHealthService(childWelfare)).toBe(false);
+			expect(isFiHealthService(doctor)).toBe(true);
+		});
+
+		it("lists no student health care", () => {
+			// c74890e2-1ff0-4c5e-bf70-b3b1d47118b3, filed as a health station in Kuusamo.
+			expect(
+				fiLocationKind(
+					["KAOn Kuusamon-toimipaikan opiskeluterveydenhoitajan vastaanotto"],
+					[contraception, studentHealth],
+				),
+			).toBeNull();
+			// A college's health room that does not say "student".
+			expect(
+				fiLocationKind(
+					["OSAOn Taivalkosken-toimipisteen terveydenhoitajan vastaanotto"],
+					[studentHealth],
+				),
+			).toBeNull();
+			// A health centre that also gives school health care stays one.
+			expect(
+				fiLocationKind(["Kestilän terveydenhuollon palvelut"], [contraception, studentHealth]),
+			).toBe(FI_CHILD_HEALTH);
+			expect(fiLocationKind(["Haapajärven terveysasema"], [doctor, studentHealth])).toBe(
+				FI_HEALTH_CENTRE,
+			);
+		});
+
+		it("files a specialist's clinic as a hospital's, not a health station", () => {
+			// HUS's clinics in /fi/terveysasemat/helsinki.
+			expect(fiLocationKind(["Kardiologian vastaanotto, Postitalo"], [doctor])).toBe(FI_HOSPITAL);
+			expect(fiLocationKind(["Neurologian vastaanotto, Nordenskiöldinkatu"], [doctor])).toBe(
+				FI_HOSPITAL,
+			);
+			expect(fiLocationKind(["Silmätautien verkkokalvovastaanotto, Ruskeasuo"], [doctor])).toBe(
+				FI_HOSPITAL,
+			);
+			expect(fiLocationKind(["Sydäntutkimukset ja erikoislääkärin vastaanotto"], [doctor])).toBe(
+				FI_HOSPITAL,
+			);
+			// A name that says no specialty: its organiser, HUS, gives specialised care only.
+			expect(
+				fiLocationKind(["Aivovammavastaanotto, Paciuksenkatu"], [doctor], {
+					specialisedCare: true,
+				}),
+			).toBe(FI_HOSPITAL);
+			expect(fiLocationKind(["Aivovammavastaanotto, Paciuksenkatu"], [doctor])).toBe(
+				FI_HEALTH_CENTRE,
+			);
+			// A psychosis or mood disorder clinic is mental health care.
+			expect(
+				fiLocationKind(["Psykoosivastaanotto, Leppävaara"], [doctor], { specialisedCare: true }),
+			).toBe(FI_MENTAL_HEALTH);
+			expect(fiLocationKind(["Mielialahäiriövastaanotto, Porvoo"], [doctor])).toBe(
+				FI_MENTAL_HEALTH,
+			);
+			// A county's primary care practices stay health centres; a named one too at HUS.
+			expect(fiLocationKind(["Hatanpään kiirevastaanotto, Tampere"], [doctor])).toBe(
+				FI_HEALTH_CENTRE,
+			);
+			expect(fiLocationKind(["Diabeteshoitajan vastaanotto, Somero"], [doctor])).toBe(
+				FI_HEALTH_CENTRE,
+			);
+			expect(
+				fiLocationKind(["Esimerkkilän terveysasema"], [doctor], { specialisedCare: true }),
+			).toBe(FI_HEALTH_CENTRE);
+		});
+
+		it("files a family centre's therapy as rehabilitation", () => {
+			expect(fiLocationKind(["Kallion perhekeskuksen fysioterapia"], [doctor])).toBe(
+				FI_REHABILITATION,
+			);
+			expect(fiLocationKind(["Lasten puheterapia, Perhekeskus Suvituuli"], [doctor])).toBe(
+				FI_REHABILITATION,
+			);
+			expect(fiLocationKind(["Kallion perhekeskus"], [doctor])).toBe(FI_CHILD_HEALTH);
+			expect(fiLocationKind(["Muuramen perhekeskus"], [doctor])).toBe(FI_CHILD_HEALTH);
+		});
+
+		it("lists no social welfare office", () => {
+			expect(fiLocationKind(["Kemin sosiaalitoimisto"], [doctor, service("P5.13")])).toBeNull();
+			expect(fiLocationKind(["Sosiaalitoimisto, Aura"], [service("P5.7")])).toBeNull();
+		});
+	});
+
+	it("keeps the 21 wellbeing services counties and Helsinki by business id (#277)", () => {
+		// Keski-Suomi, which the catalogue types as an association.
+		expect(isFiPublicOrganiser({ type: "Organization", businessCode: "3221318-2" })).toBe(true);
+		expect(isFiPublicOrganiser({ type: "Organization", businessCode: "0000001-9" })).toBe(false);
+		expect(isFiPublicOrganiser({ type: "Organization" })).toBe(false);
+		expect(isFiPublicOrganiser({ type: "RegionalOrganization", businessCode: null })).toBe(true);
+		expect(isFiPublicOrganiser({ type: null })).toBe(false);
+		const ids = Object.keys(FI_ORGANISER_BUSINESS_IDS);
+		expect(ids).toHaveLength(22);
+		const counties = Object.values(FI_ORGANISER_BUSINESS_IDS).filter((name) =>
+			name.endsWith("hyvinvointialue"),
+		);
+		expect(counties).toHaveLength(21);
+		// Every one a valid business id (Y-tunnus): seven digits, a hyphen, a check digit.
+		const weights = [7, 9, 10, 5, 8, 4, 2];
+		for (const id of ids) {
+			expect(id).toMatch(/^\d{7}-\d$/);
+			const sum = [...id.slice(0, 7)].reduce(
+				(total, digit, index) => total + Number(digit) * (weights[index] ?? 0),
+				0,
+			);
+			const remainder = sum % 11;
+			expect(remainder, id).not.toBe(1);
+			expect(Number(id.at(-1)), id).toBe(remainder === 0 ? 0 : 11 - remainder);
+		}
+		// HUS gives specialised care only.
+		expect(isFiSpecialisedCareOrganiser({ businessCode: "1567535-0" })).toBe(true);
+		expect(isFiSpecialisedCareOrganiser({ businessCode: "3221318-2" })).toBe(false);
+		expect(isFiSpecialisedCareOrganiser({})).toBe(false);
 	});
 
 	it("lists the locations of public organisers only", () => {

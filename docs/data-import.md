@@ -3388,33 +3388,51 @@ page URL ends with it
 (`/fi/toimipiste/lapuan-sosiaali-ja-terveyskeskus-b18aa7f87eca4b97a8e8b438d2e29427`;
 the reference `fi:b18aa7f8…`), and the page prints it in the catalogue's own form
 (`b18aa7f8-7eca-4b97-a8e8-b438d2e29427`). One site per location, keyed by the same
-id; no business id is read.
+id; a business id serves only to recognise an organiser (below).
 
 ### Kinds and fields
 
 `parsePtv` keeps a location when it is published, in Finland, has a name, and
-belongs to a **public organiser**: organisation types `Region`, `Municipality`,
-`RegionalOrganization` (the wellbeing services counties, HUS), `State` and
-`SotePublic`; never `Company`, `Organization` (associations) or `SotePrivate`,
-whose few locations may be named after their owner. Its kind comes from
-`fiLocationKind` (`packages/core/src/taxonomy/fi.ts`), with at least one linked
-health service:
+belongs to a **public organiser** (`isFiPublicOrganiser`): one of the 21
+wellbeing services counties or the City of Helsinki by its business id
+(`FI_ORGANISER_BUSINESS_IDS`), whatever type the catalogue gives it, else the
+organisation types `Region`, `Municipality`, `RegionalOrganization` (the
+counties, HUS), `State` and `SotePublic`; never `Company`, `Organization`
+(associations) or `SotePrivate`, whose few locations may be named after their
+owner. The business id matters because the catalogue types Keski-Suomen
+hyvinvointialue (3221318-2) `Organization`, an association's type, while the
+other twenty are `RegionalOrganization`: until #277 Central Finland had one page.
+The snapshot keeps each organisation's `businessCode` for this; Vantaan ja
+Keravan hyvinvointialue has none in the catalogue and is kept by its type.
+
+A location's kind comes from `fiLocationKind` (`packages/core/src/taxonomy/fi.ts`),
+with at least one linked health service. Child welfare (`Lastensuojelu`) is none,
+although Helsinki files its children's homes and reception units under the
+emergency class (`P5.5`):
 
 1. none when one of its names (Finnish or Swedish) says it is no place of care the
-   market lists: schools, pupil and student welfare and student health care, day
-   care, home care and home hospital teams, group homes and housing services,
-   social services, offices and customer service points, Kela's points, transport,
-   occupational health, supplies distribution (a university hospital,
-   `yliopistollinen sairaala`, is no school);
+   market lists: schools, pupil and student welfare and student health care
+   (`opiskeluterveydenhoitajan vastaanotto`), day care, home care and home hospital
+   teams, group homes and housing services, child welfare (children's homes,
+   special care units, foster homes), social services and social welfare offices,
+   offices and customer service points, Kela's points, transport, occupational
+   health, supplies distribution (a university hospital, `yliopistollinen
+   sairaala`, is no school);
 2. else from its name, the most specific first: an emergency clinic (`paivystys`),
-   a dental clinic (`hammashoitolat`), a maternity and child health clinic or
-   family centre (`neuvolat`), mental health and substance abuse services
-   (`mielenterveys-ja-paihdepalvelut`), a laboratory or imaging unit
-   (`laboratoriot-ja-kuvantaminen`, a sampling point `näytteenoton lähipalvelu`
-   included), rehabilitation (`kuntoutus`), a hospital or one of its wards and
-   outpatient clinics (`sairaalat`, grouped below), a health centre or sote centre
-   (`terveysasemat`);
-3. else from the classes of its health services: `P5.5` emergency, `P5.10` dental,
+   a dental clinic (`hammashoitolat`), a maternity and child health clinic
+   (`neuvolat`), mental health and substance abuse services, psychosis and mood
+   disorder clinics included (`mielenterveys-ja-paihdepalvelut`), a laboratory or
+   imaging unit (`laboratoriot-ja-kuvantaminen`, a sampling point `näytteenoton
+   lähipalvelu` included), rehabilitation (`kuntoutus`, a family centre's therapy
+   too: "Kallion perhekeskuksen fysioterapia"), a family centre (`neuvolat`), a
+   hospital or one of its wards and outpatient clinics, a specialist's clinic
+   included ("Kardiologian vastaanotto", "erikoislääkärin vastaanotto";
+   `sairaalat`, grouped below), a health centre or sote centre (`terveysasemat`);
+3. else a practice (`vastaanotto`, `mottagning`) is a health centre, but none where
+   school and student health care (`P5.9`) is given (a college's health room), and
+   a hospital's outpatient clinic at HUS, which gives specialised care only
+   (`FI_SPECIALISED_CARE_BUSINESS_IDS`: "Aivovammavastaanotto, Paciuksenkatu");
+4. else from the classes of its health services: `P5.5` emergency, `P5.10` dental,
    `P5.2` child health, `P5.4` examinations, `P5.6` specialised care, `P5.7` mental
    health, `P5.13` rehabilitation; never primary care (`P5.1`) alone, which the
    organisers also give home care, social services and supplies distribution.
@@ -3430,7 +3448,10 @@ a colon (the last such part; a university hospital's abbreviation only as the
 last part, so "Psykoosityöryhmä, Tyks, Salo" stays Tyks's team in Salo), or
 first, in the genitive, when the catalogue names that hospital in the nominative
 elsewhere ("Lapin keskussairaalan äitiyspoliklinikka", "OYSin Dialyysiyksikkö",
-which "Oulun yliopistollinen sairaala (OYS)" names); a ward naming no hospital
+which "Oulun yliopistollinen sairaala (OYS)" names). A hospital named `Sairaala`
+and a name counts too ("Patologian osasto, Sairaala Nova", "Sairaala Novan
+äidinmaitokeskus"): Central Finland's central hospital is described by its
+units only, most of them naming no hospital (#277). A ward naming no hospital
 ("Kirurgian osasto 2") joins the one hospital at its street address, if exactly
 one is there. One page per hospital name and municipality: the hospital's own
 location when the catalogue has one (its id, address and phone), else, for two

@@ -126,9 +126,11 @@ export const FI_SERVICES: Record<string, Service> = {
 	laboratory: { id: fixtureId(1, 11), name: "Laboratoriopalvelut", classes: ["P5.4"] },
 	school: { id: fixtureId(1, 12), name: "Kouluterveydenhuolto", classes: ["P5.9"] },
 	library: { id: fixtureId(1, 13), name: "Kirjastopalvelut", classes: ["P20"] },
+	// Child welfare, which some organisers file under the emergency class: no health care.
+	childWelfare: { id: fixtureId(1, 14), name: "Lastensuojelu", classes: ["P3.8", "P5.5"] },
 };
 
-type Organization = { id: string; name: string; type: string };
+type Organization = { id: string; name: string; type: string; businessCode?: string };
 
 export const FI_ORGANIZATIONS: Record<string, Organization> = {
 	county: { id: fixtureId(2, 1), name: "Esimerkkilän hyvinvointialue", type: "Region" },
@@ -139,6 +141,20 @@ export const FI_ORGANIZATIONS: Record<string, Organization> = {
 		type: "RegionalOrganization",
 	},
 	company: { id: fixtureId(2, 4), name: "Esimerkki Lääkärit Oy", type: "Company" },
+	// A wellbeing services county the catalogue types as an association, as it does Keski-Suomi
+	// (whose real business id this is, #277): listed by its business id.
+	countyTypedAsAssociation: {
+		id: fixtureId(2, 5),
+		name: "Esimerkki-Suomen hyvinvointialue",
+		type: "Organization",
+		businessCode: "3221318-2",
+	},
+	association: {
+		id: fixtureId(2, 6),
+		name: "Esimerkkiyhdistys ry",
+		type: "Organization",
+		businessCode: "0000001-9",
+	},
 };
 
 export type FiFixtureLocation = {
@@ -369,11 +385,49 @@ export const FI_LOCATIONS: FiFixtureSet = {
 			postOffice: "OULU",
 			at: [0.003, 0.003],
 		},
+		// A health station of the county the catalogue types as an association: listed.
+		{
+			index: 13,
+			name: "Esimerkki-Suomen sosiaali- ja terveysasema",
+			organization: "countyTypedAsAssociation",
+			services: ["doctor", "nurse"],
+			municipality: "408",
+			street: "Esimerkkiraitti",
+			number: "5",
+			postcode: "62100",
+			postOffice: "LAPUA",
+			at: [0.002, 0.001],
+		},
 		...healthCentres,
 		...dentalClinics,
 		...childClinics,
-		// Left out: a school's health room, a library, a private company's clinic, a location
-		// abroad, one not published, one in an unknown municipality, one without a name.
+		// Left out: an association's practice, a child welfare unit, a school's health room, a
+		// library, a private company's clinic, a location abroad, one not published, one in an
+		// unknown municipality, one without a name.
+		{
+			index: 907,
+			name: "Esimerkkiyhdistyksen vastaanotto",
+			organization: "association",
+			services: ["doctor"],
+			municipality: "091",
+			street: "Yhdistyksentie",
+			number: "1",
+			postcode: "00100",
+			postOffice: "HELSINKI",
+			at: [0, 0],
+		},
+		{
+			index: 908,
+			name: "Esimerkkilän nuorten vastaanotto",
+			organization: "city",
+			services: ["childWelfare"],
+			municipality: "091",
+			street: "Esimerkkikuja",
+			number: "8",
+			postcode: "00530",
+			postOffice: "HELSINKI",
+			at: [0, 0],
+		},
 		{
 			index: 900,
 			name: "Esimerkkilän koulu",
@@ -534,6 +588,7 @@ export function ptvSnapshot(set: FiFixtureSet = FI_LOCATIONS): string {
 		id: organization.id,
 		names: [{ language: "fi", value: organization.name, type: "Name" }],
 		type: organization.type,
+		businessCode: organization.businessCode ?? null,
 		parentId: null,
 	}));
 	return `${JSON.stringify(
