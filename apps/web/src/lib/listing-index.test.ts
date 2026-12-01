@@ -36,8 +36,11 @@ describe("listing index", () => {
 		// The retired psychiatric nurse code is not imported: never suggested.
 		expect(nurses).not.toContain("infirmier-psychiatrique");
 		expect(suggestListings("nurse", "en").map((entry) => entry.slug)).toContain("infirmier");
-		// Physiotherapists are mapped but not imported.
-		expect(suggestListings("kine", "fr")).toEqual([]);
+		// Physiotherapists are imported since #290; psychologists are mapped but not imported.
+		expect(suggestListings("kine", "fr").map((entry) => entry.slug)).toContain(
+			"masseur-kinesitherapeute",
+		);
+		expect(suggestListings("psycholog", "fr")).toEqual([]);
 		expect(suggestListings("", "fr")).toEqual([]);
 	});
 

@@ -117,7 +117,7 @@ const serverFields = z.object({
 
 	ETL_PROFESSIONS: z
 		.string()
-		.default("10,40,50,60")
+		.default("10,40,50,60,70,80,91,92")
 		.transform((value) =>
 			value
 				.split(",")

@@ -176,6 +176,9 @@ async function getFigures(locale: Locale): Promise<Figures | null> {
 					label: t(`registry.${profession.key}`),
 					count: profession.count,
 				})),
+				// The total is the hero's count of pages; the pages with an address are a share of it,
+				// and their label says so (#290).
+				{ key: "total", label: t("registry.total"), count: figures.total },
 				{ key: "withAddress", label: t("registry.withAddress"), count: figures.withAddress },
 			],
 			sources: t("registry.sourceName"),

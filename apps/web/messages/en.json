@@ -1,9 +1,9 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "The open directory and free booking tool for doctors, dentists, midwives and self-employed nurses in France.",
+		"description": "The open directory and free booking tool for doctors, dentists, midwives, nurses, physios, podiatrists, speech therapists and orthoptists in France.",
 		"proTitle": "Your page already exists · Apercura",
-		"proDescription": "A factual page for every doctor, dentist, midwife and self-employed nurse the register attaches to a place of care in France. Claim yours for free.",
+		"proDescription": "A factual page for every doctor, dentist, midwife and self-employed allied health professional at a place of care in France. Claim yours.",
 		"searchTitle": "Search · Apercura",
 		"galleryTitle": "Component gallery · Apercura",
 		"homeTitle": "Apercura · The open directory of health practitioners"
@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Find a health practitioner in France",
-		"hook": "Every doctor, dentist, midwife and self-employed nurse the register attaches to a place of care already has a page.",
+		"hook": "Every doctor, dentist and midwife, and every self-employed nurse, physiotherapist, podiatrist, speech therapist and orthoptist the register attaches to a place of care already has a page.",
 		"figure": "{count, plural, one {# page, free for everyone.} other {# pages, free for everyone.}}",
 		"quickAccess": "Quick access",
 		"specimen": {
@@ -164,7 +164,12 @@
 			"dentists": "Dentists",
 			"midwives": "Midwives",
 			"nurses": "Self-employed nurses",
-			"withAddress": "With a public practice address",
+			"physiotherapists": "Self-employed physiotherapists",
+			"chiropodists": "Self-employed podiatrists",
+			"speechTherapists": "Self-employed speech therapists",
+			"orthoptists": "Self-employed orthoptists",
+			"total": "All pages",
+			"withAddress": "Of which with a public practice address",
 			"count": "{count, number}",
 			"sourceLabel": "Source",
 			"sourceName": "Annuaire Santé, Agence du numérique en santé",
@@ -175,7 +180,7 @@
 			"body": "Your page already exists. Claiming it is free.",
 			"cta": "Find my page"
 		},
-		"tagline": "The open directory and free booking tool for doctors, dentists, midwives and self-employed nurses in France.",
+		"tagline": "The open directory and free booking tool for the doctors, dentists and midwives, and the self-employed nurses, physiotherapists, podiatrists, speech therapists and orthoptists of France.",
 		"status": "Work in progress.",
 		"market": {
 			"listingsHeading": "By specialty",
@@ -214,7 +219,7 @@
 	},
 	"ProPage": {
 		"title": "Your page already exists.",
-		"lead": "Apercura publishes a factual page for every doctor, dentist, midwife and self-employed nurse the national register attaches to a place of care in France, built from public data. Find yours, claim it for free and complete it.",
+		"lead": "Apercura publishes a factual page for every doctor, dentist and midwife, and every self-employed nurse, physiotherapist, podiatrist, speech therapist and orthoptist, the national register attaches to a place of care in France, built from public data. Find yours, claim it for free and complete it.",
 		"search": {
 			"label": "Find your page",
 			"field": "Name or RPPS number",
@@ -271,7 +276,7 @@
 		"unknownPlaceSuggest": "Did you mean one of these places?",
 		"unknownPlaceBody": "Check the spelling, or type a postcode.",
 		"unlistedTitle": "“{who}” is not in the directory yet",
-		"unlistedBody": "In France, the directory lists doctors, dentists, midwives and self-employed nurses for now. Search for a name instead, or browse the directory.",
+		"unlistedBody": "In France, the directory lists doctors, dentists and midwives, and self-employed nurses, physiotherapists, podiatrists, speech therapists and orthoptists for now. Search for a name instead, or browse the directory.",
 		"regionalGapTitle": "{area}: not covered yet",
 		"regionalGapBody": "{listing}: the open lists this directory is built from cover only {areas} for now. Search a place there, or see every area covered.",
 		"regionalGapBodyMany": "{listing}: the open lists this directory is built from cover only some areas for now ({count} in all), not this one yet. See every area covered.",
@@ -663,6 +668,7 @@
 			"source": "Annuaire santé, Assurance Maladie",
 			"sourceOwner": "The practitioner"
 		},
+		"phoneSource": "Phone: the Assurance Maladie's health directory, where the register has no number",
 		"claim": {
 			"heading": "Is this you?",
 			"line": "<link>Claim this page</link>, free of charge.",
@@ -807,14 +813,14 @@
 	},
 	"AboutPage": {
 		"metaTitle": "About · Apercura",
-		"metaDescription": "A free, factual page for every doctor, dentist, midwife and self-employed nurse attached to a place of care in France, built from public open data.",
+		"metaDescription": "A free, factual page for every doctor, dentist, midwife and self-employed allied health professional at a place of care in France, from public open data.",
 		"title": "About Apercura",
-		"lead": "An open directory of the doctors, dentists, midwives and self-employed nurses of France, and a free booking tool for those who want one.",
+		"lead": "An open directory of the doctors, dentists and midwives, and the self-employed nurses, physiotherapists, podiatrists, speech therapists and orthoptists of France, and a free booking tool for those who want one.",
 		"sections": {
 			"what": {
 				"heading": "What Apercura does",
 				"body": [
-					"Apercura publishes a page for every doctor, dentist, midwife and self-employed nurse the national register of health professionals attaches to a practice, a health centre or a hospital, built from that register and other public open data. The data page says who has none.",
+					"Apercura publishes a page for every doctor, dentist and midwife, and every self-employed nurse, physiotherapist, podiatrist, speech therapist and orthoptist, the national register of health professionals attaches to a practice, a health centre or a hospital, built from that register and other public open data. The data page says who has none.",
 					"Patients find any practitioner, not only those who pay a platform. Practitioners can claim their page for free, check it and complete it. Free online booking, without a patient account, will open later."
 				]
 			},
@@ -1105,7 +1111,7 @@
 			"practitioners": {
 				"heading": "Directory: data about practitioners",
 				"body": [
-					"Data: last name, first name, title, RPPS number, profession, specialties and skills, places and modes of practice, published phone numbers, conventionnement sector, OPTAM membership and Carte Vitale acceptance. A practitioner who claims their page can add their hours, fees, languages, a photo and a presentation.",
+					"Data: last name, first name, title, RPPS number, profession, specialties and skills, places and modes of practice, published phone numbers (by the register or, failing that, for the same practitioner at the same address, by the Assurance Maladie's directory), conventionnement sector, OPTAM membership and Carte Vitale acceptance. A practitioner who claims their page can add their hours, fees, languages, a photo and a presentation.",
 					"Sources: the Annuaire Santé of the Agence du numérique en santé, the FINESS register and the Assurance Maladie directory, reused under the Licence Ouverte 2.0 and refreshed every week.",
 					"Purpose: letting the public find a health practitioner, where they practise and how to reach them. Legal basis: the legitimate interest of informing the public from public data (GDPR article 6.1.f).",
 					"Retention: as long as the practitioner is listed in the public registers. An unclaimed page disappears after two weekly updates in which the practitioner is no longer in the register; a page removed after an objection is deleted at once and never published again: all that is kept is a record of the removal (the RPPS number, the country, the reason, who recorded it and when).",
@@ -1778,7 +1784,7 @@
 	},
 	"Directory": {
 		"metaTitle": "Directory of health practitioners by place · Apercura",
-		"metaDescription": "Every department of France with its health practitioners, from the national register: doctors, dentists, midwives and nurses.",
+		"metaDescription": "Every department of France with its health practitioners, from the national register: doctors, dentists, midwives, nurses, physiotherapists…",
 		"title": "Directory by place",
 		"lead": "{count, plural, one {# practitioner with a place of practice, by department.} other {# practitioners with a place of practice, by department.}}",
 		"otherRegion": "Other places",

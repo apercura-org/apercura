@@ -927,11 +927,23 @@ export async function searchPractitioners(input: {
 				-- A Slovenian address's town line is its post office, a Croatian one its settlement, not
 				-- its municipality.
 				CASE WHEN s.country_code IN ('SI', 'HR') THEN coalesce(s.commune_label, pl.name)
-					ELSE pl.name END AS place_name, s.phone,
-				s.phone_kind, s.slug, s.location,
+					ELSE pl.name END AS place_name,
+				-- Without a registry phone, the practitioner's Ameli phone at that address (#290), as
+				-- their page shows it.
+				coalesce(s.phone, ameli.phone) AS phone,
+				CASE WHEN s.phone IS NULL AND ameli.phone IS NOT NULL THEN 'direct' ELSE s.phone_kind END
+					AS phone_kind,
+				s.slug, s.location,
 				coalesce(local.practice_kind, sd.payload->'site'->>'practiceKind') AS practice_kind
 			FROM directory.sites s
 			LEFT JOIN directory.places pl ON pl.id = s.place_id
+			LEFT JOIN LATERAL (
+				SELECT x.ameli_phone AS phone FROM directory.activities x
+				WHERE s.phone IS NULL AND x.practitioner_id = sd.practitioner_id AND x.site_id = s.id
+					AND x.removed_at IS NULL AND NOT x.hidden AND x.ameli_phone IS NOT NULL
+				ORDER BY x.id
+				LIMIT 1
+			) ameli ON true
 			WHERE s.id = coalesce(local.site_id, (sd.payload->'site'->>'id')::integer)
 		) shown ON true
 		-- Online booking: the denormalized next free time, when an agenda is open.

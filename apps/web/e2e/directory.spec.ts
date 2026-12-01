@@ -243,12 +243,18 @@ test("the home page's register figures come from the directory, nurses included"
 		dentists: await value("Chirurgiens-dentistes"),
 		midwives: await value("Sages-femmes"),
 		nurses: await value("Infirmiers libéraux"),
+		physiotherapists: await value("Masseurs-kinésithérapeutes libéraux"),
 	};
 	// Every profession of the fixtures has practitioners with a public page.
 	for (const count of Object.values(counts)) expect(count).toBeGreaterThan(0);
-	const withAddress = await value("Avec une adresse d’exercice publique");
+	// The total is the hero's count of pages; the pages with an address are a share of it (#290).
+	const total = await value("Total des fiches");
+	expect(total).toBeGreaterThanOrEqual(Object.values(counts).reduce((a, b) => a + b, 0));
+	const lead = await page.getByText(/fiches, gratuites pour tous\./).first().textContent();
+	expect(Number((lead ?? "").split("fiches")[0]?.replace(/\D/g, ""))).toBe(total);
+	const withAddress = await value("Dont fiches avec une adresse d’exercice publique");
 	expect(withAddress).toBeGreaterThan(0);
-	expect(withAddress).toBeLessThanOrEqual(Object.values(counts).reduce((a, b) => a + b, 0));
+	expect(withAddress).toBeLessThanOrEqual(total);
 	// Dated with the last import, not a frozen snapshot.
 	await expect(figures.locator(`time[datetime="${importedAt}"]`)).toBeVisible();
 });

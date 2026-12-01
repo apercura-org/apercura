@@ -459,6 +459,13 @@ export const activities = directory.table(
 		isPrimary: boolean().notNull().default(false),
 		/** App-owned: hidden by the practitioner on the public page. */
 		hidden: boolean().notNull().default(false),
+		/**
+		 * France: the phone the Ameli directory gives for this practitioner at this street
+		 * address (E.164), set by the import's strict Ameli matching (#290). Shown only where the
+		 * registry publishes no phone for the site, with Ameli as its source; never a claim's
+		 * callback number (`registryPhones` reads the site's registry phone).
+		 */
+		ameliPhone: text(),
 		sourceHash: text(),
 		sourceSeenAt: timestamp({ withTimezone: true }),
 		removedAt: timestamp({ withTimezone: true }),

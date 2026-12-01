@@ -1,9 +1,9 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "L’annuaire ouvert et l’outil de prise de rendez-vous gratuit des médecins, dentistes, sages-femmes et infirmiers libéraux de France.",
+		"description": "L’annuaire ouvert et l’outil de rendez-vous gratuit des médecins, dentistes, sages-femmes, infirmiers, kinés, podologues, orthophonistes et orthoptistes.",
 		"proTitle": "Votre page existe déjà · Apercura",
-		"proDescription": "Une page factuelle pour chaque médecin, dentiste, sage-femme et infirmier libéral que le registre rattache à un lieu de soins en France. Réclamez la vôtre.",
+		"proDescription": "Une page factuelle pour chaque médecin, dentiste, sage-femme et paramédical libéral rattaché à un lieu de soins en France. Réclamez la vôtre.",
 		"searchTitle": "Recherche · Apercura",
 		"galleryTitle": "Galerie des composants · Apercura",
 		"homeTitle": "Apercura · L’annuaire ouvert des professionnels de santé"
@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Trouvez un professionnel de santé en France",
-		"hook": "Chaque médecin, dentiste, sage-femme et infirmier libéral que le registre rattache à un lieu de soins a déjà sa page.",
+		"hook": "Chaque médecin, dentiste et sage-femme, et chaque infirmier, kinésithérapeute, pédicure-podologue, orthophoniste et orthoptiste libéral que le registre rattache à un lieu de soins a déjà sa page.",
 		"figure": "{count, plural, one {# fiche, gratuite pour tous.} many {# de fiches, gratuites pour tous.} other {# fiches, gratuites pour tous.}}",
 		"quickAccess": "Accès rapide",
 		"specimen": {
@@ -164,7 +164,12 @@
 			"dentists": "Chirurgiens-dentistes",
 			"midwives": "Sages-femmes",
 			"nurses": "Infirmiers libéraux",
-			"withAddress": "Avec une adresse d’exercice publique",
+			"physiotherapists": "Masseurs-kinésithérapeutes libéraux",
+			"chiropodists": "Pédicures-podologues libéraux",
+			"speechTherapists": "Orthophonistes libéraux",
+			"orthoptists": "Orthoptistes libéraux",
+			"total": "Total des fiches",
+			"withAddress": "Dont fiches avec une adresse d’exercice publique",
 			"count": "{count, number}",
 			"sourceLabel": "Source",
 			"sourceName": "Annuaire Santé, Agence du numérique en santé",
@@ -175,7 +180,7 @@
 			"body": "Votre page existe déjà. La réclamer est gratuit.",
 			"cta": "Retrouver ma page"
 		},
-		"tagline": "L’annuaire ouvert et l’outil de prise de rendez-vous gratuit des médecins, dentistes, sages-femmes et infirmiers libéraux de France.",
+		"tagline": "L’annuaire ouvert et l’outil de prise de rendez-vous gratuit des médecins, dentistes et sages-femmes, et des infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux de France.",
 		"status": "Projet en cours de construction.",
 		"market": {
 			"listingsHeading": "Par spécialité",
@@ -214,7 +219,7 @@
 	},
 	"ProPage": {
 		"title": "Votre page existe déjà.",
-		"lead": "Apercura publie une page factuelle pour chaque médecin, chirurgien-dentiste, sage-femme et infirmier libéral que le registre national rattache à un lieu de soins en France, à partir des données publiques. Retrouvez la vôtre, réclamez-la gratuitement et complétez-la.",
+		"lead": "Apercura publie une page factuelle pour chaque médecin, chirurgien-dentiste et sage-femme, et pour chaque infirmier, masseur-kinésithérapeute, pédicure-podologue, orthophoniste et orthoptiste libéral, que le registre national rattache à un lieu de soins en France, à partir des données publiques. Retrouvez la vôtre, réclamez-la gratuitement et complétez-la.",
 		"search": {
 			"label": "Retrouver votre page",
 			"field": "Nom ou numéro RPPS",
@@ -271,7 +276,7 @@
 		"unknownPlaceSuggest": "Vouliez-vous dire l’un de ces lieux ?",
 		"unknownPlaceBody": "Vérifiez l’orthographe, ou saisissez un code postal.",
 		"unlistedTitle": "« {who} » n’est pas encore dans l’annuaire",
-		"unlistedBody": "En France, l’annuaire recense pour l’instant les médecins, les chirurgiens-dentistes, les sages-femmes et les infirmiers libéraux. Cherchez plutôt un nom, ou parcourez l’annuaire.",
+		"unlistedBody": "En France, l’annuaire recense pour l’instant les médecins, les chirurgiens-dentistes, les sages-femmes, et les infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux. Cherchez plutôt un nom, ou parcourez l’annuaire.",
 		"regionalGapTitle": "{area} : zone pas encore couverte",
 		"regionalGapBody": "{listing} : les listes ouvertes dont l’annuaire est tiré ne couvrent pour l’instant que {areas}. Cherchez un lieu dans l’une de ces zones, ou voyez toutes les zones couvertes.",
 		"regionalGapBodyMany": "{listing} : les listes ouvertes dont l’annuaire est tiré ne couvrent pour l’instant que certaines zones ({count} en tout), pas encore celle-ci. Voyez toutes les zones couvertes.",
@@ -663,6 +668,7 @@
 			"source": "Annuaire santé, Assurance Maladie",
 			"sourceOwner": "Le praticien"
 		},
+		"phoneSource": "Téléphone : annuaire santé de l’Assurance Maladie, faute de numéro au registre",
 		"claim": {
 			"heading": "C’est vous ?",
 			"line": "<link>Revendiquer cette page</link>, c’est gratuit.",
@@ -807,14 +813,14 @@
 	},
 	"AboutPage": {
 		"metaTitle": "À propos · Apercura",
-		"metaDescription": "Une page factuelle, issue de données ouvertes, pour chaque médecin, dentiste, sage-femme et infirmier libéral rattaché à un lieu de soins en France.",
+		"metaDescription": "Une page factuelle, issue de données ouvertes, pour chaque médecin, dentiste, sage-femme et paramédical libéral rattaché à un lieu de soins en France.",
 		"title": "À propos d’Apercura",
-		"lead": "Un annuaire ouvert des médecins, chirurgiens-dentistes, sages-femmes et infirmiers libéraux de France, et un outil de rendez-vous gratuit pour ceux qui le souhaitent.",
+		"lead": "Un annuaire ouvert des médecins, chirurgiens-dentistes et sages-femmes, et des infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux de France, et un outil de rendez-vous gratuit pour ceux qui le souhaitent.",
 		"sections": {
 			"what": {
 				"heading": "Ce que fait Apercura",
 				"body": [
-					"Apercura publie une page pour chaque médecin, chirurgien-dentiste, sage-femme et infirmier libéral que le registre national des professionnels de santé rattache à un cabinet, un centre de santé ou un hôpital, à partir de ce registre et d’autres données publiques ouvertes. La page des données précise qui n’en a pas.",
+					"Apercura publie une page pour chaque médecin, chirurgien-dentiste et sage-femme, et pour chaque infirmier, masseur-kinésithérapeute, pédicure-podologue, orthophoniste et orthoptiste libéral, que le registre national des professionnels de santé rattache à un cabinet, un centre de santé ou un hôpital, à partir de ce registre et d’autres données publiques ouvertes. La page des données précise qui n’en a pas.",
 					"Les patients trouvent n’importe quel professionnel, pas seulement ceux qui paient une plateforme. Les professionnels peuvent revendiquer leur page gratuitement, la vérifier et la compléter. La prise de rendez-vous en ligne, gratuite et sans compte patient, ouvrira plus tard."
 				]
 			},
@@ -1105,7 +1111,7 @@
 			"practitioners": {
 				"heading": "Annuaire : les données sur les professionnels",
 				"body": [
-					"Données : nom, prénom, civilité, numéro RPPS, profession, spécialités et savoir-faire, lieux et modes d’exercice, téléphones publiés, secteur de conventionnement, adhésion à l’OPTAM et acceptation de la carte Vitale. Un professionnel qui revendique sa page peut y ajouter ses horaires, ses honoraires, ses langues, une photo et une présentation.",
+					"Données : nom, prénom, civilité, numéro RPPS, profession, spécialités et savoir-faire, lieux et modes d’exercice, téléphones publiés (par le registre, ou à défaut, pour le même professionnel à la même adresse, par l’annuaire de l’Assurance Maladie), secteur de conventionnement, adhésion à l’OPTAM et acceptation de la carte Vitale. Un professionnel qui revendique sa page peut y ajouter ses horaires, ses honoraires, ses langues, une photo et une présentation.",
 					"Sources : l’Annuaire Santé de l’Agence du numérique en santé, le répertoire FINESS et l’annuaire de l’Assurance Maladie, réutilisés sous Licence Ouverte 2.0 et mis à jour chaque semaine.",
 					"Finalité : permettre au public de trouver un professionnel de santé, ses lieux d’exercice et la façon de le joindre. Base légale : l’intérêt légitime d’informer le public à partir de données publiques (article 6.1.f du RGPD).",
 					"Durée : tant que le professionnel figure dans les registres publics. Une page non revendiquée disparaît après deux mises à jour hebdomadaires où le professionnel ne figure plus dans le registre ; une page retirée sur opposition est supprimée aussitôt et n’est plus jamais republiée : seule reste une trace du retrait (le numéro RPPS, le pays, le motif, qui l’a enregistré et quand).",
@@ -1778,7 +1784,7 @@
 	},
 	"Directory": {
 		"metaTitle": "Annuaire des professionnels de santé par lieu · Apercura",
-		"metaDescription": "Chaque département de France avec ses professionnels de santé, d’après le registre national : médecins, chirurgiens-dentistes, sages-femmes et infirmiers.",
+		"metaDescription": "Chaque département de France avec ses professionnels de santé, d’après le registre national : médecins, dentistes, sages-femmes, infirmiers, kinés…",
 		"title": "Annuaire par lieu",
 		"lead": "{count, plural, one {# praticien avec un lieu d’exercice, par département.} many {# praticiens avec un lieu d’exercice, par département.} other {# praticiens avec un lieu d’exercice, par département.}}",
 		"otherRegion": "Autres lieux",

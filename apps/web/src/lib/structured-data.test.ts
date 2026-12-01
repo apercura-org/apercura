@@ -186,6 +186,26 @@ describe("practitionerNodes", () => {
 		expect(nodeOf(nodes, "PhysiciansOffice")).toBeUndefined();
 	});
 
+	it("describes a physiotherapist as Person with the physiotherapy occupation (#290)", () => {
+		const nodes = practitionerNodes({
+			...doctor,
+			professionCode: "70",
+			listingSlug: "masseur-kinesitherapeute",
+			name: "Paul Kine",
+			givenName: "Paul",
+			familyName: "Kine",
+			honorificPrefix: null,
+			occupation: "Masseur-kinésithérapeute",
+			places: [office],
+		});
+		const person = nodeOf(nodes, "Person");
+		expect(person.hasOccupation).toMatchObject({
+			occupationalCategory: { codeValue: "2264" },
+		});
+		expect(nodeOf(nodes, "IndividualPhysician")).toBeUndefined();
+		expect(nodeOf(nodes, "PhysiciansOffice")).toBeUndefined();
+	});
+
 	it("adds a ReserveAction only when online booking is open", () => {
 		const closed = nodeOf(practitionerNodes(doctor), "IndividualPhysician");
 		expect(closed).not.toHaveProperty("potentialAction");

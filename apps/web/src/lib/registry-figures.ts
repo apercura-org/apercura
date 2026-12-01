@@ -2,9 +2,10 @@ import { FR_DEFAULT_PROFESSIONS, FR_PROFESSIONS } from "@apercura/core/taxonomy"
 
 /**
  * The register figures printed on the home page: for each enabled profession, the
- * practitioners with a public, indexable page; and how many of all of them have a street
- * address for their practice. Shaped here from the rows of `getRegistryFigures`, so the
- * rules are unit-tested without a database.
+ * practitioners with a public, indexable page; their total, which is the hero's count of
+ * pages; and how many of them have a street address for their practice, a share of that
+ * total (#290). Shaped here from the rows of `getRegistryFigures`, so the rules are
+ * unit-tested without a database.
  */
 
 /** The home page's label of each profession it can count, in its order. */
@@ -13,6 +14,10 @@ export const FIGURE_PROFESSIONS = {
 	"40": "dentists",
 	"50": "midwives",
 	"60": "nurses",
+	"70": "physiotherapists",
+	"80": "chiropodists",
+	"91": "speechTherapists",
+	"92": "orthoptists",
 } as const satisfies Record<string, string>;
 
 export type FigureProfessionKey = (typeof FIGURE_PROFESSIONS)[keyof typeof FIGURE_PROFESSIONS];
@@ -21,7 +26,9 @@ export type FigureRow = { professionCode: string; practitioners: number; withAdd
 
 export type RegistryFigures = {
 	professions: { key: FigureProfessionKey; count: number }[];
-	/** Every counted practitioner with a street address for a practice. */
+	/** Every counted practitioner: the sum of `professions`, the hero's count. */
+	total: number;
+	/** Of `total`, those with a street address for a practice. */
 	withAddress: number;
 	/** Date (YYYY-MM-DD) of the last successful import. */
 	importedAt: string;
@@ -51,9 +58,10 @@ export function shapeRegistryFigures(
 		count: Number(byCode.get(code)?.practitioners ?? 0),
 	}));
 	if (professions.every((profession) => profession.count === 0)) return null;
+	const total = professions.reduce((sum, profession) => sum + profession.count, 0);
 	const withAddress = codes.reduce(
 		(sum, code) => sum + Number(byCode.get(code)?.withAddress ?? 0),
 		0,
 	);
-	return { professions, withAddress, importedAt };
+	return { professions, total, withAddress, importedAt };
 }

@@ -7,12 +7,16 @@ describe("whoFilter", () => {
 		expect(whoFilter("dentiste", resolveSearchTerm("dentiste", "FR"))).toEqual({
 			listingSlug: "chirurgien-dentiste",
 		});
+		// "kine" is a physiotherapist (#290): their listing, not Kintz, not Khodja.
+		expect(whoFilter("kine", resolveSearchTerm("kine", "FR"))).toEqual({
+			listingSlug: "masseur-kinesitherapeute",
+		});
 	});
 
 	it("never falls back to names for care the market does not list (#209)", () => {
-		// "kine" is a physiotherapist, not imported in France yet: not Kintz, not Khodja.
-		expect(resolveSearchTerm("kine", "FR")).toEqual({ kind: "unlisted" });
-		expect(whoFilter("kine", resolveSearchTerm("kine", "FR"))).toBeNull();
+		// "psychologue" is mapped but not imported in France: not a name search.
+		expect(resolveSearchTerm("psychologue", "FR")).toEqual({ kind: "unlisted" });
+		expect(whoFilter("psychologue", resolveSearchTerm("psychologue", "FR"))).toBeNull();
 		expect(whoFilter("pharmacie", resolveSearchTerm("pharmacie", "FR"))).toBeNull();
 	});
 
@@ -27,6 +31,7 @@ describe("suggestsNames", () => {
 		expect(suggestsNames("F", null)).toBe(false);
 		expect(suggestsNames("Fi", resolveSearchTerm("Fi", "FR"))).toBe(true);
 		expect(suggestsNames("kine", resolveSearchTerm("kine", "FR"))).toBe(false);
+		expect(suggestsNames("psychologue", resolveSearchTerm("psychologue", "FR"))).toBe(false);
 		expect(suggestsNames("dentiste", resolveSearchTerm("dentiste", "FR"))).toBe(false);
 	});
 });

@@ -30,7 +30,7 @@ All sources are published under the Licence Ouverte 2.0.
 | Annuaire Santé `SavoirFaire`                    | `https://www.data.gouv.fr/api/1/datasets/r/fb55f15f-bd61-4402-b551-51ef387f2fab`                  | specialties, competences, capacities               |
 | Annuaire Santé `Dipl_AutExerc`                  | `https://www.data.gouv.fr/api/1/datasets/r/41ae70ac-90c8-4c4e-8644-4ef1b100f045`                  | diplomas, authorizations                           |
 | FINESS+ Structures                              | latest daily `json.gz` resource of `https://www.data.gouv.fr/api/1/datasets/finess-structures-1/` | establishment names, categories, WGS84 coordinates |
-| Annuaire santé Ameli                            | `https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f`                  | billing sector, OPTAM, Carte Vitale                |
+| Annuaire santé Ameli                            | `https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f`                  | billing sector, OPTAM, Carte Vitale, phone backup  |
 | Communes, arrondissements, departments, regions | `https://geo.api.gouv.fr`                                                                         | `directory.places`                                 |
 | Géoplateforme geocoder                          | `POST https://data.geopf.fr/geocodage/search/csv`                                                 | site coordinates, during the import only           |
 
@@ -166,27 +166,57 @@ durations, peak RSS).
 ### Professions
 
 `ETL_PROFESSIONS` (or `--professions`) lists the TRE_G15 profession codes to
-import. The default, `FR_DEFAULT_PROFESSIONS` in `@apercura/core/taxonomy`, is
-`10,40,50,60`: physicians, dental surgeons, midwives and nurses. Every other
-registered profession is mapped (slug and labels) but opt-in; `99` is never
-imported.
+import; unset or empty, the default applies. The default, `FR_DEFAULT_PROFESSIONS`
+in `@apercura/core/taxonomy`, is `10,40,50,60,70,80,91,92`: physicians, dental
+surgeons, midwives, nurses, and since #290 physiotherapists
+(masseurs-kinésithérapeutes), chiropodists (pédicures-podologues), speech
+therapists (orthophonistes) and orthoptists. Every other registered profession
+is mapped (slug and labels) but opt-in; `99` is never imported.
 
-- **Nurses (`60`) are imported for their self-employed practice only**: a
-  `Personne_activite` line of a nurse is kept only when its practice mode is
-  `L` (libéral). Hospital, care home or health center employees are left out
-  (patients do not book them), so a nurse without any self-employed activity
-  is not imported at all, and one who also works at a hospital is listed at
-  their own practice only. This is `liberalOnly` on the profession entry,
-  checked by `activityInScope`. Physicians, dental surgeons and midwives keep
-  every activity, salaried ones included.
+- **Nurses (`60`), physiotherapists (`70`), chiropodists (`80`), speech
+  therapists (`91`) and orthoptists (`92`) are imported for their
+  self-employed practice only**: a `Personne_activite` line of theirs is kept
+  only when its practice mode is `L` (libéral). Hospital, rehabilitation
+  centre, care home or health center employees are left out (patients do not
+  book them), so one without any self-employed activity is not imported at
+  all, and one who also works at a hospital is listed at their own practice
+  only. This is `liberalOnly` on the profession entry, checked by
+  `activityInScope`. Physicians, dental surgeons and midwives keep every
+  activity, salaried ones included.
 - **`69` (infirmier psychiatrique) is not imported by default.** It is a
   retired code: the psychiatric nursing diploma was merged into the single
   nursing state diploma in 1992, so nurses are registered as `60`. An
   operator can still add it (`ETL_PROFESSIONS=10,40,50,60,69`); it then lists
   under its own slug, self-employed activities only.
-- `stats.taxonomy.outOfScopeLines` counts the skipped lines of mapped
-  professions outside the list (by code), and `stats.taxonomy.notLiberalLines`
-  the lines of nurses left out because they are not self-employed.
+
+**Why these professions, and not the others (#290).** Nothing recorded kept
+physiotherapists out: they were mapped and opt-in from the first taxonomy
+(`0aad63e8`), and the v1 scope ("doctors, dentists, midwives and self-employed
+nurses first; every registered health profession next", [PRODUCT.md](../PRODUCT.md))
+named them as the next step. The four added professions follow the nurses'
+reasoning: health professions of the public health code (_auxiliaires
+médicaux_, part IV, book III), seen directly by patients at a practice or at
+home, contracted with the Assurance Maladie (Ameli lists them, codes `26` to
+`29`, which the strict Ameli matching now reads), registered in the RPPS with
+the same fields as nurses, and claimable the same ways (Pro Santé Connect and
+the e-CPS cover them, and the registry's email and phone are theirs). Measured
+in the extract of 29/11/2026, self-employed with a structure: 89,195
+physiotherapists (Ameli lists 89,063), 14,253 chiropodists, 24,641 speech
+therapists and 4,003 orthoptists. The professions left out, and why:
+
+| Code                     | Profession                                              | Self-employed with a structure | Why not imported                                                                                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `21`                     | Pharmacists                                             | 27,134                         | A pharmacy is a place, not a practitioner's practice: it needs its own pages (FINESS establishments), as in the other markets.                                                                                    |
+| `93`                     | Psychologists                                           | 40,118                         | Not a health profession of the public health code (a title protected by law 85-772); not contracted with the Assurance Maladie outside Mon soutien psy, so no Ameli list to match; 39,549 of its register lines have no practice mode. |
+| `71`, `72`, `73`         | Osteopaths, psychotherapists, chiropractors             | 34,116, 11,404, 1,747          | Protected titles, not health professions: listing them would present them as such; 5% of their self-employed lines have a phone.                                                                          |
+| `94`, `95`, `96`         | Occupational therapists, dieticians, psychomotricians   | 4,368, 8,485, 7,577            | Mostly salaried, not contracted with the Assurance Maladie (no Ameli list to match), so no fees facts; candidates for a later step.                                                                              |
+| `26`, `28`, `81`–`85`    | Hearing aid specialists, opticians, orthotists…         | 2,256, 9,703, 1,340            | Shops and fitters of medical devices, listed as businesses by Ameli; out of the directory's scope.                                                                                                               |
+| `31`, `32`, `35`–`39`, `41`, `86`, `98` | Assistants, technicians, social workers   | under 400 each                 | Salaried support roles patients do not book.                                                                                                                                                                     |
+
+`stats.taxonomy.outOfScopeLines` counts the skipped lines of mapped
+professions outside the list (by code), and `stats.taxonomy.notLiberalLines`
+the lines of the self-employed-only professions left out because they are not
+self-employed.
 
 **Changing the list.** The volume guards (file size, staging rows, RPPS per
 profession) only compare a run with the last success of the **same**
@@ -269,8 +299,57 @@ permanent extra fees, `3` sector 2), `optam` (`optam`, `optam_aco`),
 Only physicians have sectors and OPTAM. For dental surgeons, midwives and
 nurses, Ameli writes `1` as "Secteur 1 ou conventionné": pages print it as
 "Conventionné" (`hasBillingSectors` in `@apercura/core/taxonomy`). Nurses
-have one Ameli specialty code, `24`, compatible with every nurse listing slug;
-rows of professions that are not imported are dropped before staging.
+have one Ameli specialty code, `24`, compatible with every nurse listing slug
+(and advanced practice nurses `86`); physiotherapists, chiropodists, speech
+therapists and orthoptists have `26` to `29`. Rows of professions that are not
+imported are dropped before staging.
+
+**Phones (#290).** The registry publishes a phone for few practices of some
+professions (a third of the dentists' sites, against two thirds in Ameli). For
+a matched practitioner, each Ameli row of a group they matched carries a phone
+(E.164, French numbers only) and a street line. The phone is stored on the
+practitioner's registry activity (`activities.ameli_phone`) at a site of the
+same commune whose street gives the same key as the row's
+(`directory.street_match_key`: the house number and the significant words,
+without street types, articles or repetition indices, from the registry's line
+or the BAN's); an activity whose rows give different numbers gets none, and a
+number no longer matched is cleared. A page, a listing row and a search result
+show it only where the site has no registry phone; the page then names the
+Ameli directory among its sources (`phoneSource: "ameli"` on the site of the
+payload, migration 0045). It is never a claim's callback number: claims read
+the registry's phone (`registryPhones`). `stats.ameli.phones` gives the
+activities holding one and, per profession, the indexable practitioners with a
+registry phone and those whose only phone is Ameli's.
+
+**No address from Ameli (#290).** At least 7,000 people Ameli lists at a
+practice have an RPPS record without any structure (doctors 2,028, dentists
+1,320, midwives 63, nurses 2,419, physiotherapists 1,090, chiropodists 105,
+speech therapists 232, orthoptists 121: unique nationwide name matches in the
+files of 29 and 30/11/2026), so they have no page; Dr Yann Prigent, a GP in Le
+Faouët, is one. Their Ameli address is not used as a place of practice:
+
+- The Ameli file has no RPPS and no other identifier shared with the registry.
+  Every Ameli fact the import stores today needs the practitioner's names, a
+  compatible specialty **and** a registry site in the same commune; a record
+  without a structure leaves the names and the specialty alone, nationwide.
+- That is not strict enough to publish a person at an address. Measured on the
+  practitioners who do have a structure, a unique nationwide name match lands
+  at none of their registry postcodes for 5.5% of doctors, 3.1% of dentists,
+  2.5% of midwives and 1.0–3.2% of the other professions (moves, second
+  practices, namesakes). For those without a structure nothing can check it.
+- The page's promise is the national register: its places of practice, dated
+  by the register's update, which the practitioner keeps through their order.
+  An address only Ameli knows (a billing address, sometimes a hospital's
+  permanence de soins) would be a second, unverifiable source for the one fact
+  patients act on.
+
+The licence is not the obstacle (the Ameli directory is under the Licence
+Ouverte 2.0, already reused for fees), nor the purpose. These practitioners
+can still claim their record from `/pro` and add their place of practice. Each
+run counts them (`stats.ameli.withoutStructure`: active practitioners without
+any site whose names and a compatible specialty match an Ameli row, and no
+other practitioner's), so the gap can be reported to the ANS, whose register
+it is.
 
 ## Removed practitioners
 

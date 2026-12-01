@@ -242,13 +242,17 @@ export default async function PractitionerPage({ params }: Props) {
 
 	// Where the facts come from, once, under them: each source by name, with its attribution
 	// word for word where an open licence (CC BY 4.0, the OGL) asks for it, and the date of the
-	// data; the fees' source joins them when the page prints fees.
+	// data; the fees' source joins them when the page prints fees, and Ameli's directory when a
+	// phone it prints is Ameli's, the registry having none for that place (#290).
 	const factSources = [
 		...(sources.length > 0
 			? sources.map((source) => `${source.name} (${source.attribution})`)
 			: [tP("source.name")]),
 		...(showsBillingFacts(locale)
 			? [content.billing.source === "owner" ? t("fees.sourceOwner") : t("fees.source")]
+			: []),
+		...(sites.some((site) => site.phone && site.site.phoneSource === "ameli")
+			? [t("phoneSource")]
 			: []),
 	];
 
