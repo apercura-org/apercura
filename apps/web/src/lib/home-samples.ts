@@ -5,9 +5,9 @@ import { type Locale, type MarketCountry, marketOf } from "~/i18n/locales";
  * opening. Each market shows what its directory lists, in its own language: practitioners in
  * France, Austria, Slovenia and Croatia (their doctors) and Czechia (practices under a doctor's name, a
  * pharmacy); practices, facilities, pharmacies or hospitals in the UK, Spain, Italy, Germany,
- * Switzerland, Estonia, Poland, Ireland, Finland, Cyprus, Sweden, Malta and the Netherlands, licensed institutions in Lithuania. The names
+ * Switzerland, Estonia, Poland, Ireland, Finland, Cyprus, Sweden, Malta, the Netherlands and Denmark, licensed institutions in Lithuania. The names
  * and addresses say plainly that they are examples ("Exemple", "Muster", "Example", "Ejemplo",
- * "Esempio", "Příklad", "Näidis", "Przykład", "Esimerkki", "Pavyzdys", "Primer", "Zgled", "Primjer", "Παράδειγμα", "Exempel", "Voorbeeld"), never a
+ * "Esempio", "Příklad", "Näidis", "Przykład", "Esimerkki", "Pavyzdys", "Primer", "Zgled", "Primjer", "Παράδειγμα", "Exempel", "Voorbeeld", "Eksempel"), never a
  * real person, practice or place of care; the identifiers are shaped like the market's but
  * synthetic.
  *
@@ -589,6 +589,32 @@ const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH" | "BE">, HomeSamples>
 			gender: "other",
 			address: "Proefstraat 2, Goes",
 			identifier: "z990925",
+			status: "claimed",
+		},
+	],
+	DK: [
+		{
+			name: "Eksempel Apotek",
+			listing: "apoteker",
+			gender: "other",
+			address: "Eksempelvej 12, 8000 Aarhus C",
+			identifier: "9901",
+			status: "unclaimed",
+		},
+		{
+			name: "Eksempelgårdens Apotek",
+			listing: "apoteker",
+			gender: "other",
+			address: "Eksempelgade 3, 5000 Odense C",
+			identifier: "9902",
+			status: "verified",
+		},
+		{
+			name: "Eksempel Apotek, filial Eksempelby",
+			listing: "apoteker",
+			gender: "other",
+			address: "Eksempel Allé 8, 2900 Hellerup",
+			identifier: "9901-1",
 			status: "claimed",
 		},
 	],

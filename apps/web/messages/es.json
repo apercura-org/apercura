@@ -105,7 +105,8 @@
 			"MT": "Malta",
 			"HR": "Croacia",
 			"NL": "Países Bajos",
-			"BE": "Bélgica"
+			"BE": "Bélgica",
+			"DK": "Dinamarca"
 		}
 	},
 	"HomePage": {
@@ -804,6 +805,12 @@
 		"britishFacts": {
 			"dispensing": "Dispensación",
 			"dispensingValue": "También dispensa medicamentos a sus pacientes: Public Health Scotland la incluye entre los dispensadores"
+		},
+		"danishFacts": {
+			"pharmacyNumber": "Pharmacy number",
+			"pharmacyNote": "The pharmacy’s number in the Danish Medicines Agency’s list of the units that dispense prescriptions (Lægemiddelstyrelsen).",
+			"branchNumber": "Branch number",
+			"branchNote": "A branch of pharmacy no. {pharmacy}: a smaller pharmacy it runs elsewhere under its licence, numbered after it in the Danish Medicines Agency’s list."
 		}
 	},
 	"Institutional": {
@@ -2238,7 +2245,9 @@
 			"bolnice": "Hospital",
 			"ljekarna": "Farmacia",
 			"ljekarnicki-depo": "Depósito farmacéutico",
-			"bolnica": "Hospital"
+			"bolnica": "Hospital",
+			"folkeapotek": "Farmacia",
+			"apoteksfilial": "Sucursal de farmacia"
 		},
 		"listing": {
 			"aerzte": "Médicos sin especialidad indicada",
@@ -2593,7 +2602,8 @@
 			"zdravstvena-njega-u-kuci": "Enfermería a domicilio",
 			"laboratoriji": "Laboratorios",
 			"ljekarne": "Farmacias",
-			"bolnice": "Hospitales"
+			"bolnice": "Hospitales",
+			"apoteker": "Farmacias"
 		},
 		"practiceKind": {
 			"office": "Consulta",
@@ -3636,7 +3646,8 @@
 			"NL-IGJ": "Clave Apercura de una farmacia",
 			"NL-RIVM": "Número de centro del RIVM",
 			"BE-VAZG": "Número CoBRHA (Flandes)",
-			"BE-AVIQ": "Número SPW (Valonia)"
+			"BE-AVIQ": "Número SPW (Valonia)",
+			"DK-LMST": "Danish Medicines Agency’s pharmacy number"
 		}
 	},
 	"Onboarding": {
@@ -13358,6 +13369,416 @@
 			"heading": "Remove a page",
 			"body": [
 				"Anyone a page concerns can object to its publication at any time, without giving a reason (GDPR article 21). An unclaimed page is hidden as soon as the request arrives and deleted after a light check; it never comes back with the updates of the lists. A claimed page is removed by its holder, from their space."
+			],
+			"formTitle": "Ask for a page to be removed",
+			"formBody": "Give the address of the page and an e-mail address where we can answer you."
+		}
+	},
+	"LegalNoticeDk": {
+		"metaTitle": "Legal notice (Denmark) · Apercura",
+		"metaDescription": "Legal notice of the Danish pages of Apercura: the service provider, its address, e-mail, business register and VAT numbers (Danish E-Commerce Act, section 7).",
+		"title": "Legal notice",
+		"lead": "Who provides the Danish pages of Apercura (apercura.org/dk): the information that section 7 of the Danish E-Commerce Act (e-handelsloven) asks a provider of an information society service to give.",
+		"sections": {
+			"provider": {
+				"heading": "Service provider (E-Commerce Act, section 7)",
+				"body": [
+					"The Danish pages of Apercura are provided by the entity below: its name, its geographical address, its e-mail address and, where they apply, its business register number and its VAT number. It runs the directory and answers for its content.",
+					"The provider is established in another state of the European Economic Area: its service follows the rules of that state within the coordinated field of the E-Commerce Directive, and this notice gives the information Danish law asks for as well. No licence is required to run a directory, so no licensing authority is named."
+				]
+			},
+			"service": {
+				"heading": "The service",
+				"body": [
+					"A free directory of Denmark’s pharmacies and their branches, from the Danish Medicines Agency’s list of the units that dispense prescriptions (Lægemiddelstyrelsen), without advertising, with a space where a pharmacy can complete its own page. Pages are pharmacies, never the pharmacists or other staff who work in them. No appointment is booked and no medicine is sold through Apercura."
+				]
+			},
+			"marketing": {
+				"heading": "Factual pages",
+				"body": [
+					"The pages are not advertising: they show facts from a public list (name, address, kind of pharmacy, number) in a neutral order, without ratings, reviews, advertising or paid placement, in keeping with the Danish Marketing Practices Act (markedsføringsloven). No medicine is named or promoted, so the Medicines Act’s rules on advertising for medicines (lægemiddelloven) are never engaged. A pharmacy that completes its page is bound by the same rules."
+				]
+			},
+			"editor": {
+				"heading": "Responsible for the content",
+				"body": [
+					"The person below is responsible for what the provider publishes. Information a pharmacy adds to its own page is its own responsibility; as a host of information provided by its users, the provider answers for it only under the conditions of the Digital Services Act (Regulation (EU) 2022/2065, article 6)."
+				]
+			},
+			"liability": {
+				"heading": "Content of the pages",
+				"body": [
+					"The directory is built from a public list (the Danish Medicines Agency’s list of the units that dispense prescriptions), placed in the municipalities and postcodes of GeoNames. It can be incomplete or out of date: check the information with the pharmacy before you go. Every page says how to report an error."
+				]
+			},
+			"ip": {
+				"heading": "Code and data",
+				"body": [
+					"The source code of Apercura is published under the AGPL-3.0 licence. The Danish Medicines Agency’s list is reused under the agency’s permission to use and quote its content with the agency expressly named as the source (“Kilde: Lægemiddelstyrelsen”); GeoNames’ place names under Creative Commons Attribution 4.0 (CC BY 4.0). The agency’s logo is never used. The data page lists every source with its credit."
+				]
+			},
+			"review": {
+				"heading": "Status of this text",
+				"body": [
+					"This text is a draft, written before the legal entity was set up. It will be reviewed by a lawyer admitted in Denmark (advokat) before the Danish pages are announced."
+				]
+			}
+		},
+		"fields": {
+			"name": "Name",
+			"legalForm": "Legal form",
+			"registration": "Business register number (CVR)",
+			"address": "Address",
+			"phone": "Phone",
+			"email": "E-mail address",
+			"vatId": "VAT number",
+			"editor": "Responsible for the content"
+		},
+		"dataLink": "Data and sources"
+	},
+	"PrivacyDk": {
+		"metaTitle": "Privacy (Denmark) · Apercura",
+		"metaDescription": "What data the Danish pages of Apercura process, where from, why and for how long, and your rights, objection included (GDPR articles 13, 14, 21).",
+		"title": "Privacy",
+		"lead": "What data the Danish pages of Apercura process, where it comes from, why, for how long and by whom, and how to exercise your rights under the General Data Protection Regulation (GDPR, in Danish databeskyttelsesforordningen) and the Danish Data Protection Act (databeskyttelsesloven).",
+		"sections": {
+			"controller": {
+				"heading": "Who is responsible",
+				"body": [
+					"The provider named in the legal notice is the controller of the directory, of the accounts of pharmacies, of claims and of the requests sent through the site."
+				]
+			},
+			"directory": {
+				"heading": "Directory: data about pharmacies",
+				"body": [
+					"Data: for a pharmacy or a branch, its name, its street address, postcode and postal district, its kind (pharmacy or branch) and its number in the Danish Medicines Agency’s list, as the list publishes them; the point of its postcode in GeoNames. A pharmacy that claims its page can add a presentation, languages, a photo and opening hours.",
+					"Never read nor stored: the name of the pharmacist who holds the pharmacy licence, which the list does not give. The list publishes no telephone number and no e-mail address.",
+					"Identifier: a page ends with the pharmacy’s number in the list, and a branch’s number after it; never a person’s number.",
+					"Purpose: letting the public find a pharmacy, where it is and what it is. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
+					"Retention: as long as the list names the pharmacy. A page disappears when the list no longer names it; a page removed after an objection is never published again.",
+					"Information: the data does not come from the pharmacies themselves (GDPR article 14). Writing to each of them would involve a disproportionate effort (article 14(5)(b)); this notice, the data page and a notice on every page make the information public."
+				]
+			},
+			"people": {
+				"heading": "Pharmacies, not people",
+				"body": [
+					"A Danish page is a pharmacy or a branch, never a person’s profile: the list names the pharmacy, never the pharmacist who holds its licence. A pharmacy’s name may still contain a person’s name, and a pharmacy licence is held by a person; such information is then personal data of that person. Anyone it concerns can object, and the page is removed.",
+					"Nothing else about any person is collected: no authorisation ID, no CPR number, no private address, no e-mail, no ratings and no reviews. No patient’s data, and no health data, is processed by the directory."
+				]
+			},
+			"sources": {
+				"heading": "Sources",
+				"body": [
+					"Pharmacies and their branches come from the Danish Medicines Agency’s list of the units that dispense prescriptions (“Liste over receptekspederende enheder”), reused under the agency’s permission to use and quote its content with the agency expressly named as the source; regions, municipalities, localities and postcodes from GeoNames, under Creative Commons Attribution 4.0 (CC BY 4.0). Each source is credited:"
+				]
+			},
+			"balancing": {
+				"heading": "Legitimate interests assessment",
+				"body": [
+					"Purpose: patients need to know which pharmacies exist where, a need the Danish Medicines Agency already meets by publishing this list.",
+					"Necessity: only the pharmacy’s data from the list is shown, data the agency makes public anyway, and less of it: no pharmacist is named, no authorisation ID, nothing about private life, no ratings, no reviews.",
+					"Balance: a professional context, factual information, a neutral order, no advertising, the minimum of the list’s fields, an objection that hides a page at once and keeps it from coming back, corrections at the source, and pages that follow every new edition of the list. A pharmacy the agency lists expects to be found in a directory repeating that information. Weighing these points, the interests of patients prevail, and anyone a page concerns can object without giving a reason."
+				]
+			},
+			"accounts": {
+				"heading": "Accounts and claims",
+				"body": [
+					"Data: e-mail address, name, password (stored hashed), second authentication factor, the documents sent to claim a page (proof that the claimant runs the pharmacy or acts for it) and team members.",
+					"Purposes: managing the account and checking that a page is claimed by the right pharmacy. Legal bases: performance of the terms of use (article 6(1)(b)) and the legitimate interests of securing the service (article 6(1)(f)).",
+					"Retention: the account is kept until it is deleted; supporting documents, encrypted, are erased 30 days after the decision."
+				]
+			},
+			"requests": {
+				"heading": "Error reports, objections and contact requests",
+				"body": [
+					"Data: the message, the contact e-mail address when one is given and the page concerned; for a “this is my page” request also the name and phone number. Free text is encrypted.",
+					"Purposes: correcting errors, applying objections and helping a pharmacy that cannot claim its page online. Legal bases: legitimate interests (article 6(1)(f)) and the right to object (article 21).",
+					"Retention: a report is deleted 6 months after it is closed, a rejected objection one year after its decision, a contact request 12 months after the last exchange. Once an objection is confirmed, or the holder of a claimed page removes it, the page and the data about it are deleted at once, the objection included; all that is kept is a record of the removal (the identifier of the page, the country, the reason, who recorded it and when), so that it is never published again."
+				]
+			},
+			"technical": {
+				"heading": "Technical data and cookies",
+				"body": [
+					"Only cookies strictly necessary to the service are set: the session of signed-in pharmacies. No advertising or audience measurement cookies, no trackers and no third-party pixels: the Danish Cookie Order (cookiebekendtgørelsen) asks no consent for cookies strictly necessary to a service the user asks for. Your device also keeps the light or dark display you choose, if you choose one; it is never sent to the site.",
+					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Audience measurement",
+				"body": [
+					"To understand how the site is used and improve it, visits are measured with Umami, open-source software the publisher runs on its own server: no third party receives the data, and your browser only ever talks to this site. What is measured: the page visited, without its query string (what you search for is never sent), the site you came from (its domain only), the screen size and the browser language, and a few events: a search sent (only whether a kind of place and a place were given), the kind of suggestion chosen, a click on a call button, a change of country, a page not found.",
+					"What is never measured: the pharmacies’ space, account pages or anything that could identify a patient. No cookie is set and nothing is stored on your device. Your IP address is shortened (its last part removed) before it leaves the site’s server, is used only to estimate the country and city and to tell visits apart within the same month, and is never stored. The results are aggregate statistics: they are never combined with other data, never used to follow anyone from one site to another, and never shared.",
+					"This measurement is designed to need no consent: it is run by the publisher alone, strictly limited to producing audience statistics, with no cookie, nothing stored on your device and no tracking from one site to another. Lawful basis: the publisher’s legitimate interest in knowing how the service is used. Retention: 25 months, after which the data is deleted.",
+					"To opt out, turn on Global Privacy Control or Do Not Track in your browser: nothing is sent at all. You can also object at any time by writing to the contact address on this page."
+				]
+			},
+			"recipients": {
+				"heading": "Recipients and processors",
+				"body": [
+					"Data is neither sold nor rented, and never used for advertising. Only the provider’s team and the processors below receive it, each for its own part, under a contract that meets GDPR article 28. Data is hosted in the European Economic Area. Maps are loaded from a tile server, which receives the visitor’s IP address like any website."
+				]
+			},
+			"transfers": {
+				"heading": "Transfers outside the European Economic Area",
+				"body": [
+					"Data is transferred outside the European Economic Area only under the safeguards of chapter V of the GDPR (an adequacy decision or standard contractual clauses). Any change of processor will be announced here before it takes effect."
+				]
+			},
+			"automated": {
+				"heading": "Automated decisions",
+				"body": [
+					"No decision about you is taken by automated means alone. A claim is decided by a person, who reads its documents."
+				]
+			},
+			"rights": {
+				"heading": "Your rights",
+				"body": [
+					"You can ask to access your data, to have it corrected or erased, to restrict its processing, to receive it in a portable format and to object to its processing. Write to the address below; you will get an answer within one month.",
+					"You can also lodge a complaint with the Danish Data Protection Agency (Datatilsynet), Denmark’s supervisory authority (GDPR article 77), or with the supervisory authority of the country where you live or work. A decision of Datatilsynet can be brought before the Danish courts."
+				]
+			},
+			"objection": {
+				"heading": "Objecting to a page (GDPR article 21)",
+				"body": [
+					"Anyone a page concerns can object to its publication at any time, without giving a reason. If the page is unclaimed, a form is enough: the page is hidden as soon as the request arrives, deleted after a light check, and the new editions of the list never publish it again. If it is claimed, its holder removes it from their space."
+				]
+			},
+			"changes": {
+				"heading": "Updates to this notice",
+				"body": [
+					"This notice is a draft. It will be reviewed by a lawyer admitted in Denmark and by the data protection officer; every version is dated."
+				]
+			}
+		},
+		"fields": {
+			"controller": "Controller",
+			"address": "Address",
+			"email": "Contact for requests",
+			"dpo": "Data protection officer",
+			"effectiveDate": "Effective date",
+			"hostingProvider": "Hosting provider (processor)",
+			"smtp": "E-mail delivery (processor)",
+			"authority": "Supervisory authority"
+		},
+		"objectLink": "How to object to a page",
+		"authorityLink": "The Danish Data Protection Agency (Datatilsynet)",
+		"authorityAddress": "Datatilsynet, Carl Jacobsens Vej 35, 2500 Valby, 33 19 32 00"
+	},
+	"TermsDk": {
+		"metaTitle": "Terms of use (Denmark) · Apercura",
+		"metaDescription": "Terms of use of the Danish pages of Apercura: a free, factual directory of pharmacies and their branches from the Danish Medicines Agency’s list, without booking.",
+		"title": "Terms of use",
+		"lead": "The rules for using the Danish pages of Apercura, for the public and for pharmacies alike.",
+		"sections": {
+			"service": {
+				"heading": "The service",
+				"body": [
+					"Apercura lists, free of charge, the pharmacies and branches of the Danish Medicines Agency’s list of the units that dispense prescriptions. It lists pharmacies, not the pharmacists or other staff who work in them. It is a directory only: no appointment is booked and no medicine is sold through Apercura. It is run by the provider named in the legal notice.",
+					"Using the directory requires no account. Using the site means accepting these terms."
+				]
+			},
+			"content": {
+				"heading": "What the pages contain",
+				"body": [
+					"Pages show factual information from a public list, as it publishes it, in a neutral order, without ratings, reviews, advertising or paid placement, and name no medicine.",
+					"The information may be incomplete or out of date: check it with the pharmacy before you go. Every page says how to report an error."
+				]
+			},
+			"health": {
+				"heading": "Not medical advice",
+				"body": [
+					"Apercura gives no medical advice and is not an emergency service. In an emergency, call 112. For urgent care outside your GP’s opening hours, call the out-of-hours service (lægevagten; 1813 in the Capital Region); for medicines outside opening hours, a pharmacy on duty (vagtapotek)."
+				]
+			},
+			"providers": {
+				"heading": "For pharmacies",
+				"body": [
+					"Claiming a page is free. It requires a document proving that the claimant runs the pharmacy or acts for it, checked by a person before the page is handed over.",
+					"The holder of a page is responsible for the information they add. It must stay factual, accurate and up to date; it must not promote a medicine, nor name staff who have not agreed to it."
+				]
+			},
+			"removal": {
+				"heading": "Removing a page",
+				"body": [
+					"Anyone a page concerns can ask for it to be removed at any time: the data page explains how. A claimed page can only be removed by its holder."
+				]
+			},
+			"liability": {
+				"heading": "Liability",
+				"body": [
+					"The provider does its best to keep the service available and accurate, but cannot guarantee it. It is not responsible for the information pharmacies add to their pages. These limits will be specified during the legal review."
+				]
+			},
+			"ip": {
+				"heading": "Code and data",
+				"body": [
+					"The source code is published under the AGPL-3.0 licence. The Danish Medicines Agency allows its content to be used and quoted with the agency expressly named as the source (“Kilde: Lægemiddelstyrelsen”); its logo may not be used. GeoNames’ place names are under CC BY 4.0, with GeoNames’ credit."
+				]
+			},
+			"law": {
+				"heading": "Governing law and disputes",
+				"body": [
+					"The governing law will be specified during the legal review; the mandatory consumer protection rules of the country of residence always apply. In case of a dispute, first write to the contact address to look for an amicable solution."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Provider",
+			"effectiveDate": "Effective date",
+			"contact": "Contact"
+		}
+	},
+	"AccessibilityDk": {
+		"metaTitle": "Accessibility (Denmark) · Apercura",
+		"metaDescription": "Accessibility of the Danish pages of Apercura: the WCAG 2.2 AA target, what was checked, what remains, and how to report a problem.",
+		"title": "Accessibility",
+		"lead": "Apercura is designed for everyone, including older and low-vision people. This statement says where the Danish pages stand.",
+		"sections": {
+			"scope": {
+				"heading": "Scope",
+				"body": [
+					"The Danish Web Accessibility Act (webtilgængelighedsloven) asks public sector bodies for accessible websites and an accessibility statement, and the act implementing the European Accessibility Act covers e-commerce and the other services it lists, not a free directory. Apercura is a private directory without public funding, so this statement is voluntary. Apercura’s provider aims for the same level on every page: WCAG 2.1 level AA (EN 301 549), and WCAG 2.2 AA beyond it."
+				]
+			},
+			"status": {
+				"heading": "Where the site stands",
+				"body": [
+					"The Danish pages share the code of the other markets’ pages and their tests. The site partially meets WCAG 2.2 AA: this rests on a self-assessment and automated tests, not yet on a full audit, which is in progress."
+				]
+			},
+			"tests": {
+				"heading": "What was checked",
+				"list": [
+					"Automated axe-core checks (WCAG 2.0, 2.1 and 2.2 rules, levels A and AA) on every page type, at every release.",
+					"Keyboard-only journeys with a visible focus.",
+					"Body text of at least 18 px, targets of at least 44 px, nothing that relies on colour alone, no horizontal scrolling at 390 px."
+				]
+			},
+			"pending": {
+				"heading": "What remains to be checked",
+				"list": [
+					"A manual pass with the VoiceOver and NVDA screen readers, in Danish.",
+					"A full audit against WCAG 2.2 AA on a sample of pages, including the Danish texts."
+				]
+			},
+			"feedback": {
+				"heading": "Report a problem",
+				"body": [
+					"If a page or a feature is hard to use, write to the address below: say which page and what blocked you. We answer within one month and, where needed, give you the information in another form. The Danish Agency for Digital Government (Digitaliseringsstyrelsen) explains the accessibility rules that apply in Denmark."
+				]
+			}
+		},
+		"fields": {
+			"contact": "Contact",
+			"date": "Date of this statement"
+		},
+		"authorityLink": "Web accessibility, the Danish Agency for Digital Government (digst.dk)"
+	},
+	"DataDk": {
+		"metaTitle": "Data and sources (Denmark) · Apercura",
+		"metaDescription": "Where the Danish pages of Apercura come from (the Danish Medicines Agency, GeoNames), under which terms, and how to correct or remove a page.",
+		"title": "Data and sources",
+		"lead": "Every Danish page is built from a public list. Here is where the data comes from, under which terms and credit, what is kept and why, when it was updated, and how to correct or remove a page.",
+		"status": {
+			"heading": "Last update",
+			"body": "The Danish Medicines Agency publishes a new edition of its list of the units that dispense prescriptions every few months, dated on its page; the directory reads the agency’s page every week. A page changes only when its facts change in the list.",
+			"importedAt": "Last import",
+			"checkedAt": "Sources last checked",
+			"listDate": "Date of the agency’s list",
+			"notImported": "The Danish directory has not been imported yet on this site.",
+			"notImportedValue": "Not imported yet"
+		},
+		"sources": {
+			"heading": "Sources",
+			"body": "The Danish Medicines Agency allows the content of its website and publications to be used and quoted when the agency is expressly named as the source; GeoNames publishes its place names under Creative Commons Attribution 4.0 (CC BY 4.0). Each credit below is printed word for word.",
+			"caption": "Data sources of the Danish directory",
+			"columns": {
+				"source": "Source",
+				"use": "Used for",
+				"licence": "Terms and credit",
+				"frequency": "Updated"
+			},
+			"items": {
+				"dk-lmst-apoteker": {
+					"use": "Pharmacies and their branches: names, street addresses, postcodes, postal districts, kinds and numbers (never the name of the pharmacist who holds the licence)",
+					"frequency": "Every few months, by the Danish Medicines Agency"
+				},
+				"dk-geonames": {
+					"use": "Regions, the 98 municipalities and their postcodes, which place every pharmacy in its municipality, and the points of the postcodes",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: the towns and villages inside each municipality (Hellerup, Skagen)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
+				"map": {
+					"name": "Map data",
+					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
+					"use": "Maps on the pages",
+					"frequency": "Continuously"
+				}
+			},
+			"permission": "The agency’s permission, with the source named",
+			"ccBy": "CC BY 4.0",
+			"odbl": "ODbL"
+		},
+		"licence": {
+			"heading": "The terms of the list",
+			"body": [
+				"The Danish Medicines Agency’s copyright page says: “Du må gerne anvende og citere indhold fra vores hjemmeside og publikationer m.m., hvis du udtrykkeligt angiver Lægemiddelstyrelsen som kilde.” (You may use and quote content from our website and publications etc. if you expressly name the Danish Medicines Agency as the source.)"
+			],
+			"list": [
+				"Every page built from the list carries “Kilde: Lægemiddelstyrelsen”, as the agency asks, and so does this page.",
+				"The agency’s logo is never used: its copyright page reserves it to the agency.",
+				"GeoNames’ place names are reused under CC BY 4.0, with GeoNames’ credit.",
+				"Personal data: no permission to reuse content is a legal basis for processing personal data. The directory lists pharmacies, never people: the list names no pharmacist.",
+				"The pages show the list’s facts without distorting them, and never use the agency’s name to recommend Apercura."
+			],
+			"changesHeading": "What is kept, and why",
+			"changes": "The list names every unit that dispenses prescriptions: the pharmacies, those run under an additional licence, their branches, and the online-only pharmacies. The directory keeps one page per pharmacy and per branch, with its name, street address, postcode, postal district and numbers, and labels each for what it is: a pharmacy or a branch of one. It leaves out the online-only pharmacies (internetapoteker), which have no counter to walk into. Every pharmacy is placed in the municipality of its postcode and shown at its postcode’s point: the list gives no coordinates.",
+			"licenceLink": "The Danish Medicines Agency’s copyright terms (laegemiddelstyrelsen.dk)",
+			"datasetLink": "The list of the units that dispense prescriptions (laegemiddelstyrelsen.dk)"
+		},
+		"coverage": {
+			"heading": "Places covered",
+			"body": [
+				"Pages are generated for every pharmacy and branch of the Danish Medicines Agency’s list that people walk into, in Denmark proper.",
+				"Not listed: the pharmacy outlets (apoteksudsalg), over-the-counter outlets (håndkøbsudsalg) and collection points (medicinudleveringssteder), which the list does not name; online-only pharmacies; GPs, dentists, hospitals and other places of care. Their national register (SOR, Sundhedsvæsenets Organisationsregister) has no open licence yet, and a request to reuse it has been sent.",
+				"The Faroe Islands and Greenland are not part of the Danish market."
+			],
+			"kinds": {
+				"DK_PHARMACY": "Pharmacies, under a pharmacy licence or an additional licence (Danish Medicines Agency)",
+				"DK_PHARMACY_BRANCH": "Pharmacy branches a pharmacy runs elsewhere under its licence (apoteksfilialer, Danish Medicines Agency)"
+			},
+			"kindsLabel": "Imported"
+		},
+		"identifiers": {
+			"heading": "Identifiers",
+			"body": [
+				"The address of every page ends with a key built from the pharmacy’s numbers in the list, so a page can be found and checked at its source:"
+			],
+			"list": [
+				"/dk/virksomhed/eksempel-apotek-ap3: a pharmacy and its number in the Danish Medicines Agency’s list (3).",
+				"/dk/virksomhed/eksempel-apotek-filial-ap3f1: branch no. 1 of pharmacy no. 3.",
+				"A person’s number (CPR, authorisation ID) is never used."
+			]
+		},
+		"correct": {
+			"heading": "Correct an error",
+			"body": [
+				"The pages repeat the list: a lasting correction is made at the source, and the page follows at the next import.",
+				"For anything else, use the form: we check every report."
+			],
+			"list": [
+				"A pharmacy reports a change of name or address to the Danish Medicines Agency, which updates its list in its next edition."
+			],
+			"formTitle": "Report an error",
+			"formBody": "Give the address of the page and what is wrong."
+		},
+		"remove": {
+			"heading": "Remove a page",
+			"body": [
+				"Anyone a page concerns can object to its publication at any time, without giving a reason (GDPR article 21). An unclaimed page is hidden as soon as the request arrives and deleted after a light check; it never comes back with the new editions of the list. A claimed page is removed by its holder, from their space."
 			],
 			"formTitle": "Ask for a page to be removed",
 			"formBody": "Give the address of the page and an e-mail address where we can answer you."

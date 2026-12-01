@@ -31,6 +31,7 @@ type Pathnames = Record<
 				| "nl-NL"
 				| "nl-BE"
 				| "fr-BE"
+				| "da-DK"
 			>,
 			string
 	  >
@@ -368,6 +369,35 @@ function dutchPath(path: string): string {
 }
 
 /**
+ * The Danish form of each English path segment (`/practitioner/[slug]/report` ->
+ * `/virksomhed/[slug]/meld-fejl`): a page is a pharmacy or one of its branches ("virksomhed"),
+ * never a person, so an establishment's page is an organisation's. The Danish letters are
+ * spelled out (`tilgaengelighed`, `vilkaar`, `soeg`), as Danish URLs write them. The first
+ * segments are the Danish reserved segments of `@apercura/core/taxonomy`
+ * (`DK_RESERVED_SEGMENTS`, tested), which never name a listing.
+ */
+export const DANISH_SEGMENTS: Readonly<Record<string, string>> = {
+	search: "soeg",
+	practitioner: "virksomhed",
+	report: "meld-fejl",
+	removal: "fjernelse",
+	"this-is-me": "det-er-mig",
+	establishment: "organisation",
+	directory: "oversigt",
+	about: "om",
+	data: "data",
+	accessibility: "tilgaengelighed",
+	privacy: "privatliv",
+	"legal-notice": "juridisk-information",
+	terms: "vilkaar",
+};
+
+/** An English path with its segments in Danish; parameters and unknown segments stay. */
+function danishPath(path: string): string {
+	return path.replace(/[^/]+/g, (segment) => DANISH_SEGMENTS[segment] ?? segment);
+}
+
+/**
  * The Spanish market's form of a Spanish path: a centre's page under `/centro` (Spain lists
  * centres, never people), so an establishment's page moves from `/centro` to `/organizacion`.
  * Every first segment is a Spanish reserved segment of `@apercura/core/taxonomy`
@@ -462,7 +492,9 @@ function swissMarketPath(path: string, person: string, facility: string): string
  *   a pharmacy's or hospital location's page under `/zorglocatie`;
  * - Belgium: the Netherlands' Dutch paths under `/be` (`nl-BE`, a place of care under
  *   `/zorglocatie`), and Switzerland's French ones under `/be-fr` (`fr-BE`, under `/etablissement`,
- *   an establishment under `/organisation`).
+ *   an establishment under `/organisation`);
+ * - Denmark (`da-DK`): the English paths with their segments in Danish (`DANISH_SEGMENTS`), a
+ *   pharmacy's page under `/virksomhed`.
  */
 function withMarkets<T extends Pathnames>(pathnames: T) {
 	return Object.fromEntries(
@@ -496,6 +528,7 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 						"nl-NL": dutchPath(value.en),
 						"nl-BE": dutchPath(value.en),
 						"fr-BE": swissMarketPath(value.fr, "praticien", "etablissement"),
+						"da-DK": danishPath(value.en),
 					},
 		]),
 	) as {
@@ -526,6 +559,7 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 					"nl-NL": string;
 					"nl-BE": string;
 					"fr-BE": string;
+					"da-DK": string;
 				};
 	};
 }

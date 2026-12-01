@@ -190,3 +190,11 @@
 # files is skipped. ETL_BE_SCHEDULE_ARGS adds flags. Exit codes: 1 failed, 2 blocked, 3 imported
 # without a list that could not be fetched or read (see docs/data-import.md, "Belgium").
 30 6 1-7 * 0 apercura etl:be $ETL_BE_SCHEDULE_ARGS
+
+# Denmark's pharmacies and their branches (the Medicines Agency's list of the units that dispense
+# prescriptions, "Kilde: Lægemiddelstyrelsen", an edition every few months), every Saturday at
+# 06:30 UTC, after Sweden's (one import at a time). The agency's page is read for the current
+# edition's link; an unchanged workbook (about 35 kB) ends the run after its download.
+# ETL_DK_SCHEDULE_ARGS adds flags. Exit codes: 1 failed, 2 blocked (see docs/data-import.md,
+# "Denmark").
+30 6 * * 6 apercura etl:dk $ETL_DK_SCHEDULE_ARGS

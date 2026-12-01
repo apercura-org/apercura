@@ -13,7 +13,10 @@ import {
 	cyUrlKey,
 	DE_ID_SCHEMES,
 	type DeIdScheme,
+	DK_ID_SCHEMES,
+	type DkIdScheme,
 	deUrlKey,
+	dkUrlKey,
 	EE_ID_SCHEMES,
 	type EeIdScheme,
 	ES_ID_SCHEME,
@@ -53,6 +56,7 @@ import {
 	parseCyFacilitySegment,
 	parseCzFacilitySegment,
 	parseDeFacilitySegment,
+	parseDkFacilitySegment,
 	parseEeFacilitySegment,
 	parseEsCentreSegment,
 	parseFiFacilitySegment,
@@ -264,6 +268,20 @@ function beRef(segment: string): PractitionerRef | null {
 	return null;
 }
 
+/** The prefix of a Danish reference (`dk:ap3f1`): a page key names no market by itself. */
+const DK_REF = "dk:";
+
+/**
+ * A Danish pharmacy or branch from the end of a page address or slug, or from its key (`ap3`,
+ * `ap3f1`). Its bare number (`3`) names no market, so it is never read alone.
+ */
+function dkRef(segment: string): PractitionerRef | null {
+	const parsed = parseDkFacilitySegment(segment);
+	return parsed
+		? { country: "DK", idScheme: parsed.idScheme, nationalId: parsed.nationalId }
+		: null;
+}
+
 /** The prefix of a Dutch reference (`nl:a990000000001`): a page key names no market by itself. */
 const NL_REF = "nl:";
 
@@ -450,6 +468,9 @@ export function parsePractitionerRef(
 	if (trimmed.toLowerCase().startsWith(LT_REF)) {
 		return ltRef(trimmed.slice(LT_REF.length).replace(/\s+/g, "").toLowerCase());
 	}
+	if (trimmed.toLowerCase().startsWith(DK_REF)) {
+		return dkRef(trimmed.slice(DK_REF.length).replace(/\s+/g, "").toLowerCase());
+	}
 	if (trimmed.toLowerCase().startsWith(CY_REF)) {
 		return cyRef(trimmed.slice(CY_REF.length).replace(/\s+/g, "").toLowerCase());
 	}
@@ -510,6 +531,11 @@ export function parsePractitionerRef(
 	if ((path.length > 1 && BE_PATH.test(path[0]?.toLowerCase() ?? "")) || market === "BE") {
 		const belgian = beRef(compact);
 		if (belgian) return belgian;
+	}
+	// A page address of Denmark (`/dk/virksomhed/…`), or a key typed on a Danish page.
+	if ((path.length > 1 && path[0]?.toLowerCase() === "dk") || market === "DK") {
+		const danish = dkRef(compact);
+		if (danish) return danish;
 	}
 	// A page address of Switzerland in any of its languages, or a key typed on a Swiss page.
 	if ((path.length > 1 && CH_PATH.test(path[0]?.toLowerCase() ?? "")) || market === "CH") {
@@ -598,7 +624,7 @@ export function parsePractitionerRef(
 /**
  * The short reference of a practitioner (`19999990013`, `w7983`, `gb:a81001`, `cz:39781`,
  * `es:1328000001`, `it:f9000001`, `de:k0a1b2c3d4e`, `ch:h123456789`, `ee:l01909`, `pl:290629`, `ie:p10000612`, `fi:b18aa7f87eca4b97a8e8b438d2e29427`,
- * `lt:5271-12679435`, `si7774`, `hr0185671`, `hrs340534052`, `se:a7312446003969`, `mt:dl001`, `nl:a990000000001`, `be:v99910`), as `parsePractitionerRef` reads it.
+ * `lt:5271-12679435`, `si7774`, `hr0185671`, `hrs340534052`, `se:a7312446003969`, `mt:dl001`, `nl:a990000000001`, `be:v99910`, `dk:ap3f1`), as `parsePractitionerRef` reads it.
  */
 export function practitionerRefOf(practitioner: { idScheme: string; nationalId: string }): string {
 	if (CH_ID_SCHEMES[practitioner.idScheme as ChIdScheme]) {
@@ -618,6 +644,9 @@ export function practitionerRefOf(practitioner: { idScheme: string; nationalId: 
 	}
 	if (BE_ID_SCHEMES[practitioner.idScheme as BeIdScheme]) {
 		return `${BE_REF}${beUrlKey(practitioner.idScheme as BeIdScheme, practitioner.nationalId)}`;
+	}
+	if (DK_ID_SCHEMES[practitioner.idScheme as DkIdScheme]) {
+		return `${DK_REF}${dkUrlKey(practitioner.nationalId)}`;
 	}
 	if (NL_ID_SCHEMES[practitioner.idScheme as NlIdScheme]) {
 		return `${NL_REF}${nlUrlKey(practitioner.idScheme as NlIdScheme, practitioner.nationalId)}`;

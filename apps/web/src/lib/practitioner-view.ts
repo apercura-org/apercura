@@ -132,11 +132,19 @@ export function cardTownLine(
  * Markets whose addresses write their own town (`sites.commune_label`, the page's `locality`), not
  * the municipality the place is listed in: Slovenia (the post office), Croatia (the settlement),
  * the Netherlands (the woonplaats the BAG gives), Norway, Sweden and Finland (the post town, the
- * post office). The same list
- * as `directory.writes_own_town` (migration 0049), which gives the listings and the search
+ * post office), Denmark (the postal district). The same list
+ * as `directory.writes_own_town` (migrations 0049 and 0050), which gives the listings and the search
  * results their town (`directory.address_town`); an integration test keeps the two equal.
  */
-export const OWN_TOWN_MARKETS: ReadonlySet<string> = new Set(["SI", "HR", "NL", "NO", "SE", "FI"]);
+export const OWN_TOWN_MARKETS: ReadonlySet<string> = new Set([
+	"SI",
+	"HR",
+	"NL",
+	"NO",
+	"SE",
+	"FI",
+	"DK",
+]);
 
 /** The town a site's address writes in a market of `OWN_TOWN_MARKETS`, when its page carries it. */
 export function ownTown(

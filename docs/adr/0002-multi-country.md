@@ -1544,6 +1544,26 @@ Providers, in Czech.
 
 ### Denmark (DK)
 
+- **Open since 2026-12-01 (#295), pharmacies and their branches.** The Danish Medicines Agency's
+  list of the units that dispense prescriptions ("Liste over receptekspederende enheder",
+  Lægemiddelstyrelsen, an XLSX linked from its page on pharmacies and dated in its link, 544 units
+  in the edition of 1 October 2026) is reused under the agency's permission on its copyright page
+  (updated 21 August 2025, VERIFIED [DK9]): "Du må gerne anvende og citere indhold fra vores
+  hjemmeside og publikationer m.m., hvis du udtrykkeligt angiver Lægemiddelstyrelsen som kilde."
+  Every page carries "Kilde: Lægemiddelstyrelsen"; the agency's logo, which the same page reserves
+  to the agency, is never used. The list names pharmacies, never the pharmacist who holds a
+  licence: no personal data beyond a business name. Imported: 220 pharmacies (under a licence or
+  an additional licence) and 322 branches (apoteksfilialer, each a counter people walk into,
+  labelled as a branch of its pharmacy); the 2 online-only pharmacies are left out. The pharmacy
+  outlets, over-the-counter outlets and collection points are not on the list. Places: GeoNames'
+  regions, 98 municipalities, localities and postcodes (CC BY 4.0), in the regions of 2027
+  (Region Østdanmark, CPR authority code 1086, merges the Capital Region and Region Zealand on
+  1 January 2027, a month after the opening [DK10]); a unit is placed by its postcode and shown at
+  its postcode's point (city precision: the list gives no coordinates), its address printing the
+  postal district the list writes (`2900 Hellerup`, in Gentofte). Danish interface (`da-DK`);
+  legal pages under Danish law (e-handelsloven § 7, databeskyttelsesloven, Datatilsynet), drafts
+  for the owner's and a Danish lawyer's review. No phone (the list has none), no booking, claims
+  by document review.
 - **Registry.** The Autorisationsregister (Styrelsen for Patientsikkerhed) lists every authorised
   health professional (doctors, dentists, nurses, midwives among 20 professions): name, date of
   birth, authorisation ID and profession, optionally specialty and the clinic of a responsible
@@ -1551,20 +1571,23 @@ Providers, in Czech.
   licence found (VERIFIED). Bulk copies go to healthcare actors through the national service
   platform and to researchers (UNVERIFIED [DK3]). The health-sector organisation register (SOR)
   is a free CSV/XML download, "frit tilgængelige", but names no licence and its coverage of
-  private practices was not confirmed (VERIFIED as downloadable [DK4][DK5]).
+  private practices was not confirmed (VERIFIED as downloadable [DK4][DK5]); its CSV files are to
+  be phased out ("udfaset") as the agency joins Digital Sundhed Danmark.
 - **Health data.** No hosting certification beyond the GDPR found; national security terms
   apply to connections to the national platforms (UNVERIFIED as a negative).
 - **Booking and advertising.** Marketing of health services must be factual and not misleading;
   the guidance warns against flash discounts and undocumented subjective claims (VERIFIED [DK6]).
   A 2013 Datatilsynet decision let a dentist-review portal operate under the old law (UNVERIFIED
-  [DK7]).
+  [DK7]). The pharmacy pages name no medicine, so the Medicines Act's rules on advertising are
+  never engaged.
 - **Market.** Danish. Practising in 2024: 27,878 doctors, 4,817 dentists, 62,913 nurses, 2,734
   midwives [EU1]. The public Min Læge app books GPs [DK8]; no Docplanner or Doctolib presence
   found (UNVERIFIED).
-- **Verdict.** Claimed pages only; SOR could feed establishment pages once its terms are
-  confirmed with the publisher.
-- **Blocked on** the request for written permission and a licence for SOR
-  ([`docs/data-requests/dk-sor.md`](../data-requests/dk-sor.md), not sent).
+- **Verdict.** Open with the pharmacies; SOR would bring every other place of care once its
+  terms are confirmed with the publisher.
+- **Still requested:** written permission and a licence for SOR
+  ([`docs/data-requests/dk-sor.md`](../data-requests/dk-sor.md), to Digital Sundhed Danmark, with
+  a question about the replacement of its CSV files).
 
 ### Estonia (EE)
 
@@ -2450,7 +2473,7 @@ first. Ireland, planned as `/ie-en`, opened under `/ie`, and Malta, planned as `
 | 18  | Croatia        | `/hr`                     | Open: directory (doctors and institutions)                | Opened 2026-11-30 (#245): HZZO's lists of contracted GPs, paediatricians, gynaecologists and dentists, then (#250) of outpatient specialists, home nursing and labs, under HZZO's Otvorena dozvola, GeoNames places; Croatian interface; booking off                            |
 | 19  | Cyprus         | `/cy`                     | Open: pharmacies, state hospitals, health centres         | Opened 2026-11-27 (#174): the Ministry of Health's lists on data.gov.cy under CC BY 4.0 (699: pharmacies, state hospitals and health centres), CYSTAT's census places; Greek interface; doctors' register unlicensed                                                            |
 | 20  | Romania        | `/ro`                     | Claimed pages                                             | CNAS lists are CC BY 4.0 but carry no address or specialty                                                                                                                                                                                                                      |
-| 21  | Denmark        | `/dk`                     | Claimed pages                                             | Lookup-only register; SOR could seed establishments                                                                                                                                                                                                                             |
+| 21  | Denmark        | `/dk`                     | Open: pharmacies and their branches                       | Opened 2026-12-01 (#295): the Danish Medicines Agency's list of the units that dispense prescriptions, reused with "Kilde: Lægemiddelstyrelsen" as its permission asks (542 pharmacies and branches), GeoNames places; Danish interface; SOR still requested; booking off       |
 | 22  | Norway         | `/no`                     | Open: establishments of care                              | Opened 2026-11-27 (#172): Enhetsregisteret's establishments under NLOD 2.0 (5,821: hospitals, GP offices, dental clinics, nursing homes, pharmacies), Kartverket's places and addresses; Bokmål interface; HPR still gated                                                      |
 | 23  | Sweden         | `/se`                     | Open: pharmacies, health centres (Västra Götaland)        | Opened 2026-11-27 (#175): Läkemedelsverket's licensed pharmacies under CC BY 4.0 (every county) and Västra Götaland's health centres under CC0 1.0, SCB places; pharmacies at city precision; no hospital or practitioner list (HOSP, IVO and HSA are not open); booking off    |
 | 24  | Lithuania      | `/lt`                     | Open: facility pages (licensed institutions)              | Opened 2026-11-27 (#170): VASPVT's licence register under CC BY 4.0 (6,208 activity addresses), Address Register places; Lithuanian interface; city precision; no health worker or pharmacy                                                                                     |
@@ -2721,6 +2744,8 @@ Market study (#82), labelled by country, all checked on 2026-11-25:
 - DK6. VEJ 9319 of 26/06/2013, marketing of health services: <https://www.retsinformation.dk/api/pdf/152739>
 - DK7. Datatilsynet, 2013 decision on a review portal: <https://www.datatilsynet.dk/afgoerelser/historiske-afgoerelser/2013/feb/klage-over-gengivelse-af-disciplinaernaevnsafgoerelser-paa-internetportal>
 - DK8. PLO, Min Læge app: <https://laeger.dk/foreninger/plo/digital-praksis/min-laege-appen>
+- DK9. Lægemiddelstyrelsen, Ophavsret til vores materialer (updated 21 August 2025): <https://laegemiddelstyrelsen.dk/da/om/ophavsret-og-logo/>
+- DK10. CPR, Region Østdanmark in the authority register (code 1086): <https://www.cpr.dk/cpr-nyt/nyhedsarkiv/2025/nov/den-nye-og-kommende-region-oestdanmark-oprettes-i-cpr%E2%80%99s-myndighedsregister>
 - SE1. Socialstyrelsen, HOSP extracts: <https://legitimation.socialstyrelsen.se/ansok-om-intyg/>
 - SE2. Socialstyrelsen, licence check: <https://legitimation.socialstyrelsen.se/ansok-om-intyg/legitimationskontroll-for-arbete-eller-studier-inom-sverige/>
 - SE3. SOU 2021:39: <https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2021/05/sou-202139/>

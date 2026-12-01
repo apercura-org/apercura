@@ -2,6 +2,8 @@ import at from "../../messages/at.json";
 // Cyprus's texts over the English catalog, as Norway's (`cy.json`, named after the segment).
 import cy from "../../messages/cy.json";
 import cz from "../../messages/cz.json";
+// The Danish catalog over the English one (`da.json`, the language's): Denmark's pages read it.
+import da from "../../messages/da.json";
 import de from "../../messages/de.json";
 import deCH from "../../messages/de-CH.json";
 // Germany's overrides of the German catalog: `de.json` is the language's, the one `/fr-de` reads.
@@ -106,6 +108,7 @@ const CATALOGS: Record<
 		| "nl-NL"
 		| "nl-BE"
 		| "fr-BE"
+		| "da-DK"
 	>,
 	unknown
 > = {
@@ -206,10 +209,13 @@ export function messagesFor(locale: Locale): Messages {
 																											messagesFor("fr") as Tree,
 																											frBE as Tree,
 																										) as Messages)
-																									: (mergeMessages(
-																											en,
-																											CATALOGS[locale] as Tree,
-																										) as Messages);
+																									: locale === "da-DK"
+																										? // Denmark: the English catalog, with the Danish texts on top.
+																											(mergeMessages(en, da as Tree) as Messages)
+																										: (mergeMessages(
+																												en,
+																												CATALOGS[locale] as Tree,
+																											) as Messages);
 		merged.set(locale, found);
 	}
 	return found;
@@ -274,6 +280,9 @@ export const MALTESE_MARKET_OVERRIDES: unknown = enMT;
 
 /** The Dutch texts over the English catalog (`messages/nl.json`), for tests. */
 export const DUTCH_OVERRIDES: unknown = nl;
+
+/** The Danish texts over the English catalog (`messages/da.json`), for tests. */
+export const DANISH_OVERRIDES: unknown = da;
 
 /** Belgium's overrides of the Dutch and French catalogs (`nl-BE.json`, `fr-BE.json`), for tests. */
 export const BELGIAN_MARKET_OVERRIDES: Readonly<Record<"nl-BE" | "fr-BE", unknown>> = {

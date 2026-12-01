@@ -38,7 +38,8 @@ export type CareMarket =
 	| "SE"
 	| "MT"
 	| "NL"
-	| "BE";
+	| "BE"
+	| "DK";
 
 export const CARE_KINDS = {
 	"general-practice": {
@@ -103,6 +104,7 @@ export const CARE_KINDS = {
 		MT: "community-pharmacies",
 		NL: "apotheek",
 		HR: "ljekarne",
+		DK: "apoteker",
 	},
 	hospital: {
 		ES: "hospitales",

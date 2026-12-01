@@ -5,6 +5,7 @@ import {
 	allCyListingSlugs,
 	allCzListingSlugs,
 	allDeListingSlugs,
+	allDkListingSlugs,
 	allEeListingSlugs,
 	allEsListingSlugs,
 	allFiListingSlugs,
@@ -58,6 +59,7 @@ const MARKETS = [
 	"HR",
 	"NL",
 	"BE",
+	"DK",
 ] as const satisfies readonly MarketCountry[];
 
 /** The listings of each market (France: its imported professions only). */
@@ -87,6 +89,7 @@ const LISTED: Record<MarketCountry, (slug: string) => boolean> = {
 	HR: (slug) => allHrListingSlugs().has(slug),
 	NL: (slug) => allNlListingSlugs().has(slug),
 	BE: (slug) => allBeListingSlugs().has(slug),
+	DK: (slug) => allDkListingSlugs().has(slug),
 };
 
 /** Slugs a market maps but does not list yet: France's professions not imported. */
@@ -113,6 +116,7 @@ const MAPPED: Record<MarketCountry, (slug: string) => boolean> = {
 	HR: () => false,
 	NL: () => false,
 	BE: () => false,
+	DK: () => false,
 };
 
 const listing = (slug: string): SearchTerm => ({ kind: "listing", slug });
@@ -735,6 +739,20 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		// Visitors' languages.
 		["care home", listing("woonzorgcentra")],
 		["hospital", listing("ziekenhuizen")],
+	],
+	DK: [
+		["apotek", listing("apoteker")],
+		["apoteker", listing("apoteker")],
+		["Apoteket", listing("apoteker")],
+		["filial", listing("apoteker")],
+		["vagtapotek", listing("apoteker")],
+		// Not listed yet: their national register (SOR) has no open licence.
+		["læge", UNLISTED],
+		["tandlæge", UNLISTED],
+		["sygehus", UNLISTED],
+		// Visitors' languages.
+		["pharmacy", listing("apoteker")],
+		["Apotheke", listing("apoteker")],
 	],
 };
 

@@ -2396,3 +2396,104 @@ export function checkBePlaces(placement: {
 		},
 	];
 }
+
+// ---------------------------------------------------------------------------
+// Denmark (`etl:dk`): the Medicines Agency's one list
+// ---------------------------------------------------------------------------
+
+/**
+ * Limits of the Danish list. Floors catch an empty or broken workbook on a first run (the list of
+ * 1 October 2026: 544 units, of which 542 with a counter: 220 pharmacies and 322 branches; see
+ * `docs/data-import.md`, "Denmark"); afterwards the change since the last successful run blocks a
+ * truncated one (approvable). Pharmacies open and close a few at a time: 10% in units, 40% in
+ * bytes. An edition never goes back (never approvable).
+ */
+export const DK_LIMITS = {
+	quarantineRatio: 0.02,
+	floors: { minLines: 300, minRows: 300, rowsDelta: 0.1, sizeDelta: 0.4 },
+	/** Units placed in a municipality (else left out). */
+	minPlacedRatio: 0.98,
+} as const;
+
+/**
+ * Checks of the Danish list before the merge: quarantine within 2%, floors of rows (never
+ * approvable), an edition never older than the last one imported (never approvable), and at most
+ * 10% more or fewer units or 40% more or fewer bytes than the last successful run (approvable).
+ */
+export function checkDkSource(
+	source: string,
+	current: AtSourceStats & { bytes: number; listDate: string | null },
+	previous: (AtSourceStats & { bytes?: number; listDate?: string | null }) | null,
+): GuardCheck[] {
+	const floors = DK_LIMITS.floors;
+	const ratio = current.lines === 0 ? 1 : current.quarantined / current.lines;
+	const checks: GuardCheck[] = [
+		{
+			name: `${source}.quarantine`,
+			ok: current.lines > 0 && ratio <= DK_LIMITS.quarantineRatio,
+			approvable: false,
+			detail: `${current.quarantined} of ${current.lines} rows quarantined (${percent(ratio)})`,
+		},
+		{
+			name: `${source}.lines`,
+			ok: current.lines >= floors.minLines,
+			approvable: false,
+			detail: `${current.lines} units in the list (at least ${floors.minLines} expected)`,
+		},
+		{
+			name: `${source}.rows`,
+			ok: current.rows >= floors.minRows,
+			approvable: false,
+			detail: `${current.rows} pharmacies and branches read (at least ${floors.minRows} expected)`,
+		},
+	];
+	if (previous) {
+		if (current.listDate && typeof previous.listDate === "string") {
+			checks.push({
+				name: `${source}.edition`,
+				ok: current.listDate >= previous.listDate,
+				approvable: false,
+				detail: `list of ${current.listDate} vs ${previous.listDate} last time`,
+			});
+		}
+		const rows = delta(current.people, previous.people);
+		checks.push({
+			name: `${source}.pharmacies`,
+			ok: rows <= floors.rowsDelta,
+			approvable: true,
+			detail: `${current.people} pharmacies and branches vs ${previous.people} last time (${percent(rows)})`,
+		});
+		if (previous.bytes !== undefined) {
+			const size = delta(current.bytes, previous.bytes);
+			checks.push({
+				name: `${source}.size`,
+				ok: size <= floors.sizeDelta,
+				approvable: true,
+				detail: `${current.bytes} bytes vs ${previous.bytes} last time (${percent(size)})`,
+			});
+		}
+	}
+	return checks;
+}
+
+/**
+ * After placing: nearly every unit must be placed in its municipality, or the list or the places
+ * are not the expected ones (a places import missing, postcodes GeoNames no longer knows).
+ */
+export function checkDkPlaces(placement: {
+	byPostcode: number;
+	byTown: number;
+	unplaced: number;
+}): GuardCheck[] {
+	const placed = placement.byPostcode + placement.byTown;
+	const all = placed + placement.unplaced;
+	const ratio = all === 0 ? 1 : placed / all;
+	return [
+		{
+			name: "dk.places",
+			ok: ratio >= DK_LIMITS.minPlacedRatio,
+			approvable: true,
+			detail: `${placed} of ${all} pharmacies and branches placed in their municipality (${percent(ratio)})`,
+		},
+	];
+}

@@ -2,7 +2,7 @@
  * Import configuration: environment variables and command-line flags.
  */
 
-import { HZZO_LISTS_PAGE } from "@apercura/core/country";
+import { DK_PHARMACIES_PAGE, HZZO_LISTS_PAGE } from "@apercura/core/country";
 import { parseProfessionEnv, parseProfessionList } from "@apercura/core/taxonomy";
 import type { Closure } from "./closures";
 import { DEFAULT_AT_PLACES_URL, DEFAULT_AT_POSTCODES_URL } from "./sources/at/places";
@@ -19,6 +19,7 @@ import { defaultCzPlacesUrls } from "./sources/cz/places";
 import { DE_CLOSURES } from "./sources/de/closures";
 import { DEFAULT_DE_PLACES_URL } from "./sources/de/places";
 import { DE_SOURCE_IDS, type DeFileId, type DeSourceId } from "./sources/de/types";
+import { GEONAMES_DK_URLS } from "./sources/dk/places";
 import { DEFAULT_EE_ADS_URL } from "./sources/ee/ads";
 import { DEFAULT_EE_PHARMACIES_URL } from "./sources/ee/pharmacies";
 import { DEFAULT_EE_PLACES_URL } from "./sources/ee/places";
@@ -1947,6 +1948,73 @@ export function buildBeOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		wallonieUrl: env.ETL_BE_WALLONIE_URL || DEFAULT_BE_WALLONIE_URL,
 		placesUrls: bePlacesUrls(env),
 		today: todayInBrussels(),
+		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
+		appUrl: offline ? null : env.APP_URL || null,
+		revalidateSecret: env.REVALIDATE_SECRET || null,
+	};
+}
+
+// ---------------------------------------------------------------------------
+// Denmark (`etl:dk`)
+// ---------------------------------------------------------------------------
+
+export type DkOptions = {
+	databaseUrl: string;
+	dryRun: boolean;
+	approveRunId: number | null;
+	force: boolean;
+	sourceDir: string | null;
+	offline: boolean;
+	/**
+	 * The Medicines Agency's page on pharmacies, which links the list's current edition
+	 * (`ETL_DK_PAGE_URL`).
+	 */
+	pageUrl: string;
+	/** The list itself, when named (`ETL_DK_LIST_URL`): the page is then not read for its link. */
+	listUrl: string | null;
+	/** GeoNames' Danish extract and postal codes, for a first run without places. */
+	placesUrls: { geonames: string; postcodes: string };
+	/** The day of the run in Denmark (`YYYY-MM-DD`). */
+	today: string;
+	workDir: string | null;
+	appUrl: string | null;
+	revalidateSecret: string | null;
+};
+
+/** Today in Copenhagen, `YYYY-MM-DD`. */
+export function todayInCopenhagen(now: Date = new Date()): string {
+	return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Copenhagen" }).format(now);
+}
+
+/** The URLs of GeoNames' Danish files, overridable from the environment. */
+export function dkPlacesUrls(env: NodeJS.ProcessEnv): DkOptions["placesUrls"] {
+	return {
+		geonames: env.ETL_DK_GEONAMES_URL || GEONAMES_DK_URLS.geonames,
+		postcodes: env.ETL_DK_POSTCODES_URL || GEONAMES_DK_URLS.postcodes,
+	};
+}
+
+export function buildDkOptions(
+	flags: ParsedArgs["flags"],
+	env: NodeJS.ProcessEnv,
+	now: Date = new Date(),
+): DkOptions {
+	const approve = flagString(flags, "approve");
+	if (approve !== null && !/^\d+$/.test(approve)) {
+		throw new Error(`--approve needs a run id, got ${approve}`);
+	}
+	const offline = flags.has("offline");
+	return {
+		databaseUrl: resolveDatabaseUrl(env),
+		dryRun: flags.has("dry-run"),
+		approveRunId: approve === null ? null : Number(approve),
+		force: flags.has("force"),
+		sourceDir: flagString(flags, "source-dir") ?? env.ETL_DK_SOURCE_DIR ?? null,
+		offline,
+		pageUrl: env.ETL_DK_PAGE_URL || DK_PHARMACIES_PAGE,
+		listUrl: env.ETL_DK_LIST_URL || null,
+		placesUrls: dkPlacesUrls(env),
+		today: todayInCopenhagen(now),
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
 		appUrl: offline ? null : env.APP_URL || null,
 		revalidateSecret: env.REVALIDATE_SECRET || null,

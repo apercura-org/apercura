@@ -433,6 +433,25 @@ the Act of 30 July 2018 naming the Data Protection Authority, claims by document
   German-speaking Community's care homes: no open list yet.
 - A German interface (`/be-de`) once a German-language list is open.
 
+### 10a-ter. Denmark (`/dk`): open, pharmacies and their branches
+
+Done in [#295](https://github.com/apercura-org/apercura/issues/295): `/dk` in Danish (locale
+`da-DK`), built weekly by `etl:dk` from the Danish Medicines Agency's list of the units that
+dispense prescriptions (reused under the agency's permission with "Kilde: Lægemiddelstyrelsen":
+220 pharmacies and 322 branches, the 2 online-only pharmacies left out, never a pharmacist),
+placed by postcode in GeoNames' 98 municipalities and the regions of 2027 (CC BY 4.0); a legal
+notice under section 7 of the E-Commerce Act, a privacy notice under the GDPR and the Data
+Protection Act naming Datatilsynet, claims by documents, no phone, no booking
+([data import](./docs/data-import.md#denmark),
+[ADR 0002](./docs/adr/0002-multi-country.md#denmark-dk)). Left:
+
+- Have a lawyer admitted in Denmark review the legal notice, privacy notice, terms and
+  accessibility statement (in Danish and in English), and a native speaker the Danish catalog.
+- Send Digital Sundhed Danmark the letter of
+  [`docs/data-requests/dk-sor.md`](./docs/data-requests/dk-sor.md): SOR would bring GPs, dentists,
+  hospitals and the other places of care.
+- The pharmacy outlets, over-the-counter outlets and collection points: on no open list.
+
 ### 10b. Other small open-data markets
 
 - Slovenia opened (section 15).
@@ -706,7 +725,7 @@ is listed. Left:
 
 ### Later
 
-The Netherlands, Portugal, Romania, Denmark, Slovakia,
+Portugal, Romania, Slovakia,
 Hungary, Bulgaria, Iceland and Liechtenstein open with claimed pages when there is demand.
 Cyprus adds
 its doctors if the Medical Council's register is published under one. Booking in Finland waits for a ruling on whether a booking site is a registered system

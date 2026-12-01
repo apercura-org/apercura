@@ -154,4 +154,12 @@ export const GLOBAL_ERROR_TEXT: Record<CatalogLanguage, GlobalErrorText> = {
 		home: "Terug naar de startpagina",
 		reference: "Referentie voor support: {digest}",
 	},
+	da: {
+		metaTitle: "Siden er ikke tilgængelig · Apercura",
+		title: "Denne side kunne ikke vises",
+		body: "Noget gik galt hos os, da siden skulle bygges. Prøv igen; virker det stadig ikke, så kom tilbage om et par minutter.",
+		retry: "Prøv igen",
+		home: "Tilbage til forsiden",
+		reference: "Reference til support: {digest}",
+	},
 };

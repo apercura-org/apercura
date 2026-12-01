@@ -157,6 +157,7 @@ const PLACES: Record<MarketCountry, PlaceSuggestion[]> = {
 			"21004",
 		),
 	],
+	DK: [populated(62_000, 110, "Viborg", "viborg", "midtjylland", "791")],
 };
 
 const LANDINGS = new Set([
@@ -861,7 +862,9 @@ describe("a search for a European place outside the open markets", () => {
 		expect(await search("fr", { quoi: "dentiste", ou: "Budapest" })).toBeNull();
 		expect(await search("fr", { quoi: "dentiste", ou: "Debrecen" })).toBeNull();
 		expect(await search("fr", { quoi: "dentiste", ou: "Hongrie" })).toBeNull();
-		expect(await search("fr", { ou: "Copenhague" })).toBeNull();
+		expect(await search("fr", { ou: "Lisbonne" })).toBeNull();
+		// Denmark is open (#295): its capital moves the search to /dk.
+		expect((await search("fr", { ou: "Copenhague" }))?.locale).toBe("da-DK");
 		expect(await search("fr", { quoi: "dentiste", ou: "Szeged" })).toBeNull();
 		expect(await search("en-GB", { quoi: "dentist", ou: "Hungary" })).toBeNull();
 		// Even when another market was chosen in the form: this page says so.

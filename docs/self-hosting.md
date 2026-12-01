@@ -545,6 +545,24 @@ them too). The scheduler reruns the import on the first Sunday of the month at
 06:30 UTC (`ETL_BE_SCHEDULE_ARGS` adds flags); exit code `3` when a list was left
 out ([data-import.md](./data-import.md#belgium)).
 
+Denmark (`/dk`, in Danish) has its own import, from the Danish Medicines Agency's
+list of the units that dispense prescriptions, reused under the agency's permission
+with "Kilde: Lægemiddelstyrelsen" on every page: about 540 pharmacies and their
+branches, each at its postcode's point (the list gives no coordinates). Import the
+places first, then dry-run it once:
+
+```sh
+apercura-compose run --rm --entrypoint "apercura etl:places" etl --country dk
+apercura-compose run --rm --entrypoint "apercura etl:dk" etl --dry-run
+apercura-compose run --rm --entrypoint "apercura etl:dk" etl
+```
+
+The places are GeoNames' regions (in their shape of 2027), the 98 municipalities,
+their localities and postcodes (CC BY 4.0; the first `etl:dk` imports them too).
+The scheduler reruns the import every Saturday at 06:30 UTC
+(`ETL_DK_SCHEDULE_ARGS` adds flags); exit code `1` when the list cannot be read
+([data-import.md](./data-import.md#denmark)).
+
 ## Scheduled jobs
 
 The `scheduler` service runs [`docker/crontab`](../docker/crontab) with

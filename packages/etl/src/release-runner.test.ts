@@ -216,6 +216,7 @@ describe("the checked-in release tasks", () => {
 		expect(index("247-be-places")).toBeLessThan(index("247-be-place-names"));
 		expect(index("251-hr-places")).toBeLessThan(index("251-hr-import"));
 		expect(index("273-hr-places")).toBeLessThan(index("273-hr-import"));
+		expect(index("295-dk-open-1")).toBeLessThan(index("295-dk-open-2"));
 	});
 
 	// A skip is final: a market's first import with `markets` would never run where the market
@@ -230,6 +231,8 @@ describe("the checked-in release tasks", () => {
 			["etl:places", "--country", "be"],
 			["etl:be"],
 			["etl:place-names", "--country", "be"],
+			["etl:places", "--country", "dk"],
+			["etl:dk"],
 		];
 		const older = ["FR", "AT", "PL", "NO", "FI", "LT", "EE", "IE", "SE", "LV", "CY"];
 		for (const markets of [older, []]) {
@@ -246,7 +249,14 @@ describe("the checked-in release tasks", () => {
 			const ran = calls.map((call) => call.argv);
 			for (const argv of opening) expect(ran).toContainEqual(argv);
 			const states = new Map(db.state.rows.map((row) => [row.taskId, row.status]));
-			for (const id of ["273-hr-places", "273-hr-import", "246-nl-import", "247-be-import"]) {
+			for (const id of [
+				"273-hr-places",
+				"273-hr-import",
+				"246-nl-import",
+				"247-be-import",
+				"295-dk-open-1",
+				"295-dk-open-2",
+			]) {
 				expect(states.get(id)).toBe("succeeded");
 			}
 			// The mistake kept for the record: skipped for good, and never run again.

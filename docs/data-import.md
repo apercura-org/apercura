@@ -5805,3 +5805,137 @@ Walloon home of Bastogne's former municipality, one without a point and one with
 mobile number, every Walloon record naming the made-up director `Testdirecteur
 Exemple` that no page may show; and GeoNames' real codes, names and points for one
 municipality at least in each province.
+
+## Denmark
+
+`etl:dk` builds Denmark's directory (`/dk`, in Danish) from the Danish Medicines
+Agency's list of the units that dispense prescriptions ("Liste over
+receptekspederende enheder", Lægemiddelstyrelsen), issue #295,
+[ADR 0002](./adr/0002-multi-country.md#denmark-dk). Everything above about roles,
+ownership, the outbox and `--approve` applies, and the run is Malta's: one source,
+so a list that cannot be read fails the run; this section says what differs.
+
+```sh
+bun run etl:places --country dk          # once (etl:dk does it on its first run), then yearly
+bun run etl:dk                           # weekly
+bun run etl:dk --dry-run                 # everything, then roll back
+bun run etl:dk --approve=<run_id> --source-dir <dir>   # accept a blocked run, on the files it kept
+```
+
+A Danish page is a **pharmacy or one of its branches, never a person**: the list
+names the pharmacy, never the pharmacist who holds its licence, and no register of
+health professionals is read. The national register of health-care units (SOR),
+which would bring the other places of care, has no licence yet
+([`docs/data-requests/dk-sor.md`](./data-requests/dk-sor.md)).
+
+### Sources
+
+Verified on 1 December 2026 on the agency's pages. Every credit is printed on
+every Danish page and on the data sources page (`/dk/data`), and kept in
+`denmark.registries` (`packages/core/src/country/dk.ts`).
+
+| File                                   | Distribution                                                                                                                            | Terms and credit                                                                                                                                                                                                                                                                                                                                                | Format, rows (1 December 2026)                                                      |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `lmst-apoteker.html`                   | The agency's page on pharmacies, [laegemiddelstyrelsen.dk/da/apoteker/apoteker/](https://laegemiddelstyrelsen.dk/da/apoteker/apoteker/) | Read for the list's link and its date only                                                                                                                                                                                                                                                                                                                      | HTML, 146 kB, one link "Liste over receptekspederende enheder pr. 1. oktober 2026." |
+| `lmst-receptekspederende-enheder.xlsx` | The list, `~/media/<id>.ashx` on the agency's site (the id changes with each edition)                                                   | The agency's copyright page ([Ophavsret til vores materialer](https://laegemiddelstyrelsen.dk/da/om/ophavsret-og-logo/), updated 21 August 2025): "Du må gerne anvende og citere indhold fra vores hjemmeside og publikationer m.m., hvis du udtrykkeligt angiver Lægemiddelstyrelsen som kilde." Credit: `Kilde: Lægemiddelstyrelsen`. The logo is never used. | XLSX, one sheet "Rapport 1", 544 rows, 33,363 bytes                                 |
+| `dk-geonames.txt`, `dk-postcodes.txt`  | GeoNames' `DK.zip` extract and postal codes ([download.geonames.org](https://download.geonames.org/export/))                            | CC BY 4.0. `GeoNames, geonames.org (CC BY 4.0)`                                                                                                                                                                                                                                                                                                                 | 5 regions, 99 second-level divisions, 1,159 postal codes                            |
+
+The permission is not a named licence: it lets anyone use and quote the agency's
+content when the agency is named as the source, which the import does on every page.
+Its images need the agency's prior permission and its logo may not be used: the
+import reads neither. The list holds no personal data (pharmacy numbers, names,
+addresses and roles), so no licence question arises about people.
+
+The page links one edition at a time under a media address that changes; the run
+reads the page for the link whose text starts "Liste over receptekspederende
+enheder" and dates the edition from that text (`pr. 1. oktober 2026` →
+`2026-10-01`, `stats.sources.apoteker.listDate`), which the data page prints
+beside the import's date and which never goes back. `ETL_DK_LIST_URL` names the
+list directly when the page changes its layout.
+
+### Kinds and fields
+
+The list's role (`Enhedsrolle Navn`) says what a unit is:
+
+- `Apotek` (159) and `Apotek-tillægsbevilling` (61): a pharmacy, under its own
+  licence or an additional licence (`DK_PHARMACY`, kind `folkeapotek`, "Apotek");
+- `Filial frivillig` (262), `Filial` (58), `Påbudt filial under tilskudsnedtrapning`
+  (2): a branch a pharmacy runs elsewhere under its licence, a counter people walk
+  into (`DK_PHARMACY_BRANCH`, kind `apoteksfilial`, "Apoteksfilial"), its page
+  saying whose branch it is;
+- `Internet-apotek` (2): an online-only pharmacy, with no counter: left out and
+  counted in `skipped.online`;
+- any other role: quarantined, never guessed.
+
+Both kinds share one listing, `apoteker`. Read: the numbers, the name, the street,
+the postcode, the postal district and the role; the list has nothing else (no
+phone, no point, no pharmacist). The pharmacy outlets (apoteksudsalg),
+over-the-counter outlets (håndkøbsudsalg) and collection points
+(medicinudleveringssteder) are not on the list.
+
+### Identifiers
+
+A unit's key is its pharmacy number, and its branch number after `f` (`3`,
+`3f1`), under the scheme `DK-LMST`; its page URL ends with `ap` and the key
+(`/dk/virksomhed/viborg-svane-apotek-ap3`, `…-ap3f1`), and the page prints `3`
+or `3-1`. A pharmacy missing from two editions in a row is removed (its page kept
+if claimed).
+
+### Places and precision
+
+GeoNames' Danish extract gives the regions, the 98 municipalities (second-level
+divisions, by their municipality code) and the populated places; its postal codes
+give each postcode's district, municipality and point. The regions are those of
+2027: the Capital Region and Region Zealand merge into Region Østdanmark (CPR
+code 1086) on 1 January 2027, a month after the opening, so their municipalities
+are placed in it already (`oestdanmark`), and the search finds it by the former
+names too. Christiansø, which no municipality covers, is not a place.
+
+A unit is placed in the municipality GeoNames gives its postcode, else in the one
+municipality with a locality of its town's name, else left out; it is shown at
+its postcode's point at city precision (no map pin): the list gives no
+coordinates. Denmark writes its own town (`directory.writes_own_town`, migration
+0050): a page, a listing's card and a search result print the postal district the
+list writes after the postcode (`2900 Hellerup`, `8000 Århus C`, in the list's
+spelling) where it is not the municipality's name. Postcodes are four digits,
+read as Denmark's on its pages only.
+
+### Guards
+
+- The list: quarantine within 2%; at least 300 units and 300 pharmacies and
+  branches (never approvable); an edition never older than the last one imported
+  (never approvable); at most 10% more or fewer units and 40% more or fewer bytes
+  than the last successful run (approvable).
+- Placing: at least 98% of the units placed in a municipality (approvable).
+
+### Schedule and monitoring
+
+Every Saturday at 06:30 UTC (`docker/crontab`, after Sweden's; one import at a
+time). An unchanged workbook ends the run after its download (exit 0). Exit codes:
+1 failed, 2 blocked. `ETL_DK_SCHEDULE_ARGS` adds flags.
+
+### Measured run (list of 1 October 2026, read on 1 December 2026)
+
+A dry run on the live sources, on an empty database: 544 rows, 0 quarantined, 2
+online-only pharmacies skipped, 542 units read (220 pharmacies, 322 branches),
+542 placed by their postcode (100%), none by town, none left out; 542 indexable
+pages, 102 listing pages of which 83 indexable. Places: 4 regions, 98
+municipalities, 7,276 localities and 1,154 postcodes, 7,189 other names. Release
+tasks `295-dk-open-1` (the places) and `295-dk-open-2` (the first import, after
+it) open the market on deploy, with no `markets` condition (#273).
+
+### Local development
+
+```sh
+bun run --cwd packages/etl fixtures:dk                       # regenerate the synthetic fixtures
+bun run etl:places --country dk --source-dir packages/etl/fixtures/dk
+bun run etl:dk --source-dir packages/etl/fixtures/dk --offline
+ETL_TEST_DATABASE_URL=… bun run --cwd packages/etl test     # includes test/dk-integration.test.ts
+```
+
+The fixtures (`packages/etl/fixtures/dk`) are synthetic: made-up pharmacies and
+branches in the agency's exact workbook (`København Eksempel Apotek`, numbers from
+9001, invented streets), every role the list uses and an online-only pharmacy the
+import leaves out, the agency's spelling of a district (`Århus C`, `Viby
+Jylland`); and GeoNames' real codes, names and points for ten municipalities across
+the four regions.

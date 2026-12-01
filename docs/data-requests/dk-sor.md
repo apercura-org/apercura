@@ -1,11 +1,13 @@
 # Denmark: SOR, permission to republish the health-care units of the organisation register
 
-> Not sent. Prepared 2026-11-30 for issue #248. Not legal advice. Tracking: [README](README.md).
+> Not sent. Prepared 2026-11-30 for issue #248, readdressed 2026-12-01 (#295: Denmark opened with
+> the Danish Medicines Agency's pharmacies; SOR would bring every other place of care). Not legal
+> advice. Tracking: [README](README.md).
 > Have a native speaker proofread the Danish text before sending.
 
 | Item              | Value                                                                                                                                                                                   |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Recipient         | The SOR team, Sundhedsdatastyrelsen, Ørestads Boulevard 5, 2300 København S (VERIFIED on the agency's contact page); from 1 December 2026 the publisher is Digital Sundhed Danmark      |
+| Recipient         | The SOR team, Digital Sundhed Danmark (Sundhedsdatastyrelsen until 30 November 2026), Ørestads Boulevard 5, 2300 København S; check the address on the day of sending                   |
 | Channel           | Email to `sorpost@sundhedsdata.dk` (VERIFIED: the address sor-filer.sundhedsdata.dk gives for the SOR team); the agency's general address is `kontakt@sundhedsdata.dk`                  |
 | Legal basis       | None needed if the files are already open: a request for written permission and the licence; in the alternative, the Danish act on the re-use of public sector information (UNVERIFIED) |
 | Response deadline | None verified in Danish law; the Directive's fallback is 20 working days (Directive (EU) 2019/1024, art. 4(2)); the letter asks for one month                                           |
@@ -14,6 +16,11 @@
 
 ## Before sending
 
+- **CSV phase-out.** The agency says its current CSV file sets will be phased out ("De nuværende
+  CSV-filsæt vil blive udfaset") as it joins Digital Sundhed Danmark, at a date not set. The letter
+  asks which distribution replaces them, and whether the permission covers it.
+- **Mailbox.** Check that `sorpost@sundhedsdata.dk` still answers after the merger; if it bounces,
+  write to the general address Digital Sundhed Danmark gives for SOR.
 - **Publisher change.** Sundhedsdatastyrelsen becomes **Digital Sundhed Danmark on 1 December
   2026**. Check on the day which name, domain and SOR address are current: the `sundhedsdata.dk`
   addresses may move, and the permission must name the body that holds the register when it is
@@ -38,7 +45,7 @@
 **Emne: Tilladelse til at genudgive SOR (Sundhedsvæsenets Organisationsregister) i en gratis,
 offentlig oversigt over sundhedstilbud**
 
-Sundhedsdatastyrelsen / Digital Sundhed Danmark, SOR-teamet
+Digital Sundhed Danmark, SOR-teamet
 Ørestads Boulevard 5, 2300 København S
 
 Kære SOR-team
@@ -66,7 +73,9 @@ praksis, der bærer lægens navn), og ingen andre felter.
    informationer finder anvendelse;
 2. hvilken kreditering I ønsker. Hver side ville angive "Kilde: Sundhedsvæsenets
    Organisationsregister (SOR), Digital Sundhed Danmark" og datoen for udtrækket, medmindre I
-   ønsker en anden formulering.
+   ønsker en anden formulering;
+3. hvilken udgivelse der afløser de nuværende CSV-filsæt, når de udfases, og om tilladelsen også
+   gælder den.
 
 Vi opdaterer data mindst ugentligt, så nedlagte enheder hurtigt forsvinder.
 
@@ -88,7 +97,7 @@ Med venlig hilsen
 **Subject: Permission to republish SOR (Sundhedsvæsenets Organisationsregister) on a free public
 directory of health services**
 
-Sundhedsdatastyrelsen / Digital Sundhed Danmark, the SOR team
+Digital Sundhed Danmark, the SOR team
 Ørestads Boulevard 5, 2300 København S
 
 Dear SOR team,
@@ -115,7 +124,9 @@ after its doctor), and no other field.
    (CC BY 4.0), or whether the Danish act on the re-use of public sector information applies;
 2. which attribution you want. Every page would credit "Source: Sundhedsvæsenets
    Organisationsregister (SOR), Digital Sundhed Danmark" with the extraction date, unless you
-   prefer other wording.
+   prefer other wording;
+3. which distribution will replace the current CSV file sets when they are phased out, and
+   whether the permission covers it too.
 
 We would refresh the data at least weekly, so that closed units disappear promptly.
 

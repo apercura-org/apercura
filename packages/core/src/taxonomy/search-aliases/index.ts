@@ -4,6 +4,7 @@ import { CH_SEARCH_ALIASES } from "./ch";
 import { CY_SEARCH_ALIASES } from "./cy";
 import { CZ_SEARCH_ALIASES } from "./cz";
 import { DE_SEARCH_ALIASES } from "./de";
+import { DK_SEARCH_ALIASES } from "./dk";
 import { EE_SEARCH_ALIASES } from "./ee";
 import { ES_SEARCH_ALIASES } from "./es";
 import { FI_SEARCH_ALIASES } from "./fi";
@@ -30,6 +31,7 @@ export {
 	CY_SEARCH_ALIASES,
 	CZ_SEARCH_ALIASES,
 	DE_SEARCH_ALIASES,
+	DK_SEARCH_ALIASES,
 	EE_SEARCH_ALIASES,
 	ES_SEARCH_ALIASES,
 	FI_SEARCH_ALIASES,
@@ -72,7 +74,8 @@ export const SEARCH_ALIASES: Readonly<
 		| "SE"
 		| "MT"
 		| "NL"
-		| "BE",
+		| "BE"
+		| "DK",
 		SearchAliasTable
 	>
 > = {
@@ -97,5 +100,6 @@ export const SEARCH_ALIASES: Readonly<
 	SE: SE_SEARCH_ALIASES,
 	MT: MT_SEARCH_ALIASES,
 	NL: NL_SEARCH_ALIASES,
+	DK: DK_SEARCH_ALIASES,
 	BE: BE_SEARCH_ALIASES,
 };

@@ -12,7 +12,10 @@ import {
 	cyUrlKey,
 	DE_ID_SCHEMES,
 	type DeIdScheme,
+	DK_ID_SCHEMES,
+	type DkIdScheme,
 	deUrlKey,
+	dkDisplayId,
 	EE_ID_SCHEMES,
 	type EeIdScheme,
 	eeLicenceNumber,
@@ -47,6 +50,7 @@ import {
 	parseCyFacilitySegment,
 	parseCzFacilitySegment,
 	parseDeFacilitySegment,
+	parseDkFacilitySegment,
 	parseEeFacilitySegment,
 	parseEsCentreSegment,
 	parseFiFacilitySegment,
@@ -183,6 +187,10 @@ export function parsePractitionerKey(locale: Locale, segment: string): Practitio
 		const parsed = parseBeFacilitySegment(segment);
 		return parsed ? { country, ...parsed } : null;
 	}
+	if (country === "DK") {
+		const parsed = parseDkFacilitySegment(segment);
+		return parsed ? { country, ...parsed } : null;
+	}
 	if (country === "GB") {
 		const parsed = parseGbPracticeSegment(segment);
 		return parsed ? { country, ...parsed } : null;
@@ -292,6 +300,9 @@ export const NL_SEGMENT_MARKER = "nl.";
 /** The marker of a Belgian page's segment outside a locale (`be.{slug}`). */
 export const BE_SEGMENT_MARKER = "be.";
 
+/** The marker of a Danish page's segment outside a locale (`dk.{slug}`). */
+export const DK_SEGMENT_MARKER = "dk.";
+
 /** The marker of each market whose segments are marked outside a locale. */
 const SEGMENT_MARKERS: Readonly<Partial<Record<MarketCountry, string>>> = {
 	GB: GB_SEGMENT_MARKER,
@@ -312,6 +323,7 @@ const SEGMENT_MARKERS: Readonly<Partial<Record<MarketCountry, string>>> = {
 	MT: MT_SEGMENT_MARKER,
 	NL: NL_SEGMENT_MARKER,
 	BE: BE_SEGMENT_MARKER,
+	DK: DK_SEGMENT_MARKER,
 };
 
 /**
@@ -373,7 +385,8 @@ export function parseAnyPractitionerKey(segment: string): PractitionerKey | null
  * registers print them; in Malta the pharmacy's licence number as the Medicines Authority writes
  * it (`DL 001`); in the Netherlands the key of the page URL (`a990000000001`, `z990101`), since a
  * bare establishment or location number names neither list; in Belgium the key of the page URL
- * (`v99910`, `w162063901`), for the same reason.
+ * (`v99910`, `w162063901`), for the same reason; in Denmark the pharmacy's number in the Medicines
+ * Agency's list, a branch's after its pharmacy's (`3`, `3-1`).
  */
 export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">): string {
 	// A Croatian pharmacy's or hospital's key is derived, not a number its list prints: its URL key.
@@ -393,6 +406,7 @@ export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">)
 	if (BE_ID_SCHEMES[key.idScheme as BeIdScheme]) {
 		return beUrlKey(key.idScheme as BeIdScheme, key.nationalId);
 	}
+	if (DK_ID_SCHEMES[key.idScheme as DkIdScheme]) return dkDisplayId(key.nationalId);
 	if (EE_ID_SCHEMES[key.idScheme as EeIdScheme]) {
 		return eeUrlKey(key.idScheme as EeIdScheme, key.nationalId);
 	}

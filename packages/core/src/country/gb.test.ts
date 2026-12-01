@@ -150,6 +150,7 @@ describe("the United Kingdom adapter", () => {
 			"HR",
 			"NL",
 			"BE",
+			"DK",
 		]);
 	});
 });

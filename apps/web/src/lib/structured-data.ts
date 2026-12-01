@@ -406,6 +406,8 @@ const MEDICAL_SPECIALTIES: Record<string, readonly MedicalSpecialty[]> = {
 	// Sweden's facilities (Swedish listing slugs).
 	apoteken: ["https://schema.org/PharmacySpecialty"],
 	vardcentraler: ["https://schema.org/PrimaryCare"],
+	// Denmark's pharmacies and their branches (the Danish listing slug).
+	apoteker: ["https://schema.org/PharmacySpecialty"],
 };
 
 /**
@@ -632,7 +634,8 @@ const DOCTOR_PROFESSIONS = new Set(["10", "ARZT"]);
  * (`MedicalOrganization`: its care is mostly given at the patient's home).
  * Ireland's the same way: a pharmacy is a `Pharmacy`, a hospital a `Hospital`, an HSE health
  * centre a `MedicalClinic`, a nursing home a `MedicalOrganization` (schema.org has no type of its
- * own for one). A Swedish pharmacy is a `Pharmacy`, a health centre a `MedicalClinic`. A Croatian
+ * own for one). A Swedish pharmacy is a `Pharmacy`, a health centre a `MedicalClinic`; a Danish pharmacy and its
+ * branch are each a `Pharmacy`. A Croatian
  * institution of HZZO's lists is a `MedicalClinic` (a polyclinic, a specialist's practice, a health
  * centre, a laboratory), except a public health institute and the home physiotherapy and home
  * nursing providers, whose care is given at the patient's home (`MedicalOrganization`).
@@ -732,6 +735,8 @@ const PRACTICE_TYPES: Readonly<Record<string, PracticeType>> = {
 	HR_PHARMACY: "Pharmacy",
 	HR_PHARMACY_DEPOT: "Pharmacy",
 	HR_HOSPITAL: "Hospital",
+	DK_PHARMACY: "Pharmacy",
+	DK_PHARMACY_BRANCH: "Pharmacy",
 };
 
 /** The schema.org type of a market of practices' page subject (`PRACTICE_TYPES`), if any. */

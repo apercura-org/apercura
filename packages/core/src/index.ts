@@ -29,6 +29,7 @@ export {
 } from "./phone-cy";
 export { CZ_POSTCODE, formatPhoneCz, normalizeCzPostcode, toE164Cz } from "./phone-cz";
 export { DE_POSTCODE, formatPhoneDe, normalizeDePostcode, toE164De } from "./phone-de";
+export { DK_POSTCODE, formatPhoneDk, normalizeDkPostcode, toE164Dk } from "./phone-dk";
 export { EE_POSTCODE, formatPhoneEe, normalizeEePostcode, toE164Ee } from "./phone-ee";
 export { ES_POSTCODE, formatPhoneEs, normalizeEsPostcode, toE164Es } from "./phone-es";
 export { FI_POSTCODE, formatPhoneFi, normalizeFiPostcode, toE164Fi } from "./phone-fi";
@@ -55,6 +56,7 @@ export * from "./profile";
 export { isValidRpps } from "./rpps";
 export {
 	slugify,
+	slugifyDa,
 	slugifyDe,
 	slugifyEl,
 	slugifyNo,
@@ -94,9 +96,18 @@ export {
 	type DeFacilityKey,
 	type DeFacilitySegment,
 	type DeIdScheme,
+	DK_ID_SCHEMES,
+	type DkFacilityKey,
+	type DkFacilitySegment,
+	type DkIdScheme,
 	deFacilitySlug,
 	departmentSlug,
 	deUrlKey,
+	dkDisplayId,
+	dkFacilitySlug,
+	dkPharmacyKey,
+	dkPharmacyNumberOf,
+	dkUrlKey,
 	EE_ID_SCHEMES,
 	type EeFacilityKey,
 	type EeFacilitySegment,
@@ -149,6 +160,7 @@ export {
 	isValidCySourceId,
 	isValidCzSourceId,
 	isValidDeSourceId,
+	isValidDkSourceId,
 	isValidEeSourceId,
 	isValidEsSourceId,
 	isValidFiSourceId,
@@ -213,6 +225,8 @@ export {
 	parseCzFacilitySegment,
 	parseDeFacilitySegment,
 	parseDeKey,
+	parseDkFacilitySegment,
+	parseDkKey,
 	parseEeFacilitySegment,
 	parseEeKey,
 	parseEsCentreSegment,

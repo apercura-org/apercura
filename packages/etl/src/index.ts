@@ -21,6 +21,7 @@ export const COMMANDS = [
 	"etl:hr",
 	"etl:nl",
 	"etl:be",
+	"etl:dk",
 	"etl:places",
 	"etl:place-names",
 	"etl:outbox",
@@ -123,7 +124,11 @@ Commands:
                 CC BY 4.0; a home's site at its own address merged into its page; directors'
                 and representatives' names never read), at the lists' points, placed in
                 GeoNames' municipalities, rebuild read models.
-  etl:places    Import regions, departments, communes and arrondissements
+  etl:dk        Import Danish pharmacies and their branches from the Medicines Agency's
+                list of the units that dispense prescriptions (Lægemiddelstyrelsen, "Kilde:
+                Lægemiddelstyrelsen"; online-only pharmacies left out), placed by their
+                postcode in GeoNames' municipalities, rebuild read models.
+  etl:places   Import regions, departments, communes and arrondissements
                 (geo.api.gouv.fr), or with --country at the Austrian
                 Bundesländer and Gemeinden (Statistik Austria), or with --country gb
                 the UK regions, local authorities (ONS) and towns (OS Open Names,
@@ -162,7 +167,9 @@ Commands:
                 municipalities (CBS's Gebieden in Nederland, CC BY 4.0; their centres from
                 PDOK's location server, CC0 1.0), or with --country be the Belgian
                 provinces, municipalities (NIS codes), localities and postcodes (GeoNames,
-                CC BY 4.0). Run once, then yearly.
+                CC BY 4.0), or with --country dk the Danish regions (as of 2027),
+                municipalities, localities and postcodes (GeoNames, CC BY 4.0). Run once,
+                then yearly.
   etl:place-names
                 Import the other names of a market's places from GeoNames (CC BY 4.0):
                 the localities inside its municipalities (Visby, Mölnlycke, Ivalo,
@@ -349,6 +356,15 @@ Flags (etl:be):
                           Belgium has no places yet, be-geonames.txt, be-postcodes.txt and
                           be-places-state.json.
 
+Flags (etl:dk):
+  --dry-run, --approve=<run_id>, --force, --source-dir <path>, --offline, --work-dir <path>
+                          As for etl:fr. One source: when the agency's page or its list
+                          cannot be read, the run fails (exit code 1). --source-dir reads
+                          lmst-apoteker.html (the page, which dates the list) and
+                          lmst-receptekspederende-enheder.xlsx (and, when Denmark has no
+                          places yet, dk-geonames.txt, dk-postcodes.txt and
+                          dk-places-state.json).
+
 Environment:
   DATABASE_URL_ETL (or DATABASE_URL), ETL_PROFESSIONS, ETL_ANS_URLS, ETL_AMELI_URL,
   ETL_FINESS_DATASET_URL, ETL_GEO_API_URL, ETL_GEOCODER_URL, ETL_SOURCE_DIR, ETL_WORK_DIR,
@@ -390,6 +406,8 @@ Environment:
   ETL_NL_PDOK_URL, ETL_NL_PLACES_TABLE, ETL_NL_SOURCE_DIR,
   ETL_BE_SOURCES, ETL_BE_VLAANDEREN_URL, ETL_BE_WALLONIE_URL, ETL_BE_GEONAMES_URL,
   ETL_BE_POSTCODES_URL, ETL_BE_SOURCE_DIR,
+  ETL_DK_PAGE_URL, ETL_DK_LIST_URL, ETL_DK_GEONAMES_URL, ETL_DK_POSTCODES_URL,
+  ETL_DK_SOURCE_DIR,
   APP_URL and REVALIDATE_SECRET (cache revalidation).`;
 
 export {
@@ -401,6 +419,7 @@ export {
 	buildCyOptions,
 	buildCzOptions,
 	buildDeOptions,
+	buildDkOptions,
 	buildEeOptions,
 	buildEsOptions,
 	buildFiOptions,
@@ -421,6 +440,7 @@ export {
 	type CyOptions,
 	type CzOptions,
 	type DeOptions,
+	type DkOptions,
 	type EeOptions,
 	type EsOptions,
 	type FiOptions,
@@ -445,6 +465,7 @@ export { type ChRunOutcome, runCh } from "./run-ch";
 export { type CyRunOutcome, runCy } from "./run-cy";
 export { type CzRunOutcome, runCz } from "./run-cz";
 export { type DeRunOutcome, runDe } from "./run-de";
+export { type DkRunOutcome, runDk } from "./run-dk";
 export { type EeRunOutcome, runEe } from "./run-ee";
 export { type EsRunOutcome, runEs } from "./run-es";
 export { type FiRunOutcome, runFi } from "./run-fi";

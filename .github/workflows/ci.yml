@@ -189,6 +189,10 @@ jobs:
         run: |
           bun run etl:places --country be --source-dir packages/etl/fixtures/be
           bun run etl:be --source-dir packages/etl/fixtures/be --offline
+      - name: Import the synthetic Danish fixtures (places, then the list)
+        run: |
+          bun run etl:places --country dk --source-dir packages/etl/fixtures/dk
+          bun run etl:dk --source-dir packages/etl/fixtures/dk --offline
       # After every market's places: the other names the search finds them by (#221).
       - name: Import the synthetic other names of places (GeoNames)
         run: bun run etl:place-names --country se,fi,ee,lv,lt,cy,nl,be,no --source-dir packages/etl/fixtures/geonames
@@ -448,6 +452,10 @@ jobs:
         run: |
           bun run etl:places --country be --source-dir packages/etl/fixtures/be
           bun run etl:be --source-dir packages/etl/fixtures/be --offline --dry-run
+      - name: Dry-run the Danish import on the fixtures
+        run: |
+          bun run etl:places --country dk --source-dir packages/etl/fixtures/dk
+          bun run etl:dk --source-dir packages/etl/fixtures/dk --offline --dry-run
       - name: Import the other names of the Swedish places (GeoNames fixtures)
         run: bun run etl:place-names --country se --source-dir packages/etl/fixtures/geonames
       - name: Integration test (import twice, guards, removals, suppressions)

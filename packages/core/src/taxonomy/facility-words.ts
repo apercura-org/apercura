@@ -272,6 +272,18 @@ export const FACILITY_KIND_WORDS: Readonly<Record<SearchAliasLanguage, readonly 
 		"cgg",
 		"thuisverpleging",
 	],
+	da: [
+		"apotek",
+		"apoteket",
+		"apoteksfilial",
+		"filial",
+		"hospital",
+		"sygehus",
+		"klinik",
+		"laegehus",
+		"sundhedshus",
+		"center",
+	],
 };
 
 /**

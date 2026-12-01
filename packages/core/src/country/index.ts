@@ -4,6 +4,7 @@ import { switzerland } from "./ch";
 import { cyprus } from "./cy";
 import { czechia } from "./cz";
 import { germany } from "./de";
+import { denmark } from "./dk";
 import { estonia } from "./ee";
 import { spain } from "./es";
 import { finland } from "./fi";
@@ -60,6 +61,16 @@ export {
 	DESTATIS_YEAR,
 	germany,
 } from "./de";
+export {
+	DK_COPYRIGHT_PAGE,
+	DK_MUNICIPALITIES,
+	DK_PERMISSION,
+	DK_PHARMACIES_PAGE,
+	DK_REGIONS,
+	DK_SCHEME_IDS,
+	denmark,
+	dkRegionOfGeonames,
+} from "./dk";
 export { EE_COUNTIES, EE_PLACES_DATE, EE_SCHEME_IDS, estonia } from "./ee";
 export { ES_COMMUNITIES, ES_PROVINCE_COMMUNITIES, spain } from "./es";
 export { FI_COUNTIES, FI_PLACES_YEAR, FI_SCHEME_IDS, finland, HELSINKI_CODE } from "./fi";
@@ -142,7 +153,7 @@ export * from "./types";
 
 /**
  * Adapters of the markets the code supports: France, Austria, the United Kingdom, Czechia, Spain,
- * Italy, Germany, Switzerland, Poland, Estonia, Ireland, Norway, Finland, Lithuania, Slovenia, Latvia, Sweden, Malta, Croatia, the Netherlands and Belgium.
+ * Italy, Germany, Switzerland, Poland, Estonia, Ireland, Norway, Finland, Lithuania, Slovenia, Latvia, Sweden, Malta, Croatia, the Netherlands, Belgium and Denmark.
  */
 export const COUNTRY_ADAPTERS: Readonly<Partial<Record<CountryCode, CountryAdapter>>> = {
 	FR: france,
@@ -167,6 +178,7 @@ export const COUNTRY_ADAPTERS: Readonly<Partial<Record<CountryCode, CountryAdapt
 	HR: croatia,
 	NL: netherlands,
 	BE: belgium,
+	DK: denmark,
 };
 
 /** The adapter of a market, or an error naming a country the code does not support yet. */
@@ -176,7 +188,7 @@ export function countryAdapter(code: string): CountryAdapter {
 	return adapter;
 }
 
-/** The adapter whose pages live under a path segment (`fr`, `at`, `gb`, `cz`, `es`, `it`, `de`, `ch`, `pl`, `ee`, `no`, `ie`, `lt`, `si`, `cy`, `lv`, `se`, `mt`, `hr`, `nl`, `be`), or undefined. */
+/** The adapter whose pages live under a path segment (`fr`, `at`, `gb`, `cz`, `es`, `it`, `de`, `ch`, `pl`, `ee`, `no`, `ie`, `lt`, `si`, `cy`, `lv`, `se`, `mt`, `hr`, `nl`, `be`, `dk`), or undefined. */
 export function adapterOfSegment(segment: string): CountryAdapter | undefined {
 	return Object.values(COUNTRY_ADAPTERS).find((adapter) => adapter?.segment === segment);
 }

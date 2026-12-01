@@ -253,6 +253,19 @@ page. A Walloon home's site merged into its home's page answers 308 there
 (`practitioners.merged_into_id`). The provinces and the Brussels-Capital
 Region are departments, the municipalities communes. A postcode is read as `9000` or `B-9000` on Belgium's pages only.
 
+Denmark (#295) is the locale `da-DK` under `/dk` (the English catalog with the
+Danish texts on top, `messages/da.json`), with the English route segments in
+Danish, the Danish letters spelled out (`DANISH_SEGMENTS`): a pharmacy's or a
+branch's page under `/dk/virksomhed/…` (its URL ending with `ap` and its numbers,
+`…-ap3`, `…-ap3f1`), the directory under `/dk/oversigt`, the search under
+`/dk/soeg`, and the legal pages under `/dk/juridisk-information`, `/dk/privatliv`,
+`/dk/vilkaar`, `/dk/tilgaengelighed` and `/dk/data`. Its one listing is
+`apoteker` (`/dk/apoteker/midtjylland/viborg`): the regions of 2027 are
+departments (`nordjylland`, `midtjylland`, `syddanmark`, `oestdanmark`), the 98
+municipalities communes. A page prints the postal district its address writes
+(`2900 Hellerup`) where it is not the municipality's name. A postcode is read as
+`8800` or `DK-8800` on Denmark's pages only.
+
 Each segment follows the locale's prefix: `/fr/annuaire`, `/fr-de/verzeichnis`.
 
 Only French pages are indexed in v1 (`INDEXABLE_LOCALES`): pages in the other
@@ -535,7 +548,9 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   sources (December 2026): Latvia 803 of 1,174 pages, its 293 GP practices
   without any; Estonia 468 of 1,984 (pharmacies only); Czechia 15,244 of
   33,193 (594 of 2,528 pharmacies, the others printing a chain's head office);
-  Slovenia, Croatia and Lithuania none, their lists having no phone column.
+  Slovenia, Croatia and Lithuania none, their lists having no phone column; Denmark none of
+  542 pages (#295), the Medicines Agency's list having no phone column either, so its home
+  points to the address and the way there.
   France's Ameli phones count as the pages show them.
 - One JSON-LD `@graph` per page (`src/lib/structured-data.ts`, typed with
   `schema-dts`), with `@id`s made of the canonical URL and a fragment:

@@ -56,7 +56,8 @@ type Expected = {
 		| "hr-HR"
 		| "nl-NL"
 		| "nl-BE"
-		| "fr-BE";
+		| "fr-BE"
+		| "da-DK";
 	/** The homes (`/fr` and the international `/`) print hreflang `fr-FR` and `x-default`. */
 	hreflang?: true;
 	/**
@@ -504,6 +505,33 @@ const PAGES: Expected[] = [
 		types: ["WebPage", "BreadcrumbList", "Hospital"],
 		lang: "nl-NL",
 	},
+	// Denmark, indexed in Danish: its home in the homes' cluster, a municipality's listing, a
+	// pharmacy and a branch.
+	{
+		path: "/dk",
+		robots: "index, follow",
+		types: ["WebPage", "WebSite", "Organization"],
+		lang: "da-DK",
+		hreflang: true,
+	},
+	{
+		path: "/dk/apoteker/oestdanmark/koebenhavn",
+		robots: "index, follow",
+		types: ["CollectionPage", "BreadcrumbList", "ItemList"],
+		lang: "da-DK",
+	},
+	{
+		path: "/dk/virksomhed/koebenhavn-eksempel-apotek-ap9001",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "Pharmacy"],
+		lang: "da-DK",
+	},
+	{
+		path: "/dk/virksomhed/frederiksberg-svane-eksempel-apotek-filial-ap9002f1",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "Pharmacy"],
+		lang: "da-DK",
+	},
 	// Belgium, indexed in Dutch and in French: its homes in the homes' cluster, a municipality's
 	// listing, a Flemish care home and a Walloon one.
 	{
@@ -743,6 +771,7 @@ const OG_LOCALES = {
 	"nl-NL": "nl_NL",
 	"nl-BE": "nl_BE",
 	"fr-BE": "fr_BE",
+	"da-DK": "da_DK",
 } as const;
 
 const FORBIDDEN_KEYS = ["aggregateRating", "review", "reviews", "ratingValue"];
@@ -858,7 +887,7 @@ for (const expected of PAGES) {
 			}));
 		if (expected.hreflang) {
 			// The homes of the open markets (Switzerland's three) and the international one.
-			expect(alternates).toHaveLength(26);
+			expect(alternates).toHaveLength(27);
 			expect(alternates).toEqual(
 				expect.arrayContaining([
 					{ rel: "alternate", hreflang: "fr-FR", href: `${origin}/fr` },
@@ -886,13 +915,14 @@ for (const expected of PAGES) {
 					{ rel: "alternate", hreflang: "nl-NL", href: `${origin}/nl` },
 					{ rel: "alternate", hreflang: "nl-BE", href: `${origin}/be` },
 					{ rel: "alternate", hreflang: "fr-BE", href: `${origin}/be-fr` },
+					{ rel: "alternate", hreflang: "da-DK", href: `${origin}/dk` },
 					{ rel: "alternate", hreflang: "x-default", href: origin },
 				]),
 			);
 		} else if (expected.everyMarket) {
 			// The same page under every open market's segment (Switzerland's three), its own URL
 			// included, and no x-default: the page has no international version.
-			expect(alternates).toHaveLength(25);
+			expect(alternates).toHaveLength(26);
 			expect(alternates).toContainEqual({
 				rel: "alternate",
 				hreflang: expected.lang ?? "fr-FR",
@@ -911,6 +941,7 @@ for (const expected of PAGES) {
 				"/nl/",
 				"/be/",
 				"/be-fr/",
+				"/dk/",
 			]) {
 				expect(alternates.some((link) => link.href?.startsWith(`${origin}${prefix}`))).toBe(true);
 			}
@@ -965,7 +996,7 @@ for (const expected of PAGES) {
 		const images = page.meta("og:image");
 		expect(images[0]).toMatch(
 			new RegExp(
-				`^${origin}/og/(?:(?:praticien|etablissement)/(?:(?:gb|cz|es|it|de|ch|pl|fi|lt|lv|mt|nl|be|[a-z]{2}-[a-z]{2})\\.)?[a-z0-9-]+|(?:[a-z]{2}(?:-[a-z]{2})?\\.)?[a-z-]+)\\.png$`,
+				`^${origin}/og/(?:(?:praticien|etablissement)/(?:(?:gb|cz|es|it|de|ch|pl|fi|lt|lv|mt|nl|be|dk|[a-z]{2}-[a-z]{2})\\.)?[a-z0-9-]+|(?:[a-z]{2}(?:-[a-z]{2})?\\.)?[a-z-]+)\\.png$`,
 			),
 		);
 		// The generic image, last, is printed in the page's language (e2e/og-images.spec.ts).
@@ -1045,7 +1076,9 @@ for (const expected of PAGES) {
 																							? "NL"
 																							: expected.path.startsWith("/be")
 																								? "BE"
-																								: "FR",
+																								: expected.path.startsWith("/dk")
+																									? "DK"
+																									: "FR",
 			);
 			expect(address?.addressLocality ?? address?.postalCode, node["@id"]).toBeTruthy();
 		}
@@ -1103,7 +1136,9 @@ for (const expected of PAGES) {
 																												? `${origin}/be`
 																												: lang === "fr-BE"
 																													? `${origin}/be-fr`
-																													: `${origin}/fr-${lang}`;
+																													: lang === "da-DK"
+																														? `${origin}/dk`
+																														: `${origin}/fr-${lang}`;
 			expect(items[0]?.item).toBe(home);
 			items.forEach((item, index) => {
 				expect(item.position).toBe(index + 1);
