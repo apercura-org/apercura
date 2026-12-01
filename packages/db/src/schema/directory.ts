@@ -503,14 +503,14 @@ export const etlRuns = directory.table(
 );
 
 /**
- * One row per attempt of a release task (`packages/etl/src/release-tasks.ts`): the one-off data
+ * One row per attempt of a release task (`packages/etl/src/release-tasks/`): the one-off data
  * operations a deploy needs, run by `etl:release-tasks` from the scheduler.
  */
 export const releaseTaskRuns = directory.table(
 	"release_task_runs",
 	{
 		id: integer().primaryKey().generatedAlwaysAsIdentity(),
-		/** The task's stable id in `RELEASE_TASKS`. */
+		/** The task's stable id (`RELEASE_TASKS`, one file per task). */
 		taskId: text().notNull(),
 		attempt: integer().notNull(),
 		/** running, succeeded, failed, blocked, skipped, interrupted. */

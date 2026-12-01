@@ -11,7 +11,7 @@
 # walk is over. Off with WARM_CACHE=false. Its advisory lock keeps one run at a time.
 2-59/5 * * * * apercura jobs:tick warm
 
-# Release tasks (packages/etl/src/release-tasks.ts): the one-off data operations a deploy needs
+# Release tasks (packages/etl/src/release-tasks/): the one-off data operations a deploy needs
 # (a forced re-import, a market's first import), each run once, in order, soon after the deploy
 # that ships it. Nothing pending: one query and done, so every 15 minutes costs nothing. Pending
 # tasks run under the imports' advisory lock (a scheduled import that starts meanwhile exits as
