@@ -586,6 +586,8 @@ export const CH_ID_SCHEMES = {
 	"CH-BS-PH": { prefix: "bse", pattern: /^[1-9]\d{8}$/ },
 	/** Canton of Zürich, nursing homes: the home's id (eight hexadecimal digits), as a number. */
 	"CH-ZH-PH": { prefix: "zhe", pattern: /^[1-9]\d{0,9}$/ },
+	/** City of Zürich, the city's own care homes (Gesundheitszentren für das Alter): derived. */
+	"CH-ZH-GFA": { prefix: "zhg", pattern: /^[1-9]\d{8}$/ },
 	/** Republic and Canton of Jura, care institutions not in the FOPH's figures: derived. */
 	"CH-JU": { prefix: "ju", pattern: /^[1-9]\d{8}$/ },
 } as const;

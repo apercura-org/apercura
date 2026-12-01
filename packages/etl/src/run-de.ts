@@ -19,7 +19,9 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { DESTATIS_REPORTING_YEAR } from "@apercura/core/country";
 import { DE_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
+import { Closures, closuresDigest, logClosures, removeAtOnce } from "./closures";
 import type { DeOptions } from "./config";
 import {
 	checkBreakers,
@@ -80,6 +82,8 @@ type SourceStats = {
 	quarantined: number;
 	bytes: number;
 	edition: number | null;
+	/** The edition is newer than the day the pages print (`DESTATIS_REPORTING_YEAR`). */
+	editionAhead?: boolean;
 	skipped: Record<string, number>;
 	counters: ParseResult["counters"];
 };
@@ -87,6 +91,8 @@ type SourceStats = {
 type PreviousDeRun = {
 	id: number;
 	files: Record<string, { sha256: string; bytes: number }> | null;
+	/** The version of the closures it applied (`stats.closures.digest`), null before #287. */
+	closures: string | null;
 };
 
 /** The files a set of sources reads (the directory's workbook once for both of its sheets). */
@@ -262,12 +268,16 @@ async function runLocked(
 		if (files.length === 0) return await finish("failed", "no German source could be fetched");
 
 		const previous = await previousDeRun(sql);
+		// The closures in force are part of what a run reads: a new entry, or one whose day has
+		// come, runs the import on unchanged files.
+		const closuresVersion = closuresDigest(options.closures, options.today);
 		if (
 			previous?.files &&
 			!options.force &&
 			!options.dryRun &&
 			options.approveRunId === null &&
 			Object.keys(sourceErrors).length === 0 &&
+			previous.closures === closuresVersion &&
 			files.length === Object.keys(previous.files).length &&
 			files.every((file) => previous.files?.[file.key]?.sha256 === file.sha256)
 		) {
@@ -280,7 +290,7 @@ async function runLocked(
 			});
 			return await finish("skipped");
 		}
-		const approved = await checkDeApproval(sql, options.approveRunId, files);
+		const approved = await checkDeApproval(sql, options.approveRunId, files, closuresVersion);
 
 		// 2. Places (once, or with `etl:places --country de`).
 		const [{ places } = { places: 0 }] = await sql<{ places: number }[]>`
@@ -303,6 +313,7 @@ async function runLocked(
 		const sourceStats: Record<string, SourceStats> = {};
 		const quarantineSamples: { source: string; lineNo: number; reason: string }[] = [];
 		const suppressedLines: Record<string, SuppressedLinesSummary[string] | null> = {};
+		const closures = new Closures(options.closures, options.today);
 		await timer.run("parse sources", async () => {
 			for (const source of options.sources) {
 				if (sourceErrors[source]) continue;
@@ -363,7 +374,18 @@ async function runLocked(
 					log(`${source}: left out of this run (${sourceErrors[source]})`);
 					continue;
 				}
-				results.push(result);
+				// Closed since the source's reporting day: dropped like a suppression, after the
+				// guards, which compare what the source holds.
+				if (result.edition !== null && result.edition > DESTATIS_REPORTING_YEAR) {
+					current.editionAhead = true;
+					log(
+						`${source}: edition ${result.edition} is newer than the pages' date (${DESTATIS_REPORTING_YEAR}): raise DESTATIS_REPORTING_YEAR and review the closures`,
+					);
+				}
+				results.push({
+					...result,
+					rows: closures.partition(DE_SOURCES[source].scheme, result.rows),
+				});
 				log(
 					`${source}: ${result.lines} lines, ${rowCount} facilities${result.edition ? ` (edition ${result.edition})` : ""}, ${current.quarantined} quarantined, ${result.counters.sharedPhones} shared numbers left out`,
 				);
@@ -372,6 +394,7 @@ async function runLocked(
 		stats.sources = sourceStats;
 		stats.quarantine = { samples: quarantineSamples };
 		stats.suppressedLines = suppressedLines;
+		stats.closures = logClosures(closures.report(), log);
 		if (results.length === 0) return await finish("failed", "no German source passed its checks");
 		const fileVerdict = verdict(
 			guards.filter((check) =>
@@ -420,6 +443,8 @@ async function runLocked(
 			merge.qualifications = await timer.run("merge qualifications", () =>
 				mergeDeQualifications(tx),
 			);
+			// The closed first: they are removed as closed, not counted absent.
+			merge.closed = await removeAtOnce(tx, "DE", closures.keys());
 			merge.absences = await markDeMissing(tx, loaded);
 			merge.suppressions = await applySuppressions(tx, runId);
 			// Statistics for what this transaction wrote, which autovacuum cannot see (#90).
@@ -519,12 +544,14 @@ async function runLocked(
  */
 async function previousDeRun(sql: Sql): Promise<PreviousDeRun | null> {
 	const [row] = await sql<(PreviousDeRun & { partial: boolean })[]>`
-		SELECT id, files, stats ? 'sourceErrors' AS partial FROM directory.etl_runs
+		SELECT id, files, stats -> 'closures' ->> 'digest' AS closures,
+			stats ? 'sourceErrors' AS partial
+		FROM directory.etl_runs
 		WHERE source = 'de' AND status = 'succeeded' AND stats ? 'sources'
 		ORDER BY id DESC
 		LIMIT 1
 	`;
-	return row && !row.partial ? { id: row.id, files: row.files } : null;
+	return row && !row.partial ? { id: row.id, files: row.files, closures: row.closures } : null;
 }
 
 /** A source's stats in the last successful run that read it (it may have been left out since). */
@@ -540,12 +567,18 @@ async function previousSourceStats(sql: Sql, source: string): Promise<SourceStat
 }
 
 /** `--approve=<id>`: the run must be a blocked German run that saw exactly the same files. */
-async function checkDeApproval(sql: Sql, runId: number | null, files: SourceFile[]) {
+async function checkDeApproval(
+	sql: Sql,
+	runId: number | null,
+	files: SourceFile[],
+	closures: string,
+) {
 	if (runId === null) return false;
 	const [blocked] = await sql<
-		{ status: string; files: Record<string, { sha256: string }> | null }[]
+		{ status: string; files: Record<string, { sha256: string }> | null; closures: string | null }[]
 	>`
-		SELECT status, files FROM directory.etl_runs WHERE id = ${runId} AND source = 'de'
+		SELECT status, files, stats -> 'closures' ->> 'digest' AS closures
+		FROM directory.etl_runs WHERE id = ${runId} AND source = 'de'
 	`;
 	if (!blocked) throw new Error(`--approve: run ${runId} is not a German run`);
 	if (blocked.status !== "blocked") {
@@ -555,5 +588,8 @@ async function checkDeApproval(sql: Sql, runId: number | null, files: SourceFile
 		files.length === Object.keys(blocked.files ?? {}).length &&
 		files.every((file) => blocked.files?.[file.key]?.sha256 === file.sha256);
 	if (!same) throw new Error(`--approve: the files changed since run ${runId}; review again`);
+	if (blocked.closures !== null && blocked.closures !== closures) {
+		throw new Error(`--approve: the closures changed since run ${runId}; review again`);
+	}
 	return true;
 }

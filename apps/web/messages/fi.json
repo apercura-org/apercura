@@ -284,7 +284,8 @@
 		"source": {
 			"label": "Lähde",
 			"name": "Suomi.fi-palvelutietovaranto, Digi- ja väestötietovirasto (CC0 1.0)",
-			"updated": "Päivitetty"
+			"updated": "Päivitetty",
+			"retrieved": "Haettu"
 		},
 		"action": {
 			"title": "Ajanvaraus",

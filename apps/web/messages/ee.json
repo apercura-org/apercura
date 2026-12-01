@@ -284,7 +284,8 @@
 		"source": {
 			"label": "Allikas",
 			"name": "Terviseamet, tervishoiuteenuse osutajate ning tegevuslubade andmestik (MEDRE), CC BY-NC-SA 3.0",
-			"updated": "Uuendatud"
+			"updated": "Uuendatud",
+			"retrieved": "Alla laaditud"
 		},
 		"action": {
 			"title": "Vastuvõtule registreerimine",

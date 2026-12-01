@@ -29,6 +29,7 @@ export const CH_SOURCE_IDS = [
 	"bs-spitaeler",
 	"bs-heime",
 	"zh-heime",
+	"zh-stadt-heime",
 	"ju-institutions",
 ] as const;
 
@@ -175,6 +176,18 @@ export const CH_SOURCES: Readonly<Record<ChSourceId, ChSourceConfig>> = {
 		file: "zh-heime.csv",
 		idScheme: "CH-ZH-PH",
 		registry: "ch-zh-heime",
+		professions: [CH_NURSING_HOME],
+		minBytes: 1_000,
+	},
+	// The canton's list counts the city's own homes as one business; the city's list of its points
+	// of interest gives each (#287). Its web feature service answers GeoJSON in WGS 84.
+	"zh-stadt-heime": {
+		canton: "ZH",
+		url: "https://www.ogd.stadt-zuerich.ch/wfs/geoportal/Gesundheitszentrum?service=WFS&version=1.1.0&request=GetFeature&outputFormat=GeoJSON&typename=poi_gesundheitszentrum_view",
+		format: "geojson",
+		file: "zh-stadt-heime.geojson",
+		idScheme: "CH-ZH-GFA",
+		registry: "ch-zh-stadt-heime",
 		professions: [CH_NURSING_HOME],
 		minBytes: 1_000,
 	},

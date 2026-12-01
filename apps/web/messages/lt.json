@@ -284,7 +284,8 @@
 		"source": {
 			"label": "Šaltinis",
 			"name": "Sveikatos priežiūros įstaigų licencijų duomenys (VASPVT), CC BY 4.0",
-			"updated": "Atnaujinta"
+			"updated": "Atnaujinta",
+			"retrieved": "Gauta"
 		},
 		"action": {
 			"title": "Registracija",

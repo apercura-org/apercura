@@ -350,7 +350,8 @@
 		"source": {
 			"label": "Source",
 			"name": "Annuaire Santé, Agence du numérique en santé",
-			"updated": "Mise à jour"
+			"updated": "Mise à jour",
+			"retrieved": "Récupéré"
 		},
 		"action": {
 			"title": "Rendez-vous",
@@ -7024,6 +7025,10 @@
 				"ch-zh-heime": {
 					"use": "Établissements médico-sociaux du canton de Zurich : noms, adresses",
 					"frequency": "Lorsque le canton met sa liste à jour"
+				},
+				"ch-zh-stadt-heime": {
+					"use": "Les établissements médico-sociaux de la ville de Zurich (Gesundheitszentren für das Alter), chacun à sa propre adresse : noms, adresses, téléphones",
+					"frequency": "Quand la ville met sa liste à jour"
 				},
 				"ch-ju-institutions": {
 					"use": "Hôpitaux et établissements médico-sociaux du canton du Jura : noms, adresses",

@@ -81,6 +81,10 @@ test("a hospital's page: the facility, its departments, German formats, no booki
 	);
 	await expect(page.getByText(/keine Online-Terminbuchung/).first()).toBeVisible();
 	await expect(page.getByText(DESTATIS).first()).toBeVisible();
+	// The directory describes the 31st of December 2024: the page says so, and gives the import's
+	// day as the day it retrieved the data, not the data's date (#287).
+	await expect(page.getByText(/Stand 31\. Dezember 2024/).first()).toBeVisible();
+	await expect(page.getByText("Abgerufen", { exact: true }).first()).toBeVisible();
 	// City precision: the hospital directory publishes no coordinates, so no map pin.
 	await expect(page.locator(".maplibregl-map")).toHaveCount(0);
 	for (const foreign of ["Carte Vitale", "RPPS", "ameli", "NHS", "Assurance Maladie", "Arzt"]) {

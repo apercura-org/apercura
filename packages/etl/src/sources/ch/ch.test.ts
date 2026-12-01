@@ -7,7 +7,12 @@ import { generateChFixtures } from "../../../fixtures/generate-ch";
 import { buildChOptions, parseChSources } from "../../config";
 import { checkChSource } from "../../guards";
 import { pageName, parseBag } from "./bag";
-import { parseCantonalSource, splitAddress } from "./cantons";
+import {
+	isZurichCityHome,
+	parseCantonalSource,
+	splitAddress,
+	withoutZurichCityEntry,
+} from "./cantons";
 import { combineChLists, matchScore, sameStreet, similarNames } from "./combine";
 import { inSwitzerland, swissGridToWgs84 } from "./lv95";
 import {
@@ -253,6 +258,44 @@ describe("the cantons' lists", () => {
 			postcode: "8400",
 		});
 	});
+
+	it("read Zürich city's homes one by one, and none of its department's other entries", async () => {
+		const city = await parse("zh-stadt-heime");
+		expect(city.lines).toBe(11);
+		expect(city.skipped).toEqual({ "not a home": 4, repeated: 1 });
+		expect(city.rows.map((row) => row.name)).toEqual([
+			"Gesundheitszentrum für das Alter Muster",
+			"Gesundheitszentrum für das Alter Beispiel",
+			"Gesundheitszentrum für das Alter Modell",
+			"Gesundheitszentrum für das Alter Fiktiv",
+			"Pflegewohngruppe Exempel",
+			"Pflegewohngruppen Muster",
+		]);
+		expect(city.rows[0]).toMatchObject({
+			idScheme: "CH-ZH-GFA",
+			professionCode: "CH_NURSING_HOME",
+			street: "Fiktivweg 1",
+			postcode: "8008",
+			phone: "+41449997110",
+		});
+		expect(JSON.stringify(city.rows)).not.toMatch(/Leitung|fiktiva/i);
+		expect(isZurichCityHome("Gesundheitszentren für das Alter")).toBe(false);
+		expect(isZurichCityHome("Pflegewohngruppen")).toBe(false);
+		expect(isZurichCityHome("Pflegewohngruppe Felsenrain")).toBe(true);
+	});
+
+	it("leave out the canton's single entry for Zürich city's homes once the city's list gives them", async () => {
+		const canton = await parse("zh-heime");
+		const replaced = withoutZurichCityEntry([canton, await parse("zh-stadt-heime")]);
+		expect(replaced.map((row) => row.name)).toEqual([
+			"Gesundheitszentren für das Alter der Stadt Zürich",
+		]);
+		expect(canton.rows).toHaveLength(31);
+		// Without the city's list (turned off, or empty), the canton's entry stays.
+		const alone = await parse("zh-heime");
+		expect(withoutZurichCityEntry([alone])).toEqual([]);
+		expect(alone.rows).toHaveLength(32);
+	});
 });
 
 describe("Swiss places", () => {
@@ -327,6 +370,59 @@ describe("Swiss places", () => {
 			locator.locate({ ...base, postcode: "1234", locality: "Nowhere", cantonCode: "UR" }),
 		).toBeNull();
 	});
+
+	it("place a canton's row in its canton's part of a postcode that crosses a border", () => {
+		const part = (
+			postcode: string,
+			communeCode: string,
+			communeName: string,
+			canton: string,
+			share: number,
+			longitude: number,
+			latitude: number,
+		) => ({
+			postcode,
+			locality: postcode === "3365" ? "Grasswil" : "Moutier",
+			communeCode,
+			communeName,
+			canton,
+			share,
+			longitude,
+			latitude,
+		});
+		const locator = new ChLocator([
+			part("3365", "2511", "Aeschi (SO)", "SO", 10, 7.68, 47.155),
+			part("3365", "988", "Seeberg", "BE", 90, 7.66, 47.16),
+			part("2740", "6831", "Moutier", "JU", 95, 7.37, 47.28),
+			part("2740", "704", "Roches (BE)", "BE", 5, 7.34, 47.3),
+		]);
+		const base = { communeCode: null };
+		// Bern's list names a home of 3365 Grasswil whose point is nearer the Solothurn part (#287).
+		expect(
+			locator.locate({
+				...base,
+				postcode: "3365",
+				locality: "Grasswil",
+				cantonCode: "BE",
+				latitude: 47.155,
+				longitude: 7.679,
+				source: "be-heime",
+			})?.canton,
+		).toBe("BE");
+		// The FOPH's figures of 2023 file Moutier's hospital under Bern: Moutier is in Jura since
+		// 2026, and the figures' canton never moves a site out of its town.
+		expect(
+			locator.locate({
+				...base,
+				postcode: "2740",
+				locality: "Moutier",
+				cantonCode: "BE",
+				latitude: null,
+				longitude: null,
+				source: "bag",
+			}),
+		).toMatchObject({ communeCode: "6831", canton: "JU" });
+	});
 });
 
 describe("combining the Swiss lists", () => {
@@ -366,6 +462,19 @@ describe("combining the Swiss lists", () => {
 			.find((result) => result.source === "ge-hopitaux")
 			?.rows.find((row) => row.name === "Clinique Exemple");
 		expect(clinic && twin ? matchScore(clinic, { ...twin, location: clinic.location }) : 0).toBe(4);
+	});
+
+	it("gives a closed FOPH site no page, nor its twin on a canton's list", async () => {
+		const results = await Promise.all(CH_SOURCE_IDS.map((source) => parse(source)));
+		const bag = results.find((result) => result.source === "bag");
+		const closed = bag?.rows.filter((row) => row.name === "Universitätsspital Muster Basel") ?? [];
+		expect(closed).toHaveLength(1);
+		if (bag)
+			bag.rows.splice(0, bag.rows.length, ...bag.rows.filter((row) => !closed.includes(row)));
+		const { facilities, stats } = combineChLists(results, new ChLocator(places.postcodes), closed);
+		expect(stats.twinsOfClosed).toBe(1);
+		expect(stats.mergedIntoBag["bs-spitaeler"]).toBeUndefined();
+		expect(facilities.some((row) => row.name.startsWith("Universitätsspital Muster"))).toBe(false);
 	});
 
 	it("reads no canton's hospital without the FOPH's figures", async () => {

@@ -350,7 +350,8 @@
 		"source": {
 			"label": "Fonte",
 			"name": "Annuaire Santé, Agence du numérique en santé",
-			"updated": "Aggiornato"
+			"updated": "Aggiornato",
+			"retrieved": "Consultato"
 		},
 		"action": {
 			"title": "Appuntamenti",
@@ -7024,6 +7025,10 @@
 				"ch-zh-heime": {
 					"use": "Case per anziani del Cantone di Zurigo: nomi, indirizzi",
 					"frequency": "Quando il Cantone aggiorna il suo elenco"
+				},
+				"ch-zh-stadt-heime": {
+					"use": "Le case per anziani della città di Zurigo (Gesundheitszentren für das Alter), ognuna al proprio indirizzo: nomi, indirizzi, telefoni",
+					"frequency": "Quando la città aggiorna il suo elenco"
 				},
 				"ch-ju-institutions": {
 					"use": "Ospedali e case per anziani del Cantone del Giura: nomi, indirizzi",

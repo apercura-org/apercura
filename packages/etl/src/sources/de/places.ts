@@ -395,9 +395,14 @@ export type Placement = {
 /**
  * Places a facility:
  * 1. the Gemeinde of its municipality key;
- * 2. else the Gemeinde its town names, in its Land (the one nearest its point when several
- *    share the name), else anywhere in Germany when one only does (a site the directory filed
- *    under the Land of its hospital's seat: Mainz's university hospital site in Wiesbaden);
+ * 2. else the Gemeinde its town names, in its Land (the one nearest its point when several share
+ *    the name); without a point, a name only one Gemeinde in Germany bears places it in another
+ *    Land (a site the directory filed under the Land of its hospital's seat: Mainz's university
+ *    hospital site in Wiesbaden). A facility with a point is never placed in another Land by its
+ *    name, its point places it: Brandenburg's "Schönwalde" (Schönwalde-Glien, whose name the list
+ *    shortens) is not Schönwalde in Vorpommern. A name in its Land still wins over a point far
+ *    from it: a list's point can be wrong (Schulzendorf's Apotheke am Rathaus is pinned in
+ *    Brandenburg an der Havel), its town name seldom is;
  * 3. else the Gemeinde whose centre is nearest its point, in its Land, within 15 km;
  * 4. else the Kreis of its municipality key.
  */
@@ -427,7 +432,11 @@ export function placeFacility(
 				? candidates[0]
 				: undefined;
 	const match =
-		inState.length > 0 ? closest(inState) : named.size === 1 ? [...named.values()][0] : undefined;
+		inState.length > 0
+			? closest(inState)
+			: !point && named.size === 1
+				? [...named.values()][0]
+				: undefined;
 	if (match) return { placeId: match.id, placedBy: "name" };
 	if (point) {
 		const nearest = closest(

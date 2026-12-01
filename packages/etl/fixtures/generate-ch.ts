@@ -2,7 +2,7 @@
  * Generates the SYNTHETIC fixtures in `fixtures/ch/`: the FOPH's hospital figures and the
  * cantons' lists in their exact formats (the figures' workbook with its two sheets, Bern's web
  * service GeoJSON, Geneva's SITG ZIPs, Basel-Landschaft's and Basel-Stadt's exports, Zürich's
- * long CSV of yearly figures, Jura's ZIP holding a Windows-1252 shapefile in the Swiss grid), the
+ * long CSV of yearly figures, Zürich city's GeoJSON of its homes, Jura's ZIP holding a Windows-1252 shapefile in the Swiss grid), the
  * BFS commune register's snapshot and swisstopo's postcode directory, filled with fictitious
  * facilities.
  *
@@ -953,6 +953,18 @@ function baselHomes(): Buffer {
 }
 
 /** Zürich's homes: the statistics office's long CSV, two years, two figures per home and year. */
+/**
+ * A home's name on the canton's list. Its second row is the canton's single entry for Zürich
+ * city's homes (the department's real name, at a made-up address), which the city's own list
+ * replaces when it is read.
+ */
+const zurichHomeName = (index: number) =>
+	index === 0
+		? "Alterszentrum Musterhof"
+		: index === 1
+			? "Gesundheitszentren für das Alter der Stadt Zürich"
+			: `Pflegezentrum Fiktiv ${index + 1}`;
+
 function zurichHomes(): string {
 	const header = [
 		"jahr",
@@ -989,7 +1001,7 @@ function zurichHomes(): string {
 						`"${winterthur ? "110" : "112"}"`,
 						`"${winterthur ? "Bezirk Winterthur" : "Bezirk Zürich"}"`,
 						`"${id}"`,
-						`"${index === 0 ? "Alterszentrum Musterhof" : `Pflegezentrum Fiktiv ${index + 1}`}"`,
+						`"${zurichHomeName(index)}"`,
 						`"Musterhofweg ${index + 1}"`,
 						postcode,
 						`"${winterthur ? "Winterthur" : "Zürich"}"`,
@@ -1005,6 +1017,52 @@ function zurichHomes(): string {
 		}
 	}
 	return `${lines.join("\r\n")}\r\n`;
+}
+
+/**
+ * Zürich city's points of interest "Gesundheitszentrum" (its web feature service, GeoJSON in WGS
+ * 84): the department's care centres and nursing flats, one repeated under another phone, and
+ * entries that are not homes (the administration, the flats as a whole, a training centre, another
+ * department's). The manager and the e-mail address are never read.
+ */
+function zurichCityHomes(): string {
+	const department = "Gesundheitszentren für das Alter";
+	const entry = (
+		index: number,
+		name: string,
+		postcode: string,
+		da: string = department,
+	): FeatureInput => ({
+		properties: {
+			poi_id: 900 + index,
+			name,
+			da,
+			dep: "Gesundheits- und Umweltdepartement",
+			adresse: `Fiktivweg ${index + 1}`,
+			plz: postcode,
+			ort: "Zürich",
+			tel: `+41 44 999 71 ${String(10 + index).padStart(2, "0")}`,
+			mail: "erika.fiktiva@example.ch",
+			bemerkung: "Leitung: Erika Fiktiva",
+			www: "https://www.example.ch",
+		},
+		point: near(postcode, index),
+	});
+	const first = entry(0, "Gesundheitszentrum für das Alter Muster", "8008");
+	const repeated = { ...first, properties: { ...first.properties, tel: "+41 44 999 71 99" } };
+	return featureCollection([
+		first,
+		entry(1, "Gesundheitszentrum für das Alter Beispiel", "8001"),
+		entry(2, "Gesundheitszentrum für das Alter Modell", "8008"),
+		entry(3, "Gesundheitszentrum für das Alter Fiktiv", "8001"),
+		entry(4, "Pflegewohngruppe Exempel ", "8008"),
+		entry(5, "Pflegewohngruppen Muster", "8001"),
+		repeated,
+		entry(7, "Gesundheitszentren für das Alter", "8001"),
+		entry(8, "Pflegewohngruppen", "8001"),
+		entry(9, "Ausbildung", "8001"),
+		entry(10, "Gesundheitszentrum Muster", "8008", "Städtische Gesundheitsdienste"),
+	]);
 }
 
 /** WGS 84 to LV95 near the fixtures (the inverse of swisstopo's approximate formulas, rounded). */
@@ -1138,6 +1196,7 @@ export function generateChFixtures(dir: string = CH_FIXTURES): void {
 	writeFileSync(join(dir, "bs-spitaeler.zip"), baselHospitals());
 	writeFileSync(join(dir, "bs-heime.zip"), baselHomes());
 	writeFileSync(join(dir, "zh-heime.csv"), zurichHomes());
+	writeFileSync(join(dir, "zh-stadt-heime.geojson"), zurichCityHomes());
 	writeFileSync(join(dir, "ju-institutions.zip"), juraInstitutions());
 }
 

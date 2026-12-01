@@ -4,16 +4,19 @@
 
 import { HZZO_LISTS_PAGE } from "@apercura/core/country";
 import { parseProfessionList } from "@apercura/core/taxonomy";
+import type { Closure } from "./closures";
 import { DEFAULT_AT_PLACES_URL } from "./sources/at/places";
 import { AT_SOURCE_IDS, type AtSourceId } from "./sources/at/types";
 import { DEFAULT_BE_VLAANDEREN_URL } from "./sources/be/flanders";
 import { GEONAMES_BE_URLS } from "./sources/be/places";
 import { BE_SOURCE_IDS, type BeSourceId } from "./sources/be/types";
 import { DEFAULT_BE_WALLONIE_URL } from "./sources/be/wallonia";
+import { CH_CLOSURES } from "./sources/ch/closures";
 import { CH_SOURCE_IDS, type ChSourceId, chSourceUrlVariable } from "./sources/ch/sources";
 import { DEFAULT_CY_CENSUS_URL, DEFAULT_CY_POSTCODES_URL } from "./sources/cy/places";
 import { CY_SOURCE_IDS, type CySourceId } from "./sources/cy/types";
 import { defaultCzPlacesUrls } from "./sources/cz/places";
+import { DE_CLOSURES } from "./sources/de/closures";
 import { DEFAULT_DE_PLACES_URL } from "./sources/de/places";
 import { DE_SOURCE_IDS, type DeFileId, type DeSourceId } from "./sources/de/types";
 import { DEFAULT_EE_ADS_URL } from "./sources/ee/ads";
@@ -771,6 +774,10 @@ export type DeOptions = {
 	khvIndexUrl: string | null;
 	/** GV-ISys's latest extract for the places (`ETL_DE_PLACES_URL`). */
 	placesUrl: string;
+	/** The day of the run in Berlin (`YYYY-MM-DD`): the closures in force on it apply. */
+	today: string;
+	/** The sites known closed since the directory's reporting day (`sources/de/closures.ts`). */
+	closures: readonly Closure[];
 	workDir: string | null;
 	appUrl: string | null;
 	revalidateSecret: string | null;
@@ -832,6 +839,8 @@ export function buildDeOptions(
 		},
 		khvIndexUrl: env.ETL_DE_KHV_URL ? null : env.ETL_DE_KHV_INDEX_URL || DEFAULT_DE_KHV_INDEX_URL,
 		placesUrl: env.ETL_DE_PLACES_URL || DEFAULT_DE_PLACES_URL,
+		today: new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(now),
+		closures: DE_CLOSURES,
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
 		appUrl: offline ? null : env.APP_URL || null,
 		revalidateSecret: env.REVALIDATE_SECRET || null,
@@ -852,8 +861,13 @@ export type ChOptions = {
 	postcodesUrl: string | null;
 	/** The BFS commune register (`ETL_CH_COMMUNES_URL`), for the places' first import. */
 	communesUrl: string | null;
-	/** The day of the run in Zürich (`YYYY-MM-DD`): the commune register is read on it. */
+	/**
+	 * The day of the run in Zürich (`YYYY-MM-DD`): the commune register is read on it, and the
+	 * closures in force on it apply.
+	 */
 	today: string;
+	/** The sites known closed since the figures' year (`sources/ch/closures.ts`). */
+	closures: readonly Closure[];
 	workDir: string | null;
 	appUrl: string | null;
 	revalidateSecret: string | null;
@@ -916,6 +930,7 @@ export function buildChOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		postcodesUrl: env.ETL_CH_POSTCODES_URL || null,
 		communesUrl: env.ETL_CH_COMMUNES_URL || null,
 		today: todayInZurich(),
+		closures: CH_CLOSURES,
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
 		appUrl: offline ? null : env.APP_URL || null,
 		revalidateSecret: env.REVALIDATE_SECRET || null,

@@ -237,7 +237,8 @@ export default async function PractitionerPage({ params }: Props) {
 	// municipality.
 	const ownTown = slovenian || payload.country === "HR" || payload.country === "NL";
 	const identifier = displayId(payload);
-	const { sources, slovenianDates } = await pageSourcesOf(page, locale);
+	const { sources, slovenianDates, sourceDates } = await pageSourcesOf(page, locale);
+	const tInstitutional = await getTranslations({ locale, namespace: "Institutional" });
 
 	// Where the facts come from, once, under them: each source by name, with its attribution
 	// word for word where an open licence (CC BY 4.0, the OGL) asks for it, and the date of the
@@ -426,12 +427,19 @@ export default async function PractitionerPage({ params }: Props) {
 								sectors={professionFees(locale, payload.professionCode)}
 							/>
 						) : null}
+						{/*
+						 * A source its publisher dates behind the import (Germany's directory of
+						 * hospitals, the FOPH's 2023 figures) prints that date, and the import's day is
+						 * the day the page retrieved it, never the data's own (#287).
+						 */}
 						<ProvenanceNote
 							locale={locale}
 							sourceLabel={tP("source.label")}
 							source={[...new Set(factSources)].join("; ")}
-							updatedLabel={tP("source.updated")}
+							updatedLabel={sourceDates ? tP("source.retrieved") : tP("source.updated")}
 							updatedAt={page.updatedAt}
+							sourceDatesLabel={tInstitutional("sourceDates.label")}
+							sourceDates={sourceDates}
 						/>
 					</div>
 					<aside aria-label={t("asideLabel")} className="lg:col-start-1 lg:row-start-2">

@@ -22,6 +22,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CH_HOSPITAL_FIGURES_YEAR } from "@apercura/core/country";
 import { CH_DEFAULT_PROFESSIONS, CH_HOSPITAL_KINDS } from "@apercura/core/taxonomy";
+import { Closures, closuresDigest, logClosures, removeAtOnce } from "./closures";
 import type { ChOptions } from "./config";
 import {
 	type AtSourceStats,
@@ -60,7 +61,7 @@ import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
 import { parseBag } from "./sources/ch/bag";
-import { parseCantonalSource } from "./sources/ch/cantons";
+import { parseCantonalSource, withoutZurichCityEntry } from "./sources/ch/cantons";
 import { combineChLists } from "./sources/ch/combine";
 import {
 	ChLocator,
@@ -87,6 +88,8 @@ type SourceStats = AtSourceStats & {
 type PreviousChRun = {
 	id: number;
 	files: Record<string, { sha256: string; bytes: number }> | null;
+	/** The version of the closures it applied (`stats.closures.digest`), null before #287. */
+	closures: string | null;
 };
 
 export async function runCh(options: ChOptions, log: Logger = console.log): Promise<ChRunOutcome> {
@@ -213,12 +216,16 @@ async function runLocked(
 		files.push(postcodes);
 
 		const previous = await previousChRun(sql);
+		// The closures in force are part of what a run reads: a new entry, or one whose day has
+		// come, runs the import on unchanged lists.
+		const closuresVersion = closuresDigest(options.closures, options.today);
 		if (
 			previous?.files &&
 			!options.force &&
 			!options.dryRun &&
 			options.approveRunId === null &&
 			Object.keys(sourceErrors).length === 0 &&
+			previous.closures === closuresVersion &&
 			files.length === Object.keys(previous.files).length &&
 			files.every((file) => previous.files?.[file.key]?.sha256 === file.sha256)
 		) {
@@ -231,7 +238,7 @@ async function runLocked(
 			});
 			return await finish("skipped");
 		}
-		const approved = await checkChApproval(sql, options.approveRunId, files);
+		const approved = await checkChApproval(sql, options.approveRunId, files, closuresVersion);
 
 		// 2. Places (once, or with `etl:places --country ch`).
 		const [{ places } = { places: 0 }] = await sql<{ places: number }[]>`
@@ -258,6 +265,8 @@ async function runLocked(
 		const sourceStats: Record<string, SourceStats> = {};
 		const quarantineSamples: { source: string; lineNo: number; reason: string }[] = [];
 		const suppressedLines: Record<string, SuppressedLinesSummary[string] | null> = {};
+		const closures = new Closures(options.closures, options.today);
+		const closed: ParseResult<ChSourceId>["rows"] = [];
 		await timer.run("parse lists", async () => {
 			for (const file of files) {
 				if (file.key === "postcodes") continue;
@@ -314,7 +323,11 @@ async function runLocked(
 					log(`${source}: left out of this run (${sourceErrors[source]})`);
 					continue;
 				}
-				results.push(result);
+				// Closed since the figures' year: dropped like a suppression, after the guards, which
+				// compare what the list holds; kept aside to drop their twins on other lists.
+				const split = closures.split(CH_SOURCES[source].idScheme, result.rows);
+				closed.push(...split.closed);
+				results.push({ ...result, rows: split.open });
 				log(
 					`${source}: ${result.lines} lines, ${rowCount} facilities, ${current.quarantined} quarantined, ${result.counters.namesShortened} names shortened`,
 				);
@@ -323,6 +336,7 @@ async function runLocked(
 		stats.sources = sourceStats;
 		stats.quarantine = { samples: quarantineSamples };
 		stats.suppressedLines = suppressedLines;
+		stats.closures = logClosures(closures.report(), log);
 		if (results.length === 0) return await finish("failed", "no list passed its checks");
 		const fileVerdict = verdict(
 			guards.filter((check) =>
@@ -337,9 +351,20 @@ async function runLocked(
 			return await finish(fileVerdict.approvable ? "blocked" : "failed", "list guards failed");
 		}
 
+		// Zürich city's own list gives each of its homes: the canton's one entry for them goes.
+		const replaced = withoutZurichCityEntry(results);
+		if (replaced.length > 0) {
+			stats.replaced = replaced.map((row) => ({
+				idScheme: row.idScheme,
+				nationalId: row.nationalId,
+			}));
+			log(
+				`zh-heime: ${replaced.map((row) => row.name).join(", ")} left out, zh-stadt-heime lists its homes`,
+			);
+		}
 		// The FOPH's figures first: the cantons' hospitals are merged into its sites.
 		results.sort((a, b) => (a.source === "bag" ? -1 : b.source === "bag" ? 1 : 0));
-		const combined = combineChLists(results, locator);
+		const combined = combineChLists(results, locator, closed);
 		stats.combine = combined.stats;
 		if (combined.stats.hospitalsWithoutBag > 0) {
 			log(
@@ -382,6 +407,11 @@ async function runLocked(
 			merge.qualifications = await timer.run("merge qualifications", () =>
 				mergeChQualifications(tx),
 			);
+			// The closed and the replaced first: they are removed at once, not counted absent.
+			merge.closed = await removeAtOnce(tx, "CH", [
+				...closures.keys(),
+				...replaced.map((row) => ({ idScheme: row.idScheme, nationalId: row.nationalId })),
+			]);
 			merge.absences = await markChMissing(tx, loaded, CH_HOSPITAL_KINDS);
 			merge.suppressions = await applySuppressions(tx, runId);
 			// Statistics for what this transaction wrote, which autovacuum cannot see (#90).
@@ -487,13 +517,14 @@ async function runLocked(
  */
 async function previousChRun(sql: Sql): Promise<PreviousChRun | null> {
 	const [row] = await sql<(PreviousChRun & { partial: boolean })[]>`
-		SELECT id, files, stats ? 'sourceErrors' AS partial
+		SELECT id, files, stats -> 'closures' ->> 'digest' AS closures,
+			stats ? 'sourceErrors' AS partial
 		FROM directory.etl_runs
 		WHERE source = 'ch' AND status = 'succeeded' AND stats ? 'sources'
 		ORDER BY id DESC
 		LIMIT 1
 	`;
-	return row && !row.partial ? { id: row.id, files: row.files } : null;
+	return row && !row.partial ? { id: row.id, files: row.files, closures: row.closures } : null;
 }
 
 /** A list's stats in the last successful run that read it (it may have been left out since). */
@@ -509,12 +540,18 @@ async function previousSourceStats(sql: Sql, source: string): Promise<SourceStat
 }
 
 /** `--approve=<id>`: the run must be a blocked Swiss run that saw exactly the same lists. */
-async function checkChApproval(sql: Sql, runId: number | null, files: SourceFile[]) {
+async function checkChApproval(
+	sql: Sql,
+	runId: number | null,
+	files: SourceFile[],
+	closures: string,
+) {
 	if (runId === null) return false;
 	const [blocked] = await sql<
-		{ status: string; files: Record<string, { sha256: string }> | null }[]
+		{ status: string; files: Record<string, { sha256: string }> | null; closures: string | null }[]
 	>`
-		SELECT status, files FROM directory.etl_runs WHERE id = ${runId} AND source = 'ch'
+		SELECT status, files, stats -> 'closures' ->> 'digest' AS closures
+		FROM directory.etl_runs WHERE id = ${runId} AND source = 'ch'
 	`;
 	if (!blocked) throw new Error(`--approve: run ${runId} is not a Swiss run`);
 	if (blocked.status !== "blocked") {
@@ -524,5 +561,8 @@ async function checkChApproval(sql: Sql, runId: number | null, files: SourceFile
 		files.length === Object.keys(blocked.files ?? {}).length &&
 		files.every((file) => blocked.files?.[file.key]?.sha256 === file.sha256);
 	if (!same) throw new Error(`--approve: the lists changed since run ${runId}; review again`);
+	if (blocked.closures !== null && blocked.closures !== closures) {
+		throw new Error(`--approve: the closures changed since run ${runId}; review again`);
+	}
 	return true;
 }

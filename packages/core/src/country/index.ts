@@ -50,7 +50,16 @@ export {
 	cyprus,
 } from "./cy";
 export { CZ_REGIONS, czechia, PRAGUE_CODE, PRAGUE_DISTRICT_CODE } from "./cz";
-export { DE_PHARMACY_STATES, DE_SCHEME_IDS, DE_STATES, DESTATIS_YEAR, germany } from "./de";
+export {
+	DE_LIST_STATES,
+	DE_PHARMACY_STATES,
+	DE_SCHEME_IDS,
+	DE_STATES,
+	DESTATIS_AS_OF,
+	DESTATIS_REPORTING_YEAR,
+	DESTATIS_YEAR,
+	germany,
+} from "./de";
 export { EE_COUNTIES, EE_PLACES_DATE, EE_SCHEME_IDS, estonia } from "./ee";
 export { ES_COMMUNITIES, ES_PROVINCE_COMMUNITIES, spain } from "./es";
 export { FI_COUNTIES, FI_PLACES_YEAR, FI_SCHEME_IDS, finland, HELSINKI_CODE } from "./fi";

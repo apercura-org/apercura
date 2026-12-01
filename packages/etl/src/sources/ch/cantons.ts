@@ -2,8 +2,8 @@
  * The cantons' open lists of hospitals, nursing homes and pharmacies, each read into the rows of
  * `ChFacility`. What a page needs is read; what it does not is never read into a row: e-mail
  * addresses (some name a person), the responsible pharmacist's names of Basel-Landschaft's list,
- * the editor's user name of Jura's file, the yearly figures of Zürich's homes. Websites are not
- * kept either (no Swiss page prints one).
+ * the editor's user name of Jura's file, the yearly figures of Zürich's homes, the managers'
+ * names of Zürich city's homes. Websites are not kept either (no Swiss page prints one).
  *
  * The lists are GeoJSON (Bern's web feature service, Geneva's SITG extracts, Basel-Landschaft's
  * and Basel-Stadt's portals), a CSV (Zürich's statistics office) and a shapefile (Jura); their
@@ -518,6 +518,73 @@ function parseZurichHomes(text: string): ParseResult<ChSourceId> {
 	return result;
 }
 
+/** The department of Zürich city's points of interest that runs the city's care homes. */
+export const ZH_CITY_HOMES_DEPARTMENT = "Gesundheitszentren für das Alter";
+
+/**
+ * A home of Zürich city's list: a care centre ("Gesundheitszentrum für das Alter Riesbach") or a
+ * nursing flat ("Pflegewohngruppe Felsenrain"), each under its own name. The department's other
+ * entries (its administration, recruitment, training, volunteers) are not homes, nor is an entry
+ * named "Pflegewohngruppen" alone, which names the flats as a whole.
+ */
+export const isZurichCityHome = (name: string) =>
+	/^(?:Gesundheitszentrum für das Alter|Pflegewohngruppen?)\s+\S/i.test(cleanText(name));
+
+/**
+ * The canton's single entry for Zürich city's homes: the canton's statistics count the city's
+ * homes as one business, at its administration's address (Eggbühlstrasse 23). The city's own list
+ * gives each home; when it is read, this entry is left out.
+ */
+export const isZurichCityHomesEntry = (name: string) =>
+	/^Gesundheitszentren für das Alter der Stadt Zürich$/i.test(cleanText(name));
+
+/**
+ * Leaves out the canton's single entry for Zürich city's homes when the city's list gives them
+ * (`zh-stadt-heime` read, with homes), and returns it: its page is removed at once, the city's
+ * homes having pages of their own.
+ */
+export function withoutZurichCityEntry(
+	results: readonly ParseResult<ChSourceId>[],
+): ChFacility<ChSourceId>[] {
+	const city = results.find((result) => result.source === "zh-stadt-heime");
+	const canton = results.find((result) => result.source === "zh-heime");
+	if (!city || city.rows.length === 0 || !canton) return [];
+	const entries = canton.rows.filter((row) => isZurichCityHomesEntry(row.name));
+	if (entries.length > 0) {
+		const kept = canton.rows.filter((row) => !entries.includes(row));
+		canton.rows.splice(0, canton.rows.length, ...kept);
+	}
+	return entries;
+}
+
+/**
+ * Zürich city's care homes (Stadt Zürich's points of interest "Gesundheitszentrum", CC0): the
+ * homes of the city's department "Gesundheitszentren für das Alter", each with its address, phone
+ * and point (WGS 84). A home's key is derived from its name and address. Its manager's name and
+ * its e-mail address are never read.
+ */
+function parseZurichCityHomes(text: string): ParseResult<ChSourceId> {
+	const result = emptyResult<ChSourceId>("zh-stadt-heime");
+	for (const [index, feature] of readFeatures(text).entries()) {
+		result.lines++;
+		const name = prop(feature, "name");
+		if (prop(feature, "da") !== ZH_CITY_HOMES_DEPARTMENT || !isZurichCityHome(name)) {
+			skip(result, "not a home");
+			continue;
+		}
+		push(result, "zh-stadt-heime", index + 1, {
+			professionCode: CH_NURSING_HOME,
+			name,
+			street: streetCh(prop(feature, "adresse")),
+			postcode: normalizeChPostcode(prop(feature, "plz")),
+			locality: prop(feature, "ort"),
+			point: pointOf(feature),
+			phone: prop(feature, "tel"),
+		});
+	}
+	return result;
+}
+
 /** The kind of a Jura institution, from its type, or null for the kinds the market does not list. */
 function juraKind(type: string): string | null {
 	const value = type.toLowerCase();
@@ -599,6 +666,8 @@ export function parseCantonalSource(source: ChSourceId, data: Buffer): ParseResu
 			return parseBaselHomes(text());
 		case "zh-heime":
 			return parseZurichHomes(text());
+		case "zh-stadt-heime":
+			return parseZurichCityHomes(text());
 		case "ju-institutions":
 			return parseJura(data);
 		case "bag":

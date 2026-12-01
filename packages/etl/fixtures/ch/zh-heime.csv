@@ -1,8 +1,8 @@
 "jahr","bezirk_nr","bezirk","id","betriebsname_bfs","strasse","plz","ort","leistungsauftrag","leistungsauftrag_gmde","latitude","longitude","indikator","wert"
 2024,"110","Bezirk Winterthur","a0000000","Alterszentrum Musterhof","Musterhofweg 1",8400,"Winterthur","ja","Winterthur",47.499,8.724,"anz_bewohnende",40
 2024,"110","Bezirk Winterthur","a0000000","Alterszentrum Musterhof","Musterhofweg 1",8400,"Winterthur","ja","Winterthur",47.499,8.724,"anz_plaetze",50
-2024,"112","Bezirk Zürich","a0000001","Pflegezentrum Fiktiv 2","Musterhofweg 2",8008,"Zürich","ja","Zürich",47.3557,8.557,"anz_bewohnende",41
-2024,"112","Bezirk Zürich","a0000001","Pflegezentrum Fiktiv 2","Musterhofweg 2",8008,"Zürich","ja","Zürich",47.3557,8.557,"anz_plaetze",51
+2024,"112","Bezirk Zürich","a0000001","Gesundheitszentren für das Alter der Stadt Zürich","Musterhofweg 2",8008,"Zürich","ja","Zürich",47.3557,8.557,"anz_bewohnende",41
+2024,"112","Bezirk Zürich","a0000001","Gesundheitszentren für das Alter der Stadt Zürich","Musterhofweg 2",8008,"Zürich","ja","Zürich",47.3557,8.557,"anz_plaetze",51
 2024,"112","Bezirk Zürich","a0000002","Pflegezentrum Fiktiv 3","Musterhofweg 3",8001,"Zürich","ja","Zürich",47.3731,8.5437,"anz_bewohnende",42
 2024,"112","Bezirk Zürich","a0000002","Pflegezentrum Fiktiv 3","Musterhofweg 3",8001,"Zürich","ja","Zürich",47.3731,8.5437,"anz_plaetze",52
 2024,"110","Bezirk Winterthur","a0000003","Pflegezentrum Fiktiv 4","Musterhofweg 4",8400,"Winterthur","ja","Winterthur",47.5011,8.727,"anz_bewohnende",43
@@ -67,8 +67,8 @@
 2024,"112","Bezirk Zürich","a0000020","Pflegezentrum Fiktiv 33","Musterhofweg 33",8001,"Zürich","ja","Zürich",47.3731,8.5457,"anz_plaetze",82
 2025,"110","Bezirk Winterthur","a0000000","Alterszentrum Musterhof","Musterhofweg 1",8400,"Winterthur","ja","Winterthur",47.499,8.724,"anz_bewohnende",40
 2025,"110","Bezirk Winterthur","a0000000","Alterszentrum Musterhof","Musterhofweg 1",8400,"Winterthur","ja","Winterthur",47.499,8.724,"anz_plaetze",50
-2025,"112","Bezirk Zürich","a0000001","Pflegezentrum Fiktiv 2","Musterhofweg 2",8008,"Zürich","ja","Zürich",47.3557,8.557,"anz_bewohnende",41
-2025,"112","Bezirk Zürich","a0000001","Pflegezentrum Fiktiv 2","Musterhofweg 2",8008,"Zürich","ja","Zürich",47.3557,8.557,"anz_plaetze",51
+2025,"112","Bezirk Zürich","a0000001","Gesundheitszentren für das Alter der Stadt Zürich","Musterhofweg 2",8008,"Zürich","ja","Zürich",47.3557,8.557,"anz_bewohnende",41
+2025,"112","Bezirk Zürich","a0000001","Gesundheitszentren für das Alter der Stadt Zürich","Musterhofweg 2",8008,"Zürich","ja","Zürich",47.3557,8.557,"anz_plaetze",51
 2025,"112","Bezirk Zürich","a0000002","Pflegezentrum Fiktiv 3","Musterhofweg 3",8001,"Zürich","ja","Zürich",47.3731,8.5437,"anz_bewohnende",42
 2025,"112","Bezirk Zürich","a0000002","Pflegezentrum Fiktiv 3","Musterhofweg 3",8001,"Zürich","ja","Zürich",47.3731,8.5437,"anz_plaetze",52
 2025,"110","Bezirk Winterthur","a0000003","Pflegezentrum Fiktiv 4","Musterhofweg 4",8400,"Winterthur","ja","Winterthur",47.5011,8.727,"anz_bewohnende",43

@@ -343,6 +343,8 @@ describe("the German places", () => {
 				commune(3, "12069999", "Neuendorf", 13.5, 52.2),
 				commune(4, "12070999", "Neuendorf", 12.2, 53.0),
 				commune(5, "12052000", "Cottbus/Chóśebuz", 14.33, 51.76),
+				commune(6, "13075128", "Schönwalde", 13.6, 53.98),
+				commune(7, "12063273", "Schönwalde-Glien", 13.12, 52.63),
 			],
 			[["12064", 100]],
 		);
@@ -375,6 +377,14 @@ describe("the German places", () => {
 			placedBy: "nearest",
 		});
 		expect(place(null, "Irgendwo", "12", [10, 50])).toEqual({ placeId: null, placedBy: null });
+		// Brandenburg's "Schönwalde" (14621 Schönwalde-Glien, #287): its point places it in its Land,
+		// never the only Gemeinde of that name, in Mecklenburg-Vorpommern. Without a point, the
+		// name still places a site filed under another Land (Wiesbaden above).
+		expect(place(null, "Schönwalde", "12", [13.136, 52.6])).toEqual({
+			placeId: 7,
+			placedBy: "nearest",
+		});
+		expect(place(null, "Schönwalde", "12")).toEqual({ placeId: 6, placedBy: "name" });
 		expect(place("12064123", "Irgendwo", "12")).toEqual({ placeId: 100, placedBy: "district" });
 		expect(townNames("Oberhausen, Rheinland")).toContain("oberhausen");
 	});

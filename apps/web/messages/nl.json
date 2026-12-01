@@ -321,7 +321,8 @@
 		"source": {
 			"label": "Bron",
 			"name": "IGJ en RIVM (VZinfo.nl)",
-			"updated": "Bijgewerkt"
+			"updated": "Bijgewerkt",
+			"retrieved": "Opgehaald"
 		},
 		"action": {
 			"title": "Contact",

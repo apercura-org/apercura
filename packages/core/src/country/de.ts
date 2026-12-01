@@ -24,6 +24,19 @@ const DESTATIS_TERMS =
 export const DESTATIS_YEAR = 2026;
 
 /**
+ * The reporting year of the directory of hospitals the import reads: the edition of 2026
+ * describes the hospitals and clinics as they were on the 31st of December 2024 (its `KHV_2024`
+ * sheet). The pages print that day as the data's own date, beside the import's (#287). An import
+ * that reads a newer edition says so (`stats.sources.khv.editionAhead`): raise this with it, and
+ * review the closures (`sources/de/closures.ts` in @apercura/etl). Until then the pages give the
+ * older day, never a newer one than the data's.
+ */
+export const DESTATIS_REPORTING_YEAR = 2024;
+
+/** The day the directory describes, `YYYY-MM-DD`. */
+export const DESTATIS_AS_OF = `${DESTATIS_REPORTING_YEAR}-12-31`;
+
+/**
  * The sixteen Länder by their official code (Amtlicher Gemeindeschlüssel, AGS: the first two
  * digits of every Kreis and Gemeinde code).
  */
@@ -53,6 +66,16 @@ export const DE_STATES: Readonly<Record<string, string>> = {
  * pages name these Länder.
  */
 export const DE_PHARMACY_STATES: readonly string[] = ["16", "12"];
+
+/**
+ * The Land whose list each regional source is, by registry id (the activities' sources): what
+ * the search says a regional gap's covered Länder are (#287), from the lists, never from where
+ * their facilities were placed. The directory of hospitals is national and absent here.
+ */
+export const DE_LIST_STATES: Readonly<Record<string, string>> = {
+	"de-apo-th": "16",
+	"de-apo-bb": "12",
+};
 
 /**
  * Germany has one time zone. A region code is a Land (`09`), a Kreis (`09162`) or a Gemeinde
@@ -102,6 +125,8 @@ export const germany: CountryAdapter = {
 			licence: DESTATIS_TERMS,
 			licenceUrl: "https://www.destatis.de/DE/Service/Impressum/_inhalt.html",
 			attribution: `© Statistisches Bundesamt (Destatis), ${DESTATIS_YEAR}`,
+			// The directory describes the 31st of December of its reporting year, not the import's day.
+			asOf: DESTATIS_AS_OF,
 			provides: ["practitioners", "activities"],
 		},
 		{

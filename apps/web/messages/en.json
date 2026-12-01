@@ -350,7 +350,8 @@
 		"source": {
 			"label": "Source",
 			"name": "Annuaire Santé, Agence du numérique en santé",
-			"updated": "Updated"
+			"updated": "Updated",
+			"retrieved": "Retrieved"
 		},
 		"action": {
 			"title": "Appointments",
@@ -7024,6 +7025,10 @@
 				"ch-zh-heime": {
 					"use": "Nursing homes of the canton of Zürich: names, addresses",
 					"frequency": "When the canton updates its list"
+				},
+				"ch-zh-stadt-heime": {
+					"use": "The care homes of the city of Zürich (Gesundheitszentren für das Alter), each at its own address: names, addresses, phones",
+					"frequency": "When the city updates its list"
 				},
 				"ch-ju-institutions": {
 					"use": "Hospitals and nursing homes of the canton of Jura: names, addresses",

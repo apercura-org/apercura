@@ -436,7 +436,8 @@ const distance = (a: Point, b: Point) => {
  * - a list that gives the commune number (Basel-Landschaft's homes): that commune, at the part
  *   of its postcode in it;
  * - a postcode: the part whose locality or commune is the list's locality, else the part
- *   nearest the list's point, else the postcode's largest part;
+ *   nearest the list's point, else the postcode's largest part; for a canton's list, among the
+ *   postcode's parts in that canton first, where it has any;
  * - a postcode the directory does not know (a post-office box's, `5401 Baden`, `3000 Bern 60`):
  *   the part of the list's canton whose locality or commune is the list's locality (its box
  *   number dropped), nearest the list's point or largest;
@@ -466,6 +467,8 @@ export class ChLocator {
 		cantonCode: string;
 		latitude: number | null;
 		longitude: number | null;
+		/** The list the row comes from: only a canton's own list is sure of its canton. */
+		source?: string;
 	}): ChLocation | null {
 		const own =
 			facility.latitude !== null && facility.longitude !== null
@@ -495,7 +498,17 @@ export class ChLocator {
 						(part) => localityKey(part.locality) === key || localityKey(part.communeName) === key,
 					)
 				: [];
-			const candidates = named.length > 0 ? named : parts;
+			const matching = named.length > 0 ? named : parts;
+			// A postcode that crosses a cantonal border (4053 Basel reaches into Binningen, 3365
+			// Grasswil into Aeschi SO): a canton's list places its rows in its parts in that canton
+			// first, where it has any, nearest the point among them, as their centres say nothing
+			// of the border (#287). Not the FOPH's figures: their canton is that of their year,
+			// and Moutier's hospital, in Jura since 2026, is filed under Bern there.
+			const inCanton =
+				facility.source === "bag"
+					? []
+					: matching.filter((part) => part.canton === facility.cantonCode);
+			const candidates = inCanton.length > 0 ? inCanton : matching;
 			const part = own
 				? nearest(candidates, own)
 				: [...candidates].sort((a, b) => b.share - a.share)[0];
