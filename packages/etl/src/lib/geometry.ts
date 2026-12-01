@@ -1,5 +1,5 @@
 /**
- * The little plane geometry the Slovenian places need, on WGS 84 longitudes and latitudes
+ * The little plane geometry the places need (Slovenia's municipalities, Zagreb's districts), on WGS 84 longitudes and latitudes
  * (Slovenia spans three degrees: a ray cast on degrees decides inside or outside as well as on a
  * projection would). Pure functions, no I/O.
  */

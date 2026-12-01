@@ -55,5 +55,5 @@ export async function pageSourcesOf(page: PractitionerPage, locale: Locale) {
 			credited,
 		),
 	);
-	return { sources, slovenianDates, sourceDates };
+	return { sources, slovenianDates, sourceDates, croatianDates };
 }

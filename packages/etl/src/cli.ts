@@ -297,7 +297,10 @@ async function fetchSiPlacesOnce() {
 	}
 }
 
-/** Downloads GeoNames' Croatian files to a temporary directory, removed once they are read. */
+/**
+ * Downloads the Croatian places' files (GeoNames', the register's addresses, Zagreb's districts)
+ * to a temporary directory, removed once they are read.
+ */
 async function fetchHrPlacesOnce() {
 	const dir = await mkdtemp(join(tmpdir(), "apercura-etl-hr-places-"));
 	try {

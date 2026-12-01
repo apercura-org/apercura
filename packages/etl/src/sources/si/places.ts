@@ -23,8 +23,14 @@ import { SI_REGIONS } from "@apercura/core/country";
 import { z } from "zod";
 import type { Sql } from "../../lib/db";
 import { downloadFile } from "../../lib/files";
+import {
+	AreaIndex,
+	bboxCentre,
+	bboxOf,
+	type Point,
+	type PolygonGeometry,
+} from "../../lib/geometry";
 import { type ExistingPlace, type PlaceRow, type PlacesStats, writePlaces } from "../../lib/places";
-import { AreaIndex, bboxCentre, bboxOf, type Point, type PolygonGeometry } from "./geometry";
 
 /** The RPE's web feature service. */
 export const GURS_WFS = "https://ipi.eprostor.gov.si/wfs-si-gurs-rpe/wfs";

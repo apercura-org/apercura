@@ -25,6 +25,7 @@ import {
 	HR_DOCTOR_LIST_IDS,
 	HR_FACILITY_LIST_IDS,
 	HR_LIST_IDS,
+	HR_STREET_SOURCE_IDS,
 	HZZO_LISTS_PAGE,
 } from "./index";
 
@@ -60,7 +61,21 @@ describe("the Croatian adapter", () => {
 	});
 
 	it("names the insurer's lists under its Otvorena dozvola, and GeoNames under CC BY 4.0", () => {
-		expect(croatia.registries.map((source) => source.id)).toEqual([...HR_LIST_IDS, "hr-geonames"]);
+		expect(croatia.registries.map((source) => source.id)).toEqual([
+			...HR_LIST_IDS,
+			"hr-geonames",
+			...HR_STREET_SOURCE_IDS,
+		]);
+		// Zagreb's streets: the DGU's addresses and the City's districts, under the Government's
+		// Otvorena dozvola, with the sentence it asks for.
+		for (const id of HR_STREET_SOURCE_IDS) {
+			const source = croatia.registries.find((item) => item.id === id);
+			expect(source?.provides).toEqual(["places"]);
+			expect(source?.licenceUrl).toBe("https://data.gov.hr/otvorena-dozvola");
+			expect(source?.attribution).toBe(
+				"Sadrži informacije tijela javne vlasti u skladu s Otvorenom dozvolom",
+			);
+		}
 		expect(HR_LIST_IDS).toEqual([...HR_DOCTOR_LIST_IDS, ...HR_FACILITY_LIST_IDS]);
 		for (const id of HR_LIST_IDS) {
 			const list = croatia.registries.find((source) => source.id === id);
@@ -75,7 +90,7 @@ describe("the Croatian adapter", () => {
 				"Sadrži informacije tijela javne vlasti u skladu s Otvorenom dozvolom",
 			);
 		}
-		const places = croatia.registries.at(-1);
+		const places = croatia.registries.find((source) => source.id === "hr-geonames");
 		expect(places?.provides).toEqual(["places"]);
 		expect(places?.licence).toContain("CC BY 4.0");
 	});

@@ -325,7 +325,8 @@ Flags (etl:hr):
   --dry-run, --approve=<run_id>, --force, --source-dir <path>, --offline, --work-dir <path>
                           As for etl:at. --source-dir reads hzzo-opca.xlsx, hzzo-ped.xlsx,
                           hzzo-gin.xlsx and hzzo-dent.xlsx (and the places' hr-geonames.txt,
-                          hr-postcodes.txt and hr-places-state.json on a first run) instead
+                          hr-postcodes.txt, hr-places-state.json, hr-dgu-addresses.zip and
+                          hr-zagreb-districts.zip on a first run) instead
                           of the insurer's page. A list that cannot be read is left out
                           (exit code 3).
 

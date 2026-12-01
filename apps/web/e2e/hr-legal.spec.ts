@@ -79,9 +79,15 @@ test("the privacy notice and the data page credit both sources, HZZO's with its 
 		).toBeVisible();
 		await expect(page.getByText(GEONAMES, { exact: true }).first()).toBeVisible();
 	}
-	// The HZZO lists share one credit line, printed once on the privacy notice.
+	// Each source has its own credit line, each HZZO list dated by its own data (#292): the nine
+	// lists, GeoNames, and the DGU's addresses and Zagreb's districts that place Zagreb's streets.
 	await page.goto("/hr/zastita-osobnih-podataka");
-	await expect(page.locator("#sources [data-attribution]")).toHaveCount(2);
+	await expect(page.locator("#sources [data-attribution]")).toHaveCount(12);
+	await expect(
+		page
+			.getByText(/Otvorenom dozvolom, \d{2}\. \d{2}\. \d{4}\., https:\/\/geoportal\.dgu\.hr\//)
+			.first(),
+	).toBeVisible();
 	// The private practices named after their holders are covered, and can be objected to.
 	await expect(page.getByRole("heading", { name: /privatnim praksama/ })).toBeVisible();
 	await page.goto("/hr/podaci");

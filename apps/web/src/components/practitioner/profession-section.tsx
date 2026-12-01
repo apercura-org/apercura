@@ -1,4 +1,4 @@
-import { type BeIdScheme, beDisplayId } from "@apercura/core";
+import { type BeIdScheme, beDisplayId, isHrDerivedScheme } from "@apercura/core";
 import { IE_HSE_ATLAS_DATE } from "@apercura/core/country";
 import {
 	CZ_SPECIALIST,
@@ -266,10 +266,7 @@ export async function ProfessionSection({
 	const croatianActivities = croatianOf("hr-hzzo-djelatnost");
 	const croatianAreas = croatianOf("hr-hzzo-podrucje");
 	// The pharmacies' and hospitals' lists number none of them: no code to print, only the list.
-	const croatianCode =
-		croatianInstitution &&
-		payload.idScheme !== "HR-HZZO-LJEK" &&
-		payload.idScheme !== "HR-HZZO-BOL";
+	const croatianCode = croatianInstitution && !isHrDerivedScheme(payload.idScheme);
 	// Latvia lists places: a GP practice names its GPs as the National Health Service publishes
 	// them; a pharmacy says whether it is a pharmacy or a branch.
 	const latvian = payload.country === "LV";
@@ -289,10 +286,13 @@ export async function ProfessionSection({
 	return (
 		<section aria-labelledby="profession-heading" className={rhythm.section}>
 			<h2 id="profession-heading" className={sectionTitle}>
-				{t("professionHeading")}
+				{croatianInstitution ? t("croatianFacts.heading") : t("professionHeading")}
 			</h2>
 			<FactList missing={(fields) => tP("notProvidedList", { fields })}>
-				<Fact label={tP("fields.profession")} value={professionLabel} />
+				<Fact
+					label={croatianInstitution ? t("croatianFacts.kind") : tP("fields.profession")}
+					value={professionLabel}
+				/>
 				{practice ? null : swedish ? (
 					<>
 						<Fact

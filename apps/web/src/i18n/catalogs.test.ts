@@ -190,6 +190,13 @@ function shapeOf(message: string): Shape {
 	return shape;
 }
 
+/**
+ * Texts of the English source only one market's pages read (catalog-fallbacks.test.ts names
+ * them all), with plurals: a catalog over the English one inherits them, with English's forms,
+ * and never prints them (Croatia's institutions, #292).
+ */
+const ONE_MARKET: Readonly<Record<string, MarketCountry>> = { "Listing.croatian.": "HR" };
+
 /** Gendered labels may take a `gender` argument the English source does not need. */
 const GENDERED = /^taxonomy\.(profession|listing|practiceKind)\./;
 
@@ -224,6 +231,9 @@ describe.each(LOCALES)("the %s catalog", (locale) => {
 			.pluralCategories;
 		const short: string[] = [];
 		for (const [key, message] of target) {
+			// A text only one market's pages read: another market's catalog inherits it unread.
+			const only = Object.entries(ONE_MARKET).find(([prefix]) => key.startsWith(prefix))?.[1];
+			if (only && only !== marketOf(locale)) continue;
 			for (const plural of shapeOf(message).plurals) {
 				const missing = categories.filter((category) => !plural.options.includes(category));
 				if (missing.length > 0) short.push(`${key} (${missing.join(", ")})`);

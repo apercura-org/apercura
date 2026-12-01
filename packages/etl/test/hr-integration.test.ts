@@ -163,9 +163,9 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.sites).toBe(865);
-		expect(totals.placed).toBe(865);
-		expect(totals.located).toBe(865);
+		expect(totals.sites).toBe(869);
+		expect(totals.placed).toBe(869);
+		expect(totals.located).toBe(869);
 		expect(totals.byProfession).toEqual({
 			HR_FAMILY_DOCTOR: 723,
 			HR_PAEDIATRICIAN: 102,
@@ -178,7 +178,7 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 			HR_HOME_PHYSIOTHERAPY: 2,
 			HR_HOME_NURSING: 112,
 			HR_LABORATORY: 47,
-			HR_PHARMACY: 424,
+			HR_PHARMACY: 428,
 			HR_PHARMACY_DEPOT: 1,
 			HR_HOSPITAL: 25,
 		});
@@ -207,6 +207,9 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 		`;
 		expect(run?.files["hr-hzzo-opca"]?.lastModified).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 		expect(run?.files["hr-geonames"]?.lastModified).toBe("2026-11-20");
+		// Zagreb's streets were read with the places: their sources are dated by the same day.
+		expect(run?.files["hr-dgu-adrese"]?.lastModified).toBe("2026-11-20");
+		expect(run?.files["hr-zagreb-cetvrti"]?.lastModified).toBe("2026-11-20");
 		const croatia = await snapshot("HR");
 		expect((await runFrance(frDir(), { force: true })).status).toBe("succeeded");
 		expect(await snapshot("HR")).toEqual(croatia);
@@ -331,10 +334,12 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 		`;
 		expect(hospital?.listing_slug).toBe("bolnice");
 		const site = (await page(hospital?.national_id ?? ""))?.activities[0]?.site;
+		// The directory writes only "Grad Zagreb": the district of its street, by the register.
 		expect(site).toMatchObject({
 			addressLine: "Uzorna cesta 3",
 			postcode: "10000",
 			locality: "Zagreb",
+			placeName: "Novi Zagreb - zapad",
 		});
 		// An institution's seat beside its pharmacy is no page of its own.
 		expect(
@@ -342,6 +347,41 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 				"directory.practitioners WHERE country = 'HR' AND id_scheme = 'HR-HZZO-LJEK' AND last_name = 'Ljekarna Primjer'",
 			),
 		).toBe(3);
+	});
+
+	it("places Zagreb's pharmacies in the district of their street, else in the city", async () => {
+		const sites = await sql<
+			{ address_line: string; postcode: string | null; kind: string; code: string }[]
+		>`
+			SELECT s.address_line, s.postcode, pl.kind, pl.code
+			FROM directory.practitioners p
+			JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+			JOIN directory.sites s ON s.id = a.site_id
+			JOIN directory.places pl ON pl.id = s.place_id
+			WHERE p.country = 'HR' AND p.last_name = 'Ljekarna Ogledna'
+			ORDER BY s.address_line
+		`;
+		expect(sites).toEqual([
+			// A Zagreb street the list gave its town's name: in Zagreb, without that town's post office.
+			{ address_line: "Avenija Velika Gorica 5", postcode: null, kind: "commune", code: "8531826" },
+			// A street the register does not know: the City of Zagreb, never a district by default.
+			{ address_line: "Nepoznata ulica 1", postcode: "10000", kind: "department", code: "21" },
+			{ address_line: "Primjerna ulica 14", postcode: "10000", kind: "commune", code: "8531826" },
+			{ address_line: "Primjerna ulica 3", postcode: "10000", kind: "commune", code: "8531816" },
+		]);
+		// Placed in the city as a whole, the pharmacy is listed on the City of Zagreb's page.
+		const [listed] = await sql<{ practitioner_count: number }[]>`
+			SELECT lp.practitioner_count FROM directory.landing_pages lp
+			JOIN directory.places p ON p.id = lp.place_id
+			WHERE lp.listing_slug = 'ljekarne' AND p.country = 'HR' AND p.kind = 'department'
+				AND p.code = '21'
+		`;
+		expect(listed?.practitioner_count).toBe(5);
+		expect(
+			await count(
+				"directory.practitioners WHERE country = 'HR' AND last_name = 'Ljekarna Ogledna' AND indexable",
+			),
+		).toBe(4);
 	});
 
 	it("lists Croatia by county and town", async () => {

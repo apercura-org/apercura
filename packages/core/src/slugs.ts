@@ -1074,6 +1074,14 @@ export const HR_FACILITY_ID_SCHEMES = (Object.keys(HR_ID_SCHEMES) as HrIdScheme[
 
 export type HrFacilityIdScheme = (typeof HR_FACILITY_ID_SCHEMES)[number];
 
+/**
+ * True for a Croatian scheme whose key Apercura derives (a pharmacy's, a hospital's): no code
+ * HZZO gives, so no page, header or structured data may present it as one (#292).
+ */
+export function isHrDerivedScheme(scheme: string | null | undefined): boolean {
+	return scheme === "HR-HZZO-LJEK" || scheme === "HR-HZZO-BOL";
+}
+
 /** The schemes, longest letters first, so `hrs` is tried before `hr`. */
 const HR_SCHEMES_BY_PREFIX = (Object.keys(HR_ID_SCHEMES) as HrIdScheme[]).sort(
 	(a, b) => HR_ID_SCHEMES[b].prefix.length - HR_ID_SCHEMES[a].prefix.length,

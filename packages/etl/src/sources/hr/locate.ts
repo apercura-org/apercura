@@ -4,25 +4,40 @@
  * Grada Zagreba`) among the counties of the insurer's regional office, and its point, from its
  * settlement (`Naselje`). No geocoder is called: the lists give no coordinates and no postcode;
  * a practice is placed at its settlement, else at its municipality's seat, never at its building.
- * Pure functions, no I/O.
+ *
+ * A Zagreb practice whose list writes only the city ("Zagreb", "Grad Zagreb": the pharmacies,
+ * the hospitals, the outpatient care) is put in the city district of its street and house
+ * number, by the register's addresses (`./streets.ts`), at the district's point; when the
+ * district cannot be told, in the City of Zagreb as a whole, never in a district picked by
+ * default. Pure functions, no I/O.
  */
 import { caseLabel, foldLabel, foldWord, houseNumber } from "./names";
 import type { HrLocator, HrLocatorCommune, HrLocatorSettlement } from "./places";
+import { HrStreetIndex, splitStreetLine, ZAGREB_COUNTY } from "./streets";
 
 /** How a practice was placed, best first. */
 export type HrPlacedBy =
 	/** Its settlement, in its town or municipality. */
 	| "settlement"
+	/** Zagreb's district of its street and house number (the list names only the city). */
+	| "street"
 	/** Its town or municipality by name, at its seat (the settlement is unknown). */
 	| "commune"
 	/** Its settlement by name in its county, the municipality's name being unknown. */
 	| "countySettlement"
 	/** The post office's settlement, the town's name being unknown to the places. */
-	| "postcode";
+	| "postcode"
+	/** The City of Zagreb as a whole: the district of its address cannot be told. */
+	| "city";
+
+/** The names a list gives the City of Zagreb as a whole, folded. */
+const WHOLE_CITY = new Set(["zagreb", "grad zagreb"]);
 
 export type HrLocation = {
-	/** The commune's GeoNames code: the practice's place. */
-	commune: string;
+	/** The commune's GeoNames code: the practice's place; null for the county as a whole. */
+	commune: string | null;
+	/** The county's official code (`21`: the City of Zagreb). */
+	county: string;
 	longitude: number;
 	latitude: number;
 	by: HrPlacedBy;
@@ -30,6 +45,8 @@ export type HrLocation = {
 	settlement: string | null;
 	/** Its post office, when the settlement has exactly one. */
 	postcode: string | null;
+	/** True when the practice is put in another town than the one its list names (its street's). */
+	moved?: boolean;
 };
 
 /**
@@ -85,8 +102,11 @@ export class HrLocatorIndex {
 	private readonly communes = new Map<string, HrLocatorCommune>();
 	/** Folded words of the places' names, and their spelling (`zdenci` → `Zdenci`). */
 	readonly proper = new Map<string, string | null>();
+	/** Zagreb's streets and districts, when the places were read with them. */
+	private readonly streets: HrStreetIndex | null;
 
 	constructor(readonly locator: HrLocator) {
+		this.streets = locator.streets ? new HrStreetIndex(locator.streets) : null;
 		for (const commune of locator.communes) {
 			this.communes.set(commune.code, commune);
 			const key = foldLabel(commune.name);
@@ -124,19 +144,112 @@ export class HrLocatorIndex {
 	}
 
 	/**
-	 * Locates one practice: its commune by the list's name in the office's counties; then its
+	 * Locates one practice: in Zagreb's district of its street when the list names only the City
+	 * of Zagreb (`inZagreb`); else its commune by the list's name in the office's counties; then its
 	 * settlement by name in that commune (else in its county, nearest the commune's seat); else the
 	 * commune's seat. Without a commune of that name, the settlement by name in the counties gives
 	 * the commune. Null when neither name is known. A postcode the row gives (a hospital's, which
 	 * names no office) picks, among settlements of one name, those it serves.
+	 *
+	 * A practice of the Zagreb office put outside the city is in Zagreb when the list wrote a word
+	 * of its street as its town (`Avenija Dubrava 49, 10342 Dubrava`): the town's name is in the
+	 * street's, the street is Zagreb's word for word (`Dubrava` in the register), and none of the
+	 * streets the register knows in the town the list names is it.
 	 */
 	locate(row: {
 		office: string;
 		settlement: string | null;
 		municipality: string | null;
 		postcode?: string | null;
+		/** The street and number apart (`street`, `number`), or in one line (`line`). */
+		street?: string | null;
+		number?: string | null;
+		line?: string | null;
 	}): HrLocation | null {
 		const counties = countiesOfOffice(row.office);
+		const address = row.line
+			? splitStreetLine(row.line)
+			: { street: row.street ?? null, number: row.number ?? null };
+		const coversZagreb = !counties || counties.includes(ZAGREB_COUNTY);
+		if (coversZagreb && this.namesWholeCity(row)) {
+			return this.inZagreb(address.street, address.number, row.settlement);
+		}
+		const location = this.locateByName(row, counties);
+		const town = row.settlement ? foldLabel(row.settlement) : "";
+		if (
+			location &&
+			counties?.includes(ZAGREB_COUNTY) &&
+			location.county !== ZAGREB_COUNTY &&
+			town &&
+			` ${foldLabel(address.street ?? "")} `.includes(` ${town} `) &&
+			this.streets?.lacksStreet(row.settlement, address.street)
+		) {
+			const found = this.streets.district(address.street, address.number);
+			const district = found?.exact ? this.atDistrict(found.code) : null;
+			if (district) return { ...district, moved: true };
+		}
+		return location;
+	}
+
+	/** True when the list names the City of Zagreb as a whole, not one of its districts. */
+	private namesWholeCity(row: { settlement: string | null; municipality: string | null }) {
+		const settlement = row.settlement ? foldLabel(row.settlement) : "";
+		const municipality = row.municipality ? foldLabel(row.municipality) : "";
+		return municipality ? WHOLE_CITY.has(municipality) : WHOLE_CITY.has(settlement);
+	}
+
+	/**
+	 * A practice of the City of Zagreb, from its street and house number: at the point of the
+	 * district they are in; else in the city as a whole (its county), at the city's point.
+	 */
+	inZagreb(
+		street: string | null,
+		number: string | null,
+		settlement: string | null = null,
+	): HrLocation {
+		const found = this.streets?.district(street, number, settlement);
+		const district = found ? this.atDistrict(found.code) : null;
+		if (district) return district;
+		const city =
+			[...(this.settlementsByName.get("zagreb") ?? [])]
+				.filter((settlement) => settlement.county === ZAGREB_COUNTY)
+				.sort((a, b) => b.population - a.population)[0] ?? null;
+		const seat = city ?? this.locator.communes.find((item) => item.county === ZAGREB_COUNTY);
+		return {
+			commune: null,
+			county: ZAGREB_COUNTY,
+			longitude: seat?.longitude ?? 15.97798,
+			latitude: seat?.latitude ?? 45.81444,
+			by: "city",
+			settlement: "Zagreb",
+			postcode: null,
+		};
+	}
+
+	/** A Zagreb district's point, the address's town line being the city's name. */
+	private atDistrict(code: string): HrLocation | null {
+		const commune = this.communes.get(code);
+		if (!commune) return null;
+		return {
+			commune: commune.code,
+			county: commune.county,
+			longitude: commune.longitude,
+			latitude: commune.latitude,
+			by: "street",
+			settlement: "Zagreb",
+			postcode: null,
+		};
+	}
+
+	/** `locate` by the names of the settlement and municipality alone. */
+	private locateByName(
+		row: {
+			settlement: string | null;
+			municipality: string | null;
+			postcode?: string | null;
+		},
+		counties: readonly string[] | null,
+	): HrLocation | null {
 		const inCounties = <T extends { county: string }>(items: readonly T[]) =>
 			counties ? items.filter((item) => counties.includes(item.county)) : [...items];
 		const settlementKey = row.settlement ? foldLabel(row.settlement) : "";
@@ -165,6 +278,7 @@ export class HrLocatorIndex {
 			if (settlement) {
 				return {
 					commune: commune.code,
+					county: commune.county,
 					longitude: settlement.longitude,
 					latitude: settlement.latitude,
 					by: "settlement",
@@ -174,6 +288,7 @@ export class HrLocatorIndex {
 			}
 			return {
 				commune: commune.code,
+				county: commune.county,
 				longitude: commune.longitude,
 				latitude: commune.latitude,
 				by: "commune",
@@ -187,6 +302,7 @@ export class HrLocatorIndex {
 		if (settlement?.commune) {
 			return {
 				commune: settlement.commune,
+				county: settlement.county,
 				longitude: settlement.longitude,
 				latitude: settlement.latitude,
 				by: "countySettlement",
@@ -199,17 +315,22 @@ export class HrLocatorIndex {
 
 	/**
 	 * Locates a place by its postcode alone, when its list writes the town in a way the places do
-	 * not (`Sl. Brod`, `V.Gorica`, `Grad Zagreb`): the most populous settlement the post office
-	 * serves, in its commune. Null for a postcode no settlement has.
+	 * not (`Sl. Brod`, `V.Gorica`): the most populous settlement the post office serves, in its
+	 * commune. A post office of the City of Zagreb's (`10000`) serves several districts: the
+	 * practice is in the city as a whole. Null for a postcode no settlement has.
 	 */
 	locateByPostcode(postcode: string | null | undefined): HrLocation | null {
 		if (!postcode) return null;
-		const settlement = [...(this.settlementsByPostcode.get(postcode) ?? [])].sort(
+		const served = this.settlementsByPostcode.get(postcode) ?? [];
+		if (served.some((settlement) => settlement.county === ZAGREB_COUNTY)) {
+			return { ...this.inZagreb(null, null), postcode };
+		}
+		const settlement = [...served].sort(
 			(a, b) =>
 				Number(Boolean(b.commune)) - Number(Boolean(a.commune)) || b.population - a.population,
 		)[0];
 		if (!settlement) return null;
-		// A settlement without a commune of its own (a city of districts): the nearest one of its county.
+		// A settlement without a commune of its own: the nearest one of its county.
 		const commune =
 			settlement.commune ??
 			this.locator.communes
@@ -218,6 +339,7 @@ export class HrLocatorIndex {
 		if (!commune) return null;
 		return {
 			commune,
+			county: settlement.county,
 			longitude: settlement.longitude,
 			latitude: settlement.latitude,
 			by: "postcode",

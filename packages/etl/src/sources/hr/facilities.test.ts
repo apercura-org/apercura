@@ -294,10 +294,10 @@ describe("an institution's page", () => {
 describe("the lists published as .xls", () => {
 	it("reads a pharmacy per pharmacy and depot, never an institution's seat beside them", () => {
 		const result = parsePharmacyList(writeXls([{ name: "LJEKARNE", rows: pharmacyRows() }]));
-		expect(result.lines).toBe(426);
+		expect(result.lines).toBe(430);
 		expect(result.skipped).toEqual({ note: 1, seat: 1 });
 		expect(result.quarantined).toEqual([]);
-		expect(result.rows).toHaveLength(425);
+		expect(result.rows).toHaveLength(429);
 		const own = result.rows.filter((row) => row.name === "Ljekarna Primjer");
 		expect(own.map((row) => [row.professionCode, row.locations[0]?.settlement])).toEqual([
 			["HR_PHARMACY", "Bjelovar"],
@@ -336,14 +336,21 @@ describe("the lists published as .xls", () => {
 		);
 	});
 
-	it("places a hospital by its post office when the places do not know its town", () => {
+	it("places a hospital of `Grad Zagreb` in the city as a whole without Zagreb's streets", () => {
 		const batch = buildHrBatch([], index(), [
 			parseHospitalDirectory(writeXls([{ name: "2021", rows: hospitalRows() }])),
 		]);
 		expect(batch.unplaced).toEqual({});
 		const zagreb = batch.sites.find((site) => site.address_line === "Uzorna cesta 3");
-		expect(zagreb).toMatchObject({ kind: "hospital", settlement: "Zagreb", postcode: "10000" });
-		expect(batch.placedBy.postcode).toBe(1);
+		// Never a district picked by default: the City of Zagreb, its post office the list's.
+		expect(zagreb).toMatchObject({
+			kind: "hospital",
+			settlement: "Zagreb",
+			postcode: "10000",
+			commune: null,
+			county: "21",
+		});
+		expect(batch.placedBy.city).toBe(1);
 		expect(batch.people.find((person) => person.last_name.startsWith("Specijalna"))?.slug).toMatch(
 			/^specijalna-bolnica-primjer-hrb[0-9a-f]{10}$/,
 		);

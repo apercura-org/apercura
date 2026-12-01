@@ -784,7 +784,17 @@
 			"activities": "Attività convenzionate",
 			"areas": "Comuni serviti",
 			"listed": "HZZO",
-			"listedValue": "Elencato dall’HZZO, l’assicurazione sanitaria croata, come convenzionato"
+			"listedValue": "Elencato dall’HZZO, l’assicurazione sanitaria croata, come convenzionato",
+			"pageKey": "Chiave della pagina (Apercura)",
+			"unclaimedNote": "Creata a partire dai dati aperti dell’HZZO. La struttura non l’ha ancora completata.",
+			"verifiedNote": "Completata dalla struttura, la cui identità è stata verificata.",
+			"sitesHeading": "Sedi",
+			"heading": "Tipo di struttura e convenzione",
+			"kind": "Tipo di struttura",
+			"noPhone": "Per questa struttura non è pubblicato alcun numero di telefono.",
+			"ringHeading": "Altre strutture: {occupation} a {place}",
+			"metaDescription": "{name}, {occupation}: sedi e indirizzi, dai dati aperti dell’HZZO.",
+			"metaDescriptionPlace": "{name}, {occupation} a {place}: sedi e indirizzi, dai dati aperti dell’HZZO."
 		}
 	},
 	"Institutional": {
@@ -1780,7 +1790,24 @@
 		"authoritiesHeading": "{listing}: autorità locali di {place}",
 		"pharmacyCoverage": "Le farmacie sono elencate solo per {states}: gli altri Länder non pubblicano un elenco aggiornato delle loro farmacie come dati aperti.",
 		"gpCoverage": "Gli studi di medicina generale sono elencati quando l’elenco delle strutture sanitarie del Ministero dell’Interno ne indica l’indirizzo: circa un quarto degli studi convenzionati con il Servizio sanitario nazionale. Gli altri lo saranno non appena il loro indirizzo sarà pubblicato come dati aperti.",
-		"healthCentreCoverage": "I centri di salute sono elencati solo per {regions}: le altre regioni non pubblicano l’elenco dei loro centri di salute con una licenza aperta."
+		"healthCentreCoverage": "I centri di salute sono elencati solo per {regions}: le altre regioni non pubblicano l’elenco dei loro centri di salute con una licenza aperta.",
+		"croatian": {
+			"count": "{count, plural, one {# struttura} many {# di strutture} other {# strutture}}",
+			"pages": "{count, plural, one {# pagina} many {# di pagine} other {# pagine}}",
+			"metaTitle": "{count, plural, one {{listing} a {place}: # struttura · Apercura} many {{listing} a {place}: # di strutture · Apercura} other {{listing} a {place}: # strutture · Apercura}}",
+			"metaDescription": "{count, plural, one {# struttura come {occupation} a {place} negli elenchi dell’HZZO: sedi e indirizzi.} many {# di strutture come {occupation} a {place} negli elenchi dell’HZZO: sedi e indirizzi.} other {# strutture come {occupation} a {place} negli elenchi dell’HZZO: sedi e indirizzi.}}",
+			"metaDescriptionPage": "{count, plural, one {Pagina {page} di {pages}: # struttura come {occupation} a {place} negli elenchi dell’HZZO.} many {Pagina {page} di {pages}: # di strutture come {occupation} a {place} negli elenchi dell’HZZO.} other {Pagina {page} di {pages}: # strutture come {occupation} a {place} negli elenchi dell’HZZO.}}",
+			"metaDescriptionPageRange": "{count, plural, one {Pagina {page} di {pages}, da {first} a {last}: # struttura come {occupation} a {place} negli elenchi dell’HZZO.} many {Pagina {page} di {pages}, da {first} a {last}: # di strutture come {occupation} a {place} negli elenchi dell’HZZO.} other {Pagina {page} di {pages}, da {first} a {last}: # strutture come {occupation} a {place} negli elenchi dell’HZZO.}}",
+			"lead": "{count, plural, one {Gli elenchi dell’HZZO contano # struttura sotto questa voce con una sede a {place}.} many {Gli elenchi dell’HZZO contano # di strutture sotto questa voce con una sede a {place}.} other {Gli elenchi dell’HZZO contano # strutture sotto questa voce con una sede a {place}.}}",
+			"practitionersHeading": "{count, plural, one {La struttura} many {Le # di strutture} other {Le # strutture}}",
+			"hubMetaTitle": "{count, plural, one {{listing} in Croazia: # struttura · Apercura} many {{listing} in Croazia: # di strutture · Apercura} other {{listing} in Croazia: # strutture · Apercura}}",
+			"hubMetaDescription": "{count, plural, one {# struttura come {occupation} negli elenchi dell’HZZO, per contea: sedi e indirizzi.} many {# di strutture come {occupation} negli elenchi dell’HZZO, per contea: sedi e indirizzi.} other {# strutture come {occupation} negli elenchi dell’HZZO, per contea: sedi e indirizzi.}}",
+			"hubLead": "{count, plural, one {Gli elenchi dell’HZZO contano # struttura sotto questa voce con una sede in Croazia.} many {Gli elenchi dell’HZZO contano # di strutture sotto questa voce con una sede in Croazia.} other {Gli elenchi dell’HZZO contano # strutture sotto questa voce con una sede in Croazia.}}",
+			"departmentsIntro": "Scegli una contea per vedere le sue strutture, città e comuni.",
+			"columns": {
+				"practitioner": "Strutture"
+			}
+		}
 	},
 	"Directory": {
 		"metaTitle": "Elenco dei professionisti sanitari per luogo · Apercura",
@@ -12275,7 +12302,7 @@
 			"body": "HZZO updates its lists of contracted doctors and institutions every month; the directory checks them every week. A page changes only when its facts change in the lists.",
 			"importedAt": "Last import",
 			"checkedAt": "Sources last checked",
-			"listDate": "Data of HZZO’s lists",
+			"listDate": "Newest of HZZO’s lists",
 			"notImported": "The Croatian directory has not been imported yet on this site.",
 			"notImportedValue": "Not imported yet"
 		},
@@ -12335,14 +12362,23 @@
 				"hr-hzzo-bolnice": {
 					"use": "Hospitals, clinics, special hospitals, health resorts and hospices: names and addresses (an Excel 97–2003 file)",
 					"frequency": "When HZZO updates it"
+				},
+				"hr-dgu-adrese": {
+					"use": "Zagreb’s house numbers and streets, which put an institution whose list names only “Zagreb” in the city district of its address",
+					"frequency": "Weekly, by the State Geodetic Administration; read with the places"
+				},
+				"hr-zagreb-cetvrti": {
+					"use": "The outlines of Zagreb’s seventeen city districts, which the house numbers are placed in",
+					"frequency": "When the City of Zagreb updates them; read with the places"
 				}
 			},
 			"openLicence": "Otvorena dozvola (HZZO)",
 			"ccBy": "CC BY 4.0",
 			"odbl": "ODbL",
 			"changesHeading": "What was changed",
-			"changes": "HZZO’s lists are reused with these changes: names, practices and streets, which the lists write in capitals, are written with their usual capitals; each practice and location is placed in its town or municipality and at its settlement with GeoNames, or, where the list abbreviates its town, at its post office’s settlement; the doctors of the four lists of doctors are gathered in one directory, one page per doctor, the institutions of the other lists one page per institution and list, and the pharmacies and hospitals one page per pharmacy, depot or hospital; teams the lists name without a doctor, the seats of pharmacy institutions beside their pharmacies, and rows naming several towns without telling their addresses apart, are left out; the lists’ footnote marks are dropped from the activities; the columns a page does not need are never read.",
-			"licenceTerms": "HZZO’s open licence for the reuse of its information"
+			"changes": "HZZO’s lists are reused with these changes: names, practices and streets, which the lists write in capitals, are written with their usual capitals; each practice and location is placed in its town or municipality and at its settlement with GeoNames, or, where the list abbreviates its town, at its post office’s settlement; the doctors of the four lists of doctors are gathered in one directory, one page per doctor, the institutions of the other lists one page per institution and list, and the pharmacies and hospitals one page per pharmacy, depot or hospital; teams the lists name without a doctor, the seats of pharmacy institutions beside their pharmacies, and rows naming several towns without telling their addresses apart, are left out; the lists’ footnote marks are dropped from the activities; the columns a page does not need are never read. An institution whose list writes only “Zagreb” is put in the city district of its street and house number, from the State Geodetic Administration’s addresses and the City of Zagreb’s districts; in the City of Zagreb as a whole when its district cannot be told.",
+			"licenceTerms": "HZZO’s open licence for the reuse of its information",
+			"openLicenceGov": "Otvorena dozvola (data.gov.hr)"
 		},
 		"coverage": {
 			"heading": "Doctors and institutions listed",

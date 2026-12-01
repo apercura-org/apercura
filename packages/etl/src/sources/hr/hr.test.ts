@@ -265,10 +265,16 @@ describe("Croatia's places", () => {
 		expect(
 			index.locate({ office: "PU Split", settlement: "NEPOZNATO", municipality: "SPLIT" }),
 		).toMatchObject({ commune: "3190259", by: "commune", settlement: "Nepoznato" });
-		// An unknown municipality: the settlement's own.
+		// The City of Zagreb as a whole, without its streets: the city, never a district by default.
 		expect(
 			index.locate({ office: "PU Zagreb", settlement: "ZAGREB", municipality: "GRAD ZAGREB" }),
-		).toBeNull();
+		).toMatchObject({ commune: null, county: "21", by: "city", settlement: "Zagreb" });
+		expect(index.locateByPostcode("10000")).toMatchObject({
+			commune: null,
+			county: "21",
+			by: "city",
+			postcode: "10000",
+		});
 		expect(
 			index.locate({ office: "PU Split", settlement: "STOBREČ", municipality: "NEPOZNATO" }),
 		).toMatchObject({ commune: "3190259", by: "countySettlement" });

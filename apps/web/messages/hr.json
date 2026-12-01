@@ -1,18 +1,18 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "Otvoreni imenik ugovornih liječnika u Hrvatskoj iz podataka HZZO-a: liječnici obiteljske medicine, pedijatri, ginekolozi i doktori dentalne medicine.",
+		"description": "Otvoreni imenik liječnika i ustanova s ugovorom s HZZO-om: obiteljska medicina, pedijatrija, ginekologija, stomatologija, ljekarne i bolnice.",
 		"proTitle": "Vaša stranica već postoji · Apercura",
 		"proDescription": "Apercura objavljuje činjeničnu stranicu za svakog liječnika s HZZO-ovih popisa ugovornih liječnika. Pronađite svoju i besplatno je preuzmite.",
 		"searchTitle": "Pretraživanje · Apercura",
 		"galleryTitle": "Galerija komponenti · Apercura",
-		"homeTitle": "Apercura · Otvoreni imenik ugovornih liječnika u Hrvatskoj"
+		"homeTitle": "Apercura · Imenik ugovornih liječnika i ustanova u Hrvatskoj"
 	},
 	"Site": {
 		"skipLink": "Preskoči na sadržaj",
 		"wordmark": "Apercura",
 		"homeLink": "Apercura, početna stranica",
-		"runningHead": "Otvoreni imenik ugovornih liječnika u Hrvatskoj",
+		"runningHead": "Otvoreni imenik ugovornih liječnika i ustanova u Hrvatskoj",
 		"navLabel": "Glavni izbornik",
 		"navPro": "Za liječnike",
 		"navPatients": "Za pacijente",
@@ -110,7 +110,7 @@
 	},
 	"HomePage": {
 		"title": "Pronađite izabranog liječnika u Hrvatskoj",
-		"hook": "Svaki liječnik obiteljske medicine, pedijatar, ginekolog i doktor dentalne medicine s HZZO-ovih popisa ugovornih liječnika već ima svoju stranicu.",
+		"hook": "Svaki liječnik obiteljske medicine, pedijatar, ginekolog i doktor dentalne medicine s HZZO-ovih popisa ugovornih liječnika već ima svoju stranicu, kao i svaka ugovorna poliklinika, njega u kući, laboratorij, ljekarna i bolnica.",
 		"figure": "{count, plural, one {# stranica, besplatno za sve.} few {# stranice, besplatno za sve.} other {# stranica, besplatno za sve.}}",
 		"quickAccess": "Brzi pristup",
 		"specimen": {
@@ -158,7 +158,7 @@
 			}
 		},
 		"registry": {
-			"heading": "Iz HZZO-ovih popisa ugovornih liječnika",
+			"heading": "Iz HZZO-ovih popisa ugovornih liječnika i ustanova",
 			"intro": "Svaka stranica polazi od popisa liječnika s kojima Hrvatski zavod za zdravstveno osiguranje (HZZO) ima ugovor, a koje HZZO objavljuje uz Otvorenu dozvolu. Nitko ne plaća za upis i nitko nije izostavljen.",
 			"doctors": "Liječnici",
 			"dentists": "Doktori dentalne medicine",
@@ -167,7 +167,7 @@
 			"withAddress": "S javnom adresom ordinacije",
 			"count": "{count, number}",
 			"sourceLabel": "Izvor",
-			"sourceName": "Popisi doktora ugovorenih s HZZO-om",
+			"sourceName": "Popisi liječnika i ustanova ugovorenih s HZZO-om",
 			"updatedLabel": "Podaci od"
 		},
 		"pro": {
@@ -175,10 +175,10 @@
 			"body": "Vaša stranica već postoji. Preuzimanje je besplatno.",
 			"cta": "Pronađi svoju stranicu"
 		},
-		"tagline": "Otvoreni imenik ugovornih liječnika u Hrvatskoj.",
+		"tagline": "Otvoreni imenik ugovornih liječnika i ustanova u Hrvatskoj.",
 		"status": "U izradi.",
 		"market": {
-			"listingsHeading": "Po vrsti liječnika",
+			"listingsHeading": "Po vrsti liječnika i ustanove",
 			"placesHeading": "Po županijama",
 			"moreListings": "Prikaži više"
 		}
@@ -242,7 +242,7 @@
 		"unknownPlaceSuggest": "Jeste li mislili na jedno od ovih mjesta?",
 		"unknownPlaceBody": "Provjerite pravopis ili upišite drugo mjesto.",
 		"unlistedTitle": "„{who}” još nije u imeniku",
-		"unlistedBody": "U Hrvatskoj imenik zasad navodi liječnike obiteljske medicine, pedijatre, ginekologe i doktore dentalne medicine s kojima HZZO ima ugovor. Potražite radije ime ili pregledajte imenik.",
+		"unlistedBody": "U Hrvatskoj imenik zasad navodi liječnike obiteljske medicine, pedijatre, ginekologe i doktore dentalne medicine te poliklinike, njegu u kući, laboratorije, ljekarne i bolnice s kojima HZZO ima ugovor. Potražite radije ime ili pregledajte imenik.",
 		"regionalGapTitle": "{area}: još nije obuhvaćeno",
 		"regionalGapBody": "{listing}: otvoreni popisi iz kojih nastaje imenik zasad obuhvaćaju samo ova područja: {areas}. Potražite mjesto na jednom od njih ili pogledajte sva obuhvaćena područja.",
 		"regionalGapBodyMany": "{listing}: otvoreni popisi iz kojih nastaje imenik zasad obuhvaćaju samo dio područja (ukupno {count}), a ovo još ne. Pogledajte sva obuhvaćena područja.",
@@ -445,7 +445,17 @@
 			"activities": "Ugovorene djelatnosti",
 			"areas": "Područje rada",
 			"listed": "HZZO",
-			"listedValue": "HZZO ga navodi kao ugovornog subjekta"
+			"listedValue": "HZZO ga navodi kao ugovornog subjekta",
+			"pageKey": "Ključ stranice (Apercura)",
+			"unclaimedNote": "Izrađeno iz otvorenih podataka HZZO-a. Ustanova stranicu još nije dopunila.",
+			"verifiedNote": "Dopunila ju je ustanova čiji je identitet provjeren.",
+			"sitesHeading": "Lokacije",
+			"heading": "Vrsta ustanove i ugovor",
+			"kind": "Vrsta ustanove",
+			"noPhone": "Za ovu ustanovu nije objavljen broj telefona.",
+			"ringHeading": "Druge ustanove: {occupation}, {place}",
+			"metaDescription": "{name}, {occupation}: lokacije i adrese, iz otvorenih podataka HZZO-a.",
+			"metaDescriptionPlace": "{name}, {occupation}, {place}: lokacije i adrese, iz otvorenih podataka HZZO-a."
 		}
 	},
 	"Institutional": {
@@ -589,14 +599,14 @@
 			"carteVitaleYes": "Prihvaćaju iskaznicu zdravstvenog osiguranja",
 			"carteVitaleNo": "Ne prihvaćaju iskaznicu zdravstvenog osiguranja",
 			"bookingNotOpen": "Još nije dostupno",
-			"sources": "HZZO, popisi ugovorenih doktora (Otvorena dozvola); GeoNames (CC BY 4.0)"
+			"sources": "HZZO, popisi ugovornih liječnika i ustanova (Otvorena dozvola); GeoNames (CC BY 4.0)"
 		},
 		"communesHeading": "{listing}: gradovi i općine – {place}",
 		"nearbyHeading": "{listing}: obližnji gradovi i općine",
 		"allPlaces": "Prikaži sva mjesta",
 		"establishmentsHeading": "Ustanove – {place}",
 		"establishmentsIntro": "Bolnice, poliklinike i domovi zdravlja u kojima rade liječnici u kategoriji „{occupation}”.",
-		"allSpecialties": "Sve vrste liječnika – {place}",
+		"allSpecialties": "Sve vrste liječnika i ustanova – {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} u Hrvatskoj: # liječnik · Apercura} few {{listing} u Hrvatskoj: # liječnika · Apercura} other {{listing} u Hrvatskoj: # liječnika · Apercura}}",
 		"hubMetaDescription": "{count, plural, one {# liječnik u kategoriji „{occupation}” u Hrvatskoj, po županijama, iz otvorenih podataka HZZO-a: ordinacija i adresa{fees, select, sector {} other {}}.} few {# liječnika u kategoriji „{occupation}” u Hrvatskoj, po županijama, iz otvorenih podataka HZZO-a: ordinacije i adrese{fees, select, sector {} other {}}.} other {# liječnika u kategoriji „{occupation}” u Hrvatskoj, po županijama, iz otvorenih podataka HZZO-a: ordinacije i adrese{fees, select, sector {} other {}}.}}",
 		"hubTitle": "{listing} u Hrvatskoj",
@@ -608,25 +618,42 @@
 		"metaDescriptionPage": "{count, plural, one {Stranica {page} od {pages}: # liječnik u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} few {Stranica {page} od {pages}: # liječnika u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} other {Stranica {page} od {pages}: # liječnika u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.}}",
 		"metaDescriptionPageRange": "{count, plural, one {Stranica {page} od {pages}, od {first} do {last}: # liječnik u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} few {Stranica {page} od {pages}, od {first} do {last}: # liječnika u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} other {Stranica {page} od {pages}, od {first} do {last}: # liječnika u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.}}",
 		"hubMetaTitleShort": "{listing} u Hrvatskoj · Apercura",
-		"authoritiesHeading": "{listing}: gradovi i općine – {place}"
+		"authoritiesHeading": "{listing}: gradovi i općine – {place}",
+		"croatian": {
+			"count": "{count, plural, one {# ustanova} few {# ustanove} other {# ustanova}}",
+			"pages": "{count, plural, one {# stranica} few {# stranice} other {# stranica}}",
+			"metaTitle": "{count, plural, one {{listing} – {place}: # ustanova · Apercura} few {{listing} – {place}: # ustanove · Apercura} other {{listing} – {place}: # ustanova · Apercura}}",
+			"metaDescription": "{count, plural, one {# ustanova u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a: lokacija i adresa.} few {# ustanove u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a: lokacije i adrese.} other {# ustanova u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a: lokacije i adrese.}}",
+			"metaDescriptionPage": "{count, plural, one {Stranica {page} od {pages}: # ustanova u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} few {Stranica {page} od {pages}: # ustanove u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} other {Stranica {page} od {pages}: # ustanova u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.}}",
+			"metaDescriptionPageRange": "{count, plural, one {Stranica {page} od {pages}, od {first} do {last}: # ustanova u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} few {Stranica {page} od {pages}, od {first} do {last}: # ustanove u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.} other {Stranica {page} od {pages}, od {first} do {last}: # ustanova u kategoriji „{occupation}”, {place}, iz otvorenih podataka HZZO-a.}}",
+			"lead": "{count, plural, one {HZZO-ovi popisi u ovoj kategoriji navode # ustanovu s lokacijom u mjestu {place}.} few {HZZO-ovi popisi u ovoj kategoriji navode # ustanove s lokacijom u mjestu {place}.} other {HZZO-ovi popisi u ovoj kategoriji navode # ustanova s lokacijom u mjestu {place}.}}",
+			"practitionersHeading": "{count, plural, one {Ustanova} few {# ustanove} other {# ustanova}}",
+			"hubMetaTitle": "{count, plural, one {{listing} u Hrvatskoj: # ustanova · Apercura} few {{listing} u Hrvatskoj: # ustanove · Apercura} other {{listing} u Hrvatskoj: # ustanova · Apercura}}",
+			"hubMetaDescription": "{count, plural, one {# ustanova u kategoriji „{occupation}” u Hrvatskoj, po županijama, iz otvorenih podataka HZZO-a: lokacija i adresa.} few {# ustanove u kategoriji „{occupation}” u Hrvatskoj, po županijama, iz otvorenih podataka HZZO-a: lokacije i adrese.} other {# ustanova u kategoriji „{occupation}” u Hrvatskoj, po županijama, iz otvorenih podataka HZZO-a: lokacije i adrese.}}",
+			"hubLead": "{count, plural, one {HZZO-ovi popisi u ovoj kategoriji navode # ustanovu s lokacijom u Hrvatskoj.} few {HZZO-ovi popisi u ovoj kategoriji navode # ustanove s lokacijom u Hrvatskoj.} other {HZZO-ovi popisi u ovoj kategoriji navode # ustanova s lokacijom u Hrvatskoj.}}",
+			"departmentsIntro": "Odaberite županiju kako biste vidjeli njezine ustanove, gradove i općine.",
+			"columns": {
+				"practitioner": "Ustanove"
+			}
+		}
 	},
 	"Directory": {
-		"metaTitle": "Imenik liječnika po mjestima · Apercura",
-		"metaDescription": "Sve županije, gradovi i općine Hrvatske s liječnicima obiteljske medicine, pedijatrima, ginekolozima i doktorima dentalne medicine, iz otvorenih podataka HZZO-a.",
+		"metaTitle": "Imenik liječnika i ustanova po mjestima · Apercura",
+		"metaDescription": "Županije, gradovi i općine Hrvatske s liječnicima i ustanovama s HZZO-ovih popisa, od obiteljske medicine do ljekarni i bolnica.",
 		"title": "Imenik po mjestima",
-		"lead": "{count, plural, one {# liječnik s ordinacijom, po županijama.} few {# liječnika s ordinacijom, po županijama.} other {# liječnika s ordinacijom, po županijama.}}",
+		"lead": "{count, plural, one {# stranica liječnika i ustanova, po županijama.} few {# stranice liječnika i ustanova, po županijama.} other {# stranica liječnika i ustanova, po županijama.}}",
 		"otherRegion": "Druga mjesta",
 		"emptyTitle": "Imenik još nije uvezen",
 		"emptyBody": "HZZO-ovi popisi još nisu uvezeni na ovaj poslužitelj. Vratite se nakon sljedećeg uvoza.",
-		"placeMetaTitle": "Liječnici – {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# liječnik, {place}, po vrsti liječnika, iz otvorenih podataka HZZO-a.} few {# liječnika, {place}, po vrsti liječnika, iz otvorenih podataka HZZO-a.} other {# liječnika, {place}, po vrsti liječnika, iz otvorenih podataka HZZO-a.}}",
-		"placeTitle": "Liječnici – {place}",
-		"placeLead": "{count, plural, one {# liječnik s ordinacijom u mjestu {place}.} few {# liječnika s ordinacijom u mjestu {place}.} other {# liječnika s ordinacijom u mjestu {place}.}}",
-		"specialtiesHeading": "Po vrsti liječnika",
+		"placeMetaTitle": "Liječnici i ustanove – {place} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# stranica, {place}, po vrsti liječnika i ustanove, iz otvorenih podataka HZZO-a.} few {# stranice, {place}, po vrsti liječnika i ustanove, iz otvorenih podataka HZZO-a.} other {# stranica, {place}, po vrsti liječnika i ustanove, iz otvorenih podataka HZZO-a.}}",
+		"placeTitle": "Liječnici i ustanove – {place}",
+		"placeLead": "{count, plural, one {# stranica liječnika i ustanova u mjestu {place}.} few {# stranice liječnika i ustanova u mjestu {place}.} other {# stranica liječnika i ustanova u mjestu {place}.}}",
+		"specialtiesHeading": "Po vrsti liječnika i ustanove",
 		"communesHeading": "Gradovi i općine – {place}",
 		"arrondissementsHeading": "Po gradskim četvrtima",
 		"establishmentsHeading": "Ustanove – {place}",
-		"placeMetaTitleShort": "Liječnici – {place} · Apercura",
+		"placeMetaTitleShort": "Liječnici i ustanove – {place} · Apercura",
 		"authoritiesHeading": "Gradovi i općine – {place}",
 		"regionLink": "Sve u području {place}"
 	},
@@ -665,7 +692,7 @@
 		"noSuggestion": "Nema prijedloga. Pritisnite Traži za prikaz svih rezultata."
 	},
 	"OgImage": {
-		"runningHead": "Otvoreni imenik ugovornih liječnika",
+		"runningHead": "Otvoreni imenik ugovornih liječnika i ustanova",
 		"titles": {
 			"medecin": "Svaki liječnik već ima svoju stranicu.",
 			"chirurgien-dentiste": "Svaki doktor dentalne medicine već ima svoju stranicu.",
@@ -2183,7 +2210,7 @@
 			"body": "HZZO svaki mjesec ažurira svoje popise ugovorenih liječnika i ustanova; imenik ih provjerava svaki tjedan. Stranica se mijenja samo kada se njezini podaci promijene na popisima.",
 			"importedAt": "Posljednji uvoz",
 			"checkedAt": "Posljednja provjera izvora",
-			"listDate": "Podaci HZZO-ovih popisa",
+			"listDate": "Najnoviji HZZO-ov popis",
 			"notImported": "Hrvatski imenik još nije uvezen na ovu stranicu.",
 			"notImportedValue": "Još nije uvezeno"
 		},
@@ -2243,14 +2270,23 @@
 				"hr-hzzo-bolnice": {
 					"use": "Bolnice, klinike, specijalne bolnice, lječilišta i hospiciji: nazivi i adrese (datoteka formata Excel 97–2003)",
 					"frequency": "Kada ga HZZO ažurira"
+				},
+				"hr-dgu-adrese": {
+					"use": "Kućni brojevi i ulice Zagreba, prema kojima se ustanova čiji popis navodi samo „Zagreb” smješta u gradsku četvrt svoje adrese",
+					"frequency": "Tjedno, Državna geodetska uprava; čita se s mjestima"
+				},
+				"hr-zagreb-cetvrti": {
+					"use": "Granice sedamnaest gradskih četvrti Zagreba, u koje se smještaju kućni brojevi",
+					"frequency": "Kada ih Grad Zagreb ažurira; čita se s mjestima"
 				}
 			},
 			"openLicence": "Otvorena dozvola (HZZO)",
 			"ccBy": "CC BY 4.0",
 			"odbl": "ODbL",
 			"changesHeading": "Što je izmijenjeno",
-			"changes": "HZZO-ovi popisi ponovno se uporabljuju uz ove izmjene: imena, ordinacije i ulice, koje su na popisima napisane velikim slovima, pišu se uobičajenim velikim i malim slovima; svaka je ordinacija i lokacija pomoću GeoNamesa smještena u svoj grad ili općinu i u svoje naselje, ili, kada popis skraćuje naziv mjesta, u naselje svojeg poštanskog ureda; liječnici s četiriju popisa doktora okupljeni su u jedan imenik, jedna stranica po liječniku, ustanove s ostalih popisa jedna stranica po ustanovi i popisu, a ljekarne i bolnice jedna stranica po ljekarni, depou ili bolnici; timovi koje popisi navode bez liječnika, sjedišta ljekarničkih ustanova uz njihove ljekarne i retci koji navode više mjesta bez zasebne adrese za svako izostavljeni su; oznake bilježaka uklonjene su iz naziva djelatnosti; stupci koji stranici nisu potrebni nikada se ne čitaju.",
-			"licenceTerms": "HZZO-ova Otvorena dozvola za ponovnu uporabu informacija"
+			"changes": "HZZO-ovi popisi ponovno se uporabljuju uz ove izmjene: imena, ordinacije i ulice, koje su na popisima napisane velikim slovima, pišu se uobičajenim velikim i malim slovima; svaka je ordinacija i lokacija pomoću GeoNamesa smještena u svoj grad ili općinu i u svoje naselje, ili, kada popis skraćuje naziv mjesta, u naselje svojeg poštanskog ureda; liječnici s četiriju popisa doktora okupljeni su u jedan imenik, jedna stranica po liječniku, ustanove s ostalih popisa jedna stranica po ustanovi i popisu, a ljekarne i bolnice jedna stranica po ljekarni, depou ili bolnici; timovi koje popisi navode bez liječnika, sjedišta ljekarničkih ustanova uz njihove ljekarne i retci koji navode više mjesta bez zasebne adrese za svako izostavljeni su; oznake bilježaka uklonjene su iz naziva djelatnosti; stupci koji stranici nisu potrebni nikada se ne čitaju. Ustanova čiji popis navodi samo „Zagreb” smještena je u gradsku četvrt svoje ulice i kućnog broja, prema adresama Državne geodetske uprave i gradskim četvrtima Grada Zagreba; kada se četvrt ne može utvrditi, u Grad Zagreb kao cjelinu.",
+			"licenceTerms": "HZZO-ova Otvorena dozvola za ponovnu uporabu informacija",
+			"openLicenceGov": "Otvorena dozvola (data.gov.hr)"
 		},
 		"coverage": {
 			"heading": "Navedeni liječnici i ustanove",

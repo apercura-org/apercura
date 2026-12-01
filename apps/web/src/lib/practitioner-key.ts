@@ -23,10 +23,12 @@ import {
 	GB_ID_SCHEMES,
 	type GbIdScheme,
 	gbUrlKey,
+	type HrIdScheme,
 	hrUrlKey,
 	IE_ID_SCHEMES,
 	type IeIdScheme,
 	ieUrlKey,
+	isHrDerivedScheme,
 	LV_ID_SCHEMES,
 	type LvIdScheme,
 	lvUrlKey,
@@ -375,8 +377,8 @@ export function parseAnyPractitionerKey(segment: string): PractitionerKey | null
  */
 export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">): string {
 	// A Croatian pharmacy's or hospital's key is derived, not a number its list prints: its URL key.
-	if (key.idScheme === "HR-HZZO-LJEK" || key.idScheme === "HR-HZZO-BOL") {
-		return hrUrlKey(key.idScheme, key.nationalId);
+	if (isHrDerivedScheme(key.idScheme)) {
+		return hrUrlKey(key.idScheme as HrIdScheme, key.nationalId);
 	}
 	if (NO_ID_SCHEMES[key.idScheme as NoIdScheme]) return noOrgNumber(key.nationalId);
 	if (CY_ID_SCHEMES[key.idScheme as CyIdScheme]) {

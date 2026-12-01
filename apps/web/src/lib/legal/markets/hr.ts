@@ -1,8 +1,13 @@
-import { croatia, HR_LIST_IDS, type RegistrySource } from "@apercura/core/country";
+import {
+	croatia,
+	HR_LIST_IDS,
+	HR_STREET_SOURCE_IDS,
+	type RegistrySource,
+} from "@apercura/core/country";
 import { HR_PROFESSIONS } from "@apercura/core/taxonomy";
 import type { LegalContext, MarketLegal, SourceItem, SourceRow } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
-import { croatianAttribution, HR_PLACES_SOURCE_ID } from "~/lib/market";
+import { croatianAttribution } from "~/lib/market";
 import { getImportStatus, type ImportStatus } from "~/server/queries/registry";
 import {
 	audienceSection,
@@ -45,9 +50,6 @@ const AZOP_COMPLAINT = "https://azop.hr/zahtjev-za-utvrdivanje-povrede-prava/";
 const HZZO_LICENCE =
 	"https://hzzo.hr/pravo-na-pristup-informacijama/otvorena-dozvola-za-ponovnu-uporabu-informacija-hrvatskog-zavoda";
 
-/** The key of the one credit line the HZZO lists share. */
-const HZZO_CREDIT = "hr-hzzo";
-
 /** The kinds of doctor and institution listed, in the taxonomy's order. */
 const LISTED_KINDS = Object.keys(HR_PROFESSIONS);
 
@@ -67,6 +69,10 @@ function listsDate(status: ImportStatus | null): string | null {
 const isListSource = (source: RegistrySource) =>
 	(HR_LIST_IDS as readonly string[]).includes(source.id);
 
+/** The State Geodetic Administration's addresses and Zagreb's districts (Zagreb's streets). */
+const isStreetSource = (source: RegistrySource) =>
+	(HR_STREET_SOURCE_IDS as readonly string[]).includes(source.id);
+
 type Credit = {
 	key: string;
 	name: string;
@@ -78,40 +84,33 @@ type Credit = {
 };
 
 /**
- * Every distinct credit of the Croatian sources, once each: the HZZO lists share the
- * sentence HZZO's open licence asks for, dated by the newest list's data and followed by the page
- * they are published on; GeoNames keeps its own line.
+ * The credit of every Croatian source: each HZZO list with the sentence HZZO's open licence asks
+ * for, dated by that list's own data (the pharmacies' list may be years older than the
+ * doctors'), and the page the lists are published on; the State Geodetic Administration's
+ * addresses and Zagreb's districts with the same sentence, the day they were read and their own
+ * address; GeoNames with its own line.
  */
 function croatianCredits(status: ImportStatus | null): Credit[] {
-	const lists = croatia.registries.filter(isListSource);
-	const first = lists[0];
-	const credits: Credit[] = [];
-	if (first) {
-		credits.push({
-			key: HZZO_CREDIT,
-			name: "Popisi ugovornih subjekata HZZO-a",
-			publisher: first.publisher,
-			href: first.url,
-			licenceHref: first.licenceUrl ?? HZZO_LICENCE,
-			attribution: croatianAttribution(first.id, listsDate(status)),
-		});
-	}
-	for (const source of croatia.registries.filter((item) => item.id === HR_PLACES_SOURCE_ID)) {
-		credits.push({
-			key: source.id,
-			name: source.name,
-			publisher: source.publisher,
-			href: source.url,
-			licenceHref: source.licenceUrl ?? LINKS.ccBy4,
-			attribution: source.attribution ?? "",
-		});
-	}
-	return credits;
+	return croatia.registries.map((source) => ({
+		key: source.id,
+		name: source.name,
+		publisher: source.publisher,
+		href: source.url,
+		licenceHref: source.licenceUrl ?? (isListSource(source) ? HZZO_LICENCE : LINKS.ccBy4),
+		attribution:
+			isListSource(source) || isStreetSource(source)
+				? croatianAttribution(source.id, status?.files[source.id] ?? null)
+				: (source.attribution ?? ""),
+	}));
 }
 
 /** The licence of a Croatian source, as the data page names it. */
 const licenceKeyOf = (source: RegistrySource) =>
-	isListSource(source) ? "sources.openLicence" : "sources.ccBy";
+	isListSource(source)
+		? "sources.openLicence"
+		: isStreetSource(source)
+			? "sources.openLicenceGov"
+			: "sources.ccBy";
 
 export const croatiaLegal: MarketLegal = {
 	status: () => getImportStatus("hr"),
@@ -259,9 +258,7 @@ export const croatiaLegal: MarketLegal = {
 					sourcesTable(async (ctx: LegalContext) => {
 						const credits = croatianCredits(await getImportStatus("hr"));
 						const creditOf = (source: RegistrySource) =>
-							credits.find(
-								(credit) => credit.key === (isListSource(source) ? HZZO_CREDIT : source.id),
-							);
+							credits.find((credit) => credit.key === source.id);
 						return [
 							...croatia.registries.map((source): SourceRow => {
 								const credit = creditOf(source);
@@ -278,7 +275,10 @@ export const croatiaLegal: MarketLegal = {
 										source.licenceUrl ??
 										(isListSource(source) ? HZZO_LICENCE : LINKS.ccBy4),
 									attribution: attribution
-										? { text: attribution, lang: isListSource(source) ? "hr" : "en" }
+										? {
+												text: attribution,
+												lang: isListSource(source) || isStreetSource(source) ? "hr" : "en",
+											}
 										: null,
 									last: ctx.t(`sources.items.${source.id}.frequency`),
 									lang: "hr",

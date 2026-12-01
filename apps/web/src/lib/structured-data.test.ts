@@ -1231,3 +1231,56 @@ describe("practitionerNodes for Malta", () => {
 		);
 	});
 });
+describe("practitionerNodes for Croatia's institutions", () => {
+	const site: PracticePlaceInput = {
+		siteId: 1,
+		practiceKind: "office",
+		name: "Opća bolnica Primjer",
+		addressLine: "Uzorna cesta 3",
+		addressComplement: null,
+		postcode: "10000",
+		placeName: "Zagreb",
+		coordinates: { lat: 45.8, lon: 15.97 },
+		phone: null,
+		establishmentUrl: null,
+	};
+	const institution = (professionCode: string, idScheme: string, rpps: string) =>
+		({
+			...doctor,
+			url: `${ORIGIN}/hr/ustanova/opca-bolnica-primjer-hrb3fa9c01b2e`,
+			professionCode,
+			rpps,
+			idScheme,
+			country: "HR",
+			name: "Opća bolnica Primjer",
+			givenName: "",
+			familyName: "Opća bolnica Primjer",
+			honorificPrefix: null,
+			occupation: "Bolnica",
+			listingSlug: "bolnice",
+			places: [site],
+		}) satisfies PractitionerInput;
+
+	it("claims no identifier for a key Apercura derives (a hospital's, a pharmacy's)", () => {
+		for (const [code, scheme, type] of [
+			["HR_HOSPITAL", "HR-HZZO-BOL", "Hospital"],
+			["HR_PHARMACY", "HR-HZZO-LJEK", "Pharmacy"],
+		] as const) {
+			const node = nodeOf(practitionerNodes(institution(code, scheme, "3fa9c01b2e")), type);
+			expect(node.identifier, scheme).toBeUndefined();
+			expect(JSON.stringify(node), scheme).not.toMatch(/PropertyValue|HR-HZZO/);
+		}
+	});
+
+	it("keeps the code HZZO gives an institution of its other lists", () => {
+		const node = nodeOf(
+			practitionerNodes(institution("HR_POLYCLINIC", "HR-HZZO-SKZZ", "340534052")),
+			"MedicalClinic",
+		);
+		expect(node.identifier).toEqual({
+			"@type": "PropertyValue",
+			propertyID: "HR-HZZO-SKZZ",
+			value: "340534052",
+		});
+	});
+});
