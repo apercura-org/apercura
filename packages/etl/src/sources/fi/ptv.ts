@@ -16,9 +16,11 @@ import { writeFile } from "node:fs/promises";
 import { fiPtvKey, toE164Fi } from "@apercura/core";
 import {
 	FI_HEALTH_CLASS,
-	FI_PUBLIC_ORGANIZATION_TYPES,
 	type FiService,
 	fiLocationKind,
+	isFiHealthService,
+	isFiPublicOrganiser,
+	isFiSpecialisedCareOrganiser,
 } from "@apercura/core/taxonomy";
 import { USER_AGENT } from "../../lib/files";
 import { groupHospitalUnits } from "./hospitals";
@@ -69,11 +71,15 @@ export type PtvService = {
 	channelIds: string[];
 };
 
-/** An organisation of the snapshot: its names and type (`Region`, `Municipality`, `SotePublic`…). */
+/**
+ * An organisation of the snapshot: its names, type (`Region`, `Municipality`, `SotePublic`…) and
+ * business id (`3221318-2`, absent from snapshots taken before #277).
+ */
 export type PtvOrganization = {
 	id: string;
 	names: LanguageValue[];
 	type: string | null;
+	businessCode?: string | null;
 	parentId: string | null;
 };
 
@@ -229,7 +235,7 @@ function trimChannel(raw: unknown): PtvChannel | null {
 	};
 }
 
-/** An organisation of the API, trimmed to its names and type. */
+/** An organisation of the API, trimmed to its names, type and business id. */
 function trimOrganization(raw: unknown): PtvOrganization | null {
 	const organization = record(raw);
 	const id = text(organization.id);
@@ -238,6 +244,7 @@ function trimOrganization(raw: unknown): PtvOrganization | null {
 		id,
 		names: names(organization.organizationNames),
 		type: text(organization.organizationType),
+		businessCode: text(organization.businessCode),
 		parentId: text(organization.parentOrganizationId),
 	};
 }
@@ -438,7 +445,8 @@ export function parsePtv(data: Buffer): ParseResult {
 			return;
 		}
 		const organization = channel.organizationId ? organizations.get(channel.organizationId) : null;
-		if (!organization?.type || !FI_PUBLIC_ORGANIZATION_TYPES.has(organization.type)) {
+		// A wellbeing services county whatever its type (Keski-Suomi's is `Organization`, #277).
+		if (!organization || !isFiPublicOrganiser(organization)) {
 			skip(
 				result,
 				organization?.type ? `organisation:${organization.type}` : "organisation:unknown",
@@ -461,7 +469,9 @@ export function parsePtv(data: Buffer): ParseResult {
 		const allNames = channel.names
 			.filter((item) => item.value && (item.type === "Name" || !item.type))
 			.map((item) => clean(item.value));
-		const kind = fiLocationKind(allNames.length > 0 ? allNames : [name], kindServices);
+		const kind = fiLocationKind(allNames.length > 0 ? allNames : [name], kindServices, {
+			specialisedCare: isFiSpecialisedCareOrganiser(organization),
+		});
 		if (!kind) {
 			skip(result, linked.length === 0 ? "no health service" : "no kind");
 			return;
@@ -496,8 +506,9 @@ export function parsePtv(data: Buffer): ParseResult {
 		const qualifications: FiQualification[] = [];
 		const seenServices = new Set<string>();
 		for (const service of linked) {
-			if (!service.classes.some(isHealthClass)) continue;
 			const label = inLanguage(service.names, "Name") ?? inLanguage(service.names);
+			// Health care only: not child welfare, which some organisers file under it.
+			if (!isFiHealthService({ classes: service.classes, name: label })) continue;
 			if (!label || seenServices.has(label.toLocaleLowerCase("fi"))) continue;
 			seenServices.add(label.toLocaleLowerCase("fi"));
 			qualifications.push({

@@ -30,9 +30,10 @@ import { FI_QUALIFICATION_SOURCES, type FiLocation, type ParseResult, skip } fro
 
 /**
  * A part of a name that is a hospital: it ends with `sairaala` or `sjukhus`, not a day hospital
- * (`päiväsairaala`, a hospital's day ward).
+ * (`päiväsairaala`, a hospital's day ward), or it is `Sairaala` and a name ("Sairaala Nova",
+ * Central Finland's central hospital, whose units write "Patologian osasto, Sairaala Nova").
  */
-const HOSPITAL_PART = /(?<!päivä)(?:sairaala|sjukhus(?:et)?)$/iu;
+const HOSPITAL_PART = /(?:(?<!päivä)(?:sairaala|sjukhus(?:et)?)|^sairaala\s+\p{Lu}[\p{L}-]*)$/iu;
 
 /** A university hospital's abbreviation, which names it alone or with its site ("Tays Hatanpää"). */
 const HOSPITAL_ABBREVIATION = /^(?:tays|tyks|oys|kys|åucs)\b/iu;
@@ -42,6 +43,8 @@ const HOSPITAL_ABBREVIATION = /^(?:tays|tyks|oys|kys|åucs)\b/iu;
  * (the genitive), "Espoon sairaala Geriatrian poliklinikka", "OYSin Dialyysiyksikkö".
  */
 const LEADING_HOSPITAL = /^(.+?(?<!päivä)(?:sairaala|sjukhus))(?:n|ets)?\s+\S/iu;
+/** "Sairaala Novan äidinmaitokeskus": a hospital named `Sairaala` and a name, in the genitive. */
+const LEADING_NAMED_HOSPITAL = /^(sairaala\s+\p{Lu}[\p{L}-]*?)n\s+\S/iu;
 const LEADING_ABBREVIATION = /^(tays|tyks|oys|kys|åucs)(?:in|n|:n)?\s+\S/iu;
 
 /** The parts of a name, split on commas and colons, its parenthesised asides removed. */
@@ -83,8 +86,10 @@ export function hospitalOf(
 	}
 	const abbreviation = LEADING_ABBREVIATION.exec(first)?.[1];
 	if (abbreviation) return { hospital: abbreviation, itself: false };
-	const leading = LEADING_HOSPITAL.exec(first)?.[1];
-	if (leading && known.has(fold(leading))) return { hospital: leading, itself: false };
+	for (const pattern of [LEADING_NAMED_HOSPITAL, LEADING_HOSPITAL]) {
+		const leading = pattern.exec(first)?.[1];
+		if (leading && known.has(fold(leading))) return { hospital: leading, itself: false };
+	}
 	if (parts.length > 1 && isHospitalPart(first)) return { hospital: first, itself: false };
 	return null;
 }

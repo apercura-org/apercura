@@ -12,6 +12,18 @@
  * claimed, and a new one counts from its first import, as the Swiss coverage texts do.
  */
 
+/**
+ * Markets whose every kind of care comes from one national source, so that no area of theirs is
+ * left out by the choice of sources: Finland's Service Catalogue (PTV) covers every wellbeing
+ * services county. A kind missing from an area there is an empty result, never a regional gap
+ * blamed on the open lists (#277).
+ */
+export const NATIONAL_SOURCE_MARKETS: ReadonlySet<string> = new Set(["FI"]);
+
+/** True when a search of the market may answer with a regional gap. */
+export const mayHaveRegionalGap = (country: string): boolean =>
+	!NATIONAL_SOURCE_MARKETS.has(country);
+
 /** A department of a market (a Bundesland, a Kreis, a county), and whether it lists the kind. */
 export type CoverageDepartment = {
 	code: string;

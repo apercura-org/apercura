@@ -65,8 +65,11 @@ describe("the Finnish Service Catalogue", () => {
 		expect(result.edition).toBe(20261127);
 		expect(result.lines).toBe(FI_LOCATIONS.locations.length);
 		expect(result.skipped).toEqual({
-			"no kind": 2,
+			// A school, a library and a child welfare unit.
+			"no kind": 3,
 			"organisation:Company": 1,
+			// An association; not the county the catalogue types as one (#277).
+			"organisation:Organization": 1,
 			abroad: 1,
 			unpublished: 1,
 			"hospital unit": 4,
@@ -124,6 +127,79 @@ describe("the Finnish Service Catalogue", () => {
 		// The national helpline is no subscriber number.
 		expect(result.counters.invalidPhones).toBe(1);
 		expect(result.rows.find((row) => row.nationalId === fixtureKey(3, 6))?.city).toBe("Mariehamn");
+		// A wellbeing services county the catalogue types as an association, as Keski-Suomi (#277).
+		expect(result.rows.find((row) => row.nationalId === fixtureKey(3, 13))).toMatchObject({
+			professionCode: "FI_HEALTH_CENTRE",
+			name: "Esimerkki-Suomen sosiaali- ja terveysasema",
+			municipality: "408",
+		});
+		// Child welfare is no health service, though filed under the emergency class.
+		expect(result.rows.some((row) => row.nationalId === fixtureKey(3, 908))).toBe(false);
+	});
+
+	it("keeps a wellbeing services county by its business id, whatever its type (#277)", () => {
+		const snapshot = (organization: Record<string, unknown>) =>
+			Buffer.from(
+				JSON.stringify({
+					format: "apercura-ptv-snapshot/1",
+					api: "https://api.palvelutietovaranto.suomi.fi/api/v11",
+					takenOn: "2026-12-01",
+					services: [
+						{
+							id: "022276dc-0000-4000-8000-000000000001",
+							names: [{ language: "fi", value: "Lääkärin vastaanotto", type: "Name" }],
+							classes: ["P5", "P5.1"],
+							generalDescriptionId: null,
+							channelIds: [],
+						},
+					],
+					organizations: [
+						{
+							id: "0cfad893-5322-487d-bb96-2dc1945ba26b",
+							names: [{ language: "fi", value: "Keski-Suomen hyvinvointialue", type: "Name" }],
+							parentId: null,
+							...organization,
+						},
+					],
+					channels: [
+						{
+							id: "022276dc-ccb0-478f-bf0c-4df777348412",
+							organizationId: "0cfad893-5322-487d-bb96-2dc1945ba26b",
+							names: [{ language: "fi", value: "Kyllön sosiaali- ja terveysasema", type: "Name" }],
+							addresses: [
+								{
+									type: "Location",
+									country: "FI",
+									streetAddress: {
+										street: [{ language: "fi", value: "Keskussairaalantie" }],
+										streetNumber: "20",
+										postalCode: "40620",
+										postOffice: [{ language: "fi", value: "JYVÄSKYLÄ" }],
+										municipality: { code: "179" },
+									},
+								},
+							],
+							phoneNumbers: [],
+							services: [{ id: "022276dc-0000-4000-8000-000000000001", name: null }],
+							publishingStatus: "Published",
+						},
+					],
+				}),
+			);
+		// The catalogue's own type for Keski-Suomen hyvinvointialue (business id 3221318-2).
+		const kept = parsePtv(snapshot({ type: "Organization", businessCode: "3221318-2" }));
+		expect(kept.rows.map((row) => [row.name, row.professionCode, row.municipality])).toEqual([
+			["Kyllön sosiaali- ja terveysasema", "FI_HEALTH_CENTRE", "179"],
+		]);
+		// An association of that type, or a snapshot taken before business ids were kept: left out.
+		for (const organization of [
+			{ type: "Organization", businessCode: "0000001-9" },
+			{ type: "Organization" },
+		]) {
+			const left = parsePtv(snapshot(organization));
+			expect(left.rows).toEqual([]);
+			expect(left.skipped).toEqual({ "organisation:Organization": 1 });
+		}
 	});
 
 	it("refuses a file that is not a snapshot", () => {
@@ -159,6 +235,53 @@ describe("the catalogue's hospitals", () => {
 		expect(hospitalOf("Psykoosityöryhmä, Tyks, Salo")).toBeNull();
 		expect(hospitalOf("Operatiivinen päiväsairaala 2N", known)).toBeNull();
 		expect(hospitalOf("Kirurgian osasto 2")).toBeNull();
+		// A hospital named `Sairaala` and a name: Central Finland's central hospital (#277).
+		expect(hospitalOf("Sairaala Nova")).toEqual({ hospital: "Sairaala Nova", itself: true });
+		expect(hospitalOf("Patologian osasto, Sairaala Nova")).toEqual({
+			hospital: "Sairaala Nova",
+			itself: false,
+		});
+		expect(
+			hospitalOf("Sairaala Novan äidinmaitokeskus", new Set(["sairaala nova"]))?.hospital,
+		).toBe("Sairaala Nova");
+		expect(hospitalOf("Sydänsairaala Nova")).toBeNull();
+	});
+
+	it("makes one page of Sairaala Nova and the units at its address (#277)", () => {
+		const unit = (id: string, name: string, street = "Hoitajantie 3") =>
+			({
+				source: "ptv",
+				lineNo: Number.parseInt(id, 16),
+				nationalId: id.padStart(32, "0"),
+				professionCode: "FI_HOSPITAL",
+				name,
+				street,
+				postcode: "40620",
+				city: "Jyväskylä",
+				municipality: "179",
+				longitude: 25.7,
+				latitude: 62.2,
+				phone: null,
+				qualifications: [
+					{ source: "jarjestaja", code: "org", label: "Keski-Suomen hyvinvointialue" },
+				],
+			}) satisfies FiLocation;
+		const result = emptyResult("ptv");
+		const rows = groupHospitalUnits(
+			[
+				unit("1", "Sydänvalvonta Nova"),
+				unit("2", "Patologian osasto, Sairaala Nova"),
+				unit("3", "Sairaala Novan äidinmaitokeskus"),
+				unit("4", "Lastenosasto"),
+				unit("5", "Kyllö – osasto 2", "Keskussairaalantie 20"),
+			],
+			result,
+		);
+		expect(rows.map((row) => [row.nationalId.replace(/^0+/, ""), row.name])).toEqual([
+			["1", "Sairaala Nova"],
+			["5", "Kyllö – osasto 2"],
+		]);
+		expect(result.skipped).toEqual({ "hospital unit": 3 });
 	});
 
 	it("makes one page of a hospital and its units", () => {

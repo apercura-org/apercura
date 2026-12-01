@@ -166,6 +166,25 @@ test("a search for a Finnish place and kind lands on its listing", async ({ requ
 	}
 });
 
+test("a county the catalogue types as an association is listed (#277)", async ({ page }) => {
+	const response = await page.goto("/fi/terveysasemat/etela-pohjanmaan-hyvinvointialue/lapua");
+	expect(response?.status()).toBe(200);
+	await expect(
+		page.getByRole("link", { name: /Esimerkki-Suomen sosiaali- ja terveysasema/ }).first(),
+	).toBeVisible();
+});
+
+test("a kind missing from a Finnish area is no regional gap: one national source (#277)", async ({
+	page,
+}) => {
+	// Inari's county lists no health centre; Finland's one catalogue covers every county.
+	const response = await page.goto("/fi/haku?quoi=terveysasema&ou=Inari");
+	expect(response?.status()).toBe(200);
+	await expect(page.locator("main")).toBeVisible();
+	await expect(page.getByText(/ei vielä mukana/)).toHaveCount(0);
+	await expect(page.getByText(/avoimet luettelot/)).toHaveCount(0);
+});
+
 test("the sitemaps list Finland's pages under /sitemaps/fi", async ({ request }) => {
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/fi/");

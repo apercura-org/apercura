@@ -144,13 +144,13 @@ describe.skipIf(!url)("etl:fi on synthetic fixtures, next to France", () => {
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.locations).toBe(128);
+		expect(totals.locations).toBe(129);
 		expect(totals.unlocated).toBe(0);
 		expect(totals.centroid).toBe(1);
 		expect(totals.byProfession).toEqual({
 			FI_HOSPITAL: 3,
 			FI_EMERGENCY: 1,
-			FI_HEALTH_CENTRE: 61,
+			FI_HEALTH_CENTRE: 62,
 			FI_DENTAL: 40,
 			FI_CHILD_HEALTH: 20,
 			FI_MENTAL_HEALTH: 1,
@@ -158,7 +158,7 @@ describe.skipIf(!url)("etl:fi on synthetic fixtures, next to France", () => {
 			FI_LABORATORY: 1,
 		});
 		expect(outcome.stats.batch).toMatchObject({
-			placement: { point: 127, municipality: 1, unplaced: 1 },
+			placement: { point: 128, municipality: 1, unplaced: 1 },
 		});
 		expect(await snapshot("FR")).toEqual(france);
 		const places = async (kind: string) =>
@@ -241,7 +241,7 @@ describe.skipIf(!url)("etl:fi on synthetic fixtures, next to France", () => {
 				"directory.landing_pages lp JOIN directory.places p ON p.id = lp.place_id WHERE p.kind = 'region' AND p.country = 'FI'",
 			),
 		).toBe(0);
-		expect(await count("directory.practitioner_pages WHERE country = 'FI'")).toBe(128);
+		expect(await count("directory.practitioner_pages WHERE country = 'FI'")).toBe(129);
 	});
 
 	it("skips an unchanged snapshot, and a forced rerun changes nothing", async () => {

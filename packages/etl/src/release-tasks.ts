@@ -341,4 +341,29 @@ export const RELEASE_TASKS: readonly ReleaseTask[] = [
 		after: ["281-no-reimport-1"],
 		approve: { maxUnpublished: 0.015 },
 	},
+	// #277: Finland's Central Finland wellbeing services county, which the catalogue types as an
+	// association, is kept by its business id (about +180 locations), and kinds are fixed. The
+	// first run adds and changes pages (3,287 to 3,484, under the 10% breaker); the second removes
+	// the pages no longer listed (children's homes, social offices, student health rooms, Sairaala
+	// Nova's units grouped under it: 73 of 3,484 indexable pages, 2.10%, on the catalogue of
+	// 1 December 2026), which the breaker blocks. Bounds about twice the measure; robust to a
+	// scheduled run doing the first one, as #231's.
+	{
+		id: "277-fi-reimport-1",
+		command: "etl:fi",
+		args: ["--force"],
+		reason: "#277: Central Finland kept by its business id, Finnish kinds fixed, first run",
+		markets: ["FI"],
+		approve: { maxUnpublished: 0.05, sameFiles: true },
+	},
+	{
+		id: "277-fi-reimport-2",
+		command: "etl:fi",
+		args: ["--force"],
+		reason:
+			"#277: Finnish kinds fixed, second run (−73 units of about 3,480 indexable pages, ~2.1%)",
+		markets: ["FI"],
+		after: ["277-fi-reimport-1"],
+		approve: { maxUnpublished: 0.05, sameFiles: true },
+	},
 ];
