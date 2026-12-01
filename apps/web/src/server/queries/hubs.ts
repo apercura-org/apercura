@@ -25,7 +25,16 @@ export type RegionGroup = {
 	departments: PlaceCount[];
 };
 
-export type DirectoryIndex = { available: boolean; regions: RegionGroup[] };
+export type DirectoryIndex = {
+	available: boolean;
+	regions: RegionGroup[];
+	/**
+	 * Distinct practitioners of the market: the sum of its country-wide listing pages. Not the
+	 * sum of the departments, which counts a practitioner with places in several of them once in
+	 * each (an Estonian provider with sites in four municipalities).
+	 */
+	total: number;
+};
 
 /**
  * Departments of a market with at least one practitioner, grouped by region.
@@ -42,10 +51,16 @@ export async function getDirectoryIndex(country = "FR"): Promise<DirectoryIndex>
 	);
 	if (!hasDatabaseUrl()) {
 		cacheLife("minutes");
-		return { available: false, regions: [] };
+		return { available: false, regions: [], total: 0 };
 	}
 	cacheLife("weeks");
-	const rows = await getSql()<
+	const sql = getSql();
+	const [totals] = await sql<{ total: number }[]>`
+		SELECT coalesce(sum(practitioner_count), 0)::integer AS total
+		FROM directory.landing_pages
+		WHERE place_id IS NULL AND country = ${country}
+	`;
+	const rows = await sql<
 		(PlaceCount & { regionCode: string; regionName: string; regionSlug: string })[]
 	>`
 		SELECT d.id, d.kind, d.code, d.name, d.slug, d.department_code AS "departmentCode",
@@ -80,7 +95,7 @@ export async function getDirectoryIndex(country = "FR"): Promise<DirectoryIndex>
 		}
 		region.departments.push(department);
 	}
-	return { available: true, regions };
+	return { available: true, regions, total: totals?.total ?? 0 };
 }
 
 export type EstablishmentCount = { slug: string; name: string; practitionerCount: number };

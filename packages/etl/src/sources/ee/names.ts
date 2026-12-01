@@ -45,9 +45,10 @@ function recaseWord(word: string): string {
 
 /**
  * The name a page prints: the register's name without its legal form (`Medicum Perearstikeskus
- * OÜ` → `Medicum Perearstikeskus`, `Sihtasutus Ida-Viru Keskhaigla` → `Ida-Viru Keskhaigla`), a
- * name in capitals only re-cased (`SIHTASUTUS AHTME HAIGLA` → `Ahtme Haigla`). A name that is a
- * legal form only keeps it.
+ * OÜ` → `Medicum Perearstikeskus`, `Sihtasutus Ida-Viru Keskhaigla` → `Ida-Viru Keskhaigla`) and
+ * without quotes around it all (`aktsiaselts "Põlva Haigla"` → `Põlva Haigla`), a name in
+ * capitals only re-cased (`SIHTASUTUS AHTME HAIGLA` → `Ahtme Haigla`). A name that is a legal
+ * form only keeps it.
  */
 export function providerName(raw: string): string {
 	const text = clean(raw);
@@ -57,7 +58,9 @@ export function providerName(raw: string): string {
 		name = name
 			.replace(LEADING_FORM, "")
 			.replace(TRAILING_FORM, "")
-			.replace(/^[\s,]+|[\s,]+$/g, "");
+			.replace(/^[\s,]+|[\s,]+$/g, "")
+			// Quotes around the whole name (`aktsiaselts "Põlva Haigla"`) go with its legal form.
+			.replace(/^"([^"]+)"$/, "$1");
 	}
 	if (!name) name = text;
 	return allCapitals(name) ? name.split(" ").map(recaseWord).join(" ") : name;

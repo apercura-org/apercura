@@ -216,6 +216,8 @@ export const FACILITY_KIND_WORDS: Readonly<Record<SearchAliasLanguage, readonly 
 	],
 	el: ["nosokomeio", "genika", "geniko", "farmakeio", "kentro", "ygeias", "kliniki"],
 	lv: ["slimnica", "aptieka", "klinika", "centrs", "veselibas", "universitates"],
+	// Russian, typed in Cyrillic and compared in Latin letters (`transliterateCyrillic`).
+	ru: ["bolnitsa", "apteka", "klinika", "poliklinika", "tsentr"],
 	sv: [
 		"sjukhus",
 		"sjukhuset",

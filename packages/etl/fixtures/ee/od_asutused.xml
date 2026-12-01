@@ -3,7 +3,7 @@
     <asutus>
         <registrikood>90099901</registrikood>
         <nimi>SIHTASUTUS NÄIDISE HAIGLA</nimi>
-        <aadress>Harju maakond, Tallinn, Kesklinna linnaosa, Näidise registriaadress 1, 10111</aadress>
+        <aadress>Tartu maakond, Tartu linn, Tartu linn, Näidise tn 1, 50410</aadress>
         <tegevusload>
             <tegevusluba>
                 <tegevusloa_number>L00012</tegevusloa_number>
@@ -14,6 +14,15 @@
                 <haiglaliik_kood/>
                 <haiglaliik_nimi/>
                 <tegevuskohad>
+                    <tegevuskoht>
+                        <aadress>Tartu maakond, Tartu linn, Ilmatsalu küla</aadress>
+                        <teenused>
+                            <teenus>
+                                <kood>T0204</kood>
+                                <nimi>koduõendusteenus</nimi>
+                            </teenus>
+                        </teenused>
+                    </tegevuskoht>
                     <tegevuskoht>
                         <aadress>Tartu maakond, Tartu linn, Tartu linn, Näidise tn 1</aadress>
                         <teenused>

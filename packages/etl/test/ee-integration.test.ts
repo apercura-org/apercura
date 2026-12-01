@@ -233,6 +233,34 @@ describe.skipIf(!url)("etl:ee on synthetic fixtures, next to France", () => {
 			address_line: null,
 			postcode: null,
 		});
+		// Its main place is its seat in Tartu, though the register writes the village first: the
+		// page's primary place, the activity marked as the main one.
+		const activities = await sql<
+			{ place: string; is_primary: boolean; role_code: string | null }[]
+		>`
+			SELECT pl.code AS place, a.is_primary, a.role_code
+			FROM directory.activities a
+			JOIN directory.sites s ON s.id = a.site_id
+			JOIN directory.places pl ON pl.id = s.place_id
+			WHERE a.practitioner_id = ${tartu?.id ?? 0}
+			ORDER BY pl.code
+		`;
+		expect(activities).toEqual([
+			{ place: "2049", is_primary: false, role_code: null },
+			{ place: "8151", is_primary: true, role_code: "main" },
+		]);
+		const [primary] = await sql<{ code: string }[]>`
+			SELECT pl.code FROM directory.practitioners p
+			JOIN directory.places pl ON pl.id = p.primary_place_id
+			WHERE p.id = ${tartu?.id ?? 0}
+		`;
+		expect(primary?.code).toBe("8151");
+		// A provider with one place needs no mark.
+		expect(
+			await count(
+				"directory.activities a JOIN directory.practitioners p ON p.id = a.practitioner_id WHERE p.country = 'EE' AND a.role_code IS NOT NULL",
+			),
+		).toBe(1);
 		expect(await qualifications(tartu?.id ?? 0)).toEqual([
 			{ source: "haiglaliik", code: "YLD", label: "Üldhaigla" },
 			{ source: "teenus", code: "T0038", label: "ambulatoorsed üldkirurgiateenused" },

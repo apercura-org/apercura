@@ -9,13 +9,16 @@
  * qualifications. A place is placed in its settlement by the names of its address
  * (`placeAddress`) and located at the address data system's point of that address (address
  * precision), else at the settlement's centre (city precision: no map pin). A place that cannot
- * be placed is left out, and a provider left without a place is not listed. The rows are grouped
- * here, in memory (about 2,000 providers and 3,000 places), then upserted set-based, guarded by
- * row hashes, so a second run over the same files changes nothing.
+ * be placed is left out, and a provider left without a place is not listed. Of a provider's
+ * places, the first placed one is its main place (the parser puts it first: `orderPlaces`): with
+ * several, its activity carries `MAIN_ROLE`, which makes it the primary one (`recomputeDerived`).
+ * The rows are grouped here, in memory (about 2,000 providers and 3,000 places), then upserted
+ * set-based, guarded by row hashes, so a second run over the same files changes nothing.
  */
 import { EE_ID_SCHEMES, type EeIdScheme, eeFacilitySlug } from "@apercura/core";
 import { eeListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { MAIN_ROLE } from "./merge";
 import type { AdsIndex } from "./sources/ee/ads";
 import { addressKey, locationKey } from "./sources/ee/names";
 import { type EePlaceIndex, placeAddress } from "./sources/ee/places";
@@ -49,6 +52,8 @@ export type EeActivity = {
 	id_scheme: EeIdScheme;
 	national_id: string;
 	site_key: string;
+	/** `main` (`MAIN_ROLE`) at the main place of a provider with several, else null. */
+	role_code: string | null;
 };
 
 export type EeQualificationRow = {
@@ -149,7 +154,7 @@ export function buildEeBatch(
 				listing_slug: eeListingSlugFor(row.professionCode, null),
 				slug: eeFacilitySlug(row.name, scheme, row.nationalId),
 			});
-			for (const site of sites) {
+			for (const [index, site] of sites.entries()) {
 				batch.sites.push(site);
 				batch.activities.push({
 					source: siteSource,
@@ -157,6 +162,7 @@ export function buildEeBatch(
 					id_scheme: scheme,
 					national_id: row.nationalId,
 					site_key: site.source_key,
+					role_code: index === 0 && sites.length > 1 ? MAIN_ROLE : null,
 				});
 			}
 			for (const qualification of row.qualifications) {
@@ -193,7 +199,7 @@ const SITE_COLUMNS = `source text, source_key text, address_line text, postcode 
 	longitude double precision, latitude double precision, phone text, place_id integer,
 	placed_by text`;
 const ACTIVITY_COLUMNS =
-	"source text, source_key text, id_scheme text, national_id text, site_key text";
+	"source text, source_key text, id_scheme text, national_id text, site_key text, role_code text";
 const QUALIFICATION_COLUMNS =
 	"id_scheme text, national_id text, source text, code text, label text";
 
@@ -377,7 +383,7 @@ export async function mergeEeActivities(tx: TransactionSql, sources: readonly Ee
 	const siteSources = sources.map((source) => EE_SOURCES[source].siteSource);
 	await tx`
 		CREATE TEMP TABLE run_ee_activities ON COMMIT DROP AS
-		SELECT a.source, a.source_key, p.id AS practitioner_id, s.id AS site_id
+		SELECT a.source, a.source_key, p.id AS practitioner_id, s.id AS site_id, a.role_code
 		FROM ee_activities a
 		JOIN directory.practitioners p ON p.country = 'EE' AND p.id_scheme = a.id_scheme
 			AND p.national_id = a.national_id
@@ -387,14 +393,15 @@ export async function mergeEeActivities(tx: TransactionSql, sources: readonly Ee
 	await tx`ANALYZE run_ee_activities`;
 	const rows = await tx<Returned>`
 		INSERT INTO directory.activities AS act (
-			practitioner_id, site_id, source, source_key, skill_type_code, skill_code, practice_kind,
-			source_hash, source_seen_at
+			practitioner_id, site_id, source, source_key, role_code, skill_type_code, skill_code,
+			practice_kind, source_hash, source_seen_at
 		)
-		SELECT r.practitioner_id, r.site_id, r.source, r.source_key, NULL, NULL, 'office',
-			md5(concat_ws('|', r.practitioner_id, r.site_id)), now()
+		SELECT r.practitioner_id, r.site_id, r.source, r.source_key, r.role_code, NULL, NULL, 'office',
+			md5(concat_ws('|', r.practitioner_id, r.site_id, r.role_code)), now()
 		FROM run_ee_activities r
 		ON CONFLICT (source, source_key) DO UPDATE SET
 			site_id = excluded.site_id,
+			role_code = excluded.role_code,
 			skill_type_code = excluded.skill_type_code,
 			skill_code = excluded.skill_code,
 			practice_kind = excluded.practice_kind,

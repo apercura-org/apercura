@@ -6,7 +6,7 @@
  * catalogs' labels, the words people type ("dentiste", "GP", "zubař") come from
  * each market's search aliases (`@apercura/core/taxonomy`, `SEARCH_ALIASES`).
  */
-import { transliterateGreek } from "@apercura/core";
+import { transliterateCyrillic, transliterateGreek } from "@apercura/core";
 import {
 	allAtListingSlugs,
 	allBeListingSlugs,
@@ -104,10 +104,11 @@ function inMarket(slug: string, locale: Locale): boolean {
 /**
  * Unaccented lowercase words, the same normalization as `directory.text_norm()`: Greek is
  * written in Latin letters first (`Φαρμακεία` → `farmakeia`), so a Greek word typed in either
- * alphabet matches.
+ * alphabet matches, and so is Cyrillic, as `directory.place_name_key()` writes it (`больница` →
+ * `bolnitsa`), so a Russian word reaches the Russian aliases of Estonia and Latvia.
  */
 export function normalizeText(value: string): string {
-	return transliterateGreek(value)
+	return transliterateGreek(transliterateCyrillic(value))
 		.replace(/[œŒ]/g, "oe")
 		.replace(/[æÆ]/g, "ae")
 		.normalize("NFKD")

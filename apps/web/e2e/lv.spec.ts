@@ -420,6 +420,13 @@ test("everyday words go straight to their Latvian listing", async ({ page }) => 
 	await expect(page).toHaveURL(new RegExp(`${SIGULDA_GPS}$`));
 	await page.goto(`/lv/meklet?quoi=${encodeURIComponent("slimnīca")}&ou=Valmiera`);
 	await expect(page).toHaveURL(/\/lv\/slimnicas\/valmieras-novads\/valmiera$/);
+	// In Russian too, which about a quarter of Latvia reads (#282).
+	await page.goto(
+		`/lv/meklet?quoi=${encodeURIComponent("аптека")}&ou=${encodeURIComponent("Rīga")}`,
+	);
+	await expect(page).toHaveURL(/\/lv\/aptiekas\/riga$/);
+	await page.goto(`/lv/meklet?quoi=${encodeURIComponent("больница")}&ou=Valmiera`);
+	await expect(page).toHaveURL(/\/lv\/slimnicas\/valmieras-novads\/valmiera$/);
 	// Dentists are not listed in Latvia yet: said so, with what is.
 	await page.goto(`/lv/meklet?quoi=${encodeURIComponent("zobārsts")}`);
 	await expect(page.getByRole("heading", { name: "„zobārsts” katalogā vēl nav" })).toBeVisible();

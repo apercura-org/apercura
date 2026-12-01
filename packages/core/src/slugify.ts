@@ -169,3 +169,68 @@ export function transliterateGreek(text: string): string {
 export function slugifyEl(text: string): string {
 	return slugify(transliterateGreek(text));
 }
+
+/** Cyrillic letters written with several Latin ones. */
+const CYRILLIC_DIGRAPHS: Readonly<Record<string, string>> = {
+	щ: "shch",
+	ж: "zh",
+	х: "kh",
+	ц: "ts",
+	ч: "ch",
+	ш: "sh",
+	ю: "yu",
+	я: "ya",
+	є: "ye",
+	ї: "yi",
+	ё: "yo",
+};
+
+/** The other Cyrillic letters, one Latin letter each; the hard and soft signs are dropped. */
+const CYRILLIC_LETTERS: Readonly<Record<string, string>> = {
+	а: "a",
+	б: "b",
+	в: "v",
+	г: "g",
+	ґ: "g",
+	д: "d",
+	е: "e",
+	з: "z",
+	и: "i",
+	і: "i",
+	й: "i",
+	к: "k",
+	л: "l",
+	м: "m",
+	н: "n",
+	о: "o",
+	п: "p",
+	р: "r",
+	с: "s",
+	т: "t",
+	у: "u",
+	ў: "u",
+	ф: "f",
+	ы: "y",
+	э: "e",
+	ъ: "",
+	ь: "",
+};
+
+/**
+ * Russian, Ukrainian and Belarusian text in Latin letters, as the database matches place names
+ * (`directory.cyrillic_latin`, migration 0040), so a word typed in Cyrillic is compared as the
+ * same word in Latin letters: `Нарва` → `narva`, `больница` → `bolnitsa`, `семейный врач` →
+ * `semeinyi vrach`. Lowercase; letters that are not Cyrillic are left as they are.
+ */
+export function transliterateCyrillic(text: string): string {
+	const lower = text.toLowerCase();
+	// Most text has no Cyrillic letter: returned without a pass over its letters.
+	if (!CYRILLIC.test(lower)) return lower;
+	return lower.replace(
+		CYRILLIC_ALL,
+		(letter) => CYRILLIC_DIGRAPHS[letter] ?? CYRILLIC_LETTERS[letter] ?? letter,
+	);
+}
+
+const CYRILLIC = /[\u0400-\u04ff]/;
+const CYRILLIC_ALL = /[\u0400-\u04ff]/g;

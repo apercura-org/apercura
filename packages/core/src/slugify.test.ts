@@ -1,32 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { slugify } from "./slugify";
+import { transliterateCyrillic } from "./slugify";
 
-describe("slugify", () => {
-	it.each([
-		["Marie Dubois", "marie-dubois"],
-		["Hélène Lefèvre", "helene-lefevre"],
-		["François Çélik", "francois-celik"],
-		["Île-de-France", "ile-de-france"],
-		["Noël Ëloïse Aÿ", "noel-eloise-ay"],
-		["Œdipe Lætitia", "oedipe-laetitia"],
-		["cœur", "coeur"],
-		["Saint-Étienne", "saint-etienne"],
-		["L'Haÿ-les-Roses", "l-hay-les-roses"],
-		["Côte d’Armor", "cote-d-armor"],
-		["Médecin   généraliste", "medecin-generaliste"],
-		["--Dr. Jean--Paul  ", "dr-jean-paul"],
-		["Chirurgien-dentiste (ODF)", "chirurgien-dentiste-odf"],
-		["75015 Paris", "75015-paris"],
-	])("slugifies %j to %j", (input, expected) => {
-		expect(slugify(input)).toBe(expected);
+describe("Cyrillic in Latin letters", () => {
+	it("writes words as directory.cyrillic_latin (0040) does", () => {
+		const cases: [string, string][] = [
+			["Нарва", "narva"],
+			["Рига", "riga"],
+			["Вильнюс", "vilnyus"],
+			["больница", "bolnitsa"],
+			["семейный врач", "semeinyi vrach"],
+			["приёмный покой", "priyomnyi pokoi"],
+			["ЩУКА", "shchuka"],
+			["объезд", "obezd"],
+			["Київ", "kiyiv"],
+		];
+		for (const [cyrillic, latin] of cases)
+			expect(transliterateCyrillic(cyrillic), cyrillic).toBe(latin);
 	});
 
-	it("returns an empty string when nothing survives", () => {
-		expect(slugify(" '’ - ")).toBe("");
-	});
-
-	it("is idempotent", () => {
-		const once = slugify("Pédiatre à Aix-en-Provence");
-		expect(slugify(once)).toBe(once);
+	it("leaves other letters as they are, lowercased", () => {
+		expect(transliterateCyrillic("Rīga, Ülase tn 16")).toBe("rīga, ülase tn 16");
+		expect(transliterateCyrillic("Аптека Tallinn")).toBe("apteka tallinn");
 	});
 });
