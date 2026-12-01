@@ -677,7 +677,16 @@ export const searchDocs = directory.table(
 		contentUpdatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 	},
 	(table) => [
-		index("search_docs_name_trgm_idx").using("gin", sql`${table.nameNorm} gin_trgm_ops`),
+		// The names of one market (#288): each lookup reads only its market's candidates, never
+		// those of the other markets, which a small market's lookup fetched by the thousand.
+		index("search_docs_name_market_trgm_idx")
+			.using("gin", sql`${table.nameNorm} gin_trgm_ops`, sql`(ARRAY[${table.country}])`)
+			.where(sql`${table.indexable}`),
+		// The establishments' names alone (a facility market's, with no first name): what the
+		// initials of a name ("A. Gemelli") are looked up in, never every person's.
+		index("search_docs_facility_name_trgm_idx")
+			.using("gin", sql`${table.nameNorm} gin_trgm_ops`, sql`(ARRAY[${table.country}])`)
+			.where(sql`${table.indexable} AND coalesce(${table.payload}->>'firstName', '') = ''`),
 		index("search_docs_location_idx").using("gist", table.location),
 		index("search_docs_place_ids_idx").using("gin", table.placeIds),
 	],

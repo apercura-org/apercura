@@ -6,6 +6,9 @@ import { suggestListings, translateSearchTerm } from "~/lib/listing-index";
 import { suggestsNames } from "~/lib/search-who";
 import {
 	listingHubsOf,
+	type PractitionerSuggestion,
+	practiceSitesNamed,
+	searchPractitioners,
 	suggestEstablishments,
 	suggestPlaces,
 	suggestPractitioners,
@@ -13,6 +16,35 @@ import {
 import { clientRateLimitKey, type RateLimitRule } from "~/server/rate-limit";
 import type { Context } from "../init";
 import { createTRPCRouter, publicProcedure } from "../init";
+
+/** How many practitioners "Qui ?" suggests. */
+const PRACTITIONERS_SUGGESTED = 6;
+
+/**
+ * The practitioners suggested for a text: those it names, else those who work at the place of
+ * care without a page of its own it names ("ZD Tolmin": the doctors of that health centre, as
+ * the search lists them, #288).
+ */
+async function practitionersFor(q: string, country: MarketCountry) {
+	const named = await suggestPractitioners(q, PRACTITIONERS_SUGGESTED, country);
+	if (named.length > 0) return named;
+	const siteIds = await practiceSitesNamed({ query: q, country });
+	if (siteIds.length === 0) return named;
+	const { results } = await searchPractitioners({ country, siteIds, page: 1 });
+	return results.slice(0, PRACTITIONERS_SUGGESTED).map(
+		({ id, slug, titleCode, civilityCode, firstName, lastName, listingSlug, placeName }) =>
+			({
+				id,
+				slug,
+				titleCode,
+				civilityCode,
+				firstName,
+				lastName,
+				listingSlug,
+				placeName,
+			}) satisfies PractitionerSuggestion,
+	);
+}
 
 /** Suggestions are typed letter by letter: generous, but bounded per client. */
 const SUGGEST_LIMIT: RateLimitRule = { max: 120, windowSeconds: 60 };
@@ -53,7 +85,7 @@ export const searchRouter = createTRPCRouter({
 						)
 					: new Set<string>(),
 				input.q.length >= 2 ? suggestEstablishments(input.q, 4, country) : [],
-				suggestsNames(input.q, term) ? suggestPractitioners(input.q, 6, country) : [],
+				suggestsNames(input.q, term) ? practitionersFor(input.q, country) : [],
 			]);
 			return {
 				listings: entries.map((entry) => ({

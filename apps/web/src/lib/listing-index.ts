@@ -436,6 +436,38 @@ function labelIndexFor(country: MarketCountry): Map<string, LabelMatch> {
 	return index;
 }
 
+/** The proper names of one institution in a market's search aliases ("chuv", "regionaalhaigla"). */
+function buildInstitutionWords(country: MarketCountry): Set<string> {
+	const words = new Set<string>();
+	for (const aliases of Object.values(SEARCH_ALIASES[country])) {
+		for (const word of Object.keys(aliases.institutions ?? {})) {
+			const key = foldText(word);
+			if (key) words.add(key);
+		}
+	}
+	return words;
+}
+
+const institutionWords = new Map<MarketCountry, Set<string>>();
+
+/**
+ * Whether "Qui ?" is the proper name of one institution of a market (`institutions` of its
+ * search aliases: "CHUV", "Regionaalhaigla", "Diagnostyka"): a name, even where the same word
+ * also names a kind of care ("regionaalhaigla", a regional hospital; `diagnostyka`, Poland's
+ * diagnostics listing), so the institution is found rather than every establishment of its kind
+ * (#288).
+ */
+export function namesInstitution(query: string, country: MarketCountry): boolean {
+	let words = institutionWords.get(country);
+	if (!words) {
+		words = buildInstitutionWords(country);
+		institutionWords.set(country, words);
+	}
+	if (words.size === 0) return false;
+	const known = words;
+	return queryForms(query).some((form) => known.has(form));
+}
+
 /**
  * What the "Qui ?" of a search names in a market: one of its listings, or care it does not
  * list ("pharmacie" in France, "Apotheke" in Austria), or null (a name, most likely). Everyday
@@ -443,10 +475,12 @@ function labelIndexFor(country: MarketCountry): Map<string, LabelMatch> {
  * of the market, in either gender, singular or plural, or the slug. Case, accents,
  * punctuation, a trailing "s" and a leading article do not matter. When nothing names it
  * exactly, a near spelling of one listing's word does ("cardilogue", "farmcia": `TypoIndex`).
+ * The proper name of one institution is a name (`namesInstitution`).
  */
 export function resolveSearchTerm(query: string, country: MarketCountry = "FR"): SearchTerm | null {
 	const forms = queryForms(query);
 	if (forms.length === 0) return null;
+	if (namesInstitution(query, country)) return null;
 	return exactTermIn(forms, country) ?? misspeltListingIn(forms, country);
 }
 
@@ -658,6 +692,7 @@ export function translateSearchTerm(
 	if (from === to) return resolveSearchTerm(query, to);
 	const forms = queryForms(query);
 	if (forms.length === 0) return null;
+	if (namesInstitution(query, to)) return null;
 	const named = namedIn(forms, from);
 	if (typeof named === "string") {
 		// A listing of several kinds (Austria's `zahnaerzte`: dentistry and orthodontics) leads

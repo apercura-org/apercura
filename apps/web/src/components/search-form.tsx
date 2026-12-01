@@ -47,6 +47,8 @@ export interface SearchFormProps {
 	/** Current query, printed back into the fields. */
 	defaultWho?: string;
 	defaultWhere?: string;
+	/** The place chosen among the places of that name (`lieu`), sent with "Où ?" (#288). */
+	defaultPlaceId?: number;
 	/** Market the search runs in (the `pays` choice): the page's own by default. */
 	defaultMarket?: MarketCountry;
 	/** Prefix for input ids, when several searches share a page. */
@@ -101,6 +103,7 @@ export function SearchForm({
 	hero = false,
 	fixedWho,
 	typed,
+	defaultPlaceId,
 }: SearchFormProps) {
 	const locale = useLocale() as Locale;
 	const t = useTranslations("Search");
@@ -112,6 +115,9 @@ export function SearchForm({
 
 	const [who, setWho] = useState(defaultWho);
 	const [where, setWhere] = useState(defaultWhere);
+	// The place a suggestion of "Où ?" named (`lieu`): the search keeps it among the places of its
+	// name while "Où ?" still bears that name (the server checks), in any market (#288).
+	const [placeId, setPlaceId] = useState<number | undefined>(defaultPlaceId);
 	const [market, setMarket] = useState<MarketCountry>(defaultMarket ?? marketOf(locale));
 	// A country chosen before hydration: the select shows it, the state does not (#159).
 	useEffect(() => {
@@ -151,7 +157,7 @@ export function SearchForm({
 	/** A page, as the link a suggestion carries, in this locale. */
 	const pathOf = (href: Href) => getPathname({ href, locale });
 	const listingHref = (slug: string, text: string, hub: boolean) =>
-		pathOf(listingSuggestionHref({ slug, label: text, hub, where, market, locale }));
+		pathOf(listingSuggestionHref({ slug, label: text, hub, where, placeId, market, locale }));
 
 	const popularSections: BookletComboSection[] =
 		market === marketOf(locale) && popular.length > 0
@@ -273,6 +279,8 @@ export function SearchForm({
 	// A place fills "Où ?": the search is the next step.
 	const chooseWhere = (option: BookletComboOption) => {
 		countSuggestion(option.id);
+		const chosen = /^place:(\d+)$/.exec(option.id);
+		setPlaceId(chosen ? Number(chosen[1]) : undefined);
 		document
 			.getElementById(formId)
 			?.querySelector<HTMLButtonElement>('button[type="submit"]')
@@ -354,6 +362,7 @@ export function SearchForm({
 					afterSlotId={nearMeSlotId(idPrefix)}
 				/>
 			)}
+			{placeId ? <input type="hidden" name="lieu" value={placeId} /> : null}
 			{/* Filled by the "near me" action. */}
 			<input type="hidden" data-near-me="" />
 		</BookletSearchFrame>

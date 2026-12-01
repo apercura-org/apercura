@@ -99,6 +99,7 @@ async function placesIn(country: MarketCountry, query: SearchQuery): Promise<Pla
 			where: query.where,
 			...(query.postcode ? { postcode: query.postcode } : {}),
 			...(query.departmentHint ? { departmentHint: query.departmentHint } : {}),
+			...(query.placeId ? { placeId: query.placeId } : {}),
 		}),
 	);
 	return likeliestPlaces(country, places, query);

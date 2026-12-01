@@ -25,6 +25,7 @@ export async function HomeSearch({
 	idPrefix,
 	defaultWho,
 	defaultWhere,
+	defaultPlaceId,
 	compact = false,
 	hero = false,
 	fixedWho,
@@ -34,6 +35,11 @@ export async function HomeSearch({
 	/** The query printed back into the fields (the results page). */
 	defaultWho?: string;
 	defaultWhere?: string;
+	/**
+	 * The place chosen among the places of that name (`lieu`), sent again with "Où ?": a search
+	 * run again from the results keeps it while "Où ?" still names it (#288).
+	 */
+	defaultPlaceId?: number;
 	/** The tighter search bar over the results. */
 	compact?: boolean;
 	/** The joined, raised bar on the hero band (the homes, the specialty hubs). */
@@ -96,6 +102,7 @@ export async function HomeSearch({
 					compact={compact}
 					hero={hero}
 					fixedWho={fixedWho}
+					defaultPlaceId={defaultPlaceId}
 				>
 					<BookletSearch
 						landmark={false}
@@ -107,7 +114,10 @@ export async function HomeSearch({
 						label={t("label")}
 						submitLabel={t("submit")}
 						fields={fixedWho === undefined ? [who, where] : [where]}
-						fixed={fixedWho === undefined ? [] : [{ name: "quoi", value: fixedWho }]}
+						fixed={[
+							...(fixedWho === undefined ? [] : [{ name: "quoi", value: fixedWho }]),
+							...(defaultPlaceId ? [{ name: "lieu", value: String(defaultPlaceId) }] : []),
+						]}
 						select={
 							fixedWho === undefined
 								? {

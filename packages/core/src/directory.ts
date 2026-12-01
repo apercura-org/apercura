@@ -127,8 +127,18 @@ export type SearchQuery = {
 	who: string;
 	/** Free text of "Where?", without a trailing department hint. */
 	where: string;
-	/** Department code from a trailing `(75)` hint, when present. */
+	/**
+	 * A department's code from a trailing hint, upper-cased, when present: France's `(75)` or
+	 * `(2A)`, and any market's own (`(E06000063)` in the UK, `(40000)` in Ireland, `(6)` in
+	 * Cyprus). A hint is a code: one word of letters and figures with a figure in it, so a name
+	 * that ends in brackets ("Küsnacht (ZH)", "Rabat (Gozo)") stays a name.
+	 */
 	departmentHint?: string;
+	/**
+	 * The place chosen among the places of that name (`lieu`, a positive id of
+	 * `directory.places`): the search keeps that one, when it bears the name typed.
+	 */
+	placeId?: number;
 	/** An 11-digit "Who?" is an RPPS lookup. */
 	rpps?: string;
 	/**
@@ -141,16 +151,22 @@ export type SearchQuery = {
 	near?: { lat: number; lon: number };
 };
 
-const DEPARTMENT_HINT = /\s*\((\d{2,3}|2[ab])\)\s*$/i;
+/** A trailing department code in brackets: one word of up to 12 letters and figures, one a figure. */
+const DEPARTMENT_HINT = /\s*\(((?=[0-9a-z]*\d)[0-9a-z]{1,12})\)\s*$/i;
+
+/** The largest id `lieu` may carry (a PostgreSQL integer). */
+const MAX_PLACE_ID = 2_147_483_647;
 
 /**
- * Normalizes the raw search parameters (`quoi`, `ou`, `pres`) of a search in a market (`country`,
- * France by default): "Where?" is a postcode only in that market's format. Never throws.
+ * Normalizes the raw search parameters (`quoi`, `ou`, `lieu`, `pres`) of a search in a market
+ * (`country`, France by default): "Where?" is a postcode only in that market's format. Never
+ * throws.
  */
 export function parseSearchQuery(
 	params: {
 		quoi?: string | null;
 		ou?: string | null;
+		lieu?: string | null;
 		pres?: string | null;
 	},
 	country = "FR",
@@ -167,6 +183,10 @@ export function parseSearchQuery(
 		where = where.slice(0, hint.index).trim();
 		query.where = where;
 	}
+	// A place chosen among homonyms: only with the name it was chosen by.
+	const lieu = clean(params.lieu);
+	const placeId = /^\d{1,10}$/.test(lieu) ? Number(lieu) : 0;
+	if (where && placeId >= 1 && placeId <= MAX_PLACE_ID) query.placeId = placeId;
 	const compactWho = who.replace(/\s/g, "");
 	if (/^\d{11}$/.test(compactWho)) query.rpps = compactWho;
 	const postcode = where ? parseSearchPostcode(country, where) : null;

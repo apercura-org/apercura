@@ -260,6 +260,32 @@ describe("Ireland's listings", () => {
 	});
 });
 
+describe("an institution's proper name (#288)", () => {
+	it("is a name, not the kind of care the same word names", () => {
+		for (const [word, country] of [
+			["Regionaalhaigla", "EE"],
+			["regionaalhaigla", "EE"],
+			["Kliinikum", "EE"],
+			["PERH", "EE"],
+			["Diagnostyka", "PL"],
+		] as const) {
+			expect(resolveSearchTerm(word, country), word).toBeNull();
+			expect(translateSearchTerm(word, "FR", country), word).toBeNull();
+		}
+		// The everyday words of those kinds still name them.
+		expect(resolveSearchTerm("haigla", "EE")).toEqual({ kind: "listing", slug: "haiglad" });
+		expect(resolveSearchTerm("keskhaigla", "EE")).toEqual({ kind: "listing", slug: "haiglad" });
+		expect(resolveSearchTerm("laboratorium", "PL")).toEqual({
+			kind: "listing",
+			slug: "diagnostyka",
+		});
+		expect(resolveSearchTerm("dentiste", "FR")).toEqual({
+			kind: "listing",
+			slug: "chirurgien-dentiste",
+		});
+	});
+});
+
 describe("Malta's listings", () => {
 	it("are suggested and resolved in Malta only, plural, singular or in Maltese", () => {
 		expect(suggestListings("pharm", "en-MT").map((entry) => entry.slug)[0]).toBe(

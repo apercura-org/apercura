@@ -23,8 +23,6 @@ export const EE_SEARCH_ALIASES = {
 				"erakorralise meditsiini osakond",
 				"erakorraline meditsiin",
 				"traumapunkt",
-				"kliinikum",
-				"regionaalhaigla",
 				"keskhaigla",
 				"üldhaigla",
 				"sünnitusmaja",
@@ -101,6 +99,14 @@ export const EE_SEARCH_ALIASES = {
 			],
 			logopeedia: ["logopeed", "logopeedid", "logopeediline ravi", "kõneravi"],
 			apteegid: ["apteek", "apteegid", "apteeki", "apteeker", "proviisor", "rohud"],
+		},
+		// Each names one institution, not every hospital: the words people use for it ("regionaalhaigla",
+		// once read as the hospitals' listing) find that institution first (#288).
+		institutions: {
+			Regionaalhaigla: "Põhja-Eesti Regionaalhaigla",
+			PERH: "Põhja-Eesti Regionaalhaigla",
+			Kliinikum: "Tartu Ülikooli Kliinikum",
+			TÜK: "Tartu Ülikooli Kliinikum",
 		},
 	},
 	en: {

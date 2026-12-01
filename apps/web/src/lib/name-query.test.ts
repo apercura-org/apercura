@@ -47,4 +47,25 @@ describe("nameQueriesOf", () => {
 		// A proper name of one market only.
 		expect(nameQueriesOf("CHUV", "FR")).toHaveLength(1);
 	});
+
+	it("adds the name of the institution a kind's word also names (#288)", () => {
+		expect(nameQueriesOf("Regionaalhaigla", "EE").map((query) => query.full)).toEqual([
+			"Regionaalhaigla",
+			"Põhja-Eesti Regionaalhaigla",
+		]);
+		expect(nameQueriesOf("Diagnostyka", "PL").map((query) => query.full)).toEqual([
+			"Diagnostyka",
+			"Medyczne Laboratorium Diagnostyka",
+		]);
+	});
+});
+
+describe("a Slovenian health centre (#288)", () => {
+	it("is named by its abbreviation as by its kind", () => {
+		for (const text of ["ZD Ljubljana", "Zdravstveni dom Ljubljana", "ZP Bovec"]) {
+			expect(nameQueryOf(text, "SI").facility, text).toBe(true);
+		}
+		expect(nameQueryOf("ZD Ljubljana", "SI").words).toEqual(["Ljubljana"]);
+		expect(nameQueryOf("Zdravstveni dom Tolmin", "SI").words).toEqual(["Tolmin"]);
+	});
 });

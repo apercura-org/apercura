@@ -44,6 +44,8 @@ export function listingSuggestionHref(input: {
 	hub: boolean;
 	/** "Où ?" as it stands. */
 	where: string;
+	/** The place a suggestion of "Où ?" named among the places of that name (`lieu`). */
+	placeId?: number | undefined;
 	market: MarketCountry;
 	locale: Locale;
 }): Href {
@@ -56,6 +58,7 @@ export function listingSuggestionHref(input: {
 		query: {
 			quoi: input.label,
 			...(where ? { ou: where } : {}),
+			...(where && input.placeId ? { lieu: String(input.placeId) } : {}),
 			pays: marketSegment(input.market),
 		},
 	};

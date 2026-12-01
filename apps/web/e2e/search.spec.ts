@@ -767,6 +767,124 @@ test.describe("a capital or main city beside smaller places of the same name (#1
 	});
 });
 
+/*
+ * The place chosen among the places of one name leads to that place (#288), in every market with
+ * homonyms in the SYNTHETIC fixtures: two Newtons in two English authorities, two Ballinas in two
+ * Irish counties, two Αγία Μαρίνα in two Cypriot districts, two Birštonas in one Lithuanian
+ * municipality, Malta's two Rabats. The choice names the place itself (`lieu`), whatever the
+ * format of the market's codes: it once wrote the UK's, Ireland's and Cyprus's in brackets, which
+ * the search did not read ("We do not know the place 'Keswick (E06000063)'").
+ */
+test.describe("names a search reads as the patient means them (#288)", () => {
+	test("a Slovenian health centre lists its doctors, by its name or its abbreviation", async ({
+		page,
+	}) => {
+		for (const quoi of ["Zdravstveni dom Primer Ljubljana", "ZD Ljubljana"]) {
+			await page.goto(`/si/iskanje?quoi=${encodeURIComponent(quoi)}`);
+			const results = page.getByRole("list", { name: /rezultat/i });
+			await expect(results.getByRole("link", { name: "Ana Primer" }).first()).toBeVisible();
+			await expect(results).toContainText("Zdravstveni dom Primer Ljubljana");
+		}
+	});
+
+	test("a Swiss town typed in “Wer?” alone lists its places of care", async ({ page }) => {
+		await page.goto("/ch/suche?quoi=Binningen");
+		await expect(page.locator("#results-heading")).toContainText("Binningen");
+	});
+
+	test("a Swiss commune is found by its name without the canton's qualifier", async ({ page }) => {
+		await page.goto("/ch/suche?ou=Carouge");
+		await expect(page.locator("#results-heading")).toContainText("Carouge (GE)");
+	});
+});
+
+test.describe("a place chosen among the places of its name (#288)", () => {
+	const CHOICE = 'aria-labelledby="places-heading"';
+	const cases: {
+		search: string;
+		/** The choice's link, by its name and hint, and where it leads. */
+		choices: [RegExp, RegExp][];
+	}[] = [
+		{
+			search: "/gb/search?quoi=GP&ou=Newton",
+			choices: [
+				[/Newton\s*Stockton-on-Tees/, /\/gb\/gp-practices\/stockton-on-tees$/],
+				[/Newton\s*Birmingham/, /\/gb\/gp-practices\/birmingham$/],
+			],
+		},
+		{
+			search: "/ie/search?quoi=pharmacy&ou=Ballina",
+			choices: [
+				[/Ballina\s*County Mayo/, /\/ie\/pharmacy\/mayo\/ballina$/],
+				[/Ballina\s*County Tipperary/, /\/ie\/search\?quoi=pharmacy&ou=Ballina&lieu=\d+$/],
+			],
+		},
+		{
+			search: `/cy/anazitisi?quoi=${encodeURIComponent("φαρμακείο")}&ou=${encodeURIComponent("Αγία Μαρίνα")}`,
+			choices: [
+				[/Αγία Μαρίνα\s*Επαρχία Λευκωσίας/, /\/cy\/farmakeia\/eparchia-lefkosias$/],
+				[/Αγία Μαρίνα\s*Επαρχία Πάφου/, /\/cy\/farmakeia\/eparchia-pafou$/],
+			],
+		},
+		{
+			search: "/mt/search?quoi=pharmacy&ou=Rabat",
+			choices: [[/Rabat \(Gozo\)/, /\/mt\/community-pharmacies\/gozo-and-comino\/rabat-gozo$/]],
+		},
+	];
+
+	for (const { search, choices } of cases) {
+		for (const [choice, landing] of choices) {
+			test(`${decodeURIComponent(search)}: ${choice.source}`, async ({ page }) => {
+				await page.goto(search);
+				const places = page.locator(`[${CHOICE}]`);
+				await expect(places.locator("li")).toHaveCount(2);
+				await places.getByRole("link", { name: choice }).click();
+				await expect(page).toHaveURL(landing);
+				// Never the place unknown, never the same question again (the page left stays in the
+				// document, hidden, for a return: only the page shown counts).
+				await expect(page.getByRole("main").locator(`[${CHOICE}]`)).toHaveCount(0);
+				await expect(page.getByRole("main")).not.toContainText(
+					/do not know the place|Δεν γνωρίζουμε/,
+				);
+			});
+		}
+	}
+
+	test("two villages of one name in one municipality: each is its own", async ({ page }) => {
+		await page.goto(`/lt/paieska?ou=${encodeURIComponent("Birštonas")}`);
+		const links = page.locator(`[${CHOICE}] li a`);
+		await expect(links).toHaveCount(2);
+		const hrefs = await links.evaluateAll((anchors) =>
+			anchors.map((anchor) => anchor.getAttribute("href") ?? ""),
+		);
+		expect(
+			new Set(hrefs.map((href) => new URL(href, "http://x").searchParams.get("lieu"))).size,
+		).toBe(2);
+		// The town lists its place of care; the village has none.
+		const counts: number[] = [];
+		for (const href of hrefs) {
+			await page.goto(href);
+			await expect(page.getByRole("main").locator(`[${CHOICE}]`)).toHaveCount(0);
+			await expect(page.getByRole("main")).not.toContainText("nežinome");
+			counts.push(await page.locator("#results-heading").count());
+		}
+		expect(counts.sort()).toEqual([0, 1]);
+	});
+
+	test("an old link with a department code in brackets still names its place", async ({
+		request,
+	}) => {
+		const response = await request.get(
+			`/cy/anazitisi?quoi=${encodeURIComponent("φαρμακείο")}&ou=${encodeURIComponent("Αγία Μαρίνα (6)")}`,
+			{ maxRedirects: 0 },
+		);
+		expect(response.status()).toBe(307);
+		expect(new URL(response.headers().location ?? "", "http://localhost").pathname).toBe(
+			"/cy/farmakeia/eparchia-pafou",
+		);
+	});
+});
+
 for (const path of [
 	"/fr/recherche?quoi=Essai&ou=75015",
 	"/fr/recherche?quoi=H%C3%B4pital+Fictif",

@@ -421,7 +421,7 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["perearstikeskus", listing("perearstikeskused")],
 		["haigla", listing("haiglad")],
 		["EMO", listing("haiglad")],
-		["kliinikum", listing("haiglad")],
+		["keskhaigla", listing("haiglad")],
 		["hambaarst", listing("hambaravi")],
 		["hambaravi", listing("hambaravi")],
 		["ortodont", listing("hambaravi")],
@@ -747,6 +747,10 @@ describe.each(MARKETS)("the everyday words of %s", (country) => {
 describe("a name", () => {
 	it.each([
 		["Dupont", "FR"],
+		// An institution's proper name, also a word of its kind (#288).
+		["Kliinikum", "EE"],
+		["Regionaalhaigla", "EE"],
+		["Diagnostyka", "PL"],
 		["Fictif", "FR"],
 		["Jean-Pierre Fictif", "FR"],
 		["Essai", "FR"],

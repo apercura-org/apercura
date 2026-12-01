@@ -95,6 +95,7 @@ export function DeferredSearchForm({
 	compact,
 	hero,
 	fixedWho,
+	defaultPlaceId,
 	children,
 }: {
 	idPrefix: string;
@@ -106,6 +107,8 @@ export function DeferredSearchForm({
 	hero?: boolean;
 	/** A specialty hub's search: its specialty, sent as `quoi`; only "Où ?" is asked. */
 	fixedWho?: string;
+	/** The place chosen among homonyms (`lieu`), printed by the results page. */
+	defaultPlaceId?: number;
 	/** The plain form shown until the interactive one is loaded. */
 	children: ReactNode;
 }) {
@@ -172,6 +175,7 @@ export function DeferredSearchForm({
 			compact={compact}
 			hero={hero}
 			fixedWho={fixedWho}
+			defaultPlaceId={defaultPlaceId}
 		/>
 	);
 }
