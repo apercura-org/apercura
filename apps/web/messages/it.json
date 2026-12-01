@@ -2559,6 +2559,7 @@
 		},
 		"title": {
 			"DR": "Dott.",
+			"DDR": "DDr.",
 			"PR": "Prof.",
 			"MC": "Medico capo",
 			"MG": "Generale medico",

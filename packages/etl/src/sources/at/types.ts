@@ -4,6 +4,7 @@
  */
 import type { AtIdScheme } from "@apercura/core";
 import type { AtSpecialtyLabel } from "@apercura/core/taxonomy";
+import type { AtTitleCode } from "./names";
 
 /** The Austrian lists, as named in `--sources` and `ETL_AT_SOURCES`. */
 export const AT_SOURCE_IDS = ["wien", "stmk", "sbg", "sbg-zahn"] as const;
@@ -21,7 +22,7 @@ export type AtPractice = {
 	idScheme: AtIdScheme;
 	nationalId: string;
 	professionCode: string;
-	titleCode: "PR" | "DR" | null;
+	titleCode: AtTitleCode | null;
 	/** `M` or `MME` when the list gives the gender (Salzburg doctors), else null. */
 	civilityCode: "M" | "MME" | null;
 	firstName: string;

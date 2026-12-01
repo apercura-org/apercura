@@ -11,6 +11,11 @@
  * - the Gemeinde Wien (90001) is a commune whose districts are arrondissements
  *   (`/at/allgemeinmedizin/wien/alsergrund`); like Paris, its city page is its
  *   Bundesland's page.
+ *
+ * Each Gemeinde carries its postcodes, from Statistik Austria's "Gemeindeliste
+ * sortiert nach Gemeindekennziffer" (CC BY 4.0): the postcode of the Gemeinde
+ * office and the other postcodes used in the Gemeinde. They tell when a list's
+ * town name contradicts its own postcode (`stageAt`, `../../merge-at.ts`).
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -18,15 +23,20 @@ import { slugifyDe } from "@apercura/core";
 import { AT_STATES, VIENNA_CODE } from "@apercura/core/country";
 import { z } from "zod";
 import type { Sql } from "../../lib/db";
-import { fetchJson } from "../../lib/files";
+import { fetchJson, fetchText } from "../../lib/files";
 import { type ExistingPlace, type PlaceRow, type PlacesStats, writePlaces } from "../../lib/places";
 
 /** WFS layer of the Gemeinde centres, as GeoJSON in WGS 84 (one layer per year's boundaries). */
 export const DEFAULT_AT_PLACES_URL =
 	"https://www.statistik.gv.at/gs-open/GEODATA/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=GEODATA:STATISTIK_AUSTRIA_GEM_MP_20260101&outputFormat=application/json&srsName=EPSG:4326";
 
-/** File name in `--source-dir`. */
+/** Statistik Austria's list of the Gemeinden with their postcodes (CSV, `;`, UTF-8). */
+export const DEFAULT_AT_POSTCODES_URL =
+	"https://www.statistik.at/verzeichnis/reglisten/gemliste_knz.csv";
+
+/** File names in `--source-dir`; the postcode list is optional there. */
 export const AT_PLACES_FILE = "gemeinden.json";
+export const AT_POSTCODES_FILE = "gemliste_knz.csv";
 
 const Gemeinden = z.object({
 	type: z.literal("FeatureCollection"),
@@ -43,24 +53,76 @@ const Gemeinden = z.object({
 		.min(1),
 });
 
-export type AtGemeinde = { code: string; name: string; longitude: number; latitude: number };
+export type AtGemeinde = {
+	code: string;
+	name: string;
+	longitude: number;
+	latitude: number;
+	/** Postcodes used in the Gemeinde, sorted; empty when no postcode list was read. */
+	postcodes: string[];
+};
 
-/** Reads the Gemeinden of the GeoJSON; throws on anything else. */
-export function parseGemeinden(json: unknown): AtGemeinde[] {
+/**
+ * Reads the Gemeinden of the GeoJSON, with their postcodes when a postcode list
+ * (`parseAtPostcodes`) is given; throws on anything else.
+ */
+export function parseGemeinden(
+	json: unknown,
+	postcodes: ReadonlyMap<string, string[]> = new Map(),
+): AtGemeinde[] {
 	return Gemeinden.parse(json).features.map((feature) => ({
 		code: feature.properties.g_id,
 		name: feature.properties.g_name.trim(),
 		longitude: feature.geometry.coordinates[0],
 		latitude: feature.geometry.coordinates[1],
+		postcodes: postcodes.get(feature.properties.g_id) ?? [],
 	}));
 }
 
-export async function fetchGemeinden(url: string): Promise<AtGemeinde[]> {
-	return parseGemeinden(await fetchJson<unknown>(url));
+/**
+ * Postcodes by Gemeinde code, from the Gemeindeliste (`Gemeindekennziffer;
+ * Gemeindename;Gemeindecode;Status;PLZ des Gem.Amtes;weitere Postleitzahlen`,
+ * after two title lines). Throws when the file is not that list.
+ */
+export function parseAtPostcodes(text: string): Map<string, string[]> {
+	const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/);
+	const header = lines.findIndex((line) => /^Gemeindekennziffer;/i.test(line));
+	if (header < 0 || !/PLZ/i.test(lines[header] ?? "")) {
+		throw new Error("Gemeindeliste: no header with Gemeindekennziffer and PLZ");
+	}
+	const byCode = new Map<string, string[]>();
+	for (const line of lines.slice(header + 1)) {
+		const cells = line.split(";");
+		const code = cells[0]?.trim() ?? "";
+		if (!/^[1-9]\d{4}$/.test(code)) continue;
+		const postcodes = new Set(
+			[cells[4] ?? "", ...(cells[5] ?? "").split(/[\s,]+/)]
+				.map((value) => value.trim())
+				.filter((value) => /^\d{4}$/.test(value)),
+		);
+		byCode.set(code, [...postcodes].sort());
+	}
+	if (byCode.size === 0) throw new Error("Gemeindeliste: no Gemeinde");
+	return byCode;
+}
+
+export async function fetchGemeinden(
+	url: string,
+	postcodesUrl: string = DEFAULT_AT_POSTCODES_URL,
+): Promise<AtGemeinde[]> {
+	const postcodes = parseAtPostcodes(await fetchText(postcodesUrl));
+	return parseGemeinden(await fetchJson<unknown>(url), postcodes);
 }
 
 export async function readGemeinden(dir: string): Promise<AtGemeinde[]> {
-	return parseGemeinden(JSON.parse(await readFile(join(dir, AT_PLACES_FILE), "utf8")));
+	const postcodes = await readFile(join(dir, AT_POSTCODES_FILE), "utf8").then(
+		parseAtPostcodes,
+		(error: NodeJS.ErrnoException) => {
+			if (error.code === "ENOENT") return new Map<string, string[]>();
+			throw error;
+		},
+	);
+	return parseGemeinden(JSON.parse(await readFile(join(dir, AT_PLACES_FILE), "utf8")), postcodes);
 }
 
 const isViennaDistrict = (code: string) => /^9\d{2}01$/.test(code) && code !== VIENNA_CODE;
@@ -93,7 +155,7 @@ export function buildAtPlaceRows(gemeinden: AtGemeinde[], existing: ExistingPlac
 		departmentCode: string | null,
 		parent: { kind: string; code: string } | null,
 		previous: string | null,
-		point: { longitude: number; latitude: number } | null,
+		point: { longitude: number; latitude: number; postcodes?: string[] } | null,
 	): PlaceRow => ({
 		kind,
 		code,
@@ -106,7 +168,7 @@ export function buildAtPlaceRows(gemeinden: AtGemeinde[], existing: ExistingPlac
 		longitude: point?.longitude ?? null,
 		latitude: point?.latitude ?? null,
 		population: null,
-		postcodes: [],
+		postcodes: point?.postcodes ?? [],
 		previous_slug: previous,
 	});
 

@@ -5,7 +5,7 @@
 import { HZZO_LISTS_PAGE } from "@apercura/core/country";
 import { parseProfessionEnv, parseProfessionList } from "@apercura/core/taxonomy";
 import type { Closure } from "./closures";
-import { DEFAULT_AT_PLACES_URL } from "./sources/at/places";
+import { DEFAULT_AT_PLACES_URL, DEFAULT_AT_POSTCODES_URL } from "./sources/at/places";
 import { AT_SOURCE_IDS, type AtSourceId } from "./sources/at/types";
 import { DEFAULT_BE_VLAANDEREN_URL } from "./sources/be/flanders";
 import { GEONAMES_BE_URLS } from "./sources/be/places";
@@ -261,6 +261,8 @@ export type AtOptions = {
 	offline: boolean;
 	urls: Record<AtSourceId, string>;
 	placesUrl: string;
+	/** Statistik Austria's Gemeindeliste, the postcodes of the Gemeinden (`ETL_AT_POSTCODES_URL`). */
+	postcodesUrl: string;
 	workDir: string | null;
 	appUrl: string | null;
 	revalidateSecret: string | null;
@@ -303,6 +305,7 @@ export function buildAtOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		offline,
 		urls,
 		placesUrl: env.ETL_AT_PLACES_URL || DEFAULT_AT_PLACES_URL,
+		postcodesUrl: env.ETL_AT_POSTCODES_URL || DEFAULT_AT_POSTCODES_URL,
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
 		appUrl: offline ? null : env.APP_URL || null,
 		revalidateSecret: env.REVALIDATE_SECRET || null,

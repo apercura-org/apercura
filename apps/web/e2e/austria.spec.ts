@@ -107,6 +107,32 @@ test("each market lists only its own practitioners and slugs", async ({ page }) 
 	await expect(page.getByRole("link", { name: /Anna Beispiel/ }).first()).toBeVisible();
 });
 
+test("a Salzburg dentist: given name first, two doctorates, placed by postcode and point (#289)", async ({
+	page,
+}) => {
+	await page.goto("/at/zahnaerzte/salzburg/salzburg");
+	// The list writes "Dr. Zahnfiktiv0000 Testu" (surname first) at a 5020 address and point in
+	// Salzburg, with "Hallein" as its town: placed in Salzburg, named given name first.
+	await expect(page.getByRole("link", { name: /Testu Zahnfiktiv0000/ })).toBeVisible();
+	await page.getByRole("link", { name: /Nora Zahnbeispiel/ }).click();
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/DDr\. Nora Zahnbeispiel/);
+	await expect(page).toHaveTitle(/DDr\. Nora Zahnbeispiel/);
+});
+
+test("a kind listed in some Bundesländer only names exactly those (#289)", async ({ page }) => {
+	// Dentists come from the Salzburg list only.
+	await page.goto("/at/suche?quoi=Zahnarzt&ou=Wien");
+	await expect(page.getByRole("heading", { name: "Wien: noch nicht abgedeckt" })).toBeVisible();
+	await expect(page.getByText(/decken vorerst nur Salzburg ab/)).toBeVisible();
+	// Doctors come from Vienna, Styria and Salzburg; Krems is in Niederösterreich.
+	await page.goto(`/at/suche?quoi=Allgemeinmedizin&ou=${encodeURIComponent("Krems an der Donau")}`);
+	await expect(
+		page.getByRole("heading", { name: "Niederösterreich: noch nicht abgedeckt" }),
+	).toBeVisible();
+	await expect(page.getByText(/decken vorerst nur Salzburg, Steiermark und Wien ab/)).toBeVisible();
+	expect(await axeViolations(page)).toEqual([]);
+});
+
 test("a specialty in a place goes straight to its Austrian listing", async ({ page }) => {
 	await page.goto("/at/suche?quoi=Allgemeinmedizin&ou=Graz");
 	await expect(page).toHaveURL(/\/at\/allgemeinmedizin\/steiermark\/graz$/);

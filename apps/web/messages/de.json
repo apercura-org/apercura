@@ -2561,6 +2561,7 @@
 		},
 		"title": {
 			"DR": "Dr.",
+			"DDR": "DDr.",
 			"PR": "Prof.",
 			"MC": "Chefarzt",
 			"MG": "Generalarzt",

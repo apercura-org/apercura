@@ -37,6 +37,32 @@ export const GEMEINDEN: [string, string, number, number][] = [
 	["30101", "Krems an der Donau", 15.6143, 48.4092],
 ];
 
+/** Postcodes of the Gemeinden outside Vienna (the Gemeindeliste's), real but abridged. */
+export const GEMEINDE_POSTCODES: Record<string, string[]> = {
+	"60101": [
+		"8010",
+		"8020",
+		"8036",
+		"8041",
+		"8042",
+		"8043",
+		"8044",
+		"8045",
+		"8046",
+		"8051",
+		"8052",
+		"8053",
+		"8054",
+		"8055",
+	],
+	"60608": ["8073"],
+	"60624": ["8401"],
+	"61108": ["8700", "8712"],
+	"50101": ["5020", "5023", "5026"],
+	"50203": ["5400"],
+	"30101": ["3500"],
+};
+
 /** A Vienna feature: titles and name, district and street, specialty, phone, practice link. */
 type WienCase = {
 	id: number;
@@ -310,7 +336,11 @@ type SbgCase = {
 	point: [number, number];
 };
 
-/** Hand-written Salzburg doctors: one with two specialties at two practices, a group practice. */
+/**
+ * Hand-written Salzburg doctors: one with general practice only at one practice and general
+ * practice and internal medicine at the other (listed as a GP, as Mittersill's PVZ GP in #289),
+ * a group practice.
+ */
 export const SBG_CASES: SbgCase[] = [
 	{
 		titel: "Dr.",
@@ -341,6 +371,20 @@ export const SBG_CASES: SbgCase[] = [
 		point: [434500, 285500],
 	},
 	{
+		titel: "Dr.",
+		first: "Hanna",
+		last: "BEISPIELER",
+		gender: "W",
+		street: "Probeplatz",
+		hnr: "2A",
+		plz: 5400,
+		ort: "Hallein",
+		fach: "Allgemeinmedizin",
+		kategorie: "Arzt für Allgemeinmedizin",
+		adrcd: "9800002",
+		point: [434500, 285500],
+	},
+	{
 		titel: "Dr. Priv.-Doz.",
 		first: "Felix",
 		last: "MUSTERMANN",
@@ -358,7 +402,11 @@ export const SBG_CASES: SbgCase[] = [
 	},
 ];
 
-/** Hand-written Salzburg dentists: the name in one field, titles first. */
+/**
+ * Hand-written Salzburg dentists: the name in one field, titles first, surname
+ * first as the list mostly writes it, or given name first as some of its rows
+ * do.
+ */
 export const SBG_DENTISTS: {
 	name: string;
 	street: string;
@@ -376,7 +424,7 @@ export const SBG_DENTISTS: {
 		point: [430600, 298100],
 	},
 	{
-		name: "Dr. med. dent. Tom Probezahn, MSc",
+		name: "Dr. med. dent. Probezahn Tom, MSc",
 		street: "Probegasse",
 		hnr: "8",
 		plz: 5400,
@@ -442,13 +490,18 @@ export function sbgFillers(count: number): SbgCase[] {
 	}));
 }
 
+/**
+ * Filler dentists, surname first as the list writes them. The first names
+ * Hallein as its town while its postcode and point are Salzburg's, as a real
+ * row does with Bischofshofen and Radstadt (#289): it is placed in Salzburg.
+ */
 export function dentistFillers(count: number) {
 	return Array.from({ length: count }, (_, index) => ({
-		name: `Dr. Testu Zahnfiktiv${pad(index)}`,
+		name: `Dr. Zahnfiktiv${pad(index)} Testu`,
 		street: "Fillerweg",
 		hnr: String(index + 1),
 		plz: 5020,
-		ort: "Salzburg",
+		ort: index === 0 ? "Hallein" : "Salzburg",
 		point: [430000 + index * 10, 297500] as [number, number],
 	}));
 }
@@ -478,6 +531,21 @@ export function gemeindenJson() {
 			properties: { g_id: code, g_name: name },
 		})),
 	});
+}
+
+/** Statistik Austria's Gemeindeliste with postcodes, for the fixture Gemeinden outside Vienna. */
+export function gemlisteCsv() {
+	const rows = GEMEINDEN.filter(([code]) => GEMEINDE_POSTCODES[code]).map(([code, name]) => {
+		const [office = "", ...others] = GEMEINDE_POSTCODES[code] ?? [];
+		return `${code};${name};${code};SR;${office};${others.join(" ")}`;
+	});
+	return [
+		"Gemeindeliste sortiert nach Gemeindekennziffer, Gebietsstand 2026;;;;;",
+		"Erstellt am:;26.11.2026 08:47:08;;;;",
+		"Gemeindekennziffer;Gemeindename;Gemeindecode;Status;PLZ des Gem.Amtes;weitere Postleitzahlen",
+		...rows,
+		"",
+	].join("\n");
 }
 
 export function wienJson(cases: WienCase[]) {
@@ -611,6 +679,7 @@ export function dentistsJson(cases: typeof SBG_DENTISTS) {
 export function writeAtFixtures(out: string, people: AtFixtureSet = AT_PEOPLE) {
 	mkdirSync(out, { recursive: true });
 	writeFileSync(join(out, "gemeinden.json"), gemeindenJson());
+	writeFileSync(join(out, "gemliste_knz.csv"), gemlisteCsv());
 	writeFileSync(join(out, "wien.json"), wienJson(people.wien));
 	writeFileSync(join(out, "steiermark.zip"), stmkZip(people.stmk));
 	writeFileSync(join(out, "salzburg-aerzte.json"), sbgJson(people.sbg));

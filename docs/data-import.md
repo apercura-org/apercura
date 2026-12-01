@@ -980,7 +980,11 @@ for is printed word for word on the data sources page (`/at/daten`) and kept in
 
 The URLs can be overridden with `ETL_AT_WIEN_URL`, `ETL_AT_STMK_URL`,
 `ETL_AT_SBG_URL`, `ETL_AT_SBG_ZAHN_URL` and `ETL_AT_PLACES_URL` (next year's
-boundaries: `…GEM_MP_20270101…`). Every other candidate (the other six Länder,
+boundaries: `…GEM_MP_20270101…`). The places import also reads Statistik
+Austria's Gemeindeliste with postcodes
+(`https://www.statistik.at/verzeichnis/reglisten/gemliste_knz.csv`, CC BY 4.0,
+`ETL_AT_POSTCODES_URL`; `gemliste_knz.csv` in `--source-dir`, optional there):
+each Gemeinde keeps the postcodes used in it (`directory.places.postcodes`). Every other candidate (the other six Länder,
 the chambers, the social insurance) and why it is not imported:
 [`docs/data-requests/at.md`](./data-requests/at.md).
 
@@ -1004,6 +1008,19 @@ after two runs, as an absence); two different names that would derive one key
 are counted in `stats.taxonomy.keyCollisions` and the second one is left out.
 Two Salzburg doctors with the same names and gender would be merged into one
 page: none in the list of June 2026 (1,276 distinct people for 1,523 rows).
+
+Names and titles. Vienna's list writes the whole name in one field, given name
+first (`splitFullName`); Styria's and the Salzburg doctors' lists have one field
+per part. The Salzburg dentists' list writes it in one field **surname first**
+("DDr. Latscher Stephan"), with a few rows given name first ("DDr. Johannes
+Hubner"): `splitSurnameFirst` reads a name whose first word is a known given
+name (`AT_GIVEN_NAMES`) and whose last is not as given name first, every other
+one as surname first (330 of 345 people in the list of June 2026). The
+dentist's key is still derived from the name as first read (the last word as
+family name), so reading the names right kept every page. A title of two or
+more doctorates ("DDr.", "Dr. Dr.", "DDDr.") prints "DDr." (`taxonomy.title.DDR`):
+Vienna 130, Styria 60, Salzburg doctors 22 and dentists 49 people on the files
+of 1 December 2026.
 
 Across lists there is no merge: a doctor who practises in Vienna and in Styria
 has two pages, one per list. The lists share no identifier, and names alone
@@ -1029,9 +1046,14 @@ Bundesland's. A practice is placed:
 1. in Vienna, by the district its address starts with (`09., …` → 1090,
    Wien-Alsergrund);
 2. elsewhere, in the only Gemeinde of its Bundesland named like its town
-   (`Graz`);
-3. else in the Gemeinde whose centre is nearest to the practice (a postal
-   town that is not a Gemeinde, `Feldkirchen` → Feldkirchen bei Graz).
+   (`Graz`), unless the address's postcode is not one of that Gemeinde's and
+   the practice's point lies more than 5 km from its centre: the town name is
+   then the slip (`Stadtplatz 10, 5550 Bischofshofen` at a point in Radstadt,
+   #289; counted in `townOverruled`). A town name contradicted by only one of
+   the two (a postcode typo, a point off its address) still wins;
+3. else in the Gemeinde of its Bundesland whose centre is nearest to the
+   practice (a postal town that is not a Gemeinde, `Feldkirchen` →
+   Feldkirchen bei Graz).
 
 Checked on the Styrian list of November 2026: 3,623 practices by name, 460 by
 the nearest centre, of which 8 land in a neighbouring Gemeinde of the one the
@@ -1087,8 +1109,17 @@ qualification of the page. No list publishes the social-insurance contract
   the same on all of a doctor's rows). The doctor is a general practitioner
   when they hold the family-medicine title (Allgemein-/Allgemeinmedizin und
   Familienmedizin), granted since 2025 only to doctors with 24 months of work
-  in primary care, six of them in the last two years (§ 262 ÄrzteG 1998); else
-  the specialist.
+  in primary care, six of them in the last two years (§ 262 ÄrzteG 1998), or
+  when one of their practices lists general practice only and none lists the
+  other specialty only (a GP of Mittersill's primary care unit who is a
+  psychiatrist in Wals-Siezenheim, #289: the only Salzburg doctor this moves,
+  none in Styria, on the files of 1 December 2026); else the specialist.
+
+The page shows a practice of the specialty it is listed under: when a doctor's
+practices name different specialties, the merge marks the first practice of
+the listed one as the main place (`role_code = 'main'`, `MAIN_ROLE`), which
+wins the primary activity (848 Vienna doctors and 4 Salzburg doctors on the
+files of 1 December 2026).
 
 Measured on the files downloaded on 30 November 2026, against the former rule (the
 specialist always): Vienna 110 of 554 such doctors move to `allgemeinmedizin`,
