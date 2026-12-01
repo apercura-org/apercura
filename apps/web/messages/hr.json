@@ -126,8 +126,8 @@
 				"title": "Pročitajte stranicu"
 			},
 			"contact": {
-				"title": "Nazovite ili se naručite",
-				"body": "Nazovite izravno sa stranice ili se naručite putem interneta gdje je to moguće."
+				"title": "{phones, select, most {Nazovite ili se naručite} some {Nazovite ili dođite} other {Pronađite put}}",
+				"body": "{phones, select, most {Nazovite izravno sa stranice ili se naručite putem interneta gdje je to moguće.} some {Nazovite sa stranice ako navodi broj telefona ili pronađite adresu i put do mjesta.} other {Na stranici ćete pronaći adresu i upute kako doći.}}"
 			}
 		},
 		"pillarsHeading": "Na što se Apercura obvezuje",
@@ -261,7 +261,7 @@
 		"countMoreNear": "{count, plural, one {Više od # rezultata u Vašoj blizini} few {Više od # rezultata u Vašoj blizini} other {Više od # rezultata u Vašoj blizini}}",
 		"orderName": "Rezultati su poredani prema podudarnosti s imenom, a zatim abecedno. Nitko ne plaća za više mjesto.",
 		"orderNear": "Rezultati su poredani prema udaljenosti od Vas. Nitko ne plaća za više mjesto.",
-		"bookingNotOpen": "Apercura u Hrvatskoj ne omogućuje naručivanje putem interneta: nazovite ordinaciju.",
+		"bookingNotOpen": "Apercura u Hrvatskoj ne omogućuje naručivanje putem interneta: {phone, select, yes {nazovite ordinaciju.} other {obratite se izravno ordinaciji ili ustanovi.}}",
 		"action": {
 			"call": "Nazovi {phone}",
 			"establishment": "Putem ustanove",
@@ -281,7 +281,7 @@
 			"fallback": "Karta se učitava. Popis iznad sadrži sve adrese."
 		},
 		"outsidePlace": "Izvan mjesta {where}",
-		"bookingOpenSome": "Neki liječnici omogućuju naručivanje putem interneta: prikazan je njihov prvi slobodan termin. Kod ostalih nazovite ordinaciju ili ustanovu.",
+		"bookingOpenSome": "Neki liječnici omogućuju naručivanje putem interneta: prikazan je njihov prvi slobodan termin. {phone, select, yes {Kod ostalih nazovite ordinaciju ili ustanovu.} other {Kod ostalih se obratite izravno ordinaciji ili ustanovi.}}",
 		"notCoveredTitle": "Apercura još ne obuhvaća državu {country}",
 		"notCoveredBody": "Apercura zasad navodi liječnike u ovim državama. Odaberite jednu i pretražujte ondje:"
 	},
@@ -661,7 +661,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: adresa, centrala i # liječnik koji ovdje radi.} few {{name}: adresa, centrala i # liječnika koji ovdje rade.} other {{name}: adresa, centrala i # liječnika koji ovdje rade.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {adresa, centrala i} other {adresa i}} # liječnik koji ovdje radi.} few {{name}: {phone, select, yes {adresa, centrala i} other {adresa i}} # liječnika koji ovdje rade.} other {{name}: {phone, select, yes {adresa, centrala i} other {adresa i}} # liječnika koji ovdje rade.}}",
 		"directory": "Imenik",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. Ovdje radi # liječnik.} few {{kind}. Ovdje rade # liječnika.} other {{kind}. Ovdje radi # liječnika.}}",

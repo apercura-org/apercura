@@ -126,8 +126,8 @@
 				"title": "Les siden"
 			},
 			"contact": {
-				"title": "Ring eller bestill",
-				"body": "Ring direkte fra siden, eller bestill på nett der det tilbys."
+				"title": "{phones, select, most {Ring eller bestill} some {Ring eller dra dit} other {Finn fram}}",
+				"body": "{phones, select, most {Ring direkte fra siden, eller bestill på nett der det tilbys.} some {Ring fra siden når den oppgir et nummer, eller finn adressen og veibeskrivelsen.} other {Finn adressen og veibeskrivelsen på siden.}}"
 			}
 		},
 		"pillarsHeading": "Det Apercura lover",
@@ -224,7 +224,7 @@
 		"countMoreNear": "{count, plural, one {Mer enn # treff i nærheten av deg} other {Mer enn # treff i nærheten av deg}}",
 		"orderName": "Treffene er ordnet etter hvor godt navnet passer, deretter alfabetisk. Ingen betaler for å komme høyere opp.",
 		"orderNear": "Treffene er ordnet etter avstand fra deg. Ingen betaler for å komme høyere opp.",
-		"bookingNotOpen": "Apercura har ikke nettbestilling i Norge: ring virksomheten.",
+		"bookingNotOpen": "Apercura har ikke nettbestilling i Norge: {phone, select, yes {ring virksomheten.} other {kontakt virksomheten direkte.}}",
 		"action": {
 			"call": "Ring {phone}",
 			"establishment": "Via virksomheten",
@@ -244,7 +244,7 @@
 			"fallback": "Kartet lastes. Listen over har alle adressene."
 		},
 		"outsidePlace": "Ligger utenfor {where}",
-		"bookingOpenSome": "Noen virksomheter tar imot nettbestillinger: neste ledige tid vises. Ring de andre.",
+		"bookingOpenSome": "Noen virksomheter tar imot nettbestillinger: neste ledige tid vises. {phone, select, yes {Ring de andre.} other {Kontakt de andre direkte.}}",
 		"notCoveredTitle": "Apercura dekker ikke {country} ennå",
 		"notCoveredBody": "Foreløpig viser Apercura virksomhetene i disse landene. Velg ett for å søke der:"
 	},
@@ -343,8 +343,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} i {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {adresse, telefon og priser} other {adresse, telefon og organisasjonsnummer}}, fra Enhetsregisterets åpne data.",
-		"metaDescriptionPlace": "{name}, {occupation} i {place}: {fees, select, sector {adresse, telefon og priser} other {adresse, telefon og organisasjonsnummer}}, fra Enhetsregisterets åpne data.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {adresse, telefon og priser} other {adresse og priser}}} other {{phone, select, yes {adresse, telefon og organisasjonsnummer} other {adresse og organisasjonsnummer}}}}, fra Enhetsregisterets åpne data.",
+		"metaDescriptionPlace": "{name}, {occupation} i {place}: {fees, select, sector {{phone, select, yes {adresse, telefon og priser} other {adresse og priser}}} other {{phone, select, yes {adresse, telefon og organisasjonsnummer} other {adresse og organisasjonsnummer}}}}, fra Enhetsregisterets åpne data.",
 		"unknownProfession": "Helsevirksomhet",
 		"professionHeading": "Virksomheten",
 		"otherQualifications": "Andre opplysninger",
@@ -401,8 +401,8 @@
 		},
 		"photoAlt": "Bilde av {name}",
 		"metaTitleName": "{name} · Apercura",
-		"metaDescriptionBookable": "{name}, {occupation}: nettbestilling, adresse, telefon og {fees, select, sector {priser} other {organisasjonsnummer}}.",
-		"metaDescriptionBookablePlace": "{name}, {occupation} i {place}: nettbestilling, adresse, telefon og {fees, select, sector {priser} other {organisasjonsnummer}}.",
+		"metaDescriptionBookable": "{name}, {occupation}: nettbestilling, {phone, select, yes {adresse, telefon og } other {adresse og }}{fees, select, sector {priser} other {organisasjonsnummer}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation} i {place}: nettbestilling, {phone, select, yes {adresse, telefon og } other {adresse og }}{fees, select, sector {priser} other {organisasjonsnummer}}.",
 		"norwegianFacts": {
 			"orgNumber": "Organisasjonsnummer",
 			"orgNumberNote": "Virksomhetens eget nummer i Enhetsregisteret.",
@@ -524,7 +524,7 @@
 		"count": "{count, plural, one {# virksomhet} other {# virksomheter}}",
 		"metaTitle": "{count, plural, one {{listing} i {place}: # virksomhet · Apercura} other {{listing} i {place}: # virksomheter · Apercura}}",
 		"metaTitlePage": "{listing} i {place}, side {page} · Apercura",
-		"metaDescription": "{count, plural, one {# virksomhet under «{occupation}» i {place}: {fees, select, sector {adresse, telefon og priser} other {adresse og telefon}}, fra Enhetsregisterets åpne data.} other {# virksomheter under «{occupation}» i {place}: {fees, select, sector {adresser, telefoner og priser} other {adresser og telefoner}}, fra Enhetsregisterets åpne data.}}",
+		"metaDescription": "{count, plural, one {# virksomhet under «{occupation}» i {place}: {fees, select, sector {{phone, select, yes {adresse, telefon og priser} other {adresse og priser}}} other {{phone, select, yes {adresse og telefon} other {adresse}}}}, fra Enhetsregisterets åpne data.} other {# virksomheter under «{occupation}» i {place}: {fees, select, sector {{phone, select, yes {adresser, telefoner og priser} other {adresser og priser}}} other {{phone, select, yes {adresser og telefoner} other {adresser}}}}, fra Enhetsregisterets åpne data.}}",
 		"title": "{listing} i {place}",
 		"lead": "{count, plural, one {Enhetsregisteret fører # virksomhet under denne overskriften i {place}.} other {Enhetsregisteret fører # virksomheter under denne overskriften i {place}.}}",
 		"practitionersHeading": "{count, plural, one {Virksomheten} other {De # virksomhetene}}",
@@ -560,7 +560,7 @@
 		"establishmentsIntro": "Sykehus, klinikker og helsesentre der virksomheter under «{occupation}» holder til.",
 		"allSpecialties": "Alle typer virksomheter i {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} i Norge: # virksomhet · Apercura} other {{listing} i Norge: # virksomheter · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# virksomhet under «{occupation}» i Norge, etter fylke: {fees, select, sector {adresse, telefon og priser} other {adresse og telefon}}, fra Enhetsregisterets åpne data.} other {# virksomheter under «{occupation}» i Norge, etter fylke: {fees, select, sector {adresser, telefoner og priser} other {adresser og telefoner}}, fra Enhetsregisterets åpne data.}}",
+		"hubMetaDescription": "{count, plural, one {# virksomhet under «{occupation}» i Norge, etter fylke: {fees, select, sector {{phone, select, yes {adresse, telefon og priser} other {adresse og priser}}} other {{phone, select, yes {adresse og telefon} other {adresse}}}}, fra Enhetsregisterets åpne data.} other {# virksomheter under «{occupation}» i Norge, etter fylke: {fees, select, sector {{phone, select, yes {adresser, telefoner og priser} other {adresser og priser}}} other {{phone, select, yes {adresser og telefoner} other {adresser}}}}, fra Enhetsregisterets åpne data.}}",
 		"hubTitle": "{listing} i Norge",
 		"hubLead": "{count, plural, one {Enhetsregisteret fører # virksomhet under denne overskriften i Norge.} other {Enhetsregisteret fører # virksomheter under denne overskriften i Norge.}}",
 		"departmentsHeading": "{listing} etter fylke",
@@ -595,7 +595,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: adresse, sentralbord og # virksomhet på stedet, fra Enhetsregisterets åpne data.} other {{name}: adresse, sentralbord og # virksomheter på stedet, fra Enhetsregisterets åpne data.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {adresse, sentralbord og} other {adresse og}} # virksomhet på stedet, fra Enhetsregisterets åpne data.} other {{name}: {phone, select, yes {adresse, sentralbord og} other {adresse og}} # virksomheter på stedet, fra Enhetsregisterets åpne data.}}",
 		"directory": "Katalog",
 		"folio": "Nr. {finess}",
 		"lead": "{count, plural, one {{kind}. Registeret fører # virksomhet her.} other {{kind}. Registeret fører # virksomheter her.}}",

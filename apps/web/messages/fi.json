@@ -126,8 +126,8 @@
 				"title": "Katso sivu"
 			},
 			"contact": {
-				"title": "Soita tai varaa",
-				"body": "Soita suoraan sivulta tai varaa verkossa, jos se on mahdollista."
+				"title": "{phones, select, most {Soita tai varaa} some {Soita tai mene paikalle} other {Löydä perille}}",
+				"body": "{phones, select, most {Soita suoraan sivulta tai varaa verkossa, jos se on mahdollista.} some {Soita sivulta, jos siinä on puhelinnumero, tai katso osoite ja reittiohjeet.} other {Sivulta löydät osoitteen ja reittiohjeet.}}"
 			}
 		},
 		"pillarsHeading": "Mihin Apercura sitoutuu",
@@ -244,7 +244,7 @@
 			"fallback": "Karttaa ladataan. Yllä olevassa luettelossa ovat kaikki osoitteet."
 		},
 		"outsidePlace": "Paikan {where} ulkopuolella",
-		"bookingOpenSome": "Osa palvelupaikoista ottaa vastaan varauksia verkossa: näytämme niiden seuraavan vapaan ajan. Muihin ota yhteyttä puhelimitse.",
+		"bookingOpenSome": "Osa palvelupaikoista ottaa vastaan varauksia verkossa: näytämme niiden seuraavan vapaan ajan. {phone, select, yes {Muihin ota yhteyttä puhelimitse.} other {Muihin ota yhteyttä suoraan.}}",
 		"notCoveredTitle": "Apercura ei vielä kata {country}",
 		"notCoveredBody": "Toistaiseksi Apercurassa ovat näiden maiden palvelut. Valitse maa, josta haluat hakea:"
 	},
@@ -343,8 +343,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation}, {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {osoite, puhelin ja hinnat} other {osoite, puhelin, järjestäjä ja palvelut}}, Suomi.fi-palvelutietovarannosta.",
-		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {osoite, puhelin ja hinnat} other {osoite, puhelin, järjestäjä ja palvelut}}, Suomi.fi-palvelutietovarannosta.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {osoite, puhelin ja hinnat} other {osoite ja hinnat}}} other {{phone, select, yes {osoite, puhelin, järjestäjä ja palvelut} other {osoite, järjestäjä ja palvelut}}}}, Suomi.fi-palvelutietovarannosta.",
+		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {{phone, select, yes {osoite, puhelin ja hinnat} other {osoite ja hinnat}}} other {{phone, select, yes {osoite, puhelin, järjestäjä ja palvelut} other {osoite, järjestäjä ja palvelut}}}}, Suomi.fi-palvelutietovarannosta.",
 		"unknownProfession": "Terveyspalvelupaikka",
 		"professionHeading": "Palvelupaikka",
 		"otherQualifications": "Muut tiedot",
@@ -430,6 +430,11 @@
 			"basis": "Tarkoitukset: toimintahäiriöiden havaitseminen, selvittäminen ja korjaaminen sekä palvelun pitäminen turvallisena ja käytettävissä. Oikeusperuste: oikeutettu etu (GDPR 6 artiklan 1 kohdan f alakohta); raportit ovat myös osa käsittelyn turvallisuutta (32 artikla).",
 			"storage": "Säilytyspaikka: raportit säilytetään Bugsinkissä, avoimen lähdekoodin virheenseurantaohjelmistossa, jota rekisterinpitäjä ylläpitää itse omalla valvontapalvelimellaan; palvelimen tarjoaa vastaanottajien joukossa mainittu palvelinpalvelun tarjoaja. Ulkopuolista virheenseurantapalvelua ei käytetä, eikä raportteja luovuteta kenellekään.",
 			"retention": "Säilytysaika: raportit poistetaan automaattisesti 30 päivän kuluttua, ja sinä aikana säilytetään vain uusimmat. Jos raportti näistä varotoimista huolimatta sisältäisi henkilötietoja, se poistetaan heti, kun asia huomataan, ja joka tapauksessa 30 päivän kuluttua. Tällä sivulla kuvatut oikeudet koskevat myös näitä raportteja."
+		},
+		"registries": {
+			"geonames": {
+				"name": "GeoNames: asutut paikat ja niiden muut nimet"
+			}
 		}
 	},
 	"AboutPage": {
@@ -522,7 +527,7 @@
 		"count": "{count, plural, one {# palvelupaikka} other {# palvelupaikkaa}}",
 		"metaTitle": "{count, plural, one {{listing} – {place}: # palvelupaikka · Apercura} other {{listing} – {place}: # palvelupaikkaa · Apercura}}",
 		"metaTitlePage": "{listing} – {place}, sivu {page} · Apercura",
-		"metaDescription": "{count, plural, one {# palvelupaikka luokassa ”{occupation}”, {place}: {fees, select, sector {osoite, puhelin ja hinnat} other {osoite ja puhelin}}, Suomi.fi-palvelutietovarannosta.} other {# palvelupaikkaa luokassa ”{occupation}”, {place}: {fees, select, sector {osoitteet, puhelinnumerot ja hinnat} other {osoitteet ja puhelinnumerot}}, Suomi.fi-palvelutietovarannosta.}}",
+		"metaDescription": "{count, plural, one {# palvelupaikka luokassa ”{occupation}”, {place}: {fees, select, sector {{phone, select, yes {osoite, puhelin ja hinnat} other {osoite ja hinnat}}} other {{phone, select, yes {osoite ja puhelin} other {osoite}}}}, Suomi.fi-palvelutietovarannosta.} other {# palvelupaikkaa luokassa ”{occupation}”, {place}: {fees, select, sector {{phone, select, yes {osoitteet, puhelinnumerot ja hinnat} other {osoitteet ja hinnat}}} other {{phone, select, yes {osoitteet ja puhelinnumerot} other {osoitteet}}}}, Suomi.fi-palvelutietovarannosta.}}",
 		"title": "{listing} – {place}",
 		"lead": "{count, plural, one {Valtakunnallisessa tietovarannossa on tässä luokassa # palvelupaikka, paikka {place}.} other {Valtakunnallisessa tietovarannossa on tässä luokassa # palvelupaikkaa, paikka {place}.}}",
 		"practitionersHeading": "{count, plural, one {Palvelupaikka} other {# palvelupaikkaa}}",
@@ -558,7 +563,7 @@
 		"establishmentsIntro": "Sairaalat, terveyskeskukset ja muut organisaatiot, joissa on luokan ”{occupation}” palvelupaikkoja.",
 		"allSpecialties": "Kaikki palvelupaikkatyypit: {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} Suomessa: # palvelupaikka · Apercura} other {{listing} Suomessa: # palvelupaikkaa · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# palvelupaikka luokassa ”{occupation}” Suomessa hyvinvointialueittain: {fees, select, sector {osoite, puhelin ja hinnat} other {osoite ja puhelin}}, Suomi.fi-palvelutietovarannosta.} other {# palvelupaikkaa luokassa ”{occupation}” Suomessa hyvinvointialueittain: {fees, select, sector {osoitteet, puhelinnumerot ja hinnat} other {osoitteet ja puhelinnumerot}}, Suomi.fi-palvelutietovarannosta.}}",
+		"hubMetaDescription": "{count, plural, one {# palvelupaikka luokassa ”{occupation}” Suomessa hyvinvointialueittain: {fees, select, sector {{phone, select, yes {osoite, puhelin ja hinnat} other {osoite ja hinnat}}} other {{phone, select, yes {osoite ja puhelin} other {osoite}}}}, Suomi.fi-palvelutietovarannosta.} other {# palvelupaikkaa luokassa ”{occupation}” Suomessa hyvinvointialueittain: {fees, select, sector {{phone, select, yes {osoitteet, puhelinnumerot ja hinnat} other {osoitteet ja hinnat}}} other {{phone, select, yes {osoitteet ja puhelinnumerot} other {osoitteet}}}}, Suomi.fi-palvelutietovarannosta.}}",
 		"hubTitle": "{listing} Suomessa",
 		"hubLead": "{count, plural, one {Valtakunnallisessa tietovarannossa on tässä luokassa Suomessa # palvelupaikka.} other {Valtakunnallisessa tietovarannossa on tässä luokassa Suomessa # palvelupaikkaa.}}",
 		"departmentsHeading": "{listing} hyvinvointialueittain",
@@ -593,7 +598,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: osoite, vaihde ja # siellä työskentelevä terveydenhuollon ammattilainen valtakunnallisesta rekisteristä.} other {{name}: osoite, vaihde ja # siellä työskentelevää terveydenhuollon ammattilaista valtakunnallisesta rekisteristä.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {osoite, vaihde ja} other {osoite ja}} # siellä työskentelevä terveydenhuollon ammattilainen valtakunnallisesta rekisteristä.} other {{name}: {phone, select, yes {osoite, vaihde ja} other {osoite ja}} # siellä työskentelevää terveydenhuollon ammattilaista valtakunnallisesta rekisteristä.}}",
 		"directory": "Hakemisto",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. Valtakunnallisen rekisterin mukaan täällä työskentelee # terveydenhuollon ammattilainen.} other {{kind}. Valtakunnallisen rekisterin mukaan täällä työskentelee # terveydenhuollon ammattilaista.}}",

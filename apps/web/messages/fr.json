@@ -126,8 +126,8 @@
 				"title": "Consultez la fiche"
 			},
 			"contact": {
-				"title": "Appelez ou réservez",
-				"body": "Appelez directement depuis la page, ou réservez en ligne quand c’est proposé."
+				"title": "{phones, select, most {Appelez ou réservez} some {Appelez ou rendez-vous sur place} other {Trouvez le lieu}}",
+				"body": "{phones, select, most {Appelez directement depuis la page, ou réservez en ligne quand c’est proposé.} some {Appelez depuis la page quand elle donne un numéro, ou trouvez l’adresse et l’itinéraire.} other {Trouvez sur la page l’adresse et l’itinéraire.}}"
 			}
 		},
 		"pillarsHeading": "Ce à quoi Apercura s’engage",
@@ -295,7 +295,7 @@
 		"countMoreNear": "{count, plural, one {Plus de # résultat autour de vous} many {Plus de # résultats autour de vous} other {Plus de # résultats autour de vous}}",
 		"orderName": "Les résultats sont classés selon la proximité du nom, puis par ordre alphabétique. Personne ne paie pour apparaître plus haut.",
 		"orderNear": "Les résultats sont classés par distance depuis votre position. Personne ne paie pour apparaître plus haut.",
-		"bookingNotOpen": "La prise de rendez-vous en ligne n’est pas encore ouverte : appelez le cabinet, ou contactez l’établissement.",
+		"bookingNotOpen": "La prise de rendez-vous en ligne n’est pas encore ouverte : {phone, select, yes {appelez le cabinet, ou contactez l’établissement.} other {contactez le cabinet ou l’établissement.}}",
 		"action": {
 			"call": "Appeler le {phone}",
 			"establishment": "Par l’établissement",
@@ -315,7 +315,7 @@
 			"fallback": "La carte se charge. La liste ci-dessus donne toutes les adresses."
 		},
 		"outsidePlace": "Exerce hors de {where}",
-		"bookingOpenSome": "Certains praticiens prennent les rendez-vous en ligne : leur prochain horaire libre est indiqué. Pour les autres, appelez le cabinet ou contactez l’établissement.",
+		"bookingOpenSome": "Certains praticiens prennent les rendez-vous en ligne : leur prochain horaire libre est indiqué. Pour les autres, {phone, select, yes {appelez le cabinet ou contactez l’établissement.} other {contactez le cabinet ou l’établissement.}}",
 		"notCoveredTitle": "Apercura ne couvre pas encore {country}",
 		"notCoveredBody": "Apercura recense pour l’instant les professionnels de ces pays. Choisissez-en un pour y chercher :"
 	},
@@ -824,6 +824,26 @@
 			"basis": "Finalités : détecter, comprendre et corriger les dysfonctionnements, et garder le service sûr et disponible. Base légale : l’intérêt légitime (article 6.1.f du RGPD) ; ces rapports participent aussi à la sécurité du traitement (article 32).",
 			"storage": "Stockage : les rapports sont conservés dans Bugsink, un logiciel open source de suivi des erreurs que le responsable de traitement exploite lui-même sur son propre serveur de supervision, hébergé par l’hébergeur cité parmi les destinataires. Aucun service tiers de suivi des erreurs n’est utilisé, et les rapports ne sont communiqués à personne.",
 			"retention": "Durée : les rapports sont supprimés automatiquement au bout de 30 jours, et seuls les plus récents sont gardés dans cette limite. Si, malgré ces précautions, un rapport contient des données personnelles, il est supprimé dès que cela est constaté, et en tout état de cause au bout de 30 jours. Les droits décrits sur cette page s’appliquent aussi à ces rapports."
+		},
+		"registries": {
+			"cz-nrpzs": {
+				"publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR) et le ministère de la Santé de la République tchèque"
+			},
+			"at-wien": {
+				"publisher": "Stadt Wien (données de l’Ärztekammer für Wien)"
+			},
+			"at-sbg": {
+				"publisher": "Land Salzburg (liste de l’Ärztekammer für Salzburg)"
+			},
+			"at-sbg-zahn": {
+				"publisher": "Land Salzburg (liste de la Zahnärztekammer)"
+			},
+			"geonames": {
+				"name": "GeoNames : lieux habités et leurs autres noms"
+			},
+			"be-geonames": {
+				"name": "GeoNames : provinces, communes, localités et codes postaux de Belgique"
+			}
 		}
 	},
 	"AboutPage": {
@@ -1838,7 +1858,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name} : adresse, standard et le praticien qui y exerce, d’après le registre national.} many {{name} : adresse, standard et les # praticiens qui y exercent, d’après le registre national.} other {{name} : adresse, standard et les # praticiens qui y exercent, d’après le registre national.}}",
+		"metaDescription": "{count, plural, one {{name} : {phone, select, yes {adresse, standard et} other {adresse et}} le praticien qui y exerce, d’après le registre national.} many {{name} : {phone, select, yes {adresse, standard et} other {adresse et}} les # praticiens qui y exercent, d’après le registre national.} other {{name} : {phone, select, yes {adresse, standard et} other {adresse et}} les # praticiens qui y exercent, d’après le registre national.}}",
 		"directory": "Annuaire",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. Le registre national y compte # praticien.} many {{kind}. Le registre national y compte # praticiens.} other {{kind}. Le registre national y compte # praticiens.}}",

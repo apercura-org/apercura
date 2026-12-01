@@ -102,3 +102,20 @@ describe("country adapters", () => {
 		expect(france.defaultLocale).toBe("fr");
 	});
 });
+
+describe("the registries' publishers", () => {
+	it("are names only, with no word of a page's language to join them (#284)", () => {
+		// "ÚZIS ČR and the Ministry of Health…" printed English on Czech pages: the words that
+		// join or explain the names belong to the web app's catalogs.
+		const joined: string[] = [];
+		for (const adapter of Object.values(COUNTRY_ADAPTERS)) {
+			if (adapter.defaultLocale === "en") continue;
+			for (const source of adapter.registries) {
+				if (/\b(and|of the|data from|list of)\b/.test(source.publisher)) {
+					joined.push(`${adapter.code} ${source.id}: ${source.publisher}`);
+				}
+			}
+		}
+		expect(joined).toEqual([]);
+	});
+});

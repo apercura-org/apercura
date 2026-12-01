@@ -25,13 +25,14 @@ import {
 	listingCoverageOf,
 	listingFees,
 } from "~/lib/market";
+import { phoneArg, phoneReach } from "~/lib/phone-reach";
 import { placeLabel } from "~/lib/places";
 import { rhythm, sectionTitle } from "~/lib/rhythm";
 import { CONTENT_LANGUAGES, DESCRIPTION_MAX, fitText, pageMetadata, pickTitle } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, graph, ids, itemListNode, webPageNode } from "~/lib/structured-data";
 import { databaseAvailable } from "~/server/db";
-import { getMarketOverview } from "~/server/queries/hubs";
+import { getMarketOverview, getPhoneCoverage } from "~/server/queries/hubs";
 import { getLandingPage, sampleListingSlugs } from "~/server/queries/landing";
 import { getSwissCoverageTexts } from "~/server/queries/swiss-coverage";
 
@@ -78,16 +79,19 @@ async function resolve(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-	const { locale, listingSlug, data, indexable, href } = await resolve(params);
+	const { locale, country, listingSlug, data, indexable, href } = await resolve(params);
 	const t = forListing(await getTranslations({ locale, namespace: "Listing" }), listingSlug);
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(listingSlug) ?? listingSlug;
 	const count = data.landing.practitionerCount;
+	const phones = (await getPhoneCoverage(country)).listings[listingSlug];
 	const values = {
 		listing,
 		count,
 		occupation: inSentence(listing, locale),
 		fees: listingFees(locale, listingSlug),
+		// The description promises phone numbers only when most of the listing's pages have one.
+		phone: phoneArg(phones !== undefined && phoneReach(phones) === "most"),
 	};
 	return pageMetadata({
 		locale,

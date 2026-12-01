@@ -76,8 +76,10 @@ export const czechia: CountryAdapter = {
 		{
 			id: "cz-nrpzs",
 			name: "NRPZS: Místa poskytování zdravotních služeb",
+			// Two publishers, by name: the pages join them in their own language (the catalogs'
+			// `Institutional.registries.cz-nrpzs.publisher`).
 			publisher:
-				"Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR) and the Ministry of Health of the Czech Republic",
+				"Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR); Ministerstvo zdravotnictví ČR",
 			url: "https://www.nzip.cz/data/1823-narodni-registr-poskytovatelu-zdravotnich-sluzeb-otevrena-data",
 			licence: CC_BY_4,
 			licenceUrl: CC_BY_4_URL,

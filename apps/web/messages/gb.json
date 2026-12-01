@@ -34,7 +34,7 @@
 		"unlistedBody": "In the United Kingdom, the directory lists GP practices, dental practices and pharmacies for now. Search for a practice name instead, or browse the directory.",
 		"departmentPlace": "Local authority",
 		"regionPlace": "Region",
-		"bookingNotOpen": "Apercura does not offer online booking in the UK: call the practice.",
+		"bookingNotOpen": "Apercura does not offer online booking in the UK: {phone, select, yes {call the practice.} other {contact the practice directly.}}",
 		"outsidePlace": "Outside {where}"
 	},
 	"HomePage": {
@@ -85,8 +85,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {address, phone and fees} other {address, phone and practice details}}, from NHS open data.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {address, phone and fees} other {address, phone and practice details}}, from NHS open data.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address, phone and practice details} other {address and practice details}}}}, from NHS open data.",
+		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address, phone and practice details} other {address and practice details}}}}, from NHS open data.",
 		"unknownProfession": "Practice",
 		"professionHeading": "Practice",
 		"unnamedPlace": "Branch surgery",
@@ -107,7 +107,7 @@
 	"Listing": {
 		"count": "{count, plural, one {# practice} other {# practices}}",
 		"metaTitle": "{count, plural, one {{listing} in {place}: # practice · Apercura} other {{listing} in {place}: # practices · Apercura}}",
-		"metaDescription": "{count, plural, one {# practice listed as {occupation} in {place}: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.} other {# practices listed as {occupation} in {place}: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.}}",
+		"metaDescription": "{count, plural, one {# practice listed as {occupation} in {place}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from NHS open data.} other {# practices listed as {occupation} in {place}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from NHS open data.}}",
 		"lead": "{count, plural, one {The NHS open data lists # practice under this heading in {place}.} other {The NHS open data lists # practices under this heading in {place}.}}",
 		"practitionersHeading": "{count, plural, one {The practice} other {The # practices}}",
 		"columns": {
@@ -120,7 +120,7 @@
 		"nearbyHeading": "{listing}: nearby towns",
 		"authoritiesHeading": "{listing}: local authorities of {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} in the UK: # practice · Apercura} other {{listing} in the UK: # practices · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# practice listed as {occupation} in the UK, by region and nation: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.} other {# practices listed as {occupation} in the UK, by region and nation: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from NHS open data.}}",
+		"hubMetaDescription": "{count, plural, one {# practice listed as {occupation} in the UK, by region and nation: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from NHS open data.} other {# practices listed as {occupation} in the UK, by region and nation: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from NHS open data.}}",
 		"hubTitle": "{listing} in the UK",
 		"hubLead": "{count, plural, one {The NHS open data lists # practice under this heading in the United Kingdom.} other {The NHS open data lists # practices under this heading in the United Kingdom.}}",
 		"departmentsHeading": "{listing} by region and nation",

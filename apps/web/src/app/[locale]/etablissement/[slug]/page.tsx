@@ -93,7 +93,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			t("metaTitle", { name: page.name }),
 		]),
 		description: fitText(
-			[t("metaDescription", { name: page.name, count: page.practitioners.length })],
+			[
+				t("metaDescription", {
+					name: page.name,
+					count: page.practitioners.length,
+					// The switchboard is named only when the establishment publishes one.
+					phone: page.phone ? "yes" : "no",
+				}),
+			],
 			DESCRIPTION_MAX,
 		),
 		indexable,

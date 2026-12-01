@@ -33,7 +33,7 @@
 		"unknownPlaceBody": "Prüfen Sie die Schreibweise oder geben Sie einen Nachbarort ein.",
 		"unlistedBody": "In Deutschland enthält das Verzeichnis vorerst Einrichtungen, keine Ärztinnen und Ärzte: Krankenhäuser, psychiatrische Kliniken, Kinderkliniken, Vorsorge- und Reha-Kliniken sowie die Apotheken in Thüringen und Brandenburg. Suchen Sie nach dem Namen einer Einrichtung oder durchsuchen Sie das Verzeichnis.",
 		"departmentPlace": "Kreis",
-		"bookingNotOpen": "In Deutschland bietet Apercura keine Online-Terminbuchung an: Rufen Sie die Einrichtung an.",
+		"bookingNotOpen": "In Deutschland bietet Apercura keine Online-Terminbuchung an: {phone, select, yes {Rufen Sie die Einrichtung an.} other {Wenden Sie sich direkt an die Einrichtung.}}",
 		"outsidePlace": "Außerhalb von {where}",
 		"rppsBody": "Diese Kennung ist ungültig, oder die Einrichtung hat keine öffentliche Seite: Das Verzeichnis enthält Krankenhäuser, Reha-Kliniken und die Apotheken in Thüringen und Brandenburg. Die Leitung einer Einrichtung kann ihre Seite trotzdem finden und beanspruchen.",
 		"distance": "Etwa {km} km entfernt (Mitte der Gemeinde)"
@@ -88,8 +88,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {Adresse, Telefon und Honorare} other {Adresse, Telefon und Fachabteilungen}}, nach offenen amtlichen Verzeichnissen.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {Adresse, Telefon und Honorare} other {Adresse, Telefon und Fachabteilungen}}, nach offenen amtlichen Verzeichnissen.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Honorare} other {Adresse und Honorare}}} other {{phone, select, yes {Adresse, Telefon und Fachabteilungen} other {Adresse und Fachabteilungen}}}}, nach offenen amtlichen Verzeichnissen.",
+		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Honorare} other {Adresse und Honorare}}} other {{phone, select, yes {Adresse, Telefon und Fachabteilungen} other {Adresse und Fachabteilungen}}}}, nach offenen amtlichen Verzeichnissen.",
 		"unknownProfession": "Einrichtung",
 		"professionHeading": "Einrichtung",
 		"unnamedPlace": "Einrichtung",
@@ -110,7 +110,7 @@
 	"Listing": {
 		"count": "{count, plural, one {# Einrichtung} other {# Einrichtungen}}",
 		"metaTitle": "{count, plural, one {{listing} in {place}: # Einrichtung · Apercura} other {{listing} in {place}: # Einrichtungen · Apercura}}",
-		"metaDescription": "{count, plural, one {# Einrichtung unter „{occupation}“ in {place}: {fees, select, sector {Adresse, Telefon und Honorare} other {Adresse und Telefon}}, nach offenen amtlichen Verzeichnissen.} other {# Einrichtungen unter „{occupation}“ in {place}: {fees, select, sector {Adressen, Telefonnummern und Honorare} other {Adressen und Telefonnummern}}, nach offenen amtlichen Verzeichnissen.}}",
+		"metaDescription": "{count, plural, one {# Einrichtung unter „{occupation}“ in {place}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Honorare} other {Adresse und Honorare}}} other {{phone, select, yes {Adresse und Telefon} other {Adresse}}}}, nach offenen amtlichen Verzeichnissen.} other {# Einrichtungen unter „{occupation}“ in {place}: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Honorare} other {Adressen und Honorare}}} other {{phone, select, yes {Adressen und Telefonnummern} other {Adressen}}}}, nach offenen amtlichen Verzeichnissen.}}",
 		"lead": "{count, plural, one {Die offenen amtlichen Verzeichnisse führen unter dieser Rubrik # Einrichtung in {place}.} other {Die offenen amtlichen Verzeichnisse führen unter dieser Rubrik # Einrichtungen in {place}.}}",
 		"practitionersHeading": "{count, plural, one {Die Einrichtung} other {Die # Einrichtungen}}",
 		"columns": {
@@ -123,7 +123,7 @@
 		"nearbyHeading": "{listing}: Gemeinden in der Nähe",
 		"authoritiesHeading": "{listing}: Kreise in {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} in Deutschland: # Einrichtung · Apercura} other {{listing} in Deutschland: # Einrichtungen · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# Einrichtung unter „{occupation}“ in Deutschland, nach Kreis: {fees, select, sector {Adresse, Telefon und Honorare} other {Adresse und Telefon}}, nach offenen amtlichen Verzeichnissen.} other {# Einrichtungen unter „{occupation}“ in Deutschland, nach Kreis: {fees, select, sector {Adressen, Telefonnummern und Honorare} other {Adressen und Telefonnummern}}, nach offenen amtlichen Verzeichnissen.}}",
+		"hubMetaDescription": "{count, plural, one {# Einrichtung unter „{occupation}“ in Deutschland, nach Kreis: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Honorare} other {Adresse und Honorare}}} other {{phone, select, yes {Adresse und Telefon} other {Adresse}}}}, nach offenen amtlichen Verzeichnissen.} other {# Einrichtungen unter „{occupation}“ in Deutschland, nach Kreis: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Honorare} other {Adressen und Honorare}}} other {{phone, select, yes {Adressen und Telefonnummern} other {Adressen}}}}, nach offenen amtlichen Verzeichnissen.}}",
 		"hubTitle": "{listing} in Deutschland",
 		"hubLead": "{count, plural, one {Die offenen amtlichen Verzeichnisse führen unter dieser Rubrik # Einrichtung in Deutschland.} other {Die offenen amtlichen Verzeichnisse führen unter dieser Rubrik # Einrichtungen in Deutschland.}}",
 		"departmentsHeading": "{listing} nach Kreis",

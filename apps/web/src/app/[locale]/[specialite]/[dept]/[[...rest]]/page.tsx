@@ -27,6 +27,7 @@ import {
 	listingCoverageOf,
 	listingFees,
 } from "~/lib/market";
+import { rowsPhoneArg } from "~/lib/phone-reach";
 import {
 	isDepartmentSlug,
 	isPlaceSlug,
@@ -197,6 +198,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		pages,
 		occupation: inSentence(listing, locale),
 		fees: listingFees(locale, resolved.listingSlug),
+		// The description promises phone numbers only when most of the page's rows have one.
+		phone: rowsPhoneArg(data.rows),
 	};
 	const shortValues = { ...values, place: short };
 	return pageMetadata({

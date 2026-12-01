@@ -126,8 +126,8 @@
 				"title": "Läs sidan"
 			},
 			"contact": {
-				"title": "Ring eller boka",
-				"body": "Ring direkt från sidan, eller boka på nätet där det erbjuds."
+				"title": "{phones, select, most {Ring eller boka} some {Ring eller åk dit} other {Hitta dit}}",
+				"body": "{phones, select, most {Ring direkt från sidan, eller boka på nätet där det erbjuds.} some {Ring från sidan när den anger ett nummer, eller hitta adressen och vägen dit.} other {På sidan hittar du adressen och vägbeskrivningen.}}"
 			}
 		},
 		"pillarsHeading": "Det Apercura lovar",
@@ -244,7 +244,7 @@
 			"fallback": "Kartan laddas. Listan ovan har alla adresser."
 		},
 		"outsidePlace": "Ligger utanför {where}",
-		"bookingOpenSome": "Några verksamheter tar emot onlinebokningar: nästa lediga tid visas. Ring de andra.",
+		"bookingOpenSome": "Några verksamheter tar emot onlinebokningar: nästa lediga tid visas. {phone, select, yes {Ring de andra.} other {Kontakta de andra direkt.}}",
 		"notCoveredTitle": "Apercura täcker inte {country} ännu",
 		"notCoveredBody": "Än så länge visar Apercura verksamheterna i de här länderna. Välj ett för att söka där:"
 	},
@@ -343,8 +343,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} i {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {adress, telefon och avgifter} other {adress och typ av verksamhet}}, från Läkemedelsverkets och Västra Götalandsregionens öppna data.",
-		"metaDescriptionPlace": "{name}, {occupation} i {place}: {fees, select, sector {adress, telefon och avgifter} other {adress och typ av verksamhet}}, från Läkemedelsverkets och Västra Götalandsregionens öppna data.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {adress, telefon och avgifter} other {adress och avgifter}}} other {adress och typ av verksamhet}}, från Läkemedelsverkets och Västra Götalandsregionens öppna data.",
+		"metaDescriptionPlace": "{name}, {occupation} i {place}: {fees, select, sector {{phone, select, yes {adress, telefon och avgifter} other {adress och avgifter}}} other {adress och typ av verksamhet}}, från Läkemedelsverkets och Västra Götalandsregionens öppna data.",
 		"unknownProfession": "Vårdverksamhet",
 		"professionHeading": "Verksamheten",
 		"otherQualifications": "Övriga uppgifter",
@@ -401,8 +401,8 @@
 		},
 		"photoAlt": "Bild av {name}",
 		"metaTitleName": "{name} · Apercura",
-		"metaDescriptionBookable": "{name}, {occupation}: onlinebokning, adress, telefon och {fees, select, sector {avgifter} other {typ av verksamhet}}.",
-		"metaDescriptionBookablePlace": "{name}, {occupation} i {place}: onlinebokning, adress, telefon och {fees, select, sector {avgifter} other {typ av verksamhet}}.",
+		"metaDescriptionBookable": "{name}, {occupation}: onlinebokning, {phone, select, yes {adress, telefon och } other {adress och }}{fees, select, sector {avgifter} other {typ av verksamhet}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation} i {place}: onlinebokning, {phone, select, yes {adress, telefon och } other {adress och }}{fees, select, sector {avgifter} other {typ av verksamhet}}.",
 		"swedishFacts": {
 			"gln": "GLN",
 			"glnNote": "Apotekets globala lokaliseringsnummer, som Läkemedelsverkets register anger.",
@@ -437,6 +437,11 @@
 			"basis": "Ändamål: att upptäcka, förstå och åtgärda fel och hålla tjänsten säker och tillgänglig. Rättslig grund: berättigat intresse (dataskyddsförordningen artikel 6.1 f); rapporterna är också en del av säkerheten i behandlingen (artikel 32).",
 			"storage": "Lagring: rapporterna förvaras i Bugsink, programvara med öppen källkod för felspårning, som den personuppgiftsansvarige själv driver på en egen övervakningsserver hos det webbhotell som anges bland mottagarna. Ingen extern felspårningstjänst används, och rapporterna lämnas inte ut till någon.",
 			"retention": "Lagringstid: rapporterna raderas automatiskt efter 30 dagar, och inom den tiden sparas bara de senaste. Skulle en rapport trots dessa försiktighetsåtgärder innehålla personuppgifter raderas den så snart det upptäcks, och i alla händelser efter 30 dagar. De rättigheter som beskrivs på den här sidan gäller även dessa rapporter."
+		},
+		"registries": {
+			"geonames": {
+				"name": "GeoNames: orter och deras andra namn"
+			}
 		}
 	},
 	"AboutPage": {
@@ -529,7 +534,7 @@
 		"count": "{count, plural, one {# verksamhet} other {# verksamheter}}",
 		"metaTitle": "{count, plural, one {{listing} i {place}: # verksamhet · Apercura} other {{listing} i {place}: # verksamheter · Apercura}}",
 		"metaTitlePage": "{listing} i {place}, sida {page} · Apercura",
-		"metaDescription": "{count, plural, one {# verksamhet under ”{occupation}” i {place}: {fees, select, sector {adress, telefon och avgifter} other {adress}}, från offentliga registers öppna data.} other {# verksamheter under ”{occupation}” i {place}: {fees, select, sector {adresser, telefonnummer och avgifter} other {adresser}}, från offentliga registers öppna data.}}",
+		"metaDescription": "{count, plural, one {# verksamhet under ”{occupation}” i {place}: {fees, select, sector {{phone, select, yes {adress, telefon och avgifter} other {adress och avgifter}}} other {adress}}, från offentliga registers öppna data.} other {# verksamheter under ”{occupation}” i {place}: {fees, select, sector {{phone, select, yes {adresser, telefonnummer och avgifter} other {adresser och avgifter}}} other {adresser}}, från offentliga registers öppna data.}}",
 		"title": "{listing} i {place}",
 		"lead": "{count, plural, one {De offentliga registren förtecknar # verksamhet av det här slaget i {place}.} other {De offentliga registren förtecknar # verksamheter av det här slaget i {place}.}}",
 		"practitionersHeading": "{count, plural, one {Verksamheten} other {De # verksamheterna}}",
@@ -565,7 +570,7 @@
 		"establishmentsIntro": "Sjukhus, kliniker och vårdcentraler där verksamheter under ”{occupation}” finns.",
 		"allSpecialties": "Alla typer av verksamheter i {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} i Sverige: # verksamhet · Apercura} other {{listing} i Sverige: # verksamheter · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# verksamhet under ”{occupation}” i Sverige, efter län: {fees, select, sector {adress, telefon och avgifter} other {adress}}, från offentliga registers öppna data.} other {# verksamheter under ”{occupation}” i Sverige, efter län: {fees, select, sector {adresser, telefonnummer och avgifter} other {adresser}}, från offentliga registers öppna data.}}",
+		"hubMetaDescription": "{count, plural, one {# verksamhet under ”{occupation}” i Sverige, efter län: {fees, select, sector {{phone, select, yes {adress, telefon och avgifter} other {adress och avgifter}}} other {adress}}, från offentliga registers öppna data.} other {# verksamheter under ”{occupation}” i Sverige, efter län: {fees, select, sector {{phone, select, yes {adresser, telefonnummer och avgifter} other {adresser och avgifter}}} other {adresser}}, från offentliga registers öppna data.}}",
 		"hubTitle": "{listing} i Sverige",
 		"hubLead": "{count, plural, one {De offentliga registren förtecknar # verksamhet av det här slaget i Sverige.} other {De offentliga registren förtecknar # verksamheter av det här slaget i Sverige.}}",
 		"departmentsHeading": "{listing} efter län",
@@ -601,7 +606,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: adress, växel och # verksamhet på platsen, från offentliga registers öppna data.} other {{name}: adress, växel och # verksamheter på platsen, från offentliga registers öppna data.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {adress, växel och} other {adress och}} # verksamhet på platsen, från offentliga registers öppna data.} other {{name}: {phone, select, yes {adress, växel och} other {adress och}} # verksamheter på platsen, från offentliga registers öppna data.}}",
 		"directory": "Katalog",
 		"folio": "Nr {finess}",
 		"lead": "{count, plural, one {{kind}. Registret förtecknar # verksamhet här.} other {{kind}. Registret förtecknar # verksamheter här.}}",

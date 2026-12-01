@@ -50,7 +50,13 @@ export interface IdentifierScheme {
 /** An open-data source the directory is imported from. */
 export interface RegistrySource {
 	readonly id: string;
+	/** The dataset's title as its publisher gives it. */
 	readonly name: string;
+	/**
+	 * Who publishes it, by name only, as the publisher writes it. Words that join or explain the
+	 * names ("and", "data from") belong to a page's language: the web app's catalogs word them
+	 * (`Institutional.registries.<id>.publisher`, and `.name` for a title in another language).
+	 */
 	readonly publisher: string;
 	readonly url: string;
 	/** Licence of the published data. */

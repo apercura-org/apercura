@@ -126,8 +126,8 @@
 				"title": "Vaadake lehte"
 			},
 			"contact": {
-				"title": "Helistage või broneerige",
-				"body": "Helistage otse lehelt või broneerige veebis, kus see on võimalik."
+				"title": "{phones, select, most {Helistage või broneerige} some {Helistage või minge kohale} other {Leidke tee kohale}}",
+				"body": "{phones, select, most {Helistage otse lehelt või broneerige veebis, kus see on võimalik.} some {Helistage lehelt, kui sellel on telefoninumber, või leidke aadress ja teekond.} other {Lehelt leiate aadressi ja teekonna.}}"
 			}
 		},
 		"pillarsHeading": "Mida Apercura lubab",
@@ -224,7 +224,7 @@
 		"countMoreNear": "{count, plural, one {Üle # tulemuse teie lähedal} other {Üle # tulemuse teie lähedal}}",
 		"orderName": "Tulemused on järjestatud nime sobivuse järgi, seejärel tähestikuliselt. Keegi ei maksa kõrgema koha eest.",
 		"orderNear": "Tulemused on järjestatud kauguse järgi teist. Keegi ei maksa kõrgema koha eest.",
-		"bookingNotOpen": "Apercura ei paku Eestis veebibroneerimist: helistage teenuseosutajale.",
+		"bookingNotOpen": "Apercura ei paku Eestis veebibroneerimist: {phone, select, yes {helistage teenuseosutajale.} other {pöörduge otse teenuseosutaja poole.}}",
 		"action": {
 			"call": "Helista {phone}",
 			"establishment": "Asutuse kaudu",
@@ -244,7 +244,7 @@
 			"fallback": "Kaart laadib. Ülal olevas loendis on kõik aadressid."
 		},
 		"outsidePlace": "Väljaspool kohta {where}",
-		"bookingOpenSome": "Mõned teenuseosutajad võtavad vastu veebibroneeringuid: näitame nende lähimat vaba aega. Teistele helistage.",
+		"bookingOpenSome": "Mõned teenuseosutajad võtavad vastu veebibroneeringuid: näitame nende lähimat vaba aega. {phone, select, yes {Teistele helistage.} other {Teiste poole pöörduge otse.}}",
 		"notCoveredTitle": "Apercura ei hõlma veel {country}",
 		"notCoveredBody": "Praegu on Apercuras nende riikide teenuseosutajad. Valige riik, kust otsida:"
 	},
@@ -343,8 +343,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation}, {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {aadress, telefon ja hinnad} other {aadress, telefon, tegevusload ja teenused}}, Terviseameti ja Ravimiameti avaandmetest.",
-		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {aadress, telefon ja hinnad} other {aadress, telefon, tegevusload ja teenused}}, Terviseameti ja Ravimiameti avaandmetest.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {aadress, telefon ja hinnad} other {aadress ja hinnad}}} other {{phone, select, yes {aadress, telefon, tegevusload ja teenused} other {aadress, tegevusload ja teenused}}}}, Terviseameti ja Ravimiameti avaandmetest.",
+		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {{phone, select, yes {aadress, telefon ja hinnad} other {aadress ja hinnad}}} other {{phone, select, yes {aadress, telefon, tegevusload ja teenused} other {aadress, tegevusload ja teenused}}}}, Terviseameti ja Ravimiameti avaandmetest.",
 		"unknownProfession": "Tervishoiuteenuse osutaja",
 		"professionHeading": "Teenuseosutaja",
 		"otherQualifications": "Muud andmed",
@@ -433,6 +433,11 @@
 			"basis": "Eesmärgid: talitlushäirete avastamine, mõistmine ja parandamine ning teenuse turvalisena ja kättesaadavana hoidmine. Õiguslik alus: õigustatud huvi (IKÜM artikli 6 lõike 1 punkt f); need veaaruanded on ühtlasi osa töötlemise turvalisuse tagamisest (artikkel 32).",
 			"storage": "Säilitamiskoht: veaaruandeid hoitakse Bugsinkis, avatud lähtekoodiga veajälgimistarkvaras, mida vastutav töötleja käitab ise oma jälgimisserveris; serverit majutab andmete saajate seas nimetatud majutusteenuse osutaja. Välist veajälgimisteenust ei kasutata ja veaaruandeid ei jagata kellegagi.",
 			"retention": "Säilitamine: veaaruanded kustutatakse automaatselt 30 päeva pärast ja selle aja jooksul hoitakse alles ainult uusimad. Kui veaaruanne peaks nendele ettevaatusabinõudele vaatamata sisaldama isikuandmeid, kustutatakse see kohe, kui seda märgatakse, ja igal juhul 30 päeva pärast. Sellel lehel kirjeldatud õigused kehtivad ka nende veaaruannete kohta."
+		},
+		"registries": {
+			"geonames": {
+				"name": "GeoNames: asustusüksused ja nende muud nimed"
+			}
 		}
 	},
 	"AboutPage": {
@@ -525,7 +530,7 @@
 		"count": "{count, plural, one {# teenuseosutaja} other {# teenuseosutajat}}",
 		"metaTitle": "{count, plural, one {{listing} – {place}: # teenuseosutaja · Apercura} other {{listing} – {place}: # teenuseosutajat · Apercura}}",
 		"metaTitlePage": "{listing} – {place}, lehekülg {page} · Apercura",
-		"metaDescription": "{count, plural, one {# teenuseosutaja rubriigis „{occupation}”, {place}: {fees, select, sector {aadress, telefon ja hinnad} other {aadress ja telefon}}, Terviseameti ja Ravimiameti avaandmetest.} other {# teenuseosutajat rubriigis „{occupation}”, {place}: {fees, select, sector {aadressid, telefonid ja hinnad} other {aadressid ja telefonid}}, Terviseameti ja Ravimiameti avaandmetest.}}",
+		"metaDescription": "{count, plural, one {# teenuseosutaja rubriigis „{occupation}”, {place}: {fees, select, sector {{phone, select, yes {aadress, telefon ja hinnad} other {aadress ja hinnad}}} other {{phone, select, yes {aadress ja telefon} other {aadress}}}}, Terviseameti ja Ravimiameti avaandmetest.} other {# teenuseosutajat rubriigis „{occupation}”, {place}: {fees, select, sector {{phone, select, yes {aadressid, telefonid ja hinnad} other {aadressid ja hinnad}}} other {{phone, select, yes {aadressid ja telefonid} other {aadressid}}}}, Terviseameti ja Ravimiameti avaandmetest.}}",
 		"title": "{listing} – {place}",
 		"lead": "{count, plural, one {Riiklikes registrites on selle rubriigi all # teenuseosutaja, asukoht {place}.} other {Riiklikes registrites on selle rubriigi all # teenuseosutajat, asukoht {place}.}}",
 		"practitionersHeading": "{count, plural, one {Teenuseosutaja} other {# teenuseosutajat}}",
@@ -561,7 +566,7 @@
 		"establishmentsIntro": "Haiglad, kliinikud ja tervisekeskused, kus töötavad rubriigi „{occupation}” teenuseosutajad.",
 		"allSpecialties": "Kõik teenuseosutajate liigid: {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} Eestis: # teenuseosutaja · Apercura} other {{listing} Eestis: # teenuseosutajat · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# teenuseosutaja rubriigis „{occupation}” Eestis, omavalitsuste kaupa: {fees, select, sector {aadress, telefon ja hinnad} other {aadress ja telefon}}, Terviseameti ja Ravimiameti avaandmetest.} other {# teenuseosutajat rubriigis „{occupation}” Eestis, omavalitsuste kaupa: {fees, select, sector {aadressid, telefonid ja hinnad} other {aadressid ja telefonid}}, Terviseameti ja Ravimiameti avaandmetest.}}",
+		"hubMetaDescription": "{count, plural, one {# teenuseosutaja rubriigis „{occupation}” Eestis, omavalitsuste kaupa: {fees, select, sector {{phone, select, yes {aadress, telefon ja hinnad} other {aadress ja hinnad}}} other {{phone, select, yes {aadress ja telefon} other {aadress}}}}, Terviseameti ja Ravimiameti avaandmetest.} other {# teenuseosutajat rubriigis „{occupation}” Eestis, omavalitsuste kaupa: {fees, select, sector {{phone, select, yes {aadressid, telefonid ja hinnad} other {aadressid ja hinnad}}} other {{phone, select, yes {aadressid ja telefonid} other {aadressid}}}}, Terviseameti ja Ravimiameti avaandmetest.}}",
 		"hubTitle": "{listing} Eestis",
 		"hubLead": "{count, plural, one {Riiklikes registrites on selle rubriigi all Eestis # teenuseosutaja.} other {Riiklikes registrites on selle rubriigi all Eestis # teenuseosutajat.}}",
 		"departmentsHeading": "{listing} omavalitsuste kaupa",
@@ -596,7 +601,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: aadress, keskus ja # seal töötav tervishoiutöötaja riiklikust registrist.} other {{name}: aadress, keskus ja # seal töötavat tervishoiutöötajat riiklikust registrist.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {aadress, keskus ja} other {aadress ja}} # seal töötav tervishoiutöötaja riiklikust registrist.} other {{name}: {phone, select, yes {aadress, keskus ja} other {aadress ja}} # seal töötavat tervishoiutöötajat riiklikust registrist.}}",
 		"directory": "Kataloog",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. Riiklik register näitab siin töötavat # tervishoiutöötajat.} other {{kind}. Riiklik register näitab siin töötavat # tervishoiutöötajat.}}",

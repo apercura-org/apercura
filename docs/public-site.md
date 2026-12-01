@@ -522,6 +522,21 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   two homes print the same pair, `fr-FR` → `/fr` and `x-default` → `/`
   (`homeAlternates`); other pages have none while the other locales are
   `noindex` and France is the only market.
+- No text promises a phone where there is none (#284, `src/lib/phone-reach.ts`).
+  A page's description names a phone only when the page shows one; a listing's
+  and the search's only when most of the places they list have one; a hub's
+  when most of the listing's pages do (`getPhoneCoverage`, by listing). The
+  home's last step reads the share of the market's pages with a phone: "call"
+  from half of them on, unless a kind of place holding a tenth of the pages
+  has none (Latvia's hospitals and GP practices beside its pharmacies); "call
+  where a number is given" from one in twenty; otherwise the address and the
+  way there (Slovenia, Croatia, Lithuania). The catalogs select on `phone`
+  (`yes`, `no`) and `phones` (`most`, `some`, `other`). Measured on the live
+  sources (December 2026): Latvia 803 of 1,174 pages, its 293 GP practices
+  without any; Estonia 468 of 1,984 (pharmacies only); Czechia 15,244 of
+  33,193 (594 of 2,528 pharmacies, the others printing a chain's head office);
+  Slovenia, Croatia and Lithuania none, their lists having no phone column.
+  France's Ameli phones count as the pages show them.
 - One JSON-LD `@graph` per page (`src/lib/structured-data.ts`, typed with
   `schema-dts`), with `@id`s made of the canonical URL and a fragment:
   `IndividualPhysician` (doctors), `Dentist`, `Person` with `hasOccupation`

@@ -126,8 +126,8 @@
 				"title": "Seite ansehen"
 			},
 			"contact": {
-				"title": "Anrufen oder buchen",
-				"body": "Rufen Sie direkt von der Seite aus an, oder buchen Sie online, wo das angeboten wird."
+				"title": "{phones, select, most {Anrufen oder buchen} some {Anrufen oder hingehen} other {Den Weg finden}}",
+				"body": "{phones, select, most {Rufen Sie direkt von der Seite aus an, oder buchen Sie online, wo das angeboten wird.} some {Rufen Sie von der Seite aus an, wo sie eine Nummer nennt, oder finden Sie Adresse und Anfahrt.} other {Finden Sie auf der Seite die Adresse und die Anfahrt.}}"
 			}
 		},
 		"pillarsHeading": "Wozu sich Apercura verpflichtet",
@@ -295,7 +295,7 @@
 		"countMoreNear": "{count, plural, one {Mehr als # Ergebnis in Ihrer Nähe} other {Mehr als # Ergebnisse in Ihrer Nähe}}",
 		"orderName": "Die Ergebnisse sind danach geordnet, wie genau der Name übereinstimmt, dann alphabetisch. Niemand zahlt, um weiter oben zu erscheinen.",
 		"orderNear": "Die Ergebnisse sind nach Entfernung von Ihnen geordnet. Niemand zahlt, um weiter oben zu erscheinen.",
-		"bookingNotOpen": "Die Online-Terminbuchung ist noch nicht geöffnet: Rufen Sie die Praxis an oder wenden Sie sich an die Einrichtung.",
+		"bookingNotOpen": "Die Online-Terminbuchung ist noch nicht geöffnet: {phone, select, yes {Rufen Sie die Praxis an oder wenden Sie sich an die Einrichtung.} other {Wenden Sie sich an die Praxis oder die Einrichtung.}}",
 		"action": {
 			"call": "{phone} anrufen",
 			"establishment": "Über die Einrichtung",
@@ -315,7 +315,7 @@
 			"fallback": "Die Karte wird geladen. Die Liste oben enthält alle Adressen."
 		},
 		"outsidePlace": "Praktiziert außerhalb von {where}",
-		"bookingOpenSome": "Einige Gesundheitsfachkräfte nehmen Online-Buchungen an: Deren nächster freier Termin wird angezeigt. Bei den anderen rufen Sie die Praxis an oder wenden Sie sich an die Einrichtung.",
+		"bookingOpenSome": "Einige Gesundheitsfachkräfte nehmen Online-Buchungen an: Deren nächster freier Termin wird angezeigt. {phone, select, yes {Bei den anderen rufen Sie die Praxis an oder wenden Sie sich an die Einrichtung.} other {Bei den anderen wenden Sie sich an die Praxis oder die Einrichtung.}}",
 		"notCoveredTitle": "Apercura deckt {country} noch nicht ab",
 		"notCoveredBody": "Apercura führt vorerst die Gesundheitsfachkräfte dieser Länder. Wählen Sie eines, um dort zu suchen:"
 	},
@@ -824,6 +824,26 @@
 			"basis": "Zwecke: Störungen erkennen, verstehen und beheben und den Dienst sicher und verfügbar halten. Rechtsgrundlage: berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO); die Berichte dienen zugleich der Sicherheit der Verarbeitung (Art. 32 DSGVO).",
 			"storage": "Speicherort: Die Berichte liegen in Bugsink, einer Open-Source-Software zur Fehlerverfolgung, die der Verantwortliche selbst auf einem eigenen Überwachungsserver betreibt; den Server stellt der unter den Empfängern genannte Hosting-Anbieter bereit. Es wird kein externer Fehlerverfolgungsdienst genutzt, und die Berichte werden an niemanden weitergegeben.",
 			"retention": "Speicherdauer: Berichte werden nach 30 Tagen automatisch gelöscht, und innerhalb dieser Frist werden nur die jüngsten aufbewahrt. Sollte ein Bericht trotz dieser Vorkehrungen personenbezogene Daten enthalten, wird er gelöscht, sobald dies bemerkt wird, spätestens aber nach 30 Tagen. Die auf dieser Seite beschriebenen Rechte gelten auch für diese Berichte."
+		},
+		"registries": {
+			"cz-nrpzs": {
+				"publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR) und das Gesundheitsministerium der Tschechischen Republik"
+			},
+			"at-wien": {
+				"publisher": "Stadt Wien (Daten der Ärztekammer für Wien)"
+			},
+			"at-sbg": {
+				"publisher": "Land Salzburg (Liste der Ärztekammer für Salzburg)"
+			},
+			"at-sbg-zahn": {
+				"publisher": "Land Salzburg (Liste der Zahnärztekammer)"
+			},
+			"geonames": {
+				"name": "GeoNames: bewohnte Orte und ihre anderen Namen"
+			},
+			"be-geonames": {
+				"name": "GeoNames: Provinzen, Gemeinden, Ortschaften und Postleitzahlen Belgiens"
+			}
 		}
 	},
 	"AboutPage": {
@@ -1840,7 +1860,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: Adresse, Zentrale und die # Gesundheitsfachkraft, die dort arbeitet, aus dem nationalen Register.} other {{name}: Adresse, Zentrale und die # Gesundheitsfachkräfte, die dort arbeiten, aus dem nationalen Register.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {Adresse, Zentrale und} other {Adresse und}} die # Gesundheitsfachkraft, die dort arbeitet, aus dem nationalen Register.} other {{name}: {phone, select, yes {Adresse, Zentrale und} other {Adresse und}} die # Gesundheitsfachkräfte, die dort arbeiten, aus dem nationalen Register.}}",
 		"directory": "Verzeichnis",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. Das nationale Register führt # Gesundheitsfachkraft, die hier arbeitet.} other {{kind}. Das nationale Register führt # Gesundheitsfachkräfte, die hier arbeiten.}}",

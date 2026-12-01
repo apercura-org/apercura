@@ -87,8 +87,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {address, phone and fees} other {address and phone}}, from the Medicines Authority's register of licensed pharmacies.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {address, phone and fees} other {address and phone}}, from the Medicines Authority's register of licensed pharmacies.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address and phone} other {address}}}}, from the Medicines Authority's register of licensed pharmacies.",
+		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address and phone} other {address}}}}, from the Medicines Authority's register of licensed pharmacies.",
 		"unknownProfession": "Pharmacy",
 		"professionHeading": "Pharmacy",
 		"unnamedPlace": "Pharmacy",
@@ -109,7 +109,7 @@
 	"Listing": {
 		"count": "{count, plural, one {# pharmacy} other {# pharmacies}}",
 		"metaTitle": "{count, plural, one {{listing} in {place}: # pharmacy · Apercura} other {{listing} in {place}: # pharmacies · Apercura}}",
-		"metaDescription": "{count, plural, one {# pharmacy listed as {occupation} in {place}: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from the Medicines Authority's register.} other {# pharmacies listed as {occupation} in {place}: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from the Medicines Authority's register.}}",
+		"metaDescription": "{count, plural, one {# pharmacy listed as {occupation} in {place}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from the Medicines Authority's register.} other {# pharmacies listed as {occupation} in {place}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from the Medicines Authority's register.}}",
 		"lead": "{count, plural, one {The Medicines Authority's register lists # pharmacy of this kind in {place}.} other {The Medicines Authority's register lists # pharmacies of this kind in {place}.}}",
 		"practitionersHeading": "{count, plural, one {The pharmacy} other {The # pharmacies}}",
 		"columns": {
@@ -121,7 +121,7 @@
 		"communesHeading": "{listing}: localities of {place}",
 		"nearbyHeading": "{listing}: nearby localities",
 		"hubMetaTitle": "{count, plural, one {{listing} in Malta: # pharmacy · Apercura} other {{listing} in Malta: # pharmacies · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# pharmacy listed as {occupation} in Malta and Gozo, by district: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from the Medicines Authority's register.} other {# pharmacies listed as {occupation} in Malta and Gozo, by district: {fees, select, sector {addresses, phone numbers and fees} other {addresses and phone numbers}}, from the Medicines Authority's register.}}",
+		"hubMetaDescription": "{count, plural, one {# pharmacy listed as {occupation} in Malta and Gozo, by district: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from the Medicines Authority's register.} other {# pharmacies listed as {occupation} in Malta and Gozo, by district: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from the Medicines Authority's register.}}",
 		"hubTitle": "{listing} in Malta and Gozo",
 		"hubLead": "{count, plural, one {The Medicines Authority's register lists # pharmacy of this kind in Malta and Gozo.} other {The Medicines Authority's register lists # pharmacies of this kind in Malta and Gozo.}}",
 		"departmentsHeading": "{listing} by district",

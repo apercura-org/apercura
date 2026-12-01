@@ -126,8 +126,8 @@
 				"title": "Zobacz stronę"
 			},
 			"contact": {
-				"title": "Zadzwoń lub umów wizytę",
-				"body": "Zadzwoń bezpośrednio ze strony albo umów wizytę online, jeśli jest to możliwe."
+				"title": "{phones, select, most {Zadzwoń lub umów wizytę} some {Zadzwoń lub dojedź} other {Sprawdź dojazd}}",
+				"body": "{phones, select, most {Zadzwoń bezpośrednio ze strony albo umów wizytę online, jeśli jest to możliwe.} some {Zadzwoń ze strony, jeśli podaje numer telefonu, albo sprawdź adres i dojazd.} other {Na stronie znajdziesz adres i wskazówki dojazdu.}}"
 			}
 		},
 		"pillarsHeading": "Do czego zobowiązuje się Apercura",
@@ -224,7 +224,7 @@
 		"countMoreNear": "{count, plural, one {Ponad # wynik w Twojej okolicy} few {Ponad # wyniki w Twojej okolicy} many {Ponad # wyników w Twojej okolicy} other {Ponad # wyniku w Twojej okolicy}}",
 		"orderName": "Wyniki są uporządkowane według zgodności z nazwą, a potem alfabetycznie. Nikt nie płaci za wyższą pozycję.",
 		"orderNear": "Wyniki są uporządkowane według odległości od Ciebie. Nikt nie płaci za wyższą pozycję.",
-		"bookingNotOpen": "Apercura w Polsce nie oferuje rejestracji online: zadzwoń bezpośrednio do placówki.",
+		"bookingNotOpen": "Apercura w Polsce nie oferuje rejestracji online: {phone, select, yes {zadzwoń bezpośrednio do placówki.} other {skontaktuj się bezpośrednio z placówką.}}",
 		"action": {
 			"call": "Zadzwoń: {phone}",
 			"establishment": "Przez szpital",
@@ -244,7 +244,7 @@
 			"fallback": "Mapa się wczytuje. Lista powyżej zawiera wszystkie adresy."
 		},
 		"outsidePlace": "Poza miejscem „{where}”",
-		"bookingOpenSome": "Niektóre placówki przyjmują rezerwacje online: pokazujemy ich najbliższy wolny termin. Do pozostałych zadzwoń.",
+		"bookingOpenSome": "Niektóre placówki przyjmują rezerwacje online: pokazujemy ich najbliższy wolny termin. {phone, select, yes {Do pozostałych zadzwoń.} other {Z pozostałymi skontaktuj się bezpośrednio.}}",
 		"notCoveredTitle": "Apercura nie obejmuje jeszcze kraju: {country}",
 		"notCoveredBody": "Apercura obejmuje na razie te kraje. Wybierz jeden z nich i wyszukaj w nim:"
 	},
@@ -343,8 +343,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation}, {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {adres, telefon i ceny} other {adres, telefon, poradnie i oddziały}}, na podstawie otwartych danych Rejestru Podmiotów Wykonujących Działalność Leczniczą.",
-		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {adres, telefon i ceny} other {adres, telefon, poradnie i oddziały}}, na podstawie otwartych danych Rejestru Podmiotów Wykonujących Działalność Leczniczą.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {adres, telefon i ceny} other {adres i ceny}}} other {{phone, select, yes {adres, telefon, poradnie i oddziały} other {adres, poradnie i oddziały}}}}, na podstawie otwartych danych Rejestru Podmiotów Wykonujących Działalność Leczniczą.",
+		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {{phone, select, yes {adres, telefon i ceny} other {adres i ceny}}} other {{phone, select, yes {adres, telefon, poradnie i oddziały} other {adres, poradnie i oddziały}}}}, na podstawie otwartych danych Rejestru Podmiotów Wykonujących Działalność Leczniczą.",
 		"unknownProfession": "Placówka medyczna",
 		"professionHeading": "Placówka",
 		"otherQualifications": "Inne kwalifikacje",
@@ -525,7 +525,7 @@
 		"count": "{count, plural, one {# placówka} few {# placówki} many {# placówek} other {# placówki}}",
 		"metaTitle": "{count, plural, one {{listing} – {place}: # placówka · Apercura} few {{listing} – {place}: # placówki · Apercura} many {{listing} – {place}: # placówek · Apercura} other {{listing} – {place}: # placówki · Apercura}}",
 		"metaTitlePage": "{listing} – {place}, strona {page} · Apercura",
-		"metaDescription": "{count, plural, one {# placówka w kategorii „{occupation}”, {place}: {fees, select, sector {adres, telefon i ceny} other {adres i telefon}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} few {# placówki w kategorii „{occupation}”, {place}: {fees, select, sector {adresy, telefony i ceny} other {adresy i telefony}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} many {# placówek w kategorii „{occupation}”, {place}: {fees, select, sector {adresy, telefony i ceny} other {adresy i telefony}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} other {# placówki w kategorii „{occupation}”, {place}: {fees, select, sector {adresy, telefony i ceny} other {adresy i telefony}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.}}",
+		"metaDescription": "{count, plural, one {# placówka w kategorii „{occupation}”, {place}: {fees, select, sector {{phone, select, yes {adres, telefon i ceny} other {adres i ceny}}} other {{phone, select, yes {adres i telefon} other {adres}}}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} few {# placówki w kategorii „{occupation}”, {place}: {fees, select, sector {{phone, select, yes {adresy, telefony i ceny} other {adresy i ceny}}} other {{phone, select, yes {adresy i telefony} other {adresy}}}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} many {# placówek w kategorii „{occupation}”, {place}: {fees, select, sector {{phone, select, yes {adresy, telefony i ceny} other {adresy i ceny}}} other {{phone, select, yes {adresy i telefony} other {adresy}}}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} other {# placówki w kategorii „{occupation}”, {place}: {fees, select, sector {{phone, select, yes {adresy, telefony i ceny} other {adresy i ceny}}} other {{phone, select, yes {adresy i telefony} other {adresy}}}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.}}",
 		"title": "{listing} – {place}",
 		"lead": "{count, plural, one {Rejestr Podmiotów Wykonujących Działalność Leczniczą wymienia w tej kategorii # placówkę (miejsce: {place}).} few {Rejestr Podmiotów Wykonujących Działalność Leczniczą wymienia w tej kategorii # placówki (miejsce: {place}).} many {Rejestr Podmiotów Wykonujących Działalność Leczniczą wymienia w tej kategorii # placówek (miejsce: {place}).} other {Rejestr Podmiotów Wykonujących Działalność Leczniczą wymienia w tej kategorii # placówki (miejsce: {place}).}}",
 		"practitionersHeading": "{count, plural, one {Placówka} few {# placówki} many {# placówek} other {# placówki}}",
@@ -561,7 +561,7 @@
 		"establishmentsIntro": "Szpitale, kliniki i centra medyczne, w których działają placówki z kategorii „{occupation}”.",
 		"allSpecialties": "Wszystkie rodzaje placówek – {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} w Polsce: # placówka · Apercura} few {{listing} w Polsce: # placówki · Apercura} many {{listing} w Polsce: # placówek · Apercura} other {{listing} w Polsce: # placówki · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# placówka w kategorii „{occupation}” w Polsce, według województw i powiatów: {fees, select, sector {adres, telefon i ceny} other {adres i telefon}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} few {# placówki w kategorii „{occupation}” w Polsce, według województw i powiatów: {fees, select, sector {adresy, telefony i ceny} other {adresy i telefony}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} many {# placówek w kategorii „{occupation}” w Polsce, według województw i powiatów: {fees, select, sector {adresy, telefony i ceny} other {adresy i telefony}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} other {# placówki w kategorii „{occupation}” w Polsce, według województw i powiatów: {fees, select, sector {adresy, telefony i ceny} other {adresy i telefony}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.}}",
+		"hubMetaDescription": "{count, plural, one {# placówka w kategorii „{occupation}” w Polsce, według województw i powiatów: {fees, select, sector {{phone, select, yes {adres, telefon i ceny} other {adres i ceny}}} other {{phone, select, yes {adres i telefon} other {adres}}}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} few {# placówki w kategorii „{occupation}” w Polsce, według województw i powiatów: {fees, select, sector {{phone, select, yes {adresy, telefony i ceny} other {adresy i ceny}}} other {{phone, select, yes {adresy i telefony} other {adresy}}}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} many {# placówek w kategorii „{occupation}” w Polsce, według województw i powiatów: {fees, select, sector {{phone, select, yes {adresy, telefony i ceny} other {adresy i ceny}}} other {{phone, select, yes {adresy i telefony} other {adresy}}}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.} other {# placówki w kategorii „{occupation}” w Polsce, według województw i powiatów: {fees, select, sector {{phone, select, yes {adresy, telefony i ceny} other {adresy i ceny}}} other {{phone, select, yes {adresy i telefony} other {adresy}}}}, na podstawie Rejestru Podmiotów Wykonujących Działalność Leczniczą.}}",
 		"hubTitle": "{listing} w Polsce",
 		"hubLead": "{count, plural, one {Rejestr Podmiotów Wykonujących Działalność Leczniczą wymienia w tej kategorii w Polsce # placówkę.} few {Rejestr Podmiotów Wykonujących Działalność Leczniczą wymienia w tej kategorii w Polsce # placówki.} many {Rejestr Podmiotów Wykonujących Działalność Leczniczą wymienia w tej kategorii w Polsce # placówek.} other {Rejestr Podmiotów Wykonujących Działalność Leczniczą wymienia w tej kategorii w Polsce # placówki.}}",
 		"departmentsHeading": "{listing} według powiatów",
@@ -596,7 +596,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: adres, centrala i # lekarz, który tu pracuje, według krajowego rejestru.} few {{name}: adres, centrala i # lekarze, którzy tu pracują, według krajowego rejestru.} many {{name}: adres, centrala i # lekarzy, którzy tu pracują, według krajowego rejestru.} other {{name}: adres, centrala i # lekarza, którzy tu pracują, według krajowego rejestru.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {adres, centrala i} other {adres i}} # lekarz, który tu pracuje, według krajowego rejestru.} few {{name}: {phone, select, yes {adres, centrala i} other {adres i}} # lekarze, którzy tu pracują, według krajowego rejestru.} many {{name}: {phone, select, yes {adres, centrala i} other {adres i}} # lekarzy, którzy tu pracują, według krajowego rejestru.} other {{name}: {phone, select, yes {adres, centrala i} other {adres i}} # lekarza, którzy tu pracują, według krajowego rejestru.}}",
 		"directory": "Katalog",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. Krajowy rejestr wymienia # lekarza, który tu pracuje.} few {{kind}. Krajowy rejestr wymienia # lekarzy, którzy tu pracują.} many {{kind}. Krajowy rejestr wymienia # lekarzy, którzy tu pracują.} other {{kind}. Krajowy rejestr wymienia # lekarza, którzy tu pracują.}}",

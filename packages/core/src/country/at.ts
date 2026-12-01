@@ -52,7 +52,7 @@ export const austria: CountryAdapter = {
 		{
 			id: "at-wien",
 			name: "Ärzte Standorte Wien",
-			publisher: "Stadt Wien (data from the Ärztekammer für Wien)",
+			publisher: "Stadt Wien; Ärztekammer für Wien",
 			url: "https://www.data.gv.at/katalog/dataset/fdcaabe5-0efd-4701-8fd9-49935c0d9cff",
 			licence: CC_BY_4,
 			licenceUrl: CC_BY_4_URL,
@@ -72,7 +72,7 @@ export const austria: CountryAdapter = {
 		{
 			id: "at-sbg",
 			name: "Ärzte Land Salzburg",
-			publisher: "Land Salzburg (list of the Ärztekammer für Salzburg)",
+			publisher: "Land Salzburg; Ärztekammer für Salzburg",
 			url: "https://www.data.gv.at/katalog/dataset/8bd69af0-d42a-4777-beb6-1e8e87145a23",
 			licence: CC_BY_4,
 			licenceUrl: CC_BY_4_URL,
@@ -82,7 +82,7 @@ export const austria: CountryAdapter = {
 		{
 			id: "at-sbg-zahn",
 			name: "Zahnärzte Land Salzburg",
-			publisher: "Land Salzburg (list of the Zahnärztekammer)",
+			publisher: "Land Salzburg; Zahnärztekammer",
 			url: "https://www.data.gv.at/katalog/dataset/90dd469f-9c41-49c4-aa86-cdf02ebaa1e0",
 			licence: CC_BY_4,
 			licenceUrl: CC_BY_4_URL,

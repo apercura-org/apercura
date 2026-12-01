@@ -126,8 +126,8 @@
 				"title": "Prohlédněte si stránku"
 			},
 			"contact": {
-				"title": "Zavolejte nebo se objednejte",
-				"body": "Zavolejte přímo ze stránky, nebo se objednejte online, kde je to možné."
+				"title": "{phones, select, most {Zavolejte nebo se objednejte} some {Zavolejte nebo se vydejte na místo} other {Najděte cestu}}",
+				"body": "{phones, select, most {Zavolejte přímo ze stránky, nebo se objednejte online, kde je to možné.} some {Zavolejte ze stránky, pokud uvádí telefon, nebo si najděte adresu a cestu na místo.} other {Na stránce najdete adresu a cestu na místo.}}"
 			}
 		},
 		"pillarsHeading": "K čemu se Apercura zavazuje",
@@ -224,7 +224,7 @@
 		"countMoreNear": "{count, plural, one {Více než # výsledek ve vašem okolí} few {Více než # výsledky ve vašem okolí} many {Více než # výsledku ve vašem okolí} other {Více než # výsledků ve vašem okolí}}",
 		"orderName": "Výsledky jsou seřazeny podle shody s názvem, potom abecedně. Nikdo neplatí za vyšší pozici.",
 		"orderNear": "Výsledky jsou seřazeny podle vzdálenosti od vás. Nikdo neplatí za vyšší pozici.",
-		"bookingNotOpen": "Apercura v Česku nenabízí online objednávání: zavolejte přímo do zařízení.",
+		"bookingNotOpen": "Apercura v Česku nenabízí online objednávání: {phone, select, yes {zavolejte přímo do zařízení.} other {obraťte se přímo na zařízení.}}",
 		"action": {
 			"call": "Zavolat na {phone}",
 			"establishment": "Prostřednictvím nemocnice",
@@ -244,7 +244,7 @@
 			"fallback": "Mapa se načítá. Seznam výše obsahuje všechny adresy."
 		},
 		"outsidePlace": "Mimo lokalitu {where}",
-		"bookingOpenSome": "Některá zařízení přijímají objednávky online: zobrazujeme jejich nejbližší volný termín. Do ostatních zavolejte.",
+		"bookingOpenSome": "Některá zařízení přijímají objednávky online: zobrazujeme jejich nejbližší volný termín. {phone, select, yes {Do ostatních zavolejte.} other {Na ostatní se obraťte přímo.}}",
 		"notCoveredTitle": "Apercura zatím nepokrývá {country}",
 		"notCoveredBody": "Apercura zatím uvádí zdravotníky v těchto zemích. Vyberte jednu a hledejte v ní:"
 	},
@@ -343,8 +343,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation}, {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {adresa, telefon a ceny} other {adresa, telefon a obory péče}}, z otevřených dat Národního registru poskytovatelů zdravotních služeb.",
-		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {adresa, telefon a ceny} other {adresa, telefon a obory péče}}, z otevřených dat Národního registru poskytovatelů zdravotních služeb.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {adresa, telefon a ceny} other {adresa a ceny}}} other {{phone, select, yes {adresa, telefon a obory péče} other {adresa a obory péče}}}}, z otevřených dat Národního registru poskytovatelů zdravotních služeb.",
+		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {{phone, select, yes {adresa, telefon a ceny} other {adresa a ceny}}} other {{phone, select, yes {adresa, telefon a obory péče} other {adresa a obory péče}}}}, z otevřených dat Národního registru poskytovatelů zdravotních služeb.",
 		"unknownProfession": "Zdravotnické zařízení",
 		"professionHeading": "Zařízení",
 		"otherQualifications": "Další kvalifikace",
@@ -426,6 +426,11 @@
 			"basis": "Účely: odhalit, pochopit a opravit poruchy a udržet službu bezpečnou a dostupnou. Právní základ: oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR); tato hlášení jsou zároveň součástí zabezpečení zpracování (čl. 32).",
 			"storage": "Uložení: hlášení se uchovávají v Bugsinku, open-source softwaru pro sledování chyb, který správce sám provozuje na vlastním monitorovacím serveru u poskytovatele hostingu uvedeného mezi příjemci. Žádnou externí službu pro sledování chyb nepoužíváme a hlášení nikomu nepředáváme.",
 			"retention": "Doba uchování: hlášení se automaticky mažou po 30 dnech a v rámci této lhůty se uchovávají jen ta nejnovější. Pokud by hlášení navzdory těmto opatřením obsahovalo osobní údaje, smažeme ho, jakmile to zjistíme, a v každém případě po 30 dnech. Práva popsaná na této stránce platí i pro tato hlášení."
+		},
+		"registries": {
+			"cz-nrpzs": {
+				"publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR) a Ministerstvo zdravotnictví ČR"
+			}
 		}
 	},
 	"AboutPage": {
@@ -518,7 +523,7 @@
 		"count": "{count, plural, one {# zařízení} few {# zařízení} many {# zařízení} other {# zařízení}}",
 		"metaTitle": "{count, plural, one {{listing} – {place}: # zařízení · Apercura} few {{listing} – {place}: # zařízení · Apercura} many {{listing} – {place}: # zařízení · Apercura} other {{listing} – {place}: # zařízení · Apercura}}",
 		"metaTitlePage": "{listing} – {place}, strana {page} · Apercura",
-		"metaDescription": "{count, plural, one {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {adresa, telefon a ceny} other {adresa a telefon}}, z Národního registru poskytovatelů zdravotních služeb.} few {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {adresy, telefony a ceny} other {adresy a telefony}}, z Národního registru poskytovatelů zdravotních služeb.} many {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {adresy, telefony a ceny} other {adresy a telefony}}, z Národního registru poskytovatelů zdravotních služeb.} other {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {adresy, telefony a ceny} other {adresy a telefony}}, z Národního registru poskytovatelů zdravotních služeb.}}",
+		"metaDescription": "{count, plural, one {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {{phone, select, yes {adresa, telefon a ceny} other {adresa a ceny}}} other {{phone, select, yes {adresa a telefon} other {adresa}}}}, z Národního registru poskytovatelů zdravotních služeb.} few {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {{phone, select, yes {adresy, telefony a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefony} other {adresy}}}}, z Národního registru poskytovatelů zdravotních služeb.} many {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {{phone, select, yes {adresy, telefony a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefony} other {adresy}}}}, z Národního registru poskytovatelů zdravotních služeb.} other {# zařízení v kategorii „{occupation}“ v lokalitě {place}: {fees, select, sector {{phone, select, yes {adresy, telefony a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefony} other {adresy}}}}, z Národního registru poskytovatelů zdravotních služeb.}}",
 		"title": "{listing} – {place}",
 		"lead": "{count, plural, one {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii # zařízení v lokalitě {place}.} few {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii # zařízení v lokalitě {place}.} many {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii # zařízení v lokalitě {place}.} other {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii # zařízení v lokalitě {place}.}}",
 		"practitionersHeading": "{count, plural, one {Zařízení} few {# zařízení} many {# zařízení} other {# zařízení}}",
@@ -554,7 +559,7 @@
 		"establishmentsIntro": "Nemocnice, kliniky a zdravotní střediska, kde působí zařízení v kategorii „{occupation}“.",
 		"allSpecialties": "Všechny druhy péče v lokalitě {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} v Česku: # zařízení · Apercura} few {{listing} v Česku: # zařízení · Apercura} many {{listing} v Česku: # zařízení · Apercura} other {{listing} v Česku: # zařízení · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# zařízení v kategorii „{occupation}“ v Česku, podle okresů: {fees, select, sector {adresa, telefon a ceny} other {adresa a telefon}}, z Národního registru poskytovatelů zdravotních služeb.} few {# zařízení v kategorii „{occupation}“ v Česku, podle okresů: {fees, select, sector {adresy, telefony a ceny} other {adresy a telefony}}, z Národního registru poskytovatelů zdravotních služeb.} many {# zařízení v kategorii „{occupation}“ v Česku, podle okresů: {fees, select, sector {adresy, telefony a ceny} other {adresy a telefony}}, z Národního registru poskytovatelů zdravotních služeb.} other {# zařízení v kategorii „{occupation}“ v Česku, podle okresů: {fees, select, sector {adresy, telefony a ceny} other {adresy a telefony}}, z Národního registru poskytovatelů zdravotních služeb.}}",
+		"hubMetaDescription": "{count, plural, one {# zařízení v kategorii „{occupation}“ v Česku, podle okresů: {fees, select, sector {{phone, select, yes {adresa, telefon a ceny} other {adresa a ceny}}} other {{phone, select, yes {adresa a telefon} other {adresa}}}}, z Národního registru poskytovatelů zdravotních služeb.} few {# zařízení v kategorii „{occupation}“ v Česku, podle okresů: {fees, select, sector {{phone, select, yes {adresy, telefony a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefony} other {adresy}}}}, z Národního registru poskytovatelů zdravotních služeb.} many {# zařízení v kategorii „{occupation}“ v Česku, podle okresů: {fees, select, sector {{phone, select, yes {adresy, telefony a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefony} other {adresy}}}}, z Národního registru poskytovatelů zdravotních služeb.} other {# zařízení v kategorii „{occupation}“ v Česku, podle okresů: {fees, select, sector {{phone, select, yes {adresy, telefony a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefony} other {adresy}}}}, z Národního registru poskytovatelů zdravotních služeb.}}",
 		"hubTitle": "{listing} v Česku",
 		"hubLead": "{count, plural, one {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii v Česku # zařízení.} few {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii v Česku # zařízení.} many {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii v Česku # zařízení.} other {Národní registr poskytovatelů zdravotních služeb uvádí v této kategorii v Česku # zařízení.}}",
 		"departmentsHeading": "{listing} podle okresů",
@@ -589,7 +594,7 @@
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
-		"metaDescription": "{count, plural, one {{name}: adresa, ústředna a # lékař, který zde působí, podle národního registru.} few {{name}: adresa, ústředna a # lékaři, kteří zde působí, podle národního registru.} many {{name}: adresa, ústředna a # lékaře, kteří zde působí, podle národního registru.} other {{name}: adresa, ústředna a # lékařů, kteří zde působí, podle národního registru.}}",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {adresa, ústředna a} other {adresa a}} # lékař, který zde působí, podle národního registru.} few {{name}: {phone, select, yes {adresa, ústředna a} other {adresa a}} # lékaři, kteří zde působí, podle národního registru.} many {{name}: {phone, select, yes {adresa, ústředna a} other {adresa a}} # lékaře, kteří zde působí, podle národního registru.} other {{name}: {phone, select, yes {adresa, ústředna a} other {adresa a}} # lékařů, kteří zde působí, podle národního registru.}}",
 		"directory": "Adresář",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. Národní registr uvádí # lékaře, který zde působí.} few {{kind}. Národní registr uvádí # lékaře, kteří zde působí.} many {{kind}. Národní registr uvádí # lékaře, kteří zde působí.} other {{kind}. Národní registr uvádí # lékařů, kteří zde působí.}}",
