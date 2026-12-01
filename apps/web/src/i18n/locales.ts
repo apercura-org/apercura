@@ -17,7 +17,7 @@
  * `de-CH` under `/ch` (German, the majority language), `fr-CH` under `/ch-fr` and `it-CH` under
  * `/ch-it`, all three market languages of their own, indexed, not interface translations; and
  * `et-EE` Estonia's, in Estonian, under `/ee`; `pl-PL` is
- * Poland's, in Polish, under `/pl`; and `nb-NO` Norway's, in Norwegian Bokmål, under `/no`; `en-IE` Ireland's, in English, under `/ie`; `fi-FI` Finland's, in Finnish, under `/fi`; `sl-SI` Slovenia's, in Slovenian, under `/si`; `el-CY` Cyprus's, in Greek, under `/cy`; `lv-LV` Latvia's, in Latvian, under `/lv`; `sv-SE` Sweden's, in Swedish, under `/se`; `en-MT` Malta's, in English, under `/mt`; `hr-HR` Croatia's, in Croatian, under `/hr`; `nl-NL` the Netherlands', in Dutch, under `/nl`; and Belgium speaks two: `nl-BE` under `/be` (Dutch, the language of most of its people and of most of its lists) and `fr-BE` under `/be-fr`, both market languages, indexed; `da-DK` is Denmark's, in Danish, under `/dk`
+ * Poland's, in Polish, under `/pl`; and `nb-NO` Norway's, in Norwegian Bokmål, under `/no`; `en-IE` Ireland's, in English, under `/ie`; `fi-FI` Finland's, in Finnish, under `/fi`; `sl-SI` Slovenia's, in Slovenian, under `/si`; `el-CY` Cyprus's, in Greek, under `/cy`; `lv-LV` Latvia's, in Latvian, under `/lv`; `sv-SE` Sweden's, in Swedish, under `/se`; `en-MT` Malta's, in English, under `/mt`; `hr-HR` Croatia's, in Croatian, under `/hr`; `nl-NL` the Netherlands', in Dutch, under `/nl`; and Belgium speaks two: `nl-BE` under `/be` (Dutch, the language of most of its people and of most of its lists) and `fr-BE` under `/be-fr`, both market languages, indexed; `sk-SK` is Slovakia's, in Slovak, under `/sk`; `da-DK` is Denmark's, in Danish, under `/dk`
  * (docs/adr/0002-multi-country.md, section 2: once a second market opens, a
  * market's languages are locales of their own); `lt-LT` is Lithuania's, in Lithuanian, under `/lt`. Locale ids are BCP 47 tags, so next-intl formats dates, numbers
  * and plurals the market's way; the URL prefix is the segment.
@@ -135,7 +135,7 @@ export const NETHERLANDS_SEGMENT = "nl";
 /**
  * The path segment of the Belgian market (`/be/woonzorgcentra/oost-vlaanderen/gent`): `/be` for its
  * Dutch pages (`nl-BE`), `/be-fr` for its French ones (`fr-BE`), as Switzerland's: both market
- * languages, indexed; and `sk-SK` Slovakia's, in Slovak, under `/sk`, with hreflang between them, each in its own listing and place slugs
+ * languages, indexed, with hreflang between them, each in its own listing and place slugs
  * (`/be-fr/maisons-de-repos/liege/liege`, ~/lib/localized-slugs); `/be-nl` redirects to `/be`.
  */
 export const BELGIUM_SEGMENT = "be";
@@ -144,7 +144,7 @@ export const BELGIUM_SEGMENT = "be";
 export const DENMARK_SEGMENT = "dk";
 
 /**
- * The path segment of the Slovak market (`/sk/lekarne/banska-bystrica/zvolen`): the facilities and
+ * The path segment of the Slovak market (`/sk/lekarne/zvolen/zvolen`): the facilities and
  * pharmacies of the two regions whose registers are open (Banská Bystrica and Trnava).
  */
 export const SLOVAKIA_SEGMENT = "sk";

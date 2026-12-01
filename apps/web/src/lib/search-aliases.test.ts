@@ -21,6 +21,7 @@ import {
 	allPlListingSlugs,
 	allSeListingSlugs,
 	allSiListingSlugs,
+	allSkListingSlugs,
 	FR_PROFESSIONS,
 	professionOfListingSlug,
 	SEARCH_ALIASES,
@@ -60,6 +61,7 @@ const MARKETS = [
 	"NL",
 	"BE",
 	"DK",
+	"SK",
 ] as const satisfies readonly MarketCountry[];
 
 /** The listings of each market (France: its imported professions only). */
@@ -90,6 +92,7 @@ const LISTED: Record<MarketCountry, (slug: string) => boolean> = {
 	NL: (slug) => allNlListingSlugs().has(slug),
 	BE: (slug) => allBeListingSlugs().has(slug),
 	DK: (slug) => allDkListingSlugs().has(slug),
+	SK: (slug) => allSkListingSlugs().has(slug),
 };
 
 /** Slugs a market maps but does not list yet: France's professions not imported. */
@@ -117,6 +120,7 @@ const MAPPED: Record<MarketCountry, (slug: string) => boolean> = {
 	NL: () => false,
 	BE: () => false,
 	DK: () => false,
+	SK: () => false,
 };
 
 const listing = (slug: string): SearchTerm => ({ kind: "listing", slug });
@@ -753,6 +757,23 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		// Visitors' languages.
 		["pharmacy", listing("apoteker")],
 		["Apotheke", listing("apoteker")],
+	],
+
+	SK: [
+		["lekáreň", listing("lekarne")],
+		["lekaren", listing("lekarne")],
+		["zubár", listing("zubne-ambulancie")],
+		["zubný lekár", listing("zubne-ambulancie")],
+		["všeobecný lekár", listing("vseobecni-lekari-pre-dospelych")],
+		["obvodný lekár", listing("vseobecni-lekari-pre-dospelych")],
+		["detský lekár", listing("vseobecni-lekari-pre-deti-a-dorast")],
+		["pediater", listing("vseobecni-lekari-pre-deti-a-dorast")],
+		["gynekológ", listing("gynekologicke-ambulancie")],
+		["nemocnica", listing("nemocnice")],
+		["pohotovosť", listing("pohotovostne-sluzby")],
+		// Visitors' languages.
+		["pharmacy", listing("lekarne")],
+		["chemist", listing("lekarne")],
 	],
 };
 

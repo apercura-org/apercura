@@ -1,1 +1,2381 @@
-{}
+{
+	"Metadata": {
+		"title": "Apercura",
+		"description": "Otvorený adresár ambulancií, zubárov a lekární Banskobystrického a Trnavského kraja z otvorených registrov eVÚC.",
+		"proTitle": "Vaša stránka už existuje · Apercura",
+		"proDescription": "Vecná stránka každého zdravotníckeho zariadenia a lekárne z registrov eVÚC Banskobystrického a Trnavského kraja. Prevezmite stránku svojho zariadenia zadarmo.",
+		"searchTitle": "Vyhľadávanie · Apercura",
+		"galleryTitle": "Galéria komponentov · Apercura",
+		"homeTitle": "Apercura · Ambulancie, zubári a lekárne na Slovensku"
+	},
+	"Site": {
+		"skipLink": "Prejsť na obsah",
+		"wordmark": "Apercura",
+		"homeLink": "Apercura, úvodná stránka",
+		"runningHead": "Otvorený adresár zdravotníckych zariadení na Slovensku",
+		"navLabel": "Hlavná navigácia",
+		"navPro": "Pre zariadenia",
+		"navPatients": "Pre pacientov",
+		"folio": "Strana {number}",
+		"externalLink": "otvorí inú stránku",
+		"footer": {
+			"free": "Zadarmo pre poskytovateľov aj pacientov.",
+			"license": "Zdrojový kód pod licenciou AGPL-3.0",
+			"noAds": "Žiadne hodnotenia, žiadna reklama, žiadne platené poradie."
+		},
+		"folioRpps": "Číslo {rpps}",
+		"home": "Úvod",
+		"breadcrumbs": "Nachádzate sa tu",
+		"footerNav": {
+			"label": "O projekte Apercura",
+			"directory": "Adresár",
+			"guides": "Sprievodcovia",
+			"about": "O projekte",
+			"openSource": "Otvorený kód",
+			"data": "Údaje a zdroje",
+			"accessibility": "Prístupnosť",
+			"privacy": "Ochrana osobných údajov",
+			"legal": "Právne informácie",
+			"terms": "Podmienky používania",
+			"international": "Apercura v ďalších krajinách"
+		},
+		"theme": {
+			"label": "Vzhľad",
+			"light": "Svetlý",
+			"dark": "Tmavý",
+			"system": "Podľa systému"
+		}
+	},
+	"LocaleSwitcher": {
+		"label": "Jazyk",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} nl {Nederlands} other {Neznámy jazyk}}",
+		"current": "Jazyk: <value>{language}</value>"
+	},
+	"CountrySwitcher": {
+		"label": "Krajina",
+		"current": "Krajina: <value>{country}</value>"
+	},
+	"ErrorPages": {
+		"notFound": {
+			"metaTitle": "Stránka sa nenašla · Apercura",
+			"title": "Táto stránka neexistuje",
+			"body": "Adresa je možno nesprávne napísaná, alebo bola stránka odstránená. Hľadajte v adresári, alebo začnite znova z niektorej zo stránok nižšie.",
+			"rootBody": "Adresa je možno nesprávne napísaná, alebo bola stránka odstránená. Vyberte krajinu a hľadajte v jej adresári.",
+			"nextHeading": "Inde na Apercure",
+			"home": "Úvodná stránka",
+			"directory": "Adresár podľa miesta",
+			"international": "Apercura v jednotlivých krajinách"
+		},
+		"error": {
+			"metaTitle": "Stránka nie je dostupná · Apercura",
+			"title": "Túto stránku sa nepodarilo zobraziť",
+			"body": "Pri jej príprave došlo na našej strane k chybe. Skúste to znova; ak chyba pretrvá, vráťte sa o pár minút.",
+			"retry": "Skúsiť znova",
+			"home": "Späť na úvodnú stránku",
+			"reference": "Kód pre podporu: {digest}"
+		}
+	},
+	"Search": {
+		"label": "Nájsť ambulanciu, zubára alebo lekáreň",
+		"who": "Kto?",
+		"whoHint": "Názov zariadenia alebo druh: všeobecný lekár, zubná ambulancia, lekáreň",
+		"where": "Kde?",
+		"whereHint": "Obec, mesto alebo okres",
+		"submit": "Hľadať",
+		"market": "Krajina",
+		"markets": {
+			"FR": "Francúzsko",
+			"AT": "Rakúsko",
+			"GB": "Spojené kráľovstvo",
+			"CZ": "Česko",
+			"IT": "Taliansko",
+			"CH": "Švajčiarsko",
+			"SI": "Slovinsko",
+			"ES": "Španielsko",
+			"DE": "Nemecko",
+			"LV": "Lotyšsko",
+			"LT": "Litva",
+			"EE": "Estónsko",
+			"PL": "Poľsko",
+			"NO": "Nórsko",
+			"IE": "Írsko",
+			"FI": "Fínsko",
+			"CY": "Cyprus",
+			"SE": "Švédsko",
+			"MT": "Malta",
+			"HR": "Chorvátsko",
+			"NL": "Holandsko",
+			"BE": "Belgicko",
+			"SK": "Slovensko",
+			"DK": "Dánsko"
+		}
+	},
+	"HomePage": {
+		"title": "Nájdite ambulanciu, zubára alebo lekáreň na Slovensku",
+		"hook": "Každé zdravotnícke zariadenie a každá lekáreň z registrov Banskobystrického a Trnavského samosprávneho kraja už má svoju stránku. Ostatných šesť krajov svoje registre zatiaľ otvorene nezverejňuje.",
+		"figure": "{count, plural, one {# stránka, zadarmo pre všetkých.} few {# stránky, zadarmo pre všetkých.} many {# stránky, zadarmo pre všetkých.} other {# stránok, zadarmo pre všetkých.}}",
+		"quickAccess": "Rýchly prístup",
+		"specimen": {
+			"intro": "Takto vyzerá stránka vyplnená z registra, kým ju zariadenie neprevezme: známe údaje sú vyplnené, pri ostatných je jasne uvedené, že nie sú k dispozícii."
+		},
+		"howItWorks": {
+			"heading": "Ako to funguje",
+			"search": {
+				"title": "Hľadajte",
+				"body": "Zadajte názov alebo to, čo hľadáte, a obec alebo PSČ."
+			},
+			"page": {
+				"title": "Pozrite si stránku"
+			},
+			"contact": {
+				"title": "{phones, select, most {Zavolajte alebo sa objednajte} some {Zavolajte alebo sa vydajte na miesto} other {Nájdite cestu}}",
+				"body": "{phones, select, most {Zavolajte priamo zo stránky, alebo sa objednajte online, kde je to možné.} some {Zavolajte zo stránky, ak uvádza telefón, alebo si nájdite adresu a cestu na miesto.} other {Na stránke nájdete adresu a cestu na miesto.}}"
+			}
+		},
+		"pillarsHeading": "K čomu sa Apercura zaväzuje",
+		"columns": {
+			"number": "Č.",
+			"commitment": "Záväzok"
+		},
+		"pillars": {
+			"free": {
+				"title": "Zadarmo",
+				"description": "Zadarmo pre poskytovateľov aj pacientov, bez predplatného a bez provízií."
+			},
+			"openSource": {
+				"title": "Otvorený kód",
+				"description": "Celý zdrojový kód je zverejnený pod licenciou AGPL-3.0."
+			},
+			"hostedInFrance": {
+				"title": "Zdravotné údaje uložené vo Francúzsku",
+				"description": "Zdravotné údaje ukladá vo Francúzsku poskytovateľ hostingu s certifikáciou HDS ({host}) a sú šifrované na úrovni aplikácie."
+			},
+			"encrypted": {
+				"title": "Šifrované údaje",
+				"description": "Doklady, hlásenia chýb a tam, kde je otvorené objednávanie online, aj rezervácie termínov sú šifrované na úrovni aplikácie."
+			},
+			"noTracking": {
+				"title": "Žiadne sledovanie",
+				"description": "Prezerajte a hľadajte bez účtu a bez cookies. Žiadna reklama ani sledovacie nástroje tretích strán a zdravotné údaje nikdy neslúžia reklame, profilovaniu pomocou AI ani partnerom."
+			},
+			"selfHostable": {
+				"title": "Vlastná prevádzka",
+				"description": "Celú platformu si môžete prevádzkovať sami pomocou Dockeru, vrátane importu otvorených údajov."
+			}
+		},
+		"registry": {
+			"heading": "Z otvorených registrov dvoch krajov",
+			"intro": "Každá stránka vychádza z registra zdravotníctva alebo registra humánnej farmácie (eVÚC), ktoré ako otvorené údaje zverejňuje Banskobystrický samosprávny kraj (CC BY) a Trnavský samosprávny kraj (CC BY 4.0, údaje z rokov 2023 a 2024). Ostatných šesť krajov svoje registre zatiaľ otvorene nezverejňuje, a preto ich zariadenia adresár neuvádza. Kraje, okresy a obce pochádzajú z GeoNames. Stránka opisuje zariadenie, nie jednotlivých zdravotníkov. Za zápis nikto neplatí.",
+			"doctors": "Lekári",
+			"dentists": "Zubní lekári",
+			"midwives": "Pôrodné asistentky",
+			"nurses": "Domáca ošetrovateľská starostlivosť",
+			"withAddress": "S verejnou adresou miesta prevádzkovania",
+			"sourceLabel": "Zdroj",
+			"sourceName": "Registre eVÚC Banskobystrického a Trnavského samosprávneho kraja",
+			"updatedLabel": "Údaje k"
+		},
+		"pro": {
+			"heading": "Prevádzkujete ambulanciu, lekáreň alebo iné zdravotnícke zariadenie?",
+			"body": "Stránka vášho zariadenia už existuje. Jej prevzatie je zadarmo.",
+			"cta": "Nájsť svoju stránku"
+		},
+		"tagline": "Otvorený adresár zdravotníckych zariadení a lekární Banskobystrického a Trnavského kraja z otvorených registrov eVÚC.",
+		"status": "Rozpracované.",
+		"market": {
+			"listingsHeading": "Podľa druhu",
+			"placesHeading": "Podľa okresu",
+			"moreListings": "Zobraziť ďalšie"
+		}
+	},
+	"ProPage": {
+		"title": "Stránka vášho zariadenia už existuje.",
+		"lead": "Apercura zverejňuje vecnú stránku každého zdravotníckeho zariadenia a lekárne z registrov eVÚC Banskobystrického a Trnavského samosprávneho kraja. Nájdite stránku svojho zariadenia, prevezmite ju zadarmo a doplňte ju.",
+		"search": {
+			"label": "Nájsť stránku zariadenia",
+			"field": "Názov zariadenia",
+			"hint": "Názov, pod ktorým je zariadenie v registri",
+			"submit": "Nájsť stránku"
+		},
+		"stepsHeading": "Prevzatie stránky v troch krokoch",
+		"steps": {
+			"find": {
+				"title": "Nájdite stránku svojho zariadenia",
+				"description": "Hľadajte podľa názvu, alebo otvorte stránku a zvoľte „Prevziať túto stránku“. Formulár prijme aj kľúč zariadenia na konci adresy jeho stránky (napríklad bl14019) alebo celú adresu. Stránka je už vyplnená otvorenými údajmi registra eVÚC."
+			},
+			"verify": {
+				"title": "Doložte, že za zariadenie konáte",
+				"description": "Založte si účet s e-mailovou adresou a druhým faktorom a pošlite doklad: povolenie na prevádzkovanie zdravotníckeho zariadenia alebo lekárne vydané samosprávnym krajom, alebo výpis z obchodného registra s plnou mocou na hlavičkovom papieri zariadenia. Člen nášho tímu ho zvyčajne do 48 hodín skontroluje. Nemáte poruke doklad? Napíšte nám zo stránky zariadenia."
+			},
+			"complete": {
+				"title": "Doplňte ju",
+				"description": "Pridajte fotografiu, ordinačné hodiny, jazyky, ktorými hovoríte, váš web a informácie o prístupnosti. Objednávanie online Apercura na Slovensku neponúka."
+			}
+		},
+		"sampleHeading": "Ako vyzerá stránka pred prevzatím",
+		"sampleNote": "Vymyslený príklad: toto zariadenie neexistuje.",
+		"factsHeading": "Vecne a pre všetkých rovnako",
+		"facts": "Stránky obsahujú len vecné informácie. Žiadne hodnotenia, žiadna reklama ani platené poradie: každé zariadenie je uvedené rovnako.",
+		"benefitsIntro": "Táto stránka vychádza z otvoreného registra eVÚC. Prevezmite ju, aby ste ju mohli skontrolovať a doplniť:",
+		"benefits": [
+			"zadarmo, bez predplatného a bez záväzkov;",
+			"vaša fotografia, ordinačné hodiny a jazyky, ktorými hovoríte;",
+			"váš web a informácie o prístupnosti;",
+			"štatistiky návštevnosti vašej stránky;",
+			"materiály na zdieľanie: odkaz, QR kód a plagát."
+		]
+	},
+	"SearchPage": {
+		"title": "Vyhľadávanie",
+		"query": "Hľadali ste „{who}“",
+		"queryWhere": "Hľadali ste „{who}“ v lokalite „{where}“",
+		"queryOnlyWhere": "Hľadali ste v lokalite „{where}“",
+		"emptyTitle": "Žiadne zariadenie nezodpovedá",
+		"emptyBody": "Skontrolujte pravopis, skúste susednú obec alebo všeobecnejší výraz, napríklad „všeobecný lekár“.",
+		"queryNear": "Hľadali ste „{who}“ vo vašom okolí",
+		"queryOnlyNear": "Zariadenia vo vašom okolí",
+		"startTitle": "Čo hľadáte?",
+		"startBody": "Do poľa „Kto?“ napíšte názov zariadenia alebo jeho druh, napríklad všeobecný lekár, zubná ambulancia alebo lekáreň, a do poľa „Kde?“ obec alebo okres. Adresár môžete prechádzať aj podľa krajov a okresov. Zatiaľ uvádza len zariadenia Banskobystrického a Trnavského kraja.",
+		"noMoreTitle": "Ďalšie výsledky nie sú",
+		"browseDirectory": "Prechádzať adresár",
+		"rppsTitle": "Zariadenie č. {rpps} nemá verejnú stránku",
+		"rppsBody": "Toto číslo nie je platné, alebo zariadenie nemá verejnú stránku: uvádzame len druhy zariadení, ktoré pacienti navštevujú, a len z dvoch krajov. Poskytovateľ môže svoj záznam napriek tomu nájsť a prevziať.",
+		"rppsPro": "Poskytovatelia: nájdite svoj záznam",
+		"ambiguousTitle": "Názvu „{where}“ zodpovedá viac miest",
+		"ambiguousBody": "Vyberte to, ktoré máte na mysli:",
+		"unknownPlaceTitle": "Miesto „{where}“ nepoznáme",
+		"unknownPlaceSuggest": "Mali ste na mysli niektoré z týchto miest?",
+		"unknownPlaceBody": "Skontrolujte pravopis, alebo napíšte PSČ.",
+		"unlistedTitle": "„{who}“ v adresári zatiaľ nie je",
+		"unlistedBody": "Na Slovensku adresár zatiaľ uvádza zdravotnícke zariadenia a lekárne z registrov Banskobystrického a Trnavského samosprávneho kraja: ambulancie všeobecných, detských a zubných lekárov, gynekológov a špecialistov, laboratóriá, nemocnice, polikliniky, domácu ošetrovateľskú starostlivosť a lekárne. Skúste radšej názov zariadenia, alebo prechádzajte adresár.",
+		"regionalGapTitle": "{area}: zatiaľ nepokryté",
+		"regionalGapBody": "{listing}: adresár zatiaľ vychádza len z otvorených registrov týchto krajov: {areas}. Ostatné kraje svoje registre otvorene nezverejňujú. Hľadajte miesto v niektorom z nich, alebo si pozrite všetky pokryté oblasti.",
+		"regionalGapBodyMany": "{listing}: adresár zatiaľ vychádza len z otvorených registrov niektorých krajov (spolu {count}), tento medzi nimi ešte nie je. Pozrite si všetky pokryté oblasti.",
+		"regionalGapHub": "Zobraziť pokryté oblasti",
+		"departmentPlace": "Okres",
+		"regionPlace": "Kraj",
+		"resultsHeading": "Výsledky",
+		"establishmentsHeading": "Zariadenia",
+		"establishmentsLead": "Zariadenia, ktorých názov zodpovedá vášmu hľadaniu.",
+		"range": "Výsledky {from} až {to}",
+		"count": "{count, plural, one {# výsledok} few {# výsledky} many {# výsledku} other {# výsledkov}}",
+		"countWhere": "{count, plural, one {{where}: # výsledok} few {{where}: # výsledky} many {{where}: # výsledku} other {{where}: # výsledkov}}",
+		"countNear": "{count, plural, one {# výsledok vo vašom okolí} few {# výsledky vo vašom okolí} many {# výsledku vo vašom okolí} other {# výsledkov vo vašom okolí}}",
+		"countMore": "{count, plural, one {Viac ako # výsledok} few {Viac ako # výsledky} many {Viac ako # výsledku} other {Viac ako # výsledkov}}",
+		"countMoreWhere": "{count, plural, one {{where}: viac ako # výsledok} few {{where}: viac ako # výsledky} many {{where}: viac ako # výsledku} other {{where}: viac ako # výsledkov}}",
+		"countMoreNear": "{count, plural, one {Viac ako # výsledok vo vašom okolí} few {Viac ako # výsledky vo vašom okolí} many {Viac ako # výsledku vo vašom okolí} other {Viac ako # výsledkov vo vašom okolí}}",
+		"orderName": "Výsledky sú zoradené podľa zhody s názvom, potom abecedne. Nikto neplatí za vyššiu pozíciu.",
+		"orderNear": "Výsledky sú zoradené podľa vzdialenosti od vás. Nikto neplatí za vyššiu pozíciu.",
+		"bookingNotOpen": "Apercura na Slovensku neponúka objednávanie online: {phone, select, yes {zavolajte priamo do zariadenia.} other {obráťte sa priamo na zariadenie.}}",
+		"action": {
+			"call": "Zavolať na {phone}",
+			"establishment": "Prostredníctvom nemocnice",
+			"locum": "Zastupovanie: priame objednanie nie je možné",
+			"page": "Zobraziť stránku",
+			"noPhone": "Telefón nie je zverejnený",
+			"nextFree": "Objednať: {slot}"
+		},
+		"distance": "vzdialenosť {km} km",
+		"pagination": "Stránky výsledkov",
+		"previous": "Predchádzajúce výsledky",
+		"next": "Ďalšie výsledky",
+		"map": {
+			"show": "Zobraziť na mape",
+			"hide": "Skryť mapu",
+			"region": "Mapa výsledkov",
+			"fallback": "Mapa sa načítava. Zoznam vyššie obsahuje všetky adresy."
+		},
+		"outsidePlace": "Mimo lokality {where}",
+		"bookingOpenSome": "Niektoré zariadenia prijímajú objednávky online: zobrazujeme ich najbližší voľný termín. {phone, select, yes {Do ostatných zavolajte.} other {Na ostatné sa obráťte priamo.}}",
+		"notCoveredTitle": "Apercura zatiaľ nepokrýva {country}",
+		"notCoveredBody": "Apercura zatiaľ uvádza zdravotnícke zariadenia v týchto krajinách. Vyberte jednu a hľadajte v nej:"
+	},
+	"Practitioner": {
+		"rpps": "Číslo v registri eVÚC",
+		"status": {
+			"unclaimed": "Neprevzatá stránka",
+			"claimed": "Prevzatá stránka",
+			"verified": "Overená stránka"
+		},
+		"statusNote": {
+			"unclaimed": "Vytvorené z otvorených registrov eVÚC. Zariadenie túto stránku zatiaľ nedoplnilo.",
+			"verified": "Doplnené zariadením, ktorého prevzatie stránky bolo overené."
+		},
+		"notProvided": "Neuvedené",
+		"notProvidedList": "Neuvedené: {fields}",
+		"fields": {
+			"profession": "Druh zariadenia",
+			"specialty": "Odbor",
+			"address": "Adresa miesta prevádzkovania",
+			"phone": "Telefón",
+			"hours": "Ordinačné hodiny",
+			"languages": "Jazyky",
+			"convention": "Zmluvy so zdravotnými poisťovňami",
+			"booking": "Objednanie online",
+			"access": "Prístup"
+		},
+		"sitesHeading": "Adresa",
+		"otherSites": "{count, plural, one {# ďalšie miesto} few {# ďalšie miesta} many {# ďalšieho miesta} other {# ďalších miest}}",
+		"directions": "Navigácia",
+		"providers": {
+			"openStreetMap": "OpenStreetMap",
+			"appleMaps": "Apple Mapy",
+			"googleMaps": "Google Mapy"
+		},
+		"mapLabel": "Mapa: {place}",
+		"mapPin": "Poloha: {place}",
+		"source": {
+			"label": "Zdroj",
+			"name": "Registre eVÚC Banskobystrického samosprávneho kraja (CC BY) a Trnavského samosprávneho kraja (CC BY 4.0)",
+			"updated": "Aktualizované",
+			"retrieved": "Stiahnuté"
+		},
+		"action": {
+			"title": "Objednanie",
+			"book": {
+				"statement": "Objednávanie online je otvorené. Je zadarmo a nevyžaduje účet.",
+				"label": "Objednať sa"
+			},
+			"call": {
+				"statement": "Apercura na Slovensku neponúka objednávanie online. Na objednanie zavolajte do zariadenia.",
+				"label": "Zavolať na {phone}",
+				"labelAt": "Zavolať: {place}, {phone}"
+			},
+			"establishment": {
+				"statement": "K tomuto lekárovi sa objednáte prostredníctvom zariadenia {establishment}.",
+				"label": "Objednať sa v zariadení {establishment}"
+			},
+			"locum": {
+				"statement": "Tento lekár pracuje ako zástup za iných lekárov. Nemožno sa k nemu objednať priamo.",
+				"hint": "Objednajte sa v ambulancii, kde práve zastupuje."
+			}
+		},
+		"slots": {
+			"heading": "Vyberte termín",
+			"label": "Voľné termíny",
+			"now": "teraz",
+			"unavailable": "nedostupné",
+			"selected": "Vybrané: {slot}",
+			"emptyDay": "V tento deň nie sú voľné termíny",
+			"past": "uplynulo"
+		},
+		"professions": {
+			"gp": "Všeobecný lekár",
+			"dentist": "Zubný lekár",
+			"midwife": "Pôrodná asistentka",
+			"physio": "Fyzioterapeut"
+		},
+		"specimen": "Ukážka, nejde o skutočné zariadenie"
+	},
+	"Map": {
+		"map": "Mapa",
+		"marker": "Značka na mape",
+		"zoomIn": "Priblížiť",
+		"zoomOut": "Oddialiť",
+		"resetBearing": "Ťahaním mapu otočíte, kliknutím ju natočíte späť na sever",
+		"toggleAttribution": "Zobraziť alebo skryť autorov mapy",
+		"mapFeedback": "Spätná väzba k mape",
+		"logo": "Logo MapLibre",
+		"closePopup": "Zavrieť okno",
+		"scrollZoomWindows": "Mapu priblížite kolieskom myši so stlačeným klávesom Ctrl",
+		"scrollZoomMac": "Mapu priblížite kolieskom myši so stlačeným klávesom ⌘",
+		"twoFingers": "Mapou posuniete dvoma prstami"
+	},
+	"PractitionerPage": {
+		"metaTitle": "{name}, {occupation} · Apercura",
+		"metaTitlePlace": "{name}, {occupation}, {place} · Apercura",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {adresa, telefón a ceny} other {adresa a ceny}}} other {{phone, select, yes {adresa a telefón} other {adresa a druh zariadenia}}}}, z otvoreného registra eVÚC samosprávneho kraja.",
+		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {{phone, select, yes {adresa, telefón a ceny} other {adresa a ceny}}} other {{phone, select, yes {adresa a telefón} other {adresa a druh zariadenia}}}}, z otvoreného registra eVÚC samosprávneho kraja.",
+		"unknownProfession": "Zdravotnícke zariadenie",
+		"professionHeading": "Zariadenie",
+		"otherQualifications": "Ďalšie kvalifikácie",
+		"fieldsOfCare": "Odbory starostlivosti",
+		"ownership": "Zriaďovateľ",
+		"ownershipPublic": "Verejný",
+		"ownershipPrivate": "Súkromný",
+		"practiceType": "Druh miesta",
+		"switchboard": "{phone} (ústredňa)",
+		"establishment": "Nemocnica",
+		"unnamedPlace": "Miesto prevádzkovania",
+		"asideLabel": "O tejto stránke",
+		"action": {
+			"callNotYetOpen": "Apercura na Slovensku neponúka objednávanie online. Na objednanie zavolajte do zariadenia.",
+			"establishmentLink": "Kontaktovať zariadenie",
+			"noPhone": "Register pre toto zariadenie neuvádza pevnú telefónnu linku.",
+			"noPhoneHint": "Overte si kontakt na <link>webe svojej zdravotnej poisťovne</link>, alebo sa obráťte priamo na zariadenie.",
+			"bookStatement": "Objednávanie online je otvorené. Je zadarmo a nevyžaduje účet.",
+			"bookNoSlot": "Objednávanie online je otvorené, ale v najbližších týždňoch nie je voľný žiadny termín. Skúste to neskôr, alebo zavolajte.",
+			"nextSlot": "Najbližší voľný termín",
+			"bookLabel": "Objednať sa",
+			"orCall": "Alebo volajte {phone}.",
+			"orCallAt": "Alebo volajte: {place}, {phone}."
+		},
+		"fees": {
+			"heading": "Ceny a zdravotné poistenie",
+			"sector": "Zmluvný vzťah",
+			"agreement": "Zmluvy so zdravotnými poisťovňami",
+			"optam": "Obmedzené doplatky (OPTAM)",
+			"optamNo": "Nie je členom",
+			"carteVitale": "Preukaz poistenca",
+			"accepted": "Prijíma",
+			"notAccepted": "Neprijíma",
+			"fromAmeli": "Tieto údaje pochádzajú z adresára zdravotnej poisťovne.",
+			"notMatched": "Zariadenie sa v adresári poisťovne nepodarilo jednoznačne dohľadať, preto tieto údaje nezobrazujeme.",
+			"regulatoryNotice": "Zmluvný vzťah určuje, ako sa starostlivosť hradí: ceny a úhrady si pred návštevou overte na",
+			"regulatoryNoticeAgreement": "Zmluvy so zdravotnými poisťovňami určujú, ako sa starostlivosť hradí: ceny a úhrady si pred návštevou overte na",
+			"ameliLink": "webe svojej zdravotnej poisťovne",
+			"source": "Zdravotná poisťovňa",
+			"sourceOwner": "Poskytovateľ"
+		},
+		"claim": {
+			"heading": "Je to vaše zariadenie?",
+			"line": "<link>Prevziať túto stránku</link>, zadarmo.",
+			"claimedBody": "Poskytovateľ túto stránku prevzal: jeho žiadosť bola overená a stránku dopĺňa.",
+			"contactLink": "Nemáte poruke doklad? Napíšte nám",
+			"optOutShort": "Požiadať o odstránenie tejto stránky"
+		},
+		"report": {
+			"link": "Nahlásiť chybu"
+		},
+		"ring": {
+			"heading": "Ďalšie zariadenia: {occupation}, {place}"
+		},
+		"photoAlt": "Fotografia: {name}",
+		"metaTitleName": "{name} · Apercura",
+		"metaDescriptionBookable": "{name}, {occupation}: objednanie online, adresa, kontakt a {fees, select, sector {zmluvný vzťah} other {zmluvy so zdravotnými poisťovňami}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation}, {place}: objednanie online, adresa, kontakt a {fees, select, sector {zmluvný vzťah} other {zmluvy so zdravotnými poisťovňami}}.",
+		"slovakFacts": {
+			"pharmacyNumber": "Číslo lekárne (eVÚC)",
+			"facilityNumber": "Číslo zariadenia (eVÚC)",
+			"register": "Register",
+			"registerValue": "Register zdravotníctva Banskobystrického samosprávneho kraja (eVÚC)",
+			"registerNote": "Register čísluje poskytovateľa, ktorý zariadenie prevádzkuje, nie samotné zariadenie.",
+			"bbskPharmacyNote": "Číslo lekárne v registri humánnej farmácie Banskobystrického samosprávneho kraja (eVÚC).",
+			"ttskPharmacyNote": "Číslo lekárne v registri humánnej farmácie Trnavského samosprávneho kraja (eVÚC), stav k decembru 2024.",
+			"ttskFacilityNote": "Číslo zariadenia v registri zdravotníctva Trnavského samosprávneho kraja (eVÚC), stav k augustu 2023."
+		}
+	},
+	"Institutional": {
+		"toBeCompleted": "Doplní sa",
+		"legalDraftMark": "Návrh: pred spustením ho musí posúdiť právnik",
+		"auditMark": "Predbežné vyhlásenie: doplní sa po ručnom audite",
+		"comingMark": "Pripravujeme",
+		"placeholderNote": "Údaje písané veľkými písmenami v dvojitých zložených zátvorkách zatiaľ nie sú známe: doplnia sa, keď vznikne právnická osoba a budú uzavreté zmluvy.",
+		"sourceDates": {
+			"label": "Dátum zdrojov",
+			"asOf": "stav: {date}",
+			"edition": "vydanie {edition}"
+		},
+		"errorLogs": {
+			"heading": "Technické záznamy o chybách",
+			"body": [
+				"Keď web alebo niektorá z jeho úloh na pozadí (plánované úlohy, importy otvorených údajov) zlyhá, uchováme hlásenie o chybe, aby sme poruchu mohli nájsť a opraviť.",
+				"Údaje: typ chyby; jej správa, len ak ide o pevný technický kód (každá iná správa sa nahradí zástupným textom, pretože voľný text by mohol obsahovať osobné údaje); miesto v programe, kde k chybe došlo (súbor, funkcia, riadok); adresa stránky s nahradenými identifikátormi a bez parametrov dopytu, teda bez hľadaných výrazov; čas; verzia softvéru; názov a hlavná verzia behového prostredia alebo prehliadača.",
+				"Už svojou konštrukciou sa nikdy nezaznamenávajú: IP adresy, cookies, hlavičky požiadaviek (okrem typu a dĺžky obsahu), obsah formulárov a telá požiadaviek, identifikátory účtov či používateľov, mená, e-mailové adresy, telefónne čísla, údaje o zdraví, podrobnosti o termínoch a tokeny. Každé hlásenie sa pred uložením filtruje na vlastnom serveri webu. Keď vo vašom prehliadači zlyhá skript, jeho hlásenie sa odošle len na tento web, ktorý ho vyfiltruje a odovzdá ďalej: váš prehliadač nikdy nekontaktuje žiadnu tretiu stranu."
+			],
+			"basis": "Účely: odhaliť, pochopiť a opraviť poruchy a udržať službu bezpečnú a dostupnú. Právny základ: oprávnený záujem (čl. 6 ods. 1 písm. f) GDPR); tieto hlásenia sú zároveň súčasťou zabezpečenia spracúvania (čl. 32).",
+			"storage": "Uloženie: hlásenia sa uchovávajú v Bugsinku, open-source softvéri na sledovanie chýb, ktorý prevádzkovateľ sám prevádzkuje na vlastnom monitorovacom serveri u poskytovateľa hostingu uvedeného medzi príjemcami. Žiadnu externú službu na sledovanie chýb nepoužívame a hlásenia nikomu neodovzdávame.",
+			"retention": "Doba uchovávania: hlásenia sa automaticky mažú po 30 dňoch a v rámci tejto lehoty sa uchovávajú len tie najnovšie. Ak by hlásenie napriek týmto opatreniam obsahovalo osobné údaje, vymažeme ho, len čo to zistíme, a v každom prípade po 30 dňoch. Práva opísané na tejto stránke platia aj pre tieto hlásenia."
+		},
+		"noTracking": {
+			"heading": "Žiadne sledovanie",
+			"body": [
+				"Prezeranie stránok a vyhľadávanie nevyžaduje účet a neukladá žiadne cookies: cookies opísané na tejto stránke sa ukladajú len pri prihlásení do priestoru pre poskytovateľov alebo, kde je otvorené objednávanie online, pri odoslaní objednávkového formulára. Žiadna reklama, žiadne sledovacie nástroje a žiadne skripty tretích strán: každý skript, ktorý stránky spúšťajú, pochádza z tohto webu.",
+				"Vaše zariadenie si pamätá ešte jednu vec, ak si ju zvolíte: svetlé alebo tmavé zobrazenie, v miestnom úložisku prehliadača. Nikdy sa neodosiela na web a môžete ho vymazať v nastaveniach prehliadača.",
+				"Len mapy nepochádzajú z tohto webu: ich dlaždice sa načítavajú z mapového servera, ktorý ako každý web dostane vašu IP adresu, ale žiadne cookie ani žiadne údaje o účte či objednávke.",
+				"Zdravotné údaje sa nikdy nepoužívajú na reklamu, na profilovanie ani umelou inteligenciou a nikdy sa nepredávajú ani neodovzdávajú partnerom."
+			],
+			"audience": "Meranie návštevnosti opísané nižšie sa riadi rovnakými pravidlami: žiadne cookies, nič uložené vo vašom zariadení, žiadne tretie strany a len súhrnné štatistiky."
+		}
+	},
+	"AboutPage": {
+		"metaTitle": "O projekte · Apercura",
+		"metaDescription": "Apercura zadarmo zverejňuje vecnú stránku každého zdravotníckeho zariadenia a lekárne Banskobystrického a Trnavského kraja.",
+		"title": "O projekte Apercura",
+		"lead": "Otvorený adresár zdravotníckych zariadení na Slovensku: ambulancií, lekární a ďalších miest starostlivosti, ktoré pacienti navštevujú. Zatiaľ len v dvoch z ôsmich krajov.",
+		"sections": {
+			"what": {
+				"heading": "Čo Apercura robí",
+				"body": [
+					"Apercura zverejňuje stránku každého zdravotníckeho zariadenia a každej lekárne, ktoré uvádzajú registre eVÚC Banskobystrického a Trnavského samosprávneho kraja: ambulancie všeobecných, detských a zubných lekárov, gynekológov a špecialistov, laboratóriá, nemocnice, polikliniky, domácu ošetrovateľskú starostlivosť, hospice, kúpele, lekárne a výdajne zdravotníckych pomôcok. Ostatných šesť krajov (Bratislavský, Nitriansky, Trenčiansky, Žilinský, Prešovský a Košický) svoje registre zatiaľ otvorene nezverejňuje, a preto ich zariadenia adresár neuvádza.",
+					"Pacienti nájdu akékoľvek zariadenie, nielen to, ktoré platí nejakej platforme. Poskytovatelia môžu stránku svojho zariadenia zadarmo prevziať, skontrolovať a doplniť. Na Slovensku Apercura neponúka objednávanie online."
+				]
+			},
+			"principles": {
+				"heading": "Zásady",
+				"list": [
+					"Každé zariadenie je uvedené rovnako, či Apercuru používa, alebo nie.",
+					"Len vecné informácie: žiadne hodnotenia, recenzie, reklama ani platené poradie.",
+					"Zadarmo pre poskytovateľov aj pacientov, bez predplatného a bez provízií.",
+					"Každá stránka uvádza, odkiaľ jej údaje pochádzajú a kedy boli naposledy aktualizované.",
+					"Len nevyhnutné údaje, zhromaždené na uvedený účel a mazané podľa stanovených lehôt."
+				]
+			},
+			"noTracking": {
+				"heading": "Žiadne sledovanie",
+				"body": [
+					"Tieto pravidlá platia na každej verejnej stránke, v každej krajine; podrobnosti uvádzajú zásady ochrany osobných údajov."
+				],
+				"list": [
+					"Prezeranie stránok a vyhľadávanie neukladá žiadne cookies a nevyžaduje účet. Tam, kde je otvorené objednávanie online, sa objednáte tiež bez účtu a jediné, nevyhnutne potrebné cookie sa uloží až pri odoslaní objednávkového formulára, na 24 hodín.",
+					"Žiadna reklama, žiadne sledovacie nástroje a žiadne skripty tretích strán: každý skript, ktorý stránky spúšťajú, pochádza z tohto webu.",
+					"Zdravotné údaje sa nikdy nepoužívajú na reklamu, na profilovanie ani umelou inteligenciou a nikdy sa nepredávajú ani neodovzdávajú partnerom.",
+					"Ak web meria návštevnosť, robí to na vlastnom serveri, bez cookies a bez toho, čo hľadáte, a uchováva len súhrnné štatistiky.",
+					"Okrem tohto cookie objednávky si vaše zariadenie pamätá len svetlé alebo tmavé zobrazenie, ak si nejaké zvolíte, a to sa nikdy neodosiela na web.",
+					"Len mapy nepochádzajú z tohto webu: ich dlaždice sa načítavajú z mapového servera, ktorý ako každý web dostane vašu IP adresu, ale žiadne cookie."
+				]
+			},
+			"how": {
+				"heading": "Odkiaľ stránky pochádzajú",
+				"body": [
+					"Stránky sa každý týždeň overujú podľa registrov eVÚC, ktoré ako otvorené údaje zverejňuje Banskobystrický samosprávny kraj (každú noc obnovované, CC BY) a Trnavský samosprávny kraj (CC BY 4.0; jeho údaje o zariadeniach sú z augusta 2023, o lekárňach z decembra 2024). Kraje, okresy a obce pochádzajú z GeoNames. Stránka s údajmi uvádza každý zdroj, jeho licenciu a dátum."
+				]
+			},
+			"who": {
+				"heading": "Kto Apercuru prevádzkuje",
+				"body": [
+					"Apercura je projekt vo verejnom záujme. Nie je to štátna služba a nemá žiadnu väzbu na ministerstvo zdravotníctva, samosprávne kraje, zdravotné poisťovne ani profesijné komory."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Prevádzkovateľ",
+			"contact": "Kontakt"
+		},
+		"links": {
+			"data": "Údaje a zdroje",
+			"privacy": "Zásady ochrany osobných údajov",
+			"openSource": "Zdrojový kód a licencia"
+		}
+	},
+	"OpenSourcePage": {
+		"metaTitle": "Otvorený kód · Apercura",
+		"metaDescription": "Celý zdrojový kód Apercury je verejný pod licenciou AGPL-3.0. Môžete ho čítať, preveriť alebo si celú platformu prevádzkovať sami.",
+		"title": "Kód je verejný.",
+		"lead": "Každý riadok Apercury je zverejnený pod licenciou AGPL-3.0: môžete ho čítať, preveriť a celú platformu prevádzkovať sami.",
+		"sections": {
+			"licence": {
+				"heading": "Licencia AGPL-3.0",
+				"body": [
+					"AGPL-3.0 je licencia slobodného softvéru. Kód smie ktokoľvek používať, študovať, upravovať a zdieľať. Kto ponúka upravenú verziu ako online službu, musí svoje úpravy zverejniť pod rovnakou licenciou."
+				]
+			},
+			"can": {
+				"heading": "Čo môžete robiť",
+				"list": [
+					"Pozrieť si, ako vzniká každá stránka a ako sa importujú otvorené údaje.",
+					"Overiť si, ako sa šifrujú údaje pacientov a ako dlho sa uchovávajú.",
+					"Nahlásiť problém alebo navrhnúť zmenu vo verejnom repozitári.",
+					"Prevádzkovať celú platformu na vlastnej infraštruktúre pomocou Dockeru, vrátane importu otvorených údajov."
+				]
+			},
+			"selfHost": {
+				"heading": "Vlastná prevádzka",
+				"body": [
+					"Nasadenie len s adresárom neobsahuje žiadne zdravotné údaje. Objednávky pacientov sú zdravotné údaje: ak objednávanie prevádzkujete pre iných, musíte dodržať pravidlá, ktoré pre zdravotné údaje platia vo vašej krajine."
+				]
+			}
+		},
+		"facts": {
+			"licence": "Licencia",
+			"licenceValue": "GNU Affero General Public License v3.0",
+			"repository": "Repozitár",
+			"data": "Údaje adresára"
+		},
+		"dataValue": "CC BY a CC BY 4.0, pozri stránku s údajmi",
+		"cta": {
+			"heading": "Prečítajte si zdrojový kód",
+			"body": "Repozitár obsahuje kód, dokumentáciu a návod na vlastnú prevádzku.",
+			"link": "Otvoriť repozitár"
+		}
+	},
+	"Listing": {
+		"count": "{count, plural, one {# zariadenie} few {# zariadenia} many {# zariadenia} other {# zariadení}}",
+		"metaTitle": "{count, plural, one {{listing} – {place}: # zariadenie · Apercura} few {{listing} – {place}: # zariadenia · Apercura} many {{listing} – {place}: # zariadenia · Apercura} other {{listing} – {place}: # zariadení · Apercura}}",
+		"metaTitlePage": "{listing} – {place}, strana {page} · Apercura",
+		"metaDescription": "{count, plural, one {# zariadenie v kategórii „{occupation}“ v lokalite {place}: {fees, select, sector {{phone, select, yes {adresa, telefón a ceny} other {adresa a ceny}}} other {{phone, select, yes {adresa a telefón} other {adresa}}}}, z registra eVÚC samosprávneho kraja.} few {# zariadenia v kategórii „{occupation}“ v lokalite {place}: {fees, select, sector {{phone, select, yes {adresy, telefóny a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefóny} other {adresy}}}}, z registra eVÚC samosprávneho kraja.} many {# zariadenia v kategórii „{occupation}“ v lokalite {place}: {fees, select, sector {{phone, select, yes {adresy, telefóny a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefóny} other {adresy}}}}, z registra eVÚC samosprávneho kraja.} other {# zariadení v kategórii „{occupation}“ v lokalite {place}: {fees, select, sector {{phone, select, yes {adresy, telefóny a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefóny} other {adresy}}}}, z registra eVÚC samosprávneho kraja.}}",
+		"title": "{listing} – {place}",
+		"lead": "{count, plural, one {Register eVÚC samosprávneho kraja uvádza v tejto kategórii # zariadenie v lokalite {place}.} few {Register eVÚC samosprávneho kraja uvádza v tejto kategórii # zariadenia v lokalite {place}.} many {Register eVÚC samosprávneho kraja uvádza v tejto kategórii # zariadenia v lokalite {place}.} other {Register eVÚC samosprávneho kraja uvádza v tejto kategórii # zariadení v lokalite {place}.}}",
+		"practitionersHeading": "{count, plural, one {Zariadenie} few {# zariadenia} many {# zariadenia} other {# zariadení}}",
+		"practitionersIntro": "V abecednom poradí. Nikto neplatí za to, aby tu bol uvedený, a nikto nie je zoradený vyššie.",
+		"rowFacts": "Zmluvný vzťah: {sector} · Preukaz poistenca: {carteVitale}",
+		"rowFactsAgreement": "Zmluvy so zdravotnými poisťovňami: {sector} · Preukaz poistenca: {carteVitale}",
+		"columns": {
+			"practitioner": "Zariadenie"
+		},
+		"pagination": {
+			"label": "Stránky zoznamu",
+			"previous": "Predchádzajúca stránka",
+			"next": "Ďalšia stránka",
+			"status": "Strana {page} z {pages}",
+			"page": "<hidden>Strana </hidden>{page}",
+			"jumps": "Prejsť na stranu"
+		},
+		"facts": {
+			"heading": "V číslach",
+			"intro": "Zmluvné vzťahy pochádzajú z adresára zdravotnej poisťovne, pre zariadenia, ktoré sa v ňom podarilo dohľadať.",
+			"introAgreement": "Zmluvy so zdravotnými poisťovňami pochádzajú z adresára zdravotnej poisťovne, pre zariadenia, ktoré sa v ňom podarilo dohľadať.",
+			"sectorUnknown": "Zmluvný vzťah neznámy",
+			"agreementUnknown": "Zmluvy so zdravotnými poisťovňami neznáme",
+			"carteVitaleYes": "Prijímajú preukaz poistenca",
+			"carteVitaleNo": "Neprijímajú preukaz poistenca",
+			"bookingNotOpen": "Zatiaľ nie je k dispozícii",
+			"sources": "Registre eVÚC Banskobystrického a Trnavského samosprávneho kraja, GeoNames"
+		},
+		"communesHeading": "{listing} – obce okresu {place}",
+		"nearbyHeading": "{listing} – okolité obce",
+		"allPlaces": "Zobraziť všetky miesta",
+		"establishmentsHeading": "Nemocnice v lokalite {place}",
+		"establishmentsIntro": "Nemocnice, kliniky a zdravotné strediská, kde pôsobia zariadenia v kategórii „{occupation}“.",
+		"allSpecialties": "Všetky druhy starostlivosti v lokalite {place}",
+		"hubMetaTitle": "{count, plural, one {{listing} na Slovensku: # zariadenie · Apercura} few {{listing} na Slovensku: # zariadenia · Apercura} many {{listing} na Slovensku: # zariadenia · Apercura} other {{listing} na Slovensku: # zariadení · Apercura}}",
+		"hubMetaDescription": "{count, plural, one {# zariadenie v kategórii „{occupation}“ v Banskobystrickom a Trnavskom kraji, podľa okresov: {fees, select, sector {{phone, select, yes {adresa, telefón a ceny} other {adresa a ceny}}} other {{phone, select, yes {adresa a telefón} other {adresa}}}}, z registrov eVÚC.} few {# zariadenia v kategórii „{occupation}“ v Banskobystrickom a Trnavskom kraji, podľa okresov: {fees, select, sector {{phone, select, yes {adresy, telefóny a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefóny} other {adresy}}}}, z registrov eVÚC.} many {# zariadenia v kategórii „{occupation}“ v Banskobystrickom a Trnavskom kraji, podľa okresov: {fees, select, sector {{phone, select, yes {adresy, telefóny a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefóny} other {adresy}}}}, z registrov eVÚC.} other {# zariadení v kategórii „{occupation}“ v Banskobystrickom a Trnavskom kraji, podľa okresov: {fees, select, sector {{phone, select, yes {adresy, telefóny a ceny} other {adresy a ceny}}} other {{phone, select, yes {adresy a telefóny} other {adresy}}}}, z registrov eVÚC.}}",
+		"hubTitle": "{listing} na Slovensku",
+		"hubLead": "{count, plural, one {Registre eVÚC Banskobystrického a Trnavského samosprávneho kraja uvádzajú v tejto kategórii # zariadenie. Ostatných šesť krajov svoje registre zatiaľ otvorene nezverejňuje.} few {Registre eVÚC Banskobystrického a Trnavského samosprávneho kraja uvádzajú v tejto kategórii # zariadenia. Ostatných šesť krajov svoje registre zatiaľ otvorene nezverejňuje.} many {Registre eVÚC Banskobystrického a Trnavského samosprávneho kraja uvádzajú v tejto kategórii # zariadenia. Ostatných šesť krajov svoje registre zatiaľ otvorene nezverejňuje.} other {Registre eVÚC Banskobystrického a Trnavského samosprávneho kraja uvádzajú v tejto kategórii # zariadení. Ostatných šesť krajov svoje registre zatiaľ otvorene nezverejňuje.}}",
+		"departmentsHeading": "{listing} podľa okresov",
+		"departmentsIntro": "Vyberte okres a zobrazte jeho obce a zariadenia.",
+		"browseDirectory": "Prechádzať adresár podľa miesta",
+		"metaTitleShort": "{listing} – {place} · Apercura",
+		"metaDescriptionPage": "{count, plural, one {Strana {page} z {pages}: # zariadenie v kategórii „{occupation}“ v lokalite {place}.} few {Strana {page} z {pages}: # zariadenia v kategórii „{occupation}“ v lokalite {place}.} many {Strana {page} z {pages}: # zariadenia v kategórii „{occupation}“ v lokalite {place}.} other {Strana {page} z {pages}: # zariadení v kategórii „{occupation}“ v lokalite {place}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Strana {page} z {pages}, {first} až {last}: # zariadenie v kategórii „{occupation}“ v lokalite {place}.} few {Strana {page} z {pages}, {first} až {last}: # zariadenia v kategórii „{occupation}“ v lokalite {place}.} many {Strana {page} z {pages}, {first} až {last}: # zariadenia v kategórii „{occupation}“ v lokalite {place}.} other {Strana {page} z {pages}, {first} až {last}: # zariadení v kategórii „{occupation}“ v lokalite {place}.}}",
+		"hubMetaTitleShort": "{listing} na Slovensku · Apercura",
+		"authoritiesHeading": "{listing}: okresy kraja {place}"
+	},
+	"Directory": {
+		"metaTitle": "Adresár zdravotníckych zariadení podľa miesta · Apercura",
+		"metaDescription": "Okresy Banskobystrického a Trnavského kraja so zdravotníckymi zariadeniami z registrov eVÚC. Ostatné kraje zatiaľ nie sú pokryté.",
+		"title": "Adresár podľa miesta",
+		"lead": "{count, plural, one {# zariadenie podľa kraja a okresu.} few {# zariadenia podľa kraja a okresu.} many {# zariadenia podľa kraja a okresu.} other {# zariadení podľa kraja a okresu.}}",
+		"otherRegion": "Ostatné",
+		"emptyTitle": "Adresár zatiaľ nie je naimportovaný",
+		"emptyBody": "Registre eVÚC zatiaľ neboli na tomto serveri načítané. Vráťte sa po ďalšom importe.",
+		"placeMetaTitle": "Ambulancie, zubári a lekárne – {place} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# zdravotnícke zariadenie v lokalite {place}, podľa druhu starostlivosti, z registra eVÚC samosprávneho kraja.} few {# zdravotnícke zariadenia v lokalite {place}, podľa druhu starostlivosti, z registra eVÚC samosprávneho kraja.} many {# zdravotníckeho zariadenia v lokalite {place}, podľa druhu starostlivosti, z registra eVÚC samosprávneho kraja.} other {# zdravotníckych zariadení v lokalite {place}, podľa druhu starostlivosti, z registra eVÚC samosprávneho kraja.}}",
+		"placeTitle": "Zdravotnícke zariadenia – {place}",
+		"placeLead": "{count, plural, one {# zariadenie v lokalite {place}.} few {# zariadenia v lokalite {place}.} many {# zariadenia v lokalite {place}.} other {# zariadení v lokalite {place}.}}",
+		"specialtiesHeading": "Podľa druhu starostlivosti",
+		"communesHeading": "Obce okresu {place}",
+		"arrondissementsHeading": "Podľa mestskej časti",
+		"establishmentsHeading": "Nemocnice v lokalite {place}",
+		"placeMetaTitleShort": "Zariadenia – {place} · Apercura",
+		"authoritiesHeading": "Okresy kraja {place}",
+		"regionLink": "Všetko v kraji {place}"
+	},
+	"Establishment": {
+		"metaTitle": "{name} · Apercura",
+		"metaTitlePlace": "{name}, {place} · Apercura",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {adresa, ústredňa a} other {adresa a}} # lekár, ktorý tu pôsobí, podľa registra.} few {{name}: {phone, select, yes {adresa, ústredňa a} other {adresa a}} # lekári, ktorí tu pôsobia, podľa registra.} many {{name}: {phone, select, yes {adresa, ústredňa a} other {adresa a}} # lekára, ktorí tu pôsobia, podľa registra.} other {{name}: {phone, select, yes {adresa, ústredňa a} other {adresa a}} # lekárov, ktorí tu pôsobia, podľa registra.}}",
+		"directory": "Adresár",
+		"folio": "FINESS {finess}",
+		"lead": "{count, plural, one {{kind}. Register uvádza # lekára, ktorý tu pôsobí.} few {{kind}. Register uvádza # lekárov, ktorí tu pôsobia.} many {{kind}. Register uvádza # lekára, ktorí tu pôsobia.} other {{kind}. Register uvádza # lekárov, ktorí tu pôsobia.}}",
+		"addressHeading": "Adresa",
+		"finess": "Číslo FINESS",
+		"action": {
+			"call": "Na vyšetrenie sa objednáte prostredníctvom zariadenia. Zavolajte na ústredňu a požiadajte o oddelenie, ktoré potrebujete.",
+			"noPhone": "Pre toto zariadenie nie je zverejnený telefón.",
+			"noPhoneHint": "Kontakt nájdete na jeho vlastnom webe."
+		},
+		"practitionersHeading": "{count, plural, one {Lekár, ktorý tu pôsobí} few {# lekári, ktorí tu pôsobia} many {# lekára, ktorí tu pôsobia} other {# lekárov, ktorí tu pôsobia}}",
+		"practitionersIntro": "Podľa odboru, v abecednom poradí.",
+		"otherProfessions": "Ďalšie profesie",
+		"source": "Annuaire Santé (ANS) a FINESS+"
+	},
+	"SearchForm": {
+		"specialties": "Druhy zariadení",
+		"establishments": "Nemocnice a kliniky",
+		"popularSpecialties": "Najčastejšie druhy",
+		"practitioners": "Zariadenia",
+		"places": "Miesta",
+		"department": "Okres",
+		"region": "Kraj",
+		"nearMe": "V mojom okolí",
+		"locating": "Zisťujeme vašu polohu…",
+		"geoDenied": "Zisťovanie polohy je pre tento web vypnuté. Napíšte radšej názov obce alebo PSČ.",
+		"geoUnavailable": "Vašu polohu sa nepodarilo zistiť. Napíšte radšej názov obce alebo PSČ.",
+		"searching": "Hľadáme…",
+		"noSuggestion": "Žiadny návrh. Všetky výsledky uvidíte po stlačení tlačidla Hľadať."
+	},
+	"OgImage": {
+		"runningHead": "Otvorený adresár zdravotníckych zariadení",
+		"titles": {
+			"medecin": "Každá ambulancia už má svoju stránku.",
+			"chirurgien-dentiste": "Každá zubná ambulancia už má svoju stránku.",
+			"sage-femme": "Každá gynekologická ambulancia už má svoju stránku.",
+			"infirmier": "Každá agentúra domácej ošetrovateľskej starostlivosti už má svoju stránku.",
+			"annuaire": "Zdravotnícke zariadenia podľa druhu a podľa miesta."
+		},
+		"footer": "Zadarmo · Otvorený kód · Bez hodnotení a reklamy",
+		"practitioner": {
+			"folio": "Číslo {rpps}"
+		}
+	},
+	"taxonomy": {
+		"profession": {
+			"poliklinika": "Poliklinika",
+			"vseobecna-ambulancia-pre-dospelych": "Všeobecná ambulancia pre dospelých",
+			"vseobecna-ambulancia-pre-deti-a-dorast": "Všeobecná ambulancia pre deti a dorast",
+			"gynekologicko-porodnicka-ambulancia": "Gynekologicko-pôrodnícka ambulancia",
+			"ambulancia-zubneho-lekarstva": "Ambulancia zubného lekárstva",
+			"ambulancia-celustnej-ortopedie": "Ambulancia čeľustnej ortopédie",
+			"ambulancia-dentalnej-hygieny": "Ambulancia dentálnej hygieny",
+			"ambulancia-vnutorneho-lekarstva": "Ambulancia vnútorného lekárstva",
+			"oftalmologicka-ambulancia": "Oftalmologická ambulancia",
+			"chirurgicka-ambulancia": "Chirurgická ambulancia",
+			"ambulancia-fyziatrie-balneologie-a-liecebnej-rehabilitacie": "Ambulancia fyziatrie, balneológie a liečebnej rehabilitácie",
+			"neurologicka-ambulancia": "Neurologická ambulancia",
+			"psychiatricka-ambulancia": "Psychiatrická ambulancia",
+			"ambulancia-klinickej-psychologie": "Ambulancia klinickej psychológie",
+			"ortopedicka-ambulancia": "Ortopedická ambulancia",
+			"dermatovenerologicka-ambulancia": "Dermatovenerologická ambulancia",
+			"kardiologicka-ambulancia": "Kardiologická ambulancia",
+			"otorinolaryngologicka-ambulancia": "Otorinolaryngologická ambulancia",
+			"specializovana-ambulancia": "Špecializovaná ambulancia",
+			"ambulancia-pohotovostnej-sluzby": "Ambulancia pohotovostnej služby",
+			"zubna-pohotovost": "Zubná pohotovosť",
+			"zariadenie-spolocnych-vysetrovacich-a-liecebnych-zloziek": "Zariadenie spoločných vyšetrovacích a liečebných zložiek",
+			"zariadenie-jednodnovej-zdravotnej-starostlivosti": "Zariadenie jednodňovej zdravotnej starostlivosti",
+			"stacionar": "Stacionár",
+			"nemocnica": "Nemocnica",
+			"agentura-domacej-osetrovatelskej-starostlivosti": "Agentúra domácej ošetrovateľskej starostlivosti",
+			"dom-osetrovatelskej-starostlivosti": "Dom ošetrovateľskej starostlivosti",
+			"hospic": "Hospic",
+			"kupelne-zariadenie": "Kúpeľné zariadenie",
+			"verejna-lekaren": "Verejná lekáreň",
+			"pobocka-verejnej-lekarne": "Pobočka verejnej lekárne",
+			"nemocnicna-lekaren": "Nemocničná lekáreň s výdajom verejnosti",
+			"vydajna-zdravotnickych-pomocok": "Výdajňa zdravotníckych pomôcok"
+		},
+		"listing": {
+			"vseobecni-lekari-pre-dospelych": "Všeobecní lekári pre dospelých",
+			"vseobecni-lekari-pre-deti-a-dorast": "Všeobecní lekári pre deti a dorast",
+			"gynekologicke-ambulancie": "Gynekologické ambulancie",
+			"zubne-ambulancie": "Zubné ambulancie",
+			"interne-ambulancie": "Interné ambulancie",
+			"ocne-ambulancie": "Očné ambulancie",
+			"chirurgicke-ambulancie": "Chirurgické ambulancie",
+			"fyziatria-a-rehabilitacia": "Fyziatria a rehabilitácia",
+			"neurologicke-ambulancie": "Neurologické ambulancie",
+			"psychiatricke-ambulancie": "Psychiatrické ambulancie",
+			"klinicki-psychologovia": "Ambulancie klinickej psychológie",
+			"ortopedicke-ambulancie": "Ortopedické ambulancie",
+			"kozne-ambulancie": "Kožné ambulancie",
+			"kardiologicke-ambulancie": "Kardiologické ambulancie",
+			"orl-ambulancie": "ORL ambulancie",
+			"ine-specializovane-ambulancie": "Iné špecializované ambulancie",
+			"pohotovostne-sluzby": "Pohotovostné služby",
+			"laboratoria-a-zobrazovacie-vysetrenia": "Laboratóriá a zobrazovacie vyšetrenia",
+			"jednodnova-zdravotna-starostlivost": "Jednodňová zdravotná starostlivosť",
+			"stacionare": "Stacionáre",
+			"nemocnice": "Nemocnice",
+			"polikliniky": "Polikliniky",
+			"domaca-osetrovatelska-starostlivost": "Domáca ošetrovateľská starostlivosť",
+			"osetrovatelske-domy-a-hospice": "Domy ošetrovateľskej starostlivosti a hospice",
+			"kupele": "Kúpele",
+			"lekarne": "Lekárne",
+			"vydajne-zdravotnickych-pomocok": "Výdajne zdravotníckych pomôcok"
+		},
+		"practiceKind": {
+			"office": "Zdravotnícke zariadenie",
+			"health_center": "Zdravotné stredisko",
+			"hospital": "Nemocnica alebo klinika",
+			"locum": "Zastupovanie",
+			"non_clinical": "Neklinická činnosť"
+		}
+	},
+	"booking": {
+		"panel": {
+			"code": {
+				"sendsLeft": "{count, plural, one {Môžete si vyžiadať ešte # kód.} few {Môžete si vyžiadať ešte # kódy.} many {Môžete si vyžiadať ešte # kódu.} other {Môžete si vyžiadať ešte # kódov.}}",
+				"invalid": "{count, plural, one {Tento kód nie je správny. Zostáva # pokus.} few {Tento kód nie je správny. Zostávajú # pokusy.} many {Tento kód nie je správny. Zostáva # pokusu.} other {Tento kód nie je správny. Zostáva # pokusov.}}"
+			}
+		},
+		"manage": {
+			"cutoffPassed": "{hours, plural, one {Online zmeny sa uzatvárajú # hodinu pred návštevou. Ak ju chcete teraz zrušiť alebo presunúť, zavolajte do zariadenia.} few {Online zmeny sa uzatvárajú # hodiny pred návštevou. Ak ju chcete teraz zrušiť alebo presunúť, zavolajte do zariadenia.} many {Online zmeny sa uzatvárajú # hodiny pred návštevou. Ak ju chcete teraz zrušiť alebo presunúť, zavolajte do zariadenia.} other {Online zmeny sa uzatvárajú # hodín pred návštevou. Ak ju chcete teraz zrušiť alebo presunúť, zavolajte do zariadenia.}}"
+		}
+	},
+	"auth": {
+		"runningHead": "Sekcia pre poskytovateľov",
+		"metadata": {
+			"signIn": "Prihlásenie · Apercura",
+			"signUp": "Vytvorenie účtu · Apercura",
+			"verifyEmail": "Potvrdenie e-mailu · Apercura",
+			"challenge": "Potvrďte, že ste to vy · Apercura",
+			"security": "Zabezpečenie · Apercura",
+			"home": "Vaša sekcia · Apercura"
+		},
+		"common": {
+			"email": "E-mailová adresa",
+			"password": "Heslo",
+			"pending": "Čakajte, prosím",
+			"loading": "Načítava sa",
+			"signOut": "Odhlásiť sa",
+			"signingOut": "Odhlasovanie",
+			"totpCode": "Šesťmiestny kód z overovacej aplikácie"
+		},
+		"errors": {
+			"generic": "Niečo sa pokazilo. Skúste to, prosím, o chvíľu znova.",
+			"tooManyRequests": "Príliš veľa pokusov. Počkajte minútu a skúste to znova.",
+			"invalidCredentials": "E-mailová adresa a heslo si nezodpovedajú.",
+			"emailNotVerified": "Najprv potvrďte svoju e-mailovú adresu: práve sme vám poslali nový odkaz.",
+			"invalidCode": "Tento kód nie je platný. Skontrolujte ho a skúste to znova.",
+			"locked": "Príliš veľa nesprávnych kódov. Počkajte 15 minút a prihláste sa znova.",
+			"passwordTooShort": "Heslo je príliš krátke: použite aspoň 12 znakov.",
+			"passwordTooLong": "Heslo je príliš dlhé: použite najviac 128 znakov.",
+			"userExists": "Túto e-mailovú adresu už používa iný účet. Prihláste sa.",
+			"invalidPassword": "Heslo nie je správne.",
+			"mfaRequired": "Najprv potvrďte svoju totožnosť druhým faktorom.",
+			"lastFactor": "Skôr ako tento druhý faktor odstránite, pridajte iný: váš účet musí mať vždy aspoň jeden.",
+			"passkeyFailed": "Prístupový kľúč sa nepodarilo použiť. Skúste to znova, alebo použite heslo a kód.",
+			"accountFrozen": "Tento účet je po námietke k stránke zablokovaný. Napíšte nám a obnovíme ho po novom overení totožnosti."
+		},
+		"signIn": {
+			"title": "Prihlásenie",
+			"lead": "Vaša sekcia pre poskytovateľov: stránka, diár, tím.",
+			"asideFactor": "Každý účet s prístupom k objednávkam potrebuje druhý faktor: kód z overovacej aplikácie alebo prístupový kľúč.",
+			"asidePasskey": "Prístupový kľúč je uložený vo vašom telefóne alebo počítači a odomyká sa odtlačkom prsta, tvárou alebo PIN-om.",
+			"passwordHeading": "Heslom",
+			"submit": "Prihlásiť sa",
+			"passkeyHeading": "Prístupovým kľúčom",
+			"passkeyHint": "Bez hesla: vaše zariadenie potvrdí, že ste to vy.",
+			"passkey": "Prihlásiť sa prístupovým kľúčom",
+			"noAccount": "Ešte nemáte účet?",
+			"signUpLink": "Vytvoriť účet",
+			"totpHeading": "Zadajte kód",
+			"backupHeading": "Zadajte záložný kód",
+			"totpLead": "Otvorte overovaciu aplikáciu a zadajte šesťmiestny kód zobrazený pre Apercuru.",
+			"backupLead": "Každý záložný kód možno použiť raz. Dostali ste ich pri nastavení overovacej aplikácie.",
+			"backupCode": "Záložný kód",
+			"verify": "Potvrdiť",
+			"useBackupCode": "Použiť radšej záložný kód",
+			"useTotp": "Použiť radšej overovaciu aplikáciu",
+			"pscHeading": "Cez Pro Santé Connect",
+			"pscHint": "Keď ho prepojíte so svojím účtom v rámci prevzatia stránky, aplikácia e-CPS alebo karta CPS vás prihlási bez ďalšieho kódu.",
+			"psc": "Prihlásiť sa cez Pro Santé Connect",
+			"pscFailed": "Prihlásenie cez Pro Santé Connect sa nepodarilo. Najprv ho prepojte so svojím účtom v rámci prevzatia stránky, alebo sa prihláste heslom."
+		},
+		"signUp": {
+			"title": "Vytvorenie účtu",
+			"lead": "Zadarmo pre poskytovateľov a ich spolupracovníkov.",
+			"asideSteps": "Tri kroky: vytvorte účet, potvrďte e-mailovú adresu a nastavte druhý faktor.",
+			"asideFree": "Vytvorenie účtu nemení žiadnu verejnú stránku. Prevzatie stránky nasleduje potom.",
+			"name": "Meno a priezvisko",
+			"emailHint": "Na túto adresu pošleme odkaz na potvrdenie.",
+			"passwordHint": "Aspoň {min} znakov. Dlhá veta sa dobre pamätá.",
+			"submit": "Vytvoriť účet",
+			"haveAccount": "Už máte účet?",
+			"signInLink": "Prihlásiť sa",
+			"sentHeading": "Skontrolujte svoju schránku",
+			"sentTitle": "Na adresu {email} sme poslali odkaz na potvrdenie.",
+			"sentBody": "Otvorte e-mail a do hodiny kliknite na odkaz. Potom sa prihláste a nastavte druhý faktor.",
+			"sentHint": "Po niekoľkých minútach stále nič? Pozrite sa do spamu, alebo sa prihláste: pošleme vám nový odkaz."
+		},
+		"verifyEmail": {
+			"title": "Potvrdenie e-mailu",
+			"successTitle": "Vaša e-mailová adresa je potvrdená.",
+			"successBody": "Prihláste sa heslom a nastavte druhý faktor.",
+			"errorTitle": "Tento odkaz už nefunguje.",
+			"errorBody": "Možno vypršal, alebo už bol použitý. Prihláste sa: pošleme vám nový odkaz.",
+			"signIn": "Prihlásiť sa"
+		},
+		"challenge": {
+			"title": "Potvrďte, že ste to vy",
+			"lead": "Váš účet má druhý faktor: použite ho na otvorenie svojej sekcie.",
+			"aside": "Samotné heslo na prístup k objednávkam nestačí.",
+			"passkeyHeading": "Prístupovým kľúčom",
+			"passkeyLead": "Zariadenie vás požiada o odtlačok prsta, tvár alebo PIN.",
+			"passkey": "Použiť prístupový kľúč",
+			"totpHeading": "Overovacou aplikáciou",
+			"otherHeading": "Nie ste to vy, alebo nemáte prístup k svojmu faktoru?",
+			"otherLead": "Odhláste sa. Obnovenie účtu znamená nové overenie totožnosti."
+		},
+		"security": {
+			"title": "Zabezpečenie",
+			"lead": "Ako sa prihlasujete a kde ste prihlásení.",
+			"enrolLead": "Posledný krok pred vstupom do sekcie: nastavte druhý faktor.",
+			"enrolTitle": "Na pokračovanie zvoľte druhý faktor",
+			"enrolBody": "Apercura ho vyžaduje pri každom účte s prístupom k objednávkam. Funguje overovacia aplikácia aj prístupový kľúč; druhú možnosť môžete pridať neskôr.",
+			"continue": "Pokračovať do sekcie",
+			"actions": "Akcie",
+			"totp": {
+				"heading": "Overovacia aplikácia",
+				"lead": "Aplikácia v telefóne (napríklad FreeOTP, Aegis alebo Google Authenticator) každých 30 sekúnd zobrazí nový šesťmiestny kód.",
+				"enabledTitle": "Overovacia aplikácia je nastavená.",
+				"enabledBody": "Pri každom prihlásení heslom budete požiadaní o kód.",
+				"scanHeading": "1. Naskenujte QR kód",
+				"scanLead": "V overovacej aplikácii pridajte účet a naskenujte tento kód. Ak ho naskenovať nemôžete, zadajte kľúč ručne.",
+				"qrLabel": "QR kód na pridanie Apercury do overovacej aplikácie",
+				"manualKey": "Kľúč na nastavenie",
+				"codesHeading": "2. Uschovajte si záložné kódy",
+				"codesLead": "Ak stratíte telefón, každý z týchto kódov vám umožní jedno prihlásenie. Vytlačte si ich alebo ich uložte do správcu hesiel; zobrazujú sa len teraz.",
+				"confirmHeading": "3. Zadajte kód zobrazený v aplikácii",
+				"confirm": "Zapnúť",
+				"password": "Vaše heslo",
+				"passwordHint": "Pred zmenou spôsobu prihlásenia sa naň opýtame znova.",
+				"start": "Nastaviť aplikáciu"
+			},
+			"passkeys": {
+				"heading": "Prístupové kľúče",
+				"lead": "Prístupový kľúč zostáva vo vašom telefóne, počítači alebo bezpečnostnom kľúči a odomyká sa odtlačkom prsta, tvárou alebo PIN-om. Nič sa nepíše, nič sa nedá ukradnúť.",
+				"addedTitle": "Prístupový kľúč je pridaný.",
+				"name": "Názov",
+				"added": "Pridané",
+				"unnamed": "Prístupový kľúč",
+				"removeNamed": "Odstrániť {name}",
+				"remove": "Odstrániť",
+				"none": "Zatiaľ žiadny prístupový kľúč.",
+				"nameLabel": "Názov nového prístupového kľúča (nepovinné)",
+				"nameHint": "Napríklad: počítač v ambulancii.",
+				"add": "Pridať prístupový kľúč"
+			},
+			"sessions": {
+				"heading": "Kde ste prihlásení",
+				"lead": "Relácia skončí po 12 hodinách nečinnosti. Odhláste každú reláciu, ktorú nepoznáte.",
+				"device": "Zariadenie",
+				"lastActive": "Naposledy aktívne",
+				"unknownDevice": "Neznáme zariadenie",
+				"current": "Táto relácia",
+				"revoke": "Odhlásiť",
+				"everywhereHint": "Stratili ste zariadenie alebo ste niekomu prezradili heslo? Odhláste všetky relácie vrátane tejto.",
+				"everywhere": "Odhlásiť sa všade"
+			},
+			"data": {
+				"heading": "Vaše údaje",
+				"lead": "Kópia všetkého, čo o vašom účte uchovávame, a jeho vymazanie.",
+				"exportHeading": "Stiahnuť svoje údaje",
+				"exportBody": "Súbor JSON s vaším účtom, spôsobmi prihlásenia (nikdy ich tajné kľúče), reláciami, pracoviskami, žiadosťami o prevzatie a obsahom stránky.",
+				"export": "Stiahnuť moje údaje",
+				"deleteHeading": "Vymazať účet",
+				"deleteBody": "Váš účet, relácie, žiadosti a doklady sa vymažú. Vaša stránka sa vráti k údajom z registra: neprevzatá, bez vášho obsahu a fotografie.",
+				"closeEffect": "Zrušením pracoviska sa zrušia jeho nadchádzajúce objednávky (pacienti dostanú e-mail), zneplatnia sa odkazy na jeho kalendár a údaje jeho pacientov sa do jedného dňa vymažú. Záznam o prístupoch sa uchováva jeden rok.",
+				"practiceChoice": "Čo sa stane s pracoviskom {name}?",
+				"close": "Zrušiť pracovisko: jeho členovia stratia prístup",
+				"transfer": "Odovzdať ho používateľovi {name} ({email})",
+				"practiceAlone": "Pracovisko {name} sa zruší spolu s vaším účtom (ste jeho jediným členom).",
+				"confirmEmail": "Na potvrdenie napíšte svoju e-mailovú adresu",
+				"confirmEmailHint": "Vymazanie nemožno vrátiť.",
+				"mismatch": "Toto nie je e-mailová adresa vášho účtu.",
+				"hasTeam": "Pri každom pracovisku s tímom zvoľte, čo sa s ním stane.",
+				"lastAdmin": "Ste posledný administrátor platformy: najprv vymenujte iného.",
+				"failed": "Účet sa nepodarilo vymazať. Skúste to o chvíľu znova.",
+				"delete": "Vymazať môj účet"
+			}
+		},
+		"app": {
+			"title": "Vaša sekcia",
+			"lead": "Prihlásení ako {email}.",
+			"homeLink": "Apercura, úvodná stránka",
+			"nav": {
+				"label": "Sekcia pre poskytovateľov",
+				"home": "Vaša sekcia",
+				"security": "Zabezpečenie",
+				"page": "Vaša stránka",
+				"adminClaims": "Žiadosti o prevzatie",
+				"adminReports": "Hlásenia",
+				"today": "Dnes",
+				"agenda": "Diár",
+				"team": "Tím",
+				"menu": "Ponuka",
+				"stats": "Štatistiky",
+				"share": "Zdieľanie",
+				"adminContacts": "Žiadosti o kontakt",
+				"adminSection": "Správa"
+			},
+			"practicesHeading": "Vaše pracoviská",
+			"columns": {
+				"practice": "Pracovisko",
+				"role": "Vaša rola",
+				"page": "Stránka",
+				"status": "Stav",
+				"next": "Ďalší krok"
+			},
+			"emptyTitle": "Zatiaľ žiadne pracovisko",
+			"emptyBody": "Vaše pracovisko sa tu zobrazí, keď prevezmete svoju stránku a prevzatie bude overené.",
+			"emptyAction": "Nájsť moju stránku",
+			"securityHeading": "Zabezpečenie účtu",
+			"securityBody": "Váš účet chráni druhý faktor. Spravujte overovaciu aplikáciu, prístupové kľúče a relácie.",
+			"securityLink": "Nastavenia zabezpečenia",
+			"claimsHeading": "Vaša stránka a žiadosti o prevzatie",
+			"editPage": "Upraviť stránku",
+			"openClaim": "Otvoriť žiadosť",
+			"adminRunningHead": "Administrácia",
+			"agendaHeading": "Diár",
+			"agendaBody": "Váš deň, týždeň, žiadosti na vybavenie a nastavenia objednávania.",
+			"agendaLink": "Otvoriť dnešný diár",
+			"invitationsHeading": "Pozvánky",
+			"invitationBody": "Pracovisko {practice} vás pozýva do svojho tímu.",
+			"invitationLink": "Odpovedať na pozvánku",
+			"pageHeading": "Vaša stránka",
+			"pageSummary": "{views, plural, =0 {Žiadne zobrazenie} one {# zobrazenie} few {# zobrazenia} many {# zobrazenia} other {# zobrazení}} za posledných 30 dní; stránka je vyplnená na {score} %.",
+			"statsLink": "Zobraziť štatistiky a čo chýba",
+			"shareLink": "Zdieľať stránku: odkaz, QR kód, plagát"
+		},
+		"roles": {
+			"owner": "Vlastník",
+			"practitioner": "Zdravotník",
+			"assistant": "Asistent"
+		},
+		"email": {
+			"wordmark": "Apercura",
+			"runningHead": "Sekcia pre poskytovateľov",
+			"footer": "Apercura: otvorený adresár zdravotníckych zariadení. Zadarmo a s otvoreným kódom.",
+			"verify": {
+				"subject": "Potvrďte svoju e-mailovú adresu",
+				"preview": "Potvrďte svoju e-mailovú adresu a dokončite vytvorenie účtu v Apercure.",
+				"title": "Potvrďte svoju e-mailovú adresu",
+				"greeting": "Dobrý deň, {name},",
+				"body": "práve ste si vytvorili účet v Apercure. Na pokračovanie potvrďte, že táto adresa patrí vám.",
+				"action": "Potvrdiť adresu",
+				"fallback": "Ak tlačidlo nefunguje, skopírujte tento odkaz do prehliadača:",
+				"expiry": "Odkaz platí jednu hodinu.",
+				"ignore": "Tento účet ste nevytvorili? E-mail ignorujte: nič sa nestane."
+			}
+		}
+	},
+	"emails": {
+		"fallback": "Ak tlačidlo nefunguje, skopírujte tento odkaz do prehliadača:",
+		"claimRegistryLink": {
+			"subject": "Potvrďte prevzatie stránky zariadenia",
+			"title": "Je to zariadenie: {practitioner}?",
+			"body": [
+				"Niekto požiadal o správu stránky v Apercure: {practitioner}. Tento e-mail sme poslali na adresu, ktorú register uvádza pri tomto zariadení.",
+				"Ak žiadosť pochádza od poskytovateľa ({practitioner}), otvorte odkaz a potvrďte ju. Stránka tým bude overená."
+			],
+			"action": "Potvrdiť prevzatie",
+			"notes": [
+				"Odkaz platí 24 hodín.",
+				"Nič také ste nečakali? Tento e-mail ignorujte: nič sa nezmení a stránka zostane, ako je."
+			]
+		},
+		"claimReceived": {
+			"subject": "Vaša žiadosť o prevzatie sa posudzuje",
+			"title": "Vaša žiadosť o prevzatie sa posudzuje",
+			"body": [
+				"Dobrý deň, {name},",
+				"prijali sme vašu žiadosť aj doklady. Člen tímu Apercury ich posúdi a napíše vám e-mail.",
+				"Žiadosti vybavujeme do 48 hodín v pracovné dni."
+			]
+		},
+		"claimVerified": {
+			"subject": "Vaša stránka je overená",
+			"title": "Vaša stránka je overená",
+			"body": [
+				"Dobrý deň, {name},",
+				"vaša stránka teraz nesie označenie overenej stránky. Skontrolujte prevzaté údaje, doplňte ordinačné hodiny a ďalšie informácie a stránku zverejnite."
+			],
+			"action": "Doplniť stránku"
+		},
+		"claimRejected": {
+			"subject": "Vaša žiadosť o prevzatie nebola prijatá",
+			"title": "Vaša žiadosť o prevzatie nebola prijatá",
+			"body": [
+				"Dobrý deň, {name},",
+				"vašu žiadosť sa nepodarilo overiť. Dôvod uvedený posudzovateľom: {reason}",
+				"Vo svojej sekcii môžete podať novú žiadosť s čitateľným dokladom, že za zariadenie konáte."
+			]
+		},
+		"claimSuperseded": {
+			"subject": "Váš prístup k stránke bol odobratý",
+			"title": "Váš prístup k stránke bol odobratý",
+			"body": [
+				"Dobrý deň, {name},",
+				"iný účet preukázal, že patrí poskytovateľovi stránky, ktorú spravoval váš účet. Váš účet je zablokovaný a jeho prístup k zariadeniu bol odobratý.",
+				"Ak ste poskytovateľom vy, napíšte nám: účet možno obnoviť len po novom overení totožnosti."
+			]
+		},
+		"removalReceived": {
+			"subject": "Vašu žiadosť o odstránenie sme prijali",
+			"title": "Vašu žiadosť o odstránenie sme prijali",
+			"body": [
+				"Stránka je od tejto chvíle skrytá: nezobrazuje sa, nie je indexovaná ani uvedená v zoznamoch.",
+				"Žiadosť preveríme a odpovieme najneskôr do jedného mesiaca. Po jej potvrdení stránku vymažeme; vymazaná stránka sa s ďalším importom registra nevráti."
+			]
+		},
+		"removalConfirmed": {
+			"subject": "Stránka bola vymazaná",
+			"title": "Stránka bola vymazaná",
+			"body": [
+				"Stránka, o ktorej odstránenie ste požiadali, bola z Apercury vymazaná. S ďalším importom registra sa nevráti."
+			]
+		},
+		"removalRejected": {
+			"subject": "Vaša žiadosť o odstránenie nebola prijatá",
+			"title": "Vaša žiadosť o odstránenie nebola prijatá",
+			"body": [
+				"Vašu žiadosť o odstránenie sa nepodarilo potvrdiť, a preto sa stránka znova zobrazuje. Dôvod: {reason}",
+				"Ak ste poskytovateľom uvedeným na stránke, môžete ju tiež prevziať a odstrániť sami vo svojej sekcii."
+			]
+		},
+		"teamInvitation": {
+			"subject": "{inviter} vás pozýva do tímu {practice}",
+			"title": "Pripojte sa k tímu {practice}",
+			"body": [
+				"Dobrý deň,",
+				"{inviter} vás pozýva do tímu {practice} v Apercure, v role: {role}.",
+				"Ak sa chcete pripojiť, prihláste sa alebo si vytvorte účet s touto e-mailovou adresou a nastavte druhý faktor (overovaciu aplikáciu alebo prístupový kľúč): chráni údaje pacientov, ktoré uvidíte."
+			],
+			"action": "Pripojiť sa k tímu",
+			"notes": [
+				"Pozvánka platí 48 hodín.",
+				"Nečakali ste ju? Tento e-mail ignorujte: bez vás sa nič nestane."
+			]
+		},
+		"contactReceived": {
+			"subject": "Vašu žiadosť sme prijali",
+			"title": "Vašu žiadosť sme prijali",
+			"body": [
+				"Dobrý deň,",
+				"prijali sme vašu žiadosť týkajúcu sa stránky v adresári Apercura. Člen tímu sa vám ozve, overí vašu totožnosť a pomôže vám stránku prevziať.",
+				"Ak ste túto žiadosť neposlali, tento e-mail ignorujte: žiadna stránka ani účet sa nezmenili."
+			]
+		},
+		"adminClaims": {
+			"subject": "{count, plural, one {# žiadosť o prevzatie na kontrolu} few {# žiadosti o prevzatie na kontrolu} many {# žiadosti o prevzatie na kontrolu} other {# žiadostí o prevzatie na kontrolu}}",
+			"title": "{count, plural, one {Na rozhodnutie čaká jedna žiadosť o prevzatie} few {Na rozhodnutie čakajú # žiadosti o prevzatie} many {Na rozhodnutie čaká # žiadosti o prevzatie} other {Na rozhodnutie čaká # žiadostí o prevzatie}}",
+			"body": [
+				"{count, plural, one {Od posledného upozornenia bola na kontrolu odoslaná jedna žiadosť} few {Od posledného upozornenia boli na kontrolu odoslané # žiadosti} many {Od posledného upozornenia bolo na kontrolu odoslaných # žiadosti} other {Od posledného upozornenia bolo na kontrolu odoslaných # žiadostí}}.",
+				"Podrobnosti nájdete vo fronte sekcie pre poskytovateľov, za vaším druhým faktorom."
+			],
+			"action": "Otvoriť žiadosti"
+		},
+		"adminContactRequests": {
+			"subject": "{count, plural, one {# žiadosť „Som poskytovateľom tohto zariadenia“} few {# žiadosti „Som poskytovateľom tohto zariadenia“} many {# žiadosti „Som poskytovateľom tohto zariadenia“} other {# žiadostí „Som poskytovateľom tohto zariadenia“}}",
+			"title": "{count, plural, one {Na odpoveď čaká jedna žiadosť o kontakt} few {Na odpoveď čakajú # žiadosti o kontakt} many {Na odpoveď čaká # žiadosti o kontakt} other {Na odpoveď čaká # žiadostí o kontakt}}",
+			"body": [
+				"{count, plural, one {Od posledného upozornenia žiada o kontakt jeden poskytovateľ, ktorý nemôže prevziať svoju stránku} few {Od posledného upozornenia žiadajú o kontakt # poskytovatelia, ktorí nemôžu prevziať svoju stránku} many {Od posledného upozornenia žiada o kontakt # poskytovateľa, ktorí nemôžu prevziať svoju stránku} other {Od posledného upozornenia žiada o kontakt # poskytovateľov, ktorí nemôžu prevziať svoju stránku}}.",
+				"Ich zašifrované údaje si prečítate vo fronte sekcie pre poskytovateľov."
+			],
+			"action": "Otvoriť žiadosti"
+		}
+	},
+	"Profile": {
+		"presentationHeading": "Predstavenie",
+		"practicalHeading": "Praktické informácie",
+		"fields": {
+			"languages": "Jazyky",
+			"accessibility": "Prístup",
+			"website": "Web",
+			"fees": "Ceny",
+			"paymentMethods": "Spôsoby platby"
+		},
+		"accessibility": {
+			"stepFree": "Bezbariérový prístup",
+			"lift": "Výťah",
+			"parking": "Parkovanie neďaleko"
+		},
+		"languages": {
+			"fr": "francúzština",
+			"en": "angličtina",
+			"es": "španielčina",
+			"de": "nemčina",
+			"it": "taliančina",
+			"pt": "portugalčina",
+			"ar": "arabčina",
+			"zh": "čínština",
+			"ru": "ruština",
+			"tr": "turečtina",
+			"ro": "rumunčina",
+			"pl": "poľština",
+			"nl": "holandčina",
+			"vi": "vietnamčina",
+			"fa": "perzština",
+			"he": "hebrejčina",
+			"uk": "ukrajinčina",
+			"lsf": "francúzsky posunkový jazyk"
+		},
+		"paymentMethods": {
+			"card": "Platobná karta",
+			"cash": "Hotovosť",
+			"cheque": "Šek",
+			"transfer": "Bankový prevod"
+		},
+		"fees": {
+			"range": "{min} až {max}",
+			"fromOwner": "Ceny uvádza poskytovateľ."
+		}
+	},
+	"Claim": {
+		"metadata": {
+			"start": "Prevzatie stránky · Apercura",
+			"claim": "Vaša žiadosť o prevzatie · Apercura",
+			"emailLink": "Potvrdenie žiadosti o prevzatie · Apercura"
+		},
+		"pending": "Čakajte, prosím",
+		"errors": {
+			"generic": "Niečo sa pokazilo. Skúste to, prosím, o chvíľu znova.",
+			"TOO_MANY": "Na dnes je žiadostí príliš veľa. Skúste to zajtra.",
+			"ALREADY_OWNER": "Táto stránka už je vaša.",
+			"FROZEN": "Tento účet je zablokovaný a nemôže prevziať stránku.",
+			"NOT_FOUND": "Žiadna stránka nemá toto číslo.",
+			"INVALID_RPPS": "Toto číslo nie je platné: zadajte kľúč zariadenia z adresy jeho stránky (napríklad sk:bl14019), koniec adresy stránky alebo celú adresu.",
+			"NOT_OPEN": "Táto žiadosť je uzavretá: už ju nemožno meniť.",
+			"METHOD_UNAVAILABLE": "Tento spôsob overenia nie je pre túto stránku k dispozícii.",
+			"TOO_MANY_ATTEMPTS": "Príliš veľa pokusov týmto spôsobom. Zvoľte iný.",
+			"NOT_SUBMITTABLE": "Pred odoslaním žiadosti na kontrolu pridajte doklad.",
+			"BAD_DOCUMENT": "Tento súbor nemožno použiť: pošlite PDF, JPEG, PNG alebo WebP s veľkosťou najviac 10 MB.",
+			"PSC_MISSING": "Pro Santé Connect nevrátil žiadnu identitu. Skúste to znova."
+		},
+		"start": {
+			"title": "Prevezmite svoju stránku",
+			"lead": "Prevzatie sa týka stránky jedného zariadenia, nikdy mena.",
+			"recordHeading": "Stránka, ktorú preberáte",
+			"unknownProfession": "Zdravotnícke zariadenie",
+			"viewPage": "Zobraziť verejnú stránku",
+			"contestTitle": "Táto stránka už má overeného správcu",
+			"contestBody": "Ak ide o vaše zariadenie (napríklad ste stratili prístup k svojmu účtu), môžete ju napriek tomu prevziať: váš doklad posúdi administrátor a rozhodne. Obnovenie účtu vždy vyžaduje nové overenie.",
+			"confirm": "Som to ja: začať prevzatie",
+			"goToPage": "Prejsť na moju stránku",
+			"findHeading": "Nájdite stránku svojho zariadenia",
+			"notFound": "Žiadna verejná stránka zatiaľ nemá toto číslo.",
+			"rppsLabel": "Kľúč alebo adresa stránky",
+			"rppsHint": "Kľúč zariadenia na konci adresy jeho stránky (napríklad bl14019), alebo celá adresa, napríklad apercura.org/sk/zariadenie/lekaren-priklad-bl14019.",
+			"find": "Nájsť moju stránku",
+			"searchHint": "Stránku môžete vyhľadať aj podľa názvu:",
+			"searchLink": "hľadať v adresári",
+			"howHeading": "Ako overujeme, že ste to vy",
+			"factorNote": "Váš účet už má druhý faktor: je povinný pred každým prevzatím a od tej chvíle chráni vašu stránku.",
+			"contactLink": "Nemáte poruke doklad? Napíšte nám",
+			"optOutLink": "Ste držiteľom tejto stránky a neželáte si byť verejne uvedení? Začnite tu",
+			"identifierLabel": "Kľúč zariadenia"
+		},
+		"methods": {
+			"psc": {
+				"title": "Pro Santé Connect",
+				"short": "Pro Santé Connect",
+				"summary": "Pomocou aplikácie e-CPS alebo karty CPS. Overenie prebehne okamžite a objednávanie online možno hneď otvoriť.",
+				"lead": "Prihláste sa aplikáciou e-CPS alebo kartou CPS. Stránka je overená, keď identita zodpovedá jej číslu RPPS.",
+				"action": "Pokračovať cez Pro Santé Connect",
+				"hint": "Opustíte Apercuru a prejdete na stránku Pro Santé Connect, potom sa sem vrátite.",
+				"done": "Pro Santé Connect potvrdil vašu totožnosť."
+			},
+			"registry_email": {
+				"title": "E-mail zariadenia",
+				"short": "E-mail z registra",
+				"summary": "Odkaz zaslaný na e-mailovú adresu, ktorú register uvádza pri vašom zariadení. Overenie prebehne, keď odkaz otvoríte; objednávanie sa otvorí o 7 dní neskôr.",
+				"lead": "Pošleme odkaz na {email}, adresu uvedenú v registri pri vašom zariadení. Otvorte ho a potvrďte.",
+				"action": "Poslať odkaz",
+				"resend": "Poslať znova",
+				"sent": "Odkaz bol odoslaný. Platí 24 hodín.",
+				"done": "Schránka zariadenia žiadosť potvrdila."
+			},
+			"document": {
+				"title": "Doklad posúdený naším tímom",
+				"short": "Doklad",
+				"summary": "Doklad, že za zariadenie konáte: povolenie na prevádzkovanie zdravotníckeho zariadenia alebo lekárne vydané samosprávnym krajom, alebo výpis z obchodného registra s plnou mocou na hlavičkovom papieri zariadenia. Člen nášho tímu ho zvyčajne do 48 hodín skontroluje.",
+				"lead": "Pošlite doklad, že za zariadenie konáte: povolenie na prevádzkovanie zdravotníckeho zariadenia alebo lekárne, alebo výpis z obchodného registra s plnou mocou na hlavičkovom papieri zariadenia. Pred uložením je zašifrovaný a 30 dní po rozhodnutí vymazaný."
+			},
+			"phone_callback": {
+				"title": "Overovací telefonát",
+				"short": "Telefonát",
+				"lead": "Počas kontroly zavolá člen nášho tímu do zariadenia na číslo {phone} uvedené v registri (nikdy na číslo, ktoré nám dáte vy). Ten, kto hovor prijme, prečíta kód zobrazený tu.",
+				"action": "Zobraziť môj kód",
+				"newCode": "Zobraziť nový kód",
+				"hint": "Zobrazte si ho, keď budete v zariadení, alebo ho odovzdajte tomu, kto berie telefón. Vyžiadaním nového kódu sa predchádzajúci zruší.",
+				"codeLabel": "Kód na prečítanie",
+				"codeHint": "Nechajte si ho na obrazovke alebo si ho poznačte: kvôli vašej bezpečnosti ho ukazujeme len teraz.",
+				"done": "Overovací telefonát žiadosť potvrdil."
+			}
+		},
+		"check": {
+			"passed": "Hotovo",
+			"failed": "Neúspešné",
+			"pending": "Prebieha",
+			"notStarted": "Nezačaté",
+			"claim": {
+				"open": "Prebieha",
+				"in_review": "V schvaľovaní",
+				"verified": "Overené",
+				"rejected": "Zamietnuté",
+				"withdrawn": "Stiahnuté",
+				"superseded": "Stiahnuté po námietke"
+			}
+		},
+		"workspace": {
+			"title": "Prevzatie stránky: {name}",
+			"lead": {
+				"open": "Preukážte jedným zo spôsobov nižšie, že za toto zariadenie konáte.",
+				"in_review": "Vaša žiadosť sa posudzuje.",
+				"verified": "Ďalší krok: doplňte svoju stránku.",
+				"rejected": "Táto žiadosť nebola prijatá.",
+				"withdrawn": "Táto žiadosť bola stiahnutá.",
+				"superseded": "Táto žiadosť bola stiahnutá po námietke."
+			}
+		},
+		"documents": {
+			"kind": {
+				"cps_card": "Výpis z obchodného registra s plnou mocou na hlavičkovom papieri zariadenia",
+				"ordre_attestation": "Povolenie na prevádzkovanie zdravotníckeho zariadenia alebo lekárne"
+			},
+			"kindLabel": "Druh dokladu",
+			"add": "Vybrať súbor",
+			"hint": "PDF, JPEG, PNG alebo WebP, najviac 10 MB. Najviac 4 súbory.",
+			"kilobytes": "kB"
+		},
+		"review": {
+			"title": "Odoslať na kontrolu",
+			"lead": "Administrátor skontroluje váš doklad a zavolá do zariadenia. Odpoveď dostanete e-mailom do 48 hodín v pracovné dni.",
+			"submit": "Odoslať na kontrolu",
+			"notYet": "Najprv pridajte doklad."
+		},
+		"withdraw": "Stiahnuť túto žiadosť",
+		"status": {
+			"verified": "Vaša stránka je overená",
+			"bookingDelay": "Bez Pro Santé Connect sa sedemdňová čakacia lehota pred objednávaním online končí {date}.",
+			"continue": "Doplniť stránku",
+			"in_review": "Vaša žiadosť sa posudzuje",
+			"contestReview": "Táto stránka už mala overeného správcu: o vašom doklade rozhodne administrátor.",
+			"reviewBody": "Člen nášho tímu posúdi váš doklad a napíše vám e-mail.",
+			"rejected": "Táto žiadosť nebola prijatá",
+			"reason": "Dôvod: {reason}",
+			"withdrawn": "Táto žiadosť bola stiahnutá",
+			"superseded": "Táto žiadosť bola stiahnutá po námietke",
+			"contestTitle": "Táto stránka už má overeného správcu",
+			"contestBody": "O vašom doklade rozhodne administrátor.",
+			"verifiedBadge": "Overená stránka"
+		},
+		"emailLink": {
+			"title": "Potvrďte žiadosť o prevzatie",
+			"lead": "Tento odkaz bol zaslaný na e-mailovú adresu, ktorú register uvádza pri zariadení.",
+			"reading": "Načítavame odkaz…",
+			"invalidTitle": "Tento odkaz už nefunguje",
+			"invalidBody": "Vypršal (platí 24 hodín), alebo už bol použitý. Poskytovateľ si môže zo svojej žiadosti poslať nový.",
+			"tooMany": "Príliš veľa pokusov. Počkajte hodinu a skúste to znova.",
+			"doneTitle": "Žiadosť je potvrdená",
+			"doneBody": "Poskytovateľ sa teraz môže prihlásiť a stránku doplniť.",
+			"goToSpace": "Prejsť do sekcie pre poskytovateľov",
+			"body": "Ak poskytovateľ tohto zariadenia požiadal o správu svojej stránky v Apercure, potvrďte to. Inak túto stránku zatvorte: nič sa nezmení.",
+			"confirm": "Potvrdiť žiadosť",
+			"pending": "Čakajte, prosím"
+		},
+		"withdrawDialog": {
+			"title": "Stiahnuť túto žiadosť?",
+			"body": "Žiadosť sa definitívne uzavrie: jej dôkazy prestanú platiť a doklady sa o 30 dní vymažú. Neskôr môžete podať novú žiadosť, opäť od overenia.",
+			"confirm": "Stiahnuť žiadosť",
+			"cancel": "Ponechať žiadosť"
+		},
+		"identifiers": {
+			"SK-BBSK": "Kľúč zariadenia (Banskobystrický kraj, eVÚC)",
+			"SK-BBSK-LEK": "Číslo lekárne (Banskobystrický kraj, eVÚC)",
+			"SK-TTSK": "Číslo zariadenia (Trnavský kraj, eVÚC)",
+			"SK-TTSK-LEK": "Číslo lekárne (Trnavský kraj, eVÚC)"
+		}
+	},
+	"Onboarding": {
+		"metaTitle": "Nastavenie stránky · Apercura",
+		"title": "Nastavte svoju stránku",
+		"lead": "Tri kroky ku kompletnej stránke zariadenia {name}.",
+		"stepsLabel": "Kroky",
+		"stepNumber": "Krok {n} z {total}:",
+		"continue": "Pokračovať",
+		"pending": "Čakajte, prosím",
+		"publishFailed": "Stránku sa nepodarilo zverejniť. Skúste to o chvíľu znova.",
+		"fields": {
+			"name": "Názov",
+			"profession": "Druh zariadenia"
+		},
+		"steps": {
+			"check": {
+				"label": "Skontrolujte prevzaté údaje",
+				"title": "Skontrolujte prevzaté údaje",
+				"lead": "Vaša stránka vychádza z otvoreného registra eVÚC samosprávneho kraja. Skontrolujte názov, druh a adresu zariadenia.",
+				"sites": "Miesta prevádzkovania",
+				"unnamed": "Miesto bez názvu",
+				"hidden": "Skryté",
+				"registryNote": "Niečo nesedí? Trvalú opravu urobí samosprávny kraj, ktorý vám vydal povolenie a vedie register (eVÚC); stránka sa zmení pri ďalšom importe. V editore stránky môžete adresu skryť alebo pridať."
+			},
+			"publish": {
+				"label": "Zverejnenie",
+				"title": "Zverejnite svoju stránku",
+				"lead": "Zverejnením sa na verejnej stránke zobrazí vaše predstavenie, jazyky, ceny a praktické informácie. Kedykoľvek ich môžete zmeniť alebo skryť.",
+				"already": "Vaša stránka je zverejnená. Každá uložená zmena je hneď online.",
+				"edit": "Upraviť stránku",
+				"action": "Zverejniť stránku",
+				"shareLead": "Dajte o svojej stránke vedieť: pripravili sme odkaz, QR kód a plagát do čakárne.",
+				"shareLink": "Otvoriť materiály na zdieľanie",
+				"statsLink": "Zobraziť štatistiky stránky"
+			}
+		}
+	},
+	"Editor": {
+		"metaTitle": "Vaša stránka · Apercura",
+		"title": "Vaša stránka",
+		"lead": "Doplňte verejnú stránku zariadenia {name}. Len obyčajný text; čo skryjete, sa nikdy nezobrazí.",
+		"empty": {
+			"title": "Zatiaľ nemáte žiadnu stránku na úpravu",
+			"body": "Stránka sa tu zobrazí, keď bude vaša žiadosť o prevzatie overená.",
+			"action": "Prevziať moju stránku"
+		},
+		"pending": "Čakajte, prosím",
+		"viewPublic": "Zobraziť verejnú stránku",
+		"jumpToPreview": "Prejsť na náhľad",
+		"formLabel": "Obsah stránky",
+		"removed": {
+			"title": "Vaša stránka je odstránená z adresára",
+			"body": "Nikto ju nevidí a jej obsah je vymazaný. Obnoviť ju môžete dole na tejto stránke: vráti sa s ďalšou aktualizáciou registra."
+		},
+		"unpublished": {
+			"title": "Váš obsah zatiaľ nie je zverejnený",
+			"link": "Dokončiť nastavenie stránky"
+		},
+		"photo": {
+			"title": "Fotografia",
+			"lead": "Nepovinné. Aktuálna fotografia zariadenia alebo jeho priestorov.",
+			"current": "Súčasná fotografia",
+			"none": "Bez fotografie.",
+			"add": "Pridať fotografiu",
+			"replace": "Nahradiť fotografiu",
+			"remove": "Odstrániť fotografiu",
+			"hint": "JPEG, PNG alebo WebP, najviac 5 MB. Orežeme ju na štvorec a odstránime z nej metadáta (polohu, zariadenie)."
+		},
+		"visibility": {
+			"label": "Zobraziť na stránke: {field}",
+			"shown": "Zobrazené"
+		},
+		"presentation": {
+			"title": "Predstavenie",
+			"lead": "Len vecné informácie: žiadne referencie pacientov ani porovnávanie s ostatnými.",
+			"headline": "Podtitul",
+			"headlineHint": "Jeden riadok pod druhom zariadenia, najviac {max} znakov.",
+			"bio": "Predstavenie",
+			"bioHint": "Obyčajný text, najviac {max} znakov. Odseky oddeľte prázdnym riadkom."
+		},
+		"languages": {
+			"title": "Jazyky"
+		},
+		"fees": {
+			"title": "Ceny a zdravotné poistenie",
+			"lead": "Povinné, kým možno otvoriť objednávanie online: vaše ceny a spôsoby platby, ktoré prijímate.",
+			"requiredBadge": "Povinné na objednávanie",
+			"ameliPrefill": "Predvyplnené z adresára zdravotnej poisťovne. Na stránke ho nahradí váš údaj.",
+			"sector": "Zmluvný vzťah",
+			"agreement": "Zmluvy so zdravotnými poisťovňami",
+			"notStated": "Neuvedené",
+			"optam": "Obmedzené doplatky (OPTAM)",
+			"optamNone": "Nie je členom",
+			"carteVitale": "Preukaz poistenca",
+			"carteVitaleYes": "Prijíma",
+			"carteVitaleNo": "Neprijíma",
+			"itemsTitle": "Ceny",
+			"noItem": "Zatiaľ žiadna cena.",
+			"itemLabel": "Cena {n}: za čo",
+			"itemPlaceholder": "Vyšetrenie",
+			"amount": "Suma (€)",
+			"maxAmount": "Až do (€)",
+			"removeItem": "Odstrániť cenu {n}",
+			"remove": "Odstrániť",
+			"addItem": "Pridať cenu",
+			"note": "Poznámka k cenám",
+			"noteHint": "Napríklad od čoho závisia doplatky.",
+			"payments": "Prijímané spôsoby platby",
+			"requiredHint": "Objednávanie zostane zatvorené, kým neuvediete aspoň jednu cenu a jeden spôsob platby."
+		},
+		"access": {
+			"title": "Prístup",
+			"notes": "Ako sa k nám dostanete",
+			"notesHint": "Poschodie, vchod, mestská hromadná doprava."
+		},
+		"contact": {
+			"title": "Web a telefón",
+			"website": "Web",
+			"websiteHint": "Web vášho zariadenia, začínajúci https://",
+			"showPhone": "Zobraziť telefón zariadenia",
+			"showPhoneHint": "Keď je skrytý, stránka už neponúka zavolať do zariadenia."
+		},
+		"failure": {
+			"generic": "Niečo sa pokazilo. Skúste to, prosím, o chvíľu znova.",
+			"invalid": "Niektoré polia treba opraviť: pozrite správy pod nimi.",
+			"lastSite": "Aspoň jedno miesto musí zostať zobrazené: stránku bez miesta nemožno zverejniť.",
+			"unknownPlace": "Toto PSČ a obec nepoznáme. Skontrolujte ich.",
+			"badPhone": "Toto telefónne číslo nie je platné.",
+			"photoTooLarge": "Fotografia je väčšia ako 5 MB.",
+			"photoUnsupported": "Tento súbor nemožno použiť ako fotografiu: pošlite JPEG, PNG alebo WebP."
+		},
+		"saved": "Uložené. Vaša verejná stránka je aktuálna.",
+		"savedDraft": "Uložené. Aby sa zmeny zobrazili, stránku zverejnite.",
+		"save": "Uložiť stránku",
+		"lastSaved": "Naposledy uložené {date}",
+		"sites": {
+			"title": "Miesta prevádzkovania",
+			"lead": "Vyberte, ktoré miesta vaša stránka zobrazí. Miesta z registra možno skryť, nie upraviť.",
+			"unnamed": "Miesto bez názvu",
+			"added": "Pridané vami",
+			"shownNamed": "Zobraziť na stránke: {name}",
+			"remove": "Odstrániť",
+			"registryNote": "Je miesto z registra nesprávne? Opravu urobíte na samosprávnom kraji, ktorý vám vydal povolenie a vedie register (eVÚC); stránka sa upraví pri niektorom z ďalších importov.",
+			"addTitle": "Pridať miesto",
+			"name": "Názov miesta",
+			"address": "Ulica a číslo",
+			"postcode": "PSČ",
+			"city": "Obec",
+			"phone": "Telefón (nepovinné)",
+			"phoneHint": "Telefón zariadenia, zobrazí sa na stránke.",
+			"add": "Pridať miesto"
+		},
+		"remove": {
+			"title": "Odstrániť stránku",
+			"lead": "Vaša stránka zmizne z adresára, vyhľadávania aj vyhľadávačov a s ďalším importom sa nevráti. Jej miesta, predstavenie, fotografia, ceny a štatistiky sa okamžite vymažú; váš účet a diár zostanú. Stránku tu môžete obnoviť: stránka z registra sa vráti s ďalšou aktualizáciou a vy ju znova doplníte.",
+			"action": "Odstrániť stránku z adresára",
+			"restore": "Obnoviť stránku",
+			"dialog": {
+				"title": "Odstrániť stránku z adresára?",
+				"intro": "Vaša stránka okamžite zmizne z adresára, vyhľadávania aj vyhľadávačov. Tento obsah sa natrvalo vymaže:",
+				"items": {
+					"places": "vaše miesta prevádzkovania",
+					"presentation": "vaše predstavenie (podtitul, opis, jazyky, zameranie)",
+					"photo": "vaša fotografia",
+					"fees": "vaše ceny a spôsoby platby",
+					"statistics": "štatistiky stránky"
+				},
+				"restore": "Váš účet a diár zostanú. Ak stránku obnovíte, vráti sa z registra s ďalším importom a vy ju znova vyplníte.",
+				"understood": "Rozumiem, že sa tento obsah vymaže",
+				"confirm": "Odstrániť stránku",
+				"cancel": "Zrušiť"
+			},
+			"busy": "Adresár sa práve aktualizuje importom: vaša stránka sa nezmenila. Skúste to o pár minút znova."
+		},
+		"preview": {
+			"title": "Náhľad",
+			"note": "Zatiaľ neuložené",
+			"noSite": "Žiadne zobrazené miesto.",
+			"unnamedPlace": "Miesto prevádzkovania"
+		},
+		"issues": {
+			"tooLong": "Tento text je príliš dlhý.",
+			"markup": "Len obyčajný text: žiadne HTML ani odkazy v zátvorkách.",
+			"required": "Toto pole je povinné.",
+			"range": "Horná suma musí byť vyššia ako suma.",
+			"website": "Táto adresa nie je web (https://…).",
+			"postcode": "PSČ má 5 číslic.",
+			"invalid": "Táto hodnota nie je platná."
+		}
+	},
+	"Admin": {
+		"claims": {
+			"queueHeading": "{count, plural, one {# žiadosť čaká} few {# žiadosti čakajú} many {# žiadosti čaká} other {# žiadostí čaká}}"
+		}
+	},
+	"Gdpr": {
+		"about": "K stránke",
+		"rpps": "Kľúč stránky",
+		"rppsHint": "Kľúč zariadenia na konci adresy stránky (napríklad sk:bl14019), alebo celá adresa stránky.",
+		"pending": "Čakajte, prosím",
+		"errors": {
+			"tooMany": "Z tohto pripojenia prišlo príliš veľa žiadostí. Skúste to znova o hodinu.",
+			"notFound": "Žiadna stránka nemá toto číslo.",
+			"claimed": "Túto stránku spravuje poskytovateľ: odstrániť ju môže len on, zo svojej sekcie.",
+			"invalid": "Skontrolujte formulár: niektoré pole chýba alebo je príliš dlhé.",
+			"generic": "Niečo sa pokazilo. Skúste to, prosím, o chvíľu znova."
+		},
+		"report": {
+			"metaTitle": "Nahlásiť chybu · Apercura",
+			"title": "Nahlásiť chybu",
+			"lead": "Napíšte nám, čo je na tejto stránke nesprávne. Vaša správa je zašifrovaná a číta ju len tím Apercury.",
+			"doneTitle": "Ďakujeme, hlásenie sme prijali",
+			"doneBody": "Skontrolujeme to. Údaje z registra eVÚC opravuje pri zdroji samosprávny kraj, ktorý poskytovateľovi vydal povolenie a register vedie; ak ste nechali adresu, dáme vám vedieť.",
+			"kind": "Čo je nesprávne?",
+			"kinds": {
+				"wrong_info": "Nesprávny údaj (adresa, telefón, názov)",
+				"retired": "Zariadenie ukončilo činnosť",
+				"deceased": "Poskytovateľ zomrel",
+				"impersonation": "Niekto túto stránku používa v mene poskytovateľa"
+			},
+			"message": "Podrobnosti",
+			"messageHint": "Čo je nesprávne a, ak to viete, ako je to správne.",
+			"contact": "Váš e-mail (nepovinné)",
+			"contactHint": "Len aby sme vám mohli odpovedať.",
+			"privacy": "Neuvádzajte žiadne informácie o zdravotnom stave.",
+			"submit": "Odoslať hlásenie"
+		},
+		"removal": {
+			"metaTitle": "Žiadosť o odstránenie stránky · Apercura",
+			"title": "Požiadať o odstránenie tejto stránky",
+			"lead": "Podľa článku 21 GDPR môžete namietať proti zverejneniu stránky, ktorá sa vás týka (napríklad zariadenia nazvaného vaším menom). Stránku skryjeme hneď po prijatí žiadosti a po krátkom overení ju vymažeme.",
+			"doneTitle": "Stránka je skrytá",
+			"doneBody": "Už sa nezobrazuje, nie je indexovaná ani uvedená v zoznamoch. Žiadosť preveríme a odpovieme e-mailom najneskôr do jedného mesiaca. Po jej potvrdení stránku natrvalo vymažeme a s aktualizáciami registra sa už nevráti.",
+			"contact": "Váš e-mail",
+			"contactHint": "Aby sme s vami mohli žiadosť potvrdiť. Je zašifrovaný a na nič iné sa nepoužije.",
+			"message": "Správa (nepovinné)",
+			"messageHint": "Čokoľvek, čo nám pomôže žiadosť overiť.",
+			"confirm": "Som poskytovateľ alebo osoba uvedená na tejto stránke",
+			"privacy": "Vymazaná stránka sa s ďalším importom registra eVÚC nevráti.",
+			"submit": "Skryť a odstrániť stránku",
+			"claimedTitle": "Túto stránku spravuje poskytovateľ",
+			"claimedBody": "Odstrániť ju môže len jej držiteľ, v editore stránky vo svojej sekcii: stránka potom okamžite zmizne a s aktualizáciami registra sa nevráti.",
+			"claimedLink": "Odstrániť svoju stránku zo sekcie pre poskytovateľov",
+			"alreadyTitle": "Žiadosť o odstránenie sa preveruje",
+			"alreadyBody": "Stránka je už skrytá."
+		},
+		"contact": {
+			"metaTitle": "Som poskytovateľom tohto zariadenia · Apercura",
+			"title": "Som poskytovateľom tohto zariadenia",
+			"lead": "Nemôžete stránku svojho zariadenia prevziať pomocou dokladu? Zanechajte nám kontakt: člen tímu Apercury sa vám ozve, overí, že za zariadenie konáte, a pomôže vám.",
+			"patientsTitle": "Tento formulár je určený len poskytovateľovi uvedenému na tejto stránke",
+			"patientsBody": "Neslúži na objednanie ani na kontakt so zariadením: na to použite kontaktné údaje na stránke.",
+			"claimFirst": "S dokladom, že za zariadenie konáte, je prevzatie rýchlejšie:",
+			"claimFirstLink": "prevziať túto stránku",
+			"rpps": "Kľúč stránky",
+			"rppsHint": "Kľúč stránky, z ktorej prichádzate. Nemožno ho zmeniť.",
+			"name": "Vaše meno a priezvisko",
+			"email": "Váš pracovný e-mail",
+			"emailHint": "Aby sme vám mohli odpovedať. Pošleme vám aj potvrdenie.",
+			"phone": "Váš telefón (nepovinné)",
+			"phoneHint": "Ak chcete, aby sme vám zavolali.",
+			"message": "Vaša správa",
+			"messageHint": "Napíšte nám, prečo vám prevzatie online nevyhovuje.",
+			"privacy": "Vaše údaje a správa sú zašifrované, číta ich len tím Apercury, aby vám mohol odpovedať, a mažú sa 12 mesiacov po poslednej komunikácii. Neuvádzajte žiadne informácie o zdravotnom stave.",
+			"submit": "Odoslať žiadosť",
+			"doneTitle": "Vašu žiadosť sme prijali",
+			"doneBody": [
+				"Člen tímu Apercury sa vám ozve e-mailom alebo telefonicky, overí vašu totožnosť a pomôže vám stránku prevziať.",
+				"Na zadanú adresu sme vám práve poslali potvrdenie."
+			],
+			"claimedTitle": "Túto stránku už spravuje poskytovateľ",
+			"claimedBody": "Jej držiteľ bol overený. Ak je to vaša stránka a už k nej nemáte prístup, podajte žiadosť o prevzatie: tím ju posúdi.",
+			"claimedLink": "Prevziať túto stránku",
+			"withheldTitle": "Táto stránka je skrytá",
+			"withheldBody": "Preveruje sa žiadosť o jej odstránenie.",
+			"errors": {
+				"proof": "Ochrana proti robotom sa nedokončila. Skúste to o chvíľu znova.",
+				"claimed": "Túto stránku už spravuje poskytovateľ: podajte žiadosť o prevzatie."
+			}
+		}
+	},
+	"Agenda": {
+		"settings": {
+			"types": {
+				"areaAdded": "{count, plural, =0 {Žiadna nová obec.} one {Pridaná # obec.} few {Pridané # obce.} many {Pridané # obce.} other {Pridaných # obcí.}}"
+			}
+		},
+		"log": {
+			"records": "{count, plural, one {# záznam} few {# záznamy} many {# záznamu} other {# záznamov}}"
+		}
+	},
+	"Stats": {
+		"metaTitle": "Štatistiky · Sekcia pre poskytovateľov · Apercura",
+		"title": "Štatistiky",
+		"lead": "Zobrazenia stránky {name}, objednávky online a čo na nej ešte chýba.",
+		"summaryHeading": "Prehľad",
+		"summary": {
+			"views": "Zobrazenia za posledných 30 dní",
+			"bookings": "Objednávky online za posledných 12 týždňov",
+			"completion": "Vyplnenosť stránky"
+		},
+		"dailyHeading": "Zobrazenia po dňoch",
+		"noViews": "Za posledných 30 dní nebolo započítané žiadne zobrazenie. Zobrazenia sa počítajú od okamihu prevzatia stránky.",
+		"chartTitle": "Zobrazenia po dňoch za posledných 30 dní",
+		"chartSummary": "{total, plural, one {# zobrazenie} few {# zobrazenia} many {# zobrazenia} other {# zobrazení}} za 30 dní; najviac: {max} dňa {day}.",
+		"dailyTableToggle": "Zobraziť čísla po jednotlivých dňoch",
+		"dailyCaption": "Zobrazenia po dňoch",
+		"columns": {
+			"day": "Deň",
+			"views": "Zobrazenia",
+			"week": "Týždeň",
+			"bookings": "Objednávky online"
+		},
+		"weeklyHeading": "Po týždňoch",
+		"weeklyCaption": "Zobrazenia a objednávky online po týždňoch",
+		"weekOf": "Týždeň od {date}",
+		"bookingsNote": "Termíny, ktoré si pacienti v danom týždni objednali online, či sa uskutočnili, boli presunuté, alebo medzitým zrušené.",
+		"checklistHeading": "Čo na stránke chýba",
+		"checklistLead": "{done} z {total}: stránka je vyplnená na {score} %. Úplná stránka pomáha pacientom zistiť, či môžu prísť.",
+		"checklist": {
+			"published": "Stránka zverejnená",
+			"photo": "Fotografia",
+			"bio": "Predstavenie",
+			"languages": "Jazyky",
+			"fees": "Ceny",
+			"paymentMethods": "Prijímané spôsoby platby",
+			"accessibility": "Prístupnosť miesta",
+			"hours": "Ordinačné hodiny v diári",
+			"booking": "Objednávanie online otvorené"
+		},
+		"done": "Hotovo",
+		"todo": "Zostáva doplniť",
+		"fix": {
+			"editor": "Doplniť",
+			"agenda": "Nastaviť diár",
+			"askOwner": "Nastavuje vlastník pracoviska"
+		},
+		"privacyHeading": "Ako sa počíta",
+		"privacy": {
+			"counted": "Zobrazenie sa započíta, keď sa stránka zobrazí v prehliadači, bez cookies a bez identifikátora: neukladá sa žiadna IP adresa, žiadny prehliadač ani žiadny návštevník, len súčet za deň.",
+			"excluded": "Roboty a náhľady odkazov sa nezapočítavajú, návštevník sa započíta najviac raz za pol hodiny a prehliadače, ktoré žiadajú, aby neboli sledované, sa nezapočítavajú vôbec: čísla sú orientačné.",
+			"kept": "Denné súčty sa uchovávajú {months, plural, one {# mesiac} few {# mesiace} many {# mesiaca} other {# mesiacov}}, potom sa vymažú."
+		},
+		"shareLink": "Dajte o stránke vedieť: materiály na zdieľanie",
+		"countedSince": "Počítané od {date}, keď bolo overené prevzatie vašej stránky: skoršie zobrazenia sa vám nezobrazujú."
+	},
+	"Share": {
+		"metaTitle": "Zdieľať stránku · Sekcia pre poskytovateľov · Apercura",
+		"title": "Zdieľať stránku",
+		"lead": "Odkaz na stránku {name}, jej QR kód, plagát do čakárne a odznak pre váš web.",
+		"removedTitle": "Vaša stránka je odstránená",
+		"removedBody": "Už nie je zverejnená: odkaz aj QR kód vedú na neexistujúcu stránku. Ak ju obnovíte, vráti sa s ďalšou aktualizáciou.",
+		"unpublishedTitle": "Vaša stránka zatiaľ nie je zverejnená",
+		"unpublishedBody": "Odkaz vedie na stránku z registra, bez toho, čo ste doplnili. Zverejnite ju, aby pacienti aj zdieľané odkazy ukazovali vašu verziu.",
+		"unpublishedLink": "Zverejniť v editore",
+		"linkHeading": "Odkaz na stránku",
+		"linkLead": "Do e-mailového podpisu, na váš web alebo do správy pacientom.",
+		"linkLabel": "Adresa stránky",
+		"copy": "Kopírovať",
+		"copied": "Skopírované do schránky.",
+		"copyFailed": "Kopírovanie sa nepodarilo: označte text a skopírujte ho ručne.",
+		"qrHeading": "QR kód",
+		"qrLead": "Pacienti ho naskenujú fotoaparátom telefónu a otvorí sa im stránka. Súbory pripravené na tlač, čierna na bielej.",
+		"qrLabel": "QR kód odkazujúci na {url}",
+		"downloadSvg": "Stiahnuť ako SVG",
+		"downloadPng": "Stiahnuť ako PNG",
+		"qrHint": "Zachovajte biely okraj okolo kódu ({margin, plural, one {# modul} few {# moduly} many {# modulu} other {# modulov}}) a tlačte ho aspoň 2 cm široký.",
+		"badgeHeading": "Odznak pre váš web",
+		"badgeLead": "Odkaz „Nájdete ma na Apercure“, ktorý vložíte na svoj web. Obrázok a odkaz, nič viac: žiadny skript, žiadne cookies, žiadne sledovanie návštevníkov.",
+		"badgePreview": "Náhľad",
+		"badgeLabel": "HTML kód odznaku",
+		"badgeHint": "Vložte ho na tú stránku svojho webu, kde sa má odznak zobraziť.",
+		"posterHeading": "Plagát do čakárne",
+		"posterLead": "Stránka na vytlačenie s vaším názvom a QR kódom. Otvorí sa v náhľade; vytlačte ju z prehliadača.",
+		"poster": {
+			"a4": "Plagát A4",
+			"a5": "Plagát A5",
+			"metaTitle": "Plagát na vytlačenie · Sekcia pre poskytovateľov · Apercura",
+			"title": "Plagát na vytlačenie",
+			"lead": "Skontrolujte náhľad a potom tlačte. Plagát je vo francúzštine, v jazyku pacientov, ktorí ho budú čítať.",
+			"formatsLabel": "Veľkosť plagátu",
+			"print": "Vytlačiť plagát",
+			"back": "Späť na materiály na zdieľanie",
+			"printHint": "V dialógu tlače zvoľte veľkosť papiera podľa plagátu a mierku 100 %, bez hlavičky a päty.",
+			"sheetLabel": "Náhľad plagátu"
+		},
+		"badge": {
+			"lead": "Nájdete ma na"
+		}
+	},
+	"Astryx": {
+		"button": {
+			"loading": "Načítava sa"
+		},
+		"calendar": {
+			"dayInRange": "{date}, v rozsahu",
+			"dayRangeEnd": "{date}, koniec rozsahu",
+			"dayRangeStart": "{date}, začiatok rozsahu",
+			"dayRangeStartAndEnd": "{date}, začiatok a koniec rozsahu",
+			"daySelected": "{date}, vybrané",
+			"nextMonth": "Ďalší mesiac",
+			"previousMonth": "Predchádzajúci mesiac",
+			"rangeClearedAnnounce": "Počiatočný dátum {date} vymazaný. Vyberte počiatočný dátum.",
+			"rangeCompleteAnnounce": "Vybraný rozsah: {start} až {end}.",
+			"rangeStartAnnounce": "Počiatočný dátum {date}. Vyberte koncový dátum."
+		},
+		"contextMenu": {
+			"label": "Kontextová ponuka"
+		},
+		"dateInput": {
+			"calendarDescription": "Dátumy sú v kalendári {calendar}",
+			"chooseMonthYear": "{monthYear}, zvoliť mesiac a rok",
+			"clear": "Vymazať {label}",
+			"closeCalendar": "Zavrieť kalendár",
+			"dialogLabel": "Zvoliť dátum",
+			"doneChoosingMonth": "Hotovo",
+			"formatHint": "napr. {example}",
+			"invalidDate": "Neplatný dátum",
+			"monthWheel": "Mesiac",
+			"nonexistentDate": "{named, select, yes {Zadajte existujúci dátum ({calendar})} other {Zadajte existujúci dátum}}",
+			"openCalendar": "Otvoriť kalendár",
+			"outOfRangeDate": "{bounds, select, both {Zadajte dátum od {min} do {max}} min {Zadajte dátum od {min}} max {Zadajte dátum do {max}} other {Zadajte dostupný dátum}}",
+			"placeholder": "Vyberte dátum",
+			"resetPicking": "Obnoviť",
+			"savePicking": "Uložiť",
+			"toggleCalendarClose": "Zavrieť kalendár",
+			"yearWheel": "Rok"
+		},
+		"dateTimeInput": {
+			"hourWheel": "Hodina",
+			"meridiemAM": "dop.",
+			"meridiemPM": "odp.",
+			"meridiemWheel": "dop./odp.",
+			"minuteWheel": "Minúta",
+			"secondWheel": "Sekunda",
+			"timeHint12h": "napr. 2:30 odp.",
+			"timeHint24h": "napr. 14:30"
+		},
+		"dropdownMenu": {
+			"back": "Späť",
+			"backTo": "Späť na {parent}",
+			"label": "Ponuka"
+		},
+		"field": {
+			"errorFallback": "Neplatná hodnota",
+			"labelTooltip": "O poli {label}",
+			"optional": "Voliteľné",
+			"required": "Povinné"
+		},
+		"infoTip": {
+			"label": "Ďalšie informácie"
+		},
+		"input": {
+			"readOnly": "Len na čítanie",
+			"statusButton": {
+				"error": "Podrobnosti chyby",
+				"success": "Podrobnosti úspechu",
+				"warning": "Podrobnosti upozornenia"
+			}
+		},
+		"inputClearButton": {
+			"tooltip": "Vymazať"
+		},
+		"kbd": {
+			"key": {
+				"alt": "Alt",
+				"altShort": "Alt",
+				"backspace": "Backspace",
+				"command": "Command",
+				"control": "Control",
+				"controlShort": "Ctrl",
+				"down": "Šípka nadol",
+				"enter": "Enter",
+				"escape": "Escape",
+				"escapeShort": "Esc",
+				"left": "Šípka doľava",
+				"plus": "Plus",
+				"right": "Šípka doprava",
+				"shift": "Shift",
+				"shiftShort": "Shift",
+				"tab": "Tab",
+				"up": "Šípka nahor",
+				"windowsShort": "Win"
+			}
+		},
+		"keyboardHint": {
+			"toNavigate": "na navigáciu"
+		},
+		"link": {
+			"newTab": "(otvorí sa na novej karte)"
+		},
+		"popover": {
+			"close": "Zavrieť vyskakovacie okno"
+		},
+		"selector": {
+			"clearLabel": "Vymazať {label}",
+			"empty": "Žiadne možnosti",
+			"emptySearchResults": "Nenašli sa žiadne výsledky",
+			"placeholder": "Vybrať…",
+			"resultCount": "{count, number} {count, plural, one {výsledok} few {výsledky} many {výsledku} other {výsledkov}}",
+			"searchOptions": "Hľadať možnosti",
+			"searchPlaceholder": "Hľadať…"
+		},
+		"spinner": {
+			"loading": "Načítava sa"
+		},
+		"switch": {
+			"loading": "Načítava sa"
+		},
+		"table": {
+			"label": "Tabuľka",
+			"noData": "Žiadne údaje"
+		},
+		"tabList": {
+			"label": "Karty"
+		},
+		"textArea": {
+			"charactersOverLimit": "{count, number} {count, plural, one {znak} few {znaky} many {znaku} other {znakov}} nad limit",
+			"charactersRemaining": "Zostáva {count, number} {count, plural, one {znak} few {znaky} many {znaku} other {znakov}}"
+		},
+		"textInput": {
+			"clearLabel": "Vymazať {label}"
+		},
+		"timeInput": {
+			"clearLabel": "Vymazať {label}",
+			"invalidTime": "Neplatný čas",
+			"openPicker": "Otvoriť {label}",
+			"placeholder": "Vyberte čas"
+		},
+		"toast": {
+			"dismiss": "Zavrieť oznámenie",
+			"viewport": "Oznámenia"
+		},
+		"token": {
+			"remove": "Odobrať {label}"
+		},
+		"typeahead": {
+			"clearSelection": "Vymazať výber",
+			"emptySearchResults": "Nenašli sa žiadne výsledky",
+			"loading": "Načítava sa",
+			"resultCount": "{count, number} {count, plural, one {výsledok} few {výsledky} many {výsledku} other {výsledkov}}",
+			"searchPlaceholder": "Hľadať…",
+			"searchResults": "Výsledky hľadania",
+			"selectionCleared": "{label} vymazané"
+		}
+	},
+	"LegalNoticeSk": {
+		"metaTitle": "Právne informácie · Apercura",
+		"metaDescription": "Právne informácie slovenských stránok Apercury: poskytovateľ, adresa, e-mail, zápis v registri a IČ DPH (§ 4 zákona o elektronickom obchode).",
+		"title": "Právne informácie",
+		"lead": "Kto poskytuje slovenské stránky Apercury (apercura.org/sk): informácie, ktoré podľa § 4 zákona č. 22/2004 Z. z. o elektronickom obchode musí poskytovateľ služieb informačnej spoločnosti sprístupniť.",
+		"sections": {
+			"provider": {
+				"heading": "Poskytovateľ služby (§ 4 zákona o elektronickom obchode)",
+				"body": [
+					"Slovenské stránky Apercury poskytuje subjekt uvedený nižšie: jeho názov, adresa, e-mailová adresa a, ak sa uplatňujú, jeho zápis v registri a IČ DPH. Prevádzkuje adresár a zodpovedá za jeho obsah.",
+					"Poskytovateľ je usadený v inom štáte Európskeho hospodárskeho priestoru: jeho služba sa v koordinovanej oblasti smernice o elektronickom obchode riadi predpismi tohto štátu a tieto informácie uvádzajú aj to, čo vyžaduje slovenské právo. Na prevádzku adresára sa nevyžaduje žiadne povolenie, preto sa neuvádza žiadny orgán dohľadu."
+				]
+			},
+			"service": {
+				"heading": "Služba",
+				"body": [
+					"Bezplatný adresár zdravotníckych zariadení a lekární Banskobystrického a Trnavského samosprávneho kraja, z registrov, ktoré tieto kraje zverejňujú ako otvorené údaje (eVÚC), bez reklamy, s priestorom, kde zariadenie môže doplniť svoju stránku. Pokryté sú len dva z ôsmich krajov Slovenska: ostatných šesť svoje registre otvorene zatiaľ nezverejňuje. Stránky sú zariadenia a lekárne, nikdy lekári ani iní zamestnanci, ktorí v nich pracujú. Cez Apercuru sa neobjednávajú termíny ani sa nepredávajú lieky."
+				]
+			},
+			"marketing": {
+				"heading": "Vecné stránky",
+				"body": [
+					"Stránky nie sú reklama: uvádzajú údaje z verejných registrov (názov, druh zariadenia, adresa, telefón, číslo) v neutrálnom poradí, bez hodnotení, recenzií, reklamy a plateného umiestnenia, v súlade so zákonom č. 147/2001 Z. z. o reklame. Žiadny liek sa neuvádza ani nepropaguje, preto sa pravidlá reklamy na lieky podľa zákona č. 362/2011 Z. z. o liekoch a zdravotníckych pomôckach neuplatňujú. Zariadenie, ktoré svoju stránku dopĺňa, viažu rovnaké pravidlá."
+				]
+			},
+			"editor": {
+				"heading": "Zodpovedná osoba",
+				"body": [
+					"Osoba uvedená nižšie zodpovedá za to, čo poskytovateľ zverejňuje. Za informácie, ktoré zariadenie doplní na svoju stránku, zodpovedá samo; ako poskytovateľ hostingu informácií od svojich používateľov za ne poskytovateľ zodpovedá len za podmienok aktu o digitálnych službách (nariadenie (EÚ) 2022/2065, článok 6)."
+				]
+			},
+			"liability": {
+				"heading": "Obsah stránok",
+				"body": [
+					"Adresár vzniká z verejných registrov (register zdravotníctva a register humánnej farmácie Banskobystrického a Trnavského samosprávneho kraja, eVÚC), umiestnených do krajov, okresov a obcí podľa GeoNames. Môže byť neúplný alebo neaktuálny, najmä údaje Trnavského kraja (zariadenia k augustu 2023, lekárne k decembru 2024): pred návštevou si informácie overte priamo v zariadení. Každá stránka uvádza, ako nahlásiť chybu."
+				]
+			},
+			"ip": {
+				"heading": "Kód a údaje",
+				"body": [
+					"Zdrojový kód Apercury je zverejnený pod licenciou AGPL-3.0. Registre Banskobystrického kraja sa používajú podľa licencie uvedenej pri ich položkách, „CC BY“ (na portáli otvorených údajov kraja Creative Commons Attribution 4.0), registre Trnavského kraja podľa licencie Creative Commons Attribution 4.0 (CC BY 4.0) a názvy miest z GeoNames podľa CC BY 4.0, každý s uvedením zdroja. Stránka s údajmi uvádza každý zdroj aj s jeho uvedením."
+				]
+			},
+			"review": {
+				"heading": "Stav tohto textu",
+				"body": [
+					"Tento text je návrh, napísaný pred založením právnickej osoby. Pred ohlásením slovenských stránok ho posúdi advokát oprávnený pôsobiť na Slovensku."
+				]
+			}
+		},
+		"fields": {
+			"name": "Názov",
+			"legalForm": "Právna forma",
+			"registration": "Zápis (register a číslo)",
+			"address": "Adresa",
+			"phone": "Telefón",
+			"email": "E-mailová adresa",
+			"vatId": "IČ DPH",
+			"editor": "Zodpovedná osoba"
+		},
+		"dataLink": "Údaje a zdroje"
+	},
+	"PrivacySk": {
+		"metaTitle": "Ochrana osobných údajov · Apercura",
+		"metaDescription": "Aké údaje slovenské stránky Apercury spracúvajú, odkiaľ, prečo a ako dlho, a vaše práva vrátane práva namietať (články 13, 14 a 21 GDPR).",
+		"title": "Ochrana osobných údajov",
+		"lead": "Aké údaje slovenské stránky Apercury spracúvajú, odkiaľ pochádzajú, prečo, ako dlho a kto ich spracúva, a ako uplatniť svoje práva podľa všeobecného nariadenia o ochrane údajov (GDPR) a zákona č. 18/2018 Z. z. o ochrane osobných údajov.",
+		"sections": {
+			"controller": {
+				"heading": "Kto zodpovedá",
+				"body": [
+					"Poskytovateľ uvedený v právnych informáciách je prevádzkovateľom adresára, účtov zariadení, žiadostí o prevzatie a žiadostí zaslaných cez stránku."
+				]
+			},
+			"directory": {
+				"heading": "Adresár: údaje o zariadeniach a lekárňach",
+				"body": [
+					"Údaje: pri zdravotníckom zariadení alebo lekárni z registra Banskobystrického alebo Trnavského kraja jej názov, ako ho uvádza register, jej druh (všeobecná ambulancia pre dospelých, ambulancia zubného lekárstva, lekáreň…), ulica, PSČ a obec, poloha na mape, ak ju register uvádza, pevná telefónna linka, ak ju uvádza, a pri lekárni alebo zariadení Trnavského kraja jej číslo v registri. Zariadenie, ktoré svoju stránku prevezme, môže doplniť predstavenie, jazyky, fotografiu a ordinačné hodiny.",
+					"Mnohé zariadenia nesú meno lekára, ktorý ich prevádzkuje („Všeobecná ambulancia pre dospelých, MUDr. …, Zvolen, (… s.r.o.)“): asi tretina zariadení Banskobystrického kraja. Stránka ponecháva tento názov tak, ako ho uvádza register, lebo je to názov zariadenia, a najprv uvádza, čo je zariadenie, podľa jeho druhu.",
+					"Nikdy sa nečítajú ani neukladajú, hoci ich registre zverejňujú: odborný zástupca a iné menovite uvedené osoby, mobilné telefónne čísla, e-mailové adresy, adresa prevádzkovateľa, zdravotné poisťovne, ordinačné hodiny a upozornenia. Zariadenie, ktorého upozornenie uvádza, že bolo zrušené, sa neuvádza.",
+					"Identifikátor: stránka končí kľúčom: číslom zariadenia alebo lekárne v jej registri, alebo pri zariadení Banskobystrického kraja, ktorého register čísluje poskytovateľov, nie zariadenia, kľúčom odvodeným z čísla poskytovateľa, druhu, názvu a adresy; nikdy číslom osoby.",
+					"Účel: umožniť verejnosti nájsť zdravotnícke zariadenie alebo lekáreň, kde je a čo je. Právny základ: oprávnený záujem (čl. 6 ods. 1 písm. f) GDPR), posúdený nižšie.",
+					"Doba uchovávania: kým register zariadenie uvádza. Stránka zmizne po dvoch importoch, v ktorých sa už neuvádza; stránka odstránená po námietke sa už nikdy nezverejní.",
+					"Informovanie: údaje nepochádzajú od zariadení ani od osôb, ktorých meno nesú (článok 14 GDPR). Písať každému z nich by si vyžadovalo neprimerané úsilie (čl. 14 ods. 5 písm. b)): registre na to neuvádzajú inú adresu než súkromné e-mailové adresy a mobilné čísla, ktoré adresár nikdy nečíta. Tieto informácie, stránka s údajmi a upozornenie na každej stránke informácie zverejňujú."
+				]
+			},
+			"people": {
+				"heading": "Zariadenia, nie osoby",
+				"body": [
+					"Slovenská stránka je zariadenie alebo lekáreň, nikdy profil osoby: neexistuje stránka lekára, žiadne pole s menom a priezviskom, žiadna profesia osoby. Názov zariadenia však môže obsahovať meno osoby a zariadenie živnostníka prevádzkuje osoba; takéto informácie sú potom osobnými údajmi tejto osoby. Každý, koho sa týkajú, môže namietať a stránka sa odstráni.",
+					"O žiadnej osobe sa nezhromažďuje nič iné: žiadny odborný zástupca, žiadne rodné číslo, žiadna súkromná adresa, žiadne mobilné číslo, žiadny e-mail, žiadne hodnotenia ani recenzie. Adresár nespracúva žiadne údaje pacientov ani žiadne údaje o zdraví."
+				]
+			},
+			"sources": {
+				"heading": "Zdroje",
+				"body": [
+					"Zdravotnícke zariadenia a lekárne pochádzajú z registrov eVÚC Banskobystrického samosprávneho kraja („CC BY“) a Trnavského samosprávneho kraja (Creative Commons Attribution 4.0); kraje, okresy, obce a PSČ z GeoNames, pod licenciou Creative Commons Attribution 4.0 (CC BY 4.0). Pri každom zdroji je uvedený jeho pôvod:"
+				]
+			},
+			"balancing": {
+				"heading": "Posúdenie oprávneného záujmu",
+				"body": [
+					"Účel: pacienti potrebujú vedieť, aké zdravotnícke zariadenia a lekárne kde sú a akú starostlivosť poskytujú, potrebu, ktorú oba kraje už napĺňajú tým, že svoje registre zverejňujú ako otvorené údaje na ďalšie použitie.",
+					"Nevyhnutnosť: zobrazujú sa len údaje zariadenia z registrov, údaje, ktoré kraje aj tak zverejňujú, a menej z nich: žiadny odborný zástupca, žiadne mobilné číslo, žiadny e-mail, nič zo súkromného života, žiadne hodnotenia ani recenzie. Zariadenie nazvané menom svojho lekára nemožno pomenovať inak bez toho, aby sa jeho názov skreslil, a pacient, ktorého tam poslali, hľadá práve tento názov; meno lekára sa zobrazuje len ako súčasť názvu zariadenia, tak ako ho register zverejňuje.",
+					"Vyváženie: profesijný kontext, vecné informácie, neutrálne poradie, žiadna reklama, minimum polí z registrov, umiestnenie na adrese zariadenia podľa registra, námietka, ktorá stránku okamžite skryje a zabráni jej návratu, opravy pri zdroji a stránky, ktoré sledujú každú aktualizáciu registrov. Zariadenie, ktorému kraj vydal povolenie pod názvom, ktorý si zvolil jeho držiteľ, očakáva, že ho nájdu v adresári, ktorý tieto informácie opakuje. Po zvážení týchto bodov prevažuje záujem pacientov a každý, koho sa stránka týka, vrátane osoby, ktorej meno zariadenie nesie, môže namietať bez uvedenia dôvodu."
+				]
+			},
+			"accounts": {
+				"heading": "Účty a žiadosti o prevzatie",
+				"body": [
+					"Údaje: e-mailová adresa, meno, heslo (uložené v hašovanej podobe), druhý faktor overenia, doklady zaslané na prevzatie stránky (doklad, že žiadateľ zariadenie prevádzkuje alebo zaň koná) a členovia tímu.",
+					"Účely: správa účtu a overenie, že stránku preberá správne zariadenie. Právne základy: plnenie podmienok používania (čl. 6 ods. 1 písm. b)) a oprávnený záujem na zabezpečení služby (čl. 6 ods. 1 písm. f)).",
+					"Doba uchovávania: účet sa uchováva, kým sa nevymaže; podporné doklady, šifrované, sa vymažú 30 dní po rozhodnutí."
+				]
+			},
+			"requests": {
+				"heading": "Hlásenia chýb, námietky a žiadosti o kontakt",
+				"body": [
+					"Údaje: správa, kontaktná e-mailová adresa, ak je uvedená, a dotknutá stránka; pri žiadosti „toto je moja stránka“ aj meno a telefónne číslo. Voľný text je šifrovaný.",
+					"Účely: oprava chýb, uplatnenie námietok a pomoc zariadeniu, ktoré nemôže prevziať svoju stránku online. Právne základy: oprávnený záujem (čl. 6 ods. 1 písm. f)) a právo namietať (článok 21).",
+					"Doba uchovávania: hlásenie sa vymaže 6 mesiacov po uzavretí, zamietnutá námietka rok po rozhodnutí, žiadosť o kontakt 12 mesiacov po poslednej komunikácii. Keď sa námietka potvrdí alebo keď držiteľ prevzatej stránky stránku odstráni, stránka a údaje o nej sa okamžite vymažú vrátane námietky; uchováva sa len záznam o odstránení (identifikátor stránky, krajina, dôvod, kto ho zaznamenal a kedy), aby sa už nikdy nezverejnila."
+				]
+			},
+			"technical": {
+				"heading": "Technické údaje a cookies",
+				"body": [
+					"Ukladajú sa len cookies nevyhnutne potrebné na fungovanie služby: relácia prihlásených zariadení. Žiadne reklamné cookies ani cookies na meranie návštevnosti, žiadne sledovacie nástroje ani pixely tretích strán: zákon č. 452/2021 Z. z. o elektronických komunikáciách (§ 109 ods. 8) nevyžaduje súhlas s cookies nevyhnutne potrebnými na službu, ktorú si používateľ výslovne vyžiadal. Vaše zariadenie si tiež pamätá svetlé alebo tmavé zobrazenie, ak si nejaké zvolíte; nikdy sa neodosiela na web.",
+					"Na obmedzenie zneužívania sa IP adresy pred započítaním transformujú kľúčovanou funkciou a nikdy sa neukladajú ako také; relácie zaznamenávajú skrátenú IP adresu. Zobrazenia prevzatých stránok sa počítajú bez cookies a bez identifikátora a vidí ich len držiteľ stránky."
+				]
+			},
+			"audience": {
+				"heading": "Meranie návštevnosti",
+				"body": [
+					"Aby sme pochopili, ako sa web používa, a mohli ho zlepšovať, návštevy meriame nástrojom Umami, open-source softvérom, ktorý prevádzkovateľ prevádzkuje na vlastnom serveri: údaje nedostáva žiadna tretia strana a váš prehliadač komunikuje len s týmto webom. Čo sa meria: navštívená stránka bez parametrov dopytu (to, čo hľadáte, sa nikdy neodosiela), web, z ktorého ste prišli (len jeho doména), veľkosť obrazovky a jazyk prehliadača a niekoľko udalostí: odoslané vyhľadávanie (len či bol zadaný druh zariadenia a miesto), druh zvoleného návrhu, kliknutie na tlačidlo hovoru, zmena krajiny, nenájdená stránka.",
+					"Čo sa nikdy nemeria: sekcia pre zariadenia, stránky účtu ani nič, čo by mohlo identifikovať pacienta. Neukladá sa žiadne cookie a nič sa neukladá do vášho zariadenia. Vaša IP adresa sa skráti (odstráni sa jej posledná časť) skôr, ako opustí server webu, slúži len na odhad krajiny a mesta a na rozlíšenie návštev v rámci toho istého mesiaca a nikdy sa neukladá. Výsledkom sú súhrnné štatistiky: nikdy sa nekombinujú s inými údajmi, nikdy sa nepoužívajú na sledovanie niekoho z jedného webu na druhý a nikdy sa nezdieľajú.",
+					"Toto meranie je navrhnuté tak, aby nevyžadovalo súhlas: vykonáva ho len prevádzkovateľ, je striktne obmedzené na tvorbu štatistík návštevnosti, bez cookies, bez ukladania čohokoľvek do vášho zariadenia a bez sledovania naprieč webmi. Právny základ: oprávnený záujem prevádzkovateľa vedieť, ako sa služba používa. Doba uchovávania: 25 mesiacov, potom sa údaje vymažú.",
+					"Ak sa nechcete zúčastniť, zapnite vo svojom prehliadači Global Privacy Control alebo Do Not Track: neodošle sa vôbec nič. Kedykoľvek môžete namietať aj písomne na kontaktnej adrese uvedenej na tejto stránke."
+				]
+			},
+			"recipients": {
+				"heading": "Príjemcovia a sprostredkovatelia",
+				"body": [
+					"Údaje sa nepredávajú ani neprenajímajú a nikdy sa nepoužívajú na reklamu. Dostáva ich len tím poskytovateľa a sprostredkovatelia uvedení nižšie, každý pre svoju časť, na základe zmluvy, ktorá spĺňa článok 28 GDPR. Údaje sú uložené v Európskom hospodárskom priestore. Mapy sa načítavajú z mapového servera, ktorý ako každý web dostane IP adresu návštevníka."
+				]
+			},
+			"transfers": {
+				"heading": "Prenosy mimo Európskeho hospodárskeho priestoru",
+				"body": [
+					"Údaje sa mimo Európskeho hospodárskeho priestoru prenášajú len so zárukami podľa kapitoly V GDPR (rozhodnutie o primeranosti alebo štandardné zmluvné doložky). Každá zmena sprostredkovateľa sa tu oznámi skôr, ako nadobudne účinnosť."
+				]
+			},
+			"automated": {
+				"heading": "Automatizované rozhodovanie",
+				"body": [
+					"Žiadne rozhodnutie o vás sa neprijíma výlučne automatizovanými prostriedkami. O žiadosti o prevzatie rozhoduje človek, ktorý si prečíta jej doklady."
+				]
+			},
+			"rights": {
+				"heading": "Vaše práva",
+				"body": [
+					"Môžete požiadať o prístup k svojim údajom, o ich opravu alebo vymazanie, o obmedzenie ich spracúvania, o ich poskytnutie v prenosnom formáte a namietať proti ich spracúvaniu. Napíšte na adresu uvedenú nižšie; odpoveď dostanete do jedného mesiaca.",
+					"Môžete tiež podať návrh na začatie konania na Úrad na ochranu osobných údajov Slovenskej republiky, slovenský dozorný orgán (článok 77 GDPR), alebo sťažnosť dozornému orgánu štátu, v ktorom žijete alebo pracujete."
+				]
+			},
+			"objection": {
+				"heading": "Námietka proti stránke (článok 21 GDPR)",
+				"body": [
+					"Každý, koho sa stránka týka, vrátane osoby, ktorej meno zariadenie nesie, môže kedykoľvek namietať proti jej zverejneniu bez uvedenia dôvodu. Ak stránka nie je prevzatá, stačí formulár: stránka sa skryje hneď po prijatí žiadosti, po krátkom overení sa vymaže a aktualizácie registrov ju už nikdy nezverejnia. Ak je prevzatá, odstráni ju jej držiteľ zo svojej sekcie."
+				]
+			},
+			"changes": {
+				"heading": "Zmeny týchto informácií",
+				"body": [
+					"Tieto informácie sú návrh. Posúdi ich advokát oprávnený pôsobiť na Slovensku a zodpovedná osoba; každá verzia je datovaná."
+				]
+			}
+		},
+		"fields": {
+			"controller": "Prevádzkovateľ",
+			"address": "Adresa",
+			"email": "Kontakt na žiadosti",
+			"dpo": "Zodpovedná osoba",
+			"effectiveDate": "Dátum účinnosti",
+			"hostingProvider": "Poskytovateľ hostingu (sprostredkovateľ)",
+			"smtp": "Doručovanie e-mailov (sprostredkovateľ)",
+			"authority": "Dozorný orgán"
+		},
+		"objectLink": "Ako namietať proti stránke",
+		"authorityLink": "Úrad na ochranu osobných údajov SR (dataprotection.gov.sk)",
+		"authorityAddress": "Úrad na ochranu osobných údajov Slovenskej republiky, Hraničná 12, 820 07 Bratislava 27"
+	},
+	"TermsSk": {
+		"metaTitle": "Podmienky používania · Apercura",
+		"metaDescription": "Podmienky používania slovenských stránok Apercury: bezplatný, vecný adresár zariadení a lekární dvoch krajov, bez objednávania.",
+		"title": "Podmienky používania",
+		"lead": "Pravidlá používania slovenských stránok Apercury, pre verejnosť aj pre zariadenia.",
+		"sections": {
+			"service": {
+				"heading": "Služba",
+				"body": [
+					"Apercura bezplatne uvádza zdravotnícke zariadenia a lekárne z registrov Banskobystrického a Trnavského samosprávneho kraja (eVÚC). Pokryté sú len tieto dva z ôsmich krajov Slovenska. Uvádza zariadenia, nie lekárov ani iných zamestnancov, ktorí v nich pracujú. Je to len adresár: cez Apercuru sa neobjednávajú termíny ani sa nepredávajú lieky. Prevádzkuje ho poskytovateľ uvedený v právnych informáciách.",
+					"Používanie adresára nevyžaduje účet. Používaním stránky prijímate tieto podmienky."
+				]
+			},
+			"content": {
+				"heading": "Čo stránky obsahujú",
+				"body": [
+					"Stránky uvádzajú vecné informácie z verejných registrov, tak ako ich registre zverejňujú, v neutrálnom poradí, bez hodnotení, recenzií, reklamy a plateného umiestnenia, a neuvádzajú žiadny liek.",
+					"Informácie môžu byť neúplné alebo neaktuálne, najmä údaje Trnavského kraja: pred návštevou si ich overte v zariadení. Každá stránka uvádza, ako nahlásiť chybu."
+				]
+			},
+			"health": {
+				"heading": "Nejde o lekársku radu",
+				"body": [
+					"Apercura neposkytuje lekárske rady a nie je službou prvej pomoci. V núdzi volajte 112 alebo záchrannú zdravotnú službu na čísle 155. Mimo ordinačných hodín vášho lekára sú k dispozícii pohotovostné služby a lekárne s pohotovostnou službou."
+				]
+			},
+			"providers": {
+				"heading": "Pre zariadenia",
+				"body": [
+					"Prevzatie stránky je bezplatné. Vyžaduje doklad, že žiadateľ zariadenie prevádzkuje alebo zaň koná, ktorý pred odovzdaním stránky skontroluje človek.",
+					"Držiteľ stránky zodpovedá za informácie, ktoré doplní. Musia zostať vecné, presné a aktuálne; nesmú propagovať liek ani uvádzať zamestnancov, ktorí s tým nesúhlasili."
+				]
+			},
+			"removal": {
+				"heading": "Odstránenie stránky",
+				"body": [
+					"Každý, koho sa stránka týka, môže kedykoľvek požiadať o jej odstránenie: ako na to, vysvetľuje stránka s údajmi. Prevzatú stránku môže odstrániť len jej držiteľ."
+				]
+			},
+			"liability": {
+				"heading": "Zodpovednosť",
+				"body": [
+					"Poskytovateľ robí všetko pre to, aby bola služba dostupná a presná, nemôže to však zaručiť. Nezodpovedá za informácie, ktoré zariadenia doplnia na svoje stránky. Tieto obmedzenia sa spresnia pri právnom posúdení."
+				]
+			},
+			"ip": {
+				"heading": "Kód a údaje",
+				"body": [
+					"Zdrojový kód je zverejnený pod licenciou AGPL-3.0. Registre Banskobystrického kraja sa používajú podľa licencie CC BY, registre Trnavského kraja podľa CC BY 4.0 a názvy miest z GeoNames podľa CC BY 4.0, každý s uvedením zdroja."
+				]
+			},
+			"law": {
+				"heading": "Rozhodné právo a spory",
+				"body": [
+					"Rozhodné právo sa spresní pri právnom posúdení; kogentné pravidlá ochrany spotrebiteľa štátu bydliska platia vždy. V prípade sporu najprv napíšte na kontaktnú adresu, aby sme hľadali zmierlivé riešenie."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Poskytovateľ",
+			"effectiveDate": "Dátum účinnosti",
+			"contact": "Kontakt"
+		}
+	},
+	"AccessibilitySk": {
+		"metaTitle": "Prístupnosť · Apercura",
+		"metaDescription": "Prístupnosť slovenských stránok Apercury: cieľ WCAG 2.2 AA, čo sa skontrolovalo, čo zostáva a ako nahlásiť problém.",
+		"title": "Prístupnosť",
+		"lead": "Apercura je navrhnutá pre všetkých, aj pre starších a slabozrakých ľudí. Toto vyhlásenie uvádza, kde slovenské stránky stoja.",
+		"sections": {
+			"scope": {
+				"heading": "Rozsah",
+				"body": [
+					"Zákon č. 95/2019 Z. z. o informačných technológiách vo verejnej správe vyžaduje prístupné webové sídla a vyhlásenie o prístupnosti od orgánov verejnej moci a zákon č. 351/2022 Z. z., ktorý preberá európsky akt o prístupnosti, sa vzťahuje na výrobky a služby, ktoré vymenúva, nie na bezplatný adresár. Apercura je súkromný adresár bez verejného financovania, takže toto vyhlásenie je dobrovoľné. Poskytovateľ Apercury sa na každej stránke usiluje o rovnakú úroveň: WCAG 2.1 úrovne AA (EN 301 549) a nad jej rámec WCAG 2.2 AA."
+				]
+			},
+			"status": {
+				"heading": "Kde web stojí",
+				"body": [
+					"Slovenské stránky zdieľajú kód stránok ostatných trhov aj ich testy. Web čiastočne spĺňa WCAG 2.2 AA: vychádza to zo samohodnotenia a automatizovaných testov, zatiaľ nie z úplného auditu, ktorý prebieha."
+				]
+			},
+			"tests": {
+				"heading": "Čo sa skontrolovalo",
+				"list": [
+					"Automatizované kontroly axe-core (pravidlá WCAG 2.0, 2.1 a 2.2, úrovne A a AA) na každom type stránky, pri každom vydaní.",
+					"Prechod len pomocou klávesnice s viditeľným zameraním.",
+					"Text najmenej 18 px, ovládacie prvky najmenej 44 px, nič, čo sa spolieha len na farbu, žiadne vodorovné posúvanie pri šírke 390 px."
+				]
+			},
+			"pending": {
+				"heading": "Čo ešte treba skontrolovať",
+				"list": [
+					"Ručnú kontrolu s čítačkami obrazovky VoiceOver a NVDA v slovenčine.",
+					"Úplný audit podľa WCAG 2.2 AA na vzorke stránok vrátane slovenských textov."
+				]
+			},
+			"feedback": {
+				"heading": "Nahlásiť problém",
+				"body": [
+					"Ak sa niektorá stránka alebo funkcia ťažko používa, napíšte na adresu uvedenú nižšie: uveďte, o ktorú stránku ide a čo vám prekážalo. Odpovieme do jedného mesiaca a v prípade potreby vám informácie poskytneme v inej podobe."
+				]
+			}
+		},
+		"fields": {
+			"contact": "Kontakt",
+			"date": "Dátum tohto vyhlásenia"
+		}
+	},
+	"DataSk": {
+		"metaTitle": "Údaje a zdroje · Apercura",
+		"metaDescription": "Odkiaľ pochádzajú slovenské stránky Apercury (registre eVÚC dvoch krajov, GeoNames), pod akými licenciami a ako stránku opraviť či odstrániť.",
+		"title": "Údaje a zdroje",
+		"lead": "Každá slovenská stránka vzniká z verejného registra. Tu nájdete, odkiaľ údaje pochádzajú, pod akou licenciou a s akým uvedením zdroja, ktoré kraje sú pokryté, čo sa uchováva a prečo, kedy boli aktualizované a ako stránku opraviť alebo odstrániť.",
+		"status": {
+			"heading": "Posledná aktualizácia",
+			"body": "Banskobystrický kraj svoje registre obnovuje každú noc; Trnavský kraj naposledy aktualizoval zariadenia v auguste 2023 a lekárne v decembri 2024. Adresár ich číta každý týždeň. Stránka sa zmení, len keď sa jej údaje zmenia v registri.",
+			"importedAt": "Posledný import",
+			"checkedAt": "Zdroje naposledy skontrolované",
+			"trnavaDate": "Dátum údajov o zariadeniach Trnavského kraja",
+			"notImported": "Slovenský adresár zatiaľ na tomto webe nebol naimportovaný.",
+			"notImportedValue": "Zatiaľ nenaimportované"
+		},
+		"coverage": {
+			"heading": "Pokryté kraje",
+			"body": [
+				"Slovensko nemá celoštátny otvorený zoznam zdravotníckych zariadení: každý z ôsmich samosprávnych krajov vydáva povolenia zariadeniam a lekárňam na svojom území a vedie ich register v spoločnom systéme eVÚC. Len dva svoj register zverejňujú pod otvorenou licenciou, preto sú pokryté len dva.",
+				"Stránky vznikajú pre každé zdravotnícke zariadenie a lekáreň z registrov týchto dvoch krajov, ktoré pacienti navštevujú. Vynechané sú: stanice záchrannej a leteckej záchrannej služby, dispečing dopravnej zdravotnej služby, mobilné odberové miesta z obdobia covidu, tkanivové zariadenia, zariadenia biomedicínskeho výskumu, detenčné ústavy a zariadenia, ktorých upozornenie uvádza, že boli zrušené."
+			],
+			"regionsLabel": "Pokryté",
+			"regions": {
+				"SK032": "Banskobystrický samosprávny kraj: jeho zdravotnícke zariadenia a lekárne, obnovované každú noc",
+				"SK021": "Trnavský samosprávny kraj: jeho zdravotnícke zariadenia k augustu 2023 a lekárne k decembru 2024"
+			},
+			"uncovered": "Zatiaľ nepokryté: {regions}. Ich registre nie sú zverejnené pod otvorenou licenciou; žiadosť je pripravená. Vyhľadávanie tam uvedie, že kraj zatiaľ nie je pokrytý.",
+			"kindsLabel": "Importované",
+			"kinds": {
+				"SK_GP": "Všeobecné ambulancie pre dospelých",
+				"SK_PAEDIATRIC_GP": "Všeobecné ambulancie pre deti a dorast",
+				"SK_GYNAECOLOGY": "Gynekologicko-pôrodnícke ambulancie",
+				"SK_DENTIST": "Ambulancie zubného lekárstva",
+				"SK_ORTHODONTICS": "Ambulancie čeľustnej ortopédie",
+				"SK_DENTAL_HYGIENE": "Ambulancie dentálnej hygieny",
+				"SK_INTERNAL_MEDICINE": "Ambulancie vnútorného lekárstva",
+				"SK_OPHTHALMOLOGY": "Oftalmologické ambulancie",
+				"SK_SURGERY": "Chirurgické ambulancie",
+				"SK_REHABILITATION": "Ambulancie fyziatrie, balneológie a liečebnej rehabilitácie",
+				"SK_NEUROLOGY": "Neurologické ambulancie",
+				"SK_PSYCHIATRY": "Psychiatrické ambulancie",
+				"SK_PSYCHOLOGY": "Ambulancie klinickej psychológie",
+				"SK_ORTHOPAEDICS": "Ortopedické ambulancie",
+				"SK_DERMATOLOGY": "Dermatovenerologické ambulancie",
+				"SK_CARDIOLOGY": "Kardiologické ambulancie",
+				"SK_ENT": "Otorinolaryngologické ambulancie",
+				"SK_SPECIALIST": "Iné špecializované ambulancie (diabetológia, urológia, alergológia, onkológia…)",
+				"SK_EMERGENCY": "Pohotovostné služby pre dospelých a pre deti a dorast",
+				"SK_DENTAL_EMERGENCY": "Zubné pohotovosti",
+				"SK_DIAGNOSTICS": "Zariadenia spoločných vyšetrovacích a liečebných zložiek: laboratóriá, zobrazovacie vyšetrenia, dialýza",
+				"SK_ONE_DAY_CARE": "Zariadenia jednodňovej zdravotnej starostlivosti",
+				"SK_DAY_CENTRE": "Stacionáre",
+				"SK_HOSPITAL": "Nemocnice a liečebne",
+				"SK_POLYCLINIC": "Polikliniky",
+				"SK_HOME_NURSING": "Agentúry domácej ošetrovateľskej starostlivosti",
+				"SK_NURSING_HOUSE": "Domy ošetrovateľskej starostlivosti",
+				"SK_HOSPICE": "Hospice a mobilné hospice",
+				"SK_SPA": "Kúpele",
+				"SK_PHARMACY": "Verejné lekárne",
+				"SK_PHARMACY_BRANCH": "Pobočky verejných lekární",
+				"SK_HOSPITAL_PHARMACY": "Nemocničné lekárne s výdajom verejnosti",
+				"SK_MEDICAL_SUPPLIES": "Výdajne zdravotníckych pomôcok"
+			}
+		},
+		"sources": {
+			"heading": "Zdroje",
+			"body": "Oba kraje zverejňujú svoje registre na ArcGIS Online, každú vrstvu pod licenciou uvedenou pri jej položke; GeoNames zverejňuje názvy miest pod licenciou Creative Commons Attribution 4.0 (CC BY 4.0). Každé uvedenie zdroja nižšie je uvedené doslovne.",
+			"caption": "Zdroje údajov slovenského adresára",
+			"columns": {
+				"source": "Zdroj",
+				"use": "Použitie",
+				"licence": "Licencia a uvedenie zdroja",
+				"frequency": "Aktualizácia"
+			},
+			"items": {
+				"sk-bbsk-zariadenia": {
+					"use": "Zdravotnícke zariadenia Banskobystrického kraja: názvy, druhy, adresy, polohy a pevné telefónne linky (nikdy odborný zástupca, mobilné čísla ani e-mailové adresy)",
+					"frequency": "Každú noc, Banskobystrický samosprávny kraj"
+				},
+				"sk-bbsk-lekarne": {
+					"use": "Lekárne a výdajne zdravotníckych pomôcok Banskobystrického kraja: názvy, druhy, čísla, adresy, polohy a pevné telefónne linky (nikdy odborný zástupca)",
+					"frequency": "Každú noc, Banskobystrický samosprávny kraj"
+				},
+				"sk-ttsk-zariadenia": {
+					"use": "Zdravotnícke zariadenia Trnavského kraja: názvy, druhy, čísla, adresy, polohy a pevné telefónne linky (nikdy odborný zástupca, mobilné čísla ani e-mailové adresy)",
+					"frequency": "Od augusta 2023 nie (naposledy upravené v júli 2025), Trnavský samosprávny kraj"
+				},
+				"sk-ttsk-lekarne": {
+					"use": "Lekárne a výdajne zdravotníckych pomôcok Trnavského kraja: názvy, druhy, čísla, adresy, polohy a pevné telefónne linky",
+					"frequency": "Od decembra 2024 nie, Trnavský samosprávny kraj"
+				},
+				"sk-geonames": {
+					"use": "Osem krajov, 79 okresov a 2 927 obcí s ich PSČ, ktoré umiestňujú každé zariadenie do jeho obce",
+					"frequency": "Priebežne, prispievatelia GeoNames; znova načítané pri importe miest"
+				},
+				"geonames": {
+					"use": "Iné názvy miest, podľa ktorých ich vyhľadávanie nájde: časti obcí a maďarské názvy miest na juhu (Dunaszerdahely, Losonc)",
+					"frequency": "Priebežne, prispievatelia GeoNames; znova načítané pri importe miest"
+				},
+				"map": {
+					"name": "Mapové údaje",
+					"publisher": "Prispievatelia OpenStreetMap, dlaždice OpenFreeMap",
+					"use": "Mapy na stránkach",
+					"frequency": "Priebežne"
+				}
+			},
+			"ccBy": "CC BY 4.0",
+			"ccByRegion": "CC BY (CC BY 4.0 na portáli kraja)",
+			"odbl": "ODbL"
+		},
+		"licence": {
+			"heading": "Licencie registrov",
+			"body": [
+				"Položka každej vrstvy na ArcGIS Online uvádza jej licenciu, ktorú import kontroluje pri každom behu: vrstva, ktorej položka už neuvádza otvorenú licenciu, sa vynechá a jej stránky zostanú nezmenené, kým sa to neoverí. Obe položky Banskobystrického kraja uvádzajú „CC BY“ a jeho portál otvorených údajov ich uvádza ako Creative Commons Attribution 4.0 International; položky Trnavského kraja uvádzajú „Creative Commons Attribution 4.0 International (CC BY 4.0), eVUC“."
+			],
+			"list": [
+				"Každá stránka uvádza svoj kraj a svoj register, ako to licencia vyžaduje, a rovnako aj táto stránka.",
+				"Erb ani logo žiadneho kraja sa nepoužíva.",
+				"Názvy miest z GeoNames sa používajú podľa CC BY 4.0 s uvedením GeoNames.",
+				"Osobné údaje: otvorená licencia nie je právnym základom na spracúvanie osobných údajov. Adresár uvádza zariadenia, nikdy osoby; odborný zástupca, mobilné čísla a e-mailové adresy, ktoré registre zverejňujú, sa nikdy nečítajú.",
+				"Stránky uvádzajú údaje registrov bez ich skreslenia a meno kraja nikdy nepoužívajú na odporúčanie Apercury."
+			],
+			"itemsHeading": "Vrstvy a ich licencie",
+			"items": {
+				"bbsk-zariadenia": "Zdravotnícke zariadenia, Banskobystrický kraj (arcgis.com)",
+				"bbsk-lekarne": "Lekárne, Banskobystrický kraj (arcgis.com)",
+				"ttsk-zariadenia": "Zdravotnícke zariadenia v TTSK, Trnavský kraj (arcgis.com)",
+				"ttsk-lekarne": "EVUC Lekárne TTSK (aktualizované), Trnavský kraj (arcgis.com)"
+			}
+		},
+		"pages": {
+			"heading": "Čo stránka uvádza",
+			"body": [
+				"Jedna stránka na zariadenie alebo lekáreň, s názvom, ako ho uvádza jej register, pod jej druhom: zariadenie nazvané menom svojho lekára najprv uvádza, čo je („Všeobecná ambulancia pre dospelých“)."
+			],
+			"list": [
+				"Riadky registra o jednom zariadení (jeden na každú zmluvu na tej istej adrese) tvoria jednu stránku.",
+				"Zariadenie sa umiestni do svojej obce: podľa kódu obce, ktorý uvádza jeho register, inak podľa názvu obce v jeho okrese.",
+				"Pevná telefónna linka sa zobrazí, ak ju register uvádza; mobilné číslo nikdy, lebo je rovnako často linkou osoby ako miesta.",
+				"Stránky Trnavského kraja uvádzajú, aké staré sú ich údaje."
+			]
+		},
+		"identifiers": {
+			"heading": "Identifikátory",
+			"body": [
+				"Adresa každej stránky končí kľúčom, ktorý uvádza, z ktorého registra pochádza, aby sa stránka dala nájsť a overiť pri zdroji:"
+			],
+			"list": [
+				"/sk/zariadenie/lekaren-priklad-bl14019: lekáreň Banskobystrického kraja a jej číslo v registri (14019).",
+				"/sk/zariadenie/…-t26863 a …-tl11719: zdravotnícke zariadenie a lekáreň Trnavského kraja s ich číslami v jeho registroch.",
+				"/sk/zariadenie/…-b3fa9c01b2e: zdravotnícke zariadenie Banskobystrického kraja, ktorého register čísluje poskytovateľov, nie zariadenia: kľúč odvodený z čísla poskytovateľa, druhu, názvu a adresy.",
+				"Číslo osoby (rodné číslo, kód lekára) sa nikdy nepoužíva."
+			]
+		},
+		"correct": {
+			"heading": "Oprava chyby",
+			"body": [
+				"Stránky opakujú registre: trvalá oprava sa robí pri zdroji a stránka ju prevezme pri ďalšom importe.",
+				"Pri čomkoľvek inom použite formulár: každé hlásenie skontrolujeme."
+			],
+			"list": [
+				"Zariadenie alebo lekáreň ohlási zmenu názvu, adresy alebo telefónu samosprávnemu kraju, ktorý mu vydal povolenie a ktorý aktualizuje svoj register eVÚC."
+			],
+			"formTitle": "Nahlásiť chybu",
+			"formBody": "Uveďte adresu stránky a čo je nesprávne."
+		},
+		"remove": {
+			"heading": "Odstránenie stránky",
+			"body": [
+				"Každý, koho sa stránka týka, vrátane osoby, ktorej meno zariadenie nesie, môže kedykoľvek namietať proti jej zverejneniu bez uvedenia dôvodu (článok 21 GDPR). Neprevzatá stránka sa skryje hneď po prijatí žiadosti a po krátkom overení sa vymaže; s aktualizáciami registrov sa už nevráti. Prevzatú stránku odstráni jej držiteľ zo svojej sekcie."
+			],
+			"formTitle": "Požiadať o odstránenie stránky",
+			"formBody": "Uveďte adresu stránky a e-mailovú adresu, na ktorú vám môžeme odpovedať."
+		}
+	}
+}

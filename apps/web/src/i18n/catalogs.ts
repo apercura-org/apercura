@@ -210,18 +210,18 @@ export function messagesFor(locale: Locale): Messages {
 																									? // Slovakia: the English catalog, with the Slovak texts on top.
 																										(mergeMessages(en, sk as Tree) as Messages)
 																									: locale === "fr-BE"
-																									? // Belgium in French: the French catalog, with Belgium's overrides on top.
-																										(mergeMessages(
-																											messagesFor("fr") as Tree,
-																											frBE as Tree,
-																										) as Messages)
-																									: locale === "da-DK"
-																										? // Denmark: the English catalog, with the Danish texts on top.
-																											(mergeMessages(en, da as Tree) as Messages)
-																										: (mergeMessages(
-																												en,
-																												CATALOGS[locale] as Tree,
-																											) as Messages);
+																										? // Belgium in French: the French catalog, with Belgium's overrides on top.
+																											(mergeMessages(
+																												messagesFor("fr") as Tree,
+																												frBE as Tree,
+																											) as Messages)
+																										: locale === "da-DK"
+																											? // Denmark: the English catalog, with the Danish texts on top.
+																												(mergeMessages(en, da as Tree) as Messages)
+																											: (mergeMessages(
+																													en,
+																													CATALOGS[locale] as Tree,
+																												) as Messages);
 		merged.set(locale, found);
 	}
 	return found;

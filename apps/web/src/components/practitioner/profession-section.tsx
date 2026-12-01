@@ -193,6 +193,12 @@ export async function ProfessionSection({
 	// a branch by its pharmacy's and its own, as the agency's list numbers them. The pharmacist who
 	// holds the licence is never read.
 	const danish = payload.country === "DK";
+
+	// Slovakia lists the facilities and pharmacies of two regions' eVÚC registers: a pharmacy and a
+	// Trnava facility by their number in their register, a Banská Bystrica facility by its register
+	// alone (it numbers providers, not facilities). The professional representative the registers
+	// name is never read.
+	const slovak = payload.country === "SK";
 	// Sweden lists facilities: a pharmacy's GLN, its licence (Läkemedelsverket's case number and
 	// the day it took effect) and the company that holds it; a health centre's HSA-id and the care
 	// provider that runs it. A holder that is a person is never stored.
@@ -367,6 +373,40 @@ export async function ProfessionSection({
 							) : null
 						}
 					/>
+				) : slovak ? (
+					payload.idScheme === "SK-BBSK" ? (
+						<Fact
+							label={t("slovakFacts.register")}
+							value={
+								<>
+									<span lang="sk">{t("slovakFacts.registerValue")}</span>
+									<span className="mt-1 block text-meta text-ink-muted">
+										{t("slovakFacts.registerNote")}
+									</span>
+								</>
+							}
+						/>
+					) : (
+						<Fact
+							label={
+								payload.idScheme === "SK-TTSK"
+									? t("slovakFacts.facilityNumber")
+									: t("slovakFacts.pharmacyNumber")
+							}
+							value={
+								<>
+									<span className="tabular-nums">{payload.nationalId}</span>
+									<span className="mt-1 block text-meta text-ink-muted">
+										{payload.idScheme === "SK-TTSK"
+											? t("slovakFacts.ttskFacilityNote")
+											: payload.idScheme === "SK-TTSK-LEK"
+												? t("slovakFacts.ttskPharmacyNote")
+												: t("slovakFacts.bbskPharmacyNote")}
+									</span>
+								</>
+							}
+						/>
+					)
 				) : belgian ? (
 					<Fact
 						label={

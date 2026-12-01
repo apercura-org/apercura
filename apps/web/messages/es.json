@@ -106,6 +106,7 @@
 			"HR": "Croacia",
 			"NL": "Países Bajos",
 			"BE": "Bélgica",
+			"SK": "Eslovaquia",
 			"DK": "Dinamarca"
 		}
 	},
@@ -811,6 +812,16 @@
 			"pharmacyNote": "The pharmacy’s number in the Danish Medicines Agency’s list of the units that dispense prescriptions (Lægemiddelstyrelsen).",
 			"branchNumber": "Branch number",
 			"branchNote": "A branch of pharmacy no. {pharmacy}: a smaller pharmacy it runs elsewhere under its licence, numbered after it in the Danish Medicines Agency’s list."
+		},
+		"slovakFacts": {
+			"pharmacyNumber": "Pharmacy number (eVÚC)",
+			"facilityNumber": "Facility number (eVÚC)",
+			"register": "Register",
+			"registerValue": "The Banská Bystrica region’s register of health facilities (eVÚC)",
+			"registerNote": "The register numbers the provider that runs a facility, not the facility itself.",
+			"bbskPharmacyNote": "The pharmacy’s number in the Banská Bystrica region’s register of human pharmacy (eVÚC).",
+			"ttskPharmacyNote": "The pharmacy’s number in the Trnava region’s register of human pharmacy (eVÚC), as of December 2024.",
+			"ttskFacilityNote": "The facility’s number in the Trnava region’s register of health facilities (eVÚC), as of August 2023."
 		}
 	},
 	"Institutional": {
@@ -2247,7 +2258,39 @@
 			"ljekarnicki-depo": "Depósito farmacéutico",
 			"bolnica": "Hospital",
 			"folkeapotek": "Farmacia",
-			"apoteksfilial": "Sucursal de farmacia"
+			"apoteksfilial": "Sucursal de farmacia",
+			"vseobecna-ambulancia-pre-dospelych": "Consulta de medicina general para adultos",
+			"vseobecna-ambulancia-pre-deti-a-dorast": "Consulta de medicina general para niños y adolescentes",
+			"gynekologicko-porodnicka-ambulancia": "Consulta de ginecología y obstetricia",
+			"ambulancia-zubneho-lekarstva": "Clínica dental",
+			"ambulancia-celustnej-ortopedie": "Consulta de ortodoncia",
+			"ambulancia-dentalnej-hygieny": "Consulta de higiene dental",
+			"ambulancia-vnutorneho-lekarstva": "Consulta de medicina interna",
+			"oftalmologicka-ambulancia": "Consulta de oftalmología",
+			"chirurgicka-ambulancia": "Consulta de cirugía",
+			"ambulancia-fyziatrie-balneologie-a-liecebnej-rehabilitacie": "Consulta de medicina física y rehabilitación",
+			"neurologicka-ambulancia": "Consulta de neurología",
+			"psychiatricka-ambulancia": "Consulta de psiquiatría",
+			"ambulancia-klinickej-psychologie": "Consulta de psicología clínica",
+			"ortopedicka-ambulancia": "Consulta de ortopedia",
+			"dermatovenerologicka-ambulancia": "Consulta de dermatología",
+			"kardiologicka-ambulancia": "Consulta de cardiología",
+			"otorinolaryngologicka-ambulancia": "Consulta de otorrinolaringología",
+			"specializovana-ambulancia": "Consulta especializada",
+			"ambulancia-pohotovostnej-sluzby": "Servicio de urgencias fuera de horario",
+			"zubna-pohotovost": "Urgencias dentales fuera de horario",
+			"zariadenie-spolocnych-vysetrovacich-a-liecebnych-zloziek": "Unidad de diagnóstico y tratamiento",
+			"zariadenie-jednodnovej-zdravotnej-starostlivosti": "Centro de atención de un día",
+			"stacionar": "Hospital de día",
+			"nemocnica": "Hospital",
+			"agentura-domacej-osetrovatelskej-starostlivosti": "Agencia de enfermería a domicilio",
+			"dom-osetrovatelskej-starostlivosti": "Residencia de enfermería",
+			"hospic": "Hospicio",
+			"kupelne-zariadenie": "Balneario",
+			"verejna-lekaren": "Farmacia",
+			"pobocka-verejnej-lekarne": "Sucursal de farmacia",
+			"nemocnicna-lekaren": "Farmacia hospitalaria abierta al público",
+			"vydajna-zdravotnickych-pomocok": "Punto de dispensación de productos sanitarios"
 		},
 		"listing": {
 			"aerzte": "Médicos sin especialidad indicada",
@@ -2603,7 +2646,34 @@
 			"laboratoriji": "Laboratorios",
 			"ljekarne": "Farmacias",
 			"bolnice": "Hospitales",
-			"apoteker": "Farmacias"
+			"apoteker": "Farmacias",
+			"vseobecni-lekari-pre-dospelych": "Medicina general para adultos",
+			"vseobecni-lekari-pre-deti-a-dorast": "Medicina general para niños y adolescentes",
+			"gynekologicke-ambulancie": "Consultas de ginecología",
+			"zubne-ambulancie": "Clínicas dentales",
+			"interne-ambulancie": "Consultas de medicina interna",
+			"ocne-ambulancie": "Consultas de oftalmología",
+			"chirurgicke-ambulancie": "Consultas de cirugía",
+			"fyziatria-a-rehabilitacia": "Medicina física y rehabilitación",
+			"neurologicke-ambulancie": "Consultas de neurología",
+			"psychiatricke-ambulancie": "Consultas de psiquiatría",
+			"klinicki-psychologovia": "Consultas de psicología clínica",
+			"ortopedicke-ambulancie": "Consultas de ortopedia",
+			"kozne-ambulancie": "Consultas de dermatología",
+			"kardiologicke-ambulancie": "Consultas de cardiología",
+			"orl-ambulancie": "Consultas de otorrinolaringología",
+			"ine-specializovane-ambulancie": "Otras consultas especializadas",
+			"pohotovostne-sluzby": "Servicios de urgencias fuera de horario",
+			"laboratoria-a-zobrazovacie-vysetrenia": "Laboratorios y diagnóstico por imagen",
+			"jednodnova-zdravotna-starostlivost": "Atención de un día",
+			"stacionare": "Hospitales de día",
+			"nemocnice": "Hospitales",
+			"polikliniky": "Policlínicas",
+			"domaca-osetrovatelska-starostlivost": "Enfermería a domicilio",
+			"osetrovatelske-domy-a-hospice": "Residencias de enfermería y hospicios",
+			"kupele": "Balnearios",
+			"lekarne": "Farmacias",
+			"vydajne-zdravotnickych-pomocok": "Puntos de dispensación de productos sanitarios"
 		},
 		"practiceKind": {
 			"office": "Consulta",
@@ -3647,7 +3717,11 @@
 			"NL-RIVM": "Número de centro del RIVM",
 			"BE-VAZG": "Número CoBRHA (Flandes)",
 			"BE-AVIQ": "Número SPW (Valonia)",
-			"DK-LMST": "Danish Medicines Agency’s pharmacy number"
+			"DK-LMST": "Danish Medicines Agency’s pharmacy number",
+			"SK-BBSK": "Clave del centro (región de Banská Bystrica, eVÚC)",
+			"SK-BBSK-LEK": "Número de la farmacia (región de Banská Bystrica, eVÚC)",
+			"SK-TTSK": "Número del centro (región de Trnava, eVÚC)",
+			"SK-TTSK-LEK": "Número de la farmacia (región de Trnava, eVÚC)"
 		}
 	},
 	"Onboarding": {
@@ -13779,6 +13853,480 @@
 			"heading": "Remove a page",
 			"body": [
 				"Anyone a page concerns can object to its publication at any time, without giving a reason (GDPR article 21). An unclaimed page is hidden as soon as the request arrives and deleted after a light check; it never comes back with the new editions of the list. A claimed page is removed by its holder, from their space."
+			],
+			"formTitle": "Ask for a page to be removed",
+			"formBody": "Give the address of the page and an e-mail address where we can answer you."
+		}
+	},
+	"LegalNoticeSk": {
+		"metaTitle": "Legal notice (Slovakia) · Apercura",
+		"metaDescription": "Legal notice of Apercura’s Slovak pages: the provider, its address, e-mail, registration and VAT numbers (Electronic Commerce Act, section 4).",
+		"title": "Legal notice",
+		"lead": "Who provides the Slovak pages of Apercura (apercura.org/sk): the information that section 4 of the Slovak Electronic Commerce Act (zákon č. 22/2004 Z. z. o elektronickom obchode) asks a provider of an information society service to give.",
+		"sections": {
+			"provider": {
+				"heading": "Service provider (Electronic Commerce Act, section 4)",
+				"body": [
+					"The Slovak pages of Apercura are provided by the entity below: its name, its address, its e-mail address and, where they apply, its registration and its VAT number. It runs the directory and answers for its content.",
+					"The provider is established in another state of the European Economic Area: its service follows the rules of that state within the coordinated field of the E-Commerce Directive, and this notice gives the information Slovak law asks for as well. No licence is required to run a directory, so no licensing authority is named."
+				]
+			},
+			"service": {
+				"heading": "The service",
+				"body": [
+					"A free directory of the health facilities and pharmacies of the Banská Bystrica and Trnava self-governing regions, from the registers these regions publish as open data (eVÚC), without advertising, with a space where a facility can complete its own page. Only two of Slovakia’s eight regions are covered: the six others do not publish their registers under an open licence yet. Pages are facilities and pharmacies, never the doctors or other staff who work in them. No appointment is booked and no medicine is sold through Apercura."
+				]
+			},
+			"marketing": {
+				"heading": "Factual pages",
+				"body": [
+					"The pages are not advertising: they show facts from public registers (name, kind of facility, address, telephone, number) in a neutral order, without ratings, reviews, advertising or paid placement, in keeping with the Advertising Act (zákon č. 147/2001 Z. z. o reklame). No medicine is named or promoted, so the rules on advertising for medicines of the Medicines Act (zákon č. 362/2011 Z. z.) are never engaged. A facility that completes its page is bound by the same rules."
+				]
+			},
+			"editor": {
+				"heading": "Responsible for the content",
+				"body": [
+					"The person below is responsible for what the provider publishes. Information a facility adds to its own page is its own responsibility; as a host of information provided by its users, the provider answers for it only under the conditions of the Digital Services Act (Regulation (EU) 2022/2065, article 6)."
+				]
+			},
+			"liability": {
+				"heading": "Content of the pages",
+				"body": [
+					"The directory is built from public registers (the Banská Bystrica and Trnava regions’ registers of health facilities and of human pharmacy, eVÚC), placed in the regions, districts and municipalities of GeoNames. It can be incomplete or out of date, the Trnava region’s data most of all (August 2023 for its facilities, December 2024 for its pharmacies): check the information with the facility before you go. Every page says how to report an error."
+				]
+			},
+			"ip": {
+				"heading": "Code and data",
+				"body": [
+					"The source code of Apercura is published under the AGPL-3.0 licence. The Banská Bystrica region’s registers are reused under the licence their items state, “CC BY” (Creative Commons Attribution 4.0 on the region’s open-data portal), the Trnava region’s under Creative Commons Attribution 4.0 (CC BY 4.0), and GeoNames’ place names under CC BY 4.0, each with its credit. The data page lists every source with its credit."
+				]
+			},
+			"review": {
+				"heading": "Status of this text",
+				"body": [
+					"This text is a draft, written before the legal entity was set up. It will be reviewed by a lawyer admitted in Slovakia (advokát) before the Slovak pages are announced."
+				]
+			}
+		},
+		"fields": {
+			"name": "Name",
+			"legalForm": "Legal form",
+			"registration": "Registration (register and number)",
+			"address": "Address",
+			"phone": "Phone",
+			"email": "E-mail address",
+			"vatId": "VAT number",
+			"editor": "Responsible for the content"
+		},
+		"dataLink": "Data and sources"
+	},
+	"PrivacySk": {
+		"metaTitle": "Privacy (Slovakia) · Apercura",
+		"metaDescription": "What data Apercura’s Slovak pages process, where from, why and for how long, and your rights, objection included (GDPR articles 13, 14, 21).",
+		"title": "Privacy",
+		"lead": "What data the Slovak pages of Apercura process, where it comes from, why, for how long and by whom, and how to exercise your rights under the General Data Protection Regulation (GDPR) and the Slovak Personal Data Protection Act (zákon č. 18/2018 Z. z. o ochrane osobných údajov).",
+		"sections": {
+			"controller": {
+				"heading": "Who is responsible",
+				"body": [
+					"The provider named in the legal notice is the controller of the directory, of the accounts of facilities, of claims and of the requests sent through the site."
+				]
+			},
+			"directory": {
+				"heading": "Directory: data about facilities and pharmacies",
+				"body": [
+					"Data: for a health facility or a pharmacy of the Banská Bystrica or Trnava region’s register, its name as the register gives it, its kind (a general practice for adults, a dental practice, a pharmacy…), its street address, postcode and municipality, its point on the map where the register gives one, a fixed telephone line where it gives one, and, for a pharmacy or a Trnava facility, its number in the register. A facility that claims its page can add a presentation, languages, a photo and opening hours.",
+					"Many facilities are named after the doctor who runs them (“Všeobecná ambulancia pre dospelých, MUDr. …, Zvolen, (… s.r.o.)”): about a third of the Banská Bystrica region’s. The page keeps that name as the register gives it, because it is the facility’s name, and says first what the facility is, by its kind.",
+					"Never read nor stored, although the registers publish them: the professional representative (odborný zástupca) and any other named staff, mobile numbers, e-mail addresses, the operator’s address, the insurers, the opening hours and the notices. A facility whose notice says it was closed is not listed.",
+					"Identifier: a page ends with a key: the facility’s or pharmacy’s number in its register, or, for a Banská Bystrica facility, whose register numbers providers and not facilities, a key derived from its provider’s number, kind, name and address; never a person’s number.",
+					"Purpose: letting the public find a health facility or a pharmacy, where it is and what it is. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
+					"Retention: as long as the register lists the facility. A page disappears after two imports in which it is no longer listed; a page removed after an objection is never published again.",
+					"Information: the data does not come from the facilities or the people they are named after (GDPR article 14). Writing to each of them would involve a disproportionate effort (article 14(5)(b)): the registers publish no address for it but private e-mail addresses and mobile numbers, which the directory never reads. This notice, the data page and a notice on every page make the information public."
+				]
+			},
+			"people": {
+				"heading": "Facilities, not people",
+				"body": [
+					"A Slovak page is a facility or a pharmacy, never a person’s profile: there is no page of a doctor, no first and last name field, no profession of a person. A facility’s name may still contain a person’s name, and a sole trader’s facility is run by a person; such information is then personal data of that person. Anyone it concerns can object, and the page is removed.",
+					"Nothing else about any person is collected: no professional representative, no birth number, no private address, no mobile number, no e-mail, no ratings and no reviews. No patient’s data, and no health data, is processed by the directory."
+				]
+			},
+			"sources": {
+				"heading": "Sources",
+				"body": [
+					"Health facilities and pharmacies come from the eVÚC registers of the Banská Bystrica self-governing region (Banskobystrický samosprávny kraj, “CC BY”) and of the Trnava self-governing region (Trnavský samosprávny kraj, Creative Commons Attribution 4.0); regions, districts, municipalities and postcodes from GeoNames, under Creative Commons Attribution 4.0 (CC BY 4.0). Each source is credited:"
+				]
+			},
+			"balancing": {
+				"heading": "Legitimate interests assessment",
+				"body": [
+					"Purpose: patients need to know which health facilities and pharmacies exist where and what kind of care they give, a need the two regions already meet by publishing their registers as open data for anyone to reuse.",
+					"Necessity: only the facility’s data from the registers is shown, data the regions make public anyway, and less of it: no professional representative, no mobile number, no e-mail, nothing about private life, no ratings, no reviews. A facility named after its doctor cannot be named another way without misnaming it, and a patient sent there looks for that name; the doctor’s name is shown only inside the facility’s name, as the register publishes it.",
+					"Balance: a professional context, factual information, a neutral order, no advertising, the minimum of the registers’ fields, a place at the facility’s address as the register gives it, an objection that hides a page at once and keeps it from coming back, corrections at the source, and pages that follow every update of the registers. A facility the region licenses, under the name its holder chose, expects to be found in a directory repeating that information. Weighing these points, the interests of patients prevail, and anyone a page concerns, the person a facility is named after included, can object without giving a reason."
+				]
+			},
+			"accounts": {
+				"heading": "Accounts and claims",
+				"body": [
+					"Data: e-mail address, name, password (stored hashed), second authentication factor, the documents sent to claim a page (proof that the claimant runs the facility or acts for it) and team members.",
+					"Purposes: managing the account and checking that a page is claimed by the right facility. Legal bases: performance of the terms of use (article 6(1)(b)) and the legitimate interests of securing the service (article 6(1)(f)).",
+					"Retention: the account is kept until it is deleted; supporting documents, encrypted, are erased 30 days after the decision."
+				]
+			},
+			"requests": {
+				"heading": "Error reports, objections and contact requests",
+				"body": [
+					"Data: the message, the contact e-mail address when one is given and the page concerned; for a “this is my page” request also the name and phone number. Free text is encrypted.",
+					"Purposes: correcting errors, applying objections and helping a facility that cannot claim its page online. Legal bases: legitimate interests (article 6(1)(f)) and the right to object (article 21).",
+					"Retention: a report is deleted 6 months after it is closed, a rejected objection one year after its decision, a contact request 12 months after the last exchange. Once an objection is confirmed, or the holder of a claimed page removes it, the page and the data about it are deleted at once, the objection included; all that is kept is a record of the removal (the identifier of the page, the country, the reason, who recorded it and when), so that it is never published again."
+				]
+			},
+			"technical": {
+				"heading": "Technical data and cookies",
+				"body": [
+					"Only cookies strictly necessary to the service are set: the session of signed-in facilities. No advertising or audience measurement cookies, no trackers and no third-party pixels: the Electronic Communications Act (zákon č. 452/2021 Z. z., section 109(8)) asks no consent for cookies strictly necessary to a service the user asks for. Your device also keeps the light or dark display you choose, if you choose one; it is never sent to the site.",
+					"To limit abuse, IP addresses are transformed with a keyed function before being counted and never stored as such; sessions record a truncated IP address. Views of claimed pages are counted without a cookie or identifier, and only the page’s holder sees them."
+				]
+			},
+			"audience": {
+				"heading": "Audience measurement",
+				"body": [
+					"To understand how the site is used and improve it, visits are measured with Umami, open-source software the publisher runs on its own server: no third party receives the data, and your browser only ever talks to this site. What is measured: the page visited, without its query string (what you search for is never sent), the site you came from (its domain only), the screen size and the browser language, and a few events: a search sent (only whether a kind of place and a place were given), the kind of suggestion chosen, a click on a call button, a change of country, a page not found.",
+					"What is never measured: the facilities’ space, account pages or anything that could identify a patient. No cookie is set and nothing is stored on your device. Your IP address is shortened (its last part removed) before it leaves the site’s server, is used only to estimate the country and city and to tell visits apart within the same month, and is never stored. The results are aggregate statistics: they are never combined with other data, never used to follow anyone from one site to another, and never shared.",
+					"This measurement is designed to need no consent: it is run by the publisher alone, strictly limited to producing audience statistics, with no cookie, nothing stored on your device and no tracking from one site to another. Lawful basis: the publisher’s legitimate interest in knowing how the service is used. Retention: 25 months, after which the data is deleted.",
+					"To opt out, turn on Global Privacy Control or Do Not Track in your browser: nothing is sent at all. You can also object at any time by writing to the contact address on this page."
+				]
+			},
+			"recipients": {
+				"heading": "Recipients and processors",
+				"body": [
+					"Data is neither sold nor rented, and never used for advertising. Only the provider’s team and the processors below receive it, each for its own part, under a contract that meets GDPR article 28. Data is hosted in the European Economic Area. Maps are loaded from a tile server, which receives the visitor’s IP address like any website."
+				]
+			},
+			"transfers": {
+				"heading": "Transfers outside the European Economic Area",
+				"body": [
+					"Data is transferred outside the European Economic Area only under the safeguards of chapter V of the GDPR (an adequacy decision or standard contractual clauses). Any change of processor will be announced here before it takes effect."
+				]
+			},
+			"automated": {
+				"heading": "Automated decisions",
+				"body": [
+					"No decision about you is taken by automated means alone. A claim is decided by a person, who reads its documents."
+				]
+			},
+			"rights": {
+				"heading": "Your rights",
+				"body": [
+					"You can ask to access your data, to have it corrected or erased, to restrict its processing, to receive it in a portable format and to object to its processing. Write to the address below; you will get an answer within one month.",
+					"You can also lodge a complaint with the Office for Personal Data Protection of the Slovak Republic (Úrad na ochranu osobných údajov Slovenskej republiky), Slovakia’s supervisory authority (GDPR article 77), or with the supervisory authority of the country where you live or work."
+				]
+			},
+			"objection": {
+				"heading": "Objecting to a page (GDPR article 21)",
+				"body": [
+					"Anyone a page concerns, the person a facility is named after included, can object to its publication at any time, without giving a reason. If the page is unclaimed, a form is enough: the page is hidden as soon as the request arrives, deleted after a light check, and the updates of the registers never publish it again. If it is claimed, its holder removes it from their space."
+				]
+			},
+			"changes": {
+				"heading": "Updates to this notice",
+				"body": [
+					"This notice is a draft. It will be reviewed by a lawyer admitted in Slovakia and by the data protection officer; every version is dated."
+				]
+			}
+		},
+		"fields": {
+			"controller": "Controller",
+			"address": "Address",
+			"email": "Contact for requests",
+			"dpo": "Data protection officer",
+			"effectiveDate": "Effective date",
+			"hostingProvider": "Hosting provider (processor)",
+			"smtp": "E-mail delivery (processor)",
+			"authority": "Supervisory authority"
+		},
+		"objectLink": "How to object to a page",
+		"authorityLink": "The Office for Personal Data Protection (dataprotection.gov.sk)",
+		"authorityAddress": "Úrad na ochranu osobných údajov Slovenskej republiky, Hraničná 12, 820 07 Bratislava 27"
+	},
+	"TermsSk": {
+		"metaTitle": "Terms of use (Slovakia) · Apercura",
+		"metaDescription": "Terms of use of Apercura’s Slovak pages: a free, factual directory of two regions’ health facilities and pharmacies, without booking.",
+		"title": "Terms of use",
+		"lead": "The rules for using the Slovak pages of Apercura, for the public and for facilities alike.",
+		"sections": {
+			"service": {
+				"heading": "The service",
+				"body": [
+					"Apercura lists, free of charge, the health facilities and pharmacies of the Banská Bystrica and Trnava self-governing regions’ registers (eVÚC). Only these two of Slovakia’s eight regions are covered. It lists facilities, not the doctors or other staff who work in them. It is a directory only: no appointment is booked and no medicine is sold through Apercura. It is run by the provider named in the legal notice.",
+					"Using the directory requires no account. Using the site means accepting these terms."
+				]
+			},
+			"content": {
+				"heading": "What the pages contain",
+				"body": [
+					"Pages show factual information from public registers, as they publish it, in a neutral order, without ratings, reviews, advertising or paid placement, and name no medicine.",
+					"The information may be incomplete or out of date, the Trnava region’s most of all: check it with the facility before you go. Every page says how to report an error."
+				]
+			},
+			"health": {
+				"heading": "Not medical advice",
+				"body": [
+					"Apercura gives no medical advice and is not an emergency service. In an emergency, call 112 or the ambulance service on 155. Outside your doctor’s hours, the out-of-hours services (pohotovosť) and the pharmacies on duty take over."
+				]
+			},
+			"providers": {
+				"heading": "For facilities",
+				"body": [
+					"Claiming a page is free. It requires a document proving that the claimant runs the facility or acts for it, checked by a person before the page is handed over.",
+					"The holder of a page is responsible for the information they add. It must stay factual, accurate and up to date; it must not promote a medicine, nor name staff who have not agreed to it."
+				]
+			},
+			"removal": {
+				"heading": "Removing a page",
+				"body": [
+					"Anyone a page concerns can ask for it to be removed at any time: the data page explains how. A claimed page can only be removed by its holder."
+				]
+			},
+			"liability": {
+				"heading": "Liability",
+				"body": [
+					"The provider does its best to keep the service available and accurate, but cannot guarantee it. It is not responsible for the information facilities add to their pages. These limits will be specified during the legal review."
+				]
+			},
+			"ip": {
+				"heading": "Code and data",
+				"body": [
+					"The source code is published under the AGPL-3.0 licence. The Banská Bystrica region’s registers are reused under CC BY, the Trnava region’s under CC BY 4.0, and GeoNames’ place names under CC BY 4.0, each with its credit."
+				]
+			},
+			"law": {
+				"heading": "Governing law and disputes",
+				"body": [
+					"The governing law will be specified during the legal review; the mandatory consumer protection rules of the country of residence always apply. In case of a dispute, first write to the contact address to look for an amicable solution."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Provider",
+			"effectiveDate": "Effective date",
+			"contact": "Contact"
+		}
+	},
+	"AccessibilitySk": {
+		"metaTitle": "Accessibility (Slovakia) · Apercura",
+		"metaDescription": "Accessibility of Apercura’s Slovak pages: the WCAG 2.2 AA target, what was checked, what remains, and how to report a problem.",
+		"title": "Accessibility",
+		"lead": "Apercura is designed for everyone, including older and low-vision people. This statement says where the Slovak pages stand.",
+		"sections": {
+			"scope": {
+				"heading": "Scope",
+				"body": [
+					"The Slovak Act on Information Technologies in Public Administration (zákon č. 95/2019 Z. z.) asks public sector bodies for accessible websites and an accessibility statement, and the act transposing the European Accessibility Act (zákon č. 351/2022 Z. z.) covers the products and services it lists, not a free directory. Apercura is a private directory without public funding, so this statement is voluntary. Apercura’s provider aims for the same level on every page: WCAG 2.1 level AA (EN 301 549), and WCAG 2.2 AA beyond it."
+				]
+			},
+			"status": {
+				"heading": "Where the site stands",
+				"body": [
+					"The Slovak pages share the code of the other markets’ pages and their tests. The site partially meets WCAG 2.2 AA: this rests on a self-assessment and automated tests, not yet on a full audit, which is in progress."
+				]
+			},
+			"tests": {
+				"heading": "What was checked",
+				"list": [
+					"Automated axe-core checks (WCAG 2.0, 2.1 and 2.2 rules, levels A and AA) on every page type, at every release.",
+					"Keyboard-only journeys with a visible focus.",
+					"Body text of at least 18 px, targets of at least 44 px, nothing that relies on colour alone, no horizontal scrolling at 390 px."
+				]
+			},
+			"pending": {
+				"heading": "What remains to be checked",
+				"list": [
+					"A manual pass with the VoiceOver and NVDA screen readers, in Slovak.",
+					"A full audit against WCAG 2.2 AA on a sample of pages, including the Slovak texts."
+				]
+			},
+			"feedback": {
+				"heading": "Report a problem",
+				"body": [
+					"If a page or a feature is hard to use, write to the address below: say which page and what blocked you. We answer within one month and, where needed, give you the information in another form."
+				]
+			}
+		},
+		"fields": {
+			"contact": "Contact",
+			"date": "Date of this statement"
+		}
+	},
+	"DataSk": {
+		"metaTitle": "Data and sources (Slovakia) · Apercura",
+		"metaDescription": "Where Apercura’s Slovak pages come from (two regions’ eVÚC registers, GeoNames), under which licences, and how to correct or remove a page.",
+		"title": "Data and sources",
+		"lead": "Every Slovak page is built from a public register. Here is where the data comes from, under which licence and credit, which regions are covered, what is kept and why, when it was updated, and how to correct or remove a page.",
+		"status": {
+			"heading": "Last update",
+			"body": "The Banská Bystrica region rebuilds its registers every night; the Trnava region last updated its facilities in August 2023 and its pharmacies in December 2024. The directory reads them every week. A page changes only when its facts change in the register.",
+			"importedAt": "Last import",
+			"checkedAt": "Sources last checked",
+			"trnavaDate": "Date of the Trnava region’s facilities",
+			"notImported": "The Slovak directory has not been imported yet on this site.",
+			"notImportedValue": "Not imported yet"
+		},
+		"coverage": {
+			"heading": "Regions covered",
+			"body": [
+				"Slovakia has no national open list of its health facilities: each of its eight self-governing regions licenses the facilities and pharmacies on its territory and keeps its register in the shared eVÚC system. Only two publish theirs under an open licence, so only two are covered.",
+				"Pages are generated for every health facility and pharmacy of these two regions’ registers that patients go to. Left out: ambulance and helicopter bases, the transport dispatch, the mobile sampling points of the Covid years, tissue banks, research and detention facilities, and the facilities whose notice says they were closed."
+			],
+			"regionsLabel": "Covered",
+			"regions": {
+				"SK032": "The Banská Bystrica region (Banskobystrický samosprávny kraj): its health facilities and pharmacies, refreshed every night",
+				"SK021": "The Trnava region (Trnavský samosprávny kraj): its health facilities as of August 2023 and its pharmacies as of December 2024"
+			},
+			"uncovered": "Not covered yet: {regions}. Their registers are not published under an open licence; a request has been prepared. A search there says the region is not covered yet.",
+			"kindsLabel": "Imported",
+			"kinds": {
+				"SK_GP": "General practices for adults",
+				"SK_PAEDIATRIC_GP": "General practices for children and adolescents",
+				"SK_GYNAECOLOGY": "Gynaecology and obstetrics practices",
+				"SK_DENTIST": "Dental practices",
+				"SK_ORTHODONTICS": "Orthodontic practices",
+				"SK_DENTAL_HYGIENE": "Dental hygiene practices",
+				"SK_INTERNAL_MEDICINE": "Internal medicine practices",
+				"SK_OPHTHALMOLOGY": "Eye practices",
+				"SK_SURGERY": "Surgery practices",
+				"SK_REHABILITATION": "Physical medicine and rehabilitation practices",
+				"SK_NEUROLOGY": "Neurology practices",
+				"SK_PSYCHIATRY": "Psychiatry practices",
+				"SK_PSYCHOLOGY": "Clinical psychology practices",
+				"SK_ORTHOPAEDICS": "Orthopaedic practices",
+				"SK_DERMATOLOGY": "Dermatology practices",
+				"SK_CARDIOLOGY": "Cardiology practices",
+				"SK_ENT": "Ear, nose and throat practices",
+				"SK_SPECIALIST": "Other specialist practices (diabetology, urology, allergology, oncology…)",
+				"SK_EMERGENCY": "Out-of-hours services for adults and for children",
+				"SK_DENTAL_EMERGENCY": "Dental out-of-hours services",
+				"SK_DIAGNOSTICS": "Diagnostic and treatment units: laboratories, imaging, dialysis",
+				"SK_ONE_DAY_CARE": "One-day care facilities",
+				"SK_DAY_CENTRE": "Day-care centres",
+				"SK_HOSPITAL": "Hospitals and long-term care hospitals",
+				"SK_POLYCLINIC": "Polyclinics",
+				"SK_HOME_NURSING": "Home nursing agencies",
+				"SK_NURSING_HOUSE": "Nursing houses",
+				"SK_HOSPICE": "Hospices, residential and mobile",
+				"SK_SPA": "Spas",
+				"SK_PHARMACY": "Public pharmacies",
+				"SK_PHARMACY_BRANCH": "Branches of public pharmacies",
+				"SK_HOSPITAL_PHARMACY": "Hospital pharmacies open to the public",
+				"SK_MEDICAL_SUPPLIES": "Medical device outlets"
+			}
+		},
+		"sources": {
+			"heading": "Sources",
+			"body": "The two regions publish their registers on ArcGIS Online, each layer under the licence its item states; GeoNames publishes its place names under Creative Commons Attribution 4.0 (CC BY 4.0). Each credit below is printed word for word.",
+			"caption": "Data sources of the Slovak directory",
+			"columns": {
+				"source": "Source",
+				"use": "Used for",
+				"licence": "Licence and credit",
+				"frequency": "Updated"
+			},
+			"items": {
+				"sk-bbsk-zariadenia": {
+					"use": "The Banská Bystrica region’s health facilities: names, kinds, addresses, points and fixed telephone lines (never the professional representative, mobile numbers or e-mail addresses)",
+					"frequency": "Every night, by the Banská Bystrica self-governing region"
+				},
+				"sk-bbsk-lekarne": {
+					"use": "The Banská Bystrica region’s pharmacies and medical device outlets: names, kinds, numbers, addresses, points and fixed telephone lines (never the professional representative)",
+					"frequency": "Every night, by the Banská Bystrica self-governing region"
+				},
+				"sk-ttsk-zariadenia": {
+					"use": "The Trnava region’s health facilities: names, kinds, numbers, addresses, points and fixed telephone lines (never the professional representative, mobile numbers or e-mail addresses)",
+					"frequency": "Not since August 2023 (last edited in July 2025), by the Trnava self-governing region"
+				},
+				"sk-ttsk-lekarne": {
+					"use": "The Trnava region’s pharmacies and medical device outlets: names, kinds, numbers, addresses, points and fixed telephone lines",
+					"frequency": "Not since December 2024, by the Trnava self-governing region"
+				},
+				"sk-geonames": {
+					"use": "The eight regions, 79 districts and 2,927 municipalities with their postcodes, which place every facility in its municipality",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: the parts of municipalities and the Hungarian names of the south’s towns (Dunaszerdahely, Losonc)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
+				},
+				"map": {
+					"name": "Map data",
+					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
+					"use": "Maps on the pages",
+					"frequency": "Continuously"
+				}
+			},
+			"ccBy": "CC BY 4.0",
+			"ccByRegion": "CC BY (CC BY 4.0 on the region’s portal)",
+			"odbl": "ODbL"
+		},
+		"licence": {
+			"heading": "The licences of the registers",
+			"body": [
+				"Each layer’s item on ArcGIS Online states its licence, which the import checks on every run: a layer whose item no longer names an open licence is left out, and keeps its pages unchanged until it is checked. The Banská Bystrica region’s two items read “CC BY”, and its open-data portal gives both as Creative Commons Attribution 4.0 International; the Trnava region’s read “Creative Commons Attribution 4.0 International (CC BY 4.0), eVUC”."
+			],
+			"list": [
+				"Every page credits its region and its register, as the licence asks, and so does this page.",
+				"No region’s coat of arms or logo is used.",
+				"GeoNames’ place names are reused under CC BY 4.0, with GeoNames’ credit.",
+				"Personal data: an open licence is no legal basis for processing personal data. The directory lists facilities, never people; the professional representative, mobile numbers and e-mail addresses the registers publish are never read.",
+				"The pages show the registers’ facts without distorting them, and never use a region’s name to recommend Apercura."
+			],
+			"itemsHeading": "The layers and their licences",
+			"items": {
+				"bbsk-zariadenia": "Zdravotnícke zariadenia, Banská Bystrica region (arcgis.com)",
+				"bbsk-lekarne": "Lekárne, Banská Bystrica region (arcgis.com)",
+				"ttsk-zariadenia": "Zdravotnícke zariadenia v TTSK, Trnava region (arcgis.com)",
+				"ttsk-lekarne": "EVUC Lekárne TTSK (aktualizované), Trnava region (arcgis.com)"
+			}
+		},
+		"pages": {
+			"heading": "What a page shows",
+			"body": [
+				"One page per facility or pharmacy, named as its register names it, under its kind: a facility named after its doctor still says first what it is (“General practice for adults”)."
+			],
+			"list": [
+				"The register’s rows of one facility (one per contract at the same address) make one page.",
+				"A facility is placed in its municipality: by the municipality code its register gives, else by its municipality’s name in its district.",
+				"A fixed telephone line is shown where the register gives one; a mobile number never is, as it is a person’s line as often as a place’s.",
+				"The Trnava region’s pages say how old their data is."
+			]
+		},
+		"identifiers": {
+			"heading": "Identifiers",
+			"body": [
+				"The address of every page ends with a key that says which register it comes from, so a page can be found and checked at its source:"
+			],
+			"list": [
+				"/sk/zariadenie/lekaren-priklad-bl14019: a pharmacy of the Banská Bystrica region and its number in the register (14019).",
+				"/sk/zariadenie/…-t26863 and …-tl11719: a health facility and a pharmacy of the Trnava region, with their numbers in its registers.",
+				"/sk/zariadenie/…-b3fa9c01b2e: a health facility of the Banská Bystrica region, whose register numbers providers and not facilities: a key derived from its provider’s number, kind, name and address.",
+				"A person’s number (birth number, a doctor’s code) is never used."
+			]
+		},
+		"correct": {
+			"heading": "Correct an error",
+			"body": [
+				"The pages repeat the registers: a lasting correction is made at the source, and the page follows at the next import.",
+				"For anything else, use the form: we check every report."
+			],
+			"list": [
+				"A facility or a pharmacy reports a change of name, address or telephone to the self-governing region that licensed it, which updates its eVÚC register."
+			],
+			"formTitle": "Report an error",
+			"formBody": "Give the address of the page and what is wrong."
+		},
+		"remove": {
+			"heading": "Remove a page",
+			"body": [
+				"Anyone a page concerns, the person a facility is named after included, can object to its publication at any time, without giving a reason (GDPR article 21). An unclaimed page is hidden as soon as the request arrives and deleted after a light check; it never comes back with the updates of the registers. A claimed page is removed by its holder, from their space."
 			],
 			"formTitle": "Ask for a page to be removed",
 			"formBody": "Give the address of the page and an e-mail address where we can answer you."

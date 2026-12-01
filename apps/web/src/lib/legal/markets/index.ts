@@ -23,6 +23,7 @@ import { norwayLegal } from "./no";
 import { polandLegal } from "./pl";
 import { swedenLegal } from "./se";
 import { sloveniaLegal } from "./si";
+import { slovakiaLegal } from "./sk";
 
 /**
  * Every market's institutional pages (see lib/legal/pages.ts), each written for its law: a
@@ -52,4 +53,5 @@ export const LEGAL_MARKETS: Readonly<Record<MarketCountry, MarketLegal>> = {
 	NL: netherlandsLegal,
 	BE: belgiumLegal,
 	DK: denmarkLegal,
+	SK: slovakiaLegal,
 };

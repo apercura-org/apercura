@@ -73,10 +73,14 @@ import {
 	parseSeFacilitySegment,
 	parseSeKey,
 	parseSiPractitionerSegment,
+	parseSkFacilitySegment,
 	SE_ID_SCHEMES,
 	type SeIdScheme,
 	SI_ID_SCHEME,
+	SK_ID_SCHEMES,
+	type SkIdScheme,
 	seUrlKey,
+	skUrlKey,
 } from "@apercura/core";
 import type { MarketCountry } from "~/i18n/locales";
 
@@ -279,6 +283,21 @@ function dkRef(segment: string): PractitionerRef | null {
 	const parsed = parseDkFacilitySegment(segment);
 	return parsed
 		? { country: "DK", idScheme: parsed.idScheme, nationalId: parsed.nationalId }
+		: null;
+}
+
+/** The prefix of a Slovak reference (`sk:bl14019`): a page key names no market by itself. */
+const SK_REF = "sk:";
+
+/**
+ * A Slovak facility or pharmacy from the end of a page address or slug, or from its key
+ * (`b3fa9c01b2e`, `bl14019`, `t26863`, `tl11719`). Its bare eVÚC number (`14019`) names neither
+ * region nor register, so it is never read alone.
+ */
+function skRef(segment: string): PractitionerRef | null {
+	const parsed = parseSkFacilitySegment(segment);
+	return parsed
+		? { country: "SK", idScheme: parsed.idScheme, nationalId: parsed.nationalId }
 		: null;
 }
 
@@ -486,6 +505,9 @@ export function parsePractitionerRef(
 	if (trimmed.toLowerCase().startsWith(BE_REF)) {
 		return beRef(trimmed.slice(BE_REF.length).replace(/\s+/g, "").toLowerCase());
 	}
+	if (trimmed.toLowerCase().startsWith(SK_REF)) {
+		return skRef(trimmed.slice(SK_REF.length).replace(/\s+/g, "").toLowerCase());
+	}
 	if (trimmed.toLowerCase().startsWith(NL_REF)) {
 		return nlRef(trimmed.slice(NL_REF.length).replace(/\s+/g, "").toLowerCase());
 	}
@@ -536,6 +558,12 @@ export function parsePractitionerRef(
 	if ((path.length > 1 && path[0]?.toLowerCase() === "dk") || market === "DK") {
 		const danish = dkRef(compact);
 		if (danish) return danish;
+	}
+
+	// A page address of Slovakia (`/sk/zariadenie/…`), or a key typed on a Slovak page.
+	if ((path.length > 1 && path[0]?.toLowerCase() === "sk") || market === "SK") {
+		const slovak = skRef(compact);
+		if (slovak) return slovak;
 	}
 	// A page address of Switzerland in any of its languages, or a key typed on a Swiss page.
 	if ((path.length > 1 && CH_PATH.test(path[0]?.toLowerCase() ?? "")) || market === "CH") {
@@ -624,7 +652,7 @@ export function parsePractitionerRef(
 /**
  * The short reference of a practitioner (`19999990013`, `w7983`, `gb:a81001`, `cz:39781`,
  * `es:1328000001`, `it:f9000001`, `de:k0a1b2c3d4e`, `ch:h123456789`, `ee:l01909`, `pl:290629`, `ie:p10000612`, `fi:b18aa7f87eca4b97a8e8b438d2e29427`,
- * `lt:5271-12679435`, `si7774`, `hr0185671`, `hrs340534052`, `se:a7312446003969`, `mt:dl001`, `nl:a990000000001`, `be:v99910`, `dk:ap3f1`), as `parsePractitionerRef` reads it.
+ * `lt:5271-12679435`, `si7774`, `hr0185671`, `hrs340534052`, `se:a7312446003969`, `mt:dl001`, `nl:a990000000001`, `be:v99910`, `sk:bl14019`, `dk:ap3f1`), as `parsePractitionerRef` reads it.
  */
 export function practitionerRefOf(practitioner: { idScheme: string; nationalId: string }): string {
 	if (CH_ID_SCHEMES[practitioner.idScheme as ChIdScheme]) {
@@ -650,6 +678,9 @@ export function practitionerRefOf(practitioner: { idScheme: string; nationalId: 
 	}
 	if (NL_ID_SCHEMES[practitioner.idScheme as NlIdScheme]) {
 		return `${NL_REF}${nlUrlKey(practitioner.idScheme as NlIdScheme, practitioner.nationalId)}`;
+	}
+	if (SK_ID_SCHEMES[practitioner.idScheme as SkIdScheme]) {
+		return `${SK_REF}${skUrlKey(practitioner.idScheme as SkIdScheme, practitioner.nationalId)}`;
 	}
 	if (practitioner.idScheme === CZ_ID_SCHEME) return `${CZ_REF}${practitioner.nationalId}`;
 	if (practitioner.idScheme === PL_ID_SCHEME) return `${PL_REF}${practitioner.nationalId}`;

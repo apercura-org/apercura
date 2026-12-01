@@ -153,6 +153,7 @@ export { SI_LIST_IDS, SI_REGIONS, type SiListId, slovenia } from "./si";
 export {
 	SK_BBSK_PORTAL,
 	SK_COVERED_REGIONS,
+	SK_LIST_REGIONS,
 	SK_REGIONS,
 	SK_SCHEME_IDS,
 	SK_TTSK_FACILITIES_AS_OF,

@@ -20,6 +20,7 @@ import {
 	allPlListingSlugs,
 	allSeTaxonomySlugs,
 	allSiListingSlugs,
+	allSkTaxonomySlugs,
 	BE_DEFAULT_PROFESSIONS,
 	CY_DEFAULT_PROFESSIONS,
 	DE_DEFAULT_PROFESSIONS,
@@ -32,6 +33,7 @@ import {
 	NO_DEFAULT_PROFESSIONS,
 	PL_DEFAULT_PROFESSIONS,
 	SE_DEFAULT_PROFESSIONS,
+	SK_DEFAULT_PROFESSIONS,
 } from "@apercura/core/taxonomy";
 import {
 	isPluralElement,
@@ -73,6 +75,7 @@ import no from "../../messages/no.json";
 import pl from "../../messages/pl.json";
 import se from "../../messages/se.json";
 import si from "../../messages/si.json";
+import sk from "../../messages/sk.json";
 import { mergeMessages, messagesFor, withoutEszett } from "./catalogs";
 import {
 	CATALOG_LANGUAGES,
@@ -148,6 +151,7 @@ const CATALOGS: Record<Locale, unknown> = {
 		frBE as Record<string, unknown>,
 	),
 	"da-DK": mergeMessages(en, da as Record<string, unknown>),
+	"sk-SK": mergeMessages(en, sk as Record<string, unknown>),
 };
 
 /** Every message of a catalog by its dotted key (array items are indexed). */
@@ -1223,5 +1227,105 @@ describe("the Danish texts", () => {
 			"Det Europæiske Økonomiske Samarbejdsområde",
 		);
 		expect(danish.get("PrivacyDk.sections.technical.body.0")).not.toMatch(/sprog/);
+	});
+});
+
+describe("the Slovak texts", () => {
+	it("only override keys of the English catalog", () => {
+		const english = flatten(en);
+		expect([...flatten(sk).keys()].filter((key) => !english.has(key))).toEqual([]);
+	});
+
+	it("name every Slovak listing and kind of facility, in every catalog and in Slovak", () => {
+		for (const catalog of [en, fr, de, es, it_, sk]) {
+			const labels = flatten(catalog);
+			for (const slug of allSkTaxonomySlugs()) {
+				const label =
+					labels.get(`taxonomy.profession.${slug}`) ?? labels.get(`taxonomy.listing.${slug}`);
+				expect(label, slug).toBeTruthy();
+			}
+			expect(labels.get("taxonomy.listing.lekarne")).toBeTruthy();
+		}
+		const slovak = flatten(sk);
+		expect(slovak.get("taxonomy.listing.lekarne")).toBe("Lekárne");
+		expect(slovak.get("taxonomy.profession.vseobecna-ambulancia-pre-dospelych")).toBe(
+			"Všeobecná ambulancia pre dospelých",
+		);
+		// Slovakia is named in every catalog that names the markets.
+		for (const catalog of [
+			en,
+			fr,
+			de,
+			es,
+			it_,
+			nl,
+			cz,
+			ee,
+			pl,
+			no,
+			fi,
+			lt,
+			si,
+			cy,
+			lv,
+			se,
+			hr,
+			da,
+		]) {
+			expect(flatten(catalog).get("Search.markets.SK")).toBeTruthy();
+		}
+		expect(messagesFor("en").Search.markets.SK).toBe("Slovakia");
+		expect(messagesFor("fr").Search.markets.SK).toBe("Slovaquie");
+		expect(messagesFor("sk-SK").Search.markets.SK).toBe("Slovensko");
+	});
+
+	it("say that only two of the eight regions are covered", () => {
+		const slovak = flatten(messagesFor("sk-SK"));
+		for (const key of [
+			"HomePage.hook",
+			"HomePage.registry.intro",
+			"AboutPage.sections.what.body.0",
+			"Listing.hubLead",
+			"DataSk.coverage.body.0",
+			"LegalNoticeSk.sections.service.body.0",
+		]) {
+			expect(slovak.get(key), key).toMatch(/šesť|dva z ôsmich|len dva|Len dva/);
+		}
+		expect(slovak.get("SearchPage.regionalGapBody")).toContain("{areas}");
+		expect(slovak.get("DataSk.coverage.uncovered")).toContain("{regions}");
+	});
+
+	it("write Slovakia's legal pages in Slovak, name the ÚOOÚ and credit both regions", () => {
+		const slovak = flatten(messagesFor("sk-SK"));
+		const english = flatten(en);
+		for (const key of [
+			"LegalNoticeSk.title",
+			"PrivacySk.lead",
+			"TermsSk.title",
+			"AccessibilitySk.title",
+			"DataSk.title",
+			"HomePage.title",
+			"AboutPage.lead",
+		]) {
+			expect(slovak.get(key), key).toBeTruthy();
+			expect(slovak.get(key), key).not.toBe(english.get(key));
+		}
+		for (const code of SK_DEFAULT_PROFESSIONS) {
+			expect(slovak.get(`DataSk.coverage.kinds.${code}`), code).toBeTruthy();
+			expect(english.get(`DataSk.coverage.kinds.${code}`), code).toBeTruthy();
+		}
+		expect(slovak.get("LegalNoticeSk.lead")).toMatch(/§ 4 zákona č\. 22\/2004 Z\. z\./);
+		expect(slovak.get("PrivacySk.authorityAddress")).toMatch(/^Úrad na ochranu osobných údajov/);
+		expect(slovak.get("PrivacySk.lead")).toContain("zákona č. 18/2018 Z. z.");
+		// Facilities, never people: the professional representative and mobile numbers are never read.
+		expect(slovak.get("PrivacySk.sections.directory.body.2")).toMatch(/odborný zástupca/);
+		expect(slovak.get("PrivacySk.sections.directory.body.2")).toMatch(/mobilné/);
+		// The article 14 notice and the objection of the person a facility is named after.
+		expect(slovak.get("PrivacySk.sections.directory.body.6")).toMatch(/čl\. 14 ods\. 5 písm\. b\)/);
+		expect(slovak.get("PrivacySk.sections.objection.body.0")).toMatch(/meno zariadenie nesie/);
+		// The privacy notice never names a host and keeps the data in the EEA.
+		expect(slovak.get("PrivacySk.sections.recipients.body.0")).toContain(
+			"Európskom hospodárskom priestore",
+		);
 	});
 });

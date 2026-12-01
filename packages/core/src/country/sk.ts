@@ -10,7 +10,12 @@ import { geonamesSource } from "./geonames";
 import { SK_REGIONS } from "./sk-places";
 import type { CountryAdapter, IdentifierScheme } from "./types";
 
-export { SK_COVERED_REGIONS, SK_REGIONS, skRegionOfDistrict } from "./sk-places";
+export {
+	SK_COVERED_REGIONS,
+	SK_LIST_REGIONS,
+	SK_REGIONS,
+	skRegionOfDistrict,
+} from "./sk-places";
 
 const CC_BY_4 = "Creative Commons Attribution 4.0 International (CC BY 4.0)";
 const CC_BY_4_URL = "https://creativecommons.org/licenses/by/4.0/";

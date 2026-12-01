@@ -28,6 +28,7 @@ import no from "../../messages/no.json";
 import pl from "../../messages/pl.json";
 import se from "../../messages/se.json";
 import si from "../../messages/si.json";
+import sk from "../../messages/sk.json";
 import { messagesFor } from "./catalogs";
 import { CATALOG_LANGUAGES, LOCALES, type Locale, type MarketCountry, marketOf } from "./locales";
 
@@ -83,11 +84,12 @@ const OWN_LAYERS: Readonly<Record<Exclude<Locale, "en" | "en-GB" | "en-IE" | "en
 		"nl-BE": [nl, nlBE],
 		"fr-BE": [fr, frBE],
 		"da-DK": [da],
+		"sk-SK": [sk],
 	};
 
 /** Market suffixes of the namespaces of a market's own pages (`PrivacyCz`, `DataSe`, `ImpressumAt`). */
 const LEGAL_NAMESPACE =
-	/^(?:LegalNotice|Impressum|Privacy|Terms|Accessibility|Data)(At|Gb|Cz|Es|It|De|Ch|Ee|Pl|No|Ie|Fi|Lt|Si|Cy|Lv|Se|Mt|Hr|Nl|Be|Dk)$/;
+	/^(?:LegalNotice|Impressum|Privacy|Terms|Accessibility|Data)(At|Gb|Cz|Es|It|De|Ch|Ee|Pl|No|Ie|Fi|Lt|Si|Cy|Lv|Se|Mt|Hr|Nl|Be|Sk|Dk)$/;
 
 /**
  * Parts of the catalog only some markets' pages read, by key prefix (the longest prefix wins).
@@ -157,6 +159,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"PractitionerPage.belgianFacts": ["BE"],
 	"PractitionerPage.danishFacts": ["DK"],
 	"PractitionerPage.croatianFacts": ["HR"],
+	"PractitionerPage.slovakFacts": ["SK"],
 	"PractitionerPage.swedishFacts": ["SE"],
 	"PractitionerPage.britishFacts": ["GB"],
 	"PractitionerPage.licensedServices": ["LT"],

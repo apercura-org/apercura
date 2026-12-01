@@ -49,3 +49,15 @@ export function skRegionOfDistrict(districtCode: string): string | null {
  * not covered yet.
  */
 export const SK_COVERED_REGIONS: readonly string[] = ["SK032", "SK021"];
+
+/**
+ * The region of each of the market's layers, by registry id: a search for a kind of care is
+ * covered where these layers are, never where a facility happens to be placed (the regional gap,
+ * `apps/web/src/lib/regional-gap.ts`).
+ */
+export const SK_LIST_REGIONS: Readonly<Record<string, string>> = {
+	"sk-bbsk-zariadenia": "SK032",
+	"sk-bbsk-lekarne": "SK032",
+	"sk-ttsk-zariadenia": "SK021",
+	"sk-ttsk-lekarne": "SK021",
+};

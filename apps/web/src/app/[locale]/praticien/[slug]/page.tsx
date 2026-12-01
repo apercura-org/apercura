@@ -11,6 +11,7 @@ import {
 	nlKindSlugOf,
 	noKindSlugOf,
 	seKindSlugOf,
+	skKindSlugOf,
 } from "@apercura/core/taxonomy";
 import { PractitionerHeader, ProvenanceNote } from "@apercura/ui";
 import type { Metadata } from "next";
@@ -232,6 +233,9 @@ export default async function PractitionerPage({ params }: Props) {
 	// Cypriot, Swedish, Dutch or Danish facility's, or Croatian institution's kind has a singular
 	// label of its own ("Consultorio local", "Reha-Klinik", "Perearstikeskus", "Legekontor",
 	// "Φαρμακείο", "Öppenvårdsapotek", "Apoteksfilial", "Poliklinika").
+	// Cypriot, Swedish, Dutch or Slovak facility's, or Croatian institution's kind has a singular
+	// "Φαρμακείο", "Öppenvårdsapotek", "Všeobecná ambulancia pre dospelých", "Poliklinika"). A
+	// Slovak facility named after its doctor still says first what it is.
 	const professionLabel =
 		labels.profession(
 			esKindSlugOf(payload.professionCode) ??
@@ -244,6 +248,7 @@ export default async function PractitionerPage({ params }: Props) {
 				nlKindSlugOf(payload.professionCode) ??
 				dkKindSlugOf(payload.professionCode) ??
 				hrKindSlugOf(payload.professionCode) ??
+				skKindSlugOf(payload.professionCode) ??
 				professionSlugOf(payload.professionCode),
 			gender,
 		) ?? t("unknownProfession");
