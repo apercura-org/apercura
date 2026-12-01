@@ -128,6 +128,18 @@ test("a dispensary says what it is, a hospital its type and its beds", async ({ 
 	expect((await graphOf(page)).some((item) => item["@type"] === "MedicalBusiness")).toBe(true);
 });
 
+test("a hospital name cut at 40 characters reads whole, and its cut slug redirects", async ({
+	page,
+}) => {
+	const response = await page.goto("/it/struttura/fondaz-irccs-ist-fittizio-ospedale-mag-s990012");
+	expect(response?.url()).toMatch(
+		/\/it\/struttura\/fondazione-irccs-istituto-fittizio-ospedale-maggiore-s990012$/,
+	);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+		/Fondazione IRCCS Istituto Fittizio - Ospedale Maggiore/,
+	);
+});
+
 test("a wrong name part redirects to the canonical Italian slug", async ({ page }) => {
 	const response = await page.goto("/it/struttura/nome-sbagliato-f9000001");
 	expect(response?.url()).toMatch(/\/it\/struttura\/farmacia-esempio-f9000001$/);

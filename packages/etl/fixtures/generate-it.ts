@@ -564,6 +564,25 @@ export const IT_HOSPITALS: ItHospitalCase[] = [
 			"Ospedale classificato o assimilato ai sensi dell'art. 1, ultimo comma, della Legge 132/1968",
 		beds: [["ACUTI", 120]],
 	},
+	// Two names that fill the file's 40 characters and were cut: their last word is completed.
+	{
+		id: "990012",
+		name: "FONDAZ.IRCCS IST.FITTIZIO - OSPEDALE MAG",
+		street: "VIA FITTIZIA 12",
+		town: TOWNS.milano,
+		typeCode: "3.3",
+		typeLabel: "IRCCS fondazione",
+		beds: [["ACUTI", 500]],
+	},
+	{
+		id: "990013",
+		name: "FOND.IRCCS IST.NAZ.FITTIZIO PROVA - MILA",
+		street: "VIA PROVA 13",
+		town: TOWNS.milano,
+		typeCode: "3.3",
+		typeLabel: "IRCCS fondazione",
+		beds: [["ACUTI", 100]],
+	},
 ];
 
 export type ItFixtureSet = {

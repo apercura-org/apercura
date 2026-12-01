@@ -328,7 +328,7 @@ export async function mergeItSites(tx: TransactionSql) {
 
 /**
  * Upserts the staged places (`country = 'IT'`): the name the page prints in `last_name` (and as
- * the source name), no first name. A page's slug is set once, at creation.
+ * the source name), no first name. A page's slug is set at creation and follows the name when it changes.
  */
 export async function mergeItPractitioners(tx: TransactionSql) {
 	const rows = await tx<Returned>`
@@ -350,6 +350,10 @@ export async function mergeItPractitioners(tx: TransactionSql) {
 			profession_code = excluded.profession_code,
 			primary_specialty_code = excluded.primary_specialty_code,
 			listing_slug = excluded.listing_slug,
+			-- A renamed page takes the slug of its new name: the URL still ends with the same
+			-- key, so the old one resolves and redirects (308) to it.
+			slug = CASE WHEN p.last_name IS DISTINCT FROM excluded.last_name
+				THEN excluded.slug ELSE p.slug END,
 			source_hash = excluded.source_hash,
 			source_seen_at = excluded.source_seen_at,
 			missing_runs = 0,

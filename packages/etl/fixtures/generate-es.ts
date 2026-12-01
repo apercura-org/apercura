@@ -215,6 +215,8 @@ export const ES_ANCHORS = {
 	otherProfessional: "1328900011",
 	/** A doctor's practice with no unit that decides a listing. */
 	plainPractice: "1328900012",
+	/** A Madrid pharmacy the register names by its regional number only (`1000`). */
+	numberedPharmacy: "1328900013",
 } as const;
 
 /** The fictitious centres of the fixture, deterministic. */
@@ -363,6 +365,18 @@ export function esCases(): EsCase[] {
 		type: TYPES.C21,
 		name: "CONSULTA MEDICA BOCETO",
 		units: units(UNITS.medicines, UNITS.samples),
+	});
+	add({
+		...base(madrid, 13),
+		id: ES_ANCHORS.numberedPharmacy,
+		listing: "E",
+		type: TYPES.E1,
+		name: "1000",
+		wayType: "AVDA",
+		street: "DE LA PRUEBA",
+		number: "15",
+		phone: "910000013",
+		units: "",
 	});
 
 	// The filler: enough centres of each kind for listings with three or more pages.

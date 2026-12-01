@@ -107,17 +107,29 @@ function restoreAccents(value: string): string {
 	return (
 		value
 			// A quoted name ("PO AVEZZANO 'S. FILIPPO E NICOLA'") keeps its quotes, as quotation marks.
-			.replace(/(^|\s)['`]([^'`]+?)['`](?=\s|$)/gu, (_match, space: string, quoted: string) =>
-				/\s/.test(quoted) ? `${space}“${quoted}”` : `${space}'${quoted}'`,
+			.replace(
+				/(^|\s)['`]\s*([^'`]+?)\s*['`](?=\s|$)/gu,
+				(_match, space: string, quoted: string) => `${space}“${quoted}”`,
 			)
-			.replace(/"([^"]+)"/g, "“$1”")
+			.replace(/"\s*([^"]+?)\s*"/g, "“$1”")
+			// A closing quotation mark glued to the next word ("“TUMORI”MILANO").
+			.replace(/”(?=\p{L})/gu, "” ")
 			// An elision written with a backquote ("SANT`ANNA", "D`ARAGONA").
 			.replace(/(?<=[^\sAEIOUaeiou])`(?=\p{L})/gu, "'")
 			.replace(
 				/([AEIOUaeiou])[`´](?=\p{L})/gu,
 				(_match, vowel: string) => `${GRAVE[vowel] ?? vowel} `,
 			)
-			.replace(/([AEIOUaeiou])['`´’](?!\p{L})/gu, (_match, vowel: string) => GRAVE[vowel] ?? vowel)
+			// "CA'" alone is the elided "casa" of the north ("CA' GRANDA", "CA' FONCELLO"): it
+			// keeps its apostrophe.
+			.replace(
+				/([AEIOUaeiou])['`´’](?!\p{L})/gu,
+				(_match, vowel: string, offset: number, whole: string) =>
+					/^(?:^|[\s"“(-])[Cc]$/u.test(whole.slice(Math.max(0, offset - 2), offset)) &&
+					/[Aa]/.test(vowel)
+						? `${vowel}'`
+						: (GRAVE[vowel] ?? vowel),
+			)
 			// A word in capitals ending with a lower-case accented vowel ("LIBERTà", repaired
 			// text) is a word in capitals.
 			.replace(/(?<=\p{Lu})[àèéìòù](?!\p{L})/gu, (vowel) => vowel.toUpperCase())
@@ -133,7 +145,7 @@ function casedWord(word: string, first: boolean): string {
 	// abbreviations, kept in capitals.
 	if (/^\p{L}{2,5}\d+$/u.test(bare)) return word.toUpperCase();
 	if (bare.length > 1 && !/[aeiouàèéìòù\d]/.test(bare)) return word.toUpperCase();
-	if (!first && PARTICLES.has(bare)) return lower;
+	if (!first && PARTICLES.has(bare) && !/\.$/.test(word)) return lower;
 	// Elided particles keep their apostrophe in lower case: "dell'Annunziata", "d'Ascoli".
 	const elided = /^(dell|dall|nell|sull|all|d)['’](\p{L}.*)$/u.exec(lower);
 	if (elided && !first) return `${elided[1]}'${capitalizeRuns(elided[2] ?? "")}`;
@@ -284,9 +296,237 @@ export function parapharmacyNameIt(raw: string): CleanName {
 	};
 }
 
-/** The name a hospital's page prints ("CASA DI CURA VILLA BIANCA S.R.L." → "Casa di Cura Villa Bianca"). */
-export function hospitalNameIt(raw: string): CleanName {
-	const clean = placeNameIt(raw, false);
+/**
+ * The width of a hospital's name in the ministry's files: the HSP.11 model holds it in 40
+ * characters, and every dataset that names a hospital (beds per facility or per site, the
+ * local health units' hospitals, the hospital trusts) cuts it there. A name that fills the
+ * field may have lost its end ("FONDAZ.IRCCS CA' GRANDA - OSPEDALE MAGGI").
+ */
+export const IT_HOSPITAL_NAME_WIDTH = 40;
+
+/**
+ * Words a cut hospital name most often ends in, completed from their first letters when no
+ * other name of the file or municipality does it ("OSPEDALE MAGGI" → "Ospedale Maggiore").
+ */
+const HOSPITAL_WORDS: readonly string[] = [
+	"AZIENDA",
+	"CASA",
+	"CENTRO",
+	"CLINICA",
+	"CLINICO",
+	"CURA",
+	"FONDAZIONE",
+	"HOSPITAL",
+	"INSTITUTE",
+	"INTEGRATO",
+	"ISTITUTO",
+	"MAGGIORE",
+	"NUOVO",
+	"OSPEDALE",
+	"OSPEDALIERA",
+	"OSPEDALIERO",
+	"POLICLINICO",
+	"POLISPECIALISTICA",
+	"POLISPECIALISTICO",
+	"PRESIDIO",
+	"PRIVATA",
+	"PRIVATO",
+	"REGIONALE",
+	"RIABILITAZIONE",
+	"RIABILITATIVO",
+	"RIUNITI",
+	"SANITARIA",
+	"SCIENTIFICO",
+	"TERMALE",
+	"UNIVERSITARIA",
+	"UNIVERSITARIO",
+];
+
+/**
+ * Abbreviations of the hospitals' names, written out: "FONDAZ.IRCCS" → "FONDAZIONE IRCCS",
+ * "IST.NAZ." → "ISTITUTO NAZIONALE", "AZ. OSPEDALIERO" → "AZIENDA OSPEDALIERO". "OSP." is a
+ * hospital ("OSP. S.RAFFAELE"), or the adjective after a trust ("AZIENDA OSP." →
+ * "OSPEDALIERA") or a presidio ("PRESIDIO OSP." → "OSPEDALIERO"). A saint's "S." stays: it may
+ * be San, Santo or Santa.
+ */
+const HOSPITAL_ABBREVIATIONS: readonly [RegExp, string][] = [
+	[/\bFONDAZ\.\s*/giu, "FONDAZIONE "],
+	[/\bFOND\.\s*/giu, "FONDAZIONE "],
+	[/\bF\.\s*(?=DON\b)/giu, "FONDAZIONE "],
+	[/\bIST\.\s*/giu, "ISTITUTO "],
+	[/\bISTIT\.\s*/giu, "ISTITUTO "],
+	[/\bNAZ\.LE\b/giu, "NAZIONALE"],
+	[/\bNAZ\.\s*/giu, "NAZIONALE "],
+	[/\bNEUROL\.\s*/giu, "NEUROLOGICO "],
+	[/\bORT\.\s*/giu, "ORTOPEDICO "],
+	[/\bC\.TRO\b\s*/giu, "CENTRO "],
+	[/\bOO\.\s?RR\.\s*/giu, "OSPEDALI RIUNITI "],
+	[/\bARCANG\.\s*/giu, "ARCANGELO "],
+	[/\bA\.\s?O\.\s?U\.\s*/giu, "AZIENDA OSPEDALIERO-UNIVERSITARIA "],
+	// "A.O.R.N." (di rilievo nazionale) and "A.O.R" stay as they are.
+	[/(^|\s)A\.\s?O\.(?!\s?\p{L}(?:\.|\b))\s*/giu, "$1AZIENDA OSPEDALIERA "],
+	[/(^|\s)P\.\s?O\.\s*/giu, "$1PRESIDIO OSPEDALIERO "],
+	[/(^|\s)P\.\s+(?=OSPEDALIERO\b)/giu, "$1PRESIDIO "],
+	[/\bAZ\.\s*/giu, "AZIENDA "],
+	[/\b(AZIENDA\s+)OSP(?:ED|EDAL)?\.\s*/giu, "$1OSPEDALIERA "],
+	[/\b(PRESIDIO\s+)OSP(?:ED|EDAL)?\.\s*/giu, "$1OSPEDALIERO "],
+	[/\b(STABILIMENTO\s+)OSP(?:ED|EDAL)?\.\s*/giu, "$1OSPEDALIERO "],
+	[/\b(PRESIDI\s+)OSP(?:ED|EDAL)?\.\s*/giu, "$1OSPEDALIERI "],
+	[/\b(OSPEDALIERA\s+)UNIV\.\s*/giu, "$1UNIVERSITARIA "],
+	[/\bOSP(?:ED)?\.\s*(?=RIUNITI\b)/giu, "OSPEDALI "],
+	[/\bOSP\.LE\b\s*/giu, "OSPEDALE "],
+	[/\bOSPED\.\s*/giu, "OSPEDALE "],
+	[/\bOSP\.\s*/giu, "OSPEDALE "],
+	[/\bCIV\.\s*/giu, "CIVILE "],
+	[/(^|\s)C\.\s+(?=DI\s+CURA\b)/giu, "$1CASA "],
+	[/\bCEN\.\s*/giu, "CENTRO "],
+	[/\bCLIN\.\s*/giu, "CLINICO "],
+	[/\bPRIV\.\s*/giu, "PRIVATA "],
+	[/\bPOLISPEC\.\s*/giu, "POLISPECIALISTICA "],
+	[/\bSCIENT\.\s*/giu, "SCIENTIFICI "],
+	[/\bRIAB\.\s*/giu, "RIABILITAZIONE "],
+];
+
+/** A hospital's name with its abbreviations written out (`HOSPITAL_ABBREVIATIONS`). */
+export function expandHospitalName(raw: string): string {
+	let value = raw;
+	for (const [pattern, replacement] of HOSPITAL_ABBREVIATIONS) {
+		value = value.replace(pattern, replacement);
+	}
+	return value.replace(/\s+/g, " ").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")").trim();
+}
+
+/** The upper-case words of a text, as a vocabulary counts them. */
+export function hospitalNameWords(value: string): string[] {
+	return value.toUpperCase().match(/\p{L}+/gu) ?? [];
+}
+
+/** What a cut name can be completed from. */
+export type HospitalNameContext = {
+	/** The municipality of the hospital, as the file writes it ("MILANO"). */
+	city: string;
+	/**
+	 * The words of the file's names that were not cut, with how many times each is read: a cut
+	 * word is completed by the most frequent word it begins.
+	 */
+	vocabulary: ReadonlyMap<string, number>;
+};
+
+/** Particles a cut name cannot end with ("… DI", "… DEGLI", "… D'"). */
+const TRAILING_PARTICLE =
+	/\s+(?:DI|DA|DEL|DELLA|DELLO|DEI|DEGLI|DELLE|E|ED|A|AL|ALLA|IN|C\/O|D|DELL|NELL|SULL|ALL)['`’]?$/iu;
+
+/**
+ * The end of a cut name that begins the hospital's municipality, as a position in `value`: the
+ * longest run of its last words ("SAN VITO AL TAGLIAM" in San Vito al Tagliamento, "BESTA-M"'s
+ * "M" in Milano), else -1.
+ */
+function municipalityTail(value: string, city: string): number {
+	const upper = value.toUpperCase();
+	for (let start = 0; start < upper.length; start++) {
+		if (start > 0 && !/[\s\-–(/'’`"]/u.test(upper.charAt(start - 1))) continue;
+		const tail = upper.slice(start);
+		// After a capitalised particle in a mixed-case name ("Gennaro Di Ro"), a surname begins.
+		if (/(?:^|\s)(?:Di|De|Del|Da|La|Lo)\s+$/u.test(value.slice(0, start))) continue;
+		if (tail && /^\p{L}/u.test(tail) && city.length > tail.length && city.startsWith(tail)) {
+			return start;
+		}
+	}
+	return -1;
+}
+
+/** "PRIVA" after "OSPEDALE" is "PRIVATO", after "CASA DI CURA" "PRIVATA": the word before agrees. */
+function agreeing(candidates: readonly string[], head: string): string | null {
+	if (candidates.length === 1) return candidates[0] ?? null;
+	const ending = /([AEIO])[^\p{L}]*$/u.exec(head.toUpperCase().replace(/\s+$/, ""))?.[1];
+	if (!ending) return null;
+	const wanted = ending === "A" ? "A" : "O";
+	const matching = candidates.filter((candidate) => candidate.endsWith(wanted));
+	return matching.length === 1 ? (matching[0] ?? null) : null;
+}
+
+/**
+ * A name cut at the end of its field, its last word completed or left out:
+ * - by the hospital's municipality when the name's last words begin it ("ISTITUTO ORTOPEDICO
+ *   GAETANO PINI - MILAN" in Milano → "… - MILANO");
+ * - by an earlier word of the name it begins ("MICHELE FERRERO E PIETRO FERRER" → "… FERRERO");
+ * - by the word of `HOSPITAL_WORDS` it begins, agreeing with the word before ("OSPEDALE MAGGI" →
+ *   "OSPEDALE MAGGIORE", "OSPEDALE PRIVA" → "OSPEDALE PRIVATO");
+ * - by the most frequent word of the file it begins, read at least twice ("S.LUIG" → "S.LUIGI").
+ *
+ * A cut word of three letters or more that none of them completes is kept as it is: it is often
+ * whole ("VILLA LAURA", "SAN GERARDO DEI TINTORI"). One of one or two letters ("DEGLI A",
+ * "CASTEL S. P") goes, with the separators and particles before it, so a page prints less of
+ * the name, never a lone letter. An unclosed bracket or quotation mark goes too.
+ */
+export function completeCutName(raw: string, context: HospitalNameContext): string {
+	let value = raw.replace(/\s+$/, "");
+	const city = context.city.replace(/\s+/g, " ").trim().toUpperCase();
+	const fragment = /(\p{L}+)$/u.exec(value)?.[1] ?? "";
+	if (fragment) {
+		const head = value.slice(0, value.length - fragment.length);
+		const word = fragment.toUpperCase();
+		const tail = city ? municipalityTail(value, city) : -1;
+		const own = hospitalNameWords(head).filter(
+			(candidate) => candidate.length > word.length && candidate.startsWith(word),
+		);
+		const known = HOSPITAL_WORDS.filter(
+			(candidate) => candidate.length > word.length && candidate.startsWith(word),
+		);
+		let frequent: [string, number] | null = null;
+		if (word.length >= 4) {
+			for (const [candidate, count] of context.vocabulary) {
+				if (candidate.length <= word.length || !candidate.startsWith(word) || count < 2) continue;
+				if (!frequent || count > frequent[1]) frequent = [candidate, count];
+			}
+		}
+		const isWord =
+			word.length >= 3 &&
+			((context.vocabulary.get(word) ?? 0) > 0 || HOSPITAL_WORDS.includes(word));
+		const agreed = word.length >= 3 ? agreeing(known, head) : null;
+		if (tail >= 0) value = `${value.slice(0, tail)}${city}`;
+		else if (isWord) value = `${head}${fragment}`;
+		else if (agreed) value = `${head}${agreed}`;
+		else if (word.length >= 3 && own.length > 0 && own[0]) value = `${head}${own[0]}`;
+		else if (frequent) value = `${head}${frequent[0]}`;
+		// A letter of a dotted abbreviation ("S.P.A") is not a cut word.
+		else if (word.length <= 2 && !/\.$/.test(head)) value = head;
+	}
+	// The separators, lone initials and particles left at the end ("CASTEL S.", "DI", "D'").
+	for (;;) {
+		const trimmed = value
+			.replace(/[\s\-–,;:/(]+$/u, "")
+			.replace(/(?<=\s)\p{L}\.$/u, "")
+			.replace(TRAILING_PARTICLE, "");
+		if (trimmed === value) break;
+		value = trimmed;
+	}
+	const open = value.lastIndexOf("(");
+	if (open >= 0 && value.indexOf(")", open) < 0) value = value.slice(0, open).trimEnd();
+	// An opening quotation mark never closed ("OSPEDALE PRIVATO "SAN PIER DAMIANO HOSPI").
+	if ((value.split('"').length - 1) % 2 === 1) {
+		const last = value.lastIndexOf('"');
+		value = `${value.slice(0, last)}${value.slice(last + 1)}`;
+	}
+	const opening = value.search(/(?:^|\s)'(?=\s*\p{L})(?!.*\p{L}'(?:\s|$))/u);
+	if (opening >= 0) {
+		value = `${value.slice(0, opening)} ${value.slice(opening).replace(/^\s*'\s*/u, "")}`;
+	}
+	return value
+		.replace(/[\s\-–,;:/(]+$/u, "")
+		.replace(/\s+/g, " ")
+		.trim();
+}
+
+/**
+ * The name a hospital's page prints ("CASA DI CURA VILLA BIANCA S.R.L." → "Casa di Cura Villa
+ * Bianca"), its abbreviations written out ("FOND.IRCCS IST.NAZ.NEUROLOGICO C.BESTA-M" →
+ * "Fondazione IRCCS Istituto Nazionale Neurologico C.Besta-Milano"). With a `context`, the name
+ * filled its field and was cut: its last word is completed or left out (`completeCutName`).
+ */
+export function hospitalNameIt(raw: string, context?: HospitalNameContext): CleanName {
+	const whole = context ? completeCutName(raw, context) : raw;
+	const clean = placeNameIt(expandHospitalName(whole), false);
 	return { name: titleCaseIt(clean.name), stripped: clean.stripped };
 }
 

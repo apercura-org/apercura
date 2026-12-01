@@ -14,13 +14,14 @@
 import { isValidEsSourceId, normalizeEsPostcode, toE164Es } from "@apercura/core";
 import { ES_PROVINCE_COMMUNITIES } from "@apercura/core/country";
 import {
+	ES_PHARMACY,
 	esCentreTypeCode,
 	esProfessionOfType,
 	esUnitsOf,
 	primaryEsSpecialty,
 } from "@apercura/core/taxonomy";
 import { xlsxRows } from "../../lib/xlsx";
-import { esStreet, titleCaseEs } from "./names";
+import { esNumberedPharmacyName, esStreet, titleCaseEs } from "./names";
 import { type EsSourceId, emptyResult, type ParseResult, quarantine, skip } from "./types";
 
 /** The columns every extract has, by header (whitespace collapsed), checked by name. */
@@ -125,16 +126,28 @@ export async function parseRegcess(source: EsSourceId, data: Buffer): Promise<Pa
 			quarantine(result, lineNo, "invalid municipality code", id);
 			continue;
 		}
-		const name = titleCaseEs(get("Nombre Centro"));
+		const city = get("Municipio");
+		// A pharmacy the register names by a number only is named after its address.
+		const addressName =
+			professionCode === ES_PHARMACY
+				? esNumberedPharmacyName(
+						get("Nombre Centro"),
+						get("Código Tipo Vía"),
+						get("Nombre de la vía"),
+						get("Número Vía"),
+						city,
+					)
+				: null;
+		const name = addressName ?? titleCaseEs(get("Nombre Centro"));
 		if (!name) {
 			quarantine(result, lineNo, "no name", id);
 			continue;
 		}
-		const city = get("Municipio");
 		if (!city) {
 			quarantine(result, lineNo, "no municipality", id);
 			continue;
 		}
+		if (addressName) result.counters.pharmaciesNamedByAddress++;
 		if (seen.has(id)) {
 			skip(result, "duplicate centre code");
 			continue;

@@ -116,6 +116,8 @@ export type ParseResult = {
 		invalidPostcodes: number;
 		/** Practices of another profession listed as a psychologist's from their name. */
 		psychologistsByName: number;
+		/** Pharmacies the register names by a number only (Madrid's), named after their address. */
+		pharmaciesNamedByAddress: number;
 	};
 };
 
@@ -125,7 +127,13 @@ export const emptyResult = (source: EsSourceId): ParseResult => ({
 	rows: [],
 	quarantined: [],
 	skipped: {},
-	counters: { sharedPhones: 0, invalidPhones: 0, invalidPostcodes: 0, psychologistsByName: 0 },
+	counters: {
+		sharedPhones: 0,
+		invalidPhones: 0,
+		invalidPostcodes: 0,
+		psychologistsByName: 0,
+		pharmaciesNamedByAddress: 0,
+	},
 });
 
 export const skip = (result: ParseResult, reason: string) => {

@@ -168,7 +168,7 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 		expect(totals.byProfession).toMatchObject({
 			ES_HOSPITAL: 39,
 			ES_DENTAL: 41,
-			ES_PHARMACY: 44,
+			ES_PHARMACY: 45,
 			ES_HEALTH_CENTRE: 31,
 			ES_LOCAL_CLINIC: 9,
 		});
@@ -308,6 +308,34 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 		expect(forced.stats.practitioners).toEqual({ inserted: 0, updated: 0 });
 		expect(forced.stats.sites).toEqual({ inserted: 0, updated: 0 });
 		expect(await snapshot("ES")).toEqual(before);
+	});
+
+	it("gives a renamed centre the slug of its new name, and keeps any other slug", async () => {
+		// As production stands before #291: a Madrid pharmacy named by its regional number.
+		await sql`
+			UPDATE directory.practitioners
+			SET last_name = '1000', last_name_source = '1000',
+				slug = ${`1000-${ES_ANCHORS.numberedPharmacy}`}, source_hash = 'before-291'
+			WHERE country = 'ES' AND national_id = ${ES_ANCHORS.numberedPharmacy}
+		`;
+		// A changed centre whose name did not change keeps its slug.
+		await sql`
+			UPDATE directory.practitioners SET slug = ${`ancien-${ES_ANCHORS.otherProfessional}`},
+				source_hash = 'before-291'
+			WHERE country = 'ES' AND national_id = ${ES_ANCHORS.otherProfessional}
+		`;
+		const outcome = await runSpain(base, { force: true });
+		expect(outcome.status).toBe("succeeded");
+		expect(outcome.stats.practitioners).toEqual({ inserted: 0, updated: 2 });
+		const slug = `farmacia-avenida-de-la-prueba-15-madrid-${ES_ANCHORS.numberedPharmacy}`;
+		expect(await centre(ES_ANCHORS.numberedPharmacy)).toMatchObject({
+			last_name: "Farmacia Avenida de la Prueba 15, Madrid",
+			slug,
+		});
+		expect(await count(`directory.practitioner_pages WHERE slug = '${slug}'`)).toBe(1);
+		expect((await centre(ES_ANCHORS.otherProfessional))?.slug).toBe(
+			`ancien-${ES_ANCHORS.otherProfessional}`,
+		);
 	});
 
 	it("dry-runs without writing", async () => {

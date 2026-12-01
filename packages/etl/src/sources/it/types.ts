@@ -109,6 +109,8 @@ export type ParseResult = {
 		withPoint: number;
 		/** Places whose postcode is not an Italian one: not stored. */
 		invalidPostcodes: number;
+		/** Hospitals whose name fills its 40-character field: its last word completed or left out. */
+		namesCut: number;
 	};
 };
 
@@ -118,7 +120,7 @@ export const emptyResult = (source: ItSourceId): ParseResult => ({
 	rows: [],
 	quarantined: [],
 	skipped: {},
-	counters: { namesShortened: 0, withPoint: 0, invalidPostcodes: 0 },
+	counters: { namesShortened: 0, withPoint: 0, invalidPostcodes: 0, namesCut: 0 },
 });
 
 export const skip = (result: ParseResult, reason: string) => {
