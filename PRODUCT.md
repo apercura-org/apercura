@@ -42,7 +42,7 @@ An open, public-interest alternative to commercial booking platforms: every prac
 
 - Name: Apercura.
 - Public claim: "free" for practitioners and patients. Never "free forever".
-- Communication pillars: free; open source; health data encrypted at the application level, hosted by an HDS-certified host once production runs on one; run it all yourself (self-hosting). Say "hosted by an HDS-certified host", never "HDS-certified", and only once production actually runs there.
+- Communication pillars: free; open source; health data encrypted at the application level, hosted by an HDS-certified host once production runs on one; no tracking (no cookie or account to browse and search, no ads, no third-party tracker or script, health data never used for advertising, AI profiling or partners, audience measurement only first-party, cookieless and aggregate; checked by `apps/web/e2e/no-tracking.spec.ts`); run it all yourself (self-hosting). Say "hosted by an HDS-certified host", never "HDS-certified", and only once production actually runs there.
 - Must never look like a government service (no DSFR components, no Marianne typeface, no tricolour) and must not imitate Doctolib.
 
 ## Evidence on Hand

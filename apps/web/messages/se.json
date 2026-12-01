@@ -152,6 +152,10 @@
 				"title": "Krypterade uppgifter",
 				"description": "Dokument för att ta över en sida, felanmälningar och, där onlinebokning är öppen, tidsbokningar krypteras på applikationsnivå."
 			},
+			"noTracking": {
+				"title": "Ingen spårning",
+				"description": "Läs och sök utan konto och utan kakor. Ingen reklam, inga spårare från tredje part, och hälsouppgifter används aldrig för reklam eller AI-profilering och lämnas aldrig till partner."
+			},
 			"selfHostable": {
 				"title": "Kan drivas i egen regi",
 				"description": "Hela plattformen kan köras med Docker på egen infrastruktur, import av öppna data inräknad."
@@ -442,6 +446,16 @@
 			"geonames": {
 				"name": "GeoNames: orter och deras andra namn"
 			}
+		},
+		"noTracking": {
+			"heading": "Ingen spårning",
+			"body": [
+				"Att läsa sidorna och söka kräver inget konto och sätter ingen kaka: kakorna som beskrivs på den här sidan sätts bara vid inloggning i verksamheternas område eller, där bokning på nätet är öppen, när bokningsformuläret skickas. Ingen reklam, inga spårare och inga skript från tredje part: varje skript som sidorna kör kommer från den här webbplatsen.",
+				"Din enhet sparar bara en sak till, om du väljer den: den ljusa eller mörka visningen, i webbläsarens lokala lagring. Den skickas aldrig till webbplatsen, och du kan radera den i webbläsarens inställningar.",
+				"Bara kartorna kommer inte från den här webbplatsen: deras kartplattor laddas från en kartserver, som tar emot din IP-adress som vilken webbplats som helst, men ingen kaka och inga konto- eller bokningsuppgifter.",
+				"Hälsouppgifter används aldrig för reklam, för profilering eller av artificiell intelligens, och säljs eller lämnas aldrig vidare till partner."
+			],
+			"audience": "Besöksmätningen som beskrivs nedan följer samma regler: ingen kaka, inget sparat på din enhet, ingen tredje part och bara sammanställd statistik."
 		}
 	},
 	"AboutPage": {
@@ -467,6 +481,20 @@
 					"Så lite data som möjligt, insamlad för ett angivet ändamål och raderad enligt plan."
 				]
 			},
+			"noTracking": {
+				"heading": "Ingen spårning",
+				"body": [
+					"De här reglerna gäller på varje offentlig sida, i varje land; integritetspolicyn ger detaljerna."
+				],
+				"list": [
+					"Att läsa sidorna och söka sätter ingen kaka och kräver inget konto. Där bokning på nätet är öppen bokar du också utan konto, och en enda strikt nödvändig kaka sätts först när du skickar bokningsformuläret, i 24 timmar.",
+					"Ingen reklam, inga spårare och inga skript från tredje part: varje skript som sidorna kör kommer från den här webbplatsen.",
+					"Hälsouppgifter används aldrig för reklam, för profilering eller av artificiell intelligens, och säljs eller lämnas aldrig vidare till partner.",
+					"Om webbplatsen mäter sina besök gör den det på sin egen server, utan kaka och utan det du söker efter, och sparar bara sammanställd statistik.",
+					"Utöver den bokningskakan sparar din enhet bara den ljusa eller mörka visning du väljer, om du väljer en, och den skickas aldrig till webbplatsen.",
+					"Bara kartorna kommer inte från den här webbplatsen: deras kartplattor laddas från en kartserver, som tar emot din IP-adress som vilken webbplats som helst, men ingen kaka."
+				]
+			},
 			"how": {
 				"heading": "Var sidorna kommer ifrån",
 				"body": [
@@ -486,6 +514,7 @@
 		},
 		"links": {
 			"data": "Data och källor",
+			"privacy": "Integritetspolicy",
 			"openSource": "Källkod och licens"
 		}
 	},
@@ -1282,7 +1311,7 @@
 			"technical": {
 				"heading": "Tekniska uppgifter och kakor",
 				"body": [
-					"Bara kakor som är strikt nödvändiga för tjänsten används: sessionen för inloggade verksamheter och det valda språket. Inga kakor för reklam eller besöksmätning, inga spårare och inga pixlar från tredje part.",
+					"Bara kakor som är strikt nödvändiga för tjänsten används: sessionen för inloggade verksamheter. Inga kakor för reklam eller besöksmätning, inga spårare och inga pixlar från tredje part.",
 					"För att begränsa missbruk omvandlas IP-adresser med en nyckelbaserad funktion innan de räknas, och de sparas aldrig som sådana; verksamheternas sessioner registrerar en förkortad IP-adress. Visningar av övertagna sidor räknas utan kaka eller identifierare, och bara sidans innehavare ser dem."
 				]
 			},

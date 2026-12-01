@@ -152,6 +152,10 @@
 				"title": "Šifruojami duomenys",
 				"description": "Perėmimo dokumentai, pranešimai apie klaidas ir, kur įjungta registracija internetu, vizitai šifruojami programos lygmeniu."
 			},
+			"noTracking": {
+				"title": "Jokio sekimo",
+				"description": "Naršykite ir ieškokite be paskyros ir be slapukų. Jokios reklamos ir trečiųjų šalių sekiklių, o sveikatos duomenys niekada nenaudojami reklamai ar profiliavimui dirbtiniu intelektu ir neperduodami partneriams."
+			},
 			"selfHostable": {
 				"title": "Galima diegti savarankiškai",
 				"description": "Visą platformą galite paleisti patys su Docker, įskaitant atvirųjų duomenų importą."
@@ -432,6 +436,16 @@
 			"geonames": {
 				"name": "GeoNames: gyvenamosios vietovės ir kiti jų pavadinimai"
 			}
+		},
+		"noTracking": {
+			"heading": "Jokio sekimo",
+			"body": [
+				"Skaitant puslapius ir ieškant nereikia paskyros ir neįrašomas joks slapukas: šiame puslapyje aprašyti slapukai įrašomi tik prisijungiant prie įstaigų erdvės arba, kur atidaryta registracija internetu, išsiunčiant registracijos formą. Jokios reklamos, jokių sekiklių ir jokių trečiųjų šalių scenarijų: kiekvienas puslapių vykdomas scenarijus gaunamas iš šios svetainės.",
+				"Jūsų įrenginys saugo tik dar vieną dalyką, jei jį pasirenkate: šviesų ar tamsų vaizdą, naršyklės vietinėje saugykloje. Jis niekada nesiunčiamas į svetainę, o ištrinti jį galite naršyklės nustatymuose.",
+				"Tik žemėlapiai gaunami ne iš šios svetainės: jų plytelės įkeliamos iš žemėlapių plytelių serverio, kuris, kaip ir bet kuri svetainė, gauna jūsų IP adresą, bet jokio slapuko ir jokių paskyros ar registracijos duomenų.",
+				"Sveikatos duomenys niekada nenaudojami reklamai, profiliavimui ar dirbtiniam intelektui ir niekada neparduodami bei neperduodami partneriams."
+			],
+			"audience": "Toliau aprašytas lankomumo matavimas laikosi tų pačių taisyklių: jokių slapukų, jūsų įrenginyje nieko neįrašoma, jokių trečiųjų šalių ir tik apibendrinta statistika."
 		}
 	},
 	"AboutPage": {
@@ -457,6 +471,20 @@
 					"Tik būtini duomenys, renkami nurodytu tikslu ir ištrinami nustatytu laiku."
 				]
 			},
+			"noTracking": {
+				"heading": "Jokio sekimo",
+				"body": [
+					"Šios taisyklės galioja kiekviename viešame puslapyje, kiekvienoje šalyje; išsamiau – privatumo politikoje."
+				],
+				"list": [
+					"Skaitant puslapius ir ieškant neįrašomas joks slapukas ir nereikia paskyros. Kur atidaryta registracija internetu, registruojatės taip pat be paskyros, o vienintelis būtinas slapukas įrašomas tik išsiuntus registracijos formą, 24 valandoms.",
+					"Jokios reklamos, jokių sekiklių ir jokių trečiųjų šalių scenarijų: kiekvienas puslapių vykdomas scenarijus gaunamas iš šios svetainės.",
+					"Sveikatos duomenys niekada nenaudojami reklamai, profiliavimui ar dirbtiniam intelektui ir niekada neparduodami bei neperduodami partneriams.",
+					"Jei svetainė matuoja lankomumą, ji tai daro savo serveryje, be slapukų ir be to, ko ieškote, ir saugo tik apibendrintą statistiką.",
+					"Be šio registracijos slapuko, jūsų įrenginys saugo tik jūsų pasirinktą šviesų ar tamsų vaizdą, jei jį pasirenkate, ir jis niekada nesiunčiamas į svetainę.",
+					"Tik žemėlapiai gaunami ne iš šios svetainės: jų plytelės įkeliamos iš žemėlapių plytelių serverio, kuris, kaip ir bet kuri svetainė, gauna jūsų IP adresą, bet jokio slapuko."
+				]
+			},
 			"how": {
 				"heading": "Iš kur paimti puslapiai",
 				"body": [
@@ -476,6 +504,7 @@
 		},
 		"links": {
 			"data": "Duomenys ir šaltiniai",
+			"privacy": "Privatumo politika",
 			"openSource": "Pirminis kodas ir licencija"
 		}
 	},
@@ -1749,7 +1778,7 @@
 			"technical": {
 				"heading": "Techniniai duomenys ir slapukai",
 				"body": [
-					"Naudojami tik paslaugai būtini slapukai: prisijungusių įstaigų seansas ir pasirinkta kalba. Jokių reklamos ar lankomumo matavimo slapukų, jokių sekiklių.",
+					"Naudojami tik paslaugai būtini slapukai: prisijungusių įstaigų seansas. Jokių reklamos ar lankomumo matavimo slapukų, jokių sekiklių.",
 					"Siekiant riboti piktnaudžiavimą, IP adresai prieš juos skaičiuojant paverčiami raktu apsaugota funkcija ir niekada nesaugomi tokie, kokie yra; įstaigų seansuose įrašomas sutrumpintas IP adresas. Perimtų puslapių peržiūros skaičiuojamos be slapukų ir identifikatorių, jas mato tik puslapio valdytojas."
 				]
 			},

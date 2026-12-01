@@ -152,6 +152,10 @@
 				"title": "Šifrirani podaci",
 				"description": "Dokumenti za preuzimanje stranice, prijave pogrešaka i, gdje je otvoreno naručivanje putem interneta, termini šifrirani su na razini aplikacije."
 			},
+			"noTracking": {
+				"title": "Bez praćenja",
+				"description": "Pregledavajte i pretražujte bez računa i bez kolačića. Bez oglasa i alata za praćenje trećih strana, a zdravstveni podaci nikada ne služe oglašavanju, profiliranju umjetnom inteligencijom ni partnerima."
+			},
 			"selfHostable": {
 				"title": "Vlastito pokretanje",
 				"description": "Cijelu platformu možete sami pokrenuti s Dockerom, uključujući uvoz otvorenih podataka."
@@ -481,6 +485,16 @@
 			"basis": "Svrhe: otkrivanje, razumijevanje i ispravljanje kvarova te održavanje usluge sigurnom i dostupnom. Pravna osnova: legitimni interesi (članak 6. stavak 1. točka (f) GDPR-a); ta su izvješća i dio sigurnosti obrade (članak 32.).",
 			"storage": "Pohrana: izvješća se čuvaju u Bugsinku, softveru otvorenog koda za praćenje pogrešaka koji voditelj obrade sam vodi na vlastitom nadzornom poslužitelju, smještenom kod pružatelja usluge smještaja navedenog među primateljima. Ne koristi se nijedna vanjska usluga praćenja pogrešaka i izvješća se nikome ne dostavljaju.",
 			"retention": "Čuvanje: izvješća se automatski brišu nakon 30 dana, a unutar tog roka čuvaju se samo najnovija. Ako bi izvješće unatoč tim mjerama opreza sadržavalo osobne podatke, briše se čim se to uoči, a u svakom slučaju nakon 30 dana. Prava opisana na ovoj stranici vrijede i za ta izvješća."
+		},
+		"noTracking": {
+			"heading": "Bez praćenja",
+			"body": [
+				"Čitanje stranica i pretraživanje ne traže račun i ne postavljaju nijedan kolačić: kolačići opisani na ovoj stranici postavljaju se samo pri prijavi u prostor za liječnike ili, gdje je mrežno naručivanje otvoreno, pri slanju obrasca za naručivanje. Bez oglasa, bez alata za praćenje i bez skripti trećih strana: svaka skripta koju stranice pokreću dolazi s ove mrežne stranice.",
+				"Vaš uređaj pamti samo još jednu stvar, ako je odaberete: svijetli ili tamni prikaz, u lokalnoj pohrani preglednika. Nikada se ne šalje stranici, a možete ga izbrisati u postavkama preglednika.",
+				"Samo karte ne dolaze s ove stranice: njihove se pločice učitavaju s poslužitelja pločica, koji prima vašu IP adresu kao i svaka mrežna stranica, ali nijedan kolačić ni podatke o računu ili terminu.",
+				"Zdravstveni podaci nikada se ne koriste za oglašavanje, za izradu profila ni putem umjetne inteligencije, i nikada se ne prodaju niti prosljeđuju partnerima."
+			],
+			"audience": "Mjerenje posjećenosti opisano u nastavku slijedi ista pravila: bez kolačića, ništa se ne pohranjuje na vašem uređaju, bez trećih strana i samo zbirne statistike."
 		}
 	},
 	"AboutPage": {
@@ -506,6 +520,20 @@
 					"Samo nužni podaci, prikupljeni u navedenu svrhu i izbrisani u utvrđenim rokovima."
 				]
 			},
+			"noTracking": {
+				"heading": "Bez praćenja",
+				"body": [
+					"Ova pravila vrijede na svakoj javnoj stranici, u svakoj zemlji; pojedinosti navodi politika privatnosti."
+				],
+				"list": [
+					"Čitanje stranica i pretraživanje ne postavljaju nijedan kolačić i ne traže račun. Gdje je mrežno naručivanje otvoreno, i naručujete se bez računa, a jedan jedini, nužan kolačić postavlja se tek kada pošaljete obrazac za naručivanje, na 24 sata.",
+					"Bez oglasa, bez alata za praćenje i bez skripti trećih strana: svaka skripta koju stranice pokreću dolazi s ove mrežne stranice.",
+					"Zdravstveni podaci nikada se ne koriste za oglašavanje, za izradu profila ni putem umjetne inteligencije, i nikada se ne prodaju niti prosljeđuju partnerima.",
+					"Ako stranica mjeri posjećenost, to čini na vlastitom poslužitelju, bez kolačića i bez onoga što tražite, i čuva samo zbirne statistike.",
+					"Osim tog kolačića za naručivanje, vaš uređaj pamti samo svijetli ili tamni prikaz koji odaberete, ako ga odaberete, i on se nikada ne šalje stranici.",
+					"Samo karte ne dolaze s ove stranice: njihove se pločice učitavaju s poslužitelja pločica, koji prima vašu IP adresu kao i svaka mrežna stranica, ali nijedan kolačić."
+				]
+			},
 			"how": {
 				"heading": "Odakle potječu stranice",
 				"body": [
@@ -525,6 +553,7 @@
 		},
 		"links": {
 			"data": "Podaci i izvori",
+			"privacy": "Politika privatnosti",
 			"openSource": "Izvorni kod i licencija"
 		}
 	},
@@ -2029,7 +2058,7 @@
 			"technical": {
 				"heading": "Tehnički podaci i kolačići",
 				"body": [
-					"Postavljaju se samo kolačići nužni za rad usluge: sesija prijavljenih liječnika i odabrani jezik. Nema kolačića za oglašavanje ni za mjerenje posjećenosti, nema alata za praćenje.",
+					"Postavljaju se samo kolačići nužni za rad usluge: sesija prijavljenih liječnika. Nema kolačića za oglašavanje ni za mjerenje posjećenosti, nema alata za praćenje.",
 					"Radi ograničavanja zlouporabe IP adrese se prije brojenja pretvaraju funkcijom s ključem i nikada se ne pohranjuju kao takve; sesije liječnika bilježe skraćenu IP adresu. Pregledi preuzetih stranica broje se bez kolačića ili identifikatora i vidi ih samo nositelj stranice."
 				]
 			},

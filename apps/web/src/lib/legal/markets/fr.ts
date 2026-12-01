@@ -2,7 +2,7 @@ import { LEGAL_REVIEW_PLACEHOLDERS, transfersSection } from "~/lib/legal";
 import type { MarketLegal, SourceRow } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
 import { getRegistryStatus, type RegistryFile } from "~/server/queries/registry";
-import { audienceSection, errorLogsSection } from "./shared";
+import { audienceSection, errorLogsSection, noTrackingSection } from "./shared";
 
 /*
  * France's institutional pages, also shown in the interface translations (`/fr-en`, `/fr-de`,
@@ -134,6 +134,7 @@ export const franceLegal: MarketLegal = {
 				// Where health data is hosted is only said with an HDS-certified host.
 				{ id: "transferts", prose: (ctx) => transfersSection(ctx.env.hdsHost) },
 				{ id: "cookies", prose: "cookies" },
+				noTrackingSection("sans-pistage"),
 				audienceSection("mesure-audience"),
 				errorLogsSection("journaux-erreurs"),
 				{

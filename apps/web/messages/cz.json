@@ -152,6 +152,10 @@
 				"title": "Šifrovaná data",
 				"description": "Doklady, hlášení chyb a tam, kde je otevřené objednávání online, i rezervace termínů jsou šifrovány na úrovni aplikace."
 			},
+			"noTracking": {
+				"title": "Žádné sledování",
+				"description": "Prohlížejte a hledejte bez účtu a bez cookies. Žádná reklama ani sledovací nástroje třetích stran a zdravotní údaje nikdy neslouží reklamě, profilování pomocí AI ani partnerům."
+			},
 			"hostedInFrance": {
 				"title": "Zdravotní data uložená ve Francii",
 				"description": "Zdravotní data ukládá ve Francii poskytovatel hostingu s certifikací HDS ({host}) a jsou šifrována na úrovni aplikace."
@@ -431,6 +435,16 @@
 			"cz-nrpzs": {
 				"publisher": "Ústav zdravotnických informací a statistiky ČR (ÚZIS ČR) a Ministerstvo zdravotnictví ČR"
 			}
+		},
+		"noTracking": {
+			"heading": "Žádné sledování",
+			"body": [
+				"Prohlížení stránek a hledání nevyžaduje účet a neukládá žádné cookies: cookies popsané na této stránce se ukládají jen při přihlášení do prostoru pro poskytovatele nebo, kde je otevřené online objednávání, při odeslání objednávkového formuláře. Žádná reklama, žádné sledovací nástroje a žádné skripty třetích stran: každý skript, který stránky spouštějí, pochází z tohoto webu.",
+				"Vaše zařízení si pamatuje ještě jednu věc, pokud si ji zvolíte: světlé nebo tmavé zobrazení, v místním úložišti prohlížeče. Nikdy se neodesílá na web a můžete ho smazat v nastavení prohlížeče.",
+				"Jen mapy nepocházejí z tohoto webu: jejich dlaždice se načítají z mapového serveru, který jako každý web obdrží vaši IP adresu, ale žádné cookie ani žádné údaje o účtu či objednávce.",
+				"Zdravotní údaje se nikdy nepoužívají k reklamě, k profilování ani umělou inteligencí a nikdy se neprodávají ani nepředávají partnerům."
+			],
+			"audience": "Měření návštěvnosti popsané níže se řídí stejnými pravidly: žádné cookies, nic uloženého ve vašem zařízení, žádné třetí strany a jen souhrnné statistiky."
 		}
 	},
 	"AboutPage": {
@@ -456,6 +470,20 @@
 					"Jen nezbytné údaje, shromážděné pro uvedený účel a mazané podle stanovených lhůt."
 				]
 			},
+			"noTracking": {
+				"heading": "Žádné sledování",
+				"body": [
+					"Tato pravidla platí na každé veřejné stránce, v každé zemi; podrobnosti uvádějí zásady ochrany osobních údajů."
+				],
+				"list": [
+					"Prohlížení stránek a hledání neukládá žádné cookies a nevyžaduje účet. Tam, kde je otevřené online objednávání, se objednáte také bez účtu a jediné, nezbytně nutné cookie se uloží až při odeslání objednávkového formuláře, na 24 hodin.",
+					"Žádná reklama, žádné sledovací nástroje a žádné skripty třetích stran: každý skript, který stránky spouštějí, pochází z tohoto webu.",
+					"Zdravotní údaje se nikdy nepoužívají k reklamě, k profilování ani umělou inteligencí a nikdy se neprodávají ani nepředávají partnerům.",
+					"Pokud web měří návštěvnost, dělá to na vlastním serveru, bez cookies a bez toho, co hledáte, a uchovává jen souhrnné statistiky.",
+					"Kromě tohoto cookie objednávky si vaše zařízení pamatuje jen světlé nebo tmavé zobrazení, pokud si nějaké zvolíte, a to se nikdy neodesílá na web.",
+					"Jen mapy nepocházejí z tohoto webu: jejich dlaždice se načítají z mapového serveru, který jako každý web obdrží vaši IP adresu, ale žádné cookie."
+				]
+			},
 			"how": {
 				"heading": "Odkud stránky pocházejí",
 				"body": [
@@ -475,6 +503,7 @@
 		},
 		"links": {
 			"data": "Data a zdroje",
+			"privacy": "Zásady ochrany osobních údajů",
 			"openSource": "Zdrojový kód a licence"
 		}
 	},
@@ -1806,7 +1835,7 @@
 			"technical": {
 				"heading": "Technické údaje a cookies",
 				"body": [
-					"Používáme jen cookies nezbytné pro fungování služby: relaci přihlášených zařízení a zvolený jazyk. Žádné reklamní cookies ani cookies pro měření návštěvnosti, žádné sledovací nástroje.",
+					"Používáme jen cookies nezbytné pro fungování služby: relaci přihlášených zařízení. Žádné reklamní cookies ani cookies pro měření návštěvnosti, žádné sledovací nástroje.",
 					"Abychom omezili zneužití, IP adresy před započítáním převádíme klíčovanou funkcí a nikdy je jako takové neukládáme; relace zařízení zaznamenávají zkrácenou IP adresu. Zobrazení převzatých stránek počítáme bez cookies a bez identifikátoru a vidí je jen držitel stránky."
 				]
 			},

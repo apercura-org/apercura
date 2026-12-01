@@ -152,6 +152,10 @@
 				"title": "Salatut tiedot",
 				"description": "Haltuunoton asiakirjat, virheilmoitukset ja, missä ajanvaraus verkossa on avoinna, varaukset salataan sovellustasolla."
 			},
+			"noTracking": {
+				"title": "Ei seurantaa",
+				"description": "Selaa ja hae ilman tiliä ja evästeitä. Ei mainoksia eikä kolmansien osapuolten seurantaa, eikä terveystietoja koskaan käytetä mainontaan tai tekoälyprofilointiin tai luovuteta kumppaneille."
+			},
 			"selfHostable": {
 				"title": "Ylläpidettävissä itse",
 				"description": "Koko alustan voi ajaa itse Dockerilla avoimen datan tuonteineen."
@@ -435,6 +439,16 @@
 			"geonames": {
 				"name": "GeoNames: asutut paikat ja niiden muut nimet"
 			}
+		},
+		"noTracking": {
+			"heading": "Ei seurantaa",
+			"body": [
+				"Sivujen lukeminen ja hakeminen eivät vaadi tiliä eivätkä tallenna evästeitä: tällä sivulla kuvatut evästeet tallennetaan vain, kun kirjaudutaan järjestäjien osioon tai, missä ajanvaraus verkossa on avoinna, kun varauslomake lähetetään. Ei mainoksia, ei seurantaa eikä kolmansien osapuolten skriptejä: jokainen sivujen suorittama skripti tulee tältä sivustolta.",
+				"Laitteesi säilyttää vain yhden asian lisää, jos valitset sen: vaalean tai tumman näkymän, selaimen paikallisessa tallennustilassa. Sitä ei koskaan lähetetä sivustolle, ja voit poistaa sen selaimesi asetuksista.",
+				"Vain kartat eivät tule tältä sivustolta: niiden tiilet ladataan karttatiilipalvelimelta, joka saa IP-osoitteesi kuten mikä tahansa verkkosivusto, mutta ei evästettä eikä tili- tai varaustietoja.",
+				"Terveystietoja ei koskaan käytetä mainontaan, profilointiin tai tekoälyn avulla, eikä niitä koskaan myydä tai luovuteta kumppaneille."
+			],
+			"audience": "Alla kuvattu kävijämittaus noudattaa samoja sääntöjä: ei evästeitä, laitteellesi ei tallenneta mitään, ei kolmansia osapuolia ja vain koostetilastoja."
 		}
 	},
 	"AboutPage": {
@@ -460,6 +474,20 @@
 					"Mahdollisimman vähän tietoja, kerätty ilmoitettuun tarkoitukseen ja poistettu aikataulun mukaan."
 				]
 			},
+			"noTracking": {
+				"heading": "Ei seurantaa",
+				"body": [
+					"Nämä säännöt pätevät jokaisella julkisella sivulla, joka maassa; tietosuojaseloste kertoo yksityiskohdat."
+				],
+				"list": [
+					"Sivujen lukeminen ja hakeminen eivät tallenna evästeitä eivätkä vaadi tiliä. Missä ajanvaraus verkossa on avoinna, varaat myös ilman tiliä, ja yksi ainoa välttämätön eväste tallennetaan vasta, kun lähetät varauslomakkeen, 24 tunniksi.",
+					"Ei mainoksia, ei seurantaa eikä kolmansien osapuolten skriptejä: jokainen sivujen suorittama skripti tulee tältä sivustolta.",
+					"Terveystietoja ei koskaan käytetä mainontaan, profilointiin tai tekoälyn avulla, eikä niitä koskaan myydä tai luovuteta kumppaneille.",
+					"Jos sivusto mittaa kävijämääriään, se tekee sen omalla palvelimellaan, ilman evästettä ja ilman hakujasi, ja säilyttää vain koostetilastoja.",
+					"Tämän varausevästeen lisäksi laitteesi säilyttää vain valitsemasi vaalean tai tumman näkymän, jos valitset sellaisen, eikä sitä koskaan lähetetä sivustolle.",
+					"Vain kartat eivät tule tältä sivustolta: niiden tiilet ladataan karttatiilipalvelimelta, joka saa IP-osoitteesi kuten mikä tahansa verkkosivusto, mutta ei evästettä."
+				]
+			},
 			"how": {
 				"heading": "Mistä sivut tulevat",
 				"body": [
@@ -479,6 +507,7 @@
 		},
 		"links": {
 			"data": "Tiedot ja lähteet",
+			"privacy": "Tietosuojaseloste",
 			"openSource": "Lähdekoodi ja lisenssi"
 		}
 	},
@@ -1851,7 +1880,7 @@
 			"technical": {
 				"heading": "Tekniset tiedot ja evästeet",
 				"body": [
-					"Käytössä on vain palvelun kannalta välttämättömiä evästeitä: kirjautuneiden järjestäjien istunto ja valittu kieli. Ei mainos- tai kävijämittausevästeitä eikä seurantaa.",
+					"Käytössä on vain palvelun kannalta välttämättömiä evästeitä: kirjautuneiden järjestäjien istunto. Ei mainos- tai kävijämittausevästeitä eikä seurantaa.",
 					"Väärinkäytösten rajoittamiseksi IP-osoitteet muunnetaan avaimella suojatulla funktiolla ennen laskentaa, eikä niitä koskaan tallenneta sellaisinaan; järjestäjien istunnoista tallennetaan lyhennetty IP-osoite. Haltuun otettujen sivujen katselukerrat lasketaan ilman evästettä tai tunnistetta, ja vain sivun haltija näkee ne."
 				]
 			},

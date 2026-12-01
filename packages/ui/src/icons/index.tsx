@@ -208,6 +208,15 @@ export const EyeIcon = (props: IconProps) => (
 	</Icon>
 );
 
+/** The eye, struck through: nothing watches the visitor (the "no tracking" commitment). */
+export const EyeOffIcon = (props: IconProps) => (
+	<Icon {...props}>
+		<path d="M9.9 6a9.6 9.6 0 0 1 2.1-.25C17.75 5.75 21.25 12 21.25 12a16.4 16.4 0 0 1-2.4 3.1M6.6 7.6C4.1 9.3 2.75 12 2.75 12S6.25 18.25 12 18.25c1.9 0 3.5-.7 4.8-1.6" />
+		<path d="M10 10a3 3 0 0 0 4 4.1" />
+		<path d="M3.5 3.5l17 17" />
+	</Icon>
+);
+
 /** The heart and its vessels. */
 export const HeartPulseIcon = (props: IconProps) => (
 	<Icon {...props}>

@@ -152,6 +152,10 @@
 				"title": "Šifrēti dati",
 				"description": "Pārņemšanas dokumenti, ziņojumi par kļūdām un, kur ir atvērts pieraksts tiešsaistē, arī pieraksti tiek šifrēti lietotnes līmenī."
 			},
+			"noTracking": {
+				"title": "Bez izsekošanas",
+				"description": "Pārlūkojiet un meklējiet bez konta un bez sīkdatnēm. Nav reklāmas un trešo personu izsekotāju, un veselības dati nekad netiek izmantoti reklāmai, profilēšanai ar mākslīgo intelektu vai nodoti partneriem."
+			},
 			"selfHostable": {
 				"title": "Pašu darbināma",
 				"description": "Visu platformu varat darbināt paši ar Docker, ieskaitot atvērto datu importu."
@@ -437,6 +441,16 @@
 			"geonames": {
 				"name": "GeoNames: apdzīvotās vietas un to citi nosaukumi"
 			}
+		},
+		"noTracking": {
+			"heading": "Bez izsekošanas",
+			"body": [
+				"Lapu lasīšana un meklēšana neprasa kontu un nesaglabā nevienu sīkdatni: šajā lapā aprakstītās sīkdatnes tiek saglabātas tikai, piesakoties vietu sadaļā vai, kur ir atvērta pierakstīšanās tiešsaistē, nosūtot pieraksta veidlapu. Nav reklāmas, nav izsekotāju un nav trešo personu skriptu: katrs skripts, ko lapas izpilda, nāk no šīs vietnes.",
+				"Jūsu ierīce glabā vēl tikai vienu lietu, ja to izvēlaties: gaišo vai tumšo attēlojumu, pārlūkprogrammas lokālajā krātuvē. Tas nekad netiek sūtīts vietnei, un to var dzēst pārlūkprogrammas iestatījumos.",
+				"Tikai kartes nenāk no šīs vietnes: to fragmenti tiek ielādēti no karšu fragmentu servera, kas, tāpat kā jebkura vietne, saņem jūsu IP adresi, bet nevienu sīkdatni un nekādus konta vai pieraksta datus.",
+				"Veselības dati nekad netiek izmantoti reklāmai, profilēšanai vai ar mākslīgo intelektu, un tie nekad netiek pārdoti vai nodoti partneriem."
+			],
+			"audience": "Turpmāk aprakstītā apmeklējuma mērīšana ievēro tos pašus noteikumus: nav sīkdatņu, jūsu ierīcē nekas netiek saglabāts, nav trešo personu un ir tikai apkopota statistika."
 		}
 	},
 	"AboutPage": {
@@ -462,6 +476,20 @@
 					"Tikai nepieciešamie dati, kas vākti noteiktam mērķim un dzēsti noteiktos termiņos."
 				]
 			},
+			"noTracking": {
+				"heading": "Bez izsekošanas",
+				"body": [
+					"Šie noteikumi ir spēkā katrā publiskajā lapā, katrā valstī; sīkāk tie aprakstīti privātuma politikā."
+				],
+				"list": [
+					"Lapu lasīšana un meklēšana nesaglabā nevienu sīkdatni un neprasa kontu. Kur ir atvērta pierakstīšanās tiešsaistē, arī pierakstāties bez konta, un viena vienīga, noteikti nepieciešama sīkdatne tiek saglabāta tikai tad, kad nosūtāt pieraksta veidlapu, uz 24 stundām.",
+					"Nav reklāmas, nav izsekotāju un nav trešo personu skriptu: katrs skripts, ko lapas izpilda, nāk no šīs vietnes.",
+					"Veselības dati nekad netiek izmantoti reklāmai, profilēšanai vai ar mākslīgo intelektu, un tie nekad netiek pārdoti vai nodoti partneriem.",
+					"Ja vietne mēra apmeklējumu, tā to dara savā serverī, bez sīkdatnēm un bez tā, ko meklējat, un glabā tikai apkopotu statistiku.",
+					"Bez šīs pieraksta sīkdatnes jūsu ierīce glabā tikai jūsu izvēlēto gaišo vai tumšo attēlojumu, ja to izvēlaties, un tas nekad netiek sūtīts vietnei.",
+					"Tikai kartes nenāk no šīs vietnes: to fragmenti tiek ielādēti no karšu fragmentu servera, kas, tāpat kā jebkura vietne, saņem jūsu IP adresi, bet nevienu sīkdatni."
+				]
+			},
 			"how": {
 				"heading": "No kurienes nāk lapas",
 				"body": [
@@ -481,6 +509,7 @@
 		},
 		"links": {
 			"data": "Dati un avoti",
+			"privacy": "Privātuma politika",
 			"openSource": "Pirmkods un licence"
 		}
 	},
@@ -1757,7 +1786,7 @@
 			"technical": {
 				"heading": "Tehniskie dati un sīkdatnes",
 				"body": [
-					"Tiek izmantotas tikai pakalpojuma darbībai noteikti nepieciešamās sīkdatnes: pieteikušos vietu sesija un izvēlētā valoda. Nav reklāmas vai apmeklējuma mērīšanas sīkdatņu, nav izsekotāju.",
+					"Tiek izmantotas tikai pakalpojuma darbībai noteikti nepieciešamās sīkdatnes: pieteikušos vietu sesija. Nav reklāmas vai apmeklējuma mērīšanas sīkdatņu, nav izsekotāju.",
 					"Lai ierobežotu ļaunprātīgu izmantošanu, IP adreses pirms uzskaites tiek pārveidotas ar atslēgas funkciju un nekad netiek glabātas sākotnējā veidā; vietu sesijās tiek reģistrēta saīsināta IP adrese. Pieteikto lapu skatījumi tiek skaitīti bez sīkdatnēm un identifikatoriem, un tos redz tikai lapas turētājs."
 				]
 			},

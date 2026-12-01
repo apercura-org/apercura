@@ -152,6 +152,10 @@
 				"title": "Versleutelde gegevens",
 				"description": "Documenten voor een claim, foutmeldingen en, waar online afspraken mogelijk zijn, afspraken worden op applicatieniveau versleuteld."
 			},
+			"noTracking": {
+				"title": "Geen tracking",
+				"description": "Bekijk en zoek zonder account en zonder cookies. Geen reclame, geen trackers van derden, en gezondheidsgegevens worden nooit gebruikt voor reclame of profilering met AI, of aan partners gegeven."
+			},
 			"selfHostable": {
 				"title": "Zelf te hosten",
 				"description": "U kunt het hele platform zelf draaien met Docker, inclusief de import van de open data."
@@ -479,6 +483,16 @@
 			"be-geonames": {
 				"name": "GeoNames: provincies, gemeenten, plaatsen en postcodes van België"
 			}
+		},
+		"noTracking": {
+			"heading": "Geen tracking",
+			"body": [
+				"Pagina’s bekijken en zoeken vraagt geen account en plaatst geen cookie: de cookies op deze pagina worden alleen geplaatst bij het inloggen in de omgeving voor zorgverleners of, waar online afspraken maken open is, bij het versturen van het boekingsformulier. Geen reclame, geen trackers en geen scripts van derden: elk script dat de pagina’s uitvoeren, komt van deze site.",
+				"Uw apparaat bewaart nog maar één ding, als u dat kiest: de lichte of donkere weergave, in de lokale opslag van de browser. Die wordt nooit naar de site gestuurd, en u kunt hem wissen in de instellingen van uw browser.",
+				"Alleen kaarten komen niet van deze site: hun tegels worden geladen van een tegelserver, die zoals elke website uw IP-adres ontvangt, maar geen cookie en geen account- of afspraakgegevens.",
+				"Gezondheidsgegevens worden nooit gebruikt voor reclame, voor profilering of door kunstmatige intelligentie, en worden nooit verkocht of aan partners doorgegeven."
+			],
+			"audience": "De hieronder beschreven bezoekersmeting volgt dezelfde regels: geen cookie, niets opgeslagen op uw apparaat, geen derden en alleen geaggregeerde statistieken."
 		}
 	},
 	"AboutPage": {
@@ -504,6 +518,20 @@
 					"Zo weinig mogelijk gegevens, verzameld voor een vermeld doel en volgens plan verwijderd."
 				]
 			},
+			"noTracking": {
+				"heading": "Geen tracking",
+				"body": [
+					"Deze regels gelden op elke openbare pagina, in elk land; het privacybeleid geeft de details."
+				],
+				"list": [
+					"Pagina’s bekijken en zoeken plaatst geen cookie en vraagt geen account. Waar online afspraken maken open is, boekt u ook zonder account, en één strikt noodzakelijke cookie wordt pas geplaatst wanneer u het boekingsformulier verstuurt, voor 24 uur.",
+					"Geen reclame, geen trackers en geen scripts van derden: elk script dat de pagina’s uitvoeren, komt van deze site.",
+					"Gezondheidsgegevens worden nooit gebruikt voor reclame, voor profilering of door kunstmatige intelligentie, en worden nooit verkocht of aan partners doorgegeven.",
+					"Als de site haar bezoekers meet, doet ze dat op haar eigen server, zonder cookie en zonder wat u zoekt, en bewaart ze alleen geaggregeerde statistieken.",
+					"Naast die boekingscookie bewaart uw apparaat alleen de lichte of donkere weergave die u kiest, als u er een kiest, en die wordt nooit naar de site gestuurd.",
+					"Alleen kaarten komen niet van deze site: hun tegels worden geladen van een tegelserver, die zoals elke website uw IP-adres ontvangt, maar geen cookie."
+				]
+			},
 			"how": {
 				"heading": "Waar de pagina’s vandaan komen",
 				"body": [
@@ -523,6 +551,7 @@
 		},
 		"links": {
 			"data": "Gegevens en bronnen",
+			"privacy": "Privacybeleid",
 			"openSource": "Broncode en licentie"
 		}
 	},
@@ -1941,7 +1970,7 @@
 			"technical": {
 				"heading": "Technische gegevens en cookies",
 				"body": [
-					"Alleen cookies die strikt noodzakelijk zijn voor de dienst worden geplaatst: de sessie van ingelogde zorglocaties en de gekozen taal. Geen advertentie- of analysecookies, geen trackers en geen pixels van derden: voor deze noodzakelijke cookies vereist de Telecommunicatiewet (artikel 11.7a) geen toestemming.",
+					"Alleen cookies die strikt noodzakelijk zijn voor de dienst worden geplaatst: de sessie van ingelogde zorglocaties. Geen advertentie- of analysecookies, geen trackers en geen pixels van derden: voor deze noodzakelijke cookies vereist de Telecommunicatiewet (artikel 11.7a) geen toestemming.",
 					"Om misbruik te beperken worden IP-adressen met een functie met geheime sleutel omgezet voordat ze worden geteld, en nooit als zodanig opgeslagen; sessies registreren een ingekort IP-adres. Weergaven van geclaimde pagina’s worden geteld zonder cookie of identificatiecode, en alleen de beheerder van de pagina ziet ze."
 				]
 			},

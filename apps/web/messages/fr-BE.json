@@ -493,7 +493,7 @@
 			"technical": {
 				"heading": "Données techniques et cookies",
 				"body": [
-					"Seuls les cookies strictement nécessaires au service sont déposés : la session des établissements connectés et la langue choisie. Aucun cookie publicitaire ou de mesure d’audience, aucun traceur, aucun pixel tiers : la règle belge sur les cookies (article 10/2 de la loi du 30 juillet 2018, anciennement article 129 de la loi du 13 juin 2005 relative aux communications électroniques) n’exige pas de consentement pour eux.",
+					"Seuls les cookies strictement nécessaires au service sont déposés : la session des établissements connectés. Aucun cookie publicitaire ou de mesure d’audience, aucun traceur, aucun pixel tiers : la règle belge sur les cookies (article 10/2 de la loi du 30 juillet 2018, anciennement article 129 de la loi du 13 juin 2005 relative aux communications électroniques) n’exige pas de consentement pour eux.",
 					"Pour limiter les abus, les adresses IP sont transformées par une fonction à clé avant d’être comptées, et jamais conservées telles quelles ; les sessions enregistrent une adresse IP tronquée. Les consultations des pages revendiquées sont comptées sans cookie ni identifiant, et seul le titulaire de la page les voit."
 				]
 			},
