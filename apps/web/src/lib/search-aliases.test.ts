@@ -749,7 +749,13 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["UMC", listing("ziekenhuis")],
 		["polikliniek", listing("buitenpolikliniek")],
 		["buitenpoli", listing("buitenpolikliniek")],
-		// Not listed: no open list of GPs, dentists or physiotherapists.
+		["huisartsenpost", listing("huisartsenpost")],
+		["Huisartsenposten", listing("huisartsenpost")],
+		["HAP", listing("huisartsenpost")],
+		["spoedpost", listing("huisartsenpost")],
+		["dokterswacht", listing("huisartsenpost")],
+		["huisartsenspoedpost", listing("huisartsenpost")],
+		// Not listed: no open list of GPs' practices, dentists or physiotherapists.
 		["huisarts", UNLISTED],
 		["tandarts", UNLISTED],
 		["fysiotherapeut", UNLISTED],
@@ -757,6 +763,8 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["pharmacy", listing("apotheek")],
 		["hôpital", listing("ziekenhuis")],
 		["Apotheke", listing("apotheek")],
+		["out-of-hours GP", listing("huisartsenpost")],
+		["médecin de garde", listing("huisartsenpost")],
 	],
 	BE: [
 		["woonzorgcentrum", listing("woonzorgcentra")],

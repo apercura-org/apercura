@@ -26,7 +26,7 @@ describe("the Dutch adapter", () => {
 			eIdentityClaim: false,
 		});
 		expect(netherlands.taxonomy.listingSlugFor(NL_PHARMACY, null)).toBe("apotheek");
-		expect(NL_SCHEME_IDS).toEqual(["NL-KVK", "NL-IGJ", "NL-RIVM"]);
+		expect(NL_SCHEME_IDS).toEqual(["NL-KVK", "NL-IGJ", "NL-RIVM", "NL-HAP"]);
 	});
 
 	it("names its sources with the credits they ask for", () => {
@@ -34,6 +34,7 @@ describe("the Dutch adapter", () => {
 		expect(ids).toEqual([
 			"nl-igj-apotheken",
 			"nl-rivm-ziekenhuizen",
+			"nl-rivm-huisartsenposten",
 			"nl-cbs-gebieden",
 			"nl-pdok-bag",
 			"geonames",
@@ -41,6 +42,10 @@ describe("the Dutch adapter", () => {
 		const rivm = netherlands.registries.find((source) => source.id === "nl-rivm-ziekenhuizen");
 		expect(rivm?.attribution).toBe("Bron: VZinfo.nl, RIVM");
 		expect(rivm?.asOf).toBe("2026-03");
+		const posts = netherlands.registries.find((source) => source.id === "nl-rivm-huisartsenposten");
+		expect(posts?.attribution).toMatch(/^Bron: VZinfo\.nl, RIVM/);
+		expect(posts?.attribution).toContain("InEen");
+		expect(posts?.asOf).toBe("2025-12");
 		const igj = netherlands.registries.find((source) => source.id === "nl-igj-apotheken");
 		expect(igj?.licence).toContain("CC0 1.0");
 	});
@@ -119,6 +124,14 @@ describe("Dutch keys", () => {
 		expect(nlFacilitySlug("Admiraal De Ruyter Ziekenhuis Goes", "NL-RIVM", "101804")).toBe(
 			"admiraal-de-ruyter-ziekenhuis-goes-z101804",
 		);
+		// A GP out-of-hours post: its number on RIVM's map.
+		expect(isValidNlSourceId("NL-HAP", "7")).toBe(true);
+		expect(isValidNlSourceId("NL-HAP", "135")).toBe(true);
+		expect(isValidNlSourceId("NL-HAP", "07")).toBe(false);
+		expect(isValidNlSourceId("NL-HAP", "12345")).toBe(false);
+		expect(nlFacilitySlug("Huisartsenpost ’s-Hertogenbosch", "NL-HAP", "67")).toBe(
+			"huisartsenpost-s-hertogenbosch-h67",
+		);
 	});
 
 	it("reads the key a page URL ends with, and nothing else", () => {
@@ -129,6 +142,8 @@ describe("Dutch keys", () => {
 		expect(parseNlKey("z101804")).toEqual({ idScheme: "NL-RIVM", nationalId: "101804" });
 		expect(parseNlKey("x3fa9c01b2e")).toEqual({ idScheme: "NL-IGJ", nationalId: "3fa9c01b2e" });
 		expect(parseNlKey("z1018")).toBeNull();
+		expect(parseNlKey("h67")).toEqual({ idScheme: "NL-HAP", nationalId: "67" });
+		expect(parseNlKey("h0")).toBeNull();
 		expect(parseNlFacilitySegment("apotheek-groen-aalsmeer-a000018005195")).toEqual({
 			idScheme: "NL-KVK",
 			nationalId: "000018005195",

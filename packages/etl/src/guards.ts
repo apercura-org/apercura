@@ -2203,21 +2203,23 @@ export function checkMtPlaces(placement: {
 }
 
 // ---------------------------------------------------------------------------
-// The Netherlands (`etl:nl`): the same verdicts, on each of the two lists
+// The Netherlands (`etl:nl`): the same verdicts, on each of the three lists
 // ---------------------------------------------------------------------------
 
 /**
  * Limits of the Dutch lists. Floors catch an empty or broken file on a first run (the IGJ
  * register of 26 November 2026: 2,200 lines, 1,969 pharmacies, of which 1,866 with an
- * establishment number; RIVM's list of March 2026: 248 locations); afterwards the change since
- * the last successful run that read the list blocks a truncated one (approvable). The register
- * is rebuilt every week, so it moves little: 10%; the hospital list once a year: 20%.
+ * establishment number; RIVM's list of March 2026: 248 locations; RIVM's map of December 2025:
+ * 103 posts); afterwards the change since the last successful run that read the list blocks a
+ * truncated one (approvable). The register is rebuilt every week, so it moves little: 10%; the
+ * hospital list and the map of posts once a year: 20%.
  */
 export const NL_LIMITS = {
 	quarantineRatio: 0.02,
 	floors: {
 		apotheken: { minLines: 100, minRows: 100, rowsDelta: 0.1, sizeDelta: 0.3 },
 		ziekenhuizen: { minLines: 5, minRows: 5, rowsDelta: 0.2, sizeDelta: 0.5 },
+		huisartsenposten: { minLines: 5, minRows: 5, rowsDelta: 0.2, sizeDelta: 0.5 },
 	} as Readonly<
 		Record<string, { minLines: number; minRows: number; rowsDelta: number; sizeDelta: number }>
 	>,
@@ -2287,19 +2289,22 @@ export function checkNlSource(
 
 /**
  * After placing: nearly every place of care must be placed in its municipality, and most located
- * at their BAG address or postcode, or the places or the location server are not the expected
- * ones (a places import missing, the location server down).
+ * at their BAG address or postcode, or at the point their list gives (RIVM's posts), or the places
+ * or the location server are not the expected ones (a places import missing, the location server
+ * down).
  */
 export function checkNlPlaces(placement: {
 	atAddress: number;
 	atPostcode: number;
+	atListPoint?: number;
 	centre: number;
 	unplaced: number;
 }): GuardCheck[] {
-	const placed = placement.atAddress + placement.atPostcode + placement.centre;
+	const atPoint = placement.atAddress + placement.atPostcode + (placement.atListPoint ?? 0);
+	const placed = atPoint + placement.centre;
 	const all = placed + placement.unplaced;
 	const ratio = all === 0 ? 1 : placed / all;
-	const located = placed === 0 ? 1 : (placement.atAddress + placement.atPostcode) / placed;
+	const located = placed === 0 ? 1 : atPoint / placed;
 	return [
 		{
 			name: "nl.places",
@@ -2311,7 +2316,7 @@ export function checkNlPlaces(placement: {
 			name: "nl.points",
 			ok: located >= NL_LIMITS.minLocatedRatio,
 			approvable: true,
-			detail: `${placement.atAddress + placement.atPostcode} of ${placed} places of care at their address or postcode (${percent(located)})`,
+			detail: `${atPoint} of ${placed} places of care at their address, postcode or list's point (${percent(located)})`,
 		},
 	];
 }

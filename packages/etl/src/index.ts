@@ -360,11 +360,12 @@ Flags (etl:hr):
                           (exit code 3).
 
 Flags (etl:nl):
-  --sources <ids>         Lists to import: apotheken, ziekenhuizen (default ETL_NL_SOURCES, else
-                          both).
+  --sources <ids>         Lists to import: apotheken, ziekenhuizen, huisartsenposten (default
+                          ETL_NL_SOURCES, else all three).
                           As for etl:at. A list that cannot be read or fails its checks is left
                           out and keeps its rows (exit code 3). --source-dir reads
-                          apothekersregister.csv, ziekenhuislocaties.xlsx, pdok.json (the location
+                          apothekersregister.csv, ziekenhuislocaties.xlsx, huisartsenposten.json
+                          (RIVM's map: its table and points), pdok.json (the location
                           server's answers) and, when the Netherlands has no places yet,
                           cbs-gebieden.json and pdok-gemeenten.json.
 

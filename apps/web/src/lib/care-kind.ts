@@ -37,7 +37,7 @@ const KINDS: readonly (readonly [CareKind, RegExp])[] = [
 	["nurse", /infirm|enfermer|pielegniar|nurs|domaci-pece|oendus|slauga|pflege/],
 	[
 		"doctor",
-		/medecin|medicina-general|guardia-medica|allgemeinmed|prakticky|druzinski|gp-practices|wijkgezondheid|maisons-medicales|seimos-medicina|perearsti|gimenes-arstu|legekontor|legespes|legevakt|przychodnie-poz|terveysasem|vardcentral|health-centres|centros-de-salud|consultas-medicas|aerzte|lekar|zdravnik|interni|innere/,
+		/medecin|medicina-general|guardia-medica|huisarts|allgemeinmed|prakticky|druzinski|gp-practices|wijkgezondheid|maisons-medicales|seimos-medicina|perearsti|gimenes-arstu|legekontor|legespes|legevakt|przychodnie-poz|terveysasem|vardcentral|health-centres|centros-de-salud|consultas-medicas|aerzte|lekar|zdravnik|interni|innere/,
 	],
 ];
 

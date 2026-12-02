@@ -2,11 +2,13 @@ import type { SearchAliasTable } from "./types";
 
 /**
  * The Netherlands: everyday Dutch words for the kinds of place the market lists ("apotheek",
- * "ziekenhuis", "polikliniek"), in their usual forms (`apotheken`, `ziekenhuizen`), with English
- * and French lists for visitors who search in those languages. The market lists places, not the
- * people who work in them: a search for a pharmacist reads as a pharmacy. GPs, dentists,
- * physiotherapists, psychologists, midwives and care homes have no open national list and are not
- * listed (docs/data-requests/nl-big-register.md).
+ * "ziekenhuis", "polikliniek", "huisartsenpost"), in their usual forms (`apotheken`,
+ * `ziekenhuizen`, `HAP`), with English and French lists for visitors who search in those
+ * languages. The market lists places, not the people who work in them: a search for a pharmacist
+ * reads as a pharmacy. GPs' practices, dentists, physiotherapists, psychologists, midwives and care
+ * homes have no open national list and are not listed (docs/data-requests/nl-big-register.md); the
+ * GP out-of-hours posts are, from RIVM's map, so a search for the GP on duty ("dokterswacht",
+ * "huisarts avond") finds them, while "huisarts" alone stays a GP's practice.
  */
 export const NL_SEARCH_ALIASES = {
 	nl: {
@@ -50,10 +52,29 @@ export const NL_SEARCH_ALIASES = {
 				"medicijnen",
 				"geneesmiddelen",
 			],
+			huisartsenpost: [
+				"huisartsenpost",
+				"huisartsenposten",
+				"huisartsenspoedpost",
+				"huisartsenspoedposten",
+				"huisartsen spoedpost",
+				"spoedpost",
+				"spoedposten",
+				"HAP",
+				"centrale huisartsenpost",
+				"dokterspost",
+				"dokterswacht",
+				"doktersdienst",
+				"huisartsendienst",
+				"huisartsendienstenstructuur",
+				"dienstdoende huisarts",
+				"huisarts avond",
+				"huisarts weekend",
+				"huisarts nacht",
+			],
 		},
 		unlisted: [
 			"huisarts",
-			"huisartsenpost",
 			"huisartsenpraktijk",
 			"tandarts",
 			"mondhygiënist",
@@ -77,6 +98,14 @@ export const NL_SEARCH_ALIASES = {
 			ziekenhuis: ["hospital", "A&E", "emergency department", "children's hospital"],
 			buitenpolikliniek: ["outpatient clinic", "outpatients"],
 			apotheek: ["pharmacy", "pharmacist", "chemist"],
+			huisartsenpost: [
+				"out-of-hours GP",
+				"GP out of hours",
+				"out-of-hours doctor",
+				"after-hours doctor",
+				"doctor on call",
+				"urgent care",
+			],
 		},
 		unlisted: ["GP", "family doctor", "dentist", "physiotherapist", "psychologist", "midwife"],
 	},
@@ -85,6 +114,7 @@ export const NL_SEARCH_ALIASES = {
 			ziekenhuis: ["hôpital", "urgences", "CHU"],
 			buitenpolikliniek: ["consultations externes", "polyclinique"],
 			apotheek: ["pharmacie", "pharmacien"],
+			huisartsenpost: ["médecin de garde", "garde médicale", "maison médicale de garde"],
 		},
 		unlisted: ["médecin généraliste", "dentiste", "kinésithérapeute", "psychologue"],
 	},

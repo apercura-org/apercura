@@ -1,0 +1,43 @@
+{
+	"urls": {
+		"config": "https://cstm.rivm.nl/vzinfo/custom-vzinfo-data/maps/maps/locaties-huisartsenposten-2025/config.json",
+		"table": "https://cstm.rivm.nl/vzinfo/custom-vzinfo-data/maps/maps/locaties-huisartsenposten-2025/klik_hap_2025.csv",
+		"points": "https://cstm.rivm.nl/vzinfo/custom-vzinfo-data/maps/locationfiles/hap103_2024.json"
+	},
+	"title": "Locaties huisartsenspoedposten 2025",
+	"subtitle": "Peildatum december 2025",
+	"changed": "20251208-1900",
+	"table": "id;Naam;Indicator;Waarde;Plaats\n9901;Voorbeeld Huisartsenpost Utrecht;Samenwerking;HAP alle ANW-uren plus SEH 24/7;Utrecht\n9902;Sneek;Samenwerking;HAP alle ANW-uren plus SEH 24/7;Sneek\n9903;Locatie Proefplein;Samenwerking;HAP alle ANW-uren plus SEH 24/7;s-Gravenhage\n9904;Proef Medisch Centrum Amsterdam;Samenwerking;HAP alle ANW-uren plus SEH 24/7;Amsterdam\n9905;Huisartsen Spoedpost Maastricht;Samenwerking;HAP alle ANW-uren plus SEH 24/7;Maastricht\n",
+	"points": {
+		"type": "FeatureCollection",
+		"name": "hap_2024",
+		"features": [
+			{
+				"type": "Feature",
+				"properties": { "id": 9901, "FirstOfavg": 140833, "FirstOfa_1": 455379 },
+				"geometry": { "type": "Point", "coordinates": [140833, 455379] }
+			},
+			{
+				"type": "Feature",
+				"properties": { "id": 9902, "FirstOfavg": 173501, "FirstOfa_1": 560767 },
+				"geometry": { "type": "Point", "coordinates": [173501, 560767] }
+			},
+			{
+				"type": "Feature",
+				"properties": { "id": 9903, "FirstOfavg": 81741, "FirstOfa_1": 455064 },
+				"geometry": { "type": "Point", "coordinates": [81741, 455064] }
+			},
+			{
+				"type": "Feature",
+				"properties": { "id": 9904, "FirstOfavg": 123514, "FirstOfa_1": 485778 },
+				"geometry": { "type": "Point", "coordinates": [123514, 485778] }
+			},
+			{
+				"type": "Feature",
+				"properties": { "id": 9905, "FirstOfavg": 178428, "FirstOfa_1": 320074 },
+				"geometry": { "type": "Point", "coordinates": [178428, 320074] }
+			}
+		]
+	},
+	"pointKey": "id"
+}

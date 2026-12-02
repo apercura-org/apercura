@@ -3,20 +3,28 @@
  * import's one transaction.
  *
  * A place of care is a row of `directory.practitioners` (the page's subject) under its scheme
- * (`NL-KVK` or `NL-IGJ` for a pharmacy, `NL-RIVM` for a hospital location), its name in
- * `last_name` and no first name; its address is its one site, linked by an activity. A place is
- * placed in the municipality the BAG names for its address (`placeFacility`), else in the one its
- * town names, and located at its BAG address (address precision: a map pin), else at its
- * postcode's centre (street precision), else at its municipality's centre (city precision: no
- * pin). A place placed in no municipality is left out. The rows are built here, in memory (about
- * 2,200 places), then upserted set-based, guarded by row hashes, so a second run over the same
- * files changes nothing.
+ * (`NL-KVK` or `NL-IGJ` for a pharmacy, `NL-RIVM` for a hospital location, `NL-HAP` for a GP
+ * out-of-hours post), its name in `last_name` and no first name; its address is its one site,
+ * linked by an activity. A place is placed in the municipality the BAG names for its address
+ * (`placeFacility`), else in the one its town names, and located at its BAG address (address
+ * precision: a map pin), else at its postcode's centre (street precision), else at its
+ * municipality's centre (city precision: no pin). A post, which RIVM's map gives a point and no
+ * address, is placed in the municipality the BAG gives at its point and located at that point. A
+ * place placed in no municipality is left out. The rows are built here, in memory (about 2,300
+ * places), then upserted set-based, guarded by row hashes, so a second run over the same files
+ * changes nothing.
+ *
+ * A post is matched to a place another list already gives (`matchNlPosts`) when it is the same
+ * place: the same name, once case, accents and punctuation are set aside, in the same
+ * municipality, within `POST_MATCH_METRES` of its point. One such place gives the post no page of
+ * its own; several give it nothing, neither page nor match (ambiguous).
  */
 import { NL_ID_SCHEMES, type NlIdScheme, nlFacilitySlug } from "@apercura/core";
 import { nlListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
-import { addressCacheKey, type NlLocation } from "./sources/nl/locate";
+import { addressCacheKey, metresBetween, type NlLocation } from "./sources/nl/locate";
 import { type NlPlaceIndex, placeFacility } from "./sources/nl/places";
+import { nameKey } from "./sources/nl/text";
 import { NL_SOURCES, type NlSourceId, type ParseResult } from "./sources/nl/types";
 
 export type NlPerson = {
@@ -37,6 +45,8 @@ export type NlSite = {
 	longitude: number | null;
 	latitude: number | null;
 	precision: "address" | "street" | null;
+	/** Who gave the point: the BAG (an address, a postcode), or the list itself (`rivm`). */
+	point_source: "bag" | "rivm" | null;
 	place_id: number;
 	placed_by: string;
 };
@@ -49,6 +59,20 @@ export type NlActivity = {
 	site_key: string;
 };
 
+/** A place another list gives, as a post is matched against it. */
+export type NlKnownPlace = {
+	idScheme: string;
+	nationalId: string;
+	name: string;
+	placeId: number;
+	/** Its point at its address or postcode; null at a municipality's centre (never matched). */
+	longitude: number | null;
+	latitude: number | null;
+};
+
+/** A post and a place this close (and of one name, in one municipality) are the same place. */
+export const POST_MATCH_METRES = 250;
+
 export type NlBatch = {
 	people: NlPerson[];
 	sites: NlSite[];
@@ -59,6 +83,8 @@ export type NlBatch = {
 		atAddress: number;
 		/** At their postcode's centre (the BAG does not know the address). */
 		atPostcode: number;
+		/** At the point their list gives (RIVM's posts), in the municipality the BAG names there. */
+		atListPoint: number;
 		/** At their municipality's centre (neither address nor postcode found). */
 		centre: number;
 		/** Placed by the municipality the BAG names, or by the town the list names. */
@@ -66,39 +92,77 @@ export type NlBatch = {
 		byTown: number;
 		/** Places of care the BAG does not know and whose town names no municipality: left out. */
 		unplaced: number;
+		/** Per list: its places placed, and those left out. */
+		bySource: Partial<Record<NlSourceId, { placed: number; unplaced: number }>>;
+	};
+	/** RIVM's posts matched to a place another list gives (no page of their own), or ambiguous. */
+	matching: {
+		matched: number;
+		ambiguous: number;
+		/** The pairs, for the run's stats (`h67 → z101804`). */
+		pairs: { post: string; place: string }[];
 	};
 };
 
-/** Groups the parsed rows into places of care, sites and activities, placed and located. */
+/**
+ * Groups the parsed rows into places of care, sites and activities, placed and located, then
+ * matches the posts to the places other lists give: the rows of this run's other lists, and
+ * `known`, the stored places of the lists the run leaves out.
+ */
 export function buildNlBatch(
 	results: readonly ParseResult[],
 	locations: ReadonlyMap<string, NlLocation | null>,
 	places: NlPlaceIndex,
+	known: readonly NlKnownPlace[] = [],
 ): NlBatch {
 	const batch: NlBatch = {
 		people: [],
 		sites: [],
 		activities: [],
-		placement: { atAddress: 0, atPostcode: 0, centre: 0, byAddress: 0, byTown: 0, unplaced: 0 },
+		placement: {
+			atAddress: 0,
+			atPostcode: 0,
+			atListPoint: 0,
+			centre: 0,
+			byAddress: 0,
+			byTown: 0,
+			unplaced: 0,
+			bySource: {},
+		},
+		matching: { matched: 0, ambiguous: 0, pairs: [] },
 	};
+	// The name a list writes for a place whose page prints another (a post's bare town).
+	const listNames = new Map<string, string>();
 	for (const result of results) {
 		const { siteSource } = NL_SOURCES[result.source];
+		const counted = { placed: 0, unplaced: 0 };
+		batch.placement.bySource[result.source] = counted;
 		for (const row of result.rows) {
 			const location = locations.get(addressCacheKey(row)) ?? null;
 			const placement = placeFacility(location, row.town, places);
 			if (!placement) {
 				batch.placement.unplaced++;
+				counted.unplaced++;
 				continue;
 			}
+			counted.placed++;
 			if (placement.placedBy === "address") batch.placement.byAddress++;
 			else batch.placement.byTown++;
 			// A point the BAG gives is kept only in the municipality it names, or when the place was
-			// told by it: a point is never printed in another municipality than the page's.
-			const point =
+			// told by it: a point is never printed in another municipality than the page's. A post's
+			// own point is kept on the same terms: when the BAG puts it in the page's municipality.
+			const bag =
 				location && (!location.municipality || location.municipality === placement.place.code)
 					? location
 					: null;
-			if (point?.precision === "address") batch.placement.atAddress++;
+			const listPoint = row.point && bag ? row.point : null;
+			const point = row.point
+				? listPoint
+					? { ...listPoint, precision: "address" as const }
+					: null
+				: bag;
+			if (listPoint) batch.placement.atListPoint++;
+			else if (point?.precision === "address") batch.placement.atAddress++;
 			else if (point) batch.placement.atPostcode++;
 			else batch.placement.centre++;
 			const site: NlSite = {
@@ -106,11 +170,12 @@ export function buildNlBatch(
 				source_key: row.nationalId,
 				address_line: row.street,
 				postcode: row.postcode,
-				// The town as the BAG names it (`Aalsmeer`), else as the list writes it.
-				city: point?.town ?? row.town,
+				// The town as the BAG names it (`Aalsmeer`, `Geleen`), else as the list writes it.
+				city: bag?.town ?? row.town,
 				longitude: point?.longitude ?? null,
 				latitude: point?.latitude ?? null,
 				precision: point?.precision ?? null,
+				point_source: listPoint ? "rivm" : point ? "bag" : null,
 				place_id: placement.place.id,
 				placed_by: placement.placedBy,
 			};
@@ -122,6 +187,7 @@ export function buildNlBatch(
 				listing_slug: nlListingSlugFor(row.professionCode, null),
 				slug: nlFacilitySlug(row.name, row.idScheme, row.nationalId),
 			});
+			if (row.listName) listNames.set(`${row.idScheme}:${row.nationalId}`, row.listName);
 			batch.sites.push(site);
 			batch.activities.push({
 				source: siteSource,
@@ -132,7 +198,99 @@ export function buildNlBatch(
 			});
 		}
 	}
+	matchNlPosts(batch, known, listNames);
 	return batch;
+}
+
+const POST_SCHEMES: ReadonlySet<string> = new Set(NL_SOURCES.huisartsenposten.schemes);
+
+/**
+ * Matches the batch's posts to the places other lists give, and takes the matched and the
+ * ambiguous ones out of the batch: a post is the same place as another list's when both bear the
+ * same name (`nameKey`: the page's name, or the one RIVM writes, `listNames`), in the same
+ * municipality, within `POST_MATCH_METRES` of each other. The places compared are the batch's
+ * other rows, then the stored ones of lists the run leaves out.
+ */
+export function matchNlPosts(
+	batch: NlBatch,
+	known: readonly NlKnownPlace[],
+	listNames: ReadonlyMap<string, string> = new Map(),
+): void {
+	const sites = new Map(batch.sites.map((site) => [`${site.source}:${site.source_key}`, site]));
+	const activities = new Map(
+		batch.activities.map((entry) => [`${entry.id_scheme}:${entry.national_id}`, entry]),
+	);
+	const siteOf = (person: NlPerson) => {
+		const activity = activities.get(`${person.id_scheme}:${person.national_id}`);
+		return activity ? sites.get(`${activity.source}:${activity.site_key}`) : undefined;
+	};
+	const others = new Map<string, NlKnownPlace>();
+	for (const person of batch.people) {
+		if (POST_SCHEMES.has(person.id_scheme)) continue;
+		const site = siteOf(person);
+		if (!site) continue;
+		others.set(`${person.id_scheme}:${person.national_id}`, {
+			idScheme: person.id_scheme,
+			nationalId: person.national_id,
+			name: person.name,
+			placeId: site.place_id,
+			longitude: site.longitude,
+			latitude: site.latitude,
+		});
+	}
+	for (const place of known) {
+		const key = `${place.idScheme}:${place.nationalId}`;
+		if (!POST_SCHEMES.has(place.idScheme) && !others.has(key)) others.set(key, place);
+	}
+	const byName = new Map<string, NlKnownPlace[]>();
+	for (const place of others.values()) {
+		const name = nameKey(place.name);
+		byName.set(name, [...(byName.get(name) ?? []), place]);
+	}
+	const dropped = new Set<string>();
+	for (const person of batch.people) {
+		if (!POST_SCHEMES.has(person.id_scheme)) continue;
+		const site = siteOf(person);
+		if (!site || site.longitude === null || site.latitude === null) continue;
+		const point = { longitude: site.longitude, latitude: site.latitude };
+		const listName = listNames.get(`${person.id_scheme}:${person.national_id}`);
+		const names = new Set([nameKey(person.name), ...(listName ? [nameKey(listName)] : [])]);
+		const named = [...names].flatMap((name) => byName.get(name) ?? []);
+		const candidates = [...new Set(named)].filter(
+			(place) =>
+				place.placeId === site.place_id &&
+				place.longitude !== null &&
+				place.latitude !== null &&
+				metresBetween(point, { longitude: place.longitude, latitude: place.latitude }) <=
+					POST_MATCH_METRES,
+		);
+		if (candidates.length === 0) continue;
+		dropped.add(`${person.id_scheme}:${person.national_id}`);
+		const [only] = candidates;
+		if (candidates.length === 1 && only) {
+			batch.matching.matched++;
+			const scheme = NL_ID_SCHEMES[only.idScheme as NlIdScheme];
+			batch.matching.pairs.push({
+				post: `${NL_ID_SCHEMES[person.id_scheme].prefix}${person.national_id}`,
+				place: `${scheme?.prefix ?? `${only.idScheme}:`}${only.nationalId}`,
+			});
+		} else {
+			batch.matching.ambiguous++;
+		}
+	}
+	if (dropped.size === 0) return;
+	const keep = (entry: { id_scheme: string; national_id: string }) =>
+		!dropped.has(`${entry.id_scheme}:${entry.national_id}`);
+	const droppedSites = new Set(
+		batch.activities
+			.filter((entry) => !keep(entry))
+			.map((entry) => `${entry.source}:${entry.site_key}`),
+	);
+	batch.people = batch.people.filter(keep);
+	batch.activities = batch.activities.filter(keep);
+	batch.sites = batch.sites.filter(
+		(site) => !droppedSites.has(`${site.source}:${site.source_key}`),
+	);
 }
 
 /** Inserts rows into a temporary table, a JSON array per statement. */
@@ -154,8 +312,8 @@ async function insertJson(
 const PEOPLE_COLUMNS = `id_scheme text, national_id text, name text, profession_code text,
 	listing_slug text, slug text`;
 const SITE_COLUMNS = `source text, source_key text, address_line text, postcode text, city text,
-	longitude double precision, latitude double precision, precision text, place_id integer,
-	placed_by text`;
+	longitude double precision, latitude double precision, precision text, point_source text,
+	place_id integer, placed_by text`;
 const ACTIVITY_COLUMNS =
 	"source text, source_key text, id_scheme text, national_id text, site_key text";
 
@@ -171,7 +329,7 @@ export async function stageNl(tx: TransactionSql, batch: NlBatch) {
 	await insertJson(tx, "nl_people", PEOPLE_COLUMNS, batch.people);
 	await insertJson(
 		tx,
-		"nl_sites (source, source_key, address_line, postcode, city, longitude, latitude, precision, place_id, placed_by)",
+		"nl_sites (source, source_key, address_line, postcode, city, longitude, latitude, precision, point_source, place_id, placed_by)",
 		SITE_COLUMNS,
 		batch.sites,
 	);
@@ -220,6 +378,7 @@ export async function stageNl(tx: TransactionSql, batch: NlBatch) {
 		located: staged?.located ?? 0,
 		atPoint: staged?.atPoint ?? 0,
 		placement: batch.placement,
+		matching: batch.matching,
 		suppressed: suppressed.count,
 	};
 }
@@ -249,10 +408,12 @@ export async function mergeNlSites(tx: TransactionSql) {
 			place_id, location, geo_precision, geo_source, address_hash, phone, source_hash,
 			source_seen_at
 		)
-		SELECT source, source_key, 'office', NULL, address_line, postcode, city, 'NL',
+		SELECT source, source_key, 'office', NULL, nullif(address_line, ''), nullif(postcode, ''),
+			city, 'NL',
 			place_id, coalesce(location, centroid),
 			CASE WHEN location IS NOT NULL THEN precision WHEN centroid IS NOT NULL THEN 'city' END,
-			CASE WHEN location IS NOT NULL THEN 'bag' WHEN centroid IS NOT NULL THEN 'centroid' END,
+			CASE WHEN location IS NOT NULL THEN coalesce(point_source, 'bag')
+				WHEN centroid IS NOT NULL THEN 'centroid' END,
 			address_hash, NULL,
 			md5(concat_ws('|', address_line, postcode, city, place_id, address_hash,
 				ST_AsText(centroid::geometry))),
@@ -375,11 +536,12 @@ export async function mergeNlActivities(tx: TransactionSql, sources: readonly Nl
 /**
  * How many runs in a row a place of a list read in the run must be missing from it before its
  * page is removed: two weekly registers for the pharmacies, as in the other markets; the yearly
- * hospital list, one edition.
+ * hospital list and map of posts, one edition.
  */
 export const NL_MISSING_RUNS: Readonly<Record<NlSourceId, number>> = {
 	apotheken: 2,
 	ziekenhuizen: 1,
+	huisartsenposten: 1,
 };
 
 /**

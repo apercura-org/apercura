@@ -3,13 +3,15 @@
  * pharmacists in its exact format (`apothekersregister.csv`: UTF-8 with a byte order mark,
  * semicolons, CRLF, a pharmacist's BIG number and name on every pharmacy row), RIVM's workbook of
  * hospital locations (`ziekenhuislocaties.xlsx`: its "Toelichting" and "Ziekenhuislocaties 2026"
- * sheets), the location server's answers for their addresses (`pdok.json`), and the places
- * `etl:places --country nl` reads: CBS's table of areas (`cbs-gebieden.json`, StatLine's OData
- * answer) and the location server's municipalities (`pdok-gemeenten.json`).
+ * sheets), RIVM's map of GP out-of-hours posts as the import keeps it (`huisartsenposten.json`:
+ * its table and its points in RD New), the location server's answers for their addresses
+ * (`pdok.json`), and the places `etl:places --country nl` reads: CBS's table of areas
+ * (`cbs-gebieden.json`, StatLine's OData answer) and the location server's municipalities
+ * (`pdok-gemeenten.json`).
  *
- * Every pharmacy, hospital and street is made up: names say they are examples (Voorbeeld,
- * Proef), establishment and location numbers start from numbers no real row uses (`9900…`,
- * `99…`), and every pharmacy row names a made-up pharmacist ("T. Testpersoon", BIG number
+ * Every pharmacy, hospital, post and street is made up: names say they are examples (Voorbeeld,
+ * Proef), establishment, location and post numbers start from numbers no real row uses
+ * (`9900…`, `99…`), and every pharmacy row names a made-up pharmacist ("T. Testpersoon", BIG number
  * `99999999901`), so the tests can check they are never stored. Never commit real rows.
  * Deterministic: the same files on every run. Run with `bun run --cwd packages/etl fixtures:nl`.
  *
@@ -430,6 +432,59 @@ export function hospitalsXlsx(rows: readonly HospitalRow[] = NL_HOSPITALS): Buff
 	);
 }
 
+/** A GP out-of-hours post of RIVM's map: its number, name, town and point (RD New, metres). */
+type PostRow = { id: string; name: string; town: string; x: number; y: number };
+
+/** RIVM's posts, each with what it tests. */
+export const NL_POSTS: PostRow[] = [
+	// Placed by the BAG address nearest its point (the academic hospital's), at its own point.
+	{ id: "9901", name: "Voorbeeld Huisartsenpost Utrecht", town: "Utrecht", x: 140833, y: 455379 },
+	// A bare town (printed "Huisartsenpost Sneek"); Sneek is no municipality: the BAG tells it.
+	{ id: "9902", name: "Sneek", town: "Sneek", x: 173501, y: 560767 },
+	// A hospital site's name (printed "Huisartsenpost Proefplein"), RIVM's town without apostrophe.
+	{ id: "9903", name: "Locatie Proefplein", town: "s-Gravenhage", x: 81741, y: 455064 },
+	// The same name as a hospital of RIVM's other list, at its door: the same place, no page.
+	{ id: "9904", name: "Proef Medisch Centrum Amsterdam", town: "Amsterdam", x: 123514, y: 485778 },
+	// No BAG address within a kilometre: placed by its town, at the municipality's centre.
+	{ id: "9905", name: "Huisartsen Spoedpost Maastricht", town: "Maastricht", x: 178428, y: 320074 },
+];
+
+/**
+ * The file the import keeps of RIVM's map: its configuration's title and reference month, its
+ * table (semicolons, the 2025 header) and its points (a GeoJSON in RD New), as
+ * `fetchOutOfHoursPosts` writes it.
+ */
+export function postsJson(rows: readonly PostRow[] = NL_POSTS): string {
+	const base = "https://cstm.rivm.nl/vzinfo/custom-vzinfo-data/maps";
+	const table = [
+		"id;Naam;Indicator;Waarde;Plaats",
+		...rows.map(
+			(row) => `${row.id};${row.name};Samenwerking;HAP alle ANW-uren plus SEH 24/7;${row.town}`,
+		),
+	].join("\n");
+	return `${JSON.stringify({
+		urls: {
+			config: `${base}/maps/locaties-huisartsenposten-2025/config.json`,
+			table: `${base}/maps/locaties-huisartsenposten-2025/klik_hap_2025.csv`,
+			points: `${base}/locationfiles/hap103_2024.json`,
+		},
+		title: "Locaties huisartsenspoedposten 2025",
+		subtitle: "Peildatum december 2025",
+		changed: "20251208-1900",
+		table: `${table}\n`,
+		points: {
+			type: "FeatureCollection",
+			name: "hap_2024",
+			features: rows.map((row) => ({
+				type: "Feature",
+				properties: { id: Number(row.id), FirstOfavg: row.x, FirstOfa_1: row.y },
+				geometry: { type: "Point", coordinates: [row.x, row.y] },
+			})),
+		},
+		pointKey: "id",
+	})}\n`;
+}
+
 /** Where each fixture postcode lies: its municipality, town and a point near the centre. */
 const POSTCODES: Record<string, { municipality: string; town: string; lon: number; lat: number }> =
 	{
@@ -526,6 +581,7 @@ export function writeNlFixtures(dir: string) {
 	mkdirSync(dir, { recursive: true });
 	writeFileSync(join(dir, "apothekersregister.csv"), pharmaciesCsv());
 	writeFileSync(join(dir, "ziekenhuislocaties.xlsx"), hospitalsXlsx());
+	writeFileSync(join(dir, "huisartsenposten.json"), postsJson());
 	writeFileSync(join(dir, "pdok.json"), pdokJson());
 	writeFileSync(join(dir, "cbs-gebieden.json"), cbsJson());
 	writeFileSync(join(dir, "pdok-gemeenten.json"), municipalitiesJson());

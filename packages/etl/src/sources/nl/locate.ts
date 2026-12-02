@@ -8,9 +8,14 @@
  * postcode (type `postcode`): the centre of the six-character postcode, a stretch of one street
  * (street precision), with the same municipality and town.
  *
- * Answers are cached in `directory.geocode_cache` (provider `pdok`, keyed `nl:1431LA:1`), so a
- * weekly run asks only for the addresses it has not seen: about 2,200 on the first run, a few
- * afterwards. An address found nowhere is cached too, and asked again after 30 days. One request
+ * A place its list gives a point for instead of an address (RIVM's GP out-of-hours posts) is asked
+ * the other way round: the BAG address nearest its point (the location server's `reverse` search,
+ * within a kilometre) gives its municipality and town, never its address: the nearest door of a
+ * hospital campus is not the post's.
+ *
+ * Answers are cached in `directory.geocode_cache` (provider `pdok`, keyed `nl:1431LA:1`, or
+ * `nl:pt:5.12345,52.12345` for a point), so a weekly run asks only for the addresses it has not
+ * seen: about 2,200 on the first run, a few afterwards. An address found nowhere is cached too, and asked again after 30 days. One request
  * at a time per worker, four workers, each retried on a 429 or a server error.
  *
  * Offline (`--source-dir`), the answers are read from `pdok.json` (an array of the location
@@ -22,13 +27,23 @@ import { sleep, USER_AGENT } from "../../lib/files";
 /** PDOK's location server, the `free` search (`ETL_NL_PDOK_URL`). */
 export const DEFAULT_PDOK_URL = "https://api.pdok.nl/bzk/locatieserver/search/v3_1/free";
 
+/** The location server's `reverse` search, beside its `free` search. */
+export const reverseUrlOf = (freeUrl: string) => freeUrl.replace(/\/free\/?$/, "/reverse");
+
+/** The nearest BAG address farther than this from a point tells nothing about it. */
+export const MAX_REVERSE_METRES = 1_000;
+
 /** Requests in flight at once. */
 const CONCURRENCY = 4;
 /** An address found nowhere is asked again after this many days. */
 const MISS_DAYS = 30;
 
-/** An address to locate: its postcode (`1431 LA`) and house number. */
-export type NlAddress = { postcode: string; houseNumber: number | null };
+/** An address to locate: its postcode (`1431 LA`) and house number, or the point a list gives. */
+export type NlAddress = {
+	postcode: string;
+	houseNumber: number | null;
+	point?: { longitude: number; latitude: number } | null;
+};
 
 /** Where an address is. */
 export type NlLocation = {
@@ -52,9 +67,70 @@ export type PdokDoc = {
 	woonplaatsnaam?: string;
 };
 
-/** The cache key of an address (`nl:1431LA:1`, `nl:1431LA:` without a number). */
+/**
+ * The cache key of an address (`nl:1431LA:1`, `nl:1431LA:` without a number), or of a point
+ * (`nl:pt:5.12345,52.12345`, about a metre).
+ */
 export function addressCacheKey(address: NlAddress): string {
+	if (address.point) {
+		const { longitude, latitude } = address.point;
+		return `nl:pt:${longitude.toFixed(5)},${latitude.toFixed(5)}`;
+	}
 	return `nl:${address.postcode.replace(/\s/g, "")}:${address.houseNumber ?? ""}`;
+}
+
+/** Metres between two points (haversine, on a sphere of the Earth's mean radius). */
+export function metresBetween(
+	a: { longitude: number; latitude: number },
+	b: { longitude: number; latitude: number },
+): number {
+	const rad = Math.PI / 180;
+	const dLat = (b.latitude - a.latitude) * rad;
+	const dLon = (b.longitude - a.longitude) * rad;
+	const h =
+		Math.sin(dLat / 2) ** 2 +
+		Math.cos(a.latitude * rad) * Math.cos(b.latitude * rad) * Math.sin(dLon / 2) ** 2;
+	return 2 * 6_371_008.8 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/**
+ * A point of the Dutch national grid (Rijksdriehoeksmeting, RD New, EPSG:28992) in WGS84
+ * longitude and latitude: the approximation of Schreutelkamp and Strang van Hees (2001), within a
+ * metre or so over the European Netherlands. Null outside the grid's Dutch range or the country.
+ */
+export function rdToWgs84(x: number, y: number): { longitude: number; latitude: number } | null {
+	if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+	if (x < 0 || x > 300_000 || y < 290_000 || y > 630_000) return null;
+	const dX = (x - 155_000) * 1e-5;
+	const dY = (y - 463_000) * 1e-5;
+	const phi =
+		3235.65389 * dY -
+		32.58297 * dX ** 2 -
+		0.2475 * dY ** 2 -
+		0.84978 * dX ** 2 * dY -
+		0.0655 * dY ** 3 -
+		0.01709 * dX ** 2 * dY ** 2 -
+		0.00738 * dX +
+		0.0053 * dX ** 4 -
+		0.00039 * dX ** 2 * dY ** 3 +
+		0.00033 * dX ** 4 * dY -
+		0.00012 * dX * dY;
+	const lambda =
+		5260.52916 * dX +
+		105.94684 * dX * dY +
+		2.45656 * dX * dY ** 2 -
+		0.81885 * dX ** 3 +
+		0.05594 * dX * dY ** 3 -
+		0.05607 * dX ** 3 * dY +
+		0.01199 * dY -
+		0.00256 * dX ** 3 * dY ** 2 +
+		0.00128 * dX * dY ** 4 +
+		0.00022 * dY ** 2 -
+		0.00022 * dX ** 2 +
+		0.00026 * dX ** 5;
+	const latitude = 52.1551744 + phi / 3600;
+	const longitude = 5.38720621 + lambda / 3600;
+	return pointOf(`POINT(${longitude.toFixed(7)} ${latitude.toFixed(7)})`);
 }
 
 /** The point of a document (`POINT(4.751 52.266)`), inside the European Netherlands, or null. */
@@ -82,12 +158,34 @@ export function locationOf(doc: PdokDoc | undefined): NlLocation | null {
 /** Asks the location server for one address, then its postcode. */
 export type NlLookup = (address: NlAddress) => Promise<NlLocation | null>;
 
+/**
+ * The BAG address nearest a point, as a location (its municipality and town), when it lies within
+ * `MAX_REVERSE_METRES`; null otherwise.
+ */
+export function nearestLocation(
+	doc: PdokDoc | undefined,
+	point: { longitude: number; latitude: number },
+): NlLocation | null {
+	const found = locationOf(doc);
+	if (found?.precision !== "address") return null;
+	return metresBetween(found, point) <= MAX_REVERSE_METRES ? found : null;
+}
+
+type Point = { longitude: number; latitude: number };
+
 /** The lookup of the live location server, retried on a 429 or a server error. */
 export function pdokLookup(baseUrl: string, fetchFn: typeof fetch = fetch): NlLookup {
-	const ask = async (query: string, type: string): Promise<PdokDoc | undefined> => {
-		const url = new URL(baseUrl);
-		url.searchParams.set("q", query);
-		url.searchParams.set("fq", `type:${type}`);
+	const ask = async (query: string | Point, type: string): Promise<PdokDoc | undefined> => {
+		const reverse = typeof query !== "string";
+		const url = new URL(reverse ? reverseUrlOf(baseUrl) : baseUrl);
+		if (reverse) {
+			url.searchParams.set("lon", String(query.longitude));
+			url.searchParams.set("lat", String(query.latitude));
+			url.searchParams.set("type", type);
+		} else {
+			url.searchParams.set("q", query);
+			url.searchParams.set("fq", `type:${type}`);
+		}
 		url.searchParams.set("rows", "1");
 		url.searchParams.set("fl", "type,postcode,huisnummer,centroide_ll,gemeentecode,woonplaatsnaam");
 		const attempts = 4;
@@ -109,13 +207,16 @@ export function pdokLookup(baseUrl: string, fetchFn: typeof fetch = fetch): NlLo
 			}
 			await response.body?.cancel();
 			if ((response.status !== 429 && response.status < 500) || attempt >= attempts) {
-				throw new Error(`PDOK's location server answered ${response.status} (${query})`);
+				const asked = reverse ? `${query.longitude} ${query.latitude}` : query;
+				throw new Error(`PDOK's location server answered ${response.status} (${asked})`);
 			}
 			await sleep(1_000 * 2 ** attempt);
 		}
 	};
 	return async (address) => {
+		if (address.point) return nearestLocation(await ask(address.point, "adres"), address.point);
 		const postcode = address.postcode.replace(/\s/g, "");
+		if (!postcode) return null;
 		if (address.houseNumber !== null) {
 			const found = locationOf(
 				await ask(`postcode:${postcode} AND huisnummer:${address.houseNumber}`, "adres"),
@@ -126,9 +227,26 @@ export function pdokLookup(baseUrl: string, fetchFn: typeof fetch = fetch): NlLo
 	};
 }
 
-/** The lookup of a fixture: the location server's documents, read from `pdok.json`. */
+/**
+ * The lookup of a fixture: the location server's documents, read from `pdok.json`; a point is
+ * answered by the nearest address among them, as the `reverse` search does.
+ */
 export function fixtureLookup(docs: readonly PdokDoc[]): NlLookup {
 	return async (address) => {
+		const { point } = address;
+		if (point) {
+			let nearest: PdokDoc | undefined;
+			let best = Number.POSITIVE_INFINITY;
+			for (const doc of docs) {
+				const at = doc.type === "adres" ? pointOf(doc.centroide_ll) : null;
+				const distance = at ? metresBetween(at, point) : Number.POSITIVE_INFINITY;
+				if (distance < best) {
+					best = distance;
+					nearest = doc;
+				}
+			}
+			return nearestLocation(nearest, point);
+		}
 		const postcode = address.postcode.replace(/\s/g, "");
 		const byAddress = docs.find(
 			(doc) =>

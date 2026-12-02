@@ -1595,10 +1595,14 @@ export function parseMtFacilitySegment(segment: string): MtFacilitySegment | nul
  *   keyed by ten hexadecimal digits the import derives from its postcode, address and name
  *   (`3fa9c01b2e`): a renamed or moved one gets a new page;
  * - a hospital location of RIVM's list (VZinfo, "Ziekenhuislocaties"), keyed by its location
- *   number in RIVM's database (`Locnr`, six digits, `101804`).
+ *   number in RIVM's database (`Locnr`, six digits, `101804`);
+ * - a GP out-of-hours post of RIVM's map (VZinfo, "Locaties huisartsenspoedposten"), keyed by
+ *   the post's number on the map (one to three digits, `67`), the same from one edition to the
+ *   next.
  * A page URL ends with the key after a letter naming its kind
  * (`apotheek-groen-aalsmeer-a000018005195`, `ziekenhuisapotheek-x3fa9c01b2e`,
- * `admiraal-de-ruyter-ziekenhuis-goes-z101804`), so the three never meet.
+ * `admiraal-de-ruyter-ziekenhuis-goes-z101804`, `huisartsenpost-zeist-h7`), so the four never
+ * meet.
  */
 export const NL_ID_SCHEMES = {
 	/** A pharmacy of the IGJ register: its KvK establishment number. */
@@ -1607,6 +1611,8 @@ export const NL_ID_SCHEMES = {
 	"NL-IGJ": { prefix: "x", pattern: /^[0-9a-f]{10}$/ },
 	/** A hospital location of RIVM's list: its location number. */
 	"NL-RIVM": { prefix: "z", pattern: /^\d{6}$/ },
+	/** A GP out-of-hours post of RIVM's map: its number on the map. */
+	"NL-HAP": { prefix: "h", pattern: /^[1-9]\d{0,3}$/ },
 } as const;
 
 export type NlIdScheme = keyof typeof NL_ID_SCHEMES;
@@ -1638,8 +1644,8 @@ export function nlFacilitySlug(name: string, scheme: NlIdScheme, nationalId: str
 export type NlFacilityKey = { idScheme: NlIdScheme; nationalId: string };
 
 /**
- * Reads a Dutch key as its page URL ends (`a000018005195`, `X3FA9C01B2E`, `z101804`). Null for
- * anything else.
+ * Reads a Dutch key as its page URL ends (`a000018005195`, `X3FA9C01B2E`, `z101804`, `h67`).
+ * Null for anything else.
  */
 export function parseNlKey(token: string): NlFacilityKey | null {
 	const lower = token.trim().toLowerCase();

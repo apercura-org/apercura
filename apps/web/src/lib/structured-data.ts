@@ -334,6 +334,8 @@ const MEDICAL_SPECIALTIES: Record<string, readonly MedicalSpecialty[]> = {
 	"salute-mentale": ["https://schema.org/Psychiatric"],
 	serd: ["https://schema.org/Psychiatric"],
 	"guardia-medica": ["https://schema.org/PrimaryCare"],
+	// The Netherlands' GP out-of-hours posts (a Dutch listing slug).
+	huisartsenpost: ["https://schema.org/PrimaryCare"],
 	"centri-riabilitazione": ["https://schema.org/Physiotherapy"],
 	// Germany's facilities (German listing slugs).
 	"psychiatrische-kliniken": ["https://schema.org/Psychiatric"],
@@ -779,6 +781,7 @@ const PRACTICE_TYPES: Readonly<Record<string, PracticeType>> = {
 	NL_PHARMACY: "Pharmacy",
 	NL_HOSPITAL: "Hospital",
 	NL_OUTPATIENT_CLINIC: "MedicalClinic",
+	NL_OUT_OF_HOURS_POST: "MedicalClinic",
 	BE_HOSPITAL: "Hospital",
 	BE_PSYCHIATRIC_HOSPITAL: "Hospital",
 	BE_CARE_HOME: "MedicalOrganization",
