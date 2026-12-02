@@ -4,7 +4,9 @@ import { allCzListingSlugs } from "./cz";
 import {
 	allDeListingSlugs,
 	allDeTaxonomySlugs,
+	DE_CARE_HOME,
 	DE_CHILDRENS_HOSPITAL,
+	DE_HOSPICE,
 	DE_HOSPITAL,
 	DE_KIND_SLUGS,
 	DE_PHARMACY,
@@ -54,6 +56,10 @@ describe("the German taxonomy", () => {
 		expect(deListingSlugFor(DE_CHILDRENS_HOSPITAL)).toBe("kinderkliniken");
 		expect(deListingSlugFor(DE_REHAB_CLINIC)).toBe("reha-kliniken");
 		expect(deListingSlugFor(DE_PHARMACY, "2900")).toBe("apotheken");
+		expect(deListingSlugFor(DE_CARE_HOME)).toBe("pflegeheime");
+		expect(deListingSlugFor(DE_HOSPICE)).toBe("hospize");
+		expect(deKindSlugOf(DE_CARE_HOME)).toBe("pflegeheim");
+		expect(deProfessionOfListingSlug("hospize")).toBe(DE_HOSPICE);
 		expect(deListingSlugFor("XX")).toBeNull();
 	});
 

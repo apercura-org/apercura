@@ -1,0 +1,1414 @@
+{
+	"type": "FeatureCollection",
+	"features": [
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.1",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391807.531, 5819815.601]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509990001",
+				"einrichtung_name": "Pflegewohnheim \"Am Fiktivpark\"",
+				"gc_strasse": "Fiktivparkstraße 3",
+				"gc_plz": "10117",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391807,531",
+				"y_25833": "5819815,601",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.2",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391807.531, 5819815.601]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991000",
+				"einrichtung_name": "Muster-Pflegeheim 001",
+				"gc_strasse": "Musterallee 10",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391807,531",
+				"y_25833": "5819815,601",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.3",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391875.38, 5819814.102]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991001",
+				"einrichtung_name": "Muster-Pflegeheim 002",
+				"gc_strasse": "Musterallee 11",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391875,38",
+				"y_25833": "5819814,102",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.4",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391943.229, 5819812.605]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991002",
+				"einrichtung_name": "Muster-Pflegeheim 003",
+				"gc_strasse": "Musterallee 12",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391943,229",
+				"y_25833": "5819812,605",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.5",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392011.078, 5819811.109]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991003",
+				"einrichtung_name": "Muster-Pflegeheim 004",
+				"gc_strasse": "Musterallee 13",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392011,078",
+				"y_25833": "5819811,109",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.6",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392078.927, 5819809.613]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991004",
+				"einrichtung_name": "Muster-Pflegeheim 005",
+				"gc_strasse": "Musterallee 14",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392078,927",
+				"y_25833": "5819809,613",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.7",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392146.776, 5819808.119]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991005",
+				"einrichtung_name": "Muster-Pflegeheim 006",
+				"gc_strasse": "Musterallee 15",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392146,776",
+				"y_25833": "5819808,119",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.8",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392214.625, 5819806.625]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991006",
+				"einrichtung_name": "Muster-Pflegeheim 007",
+				"gc_strasse": "Musterallee 16",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392214,625",
+				"y_25833": "5819806,625",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.9",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392282.474, 5819805.133]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991007",
+				"einrichtung_name": "Muster-Pflegeheim 008",
+				"gc_strasse": "Musterallee 17",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392282,474",
+				"y_25833": "5819805,133",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.10",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392350.324, 5819803.641]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991008",
+				"einrichtung_name": "Muster-Pflegeheim 009",
+				"gc_strasse": "Musterallee 18",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392350,324",
+				"y_25833": "5819803,641",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.11",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392418.173, 5819802.15]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991009",
+				"einrichtung_name": "Muster-Pflegeheim 010",
+				"gc_strasse": "Musterallee 19",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392418,173",
+				"y_25833": "5819802,15",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.12",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391809.988, 5819926.822]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991010",
+				"einrichtung_name": "Muster-Pflegeheim 011",
+				"gc_strasse": "Musterallee 20",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391809,988",
+				"y_25833": "5819926,822",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.13",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391877.836, 5819925.324]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991011",
+				"einrichtung_name": "Muster-Pflegeheim 012",
+				"gc_strasse": "Musterallee 21",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391877,836",
+				"y_25833": "5819925,324",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.14",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391945.683, 5819923.827]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991012",
+				"einrichtung_name": "Muster-Pflegeheim 013",
+				"gc_strasse": "Musterallee 22",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391945,683",
+				"y_25833": "5819923,827",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.15",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392013.531, 5819922.33]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991013",
+				"einrichtung_name": "Muster-Pflegeheim 014",
+				"gc_strasse": "Musterallee 23",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392013,531",
+				"y_25833": "5819922,33",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.16",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392081.378, 5819920.835]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991014",
+				"einrichtung_name": "Muster-Pflegeheim 015",
+				"gc_strasse": "Musterallee 24",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392081,378",
+				"y_25833": "5819920,835",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.17",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392149.226, 5819919.34]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991015",
+				"einrichtung_name": "Muster-Pflegeheim 016",
+				"gc_strasse": "Musterallee 25",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392149,226",
+				"y_25833": "5819919,34",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.18",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392217.073, 5819917.847]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991016",
+				"einrichtung_name": "Muster-Pflegeheim 017",
+				"gc_strasse": "Musterallee 26",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392217,073",
+				"y_25833": "5819917,847",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.19",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392284.921, 5819916.354]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991017",
+				"einrichtung_name": "Muster-Pflegeheim 018",
+				"gc_strasse": "Musterallee 27",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392284,921",
+				"y_25833": "5819916,354",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.20",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392352.768, 5819914.863]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991018",
+				"einrichtung_name": "Muster-Pflegeheim 019",
+				"gc_strasse": "Musterallee 28",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392352,768",
+				"y_25833": "5819914,863",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.21",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392420.616, 5819913.372]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991019",
+				"einrichtung_name": "Muster-Pflegeheim 020",
+				"gc_strasse": "Musterallee 29",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392420,616",
+				"y_25833": "5819913,372",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.22",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391812.445, 5820038.044]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991020",
+				"einrichtung_name": "Muster-Pflegeheim 021",
+				"gc_strasse": "Musterallee 30",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391812,445",
+				"y_25833": "5820038,044",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.23",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391880.291, 5820036.546]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991021",
+				"einrichtung_name": "Muster-Pflegeheim 022",
+				"gc_strasse": "Musterallee 31",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391880,291",
+				"y_25833": "5820036,546",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.24",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391948.137, 5820035.048]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991022",
+				"einrichtung_name": "Muster-Pflegeheim 023",
+				"gc_strasse": "Musterallee 32",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391948,137",
+				"y_25833": "5820035,048",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.25",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392015.983, 5820033.552]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991023",
+				"einrichtung_name": "Muster-Pflegeheim 024",
+				"gc_strasse": "Musterallee 33",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392015,983",
+				"y_25833": "5820033,552",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.26",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392083.829, 5820032.056]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991024",
+				"einrichtung_name": "Muster-Pflegeheim 025",
+				"gc_strasse": "Musterallee 34",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392083,829",
+				"y_25833": "5820032,056",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.27",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392151.675, 5820030.562]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991025",
+				"einrichtung_name": "Muster-Pflegeheim 026",
+				"gc_strasse": "Musterallee 35",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392151,675",
+				"y_25833": "5820030,562",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.28",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392219.521, 5820029.068]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991026",
+				"einrichtung_name": "Muster-Pflegeheim 027",
+				"gc_strasse": "Musterallee 36",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392219,521",
+				"y_25833": "5820029,068",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.29",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392287.367, 5820027.576]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991027",
+				"einrichtung_name": "Muster-Pflegeheim 028",
+				"gc_strasse": "Musterallee 37",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392287,367",
+				"y_25833": "5820027,576",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.30",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392355.213, 5820026.084]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991028",
+				"einrichtung_name": "Muster-Pflegeheim 029",
+				"gc_strasse": "Musterallee 38",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392355,213",
+				"y_25833": "5820026,084",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.31",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392423.059, 5820024.593]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991029",
+				"einrichtung_name": "Muster-Pflegeheim 030",
+				"gc_strasse": "Musterallee 39",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392423,059",
+				"y_25833": "5820024,593",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.32",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391814.902, 5820149.265]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991030",
+				"einrichtung_name": "Muster-Pflegeheim 031",
+				"gc_strasse": "Musterallee 40",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391814,902",
+				"y_25833": "5820149,265",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.33",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391882.746, 5820147.767]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991031",
+				"einrichtung_name": "Muster-Pflegeheim 032",
+				"gc_strasse": "Musterallee 41",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391882,746",
+				"y_25833": "5820147,767",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.34",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391950.591, 5820146.27]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991032",
+				"einrichtung_name": "Muster-Pflegeheim 033",
+				"gc_strasse": "Musterallee 42",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391950,591",
+				"y_25833": "5820146,27",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.35",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392018.435, 5820144.774]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991033",
+				"einrichtung_name": "Muster-Pflegeheim 034",
+				"gc_strasse": "Musterallee 43",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392018,435",
+				"y_25833": "5820144,774",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.36",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392086.279, 5820143.278]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991034",
+				"einrichtung_name": "Muster-Pflegeheim 035",
+				"gc_strasse": "Musterallee 44",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392086,279",
+				"y_25833": "5820143,278",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.37",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392154.124, 5820141.784]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991035",
+				"einrichtung_name": "Muster-Pflegeheim 036",
+				"gc_strasse": "Musterallee 45",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392154,124",
+				"y_25833": "5820141,784",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.38",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392221.968, 5820140.29]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991036",
+				"einrichtung_name": "Muster-Pflegeheim 037",
+				"gc_strasse": "Musterallee 46",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392221,968",
+				"y_25833": "5820140,29",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.39",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392289.813, 5820138.798]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991037",
+				"einrichtung_name": "Muster-Pflegeheim 038",
+				"gc_strasse": "Musterallee 47",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392289,813",
+				"y_25833": "5820138,798",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.40",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392357.657, 5820137.306]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991038",
+				"einrichtung_name": "Muster-Pflegeheim 039",
+				"gc_strasse": "Musterallee 48",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392357,657",
+				"y_25833": "5820137,306",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.41",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392425.502, 5820135.815]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991039",
+				"einrichtung_name": "Muster-Pflegeheim 040",
+				"gc_strasse": "Musterallee 49",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392425,502",
+				"y_25833": "5820135,815",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.42",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391817.359, 5820260.487]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991040",
+				"einrichtung_name": "Muster-Pflegeheim 041",
+				"gc_strasse": "Musterallee 50",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391817,359",
+				"y_25833": "5820260,487",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.43",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391885.202, 5820258.989]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991041",
+				"einrichtung_name": "Muster-Pflegeheim 042",
+				"gc_strasse": "Musterallee 51",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391885,202",
+				"y_25833": "5820258,989",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.44",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391953.044, 5820257.491]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991042",
+				"einrichtung_name": "Muster-Pflegeheim 043",
+				"gc_strasse": "Musterallee 52",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391953,044",
+				"y_25833": "5820257,491",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.45",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392020.887, 5820255.995]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991043",
+				"einrichtung_name": "Muster-Pflegeheim 044",
+				"gc_strasse": "Musterallee 53",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392020,887",
+				"y_25833": "5820255,995",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.46",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392088.73, 5820254.5]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991044",
+				"einrichtung_name": "Muster-Pflegeheim 045",
+				"gc_strasse": "Musterallee 54",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392088,73",
+				"y_25833": "5820254,5",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.47",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392156.573, 5820253.005]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991045",
+				"einrichtung_name": "Muster-Pflegeheim 046",
+				"gc_strasse": "Musterallee 55",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392156,573",
+				"y_25833": "5820253,005",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.48",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392224.416, 5820251.512]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991046",
+				"einrichtung_name": "Muster-Pflegeheim 047",
+				"gc_strasse": "Musterallee 56",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392224,416",
+				"y_25833": "5820251,512",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.49",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392292.259, 5820250.019]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991047",
+				"einrichtung_name": "Muster-Pflegeheim 048",
+				"gc_strasse": "Musterallee 57",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392292,259",
+				"y_25833": "5820250,019",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.50",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392360.102, 5820248.528]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991048",
+				"einrichtung_name": "Muster-Pflegeheim 049",
+				"gc_strasse": "Musterallee 58",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392360,102",
+				"y_25833": "5820248,528",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.51",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392427.945, 5820247.037]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991049",
+				"einrichtung_name": "Muster-Pflegeheim 050",
+				"gc_strasse": "Musterallee 59",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392427,945",
+				"y_25833": "5820247,037",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.52",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391819.816, 5820371.709]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991050",
+				"einrichtung_name": "Muster-Pflegeheim 051",
+				"gc_strasse": "Musterallee 60",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391819,816",
+				"y_25833": "5820371,709",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.53",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391887.657, 5820370.21]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991051",
+				"einrichtung_name": "Muster-Pflegeheim 052",
+				"gc_strasse": "Musterallee 61",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391887,657",
+				"y_25833": "5820370,21",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.54",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391955.498, 5820368.713]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991052",
+				"einrichtung_name": "Muster-Pflegeheim 053",
+				"gc_strasse": "Musterallee 62",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391955,498",
+				"y_25833": "5820368,713",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.55",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392023.34, 5820367.217]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991053",
+				"einrichtung_name": "Muster-Pflegeheim 054",
+				"gc_strasse": "Musterallee 63",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392023,34",
+				"y_25833": "5820367,217",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "a_pflegeeinrichtungen_voll.56",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392091.181, 5820365.721]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "509991054",
+				"einrichtung_name": "Muster-Pflegeheim 055",
+				"gc_strasse": "Musterallee 64",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392091,181",
+				"y_25833": "5820365,721",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Vollstationäre Pflegeeinrichtung",
+				"einrichtung_typ_kurz": "PVOLL"
+			}
+		}
+	],
+	"totalFeatures": 56,
+	"numberMatched": 56,
+	"numberReturned": 56,
+	"crs": {
+		"type": "name",
+		"properties": {
+			"name": "urn:ogc:def:crs:EPSG::25833"
+		}
+	}
+}

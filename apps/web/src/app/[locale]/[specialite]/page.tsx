@@ -111,7 +111,8 @@ export default async function SpecialtyHub({ params }: Props) {
 	const listing = labels.listing(listingSlug) ?? listingSlug;
 	const count = data.landing.practitionerCount;
 	const title = t("hubTitle", { listing });
-	// Germany's pharmacies (two Länder) and Sweden's health centres (one region): said under the title.
+	// Germany's pharmacies, care homes and hospices (some Länder) and Sweden's health centres (one
+	// region): said under the title.
 	const coverage = listingCoverageOf(locale, listingSlug);
 	// Latvia's GP practices: those with a published address only, said under the title.
 	const gpCoverage = gpCoverageNoteOf(locale, listingSlug);
@@ -188,9 +189,9 @@ export default async function SpecialtyHub({ params }: Props) {
 						{coverage || gpCoverage ? (
 							<p className="mt-2 text-body">
 								{coverage
-									? coverage.key === "pharmacyCoverage"
-										? t("pharmacyCoverage", { states: coverage.places })
-										: t("healthCentreCoverage", { regions: coverage.places })
+									? coverage.key === "healthCentreCoverage"
+										? t("healthCentreCoverage", { regions: coverage.places })
+										: t(coverage.key, { states: coverage.places })
 									: t("gpCoverage")}
 							</p>
 						) : null}

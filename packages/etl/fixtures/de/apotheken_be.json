@@ -1,0 +1,963 @@
+{
+	"type": "FeatureCollection",
+	"features": [
+		{
+			"type": "Feature",
+			"id": "apotheken.1",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[390956.053, 5819378.25]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0000",
+				"aponame": "Fiktiv-Apotheke am Gendarmenmarkt",
+				"gc_strasse": "Markgrafenstraße",
+				"gc_haus": "9",
+				"gc_plz": "10117",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.2",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391812.445, 5820038.044]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0001",
+				"aponame": "Beispiel-Apotheke Berlin 001",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "1",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.3",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391880.291, 5820036.546]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0002",
+				"aponame": "Beispiel-Apotheke Berlin 002",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "2",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.4",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391948.137, 5820035.048]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0003",
+				"aponame": "Beispiel-Apotheke Berlin 003",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "3",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.5",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392015.983, 5820033.552]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0004",
+				"aponame": "Beispiel-Apotheke Berlin 004",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "4",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.6",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392083.829, 5820032.056]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0005",
+				"aponame": "Beispiel-Apotheke Berlin 005",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "5",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.7",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392151.675, 5820030.562]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0006",
+				"aponame": "Beispiel-Apotheke Berlin 006",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "6",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.8",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392219.521, 5820029.068]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0007",
+				"aponame": "Beispiel-Apotheke Berlin 007",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "7",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.9",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392287.367, 5820027.576]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0008",
+				"aponame": "Beispiel-Apotheke Berlin 008",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "8",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.10",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392355.213, 5820026.084]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0009",
+				"aponame": "Beispiel-Apotheke Berlin 009",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "9",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.11",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392423.059, 5820024.593]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0010",
+				"aponame": "Beispiel-Apotheke Berlin 010",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "10",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.12",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391814.902, 5820149.265]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0011",
+				"aponame": "Beispiel-Apotheke Berlin 011",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "11",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.13",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391882.746, 5820147.767]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0012",
+				"aponame": "Beispiel-Apotheke Berlin 012",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "12",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.14",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391950.591, 5820146.27]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0013",
+				"aponame": "Beispiel-Apotheke Berlin 013",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "13",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.15",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392018.435, 5820144.774]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0014",
+				"aponame": "Beispiel-Apotheke Berlin 014",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "14",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.16",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392086.279, 5820143.278]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0015",
+				"aponame": "Beispiel-Apotheke Berlin 015",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "15",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.17",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392154.124, 5820141.784]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0016",
+				"aponame": "Beispiel-Apotheke Berlin 016",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "16",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.18",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392221.968, 5820140.29]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0017",
+				"aponame": "Beispiel-Apotheke Berlin 017",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "17",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.19",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392289.813, 5820138.798]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0018",
+				"aponame": "Beispiel-Apotheke Berlin 018",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "18",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.20",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392357.657, 5820137.306]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0019",
+				"aponame": "Beispiel-Apotheke Berlin 019",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "19",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.21",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392425.502, 5820135.815]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0020",
+				"aponame": "Beispiel-Apotheke Berlin 020",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "20",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.22",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391817.359, 5820260.487]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0021",
+				"aponame": "Beispiel-Apotheke Berlin 021",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "21",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.23",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391885.202, 5820258.989]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0022",
+				"aponame": "Beispiel-Apotheke Berlin 022",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "22",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.24",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391953.044, 5820257.491]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0023",
+				"aponame": "Beispiel-Apotheke Berlin 023",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "23",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.25",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392020.887, 5820255.995]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0024",
+				"aponame": "Beispiel-Apotheke Berlin 024",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "24",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.26",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392088.73, 5820254.5]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0025",
+				"aponame": "Beispiel-Apotheke Berlin 025",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "25",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.27",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392156.573, 5820253.005]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0026",
+				"aponame": "Beispiel-Apotheke Berlin 026",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "26",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.28",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392224.416, 5820251.512]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0027",
+				"aponame": "Beispiel-Apotheke Berlin 027",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "27",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.29",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392292.259, 5820250.019]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0028",
+				"aponame": "Beispiel-Apotheke Berlin 028",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "28",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.30",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392360.102, 5820248.528]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0029",
+				"aponame": "Beispiel-Apotheke Berlin 029",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "29",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.31",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392427.945, 5820247.037]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0030",
+				"aponame": "Beispiel-Apotheke Berlin 030",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "30",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.32",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391819.816, 5820371.709]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0031",
+				"aponame": "Beispiel-Apotheke Berlin 031",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "31",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.33",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391887.657, 5820370.21]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0032",
+				"aponame": "Beispiel-Apotheke Berlin 032",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "32",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.34",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391955.498, 5820368.713]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0033",
+				"aponame": "Beispiel-Apotheke Berlin 033",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "33",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.35",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392023.34, 5820367.217]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0034",
+				"aponame": "Beispiel-Apotheke Berlin 034",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "34",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.36",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392091.181, 5820365.721]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0035",
+				"aponame": "Beispiel-Apotheke Berlin 035",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "35",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.37",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392159.022, 5820364.227]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0036",
+				"aponame": "Beispiel-Apotheke Berlin 036",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "36",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.38",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392226.864, 5820362.733]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0037",
+				"aponame": "Beispiel-Apotheke Berlin 037",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "37",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.39",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392294.705, 5820361.241]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0038",
+				"aponame": "Beispiel-Apotheke Berlin 038",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "38",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.40",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392362.546, 5820359.749]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0039",
+				"aponame": "Beispiel-Apotheke Berlin 039",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "39",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.41",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392430.388, 5820358.259]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0040",
+				"aponame": "Beispiel-Apotheke Berlin 040",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "40",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.42",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391822.273, 5820482.93]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0041",
+				"aponame": "Beispiel-Apotheke Berlin 041",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "41",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.43",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391890.112, 5820481.432]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0042",
+				"aponame": "Beispiel-Apotheke Berlin 042",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "42",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.44",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391957.952, 5820479.935]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0043",
+				"aponame": "Beispiel-Apotheke Berlin 043",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "43",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.45",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392025.792, 5820478.438]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0044",
+				"aponame": "Beispiel-Apotheke Berlin 044",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "44",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.46",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392093.632, 5820476.943]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0045",
+				"aponame": "Beispiel-Apotheke Berlin 045",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "45",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.47",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392161.472, 5820475.449]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0046",
+				"aponame": "Beispiel-Apotheke Berlin 046",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "46",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.48",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392229.311, 5820473.955]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0047",
+				"aponame": "Beispiel-Apotheke Berlin 047",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "47",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.49",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392297.151, 5820472.463]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0048",
+				"aponame": "Beispiel-Apotheke Berlin 048",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "48",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.50",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392364.991, 5820470.971]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0049",
+				"aponame": "Beispiel-Apotheke Berlin 049",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "49",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.51",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392432.831, 5820469.48]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0050",
+				"aponame": "Beispiel-Apotheke Berlin 050",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "50",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.52",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391824.73, 5820594.152]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0051",
+				"aponame": "Beispiel-Apotheke Berlin 051",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "51",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.53",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391892.568, 5820592.654]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0052",
+				"aponame": "Beispiel-Apotheke Berlin 052",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "52",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.54",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[391960.406, 5820591.156]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0053",
+				"aponame": "Beispiel-Apotheke Berlin 053",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "53",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.55",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392028.244, 5820589.66]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0054",
+				"aponame": "Beispiel-Apotheke Berlin 054",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "54",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "apotheken.56",
+			"geometry": {
+				"type": "MultiPoint",
+				"coordinates": [[392096.083, 5820588.165]]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"gc_id": "DEBE00FIKTIV0055",
+				"aponame": "Beispiel-Apotheke Berlin 055",
+				"gc_strasse": "Apothekenstraße",
+				"gc_haus": "55",
+				"gc_plz": "10178",
+				"gc_ortsteil": "Mitte"
+			}
+		}
+	],
+	"crs": {
+		"type": "name",
+		"properties": {
+			"name": "urn:ogc:def:crs:EPSG::25833"
+		}
+	}
+}

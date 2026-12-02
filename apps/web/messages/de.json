@@ -700,6 +700,8 @@
 			"facilityType": "Zulassung",
 			"operator": "Träger",
 			"pharmacyType": "Haupt- oder Filialapotheke",
+			"careOffer": "Weitere Angebote",
+			"hospiceType": "Art des Hospizes",
 			"accessibility": "Barrierefreiheit"
 		},
 		"latvianFacts": {
@@ -1878,7 +1880,9 @@
 		"metaDescriptionPageRange": "{count, plural, one {Seite {page} von {pages}, {first} bis {last}: # als {occupation} in {place} im nationalen Register geführte Gesundheitsfachkraft.} other {Seite {page} von {pages}, {first} bis {last}: # als {occupation} in {place} im nationalen Register geführte Gesundheitsfachkräfte.}}",
 		"hubMetaTitleShort": "{listing} in Frankreich · Apercura",
 		"authoritiesHeading": "{listing}: Gebietskörperschaften von {place}",
-		"pharmacyCoverage": "Apotheken werden nur für {states} aufgeführt: Die übrigen Länder veröffentlichen keine aktuelle Liste ihrer Apotheken als offene Daten.",
+		"pharmacyCoverage": "Apotheken werden nur für {states} aufgeführt: Die übrigen Länder veröffentlichen ihre Apotheken nicht oder nur in einer veralteten Liste als offene Daten.",
+		"careHomeCoverage": "Pflegeheime werden nur für {states} aufgeführt, deren Ministerien ihre Liste als offene Daten veröffentlichen. Tagespflege und ambulante Pflegedienste sind nicht enthalten.",
+		"hospiceCoverage": "Hospize werden nur für {states} aufgeführt, deren Listen als offene Daten veröffentlicht werden: stationäre Hospize und, in Thüringen, ambulante Hospizdienste.",
 		"gpCoverage": "Hausarztpraxen werden aufgeführt, wenn die Liste der medizinischen Einrichtungen des Innenministeriums ihre Adresse nennt: etwa ein Viertel der Praxen, mit denen der Nationale Gesundheitsdienst Verträge hat. Die übrigen folgen, sobald ihre Adresse als offene Daten veröffentlicht wird.",
 		"healthCentreCoverage": "Gesundheitszentren werden nur für {regions} aufgeführt: Die übrigen Regionen veröffentlichen keine Liste ihrer Gesundheitszentren unter einer offenen Lizenz.",
 		"croatian": {
@@ -2155,9 +2159,12 @@
 			"kinderkliniken": "Kinderklinik",
 			"reha-kliniken": "Reha-Klinik",
 			"apotheken": "Apotheke",
+			"pflegeheime": "Pflegeheim",
+			"hospize": "Hospiz",
 			"krankenhaus": "Krankenhaus",
 			"kinderklinik": "Kinderklinik",
 			"reha-klinik": "Reha-Klinik",
+			"hospiz": "Hospiz",
 			"gimenes-arstu-prakses": "Hausarztpraxis",
 			"slimnicas": "Krankenhaus",
 			"aptiekas": "Apotheke",
@@ -2612,6 +2619,8 @@
 			"kinderkliniken": "Kinderkliniken",
 			"reha-kliniken": "Reha-Kliniken",
 			"apotheken": "Apotheken",
+			"pflegeheime": "Pflegeheime",
+			"hospize": "Hospize",
 			"gimenes-arstu-prakses": "Hausarztpraxen",
 			"slimnicas": "Krankenhäuser",
 			"aptiekas": "Apotheken",
@@ -6185,7 +6194,7 @@
 			"service": {
 				"heading": "Der Dienst",
 				"body": [
-					"Ein kostenloses Verzeichnis der Einrichtungen in Deutschland, die Patientinnen und Patienten aufsuchen (Krankenhäuser, psychiatrische Kliniken, Kinderkliniken, Vorsorge- und Rehabilitationskliniken sowie die Apotheken in Thüringen und Brandenburg), erstellt aus dem Verzeichnis der Krankenhäuser und Vorsorge- oder Rehabilitationseinrichtungen, das die Statistischen Ämter des Bundes und der Länder jedes Jahr veröffentlichen, und aus den Apothekenlisten, die Thüringen und Brandenburg als offene Daten veröffentlichen, ohne Werbung und mit einem Bereich, in dem eine Einrichtung ihre Seite selbst vervollständigen kann. Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte und die übrigen Gesundheitsberufe sind nicht aufgeführt. Über Apercura werden in Deutschland keine Termine gebucht."
+					"Ein kostenloses Verzeichnis der Einrichtungen in Deutschland, die Patientinnen und Patienten aufsuchen (Krankenhäuser, psychiatrische Kliniken, Kinderkliniken, Vorsorge- und Rehabilitationskliniken , die Apotheken in Thüringen, Brandenburg und Berlin, die Pflegeheime in Berlin, Brandenburg, Hamburg, Nordrhein-Westfalen und Thüringen und die Hospize in Berlin und Thüringen), erstellt aus dem Verzeichnis der Krankenhäuser und Vorsorge- oder Rehabilitationseinrichtungen, das die Statistischen Ämter des Bundes und der Länder jedes Jahr veröffentlichen, und aus den Listen der Apotheken, Pflegeheime und Hospize, die diese Länder als offene Daten veröffentlichen, ohne Werbung und mit einem Bereich, in dem eine Einrichtung ihre Seite selbst vervollständigen kann. Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte und die übrigen Gesundheitsberufe sind nicht aufgeführt. Über Apercura werden in Deutschland keine Termine gebucht."
 				]
 			},
 			"editor": {
@@ -6197,13 +6206,13 @@
 			"liability": {
 				"heading": "Inhalt der Seiten",
 				"body": [
-					"Das Verzeichnis beruht auf öffentlichen Verzeichnissen (dem Krankenhausverzeichnis der Statistischen Ämter, den Apothekenlisten Thüringens und Brandenburgs, dem Gemeindeverzeichnis von Destatis). Es kann unvollständig oder veraltet sein: Prüfen Sie die Angaben vor einem Besuch bei der Einrichtung. Jede Seite erklärt, wie Sie einen Fehler melden."
+					"Das Verzeichnis beruht auf öffentlichen Verzeichnissen (dem Krankenhausverzeichnis der Statistischen Ämter, den Listen der Apotheken, Pflegeheime und Hospize der Länder, dem Gemeindeverzeichnis von Destatis). Es kann unvollständig oder veraltet sein: Prüfen Sie die Angaben vor einem Besuch bei der Einrichtung. Jede Seite erklärt, wie Sie einen Fehler melden."
 				]
 			},
 			"ip": {
 				"heading": "Code und Daten",
 				"body": [
-					"Der Quellcode von Apercura ist unter der Lizenz AGPL-3.0 veröffentlicht. Die Daten der Statistischen Ämter werden, wie deren Bedingungen es erlauben, mit Quellenangabe wiedergegeben; die Apothekenliste Thüringens unter der Lizenz CC BY 4.0, die Brandenburgs unter der Datenlizenz Deutschland – Namensnennung – Version 2.0. Die Seite „Daten und Quellen“ nennt jede Quelle mit der verlangten Namensnennung."
+					"Der Quellcode von Apercura ist unter der Lizenz AGPL-3.0 veröffentlicht. Die Daten der Statistischen Ämter werden, wie deren Bedingungen es erlauben, mit Quellenangabe wiedergegeben; die Listen der Länder unter der Lizenz CC BY 4.0 (Thüringen), der Datenlizenz Deutschland – Namensnennung – Version 2.0 (Brandenburgs Apotheken, Nordrhein-Westfalen, Hamburg) oder der Datenlizenz Deutschland – Zero – Version 2.0 (Berlin, Brandenburgs Pflegeheime). Die Seite „Daten und Quellen“ nennt jede Quelle mit der verlangten Namensnennung."
 				]
 			},
 			"dispute": {
@@ -6246,9 +6255,9 @@
 			"directory": {
 				"heading": "Verzeichnis: Daten über Einrichtungen",
 				"body": [
-					"Daten: der Name des Krankenhauses, der Klinik oder der Apotheke, wie das Verzeichnis ihn veröffentlicht, ihre Art, ihre Fachabteilungen, ob und auf welcher Stufe sie an der Notfallversorgung teilnimmt, die Art ihres Trägers (öffentlich, freigemeinnützig oder privat) und der Einrichtung, ihre Adresse und ihre Telefonnummer, wenn es die eigene Nummer der Einrichtung ist; bei einer Apotheke in Thüringen außerdem, ob sie Hauptapotheke oder Filiale ist und wie barrierefrei sie ist. Eine Einrichtung, die ihre Seite beansprucht, kann eine Vorstellung, Sprachen, ein Foto und Öffnungszeiten hinzufügen.",
+					"Daten: der Name des Krankenhauses, der Klinik, der Apotheke, des Pflegeheims oder des Hospizes, wie das Verzeichnis ihn veröffentlicht, ihre Art, ihre Fachabteilungen, ob und auf welcher Stufe sie an der Notfallversorgung teilnimmt, die Art ihres Trägers (öffentlich, freigemeinnützig oder privat) und der Einrichtung, ihre Adresse und ihre Telefonnummer, wenn es die eigene Nummer der Einrichtung ist; bei einer Apotheke in Thüringen außerdem, ob sie Hauptapotheke oder Filiale ist und wie barrierefrei sie ist; bei einem Pflegeheim, ob es Kurzzeitpflege anbietet, bei einem Hospiz, ob es stationär oder ein ambulanter Dienst ist; nie die Ansprechpersonen, E-Mail-Adressen oder Träger, die die Listen der Pflegeheime nennen. Eine Einrichtung, die ihre Seite beansprucht, kann eine Vorstellung, Sprachen, ein Foto und Öffnungszeiten hinzufügen.",
 					"Nie gespeichert, obwohl die Quellen sie veröffentlichen: E-Mail- und Internetadressen, der Name des Trägers, die Zahl der Betten und die pseudonyme Kennung, die das Krankenhausverzeichnis jedes Jahr neu vergibt. Eine Telefonnummer, die eine Quelle für mehr als drei Einrichtungen angibt, gehört zu einer Zentrale und wird nicht angezeigt. Das Krankenhausverzeichnis veröffentlicht keine Koordinaten: Ein Krankenhaus oder eine Klinik wird am geografischen Mittelpunkt ihrer Gemeinde verortet, nie an ihrer Adresse; eine Apotheke an dem Punkt, den ihr Land veröffentlicht.",
-					"Kennung: ein Schlüssel, der die Quelle und die Einrichtung bezeichnet (zum Beispiel k0a1b2c3d4e), am Ende der Adresse der Seite. Die Quellen veröffentlichen keine bundesweite Nummer: Bei einem Krankenhaus oder einer Klinik wird der Schlüssel aus Gemeinde, Adresse und Namen abgeleitet; bei einer Apotheke in Thüringen ist es die Nummer ihrer Akte bei der Aufsichtsbehörde.",
+					"Kennung: ein Schlüssel, der die Quelle und die Einrichtung bezeichnet (zum Beispiel k0a1b2c3d4e), am Ende der Adresse der Seite. Die Quellen veröffentlichen keine bundesweite Nummer: Bei einem Krankenhaus oder einer Klinik wird der Schlüssel aus Gemeinde, Adresse und Namen abgeleitet; bei einer Apotheke in Thüringen ist es die Nummer ihrer Akte bei der Aufsichtsbehörde, bei einem Pflegeheim oder Hospiz in Berlin sein Institutionskennzeichen (IK); bei den übrigen Apotheken, Pflegeheimen und Hospizen wird er aus Adresse und Namen abgeleitet.",
 					"Zweck: der Öffentlichkeit zu ermöglichen, ein Krankenhaus, eine Klinik oder eine Apotheke zu finden, ihren Standort und ihre Erreichbarkeit. Rechtsgrundlage: berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO), unten abgewogen.",
 					"Speicherdauer: solange die Einrichtung in ihrer Quelle erscheint. Eine Seite verschwindet, wenn eine Ausgabe ihrer Quelle die Einrichtung nicht mehr führt; eine nach einem Widerspruch entfernte Seite wird nie wieder veröffentlicht.",
 					"Information: Die Daten stammen nicht von den Einrichtungen selbst (Art. 14 DSGVO). Jede von ihnen anzuschreiben, wäre mit einem unverhältnismäßigen Aufwand verbunden (Art. 14 Abs. 5 lit. b); diese Erklärung, die Seite „Daten und Quellen“ und ein Hinweis auf jeder Seite machen die Information öffentlich zugänglich."
@@ -6265,7 +6274,7 @@
 			"sources": {
 				"heading": "Quellen",
 				"body": [
-					"Krankenhäuser und Kliniken stammen aus dem Verzeichnis der Krankenhäuser und Vorsorge- oder Rehabilitationseinrichtungen, das das Statistische Bundesamt jedes Jahr im Auftrag der Statistischen Ämter des Bundes und der Länder veröffentlicht; seine Bedingungen erlauben die Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe. Apotheken stammen aus den Listen der Aufsichtsbehörden Thüringens (CC BY 4.0) und Brandenburgs (Datenlizenz Deutschland – Namensnennung – Version 2.0); die übrigen Länder veröffentlichen keine aktuelle Liste als offene Daten, daher sind ihre Apotheken nicht aufgeführt. Die Orte stammen aus dem Gemeindeverzeichnis von Destatis. Jede Quelle wird mit ihrer Namensnennung weiterverwendet:"
+					"Krankenhäuser und Kliniken stammen aus dem Verzeichnis der Krankenhäuser und Vorsorge- oder Rehabilitationseinrichtungen, das das Statistische Bundesamt jedes Jahr im Auftrag der Statistischen Ämter des Bundes und der Länder veröffentlicht; seine Bedingungen erlauben die Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe. Apotheken stammen aus den Listen der Behörden Thüringens (CC BY 4.0), Brandenburgs (Datenlizenz Deutschland – Namensnennung – Version 2.0) und Berlins (Datenlizenz Deutschland – Zero – Version 2.0, Stand 3. Juli 2024); Pflegeheime und Hospize aus den Listen Nordrhein-Westfalens und Hamburgs (Datenlizenz Deutschland – Namensnennung – Version 2.0), Berlins und Brandenburgs (Datenlizenz Deutschland – Zero – Version 2.0) und Thüringens (CC BY 4.0). Die übrigen Länder veröffentlichen keine solche Liste als offene Daten, daher sind ihre Einrichtungen dieser Arten nicht aufgeführt. Die Orte stammen aus dem Gemeindeverzeichnis von Destatis. Jede Quelle wird mit ihrer Namensnennung weiterverwendet:"
 				]
 			},
 			"balancing": {
@@ -6367,7 +6376,7 @@
 			"service": {
 				"heading": "Der Dienst",
 				"body": [
-					"Apercura führt kostenlos die Krankenhäuser, psychiatrischen Kliniken, Kinderkliniken und Vorsorge- und Rehabilitationskliniken des Verzeichnisses der Statistischen Ämter sowie die Apotheken in Thüringen und Brandenburg auf. Es führt Einrichtungen auf, keine Ärztinnen und Ärzte. Es ist ausschließlich ein Verzeichnis: Über Apercura werden in Deutschland keine Termine gebucht. Betrieben wird es von dem im Impressum genannten Anbieter.",
+					"Apercura führt kostenlos die Krankenhäuser, psychiatrischen Kliniken, Kinderkliniken und Vorsorge- und Rehabilitationskliniken des Verzeichnisses der Statistischen Ämter sowie die Apotheken, Pflegeheime und Hospize der Länder auf, die ihre Listen als offene Daten veröffentlichen. Es führt Einrichtungen auf, keine Ärztinnen und Ärzte. Es ist ausschließlich ein Verzeichnis: Über Apercura werden in Deutschland keine Termine gebucht. Betrieben wird es von dem im Impressum genannten Anbieter.",
 					"Für die Nutzung des Verzeichnisses ist kein Konto nötig. Wer die Website nutzt, akzeptiert diese Bedingungen."
 				]
 			},
@@ -6406,7 +6415,7 @@
 			"ip": {
 				"heading": "Code und Daten",
 				"body": [
-					"Der Quellcode ist unter der Lizenz AGPL-3.0 veröffentlicht. Die Daten der Statistischen Ämter werden mit Quellenangabe wiedergegeben, die Apothekenliste Thüringens unter CC BY 4.0, die Brandenburgs unter der Datenlizenz Deutschland – Namensnennung – Version 2.0."
+					"Der Quellcode ist unter der Lizenz AGPL-3.0 veröffentlicht. Die Daten der Statistischen Ämter werden mit Quellenangabe wiedergegeben, die Listen der Länder unter CC BY 4.0, der Datenlizenz Deutschland – Namensnennung – Version 2.0 oder der Datenlizenz Deutschland – Zero – Version 2.0, wie die Seite „Daten und Quellen“ sie nennt."
 				]
 			},
 			"law": {
@@ -6469,12 +6478,12 @@
 	},
 	"DataDe": {
 		"metaTitle": "Daten und Quellen (Deutschland) · Apercura",
-		"metaDescription": "Woher die deutschen Seiten von Apercura stammen (Destatis, Apothekenlisten Thüringens und Brandenburgs) und wie Sie eine Seite berichtigen oder entfernen.",
+		"metaDescription": "Woher die deutschen Seiten stammen (Destatis, Apotheken-, Pflegeheim- und Hospizlisten der Länder) und wie Sie eine Seite berichtigen oder entfernen.",
 		"title": "Daten und Quellen",
 		"lead": "Jede deutsche Seite beruht auf öffentlichen Daten. Hier steht, woher sie stammen, unter welchen Bedingungen und mit welcher Namensnennung, wann sie aktualisiert wurden und wie Sie eine Seite berichtigen oder entfernen lassen.",
 		"status": {
 			"heading": "Letzte Aktualisierung",
-			"body": "Die Statistischen Ämter veröffentlichen das Krankenhausverzeichnis einmal im Jahr, die Länder ihre Apothekenlisten, wenn sie sich ändern; das Verzeichnis prüft sie jeden Monat und importiert eine Quelle, wenn sie sich geändert hat. Eine Seite ändert sich nur, wenn sich ihre Angaben in der Quelle ändern.",
+			"body": "Die Statistischen Ämter veröffentlichen das Krankenhausverzeichnis einmal im Jahr, die Länder ihre Listen der Apotheken, Pflegeheime und Hospize, wenn sie sich ändern (Nordrhein-Westfalen täglich, Hamburg monatlich); das Verzeichnis prüft sie jeden Monat und importiert eine Quelle, wenn sie sich geändert hat. Eine Seite ändert sich nur, wenn sich ihre Angaben in der Quelle ändern.",
 			"importedAt": "Letzter Import",
 			"checkedAt": "Quellen zuletzt geprüft",
 			"notImported": "Das deutsche Verzeichnis wurde auf dieser Website noch nicht importiert.",
@@ -6482,7 +6491,7 @@
 		},
 		"sources": {
 			"heading": "Quellen",
-			"body": "Die Statistischen Ämter gestatten die Vervielfältigung und Verbreitung ihrer Veröffentlichungen, auch auszugsweise, mit Quellenangabe; Thüringen veröffentlicht seine Apotheken unter der Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0), Brandenburg unter der Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0). Jede Namensnennung unten ist wörtlich wiedergegeben.",
+			"body": "Die Statistischen Ämter gestatten die Vervielfältigung und Verbreitung ihrer Veröffentlichungen, auch auszugsweise, mit Quellenangabe. Die Listen der Länder stehen unter der Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0: Thüringen), der Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0: Brandenburgs Apotheken, Nordrhein-Westfalen, Hamburg) oder der Datenlizenz Deutschland – Zero – Version 2.0 (dl-de/zero-2-0: Berlin, Brandenburgs Pflegeheime). Jede Namensnennung unten ist wörtlich wiedergegeben, und jede Quelle nennt ihren Stand.",
 			"caption": "Datenquellen des deutschen Verzeichnisses",
 			"columns": {
 				"source": "Quelle",
@@ -6507,6 +6516,38 @@
 					"use": "Apotheken in Brandenburg: Namen, Adressen, Telefonnummern und Standorte",
 					"frequency": "Vierteljährlich, durch das Landesamt für Arbeitsschutz, Verbraucherschutz und Gesundheit"
 				},
+				"de-apo-be": {
+					"use": "Apotheken in Berlin: Namen, Adressen und Standorte",
+					"frequency": "Stand 3. Juli 2024 (Landesamt für Gesundheit und Soziales); seither nicht aktualisiert"
+				},
+				"de-pfl-nw": {
+					"use": "Pflegeheime in Nordrhein-Westfalen: Namen, Kurzzeitpflege, Adressen, Telefonnummern und Standorte",
+					"frequency": "Täglich, durch das Ministerium für Arbeit, Gesundheit und Soziales; Stand: der Tag des letzten Imports"
+				},
+				"de-pfl-be": {
+					"use": "Vollstationäre Pflegeheime in Berlin: Namen, Institutionskennzeichen, Adressen und Standorte",
+					"frequency": "Stand 15. Januar 2026 (Landespflegestrukturplanung), bei Bedarf aktualisiert"
+				},
+				"de-hos-be": {
+					"use": "Stationäre Hospize in Berlin: Namen, Institutionskennzeichen, Adressen und Standorte",
+					"frequency": "Stand 15. Januar 2026 (Landespflegestrukturplanung), bei Bedarf aktualisiert"
+				},
+				"de-pfl-bb": {
+					"use": "Pflegeheime in Brandenburg (die stationären Einrichtungen des Pflegefonds, ohne Tagespflege): Namen und Adressen",
+					"frequency": "Stand 31. Dezember 2025 (Landesamt für Soziales und Versorgung), jährlich"
+				},
+				"de-pfl-hh": {
+					"use": "Vollstationäre Pflegeheime in Hamburg: Namen, Adressen, Telefonnummern und Standorte",
+					"frequency": "Monatlich, durch die Sozialbehörde; Stand: der Tag des letzten Imports"
+				},
+				"de-pfl-th": {
+					"use": "Alten- und Pflegeheime in Thüringen: Namen, Adressen, Telefonnummern und Standorte",
+					"frequency": "Stand Dezember 2023 (Thüringer Ministerium für Soziales, Gesundheit, Arbeit und Familie)"
+				},
+				"de-hos-th": {
+					"use": "Stationäre Hospize und ambulante Hospizdienste in Thüringen: Namen, Adressen und Standorte",
+					"frequency": "Stand 1. April 2026 (Thüringer Hospiz- und Palliativverband)"
+				},
 				"map": {
 					"name": "Kartendaten",
 					"publisher": "OpenStreetMap-Mitwirkende, Kacheln von OpenFreeMap",
@@ -6517,26 +6558,30 @@
 			"destatis": "Vervielfältigung mit Quellenangabe gestattet",
 			"ccBy": "CC BY 4.0",
 			"dlDeBy": "dl-de/by-2-0",
+			"dlDeZero": "dl-de/zero-2-0",
 			"odbl": "ODbL",
 			"conditionsHeading": "Bedingungen der Quellen",
 			"conditions": "Die Ausgaben der Statistischen Ämter tragen den Vermerk: „Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet.“ Die Daten werden wie veröffentlicht gezeigt und nie in ihrer Bedeutung verändert.",
-			"changes": "Änderungen an den Daten (dl-de/by-2-0): Die Krankenhausapotheken der Brandenburger Liste sind ausgelassen (sie versorgen nicht die Öffentlichkeit); Namen und Straßen werden wie veröffentlicht gezeigt; jede Einrichtung wird über ihren amtlichen Gemeindeschlüssel oder den Namen ihres Ortes ihrer Gemeinde zugeordnet; eine Telefonnummer, die mehr als drei Einrichtungen teilen, wird ausgelassen.",
+			"changes": "Änderungen an den Daten (dl-de/by-2-0): Die Krankenhausapotheken der Brandenburger Liste sind ausgelassen (sie versorgen nicht die Öffentlichkeit); die Einträge des Heimfinders NRW an derselben Adresse (ein Heim und seine Kurzzeitpflege) bilden eine Seite, und Tagespflegen sind ausgelassen; die Rechtsform am Ende eines Namens entfällt, sonst werden Namen und Straßen wie veröffentlicht gezeigt; jede Einrichtung wird über ihren amtlichen Gemeindeschlüssel oder den Namen ihres Ortes ihrer Gemeinde zugeordnet; eine Telefonnummer, die mehr als drei Einrichtungen teilen, wird ausgelassen. Ansprechpersonen, E-Mail-Adressen, Träger und freie Plätze werden nie übernommen.",
 			"licenceLink": "Die Datenlizenz Deutschland – Namensnennung – Version 2.0",
 			"datasetLink": "Der Datensatz der Brandenburger Apotheken"
 		},
 		"coverage": {
 			"heading": "Aufgeführte Einrichtungen",
 			"body": [
-				"Seiten werden für jeden Krankenhausstandort und jede Vorsorge- oder Rehabilitationseinrichtung des Verzeichnisses der Statistischen Ämter erstellt sowie für die öffentlichen Apotheken in Thüringen und Brandenburg. Ein Krankenhaus, dessen Fachabteilungen alle psychiatrisch oder psychosomatisch sind, steht bei den psychiatrischen Kliniken, eines, dessen Fachabteilungen alle Kinderabteilungen sind, bei den Kinderkliniken; ein Standort ohne Fachabteilungen (eine Tagesklinik oder Ambulanz) wird nach seinem Namen eingeordnet. Jede Fachabteilung steht auf der Seite.",
-				"Nicht aufgeführt: Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Psychotherapeutinnen und Psychotherapeuten und die übrigen Gesundheitsberufe, deren Register nicht offen sind; Medizinische Versorgungszentren (MVZ), Pflegeheime und Hospize; die Apotheken der übrigen Länder, deren Listen keine offenen oder keine aktuellen Daten sind (die offene Liste des Saarlands stammt vom März 2021).",
-				"Das Krankenhausverzeichnis veröffentlicht keine Koordinaten: Ein Krankenhaus oder eine Klinik wird am geografischen Mittelpunkt ihrer Gemeinde verortet (Destatis). Ihre Lage auf der Karte und ihre Entfernung sind die der Gemeinde, nie die ihrer Adresse. Apotheken werden an dem Punkt verortet, den ihr Land veröffentlicht."
+				"Seiten werden für jeden Krankenhausstandort und jede Vorsorge- oder Rehabilitationseinrichtung des Verzeichnisses der Statistischen Ämter erstellt, für die öffentlichen Apotheken in Thüringen, Brandenburg und Berlin, für die Pflegeheime in Berlin, Brandenburg, Hamburg, Nordrhein-Westfalen und Thüringen und für die Hospize in Berlin und Thüringen. Ein Krankenhaus, dessen Fachabteilungen alle psychiatrisch oder psychosomatisch sind, steht bei den psychiatrischen Kliniken, eines, dessen Fachabteilungen alle Kinderabteilungen sind, bei den Kinderkliniken; ein Standort ohne Fachabteilungen (eine Tagesklinik oder Ambulanz) wird nach seinem Namen eingeordnet. Jede Fachabteilung steht auf der Seite.",
+				"Nicht aufgeführt: Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Psychotherapeutinnen und Psychotherapeuten und die übrigen Gesundheitsberufe, deren Register nicht offen sind; Medizinische Versorgungszentren (MVZ); ambulante Pflegedienste und Tagespflegen, deren Namen oft die einer Person sind; die Palliativstationen, SAPV-Teams, Selbsthilfe- und Trauergruppen der Thüringer Hospizliste; die Apotheken, Pflegeheime und Hospize der übrigen Länder, deren Listen keine offenen oder keine aktuellen Daten sind (die offene Apothekenliste des Saarlands stammt vom März 2021).",
+				"Jede Liste hat ihren Stand, und jede Seite nennt ihn: Berlins Apothekenliste beschreibt den 3. Juli 2024, Thüringens Liste der Pflegeheime den Dezember 2023. Einzelne Einrichtungen können seither geschlossen oder umgezogen sein; melden Sie es uns mit dem Formular unten.",
+				"Das Krankenhausverzeichnis veröffentlicht keine Koordinaten: Ein Krankenhaus oder eine Klinik wird am geografischen Mittelpunkt ihrer Gemeinde verortet (Destatis). Ihre Lage auf der Karte und ihre Entfernung sind die der Gemeinde, nie die ihrer Adresse. Apotheken, Pflegeheime und Hospize werden an dem Punkt verortet, den ihr Land veröffentlicht; die Pflegeheime Brandenburgs, deren Liste keine Koordinaten hat, am Mittelpunkt ihrer Gemeinde."
 			],
 			"kinds": {
 				"DE_HOSPITAL": "Krankenhäuser (Hochschulkliniken, Plankrankenhäuser, Krankenhäuser mit oder ohne Versorgungsvertrag, Bundeswehrkrankenhäuser)",
 				"DE_PSYCHIATRIC_HOSPITAL": "Psychiatrische und psychosomatische Kliniken, ihre Tageskliniken und Ambulanzen",
 				"DE_CHILDRENS_HOSPITAL": "Kinderkliniken",
 				"DE_REHAB_CLINIC": "Vorsorge- und Rehabilitationskliniken",
-				"DE_PHARMACY": "Apotheken in Thüringen und Brandenburg"
+				"DE_PHARMACY": "Apotheken in Thüringen, Brandenburg und Berlin",
+				"DE_CARE_HOME": "Pflegeheime in Berlin, Brandenburg, Hamburg, Nordrhein-Westfalen und Thüringen (vollstationäre Pflege und Kurzzeitpflege)",
+				"DE_HOSPICE": "Hospize in Berlin und Thüringen (stationäre Hospize, in Thüringen auch ambulante Hospizdienste)"
 			},
 			"kindsLabel": "Importiert"
 		},
@@ -6547,7 +6592,8 @@
 			],
 			"list": [
 				"/de/einrichtung/klinikum-beispiel-k0a1b2c3d4e: ein Krankenhausstandort (k) oder eine Klinik (r) des Verzeichnisses der Statistischen Ämter, mit einem aus Gemeinde, Adresse und Namen abgeleiteten Schlüssel. Die eigene Kennung des Verzeichnisses ist ein Pseudonym, das jedes Jahr neu vergeben wird, und wird nicht verwendet.",
-				"/de/einrichtung/beispiel-apotheke-th420: eine Apotheke in Thüringen (th) und die Nummer ihrer Akte bei der Aufsichtsbehörde; bb: eine Apotheke in Brandenburg, mit einem aus Name und Adresse abgeleiteten Schlüssel."
+				"/de/einrichtung/beispiel-apotheke-th420: eine Apotheke in Thüringen (th) und die Nummer ihrer Akte bei der Aufsichtsbehörde; bb und be: eine Apotheke in Brandenburg oder Berlin, mit einem aus Name und Adresse abgeleiteten Schlüssel.",
+				"/de/einrichtung/haus-am-see-pbe501106098: ein Pflegeheim (pbe) oder Hospiz (hbe) in Berlin und sein Institutionskennzeichen (IK); pnw, pbb, phh und pth: ein Pflegeheim in Nordrhein-Westfalen, Brandenburg, Hamburg oder Thüringen, hth: ein Hospiz in Thüringen, mit einem aus Adresse und Namen abgeleiteten Schlüssel (in Nordrhein-Westfalen aus der Adresse allein, an der ein Heim und seine Kurzzeitpflege eine Seite sind)."
 			]
 		},
 		"correct": {
@@ -6558,7 +6604,8 @@
 			],
 			"list": [
 				"Krankenhäuser und Kliniken: Die Einrichtung meldet die Änderung dem Statistischen Landesamt ihres Landes, das die Krankenhausstatistik erhebt; die nächste Ausgabe des Verzeichnisses übernimmt sie.",
-				"Apotheken: Die Inhaberin oder der Inhaber meldet die Änderung der Aufsichtsbehörde des Landes (in Thüringen dem Landesamt für Verbraucherschutz, in Brandenburg dem Landesamt für Arbeitsschutz, Verbraucherschutz und Gesundheit)."
+				"Apotheken: Die Inhaberin oder der Inhaber meldet die Änderung der Aufsichtsbehörde des Landes (in Thüringen dem Landesamt für Verbraucherschutz, in Brandenburg dem Landesamt für Arbeitsschutz, Verbraucherschutz und Gesundheit, in Berlin dem Landesamt für Gesundheit und Soziales).",
+				"Pflegeheime und Hospize: Die Einrichtung meldet die Änderung der Stelle, die die Liste ihres Landes führt (in Nordrhein-Westfalen über das Meldeverfahren PfAD.wtg, in Berlin der Senatsverwaltung für Wissenschaft, Gesundheit und Pflege, in Brandenburg dem Landesamt für Soziales und Versorgung, in Hamburg der Sozialbehörde, in Thüringen dem Ministerium für Soziales, Gesundheit, Arbeit und Familie oder, für Hospize, dem Thüringer Hospiz- und Palliativverband)."
 			],
 			"formTitle": "Einen Fehler melden",
 			"formBody": "Geben Sie die Adresse der Seite an und was falsch ist."

@@ -1,0 +1,3085 @@
+{
+	"type": "FeatureCollection",
+	"numberMatched": 114,
+	"numberReturned": 114,
+	"features": [
+		{
+			"type": "Feature",
+			"id": 1,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 90001,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 1,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Seniorenzentrum Beispielhof",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Beispielhofstr. 5",
+				"telefon": "0221-9999100",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 2,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 90002,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 2,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Seniorenzentrum Beispielhof Kurzzeitpflege",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Beispielhofstr. 5",
+				"telefon": "0221-9999100",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 3,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9444]
+			},
+			"properties": {
+				"OBJECTID": 90003,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 3,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Haus M&uuml;sterberg gGmbH",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "M&uuml;sterweg 12",
+				"telefon": "0221 9999101",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 4,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 91000,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 4,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 001",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 1",
+				"telefon": "0221-9710000",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 5,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9593, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 91001,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 5,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 002",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 2",
+				"telefon": "0221-9710001",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 6,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9603, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 91002,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 6,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 003",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 3",
+				"telefon": "0221-9710002",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 7,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9613, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 91003,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 7,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 004",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 4",
+				"telefon": "0221-9710003",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 8,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9623, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 91004,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 8,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 005",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 5",
+				"telefon": "0221-9710004",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 9,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9633, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 91005,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 9,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 006",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 6",
+				"telefon": "0221-9710005",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 10,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9643, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 91006,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 10,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 007",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 7",
+				"telefon": "0221-9710006",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 11,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9653, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 91007,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 11,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 008",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 8",
+				"telefon": "0221-9710007",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 12,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9663, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 91008,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 12,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 009",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 9",
+				"telefon": "0221-9710008",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 13,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9673, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 91009,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 13,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 010",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 10",
+				"telefon": "0221-9710009",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 14,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9424]
+			},
+			"properties": {
+				"OBJECTID": 91010,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 14,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 011",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 11",
+				"telefon": "0221-9710010",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 15,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9593, 50.9424]
+			},
+			"properties": {
+				"OBJECTID": 91011,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 15,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 012",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 12",
+				"telefon": "0221-9710011",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 16,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9603, 50.9424]
+			},
+			"properties": {
+				"OBJECTID": 91012,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 16,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 013",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 13",
+				"telefon": "0221-9710012",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 17,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9613, 50.9424]
+			},
+			"properties": {
+				"OBJECTID": 91013,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 17,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 014",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 14",
+				"telefon": "0221-9710013",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 18,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9623, 50.9424]
+			},
+			"properties": {
+				"OBJECTID": 91014,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 18,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 015",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 15",
+				"telefon": "0221-9710014",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 19,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9633, 50.9424]
+			},
+			"properties": {
+				"OBJECTID": 91015,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 19,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 016",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 16",
+				"telefon": "0221-9710015",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 20,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9643, 50.9424]
+			},
+			"properties": {
+				"OBJECTID": 91016,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 20,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 017",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 17",
+				"telefon": "0221-9710016",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 21,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9653, 50.9424]
+			},
+			"properties": {
+				"OBJECTID": 91017,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 21,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 018",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 18",
+				"telefon": "0221-9710017",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 22,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9663, 50.9424]
+			},
+			"properties": {
+				"OBJECTID": 91018,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 22,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 019",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 19",
+				"telefon": "0221-9710018",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 23,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9673, 50.9424]
+			},
+			"properties": {
+				"OBJECTID": 91019,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 23,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 020",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 20",
+				"telefon": "0221-9710019",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 24,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9434]
+			},
+			"properties": {
+				"OBJECTID": 91020,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 24,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 021",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 21",
+				"telefon": "0221-9710020",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 25,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9593, 50.9434]
+			},
+			"properties": {
+				"OBJECTID": 91021,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 25,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 022",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 22",
+				"telefon": "0221-9710021",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 26,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9603, 50.9434]
+			},
+			"properties": {
+				"OBJECTID": 91022,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 26,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 023",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 23",
+				"telefon": "0221-9710022",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 27,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9613, 50.9434]
+			},
+			"properties": {
+				"OBJECTID": 91023,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 27,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 024",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 24",
+				"telefon": "0221-9710023",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 28,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9623, 50.9434]
+			},
+			"properties": {
+				"OBJECTID": 91024,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 28,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 025",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 25",
+				"telefon": "0221-9710024",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 29,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9633, 50.9434]
+			},
+			"properties": {
+				"OBJECTID": 91025,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 29,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 026",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 26",
+				"telefon": "0221-9710025",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 30,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9643, 50.9434]
+			},
+			"properties": {
+				"OBJECTID": 91026,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 30,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 027",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 27",
+				"telefon": "0221-9710026",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 31,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9653, 50.9434]
+			},
+			"properties": {
+				"OBJECTID": 91027,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 31,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 028",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 28",
+				"telefon": "0221-9710027",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 32,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9663, 50.9434]
+			},
+			"properties": {
+				"OBJECTID": 91028,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 32,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 029",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 29",
+				"telefon": "0221-9710028",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 33,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9673, 50.9434]
+			},
+			"properties": {
+				"OBJECTID": 91029,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 33,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 030",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 30",
+				"telefon": "0221-9710029",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 34,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9444]
+			},
+			"properties": {
+				"OBJECTID": 91030,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 34,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 031",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 31",
+				"telefon": "0221-9710030",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 35,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9593, 50.9444]
+			},
+			"properties": {
+				"OBJECTID": 91031,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 35,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 032",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 32",
+				"telefon": "0221-9710031",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 36,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9603, 50.9444]
+			},
+			"properties": {
+				"OBJECTID": 91032,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 36,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 033",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 33",
+				"telefon": "0221-9710032",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 37,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9613, 50.9444]
+			},
+			"properties": {
+				"OBJECTID": 91033,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 37,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 034",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 34",
+				"telefon": "0221-9710033",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 38,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9623, 50.9444]
+			},
+			"properties": {
+				"OBJECTID": 91034,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 38,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 035",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 35",
+				"telefon": "0221-9710034",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 39,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9633, 50.9444]
+			},
+			"properties": {
+				"OBJECTID": 91035,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 39,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 036",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 36",
+				"telefon": "0221-9710035",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 40,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9643, 50.9444]
+			},
+			"properties": {
+				"OBJECTID": 91036,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 40,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 037",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 37",
+				"telefon": "0221-9710036",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 41,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9653, 50.9444]
+			},
+			"properties": {
+				"OBJECTID": 91037,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 41,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 038",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 38",
+				"telefon": "0221-9710037",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 42,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9663, 50.9444]
+			},
+			"properties": {
+				"OBJECTID": 91038,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 42,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 039",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 39",
+				"telefon": "0221-9710038",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 43,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9673, 50.9444]
+			},
+			"properties": {
+				"OBJECTID": 91039,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 43,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 040",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 40",
+				"telefon": "0221-9710039",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 44,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9454]
+			},
+			"properties": {
+				"OBJECTID": 91040,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 44,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 041",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 41",
+				"telefon": "0221-9710040",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 45,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9593, 50.9454]
+			},
+			"properties": {
+				"OBJECTID": 91041,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 45,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 042",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 42",
+				"telefon": "0221-9710041",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 46,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9603, 50.9454]
+			},
+			"properties": {
+				"OBJECTID": 91042,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 46,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 043",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 43",
+				"telefon": "0221-9710042",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 47,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9613, 50.9454]
+			},
+			"properties": {
+				"OBJECTID": 91043,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 47,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 044",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 44",
+				"telefon": "0221-9710043",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 48,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9623, 50.9454]
+			},
+			"properties": {
+				"OBJECTID": 91044,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 48,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 045",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 45",
+				"telefon": "0221-9710044",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 49,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9633, 50.9454]
+			},
+			"properties": {
+				"OBJECTID": 91045,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 49,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 046",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 46",
+				"telefon": "0221-9710045",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 50,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9643, 50.9454]
+			},
+			"properties": {
+				"OBJECTID": 91046,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 50,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 047",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 47",
+				"telefon": "0221-9710046",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 51,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9653, 50.9454]
+			},
+			"properties": {
+				"OBJECTID": 91047,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 51,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 048",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 48",
+				"telefon": "0221-9710047",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 52,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9663, 50.9454]
+			},
+			"properties": {
+				"OBJECTID": 91048,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 52,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 049",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 49",
+				"telefon": "0221-9710048",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 53,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9673, 50.9454]
+			},
+			"properties": {
+				"OBJECTID": 91049,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 53,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 050",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 50",
+				"telefon": "0221-9710049",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 54,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9464]
+			},
+			"properties": {
+				"OBJECTID": 91050,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 54,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 051",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 51",
+				"telefon": "0221-9710050",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 55,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9593, 50.9464]
+			},
+			"properties": {
+				"OBJECTID": 91051,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 55,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 052",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 52",
+				"telefon": "0221-9710051",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 56,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9603, 50.9464]
+			},
+			"properties": {
+				"OBJECTID": 91052,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 56,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 053",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 53",
+				"telefon": "0221-9710052",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 57,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9613, 50.9464]
+			},
+			"properties": {
+				"OBJECTID": 91053,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 57,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 054",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 54",
+				"telefon": "0221-9710053",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 58,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9623, 50.9464]
+			},
+			"properties": {
+				"OBJECTID": 91054,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 58,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 055",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 55",
+				"telefon": "0221-9710054",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 59,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9633, 50.9464]
+			},
+			"properties": {
+				"OBJECTID": 91055,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 59,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 056",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 56",
+				"telefon": "0221-9710055",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 60,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9643, 50.9464]
+			},
+			"properties": {
+				"OBJECTID": 91056,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 60,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 057",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 57",
+				"telefon": "0221-9710056",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 61,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9653, 50.9464]
+			},
+			"properties": {
+				"OBJECTID": 91057,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 61,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 058",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 58",
+				"telefon": "0221-9710057",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 62,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9663, 50.9464]
+			},
+			"properties": {
+				"OBJECTID": 91058,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 62,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 059",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 59",
+				"telefon": "0221-9710058",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 63,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9673, 50.9464]
+			},
+			"properties": {
+				"OBJECTID": 91059,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 63,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 060",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 60",
+				"telefon": "0221-9710059",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 64,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9474]
+			},
+			"properties": {
+				"OBJECTID": 91060,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 64,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 061",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 61",
+				"telefon": "0221-9710060",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 65,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9593, 50.9474]
+			},
+			"properties": {
+				"OBJECTID": 91061,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 65,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 062",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 62",
+				"telefon": "0221-9710061",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 66,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9603, 50.9474]
+			},
+			"properties": {
+				"OBJECTID": 91062,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 66,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 063",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 63",
+				"telefon": "0221-9710062",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 67,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9613, 50.9474]
+			},
+			"properties": {
+				"OBJECTID": 91063,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 67,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 064",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 64",
+				"telefon": "0221-9710063",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 68,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9623, 50.9474]
+			},
+			"properties": {
+				"OBJECTID": 91064,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 68,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 065",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 65",
+				"telefon": "0221-9710064",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 69,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9633, 50.9474]
+			},
+			"properties": {
+				"OBJECTID": 91065,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 69,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 066",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 66",
+				"telefon": "0221-9710065",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 70,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9643, 50.9474]
+			},
+			"properties": {
+				"OBJECTID": 91066,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 70,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 067",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 67",
+				"telefon": "0221-9710066",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 71,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9653, 50.9474]
+			},
+			"properties": {
+				"OBJECTID": 91067,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 71,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 068",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 68",
+				"telefon": "0221-9710067",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 72,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9663, 50.9474]
+			},
+			"properties": {
+				"OBJECTID": 91068,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 72,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 069",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 69",
+				"telefon": "0221-9710068",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 73,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9673, 50.9474]
+			},
+			"properties": {
+				"OBJECTID": 91069,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 73,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 070",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 70",
+				"telefon": "0221-9710069",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 74,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9484]
+			},
+			"properties": {
+				"OBJECTID": 91070,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 74,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 071",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 71",
+				"telefon": "0221-9710070",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 75,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9593, 50.9484]
+			},
+			"properties": {
+				"OBJECTID": 91071,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 75,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 072",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 72",
+				"telefon": "0221-9710071",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 76,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9603, 50.9484]
+			},
+			"properties": {
+				"OBJECTID": 91072,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 76,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 073",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 73",
+				"telefon": "0221-9710072",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 77,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9613, 50.9484]
+			},
+			"properties": {
+				"OBJECTID": 91073,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 77,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 074",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 74",
+				"telefon": "0221-9710073",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 78,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9623, 50.9484]
+			},
+			"properties": {
+				"OBJECTID": 91074,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 78,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 075",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 75",
+				"telefon": "0221-9710074",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 79,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9633, 50.9484]
+			},
+			"properties": {
+				"OBJECTID": 91075,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 79,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 076",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 76",
+				"telefon": "0221-9710075",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 80,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9643, 50.9484]
+			},
+			"properties": {
+				"OBJECTID": 91076,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 80,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 077",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 77",
+				"telefon": "0221-9710076",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 81,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9653, 50.9484]
+			},
+			"properties": {
+				"OBJECTID": 91077,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 81,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 078",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 78",
+				"telefon": "0221-9710077",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 82,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9663, 50.9484]
+			},
+			"properties": {
+				"OBJECTID": 91078,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 82,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 079",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 79",
+				"telefon": "0221-9710078",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 83,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9673, 50.9484]
+			},
+			"properties": {
+				"OBJECTID": 91079,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 83,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 080",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 80",
+				"telefon": "0221-9710079",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 84,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9494]
+			},
+			"properties": {
+				"OBJECTID": 91080,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 84,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 081",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 81",
+				"telefon": "0221-9710080",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 85,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9593, 50.9494]
+			},
+			"properties": {
+				"OBJECTID": 91081,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 85,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 082",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 82",
+				"telefon": "0221-9710081",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 86,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9603, 50.9494]
+			},
+			"properties": {
+				"OBJECTID": 91082,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 86,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 083",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 83",
+				"telefon": "0221-9710082",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 87,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9613, 50.9494]
+			},
+			"properties": {
+				"OBJECTID": 91083,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 87,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 084",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 84",
+				"telefon": "0221-9710083",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 88,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9623, 50.9494]
+			},
+			"properties": {
+				"OBJECTID": 91084,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 88,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 085",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 85",
+				"telefon": "0221-9710084",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 89,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9633, 50.9494]
+			},
+			"properties": {
+				"OBJECTID": 91085,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 89,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 086",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 86",
+				"telefon": "0221-9710085",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 90,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9643, 50.9494]
+			},
+			"properties": {
+				"OBJECTID": 91086,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 90,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 087",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 87",
+				"telefon": "0221-9710086",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 91,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9653, 50.9494]
+			},
+			"properties": {
+				"OBJECTID": 91087,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 91,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 088",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 88",
+				"telefon": "0221-9710087",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 92,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9663, 50.9494]
+			},
+			"properties": {
+				"OBJECTID": 91088,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 92,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 089",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 89",
+				"telefon": "0221-9710088",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 93,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9673, 50.9494]
+			},
+			"properties": {
+				"OBJECTID": 91089,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 93,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 090",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 90",
+				"telefon": "0221-9710089",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 94,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9504]
+			},
+			"properties": {
+				"OBJECTID": 91090,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 94,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 091",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 91",
+				"telefon": "0221-9710090",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 95,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9593, 50.9504]
+			},
+			"properties": {
+				"OBJECTID": 91091,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 95,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 092",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 92",
+				"telefon": "0221-9710091",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 96,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9603, 50.9504]
+			},
+			"properties": {
+				"OBJECTID": 91092,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 96,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 093",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 93",
+				"telefon": "0221-9710092",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 97,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9613, 50.9504]
+			},
+			"properties": {
+				"OBJECTID": 91093,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 97,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 094",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 94",
+				"telefon": "0221-9710093",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 98,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9623, 50.9504]
+			},
+			"properties": {
+				"OBJECTID": 91094,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 98,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 095",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 95",
+				"telefon": "0221-9710094",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 99,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9633, 50.9504]
+			},
+			"properties": {
+				"OBJECTID": 91095,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 99,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 096",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 96",
+				"telefon": "0221-9710095",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 100,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9643, 50.9504]
+			},
+			"properties": {
+				"OBJECTID": 91096,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 100,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 097",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 97",
+				"telefon": "0221-9710096",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 101,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9653, 50.9504]
+			},
+			"properties": {
+				"OBJECTID": 91097,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 101,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 098",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 98",
+				"telefon": "0221-9710097",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 102,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9663, 50.9504]
+			},
+			"properties": {
+				"OBJECTID": 91098,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 102,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 099",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 99",
+				"telefon": "0221-9710098",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 103,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9673, 50.9504]
+			},
+			"properties": {
+				"OBJECTID": 91099,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 103,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 100",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 100",
+				"telefon": "0221-9710099",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 104,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9514]
+			},
+			"properties": {
+				"OBJECTID": 91100,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 104,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 101",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 101",
+				"telefon": "0221-9710100",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 105,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9593, 50.9514]
+			},
+			"properties": {
+				"OBJECTID": 91101,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 105,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 102",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 102",
+				"telefon": "0221-9710101",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 106,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9603, 50.9514]
+			},
+			"properties": {
+				"OBJECTID": 91102,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 106,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 103",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 103",
+				"telefon": "0221-9710102",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 107,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9613, 50.9514]
+			},
+			"properties": {
+				"OBJECTID": 91103,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 107,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 104",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 104",
+				"telefon": "0221-9710103",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 108,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9623, 50.9514]
+			},
+			"properties": {
+				"OBJECTID": 91104,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 108,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 105",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 105",
+				"telefon": "0221-9710104",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 109,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9633, 50.9514]
+			},
+			"properties": {
+				"OBJECTID": 91105,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 109,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 106",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 106",
+				"telefon": "0221-9710105",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 110,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9643, 50.9514]
+			},
+			"properties": {
+				"OBJECTID": 91106,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 110,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 107",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 107",
+				"telefon": "0221-9710106",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 111,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9653, 50.9514]
+			},
+			"properties": {
+				"OBJECTID": 91107,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 111,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 108",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 108",
+				"telefon": "0221-9710107",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 112,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9663, 50.9514]
+			},
+			"properties": {
+				"OBJECTID": 91108,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 112,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 109",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 109",
+				"telefon": "0221-9710108",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 113,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9673, 50.9514]
+			},
+			"properties": {
+				"OBJECTID": 91109,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 113,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Probe-Seniorenhaus 110",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Probering 110",
+				"telefon": "0221-9710109",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": 114,
+			"geometry": {
+				"type": "Point",
+				"coordinates": [6.9583, 50.9414]
+			},
+			"properties": {
+				"OBJECTID": 99999,
+				"ansprechpartner": "Fiktiva Kontaktperson",
+				"bild_gross": null,
+				"bild_klein": null,
+				"email": "kontakt.person@example.test",
+				"fax": "0221-0000000",
+				"fid": 114,
+				"freie_gesamtplaetze": 2,
+				"freie_kurzzeitpflegeplaetze": 0,
+				"freie_langzeitpflegeplaetze": 2,
+				"hinweis": "",
+				"name": "Tagespflege Fiktivgarten",
+				"ort": "Köln",
+				"plz": "50667",
+				"strasse": "Gartenweg 1",
+				"telefon": "",
+				"zeitstempel": "2026-11-23T10:00:00.000+01:00"
+			}
+		}
+	]
+}

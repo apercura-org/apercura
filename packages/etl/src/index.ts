@@ -249,8 +249,9 @@ Flags (etl:it):
 
 Flags (etl:de):
   --sources <ids>         Sources to import: khv (hospitals), rhv (prevention and
-                          rehabilitation clinics), apo-th, apo-bb (default ETL_DE_SOURCES,
-                          else all).
+                          rehabilitation clinics), apo-th, apo-bb, apo-be (pharmacies),
+                          pfl-nw, pfl-be, pfl-bb, pfl-hh, pfl-th (care homes), hos-be,
+                          hos-th (hospices) (default ETL_DE_SOURCES, else all).
   --dry-run, --approve=<run_id>, --force, --source-dir <path>, --offline, --work-dir <path>
                           As for etl:at. Unchanged files end the run at once (exit code 0).
 

@@ -1279,6 +1279,18 @@ Laptop, local PostGIS 17 under emulation, first run on an empty database:
 | Listing pages | 2,175, of which 896 indexable (46 country-wide)                             |
 | Quarantined   | 0                                                                           |
 
+### Measured dry run of the care lists (2 December 2026, #327)
+
+On a database holding an import of the same Destatis, Thuringian and Brandenburg
+files by the code before #327 (4,778 pages), with the live lists:
+
+|           |                                                                                                                                                                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Lines     | apo-be 702 (702), pfl-nw 2,388 (2,212 homes; 176 at another entry's address), pfl-be 262 (262), hos-be 21 (21), pfl-bb 1,557 (347; 342 day care, 814 ambulant, 54 hospitals), pfl-hh 132 (131: one duplicate), pfl-th 331 (331), hos-th 145 (50) |
+| Kinds     | care homes 3,283 · hospices 71 · pharmacies 1,691 (702 more) · hospitals, clinics as before: 8,834 facilities                                                                                                                                    |
+| Placement | 8,831 of 8,834 sites in their Gemeinde (44 by postcode); 3 Brandenburg homes unplaced; 139 of NRW's numbers shared by more than three homes left out                                                                                             |
+| Breakers  | +4,056 pages, 0 of 4,778 changed, 0 unpublished, no orphan; 1,354 indexable listing pages (928 before)                                                                                                                                           |
+
 ### Local development
 
 ```sh
@@ -2316,9 +2328,10 @@ the breaker and `--approve`.
 ## Germany
 
 `etl:de` builds Germany's directory (`/de`) from the statistical offices' yearly
-directory of hospitals and of prevention and rehabilitation clinics and from the
-pharmacy lists of the Länder that publish a current one as open data (issue #152,
-[ADR 0002](./adr/0002-multi-country.md#germany-de)). Everything above about
+directory of hospitals and of prevention and rehabilitation clinics, from the
+pharmacy lists of the Länder that publish one as open data (issue #152,
+[ADR 0002](./adr/0002-multi-country.md#germany-de)), and from the Länder's lists of
+care homes and hospices (#327, [below](#care-homes-hospices-and-berlins-pharmacies-327)). Everything above about
 roles, ownership, the outbox and `--approve` applies; this section says what
 differs.
 
@@ -2330,7 +2343,7 @@ bun run etl:de --approve=<run_id> # accept what a blocked run reported
 ```
 
 A German page is a **facility**: a hospital site, a prevention or rehabilitation
-clinic, a pharmacy. Germany's registers of doctors and dentists are not open
+clinic, a pharmacy, a care home, a hospice. Germany's registers of doctors and dentists are not open
 (the KBV's Bundesarztregister, the chambers' searches and 116117 forbid reuse;
 ADR 0002), so no page names a practitioner. The directory names facilities by
 their operator's registered name; a page drops the legal form and prints the
@@ -2374,6 +2387,58 @@ page):
   the licence asks; the data page says what was changed (hospitals' pharmacies
   left out, placed in their Gemeinde, phone numbers normalised).
 
+### Care homes, hospices and Berlin's pharmacies (#327)
+
+Eight more lists, each a source of its own (left out on its own when it cannot be
+read), verified on 2 December 2026 on each publisher's page or metadata record:
+
+| Source (`--sources` id)                                                                                                              | Licence, as the publisher states it                                                                                                                                        | Format, date, rows                                                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Heimfinder NRW (MAGS NRW), the Kreis Viersen's OGC API mirror (`pfl-nw`)                                                             | open.nrw: "Lizenz: Datenlizenz Deutschland Namensnennung 2.0"; the mirror's capabilities: "keine, Datenlizenz Deutschland – Namensnennung – Version 2.0"                   | GeoJSON (WGS 84), updated daily from the WTG notifications; 2,388 entries at 2,212 addresses (the ministry's own API, `pfadwtg.mags.nrw`, serves an incomplete certificate chain and is not used) |
+| Ausgewählte Pflege- und pflegeflankierende Angebote in Berlin (SenWGP), WFS layers `a_…_voll` (`pfl-be`) and `e_…_hospiz` (`hos-be`) | capabilities and ISO record: "Für die Nutzung der Daten ist die Datenlizenz Deutschland - Zero - Version 2.0 anzuwenden."                                                  | GeoJSON (UTM 33N); lineage "Fachverfahren TOPqw - 15.01.2026"; 262 care homes, 21 stationary hospices, keyed by their IK                                                                          |
+| Einrichtungs- und Pflegeschulverzeichnis – Pflegefonds Brandenburg (LASV) (`pfl-bb`)                                                 | DCAT (data.europa.eu's harvest of GovData): `dl-zero-de/2.0` on both files                                                                                                 | CSV (UTF-8 with BOM, `;`, no header), "Stand: 31.12.2025"; 1,557 rows: 689 (semi-)stationary, 814 ambulant, 54 hospitals; no coordinates                                                          |
+| Vollstationäre Pflegeeinrichtungen Hamburg (BAGSFI) (`pfl-hh`)                                                                       | capabilities: "Datenlizenz Deutschland Namensnennung 2.0, Quellenvermerk: Freie und Hansestadt Hamburg, Behörde für Arbeit, Gesundheit, Soziales, Familie und Integration" | GeoJSON (UTM 32N), monthly; 132 homes                                                                                                                                                             |
+| Alten- und Pflegeheime in Thüringen (TMSGAF, GDI-Th) (`pfl-th`)                                                                      | ISO record: "Lizenz: Creative Commons BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.de) Namensnennung: "© GDI-Th""                                              | Shapefile in a ZIP (UTM 32N), files of December 2023 (record revised 2025-09-15); 331 homes                                                                                                       |
+| Hospizstandorte und Hilfsangebote in Thüringen (Thüringer Hospiz- und Palliativverband, GDI-Th) (`hos-th`)                           | the same CC BY 4.0 statement                                                                                                                                               | Shapefile in a ZIP (UTM 32N), revised 2026-04-01; 145 entries, 13 stationary hospices and 37 ambulant hospice services among them                                                                 |
+| Apothekenstandorte Berlin (SenWGP, LAGeSo's data), WFS `apotheken:apotheken` (`apo-be`)                                              | capabilities and ISO record: "Für die Nutzung der Daten ist die Datenlizenz Deutschland - Zero - Version 2.0 anzuwenden."                                                  | GeoJSON MultiPoints (UTM 33N), "Datenbestand des Landesamtes für Gesundheit und Soziales Berlin (LAGeSo), Stand 03.07.2024", not updated since; 702 pharmacies                                    |
+
+`ETL_DE_APO_BE_URL`, `ETL_DE_PFL_NW_URL`, `ETL_DE_PFL_BE_URL`, `ETL_DE_HOS_BE_URL`,
+`ETL_DE_PFL_BB_URL`, `ETL_DE_PFL_HH_URL`, `ETL_DE_PFL_TH_URL` and `ETL_DE_HOS_TH_URL`
+override the addresses (`DEFAULT_DE_CARE_URLS`, `src/config.ts`).
+
+- **Kinds**: `DE_CARE_HOME` (`/de/pflegeheime`, "Pflegeheim") is full-time
+  residential care, short-term care included; `DE_HOSPICE` (`/de/hospize`) the
+  stationary hospices and, in Thuringia, the ambulant hospice services
+  (`hospiz`: `STATIONARY`, `AMBULANT`). Both are `MedicalOrganization` in the
+  JSON-LD, never a person. Search aliases: Pflegeheim, Altenheim, Altenpflegeheim,
+  Seniorenheim, Seniorenzentrum, Seniorenresidenz, Kurzzeitpflege, Hospiz…
+- **Left out**: the ambulant services and day care (Tagespflege, Tagesstätte,
+  Tages- und Nachtpflege: 342 of Brandenburg's 689 stationary rows, told by their
+  names), whose names are often a person's; Brandenburg's hospitals (Destatis
+  has them); the Thuringian hospice list's palliative wards (a hospital's), SAPV
+  teams, self-help, bereavement and other groups (95 of 145); NRW's entries at the
+  address of another (176, mostly a home's short-term care): one page per address,
+  the home's, with `pflegeangebot` `SHORT_TERM` ("Kurzzeitpflege").
+- **Minimisation** (ADR 0002, facilities never people): NRW's contact person
+  (`ansprechpartner`, 2,270 rows), e-mail (872 look personal), fax, pictures and
+  free places; Berlin's operator and association; Hamburg's e-mail, website,
+  operator and places; Thuringia's personal e-mails and the operator's address
+  are never read. A sole trader's "Inh. Vorname Name" ends no name (`careName`),
+  and the legal form at the end of a name is dropped; HTML entities of the
+  Heimfinder are decoded.
+- **Keys**: Berlin's homes and hospices by their IK (`pbe`, `hbe`); NRW's by its
+  address alone (`pnw`: the entries of one address are one home); the others
+  derived from address and name (`pbb`, `phh`, `pth`, `hth`, `be`).
+- **Dates** (#301): Berlin's pharmacies print "Stand 3. Juli 2024", Berlin's care
+  lists 15 January 2026, Brandenburg's 31 December 2025, Thuringia's homes
+  December 2023 and its hospices 1 April 2026 (`RegistrySource.asOf`). NRW's and
+  Hamburg's lists are kept current by their publishers: the import's day is
+  theirs.
+- **Coverage**: `DE_LIST_STATES` files each list under its Land, so a search for
+  a care home in Bayern says Bavaria is not covered yet and names Berlin,
+  Brandenburg, Hamburg, Nordrhein-Westfalen and Thüringen, and the listings say
+  the same (`Listing.careHomeCoverage`, `hospiceCoverage`, `pharmacyCoverage`).
+
 **Not used**: the Bundes-Klinik-Atlas (reuse needs the G-BA's permission), the
 KBV's and 116117's searches, InEK's site list, OpenStreetMap (ODbL share-alike),
 and every per-person source. Saarland's open pharmacy list (CC BY 4.0, "© GDI-SL")
@@ -2388,12 +2453,16 @@ generierte"), and Brandenburg's feature ids are row numbers. One scheme per
 source, so a source left out keeps its rows (`DE_ID_SCHEMES` in
 `packages/core/src/slugs.ts`), whose letters name it in the URL:
 
-| Scheme      | Key                                                                                                               | URL                                                    |
-| ----------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `DE-KHV`    | derived: ten hex digits of the SHA-256 of the municipality key, street, house number, hospital name and site name | `/de/einrichtung/klinikum-beispiel-erfurt-k40b2300bae` |
-| `DE-RHV`    | derived the same way from the clinic's name                                                                       | `/de/einrichtung/rehaklinik-fiktivia-r161d4b92c2`      |
-| `DE-APO-TH` | the number of the pharmacy's file at the Landesamt (`Az_VIS` `5040-24-2484/420` → `420`)                          | `/de/einrichtung/beispiel-apotheke-th9001`             |
-| `DE-APO-BB` | derived from the postcode, street, house number and name                                                          | `/de/einrichtung/fiktiv-apotheke-am-park-bbef2771a4ae` |
+| Scheme                                             | Key                                                                                                               | URL                                                              |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `DE-KHV`                                           | derived: ten hex digits of the SHA-256 of the municipality key, street, house number, hospital name and site name | `/de/einrichtung/klinikum-beispiel-erfurt-k40b2300bae`           |
+| `DE-RHV`                                           | derived the same way from the clinic's name                                                                       | `/de/einrichtung/rehaklinik-fiktivia-r161d4b92c2`                |
+| `DE-APO-TH`                                        | the number of the pharmacy's file at the Landesamt (`Az_VIS` `5040-24-2484/420` → `420`)                          | `/de/einrichtung/beispiel-apotheke-th9001`                       |
+| `DE-APO-BB`                                        | derived from the postcode, street, house number and name                                                          | `/de/einrichtung/fiktiv-apotheke-am-park-bbef2771a4ae`           |
+| `DE-APO-BE`                                        | derived from the postcode, street, house number and name                                                          | `/de/einrichtung/fiktiv-apotheke-am-gendarmenmarkt-bec86a5edf38` |
+| `DE-PFL-NW`                                        | derived from the postcode and the street with its number (one page per address)                                   | `/de/einrichtung/seniorenzentrum-beispielhof-pnw393d4613cb`      |
+| `DE-PFL-BE`, `DE-HOS-BE`                           | the facility's Institutionskennzeichen (IK), nine digits                                                          | `/de/einrichtung/hospiz-musterhaus-hbe469990001`                 |
+| `DE-PFL-BB`, `DE-PFL-HH`, `DE-PFL-TH`, `DE-HOS-TH` | derived from the postcode, street (and number) and name                                                           | `/de/einrichtung/pflegeheim-probehaus-pbb83ef216811`             |
 
 A derived key compares its parts without case, accents, spaces or punctuation and
 reads `Str.` as `Straße` (`deSiteKey`, `src/sources/de/names.ts`), so an edition
@@ -2474,14 +2543,25 @@ The directory publishes **no coordinates**: a hospital or clinic is located at
 its Gemeinde's geographic centre (GV-ISys's `Mittelpunktkoordinaten`):
 `geo_precision = 'city'`, `geo_source = 'centroid'`, never a map pin, distances
 approximate. Pharmacies are at their published point (`'address'`, `'source'`;
-Thuringia's converted from UTM 32N, `src/lib/utm.ts`). Postcode areas are not
-open, so nothing is placed by postcode; no geocoder is called.
+Thuringia's converted from UTM 32N, `src/lib/utm.ts`), and so are the care homes
+and hospices but Brandenburg's, whose list has no coordinates: they sit at their
+Gemeinde's centre, like the hospitals. Postcode areas are not open, so a postcode
+places a site only when nothing else does and it has no point (#327: 44 of
+Brandenburg's care homes in December 2026, whose towns are written "Bernau" for
+Bernau bei Berlin, "Frankfurt (Oder)" with a postcode of several Gemeinden'
+seats, "Prieschka" for a district): among the Gemeinden its town names or begins
+or ends (`Blankenfelde-Mahlow` for "Mahlow"), the one whose seat has the postcode
+(GV-ISys), else the one the run's other facilities with that postcode lie in,
+placed by their key or by their name and point; never the Gemeinde nearest a
+point, which can lie across a Kreis border. Three homes in districts no Gemeinde
+and no other facility names stay unplaced, and unpublished. No geocoder is called.
 
 ### Guards
 
 Per source (`checkDeSource`): quarantine within 1%; floors of lines and
 facilities (`khv` 200 and 150, `rhv` 100 and 80, each pharmacy list 50 and 40;
-never approvable); the directory's edition never older than the last imported
+the care lists from `pfl-nw` 100 and 80 to `hos-be` 5 and 5, `DE_LIMITS`; never
+approvable); the directory's edition never older than the last imported
 (never approvable); at most 10% more or fewer facilities and 30% more or fewer
 bytes than the last successful run that read it (approvable: a new edition
 changes more than a month does). A source that cannot be fetched, read or pass
@@ -2492,7 +2572,7 @@ Germany's own pages, as everywhere.
 
 **Absences** (`DE_MISSING_RUNS`): a run reads a new edition of the directory
 once a year, so a hospital site or clinic missing from it is removed at once;
-a pharmacy missing from its list twice in a row. A claimed page is kept and
+a pharmacy, care home or hospice missing from its list twice in a row. A claimed page is kept and
 counted for review.
 
 ### Schedule and monitoring
@@ -2537,8 +2617,11 @@ bun run --cwd packages/etl fixtures:de                                  # regene
 
 `packages/etl/fixtures/de` holds **synthetic** files in the sources' exact
 formats (`krankenhausverzeichnis.xlsx` with its stray-space ` KHV_2024` sheet and
-record descriptions, `apotheke_th.zip` in UTM 32N, `apotheken_bb.json`) and a
-municipalities' directory of nine Länder, twelve Kreise and thirteen Gemeinden
+record descriptions, `apotheke_th.zip` in UTM 32N, `apotheken_bb.json`, and the
+care lists and Berlin's pharmacies of #327: `heime_nw.json`, `pflegeheime_be.json`,
+`hospize_be.json`, `pflegefonds_bb.csv`, `pflegeheime_hh.json`, `altenheime_th.zip`,
+`hospiz_th.zip`, `apotheken_be.json`, written by `generate-de-care.ts`) and a
+municipalities' directory of ten Länder, thirteen Kreise and fourteen Gemeinden
 with their real keys, populations and centres (`gemeindeverzeichnis.xlsx`),
 generated deterministically by `packages/etl/fixtures/generate-de.ts`: made-up
 hospitals, clinics and pharmacies, two sites of one university hospital filed

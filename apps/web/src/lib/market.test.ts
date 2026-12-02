@@ -859,7 +859,21 @@ describe("Sweden's pages", () => {
 			places: "Västra Götalands län",
 		});
 		expect(listingCoverageOf("sv-SE", "apoteken")).toBeNull();
-		expect(listingCoverageOf("de-DE", "apotheken")?.key).toBe("pharmacyCoverage");
+		expect(listingCoverageOf("de-DE", "apotheken")).toEqual({
+			key: "pharmacyCoverage",
+			places: "Thüringen, Brandenburg und Berlin",
+		});
+		// The care homes and hospices of the Länder that publish their lists (#327).
+		expect(listingCoverageOf("de-DE", "pflegeheime")).toEqual({
+			key: "careHomeCoverage",
+			places: "Berlin, Brandenburg, Hamburg, Nordrhein-Westfalen und Thüringen",
+		});
+		expect(listingCoverageOf("de-DE", "hospize")).toEqual({
+			key: "hospiceCoverage",
+			places: "Berlin und Thüringen",
+		});
+		expect(listingCoverageOf("de-DE", "krankenhaeuser")).toBeNull();
+		expect(listingCoverageOf("de-CH", "pflegeheim")).toBeNull();
 		expect(listingCoverageOf("nb-NO", "legekontorer")).toBeNull();
 	});
 });

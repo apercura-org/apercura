@@ -636,6 +636,14 @@ describe("Germany's overrides", () => {
 		const german = flatten(de);
 		expect(german.get("taxonomy.listing.krankenhaeuser")).toBe("Krankenhäuser");
 		expect(german.get("taxonomy.profession.reha-klinik")).toBe("Reha-Klinik");
+		// The care homes and hospices (#327): Germany names a care home as it does, not as
+		// Switzerland's "Alters- und Pflegeheim", whose kind slug it shares.
+		expect(german.get("taxonomy.listing.pflegeheime")).toBe("Pflegeheime");
+		expect(german.get("taxonomy.listing.hospize")).toBe("Hospize");
+		expect(flatten(messagesFor("de-DE")).get("taxonomy.profession.pflegeheim")).toBe("Pflegeheim");
+		expect(flatten(messagesFor("de-CH")).get("taxonomy.profession.pflegeheim")).toBe(
+			"Alters- und Pflegeheim",
+		);
 	});
 
 	it("write Germany's legal pages in German and list every kind of facility", () => {

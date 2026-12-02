@@ -827,6 +827,18 @@ export const DE_LIMITS = {
 		rhv: { minLines: 100, minRows: 80, rowsDelta: 0.1, sizeDelta: 0.3 },
 		"apo-th": { minLines: 50, minRows: 40, rowsDelta: 0.1, sizeDelta: 0.3 },
 		"apo-bb": { minLines: 50, minRows: 40, rowsDelta: 0.1, sizeDelta: 0.3 },
+		// Berlin's list of July 2024: 702 pharmacies.
+		"apo-be": { minLines: 50, minRows: 40, rowsDelta: 0.1, sizeDelta: 0.3 },
+		// The care lists of December 2026 (#327): NRW 2,388 entries at about 2,230 addresses,
+		// Berlin 262 homes and 21 hospices, Brandenburg 689 (semi-)stationary facilities,
+		// Hamburg 132, Thuringia 331 homes and 145 hospice entries (50 of them hospices).
+		"pfl-nw": { minLines: 100, minRows: 80, rowsDelta: 0.1, sizeDelta: 0.3 },
+		"pfl-be": { minLines: 50, minRows: 40, rowsDelta: 0.1, sizeDelta: 0.3 },
+		"hos-be": { minLines: 5, minRows: 5, rowsDelta: 0.2, sizeDelta: 0.3 },
+		"pfl-bb": { minLines: 100, minRows: 40, rowsDelta: 0.1, sizeDelta: 0.3 },
+		"pfl-hh": { minLines: 30, minRows: 25, rowsDelta: 0.1, sizeDelta: 0.3 },
+		"pfl-th": { minLines: 50, minRows: 40, rowsDelta: 0.1, sizeDelta: 0.3 },
+		"hos-th": { minLines: 20, minRows: 10, rowsDelta: 0.2, sizeDelta: 0.3 },
 	} as Readonly<
 		Record<string, { minLines: number; minRows: number; rowsDelta: number; sizeDelta: number }>
 	>,

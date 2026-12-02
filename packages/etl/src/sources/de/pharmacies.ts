@@ -14,6 +14,9 @@
  *   postcode, town and phone. The list also holds the pharmacies of hospitals, which serve their
  *   wards, not the public, under their hospital's name: left out. Its feature ids are row
  *   numbers, so a pharmacy's key is derived from its address and name.
+ * - Berlin, "Apothekenstandorte" (Senatsverwaltung für Wissenschaft, Gesundheit und Pflege, the
+ *   LAGeSo's data of the 3rd of July 2024, through the GDI Berlin's WFS, dl-de/zero-2-0): see
+ *   `parseBerlinPharmacies`.
  */
 import { normalizeDePostcode, toE164De } from "@apercura/core";
 import { DE_PHARMACY } from "@apercura/core/taxonomy";
@@ -37,6 +40,7 @@ const BOUNDS: Readonly<
 > = {
 	"16": { minLng: 9.8, maxLng: 12.7, minLat: 50.1, maxLat: 51.7 },
 	"12": { minLng: 11.2, maxLng: 14.8, minLat: 51.3, maxLat: 53.6 },
+	"11": { minLng: 13.05, maxLng: 13.8, minLat: 52.3, maxLat: 52.7 },
 };
 
 const inState = (state: string, point: { longitude: number; latitude: number }) => {
@@ -244,6 +248,80 @@ export function parseBrandenburg(data: Buffer): ParseResult {
 			stateCode: "12",
 			point: point && inState("12", point) ? point : null,
 			phone,
+			qualifications: [],
+		});
+	}
+	return result;
+}
+
+/**
+ * Parses Berlin's list of pharmacies (GeoJSON of the GDI Berlin's WFS, ETRS89 / UTM 33N): one
+ * feature per pharmacy with its name, street, house number, postcode and Ortsteil, at its house
+ * coordinate (a MultiPoint). No phone number and no id of its own (`gc_id` is the address's), so
+ * a pharmacy's key is derived from its address and name. The list describes the 3rd of July
+ * 2024 (LAGeSo): the pages print that day.
+ */
+export function parseBerlinPharmacies(data: Buffer): ParseResult {
+	const result = emptyResult("apo-be");
+	const collection = JSON.parse(data.toString("utf8")) as { features?: Feature[] };
+	if (!Array.isArray(collection.features)) {
+		throw new Error("Berlin's list is not a GeoJSON feature collection");
+	}
+	const features = collection.features;
+	if (features.length > 0 && !features.some((feature) => "aponame" in (feature.properties ?? {}))) {
+		throw new Error("Berlin's list has no aponame property");
+	}
+	const seen = new Set<string>();
+	for (const [index, feature] of features.entries()) {
+		const lineNo = index + 1;
+		result.lines++;
+		const properties = feature.properties ?? {};
+		const name = text(properties.aponame);
+		const street = text(properties.gc_strasse);
+		const number = text(properties.gc_haus);
+		const rawPostcode = text(properties.gc_plz);
+		if (!name) {
+			quarantine(result, lineNo, "no name", rawPostcode);
+			continue;
+		}
+		if (!/apothek/i.test(name)) {
+			skip(result, "hospital pharmacy");
+			continue;
+		}
+		const key = deSiteKey(["apo-be", rawPostcode, street, number, name]);
+		if (seen.has(key)) {
+			skip(result, "duplicate pharmacy");
+			continue;
+		}
+		seen.add(key);
+		const postcode = normalizeDePostcode(rawPostcode);
+		if (rawPostcode && !postcode) result.counters.invalidPostcodes++;
+		const geometry = feature.geometry;
+		const coordinates =
+			geometry?.type === "MultiPoint" && Array.isArray(geometry.coordinates)
+				? geometry.coordinates[0]
+				: geometry?.type === "Point"
+					? geometry.coordinates
+					: null;
+		const point =
+			Array.isArray(coordinates) &&
+			typeof coordinates[0] === "number" &&
+			typeof coordinates[1] === "number"
+				? utmToLonLat(coordinates[0], coordinates[1], 33)
+				: null;
+		result.rows.push({
+			source: "apo-be",
+			lineNo,
+			nationalId: key,
+			professionCode: DE_PHARMACY,
+			name,
+			street: streetLine(street, number),
+			postcode,
+			city: "Berlin",
+			municipalityCode: "11000000",
+			stateCode: "11",
+			point: point && inState("11", point) ? point : null,
+			phone: null,
 			qualifications: [],
 		});
 	}

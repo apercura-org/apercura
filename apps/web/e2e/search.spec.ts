@@ -155,16 +155,34 @@ test("a profession France does not list yet says so instead of an empty name sea
 test("a kind listed only in some regions says the place is not covered yet, not a typo (#220)", async ({
 	page,
 }) => {
-	// Germany lists the pharmacies of Thüringen and Brandenburg only; München is in Bayern.
+	// Germany lists the pharmacies of Thüringen, Brandenburg and Berlin only; München is in Bayern.
 	await page.goto(`/de/suche?quoi=Apotheke&ou=${encodeURIComponent("München")}`);
 	await expect(page.getByRole("heading", { name: "Bayern: noch nicht abgedeckt" })).toBeVisible();
-	await expect(page.getByText(/decken vorerst nur Brandenburg und Thüringen ab/)).toBeVisible();
+	await expect(
+		page.getByText(/decken vorerst nur Berlin, Brandenburg und Thüringen ab/),
+	).toBeVisible();
 	await expect(page.getByText(/Schreibweise/)).toHaveCount(0);
 	await expect(page.getByRole("link", { name: "Abgedeckte Gebiete ansehen" })).toHaveAttribute(
 		"href",
 		"/de/apotheken",
 	);
 	expect(await axeViolations(page)).toEqual([]);
+	// Its care homes, the lists of five Länder (#327): exactly those, never Bayern.
+	await page.goto(`/de/suche?quoi=Pflegeheim&ou=${encodeURIComponent("München")}`);
+	await expect(page.getByRole("heading", { name: "Bayern: noch nicht abgedeckt" })).toBeVisible();
+	await expect(
+		page.getByText(
+			/decken vorerst nur Berlin, Brandenburg, Hamburg, Nordrhein-Westfalen und Thüringen ab/,
+		),
+	).toBeVisible();
+	await expect(page.getByRole("link", { name: "Abgedeckte Gebiete ansehen" })).toHaveAttribute(
+		"href",
+		"/de/pflegeheime",
+	);
+	// Its hospices: Berlin's and Thüringen's.
+	await page.goto("/de/suche?quoi=Hospiz&ou=Hamburg");
+	await expect(page.getByRole("heading", { name: "Hamburg: noch nicht abgedeckt" })).toBeVisible();
+	await expect(page.getByText(/decken vorerst nur Berlin und Thüringen ab/)).toBeVisible();
 	// Sweden lists the health centres of Västra Götaland only.
 	await page.goto(`/se/sok?quoi=${encodeURIComponent("vårdcentral")}&ou=Stockholm`);
 	await expect(

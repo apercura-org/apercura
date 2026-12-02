@@ -77,6 +77,12 @@ const without = (name: string): DeFixtureSet => ({
 	clinics: DE_FACILITIES.clinics.filter((row) => row.name !== name),
 	thuringia: DE_FACILITIES.thuringia.filter((row) => row.name !== name),
 	brandenburg: DE_FACILITIES.brandenburg.filter((row) => row.name !== name),
+	lists: Object.fromEntries(
+		Object.entries(DE_FACILITIES.lists).map(([list, rows]) => [
+			list,
+			rows.filter((row) => row.name !== name),
+		]),
+	) as DeFixtureSet["lists"],
 });
 
 describe.skipIf(!url)("etl:de on synthetic fixtures, next to France and Spain", () => {
@@ -169,29 +175,54 @@ describe.skipIf(!url)("etl:de on synthetic fixtures, next to France and Spain", 
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.facilities).toBe(450);
+		expect(totals.facilities).toBe(879);
 		expect(totals.unlocated).toBe(0);
 		expect(totals.byProfession).toEqual({
 			DE_HOSPITAL: 176,
 			DE_PSYCHIATRIC_HOSPITAL: 43,
 			DE_CHILDRENS_HOSPITAL: 1,
 			DE_REHAB_CLINIC: 105,
-			DE_PHARMACY: 125,
+			DE_PHARMACY: 181,
+			DE_CARE_HOME: 318,
+			DE_HOSPICE: 55,
 		});
 		expect(outcome.stats.sources).toMatchObject({
 			khv: { lines: 222, rows: 220, quarantined: 2, edition: 2024 },
 			rhv: { lines: 105, rows: 105, edition: 2024, counters: { sharedPhones: 4 } },
 			"apo-th": { lines: 63, rows: 63 },
 			"apo-bb": { lines: 63, rows: 62, skipped: { "hospital pharmacy": 1 } },
+			"apo-be": { lines: 56, rows: 56 },
+			"pfl-nw": {
+				lines: 114,
+				rows: 112,
+				skipped: { "day care": 1, "merged into its home": 1 },
+			},
+			"pfl-be": { lines: 56, rows: 56 },
+			"hos-be": { lines: 8, rows: 8 },
+			"pfl-bb": {
+				lines: 111,
+				rows: 58,
+				skipped: { "day care": 1, "ambulant service": 51, hospital: 1 },
+			},
+			"pfl-hh": { lines: 36, rows: 36 },
+			"pfl-th": { lines: 56, rows: 56 },
+			"hos-th": {
+				lines: 49,
+				rows: 47,
+				skipped: {
+					"not a hospice (Palliativstation)": 1,
+					"not a hospice (Selbsthilfegruppen)": 1,
+				},
+			},
 		});
 		expect(await snapshot("FR")).toEqual(others.FR);
 		expect(await snapshot("ES")).toEqual(others.ES);
 		const places = async (kind: string) =>
 			count(`directory.places WHERE country = 'DE' AND kind = '${kind}'`);
-		expect(await places("region")).toBe(9);
-		expect(await places("department")).toBe(12);
+		expect(await places("region")).toBe(10);
+		expect(await places("department")).toBe(13);
 		// The uninhabited area outside any Gemeinde is left out.
-		expect(await places("commune")).toBe(13);
+		expect(await places("commune")).toBe(14);
 		const [munich] = await sql<{ slug: string; name: string }[]>`
 			SELECT slug, name FROM directory.places WHERE country = 'DE' AND kind = 'department' AND code = '09184'
 		`;
@@ -335,6 +366,112 @@ describe.skipIf(!url)("etl:de on synthetic fixtures, next to France and Spain", 
 		expect((await facility("Beispiel-Apotheke Brieselang"))?.place_code).toBe("12063036");
 		// A hospital's pharmacy serves its wards: left out.
 		expect(await facility("Klinikum Fiktivstadt GmbH")).toBeUndefined();
+		// Berlin's list of July 2024, at its house coordinates.
+		const berlin = await facility("Fiktiv-Apotheke am Gendarmenmarkt");
+		expect(berlin).toMatchObject({
+			id_scheme: "DE-APO-BE",
+			listing_slug: "apotheken",
+			place_code: "11000000",
+			precision: "address",
+			address_line: "Markgrafenstraße 9",
+			postcode: "10117",
+			phone: null,
+		});
+		expect(berlin?.slug).toMatch(/^fiktiv-apotheke-am-gendarmenmarkt-be[0-9a-f]{10}$/);
+		expect(berlin?.lat).toBeCloseTo(52.5136, 4);
+		expect(berlin?.lon).toBeCloseTo(13.3931, 4);
+	});
+
+	it("lists the Länder's care homes and hospices as facilities, never their people (#327)", async () => {
+		// NRW: the home's short-term care, an entry of its own at its address, is the home's page.
+		const home = await facility("Seniorenzentrum Beispielhof");
+		expect(home).toMatchObject({
+			id_scheme: "DE-PFL-NW",
+			profession_code: "DE_CARE_HOME",
+			listing_slug: "pflegeheime",
+			indexable: true,
+			place_code: "05315000",
+			precision: "address",
+			address_line: "Beispielhofstr. 5",
+			postcode: "50667",
+			phone: "+492219999100",
+		});
+		expect(home?.slug).toMatch(/^seniorenzentrum-beispielhof-pnw[0-9a-f]{10}$/);
+		expect(await qualifications(home?.id ?? 0)).toEqual([
+			{ source: "pflegeangebot", code: "SHORT_TERM", label: "Kurzzeitpflege" },
+		]);
+		expect(await facility("Seniorenzentrum Beispielhof Kurzzeitpflege")).toBeUndefined();
+		// The Heimfinder's HTML entities are read, the legal form dropped.
+		expect((await facility("Haus Müsterberg"))?.address_line).toBe("Müsterweg 12");
+		expect(await facility("Tagespflege Fiktivgarten")).toBeUndefined();
+		// Berlin: keyed by the IK, a hospice listed as one.
+		expect(await facility('Pflegewohnheim "Am Fiktivpark"')).toMatchObject({
+			id_scheme: "DE-PFL-BE",
+			national_id: "509990001",
+			place_code: "11000000",
+			precision: "address",
+		});
+		const hospice = await facility("Hospiz Musterhaus");
+		expect(hospice).toMatchObject({
+			id_scheme: "DE-HOS-BE",
+			profession_code: "DE_HOSPICE",
+			listing_slug: "hospize",
+			slug: "hospiz-musterhaus-hbe469990001",
+		});
+		expect(await qualifications(hospice?.id ?? 0)).toEqual([
+			{ source: "hospiz", code: "STATIONARY", label: "Stationäres Hospiz" },
+		]);
+		// Brandenburg: no points (city precision), no owner's name, no day care or ambulant service.
+		expect(await facility("Pflegeheim Probehaus")).toMatchObject({
+			id_scheme: "DE-PFL-BB",
+			place_code: "12054000",
+			precision: "city",
+			address_line: "Probestraße 9",
+		});
+		expect((await facility("Kurzzeitpflege am Fiktivsee"))?.place_code).toBe("12063036");
+		expect(await facility("Tagespflege Beispielsonne")).toBeUndefined();
+		expect(await facility("Ambulanter Pflegedienst Fiktiv")).toBeUndefined();
+		expect(await facility("Klinikum Fiktivstadt")).toBeUndefined();
+		// Hamburg and Thuringia.
+		expect(await facility("Haus Beispielblick")).toMatchObject({
+			id_scheme: "DE-PFL-HH",
+			place_code: "02000000",
+			precision: "address",
+			phone: "+49409999200",
+		});
+		expect(await facility("AWO Seniorenheim Probetal")).toMatchObject({
+			id_scheme: "DE-PFL-TH",
+			place_code: "16051000",
+			phone: "+493619999300",
+		});
+		const stationary = await facility("Hospiz am Musterberg");
+		expect(stationary).toMatchObject({ id_scheme: "DE-HOS-TH", place_code: "16055000" });
+		expect(await qualifications(stationary?.id ?? 0)).toEqual([
+			{ source: "hospiz", code: "STATIONARY", label: "Stationäres Hospiz" },
+		]);
+		const ambulant = await facility("Ambulanter Hospizdienst Probe");
+		expect(await qualifications(ambulant?.id ?? 0)).toEqual([
+			{ source: "hospiz", code: "AMBULANT", label: "Ambulanter Hospizdienst" },
+		]);
+		expect(await facility("Palliativstation Klinikum Beispiel")).toBeUndefined();
+		expect(await facility("Selbsthilfegruppe Fiktiv")).toBeUndefined();
+		// Contact persons, owners, e-mail addresses and operators: never stored.
+		const leaks = await sql<{ n: number }[]>`
+			SELECT count(*)::integer AS n FROM directory.practitioners p
+			JOIN directory.activities a ON a.practitioner_id = p.id
+			JOIN directory.sites s ON s.id = a.site_id
+			WHERE p.country = 'DE' AND (
+				concat_ws('|', p.last_name, p.last_name_source, s.address_line, s.name, s.legal_name,
+					s.trade_name) ~ '(example\\.test|Kontaktperson|Mustermann|Musterfrau|Trägergesellschaft|Holding|Inh\\.)'
+				OR s.email IS NOT NULL OR s.fax IS NOT NULL
+			)
+		`;
+		expect(leaks[0]?.n).toBe(0);
+		expect(
+			await count(
+				"directory.etl_runs WHERE source = 'de' AND stats::text ~ 'Kontaktperson|Mustermann'",
+			),
+		).toBe(0);
 	});
 
 	it("builds Germany's read models: country, Kreis and Gemeinde listings, no Land listing", async () => {
@@ -348,8 +485,13 @@ describe.skipIf(!url)("etl:de on synthetic fixtures, next to France and Spain", 
 				"directory.landing_pages lp JOIN directory.places p ON p.id = lp.place_id WHERE p.kind = 'region' AND p.country = 'DE'",
 			),
 		).toBe(0);
-		expect(await count("directory.search_docs WHERE country = 'DE'")).toBe(450);
-		expect(await count("directory.practitioner_pages WHERE country = 'DE'")).toBe(450);
+		expect(await count("directory.search_docs WHERE country = 'DE'")).toBe(879);
+		expect(await count("directory.practitioner_pages WHERE country = 'DE'")).toBe(879);
+		// The care homes and hospices have listings of their own, by Kreis and Gemeinde.
+		expect((await listing("pflegeheime", "department", "05315"))?.n).toBe(112);
+		expect((await listing("pflegeheime", "commune", "11000000"))?.indexable).toBe(true);
+		expect((await listing("hospize", "department", "16053"))?.n).toBeGreaterThan(40);
+		expect((await listing("apotheken", "department", "11000"))?.n).toBe(56);
 	});
 
 	it("skips unchanged files, and a forced rerun changes nothing", async () => {

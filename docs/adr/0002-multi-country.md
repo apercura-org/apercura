@@ -1107,6 +1107,20 @@ which ranked Lithuania first, is kept as research in
   record) are imported, placed in GV-ISys's Gemeinden (same Destatis note). Saarland's open list
   (CC BY 4.0) dates from March 2021 and is not imported; no other Land's list is open
   (`docs/data-requests/de.md`). Pages are facilities, never people.
+- **Care homes, hospices and Berlin's pharmacies (#327, 2026-12-02).** The Länder's open
+  lists of care homes and hospices are imported as two kinds of their own (Pflegeheime,
+  Hospize): North Rhine-Westphalia's Heimfinder (MAGS, "Datenlizenz Deutschland
+  Namensnennung 2.0" on open.nrw, VERIFIED), Berlin's care homes and stationary hospices
+  (SenWGP, "Für die Nutzung der Daten ist die Datenlizenz Deutschland - Zero - Version 2.0
+  anzuwenden", VERIFIED in the WFS capabilities and the ISO record), Brandenburg's Pflegefonds
+  list (LASV, `dl-zero-de/2.0` in its DCAT, VERIFIED through data.europa.eu's harvest; GovData's
+  page did not answer), Hamburg's full-time care homes (dl-de/by-2-0 with its Quellenvermerk,
+  VERIFIED in the capabilities) and Thuringia's homes and hospices (CC BY 4.0, "© GDI-Th",
+  VERIFIED in the ISO records); and Berlin's pharmacies (LAGeSo, dl-de/zero-2-0, "Stand
+  03.07.2024", printed on its pages). The rule stays: facilities, never people. Contact persons,
+  e-mail addresses (many personal), operators and free places are never read; a sole trader's
+  "Inh. <name>" is cut from the name; ambulant care services and day care, often named after
+  their owner, are not imported.
 - **Registry.** No open national register of practitioners. The KBV's
   Bundesarztregister is not public; only the Kassenärztliche Vereinigungen (KV)
   and health insurers can use it [1]. Single records can be looked up on

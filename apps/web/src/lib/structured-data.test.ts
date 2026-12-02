@@ -878,6 +878,17 @@ describe("practitionerNodes for Germany", () => {
 				"Pharmacy",
 			).medicalSpecialty,
 		).toBe("https://schema.org/PharmacySpecialty");
+		// A care home and a hospice are organisations that provide care (#327), never a person.
+		for (const [professionCode, idScheme, listingSlug] of [
+			["DE_CARE_HOME", "DE-PFL-NW", "pflegeheime"],
+			["DE_HOSPICE", "DE-HOS-BE", "hospize"],
+		] as const) {
+			const nodes = practitionerNodes({ ...facility, professionCode, idScheme, listingSlug });
+			expect(nodeOf(nodes, "MedicalOrganization").address).toMatchObject({
+				addressCountry: "DE",
+			});
+			expect(JSON.stringify(nodes)).not.toMatch(/Person|Physician"/);
+		}
 	});
 });
 describe("practitionerNodes for Switzerland", () => {

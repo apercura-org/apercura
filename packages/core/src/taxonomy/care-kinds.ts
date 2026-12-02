@@ -136,11 +136,12 @@ export const CARE_KINDS = {
 	"nursing-home": {
 		FR: "ehpad",
 		CH: "pflegeheim",
+		DE: "pflegeheime",
 		IE: "nursing-homes",
 		BE: "woonzorgcentra",
 		GB: "care-homes",
 	},
-	hospice: { PL: "hospicja", GB: "hospices" },
+	hospice: { PL: "hospicja", GB: "hospices", DE: "hospize" },
 	// Care without an appointment for what cannot wait but is no emergency: the UK's urgent care
 	// centres, Norway's legevakter.
 	"urgent-care": { GB: "urgent-care-centres", NO: "legevakter" },

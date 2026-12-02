@@ -1,0 +1,214 @@
+{
+	"type": "FeatureCollection",
+	"features": [
+		{
+			"type": "Feature",
+			"id": "e_pflegeeinrichtungen_hospiz.1",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391832.101, 5820927.817]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "469990001",
+				"einrichtung_name": "Hospiz Musterhaus",
+				"gc_strasse": "Musterhausweg 7",
+				"gc_plz": "10115",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391832,101",
+				"y_25833": "5820927,817",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Stationäre Hospize",
+				"einrichtung_typ_kurz": "HOSPZ"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "e_pflegeeinrichtungen_hospiz.2",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391822.273, 5820482.93]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "469991000",
+				"einrichtung_name": "Fiktiv-Hospiz 001",
+				"gc_strasse": "Hospizweg 1",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391822,273",
+				"y_25833": "5820482,93",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Stationäre Hospize",
+				"einrichtung_typ_kurz": "HOSPZ"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "e_pflegeeinrichtungen_hospiz.3",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391890.112, 5820481.432]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "469991001",
+				"einrichtung_name": "Fiktiv-Hospiz 002",
+				"gc_strasse": "Hospizweg 2",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391890,112",
+				"y_25833": "5820481,432",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Stationäre Hospize",
+				"einrichtung_typ_kurz": "HOSPZ"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "e_pflegeeinrichtungen_hospiz.4",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [391957.952, 5820479.935]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "469991002",
+				"einrichtung_name": "Fiktiv-Hospiz 003",
+				"gc_strasse": "Hospizweg 3",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "391957,952",
+				"y_25833": "5820479,935",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Stationäre Hospize",
+				"einrichtung_typ_kurz": "HOSPZ"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "e_pflegeeinrichtungen_hospiz.5",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392025.792, 5820478.438]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "469991003",
+				"einrichtung_name": "Fiktiv-Hospiz 004",
+				"gc_strasse": "Hospizweg 4",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392025,792",
+				"y_25833": "5820478,438",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Stationäre Hospize",
+				"einrichtung_typ_kurz": "HOSPZ"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "e_pflegeeinrichtungen_hospiz.6",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392093.632, 5820476.943]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "469991004",
+				"einrichtung_name": "Fiktiv-Hospiz 005",
+				"gc_strasse": "Hospizweg 5",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392093,632",
+				"y_25833": "5820476,943",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Stationäre Hospize",
+				"einrichtung_typ_kurz": "HOSPZ"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "e_pflegeeinrichtungen_hospiz.7",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392161.472, 5820475.449]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "469991005",
+				"einrichtung_name": "Fiktiv-Hospiz 006",
+				"gc_strasse": "Hospizweg 6",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392161,472",
+				"y_25833": "5820475,449",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Stationäre Hospize",
+				"einrichtung_typ_kurz": "HOSPZ"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "e_pflegeeinrichtungen_hospiz.8",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [392229.311, 5820473.955]
+			},
+			"geometry_name": "geom",
+			"properties": {
+				"ik_nummer": "469991006",
+				"einrichtung_name": "Fiktiv-Hospiz 007",
+				"gc_strasse": "Hospizweg 7",
+				"gc_plz": "10178",
+				"gc_ort": "Berlin",
+				"platzzahl": 80,
+				"traegername": "Fiktiv-Trägergesellschaft",
+				"traegerverband": "Probeverband",
+				"x_25833": "392229,311",
+				"y_25833": "5820473,955",
+				"bez": "01",
+				"geo_id": "01V01",
+				"einrichtung_typ": "Stationäre Hospize",
+				"einrichtung_typ_kurz": "HOSPZ"
+			}
+		}
+	],
+	"totalFeatures": 8,
+	"numberMatched": 8,
+	"numberReturned": 8,
+	"crs": {
+		"type": "name",
+		"properties": {
+			"name": "urn:ogc:def:crs:EPSG::25833"
+		}
+	}
+}

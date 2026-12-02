@@ -10,8 +10,9 @@ import { buildDeOptions, deDirectoryUrls, destatisEditionUrl, parseDeSources } f
 import { checkDeSource } from "../../guards";
 import { utmToLonLat } from "../../lib/utm";
 import { writeXlsxSheets } from "../../lib/xlsx";
-import { buildDeBatch } from "../../merge-de";
+import { buildDeBatch, type DeSite, placeDeSites } from "../../merge-de";
 import { filesOf } from "../../run-de";
+import { careName, decodeEntities, parseBrandenburgCare, parseNrwHomes } from "./care";
 import {
 	destatisEdition,
 	latestDirectoryLink,
@@ -37,6 +38,88 @@ import {
 	placeFacility,
 	townNames,
 } from "./places";
+import { DE_SOURCE_IDS } from "./types";
+
+describe("the Länder's care lists (#327)", () => {
+	it("names a facility, never its owner, without entities or legal form", () => {
+		expect(decodeEntities("Haus H&ouml;rn &amp; Co &#039;Am See&#039; &#x2013; Nord")).toBe(
+			"Haus Hörn & Co 'Am See' – Nord",
+		);
+		expect(decodeEntities("&amp;ouml;")).toBe("&ouml;");
+		expect(careName("Pflegeheim Sonnenschein Inh. Erika Mustermann")).toBe(
+			"Pflegeheim Sonnenschein",
+		);
+		expect(careName("ALLEGRA - Ambulanter Pflegedienst - Inh. Max Muster")).toBe(
+			"ALLEGRA - Ambulanter Pflegedienst",
+		);
+		expect(careName("Seniorenresidenz Fischbek Betriebs GmbH")).toBe(
+			"Seniorenresidenz Fischbek Betriebs",
+		);
+		expect(careName('"Tagesbetreuung Musterdorf"')).toBe("Tagesbetreuung Musterdorf");
+		expect(careName('Altenpflegeheim "Spreemöwe"')).toBe('Altenpflegeheim "Spreemöwe"');
+		expect(careName("Inhaberhaus am See")).toBe("Inhaberhaus am See");
+	});
+
+	it("keeps Brandenburg's care homes, not its day care, ambulant services or hospitals", () => {
+		const csv = [
+			"\uFEFFSeniorenheim Muster;Musterstr.;1;14469;Potsdam;Stationäre/teilstationäre Pflegeeinrichtung",
+			'"Tagespflege ""Sonne""";Weg;2;14469;Potsdam;Stationäre/teilstationäre Pflegeeinrichtung',
+			"Gerontopsychiatrische Tagesstätte Probe;Weg;3;14469;Potsdam;Stationäre/teilstationäre Pflegeeinrichtung",
+			"Pflegedienst Muster Inh. Erika Muster;Weg;4;14469;Potsdam;Ambulante Pflegeeinrichtung",
+			"Klinikum Muster;Weg;5;14469;Potsdam;Krankenhaus",
+			"Kurzzeitpflege am See;Seeweg;6;14548;Ferch OT Schwielowsee ;Stationäre/teilstationäre Pflegeeinrichtung",
+		].join("\r\n");
+		const result = parseBrandenburgCare(Buffer.from(csv, "utf8"));
+		expect(result.lines).toBe(6);
+		expect(result.rows.map((row) => [row.name, row.city, row.street])).toEqual([
+			["Seniorenheim Muster", "Potsdam", "Musterstr. 1"],
+			["Kurzzeitpflege am See", "Ferch OT Schwielowsee", "Seeweg 6"],
+		]);
+		expect(result.rows[1]?.qualifications).toEqual([
+			{ source: "pflegeangebot", code: "SHORT_TERM", label: "Kurzzeitpflege" },
+		]);
+		expect(result.skipped).toEqual({ "day care": 2, "ambulant service": 1, hospital: 1 });
+		expect(townNames("Ferch OT Schwielowsee")).toEqual(
+			expect.arrayContaining(["ferch", "schwielowsee"]),
+		);
+		expect(() => parseBrandenburgCare(Buffer.from("a;b;c\n", "utf8"))).toThrow(/columns/);
+	});
+
+	it("makes one page of the Heimfinder's entries at one address", () => {
+		const feature = (id: number, name: string, strasse: string, telefon = "") => ({
+			type: "Feature",
+			geometry: { type: "Point", coordinates: [6.95, 50.94] },
+			properties: {
+				OBJECTID: id,
+				name,
+				strasse,
+				plz: "50667",
+				ort: "Köln",
+				telefon,
+				ansprechpartner: "Erika Mustermann",
+				email: "erika.mustermann@example.test",
+			},
+		});
+		const result = parseNrwHomes(
+			Buffer.from(
+				JSON.stringify({
+					type: "FeatureCollection",
+					features: [
+						feature(2, "Haus Muster Kurzzeitpflege", "Musterstr. 1", "0221 12345"),
+						feature(1, "Haus Muster", "Musterstraße 1", "0221 12345"),
+						feature(3, "Kurzzeitpflege Solitär", "Andere Str. 2"),
+					],
+				}),
+			),
+		);
+		expect(result.rows.map((row) => [row.name, row.phone, row.qualifications.length])).toEqual([
+			["Haus Muster", "+4922112345", 1],
+			["Kurzzeitpflege Solitär", null, 1],
+		]);
+		expect(result.skipped).toEqual({ "merged into its home": 1 });
+		expect(JSON.stringify(result)).not.toMatch(/Mustermann/);
+	});
+});
 
 describe("German names", () => {
 	it("drops legal forms and the directory's site labels, nothing else", () => {
@@ -266,13 +349,13 @@ describe("the German places", () => {
 	it("reads Länder, Kreise and Gemeinden, without the uninhabited areas", async () => {
 		const sources = await parseDePlaces(municipalitiesWorkbook());
 		expect(sources.asOf).toBe("31.12.2025");
-		expect(sources.states).toHaveLength(9);
+		expect(sources.states).toHaveLength(10);
 		expect(sources.districts.find((d) => d.code === "09184")?.name).toBe("Landkreis München");
 		expect(sources.districts.find((d) => d.code === "09162")).toMatchObject({
 			name: "München",
 			urban: true,
 		});
-		expect(sources.municipalities).toHaveLength(13);
+		expect(sources.municipalities).toHaveLength(14);
 		expect(sources.municipalities.find((m) => m.code === "11000000")).toMatchObject({
 			name: "Berlin",
 			district: "11000",
@@ -388,6 +471,86 @@ describe("the German places", () => {
 		expect(place("12064123", "Irgendwo", "12")).toEqual({ placeId: 100, placedBy: "district" });
 		expect(townNames("Oberhausen, Rheinland")).toContain("oberhausen");
 	});
+
+	it("places a facility without a point by its postcode (#327)", () => {
+		const commune = (id: number, code: string, name: string, postcode: string): DeCommune => ({
+			id,
+			code,
+			name,
+			districtCode: code.slice(0, 5),
+			stateCode: code.slice(0, 2),
+			longitude: 13,
+			latitude: 52,
+			postcodes: [postcode],
+		});
+		const index = buildDePlaceIndex(
+			[
+				commune(1, "12060020", "Bernau bei Berlin", "16321"),
+				commune(2, "12062224", "Herzberg (Elster)", "04916"),
+				commune(3, "12068188", "Herzberg (Mark)", "16835"),
+				commune(4, "12053000", "Frankfurt (Oder)", "15230"),
+				commune(5, "12062024", "Bad Liebenwerda", "04924"),
+				commune(6, "12062500", "Uebigau-Wahrenbrück", "04938"),
+				commune(7, "12072017", "Blankenfelde-Mahlow", "15827"),
+				commune(8, "12064472", "Strausberg", "15344"),
+			],
+			[],
+		);
+		const site = (city: string, postcode: string): DeSite => ({
+			source: "de-pfl-bb",
+			source_key: `${city}-${postcode}`,
+			address_line: null,
+			postcode,
+			city,
+			municipality_code: null,
+			state_code: "12",
+			longitude: null,
+			latitude: null,
+			phone: null,
+		});
+		// A pharmacy of Frankfurt (Oder) at its point tells where 15234 lies.
+		const pharmacy: DeSite = {
+			...site("Frankfurt (Oder)", "15234"),
+			source: "de-apo-bb",
+			longitude: 14.55,
+			latitude: 52.34,
+		};
+		const strausberg: DeSite = {
+			...site("Strausberg", "15345"),
+			source: "de-apo-bb",
+			longitude: 13.88,
+			latitude: 52.58,
+		};
+		const placements = placeDeSites(
+			[
+				pharmacy,
+				strausberg,
+				// Misspelt, it names no Gemeinde: the pharmacy with its postcode places it.
+				site("Straußberg", "15345"),
+				site("Bernau", "16321"),
+				site("Herzberg", "04916"),
+				site("Frankfurt (Oder)", "15234"),
+				site("Prieschka", "04924"),
+				site("Wahrenbrück", "04924"),
+				site("Mahlow", "15831"),
+				site("Irgendwo", "99999"),
+			],
+			index,
+		);
+		expect(placements.map((placement) => [placement.placeId, placement.placedBy])).toEqual([
+			[4, "name"],
+			[8, "name"],
+			[8, "postcode"],
+			[1, "postcode"],
+			[2, "postcode"],
+			// Named by one Gemeinde of the Land here; in GV-ISys "Oder" names others too.
+			[4, "name"],
+			[5, "postcode"],
+			[6, "postcode"],
+			[7, "postcode"],
+			[null, null],
+		]);
+	});
 });
 
 describe("the German import's configuration and guards", () => {
@@ -407,7 +570,7 @@ describe("the German import's configuration and guards", () => {
 			{ DATABASE_URL: "postgres://x" },
 			now,
 		);
-		expect(options.sources).toEqual(["khv", "rhv", "apo-th", "apo-bb"]);
+		expect(options.sources).toEqual([...DE_SOURCE_IDS]);
 		expect(options.appUrl).toBeNull();
 		expect(options.khvIndexUrl).toMatch(/statistikportal/);
 		expect(parseDeSources("khv, apo-th")).toEqual(["khv", "apo-th"]);

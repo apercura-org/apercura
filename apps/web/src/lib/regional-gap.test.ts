@@ -90,6 +90,12 @@ describe("regionalGap", () => {
 		]);
 		// Where a facility is listed, the search lists it: no gap there either way.
 		expect(regionalGap(misplaced, "13075", areas)).toBeNull();
+		// Berlin's pharmacies join (#327), and the care homes and hospices have their own Länder.
+		expect(listAreas("DE", ["de-apo-bb", "de-apo-th", "de-apo-be"])).toEqual(["11", "12", "16"]);
+		expect(
+			listAreas("DE", ["de-pfl-nw", "de-pfl-be", "de-pfl-bb", "de-pfl-hh", "de-pfl-th"]),
+		).toEqual(["02", "05", "11", "12", "16"]);
+		expect(listAreas("DE", ["de-hos-be", "de-hos-th"])).toEqual(["11", "16"]);
 	});
 
 	it("names the cantons of Switzerland's lists, not those their homes lie in", () => {

@@ -93,7 +93,18 @@ test("the privacy notice and the data page credit every source word for word", a
 		page.getByRole("link", { name: /Datensatz der Brandenburger Apotheken/ }),
 	).toHaveAttribute("href", /registry\.gdi-de\.org\/id\/de\.bb\.metadata\//);
 	await expect(page.getByText(/Änderungen an den Daten/).first()).toBeVisible();
-	await expect(page.getByText(/Thüringen und Brandenburg/).first()).toBeVisible();
+	await expect(page.getByText(/Thüringen, Brandenburg und Berlin/).first()).toBeVisible();
+	// The care homes' and hospices' lists and Berlin's pharmacies (#327): each named with its
+	// licence and its date.
+	await expect(page.getByText(/Heimfinder NRW/).first()).toBeVisible();
+	await expect(page.getByRole("link", { name: /dl-de\/zero-2-0/ }).first()).toHaveAttribute(
+		"href",
+		"https://www.govdata.de/dl-de/zero-2-0",
+	);
+	await expect(page.getByText(/Stand 3\. Juli 2024/).first()).toBeVisible();
+	await expect(page.getByText(/Stand 31\. Dezember 2025/).first()).toBeVisible();
+	await expect(page.getByText(/Stand Dezember 2023/).first()).toBeVisible();
+	await expect(page.getByText(/Ansprechpersonen, E-Mail-Adressen, Träger/).first()).toBeVisible();
 	await expect(page.locator("#remove form")).toBeVisible();
 });
 

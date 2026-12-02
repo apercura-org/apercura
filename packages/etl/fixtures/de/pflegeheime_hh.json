@@ -1,0 +1,617 @@
+{
+	"type": "FeatureCollection",
+	"features": [
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566053.611, 5933996.508]
+			},
+			"properties": {
+				"einrichtungsname": "Haus Beispielblick GmbH",
+				"adresse": "Beispielblick 21",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9999200",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566053.611, 5933996.508]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 001",
+				"adresse": "Domizilweg 1",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720000",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566119.862, 5933997.436]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 002",
+				"adresse": "Domizilweg 2",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720001",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566186.112, 5933998.365]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 003",
+				"adresse": "Domizilweg 3",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720002",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566252.362, 5933999.295]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 004",
+				"adresse": "Domizilweg 4",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720003",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566318.613, 5934000.225]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 005",
+				"adresse": "Domizilweg 5",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720004",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566384.863, 5934001.157]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 006",
+				"adresse": "Domizilweg 6",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720005",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566451.114, 5934002.089]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 007",
+				"adresse": "Domizilweg 7",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720006",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566517.364, 5934003.023]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 008",
+				"adresse": "Domizilweg 8",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720007",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566583.614, 5934003.957]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 009",
+				"adresse": "Domizilweg 9",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720008",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566649.865, 5934004.892]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 010",
+				"adresse": "Domizilweg 10",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720009",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566052.054, 5934107.755]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 011",
+				"adresse": "Domizilweg 11",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720010",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566118.303, 5934108.683]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 012",
+				"adresse": "Domizilweg 12",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720011",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566184.552, 5934109.612]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 013",
+				"adresse": "Domizilweg 13",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720012",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566250.8, 5934110.542]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 014",
+				"adresse": "Domizilweg 14",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720013",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566317.049, 5934111.472]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 015",
+				"adresse": "Domizilweg 15",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720014",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566383.298, 5934112.404]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 016",
+				"adresse": "Domizilweg 16",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720015",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566449.547, 5934113.336]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 017",
+				"adresse": "Domizilweg 17",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720016",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566515.796, 5934114.27]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 018",
+				"adresse": "Domizilweg 18",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720017",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566582.045, 5934115.204]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 019",
+				"adresse": "Domizilweg 19",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720018",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566648.293, 5934116.14]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 020",
+				"adresse": "Domizilweg 20",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720019",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566050.497, 5934219.003]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 021",
+				"adresse": "Domizilweg 21",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720020",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566116.744, 5934219.93]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 022",
+				"adresse": "Domizilweg 22",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720021",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566182.991, 5934220.859]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 023",
+				"adresse": "Domizilweg 23",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720022",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566249.238, 5934221.789]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 024",
+				"adresse": "Domizilweg 24",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720023",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566315.486, 5934222.719]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 025",
+				"adresse": "Domizilweg 25",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720024",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566381.733, 5934223.651]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 026",
+				"adresse": "Domizilweg 26",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720025",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566447.98, 5934224.584]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 027",
+				"adresse": "Domizilweg 27",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720026",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566514.227, 5934225.517]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 028",
+				"adresse": "Domizilweg 28",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720027",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566580.475, 5934226.451]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 029",
+				"adresse": "Domizilweg 29",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720028",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566646.722, 5934227.387]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 030",
+				"adresse": "Domizilweg 30",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720029",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566048.939, 5934330.25]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 031",
+				"adresse": "Domizilweg 31",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720030",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566115.185, 5934331.178]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 032",
+				"adresse": "Domizilweg 32",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720031",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566181.431, 5934332.106]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 033",
+				"adresse": "Domizilweg 33",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720032",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566247.676, 5934333.036]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 034",
+				"adresse": "Domizilweg 34",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720033",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		},
+		{
+			"type": "Feature",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [566313.922, 5934333.967]
+			},
+			"properties": {
+				"einrichtungsname": "Fiktiv-Seniorendomizil 035",
+				"adresse": "Domizilweg 35",
+				"ort": "22301 Hamburg",
+				"telefonnummer": "040-9720034",
+				"email": "leitung.person@example.test",
+				"link": "https://www.example.test",
+				"traeger": "Fiktiv Holding GmbH",
+				"plaetze": 90
+			}
+		}
+	]
+}

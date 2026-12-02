@@ -5,7 +5,8 @@
  * A German page is a facility: a hospital site or a prevention or rehabilitation clinic of the
  * statistical offices' directory (Destatis, "Verzeichnis der Krankenhäuser und Vorsorge- oder
  * Rehabilitationseinrichtungen"), or a pharmacy of a Land that publishes its pharmacies as open
- * data. Its kind is its profession code (`DE_HOSPITAL`, `DE_PHARMACY`…). A hospital whose every
+ * data, or a care home or hospice of a Land that publishes its list of them as open data (#327).
+ * Its kind is its profession code (`DE_HOSPITAL`, `DE_PHARMACY`…). A hospital whose every
  * department (Fachabteilung, the § 301 SGB V codes of the directory: `2900` Allgemeine
  * Psychiatrie) is psychiatric or psychosomatic lists with the psychiatric hospitals, one whose
  * every department is a children's one with the children's hospitals, any other with the
@@ -27,6 +28,14 @@ export const DE_CHILDRENS_HOSPITAL = "DE_CHILDRENS_HOSPITAL";
 export const DE_REHAB_CLINIC = "DE_REHAB_CLINIC";
 /** Public pharmacies (öffentliche Apotheken), main pharmacies and branches. */
 export const DE_PHARMACY = "DE_PHARMACY";
+/**
+ * Care homes (Pflegeheime, Alten- und Pflegeheime): full-time residential care under SGB XI,
+ * short-term care (Kurzzeitpflege) included; day care (Tagespflege) and ambulant services are not
+ * care homes and are not listed.
+ */
+export const DE_CARE_HOME = "DE_CARE_HOME";
+/** Hospices: stationary hospices (stationäre Hospize) and ambulant hospice services. */
+export const DE_HOSPICE = "DE_HOSPICE";
 
 /** Profession codes of the German facilities and their listing. */
 export const DE_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: boolean }>> = {
@@ -35,6 +44,8 @@ export const DE_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: bo
 	[DE_CHILDRENS_HOSPITAL]: { slug: "kinderkliniken", enabled: true },
 	[DE_REHAB_CLINIC]: { slug: "reha-kliniken", enabled: true },
 	[DE_PHARMACY]: { slug: "apotheken", enabled: true },
+	[DE_CARE_HOME]: { slug: "pflegeheime", enabled: true },
+	[DE_HOSPICE]: { slug: "hospize", enabled: true },
 };
 
 export const DE_DEFAULT_PROFESSIONS = Object.keys(DE_PROFESSIONS);
@@ -49,6 +60,9 @@ export const DE_KIND_SLUGS: Readonly<Record<string, string>> = {
 	[DE_CHILDRENS_HOSPITAL]: "kinderklinik",
 	[DE_REHAB_CLINIC]: "reha-klinik",
 	[DE_PHARMACY]: "apotheke",
+	// Switzerland's listing slug: the label is shared, and de-DE words it as Germany does.
+	[DE_CARE_HOME]: "pflegeheim",
+	[DE_HOSPICE]: "hospiz",
 };
 
 /** Psychiatric and psychosomatic departments: `29xx`, `30xx` (children and adolescents), `31xx`. */

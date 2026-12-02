@@ -654,7 +654,8 @@ const DOCTOR_PROFESSIONS = new Set(["10", "ARZT"]);
  * pharmacy or (in Spain) a hospital. An Italian hospital or accredited private clinic (both have
  * inpatient beds) is a `Hospital`, a pharmacy a `Pharmacy`, a parapharmacy (a shop allowed to sell
  * non-prescription medicines) a `MedicalBusiness`. A German hospital of any kind is a `Hospital`,
- * a rehabilitation clinic a `MedicalClinic`, a pharmacy a `Pharmacy`. A Swiss hospital or clinic (general, psychiatric,
+ * a rehabilitation clinic a `MedicalClinic`, a pharmacy a `Pharmacy`, a care home or hospice a
+ * `MedicalOrganization` (#327). A Swiss hospital or clinic (general, psychiatric,
  * rehabilitation, specialised) is a `Hospital`, a birth centre a `MedicalClinic`, a pharmacy a
  * `Pharmacy`, a nursing home a `MedicalOrganization` (an organisation that provides care, not a
  * place to visit as a patient: no `geo`, which only a place has). A Polish establishment is a
@@ -704,6 +705,8 @@ const PRACTICE_TYPES: Readonly<Record<string, PracticeType>> = {
 	DE_CHILDRENS_HOSPITAL: "Hospital",
 	DE_REHAB_CLINIC: "MedicalClinic",
 	DE_PHARMACY: "Pharmacy",
+	DE_CARE_HOME: "MedicalOrganization",
+	DE_HOSPICE: "MedicalOrganization",
 	CH_HOSPITAL: "Hospital",
 	CH_PSYCHIATRIC_CLINIC: "Hospital",
 	CH_REHAB_CLINIC: "Hospital",

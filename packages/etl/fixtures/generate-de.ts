@@ -23,6 +23,17 @@ import { writeDbf, writeShpPoints } from "../src/lib/shapefile";
 import { utmToLonLat } from "../src/lib/utm";
 import { writeXlsxSheets } from "../src/lib/xlsx";
 import { writeStoredZip } from "../src/lib/zip";
+import {
+	berlinCareCollection,
+	berlinPharmacyCollection,
+	brandenburgCareCsv,
+	DE_LISTS,
+	type DeListSet,
+	hamburgCollection,
+	nrwCollection,
+	thuringiaHomesArchive,
+	thuringiaHospicesArchive,
+} from "./generate-de-care";
 
 export const DE_FIXTURES = join(import.meta.dirname, "de");
 
@@ -30,6 +41,7 @@ export const DE_FIXTURES = join(import.meta.dirname, "de");
 export const DE_STATES_GV: [string, string][] = [
 	["01", "Schleswig-Holstein"],
 	["02", "Hamburg"],
+	["05", "Nordrhein-Westfalen"],
 	["06", "Hessen"],
 	["07", "Rheinland-Pfalz"],
 	["09", "Bayern"],
@@ -43,6 +55,7 @@ export const DE_STATES_GV: [string, string][] = [
 export const DE_DISTRICTS_GV: [string, string, string][] = [
 	["01001", "41", "Flensburg, Stadt"],
 	["02000", "41", "Hamburg, Freie und Hansestadt"],
+	["05315", "41", "Köln, Stadt"],
 	["06414", "41", "Wiesbaden, Landeshauptstadt"],
 	["09162", "41", "München, Landeshauptstadt"],
 	["09184", "44", "München"],
@@ -59,6 +72,7 @@ export const DE_DISTRICTS_GV: [string, string, string][] = [
 export const DE_MUNICIPALITIES_GV: [string, string, string, number, string, number, number][] = [
 	["01001000", "61", "Flensburg, Stadt", 96326, "24937", 9.43751, 54.78252],
 	["02000000", "61", "Hamburg, Freie und Hansestadt", 1862565, "20038", 9.99697, 53.550678],
+	["05315000", "61", "Köln, Stadt", 1084831, "50667", 6.958281, 50.941357],
 	["06414000", "61", "Wiesbaden, Landeshauptstadt", 288850, "65183", 8.239138, 50.081698],
 	["09162000", "61", "München, Landeshauptstadt", 1505005, "80313", 11.575997, 48.137683],
 	["09184119", "63", "Garching b.München, St", 17656, "85748", 11.65188, 48.249173],
@@ -175,6 +189,8 @@ export type DeFixtureSet = {
 	clinics: DeClinicCase[];
 	thuringia: DeThuringiaCase[];
 	brandenburg: DeBrandenburgCase[];
+	/** The care homes', hospices' and Berlin's pharmacies' lists (#327). */
+	lists: DeListSet;
 	/** Reporting year of the directory (`KHV_2024`). */
 	edition: number;
 };
@@ -581,6 +597,7 @@ export const DE_FACILITIES: DeFixtureSet = {
 	clinics: [...DE_NAMED_CLINICS, ...fillerClinics(100)],
 	thuringia: [...DE_NAMED_THURINGIA, ...fillerThuringia(60)],
 	brandenburg: [...DE_NAMED_BRANDENBURG, ...fillerBrandenburg(60)],
+	lists: DE_LISTS,
 	edition: 2024,
 };
 
@@ -950,13 +967,31 @@ export function writeDeFixtures(dir: string, set: DeFixtureSet = DE_FACILITIES) 
 	mkdirSync(dir, { recursive: true });
 	writeFileSync(join(dir, "krankenhausverzeichnis.xlsx"), directoryWorkbook(set));
 	writeFileSync(join(dir, "apotheke_th.zip"), thuringiaArchive(set.thuringia));
-	// Formatted as Biome formats JSON: a point's coordinates on one line.
-	const geojson = JSON.stringify(brandenburgCollection(set.brandenburg), null, "\t").replace(
-		/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g,
-		"[$1, $2]",
-	);
-	writeFileSync(join(dir, "apotheken_bb.json"), `${geojson}\n`);
+	// Formatted as Biome formats JSON: a point's coordinates on one line, a MultiPoint's too.
+	const json = (name: string, value: object) =>
+		writeFileSync(
+			join(dir, name),
+			`${JSON.stringify(value, null, "\t")
+				.replace(/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g, "[$1, $2]")
+				.replace(/\[\s+(\[-?[\d.]+, -?[\d.]+\])\s+\]/g, "[$1]")}\n`,
+		);
+	json("apotheken_bb.json", brandenburgCollection(set.brandenburg));
 	writeFileSync(join(dir, "gemeindeverzeichnis.xlsx"), municipalitiesWorkbook());
+	const { lists } = set;
+	json("apotheken_be.json", berlinPharmacyCollection(lists.berlinPharmacies));
+	json("heime_nw.json", nrwCollection(lists.nrw));
+	json(
+		"pflegeheime_be.json",
+		berlinCareCollection(lists.berlinHomes, "a_pflegeeinrichtungen_voll"),
+	);
+	json(
+		"hospize_be.json",
+		berlinCareCollection(lists.berlinHospices, "e_pflegeeinrichtungen_hospiz"),
+	);
+	writeFileSync(join(dir, "pflegefonds_bb.csv"), brandenburgCareCsv(lists.brandenburg));
+	json("pflegeheime_hh.json", hamburgCollection(lists.hamburg));
+	writeFileSync(join(dir, "altenheime_th.zip"), thuringiaHomesArchive(lists.thuringiaHomes));
+	writeFileSync(join(dir, "hospiz_th.zip"), thuringiaHospicesArchive(lists.thuringiaHospices));
 }
 
 if (import.meta.main) {
