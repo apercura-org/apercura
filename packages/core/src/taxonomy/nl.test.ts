@@ -20,6 +20,7 @@ import {
 	isNlListingSlug,
 	NL_HOSPITAL,
 	NL_KIND_SLUGS,
+	NL_OUT_OF_HOURS_POST,
 	NL_OUTPATIENT_CLINIC,
 	NL_PHARMACY,
 	NL_PROFESSIONS,
@@ -38,6 +39,8 @@ describe("the Dutch taxonomy", () => {
 		expect(nlListingSlugFor(NL_PHARMACY, null)).toBe("apotheek");
 		expect(nlListingSlugFor(NL_HOSPITAL)).toBe("ziekenhuis");
 		expect(nlListingSlugFor(NL_OUTPATIENT_CLINIC)).toBe("buitenpolikliniek");
+		expect(nlListingSlugFor(NL_OUT_OF_HOURS_POST)).toBe("huisartsenpost");
+		expect(nlKindSlugOf(NL_OUT_OF_HOURS_POST)).toBe("huisartsenspoedpost");
 		expect(nlListingSlugFor("XX")).toBeNull();
 	});
 

@@ -18,6 +18,7 @@ const PAGES = [
 const REGISTER =
 	"Register van gevestigde apothekers: Inspectie Gezondheidszorg en Jeugd (IGJ), CC0 1.0; bewerkt door Apercura";
 const HOSPITALS = "Bron: VZinfo.nl, RIVM";
+const POSTS = "Bron: VZinfo.nl, RIVM (gebaseerd op de Benchmark huisartsenspoedposten van InEen)";
 const PLACES = "Provincies en gemeenten: Bron: CBS, CC BY 4.0";
 
 for (const path of PAGES) {
@@ -76,6 +77,7 @@ test("the privacy notice and the data page credit every source word for word", a
 		await page.goto(path);
 		await expect(page.getByText(REGISTER, { exact: true }).first()).toBeVisible();
 		await expect(page.getByText(HOSPITALS, { exact: true }).first()).toBeVisible();
+		await expect(page.getByText(POSTS, { exact: true }).first()).toBeVisible();
 		await expect(page.getByText(PLACES, { exact: true }).first()).toBeVisible();
 	}
 });
@@ -94,6 +96,24 @@ test("the data page links the licence and the register, and says what is kept", 
 	);
 	await expect(page.getByText(/Caribisch Nederland/).first()).toBeVisible();
 	await expect(page.locator("#remove form")).toBeVisible();
+});
+
+test("the data page names RIVM's map of GP out-of-hours posts and quotes VZinfo.nl's terms", async ({
+	page,
+}) => {
+	await page.goto("/nl/gegevens");
+	await expect(page.getByText("Locaties huisartsenspoedposten 2025").first()).toBeVisible();
+	await expect(
+		page
+			.getByText(
+				/Informatie uit VZinfo\.nl is vrij te gebruiken mits duidelijk wordt verwezen naar deze site\./,
+			)
+			.first(),
+	).toBeVisible();
+	// Its terms link VZinfo.nl's own page, the hospitals' the workbook's.
+	await expect(page.locator('a[href="https://www.vzinfo.nl/over"]').first()).toBeVisible();
+	await expect(page.getByText(/Huisartsenposten, open in de avond/).first()).toBeVisible();
+	await expect(page.getByText(/huisartsenpost-voorbeeld-h9901/).first()).toBeVisible();
 });
 
 test("the accessibility statement is voluntary and links digitoegankelijk.nl", async ({ page }) => {

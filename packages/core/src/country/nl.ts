@@ -20,6 +20,12 @@ const CC_BY_4_URL = "https://creativecommons.org/licenses/by/4.0/deed.nl";
  */
 export const NL_HOSPITALS_AS_OF = "2026-03";
 
+/**
+ * The month RIVM's map of GP out-of-hours posts describes ("Peildatum december 2025"), printed
+ * beside the import date: the map is redrawn once a year.
+ */
+export const NL_OUT_OF_HOURS_AS_OF = "2025-12";
+
 /** The year of CBS's "Gebieden in Nederland" table the places come from (its municipalities). */
 export const NL_PLACES_YEAR = 2026;
 
@@ -71,7 +77,8 @@ const scheme = (id: NlIdScheme, name: string, issuer: string): IdentifierScheme 
  * The Netherlands, opened from the Health and Youth Care Inspectorate's register of established
  * pharmacists (IGJ, "Register van gevestigde apothekers", CC0 1.0, updated weekly) and RIVM's
  * list of hospital locations (VZinfo.nl, "Ziekenhuislocaties 2026", free to reuse with the credit
- * "Bron: VZinfo.nl, RIVM"), placed in CBS's provinces and municipalities ("Gebieden in Nederland",
+ * "Bron: VZinfo.nl, RIVM") and map of GP out-of-hours posts (VZinfo.nl, "Locaties
+ * huisartsenspoedposten 2025", on the same terms), placed in CBS's provinces and municipalities ("Gebieden in Nederland",
  * CC BY 4.0) and located at their address in the Key Register of Addresses and Buildings (BAG,
  * through PDOK's location server, CC0 1.0). Places only, never people: the register lists each
  * pharmacy once per pharmacist established there, with the pharmacist's name and BIG number,
@@ -114,6 +121,20 @@ export const netherlands: CountryAdapter = {
 			provides: ["practitioners", "activities"],
 		},
 		{
+			id: "nl-rivm-huisartsenposten",
+			name: "Locaties huisartsenspoedposten 2025",
+			publisher: "RIVM, VZinfo.nl",
+			url: "https://www.vzinfo.nl/eerstelijnszorg/regionaal/hap",
+			// VZinfo.nl's terms (https://www.vzinfo.nl/over): "Informatie uit VZinfo.nl is vrij te
+			// gebruiken mits duidelijk wordt verwezen naar deze site." The map credits "Gebaseerd op
+			// Benchmark huisartsenspoedposten 2024 (InEen, 2025); bewerkt door het RIVM".
+			licence: "Vrij te gebruiken met duidelijke verwijzing naar VZinfo.nl",
+			attribution:
+				"Bron: VZinfo.nl, RIVM (gebaseerd op de Benchmark huisartsenspoedposten van InEen)",
+			asOf: NL_OUT_OF_HOURS_AS_OF,
+			provides: ["practitioners", "activities"],
+		},
+		{
 			id: "nl-cbs-gebieden",
 			name: "Gebieden in Nederland 2026",
 			publisher: "Centraal Bureau voor de Statistiek (CBS)",
@@ -144,6 +165,7 @@ export const netherlands: CountryAdapter = {
 		),
 		scheme("NL-IGJ", "Pharmacy key", "Apercura, from the IGJ register's address and name"),
 		scheme("NL-RIVM", "Hospital location number (Locnr)", "RIVM (VZinfo.nl)"),
+		scheme("NL-HAP", "GP out-of-hours post number on RIVM's map", "RIVM (VZinfo.nl)"),
 	],
 	taxonomy: {
 		professions: NL_PROFESSIONS,

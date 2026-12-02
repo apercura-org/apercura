@@ -1059,6 +1059,17 @@ describe("the Netherlands' pages", () => {
 		]);
 		const hospital = openDataSourcesOf("NL", [{ source: "nl-rivm-ziekenhuizen", site: null }]);
 		expect(hospital[0]?.attribution).toBe("Bron: VZinfo.nl, RIVM");
+		// A GP out-of-hours post credits RIVM's map, and the benchmark it is based on.
+		const post = openDataSourcesOf("NL", [{ source: "nl-rivm-huisartsenposten", site: null }]);
+		expect(post.map((source) => source.name)).toEqual([
+			"Locaties huisartsenspoedposten 2025",
+			"Gebieden in Nederland 2026",
+			"Basisregistratie Adressen en Gebouwen (BAG), via PDOK Locatieserver",
+		]);
+		expect(post[0]?.attribution).toBe(
+			"Bron: VZinfo.nl, RIVM (gebaseerd op de Benchmark huisartsenspoedposten van InEen)",
+		);
+		expect(isMarketListingSlug("nl-NL", "huisartsenpost")).toBe(true);
 		expect(openDataSourcesOf("NL", [])).toEqual([]);
 	});
 });

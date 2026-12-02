@@ -1043,7 +1043,7 @@ describe("the Dutch texts", () => {
 			for (const slug of allNlTaxonomySlugs()) {
 				expect(labels.get(`taxonomy.profession.${slug}`), slug).toBeTruthy();
 			}
-			for (const slug of ["apotheek", "ziekenhuis", "buitenpolikliniek"]) {
+			for (const slug of ["apotheek", "ziekenhuis", "buitenpolikliniek", "huisartsenpost"]) {
 				expect(labels.get(`taxonomy.listing.${slug}`), slug).toBeTruthy();
 			}
 		}
@@ -1051,6 +1051,8 @@ describe("the Dutch texts", () => {
 		expect(dutch.get("taxonomy.listing.apotheek")).toBe("Apotheken");
 		expect(dutch.get("taxonomy.listing.ziekenhuis")).toBe("Ziekenhuizen");
 		expect(dutch.get("taxonomy.profession.polikliniek")).toBe("Buitenpolikliniek");
+		expect(dutch.get("taxonomy.listing.huisartsenpost")).toBe("Huisartsenposten");
+		expect(dutch.get("taxonomy.profession.huisartsenspoedpost")).toBe("Huisartsenpost");
 		expect(messagesFor("en").Search.markets.NL).toBe("Netherlands");
 		expect(messagesFor("fr").Search.markets.NL).toBe("Pays-Bas");
 	});
@@ -1077,6 +1079,11 @@ describe("the Dutch texts", () => {
 		expect(dutch.get("LegalNoticeNl.lead")).toMatch(/3:15d/);
 		expect(dutch.get("PrivacyNl.authorityLink")).toMatch(/Autoriteit Persoonsgegevens/);
 		expect(dutch.get("DataNl.licence.list.0")).toContain("Bron: VZinfo.nl, RIVM");
+		// RIVM's map of GP out-of-hours posts, on VZinfo.nl's terms, quoted word for word.
+		expect(dutch.get("DataNl.licence.list.1")).toContain(
+			"Informatie uit VZinfo.nl is vrij te gebruiken mits duidelijk wordt verwezen naar deze site.",
+		);
+		expect(english.get("DataNl.licence.list.1")).toContain("InEen");
 		// Places, never people: the pharmacists' BIG numbers are never read.
 		expect(dutch.get("PrivacyNl.sections.directory.body.1")).toMatch(/BIG/);
 		// The privacy notice never names a host, and keeps the data in the EEA.

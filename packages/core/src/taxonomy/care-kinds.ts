@@ -145,8 +145,13 @@ export const CARE_KINDS = {
 	},
 	hospice: { PL: "hospicja", GB: "hospices", DE: "hospize", IT: "hospice" },
 	// Care without an appointment for what cannot wait but is no emergency: the UK's urgent care
-	// centres, Norway's legevakter, Italy's guardia medica.
-	"urgent-care": { GB: "urgent-care-centres", NO: "legevakter", IT: "guardia-medica" },
+	// centres, Norway's legevakter, Italy's guardia medica, the Netherlands' huisartsenposten.
+	"urgent-care": {
+		GB: "urgent-care-centres",
+		NO: "legevakter",
+		IT: "guardia-medica",
+		NL: "huisartsenpost",
+	},
 	optometry: { GB: "opticians", LT: "optometrijos-kabinetai" },
 	// Outpatient specialist care where a market lists it as one kind (Lithuania's medical centres,
 	// Czechia's specialists whose field has no listing of its own, the Netherlands' outpatient

@@ -10,13 +10,16 @@
  *   outpatient pharmacies and hospital pharmacies, once per site, never per pharmacist;
  * - every hospital location of RIVM's list (VZinfo, "Ziekenhuislocaties"): general, academic and
  *   children's hospitals, and the outpatient clinics (buitenpoliklinieken) hospitals run away
- *   from their main sites.
+ *   from their main sites;
+ * - every GP out-of-hours post of RIVM's map (VZinfo, "Locaties huisartsenspoedposten"): where a
+ *   patient goes in the evening, at night and at weekends (huisartsenpost, HAP).
  *
  * Labels are not stored here: they live in the i18n catalogs under `taxonomy.*`, keyed by listing
  * slug. Listing slugs are Dutch, in the singular as Dutch directories write them (`apotheek`,
- * `ziekenhuis`): Germany's pharmacies are `apotheken`, so the plural would name two markets. A
- * kind's slug is the word RIVM's and IGJ's lists use for one site (`ziekenhuislocatie`), a key
- * only, never a listing. Slugs never collide with another market's (tested).
+ * `ziekenhuis`, `huisartsenpost`): Germany's pharmacies are `apotheken`, so the plural would
+ * name two markets. A kind's slug is the word RIVM's and IGJ's lists use for one site
+ * (`ziekenhuislocatie`, `huisartsenspoedpost`), a key only, never a listing. Slugs never collide
+ * with another market's (tested).
  */
 
 /** The pharmacies of the IGJ register (one per site). */
@@ -26,11 +29,15 @@ export const NL_HOSPITAL = "NL_HOSPITAL";
 /** The outpatient clinics a hospital runs away from its main sites (buitenpoliklinieken). */
 export const NL_OUTPATIENT_CLINIC = "NL_OUTPATIENT_CLINIC";
 
+/** The GP out-of-hours posts of RIVM's map (huisartsenposten, huisartsenspoedposten). */
+export const NL_OUT_OF_HOURS_POST = "NL_OUT_OF_HOURS_POST";
+
 /** Profession codes of the Dutch places of care and their listing. */
 export const NL_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: boolean }>> = {
 	[NL_HOSPITAL]: { slug: "ziekenhuis", enabled: true },
 	[NL_OUTPATIENT_CLINIC]: { slug: "buitenpolikliniek", enabled: true },
 	[NL_PHARMACY]: { slug: "apotheek", enabled: true },
+	[NL_OUT_OF_HOURS_POST]: { slug: "huisartsenpost", enabled: true },
 };
 
 export const NL_DEFAULT_PROFESSIONS = Object.keys(NL_PROFESSIONS);
@@ -40,6 +47,7 @@ export const NL_KIND_SLUGS: Readonly<Record<string, string>> = {
 	[NL_HOSPITAL]: "ziekenhuislocatie",
 	[NL_OUTPATIENT_CLINIC]: "polikliniek",
 	[NL_PHARMACY]: "apotheekvestiging",
+	[NL_OUT_OF_HOURS_POST]: "huisartsenspoedpost",
 };
 
 /** Listing slug of a Dutch place of care: its kind's (no specialty decides a listing). */

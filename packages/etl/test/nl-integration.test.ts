@@ -15,6 +15,7 @@ import {
 	NL_HOSPITALS,
 	NL_PHARMACIES,
 	NL_PHARMACIST,
+	NL_POSTS,
 	pharmaciesCsv,
 	writeNlFixtures,
 } from "../fixtures/generate-nl";
@@ -60,7 +61,8 @@ const runFrance = (dir: string) => runFr(buildFrOptions(offline(dir, {}), env())
 describe.skipIf(!url)("etl:nl on synthetic fixtures, next to France", () => {
 	const sql = postgres(url ?? "", { max: 1, onnotice: () => {} });
 	const base = nlDir();
-	const listed = NL_PHARMACIES.length + NL_HOSPITALS.length;
+	// One post is RIVM's hospital at its door (`9904`): it gets no page of its own.
+	const listed = NL_PHARMACIES.length + NL_HOSPITALS.length + NL_POSTS.length - 1;
 
 	const snapshot = async () => {
 		const [row] = await sql<{ people: number; indexable: number; hash: string }[]>`
@@ -81,10 +83,13 @@ describe.skipIf(!url)("etl:nl on synthetic fixtures, next to France", () => {
 				precision: string | null;
 				commune_label: string | null;
 				address_line: string | null;
+				postcode: string | null;
+				geo_source: string | null;
 			}[]
 		>`
 			SELECT p.slug, p.status, p.listing_slug, pl.code AS place_code,
-				pl.department_code, s.geo_precision AS precision, s.commune_label, s.address_line
+				pl.department_code, s.geo_precision AS precision, s.commune_label, s.address_line,
+				s.postcode, s.geo_source
 			FROM directory.practitioners p
 			LEFT JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
 			LEFT JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
@@ -140,6 +145,37 @@ describe.skipIf(!url)("etl:nl on synthetic fixtures, next to France", () => {
 		expect(await place("990000000099")).toBeUndefined();
 	});
 
+	it("gives every GP out-of-hours post a page at its point, but the one another list gives", async () => {
+		// Sneek is no municipality: the BAG puts the post's point in Súdwest-Fryslân, and names Sneek.
+		expect(await place("9902")).toMatchObject({
+			slug: "huisartsenpost-sneek-h9902",
+			status: "active",
+			listing_slug: "huisartsenpost",
+			place_code: "1900",
+			department_code: "21",
+			precision: "address",
+			geo_source: "rivm",
+			commune_label: "Sneek",
+			address_line: null,
+			postcode: null,
+		});
+		expect((await place("9903"))?.commune_label).toBe("'s-Gravenhage");
+		// No BAG address within a kilometre: placed by its town, at the municipality's centre.
+		expect(await place("9905")).toMatchObject({ place_code: "0935", precision: "city" });
+		// RIVM's hospital at its door: the hospital's page is the post's.
+		expect(await place("9904")).toBeUndefined();
+		const [listing] = await sql<{ pages: number }[]>`
+			SELECT count(*)::integer AS pages FROM directory.landing_pages
+			WHERE country = 'NL' AND listing_slug = 'huisartsenpost'
+		`;
+		expect(listing?.pages).toBeGreaterThan(0);
+		const [phones] = await sql<{ n: number }[]>`
+			SELECT count(*)::integer AS n FROM directory.sites
+			WHERE source = 'nl-rivm-huisartsenposten' AND phone IS NOT NULL
+		`;
+		expect(phones?.n).toBe(0);
+	});
+
 	// #275: a market's first import, of facilities only (no practitioner list), well under the
 	// coarse threshold: the home figures, directory index and hubs it fills are expired by the
 	// market's own tags, and no other market's.
@@ -175,6 +211,24 @@ describe.skipIf(!url)("etl:nl on synthetic fixtures, next to France", () => {
 		expect(outcome.status).toBe("succeeded");
 		expect(await snapshot()).toEqual(before);
 		expect((await runNetherlands(base)).status).toBe("skipped");
+	});
+
+	it("matches the posts against the stored places of the lists a run leaves out", async () => {
+		const before = await snapshot();
+		const sources = "huisartsenposten";
+		// The posts alone: the one at its municipality's centre is a fifth of the run's places, so
+		// the points breaker blocks the run until it is approved.
+		const blocked = await runNetherlands(base, { force: true, sources });
+		expect(blocked.status).toBe("blocked");
+		expect(blocked.guards.filter((check) => !check.ok).map((check) => check.name)).toEqual([
+			"nl.points",
+		]);
+		const outcome = await runNetherlands(base, { sources, approve: String(blocked.runId) });
+		expect(outcome.status).toBe("succeeded");
+		expect(outcome.stats.batch).toMatchObject({
+			matching: { matched: 1, ambiguous: 0, pairs: [{ post: "h9904", place: "z990201" }] },
+		});
+		expect(await snapshot()).toEqual(before);
 	});
 
 	it("removes a pharmacy after two runs without it", async () => {

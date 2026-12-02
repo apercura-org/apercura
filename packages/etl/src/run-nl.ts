@@ -1,8 +1,9 @@
 /**
  * `etl:nl`: weekly import of the Netherlands' places of care into the shared directory,
  * `country = 'NL'`, from the Health and Youth Care Inspectorate's register of established
- * pharmacists (IGJ, CC0 1.0, renamed every week: its document page is read for the CSV) and
- * RIVM's yearly list of hospital locations (VZinfo.nl, "Bron: VZinfo.nl, RIVM").
+ * pharmacists (IGJ, CC0 1.0, renamed every week: its document page is read for the CSV), RIVM's
+ * yearly list of hospital locations and its yearly map of GP out-of-hours posts (VZinfo.nl,
+ * "Bron: VZinfo.nl, RIVM").
  *
  * download each list (checksummed, retried) -> an unchanged set of files ends the run (exit 0, a
  * cheap no-op) -> guards per list (quarantine, line and row floors, changes since the last
@@ -17,7 +18,7 @@
  * other markets. The pharmacists' names and BIG numbers in the register are never read
  * (`sources/nl/apotheken.ts`).
  */
-import { access, mkdtemp, readFile, rm } from "node:fs/promises";
+import { access, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { NL_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
@@ -51,12 +52,14 @@ import {
 	mergeNlActivities,
 	mergeNlPractitioners,
 	mergeNlSites,
+	type NlKnownPlace,
 	stageNl,
 } from "./merge-nl";
 import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
 import { parsePharmacies, registerCsvUrl } from "./sources/nl/apotheken";
+import { fetchOutOfHoursPosts, parseOutOfHoursPosts } from "./sources/nl/huisartsenposten";
 import {
 	fixtureLookup,
 	locateAddresses,
@@ -103,7 +106,9 @@ async function parse(
 	source: NlSourceId,
 	data: Buffer,
 ): Promise<ParseResult & { asOf?: string | null }> {
-	return source === "apotheken" ? parsePharmacies(data) : parseHospitals(data);
+	if (source === "apotheken") return parsePharmacies(data);
+	if (source === "huisartsenposten") return parseOutOfHoursPosts(data);
+	return parseHospitals(data);
 }
 
 export async function runNl(options: NlOptions, log: Logger = console.log): Promise<NlRunOutcome> {
@@ -134,6 +139,36 @@ async function apothekenUrl(options: NlOptions): Promise<string> {
 	const url = registerCsvUrl(await response.text(), options.apothekenPageUrl);
 	if (!url) throw new Error("the register's page links to no CSV file");
 	return url;
+}
+
+/**
+ * RIVM's map of the posts: its configuration, table and points, kept as one file at `path` and
+ * checksummed as one. The file's URL is the configuration's.
+ */
+async function downloadPosts(configUrl: string, path: string): Promise<SourceFile> {
+	const posts = await fetchOutOfHoursPosts(configUrl);
+	await writeFile(path, `${JSON.stringify(posts)}\n`);
+	const file = await inspectLocalFile("huisartsenposten", path, false);
+	return { ...file, url: configUrl, resolvedUrl: configUrl, lastModified: null };
+}
+
+/**
+ * The stored Dutch places of the other lists, with their point where it is an address's or a
+ * postcode's: the posts are matched against them.
+ */
+async function knownNlPlaces(sql: Sql): Promise<NlKnownPlace[]> {
+	return sql<NlKnownPlace[]>`
+		SELECT DISTINCT ON (p.id) p.id_scheme AS "idScheme", p.national_id AS "nationalId",
+			p.last_name AS name, s.place_id AS "placeId",
+			CASE WHEN s.geo_precision IN ('address', 'street') THEN ST_X(s.location::geometry) END AS longitude,
+			CASE WHEN s.geo_precision IN ('address', 'street') THEN ST_Y(s.location::geometry) END AS latitude
+		FROM directory.practitioners p
+		JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+		JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+		WHERE p.country = 'NL' AND p.status = 'active' AND p.id_scheme <> 'NL-HAP'
+			AND s.place_id IS NOT NULL
+		ORDER BY p.id, a.id
+	`;
 }
 
 /** How addresses are located: a fixture's answers, the live location server, or not at all. */
@@ -168,7 +203,7 @@ async function runLocked(
 	if (!run) throw new Error("Could not create the etl_runs row");
 	const runId = run.id;
 	log(
-		`Run ${runId}: the Netherlands, IGJ's pharmacies and RIVM's hospital locations (${options.sources.join(", ")})${options.dryRun ? " (dry run)" : ""}`,
+		`Run ${runId}: the Netherlands, IGJ's pharmacies, RIVM's hospital locations and GP out-of-hours posts (${options.sources.join(", ")})${options.dryRun ? " (dry run)" : ""}`,
 	);
 
 	const timer = new StepTimer(log);
@@ -219,14 +254,17 @@ async function runLocked(
 			const fetched: SourceFile[] = [];
 			for (const key of options.sources) {
 				try {
+					const path = join(workDir ?? tmpdir(), NL_FILES[key]);
 					const file = options.sourceDir
 						? await inspectLocalFile(key, join(options.sourceDir, NL_FILES[key]), false)
-						: await downloadFile({
-								key,
-								url: key === "apotheken" ? await apothekenUrl(options) : options.ziekenhuizenUrl,
-								path: join(workDir ?? tmpdir(), NL_FILES[key]),
-								text: false,
-							});
+						: key === "huisartsenposten"
+							? await downloadPosts(options.huisartsenpostenUrl, path)
+							: await downloadFile({
+									key,
+									url: key === "apotheken" ? await apothekenUrl(options) : options.ziekenhuizenUrl,
+									path,
+									text: false,
+								});
 					if (file.bytes < FILE_BYTES.min || file.bytes > FILE_BYTES.max) {
 						throw new Error(`${file.bytes} bytes, outside ${FILE_BYTES.min}–${FILE_BYTES.max}`);
 					}
@@ -382,15 +420,24 @@ async function runLocked(
 		const placeIndex = await loadNlPlaceIndex(sql);
 		const loaded = results.map((result) => result.source);
 		const siteSources = loaded.map((source) => NL_SOURCES[source].siteSource);
-		const batch = buildNlBatch(results, located.locations, placeIndex);
+		// The posts are matched to the places the other lists give: this run's rows, and the stored
+		// places of a list the run leaves out.
+		const known = loaded.includes("huisartsenposten") ? await knownNlPlaces(sql) : [];
+		const batch = buildNlBatch(results, located.locations, placeIndex, known);
 		stats.batch = {
 			facilities: batch.people.length,
 			sites: batch.sites.length,
 			placement: batch.placement,
+			matching: batch.matching,
 		};
 		log(
-			`placed: ${batch.placement.byAddress} by their BAG address, ${batch.placement.byTown} by their town, ${batch.placement.unplaced} left out; ${batch.placement.atAddress} at their address, ${batch.placement.atPostcode} at their postcode, ${batch.placement.centre} at their municipality's centre`,
+			`placed: ${batch.placement.byAddress} by their BAG address, ${batch.placement.byTown} by their town, ${batch.placement.unplaced} left out; ${batch.placement.atAddress} at their address, ${batch.placement.atPostcode} at their postcode, ${batch.placement.atListPoint} at their list's point, ${batch.placement.centre} at their municipality's centre`,
 		);
+		if (loaded.includes("huisartsenposten")) {
+			log(
+				`posts: ${JSON.stringify(batch.placement.bySource.huisartsenposten)}, ${batch.matching.matched} matched to another list's place, ${batch.matching.ambiguous} ambiguous`,
+			);
+		}
 
 		// 5. Merge, in one transaction.
 		const ctx = {

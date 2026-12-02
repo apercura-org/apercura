@@ -1934,6 +1934,13 @@ export const DEFAULT_NL_APOTHEKEN_PAGE_URL =
 export const DEFAULT_NL_ZIEKENHUIZEN_URL =
 	"https://www.vzinfo.nl/sites/default/files/2026-11/Ziekenhuis_locaties_rivm_2026.xlsx";
 
+/**
+ * RIVM's yearly map of the GP out-of-hours posts on VZinfo.nl: its configuration, which names its
+ * table and points (`ETL_NL_HUISARTSENPOSTEN_URL`; the next edition's map is `…-2026`).
+ */
+export const DEFAULT_NL_HUISARTSENPOSTEN_URL =
+	"https://cstm.rivm.nl/vzinfo/custom-vzinfo-data/maps/maps/locaties-huisartsenposten-2025/config.json";
+
 export type NlOptions = {
 	databaseUrl: string;
 	dryRun: boolean;
@@ -1946,6 +1953,8 @@ export type NlOptions = {
 	apothekenUrl: string | null;
 	apothekenPageUrl: string;
 	ziekenhuizenUrl: string;
+	/** RIVM's map of the GP out-of-hours posts: its configuration (`ETL_NL_HUISARTSENPOSTEN_URL`). */
+	huisartsenpostenUrl: string;
 	/** PDOK's location server (`ETL_NL_PDOK_URL`): addresses, and the municipalities' centres. */
 	pdokUrl: string;
 	/** CBS's table of the year's areas (`ETL_NL_PLACES_TABLE`), read when the Netherlands has no places yet. */
@@ -1955,7 +1964,10 @@ export type NlOptions = {
 	revalidateSecret: string | null;
 };
 
-/** Parses a comma-separated list of Dutch sources (`apotheken,ziekenhuizen`); throws on unknown ones. */
+/**
+ * Parses a comma-separated list of Dutch sources (`apotheken,ziekenhuizen,huisartsenposten`);
+ * throws on unknown ones.
+ */
 export function parseNlSources(value: string | null | undefined): NlSourceId[] {
 	if (!value) return [...NL_SOURCE_IDS];
 	const sources = value
@@ -1997,6 +2009,7 @@ export function buildNlOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		apothekenUrl: env.ETL_NL_APOTHEKEN_URL || null,
 		apothekenPageUrl: env.ETL_NL_APOTHEKEN_PAGE_URL || DEFAULT_NL_APOTHEKEN_PAGE_URL,
 		ziekenhuizenUrl: env.ETL_NL_ZIEKENHUIZEN_URL || DEFAULT_NL_ZIEKENHUIZEN_URL,
+		huisartsenpostenUrl: env.ETL_NL_HUISARTSENPOSTEN_URL || DEFAULT_NL_HUISARTSENPOSTEN_URL,
 		pdokUrl: places.pdok,
 		placesTable: places.table,
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,

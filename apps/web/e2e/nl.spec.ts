@@ -6,9 +6,10 @@ import { sitemapOf } from "./sitemap-chunks";
  * The Dutch market (/nl) against the SYNTHETIC database seeded from packages/etl/fixtures/nl
  * (`bun run etl:places --country nl --source-dir packages/etl/fixtures/nl`, then `bun run etl:nl
  * --source-dir packages/etl/fixtures/nl --offline`): fictitious pharmacies of the IGJ register and
- * hospital locations of RIVM's list, placed in CBS's provinces and municipalities and located at
- * the location server's answers of the fixture, never real data. A pharmacy's key is its KvK
- * establishment number and a hospital location's RIVM's number, so the slugs below are stable.
+ * hospital locations of RIVM's list and GP out-of-hours posts of RIVM's map, placed in CBS's
+ * provinces and municipalities and located at the location server's answers of the fixture, never
+ * real data. A pharmacy's key is its KvK establishment number, a hospital location's and a post's
+ * RIVM's number, so the slugs below are stable.
  */
 
 const PHARMACY = "/nl/zorglocatie/voorbeeldapotheek-centrum-a990000000001";
@@ -17,6 +18,9 @@ const NEW_ADDRESS_PHARMACY = "/nl/zorglocatie/apotheek-nieuwbouw-proef-a99000000
 const HOSPITAL = "/nl/zorglocatie/voorbeeld-ziekenhuis-utrecht-z990101";
 const AMSTERDAM_PHARMACIES = "/nl/apotheek/noord-holland/amsterdam";
 const GOES_CLINICS = "/nl/buitenpolikliniek/zeeland/goes";
+/** A GP out-of-hours post of RIVM's map, in Sneek (a town of Súdwest-Fryslân). */
+const POST = "/nl/zorglocatie/huisartsenpost-sneek-h9902";
+const SNEEK_POSTS = "/nl/huisartsenpost/fryslan/sudwest-fryslan";
 
 test.use({ locale: "nl-NL" });
 
@@ -28,6 +32,9 @@ const PAGES = [
 	"/nl/ziekenhuis",
 	"/nl/ziekenhuis/utrecht/utrecht",
 	GOES_CLINICS,
+	"/nl/huisartsenpost",
+	SNEEK_POSTS,
+	POST,
 	PHARMACY,
 	HELLEVOETSLUIS_PHARMACY,
 	HOSPITAL,
@@ -58,6 +65,7 @@ const graphOf = async (page: Page) =>
 const REGISTER =
 	"Register van gevestigde apothekers: Inspectie Gezondheidszorg en Jeugd (IGJ), CC0 1.0; bewerkt door Apercura";
 const HOSPITALS = "Bron: VZinfo.nl, RIVM";
+const POSTS = "Bron: VZinfo.nl, RIVM (gebaseerd op de Benchmark huisartsenspoedposten van InEen)";
 const PLACES = "Provincies en gemeenten: Bron: CBS, CC BY 4.0";
 const ADDRESSES = "Adressen en ligging: BAG, Kadaster, via PDOK Locatieserver, CC0 1.0";
 
@@ -151,6 +159,34 @@ test("a hospital location reads as a hospital, with RIVM's number and credit", a
 	).toBeVisible();
 });
 
+test("a GP out-of-hours post reads as a post, in the town the BAG gives, with RIVM's credit", async ({
+	page,
+	request,
+}) => {
+	await page.goto(POST);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Huisartsenpost Sneek/);
+	await expect(page.getByText("Huisartsenpost", { exact: true }).first()).toBeVisible();
+	// The map gives a point and no address: the page prints the BAG's town, never a street.
+	await expect(page.getByText("Sneek", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText(POSTS).first()).toBeVisible();
+	await expect(page.getByText(PLACES).first()).toBeVisible();
+	// No phone: the map has none, and the page promises none (#314).
+	await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+	expect(await robotsOf(page)).toBe("index, follow");
+	const data = await graphOf(page);
+	const post = data.find((item) => item["@type"] === "MedicalClinic");
+	expect(post?.name).toBe("Huisartsenpost Sneek");
+	expect(post?.telephone).toBeUndefined();
+	expect(post?.address).toMatchObject({ addressLocality: "Sneek" });
+	// Listed in Súdwest-Fryslân, the municipality the BAG puts its point in.
+	await page.goto(SNEEK_POSTS);
+	await expect(page.getByRole("link", { name: /Huisartsenpost Sneek/ }).first()).toBeVisible();
+	// The post named as a hospital of RIVM's list, at its door, is that hospital: no page.
+	expect(
+		(await request.get("/nl/zorglocatie/proef-medisch-centrum-amsterdam-h9904")).status(),
+	).toBe(404);
+});
+
 test("the Caribbean Netherlands' pharmacies are not part of the market", async ({ request }) => {
 	expect((await request.get("/nl/zorglocatie/botika-voorbeeld-a990000000099")).status()).toBe(404);
 	// A key without its kind's letter never reaches the database.
@@ -176,6 +212,10 @@ test("a search for a Dutch place and kind lands on its listing", async ({ reques
 		["/nl/zoeken?quoi=apotheek&ou=1012%20AB", AMSTERDAM_PHARMACIES],
 		// From another market, in that market's words.
 		["/fr/recherche?quoi=pharmacie&ou=Amsterdam", AMSTERDAM_PHARMACIES],
+		// The GP out-of-hours posts, by their everyday names, in a town that is no municipality.
+		["/nl/zoeken?quoi=huisartsenpost&ou=Sneek", SNEEK_POSTS],
+		["/nl/zoeken?quoi=HAP&ou=Sneek", SNEEK_POSTS],
+		["/nl/zoeken?quoi=dokterswacht&ou=Sneek", SNEEK_POSTS],
 	] as const) {
 		const response = await request.get(from, { maxRedirects: 0 });
 		expect(response.status(), from).toBe(307);

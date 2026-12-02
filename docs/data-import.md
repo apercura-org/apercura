@@ -6006,7 +6006,8 @@ bun run etl:place-names --country nl     # after the places: GeoNames' localitie
 bun run etl:nl --approve=<run_id> --source-dir <dir>   # accept a blocked run, on the files it kept
 ```
 
-A Dutch page is a **pharmacy site or a hospital location, never a person**: the
+A Dutch page is a **pharmacy site, a hospital location or a GP out-of-hours post,
+never a person**: the
 register lists each pharmacy once per pharmacist established there, with the
 pharmacist's name and BIG number, and only the pharmacy's columns are read. The
 BIG register stays the route for checking who claims a page
@@ -6018,18 +6019,39 @@ Verified on 30 November 2026. Every credit is printed on every Dutch page and on
 the data sources page (`/nl/gegevens`), and kept in `netherlands.registries`
 (`packages/core/src/country/nl.ts`).
 
-| File                      | Distribution                                                                                                                              | Terms and credit                                                                                                                                     | Format, rows (30 November 2026)                        |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `apothekersregister.csv`  | [Register van gevestigde apothekers](https://www.igj.nl/documenten/2017/08/17/register-van-gevestigde-apothekers), its CSV renamed weekly | CC0 1.0 (igj.nl: "Tenzij anders vermeld … CC0"). Credited `Register van gevestigde apothekers: Inspectie Gezondheidszorg en Jeugd (IGJ), CC0 1.0; …` | CSV (`;`, UTF-8 with BOM, CRLF), 2,200 lines, 220 kB   |
-| `ziekenhuislocaties.xlsx` | [Ziekenhuislocaties 2026](https://www.vzinfo.nl/documenten/ziekenhuislocaties-2026) (RIVM, VZinfo.nl)                                     | "Informatie uit VZinfo.nl is vrij te gebruiken mits duidelijk wordt verwezen naar VZinfo.nl." Credited `Bron: VZinfo.nl, RIVM`                       | XLSX, 248 locations, 36 kB, reference month March 2026 |
-| `cbs-gebieden.json`       | CBS StatLine, [Gebieden in Nederland 2026](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86247NED/table) (OData `86247NED`)           | CC BY 4.0, `Bron: CBS`                                                                                                                               | JSON, 342 municipalities                               |
-| `pdok-gemeenten.json`     | PDOK Locatieserver, `type:gemeente` (four pages of 100)                                                                                   | CC0 1.0 (BAG, Kadaster)                                                                                                                              | JSON, 342 municipal centres                            |
-| `pdok.json` (offline)     | PDOK Locatieserver, `free` search per address (`type:adres`, else `type:postcode`)                                                        | CC0 1.0 (BAG, Kadaster)                                                                                                                              | One request per new address; cached                    |
+| File                      | Distribution                                                                                                                                     | Terms and credit                                                                                                                                                                                                                         | Format, rows (30 November 2026)                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `apothekersregister.csv`  | [Register van gevestigde apothekers](https://www.igj.nl/documenten/2017/08/17/register-van-gevestigde-apothekers), its CSV renamed weekly        | CC0 1.0 (igj.nl: "Tenzij anders vermeld … CC0"). Credited `Register van gevestigde apothekers: Inspectie Gezondheidszorg en Jeugd (IGJ), CC0 1.0; …`                                                                                     | CSV (`;`, UTF-8 with BOM, CRLF), 2,200 lines, 220 kB                                  |
+| `ziekenhuislocaties.xlsx` | [Ziekenhuislocaties 2026](https://www.vzinfo.nl/documenten/ziekenhuislocaties-2026) (RIVM, VZinfo.nl)                                            | "Informatie uit VZinfo.nl is vrij te gebruiken mits duidelijk wordt verwezen naar VZinfo.nl." Credited `Bron: VZinfo.nl, RIVM`                                                                                                           | XLSX, 248 locations, 36 kB, reference month March 2026                                |
+| `huisartsenposten.json`   | [Locaties huisartsenspoedposten 2025](https://www.vzinfo.nl/eerstelijnszorg/regionaal/hap) (RIVM, VZinfo.nl): the map's config, table and points | [vzinfo.nl/over](https://www.vzinfo.nl/over): "Informatie uit VZinfo.nl is vrij te gebruiken mits duidelijk wordt verwezen naar deze site." Credited `Bron: VZinfo.nl, RIVM (gebaseerd op de Benchmark huisartsenspoedposten van InEen)` | JSON (a CSV and a GeoJSON in RD New), 103 posts, 24 kB, reference month December 2025 |
+| `cbs-gebieden.json`       | CBS StatLine, [Gebieden in Nederland 2026](https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86247NED/table) (OData `86247NED`)                  | CC BY 4.0, `Bron: CBS`                                                                                                                                                                                                                   | JSON, 342 municipalities                                                              |
+| `pdok-gemeenten.json`     | PDOK Locatieserver, `type:gemeente` (four pages of 100)                                                                                          | CC0 1.0 (BAG, Kadaster)                                                                                                                                                                                                                  | JSON, 342 municipal centres                                                           |
+| `pdok.json` (offline)     | PDOK Locatieserver, `free` search per address (`type:adres`, else `type:postcode`); `reverse` search per post's point (`type=adres`)             | CC0 1.0 (BAG, Kadaster)                                                                                                                                                                                                                  | One request per new address or point; cached                                          |
 
 The register's CSV is renamed every week (`apothekersregister20261126.csv`): each
 run reads the document page for its link, unless `ETL_NL_APOTHEKEN_URL` names the
 file. RIVM's workbook gets a new address each year
 (`ETL_NL_ZIEKENHUIZEN_URL`; the default is the 2026 edition).
+
+RIVM's map of the posts (verified on 2 December 2026) is drawn on VZinfo.nl from
+three files under `https://cstm.rivm.nl/vzinfo/custom-vzinfo-data/maps/`: the
+map's configuration (`maps/locaties-huisartsenposten-2025/config.json`: its title,
+its reference month, "Peildatum december 2025", and the names of the two other
+files), its table (`klik_hap_2025.csv`, the CSV the map offers for download: id,
+`Naam`, the cooperation with a hospital, `Plaats`) and its points
+(`locationfiles/hap103_2024.json`, a GeoJSON in the Dutch national grid, EPSG:28992,
+by the same id). `etl:nl` reads the configuration
+(`ETL_NL_HUISARTSENPOSTEN_URL`; the next edition's map will be `…-2026`), then the
+two files it names, and keeps the three as one JSON file, checksummed as one. The
+map credits "Gebaseerd op Benchmark huisartsenspoedposten 2024 (InEen, 2025);
+bewerkt door het RIVM"; its terms are VZinfo.nl's, quoted above. The 2024 and
+2025 tables share their 103 ids. RIVM's page counts 101 posts: the three sites of
+the Zuidwest-Drenthe and Noordwest-Overijssel cooperative (DZDNO) are one post in
+its count and three rows of the map, three pages here. Rejected, because their
+terms are not open or they hold no list: InEen's and the cooperatives' own
+websites, Zorgkaart Nederland and other private directories; CBS's microdata
+copy of RIVM's addresses ("Adresgegevens en xy-coördinaten van huisartsenposten",
+access through CBS's microdata procedure only).
 
 ### Kinds and fields
 
@@ -6044,8 +6066,17 @@ file. RIVM's workbook gets a new address each year
   "Buitenpolikliniek". Read: `Locnr`, `Naam`, `Straat`, `Nummer`, `Postcode`,
   `Plaats`, `Type`; the explanation sheet's "Peildatum" is the list's reference
   month (`stats.sources.ziekenhuizen.asOf`). Not printed: the organisation's name.
-- Listing slugs are singular (`apotheek`, `ziekenhuis`, `buitenpolikliniek`):
-  Germany's pharmacies are `apotheken`.
+- GP out-of-hours posts (`huisartsenpost`, `NL_OUT_OF_HOURS_POST`, the cross-market
+  `urgent-care` kind): every row of RIVM's map. Read: `id`, `Naam`, `Plaats` and
+  the point. Not read: the cooperation with a hospital and the opening hours
+  ("HAP alle ANW-uren plus SEH 24/7"), which describe the post for RIVM's
+  reachability analysis, not hours a patient can rely on. A name that names no
+  post (a bare town, `Nijmegen`; a hospital's site, `Locatie Leyweg`; `CHPA`) is
+  printed `Huisartsenpost Nijmegen`, `Huisartsenpost Leyweg`, `Huisartsenpost CHPA`;
+  `Ij` is printed `IJ` (`Oude IJssel`). The map gives no address, postcode or
+  telephone number: a post's page has none, and no phone is promised (#314).
+- Listing slugs are singular (`apotheek`, `ziekenhuis`, `buitenpolikliniek`,
+  `huisartsenpost`): Germany's pharmacies are `apotheken`.
 
 ### Identifiers
 
@@ -6056,6 +6087,8 @@ file. RIVM's workbook gets a new address each year
   and name (`-x3fa9c01b2e`): a renamed or moved one gets a new page.
 - `NL-RIVM`: a hospital location's number in RIVM's database (`Locnr`, six
   digits, `-z101804`).
+- `NL-HAP`: a GP out-of-hours post's id on RIVM's map (one to four digits,
+  `-h67`), the same from one edition to the next.
 
 ### Places and precision
 
@@ -6077,6 +6110,26 @@ Answers are cached in `directory.geocode_cache` (provider `pdok`, keys
 `nl:1431LA:1`); an address found nowhere is asked again after 30 days. A place the
 BAG does not know is placed by the municipality its town names, else left out.
 
+A post, which RIVM's map gives a point and no address, is asked the other way
+round: its RD point is converted to WGS84 (`rdToWgs84`, the approximation of
+Schreutelkamp and Strang van Hees, within 1.3 m of PDOK's own conversion over the
+103 posts), and the location server's `reverse` search gives the nearest BAG
+address (key `nl:pt:5.12345,52.12345`). Within a kilometre (the farthest post is
+383 m from its nearest address, inside a hospital campus), that address's
+municipality places the page and its town is printed (`Geleen`, `Zaandam`,
+`Beugen`); its street and postcode are not, since the nearest door is not the
+post's. The page's point is RIVM's (`address` precision, `geo_source = 'rivm'`).
+Beyond a kilometre, or without an answer, the post is placed by the municipality
+its town names, at the municipality's centre.
+
+A post is then matched to the places of the other lists (`matchNlPosts`): the same
+name once case, accents and punctuation are set aside (the page's name or the one
+RIVM writes), in the same municipality, within 250 m of the post's point (the other
+place at its address or postcode, never at a municipality's centre). The places
+compared are the run's other rows, then the stored places of a list the run
+leaves out. One such place: the post gets no page of its own (`stats.batch.matching.pairs`);
+several: neither page nor match (ambiguous).
+
 The page prints the town the BAG gives, not the municipality: migration
 `0042_nl_market` adds `sites.commune_label` to the Dutch pages' read model as
 `locality` (as `0033` and `0041` do for Slovenia's post offices and Croatia's settlements), so `Voorbeeldsingel 3,
@@ -6090,19 +6143,20 @@ a point per postcode is coarser than the BAG's per address.
 ### Guards
 
 Quarantine within 2% (never approvable), at least 100 lines and pharmacies and 5
-hospital locations (never approvable), and at most 10% (pharmacies) or 20%
-(hospitals) more or fewer rows than the last successful run that read the list
-(approvable). Then 98% of the places of care placed in their municipality and
-90% at their address or postcode (approvable), and the circuit breakers on the
-Netherlands' own pages as everywhere. A pharmacy missing from two registers in a
-row is removed, a hospital location from one edition.
+hospital locations or posts (never approvable), and at most 10% (pharmacies) or
+20% (hospitals, posts) more or fewer rows than the last successful run that read
+the list (approvable). Then 98% of the places of care placed in their municipality
+and 90% at their address, postcode or list's point (approvable), and the circuit
+breakers on the Netherlands' own pages as everywhere. A pharmacy missing from two
+registers in a row is removed, a hospital location or a post from one edition.
 
 ### Schedule and monitoring
 
 The scheduler runs `etl:nl` every Sunday at 05:30 UTC (`docker/crontab`);
 `ETL_NL_SCHEDULE_ARGS` adds flags. Exit codes as for Cyprus. An unchanged pair of
 files is skipped. Environment: `ETL_NL_SOURCES`, `ETL_NL_APOTHEKEN_URL`,
-`ETL_NL_APOTHEKEN_PAGE_URL`, `ETL_NL_ZIEKENHUIZEN_URL`, `ETL_NL_PDOK_URL`,
+`ETL_NL_APOTHEKEN_PAGE_URL`, `ETL_NL_ZIEKENHUIZEN_URL`,
+`ETL_NL_HUISARTSENPOSTEN_URL`, `ETL_NL_PDOK_URL`,
 `ETL_NL_PLACES_TABLE` (CBS's table of the year, `86247NED` for 2026) and
 `ETL_NL_SOURCE_DIR` (like `--source-dir`).
 
@@ -6118,6 +6172,19 @@ municipality's centre. 560 listing pages, 264 indexable. 47 seconds, most of it
 the location server; a second run reads every address from the cache.
 `etl:place-names --country nl` then gave 3,445 other names to 2,102 localities.
 
+### Measured run with the posts (files of 2 December 2026, #335)
+
+An import of the day's register and hospital list (2,212 pages), then a dry run
+of the three lists: RIVM's map gave 103 posts, none quarantined, all 103 placed in
+their municipality by the BAG address nearest their point (100%), all at RIVM's
+point, 0 matched to a pharmacy or hospital and 0 ambiguous. +103 pages, all
+indexable; 0 of the 2,212 pages changed and none unpublished; 667 listing pages,
+278 indexable (before: 560 and 264). No breaker trips: release task
+`335-nl-huisartsenposten` (`etl:nl --force`, `markets: ["NL"]`) has no `approve`
+bound. The printed town is the BAG's where it differs from RIVM's: `Geleen`
+(Sittard-Geleen), `Zaandam` (Zaanstad), `Alphen aan den Rijn`, `Capelle aan den
+IJssel`.
+
 ### Local development
 
 ```sh
@@ -6131,7 +6198,9 @@ The fixtures (`packages/etl/fixtures/nl`) are synthetic: made-up pharmacies in t
 register's exact CSV form (`Voorbeeldapotheek Centrum`, establishment numbers from
 `990000000001`, every row naming the made-up pharmacist `T. van Testpersoon`, BIG
 `99999999901`, which no page may show), a Caribbean row and a blank row, five
-made-up hospital locations in RIVM's workbook form, the location server's answers
+made-up hospital locations in RIVM's workbook form, five made-up posts of RIVM's
+map (one named as a fixture hospital at its door, matched; one a kilometre from any
+address, placed by its town), the location server's answers
 for their addresses (one address missing, located at its postcode), and the real
 municipalities' codes and names with rounded populations and centres.
 

@@ -2176,6 +2176,14 @@ website only`. Places: the Address Register of VĮ Registrų centras, CC BY 4.0 
   outpatient clinic; CBS's municipalities (CC BY 4.0 [NL8]) and the BAG through PDOK (CC0 1.0
   [NL9]) place and locate them. Under `/nl` in Dutch (`nl-NL`). The BIG register stays the route
   for verifying who claims a page (`docs/data-requests/nl-big-register.md`).
+- **GP out-of-hours posts (#335, 2026-12-02).** RIVM's map of the huisartsenposten (VZinfo.nl,
+  "Locaties huisartsenspoedposten 2025", based on InEen's benchmark, on VZinfo.nl's terms:
+  "Informatie uit VZinfo.nl is vrij te gebruiken mits duidelijk wordt verwezen naar deze site."
+  [NL10]) gives 103 posts, each a page of its own (`/nl/huisartsenpost`, the cross-market
+  `urgent-care` kind). The map gives a point in the Dutch national grid and no address: the BAG
+  address nearest the point places the post and names its town (all 103 within 383 m). A post is
+  matched to another list's place of the same name, municipality and point (within 250 m); none
+  was on 2 December 2026.
 
 ### Norway (NO)
 
@@ -2604,7 +2612,7 @@ first. Ireland, planned as `/ie-en`, opened under `/ie`, and Malta, planned as `
 | 13  | Estonia        | `/ee`                     | Open: providers and pharmacies                            | Opened 2026-11-27 (#165): the Health Board's providers under CC BY-NC-SA 3.0 (1,518) and Ravimiamet's pharmacies (469), EHAK places, ADS points; Estonian interface; licence numbers on every page; no health worker                                                            |
 | 14  | Slovenia       | `/si`                     | Open: directory (personal doctors)                        | Opened 2026-11-27 (#167): ZZZS lists of personal doctors under CC BY 4.0 (2,881 doctors and dentists, with whether each takes new patients), GURS places; Slovenian interface; booking off                                                                                      |
 | 15  | Latvia         | `/lv`                     | Open: partial directory (GP practices, pharmacies)        | Opened 2026-11-27 (#166): NVD GP practices with the Ministry of the Interior's addresses (293, naming their GPs), hospitals (66) and the State Agency of Medicines' pharmacies (814), all CC0; VZD places; Latvian; booking off                                                 |
-| 16  | Netherlands    | `/nl`                     | Open: pharmacies, hospital locations                      | Opened 2026-11-30 (#246): the IGJ's register of established pharmacists under CC0 1.0 (1,964 pharmacy sites, never a pharmacist) and RIVM's hospital locations (248), CBS places, BAG addresses through PDOK; Dutch interface; BIG register still lookup-only; booking off      |
+| 16  | Netherlands    | `/nl`                     | Open: pharmacies, hospital locations, GP posts            | Opened 2026-11-30 (#246): the IGJ's register of established pharmacists under CC0 1.0 (1,964 pharmacy sites, never a pharmacist) and RIVM's hospital locations (248), CBS places, BAG addresses through PDOK; Dutch interface; BIG register still lookup-only; booking off      |
 | 17  | Portugal       | `/pt`                     | Claimed pages                                             | Registers public by law (Lei 2/2013) but no licence; Doctoralia                                                                                                                                                                                                                 |
 | 18  | Croatia        | `/hr`                     | Open: directory (doctors and institutions)                | Opened 2026-11-30 (#245): HZZO's lists of contracted GPs, paediatricians, gynaecologists and dentists, then (#250) of outpatient specialists, home nursing and labs, under HZZO's Otvorena dozvola, GeoNames places; Croatian interface; booking off                            |
 | 19  | Cyprus         | `/cy`                     | Open: pharmacies, state hospitals, health centres         | Opened 2026-11-27 (#174): the Ministry of Health's lists on data.gov.cy under CC BY 4.0 (699: pharmacies, state hospitals and health centres), CYSTAT's census places; Greek interface; doctors' register unlicensed                                                            |
@@ -2855,6 +2863,7 @@ Market study (#82), labelled by country, all checked on 2026-11-25:
 - NL7. VZinfo.nl, Ziekenhuislocaties 2026 (RIVM; the workbook's "Toelichting" sheet states its terms of reuse): <https://www.vzinfo.nl/documenten/ziekenhuislocaties-2026>
 - NL8. CBS StatLine, Gebieden in Nederland 2026 (86247NED): <https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86247NED/table>
 - NL9. PDOK, Locatieserver (BAG, Kadaster): <https://www.pdok.nl/introductie/-/article/pdok-locatieserver-1>
+- NL10. VZinfo.nl, Locaties huisartsenspoedposten 2025 (RIVM, "Gebaseerd op Benchmark huisartsenspoedposten 2024 (InEen, 2025); bewerkt door het RIVM"): <https://www.vzinfo.nl/eerstelijnszorg/regionaal/hap>; the map's configuration, table and points: <https://cstm.rivm.nl/vzinfo/custom-vzinfo-data/maps/maps/locaties-huisartsenposten-2025/config.json>; VZinfo.nl's terms (checked 2026-12-02: "Informatie uit VZinfo.nl is vrij te gebruiken mits duidelijk wordt verwezen naar deze site."): <https://www.vzinfo.nl/over>
 - LU1. Agence eSanté, directory of professionals: <https://www.esante.lu/portal/en/annuaire-434-628.html>
 - LU2. Collège médical, registered members: <https://collegemedical.lu/fr/documentation/inscrits>
 - LU3. Collège médical, charter on information and advertising (2021): <https://archives.collegemedical.lu/Doc/z-charte-cm-communication-et-publicite-deontologie.pdf>

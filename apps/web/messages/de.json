@@ -2302,6 +2302,8 @@
 			"ziekenhuislocatie": "Krankenhaus",
 			"buitenpolikliniek": "Ambulanz",
 			"polikliniek": "Ambulanz",
+			"huisartsenpost": "Hausärztliche Notdienstpraxis",
+			"huisartsenspoedpost": "Hausärztliche Notdienstpraxis",
 			"ziekenhuizen": "Krankenhaus",
 			"psychiatrische-ziekenhuizen": "Psychiatrisches Krankenhaus",
 			"woonzorgcentra": "Pflegeheim",
@@ -2734,6 +2736,7 @@
 			"apotheek": "Apotheken",
 			"ziekenhuis": "Krankenhäuser",
 			"buitenpolikliniek": "Ambulanzen",
+			"huisartsenpost": "Hausärztliche Notdienstpraxen",
 			"ziekenhuizen": "Krankenhäuser",
 			"psychiatrische-ziekenhuizen": "Psychiatrische Krankenhäuser",
 			"woonzorgcentra": "Pflegeheime",
@@ -12909,7 +12912,7 @@
 			"service": {
 				"heading": "The service",
 				"body": [
-					"A free directory of the Netherlands’ pharmacies, from the Health and Youth Care Inspectorate’s register of established pharmacists (Inspectie Gezondheidszorg en Jeugd, IGJ), and of its hospital locations and outpatient clinics, from RIVM’s list (VZinfo.nl), without advertising, with a space where a pharmacy or a hospital can complete its own page. Pages are places of care, never the pharmacists or other health professionals who work in them. No appointment is booked and no medicine is sold through Apercura."
+					"A free directory of the Netherlands’ pharmacies, from the Health and Youth Care Inspectorate’s register of established pharmacists (Inspectie Gezondheidszorg en Jeugd, IGJ), of its hospital locations and outpatient clinics, from RIVM’s list (VZinfo.nl), and of its GP out-of-hours posts, from RIVM’s map, without advertising, with a space where a pharmacy or a hospital can complete its own page. Pages are places of care, never the pharmacists or other health professionals who work in them. No appointment is booked and no medicine is sold through Apercura."
 				]
 			},
 			"marketing": {
@@ -12927,13 +12930,13 @@
 			"liability": {
 				"heading": "Content of the pages",
 				"body": [
-					"The directory is built from public lists (the Inspectorate’s register of established pharmacists, RIVM’s hospital locations), placed in the municipalities of Statistics Netherlands (CBS) and located at their address in the Key Register of Addresses and Buildings (BAG). It can be incomplete or out of date: check the information with the pharmacy or the hospital before you go. Every page says how to report an error."
+					"The directory is built from public lists (the Inspectorate’s register of established pharmacists, RIVM’s hospital locations and GP out-of-hours posts), placed in the municipalities of Statistics Netherlands (CBS) and located at their address in the Key Register of Addresses and Buildings (BAG). It can be incomplete or out of date: check the information with the pharmacy or the hospital before you go. Every page says how to report an error."
 				]
 			},
 			"ip": {
 				"heading": "Code and data",
 				"body": [
-					"The source code of Apercura is published under the AGPL-3.0 licence. The Inspectorate’s register and the BAG are reused under Creative Commons Zero (CC0 1.0), RIVM’s hospital locations with the credit its publisher asks for (“Bron: VZinfo.nl, RIVM”), CBS’s municipalities and GeoNames’ place names under Creative Commons Attribution 4.0 (CC BY 4.0). The data page lists every source with its credit."
+					"The source code of Apercura is published under the AGPL-3.0 licence. The Inspectorate’s register and the BAG are reused under Creative Commons Zero (CC0 1.0), RIVM’s hospital locations and GP out-of-hours posts with the credit its publisher asks for (“Bron: VZinfo.nl, RIVM”), CBS’s municipalities and GeoNames’ place names under Creative Commons Attribution 4.0 (CC BY 4.0). The data page lists every source with its credit."
 				]
 			},
 			"review": {
@@ -12970,10 +12973,10 @@
 			"directory": {
 				"heading": "Directory: data about places of care",
 				"body": [
-					"Data: for a pharmacy, its official name, its visiting address, postcode and town and the Chamber of Commerce’s number of its establishment (KvK-vestigingsnummer), as the Inspectorate’s register publishes them; for a hospital location or an outpatient clinic, its name, its address, its kind and RIVM’s location number, as RIVM’s list publishes them; for both, the point of the address in the Key Register of Addresses and Buildings (BAG). A place that claims its page can add a presentation, languages, a photo and opening hours.",
-					"Never read nor stored: the names and BIG registration numbers of the pharmacists the register lists at each pharmacy, and the Chamber of Commerce number of the business that runs it. Neither list publishes telephone numbers or e-mail addresses.",
-					"Identifier: a page ends with the pharmacy’s establishment number or RIVM’s location number, or, for a pharmacy the register lists without an establishment number, a key derived from its address and name; never a person’s number.",
-					"Purpose: letting the public find a pharmacy or a hospital, where it is and what it is. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
+					"Data: for a pharmacy, its official name, its visiting address, postcode and town and the Chamber of Commerce’s number of its establishment (KvK-vestigingsnummer), as the Inspectorate’s register publishes them; for a hospital location or an outpatient clinic, its name, its address, its kind and RIVM’s location number, as RIVM’s list publishes them; for a GP out-of-hours post, its name, its town, its point and RIVM’s number of the post, as RIVM’s map publishes them; for all, the point of the address in the Key Register of Addresses and Buildings (BAG). A place that claims its page can add a presentation, languages, a photo and opening hours.",
+					"Never read nor stored: the names and BIG registration numbers of the pharmacists the register lists at each pharmacy, and the Chamber of Commerce number of the business that runs it. None of the lists publishes telephone numbers or e-mail addresses.",
+					"Identifier: a page ends with the pharmacy’s establishment number, RIVM’s location number or RIVM’s number of the post, or, for a pharmacy the register lists without an establishment number, a key derived from its address and name; never a person’s number.",
+					"Purpose: letting the public find a pharmacy, a hospital or a GP out-of-hours post, where it is and what it is. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
 					"Retention: as long as the source lists the place. A page disappears when the source no longer lists it; a page removed after an objection is never published again.",
 					"Information: the data does not come from the places of care themselves (GDPR article 14). Writing to each of them would involve a disproportionate effort (article 14(5)(b)); this notice, the data page and a notice on every page make the information public."
 				]
@@ -12981,14 +12984,14 @@
 			"people": {
 				"heading": "Places of care, not people",
 				"body": [
-					"A Dutch page is a pharmacy or a hospital location, never a person’s profile: the register names a pharmacy once for each pharmacist established there, and the directory makes one page of the pharmacy, without the pharmacists. A pharmacy’s official name may still contain a person’s name (“Apotheek Voorbeeld”), and a pharmacy run by a sole trader is that person’s business; that information is then personal data of that person. Anyone it concerns can object, and the page is removed.",
+					"A Dutch page is a pharmacy, a hospital location or a GP out-of-hours post, never a person’s profile: the register names a pharmacy once for each pharmacist established there, and the directory makes one page of the pharmacy, without the pharmacists. A pharmacy’s official name may still contain a person’s name (“Apotheek Voorbeeld”), and a pharmacy run by a sole trader is that person’s business; that information is then personal data of that person. Anyone it concerns can object, and the page is removed.",
 					"Nothing else about any person is collected: no BIG number, no citizen service number (BSN), no private address, no e-mail, no ratings and no reviews. No patient’s data, and no health data, is processed by the directory."
 				]
 			},
 			"sources": {
 				"heading": "Sources",
 				"body": [
-					"Pharmacies come from the Health and Youth Care Inspectorate’s register of established pharmacists (“Register van gevestigde apothekers”), published under Creative Commons Zero (CC0 1.0); hospital locations and outpatient clinics from RIVM’s list (“Ziekenhuislocaties”, VZinfo.nl), free to reuse with its credit; provinces and municipalities from Statistics Netherlands (CBS), under Creative Commons Attribution 4.0 (CC BY 4.0); addresses and their points from the Key Register of Addresses and Buildings (BAG, Kadaster), through PDOK’s location server, under CC0 1.0. Each source is credited:"
+					"Pharmacies come from the Health and Youth Care Inspectorate’s register of established pharmacists (“Register van gevestigde apothekers”), published under Creative Commons Zero (CC0 1.0); hospital locations and outpatient clinics from RIVM’s list (“Ziekenhuislocaties”, VZinfo.nl), free to reuse with its credit; GP out-of-hours posts from RIVM’s map (“Locaties huisartsenspoedposten”, VZinfo.nl), on the same terms; provinces and municipalities from Statistics Netherlands (CBS), under Creative Commons Attribution 4.0 (CC BY 4.0); addresses and their points from the Key Register of Addresses and Buildings (BAG, Kadaster), through PDOK’s location server, under CC0 1.0. Each source is credited:"
 				]
 			},
 			"balancing": {
@@ -13085,14 +13088,14 @@
 	},
 	"TermsNl": {
 		"metaTitle": "Terms of use (Netherlands) · Apercura",
-		"metaDescription": "Terms of use of the Dutch pages of Apercura: a free, factual directory of pharmacies and hospital locations from public lists, without booking.",
+		"metaDescription": "Terms of use of the Dutch pages of Apercura: a free, factual directory of pharmacies, hospital locations and GP out-of-hours posts from public lists, without booking.",
 		"title": "Terms of use",
 		"lead": "The rules for using the Dutch pages of Apercura, for the public and for places of care alike.",
 		"sections": {
 			"service": {
 				"heading": "The service",
 				"body": [
-					"Apercura lists, free of charge, the pharmacies of the Health and Youth Care Inspectorate’s register of established pharmacists and the hospital locations and outpatient clinics of RIVM’s list. It lists places of care, not the pharmacists or other health professionals who work in them. It is a directory only: no appointment is booked and no medicine is sold through Apercura. It is run by the provider named in the legal notice.",
+					"Apercura lists, free of charge, the pharmacies of the Health and Youth Care Inspectorate’s register of established pharmacists the hospital locations and outpatient clinics of RIVM’s list and the GP out-of-hours posts of RIVM’s map. It lists places of care, not the pharmacists or other health professionals who work in them. It is a directory only: no appointment is booked and no medicine is sold through Apercura. It is run by the provider named in the legal notice.",
 					"Using the directory requires no account. Using the site means accepting these terms."
 				]
 			},
@@ -13131,7 +13134,7 @@
 			"ip": {
 				"heading": "Code and data",
 				"body": [
-					"The source code is published under the AGPL-3.0 licence. The Inspectorate’s register and the BAG are under CC0 1.0: anyone may reuse them, from their source or from these pages. RIVM’s hospital locations may be reused with the credit “Bron: VZinfo.nl, RIVM”, CBS’s municipalities under CC BY 4.0 with CBS’s credit."
+					"The source code is published under the AGPL-3.0 licence. The Inspectorate’s register and the BAG are under CC0 1.0: anyone may reuse them, from their source or from these pages. RIVM’s hospital locations and GP out-of-hours posts may be reused with the credit “Bron: VZinfo.nl, RIVM”, CBS’s municipalities under CC BY 4.0 with CBS’s credit."
 				]
 			},
 			"law": {
@@ -13200,7 +13203,7 @@
 		"lead": "Every Dutch page is built from a public list. Here is where the data comes from, under which licence and credit, what is kept and why, when it was updated, and how to correct or remove a page.",
 		"status": {
 			"heading": "Last update",
-			"body": "The Health and Youth Care Inspectorate updates its register of established pharmacists every week, RIVM its list of hospital locations once a year; the directory reads both every week. A page changes only when its facts change at the source.",
+			"body": "The Health and Youth Care Inspectorate updates its register of established pharmacists every week, RIVM its list of hospital locations and its map of GP out-of-hours posts once a year; the directory reads all three every week. A page changes only when its facts change at the source.",
 			"importedAt": "Last import",
 			"checkedAt": "Sources last checked",
 			"notImported": "The Dutch directory has not been imported yet on this site.",
@@ -13208,7 +13211,7 @@
 		},
 		"sources": {
 			"heading": "Sources",
-			"body": "The Health and Youth Care Inspectorate publishes its register of established pharmacists under Creative Commons Zero (CC0 1.0), Kadaster the Key Register of Addresses and Buildings (BAG) likewise; RIVM publishes its hospital locations on VZinfo.nl, free to reuse with the credit “Bron: VZinfo.nl, RIVM”; Statistics Netherlands its municipalities under Creative Commons Attribution 4.0 (CC BY 4.0). Each credit below is printed word for word.",
+			"body": "The Health and Youth Care Inspectorate publishes its register of established pharmacists under Creative Commons Zero (CC0 1.0), Kadaster the Key Register of Addresses and Buildings (BAG) likewise; RIVM publishes its hospital locations and its map of GP out-of-hours posts on VZinfo.nl, free to reuse with the credit “Bron: VZinfo.nl, RIVM”; Statistics Netherlands its municipalities under Creative Commons Attribution 4.0 (CC BY 4.0). Each credit below is printed word for word.",
 			"caption": "Data sources of the Dutch directory",
 			"columns": {
 				"source": "Source",
@@ -13224,6 +13227,10 @@
 				"nl-rivm-ziekenhuizen": {
 					"use": "Hospital locations and outpatient clinics: names, addresses, kinds and RIVM’s location numbers",
 					"frequency": "Once a year, by RIVM (reference month March 2026)"
+				},
+				"nl-rivm-huisartsenposten": {
+					"use": "GP out-of-hours posts: names, towns, points on the map and RIVM’s numbers of the posts (the map gives no address or telephone number)",
+					"frequency": "Once a year, by RIVM, from InEen’s benchmark of the posts (reference month December 2025)"
 				},
 				"nl-cbs-gebieden": {
 					"use": "Provinces and municipalities, and their populations",
@@ -13256,6 +13263,7 @@
 			],
 			"list": [
 				"RIVM’s hospital locations are free to reuse provided VZinfo.nl is clearly named, as the workbook’s explanation sheet says: every page built from them carries “Bron: VZinfo.nl, RIVM”.",
+				"RIVM’s map of GP out-of-hours posts is reused on the same terms, which VZinfo.nl states for all its information: “Informatie uit VZinfo.nl is vrij te gebruiken mits duidelijk wordt verwezen naar deze site.” The map is based on InEen’s benchmark of the posts and edited by RIVM; every post’s page carries “Bron: VZinfo.nl, RIVM (gebaseerd op de Benchmark huisartsenspoedposten van InEen)”.",
 				"Statistics Netherlands’ municipalities are reused under CC BY 4.0, with its credit (“Bron: CBS”); GeoNames’ place names likewise. The BAG, through PDOK, is under CC0 1.0, and is credited all the same.",
 				"Personal data: no licence is a legal basis for processing personal data. The directory lists places of care, never people: the register’s pharmacists are never read.",
 				"The pages show the lists’ facts without distorting them, and never use a publisher’s name to recommend Apercura."
@@ -13268,13 +13276,14 @@
 		"coverage": {
 			"heading": "Places of care covered",
 			"body": [
-				"Pages are generated for every pharmacy of the Health and Youth Care Inspectorate’s register in the European Netherlands, community and hospital pharmacies alike, and for every hospital location and outpatient clinic of RIVM’s list.",
-				"Not listed: GPs, dentists, physiotherapists, psychologists, midwives, care homes and health professionals. The Netherlands has no open list of them: the BIG register is searched one person at a time and is not open data.",
-				"A pharmacy or a hospital is placed at its address in the BAG; the few the BAG does not know are placed at the centre of their postcode."
+				"Pages are generated for every pharmacy of the Health and Youth Care Inspectorate’s register in the European Netherlands, community and hospital pharmacies alike, for every hospital location and outpatient clinic of RIVM’s list, and for every GP out-of-hours post (huisartsenpost) of RIVM’s map.",
+				"Not listed: GPs’ practices, dentists, physiotherapists, psychologists, midwives, care homes and health professionals. The Netherlands has no open list of them: the BIG register is searched one person at a time and is not open data.",
+				"A pharmacy or a hospital is placed at its address in the BAG; the few the BAG does not know are placed at the centre of their postcode. A GP out-of-hours post is placed at the point of RIVM’s map, in the municipality and town of the nearest address in the BAG; a post another list already gives at the same place, under the same name, gets no second page."
 			],
 			"kinds": {
 				"NL_HOSPITAL": "Hospital locations: general, academic and children’s hospitals (RIVM)",
 				"NL_OUTPATIENT_CLINIC": "Outpatient clinics a hospital runs away from its main sites (buitenpoliklinieken, RIVM)",
+				"NL_OUT_OF_HOURS_POST": "GP out-of-hours posts, open in the evening, at night and at weekends (huisartsenposten, RIVM)",
 				"NL_PHARMACY": "Pharmacies of the register of established pharmacists (IGJ)"
 			},
 			"kindsLabel": "Imported"
@@ -13287,6 +13296,7 @@
 			"list": [
 				"/nl/zorglocatie/voorbeeldapotheek-a990000000001: a pharmacy and its KvK establishment number, as the Inspectorate’s register gives it (990000000001).",
 				"/nl/zorglocatie/voorbeeld-ziekenhuis-z990101: a hospital location and its number in RIVM’s database (990101).",
+				"/nl/zorglocatie/huisartsenpost-voorbeeld-h9901: a GP out-of-hours post and its number on RIVM’s map (9901).",
 				"/nl/zorglocatie/ziekenhuisapotheek-voorbeeld-x3fa9c01b2e: a pharmacy the register lists without an establishment number, by a key derived from its address and name.",
 				"A person’s number (BIG, BSN) is never used."
 			]
@@ -13299,7 +13309,8 @@
 			],
 			"list": [
 				"A pharmacist reports a change of establishment, name or address of the pharmacy to the Health and Youth Care Inspectorate, which updates its register.",
-				"A hospital reports a change of location to RIVM (VZinfo.nl), which updates its list once a year."
+				"A hospital reports a change of location to RIVM (VZinfo.nl), which updates its list once a year.",
+				"A GP out-of-hours post reports a change of location to RIVM (VZinfo.nl), which redraws its map once a year."
 			],
 			"formTitle": "Report an error",
 			"formBody": "Give the address of the page and what is wrong."

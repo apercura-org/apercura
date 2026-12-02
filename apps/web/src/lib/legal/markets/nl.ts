@@ -31,8 +31,8 @@ import {
  * register and number and its VAT number; the hosting provider appears among the processors of the
  * privacy page. The privacy notice follows the GDPR with its Dutch implementing act (UAVG) and
  * names the Autoriteit Persoonsgegevens. The data page says what is kept from the Inspectorate's
- * register of established pharmacists (CC0 1.0) and RIVM's hospital locations ("Bron: VZinfo.nl,
- * RIVM"), and why: one page per pharmacy site, never a pharmacist. Every text is a draft for the
+ * register of established pharmacists (CC0 1.0) and RIVM's hospital locations and map of GP
+ * out-of-hours posts ("Bron: VZinfo.nl, RIVM"), and why: one page per pharmacy site, never a pharmacist. Every text is a draft for the
  * owner's and a Dutch lawyer's review.
  */
 
@@ -65,9 +65,19 @@ const REGISTER =
 const LICENCE_OF: Readonly<Record<string, "cc0" | "ccBy" | "credit">> = {
 	"nl-igj-apotheken": "cc0",
 	"nl-rivm-ziekenhuizen": "credit",
+	"nl-rivm-huisartsenposten": "credit",
 	"nl-cbs-gebieden": "ccBy",
 	"nl-pdok-bag": "cc0",
 	geonames: "ccBy",
+};
+
+/**
+ * Where a source's own terms are, when they are not its licence's: RIVM's map of GP out-of-hours
+ * posts, whose terms are VZinfo.nl's ("Informatie uit VZinfo.nl is vrij te gebruiken mits duidelijk
+ * wordt verwezen naar deze site").
+ */
+const TERMS_HREF: Readonly<Record<string, string>> = {
+	"nl-rivm-huisartsenposten": "https://www.vzinfo.nl/over",
 };
 
 /** Where each licence's text is. */
@@ -229,7 +239,10 @@ export const netherlandsLegal: MarketLegal = {
 								...registryRow(
 									ctx,
 									source,
-									{ name: ctx.t(`sources.${licence}`), href: LICENCE_HREF[licence] },
+									{
+										name: ctx.t(`sources.${licence}`),
+										href: TERMS_HREF[source.id] ?? LICENCE_HREF[licence],
+									},
 									source.attribution ? { text: source.attribution, lang: "nl" } : null,
 								),
 								lang: "nl",

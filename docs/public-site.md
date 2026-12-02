@@ -219,13 +219,15 @@ interface (`/mt-mt`) is a follow-up.
 The Netherlands (#246) is the locale `nl-NL` under `/nl` (the English catalog with
 the Dutch texts on top, `messages/nl.json`, the Dutch catalog Belgium's `nl-BE`
 builds on), with the English route segments in Dutch (`DUTCH_SEGMENTS`): a
-pharmacy's or hospital location's page under `/nl/zorglocatie/…` (its URL ending
-with its key, `…-a000018005195`, `…-z101804`), an establishment's under
+pharmacy's, hospital location's or GP out-of-hours post's page under
+`/nl/zorglocatie/…` (its URL ending with its key, `…-a000018005195`, `…-z101804`,
+`…-h67`), an establishment's under
 `/nl/organisatie/…`, the directory under `/nl/overzicht`, the search under
 `/nl/zoeken`, and the legal pages under `/nl/juridische-informatie`,
 `/nl/privacy`, `/nl/voorwaarden`, `/nl/toegankelijkheid` and `/nl/gegevens`. Its
 listing slugs are Dutch, in the singular (`/nl/apotheek/noord-holland/amsterdam`,
-`/nl/ziekenhuis/utrecht/utrecht`, `/nl/buitenpolikliniek/zeeland/goes`): CBS's
+`/nl/ziekenhuis/utrecht/utrecht`, `/nl/buitenpolikliniek/zeeland/goes`,
+`/nl/huisartsenpost/fryslan/sudwest-fryslan`): CBS's
 provinces are departments, its municipalities communes. A postcode is read as
 `1431 LA`, `1431LA` or its area `1431`.
 
