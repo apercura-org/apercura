@@ -3,19 +3,26 @@
  * import's one transaction.
  *
  * A facility is a row of `directory.practitioners` (the page's subject) under its source's
- * scheme (`DE-KHV`, `DE-RHV`, `DE-APO-TH`, `DE-APO-BB`), its name in `last_name` and no first
+ * scheme (`DE-KHV`, `DE-RHV`, `DE-APO-TH`, `DE-PFL-NW`…), its name in `last_name` and no first
  * name; its address is its site, one activity links them, and its departments, emergency care,
- * operator type, kind of facility, pharmacy kind and step-free access are its qualifications. A
- * facility is placed in its Gemeinde by its municipality key, else its town's name, else its
- * point (`placeFacility`); a pharmacy is located at its published point (address precision), a
- * hospital or clinic at its Gemeinde's centre (city precision: no map pin). The rows are grouped
- * here, in memory (about 4,800 facilities), then upserted set-based, guarded by row hashes, so a
+ * operator type, kind of facility, pharmacy kind, step-free access, short-term care and hospice
+ * kind are its qualifications. A facility is placed in its Gemeinde by its municipality key, else
+ * its town's name, else its point (`placeFacility`); a pharmacy, care home or hospice is located
+ * at its published point (address precision), a hospital or clinic, or a facility of a list
+ * without points (Brandenburg's care homes), at its Gemeinde's centre (city precision: no map
+ * pin). The rows are grouped here, in memory (about 8,500 facilities), then upserted set-based, guarded by row hashes, so a
  * second run over the same files changes nothing.
  */
 import { DE_ID_SCHEMES, type DeIdScheme, deFacilitySlug } from "@apercura/core";
 import { deListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
-import { type DePlaceIndex, loadDePlaceIndex, placeFacility } from "./sources/de/places";
+import {
+	type DePlaceIndex,
+	loadDePlaceIndex,
+	type Placement,
+	placeFacility,
+	postcodeKey,
+} from "./sources/de/places";
 import { DE_SOURCES, type DeSourceId, type ParseResult } from "./sources/de/types";
 
 export type DePerson = {
@@ -136,26 +143,61 @@ const QUALIFICATION_COLUMNS =
 
 const SCHEMES = Object.keys(DE_ID_SCHEMES);
 
+/** A staged site as `placeFacility` reads it. */
+const placeable = (site: DeSite) => ({
+	municipalityCode: site.municipality_code,
+	city: site.city,
+	stateCode: site.state_code,
+	postcode: site.postcode,
+	point:
+		site.longitude !== null && site.latitude !== null
+			? { longitude: site.longitude, latitude: site.latitude }
+			: null,
+});
+
+/**
+ * Places every site (`placeFacility`): a first pass by municipality key, town name and point;
+ * then a site without a point that is still not in a Gemeinde (Brandenburg's care homes, whose
+ * list has no coordinates) by its postcode, and the Gemeinde the run's other facilities with
+ * that postcode lie in, those placed by their key or by their name and point.
+ */
+export function placeDeSites(sites: readonly DeSite[], places: DePlaceIndex): Placement[] {
+	const first = sites.map((site) => placeFacility(placeable(site), places));
+	const byPostcode = new Map<string, Set<number>>();
+	sites.forEach((site, index) => {
+		const placement = first[index];
+		// A Gemeinde found by key, or by name beside a point; never the nearest centre, which a
+		// district's facility (Annahütte, in Schipkau) may be placed in across a Kreis border.
+		const sure =
+			placement?.placedBy === "code" || (site.longitude !== null && placement?.placedBy === "name");
+		if (!sure || !placement?.placeId || !site.postcode) return;
+		const key = postcodeKey(site.state_code, site.postcode);
+		byPostcode.set(key, (byPostcode.get(key) ?? new Set()).add(placement.placeId));
+	});
+	return sites.map((site, index) => {
+		const placement = first[index] ?? { placeId: null, placedBy: null };
+		if (
+			site.longitude !== null ||
+			(placement.placedBy !== null && placement.placedBy !== "district")
+		) {
+			return placement;
+		}
+		const again = placeFacility(placeable(site), places, byPostcode);
+		return again.placedBy === "postcode" ? again : placement;
+	});
+}
+
 /**
  * Stages the batch in temporary tables, drops suppressed facilities (GDPR objections always
- * win) and places every site (`placeFacility`: municipality key, town name, point, Kreis).
+ * win) and places every site (`placeDeSites`: municipality key, town name, point, postcode,
+ * Kreis).
  */
 export async function stageDe(tx: TransactionSql, batch: DeBatch, index?: DePlaceIndex) {
 	const places = index ?? (await loadDePlaceIndex(tx));
-	const counts = { code: 0, name: 0, nearest: 0, district: 0, none: 0 };
-	const sites = batch.sites.map((site) => {
-		const placement = placeFacility(
-			{
-				municipalityCode: site.municipality_code,
-				city: site.city,
-				stateCode: site.state_code,
-				point:
-					site.longitude !== null && site.latitude !== null
-						? { longitude: site.longitude, latitude: site.latitude }
-						: null,
-			},
-			places,
-		);
+	const counts = { code: 0, name: 0, nearest: 0, postcode: 0, district: 0, none: 0 };
+	const placements = placeDeSites(batch.sites, places);
+	const sites = batch.sites.map((site, index) => {
+		const placement = placements[index] ?? { placeId: null, placedBy: null };
 		counts[placement.placedBy ?? "none"]++;
 		return {
 			source: site.source,
@@ -437,14 +479,22 @@ export async function mergeDeQualifications(tx: TransactionSql) {
  * How many runs in a row a facility of a source read in the run must be missing from it before
  * its page is removed. The directory of hospitals is a yearly edition: a run reads a new one only
  * once a year (an unchanged file skips the run), and the edition that no longer lists a site is
- * the statistical offices' own count, so one absence removes it. The pharmacy lists change as
- * the authorities update them: two absences, as in the other markets.
+ * the statistical offices' own count, so one absence removes it. The pharmacy, care-home and
+ * hospice lists change as the authorities update them: two absences, as in the other markets.
  */
 export const DE_MISSING_RUNS: Readonly<Record<DeSourceId, number>> = {
 	khv: 1,
 	rhv: 1,
 	"apo-th": 2,
 	"apo-bb": 2,
+	"apo-be": 2,
+	"pfl-nw": 2,
+	"pfl-be": 2,
+	"hos-be": 2,
+	"pfl-bb": 2,
+	"pfl-hh": 2,
+	"pfl-th": 2,
+	"hos-th": 2,
 };
 
 /**

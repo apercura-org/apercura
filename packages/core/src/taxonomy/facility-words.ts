@@ -98,6 +98,9 @@ export const FACILITY_KIND_WORDS: Readonly<Record<SearchAliasLanguage, readonly 
 		"medizinisches",
 		"pflegeheim",
 		"altersheim",
+		"altenheim",
+		"seniorenheim",
+		"hospiz",
 	],
 	it: [
 		"ospedale",

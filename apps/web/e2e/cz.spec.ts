@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Czech market (/cz) against the SYNTHETIC database seeded from packages/etl/fixtures/cz
@@ -186,19 +187,19 @@ test("Czechia's sitemaps list its pages at their Czech paths", async ({ request 
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/cz/pages-0.xml");
 	expect(index).toContain("/sitemaps/cz/praticiens-0.xml");
-	const facilities = await (await request.get("/sitemaps/cz/praticiens-0.xml")).text();
+	const facilities = await sitemapOf(request, "cz", "praticiens");
 	expect(facilities).toContain("/cz/zarizeni/mudr-jana-ukazkova-900001</loc>");
 	expect(facilities).not.toContain("/praticien/");
-	const listings = await (await request.get("/sitemaps/cz/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "cz", "listes");
 	expect(listings).toContain(`${PRAGUE_DISTRICT}</loc>`);
 	expect(listings).not.toContain("/cz/prakticky-lekar/praha/praha</loc>");
-	const places = await (await request.get("/sitemaps/cz/lieux-0.xml")).text();
+	const places = await sitemapOf(request, "cz", "lieux");
 	expect(places).toContain("/cz/adresar/praha</loc>");
 	const pages = await (await request.get("/sitemaps/cz/pages-0.xml")).text();
 	expect(pages).toContain("/cz/ochrana-osobnich-udaju</loc>");
 	expect(pages).toContain("/cz/pristupnost</loc>");
 	expect(pages).not.toContain("/cz/pro</loc>");
-	const french = await (await request.get("/sitemaps/fr/praticiens-0.xml")).text();
+	const french = await sitemapOf(request, "fr", "praticiens");
 	expect(french).not.toContain("/cz/");
 	const robots = await (await request.get("/robots.txt")).text();
 	expect(robots).toContain("Disallow: /cz/hledat");

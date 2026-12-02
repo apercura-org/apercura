@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import postgres from "postgres";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Belgian market (/be in Dutch, /be-fr in French) against the SYNTHETIC database seeded from
@@ -479,22 +480,18 @@ test("the sitemaps list Belgium's pages under /sitemaps/be and /sitemaps/be-fr",
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/be/");
 	expect(index).toContain("/sitemaps/be-fr/");
-	expect(await (await request.get("/sitemaps/be/praticiens-0.xml")).text()).toContain(
-		`${CARE_HOME}<`,
-	);
-	expect(await (await request.get("/sitemaps/be-fr/praticiens-0.xml")).text()).toContain(
-		`${CARE_HOME_FR}<`,
-	);
+	expect(await sitemapOf(request, "be", "praticiens")).toContain(`${CARE_HOME}<`);
+	expect(await sitemapOf(request, "be-fr", "praticiens")).toContain(`${CARE_HOME_FR}<`);
 	// Each language's listings and hubs in its own slugs, the old ones never (#262).
-	const dutch = await (await request.get("/sitemaps/be/listes-0.xml")).text();
+	const dutch = await sitemapOf(request, "be", "listes");
 	expect(dutch).toContain(`${LIEGE_CARE_HOMES_NL}<`);
 	expect(dutch).toContain(`${BRUSSELS_CARE_HOMES["nl-BE"]}<`);
 	expect(dutch).not.toContain("/be/woonzorgcentra/liege");
-	const french = await (await request.get("/sitemaps/be-fr/listes-0.xml")).text();
+	const french = await sitemapOf(request, "be-fr", "listes");
 	expect(french).toContain(`${LIEGE_CARE_HOMES}<`);
 	expect(french).toContain(`${BRUSSELS_CARE_HOMES["fr-BE"]}<`);
 	expect(french).not.toMatch(/\/be-fr\/(woonzorgcentra|ziekenhuizen|thuisverpleging)[/<]/);
-	const hubs = await (await request.get("/sitemaps/be-fr/lieux-0.xml")).text();
+	const hubs = await sitemapOf(request, "be-fr", "lieux");
 	expect(hubs).toContain("/be-fr/annuaire/anvers<");
 	expect(hubs).not.toContain("/be-fr/annuaire/antwerpen<");
 });

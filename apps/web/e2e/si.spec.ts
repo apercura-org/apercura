@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Slovenian market (/si) against the SYNTHETIC database seeded from packages/etl/fixtures/si
@@ -162,7 +163,7 @@ test("Slovenia's sitemaps list its pages at their Slovenian paths", async ({ req
 	const pages = await (await request.get("/sitemaps/si/pages-0.xml")).text();
 	expect(pages).toContain("/si/pravno-obvestilo");
 	expect(pages).toContain("/si/dostopnost");
-	const doctors = await (await request.get("/sitemaps/si/praticiens-0.xml")).text();
+	const doctors = await sitemapOf(request, "si", "praticiens");
 	expect(doctors).toContain("/si/zdravnik/ana-primer-si90001");
 	expect(doctors).not.toContain("/praticien/");
 });

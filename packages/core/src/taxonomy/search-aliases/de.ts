@@ -3,7 +3,8 @@ import type { SearchAliasTable } from "./types";
 /**
  * Germany: everyday words for the kinds of facility the market lists ("Klinik", "Notaufnahme",
  * "Reha", "Kinderklinik", "Geburtsklinik", "Apotheke"), with the directory's own names
- * ("Plankrankenhaus", "Vorsorgeeinrichtung"). Germany lists facilities only: doctors, dentists,
+ * ("Plankrankenhaus", "Vorsorgeeinrichtung"), and care homes and hospices ("Altenheim",
+ * "Seniorenheim", "Hospiz") where a Land lists them. Germany lists facilities only: doctors, dentists,
  * therapists and the other practices read as "not listed here yet", like the facilities the
  * import leaves out. English and French lists help visitors who search in those languages
  * ("hôpital à Berlin" typed on a French page lands on Berlin's hospitals).
@@ -77,6 +78,28 @@ export const DE_SEARCH_ALIASES = {
 				"AHB",
 			],
 			apotheken: ["Apotheke", "Apotheker", "Apothekerin", "Pharmazie"],
+			pflegeheime: [
+				"Pflegeheim",
+				"Altenheim",
+				"Altenpflegeheim",
+				"Alten- und Pflegeheim",
+				"Seniorenheim",
+				"Seniorenpflegeheim",
+				"Seniorenzentrum",
+				"Seniorenresidenz",
+				"Pflegeeinrichtung",
+				"stationäre Pflege",
+				"vollstationäre Pflege",
+				"Kurzzeitpflege",
+				"Altersheim",
+			],
+			hospize: [
+				"Hospiz",
+				"stationäres Hospiz",
+				"Hospizdienst",
+				"ambulanter Hospizdienst",
+				"Sterbebegleitung",
+			],
 		},
 		unlisted: [
 			"Arzt",
@@ -113,9 +136,8 @@ export const DE_SEARCH_ALIASES = {
 			"Hebamme",
 			"Heilpraktiker",
 			"Pflegedienst",
-			"Pflegeheim",
-			"Altenheim",
-			"Hospiz",
+			"ambulanter Pflegedienst",
+			"Tagespflege",
 			"Medizinisches Versorgungszentrum",
 			"MVZ",
 			"Notdienstapotheke",
@@ -142,6 +164,8 @@ export const DE_SEARCH_ALIASES = {
 			kinderkliniken: ["children's hospital", "paediatric hospital", "pediatric hospital"],
 			"reha-kliniken": ["rehab", "rehabilitation clinic", "rehabilitation"],
 			apotheken: ["pharmacy", "pharmacist", "chemist"],
+			pflegeheime: ["nursing home", "care home", "retirement home", "old people's home"],
+			hospize: ["hospice"],
 		},
 		unlisted: ["doctor", "GP", "dentist", "physiotherapist", "midwife", "optician"],
 	},
@@ -152,6 +176,8 @@ export const DE_SEARCH_ALIASES = {
 			kinderkliniken: ["hôpital pour enfants", "hôpital pédiatrique"],
 			"reha-kliniken": ["centre de rééducation", "rééducation", "réadaptation", "cure"],
 			apotheken: ["pharmacie", "pharmacien"],
+			pflegeheime: ["maison de retraite", "EHPAD", "maison de repos"],
+			hospize: ["hospice", "soins palliatifs"],
 		},
 		unlisted: ["médecin", "généraliste", "dentiste", "kiné", "sage-femme"],
 	},

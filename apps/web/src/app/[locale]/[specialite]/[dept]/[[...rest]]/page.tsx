@@ -237,7 +237,8 @@ export default async function LandingPage({ params }: Props) {
 	const listing = labels.listing(listingSlug) ?? listingSlug;
 	const placeName = placeInText(place, locale, t);
 	const count = data.landing.practitionerCount;
-	// Germany's pharmacies (two Länder) and Sweden's health centres (one region): said under the title.
+	// Germany's pharmacies, care homes and hospices (some Länder) and Sweden's health centres (one
+	// region): said under the title.
 	const coverage = listingCoverageOf(locale, listingSlug);
 	// Latvia's GP practices: those with a published address only, said under the title.
 	const gpCoverage = gpCoverageNoteOf(locale, listingSlug);
@@ -273,9 +274,9 @@ export default async function LandingPage({ params }: Props) {
 
 	// What the listing covers when its source is partial, said under the lead.
 	const note = coverage
-		? coverage.key === "pharmacyCoverage"
-			? t("pharmacyCoverage", { states: coverage.places })
-			: t("healthCentreCoverage", { regions: coverage.places })
+		? coverage.key === "healthCentreCoverage"
+			? t("healthCentreCoverage", { regions: coverage.places })
+			: t(coverage.key, { states: coverage.places })
 		: gpCoverage
 			? t("gpCoverage")
 			: null;

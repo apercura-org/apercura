@@ -299,6 +299,8 @@ export type DeCommune = {
 	stateCode: string;
 	longitude: number | null;
 	latitude: number | null;
+	/** Its postcodes as GV-ISys gives them: the one of its seat. */
+	postcodes?: readonly string[];
 };
 
 export type DePlaceIndex = {
@@ -313,7 +315,8 @@ export type DePlaceIndex = {
  * The names a town is written with: as given, without its status or a qualifier after a comma
  * (`Oberhausen, Rheinland`), without a part in brackets (`Buckow (Märkische Schweiz)`, `Am
  * Mellensee (OT Sperenberg)`) and that part alone when it names a district (`OT Sperenberg`),
- * and each name of a bilingual or two-part one (`Cottbus/Chóśebuz`, `Petershagen/Eggersdorf`).
+ * and each name of a bilingual or two-part one (`Cottbus/Chóśebuz`, `Petershagen/Eggersdorf`),
+ * or of a district written before or after its Gemeinde (`Ferch OT Schwielowsee`).
  */
 export function townNames(raw: string): string[] {
 	const names = new Set<string>();
@@ -330,6 +333,8 @@ export function townNames(raw: string): string[] {
 		add(plain);
 		if (bracket?.[2]) add(bracket[2].replace(/^(?:OT|Ortsteil)\s+/i, ""));
 		for (const part of plain.split("/")) add(part);
+		// A district and its Gemeinde without brackets: `Ferch OT Schwielowsee`.
+		for (const part of plain.split(/\s+(?:OT|Ortsteil)\s+/i)) add(part);
 	}
 	return [...names];
 }
@@ -338,7 +343,7 @@ export function townNames(raw: string): string[] {
 export async function loadDePlaceIndex(sql: Sql | TransactionSql): Promise<DePlaceIndex> {
 	const communes = await sql<DeCommune[]>`
 		SELECT id, code, name, department_code AS "districtCode", region_code AS "stateCode",
-			ST_X(centroid::geometry) AS longitude, ST_Y(centroid::geometry) AS latitude
+			ST_X(centroid::geometry) AS longitude, ST_Y(centroid::geometry) AS latitude, postcodes
 		FROM directory.places
 		WHERE country = 'DE' AND kind = 'commune' AND removed_at IS NULL
 	`;
@@ -389,8 +394,17 @@ export const NEAREST_MAX_KM = 15;
 
 export type Placement = {
 	placeId: number | null;
-	placedBy: "code" | "name" | "nearest" | "district" | null;
+	placedBy: "code" | "name" | "nearest" | "postcode" | "district" | null;
 };
+
+/**
+ * The Gemeinden the run's own facilities place each postcode in, by Land (`12:16321`): those
+ * placed by their municipality key or their point, which a postcode of theirs then stands for.
+ */
+export type DePostcodePlaces = ReadonlyMap<string, ReadonlySet<number>>;
+
+/** The key of a postcode in a Land in `DePostcodePlaces`. */
+export const postcodeKey = (stateCode: string, postcode: string) => `${stateCode}:${postcode}`;
 
 /**
  * Places a facility:
@@ -404,7 +418,12 @@ export type Placement = {
  *    from it: a list's point can be wrong (Schulzendorf's Apotheke am Rathaus is pinned in
  *    Brandenburg an der Havel), its town name seldom is;
  * 3. else the Gemeinde whose centre is nearest its point, in its Land, within 15 km;
- * 4. else the Kreis of its municipality key.
+ * 4. else, for a facility without a point (Brandenburg's care homes), its postcode: among the
+ *    Gemeinden of its Land its town names, or that bear a name it begins (`Bernau` for `Bernau
+ *    bei Berlin`), the one whose seat has the postcode, else the one Gemeinde of its Land the
+ *    postcode is the seat's of, else the one Gemeinde the run's other facilities with the postcode
+ *    lie in (`postcodePlaces`, placed by their key or point): `Frankfurt (Oder)` 15234;
+ * 5. else the Kreis of its municipality key.
  */
 export function placeFacility(
 	facility: {
@@ -412,8 +431,10 @@ export function placeFacility(
 		city: string;
 		stateCode: string;
 		point: { longitude: number; latitude: number } | null;
+		postcode?: string | null;
 	},
 	index: DePlaceIndex,
+	postcodePlaces?: DePostcodePlaces,
 ): Placement {
 	const byCode = facility.municipalityCode
 		? index.byCode.get(facility.municipalityCode)
@@ -445,12 +466,61 @@ export function placeFacility(
 		if (nearest && distanceKm(point, nearest) <= NEAREST_MAX_KM) {
 			return { placeId: nearest.id, placedBy: "nearest" };
 		}
+	} else if (facility.postcode) {
+		const byPostcode = placeByPostcode(
+			{ ...facility, postcode: facility.postcode },
+			inState,
+			index,
+			postcodePlaces,
+		);
+		if (byPostcode !== null) return { placeId: byPostcode, placedBy: "postcode" };
 	}
 	const district = facility.municipalityCode
 		? index.districts.get(facility.municipalityCode.slice(0, 5))
 		: undefined;
 	if (district) return { placeId: district, placedBy: "district" };
 	return { placeId: null, placedBy: null };
+}
+
+/** The one candidate of `candidates`, else null. */
+const only = <T>(candidates: readonly T[]): T | null =>
+	candidates.length === 1 ? (candidates[0] ?? null) : null;
+
+/**
+ * Step 4 of `placeFacility`: a facility without a point, by its postcode. Its candidates are the
+ * Gemeinden of its Land its town names (several: `Herzberg` is Herzberg (Elster) or Herzberg
+ * (Mark)), else those whose name begins or ends with the town's (`Bernau bei Berlin`,
+ * `Blankenfelde-Mahlow`, `Uebigau-Wahrenbrück`). Among candidates: the one whose seat has the
+ * postcode, else the one the run's other facilities with the postcode lie in, else the only
+ * one. Without candidates (a district's name, `Prieschka`): the one Gemeinde the other
+ * facilities with the postcode lie in, else the one whose seat has it.
+ */
+function placeByPostcode(
+	facility: { city: string; stateCode: string; postcode: string },
+	named: readonly DeCommune[],
+	index: DePlaceIndex,
+	postcodePlaces?: DePostcodePlaces,
+): number | null {
+	const { postcode, stateCode } = facility;
+	const inState = index.communes.filter((commune) => commune.stateCode === stateCode);
+	const town = townNames(facility.city).filter((name) => name.length >= 5);
+	const partial = inState.filter((commune) => {
+		const key = nameKey(commune.name);
+		return town.some((name) => key.startsWith(name) || key.endsWith(name));
+	});
+	const candidates = named.length > 0 ? named : partial;
+	const seat = (commune: DeCommune) => commune.postcodes?.includes(postcode) ?? false;
+	const ids = postcodePlaces?.get(postcodeKey(stateCode, postcode));
+	const sibling = ids?.size === 1 ? [...ids][0] : undefined;
+	if (candidates.length > 0) {
+		const bySeat = only(candidates.filter(seat));
+		if (bySeat) return bySeat.id;
+		if (sibling !== undefined && candidates.some((commune) => commune.id === sibling)) {
+			return sibling;
+		}
+		return named.length === 0 ? (only(candidates)?.id ?? null) : null;
+	}
+	return sibling ?? only(inState.filter(seat))?.id ?? null;
 }
 
 /** Reads the municipalities' directory from `--source-dir`. */

@@ -5,6 +5,8 @@ import {
 	croatia,
 	cyprus,
 	czechia,
+	DE_CARE_HOME_STATES,
+	DE_HOSPICE_STATES,
 	DE_PHARMACY_STATES,
 	DE_STATES,
 	denmark,
@@ -39,6 +41,8 @@ import {
 	CH_PROFESSIONS,
 	CY_PROFESSIONS,
 	CZ_PROFESSIONS,
+	DE_CARE_HOME,
+	DE_HOSPICE,
 	DE_PHARMACY,
 	DE_PROFESSIONS,
 	DK_PROFESSIONS,
@@ -959,31 +963,58 @@ export function gpCoverageNoteOf(locale: Locale, listingSlug: string): boolean {
 	return marketOf(locale) === "LV" && listingSlug === LV_PROFESSIONS[LV_GP_PRACTICE]?.slug;
 }
 
+/** The `Listing` key of each German listing whose lists are regional, and their Länder. */
+const DE_REGIONAL_LISTINGS: readonly {
+	profession: string;
+	key: "pharmacyCoverage" | "careHomeCoverage" | "hospiceCoverage";
+	states: readonly string[];
+}[] = [
+	{ profession: DE_PHARMACY, key: "pharmacyCoverage", states: DE_PHARMACY_STATES },
+	{ profession: DE_CARE_HOME, key: "careHomeCoverage", states: DE_CARE_HOME_STATES },
+	{ profession: DE_HOSPICE, key: "hospiceCoverage", states: DE_HOSPICE_STATES },
+];
+
 /**
- * The Länder whose pharmacies a German listing covers, in the locale's words ("Thüringen und
- * Brandenburg"), when the listing is Germany's pharmacies: no other Land publishes a current
- * list of its pharmacies as open data. Null for any other listing.
+ * The Länder a German listing covers and its `Listing` key, the Länder in the locale's words
+ * ("Thüringen, Brandenburg und Berlin"), when the listing's lists are the Länder's own: the
+ * pharmacies (Thuringia, Brandenburg, Berlin), the care homes (Berlin, Brandenburg, Hamburg,
+ * North Rhine-Westphalia, Thuringia) and the hospices (Berlin, Thuringia), whose authorities
+ * publish their lists as open data. Null for any other listing.
  */
-export function pharmacyCoverageOf(locale: Locale, listingSlug: string): string | null {
-	if (marketOf(locale) !== "DE" || listingSlug !== DE_PROFESSIONS[DE_PHARMACY]?.slug) return null;
-	return new Intl.ListFormat(locale, { type: "conjunction" }).format(
-		DE_PHARMACY_STATES.map((code) => DE_STATES[code] ?? code),
+export function germanCoverageOf(
+	locale: Locale,
+	listingSlug: string,
+): { key: "pharmacyCoverage" | "careHomeCoverage" | "hospiceCoverage"; places: string } | null {
+	if (marketOf(locale) !== "DE") return null;
+	const regional = DE_REGIONAL_LISTINGS.find(
+		(entry) => DE_PROFESSIONS[entry.profession]?.slug === listingSlug,
 	);
+	if (!regional) return null;
+	return {
+		key: regional.key,
+		places: new Intl.ListFormat(locale, { type: "conjunction" }).format(
+			regional.states.map((code) => DE_STATES[code] ?? code),
+		),
+	};
 }
 
 /**
  * What a listing of a locale's market covers when it does not cover the whole country, as a
- * catalog key of `Listing` and the places in the locale's words: Germany's pharmacies, listed for
- * the Länder that publish a current open list (`pharmacyCoverage`), and Sweden's health centres,
- * listed for the regions that publish theirs under an open licence (`healthCentreCoverage`,
- * "Västra Götalands län"). Null for a listing that covers its whole market.
+ * catalog key of `Listing` and the places in the locale's words: Germany's pharmacies, care homes
+ * and hospices, listed for the Länder that publish an open list (`pharmacyCoverage`,
+ * `careHomeCoverage`, `hospiceCoverage`), and Sweden's health centres, listed for the regions
+ * that publish theirs under an open licence (`healthCentreCoverage`, "Västra Götalands län").
+ * Null for a listing that covers its whole market.
  */
 export function listingCoverageOf(
 	locale: Locale,
 	listingSlug: string,
-): { key: "pharmacyCoverage" | "healthCentreCoverage"; places: string } | null {
-	const pharmacies = pharmacyCoverageOf(locale, listingSlug);
-	if (pharmacies) return { key: "pharmacyCoverage", places: pharmacies };
+): {
+	key: "pharmacyCoverage" | "careHomeCoverage" | "hospiceCoverage" | "healthCentreCoverage";
+	places: string;
+} | null {
+	const german = germanCoverageOf(locale, listingSlug);
+	if (german) return german;
 	if (marketOf(locale) !== "SE" || listingSlug !== SE_PROFESSIONS[SE_HEALTH_CENTRE]?.slug) {
 		return null;
 	}

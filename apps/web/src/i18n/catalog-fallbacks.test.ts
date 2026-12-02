@@ -170,6 +170,8 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"PractitionerPage.beds": ["IT", "PL"],
 	// What a listing covers when it does not cover the whole market (`listingCoverageOf`).
 	"Listing.pharmacyCoverage": ["DE"],
+	"Listing.careHomeCoverage": ["DE"],
+	"Listing.hospiceCoverage": ["DE"],
 	"Listing.gpCoverage": ["LV"],
 	"Listing.healthCentreCoverage": ["SE"],
 	// Croatia's listings of institutions, and its places' counts of doctors and institutions.

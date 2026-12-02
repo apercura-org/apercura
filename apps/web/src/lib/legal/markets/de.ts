@@ -48,11 +48,19 @@ const BRANDENBURG_DATASET =
 	germany.registries.find((source) => source.id === "de-apo-bb")?.url ?? DL_DE_BY_2;
 
 /** The licence of each German source, as the data page names it. */
-const LICENCE_OF: Readonly<Record<string, "destatis" | "ccBy" | "dlDeBy">> = {
+const LICENCE_OF: Readonly<Record<string, "destatis" | "ccBy" | "dlDeBy" | "dlDeZero">> = {
 	"de-destatis-khv": "destatis",
 	"de-destatis-gv": "destatis",
 	"de-apo-th": "ccBy",
 	"de-apo-bb": "dlDeBy",
+	"de-apo-be": "dlDeZero",
+	"de-pfl-nw": "dlDeBy",
+	"de-pfl-be": "dlDeZero",
+	"de-hos-be": "dlDeZero",
+	"de-pfl-bb": "dlDeZero",
+	"de-pfl-hh": "dlDeBy",
+	"de-pfl-th": "ccBy",
+	"de-hos-th": "ccBy",
 };
 
 /** The Impressum's facts (no host: it appears among the privacy page's processors). */

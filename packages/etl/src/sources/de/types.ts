@@ -1,10 +1,13 @@
 /**
  * The shape the German sources are parsed into: one row per facility (a hospital site, a
- * prevention or rehabilitation clinic, a pharmacy), ready for the merge (`../../merge-de.ts`).
+ * prevention or rehabilitation clinic, a pharmacy, a care home, a hospice), ready for the merge
+ * (`../../merge-de.ts`).
  */
 import type { DeIdScheme } from "@apercura/core";
 import {
+	DE_CARE_HOME,
 	DE_CHILDRENS_HOSPITAL,
+	DE_HOSPICE,
 	DE_HOSPITAL,
 	DE_PHARMACY,
 	DE_PSYCHIATRIC_HOSPITAL,
@@ -14,14 +17,41 @@ import {
 /**
  * The sources read, as named in `stats.sources` and the guards: the hospitals (`khv`) and the
  * prevention and rehabilitation clinics (`rhv`) of the statistical offices' yearly directory, two
- * worksheets of one workbook, and the pharmacy lists of Thuringia and Brandenburg.
+ * worksheets of one workbook; the pharmacy lists of Thuringia, Brandenburg and Berlin; and the
+ * care homes' and hospices' lists of North Rhine-Westphalia, Berlin, Brandenburg, Hamburg and
+ * Thuringia (#327), each read and left out on its own.
  */
-export const DE_SOURCE_IDS = ["khv", "rhv", "apo-th", "apo-bb"] as const;
+export const DE_SOURCE_IDS = [
+	"khv",
+	"rhv",
+	"apo-th",
+	"apo-bb",
+	"apo-be",
+	"pfl-nw",
+	"pfl-be",
+	"hos-be",
+	"pfl-bb",
+	"pfl-hh",
+	"pfl-th",
+	"hos-th",
+] as const;
 
 export type DeSourceId = (typeof DE_SOURCE_IDS)[number];
 
 /** The files downloaded: one per list, the directory's workbook holding two sources. */
-export const DE_FILE_IDS = ["destatis", "apo-th", "apo-bb"] as const;
+export const DE_FILE_IDS = [
+	"destatis",
+	"apo-th",
+	"apo-bb",
+	"apo-be",
+	"pfl-nw",
+	"pfl-be",
+	"hos-be",
+	"pfl-bb",
+	"pfl-hh",
+	"pfl-th",
+	"hos-th",
+] as const;
 
 export type DeFileId = (typeof DE_FILE_IDS)[number];
 
@@ -61,6 +91,54 @@ export const DE_SOURCES: Readonly<
 		siteSource: "de-apo-bb",
 		professions: [DE_PHARMACY],
 	},
+	"apo-be": {
+		file: "apo-be",
+		scheme: "DE-APO-BE",
+		siteSource: "de-apo-be",
+		professions: [DE_PHARMACY],
+	},
+	"pfl-nw": {
+		file: "pfl-nw",
+		scheme: "DE-PFL-NW",
+		siteSource: "de-pfl-nw",
+		professions: [DE_CARE_HOME],
+	},
+	"pfl-be": {
+		file: "pfl-be",
+		scheme: "DE-PFL-BE",
+		siteSource: "de-pfl-be",
+		professions: [DE_CARE_HOME],
+	},
+	"hos-be": {
+		file: "hos-be",
+		scheme: "DE-HOS-BE",
+		siteSource: "de-hos-be",
+		professions: [DE_HOSPICE],
+	},
+	"pfl-bb": {
+		file: "pfl-bb",
+		scheme: "DE-PFL-BB",
+		siteSource: "de-pfl-bb",
+		professions: [DE_CARE_HOME],
+	},
+	"pfl-hh": {
+		file: "pfl-hh",
+		scheme: "DE-PFL-HH",
+		siteSource: "de-pfl-hh",
+		professions: [DE_CARE_HOME],
+	},
+	"pfl-th": {
+		file: "pfl-th",
+		scheme: "DE-PFL-TH",
+		siteSource: "de-pfl-th",
+		professions: [DE_CARE_HOME],
+	},
+	"hos-th": {
+		file: "hos-th",
+		scheme: "DE-HOS-TH",
+		siteSource: "de-hos-th",
+		professions: [DE_HOSPICE],
+	},
 };
 
 /** File names in `--source-dir` (fixtures, offline runs). */
@@ -68,6 +146,14 @@ export const DE_FILES: Readonly<Record<DeFileId, string>> = {
 	destatis: "krankenhausverzeichnis.xlsx",
 	"apo-th": "apotheke_th.zip",
 	"apo-bb": "apotheken_bb.json",
+	"apo-be": "apotheken_be.json",
+	"pfl-nw": "heime_nw.json",
+	"pfl-be": "pflegeheime_be.json",
+	"hos-be": "hospize_be.json",
+	"pfl-bb": "pflegefonds_bb.csv",
+	"pfl-hh": "pflegeheime_hh.json",
+	"pfl-th": "altenheime_th.zip",
+	"hos-th": "hospiz_th.zip",
 };
 
 /** The `directory.practitioner_qualifications.source` of each kind of qualification. */
@@ -79,6 +165,10 @@ export const DE_QUALIFICATION_SOURCES = {
 	facilityType: "einrichtungstyp",
 	pharmacyType: "apotheke",
 	accessibility: "barrierefreiheit",
+	/** A care home's offers beside full-time care (short-term care, from NRW's merged entries). */
+	careOffer: "pflegeangebot",
+	/** A hospice's kind: stationary hospice or ambulant hospice service. */
+	hospiceType: "hospiz",
 } as const;
 
 export type DeQualification = {
@@ -123,7 +213,7 @@ export type ParseResult = {
 	quarantined: QuarantinedLine[];
 	/** Rows left out on purpose, by reason (a hospital's pharmacy, a duplicate…). */
 	skipped: Record<string, number>;
-	/** The directory's reporting year (`KHV_2024` → 2024); null for the pharmacy lists. */
+	/** The directory's reporting year (`KHV_2024` → 2024); null for the Länder's lists. */
 	edition: number | null;
 	counters: {
 		/** Facilities whose published number is shared by more rows: not stored. */

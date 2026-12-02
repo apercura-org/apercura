@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Latvian market (/lv) against the SYNTHETIC database seeded from packages/etl/fixtures/lv
@@ -477,17 +478,17 @@ test("Latvia's sitemaps list its pages at their Latvian paths", async ({ request
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/lv/pages-0.xml");
 	expect(index).toContain("/sitemaps/lv/praticiens-0.xml");
-	const places = await (await request.get("/sitemaps/lv/praticiens-0.xml")).text();
+	const places = await sitemapOf(request, "lv", "praticiens");
 	for (const path of [GP, CENTRE, PHARMACY, PHARMACY_BRANCH, HOSPITAL, HOSPITAL_BRANCH]) {
 		expect(places).toContain(`${path}</loc>`);
 	}
 	expect(places).not.toContain("/praticien/");
-	const listings = await (await request.get("/sitemaps/lv/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "lv", "listes");
 	expect(listings).toContain(`${RIGA_GPS}</loc>`);
 	expect(listings).toContain(`${MORE_GPS}</loc>`);
 	// A state city's town page is its own: never a URL of its own.
 	expect(listings).not.toContain("/lv/gimenes-arstu-prakses/riga/riga</loc>");
-	const hubs = await (await request.get("/sitemaps/lv/lieux-0.xml")).text();
+	const hubs = await sitemapOf(request, "lv", "lieux");
 	expect(hubs).toContain("/lv/katalogs/riga</loc>");
 	expect(hubs).toContain("/lv/katalogs/siguldas-novads/sigulda</loc>");
 	expect(hubs).not.toContain("/lv/katalogs/riga/riga</loc>");
@@ -505,7 +506,7 @@ test("Latvia's sitemaps list its pages at their Latvian paths", async ({ request
 		expect(pages).toContain(`${path}</loc>`);
 	}
 	expect(pages).not.toContain("/lv/pro</loc>");
-	const french = await (await request.get("/sitemaps/fr/praticiens-0.xml")).text();
+	const french = await sitemapOf(request, "fr", "praticiens");
 	expect(french).not.toContain("/lv/");
 	const robots = await (await request.get("/robots.txt")).text();
 	expect(robots).toContain("Disallow: /lv/meklet");

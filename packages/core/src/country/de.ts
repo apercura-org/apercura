@@ -12,6 +12,8 @@ const CC_BY_4 = "Creative Commons Namensnennung 4.0 International (CC BY 4.0)";
 const CC_BY_4_URL = "https://creativecommons.org/licenses/by/4.0/deed.de";
 const DL_DE_BY_2 = "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0)";
 const DL_DE_BY_2_URL = "https://www.govdata.de/dl-de/by-2-0";
+const DL_DE_ZERO_2 = "Datenlizenz Deutschland – Zero – Version 2.0 (dl-de/zero-2-0)";
+const DL_DE_ZERO_2_URL = "https://www.govdata.de/dl-de/zero-2-0";
 /** Destatis's terms, printed on every edition: reproduction and distribution with the source. */
 const DESTATIS_TERMS =
 	"Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet";
@@ -60,12 +62,25 @@ export const DE_STATES: Readonly<Record<string, string>> = {
 };
 
 /**
- * The Länder whose pharmacies are listed: Thuringia and Brandenburg, whose supervising
- * authorities publish their lists of pharmacies as open data. Every other Land's list is not
- * open, or not current (Saarland's open list was captured in March 2021), so the pharmacies'
- * pages name these Länder.
+ * The Länder whose pharmacies are listed: Thuringia, Brandenburg and Berlin, whose authorities
+ * publish their lists of pharmacies as open data (Berlin's describes the 3rd of July 2024: its
+ * date is printed). Every other Land's list is not open, or not current (Saarland's open list was
+ * captured in March 2021), so the pharmacies' pages name these Länder.
  */
-export const DE_PHARMACY_STATES: readonly string[] = ["16", "12"];
+export const DE_PHARMACY_STATES: readonly string[] = ["16", "12", "11"];
+
+/**
+ * The Länder whose care homes are listed (#327): North Rhine-Westphalia (the Heimfinder NRW),
+ * Berlin, Brandenburg, Hamburg and Thuringia, whose ministries publish their lists of care homes
+ * as open data. The care homes' pages name these Länder.
+ */
+export const DE_CARE_HOME_STATES: readonly string[] = ["11", "12", "02", "05", "16"];
+
+/** The Länder whose hospices are listed: Berlin and Thuringia. */
+export const DE_HOSPICE_STATES: readonly string[] = ["11", "16"];
+
+/** The day Berlin's list of pharmacies describes ("Stand 03.07.2024", LAGeSo). */
+export const DE_BERLIN_PHARMACIES_AS_OF = "2024-07-03";
 
 /**
  * The Land whose list each regional source is, by registry id (the activities' sources): what
@@ -75,6 +90,14 @@ export const DE_PHARMACY_STATES: readonly string[] = ["16", "12"];
 export const DE_LIST_STATES: Readonly<Record<string, string>> = {
 	"de-apo-th": "16",
 	"de-apo-bb": "12",
+	"de-apo-be": "11",
+	"de-pfl-nw": "05",
+	"de-pfl-be": "11",
+	"de-hos-be": "11",
+	"de-pfl-bb": "12",
+	"de-pfl-hh": "02",
+	"de-pfl-th": "16",
+	"de-hos-th": "16",
 };
 
 /**
@@ -99,13 +122,16 @@ const scheme = (id: DeIdScheme, name: string, issuer: string): IdentifierScheme 
  * Germany, opened from the directory of hospitals and of prevention and rehabilitation clinics
  * that the statistical offices publish every year (Statistisches Bundesamt, "Verzeichnis der
  * Krankenhäuser und Vorsorge- oder Rehabilitationseinrichtungen"; reproduction allowed with the
- * source) and the pharmacy lists of the Länder that publish a current one as open data (Thuringia under CC
- * BY 4.0, Brandenburg under dl-de/by-2-0), placed in the Länder, Kreise and Gemeinden
+ * source), the pharmacy lists of the Länder that publish one as open data (Thuringia under CC
+ * BY 4.0, Brandenburg under dl-de/by-2-0, Berlin's of July 2024 under dl-de/zero-2-0) and the
+ * care homes' and hospices' lists of North Rhine-Westphalia, Berlin, Brandenburg, Hamburg and
+ * Thuringia (#327: dl-de/by-2-0, dl-de/zero-2-0, CC BY 4.0), placed in the Länder, Kreise and Gemeinden
  * of Destatis's municipalities' directory (GV-ISys) by their official code. The hospital
  * directory publishes no coordinates: a site is located at its Gemeinde's geographic centre, at
  * city precision. Facilities only: Germany's registers of doctors and dentists are not open
  * (docs/adr/0002-multi-country.md, "Germany"), and the hospital directory's e-mail and web
- * addresses, operators' names, beds and pseudonymous ids are never stored. No booking and no
+ * addresses, operators' names, beds and pseudonymous ids are never stored, nor the care lists'
+ * contact persons, e-mail addresses, operators and free places. No booking and no
  * e-identity claim: a facility claims its page with documents checked by an administrator.
  */
 export const germany: CountryAdapter = {
@@ -163,6 +189,111 @@ export const germany: CountryAdapter = {
 				"© Landesamt für Arbeitsschutz, Verbraucherschutz und Gesundheit Brandenburg, dl-de/by-2-0 (Daten geändert)",
 			provides: ["practitioners", "activities"],
 		},
+		{
+			id: "de-apo-be",
+			name: "Apothekenstandorte Berlin",
+			publisher:
+				"Senatsverwaltung für Wissenschaft, Gesundheit und Pflege Berlin, Datenbestand des Landesamtes für Gesundheit und Soziales (LAGeSo), über die GDI Berlin",
+			url: "https://gdi.berlin.de/geonetwork/srv/ger/catalog.search#/metadata/b1377689-ce9c-4f1b-8bc4-5b37ed421dab",
+			licence: DL_DE_ZERO_2,
+			licenceUrl: DL_DE_ZERO_2_URL,
+			// dl-de/zero asks for no attribution; the source is named all the same.
+			attribution: "Senatsverwaltung für Wissenschaft, Gesundheit und Pflege Berlin / LAGeSo",
+			// "Datenbestand des Landesamtes für Gesundheit und Soziales Berlin (LAGeSo), Stand
+			// 03.07.2024": the list has not been updated since, whatever day it is read.
+			asOf: DE_BERLIN_PHARMACIES_AS_OF,
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "de-pfl-nw",
+			name: "Heimfinder NRW",
+			publisher:
+				"Ministerium für Arbeit, Gesundheit und Soziales des Landes Nordrhein-Westfalen (MAGS), über den Kreis Viersen",
+			url: "https://open.nrw/dataset/heimfinder_nrw_1616492841",
+			licence: DL_DE_BY_2,
+			licenceUrl: DL_DE_BY_2_URL,
+			attribution:
+				"© Ministerium für Arbeit, Gesundheit und Soziales des Landes Nordrhein-Westfalen (Heimfinder NRW), dl-de/by-2-0 (Daten geändert)",
+			// Updated every day from the WTG notifications: the import's day is the data's.
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "de-pfl-be",
+			name: "Ausgewählte Pflege- und pflegeflankierende Angebote in Berlin",
+			publisher:
+				"Senatsverwaltung für Wissenschaft, Gesundheit und Pflege Berlin (Landespflegestrukturplanung), über die GDI Berlin",
+			url: "https://gdi.berlin.de/geonetwork/srv/ger/catalog.search#/metadata/b0122abe-5bdc-4f1a-bfdf-7f544d99d81a",
+			licence: DL_DE_ZERO_2,
+			licenceUrl: DL_DE_ZERO_2_URL,
+			attribution: "Senatsverwaltung für Wissenschaft, Gesundheit und Pflege Berlin",
+			// The lineage: "Fachverfahren TOPqw - 15.01.2026".
+			asOf: "2026-01-15",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "de-hos-be",
+			name: "Ausgewählte Pflege- und pflegeflankierende Angebote in Berlin",
+			publisher:
+				"Senatsverwaltung für Wissenschaft, Gesundheit und Pflege Berlin (Landespflegestrukturplanung), über die GDI Berlin",
+			url: "https://gdi.berlin.de/geonetwork/srv/ger/catalog.search#/metadata/b0122abe-5bdc-4f1a-bfdf-7f544d99d81a",
+			licence: DL_DE_ZERO_2,
+			licenceUrl: DL_DE_ZERO_2_URL,
+			attribution: "Senatsverwaltung für Wissenschaft, Gesundheit und Pflege Berlin",
+			asOf: "2026-01-15",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "de-pfl-bb",
+			name: "Einrichtungs- und Pflegeschulverzeichnis – Pflegefonds Brandenburg",
+			publisher: "Landesamt für Soziales und Versorgung des Landes Brandenburg (LASV)",
+			url: "https://www.govdata.de/suche/daten/einrichtungs-und-pflegeschulverzeichnis-pflegefonds-brandenburg2bd2f",
+			licence: DL_DE_ZERO_2,
+			licenceUrl: DL_DE_ZERO_2_URL,
+			attribution: "Landesamt für Soziales und Versorgung des Landes Brandenburg (LASV)",
+			// "Stand: 31.12.2025", the dataset's own description.
+			asOf: "2025-12-31",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "de-pfl-hh",
+			name: "Vollstationäre Pflegeeinrichtungen Hamburg",
+			publisher:
+				"Freie und Hansestadt Hamburg, Behörde für Arbeit, Gesundheit, Soziales, Familie und Integration",
+			url: "https://geodienste.hamburg.de/HH_WFS_Vollstationaere_Pflegeeinrichtungen?service=WFS&request=GetCapabilities",
+			licence: DL_DE_BY_2,
+			licenceUrl: DL_DE_BY_2_URL,
+			// The capabilities' own Quellenvermerk.
+			attribution:
+				"Freie und Hansestadt Hamburg, Behörde für Arbeit, Gesundheit, Soziales, Familie und Integration, dl-de/by-2-0 (Daten geändert)",
+			// Updated every month: the import's day is the data's.
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "de-pfl-th",
+			name: "Alten- und Pflegeheime in Thüringen",
+			publisher:
+				"Thüringer Ministerium für Soziales, Gesundheit, Arbeit und Familie (TMSGAF), über die Geodateninfrastruktur Thüringen (GDI-Th)",
+			url: "https://registry.gdi-de.org/id/de.th.csw/e127d42c-3a44-40d7-9739-9efab7ea6f5d",
+			licence: CC_BY_4,
+			licenceUrl: CC_BY_4_URL,
+			attribution: "© GDI-Th",
+			// The files of December 2023 (record created 2023-12-01, files written 2023-12-05).
+			asOf: "2023-12",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "de-hos-th",
+			name: "Hospizstandorte und Hilfsangebote in Thüringen",
+			publisher:
+				"Thüringer Hospiz- und Palliativverband, über die Geodateninfrastruktur Thüringen (GDI-Th)",
+			url: "https://registry.gdi-de.org/id/de.th.csw/ef22d885-56c7-439e-9787-50e1d70f91cb",
+			licence: CC_BY_4,
+			licenceUrl: CC_BY_4_URL,
+			attribution: "© GDI-Th",
+			// The record's revision of the 1st of April 2026.
+			asOf: "2026-04-01",
+			provides: ["practitioners", "activities"],
+		},
 	],
 	practitionerIds: [
 		scheme("DE-KHV", "Hospital site key (derived)", "Apercura, from the Destatis directory"),
@@ -173,6 +304,22 @@ export const germany: CountryAdapter = {
 		),
 		scheme("DE-APO-TH", "Pharmacy file number", "Freistaat Thüringen"),
 		scheme("DE-APO-BB", "Pharmacy key (derived)", "Apercura, from Brandenburg's list"),
+		scheme("DE-APO-BE", "Pharmacy key (derived)", "Apercura, from Berlin's list"),
+		scheme("DE-PFL-NW", "Care home key (derived)", "Apercura, from the Heimfinder NRW"),
+		scheme(
+			"DE-PFL-BE",
+			"Institutionskennzeichen (IK)",
+			"Arbeitsgemeinschaft Institutionskennzeichen",
+		),
+		scheme(
+			"DE-HOS-BE",
+			"Institutionskennzeichen (IK)",
+			"Arbeitsgemeinschaft Institutionskennzeichen",
+		),
+		scheme("DE-PFL-BB", "Care home key (derived)", "Apercura, from Brandenburg's Pflegefonds list"),
+		scheme("DE-PFL-HH", "Care home key (derived)", "Apercura, from Hamburg's list"),
+		scheme("DE-PFL-TH", "Care home key (derived)", "Apercura, from Thuringia's list"),
+		scheme("DE-HOS-TH", "Hospice key (derived)", "Apercura, from Thuringia's list"),
 	],
 	taxonomy: {
 		professions: DE_PROFESSIONS,

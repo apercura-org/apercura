@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Danish market (/dk) against the SYNTHETIC database seeded from packages/etl/fixtures/dk
@@ -189,6 +190,6 @@ test("a search for a Danish place and kind lands on its listing", async ({ reque
 test("the sitemaps list Denmark's pages under /sitemaps/dk", async ({ request }) => {
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/dk/");
-	const pages = await (await request.get("/sitemaps/dk/praticiens-0.xml")).text();
+	const pages = await sitemapOf(request, "dk", "praticiens");
 	expect(pages).toContain(`${PHARMACY}<`);
 });

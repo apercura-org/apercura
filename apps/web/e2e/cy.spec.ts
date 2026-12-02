@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Cypriot market (/cy) against the SYNTHETIC database seeded from packages/etl/fixtures/cy
@@ -249,6 +250,6 @@ test("a search for a town with none of the kind lands on its district's listing 
 test("the sitemaps list Cyprus's pages under /sitemaps/cy", async ({ request }) => {
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/cy/");
-	const pages = await (await request.get("/sitemaps/cy/praticiens-0.xml")).text();
+	const pages = await sitemapOf(request, "cy", "praticiens");
 	expect(pages).toContain(`${PHARMACY}<`);
 });

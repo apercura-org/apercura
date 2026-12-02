@@ -111,7 +111,8 @@ export async function ProfessionSection({
 	// Germany lists facilities: a hospital or clinic has its departments, its emergency care
 	// level and modules, the kind of its operator and of the facility (the Destatis directory's
 	// words, in German); a Thuringian pharmacy whether it is a main pharmacy or a branch and its
-	// accessibility as the Land publishes it.
+	// accessibility as the Land publishes it; a care home whether it offers short-term care, a
+	// hospice whether it is a stationary hospice or an ambulant hospice service (#327).
 	const german = payload.country === "DE";
 	const germanLabels = (source: string) =>
 		german
@@ -129,14 +130,16 @@ export async function ProfessionSection({
 				{ key: "facilityType", values: germanLabels("einrichtungstyp") },
 				{ key: "operator", values: germanLabels("traeger") },
 				{ key: "pharmacyType", values: germanLabels("apotheke") },
+				{ key: "careOffer", values: germanLabels("pflegeangebot") },
+				{ key: "hospiceType", values: germanLabels("hospiz") },
 				{ key: "accessibility", values: germanLabels("barrierefreiheit") },
 			].filter(
 				(fact) =>
 					fact.values.length > 0 ||
-					// A hospital or clinic without departments says so; a pharmacy has none.
+					// A hospital or clinic without departments says so; a pharmacy, care home or
+					// hospice has none.
 					(fact.key === "departments" &&
-						payload.idScheme.startsWith("DE-") &&
-						!payload.idScheme.startsWith("DE-APO")),
+						(payload.idScheme === "DE-KHV" || payload.idScheme === "DE-RHV")),
 			)
 		: [];
 	// Estonia lists providers and pharmacies: a provider's activity licences, each with its number

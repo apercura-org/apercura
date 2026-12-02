@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The German market (/de) against the SYNTHETIC database seeded from packages/etl/fixtures/de
@@ -18,6 +19,13 @@ const PHARMACY_TH = "/de/einrichtung/beispiel-apotheke-th9001";
 const PHARMACY_TH_BRANCH = "/de/einrichtung/probe-apotheke-im-zentrum-th9003";
 const PHARMACY_BB = "/de/einrichtung/fiktiv-apotheke-am-park-bbef2771a4ae";
 const BERLIN_HOSPITALS = "/de/krankenhaeuser/berlin";
+// The Länder's care homes, hospices and Berlin's pharmacies (#327).
+const CARE_HOME_NW = "/de/einrichtung/seniorenzentrum-beispielhof-pnw393d4613cb";
+const CARE_HOME_BE = "/de/einrichtung/pflegewohnheim-am-fiktivpark-pbe509990001";
+const CARE_HOME_BB = "/de/einrichtung/pflegeheim-probehaus-pbb83ef216811";
+const HOSPICE_BE = "/de/einrichtung/hospiz-musterhaus-hbe469990001";
+const HOSPICE_TH = "/de/einrichtung/hospiz-am-musterberg-htha27bbbb96f";
+const PHARMACY_BE = "/de/einrichtung/fiktiv-apotheke-am-gendarmenmarkt-bec86a5edf38";
 
 test.use({ locale: "de-DE" });
 
@@ -37,6 +45,13 @@ const PAGES = [
 	PHARMACY_TH,
 	PHARMACY_TH_BRANCH,
 	PHARMACY_BB,
+	"/de/pflegeheime",
+	"/de/pflegeheime/koeln",
+	"/de/hospize",
+	CARE_HOME_NW,
+	CARE_HOME_BB,
+	HOSPICE_BE,
+	PHARMACY_BE,
 	"/de/verzeichnis",
 	"/de/verzeichnis/landkreis-muenchen",
 	"/de/verzeichnis/landkreis-muenchen/unterhaching",
@@ -138,15 +153,95 @@ test("a Thuringian pharmacy: its kind, its accessibility, its own source", async
 	await expect(page.getByText("Fachabteilungen", { exact: true })).toHaveCount(0);
 });
 
-test("the pharmacies say they cover Thüringen and Brandenburg only", async ({ page }) => {
+test("the pharmacies say they cover Thüringen, Brandenburg and Berlin only", async ({ page }) => {
 	for (const path of ["/de/apotheken", "/de/apotheken/erfurt"]) {
 		await page.goto(path);
 		await expect(
-			page.getByText(/Apotheken werden nur für Thüringen und Brandenburg aufgeführt/).first(),
+			page
+				.getByText(/Apotheken werden nur für Thüringen, Brandenburg und Berlin aufgeführt/)
+				.first(),
 		).toBeVisible();
 	}
 	await page.goto(BERLIN_HOSPITALS);
-	await expect(page.getByText(/nur für Thüringen und Brandenburg/)).toHaveCount(0);
+	await expect(page.getByText(/nur für Thüringen, Brandenburg und Berlin/)).toHaveCount(0);
+});
+
+test("a care home: the facility, its short-term care, its own source, never a person (#327)", async ({
+	page,
+}) => {
+	await page.goto(CARE_HOME_NW);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Seniorenzentrum Beispielhof/);
+	await expect(page.getByText("Pflegeheim", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText("Weitere Angebote", { exact: true })).toBeVisible();
+	await expect(page.getByText("Kurzzeitpflege", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText(/Heimfinder NRW/).first()).toBeVisible();
+	await expect(page.getByText(/dl-de\/by-2-0/).first()).toBeVisible();
+	await expect(page.getByRole("link", { name: /0221 / }).first()).toHaveAttribute(
+		"href",
+		/^tel:\+49221/,
+	);
+	// A care home has no departments; the list's contact person and e-mail are never shown.
+	await expect(page.getByText("Fachabteilungen", { exact: true })).toHaveCount(0);
+	const text = (await page.locator("main").textContent()) ?? "";
+	expect(text).not.toMatch(/Kontaktperson|example\.test/);
+	const data = await graphOf(page);
+	const home = data.find((item) => item["@type"] === "MedicalOrganization");
+	expect(home?.name).toBe("Seniorenzentrum Beispielhof");
+	expect(home?.identifier).toMatchObject({ propertyID: "DE-PFL-NW" });
+	expect(
+		data.some((item) => ["Person", "IndividualPhysician", "Physician"].includes(item["@type"])),
+	).toBe(false);
+	// Brandenburg's list: dated, without the owner's name, at its Gemeinde's centre.
+	await page.goto(CARE_HOME_BB);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Pflegeheim Probehaus$/);
+	await expect(page.getByText(/Stand 31\. Dezember 2025/).first()).toBeVisible();
+	await expect(page.getByText(/Mustermann/)).toHaveCount(0);
+	// Berlin's list: keyed by its IK.
+	await page.goto(CARE_HOME_BE);
+	await expect(page.getByText("509990001", { exact: false }).first()).toBeVisible();
+	await expect(page.getByText(/Stand 15\. Januar 2026/).first()).toBeVisible();
+});
+
+test("a hospice: stationary or ambulant, its own list's date (#327)", async ({ page }) => {
+	await page.goto(HOSPICE_BE);
+	await expect(page.getByText("Hospiz", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText("Stationäres Hospiz", { exact: true })).toBeVisible();
+	expect((await graphOf(page)).some((item) => item["@type"] === "MedicalOrganization")).toBe(true);
+	await page.goto(HOSPICE_TH);
+	await expect(page.getByText("Stationäres Hospiz", { exact: true })).toBeVisible();
+	await expect(page.getByText(/Stand 1\. April 2026/).first()).toBeVisible();
+	await expect(page.getByText("© GDI-Th", { exact: false }).first()).toBeVisible();
+});
+
+test("Berlin's pharmacies print their list's date: July 2024 (#327)", async ({ page }) => {
+	await page.goto(PHARMACY_BE);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+		/Fiktiv-Apotheke am Gendarmenmarkt/,
+	);
+	await expect(page.getByText(/Stand 3\. Juli 2024/).first()).toBeVisible();
+	expect((await graphOf(page)).some((item) => item["@type"] === "Pharmacy")).toBe(true);
+	await page.goto("/de/apotheken/berlin");
+	await expect(page.getByText(/Stand 3\. Juli 2024/).first()).toBeVisible();
+});
+
+test("the care homes and hospices say which Länder they cover (#327)", async ({ page }) => {
+	for (const path of ["/de/pflegeheime", "/de/pflegeheime/koeln"]) {
+		await page.goto(path);
+		await expect(
+			page
+				.getByText(
+					/Pflegeheime werden nur für Berlin, Brandenburg, Hamburg, Nordrhein-Westfalen und Thüringen aufgeführt/,
+				)
+				.first(),
+		).toBeVisible();
+	}
+	await page.goto("/de/hospize");
+	await expect(
+		page.getByText(/Hospize werden nur für Berlin und Thüringen aufgeführt/).first(),
+	).toBeVisible();
+	// The Thuringian list's care homes date from December 2023: the listing says so.
+	await page.goto("/de/pflegeheime/jena");
+	await expect(page.getByText(/Stand Dezember 2023/).first()).toBeVisible();
 });
 
 test("a kreisfreie Stadt's city page is its Kreis's page", async ({ page }) => {
@@ -187,6 +282,15 @@ test("everyday words go straight to their German listing", async ({ page }) => {
 	await expect(page).toHaveURL(/\/de\/krankenhaeuser\/berlin$/);
 	await page.goto("/de/suche?quoi=Apotheke&ou=Erfurt");
 	await expect(page).toHaveURL(/\/de\/apotheken\/erfurt$/);
+	// Care homes and hospices (#327).
+	await page.goto("/de/suche?quoi=Pflegeheim");
+	await expect(page).toHaveURL(/\/de\/pflegeheime$/);
+	await page.goto(`/de/suche?quoi=Altenheim&ou=${encodeURIComponent("Köln")}`);
+	await expect(page).toHaveURL(/\/de\/pflegeheime\/koeln$/);
+	await page.goto("/de/suche?quoi=Seniorenheim&ou=Hamburg");
+	await expect(page).toHaveURL(/\/de\/pflegeheime\/hamburg$/);
+	await page.goto("/de/suche?quoi=Hospiz");
+	await expect(page).toHaveURL(/\/de\/hospize$/);
 	await page.goto("/de/suche?quoi=Hausarzt");
 	await expect(
 		page.getByRole("heading", { name: "„Hausarzt“ ist noch nicht im Verzeichnis" }),
@@ -198,7 +302,10 @@ test("the German home lists kinds and Kreise, and joins the homes' hreflang", as
 	await page.goto("/de");
 	await expect(page.getByRole("link", { name: /Krankenhäuser/ }).first()).toBeVisible();
 	await expect(page.getByRole("link", { name: /^Landkreis München/ }).first()).toBeVisible();
-	await expect(page.getByText(/nur für Thüringen und Brandenburg/).first()).toBeVisible();
+	await expect(
+		page.getByText(/Apotheken werden für Thüringen, Brandenburg und Berlin aufgeführt/).first(),
+	).toBeVisible();
+	await expect(page.getByRole("link", { name: /Pflegeheime/ }).first()).toBeVisible();
 	await expect(page.locator('link[rel="alternate"][hreflang="de-DE"]')).toHaveAttribute(
 		"href",
 		/\/de$/,
@@ -224,13 +331,17 @@ test("Germany's sitemaps list its pages at their German paths", async ({ request
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/de/pages-0.xml");
 	expect(index).toContain("/sitemaps/de/praticiens-0.xml");
-	const facilities = await (await request.get("/sitemaps/de/praticiens-0.xml")).text();
+	const facilities = await sitemapOf(request, "de", "praticiens");
 	expect(facilities).toContain(`${HOSPITAL}</loc>`);
+	expect(facilities).toContain(`${CARE_HOME_NW}</loc>`);
+	expect(facilities).toContain(`${HOSPICE_TH}</loc>`);
 	expect(facilities).not.toContain("/praticien/");
-	const listings = await (await request.get("/sitemaps/de/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "de", "listes");
 	// Potsdam, a kreisfreie Stadt: its Kreis's listing, never a city listing of its own.
 	expect(listings).toContain("/de/krankenhaeuser/potsdam</loc>");
 	expect(listings).not.toContain("/de/krankenhaeuser/potsdam/potsdam</loc>");
+	expect(listings).toContain("/de/pflegeheime/koeln</loc>");
+	expect(listings).toContain("/de/hospize/jena</loc>");
 	expect(listings).toContain("/de/krankenhaeuser/landkreis-muenchen/garching-b-muenchen</loc>");
 	const pages = await (await request.get("/sitemaps/de/pages-0.xml")).text();
 	expect(pages).toContain("/de/impressum</loc>");
@@ -238,7 +349,7 @@ test("Germany's sitemaps list its pages at their German paths", async ({ request
 	expect(pages).toContain("/de/barrierefreiheit</loc>");
 	expect(pages).toContain("/de/daten</loc>");
 	expect(pages).not.toContain("/de/pro</loc>");
-	const french = await (await request.get("/sitemaps/fr/praticiens-0.xml")).text();
+	const french = await sitemapOf(request, "fr", "praticiens");
 	expect(french).not.toContain("/de/");
 	const robots = await (await request.get("/robots.txt")).text();
 	expect(robots).toContain("Disallow: /de/suche");

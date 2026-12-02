@@ -242,8 +242,8 @@ come from OpenStreetMap ([data-import.md](./data-import.md#italy)).
 
 Germany (`/de`) has its own import, from the statistical offices' yearly
 directory of hospitals and of prevention and rehabilitation clinics (Destatis,
-about 3,800 facilities) and the pharmacy lists of Thuringia and Brandenburg
-(about 1,000):
+about 3,800 facilities), the pharmacy lists of Thuringia, Brandenburg and Berlin
+(about 1,700) and the care homes' and hospices' lists of five Länder (about 3,350):
 
 ```sh
 apercura-compose run --rm --entrypoint "apercura etl:de" etl

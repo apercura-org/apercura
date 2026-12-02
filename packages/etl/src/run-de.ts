@@ -1,8 +1,10 @@
 /**
  * `etl:de`: monthly import of Germany's facilities into the shared directory, `country = 'DE'`,
  * from the statistical offices' yearly directory of hospitals and of prevention and
- * rehabilitation clinics (Destatis; reproduction allowed with the source) and the pharmacy lists
- * of Thuringia (CC BY 4.0) and Brandenburg (dl-de/by-2-0).
+ * rehabilitation clinics (Destatis; reproduction allowed with the source), the pharmacy lists
+ * of Thuringia (CC BY 4.0), Brandenburg (dl-de/by-2-0) and Berlin (dl-de/zero-2-0, July 2024),
+ * and the care homes' and hospices' lists of North Rhine-Westphalia and Hamburg (dl-de/by-2-0),
+ * Berlin and Brandenburg (dl-de/zero-2-0) and Thuringia (CC BY 4.0) (#327).
  *
  * download each file (the directory's newest edition among the addresses tried, checksummed,
  * retried) -> an unchanged set of files ends the run (exit 0, a cheap no-op) -> guards per
@@ -58,8 +60,16 @@ import {
 import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
+import {
+	parseBerlinCare,
+	parseBrandenburgCare,
+	parseHamburgCare,
+	parseNrwHomes,
+	parseThuringiaCare,
+	parseThuringiaHospices,
+} from "./sources/de/care";
 import { latestDirectoryLink, parseDestatis } from "./sources/de/destatis";
-import { parseBrandenburg, parseThuringia } from "./sources/de/pharmacies";
+import { parseBerlinPharmacies, parseBrandenburg, parseThuringia } from "./sources/de/pharmacies";
 import { fetchDePlaceSources, importDePlaces, readDePlaceSources } from "./sources/de/places";
 import {
 	DE_FILES,
@@ -94,6 +104,31 @@ type PreviousDeRun = {
 	/** The version of the closures it applied (`stats.closures.digest`), null before #287. */
 	closures: string | null;
 };
+
+/** Parses one of the Länder's lists (every source but the directory's two sheets). */
+export function parseList(source: Exclude<DeSourceId, "khv" | "rhv">, data: Buffer): ParseResult {
+	switch (source) {
+		case "apo-th":
+			return parseThuringia(data);
+		case "apo-bb":
+			return parseBrandenburg(data);
+		case "apo-be":
+			return parseBerlinPharmacies(data);
+		case "pfl-nw":
+			return parseNrwHomes(data);
+		case "pfl-be":
+		case "hos-be":
+			return parseBerlinCare(source, data);
+		case "pfl-bb":
+			return parseBrandenburgCare(data);
+		case "pfl-hh":
+			return parseHamburgCare(data);
+		case "pfl-th":
+			return parseThuringiaCare(data);
+		case "hos-th":
+			return parseThuringiaHospices(data);
+	}
+}
 
 /** The files a set of sources reads (the directory's workbook once for both of its sheets). */
 export const filesOf = (sources: readonly DeSourceId[]): DeFileId[] => [
@@ -180,7 +215,7 @@ async function runLocked(
 	if (!run) throw new Error("Could not create the etl_runs row");
 	const runId = run.id;
 	log(
-		`Run ${runId}: Germany, Destatis and Länder pharmacies (${options.sources.join(", ")})${options.dryRun ? " (dry run)" : ""}`,
+		`Run ${runId}: Germany, Destatis and the Länder's lists (${options.sources.join(", ")})${options.dryRun ? " (dry run)" : ""}`,
 	);
 
 	const timer = new StepTimer(log);
@@ -325,9 +360,7 @@ async function runLocked(
 					result =
 						source === "khv" || source === "rhv"
 							? await parseDestatis(source, data)
-							: source === "apo-th"
-								? parseThuringia(data)
-								: parseBrandenburg(data);
+							: parseList(source, data);
 				} catch (error) {
 					sourceErrors[source] = `parse: ${error instanceof Error ? error.message : String(error)}`;
 					log(`${source}: left out of this run (${sourceErrors[source]})`);

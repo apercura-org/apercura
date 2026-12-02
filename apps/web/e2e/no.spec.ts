@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Norwegian market (/no) against the SYNTHETIC database seeded from packages/etl/fixtures/no
@@ -231,10 +232,10 @@ test("a search for a Norwegian place and kind lands on its listing", async ({ re
 test("the sitemaps list Norway's pages under /sitemaps/no", async ({ request }) => {
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/no/");
-	const pages = await (await request.get("/sitemaps/no/praticiens-0.xml")).text();
+	const pages = await sitemapOf(request, "no", "praticiens");
 	expect(pages).toContain(`${HOSPITAL}<`);
 	expect(pages).toContain(`${PHARMACY}<`);
-	const listings = await (await request.get("/sitemaps/no/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "no", "listes");
 	expect(listings).toContain(`${OSLO_GP_OFFICES}<`);
 	// Oslo, a municipality that is its county, has no URL of its own.
 	expect(listings).not.toContain("/oslo/oslo<");

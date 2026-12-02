@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Slovak market (/sk) against the SYNTHETIC database seeded from packages/etl/fixtures/sk
@@ -183,6 +184,6 @@ test("a search in a region not covered yet says so, and names the regions that a
 test("the sitemaps list Slovakia's pages under /sitemaps/sk", async ({ request }) => {
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/sk/");
-	const pages = await (await request.get("/sitemaps/sk/praticiens-0.xml")).text();
+	const pages = await sitemapOf(request, "sk", "praticiens");
 	expect(pages).toContain(`${PHARMACY}<`);
 });

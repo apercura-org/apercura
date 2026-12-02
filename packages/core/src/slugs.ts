@@ -515,10 +515,11 @@ export function parseLtFacilitySegment(segment: string): LtFacilitySegment | nul
 /**
  * German identifiers: one scheme per source, so a source that fails to import keeps its rows.
  * Neither the Destatis directory of hospitals and of prevention and rehabilitation clinics nor
- * the Länder's pharmacy lists publish a national number: the hospital directory's `KH_ID` is a
- * pseudonym drawn anew for every edition. A site's key is therefore derived from what it is
- * (its municipality, address and names, `packages/etl/src/sources/de`), ten hexadecimal digits; a pharmacy list's
- * key is the number the supervising authority gives the pharmacy where the list prints one. The
+ * the Länder's pharmacy, care-home and hospice lists publish a national number: the hospital
+ * directory's `KH_ID` is a pseudonym drawn anew for every edition. A site's key is therefore
+ * derived from what it is (its municipality, address and names, `packages/etl/src/sources/de`),
+ * ten hexadecimal digits; where a list prints a number of its own, the key is that number: the
+ * file number the supervising authority gives a pharmacy, a Berlin care home's or hospice's IK. The
  * letters before the key name the source in a page URL (docs/data-import.md, "Germany").
  */
 export const DE_ID_SCHEMES = {
@@ -530,6 +531,22 @@ export const DE_ID_SCHEMES = {
 	"DE-APO-TH": { prefix: "th", pattern: /^[1-9]\d{0,6}$/ },
 	/** A pharmacy of Brandenburg's list: derived key (the list's feature ids are row numbers). */
 	"DE-APO-BB": { prefix: "bb", pattern: /^[0-9a-f]{10}$/ },
+	/** A pharmacy of Berlin's list: derived key (its only id, `gc_id`, is the address's). */
+	"DE-APO-BE": { prefix: "be", pattern: /^[0-9a-f]{10}$/ },
+	/** A care home of NRW's Heimfinder: derived key of its address (one page per address). */
+	"DE-PFL-NW": { prefix: "pnw", pattern: /^[0-9a-f]{10}$/ },
+	/** A care home of Berlin's list: its Institutionskennzeichen (IK), nine digits. */
+	"DE-PFL-BE": { prefix: "pbe", pattern: /^\d{9}$/ },
+	/** A hospice of Berlin's list: its Institutionskennzeichen (IK), nine digits. */
+	"DE-HOS-BE": { prefix: "hbe", pattern: /^\d{9}$/ },
+	/** A care home of Brandenburg's Pflegefonds list: derived key (the list numbers nothing). */
+	"DE-PFL-BB": { prefix: "pbb", pattern: /^[0-9a-f]{10}$/ },
+	/** A care home of Hamburg's list: derived key. */
+	"DE-PFL-HH": { prefix: "phh", pattern: /^[0-9a-f]{10}$/ },
+	/** A care home of Thuringia's list: derived key. */
+	"DE-PFL-TH": { prefix: "pth", pattern: /^[0-9a-f]{10}$/ },
+	/** A hospice or ambulant hospice service of Thuringia's list: derived key. */
+	"DE-HOS-TH": { prefix: "hth", pattern: /^[0-9a-f]{10}$/ },
 } as const;
 
 export type DeIdScheme = keyof typeof DE_ID_SCHEMES;

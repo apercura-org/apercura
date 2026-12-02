@@ -803,11 +803,34 @@ export const DEFAULT_DE_KHV_INDEX_URL =
 export const DEFAULT_DE_KHV_MIRROR_URL =
 	"https://www.statistikportal.de/sites/default/files/2026-06/krankenhausverzeichnis_24.xlsx";
 
-/** The pharmacy lists (`ETL_DE_APO_TH_URL`, `ETL_DE_APO_BB_URL`). */
+/** The pharmacy lists (`ETL_DE_APO_TH_URL`, `ETL_DE_APO_BB_URL`, `ETL_DE_APO_BE_URL`). */
 export const DEFAULT_DE_PHARMACY_URLS = {
 	"apo-th": "https://www.geoproxy.geoportal-th.de/download-service/opendata/giz/apotheke.zip",
 	"apo-bb":
 		"https://ogc-api.geobasis-bb.de/datasets/apotheken/collections/apotheken/items?bulk=true&f=json",
+	"apo-be":
+		"https://gdi.berlin.de/services/wfs/apotheken?service=WFS&version=2.0.0&request=GetFeature&typeNames=apotheken:apotheken&outputFormat=application/json",
+} as const;
+
+/**
+ * The care homes' and hospices' lists (#327), each overridable (`ETL_DE_PFL_NW_URL`,
+ * `ETL_DE_PFL_BE_URL`, `ETL_DE_HOS_BE_URL`, `ETL_DE_PFL_BB_URL`, `ETL_DE_PFL_HH_URL`,
+ * `ETL_DE_PFL_TH_URL`, `ETL_DE_HOS_TH_URL`). NRW's is the Kreis Viersen's mirror of the
+ * Heimfinder (the ministry's own API, pfadwtg.mags.nrw, serves an incomplete certificate chain):
+ * one page of at most 5,000 features, which holds them all (2,388 in December 2026).
+ */
+export const DEFAULT_DE_CARE_URLS = {
+	"pfl-nw":
+		"https://geo.kreis-viersen.de/ows/heime-nrw/wfs3/collections/heime_cluster/items.json?limit=5000",
+	"pfl-be":
+		"https://gdi.berlin.de/services/wfs/pflegeeinrichtungen?service=WFS&version=2.0.0&request=GetFeature&typeNames=pflegeeinrichtungen:a_pflegeeinrichtungen_voll&outputFormat=application/json",
+	"hos-be":
+		"https://gdi.berlin.de/services/wfs/pflegeeinrichtungen?service=WFS&version=2.0.0&request=GetFeature&typeNames=pflegeeinrichtungen:e_pflegeeinrichtungen_hospiz&outputFormat=application/json",
+	"pfl-bb": "https://lasv-daten.brandenburg.de/daten/Pflegefonds__Einrichtungen_Brandenburg.csv",
+	"pfl-hh":
+		"https://geodienste.hamburg.de/HH_WFS_Vollstationaere_Pflegeeinrichtungen?service=WFS&version=2.0.0&request=GetFeature&typeNames=de.hh.up:vollstationaere_pflegeeinrichtungen&outputFormat=application/geo%2Bjson",
+	"pfl-th": "https://www.geoproxy.geoportal-th.de/download-service/opendata/giz/altenheime.zip",
+	"hos-th": "https://www.geoproxy.geoportal-th.de/download-service/opendata/giz/hospiz.zip",
 } as const;
 
 export type DeOptions = {
@@ -890,6 +913,14 @@ export function buildDeOptions(
 			destatis: deDirectoryUrls(env, now),
 			"apo-th": [env.ETL_DE_APO_TH_URL || DEFAULT_DE_PHARMACY_URLS["apo-th"]],
 			"apo-bb": [env.ETL_DE_APO_BB_URL || DEFAULT_DE_PHARMACY_URLS["apo-bb"]],
+			"apo-be": [env.ETL_DE_APO_BE_URL || DEFAULT_DE_PHARMACY_URLS["apo-be"]],
+			"pfl-nw": [env.ETL_DE_PFL_NW_URL || DEFAULT_DE_CARE_URLS["pfl-nw"]],
+			"pfl-be": [env.ETL_DE_PFL_BE_URL || DEFAULT_DE_CARE_URLS["pfl-be"]],
+			"hos-be": [env.ETL_DE_HOS_BE_URL || DEFAULT_DE_CARE_URLS["hos-be"]],
+			"pfl-bb": [env.ETL_DE_PFL_BB_URL || DEFAULT_DE_CARE_URLS["pfl-bb"]],
+			"pfl-hh": [env.ETL_DE_PFL_HH_URL || DEFAULT_DE_CARE_URLS["pfl-hh"]],
+			"pfl-th": [env.ETL_DE_PFL_TH_URL || DEFAULT_DE_CARE_URLS["pfl-th"]],
+			"hos-th": [env.ETL_DE_HOS_TH_URL || DEFAULT_DE_CARE_URLS["hos-th"]],
 		},
 		khvIndexUrl: env.ETL_DE_KHV_URL ? null : env.ETL_DE_KHV_INDEX_URL || DEFAULT_DE_KHV_INDEX_URL,
 		placesUrl: env.ETL_DE_PLACES_URL || DEFAULT_DE_PLACES_URL,

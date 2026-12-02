@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Austrian market (/at) against the SYNTHETIC database seeded from
@@ -170,15 +171,15 @@ test("Austria's sitemaps list its pages at their German paths, and robots.txt co
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/at/pages-0.xml");
 	expect(index).toContain("/sitemaps/at/praticiens-0.xml");
-	const doctors = await (await request.get("/sitemaps/at/praticiens-0.xml")).text();
+	const doctors = await sitemapOf(request, "at", "praticiens");
 	expect(doctors).toContain("/at/arzt/anna-beispiel-w900001</loc>");
 	expect(doctors).not.toContain("/praticien/");
-	const listings = await (await request.get("/sitemaps/at/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "at", "listes");
 	expect(listings).toContain("/at/allgemeinmedizin/wien</loc>");
 	expect(listings).not.toContain("/at/allgemeinmedizin/wien/wien</loc>");
-	const places = await (await request.get("/sitemaps/at/lieux-0.xml")).text();
+	const places = await sitemapOf(request, "at", "lieux");
 	expect(places).toContain("/at/verzeichnis/wien</loc>");
-	const french = await (await request.get("/sitemaps/fr/praticiens-0.xml")).text();
+	const french = await sitemapOf(request, "fr", "praticiens");
 	expect(french).not.toContain("/at/");
 	// A segment that is no market's has no sitemap.
 	expect((await request.get("/sitemaps/zz/pages-0.xml")).status()).toBe(404);

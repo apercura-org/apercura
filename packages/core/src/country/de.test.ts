@@ -10,7 +10,16 @@ import {
 	parseEsCentreSegment,
 } from "../slugs";
 import { isDeListingSlug } from "../taxonomy/de";
-import { adapterOfSegment, DE_PHARMACY_STATES, DE_SCHEME_IDS, DE_STATES, germany } from "./index";
+import {
+	adapterOfSegment,
+	DE_CARE_HOME_STATES,
+	DE_HOSPICE_STATES,
+	DE_LIST_STATES,
+	DE_PHARMACY_STATES,
+	DE_SCHEME_IDS,
+	DE_STATES,
+	germany,
+} from "./index";
 
 describe("the German adapter", () => {
 	it("is a German-language directory market without booking or e-identity claims", () => {
@@ -52,6 +61,25 @@ describe("the German adapter", () => {
 			/^© Statistisches Bundesamt \(Destatis\), \d{4}$/,
 		);
 		expect(germany.practitionerIds.map((id) => id.id)).toEqual(DE_SCHEME_IDS);
+	});
+
+	it("files every Land's list under its Land and dates the lists their publishers date (#327)", () => {
+		const lists = germany.registries.filter(
+			(registry) =>
+				registry.provides.includes("practitioners") && !registry.id.startsWith("de-destatis"),
+		);
+		for (const registry of lists) expect(DE_LIST_STATES[registry.id], registry.id).toBeTruthy();
+		const asOf = Object.fromEntries(germany.registries.map((r) => [r.id, r.asOf]));
+		expect(asOf["de-apo-be"]).toBe("2024-07-03");
+		expect(asOf["de-pfl-th"]).toBe("2023-12");
+		expect(asOf["de-pfl-bb"]).toBe("2025-12-31");
+		// Kept current by their publishers: the import's day is the data's.
+		expect(asOf["de-pfl-nw"]).toBeUndefined();
+		expect(asOf["de-pfl-hh"]).toBeUndefined();
+		for (const states of [DE_PHARMACY_STATES, DE_CARE_HOME_STATES, DE_HOSPICE_STATES]) {
+			for (const state of states) expect(DE_STATES[state]).toBeTruthy();
+		}
+		expect(DE_PHARMACY_STATES).toContain("11");
 	});
 
 	it("prints an address the German way", () => {
@@ -136,6 +164,29 @@ describe("German facility keys", () => {
 		});
 		expect(deFacilitySlug("", "DE-APO-BB", "00ff00ff00")).toBe("bb00ff00ff00");
 		expect(parseDeKey("x0a1b2c3d4e")).toBeNull();
+		// The care homes' and hospices' lists (#327), and Berlin's pharmacies: each its letters.
+		expect(deFacilitySlug("Haus am See", "DE-PFL-BE", "501106098")).toBe(
+			"haus-am-see-pbe501106098",
+		);
+		expect(parseDeFacilitySegment("hospiz-am-park-hbe463100815")).toEqual({
+			idScheme: "DE-HOS-BE",
+			nationalId: "463100815",
+			namePart: "hospiz-am-park",
+		});
+		for (const [token, idScheme] of [
+			["pnw0a1b2c3d4e", "DE-PFL-NW"],
+			["pbb0a1b2c3d4e", "DE-PFL-BB"],
+			["phh0a1b2c3d4e", "DE-PFL-HH"],
+			["pth0a1b2c3d4e", "DE-PFL-TH"],
+			["hth0a1b2c3d4e", "DE-HOS-TH"],
+			["be0a1b2c3d4e", "DE-APO-BE"],
+			["bb0a1b2c3d4e", "DE-APO-BB"],
+			["th42", "DE-APO-TH"],
+		] as const) {
+			expect(parseDeKey(token)?.idScheme).toBe(idScheme);
+		}
+		expect(isValidDeSourceId("DE-PFL-BE", "50110609")).toBe(false);
+		expect(parseDeKey("pbe0a1b2c3d4e")).toBeNull();
 		for (const segment of [
 			"klinikum-k0a1b2c3d4",
 			"Klinikum-k0a1b2c3d4e",
