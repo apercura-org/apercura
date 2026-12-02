@@ -1273,7 +1273,9 @@ export async function recomputeDerived(
 		WITH counts AS (
 			SELECT s.phone, count(DISTINCT a.practitioner_id) AS practitioners
 			FROM directory.sites s
+			-- A French establishment's own page (#323) is no practitioner answering the number.
 			JOIN directory.activities a ON a.site_id = s.id AND a.removed_at IS NULL
+				AND a.source <> 'finess'
 			WHERE s.phone IS NOT NULL AND s.removed_at IS NULL
 			GROUP BY s.phone
 		)
