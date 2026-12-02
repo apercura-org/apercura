@@ -235,10 +235,21 @@ export function streetWords(name: string): Set<string> {
  * give `CALLE ALCALA`, `KALEA ARIZNABARRA` and `CALLEJA CALLEJON ENMEDIO`.
  */
 export function candidateStreet(address: string): string {
-	const withoutTown = address.replace(/\s*\([^()]*\)\s*$/, "");
-	// The number is the last number before the town: what follows it is the town.
-	const match = /^(.*?)\s+\d+\s*[A-Z]?\b(?!.*\s\d+\s*[A-Z]?\b)/i.exec(withoutTown);
-	return (match?.[1] ?? withoutTown.split(",")[0] ?? "").replace(/,/g, " ").trim();
+	let text = address.trim();
+	// A town in brackets at the end (` (Vitoria-Gasteiz)`).
+	const open = text.endsWith(")") ? text.lastIndexOf("(") : -1;
+	if (open > 0) text = text.slice(0, open).trim();
+	// The number is the last number: what follows it is the town (`, Madrid`).
+	const words = text.split(" ").filter(Boolean);
+	let number = -1;
+	for (let index = words.length - 1; index > 0; index--) {
+		if (/^\d+,?$/.test(words[index] ?? "")) {
+			number = index;
+			break;
+		}
+	}
+	const street = number > 0 ? words.slice(0, number).join(" ") : (text.split(",")[0] ?? "");
+	return street.replaceAll(",", " ").trim();
 }
 
 /**
@@ -246,9 +257,19 @@ export function candidateStreet(address: string): string {
  * LLORENTE [CALLE ENMEDIO 91], Castelló de la Plana`), or null.
  */
 export function bracketAddress(address: string): { street: string; number: number } | null {
-	const match = /\[([^\]]*?)\s+(\d{1,5})\s*[A-Z]?\s*\]/i.exec(address);
-	if (!match?.[1] || !match[2]) return null;
-	return { street: match[1], number: Number(match[2]) };
+	const open = address.indexOf("[");
+	const close = open >= 0 ? address.indexOf("]", open) : -1;
+	if (close < 0) return null;
+	const words = address
+		.slice(open + 1, close)
+		.split(" ")
+		.filter(Boolean);
+	let last = words.length - 1;
+	// A letter after the number (`91 B`).
+	if (last > 0 && /^[A-Z]$/i.test(words[last] ?? "")) last--;
+	const number = words[last] ?? "";
+	if (last < 1 || !/^\d{1,5}$/.test(number)) return null;
+	return { street: words.slice(0, last).join(" "), number: Number(number) };
 }
 
 /**
@@ -414,13 +435,20 @@ async function cartociudadGet(url: URL, fetchFn: typeof fetch): Promise<unknown>
 	}
 }
 
+/** A base address without its trailing slashes (a loop: no regular expression on a setting). */
+function withoutTrailingSlashes(url: string): string {
+	let end = url.length;
+	while (end > 0 && url[end - 1] === "/") end--;
+	return url.slice(0, end);
+}
+
 /** The candidates of the live geocoder. */
 export function cartociudadFetcher(
 	baseUrl: string,
 	fetchFn: typeof fetch = fetch,
 ): CandidatesFetcher {
 	return async (query, postcode) => {
-		const url = new URL(`${baseUrl.replace(/\/+$/, "")}/candidates`);
+		const url = new URL(`${withoutTrailingSlashes(baseUrl)}/candidates`);
 		url.searchParams.set("q", query);
 		url.searchParams.set("limit", "10");
 		if (postcode) url.searchParams.set("cod_postal_filter", postcode);
@@ -435,7 +463,7 @@ export type ReverseFetcher = (longitude: number, latitude: number) => Promise<st
 /** The live geocoder's reverse lookup (`reverseGeocode`): the nearest entrance's `muniCode`. */
 export function cartociudadReverse(baseUrl: string, fetchFn: typeof fetch = fetch): ReverseFetcher {
 	return async (longitude, latitude) => {
-		const url = new URL(`${baseUrl.replace(/\/+$/, "")}/reverseGeocode`);
+		const url = new URL(`${withoutTrailingSlashes(baseUrl)}/reverseGeocode`);
 		url.searchParams.set("lon", longitude.toFixed(6));
 		url.searchParams.set("lat", latitude.toFixed(6));
 		const body = (await cartociudadGet(url, fetchFn)) as { muniCode?: unknown } | null;

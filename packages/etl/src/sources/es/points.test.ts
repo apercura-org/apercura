@@ -105,7 +105,16 @@ describe("CartoCiudad's addresses", () => {
 			street: "CALLE ENMEDIO",
 			number: 91,
 		});
+		expect(candidateStreet("TRAVESIA NUMANCIA 4 7 C, A Bagunda (Vigo)")).toBe(
+			"TRAVESIA NUMANCIA 4",
+		);
+		expect(candidateStreet("CALLE MAYOR")).toBe("CALLE MAYOR");
+		expect(bracketAddress("CONSULTA [AVENIDA DEL PUERTO 12 B], Valencia")).toEqual({
+			street: "AVENIDA DEL PUERTO",
+			number: 12,
+		});
 		expect(bracketAddress("HOSPITAL GENERAL")).toBeNull();
+		expect(bracketAddress("CONSULTA [CALLE MAYOR]")).toBeNull();
 	});
 
 	it("scores the same street 1, a longer name less, another street 0", () => {
