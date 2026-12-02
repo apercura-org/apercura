@@ -1298,7 +1298,8 @@ models, a list left out, absences, objections, the breaker and `--approve`.
 ## United Kingdom
 
 `etl:gb` builds the UK's directory (`/gb`) from the NHS organisation data of
-the four nations (issue #125, [ADR 0002](./adr/0002-multi-country.md#united-kingdom-gb)).
+the four nations and the care regulators' registers (issues #125 and #325,
+[ADR 0002](./adr/0002-multi-country.md#united-kingdom-gb)).
 Everything above about roles, ownership, the outbox and `--approve` applies, and
 the per-list behaviour is Austria's; this section says what differs.
 
@@ -1310,11 +1311,13 @@ bun run etl:gb --dry-run                  # everything, then roll back
 bun run etl:gb --approve=<run_id>         # accept what a blocked run reported
 ```
 
-The UK pages list **practices, not people**: GP practices, dental practices and
-pharmacies. The Open Government Licence (OGL v3.0) under which every source is
-published "does not cover personal data", and the registers of individual
-clinicians (GMC, GDC, NMC) are not open data
-([`docs/data-requests/gb.md`](./data-requests/gb.md)).
+The UK pages list **practices and services, not people**: GP practices, dental
+practices, pharmacies and opticians, and care homes, hospitals, hospices and
+urgent care centres. The Open Government Licence (OGL v3.0) under which every
+source is published "does not cover personal data", and the registers of
+individual clinicians (GMC, GDC, NMC) are not open data
+([`docs/data-requests/gb.md`](./data-requests/gb.md)); the care regulators'
+registered managers and providers, who can be individuals, are never read.
 
 ### Sources
 
@@ -1336,14 +1339,24 @@ attribution statement of each is printed word for word on the data sources page
 | Scotland pharmacy (`phs-pharm`)          | latest CSV of `…package_show?id=dispenser-location-contact-details`                                                                                                                | CSV with a header, monthly ("Dispenser Details - August 2026"); `NA` for an empty line                                                                                        |
 | Northern Ireland GP (`bso-gp`)           | latest CSV of `https://admin.opendatani.gov.uk/api/3/action/package_show?id=gp-practice-list-sizes` named "… Reference File …"                                                     | CSV with a header, quarterly ("GP Practice Reference File - July 2026"); `PracticeName` is the partners' names, never used                                                    |
 | Northern Ireland dental (`bso-dent`)     | latest CSV of `…package_show?id=general-dental-services-statistics` named "… Surgery List …"                                                                                       | CSV with a header, quarterly ("Dental Surgery List September 2026"), Windows-1252 in places; the "Dentist Contractor List" of the same dataset names dentists and is not read |
+| England and Wales opticians (`ods-opt`)  | `…getReport?report=eoptsite`                                                                                                                                                       | same layout, no status and no phone: open sites have no close date; domiciliary and mobile services, Scottish and Northern Irish head offices left out (#325)                 |
+| Wales care homes (`ods-care`)            | `…getReport?report=ecarehomesite`                                                                                                                                                  | same layout, the country in column 27: the `WALES` rows only (from Care Inspectorate Wales, monthly); England's come from the CQC                                             |
+| England care services (`cqc`)            | the `…_CQC_directory.csv` link of `https://www.cqc.org.uk/about-us/transparency/using-cqc-data`                                                                                    | CSV after 4 preamble lines, weekly ("This data was produced on 25 November 2026"); one kind per location from its service types (`CQC_KINDS`)                                 |
+| Scotland care homes (`ci-care`)          | the latest "Datastore as at …" page linked from `https://www.careinspectorate.scot/resources-data/data-and-statistics/datastore`, and its `…datastoreexternal.csv`                 | CSV with a header, monthly; active care homes for adults on the public list                                                                                                   |
+| Scotland hospitals (`phs-hosp`)          | latest CSV of `https://www.opendata.nhs.scot/api/3/action/package_show?id=hospital-codes` named "Current NHS Hospitals in Scotland"                                                | CSV with a header, updated when a hospital opens or closes; `CouncilArea` is the council area (ONS `S12` code)                                                                |
+| Northern Ireland care homes (`rqia`)     | latest XLSX of `https://admin.opendatani.gov.uk/api/3/action/package_show?id=rqia-regulated-services`                                                                              | workbook, monthly; nursing (NH) and residential (RC) homes, the service number in brackets after the name                                                                     |
+| Northern Ireland opticians (`bso-opt`)   | latest CSV of `…package_show?id=ophthalmic-surgery-list`                                                                                                                           | CSV with a header, quarterly ("Ophthalmic Surgery List September 2026"); a one-line address, the district (`LGD`)                                                             |
+| Northern Ireland pharmacy (`bso-pharm`)  | latest CSV of `…package_show?id=dispensing-by-contractor` named "Dispensed Items by GP and Pharmacy, …"                                                                            | CSV with a header, monthly: one line per GP practice and pharmacy; only the pharmacy's columns are read (`Chemist`, `Contractor …`)                                           |
 | Postcodes                                | `https://api.os.uk/downloads/v1/products/CodePointOpen/downloads?area=GB&format=CSV&redirect`                                                                                      | Code-Point Open ZIP (14 MB), one headerless CSV per postcode area, British National Grid, quarterly                                                                           |
 | Towns                                    | `https://api.os.uk/downloads/v1/products/OpenNames/downloads?area=GB&format=CSV&redirect`                                                                                          | OS Open Names ZIP (100 MB), places import only: the cities, towns and villages (`populatedPlace`), quarterly                                                                  |
 | Local authorities                        | ONS feature services `WD26_LAD26_CTYUA26_RGN26_CTRY26_UK_LU` (lookup) and `LAD_DEC_2026_UK_BFC` (boundaries, GeoJSON)                                                              | places import only; yearly vintages (`LAD26CD`, next year `LAD27CD`: the reader takes any vintage)                                                                            |
 | Northern Ireland towns                   | `https://admin.opendatani.gov.uk/dataset/d27903f1-15e6-4c07-8564-ddc655e9c549/resource/411c6ea5-c079-43aa-bd62-438423d070cc/download/osni_open_data_-_gazetteer_-_place_names.csv` | OSNI gazetteer, 336 towns and villages, Irish Grid, published 2015; places import only                                                                                        |
 
 A CKAN dataset publishes a new file per period, and its portal uploads several
-periods the same day: the import takes the CSV resource whose **name** gives the
-latest month (`periodOfName`), then the most recently created. The URLs can be
+periods the same day: the import takes the CSV (the RQIA's: XLSX) resource whose
+**name** gives the latest month (`periodOfName`), then the most recently created.
+The CQC's and the Care Inspectorate's files are reached by the links of their
+pages (`GB_PAGE_LINKS`), whose file names change with each release. The URLs can be
 overridden with `ETL_GB_{SOURCE}_URL` (`ETL_GB_ODS_GP_URL`, `ETL_GB_PHS_DENT_URL`…),
 `ETL_GB_POSTCODES_URL`, `ETL_GB_LAD_LOOKUP_URL`, `ETL_GB_LAD_BOUNDARIES_URL`,
 `ETL_GB_TOWNS_URL` and `ETL_GB_NI_TOWNS_URL` (next year's ONS vintage:
@@ -1351,9 +1364,16 @@ overridden with `ETL_GB_{SOURCE}_URL` (`ETL_GB_ODS_GP_URL`, `ETL_GB_PHS_DENT_URL
 
 Not imported, and why: Public Health Scotland's "General Practitioner Contact
 Details" (individual GPs with their GMC number) and the BSO's "Dentist
-Contractor List" name people; the NHS Service Search API needs onboarding and a
+Contractor List" name people; the CQC's "care directory with filters" names
+registered managers; the NHS Service Search API needs onboarding and a
 connection agreement; Northern Irish postcode coordinates are licensed by Land &
-Property Services. All in [`docs/data-requests/gb.md`](./data-requests/gb.md).
+Property Services; Scotland's opticians exist only as an FOI PDF without a
+licence (NSS), and Wales's care homes are read from ODS rather than requested
+from Care Inspectorate Wales by e-mail. All in
+[`docs/data-requests/gb.md`](./data-requests/gb.md). The BSO's dispensing file
+lists the pharmacies that dispensed NHS prescriptions in its month: one that
+dispensed none that month is missing from it (rare), and is removed after two
+runs without it.
 
 ### Identifiers
 
@@ -1370,6 +1390,14 @@ the page URL ends with its key (`/gb/practice/{name}-{key}`):
 | `GB-PHS-PHARM` | `sp1030`  | Public Health Scotland's dispenser code                                                      |
 | `GB-BSO-GP`    | `ng1`     | the BSO's practice number                                                                    |
 | `GB-BSO-DENT`  | `nd…`     | derived: 10 hex digits of the SHA-256 of the normalized address and postcode (`niDentalKey`) |
+| `GB-ODS-OPT`   | `opa0c1w` | ODS code of the optical site (5 letters and digits)                                          |
+| `GB-ODS-CARE`  | `ocvlgy1` | ODS code of the Welsh care home site                                                         |
+| `GB-CQC`       | `cq1080…` | the CQC location ID without its `1-`, or the ODS code an NHS trust site is registered under  |
+| `GB-CI`        | `cics20…` | the Care Inspectorate's service number (`CS` and 10 digits)                                  |
+| `GB-PHS-HOSP`  | `sha101h` | Public Health Scotland's hospital code                                                       |
+| `GB-RQIA`      | `nr1299`  | the RQIA's service number (in brackets after the name)                                       |
+| `GB-BSO-OPT`   | `no…`     | derived from the address, as a dental surgery's                                              |
+| `GB-BSO-PHARM` | `np3182`  | the BSO's contractor (chemist) number                                                        |
 
 A branch surgery is a site of its GP practice (one activity per site), not a
 practice of its own; a branch whose parent is not an imported practice is left
@@ -1408,12 +1436,37 @@ gets a new key, so a new page; the old one is removed after two runs.
   they are left out of the pharmacies (`skipped`, `dispensingPractices`) and
   their GP practice's page says it dispenses (`practitioner_qualifications`,
   `source = 'gb-dispensing'`), only when the run read both lists (#286).
+- **Care services and opticians** (#325, `serviceDisplayName`): a company's
+  legal form and the company before a trading name are left out (`PRIDE IN CARE
+  LTD GLANDOVERY HOUSE` → `Glandovery House`, `… T/A VILLAGE PHARMACY`,
+  `Trading As`), the parts of a name between dashes kept as its parts
+  (`Mydentist, Church Street, Eccles`), and a part that names a person dropped
+  (`Mrs A Example - 5 Sample Road` → `Care home, 5 Sample Road`). An optician's
+  name is read strictly (`namesAPersonStrictly`): a forename and a surname
+  (`ROBERT EXAMPLE`, `Example, Kenneth`) name a person; a place read so is only
+  shown as the optician's address. Northern Irish pharmacies are named as
+  Scotland's (`Alliance Pharmacy, Bangor`, `Pharmacy, Comber`), from the trading
+  name after `T/A`; dispensing doctors (`DR …`) are left out.
+- **Regulators' people**: the CQC's `Provider name`, the Care Inspectorate's
+  `Manager_Name`, `ServiceProvider` and e-mail, the RQIA's `Current Manager` and
+  `Provider` are never read; a mobile number (`+447…`), which a sole trader's can
+  be, is not kept from the CQC's, the Care Inspectorate's and the RQIA's lists.
+- **CQC dentists**: a dental practice of the CQC's directory at the postcode of a
+  practice of NHS England's dental list is not given a page of its own; when the
+  postcode has one practice in each list, the NHS page (which has no phone) takes
+  the CQC's (`cqcDentalPractices`, `stats.batch.cqcDentists`). Without NHS
+  England's list in the run, no CQC dentist is listed.
 - Quarantined lines keep their **code only** (never a name).
 - Left out (`stats.sources.{list}.skipped`): inactive and closed practices,
   prescribing cost centres that are not GP practices, appliance contractors,
   services inside prisons and immigration removal centres (`HMP`, `HMYOI`…), and
   the practices of the Isle of Man, Guernsey and Jersey (`IM`, `GY`, `JE`
-  postcodes: the ODS lists include them, the UK does not).
+  postcodes: the ODS lists include them, the UK does not); domiciliary and
+  mobile opticians; children's care homes and the Care Inspectorate's services
+  off its public list; home care agencies, supported living, GP services,
+  ambulances and clinics of the CQC's directory; the RQIA's agencies, day care
+  settings, independent hospitals and clinics; a care home registered twice
+  (nursing and residential) is one page.
 - GDPR objections: the lines of a suppressed key are dropped while parsing, and
   the purge of #116/#118 runs in the merge, as in France and Austria.
 
@@ -1450,10 +1503,13 @@ It is placed (`stageGb` in `src/merge-gb.ts`):
    too new for Code-Point Open), the only town of the nation with that name; a
    village is tried before its post town (`Brookeborough, Enniskillen`);
    in Northern Ireland, whose GP list often gives no town (`Erne Health Centre,
-   Erne Road, BT74 6NN`), else the town in which every other site of the same
-   postcode sector (`BT74 6`), else district (`BT74`), is placed by its address
-   (`placed_by = 'postcode area'`, #286): never the district while a town is
-   known;
+   Erne Road, BT74 6NN`), else the town in which most other sites of the same
+   postcode sector (`BT74 6`), else district (`BT74`), are placed by their
+   address (`placed_by = 'postcode area'`, #286; most rather than all since a
+   care home can name its post town where the sector's other sites name their
+   village, #325): never the district while a town is known; a Northern Irish
+   optician's one-line address (`263 Example Rd Belfast`) is split after its
+   last street word (`splitOneLineAddress`);
 3. else in the authority's town nearest to the postcode, within 3 km;
 4. else in the authority itself (London's boroughs list their practices there).
 
@@ -1470,8 +1526,10 @@ Per list, before the merge (`GB_LIMITS` in `src/guards.ts`), as Austria's:
   expected header columns elsewhere); otherwise the list is **left out**;
 - at most 1% of its lines quarantined, and at least a floor of rows, about 5%
   of the November 2026 files (ODS GP 300, branches 100, ODS dental and
-  pharmacies 500, Scotland 40, 50 and 60, Northern Ireland 15 and 15): otherwise
-  left out (never approvable). The floor catches an empty or broken file on a
+  pharmacies 500, Scotland 40, 50 and 60, Northern Ireland 15 and 15; opticians
+  300, Welsh care homes 50, the CQC 500, the Care Inspectorate 50, Scotland's
+  hospitals 12, the RQIA 25, Northern Ireland's opticians 15 and pharmacies 25):
+  otherwise left out (never approvable). The floor catches an empty or broken file on a
   first run; afterwards the 5% change below blocks a truncated one;
 - at most 5% more or fewer practices and 15% more or fewer bytes than the last
   successful run that loaded the list: otherwise **blocked** (approvable).
@@ -1527,6 +1585,22 @@ files (the run quoted in the pull request):
 | Places      | 12 regions, 361 local authorities, 16,854 towns                                                                                                                                       |
 | Quarantined | 1 line (a Scottish dispenser without a valid postcode)                                                                                                                                |
 
+### Measured run of the care services and opticians (files of 2 December 2026)
+
+Dry run on a copy of the 1 December import (31,153 practices), the seventeen
+lists downloaded live (#325):
+
+|              |                                                                                                                                                                                                                                                                       |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| New lists    | ODS opticians 6,468 (of 9,517 lines), Welsh care homes 1,049, CQC 28,891 rows (14,910 care homes, 1,361 hospitals, 270 hospices, 219 urgent care centres, 12,131 dentists), Care Inspectorate 982, PHS hospitals 244, RQIA 439, BSO opticians 261, BSO pharmacies 507 |
+| CQC dentists | 2,380 given a page (private practices); 9,751 at the postcode of an NHS England practice, of which 4,958 gave that page its phone                                                                                                                                     |
+| Minimised    | ODS opticians 922, CQC 336, BSO opticians 27, BSO pharmacies 18, Welsh care homes 6, Care Inspectorate 2, PHS hospitals 1                                                                                                                                             |
+| Left out     | 98 domiciliary opticians, 93 Scottish and Northern Irish optical head offices, 118 CQC secure settings, 395 children's homes, 31 Northern Irish homes registered twice, 6 dispensing doctors                                                                          |
+| Quarantined  | 1 Northern Irish pharmacy (a postcode without its last part)                                                                                                                                                                                                          |
+
+The page counts and the breaker's measure are in the release task
+`0325-325-gb-reimport.ts`.
+
 ### Local development
 
 ```sh
@@ -1535,7 +1609,7 @@ bun run --cwd packages/etl fixtures:gb                           # regenerate th
 ```
 
 `packages/etl/fixtures/gb` holds **synthetic** files in the exact formats of the
-nine lists, of Code-Point Open (one CSV of the archive), OS Open Names (one CSV),
+seventeen lists (the RQIA's a workbook), of Code-Point Open (one CSV of the archive), OS Open Names (one CSV),
 the OSNI gazetteer and the ONS lookup and boundaries (real authority codes and
 town names with approximate points and square boundaries), generated by
 `packages/etl/fixtures/generate-gb.ts`: made-up practices and "persons", streets

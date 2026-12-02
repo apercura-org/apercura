@@ -1,0 +1,14 @@
+HospitalCode,HospitalName,AddressLine1,AddressLine2,AddressLine2QF,AddressLine3,AddressLine3QF,AddressLine4,AddressLine4QF,Postcode,HealthBoard,HSCP,CouncilArea,IntermediateZone,DataZone
+Z901H,Example Royal Infirmary,33 Sample Street,Glasgow,,,z,,z,G11ZZ,S08000031,S37000034,S12000049,S02000001,S01000001
+Z910H,Filler Example Hospital 00,100 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002
+Z911H,Filler Example Hospital 01,101 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002
+Z912H,Filler Example Hospital 02,102 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002
+Z913H,Filler Example Hospital 03,103 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002
+Z914H,Filler Example Hospital 04,104 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002
+Z915H,Filler Example Hospital 05,105 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002
+Z916H,Filler Example Hospital 06,106 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002
+Z917H,Filler Example Hospital 07,107 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002
+Z918H,Filler Example Hospital 08,108 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002
+Z919H,Filler Example Hospital 09,109 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002
+Z920H,Filler Example Hospital 10,110 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002
+Z921H,Filler Example Hospital 11,111 Filler Hospital Road,Edinburgh,,,z,,z,EH2 9ZZ,S08000024,S37000012,S12000036,S02000002,S01000002

@@ -281,9 +281,16 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["chemist", listing("pharmacies")],
 		["pharmacy", listing("pharmacies")],
 		["Pharmacies", listing("pharmacies")],
-		["optician", UNLISTED],
+		["optician", listing("opticians")],
+		["optometrist", listing("opticians")],
+		["care home", listing("care-homes")],
+		["nursing home", listing("care-homes")],
+		["hospital", listing("hospital-services")],
+		["A&E", listing("hospital-services")],
+		["hospice", listing("hospices")],
+		["walk-in centre", listing("urgent-care-centres")],
+		["urgent treatment centre", listing("urgent-care-centres")],
 		["physio", UNLISTED],
-		["hospital", UNLISTED],
 		["cardiologist", UNLISTED],
 	],
 	CZ: [
@@ -907,7 +914,7 @@ describe("the suggestions of “Qui ?”", () => {
 		expect(slugs("psycholog", "fr")).toEqual(["centre-medico-psychologique"]);
 		expect(slugs("opticien", "fr")).toEqual([]);
 		expect(slugs("Apotheke", "de-AT")).toEqual([]);
-		expect(slugs("optician", "en-GB")).toEqual([]);
+		expect(slugs("physiotherapist", "en-GB")).toEqual([]);
 		expect(slugs("óptica", "es-ES")).toEqual([]);
 		expect(slugs("dentista", "it-IT")).toEqual([]);
 		expect(slugs("Zahnarzt", "de-CH")).toEqual([]);

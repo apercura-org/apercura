@@ -334,9 +334,10 @@ const OPENDATANI_DATASET = "https://admin.opendatani.gov.uk/api/3/action/package
 
 /**
  * Where each UK list is published, each overridable with `ETL_GB_{SOURCE}_URL`
- * (`ETL_GB_ODS_GP_URL`, `ETL_GB_PHS_DENT_URL`…). The ODS reports are files; the Scottish and
- * Northern Irish lists are CKAN datasets (`package_show`) whose latest CSV is downloaded, with
- * the resource name each must match.
+ * (`ETL_GB_ODS_GP_URL`, `ETL_GB_PHS_DENT_URL`, `ETL_GB_CI_CARE_URL`…). The ODS reports are files;
+ * the Scottish and Northern Irish lists are CKAN datasets (`package_show`) whose latest file is
+ * downloaded, with the resource name each must match; the CQC's and the Care Inspectorate's are
+ * web pages whose links lead to the latest file (`GB_PAGE_LINKS`).
  */
 export const DEFAULT_GB_URLS: Record<GbSourceId, string> = {
 	"ods-gp": `${ODS_REPORT}epraccur`,
@@ -348,6 +349,14 @@ export const DEFAULT_GB_URLS: Record<GbSourceId, string> = {
 	"phs-pharm": `${PHS_DATASET}dispenser-location-contact-details`,
 	"bso-gp": `${OPENDATANI_DATASET}gp-practice-list-sizes`,
 	"bso-dent": `${OPENDATANI_DATASET}general-dental-services-statistics`,
+	"ods-opt": `${ODS_REPORT}eoptsite`,
+	"ods-care": `${ODS_REPORT}ecarehomesite`,
+	cqc: "https://www.cqc.org.uk/about-us/transparency/using-cqc-data",
+	"ci-care": "https://www.careinspectorate.scot/resources-data/data-and-statistics/datastore",
+	"phs-hosp": `${PHS_DATASET}hospital-codes`,
+	rqia: `${OPENDATANI_DATASET}rqia-regulated-services`,
+	"bso-opt": `${OPENDATANI_DATASET}ophthalmic-surgery-list`,
+	"bso-pharm": `${OPENDATANI_DATASET}dispensing-by-contractor`,
 };
 
 /** The resource of a CKAN dataset each list reads (the dental dataset also lists the dentists). */
@@ -357,6 +366,23 @@ export const GB_RESOURCE_PATTERNS: Partial<Record<GbSourceId, RegExp>> = {
 	"phs-pharm": /dispenser/i,
 	"bso-gp": /reference file/i,
 	"bso-dent": /surgery list/i,
+	"phs-hosp": /current nhs hospitals/i,
+	rqia: /registered services/i,
+	"bso-opt": /ophthalmic surgery list/i,
+	"bso-pharm": /dispensed items by gp and pharmacy/i,
+};
+
+/** The format of the CKAN resource a list reads, when it is not a CSV (the RQIA's workbook). */
+export const GB_RESOURCE_FORMATS: Partial<Record<GbSourceId, string>> = { rqia: "XLSX" };
+
+/**
+ * The lists published as a link on a web page: the links to follow, page after page, each the
+ * first link of its page that matches (the CQC's page links the week's directory; the Care
+ * Inspectorate's links the month's datastore page, which links its CSV).
+ */
+export const GB_PAGE_LINKS: Partial<Record<GbSourceId, readonly RegExp[]>> = {
+	cqc: [/_CQC_directory\.csv$/i],
+	"ci-care": [/\/library\/datastore-[a-z0-9-]+$/i, /datastoreexternal\.csv$/i],
 };
 
 /** File names expected in `--source-dir` for `etl:gb` (fixtures, offline runs). */
@@ -370,6 +396,14 @@ export const GB_SOURCE_FILES: Record<GbSourceId, string> = {
 	"phs-pharm": "phs-dispensers.csv",
 	"bso-gp": "bso-gp.csv",
 	"bso-dent": "bso-dental.csv",
+	"ods-opt": "eoptsite.csv",
+	"ods-care": "ecarehomesite.csv",
+	cqc: "cqc-directory.csv",
+	"ci-care": "ci-datastore.csv",
+	"phs-hosp": "phs-hospitals.csv",
+	rqia: "rqia.xlsx",
+	"bso-opt": "bso-opticians.csv",
+	"bso-pharm": "bso-pharmacies.csv",
 };
 
 /** Code-Point Open in `--source-dir`: the release ZIP, or one CSV of it for fixtures. */

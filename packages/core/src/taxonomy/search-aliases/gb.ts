@@ -1,10 +1,11 @@
 import type { SearchAliasTable } from "./types";
 
 /**
- * United Kingdom: the pages list practices (GP practices, dental practices, pharmacies), which
- * people call "GP", "doctor", "surgery", "dentist", "chemist". Clinicians and services the open
- * data does not cover (hospitals, opticians, therapists, consultants) read as "not listed here
- * yet".
+ * United Kingdom: the pages list practices (GP practices, dental practices, pharmacies,
+ * opticians) and care services (care homes, hospitals, hospices, urgent care centres), which
+ * people call "GP", "doctor", "surgery", "dentist", "chemist", "optometrist", "nursing home",
+ * "A&E", "walk-in centre". Clinicians and services the open data does not cover (therapists,
+ * consultants) read as "not listed here yet".
  */
 export const GB_SEARCH_ALIASES = {
 	en: {
@@ -49,17 +50,56 @@ export const GB_SEARCH_ALIASES = {
 				"chemist's",
 				"dispensing chemist",
 			],
+			opticians: [
+				"optician",
+				"optometrist",
+				"optometrists",
+				"optical practice",
+				"eye test",
+				"sight test",
+				"eye care",
+				"eyecare",
+				"glasses",
+				"spectacles",
+			],
+			"care-homes": [
+				"care home",
+				"nursing home",
+				"residential home",
+				"residential care home",
+				"old people's home",
+				"retirement home",
+				"elderly care home",
+				"dementia care home",
+			],
+			"hospital-services": [
+				"hospital",
+				"hospitals",
+				"NHS hospital",
+				"private hospital",
+				"general hospital",
+				"community hospital",
+				"infirmary",
+				"mental health hospital",
+				"psychiatric hospital",
+				"accident and emergency",
+				"A&E",
+			],
+			hospices: ["hospice", "palliative care", "end of life care"],
+			"urgent-care-centres": [
+				"urgent care centre",
+				"urgent care center",
+				"urgent treatment centre",
+				"walk-in centre",
+				"walk-in center",
+				"minor injuries unit",
+				"minor injury unit",
+			],
 		},
 		unlisted: [
-			"hospital",
-			"accident and emergency",
-			"walk-in centre",
-			"urgent care centre",
 			"physio",
 			"physiotherapist",
 			"physiotherapy",
-			"optician",
-			"optometrist",
 			"podiatrist",
 			"chiropodist",
 			"osteopath",

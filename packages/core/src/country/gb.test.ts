@@ -70,6 +70,14 @@ describe("the United Kingdom adapter", () => {
 			"gb-phs-pharm",
 			"gb-bso-gp",
 			"gb-bso-dent",
+			"gb-ods-opt",
+			"gb-ods-care",
+			"gb-cqc",
+			"gb-ci",
+			"gb-phs-hosp",
+			"gb-rqia",
+			"gb-bso-opt",
+			"gb-bso-pharm",
 			"gb-postcodes",
 			"gb-towns",
 			"gb-local-authorities",
@@ -87,8 +95,25 @@ describe("the United Kingdom adapter", () => {
 			"GB-PHS-PHARM",
 			"GB-BSO-GP",
 			"GB-BSO-DENT",
+			"GB-ODS-OPT",
+			"GB-ODS-CARE",
+			"GB-CQC",
+			"GB-CI",
+			"GB-PHS-HOSP",
+			"GB-RQIA",
+			"GB-BSO-OPT",
+			"GB-BSO-PHARM",
 		]);
 		expect(isValidGbSourceId("GB-ODS-GP", "A81001")).toBe(true);
+		expect(isValidGbSourceId("GB-ODS-OPT", "A0C1W")).toBe(true);
+		expect(isValidGbSourceId("GB-ODS-CARE", "VLGY1")).toBe(true);
+		expect(isValidGbSourceId("GB-CQC", "10801453805")).toBe(true);
+		expect(isValidGbSourceId("GB-CQC", "RY901")).toBe(true);
+		expect(isValidGbSourceId("GB-CQC", "1-10801453805")).toBe(false);
+		expect(isValidGbSourceId("GB-CI", "CS2003000168")).toBe(true);
+		expect(isValidGbSourceId("GB-PHS-HOSP", "A101H")).toBe(true);
+		expect(isValidGbSourceId("GB-RQIA", "021098")).toBe(true);
+		expect(isValidGbSourceId("GB-BSO-PHARM", "3182")).toBe(true);
 		expect(isValidGbSourceId("GB-ODS-GP", "W00045")).toBe(true);
 		expect(isValidGbSourceId("GB-ODS-GP", "V00003")).toBe(false);
 		expect(isValidGbSourceId("GB-ODS-DENT", "V00003")).toBe(true);
@@ -227,6 +252,25 @@ describe("UK practice slugs", () => {
 		expect(parseGbPracticeSegment("x-ng1")?.idScheme).toBe("GB-BSO-GP");
 		expect(parseGbPracticeSegment("x-nd0a1b2c3d4e")?.nationalId).toBe("0a1b2c3d4e");
 		expect(parseGbKey("A81001")?.nationalId).toBe("A81001");
+		// The other lists' keys carry their list's letters, the codes stored as published (#325).
+		expect(parseGbPracticeSegment("example-opticians-opa0c1w")).toMatchObject({
+			idScheme: "GB-ODS-OPT",
+			nationalId: "A0C1W",
+		});
+		expect(parseGbKey("ocvlgy1")).toEqual({ idScheme: "GB-ODS-CARE", nationalId: "VLGY1" });
+		expect(parseGbKey("cq10801453805")).toEqual({ idScheme: "GB-CQC", nationalId: "10801453805" });
+		expect(parseGbKey("cqry901")).toEqual({ idScheme: "GB-CQC", nationalId: "RY901" });
+		expect(parseGbKey("cics2003000168")).toEqual({ idScheme: "GB-CI", nationalId: "CS2003000168" });
+		expect(parseGbKey("sha101h")).toEqual({ idScheme: "GB-PHS-HOSP", nationalId: "A101H" });
+		expect(parseGbKey("nr021098")).toEqual({ idScheme: "GB-RQIA", nationalId: "021098" });
+		expect(parseGbKey("no0a1b2c3d4e")).toEqual({
+			idScheme: "GB-BSO-OPT",
+			nationalId: "0a1b2c3d4e",
+		});
+		expect(parseGbKey("np3182")).toEqual({ idScheme: "GB-BSO-PHARM", nationalId: "3182" });
+		expect(gbPracticeSlug("Example Opticians", "GB-ODS-OPT", "A0C1W")).toBe(
+			"example-opticians-opa0c1w",
+		);
 		for (const invalid of ["", "x-v1", "x-a8100", "x-zz123", "X-A81001", "x--a81001", "nd12"]) {
 			expect(parseGbPracticeSegment(invalid)).toBeNull();
 		}

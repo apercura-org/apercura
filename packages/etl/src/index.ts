@@ -39,8 +39,9 @@ Commands:
                 (Annuaire Santé, FINESS+, Ameli), geocode, rebuild read models.
   etl:at        Import Austrian doctors and dentists from the Länder open data
                 (Vienna, Styria, Salzburg; CC BY 4.0), rebuild read models.
-  etl:gb        Import UK GP practices, dental practices and pharmacies from the NHS
-                open data (ODS, Public Health Scotland, BSO; OGL), locate them by
+  etl:gb        Import UK GP practices, dental practices, pharmacies, opticians and care
+                services from the NHS and the care regulators' open data (ODS, Public
+                Health Scotland, BSO, CQC, Care Inspectorate, RQIA; OGL), locate them by
                 postcode (Code-Point Open), rebuild read models.
   etl:cz        Import Czech healthcare facilities (practices, pharmacies, home care…)
                 from the National Register of Healthcare Providers (NRPZS, ÚZIS;

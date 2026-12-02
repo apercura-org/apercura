@@ -10,7 +10,7 @@
  * nothing.
  */
 import { gbPracticeSlug } from "@apercura/core";
-import { gbListingSlugFor } from "@apercura/core/taxonomy";
+import { GB_DENTAL_PRACTICE, gbListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
 import type { GbPostcodePoint } from "./sources/gb/postcodes";
 import type { GbPractice, ParseResult } from "./sources/gb/types";
@@ -59,7 +59,75 @@ export type GbBatch = {
 	 * list and the dispenser list; null otherwise (their pages keep what they show).
 	 */
 	dispensing: string[] | null;
+	/**
+	 * The CQC's dental practices (`cqcDentalPractices`), when the run read the CQC's directory:
+	 * those given a page, those already on an NHS England page, and the NHS pages given their phone.
+	 */
+	cqcDentists: { listed: number; onNhsPage: number; phones: number } | null;
 };
+
+/**
+ * The CQC's dental practices against NHS England's dental list (`egdpprac`), which lists the
+ * practices with or without an NHS contract: a CQC dentist at the postcode of a practice of that
+ * list is the same practice, or one of the same building, and gets no page of its own; when the
+ * postcode has one practice in each list, the NHS page, which has no phone, takes the CQC's. The
+ * others, private practices, keep their page. Without NHS England's dental list in the run, no CQC
+ * dentist can be told apart from an NHS one: none is listed (their pages come back with the
+ * next run that reads both).
+ */
+export function cqcDentalPractices(results: readonly ParseResult[]): {
+	/** The CQC rows to leave out (`GB-CQC` keys). */
+	dropped: Set<string>;
+	/** Phones for NHS England dental practices, by ODS code. */
+	phones: Map<string, string>;
+	stats: { listed: number; onNhsPage: number; phones: number } | null;
+} {
+	const dropped = new Set<string>();
+	const phones = new Map<string, string>();
+	const cqc = results.find((result) => result.source === "cqc");
+	if (!cqc) return { dropped, phones, stats: null };
+	const dentists = cqc.rows.filter((row) => row.professionCode === GB_DENTAL_PRACTICE);
+	const nhs = results.find((result) => result.source === "ods-dent");
+	if (!nhs) {
+		for (const row of dentists) dropped.add(row.nationalId);
+		return { dropped, phones, stats: { listed: 0, onNhsPage: dentists.length, phones: 0 } };
+	}
+	const byPostcode = <T extends { postcode: string | null }>(rows: readonly T[]) => {
+		const map = new Map<string, T[]>();
+		for (const row of rows) {
+			if (!row.postcode) continue;
+			map.set(row.postcode, [...(map.get(row.postcode) ?? []), row]);
+		}
+		return map;
+	};
+	const nhsAt = byPostcode(nhs.rows.filter((row) => row.main));
+	const cqcAt = byPostcode(dentists);
+	for (const [postcode, rows] of cqcAt) {
+		const practices = nhsAt.get(postcode);
+		if (!practices) continue;
+		for (const row of rows) dropped.add(row.nationalId);
+		const [practice] = practices;
+		const [dentist] = rows;
+		if (
+			practices.length === 1 &&
+			rows.length === 1 &&
+			practice &&
+			dentist?.phone &&
+			!practice.phone
+		) {
+			phones.set(practice.nationalId, dentist.phone);
+		}
+	}
+	return {
+		dropped,
+		phones,
+		stats: {
+			listed: dentists.length - dropped.size,
+			onNhsPage: dropped.size,
+			phones: phones.size,
+		},
+	};
+}
 
 /** `directory.practitioner_qualifications.source` of a GP practice that dispenses medicines. */
 export const GB_DISPENSING_SOURCE = "gb-dispensing";
@@ -74,8 +142,15 @@ export function buildGbBatch(results: readonly ParseResult[]): GbBatch {
 	const activities = new Map<string, GbActivity>();
 	let orphanBranches = 0;
 	let duplicates = 0;
+	const cqcDentists = cqcDentalPractices(results);
 	const addSite = (row: GbPractice) => {
 		const siteKey = `${row.source}:${row.siteKey}`;
+		const phone =
+			row.phone ??
+			(row.idScheme === "GB-ODS-DENT" && row.main
+				? cqcDentists.phones.get(row.nationalId)
+				: null) ??
+			null;
 		if (!sites.has(siteKey)) {
 			sites.set(siteKey, {
 				source: row.source,
@@ -87,7 +162,7 @@ export function buildGbBatch(results: readonly ParseResult[]): GbBatch {
 				localities: row.localities,
 				lad_code: row.ladCode,
 				lad_name: row.ladName,
-				phone: row.phone,
+				phone,
 			});
 		}
 		const activityKey = `${personKey(row)}@${row.source}:${row.siteKey}`;
@@ -106,6 +181,7 @@ export function buildGbBatch(results: readonly ParseResult[]): GbBatch {
 	for (const result of results) {
 		for (const row of result.rows) {
 			if (!row.main) continue;
+			if (row.idScheme === "GB-CQC" && cqcDentists.dropped.has(row.nationalId)) continue;
 			const key = personKey(row);
 			if (people.has(key)) {
 				duplicates++;
@@ -144,6 +220,7 @@ export function buildGbBatch(results: readonly ParseResult[]): GbBatch {
 			gpList && dispensers
 				? (dispensers.dispensingPractices ?? []).filter((code) => people.has(`GB-PHS-GP:${code}`))
 				: null,
+		cqcDentists: cqcDentists.stats,
 	};
 }
 
@@ -356,8 +433,10 @@ export async function stageGb(
 	`;
 	// Northern Ireland, whose postcodes cannot be located with open data, and whose GP list often
 	// gives no town ("Erne Health Centre, Erne Road, BT74 6NN"): the town in which the lists'
-	// other sites of the same postcode sector (`BT74 6`), else district (`BT74`), are all placed by
-	// their address. Never the district itself while a town is known (#286).
+	// other sites of the same postcode sector (`BT74 6`), else district (`BT74`), are placed by their
+	// address: all of them, or most of them (a care home's address can name its post town, `Newry`,
+	// where the sector's pharmacies, optician and surgery name its village, `Rathfriland`: #325).
+	// Never the district itself while a town is known (#286).
 	for (const area of [
 		"left(s.postcode, length(s.postcode) - 2)",
 		"split_part(s.postcode, ' ', 1)",
@@ -368,9 +447,11 @@ export async function stageGb(
 				FROM gb_sites s
 				JOIN directory.places p ON p.id = s.place_id AND p.kind = 'commune'
 				WHERE s.postcode LIKE 'BT%'
+			), counted AS (
+				SELECT area, place_id, count(*) AS n, sum(count(*)) OVER (PARTITION BY area) AS total
+				FROM placed GROUP BY area, place_id
 			), areas AS (
-				SELECT area, min(place_id) AS place_id FROM placed
-				GROUP BY area HAVING count(DISTINCT place_id) = 1
+				SELECT area, place_id FROM counted WHERE n * 2 > total
 			)
 			UPDATE gb_sites s SET place_id = a.place_id, lad_code = p.department_code,
 				placed_by = 'postcode area'
