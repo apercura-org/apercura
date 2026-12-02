@@ -27,6 +27,7 @@ const LANGUAGES: readonly GeoLanguage[] = [
 	"sv",
 	"nl",
 	"da",
+	"sk",
 ];
 
 /** Countries of 5 million people or more, which list at least 10 cities. */

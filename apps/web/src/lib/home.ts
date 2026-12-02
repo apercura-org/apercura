@@ -105,6 +105,7 @@ export function listingRows(
  * datasets' titles, as are Sweden's pharmacies and health centres, from two publishers, the
  * Netherlands' (the Inspectorate, RIVM), Belgium's (Flanders' Department of Care, AViQ) and
  * Denmark's (the Medicines Agency).
+ * Slovakia's (the Banská Bystrica and Trnava regions, two layers each).
  */
 const BY_PUBLISHER: ReadonlySet<string> = new Set([
 	"GB",
@@ -117,6 +118,7 @@ const BY_PUBLISHER: ReadonlySet<string> = new Set([
 	"NL",
 	"BE",
 	"DK",
+	"SK",
 ]);
 
 /**

@@ -32,6 +32,7 @@ type Pathnames = Record<
 				| "nl-BE"
 				| "fr-BE"
 				| "da-DK"
+				| "sk-SK"
 			>,
 			string
 	  >
@@ -246,6 +247,33 @@ export const CROATIAN_SEGMENTS: Readonly<Record<string, string>> = {
 	"legal-notice": "impresum",
 	terms: "uvjeti-koristenja",
 };
+
+/**
+ * The Slovak form of each English path segment (`/practitioner/[slug]/report` ->
+ * `/zariadenie/[slug]/nahlasit`): Slovakia lists facilities, never people, so a page is a
+ * facility's (`zariadenie`). The first segments are the Slovak reserved segments of
+ * `@apercura/core/taxonomy` (`SK_RESERVED_SEGMENTS`, tested), which never name a listing.
+ */
+export const SLOVAK_SEGMENTS: Readonly<Record<string, string>> = {
+	search: "vyhladavanie",
+	practitioner: "zariadenie",
+	report: "nahlasit",
+	removal: "odstranenie",
+	"this-is-me": "to-som-ja",
+	establishment: "organizacia",
+	directory: "adresar",
+	about: "o-projekte",
+	data: "udaje",
+	accessibility: "pristupnost",
+	privacy: "ochrana-osobnych-udajov",
+	"legal-notice": "pravne-informacie",
+	terms: "podmienky-pouzivania",
+};
+
+/** An English path with its segments in Slovak; parameters and unknown segments stay. */
+function slovakPath(path: string): string {
+	return path.replace(/[^/]+/g, (segment) => SLOVAK_SEGMENTS[segment] ?? segment);
+}
 
 /** An English path with its segments in Croatian; parameters and unknown segments stay. */
 function croatianPath(path: string): string {
@@ -495,6 +523,8 @@ function swissMarketPath(path: string, person: string, facility: string): string
  *   an establishment under `/organisation`);
  * - Denmark (`da-DK`): the English paths with their segments in Danish (`DANISH_SEGMENTS`), a
  *   pharmacy's page under `/virksomhed`.
+ * - Slovakia (`sk-SK`): the English paths with their segments in Slovak (`SLOVAK_SEGMENTS`), a
+ *   facility's or pharmacy's page under `/zariadenie`.
  */
 function withMarkets<T extends Pathnames>(pathnames: T) {
 	return Object.fromEntries(
@@ -529,6 +559,7 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 						"nl-BE": dutchPath(value.en),
 						"fr-BE": swissMarketPath(value.fr, "praticien", "etablissement"),
 						"da-DK": danishPath(value.en),
+						"sk-SK": slovakPath(value.en),
 					},
 		]),
 	) as {
@@ -560,6 +591,7 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 					"nl-BE": string;
 					"fr-BE": string;
 					"da-DK": string;
+					"sk-SK": string;
 				};
 	};
 }

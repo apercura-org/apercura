@@ -169,6 +169,7 @@ const FORMATS: Record<string, PostcodeFormat> = {
 	SE: groupedFormat([3, 2], " ", /[1-9]/),
 	PL: groupedFormat([2, 3], "-"),
 	CZ: CZ_FORMAT,
+	SK: groupedFormat([3, 2], " ", /[089]/),
 	LV: prefixedFormat("LV", 4, /[1-5]/),
 	LT: prefixedFormat("LT", 5),
 	GB: GB_FORMAT,
@@ -206,6 +207,7 @@ function formatOf(country: string): PostcodeFormat | undefined {
  *   `B-9000` too in Belgium, `DK-8800` in Denmark;
  * - FR, DE, IT, ES, FI, EE, HR: five digits (`33100`, `00184`, `10000`);
  * - SE: five digits, also written `411 22`; PL: `33-390` or `33390`; CZ: `385 01` or `38501`;
+ *   SK: `974 01` or `97401`;
  * - LV: `LV-1050` or `1050`; LT: `LT-01100` or `01100`;
  * - GB: `TR18 4EL`, or its outward code alone (`TR18`);
  * - IE: an Eircode (`D02 X285`), or its routing key alone (`D02`);

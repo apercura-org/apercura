@@ -46,6 +46,14 @@ export { formatPhonePl, normalizePlPostcode, PL_POSTCODE, toE164Pl } from "./pho
 export { formatPhoneSe, normalizeSePostcode, SE_POSTCODE, toE164Se } from "./phone-se";
 export { formatPhoneSi, normalizeSiPostcode, SI_POSTCODE, toE164Si } from "./phone-si";
 export {
+	formatPhoneSk,
+	isSkMobile,
+	normalizeSkPostcode,
+	phonesSk,
+	SK_POSTCODE,
+	toE164Sk,
+} from "./phone-sk";
+export {
 	isPlaceLookupText,
 	isPlaceNameText,
 	parseSearchPostcode,
@@ -180,6 +188,7 @@ export {
 	isValidSeLegalPersonNumber,
 	isValidSeSourceId,
 	isValidSiSourceId,
+	isValidSkSourceId,
 	itPlaceSlug,
 	itUrlKey,
 	LT_ID_SCHEME,
@@ -255,6 +264,8 @@ export {
 	parseSeFacilitySegment,
 	parseSeKey,
 	parseSiPractitionerSegment,
+	parseSkFacilitySegment,
+	parseSkKey,
 	plFacilitySlug,
 	practitionerSlug,
 	regionSlug,
@@ -264,9 +275,15 @@ export {
 	type SeIdScheme,
 	SI_ID_SCHEME,
 	type SiPractitionerSegment,
+	SK_ID_SCHEMES,
+	type SkFacilityKey,
+	type SkFacilitySegment,
+	type SkIdScheme,
 	seFacilitySlug,
 	seUrlKey,
 	siPractitionerSlug,
+	skFacilitySlug,
+	skUrlKey,
 	slugifyHr,
 	slugifySl,
 } from "./slugs";

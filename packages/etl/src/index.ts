@@ -22,6 +22,7 @@ export const COMMANDS = [
 	"etl:nl",
 	"etl:be",
 	"etl:dk",
+	"etl:sk",
 	"etl:places",
 	"etl:place-names",
 	"etl:outbox",
@@ -129,6 +130,11 @@ Commands:
                 Lægemiddelstyrelsen"; online-only pharmacies left out), placed by their
                 postcode in GeoNames' municipalities, rebuild read models.
   etl:places   Import regions, departments, communes and arrondissements
+  etl:sk        Import Slovak health facilities and pharmacies from the eVÚC registers of
+                the two self-governing regions that publish them under an open licence
+                (Banská Bystrica, CC BY; Trnava, CC BY 4.0; the professional
+                representative, mobile numbers and e-mail addresses are never read),
+                placed in GeoNames' municipalities, rebuild read models.
                 (geo.api.gouv.fr), or with --country at the Austrian
                 Bundesländer and Gemeinden (Statistik Austria), or with --country gb
                 the UK regions, local authorities (ONS) and towns (OS Open Names,
@@ -168,13 +174,15 @@ Commands:
                 PDOK's location server, CC0 1.0), or with --country be the Belgian
                 provinces, municipalities (NIS codes), localities and postcodes (GeoNames,
                 CC BY 4.0), or with --country dk the Danish regions (as of 2027),
-                municipalities, localities and postcodes (GeoNames, CC BY 4.0). Run once,
+                municipalities, localities and postcodes (GeoNames, CC BY 4.0), or with
+                --country sk the Slovak regions, districts and municipalities with their
+                postcodes (GeoNames, CC BY 4.0; the Statistical Office's codes). Run once,
                 then yearly.
   etl:place-names
                 Import the other names of a market's places from GeoNames (CC BY 4.0):
                 the localities inside its municipalities (Visby, Mölnlycke, Ivalo,
                 Jessheim), exonyms (Famagusta) and Cyrillic names (Нарва, Рига), which the
-                search finds the place by. --country se, fi, ee, lv, lt, cy, nl, be or no
+                search finds the place by. --country se, fi, ee, lv, lt, cy, nl, be, no or sk
                 (several, comma separated), after the market's places; --source-dir reads <CC>.txt and
                 <CC>-alternatenames.txt (or .zip) instead of downloading them.
   etl:outbox    Send pending cache invalidations to the web app. --markets nl,be
@@ -365,6 +373,17 @@ Flags (etl:dk):
                           places yet, dk-geonames.txt, dk-postcodes.txt and
                           dk-places-state.json).
 
+Flags (etl:sk):
+  --sources <ids>         Layers to import: bbsk-zariadenia, bbsk-lekarne, ttsk-zariadenia,
+                          ttsk-lekarne (default ETL_SK_SOURCES, else all four).
+  --dry-run, --approve=<run_id>, --force, --source-dir <path>, --offline, --work-dir <path>
+                          As for etl:at. A layer that cannot be read, whose item no longer
+                          names its open licence, or that fails its checks is left out and
+                          keeps its pages (exit code 3). --source-dir reads, per layer,
+                          sk-<id>.json, sk-<id>.layer.json and sk-<id>.item.json and, when
+                          Slovakia has no places yet, sk-geonames.txt, sk-postcodes.txt and
+                          sk-places-state.json.
+
 Environment:
   DATABASE_URL_ETL (or DATABASE_URL), ETL_PROFESSIONS, ETL_ANS_URLS, ETL_AMELI_URL,
   ETL_FINESS_DATASET_URL, ETL_GEO_API_URL, ETL_GEOCODER_URL, ETL_SOURCE_DIR, ETL_WORK_DIR,
@@ -394,6 +413,8 @@ Environment:
   ETL_LT_VASPVT_URL, ETL_LT_ADDRESS_URL, ETL_LT_DATASET_PAGE, ETL_LT_REQUEST_INTERVAL_MS,
   ETL_LT_REQUEST_ATTEMPTS, ETL_LT_SOURCE_DIR,
   ETL_SI_SOURCES, ETL_SI_PAGE_URL, ETL_SI_PLACES_URL, ETL_SI_SOURCE_DIR,
+  ETL_SK_SOURCES, ETL_SK_{SOURCE}_URL (ETL_SK_BBSK_ZARIADENIA_URL…), ETL_SK_GEONAMES_URL,
+  ETL_SK_POSTCODES_URL, ETL_SK_SOURCE_DIR,
   ETL_CY_SOURCES, ETL_CY_FARMAKEIA_URL, ETL_CY_NOSOKOMEIA_URL, ETL_CY_KENTRA_URL,
   ETL_CY_CENSUS_URL, ETL_CY_POSTCODES_URL, ETL_CY_SOURCE_DIR,
   ETL_LV_SOURCES, ETL_LV_NVD_URL, ETL_LV_VKCP_URL, ETL_LV_ZVA_URL, ETL_LV_PORTAL_URL,
@@ -436,6 +457,7 @@ export {
 	buildPlOptions,
 	buildSeOptions,
 	buildSiOptions,
+	buildSkOptions,
 	type ChOptions,
 	type CyOptions,
 	type CzOptions,
@@ -458,6 +480,7 @@ export {
 	parseArgs,
 	type SeOptions,
 	type SiOptions,
+	type SkOptions,
 } from "./config";
 export { type AtRunOutcome, runAt } from "./run-at";
 export { type BeRunOutcome, runBe } from "./run-be";
@@ -482,3 +505,4 @@ export { type NoRunOutcome, runNo } from "./run-no";
 export { type PlRunOutcome, runPl } from "./run-pl";
 export { runSe, type SeRunOutcome } from "./run-se";
 export { runSi, type SiRunOutcome } from "./run-si";
+export { runSk, type SkRunOutcome } from "./run-sk";

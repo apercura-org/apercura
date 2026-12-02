@@ -1777,3 +1777,93 @@ export function parseDkFacilitySegment(segment: string): DkFacilitySegment | nul
 	if (!key) return null;
 	return { ...key, namePart: dash < 0 ? "" : segment.slice(0, dash) };
 }
+
+/**
+ * Slovak identifiers. A page is a facility, never a person, of one of the two regional registers
+ * the market reads (eVÚC, the self-governing regions' shared system):
+ * - a health facility of the Banská Bystrica region's register (BBSK), whose open layer numbers
+ *   its providers but not its facilities: keyed by ten hexadecimal digits the import derives from
+ *   the provider's number, the facility's kind, its name and its address (`3fa9c01b2e`), so a
+ *   renamed or moved facility gets a new page;
+ * - a pharmacy of the Banská Bystrica region's register of human pharmacy, keyed by its number in
+ *   eVÚC (`LekarenID`, `14019`);
+ * - a health facility of the Trnava region's register, keyed by its number in eVÚC
+ *   (`F_ID_ambulancie_`, `26863`);
+ * - a pharmacy of the Trnava region's register, keyed by its number in eVÚC (`F_ID_lekárne_`,
+ *   `11719`).
+ * A page URL ends with the key after letters naming its list (`…-b3fa9c01b2e`, `…-bl14019`,
+ * `…-t26863`, `…-tl11719`), so the four never meet.
+ */
+export const SK_ID_SCHEMES = {
+	/** A health facility of the Banska Bystrica region: a key derived from its provider, kind, name and address. */
+	"SK-BBSK": { prefix: "b", pattern: /^[0-9a-f]{10}$/ },
+	/** A pharmacy of the Banska Bystrica region: its number in eVÚC. */
+	"SK-BBSK-LEK": { prefix: "bl", pattern: /^[1-9]\d{0,8}$/ },
+	/** A health facility of the Trnava region: its number in eVÚC. */
+	"SK-TTSK": { prefix: "t", pattern: /^[1-9]\d{0,8}$/ },
+	/** A pharmacy of the Trnava region: its number in eVÚC. */
+	"SK-TTSK-LEK": { prefix: "tl", pattern: /^[1-9]\d{0,8}$/ },
+} as const;
+
+export type SkIdScheme = keyof typeof SK_ID_SCHEMES;
+
+const SK_SCHEMES = Object.keys(SK_ID_SCHEMES) as SkIdScheme[];
+
+/** True when `value` is a key of a Slovak scheme (syntax only: the facility may not exist). */
+export function isValidSkSourceId(scheme: string, value: string): boolean {
+	const entry = SK_ID_SCHEMES[scheme as SkIdScheme];
+	return entry ? entry.pattern.test(value) : false;
+}
+
+/** The key of a Slovak page as its URL ends (`b3fa9c01b2e`, `bl14019`, `t26863`, `tl11719`). */
+export function skUrlKey(scheme: SkIdScheme, nationalId: string): string {
+	return `${SK_ID_SCHEMES[scheme].prefix}${nationalId}`;
+}
+
+/**
+ * Canonical path segment of a Slovak page: `{name}-{key}` (`lekaren-pri-stanici-tl11719`), the
+ * accents dropped (`Lekáreň` → `lekaren`) and the name cut at 80 characters.
+ */
+export function skFacilitySlug(name: string, scheme: SkIdScheme, nationalId: string): string {
+	const key = skUrlKey(scheme, nationalId);
+	const base = slugify(name).slice(0, 80).replace(/-+$/, "");
+	return base ? `${base}-${key}` : key;
+}
+
+export type SkFacilityKey = { idScheme: SkIdScheme; nationalId: string };
+
+/**
+ * Reads a Slovak key as its page URL ends (`b3fa9c01b2e`, `BL14019`, `t26863`, `tl11719`). Null
+ * for anything else. The two-letter prefixes are tried first, so `bl14019` never reads as a
+ * derived key.
+ */
+export function parseSkKey(token: string): SkFacilityKey | null {
+	const lower = token.trim().toLowerCase();
+	const schemes = [...SK_SCHEMES].sort(
+		(a, b) => SK_ID_SCHEMES[b].prefix.length - SK_ID_SCHEMES[a].prefix.length,
+	);
+	for (const idScheme of schemes) {
+		const { prefix, pattern } = SK_ID_SCHEMES[idScheme];
+		if (!lower.startsWith(prefix)) continue;
+		const nationalId = lower.slice(prefix.length);
+		if (pattern.test(nationalId)) return { idScheme, nationalId };
+	}
+	return null;
+}
+
+export type SkFacilitySegment = SkFacilityKey & {
+	/** Name part before the key, possibly empty. */
+	namePart: string;
+};
+
+/**
+ * Parses the last segment of a Slovak page URL (`{name}-{key}`). Returns null unless it ends with
+ * a valid key, so invalid URLs never reach the database.
+ */
+export function parseSkFacilitySegment(segment: string): SkFacilitySegment | null {
+	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(segment)) return null;
+	const dash = segment.lastIndexOf("-");
+	const key = parseSkKey(dash < 0 ? segment : segment.slice(dash + 1));
+	if (!key) return null;
+	return { ...key, namePart: dash < 0 ? "" : segment.slice(0, dash) };
+}

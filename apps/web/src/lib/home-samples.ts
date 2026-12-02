@@ -5,9 +5,9 @@ import { type Locale, type MarketCountry, marketOf } from "~/i18n/locales";
  * opening. Each market shows what its directory lists, in its own language: practitioners in
  * France, Austria, Slovenia and Croatia (their doctors) and Czechia (practices under a doctor's name, a
  * pharmacy); practices, facilities, pharmacies or hospitals in the UK, Spain, Italy, Germany,
- * Switzerland, Estonia, Poland, Ireland, Finland, Cyprus, Sweden, Malta, the Netherlands and Denmark, licensed institutions in Lithuania. The names
+ * Switzerland, Estonia, Poland, Ireland, Finland, Cyprus, Sweden, Malta, the Netherlands, Denmark and Slovakia, licensed institutions in Lithuania. The names
  * and addresses say plainly that they are examples ("Exemple", "Muster", "Example", "Ejemplo",
- * "Esempio", "Příklad", "Näidis", "Przykład", "Esimerkki", "Pavyzdys", "Primer", "Zgled", "Primjer", "Παράδειγμα", "Exempel", "Voorbeeld", "Eksempel"), never a
+ * "Esempio", "Příklad", "Näidis", "Przykład", "Esimerkki", "Pavyzdys", "Primer", "Zgled", "Primjer", "Παράδειγμα", "Exempel", "Voorbeeld", "Príklad", "Vzor", "Eksempel"), never a
  * real person, practice or place of care; the identifiers are shaped like the market's but
  * synthetic.
  *
@@ -615,6 +615,34 @@ const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH" | "BE">, HomeSamples>
 			gender: "other",
 			address: "Eksempel Allé 8, 2900 Hellerup",
 			identifier: "9901-1",
+			status: "claimed",
+		},
+	],
+
+	// Slovakia: the Banská Bystrica and Trnava regions' facilities and pharmacies.
+	SK: [
+		{
+			name: "Všeobecná ambulancia pre dospelých, Zvolen, (Príklad s.r.o.)",
+			listing: "vseobecni-lekari-pre-dospelych",
+			gender: "other",
+			address: "Príkladová 12, 960 01 Zvolen",
+			identifier: "b0000000901",
+			status: "unclaimed",
+		},
+		{
+			name: "Lekáreň Vzor",
+			listing: "lekarne",
+			gender: "other",
+			address: "Vzorová 3, 974 01 Banská Bystrica",
+			identifier: "bl99901",
+			status: "verified",
+		},
+		{
+			name: "Ambulancia zubného lekárstva, Trnava, (Vzor Dent s.r.o.)",
+			listing: "zubne-ambulancie",
+			gender: "other",
+			address: "Ukážková 8, 917 01 Trnava",
+			identifier: "t999901",
 			status: "claimed",
 		},
 	],

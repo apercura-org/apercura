@@ -117,6 +117,7 @@ const TRANSLATIONS = LOCALES.filter(
 		locale !== "hr-HR" &&
 		locale !== "nl-NL" &&
 		locale !== "da-DK" &&
+		locale !== "sk-SK" &&
 		marketOf(locale) !== "CH" &&
 		marketOf(locale) !== "BE",
 );
@@ -164,6 +165,7 @@ describe("locale configuration", () => {
 			"nl-BE",
 			"fr-BE",
 			"da-DK",
+			"sk-SK",
 		]);
 		expect(routing.locales).toEqual(LOCALES);
 		expect(routing.defaultLocale).toBe("fr");
@@ -199,6 +201,7 @@ describe("locale configuration", () => {
 			"nl-BE": "/be",
 			"fr-BE": "/be-fr",
 			"da-DK": "/dk",
+			"sk-SK": "/sk",
 		});
 		expect(LOCALE_SEGMENTS).toEqual([
 			"fr",
@@ -231,6 +234,7 @@ describe("locale configuration", () => {
 			"be",
 			"be-fr",
 			"dk",
+			"sk",
 		]);
 		expect(LOCALE_MARKETS).toEqual({
 			fr: "FR",
@@ -263,6 +267,7 @@ describe("locale configuration", () => {
 			"nl-BE": "BE",
 			"fr-BE": "BE",
 			"da-DK": "DK",
+			"sk-SK": "SK",
 		});
 		expect(CATALOG_LANGUAGES["de-AT"]).toBe("de");
 		expect(CATALOG_LANGUAGES["lv-LV"]).toBe("lv");
@@ -376,6 +381,7 @@ describe("locale configuration", () => {
 			"nl-BE": "nl-BE",
 			"fr-BE": "fr-BE",
 			"da-DK": "da-DK",
+			"sk-SK": "sk-SK",
 		});
 		expect(OG_LOCALES).toEqual({
 			fr: "fr_FR",
@@ -408,6 +414,7 @@ describe("locale configuration", () => {
 			"nl-BE": "nl_BE",
 			"fr-BE": "fr_BE",
 			"da-DK": "da_DK",
+			"sk-SK": "sk_SK",
 		});
 		for (const locale of LOCALES) {
 			expect(Intl.DateTimeFormat.supportedLocalesOf([LOCALE_TAGS[locale]])).toEqual([
@@ -454,6 +461,7 @@ describe("locale configuration", () => {
 			"nl-BE",
 			"fr-BE",
 			"da-DK",
+			"sk-SK",
 		]);
 		expect(HREFLANGS).toEqual({
 			fr: "fr-FR",
@@ -482,6 +490,7 @@ describe("locale configuration", () => {
 			"nl-BE": "nl-BE",
 			"fr-BE": "fr-BE",
 			"da-DK": "da-DK",
+			"sk-SK": "sk-SK",
 		});
 		expect(routing.alternateLinks).toBe(false);
 		expect(robotsFor("fr", true)).toEqual({ index: true, follow: true });
@@ -1225,6 +1234,7 @@ describe("the markets a search can move to", () => {
 			"NL",
 			"BE",
 			"DK",
+			"SK",
 		]);
 		expect(MARKET_COUNTRIES.map(marketSegment)).toEqual([
 			"fr",
@@ -1250,6 +1260,7 @@ describe("the markets a search can move to", () => {
 			"nl",
 			"be",
 			"dk",
+			"sk",
 		]);
 		for (const country of MARKET_COUNTRIES) {
 			expect(marketOfSegment(marketSegment(country))).toBe(country);

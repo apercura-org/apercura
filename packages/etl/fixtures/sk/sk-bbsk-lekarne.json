@@ -1,0 +1,1537 @@
+{
+	"features": [
+		{
+			"attributes": {
+				"OBJECTID": 1,
+				"LekarenID": "99001",
+				"OperatorID": "9001",
+				"NAZOV": "Lekáreň Príklad",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"ODBORNY_ZASTUPCA": "PharmDr. Mária Vzorová",
+				"Kontakt_E_mail": "lekaren@example.org",
+				"Kontakt_Mobil": "+421 900 000 009",
+				"AddressLine": "Lekárenská 1, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1238,
+				"y": 48.73315
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 2,
+				"LekarenID": "99002",
+				"OperatorID": "9002",
+				"NAZOV": "Lekáreň Vzor 2",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 2, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1669,
+				"y": 48.55136
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 3,
+				"LekarenID": "99003",
+				"OperatorID": "9003",
+				"NAZOV": "Lekáreň Vzor 3",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 3, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.41278,
+				"y": 48.55363
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 4,
+				"LekarenID": "99004",
+				"OperatorID": "9004",
+				"NAZOV": "Lekáreň Vzor 4",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 4, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.67005,
+				"y": 48.33018
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 5,
+				"LekarenID": "99005",
+				"OperatorID": "9005",
+				"NAZOV": "Lekáreň Vzor 5",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 5, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.06675,
+				"y": 48.62982
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 6,
+				"LekarenID": "99006",
+				"OperatorID": "9006",
+				"NAZOV": "Lekáreň Vzor 6",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 6, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1273,
+				"y": 48.73615
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 7,
+				"LekarenID": "99007",
+				"OperatorID": "9007",
+				"NAZOV": "Lekáreň Vzor 7",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 7, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1704,
+				"y": 48.55436
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 8,
+				"LekarenID": "99008",
+				"OperatorID": "9008",
+				"NAZOV": "Lekáreň Vzor 8",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 8, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.41628,
+				"y": 48.55663
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 9,
+				"LekarenID": "99009",
+				"OperatorID": "9009",
+				"NAZOV": "Lekáreň Vzor 9",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 9, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.67355,
+				"y": 48.33318
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 10,
+				"LekarenID": "99010",
+				"OperatorID": "9010",
+				"NAZOV": "Lekáreň Vzor 10",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 10, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.07025,
+				"y": 48.63282
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 11,
+				"LekarenID": "99011",
+				"OperatorID": "9011",
+				"NAZOV": "Lekáreň Vzor 11",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 11, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1308,
+				"y": 48.73915
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 12,
+				"LekarenID": "99012",
+				"OperatorID": "9012",
+				"NAZOV": "Lekáreň Vzor 12",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 12, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1739,
+				"y": 48.55736
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 13,
+				"LekarenID": "99013",
+				"OperatorID": "9013",
+				"NAZOV": "Lekáreň Vzor 13",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 13, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.41978,
+				"y": 48.55963
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 14,
+				"LekarenID": "99014",
+				"OperatorID": "9014",
+				"NAZOV": "Lekáreň Vzor 14",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 14, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.67705,
+				"y": 48.32838
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 15,
+				"LekarenID": "99015",
+				"OperatorID": "9015",
+				"NAZOV": "Lekáreň Vzor 15",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 15, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.07375,
+				"y": 48.62802
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 16,
+				"LekarenID": "99016",
+				"OperatorID": "9016",
+				"NAZOV": "Lekáreň Vzor 16",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 16, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1343,
+				"y": 48.73435
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 17,
+				"LekarenID": "99017",
+				"OperatorID": "9017",
+				"NAZOV": "Lekáreň Vzor 17",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 17, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1774,
+				"y": 48.55256
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 18,
+				"LekarenID": "99018",
+				"OperatorID": "9018",
+				"NAZOV": "Lekáreň Vzor 18",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 18, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.41138,
+				"y": 48.55483
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 19,
+				"LekarenID": "99019",
+				"OperatorID": "9019",
+				"NAZOV": "Lekáreň Vzor 19",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 19, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.66865,
+				"y": 48.33138
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 20,
+				"LekarenID": "99020",
+				"OperatorID": "9020",
+				"NAZOV": "Lekáreň Vzor 20",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 20, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.06535,
+				"y": 48.63102
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 21,
+				"LekarenID": "99021",
+				"OperatorID": "9021",
+				"NAZOV": "Lekáreň Vzor 21",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 21, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1259,
+				"y": 48.73735
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 22,
+				"LekarenID": "99022",
+				"OperatorID": "9022",
+				"NAZOV": "Lekáreň Vzor 22",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 22, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.169,
+				"y": 48.55556
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 23,
+				"LekarenID": "99023",
+				"OperatorID": "9023",
+				"NAZOV": "Lekáreň Vzor 23",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 23, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.41488,
+				"y": 48.55783
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 24,
+				"LekarenID": "99024",
+				"OperatorID": "9024",
+				"NAZOV": "Lekáreň Vzor 24",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 24, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.67215,
+				"y": 48.33438
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 25,
+				"LekarenID": "99025",
+				"OperatorID": "9025",
+				"NAZOV": "Lekáreň Vzor 25",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 25, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.06885,
+				"y": 48.63402
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 26,
+				"LekarenID": "99026",
+				"OperatorID": "9026",
+				"NAZOV": "Lekáreň Vzor 26",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 26, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1294,
+				"y": 48.74035
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 27,
+				"LekarenID": "99027",
+				"OperatorID": "9027",
+				"NAZOV": "Lekáreň Vzor 27",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 27, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1725,
+				"y": 48.55076
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 28,
+				"LekarenID": "99028",
+				"OperatorID": "9028",
+				"NAZOV": "Lekáreň Vzor 28",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 28, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.41838,
+				"y": 48.55303
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 29,
+				"LekarenID": "99029",
+				"OperatorID": "9029",
+				"NAZOV": "Lekáreň Vzor 29",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 29, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.67565,
+				"y": 48.32958
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 30,
+				"LekarenID": "99030",
+				"OperatorID": "9030",
+				"NAZOV": "Lekáreň Vzor 30",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 30, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.07235,
+				"y": 48.62922
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 31,
+				"LekarenID": "99031",
+				"OperatorID": "9031",
+				"NAZOV": "Lekáreň Vzor 31",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 31, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1329,
+				"y": 48.73555
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 32,
+				"LekarenID": "99032",
+				"OperatorID": "9032",
+				"NAZOV": "Lekáreň Vzor 32",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 32, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.176,
+				"y": 48.55376
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 33,
+				"LekarenID": "99033",
+				"OperatorID": "9033",
+				"NAZOV": "Lekáreň Vzor 33",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 33, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.42188,
+				"y": 48.55603
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 34,
+				"LekarenID": "99034",
+				"OperatorID": "9034",
+				"NAZOV": "Lekáreň Vzor 34",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 34, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.67915,
+				"y": 48.33258
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 35,
+				"LekarenID": "99035",
+				"OperatorID": "9035",
+				"NAZOV": "Lekáreň Vzor 35",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 35, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.06395,
+				"y": 48.63222
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 36,
+				"LekarenID": "99036",
+				"OperatorID": "9036",
+				"NAZOV": "Lekáreň Vzor 36",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 36, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1245,
+				"y": 48.73855
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 37,
+				"LekarenID": "99037",
+				"OperatorID": "9037",
+				"NAZOV": "Lekáreň Vzor 37",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 37, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1676,
+				"y": 48.55676
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 38,
+				"LekarenID": "99038",
+				"OperatorID": "9038",
+				"NAZOV": "Lekáreň Vzor 38",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 38, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.41348,
+				"y": 48.55903
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 39,
+				"LekarenID": "99039",
+				"OperatorID": "9039",
+				"NAZOV": "Lekáreň Vzor 39",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 39, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.67075,
+				"y": 48.33558
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 40,
+				"LekarenID": "99040",
+				"OperatorID": "9040",
+				"NAZOV": "Lekáreň Vzor 40",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 40, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.06745,
+				"y": 48.62742
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 41,
+				"LekarenID": "99041",
+				"OperatorID": "9041",
+				"NAZOV": "Lekáreň Vzor 41",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 41, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.128,
+				"y": 48.73375
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 42,
+				"LekarenID": "99042",
+				"OperatorID": "9042",
+				"NAZOV": "Lekáreň Vzor 42",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 42, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1711,
+				"y": 48.55196
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 43,
+				"LekarenID": "99043",
+				"OperatorID": "9043",
+				"NAZOV": "Lekáreň Vzor 43",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 43, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.41698,
+				"y": 48.55423
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 44,
+				"LekarenID": "99044",
+				"OperatorID": "9044",
+				"NAZOV": "Lekáreň Vzor 44",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 44, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.67425,
+				"y": 48.33078
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 45,
+				"LekarenID": "99045",
+				"OperatorID": "9045",
+				"NAZOV": "Lekáreň Vzor 45",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 45, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.07095,
+				"y": 48.63042
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 46,
+				"LekarenID": "99046",
+				"OperatorID": "9046",
+				"NAZOV": "Lekáreň Vzor 46",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 46, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1315,
+				"y": 48.73675
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 47,
+				"LekarenID": "99047",
+				"OperatorID": "9047",
+				"NAZOV": "Lekáreň Vzor 47",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 47, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1746,
+				"y": 48.55496
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 48,
+				"LekarenID": "99048",
+				"OperatorID": "9048",
+				"NAZOV": "Lekáreň Vzor 48",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 48, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.42048,
+				"y": 48.55723
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 49,
+				"LekarenID": "99049",
+				"OperatorID": "9049",
+				"NAZOV": "Lekáreň Vzor 49",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 49, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.67775,
+				"y": 48.33378
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 50,
+				"LekarenID": "99050",
+				"OperatorID": "9050",
+				"NAZOV": "Lekáreň Vzor 50",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 50, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.07445,
+				"y": 48.63342
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 51,
+				"LekarenID": "99051",
+				"OperatorID": "9051",
+				"NAZOV": "Lekáreň Vzor 51",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 51, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.135,
+				"y": 48.73975
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 52,
+				"LekarenID": "99052",
+				"OperatorID": "9052",
+				"NAZOV": "Lekáreň Vzor 52",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 52, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1662,
+				"y": 48.55796
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 53,
+				"LekarenID": "99053",
+				"OperatorID": "9053",
+				"NAZOV": "Lekáreň Vzor 53",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 53, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.41208,
+				"y": 48.55243
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 54,
+				"LekarenID": "99054",
+				"OperatorID": "9054",
+				"NAZOV": "Lekáreň Vzor 54",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 54, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.66935,
+				"y": 48.32898
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 55,
+				"LekarenID": "99055",
+				"OperatorID": "9055",
+				"NAZOV": "Lekáreň Vzor 55",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 55, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.06605,
+				"y": 48.62862
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 56,
+				"LekarenID": "99056",
+				"OperatorID": "9056",
+				"NAZOV": "Lekáreň Vzor 56",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 56, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1266,
+				"y": 48.73495
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 57,
+				"LekarenID": "99057",
+				"OperatorID": "9057",
+				"NAZOV": "Lekáreň Vzor 57",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 57, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1697,
+				"y": 48.55316
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 58,
+				"LekarenID": "99058",
+				"OperatorID": "9058",
+				"NAZOV": "Lekáreň Vzor 58",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 58, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.41558,
+				"y": 48.55543
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 59,
+				"LekarenID": "99059",
+				"OperatorID": "9059",
+				"NAZOV": "Lekáreň Vzor 59",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 59, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.67285,
+				"y": 48.33198
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 60,
+				"LekarenID": "99060",
+				"OperatorID": "9060",
+				"NAZOV": "Lekáreň Vzor 60",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 60, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.06955,
+				"y": 48.63162
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 61,
+				"LekarenID": "99061",
+				"OperatorID": "9061",
+				"NAZOV": "Lekáreň Vzor 61",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 61, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1301,
+				"y": 48.73795
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 62,
+				"LekarenID": "99062",
+				"OperatorID": "9062",
+				"NAZOV": "Lekáreň Vzor 62",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 62, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1732,
+				"y": 48.55616
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 63,
+				"LekarenID": "99063",
+				"OperatorID": "9063",
+				"NAZOV": "Lekáreň Vzor 63",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 63, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.41908,
+				"y": 48.55843
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 64,
+				"LekarenID": "99064",
+				"OperatorID": "9064",
+				"NAZOV": "Lekáreň Vzor 64",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 64, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.67635,
+				"y": 48.33498
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 65,
+				"LekarenID": "99065",
+				"OperatorID": "9065",
+				"NAZOV": "Lekáreň Vzor 65",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 65, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.07305,
+				"y": 48.63462
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 66,
+				"LekarenID": "99066",
+				"OperatorID": "9066",
+				"NAZOV": "Lekáreň Vzor 66",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 66, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1336,
+				"y": 48.73315
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 67,
+				"LekarenID": "99067",
+				"OperatorID": "9067",
+				"NAZOV": "Lekáreň Vzor 67",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 67, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1767,
+				"y": 48.55136
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 68,
+				"LekarenID": "99068",
+				"OperatorID": "9068",
+				"NAZOV": "Lekáreň Vzor 68",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 68, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.42258,
+				"y": 48.55363
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 69,
+				"LekarenID": "99069",
+				"OperatorID": "9069",
+				"NAZOV": "Lekáreň Vzor 69",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 69, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.66795,
+				"y": 48.33018
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 70,
+				"LekarenID": "99070",
+				"OperatorID": "9070",
+				"NAZOV": "Lekáreň Vzor 70",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 70, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.06465,
+				"y": 48.62982
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 71,
+				"LekarenID": "99071",
+				"OperatorID": "9071",
+				"NAZOV": "Lekáreň Vzor 71",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 71, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1252,
+				"y": 48.73615
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 72,
+				"LekarenID": "99072",
+				"OperatorID": "9072",
+				"NAZOV": "Lekáreň Vzor 72",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 72, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1683,
+				"y": 48.55436
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 73,
+				"LekarenID": "99073",
+				"OperatorID": "9073",
+				"NAZOV": "Lekáreň Vzor 73",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 73, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.41418,
+				"y": 48.55663
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 74,
+				"LekarenID": "99074",
+				"OperatorID": "9074",
+				"NAZOV": "Lekáreň Vzor 74",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 74, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.67145,
+				"y": 48.33318
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 75,
+				"LekarenID": "99075",
+				"OperatorID": "9075",
+				"NAZOV": "Lekáreň Vzor 75",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 75, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.06815,
+				"y": 48.63282
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 76,
+				"LekarenID": "99076",
+				"OperatorID": "9076",
+				"NAZOV": "Lekáreň Vzor 76",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 76, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1287,
+				"y": 48.73915
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 77,
+				"LekarenID": "99077",
+				"OperatorID": "9077",
+				"NAZOV": "Lekáreň Vzor 77",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 77, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1718,
+				"y": 48.55736
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 78,
+				"LekarenID": "99078",
+				"OperatorID": "9078",
+				"NAZOV": "Lekáreň Vzor 78",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 78, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.41768,
+				"y": 48.55963
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 79,
+				"LekarenID": "99079",
+				"OperatorID": "9079",
+				"NAZOV": "Lekáreň Vzor 79",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 79, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.67495,
+				"y": 48.32838
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 80,
+				"LekarenID": "99080",
+				"OperatorID": "9080",
+				"NAZOV": "Lekáreň Vzor 80",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 80, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.07165,
+				"y": 48.62802
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 81,
+				"LekarenID": "99081",
+				"OperatorID": "9081",
+				"NAZOV": "Lekáreň Vzor 81",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 81, 97401 Banská Bystrica, Slovenská republika",
+				"County": "Banská Bystrica",
+				"Municipality": "Banská Bystrica",
+				"PostalCode": "97401",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.1322,
+				"y": 48.73435
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 82,
+				"LekarenID": "99082",
+				"OperatorID": "9082",
+				"NAZOV": "Lekáreň Vzor 82",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 82, 96001 Zvolen, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Zvolen",
+				"PostalCode": "96001",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.1753,
+				"y": 48.55256
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 83,
+				"LekarenID": "99083",
+				"OperatorID": "9083",
+				"NAZOV": "Lekáreň Vzor 83",
+				"TYP_LEKARNE": "verejná lekáreň",
+				"AddressLine": "Lekárenská 83, 96212 Detva, Slovenská republika",
+				"County": "Detva",
+				"Municipality": "Detva",
+				"PostalCode": "96212",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.42118,
+				"y": 48.55483
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 84,
+				"LekarenID": "99084",
+				"OperatorID": "9084",
+				"NAZOV": "Lekáreň Vzor 84",
+				"TYP_LEKARNE": "pobočka verejnej lekárne",
+				"AddressLine": "Lekárenská 84, 98401 Lučenec, Slovenská republika",
+				"County": "Lučenec",
+				"Municipality": "Lučenec",
+				"PostalCode": "98401",
+				"Kontakt_Telefón": ""
+			},
+			"geometry": {
+				"x": 19.67845,
+				"y": 48.33138
+			}
+		},
+		{
+			"attributes": {
+				"OBJECTID": 85,
+				"LekarenID": "99085",
+				"OperatorID": "9085",
+				"NAZOV": "Lekáreň Vzor 85",
+				"TYP_LEKARNE": "výdajňa zdravotníckych pomôcok",
+				"AddressLine": "Lekárenská 85, 96231 Sliač, Slovenská republika",
+				"County": "Zvolen",
+				"Municipality": "Sliač",
+				"PostalCode": "96231",
+				"Kontakt_Telefón": "048/555 09 09"
+			},
+			"geometry": {
+				"x": 19.07515,
+				"y": 48.63102
+			}
+		}
+	]
+}

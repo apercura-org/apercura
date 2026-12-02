@@ -1,0 +1,19 @@
+SK	974 01	Banská Bystrica		BC	Okres Banská Bystrica	601			48.7395	19.1535	4
+SK	974 01	Banská Bystrica 1		BC	Okres Banská Bystrica	601			48.7395	19.1535	4
+SK	974 04	Banská Bystrica		BC	Okres Banská Bystrica	601			48.7395	19.1535	4
+SK	974 11	Banská Bystrica		BC	Okres Banská Bystrica	601			48.7395	19.1535	4
+SK	962 12	Detva		BC	Okres Detva	604			48.5608	19.4195	4
+SK	984 01	Lučenec		BC	Okres Lučenec	606			48.3325	19.6671	4
+SK	960 01	Zvolen		BC	Okres Zvolen	611			48.5744	19.1532	4
+SK	962 31	Sliač		BC	Okres Zvolen	611			48.6167	19.1372	4
+SK	962 37	Kováčová		BC	Okres Zvolen	611			48.6015	19.1025	4
+SK	811 01	Bratislava 1		BL	Okres Bratislava I	101			48.1482	17.1067	4
+SK	040 01	Košice 1		KI	Košice I	802			48.7164	21.2611	4
+SK	949 01	Nitra		NI	Okres Nitra	403			48.3076	18.0845	4
+SK	080 01	Prešov		PV	Okres Prešov	707			48.9984	21.2339	4
+SK	911 01	Trenčín		TC	Okres Trenčín	309			48.8945	18.0444	4
+SK	929 01	Dunajská Streda		TA	Okres Dunajská Streda	201			47.9927	17.6121	4
+SK	924 01	Galanta		TA	Okres Galanta	202			48.19	17.7275	4
+SK	920 01	Hlohovec		TA	Okres Hlohovec	203			48.4317	17.8031	4
+SK	917 01	Trnava		TA	Okres Trnava	207			48.3774	17.5872	4
+SK	010 01	Žilina		ZI	Okres Žilina	511			49.2231	18.7394	4

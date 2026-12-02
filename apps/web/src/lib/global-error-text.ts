@@ -162,4 +162,13 @@ export const GLOBAL_ERROR_TEXT: Record<CatalogLanguage, GlobalErrorText> = {
 		home: "Tilbage til forsiden",
 		reference: "Reference til support: {digest}",
 	},
+
+	sk: {
+		metaTitle: "Stránka nie je dostupná · Apercura",
+		title: "Túto stránku sa nepodarilo zobraziť",
+		body: "Pri jej príprave došlo na našej strane k chybe. Skúste to znova; ak chyba pretrvá, vráťte sa o pár minút.",
+		retry: "Skúsiť znova",
+		home: "Späť na úvodnú stránku",
+		reference: "Kód pre podporu: {digest}",
+	},
 };

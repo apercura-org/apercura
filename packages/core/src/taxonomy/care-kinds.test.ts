@@ -30,6 +30,7 @@ import { allNoListingSlugs } from "./no";
 import { allPlListingSlugs } from "./pl";
 import { allSeListingSlugs } from "./se";
 import { allSiListingSlugs } from "./si";
+import { allSkListingSlugs } from "./sk";
 
 const LISTINGS: Record<CareMarket, Set<string>> = {
 	HR: allHrListingSlugs(),
@@ -55,6 +56,7 @@ const LISTINGS: Record<CareMarket, Set<string>> = {
 	NL: allNlListingSlugs(),
 	BE: allBeListingSlugs(),
 	DK: allDkListingSlugs(),
+	SK: allSkListingSlugs(),
 };
 
 describe("the kinds of care shared by the markets", () => {

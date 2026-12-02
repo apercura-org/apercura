@@ -431,6 +431,29 @@ the Act of 30 July 2018 naming the Data Protection Authority, claims by document
   [`docs/data-requests/be-afmps.md`](./docs/data-requests/be-afmps.md) for the 4,799 pharmacies.
 - Brussels' and Wallonia's hospitals, Wallonia's mental-health services and home nursing, the
   German-speaking Community's care homes: no open list yet.
+
+### 10a-quater. Slovakia (`/sk`): open in part, two regions' facilities and pharmacies
+
+Done in [#296](https://github.com/apercura-org/apercura/issues/296): `/sk` in Slovak (locale
+`sk-SK`), built weekly by `etl:sk` from the eVÚC registers of the Banská Bystrica region (CC BY,
+rebuilt every night: 2,881 health facilities, 271 pharmacies) and the Trnava region (CC BY 4.0,
+data of 2023 and 2024: 1,857 facilities, 243 pharmacies), each layer's licence read on every
+run, never a person (facilities named after their doctor keep their name, under their kind; the
+professional representative, mobile numbers and e-mail addresses are never read), placed in
+GeoNames' 2,927 municipalities; the six other regions' places answer that they are not covered
+yet; a legal notice under § 4 of the Electronic Commerce Act, a privacy notice under the GDPR and
+Act 18/2018 naming the ÚOOÚ, with a legitimate-interest assessment
+([`lia-slovakia-facilities.md`](./docs/legal/lia-slovakia-facilities.md)), claims by documents,
+no booking ([data import](./docs/data-import.md#slovakia),
+[ADR 0002](./docs/adr/0002-multi-country.md#slovakia-sk)). Left:
+
+- Have a lawyer admitted in Slovakia review the legal notice, privacy notice, terms and
+  accessibility statement, and a native speaker the Slovak catalog.
+- Send the six other regions (and SK 8) the letter of
+  [`docs/data-requests/sk-regions.md`](./docs/data-requests/sk-regions.md): Košice and Prešov
+  publish the same extracts every night without a licence; all eight regions would make about
+  16,000 facilities.
+- Ask the Trnava region for a fresh extract: its facilities date from August 2023.
 - A German interface (`/be-de`) once a German-language list is open.
 
 ### 10a-ter. Denmark (`/dk`): open, pharmacies and their branches
@@ -725,7 +748,7 @@ is listed. Left:
 
 ### Later
 
-Portugal, Romania, Slovakia,
+Portugal, Romania,
 Hungary, Bulgaria, Iceland and Liechtenstein open with claimed pages when there is demand.
 Cyprus adds
 its doctors if the Medical Council's register is published under one. Booking in Finland waits for a ruling on whether a booking site is a registered system

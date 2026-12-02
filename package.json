@@ -45,6 +45,7 @@
 		"etl:nl": "bun packages/etl/src/cli.ts etl:nl",
 		"etl:be": "bun packages/etl/src/cli.ts etl:be",
 		"etl:dk": "bun packages/etl/src/cli.ts etl:dk",
+		"etl:sk": "bun packages/etl/src/cli.ts etl:sk",
 		"etl:release-tasks": "bun packages/etl/src/cli.ts etl:release-tasks"
 	},
 	"devDependencies": {

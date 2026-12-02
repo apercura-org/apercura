@@ -56,6 +56,8 @@ const PAGES = [
 	{ name: "Belgium's home, in French", path: "/be-fr" },
 	{ name: "a Danish pharmacy", path: "/dk/virksomhed/koebenhavn-eksempel-apotek-ap9001" },
 	{ name: "Denmark's privacy policy", path: "/dk/privatliv" },
+	{ name: "a Slovak pharmacy", path: "/sk/zariadenie/lekaren-priklad-bl99001" },
+	{ name: "Slovakia's privacy policy", path: "/sk/ochrana-osobnych-udajov" },
 ] as const;
 
 /** An empty map style: the map draws without the tile server, which tries to set a cookie. */

@@ -22,6 +22,7 @@ import {
 	normalizePlPostcode,
 	normalizeSePostcode,
 	normalizeSiPostcode,
+	normalizeSkPostcode,
 } from "@apercura/core";
 import { countryAdapter, mtLocalityOfName } from "@apercura/core/country";
 import type { Database } from "@apercura/db";
@@ -307,7 +308,10 @@ export async function addOwnerSite(db: Database, practitionerId: number, input: 
 																						: country === "DK"
 																							? (normalizeDkPostcode(input.postcode) ??
 																								input.postcode)
-																							: input.postcode;
+																							: country === "SK"
+																								? (normalizeSkPostcode(input.postcode) ??
+																									input.postcode)
+																								: input.postcode;
 		if (!adapter.address.postcode.test(postcode)) throw new ProfileError("UNKNOWN_PLACE");
 		const district = country === "AT" ? /^1(\d{2})0$/.exec(postcode)?.[1] : undefined;
 		const [place] =
@@ -490,7 +494,7 @@ export async function addOwnerSite(db: Database, practitionerId: number, input: 
 				`)
 															: await tx.execute<{ id: number }>(sql`
 					SELECT p.id FROM directory.places p
-					WHERE p.country = ${country === "CH" || country === "SI" || country === "HR" || country === "BE" ? country : "FR"}
+					WHERE p.country = ${country === "CH" || country === "SI" || country === "HR" || country === "BE" || country === "SK" ? country : "FR"}
 						AND p.kind IN ('commune', 'arrondissement') AND p.removed_at IS NULL
 						AND ${postcode} = ANY (p.postcodes)
 					ORDER BY (directory.text_norm(p.name) = directory.text_norm(${input.city})) DESC,

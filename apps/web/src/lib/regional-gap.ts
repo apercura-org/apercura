@@ -2,7 +2,8 @@
  * Where a market lists a kind of care, to tell a regional gap from a typo. Several markets' sources
  * are regional: Austria's doctors come from the lists of Wien, Steiermark and Salzburg, Germany's
  * pharmacies from Thüringen's and Brandenburg's, Switzerland's pharmacies and nursing homes from
- * a few cantons', Sweden's health centres from Västra Götaland's. A search for that kind in a
+ * a few cantons', Sweden's health centres from Västra Götaland's, Slovakia's facilities and
+ * pharmacies from two of its eight regions' registers (Banská Bystrica's, Trnava's). A search for that kind in a
  * place outside them finds nobody, and saying "check the spelling" would blame the visitor for
  * the directory's gap: the search says instead that the area is not covered yet, and names the
  * areas that are.
@@ -15,12 +16,15 @@
  * border in Solothurn, and a misplaced Brandenburg pharmacy once made the search claim
  * Mecklenburg-Vorpommern (#287).
  */
-import { CH_LIST_CANTONS, DE_LIST_STATES } from "@apercura/core/country";
+import { CH_LIST_CANTONS, DE_LIST_STATES, SK_LIST_REGIONS } from "@apercura/core/country";
 
 /** The region of each regional list, by registry id, in the markets whose lists are regional. */
 const LIST_AREAS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 	DE: DE_LIST_STATES,
 	CH: CH_LIST_CANTONS,
+	// Slovakia's layers are two regions' registers (Banská Bystrica, Trnava): the six others are
+	// not covered yet, whatever a search there looks for.
+	SK: SK_LIST_REGIONS,
 };
 
 /**

@@ -57,7 +57,8 @@ type Expected = {
 		| "nl-NL"
 		| "nl-BE"
 		| "fr-BE"
-		| "da-DK";
+		| "da-DK"
+		| "sk-SK";
 	/** The homes (`/fr` and the international `/`) print hreflang `fr-FR` and `x-default`. */
 	hreflang?: true;
 	/**
@@ -576,6 +577,33 @@ const PAGES: Expected[] = [
 		},
 		{ robots: "index, follow", types: ["WebPage", "BreadcrumbList", "MedicalOrganization"] },
 	),
+	// Slovakia, indexed in Slovak: its home in the homes' cluster, a municipality's listing, a
+	// pharmacy and a facility named after its (made-up) doctor.
+	{
+		path: "/sk",
+		robots: "index, follow",
+		types: ["WebPage", "WebSite", "Organization"],
+		lang: "sk-SK",
+		hreflang: true,
+	},
+	{
+		path: "/sk/lekarne/banska-bystrica/banska-bystrica",
+		robots: "index, follow",
+		types: ["CollectionPage", "BreadcrumbList", "ItemList"],
+		lang: "sk-SK",
+	},
+	{
+		path: "/sk/zariadenie/lekaren-priklad-bl99001",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "Pharmacy"],
+		lang: "sk-SK",
+	},
+	{
+		path: "/sk/zariadenie/vseobecna-ambulancia-pre-dospelych-mudr-jan-priklad-zvolen-vzor-med-s-r-o-b5140055959",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "MedicalClinic"],
+		lang: "sk-SK",
+	},
 	// A canton without districts: its stand-in district's listing is never indexed.
 	{
 		path: "/ch/apotheke/canton-de-geneve",
@@ -772,6 +800,7 @@ const OG_LOCALES = {
 	"nl-BE": "nl_BE",
 	"fr-BE": "fr_BE",
 	"da-DK": "da_DK",
+	"sk-SK": "sk_SK",
 } as const;
 
 const FORBIDDEN_KEYS = ["aggregateRating", "review", "reviews", "ratingValue"];
@@ -856,11 +885,11 @@ for (const expected of PAGES) {
 		expect(page.titles).toHaveLength(1);
 		const title = page.titles[0] ?? "";
 		expect(title.length).toBeLessThanOrEqual(60);
-		// The brand ends every title, unless a practitioner's (or a UK practice's, a Czech
+		// The brand ends every title, unless a practitioner's (or a UK practice's, a Czech or a Slovak
 		// facility's, an Italian or a Lithuanian place's) place would not fit with it.
 		if (!/ · Apercura$|^Apercura · /.test(title)) {
 			expect(expected.path).toMatch(
-				/^\/(?:fr(?:-[a-z]{2})?\/[a-z]+\/[a-z0-9-]+-\d{11}|at\/arzt\/[a-z0-9-]+-[a-z]{1,2}\d{1,9}|gb\/practice\/[a-z0-9-]+-[a-z0-9]{2,12}|cz\/zarizeni\/[a-z0-9-]+-\d{1,9}|es\/centro\/[a-z0-9-]+-\d{10}|it\/struttura\/[a-z0-9-]+-[fps]\d{1,8}|de\/einrichtung\/[a-z0-9-]+-(?:k|r|bb)[0-9a-f]{10}|de\/einrichtung\/[a-z0-9-]+-th\d{1,7}|ch(?:-fr|-it)?\/(?:einrichtung|etablissement|struttura)\/[a-z0-9-]+-[a-z]{1,3}\d{1,14}|pl\/placowka\/[a-z0-9-]+-\d{1,10}|lv\/iestade\/[a-z0-9-]+-[gas]\d{1,9}|lt\/istaiga\/[a-z0-9-]+-[1-9]\d{0,6}-(?:[1-9]\d{0,9}|v[0-9a-f]{8})|fi\/toimipiste\/[a-z0-9-]+-[0-9a-f]{32}|mt\/facility\/[a-z0-9-]+-dl\d{3,4}|nl\/zorglocatie\/[a-z0-9-]+-(?:a\d{12}|x[0-9a-f]{10}|z\d{6})|be(?:-fr)?\/(?:zorglocatie|etablissement)\/[a-z0-9-]+-(?:v\d{4,7}(?:s[0-9a-f]{6})?|w\d{9}))$/,
+				/^\/(?:fr(?:-[a-z]{2})?\/[a-z]+\/[a-z0-9-]+-\d{11}|at\/arzt\/[a-z0-9-]+-[a-z]{1,2}\d{1,9}|gb\/practice\/[a-z0-9-]+-[a-z0-9]{2,12}|cz\/zarizeni\/[a-z0-9-]+-\d{1,9}|es\/centro\/[a-z0-9-]+-\d{10}|it\/struttura\/[a-z0-9-]+-[fps]\d{1,8}|de\/einrichtung\/[a-z0-9-]+-(?:k|r|bb)[0-9a-f]{10}|de\/einrichtung\/[a-z0-9-]+-th\d{1,7}|ch(?:-fr|-it)?\/(?:einrichtung|etablissement|struttura)\/[a-z0-9-]+-[a-z]{1,3}\d{1,14}|pl\/placowka\/[a-z0-9-]+-\d{1,10}|lv\/iestade\/[a-z0-9-]+-[gas]\d{1,9}|lt\/istaiga\/[a-z0-9-]+-[1-9]\d{0,6}-(?:[1-9]\d{0,9}|v[0-9a-f]{8})|fi\/toimipiste\/[a-z0-9-]+-[0-9a-f]{32}|mt\/facility\/[a-z0-9-]+-dl\d{3,4}|nl\/zorglocatie\/[a-z0-9-]+-(?:a\d{12}|x[0-9a-f]{10}|z\d{6})|be(?:-fr)?\/(?:zorglocatie|etablissement)\/[a-z0-9-]+-(?:v\d{4,7}(?:s[0-9a-f]{6})?|w\d{9})|sk\/zariadenie\/[a-z0-9-]+-(?:b[0-9a-f]{10}|bl\d{1,9}|tl?\d{1,9}))$/,
 			);
 			expect(`${title} · Apercura`.length).toBeGreaterThan(60);
 		}
@@ -887,7 +916,7 @@ for (const expected of PAGES) {
 			}));
 		if (expected.hreflang) {
 			// The homes of the open markets (Switzerland's three) and the international one.
-			expect(alternates).toHaveLength(27);
+			expect(alternates).toHaveLength(28);
 			expect(alternates).toEqual(
 				expect.arrayContaining([
 					{ rel: "alternate", hreflang: "fr-FR", href: `${origin}/fr` },
@@ -916,13 +945,14 @@ for (const expected of PAGES) {
 					{ rel: "alternate", hreflang: "nl-BE", href: `${origin}/be` },
 					{ rel: "alternate", hreflang: "fr-BE", href: `${origin}/be-fr` },
 					{ rel: "alternate", hreflang: "da-DK", href: `${origin}/dk` },
+					{ rel: "alternate", hreflang: "sk-SK", href: `${origin}/sk` },
 					{ rel: "alternate", hreflang: "x-default", href: origin },
 				]),
 			);
 		} else if (expected.everyMarket) {
 			// The same page under every open market's segment (Switzerland's three), its own URL
 			// included, and no x-default: the page has no international version.
-			expect(alternates).toHaveLength(26);
+			expect(alternates).toHaveLength(27);
 			expect(alternates).toContainEqual({
 				rel: "alternate",
 				hreflang: expected.lang ?? "fr-FR",
@@ -942,6 +972,7 @@ for (const expected of PAGES) {
 				"/be/",
 				"/be-fr/",
 				"/dk/",
+				"/sk/",
 			]) {
 				expect(alternates.some((link) => link.href?.startsWith(`${origin}${prefix}`))).toBe(true);
 			}
@@ -996,7 +1027,7 @@ for (const expected of PAGES) {
 		const images = page.meta("og:image");
 		expect(images[0]).toMatch(
 			new RegExp(
-				`^${origin}/og/(?:(?:praticien|etablissement)/(?:(?:gb|cz|es|it|de|ch|pl|fi|lt|lv|mt|nl|be|dk|[a-z]{2}-[a-z]{2})\\.)?[a-z0-9-]+|(?:[a-z]{2}(?:-[a-z]{2})?\\.)?[a-z-]+)\\.png$`,
+				`^${origin}/og/(?:(?:praticien|etablissement)/(?:(?:gb|cz|es|it|de|ch|pl|fi|lt|lv|mt|nl|be|dk|sk|[a-z]{2}-[a-z]{2})\\.)?[a-z0-9-]+|(?:[a-z]{2}(?:-[a-z]{2})?\\.)?[a-z-]+)\\.png$`,
 			),
 		);
 		// The generic image, last, is printed in the page's language (e2e/og-images.spec.ts).
@@ -1078,7 +1109,9 @@ for (const expected of PAGES) {
 																								? "BE"
 																								: expected.path.startsWith("/dk")
 																									? "DK"
-																									: "FR",
+																									: expected.path.startsWith("/sk")
+																										? "SK"
+																										: "FR",
 			);
 			expect(address?.addressLocality ?? address?.postalCode, node["@id"]).toBeTruthy();
 		}
@@ -1138,7 +1171,9 @@ for (const expected of PAGES) {
 																													? `${origin}/be-fr`
 																													: lang === "da-DK"
 																														? `${origin}/dk`
-																														: `${origin}/fr-${lang}`;
+																														: lang === "sk-SK"
+																															? `${origin}/sk`
+																															: `${origin}/fr-${lang}`;
 			expect(items[0]?.item).toBe(home);
 			items.forEach((item, index) => {
 				expect(item.position).toBe(index + 1);

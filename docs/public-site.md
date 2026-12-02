@@ -266,6 +266,22 @@ municipalities communes. A page prints the postal district its address writes
 (`2900 Hellerup`) where it is not the municipality's name. A postcode is read as
 `8800` or `DK-8800` on Denmark's pages only.
 
+Slovakia (#296) is the locale `sk-SK` under `/sk` (the English catalog with the
+Slovak texts on top, `messages/sk.json`), with the English route segments in
+Slovak (`SLOVAK_SEGMENTS`): a facility's or pharmacy's page under
+`/sk/zariadenie/…` (its URL ending with the key of its register: `…-bl14019`,
+`…-t26863`, `…-tl11719`, `…-b3fa9c01b2e`), the directory under `/sk/adresar`, the
+search under `/sk/vyhladavanie`, and the legal pages under `/sk/pravne-informacie`,
+`/sk/ochrana-osobnych-udajov`, `/sk/podmienky-pouzivania`, `/sk/pristupnost` and
+`/sk/udaje`. Only two of the eight self-governing regions are covered (Banská
+Bystrica, Trnava): the eight regions are regions, the 79 districts departments
+(`/sk/lekarne/zvolen`), the municipalities communes (`/sk/lekarne/zvolen/zvolen`),
+every region's places imported, and a search for a kind of care elsewhere answers
+that the region is not covered yet (the regional gap, `SK_LIST_REGIONS`). The home,
+the about page, the hubs and the data page say it. A facility named after its
+doctor shows its kind's label first, then its name as the register gives it. A
+postcode is read as `974 01` or `97401` on Slovakia's pages only.
+
 Each segment follows the locale's prefix: `/fr/annuaire`, `/fr-de/verzeichnis`.
 
 Only French pages are indexed in v1 (`INDEXABLE_LOCALES`): pages in the other
@@ -550,7 +566,9 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   33,193 (594 of 2,528 pharmacies, the others printing a chain's head office);
   Slovenia, Croatia and Lithuania none, their lists having no phone column; Denmark none of
   542 pages (#295), the Medicines Agency's list having no phone column either, so its home
-  points to the address and the way there.
+  points to the address and the way there; Slovakia 1,593 of 5,252 (#296), a fixed line
+  only: the 581 mobile numbers its registers print are never read, so its home says "call
+  where a number is given".
   France's Ameli phones count as the pages show them.
 - One JSON-LD `@graph` per page (`src/lib/structured-data.ts`, typed with
   `schema-dts`), with `@id`s made of the canonical URL and a fragment:

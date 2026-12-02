@@ -5939,3 +5939,129 @@ branches in the agency's exact workbook (`København Eksempel Apotek`, numbers f
 import leaves out, the agency's spelling of a district (`Århus C`, `Viby
 Jylland`); and GeoNames' real codes, names and points for ten municipalities across
 the four regions.
+
+## Slovakia
+
+`etl:sk` builds Slovakia's directory (`/sk`, in Slovak) from the eVÚC registers of the two
+self-governing regions that publish them under an open licence: the Banská Bystrica region's
+health facilities and pharmacies, and the Trnava region's (issue #296,
+[ADR 0002](./adr/0002-multi-country.md#slovakia-sk)). The six other regions publish no open
+extract yet ([`docs/data-requests/sk-regions.md`](./data-requests/sk-regions.md)): their places
+are imported, and a search there answers that the region is not covered yet. Everything above
+about roles, ownership, the outbox and `--approve` applies, and the run is the Netherlands': each
+layer on its own, so a layer that cannot be read, or whose item no longer names an open licence,
+is left out (exit code 3) and keeps its pages; this section says what differs.
+
+```sh
+bun run etl:places --country sk          # once (etl:sk does it on its first run), then yearly
+bun run etl:sk                           # weekly (the scheduler: Wednesdays, 06:30 UTC)
+bun run etl:sk --dry-run                 # everything, then roll back
+bun run etl:place-names --country sk     # after the places: GeoNames' other names (Losonc)
+bun run etl:sk --approve=<run_id> --source-dir <dir>   # accept a blocked run, on the files it kept
+```
+
+A Slovak page is a **facility, never a person**. About a third of the Banská Bystrica region's
+facilities are named after their doctor ("Všeobecná ambulancia pre dospelých, MUDr. …, Zvolen,
+(… s.r.o.)"): the page keeps the name as the register gives it, under its kind's label, on the
+basis of [`lia-slovakia-facilities.md`](./legal/lia-slovakia-facilities.md). The professional
+representative, mobile numbers and e-mail addresses the layers publish are never read.
+
+### Sources
+
+Verified on 1 December 2026 through each item's ArcGIS REST description
+(`https://www.arcgis.com/sharing/rest/content/items/<id>?f=json`), which the import reads again on
+every run. Every credit is printed on every Slovak page and on the data page (`/sk/udaje`), and
+kept in `slovakia.registries` (`packages/core/src/country/sk.ts`).
+
+| File                      | Layer (ArcGIS item)                                                                   | `licenseInfo`, verbatim                                              | Rows (1 December 2026), last edit             |
+| ------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------- |
+| `sk-bbsk-zariadenia.json` | Zdravotnícke zariadenia, Banská Bystrica region (`d15b09a04fb74996bfb0dcd9d9a64e3e`)  | `<p>CC BY</p>` ("Attribution 4.0 International" on opendata.bbsk.sk) | 3,256, 24 November 2026 (every night)         |
+| `sk-bbsk-lekarne.json`    | Lekárne, Banská Bystrica region (`a82de9e420844bab862dcf968a0abc57`)                  | `<p>CC BY</p>` (the same)                                            | 271, 24 November 2026 (every night)           |
+| `sk-ttsk-zariadenia.json` | Zdravotnícke zariadenia v TTSK, Trnava region (`217f47baebc64d4398db32cd4a281cca`)    | `Creative Commons Attribution 4.0 International (CC BY 4.0), eVUC`   | 1,930, 7 July 2025 (rows of 3 August 2023)    |
+| `sk-ttsk-lekarne.json`    | EVUC Lekárne TTSK (aktualizované), Trnava region (`7b5f88d39eb94da292f6e957d8245845`) | `Creative Commons Attribution 4.0 International (CC BY 4.0), eVUC`   | 243, 16 December 2024                         |
+| `sk-geonames.txt`         | GeoNames' [`SK.zip`](https://download.geonames.org/export/dump/SK.zip)                | CC BY 4.0, `GeoNames, geonames.org`                                  | 8 regions, 79 districts, 2,927 municipalities |
+| `sk-postcodes.txt`        | GeoNames' postal [`SK.zip`](https://download.geonames.org/export/zip/SK.zip)          | CC BY 4.0                                                            | 5,233 post offices                            |
+
+Each layer is read page by page (`resultOffset`, 1,000 features at a time, one request at a
+time) into `sk-<id>.json`, beside its description (`sk-<id>.layer.json`, for its last edit, which
+dates it) and its item (`sk-<id>.item.json`, for its licence). A layer is dated by its last edit;
+the Trnava region's facilities by the date their rows carry (`F_Dátum_aktualizácie_`, kept as
+`stats.sources["ttsk-zariadenia"].listDate` and printed on the data page), and the adapter's
+`asOf` dates both Trnava registries on every page that comes from them.
+
+### Kinds and fields
+
+- Facilities: the register's kind (`DRUH_ZARIADENIA`, `F_Druh_zariadenia_`) maps to one of
+  29 kinds (`skProfessionOfFacilityKind`, `packages/core/src/taxonomy/sk.ts`): a general practice
+  is an adults' or a children's one by its name, else by the register's search words; any other
+  outpatient practice the table does not name is an "other specialist practice". Left out:
+  ambulance and helicopter bases, the transport dispatch, mobile sampling points, tissue banks,
+  research and detention facilities, and a facility whose notice (`UPOZORNENIE`,
+  `POZNAMKA_NA_WEB`, `F_Upozornenie_`, `F_Poznámka_`) says it was closed ("zrušené", "ukončená
+  činnosť", "mimo prevádzky", but not "nebola zrušená").
+- Pharmacies: the type (`TYP_LEKARNE`, `F_typ_lekárne_`): a public pharmacy, a branch, a hospital
+  pharmacy open to the public, or a medical device outlet.
+- Keys: a pharmacy by its eVÚC number (`SK-BBSK-LEK`, `SK-TTSK-LEK`), a Trnava facility by its
+  number (`SK-TTSK`); a Banská Bystrica facility, whose layer numbers providers and not
+  facilities, by ten hexadecimal digits of a hash of its provider's number, kind, name and address
+  (`SK-BBSK`): the layer's rows of one facility (one per contract at the same address, 120 on
+  1 December 2026) share it and are one page, the first row's phone or point completed by the
+  others'.
+- Read: the name, the kind, the address line (street, postcode, post town), the municipality and
+  its code (BBSK's facilities), the district, the point, the first fixed line of the phone field.
+  Never read: the professional representative, mobile numbers (`Kontakt_Mobil`, `F_Mobil_`, and a
+  mobile number written in the phone field, counted in `counters.mobilesLeftOut`), e-mail
+  addresses, the operator, the insurers, the hours, the notices' text and the stand-ins.
+
+### Places
+
+GeoNames' second-level divisions are the 79 districts (`departments`, by their three-digit code,
+named without "Okres", GeoNames' `Ĺ` read as `Ľ`), their first-level ones the eight regions
+(`regions`, by their NUTS 3 code), its third-level ones the 2,927 municipalities and the city
+districts of Bratislava and Košice (`communes`, by the Statistical Office's six-digit code). A
+municipality carries the postcodes of the post offices of its name in its district (a numbered
+post office, `Zvolen 1`, is its town's; one in a district of one municipality, `Bratislava 1`,
+that municipality's). The numbered post offices, and Bratislava and Košice (no municipality of
+their own), are other names in the search (`sk-places`). The locator (`sk:locator` in
+`directory.meta`) places each facility: by the municipality code its layer gives (BBSK's
+facilities), else by its municipality's name in its district, else by its postcode when one
+municipality has it. A facility is shown at the layer's point (address precision), else at its
+municipality's (city precision).
+
+### Guards
+
+`SK_LIMITS` (`packages/etl/src/guards.ts`): quarantine within 2%, floors of features and pages at
+about 30% of each layer (never approvable), at most 10% more or fewer pages or 30% more or fewer
+bytes than the last successful run that read the layer (approvable), and 98% of the facilities
+placed (approvable). Unchanged layers end the run.
+
+### Measured
+
+A real dry run on 1 December 2026 against the live layers, on a database without Slovak places:
+places imported (8 regions, 79 districts, 2,927 municipalities), then 5,252 pages: 2,881 Banská
+Bystrica facilities (of 3,256 rows: 211 not places patients go to, 44 closed, 120 second rows of
+one facility), 271 Banská Bystrica pharmacies, 1,857 Trnava facilities (of 1,930: 66 left out, 7
+closed) and 243 Trnava pharmacies; every one placed (2,881 by code, 2,371 by name), none outside
+its register's region, 4,863 at the layer's point, 1,593 with a fixed line (581 mobile numbers
+left out), 765 indexable listing pages. No guard tripped. 1,073 Banská Bystrica facility names
+and 376 Trnava ones carry a title (`MUDr.`, `MDDr.`, `Mgr.`, `PhDr.`). `etl:place-names --country
+sk` gives 1,134 other names to 857 localities. Release tasks `296-sk-open-1` (places),
+`296-sk-open-2` (the import, no `approve`: a first run has nothing to compare with) and
+`296-sk-open-3` (GeoNames' other names) open the market on deploy, with no `markets` condition.
+
+### Local development
+
+```sh
+bun run --cwd packages/etl fixtures:sk                       # regenerate the synthetic fixtures
+bun run etl:places --country sk --source-dir packages/etl/fixtures/sk
+bun run etl:sk --source-dir packages/etl/fixtures/sk --offline
+ETL_TEST_DATABASE_URL=… bun run --cwd packages/etl test     # includes test/sk-integration.test.ts
+```
+
+The fixtures (`packages/etl/fixtures/sk`) are synthetic: made-up facilities and pharmacies in the
+layers' exact JSON form (`Lekáreň Príklad`, providers from `90001`, Trnava facilities from
+`990001`, pharmacies from `99001`), a practice named after the made-up doctor `MUDr. Ján
+Príklad`, one dental practice in two rows, an ambulance base and a closed practice, a children's
+practice whose only number is a mobile, rows naming the made-up representatives `PharmDr. Mária
+Vzorová` and `MUDr. Peter Vzor` with mobile numbers and e-mail addresses no page may show; and
+GeoNames' real codes, names and points for one district at least in each region.

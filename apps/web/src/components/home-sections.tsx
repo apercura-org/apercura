@@ -25,6 +25,7 @@ import {
 	PL_DEFAULT_PROFESSIONS,
 	SE_DEFAULT_PROFESSIONS,
 	SI_DEFAULT_PROFESSIONS,
+	SK_DEFAULT_PROFESSIONS,
 } from "@apercura/core/taxonomy";
 import { Fact, FactList, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
@@ -151,6 +152,7 @@ const COUNTED: Readonly<Record<Exclude<MarketCountry, "FR" | "AT">, readonly str
 	NL: NL_DEFAULT_PROFESSIONS,
 	BE: BE_DEFAULT_PROFESSIONS,
 	DK: DK_DEFAULT_PROFESSIONS,
+	SK: SK_DEFAULT_PROFESSIONS,
 };
 
 type Figures = {

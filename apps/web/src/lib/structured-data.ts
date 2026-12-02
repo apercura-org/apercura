@@ -403,6 +403,31 @@ const MEDICAL_SPECIALTIES: Record<string, readonly MedicalSpecialty[]> = {
 	"zdravstvena-njega-u-kuci": ["https://schema.org/Nursing"],
 	laboratoriji: ["https://schema.org/LaboratoryScience"],
 	ljekarne: ["https://schema.org/PharmacySpecialty"],
+	// Slovakia's facilities (Slovak listing slugs).
+	"vseobecni-lekari-pre-dospelych": ["https://schema.org/PrimaryCare"],
+	"vseobecni-lekari-pre-deti-a-dorast": [
+		"https://schema.org/PrimaryCare",
+		"https://schema.org/Pediatric",
+	],
+	"gynekologicke-ambulancie": ["https://schema.org/Gynecologic"],
+	"zubne-ambulancie": ["https://schema.org/Dentistry"],
+	"interne-ambulancie": ["https://schema.org/PrimaryCare"],
+	"ocne-ambulancie": ["https://schema.org/Ophthalmology"],
+	"chirurgicke-ambulancie": ["https://schema.org/Surgical"],
+	"fyziatria-a-rehabilitacia": ["https://schema.org/Physiotherapy"],
+	"neurologicke-ambulancie": ["https://schema.org/Neurologic"],
+	"psychiatricke-ambulancie": ["https://schema.org/Psychiatric"],
+	"ortopedicke-ambulancie": ["https://schema.org/Musculoskeletal"],
+	"kozne-ambulancie": ["https://schema.org/Dermatology"],
+	"kardiologicke-ambulancie": ["https://schema.org/Cardiovascular"],
+	"orl-ambulancie": ["https://schema.org/Otolaryngologic"],
+	"pohotovostne-sluzby": ["https://schema.org/Emergency"],
+	"laboratoria-a-zobrazovacie-vysetrenia": [
+		"https://schema.org/LaboratoryScience",
+		"https://schema.org/Radiography",
+	],
+	"domaca-osetrovatelska-starostlivost": ["https://schema.org/Nursing"],
+	lekarne: ["https://schema.org/PharmacySpecialty"],
 	// Sweden's facilities (Swedish listing slugs).
 	apoteken: ["https://schema.org/PharmacySpecialty"],
 	vardcentraler: ["https://schema.org/PrimaryCare"],
@@ -725,6 +750,20 @@ const PRACTICE_TYPES: Readonly<Record<string, PracticeType>> = {
 	BE_PSYCHIATRIC_CARE_HOME: "MedicalOrganization",
 	BE_MENTAL_HEALTH_CENTRE: "MedicalClinic",
 	BE_HOME_NURSING: "MedicalOrganization",
+	SK_HOSPITAL: "Hospital",
+	SK_POLYCLINIC: "MedicalClinic",
+	SK_DENTIST: "Dentist",
+	SK_ORTHODONTICS: "Dentist",
+	SK_DENTAL_HYGIENE: "Dentist",
+	SK_DENTAL_EMERGENCY: "Dentist",
+	SK_PHARMACY: "Pharmacy",
+	SK_PHARMACY_BRANCH: "Pharmacy",
+	SK_HOSPITAL_PHARMACY: "Pharmacy",
+	SK_MEDICAL_SUPPLIES: "MedicalBusiness",
+	SK_HOME_NURSING: "MedicalOrganization",
+	SK_NURSING_HOUSE: "MedicalOrganization",
+	SK_HOSPICE: "MedicalOrganization",
+	SK_SPA: "MedicalOrganization",
 	HR_POLYCLINIC: "MedicalClinic",
 	HR_SPECIALIST_PRACTICE: "MedicalClinic",
 	HR_HEALTH_CENTRE: "MedicalClinic",
@@ -747,7 +786,8 @@ function practiceTypeOf(professionCode: string): PracticeType | null {
 		professionCode.startsWith("ES_") ||
 		professionCode.startsWith("PL_") ||
 		professionCode.startsWith("FI_") ||
-		professionCode.startsWith("LT_")
+		professionCode.startsWith("LT_") ||
+		professionCode.startsWith("SK_")
 			? "MedicalClinic"
 			: null)
 	);

@@ -58,6 +58,8 @@ import { SE_SOURCE_IDS, type SeSourceId, seSourceUrlVariable } from "./sources/s
 import { GURS_WFS } from "./sources/si/places";
 import { SI_SOURCE_IDS, type SiSourceId } from "./sources/si/types";
 import { ZZZS_LISTS_PAGE } from "./sources/si/zzzs";
+import { GEONAMES_SK_URLS } from "./sources/sk/places";
+import { SK_SOURCE_IDS, SK_SOURCES, type SkSourceId } from "./sources/sk/types";
 
 /** Stable data.gouv.fr URLs (they redirect to the latest daily file). */
 export const DEFAULT_ANS_URLS = {
@@ -2015,6 +2017,93 @@ export function buildDkOptions(
 		listUrl: env.ETL_DK_LIST_URL || null,
 		placesUrls: dkPlacesUrls(env),
 		today: todayInCopenhagen(now),
+		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
+		appUrl: offline ? null : env.APP_URL || null,
+		revalidateSecret: env.REVALIDATE_SECRET || null,
+	};
+}
+
+// ---------------------------------------------------------------------------
+// Slovakia (`etl:sk`)
+// ---------------------------------------------------------------------------
+
+export type SkOptions = {
+	databaseUrl: string;
+	/** The layers to import (default: all four, the Banská Bystrica and Trnava regions'). */
+	sources: SkSourceId[];
+	dryRun: boolean;
+	approveRunId: number | null;
+	force: boolean;
+	sourceDir: string | null;
+	offline: boolean;
+	/** Each layer's REST endpoint, overridable (`ETL_SK_BBSK_ZARIADENIA_URL`…). */
+	layerUrls: Record<SkSourceId, string>;
+	/** GeoNames' Slovak extract and postal codes, for a first run without places. */
+	placesUrls: { geonames: string; postcodes: string };
+	/** The day of the run in Slovakia (`YYYY-MM-DD`). */
+	today: string;
+	workDir: string | null;
+	appUrl: string | null;
+	revalidateSecret: string | null;
+};
+
+/** The environment variable of a layer's endpoint (`ETL_SK_BBSK_LEKARNE_URL`). */
+export const skSourceUrlVariable = (id: SkSourceId) =>
+	`ETL_SK_${id.toUpperCase().replace(/-/g, "_")}_URL`;
+
+/** Parses a comma-separated list of layers (`bbsk-zariadenia,bbsk-lekarne`); throws on unknown ones. */
+export function parseSkSources(value: string | undefined | null): SkSourceId[] {
+	if (!value) return [...SK_SOURCE_IDS];
+	const sources = value
+		.split(",")
+		.map((source) => source.trim())
+		.filter(Boolean);
+	for (const source of sources) {
+		if (!(SK_SOURCE_IDS as readonly string[]).includes(source)) {
+			throw new Error(`Unknown Slovak source: ${source} (known: ${SK_SOURCE_IDS.join(", ")})`);
+		}
+	}
+	if (sources.length === 0) throw new Error("At least one Slovak source is required");
+	return [...new Set(sources)] as SkSourceId[];
+}
+
+/** Today in Bratislava, `YYYY-MM-DD`. */
+export function todayInBratislava(now: Date = new Date()): string {
+	return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Bratislava" }).format(now);
+}
+
+/** The URLs of GeoNames' Slovak files, overridable from the environment. */
+export function skPlacesUrls(env: NodeJS.ProcessEnv): SkOptions["placesUrls"] {
+	return {
+		geonames: env.ETL_SK_GEONAMES_URL || GEONAMES_SK_URLS.geonames,
+		postcodes: env.ETL_SK_POSTCODES_URL || GEONAMES_SK_URLS.postcodes,
+	};
+}
+
+export function buildSkOptions(
+	flags: ParsedArgs["flags"],
+	env: NodeJS.ProcessEnv,
+	now: Date = new Date(),
+): SkOptions {
+	const approve = flagString(flags, "approve");
+	if (approve !== null && !/^\d+$/.test(approve)) {
+		throw new Error(`--approve needs a run id, got ${approve}`);
+	}
+	const offline = flags.has("offline");
+	const layerUrls = Object.fromEntries(
+		SK_SOURCE_IDS.map((id) => [id, env[skSourceUrlVariable(id)] || SK_SOURCES[id].layer]),
+	) as Record<SkSourceId, string>;
+	return {
+		databaseUrl: resolveDatabaseUrl(env),
+		sources: parseSkSources(flagString(flags, "sources") ?? env.ETL_SK_SOURCES),
+		dryRun: flags.has("dry-run"),
+		approveRunId: approve === null ? null : Number(approve),
+		force: flags.has("force"),
+		sourceDir: flagString(flags, "source-dir") ?? env.ETL_SK_SOURCE_DIR ?? null,
+		offline,
+		layerUrls,
+		placesUrls: skPlacesUrls(env),
+		today: todayInBratislava(now),
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
 		appUrl: offline ? null : env.APP_URL || null,
 		revalidateSecret: env.REVALIDATE_SECRET || null,

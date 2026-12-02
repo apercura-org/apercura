@@ -67,6 +67,10 @@ import {
 	parsePractitionerSegment,
 	parseSeFacilitySegment,
 	parseSiPractitionerSegment,
+	parseSkFacilitySegment,
+	SK_ID_SCHEMES,
+	type SkIdScheme,
+	skUrlKey,
 } from "@apercura/core";
 import { type CountryAdapter, countryAdapter } from "@apercura/core/country";
 import { type Locale, MARKET_LOCALES, type MarketCountry, marketOf } from "~/i18n/locales";
@@ -191,6 +195,11 @@ export function parsePractitionerKey(locale: Locale, segment: string): Practitio
 		const parsed = parseDkFacilitySegment(segment);
 		return parsed ? { country, ...parsed } : null;
 	}
+
+	if (country === "SK") {
+		const parsed = parseSkFacilitySegment(segment);
+		return parsed ? { country, ...parsed } : null;
+	}
 	if (country === "GB") {
 		const parsed = parseGbPracticeSegment(segment);
 		return parsed ? { country, ...parsed } : null;
@@ -303,6 +312,8 @@ export const BE_SEGMENT_MARKER = "be.";
 /** The marker of a Danish page's segment outside a locale (`dk.{slug}`). */
 export const DK_SEGMENT_MARKER = "dk.";
 
+/** The marker of a Slovak page's segment outside a locale (`sk.{slug}`). */
+export const SK_SEGMENT_MARKER = "sk.";
 /** The marker of each market whose segments are marked outside a locale. */
 const SEGMENT_MARKERS: Readonly<Partial<Record<MarketCountry, string>>> = {
 	GB: GB_SEGMENT_MARKER,
@@ -324,6 +335,7 @@ const SEGMENT_MARKERS: Readonly<Partial<Record<MarketCountry, string>>> = {
 	NL: NL_SEGMENT_MARKER,
 	BE: BE_SEGMENT_MARKER,
 	DK: DK_SEGMENT_MARKER,
+	SK: SK_SEGMENT_MARKER,
 };
 
 /**
@@ -387,6 +399,8 @@ export function parseAnyPractitionerKey(segment: string): PractitionerKey | null
  * bare establishment or location number names neither list; in Belgium the key of the page URL
  * (`v99910`, `w162063901`), for the same reason; in Denmark the pharmacy's number in the Medicines
  * Agency's list, a branch's after its pharmacy's (`3`, `3-1`).
+ * (`v99910`, `w162063901`), for the same reason; in Slovakia the key of the page URL (`b3fa9c01b2e`,
+ * `bl14019`, `t26863`, `tl11719`), since a bare eVÚC number names neither region nor register.
  */
 export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">): string {
 	// A Croatian pharmacy's or hospital's key is derived, not a number its list prints: its URL key.
@@ -407,6 +421,9 @@ export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">)
 		return beUrlKey(key.idScheme as BeIdScheme, key.nationalId);
 	}
 	if (DK_ID_SCHEMES[key.idScheme as DkIdScheme]) return dkDisplayId(key.nationalId);
+	if (SK_ID_SCHEMES[key.idScheme as SkIdScheme]) {
+		return skUrlKey(key.idScheme as SkIdScheme, key.nationalId);
+	}
 	if (EE_ID_SCHEMES[key.idScheme as EeIdScheme]) {
 		return eeUrlKey(key.idScheme as EeIdScheme, key.nationalId);
 	}

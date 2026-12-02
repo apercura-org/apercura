@@ -22,6 +22,7 @@ import {
 	allPlListingSlugs,
 	allSeTaxonomySlugs,
 	allSiListingSlugs,
+	allSkTaxonomySlugs,
 } from "@apercura/core/taxonomy";
 import type { MarketCountry } from "~/i18n/locales";
 
@@ -64,6 +65,8 @@ const MARKET_SLUGS: Readonly<Record<MarketCountry, ReadonlySet<string>>> = {
 	BE: allBeListingSlugs(),
 	// Denmark names a pharmacy and a branch by keys of their own (`folkeapotek`, `apoteksfilial`).
 	DK: allDkTaxonomySlugs(),
+	// Slovakia names each kind of facility in the singular (`verejna-lekaren`, `poliklinika`).
+	SK: allSkTaxonomySlugs(),
 };
 
 /** The `taxonomy` groups keyed by listing or profession slug. */

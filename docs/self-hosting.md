@@ -563,6 +563,25 @@ The scheduler reruns the import every Saturday at 06:30 UTC
 (`ETL_DK_SCHEDULE_ARGS` adds flags); exit code `1` when the list cannot be read
 ([data-import.md](./data-import.md#denmark)).
 
+Slovakia (`/sk`, in Slovak) has its own import, from the eVÚC registers of the two
+self-governing regions that publish them under an open licence (Banská Bystrica, CC
+BY; Trnava, CC BY 4.0): about 5,250 health facilities and pharmacies, each at the
+point its layer gives. The six other regions are not covered yet. Import the places
+first, then dry-run it once:
+
+```sh
+apercura-compose run --rm --entrypoint "apercura etl:places" etl --country sk
+apercura-compose run --rm --entrypoint "apercura etl:sk" etl --dry-run
+apercura-compose run --rm --entrypoint "apercura etl:sk" etl
+apercura-compose run --rm --entrypoint "apercura etl:place-names" etl --country sk
+```
+
+The places are GeoNames' 8 regions, 79 districts and 2,927 municipalities with their
+postcodes (CC BY 4.0; the first `etl:sk` imports them too). The scheduler reruns the
+import every Wednesday at 06:30 UTC (`ETL_SK_SCHEDULE_ARGS` adds flags); exit code `3`
+when a layer was left out, its item no longer naming an open licence included
+([data-import.md](./data-import.md#slovakia)).
+
 ## Scheduled jobs
 
 The `scheduler` service runs [`docker/crontab`](../docker/crontab) with

@@ -2236,7 +2236,48 @@ Open since 2026-11-27 (#164), healthcare establishments only.
   "pravdivá, striedma, výsostne informujúca" (UNVERIFIED, secondary copy of the law).
 - **Market.** Slovak. 20,026 doctors, 2,887 dentists, 31,604 nurses, 1,773 midwives (2020) [EU1].
   TopDoktor.sk, the state insurer's booking.
-- **Verdict.** Claimed pages only.
+- **Open since 2026-12-01 (#296), in part: two of the eight self-governing regions.** Slovakia
+  has no national open list of its health facilities: each self-governing region (samosprávny
+  kraj) licenses the facilities and pharmacies on its territory and keeps their register in the
+  shared eVÚC system. Two regions publish theirs on ArcGIS Online under an open licence, checked
+  on every import through each item's `licenseInfo` (VERIFIED 1 December 2026 [SK4][SK5]):
+  - the **Banská Bystrica region** (BBSK): "Zdravotnícke zariadenia" (3,256 rows) and "Lekárne"
+    (271 pharmacies and medical device outlets), both rebuilt every night (last edit
+    24 November 2026), `licenseInfo` `<p>CC BY</p>`, `accessInformation` "eVÚC"; the region's
+    open-data portal gives both as "Attribution 4.0 International" (CC-BY-4.0);
+  - the **Trnava region** (TTSK): "Zdravotnícke zariadenia v TTSK" (1,930 rows, last edited
+    7 July 2025, every row dated 3 August 2023) and "EVUC Lekárne TTSK (aktualizované)" (243,
+    last edited 16 December 2024), `licenseInfo` "Creative Commons Attribution 4.0 International
+    (CC BY 4.0), eVUC". The pages say how old these are (`asOf`).
+
+  Imported in the dry run of 1 December 2026: 5,252 pages (2,881 + 271 of Banská Bystrica,
+  1,857 + 243 of Trnava), every one placed in its municipality (by the municipality code BBSK
+  gives, else by name in its district). Left out: ambulance and helicopter bases, the transport
+  dispatch, the Covid-era mobile sampling points, tissue banks, research and detention facilities
+  (277 rows), the facilities whose notice says they were closed (51), and 120 second rows of one
+  BBSK facility (one per contract at one address). A page is a facility, never a person: about
+  1,000 of BBSK's facility names (1,073 rows with a title, 1,000 with "MUDr") carry the doctor's
+  name ("Všeobecná ambulancia pre dospelých, MUDr. …, Zvolen, (… s.r.o.)"); the page keeps the
+  name as given, under its kind's label, on the basis of a legitimate-interest assessment
+  ([`lia-slovakia-facilities.md`](../legal/lia-slovakia-facilities.md)) and an article 14 notice,
+  as for Slovenia and Croatia. Never read: the professional representative (`ODBORNY_ZASTUPCA`,
+  `F_Odborný_zástupca_`), mobile numbers (`Kontakt_Mobil`, and a mobile written in the phone
+  field: 581 left out), e-mail addresses, the operator, the insurers, the hours, the notices.
+  Places: GeoNames' 8 regions, 79 districts and 2,927 municipalities, whose codes are the
+  Statistical Office's (CC BY 4.0), with every region imported so that a search there answers
+  that the region is not covered yet (the regional gap, `SK_LIST_REGIONS`). Postcodes `974 01`
+  are read on Slovak pages only. Slovak interface (`sk-SK`); legal pages under Slovak law
+  (zákon č. 22/2004 Z. z. § 4, zákon č. 18/2018 Z. z., the ÚOOÚ), drafts for the owner's and a
+  Slovak lawyer's review; claims by document review; no booking.
+- **The six other regions.** Košice (4,031 facilities, 339 pharmacies) and Prešov (4,382) publish
+  the same eVÚC extracts every night, but Košice's items state no licence and Prešov's point to
+  eVÚC, whose site states no terms; Bratislava's and the city's are from 2021 without a licence;
+  Žilina's layer holds ten rows; Nitra's and Trenčín's were not found. One letter asks the six
+  regions and the eVÚC operator for CC BY 4.0 on the same extracts
+  ([`docs/data-requests/sk-regions.md`](../data-requests/sk-regions.md), not sent): with all
+  eight, about 16,000 facilities nationally.
+- **Verdict.** Open in part (Banská Bystrica, Trnava); the rest of the country once the regions
+  license their extracts.
 
 ### Slovenia (SI)
 
@@ -2477,7 +2518,7 @@ first. Ireland, planned as `/ie-en`, opened under `/ie`, and Malta, planned as `
 | 22  | Norway         | `/no`                     | Open: establishments of care                              | Opened 2026-11-27 (#172): Enhetsregisteret's establishments under NLOD 2.0 (5,821: hospitals, GP offices, dental clinics, nursing homes, pharmacies), Kartverket's places and addresses; Bokmål interface; HPR still gated                                                      |
 | 23  | Sweden         | `/se`                     | Open: pharmacies, health centres (Västra Götaland)        | Opened 2026-11-27 (#175): Läkemedelsverket's licensed pharmacies under CC BY 4.0 (every county) and Västra Götaland's health centres under CC0 1.0, SCB places; pharmacies at city precision; no hospital or practitioner list (HOSP, IVO and HSA are not open); booking off    |
 | 24  | Lithuania      | `/lt`                     | Open: facility pages (licensed institutions)              | Opened 2026-11-27 (#170): VASPVT's licence register under CC BY 4.0 (6,208 activity addresses), Address Register places; Lithuanian interface; city precision; no health worker or pharmacy                                                                                     |
-| 25  | Slovakia       | `/sk`                     | Claimed pages                                             | No licensed register                                                                                                                                                                                                                                                            |
+| 25  | Slovakia       | `/sk`                     | Open in part: two regions' facilities and pharmacies      | Opened 2026-12-01 (#296): the Banská Bystrica (CC BY) and Trnava (CC BY 4.0) regions' eVÚC registers, 5,252 facilities and pharmacies, GeoNames places; the six other regions requested; Slovak interface; booking off                                                          |
 | 26  | Hungary        | `/hu`                     | Claimed pages                                             | Lookup-only register                                                                                                                                                                                                                                                            |
 | 27  | Bulgaria       | `/bg`                     | Claimed pages                                             | Lookup-only registers                                                                                                                                                                                                                                                           |
 | 28  | Iceland        | `/is`                     | Claimed pages                                             | Lookup-only register; very small                                                                                                                                                                                                                                                |
@@ -2858,6 +2899,8 @@ Market study (#82), labelled by country, all checked on 2026-11-25:
 - SK1. Slovak Medical Chamber, register of doctors: <https://lekom.sk/register-lekarov-slk>
 - SK2. NCZI, national register of health workers: <https://www.nczisk.sk/registre/narodne-administrativne-registre/narodny-register-zdravotnickych-pracovnikov/Pages/default.aspx>
 - SK3. ÚDZS, provider codes: <https://www.udzs-sk.sk/urad/kody-poskytovatelov-zdravotnej-starostlivosti-a-zdravotnickych-pracovnikov/>
+- SK4. Banská Bystrica region, ArcGIS items: <https://www.arcgis.com/home/item.html?id=d15b09a04fb74996bfb0dcd9d9a64e3e>, <https://www.arcgis.com/home/item.html?id=a82de9e420844bab862dcf968a0abc57>; open-data portal: <https://opendata.bbsk.sk>
+- SK5. Trnava region, ArcGIS items: <https://www.arcgis.com/home/item.html?id=217f47baebc64d4398db32cd4a281cca>, <https://www.arcgis.com/home/item.html?id=7b5f88d39eb94da292f6e957d8245845>
 - HU1. OKFŐ, register search: <https://kereso.okfo.gov.hu/>
 - HU2. NEAK, contracted providers: <https://www.neak.gov.hu/letoltheto/altfin_dok/szerzodott_szolgaltatok>
 - SI1. Zdravniška zbornica Slovenije: <https://www.zdravniskazbornica.si/>
