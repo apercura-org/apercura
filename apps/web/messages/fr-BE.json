@@ -1,7 +1,7 @@
 {
 	"Metadata": {
-		"description": "L’annuaire ouvert des établissements de soins de Belgique : hôpitaux, maisons de repos et services de soins des listes ouvertes de Flandre et de Wallonie.",
-		"proDescription": "Apercura publie une page factuelle pour chaque établissement de soins des listes ouvertes de Flandre et de Wallonie. Trouvez celle de votre établissement et revendiquez-la gratuitement.",
+		"description": "L’annuaire ouvert des établissements de soins de Belgique : hôpitaux, maisons de repos, maisons médicales et services de soins des listes ouvertes de Flandre, de Wallonie et de l’INAMI.",
+		"proDescription": "Apercura publie une page factuelle pour chaque établissement de soins des listes ouvertes de Flandre, de Wallonie et de l’INAMI. Trouvez celle de votre établissement et revendiquez-la gratuitement.",
 		"homeTitle": "Apercura · Hôpitaux et maisons de repos de Belgique"
 	},
 	"Site": {
@@ -14,7 +14,7 @@
 	},
 	"Search": {
 		"label": "Trouver un hôpital, une maison de repos ou un service de soins",
-		"whoHint": "Nom de l’établissement, ou hôpital, maison de repos, santé mentale",
+		"whoHint": "Nom de l’établissement, ou hôpital, maison de repos, maison médicale",
 		"whereHint": "Commune, province ou code postal"
 	},
 	"SearchForm": {
@@ -30,19 +30,19 @@
 		"emptyBody": "Vérifiez l’orthographe, essayez une commune voisine ou un terme plus large, comme « hôpital ».",
 		"queryOnlyNear": "Établissements autour de vous (distances approximatives)",
 		"startTitle": "Que cherchez-vous ?",
-		"startBody": "Saisissez le nom d’un établissement, ou hôpital, maison de repos ou soins à domicile, dans « Qui ? », et une commune ou un code postal dans « Où ? ». Vous pouvez aussi parcourir l’annuaire par province et par commune.",
+		"startBody": "Saisissez le nom d’un établissement, ou hôpital, maison de repos, maison médicale ou soins à domicile, dans « Qui ? », et une commune ou un code postal dans « Où ? ». Vous pouvez aussi parcourir l’annuaire par province et par commune.",
 		"unknownPlaceBody": "Vérifiez l’orthographe ou saisissez une commune voisine.",
 		"departmentPlace": "Province",
 		"regionPlace": "Région",
 		"bookingNotOpen": "Apercura ne propose pas la prise de rendez-vous en ligne en Belgique : contactez l’établissement.",
 		"outsidePlace": "Hors de {where}",
-		"rppsBody": "Cette clé n’est pas valide ou l’établissement n’a pas de page publique : l’annuaire ne recense que les établissements des listes ouvertes de Flandre et de Wallonie. Qui dirige un établissement peut tout de même trouver et revendiquer sa page.",
-		"unlistedBody": "En Belgique, l’annuaire recense des établissements, pas les professionnels qui y travaillent : les hôpitaux, hôpitaux psychiatriques, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile de Flandre, et les maisons de repos de Wallonie. Les médecins, dentistes, pharmacies et autres professionnels n’y figurent pas (encore). Cherchez plutôt le nom d’un établissement, ou parcourez l’annuaire.",
+		"rppsBody": "Cette clé n’est pas valide ou l’établissement n’a pas de page publique : l’annuaire ne recense que les établissements des listes ouvertes de Flandre, de Wallonie et de l’INAMI. Qui dirige un établissement peut tout de même trouver et revendiquer sa page.",
+		"unlistedBody": "En Belgique, l’annuaire recense des établissements, pas les professionnels qui y travaillent : les hôpitaux, hôpitaux psychiatriques, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile de Flandre, les maisons de repos de Wallonie, et les maisons médicales au forfait des trois régions. Les médecins hors de ces maisons médicales, les dentistes, pharmacies et autres professionnels n’y figurent pas (encore). Cherchez plutôt le nom d’un établissement, ou parcourez l’annuaire.",
 		"distance": "À environ {km} km"
 	},
 	"HomePage": {
 		"title": "Trouvez un hôpital, une maison de repos ou un service de soins en Belgique",
-		"hook": "Chaque établissement des listes ouvertes de Flandre et de Wallonie a déjà sa page : hôpitaux, maisons de repos, centres de santé mentale et soins infirmiers à domicile.",
+		"hook": "Chaque établissement des listes ouvertes de Flandre, de Wallonie et de l’INAMI a déjà sa page : hôpitaux, maisons de repos, maisons médicales, centres de santé mentale et soins infirmiers à domicile.",
 		"pillars": {
 			"free": {
 				"description": "Gratuit pour les établissements de soins et pour les patients, sans abonnement ni commission."
@@ -50,8 +50,8 @@
 		},
 		"registry": {
 			"heading": "Construit sur les listes ouvertes des régions",
-			"intro": "Chaque page part d’une liste publique : les établissements agréés par le Departement Zorg de Flandre (Bron: VAZG) et les maisons de repos de Wallonie de la liste de l’AViQ (CC BY 4.0). Les hôpitaux de Bruxelles et de Wallonie, les pharmacies et les professionnels n’y figurent pas encore, faute de liste ouverte. Personne ne paie pour y figurer et personne n’en est exclu.",
-			"sourceName": "Departement Zorg (VAZG) ; AViQ (Service public de Wallonie)"
+			"intro": "Chaque page part d’une liste publique : les établissements agréés par le Departement Zorg de Flandre (Bron: VAZG) les maisons de repos de Wallonie de la liste de l’AViQ (CC BY 4.0) et les maisons médicales de la liste de l’INAMI (libres de droit, moyennant mention de la source). Les hôpitaux de Bruxelles et de Wallonie, les pharmacies et les professionnels n’y figurent pas encore, faute de liste ouverte. Personne ne paie pour y figurer et personne n’en est exclu.",
+			"sourceName": "Departement Zorg (VAZG) ; AViQ (Service public de Wallonie) ; INAMI"
 		},
 		"pro": {
 			"heading": "Vous dirigez un hôpital, une maison de repos ou un service de soins ?",
@@ -70,7 +70,7 @@
 		"rpps": "Clé de la page",
 		"specimen": "Exemple, pas un établissement réel",
 		"statusNote": {
-			"unclaimed": "Créée d’après les listes ouvertes de Flandre et de Wallonie. L’établissement n’a pas encore complété cette page.",
+			"unclaimed": "Créée d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI. L’établissement n’a pas encore complété cette page.",
 			"verified": "Complétée par l’établissement, dont la revendication a été vérifiée."
 		},
 		"fields": {
@@ -78,7 +78,7 @@
 			"address": "Adresse"
 		},
 		"source": {
-			"name": "Source : Departement Zorg (VAZG) et AViQ"
+			"name": "Source : Departement Zorg (VAZG), AViQ et INAMI"
 		},
 		"action": {
 			"call": {
@@ -90,8 +90,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} à {place} · Apercura",
-		"metaDescription": "{name}, {occupation} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.",
-		"metaDescriptionPlace": "{name}, {occupation} à {place} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.",
+		"metaDescription": "{name}, {occupation} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.",
+		"metaDescriptionPlace": "{name}, {occupation} à {place} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.",
 		"unknownProfession": "Établissement de soins",
 		"professionHeading": "Établissement",
 		"unnamedPlace": "Établissement",
@@ -112,19 +112,19 @@
 	"Listing": {
 		"count": "{count, plural, one {# établissement} many {# établissements} other {# établissements}}",
 		"metaTitle": "{count, plural, one {{listing} {place} : # établissement · Apercura} many {{listing} {place} : # établissements · Apercura} other {{listing} {place} : # établissements · Apercura}}",
-		"metaDescription": "{count, plural, one {# établissement recensé comme {occupation} {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} many {# établissements recensés comme {occupation} {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.} other {# établissements recensés comme {occupation} {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre et de Wallonie.}}",
+		"metaDescription": "{count, plural, one {# établissement recensé comme {occupation} {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.} many {# établissements recensés comme {occupation} {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.} other {# établissements recensés comme {occupation} {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.}}",
 		"lead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type {place}.} many {Les listes ouvertes comptent # établissements de ce type {place}.} other {Les listes ouvertes comptent # établissements de ce type {place}.}}",
 		"practitionersHeading": "{count, plural, one {L’établissement} many {Les # établissements} other {Les # établissements}}",
 		"columns": {
 			"practitioner": "Établissement"
 		},
 		"facts": {
-			"sources": "Departement Zorg (VAZG), AViQ, GeoNames"
+			"sources": "Departement Zorg (VAZG), AViQ, INAMI, GeoNames"
 		},
 		"communesHeading": "{listing} : communes {place}",
 		"nearbyHeading": "{listing} : communes voisines",
 		"hubMetaTitle": "{count, plural, one {{listing} en Belgique : # établissement · Apercura} many {{listing} en Belgique : # établissements · Apercura} other {{listing} en Belgique : # établissements · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# établissement recensé comme {occupation} en Belgique, par province : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.} many {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.} other {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions.}}",
+		"hubMetaDescription": "{count, plural, one {# établissement recensé comme {occupation} en Belgique, par province : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions et de l’INAMI.} many {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions et de l’INAMI.} other {# établissements recensés comme {occupation} en Belgique, par province : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les listes ouvertes des régions et de l’INAMI.}}",
 		"hubTitle": "{listing} en Belgique",
 		"hubLead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type en Belgique.} many {Les listes ouvertes comptent # établissements de ce type en Belgique.} other {Les listes ouvertes comptent # établissements de ce type en Belgique.}}",
 		"departmentsHeading": "{listing} par province",
@@ -141,12 +141,12 @@
 	},
 	"Directory": {
 		"metaTitle": "Annuaire des établissements de soins par lieu · Apercura",
-		"metaDescription": "Les provinces et les communes de Belgique avec leurs hôpitaux, maisons de repos et services de soins, d’après les listes ouvertes de Flandre et de Wallonie.",
+		"metaDescription": "Les provinces et les communes de Belgique avec leurs hôpitaux, maisons de repos et services de soins, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.",
 		"lead": "{count, plural, one {# établissement, par province et par commune.} many {# établissements, par province et par commune.} other {# établissements, par province et par commune.}}",
 		"otherRegion": "Autres lieux",
 		"emptyBody": "Les listes ouvertes de Belgique n’ont pas encore été importées ici. Revenez après le prochain import.",
 		"placeMetaTitle": "Hôpitaux et maisons de repos {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# établissement de soins {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.} many {# établissements de soins {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.} other {# établissements de soins {place}, par type, d’après les listes ouvertes de Flandre et de Wallonie.}}",
+		"placeMetaDescription": "{count, plural, one {# établissement de soins {place}, par type, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.} many {# établissements de soins {place}, par type, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.} other {# établissements de soins {place}, par type, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.}}",
 		"placeTitle": "Établissements de soins {place}",
 		"placeLead": "{count, plural, one {# établissement {place}.} many {# établissements {place}.} other {# établissements {place}.}}",
 		"specialtiesHeading": "Par type d’établissement",
@@ -156,7 +156,7 @@
 		"authoritiesHeading": "Autorités locales {place}"
 	},
 	"Establishment": {
-		"source": "Departement Zorg (VAZG), AViQ"
+		"source": "Departement Zorg (VAZG), AViQ, INAMI"
 	},
 	"OgImage": {
 		"runningHead": "Annuaire ouvert des établissements de soins",
@@ -175,15 +175,15 @@
 		"sections": {
 			"selfHost": {
 				"body": [
-					"Un déploiement en annuaire seul ne contient aucune donnée de santé et peut tourner chez n’importe quel hébergeur. Les rendez-vous sont des données de santé : si vous gérez des rendez-vous pour d’autres personnes, suivez les règles sur les données de santé de votre pays. La liste flamande des établissements de soins peut être réutilisée sous la licence type flamande de réutilisation gratuite, avec la mention « Bron: VAZG » ; la liste de l’AViQ et les lieux de GeoNames sous CC BY 4.0, avec leur mention."
+					"Un déploiement en annuaire seul ne contient aucune donnée de santé et peut tourner chez n’importe quel hébergeur. Les rendez-vous sont des données de santé : si vous gérez des rendez-vous pour d’autres personnes, suivez les règles sur les données de santé de votre pays. La liste flamande des établissements de soins peut être réutilisée sous la licence type flamande de réutilisation gratuite, avec la mention « Bron: VAZG » ; la liste de l’AViQ et les lieux de GeoNames sous CC BY 4.0, avec leur mention ; la liste des maisons médicales de l’INAMI gratuitement, moyennant mention de la source."
 				]
 			}
 		},
-		"dataValue": "Departement Zorg sous la licence type flamande de réutilisation gratuite, AViQ et GeoNames sous CC BY 4.0 ; voir la page des données"
+		"dataValue": "Departement Zorg sous la licence type flamande de réutilisation gratuite, AViQ et GeoNames sous CC BY 4.0, INAMI moyennant mention de la source ; voir la page des données"
 	},
 	"Editor": {
 		"sites": {
-			"registryNote": "Une adresse de la liste est fausse ? La correction se fait à la source : le Departement Zorg pour un établissement flamand, l’AViQ pour une maison de repos wallonne ; la page suit au prochain import."
+			"registryNote": "Une adresse de la liste est fausse ? La correction se fait à la source : le Departement Zorg pour un établissement flamand, l’AViQ pour une maison de repos wallonne, l’INAMI pour une maison médicale ; la page suit au prochain import."
 		},
 		"issues": {
 			"postcode": "Un code postal belge compte 4 chiffres (par exemple 4000)."
@@ -234,7 +234,7 @@
 			"notFound": "Aucune page n’a cette clé."
 		},
 		"report": {
-			"doneBody": "Nous vérifions le signalement. Les données se corrigent à la source, auprès du Departement Zorg ou de l’AViQ ; nous vous prévenons si vous nous avez laissé une adresse."
+			"doneBody": "Nous vérifions le signalement. Les données se corrigent à la source, auprès du Departement Zorg, de l’AViQ ou de l’INAMI ; nous vous prévenons si vous nous avez laissé une adresse."
 		},
 		"removal": {
 			"doneBody": "Elle n’est plus affichée, indexée ni listée. Nous vérifions la demande et vous répondons par e-mail dans un délai d’un mois au plus. Si elle est confirmée, la page est supprimée définitivement et ne revient pas avec les mises à jour des listes ouvertes.",
@@ -277,14 +277,14 @@
 	"Onboarding": {
 		"steps": {
 			"check": {
-				"lead": "Votre page part des listes ouvertes de Flandre et de Wallonie. Vérifiez le nom de l’établissement, son type et son adresse.",
-				"registryNote": "Quelque chose ne va pas ? La correction durable se fait à la source, auprès du Departement Zorg pour un établissement flamand ou de l’AViQ pour une maison de repos wallonne ; la page la reprend au prochain import. Vous pouvez masquer une adresse ou en ajouter une dans l’éditeur de page."
+				"lead": "Votre page part des listes ouvertes de Flandre, de Wallonie et de l’INAMI. Vérifiez le nom de l’établissement, son type et son adresse.",
+				"registryNote": "Quelque chose ne va pas ? La correction durable se fait à la source, auprès du Departement Zorg pour un établissement flamand de l’AViQ pour une maison de repos wallonne ou de l’INAMI pour une maison médicale ; la page la reprend au prochain import. Vous pouvez masquer une adresse ou en ajouter une dans l’éditeur de page."
 			}
 		}
 	},
 	"ProPage": {
 		"title": "La page de votre établissement existe déjà.",
-		"lead": "Apercura publie une page factuelle pour chaque établissement des listes ouvertes de Flandre et de Wallonie : hôpitaux, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile. Trouvez celle de votre établissement, revendiquez-la gratuitement et complétez-la.",
+		"lead": "Apercura publie une page factuelle pour chaque établissement des listes ouvertes de Flandre, de Wallonie et de l’INAMI : hôpitaux, maisons de repos, maisons de soins psychiatriques, centres de santé mentale services de soins infirmiers à domicile et maisons médicales. Trouvez celle de votre établissement, revendiquez-la gratuitement et complétez-la.",
 		"search": {
 			"label": "Trouver la page de votre établissement",
 			"field": "Nom de l’établissement",
@@ -295,7 +295,7 @@
 		"steps": {
 			"find": {
 				"title": "Trouvez la page de votre établissement",
-				"description": "Cherchez par nom, ou ouvrez la page et suivez « Revendiquer cette page ». Le formulaire accepte aussi l’adresse de la page, ou sa fin (par exemple w162063901). La page est déjà remplie avec les listes ouvertes des régions."
+				"description": "Cherchez par nom, ou ouvrez la page et suivez « Revendiquer cette page ». Le formulaire accepte aussi l’adresse de la page, ou sa fin (par exemple w162063901). La page est déjà remplie avec les listes ouvertes des régions et de l’INAMI."
 			},
 			"verify": {
 				"title": "Montrez que vous agissez pour l’établissement",
@@ -309,7 +309,7 @@
 		"sampleHeading": "À quoi ressemble une page avant revendication",
 		"sampleNote": "Exemple fictif : cet établissement n’existe pas.",
 		"facts": "Les pages ne portent que des informations factuelles. Ni notes, ni publicité, ni classement payant : chaque établissement figure de la même façon.",
-		"benefitsIntro": "Cette page a été créée d’après les listes ouvertes de Flandre et de Wallonie. Revendiquez-la pour la vérifier et la compléter :",
+		"benefitsIntro": "Cette page a été créée d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI. Revendiquez-la pour la vérifier et la compléter :",
 		"benefits": [
 			"gratuit, sans abonnement ni engagement ;",
 			"votre photo, vos horaires et les langues parlées ;",
@@ -332,7 +332,7 @@
 			"what": {
 				"heading": "Ce que fait Apercura",
 				"body": [
-					"Apercura publie une page pour chaque établissement de la liste des établissements agréés par le Departement Zorg de Flandre (hôpitaux généraux et psychiatriques par campus, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile), et pour chaque maison de repos de Wallonie de la liste de l’AViQ. Une page par établissement, jamais par professionnel. Pas encore couverts : les hôpitaux de Bruxelles et de Wallonie et les pharmacies, faute de liste ouverte. Les professionnels de santé ne figurent dans l’annuaire que s’ils s’inscrivent eux-mêmes et revendiquent une page.",
+					"Apercura publie une page pour chaque établissement de la liste des établissements agréés par le Departement Zorg de Flandre (hôpitaux généraux et psychiatriques par campus, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile), pour chaque maison de repos de Wallonie de la liste de l’AViQ, et pour chaque maison médicale au forfait de la liste de l’INAMI. Une page par établissement, jamais par professionnel. Pas encore couverts : les hôpitaux de Bruxelles et de Wallonie et les pharmacies, faute de liste ouverte. Les professionnels de santé ne figurent dans l’annuaire que s’ils s’inscrivent eux-mêmes et revendiquent une page.",
 					"Les patients trouvent tous les établissements, pas seulement ceux qui paient une plateforme. Les établissements peuvent revendiquer leur page gratuitement, la vérifier et la compléter. Apercura ne propose pas de prise de rendez-vous en ligne en Belgique."
 				]
 			},
@@ -349,13 +349,13 @@
 			"how": {
 				"heading": "D’où viennent les pages",
 				"body": [
-					"Les pages sont construites chaque mois à partir de la liste des établissements agréés par le Departement Zorg, publiée par Digitaal Vlaanderen sous la licence type flamande de réutilisation gratuite (Bron: VAZG), et de la liste des établissements pour aînés de l’AViQ, publiée par le Service public de Wallonie (CC BY 4.0). Les provinces, communes et codes postaux viennent de GeoNames (CC BY 4.0). La page des données cite chaque source avec sa licence et sa date, et ce qui n’est pas encore couvert."
+					"Les pages sont construites chaque mois à partir de la liste des établissements agréés par le Departement Zorg, publiée par Digitaal Vlaanderen sous la licence type flamande de réutilisation gratuite (Bron: VAZG), et de la liste des établissements pour aînés de l’AViQ, publiée par le Service public de Wallonie (CC BY 4.0), et de la liste des maisons médicales au forfait de l’INAMI (libres de droit, moyennant mention de la source). Les provinces, communes et codes postaux viennent de GeoNames (CC BY 4.0). La page des données cite chaque source avec sa licence et sa date, et ce qui n’est pas encore couvert."
 				]
 			},
 			"who": {
 				"heading": "Qui fait Apercura",
 				"body": [
-					"Apercura est un projet d’intérêt général. Ce n’est pas un service public et il n’est lié ni au Departement Zorg, ni à l’AViQ, ni aux régions, ni à l’État fédéral."
+					"Apercura est un projet d’intérêt général. Ce n’est pas un service public et il n’est lié ni au Departement Zorg, ni à l’AViQ, ni à l’INAMI, ni aux régions, ni à l’État fédéral."
 				]
 			}
 		},
@@ -384,7 +384,7 @@
 			"service": {
 				"heading": "Le service",
 				"body": [
-					"Un annuaire gratuit des établissements de soins de Belgique, d’après les listes ouvertes que publient ses régions : les hôpitaux, hôpitaux psychiatriques, maisons de repos (woonzorgcentra), maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile de Flandre agréés par le Departement Zorg, et les maisons de repos de Wallonie de la liste de l’AViQ. Il ne contient aucune publicité et donne à chaque établissement un espace pour compléter sa page. Les pages portent sur des établissements, jamais sur les professionnels qui y travaillent. Aucun rendez-vous n’est pris et aucun médicament n’est vendu par Apercura."
+					"Un annuaire gratuit des établissements de soins de Belgique, d’après les listes ouvertes que publient ses régions : les hôpitaux, hôpitaux psychiatriques, maisons de repos (woonzorgcentra), maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile de Flandre agréés par le Departement Zorg, les maisons de repos de Wallonie de la liste de l’AViQ, et les maisons médicales (wijkgezondheidscentra) de la liste de l’INAMI. Il ne contient aucune publicité et donne à chaque établissement un espace pour compléter sa page. Les pages portent sur des établissements, jamais sur les professionnels qui y travaillent. Aucun rendez-vous n’est pris et aucun médicament n’est vendu par Apercura."
 				]
 			},
 			"marketing": {
@@ -402,13 +402,13 @@
 			"liability": {
 				"heading": "Contenu des pages",
 				"body": [
-					"L’annuaire est construit à partir de listes publiques (les établissements de soins agréés par le Departement Zorg de Flandre, les établissements pour aînés de Wallonie que publie l’AViQ), placés dans les communes de Belgique telles que les donne GeoNames. Il peut être incomplet ou dépassé : vérifiez les informations auprès de l’établissement avant de vous déplacer. Chaque page indique comment signaler une erreur."
+					"L’annuaire est construit à partir de listes publiques (les établissements de soins agréés par le Departement Zorg de Flandre, les établissements pour aînés de Wallonie que publie l’AViQ, les maisons médicales au forfait que recense l’INAMI), placés dans les communes de Belgique telles que les donne GeoNames. Il peut être incomplet ou dépassé : vérifiez les informations auprès de l’établissement avant de vous déplacer. Chaque page indique comment signaler une erreur."
 				]
 			},
 			"ip": {
 				"heading": "Code et données",
 				"body": [
-					"Le code source d’Apercura est publié sous licence AGPL-3.0. La liste flamande des établissements de soins est réutilisée sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik) avec la mention que demande son éditeur (« Bron: VAZG »), la liste de l’AViQ et les lieux de GeoNames sous Creative Commons Attribution 4.0 (CC BY 4.0). La page des données cite chaque source avec sa mention."
+					"Le code source d’Apercura est publié sous licence AGPL-3.0. La liste flamande des établissements de soins est réutilisée sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik) avec la mention que demande son éditeur (« Bron: VAZG »), la liste de l’AViQ et les lieux de GeoNames sous Creative Commons Attribution 4.0 (CC BY 4.0), la liste des maisons médicales de l’INAMI gratuitement et moyennant mention de la source, comme l’INAMI met ses informations à disposition. La page des données cite chaque source avec sa mention."
 				]
 			},
 			"review": {
@@ -445,7 +445,7 @@
 			"directory": {
 				"heading": "Annuaire : données sur les établissements",
 				"body": [
-					"Données : pour un site de la liste flamande, son nom et celui de son établissement, son adresse, son type, son point sur la carte et le numéro de son établissement dans CoBRHA, la base de données fédérale des prestataires de soins, tels que le Departement Zorg les publie ; pour une maison de repos de la liste wallonne, son nom, son adresse, son point, son téléphone fixe et son numéro au Service public de Wallonie, tels que l’AViQ les publie. Un établissement qui revendique sa page peut ajouter une présentation, des langues, une photo et des horaires.",
+					"Données : pour un site de la liste flamande, son nom et celui de son établissement, son adresse, son type, son point sur la carte et le numéro de son établissement dans CoBRHA, la base de données fédérale des prestataires de soins, tels que le Departement Zorg les publie ; pour une maison de repos de la liste wallonne, son nom, son adresse, son point, son téléphone fixe et son numéro au Service public de Wallonie, tels que l’AViQ les publie ; pour une maison médicale, son nom, son adresse et son numéro INAMI (celui de la maison médicale, jamais celui d’un professionnel), tels que l’INAMI les publie. Un établissement qui revendique sa page peut ajouter une présentation, des langues, une photo et des horaires.",
 					"Jamais lus ni conservés : les noms des directeurs des maisons de repos wallonnes et des représentants de leurs pouvoirs organisateurs, les noms et numéros d’entreprise de ces pouvoirs organisateurs, les adresses e-mail et les numéros de fax ; un numéro de GSM n’est jamais conservé. La liste flamande ne publie ni nom de personne, ni numéro de téléphone, ni adresse e-mail.",
 					"Numéro : une page se termine par le numéro CoBRHA de son établissement (avec une clé du site quand l’établissement en a plusieurs) ou par le numéro de sa maison de repos au Service public de Wallonie ; jamais par le numéro d’une personne.",
 					"Finalité : permettre au public de trouver un établissement de soins, savoir où il se trouve et ce qu’il est. Base juridique : l’intérêt légitime (RGPD, article 6, paragraphe 1, f), mis en balance ci-dessous.",
@@ -463,7 +463,7 @@
 			"sources": {
 				"heading": "Sources",
 				"body": [
-					"Les établissements de Flandre viennent de la liste des établissements de soins agréés par le Departement Zorg, publiée par Digitaal Vlaanderen sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik) ; les maisons de repos de Wallonie de la liste des établissements pour aînés de l’AViQ, publiée par le Service public de Wallonie sur le Géoportail de la Wallonie sous Creative Commons Attribution 4.0 (CC BY 4.0) ; les provinces, communes, localités et codes postaux de GeoNames, sous CC BY 4.0. Chaque source est citée :"
+					"Les établissements de Flandre viennent de la liste des établissements de soins agréés par le Departement Zorg, publiée par Digitaal Vlaanderen sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik) ; les maisons de repos de Wallonie de la liste des établissements pour aînés de l’AViQ, publiée par le Service public de Wallonie sur le Géoportail de la Wallonie sous Creative Commons Attribution 4.0 (CC BY 4.0) ; les maisons médicales de la liste des maisons médicales au forfait de l’INAMI, sur le site de l’INAMI, libres de droit moyennant mention de la source ; les provinces, communes, localités et codes postaux de GeoNames, sous CC BY 4.0. Chaque source est citée :"
 				]
 			},
 			"balancing": {
@@ -567,7 +567,7 @@
 			"service": {
 				"heading": "Le service",
 				"body": [
-					"Apercura recense gratuitement les établissements de soins des listes ouvertes des régions de Belgique : les hôpitaux, hôpitaux psychiatriques, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile de Flandre agréés par le Departement Zorg, et les maisons de repos de Wallonie de la liste de l’AViQ. Il recense des établissements, pas les professionnels qui y travaillent. Ce n’est qu’un annuaire : aucun rendez-vous n’est pris et aucun médicament n’est vendu par Apercura. Il est exploité par le prestataire nommé dans les mentions légales.",
+					"Apercura recense gratuitement les établissements de soins des listes ouvertes des régions de Belgique : les hôpitaux, hôpitaux psychiatriques, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile de Flandre agréés par le Departement Zorg, les maisons de repos de Wallonie de la liste de l’AViQ, et les maisons médicales de la liste de l’INAMI. Il recense des établissements, pas les professionnels qui y travaillent. Ce n’est qu’un annuaire : aucun rendez-vous n’est pris et aucun médicament n’est vendu par Apercura. Il est exploité par le prestataire nommé dans les mentions légales.",
 					"L’annuaire s’utilise sans compte. Utiliser le site vaut acceptation de ces conditions."
 				]
 			},
@@ -606,7 +606,7 @@
 			"ip": {
 				"heading": "Code et données",
 				"body": [
-					"Le code source est publié sous licence AGPL-3.0. La liste flamande des établissements de soins peut être réutilisée sous la licence type flamande de réutilisation gratuite avec la mention « Bron: VAZG », la liste de l’AViQ et les lieux de GeoNames sous CC BY 4.0 avec leur mention."
+					"Le code source est publié sous licence AGPL-3.0. La liste flamande des établissements de soins peut être réutilisée sous la licence type flamande de réutilisation gratuite avec la mention « Bron: VAZG », la liste de l’AViQ et les lieux de GeoNames sous CC BY 4.0 avec leur mention, la liste des maisons médicales de l’INAMI gratuitement, moyennant mention de la source."
 				]
 			},
 			"law": {
@@ -670,12 +670,12 @@
 	},
 	"DataBe": {
 		"metaTitle": "Données et sources (Belgique) · Apercura",
-		"metaDescription": "D’où viennent les pages belges d’Apercura (le Departement Zorg de Flandre, l’AViQ, GeoNames), sous quelle licence, ce qui n’est pas encore couvert, et comment corriger ou retirer une page.",
+		"metaDescription": "D’où viennent les pages belges d’Apercura (le Departement Zorg de Flandre, l’AViQ, l’INAMI, GeoNames), sous quelle licence, ce qui n’est pas encore couvert, et comment corriger ou retirer une page.",
 		"title": "Données et sources",
 		"lead": "Chaque page belge est construite à partir d’une liste publique. Voici d’où viennent les données, sous quelle licence et quelle mention, ce qui est conservé et pourquoi, ce qui n’est pas encore couvert, quand elles ont été mises à jour, et comment corriger ou retirer une page.",
 		"status": {
 			"heading": "Dernière mise à jour",
-			"body": "Le Departement Zorg de Flandre met à jour sa liste des établissements de soins agréés chaque mois. La liste wallonne des établissements pour aînés est extraite par le Service public de Wallonie sans calendrier annoncé : la date de ses données figure ci-dessous. L’annuaire lit les deux chaque mois, et une page ne change que lorsque ses informations changent à la source.",
+			"body": "Le Departement Zorg de Flandre met à jour sa liste des établissements de soins agréés chaque mois. La liste wallonne des établissements pour aînés est extraite par le Service public de Wallonie sans calendrier annoncé : la date de ses données figure ci-dessous. L’INAMI met à jour sa liste des maisons médicales au forfait sans calendrier annoncé. L’annuaire lit les trois chaque mois, et une page ne change que lorsque ses informations changent à la source.",
 			"importedAt": "Dernier import",
 			"checkedAt": "Dernière vérification des sources",
 			"walloniaDate": "Date de la liste wallonne (AViQ)",
@@ -684,7 +684,7 @@
 		},
 		"sources": {
 			"heading": "Sources",
-			"body": "La Flandre publie sa liste des établissements de soins agréés par le Departement Zorg sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik), avec la mention « Bron: VAZG » ; la liste des établissements pour aînés de Wallonie de l’AViQ est publiée par le Service public de Wallonie sous Creative Commons Attribution 4.0 (CC BY 4.0) ; GeoNames publie ses lieux sous CC BY 4.0. Chaque mention ci-dessous est reproduite mot pour mot.",
+			"body": "La Flandre publie sa liste des établissements de soins agréés par le Departement Zorg sous la licence type flamande de réutilisation gratuite (Modellicentie voor gratis hergebruik), avec la mention « Bron: VAZG » ; la liste des établissements pour aînés de Wallonie de l’AViQ est publiée par le Service public de Wallonie sous Creative Commons Attribution 4.0 (CC BY 4.0) ; l’INAMI publie sa liste des maisons médicales au forfait sur son site, dont les informations sont, selon son avertissement, « libres de droit » et peuvent être utilisées « gratuitement mais moyennant mention de la source » ; GeoNames publie ses lieux sous CC BY 4.0. Chaque mention ci-dessous est reproduite mot pour mot.",
 			"caption": "Sources de données de l’annuaire belge",
 			"columns": {
 				"source": "Source",
@@ -700,6 +700,10 @@
 				"be-aviq-aines": {
 					"use": "Les maisons de repos de Wallonie : noms, adresses, points, téléphones fixes et numéros au Service public de Wallonie (jamais les noms des directeurs ni des représentants)",
 					"frequency": "Quand le Service public de Wallonie l’extrait à nouveau, sans calendrier annoncé (la date de ses données figure sous « Dernière mise à jour ») ; relue chaque mois"
+				},
+				"be-inami-mm": {
+					"use": "Les maisons médicales au forfait (wijkgezondheidscentra) des trois régions : noms, adresses et numéros INAMI ; une maison médicale qu’une liste régionale donne déjà (même nom et même adresse) est citée sur cette page",
+					"frequency": "Quand l’INAMI met sa liste à jour, sans calendrier annoncé ; relue chaque mois"
 				},
 				"be-geonames": {
 					"use": "Les provinces, les communes (avec leur code INS de Statbel), leurs localités et codes postaux, qui placent chaque site dans sa commune",
@@ -718,6 +722,7 @@
 			},
 			"freeReuse": "Modellicentie gratis hergebruik",
 			"ccBy": "CC BY 4.0",
+			"inami": "INAMI : libres de droit, moyennant mention de la source",
 			"odbl": "ODbL"
 		},
 		"licence": {
@@ -727,20 +732,22 @@
 			],
 			"list": [
 				"La liste des établissements pour aînés de l’AViQ est réutilisée sous CC BY 4.0, avec sa mention ; les lieux de GeoNames de même.",
+				"La liste des maisons médicales de l’INAMI est réutilisée comme l’avertissement de l’INAMI le permet : « Sauf mention contraire, les informations que vous trouvez sur le site web de l’INAMI sont libres de droit. Les informations peuvent être utilisées gratuitement mais moyennant mention de la source. » Chaque page d’une maison médicale cite l’INAMI comme source.",
 				"Données personnelles : aucune licence n’est une base juridique pour traiter des données personnelles. L’annuaire liste des établissements, jamais des personnes : les directeurs et représentants de la liste wallonne ne sont jamais lus.",
 				"Les pages montrent les informations des listes sans les déformer, et n’utilisent jamais le nom d’un éditeur pour recommander Apercura."
 			],
 			"changesHeading": "Ce qui est conservé, et pourquoi",
-			"changes": "La liste flamande compte un point par site et par type de soins. L’annuaire garde une page par site des types qu’il recense (le campus d’un hôpital général ou psychiatrique, une maison de repos, une maison de soins psychiatriques, le site d’un centre de santé mentale, un service de soins infirmiers à domicile), nommé d’après son établissement quand son propre nom ne dit que son type ; il laisse de côté les services d’un hôpital (urgences, maternité, scanners), qui sont des caractéristiques de ses campus, ainsi que les centres de court séjour, centres de soins de jour, centres de services locaux, logements à assistance et l’aide familiale. La liste wallonne compte des maisons de repos, des résidences-services et des centres d’accueil de jour : l’annuaire garde les maisons de repos et ne lit jamais les noms de leurs directeurs, représentants ou pouvoirs organisateurs, leurs adresses e-mail ni leurs numéros de GSM. Chaque site est placé au point que donne sa liste, dans la commune qu’indiquent les lieux et codes postaux de GeoNames.",
+			"changes": "La liste flamande compte un point par site et par type de soins. L’annuaire garde une page par site des types qu’il recense (le campus d’un hôpital général ou psychiatrique, une maison de repos, une maison de soins psychiatriques, le site d’un centre de santé mentale, un service de soins infirmiers à domicile), nommé d’après son établissement quand son propre nom ne dit que son type ; il laisse de côté les services d’un hôpital (urgences, maternité, scanners), qui sont des caractéristiques de ses campus, ainsi que les centres de court séjour, centres de soins de jour, centres de services locaux, logements à assistance et l’aide familiale. La liste wallonne compte des maisons de repos, des résidences-services et des centres d’accueil de jour : l’annuaire garde les maisons de repos et ne lit jamais les noms de leurs directeurs, représentants ou pouvoirs organisateurs, leurs adresses e-mail ni leurs numéros de GSM. La liste de l’INAMI compte une ligne par maison médicale : l’annuaire garde celles dont le forfait couvre la médecine générale, et laisse de côté une maison médicale dont le nom désigne un médecin (aucun professionnel ne figure dans l’annuaire sans s’inscrire) ; une maison médicale qu’une liste régionale donne déjà, sous le même nom et à la même adresse, n’a pas de seconde page, et un cas douteux n’en a aucune. Chaque site est placé au point que donne sa liste (une maison médicale, pour laquelle la liste ne donne pas de point, au centre de sa commune), dans la commune qu’indiquent les lieux et codes postaux de GeoNames.",
 			"freeReuseLink": "La licence type flamande de réutilisation gratuite (vlaanderen.be)",
 			"flandersLink": "La liste flamande des établissements de soins agréés (metadata.vlaanderen.be)",
-			"walloniaLink": "Les établissements pour aînés de Wallonie (geoportail.wallonie.be)"
+			"walloniaLink": "Les établissements pour aînés de Wallonie (geoportail.wallonie.be)",
+			"inamiLink": "Les conditions de réutilisation de l’INAMI (inami.fgov.be)"
 		},
 		"coverage": {
 			"heading": "Établissements couverts",
 			"body": [
-				"Une page est créée pour chaque établissement des types ci-dessous dans les deux listes régionales : les établissements flamands agréés par le Departement Zorg (y compris ceux qu’il agrée à Bruxelles), et les maisons de repos wallonnes de la liste de l’AViQ.",
-				"Un établissement est placé au point que donne sa liste ; les rares sans point sont placés au centre de leur commune."
+				"Une page est créée pour chaque établissement des types ci-dessous dans les deux listes régionales et la liste nationale de l’INAMI : les établissements flamands agréés par le Departement Zorg (y compris ceux qu’il agrée à Bruxelles), les maisons de repos wallonnes de la liste de l’AViQ, et les maisons médicales au forfait des trois régions de la liste de l’INAMI.",
+				"Un établissement est placé au point que donne sa liste ; les rares sans point, et les maisons médicales, pour lesquelles la liste de l’INAMI ne donne pas de point, sont placés au centre de leur commune."
 			],
 			"kinds": {
 				"BE_HOSPITAL": "Hôpitaux généraux, une page par campus (Flandre)",
@@ -748,7 +755,8 @@
 				"BE_CARE_HOME": "Maisons de repos : woonzorgcentra (Flandre) et maisons de repos (Wallonie)",
 				"BE_PSYCHIATRIC_CARE_HOME": "Maisons de soins psychiatriques (Flandre)",
 				"BE_MENTAL_HEALTH_CENTRE": "Centres de santé mentale, une page par site (Flandre)",
-				"BE_HOME_NURSING": "Services de soins infirmiers à domicile (Flandre)"
+				"BE_HOME_NURSING": "Services de soins infirmiers à domicile (Flandre)",
+				"BE_COMMUNITY_HEALTH_CENTRE": "Maisons médicales au forfait (wijkgezondheidscentra), au centre de leur commune (trois régions)"
 			},
 			"kindsLabel": "Importés",
 			"notCoveredHeading": "Pas encore couverts",
@@ -768,7 +776,8 @@
 				"/be/zorglocatie/wzc-voorbeeldhof-v99910 : un établissement flamand et le numéro de son établissement dans CoBRHA (VAZG99910).",
 				"/be/zorglocatie/az-voorbeeld-campus-proefveld-v99901s0c3a30 : l’un des sites d’un établissement flamand, par son numéro CoBRHA et une clé du site tirée de son type et de son adresse.",
 				"/be-fr/etablissement/residence-exemple-des-saules-w162063901 : une maison de repos wallonne et son numéro au Service public de Wallonie (162063901).",
-				"Le numéro d’une personne (numéro de registre national, numéro INAMI) n’est jamais utilisé."
+				"/be-fr/etablissement/maison-medicale-exemple-du-midi-r89900101 : une maison médicale et son numéro INAMI (89900101), celui de la maison médicale elle-même.",
+				"Le numéro d’une personne (numéro de registre national, numéro INAMI d’un professionnel) n’est jamais utilisé."
 			]
 		},
 		"correct": {
@@ -779,7 +788,8 @@
 			],
 			"list": [
 				"Un établissement flamand signale un changement de nom, d’adresse ou d’agrément au Departement Zorg, qui met à jour sa liste.",
-				"Une maison de repos wallonne signale un changement à l’AViQ, qui met à jour sa liste des établissements pour aînés."
+				"Une maison de repos wallonne signale un changement à l’AViQ, qui met à jour sa liste des établissements pour aînés.",
+				"Une maison médicale signale un changement de nom ou d’adresse à l’INAMI, qui met à jour sa liste des maisons médicales."
 			],
 			"formTitle": "Signaler une erreur",
 			"formBody": "Indiquez l’adresse de la page et ce qui est faux."

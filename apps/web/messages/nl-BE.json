@@ -1,7 +1,7 @@
 {
 	"Metadata": {
-		"description": "Open gids van de zorg in België: ziekenhuizen, woonzorgcentra en zorgdiensten uit de open lijsten van Vlaanderen en Wallonië.",
-		"proDescription": "Apercura publiceert een feitelijke pagina voor elke zorgvoorziening uit de open lijsten van Vlaanderen en Wallonië. Zoek de pagina van uw voorziening en claim ze gratis.",
+		"description": "Open gids van de zorg in België: ziekenhuizen, woonzorgcentra, wijkgezondheidscentra en zorgdiensten uit de open lijsten van Vlaanderen, Wallonië en het RIZIV.",
+		"proDescription": "Apercura publiceert een feitelijke pagina voor elke zorgvoorziening uit de open lijsten van Vlaanderen, Wallonië en het RIZIV. Zoek de pagina van uw voorziening en claim ze gratis.",
 		"homeTitle": "Apercura · Ziekenhuizen en woonzorgcentra in België"
 	},
 	"Site": {
@@ -9,7 +9,7 @@
 	},
 	"Search": {
 		"label": "Vind een ziekenhuis, woonzorgcentrum of zorgdienst",
-		"whoHint": "Naam van de zorgvoorziening, of ziekenhuis, woonzorgcentrum, CGG",
+		"whoHint": "Naam van de zorgvoorziening, of ziekenhuis, woonzorgcentrum, wijkgezondheidscentrum",
 		"whereHint": "Gemeente, provincie of postcode"
 	},
 	"SearchForm": {
@@ -17,19 +17,19 @@
 	},
 	"SearchPage": {
 		"emptyBody": "Controleer de spelling, probeer een gemeente in de buurt of een algemener woord, zoals “ziekenhuis”.",
-		"startBody": "Typ de naam van een zorgvoorziening, of bijvoorbeeld ziekenhuis, woonzorgcentrum of thuisverpleging, bij “Wat?”, en een gemeente, deelgemeente of postcode bij “Waar?”. U kunt de gids ook per provincie en gemeente doorbladeren.",
-		"rppsBody": "Dit nummer is niet geldig, of deze zorgvoorziening heeft geen openbare pagina: de gids toont alleen de zorgvoorzieningen uit de open lijsten van Vlaanderen en Wallonië. Wie de voorziening beheert, kan de pagina toch vinden en claimen.",
-		"unlistedBody": "In België toont de gids zorgvoorzieningen, niet de zorgverleners die er werken: de Vlaamse ziekenhuizen, psychiatrische ziekenhuizen, woonzorgcentra, psychiatrische verzorgingstehuizen, centra voor geestelijke gezondheidszorg en diensten voor thuisverpleging, en de Waalse woonzorgcentra. Huisartsen, tandartsen, apotheken en andere zorgverleners staan er (nog) niet in. Zoek in plaats daarvan op de naam van een zorgvoorziening, of blader door de gids.",
+		"startBody": "Typ de naam van een zorgvoorziening, of bijvoorbeeld ziekenhuis, woonzorgcentrum, wijkgezondheidscentrum of thuisverpleging, bij “Wat?”, en een gemeente, deelgemeente of postcode bij “Waar?”. U kunt de gids ook per provincie en gemeente doorbladeren.",
+		"rppsBody": "Dit nummer is niet geldig, of deze zorgvoorziening heeft geen openbare pagina: de gids toont alleen de zorgvoorzieningen uit de open lijsten van Vlaanderen, Wallonië en het RIZIV. Wie de voorziening beheert, kan de pagina toch vinden en claimen.",
+		"unlistedBody": "In België toont de gids zorgvoorzieningen, niet de zorgverleners die er werken: de Vlaamse ziekenhuizen, psychiatrische ziekenhuizen, woonzorgcentra, psychiatrische verzorgingstehuizen, centra voor geestelijke gezondheidszorg en diensten voor thuisverpleging, de Waalse woonzorgcentra, en de wijkgezondheidscentra (medische huizen met forfaitaire betaling) van de drie gewesten. Huisartsen buiten die centra, tandartsen, apotheken en andere zorgverleners staan er (nog) niet in. Zoek in plaats daarvan op de naam van een zorgvoorziening, of blader door de gids.",
 		"departmentPlace": "Provincie",
 		"bookingNotOpen": "Apercura biedt in België geen online afspraken: neem contact op met de zorgvoorziening."
 	},
 	"HomePage": {
 		"title": "Vind een ziekenhuis, woonzorgcentrum of zorgdienst in België",
-		"hook": "Elke zorgvoorziening uit de open lijsten van Vlaanderen en Wallonië heeft al een pagina: ziekenhuizen, woonzorgcentra, centra voor geestelijke gezondheidszorg en diensten voor thuisverpleging.",
+		"hook": "Elke zorgvoorziening uit de open lijsten van Vlaanderen, Wallonië en het RIZIV heeft al een pagina: ziekenhuizen, woonzorgcentra, wijkgezondheidscentra, centra voor geestelijke gezondheidszorg en diensten voor thuisverpleging.",
 		"registry": {
 			"heading": "Gebouwd op de open lijsten van de gewesten",
-			"intro": "Elke pagina begint bij een openbare lijst: de zorgvoorzieningen die het Vlaamse Departement Zorg erkent (Bron: VAZG) en de Waalse woonzorgcentra uit de lijst van het AViQ (CC BY 4.0). Ziekenhuizen in Brussel en Wallonië, apotheken en individuele zorgverleners staan er nog niet in, omdat er geen open lijst van bestaat. Niemand betaalt om in de gids te staan.",
-			"sourceName": "Departement Zorg (VAZG); AViQ (Waalse Overheidsdienst)"
+			"intro": "Elke pagina begint bij een openbare lijst: de zorgvoorzieningen die het Vlaamse Departement Zorg erkent (Bron: VAZG) de Waalse woonzorgcentra uit de lijst van het AViQ (CC BY 4.0) en de wijkgezondheidscentra uit de lijst van het RIZIV (vrij van rechten, mits bronvermelding). Ziekenhuizen in Brussel en Wallonië, apotheken en individuele zorgverleners staan er nog niet in, omdat er geen open lijst van bestaat. Niemand betaalt om in de gids te staan.",
+			"sourceName": "Departement Zorg (VAZG); AViQ (Waalse Overheidsdienst); RIZIV"
 		},
 		"pro": {
 			"heading": "Beheert u een ziekenhuis, woonzorgcentrum of zorgdienst?"
@@ -41,7 +41,7 @@
 	},
 	"Practitioner": {
 		"source": {
-			"name": "Departement Zorg (VAZG) en AViQ"
+			"name": "Departement Zorg (VAZG), AViQ en RIZIV"
 		},
 		"action": {
 			"call": {
@@ -50,8 +50,8 @@
 		}
 	},
 	"PractitionerPage": {
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres en de soort zorgvoorziening}}, uit de open lijsten van Vlaanderen en Wallonië.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres en de soort zorgvoorziening}}, uit de open lijsten van Vlaanderen en Wallonië.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres en de soort zorgvoorziening}}, uit de open lijsten van Vlaanderen, Wallonië en het RIZIV.",
+		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres en de soort zorgvoorziening}}, uit de open lijsten van Vlaanderen, Wallonië en het RIZIV.",
 		"action": {
 			"callNotYetOpen": "Apercura biedt in België geen online afspraken. Neem contact op met de zorgvoorziening voor een afspraak of een vraag."
 		},
@@ -59,25 +59,27 @@
 			"cobrha": "CoBRHA-nummer",
 			"cobrhaNote": "Het nummer van de zorgvoorziening in CoBRHA, de federale databank van zorgverstrekkers, zoals het Vlaamse Departement Zorg het vermeldt.",
 			"spw": "Nummer bij de Waalse Overheidsdienst",
-			"spwNote": "Het nummer van het woonzorgcentrum bij de Waalse Overheidsdienst, zoals de lijst van voorzieningen voor ouderen van het AViQ het vermeldt."
+			"spwNote": "Het nummer van het woonzorgcentrum bij de Waalse Overheidsdienst, zoals de lijst van voorzieningen voor ouderen van het AViQ het vermeldt.",
+			"riziv": "RIZIV-nummer",
+			"rizivNote": "Het nummer van het wijkgezondheidscentrum bij het RIZIV, zoals de lijst van de medische huizen met forfaitaire betaling van het RIZIV het vermeldt."
 		}
 	},
 	"OpenSourcePage": {
 		"sections": {
 			"selfHost": {
 				"body": [
-					"Een installatie met alleen de gids bevat geen gezondheidsgegevens. Afspraken zijn gezondheidsgegevens: als u afspraken voor anderen beheert, moet u de regels voor gezondheidsgegevens volgen die in uw land gelden. De Vlaamse lijst van zorgvoorzieningen mag worden gebruikt onder de Modellicentie voor gratis hergebruik, met de bronvermelding “Bron: VAZG”; de lijst van het AViQ en de plaatsen van GeoNames onder CC BY 4.0, met bronvermelding."
+					"Een installatie met alleen de gids bevat geen gezondheidsgegevens. Afspraken zijn gezondheidsgegevens: als u afspraken voor anderen beheert, moet u de regels voor gezondheidsgegevens volgen die in uw land gelden. De Vlaamse lijst van zorgvoorzieningen mag worden gebruikt onder de Modellicentie voor gratis hergebruik, met de bronvermelding “Bron: VAZG”; de lijst van het AViQ en de plaatsen van GeoNames onder CC BY 4.0, met bronvermelding; de lijst van de medische huizen van het RIZIV kosteloos, mits bronvermelding."
 				]
 			}
 		},
-		"dataValue": "Departement Zorg onder de Modellicentie voor gratis hergebruik, AViQ en GeoNames onder CC BY 4.0; zie de gegevenspagina"
+		"dataValue": "Departement Zorg onder de Modellicentie voor gratis hergebruik, AViQ en GeoNames onder CC BY 4.0, RIZIV mits bronvermelding; zie de gegevenspagina"
 	},
 	"Listing": {
 		"facts": {
-			"sources": "Departement Zorg (VAZG), AViQ, GeoNames"
+			"sources": "Departement Zorg (VAZG), AViQ, RIZIV, GeoNames"
 		},
 		"hubMetaTitle": "{count, plural, one {{listing} in België: # zorgvoorziening · Apercura} other {{listing} in België: # zorgvoorzieningen · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# zorgvoorziening onder “{occupation}” in België, per provincie: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres}}, uit de open lijsten van de gewesten.} other {# zorgvoorzieningen onder “{occupation}” in België, per provincie: {fees, select, sector {{phone, select, yes {de adressen, telefoonnummers en tarieven} other {de adressen en tarieven}}} other {de adressen}}, uit de open lijsten van de gewesten.}}",
+		"hubMetaDescription": "{count, plural, one {# zorgvoorziening onder “{occupation}” in België, per provincie: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres}}, uit de open lijsten van de gewesten en het RIZIV.} other {# zorgvoorzieningen onder “{occupation}” in België, per provincie: {fees, select, sector {{phone, select, yes {de adressen, telefoonnummers en tarieven} other {de adressen en tarieven}}} other {de adressen}}, uit de open lijsten van de gewesten en het RIZIV.}}",
 		"hubTitle": "{listing} in België",
 		"hubLead": "{count, plural, one {De open lijsten vermelden # zorgvoorziening van deze soort in België.} other {De open lijsten vermelden # zorgvoorzieningen van deze soort in België.}}",
 		"departmentsHeading": "{listing} per provincie",
@@ -86,7 +88,7 @@
 		"placeIn": "{kind, select, department {{code, select, 04000 {in het Brussels Hoofdstedelijk Gewest} other {in de provincie {name}}}} other {in {name}}}",
 		"metaTitle": "{count, plural, one {{listing} {place}: # zorgvoorziening · Apercura} other {{listing} {place}: # zorgvoorzieningen · Apercura}}",
 		"metaTitlePage": "{listing} {place}, pagina {page} · Apercura",
-		"metaDescription": "{count, plural, one {# zorgvoorziening onder “{occupation}” {place}: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres}}, uit de open lijsten van de gewesten.} other {# zorgvoorzieningen onder “{occupation}” {place}: {fees, select, sector {{phone, select, yes {de adressen, telefoonnummers en tarieven} other {de adressen en tarieven}}} other {de adressen}}, uit de open lijsten van de gewesten.}}",
+		"metaDescription": "{count, plural, one {# zorgvoorziening onder “{occupation}” {place}: {fees, select, sector {{phone, select, yes {het adres, de telefoon en de tarieven} other {het adres en de tarieven}}} other {het adres}}, uit de open lijsten van de gewesten en het RIZIV.} other {# zorgvoorzieningen onder “{occupation}” {place}: {fees, select, sector {{phone, select, yes {de adressen, telefoonnummers en tarieven} other {de adressen en tarieven}}} other {de adressen}}, uit de open lijsten van de gewesten en het RIZIV.}}",
 		"title": "{listing} {place}",
 		"lead": "{count, plural, one {De open lijsten vermelden # zorgvoorziening van deze soort {place}.} other {De open lijsten vermelden # zorgvoorzieningen van deze soort {place}.}}",
 		"communesHeading": "{listing}: gemeenten {place}",
@@ -98,10 +100,10 @@
 		"authoritiesHeading": "{listing}: gemeenten {place}"
 	},
 	"Directory": {
-		"metaDescription": "De provincies en gemeenten van België met hun ziekenhuizen, woonzorgcentra en zorgdiensten, uit de open lijsten van de gewesten.",
+		"metaDescription": "De provincies en gemeenten van België met hun ziekenhuizen, woonzorgcentra en zorgdiensten, uit de open lijsten van de gewesten en het RIZIV.",
 		"lead": "{count, plural, one {# zorgvoorziening per provincie en gemeente.} other {# zorgvoorzieningen per provincie en gemeente.}}",
 		"placeMetaTitle": "Ziekenhuizen en woonzorgcentra {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# zorgvoorziening {place}, per soort, uit de open lijsten van de gewesten.} other {# zorgvoorzieningen {place}, per soort, uit de open lijsten van de gewesten.}}",
+		"placeMetaDescription": "{count, plural, one {# zorgvoorziening {place}, per soort, uit de open lijsten van de gewesten en het RIZIV.} other {# zorgvoorzieningen {place}, per soort, uit de open lijsten van de gewesten en het RIZIV.}}",
 		"placeTitle": "Zorg {place}",
 		"placeLead": "{count, plural, one {# zorgvoorziening {place}.} other {# zorgvoorzieningen {place}.}}",
 		"communesHeading": "Gemeenten {place}",
@@ -110,7 +112,7 @@
 		"authoritiesHeading": "Gemeenten {place}"
 	},
 	"Establishment": {
-		"source": "Departement Zorg (VAZG), AViQ"
+		"source": "Departement Zorg (VAZG), AViQ, RIZIV"
 	},
 	"OgImage": {
 		"titles": {
@@ -146,17 +148,18 @@
 		},
 		"identifiers": {
 			"BE-VAZG": "CoBRHA-nummer (Vlaanderen)",
-			"BE-AVIQ": "Nummer bij de Waalse Overheidsdienst (Wallonië)"
+			"BE-AVIQ": "Nummer bij de Waalse Overheidsdienst (Wallonië)",
+			"BE-RIZIV": "RIZIV-nummer (wijkgezondheidscentrum)"
 		}
 	},
 	"ProPage": {
-		"lead": "Apercura publiceert een feitelijke pagina voor elke zorgvoorziening uit de open lijsten van Vlaanderen en Wallonië: ziekenhuizen, woonzorgcentra, psychiatrische verzorgingstehuizen, centra voor geestelijke gezondheidszorg en diensten voor thuisverpleging. Vind uw pagina, claim ze gratis en vul ze aan.",
+		"lead": "Apercura publiceert een feitelijke pagina voor elke zorgvoorziening uit de open lijsten van Vlaanderen, Wallonië en het RIZIV: ziekenhuizen, woonzorgcentra, psychiatrische verzorgingstehuizen, centra voor geestelijke gezondheidszorg, diensten voor thuisverpleging en wijkgezondheidscentra. Vind uw pagina, claim ze gratis en vul ze aan.",
 		"search": {
 			"field": "Naam van de zorgvoorziening"
 		},
 		"steps": {
 			"find": {
-				"description": "Zoek op de naam, of open de pagina en kies “Claim deze pagina”. Het formulier accepteert ook het einde van het adres van de pagina (bijvoorbeeld v99910). De pagina is al ingevuld met de open data van de gewesten."
+				"description": "Zoek op de naam, of open de pagina en kies “Claim deze pagina”. Het formulier accepteert ook het einde van het adres van de pagina (bijvoorbeeld v99910). De pagina is al ingevuld met de open data van de gewesten en het RIZIV."
 			},
 			"verify": {
 				"description": "Maak een account aan met uw e-mailadres en een tweede factor, en stuur één document: een uittreksel uit de Kruispuntbank van Ondernemingen, het erkenningsbesluit van de voorziening, of een machtiging op het briefpapier van de organisatie. Een medewerker van ons team beoordeelt het, meestal binnen 48 uur. Geen document bij de hand? Neem contact met ons op via de pagina van de zorgvoorziening."
@@ -169,13 +172,13 @@
 	"Onboarding": {
 		"steps": {
 			"check": {
-				"registryNote": "Klopt er iets niet? De blijvende verbetering gebeurt bij de bron: het Departement Zorg voor een Vlaamse voorziening, het AViQ voor een Waals woonzorgcentrum; de pagina volgt bij de volgende import. In de pagina-editor kunt u een adres verbergen of toevoegen."
+				"registryNote": "Klopt er iets niet? De blijvende verbetering gebeurt bij de bron: het Departement Zorg voor een Vlaamse voorziening, het AViQ voor een Waals woonzorgcentrum, het RIZIV voor een wijkgezondheidscentrum; de pagina volgt bij de volgende import. In de pagina-editor kunt u een adres verbergen of toevoegen."
 			}
 		}
 	},
 	"Editor": {
 		"sites": {
-			"registryNote": "Klopt een adres uit de lijst niet? De verbetering gebeurt bij de bron: het Departement Zorg voor een Vlaamse voorziening, het AViQ voor een Waals woonzorgcentrum; de pagina volgt bij de volgende import."
+			"registryNote": "Klopt een adres uit de lijst niet? De verbetering gebeurt bij de bron: het Departement Zorg voor een Vlaamse voorziening, het AViQ voor een Waals woonzorgcentrum, het RIZIV voor een wijkgezondheidscentrum; de pagina volgt bij de volgende import."
 		},
 		"issues": {
 			"postcode": "Een Belgische postcode bestaat uit 4 cijfers (bijvoorbeeld 9000)."
@@ -184,7 +187,7 @@
 	"Gdpr": {
 		"rppsHint": "Het einde van het adres van de pagina, bijvoorbeeld wzc-voorbeeldhof-v99910, of het volledige adres.",
 		"report": {
-			"doneBody": "We controleren haar. Gegevens uit de open lijsten worden bij de bron verbeterd, bij het Departement Zorg of het AViQ; we laten het u weten als u een adres hebt achtergelaten."
+			"doneBody": "We controleren haar. Gegevens uit de open lijsten worden bij de bron verbeterd, bij het Departement Zorg, het AViQ of het RIZIV; we laten het u weten als u een adres hebt achtergelaten."
 		}
 	},
 	"taxonomy": {
@@ -194,7 +197,8 @@
 			"woonzorgcentra": "Woonzorgcentrum",
 			"psychiatrische-verzorgingstehuizen": "Psychiatrisch verzorgingstehuis",
 			"geestelijke-gezondheidszorg": "Centrum voor geestelijke gezondheidszorg",
-			"thuisverpleging": "Dienst voor thuisverpleging"
+			"thuisverpleging": "Dienst voor thuisverpleging",
+			"wijkgezondheidscentra": "Wijkgezondheidscentrum"
 		},
 		"listing": {
 			"ziekenhuizen": "Ziekenhuizen",
@@ -202,19 +206,20 @@
 			"woonzorgcentra": "Woonzorgcentra",
 			"psychiatrische-verzorgingstehuizen": "Psychiatrische verzorgingstehuizen",
 			"geestelijke-gezondheidszorg": "Centra voor geestelijke gezondheidszorg",
-			"thuisverpleging": "Diensten voor thuisverpleging"
+			"thuisverpleging": "Diensten voor thuisverpleging",
+			"wijkgezondheidscentra": "Wijkgezondheidscentra"
 		}
 	},
 	"AboutPage": {
 		"metaTitle": "Over · Apercura",
-		"metaDescription": "Apercura publiceert een gratis, feitelijke pagina voor elke zorgvoorziening uit de open lijsten van Vlaanderen en Wallonië: ziekenhuizen, woonzorgcentra en zorgdiensten.",
+		"metaDescription": "Apercura publiceert een gratis, feitelijke pagina voor elke zorgvoorziening uit de open lijsten van Vlaanderen, Wallonië en het RIZIV: ziekenhuizen, woonzorgcentra en zorgdiensten.",
 		"title": "Over Apercura",
 		"lead": "Een open gids van de zorg in België: de ziekenhuizen, woonzorgcentra en zorgdiensten uit de open lijsten van de gewesten.",
 		"sections": {
 			"what": {
 				"heading": "Wat Apercura doet",
 				"body": [
-					"Apercura publiceert een pagina voor elke zorgvoorziening uit de lijst die het Vlaamse Departement Zorg erkent (algemene en psychiatrische ziekenhuizen per campus, woonzorgcentra, psychiatrische verzorgingstehuizen, centra voor geestelijke gezondheidszorg en diensten voor thuisverpleging), en voor elk Waals woonzorgcentrum uit de lijst van het AViQ. Er is één pagina per zorgvoorziening, nooit per zorgverlener. Nog niet gedekt: de ziekenhuizen in Brussel en Wallonië en de apotheken, omdat er geen open lijst van bestaat. Zorgverleners staan alleen in de gids als ze zich zelf aanmelden en een pagina claimen.",
+					"Apercura publiceert een pagina voor elke zorgvoorziening uit de lijst die het Vlaamse Departement Zorg erkent (algemene en psychiatrische ziekenhuizen per campus, woonzorgcentra, psychiatrische verzorgingstehuizen, centra voor geestelijke gezondheidszorg en diensten voor thuisverpleging), voor elk Waals woonzorgcentrum uit de lijst van het AViQ, en voor elk wijkgezondheidscentrum (medisch huis met forfaitaire betaling) uit de lijst van het RIZIV. Er is één pagina per zorgvoorziening, nooit per zorgverlener. Nog niet gedekt: de ziekenhuizen in Brussel en Wallonië en de apotheken, omdat er geen open lijst van bestaat. Zorgverleners staan alleen in de gids als ze zich zelf aanmelden en een pagina claimen.",
 					"Patiënten vinden alle zorgvoorzieningen, niet alleen die welke een platform betalen. Zorgvoorzieningen kunnen hun pagina gratis claimen, controleren en aanvullen. Apercura biedt in België geen online afspraken."
 				]
 			},
@@ -231,13 +236,13 @@
 			"how": {
 				"heading": "Waar de pagina’s vandaan komen",
 				"body": [
-					"De pagina’s worden elke maand opgebouwd uit de lijst van zorgvoorzieningen die het Departement Zorg erkent, gepubliceerd door Digitaal Vlaanderen onder de Modellicentie voor gratis hergebruik (Bron: VAZG), en uit de lijst van voorzieningen voor ouderen van het AViQ, gepubliceerd door de Waalse Overheidsdienst (CC BY 4.0). Provincies, gemeenten en postcodes komen van GeoNames (CC BY 4.0). De gegevenspagina noemt elke bron met licentie en datum, en wat nog niet gedekt is."
+					"De pagina’s worden elke maand opgebouwd uit de lijst van zorgvoorzieningen die het Departement Zorg erkent, gepubliceerd door Digitaal Vlaanderen onder de Modellicentie voor gratis hergebruik (Bron: VAZG), en uit de lijst van voorzieningen voor ouderen van het AViQ, gepubliceerd door de Waalse Overheidsdienst (CC BY 4.0), en uit de lijst van de medische huizen met forfaitaire betaling van het RIZIV (vrij van rechten, mits bronvermelding). Provincies, gemeenten en postcodes komen van GeoNames (CC BY 4.0). De gegevenspagina noemt elke bron met licentie en datum, en wat nog niet gedekt is."
 				]
 			},
 			"who": {
 				"heading": "Wie Apercura beheert",
 				"body": [
-					"Apercura is een project in het algemeen belang. Het is geen overheidsdienst en heeft geen band met het Departement Zorg, het AViQ, de gewesten of de federale overheid."
+					"Apercura is een project in het algemeen belang. Het is geen overheidsdienst en heeft geen band met het Departement Zorg, het AViQ, het RIZIV, de gewesten of de federale overheid."
 				]
 			}
 		},
@@ -266,7 +271,7 @@
 			"service": {
 				"heading": "De dienst",
 				"body": [
-					"Een gratis gids van de zorgvoorzieningen in België, op basis van de open lijsten die de gewesten publiceren: de Vlaamse ziekenhuizen, psychiatrische ziekenhuizen, woonzorgcentra, psychiatrische verzorgingstehuizen, centra voor geestelijke gezondheidszorg en diensten voor thuisverpleging die het Departement Zorg erkent, en de Waalse woonzorgcentra (maisons de repos) uit de lijst van het AViQ. De gids bevat geen reclame en geeft elke zorgvoorziening ruimte om haar eigen pagina aan te vullen. De pagina’s gaan over zorgvoorzieningen, nooit over de zorgverleners die er werken. Via Apercura worden geen afspraken gemaakt en geen geneesmiddelen verkocht."
+					"Een gratis gids van de zorgvoorzieningen in België, op basis van de open lijsten die de gewesten publiceren: de Vlaamse ziekenhuizen, psychiatrische ziekenhuizen, woonzorgcentra, psychiatrische verzorgingstehuizen, centra voor geestelijke gezondheidszorg en diensten voor thuisverpleging die het Departement Zorg erkent, de Waalse woonzorgcentra (maisons de repos) uit de lijst van het AViQ, en de wijkgezondheidscentra (maisons médicales) uit de lijst van het RIZIV. De gids bevat geen reclame en geeft elke zorgvoorziening ruimte om haar eigen pagina aan te vullen. De pagina’s gaan over zorgvoorzieningen, nooit over de zorgverleners die er werken. Via Apercura worden geen afspraken gemaakt en geen geneesmiddelen verkocht."
 				]
 			},
 			"marketing": {
@@ -284,13 +289,13 @@
 			"liability": {
 				"heading": "Inhoud van de pagina’s",
 				"body": [
-					"De gids is opgebouwd uit openbare lijsten (de zorgvoorzieningen die het Vlaamse Departement Zorg erkent, de Waalse voorzieningen voor ouderen die het AViQ publiceert), geplaatst in de Belgische gemeenten zoals GeoNames ze geeft. Hij kan onvolledig of verouderd zijn: controleer de informatie bij de zorgvoorziening voor u erheen gaat. Elke pagina vermeldt hoe u een fout meldt."
+					"De gids is opgebouwd uit openbare lijsten (de zorgvoorzieningen die het Vlaamse Departement Zorg erkent, de Waalse voorzieningen voor ouderen die het AViQ publiceert, de medische huizen met forfaitaire betaling die het RIZIV vermeldt), geplaatst in de Belgische gemeenten zoals GeoNames ze geeft. Hij kan onvolledig of verouderd zijn: controleer de informatie bij de zorgvoorziening voor u erheen gaat. Elke pagina vermeldt hoe u een fout meldt."
 				]
 			},
 			"ip": {
 				"heading": "Code en gegevens",
 				"body": [
-					"De broncode van Apercura is gepubliceerd onder de licentie AGPL-3.0. De Vlaamse lijst van zorgvoorzieningen wordt hergebruikt onder de Modellicentie voor gratis hergebruik met de bronvermelding die de uitgever vraagt (“Bron: VAZG”), de lijst van het AViQ en de plaatsen van GeoNames onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0). De gegevenspagina noemt elke bron met haar bronvermelding."
+					"De broncode van Apercura is gepubliceerd onder de licentie AGPL-3.0. De Vlaamse lijst van zorgvoorzieningen wordt hergebruikt onder de Modellicentie voor gratis hergebruik met de bronvermelding die de uitgever vraagt (“Bron: VAZG”), de lijst van het AViQ en de plaatsen van GeoNames onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0), de lijst van de medische huizen van het RIZIV kosteloos en mits bronvermelding, zoals het RIZIV zijn informatie ter beschikking stelt. De gegevenspagina noemt elke bron met haar bronvermelding."
 				]
 			},
 			"review": {
@@ -327,7 +332,7 @@
 			"directory": {
 				"heading": "Gids: gegevens over zorgvoorzieningen",
 				"body": [
-					"Gegevens: voor een vestiging uit de Vlaamse lijst haar naam en die van haar voorziening, haar adres, haar soort, haar punt op de kaart en het nummer van haar voorziening in CoBRHA, de federale databank van zorgverstrekkers, zoals het Departement Zorg ze publiceert; voor een woonzorgcentrum uit de Waalse lijst zijn naam, adres, punt, vaste telefoonnummer en nummer bij de Waalse Overheidsdienst, zoals het AViQ ze publiceert. Een voorziening die haar pagina claimt, kan een voorstelling, talen, een foto en openingsuren toevoegen.",
+					"Gegevens: voor een vestiging uit de Vlaamse lijst haar naam en die van haar voorziening, haar adres, haar soort, haar punt op de kaart en het nummer van haar voorziening in CoBRHA, de federale databank van zorgverstrekkers, zoals het Departement Zorg ze publiceert; voor een woonzorgcentrum uit de Waalse lijst zijn naam, adres, punt, vaste telefoonnummer en nummer bij de Waalse Overheidsdienst, zoals het AViQ ze publiceert; voor een wijkgezondheidscentrum zijn naam, adres en RIZIV-nummer (dat van het centrum, nooit dat van een zorgverlener), zoals het RIZIV ze publiceert. Een voorziening die haar pagina claimt, kan een voorstelling, talen, een foto en openingsuren toevoegen.",
 					"Nooit gelezen of bewaard: de namen van de directeurs van de Waalse woonzorgcentra en van de vertegenwoordigers van hun inrichtende machten, de namen en ondernemingsnummers van die inrichtende machten, e-mailadressen en faxnummers; een gsm-nummer wordt nooit bewaard. De Vlaamse lijst publiceert geen naam van een persoon, geen telefoonnummer en geen e-mailadres.",
 					"Nummer: een pagina eindigt op het CoBRHA-nummer van haar voorziening (met een sleutel van de vestiging als de voorziening er meerdere heeft) of op het nummer van haar woonzorgcentrum bij de Waalse Overheidsdienst; nooit op het nummer van een persoon.",
 					"Doel: het publiek laten vinden welke zorgvoorziening er is, waar en wat ze is. Rechtsgrond: gerechtvaardigd belang (AVG, artikel 6, lid 1, f), hieronder afgewogen.",
@@ -345,7 +350,7 @@
 			"sources": {
 				"heading": "Bronnen",
 				"body": [
-					"De Vlaamse zorgvoorzieningen komen uit de lijst van zorgvoorzieningen die het Departement Zorg erkent, gepubliceerd door Digitaal Vlaanderen onder de Modellicentie voor gratis hergebruik; de Waalse woonzorgcentra uit de lijst van voorzieningen voor ouderen van het AViQ, gepubliceerd door de Waalse Overheidsdienst op het Géoportail de la Wallonie onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0); provincies, gemeenten, deelgemeenten en postcodes van GeoNames, onder CC BY 4.0. Elke bron wordt vermeld:"
+					"De Vlaamse zorgvoorzieningen komen uit de lijst van zorgvoorzieningen die het Departement Zorg erkent, gepubliceerd door Digitaal Vlaanderen onder de Modellicentie voor gratis hergebruik; de Waalse woonzorgcentra uit de lijst van voorzieningen voor ouderen van het AViQ, gepubliceerd door de Waalse Overheidsdienst op het Géoportail de la Wallonie onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0); de wijkgezondheidscentra uit de lijst van de medische huizen met forfaitaire betaling van het RIZIV, op de website van het RIZIV, vrij van rechten mits bronvermelding; provincies, gemeenten, deelgemeenten en postcodes van GeoNames, onder CC BY 4.0. Elke bron wordt vermeld:"
 				]
 			},
 			"balancing": {
@@ -449,7 +454,7 @@
 			"service": {
 				"heading": "De dienst",
 				"body": [
-					"Apercura vermeldt gratis de zorgvoorzieningen uit de open lijsten van de Belgische gewesten: de Vlaamse ziekenhuizen, psychiatrische ziekenhuizen, woonzorgcentra, psychiatrische verzorgingstehuizen, centra voor geestelijke gezondheidszorg en diensten voor thuisverpleging die het Departement Zorg erkent, en de Waalse woonzorgcentra uit de lijst van het AViQ. De gids vermeldt zorgvoorzieningen, niet de zorgverleners die er werken. Het is alleen een gids: via Apercura worden geen afspraken gemaakt en geen geneesmiddelen verkocht. Hij wordt beheerd door de dienstverlener die in de juridische informatie wordt genoemd.",
+					"Apercura vermeldt gratis de zorgvoorzieningen uit de open lijsten van de Belgische gewesten: de Vlaamse ziekenhuizen, psychiatrische ziekenhuizen, woonzorgcentra, psychiatrische verzorgingstehuizen, centra voor geestelijke gezondheidszorg en diensten voor thuisverpleging die het Departement Zorg erkent, de Waalse woonzorgcentra uit de lijst van het AViQ, en de wijkgezondheidscentra uit de lijst van het RIZIV. De gids vermeldt zorgvoorzieningen, niet de zorgverleners die er werken. Het is alleen een gids: via Apercura worden geen afspraken gemaakt en geen geneesmiddelen verkocht. Hij wordt beheerd door de dienstverlener die in de juridische informatie wordt genoemd.",
 					"Voor het gebruik van de gids is geen account nodig. Wie de site gebruikt, aanvaardt deze voorwaarden."
 				]
 			},
@@ -488,7 +493,7 @@
 			"ip": {
 				"heading": "Code en gegevens",
 				"body": [
-					"De broncode is gepubliceerd onder de licentie AGPL-3.0. De Vlaamse lijst van zorgvoorzieningen mag worden hergebruikt onder de Modellicentie voor gratis hergebruik met de bronvermelding “Bron: VAZG”, de lijst van het AViQ en de plaatsen van GeoNames onder CC BY 4.0 met hun bronvermelding."
+					"De broncode is gepubliceerd onder de licentie AGPL-3.0. De Vlaamse lijst van zorgvoorzieningen mag worden hergebruikt onder de Modellicentie voor gratis hergebruik met de bronvermelding “Bron: VAZG”, de lijst van het AViQ en de plaatsen van GeoNames onder CC BY 4.0 met hun bronvermelding, de lijst van de medische huizen van het RIZIV kosteloos mits bronvermelding."
 				]
 			},
 			"law": {
@@ -552,12 +557,12 @@
 	},
 	"DataBe": {
 		"metaTitle": "Gegevens en bronnen (België) · Apercura",
-		"metaDescription": "Waar de Belgische pagina’s van Apercura vandaan komen (het Vlaamse Departement Zorg, het Waalse AViQ, GeoNames), onder welke licentie, wat nog niet gedekt is, en hoe u een pagina verbetert of laat verwijderen.",
+		"metaDescription": "Waar de Belgische pagina’s van Apercura vandaan komen (het Vlaamse Departement Zorg, het Waalse AViQ, het RIZIV, GeoNames), onder welke licentie, wat nog niet gedekt is, en hoe u een pagina verbetert of laat verwijderen.",
 		"title": "Gegevens en bronnen",
 		"lead": "Elke Belgische pagina is opgebouwd uit een openbare lijst. Hier leest u waar de gegevens vandaan komen, onder welke licentie en bronvermelding, wat bewaard wordt en waarom, wat nog niet gedekt is, wanneer ze zijn bijgewerkt en hoe u een pagina verbetert of laat verwijderen.",
 		"status": {
 			"heading": "Laatste bijwerking",
-			"body": "Het Vlaamse Departement Zorg werkt zijn lijst van erkende zorgvoorzieningen elke maand bij. De Waalse lijst van voorzieningen voor ouderen wordt door de Waalse Overheidsdienst opnieuw gepubliceerd zonder aangekondigd schema: de datum van haar gegevens staat hieronder. De gids leest beide elke maand, en een pagina verandert alleen wanneer haar gegevens bij de bron veranderen.",
+			"body": "Het Vlaamse Departement Zorg werkt zijn lijst van erkende zorgvoorzieningen elke maand bij. De Waalse lijst van voorzieningen voor ouderen wordt door de Waalse Overheidsdienst opnieuw gepubliceerd zonder aangekondigd schema: de datum van haar gegevens staat hieronder. Het RIZIV werkt zijn lijst van de medische huizen met forfaitaire betaling bij zonder aangekondigd schema. De gids leest ze alle drie elke maand, en een pagina verandert alleen wanneer haar gegevens bij de bron veranderen.",
 			"importedAt": "Laatste import",
 			"checkedAt": "Bronnen laatst gecontroleerd",
 			"walloniaDate": "Datum van de Waalse lijst (AViQ)",
@@ -566,7 +571,7 @@
 		},
 		"sources": {
 			"heading": "Bronnen",
-			"body": "Vlaanderen publiceert zijn lijst van zorgvoorzieningen die het Departement Zorg erkent onder de Modellicentie voor gratis hergebruik, met de bronvermelding “Bron: VAZG”; de lijst van Waalse voorzieningen voor ouderen van het AViQ wordt door de Waalse Overheidsdienst gepubliceerd onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0); GeoNames publiceert zijn plaatsen onder CC BY 4.0. Elke bronvermelding hieronder staat er woord voor woord.",
+			"body": "Vlaanderen publiceert zijn lijst van zorgvoorzieningen die het Departement Zorg erkent onder de Modellicentie voor gratis hergebruik, met de bronvermelding “Bron: VAZG”; de lijst van Waalse voorzieningen voor ouderen van het AViQ wordt door de Waalse Overheidsdienst gepubliceerd onder Creative Commons Naamsvermelding 4.0 (CC BY 4.0); het RIZIV publiceert zijn lijst van de medische huizen met forfaitaire betaling op zijn website, waarvan de informatie volgens zijn disclaimer “vrij van rechten” is en “kosteloos maar mits bronvermelding” mag worden gebruikt; GeoNames publiceert zijn plaatsen onder CC BY 4.0. Elke bronvermelding hieronder staat er woord voor woord.",
 			"caption": "Gegevensbronnen van de Belgische gids",
 			"columns": {
 				"source": "Bron",
@@ -582,6 +587,10 @@
 				"be-aviq-aines": {
 					"use": "De Waalse woonzorgcentra (maisons de repos): namen, adressen, punten, vaste telefoonnummers en nummers bij de Waalse Overheidsdienst (nooit de namen van directeurs of vertegenwoordigers)",
 					"frequency": "Wanneer de Waalse Overheidsdienst ze opnieuw publiceert, zonder aangekondigd schema (de datum van haar gegevens staat onder “Laatste bijwerking”); elke maand gelezen"
+				},
+				"be-inami-mm": {
+					"use": "De wijkgezondheidscentra (medische huizen, maisons médicales) met forfaitaire betaling van de drie gewesten: namen, adressen en RIZIV-nummers; een centrum dat een gewestelijke lijst al geeft (dezelfde naam en hetzelfde adres) wordt op die pagina vermeld",
+					"frequency": "Wanneer het RIZIV zijn lijst bijwerkt, zonder aangekondigd schema; elke maand gelezen"
 				},
 				"be-geonames": {
 					"use": "Provincies, gemeenten (met hun NIS-code van Statbel), hun deelgemeenten en postcodes, die elke vestiging in haar gemeente plaatsen",
@@ -600,6 +609,7 @@
 			},
 			"freeReuse": "Modellicentie gratis hergebruik",
 			"ccBy": "CC BY 4.0",
+			"inami": "RIZIV: vrij van rechten, mits bronvermelding",
 			"odbl": "ODbL"
 		},
 		"licence": {
@@ -609,20 +619,22 @@
 			],
 			"list": [
 				"De lijst van voorzieningen voor ouderen van het AViQ wordt hergebruikt onder CC BY 4.0, met haar bronvermelding; de plaatsen van GeoNames ook.",
+				"De lijst van de medische huizen van het RIZIV wordt hergebruikt zoals de disclaimer van het RIZIV het toestaat: “Tenzij anders wordt aangegeven is de informatie die u op de RIZIV-site vindt, vrij van rechten. De informatie mag kosteloos maar mits bronvermelding worden aangewend.” Elke pagina van een wijkgezondheidscentrum vermeldt het RIZIV als bron.",
 				"Persoonsgegevens: geen licentie is een rechtsgrond om persoonsgegevens te verwerken. De gids vermeldt zorgvoorzieningen, nooit personen: de directeurs en vertegenwoordigers uit de Waalse lijst worden nooit gelezen.",
 				"De pagina’s tonen de gegevens van de lijsten zonder ze te vervormen, en gebruiken de naam van een uitgever nooit om Apercura aan te bevelen."
 			],
 			"changesHeading": "Wat bewaard wordt, en waarom",
-			"changes": "De Vlaamse lijst bevat één punt per vestiging en soort zorg. De gids bewaart één pagina per vestiging van de soorten die hij vermeldt (de campus van een algemeen of psychiatrisch ziekenhuis, een woonzorgcentrum, een psychiatrisch verzorgingstehuis, de vestiging van een centrum voor geestelijke gezondheidszorg, een dienst voor thuisverpleging), genoemd naar haar voorziening als haar eigen naam alleen haar soort zegt; hij laat de diensten van een ziekenhuis weg (spoed, materniteit, scanners), die kenmerken van zijn campussen zijn, en ook de centra voor kortverblijf, dagverzorgingscentra, lokale dienstencentra, assistentiewoningen en de gezinszorg. De Waalse lijst bevat woonzorgcentra, serviceflats en dagcentra: de gids bewaart de woonzorgcentra (maisons de repos) en leest nooit de namen van hun directeurs, vertegenwoordigers of inrichtende machten, hun e-mailadressen of hun gsm-nummers. Elke vestiging staat op het punt dat haar lijst geeft, in de gemeente die de plaatsen en postcodes van GeoNames aanwijzen.",
+			"changes": "De Vlaamse lijst bevat één punt per vestiging en soort zorg. De gids bewaart één pagina per vestiging van de soorten die hij vermeldt (de campus van een algemeen of psychiatrisch ziekenhuis, een woonzorgcentrum, een psychiatrisch verzorgingstehuis, de vestiging van een centrum voor geestelijke gezondheidszorg, een dienst voor thuisverpleging), genoemd naar haar voorziening als haar eigen naam alleen haar soort zegt; hij laat de diensten van een ziekenhuis weg (spoed, materniteit, scanners), die kenmerken van zijn campussen zijn, en ook de centra voor kortverblijf, dagverzorgingscentra, lokale dienstencentra, assistentiewoningen en de gezinszorg. De Waalse lijst bevat woonzorgcentra, serviceflats en dagcentra: de gids bewaart de woonzorgcentra (maisons de repos) en leest nooit de namen van hun directeurs, vertegenwoordigers of inrichtende machten, hun e-mailadressen of hun gsm-nummers. De lijst van het RIZIV bevat één regel per wijkgezondheidscentrum: de gids bewaart de centra waarvan het forfait huisartsgeneeskunde dekt, en laat een centrum weg dat in zijn naam een arts noemt (geen zorgverlener staat in de gids zonder zich aan te melden); een centrum dat een gewestelijke lijst al geeft, met dezelfde naam en hetzelfde adres, krijgt geen tweede pagina, en een twijfelgeval geen enkele. Elke vestiging staat op het punt dat haar lijst geeft (een wijkgezondheidscentrum, waarvoor de lijst geen punt geeft, in het centrum van zijn gemeente), in de gemeente die de plaatsen en postcodes van GeoNames aanwijzen.",
 			"freeReuseLink": "De Modellicentie voor gratis hergebruik (vlaanderen.be)",
 			"flandersLink": "De Vlaamse lijst van erkende zorgvoorzieningen (metadata.vlaanderen.be)",
-			"walloniaLink": "De Waalse voorzieningen voor ouderen (geoportail.wallonie.be)"
+			"walloniaLink": "De Waalse voorzieningen voor ouderen (geoportail.wallonie.be)",
+			"inamiLink": "De gebruiksvoorwaarden van het RIZIV (riziv.fgov.be)"
 		},
 		"coverage": {
 			"heading": "Gedekte zorgvoorzieningen",
 			"body": [
-				"Er wordt een pagina gemaakt voor elke zorgvoorziening van de soorten hieronder uit de twee gewestelijke lijsten: de Vlaamse voorzieningen die het Departement Zorg erkent (ook die welke het in Brussel erkent), en de Waalse woonzorgcentra uit de lijst van het AViQ.",
-				"Een zorgvoorziening staat op het punt dat haar lijst geeft; de enkele zonder punt staan in het centrum van hun gemeente."
+				"Er wordt een pagina gemaakt voor elke zorgvoorziening van de soorten hieronder uit de twee gewestelijke lijsten en de nationale lijst van het RIZIV: de Vlaamse voorzieningen die het Departement Zorg erkent (ook die welke het in Brussel erkent), de Waalse woonzorgcentra uit de lijst van het AViQ, en de wijkgezondheidscentra met forfaitaire betaling van de drie gewesten uit de lijst van het RIZIV.",
+				"Een zorgvoorziening staat op het punt dat haar lijst geeft; de enkele zonder punt, en de wijkgezondheidscentra, waarvoor de lijst van het RIZIV geen punt geeft, staan in het centrum van hun gemeente."
 			],
 			"kinds": {
 				"BE_HOSPITAL": "Algemene ziekenhuizen, één pagina per campus (Vlaanderen)",
@@ -630,7 +642,8 @@
 				"BE_CARE_HOME": "Woonzorgcentra (Vlaanderen) en maisons de repos (Wallonië)",
 				"BE_PSYCHIATRIC_CARE_HOME": "Psychiatrische verzorgingstehuizen (Vlaanderen)",
 				"BE_MENTAL_HEALTH_CENTRE": "Centra voor geestelijke gezondheidszorg, één pagina per vestiging (Vlaanderen)",
-				"BE_HOME_NURSING": "Diensten voor thuisverpleging (Vlaanderen)"
+				"BE_HOME_NURSING": "Diensten voor thuisverpleging (Vlaanderen)",
+				"BE_COMMUNITY_HEALTH_CENTRE": "Wijkgezondheidscentra met forfaitaire betaling (medische huizen), in het centrum van hun gemeente (drie gewesten)"
 			},
 			"kindsLabel": "Geïmporteerd",
 			"notCoveredHeading": "Nog niet gedekt",
@@ -650,7 +663,8 @@
 				"/be/zorglocatie/wzc-voorbeeldhof-v99910: een Vlaamse zorgvoorziening en het nummer van haar voorziening in CoBRHA (VAZG99910).",
 				"/be/zorglocatie/az-voorbeeld-campus-proefveld-v99901s0c3a30: een van de vestigingen van een Vlaamse voorziening, met haar CoBRHA-nummer en een sleutel van de vestiging die is afgeleid van haar soort en adres.",
 				"/be-fr/etablissement/residence-exemple-des-saules-w162063901: een Waals woonzorgcentrum en zijn nummer bij de Waalse Overheidsdienst (162063901).",
-				"Het nummer van een persoon (rijksregisternummer, RIZIV-nummer) wordt nooit gebruikt."
+				"/be-fr/etablissement/maison-medicale-exemple-du-midi-r89900101: een wijkgezondheidscentrum en zijn RIZIV-nummer (89900101), het nummer van het centrum zelf.",
+				"Het nummer van een persoon (rijksregisternummer, het RIZIV-nummer van een zorgverlener) wordt nooit gebruikt."
 			]
 		},
 		"correct": {
@@ -661,7 +675,8 @@
 			],
 			"list": [
 				"Een Vlaamse zorgvoorziening meldt een wijziging van naam, adres of erkenning aan het Departement Zorg, dat zijn lijst bijwerkt.",
-				"Een Waals woonzorgcentrum meldt een wijziging aan het AViQ, dat zijn lijst van voorzieningen voor ouderen bijwerkt."
+				"Een Waals woonzorgcentrum meldt een wijziging aan het AViQ, dat zijn lijst van voorzieningen voor ouderen bijwerkt.",
+				"Een wijkgezondheidscentrum meldt een wijziging van naam of adres aan het RIZIV, dat zijn lijst van de medische huizen bijwerkt."
 			],
 			"formTitle": "Een fout melden",
 			"formBody": "Geef het adres van de pagina en wat er niet klopt."

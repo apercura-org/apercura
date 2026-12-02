@@ -31,10 +31,11 @@ import {
  * privacy page. The privacy notice follows the GDPR with the Act of 30 July 2018 and names the Data
  * Protection Authority, whose decision 149/2023 is why practitioners are never listed unless they
  * sign up. The data page says what is kept from Flanders' care facilities (Modellicentie voor
- * gratis hergebruik, "Bron: VAZG") and Wallonia's establishments for older people (CC BY 4.0), the
- * date the Walloon list's records are of (its extraction date, which its publisher does not
- * schedule), and says plainly what is not covered yet: Brussels' and Wallonia's hospitals and the
- * pharmacies.
+ * gratis hergebruik, "Bron: VAZG"), Wallonia's establishments for older people (CC BY 4.0) and
+ * INAMI's list of the maisons médicales paid by the forfait (INAMI's information is "libres de
+ * droit … moyennant mention de la source", its disclaimer, quoted there), the date the Walloon
+ * list's records are of (its extraction date, which its publisher does not schedule), and says
+ * plainly what is not covered yet: Brussels' and Wallonia's hospitals and the pharmacies.
  * Every text is a draft for the owner's and a Belgian lawyer's review.
  */
 
@@ -57,24 +58,38 @@ const ACCESSIBILITY_AUTHORITY: Readonly<Record<"nl" | "fr", string>> = {
 
 const FLANDERS = belgium.registries.find((source) => source.id === "be-vazg-zorg");
 const WALLONIA = belgium.registries.find((source) => source.id === "be-aviq-aines");
+const INAMI = belgium.registries.find((source) => source.id === "be-inami-mm");
 
 /** The licence of each Belgian source, as the data page names it. */
-const LICENCE_OF: Readonly<Record<string, "freeReuse" | "ccBy">> = {
+const LICENCE_OF: Readonly<Record<string, "freeReuse" | "ccBy" | "inami">> = {
 	"be-vazg-zorg": "freeReuse",
 	"be-aviq-aines": "ccBy",
+	"be-inami-mm": "inami",
 	"be-geonames": "ccBy",
 	geonames: "ccBy",
 };
 
-/** Where each licence's text is. */
-const LICENCE_HREF: Readonly<Record<"freeReuse" | "ccBy", string>> = {
+/** Where each licence's text is: INAMI's, its disclaimer, in the page's language. */
+const LICENCE_HREF: Readonly<Record<"freeReuse" | "ccBy" | "inami", string>> = {
 	freeReuse:
 		FLANDERS?.licenceUrl ??
 		"https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik",
 	ccBy: WALLONIA?.licenceUrl ?? "https://creativecommons.org/licenses/by/4.0/",
+	inami: INAMI?.licenceUrl ?? "https://www.inami.fgov.be/fr/disclaimer",
 };
 
-/** The lists published in one language only, whose name stays in it on both pages. */
+/** INAMI's disclaimer in Dutch, for the Dutch pages. */
+const INAMI_DISCLAIMER_NL = "https://www.riziv.fgov.be/nl/disclaimer";
+
+/** Where a licence's text is, in the page's language where its publisher gives one. */
+function licenceHref(licence: "freeReuse" | "ccBy" | "inami", language: "nl" | "fr"): string {
+	return licence === "inami" && language === "nl" ? INAMI_DISCLAIMER_NL : LICENCE_HREF[licence];
+}
+
+/**
+ * The lists published in one language only, whose name stays in it on both pages. INAMI's is
+ * bilingual: the catalogs name it in the page's language (`Institutional.registries`).
+ */
 const SOURCE_LANGUAGE: Readonly<Record<string, "nl" | "fr">> = {
 	"be-vazg-zorg": "nl",
 	"be-aviq-aines": "fr",
@@ -283,7 +298,10 @@ export const belgiumLegal: MarketLegal = {
 								...registryRow(
 									ctx,
 									source,
-									{ name: ctx.t(`sources.${licence}`), href: LICENCE_HREF[licence] },
+									{
+										name: ctx.t(`sources.${licence}`),
+										href: licenceHref(licence, beLanguage(ctx)),
+									},
 									beAttribution(source, beLanguage(ctx)),
 								),
 								...(lang ? { lang } : { lang: "en" }),
@@ -318,6 +336,12 @@ export const belgiumLegal: MarketLegal = {
 										WALLONIA?.url ??
 										"https://geoportail.wallonie.be/catalogue/6bb4a41f-8477-4a0c-95f9-7d2807ee0589.html",
 									label: "licence.walloniaLink",
+									inline: true,
+								},
+								{
+									kind: "external",
+									href: (ctx) => licenceHref("inami", beLanguage(ctx)),
+									label: "licence.inamiLink",
 									inline: true,
 								},
 							],

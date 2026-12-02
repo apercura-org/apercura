@@ -785,6 +785,7 @@ const PRACTICE_TYPES: Readonly<Record<string, PracticeType>> = {
 	BE_PSYCHIATRIC_CARE_HOME: "MedicalOrganization",
 	BE_MENTAL_HEALTH_CENTRE: "MedicalClinic",
 	BE_HOME_NURSING: "MedicalOrganization",
+	BE_COMMUNITY_HEALTH_CENTRE: "MedicalClinic",
 	SK_HOSPITAL: "Hospital",
 	SK_POLYCLINIC: "MedicalClinic",
 	SK_DENTIST: "Dentist",

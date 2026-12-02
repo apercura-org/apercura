@@ -485,6 +485,10 @@
 			},
 			"be-geonames": {
 				"name": "GeoNames: provincies, gemeenten, plaatsen en postcodes van België"
+			},
+			"be-inami-mm": {
+				"name": "Lijst van de medische huizen (forfaitaire betaling)",
+				"publisher": "RIZIV, Dienst voor geneeskundige verzorging (afdeling medische huizen)"
 			}
 		},
 		"noTracking": {

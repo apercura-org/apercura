@@ -423,7 +423,11 @@ export async function ProfessionSection({
 				) : belgian ? (
 					<Fact
 						label={
-							payload.idScheme === "BE-VAZG" ? t("belgianFacts.cobrha") : t("belgianFacts.spw")
+							payload.idScheme === "BE-VAZG"
+								? t("belgianFacts.cobrha")
+								: payload.idScheme === "BE-RIZIV"
+									? t("belgianFacts.riziv")
+									: t("belgianFacts.spw")
 						}
 						value={
 							<>
@@ -433,7 +437,9 @@ export async function ProfessionSection({
 								<span className="mt-1 block text-meta text-ink-muted">
 									{payload.idScheme === "BE-VAZG"
 										? t("belgianFacts.cobrhaNote")
-										: t("belgianFacts.spwNote")}
+										: payload.idScheme === "BE-RIZIV"
+											? t("belgianFacts.rizivNote")
+											: t("belgianFacts.spwNote")}
 								</span>
 							</>
 						}

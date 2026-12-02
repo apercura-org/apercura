@@ -199,6 +199,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"Institutional.registries.at-sbg-zahn": ["AT"],
 	"Institutional.registries.geonames": ["BE", "CY", "DK", "EE", "FI", "IS", "LT", "LV", "NL", "SE"],
 	"Institutional.registries.be-geonames": ["BE"],
+	"Institutional.registries.be-inami-mm": ["BE"],
 	// Read by no locale's pages: the root page outside every market (in English and French), the
 	// development gallery (`/_ui`, not served in production), and the platform staff's screens.
 	International: [],
