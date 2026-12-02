@@ -84,7 +84,10 @@ const LAYERS: Record<Locale, readonly string[]> = {
 	"is-IS": ["is", "en"],
 };
 
-type OgCatalog = { OgImage?: { titles?: Record<string, string> } };
+type OgCatalog = {
+	OgImage?: { titles?: Record<string, string> };
+	taxonomy?: { profession?: Record<string, string> };
+};
 
 const catalog = (file: string): OgCatalog =>
 	JSON.parse(readFileSync(new URL(`../messages/${file}.json`, import.meta.url), "utf8"));
@@ -97,6 +100,13 @@ function titleOf(locale: Locale, image: string): string {
 		if (title) return locale === "de-CH" ? title.replaceAll("ß", "ss") : title;
 	}
 	throw new Error(`No ${image} title for ${locale}`);
+}
+
+/** The kind an establishment's card prints in a catalog: its listing's profession label (#323). */
+function kindOf(file: string, listing: string): string {
+	const label = catalog(file).taxonomy?.profession?.[listing];
+	if (!label) throw new Error(`No ${listing} kind in ${file}.json`);
+	return label;
 }
 
 const directoryTitle = (locale: Locale) => titleOf(locale, "annuaire");
@@ -181,12 +191,12 @@ test.describe("an establishment's card", () => {
 			[
 				`/fr/etablissement/${ESTABLISHMENT}`,
 				`${ESTABLISHMENT}.png`,
-				"Centre Hospitalier Fictif, Établissement de santé, Ajaccio",
+				`Centre Hospitalier Fictif, ${kindOf("fr", "hopital")}, Ajaccio`,
 			],
 			[
 				`/fr-en/establishment/${ESTABLISHMENT}`,
 				`fr-en.${ESTABLISHMENT}.png`,
-				"Centre Hospitalier Fictif, Hospital or clinic, Ajaccio",
+				`Centre Hospitalier Fictif, ${kindOf("en", "hopital")}, Ajaccio`,
 			],
 		] as const) {
 			const share = await shareImagesOf(request, path);
