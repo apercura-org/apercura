@@ -266,12 +266,12 @@ test("the index lists valid chunks of unique URLs, each under its market's segme
 		entries.map((entry) => [entry.url.replace(/\/$/, ""), entry.alternates]),
 	);
 	const about = alternatesOf.get(`${origin}/at/ueber-uns`) ?? {};
-	expect(Object.keys(about)).toHaveLength(26);
+	expect(Object.keys(about)).toHaveLength(27);
 	expect(about["de-DE"]).toBe(`${origin}/de/ueber-uns`);
 	expect(about["de-CH"]).toBe(`${origin}/ch/ueber-uns`);
 	expect(about["x-default"]).toBeUndefined();
-	expect(Object.keys(alternatesOf.get(`${origin}/ie/open-source`) ?? {})).toHaveLength(26);
-	expect(Object.keys(alternatesOf.get(origin) ?? {})).toHaveLength(27);
+	expect(Object.keys(alternatesOf.get(`${origin}/ie/open-source`) ?? {})).toHaveLength(27);
+	expect(Object.keys(alternatesOf.get(origin) ?? {})).toHaveLength(28);
 	expect(alternatesOf.get(`${origin}/de/daten`)).toEqual({});
 	for (const entry of entries) {
 		for (const [hreflang, href] of Object.entries(entry.alternates)) {
