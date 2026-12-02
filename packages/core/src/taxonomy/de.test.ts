@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { allAtListingSlugs } from "./at";
+import { equivalentListing } from "./care-kinds";
 import { allCzListingSlugs } from "./cz";
 import {
 	allDeListingSlugs,
@@ -60,6 +61,11 @@ describe("the German taxonomy", () => {
 		expect(deListingSlugFor(DE_HOSPICE)).toBe("hospize");
 		expect(deKindSlugOf(DE_CARE_HOME)).toBe("pflegeheim");
 		expect(deProfessionOfListingSlug("hospize")).toBe(DE_HOSPICE);
+		// A search typed on another market's pages lands on Germany's care homes and hospices.
+		expect(equivalentListing("pflegeheim", "CH", "DE")).toBe("pflegeheime");
+		expect(equivalentListing("care-homes", "GB", "DE")).toBe("pflegeheime");
+		expect(equivalentListing("hospices", "GB", "DE")).toBe("hospize");
+		expect(equivalentListing("pflegeheime", "DE", "FR")).toBe("ehpad");
 		expect(deListingSlugFor("XX")).toBeNull();
 	});
 
