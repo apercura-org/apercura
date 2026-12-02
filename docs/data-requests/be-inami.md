@@ -11,6 +11,22 @@
 | Redress           | Within 30 days, a request for reconsideration to INAMI and, at the same time, for an opinion of the Commission de réutilisation (arts. 13-14); INAMI decides within 15 days of the opinion, then the Conseil d'État (art. 15) |
 | Language          | French, with the English version below (a Dutch version may be sent instead; INAMI answers in both)                                                                                                                           |
 
+## Already open: the list of maisons médicales (#333)
+
+INAMI publishes, on its page "Soins dans les maisons médicales"
+(<https://www.inami.fgov.be/fr/themes/soins-de-sante-cout-et-remboursement/les-prestations-de-sante-que-vous-rembourse-votre-mutualite/soins-dans-les-maisons-medicales>),
+the workbook of every maison médicale paid by the forfait
+(<https://www.inami.fgov.be/SiteCollectionDocuments/lijst_liste_medische_huizen_maison_medicale.xlsx>:
+INAMI number, name, address, postcode, municipality; no person). Its disclaimer
+(<https://www.inami.fgov.be/fr/disclaimer>, checked 2 December 2026) reads: "Sauf mention
+contraire, les informations que vous trouvez sur le site web de l'INAMI sont libres de droit. Les
+informations peuvent être utilisées gratuitement mais moyennant mention de la source." (Dutch,
+<https://www.riziv.fgov.be/nl/disclaimer>: "Tenzij anders wordt aangegeven is de informatie die u
+op de RIZIV-site vindt, vrij van rechten. De informatie mag kosteloos maar mits bronvermelding
+worden aangewend.") The workbook states no other terms, so `etl:be` reads it without a request and
+credits INAMI on every page it gives ([data-import.md](../data-import.md#belgium)). The request
+below, for the list of care providers, is a different matter: it concerns people.
+
 ## Before sending
 
 - **Public sector body: yes.** INAMI is a federal public institution of social security, a

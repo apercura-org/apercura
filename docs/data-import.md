@@ -6140,7 +6140,9 @@ municipalities' codes and names with rounded populations and centres.
 `etl:be` builds Belgium's directory (`/be` in Dutch, `/be-fr` in French) from the
 open lists of two of its regions: Flanders' care facilities recognised by the
 Department of Care, and Wallonia's establishments for older people (issue #247,
-[ADR 0002](./adr/0002-multi-country.md#belgium-be)). Everything above about
+[ADR 0002](./adr/0002-multi-country.md#belgium-be)); and from INAMI/RIZIV's
+national list of the maisons médicales paid by the forfait, the community health
+centres of the three regions (#333). Everything above about
 roles, ownership, the outbox and `--approve` applies, and the run is the
 Netherlands': each list on its own, so a list that cannot be read is left out
 (exit code 3) and keeps its pages; this section says what differs.
@@ -6167,12 +6169,13 @@ Verified on 30 November 2026. Every credit is printed on every Belgian page and 
 the data sources pages (`/be/gegevens`, `/be-fr/donnees`), and kept in
 `belgium.registries` (`packages/core/src/country/be.ts`).
 
-| File                          | Distribution                                                                                                                                                                                                                                               | Terms and credit                                                                                                                                                                                                                                                                                               | Format, rows (30 November 2026)          |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `vazg-zorgvoorzieningen.json` | [Zorgvoorzieningen erkend door het Departement Zorg](https://metadata.vlaanderen.be/srv/api/records/9531f406-ca7c-4987-9e8b-37de471a57b3), Digitaal Vlaanderen's OGC API (`collections/POI/items`, `PRODUCT = 'GezondheidszorgEnWoonzorg'`, `limit=10000`) | [Modellicentie voor gratis hergebruik](https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik) (any lawful use, commercial included, with the credit the publisher specifies). Credited `Bron: VAZG` | GeoJSON (WGS84), 5,516 features, 10.3 MB |
-| `spw-etab-aines.csv`          | [Établissements pour aînés](https://geoportail.wallonie.be/catalogue/6bb4a41f-8477-4a0c-95f9-7d2807ee0589.html) (AViQ, Direction des Aînés; the Public Service of Wallonia's CSV download, `ETAB_AINES_31370.csv`)                                         | CC BY 4.0 (the Public Service of Wallonia's metadata). Credited as the metadata asks: `Source : Agence pour une Vie de Qualité (AViQ) - Etablissements pour ainés (hors territoire de la Communauté germanophone), CC BY 4.0 ; modifié par Apercura`                                                           | CSV (`;`), 850 records, 0.4 MB           |
-| `be-geonames.txt`             | GeoNames' [`BE.zip`](https://download.geonames.org/export/dump/BE.zip)                                                                                                                                                                                     | CC BY 4.0, `GeoNames, geonames.org`                                                                                                                                                                                                                                                                            | TSV, 565 municipalities, 12,416 places   |
-| `be-postcodes.txt`            | GeoNames' postal [`BE.zip`](https://download.geonames.org/export/zip/BE.zip)                                                                                                                                                                               | CC BY 4.0, `GeoNames, geonames.org`                                                                                                                                                                                                                                                                            | TSV, 2,785 postal localities             |
+| File                           | Distribution                                                                                                                                                                                                                                                                                                                                                                                                         | Terms and credit                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Format, rows (30 November 2026)          |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `vazg-zorgvoorzieningen.json`  | [Zorgvoorzieningen erkend door het Departement Zorg](https://metadata.vlaanderen.be/srv/api/records/9531f406-ca7c-4987-9e8b-37de471a57b3), Digitaal Vlaanderen's OGC API (`collections/POI/items`, `PRODUCT = 'GezondheidszorgEnWoonzorg'`, `limit=10000`)                                                                                                                                                           | [Modellicentie voor gratis hergebruik](https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik) (any lawful use, commercial included, with the credit the publisher specifies). Credited `Bron: VAZG`                                                                                                                                                                                                                     | GeoJSON (WGS84), 5,516 features, 10.3 MB |
+| `spw-etab-aines.csv`           | [Établissements pour aînés](https://geoportail.wallonie.be/catalogue/6bb4a41f-8477-4a0c-95f9-7d2807ee0589.html) (AViQ, Direction des Aînés; the Public Service of Wallonia's CSV download, `ETAB_AINES_31370.csv`)                                                                                                                                                                                                   | CC BY 4.0 (the Public Service of Wallonia's metadata). Credited as the metadata asks: `Source : Agence pour une Vie de Qualité (AViQ) - Etablissements pour ainés (hors territoire de la Communauté germanophone), CC BY 4.0 ; modifié par Apercura`                                                                                                                                                                                                                                                                               | CSV (`;`), 850 records, 0.4 MB           |
+| `inami-maisons-medicales.xlsx` | [Liste des maisons médicales / Lijst van de medische huizen](https://www.inami.fgov.be/fr/themes/soins-de-sante-cout-et-remboursement/les-prestations-de-sante-que-vous-rembourse-votre-mutualite/soins-dans-les-maisons-medicales), INAMI/RIZIV's workbook [`lijst_liste_medische_huizen_maison_medicale.xlsx`](https://www.inami.fgov.be/SiteCollectionDocuments/lijst_liste_medische_huizen_maison_medicale.xlsx) | INAMI's [disclaimer](https://www.inami.fgov.be/fr/disclaimer) ([Dutch](https://www.riziv.fgov.be/nl/disclaimer)): "Sauf mention contraire, les informations que vous trouvez sur le site web de l'INAMI sont libres de droit. Les informations peuvent être utilisées gratuitement mais moyennant mention de la source." The workbook states no other terms. Credited `Source : INAMI, liste des maisons médicales (paiement forfaitaire)` (`Bron: RIZIV, lijst van de medische huizen (forfaitaire betaling)` on the Dutch pages) | XLSX, 286 centres, 30 kB                 |
+| `be-geonames.txt`              | GeoNames' [`BE.zip`](https://download.geonames.org/export/dump/BE.zip)                                                                                                                                                                                                                                                                                                                                               | CC BY 4.0, `GeoNames, geonames.org`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | TSV, 565 municipalities, 12,416 places   |
+| `be-postcodes.txt`             | GeoNames' postal [`BE.zip`](https://download.geonames.org/export/zip/BE.zip)                                                                                                                                                                                                                                                                                                                                         | CC BY 4.0, `GeoNames, geonames.org`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | TSV, 2,785 postal localities             |
 
 Flanders' list is republished monthly. Wallonia's is the Public Service of
 Wallonia's own download, extracted afresh (`DATE_TRANS`: 30 November 2026 for
@@ -6184,6 +6187,12 @@ form). The date of the records read is kept in
 `stats.sources.wallonie.listDate` and printed on the data pages; the pages never
 say the list is monthly. Its NIS codes predate the 2025 mergers, which placing
 handles.
+
+INAMI's workbook was saved on 2 September 2026 (its document properties; the
+server's `Last-Modified` header says 2018 and is not the list's date). INAMI
+states no schedule: the import reads it every month, like the regional lists,
+and no data.gov.be or other machine-readable copy of it exists (checked on 2
+December 2026).
 
 ### Kinds and fields
 
@@ -6221,6 +6230,32 @@ handles.
   URL answers a permanent redirect to its home's page
   (`practitioners.merged_into_id`, migration 0048); listed on its own again, it
   comes back.
+- INAMI (`BE-RIZIV`): the community health centres paid by the forfait
+  (`wijkgezondheidscentra`, `/be-fr/maisons-medicales`, kind
+  `BE_COMMUNITY_HEALTH_CENTRE`). The columns are found by their bilingual header
+  (`Nr - N°` twice, `Naam - Nom`, `Adres - Adresse`, `Postnummer - Code postal`,
+  `Gemeente - Commune`); the notes under the list (text in the second column
+  only) are not rows. Read: the INAMI number (eight digits, an institution's), the
+  three digits after it that say which care the forfait covers (`1xx`: general
+  practice), the name, street, postcode and town. A centre whose forfait covers
+  nursing only (`001`, one in December 2026) is no general practice and is left
+  out; so is a centre whose name names a doctor by title (`Cabinet Médical Dr …`,
+  two), since no practitioner is listed without signing up. A name or street in
+  capitals is printed in mixed case, its accents and little words restored
+  (`MAISON MEDICALE DU MIDI` → `Maison Médicale du Midi`). The list gives no
+  phone, no point and no person: none is read, and neither are the workbook's
+  document properties (who saved it).
+- An INAMI centre a regional list already gives is not a page twice. It is
+  matched strictly (`sources/be/match.ts`): the same postcode, the same street and
+  number and the same name, each compared without case, accents, punctuation or
+  spaces, against the places the run's regional lists give and, for a list the
+  run leaves out, those the directory keeps. A centre matching one place, which
+  no other centre matches, gives no page of its own: the place's page takes an
+  activity of INAMI's list at its site (one card still, since a page shows one
+  card per site), which credits INAMI, and a page an earlier run gave the centre
+  is removed at once and redirects to the place's. A centre matching several
+  places, or a place several centres match, is ambiguous and left out entirely.
+  `stats.batch.matching` counts them.
 - Listing slugs are Dutch and plural (`woonzorgcentra`): the Netherlands' are
   singular (`ziekenhuis`). They stay the keys; the French pages write them in
   French at the edge only (`/be-fr/maisons-de-repos/…`, #262), so an import
@@ -6236,6 +6271,10 @@ handles.
   new page. The page prints the number as CoBRHA does (`VAZG10265`).
 - `BE-AVIQ`: a Walloon care home's number at the Public Service of Wallonia
   (`MR/193088113` → `193088113`, `-w193088113`).
+- `BE-RIZIV`: a community health centre's INAMI number, eight digits, as INAMI's
+  list writes it (`82653106`, `-r82653106`). The three digits after it (the care
+  its forfait covers) may change and are not part of the key. An institution's
+  number, never a practitioner's.
 
 ### Places and precision
 
@@ -6255,19 +6294,23 @@ name to its municipality in the search (`directory.place_names`, source
 
 A site is placed in the municipality whose NIS code its list gives, when the code
 is current; else in its postcode's only municipality; else, among its postcode's
-municipalities, the one whose locality is nearest to the site's point; else, the
-postcode unknown, the municipality of the locality nearest to its point within
-about 15 km. It is located at its list's point (`address` precision, a map pin),
-else at its municipality's centre (`city`). The address prints the municipality
+municipalities, the one whose locality is nearest to the site's point, or, the
+list giving no point (INAMI's), the one whose name or locality under that
+postcode is the town the list writes (`SAMBREVILLE (Tamines)` and `LEDEBERG -
+GENT` are read in their parts too); else the first by code; else, the postcode
+unknown, the municipality of the locality nearest to its point within about 15
+km. It is located at its list's point (`address` precision, a map pin), else at
+its municipality's centre (`city`), as every INAMI centre. The address prints the municipality
 (`Groenebriel 1`, `9000 Gent`).
 
 ### Guards
 
 Quarantine within 2% (never approvable), at least 200 records and 100 sites in
-Flanders' list and 100 records and 50 care homes in Wallonia's (never
-approvable), and at most 10% more or fewer sites, 30% more or fewer bytes, than
+Flanders' list, 100 records and 50 care homes in Wallonia's and 150 centres in
+INAMI's (never approvable), and at most 10% more or fewer sites, 30% more or fewer bytes, than
 the last successful run that read the list (approvable). Then 98% of the sites
-placed in their municipality and 90% at their list's point (approvable), and the
+placed in their municipality and 90% of those whose list gives points at their
+list's point (approvable; INAMI's centres count as placed, never as unlocated), and the
 circuit breakers on Belgium's own pages as everywhere. A site missing from two
 editions in a row is removed. A list read from another address than the last
 time (ODWB's JSON, then the Public Service's CSV) is compared by its rows only,
@@ -6277,11 +6320,12 @@ never its bytes.
 
 The scheduler runs `etl:be` on the first Sunday of the month at 06:30 UTC
 (`docker/crontab`); `ETL_BE_SCHEDULE_ARGS` adds flags. Exit codes as for Cyprus.
-An unchanged pair of files is skipped (Flanders' OGC API answers in another
+Unchanged files are skipped (Flanders' OGC API answers in another
 order on every download, so in practice a run reads both lists every month, and
 an approval reads the blocked run's own files: `--work-dir`, then
 `--source-dir`). Environment: `ETL_BE_SOURCES`
-(`vlaanderen,wallonie`), `ETL_BE_VLAANDEREN_URL`, `ETL_BE_WALLONIE_URL`,
+(`vlaanderen,wallonie,inami`), `ETL_BE_VLAANDEREN_URL`, `ETL_BE_WALLONIE_URL`,
+`ETL_BE_INAMI_URL`,
 `ETL_BE_GEONAMES_URL`, `ETL_BE_POSTCODES_URL` and `ETL_BE_SOURCE_DIR` (like
 `--source-dir`).
 
@@ -6315,6 +6359,22 @@ changed nothing. Release task `280-be-reimport-1` approves under 4% (2.80% if a
 scheduled run of the former code reads ODWB's refreshed copy first, which counts
 the 24 missing a run earlier), `280-be-reimport-2` under 3%.
 
+### Measured run (#333, files of 2 December 2026)
+
+INAMI's workbook (saved 2 September 2026): 286 centres, 283 read (one
+nursing-only forfait and two names naming a doctor left out), none quarantined;
+106 in Brussels, 100 in Wallonia (five of them in the German-speaking Community), 77 in
+Flanders. Over an import of the same
+day's Flemish and Walloon lists (1,705 pages), a dry run of the three: 283 new
+pages, all indexable, every centre placed in its municipality (275 by their
+postcode's only municipality, 8 by the town the list writes among their
+postcode's municipalities, none by the first-by-code fallback) at its centre;
+none matched to a regional list's place and none ambiguous (one centre,
+`Maison Médicale Coquelicot`, shares a Walloon care home's address under its own
+name and keeps its page); 0 of 1,705 pages changed, 0 unpublished, no orphan;
+897 listing pages, 261 indexable (785 and 228 before). Release task
+`333-be-maisons-medicales` reruns the import without an approval.
+
 ### Local development
 
 ```sh
@@ -6333,8 +6393,12 @@ two campuses and its emergency department, a mental-health centre whose own name
 only says its kind, a name in capitals, a home in Laeken and one in Borgerhout, a
 Walloon home of Bastogne's former municipality, one without a point and one with a
 mobile number, every Walloon record naming the made-up director `Testdirecteur
-Exemple` that no page may show; and GeoNames' real codes, names and points for one
-municipality at least in each province.
+Exemple` that no page may show; INAMI's workbook (numbers `899…`) with six centres
+of their own, one that is a Flemish home nursing service of the fixtures (matched,
+credited there), two that are both one Flemish care home (ambiguous, left out),
+one nursing-only and one named after a doctor (left out), one in an unknown
+postcode, and 150 more to pass the floors; and GeoNames' real codes, names and
+points for one municipality at least in each province.
 
 ## Denmark
 

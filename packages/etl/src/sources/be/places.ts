@@ -387,6 +387,16 @@ export type BePlacementIndex = {
 	localities: readonly BeLocatorLocality[];
 };
 
+/**
+ * The names a list's town may be read as, plain, the whole first: `SAMBREVILLE (Tamines)` is
+ * Sambreville or Tamines, `LEDEBERG - GENT` Ledeberg or Gent.
+ */
+export function townNames(town: string): string[] {
+	const parts = [town, town.replace(/\(.*?\)/g, " "), ...(town.match(/\(([^)]*)\)/g) ?? [])];
+	parts.push(...town.split(/\s+-\s+|\s*\/\s*/));
+	return [...new Set(parts.map(placeName).filter(Boolean))];
+}
+
 /** A town's name compared with another: lower case, without accents or punctuation. */
 export function placeName(value: string): string {
 	return value
@@ -467,10 +477,13 @@ export function placeBeFacility(
 	}
 	if (site.longitude === null || site.latitude === null) {
 		// Several municipalities share the postcode: the one the list's town names.
+		const towns = index.townsByPostcode.get(site.postcode);
 		const named = site.town
-			? index.townsByPostcode.get(site.postcode)?.get(placeName(site.town))
+			? townNames(site.town)
+					.map((name) => towns?.get(name))
+					.find((code) => code && candidates?.has(code))
 			: undefined;
-		if (named && candidates?.has(named)) return { code: named, placedBy: "town" };
+		if (named) return { code: named, placedBy: "town" };
 		// No point and no town tells them apart: the first by code, a choice that stays the same
 		// from one run to the next.
 		const first = candidates ? [...candidates][0] : undefined;

@@ -239,7 +239,7 @@ route segments (`/be/zorglocatie/…`, `/be/overzicht`, `/be/zoeken`,
 segments (`/be-fr/etablissement/…`, `/be-fr/annuaire`, `/be-fr/recherche`,
 `/be-fr/mentions-legales`, `/be-fr/donnees`). A place of care's URL ends with its
 key (`…-v10265`, a Flemish facility's CoBRHA number; `…-w193088113`, a Walloon
-care home's SPW number). Listing slugs are Dutch and plural on the Dutch pages,
+care home's SPW number; `…-r82653106`, a maison médicale's INAMI number, #333). Listing slugs are Dutch and plural on the Dutch pages,
 French on the French ones, and a province, the Brussels-Capital Region and a
 municipality of Brussels take their name in the page's language (#262):
 `/be/woonzorgcentra/luik/liege` and `/be-fr/maisons-de-repos/liege/liege` are one

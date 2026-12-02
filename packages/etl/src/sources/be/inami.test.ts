@@ -13,7 +13,7 @@ import { buildBeBatch } from "../../merge-be";
 import { parseFlanders } from "./flanders";
 import { displayCase, inamiStreet, namesADoctor, parseInami } from "./inami";
 import { type BeKnownPlace, matchCentres } from "./match";
-import { buildBeLocator, buildBePlacementIndex, placeBeFacility } from "./places";
+import { buildBeLocator, buildBePlacementIndex, placeBeFacility, townNames } from "./places";
 import type { BeFacility } from "./types";
 import { parseWallonia } from "./wallonia";
 
@@ -161,6 +161,9 @@ describe("placing a centre of INAMI's list", () => {
 			code: "34022",
 			placedBy: "town",
 		});
+		// A town the list qualifies: either of its names.
+		expect(placeBeFacility({ ...centre, town: "ELDERS (Heule)" }, shared)?.code).toBe("34022");
+		expect(townNames("LEDEBERG - GENT")).toEqual(["ledeberg gent", "ledeberg", "gent"]);
 		// No town to tell them apart: the first by code, as before.
 		expect(placeBeFacility({ ...centre, town: "Elders" }, shared)?.placedBy).toBe("postcode");
 		// Brussels' two names both name the City of Brussels.
