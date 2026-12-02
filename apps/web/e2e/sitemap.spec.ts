@@ -25,10 +25,11 @@ const SITEMAP_CONCURRENCY = 5;
 /**
  * The tests the sitemap's URLs are checked in, each an equal run of them in the index's order.
  * One walk of every URL outgrew its fixed timeout as markets opened (6,684 URLs in 258 s on CI
- * with Switzerland, #157); eight parts keep each one under a minute on CI, and a retry walks one
- * part again, not the whole sitemap.
+ * with Switzerland, #157), and a retry walks one part again, not the whole sitemap. Twelve parts:
+ * two in each of CI's six shards (e2e/shard-reporter.ts deals them with the index and robots.txt
+ * tests), where eight parts had grown to 90–170 s each and left some shards a part more (#337).
  */
-const SITEMAP_PARTS = 8;
+const SITEMAP_PARTS = 12;
 
 /**
  * Each part's timeout: a fixed allowance for reading the index and its chunks, then the time
