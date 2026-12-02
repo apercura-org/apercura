@@ -5973,14 +5973,14 @@ Verified on 1 December 2026 through each item's ArcGIS REST description
 every run. Every credit is printed on every Slovak page and on the data page (`/sk/udaje`), and
 kept in `slovakia.registries` (`packages/core/src/country/sk.ts`).
 
-| File                     | Layer (ArcGIS item)                                                                                          | `licenseInfo`, verbatim                                                 | Rows (1 December 2026), last edit       |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- | --------------------------------------- |
-| `sk-bbsk-zariadenia.json` | Zdravotnícke zariadenia, Banská Bystrica region (`d15b09a04fb74996bfb0dcd9d9a64e3e`)                         | `<p>CC BY</p>` ("Attribution 4.0 International" on opendata.bbsk.sk) | 3,256, 24 November 2026 (every night)   |
-| `sk-bbsk-lekarne.json`    | Lekárne, Banská Bystrica region (`a82de9e420844bab862dcf968a0abc57`)                                         | `<p>CC BY</p>` (the same)                                               | 271, 24 November 2026 (every night)     |
-| `sk-ttsk-zariadenia.json` | Zdravotnícke zariadenia v TTSK, Trnava region (`217f47baebc64d4398db32cd4a281cca`)                           | `Creative Commons Attribution 4.0 International (CC BY 4.0), eVUC`      | 1,930, 7 July 2025 (rows of 3 August 2023) |
-| `sk-ttsk-lekarne.json`    | EVUC Lekárne TTSK (aktualizované), Trnava region (`7b5f88d39eb94da292f6e957d8245845`)                        | `Creative Commons Attribution 4.0 International (CC BY 4.0), eVUC`      | 243, 16 December 2024                   |
-| `sk-geonames.txt`         | GeoNames' [`SK.zip`](https://download.geonames.org/export/dump/SK.zip)                                       | CC BY 4.0, `GeoNames, geonames.org`                                     | 8 regions, 79 districts, 2,927 municipalities |
-| `sk-postcodes.txt`        | GeoNames' postal [`SK.zip`](https://download.geonames.org/export/zip/SK.zip)                                 | CC BY 4.0                                                               | 5,233 post offices                      |
+| File                      | Layer (ArcGIS item)                                                                   | `licenseInfo`, verbatim                                              | Rows (1 December 2026), last edit             |
+| ------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------- |
+| `sk-bbsk-zariadenia.json` | Zdravotnícke zariadenia, Banská Bystrica region (`d15b09a04fb74996bfb0dcd9d9a64e3e`)  | `<p>CC BY</p>` ("Attribution 4.0 International" on opendata.bbsk.sk) | 3,256, 24 November 2026 (every night)         |
+| `sk-bbsk-lekarne.json`    | Lekárne, Banská Bystrica region (`a82de9e420844bab862dcf968a0abc57`)                  | `<p>CC BY</p>` (the same)                                            | 271, 24 November 2026 (every night)           |
+| `sk-ttsk-zariadenia.json` | Zdravotnícke zariadenia v TTSK, Trnava region (`217f47baebc64d4398db32cd4a281cca`)    | `Creative Commons Attribution 4.0 International (CC BY 4.0), eVUC`   | 1,930, 7 July 2025 (rows of 3 August 2023)    |
+| `sk-ttsk-lekarne.json`    | EVUC Lekárne TTSK (aktualizované), Trnava region (`7b5f88d39eb94da292f6e957d8245845`) | `Creative Commons Attribution 4.0 International (CC BY 4.0), eVUC`   | 243, 16 December 2024                         |
+| `sk-geonames.txt`         | GeoNames' [`SK.zip`](https://download.geonames.org/export/dump/SK.zip)                | CC BY 4.0, `GeoNames, geonames.org`                                  | 8 regions, 79 districts, 2,927 municipalities |
+| `sk-postcodes.txt`        | GeoNames' postal [`SK.zip`](https://download.geonames.org/export/zip/SK.zip)          | CC BY 4.0                                                            | 5,233 post offices                            |
 
 Each layer is read page by page (`resultOffset`, 1,000 features at a time, one request at a
 time) into `sk-<id>.json`, beside its description (`sk-<id>.layer.json`, for its last edit, which
