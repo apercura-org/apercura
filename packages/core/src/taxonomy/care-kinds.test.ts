@@ -92,7 +92,7 @@ describe("the kinds of care shared by the markets", () => {
 		expect(listingOfCareKind("pharmacy", "AT")).toBeNull();
 		expect(listingOfCareKind("general-practice", "CZ")).toBe("prakticky-lekar");
 		expect(listingOfCareKind("general-practice", "LV")).toBe("gimenes-arstu-prakses");
-		expect(equivalentListing("pharmacien", "FR", "LV")).toBe("aptiekas");
+		expect(equivalentListing("pharmacie", "FR", "LV")).toBe("aptiekas");
 		expect(equivalentListing("aptiekas", "LV", "DE")).toBe("apotheken");
 		expect(equivalentListing("slimnicas", "LV", "IT")).toBe("ospedali");
 	});
@@ -108,9 +108,9 @@ describe("the kinds of care shared by the markets", () => {
 		expect(equivalentListing("cardiologue", "FR", "GB")).toBeNull();
 		expect(equivalentListing("hospitales", "ES", "DE")).toBe("krankenhaeuser");
 		expect(equivalentListing("ospedali", "IT", "DE")).toBe("krankenhaeuser");
-		expect(equivalentListing("pharmacien", "FR", "DE")).toBe("apotheken");
+		expect(equivalentListing("pharmacie", "FR", "DE")).toBe("apotheken");
 		expect(equivalentListing("cardiologue", "FR", "DE")).toBeNull();
-		expect(equivalentListing("pharmacien", "FR", "AT")).toBeNull();
+		expect(equivalentListing("pharmacie", "FR", "AT")).toBeNull();
 		expect(equivalentListing("cardiologue", "FR", "FR")).toBe("cardiologue");
 		expect(equivalentListing("chirurgien-dentiste", "FR", "ES")).toBe("dentistas");
 		expect(equivalentListing("medecin-generaliste", "FR", "ES")).toBe("centros-de-salud");
@@ -121,7 +121,7 @@ describe("the kinds of care shared by the markets", () => {
 		expect(equivalentListing("cardiologue", "FR", "PL")).toBe("poradnie-kardiologiczne");
 		expect(equivalentListing("krankenhaeuser", "DE", "PL")).toBe("szpitale");
 		expect(equivalentListing("przychodnie-poz", "PL", "GB")).toBe("gp-practices");
-		expect(equivalentListing("pharmacien", "FR", "PL")).toBeNull();
+		expect(equivalentListing("pharmacie", "FR", "PL")).toBeNull();
 		// Slovenia lists its personal doctors: family doctors, children's doctors, gynaecologists
 		// and dentists, and nothing else.
 		expect(equivalentListing("chirurgien-dentiste", "FR", "SI")).toBe("zobozdravnik");
@@ -132,7 +132,7 @@ describe("the kinds of care shared by the markets", () => {
 		expect(equivalentListing("frauenheilkunde", "AT", "SI")).toBe("ginekolog");
 		expect(equivalentListing("zobozdravnik", "SI", "AT")).toBe("zahnaerzte");
 		expect(equivalentListing("druzinski-zdravnik", "SI", "FR")).toBe("medecin-generaliste");
-		expect(equivalentListing("pharmacien", "FR", "SI")).toBeNull();
+		expect(equivalentListing("pharmacie", "FR", "SI")).toBeNull();
 		expect(equivalentListing("cardiologue", "FR", "SI")).toBeNull();
 		// Croatia lists its contracted family doctors, paediatricians, gynaecologists and dentists.
 		expect(equivalentListing("chirurgien-dentiste", "FR", "HR")).toBe("dentalna-medicina");
@@ -140,8 +140,8 @@ describe("the kinds of care shared by the markets", () => {
 		expect(equivalentListing("druzinski-zdravnik", "SI", "HR")).toBe("obiteljska-medicina");
 		expect(equivalentListing("pediatre", "FR", "HR")).toBe("pedijatrija");
 		expect(equivalentListing("ginekologija", "HR", "AT")).toBe("frauenheilkunde");
-		expect(equivalentListing("pharmacien", "FR", "HR")).toBe("ljekarne");
-		expect(equivalentListing("pharmacien", "FR", "IS")).toBe("lyfjabudir");
+		expect(equivalentListing("pharmacie", "FR", "HR")).toBe("ljekarne");
+		expect(equivalentListing("pharmacie", "FR", "IS")).toBe("lyfjabudir");
 		expect(equivalentListing("lyfjabudir", "IS", "NO")).toBe("apotek");
 		expect(equivalentListing("laeknastodvar", "IS", "NL")).toBe("buitenpolikliniek");
 	});

@@ -1,7 +1,7 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "The open directory and free booking tool for doctors, dentists, midwives, nurses, physios, podiatrists, speech therapists and orthoptists in France.",
+		"description": "The open directory of France’s doctors, dentists, midwives, nurses, physios, pharmacies, nursing homes, laboratories and hospitals, with free booking.",
 		"proTitle": "Your page already exists · Apercura",
 		"proDescription": "A factual page for every doctor, dentist, midwife and self-employed allied health professional at a place of care in France. Claim yours.",
 		"searchTitle": "Search · Apercura",
@@ -113,7 +113,7 @@
 	},
 	"HomePage": {
 		"title": "Find a health practitioner in France",
-		"hook": "Every doctor, dentist and midwife, and every self-employed nurse, physiotherapist, podiatrist, speech therapist and orthoptist the register attaches to a place of care already has a page.",
+		"hook": "Every doctor, dentist and midwife, and every self-employed nurse, physiotherapist, podiatrist, speech therapist and orthoptist the register attaches to a place of care already has a page, as does every pharmacy, nursing home, laboratory, health centre, clinic and hospital of the register of establishments.",
 		"figure": "{count, plural, one {# page, free for everyone.} other {# pages, free for everyone.}}",
 		"quickAccess": "Quick access",
 		"specimen": {
@@ -283,7 +283,7 @@
 		"unknownPlaceSuggest": "Did you mean one of these places?",
 		"unknownPlaceBody": "Check the spelling, or type a postcode.",
 		"unlistedTitle": "“{who}” is not in the directory yet",
-		"unlistedBody": "In France, the directory lists doctors, dentists and midwives, and self-employed nurses, physiotherapists, podiatrists, speech therapists and orthoptists for now. Search for a name instead, or browse the directory.",
+		"unlistedBody": "In France, the directory lists doctors, dentists and midwives, self-employed nurses, physiotherapists, podiatrists, speech therapists and orthoptists, and pharmacies, nursing homes, laboratories, health centres, clinics and hospitals for now. Search for a name instead, or browse the directory.",
 		"regionalGapTitle": "{area}: not covered yet",
 		"regionalGapBody": "{listing}: the open lists this directory is built from cover only {areas} for now. Search a place there, or see every area covered.",
 		"regionalGapBodyMany": "{listing}: the open lists this directory is built from cover only some areas for now ({count} in all), not this one yet. See every area covered.",
@@ -890,12 +890,12 @@
 		"metaTitle": "About · Apercura",
 		"metaDescription": "A free, factual page for every doctor, dentist, midwife and self-employed allied health professional at a place of care in France, from public open data.",
 		"title": "About Apercura",
-		"lead": "An open directory of the doctors, dentists and midwives, and the self-employed nurses, physiotherapists, podiatrists, speech therapists and orthoptists of France, and a free booking tool for those who want one.",
+		"lead": "An open directory of the doctors, dentists and midwives, the self-employed nurses, physiotherapists, podiatrists, speech therapists and orthoptists, and the pharmacies, nursing homes, laboratories, health centres and hospitals of France, and a free booking tool for those who want one.",
 		"sections": {
 			"what": {
 				"heading": "What Apercura does",
 				"body": [
-					"Apercura publishes a page for every doctor, dentist and midwife, and every self-employed nurse, physiotherapist, podiatrist, speech therapist and orthoptist, the national register of health professionals attaches to a practice, a health centre or a hospital, built from that register and other public open data. The data page says who has none.",
+					"Apercura publishes a page for every doctor, dentist and midwife, and every self-employed nurse, physiotherapist, podiatrist, speech therapist and orthoptist, the national register of health professionals attaches to a practice, a health centre or a hospital, built from that register and other public open data. Every establishment patients visit or call (a pharmacy, a nursing home, a laboratory, a health centre, a mental health centre, a clinic, a hospital…) has a page too, from the national register of establishments FINESS+. The data page says who has none.",
 					"Patients find any practitioner, not only those who pay a platform. Practitioners can claim their page for free, check it and complete it. Free online booking, without a patient account, will open later."
 				]
 			},
@@ -1007,7 +1007,7 @@
 	},
 	"DataPage": {
 		"metaTitle": "Data and sources · Apercura",
-		"metaDescription": "Where the practitioner pages come from: sources, licences, update dates, how to correct an error and how to object to a page.",
+		"metaDescription": "Where the pages of practitioners and establishments come from: sources, licences, update dates, how to correct an error or object to a page.",
 		"title": "Data and sources",
 		"lead": "Every page is built from public open data. Here is where it comes from, when it was updated, and how to correct or remove a page.",
 		"status": {
@@ -1048,12 +1048,17 @@
 				"finess": {
 					"name": "FINESS+ structures",
 					"producer": "Agence du numérique en santé",
-					"use": "Names and locations of establishments"
+					"use": "Establishments’ pages (pharmacies, nursing homes, laboratories, hospitals…): names, categories, addresses, locations, phone numbers"
 				},
 				"ameli": {
 					"name": "Annuaire santé Ameli",
 					"producer": "Caisse nationale de l’Assurance Maladie",
 					"use": "Agreement sector, OPTAM, Carte Vitale"
+				},
+				"ameliCds": {
+					"name": "Ameli health directory: health centres",
+					"producer": "Caisse nationale de l’Assurance Maladie",
+					"use": "Health centres’ phone numbers and the care they offer"
 				},
 				"geo": {
 					"name": "Communes and departments (geo.api.gouv.fr)",
@@ -1078,10 +1083,11 @@
 			"sourceLabel": "Source"
 		},
 		"rules": {
-			"heading": "Which practitioners have a page",
+			"heading": "Which practitioners and establishments have a page",
 			"body": [
 				"A practitioner has a public page when the register lists them with at least one activity open to patients (a practice, a health centre or a hospital) at an address. People without a fixed place of practice keep a record they can claim, but no public page.",
 				"So these have no public page: people registered without a declared activity (retired practitioners, mostly), locums and others the register attaches to no place, and those who only work away from patients seen on site: occupational health, school medicine, the health insurance, public administrations, homes for older or disabled people, teleconsultation companies, the armed forces' health service. This is why the directory counts fewer doctors than the DREES statistics, which include locums and these activities.",
+				"An establishment has a page of its own when the FINESS+ register lists it, open, in a category patients visit or call: pharmacies, nursing homes (EHPAD), medical laboratories, health centres, mental health centres (CMP and CMPP), hospitals and clinics, psychiatric hospitals, dialysis, mother and child health (PMI), addiction and sexual health centres, and walk-in care. Legal entities and head offices, services without public reception (home help and home nursing), social housing and care, schools and administrations have none. A health centre’s phone number and the care it offers may come from the Assurance Maladie’s directory, when its FINESS number and postcode are the same there.",
 				"Pages show facts only, in a neutral order: there are no ratings, no reviews and no paid ranking."
 			]
 		},
@@ -1104,7 +1110,8 @@
 			"heading": "Objecting to a page",
 			"body": [
 				"Under article 21 of the GDPR, a practitioner can object to the publication of their page. Apercura publishes the directory on the basis of a legitimate interest: informing the public from public data.",
-				"An unclaimed page will be hidden as soon as the request is received, then deleted after a light check of the request. A claimed page can be removed by its holder at any time. A removed page is deleted with its data; all that is kept is a record of the removal (the RPPS number, the country, the reason, who recorded it and when), so that the page does not come back with the next imports. A holder who removes their page also keeps, in their account only and never published, the name, title, profession and RPPS number shown in their space, their claim and the places their agenda uses."
+				"An unclaimed page will be hidden as soon as the request is received, then deleted after a light check of the request. A claimed page can be removed by its holder at any time. A removed page is deleted with its data; all that is kept is a record of the removal (the RPPS number, the country, the reason, who recorded it and when), so that the page does not come back with the next imports. A holder who removes their page also keeps, in their account only and never published, the name, title, profession and RPPS number shown in their space, their claim and the places their agenda uses.",
+				"An establishment is sometimes named after a person (a pharmacy, for instance). That person can object to the establishment’s page in the same way, through the report form: the page is removed and all that is kept is a record of the removal (the FINESS number, the country, the reason, who recorded it and when)."
 			],
 			"formTitle": "Ask for the removal of a page",
 			"formBody": "For an unclaimed page. The page is hidden at once, then deleted after a light check. A claimed page is removed by its holder, from their space."
@@ -1202,6 +1209,7 @@
 				"heading": "Directory: data about practitioners",
 				"body": [
 					"Data: last name, first name, title, RPPS number, profession, specialties and skills, places and modes of practice, published phone numbers (by the register or, failing that, for the same practitioner at the same address, by the Assurance Maladie's directory), conventionnement sector, OPTAM membership and Carte Vitale acceptance. A practitioner who claims their page can add their hours, fees, languages, a photo and a presentation.",
+					"Establishments: name, category, FINESS number, address, location and phone number, from the FINESS register and, for a health centre, the Assurance Maladie’s directory. They are legal entities, but an establishment’s name (a pharmacy’s, for instance) may be a person’s: that person can object to the page as a practitioner can. An establishment’s SIRET number is never kept.",
 					"Sources: the Annuaire Santé of the Agence du numérique en santé, the FINESS register and the Assurance Maladie directory, reused under the Licence Ouverte 2.0 and refreshed every week.",
 					"Purpose: letting the public find a health practitioner, where they practise and how to reach them. Legal basis: the legitimate interest of informing the public from public data (GDPR article 6.1.f).",
 					"Retention: as long as the practitioner is listed in the public registers. An unclaimed page disappears after two weekly updates in which the practitioner is no longer in the register; a page removed after an objection is deleted at once and never published again: all that is kept is a record of the removal (the RPPS number, the country, the reason, who recorded it and when).",
@@ -1888,20 +1896,40 @@
 				"practitioner": "Institutions"
 			}
 		},
-		"placeIn": "{kind, select, department {{code, select, 04000 {in the Brussels-Capital Region} other {in the province of {name}}}} other {in {name}}}"
+		"placeIn": "{kind, select, department {{code, select, 04000 {in the Brussels-Capital Region} other {in the province of {name}}}} other {in {name}}}",
+		"establishments": {
+			"count": "{count, plural, one {# establishment} other {# establishments}}",
+			"departmentsIntro": "Choose a department to see its establishments and communes.",
+			"hubLead": "{count, plural, one {France’s national register FINESS+ lists # establishment of this kind in France.} other {France’s national register FINESS+ lists # establishments of this kind in France.}}",
+			"hubMetaDescription": "{count, plural, one {{listing} in France: # establishment in the national register FINESS+, by department, with {phone, select, yes {address and phone number} other {address}}.} other {{listing} in France: # establishments in the national register FINESS+, by department, with {phone, select, yes {addresses and phone numbers} other {addresses}}.}}",
+			"hubMetaTitle": "{count, plural, one {{listing} in France: # establishment · Apercura} other {{listing} in France: # establishments · Apercura}}",
+			"lead": "{count, plural, one {France’s national register FINESS+ lists # establishment of this kind in {place}.} other {France’s national register FINESS+ lists # establishments of this kind in {place}.}}",
+			"metaDescription": "{count, plural, one {{listing} in {place}: # establishment in France’s national register FINESS+, with {phone, select, yes {address, phone number and map} other {address and map}}.} other {{listing} in {place}: # establishments in France’s national register FINESS+, with {phone, select, yes {addresses, phone numbers and maps} other {addresses and maps}}.}}",
+			"metaDescriptionPage": "{count, plural, one {Page {page} of {pages}: {listing} in {place}, # establishment in France’s national register FINESS+.} other {Page {page} of {pages}: {listing} in {place}, # establishments in France’s national register FINESS+.}}",
+			"metaDescriptionPageRange": "{count, plural, one {Page {page} of {pages}, {first} to {last}: {listing} in {place}, # establishment in the register FINESS+.} other {Page {page} of {pages}, {first} to {last}: {listing} in {place}, # establishments in the register FINESS+.}}",
+			"metaTitle": "{count, plural, one {{listing} in {place}: # establishment · Apercura} other {{listing} in {place}: # establishments · Apercura}}",
+			"pages": "{count, plural, one {# page} other {# pages}}",
+			"practitionersHeading": "{count, plural, one {The establishment} other {The # establishments}}",
+			"columns": {
+				"practitioner": "Establishments"
+			},
+			"facts": {
+				"sources": "FINESS+ (French Ministry of Health)"
+			}
+		}
 	},
 	"Directory": {
 		"metaTitle": "Directory of health practitioners by place · Apercura",
-		"metaDescription": "Every department of France with its health practitioners, from the national register: doctors, dentists, midwives, nurses, physiotherapists…",
+		"metaDescription": "Every department of France with its health practitioners and establishments: doctors, dentists, nurses, physios, pharmacies, nursing homes, laboratories…",
 		"title": "Directory by place",
-		"lead": "{count, plural, one {# practitioner with a place of practice, by department.} other {# practitioners with a place of practice, by department.}}",
+		"lead": "{count, plural, one {# page of a practitioner or an establishment, by department.} other {# pages of practitioners and establishments, by department.}}",
 		"otherRegion": "Other places",
 		"emptyTitle": "The directory is not imported yet",
 		"emptyBody": "The national register has not been imported on this server yet. Come back after the next import.",
 		"placeMetaTitle": "Health practitioners in {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# practitioner in {place}, by specialty, from the national register.} other {# practitioners in {place}, by specialty, from the national register.}}",
+		"placeMetaDescription": "{count, plural, one {# page in {place}, by specialty or kind of establishment, from the national registers.} other {# pages in {place}, by specialty or kind of establishment, from the national registers.}}",
 		"placeTitle": "Health practitioners in {place}",
-		"placeLead": "{count, plural, one {# practitioner with a place of practice in {place}.} other {# practitioners with a place of practice in {place}.}}",
+		"placeLead": "{count, plural, one {# page of a practitioner or an establishment in {place}.} other {# pages of practitioners and establishments in {place}.}}",
 		"specialtiesHeading": "By specialty",
 		"communesHeading": "Communes of {place}",
 		"arrondissementsHeading": "By arrondissement",
@@ -1914,20 +1942,29 @@
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
 		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {address, switchboard and} other {address and}} the # practitioner who work there, from the national register.} other {{name}: {phone, select, yes {address, switchboard and} other {address and}} the # practitioners who work there, from the national register.}}",
+		"metaDescriptionOwn": "{kind} in {place}: {name}. {phone, select, yes {Address, phone number and map} other {Address and map}}, from France’s national register FINESS+.",
+		"metaDescriptionOwnShort": "{kind} in {place}: {name}, from France’s national register FINESS+.",
+		"metaDescriptionOwnNoPlace": "{kind}: {name}. {phone, select, yes {Address, phone number and map} other {Address and map}}, from France’s national register FINESS+.",
 		"directory": "Directory",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. The national register lists # practitioner working here.} other {{kind}. The national register lists # practitioners working here.}}",
+		"leadOwn": "{kind} in {place}, as listed in France’s national register of health and social care establishments (FINESS+).",
+		"leadOwnNoPlace": "{kind}, as listed in France’s national register of health and social care establishments (FINESS+).",
 		"addressHeading": "Address",
 		"finess": "FINESS number",
+		"specialties": "Care offered",
 		"action": {
 			"call": "Appointments are made through the establishment. Call its switchboard and ask for the department you need.",
+			"callDirect": "Call the establishment directly: it can tell you its opening hours and what it offers.",
 			"noPhone": "No phone number is published for this establishment.",
 			"noPhoneHint": "Look up its details on its own website or on ameli.fr."
 		},
 		"practitionersHeading": "{count, plural, one {The practitioner working here} other {The # practitioners working here}}",
 		"practitionersIntro": "By specialty, in alphabetical order.",
 		"otherProfessions": "Other professions",
-		"source": "Annuaire Santé (ANS) and FINESS+"
+		"source": "Annuaire Santé (ANS) and FINESS+",
+		"sourceFiness": "FINESS+ (French Ministry of Health)",
+		"sourceFinessAmeli": "FINESS+ (French Ministry of Health) and the Assurance Maladie’s health directory"
 	},
 	"SearchForm": {
 		"specialties": "Specialties",
@@ -2301,7 +2338,22 @@
 			"vydajna-zdravotnickych-pomocok": "Medical device outlet",
 			"lyfjabudin": "Pharmacy",
 			"lyfjautibuid": "Pharmacy branch",
-			"laeknastodin": "Medical centre"
+			"laeknastodin": "Medical centre",
+			"pharmacie": "Pharmacy",
+			"laboratoire": "Medical laboratory",
+			"ehpad": "Nursing home (EHPAD)",
+			"centre-de-sante": "Health centre",
+			"maison-de-sante": "Multidisciplinary health centre",
+			"centre-medico-psychologique": "Mental health centre (CMP)",
+			"centre-medico-psycho-pedagogique": "Child guidance centre (CMPP)",
+			"hopital": "Hospital",
+			"clinique": "Private clinic",
+			"hopital-psychiatrique": "Psychiatric hospital or clinic",
+			"centre-de-dialyse": "Dialysis centre",
+			"centre-de-pmi": "Mother and child health centre (PMI)",
+			"centre-d-addictologie": "Addiction centre",
+			"centre-de-sante-sexuelle": "Sexual health centre",
+			"soins-non-programmes": "Walk-in care centre"
 		},
 		"listing": {
 			"aerzte": "Doctors without a stated specialty",
@@ -2687,7 +2739,22 @@
 			"vydajne-zdravotnickych-pomocok": "Medical device outlets",
 			"lyfjabudir": "Pharmacies",
 			"lyfjautibu": "Pharmacy branches",
-			"laeknastodvar": "Medical centres"
+			"laeknastodvar": "Medical centres",
+			"pharmacie": "Pharmacy",
+			"laboratoire": "Medical laboratory",
+			"ehpad": "Nursing home (EHPAD)",
+			"centre-de-sante": "Health centre",
+			"maison-de-sante": "Multidisciplinary health centre",
+			"centre-medico-psychologique": "Mental health centre (CMP)",
+			"centre-medico-psycho-pedagogique": "Child guidance centre (CMPP)",
+			"hopital": "Hospital",
+			"clinique": "Private clinic",
+			"hopital-psychiatrique": "Psychiatric hospital or clinic",
+			"centre-de-dialyse": "Dialysis centre",
+			"centre-de-pmi": "Mother and child health centre (PMI)",
+			"centre-d-addictologie": "Addiction centre",
+			"centre-de-sante-sexuelle": "Sexual health centre",
+			"soins-non-programmes": "Walk-in care"
 		},
 		"practiceKind": {
 			"office": "Practice",

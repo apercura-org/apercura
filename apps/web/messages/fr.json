@@ -1,7 +1,7 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "L’annuaire ouvert et l’outil de rendez-vous gratuit des médecins, dentistes, sages-femmes, infirmiers, kinés, podologues, orthophonistes et orthoptistes.",
+		"description": "L’annuaire ouvert des médecins, dentistes, sages-femmes, infirmiers, kinés, pharmacies, EHPAD, laboratoires et hôpitaux, et des rendez-vous gratuits.",
 		"proTitle": "Votre page existe déjà · Apercura",
 		"proDescription": "Une page factuelle pour chaque médecin, dentiste, sage-femme et paramédical libéral rattaché à un lieu de soins en France. Réclamez la vôtre.",
 		"searchTitle": "Recherche · Apercura",
@@ -113,7 +113,7 @@
 	},
 	"HomePage": {
 		"title": "Trouvez un professionnel de santé en France",
-		"hook": "Chaque médecin, dentiste et sage-femme, et chaque infirmier, kinésithérapeute, pédicure-podologue, orthophoniste et orthoptiste libéral que le registre rattache à un lieu de soins a déjà sa page.",
+		"hook": "Chaque médecin, dentiste et sage-femme, et chaque infirmier, kinésithérapeute, pédicure-podologue, orthophoniste et orthoptiste libéral que le registre rattache à un lieu de soins a déjà sa page, comme chaque pharmacie, EHPAD, laboratoire, centre de santé, clinique et hôpital du répertoire des établissements.",
 		"figure": "{count, plural, one {# fiche, gratuite pour tous.} many {# de fiches, gratuites pour tous.} other {# fiches, gratuites pour tous.}}",
 		"quickAccess": "Accès rapide",
 		"specimen": {
@@ -283,7 +283,7 @@
 		"unknownPlaceSuggest": "Vouliez-vous dire l’un de ces lieux ?",
 		"unknownPlaceBody": "Vérifiez l’orthographe, ou saisissez un code postal.",
 		"unlistedTitle": "« {who} » n’est pas encore dans l’annuaire",
-		"unlistedBody": "En France, l’annuaire recense pour l’instant les médecins, les chirurgiens-dentistes, les sages-femmes, et les infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux. Cherchez plutôt un nom, ou parcourez l’annuaire.",
+		"unlistedBody": "En France, l’annuaire recense pour l’instant les médecins, les chirurgiens-dentistes, les sages-femmes, et les infirmiers, masseurs-kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux, ainsi que les pharmacies, EHPAD, laboratoires, centres de santé, cliniques et hôpitaux. Cherchez plutôt un nom, ou parcourez l’annuaire.",
 		"regionalGapTitle": "{area} : zone pas encore couverte",
 		"regionalGapBody": "{listing} : les listes ouvertes dont l’annuaire est tiré ne couvrent pour l’instant que {areas}. Cherchez un lieu dans l’une de ces zones, ou voyez toutes les zones couvertes.",
 		"regionalGapBodyMany": "{listing} : les listes ouvertes dont l’annuaire est tiré ne couvrent pour l’instant que certaines zones ({count} en tout), pas encore celle-ci. Voyez toutes les zones couvertes.",
@@ -890,12 +890,12 @@
 		"metaTitle": "À propos · Apercura",
 		"metaDescription": "Une page factuelle, issue de données ouvertes, pour chaque médecin, dentiste, sage-femme et paramédical libéral rattaché à un lieu de soins en France.",
 		"title": "À propos d’Apercura",
-		"lead": "Un annuaire ouvert des médecins, chirurgiens-dentistes et sages-femmes, et des infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux de France, et un outil de rendez-vous gratuit pour ceux qui le souhaitent.",
+		"lead": "Un annuaire ouvert des médecins, chirurgiens-dentistes et sages-femmes, des infirmiers, kinésithérapeutes, pédicures-podologues, orthophonistes et orthoptistes libéraux, et des pharmacies, EHPAD, laboratoires, centres de santé et hôpitaux de France, et un outil de rendez-vous gratuit pour ceux qui le souhaitent.",
 		"sections": {
 			"what": {
 				"heading": "Ce que fait Apercura",
 				"body": [
-					"Apercura publie une page pour chaque médecin, chirurgien-dentiste et sage-femme, et pour chaque infirmier, masseur-kinésithérapeute, pédicure-podologue, orthophoniste et orthoptiste libéral, que le registre national des professionnels de santé rattache à un cabinet, un centre de santé ou un hôpital, à partir de ce registre et d’autres données publiques ouvertes. La page des données précise qui n’en a pas.",
+					"Apercura publie une page pour chaque médecin, chirurgien-dentiste et sage-femme, et pour chaque infirmier, masseur-kinésithérapeute, pédicure-podologue, orthophoniste et orthoptiste libéral, que le registre national des professionnels de santé rattache à un cabinet, un centre de santé ou un hôpital, à partir de ce registre et d’autres données publiques ouvertes. Chaque établissement que les patients fréquentent ou appellent (pharmacie, EHPAD, laboratoire, centre ou maison de santé, CMP, clinique, hôpital…) a aussi sa page, d’après le répertoire national des établissements FINESS+. La page des données précise qui n’en a pas.",
 					"Les patients trouvent n’importe quel professionnel, pas seulement ceux qui paient une plateforme. Les professionnels peuvent revendiquer leur page gratuitement, la vérifier et la compléter. La prise de rendez-vous en ligne, gratuite et sans compte patient, ouvrira plus tard."
 				]
 			},
@@ -1007,7 +1007,7 @@
 	},
 	"DataPage": {
 		"metaTitle": "Données et sources · Apercura",
-		"metaDescription": "D’où viennent les pages des professionnels : sources, licences, dates de mise à jour, comment corriger une erreur et comment s’opposer à une page.",
+		"metaDescription": "D’où viennent les pages des professionnels et établissements : sources, licences, mises à jour, comment corriger une erreur ou s’opposer à une page.",
 		"title": "Données et sources",
 		"lead": "Chaque page est construite à partir de données publiques ouvertes. Voici d’où elles viennent, quand elles ont été mises à jour, et comment corriger ou retirer une page.",
 		"status": {
@@ -1048,12 +1048,17 @@
 				"finess": {
 					"name": "FINESS+ structures",
 					"producer": "Agence du numérique en santé",
-					"use": "Noms et emplacements des établissements"
+					"use": "Pages des établissements (pharmacies, EHPAD, laboratoires, hôpitaux…) : noms, catégories, adresses, emplacements, téléphones"
 				},
 				"ameli": {
 					"name": "Annuaire santé Ameli",
 					"producer": "Caisse nationale de l’Assurance Maladie",
 					"use": "Secteur de conventionnement, OPTAM, Carte Vitale"
+				},
+				"ameliCds": {
+					"name": "Annuaire santé Ameli : centres de santé",
+					"producer": "Caisse nationale de l’Assurance Maladie",
+					"use": "Téléphones et soins proposés des centres de santé"
 				},
 				"geo": {
 					"name": "Communes et départements (geo.api.gouv.fr)",
@@ -1078,10 +1083,11 @@
 			"sourceLabel": "Source"
 		},
 		"rules": {
-			"heading": "Quels professionnels ont une page",
+			"heading": "Quels professionnels et établissements ont une page",
 			"body": [
 				"Un professionnel a une page publique quand le registre le mentionne avec au moins une activité ouverte aux patients (cabinet, centre de santé ou hôpital) à une adresse. Les personnes sans lieu d’exercice fixe gardent une fiche qu’elles peuvent revendiquer, mais pas de page publique.",
 				"N’ont donc pas de page publique : les inscrits sans activité déclarée (des retraités pour la plupart), les remplaçants et les autres professionnels que le registre ne rattache à aucun lieu, et ceux qui n’exercent qu’en dehors des soins aux patients reçus sur place : santé au travail, médecine scolaire, Assurance Maladie, administrations, établissements pour personnes âgées ou handicapées, téléconsultation, Service de santé des armées. C’est pourquoi l’annuaire compte moins de médecins que les statistiques de la DREES, qui incluent les remplaçants et ces activités.",
+				"Un établissement a sa propre page quand le répertoire FINESS+ le recense, ouvert, dans une catégorie que les patients fréquentent ou appellent : pharmacies, EHPAD, laboratoires de biologie médicale, centres et maisons de santé, centres médico-psychologiques (CMP et CMPP), hôpitaux et cliniques, établissements psychiatriques, centres de dialyse, de PMI, d’addictologie et de santé sexuelle, lieux de soins non programmés. Les entités juridiques et les sièges, les services sans accueil du public (aide et soins à domicile), l’hébergement social et médico-social, les écoles et les administrations n’en ont pas. Le téléphone et les soins proposés d’un centre de santé peuvent venir de l’annuaire de l’Assurance Maladie, quand son numéro FINESS et son code postal y sont les mêmes.",
 				"Les pages ne montrent que des faits, dans un ordre neutre : ni note, ni avis, ni classement payant."
 			]
 		},
@@ -1104,7 +1110,8 @@
 			"heading": "S’opposer à une page",
 			"body": [
 				"En vertu de l’article 21 du RGPD, un professionnel peut s’opposer à la publication de sa page. Apercura publie l’annuaire sur le fondement de l’intérêt légitime : informer le public à partir de données publiques.",
-				"Une page non revendiquée sera masquée dès réception de la demande, puis supprimée après une vérification légère de la demande. Une page revendiquée peut être retirée à tout moment par son titulaire. Une page retirée est supprimée avec ses données ; seule reste une trace du retrait (le numéro RPPS, le pays, le motif, qui l’a enregistré et quand), pour qu’elle ne revienne pas avec les imports suivants. Un titulaire qui retire sa page garde aussi, dans son seul compte et sans publication, le nom, le titre, la profession et le numéro RPPS affichés dans son espace, sa revendication et les lieux qu’utilise son agenda."
+				"Une page non revendiquée sera masquée dès réception de la demande, puis supprimée après une vérification légère de la demande. Une page revendiquée peut être retirée à tout moment par son titulaire. Une page retirée est supprimée avec ses données ; seule reste une trace du retrait (le numéro RPPS, le pays, le motif, qui l’a enregistré et quand), pour qu’elle ne revienne pas avec les imports suivants. Un titulaire qui retire sa page garde aussi, dans son seul compte et sans publication, le nom, le titre, la profession et le numéro RPPS affichés dans son espace, sa revendication et les lieux qu’utilise son agenda.",
+				"Le nom d’un établissement est parfois celui d’une personne (une pharmacie, par exemple). Cette personne peut s’opposer de la même façon à la page de l’établissement, par le formulaire de signalement : la page est retirée et seule reste une trace du retrait (le numéro FINESS, le pays, le motif, qui l’a enregistré et quand)."
 			],
 			"formTitle": "Demander le retrait d’une page",
 			"formBody": "Pour une page non revendiquée. La page est masquée tout de suite, puis supprimée après une vérification légère. Une page revendiquée se retire par son titulaire, depuis son espace."
@@ -1202,6 +1209,7 @@
 				"heading": "Annuaire : les données sur les professionnels",
 				"body": [
 					"Données : nom, prénom, civilité, numéro RPPS, profession, spécialités et savoir-faire, lieux et modes d’exercice, téléphones publiés (par le registre, ou à défaut, pour le même professionnel à la même adresse, par l’annuaire de l’Assurance Maladie), secteur de conventionnement, adhésion à l’OPTAM et acceptation de la carte Vitale. Un professionnel qui revendique sa page peut y ajouter ses horaires, ses honoraires, ses langues, une photo et une présentation.",
+					"Établissements : nom, catégorie, numéro FINESS, adresse, emplacement et téléphone, d’après le répertoire FINESS et, pour un centre de santé, l’annuaire de l’Assurance Maladie. Ce sont des personnes morales, mais le nom d’un établissement (une pharmacie, par exemple) peut être celui d’une personne : elle peut s’opposer à la page comme un professionnel. Le numéro SIRET d’un établissement n’est jamais repris.",
 					"Sources : l’Annuaire Santé de l’Agence du numérique en santé, le répertoire FINESS et l’annuaire de l’Assurance Maladie, réutilisés sous Licence Ouverte 2.0 et mis à jour chaque semaine.",
 					"Finalité : permettre au public de trouver un professionnel de santé, ses lieux d’exercice et la façon de le joindre. Base légale : l’intérêt légitime d’informer le public à partir de données publiques (article 6.1.f du RGPD).",
 					"Durée : tant que le professionnel figure dans les registres publics. Une page non revendiquée disparaît après deux mises à jour hebdomadaires où le professionnel ne figure plus dans le registre ; une page retirée sur opposition est supprimée aussitôt et n’est plus jamais republiée : seule reste une trace du retrait (le numéro RPPS, le pays, le motif, qui l’a enregistré et quand).",
@@ -1888,20 +1896,40 @@
 				"practitioner": "Établissements"
 			}
 		},
-		"placeIn": "{kind, select, department {{code, select, 10000 {dans la province d’{name}} 20001 {dans la province du {name}} 20002 {dans la province du {name}} 04000 {dans la Région de {name}} other {dans la province de {name}}}} other {à {name}}}"
+		"placeIn": "{kind, select, department {{code, select, 10000 {dans la province d’{name}} 20001 {dans la province du {name}} 20002 {dans la province du {name}} 04000 {dans la Région de {name}} other {dans la province de {name}}}} other {à {name}}}",
+		"establishments": {
+			"count": "{count, plural, one {# établissement} many {# établissements} other {# établissements}}",
+			"departmentsIntro": "Choisissez un département pour voir ses établissements et ses communes.",
+			"hubLead": "{count, plural, one {Le répertoire national FINESS+ compte # établissement de ce type en France.} many {Le répertoire national FINESS+ compte # établissements de ce type en France.} other {Le répertoire national FINESS+ compte # établissements de ce type en France.}}",
+			"hubMetaDescription": "{count, plural, one {{listing} en France : # établissement au répertoire national FINESS+, par département, avec {phone, select, yes {adresse et téléphone} other {adresse}}.} many {{listing} en France : # établissements au répertoire national FINESS+, par département, avec {phone, select, yes {adresses et téléphones} other {adresses}}.} other {{listing} en France : # établissements au répertoire national FINESS+, par département, avec {phone, select, yes {adresses et téléphones} other {adresses}}.}}",
+			"hubMetaTitle": "{count, plural, one {{listing} en France : # établissement · Apercura} many {{listing} en France : # établissements · Apercura} other {{listing} en France : # établissements · Apercura}}",
+			"lead": "{count, plural, one {Le répertoire national FINESS+ compte # établissement de ce type à {place}.} many {Le répertoire national FINESS+ compte # établissements de ce type à {place}.} other {Le répertoire national FINESS+ compte # établissements de ce type à {place}.}}",
+			"metaDescription": "{count, plural, one {{listing} à {place} : # établissement au répertoire national FINESS+, avec {phone, select, yes {adresse, téléphone et plan d’accès} other {adresse et plan d’accès}}.} many {{listing} à {place} : # établissements au répertoire national FINESS+, avec {phone, select, yes {adresse, téléphone et plan d’accès} other {adresse et plan d’accès}}.} other {{listing} à {place} : # établissements au répertoire national FINESS+, avec {phone, select, yes {adresse, téléphone et plan d’accès} other {adresse et plan d’accès}}.}}",
+			"metaDescriptionPage": "{count, plural, one {Page {page} sur {pages} : {listing} à {place}, # établissement au répertoire national FINESS+.} many {Page {page} sur {pages} : {listing} à {place}, # établissements au répertoire national FINESS+.} other {Page {page} sur {pages} : {listing} à {place}, # établissements au répertoire national FINESS+.}}",
+			"metaDescriptionPageRange": "{count, plural, one {Page {page} sur {pages}, de {first} à {last} : {listing} à {place}, # établissement au répertoire FINESS+.} many {Page {page} sur {pages}, de {first} à {last} : {listing} à {place}, # établissements au répertoire FINESS+.} other {Page {page} sur {pages}, de {first} à {last} : {listing} à {place}, # établissements au répertoire FINESS+.}}",
+			"metaTitle": "{count, plural, one {{listing} à {place} : # établissement · Apercura} many {{listing} à {place} : # établissements · Apercura} other {{listing} à {place} : # établissements · Apercura}}",
+			"pages": "{count, plural, one {# fiche} many {# fiches} other {# fiches}}",
+			"practitionersHeading": "{count, plural, one {L’établissement} many {Les # établissements} other {Les # établissements}}",
+			"columns": {
+				"practitioner": "Établissements"
+			},
+			"facts": {
+				"sources": "FINESS+ (ministère de la Santé)"
+			}
+		}
 	},
 	"Directory": {
 		"metaTitle": "Annuaire des professionnels de santé par lieu · Apercura",
-		"metaDescription": "Chaque département de France avec ses professionnels de santé, d’après le registre national : médecins, dentistes, sages-femmes, infirmiers, kinés…",
+		"metaDescription": "Chaque département de France avec ses professionnels et établissements de santé : médecins, dentistes, infirmiers, kinés, pharmacies, EHPAD, laboratoires…",
 		"title": "Annuaire par lieu",
-		"lead": "{count, plural, one {# praticien avec un lieu d’exercice, par département.} many {# praticiens avec un lieu d’exercice, par département.} other {# praticiens avec un lieu d’exercice, par département.}}",
+		"lead": "{count, plural, one {# fiche de praticien ou d’établissement, par département.} many {# fiches de praticiens et d’établissements, par département.} other {# fiches de praticiens et d’établissements, par département.}}",
 		"otherRegion": "Autres lieux",
 		"emptyTitle": "L’annuaire n’est pas encore importé",
 		"emptyBody": "Le registre national n’a pas encore été importé sur ce serveur. Revenez après le prochain import.",
 		"placeMetaTitle": "Professionnels de santé à {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# praticien à {place}, par spécialité, d’après le registre national.} many {# praticiens à {place}, par spécialité, d’après le registre national.} other {# praticiens à {place}, par spécialité, d’après le registre national.}}",
+		"placeMetaDescription": "{count, plural, one {# fiche à {place}, par spécialité ou type d’établissement, d’après les registres nationaux.} many {# fiches à {place}, par spécialité ou type d’établissement, d’après les registres nationaux.} other {# fiches à {place}, par spécialité ou type d’établissement, d’après les registres nationaux.}}",
 		"placeTitle": "Professionnels de santé à {place}",
-		"placeLead": "{count, plural, one {# praticien avec un lieu d’exercice à {place}.} many {# praticiens avec un lieu d’exercice à {place}.} other {# praticiens avec un lieu d’exercice à {place}.}}",
+		"placeLead": "{count, plural, one {# fiche de praticien ou d’établissement à {place}.} many {# fiches de praticiens et d’établissements à {place}.} other {# fiches de praticiens et d’établissements à {place}.}}",
 		"specialtiesHeading": "Par spécialité",
 		"communesHeading": "Communes de {place}",
 		"arrondissementsHeading": "Par arrondissement",
@@ -1914,20 +1942,29 @@
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
 		"metaDescription": "{count, plural, one {{name} : {phone, select, yes {adresse, standard et} other {adresse et}} le praticien qui y exerce, d’après le registre national.} many {{name} : {phone, select, yes {adresse, standard et} other {adresse et}} les # praticiens qui y exercent, d’après le registre national.} other {{name} : {phone, select, yes {adresse, standard et} other {adresse et}} les # praticiens qui y exercent, d’après le registre national.}}",
+		"metaDescriptionOwn": "{kind} à {place} : {name}. {phone, select, yes {Adresse, téléphone et plan d’accès} other {Adresse et plan d’accès}}, d’après le répertoire national FINESS+.",
+		"metaDescriptionOwnShort": "{kind} à {place} : {name}, d’après le répertoire national FINESS+.",
+		"metaDescriptionOwnNoPlace": "{kind} : {name}. {phone, select, yes {Adresse, téléphone et plan d’accès} other {Adresse et plan d’accès}}, d’après le répertoire national FINESS+.",
 		"directory": "Annuaire",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. Le registre national y compte # praticien.} many {{kind}. Le registre national y compte # praticiens.} other {{kind}. Le registre national y compte # praticiens.}}",
+		"leadOwn": "{kind} à {place}, d’après le répertoire national des établissements sanitaires et sociaux (FINESS+).",
+		"leadOwnNoPlace": "{kind}, d’après le répertoire national des établissements sanitaires et sociaux (FINESS+).",
 		"addressHeading": "Adresse",
 		"finess": "Numéro FINESS",
+		"specialties": "Soins proposés",
 		"action": {
 			"call": "Les rendez-vous se prennent auprès de l’établissement. Appelez son standard et demandez le service qu’il vous faut.",
+			"callDirect": "Appelez directement l’établissement : il vous renseignera sur ses horaires et ses services.",
 			"noPhone": "Aucun numéro de téléphone n’est publié pour cet établissement.",
 			"noPhoneHint": "Cherchez ses coordonnées sur son propre site ou sur ameli.fr."
 		},
 		"practitionersHeading": "{count, plural, one {Le praticien qui y exerce} many {Les # praticiens qui y exercent} other {Les # praticiens qui y exercent}}",
 		"practitionersIntro": "Par spécialité, par ordre alphabétique.",
 		"otherProfessions": "Autres professions",
-		"source": "Annuaire Santé (ANS) et FINESS+"
+		"source": "Annuaire Santé (ANS) et FINESS+",
+		"sourceFiness": "FINESS+ (ministère de la Santé)",
+		"sourceFinessAmeli": "FINESS+ (ministère de la Santé) et annuaire santé de l’Assurance Maladie"
 	},
 	"SearchForm": {
 		"specialties": "Spécialités",
@@ -2301,7 +2338,22 @@
 			"vydajna-zdravotnickych-pomocok": "Point de vente de dispositifs médicaux",
 			"lyfjabudin": "Pharmacie",
 			"lyfjautibuid": "Antenne de pharmacie",
-			"laeknastodin": "Centre médical"
+			"laeknastodin": "Centre médical",
+			"pharmacie": "Pharmacie",
+			"laboratoire": "Laboratoire de biologie médicale",
+			"ehpad": "EHPAD",
+			"centre-de-sante": "Centre de santé",
+			"maison-de-sante": "Maison de santé",
+			"centre-medico-psychologique": "Centre médico-psychologique (CMP)",
+			"centre-medico-psycho-pedagogique": "Centre médico-psycho-pédagogique (CMPP)",
+			"hopital": "Hôpital",
+			"clinique": "Clinique",
+			"hopital-psychiatrique": "Hôpital ou clinique psychiatrique",
+			"centre-de-dialyse": "Centre de dialyse",
+			"centre-de-pmi": "Centre de protection maternelle et infantile (PMI)",
+			"centre-d-addictologie": "Centre d’addictologie",
+			"centre-de-sante-sexuelle": "Centre de santé sexuelle",
+			"soins-non-programmes": "Lieu de soins non programmés"
 		},
 		"listing": {
 			"aerzte": "Médecins sans spécialité indiquée",
@@ -2687,7 +2739,22 @@
 			"vydajne-zdravotnickych-pomocok": "Points de vente de dispositifs médicaux",
 			"lyfjabudir": "Pharmacies",
 			"lyfjautibu": "Antennes de pharmacie",
-			"laeknastodvar": "Centres médicaux"
+			"laeknastodvar": "Centres médicaux",
+			"pharmacie": "Pharmacie",
+			"laboratoire": "Laboratoire de biologie médicale",
+			"ehpad": "EHPAD",
+			"centre-de-sante": "Centre de santé",
+			"maison-de-sante": "Maison de santé",
+			"centre-medico-psychologique": "Centre médico-psychologique (CMP)",
+			"centre-medico-psycho-pedagogique": "Centre médico-psycho-pédagogique (CMPP)",
+			"hopital": "Hôpital",
+			"clinique": "Clinique",
+			"hopital-psychiatrique": "Hôpital ou clinique psychiatrique",
+			"centre-de-dialyse": "Centre de dialyse",
+			"centre-de-pmi": "Centre de PMI",
+			"centre-d-addictologie": "Centre d’addictologie",
+			"centre-de-sante-sexuelle": "Centre de santé sexuelle",
+			"soins-non-programmes": "Soins non programmés"
 		},
 		"practiceKind": {
 			"office": "Cabinet",

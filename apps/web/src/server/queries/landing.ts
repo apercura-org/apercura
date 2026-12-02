@@ -1,6 +1,7 @@
 import "server-only";
 
 import { LISTING_PAGE_SIZE } from "@apercura/core";
+import { isFrEstablishmentListingSlug } from "@apercura/core/taxonomy";
 import type { Sql } from "@apercura/db";
 import { cacheLife, cacheTag } from "next/cache";
 import { NOT_DEPARTMENT_CITY, REGION_LISTING_MARKETS } from "~/lib/places";
@@ -153,9 +154,13 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 	}
 
 	const nearby = await nearbyPlaces(country, listingSlug, place);
-	const establishments = (
-		place ? await establishmentsOf(country, listingSlug, place, isCity) : []
-	).map((item) => ({ ...item, name: label(item.name) ?? item.name }));
+	const establishments =
+		// An establishments' listing (#323) lists the establishments themselves.
+		(
+			place && !isFrEstablishmentListingSlug(listingSlug)
+				? await establishmentsOf(country, listingSlug, place, isCity)
+				: []
+		).map((item) => ({ ...item, name: label(item.name) ?? item.name }));
 	return { landing, rows, nearby, establishments };
 }
 

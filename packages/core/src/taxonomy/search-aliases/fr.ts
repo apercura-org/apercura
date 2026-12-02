@@ -2,7 +2,8 @@ import type { SearchAliasTable } from "./types";
 
 /**
  * France: everyday words for the listings of physicians, dental surgeons, midwives and nurses,
- * and for the professions the registry publishes but the directory does not import yet
+ * for the kinds of establishments FINESS+ lists (pharmacies, EHPAD, laboratories…, #323), and
+ * for the professions the registry publishes but the directory does not import yet
  * (`FR_PROFESSIONS` with `enabled: false`), which read as "not listed here yet". The official
  * labels (`taxonomy.listing.*` of the fr, en, de, es and it catalogs) already match and are not
  * repeated.
@@ -84,15 +85,7 @@ export const FR_SEARCH_ALIASES = {
 			allergologue: ["allergo", "allergologie", "allergologiste"],
 			"anesthesiste-reanimateur": ["anesthésiste", "anesthésie", "anesthésiologiste"],
 			anatomopathologiste: ["anapath", "anatomopathologie", "anatomo-pathologiste"],
-			"biologiste-medical": [
-				"biologiste",
-				"biologie médicale",
-				"laboratoire",
-				"labo",
-				"laboratoire d'analyses",
-				"laboratoire d'analyses médicales",
-				"analyses médicales",
-			],
+			"biologiste-medical": ["biologiste", "biologie médicale"],
 			"chirurgien-general": ["chirurgien", "chirurgienne", "chirurgie", "chirurgie générale"],
 			"chirurgien-maxillo-facial": ["chirurgie maxillo-faciale", "maxillo-facial"],
 			"chirurgien-orthopediste": [
@@ -166,7 +159,74 @@ export const FR_SEARCH_ALIASES = {
 			urgentiste: ["médecin urgentiste", "médecine d'urgence"],
 			urologue: ["uro", "urologie"],
 			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
-			pharmacien: ["pharmacie", "pharmacienne", "pharmacie de garde", "officine"],
+			pharmacien: ["pharmacienne"],
+			// The establishments of FINESS+ (#323), listed by kind.
+			pharmacie: ["pharmacie de garde", "officine", "pharmacie d'officine"],
+			laboratoire: [
+				"labo",
+				"laboratoire d'analyses",
+				"laboratoire d'analyses médicales",
+				"laboratoire de biologie médicale",
+				"analyses médicales",
+				"prise de sang",
+				"LBM",
+			],
+			ehpad: [
+				"maison de retraite",
+				"maison de retraite médicalisée",
+				"résidence médicalisée",
+				"hébergement pour personnes âgées",
+			],
+			"centre-de-sante": ["centre médical", "centre de soins", "centre de santé dentaire"],
+			"maison-de-sante": [
+				"maison médicale",
+				"maison de santé pluriprofessionnelle",
+				"pôle de santé",
+				"MSP",
+			],
+			"centre-medico-psychologique": ["CMP", "centre médico-psychologique"],
+			"centre-medico-psycho-pedagogique": ["CMPP", "centre médico-psycho-pédagogique"],
+			hopital: [
+				"centre hospitalier",
+				"CHU",
+				"CHR",
+				"hôpital public",
+				"centre hospitalier universitaire",
+				"centre de lutte contre le cancer",
+			],
+			clinique: ["polyclinique", "clinique privée", "clinique de réadaptation", "SMR", "SSR"],
+			"hopital-psychiatrique": [
+				"clinique psychiatrique",
+				"hôpital psychiatrique",
+				"établissement psychiatrique",
+				"CHS",
+			],
+			"centre-de-dialyse": ["dialyse", "hémodialyse", "autodialyse", "unité de dialyse"],
+			"centre-de-pmi": ["PMI", "protection maternelle et infantile", "consultation de nourrissons"],
+			"centre-d-addictologie": [
+				"addictologie",
+				"CSAPA",
+				"CAARUD",
+				"addiction",
+				"alcoologie",
+				"centre de soins en addictologie",
+			],
+			"centre-de-sante-sexuelle": [
+				"planning familial",
+				"CeGIDD",
+				"dépistage IST",
+				"dépistage VIH",
+				"contraception",
+				"centre de planification",
+				"CPEF",
+			],
+			"soins-non-programmes": [
+				"soins sans rendez-vous",
+				"sans rendez-vous",
+				"centre de soins non programmés",
+				"urgences sans rendez-vous",
+				"maison médicale de garde",
+			],
 			"masseur-kinesitherapeute": [
 				"kiné",
 				"kinési",
@@ -232,10 +292,26 @@ export const FR_SEARCH_ALIASES = {
 			"chirurgien-plasticien": ["cosmetic surgeon"],
 			geriatre: ["geriatrics"],
 			hematologue: ["haematologist", "hematology", "haematology"],
-			"biologiste-medical": ["lab", "laboratory", "medical laboratory"],
+			"biologiste-medical": ["medical biologist"],
 			urgentiste: ["emergency doctor"],
+			// The establishments of FINESS+ (#323), listed by kind.
+			pharmacie: ["pharmacy", "chemist", "drugstore"],
+			laboratoire: ["lab", "laboratory", "medical laboratory", "blood test"],
+			ehpad: ["nursing home", "care home", "retirement home"],
+			"centre-de-sante": ["health centre", "health center", "medical centre"],
+			"maison-de-sante": ["multidisciplinary health centre", "group practice"],
+			"centre-medico-psychologique": ["mental health centre", "community mental health centre"],
+			"centre-medico-psycho-pedagogique": ["child guidance centre"],
+			hopital: ["hospital", "general hospital", "university hospital"],
+			clinique: ["private hospital", "private clinic", "rehabilitation clinic"],
+			"hopital-psychiatrique": ["psychiatric hospital", "psychiatric clinic"],
+			"centre-de-dialyse": ["dialysis", "dialysis centre", "dialysis center"],
+			"centre-de-pmi": ["mother and child health centre", "child health clinic"],
+			"centre-d-addictologie": ["addiction centre", "addiction treatment", "drug treatment centre"],
+			"centre-de-sante-sexuelle": ["sexual health clinic", "family planning", "STI testing"],
+			"soins-non-programmes": ["walk-in clinic", "urgent care", "urgent care centre"],
 			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
-			pharmacien: ["pharmacy", "pharmacist", "chemist"],
+			pharmacien: ["pharmacist"],
 			"masseur-kinesitherapeute": [
 				"physio",
 				"physiotherapist",
@@ -278,9 +354,16 @@ export const FR_SEARCH_ALIASES = {
 			infirmier: ["Krankenschwester", "Krankenpfleger", "Pflegekraft"],
 			orthodontiste: ["Kieferorthopäde", "Kieferorthopädin"],
 			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
-			pharmacien: ["Apotheke", "Apotheker", "Apothekerin"],
+			pharmacien: ["Apotheker", "Apothekerin"],
 			"masseur-kinesitherapeute": ["Physiotherapeut", "Physiotherapeutin", "Physiotherapie"],
 			psychologue: ["Psychologe", "Psychologin"],
+			// The establishments of FINESS+ (#323), listed by kind.
+			pharmacie: ["Apotheke", "Apotheken"],
+			laboratoire: ["Labor", "Blutabnahme", "medizinisches Labor"],
+			ehpad: ["Pflegeheim", "Altenheim", "Seniorenheim"],
+			hopital: ["Krankenhaus", "Klinikum", "Spital"],
+			clinique: ["Klinik", "Privatklinik"],
+			"centre-de-dialyse": ["Dialyse", "Dialysezentrum"],
 		},
 	},
 	es: {
@@ -297,9 +380,16 @@ export const FR_SEARCH_ALIASES = {
 			"sage-femme": ["matrona", "comadrona"],
 			infirmier: ["enfermero", "enfermera"],
 			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
-			pharmacien: ["farmacia", "farmacéutico", "farmacéutica"],
+			pharmacien: ["farmacéutico", "farmacéutica"],
 			"masseur-kinesitherapeute": ["fisioterapeuta", "fisioterapia"],
 			psychologue: ["psicólogo", "psicóloga"],
+			// The establishments of FINESS+ (#323), listed by kind.
+			pharmacie: ["farmacia", "farmacias"],
+			laboratoire: ["laboratorio", "análisis clínicos", "análisis de sangre"],
+			ehpad: ["residencia de mayores", "residencia de ancianos", "geriátrico"],
+			hopital: ["hospital"],
+			clinique: ["clínica", "clínica privada"],
+			"centre-de-dialyse": ["diálisis", "centro de diálisis"],
 		},
 	},
 	it: {
@@ -316,9 +406,16 @@ export const FR_SEARCH_ALIASES = {
 			"sage-femme": ["ostetrica"],
 			infirmier: ["infermiere", "infermiera"],
 			// Imported since #290: physiotherapists, speech therapists, orthoptists, chiropodists. The others are not imported yet: "not listed here yet".
-			pharmacien: ["farmacia", "farmacista"],
+			pharmacien: ["farmacista"],
 			"masseur-kinesitherapeute": ["fisioterapista", "fisioterapia"],
 			psychologue: ["psicologo", "psicologa"],
+			// The establishments of FINESS+ (#323), listed by kind.
+			pharmacie: ["farmacia", "farmacie"],
+			laboratoire: ["laboratorio", "laboratorio analisi", "analisi del sangue"],
+			ehpad: ["casa di riposo", "RSA", "residenza per anziani"],
+			hopital: ["ospedale"],
+			clinique: ["clinica", "clinica privata"],
+			"centre-de-dialyse": ["dialisi", "centro dialisi"],
 		},
 	},
 } as const satisfies SearchAliasTable;

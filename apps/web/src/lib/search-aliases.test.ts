@@ -24,6 +24,7 @@ import {
 	allSiListingSlugs,
 	allSkListingSlugs,
 	FR_PROFESSIONS,
+	isFrEstablishmentListingSlug,
 	professionOfListingSlug,
 	SEARCH_ALIASES,
 } from "@apercura/core/taxonomy";
@@ -69,6 +70,7 @@ const MARKETS = [
 /** The listings of each market (France: its imported professions only). */
 const LISTED: Record<MarketCountry, (slug: string) => boolean> = {
 	FR: (slug) => {
+		if (isFrEstablishmentListingSlug(slug)) return true;
 		const profession = professionOfListingSlug(slug);
 		return Boolean(profession && FR_PROFESSIONS[profession]?.enabled);
 	},
@@ -223,8 +225,20 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["podologue", listing("pedicure-podologue")],
 		["pédicure-podologue", listing("pedicure-podologue")],
 		["Orthoptiste", listing("orthoptiste")],
+		// The establishments of FINESS+, by kind (#323).
+		["pharmacie", listing("pharmacie")],
+		["pharmacie de garde", listing("pharmacie")],
+		["EHPAD", listing("ehpad")],
+		["maison de retraite", listing("ehpad")],
+		["labo", listing("laboratoire")],
+		["prise de sang", listing("laboratoire")],
+		["hôpital", listing("hopital")],
+		["CHU", listing("hopital")],
+		["CMP", listing("centre-medico-psychologique")],
+		["maison médicale", listing("maison-de-sante")],
+		["dialyse", listing("centre-de-dialyse")],
+		["planning familial", listing("centre-de-sante-sexuelle")],
 		// Professions France maps but does not import.
-		["pharmacie", UNLISTED],
 		["pharmacien", UNLISTED],
 		["Pharmacienne", UNLISTED],
 		["psychologue", UNLISTED],
@@ -846,7 +860,9 @@ describe("a name", () => {
 		expect(resolveListing("dentiste", "CZ")).toBe("zubni-lekar");
 		expect(resolveListing("dentiste", "ES")).toBe("dentistas");
 		expect(resolveListing("zubař", "IT")).toBeNull();
-		expect(resolveListing("farmacia", "FR")).toBeNull();
+		// France lists its pharmacies since #323, and "farmacia" names them in its Spanish interface.
+		expect(resolveListing("farmacia", "FR")).toBe("pharmacie");
+		expect(resolveListing("lékárna", "FR")).toBeNull();
 		expect(resolveListing("Spital", "AT")).toBeNull();
 		expect(resolveListing("zubař", "CH")).toBeNull();
 		expect(resolveListing("zubař", "SI")).toBeNull();
@@ -887,8 +903,9 @@ describe("the suggestions of “Qui ?”", () => {
 	});
 
 	it("never offer care the market does not list", () => {
-		expect(slugs("psycholog", "fr")).toEqual([]);
-		expect(slugs("pharmacie", "fr")).toEqual([]);
+		// The psychologists, mapped but not imported: only the mental health centres (#323).
+		expect(slugs("psycholog", "fr")).toEqual(["centre-medico-psychologique"]);
+		expect(slugs("opticien", "fr")).toEqual([]);
 		expect(slugs("Apotheke", "de-AT")).toEqual([]);
 		expect(slugs("optician", "en-GB")).toEqual([]);
 		expect(slugs("óptica", "es-ES")).toEqual([]);

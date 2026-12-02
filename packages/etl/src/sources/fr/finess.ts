@@ -61,6 +61,14 @@ export async function resolveLatestFinessUrl(datasetApiUrl: string): Promise<str
 }
 
 type Address = {
+	numeroVoie?: string | null;
+	typeVoie?: string | null;
+	libelleVoie?: string | null;
+	complementVoie?: string | null;
+	complementPointGeographique?: string | null;
+	lieuDit?: string | null;
+	ligneQuatre?: string | null;
+	ligneAcheminement?: string | null;
 	cogCommune?: string | null;
 	codePostal?: string | null;
 	coordonneesGeographique?: {
@@ -94,12 +102,53 @@ export const STG_FINESS_COLUMNS = [
 	"latitude",
 	"longitude",
 	"phone",
+	"address_line",
+	"address_complement",
+	"city",
 ] as const;
 
 const clean = (value: string | null | undefined) => {
-	const trimmed = value?.trim();
+	const trimmed = value?.replace(/\s+/g, " ").trim();
 	return trimmed ? trimmed : null;
 };
+
+/** A postal box or a sorting code (`BP 132`, `CS 30001`, `TSA 10001`): not where anyone goes. */
+const POSTAL_BOX = /^(?:BP|B\.P\.|CS|TSA|CP)\s*\d/i;
+
+/**
+ * The street line of an establishment's address, as people read it: FINESS+'s fourth line
+ * (`62 AVENUE DE JASSERON`, the street type spelled out), else its number, type and street
+ * name, in the case of a street name (`62 Avenue de Jasseron`). Null without a street.
+ */
+export function finessStreetLine(address: Address | undefined): string | null {
+	const line =
+		clean(address?.ligneQuatre) ??
+		clean(
+			[address?.numeroVoie, address?.complementVoie, address?.typeVoie, address?.libelleVoie]
+				.map(clean)
+				.filter(Boolean)
+				.join(" "),
+		);
+	return line ? formatStreetText(line) || null : null;
+}
+
+/**
+ * What else locates the place: a building or a site's name (`complementPointGeographique`), a
+ * lieu-dit; never a postal box, which is no place.
+ */
+export function finessAddressComplement(address: Address | undefined): string | null {
+	const parts = [clean(address?.complementPointGeographique), clean(address?.lieuDit)].filter(
+		(part): part is string => part !== null && !POSTAL_BOX.test(part),
+	);
+	const text = [...new Set(parts)].join(", ");
+	return text ? formatStreetText(text) || null : null;
+}
+
+/** The town of the address (`ligneAcheminement`), without a CEDEX and its number. */
+export function finessCity(address: Address | undefined): string | null {
+	const city = clean(address?.ligneAcheminement?.replace(/\s+CEDEX(?:\s+\d+)?\s*$/i, ""));
+	return city ? formatStreetText(city) || null : null;
+}
 
 const coordinate = (value: string | null | undefined, min: number, max: number) => {
 	const number = Number(value);
@@ -124,6 +173,9 @@ export function finessRow(establishment: Establishment): CopyValue[] | null {
 		coordinate(coords?.directionLatitude, -90, 90),
 		coordinate(coords?.directionLongitude, -180, 180),
 		toE164Fr(establishment.contact?.[0]?.telecom?.telephone),
+		finessStreetLine(address),
+		finessAddressComplement(address),
+		finessCity(address),
 	];
 }
 

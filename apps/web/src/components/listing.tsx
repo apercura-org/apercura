@@ -1,6 +1,10 @@
 import { pager } from "@apercura/core";
 import { countryAdapter } from "@apercura/core/country";
-import { isHrFacilityListingSlug, listingHasBillingSectors } from "@apercura/core/taxonomy";
+import {
+	isFrEstablishmentListingSlug,
+	isHrFacilityListingSlug,
+	listingHasBillingSectors,
+} from "@apercura/core/taxonomy";
 import { Fact, FactList, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { type CountLink, LinkColumns, ShortList } from "~/components/link-columns";
@@ -18,6 +22,7 @@ import {
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { pageRegistryIds, showsBillingFacts } from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
+import { isEstablishmentRow, pageHrefOf } from "~/lib/page-href";
 import { cardTownLine } from "~/lib/practitioner-view";
 import { rhythm } from "~/lib/rhythm";
 import { datedSources, sourceDatesLine } from "~/lib/source-dates";
@@ -120,8 +125,9 @@ export async function ListingFacts({
 		/>
 	);
 	const missing = (fields: string) => tP("notProvidedList", { fields });
-	// Austria: the sources publish no fees or insurance facts, and the market has no booking.
-	if (!showsBillingFacts(locale)) {
+	// Austria: the sources publish no fees or insurance facts, and the market has no booking; nor
+	// are there any for France's establishments of FINESS+ (#323), which are counted only.
+	if (!showsBillingFacts(locale) || isFrEstablishmentListingSlug(listingSlug)) {
 		return (
 			<PageSection id="facts-heading" title={t("facts.heading")}>
 				<FactList missing={missing} className={grid}>
@@ -206,11 +212,17 @@ export async function PractitionerResults({
 				const address = [row.addressLine, cardTownLine(row.postcode, row.placeName, country)]
 					.filter(Boolean)
 					.join(", ");
+				// A French establishment of FINESS+ (#323) is its own place: its kind, no fees, and its
+				// own phone as the next step.
+				const establishment = isEstablishmentRow(row);
 				const occupation = [
 					labels.occupation(row.listingSlug, genderOf(row.civilityCode)),
 					// A UK practice, Czech facility, Spanish centre or Croatian institution is its premises: no
 					// kind of place.
-					row.practiceKind && !listsPractices(country) && !isHrFacilityListingSlug(row.listingSlug)
+					row.practiceKind &&
+					!listsPractices(country) &&
+					!isHrFacilityListingSlug(row.listingSlug) &&
+					!establishment
 						? labels.practiceKind(row.practiceKind)
 						: null,
 					// Slovenia: whether the doctor takes new patients, as the insurer's list says.
@@ -224,12 +236,12 @@ export async function PractitionerResults({
 					<ResultItem
 						key={row.id}
 						name={labels.personName(row)}
-						href={{ pathname: "/praticien/[slug]", params: { slug: row.slug } }}
+						href={pageHrefOf(row)}
 						occupation={occupation}
-						siteName={row.siteName}
+						siteName={establishment ? null : row.siteName}
 						address={address}
 						notes={
-							billing
+							billing && !establishment
 								? [
 										<span key="fees" className="text-ink-muted">
 											{t(bySector ? "rowFacts" : "rowFactsAgreement", {
@@ -247,7 +259,8 @@ export async function PractitionerResults({
 									slug: row.slug,
 									practiceKind: row.practiceKind,
 									phone: row.phone,
-									establishmentSlug: row.establishmentSlug,
+									// The row is the establishment itself: called, never gone through.
+									establishmentSlug: establishment ? null : row.establishmentSlug,
 								}}
 							/>
 						}

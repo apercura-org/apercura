@@ -1,7 +1,7 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "L’elenco aperto e lo strumento di prenotazione gratuito per medici, dentisti, ostetriche, infermieri, fisioterapisti, podologi, logopedisti e ortottisti.",
+		"description": "L’elenco aperto di medici, dentisti, ostetriche, infermieri, fisioterapisti, farmacie, RSA, laboratori e ospedali in Francia, con prenotazione gratuita.",
 		"proTitle": "La sua pagina esiste già · Apercura",
 		"proDescription": "Una pagina oggettiva per ogni medico, dentista, ostetrica e paramedico libero professionista collegato dal registro a un luogo di cura in Francia.",
 		"searchTitle": "Ricerca · Apercura",
@@ -113,7 +113,7 @@
 	},
 	"HomePage": {
 		"title": "Trovi un professionista sanitario in Francia",
-		"hook": "Ogni medico, dentista e ostetrica, e ogni infermiere, fisioterapista, podologo, logopedista e ortottista libero professionista che il registro collega a un luogo di cura ha già la sua pagina.",
+		"hook": "Ogni medico, dentista e ostetrica, e ogni infermiere, fisioterapista, podologo, logopedista e ortottista libero professionista che il registro collega a un luogo di cura ha già la sua pagina, come ogni farmacia, residenza per anziani, laboratorio, centro di salute, clinica e ospedale del registro delle strutture.",
 		"figure": "{count, plural, one {# scheda, gratuita per tutti.} many {# di schede, gratuite per tutti.} other {# schede, gratuite per tutti.}}",
 		"quickAccess": "Accesso rapido",
 		"specimen": {
@@ -283,7 +283,7 @@
 		"unknownPlaceSuggest": "Intendeva uno di questi luoghi?",
 		"unknownPlaceBody": "Verifichi l’ortografia o digiti un codice postale.",
 		"unlistedTitle": "«{who}» non è ancora nell’elenco",
-		"unlistedBody": "In Francia, l’elenco comprende per ora medici, dentisti e ostetriche, e infermieri, fisioterapisti, podologi, logopedisti e ortottisti liberi professionisti. Cerchi un nome oppure sfogli l’elenco.",
+		"unlistedBody": "In Francia, l’elenco comprende per ora medici, dentisti e ostetriche, infermieri, fisioterapisti, podologi, logopedisti e ortottisti liberi professionisti, e farmacie, residenze per anziani, laboratori, centri di salute, cliniche e ospedali. Cerchi un nome oppure sfogli l’elenco.",
 		"regionalGapTitle": "{area}: zona non ancora coperta",
 		"regionalGapBody": "{listing}: le liste aperte da cui nasce l’elenco coprono per ora solo {areas}. Cerchi un luogo in quelle zone oppure veda tutte le zone coperte.",
 		"regionalGapBodyMany": "{listing}: le liste aperte da cui nasce l’elenco coprono per ora solo alcune zone ({count} in tutto), non ancora questa. Veda tutte le zone coperte.",
@@ -890,12 +890,12 @@
 		"metaTitle": "Informazioni · Apercura",
 		"metaDescription": "Pagine gratuite e oggettive per ogni medico, dentista, ostetrica e professionista sanitario libero collegato a un luogo di cura in Francia, da open data.",
 		"title": "Informazioni su Apercura",
-		"lead": "Un elenco aperto dei medici, dentisti e ostetriche, e degli infermieri, fisioterapisti, podologi, logopedisti e ortottisti liberi professionisti in Francia e uno strumento di prenotazione gratuito per chi lo desidera.",
+		"lead": "Un elenco aperto dei medici, dentisti e ostetriche, degli infermieri, fisioterapisti, podologi, logopedisti e ortottisti liberi professionisti, e delle farmacie, residenze per anziani, laboratori, centri di salute e ospedali in Francia, e uno strumento di prenotazione gratuito per chi lo desidera.",
 		"sections": {
 			"what": {
 				"heading": "Che cosa fa Apercura",
 				"body": [
-					"Apercura pubblica una pagina per ogni medico, dentista e ostetrica, e per ogni infermiere, fisioterapista, podologo, logopedista e ortottista libero professionista, che il registro nazionale dei professionisti sanitari collega a uno studio, un centro sanitario o un ospedale, creata a partire da quel registro e da altri open data pubblici. La pagina dei dati indica chi non ne ha una.",
+					"Apercura pubblica una pagina per ogni medico, dentista e ostetrica, e per ogni infermiere, fisioterapista, podologo, logopedista e ortottista libero professionista, che il registro nazionale dei professionisti sanitari collega a uno studio, un centro sanitario o un ospedale, creata a partire da quel registro e da altri open data pubblici. Anche ogni struttura che i pazienti frequentano o chiamano (farmacia, residenza per anziani, laboratorio, centro di salute, centro di salute mentale, clinica, ospedale…) ha la sua pagina, dal registro nazionale delle strutture FINESS+. La pagina dei dati indica chi non ne ha una.",
 					"I pazienti trovano qualsiasi professionista, non solo quelli che pagano una piattaforma. I professionisti possono rivendicare gratuitamente la propria pagina, verificarla e completarla. La prenotazione online gratuita, senza account paziente, aprirà più avanti."
 				]
 			},
@@ -1007,7 +1007,7 @@
 	},
 	"DataPage": {
 		"metaTitle": "Dati e fonti · Apercura",
-		"metaDescription": "Da dove provengono le pagine dei professionisti: fonti, licenze, date di aggiornamento, come correggere un errore e come opporsi a una pagina.",
+		"metaDescription": "Da dove vengono le pagine di professionisti e strutture: fonti, licenze, date di aggiornamento, come correggere un errore od opporsi a una pagina.",
 		"title": "Dati e fonti",
 		"lead": "Ogni pagina è creata a partire da open data pubblici. Ecco da dove provengono, quando sono stati aggiornati e come correggere o rimuovere una pagina.",
 		"status": {
@@ -1048,12 +1048,17 @@
 				"finess": {
 					"name": "Strutture FINESS+",
 					"producer": "Agence du numérique en santé",
-					"use": "Nomi e posizioni delle strutture"
+					"use": "Pagine delle strutture (farmacie, residenze per anziani, laboratori, ospedali…): nomi, categorie, indirizzi, posizioni, telefoni"
 				},
 				"ameli": {
 					"name": "Annuaire santé Ameli",
 					"producer": "Caisse nationale de l’Assurance Maladie",
 					"use": "Settore tariffario, OPTAM, Carte Vitale"
+				},
+				"ameliCds": {
+					"name": "Annuario sanitario Ameli: centri di salute",
+					"producer": "Caisse nationale de l’Assurance Maladie",
+					"use": "Telefoni e cure offerte dai centri di salute"
 				},
 				"geo": {
 					"name": "Comuni e dipartimenti (geo.api.gouv.fr)",
@@ -1078,10 +1083,11 @@
 			"sourceLabel": "Fonte"
 		},
 		"rules": {
-			"heading": "Quali professionisti hanno una pagina",
+			"heading": "Quali professionisti e strutture hanno una pagina",
 			"body": [
 				"Un professionista ha una pagina pubblica quando il registro lo riporta con almeno un’attività aperta ai pazienti (uno studio, un centro sanitario o un ospedale) a un indirizzo. Le persone senza una sede di esercizio fissa conservano una scheda che possono rivendicare, ma nessuna pagina pubblica.",
 				"Non hanno quindi una pagina pubblica: gli iscritti senza attività dichiarata (perlopiù pensionati), i sostituti e gli altri che il registro non collega ad alcun luogo, e chi lavora solo lontano dai pazienti ricevuti in sede: medicina del lavoro, medicina scolastica, assicurazione malattia, amministrazioni, strutture per anziani o persone con disabilità, teleconsulto, servizio sanitario delle forze armate. Per questo l’elenco conta meno medici delle statistiche della DREES, che includono i sostituti e queste attività.",
+				"Una struttura ha una pagina propria quando il registro FINESS+ la riporta, aperta, in una categoria che i pazienti frequentano o chiamano: farmacie, residenze per anziani (EHPAD), laboratori di analisi, centri di salute, centri di salute mentale (CMP e CMPP), ospedali e cliniche, ospedali psichiatrici, centri dialisi, consultori materno-infantili (PMI), centri per le dipendenze e per la salute sessuale, cure senza appuntamento. Gli enti giuridici e le sedi, i servizi senza accesso del pubblico (aiuto e cure a domicilio), l’alloggio sociale e socio-sanitario, le scuole e le amministrazioni non ne hanno. Il telefono e le cure offerte da un centro di salute possono venire dall’annuario dell’Assurance Maladie, quando il suo numero FINESS e il suo codice postale coincidono.",
 				"Le pagine mostrano solo informazioni oggettive, in un ordine neutro: non ci sono valutazioni, recensioni né posizionamenti a pagamento."
 			]
 		},
@@ -1104,7 +1110,8 @@
 			"heading": "Opporsi a una pagina",
 			"body": [
 				"In base all’articolo 21 del GDPR, un professionista può opporsi alla pubblicazione della propria pagina. Apercura pubblica l’elenco sulla base di un legittimo interesse: informare il pubblico a partire da dati pubblici.",
-				"Una pagina non rivendicata sarà nascosta non appena ricevuta la richiesta, poi eliminata dopo una breve verifica della richiesta. Una pagina rivendicata può essere rimossa dal suo titolare in qualsiasi momento. Una pagina rimossa è cancellata con i suoi dati; resta solo una traccia della rimozione (il numero RPPS, il paese, il motivo, chi l’ha registrata e quando), perché la pagina non ricompaia con le importazioni successive. Un titolare che rimuove la sua pagina conserva inoltre, solo nel suo account e senza pubblicazione, il nome, il titolo, la professione e il numero RPPS mostrati nella sua area, la sua rivendicazione e le sedi usate dalla sua agenda."
+				"Una pagina non rivendicata sarà nascosta non appena ricevuta la richiesta, poi eliminata dopo una breve verifica della richiesta. Una pagina rivendicata può essere rimossa dal suo titolare in qualsiasi momento. Una pagina rimossa è cancellata con i suoi dati; resta solo una traccia della rimozione (il numero RPPS, il paese, il motivo, chi l’ha registrata e quando), perché la pagina non ricompaia con le importazioni successive. Un titolare che rimuove la sua pagina conserva inoltre, solo nel suo account e senza pubblicazione, il nome, il titolo, la professione e il numero RPPS mostrati nella sua area, la sua rivendicazione e le sedi usate dalla sua agenda.",
+				"A volte una struttura porta il nome di una persona (una farmacia, per esempio). Quella persona può opporsi allo stesso modo alla pagina della struttura, con il modulo di segnalazione: la pagina è rimossa e resta solo una traccia della rimozione (il numero FINESS, il paese, il motivo, chi l’ha registrata e quando)."
 			],
 			"formTitle": "Chiedere la rimozione di una pagina",
 			"formBody": "Per una pagina non rivendicata. La pagina viene nascosta subito, poi eliminata dopo una breve verifica. Una pagina rivendicata viene rimossa dal suo titolare, dal suo spazio."
@@ -1202,6 +1209,7 @@
 				"heading": "Elenco: i dati sui professionisti sanitari",
 				"body": [
 					"Dati: cognome, nome, titolo, numero RPPS, professione, specialità e competenze, luoghi e modalità di esercizio, numeri di telefono pubblicati (dal registro o, in mancanza, per lo stesso professionista allo stesso indirizzo, dall’elenco dell’Assurance Maladie), settore di convenzionamento con l’assicurazione sanitaria (conventionnement), adesione all’OPTAM e accettazione della Carte Vitale. Un professionista che rivendica la propria pagina può aggiungervi orari, onorari, lingue, una foto e una presentazione.",
+					"Strutture: nome, categoria, numero FINESS, indirizzo, posizione e telefono, dal registro FINESS e, per un centro di salute, dall’annuario dell’Assurance Maladie. Sono persone giuridiche, ma il nome di una struttura (una farmacia, per esempio) può essere quello di una persona: questa può opporsi alla pagina come un professionista. Il numero SIRET di una struttura non è mai ripreso.",
 					"Fonti: l’Annuaire Santé dell’Agence du numérique en santé, il registro FINESS e l’elenco dell’Assurance Maladie, riutilizzati con Licence Ouverte 2.0 e aggiornati ogni settimana.",
 					"Finalità: permettere al pubblico di trovare un professionista sanitario, i suoi luoghi di esercizio e il modo di contattarlo. Base giuridica: il legittimo interesse a informare il pubblico a partire da dati pubblici (articolo 6.1.f del GDPR).",
 					"Durata: finché il professionista figura nei registri pubblici. Una pagina non rivendicata scompare dopo due aggiornamenti settimanali in cui il professionista non figura più nel registro; una pagina rimossa a seguito di opposizione è cancellata subito e non viene mai più ripubblicata: resta solo una traccia della rimozione (il numero RPPS, il paese, il motivo, chi l’ha registrata e quando).",
@@ -1888,20 +1896,40 @@
 				"practitioner": "Strutture"
 			}
 		},
-		"placeIn": "{kind, select, department {{code, select, 04000 {in the Brussels-Capital Region} other {in the province of {name}}}} other {in {name}}}"
+		"placeIn": "{kind, select, department {{code, select, 04000 {in the Brussels-Capital Region} other {in the province of {name}}}} other {in {name}}}",
+		"establishments": {
+			"count": "{count, plural, one {# struttura} many {# strutture} other {# strutture}}",
+			"departmentsIntro": "Scelga un dipartimento per vedere le sue strutture e i suoi comuni.",
+			"hubLead": "{count, plural, one {Il registro nazionale francese FINESS+ elenca # struttura di questo tipo in Francia.} many {Il registro nazionale francese FINESS+ elenca # strutture di questo tipo in Francia.} other {Il registro nazionale francese FINESS+ elenca # strutture di questo tipo in Francia.}}",
+			"hubMetaDescription": "{count, plural, one {{listing} in Francia: # struttura nel registro nazionale FINESS+, per dipartimento, con {phone, select, yes {indirizzo e telefono} other {indirizzo}}.} many {{listing} in Francia: # strutture nel registro nazionale FINESS+, per dipartimento, con {phone, select, yes {indirizzi e telefoni} other {indirizzi}}.} other {{listing} in Francia: # strutture nel registro nazionale FINESS+, per dipartimento, con {phone, select, yes {indirizzi e telefoni} other {indirizzi}}.}}",
+			"hubMetaTitle": "{count, plural, one {{listing} in Francia: # struttura · Apercura} many {{listing} in Francia: # strutture · Apercura} other {{listing} in Francia: # strutture · Apercura}}",
+			"lead": "{count, plural, one {Il registro nazionale francese FINESS+ elenca # struttura di questo tipo a {place}.} many {Il registro nazionale francese FINESS+ elenca # strutture di questo tipo a {place}.} other {Il registro nazionale francese FINESS+ elenca # strutture di questo tipo a {place}.}}",
+			"metaDescription": "{count, plural, one {{listing} a {place}: # struttura nel registro nazionale francese FINESS+, con {phone, select, yes {indirizzo, telefono e mappa} other {indirizzo e mappa}}.} many {{listing} a {place}: # strutture nel registro nazionale francese FINESS+, con {phone, select, yes {indirizzi, telefoni e mappe} other {indirizzi e mappe}}.} other {{listing} a {place}: # strutture nel registro nazionale francese FINESS+, con {phone, select, yes {indirizzi, telefoni e mappe} other {indirizzi e mappe}}.}}",
+			"metaDescriptionPage": "{count, plural, one {Pagina {page} di {pages}: {listing} a {place}, # struttura nel registro nazionale francese FINESS+.} many {Pagina {page} di {pages}: {listing} a {place}, # strutture nel registro nazionale francese FINESS+.} other {Pagina {page} di {pages}: {listing} a {place}, # strutture nel registro nazionale francese FINESS+.}}",
+			"metaDescriptionPageRange": "{count, plural, one {Pagina {page} di {pages}, da {first} a {last}: {listing} a {place}, # struttura nel registro FINESS+.} many {Pagina {page} di {pages}, da {first} a {last}: {listing} a {place}, # strutture nel registro FINESS+.} other {Pagina {page} di {pages}, da {first} a {last}: {listing} a {place}, # strutture nel registro FINESS+.}}",
+			"metaTitle": "{count, plural, one {{listing} a {place}: # struttura · Apercura} many {{listing} a {place}: # strutture · Apercura} other {{listing} a {place}: # strutture · Apercura}}",
+			"pages": "{count, plural, one {# scheda} many {# schede} other {# schede}}",
+			"practitionersHeading": "{count, plural, one {La struttura} many {Le # strutture} other {Le # strutture}}",
+			"columns": {
+				"practitioner": "Strutture"
+			},
+			"facts": {
+				"sources": "FINESS+ (Ministero della Salute francese)"
+			}
+		}
 	},
 	"Directory": {
 		"metaTitle": "Elenco dei professionisti sanitari per luogo · Apercura",
-		"metaDescription": "Tutti i dipartimenti della Francia con i loro professionisti sanitari, dal registro nazionale: medici, dentisti, ostetriche, infermieri, fisioterapisti…",
+		"metaDescription": "Tutti i dipartimenti della Francia con i loro professionisti e strutture sanitarie: medici, dentisti, infermieri, farmacie, RSA, laboratori…",
 		"title": "Elenco per luogo",
-		"lead": "{count, plural, one {# professionista con una sede di esercizio, per dipartimento.} many {# di professionisti con una sede di esercizio, per dipartimento.} other {# professionisti con una sede di esercizio, per dipartimento.}}",
+		"lead": "{count, plural, one {# scheda di professionista o di struttura, per dipartimento.} many {# di schede di professionisti e strutture, per dipartimento.} other {# schede di professionisti e strutture, per dipartimento.}}",
 		"otherRegion": "Altre sedi",
 		"emptyTitle": "L’elenco non è ancora stato importato",
 		"emptyBody": "Il registro nazionale non è ancora stato importato su questo server. Torni dopo la prossima importazione.",
 		"placeMetaTitle": "Professionisti sanitari a {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# professionista a {place}, per specializzazione, dal registro nazionale.} many {# di professionisti a {place}, per specializzazione, dal registro nazionale.} other {# professionisti a {place}, per specializzazione, dal registro nazionale.}}",
+		"placeMetaDescription": "{count, plural, one {# scheda a {place}, per specializzazione o tipo di struttura, dai registri nazionali.} many {# di schede a {place}, per specializzazione o tipo di struttura, dai registri nazionali.} other {# schede a {place}, per specializzazione o tipo di struttura, dai registri nazionali.}}",
 		"placeTitle": "Professionisti sanitari a {place}",
-		"placeLead": "{count, plural, one {# professionista con una sede di esercizio a {place}.} many {# di professionisti con una sede di esercizio a {place}.} other {# professionisti con una sede di esercizio a {place}.}}",
+		"placeLead": "{count, plural, one {# scheda di professionista o di struttura a {place}.} many {# di schede di professionisti e strutture a {place}.} other {# schede di professionisti e strutture a {place}.}}",
 		"specialtiesHeading": "Per specializzazione",
 		"communesHeading": "Comuni di {place}",
 		"arrondissementsHeading": "Per arrondissement",
@@ -1914,20 +1942,29 @@
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
 		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {indirizzo, centralino e} other {indirizzo e}} il professionista che vi lavora, dal registro nazionale.} many {{name}: {phone, select, yes {indirizzo, centralino e} other {indirizzo e}} i # di professionisti che vi lavorano, dal registro nazionale.} other {{name}: {phone, select, yes {indirizzo, centralino e} other {indirizzo e}} i # professionisti che vi lavorano, dal registro nazionale.}}",
+		"metaDescriptionOwn": "{kind} a {place}: {name}. {phone, select, yes {Indirizzo, telefono e mappa} other {Indirizzo e mappa}}, secondo il registro nazionale francese FINESS+.",
+		"metaDescriptionOwnShort": "{kind} a {place}: {name}, secondo il registro nazionale francese FINESS+.",
+		"metaDescriptionOwnNoPlace": "{kind}: {name}. {phone, select, yes {Indirizzo, telefono e mappa} other {Indirizzo e mappa}}, secondo il registro nazionale francese FINESS+.",
 		"directory": "Elenco",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. Il registro nazionale elenca # professionista che lavora qui.} many {{kind}. Il registro nazionale elenca # di professionisti che lavorano qui.} other {{kind}. Il registro nazionale elenca # professionisti che lavorano qui.}}",
+		"leadOwn": "{kind} a {place}, secondo il registro nazionale francese delle strutture sanitarie e sociali (FINESS+).",
+		"leadOwnNoPlace": "{kind}, secondo il registro nazionale francese delle strutture sanitarie e sociali (FINESS+).",
 		"addressHeading": "Indirizzo",
 		"finess": "Numero FINESS",
+		"specialties": "Cure offerte",
 		"action": {
 			"call": "Gli appuntamenti si prendono tramite la struttura. Chiami il centralino e chieda del reparto di cui ha bisogno.",
+			"callDirect": "Chiami direttamente la struttura: le indicherà orari e servizi offerti.",
 			"noPhone": "Per questa struttura non è pubblicato alcun numero di telefono.",
 			"noPhoneHint": "Cerchi i suoi dati sul suo sito web o su ameli.fr."
 		},
 		"practitionersHeading": "{count, plural, one {Il professionista che lavora qui} many {I # di professionisti che lavorano qui} other {I # professionisti che lavorano qui}}",
 		"practitionersIntro": "Per specializzazione, in ordine alfabetico.",
 		"otherProfessions": "Altre professioni",
-		"source": "Annuaire Santé (ANS) e FINESS+"
+		"source": "Annuaire Santé (ANS) e FINESS+",
+		"sourceFiness": "FINESS+ (Ministero della Salute francese)",
+		"sourceFinessAmeli": "FINESS+ (Ministero della Salute francese) e l’annuario sanitario dell’Assurance Maladie"
 	},
 	"SearchForm": {
 		"specialties": "Specializzazioni",
@@ -2301,7 +2338,22 @@
 			"vydajna-zdravotnickych-pomocok": "Punto vendita di dispositivi medici",
 			"lyfjabudin": "Farmacia",
 			"lyfjautibuid": "Succursale di farmacia",
-			"laeknastodin": "Centro medico"
+			"laeknastodin": "Centro medico",
+			"pharmacie": "Farmacia",
+			"laboratoire": "Laboratorio di analisi",
+			"ehpad": "Residenza per anziani (EHPAD)",
+			"centre-de-sante": "Centro di salute",
+			"maison-de-sante": "Centro sanitario multiprofessionale",
+			"centre-medico-psychologique": "Centro di salute mentale (CMP)",
+			"centre-medico-psycho-pedagogique": "Centro medico-psicopedagogico (CMPP)",
+			"hopital": "Ospedale",
+			"clinique": "Clinica privata",
+			"hopital-psychiatrique": "Ospedale o clinica psichiatrica",
+			"centre-de-dialyse": "Centro dialisi",
+			"centre-de-pmi": "Consultorio materno-infantile (PMI)",
+			"centre-d-addictologie": "Centro per le dipendenze",
+			"centre-de-sante-sexuelle": "Centro per la salute sessuale",
+			"soins-non-programmes": "Centro di cure senza appuntamento"
 		},
 		"listing": {
 			"aerzte": "Medici senza specialità indicata",
@@ -2687,7 +2739,22 @@
 			"vydajne-zdravotnickych-pomocok": "Punti vendita di dispositivi medici",
 			"lyfjabudir": "Farmacie",
 			"lyfjautibu": "Succursali di farmacia",
-			"laeknastodvar": "Centri medici"
+			"laeknastodvar": "Centri medici",
+			"pharmacie": "Farmacia",
+			"laboratoire": "Laboratorio di analisi",
+			"ehpad": "Residenza per anziani (EHPAD)",
+			"centre-de-sante": "Centro di salute",
+			"maison-de-sante": "Centro sanitario multiprofessionale",
+			"centre-medico-psychologique": "Centro di salute mentale (CMP)",
+			"centre-medico-psycho-pedagogique": "Centro medico-psicopedagogico (CMPP)",
+			"hopital": "Ospedale",
+			"clinique": "Clinica privata",
+			"hopital-psychiatrique": "Ospedale o clinica psichiatrica",
+			"centre-de-dialyse": "Centro dialisi",
+			"centre-de-pmi": "Consultorio materno-infantile (PMI)",
+			"centre-d-addictologie": "Centro per le dipendenze",
+			"centre-de-sante-sexuelle": "Centro per la salute sessuale",
+			"soins-non-programmes": "Cure senza appuntamento"
 		},
 		"practiceKind": {
 			"office": "Studio",

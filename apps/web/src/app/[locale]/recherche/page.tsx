@@ -20,6 +20,7 @@ import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { resolveSearchTerm } from "~/lib/listing-index";
 import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
+import { pageHrefOf } from "~/lib/page-href";
 import { rowsPhoneArg } from "~/lib/phone-reach";
 import { placeHint, placeName } from "~/lib/places";
 import { cardTownLine } from "~/lib/practitioner-view";
@@ -238,7 +239,16 @@ async function run(
 		);
 		if (gap) return { kind: "regional_gap", listingSlug: term.slug, gap };
 	}
-	return { kind: "results", ...found, establishments, placeName: place?.name ?? null };
+	// A French establishment of FINESS+ (#323) named above is not repeated among the results.
+	const shown = new Set(establishments.map((establishment) => establishment.slug));
+	const results = found.results.filter((result) => !shown.has(result.slug));
+	return {
+		kind: "results",
+		...found,
+		results,
+		establishments,
+		placeName: place?.name ?? null,
+	};
 }
 
 /** "Où ?" as typed, with its department hint. */
@@ -533,7 +543,11 @@ async function Establishments({
 						key={establishment.slug}
 						name={establishment.name}
 						href={{ pathname: "/etablissement/[slug]", params: { slug: establishment.slug } }}
-						profession={labels.practiceKind(establishment.kind)}
+						profession={
+							// A French establishment of FINESS+ by its kind ("Pharmacie", #323).
+							labels.occupation(establishment.listingSlug) ??
+							labels.practiceKind(establishment.kind)
+						}
 						address={[
 							establishment.addressLine,
 							cardTownLine(establishment.postcode, establishment.placeName, marketOf(locale)),
@@ -635,7 +649,7 @@ async function Results({
 						<ResultItem
 							key={result.id}
 							name={labels.personName(result)}
-							href={{ pathname: "/praticien/[slug]", params: { slug: result.slug } }}
+							href={pageHrefOf(result)}
 							profession={occupation}
 							siteName={result.siteName}
 							address={address}

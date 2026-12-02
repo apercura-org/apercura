@@ -141,6 +141,10 @@ describe("FINESS+ establishments", () => {
 			"48.835",
 			"2.36",
 			"+33199000100",
+			// No street line, building or town in this fixture (#323).
+			null,
+			null,
+			null,
 		]);
 	});
 

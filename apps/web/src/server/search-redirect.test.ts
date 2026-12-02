@@ -605,7 +605,7 @@ describe("a search for a place of another market", () => {
 	});
 
 	it("moves to a market's hospitals from a market that lists none, in its words", async () => {
-		// France lists no hospital: "hôpital" reaches Poland's and Spain's by kind of care.
+		// "hôpital" (France's hospitals since #323) reaches Poland's and Spain's by kind of care.
 		expect(await search("fr", { quoi: "hôpital", ou: "Kraków" })).toEqual(
 			listing("pl-PL", "szpitale", "krakow", "krakow"),
 		);
@@ -615,9 +615,9 @@ describe("a search for a place of another market", () => {
 		expect(await search("cs-CZ", { quoi: "nemocnice", ou: "Kraków" })).toEqual(
 			listing("pl-PL", "szpitale", "krakow", "krakow"),
 		);
-		// Austria lists no hospital either: its search, with the words typed, as before.
+		// Austria lists no hospital: its search, without the care it does not list.
 		expect(await search("fr", { quoi: "hôpital", ou: "Wien" })).toEqual(
-			searchPage("de-AT", { quoi: "hôpital", ou: "Wien" }),
+			searchPage("de-AT", { ou: "Wien" }),
 		);
 		expect(await search("en-GB", { quoi: "hospital", ou: "Wien" })).toEqual(
 			searchPage("de-AT", { ou: "Wien" }),

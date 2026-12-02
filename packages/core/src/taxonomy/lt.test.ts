@@ -186,7 +186,7 @@ describe("the Lithuanian taxonomy", () => {
 		expect(equivalentListing("ospedali", "IT", "LT")).toBe("ligonines");
 		expect(equivalentListing("cardiologue", "FR", "LT")).toBe("medicinos-centrai");
 		expect(equivalentListing("ligonines", "LT", "DE")).toBe("krankenhaeuser");
-		expect(equivalentListing("pharmacien", "FR", "LT")).toBeNull();
+		expect(equivalentListing("pharmacie", "FR", "LT")).toBeNull();
 		expect(careKindOfListing("medicinos-centrai", "LT")).toBe("specialist-care");
 		expect(careKindOfListing("odontologijos-klinikos", "LT")).toBe("dentistry");
 	});

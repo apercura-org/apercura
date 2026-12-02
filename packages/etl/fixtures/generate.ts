@@ -798,16 +798,37 @@ function diplomeRows(people: Person[]): string[] {
 	return rows;
 }
 
+type FinessFixture = {
+	finess: string;
+	name: string;
+	commune: string;
+	postcode: string;
+	lat: string | null;
+	lon: string | null;
+	open: boolean;
+	/** FINESS category (TRE_R66): `355` a centre hospitalier, `620` a pharmacy… */
+	category?: string;
+	phone?: string | null;
+	street?: string | null;
+	lieuDit?: string | null;
+	city?: string | null;
+};
+
 function finessDocument() {
-	const establishment = (
-		finess: string,
-		name: string,
-		commune: string,
-		postcode: string,
-		lat: string,
-		lon: string,
-		open: boolean,
-	) => ({
+	const establishment = ({
+		finess,
+		name,
+		commune,
+		postcode,
+		lat,
+		lon,
+		open,
+		category = "355",
+		phone = "0199000100",
+		street = null,
+		lieuDit = null,
+		city = null,
+	}: FinessFixture) => ({
 		informationsGeneralesEGE: {
 			egeId: finess,
 			dateFermeture: open ? null : "2020-01-01",
@@ -815,23 +836,23 @@ function finessDocument() {
 			nomEgeLong: `${name}            `,
 			numFinessEge: finess,
 		},
-		categorieentiteGeographiqueExercice: "355",
+		categorieentiteGeographiqueExercice: category,
 		adresse: [
 			{
 				usageAdresse: "03",
+				...(street ? { ligneQuatre: street } : {}),
+				...(lieuDit ? { lieuDit } : {}),
+				...(city ? { ligneAcheminement: city } : {}),
 				cogCommune: commune,
 				codePostal: postcode,
-				coordonneesGeographique: {
-					directionLatitude: lat,
-					directionLongitude: lon,
-					scoreBAN: "0.95",
-				},
+				coordonneesGeographique:
+					lat && lon ? { directionLatitude: lat, directionLongitude: lon, scoreBAN: "0.95" } : null,
 			},
 		],
 		contact: [
 			{
 				typeContact: { roleContact: "01" },
-				telecom: { telephone: "0199000100", telecopie: null, courriel: null },
+				telecom: { telephone: phone, telecopie: null, courriel: null },
 			},
 		],
 		etatObjet: open ? "A" : "I",
@@ -845,44 +866,242 @@ function finessDocument() {
 			{
 				informationsGeneralesPMEJ: { pmSmsseId: "1", numFinessPm: "759999000" },
 				ege: [
-					establishment(
-						"759999001",
-						"HOPITAL FICTIF DE TEST",
-						"75113",
-						"75013",
-						"48.835000",
-						"2.360000",
-						true,
-					),
-					establishment(
-						"759999002",
-						"CLINIQUE FERMEE FICTIVE",
-						"75113",
-						"75013",
-						"48.836000",
-						"2.361000",
-						false,
-					),
+					establishment({
+						finess: "759999001",
+						name: "HOPITAL FICTIF DE TEST",
+						commune: "75113",
+						postcode: "75013",
+						lat: "48.835000",
+						lon: "2.360000",
+						open: true,
+					}),
+					establishment({
+						finess: "759999002",
+						name: "CLINIQUE FERMEE FICTIVE",
+						commune: "75113",
+						postcode: "75013",
+						lat: "48.836000",
+						lon: "2.361000",
+						open: false,
+					}),
 				],
 				etatObjet: "A",
 			},
 			{
 				informationsGeneralesPMEJ: { pmSmsseId: "2", numFinessPm: "2A9999000" },
 				ege: [
-					establishment(
-						"2A9999001",
-						"CENTRE HOSPITALIER FICTIF",
-						"2A004",
-						"20000",
-						"41.930000",
-						"8.740000",
-						true,
-					),
+					establishment({
+						finess: "2A9999001",
+						name: "CENTRE HOSPITALIER FICTIF",
+						commune: "2A004",
+						postcode: "20000",
+						lat: "41.930000",
+						lon: "8.740000",
+						open: true,
+					}),
+				],
+				etatObjet: "A",
+			},
+			// Establishments without any practitioner of the registry (#323): pages of their own,
+			// listed by kind. Fictitious numbers (x9999xxx) and names; ARCEP fiction phones.
+			{
+				informationsGeneralesPMEJ: { pmSmsseId: "3", numFinessPm: "759999100" },
+				ege: [
+					establishment({
+						finess: "759999101",
+						name: "PHARMACIE CHRYSALIDE DES GOBELINS",
+						category: "620",
+						commune: "75113",
+						postcode: "75013",
+						lat: "48.836500",
+						lon: "2.351500",
+						open: true,
+						phone: "0199000101",
+						street: "12 AVENUE DES GOBELINS",
+						lieuDit: "BP 5",
+						city: "PARIS CEDEX 13",
+					}),
+					establishment({
+						finess: "759999102",
+						name: "PHARMACIE CHRYSALIDE DU MARCHE",
+						category: "620",
+						commune: "75113",
+						postcode: "75013",
+						lat: null,
+						lon: null,
+						open: true,
+						phone: null,
+						street: "3 RUE DU MARCHE FICTIF",
+						city: "PARIS",
+					}),
+					establishment({
+						finess: "759999103",
+						name: "PHARMACIE CHRYSALIDE DE LA GARE",
+						category: "620",
+						commune: "75113",
+						postcode: "75013",
+						lat: "48.832000",
+						lon: "2.355000",
+						open: true,
+						phone: "0199000103",
+						street: "40 BOULEVARD DE LA GARE FICTIVE",
+						city: "PARIS",
+					}),
+					establishment({
+						finess: "759999104",
+						name: "EHPAD CHRYSALIDE LES TILLEULS",
+						category: "500",
+						commune: "75115",
+						postcode: "75015",
+						lat: "48.842000",
+						lon: "2.300000",
+						open: true,
+						phone: "0199000104",
+						street: "8 RUE DES TILLEULS FICTIFS",
+						city: "PARIS",
+					}),
+					establishment({
+						finess: "759999105",
+						name: "LABORATOIRE CHRYSALIDE DE BIOLOGIE MEDICALE",
+						category: "611",
+						commune: "75113",
+						postcode: "75013",
+						lat: "48.833000",
+						lon: "2.357000",
+						open: true,
+						phone: "0199000105",
+						street: "21 RUE DU LABORATOIRE FICTIF",
+						city: "PARIS",
+					}),
+					establishment({
+						finess: "759999106",
+						name: "CENTRE DE SANTE CHRYSALIDE",
+						category: "124",
+						commune: "75113",
+						postcode: "75013",
+						lat: "48.834000",
+						lon: "2.358000",
+						open: true,
+						phone: null,
+						street: "5 PLACE DU CENTRE FICTIF",
+						city: "PARIS",
+					}),
+					// Home help without public reception: never a page.
+					establishment({
+						finess: "759999107",
+						name: "SERVICE D'AIDE A DOMICILE CHRYSALIDE",
+						category: "460",
+						commune: "75113",
+						postcode: "75013",
+						lat: "48.835500",
+						lon: "2.359500",
+						open: true,
+					}),
+					establishment({
+						finess: "759999108",
+						name: "PHARMACIE FERMEE CHRYSALIDE",
+						category: "620",
+						commune: "75113",
+						postcode: "75013",
+						lat: "48.837000",
+						lon: "2.352000",
+						open: false,
+					}),
+				],
+				etatObjet: "A",
+			},
+			{
+				informationsGeneralesPMEJ: { pmSmsseId: "4", numFinessPm: "699999100" },
+				ege: [
+					// Filed under Lyon as a whole: placed in its arrondissement by postcode.
+					establishment({
+						finess: "699999101",
+						name: "PHARMACIE CHRYSALIDE DE LYON",
+						category: "620",
+						commune: "69123",
+						postcode: "69003",
+						lat: "45.760000",
+						lon: "4.850000",
+						open: true,
+						phone: "0199000107",
+						street: "7 COURS FICTIF",
+						city: "LYON",
+					}),
+				],
+				etatObjet: "A",
+			},
+			{
+				informationsGeneralesPMEJ: { pmSmsseId: "5", numFinessPm: "2A9999100" },
+				ege: [
+					establishment({
+						finess: "2A9999101",
+						name: "PHARMACIE CHRYSALIDE D'AJACCIO",
+						category: "620",
+						commune: "2A004",
+						postcode: "20000",
+						lat: "41.926000",
+						lon: "8.737000",
+						open: true,
+						phone: "0199000108",
+						street: "2 RUE FICTIVE",
+						city: "AJACCIO",
+					}),
 				],
 				etatObjet: "A",
 			},
 		],
 	};
+}
+
+const AMELI_CDS_HEADER = [
+	"etab_finess",
+	"etab_raison_sociale",
+	"etab_carte_vitale",
+	"etab_apcv",
+	"specialite_code",
+	"specialite_libelle",
+	"type_etab_code",
+	"type_etab_libelle",
+	"coordonnees_num_tel",
+	"coordonnees_voie",
+	"coordonnees_complement",
+	"coordonnees_lieu_dit",
+	"coordonnees_code_postal",
+	"coordonnees_ville",
+] as const;
+
+/**
+ * Ameli's list of health centres (#323): the fictitious centre, which FINESS+ gives no phone,
+ * with two specialties; a centre with no page (its number is no health centre's); the
+ * laboratory's number (not a health centre: not used).
+ */
+function ameliCdsRows(): string[] {
+	const q = (fields: readonly string[]) => fields.map((field) => `"${field}"`).join(";");
+	const centre = (finess: string, code: string, label: string, phone: string, postcode: string) =>
+		q([
+			finess,
+			"CENTRE DE SANTE CHRYSALIDE",
+			"true",
+			"false",
+			code,
+			label,
+			"124",
+			"Centre de santé",
+			phone,
+			"5 PLACE DU CENTRE FICTIF",
+			"",
+			"",
+			postcode,
+			"PARIS",
+		]);
+	return [
+		q(AMELI_CDS_HEADER),
+		centre("759999106", "01", "Médecin généraliste", "0199000109", "75013"),
+		centre("759999106", "19", "Chirurgien-dentiste", "0199000109", "75013"),
+		centre("759999106", "30", "Laboratoire", "0199000109", "75013"),
+		centre("759999199", "01", "Médecin généraliste", "0199000110", "75013"),
+		centre("759999105", "01", "Médecin généraliste", "0199000111", "75013"),
+	];
 }
 
 const AMELI_HEADER = [
@@ -1037,6 +1256,7 @@ export function writeFixtures(out: string, people: Person[] = PEOPLE) {
 	write(out, "dipl-autexerc.txt", [line([...DIPLOMES_HEADER]), ...diplomeRows(people)]);
 	writeFileSync(join(out, "finess.json"), `${JSON.stringify(finessDocument(), null, 2)}\n`);
 	write(out, "ameli.csv", ameliRows(), true);
+	write(out, "ameli-cds.csv", ameliCdsRows(), true);
 }
 
 if (import.meta.main) {

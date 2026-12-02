@@ -17,6 +17,7 @@ export const REGISTRY_FILES = [
 	"diplomes",
 	"finess",
 	"ameli",
+	"ameliCds",
 ] as const;
 
 export type RegistryFile = (typeof REGISTRY_FILES)[number];

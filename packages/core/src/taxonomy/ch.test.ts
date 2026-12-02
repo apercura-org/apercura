@@ -78,7 +78,7 @@ describe("the Swiss taxonomy", () => {
 	});
 
 	it("carries pharmacy, hospital, psychiatry and midwifery searches over from the other markets", () => {
-		expect(equivalentListing("pharmacien", "FR", "CH")).toBe("apotheke");
+		expect(equivalentListing("pharmacie", "FR", "CH")).toBe("apotheke");
 		expect(equivalentListing("farmacie", "IT", "CH")).toBe("apotheke");
 		expect(equivalentListing("apotheke", "CH", "GB")).toBe("pharmacies");
 		expect(equivalentListing("ospedali", "IT", "CH")).toBe("spital");

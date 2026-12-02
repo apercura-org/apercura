@@ -24,17 +24,18 @@ bun run etl:fr --approve=<run_id>         # accept what a blocked run reported
 
 All sources are published under the Licence Ouverte 2.0.
 
-| Source                                          | URL                                                                                               | Use                                                |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| Annuaire Santé `Personne_activite`              | `https://www.data.gouv.fr/api/1/datasets/r/fffda7e9-0ea2-4c35-bba0-4496f3af935d`                  | practitioners, activities, structures              |
-| Annuaire Santé `SavoirFaire`                    | `https://www.data.gouv.fr/api/1/datasets/r/fb55f15f-bd61-4402-b551-51ef387f2fab`                  | specialties, competences, capacities               |
-| Annuaire Santé `Dipl_AutExerc`                  | `https://www.data.gouv.fr/api/1/datasets/r/41ae70ac-90c8-4c4e-8644-4ef1b100f045`                  | diplomas, authorizations                           |
-| FINESS+ Structures                              | latest daily `json.gz` resource of `https://www.data.gouv.fr/api/1/datasets/finess-structures-1/` | establishment names, categories, WGS84 coordinates |
-| Annuaire santé Ameli                            | `https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f`                  | billing sector, OPTAM, Carte Vitale, phone backup  |
-| Communes, arrondissements, departments, regions | `https://geo.api.gouv.fr`                                                                         | `directory.places`                                 |
-| Géoplateforme geocoder                          | `POST https://data.geopf.fr/geocodage/search/csv`                                                 | site coordinates, during the import only           |
+| Source                                          | URL                                                                                               | Use                                                                                      |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Annuaire Santé `Personne_activite`              | `https://www.data.gouv.fr/api/1/datasets/r/fffda7e9-0ea2-4c35-bba0-4496f3af935d`                  | practitioners, activities, structures                                                    |
+| Annuaire Santé `SavoirFaire`                    | `https://www.data.gouv.fr/api/1/datasets/r/fb55f15f-bd61-4402-b551-51ef387f2fab`                  | specialties, competences, capacities                                                     |
+| Annuaire Santé `Dipl_AutExerc`                  | `https://www.data.gouv.fr/api/1/datasets/r/41ae70ac-90c8-4c4e-8644-4ef1b100f045`                  | diplomas, authorizations                                                                 |
+| FINESS+ Structures                              | latest daily `json.gz` resource of `https://www.data.gouv.fr/api/1/datasets/finess-structures-1/` | establishment names, categories, WGS84 coordinates; the establishments' own pages (#323) |
+| Annuaire santé Ameli                            | `https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f`                  | billing sector, OPTAM, Carte Vitale, phone backup                                        |
+| Annuaire santé Ameli, centres de santé          | `https://www.data.gouv.fr/api/1/datasets/r/767470ac-dcf9-4110-97b6-cb2be3b59ba2`                  | a health centre's phone and the care it offers (#323)                                    |
+| Communes, arrondissements, departments, regions | `https://geo.api.gouv.fr`                                                                         | `directory.places`                                                                       |
+| Géoplateforme geocoder                          | `POST https://data.geopf.fr/geocodage/search/csv`                                                 | site coordinates, during the import only                                                 |
 
-The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`,
+The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`, `ETL_AMELI_CDS_URL`,
 `ETL_FINESS_DATASET_URL`, `ETL_GEO_API_URL` and `ETL_GEOCODER_URL`.
 
 ## Pipeline
@@ -92,6 +93,9 @@ The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`,
      again;
    - FINESS+ enrichment of sites with a FINESS number (open establishments
      only): official name, category, coordinates (`geo_source = finess`);
+   - FINESS+ establishments (#323): every open establishment of the kinds a
+     patient visits or contacts gets a page of its own (see
+     [FINESS establishments](#finess-establishments-323));
    - site names: accented letters the registry printed as capitals inside a
      word ("HElEne") regain their accents from the staged names and communes;
      then a word written without accents that is, accent-insensitively, a first
@@ -212,7 +216,7 @@ therapists and 4,003 orthoptists. The professions left out, and why:
 
 | Code                                    | Profession                                            | Self-employed with a structure | Why not imported                                                                                                                                                                                                                       |
 | --------------------------------------- | ----------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `21`                                    | Pharmacists                                           | 27,134                         | A pharmacy is a place, not a practitioner's practice: it needs its own pages (FINESS establishments), as in the other markets.                                                                                                         |
+| `21`                                    | Pharmacists                                           | 27,134                         | A pharmacy is a place, not a practitioner's practice: the pharmacies have pages of their own since #323 ([FINESS establishments](#finess-establishments-323)), as in the other markets.                                                |
 | `93`                                    | Psychologists                                         | 40,118                         | Not a health profession of the public health code (a title protected by law 85-772); not contracted with the Assurance Maladie outside Mon soutien psy, so no Ameli list to match; 39,549 of its register lines have no practice mode. |
 | `71`, `72`, `73`                        | Osteopaths, psychotherapists, chiropractors           | 34,116, 11,404, 1,747          | Protected titles, not health professions: listing them would present them as such; 5% of their self-employed lines have a phone.                                                                                                       |
 | `94`, `95`, `96`                        | Occupational therapists, dieticians, psychomotricians | 4,368, 8,485, 7,577            | Mostly salaried, not contracted with the Assurance Maladie (no Ameli list to match), so no fees facts; candidates for a later step.                                                                                                    |
@@ -376,6 +380,106 @@ run counts them (`stats.ameli.withoutStructure`: active practitioners without
 any site whose names and a compatible specialty match an Ameli row, and no
 other practitioner's), so the gap can be reported to the ANS, whose register
 it is: 5,233 on the files of 1 December 2026, the eight professions together.
+
+### FINESS establishments (#323)
+
+FINESS+ was read only to enrich the registry's sites, so an establishment had a page
+(`/fr/etablissement/{slug}`) only where an indexable practitioner works. Since #323 every open
+establishment of a kind a patient visits or contacts has a page of its own, listed by its kind
+(`/fr/pharmacie/69-rhone/lyon`), found by name and counted in its places, whether or not a
+practitioner of the registry works there.
+
+**Model.** An establishment is a row of `directory.practitioners` under the scheme `FR-FINESS`
+(the page's subject, as a pharmacy is in Denmark or Germany), keyed by its FINESS ET number, its
+name (FINESS+'s long name, in the case of a street name) in `last_name`, its kind as its
+profession (`FR_PHARMACY`…) and its kind's listing (`FR_ESTABLISHMENT_KINDS` in
+`@apercura/core/taxonomy`). Its own place is a site of source `finess` keyed by the same number,
+at FINESS+'s WGS84 point (`geo_source = finess`, else its commune's centroid), with FINESS+'s
+street line (`ligneQuatre`, a postal box left out), placed in its commune as the registry's
+structures are (its code, a former commune's, Paris/Lyon/Marseille by postcode, else the
+postcode). It is indexable as a practitioner with a patient-facing place in a commune is, and
+removed after two runs missing from the file (closed, or moved to a category left out). A run
+without the FINESS+ file changes none. `--department` merges the establishments of the
+department only.
+
+**URLs.** A page that existed keeps its URL: the establishment's page takes the slug of the
+registry's live site of the same number when there is one (it is the page already published),
+else its FINESS name's (`establishmentSlug`). The registry's site keeps holding that slug, and
+the establishment's own place holds it only when no registry site does; the page reads both
+(`apps/web/src/server/queries/establishment.ts`), so the practitioners working there are listed
+under the establishment's facts. The establishment's row is never a practitioner's page
+(`/praticien/` needs an RPPS): it is listed in the sitemaps among the establishments
+(`etablissements-{n}.xml`, chunked by site id), never among the practitioners.
+
+**Kinds and FINESS categories** (nomenclature TRE_R66, version of 2 November 2026). Kept: the
+places of care that receive the public. Counts: open establishments in the daily file of
+2 December 2026.
+
+| Kind (listing)                                              | Categories                                                                                                 | Open       | schema.org            |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------- | --------------------- |
+| Pharmacie (`pharmacie`)                                     | 620 pharmacie d'officine, 629 mutualiste, 628 minière, 641 antenne d'officine                              | 19,928     | `Pharmacy`            |
+| EHPAD (`ehpad`)                                             | 500                                                                                                        | 7,410      | `MedicalOrganization` |
+| Laboratoire de biologie médicale (`laboratoire`)            | 611, 612 (without electronic billing), 610 (former category)                                               | 4,610      | `DiagnosticLab`       |
+| Centre de santé (`centre-de-sante`)                         | 124, 439 (centre de santé polyvalent)                                                                      | 3,621      | `MedicalClinic`       |
+| Maison de santé (`maison-de-sante`)                         | 603                                                                                                        | 3,273      | `MedicalClinic`       |
+| CMP (`centre-medico-psychologique`)                         | 156                                                                                                        | 2,040      | `MedicalClinic`       |
+| CMPP (`centre-medico-psycho-pedagogique`)                   | 189                                                                                                        | 501        | `MedicalClinic`       |
+| Hôpital (`hopital`)                                         | 355 centre hospitalier, 101 CHR, 106 ex-hôpital local, 114 armed forces, 131 cancer centre (CLCC)          | 2,036      | `Hospital`            |
+| Clinique (`clinique`)                                       | 365 pluridisciplinary, 128 surgical, 129 medical, 122 obstetric, 109 medical and rehabilitation care (SMR) | 1,372      | `Hospital`            |
+| Hôpital ou clinique psychiatrique (`hopital-psychiatrique`) | 292 CHS, 161 maison de santé pour maladies mentales                                                        | 1,755      | `Hospital`            |
+| Centre de dialyse (`centre-de-dialyse`)                     | 141, 146 (alternatives to in-centre dialysis)                                                              | 700        | `MedicalClinic`       |
+| Centre de PMI (`centre-de-pmi`)                             | 223 PMI, 230 consultations de protection infantile                                                         | 1,916      | `MedicalClinic`       |
+| Centre d'addictologie (`centre-d-addictologie`)             | 197 CSAPA, 178 CAARUD                                                                                      | 694        | `MedicalClinic`       |
+| Centre de santé sexuelle (`centre-de-sante-sexuelle`)       | 228, 638 CeGIDD                                                                                            | 652        | `MedicalClinic`       |
+| Soins non programmés (`soins-non-programmes`)               | 617 lieu de soins non programmés                                                                           | 413        | `MedicalClinic`       |
+| **Total**                                                   |                                                                                                            | **50,921** |                       |
+
+schema.org has no type for a nursing home: an EHPAD is a `MedicalOrganization`.
+
+Left out, and why (open counts of the same file):
+
+| Categories                                                                                                              | Open   | Why                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------- |
+| The legal entities (`pmej`, never a page), 696, 697, 695 GCS, 699 entité ayant autorisation, 426 SIH                    | 1,366  | Legal or administrative entities, not places.                                                                          |
+| 460 SAA, 354 SSIAD, 632 oxygen at home, 209 SAAS, 640 SAADF, 127 HAD, 422, 608 mobile teams and the other home services | 14,131 | Delivered at home or on the street, without public reception: a patient is referred, never walks in.                   |
+| 604 CPTS, 463 CLIC, 606 DAC, 648, 607 GRADeS, 614 DSRC, 650                                                             | 1,404  | Coordination bodies of professionals, not places of care.                                                              |
+| 202 résidences autonomie, 219, 259, 258, 214 CHRS, 462, 257, 443 CADA, 207, 165 ACT, 180 LHSS, 502, 501 EHPA…           | 11,017 | Housing and social care (older people without medical care, social housing, asylum seekers, shelters), not care.       |
+| 183 IME, 182 SESSAD, 246 ESAT, 449, 446 SAVS, 382, 255 MAS, 448, 252, 445, 186 ITEP, 247, 190 CAMSP, 437 FAM…           | 14,147 | Disability institutions and services, entered through a decision of the MDPH, not by a patient's call.                 |
+| 177 MECS, 295, 441, 286, 175, 378, 241, 166, 236, 440, 176, 172, 238, 643                                               | 4,697  | Child protection: placements ordered by a judge or the department.                                                     |
+| 300, 330, 436, 374 schools, 616 SPST, 268 school medicine, 609 MDPH, 340, 344, 341, 342, 411, 642 SDIS, 269, 438        | 2,809  | Schools, occupational health, administrations, fire services and legal protection.                                     |
+| 698 autre établissement loi hospitalière                                                                                | 1,184  | A catch-all of hospital-law entities (head offices, units of other categories): no single kind of place.               |
+| 362 USLD                                                                                                                | 583    | Long-term care units of a hospital: admission goes through the hospital, listed already.                               |
+| 425 CATTP, 412, 430, 415 SMPR, 366, 444                                                                                 | 959    | Psychiatric part-time and after-care reached through a CMP or a hospital, both listed; prisons' units.                 |
+| 627 propharmacie                                                                                                        | 78     | A doctor's dispensary inside the practice, not a pharmacy.                                                             |
+| 132 blood transfusion, 347 health examination centres, 126 spas, 645, 646, 143 vaccination, 637 CLAT, 636, 633…         | 1,414  | Places visited for something else than one's own care (blood donation, a spa cure), or kinds too small to list; later. |
+
+No imaging category exists in FINESS+: imaging practices are the radiologists' (`radiologue`),
+and heavy equipment (scanners, MRI) is an authorisation of an establishment already listed.
+
+**Personal data.** An establishment is a legal entity, but its name may be a person's (a
+pharmacy is often named after its pharmacist): as for the facilities of the other markets
+(docs/adr/0002-multi-country.md, Czechia), the page prints the name as FINESS+ publishes it,
+with the article 14 notice of the privacy page and removal on objection (a suppression under
+the scheme `FR-FINESS`, which the import honours and the purge applies). What the page does not
+need is never stored: the SIRET (which identifies a sole trader), the legal entity's number and
+address, the fax and the e-mail.
+
+**Ameli's list of health centres.** `liste-cds` (Cnam, Licence Ouverte 2.0, daily) lists
+3,623 health centres, one row per specialty offered, keyed by FINESS ET (`etab_finess`),
+with one phone. Matched cautiously, as the practitioners' Ameli phones (#290): a centre's rows are
+used only for the page of a health centre (`FR_HEALTH_CENTRE`) with the same number **and** the
+same postcode, and only when they agree (one postcode, at most one phone). The phone goes on the
+centre's activity (`activities.ameli_phone`) and is shown, with Ameli as its source, where
+FINESS+ gives none; the specialties go on its place (`sites.ameli_specialties`), as the
+listings they belong to (`FR_AMELI_SPECIALTY_SLUGS`, the first; laboratories, pharmacists,
+transport and suppliers left out). A value no longer matched is cleared; a run without the file
+changes none. `stats.ameliCds` counts the centres, the matches, those whose number is no health
+centre's page, those at another postcode, the phones shown and the centres with specialties.
+In the files of 30 November and 2 December 2026, 3,164 centres have a health centre's page with the same number and postcode (2,242 of them with a phone); 194 are at another postcode, 246 are not open in FINESS+ and 19 are filed under another category: none of those is used.
+
+**Measured.** Every open establishment of the kinds kept is placed in a commune (0 unplaced, daily file of 2 December 2026): 50,921 pages. Production's sitemaps of 2 December list 9,304 establishment pages, 7,788 of them of the kinds kept (they keep their URLs: 2,840 health centres, 1,241 hospitals, 1,238 clinics, 558 psychiatric hospitals, 407 laboratories, 397 CMP, 378 PMI, 307 addiction centres, 213 dialysis centres, 157 sexual health centres, 52 maisons de santé; no pharmacy, EHPAD, CMPP or walk-in care had one), the other 1,516 of categories left out, whose pages stay as they were (a practitioner works there). So about **43,100 URLs are new**, about 20,000 of them pharmacies.
+
+A real dry run (`etl:fr --department 75 --dry-run --no-geocode`) on the live files of 1–2 December 2026, against an import of the same files by `main`'s code: +1,758 pages for Paris, all indexable; +246 listing pages; 0 page unpublished; 0 of the 42,280 existing pages changed; no orphan. Paris had 2,417 establishment pages of the kinds kept before (1,095 health centres, 468 hospitals, 412 clinics…). Nationally, the circuit breakers count changed and unpublished pages, never new ones, so the first run trips none: release task `323-fr-establishments` re-imports France with `--force` and no `approve` bound. A first dry run changed 117 existing pages: 13 phones shared by nine practitioners became switchboards once the establishment's own page counted as a tenth; the switchboard count leaves it out since. The dry run took 89 s once the database was warm (16 minutes cold, for the staging guards' commune check over the whole file).
 
 ## Removed practitioners
 

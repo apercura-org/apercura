@@ -174,6 +174,19 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"Listing.healthCentreCoverage": ["SE"],
 	// Croatia's listings of institutions, and its places' counts of doctors and institutions.
 	"Listing.croatian": ["HR"],
+	// France's listings of establishments of FINESS+, its places' counts of pages, and what an
+	// establishment's own page says without practitioners (#323): establishment pages are
+	// France's only (`/etablissement`).
+	"Listing.establishments": ["FR"],
+	"Establishment.metaDescriptionOwn": ["FR"],
+	"Establishment.metaDescriptionOwnShort": ["FR"],
+	"Establishment.metaDescriptionOwnNoPlace": ["FR"],
+	"Establishment.leadOwn": ["FR"],
+	"Establishment.leadOwnNoPlace": ["FR"],
+	"Establishment.specialties": ["FR"],
+	"Establishment.action.callDirect": ["FR"],
+	"Establishment.sourceFiness": ["FR"],
+	"Establishment.sourceFinessAmeli": ["FR"],
 	// A place with its preposition, where a province shares its chief town's name (`placeInText`).
 	"Listing.placeIn": ["BE"],
 	// A registry's name or publisher in a page's language, on the data and privacy pages of the

@@ -205,7 +205,10 @@ export async function getPlaceHub(
 		JOIN directory.sites s ON s.place_id = area.id AND s.slug IS NOT NULL AND s.removed_at IS NULL
 		JOIN directory.activities a ON a.site_id = s.id AND a.removed_at IS NULL AND NOT a.hidden
 			AND a.practice_kind IN ('hospital', 'health_center')
+		-- The practitioners who work there: a French establishment's own page (#323) is not one of
+		-- them, and its kind's listing links to it.
 		JOIN directory.practitioners p ON p.id = a.practitioner_id AND p.indexable
+			AND p.id_scheme <> 'FR-FINESS'
 		GROUP BY s.slug, coalesce(s.finess_name, s.name)
 		ORDER BY count(DISTINCT p.id) DESC, 2, 1
 		LIMIT 24

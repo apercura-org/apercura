@@ -13,19 +13,19 @@ production) under its own path segment
 market: its pages live under `/fr`, their interface translations under
 `/fr-en`, `/fr-de`, `/fr-es` and `/fr-it`. The root is the international home.
 
-| Route (France, fr)                             | en (`/fr-en`)                 | Indexed                                    |
-| ---------------------------------------------- | ----------------------------- | ------------------------------------------ |
-| `/` (international home, English)              | n/a                           | yes, the `x-default`                       |
-| `/fr` (France home)                            | `/fr-en`                      | yes                                        |
-| `/fr/praticien/{prenom-nom}-{rpps}`            | `/fr-en/practitioner/…`       | when the read model says `indexable` (fr)  |
-| `/fr/{specialite}`                             | same                          | from 3 practitioners                       |
-| `/fr/{specialite}/{dept}[/{commune}][/{page}]` | same                          | from 3, deindexed below 2; page 2+ as well |
-| `/fr/annuaire`, `/fr/annuaire/{dept}[/{c}]`    | `/fr-en/directory/…`          | when one of its listings is                |
-| `/fr/etablissement/{nom}-{finess}`             | `/fr-en/establishment/…`      | with one indexable practitioner            |
-| `/fr/recherche?quoi=&ou=&pres=`                | `/fr-en/search`               | never (and disallowed in robots.txt)       |
-| `/fr/rdv#t={token}` (manage an appointment)    | `/fr-en/rdv#t=…`              | never (`noindex`, no referrer, no cache)   |
-| `/fr/a-propos`, `/fr/donnees`, …               | `/fr-en/about`, `/fr-en/data` | yes                                        |
-| `/fr/guides`, `/fr/guides/{slug}`              | `/fr-en/guides/…`             | yes (fr); the articles are French only     |
+| Route (France, fr)                             | en (`/fr-en`)                 | Indexed                                                     |
+| ---------------------------------------------- | ----------------------------- | ----------------------------------------------------------- |
+| `/` (international home, English)              | n/a                           | yes, the `x-default`                                        |
+| `/fr` (France home)                            | `/fr-en`                      | yes                                                         |
+| `/fr/praticien/{prenom-nom}-{rpps}`            | `/fr-en/practitioner/…`       | when the read model says `indexable` (fr)                   |
+| `/fr/{specialite}`                             | same                          | from 3 practitioners                                        |
+| `/fr/{specialite}/{dept}[/{commune}][/{page}]` | same                          | from 3, deindexed below 2; page 2+ as well                  |
+| `/fr/annuaire`, `/fr/annuaire/{dept}[/{c}]`    | `/fr-en/directory/…`          | when one of its listings is                                 |
+| `/fr/etablissement/{nom}-{finess}`             | `/fr-en/establishment/…`      | a FINESS+ kind listed (#323), or one indexable practitioner |
+| `/fr/recherche?quoi=&ou=&pres=`                | `/fr-en/search`               | never (and disallowed in robots.txt)                        |
+| `/fr/rdv#t={token}` (manage an appointment)    | `/fr-en/rdv#t=…`              | never (`noindex`, no referrer, no cache)                    |
+| `/fr/a-propos`, `/fr/donnees`, …               | `/fr-en/about`, `/fr-en/data` | yes                                                         |
+| `/fr/guides`, `/fr/guides/{slug}`              | `/fr-en/guides/…`             | yes (fr); the articles are French only                      |
 
 ### Guides
 
@@ -595,7 +595,9 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   (midwives, ISCO-08 2222; nurses, 2221, as a `CategoryCode`), their places
   (`PhysiciansOffice` for a doctor's office, `MedicalBusiness` for another
   profession's, `MedicalClinic`, `Hospital`, an establishment sharing its own
-  page's `@id`), `BreadcrumbList`, `ItemList` on listings and hubs, and on the
+  page's `@id`; a French establishment of FINESS+ by its kind, #323: `Pharmacy`,
+  `DiagnosticLab`, `Hospital`, `MedicalClinic`, an EHPAD a `MedicalOrganization`, as
+  schema.org has no nursing home), `BreadcrumbList`, `ItemList` on listings and hubs, and on the
   homes (`/`, `/fr` and the other locales' homes) the same `WebSite` and
   `Organization` (`src/lib/site-entities.ts`: `@id`s on the site root,
   `{origin}/#website` and `#organization`, logo `/brand/apercura-logo.png`, `sameAs` the

@@ -22,6 +22,7 @@ import {
 import { getPathname, type Href } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { countSuggestion } from "~/lib/audience-client";
+import { pageHrefOf } from "~/lib/page-href";
 import { nearMeSlotId, searchFormId } from "~/lib/search-form-id";
 import { listingSuggestionHref } from "~/lib/search-who";
 import { useTRPC } from "~/trpc/client";
@@ -194,7 +195,12 @@ export function SearchForm({
 				label: place.name,
 				textValue: place.name,
 				detail:
-					[label(`practiceKind.${place.kind}`, { gender: "other" }), place.placeName]
+					[
+						// A French establishment of FINESS+ by its kind ("Pharmacie", #323).
+						(place.listingSlug ? label(`profession.${place.listingSlug}`) : null) ??
+							label(`practiceKind.${place.kind}`, { gender: "other" }),
+						place.placeName,
+					]
 						.filter(Boolean)
 						.join(" · ") || undefined,
 				href: pathOf({ pathname: "/etablissement/[slug]", params: { slug: place.slug } }),
@@ -216,7 +222,7 @@ export function SearchForm({
 					label: name,
 					textValue: name,
 					detail: [occupation, person.placeName].filter(Boolean).join(" · ") || undefined,
-					href: pathOf({ pathname: "/praticien/[slug]", params: { slug: person.slug } }),
+					href: pathOf(pageHrefOf(person)),
 				};
 			}),
 		},

@@ -73,6 +73,10 @@ export const DEFAULT_ANS_URLS = {
 export const DEFAULT_AMELI_URL =
 	"https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f";
 
+/** Ameli's list of health centres (`liste-cds`, #323): a stable link to the latest file. */
+export const DEFAULT_AMELI_CDS_URL =
+	"https://www.data.gouv.fr/api/1/datasets/r/767470ac-dcf9-4110-97b6-cb2be3b59ba2";
+
 /** data.gouv.fr API of the FINESS+ "Structures" dataset (daily and monthly JSON.gz). */
 export const DEFAULT_FINESS_DATASET_URL =
 	"https://www.data.gouv.fr/api/1/datasets/finess-structures-1/";
@@ -87,6 +91,8 @@ export const SOURCE_DIR_FILES = {
 	diplomes: "dipl-autexerc.txt",
 	finess: "finess.json",
 	ameli: "ameli.csv",
+	/** Optional: Ameli's list of health centres (#323). */
+	ameliCds: "ameli-cds.csv",
 	regions: "regions.json",
 	departements: "departements.json",
 	communes: "communes.json",
@@ -111,6 +117,7 @@ export type FrOptions = {
 	skipGeocoding: boolean;
 	ansUrls: Record<AnsFileKey, string>;
 	ameliUrl: string;
+	ameliCdsUrl: string;
 	finessDatasetUrl: string;
 	geoApiUrl: string;
 	geocoderUrl: string;
@@ -221,6 +228,7 @@ export function buildFrOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		skipGeocoding: offline || flags.has("no-geocode"),
 		ansUrls: parseAnsUrls(env.ETL_ANS_URLS),
 		ameliUrl: env.ETL_AMELI_URL || DEFAULT_AMELI_URL,
+		ameliCdsUrl: env.ETL_AMELI_CDS_URL || DEFAULT_AMELI_CDS_URL,
 		finessDatasetUrl: env.ETL_FINESS_DATASET_URL || DEFAULT_FINESS_DATASET_URL,
 		geoApiUrl: env.ETL_GEO_API_URL || DEFAULT_GEO_API_URL,
 		geocoderUrl: env.ETL_GEOCODER_URL || DEFAULT_GEOCODER_URL,

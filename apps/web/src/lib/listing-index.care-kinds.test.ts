@@ -190,17 +190,17 @@ describe("a kind of care searched from another market", () => {
 		expect(translateSearchTerm("Apotheke", "DE", "MT")).toEqual(listing("community-pharmacies"));
 		expect(translateSearchTerm("spiżerija", "MT", "IT")).toEqual(listing("farmacie"));
 		expect(translateSearchTerm("community pharmacy", "MT", "IE")).toEqual(listing("pharmacy"));
-		// Malta lists no hospital and no dentist: the French word stays as typed, the English one
-		// reads as care Malta does not list.
-		expect(translateSearchTerm("hôpital", "FR", "MT")).toBeNull();
+		// Malta lists no hospital and no dentist: the French word (France's hospitals' listing since
+		// #323) and the English one read as care Malta does not list.
+		expect(translateSearchTerm("hôpital", "FR", "MT")).toEqual({ kind: "unlisted" });
 		expect(translateSearchTerm("hospital", "GB", "MT")).toEqual({ kind: "unlisted" });
 		expect(translateSearchTerm("dentist", "GB", "MT")).toEqual({ kind: "unlisted" });
 	});
 
 	it("falls back as before in a market without the kind", () => {
-		// Austria lists no hospital: "hôpital" stays the words typed, "hospital" and
+		// Austria lists no hospital: "hôpital" (France's hospitals since #323), "hospital" and
 		// "Krankenhaus" read as care Austria does not list.
-		expect(translateSearchTerm("hôpital", "FR", "AT")).toBeNull();
+		expect(translateSearchTerm("hôpital", "FR", "AT")).toEqual({ kind: "unlisted" });
 		expect(translateSearchTerm("hospital", "GB", "AT")).toEqual({ kind: "unlisted" });
 		expect(translateSearchTerm("Krankenhaus", "DE", "AT")).toEqual({ kind: "unlisted" });
 		expect(translateSearchTerm("dentiste", "FR", "DE")).toEqual({ kind: "unlisted" });

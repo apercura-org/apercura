@@ -20,6 +20,7 @@ const SOURCES: { key: SourceKey; href: string; licence: "licenceOuverte" | "odbl
 	{ key: "diplomes", href: LINKS.annuaireSante, licence: "licenceOuverte" },
 	{ key: "finess", href: LINKS.finess, licence: "licenceOuverte" },
 	{ key: "ameli", href: LINKS.ameli, licence: "licenceOuverte" },
+	{ key: "ameliCds", href: LINKS.ameli, licence: "licenceOuverte" },
 	{ key: "geo", href: LINKS.geoApi, licence: "licenceOuverte" },
 	{ key: "geocoder", href: LINKS.geocoder, licence: "licenceOuverte" },
 	{ key: "map", href: LINKS.openStreetMap, licence: "odbl" },

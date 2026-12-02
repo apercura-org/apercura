@@ -421,6 +421,12 @@ export const sites = directory.table(
 		finessEj: text(),
 		finessName: text(),
 		finessCategoryCode: text(),
+		/**
+		 * France, an establishment's own place (`source = 'finess'`, #323): the listings of the
+		 * specialties Ameli's list of health centres says it offers (`medecin-generaliste`,
+		 * `chirurgien-dentiste`…), when the centre matches; null elsewhere.
+		 */
+		ameliSpecialties: text().array(),
 		/** Public slug `{name}-{finess}`, for establishments only, set once. */
 		slug: text(),
 		sourceHash: text(),

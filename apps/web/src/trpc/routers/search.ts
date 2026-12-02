@@ -95,7 +95,10 @@ export const searchRouter = createTRPCRouter({
 					hub: hubs.has(entry.slug),
 				})),
 				establishments,
-				practitioners,
+				// A French establishment of FINESS+ (#323) is suggested once, as an establishment.
+				practitioners: practitioners.filter(
+					(person) => !establishments.some((place) => place.slug === person.slug),
+				),
 			};
 		}),
 

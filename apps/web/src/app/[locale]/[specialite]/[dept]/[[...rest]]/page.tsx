@@ -27,6 +27,7 @@ import {
 	listingCoverageOf,
 	listingFees,
 } from "~/lib/market";
+import { pageHrefOf } from "~/lib/page-href";
 import { rowsPhoneArg } from "~/lib/phone-reach";
 import {
 	isDepartmentSlug,
@@ -308,10 +309,7 @@ export default async function LandingPage({ params }: Props) {
 						offset: (page - 1) * LISTING_PAGE_SIZE,
 						items: data.rows.map((row) => ({
 							name: labels.personName(row),
-							url: `${origin}${getPathname({
-								href: { pathname: "/praticien/[slug]", params: { slug: row.slug } },
-								locale,
-							})}`,
+							url: `${origin}${getPathname({ href: pageHrefOf(row), locale })}`,
 						})),
 					}),
 				])}
