@@ -17,6 +17,12 @@ const NURSE = "/fr/praticien/pauline-soignante-19999990187";
 const NURSE_LANDING = "/fr/infirmier/75-paris/paris-15e-arrondissement";
 /** A self-employed physiotherapist (fixture 16) whose only phone is Ameli's (#290). */
 const PHYSIOTHERAPIST = "/fr/praticien/marc-mouvement-19999990161";
+/** A pharmacy of FINESS+ where no practitioner of the register works (#323). */
+const PHARMACY = "/fr/etablissement/pharmacie-fictive-des-gobelins-759999101";
+/** The three fictitious pharmacies of the 13th arrondissement: an indexable listing. */
+const PHARMACY_LANDING = "/fr/pharmacie/75-paris/paris-13e-arrondissement";
+/** A health centre whose phone and care come from Ameli's list of health centres (#323). */
+const HEALTH_CENTRE = "/fr/etablissement/centre-de-sante-fictif-759999106";
 
 const PAGES = [
 	OFFICE,
@@ -32,6 +38,10 @@ const PAGES = [
 	"/fr/annuaire/69-rhone/lyon",
 	NURSE,
 	NURSE_LANDING,
+	PHARMACY,
+	PHARMACY_LANDING,
+	"/fr/pharmacie",
+	HEALTH_CENTRE,
 ];
 
 for (const path of PAGES) {
@@ -134,6 +144,71 @@ test("a hospital practitioner is reached through the establishment page", async 
 	await link.click();
 	await expect(page).toHaveURL(new RegExp(`${ESTABLISHMENT}$`));
 	await expect(page.getByRole("link", { name: /Fanny Placebo/ })).toBeVisible();
+});
+
+test("a pharmacy without any practitioner has its own indexed page, typed Pharmacy (#323)", async ({
+	page,
+}) => {
+	await page.goto(PHARMACY);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+		"Pharmacie Fictive des Gobelins",
+	);
+	await expect(page.getByText("Pharmacie", { exact: true }).first()).toBeVisible();
+	await expect(page.getByRole("link", { name: /^Appeler le / })).toHaveAttribute(
+		"href",
+		"tel:+33199000101",
+	);
+	// No practitioner works there: no list of practitioners.
+	await expect(page.locator("#practitioners-heading")).toHaveCount(0);
+	expect(await robotsOf(page)).toBe("index, follow");
+	const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+	const data = jsonLd.flatMap((text) => JSON.parse(text)["@graph"]);
+	const pharmacy = data.find((item) => item["@type"] === "Pharmacy");
+	expect(pharmacy.identifier).toEqual({
+		"@type": "PropertyValue",
+		propertyID: "FINESS",
+		value: "759999101",
+	});
+	const description = await page.locator('meta[name="description"]').getAttribute("content");
+	expect(description?.length).toBeLessThanOrEqual(155);
+});
+
+test("a health centre shows Ameli's phone and the care it offers (#323)", async ({ page }) => {
+	await page.goto(HEALTH_CENTRE);
+	await expect(page.getByRole("link", { name: /^Appeler le / })).toHaveAttribute(
+		"href",
+		"tel:+33199000109",
+	);
+	await expect(page.getByText("Soins proposés")).toBeVisible();
+	await expect(page.getByText(/Médecin généraliste/)).toBeVisible();
+	await expect(page.getByText(/Assurance Maladie/).first()).toBeVisible();
+});
+
+test("an existing establishment page keeps its URL and its practitioners, under its kind (#323)", async ({
+	page,
+}) => {
+	await page.goto(ESTABLISHMENT);
+	await expect(page.getByText("Hôpital", { exact: true }).first()).toBeVisible();
+	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+		"href",
+		new RegExp(`${ESTABLISHMENT}$`),
+	);
+	await expect(page.locator("#practitioners-heading")).toBeVisible();
+});
+
+test("the pharmacies are listed by place, each linking to its establishment page (#323)", async ({
+	page,
+}) => {
+	await page.goto(PHARMACY_LANDING);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Pharmacie à Paris 13e/);
+	expect(await robotsOf(page)).toBe("index, follow");
+	await expect(page.getByText(/3 établissements/).first()).toBeVisible();
+	await expect(page.getByRole("link", { name: "Pharmacie Fictive des Gobelins" })).toHaveAttribute(
+		"href",
+		PHARMACY,
+	);
+	// No fees for a pharmacy: the listing counts establishments only.
+	await expect(page.getByText(/Carte Vitale/)).toHaveCount(0);
 });
 
 test("English pages exist but are never indexed", async ({ page }) => {

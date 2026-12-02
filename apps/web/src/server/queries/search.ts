@@ -607,6 +607,8 @@ export async function practiceSitesNamed(input: {
 		FROM directory.sites s
 		JOIN directory.places pl ON pl.id = s.place_id
 		WHERE s.slug IS NULL AND s.removed_at IS NULL AND s.kind IN ('health_center', 'hospital')
+			-- A French establishment's own place (#323) has its page, under the registry site's slug.
+			AND s.source <> 'finess'
 			AND pl.country = ${input.country} AND ${name.where}
 			${
 				placeId

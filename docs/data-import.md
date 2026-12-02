@@ -24,17 +24,18 @@ bun run etl:fr --approve=<run_id>         # accept what a blocked run reported
 
 All sources are published under the Licence Ouverte 2.0.
 
-| Source                                          | URL                                                                                               | Use                                                |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| Annuaire Santé `Personne_activite`              | `https://www.data.gouv.fr/api/1/datasets/r/fffda7e9-0ea2-4c35-bba0-4496f3af935d`                  | practitioners, activities, structures              |
-| Annuaire Santé `SavoirFaire`                    | `https://www.data.gouv.fr/api/1/datasets/r/fb55f15f-bd61-4402-b551-51ef387f2fab`                  | specialties, competences, capacities               |
-| Annuaire Santé `Dipl_AutExerc`                  | `https://www.data.gouv.fr/api/1/datasets/r/41ae70ac-90c8-4c4e-8644-4ef1b100f045`                  | diplomas, authorizations                           |
-| FINESS+ Structures                              | latest daily `json.gz` resource of `https://www.data.gouv.fr/api/1/datasets/finess-structures-1/` | establishment names, categories, WGS84 coordinates |
-| Annuaire santé Ameli                            | `https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f`                  | billing sector, OPTAM, Carte Vitale, phone backup  |
-| Communes, arrondissements, departments, regions | `https://geo.api.gouv.fr`                                                                         | `directory.places`                                 |
-| Géoplateforme geocoder                          | `POST https://data.geopf.fr/geocodage/search/csv`                                                 | site coordinates, during the import only           |
+| Source                                          | URL                                                                                               | Use                                                                                      |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Annuaire Santé `Personne_activite`              | `https://www.data.gouv.fr/api/1/datasets/r/fffda7e9-0ea2-4c35-bba0-4496f3af935d`                  | practitioners, activities, structures                                                    |
+| Annuaire Santé `SavoirFaire`                    | `https://www.data.gouv.fr/api/1/datasets/r/fb55f15f-bd61-4402-b551-51ef387f2fab`                  | specialties, competences, capacities                                                     |
+| Annuaire Santé `Dipl_AutExerc`                  | `https://www.data.gouv.fr/api/1/datasets/r/41ae70ac-90c8-4c4e-8644-4ef1b100f045`                  | diplomas, authorizations                                                                 |
+| FINESS+ Structures                              | latest daily `json.gz` resource of `https://www.data.gouv.fr/api/1/datasets/finess-structures-1/` | establishment names, categories, WGS84 coordinates; the establishments' own pages (#323) |
+| Annuaire santé Ameli                            | `https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f`                  | billing sector, OPTAM, Carte Vitale, phone backup                                        |
+| Annuaire santé Ameli, centres de santé          | `https://www.data.gouv.fr/api/1/datasets/r/767470ac-dcf9-4110-97b6-cb2be3b59ba2`                  | a health centre's phone and the care it offers (#323)                                    |
+| Communes, arrondissements, departments, regions | `https://geo.api.gouv.fr`                                                                         | `directory.places`                                                                       |
+| Géoplateforme geocoder                          | `POST https://data.geopf.fr/geocodage/search/csv`                                                 | site coordinates, during the import only                                                 |
 
-The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`,
+The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`, `ETL_AMELI_CDS_URL`,
 `ETL_FINESS_DATASET_URL`, `ETL_GEO_API_URL` and `ETL_GEOCODER_URL`.
 
 ## Pipeline
@@ -92,6 +93,9 @@ The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`,
      again;
    - FINESS+ enrichment of sites with a FINESS number (open establishments
      only): official name, category, coordinates (`geo_source = finess`);
+   - FINESS+ establishments (#323): every open establishment of the kinds a
+     patient visits or contacts gets a page of its own (see
+     [FINESS establishments](#finess-establishments-323));
    - site names: accented letters the registry printed as capitals inside a
      word ("HElEne") regain their accents from the staged names and communes;
      then a word written without accents that is, accent-insensitively, a first
@@ -212,7 +216,7 @@ therapists and 4,003 orthoptists. The professions left out, and why:
 
 | Code                                    | Profession                                            | Self-employed with a structure | Why not imported                                                                                                                                                                                                                       |
 | --------------------------------------- | ----------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `21`                                    | Pharmacists                                           | 27,134                         | A pharmacy is a place, not a practitioner's practice: it needs its own pages (FINESS establishments), as in the other markets.                                                                                                         |
+| `21`                                    | Pharmacists                                           | 27,134                         | A pharmacy is a place, not a practitioner's practice: the pharmacies have pages of their own since #323 ([FINESS establishments](#finess-establishments-323)), as in the other markets.                                                |
 | `93`                                    | Psychologists                                         | 40,118                         | Not a health profession of the public health code (a title protected by law 85-772); not contracted with the Assurance Maladie outside Mon soutien psy, so no Ameli list to match; 39,549 of its register lines have no practice mode. |
 | `71`, `72`, `73`                        | Osteopaths, psychotherapists, chiropractors           | 34,116, 11,404, 1,747          | Protected titles, not health professions: listing them would present them as such; 5% of their self-employed lines have a phone.                                                                                                       |
 | `94`, `95`, `96`                        | Occupational therapists, dieticians, psychomotricians | 4,368, 8,485, 7,577            | Mostly salaried, not contracted with the Assurance Maladie (no Ameli list to match), so no fees facts; candidates for a later step.                                                                                                    |

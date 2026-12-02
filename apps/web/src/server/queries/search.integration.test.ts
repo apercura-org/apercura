@@ -152,6 +152,8 @@ describe.skipIf(!url)("search suggestions (database)", () => {
 				slug: "hopital-essai-de-lyon-699999001",
 				name: "Hôpital Essai de Lyon",
 				kind: "hospital",
+				// No establishment of FINESS+ has a page of its own here (#323): no kind of its own.
+				listingSlug: null,
 				placeName: "Lyon",
 			},
 		]);
