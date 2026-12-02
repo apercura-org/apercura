@@ -7,10 +7,10 @@ import { sitemapOf } from "./sitemap-chunks";
  * The Belgian market (/be in Dutch, /be-fr in French) against the SYNTHETIC database seeded from
  * packages/etl/fixtures/be (`bun run etl:places --country be --source-dir packages/etl/fixtures/be`,
  * then `bun run etl:be --source-dir packages/etl/fixtures/be --offline`): fictitious places of care
- * of Flanders' list (the Department of Care's) and Wallonia's (AViQ's), placed in GeoNames'
- * provinces and municipalities, never real data. A Flemish site's key is its facility's CoBRHA
- * number (and a site key where it has several), a Walloon care home's its SPW number, so the slugs
- * below are stable.
+ * of Flanders' list (the Department of Care's), Wallonia's (AViQ's) and INAMI's maisons médicales,
+ * placed in GeoNames' provinces and municipalities, never real data. A Flemish site's key is its
+ * facility's CoBRHA number (and a site key where it has several), a Walloon care home's its SPW
+ * number, a maison médicale's its INAMI number, so the slugs below are stable.
  */
 
 const CARE_HOME = "/be/zorglocatie/wzc-voorbeeldhof-v99910";
@@ -25,6 +25,15 @@ const GENT_CARE_HOMES = "/be/woonzorgcentra/oost-vlaanderen/gent";
 const LIEGE_CARE_HOMES = "/be-fr/maisons-de-repos/liege/liege";
 /** The same listing on the Dutch pages: Liège's province under its Dutch name (#262). */
 const LIEGE_CARE_HOMES_NL = "/be/woonzorgcentra/luik/liege";
+/** A maison médicale of INAMI's list, in Brussels, and the listing it is in (#333). */
+const CENTRE_FR = "/be-fr/etablissement/maison-medicale-exemple-du-midi-r89900101";
+const CENTRE = "/be/zorglocatie/maison-medicale-exemple-du-midi-r89900101";
+const BRUSSELS_CENTRES = {
+	"nl-BE": "/be/wijkgezondheidscentra/brussel-hoofdstad/brussel",
+	"fr-BE": "/be-fr/maisons-medicales/bruxelles-capitale/bruxelles",
+} as const;
+/** The Flemish home nursing service a centre of INAMI's list is: one page, crediting both lists. */
+const MATCHED = "/be/zorglocatie/thuisverpleging-voorbeeldzorg-v99906";
 /** The City of Brussels' care homes, in each language's names. */
 const BRUSSELS_CARE_HOMES = {
 	"nl-BE": "/be/woonzorgcentra/brussel-hoofdstad/brussel",
@@ -55,6 +64,11 @@ const PAGES: readonly [string, "nl-BE" | "fr-BE"][] = [
 	["/be/over", "nl-BE"],
 	["/be-fr/a-propos", "fr-BE"],
 	["/be/zoeken?quoi=woonzorgcentrum", "nl-BE"],
+	["/be/wijkgezondheidscentra", "nl-BE"],
+	["/be-fr/maisons-medicales", "fr-BE"],
+	[BRUSSELS_CENTRES["fr-BE"], "fr-BE"],
+	[CENTRE_FR, "fr-BE"],
+	[CENTRE, "nl-BE"],
 ];
 
 for (const [path, lang] of PAGES) {
@@ -81,6 +95,8 @@ const WALLONIA_FR =
 const WALLONIA_NL =
 	"Bron: Agence pour une Vie de Qualité (AViQ) - Etablissements pour ainés (hors territoire de la Communauté germanophone), CC BY 4.0; bewerkt door Apercura";
 const PLACES = "GeoNames, geonames.org (CC BY 4.0)";
+const INAMI_FR = "Source : INAMI, liste des maisons médicales (paiement forfaitaire)";
+const INAMI_NL = "Bron: RIZIV, lijst van de medische huizen (forfaitaire betaling)";
 
 /** What the Walloon fixture writes in the columns the import never reads. */
 const NEVER_READ = [
@@ -153,6 +169,60 @@ test("a Walloon care home's page: its SPW number, its landline, its credit in ea
 	await expect(page.getByText(WALLONIA_FR).first()).toBeVisible();
 	await page.goto(WALLOON_HOME_NL);
 	await expect(page.getByText(WALLONIA_NL).first()).toBeVisible();
+});
+
+test("a maison médicale's page: its INAMI number, INAMI's credit, its municipality, no map pin (#333)", async ({
+	page,
+}) => {
+	await page.goto(CENTRE_FR);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+		/Maison Médicale Exemple du Midi/,
+	);
+	await expect(page.getByText("Maison médicale", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText("Numéro INAMI", { exact: true })).toBeVisible();
+	await expect(page.getByText("89900101", { exact: true }).first()).toBeVisible();
+	await expect(
+		page.getByText(/Rue de l’Exemple 12 \/ 3|Rue de l'Exemple 12 \/ 3/).first(),
+	).toBeVisible();
+	await expect(page.getByText(/1000 Bruxelles/).first()).toBeVisible();
+	await expect(page.getByText(INAMI_FR).first()).toBeVisible();
+	await expect(page.getByText(PLACES).first()).toBeVisible();
+	expect(await robotsOf(page)).toBe("index, follow");
+	const data = await graphOf(page);
+	const centre = data.find((item) => item["@type"] === "MedicalClinic");
+	expect(centre?.name).toBe("Maison Médicale Exemple du Midi");
+	expect(centre?.identifier).toMatchObject({ propertyID: "BE-RIZIV", value: "89900101" });
+	// At its municipality's centre: the list gives no point, so no pin is drawn.
+	expect(centre?.geo).toBeUndefined();
+	await page.goto(CENTRE);
+	await expect(page.locator("html")).toHaveAttribute("lang", "nl-BE");
+	await expect(page.getByText("Wijkgezondheidscentrum", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText("RIZIV-nummer", { exact: true })).toBeVisible();
+	await expect(page.getByText(INAMI_NL).first()).toBeVisible();
+	for (const path of Object.values(BRUSSELS_CENTRES)) {
+		await page.goto(path);
+		await expect(
+			page.getByRole("link", { name: /Maison Médicale Exemple du Midi/ }).first(),
+		).toBeVisible();
+	}
+});
+
+test("a centre of INAMI's list that a regional list gives is one page, crediting both (#333)", async ({
+	page,
+	request,
+}) => {
+	await page.goto(MATCHED);
+	await expect(
+		page.getByText("Dienst voor thuisverpleging", { exact: true }).first(),
+	).toBeVisible();
+	await expect(page.getByText(FLANDERS).first()).toBeVisible();
+	await expect(page.getByText(INAMI_NL).first()).toBeVisible();
+	// One card for its one site, though two lists give it.
+	await expect(page.getByText("Zorgstraat 54", { exact: true })).toHaveCount(1);
+	// The centre itself, and the two centres that are one care home, have no page.
+	for (const key of ["r89900909", "r89901010", "r89901111", "r89900808", "r89900707"]) {
+		expect((await request.get(`/be/zorglocatie/${key}`)).status(), key).toBe(404);
+	}
 });
 
 test("the Walloon list's directors, representatives and e-mails never reach a page", async ({
@@ -441,6 +511,9 @@ test("a search for a Belgian place and kind lands on its listing, in the visitor
 		// A Belgian postcode, on Belgium's pages.
 		["/be/zoeken?quoi=woonzorgcentrum&ou=9000", GENT_CARE_HOMES],
 		["/be-fr/recherche?quoi=maison%20de%20repos&ou=B-4000", LIEGE_CARE_HOMES],
+		// A maison médicale, in either language's words (#333).
+		["/be-fr/recherche?quoi=maison%20m%C3%A9dicale&ou=Bruxelles", BRUSSELS_CENTRES["fr-BE"]],
+		["/be/zoeken?quoi=wijkgezondheidscentrum&ou=1000", BRUSSELS_CENTRES["nl-BE"]],
 		// A locality GeoNames gives the municipality: Borgerhout is in Antwerpen.
 		["/be/zoeken?quoi=woonzorgcentrum&ou=Borgerhout", "/be/woonzorgcentra/antwerpen/antwerpen"],
 		// From another market, in that market's words and language.
@@ -490,7 +563,12 @@ test("the sitemaps list Belgium's pages under /sitemaps/be and /sitemaps/be-fr",
 	const french = await sitemapOf(request, "be-fr", "listes");
 	expect(french).toContain(`${LIEGE_CARE_HOMES}<`);
 	expect(french).toContain(`${BRUSSELS_CARE_HOMES["fr-BE"]}<`);
-	expect(french).not.toMatch(/\/be-fr\/(woonzorgcentra|ziekenhuizen|thuisverpleging)[/<]/);
+	expect(french).not.toMatch(
+		/\/be-fr\/(woonzorgcentra|ziekenhuizen|thuisverpleging|wijkgezondheidscentra)[/<]/,
+	);
+	expect(french).toContain(`${BRUSSELS_CENTRES["fr-BE"]}<`);
+	expect(dutch).toContain(`${BRUSSELS_CENTRES["nl-BE"]}<`);
+	expect(await sitemapOf(request, "be-fr", "praticiens")).toContain(`${CENTRE_FR}<`);
 	const hubs = await sitemapOf(request, "be-fr", "lieux");
 	expect(hubs).toContain("/be-fr/annuaire/anvers<");
 	expect(hubs).not.toContain("/be-fr/annuaire/antwerpen<");

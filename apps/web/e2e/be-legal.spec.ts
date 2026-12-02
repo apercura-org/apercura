@@ -23,6 +23,10 @@ const PAGES: readonly [string, "nl-BE" | "fr-BE"][] = [
 /** Each source's credit, word for word (adapter `belgium.registries`). */
 const FLANDERS = "Bron: VAZG";
 const PLACES = "GeoNames, geonames.org (CC BY 4.0)";
+const INAMI = {
+	nl: "Bron: RIZIV, lijst van de medische huizen (forfaitaire betaling)",
+	fr: "Source : INAMI, liste des maisons médicales (paiement forfaitaire)",
+} as const;
 
 for (const [path, lang] of PAGES) {
 	test(`${path} answers 200 in ${lang} with no axe violations, without another market's law`, async ({
@@ -91,7 +95,37 @@ test("the privacy notice and the data page credit every source word for word", a
 		await expect(page.getByText(FLANDERS, { exact: true }).first()).toBeVisible();
 		await expect(page.getByText(PLACES, { exact: true }).first()).toBeVisible();
 		await expect(page.getByText(/Agence pour une Vie de Qualité \(AViQ\)/).first()).toBeVisible();
+		const language = path.startsWith("/be-fr") ? "fr" : "nl";
+		await expect(page.getByText(INAMI[language], { exact: true }).first()).toBeVisible();
 	}
+});
+
+test("the data page quotes INAMI's terms and links its disclaimer in the page's language (#333)", async ({
+	page,
+}) => {
+	await page.goto("/be-fr/donnees");
+	await expect(
+		page
+			.getByText(
+				/libres de droit\. Les informations peuvent être utilisées gratuitement mais moyennant mention de la source/,
+			)
+			.first(),
+	).toBeVisible();
+	await expect(page.getByRole("link", { name: /inami\.fgov\.be/ }).first()).toHaveAttribute(
+		"href",
+		"https://www.inami.fgov.be/fr/disclaimer",
+	);
+	await expect(page.getByText(/Maisons médicales au forfait/).first()).toBeVisible();
+	await page.goto("/be/gegevens");
+	await expect(
+		page
+			.getByText(/vrij van rechten\. De informatie mag kosteloos maar mits bronvermelding/)
+			.first(),
+	).toBeVisible();
+	await expect(page.getByRole("link", { name: /riziv\.fgov\.be/ }).first()).toHaveAttribute(
+		"href",
+		"https://www.riziv.fgov.be/nl/disclaimer",
+	);
 });
 
 test("the data page links the licences and the lists, and says plainly what is not covered", async ({
