@@ -2,12 +2,14 @@
  * Generates the SYNTHETIC fixtures in `fixtures/be/` and `fixtures/geonames/BE*.txt`: Flanders'
  * recognised care facilities as Digitaal Vlaanderen's OGC API answers them (a GeoJSON feature
  * collection), Wallonia's establishments for older people as the Public Service of Wallonia's CSV
- * download gives them (`;`-separated, a BOM, column names in capitals), and
- * GeoNames' Belgian extract, postal codes and alternate names, filled with fictitious places of
- * care.
+ * download gives them (`;`-separated, a BOM, column names in capitals), INAMI's list of the
+ * maisons médicales paid by the forfait as its workbook writes it (a bilingual header, notes under
+ * the list), and GeoNames' Belgian extract, postal codes and alternate names, filled with
+ * fictitious places of care.
  *
  * Every place of care is made up: names say "Voorbeeld", "Proef" or "Exemple", CoBRHA numbers are
- * 99xxx, Public Service of Wallonia numbers end in 9xx, streets are invented. The Walloon list's
+ * 99xxx, Public Service of Wallonia numbers end in 9xx, INAMI numbers are 899xxxxx, streets are
+ * invented. The Walloon list's
  * director, representative, organising body, e-mail and fax columns are filled with placeholders
  * the import must never read (`NEVER_READ`). Never commit real rows. Run with
  * `bun run --cwd packages/etl fixtures:be`.
@@ -17,6 +19,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeXlsxSheets } from "../src/lib/xlsx";
 
 export const BE_FIXTURES = join(import.meta.dirname, "be");
 const GEONAMES_FIXTURES = join(import.meta.dirname, "geonames");
@@ -1043,6 +1046,101 @@ export function walloonCsv(records: object[] = walloonRecords()): string {
 	return `\uFEFF${lines.join("\r\n")}\r\n`;
 }
 
+/**
+ * INAMI's maisons médicales as its workbook lists them: number, the forfait's care, name, street,
+ * postcode, town. Six centres of their own; one whose forfait covers nursing only and one named
+ * after a doctor, left out; one that is a Flemish home nursing service the regional list gives
+ * (the same name and address, in capitals), which credits INAMI on that page; two that are both
+ * the same Flemish care home, ambiguous and left out; one in a postcode no municipality has.
+ */
+export const INAMI_CENTRES: readonly (readonly [string, string, string, string, string, string])[] =
+	[
+		[
+			"89900101",
+			"111",
+			"MAISON MEDICALE EXEMPLE DU MIDI",
+			"rue de l'Exemple  12 / 3",
+			"1000",
+			"BRUXELLES",
+		],
+		["89900202", "101", "Wijkgezondheidscentrum Voorbeeldwijk", "Proefstraat 101", "9000", "GENT"],
+		["89900303", "111", "Maison Médicale L'Exemple", "Rue des Essais, 7", "6000", "Charleroi"],
+		["89900404", "110", "MEDISCH HUIS PROEFPRAKTIJK", "PROEFLAAN 45 BUS 2", "2000", "ANTWERPEN"],
+		["89900505", "111", "Maison de Santé Exemple", "Avenue de l'Essai 3", "4000", "LIEGE"],
+		["89900606", "101", "Wijkgezondheidscentrum Proefpunt", "Proefplein 8", "1050", "ELSENE"],
+		["89900707", "001", "Huize Proef", "Proefdreef 1", "2000", "ANTWERPEN"],
+		["89900808", "111", "Cabinet Médical Dr Exemple", "Rue du Test 5", "5000", "NAMUR"],
+		["89900909", "101", "THUISVERPLEGING VOORBEELDZORG", "ZORGSTRAAT 54", "8790", "WAREGEM"],
+		["89901010", "111", "WZC Proefhof Borgerhout", "Proefhofstraat 3", "2140", "ANTWERPEN"],
+		["89901111", "111", "WZC Proefhof Borgerhout", "Proefhofstraat 3", "2140", "BORGERHOUT"],
+		[
+			"89901212",
+			"111",
+			"Maison Médicale Exemple Inconnue",
+			"Rue Nulle Part 1",
+			"9999",
+			"NULLEPART",
+		],
+	];
+
+/**
+ * A hundred and fifty more centres of their own, spread over the municipalities, so the list
+ * passes the import's floors (at least 150 centres).
+ */
+export const INAMI_SPREAD: readonly (readonly [string, string, string, string, string, string])[] =
+	Array.from({ length: 150 }, (_, index) => {
+		const nis = FLEMISH_SPREAD[index % FLEMISH_SPREAD.length] ?? "44021";
+		const unit = BE_FIXTURE_MUNICIPALITIES.find((candidate) => candidate.nis === nis);
+		return [
+			String(89_950_000 + index),
+			index % 2 === 0 ? "111" : "101",
+			`Wijkgezondheidscentrum Proef ${index + 1}`,
+			`Proefwijkstraat ${index + 1}`,
+			unit?.postcodes[0] ?? "9000",
+			(unit?.name ?? "Gent").toUpperCase(),
+		] as const;
+	});
+
+/** Every centre of the fixture workbook. */
+export const INAMI_ALL = [...INAMI_CENTRES, ...INAMI_SPREAD];
+
+/** INAMI's workbook: the header, the centres, then its notes in the second column. */
+export function inamiWorkbook(centres: typeof INAMI_CENTRES = INAMI_ALL): Buffer {
+	return writeXlsxSheets(
+		[
+			{
+				name: "Feuil1",
+				rows: [
+					[
+						"Nr - N°",
+						"Nr - N°",
+						"Naam - Nom",
+						"Adres - Adresse",
+						"Postnummer - Code postal",
+						"Gemeente - Commune",
+					],
+					...centres,
+					["", "", "", "", "", ""],
+					[
+						"",
+						"La seconde partie du numéro INAMI correspond aux types de soins compris dans le forfait, par exemple : ",
+						"",
+						"",
+					],
+					["", "111 = Médecine générale / soins kiné / soins infirmiers", "", ""],
+					[
+						"",
+						"Het tweede deel van het RIZIV-nummer komt overeen met de types zorg die in het forfait vervat zitten, bijvoorbeeld:",
+						"",
+						"",
+					],
+				],
+			},
+		],
+		{ deflate: true },
+	);
+}
+
 export function writeBeFixtures(dir = BE_FIXTURES): void {
 	mkdirSync(dir, { recursive: true });
 	writeFileSync(
@@ -1050,6 +1148,7 @@ export function writeBeFixtures(dir = BE_FIXTURES): void {
 		`${JSON.stringify(flemishCollection(), null, 1)}\n`,
 	);
 	writeFileSync(join(dir, "spw-etab-aines.csv"), walloonCsv());
+	writeFileSync(join(dir, "inami-maisons-medicales.xlsx"), inamiWorkbook());
 	writeFileSync(join(dir, "be-geonames.txt"), geonamesExtract());
 	writeFileSync(join(dir, "be-postcodes.txt"), postcodesFile());
 	writeFileSync(join(dir, "be-places-state.json"), `{ "date": "${BE_FIXTURE_PLACES_DATE}" }\n`);

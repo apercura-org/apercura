@@ -16,6 +16,13 @@ const FREE_REUSE_URL =
 	"https://www.vlaanderen.be/digitaal-vlaanderen/onze-oplossingen/open-data/voorwaarden-voor-het-hergebruik-van-overheidsinformatie/modellicentie-gratis-hergebruik";
 const CC_BY_4 = "Creative Commons Attribution 4.0 International (CC BY 4.0)";
 const CC_BY_4_URL = "https://creativecommons.org/licenses/by/4.0/";
+/**
+ * INAMI/RIZIV's terms of re-use of its website's information (its disclaimer): "Sauf mention
+ * contraire, les informations que vous trouvez sur le site web de l'INAMI sont libres de droit.
+ * Les informations peuvent être utilisées gratuitement mais moyennant mention de la source."
+ */
+const INAMI_REUSE = "INAMI/RIZIV: libres de droit, moyennant mention de la source";
+const INAMI_REUSE_URL = "https://www.inami.fgov.be/fr/disclaimer";
 
 export {
 	BE_BRUSSELS_MUNICIPALITIES,
@@ -47,6 +54,10 @@ const SCHEME_NAMES: Readonly<Record<BeIdScheme, { name: string; issuer: string }
 		name: "Number of the care home at the Public Service of Wallonia (SPW)",
 		issuer: "AViQ, Direction des Aînés, as its list of establishments for older people prints it",
 	},
+	"BE-RIZIV": {
+		name: "INAMI/RIZIV number of the community health centre (an institution's, never a person's)",
+		issuer: "INAMI/RIZIV, as its list of the maisons médicales paid by the forfait prints it",
+	},
 };
 
 const practitionerIds: IdentifierScheme[] = (Object.keys(BE_ID_SCHEMES) as BeIdScheme[]).map(
@@ -62,7 +73,11 @@ const practitionerIds: IdentifierScheme[] = (Object.keys(BE_ID_SCHEMES) as BeIdS
  *   services, each at its point;
  * - Wallonia's establishments for older people (AViQ's Direction des Aînés, published by the
  *   Public Service of Wallonia on Géoportail de la Wallonie, CC BY 4.0): its care homes (maisons de
- *   repos), each at its point. Directors' and representatives' names are never read.
+ *   repos), each at its point. Directors' and representatives' names are never read;
+ * - INAMI/RIZIV's list of the maisons médicales paid by the forfait (a workbook on INAMI's site,
+ *   "libres de droit … moyennant mention de la source"): the community health centres of the
+ *   three regions, each at its municipality's centre (the list gives no point). A centre a
+ *   regional list already gives (the same name and address) keeps that one page.
  * Placed in GeoNames' provinces and municipalities (CC BY 4.0), whose codes are Statbel's.
  *
  * Places only, never people: the Data Protection Authority's decision 149/2023 found that listing
@@ -105,6 +120,22 @@ export const belgium: CountryAdapter = {
 			attributions: {
 				fr: "Source : Agence pour une Vie de Qualité (AViQ) - Etablissements pour ainés (hors territoire de la Communauté germanophone), CC BY 4.0 ; modifié par Apercura",
 				nl: "Bron: Agence pour une Vie de Qualité (AViQ) - Etablissements pour ainés (hors territoire de la Communauté germanophone), CC BY 4.0; bewerkt door Apercura",
+			},
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "be-inami-mm",
+			name: "Liste des maisons médicales (paiement forfaitaire) / Lijst van de medische huizen (forfaitaire betaling)",
+			publisher: "INAMI/RIZIV, Service des soins de santé (section maisons médicales)",
+			url: "https://www.inami.fgov.be/fr/themes/soins-de-sante-cout-et-remboursement/les-prestations-de-sante-que-vous-rembourse-votre-mutualite/soins-dans-les-maisons-medicales",
+			licence: INAMI_REUSE,
+			licenceUrl: INAMI_REUSE_URL,
+			// The disclaimer asks for the source to be named, in no set words: the publisher and its
+			// list, in the page's language.
+			attribution: "Source : INAMI, liste des maisons médicales (paiement forfaitaire)",
+			attributions: {
+				fr: "Source : INAMI, liste des maisons médicales (paiement forfaitaire)",
+				nl: "Bron: RIZIV, lijst van de medische huizen (forfaitaire betaling)",
 			},
 			provides: ["practitioners", "activities"],
 		},

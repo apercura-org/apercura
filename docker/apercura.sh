@@ -46,7 +46,8 @@ Usage: apercura <command> [arguments]
   etl:nl [flags]         Import the Dutch pharmacies (IGJ's register of established
                          pharmacists, CC0 1.0) and hospital locations (RIVM, VZinfo.nl)
   etl:be [flags]         Import the Belgian places of care (Flanders' care facilities,
-                         Modellicentie voor gratis hergebruik; Wallonia's care homes, CC BY 4.0)
+                         Modellicentie voor gratis hergebruik; Wallonia's care homes, CC BY 4.0;
+                         INAMI's maisons médicales, free re-use with the source named)
   etl:dk [flags]         Import the Danish pharmacies and their branches (the Medicines
                          Agency's list, "Kilde: Lægemiddelstyrelsen")
   etl:sk [flags]         Import the Slovak health facilities and pharmacies (the Banská

@@ -7,7 +7,11 @@
  *   verzorgingstehuizen), mental-health centres (centra voor geestelijke gezondheidszorg, one page
  *   per site) and home nursing services (diensten voor thuisverpleging);
  * - from Wallonia's establishments for older people (AViQ, CC BY 4.0): its care homes (maisons
- *   de repos), the same kind as Flanders' woonzorgcentra.
+ *   de repos), the same kind as Flanders' woonzorgcentra;
+ * - from INAMI/RIZIV's list of the maisons médicales paid by the forfait ("libres de droit …
+ *   moyennant mention de la source"): the community health centres of the three regions
+ *   (wijkgezondheidscentra, maisons médicales), where general practice is paid by a monthly
+ *   amount per enrolled patient rather than per consultation.
  *
  * A Belgian page is a place of care, never a person: the Data Protection Authority's decision
  * 149/2023 forbids listing practitioners who did not sign up, so practitioners stay opt-in, and
@@ -34,6 +38,11 @@ export const BE_PSYCHIATRIC_CARE_HOME = "BE_PSYCHIATRIC_CARE_HOME";
 export const BE_MENTAL_HEALTH_CENTRE = "BE_MENTAL_HEALTH_CENTRE";
 /** Home nursing services (diensten voor thuisverpleging). */
 export const BE_HOME_NURSING = "BE_HOME_NURSING";
+/**
+ * Community health centres paid by the forfait (wijkgezondheidscentra, maisons médicales): INAMI's
+ * list, in the three regions.
+ */
+export const BE_COMMUNITY_HEALTH_CENTRE = "BE_COMMUNITY_HEALTH_CENTRE";
 
 /** Profession codes of the Belgian places of care (kinds of place) and their listing slugs. */
 export const BE_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: boolean }>> = {
@@ -43,6 +52,7 @@ export const BE_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: bo
 	[BE_PSYCHIATRIC_CARE_HOME]: { slug: "psychiatrische-verzorgingstehuizen", enabled: true },
 	[BE_MENTAL_HEALTH_CENTRE]: { slug: "geestelijke-gezondheidszorg", enabled: true },
 	[BE_HOME_NURSING]: { slug: "thuisverpleging", enabled: true },
+	[BE_COMMUNITY_HEALTH_CENTRE]: { slug: "wijkgezondheidscentra", enabled: true },
 };
 
 /**
@@ -62,6 +72,7 @@ export const BE_LISTING_SLUGS_BY_LANGUAGE: Readonly<
 		"psychiatrische-verzorgingstehuizen": "maisons-de-soins-psychiatriques",
 		"geestelijke-gezondheidszorg": "centres-de-sante-mentale",
 		thuisverpleging: "services-de-soins-infirmiers-a-domicile",
+		wijkgezondheidscentra: "maisons-medicales",
 	},
 };
 
@@ -72,6 +83,7 @@ export const BE_DEFAULT_PROFESSIONS = [
 	BE_PSYCHIATRIC_CARE_HOME,
 	BE_MENTAL_HEALTH_CENTRE,
 	BE_HOME_NURSING,
+	BE_COMMUNITY_HEALTH_CENTRE,
 ] as const;
 
 /** The hospital kinds: what only Flanders' list holds (Brussels' and Wallonia's are not open). */

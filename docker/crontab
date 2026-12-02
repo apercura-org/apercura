@@ -185,9 +185,10 @@
 
 # Belgium's places of care (Flanders' care facilities recognised by the Department of Care,
 # Modellicentie voor gratis hergebruik, "Bron: VAZG"; Wallonia's care homes, AViQ via SPW, CC BY
-# 4.0), on the first Sunday of the month at 06:30 UTC, after the Netherlands' (one import at a
-# time). Flanders' list changes monthly, Wallonia's on no stated schedule; an unchanged pair of
-# files is skipped. ETL_BE_SCHEDULE_ARGS adds flags. Exit codes: 1 failed, 2 blocked, 3 imported
+# 4.0; INAMI's maisons médicales paid by the forfait, free re-use with the source named), on the
+# first Sunday of the month at 06:30 UTC, after the Netherlands' (one import at a time). Flanders'
+# list changes monthly, Wallonia's and INAMI's on no stated schedule; unchanged files are
+# skipped. ETL_BE_SCHEDULE_ARGS adds flags. Exit codes: 1 failed, 2 blocked, 3 imported
 # without a list that could not be fetched or read (see docs/data-import.md, "Belgium").
 30 6 1-7 * 0 apercura etl:be $ETL_BE_SCHEDULE_ARGS
 

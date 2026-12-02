@@ -8,6 +8,7 @@ import type { Closure } from "./closures";
 import { DEFAULT_AT_PLACES_URL, DEFAULT_AT_POSTCODES_URL } from "./sources/at/places";
 import { AT_SOURCE_IDS, type AtSourceId } from "./sources/at/types";
 import { DEFAULT_BE_VLAANDEREN_URL } from "./sources/be/flanders";
+import { DEFAULT_BE_INAMI_URL } from "./sources/be/inami";
 import { GEONAMES_BE_URLS } from "./sources/be/places";
 import { BE_SOURCE_IDS, type BeSourceId } from "./sources/be/types";
 import { DEFAULT_BE_WALLONIE_URL } from "./sources/be/wallonia";
@@ -2015,7 +2016,7 @@ export type BeOptions = {
 	force: boolean;
 	sourceDir: string | null;
 	offline: boolean;
-	/** The lists to import (default: both). */
+	/** The lists to import (default: all three). */
 	sources: BeSourceId[];
 	/** Flanders' care facilities, the OGC API's items (`ETL_BE_VLAANDEREN_URL`). */
 	vlaanderenUrl: string;
@@ -2024,6 +2025,8 @@ export type BeOptions = {
 	 * (`ETL_BE_WALLONIE_URL`; ODWB's JSON export of the same dataset is read too).
 	 */
 	wallonieUrl: string;
+	/** INAMI's workbook of the maisons médicales paid by the forfait (`ETL_BE_INAMI_URL`). */
+	inamiUrl: string;
 	/**
 	 * GeoNames' Belgian extract and postal codes, for a first run without places
 	 * (`ETL_BE_GEONAMES_URL`, `ETL_BE_POSTCODES_URL`).
@@ -2035,7 +2038,10 @@ export type BeOptions = {
 	revalidateSecret: string | null;
 };
 
-/** Parses a comma-separated list of Belgian lists (`vlaanderen,wallonie`); throws on unknown ones. */
+/**
+ * Parses a comma-separated list of Belgian lists (`vlaanderen,wallonie,inami`); throws on unknown
+ * ones.
+ */
 export function parseBeSources(value: string | null | undefined): BeSourceId[] {
 	if (!value) return [...BE_SOURCE_IDS];
 	const sources = value
@@ -2080,6 +2086,7 @@ export function buildBeOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		sources: parseBeSources(flagString(flags, "sources") ?? env.ETL_BE_SOURCES),
 		vlaanderenUrl: env.ETL_BE_VLAANDEREN_URL || DEFAULT_BE_VLAANDEREN_URL,
 		wallonieUrl: env.ETL_BE_WALLONIE_URL || DEFAULT_BE_WALLONIE_URL,
+		inamiUrl: env.ETL_BE_INAMI_URL || DEFAULT_BE_INAMI_URL,
 		placesUrls: bePlacesUrls(env),
 		today: todayInBrussels(),
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,

@@ -32,16 +32,23 @@ describe("the Belgian adapter", () => {
 		expect(belgium.features).toEqual({ directory: true, booking: false, eIdentityClaim: false });
 		expect(belgium.taxonomy.listingSlugFor(BE_CARE_HOME, null)).toBe("woonzorgcentra");
 		expect(belgium.taxonomy.listingSlugFor(BE_HOSPITAL, null)).toBe("ziekenhuizen");
-		expect(BE_SCHEME_IDS).toEqual(["BE-VAZG", "BE-AVIQ"]);
+		expect(BE_SCHEME_IDS).toEqual(["BE-VAZG", "BE-AVIQ", "BE-RIZIV"]);
 	});
 
 	it("names its sources with the credits they ask for", () => {
 		expect(belgium.registries.map((source) => source.id)).toEqual([
 			"be-vazg-zorg",
 			"be-aviq-aines",
+			"be-inami-mm",
 			"be-geonames",
 			"geonames",
 		]);
+		// INAMI's terms: free re-use, the source named.
+		const inami = belgium.registries.find((source) => source.id === "be-inami-mm");
+		expect(inami?.licence).toContain("moyennant mention de la source");
+		expect(inami?.licenceUrl).toBe("https://www.inami.fgov.be/fr/disclaimer");
+		expect(inami?.attributions?.fr).toMatch(/^Source : INAMI/);
+		expect(inami?.attributions?.nl).toMatch(/^Bron: RIZIV/);
 		const flanders = belgium.registries.find((source) => source.id === "be-vazg-zorg");
 		expect(flanders?.attribution).toBe("Bron: VAZG");
 		expect(flanders?.licence).toContain("Modellicentie voor gratis hergebruik");
@@ -155,6 +162,11 @@ describe("Belgian page keys", () => {
 			namePart: "",
 		});
 		expect(parseBeKey("V10265")).toEqual({ idScheme: "BE-VAZG", nationalId: "10265" });
+		expect(beFacilitySlug("Maison Médicale du Midi", "BE-RIZIV", "82653106")).toBe(
+			"maison-medicale-du-midi-r82653106",
+		);
+		expect(parseBeKey("r82653106")).toEqual({ idScheme: "BE-RIZIV", nationalId: "82653106" });
+		expect(parseBeKey("r8265310")).toBeNull();
 		expect(parseBeFacilitySegment("residence-193088113")).toBeNull();
 		expect(parseBeFacilitySegment("Campus-v10265")).toBeNull();
 		// A Dutch page key is never a Belgian one, nor the reverse.
@@ -166,5 +178,6 @@ describe("Belgian page keys", () => {
 		expect(beDisplayId("BE-VAZG", "10265")).toBe("VAZG10265");
 		expect(beDisplayId("BE-VAZG", "10265s3fa9c0")).toBe("VAZG10265");
 		expect(beDisplayId("BE-AVIQ", "193088113")).toBe("193088113");
+		expect(beDisplayId("BE-RIZIV", "82653106")).toBe("82653106");
 	});
 });

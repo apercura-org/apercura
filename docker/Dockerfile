@@ -28,7 +28,7 @@
 #   docker run … apercura etl:mt [flags]     Maltese Medicines Authority pharmacies open data import
 #   docker run … apercura etl:hr [flags]     Croatian HZZO contracted doctors open data import
 #   docker run … apercura etl:nl [flags]     Dutch IGJ pharmacies and RIVM hospital locations import
-#   docker run … apercura etl:be [flags]     Belgian care facilities (Flanders) and care homes (Wallonia) import
+#   docker run … apercura etl:be [flags]     Belgian care facilities (Flanders), care homes (Wallonia) and maisons médicales (INAMI) import
 #   docker run … apercura etl:dk [flags]     Danish Medicines Agency pharmacies and branches import
 #   docker run … apercura etl:sk [flags]     Slovak facilities and pharmacies (Banská Bystrica, Trnava) import
 #   docker run … apercura etl:is [flags]     Icelandic Medicines Agency pharmacies, branches and medical centres import
