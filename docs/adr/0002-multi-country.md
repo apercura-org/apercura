@@ -1623,8 +1623,10 @@ Providers, in Czech.
   licence found (VERIFIED). Bulk copies go to healthcare actors through the national service
   platform and to researchers (UNVERIFIED [DK3]). The health-sector organisation register (SOR)
   is a free CSV/XML download, "frit tilgængelige", but names no licence and its coverage of
-  private practices was not confirmed (VERIFIED as downloadable [DK4][DK5]); its CSV files are to
-  be phased out ("udfaset") as the agency joins Digital Sundhed Danmark.
+  private practices was not confirmed (VERIFIED as downloadable [DK4][DK5]); its current CSV and
+  XML file sets are to be phased out ("udfaset", no date set), while the extended SOR2 CSV files
+  the import would read are not named in that notice. The agency, Sundhedsdatastyrelsen, becomes
+  part of Digital Sundhed Danmark on 1 January 2027 (VERIFIED on 2026-12-02).
 - **Health data.** No hosting certification beyond the GDPR found; national security terms
   apply to connections to the national platforms (UNVERIFIED as a negative).
 - **Booking and advertising.** Marketing of health services must be factual and not misleading;
@@ -1638,8 +1640,9 @@ Providers, in Czech.
 - **Verdict.** Open with the pharmacies; SOR would bring every other place of care once its
   terms are confirmed with the publisher.
 - **Still requested:** written permission and a licence for SOR
-  ([`docs/data-requests/dk-sor.md`](../data-requests/dk-sor.md), to Digital Sundhed Danmark, with
-  a question about the replacement of its CSV files).
+  ([`docs/data-requests/dk-sor.md`](../data-requests/dk-sor.md), to Sundhedsdatastyrelsen's SOR
+  team, with questions about the SOR2 files after the phase-out and about the permission's
+  validity under Digital Sundhed Danmark).
 
 ### Estonia (EE)
 

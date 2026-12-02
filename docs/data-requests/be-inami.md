@@ -25,7 +25,10 @@ informations peuvent être utilisées gratuitement mais moyennant mention de la 
 op de RIZIV-site vindt, vrij van rechten. De informatie mag kosteloos maar mits bronvermelding
 worden aangewend.") The workbook states no other terms, so `etl:be` reads it without a request and
 credits INAMI on every page it gives ([data-import.md](../data-import.md#belgium)). The request
-below, for the list of care providers, is a different matter: it concerns people.
+below, for the list of care providers, is a different matter: it concerns people, and the
+practitioner search (<https://webappsa.riziv-inami.fgov.be/silverpages/>, checked 2 December 2026)
+prints "©INAMI, tous droits réservés", the "mention contraire" the disclaimer reserves, so the
+disclaimer does not open it.
 
 ## Before sending
 

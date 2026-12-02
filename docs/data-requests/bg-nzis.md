@@ -1,6 +1,7 @@
 # Bulgaria: Ministry of Health and NZIS, an open licence for the public registers of pharmacies, hospitals and outpatient facilities
 
-> Not sent. Prepared 2026-11-30 for issue #248. Not legal advice. Tracking: [README](README.md).
+> Not sent. Prepared 2026-11-30 for issue #248, completed 2026-12-02 (#339: the ИАМН register on
+> data.egov.bg). Not legal advice. Tracking: [README](README.md).
 > Have a native speaker proofread the Bulgarian text before sending.
 
 | Item              | Value                                                                                                                                                                                       |
@@ -24,6 +25,15 @@
   kind, address and public phone; the letter says so.
 - **Public sector body: yes.** The Ministry of Health is a central executive authority and NZIS is
   its system; the ЗДОИ re-use chapter covers it (UNVERIFIED as to the article).
+- **A second copy on data.egov.bg (licence UNVERIFIED).** The national portal lists a dataset
+  "Регистър на лечебните заведения за извънболнична помощ и хосписите", split into one resource
+  per region (София-град, Варна, Бургас…). Search-engine copies of the portal attribute it to the
+  Изпълнителна агенция „Медицински надзор" (ИАМН, Executive Agency for Medical Supervision), and
+  their copies of older regional files of the health inspectorates (РЗИ) say that ИАМН has kept
+  the register since 1 April 2019. None of this could be read at the source: data.egov.bg, its
+  API and iamn.bg answered `403` on 2026-12-02 (data.egov.bg already did on 2026-11-30). Its
+  licence (reportedly CC0), its date and whether it is the register opendata.his.bg shows under
+  `/lzibph` are UNVERIFIED. The letter asks.
 - **The licence is the issue.** The registers are published as public registers; what is missing
   is a statement that they may be re-used. The letter asks for CC BY 4.0 or an equivalent open licence, not for
   any field the registers do not already publish.
@@ -56,6 +66,13 @@
 От всеки запис бихме използвали само наименованието, вида, адреса и публичния телефон на
 заведението. Записите съдържат имена на служители и собственици; тези полета не бихме
 използвали и не бихме публикували.
+
+На data.egov.bg е публикуван и набор от данни „Регистър на лечебните заведения за извънболнична
+помощ и хосписите", разделен по области, който, доколкото разбираме, се води от Изпълнителна
+агенция „Медицински надзор". Молим да ни уведомите дали това е същият регистър като публикувания
+на opendata.his.bg (ЛЗИБПХ), кой от двата се актуализира и под какви условия за повторно
+използване е публикуван наборът на data.egov.bg. Ако за този регистър е компетентна Изпълнителна
+агенция „Медицински надзор", молим да препратите искането до нея.
 
 **Лиценз.** Молим за писмено потвърждение, че тези регистри могат да се използват повторно под
 лиценза Creative Commons Признание 4.0 (CC BY 4.0) или равностоен отворен лиценз, и за
@@ -105,6 +122,13 @@ to re-use the following public registers published on opendata.his.bg:
 From each record we would use only the facility's name, kind, address and public phone. The
 records include the names of staff and owners; we would not use or publish those fields.
 
+data.egov.bg also publishes a dataset "Регистър на лечебните заведения за извънболнична помощ и
+хосписите", split by region, which we understand to be kept by the Executive Agency for Medical
+Supervision. Please tell us whether it is the same register as the one on opendata.his.bg
+(ЛЗИБПХ), which of the two is kept up to date, and under which terms of re-use the data.egov.bg
+dataset is published. If the Executive Agency for Medical Supervision is competent for this
+register, please forward this request to it.
+
 **Licence.** We ask for written confirmation that these registers may be re-used under the Creative
 Commons Attribution 4.0 licence (CC BY 4.0) or an equivalent open licence, and for that licence to
 be stated on opendata.his.bg. Every page would credit "Source: Ministry of Health, NZIS" with the
@@ -125,11 +149,14 @@ Yours faithfully,
 
 {{PUBLICATION_DIRECTOR}}, for {{PUBLISHER_NAME}}
 
-## Sources (checked 2026-11-30)
+## Sources (checked 2026-11-30, rechecked 2026-12-02)
 
 - NZIS public registers: <https://opendata.his.bg/> (pharmacies: <https://opendata.his.bg/pharmacies>;
   hospitals: <https://opendata.his.bg/hospitals>; outpatient facilities and hospices:
   <https://opendata.his.bg/lzibph>)
+- data.egov.bg, "Регистър на лечебните заведения за извънболнична помощ и хосписите" (`403` from
+  here; known only from search-engine copies, UNVERIFIED):
+  <https://data.egov.bg/data/view/Регистър%20на%20лечебните%20заведения%20за%20извънболнична%20помощ%20и%20хосписите>
 - Ministry of Health, contacts (address, `delovodstvo@mh.government.bg`):
   <https://www.mh.government.bg/bg/kontakti/>
 - Закон за достъп до обществена информация (ЗДОИ): not read this session (UNVERIFIED); read it on
