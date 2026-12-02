@@ -75,6 +75,7 @@ const SITEMAP_GROUPS = [
 	"be",
 	"be-fr",
 	"dk",
+	"sk",
 ] as const;
 type SitemapGroup = (typeof SITEMAP_GROUPS)[number];
 
@@ -247,6 +248,9 @@ test("the index lists valid chunks of unique URLs, each under its market's segme
 	// Denmark's files under /dk.
 	expect(chunks).toContain(`${origin}/sitemaps/dk/pages-0.xml`);
 	expect(chunks).toContain(`${origin}/sitemaps/dk/praticiens-0.xml`);
+	// Slovakia's files under /sk.
+	expect(chunks).toContain(`${origin}/sitemaps/sk/pages-0.xml`);
+	expect(chunks).toContain(`${origin}/sitemaps/sk/praticiens-0.xml`);
 	for (const chunk of chunks) expect(sitemapGroupOf(chunk, origin), chunk).not.toBeNull();
 	for (const lastmod of indexXml.matchAll(LASTMOD)) {
 		expect(lastmod[1]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -309,6 +313,9 @@ test("the index lists valid chunks of unique URLs, each under its market's segme
 	expect(urls).toContain(`${origin}/be-fr/donnees`);
 	expect(urls).toContain(`${origin}/be/zorglocatie/wzc-voorbeeldhof-v99910`);
 	expect(urls).toContain(`${origin}/be-fr/etablissement/wzc-voorbeeldhof-v99910`);
+	expect(urls).toContain(`${origin}/sk`);
+	expect(urls).toContain(`${origin}/sk/udaje`);
+	expect(urls).toContain(`${origin}/sk/zariadenie/lekaren-priklad-bl99001`);
 	// Gotland, a municipality that is its county, has the county's page only.
 	expect(urls).not.toContain(`${origin}/se/apoteken/gotlands-lan/gotland`);
 	expect(urls).toContain(`${origin}/ch-fr`);

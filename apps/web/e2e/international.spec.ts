@@ -58,6 +58,10 @@ test.describe("the international home", () => {
 		await expect(belgium).toHaveAttribute("href", "/be");
 		await expect(belgium).toHaveAttribute("hreflang", "nl-BE");
 		await expect(countries.locator('a[href="/be-fr"]')).toHaveText("Français");
+		// Slovakia, open in Slovak at /sk (two of its eight regions).
+		const slovakia = countries.getByRole("link", { name: "Apercura Slovakia" });
+		await expect(slovakia).toHaveAttribute("href", "/sk");
+		await expect(slovakia).toHaveAttribute("hreflang", "sk-SK");
 		// Switzerland, open in German at /ch, and in French and Italian beside it.
 		const switzerland = countries.getByRole("link", { name: "Apercura Switzerland" });
 		await expect(switzerland).toHaveAttribute("href", "/ch");

@@ -50,6 +50,8 @@ test.describe("pages without a phone in other markets", () => {
 		["en-IE", "/ie/facility/example-pharmacy-blanchardstown-p9001", /phone/i],
 		["sl-SI", "/si/zdravnik/ana-primer-si90001", /telefon|pokli/i],
 		["da-DK", "/dk/virksomhed/koebenhavn-eksempel-apotek-ap9001", /telefon|\bring\b/i],
+		// A Slovak pharmacy whose register gives no fixed line (mobile numbers are never read).
+		["sk-SK", "/sk/zariadenie/lekaren-vzor-2-bl99002", /telef|zavolaj/i],
 	];
 	for (const [locale, path, words] of cases) {
 		test(`${path} (${locale}) promises no phone in its description`, async ({ browser }) => {

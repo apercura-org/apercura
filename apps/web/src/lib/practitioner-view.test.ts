@@ -47,6 +47,9 @@ describe("formatPhone", () => {
 
 	it("leaves the other plans' numbers to their own format", () => {
 		expect(formatPhone("+390612345678")).not.toContain("+33");
+		// Slovakia's area code apart, never Czechia's plan (+420).
+		expect(formatPhone("+421484155190")).toBe("048 415 51 90");
+		expect(formatPhone("+421277270107")).toBe("02 7727 0107");
 	});
 });
 

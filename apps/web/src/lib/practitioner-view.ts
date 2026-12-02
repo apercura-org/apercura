@@ -20,6 +20,7 @@ import {
 	formatPhonePl,
 	formatPhoneSe,
 	formatPhoneSi,
+	formatPhoneSk,
 	formatStreetText,
 	publicActivities,
 	withoutTrunkZero,
@@ -78,6 +79,7 @@ export function formatPhone(stored: string): string {
 	if (e164.startsWith("+358")) return formatPhoneFi(e164);
 	if (e164.startsWith("+386")) return formatPhoneSi(e164);
 	if (e164.startsWith("+371")) return formatPhoneLv(e164);
+	if (e164.startsWith("+421")) return formatPhoneSk(e164);
 	return formatPhoneFr(e164);
 }
 

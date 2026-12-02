@@ -64,6 +64,11 @@ const BUDGETS_KB: Record<string, number> = {
 	"/dk/virksomhed/koebenhavn-eksempel-apotek-ap9001": 61,
 	"/dk/apoteker/oestdanmark/koebenhavn": 60,
 	"/dk": 60,
+
+	// Slovakia (synthetic fixtures): a pharmacy, a municipality's listing, the home.
+	"/sk/zariadenie/lekaren-priklad-bl99001": 61,
+	"/sk/lekarne/banska-bystrica/banska-bystrica": 60,
+	"/sk": 60,
 };
 
 const manifest = JSON.parse(
