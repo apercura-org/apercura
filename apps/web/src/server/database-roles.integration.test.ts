@@ -169,6 +169,36 @@ describe.skipIf(!url)("database roles (database)", () => {
 		expect(await can("apercura_etl", "directory.suppressions", "INSERT")).toBe(false);
 	});
 
+	it("lets only the import move a renamed Spanish or Italian page's slug, through a function", async () => {
+		// A SECURITY DEFINER function (migration 0053, #343): the import may not write slugs (above),
+		// only ask for a Spanish or Italian page to take a slug that keeps its key.
+		const fn = "directory.follow_renamed_slugs(text, integer[], text[])";
+		const rows = await db.$client<{ role: string; ok: boolean }[]>`
+			SELECT role, has_function_privilege(role, ${fn}, 'EXECUTE') AS ok
+			FROM unnest(ARRAY['apercura_etl', 'apercura_app', 'apercura_readonly', 'apercura_jobs', 'public']) AS role
+		`;
+		expect(Object.fromEntries(rows.map((row) => [row.role, row.ok]))).toEqual({
+			apercura_etl: true,
+			apercura_app: false,
+			apercura_readonly: false,
+			apercura_jobs: false,
+			public: false,
+		});
+		const [definer] = await db.$client<{ definer: boolean; config: string[] | null }[]>`
+			SELECT prosecdef AS definer, proconfig AS config FROM pg_proc
+			WHERE oid = ${fn}::regprocedure
+		`;
+		expect(definer?.definer).toBe(true);
+		expect(definer?.config).toEqual(["search_path=pg_catalog, pg_temp"]);
+		// Never another market's pages: France's practitioners own their slugs.
+		await expect(
+			db.$client.begin(async (tx) => {
+				await tx`SET LOCAL ROLE apercura_etl`;
+				await tx`SELECT directory.follow_renamed_slugs('FR', '{}'::integer[], '{}'::text[])`;
+			}),
+		).rejects.toThrow(/ES and IT only/);
+	});
+
 	it("gives the read-only role no write access at all", async () => {
 		const writable: string[] = [];
 		for (const { schema, table } of tables) {

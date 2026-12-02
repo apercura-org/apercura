@@ -65,8 +65,19 @@ const offline = (dir: string, flags: Record<string, string | true>) =>
 	]);
 
 const env = () => ({ DATABASE_URL_ETL: url });
+/**
+ * As production runs it: under the import's restricted role (`apercura_etl`, migration 0004), set
+ * for the session by the `role` startup parameter, which postgres.js takes from the URL (#343).
+ */
+const importRoleEnv = () => {
+	const roleUrl = new URL(url ?? "");
+	roleUrl.searchParams.set("role", "apercura_etl");
+	return { DATABASE_URL_ETL: roleUrl.toString() };
+};
 const runItaly = (dir: string, flags: Record<string, string | true> = {}) =>
 	runIt(buildItOptions(offline(dir, flags), env()), () => {});
+const runItalyAsImportRole = (dir: string, flags: Record<string, string | true> = {}) =>
+	runIt(buildItOptions(offline(dir, flags), importRoleEnv()), () => {});
 const runFrance = (dir: string, flags: Record<string, string | true> = {}) =>
 	runFr(buildFrOptions(offline(dir, flags), env()), () => {});
 const runCzechia = (dir: string, flags: Record<string, string | true> = {}) =>
@@ -470,7 +481,7 @@ describe.skipIf(!url)("etl:it on synthetic fixtures, next to France and Czechia"
 		expect(await snapshot("IT")).toEqual(before);
 	});
 
-	it("completes a cut hospital name, and the page takes the slug of its new name", async () => {
+	it("completes a cut hospital name, and the page takes the slug of its new name under the import's role", async () => {
 		// As production stands before #291: the name cut at 40 characters, and its slug.
 		await sql`
 			UPDATE directory.practitioners
@@ -479,7 +490,10 @@ describe.skipIf(!url)("etl:it on synthetic fixtures, next to France and Czechia"
 				slug = 'fondaz-irccs-ist-fittizio-ospedale-mag-s990012', source_hash = 'before-291'
 			WHERE country = 'IT' AND id_scheme = 'IT-HSP' AND national_id = '990012'
 		`;
-		const outcome = await runItaly(base, { force: true });
+		// Production imports as `apercura_etl`, which may not write slugs: the rename goes through
+		// `directory.follow_renamed_slugs` (0053). Before it, the run failed with "permission denied
+		// for table practitioners" (#343).
+		const outcome = await runItalyAsImportRole(base, { force: true });
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.stats.practitioners).toEqual({ inserted: 0, updated: 1 });
 		expect(await place("IT-HSP", "990012")).toMatchObject({

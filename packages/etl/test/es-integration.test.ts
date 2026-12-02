@@ -65,8 +65,19 @@ const offline = (dir: string, flags: Record<string, string | true>) =>
 	]);
 
 const env = () => ({ DATABASE_URL_ETL: url });
+/**
+ * As production runs it: under the import's restricted role (`apercura_etl`, migration 0004), set
+ * for the session by the `role` startup parameter, which postgres.js takes from the URL (#343).
+ */
+const importRoleEnv = () => {
+	const roleUrl = new URL(url ?? "");
+	roleUrl.searchParams.set("role", "apercura_etl");
+	return { DATABASE_URL_ETL: roleUrl.toString() };
+};
 const runSpain = (dir: string, flags: Record<string, string | true> = {}) =>
 	runEs(buildEsOptions(offline(dir, flags), env()), () => {});
+const runSpainAsImportRole = (dir: string, flags: Record<string, string | true> = {}) =>
+	runEs(buildEsOptions(offline(dir, flags), importRoleEnv()), () => {});
 const runFrance = (dir: string, flags: Record<string, string | true> = {}) =>
 	runFr(buildFrOptions(offline(dir, flags), env()), () => {});
 const runCzechia = (dir: string, flags: Record<string, string | true> = {}) =>
@@ -368,7 +379,7 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 		expect(await snapshot("ES")).toEqual(before);
 	});
 
-	it("gives a renamed centre the slug of its new name, and keeps any other slug", async () => {
+	it("gives a renamed centre the slug of its new name under the import's role, and keeps any other slug", async () => {
 		// As production stands before #291: a Madrid pharmacy named by its regional number.
 		await sql`
 			UPDATE directory.practitioners
@@ -382,7 +393,10 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 				source_hash = 'before-291'
 			WHERE country = 'ES' AND national_id = ${ES_ANCHORS.otherProfessional}
 		`;
-		const outcome = await runSpain(base, { force: true });
+		// Production imports as `apercura_etl`, which may not write slugs: the rename goes through
+		// `directory.follow_renamed_slugs` (0053). Before it, the run failed with "permission denied
+		// for table practitioners" (#343).
+		const outcome = await runSpainAsImportRole(base, { force: true });
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.stats.practitioners).toEqual({ inserted: 0, updated: 2 });
 		const slug = `farmacia-avenida-de-la-prueba-15-madrid-${ES_ANCHORS.numberedPharmacy}`;
@@ -394,6 +408,29 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 		expect((await centre(ES_ANCHORS.otherProfessional))?.slug).toBe(
 			`ancien-${ES_ANCHORS.otherProfessional}`,
 		);
+	});
+
+	it("lets the import's role move a Spanish or Italian page only, and only to a slug with its key", async () => {
+		const pharmacy = await centre(ES_ANCHORS.numberedPharmacy);
+		const role = postgres(importRoleEnv().DATABASE_URL_ETL, { max: 1, onnotice: () => {} });
+		try {
+			await expect(
+				role`UPDATE directory.practitioners SET slug = slug WHERE false`,
+			).rejects.toThrow(/permission denied/);
+			// A slug that would drop the key the URL ends with is left as it is.
+			const [moved] = await role<{ n: number }[]>`
+				SELECT directory.follow_renamed_slugs('ES', ${[pharmacy?.id ?? 0]}::integer[],
+					${["farmacia-sin-clave-1"]}::text[]) AS n
+			`;
+			expect(moved?.n).toBe(0);
+			// Never another market's pages (France's practitioners own theirs).
+			await expect(
+				role`SELECT directory.follow_renamed_slugs('FR', '{}'::integer[], '{}'::text[])`,
+			).rejects.toThrow(/ES and IT only/);
+		} finally {
+			await role.end();
+		}
+		expect((await centre(ES_ANCHORS.numberedPharmacy))?.slug).toBe(pharmacy?.slug);
 	});
 
 	it("dry-runs without writing", async () => {

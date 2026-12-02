@@ -378,6 +378,16 @@ export async function mergeEsSites(tx: TransactionSql) {
  * source name), no first name. A page's slug is set at creation and follows the name when it changes.
  */
 export async function mergeEsPractitioners(tx: TransactionSql) {
+	// A renamed page takes the slug of its new name: the URL still ends with the same key, so the
+	// old one resolves and redirects (308) to it. Through `directory.follow_renamed_slugs` (0053):
+	// the import's role may not write slugs itself (#343).
+	await tx`
+		SELECT directory.follow_renamed_slugs('ES', array_agg(p.id), array_agg(r.slug))
+		FROM es_people r
+		JOIN directory.practitioners p ON p.country = 'ES' AND p.id_scheme = ${ES_ID_SCHEME}
+			AND p.national_id = r.national_id
+		WHERE p.last_name IS DISTINCT FROM r.name
+	`;
 	const rows = await tx<Returned>`
 		INSERT INTO directory.practitioners AS p (
 			country, id_scheme, national_id, first_name, last_name, first_name_source,
@@ -397,10 +407,6 @@ export async function mergeEsPractitioners(tx: TransactionSql) {
 			profession_code = excluded.profession_code,
 			primary_specialty_code = excluded.primary_specialty_code,
 			listing_slug = excluded.listing_slug,
-			-- A renamed page takes the slug of its new name: the URL still ends with the same
-			-- key, so the old one resolves and redirects (308) to it.
-			slug = CASE WHEN p.last_name IS DISTINCT FROM excluded.last_name
-				THEN excluded.slug ELSE p.slug END,
 			source_hash = excluded.source_hash,
 			source_seen_at = excluded.source_seen_at,
 			missing_runs = 0,
