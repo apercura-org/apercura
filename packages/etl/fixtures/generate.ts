@@ -909,7 +909,7 @@ function finessDocument() {
 				ege: [
 					establishment({
 						finess: "759999101",
-						name: "PHARMACIE FICTIVE DES GOBELINS",
+						name: "PHARMACIE CHRYSALIDE DES GOBELINS",
 						category: "620",
 						commune: "75113",
 						postcode: "75013",
@@ -923,7 +923,7 @@ function finessDocument() {
 					}),
 					establishment({
 						finess: "759999102",
-						name: "PHARMACIE FICTIVE DU MARCHE",
+						name: "PHARMACIE CHRYSALIDE DU MARCHE",
 						category: "620",
 						commune: "75113",
 						postcode: "75013",
@@ -936,7 +936,7 @@ function finessDocument() {
 					}),
 					establishment({
 						finess: "759999103",
-						name: "PHARMACIE FICTIVE DE LA GARE",
+						name: "PHARMACIE CHRYSALIDE DE LA GARE",
 						category: "620",
 						commune: "75113",
 						postcode: "75013",
@@ -949,7 +949,7 @@ function finessDocument() {
 					}),
 					establishment({
 						finess: "759999104",
-						name: "EHPAD FICTIF LES TILLEULS",
+						name: "EHPAD CHRYSALIDE LES TILLEULS",
 						category: "500",
 						commune: "75115",
 						postcode: "75015",
@@ -962,7 +962,7 @@ function finessDocument() {
 					}),
 					establishment({
 						finess: "759999105",
-						name: "LABORATOIRE FICTIF DE BIOLOGIE MEDICALE",
+						name: "LABORATOIRE CHRYSALIDE DE BIOLOGIE MEDICALE",
 						category: "611",
 						commune: "75113",
 						postcode: "75013",
@@ -975,7 +975,7 @@ function finessDocument() {
 					}),
 					establishment({
 						finess: "759999106",
-						name: "CENTRE DE SANTE FICTIF",
+						name: "CENTRE DE SANTE CHRYSALIDE",
 						category: "124",
 						commune: "75113",
 						postcode: "75013",
@@ -989,7 +989,7 @@ function finessDocument() {
 					// Home help without public reception: never a page.
 					establishment({
 						finess: "759999107",
-						name: "SERVICE D'AIDE A DOMICILE FICTIF",
+						name: "SERVICE D'AIDE A DOMICILE CHRYSALIDE",
 						category: "460",
 						commune: "75113",
 						postcode: "75013",
@@ -999,7 +999,7 @@ function finessDocument() {
 					}),
 					establishment({
 						finess: "759999108",
-						name: "PHARMACIE FERMEE FICTIVE",
+						name: "PHARMACIE FERMEE CHRYSALIDE",
 						category: "620",
 						commune: "75113",
 						postcode: "75013",
@@ -1016,7 +1016,7 @@ function finessDocument() {
 					// Filed under Lyon as a whole: placed in its arrondissement by postcode.
 					establishment({
 						finess: "699999101",
-						name: "PHARMACIE FICTIVE DE LYON",
+						name: "PHARMACIE CHRYSALIDE DE LYON",
 						category: "620",
 						commune: "69123",
 						postcode: "69003",
@@ -1035,7 +1035,7 @@ function finessDocument() {
 				ege: [
 					establishment({
 						finess: "2A9999101",
-						name: "PHARMACIE FICTIVE D'AJACCIO",
+						name: "PHARMACIE CHRYSALIDE D'AJACCIO",
 						category: "620",
 						commune: "2A004",
 						postcode: "20000",
@@ -1080,7 +1080,7 @@ function ameliCdsRows(): string[] {
 	const centre = (finess: string, code: string, label: string, phone: string, postcode: string) =>
 		q([
 			finess,
-			"CENTRE DE SANTE FICTIF",
+			"CENTRE DE SANTE CHRYSALIDE",
 			"true",
 			"false",
 			code,

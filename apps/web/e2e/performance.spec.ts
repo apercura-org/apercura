@@ -20,7 +20,7 @@ const BUDGETS_KB: Record<string, number> = {
 	"/fr/medecin-generaliste/75-paris": 60,
 	"/fr/etablissement/centre-hospitalier-fictif-2a9999001": 60,
 	// A pharmacy of FINESS+ without any practitioner, and its listing (#323).
-	"/fr/etablissement/pharmacie-fictive-des-gobelins-759999101": 60,
+	"/fr/etablissement/pharmacie-chrysalide-des-gobelins-759999101": 60,
 	"/fr/pharmacie/75-paris/paris-13e-arrondissement": 60,
 	"/fr/annuaire/75-paris": 60,
 	// The search form's combo boxes and API client load on first interaction.

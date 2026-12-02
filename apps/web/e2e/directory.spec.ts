@@ -18,11 +18,11 @@ const NURSE_LANDING = "/fr/infirmier/75-paris/paris-15e-arrondissement";
 /** A self-employed physiotherapist (fixture 16) whose only phone is Ameli's (#290). */
 const PHYSIOTHERAPIST = "/fr/praticien/marc-mouvement-19999990161";
 /** A pharmacy of FINESS+ where no practitioner of the register works (#323). */
-const PHARMACY = "/fr/etablissement/pharmacie-fictive-des-gobelins-759999101";
+const PHARMACY = "/fr/etablissement/pharmacie-chrysalide-des-gobelins-759999101";
 /** The three fictitious pharmacies of the 13th arrondissement: an indexable listing. */
 const PHARMACY_LANDING = "/fr/pharmacie/75-paris/paris-13e-arrondissement";
 /** A health centre whose phone and care come from Ameli's list of health centres (#323). */
-const HEALTH_CENTRE = "/fr/etablissement/centre-de-sante-fictif-759999106";
+const HEALTH_CENTRE = "/fr/etablissement/centre-de-sante-chrysalide-759999106";
 
 const PAGES = [
 	OFFICE,
@@ -151,7 +151,7 @@ test("a pharmacy without any practitioner has its own indexed page, typed Pharma
 }) => {
 	await page.goto(PHARMACY);
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-		"Pharmacie Fictive des Gobelins",
+		"Pharmacie Chrysalide des Gobelins",
 	);
 	await expect(page.getByText("Pharmacie", { exact: true }).first()).toBeVisible();
 	await expect(page.getByRole("link", { name: /^Appeler le / })).toHaveAttribute(
@@ -203,10 +203,9 @@ test("the pharmacies are listed by place, each linking to its establishment page
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Pharmacie à Paris 13e/);
 	expect(await robotsOf(page)).toBe("index, follow");
 	await expect(page.getByText(/3 établissements/).first()).toBeVisible();
-	await expect(page.getByRole("link", { name: "Pharmacie Fictive des Gobelins" })).toHaveAttribute(
-		"href",
-		PHARMACY,
-	);
+	await expect(
+		page.getByRole("link", { name: "Pharmacie Chrysalide des Gobelins" }),
+	).toHaveAttribute("href", PHARMACY);
 	// No fees for a pharmacy: the listing counts establishments only.
 	await expect(page.getByText(/Carte Vitale/)).toHaveCount(0);
 });

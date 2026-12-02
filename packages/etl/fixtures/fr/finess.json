@@ -137,8 +137,8 @@
 					"informationsGeneralesEGE": {
 						"egeId": "759999101",
 						"dateFermeture": null,
-						"nomEgeCourt": "PHARMACIE FICTIVE DE",
-						"nomEgeLong": "PHARMACIE FICTIVE DES GOBELINS            ",
+						"nomEgeCourt": "PHARMACIE CHRYSALIDE",
+						"nomEgeLong": "PHARMACIE CHRYSALIDE DES GOBELINS            ",
 						"numFinessEge": "759999101"
 					},
 					"categorieentiteGeographiqueExercice": "620",
@@ -175,8 +175,8 @@
 					"informationsGeneralesEGE": {
 						"egeId": "759999102",
 						"dateFermeture": null,
-						"nomEgeCourt": "PHARMACIE FICTIVE DU",
-						"nomEgeLong": "PHARMACIE FICTIVE DU MARCHE            ",
+						"nomEgeCourt": "PHARMACIE CHRYSALIDE",
+						"nomEgeLong": "PHARMACIE CHRYSALIDE DU MARCHE            ",
 						"numFinessEge": "759999102"
 					},
 					"categorieentiteGeographiqueExercice": "620",
@@ -208,8 +208,8 @@
 					"informationsGeneralesEGE": {
 						"egeId": "759999103",
 						"dateFermeture": null,
-						"nomEgeCourt": "PHARMACIE FICTIVE DE",
-						"nomEgeLong": "PHARMACIE FICTIVE DE LA GARE            ",
+						"nomEgeCourt": "PHARMACIE CHRYSALIDE",
+						"nomEgeLong": "PHARMACIE CHRYSALIDE DE LA GARE            ",
 						"numFinessEge": "759999103"
 					},
 					"categorieentiteGeographiqueExercice": "620",
@@ -245,8 +245,8 @@
 					"informationsGeneralesEGE": {
 						"egeId": "759999104",
 						"dateFermeture": null,
-						"nomEgeCourt": "EHPAD FICTIF LES TIL",
-						"nomEgeLong": "EHPAD FICTIF LES TILLEULS            ",
+						"nomEgeCourt": "EHPAD CHRYSALIDE LES",
+						"nomEgeLong": "EHPAD CHRYSALIDE LES TILLEULS            ",
 						"numFinessEge": "759999104"
 					},
 					"categorieentiteGeographiqueExercice": "500",
@@ -282,8 +282,8 @@
 					"informationsGeneralesEGE": {
 						"egeId": "759999105",
 						"dateFermeture": null,
-						"nomEgeCourt": "LABORATOIRE FICTIF D",
-						"nomEgeLong": "LABORATOIRE FICTIF DE BIOLOGIE MEDICALE            ",
+						"nomEgeCourt": "LABORATOIRE CHRYSALI",
+						"nomEgeLong": "LABORATOIRE CHRYSALIDE DE BIOLOGIE MEDICALE            ",
 						"numFinessEge": "759999105"
 					},
 					"categorieentiteGeographiqueExercice": "611",
@@ -319,8 +319,8 @@
 					"informationsGeneralesEGE": {
 						"egeId": "759999106",
 						"dateFermeture": null,
-						"nomEgeCourt": "CENTRE DE SANTE FICT",
-						"nomEgeLong": "CENTRE DE SANTE FICTIF            ",
+						"nomEgeCourt": "CENTRE DE SANTE CHRY",
+						"nomEgeLong": "CENTRE DE SANTE CHRYSALIDE            ",
 						"numFinessEge": "759999106"
 					},
 					"categorieentiteGeographiqueExercice": "124",
@@ -357,7 +357,7 @@
 						"egeId": "759999107",
 						"dateFermeture": null,
 						"nomEgeCourt": "SERVICE D'AIDE A DOM",
-						"nomEgeLong": "SERVICE D'AIDE A DOMICILE FICTIF            ",
+						"nomEgeLong": "SERVICE D'AIDE A DOMICILE CHRYSALIDE            ",
 						"numFinessEge": "759999107"
 					},
 					"categorieentiteGeographiqueExercice": "460",
@@ -391,8 +391,8 @@
 					"informationsGeneralesEGE": {
 						"egeId": "759999108",
 						"dateFermeture": "2020-01-01",
-						"nomEgeCourt": "PHARMACIE FERMEE FIC",
-						"nomEgeLong": "PHARMACIE FERMEE FICTIVE            ",
+						"nomEgeCourt": "PHARMACIE FERMEE CHR",
+						"nomEgeLong": "PHARMACIE FERMEE CHRYSALIDE            ",
 						"numFinessEge": "759999108"
 					},
 					"categorieentiteGeographiqueExercice": "620",
@@ -435,8 +435,8 @@
 					"informationsGeneralesEGE": {
 						"egeId": "699999101",
 						"dateFermeture": null,
-						"nomEgeCourt": "PHARMACIE FICTIVE DE",
-						"nomEgeLong": "PHARMACIE FICTIVE DE LYON            ",
+						"nomEgeCourt": "PHARMACIE CHRYSALIDE",
+						"nomEgeLong": "PHARMACIE CHRYSALIDE DE LYON            ",
 						"numFinessEge": "699999101"
 					},
 					"categorieentiteGeographiqueExercice": "620",
@@ -481,8 +481,8 @@
 					"informationsGeneralesEGE": {
 						"egeId": "2A9999101",
 						"dateFermeture": null,
-						"nomEgeCourt": "PHARMACIE FICTIVE D'",
-						"nomEgeLong": "PHARMACIE FICTIVE D'AJACCIO            ",
+						"nomEgeCourt": "PHARMACIE CHRYSALIDE",
+						"nomEgeLong": "PHARMACIE CHRYSALIDE D'AJACCIO            ",
 						"numFinessEge": "2A9999101"
 					},
 					"categorieentiteGeographiqueExercice": "620",

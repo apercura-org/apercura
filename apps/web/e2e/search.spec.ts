@@ -145,9 +145,9 @@ test("a profession France does not list yet says so instead of an empty name sea
 	// Physiotherapists are listed since #290.
 	await page.goto(`/fr/recherche?quoi=${encodeURIComponent("kinésithérapeute")}`);
 	await expect(page.getByRole("heading", { name: /pas encore dans l’annuaire/ })).toHaveCount(0);
-	await page.goto("/fr-en/search?quoi=pharmacy");
+	await page.goto("/fr-en/search?quoi=optician");
 	await expect(
-		page.getByRole("heading", { name: "“pharmacy” is not in the directory yet" }),
+		page.getByRole("heading", { name: "“optician” is not in the directory yet" }),
 	).toBeVisible();
 	expect(await axeViolations(page)).toEqual([]);
 });
@@ -411,8 +411,9 @@ test.describe("a place of another market", () => {
 		// Croatia: "dentiste" on /fr for Split; Croatia by name, its home.
 		["/fr/recherche?quoi=dentiste&ou=Split", "/hr/dentalna-medicina/splitsko-dalmatinska/split"],
 		["/fr/recherche?ou=Croatie", "/hr"],
-		// Croatia's institutions: a French laboratory search for Split (#250).
-		["/fr/recherche?quoi=biologiste&ou=Split", "/hr/laboratoriji/splitsko-dalmatinska/split"],
+		// Croatia's institutions: a French laboratory search for Split (#250), by France's
+		// laboratories' listing since #323.
+		["/fr/recherche?quoi=laboratoire&ou=Split", "/hr/laboratoriji/splitsko-dalmatinska/split"],
 		// Its pharmacies, read from HZZO's .xls list (#251).
 		["/fr/recherche?quoi=pharmacie&ou=Split", "/hr/ljekarne/splitsko-dalmatinska/split"],
 		// Spain by name: its home, never "not covered yet".
@@ -435,11 +436,8 @@ test.describe("a place of another market", () => {
 			"/es/hospitales/madrid/madrid",
 		],
 		["/cz/hledat?quoi=nemocnice&ou=Warszawa", "/pl/szpitale/warszawa"],
-		// Austria lists none either: its search, with the words typed.
-		[
-			`/fr/recherche?quoi=${encodeURIComponent("hôpital")}&ou=Wien`,
-			`/at/suche?quoi=${encodeURIComponent("hôpital")}&ou=Wien`,
-		],
+		// Austria lists none: "hôpital" (France's hospitals since #323) is care it does not list.
+		[`/fr/recherche?quoi=${encodeURIComponent("hôpital")}&ou=Wien`, "/at/suche?ou=Wien"],
 		// Germany lists no dentists: its search, with the place set; Germany by name: its home.
 		["/fr/recherche?quoi=dentiste&ou=Berlin", "/de/suche?ou=Berlin"],
 		["/fr/recherche?ou=Allemagne", "/de"],

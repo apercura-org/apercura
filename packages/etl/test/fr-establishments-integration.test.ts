@@ -171,8 +171,8 @@ describe.skipIf(!url)("etl:fr: FINESS+ establishments (#323)", () => {
 		// A pharmacy: its own place holds its slug, its street as people read it, no postal box,
 		// the town without CEDEX, at FINESS+'s point.
 		expect(rows.find((row) => row.national_id === "759999101")).toMatchObject({
-			slug: "pharmacie-fictive-des-gobelins-759999101",
-			site_slug: "pharmacie-fictive-des-gobelins-759999101",
+			slug: "pharmacie-chrysalide-des-gobelins-759999101",
+			site_slug: "pharmacie-chrysalide-des-gobelins-759999101",
 			listing_slug: "pharmacie",
 			place: "75113",
 			geo_source: "finess",
@@ -278,8 +278,8 @@ describe.skipIf(!url)("etl:fr: FINESS+ establishments (#323)", () => {
 		expect(await byNumber("759999103")).toMatchObject({
 			status: "active",
 			indexable: true,
-			slug: "pharmacie-fictive-de-la-gare-759999103",
-			site_slug: "pharmacie-fictive-de-la-gare-759999103",
+			slug: "pharmacie-chrysalide-de-la-gare-759999103",
+			site_slug: "pharmacie-chrysalide-de-la-gare-759999103",
 		});
 	});
 
