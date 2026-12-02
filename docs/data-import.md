@@ -1587,8 +1587,8 @@ files (the run quoted in the pull request):
 
 ### Measured run of the care services and opticians (files of 2 December 2026)
 
-Dry run on a copy of the 1 December import (31,153 practices), the seventeen
-lists downloaded live (#325):
+Dry run over an import of the same day's nine lists by the previous code (31,153
+practices), the seventeen lists downloaded live (#325):
 
 |              |                                                                                                                                                                                                                                                                       |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
