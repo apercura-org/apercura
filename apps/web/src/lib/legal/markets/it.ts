@@ -2,7 +2,7 @@ import { italy } from "@apercura/core/country";
 import { IT_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
 import type { MarketLegal, SourceItem } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
-import { ISTAT_SOURCE_ID, italianAttribution, italianSourceDate } from "~/lib/market";
+import { italianAttribution, italianSourceDate } from "~/lib/market";
 import { getImportStatus } from "~/server/queries/registry";
 import {
 	audienceSection,
@@ -33,7 +33,8 @@ import {
  * hosting provider appears among the processors of the privacy page), GDPR articles 13, 14 and
  * 21 with the Codice and the Garante, a directory without booking, a voluntary WCAG 2.2 AA
  * statement (Legge 4/2004 binds public administrations and the largest private companies), and
- * the ministry's lists under the IODL v2.0, ISTAT's boundaries under CC BY.
+ * the ministry's lists under the IODL v2.0, ISTAT's boundaries and the regions' lists (#331) under
+ * CC BY 4.0 or CC0.
  */
 
 /** The complaint page of the Garante per la protezione dei dati personali, checked 2026-11-26. */
@@ -54,6 +55,13 @@ const attribution = (
 	const text = italianAttribution(sourceId, italianSourceDate(sourceId, status));
 	return text ? { text, lang: "it" } : null;
 };
+
+/**
+ * The catalog key of a source's licence: the ministry's IODL 2.0, ISTAT's and the regions' CC BY
+ * 4.0, Bolzano's and Lombardy's CC0 (#331).
+ */
+const licenceKey = (licence: string) =>
+	/IODL/.test(licence) ? "sources.iodl" : /CC0/.test(licence) ? "sources.cc0" : "sources.ccBy";
 
 export const italyLegal: MarketLegal = {
 	status: () => getImportStatus("it"),
@@ -186,7 +194,7 @@ export const italyLegal: MarketLegal = {
 									ctx,
 									source,
 									{
-										name: ctx.t(source.id === ISTAT_SOURCE_ID ? "sources.ccBy" : "sources.iodl"),
+										name: ctx.t(licenceKey(source.licence)),
 										href: source.licenceUrl ?? LINKS.ccBy4,
 									},
 									attribution(source.id, status),

@@ -311,7 +311,32 @@ export const IT_FILE_OF_SOURCE: Readonly<Record<string, string>> = {
 	"it-farmacie": "farmacie",
 	"it-parafarmacie": "parafarmacie",
 	"it-posti-letto": "posti-letto",
+	// The regional lists (#331): their sites' sources, and the lists credited on the ministry's
+	// places they gave a phone or a point.
+	"it-piemonte-strutture": "piemonte-strutture",
+	"it-piemonte-residenze": "piemonte-residenze",
+	"it-bolzano": "bolzano",
+	"it-trento": "trento",
+	"it-lombardia-ricoveri": "lombardia-ricoveri",
+	"it-toscana-farmacie": "toscana-farmacie",
+	"it-calabria": "calabria",
 };
+
+/**
+ * The regional lists an Italian page credits beside its own (#331): the qualifications `fonte`,
+ * whose code is the registry's id (`it-toscana-farmacie` gave the pharmacy its phone).
+ */
+export function italianCredits(
+	qualifications: readonly { source: string; code: string | null }[],
+): string[] {
+	return [
+		...new Set(
+			qualifications
+				.filter((item) => item.source === "fonte" && item.code)
+				.map((item) => item.code as string),
+		),
+	];
+}
 
 /**
  * The date of an Italian list's data (`YYYY-MM-DD`): the publication date of the file the last
@@ -345,19 +370,26 @@ export function italianAttribution(sourceId: string, updatedAt: string | null): 
 
 /**
  * The sources an Italian page is built from, with the attribution each requires word for word:
- * the ministry's list of the place (pharmacies, parapharmacies or hospital bed counts), dated by
- * `updatedAt` (`YYYY-MM-DD`), and ISTAT's boundaries (CC BY 4.0), whose municipalities place it.
+ * the list of the place (the ministry's pharmacies, parapharmacies or hospital bed counts, or a
+ * region's list), the regional lists credited on it (`fonte`: Tuscany's that gave a pharmacy its
+ * phone, Bolzano's that gave one its point), each dated by its file (`files`, by file key) else by
+ * `updatedAt` (`YYYY-MM-DD`, the import's day), and ISTAT's boundaries (CC BY 4.0), whose
+ * municipalities place it.
  */
 export function italianSourcesOf(
 	activitySources: readonly (string | undefined)[],
 	updatedAt: string | null,
+	files: Readonly<Record<string, string>> = {},
 ): { name: string; attribution: string }[] {
 	const ids = new Set([...activitySources.filter(Boolean), ISTAT_SOURCE_ID]);
 	return italy.registries
 		.filter((registry) => ids.has(registry.id) && registry.attribution)
 		.map((registry) => ({
 			name: registry.name,
-			attribution: italianAttribution(registry.id, updatedAt),
+			attribution: italianAttribution(
+				registry.id,
+				italianSourceDate(registry.id, updatedAt ? { importedAt: updatedAt, files } : null),
+			),
 		}));
 }
 
@@ -954,10 +986,13 @@ export function openDataSourcesOf(
 		return activities.length > 0 ? spanishSourcesOf(sourceDate, sources, dates) : [];
 	}
 	if (country === "IT") {
+		// `sourceDate` is the import's day, `dates` the date of each list's file; `sources` the
+		// regional lists credited on the page.
 		return activities.length > 0
 			? italianSourcesOf(
-					activities.map((activity) => activity.source),
+					[...activities.map((activity) => activity.source), ...sources],
 					sourceDate,
+					dates,
 				)
 			: [];
 	}

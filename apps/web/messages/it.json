@@ -2365,7 +2365,16 @@
 			"centre-de-pmi": "Consultorio materno-infantile (PMI)",
 			"centre-d-addictologie": "Centro per le dipendenze",
 			"centre-de-sante-sexuelle": "Centro per la salute sessuale",
-			"soins-non-programmes": "Centro di cure senza appuntamento"
+			"soins-non-programmes": "Centro di cure senza appuntamento",
+			"poliambulatori": "Poliambulatorio",
+			"laboratori-analisi": "Laboratorio di analisi",
+			"rsa": "RSA o casa di riposo",
+			"consultori": "Consultorio familiare",
+			"salute-mentale": "Centro di salute mentale",
+			"serd": "Servizio per le dipendenze (SerD)",
+			"guardia-medica": "Guardia medica",
+			"centri-riabilitazione": "Centro di riabilitazione",
+			"hospice": "Hospice"
 		},
 		"listing": {
 			"aerzte": "Medici senza specialità indicata",
@@ -2773,7 +2782,16 @@
 			"centre-de-pmi": "Consultorio materno-infantile (PMI)",
 			"centre-d-addictologie": "Centro per le dipendenze",
 			"centre-de-sante-sexuelle": "Centro per la salute sessuale",
-			"soins-non-programmes": "Cure senza appuntamento"
+			"soins-non-programmes": "Cure senza appuntamento",
+			"poliambulatori": "Poliambulatori e ambulatori",
+			"laboratori-analisi": "Laboratori di analisi",
+			"rsa": "RSA e case di riposo",
+			"consultori": "Consultori familiari",
+			"salute-mentale": "Centri di salute mentale",
+			"serd": "Servizi per le dipendenze (SerD)",
+			"guardia-medica": "Guardie mediche",
+			"centri-riabilitazione": "Centri di riabilitazione",
+			"hospice": "Hospice"
 		},
 		"practiceKind": {
 			"office": "Studio",
@@ -5790,7 +5808,7 @@
 			"service": {
 				"heading": "Il servizio",
 				"body": [
-					"Un elenco gratuito dei luoghi di cura in Italia a cui si rivolgono i pazienti (farmacie con le loro succursali e i dispensari, parafarmacie, ospedali e case di cura private accreditate), costruito a partire dagli open data del Ministero della Salute, senza pubblicità, con uno spazio in cui una struttura può completare la propria pagina. Le pagine sono luoghi, mai singoli operatori sanitari. In Italia non si prenota alcun appuntamento tramite Apercura."
+					"Un elenco gratuito dei luoghi di cura in Italia a cui si rivolgono i pazienti (farmacie con le loro succursali e i dispensari, parafarmacie, ospedali e case di cura private accreditate e, in alcune regioni, ambulatori, RSA, consultori e altre strutture), costruito a partire dagli open data del Ministero della Salute e delle regioni, senza pubblicità, con uno spazio in cui una struttura può completare la propria pagina. Le pagine sono luoghi, mai singoli operatori sanitari. In Italia non si prenota alcun appuntamento tramite Apercura."
 				]
 			},
 			"editor": {
@@ -5802,13 +5820,13 @@
 			"liability": {
 				"heading": "Contenuto delle pagine",
 				"body": [
-					"L’elenco è costruito a partire dagli elenchi delle farmacie e delle parafarmacie e dai posti letto per struttura ospedaliera che il Ministero della Salute pubblica come open data, e dai confini amministrativi dell’Istat. Può essere incompleto o non aggiornato: verifichi le informazioni con la struttura prima di recarvisi. Ogni pagina indica come segnalare un errore."
+					"L’elenco è costruito a partire dagli elenchi delle farmacie e delle parafarmacie e dai posti letto per struttura ospedaliera che il Ministero della Salute pubblica come open data, dagli elenchi aperti di alcune regioni e province autonome, e dai confini amministrativi dell’Istat. Può essere incompleto o non aggiornato, e alcuni elenchi regionali risalgono a qualche anno fa: verifichi le informazioni con la struttura prima di recarvisi. Ogni pagina indica come segnalare un errore."
 				]
 			},
 			"ip": {
 				"heading": "Codice e dati",
 				"body": [
-					"Il codice sorgente di Apercura è pubblicato con licenza AGPL-3.0. I dati del Ministero della Salute sono riutilizzati con la Italian Open Data Licence v2.0 (IODL 2.0), i confini dell’Istat con la licenza Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0): la pagina dei dati elenca ogni fonte con l’attribuzione che richiede."
+					"Il codice sorgente di Apercura è pubblicato con licenza AGPL-3.0. I dati del Ministero della Salute sono riutilizzati con la Italian Open Data Licence v2.0 (IODL 2.0), i confini dell’Istat e gli elenchi delle regioni con le licenze Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0) o CC0 1.0: la pagina dei dati elenca ogni fonte con l’attribuzione che richiede."
 				]
 			},
 			"review": {
@@ -5845,12 +5863,12 @@
 			"directory": {
 				"heading": "Elenco: dati sui luoghi di cura",
 				"body": [
-					"Dati: il nome proprio della struttura, il suo tipo (farmacia, succursale, dispensario, parafarmacia, ospedale, casa di cura privata accreditata), per un ospedale o una casa di cura la tipologia di struttura e le aree di ricovero, l’indirizzo, il comune e la provincia, come li pubblicano gli elenchi open data del Ministero della Salute. Una struttura che rivendica la propria pagina può aggiungere una presentazione, le lingue, una foto e gli orari di apertura.",
-					"Mai letta né conservata, benché gli elenchi la pubblichino: la partita IVA del titolare, che per un farmacista che lavora da solo identifica una persona. Gli elenchi non pubblicano alcun numero di telefono.",
-					"Posizione: ogni struttura è mostrata al centro del suo comune, mai al suo indirizzo, a meno che il gestore del sito scelga di usare le coordinate degli elenchi del Ministero.",
-					"Identificativo: il codice della struttura assegnato dal Ministero (codice della farmacia, codice del sito della parafarmacia o codice della struttura ospedaliera), alla fine dell’indirizzo della pagina.",
-					"Finalità: permettere al pubblico di trovare una farmacia, una parafarmacia o un ospedale, dove si trova e di che cosa si tratta. Base giuridica: legittimo interesse (articolo 6, paragrafo 1, lettera f) del GDPR), valutato qui sotto.",
-					"Conservazione: finché la struttura figura negli elenchi del Ministero. Una pagina scompare dopo due importazioni in cui la struttura non vi figura più (per esempio una farmacia il cui periodo di validità è terminato); una pagina rimossa dopo un’opposizione non viene mai più pubblicata.",
+					"Dati: il nome proprio della struttura, il suo tipo (farmacia, succursale, dispensario, parafarmacia, ospedale, casa di cura privata accreditata e, dove una regione o una provincia autonoma pubblica un elenco aperto, ambulatorio, laboratorio, RSA o casa di riposo, consultorio, centro di salute mentale, servizio per le dipendenze, guardia medica, centro di riabilitazione, hospice), per un ospedale o una casa di cura la tipologia di struttura e le aree di ricovero, l’indirizzo, il comune e la provincia, e il telefono fisso della struttura quando un elenco regionale lo pubblica, come li pubblicano gli elenchi open data del Ministero della Salute e delle regioni. Una struttura che rivendica la propria pagina può aggiungere una presentazione, le lingue, una foto e gli orari di apertura.",
+					"Mai letti né conservati, benché gli elenchi li pubblichino: la partita IVA del titolare, che per un farmacista che lavora da solo identifica una persona, i nomi dei gestori, dei titolari e dei responsabili, gli indirizzi e-mail e di posta elettronica certificata (PEC) e i numeri di cellulare. Il telefono di una pagina è il numero fisso che un elenco regionale pubblica per la struttura.",
+					"Posizione: ogni struttura è mostrata al centro del suo comune, mai al suo indirizzo, salvo le strutture delle province di Bolzano e di Trento, i cui elenchi aperti pubblicano la posizione di ogni struttura, e a meno che il gestore del sito scelga di usare le coordinate degli elenchi del Ministero.",
+					"Identificativo: il codice della struttura assegnato dal suo elenco (codice della farmacia, codice del sito della parafarmacia, codice della struttura ospedaliera o codice regionale della struttura), alla fine dell’indirizzo della pagina.",
+					"Finalità: permettere al pubblico di trovare una farmacia, una parafarmacia, un ospedale o un altro luogo di cura, dove si trova e di che cosa si tratta. Base giuridica: legittimo interesse (articolo 6, paragrafo 1, lettera f) del GDPR), valutato qui sotto.",
+					"Conservazione: finché la struttura figura negli elenchi del Ministero o della regione. Una pagina scompare dopo due importazioni in cui la struttura non vi figura più (per esempio una farmacia il cui periodo di validità è terminato); una pagina rimossa dopo un’opposizione non viene mai più pubblicata.",
 					"Informazioni: i dati non provengono dalle strutture stesse (articolo 14 del GDPR). Questa informativa fornisce le informazioni richieste dall’articolo 14, cioè le categorie di dati, le loro fonti, le finalità e la base giuridica, la conservazione, i destinatari e i suoi diritti, compreso il diritto di opposizione; è raggiungibile da ogni pagina, e la pagina dei dati elenca le fonti."
 				]
 			},
@@ -5858,22 +5876,22 @@
 				"heading": "Le strutture e le persone che nominano",
 				"body": [
 					"Una pagina italiana è un luogo di cura, mai il profilo di una persona. Non viene importato alcun elenco di singoli medici o di altri operatori sanitari, compresi quelli regionali.",
-					"Una farmacia può appartenere a un farmacista che lavora da solo, e la sua ragione sociale nomina spesso i suoi farmacisti (per esempio «Farmacia Esempio S.n.c. del Dott. Mario Rossi»): quel nome può essere un dato personale. Una pagina stampa solo il nome proprio della struttura, senza la forma societaria, i titoli e i nomi che li seguono («Farmacia Esempio»). Nient’altro viene raccolto su una persona: nessuna data di nascita, nessun codice fiscale, nessuna partita IVA, nessun indirizzo di casa, nessuna valutazione e nessuna recensione.",
+					"Una farmacia può appartenere a un farmacista che lavora da solo, e la sua ragione sociale nomina spesso i suoi farmacisti (per esempio «Farmacia Esempio S.n.c. del Dott. Mario Rossi»): quel nome può essere un dato personale. Una pagina stampa solo il nome proprio della struttura, senza la forma societaria, i titoli e i nomi che li seguono («Farmacia Esempio»), e così per i laboratori e gli studi privati accreditati di un elenco regionale («Laboratorio Analisi Dr. Mario Rossi S.r.l.» diventa «Laboratorio Analisi»). Nient’altro viene raccolto su una persona: nessuna data di nascita, nessun codice fiscale, nessuna partita IVA, nessun indirizzo di casa, nessun numero di cellulare, nessuna valutazione e nessuna recensione.",
 					"Chiunque sia oggetto di una pagina può opporsi in qualsiasi momento, e la pagina viene rimossa."
 				]
 			},
 			"sources": {
 				"heading": "Fonti",
 				"body": [
-					"Ogni pagina è costruita a partire dagli open data del Ministero della Salute (dati.salute.gov.it): gli elenchi giornalieri delle farmacie, con le succursali e i dispensari, e delle parafarmacie, e i posti letto annuali per struttura ospedaliera, pubblicati con la Italian Open Data Licence v2.0 (IODL 2.0), che consente il riutilizzo, anche commerciale, a condizione di citare la fonte. Regioni, province e comuni provengono dall’Istat (CC BY 4.0). Ogni fonte è riutilizzata con la sua attribuzione:"
+					"Ogni pagina è costruita a partire dagli open data del Ministero della Salute (dati.salute.gov.it): gli elenchi giornalieri delle farmacie, con le succursali e i dispensari, e delle parafarmacie, e i posti letto annuali per struttura ospedaliera, pubblicati con la Italian Open Data Licence v2.0 (IODL 2.0), che consente il riutilizzo, anche commerciale, a condizione di citare la fonte; e, dove esistono, dagli elenchi aperti delle regioni e delle province autonome: Piemonte, Trento, Toscana e Calabria (CC BY 4.0), Bolzano e Lombardia (CC0 1.0). Regioni, province e comuni provengono dall’Istat (CC BY 4.0). Ogni fonte è riutilizzata con la sua attribuzione:"
 				]
 			},
 			"balancing": {
 				"heading": "Valutazione del legittimo interesse",
 				"body": [
-					"Finalità: i pazienti hanno bisogno di sapere dove si trovano le farmacie, le parafarmacie e gli ospedali, un bisogno a cui lo Stato risponde già pubblicando questi elenchi come open data.",
+					"Finalità: i pazienti hanno bisogno di sapere dove si trovano le farmacie, gli ospedali e gli altri luoghi di cura, un bisogno a cui lo Stato e le regioni rispondono già pubblicando questi elenchi come open data.",
 					"Necessità: si mostrano solo i dati propri della struttura tratti dagli elenchi; nulla sulla vita privata, né il nome né la partita IVA del titolare, nessuna valutazione, nessuna recensione.",
-					"Bilanciamento: un ordine neutro, nessuna pubblicità, il minimo dei campi degli elenchi, una struttura mostrata al centro del suo comune, un’opposizione che nasconde subito una pagina e le impedisce di ricomparire, correzioni alla fonte, e pagine che seguono ogni aggiornamento degli elenchi. Una farmacia aperta al pubblico si aspetta di essere trovata in un elenco che riprende ciò che pubblica il Ministero. Ponderati questi elementi, prevalgono gli interessi dei pazienti, e chiunque sia oggetto di una pagina può opporsi senza indicarne il motivo."
+					"Bilanciamento: un ordine neutro, nessuna pubblicità, il minimo dei campi degli elenchi, una struttura mostrata al centro del suo comune o all’indirizzo che il suo elenco pubblico già indica, un’opposizione che nasconde subito una pagina e le impedisce di ricomparire, correzioni alla fonte, e pagine che seguono ogni aggiornamento degli elenchi. Una farmacia aperta al pubblico o una struttura del servizio sanitario si aspetta di essere trovata in un elenco che riprende ciò che pubblicano il Ministero e la regione. Ponderati questi elementi, prevalgono gli interessi dei pazienti, e chiunque sia oggetto di una pagina può opporsi senza indicarne il motivo."
 				]
 			},
 			"accounts": {
@@ -5960,21 +5978,21 @@
 	},
 	"TermsIt": {
 		"metaTitle": "Condizioni d’uso · Apercura",
-		"metaDescription": "Condizioni d’uso delle pagine italiane di Apercura: un elenco gratuito e fattuale di farmacie, parafarmacie e ospedali tratto dagli open data del Ministero della Salute, senza prenotazione online.",
+		"metaDescription": "Condizioni d’uso delle pagine italiane di Apercura: un elenco gratuito e fattuale di luoghi di cura, dagli open data pubblici, senza prenotazione online.",
 		"title": "Condizioni d’uso",
 		"lead": "Le regole per usare le pagine italiane di Apercura, per il pubblico come per le strutture.",
 		"sections": {
 			"service": {
 				"heading": "Il servizio",
 				"body": [
-					"Apercura elenca, gratuitamente, le farmacie, le parafarmacie, gli ospedali e le case di cura private accreditate degli open data del Ministero della Salute. È solo un elenco: in Italia non si prenota alcun appuntamento tramite Apercura. È gestito dal prestatore indicato nelle note legali.",
+					"Apercura elenca, gratuitamente, le farmacie, le parafarmacie, gli ospedali e le case di cura private accreditate degli open data del Ministero della Salute, e gli altri luoghi di cura che alcune regioni pubblicano come open data. È solo un elenco: in Italia non si prenota alcun appuntamento tramite Apercura. È gestito dal prestatore indicato nelle note legali.",
 					"Consultare l’elenco non richiede alcun account. Usare il sito significa accettare queste condizioni."
 				]
 			},
 			"content": {
 				"heading": "Che cosa contengono le pagine",
 				"body": [
-					"Le pagine mostrano informazioni fattuali tratte dagli elenchi del Ministero, in un ordine neutro, senza valutazioni, recensioni, pubblicità né posizionamento a pagamento.",
+					"Le pagine mostrano informazioni fattuali tratte dagli elenchi del Ministero e delle regioni, in un ordine neutro, senza valutazioni, recensioni, pubblicità né posizionamento a pagamento.",
 					"Le informazioni possono essere incomplete o non aggiornate: le verifichi con la struttura prima di recarvisi. Ogni pagina indica come segnalare un errore."
 				]
 			},
@@ -5994,7 +6012,7 @@
 			"removal": {
 				"heading": "Rimuovere una pagina",
 				"body": [
-					"Chiunque sia oggetto di una pagina può opporsi e chiederne la rimozione in qualsiasi momento: la pagina dei dati spiega come. Una pagina rivendicata può essere rimossa solo dal suo titolare. Gli errori nei dati si correggono alla fonte, presso la regione o l’azienda sanitaria che li comunica al Ministero."
+					"Chiunque sia oggetto di una pagina può opporsi e chiederne la rimozione in qualsiasi momento: la pagina dei dati spiega come. Una pagina rivendicata può essere rimossa solo dal suo titolare. Gli errori nei dati si correggono alla fonte, presso la regione o l’azienda sanitaria che li comunica al Ministero o che pubblica l’elenco."
 				]
 			},
 			"liability": {
@@ -6006,7 +6024,7 @@
 			"ip": {
 				"heading": "Codice e dati",
 				"body": [
-					"Il codice sorgente è pubblicato con licenza AGPL-3.0. I dati del Ministero della Salute sono riutilizzati con la Italian Open Data Licence v2.0 (IODL 2.0), i confini dell’Istat con la licenza Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)."
+					"Il codice sorgente è pubblicato con licenza AGPL-3.0. I dati del Ministero della Salute sono riutilizzati con la Italian Open Data Licence v2.0 (IODL 2.0), i confini dell’Istat e gli elenchi delle regioni con le licenze Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0) o CC0 1.0."
 				]
 			},
 			"law": {
@@ -6069,12 +6087,12 @@
 	},
 	"DataIt": {
 		"metaTitle": "Dati e fonti · Apercura",
-		"metaDescription": "Da dove provengono le pagine italiane di Apercura: gli open data del Ministero della Salute (IODL 2.0) e i confini dell’Istat (CC BY 4.0), le date di aggiornamento e come correggere o rimuovere una pagina.",
+		"metaDescription": "Da dove vengono le pagine italiane di Apercura: open data del Ministero della Salute, delle regioni e dell’Istat, licenze, date e come correggere.",
 		"title": "Dati e fonti",
 		"lead": "Ogni pagina italiana è costruita a partire da open data pubblici. Ecco da dove provengono, con quale licenza e attribuzione, quando sono stati aggiornati e come correggere o rimuovere una pagina.",
 		"status": {
 			"heading": "Ultimo aggiornamento",
-			"body": "Il Ministero della Salute pubblica ogni giorno gli elenchi delle farmacie e delle parafarmacie e una volta all’anno i posti letto per struttura ospedaliera; l’elenco li controlla ogni settimana e importa un elenco quando è cambiato. Una pagina cambia solo quando cambiano i suoi dati negli elenchi.",
+			"body": "Il Ministero della Salute pubblica ogni giorno gli elenchi delle farmacie e delle parafarmacie e una volta all’anno i posti letto per struttura ospedaliera; il Piemonte, la Lombardia, la Toscana, la Calabria e le province autonome di Bolzano e di Trento pubblicano i loro elenchi quando li aggiornano, alcuni raramente. L’elenco li controlla ogni settimana e importa un elenco quando è cambiato. Una pagina cambia solo quando cambiano i suoi dati negli elenchi.",
 			"importedAt": "Ultima importazione",
 			"checkedAt": "Ultimo controllo delle fonti",
 			"notImported": "L’elenco italiano non è ancora stato importato su questo sito.",
@@ -6082,7 +6100,7 @@
 		},
 		"sources": {
 			"heading": "Fonti",
-			"body": "Gli elenchi del Ministero della Salute sono pubblicati con la Italian Open Data Licence v2.0 (IODL 2.0), i confini dell’Istat con la licenza Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0); entrambe consentono il riutilizzo, anche commerciale, a condizione di citare la fonte. Ogni attribuzione qui sotto è riportata parola per parola, quelle del Ministero con la data dei dati dell’elenco.",
+			"body": "Gli elenchi del Ministero della Salute sono pubblicati con la Italian Open Data Licence v2.0 (IODL 2.0); i confini dell’Istat e gli elenchi del Piemonte, della provincia di Trento, della Toscana e della Calabria con la licenza Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0); gli elenchi della provincia di Bolzano e della Lombardia sono dedicati al pubblico dominio (CC0 1.0). Tutte queste licenze consentono il riutilizzo, anche commerciale; la IODL 2.0 e la CC BY 4.0 a condizione di citare la fonte. Ogni attribuzione qui sotto è riportata parola per parola, con la data dei dati del suo elenco.",
 			"caption": "Fonti dei dati dell’elenco italiano",
 			"columns": {
 				"source": "Fonte",
@@ -6103,6 +6121,34 @@
 					"use": "Ospedali e case di cura private accreditate: nomi, tipologie di struttura, indirizzi, comuni, aree di ricovero",
 					"frequency": "Ogni anno (posti letto al 1° gennaio), dal Ministero della Salute"
 				},
+				"it-piemonte-strutture": {
+					"use": "Piemonte: ambulatori e poliambulatori, Case della Comunità, laboratori e punti prelievo, consultori, centri di salute mentale, servizi per le dipendenze, guardia medica, RSA e hospice delle aziende sanitarie: nomi, tipologie, indirizzi, comuni",
+					"frequency": "Quando la Regione Piemonte lo aggiorna (le strutture attive alla data dell’aggiornamento)"
+				},
+				"it-piemonte-residenze": {
+					"use": "Piemonte: RSA, RAF e residenze assistenziali private per anziani: nomi, indirizzi, comuni",
+					"frequency": "Quando la Regione Piemonte lo aggiorna (le strutture attive alla data dell’aggiornamento)"
+				},
+				"it-bolzano": {
+					"use": "Provincia di Bolzano: residenze per anziani, consultori familiari (con il telefono) e distretti sanitari, con la loro posizione; la posizione delle farmacie e degli ospedali del Ministero con lo stesso nome e indirizzo",
+					"frequency": "Quando la Provincia autonoma di Bolzano aggiorna i suoi servizi geografici"
+				},
+				"it-trento": {
+					"use": "Provincia di Trento: RSA, ambulatori, laboratori, consultori, centri di salute mentale, servizi per le dipendenze, centri di riabilitazione e hospice, con telefono e posizione; il telefono degli ospedali del Ministero con lo stesso nome e indirizzo",
+					"frequency": "Senza periodicità, dall’Azienda Provinciale per i Servizi Sanitari: la data dei dati è quella dell’attribuzione"
+				},
+				"it-lombardia-ricoveri": {
+					"use": "Lombardia: il telefono degli ospedali e delle case di cura del Ministero, per codice della struttura",
+					"frequency": "Ogni trimestre, dalla Regione Lombardia"
+				},
+				"it-toscana-farmacie": {
+					"use": "Toscana: il telefono delle farmacie del Ministero con lo stesso nome e indirizzo",
+					"frequency": "Quando la Regione Toscana aggiorna la sua banca dati"
+				},
+				"it-calabria": {
+					"use": "Calabria: ambulatori specialistici, laboratori, RSA, centri di riabilitazione e hospice privati accreditati, con il telefono; il telefono delle case di cura del Ministero con lo stesso nome e indirizzo",
+					"frequency": "Senza periodicità, dalla Regione Calabria: la data dei dati è quella dell’attribuzione"
+				},
 				"it-istat": {
 					"use": "Regioni, province e città metropolitane, comuni, e il centro di ogni comune (calcolato da Apercura dai suoi confini), dove sono mostrate le strutture",
 					"frequency": "Ogni anno (confini al 1° gennaio), dall’Istat"
@@ -6116,54 +6162,70 @@
 			},
 			"iodl": "IODL 2.0",
 			"ccBy": "CC BY 4.0",
+			"cc0": "CC0 1.0",
 			"odbl": "ODbL",
 			"conditionsHeading": "Condizioni della licenza",
-			"conditions": "Gli elenchi sono mostrati come pubblicati, senza alterarne il significato: nomi con le maiuscole corrette, il nome proprio della struttura senza la forma societaria né i titolari, solo i dati propri della struttura. Ogni pagina italiana cita le sue fonti, l’elenco del Ministero con la data dei suoi dati.",
+			"conditions": "Gli elenchi sono mostrati come pubblicati, senza alterarne il significato: nomi con le maiuscole corrette e le abbreviazioni sciolte, il nome proprio della struttura senza la forma societaria né i titolari, solo i dati propri della struttura. Un telefono o una posizione di un elenco regionale va a una struttura del Ministero solo quando i due elenchi ne riportano lo stesso codice, oppure lo stesso nome e lo stesso indirizzo, e nessun’altra struttura corrisponde. Ogni pagina italiana cita le sue fonti, ciascuna con la data dei suoi dati.",
 			"iodlText": "Il testo della Italian Open Data Licence v2.0"
 		},
 		"coverage": {
 			"heading": "Strutture incluse",
 			"body": [
-				"Le pagine sono generate per le strutture degli open data del Ministero della Salute a cui si rivolgono i pazienti. Una pagina è un luogo, mai una persona: gli elenchi del Ministero non nominano alcun operatore sanitario, e non viene importato alcun elenco di singoli medici, compresi quelli regionali.",
-				"Escluse: le farmacie e le parafarmacie il cui periodo di validità è terminato, le case di cura private non accreditate (i posti letto riguardano solo le strutture pubbliche e accreditate), e gli ambulatori, i laboratori e le altre strutture che gli elenchi del Ministero non comprendono."
+				"Le pagine sono generate per le strutture a cui si rivolgono i pazienti: in tutta Italia quelle degli open data del Ministero della Salute (farmacie, parafarmacie, ospedali, case di cura accreditate) e, dove una regione o una provincia autonoma pubblica un elenco aperto, anche gli altri luoghi del servizio sanitario. Una pagina è un luogo, mai una persona: non viene importato alcun elenco di singoli medici, compresi quelli regionali.",
+				"Copertura regionale: il Piemonte aggiunge le strutture pubbliche delle aziende sanitarie (ambulatori, Case della Comunità, consultori, centri di salute mentale, SerD, guardia medica, hospice) e le residenze private per anziani; la provincia di Bolzano le residenze per anziani, i consultori e i distretti sanitari; la provincia di Trento le sue strutture pubbliche e accreditate, da un elenco del 2021; la Calabria le sue strutture private accreditate, da un elenco del 2022; la Lombardia aggiunge il telefono dei suoi ospedali e la Toscana quello di una parte delle sue farmacie. Nelle altre regioni questi luoghi non sono ancora elencati: nessun elenco aperto e aggiornato li pubblica.",
+				"Escluse: le farmacie e le parafarmacie il cui periodo di validità è terminato, le case di cura private non accreditate, le residenze di persone vulnerabili (comunità per minori, residenze psichiatriche, gruppi appartamento, comunità terapeutiche, residenze per disabili), gli uffici e i servizi che non ricevono pazienti (dipartimenti di prevenzione, servizi veterinari, medicina legale, centrali operative) e i numeri di cellulare."
 			],
 			"kinds": {
 				"IT_PHARMACY": "Farmacie aperte al pubblico, con le succursali e i dispensari (elenco «Farmacie»)",
 				"IT_PARAPHARMACY": "Parafarmacie (elenco «Parafarmacie»)",
 				"IT_HOSPITAL": "Ospedali: aziende ospedaliere, presidi ospedalieri a gestione diretta, aziende ospedaliero-universitarie, IRCCS e ospedali classificati (elenco «Posti letto per struttura ospedaliera»)",
-				"IT_CLINIC": "Case di cura private accreditate (elenco «Posti letto per struttura ospedaliera»)"
+				"IT_CLINIC": "Case di cura private accreditate (elenco «Posti letto per struttura ospedaliera»)",
+				"IT_OUTPATIENT": "Ambulatori e poliambulatori, Case della Comunità e della Salute, distretti sanitari e centri dialisi (Piemonte, Bolzano, Trento, Calabria)",
+				"IT_LAB": "Laboratori di analisi e punti prelievo (Piemonte, Trento, Calabria)",
+				"IT_NURSING_HOME": "RSA, RAF, residenze assistenziali e case di riposo per anziani (Piemonte, Bolzano, Trento, Calabria)",
+				"IT_FAMILY_COUNSELLING": "Consultori familiari (Piemonte, Bolzano, Trento)",
+				"IT_MENTAL_HEALTH": "Centri di salute mentale, centri diurni psichiatrici e di neuropsichiatria infantile (Piemonte, Trento)",
+				"IT_ADDICTION": "Servizi per le dipendenze (SerD) (Piemonte, Trento)",
+				"IT_OUT_OF_HOURS": "Guardia medica, la continuità assistenziale (Piemonte)",
+				"IT_REHABILITATION": "Centri di riabilitazione (Piemonte, Trento, Calabria)",
+				"IT_HOSPICE": "Hospice (Piemonte, Trento, Calabria)"
 			},
-			"kindsLabel": "Importate (elenco del Ministero)"
+			"kindsLabel": "Importate"
 		},
 		"locations": {
 			"heading": "Posizioni",
 			"body": [
-				"Ogni struttura è mostrata al centro del suo comune, calcolato da Apercura a partire dai confini dell’Istat: la sua posizione su una mappa e la sua distanza sono quelle del comune, mai del suo indirizzo, e nessun segnaposto indica la struttura stessa.",
+				"Ogni struttura è mostrata al centro del suo comune, calcolato da Apercura a partire dai confini dell’Istat: la sua posizione su una mappa e la sua distanza sono quelle del comune, mai del suo indirizzo, e nessun segnaposto indica la struttura stessa. Fanno eccezione le strutture delle province di Bolzano e di Trento, i cui elenchi aperti (CC0 1.0 e CC BY 4.0) pubblicano la posizione di ogni struttura: sono mostrate al loro indirizzo, e così le farmacie e gli ospedali del Ministero a cui un elenco di Bolzano o di Trento corrisponde per nome e indirizzo.",
 				"Gli elenchi del Ministero riportano delle coordinate, ma il Ministero indica che alcune sono state ottenute tramite OpenStreetMap (© OpenStreetMap contributors, ODbL), la cui licenza ha condizioni proprie. Sono usate solo se il gestore del sito sceglie di attivarle."
 			]
 		},
 		"identifiers": {
 			"heading": "Identificativi",
 			"body": [
-				"L’indirizzo di ogni pagina termina con il codice della struttura assegnato dal Ministero, dopo una lettera che indica il suo elenco, così che una pagina possa essere trovata e confrontata con l’elenco:"
+				"L’indirizzo di ogni pagina termina con il codice della struttura assegnato dal suo elenco, dopo una o due lettere che indicano l’elenco, così che una pagina possa essere trovata e confrontata con l’elenco:"
 			],
 			"list": [
 				"/it/struttura/farmacia-esempio-f12345: il codice identificativo della farmacia 12345, dopo la f.",
 				"/it/struttura/parafarmacia-esempio-p002112: il codice identificativo del sito logistico della parafarmacia 002112, dopo la p.",
 				"/it/struttura/ospedale-esempio-s010030: il codice struttura del modello HSP.11 010030, dopo la s.",
+				"/it/struttura/consultorio-esempio-t040517: il codice struttura del modello STS.11 del Piemonte 040517, dopo la t; una residenza privata del Piemonte, dopo la r (r670812).",
+				"/it/struttura/rsa-esempio-n010601: il codice struttura dell’Azienda Provinciale per i Servizi Sanitari di Trento 010601, dopo la n.",
+				"/it/struttura/residenza-per-anziani-esempio-br46686: la lettera del livello (r residenze per anziani, d distretti sanitari, c consultori) e il codice della provincia di Bolzano, dopo la b.",
+				"/it/struttura/laboratorio-analisi-esempio-c0a1b2c3d4e: dieci cifre esadecimali ricavate dal nome, dall’indirizzo e dal comune della struttura nel registro della Calabria, che non pubblica codici, dopo la c.",
 				"La partita IVA del titolare non viene mai letta né conservata: per un farmacista che lavora da solo identifica una persona."
 			]
 		},
 		"correct": {
 			"heading": "Correggere un errore",
 			"body": [
-				"Le pagine riprendono gli elenchi del Ministero: una correzione duratura si fa alla fonte, e la pagina la segue alla prima importazione dopo che il Ministero ha pubblicato l’elenco corretto.",
+				"Le pagine riprendono gli elenchi del Ministero e delle regioni: una correzione duratura si fa alla fonte, e la pagina la segue alla prima importazione dopo che l’elenco corretto è stato pubblicato.",
 				"Per tutto il resto, usi il modulo: verifichiamo ogni segnalazione."
 			],
 			"list": [
 				"Nome, indirizzo o tipologia di una farmacia o di una parafarmacia: chieda la correzione alla regione o all’azienda sanitaria locale (ASL) che li comunica al Ministero della Salute.",
 				"Nome, indirizzo, tipologia o posti letto di un ospedale o di una casa di cura: la regione li comunica al Ministero ogni anno; una correzione compare con i dati dell’anno successivo.",
-				"Telefono e orari di apertura: gli elenchi non li pubblicano; una struttura li aggiunge rivendicando la propria pagina."
+				"Una struttura di un elenco regionale (Piemonte, Bolzano, Trento, Calabria), o il telefono che un elenco regionale dà a una farmacia o a un ospedale: chieda la correzione alla regione o alla provincia autonoma che pubblica l’elenco.",
+				"Telefono e orari di apertura: solo alcuni elenchi regionali pubblicano un telefono, nessuno gli orari; una struttura li aggiunge rivendicando la propria pagina."
 			],
 			"formTitle": "Segnalare un errore",
 			"formBody": "Indichi l’indirizzo della pagina e che cosa è sbagliato."

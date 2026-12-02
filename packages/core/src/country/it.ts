@@ -10,6 +10,10 @@ import type { CountryAdapter, IdentifierScheme } from "./types";
 
 const IODL = "Italian Open Data Licence v2.0 (IODL 2.0)";
 const IODL_URL = "https://www.dati.gov.it/iodl/2.0/";
+const CC_BY = "CC BY 4.0";
+const CC_BY_URL = "https://creativecommons.org/licenses/by/4.0/deed.it";
+const CC0 = "CC0 1.0";
+const CC0_URL = "https://creativecommons.org/publicdomain/zero/1.0/deed.it";
 
 /**
  * The reference date of ISTAT's boundaries in use (1 January of the year), as their name gives
@@ -89,6 +93,26 @@ const SCHEME_NAMES: Readonly<Record<ItIdScheme, { name: string; issuer: string }
 		name: "Hospital facility code of the HSP.11 model (codice struttura)",
 		issuer: "Ministero della Salute, Posti letto per struttura ospedaliera",
 	},
+	"IT-PIE-STS": {
+		name: "Structure code of the STS.11 model (codice struttura)",
+		issuer: "Regione Piemonte, Strutture sanitarie pubbliche",
+	},
+	"IT-PIE-UP": {
+		name: "Structure code of a private non-hospital structure (codice struttura)",
+		issuer: "Regione Piemonte, Unità Produttive sanitarie private - Strutture non ospedaliere",
+	},
+	"IT-TN": {
+		name: "Structure code of the STS.11 model (codice struttura)",
+		issuer: "Azienda Provinciale per i Servizi Sanitari (Trento)",
+	},
+	"IT-BZ": {
+		name: "Key of a place in the province's health layers (layer letter and code)",
+		issuer: "Provincia autonoma di Bolzano, p_bz-Health",
+	},
+	"IT-CAL": {
+		name: "Key derived from a facility's type, name and address (no code published)",
+		issuer: "Regione Calabria, Registro delle strutture sanitarie private accreditate",
+	},
 };
 
 const practitionerIds: IdentifierScheme[] = (Object.keys(IT_ID_SCHEMES) as ItIdScheme[]).map(
@@ -143,6 +167,80 @@ export const italy: CountryAdapter = {
 			licence: IODL,
 			licenceUrl: IODL_URL,
 			attribution: "Fonte: Ministero della Salute, Posti letto per struttura ospedaliera, IODL 2.0",
+			provides: ["practitioners", "activities"],
+		},
+		// The regional lists (#331): places the ministry does not list, phones and points.
+		{
+			id: "it-piemonte-strutture",
+			name: "Strutture sanitarie pubbliche",
+			publisher: "Regione Piemonte",
+			url: "https://www.dati.gov.it/view-dataset/dataset?id=70d75dbd-c84f-4704-bb3a-e67e2dbfed67",
+			licence: CC_BY,
+			licenceUrl: CC_BY_URL,
+			attribution: "Fonte: Regione Piemonte, Strutture sanitarie pubbliche, CC BY 4.0",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "it-piemonte-residenze",
+			name: "Unità Produttive sanitarie private - Strutture non ospedaliere",
+			publisher: "Regione Piemonte",
+			url: "https://www.dati.gov.it/view-dataset/dataset?id=e3feb658-0fde-4ee2-a15d-234235f6b6bd",
+			licence: CC_BY,
+			licenceUrl: CC_BY_URL,
+			attribution:
+				"Fonte: Regione Piemonte, Unità Produttive sanitarie private - Strutture non ospedaliere, CC BY 4.0",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "it-bolzano",
+			name: "Case di cura e riposo, Consultori familiari, Sedi distretti sanitari, Farmacie, Ospedali",
+			publisher: "Provincia autonoma di Bolzano",
+			url: "https://data.civis.bz.it/it/dataset/case-di-cura-e-riposo",
+			licence: CC0,
+			licenceUrl: CC0_URL,
+			attribution: "Fonte: Provincia autonoma di Bolzano, servizi geografici p_bz-Health, CC0 1.0",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "it-trento",
+			name: "Strutture sanitarie pubbliche e accreditate",
+			publisher: "Azienda Provinciale per i Servizi Sanitari (APSS)",
+			url: "https://dati.trentino.it/dataset/strutture-sanitarie-dell-azienda-sanitaria-e-convenzionate",
+			licence: CC_BY,
+			licenceUrl: CC_BY_URL,
+			attribution:
+				"Fonte: Azienda Provinciale per i Servizi Sanitari, Strutture sanitarie pubbliche e accreditate, CC BY 4.0",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "it-lombardia-ricoveri",
+			name: "Elenco Strutture di Ricovero (RIC)",
+			publisher: "Regione Lombardia",
+			url: "https://www.dati.lombardia.it/d/bxt2-8ckt",
+			licence: CC0,
+			licenceUrl: CC0_URL,
+			attribution: "Fonte: Regione Lombardia, Elenco Strutture di Ricovero (RIC), CC0 1.0",
+			provides: ["activities"],
+		},
+		{
+			id: "it-toscana-farmacie",
+			name: "Farmacie",
+			publisher: "Regione Toscana",
+			url: "https://dati.toscana.it/dataset/farmacie",
+			licence: CC_BY,
+			licenceUrl: CC_BY_URL,
+			attribution: "Fonte: Regione Toscana, Farmacie, CC BY 4.0",
+			provides: ["activities"],
+		},
+		{
+			id: "it-calabria",
+			name: "Registro delle strutture sanitarie private accreditate",
+			publisher: "Regione Calabria",
+			url: "https://dati.regione.calabria.it/opendata/dataset/registro-delle-strutture-sanitarie-private-accreditate",
+			licence: CC_BY,
+			licenceUrl: CC_BY_URL,
+			attribution:
+				"Fonte: Regione Calabria, Registro delle strutture sanitarie private accreditate, CC BY 4.0",
 			provides: ["practitioners", "activities"],
 		},
 		{

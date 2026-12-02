@@ -726,6 +726,17 @@ export const IT_LIMITS = {
 		farmacie: { minLines: 100, minRows: 50 },
 		parafarmacie: { minLines: 20, minRows: 10 },
 		"posti-letto": { minLines: 10, minRows: 5 },
+		// The regional lists (#331; 2 December 2026: Piemonte's 1,605 public structures and 827
+		// places, 3,701 private units and 704 residences, Bolzano's 334 features, Trento's 258
+		// lines, Lombardy's 191 hospital sites, Tuscany's 1,167 pharmacies, Calabria's 515
+		// facilities): floors that only an empty or broken file falls under.
+		"piemonte-strutture": { minLines: 20, minRows: 10 },
+		"piemonte-residenze": { minLines: 20, minRows: 10 },
+		bolzano: { minLines: 10, minRows: 5 },
+		trento: { minLines: 10, minRows: 5 },
+		"lombardia-ricoveri": { minLines: 10, minRows: 5 },
+		"toscana-farmacie": { minLines: 20, minRows: 10 },
+		calabria: { minLines: 10, minRows: 5 },
 	} as Readonly<Record<string, { minLines: number; minRows: number }>>,
 	/** Sites placed in their municipality (by code or name; else only in their province). */
 	minPlacedRatio: 0.99,

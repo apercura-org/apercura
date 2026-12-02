@@ -140,16 +140,19 @@ export const CARE_KINDS = {
 		IE: "nursing-homes",
 		BE: "woonzorgcentra",
 		GB: "care-homes",
+		IT: "rsa",
 	},
-	hospice: { PL: "hospicja", GB: "hospices", DE: "hospize" },
+	hospice: { PL: "hospicja", GB: "hospices", DE: "hospize", IT: "hospice" },
 	// Care without an appointment for what cannot wait but is no emergency: the UK's urgent care
-	// centres, Norway's legevakter.
-	"urgent-care": { GB: "urgent-care-centres", NO: "legevakter" },
+	// centres, Norway's legevakter, Italy's guardia medica.
+	"urgent-care": { GB: "urgent-care-centres", NO: "legevakter", IT: "guardia-medica" },
 	optometry: { GB: "opticians", LT: "optometrijos-kabinetai" },
 	// Outpatient specialist care where a market lists it as one kind (Lithuania's medical centres,
 	// Czechia's specialists whose field has no listing of its own, the Netherlands' outpatient
-	// clinics, Croatia's outpatient specialist institutions and practices, Iceland's medical centres).
+	// clinics, Croatia's outpatient specialist institutions and practices, Iceland's medical centres,
+	// Italy's outpatient clinics).
 	"specialist-care": {
+		IT: "poliambulatori",
 		CZ: "lekar-specialista",
 		LT: "medicinos-centrai",
 		NL: "buitenpolikliniek",
@@ -391,6 +394,7 @@ export const CARE_KINDS = {
 		BE: "psychiatrische-ziekenhuizen",
 		HR: "specijalisticka-zastita",
 		SK: "psychiatricke-ambulancie",
+		IT: "salute-mentale",
 	},
 	"child-psychiatry": {
 		FR: "pedopsychiatre",
@@ -509,6 +513,7 @@ export const CARE_KINDS = {
 		LT: "laboratorijos",
 		HR: "laboratoriji",
 		SK: "laboratoria-a-zobrazovacie-vysetrenia",
+		IT: "laboratori-analisi",
 	},
 	genetics: { FR: "geneticien", AT: "medizinische-genetik", CZ: "genetik", ES: "geneticistas" },
 	rehabilitation: {
@@ -521,6 +526,7 @@ export const CARE_KINDS = {
 		LT: "reabilitacija",
 		HR: "specijalisticka-zastita",
 		SK: "fyziatria-a-rehabilitacia",
+		IT: "centri-riabilitazione",
 	},
 	"occupational-medicine": {
 		FR: "medecin-du-travail",

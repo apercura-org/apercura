@@ -66,6 +66,13 @@ describe("the Italian adapter", () => {
 			"it-farmacie",
 			"it-parafarmacie",
 			"it-posti-letto",
+			"it-piemonte-strutture",
+			"it-piemonte-residenze",
+			"it-bolzano",
+			"it-trento",
+			"it-lombardia-ricoveri",
+			"it-toscana-farmacie",
+			"it-calabria",
 			"it-istat",
 		]);
 		for (const source of italy.registries.slice(0, 3)) {
@@ -74,10 +81,34 @@ describe("the Italian adapter", () => {
 			expect(source.licenceUrl).toBe("https://www.dati.gov.it/iodl/2.0/");
 			expect(source.attribution).toMatch(/^Fonte: Ministero della Salute, .+, IODL 2\.0$/);
 		}
-		const istat = italy.registries[3];
+		const istat = italy.registries.at(-1);
 		expect(istat?.licence).toBe("CC BY 4.0");
 		expect(istat?.attribution).toMatch(/^Fonte: Istat, .+ al 1° gennaio \d{4}, CC BY 4\.0/);
 		expect(istat?.provides).toEqual(["places"]);
+	});
+
+	it("names each regional list with its publisher, its open licence and its attribution (#331)", () => {
+		const regional = italy.registries.slice(3, -1);
+		expect(Object.fromEntries(regional.map((source) => [source.id, source.licence]))).toEqual({
+			"it-piemonte-strutture": "CC BY 4.0",
+			"it-piemonte-residenze": "CC BY 4.0",
+			"it-bolzano": "CC0 1.0",
+			"it-trento": "CC BY 4.0",
+			"it-lombardia-ricoveri": "CC0 1.0",
+			"it-toscana-farmacie": "CC BY 4.0",
+			"it-calabria": "CC BY 4.0",
+		});
+		for (const source of regional) {
+			expect(
+				source.attribution?.startsWith(`Fonte: ${source.publisher.replace(" (APSS)", "")}, `),
+			).toBe(true);
+			expect(source.attribution).toMatch(/, CC(?: BY 4\.0| ?0 1\.0)$/);
+			expect(source.url).toMatch(/^https:\/\//);
+		}
+		// The lists that only give the ministry's places their phones provide no place of their own.
+		expect(
+			italy.registries.find((source) => source.id === "it-toscana-farmacie")?.provides,
+		).toEqual(["activities"]);
 	});
 
 	it("identifies places by the ministry's codes, one scheme per list", () => {
@@ -85,7 +116,20 @@ describe("the Italian adapter", () => {
 			"IT-FARM",
 			"IT-PFARM",
 			"IT-HSP",
+			"IT-PIE-STS",
+			"IT-PIE-UP",
+			"IT-TN",
+			"IT-BZ",
+			"IT-CAL",
 		]);
+		expect(isValidItSourceId("IT-PIE-STS", "040517")).toBe(true);
+		expect(isValidItSourceId("IT-PIE-UP", "670812")).toBe(true);
+		expect(isValidItSourceId("IT-TN", "010102")).toBe(true);
+		expect(isValidItSourceId("IT-BZ", "r46686")).toBe(true);
+		expect(isValidItSourceId("IT-BZ", "c1t7900")).toBe(true);
+		expect(isValidItSourceId("IT-BZ", "46686")).toBe(false);
+		expect(isValidItSourceId("IT-CAL", "0a1b2c3d4e")).toBe(true);
+		expect(isValidItSourceId("IT-CAL", "0a1b2c3d4")).toBe(false);
 		expect(isValidItSourceId("IT-FARM", "12345")).toBe(true);
 		expect(isValidItSourceId("IT-FARM", "012345")).toBe(false);
 		expect(isValidItSourceId("IT-PFARM", "002112")).toBe(true);

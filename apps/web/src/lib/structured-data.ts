@@ -328,6 +328,13 @@ const MEDICAL_SPECIALTIES: Record<string, readonly MedicalSpecialty[]> = {
 	// Italy's places (Italian listing slugs).
 	farmacie: ["https://schema.org/PharmacySpecialty"],
 	parafarmacie: ["https://schema.org/PharmacySpecialty"],
+	"laboratori-analisi": ["https://schema.org/LaboratoryScience"],
+	rsa: ["https://schema.org/Geriatric", "https://schema.org/Nursing"],
+	consultori: ["https://schema.org/Obstetric", "https://schema.org/Pediatric"],
+	"salute-mentale": ["https://schema.org/Psychiatric"],
+	serd: ["https://schema.org/Psychiatric"],
+	"guardia-medica": ["https://schema.org/PrimaryCare"],
+	"centri-riabilitazione": ["https://schema.org/Physiotherapy"],
 	// Germany's facilities (German listing slugs).
 	"psychiatrische-kliniken": ["https://schema.org/Psychiatric"],
 	kinderkliniken: ["https://schema.org/Pediatric"],
@@ -653,7 +660,10 @@ const DOCTOR_PROFESSIONS = new Set(["10", "ARZT"]);
  * A Czech facility or a Spanish centre is a `MedicalClinic` unless it is a dental practice, a
  * pharmacy or (in Spain) a hospital. An Italian hospital or accredited private clinic (both have
  * inpatient beds) is a `Hospital`, a pharmacy a `Pharmacy`, a parapharmacy (a shop allowed to sell
- * non-prescription medicines) a `MedicalBusiness`. A German hospital of any kind is a `Hospital`,
+ * non-prescription medicines) a `MedicalBusiness`; a place of a regional list (#331) is a
+ * `MedicalClinic` (an outpatient clinic, a lab, a consultorio, a mental health centre, an
+ * addiction service, the guardia medica, a rehabilitation centre), except a nursing home or a
+ * hospice (`MedicalOrganization`). A German hospital of any kind is a `Hospital`,
  * a rehabilitation clinic a `MedicalClinic`, a pharmacy a `Pharmacy`, a care home or hospice a
  * `MedicalOrganization` (#327). A Swiss hospital or clinic (general, psychiatric,
  * rehabilitation, specialised) is a `Hospital`, a birth centre a `MedicalClinic`, a pharmacy a
@@ -700,6 +710,15 @@ const PRACTICE_TYPES: Readonly<Record<string, PracticeType>> = {
 	IT_PARAPHARMACY: "MedicalBusiness",
 	IT_HOSPITAL: "Hospital",
 	IT_CLINIC: "Hospital",
+	IT_OUTPATIENT: "MedicalClinic",
+	IT_LAB: "MedicalClinic",
+	IT_NURSING_HOME: "MedicalOrganization",
+	IT_FAMILY_COUNSELLING: "MedicalClinic",
+	IT_MENTAL_HEALTH: "MedicalClinic",
+	IT_ADDICTION: "MedicalClinic",
+	IT_OUT_OF_HOURS: "MedicalClinic",
+	IT_REHABILITATION: "MedicalClinic",
+	IT_HOSPICE: "MedicalOrganization",
 	DE_HOSPITAL: "Hospital",
 	DE_PSYCHIATRIC_HOSPITAL: "Hospital",
 	DE_CHILDRENS_HOSPITAL: "Hospital",

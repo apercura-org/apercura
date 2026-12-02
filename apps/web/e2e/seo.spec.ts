@@ -298,6 +298,25 @@ const PAGES: Expected[] = [
 		types: ["WebPage", "BreadcrumbList", "Hospital"],
 		lang: "it-IT",
 	},
+	// A regional list's places and listings (#331).
+	{
+		path: "/it/struttura/consultorio-esempio-n980004",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "MedicalClinic"],
+		lang: "it-IT",
+	},
+	{
+		path: "/it/struttura/residenza-esempio-torino-r679001",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "MedicalOrganization"],
+		lang: "it-IT",
+	},
+	{
+		path: "/it/consultori/torino/torino",
+		robots: "index, follow",
+		types: ["CollectionPage", "BreadcrumbList", "ItemList"],
+		lang: "it-IT",
+	},
 	// Germany, indexed in German under its own segment (`de` alone stays France in German, `/fr-de`).
 	{
 		path: "/de",

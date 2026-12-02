@@ -49,9 +49,24 @@ const PARTICLES: ReadonlySet<string> = new Set([
 
 /** Abbreviations kept in capitals (`IRCCS`, `ASST`, Roman numerals). */
 const ACRONYMS: ReadonlySet<string> = new Set([
+	"aied",
+	"anffas",
+	"anmic",
 	"ao",
 	"aou",
 	"aoup",
+	"apsp",
+	"cdc",
+	"cdi",
+	"lac",
+	"npi",
+	"raa",
+	"raf",
+	"rsa",
+	"rsao",
+	"serd",
+	"sert",
+	"uonpi",
 	"asl",
 	"asp",
 	"asst",
@@ -544,4 +559,58 @@ export function streetIt(raw: string): string | null {
 	const value = raw.replace(/\s+/g, " ").trim();
 	if (!value || value === "-") return null;
 	return titleCaseIt(value);
+}
+
+/**
+ * Abbreviations of the regional lists' names (Piemonte's and Trento's structures), written out:
+ * "CONS.FAM.PED." → "CONSULTORIO FAMILIARE PEDIATRICO", "AMB." → "AMBULATORIO", "DIP. PREV." →
+ * "DIPARTIMENTO PREVENZIONE", "C.D.R." → "CASA DI RIPOSO"; "SER.D.", "C.S.M.", "R.S.A." and
+ * "R.A.F." lose their dots.
+ */
+const REGIONAL_ABBREVIATIONS: readonly [RegExp, string][] = [
+	[/\bCONS\.\s*FAM\.\s*/giu, "CONSULTORIO FAMILIARE "],
+	[/\bCONS\.\s*/giu, "CONSULTORIO "],
+	[/\bFAM\.\s*/giu, "FAMILIARE "],
+	[/\bPED\.\s*/giu, "PEDIATRICO "],
+	[/\bPOLIAMBULAT\.\s*/giu, "POLIAMBULATORIO "],
+	[/\bAMB\.\s*/giu, "AMBULATORIO "],
+	[/\bDIP\.\s*/giu, "DIPARTIMENTO "],
+	[/\bPREV\.\s*/giu, "PREVENZIONE "],
+	[/(^|\s)M\.\s?I\.\s*/giu, "$1MATERNO INFANTILE "],
+	[/\bSER\.\s?D\b\.?/giu, "SERD"],
+	[/\bSER\.\s?T\b\.?/giu, "SERT"],
+	[/(^|\s)C\.\s?S\.\s?M\b\.?/giu, "$1CSM"],
+	[/(^|\s)N\.\s?P\.\s?I\b\.?/giu, "$1NPI"],
+	[/(^|\s)R\.\s?S\.\s?A\b\.?/giu, "$1RSA"],
+	[/(^|\s)R\.\s?A\.\s?F\b\.?/giu, "$1RAF"],
+	[/(^|\s)C\.\s?D\.\s?R\b\.?/giu, "$1CASA DI RIPOSO"],
+	[/\bRES\.\s*/giu, "RESIDENZA "],
+	[/\bRIAB\.\s*/giu, "RIABILITAZIONE "],
+	[/\bAPP\.TO\b\s*/giu, "APPARTAMENTO "],
+	[/\bC\.SO\s+/giu, "CORSO "],
+];
+
+/** A regional list's name with its abbreviations and the hospitals' written out. */
+export function expandRegionalName(raw: string): string {
+	let value = raw.replace(/\s+/g, " ").trim();
+	for (const [pattern, replacement] of REGIONAL_ABBREVIATIONS) {
+		value = value.replace(pattern, replacement);
+	}
+	return expandHospitalName(value);
+}
+
+/**
+ * A regional list's name of a structure as a page prints it ("CONS.FAM.PED. - CASTELLETTO T." →
+ * "Consultorio Familiare Pediatrico - Castelletto T."): the abbreviations written out, the
+ * hospitals' too, cased. With `owners` (a private facility: Calabria's labs and practices), a
+ * title and the person after it are left out as from a pharmacy's name ("Laboratorio Analisi
+ * Cliniche Dr. Rossi Mario s.r.l." → "Laboratorio Analisi Cliniche"); a public structure or a
+ * home named after a person ("Casa di Riposo Mons. Craveri") keeps the name.
+ */
+export function regionalNameIt(raw: string, owners: boolean): CleanName {
+	const clean = placeNameIt(expandRegionalName(raw), owners);
+	return {
+		name: titleCaseIt(clean.name.replace(/[\s,;:–-]+$/, "")),
+		stripped: clean.stripped,
+	};
 }

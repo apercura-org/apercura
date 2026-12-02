@@ -28,16 +28,16 @@ const KINDS: readonly (readonly [CareKind, RegExp])[] = [
 	["eye", /ophtalm|oftalm|augen|ocni|okulist|optic|optom|orthopt|ocular/],
 	["heart", /cardio|kardio|herz/],
 	["child", /pediat|kinderheil|kinderklin|kinderchir|detsky-lekar|otroski|puericul|neuvola/],
-	["mind", /psych|psiq|psih|psuh|mielenterv|psykisk|neuro|uzalez/],
+	["mind", /psych|psiq|psih|psuh|mielenterv|psykisk|neuro|uzalez|salute-mentale|^serd$/],
 	// Care homes before nurses: a "nursing home" is a place.
 	[
 		"facility",
-		/nursing-home|care-home|urgent-care|sykehjem|pflegeheim|case-di-cura|opieka|zaklady|hospi|hopit|krankenh|klinik|clinic|spital|szpital|sykehus|nosokom|ligonin|haigla|sairaal|slimnic|ospedal|sanator|policlin|reha|labor|diagnost/,
+		/nursing-home|care-home|urgent-care|sykehjem|pflegeheim|case-di-cura|^rsa$|poliambulator|consultori|riabilitazione|opieka|zaklady|hospi|hopit|krankenh|klinik|clinic|spital|szpital|sykehus|nosokom|ligonin|haigla|sairaal|slimnic|ospedal|sanator|policlin|reha|labor|diagnost/,
 	],
 	["nurse", /infirm|enfermer|pielegniar|nurs|domaci-pece|oendus|slauga|pflege/],
 	[
 		"doctor",
-		/medecin|medicina-general|allgemeinmed|prakticky|druzinski|gp-practices|seimos-medicina|perearsti|gimenes-arstu|legekontor|legespes|legevakt|przychodnie-poz|terveysasem|vardcentral|health-centres|centros-de-salud|consultas-medicas|aerzte|lekar|zdravnik|interni|innere/,
+		/medecin|medicina-general|guardia-medica|allgemeinmed|prakticky|druzinski|gp-practices|seimos-medicina|perearsti|gimenes-arstu|legekontor|legespes|legevakt|przychodnie-poz|terveysasem|vardcentral|health-centres|centros-de-salud|consultas-medicas|aerzte|lekar|zdravnik|interni|innere/,
 	],
 ];
 

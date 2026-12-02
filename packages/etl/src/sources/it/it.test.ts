@@ -491,7 +491,25 @@ describe("etl:it options", () => {
 				DATABASE_URL: "postgres://localhost/test",
 			}).registerCoordinates,
 		).toBe(true);
-		expect(parseItSources(undefined)).toEqual(["farmacie", "parafarmacie", "posti-letto"]);
+		expect(parseItSources(undefined)).toEqual([
+			"farmacie",
+			"parafarmacie",
+			"posti-letto",
+			"piemonte-strutture",
+			"piemonte-residenze",
+			"bolzano",
+			"trento",
+			"lombardia-ricoveri",
+			"toscana-farmacie",
+			"calabria",
+		]);
+		// A regional list's address can be given too (`ETL_IT_<ID>_URL`).
+		expect(
+			buildItOptions(parseArgs(["etl:it"]).flags, {
+				DATABASE_URL: "postgres://localhost/test",
+				ETL_IT_TOSCANA_FARMACIE_URL: "https://example.org/farmacie.csv",
+			}).urls["toscana-farmacie"],
+		).toBe("https://example.org/farmacie.csv");
 		expect(() => parseItSources("farmacie,ospedali")).toThrow(/Unknown Italian source/);
 		expect(todayInRome(new Date("2026-11-26T23:30:00Z"))).toBe("2026-11-27");
 	});

@@ -6,6 +6,7 @@ import {
 	gpCoverageNoteOf,
 	isMarketListingSlug,
 	italianAttribution,
+	italianCredits,
 	italianSourceDate,
 	latvianSourcesOf,
 	listingCoverageOf,
@@ -564,6 +565,36 @@ describe("Italy's pages", () => {
 		expect(italianSourceDate("it-posti-letto", status)).toBe("2025-07-29");
 		expect(italianSourceDate("it-farmacie", status)).toBe("2026-11-26");
 		expect(italianSourceDate("it-farmacie", null)).toBeNull();
+	});
+
+	it("credit a regional list a page is built from or completed by, each with its own date (#331)", () => {
+		// Tuscany's list gave a ministry's pharmacy its phone: both are credited, each dated by its
+		// own file, and ISTAT.
+		const credits = italianCredits([
+			{ source: "tipologia", code: "2" },
+			{ source: "fonte", code: "it-toscana-farmacie" },
+		]);
+		expect(credits).toEqual(["it-toscana-farmacie"]);
+		const sources = openDataSourcesOf("IT", [{ source: "it-farmacie", site: null }], "2026-12-02", {
+			sources: credits,
+			dates: { farmacie: "2026-12-01" },
+		});
+		expect(sources.map((source) => source.attribution)).toEqual([
+			"Fonte: Ministero della Salute, Farmacie, IODL 2.0, aggiornato al 1 dicembre 2026",
+			"Fonte: Regione Toscana, Farmacie, CC BY 4.0, aggiornato al 2 dicembre 2026",
+			"Fonte: Istat, Confini delle unità amministrative a fini statistici al 1° gennaio 2026, CC BY 4.0 (centroidi dei comuni calcolati da Apercura)",
+		]);
+		// A page of Trento's list is dated by its file (`Last-Modified`), years before the import.
+		expect(
+			openDataSourcesOf("IT", [{ source: "it-trento", site: null }], "2026-12-02", {
+				dates: { trento: "2021-04-12" },
+			})[0]?.attribution,
+		).toBe(
+			"Fonte: Azienda Provinciale per i Servizi Sanitari, Strutture sanitarie pubbliche e accreditate, CC BY 4.0, aggiornato al 12 aprile 2021",
+		);
+		expect(isMarketListingSlug("it-IT", "rsa")).toBe(true);
+		expect(isMarketListingSlug("it-IT", "consultori")).toBe(true);
+		expect(professionSlugOf("IT_NURSING_HOME")).toBe("rsa");
 	});
 });
 

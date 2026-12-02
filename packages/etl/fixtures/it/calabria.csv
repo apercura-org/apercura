@@ -1,0 +1,16 @@
+TIPOLOGIA_STRUTTURA;ASP;DENOMINAZIONE_STRUTTURA;INDIRIZZO_SEDE_OPERATIVA;CITTA';SOGGETTO_GESTORE;INDIRIZZO_SEDE_LEGALE;NUMERO_TELEFONO;PEC;PROVVEDIMENTO_DI_ACCREDITAMENTO
+RETE LAC;CS;Laboratorio Analisi Cliniche Dr. Fittizio Mario s.r.l.;Via Esempio, 1;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900001;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+RETE LAC;CS;Laboratorio Analisi Prova s.r.l.;Via Prova, 2;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900002;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+RETE LAC;CS;Laboratorio Analisi Campione;Via Campione, 3;Donnici, Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984.900003;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+STRUTTURA DI SPECIALISTICA AMBULATORIALE      ;CS;Poliambulatorio Esempio s.r.l.;Via Esempio, 4;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900004;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+STRUTTURA DI SPECIALISTICA AMBULATORIALE      ;CS;Centro Radiologico Prova S.a.s.;Via Prova, 5;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900005 - 3330000005;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+STRUTTURA DI SPECIALISTICA AMBULATORIALE      ;CS;Studio Medico Modello;Via Modello, 6;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;333 0000006;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+RESIDENZA SANITARIA ASSISTENZIALE PER ANZIANI  (R2);CS;Villa Esempio;Contrada Esempio;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900007;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+CASA PROTETTA PER ANZIANI (R3);CS;Casa Protetta Prova;Via Prova, 8;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900008;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+CASA PROTETTA PER ANZIANI (R3);CS;Villa Esempio;Contrada Esempio;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900007;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+HOSPICE  (R1);CS;Hospice Campione;Via Campione, 9;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900009;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+CENTRO DI RIABILITAZIONE ESTENSIVA EXTRAOSPEDALIERA;CS;Centro di Riabilitazione Modello;"Via Modello, 10
+Via Modello, 12";Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900010;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+Casa di Cura;CS;Casa di Cura Villa Esempio s.r.l.;Via dell'Esempio, 20;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900020;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+STRUTTURA RESIDENZIALE RIABILITATIVA PSICHIATRICA (SRP2);CS;Residenza Riservata;Via Riservata, 1;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900011;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020
+SERVIZI PRIVATI DI ASSISTENZA ALLE PERSONE DIPENDENTI DA SOSTANZE D'ABUSO;CS;Comunità Riservata;Via Riservata, 2;Cosenza;Fittizio Mario;Via Legale, 1 Cosenza;0984 900012;fittizio.mario@pec.example;DCA n. 1 del 01/01/2020

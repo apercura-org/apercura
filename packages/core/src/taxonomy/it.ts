@@ -7,7 +7,14 @@
  *   medicines (art. 5 of D.L. 223/2006, the "Parafarmacie" dataset);
  * - hospitals, public or assimilated (hospital trusts, directly run hospitals, IRCCS,
  *   university hospitals, classified hospitals), and the accredited private clinics (case di
- *   cura), from the ministry's yearly hospital bed counts per facility.
+ *   cura), from the ministry's yearly hospital bed counts per facility;
+ * - and, where a region or an autonomous province publishes them as open data (#331), the
+ *   places of its health service the ministry does not list: outpatient clinics and Case della
+ *   Comunità, medical laboratories, nursing homes and rest homes (RSA, case di riposo), family
+ *   counselling centres (consultori), mental health centres, addiction services (SerD), the
+ *   out-of-hours doctor service (guardia medica), rehabilitation centres and hospices. Only
+ *   Piemonte, Bolzano, Trento and Calabria publish such lists: the other regions' places of
+ *   these kinds are not listed yet.
  *
  * An Italian page is a place, never a person: the lists name no health worker, and the
  * regional lists of family doctors are not imported. A pharmacy's type (ordinary, branch,
@@ -27,6 +34,30 @@ export const IT_PARAPHARMACY = "IT_PARAPHARMACY";
 export const IT_HOSPITAL = "IT_HOSPITAL";
 /** Accredited private clinics (case di cura private accreditate). */
 export const IT_CLINIC = "IT_CLINIC";
+/**
+ * Outpatient clinics (ambulatori, poliambulatori, Case della Comunità and della Salute, a
+ * health district's premises, specialist and dialysis outpatient centres).
+ */
+export const IT_OUTPATIENT = "IT_OUTPATIENT";
+/** Medical laboratories and blood-sampling points (laboratori di analisi, punti prelievo). */
+export const IT_LAB = "IT_LAB";
+/**
+ * Nursing homes and rest homes for the elderly: residenze sanitarie assistenziali (RSA, RAF),
+ * residenze assistenziali, case di riposo and case protette.
+ */
+export const IT_NURSING_HOME = "IT_NURSING_HOME";
+/** Family counselling centres (consultori familiari, pediatric and maternal-child ones included). */
+export const IT_FAMILY_COUNSELLING = "IT_FAMILY_COUNSELLING";
+/** Mental health centres (CSM) and the day centres of mental health and child neuropsychiatry. */
+export const IT_MENTAL_HEALTH = "IT_MENTAL_HEALTH";
+/** Addiction services (SerD, SerT), public or accredited. */
+export const IT_ADDICTION = "IT_ADDICTION";
+/** The out-of-hours doctor service (guardia medica, continuità assistenziale). */
+export const IT_OUT_OF_HOURS = "IT_OUT_OF_HOURS";
+/** Rehabilitation centres outside hospitals (centri di riabilitazione, ex art. 26). */
+export const IT_REHABILITATION = "IT_REHABILITATION";
+/** Hospices (palliative care for the terminally ill). */
+export const IT_HOSPICE = "IT_HOSPICE";
 
 /** Profession codes of the Italian lists (kinds of place) and their URL slugs. */
 export const IT_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: boolean }>> = {
@@ -34,6 +65,15 @@ export const IT_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: bo
 	[IT_PARAPHARMACY]: { slug: "parafarmacie", enabled: true },
 	[IT_HOSPITAL]: { slug: "ospedali", enabled: true },
 	[IT_CLINIC]: { slug: "case-di-cura", enabled: true },
+	[IT_OUTPATIENT]: { slug: "poliambulatori", enabled: true },
+	[IT_LAB]: { slug: "laboratori-analisi", enabled: true },
+	[IT_NURSING_HOME]: { slug: "rsa", enabled: true },
+	[IT_FAMILY_COUNSELLING]: { slug: "consultori", enabled: true },
+	[IT_MENTAL_HEALTH]: { slug: "salute-mentale", enabled: true },
+	[IT_ADDICTION]: { slug: "serd", enabled: true },
+	[IT_OUT_OF_HOURS]: { slug: "guardia-medica", enabled: true },
+	[IT_REHABILITATION]: { slug: "centri-riabilitazione", enabled: true },
+	[IT_HOSPICE]: { slug: "hospice", enabled: true },
 };
 
 export const IT_DEFAULT_PROFESSIONS = [
@@ -41,6 +81,15 @@ export const IT_DEFAULT_PROFESSIONS = [
 	IT_PARAPHARMACY,
 	IT_HOSPITAL,
 	IT_CLINIC,
+	IT_OUTPATIENT,
+	IT_LAB,
+	IT_NURSING_HOME,
+	IT_FAMILY_COUNSELLING,
+	IT_MENTAL_HEALTH,
+	IT_ADDICTION,
+	IT_OUT_OF_HOURS,
+	IT_REHABILITATION,
+	IT_HOSPICE,
 ] as const;
 
 /**

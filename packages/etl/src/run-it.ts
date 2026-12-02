@@ -2,7 +2,11 @@
  * `etl:it`: weekly import of Italy's pharmacies, parapharmacies, hospitals and accredited
  * private clinics into the shared directory, `country = 'IT'`, from the open data of the
  * Ministry of Health (Italian Open Data Licence 2.0, citing the source): the daily lists of
- * pharmacies and parapharmacies and the latest yearly hospital bed counts.
+ * pharmacies and parapharmacies and the latest yearly hospital bed counts; and from the regional
+ * lists (#331, CC BY 4.0 or CC0): Piemonte's, Bolzano's, Trento's and Calabria's outpatient
+ * clinics, nursing homes, consultori and other places, and the phones and points Lombardy,
+ * Tuscany, Bolzano, Trento and Calabria give the ministry's places on a strict match
+ * (`sources/it/enrich.ts`).
  *
  * resolve each list's current file on the portal -> download (checksummed, retried) -> guards
  * per list (quarantine, line and place floors, place and size changes) -> places (once: ISTAT's
@@ -54,10 +58,17 @@ import {
 import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
-import { parseItSource } from "./sources/it/ministry";
+import { enrichItPlaces } from "./sources/it/enrich";
 import { fetchItPlaceSources, importItPlaces, readItPlaceSources } from "./sources/it/places";
 import { resolveItSourceUrl } from "./sources/it/portal";
-import { IT_SOURCES, type ItSourceId, type ParseResult } from "./sources/it/types";
+import { parseItList } from "./sources/it/regional";
+import {
+	IT_REGIONAL_SOURCE_IDS,
+	IT_SOURCES,
+	type ItSourceId,
+	isItMinistrySource,
+	type ParseResult,
+} from "./sources/it/types";
 import { SuppressedLines, type SuppressedLinesSummary } from "./suppressions";
 
 /** A size floor and ceiling of a list: outside them the file is broken, not unusual. */
@@ -179,7 +190,12 @@ async function runLocked(
 							)
 						: await downloadFile({
 								key: source,
-								url: options.urls[source] ?? (await resolveItSourceUrl(source, options.portalUrl)),
+								url:
+									options.urls[source] ??
+									IT_SOURCES[source].url ??
+									(isItMinistrySource(source)
+										? await resolveItSourceUrl(source, options.portalUrl)
+										: ""),
 								path: join(workDir ?? tmpdir(), IT_SOURCES[source].file),
 								text: false,
 							});
@@ -245,7 +261,7 @@ async function runLocked(
 				const source = file.key as ItSourceId;
 				let result: ParseResult & { year?: number | null };
 				try {
-					result = parseItSource(source, await readFile(file.path), {
+					result = parseItList(source, await readFile(file.path), {
 						asOf: options.asOf,
 						registerCoordinates: options.registerCoordinates,
 					});
@@ -254,24 +270,25 @@ async function runLocked(
 					log(`${source}: left out of this run (${sourceErrors[source]})`);
 					continue;
 				}
-				// Counted as the list holds them: a suppression never looks like a shrinking list.
-				const rowCount = result.rows.length;
+				// Counted as the list holds them: a suppression never looks like a shrinking list. A
+				// regional list that only completes the ministry's places counts its lines about them.
+				const rowCount = result.rows.length + result.enrichments.length;
 				// GDPR objections: the rows of a suppressed place are dropped here, before anything is
 				// staged, and so are quarantined samples that name one (#116).
-				const suppressed = await SuppressedLines.load(sql, {
-					country: "IT",
-					idScheme: IT_SOURCES[source].idScheme,
-				});
-				result = {
-					...result,
-					rows: result.rows.filter(
-						(row) => !suppressed.skip(source, [row.nationalId], 0, 1, row.professionCode),
-					),
-					quarantined: result.quarantined.filter(
-						(line) => !suppressed.skip(source, line.sample.split("|"), -1, -1),
-					),
-				};
-				suppressedLines[source] = suppressed.summary().IT ?? null;
+				const idScheme = IT_SOURCES[source].idScheme;
+				if (idScheme) {
+					const suppressed = await SuppressedLines.load(sql, { country: "IT", idScheme });
+					result = {
+						...result,
+						rows: result.rows.filter(
+							(row) => !suppressed.skip(source, [row.nationalId], 0, 1, row.professionCode),
+						),
+						quarantined: result.quarantined.filter(
+							(line) => !suppressed.skip(source, line.sample.split("|"), -1, -1),
+						),
+					};
+					suppressedLines[source] = suppressed.summary().IT ?? null;
+				}
 				const current: SourceStats = {
 					lines: result.lines,
 					rows: rowCount,
@@ -297,7 +314,7 @@ async function runLocked(
 				}
 				results.push(result);
 				log(
-					`${source}: ${result.lines} lines, ${rowCount} places, ${current.quarantined} quarantined, ${result.counters.namesShortened} names shortened`,
+					`${source}: ${result.lines} lines, ${result.rows.length} places, ${result.enrichments.length} lines about the ministry's, ${current.quarantined} quarantined, ${result.counters.namesShortened} names shortened, ${result.counters.withPhone} phones`,
 				);
 			}
 		});
@@ -318,8 +335,21 @@ async function runLocked(
 			return await finish(fileVerdict.approvable ? "blocked" : "failed", "list guards failed");
 		}
 
+		// The regional lines about the ministry's places: their phones and points, on a strict
+		// match. A regional list left out of the run leaves the phones it gave where they are.
+		const leftOut = IT_REGIONAL_SOURCE_IDS.filter(
+			(source) => options.sources.includes(source) && sourceErrors[source] !== undefined,
+		);
+		const enrichment = enrichItPlaces(results, leftOut);
+		stats.enrichment = enrichment;
+		for (const [source, counts] of Object.entries(enrichment)) {
+			log(
+				`${source}: ${counts.lines} lines about the ministry's places, ${counts.byCode} matched by code, ${counts.byNameAndAddress} by name and address, ${counts.unmatched} unmatched, ${counts.ambiguous} ambiguous; ${counts.phones} phones and ${counts.points} points given`,
+			);
+		}
+
 		const loaded = results.map((result) => result.source);
-		const siteSources = loaded.map((source) => IT_SOURCES[source].siteSource);
+		const siteSources = loaded.flatMap((source) => IT_SOURCES[source].siteSource ?? []);
 		const batch = buildItBatch(results);
 		stats.batch = {
 			places: batch.people.length,
@@ -384,6 +414,7 @@ async function runLocked(
 					(SELECT count(*) FROM directory.sites WHERE source LIKE 'it-%' AND removed_at IS NULL AND geo_source = 'centroid')::integer AS centroid,
 					(SELECT count(*) FROM directory.sites WHERE source LIKE 'it-%' AND removed_at IS NULL AND geo_source = 'source')::integer AS "registerPoint",
 					(SELECT count(*) FROM directory.sites WHERE source LIKE 'it-%' AND removed_at IS NULL AND location IS NULL)::integer AS unlocated,
+					(SELECT count(*) FROM directory.sites WHERE source LIKE 'it-%' AND removed_at IS NULL AND phone IS NOT NULL)::integer AS "withPhone",
 					(SELECT count(*) FROM directory.landing_pages WHERE country = 'IT')::integer AS "listingPages",
 					(SELECT count(*) FROM directory.landing_pages WHERE country = 'IT' AND indexable)::integer AS listings,
 					(SELECT count(*) FROM directory.invalidation_outbox)::integer AS outbox

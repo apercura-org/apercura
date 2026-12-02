@@ -1,7 +1,7 @@
 {
 	"Metadata": {
-		"description": "L’elenco aperto delle farmacie, parafarmacie, ospedali e case di cura d’Italia, dai dati aperti del Ministero della Salute.",
-		"proDescription": "Una pagina oggettiva per ogni farmacia, parafarmacia, ospedale e casa di cura accreditata nei dati aperti del Ministero della Salute. La rivendichi gratis.",
+		"description": "L’elenco aperto delle farmacie, degli ospedali e degli altri luoghi di cura d’Italia, dai dati aperti del Ministero della Salute e delle regioni.",
+		"proDescription": "Una pagina oggettiva per ogni farmacia, parafarmacia, ospedale e struttura sanitaria dei dati aperti del Ministero della Salute e delle regioni. La rivendichi gratis.",
 		"homeTitle": "Apercura · Farmacie, parafarmacie e ospedali d’Italia"
 	},
 	"Site": {
@@ -32,26 +32,26 @@
 		"startTitle": "Che cosa cerca?",
 		"startBody": "Scriva il nome di una struttura, o farmacia, parafarmacia, ospedale o casa di cura, in «Chi?», e un comune o una provincia in «Dove?». Può anche consultare l’elenco per regione e provincia.",
 		"unknownPlaceBody": "Controlli l’ortografia o scriva un comune vicino.",
-		"unlistedBody": "In Italia l’elenco comprende per ora le farmacie (con le succursali e i dispensari), le parafarmacie, gli ospedali e le case di cura private accreditate, secondo i dati del Ministero della Salute. Medici, dentisti e altri professionisti non sono elencati. Cerchi il nome di una struttura o consulti l’elenco.",
+		"unlistedBody": "In Italia l’elenco comprende le farmacie (con le succursali e i dispensari), le parafarmacie, gli ospedali e le case di cura private accreditate, secondo i dati del Ministero della Salute, e in Piemonte, nelle province di Bolzano e di Trento e in Calabria anche ambulatori, laboratori, RSA, consultori e altre strutture. Medici, dentisti e altri professionisti non sono elencati. Cerchi il nome di una struttura o consulti l’elenco.",
 		"departmentPlace": "Provincia",
 		"regionPlace": "Regione",
 		"bookingNotOpen": "Apercura non offre la prenotazione online in Italia: contatti la struttura.",
 		"outsidePlace": "Fuori da {where}",
-		"rppsBody": "Questo codice non è valido o la struttura non ha una pagina pubblica: l’elenco comprende solo farmacie, parafarmacie, ospedali e case di cura accreditate. Il titolare di una struttura può comunque trovare e rivendicare la sua pagina.",
+		"rppsBody": "Questo codice non è valido o la struttura non ha una pagina pubblica: l’elenco comprende solo strutture (farmacie, parafarmacie, ospedali, case di cura accreditate e, in alcune regioni, altre strutture sanitarie). Il titolare di una struttura può comunque trovare e rivendicare la sua pagina.",
 		"distance": "A circa {km} km (centro del comune)"
 	},
 	"HomePage": {
 		"title": "Trovi una farmacia, una parafarmacia, un ospedale o una casa di cura in Italia",
-		"hook": "Ogni farmacia, parafarmacia, ospedale e casa di cura accreditata dei dati aperti del Ministero della Salute ha già la sua pagina.",
+		"hook": "Ogni farmacia, parafarmacia, ospedale e casa di cura accreditata dei dati aperti del Ministero della Salute ha già la sua pagina, e in alcune regioni anche ambulatori, RSA e consultori.",
 		"pillars": {
 			"free": {
 				"description": "Gratuito per le strutture sanitarie e per i pazienti, senza abbonamento né commissioni."
 			}
 		},
 		"registry": {
-			"heading": "Costruito sui dati aperti del Ministero della Salute",
-			"intro": "Ogni pagina parte dagli elenchi delle farmacie e delle parafarmacie, aggiornati ogni giorno, e dai posti letto delle strutture ospedaliere, che il Ministero della Salute pubblica in open data. Sono elencate strutture, mai singoli professionisti. Nessuno paga per comparire e nessuno è escluso.",
-			"sourceName": "Ministero della Salute, dati aperti"
+			"heading": "Costruito sui dati aperti del Ministero della Salute e delle regioni",
+			"intro": "Ogni pagina parte dagli elenchi delle farmacie e delle parafarmacie, aggiornati ogni giorno, e dai posti letto delle strutture ospedaliere, che il Ministero della Salute pubblica in open data, e dagli elenchi aperti di Piemonte, Bolzano, Trento, Lombardia, Toscana e Calabria. Sono elencate strutture, mai singoli professionisti. Nessuno paga per comparire e nessuno è escluso.",
+			"sourceName": "Ministero della Salute e regioni, dati aperti"
 		},
 		"pro": {
 			"heading": "Gestisce una farmacia, una parafarmacia o una struttura ospedaliera?",
@@ -70,7 +70,7 @@
 		"rpps": "Codice ministeriale",
 		"specimen": "Esempio, non è una struttura reale",
 		"statusNote": {
-			"unclaimed": "Creata a partire dai dati aperti del Ministero della Salute. La struttura non ha ancora completato questa pagina.",
+			"unclaimed": "Creata a partire dai dati aperti del Ministero della Salute e delle regioni. La struttura non ha ancora completato questa pagina.",
 			"verified": "Completata dalla struttura, la cui rivendicazione è stata verificata."
 		},
 		"fields": {
@@ -90,8 +90,8 @@
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
 		"metaTitlePlace": "{name}, {occupation} a {place} · Apercura",
-		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {indirizzo, telefono e tariffe} other {indirizzo e tariffe}}} other {indirizzo e tipo di struttura}}, secondo i dati aperti del Ministero della Salute.",
-		"metaDescriptionPlace": "{name}, {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzo, telefono e tariffe} other {indirizzo e tariffe}}} other {indirizzo e tipo di struttura}}, secondo i dati aperti del Ministero della Salute.",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {indirizzo, telefono e tariffe} other {indirizzo e tariffe}}} other {{phone, select, yes {indirizzo, telefono e tipo di struttura} other {indirizzo e tipo di struttura}}}}, secondo i dati aperti pubblici.",
+		"metaDescriptionPlace": "{name}, {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzo, telefono e tariffe} other {indirizzo e tariffe}}} other {{phone, select, yes {indirizzo, telefono e tipo di struttura} other {indirizzo e tipo di struttura}}}}, secondo i dati aperti pubblici.",
 		"unknownProfession": "Struttura sanitaria",
 		"professionHeading": "Struttura",
 		"fieldsOfCare": "Aree di ricovero",
@@ -99,7 +99,7 @@
 		"asideLabel": "Su questa pagina",
 		"action": {
 			"callNotYetOpen": "Apercura non offre la prenotazione online in Italia. Per informazioni, contatti la struttura.",
-			"noPhone": "I dati del Ministero della Salute non riportano un numero di telefono per questa struttura."
+			"noPhone": "Gli elenchi pubblici non riportano un numero di telefono per questa struttura."
 		},
 		"claim": {
 			"heading": "È la sua struttura?",
@@ -113,22 +113,22 @@
 	"Listing": {
 		"count": "{count, plural, one {# struttura} many {# di strutture} other {# strutture}}",
 		"metaTitle": "{count, plural, one {{listing} a {place}: # struttura · Apercura} many {{listing} a {place}: # di strutture · Apercura} other {{listing} a {place}: # strutture · Apercura}}",
-		"metaDescription": "{count, plural, one {# struttura registrata come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} many {# di strutture registrate come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} other {# strutture registrate come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.}}",
-		"lead": "{count, plural, one {I dati del Ministero della Salute contano # struttura di questo tipo a {place}.} many {I dati del Ministero della Salute contano # di strutture di questo tipo a {place}.} other {I dati del Ministero della Salute contano # strutture di questo tipo a {place}.}}",
+		"metaDescription": "{count, plural, one {# struttura registrata come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.} many {# di strutture registrate come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.} other {# strutture registrate come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.}}",
+		"lead": "{count, plural, one {I dati aperti pubblici contano # struttura di questo tipo a {place}.} many {I dati aperti pubblici contano # di strutture di questo tipo a {place}.} other {I dati aperti pubblici contano # strutture di questo tipo a {place}.}}",
 		"practitionersHeading": "{count, plural, one {La struttura} many {Le # di strutture} other {Le # strutture}}",
 		"columns": {
 			"practitioner": "Struttura"
 		},
 		"facts": {
-			"sources": "Ministero della Salute e Istat"
+			"sources": "Ministero della Salute, regioni e Istat"
 		},
 		"communesHeading": "{listing}: comuni di {place}",
 		"nearbyHeading": "{listing}: comuni vicini",
 		"authoritiesHeading": "{listing}: province di {place}",
 		"hubMetaTitle": "{count, plural, one {{listing} in Italia: # struttura · Apercura} many {{listing} in Italia: # di strutture · Apercura} other {{listing} in Italia: # strutture · Apercura}}",
-		"hubMetaDescription": "{count, plural, one {# struttura registrata come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} many {# di strutture registrate come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.} other {# strutture registrate come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {indirizzi e tipi di struttura}}, secondo i dati aperti del Ministero della Salute.}}",
+		"hubMetaDescription": "{count, plural, one {# struttura registrata come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.} many {# di strutture registrate come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.} other {# strutture registrate come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.}}",
 		"hubTitle": "{listing} in Italia",
-		"hubLead": "{count, plural, one {I dati del Ministero della Salute contano # struttura di questo tipo in Italia.} many {I dati del Ministero della Salute contano # di strutture di questo tipo in Italia.} other {I dati del Ministero della Salute contano # strutture di questo tipo in Italia.}}",
+		"hubLead": "{count, plural, one {I dati aperti pubblici contano # struttura di questo tipo in Italia.} many {I dati aperti pubblici contano # di strutture di questo tipo in Italia.} other {I dati aperti pubblici contano # strutture di questo tipo in Italia.}}",
 		"departmentsHeading": "{listing} per regione",
 		"departmentsIntro": "Scelga una regione o una provincia per vederne i comuni e le strutture.",
 		"metaDescriptionPage": "{count, plural, one {Pagina {page} di {pages}: # struttura registrata come {occupation} a {place}.} many {Pagina {page} di {pages}: # di strutture registrate come {occupation} a {place}.} other {Pagina {page} di {pages}: # strutture registrate come {occupation} a {place}.}}",
@@ -138,12 +138,12 @@
 	},
 	"Directory": {
 		"metaTitle": "Elenco delle strutture sanitarie per luogo · Apercura",
-		"metaDescription": "Le regioni e le province d’Italia con le loro farmacie, parafarmacie, ospedali e case di cura, secondo i dati aperti del Ministero della Salute.",
+		"metaDescription": "Le regioni e le province d’Italia con le loro farmacie, parafarmacie, ospedali e altre strutture sanitarie, secondo i dati aperti pubblici.",
 		"lead": "{count, plural, one {# struttura, per regione e provincia.} many {# di strutture, per regione e provincia.} other {# strutture, per regione e provincia.}}",
 		"otherRegion": "Altri luoghi",
-		"emptyBody": "I dati del Ministero della Salute non sono ancora stati importati su questo server. Torni dopo la prossima importazione.",
+		"emptyBody": "I dati aperti italiani non sono ancora stati importati su questo server. Torni dopo la prossima importazione.",
 		"placeMetaTitle": "Farmacie, parafarmacie e ospedali a {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# struttura sanitaria a {place}, per tipo, secondo i dati aperti del Ministero della Salute.} many {# di strutture sanitarie a {place}, per tipo, secondo i dati aperti del Ministero della Salute.} other {# strutture sanitarie a {place}, per tipo, secondo i dati aperti del Ministero della Salute.}}",
+		"placeMetaDescription": "{count, plural, one {# struttura sanitaria a {place}, per tipo, secondo i dati aperti pubblici.} many {# di strutture sanitarie a {place}, per tipo, secondo i dati aperti pubblici.} other {# strutture sanitarie a {place}, per tipo, secondo i dati aperti pubblici.}}",
 		"placeTitle": "Strutture sanitarie a {place}",
 		"placeLead": "{count, plural, one {# struttura a {place}.} many {# di strutture a {place}.} other {# strutture a {place}.}}",
 		"specialtiesHeading": "Per tipo di struttura",
@@ -154,7 +154,7 @@
 	"OgImage": {
 		"runningHead": "Elenco aperto delle strutture sanitarie",
 		"titles": {
-			"annuaire": "Farmacie, parafarmacie, ospedali e case di cura, per tipo e per luogo."
+			"annuaire": "Farmacie, ospedali e altre strutture sanitarie, per tipo e per luogo."
 		},
 		"practitioner": {
 			"folio": "Codice {rpps}"
@@ -205,7 +205,7 @@
 			"notFound": "Nessuna pagina ha questo codice."
 		},
 		"report": {
-			"doneBody": "La verifichiamo. I dati del Ministero della Salute si correggono alla fonte, presso la regione o l’azienda sanitaria che li comunica; la avvisiamo se ci ha lasciato un indirizzo."
+			"doneBody": "La verifichiamo. I dati si correggono alla fonte, presso la regione o l’azienda sanitaria che li comunica al Ministero o li pubblica; la avvisiamo se ci ha lasciato un indirizzo."
 		},
 		"removal": {
 			"doneBody": "Non è più mostrata, indicizzata né elencata. Verifichiamo la richiesta e le rispondiamo via e-mail entro un mese al massimo. Se viene confermata, la pagina è eliminata definitivamente e non ricompare con gli aggiornamenti dei dati del Ministero.",
@@ -248,14 +248,14 @@
 	"Onboarding": {
 		"steps": {
 			"check": {
-				"lead": "La sua pagina parte dai dati aperti del Ministero della Salute. Verifichi il nome della struttura, il suo tipo e il suo indirizzo.",
+				"lead": "La sua pagina parte dai dati aperti del Ministero della Salute o della sua regione. Verifichi il nome della struttura, il suo tipo e il suo indirizzo.",
 				"registryNote": "Qualcosa non va? La correzione duratura si fa presso la regione o l’azienda sanitaria che comunica i dati al Ministero; la pagina si aggiorna alla successiva importazione. Può nascondere un indirizzo o aggiungerne uno nell’editor della pagina."
 			}
 		}
 	},
 	"ProPage": {
 		"title": "La pagina della sua struttura esiste già.",
-		"lead": "Apercura pubblica una pagina oggettiva per ogni farmacia, parafarmacia, ospedale e casa di cura accreditata d’Italia, dai dati aperti del Ministero della Salute. Trovi quella della sua struttura, la rivendichi gratuitamente e la completi.",
+		"lead": "Apercura pubblica una pagina oggettiva per ogni farmacia, parafarmacia, ospedale e casa di cura accreditata d’Italia, dai dati aperti del Ministero della Salute, e per gli altri luoghi di cura che alcune regioni pubblicano. Trovi quella della sua struttura, la rivendichi gratuitamente e la completi.",
 		"search": {
 			"label": "Trovare la pagina della sua struttura",
 			"field": "Nome della struttura",
@@ -278,7 +278,7 @@
 		},
 		"sampleNote": "Esempio fittizio: questa struttura non esiste.",
 		"facts": "Le pagine riportano solo informazioni oggettive. Niente valutazioni, niente pubblicità, nessuna classifica a pagamento: ogni struttura figura allo stesso modo.",
-		"benefitsIntro": "Questa pagina è stata creata dai dati aperti del Ministero della Salute. La rivendichi per verificarla e completarla:",
+		"benefitsIntro": "Questa pagina è stata creata dai dati aperti del Ministero della Salute o della regione. La rivendichi per verificarla e completarla:",
 		"benefits": [
 			"gratis, senza abbonamento né impegno;",
 			"la sua foto, gli orari e le lingue parlate;",

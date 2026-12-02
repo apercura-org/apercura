@@ -4,7 +4,7 @@ import { CATALOG_LANGUAGES } from "~/i18n/locales";
 import type { Locale } from "~/i18n/routing";
 import {
 	ES_POINT_SOURCE_IDS,
-	italianSourceDate,
+	italianCredits,
 	openDataSourcesOf,
 	pageRegistryIds,
 	spanishSourceDate,
@@ -35,6 +35,8 @@ export async function pageSourcesOf(page: PractitionerPage, locale: Locale) {
 	const slovenianDates = country === "SI" ? ((await getImportStatus("si"))?.files ?? {}) : {};
 	// Croatia's credit line names the date of each HZZO list the last import read.
 	const croatianDates = country === "HR" ? ((await getImportStatus("hr"))?.files ?? {}) : {};
+	// Italy's, the date of each list's file: the ministry's and the regions' (#331).
+	const italianStatus = country === "IT" ? await getImportStatus("it") : null;
 	const spanishStatus = country === "ES" ? await getImportStatus("es") : null;
 	// Spain's point lists are dated by their own data, CartoCiudad by the lookups.
 	const spanishDates: Record<string, string> = {};
@@ -46,7 +48,7 @@ export async function pageSourcesOf(page: PractitionerPage, locale: Locale) {
 		country === "ES"
 			? (spanishStatus?.importedAt ?? page.updatedAt)
 			: country === "IT"
-				? italianSourceDate(payload.activities[0]?.source, await getImportStatus("it"))
+				? (italianStatus?.importedAt ?? null)
 				: country === "CH"
 					? ((await getImportStatus("ch"))?.importedAt ?? page.updatedAt)
 					: country === "PL"
@@ -57,12 +59,21 @@ export async function pageSourcesOf(page: PractitionerPage, locale: Locale) {
 			? swissFacilityFacts(payload.qualifications, language).sources
 			: country === "ES"
 				? page.pointSources
-				: [];
+				: country === "IT"
+					? italianCredits(payload.qualifications)
+					: [];
 	const sources = openDataSourcesOf(country, payload.activities, sourceDate, {
 		language,
 		sources: credited,
 		producedAt: polishStatus?.files.rpwdl ?? null,
-		dates: country === "HR" ? croatianDates : country === "ES" ? spanishDates : slovenianDates,
+		dates:
+			country === "HR"
+				? croatianDates
+				: country === "ES"
+					? spanishDates
+					: country === "IT"
+						? (italianStatus?.files ?? {})
+						: slovenianDates,
 	});
 	const sourceDates = sourceDatesLine(
 		await getTranslations({ locale, namespace: "Institutional" }),
