@@ -615,6 +615,20 @@ directory tables are not visible to `apercura_etl` until a migration grants
 them explicitly (there are no default privileges for that role on purpose).
 The grants use the `MAINTAIN` privilege, so PostgreSQL 17 or later is required.
 
+`apercura_etl` may not write a practitioner's `slug`, `claim_status`,
+`owner_org_id` or `next_free_at` (what practitioners own). Spain's and Italy's
+pages take the slug of a new name (#291) through `directory.follow_renamed_slugs`
+(migration 0053, `SECURITY DEFINER`), which moves a Spanish or Italian page
+only, and only to a slug that ends with the same key. Production runs every
+import as this role, so a statement that writes a column the role lacks fails
+the whole run ("permission denied for table practitioners": every Spanish and
+Italian import from 1 December 2026 until #343), whatever the rows: PostgreSQL
+checks the columns of an `ON CONFLICT DO UPDATE SET` when it plans it. The
+integration tests import as the superuser; the ES and IT tests run their rename
+as `apercura_etl` (the `role` startup parameter in the URL,
+`?role=apercura_etl`, which postgres.js passes on), and so should a test of any
+import that writes a new column.
+
 ## Scheduled task (Clever Cloud)
 
 The import runs inside the HDS perimeter, so database credentials never leave
@@ -1971,6 +1985,9 @@ Alcala, 10`, `S.L.`, `Dra.`); no accent is added.
   (`stats.sources.regcess-e.counters.pharmaciesNamedByAddress`).
 - A renamed centre takes the slug of its new name. Its URL still ends with the
   same `CCN`, so the old address resolves and redirects (308) to the new one.
+  The import's role may not write slugs: it asks
+  `directory.follow_renamed_slugs` (migration 0053, see
+  [Database roles](#database-roles)).
 - Types imported (`ES_CENTRE_TYPES` in `packages/core/src/taxonomy/es.ts`): C11
   to C14 hospitals, C231 health centres and C232 local surgeries (one listing,
   `centros-de-salud`), C21 doctors' practices and C22 other health professionals'
@@ -2114,8 +2131,9 @@ The scheduler runs `etl:es $ETL_ES_SCHEDULE_ARGS` every Monday at 08:30 UTC,
 after Czechia's import (`docker/crontab`; one advisory lock for every import).
 Madrid's lists change every week, so a weekly run no longer skips: it runs in
 about two minutes and asks CartoCiudad only for new or changed addresses. The
-first run with points (release task `329-es-points`) holds the imports' lock for
-about three hours while it asks for some 64,000 addresses: a Monday import that
+first run with points (release task `329-es-points`, failed like every Spanish
+import from 1 December 2026 until #343, then `343-es-reimport`) holds the
+imports' lock for about three hours while it asks for some 64,000 addresses: a Monday import that
 starts meanwhile exits as for any other import running. Alert on exit codes 1, 2
 and 3 and on the import age: the extracts are monthly, and the age of the last
 `succeeded` run can reach five weeks when nothing changes; alert above 40 days.
@@ -2346,7 +2364,10 @@ and credits), none unpublished; 30,942 of 31,185 sites placed in their
 municipality (99.22%); 1,248 sites with a phone (4.0% of Italy's pages, so
 Italy's texts still promise no call: [public-site.md](./public-site.md)).
 Release task `331-it-reimport` re-imports Italy once on deploy, without
-approval: every breaker stays under its threshold.
+approval: every breaker stays under its threshold. It failed like every Italian
+import from 1 December 2026 until #343, so `343-it-reimport` runs it again: over
+the import production made on 30 November, 2,199 new pages and 1,370 of 28,986
+pages changed (4.73%: #291's names and #331's lists), none unpublished.
 
 ### Identifiers
 
@@ -2422,6 +2443,9 @@ never used as a key (nor read: below).
   `stats.sources.posti-letto.counters.namesCut` counts them.
 - A renamed place takes the slug of its new name. Its URL still ends with the
   same key, so the old address resolves and redirects (308) to the new one.
+  The import's role may not write slugs: it asks
+  `directory.follow_renamed_slugs` (migration 0053, see
+  [Database roles](#database-roles)).
 - **Closed shops.** A shop's closing is its line's `data_fine_validita`, which
   the run reads (above); the lists carry no other status. On 1 December 2026,
   7,161 parapharmacies were open in the ministry's file, against 4,107 in the

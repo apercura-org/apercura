@@ -372,6 +372,13 @@
       "when": 1797541750000,
       "tag": "0052_fr_finess_establishments",
       "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1797628150000,
+      "tag": "0053_place_slugs_follow_names",
+      "breakpoints": true
     }
   ]
 }
