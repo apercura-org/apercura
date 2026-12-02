@@ -131,7 +131,7 @@ async function runLocked(
 	if (!run) throw new Error("Could not create the etl_runs row");
 	const runId = run.id;
 	log(
-		`Run ${runId}: Italy, Ministero della Salute (${options.sources.join(", ")})${options.dryRun ? " (dry run)" : ""}`,
+		`Run ${runId}: Italy, Ministero della Salute and regions (${options.sources.join(", ")})${options.dryRun ? " (dry run)" : ""}`,
 	);
 
 	const timer = new StepTimer(log);
@@ -340,7 +340,7 @@ async function runLocked(
 		const leftOut = IT_REGIONAL_SOURCE_IDS.filter(
 			(source) => options.sources.includes(source) && sourceErrors[source] !== undefined,
 		);
-		const enrichment = enrichItPlaces(results, leftOut);
+		const enrichment = enrichItPlaces(results, leftOut, await phonedItPlaces(sql, leftOut));
 		stats.enrichment = enrichment;
 		for (const [source, counts] of Object.entries(enrichment)) {
 			log(
@@ -474,6 +474,23 @@ async function runLocked(
 		await finish("failed", message).catch(() => {});
 		throw error;
 	}
+}
+
+/**
+ * The ministry's places whose site has a phone today (`farmacie:9000016`), read only when a
+ * regional list that gives phones is left out of the run: those places keep theirs.
+ */
+async function phonedItPlaces(
+	sql: Sql,
+	leftOut: readonly ItSourceId[],
+): Promise<ReadonlySet<string>> {
+	if (leftOut.length === 0) return new Set();
+	const rows = await sql<{ key: string }[]>`
+		SELECT replace(source, 'it-', '') || ':' || source_key AS key FROM directory.sites
+		WHERE source IN ('it-farmacie', 'it-posti-letto') AND phone IS NOT NULL
+			AND removed_at IS NULL
+	`;
+	return new Set(rows.map((row) => row.key));
 }
 
 /**

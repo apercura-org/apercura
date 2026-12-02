@@ -1822,7 +1822,9 @@ only`: "one person at a time"; the full register only on request or permit (VERI
 ### Italy (IT)
 
 Open since 2026-11-26 (#150) at `/it`: pages of pharmacies, parapharmacies, hospitals and
-accredited private clinics from the open data of the Ministry of Health, in Italian.
+accredited private clinics from the open data of the Ministry of Health, in Italian; since #331
+also the outpatient clinics, labs, nursing homes, consultori and other places of the regions that
+publish open lists, and the first phones.
 
 - **Registry.** FNOMCeO's Albo Unico (doctors and dentists, from 106 provincial Ordini) is searched
   by full surname; "Ogni uso dei dati dell'Albo UNICO per fini commerciali è proibito" (VERIFIED
@@ -1889,6 +1891,25 @@ accredited private clinics from the open data of the Ministry of Health, in Ital
 - **Market.** Italian (German and French co-official in Alto Adige and Valle d'Aosta).
   Practitioner counts: not obtained. MioDottore (Docplanner), Doctolib, Top Doctors, iDoctors,
   regional booking centres (CUP) (UNVERIFIED).
+- **Regional lists (#331).** Seven lists of regions and autonomous provinces, each licence read
+  on its publisher's page on 2 December 2026: Piemonte's public structures (STS.11) and private
+  non-hospital units (CC BY 4.0, "Creative Commons Attribuzione 4.0 Internazionale"), Bolzano's
+  `p_bz-Health` layers ("Creative Commons CCZero"), Trento's APSS structures ("Creative Commons
+  Attribution 4.0"; file of 12 April 2021), Lombardy's hospital sites ("Creative Commons 1.0
+  Universal (Public Domain Dedication)"), Tuscany's pharmacies ("Creative Commons Attribution", 4.0
+  on dati.gov.it) and Calabria's accredited private facilities ("Creative Commons Attribution
+  4.0"; file of 22 December 2022). They give 2,199 places of nine new kinds (outpatient clinics,
+  labs, nursing homes, consultori, mental health centres, addiction services, guardia medica,
+  rehabilitation centres, hospices), each under a scheme of its own (`IT-PIE-STS`, `IT-PIE-UP`,
+  `IT-TN`, `IT-BZ`, `IT-CAL`), and give the ministry's places 1,248 phones (fixed lines; mobile
+  numbers are never read) and 418 points on a strict match: the code both lists share (Lombardy's
+  HSP.11 code, 168 of 191 sites), else name and address one to one (Tuscany: 603 of 1,167
+  pharmacies; most of the others carry an older name or address than the ministry's and give
+  nothing). Managers, operators, staff and certified e-mails are never read; the homes of
+  vulnerable people (minors, psychiatric residences, therapeutic communities, disability homes)
+  are left out. Regional coverage is uneven and said so on `/it/dati`: no other region publishes
+  a current open list of its outpatient places (Tuscany 2015, Sicily 2018, Puglia 2015–16 are
+  stale; Lombardy's nursing homes and consultori state no licence on the region's portal).
 - **Verdict.** Directory of places from open data: 29,002 places from the files of 26 November
   2026 (real-data dry run on a fresh database: pharmacies 20,779, parapharmacies 7,179, hospitals
   564, accredited clinics 480; all indexable; 28,760 placed in their municipality, 1,156 of them by

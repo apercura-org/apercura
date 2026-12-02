@@ -239,7 +239,9 @@ Flags (etl:es):
                           As for etl:at.
 
 Flags (etl:it):
-  --sources <ids>         Lists to import: farmacie, parafarmacie, posti-letto (default
+  --sources <ids>         Lists to import: farmacie, parafarmacie, posti-letto,
+                          piemonte-strutture, piemonte-residenze, bolzano, trento,
+                          lombardia-ricoveri, toscana-farmacie, calabria (default
                           ETL_IT_SOURCES, else all).
   --register-coordinates  Keep the lists' coordinates (some come from OpenStreetMap, ODbL);
                           by default a place is located at its municipality's centre.
@@ -411,6 +413,7 @@ Environment:
   ETL_ES_SOURCES, ETL_ES_C1_URL, ETL_ES_C2_URL, ETL_ES_E_URL, ETL_ES_PLACES_URL,
   ETL_ES_SOURCE_DIR,
   ETL_IT_SOURCES, ETL_IT_FARMACIE_URL, ETL_IT_PARAFARMACIE_URL, ETL_IT_POSTI_LETTO_URL,
+  ETL_IT_<ID>_URL (a regional list: ETL_IT_TOSCANA_FARMACIE_URL),
   ETL_IT_PORTAL_URL, ETL_IT_PLACES_URL, ETL_IT_REGISTER_COORDINATES, ETL_IT_SOURCE_DIR,
   ETL_DE_SOURCES, ETL_DE_KHV_URL, ETL_DE_KHV_INDEX_URL, ETL_DE_KHV_MIRROR_URL,
   ETL_DE_APO_TH_URL, ETL_DE_APO_BB_URL, ETL_DE_PLACES_URL, ETL_DE_SOURCE_DIR,

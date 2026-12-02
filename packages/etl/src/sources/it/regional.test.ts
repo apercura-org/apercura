@@ -195,12 +195,17 @@ describe("a strict match of a regional line to a ministry's place", () => {
 		expect(phone("990007")).toBeNull();
 		// A list left out of the run: the places it gave phones to keep theirs.
 		const again = [parseFarmacie(farmacieCsv(), OPTIONS)];
-		enrichItPlaces(again, ["toscana-farmacie"]);
+		enrichItPlaces(again, ["toscana-farmacie"], new Set(["farmacie:9000016"]));
 		expect(again[0]?.rows.find((row) => row.nationalId === "9000016")).toMatchObject({
 			keepPhone: true,
 			credits: ["it-toscana-farmacie"],
 		});
 		expect(again[0]?.rows.find((row) => row.nationalId === "9000001")?.keepPhone).toBe(false);
+		// A Tuscan pharmacy without a phone today stays without, crediting nothing.
+		expect(again[0]?.rows.find((row) => row.nationalId === "9000017")).toMatchObject({
+			keepPhone: false,
+			credits: [],
+		});
 	});
 });
 

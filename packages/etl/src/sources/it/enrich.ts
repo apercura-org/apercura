@@ -212,12 +212,15 @@ function candidatesOf(
 
 /**
  * Gives the ministry's places the phones and points of the regional lines that strictly match
- * them, and credits the lines' lists on them. `leftOut`: the regional lists that could not be
- * read this run; the places they would complete keep their phones (`keepPhone`) and credit them.
+ * them, and credits the lines' lists on them. `leftOut`: the regional lists that could not be read
+ * this run; `phoned`: the ministry's places whose site has a phone today (`farmacie:9000016`). A
+ * place of those a left-out list would complete keeps its phone (`keepPhone`) and credits the list
+ * it came from, so a list's failure changes no page.
  */
 export function enrichItPlaces(
 	results: readonly ParseResult[],
 	leftOut: readonly ItSourceId[] = [],
+	phoned: ReadonlySet<string> = new Set(),
 ): Record<string, EnrichmentStats> {
 	const stats: Record<string, EnrichmentStats> = {};
 	const targets = {
@@ -270,14 +273,14 @@ export function enrichItPlaces(
 			}
 		}
 	}
-	keepPhonesOf(results, leftOut);
+	keepPhonesOf(results, leftOut, phoned);
 	return stats;
 }
 
 /**
  * The places of the ministry's lists a regional list left out of the run would give a phone to:
- * Lombardy's and Calabria's hospitals, Tuscany's pharmacies, Trento's hospitals. They keep the
- * phone they have, and credit the list it came from.
+ * Lombardy's and Calabria's hospitals, Tuscany's pharmacies, Trento's hospitals. Those with a phone
+ * (from that list: no other gives one in the region) keep it, and credit the list.
  */
 const PHONES_OF: Partial<
 	Record<ItSourceId, { target: "farmacie" | "posti-letto"; region: string }>
@@ -288,13 +291,18 @@ const PHONES_OF: Partial<
 	calabria: { target: "posti-letto", region: "18" },
 };
 
-function keepPhonesOf(results: readonly ParseResult[], leftOut: readonly ItSourceId[]) {
+function keepPhonesOf(
+	results: readonly ParseResult[],
+	leftOut: readonly ItSourceId[],
+	phoned: ReadonlySet<string>,
+) {
 	for (const source of leftOut) {
 		const kept = PHONES_OF[source];
 		if (!kept) continue;
 		const rows = results.find((result) => result.source === kept.target)?.rows ?? [];
 		for (const row of rows) {
 			if (row.regionCode !== kept.region || row.phone) continue;
+			if (!phoned.has(`${kept.target}:${row.nationalId}`)) continue;
 			row.keepPhone = true;
 			const registry = IT_SOURCES[source].registry;
 			if (!row.credits.includes(registry)) row.credits.push(registry);

@@ -125,9 +125,13 @@ const practitionerIds: IdentifierScheme[] = (Object.keys(IT_ID_SCHEMES) as ItIdS
  * their branches and dispensaries, the parapharmacies (both lists daily), and the hospitals
  * and accredited private clinics of the yearly hospital bed counts, placed in ISTAT's regions,
  * provinces and municipalities by their ISTAT codes and located at their municipality's centre
- * (ISTAT boundaries, CC BY 4.0). A page is a place, under the name the ministry publishes (a
- * pharmacy's company name can name its pharmacists: what follows a title or a company form is
- * left out, and an objection removes the page); the owner's VAT number is never stored. No
+ * (ISTAT boundaries, CC BY 4.0). Where a region or an autonomous province publishes an open list
+ * (#331: Piemonte, Bolzano, Trento, Calabria under CC BY 4.0 or CC0), its outpatient clinics,
+ * labs, nursing homes, consultori and other places have pages too, Bolzano's and Trento's at
+ * their own point; Lombardy's, Tuscany's and those lists give the ministry's places phones and
+ * points on a strict match. A page is a place, under the name its list publishes (a company name
+ * can name its pharmacists or doctors: what follows a title or a company form is left out, and an
+ * objection removes the page); the owner's VAT number is never stored. No
  * individual health worker is listed. No booking and no e-identity claim: a place claims its
  * page with documents checked by an administrator.
  */
