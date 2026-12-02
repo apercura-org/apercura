@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The United Kingdom market (/gb) against the SYNTHETIC database seeded from
@@ -268,21 +269,21 @@ test("the UK's sitemaps list its pages at their English paths, regions included"
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/gb/pages-0.xml");
 	expect(index).toContain("/sitemaps/gb/praticiens-0.xml");
-	const practices = await (await request.get("/sitemaps/gb/praticiens-0.xml")).text();
+	const practices = await sitemapOf(request, "gb", "praticiens");
 	expect(practices).toContain("/gb/practice/the-example-surgery-a99001</loc>");
 	expect(practices).not.toContain("/praticien/");
-	const listings = await (await request.get("/sitemaps/gb/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "gb", "listes");
 	expect(listings).toContain("/gb/gp-practices/north-east</loc>");
 	expect(listings).toContain("/gb/gp-practices/stockton-on-tees/stockton-on-tees</loc>");
 	expect(listings).toContain("/gb/care-homes/stockton-on-tees/stockton-on-tees</loc>");
 	expect(listings).toContain("/gb/hospital-services</loc>");
-	const places = await (await request.get("/sitemaps/gb/lieux-0.xml")).text();
+	const places = await sitemapOf(request, "gb", "lieux");
 	expect(places).toContain("/gb/directory/north-east</loc>");
 	expect(places).toContain("/gb/directory/stockton-on-tees</loc>");
 	const pages = await (await request.get("/sitemaps/gb/pages-0.xml")).text();
 	expect(pages).toContain("/gb/privacy</loc>");
 	expect(pages).not.toContain("/gb/pro</loc>");
-	const french = await (await request.get("/sitemaps/fr/praticiens-0.xml")).text();
+	const french = await sitemapOf(request, "fr", "praticiens");
 	expect(french).not.toContain("/gb/");
 	const robots = await (await request.get("/robots.txt")).text();
 	expect(robots).toContain("Disallow: /gb/search");

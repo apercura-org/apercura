@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Finnish market (/fi) against the SYNTHETIC database seeded from packages/etl/fixtures/fi
@@ -209,10 +210,10 @@ test("a kind missing from a Finnish area is no regional gap: one national source
 test("the sitemaps list Finland's pages under /sitemaps/fi", async ({ request }) => {
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/fi/");
-	const pages = await (await request.get("/sitemaps/fi/praticiens-0.xml")).text();
+	const pages = await sitemapOf(request, "fi", "praticiens");
 	expect(pages).toContain(`${HOSPITAL}<`);
 	expect(pages).toContain(`${DENTAL}<`);
-	const listings = await (await request.get("/sitemaps/fi/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "fi", "listes");
 	expect(listings).toContain(`${TAMPERE_HEALTH_CENTRES}<`);
 	// Helsinki has no city URL of its own.
 	expect(listings).not.toContain("/helsinki/helsinki<");

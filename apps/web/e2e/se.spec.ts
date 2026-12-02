@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Swedish market (/se) against the SYNTHETIC database seeded from packages/etl/fixtures/se
@@ -268,10 +269,10 @@ test("a kind Sweden does not list says so, in Swedish", async ({ page }) => {
 test("the sitemaps list Sweden's pages under /sitemaps/se", async ({ request }) => {
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/se/");
-	const pages = await (await request.get("/sitemaps/se/praticiens-0.xml")).text();
+	const pages = await sitemapOf(request, "se", "praticiens");
 	expect(pages).toContain(`${PHARMACY}<`);
 	expect(pages).toContain(`${HEALTH_CENTRE}<`);
-	const listings = await (await request.get("/sitemaps/se/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "se", "listes");
 	expect(listings).toContain(`${STOCKHOLM_PHARMACIES}<`);
 	// Gotland, a municipality that is its county, has no URL of its own.
 	expect(listings).not.toContain("/gotlands-lan/gotland<");

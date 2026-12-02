@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Estonian market (/ee) against the SYNTHETIC database seeded from packages/etl/fixtures/ee
@@ -184,10 +185,10 @@ test("a search for an Estonian place and kind lands on its listing", async ({ re
 test("the sitemaps list Estonia's pages under /sitemaps/ee", async ({ request }) => {
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/ee/");
-	const pages = await (await request.get("/sitemaps/ee/praticiens-0.xml")).text();
+	const pages = await sitemapOf(request, "ee", "praticiens");
 	expect(pages).toContain(`${HOSPITAL}<`);
 	expect(pages).toContain(`${PHARMACY}<`);
-	const listings = await (await request.get("/sitemaps/ee/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "ee", "listes");
 	expect(listings).toContain(`${TALLINN_FAMILY_PRACTICES}<`);
 	// The town that is its municipality has no URL of its own.
 	expect(listings).not.toContain("/keila-linn/keila-linn<");

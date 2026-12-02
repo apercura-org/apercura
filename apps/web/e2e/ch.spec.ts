@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Swiss market (/ch in German, /ch-fr in French, /ch-it in Italian) against the SYNTHETIC
@@ -535,7 +536,7 @@ test("Switzerland's sitemaps list its pages in each language at its paths", asyn
 		const pages = await (await request.get(`/sitemaps/${segment}/praticiens-0.xml`)).text();
 		expect(pages).toContain(`${facility(locale, HOSPITAL)}</loc>`);
 		expect(pages).not.toContain("/praticien/");
-		const listings = await (await request.get(`/sitemaps/${segment}/listes-0.xml`)).text();
+		const listings = await sitemapOf(request, segment, "listes");
 		expect(listings).toContain(`${page_(locale, "/spital/zuerich")}</loc>`);
 		expect(listings).toContain(`${page_(locale, "/spital/bezirk-zuerich/zuerich")}</loc>`);
 		// The stand-in districts' listings are never indexed.
@@ -543,7 +544,7 @@ test("Switzerland's sitemaps list its pages in each language at its paths", asyn
 		// The language's slugs only: no German listing slug under /ch-fr or /ch-it (#262).
 		if (locale !== "de-CH") {
 			expect(listings).not.toMatch(/\/(spital|pflegeheim|apotheke|geburtshaus)[/<]/);
-			const hubs = await (await request.get(`/sitemaps/${segment}/lieux-0.xml`)).text();
+			const hubs = await sitemapOf(request, segment, "lieux");
 			expect(hubs).toContain(`${page_(locale, `/${DIRECTORY[locale]}/zuerich`)}</loc>`);
 			expect(hubs).not.toContain(`/${DIRECTORY[locale]}/zuerich</loc>`);
 		}
@@ -551,7 +552,7 @@ test("Switzerland's sitemaps list its pages in each language at its paths", asyn
 		expect(statics).toContain(`${PREFIX[locale]}</loc>`);
 		expect(statics).not.toContain(`${PREFIX[locale]}/pro</loc>`);
 	}
-	const french = await (await request.get("/sitemaps/fr/praticiens-0.xml")).text();
+	const french = await sitemapOf(request, "fr", "praticiens");
 	expect(french).not.toContain("/ch/");
 	const robots = await (await request.get("/robots.txt")).text();
 	expect(robots).toContain("Disallow: /ch/suche");

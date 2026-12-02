@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Polish market (/pl) against the SYNTHETIC database seeded from packages/etl/fixtures/pl
@@ -236,10 +237,10 @@ test("Poland's sitemaps list its pages at their Polish paths", async ({ request 
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/pl/pages-0.xml");
 	expect(index).toContain("/sitemaps/pl/praticiens-0.xml");
-	const establishments = await (await request.get("/sitemaps/pl/praticiens-0.xml")).text();
+	const establishments = await sitemapOf(request, "pl", "praticiens");
 	expect(establishments).toContain("/pl/placowka/szpital-przykladowy-900001</loc>");
 	expect(establishments).not.toContain("/praticien/");
-	const listings = await (await request.get("/sitemaps/pl/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "pl", "listes");
 	expect(listings).toContain("/pl/stomatologia/legnica</loc>");
 	expect(listings).not.toContain("/pl/stomatologia/legnica/legnica</loc>");
 	const pages = await (await request.get("/sitemaps/pl/pages-0.xml")).text();

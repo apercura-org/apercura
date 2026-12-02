@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Croatian market (/hr) against the SYNTHETIC database seeded from packages/etl/fixtures/hr
@@ -326,7 +327,7 @@ test("Croatia's sitemaps list its pages at their Croatian paths", async ({ reque
 	const pages = await (await request.get("/sitemaps/hr/pages-0.xml")).text();
 	expect(pages).toContain("/hr/impresum");
 	expect(pages).toContain("/hr/pristupacnost");
-	const doctors = await (await request.get("/sitemaps/hr/praticiens-0.xml")).text();
+	const doctors = await sitemapOf(request, "hr", "praticiens");
 	expect(doctors).toContain("/hr/lijecnik/ana-primjer-hr5550001");
 	expect(doctors).toContain("/hr/ustanova/poliklinika-primjer-hrs555100001");
 	expect(doctors).not.toContain("/hr/lijecnik/poliklinika-primjer");

@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The Lithuanian market (/lt) against the SYNTHETIC database seeded from packages/etl/fixtures/lt
@@ -180,17 +181,17 @@ test("Lithuania's sitemaps list its pages at their Lithuanian paths", async ({ r
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/lt/pages-0.xml");
 	expect(index).toContain("/sitemaps/lt/praticiens-0.xml");
-	const institutions = await (await request.get("/sitemaps/lt/praticiens-0.xml")).text();
+	const institutions = await sitemapOf(request, "lt", "praticiens");
 	expect(institutions).toContain(`${CLINIC}</loc>`);
 	expect(institutions).not.toContain("/praticien/");
-	const listings = await (await request.get("/sitemaps/lt/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "lt", "listes");
 	expect(listings).toContain("/lt/medicinos-centrai/vilniaus-miesto-savivaldybe</loc>");
 	expect(listings).not.toContain("/lt/medicinos-centrai/vilniaus-miesto-savivaldybe/vilnius</loc>");
 	const pages = await (await request.get("/sitemaps/lt/pages-0.xml")).text();
 	expect(pages).toContain("/lt/privatumas</loc>");
 	expect(pages).toContain("/lt/prieinamumas</loc>");
 	expect(pages).not.toContain("/lt/pro</loc>");
-	const french = await (await request.get("/sitemaps/fr/praticiens-0.xml")).text();
+	const french = await sitemapOf(request, "fr", "praticiens");
 	expect(french).not.toContain("/lt/");
 	const robots = await (await request.get("/robots.txt")).text();
 	expect(robots).toContain("Disallow: /lt/paieska");

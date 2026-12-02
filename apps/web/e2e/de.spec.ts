@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { sitemapOf } from "./sitemap-chunks";
 
 /*
  * The German market (/de) against the SYNTHETIC database seeded from packages/etl/fixtures/de
@@ -330,12 +331,12 @@ test("Germany's sitemaps list its pages at their German paths", async ({ request
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/de/pages-0.xml");
 	expect(index).toContain("/sitemaps/de/praticiens-0.xml");
-	const facilities = await (await request.get("/sitemaps/de/praticiens-0.xml")).text();
+	const facilities = await sitemapOf(request, "de", "praticiens");
 	expect(facilities).toContain(`${HOSPITAL}</loc>`);
 	expect(facilities).toContain(`${CARE_HOME_NW}</loc>`);
 	expect(facilities).toContain(`${HOSPICE_TH}</loc>`);
 	expect(facilities).not.toContain("/praticien/");
-	const listings = await (await request.get("/sitemaps/de/listes-0.xml")).text();
+	const listings = await sitemapOf(request, "de", "listes");
 	// Potsdam, a kreisfreie Stadt: its Kreis's listing, never a city listing of its own.
 	expect(listings).toContain("/de/krankenhaeuser/potsdam</loc>");
 	expect(listings).not.toContain("/de/krankenhaeuser/potsdam/potsdam</loc>");
@@ -348,7 +349,7 @@ test("Germany's sitemaps list its pages at their German paths", async ({ request
 	expect(pages).toContain("/de/barrierefreiheit</loc>");
 	expect(pages).toContain("/de/daten</loc>");
 	expect(pages).not.toContain("/de/pro</loc>");
-	const french = await (await request.get("/sitemaps/fr/praticiens-0.xml")).text();
+	const french = await sitemapOf(request, "fr", "praticiens");
 	expect(french).not.toContain("/de/");
 	const robots = await (await request.get("/robots.txt")).text();
 	expect(robots).toContain("Disallow: /de/suche");
