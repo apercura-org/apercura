@@ -61,12 +61,14 @@ jobs:
   e2e-shards:
     name: "End-to-end and accessibility (${{ matrix.run == 'lighthouse' && 'Lighthouse CI' || format('shard {0}', matrix.run) }})"
     runs-on: ubuntu-latest
-    # A shard takes about 9 minutes, Lighthouse CI about 7.
-    timeout-minutes: 20
+    # A shard takes 9 to 12 minutes (about 4 of them install, fixtures and build, 5 to 8
+    # Playwright), and up to 5 more when the npm registry or the apt mirror is slow; Lighthouse
+    # CI about 6 to 8 (#337).
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        run: ["1/4", "2/4", "3/4", "4/4", lighthouse]
+        run: ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6", lighthouse]
     # The public pages read the directory: a throwaway PostGIS seeded with the
     # SYNTHETIC fixtures (never real registry data, never production).
     services:

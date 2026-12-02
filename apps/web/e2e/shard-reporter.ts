@@ -8,8 +8,11 @@ import type { FullConfig, Reporter, Suite, TestCase, TestRun } from "@playwright
  * would land in the first shard, which would wait on it while the others finish early. Here:
  * - the tests of the `spread` projects are dealt one by one across the shards, so each shard walks
  *   its share of the sitemap (still in order, on one worker, first in its queue);
- * - every other test keeps Playwright's split: its groups (a file or describe that runs in order,
- *   else a single test) in consecutive runs of an equal number of tests.
+ * - every other test is dealt with its group (a file or describe that runs in order, else the
+ *   test alone), each group to the shard holding the fewest tests so far, so a parallel file is
+ *   spread evenly across the shards. Equal consecutive runs of tests were not equal runs of time:
+ *   one shard got the hundreds of quick seo.spec.ts and search.spec.ts tests and finished in half
+ *   the time of the others (#337).
  */
 type Options = { spread?: readonly string[] };
 
@@ -60,7 +63,7 @@ export default class ShardReporter implements Reporter {
 				}
 			}
 		}
-		for (const group of consecutiveShare(groups, shard.current, shard.total)) {
+		for (const group of dealtShare(groups, index, shard.total)) {
 			for (const test of group) keep.add(test);
 		}
 
@@ -87,26 +90,22 @@ function groupKey(test: TestCase, testRun: TestRun): Suite | TestCase {
 }
 
 /**
- * Shard `current` of `total` (1-based): consecutive groups holding an equal share of the tests
- * that will run, as Playwright's own filter does (skipped tests do not count unless all are).
+ * The groups of shard `index` (0-based) of `total`: each group in turn goes to the shard holding
+ * the fewest tests that will run so far, the first one on a tie (skipped tests do not count unless
+ * all are). Every shard deals the same list the same way, so each group runs in exactly one.
  */
-function consecutiveShare(groups: TestCase[][], current: number, total: number): TestCase[][] {
+function dealtShare(groups: TestCase[][], index: number, total: number): TestCase[][] {
 	const active = groups.map((group) => group.filter((t) => t.expectedStatus !== "skipped").length);
 	const sizes = active.some(Boolean) ? active : groups.map((group) => group.length);
-	const all = sizes.reduce((sum, size) => sum + size, 0);
-	const shares = Array.from(
-		{ length: total },
-		(_, i) => Math.floor(((i + 1) * all) / total) - Math.floor((i * all) / total),
-	);
-	const from = shares.slice(0, current - 1).reduce((sum, share) => sum + share, 0);
-	const to = from + (shares[current - 1] ?? 0);
+	const loads = new Array<number>(total).fill(0);
 	const mine: TestCase[][] = [];
-	let position = 0;
 	groups.forEach((group, i) => {
-		const size = sizes[i] ?? 0;
-		const at = size ? position : Math.max(position - 1, 0);
-		if (at >= from && at < to) mine.push(group);
-		position += size;
+		let lightest = 0;
+		for (let shard = 1; shard < total; shard++) {
+			if ((loads[shard] ?? 0) < (loads[lightest] ?? 0)) lightest = shard;
+		}
+		loads[lightest] = (loads[lightest] ?? 0) + (sizes[i] ?? 0);
+		if (lightest === index) mine.push(group);
 	});
 	return mine;
 }
