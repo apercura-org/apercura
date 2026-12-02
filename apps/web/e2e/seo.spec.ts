@@ -298,6 +298,25 @@ const PAGES: Expected[] = [
 		types: ["WebPage", "BreadcrumbList", "Hospital"],
 		lang: "it-IT",
 	},
+	// A regional list's places and listings (#331).
+	{
+		path: "/it/struttura/consultorio-esempio-n980004",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "MedicalClinic"],
+		lang: "it-IT",
+	},
+	{
+		path: "/it/struttura/residenza-esempio-torino-r679001",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList", "MedicalOrganization"],
+		lang: "it-IT",
+	},
+	{
+		path: "/it/consultori/torino/torino",
+		robots: "index, follow",
+		types: ["CollectionPage", "BreadcrumbList", "ItemList"],
+		lang: "it-IT",
+	},
 	// Germany, indexed in German under its own segment (`de` alone stays France in German, `/fr-de`).
 	{
 		path: "/de",
@@ -943,7 +962,7 @@ for (const expected of PAGES) {
 		// facility's, an Italian or a Lithuanian place's) place would not fit with it.
 		if (!/ · Apercura$|^Apercura · /.test(title)) {
 			expect(expected.path).toMatch(
-				/^\/(?:fr(?:-[a-z]{2})?\/[a-z]+\/[a-z0-9-]+-\d{11}|at\/arzt\/[a-z0-9-]+-[a-z]{1,2}\d{1,9}|gb\/practice\/[a-z0-9-]+-[a-z0-9]{2,12}|cz\/zarizeni\/[a-z0-9-]+-\d{1,9}|es\/centro\/[a-z0-9-]+-\d{10}|it\/struttura\/[a-z0-9-]+-[fps]\d{1,8}|de\/einrichtung\/[a-z0-9-]+-(?:k|r|bb|be|pnw|pbb|phh|pth|hth)[0-9a-f]{10}|de\/einrichtung\/[a-z0-9-]+-(?:th\d{1,7}|[ph]be\d{9})|ch(?:-fr|-it)?\/(?:einrichtung|etablissement|struttura)\/[a-z0-9-]+-[a-z]{1,3}\d{1,14}|pl\/placowka\/[a-z0-9-]+-\d{1,10}|lv\/iestade\/[a-z0-9-]+-[gas]\d{1,9}|lt\/istaiga\/[a-z0-9-]+-[1-9]\d{0,6}-(?:[1-9]\d{0,9}|v[0-9a-f]{8})|fi\/toimipiste\/[a-z0-9-]+-[0-9a-f]{32}|mt\/facility\/[a-z0-9-]+-dl\d{3,4}|nl\/zorglocatie\/[a-z0-9-]+-(?:a\d{12}|x[0-9a-f]{10}|z\d{6})|be(?:-fr)?\/(?:zorglocatie|etablissement)\/[a-z0-9-]+-(?:v\d{4,7}(?:s[0-9a-f]{6})?|w\d{9})|sk\/zariadenie\/[a-z0-9-]+-(?:b[0-9a-f]{10}|bl\d{1,9}|tl?\d{1,9}))$/,
+				/^\/(?:fr(?:-[a-z]{2})?\/[a-z]+\/[a-z0-9-]+-\d{11}|at\/arzt\/[a-z0-9-]+-[a-z]{1,2}\d{1,9}|gb\/practice\/[a-z0-9-]+-[a-z0-9]{2,12}|cz\/zarizeni\/[a-z0-9-]+-\d{1,9}|es\/centro\/[a-z0-9-]+-\d{10}|it\/struttura\/[a-z0-9-]+-(?:[fpstrn]\d{1,8}|b[rdc][0-9a-z]{1,10}|c[0-9a-f]{10})|de\/einrichtung\/[a-z0-9-]+-(?:k|r|bb|be|pnw|pbb|phh|pth|hth)[0-9a-f]{10}|de\/einrichtung\/[a-z0-9-]+-(?:th\d{1,7}|[ph]be\d{9})|ch(?:-fr|-it)?\/(?:einrichtung|etablissement|struttura)\/[a-z0-9-]+-[a-z]{1,3}\d{1,14}|pl\/placowka\/[a-z0-9-]+-\d{1,10}|lv\/iestade\/[a-z0-9-]+-[gas]\d{1,9}|lt\/istaiga\/[a-z0-9-]+-[1-9]\d{0,6}-(?:[1-9]\d{0,9}|v[0-9a-f]{8})|fi\/toimipiste\/[a-z0-9-]+-[0-9a-f]{32}|mt\/facility\/[a-z0-9-]+-dl\d{3,4}|nl\/zorglocatie\/[a-z0-9-]+-(?:a\d{12}|x[0-9a-f]{10}|z\d{6})|be(?:-fr)?\/(?:zorglocatie|etablissement)\/[a-z0-9-]+-(?:v\d{4,7}(?:s[0-9a-f]{6})?|w\d{9})|sk\/zariadenie\/[a-z0-9-]+-(?:b[0-9a-f]{10}|bl\d{1,9}|tl?\d{1,9}))$/,
 			);
 			expect(`${title} · Apercura`.length).toBeGreaterThan(60);
 		}

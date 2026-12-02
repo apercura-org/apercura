@@ -2,6 +2,10 @@
  * Merge of the parsed Italian lists into the shared directory schema (`country = 'IT'`), in the
  * import's one transaction.
  *
+ * A regional list's place (#331: an outpatient clinic, a nursing home, a consultorio…) is merged
+ * as the ministry's are, under its list's scheme; a place a regional list completed carries its
+ * phone on its site and credits the list (a qualification `fonte`, its registry id).
+ *
  * A place of the Ministry of Health's lists (a pharmacy, a parapharmacy, a hospital, an
  * accredited clinic) is a row of `directory.practitioners` (the page's subject) under its list's
  * id scheme, its name in `last_name` and no first name; its address is its site, one activity
@@ -15,7 +19,12 @@
 import { type ItIdScheme, itPlaceSlug } from "@apercura/core";
 import { itListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
-import { IT_SOURCES, type ItSourceId, type ParseResult } from "./sources/it/types";
+import {
+	IT_CREDIT_SOURCE,
+	IT_SOURCES,
+	type ItSourceId,
+	type ParseResult,
+} from "./sources/it/types";
 
 export type ItPerson = {
 	id_scheme: string;
@@ -37,6 +46,10 @@ export type ItSite = {
 	region_code: string | null;
 	latitude: number | null;
 	longitude: number | null;
+	/** E.164, or null. */
+	phone: string | null;
+	/** A list that gives the site its phone was left out of the run: the site keeps its phone. */
+	keep_phone: boolean;
 };
 
 export type ItActivity = {
@@ -70,6 +83,8 @@ export function buildItBatch(results: readonly ParseResult[]): ItBatch {
 	const qualifications: ItQualification[] = [];
 	for (const result of results) {
 		const source = IT_SOURCES[result.source].siteSource;
+		// A list that only completes the ministry's places has none of its own.
+		if (!source) continue;
 		for (const row of result.rows) {
 			people.push({
 				id_scheme: row.idScheme,
@@ -90,6 +105,8 @@ export function buildItBatch(results: readonly ParseResult[]): ItBatch {
 				region_code: row.regionCode,
 				latitude: row.latitude,
 				longitude: row.longitude,
+				phone: row.phone,
+				keep_phone: row.keepPhone,
 			});
 			activities.push({
 				source,
@@ -105,6 +122,15 @@ export function buildItBatch(results: readonly ParseResult[]): ItBatch {
 					source: qualification.source,
 					code: qualification.code,
 					label: qualification.label,
+				});
+			}
+			for (const registry of row.credits) {
+				qualifications.push({
+					id_scheme: row.idScheme,
+					national_id: row.nationalId,
+					source: IT_CREDIT_SOURCE,
+					code: registry,
+					label: registry,
 				});
 			}
 		}
@@ -132,7 +158,7 @@ const PEOPLE_COLUMNS = `id_scheme text, national_id text, name text, profession_
 	listing_slug text, slug text`;
 const SITE_COLUMNS = `source text, source_key text, address_line text, postcode text, city text,
 	municipality_code text, province_abbreviation text, region_code text,
-	latitude double precision, longitude double precision`;
+	latitude double precision, longitude double precision, phone text, keep_phone boolean`;
 const ACTIVITY_COLUMNS =
 	"source text, source_key text, id_scheme text, national_id text, site_key text";
 const QUALIFICATION_COLUMNS =
@@ -156,7 +182,7 @@ export async function stageIt(tx: TransactionSql, batch: ItBatch) {
 	await insertJson(tx, "it_people", PEOPLE_COLUMNS, batch.people);
 	await insertJson(
 		tx,
-		"it_sites (source, source_key, address_line, postcode, city, municipality_code, province_abbreviation, region_code, latitude, longitude)",
+		"it_sites (source, source_key, address_line, postcode, city, municipality_code, province_abbreviation, region_code, latitude, longitude, phone, keep_phone)",
 		SITE_COLUMNS,
 		batch.sites,
 	);
@@ -273,14 +299,19 @@ const split = (rows: Returned) => ({
 
 /**
  * Upserts the staged sites. A site is at its municipality's point at city precision (no map
- * pin); with the register's coordinates (`--register-coordinates`), at the list's point at
- * address precision. A site placed only in its province is unlocated. The commune label is
- * ISTAT's name of the municipality the site is placed in, else the list's.
+ * pin); at its list's point at address precision where an open regional list gives one
+ * (Bolzano's, Trento's), and with the register's coordinates (`--register-coordinates`) at the
+ * ministry's. A site placed only in its province is unlocated. The commune label is ISTAT's name
+ * of the municipality the site is placed in, else the list's. Its phone is its list's or the
+ * regional list's that completed it; a site whose phone list was left out of the run keeps the
+ * one it has.
  */
 export async function mergeItSites(tx: TransactionSql) {
 	const rows = await tx<Returned>`
 		WITH src AS (
-			SELECT s.*,
+			SELECT s.source, s.source_key, s.address_line, s.postcode, s.city, s.place_id,
+				s.latitude, s.longitude,
+				CASE WHEN s.keep_phone THEN coalesce(s.phone, old.phone) ELSE s.phone END AS phone,
 				CASE WHEN s.latitude IS NOT NULL
 					THEN ST_SetSRID(ST_MakePoint(s.longitude, s.latitude), 4326)::geography END AS point,
 				CASE WHEN p.kind = 'commune' THEN p.centroid END AS centroid,
@@ -289,6 +320,7 @@ export async function mergeItSites(tx: TransactionSql) {
 					s.longitude)) AS address_hash
 			FROM it_sites s
 			LEFT JOIN directory.places p ON p.id = s.place_id
+			LEFT JOIN directory.sites old ON old.source = s.source AND old.source_key = s.source_key
 		)
 		INSERT INTO directory.sites AS s (
 			source, source_key, kind, name, address_line, postcode, commune_label, country_code,
@@ -299,9 +331,10 @@ export async function mergeItSites(tx: TransactionSql) {
 			place_id, coalesce(point, centroid),
 			CASE WHEN point IS NOT NULL THEN 'address' WHEN centroid IS NOT NULL THEN 'city' END,
 			CASE WHEN point IS NOT NULL THEN 'source' WHEN centroid IS NOT NULL THEN 'centroid' END,
-			address_hash, NULL,
+			address_hash, phone,
+			-- A site without a phone hashes as before phones were read (concat_ws skips nulls).
 			md5(concat_ws('|', address_line, postcode, commune, place_id, address_hash,
-				ST_AsText(coalesce(point, centroid)::geometry))),
+				ST_AsText(coalesce(point, centroid)::geometry), phone)),
 			now()
 		FROM src
 		ON CONFLICT (source, source_key) DO UPDATE SET
@@ -373,7 +406,7 @@ export async function mergeItPractitioners(tx: TransactionSql) {
  * list left out of the run keeps its activities.
  */
 export async function mergeItActivities(tx: TransactionSql, sources: readonly ItSourceId[]) {
-	const siteSources = sources.map((source) => IT_SOURCES[source].siteSource);
+	const siteSources = sources.flatMap((source) => IT_SOURCES[source].siteSource ?? []);
 	await tx`
 		CREATE TEMP TABLE run_it_activities ON COMMIT DROP AS
 		SELECT a.source, a.source_key, p.id AS practitioner_id, s.id AS site_id
@@ -470,7 +503,7 @@ export async function mergeItQualifications(tx: TransactionSql) {
  * list left out of the run are not counted missing.
  */
 export async function markItMissing(tx: TransactionSql, sources: readonly ItSourceId[]) {
-	const schemes = sources.map((source) => IT_SOURCES[source].idScheme);
+	const schemes = sources.flatMap((source) => IT_SOURCES[source].idScheme ?? []);
 	await tx`
 		UPDATE directory.practitioners p SET missing_runs = 0, updated_at = now()
 		WHERE p.country = 'IT' AND p.missing_runs > 0

@@ -90,6 +90,29 @@ test("the privacy notice and the data page credit every source word for word", a
 		page.getByRole("link", { name: /Italian Open Data Licence v2\.0/ }).first(),
 	).toHaveAttribute("href", "https://www.dati.gov.it/iodl/2.0/");
 	await expect(page.locator("#remove form")).toBeVisible();
+	// The regional lists (#331), each with its licence and its attribution, dated by its file.
+	for (const [id, attribution] of [
+		[
+			"it-piemonte-strutture",
+			/^Fonte: Regione Piemonte, Strutture sanitarie pubbliche, CC BY 4\.0/,
+		],
+		[
+			"it-bolzano",
+			/^Fonte: Provincia autonoma di Bolzano, servizi geografici p_bz-Health, CC0 1\.0/,
+		],
+		["it-toscana-farmacie", /^Fonte: Regione Toscana, Farmacie, CC BY 4\.0, aggiornato al /],
+		[
+			"it-calabria",
+			/^Fonte: Regione Calabria, Registro delle strutture sanitarie private accreditate/,
+		],
+	] as const) {
+		await expect(page.locator(`[data-attribution="${id}"]`).first()).toHaveText(attribution);
+	}
+	await expect(page.getByRole("link", { name: "CC0 1.0" }).first()).toHaveAttribute(
+		"href",
+		"https://creativecommons.org/publicdomain/zero/1.0/deed.it",
+	);
+	await expect(page.getByText(/Copertura regionale: il Piemonte aggiunge/)).toBeVisible();
 });
 
 test.describe("the Italian objection form", () => {

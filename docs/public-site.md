@@ -589,8 +589,11 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   where a number is given"; Iceland 116 of 120 (#294), its Medicines Agency's lists giving a
   phone for almost every place; the United Kingdom 43,412 of 60,218 (#325), a fixed line from
   the care regulators' lists, none for England's and Wales's 6,468 opticians (NHS England's
-  optical list has no phone column), so only Northern Ireland's opticians' listings promise one.
-  France's Ameli phones count as the pages show them.
+  optical list has no phone column), so only Northern Ireland's opticians' listings promise one;
+  Italy 1,248 of 31,185 (#331), its first phones, all from regional lists (Tuscany's pharmacies,
+  Lombardy's hospitals, Trento's, Bolzano's consultori and Calabria's places, fixed lines only),
+  so its home promises no call, while Trento's and Calabria's listings, most of whose places
+  have a phone, do. France's Ameli phones count as the pages show them.
 - One JSON-LD `@graph` per page (`src/lib/structured-data.ts`, typed with
   `schema-dts`), with `@id`s made of the canonical URL and a fragment:
   `IndividualPhysician` (doctors), `Dentist`, `Person` with `hasOccupation`

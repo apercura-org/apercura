@@ -74,6 +74,23 @@ test.describe("pages without a phone in other markets", () => {
 		await context.close();
 	});
 
+	test("an Italian pharmacy names the phone a region's list gives it, and only then (#331)", async ({
+		browser,
+	}) => {
+		const context = await browser.newContext({ locale: "it-IT" });
+		const page = await context.newPage();
+		await page.goto("/it/struttura/farmacia-esempio-fiorentina-f9000016");
+		expect(await description(page)).toMatch(/telefono/);
+		await page.goto("/it/struttura/farmacia-prova-f9000017");
+		expect(await description(page)).not.toMatch(/telefon/i);
+		// Italy's home: some pages have a phone (a twentieth of the fixtures'), so it says to call
+		// where a page gives a number, never to call as the way (in production, 4% of the pages:
+		// the address and the way there).
+		await page.goto("/it");
+		await expect(howItWorks(page)).toContainText("quando indica un numero");
+		await context.close();
+	});
+
 	test("a page with a phone still names it", async ({ browser }) => {
 		const context = await browser.newContext({ locale: "en-GB" });
 		const page = await context.newPage();

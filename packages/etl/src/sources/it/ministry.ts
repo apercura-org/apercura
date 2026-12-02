@@ -40,6 +40,7 @@ import {
 	IT_FACILITY_TYPE_SOURCE,
 	IT_PHARMACY_TYPE_SOURCE,
 	IT_SOURCES,
+	type ItMinistrySourceId,
 	type ItPlace,
 	type ItSourceId,
 	type ParseResult,
@@ -191,7 +192,8 @@ function redecoded(value: string): string {
 	return value.replace(/â¿/g, "¿");
 }
 
-const text = (value: string | undefined) =>
+/** A field's text: entities decoded, mojibake repaired, spaces collapsed. */
+export const text = (value: string | undefined) =>
 	repairMojibake(decodeEntities(value ?? ""))
 		.replace(/\s+/g, " ")
 		.trim();
@@ -220,7 +222,7 @@ export function decodeLines(data: Buffer | Uint8Array): string {
 }
 
 /** A value the lists write as "-" when absent. */
-const present = (value: string) => (value === "-" ? "" : value);
+export const present = (value: string) => (value === "-" ? "" : value);
 
 /** A `dd/mm/yyyy` date as `yyyy-mm-dd`, or null. */
 export function isoDateIt(raw: string): string | null {
@@ -247,8 +249,14 @@ export function italianPoint(
 }
 
 /** The records of a semicolon-separated list with double-quote quoting, numbered from 1. */
-export function* semicolonRecords(
+export function semicolonRecords(content: string): Generator<{ lineNo: number; fields: string[] }> {
+	return delimitedRecords(content, ";");
+}
+
+/** The records of a list separated by `delimiter`, with double-quote quoting, numbered from 1. */
+export function* delimitedRecords(
 	content: string,
+	delimiter: string,
 ): Generator<{ lineNo: number; fields: string[] }> {
 	const lines = content.split(/\r?\n/);
 	let pending: string | null = null;
@@ -258,7 +266,7 @@ export function* semicolonRecords(
 		const input: string = pending === null ? line : `${pending}\n${line}`;
 		if (pending === null) start = index + 1;
 		if (pending === null && line.trim() === "") continue;
-		const fields = parseQuotedRecord(input, ";");
+		const fields = parseQuotedRecord(input, delimiter);
 		if (fields === null) {
 			pending = input;
 			continue;
@@ -268,9 +276,9 @@ export function* semicolonRecords(
 	}
 }
 
-type Columns<Name extends string> = Record<Name, number>;
+export type Columns<Name extends string> = Record<Name, number>;
 
-function readHeader<Name extends string>(
+export function readHeader<Name extends string>(
 	records: Generator<{ lineNo: number; fields: string[] }>,
 	columns: readonly Name[],
 	what: string,
@@ -557,7 +565,7 @@ function readPlace(
 	},
 ): ItPlace | null {
 	const { idScheme } = IT_SOURCES[source];
-	if (!isValidItSourceId(idScheme, id)) {
+	if (!idScheme || !isValidItSourceId(idScheme, id)) {
 		quarantine(result, lineNo, "invalid code", id);
 		return null;
 	}
@@ -602,12 +610,15 @@ function readPlace(
 		regionCode: itRegionOfMinistryCode(fields.region.padStart(3, "0")),
 		latitude: located?.latitude ?? null,
 		longitude: located?.longitude ?? null,
+		phone: null,
+		credits: [],
+		keepPhone: false,
 	};
 }
 
 /** Parses one list. Throws when its header is not the ministry's: the run then leaves it out. */
 export function parseItSource(
-	source: ItSourceId,
+	source: ItMinistrySourceId,
 	data: Buffer | string,
 	options: ParseOptions,
 ): ParseResult & { year?: number | null } {

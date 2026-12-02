@@ -2,8 +2,9 @@
  * Generates the SYNTHETIC fixtures in `fixtures/it/`: the three lists of the Ministry of Health
  * in their exact formats (the pharmacies' and parapharmacies' daily CSV files, the hospital bed
  * counts per facility, semicolon-separated, with the ministry's quoting, HTML entities, decimal
- * commas, mixed encodings and padded columns) and a small archive of ISTAT's boundaries (the
- * three layers `etl:places --country it` reads), filled with fictitious places.
+ * commas, mixed encodings and padded columns), the seven regional lists of #331 in theirs
+ * (`generate-it-regional.ts`), and a small archive of ISTAT's boundaries (the three layers
+ * `etl:places --country it` reads), filled with fictitious places.
  *
  * Every place is made up: names are made-up words (Esempio, Prova, Fittizio, Campione, Modello,
  * Immaginario…), the pharmacists some company names carry are invented ("DOTT.RI FITTIZIO MARIO
@@ -19,6 +20,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { type ShpRing, writeDbf, writeShpPolygons } from "../src/lib/shapefile";
 import { writeStoredZip } from "../src/lib/zip";
+import { writeItRegionalFixtures } from "./generate-it-regional";
 
 export const IT_FIXTURES = join(import.meta.dirname, "it");
 
@@ -52,6 +54,9 @@ const PROVINCES: [string, string, string, string, string][] = [
 	["2", "7", "Valle d'Aosta/Vallée d'Aoste", "AO", "Provincia"],
 	["3", "215", "Milano", "MI", "Città metropolitana"],
 	["4", "21", "Bolzano/Bozen", "BZ", "Provincia autonoma"],
+	["4", "22", "Trento", "TN", "Provincia autonoma"],
+	["9", "248", "Firenze", "FI", "Città metropolitana"],
+	["18", "78", "Cosenza", "CS", "Provincia"],
 	["12", "258", "Roma", "RM", "Città metropolitana"],
 	["15", "263", "Napoli", "NA", "Città metropolitana"],
 ];
@@ -64,6 +69,9 @@ const MUNICIPALITIES: [string, string, string, string, string, boolean, number, 
 	["3", "215", "015146", "Milano", "", true, 513527, 5035001],
 	["3", "215", "015209", "Sesto San Giovanni", "", false, 518928, 5042419],
 	["4", "21", "021008", "Bolzano/Bozen", "Bozen", true, 680259, 5150701],
+	["4", "22", "022205", "Trento", "", true, 664039, 5103779],
+	["9", "248", "048017", "Firenze", "", true, 681557, 4848756],
+	["18", "78", "078045", "Cosenza", "", true, 1125796, 4375044],
 	["12", "258", "058057", "Marino", "", false, 801240, 4629567],
 	["12", "258", "058091", "Roma", "", true, 787263, 4642611],
 	["12", "258", "058120", "Fiumicino", "", false, 767843, 4642335],
@@ -200,6 +208,19 @@ export const TOWNS = {
 		11.3548,
 	),
 	aosta: town("007003", "AOSTA", "AOSTA", "AO", "020", "VALLE D'AOSTA", "11100", 45.7372, 7.3206),
+	trento: town(
+		"022205",
+		"TRENTO",
+		"TRENTO",
+		"TN",
+		"042",
+		"PROV. AUTON. TRENTO",
+		"38122",
+		46.0679,
+		11.1211,
+	),
+	firenze: town("048017", "FIRENZE", "FIRENZE", "FI", "090", "TOSCANA", "50122", 43.7696, 11.2558),
+	cosenza: town("078045", "COSENZA", "COSENZA", "CS", "180", "CALABRIA", "87100", 39.2983, 16.2537),
 	napoli: town("063049", "NAPOLI", "NAPOLI", "NA", "150", "CAMPANIA", "80133", 40.8518, 14.2681),
 	pozzuoli: town(
 		"063060",
@@ -357,6 +378,29 @@ export const IT_PHARMACY_ANCHORS: ItShopCase[] = [
 		town: TOWNS.aosta,
 		type: "2",
 	},
+	// Tuscany's pharmacies (#331): one takes the phone of the region's list, one of the same address
+	// but another name does not, two at one address share the region's line (no one's), and a
+	// mobile number is never kept.
+	{
+		id: "9000016",
+		name: "FARMACIA ESEMPIO FIORENTINA S.N.C. DEL DOTT. FITTIZIO PIERO",
+		street: "Via dell'Esempio, 16",
+		town: TOWNS.firenze,
+	},
+	{ id: "9000017", name: "FARMACIA PROVA", street: "Via della Prova, 17", town: TOWNS.firenze },
+	{
+		id: "9000018",
+		name: "FARMACIA GEMELLA UNO",
+		street: "Piazza dei Gemelli, 18",
+		town: TOWNS.firenze,
+	},
+	{
+		id: "9000019",
+		name: "FARMACIA GEMELLA DUE",
+		street: "Piazza dei Gemelli, 18",
+		town: TOWNS.firenze,
+	},
+	{ id: "9000020", name: "FARMACIA MOBILE", street: "Via Mobile, 20", town: TOWNS.firenze },
 ];
 
 const WORDS = ["Esempio", "Prova", "Fittizio", "Campione", "Modello", "Immaginario", "Finto"];
@@ -583,6 +627,25 @@ export const IT_HOSPITALS: ItHospitalCase[] = [
 		typeLabel: "IRCCS fondazione",
 		beds: [["ACUTI", 100]],
 	},
+	// Hospitals the regional lists give a phone (#331): Calabria's register and Trento's list.
+	{
+		id: "990020",
+		name: "CASA DI CURA VILLA ESEMPIO S.R.L.",
+		street: "VIA DELL'ESEMPIO 20",
+		town: TOWNS.cosenza,
+		typeCode: "5.1",
+		typeLabel: "Casa di cura privata accreditata",
+		beds: [["RIABILITAZIONE", 40]],
+	},
+	{
+		id: "990021",
+		name: "PRESIDIO OSPEDALIERO DI TRENTO ESEMPIO",
+		street: "LARGO DELL'ESEMPIO 21",
+		town: TOWNS.trento,
+		typeCode: "1",
+		typeLabel: "Ospedale a gestione diretta",
+		beds: [["ACUTI", 300]],
+	},
 ];
 
 export type ItFixtureSet = {
@@ -747,6 +810,7 @@ export function writeItFixtures(dir: string = IT_FIXTURES, set: ItFixtureSet = I
 	writeFileSync(join(dir, "farmacie.csv"), farmacieCsv(set));
 	writeFileSync(join(dir, "parafarmacie.csv"), parafarmacieCsv(set));
 	writeFileSync(join(dir, "posti-letto.csv"), postiLettoCsv(set));
+	writeItRegionalFixtures(dir);
 	writeFileSync(join(dir, "istat-confini.zip"), istatZip());
 }
 

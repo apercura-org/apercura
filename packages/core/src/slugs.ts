@@ -401,6 +401,14 @@ export function parseEsCentreSegment(segment: string): EsCentreSegment | null {
  * digits then three, `010030`). A page URL ends with the code after a letter naming the list
  * (`farmacia-san-carlo-f12345`, `parafarmacia-eurosan-p002113`,
  * `ospedali-riuniti-pinerolo-s010030`), so the three kinds of code never meet.
+ *
+ * The regional lists (#331) number their places in their own ways, each a scheme of its own: the
+ * region's structure code of the STS.11 model in Piemonte's public structures
+ * (`consultorio-ovada-t040517`) and in its private residences (`r670812`), and in Trento's
+ * (`n010102`); in Bolzano the layer's letter and its key (`r46686` a rest home, `d32184` a health
+ * district, `c1t7900` a family counselling centre by its STS.11 code), after `b`; Calabria's
+ * register gives no code, so a facility's key is ten hexadecimal digits derived from its type,
+ * name, address and town (`c` then `0a1b2c3d4e`).
  */
 export const IT_ID_SCHEMES = {
 	/** Pharmacies, dispensaries and branches: the ministerial pharmacy code (`12345`). */
@@ -409,6 +417,16 @@ export const IT_ID_SCHEMES = {
 	"IT-PFARM": { prefix: "p", pattern: /^\d{6}$/ },
 	/** Hospitals and accredited private clinics: the HSP.11 facility code (`010030`). */
 	"IT-HSP": { prefix: "s", pattern: /^\d{6}$/ },
+	/** Piemonte's public structures: the region's STS.11 structure code (`040517`). */
+	"IT-PIE-STS": { prefix: "t", pattern: /^\d{6}$/ },
+	/** Piemonte's private residences: the structure code of their production units (`670812`). */
+	"IT-PIE-UP": { prefix: "r", pattern: /^\d{6}$/ },
+	/** Trento's public and accredited structures: the province's structure code (`010102`). */
+	"IT-TN": { prefix: "n", pattern: /^\d{6}$/ },
+	/** Bolzano's places: the layer's letter and the place's key (`r46686`, `d32184`, `c1t7900`). */
+	"IT-BZ": { prefix: "b", pattern: /^(?:[rd]\d{1,9}|c[0-9a-z]{1,10})$/ },
+	/** Calabria's accredited private facilities: ten hexadecimal digits (no code published). */
+	"IT-CAL": { prefix: "c", pattern: /^[0-9a-f]{10}$/ },
 } as const;
 
 export type ItIdScheme = keyof typeof IT_ID_SCHEMES;

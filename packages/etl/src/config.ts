@@ -754,8 +754,10 @@ export type ItOptions = {
 	sources: ItSourceId[];
 	/**
 	 * A list's file when given (`ETL_IT_FARMACIE_URL`, `ETL_IT_PARAFARMACIE_URL`,
-	 * `ETL_IT_POSTI_LETTO_URL`); else null, and the run reads the current file's address from the
-	 * dataset's page on the portal (the pharmacies' file is renamed every day).
+	 * `ETL_IT_POSTI_LETTO_URL`, and for a regional list `ETL_IT_<ID>_URL`:
+	 * `ETL_IT_TOSCANA_FARMACIE_URL`); else null, and the run reads a ministry list's current file
+	 * from the dataset's page on the portal (the pharmacies' file is renamed every day) and a
+	 * regional list's from its publisher's address (`IT_SOURCES`).
 	 */
 	urls: Record<ItSourceId, string | null>;
 	/** The portal (`ETL_IT_PORTAL_URL`). */
@@ -817,11 +819,13 @@ export function buildItOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		sourceDir: flagString(flags, "source-dir") ?? env.ETL_IT_SOURCE_DIR ?? null,
 		offline,
 		sources: parseItSources(flagString(flags, "sources") ?? env.ETL_IT_SOURCES),
-		urls: {
-			farmacie: env.ETL_IT_FARMACIE_URL || null,
-			parafarmacie: env.ETL_IT_PARAFARMACIE_URL || null,
-			"posti-letto": env.ETL_IT_POSTI_LETTO_URL || null,
-		},
+		// `ETL_IT_FARMACIE_URL`, `ETL_IT_POSTI_LETTO_URL`, `ETL_IT_TOSCANA_FARMACIE_URL`…
+		urls: Object.fromEntries(
+			IT_SOURCE_IDS.map((source) => [
+				source,
+				env[`ETL_IT_${source.toUpperCase().replace(/-/g, "_")}_URL`] || null,
+			]),
+		) as Record<ItSourceId, string | null>,
 		portalUrl: env.ETL_IT_PORTAL_URL || DEFAULT_IT_PORTAL_URL,
 		placesUrl: itPlacesUrl(env),
 		registerCoordinates:

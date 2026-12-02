@@ -1,0 +1,296 @@
+{
+	"type": "FeatureCollection",
+	"features": [
+		{
+			"type": "Feature",
+			"id": "RestHomes.99100",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [680259, 5150701]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"ID": 99100,
+				"CODE": "CARI",
+				"TYPE_CODE": null,
+				"TYPE_DE": null,
+				"TYPE_IT": null,
+				"NAME_DE": "Residenza per anziani Esempio (de)",
+				"NAME_IT": "Residenza per anziani Esempio",
+				"STREET_DE": "VIA DEGLI ANZIANI",
+				"STREET_IT": "VIA DEGLI ANZIANI",
+				"ADDRESS_NR": "1",
+				"ZIP_CODE": 39100,
+				"FRACT_DE": null,
+				"FRACT_IT": null,
+				"MUNICIP_DE": "Gemeinde Bozen",
+				"MUNICIP_IT": "Comune di Bolzano",
+				"ISTAT": 21008,
+				"NCIV": 0
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "RestHomes.99101",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [680299, 5150661]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"ID": 99101,
+				"CODE": "CARI",
+				"TYPE_CODE": null,
+				"TYPE_DE": null,
+				"TYPE_IT": null,
+				"NAME_DE": "Residenza per anziani Prova (de)",
+				"NAME_IT": "Residenza per anziani Prova",
+				"STREET_DE": "VIA DEGLI ANZIANI",
+				"STREET_IT": "VIA DEGLI ANZIANI",
+				"ADDRESS_NR": "2",
+				"ZIP_CODE": 39100,
+				"FRACT_DE": null,
+				"FRACT_IT": null,
+				"MUNICIP_DE": "Gemeinde Bozen",
+				"MUNICIP_IT": "Comune di Bolzano",
+				"ISTAT": 21008,
+				"NCIV": 0
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "RestHomes.99102",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [680339, 5150621]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"ID": 99102,
+				"CODE": "CARI",
+				"TYPE_CODE": null,
+				"TYPE_DE": null,
+				"TYPE_IT": null,
+				"NAME_DE": "Residenza per anziani Campione (de)",
+				"NAME_IT": "Residenza per anziani Campione",
+				"STREET_DE": "VIA DEGLI ANZIANI",
+				"STREET_IT": "VIA DEGLI ANZIANI",
+				"ADDRESS_NR": "3",
+				"ZIP_CODE": 39100,
+				"FRACT_DE": null,
+				"FRACT_IT": null,
+				"MUNICIP_DE": "Gemeinde Bozen",
+				"MUNICIP_IT": "Comune di Bolzano",
+				"ISTAT": 21008,
+				"NCIV": 0
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "RestHomes.99103",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [680379, 5150581]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"ID": 99103,
+				"CODE": "CARI",
+				"TYPE_CODE": null,
+				"TYPE_DE": null,
+				"TYPE_IT": null,
+				"NAME_DE": "Residenza per anziani Modello (de)",
+				"NAME_IT": "Residenza per anziani Modello",
+				"STREET_DE": "VIA DEGLI ANZIANI",
+				"STREET_IT": "VIA DEGLI ANZIANI",
+				"ADDRESS_NR": "4",
+				"ZIP_CODE": 39100,
+				"FRACT_DE": null,
+				"FRACT_IT": null,
+				"MUNICIP_DE": "Gemeinde Bozen",
+				"MUNICIP_IT": "Comune di Bolzano",
+				"ISTAT": 21008,
+				"NCIV": 0
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "AmbulatoryHealthCareCenter.99200",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [680459, 5150501]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"ID": 99200,
+				"CODE": "CARI",
+				"TYPE_CODE": null,
+				"TYPE_DE": null,
+				"TYPE_IT": "distretto sanitario",
+				"NAME_DE": "Distretto sanitario Esempio (de)",
+				"NAME_IT": "Distretto sanitario Esempio",
+				"STREET_DE": "Via del Distretto",
+				"STREET_IT": "Via del Distretto",
+				"ADDRESS_NR": "1",
+				"ZIP_CODE": 39100,
+				"FRACT_DE": null,
+				"FRACT_IT": null,
+				"MUNICIP_DE": "Gemeinde Bozen",
+				"MUNICIP_IT": "Comune di Bolzano",
+				"ISTAT": 21008,
+				"NCIV": 0
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "AmbulatoryHealthCareCenter.99201",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [680499, 5150461]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"ID": 99201,
+				"CODE": "CARI",
+				"TYPE_CODE": null,
+				"TYPE_DE": null,
+				"TYPE_IT": "distretto sanitario",
+				"NAME_DE": "Distretto sanitario Prova (de)",
+				"NAME_IT": "Distretto sanitario Prova",
+				"STREET_DE": "Via del Distretto",
+				"STREET_IT": "Via del Distretto",
+				"ADDRESS_NR": "2",
+				"ZIP_CODE": 39100,
+				"FRACT_DE": null,
+				"FRACT_IT": null,
+				"MUNICIP_DE": "Gemeinde Bozen",
+				"MUNICIP_IT": "Comune di Bolzano",
+				"ISTAT": 21008,
+				"NCIV": 0
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "FamilyCounselingCenters.90",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [680559, 5151001]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"ID": 90,
+				"YEAR": 2024,
+				"COD_REGI": "041",
+				"COD_COMP": "201",
+				"COD_DIST": "201101",
+				"COD_STRU": "9T9900",
+				"STRU_DENOM": "Consultorio familiare Esempio Bolzano",
+				"STRU_DESCR": "Familienberatungsstelle Esempio Bozen",
+				"VAT_CODE": null,
+				"ADDR_IT": "VIA DEL CONSULTORIO 1",
+				"ADDR_DE": "BERATUNGSSTRASSE 1",
+				"COD_MUNIC": "021008",
+				"POSTAL_CODE": "39100",
+				"COORD_LAT": "46.4983",
+				"COORD_LONG": "11.3548",
+				"TEL_PREFIX": "0471",
+				"TEL_NUM": "900090",
+				"TYPE": "Hub",
+				"IS_PUBLIC": 0
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "FamilyCounselingCenters.91",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [680560, 5151001]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"ID": 91,
+				"YEAR": 2024,
+				"COD_REGI": "041",
+				"COD_COMP": "201",
+				"COD_DIST": "201101",
+				"COD_STRU": "9T9901",
+				"STRU_DENOM": "Consultorio familiare Prova Bolzano",
+				"STRU_DESCR": "Familienberatungsstelle Prova Bozen",
+				"VAT_CODE": null,
+				"ADDR_IT": "VIA DEL CONSULTORIO 2",
+				"ADDR_DE": "BERATUNGSSTRASSE 2",
+				"COD_MUNIC": "021008",
+				"POSTAL_CODE": "39100",
+				"COORD_LAT": "46.4993",
+				"COORD_LONG": "11.355799999999999",
+				"TEL_PREFIX": "0471",
+				"TEL_NUM": null,
+				"TYPE": "Spoke",
+				"IS_PUBLIC": 0
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "Pharmacies.99300",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [680759, 5150201]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"ID": 99300,
+				"CODE": "FARM",
+				"TYPE_CODE": null,
+				"TYPE_DE": null,
+				"TYPE_IT": null,
+				"NAME_DE": "Beispiel (de)",
+				"NAME_IT": "Beispiel",
+				"STREET_DE": "Musterplatz",
+				"STREET_IT": "Musterplatz",
+				"ADDRESS_NR": "12",
+				"ZIP_CODE": 39100,
+				"FRACT_DE": null,
+				"FRACT_IT": null,
+				"MUNICIP_DE": "Gemeinde Bozen",
+				"MUNICIP_IT": "Comune di Bolzano",
+				"ISTAT": 21008,
+				"NCIV": 0
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "Pharmacies.99301",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [680779, 5150181]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"ID": 99301,
+				"CODE": "FARM",
+				"TYPE_CODE": null,
+				"TYPE_DE": null,
+				"TYPE_IT": null,
+				"NAME_DE": "Altrove (de)",
+				"NAME_IT": "Altrove",
+				"STREET_DE": "Via Altrove",
+				"STREET_IT": "Via Altrove",
+				"ADDRESS_NR": "99",
+				"ZIP_CODE": 39100,
+				"FRACT_DE": null,
+				"FRACT_IT": null,
+				"MUNICIP_DE": "Gemeinde Bozen",
+				"MUNICIP_IT": "Comune di Bolzano",
+				"ISTAT": 21008,
+				"NCIV": 0
+			}
+		}
+	],
+	"totalFeatures": 10,
+	"crs": {
+		"type": "name",
+		"properties": {
+			"name": "urn:ogc:def:crs:EPSG::25832"
+		}
+	}
+}

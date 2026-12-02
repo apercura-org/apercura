@@ -26,6 +26,16 @@ describe("the Italian taxonomy", () => {
 			"parafarmacie",
 			"ospedali",
 			"case-di-cura",
+			// The regional lists' kinds (#331).
+			"poliambulatori",
+			"laboratori-analisi",
+			"rsa",
+			"consultori",
+			"salute-mentale",
+			"serd",
+			"guardia-medica",
+			"centri-riabilitazione",
+			"hospice",
 		]);
 		expect(itListingSlugFor(IT_PHARMACY, "ACUTI")).toBe("farmacie");
 		expect(itListingSlugFor("XX", null)).toBeNull();
@@ -77,5 +87,11 @@ describe("the Italian taxonomy", () => {
 		expect(equivalentListing("lekarna", "CZ", "IT")).toBe("farmacie");
 		expect(equivalentListing("farmacie", "IT", "GB")).toBe("pharmacies");
 		expect(equivalentListing("chirurgien-dentiste", "FR", "IT")).toBeNull();
+		// The regional lists' kinds carry over too (#331).
+		expect(equivalentListing("ehpad", "FR", "IT")).toBe("rsa");
+		expect(equivalentListing("care-homes", "GB", "IT")).toBe("rsa");
+		expect(equivalentListing("hospices", "GB", "IT")).toBe("hospice");
+		expect(equivalentListing("laboratoire", "FR", "IT")).toBe("laboratori-analisi");
+		expect(equivalentListing("rsa", "IT", "DE")).toBe("pflegeheime");
 	});
 });

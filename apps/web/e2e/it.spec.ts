@@ -15,6 +15,11 @@ const PARAPHARMACY = "/it/struttura/parafarmacia-esempio-p900001";
 const HOSPITAL = "/it/struttura/ospedale-esempio-s990001";
 const CLINIC = "/it/struttura/casa-di-cura-villa-campione-s990003";
 const ROMA = "/it/farmacie/roma/roma";
+/** Places of the regional lists (#331). */
+const CONSULTORIO = "/it/struttura/consultorio-esempio-n980004";
+const RSA = "/it/struttura/residenza-esempio-torino-r679001";
+const TUSCAN_PHARMACY = "/it/struttura/farmacia-esempio-fiorentina-f9000016";
+const LAB = "/it/struttura/laboratorio-analisi-cliniche-c90c992d6e8";
 
 test.use({ locale: "it-IT" });
 
@@ -37,6 +42,13 @@ const PAGES = [
 	"/it/elenco/roma",
 	"/it/elenco/roma/roma",
 	"/it/cerca?quoi=Esempio",
+	"/it/rsa",
+	"/it/consultori/torino/torino",
+	"/it/laboratori-analisi/cosenza/cosenza",
+	CONSULTORIO,
+	RSA,
+	TUSCAN_PHARMACY,
+	LAB,
 ];
 
 for (const path of PAGES) {
@@ -127,6 +139,68 @@ test("a dispensary says what it is, a hospital its type and its beds", async ({ 
 	expect((await graphOf(page)).some((item) => item["@type"] === "Hospital")).toBe(true);
 	await page.goto(PARAPHARMACY);
 	expect((await graphOf(page)).some((item) => item["@type"] === "MedicalBusiness")).toBe(true);
+});
+
+test("a regional list's place: its kind, type, phone and point, and its list credited (#331)", async ({
+	page,
+}) => {
+	await page.goto(CONSULTORIO);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Consultorio Esempio/);
+	await expect(page.getByText("Consultorio familiare", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText("0461 900004").first()).toBeVisible();
+	await expect(
+		page
+			.getByText(
+				/Fonte: Azienda Provinciale per i Servizi Sanitari, Strutture sanitarie pubbliche e accreditate, CC BY 4\.0/,
+			)
+			.first(),
+	).toBeVisible();
+	// The staff e-mail Trento's list gives is never read.
+	await expect(page.getByText("fittizio.mario", { exact: false })).toHaveCount(0);
+	const clinic = (await graphOf(page)).find((item) => item["@type"] === "MedicalClinic");
+	expect(clinic.identifier).toMatchObject({ propertyID: "IT-TN", value: "980004" });
+	expect(clinic.telephone).toBe("+390461900004");
+	await page.goto(RSA);
+	await expect(
+		page.getByText("Residenza sanitaria assistenziale (RSA)", { exact: true }),
+	).toBeVisible();
+	await expect(
+		page.getByText(/Fonte: Regione Piemonte, Unità Produttive sanitarie private/).first(),
+	).toBeVisible();
+	// A lab's owner after "Dr." is never printed, nor its operator or certified e-mail.
+	await page.goto(LAB);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Laboratorio Analisi Cliniche/);
+	for (const hidden of ["Fittizio Mario", "pec.example", "Dr."]) {
+		await expect(page.locator("main").getByText(hidden, { exact: false })).toHaveCount(0);
+	}
+});
+
+test("a ministry's pharmacy takes the phone of Tuscany's list on a strict match only (#331)", async ({
+	page,
+}) => {
+	await page.goto(TUSCAN_PHARMACY);
+	await expect(page.getByText("055 1234516").first()).toBeVisible();
+	await expect(
+		page.getByText(/Fonte: Regione Toscana, Farmacie, CC BY 4\.0/).first(),
+	).toBeVisible();
+	await expect(page.getByText(FARMACIE).first()).toBeVisible();
+	// Another name at the same address: the region's phone is not this pharmacy's.
+	await page.goto("/it/struttura/farmacia-prova-f9000017");
+	await expect(page.getByText("055 1234517")).toHaveCount(0);
+	await expect(page.getByText(/Regione Toscana/)).toHaveCount(0);
+});
+
+test("a regional kind is listed by region and found by its everyday name (#331)", async ({
+	page,
+}) => {
+	await page.goto("/it/consultori/torino/torino");
+	await expect(page.getByRole("link", { name: /Consultorio Alfa Esempio/ }).first()).toBeVisible();
+	await page.goto(`/it/cerca?quoi=${encodeURIComponent("casa di riposo")}&ou=Torino`);
+	await expect(page).toHaveURL(/\/it\/rsa\/torino\/torino$/);
+	await page.goto("/it/cerca?quoi=SerD");
+	await expect(page).toHaveURL(/\/it\/serd$/);
+	await page.goto("/it");
+	await expect(page.getByRole("link", { name: /^RSA e case di riposo/ }).first()).toBeVisible();
 });
 
 test("a hospital name cut at 40 characters reads whole, and its cut slug redirects", async ({
@@ -221,10 +295,13 @@ test("Italy's sitemaps list its pages at their Italian paths", async ({ request 
 	const places = await sitemapOf(request, "it", "praticiens");
 	expect(places).toContain(`${PHARMACY}</loc>`);
 	expect(places).toContain(`${HOSPITAL}</loc>`);
+	expect(places).toContain(`${CONSULTORIO}</loc>`);
+	expect(places).toContain(`${RSA}</loc>`);
 	expect(places).not.toContain("/praticien/");
 	const listings = await sitemapOf(request, "it", "listes");
 	expect(listings).toContain(`${ROMA}</loc>`);
 	expect(listings).toContain("/it/farmacie/lazio</loc>");
+	expect(listings).toContain("/it/consultori/torino/torino</loc>");
 	const directory = await sitemapOf(request, "it", "lieux");
 	expect(directory).toContain("/it/elenco/roma</loc>");
 	const pages = await (await request.get("/sitemaps/it/pages-0.xml")).text();

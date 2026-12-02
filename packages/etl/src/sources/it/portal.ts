@@ -42,6 +42,7 @@ export function licenceOfPage(page: PageData): string | null {
  */
 export function datasetSlugs(source: ItSourceId, now: Date = new Date()): string[] {
 	const { dataset } = IT_SOURCES[source];
+	if (!dataset) return [];
 	if (source !== "posti-letto") return [dataset];
 	const slugs: string[] = [];
 	for (let year = now.getUTCFullYear() - 1; year >= IT_HOSPITAL_BEDS_YEAR; year--) {

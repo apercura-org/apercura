@@ -2243,8 +2243,110 @@ with HTML entities in some names (`&amp;`) and decimal commas in the
 coordinates. The pharmacies' list mixes UTF-8 and Latin-1 lines and holds some
 UTF-8 text read twice (`LibertÃ `): the parser decodes it line by line
 (`decodeLines`) and repairs it (`repairMojibake`, `src/sources/it/ministry.ts`).
-The hospital file has no coordinates, no CAP and no phone; none of the lists
-publishes a phone number.
+The hospital file has no coordinates, no CAP and no phone; none of the
+ministry's lists publishes a phone number.
+
+### Regional lists (#331)
+
+Seven open lists of regions and autonomous provinces, read beside the ministry's,
+give Italy what the ministry does not publish: outpatient clinics, labs, nursing
+homes, consultori and the other places of the health service, and the first
+phones. Each licence was verified on 2 December 2026 on its publisher's page (and
+on dati.gov.it, which harvests it); a list whose licence is not open is not read
+(Lombardy's nursing homes and consultori: the licence field is empty on the
+region's portal, [`docs/data-requests/it.md`](./data-requests/it.md)).
+
+| List (`--sources`)                                                                    | Publisher, licence as the publisher's page states it                                                                                                                 | Read                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Strutture sanitarie pubbliche (`piemonte-strutture`)                                  | Regione Piemonte, via the regional catalogue (smartdatanet.it, `"license": "CC BY 4.0"`; dati.gov.it "Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)") | `https://api.smartdatanet.it/api/Sanita_arpe_strutture_pubbliche_22166/download/22166/all`: `;`, quoted, UTF-8; one line per structure (STS.11 and HSP.11), 1,605 lines; places of their own, the hospitals left to the ministry's list                                |
+| Unità Produttive sanitarie private - Strutture non ospedaliere (`piemonte-residenze`) | Regione Piemonte, the same                                                                                                                                           | `…/Sanita_arpe_up_private_non_ospedaliere_22122/download/22122/all`: one line per production unit (3,701); a structure with a residence for the elderly (RSA, RAF, R.A., R.A.A., R.A.B.) is a nursing home, at the site most of its units are at                       |
+| p_bz-Health WFS (`bolzano`)                                                           | Provincia autonoma di Bolzano (data.civis.bz.it "Creative Commons CCZero", resources `https://creativecommons.org/publicdomain/zero/1.0/`)                           | `https://geoservices1.civis.bz.it/geoserver/p_bz-Health/ows` (WFS 1.1.0, five layers in one GetFeature, GeoJSON, ETRS89 / UTM 32N): rest homes, family counselling centres and health districts are places; the pharmacies' and hospitals' points go to the ministry's |
+| Strutture sanitarie pubbliche e accreditate (`trento`)                                | Azienda Provinciale per i Servizi Sanitari (dati.trentino.it "Creative Commons Attribution 4.0", `cc-by`)                                                            | `https://servizi.apss.tn.it/opendata/SANSTRUT001.csv`: `,`, quoted; one line per structure and kind of care (258), phone and point; `Last-Modified` 12 April 2021, which every page prints; its hospitals' phones go to the ministry's                                 |
+| Elenco Strutture di Ricovero (RIC) (`lombardia-ricoveri`)                             | Regione Lombardia (dati.lombardia.it "Creative Commons 1.0 Universal (Public Domain Dedication)", `CC0_10`)                                                          | `https://www.dati.lombardia.it/api/views/bxt2-8ckt/rows.csv?accessType=DOWNLOAD`: one line per hospital site (191), quarterly; phones only                                                                                                                             |
+| Farmacie (`toscana-farmacie`)                                                         | Regione Toscana (dati.toscana.it "Creative Commons Attribution", `cc-by`; dati.gov.it resource `http://creativecommons.org/licenses/by/4.0/it/`)                     | `http://www301.regione.toscana.it/bancadati/farmacie/index.csv`: `\|`-separated, `NULL` for none (1,167 lines, 1,015 phones); phones only                                                                                                                              |
+| Registro delle strutture sanitarie private accreditate (`calabria`)                   | Regione Calabria (dati.regione.calabria.it "Creative Commons Attribution 4.0", `CC-BY-4.0`)                                                                          | the CSV of `…/dataset/registro-delle-strutture-sanitarie-private-accreditate`: `;`, Windows-1252, an address sometimes on two lines (515 lines); `Last-Modified` 22 December 2022; its case di cura's phones go to the ministry's                                      |
+
+A regional list's address can be pinned with `ETL_IT_<ID>_URL`
+(`ETL_IT_TOSCANA_FARMACIE_URL`). Each is credited on the pages it builds or
+completes ("Fonte: Regione Toscana, Farmacie, CC BY 4.0, aggiornato al …", dated
+by its own file: `italianSourcesOf`), and listed on `/it/dati`. A list left out
+of a run (unreachable, unreadable, failing its floors) keeps its places, as the
+ministry's do, and the ministry's places it gave a phone keep that phone
+(`keepPhone`).
+
+**Kinds.** `src/sources/it/regional.ts` reads a structure's kind from its type
+and its name (`piemontePublicKind`, `trentoKind`, `calabriaKind`): outpatient
+clinics, Case della Comunità and health districts (`IT_OUTPATIENT`,
+`poliambulatori`), labs and sampling points (`IT_LAB`, `laboratori-analisi`),
+nursing and rest homes (`IT_NURSING_HOME`, `rsa`), consultori
+(`IT_FAMILY_COUNSELLING`, `consultori`), mental health centres and their day
+centres (`IT_MENTAL_HEALTH`, `salute-mentale`), addiction services
+(`IT_ADDICTION`, `serd`), guardia medica (`IT_OUT_OF_HOURS`, `guardia-medica`),
+rehabilitation centres (`IT_REHABILITATION`, `centri-riabilitazione`) and
+hospices (`IT_HOSPICE`, `hospice`); the list's type is shown on the page
+(`source = 'tipo-struttura'`). **Left out**: hospitals (the ministry's),
+offices and services that see no patient (prevention departments, veterinary
+services, forensic medicine, operations centres, home-care offices,
+vaccination points), and the homes of vulnerable people (minors' communities,
+psychiatric residences and supported flats, therapeutic communities, disability
+homes, Calabria's HIV and SLA residences), whose address is no patient's way in
+(`stats.sources.{list}.skipped`: `out of scope`, `hospital`).
+
+**Strict matches** (`src/sources/it/enrich.ts`). A regional line about one of
+the ministry's places gives it a phone or a point only on a strict match, never
+to another place: by the code both lists share (Lombardy's `COD_STRUTTURA` is
+the HSP.11 code; a hospital of several sites takes the phone of the site at its
+own address, else none), else by name and address one to one: the same region
+and municipality, streets with the same words and a house number in common,
+and names that share a word of their own (without kind, company form, titles
+or town; a name of no word of its own, "Ospedale Silandro", "Lagundo", is told
+by its address), and no other line or place matching. `stats.enrichment.{list}`
+counts lines, matches by code and by name and address, unmatched and ambiguous
+lines, phones and points given; the place credits the list (`source = 'fonte'`,
+its registry id).
+
+**Minimisation.** Never read: managers and operators (`SOGGETTO_GESTORE`), the
+certified e-mails (`PEC`), Trento's e-mail addresses (which name staff), VAT and
+tax codes (`PARTITA_IVA`, `CF_EG`, `PIVA_EG`), Lombardy's e-mails. A mobile
+number (`3…`) is never kept (`regionalPhone`). A private facility's name loses a
+title and the person after it, as a pharmacy's does ("Laboratorio Analisi
+Cliniche Dr. … s.r.l." → "Laboratorio Analisi Cliniche"); a public structure or a
+home named after a person keeps the name. Calabria's register publishes no code:
+a facility's key is ten hexadecimal digits of the SHA-1 of its name, address
+and town (`calabriaKey`), one page per facility listed under several types.
+
+**Places and points.** Piemonte's, Trento's and Bolzano's places are placed by
+their ISTAT code (Trento's three municipalities merged since 2021 by the code of
+the one they joined); Calabria's by name in the region (`calabriaTown` writes
+the register's spellings the ISTAT way: "Reggio Calabria" is "Reggio di
+Calabria", "Cariati Marina" a hamlet of Cariati), else in their province (the
+local health unit's, `ASP`). Bolzano's and Trento's places are at their own
+point at address precision (CC0 and CC BY 4.0, no OpenStreetMap issue), and so
+are the ministry's pharmacies and hospitals Bolzano or Trento strictly matched;
+the others stay at their municipality's point.
+
+**Measured** (dry run of 2 December 2026 on the ten live lists, over an import
+of the ministry's three of the same day):
+
+| List                 | Lines | Places | Lines about the ministry's places                                                                    |
+| -------------------- | ----- | ------ | ---------------------------------------------------------------------------------------------------- |
+| `piemonte-strutture` | 1,605 | 827    | (199 hospital lines and 579 out of scope left out)                                                   |
+| `piemonte-residenze` | 3,701 | 704    |                                                                                                      |
+| `bolzano`            | 334   | 159    | 175 (158 pharmacies, 17 hospitals): 113 matched by name and address (64.6%), 1 ambiguous; 113 points |
+| `trento`             | 258   | 140    | 15 hospitals: 9 matched (60%); 9 phones and 9 points                                                 |
+| `lombardia-ricoveri` | 191   | 0      | 191 (186 with a phone): 168 matched by code (88.0%); 163 phones                                      |
+| `toscana-farmacie`   | 1,167 | 0      | 1,167 (1,015 with a phone): 603 matched by name and address (51.7%), 5 ambiguous; 542 phones         |
+| `calabria`           | 515   | 369    | 29 case di cura: 15 matched (51.7%); 13 phones                                                       |
+
+2,199 new pages (outpatient clinics 561, labs 140, nursing homes 933,
+consultori 184, mental health 152, addiction services 68, guardia medica 74,
+rehabilitation 61, hospices 26), all indexable; 1,545 new listing pages (235 of
+them indexable); 840 of 28,986 existing pages change (2.90%: the phones, points
+and credits), none unpublished; 30,942 of 31,185 sites placed in their
+municipality (99.22%); 1,248 sites with a phone (4.0% of Italy's pages, so
+Italy's texts still promise no call: [public-site.md](./public-site.md)).
+Release task `331-it-reimport` re-imports Italy once on deploy, without
+approval: every breaker stays under its threshold.
 
 ### Identifiers
 
@@ -2253,11 +2355,16 @@ the page URL ends with its key after a letter naming the list
 (`/it/struttura/{name}-{key}`, `/it/struttura/farmacia-esempio-f9000001`; a
 reference is `it:f9000001`):
 
-| Scheme     | URL key   | Key                                                                                             |
-| ---------- | --------- | ----------------------------------------------------------------------------------------------- |
-| `IT-FARM`  | `f12345`  | the ministerial pharmacy code `cod_farmacia` (a number)                                         |
-| `IT-PFARM` | `p002112` | the parapharmacy's logistic-site code `codice_identificativo_sito`, six digits                  |
-| `IT-HSP`   | `s010030` | the facility code of the HSP.11 model `Codice struttura`, six digits (the region's three first) |
+| Scheme       | URL key       | Key                                                                                                                               |
+| ------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `IT-FARM`    | `f12345`      | the ministerial pharmacy code `cod_farmacia` (a number)                                                                           |
+| `IT-PFARM`   | `p002112`     | the parapharmacy's logistic-site code `codice_identificativo_sito`, six digits                                                    |
+| `IT-HSP`     | `s010030`     | the facility code of the HSP.11 model `Codice struttura`, six digits (the region's three first)                                   |
+| `IT-PIE-STS` | `t040517`     | Piemonte's structure code of the STS.11 model (`cod_struttura`), six digits                                                       |
+| `IT-PIE-UP`  | `r670812`     | Piemonte's structure code of a private residence's units (`cod_struttura`), six digits                                            |
+| `IT-TN`      | `n010601`     | Trento's structure code (`COD_STRUTTURA`), six digits                                                                             |
+| `IT-BZ`      | `br46686`     | Bolzano's layer letter (`r` rest home, `d` health district) and feature `ID`, or `c` and a consultorio's STS.11 code (`bc1t7900`) |
+| `IT-CAL`     | `c0a1b2c3d4e` | ten hexadecimal digits of the SHA-1 of a Calabrian facility's name, address and town                                              |
 
 A place has one site, its address, and one activity. The owner's VAT number is
 never used as a key (nor read: below).
