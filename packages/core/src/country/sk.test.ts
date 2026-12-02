@@ -124,6 +124,36 @@ describe("Slovak phone numbers", () => {
 		expect(toE164Sk("")).toBeNull();
 	});
 
+	it("splits a list on punctuation, line breaks and lone separator words", () => {
+		expect(phonesSk("048/415 51 90 a 0905 123 456")).toEqual(["+421484155190", "+421905123456"]);
+		expect(phonesSk("02 1234 5678  alebo  033 123 45 67")).toEqual([
+			"+421212345678",
+			"+421331234567",
+		]);
+		expect(phonesSk("048 415 51 90 / 033 123 45 67 - 02 1234 5678")).toEqual([
+			"+421484155190",
+			"+421331234567",
+			"+421212345678",
+		]);
+		expect(phonesSk("048 415 51 90; 033 123 45 67\n02 1234 5678")).toHaveLength(3);
+		expect(phonesSk("048 415 51 90 A 0905 123 456")).toHaveLength(2);
+	});
+
+	it("reads an adversarial text in linear time", () => {
+		// Long runs of spaces around (and without) a separator word: quadratic with a regex such
+		// as `\s+a\s+`, a single pass here.
+		const spaces = " ".repeat(200_000);
+		const texts = [
+			`0${spaces}x`,
+			`0${spaces}a${spaces}`,
+			`${"a ".repeat(100_000)}!`,
+			"\t".repeat(200_000),
+		];
+		const start = performance.now();
+		for (const text of texts) expect(phonesSk(text)).toEqual([]);
+		expect(performance.now() - start).toBeLessThan(1_000);
+	});
+
 	it("tells a mobile from a fixed line", () => {
 		expect(isSkMobile("+421917020184")).toBe(true);
 		expect(isSkMobile("+421455459074")).toBe(false);

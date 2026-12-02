@@ -40,12 +40,49 @@ function oneToE164(raw: string): string | null {
 	return FIXED.test(digits) || MOBILE.test(digits) || SPECIAL.test(digits) ? `+421${digits}` : null;
 }
 
+/** A word standing alone between two numbers (`048 123 45 67 a 0905 123 456`). */
+const SEPARATOR_WORDS = new Set(["/", "-", "a", "alebo"]);
+
+/**
+ * The parts of a published text that may each hold one number, in one pass over its characters
+ * (no backtracking): `,`, `;` and line breaks end a part, and so does a word that stands alone
+ * between spaces: `/`, `-`, `a`, `alebo` (`048/8775007` keeps its slash: it is no word).
+ */
+function numberParts(raw: string): string[] {
+	const parts: string[] = [];
+	let words: string[] = [];
+	let word = "";
+	const endWord = () => {
+		if (!word) return;
+		if (SEPARATOR_WORDS.has(word.toLowerCase())) {
+			parts.push(words.join(" "));
+			words = [];
+		} else {
+			words.push(word);
+		}
+		word = "";
+	};
+	for (const char of raw) {
+		if (char === "," || char === ";" || char === "\n") {
+			endWord();
+			parts.push(words.join(" "));
+			words = [];
+		} else if (char.trim() === "") {
+			endWord();
+		} else {
+			word += char;
+		}
+	}
+	endWord();
+	parts.push(words.join(" "));
+	return parts;
+}
+
 /** The numbers of a published text (`02/77270107, 048/8775007`), each in E.164, in order. */
 export function phonesSk(raw: string | null | undefined): string[] {
 	if (!raw) return [];
-	return raw
-		.split(/[,;]|\s\/\s|\s-\s|\s+a\s+|\s+alebo\s+|\n/i)
-		.map((part) => oneToE164(part.trim()))
+	return numberParts(raw)
+		.map((part) => oneToE164(part))
 		.filter((phone): phone is string => phone !== null);
 }
 
