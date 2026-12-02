@@ -37,6 +37,11 @@ export type PractitionerPage = {
 	 * booking module revalidates the page's tag whenever either changes.
 	 */
 	booking: { open: boolean; nextFreeAt: string | null; timeZone: string | null };
+	/**
+	 * Where its places' map points come from, when a source of its own gives them (Spain's
+	 * regional lists and CartoCiudad: `sites.geo_source`, #329): credited on the page.
+	 */
+	pointSources: string[];
 };
 
 /** Places of care of a page in one region (or department) and one listing. */
@@ -193,12 +198,29 @@ export async function getPractitionerPage(
 				ORDER BY count(DISTINCT site_id) DESC, name, listing_slug
 			`;
 
+	// Spain: the sources of its sites' points, which its page credits.
+	const siteIds = payload.activities.flatMap((activity) =>
+		activity.site ? [activity.site.id] : [],
+	);
+	const pointSources =
+		country === "ES" && siteIds.length > 0
+			? (
+					await sql<{ source: string }[]>`
+						SELECT DISTINCT geo_source AS source FROM directory.sites
+						WHERE id = ANY (${siteIds}::integer[]) AND geo_source IS NOT NULL
+							AND geo_source <> 'centroid'
+						ORDER BY 1
+					`
+				).map((point) => point.source)
+			: [];
+
 	return {
 		practitionerId: row.practitionerId,
 		slug: row.slug,
 		indexable: row.indexable,
 		updatedAt: row.updatedAt,
 		payload,
+		pointSources,
 		commune,
 		department,
 		listings,

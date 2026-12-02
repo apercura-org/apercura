@@ -61,8 +61,11 @@ const graphOf = async (page: Page) =>
 const REGCESS = /Fuente: Ministerio de Sanidad, REGCESS, actualizado \d{1,2} de [a-z]+ de \d{4}/;
 /** The IGN's attribution of a derived work (adapter `spain.registries`), word for word. */
 const IGN = "Obra derivada de Líneas Límite Municipales e IGR Poblaciones 2025 CC-BY 4.0 ign.es";
+/** The Comunidad de Madrid's list that gives the dental clinic its point, with its date (#329). */
+const MADRID_POINTS =
+	/Fuente: Comunidad de Madrid, Centros, servicios y establecimientos sanitarios, CC BY 4\.0, actualizado \d{1,2} de [a-z]+ de \d{4}/;
 
-test("a dental clinic's page: the centre, Spanish formats, no booking, dated source", async ({
+test("a dental clinic's page: the centre at its point, Spanish formats, no booking, dated sources", async ({
 	page,
 }) => {
 	await page.goto(DENTAL);
@@ -77,8 +80,9 @@ test("a dental clinic's page: the centre, Spanish formats, no booking, dated sou
 	await expect(page.getByText(/no ofrece cita en línea/).first()).toBeVisible();
 	await expect(page.getByText(REGCESS).first()).toBeVisible();
 	await expect(page.getByText(IGN, { exact: false }).first()).toBeVisible();
-	// City precision: the register publishes no coordinates, so no map pin.
-	await expect(page.locator(".maplibregl-map")).toHaveCount(0);
+	// Its point comes from the Comunidad de Madrid's list, credited with its date.
+	await expect(page.getByText(MADRID_POINTS).first()).toBeVisible();
+	await expect(page.getByText(/CartoCiudad/)).toHaveCount(0);
 	for (const foreign of ["Carte Vitale", "RPPS", "ameli", "NHS", "Assurance Maladie"]) {
 		await expect(page.getByText(foreign, { exact: false })).toHaveCount(0);
 	}
@@ -94,7 +98,9 @@ test("a dental clinic's page: the centre, Spanish formats, no booking, dated sou
 	expect(dentist.name).toBe("Clinica Dental Ejemplo Centro");
 	expect(dentist.identifier).toMatchObject({ propertyID: "ES-REGCESS", value: "1328900001" });
 	expect(dentist.address).toMatchObject({ addressCountry: "ES", postalCode: "28014" });
-	expect(dentist.geo).toBeUndefined();
+	// The list's point, not Madrid's (40.419026, -3.691978).
+	expect(Number(dentist.geo?.latitude)).toBeCloseTo(40.418266, 5);
+	expect(Number(dentist.geo?.longitude)).toBeCloseTo(-3.703585, 5);
 	expect(dentist.potentialAction).toBeUndefined();
 	expect(
 		data.some((item) => ["Person", "IndividualPhysician", "Physician"].includes(item["@type"])),
@@ -115,6 +121,10 @@ test("a practice names its specialty, its care units and its ownership", async (
 	await expect(page.getByText("Titularidad", { exact: true })).toBeVisible();
 	const clinic = (await graphOf(page)).find((item) => item["@type"] === "MedicalClinic");
 	expect(clinic.medicalSpecialty).toBe("https://schema.org/Cardiovascular");
+	// No source gives it a point: its municipality's, at city precision, so no map pin.
+	expect(clinic.geo).toBeUndefined();
+	await expect(page.locator(".maplibregl-map")).toHaveCount(0);
+	await expect(page.getByText(/Comunidad de Madrid|CartoCiudad/)).toHaveCount(0);
 });
 
 test("a local surgery reads as such in the health centres' listing", async ({ page }) => {

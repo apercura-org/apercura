@@ -50,13 +50,42 @@ describe("the Spanish adapter", () => {
 		expect(ES_PROVINCE_COMMUNITIES["08"]).toBe("09");
 	});
 
-	it("names the register and the IGN with the attribution each asks for", () => {
-		expect(spain.registries.map((source) => source.id)).toEqual(["es-regcess", "es-ign"]);
+	it("names the register, the IGN and the points' sources with the attribution each asks for", () => {
+		expect(spain.registries.map((source) => source.id)).toEqual([
+			"es-regcess",
+			"es-ign",
+			"es-madrid-centros",
+			"es-madrid-farmacias",
+			"es-cyl-centros",
+			"es-navarra-farmacias",
+			"es-cat-farmacies",
+			"es-cat-dentals",
+			"es-cartociudad",
+		]);
 		const [regcess, ign] = spain.registries;
 		expect(regcess?.attribution).toBe("Fuente: Ministerio de Sanidad, REGCESS");
 		expect(regcess?.licenceUrl).toBe("https://www.sanidad.gob.es/avisoLegal/home.htm");
 		expect(ign?.licence).toContain("CC BY 4.0");
 		expect(ign?.attribution).toMatch(/^Obra derivada de .+ CC-BY 4\.0 ign\.es$/);
+		const byId = (id: string) => spain.registries.find((source) => source.id === id);
+		// The Generalitat's licence: the source as it words it (the date is added where printed).
+		expect(byId("es-cat-farmacies")?.attribution).toBe(
+			"Generalitat de Catalunya. Departament de Salut",
+		);
+		expect(byId("es-cat-dentals")?.licence).toBe("Llicència oberta d'ús d'informació – Catalunya");
+		// CartoCiudad's terms: «CC BY 4.0 www.scne.es/productos.html#CartoCiudad», word for word.
+		expect(byId("es-cartociudad")?.attribution).toBe(
+			"CC BY 4.0 www.scne.es/productos.html#CartoCiudad",
+		);
+		for (const id of [
+			"es-madrid-centros",
+			"es-madrid-farmacias",
+			"es-cyl-centros",
+			"es-navarra-farmacias",
+		]) {
+			expect(byId(id)?.attribution).toMatch(/^Fuente: .+, CC BY 4\.0$/);
+			expect(byId(id)?.provides).toEqual(["places"]);
+		}
 	});
 
 	it("identifies a centre by its REGCESS code", () => {

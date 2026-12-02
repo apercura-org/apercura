@@ -16,10 +16,13 @@ import { writeCzFixtures } from "../fixtures/generate-cz";
 import {
 	ES_ANCHORS,
 	ES_CENTRES,
+	ES_MADRID_POINTS,
+	ES_POINT_CASES,
 	type EsFixtureSet,
 	writeEsFixtures,
 } from "../fixtures/generate-es";
 import { buildCzOptions, buildEsOptions, buildFrOptions } from "../src/config";
+import { utmToLonLat } from "../src/lib/utm";
 import { runCz } from "../src/run-cz";
 import { runEs } from "../src/run-es";
 import { runFr } from "../src/run-fr";
@@ -239,22 +242,59 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 		).toBe(0);
 	});
 
-	it("places centres by INE code, at their municipality's point and city precision", async () => {
+	it("places centres by INE code, at their own point or their municipality's", async () => {
+		// Madrid's list gives the dental clinic its point, at address precision (a map pin).
 		expect(await siteOf(ES_ANCHORS.dental)).toMatchObject({
 			source: "es-regcess-c2",
 			place: "Madrid",
 			kind: "commune",
 			code: "28079",
-			precision: "city",
-			geo_source: "centroid",
+			precision: "address",
+			geo_source: "es-madrid-centros",
 			address_line: "Calle Alcala, 10",
 			postcode: "28014",
 			phone: "+34910000001",
 			commune_label: "Madrid",
 		});
-		expect((await siteOf(ES_ANCHORS.dental))?.lat).toBeCloseTo(40.419026, 5);
-		expect((await siteOf(ES_ANCHORS.pharmacy))?.source).toBe("es-regcess-e");
+		const dental = utmToLonLat(ES_MADRID_POINTS.dental.x, ES_MADRID_POINTS.dental.y, 30);
+		expect((await siteOf(ES_ANCHORS.dental))?.lat).toBeCloseTo(dental.latitude, 6);
+		expect(await siteOf(ES_ANCHORS.pharmacy)).toMatchObject({
+			source: "es-regcess-e",
+			precision: "address",
+			geo_source: "es-madrid-farmacias",
+		});
+		// The list puts the health centre in Getafe: the register's Madrid wins, at its point.
+		expect(await siteOf(ES_POINT_CASES.madridOtherMunicipality)).toMatchObject({
+			place: "Madrid",
+			precision: "city",
+			geo_source: "centroid",
+		});
+		expect((await siteOf(ES_POINT_CASES.madridOtherMunicipality))?.lat).toBeCloseTo(40.419026, 5);
 		expect((await siteOf(ES_ANCHORS.hospital))?.source).toBe("es-regcess-c1");
+		// CartoCiudad: Valencia's numbered addresses at their entrance; Alicante's dental clinics
+		// found only in Mutxamel stay in Alicante, at its point.
+		expect(
+			await count(
+				"directory.sites s JOIN directory.places p ON p.id = s.place_id WHERE s.source LIKE 'es-regcess-%' AND p.code = '46250' AND s.geo_source = 'es-cartociudad' AND s.geo_precision = 'address'",
+			),
+		).toBeGreaterThan(15);
+		expect(
+			await count(
+				"directory.sites s JOIN directory.places p ON p.id = s.place_id WHERE s.source LIKE 'es-regcess-%' AND p.code = '03014' AND s.geo_source IS DISTINCT FROM 'centroid'",
+			),
+		).toBe(0);
+		const [run] = await sql<{ points: Record<string, unknown>; geocode: Record<string, number> }[]>`
+			SELECT stats -> 'points' AS points, stats -> 'geocode' AS geocode FROM directory.etl_runs
+			WHERE source = 'es' AND status = 'succeeded' ORDER BY id LIMIT 1
+		`;
+		expect(run?.geocode).toMatchObject({ pending: 0, cached: 0 });
+		expect(run?.geocode.otherMunicipality).toBeGreaterThan(0);
+		expect(run?.points).toMatchObject({
+			lists: {
+				"es-madrid-centros": { joined: 2, used: 1, suspect: { municipality: 1 } },
+				"es-cat-dentals": { joined: 2, used: 1, suspect: { municipality: 1 } },
+			},
+		});
 		// A municipality the places do not know: its province, without a point.
 		expect(await siteOf(ES_ANCHORS.unknownMunicipality)).toMatchObject({
 			kind: "department",
@@ -272,11 +312,29 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 		expect(
 			await count("directory.sites WHERE source LIKE 'es-regcess-%' AND place_id IS NULL"),
 		).toBe(0);
+		// Every precise point has its source.
 		expect(
 			await count(
-				"directory.sites WHERE source LIKE 'es-regcess-%' AND geo_precision IS DISTINCT FROM 'city' AND location IS NOT NULL",
+				"directory.sites WHERE source LIKE 'es-regcess-%' AND geo_precision IS DISTINCT FROM 'city' AND location IS NOT NULL AND geo_source NOT IN ('es-madrid-centros', 'es-madrid-farmacias', 'es-cat-farmacies', 'es-cat-dentals', 'es-cartociudad')",
 			),
 		).toBe(0);
+	});
+
+	it("keeps the points of a list it cannot read, and goes back to a list's point after", async () => {
+		const dir = esDir();
+		writeFileSync(
+			join(dir, "madrid-centros.csv"),
+			"not;the;list\n1;2;3\n4;5;6\n7;8;9\n10;11;12\n13;14;15\n",
+		);
+		const outcome = await runSpain(dir, { force: true });
+		expect(outcome.status).toBe("succeeded");
+		expect(Object.keys(outcome.sourceErrors)).toEqual(["es-madrid-centros"]);
+		expect(await siteOf(ES_ANCHORS.dental)).toMatchObject({
+			precision: "address",
+			geo_source: "es-madrid-centros",
+		});
+		expect((await runSpain(base)).status).toBe("succeeded");
+		expect((await siteOf(ES_ANCHORS.dental))?.geo_source).toBe("es-madrid-centros");
 	});
 
 	it("builds Spain's read models: country, province and municipality listings", async () => {

@@ -348,7 +348,11 @@ specialties mapped to the market's own terms, with catalog labels under
   no point. Centres are placed by code (no name matching, no geocoder) and located at their
   municipality's main population centre (the IGN's, CC BY 4.0) at `city` precision: no map pin,
   distances said to be approximate. The places came from an API (OGC API Features) rather than a
-  file, because the CNIG's download centre cannot be scripted.
+  file, because the CNIG's download centre cannot be scripted. Since #329 a centre is located at
+  its own point when a source gives one: a regional list joined on the register's own codes
+  (Madrid, Castilla y León, Navarra, Catalonia), else CartoCiudad's entrance of its address
+  (IGN, CC BY 4.0, cached), always in the municipality the register states; the municipality's
+  point stays the fallback.
 - **A market's segment can be a language's.** `es` was the Spanish interface of France's pages
   (`/fr-es`, locale `es`) and is now Spain's segment: the market is the locale `es-ES` under `/es`,
   reading the Spanish catalog with Spain's overrides in `messages/es-ES.json` (the segment-named

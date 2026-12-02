@@ -1,0 +1,5 @@
+﻿centro_nro_registro;centro_tipo;oferta_asistecial;municipio_nombre;direccion_vial_nombre;localizacion_coordenada_x;localizacion_coordenada_y;NIF
+R-00001;Clinica dental;Odontología;Madrid;ALCALA;440310;4474420;X0000000T
+R-00001;Clinica dental;Ortodoncia;Madrid;ALCALA;440310;4474420;X0000000T
+R-00002;Centro de salud;Medicina;Getafe;EJEMPLO;430000;4462000;Q0000000J
+R-00004;Hospital;Urgencias;Madrid;PRUEBA;;;Q0000000J

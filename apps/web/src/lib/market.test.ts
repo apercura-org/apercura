@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { irishFacilityFacts } from "./irish-facility";
 import {
 	austrianSourcesOf,
+	ES_POINT_SOURCE_IDS,
 	gpCoverageNoteOf,
 	isMarketListingSlug,
 	italianAttribution,
@@ -15,6 +16,8 @@ import {
 	professionFees,
 	professionSlugOf,
 	showsBillingFacts,
+	spanishAttribution,
+	spanishSourceDate,
 	swissAttribution,
 } from "./market";
 import {
@@ -337,6 +340,50 @@ describe("Spain's pages", () => {
 			"Fuente: Ministerio de Sanidad, REGCESS",
 		);
 		expect(openDataSourcesOf("ES", [])).toEqual([]);
+	});
+
+	it("credit a Spanish page's point with its own source and the date of its data", () => {
+		const status = {
+			importedAt: "2026-12-07",
+			files: { "es-madrid-centros": "2026-12-06", "es-cat-dentals": "2026-12-02" },
+			listDates: { "es-cyl-centros": "2026-11-30" },
+		};
+		expect(spanishSourceDate("es-regcess", status)).toBe("2026-12-07");
+		expect(spanishSourceDate("es-cartociudad", status)).toBe("2026-12-07");
+		expect(spanishSourceDate("es-madrid-centros", status)).toBe("2026-12-06");
+		expect(spanishSourceDate("es-cyl-centros", status)).toBe("2026-11-30");
+		expect(spanishSourceDate("es-navarra-farmacias", status)).toBe("2026-12-07");
+		expect(spanishSourceDate("es-regcess", null)).toBeNull();
+		const dates = Object.fromEntries(
+			ES_POINT_SOURCE_IDS.map((id) => [id, spanishSourceDate(id, status) ?? ""]),
+		);
+		const madrid = openDataSourcesOf(
+			"ES",
+			[{ source: "es-regcess-c2", site: null }],
+			"2026-12-07",
+			{ sources: ["es-madrid-centros"], dates },
+		);
+		expect(madrid.map((source) => source.attribution)).toEqual([
+			"Fuente: Ministerio de Sanidad, REGCESS, actualizado 7 de diciembre de 2026",
+			"Obra derivada de Líneas Límite Municipales e IGR Poblaciones 2025 CC-BY 4.0 ign.es",
+			"Fuente: Comunidad de Madrid, Centros, servicios y establecimientos sanitarios, CC BY 4.0, actualizado 6 de diciembre de 2026",
+		]);
+		const elsewhere = openDataSourcesOf(
+			"ES",
+			[{ source: "es-regcess-e", site: null }],
+			"2026-12-07",
+			{
+				sources: ["es-cartociudad", "es-cat-dentals", "unknown"],
+				dates,
+			},
+		);
+		expect(elsewhere.slice(2).map((source) => source.attribution)).toEqual([
+			"Generalitat de Catalunya. Departament de Salut, actualizado 2 de diciembre de 2026",
+			"CC BY 4.0 www.scne.es/productos.html#CartoCiudad, consultado 7 de diciembre de 2026",
+		]);
+		expect(spanishAttribution("es-ign", "2026-12-07")).toBe(
+			"Obra derivada de Líneas Límite Municipales e IGR Poblaciones 2025 CC-BY 4.0 ign.es",
+		);
 	});
 
 	it("write German addresses street, then postcode and town, and German numbers", () => {

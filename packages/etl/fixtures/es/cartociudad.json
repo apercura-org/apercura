@@ -1,0 +1,225 @@
+{
+	"candidates": {
+		"CALLE SUPUESTO MUESTRA 57, Valencia|": [
+			{
+				"type": "portal",
+				"address": "CALLE SUPUESTO MUESTRA 57, València",
+				"muniCode": "46250",
+				"portalNumber": 57,
+				"lng": -0.3748,
+				"lat": 39.4748
+			}
+		],
+		"AVENIDA FINGIDO FICTICIO 58, Valencia|": [
+			{
+				"type": "portal",
+				"address": "AVDA FINGIDO FICTICIO 58, València",
+				"muniCode": "46250",
+				"portalNumber": 58,
+				"lng": -0.3749,
+				"lat": 39.4749
+			}
+		],
+		"PASEO BOCETO MODELO 60, Valencia|": [
+			{
+				"type": "portal",
+				"address": "PASEO BOCETO MODELO 60, València",
+				"muniCode": "46250",
+				"portalNumber": 60,
+				"lng": -0.3701,
+				"lat": 39.4701
+			}
+		],
+		"CALLE EJEMPLO SIMULADO 61, Valencia|": [
+			{
+				"type": "portal",
+				"address": "CALLE EJEMPLO SIMULADO 61, València",
+				"muniCode": "46250",
+				"portalNumber": 61,
+				"lng": -0.3702,
+				"lat": 39.4702
+			}
+		],
+		"AVENIDA MUESTRA INVENTADO 62, Valencia|": [
+			{
+				"type": "portal",
+				"address": "AVDA MUESTRA INVENTADO 62, València",
+				"muniCode": "46250",
+				"portalNumber": 62,
+				"lng": -0.3703,
+				"lat": 39.4703
+			}
+		],
+		"PLAZA FICTICIO IMAGINARIO 63, Valencia|": [
+			{
+				"type": "portal",
+				"address": "PLAZA FICTICIO IMAGINARIO 63, València",
+				"muniCode": "46250",
+				"portalNumber": 63,
+				"lng": -0.3704,
+				"lat": 39.4704
+			}
+		],
+		"PASEO PRUEBA SUPUESTO 64, Valencia|": [
+			{
+				"type": "portal",
+				"address": "PASEO PRUEBA SUPUESTO 64, València",
+				"muniCode": "46250",
+				"portalNumber": 64,
+				"lng": -0.3705,
+				"lat": 39.4705
+			}
+		],
+		"CALLE MODELO FINGIDO 65, Valencia|": [
+			{
+				"type": "portal",
+				"address": "CALLE MODELO FINGIDO 65, València",
+				"muniCode": "46250",
+				"portalNumber": 65,
+				"lng": -0.3706,
+				"lat": 39.4706
+			}
+		],
+		"PLAZA INVENTADO BOCETO 67, Valencia|": [
+			{
+				"type": "portal",
+				"address": "PLAZA INVENTADO BOCETO 67, València",
+				"muniCode": "46250",
+				"portalNumber": 67,
+				"lng": -0.3708,
+				"lat": 39.4708
+			}
+		],
+		"PASEO IMAGINARIO EJEMPLO 68, Valencia|": [
+			{
+				"type": "portal",
+				"address": "PASEO IMAGINARIO EJEMPLO 68, València",
+				"muniCode": "46250",
+				"portalNumber": 68,
+				"lng": -0.3709,
+				"lat": 39.4709
+			}
+		],
+		"CALLE SUPUESTO MUESTRA 69, Valencia|": [
+			{
+				"type": "portal",
+				"address": "CALLE SUPUESTO MUESTRA 69, València",
+				"muniCode": "46250",
+				"portalNumber": 69,
+				"lng": -0.371,
+				"lat": 39.471
+			}
+		],
+		"AVENIDA FINGIDO FICTICIO 70, Valencia|": [
+			{
+				"type": "portal",
+				"address": "AVDA FINGIDO FICTICIO 70, València",
+				"muniCode": "46250",
+				"portalNumber": 70,
+				"lng": -0.3711,
+				"lat": 39.4711
+			}
+		],
+		"PLAZA PATRON PRUEBA 71, Valencia|": [
+			{
+				"type": "portal",
+				"address": "PLAZA PATRON PRUEBA 71, València",
+				"muniCode": "46250",
+				"portalNumber": 71,
+				"lng": -0.3712,
+				"lat": 39.471199999999996
+			}
+		],
+		"PASEO BOCETO MODELO 72, Valencia|": [
+			{
+				"type": "portal",
+				"address": "PASEO BOCETO MODELO 72, València",
+				"muniCode": "46250",
+				"portalNumber": 72,
+				"lng": -0.3713,
+				"lat": 39.4713
+			}
+		],
+		"AVENIDA MUESTRA INVENTADO 74, Valencia|": [
+			{
+				"type": "portal",
+				"address": "AVDA MUESTRA INVENTADO 74, València",
+				"muniCode": "46250",
+				"portalNumber": 74,
+				"lng": -0.3715,
+				"lat": 39.4715
+			}
+		],
+		"PLAZA FICTICIO IMAGINARIO 75, Valencia|": [
+			{
+				"type": "portal",
+				"address": "PLAZA FICTICIO IMAGINARIO 75, València",
+				"muniCode": "46250",
+				"portalNumber": 75,
+				"lng": -0.3716,
+				"lat": 39.4716
+			}
+		],
+		"PASEO PRUEBA SUPUESTO 76, Valencia|": [
+			{
+				"type": "portal",
+				"address": "PASEO PRUEBA SUPUESTO 76, València",
+				"muniCode": "46250",
+				"portalNumber": 76,
+				"lng": -0.3717,
+				"lat": 39.4717
+			}
+		],
+		"CALLE MODELO FINGIDO 77, Valencia|": [
+			{
+				"type": "portal",
+				"address": "CALLE MODELO FINGIDO 77, València",
+				"muniCode": "46250",
+				"portalNumber": 77,
+				"lng": -0.3718,
+				"lat": 39.4718
+			}
+		],
+		"AVENIDA SIMULADO PATRON 78, Valencia|": [
+			{
+				"type": "portal",
+				"address": "AVDA SIMULADO PATRON 78, València",
+				"muniCode": "46250",
+				"portalNumber": 78,
+				"lng": -0.3719,
+				"lat": 39.4719
+			}
+		],
+		"PLAZA INVENTADO BOCETO 79, Valencia|": [
+			{
+				"type": "portal",
+				"address": "PLAZA INVENTADO BOCETO 79, València",
+				"muniCode": "46250",
+				"portalNumber": 79,
+				"lng": -0.372,
+				"lat": 39.472
+			}
+		],
+		"AVENIDA FINGIDO FICTICIO 40, Alicante/Alacant|": [
+			{
+				"type": "portal",
+				"address": "AVDA FINGIDO FICTICIO 40, Mutxamel",
+				"muniCode": "03090",
+				"portalNumber": 40,
+				"lng": -0.446,
+				"lat": 38.415
+			}
+		],
+		"PLAZA PATRON PRUEBA 41, Alicante/Alacant|": [
+			{
+				"type": "portal",
+				"address": "PLAZA PATRON PRUEBA 41, Mutxamel",
+				"muniCode": "03090",
+				"portalNumber": 41,
+				"lng": -0.446,
+				"lat": 38.415
+			}
+		]
+	},
+	"reverse": {}
+}

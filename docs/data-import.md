@@ -1829,6 +1829,8 @@ bun run etl:places --country es   # once (etl:es does it on its first run), then
 bun run etl:es                    # weekly (the register publishes monthly: unchanged extracts are skipped)
 bun run etl:es --dry-run          # everything, then roll back
 bun run etl:es --approve=<run_id> # accept what a blocked run reported
+bun run etl:es --geocode-limit 2000 # ask CartoCiudad for at most 2,000 new addresses this run
+bun run etl:es --point-lists none   # no regional list of points
 ```
 
 A Spanish page is a **centre** (centro or establecimiento sanitario), the
@@ -1850,6 +1852,45 @@ Verified on 26 November 2026 on each publisher's page.
 | REGCESS, monthly extracts (Ministerio de Sanidad)                                                               | `https://regcesslm.sanidad.gob.es/recesAdminWeb/lm/GetExcelListadoMensual?tipoListado={C1,C2,E}` (linked from the register's download page, regcess.mscbs.es) | XLSX, one worksheet, shared strings: `centros_C1.xlsx` 0.2 MB (929 hospitals), `centros_C2.xlsx` 18 MB (119,577 centres), `centros_E.xlsx` 5.6 MB (40,541 establishments); monthly, no date header |
 | IGN, OGC API Features: `administrativeunit` (Líneas Límite Municipales) and `nuc` (IGR Poblaciones, INE nuclei) | `https://api-features.ign.es/collections/{administrativeunit,nuc}/items?f=json&limit=10000&skipGeometry=true`, following the `next` links                     | GeoJSON without geometry: 8,294 units (4 MB) and 37,497 population centres (26 MB, 4 pages); places import only                                                                                    |
 
+The points of the centres (#329), verified on 2 December 2026 on each publisher's
+page:
+
+| Source (`geo_source`)                                                                            | Distribution                                                                                                                                                                           | Format, update, join                                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Comunidad de Madrid, "Centros, servicios y establecimientos sanitarios" (`es-madrid-centros`)    | `https://datos.comunidad.madrid/dataset/d8a0a444-adf5-4c04-8999-0eac3de52cb7/resource/2948b4da-8b39-42b7-b667-779a5284f39d/download/centros_servicios_establecimientos_sanitarios.csv` | CSV `;` with a BOM, 7.9 MB, one row per centre and care unit (45,994 rows with a point); daily. `centro_nro_registro` is REGCESS's `Código Autonómico` of the community's C1 and C2 centres; ETRS89 / UTM 30N             |
+| Comunidad de Madrid, "Oficinas de farmacia" (`es-madrid-farmacias`)                              | `https://datos.comunidad.madrid/dataset/2d682b1d-e2e8-4c6f-b902-7a3f108e2fb9/resource/904a161b-f339-4296-be61-1ae914494c89/download/oficinas_farmacia.csv`                             | CSV `;`, 0.3 MB, 2,959 pharmacies; weekly. `CODIGO_NACIONAL_CCN` is REGCESS's own code; UTM 30N with decimal commas                                                                                                       |
+| Junta de Castilla y León, "Registro de centros sanitarios de Castilla y León" (`es-cyl-centros`) | `https://analisis.datosabiertos.jcyl.es/api/explore/v2.1/catalog/datasets/registro-de-centros-sanitarios-de-castilla-y-leon/exports/csv?delimiter=%3B`                                 | CSV `;`, 3 MB, 10,488 centres; monthly (dated by the catalogue's `data_processed`: the export has no `Last-Modified`). `no_de_registro` (`37-C22-0582`) is the `Código Autonómico` with punctuation; `posicion` in WGS 84 |
+| Gobierno de Navarra, SITNA "Farmacias" (`es-navarra-farmacias`)                                  | `https://idena.navarra.es/descargas/DOTACI_Sym_Farmacias.zip`                                                                                                                          | Zipped point shapefile (Windows-1252), 602 pharmacies; when it changes. `IDFARMACIA` (`F00242`) is the `Código Autonómico`; UTM 30N                                                                                       |
+| Generalitat de Catalunya, "Establiments sanitaris autoritzats" (`es-cat-farmacies`)              | `https://analisi.transparenciacatalunya.cat/api/views/nrmq-ytje/rows.csv?accessType=DOWNLOAD`                                                                                          | CSV, 1.8 MB; weekly. Pharmacies only (`Codi tipus establiment = F`, 3,289 with a point); `Número registre` is the `Código Autonómico`, `Codi municipi` the INE code; WGS 84                                               |
+| Generalitat de Catalunya, "Clíniques dentals autoritzades" (`es-cat-dentals`)                    | `https://analisi.transparenciacatalunya.cat/api/views/67jd-4x4g/rows.csv?accessType=DOWNLOAD`                                                                                          | CSV, 1 MB, 3,630 clinics with a point; weekly. `Codi del centre` is the `Código Autonómico` of the C251 clinics                                                                                                           |
+| CartoCiudad's geocoder, IGN/CNIG (`es-cartociudad`)                                              | `https://www.cartociudad.es/geocoder/api/geocoder/candidates` and `/reverseGeocode`                                                                                                    | JSON, one address (or point) a request; asked for the addresses no list locates                                                                                                                                           |
+
+Only a list's code, point and municipality are read: never a holder's name
+(`TITULARES_NOMBRE`, `titularidad`, `TITULAR`, `Titular`), a tax number (`NIF`) or
+a phone. `ETL_ES_POINT_LISTS` (`--point-lists`) chooses the lists,
+`ETL_ES_POINTS_<LIST>_URL` overrides one, `ETL_ES_CARTOCIUDAD_URL` the geocoder.
+
+Considered and left out, with the reason:
+
+- **Euskadi** ("Farmacias y botiquines", "Centros de salud públicos", CC BY 4.0 on
+  opendata.euskadi.eus, compatible): no code joins REGCESS (`idif` is not the
+  regional code); the pharmacies join by phone and the centres by name only, which
+  can put a point on the wrong centre. CartoCiudad locates them from the register's
+  address instead.
+- **Illes Balears** ("Farmàcies", CKAN `cc-by`, compatible): its rows were last
+  edited in November 2020 and its file in April 2026, so a pharmacy that moved would
+  get its old point; CartoCiudad locates the register's current address.
+- **Comunitat Valenciana** (ICV centres layer, CKAN `cc-by`, compatible): 17 of
+  249 `cen_cod` match REGCESS, the rest only by name.
+- **CartoCiudad's health-service place names** (`SEIG_C_<code>`): they carry
+  REGCESS codes, but only 40% of a sample of 200 current centres was found, some
+  under older codes; their entrances are used when a candidate names the
+  centre's own street and number in brackets.
+- **Catalonia's opening hours** ("Equipaments de Catalunya", 964 public centres
+  with an "Horari" text, same licence): the licence allows them, but they join by
+  name and postcode only and Spanish pages have no model for a source's opening
+  hours yet; left for a follow-up.
+
 The register's server answers a descriptive client (`apercura-etl …`, the import's
 user agent); the old host regcess.mscbs.es refuses a bare browser user agent.
 `ETL_ES_C1_URL`, `ETL_ES_C2_URL`, `ETL_ES_E_URL` and `ETL_ES_PLACES_URL` (the
@@ -1862,9 +1903,37 @@ and not distort the data. Pages and the data sources page print "Fuente:
 Ministerio de Sanidad, REGCESS, actualizado {date}" (the date of the import that
 read the extracts). The IGN's data are under CC BY 4.0 (Orden FOM/2807/2015,
 Condiciones_licenciaUso_IGN.pdf), attributed as a derived work: "Obra derivada de
-Líneas Límite Municipales e IGR Poblaciones 2025 CC-BY 4.0 ign.es". Both are in
-`spain.registries` (`packages/core/src/country/es.ts`). OpenStreetMap is not
-used (ODbL share-alike).
+Líneas Límite Municipales e IGR Poblaciones 2025 CC-BY 4.0 ign.es". OpenStreetMap
+is not used (ODbL share-alike). The points' sources:
+
+- Madrid's two lists (CKAN `cc-by`, the CC BY 4.0 legal code), Castilla y León's
+  ("CC BY 4.0 ES") and Navarra's (CKAN `CC-BY-4.0`): "Fuente: {publisher}, {list},
+  CC BY 4.0, actualizado {date of its data}".
+- Catalonia's two lists, under the "Llicència oberta d'ús d'informació –
+  Catalunya" (web.gencat.cat/…/dades-obertes/llicencies): reuse, distribution,
+  public communication and derived works are allowed, citing "Generalitat de
+  Catalunya. Departament de Salut" with the date of the last update, without
+  altering the data or its meaning; **"No s'autoritza el subllicenciament de les
+  dades"**. Sub-licensing is granting others a licence to the data: Apercura does
+  not. Its pages show the points with the Generalitat's credit and date (public
+  communication), each deployment downloads the lists from the Generalitat itself
+  (the repository holds code and synthetic fixtures, never a Catalan row), and no
+  export, API or dump offers the points under another licence; one that ever did
+  would have to leave them out. Under those conditions the licence is compatible
+  with an open-source project whose data others reuse: they reuse it from the
+  Generalitat, under its licence.
+- CartoCiudad: "Se permite el uso libre y gratuito de los datos para cualquier
+  propósito legítimo, incluido el comercial y la publicación … siempre que se
+  mencionen la autoría y propiedad del siguiente modo: «CC BY 4.0
+  www.scne.es/productos.html#CartoCiudad»" (cartociudad.es/web/portal/faq). No
+  rate limit is published: the import asks four requests at a time, backs off on a
+  429 or a server error, and caches every answer (below).
+
+Every source is in `spain.registries` (`packages/core/src/country/es.ts`). The data
+page credits each with its licence and the date of its data (a list's own date:
+its file's `Last-Modified` or its catalogue's; REGCESS and CartoCiudad by the last
+import); a centre's page credits REGCESS, the IGN and the source of its own point
+(`sites.geo_source`).
 
 ### Identifiers
 
@@ -1873,16 +1942,19 @@ community's INE code first, `1328900001`), and the page URL ends with it
 (`/es/centro/clinica-dental-ejemplo-centro-1328900001`). A centre has one site,
 its address, keyed by the same code (`source` per extract: `es-regcess-c1`,
 `es-regcess-c2`, `es-regcess-e`), and one activity `{CCN}@{CCN}`. The regional
-code (`Código Autonómico`) is not used.
+code (`Código Autonómico`) is read only to find a centre's point in its
+community's list (folded to capitals and digits: `37-C22-0582` is `37C220582`); it
+is neither shown nor stored.
 
 ### Minimisation and what is left out
 
 - Read from a row: the centre code, type, name, community, province and INE
   municipality codes, municipality name, type of way, street, number, postcode,
-  phone, dependency group (public or private) and care units. **Never read into a
-  row, so never stored**: e-mail, fax, web address, regional code, health area,
-  functional dependency, authorisation dates, structural changes and beds. No
-  per-person register (REPS, the colegios' lists) is read.
+  phone, dependency group (public or private) and care units, and the regional
+  code to join the lists of points. **Never read into a row, so never stored**:
+  e-mail, fax, web address, health area, functional dependency, authorisation
+  dates, structural changes and beds. No per-person register (REPS, the colegios'
+  lists) is read.
 - A phone is stored as the centre's only when at most three rows of its extract
   carry it (`MAX_PHONE_ROWS`): a chain or a regional switchboard prints one
   number on many centres (`stats.sources.<extract>.counters.sharedPhones`);
@@ -1933,15 +2005,88 @@ Places (`directory.places`, `country = 'ES'`), from the IGN, imported once:
   `valencia`), unique within the province; the shared territories (province `53`)
   are left out.
 
-The register publishes **no coordinates**. A municipality's point is its capital
-population centre's (the IGN's `nuc` with the municipality flag), else its most
-populous centre's; 33 municipalities have none (8,099 of 8,132 located, 8,056 by
-their capital). A site is placed (`stageEs` in `src/merge-es.ts`) in the
-municipality of the register's INE code, else in its province, and located at the
-municipality's point: `geo_precision = 'city'`, `geo_source = 'centroid'`, never
-a map pin; a site whose municipality has no point has no location. Distances on
-Spanish pages are therefore approximate, which the pages say. No geocoder is
-called: addresses are not sent anywhere.
+A municipality's point is its capital population centre's (the IGN's `nuc` with
+the municipality flag), else its most populous centre's; 33 municipalities have
+none (8,099 of 8,132 located, 8,056 by their capital). A site is placed
+(`stageEs` in `src/merge-es.ts`) in the municipality of the register's INE code,
+else in its province, **always**: a point never moves a page to another
+municipality.
+
+### Points
+
+The register publishes **no coordinates**. A site is located
+(`src/sources/es/locate.ts`), best source first:
+
+1. **A regional list's point**, joined on the code the register gives the centre
+   (`Código Autonómico`, or the CCN for Madrid's pharmacies), at address precision
+   (`geo_precision = 'address'`, `geo_source` the list's id: a map pin).
+2. Else **CartoCiudad's entrance of its address** (`src/sources/es/cartociudad.ts`,
+   `geo_source = 'es-cartociudad'`): the register's address is asked for up to three
+   times, stopping at the first exact answer: `<type> <name> <number>, <town>`,
+   then without the type (the local language may write it otherwise: `Etorbidea`,
+   `Rúa`), then `<name> <number>` within the postcode. Only an entrance (`portal`) of
+   the register's own municipality (`muniCode`) on the same street is taken: its
+   own number at address precision, else the nearest number on the same side of
+   the street (ten numbers at most) at street precision. A health service's place
+   name that gives its entrance in brackets counts as an entrance. An address
+   without a number (`S/N`, a road's kilometre) is not asked for.
+3. Else **its municipality's point**, at city precision (`geo_source =
+   'centroid'`), as before: no map pin, and the page says its distance is the
+   municipality's.
+
+Search radius, distances, listings' order and maps all read `sites.location`, so
+they use the better point at once; JSON-LD gives `geo` for address and street
+precision only.
+
+**Checks.** A regional point is set aside (and the centre goes on to CartoCiudad),
+counted in `stats.points.lists.<list>.suspect` with up to twenty centre codes in
+`stats.points.suspectSamples`, when:
+
+- the list puts the centre in another municipality than the register (its INE
+  code, or its name for Madrid's lists): `municipality`;
+- more than twenty centres of the list share the point (a town's point, not an
+  address: 109 Castilla y León centres sit at one Valladolid point): `stack`;
+- it lies more than 10 km from the register's municipality's point and nearer
+  another municipality's point, and CartoCiudad's entrance nearest it
+  (`reverseGeocode`, cached by point) is in another municipality, or there is none:
+  `far`. Large municipalities pass this check (Madrid's outskirts, León's
+  villages): their nearest entrance is theirs.
+
+CartoCiudad's answers in another municipality are never taken
+(`stats.geocode.otherMunicipality`): the page stays where the register says, at
+its municipality's point.
+
+**Cache, volume and resuming.** Every answer is cached in `directory.geocode_cache`
+(provider `cartociudad`, keyed `es:<INE>|<type>|<name>|<number>|<postcode>`; the
+reverse lookups under `cartociudad-reverse`), written as it comes, two hundred at
+a time: a run stopped midway (a redeploy, a timeout) loses at most the last batch,
+and the next run goes on from there. A weekly run asks only for new or changed
+addresses (a few hundred); an address found nowhere is asked again after 90 days.
+Four requests at a time; a 429 or a server error is retried with a backoff; after
+ten failed addresses in a row the service is taken as down, the run stops asking,
+says so in `stats.sourceErrors.cartociudad` and exits `3`, and the centres it did
+not ask for keep the point they have. `--geocode-limit <n>` (`ETL_ES_GEOCODE_LIMIT`)
+asks for at most `n` addresses, in the order of their keys (province by province):
+the others keep their point, and the next run, which never skips while addresses
+are pending (`stats.geocode.pending`), goes on.
+
+**Measured on the live sources (2 December 2026).** Of 114,942 centres, the
+regional lists place 28,001 (Madrid's centres 10,298 of the 10,344 joined, its
+pharmacies 2,958 of 2,959, Castilla y León 7,273 of 7,640, Navarra 560 of 561,
+Catalonia's pharmacies 3,288 of 3,288 and dental clinics 3,624 of 3,629; 420 set
+aside: 199 Castilla y León and 28 Madrid points in stacks, 177 far points whose
+entrance is elsewhere, 16 in another municipality, mostly Madrid centres the list
+puts in Rivas-Vaciamadrid or Getafe). The other centres have 68,042 distinct
+numbered addresses (about 77,800 centres; about 9,100 have no number). A dry run
+asking CartoCiudad for 4,000 of them (Álava and Albacete entirely, then part of
+Alicante) found 3,170 at the address and 300 on the street (86.8%), 515 nowhere and
+15 only in another municipality, at 5.7 addresses a second (706 s; a random sample
+of 400 across Spain: 89%, 6.4 a second). The first run therefore asks for some
+64,000 addresses for **about three hours** (2.3 to 3.3 h at the rates measured),
+and about 95,500 centres (83%) end with a point: 28,001 from the lists, about
+67,500 from CartoCiudad. A cross-check of 278 list points against CartoCiudad's
+entrance of the same address: median 0 m, 90th percentile 31 m (Castilla y
+León's: median 13 m, 90th percentile 500 m).
 
 ### Guards
 
@@ -1955,13 +2100,25 @@ the sites in their municipality and 98% at a point (approvable). Then the
 breakers on Spain's own pages, as everywhere. A run that left an extract out
 never makes the next one skip unchanged files.
 
+Per point list: a file under 100 bytes, one that cannot be read (its header is
+not the list's), or one giving fewer than half the points it gave in the last
+run that read it is left out (`stats.sourceErrors.<list>`, exit `3`): the centres
+it would place keep the point they have. A run that left a list out, or left
+addresses to geocode, never makes the next one skip. An approval (`--approve`)
+holds for the same REGCESS extracts; the point lists (Madrid's change daily) may
+differ.
+
 ### Schedule and monitoring
 
 The scheduler runs `etl:es $ETL_ES_SCHEDULE_ARGS` every Monday at 08:30 UTC,
 after Czechia's import (`docker/crontab`; one advisory lock for every import).
-Alert on exit codes 1, 2 and 3 and on the import age: the extracts are monthly,
-so most weeks are `skipped` and the age of the last `succeeded` run can reach
-five weeks; alert above 40 days.
+Madrid's lists change every week, so a weekly run no longer skips: it runs in
+about two minutes and asks CartoCiudad only for new or changed addresses. The
+first run with points (release task `329-es-points`) holds the imports' lock for
+about three hours while it asks for some 64,000 addresses: a Monday import that
+starts meanwhile exits as for any other import running. Alert on exit codes 1, 2
+and 3 and on the import age: the extracts are monthly, and the age of the last
+`succeeded` run can reach five weeks when nothing changes; alert above 40 days.
 
 ```sql
 -- Spain's last runs: status, per-extract counters, placement and totals.
@@ -1969,6 +2126,10 @@ SELECT id, status, finished_at, stats -> 'sourceErrors' AS errors, stats -> 'sta
 	jsonb_object_agg(k, v -> 'counters') AS counters, stats -> 'totals' AS totals
 FROM directory.etl_runs, jsonb_each(coalesce(stats -> 'sources', '{}')) AS s (k, v)
 WHERE source = 'es' GROUP BY id ORDER BY id DESC LIMIT 5;
+
+-- Where the centres' points come from (#329): by source and precision.
+SELECT geo_source, geo_precision, count(*) FROM directory.sites
+WHERE source LIKE 'es-regcess-%' AND removed_at IS NULL GROUP BY 1, 2 ORDER BY 3 DESC;
 
 -- Days since the extracts last changed and were imported (alert above 40).
 SELECT max(finished_at) AS last_import, extract(day FROM now() - max(finished_at))::integer AS age_days

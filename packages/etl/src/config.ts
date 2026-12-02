@@ -24,7 +24,9 @@ import { DEFAULT_EE_ADS_URL } from "./sources/ee/ads";
 import { DEFAULT_EE_PHARMACIES_URL } from "./sources/ee/pharmacies";
 import { DEFAULT_EE_PLACES_URL } from "./sources/ee/places";
 import { EE_SOURCE_IDS, type EeFileId, type EeSourceId } from "./sources/ee/types";
+import { DEFAULT_CARTOCIUDAD_URL } from "./sources/es/cartociudad";
 import { DEFAULT_ES_PLACES_BASE } from "./sources/es/places";
+import { ES_POINT_LIST_IDS, ES_POINT_LISTS, type EsPointListId } from "./sources/es/points";
 import { ES_SOURCE_IDS, ES_SOURCES, type EsSourceId } from "./sources/es/types";
 import { defaultFiPlacesUrls, type FiPlacesFileId } from "./sources/fi/places";
 import { DEFAULT_PTV_API, PTV_CONCURRENCY } from "./sources/fi/ptv";
@@ -170,6 +172,8 @@ const VALUE_FLAGS = new Set([
 	"country",
 	"as-of",
 	"markets",
+	"point-lists",
+	"geocode-limit",
 ]);
 
 const flagString = (flags: ParsedArgs["flags"], name: string): string | null => {
@@ -628,10 +632,43 @@ export type EsOptions = {
 	urls: Record<EsSourceId, string>;
 	/** The IGN's OGC API Features for the places (`ETL_ES_PLACES_URL`). */
 	placesBase: string;
+	/**
+	 * The regional lists that give centres a point (`--point-lists`, `ETL_ES_POINT_LISTS`; all by
+	 * default, `none` for none).
+	 */
+	pointLists: EsPointListId[];
+	/** Each list's file (`ETL_ES_POINTS_<LIST>_URL`, e.g. `ETL_ES_POINTS_ES_MADRID_CENTROS_URL`). */
+	pointUrls: Record<EsPointListId, string>;
+	/** CartoCiudad's geocoder (`ETL_ES_CARTOCIUDAD_URL`). */
+	cartociudadUrl: string;
+	/**
+	 * At most this many addresses asked of CartoCiudad in a run (`--geocode-limit`,
+	 * `ETL_ES_GEOCODE_LIMIT`); the others keep the point they have until a later run. Null: no
+	 * limit; 0: none asked.
+	 */
+	geocodeLimit: number | null;
 	workDir: string | null;
 	appUrl: string | null;
 	revalidateSecret: string | null;
 };
+
+/** Parses a comma-separated list of Spanish point lists (`es-madrid-centros`), `none` for none. */
+export function parseEsPointLists(value: string | null | undefined): EsPointListId[] {
+	if (!value) return [...ES_POINT_LIST_IDS];
+	if (value.trim() === "none") return [];
+	const lists = value
+		.split(",")
+		.map((list) => list.trim())
+		.filter(Boolean);
+	for (const list of lists) {
+		if (!(ES_POINT_LIST_IDS as readonly string[]).includes(list)) {
+			throw new Error(
+				`Unknown Spanish point list "${list}" (one of ${ES_POINT_LIST_IDS.join(", ")})`,
+			);
+		}
+	}
+	return [...new Set(lists)] as EsPointListId[];
+}
 
 /** Parses a comma-separated list of Spanish extracts (`regcess-c1,regcess-e`); throws on unknown ones. */
 export function parseEsSources(value: string | null | undefined): EsSourceId[] {
@@ -677,10 +714,27 @@ export function buildEsOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 			"regcess-e": urlOf("regcess-e"),
 		},
 		placesBase: esPlacesBase(env),
+		pointLists: parseEsPointLists(flagString(flags, "point-lists") ?? env.ETL_ES_POINT_LISTS),
+		pointUrls: Object.fromEntries(
+			ES_POINT_LIST_IDS.map((list) => [
+				list,
+				env[`ETL_ES_POINTS_${list.toUpperCase().replace(/-/g, "_")}_URL`] ||
+					ES_POINT_LISTS[list].url,
+			]),
+		) as Record<EsPointListId, string>,
+		cartociudadUrl: env.ETL_ES_CARTOCIUDAD_URL || DEFAULT_CARTOCIUDAD_URL,
+		geocodeLimit: parseGeocodeLimit(flagString(flags, "geocode-limit") ?? env.ETL_ES_GEOCODE_LIMIT),
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
 		appUrl: offline ? null : env.APP_URL || null,
 		revalidateSecret: env.REVALIDATE_SECRET || null,
 	};
+}
+
+/** `--geocode-limit`: a count of addresses, or null (no limit) when not given. */
+function parseGeocodeLimit(value: string | null | undefined): number | null {
+	if (value === null || value === undefined || value.trim() === "") return null;
+	if (!/^\d+$/.test(value.trim())) throw new Error(`--geocode-limit needs a number, got ${value}`);
+	return Number(value.trim());
 }
 
 // ---------------------------------------------------------------------------

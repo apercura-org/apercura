@@ -214,38 +214,89 @@ export function lithuanianSourcesOf(): { name: string; attribution: string }[] {
 /** The REGCESS source of Spain's centres: its attribution takes the date of the data. */
 export const REGCESS_SOURCE_ID = "es-regcess";
 
+/** The IGN's units and population centres: their line names the year of their data itself. */
+const IGN_SOURCE_ID = "es-ign";
+
+/** CartoCiudad's geocoder: its line is dated by the last lookups (the last Spanish import). */
+export const CARTOCIUDAD_SOURCE_ID = "es-cartociudad";
+
 /**
- * The attribution of a Spanish source, word for word: the Ministry of Health's legal notice
- * asks for the source and the date of its last update ("Fuente: Ministerio de Sanidad, REGCESS,
- * actualizado 1 de diciembre de 2026"), so REGCESS's line takes the date of the import the page
- * is built from, written in Spanish whatever the interface. Without a date (no import recorded)
- * the line is the source alone.
+ * The sources of the Spanish centres' points (a site's `geo_source`, #329): the regional lists
+ * and CartoCiudad.
+ */
+export const ES_POINT_SOURCE_IDS: readonly string[] = [
+	"es-madrid-centros",
+	"es-madrid-farmacias",
+	"es-cyl-centros",
+	"es-navarra-farmacias",
+	"es-cat-farmacies",
+	"es-cat-dentals",
+	CARTOCIUDAD_SOURCE_ID,
+];
+
+/**
+ * The date of a Spanish source's data (`YYYY-MM-DD`): a point list's own (its catalogue's date,
+ * else its file's `Last-Modified`), else the day of the last Spanish import (REGCESS, whose
+ * extracts are monthly, and CartoCiudad, asked at each import); null before any import.
+ */
+export function spanishSourceDate(
+	sourceId: string,
+	status: {
+		importedAt: string;
+		files: Readonly<Record<string, string>>;
+		listDates?: Readonly<Record<string, string>>;
+	} | null,
+): string | null {
+	if (!status) return null;
+	if (sourceId === REGCESS_SOURCE_ID || sourceId === CARTOCIUDAD_SOURCE_ID)
+		return status.importedAt;
+	return status.listDates?.[sourceId] ?? status.files[sourceId] ?? status.importedAt;
+}
+
+/**
+ * The attribution of a Spanish source, word for word, written in Spanish whatever the interface:
+ * the Ministry of Health's legal notice asks for the source and the date of its last update
+ * ("Fuente: Ministerio de Sanidad, REGCESS, actualizado 1 de diciembre de 2026"), and so does the
+ * Generalitat's open licence ("Generalitat de Catalunya. Departament de Salut, actualizado …"):
+ * every list's line takes the date of its data. CartoCiudad's is the credit its terms ask for,
+ * with the day of the lookups ("consultado …"); the IGN's names its year itself. Without a date
+ * (no import recorded) the line is the source alone.
  */
 export function spanishAttribution(sourceId: string, updatedAt: string | null): string {
 	const registry = spain.registries.find((source) => source.id === sourceId);
 	const attribution = registry?.attribution ?? "";
-	if (sourceId !== REGCESS_SOURCE_ID || !updatedAt) return attribution;
+	if (sourceId === IGN_SOURCE_ID || !updatedAt || !attribution) return attribution;
 	const date = new Intl.DateTimeFormat("es-ES", {
 		dateStyle: "long",
 		timeZone: "UTC",
 	}).format(new Date(`${updatedAt.slice(0, 10)}T00:00:00Z`));
-	return `${attribution}, actualizado ${date}`;
+	return sourceId === CARTOCIUDAD_SOURCE_ID
+		? `${attribution}, consultado ${date}`
+		: `${attribution}, actualizado ${date}`;
 }
 
 /**
  * The sources a Spanish centre's page is built from, with the attribution each requires word for
  * word: REGCESS (Ministerio de Sanidad: its name, kind, care units and address), dated by
- * `updatedAt` (the last Spanish import, `YYYY-MM-DD`), and the IGN (CC BY 4.0), whose
- * communities, provinces and municipalities place it.
+ * `updatedAt` (the last Spanish import, `YYYY-MM-DD`), the IGN (CC BY 4.0), whose communities,
+ * provinces and municipalities place it, and the source of its point when it has one
+ * (`pointSources`: a regional list or CartoCiudad), dated by `dates` (by source id).
  */
 export function spanishSourcesOf(
 	updatedAt: string | null,
+	pointSources: readonly string[] = [],
+	dates: Readonly<Record<string, string>> = {},
 ): { name: string; attribution: string }[] {
+	const ids = new Set([
+		REGCESS_SOURCE_ID,
+		IGN_SOURCE_ID,
+		...pointSources.filter((id) => ES_POINT_SOURCE_IDS.includes(id)),
+	]);
 	return spain.registries
-		.filter((registry) => registry.attribution)
+		.filter((registry) => ids.has(registry.id) && registry.attribution)
 		.map((registry) => ({
 			name: registry.name,
-			attribution: spanishAttribution(registry.id, updatedAt),
+			attribution: spanishAttribution(registry.id, dates[registry.id] ?? updatedAt),
 		}));
 }
 
@@ -890,7 +941,7 @@ export function openDataSourcesOf(
 		language?: string;
 		sources?: readonly string[];
 		producedAt?: string | null;
-		/** Slovenia and Croatia: the date of each list's data, by source id. */
+		/** Slovenia, Croatia and Spain: the date of each list's data, by source id. */
 		dates?: Readonly<Record<string, string>>;
 	} = {},
 ): { name: string; attribution: string }[] {
@@ -898,7 +949,10 @@ export function openDataSourcesOf(
 	if (country === "GB") return ukSourcesOf(activities);
 	if (country === "CZ") return activities.length > 0 ? czechSourcesOf() : [];
 	if (country === "LT") return activities.length > 0 ? lithuanianSourcesOf() : [];
-	if (country === "ES") return activities.length > 0 ? spanishSourcesOf(sourceDate) : [];
+	if (country === "ES") {
+		// `sources`: the sources of the page's points; `dates`: the date of each source's data.
+		return activities.length > 0 ? spanishSourcesOf(sourceDate, sources, dates) : [];
+	}
 	if (country === "IT") {
 		return activities.length > 0
 			? italianSourcesOf(

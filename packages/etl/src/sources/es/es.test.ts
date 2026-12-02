@@ -45,6 +45,8 @@ describe("the REGCESS extracts", async () => {
 			units: [{ code: "U.44", label: "Odontología/Estomatología" }],
 			specialtyCode: null,
 			street: "Calle Alcala, 10",
+			way: { type: "CALLE", name: "ALCALA", number: 10 },
+			regionalCode: "R00001",
 			postcode: "28014",
 			city: "Madrid",
 			municipalityCode: "28079",
@@ -54,7 +56,8 @@ describe("the REGCESS extracts", async () => {
 			dependency: { code: "PRIVATE", label: "Privado" },
 		});
 		const serialized = JSON.stringify(all);
-		// E-mail, fax, web address, regional code, health area, dates: never read.
+		// E-mail, fax, web address, health area, dates: never read. The regional code is read only
+		// folded (`R00001`), the key of the regional lists' points.
 		for (const leak of ["example.invalid", "919990000", "R-", "AREA FICTICIA", "01/02/2003"]) {
 			expect(serialized).not.toContain(leak);
 		}
