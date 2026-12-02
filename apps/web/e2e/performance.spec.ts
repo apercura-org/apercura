@@ -69,6 +69,10 @@ const BUDGETS_KB: Record<string, number> = {
 	"/sk/zariadenie/lekaren-priklad-bl99001": 61,
 	"/sk/lekarne/banska-bystrica/banska-bystrica": 60,
 	"/sk": 60,
+	// Iceland (synthetic fixtures): a pharmacy, a municipality's listing, the home.
+	"/is/starfsstod/daemaapotek-reykjavik-1-aa7f96ece12": 61,
+	"/is/lyfjabudir/hofudborgarsvaedid/reykjavik": 60,
+	"/is": 60,
 };
 
 const manifest = JSON.parse(

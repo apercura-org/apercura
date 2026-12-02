@@ -91,6 +91,8 @@ const LOCALIZED = [
 	{ path: "/dk/findes-ikke", title: "Denne side findes ikke", lang: "da-DK", search: "Søg" },
 	// Slovakia, in Slovak.
 	{ path: "/sk/neexistuje", title: "Táto stránka neexistuje", lang: "sk-SK", search: "Hľadať" },
+	// Iceland, in Icelandic.
+	{ path: "/is/er-ekki-til", title: "Þessi síða er ekki til", lang: "is-IS", search: "Leita" },
 ];
 
 for (const { path, title, lang, search } of LOCALIZED) {
@@ -152,6 +154,10 @@ test("an address outside every locale gets the root 404", async ({ page }) => {
 	await expect(page.getByRole("link", { name: "Slovakia", exact: true })).toHaveAttribute(
 		"href",
 		"/sk",
+	);
+	await expect(page.getByRole("link", { name: "Iceland", exact: true })).toHaveAttribute(
+		"href",
+		"/is",
 	);
 	expect(await axeViolations(page)).toEqual([]);
 });

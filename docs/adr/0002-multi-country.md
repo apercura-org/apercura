@@ -1699,6 +1699,27 @@ only`: "one person at a time"; the full register only on request or permit (VERI
 
 ### Iceland (IS)
 
+- **Open since 2026-12-02 (#294), pharmacies, their branches and medical centres.** The
+  Icelandic Medicines Agency (Lyfjastofnun) publishes the list of every pharmacy and pharmacy
+  branch it supervises ("Öll apótek og lyfsölur", island.is/s/lyfjastofnun/apotek) and of the
+  medical centres it supervises ("Læknastöðvar", island.is/s/lyfjastofnun/laeknastodvar), both
+  read by its pages from a public API (`api.serlyfjaskra.is`, JSON, undated). Its legal disclaimer
+  ("Lagalegur fyrirvari", last updated 9 January 2023, VERIFIED on 2 December 2026 [IS4]) allows
+  reuse: "Heimilt er að endurnýta upplýsingar sem koma fram á vefsvæði Lyfjastofnunar svo
+  framarlega sem vísað er í heimildir á viðeigandi undirsíður." Every page carries "Heimild:
+  Lyfjastofnun" with the address of its list's page; the agency's logo is never used. The lists
+  name the pharmacist who holds each pharmacy's licence (`lyfsoluleyfishafi`), which is never
+  read, nor are the fax numbers, the e-mail addresses (often a named person's) or the ID numbers
+  (kennitala): places only. Imported: 79 pharmacies, 28 branches (lyfjaútibú, classes A, B and C,
+  each a page of its own, labelled as a branch) and 13 medical centres, keyed by a hash of their
+  kind and name since the lists number nothing. Places: GeoNames' municipalities (the National
+  Registry's four-digit codes, Tálknafjarðarhreppur and Skagabyggð read as the municipalities
+  that took them over in 2024), localities and postcodes (CC BY 4.0), in the eight regions; a
+  place is placed by the town at its postcode's point and shown there (city precision), its
+  address printing the post town in the nominative (`640 Húsavík`, in Norðurþing). Icelandic
+  interface (`is-IS`); legal pages under Icelandic law (lög nr. 30/2002, lög nr. 90/2018,
+  Persónuvernd), drafts for the owner's and an Icelandic lawyer's review. Phones on 116 of 120
+  pages, no booking, claims by document review.
 - **Registry.** Starfsleyfaskrá heilbrigðisstarfsfólks (Embætti landlæknis) on island.is: every
   health worker with a valid licence and specialist licences (VERIFIED [IS1][IS2]).
   `searchable website only`: "opin öllum" for lookup, no bulk download or licence found.
@@ -1708,7 +1729,8 @@ only`: "one person at a time"; the full register only on request or permit (VERI
   accurate (UNVERIFIED, secondary [IS3]).
 - **Market.** Icelandic. Practising in 2024: 1,801 doctors, 315 dentists, 3,989 nurses, 321
   midwives [EU1]. Heilsuvera (public portal with booking) and Noona (UNVERIFIED).
-- **Verdict.** Claimed pages only; very small market.
+- **Verdict.** Open with the Medicines Agency's places; the register of health workers stays
+  lookup-only, and no open list of hospitals or health centres was found.
 
 ### Ireland (IE)
 
@@ -2521,7 +2543,7 @@ first. Ireland, planned as `/ie-en`, opened under `/ie`, and Malta, planned as `
 | 25  | Slovakia       | `/sk`                     | Open in part: two regions' facilities and pharmacies      | Opened 2026-12-01 (#296): the Banská Bystrica (CC BY) and Trnava (CC BY 4.0) regions' eVÚC registers, 5,252 facilities and pharmacies, GeoNames places; the six other regions requested; Slovak interface; booking off                                                          |
 | 26  | Hungary        | `/hu`                     | Claimed pages                                             | Lookup-only register                                                                                                                                                                                                                                                            |
 | 27  | Bulgaria       | `/bg`                     | Claimed pages                                             | Lookup-only registers                                                                                                                                                                                                                                                           |
-| 28  | Iceland        | `/is`                     | Claimed pages                                             | Lookup-only register; very small                                                                                                                                                                                                                                                |
+| 28  | Iceland        | `/is`                     | Open: pharmacies, branches, medical centres               | Opened 2026-12-02 (#294): the Icelandic Medicines Agency's lists, reused with "Heimild: Lyfjastofnun" as its disclaimer asks (120 pharmacies, branches and medical centres), GeoNames places; Icelandic interface; booking off                                                  |
 | 29  | Liechtenstein  | `/li`                     | Claimed pages, with Switzerland                           | About 130 doctors                                                                                                                                                                                                                                                               |
 | 30  | Finland        | `/fi`, `/fi-sv`           | Directory of public health service locations (open, #173) | The Finnish Service Catalogue (PTV) under CC0; booking waits for the Kanta question (Act 784/2021); Swedish later                                                                                                                                                               |
 | 31  | Greece         | `/gr`                     | Not yet                                                   | Law 3418/2005 art. 17 bans indirect advertising; needs a Greek legal opinion first                                                                                                                                                                                              |
@@ -2833,6 +2855,7 @@ Market study (#82), labelled by country, all checked on 2026-11-25:
 - IS1. Starfsleyfaskrá heilbrigðisstarfsfólks: <https://island.is/starfsleyfaskra>
 - IS2. Embætti landlæknis, the register is open to all: <https://island.is/s/landlaeknir/frett/starfsleyfaskra-er-oellum-opin>
 - IS3. Health Personnel Act 34/2012: <https://www.althingi.is/lagas/nuna/2012034.html>
+- IS4. Lyfjastofnun, Lagalegur fyrirvari (last updated 9 January 2023): <https://island.is/s/lyfjastofnun/lagalegur-fyrirvari>
 - PT1. Ordem dos Médicos, registered doctors: <https://ordemdosmedicos.pt/area-medica>
 - PT2. Ordem dos Enfermeiros, register search: <https://www.ordemenfermeiros.pt/pesquisa-de-enfermeiros-registados/>
 - PT3. Ordem dos Médicos Dentistas, professional address in the search: <https://www.omd.pt/2021/04/domicilio-profissional-site/>

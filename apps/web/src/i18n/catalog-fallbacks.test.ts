@@ -17,6 +17,7 @@ import fr from "../../messages/fr.json";
 import frBE from "../../messages/fr-BE.json";
 import frCH from "../../messages/fr-CH.json";
 import hr from "../../messages/hr.json";
+import isIS from "../../messages/is.json";
 import it_ from "../../messages/it.json";
 import itCH from "../../messages/it-CH.json";
 import itIT from "../../messages/it-IT.json";
@@ -85,11 +86,12 @@ const OWN_LAYERS: Readonly<Record<Exclude<Locale, "en" | "en-GB" | "en-IE" | "en
 		"fr-BE": [fr, frBE],
 		"da-DK": [da],
 		"sk-SK": [sk],
+		"is-IS": [isIS],
 	};
 
 /** Market suffixes of the namespaces of a market's own pages (`PrivacyCz`, `DataSe`, `ImpressumAt`). */
 const LEGAL_NAMESPACE =
-	/^(?:LegalNotice|Impressum|Privacy|Terms|Accessibility|Data)(At|Gb|Cz|Es|It|De|Ch|Ee|Pl|No|Ie|Fi|Lt|Si|Cy|Lv|Se|Mt|Hr|Nl|Be|Sk|Dk)$/;
+	/^(?:LegalNotice|Impressum|Privacy|Terms|Accessibility|Data)(At|Gb|Cz|Es|It|De|Ch|Ee|Pl|No|Ie|Fi|Lt|Si|Cy|Lv|Se|Mt|Hr|Nl|Be|Sk|Dk|Is)$/;
 
 /**
  * Parts of the catalog only some markets' pages read, by key prefix (the longest prefix wins).
@@ -158,6 +160,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"PractitionerPage.dutchFacts": ["NL"],
 	"PractitionerPage.belgianFacts": ["BE"],
 	"PractitionerPage.danishFacts": ["DK"],
+	"PractitionerPage.icelandicFacts": ["IS"],
 	"PractitionerPage.croatianFacts": ["HR"],
 	"PractitionerPage.slovakFacts": ["SK"],
 	"PractitionerPage.swedishFacts": ["SE"],
@@ -179,7 +182,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"Institutional.registries.at-wien": ["AT"],
 	"Institutional.registries.at-sbg": ["AT"],
 	"Institutional.registries.at-sbg-zahn": ["AT"],
-	"Institutional.registries.geonames": ["BE", "CY", "DK", "EE", "FI", "LT", "LV", "NL", "SE"],
+	"Institutional.registries.geonames": ["BE", "CY", "DK", "EE", "FI", "IS", "LT", "LV", "NL", "SE"],
 	"Institutional.registries.be-geonames": ["BE"],
 	// Read by no locale's pages: the root page outside every market (in English and French), the
 	// development gallery (`/_ui`, not served in production), and the platform staff's screens.

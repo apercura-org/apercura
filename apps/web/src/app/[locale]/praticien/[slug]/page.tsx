@@ -7,6 +7,7 @@ import {
 	esKindSlugOf,
 	fiKindSlugOf,
 	hrKindSlugOf,
+	icelandKindSlugOf,
 	isHrFacilityProfession,
 	nlKindSlugOf,
 	noKindSlugOf,
@@ -230,12 +231,11 @@ export default async function PractitionerPage({ params }: Props) {
 	const content = ownerContentOf(payload, photoUrl);
 	const professionSlug = payload.listingSlug ?? "";
 	// A Spanish centre's, German facility's, Estonian provider's, Norwegian establishment's,
-	// Cypriot, Swedish, Dutch or Danish facility's, or Croatian institution's kind has a singular
-	// label of its own ("Consultorio local", "Reha-Klinik", "Perearstikeskus", "Legekontor",
-	// "Φαρμακείο", "Öppenvårdsapotek", "Apoteksfilial", "Poliklinika").
-	// Cypriot, Swedish, Dutch or Slovak facility's, or Croatian institution's kind has a singular
-	// "Φαρμακείο", "Öppenvårdsapotek", "Všeobecná ambulancia pre dospelých", "Poliklinika"). A
-	// Slovak facility named after its doctor still says first what it is.
+	// Cypriot, Swedish, Dutch, Danish, Icelandic or Slovak facility's, or Croatian institution's
+	// kind has a singular label of its own ("Consultorio local", "Reha-Klinik", "Perearstikeskus",
+	// "Legekontor", "Φαρμακείο", "Öppenvårdsapotek", "Apoteksfilial", "Lyfjaútibú", "Všeobecná
+	// ambulancia pre dospelých", "Poliklinika"). A Slovak facility named after its doctor still says
+	// first what it is.
 	const professionLabel =
 		labels.profession(
 			esKindSlugOf(payload.professionCode) ??
@@ -247,6 +247,7 @@ export default async function PractitionerPage({ params }: Props) {
 				seKindSlugOf(payload.professionCode) ??
 				nlKindSlugOf(payload.professionCode) ??
 				dkKindSlugOf(payload.professionCode) ??
+				icelandKindSlugOf(payload.professionCode) ??
 				hrKindSlugOf(payload.professionCode) ??
 				skKindSlugOf(payload.professionCode) ??
 				professionSlugOf(payload.professionCode),

@@ -253,3 +253,20 @@ export function transliterateCyrillic(text: string): string {
 
 const CYRILLIC = /[\u0400-\u04ff]/;
 const CYRILLIC_ALL = /[\u0400-\u04ff]/g;
+
+/** Icelandic letters NFKD leaves whole, as Icelandic URLs write them without the letters. */
+const ICELANDIC_LETTERS: Record<string, string> = {
+	þ: "th",
+	Þ: "th",
+	ð: "d",
+	Ð: "d",
+};
+
+/**
+ * {@link slugify} for Icelandic text: `þ` reads `th` (`Þórshöfn` -> `thorshofn`), `ð` `d`
+ * (`Garðabær` -> `gardabaer`), `æ` `ae` and `ö` `o` (`Höfn` -> `hofn`), as Icelandic addresses on
+ * the web write them (`hafnarfjordur`, `isafjardarbaer`).
+ */
+export function slugifyIs(text: string): string {
+	return slugify(text.replace(/[þÞðÐ]/g, (char) => ICELANDIC_LETTERS[char] ?? char));
+}

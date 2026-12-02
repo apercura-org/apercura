@@ -160,6 +160,7 @@ const PLACES: Record<MarketCountry, PlaceSuggestion[]> = {
 	DK: [populated(62_000, 110, "Viborg", "viborg", "midtjylland", "791")],
 	// Slovakia's municipalities, in the districts of the regions covered.
 	SK: [populated(78_484, 110, "Banská Bystrica", "banska-bystrica", "banska-bystrica", "508438")],
+	IS: [populated(19_000, 120, "Akureyri", "akureyri", "nordurland-eystra", "6000")],
 };
 
 const LANDINGS = new Set([

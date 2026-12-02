@@ -1,0 +1,2241 @@
+{
+	"Metadata": {
+		"title": "Apercura",
+		"description": "Opin skrá yfir apótek og læknastöðvar á Íslandi: öll apótek, lyfjaútibú og læknastöðvar á listum Lyfjastofnunar.",
+		"proTitle": "Síðan ykkar er þegar til · Apercura",
+		"proDescription": "Hlutlæg síða fyrir hvert apótek, lyfjaútibú og hverja læknastöð á listum Lyfjastofnunar. Finnið síðuna ykkar og takið hana yfir án endurgjalds.",
+		"searchTitle": "Leit · Apercura",
+		"galleryTitle": "Íhlutasafn · Apercura",
+		"homeTitle": "Apercura · Apótek og læknastöðvar á Íslandi"
+	},
+	"Site": {
+		"skipLink": "Fara í efni",
+		"wordmark": "Apercura",
+		"homeLink": "Apercura, forsíða",
+		"runningHead": "Opin skrá yfir apótek og læknastöðvar á Íslandi",
+		"navLabel": "Aðalvalmynd",
+		"navPro": "Fyrir starfsstöðvar",
+		"navPatients": "Fyrir almenning",
+		"folio": "Síða {number}",
+		"externalLink": "opnar annan vef",
+		"footer": {
+			"free": "Án endurgjalds fyrir starfsstöðvar og almenning.",
+			"license": "Frumkóði undir AGPL-3.0-leyfinu",
+			"noAds": "Engar einkunnir, engar auglýsingar, engin keypt röðun."
+		},
+		"folioRpps": "Nr. {rpps}",
+		"home": "Forsíða",
+		"breadcrumbs": "Þú ert hér",
+		"footerNav": {
+			"label": "Um Apercura",
+			"directory": "Yfirlit",
+			"guides": "Leiðbeiningar",
+			"about": "Um vefinn",
+			"openSource": "Opinn frumkóði",
+			"data": "Gögn og heimildir",
+			"accessibility": "Aðgengi",
+			"privacy": "Persónuvernd",
+			"legal": "Lagalegar upplýsingar",
+			"terms": "Skilmálar",
+			"international": "Apercura í öðrum löndum"
+		},
+		"theme": {
+			"label": "Útlit",
+			"light": "Ljóst",
+			"dark": "Dökkt",
+			"system": "Eins og kerfið"
+		}
+	},
+	"LocaleSwitcher": {
+		"label": "Tungumál",
+		"locale": "{locale, select, fr {Français} en {English} de {Deutsch} es {Español} it {Italiano} nl {Nederlands} other {Óþekkt tungumál}}",
+		"current": "Tungumál: <value>{language}</value>"
+	},
+	"CountrySwitcher": {
+		"label": "Land",
+		"current": "Land: <value>{country}</value>"
+	},
+	"ErrorPages": {
+		"notFound": {
+			"metaTitle": "Síðan finnst ekki · Apercura",
+			"title": "Þessi síða er ekki til",
+			"body": "Ef til vill er slóðin rangt skrifuð, eða síðan hefur verið fjarlægð. Leitaðu í yfirlitinu, eða byrjaðu upp á nýtt á einhverri síðunni hér fyrir neðan.",
+			"rootBody": "Ef til vill er slóðin rangt skrifuð, eða síðan hefur verið fjarlægð. Veldu land til að leita í yfirliti þess.",
+			"nextHeading": "Annars staðar á Apercura",
+			"home": "Forsíðan",
+			"directory": "Yfirlit eftir stöðum",
+			"international": "Apercura í hverju landi"
+		},
+		"error": {
+			"metaTitle": "Síðan er ekki tiltæk · Apercura",
+			"title": "Ekki tókst að birta þessa síðu",
+			"body": "Eitthvað fór úrskeiðis hjá okkur þegar síðan var sett saman. Reyndu aftur; ef það gengur enn ekki, komdu aftur eftir nokkrar mínútur.",
+			"retry": "Reyna aftur",
+			"home": "Aftur á forsíðu",
+			"reference": "Tilvísun fyrir aðstoð: {digest}"
+		}
+	},
+	"Search": {
+		"label": "Finna apótek eða læknastöð",
+		"who": "Hvað?",
+		"whoHint": "Nafn, eða til dæmis apótek, læknastöð",
+		"where": "Hvar?",
+		"whereHint": "Bær, sveitarfélag eða póstnúmer",
+		"submit": "Leita",
+		"market": "Land",
+		"markets": {
+			"FR": "Frakkland",
+			"AT": "Austurríki",
+			"GB": "Bretland",
+			"CZ": "Tékkland",
+			"IT": "Ítalía",
+			"CH": "Sviss",
+			"SI": "Slóvenía",
+			"ES": "Spánn",
+			"DE": "Þýskaland",
+			"LV": "Lettland",
+			"LT": "Litháen",
+			"EE": "Eistland",
+			"PL": "Pólland",
+			"NO": "Noregur",
+			"IE": "Írland",
+			"FI": "Finnland",
+			"CY": "Kýpur",
+			"SE": "Svíþjóð",
+			"MT": "Malta",
+			"HR": "Króatía",
+			"NL": "Holland",
+			"BE": "Belgía",
+			"SK": "Slóvakía",
+			"DK": "Danmörk",
+			"IS": "Ísland"
+		}
+	},
+	"HomePage": {
+		"title": "Finndu apótek eða læknastöð á Íslandi",
+		"hook": "Hvert apótek, lyfjaútibú og hver læknastöð á listum Lyfjastofnunar hefur þegar sína síðu.",
+		"figure": "{count, plural, one {# síða, án endurgjalds fyrir alla.} other {# síður, án endurgjalds fyrir alla.}}",
+		"quickAccess": "Flýtileiðir",
+		"specimen": {
+			"intro": "Svona lítur síða út þegar opinber listi hefur fyllt hana út, áður en starfsstöðin tekur hana yfir: þekktar upplýsingar eru útfylltar og hinar segja skýrt að upplýsingarnar vanti."
+		},
+		"howItWorks": {
+			"heading": "Svona virkar þetta",
+			"search": {
+				"title": "Leitaðu",
+				"body": "Skrifaðu nafn eða það sem þú leitar að, og bæ eða póstnúmer."
+			},
+			"page": {
+				"title": "Lestu síðuna"
+			},
+			"contact": {
+				"title": "{phones, select, most {Hringdu eða bókaðu} some {Hringdu eða farðu á staðinn} other {Rataðu á staðinn}}",
+				"body": "{phones, select, most {Hringdu beint af síðunni, eða bókaðu á netinu þar sem það er í boði.} some {Hringdu af síðunni þegar hún gefur upp númer, eða finndu heimilisfangið og leiðina þangað.} other {Á síðunni finnur þú heimilisfangið og leiðina þangað.}}"
+			}
+		},
+		"pillarsHeading": "Loforð Apercura",
+		"columns": {
+			"number": "Nr.",
+			"commitment": "Loforð"
+		},
+		"pillars": {
+			"free": {
+				"title": "Án endurgjalds",
+				"description": "Án endurgjalds fyrir starfsstöðvar og almenning, án áskriftar og án þóknunar."
+			},
+			"openSource": {
+				"title": "Opinn frumkóði",
+				"description": "Allur frumkóðinn er birtur undir AGPL-3.0-leyfinu."
+			},
+			"hostedInFrance": {
+				"title": "Heilbrigðisgögn hýst í Frakklandi",
+				"description": "Heilbrigðisgögn eru hýst í Frakklandi hjá HDS-vottuðum þjónustuaðila ({host}) og dulkóðuð í hugbúnaðinum sjálfum."
+			},
+			"encrypted": {
+				"title": "Dulkóðaðar upplýsingar",
+				"description": "Skjöl til að taka yfir síðu, villutilkynningar og, þar sem bókun á netinu er opin, tímabókanir eru dulkóðuð í hugbúnaðinum sjálfum."
+			},
+			"noTracking": {
+				"title": "Engin rakning",
+				"description": "Lestu og leitaðu án aðgangs og án vafrakaka. Engar auglýsingar, engin rakning þriðju aðila, og heilsufarsupplýsingar eru aldrei notaðar í auglýsingar eða gervigreindarprófílgerð og aldrei afhentar samstarfsaðilum."
+			},
+			"selfHostable": {
+				"title": "Hægt að reka á eigin þjóni",
+				"description": "Allan vettvanginn má keyra með Docker á eigin innviðum, innflutning opinna gagna meðtalinn."
+			}
+		},
+		"registry": {
+			"heading": "Byggt á opinberum listum",
+			"intro": "Hver síða byggir á listum Lyfjastofnunar yfir öll apótek og lyfsölur og yfir læknastöðvar sem stofnunin hefur eftirlit með, um allt land: apótekin, lyfjaútibú þeirra og læknastöðvarnar. Sjúkrahús, heilsugæslustöðvar, heimilislæknar, tannlæknar og aðrar starfsstöðvar eru ekki í yfirlitinu: enginn opinn listi er til yfir þær. Landshlutar, sveitarfélög og póstnúmer koma frá GeoNames. Enginn greiðir fyrir að vera í yfirlitinu.",
+			"doctors": "Læknar",
+			"dentists": "Tannlæknar",
+			"midwives": "Ljósmæður",
+			"nurses": "Hjúkrunarfræðingar",
+			"withAddress": "Þar af með opinbert heimilisfang",
+			"sourceLabel": "Heimild",
+			"sourceName": "Lyfjastofnun",
+			"updatedLabel": "Tölur frá"
+		},
+		"pro": {
+			"heading": "Rekur þú apótek eða læknastöð?",
+			"body": "Síðan ykkar er þegar til. Það kostar ekkert að taka hana yfir.",
+			"cta": "Finna síðuna okkar"
+		},
+		"tagline": "Opin skrá yfir apótek og læknastöðvar á Íslandi, af listum Lyfjastofnunar.",
+		"status": "Í vinnslu.",
+		"market": {
+			"listingsHeading": "Eftir tegund",
+			"placesHeading": "Eftir landshluta",
+			"moreListings": "Sýna fleiri"
+		}
+	},
+	"ProPage": {
+		"title": "Síða starfsstöðvarinnar ykkar er þegar til.",
+		"lead": "Apercura birtir hlutlæga síðu fyrir hvert apótek, lyfjaútibú og hverja læknastöð á listum Lyfjastofnunar. Finnið síðuna ykkar, takið hana yfir án endurgjalds og bætið við hana.",
+		"search": {
+			"label": "Finna síðu starfsstöðvarinnar",
+			"field": "Nafn starfsstöðvarinnar",
+			"hint": "Nafnið eins og það stendur á lista Lyfjastofnunar",
+			"submit": "Finna síðuna"
+		},
+		"stepsHeading": "Takið síðuna yfir í þremur skrefum",
+		"steps": {
+			"find": {
+				"title": "Finnið síðu starfsstöðvarinnar",
+				"description": "Leitið að nafninu, eða opnið síðuna og veljið „Taka yfir þessa síðu“. Eyðublaðið tekur líka við enda slóðar síðunnar (til dæmis a3fa9c01b2e) eða allri slóðinni. Síðan er þegar útfyllt með upplýsingunum af lista Lyfjastofnunar."
+			},
+			"verify": {
+				"title": "Sýnið að þið komið fram fyrir hönd starfsstöðvarinnar",
+				"description": "Stofnið aðgang með netfanginu ykkar og öðrum auðkenningarþætti, og sendið skjal: útdrátt úr fyrirtækjaskrá, lyfsöluleyfi eða umboð á bréfsefni starfsstöðvarinnar. Starfsmaður okkar fer yfir það, yfirleitt innan 48 klukkustunda. Eruð þið ekki með skjal við höndina? Hafið samband við okkur af síðu starfsstöðvarinnar."
+			},
+			"complete": {
+				"title": "Bætið við síðuna",
+				"description": "Bætið við mynd, opnunartíma, tungumálum og kynningu á starfsstöðinni. Apercura býður ekki upp á bókun á netinu á Íslandi."
+			}
+		},
+		"sampleHeading": "Svona lítur síða út áður en hún er tekin yfir",
+		"sampleNote": "Uppdiktað dæmi: þessi starfsstöð er ekki til.",
+		"factsHeading": "Hlutlæg, og eins fyrir alla",
+		"facts": "Síðurnar innihalda aðeins hlutlægar upplýsingar. Engar einkunnir, engar auglýsingar og engin keypt röðun: allar starfsstöðvar eru sýndar á sama hátt.",
+		"benefitsIntro": "Þessi síða byggir á opinberum lista. Takið hana yfir til að yfirfara hana og bæta við hana:",
+		"benefits": [
+			"án endurgjalds, án áskriftar og án skuldbindingar;",
+			"mynd, opnunartími og tungumál;",
+			"kynning á starfsstöðinni;",
+			"tölfræði um hverjir skoða síðuna;",
+			"deilipakki: hlekkur, QR-kóði og veggspjald."
+		]
+	},
+	"SearchPage": {
+		"title": "Leit",
+		"query": "Þú leitaðir að „{who}“",
+		"queryWhere": "Þú leitaðir að „{who}“, staður: „{where}“",
+		"queryOnlyWhere": "Þú leitaðir eftir stað: „{where}“",
+		"emptyTitle": "Engin starfsstöð passar við leitina",
+		"emptyBody": "Athugaðu stafsetninguna, prófaðu nálægt sveitarfélag eða víðara orð eins og „apótek“.",
+		"queryNear": "Þú leitaðir að „{who}“ nálægt þér",
+		"queryOnlyNear": "Starfsstöðvar nálægt þér (áætlaðar fjarlægðir)",
+		"startTitle": "Að hverju leitar þú?",
+		"startBody": "Skrifaðu nafn apóteks eða læknastöðvar, eða til dæmis apótek eða læknastöð, í „Hvað?“, og bæ, sveitarfélag eða póstnúmer í „Hvar?“. Þú getur líka flett í yfirlitinu eftir landshluta og sveitarfélagi.",
+		"noMoreTitle": "Engar fleiri niðurstöður",
+		"browseDirectory": "Fletta í yfirlitinu",
+		"rppsTitle": "Engin opinber síða hefur númerið {rpps}",
+		"rppsBody": "Númerið er ekki gilt, eða starfsstöðin hefur enga opinbera síðu: yfirlitið sýnir aðeins apótek, lyfjaútibú og læknastöðvar af listum Lyfjastofnunar. Sá sem rekur starfsstöðina getur samt fundið síðuna og tekið hana yfir.",
+		"rppsPro": "Starfsstöðvar: finnið síðuna ykkar",
+		"ambiguousTitle": "Fleiri en einn staður heitir „{where}“",
+		"ambiguousBody": "Veldu þann sem þú átt við:",
+		"unknownPlaceTitle": "Við þekkjum ekki staðinn „{where}“",
+		"unknownPlaceSuggest": "Áttir þú við einn af þessum stöðum?",
+		"unknownPlaceBody": "Athugaðu stafsetninguna, eða skrifaðu póstnúmer.",
+		"unlistedTitle": "„{who}“ er ekki í yfirlitinu enn",
+		"unlistedBody": "Á Íslandi sýnir yfirlitið enn sem komið er starfsstöðvar, ekki starfsfólkið sem vinnur þar: öll apótek, lyfjaútibú og læknastöðvar á listum Lyfjastofnunar. Enginn opinn listi er til yfir sjúkrahús, heilsugæslustöðvar, heimilislækna, tannlækna, sjúkraþjálfara eða sálfræðinga. Leitaðu frekar að nafni apóteks eða læknastöðvar, eða flettu í yfirlitinu.",
+		"regionalGapTitle": "{area}: ekki komið enn",
+		"regionalGapBody": "{listing}: Opnu listarnir sem yfirlitið byggir á ná enn sem komið er aðeins yfir þessi svæði: {areas}. Leitaðu á stað þar, eða sjáðu öll svæðin sem eru komin.",
+		"regionalGapBodyMany": "{listing}: Opnu listarnir sem yfirlitið byggir á ná enn sem komið er aðeins yfir hluta svæðanna ({count} alls), ekki þetta enn. Sjáðu öll svæðin sem eru komin.",
+		"regionalGapHub": "Sjá svæðin sem eru komin",
+		"departmentPlace": "Landshluti",
+		"regionPlace": "Landshluti",
+		"resultsHeading": "Niðurstöður",
+		"establishmentsHeading": "Rekstraraðilar",
+		"establishmentsLead": "Rekstraraðilarnir sem bera nafn sem passar við leitina.",
+		"range": "Niðurstöður {from} til {to}",
+		"count": "{count, plural, one {# niðurstaða} other {# niðurstöður}}",
+		"countWhere": "{count, plural, one {{where}: # niðurstaða} other {{where}: # niðurstöður}}",
+		"countNear": "{count, plural, one {# niðurstaða nálægt þér} other {# niðurstöður nálægt þér}}",
+		"countMore": "{count, plural, one {Fleiri en # niðurstaða} other {Fleiri en # niðurstöður}}",
+		"countMoreWhere": "{count, plural, one {{where}: fleiri en # niðurstaða} other {{where}: fleiri en # niðurstöður}}",
+		"countMoreNear": "{count, plural, one {Fleiri en # niðurstaða nálægt þér} other {Fleiri en # niðurstöður nálægt þér}}",
+		"orderName": "Niðurstöðunum er raðað eftir því hve vel nafnið passar, og síðan í stafrófsröð. Enginn greiðir fyrir að komast ofar.",
+		"orderNear": "Niðurstöðunum er raðað eftir fjarlægð frá þér. Enginn greiðir fyrir að komast ofar.",
+		"bookingNotOpen": "Apercura býður ekki upp á bókun á netinu á Íslandi: {phone, select, yes {hringdu í starfsstöðina, eða komdu við.} other {hafðu beint samband við starfsstöðina.}}",
+		"action": {
+			"call": "Hringja í {phone}",
+			"establishment": "Í gegnum rekstraraðilann",
+			"locum": "Afleysing: engin bein bókun",
+			"page": "Sjá síðuna",
+			"noPhone": "Ekkert símanúmer birt",
+			"nextFree": "Bóka: {slot}"
+		},
+		"distance": "Um {km} km í burtu",
+		"pagination": "Síður með niðurstöðum",
+		"previous": "Fyrri niðurstöður",
+		"next": "Fleiri niðurstöður",
+		"map": {
+			"show": "Sýna á korti",
+			"hide": "Fela kortið",
+			"region": "Kort af niðurstöðunum",
+			"fallback": "Kortið er að hlaðast. Listinn hér að ofan hefur öll heimilisföngin."
+		},
+		"outsidePlace": "Utan svæðisins {where}",
+		"bookingOpenSome": "Sumar starfsstöðvar taka við bókunum á netinu: næsti lausi tími þeirra er sýndur. {phone, select, yes {Hringdu í hinar.} other {Hafðu beint samband við hinar.}}",
+		"notCoveredTitle": "Apercura nær ekki enn til {country}",
+		"notCoveredBody": "Enn sem komið er sýnir Apercura staðina í þessum löndum. Veldu eitt til að leita þar:"
+	},
+	"Practitioner": {
+		"rpps": "Nr.",
+		"status": {
+			"unclaimed": "Síða sem hefur ekki verið tekin yfir",
+			"claimed": "Yfirtekin síða",
+			"verified": "Staðfest síða"
+		},
+		"statusNote": {
+			"unclaimed": "Byggð á opinberum lista Lyfjastofnunar. Starfsstöðin hefur ekki bætt við síðuna enn.",
+			"verified": "Starfsstöðin hefur bætt við síðuna, eftir að yfirtakan var staðfest."
+		},
+		"notProvided": "Ekki tilgreint",
+		"notProvidedList": "Ekki tilgreint: {fields}",
+		"fields": {
+			"profession": "Tegund",
+			"specialty": "Sérgrein",
+			"address": "Heimilisfang",
+			"phone": "Sími",
+			"hours": "Opnunartími",
+			"languages": "Tungumál",
+			"convention": "Samningur",
+			"booking": "Bókun á netinu",
+			"access": "Aðgengi"
+		},
+		"sitesHeading": "Heimilisfang",
+		"otherSites": "{count, plural, one {# annar staður} other {# aðrir staðir}}",
+		"directions": "Leiðarlýsing",
+		"providers": {
+			"openStreetMap": "OpenStreetMap",
+			"appleMaps": "Apple Kort",
+			"googleMaps": "Google Maps"
+		},
+		"mapLabel": "Kort: {place}",
+		"mapPin": "Staðsetning {place}",
+		"source": {
+			"label": "Heimild",
+			"name": "Lyfjastofnun",
+			"updated": "Uppfært",
+			"retrieved": "Sótt"
+		},
+		"action": {
+			"title": "Samband",
+			"book": {
+				"statement": "Bókun á netinu er opin. Hún er án endurgjalds og krefst engins aðgangs.",
+				"label": "Bóka tíma"
+			},
+			"call": {
+				"statement": "Apercura býður ekki upp á bókun á netinu á Íslandi. Hafðu samband við starfsstöðina, eða komdu við.",
+				"label": "Hringja í {phone}",
+				"labelAt": "Hringja í {place}, {phone}"
+			},
+			"establishment": {
+				"statement": "Tímar eru bókaðir hjá {establishment}.",
+				"label": "Bóka hjá {establishment}"
+			},
+			"locum": {
+				"statement": "Þessi læknir er í afleysingum og er ekki hægt að bóka beint.",
+				"hint": "Bókaðu tíma á stofunni þar sem afleysingalæknirinn starfar núna."
+			}
+		},
+		"slots": {
+			"heading": "Veldu tíma",
+			"label": "Lausir tímar",
+			"now": "núna",
+			"unavailable": "ekki laus",
+			"selected": "Valið: {slot}",
+			"emptyDay": "Engir lausir tímar þennan dag",
+			"past": "liðinn"
+		},
+		"professions": {
+			"gp": "Heimilislæknir",
+			"dentist": "Tannlæknir",
+			"midwife": "Ljósmóðir",
+			"physio": "Sjúkraþjálfari"
+		},
+		"specimen": "Dæmi, ekki raunveruleg starfsstöð"
+	},
+	"Map": {
+		"map": "Kort",
+		"marker": "Kortamerki",
+		"zoomIn": "Þysja inn",
+		"zoomOut": "Þysja út",
+		"resetBearing": "Dragðu til að snúa kortinu, smelltu til að snúa norðri upp",
+		"toggleAttribution": "Sýna eða fela heimildir kortsins",
+		"mapFeedback": "Athugasemdir um kortið",
+		"logo": "Merki MapLibre",
+		"closePopup": "Loka",
+		"scrollZoomWindows": "Notaðu Ctrl + skrun til að þysja kortið",
+		"scrollZoomMac": "Notaðu ⌘ + skrun til að þysja kortið",
+		"twoFingers": "Notaðu tvo fingur til að færa kortið"
+	},
+	"PractitionerPage": {
+		"metaTitle": "{name}, {occupation} · Apercura",
+		"metaTitlePlace": "{name}, {occupation}, {place} · Apercura",
+		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {heimilisfang, sími og verð} other {heimilisfang og verð}}} other {{phone, select, yes {heimilisfang, sími og tegund starfsstöðvar} other {heimilisfang og tegund starfsstöðvar}}}}, af listum Lyfjastofnunar.",
+		"metaDescriptionPlace": "{name}, {occupation}, {place}: {fees, select, sector {{phone, select, yes {heimilisfang, sími og verð} other {heimilisfang og verð}}} other {{phone, select, yes {heimilisfang, sími og tegund starfsstöðvar} other {heimilisfang og tegund starfsstöðvar}}}}, af listum Lyfjastofnunar.",
+		"unknownProfession": "Starfsstöð",
+		"professionHeading": "Starfsstöðin",
+		"otherQualifications": "Aðrar upplýsingar",
+		"fieldsOfCare": "Meðferðarsvið",
+		"ownership": "Rekstrarform",
+		"ownershipPublic": "Opinber",
+		"ownershipPrivate": "Einkarekin",
+		"practiceType": "Tegund",
+		"switchboard": "{phone} (skiptiborð)",
+		"establishment": "Rekstraraðili",
+		"unnamedPlace": "Heimilisfang",
+		"asideLabel": "Um þessa síðu",
+		"action": {
+			"callNotYetOpen": "Apercura býður ekki upp á bókun á netinu á Íslandi. Hafðu samband við starfsstöðina, eða komdu við.",
+			"establishmentLink": "Hafa samband við rekstraraðilann",
+			"noPhone": "Listinn sem síðan byggir á gefur ekki upp símanúmer.",
+			"noPhoneHint": "Finndu upplýsingarnar hjá <link>heimildinni</link>, eða hafðu beint samband við starfsstöðina.",
+			"bookStatement": "Bókun á netinu er opin. Hún er án endurgjalds og krefst engins aðgangs.",
+			"bookNoSlot": "Bókun á netinu er opin, en engir lausir tímar eru næstu vikurnar. Líttu aftur við síðar, eða hringdu á staðinn.",
+			"nextSlot": "Næsti lausi tími",
+			"bookLabel": "Bóka tíma",
+			"orCall": "Eða hringdu í {phone}.",
+			"orCallAt": "Eða hringdu í {place}, {phone}."
+		},
+		"fees": {
+			"heading": "Verð og greiðsluþátttaka",
+			"sector": "Samningur",
+			"agreement": "Samningur",
+			"optam": "Takmörkuð aukagjöld (OPTAM)",
+			"optamNo": "Ekki aðili",
+			"carteVitale": "Carte Vitale",
+			"accepted": "Tekið við",
+			"notAccepted": "Ekki tekið við",
+			"fromAmeli": "Upplýsingarnar koma úr skrá sjúkratrygginganna.",
+			"notMatched": "Ekki tókst að finna staðinn með vissu í skrá sjúkratrygginganna, svo upplýsingarnar eru ekki sýndar.",
+			"regulatoryNotice": "Samningurinn ræður því hvernig verð er innheimt og endurgreitt: kannaðu verð og greiðsluþátttöku fyrir heimsókn á",
+			"regulatoryNoticeAgreement": "Samningurinn ræður því hvernig verð er innheimt og endurgreitt: kannaðu verð og greiðsluþátttöku fyrir heimsókn á",
+			"ameliLink": "ameli.fr, skrá Assurance Maladie",
+			"source": "Assurance Maladie",
+			"sourceOwner": "Starfsstöðin"
+		},
+		"claim": {
+			"heading": "Er þetta ykkar starfsstöð?",
+			"line": "<link>Takið þessa síðu yfir</link>, án endurgjalds.",
+			"claimedBody": "Starfsstöðin hefur tekið þessa síðu yfir: yfirtakan hefur verið staðfest og starfsstöðin bætir sjálf við síðuna.",
+			"contactLink": "Ekkert skjal við höndina? Hafið samband við okkur",
+			"optOutShort": "Biðja um að síðan verði fjarlægð"
+		},
+		"report": {
+			"link": "Tilkynna villu"
+		},
+		"ring": {
+			"heading": "Aðrir staðir: {occupation}, {place}"
+		},
+		"photoAlt": "Mynd af {name}",
+		"metaTitleName": "{name} · Apercura",
+		"metaDescriptionBookable": "{name}, {occupation}: bókun á netinu, {phone, select, yes {heimilisfang, sími og } other {heimilisfang og }}{fees, select, sector {verð} other {tegund starfsstöðvar}}.",
+		"metaDescriptionBookablePlace": "{name}, {occupation}, {place}: bókun á netinu, {phone, select, yes {heimilisfang, sími og } other {heimilisfang og }}{fees, select, sector {verð} other {tegund starfsstöðvar}}.",
+		"icelandicFacts": {
+			"register": "Skráð af",
+			"pharmacy": "Lyfjastofnun, á lista hennar yfir öll apótek",
+			"branch": "Lyfjastofnun, sem lyfjaútibú sem apótekið sem nafnið hefst á rekur",
+			"medicalCentre": "Lyfjastofnun, á lista hennar yfir læknastöðvar sem hún hefur eftirlit með",
+			"keyNote": "Lykill hennar á Apercura, {key}, er leiddur af nafninu: listar stofnunarinnar númera ekkert."
+		}
+	},
+	"Institutional": {
+		"toBeCompleted": "Fyllt út síðar",
+		"legalDraftMark": "Drög: lögmaður á eftir að fara yfir textann fyrir opnun",
+		"auditMark": "Bráðabirgðayfirlýsing: verður bætt eftir handvirka yfirferð",
+		"comingMark": "Væntanlegt",
+		"placeholderNote": "Gildi skrifuð með hástöfum innan tvöfaldra slaufusviga eru ekki þekkt enn: þau verða fyllt út þegar lögaðilinn og samningarnir liggja fyrir.",
+		"sourceDates": {
+			"label": "Dagsetning heimilda",
+			"asOf": "þann {date}",
+			"edition": "útgáfa {edition}"
+		},
+		"errorLogs": {
+			"heading": "Tæknilegar villuskrár",
+			"body": [
+				"Þegar vefurinn eða eitt af bakgrunnsverkum hans (tímasett verk, innflutningur opinna gagna) bregst, er villuskýrsla vistuð svo hægt sé að finna villuna og laga hana.",
+				"Upplýsingar: tegund villunnar; villuboðin, aðeins þegar þau eru fastur tæknilegur kóði (öllum öðrum boðum er skipt út fyrir staðgengil, þar sem frjáls texti gæti innihaldið persónuupplýsingar); hvar í forritinu villan kom upp (skrá, fall, lína); slóð síðunnar, með auðkennum skipt út og án fyrirspurnarbreyta, þ.e. án leitarorða; tímasetningin; útgáfa hugbúnaðarins; heiti og aðalútgáfa keyrsluumhverfisins eða vafrans.",
+				"Aldrei skráð, þegar frá hönnun: IP-tölur, vafrakökur, fyrirspurnarhausar (nema tegund og lengd efnisins), efni eyðublaða og fyrirspurna, auðkenni aðganga eða notenda, nöfn, netföng, símanúmer, heilsufarsupplýsingar, upplýsingar um bókaða tíma og tókar. Hver skýrsla er síuð á eigin þjóni vefsins áður en hún er vistuð. Þegar skrifta bregst í vafranum þínum er skýrslan aðeins send þessum vef, sem síar hana og sendir hana áfram: vafrinn þinn hefur aldrei samband við þriðja aðila."
+			],
+			"basis": "Tilgangur: að greina, skilja og laga villur og halda þjónustunni öruggri og aðgengilegri. Lagagrundvöllur: lögmætir hagsmunir (f-liður 1. mgr. 6. gr. almennu persónuverndarreglugerðarinnar); skýrslurnar eru einnig hluti af öryggi vinnslunnar (32. gr.).",
+			"storage": "Geymsla: skýrslurnar eru geymdar í Bugsink, villurakningarhugbúnaði með opnum frumkóða sem ábyrgðaraðilinn rekur sjálfur á eigin vöktunarþjóni hjá hýsingaraðilanum sem nefndur er meðal viðtakenda. Engin utanaðkomandi villurakningarþjónusta er notuð og skýrslurnar eru ekki afhentar neinum.",
+			"retention": "Varðveislutími: skýrslunum er eytt sjálfkrafa eftir 30 daga, og innan þess tíma eru aðeins þær nýjustu geymdar. Ef skýrsla skyldi þrátt fyrir þessar varúðarráðstafanir innihalda persónuupplýsingar er henni eytt um leið og það uppgötvast, og í öllu falli eftir 30 daga. Réttindin sem lýst er á þessari síðu gilda einnig um þessar skýrslur."
+		},
+		"registries": {
+			"geonames": {
+				"name": "GeoNames: bæir og önnur heiti þeirra"
+			}
+		},
+		"noTracking": {
+			"heading": "Engin rakning",
+			"body": [
+				"Að lesa síðurnar og leita krefst engins aðgangs og setur enga vafraköku: vafrakökurnar sem lýst er á þessari síðu eru aðeins settar við innskráningu á svæði starfsstöðva eða, þar sem bókun á netinu er opin, þegar bókunareyðublaðið er sent. Engar auglýsingar, engin rakning og engar skriftur frá þriðju aðilum: hver skrifta sem síðurnar keyra kemur frá þessum vef.",
+				"Tækið þitt geymir aðeins eitt annað, ef þú velur það: ljóst eða dökkt útlit, í staðbundinni geymslu vafrans. Það er aldrei sent vefnum og þú getur eytt því í stillingum vafrans.",
+				"Aðeins kortin koma ekki frá þessum vef: kortatíglar þeirra eru sóttir á kortaþjón, sem fær IP-tölu þína eins og hver annar vefur, en enga vafraköku og engar upplýsingar um aðgang eða bókun.",
+				"Heilsufarsupplýsingar eru aldrei notaðar í auglýsingar, til prófílgerðar eða af gervigreind og eru aldrei seldar eða afhentar samstarfsaðilum."
+			],
+			"audience": "Aðsóknarmælingin sem lýst er hér á eftir fylgir sömu reglum: engin vafrakaka, ekkert vistað á tækinu þínu, enginn þriðji aðili og aðeins samanteknar tölur."
+		}
+	},
+	"AboutPage": {
+		"metaTitle": "Um vefinn · Apercura",
+		"metaDescription": "Apercura birtir ókeypis, hlutlæga síðu fyrir hvert apótek, lyfjaútibú og hverja læknastöð á Íslandi, af listum Lyfjastofnunar.",
+		"title": "Um Apercura",
+		"lead": "Opin skrá yfir apótek og læknastöðvar á Íslandi: öll apótek, lyfjaútibú og læknastöðvar á listum Lyfjastofnunar.",
+		"sections": {
+			"what": {
+				"heading": "Hvað Apercura gerir",
+				"body": [
+					"Apercura birtir síðu fyrir hvert apótek og lyfjaútibú á lista Lyfjastofnunar yfir öll apótek og lyfsölur, og fyrir hverja læknastöð sem stofnunin hefur eftirlit með.",
+					"Almenningur finnur allar starfsstöðvar, ekki aðeins þær sem greiða vettvangi. Starfsstöðvarnar geta tekið síðuna sína yfir án endurgjalds, yfirfarið hana og bætt við hana. Apercura býður ekki upp á bókun á netinu á Íslandi."
+				]
+			},
+			"principles": {
+				"heading": "Meginreglur",
+				"list": [
+					"Allar starfsstöðvar eru sýndar á sama hátt, hvort sem þær nota Apercura eða ekki.",
+					"Aðeins hlutlægar upplýsingar: engar einkunnir, engar umsagnir, engar auglýsingar og engin keypt staðsetning.",
+					"Án endurgjalds fyrir starfsstöðvar og almenning, án áskriftar og án þóknunar.",
+					"Hver síða sýnir hvaðan upplýsingarnar koma og hvenær þær voru síðast uppfærðar.",
+					"Eins lítið af gögnum og hægt er, safnað í tilgreindum tilgangi og eytt samkvæmt áætlun."
+				]
+			},
+			"noTracking": {
+				"heading": "Engin rakning",
+				"body": [
+					"Þessar reglur gilda á hverri opinberri síðu, í hverju landi; persónuverndarstefnan gefur nánari upplýsingar."
+				],
+				"list": [
+					"Að lesa síðurnar og leita setur enga vafraköku og krefst engins aðgangs. Þar sem bókun á netinu er opin bókar þú líka án aðgangs, og ein bráðnauðsynleg vafrakaka er fyrst sett þegar þú sendir bókunareyðublaðið, í 24 klukkustundir.",
+					"Engar auglýsingar, engin rakning og engar skriftur frá þriðju aðilum: hver skrifta sem síðurnar keyra kemur frá þessum vef.",
+					"Heilsufarsupplýsingar eru aldrei notaðar í auglýsingar, til prófílgerðar eða af gervigreind og eru aldrei seldar eða afhentar samstarfsaðilum.",
+					"Ef vefurinn mælir heimsóknir sínar gerir hann það á eigin þjóni, án vafraköku og án þess sem þú leitar að, og geymir aðeins samanteknar tölur.",
+					"Fyrir utan bókunarvafrakökuna geymir tækið þitt aðeins ljósa eða dökka útlitið sem þú velur, ef þú velur það, og það er aldrei sent vefnum.",
+					"Aðeins kortin koma ekki frá þessum vef: kortatíglar þeirra eru sóttir á kortaþjón, sem fær IP-tölu þína eins og hver annar vefur, en enga vafraköku."
+				]
+			},
+			"how": {
+				"heading": "Hvaðan síðurnar koma",
+				"body": [
+					"Síðurnar eru byggðar á listum Lyfjastofnunar yfir apótek og læknastöðvar, sem eru endurnýttir með vísun í heimildir eins og stofnunin óskar; landshlutar, sveitarfélög og póstnúmer koma frá GeoNames (CC BY 4.0). Listarnir eru lesnir í hverri viku. Gagnasíðan sýnir hverja heimild með skilmálum og dagsetningu."
+				]
+			},
+			"who": {
+				"heading": "Hver rekur Apercura",
+				"body": [
+					"Apercura er verkefni í þágu almennings. Það er ekki opinber þjónusta og tengist hvorki Lyfjastofnun, embætti landlæknis, Sjúkratryggingum Íslands né heilbrigðisstofnununum."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Útgefandi",
+			"contact": "Samband"
+		},
+		"links": {
+			"data": "Gögn og heimildir",
+			"privacy": "Persónuverndarstefna",
+			"openSource": "Frumkóði og leyfi"
+		}
+	},
+	"OpenSourcePage": {
+		"metaTitle": "Opinn frumkóði · Apercura",
+		"metaDescription": "Allur frumkóði Apercura er opinn undir AGPL-3.0-leyfinu. Lestu hann, farðu yfir hann, eða keyrðu allan vettvanginn sjálf(ur).",
+		"title": "Kóðinn er opinn.",
+		"lead": "Hver lína Apercura er birt undir AGPL-3.0-leyfinu: þú getur lesið hana, farið yfir hana og keyrt allan vettvanginn sjálf(ur).",
+		"sections": {
+			"licence": {
+				"heading": "AGPL-3.0-leyfið",
+				"body": [
+					"AGPL-3.0 er frjálst hugbúnaðarleyfi. Öllum er heimilt að nota, rannsaka, breyta og deila kóðanum. Sá sem býður breytta útgáfu sem netþjónustu skal birta breytingarnar undir sama leyfi."
+				]
+			},
+			"can": {
+				"heading": "Það sem þú getur gert",
+				"list": [
+					"Lesið hvernig hver síða er byggð og hvernig opnu gögnin eru flutt inn.",
+					"Kannað hvernig upplýsingar eru dulkóðaðar og hve lengi þær eru geymdar.",
+					"Tilkynnt vandamál eða lagt til breytingu í opinberu kóðasafni.",
+					"Keyrt allan vettvanginn á eigin innviðum með Docker, innflutning opinna gagna meðtalinn."
+				]
+			},
+			"selfHost": {
+				"heading": "Að reka hann sjálf(ur)",
+				"body": [
+					"Uppsetning með aðeins yfirlitinu inniheldur engar heilsufarsupplýsingar. Tímabókanir eru heilsufarsupplýsingar: ef þú rekur tímabókanir fyrir aðra skaltu fylgja þeim reglum um heilsufarsupplýsingar sem gilda í þínu landi. Lista Lyfjastofnunar má endurnýta með vísun í heimildir á viðeigandi undirsíður; gögn GeoNames undir CC BY 4.0."
+				]
+			}
+		},
+		"facts": {
+			"licence": "Leyfi",
+			"licenceValue": "GNU Affero General Public License v3.0",
+			"repository": "Kóðasafn",
+			"data": "Gögn yfirlitsins"
+		},
+		"dataValue": "Listar Lyfjastofnunar með vísun í heimildir, GeoNames undir CC BY 4.0, sjá gagnasíðuna",
+		"cta": {
+			"heading": "Lestu frumkóðann",
+			"body": "Kóðasafnið inniheldur kóðann, skjölunina og leiðbeiningar um eigin rekstur.",
+			"link": "Opna kóðasafnið"
+		}
+	},
+	"Listing": {
+		"count": "{count, plural, one {# starfsstöð} other {# starfsstöðvar}}",
+		"metaTitle": "{count, plural, one {{listing} – {place}: # starfsstöð · Apercura} other {{listing} – {place}: # starfsstöðvar · Apercura}}",
+		"metaTitlePage": "{listing} – {place}, síða {page} · Apercura",
+		"metaDescription": "{count, plural, one {# starfsstöð í flokknum „{occupation}“, staður: {place}: {fees, select, sector {{phone, select, yes {heimilisfang, sími og verð} other {heimilisfang og verð}}} other {{phone, select, yes {heimilisfang, sími og tegund} other {heimilisfang og tegund}}}}, af listum Lyfjastofnunar.} other {# starfsstöðvar í flokknum „{occupation}“, staður: {place}: {fees, select, sector {{phone, select, yes {heimilisföng, símanúmer og verð} other {heimilisföng og verð}}} other {{phone, select, yes {heimilisföng, símanúmer og tegundir} other {heimilisföng og tegundir}}}}, af listum Lyfjastofnunar.}}",
+		"title": "{listing} – {place}",
+		"lead": "{count, plural, one {Listar Lyfjastofnunar nefna # starfsstöð í þessum flokki, staður: {place}.} other {Listar Lyfjastofnunar nefna # starfsstöðvar í þessum flokki, staður: {place}.}}",
+		"practitionersHeading": "{count, plural, one {Starfsstöðin} other {Starfsstöðvarnar #}}",
+		"practitionersIntro": "Í stafrófsröð. Enginn greiðir fyrir að vera hér og engum er raðað ofar.",
+		"rowFacts": "Samningur: {sector} · Carte Vitale: {carteVitale}",
+		"rowFactsAgreement": "Samningur: {sector} · Carte Vitale: {carteVitale}",
+		"columns": {
+			"practitioner": "Starfsstöð"
+		},
+		"pagination": {
+			"label": "Síður listans",
+			"previous": "Fyrri síða",
+			"next": "Næsta síða",
+			"status": "Síða {page} af {pages}",
+			"page": "<hidden>Síða </hidden>{page}",
+			"jumps": "Fara á síðu"
+		},
+		"facts": {
+			"heading": "Í tölum",
+			"intro": "Samningar koma úr skrá sjúkratrygginganna, fyrir þá staði sem fundust þar.",
+			"introAgreement": "Samningar koma úr skrá sjúkratrygginganna, fyrir þá staði sem fundust þar.",
+			"sectorUnknown": "Samningur óþekktur",
+			"agreementUnknown": "Samningur óþekktur",
+			"carteVitaleYes": "Tekur við Carte Vitale",
+			"carteVitaleNo": "Tekur ekki við Carte Vitale",
+			"bookingNotOpen": "Ekki opið enn",
+			"sources": "Lyfjastofnun, GeoNames"
+		},
+		"communesHeading": "{listing} – sveitarfélög: {place}",
+		"nearbyHeading": "{listing} – sveitarfélög í nágrenninu",
+		"allPlaces": "Sýna alla staði",
+		"establishmentsHeading": "Rekstraraðilar – {place}",
+		"establishmentsIntro": "Sjúkrahús, stofur og heilsugæslustöðvar þar sem staðir í flokknum „{occupation}“ eru.",
+		"allSpecialties": "Allar tegundir – {place}",
+		"hubMetaTitle": "{count, plural, one {{listing} á Íslandi: # starfsstöð · Apercura} other {{listing} á Íslandi: # starfsstöðvar · Apercura}}",
+		"hubMetaDescription": "{count, plural, one {# starfsstöð í flokknum „{occupation}“ á Íslandi, eftir landshluta: {fees, select, sector {{phone, select, yes {heimilisfang, sími og verð} other {heimilisfang og verð}}} other {{phone, select, yes {heimilisfang og sími} other {heimilisfang}}}}, af listum Lyfjastofnunar.} other {# starfsstöðvar í flokknum „{occupation}“ á Íslandi, eftir landshluta: {fees, select, sector {{phone, select, yes {heimilisföng, símanúmer og verð} other {heimilisföng og verð}}} other {{phone, select, yes {heimilisföng og símanúmer} other {heimilisföng}}}}, af listum Lyfjastofnunar.}}",
+		"hubTitle": "{listing} á Íslandi",
+		"hubLead": "{count, plural, one {Listar Lyfjastofnunar nefna # starfsstöð í þessum flokki á Íslandi.} other {Listar Lyfjastofnunar nefna # starfsstöðvar í þessum flokki á Íslandi.}}",
+		"departmentsHeading": "{listing} eftir landshluta",
+		"departmentsIntro": "Veldu landshluta til að sjá sveitarfélögin og starfsstöðvarnar þar.",
+		"browseDirectory": "Fletta í yfirlitinu eftir stað",
+		"metaTitleShort": "{listing} – {place} · Apercura",
+		"metaDescriptionPage": "{count, plural, one {Síða {page} af {pages}: # starfsstöð í flokknum „{occupation}“, staður: {place}.} other {Síða {page} af {pages}: # starfsstöðvar í flokknum „{occupation}“, staður: {place}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Síða {page} af {pages}, {first} til {last}: # starfsstöð í flokknum „{occupation}“, staður: {place}.} other {Síða {page} af {pages}, {first} til {last}: # starfsstöðvar í flokknum „{occupation}“, staður: {place}.}}",
+		"hubMetaTitleShort": "{listing} á Íslandi · Apercura",
+		"authoritiesHeading": "{listing} – sveitarfélög: {place}"
+	},
+	"Directory": {
+		"metaTitle": "Yfirlit yfir apótek og læknastöðvar eftir stöðum · Apercura",
+		"metaDescription": "Landshlutar og sveitarfélög Íslands með apótekum sínum, lyfjaútibúum og læknastöðvum, af listum Lyfjastofnunar.",
+		"title": "Yfirlit eftir stöðum",
+		"lead": "{count, plural, one {# starfsstöð eftir landshluta og sveitarfélagi.} other {# starfsstöðvar eftir landshluta og sveitarfélagi.}}",
+		"otherRegion": "Aðrir staðir",
+		"emptyTitle": "Yfirlitið hefur ekki verið flutt inn enn",
+		"emptyBody": "Listar Lyfjastofnunar hafa ekki verið fluttir inn á þennan þjón enn. Komdu aftur eftir næsta innflutning.",
+		"placeMetaTitle": "Apótek og læknastöðvar – {place} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# starfsstöð, staður: {place}, eftir tegund, af listum Lyfjastofnunar.} other {# starfsstöðvar, staður: {place}, eftir tegund, af listum Lyfjastofnunar.}}",
+		"placeTitle": "Apótek og læknastöðvar – {place}",
+		"placeLead": "{count, plural, one {# starfsstöð, staður: {place}.} other {# starfsstöðvar, staður: {place}.}}",
+		"specialtiesHeading": "Eftir tegund",
+		"communesHeading": "Sveitarfélög – {place}",
+		"arrondissementsHeading": "Eftir hverfi",
+		"establishmentsHeading": "Rekstraraðilar – {place}",
+		"placeMetaTitleShort": "Apótek og læknastöðvar – {place} · Apercura",
+		"authoritiesHeading": "Sveitarfélög – {place}",
+		"regionLink": "Allt á svæðinu {place}"
+	},
+	"Establishment": {
+		"metaTitle": "{name} · Apercura",
+		"metaTitlePlace": "{name}, {place} · Apercura",
+		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {heimilisfang, skiptiborð og} other {heimilisfang og}} # staður á heimilisfanginu, af opinberum listum.} other {{name}: {phone, select, yes {heimilisfang, skiptiborð og} other {heimilisfang og}} # staðir á heimilisfanginu, af opinberum listum.}}",
+		"directory": "Yfirlit",
+		"folio": "Nr. {finess}",
+		"lead": "{count, plural, one {{kind}. Listinn nefnir # stað hér.} other {{kind}. Listinn nefnir # staði hér.}}",
+		"addressHeading": "Heimilisfang",
+		"finess": "Númer",
+		"action": {
+			"call": "Tímar eru bókaðir hjá rekstraraðilanum. Hringdu í skiptiborðið og biddu um deildina sem þú þarft.",
+			"noPhone": "Ekkert símanúmer hefur verið birt fyrir þennan rekstraraðila.",
+			"noPhoneHint": "Finndu samskiptaupplýsingarnar á eigin vef rekstraraðilans."
+		},
+		"practitionersHeading": "{count, plural, one {Staðurinn hér} other {Staðirnir # hér}}",
+		"practitionersIntro": "Eftir tegund, í stafrófsröð.",
+		"otherProfessions": "Aðrar tegundir",
+		"source": "Lyfjastofnun"
+	},
+	"SearchForm": {
+		"specialties": "Tegundir",
+		"establishments": "Rekstraraðilar",
+		"popularSpecialties": "Algengar tegundir",
+		"practitioners": "Starfsstöðvar",
+		"places": "Staðir",
+		"department": "Landshluti",
+		"region": "Landshluti",
+		"nearMe": "Nálægt mér",
+		"locating": "Finn staðsetningu þína …",
+		"geoDenied": "Slökkt er á staðsetningu fyrir þennan vef. Skrifaðu bæ eða póstnúmer í staðinn.",
+		"geoUnavailable": "Ekki tókst að finna staðsetningu þína. Skrifaðu bæ eða póstnúmer í staðinn.",
+		"searching": "Leita …",
+		"noSuggestion": "Engar tillögur. Ýttu á Leita til að sjá allar niðurstöður."
+	},
+	"OgImage": {
+		"runningHead": "Opin skrá yfir apótek og læknastöðvar",
+		"titles": {
+			"medecin": "Hvert apótek og hver læknastöð á Íslandi hefur þegar sína síðu.",
+			"chirurgien-dentiste": "Hvert apótek og hver læknastöð á Íslandi hefur þegar sína síðu.",
+			"sage-femme": "Hvert apótek og hver læknastöð á Íslandi hefur þegar sína síðu.",
+			"infirmier": "Hvert apótek og hver læknastöð á Íslandi hefur þegar sína síðu.",
+			"annuaire": "Apótek, lyfjaútibú og læknastöðvar, eftir tegund og stað."
+		},
+		"footer": "Án endurgjalds · Opinn frumkóði · Engar einkunnir, engar auglýsingar",
+		"practitioner": {
+			"folio": "Nr. {rpps}"
+		}
+	},
+	"taxonomy": {
+		"profession": {
+			"lyfjabudin": "Apótek",
+			"lyfjautibuid": "Lyfjaútibú",
+			"laeknastodin": "Læknastöð"
+		},
+		"listing": {
+			"lyfjabudir": "Apótek",
+			"lyfjautibu": "Lyfjaútibú",
+			"laeknastodvar": "Læknastöðvar"
+		},
+		"practiceKind": {
+			"office": "Heimilisfang",
+			"health_center": "Heilsugæslustöð",
+			"hospital": "Sjúkrahús eða stofa",
+			"locum": "Afleysing",
+			"non_clinical": "Starfsemi án klínískrar þjónustu"
+		}
+	},
+	"auth": {
+		"runningHead": "Svæði starfsstöðvarinnar",
+		"metadata": {
+			"signIn": "Innskráning · Apercura",
+			"signUp": "Stofna aðgang · Apercura",
+			"verifyEmail": "Staðfesta netfangið · Apercura",
+			"challenge": "Staðfestið að þetta séuð þið · Apercura",
+			"security": "Öryggi · Apercura",
+			"home": "Svæðið ykkar · Apercura"
+		},
+		"common": {
+			"email": "Netfang",
+			"password": "Lykilorð",
+			"pending": "Augnablik",
+			"loading": "Hleður",
+			"signOut": "Skrá út",
+			"signingOut": "Skráir út",
+			"totpCode": "Sex stafa kóðinn úr auðkenningarforritinu"
+		},
+		"errors": {
+			"generic": "Eitthvað fór úrskeiðis. Reynið aftur eftir smástund.",
+			"tooManyRequests": "Of margar tilraunir. Bíðið í eina mínútu og reynið aftur.",
+			"invalidCredentials": "Netfangið og lykilorðið passa ekki saman.",
+			"emailNotVerified": "Staðfestið fyrst netfangið ykkar: við vorum að senda nýjan hlekk.",
+			"invalidCode": "Kóðinn er ekki gildur. Athugið kóðann og reynið aftur.",
+			"locked": "Of margir rangir kóðar. Bíðið í 15 mínútur og skráið ykkur svo inn aftur.",
+			"passwordTooShort": "Lykilorðið er of stutt: notið að minnsta kosti 12 stafi.",
+			"passwordTooLong": "Lykilorðið er of langt: notið í mesta lagi 128 stafi.",
+			"userExists": "Aðgangur notar þegar þetta netfang. Skráið ykkur inn í staðinn.",
+			"invalidPassword": "Lykilorðið er ekki rétt.",
+			"mfaRequired": "Staðfestið fyrst að þetta séuð þið, með öðrum auðkenningarþætti.",
+			"lastFactor": "Bætið við öðrum auðkenningarþætti áður en þið fjarlægið þennan: aðgangurinn verður alltaf að hafa einn eftir.",
+			"passkeyFailed": "Ekki var hægt að nota aðgangslykilinn. Reynið aftur, eða notið lykilorð og kóða.",
+			"accountFrozen": "Þessi aðgangur er frystur eftir andmæli gegn síðu. Hafið samband við okkur til að endurheimta hann með nýrri auðkenningu."
+		},
+		"signIn": {
+			"title": "Innskráning",
+			"lead": "Svæði starfsstöðvarinnar: síðan ykkar, dagatalið ykkar, teymið ykkar.",
+			"asideFactor": "Hver aðgangur með aðgang að tímabókunum þarf annan auðkenningarþátt: kóða úr auðkenningarforriti eða aðgangslykil.",
+			"asidePasskey": "Aðgangslykill er geymdur í símanum eða tölvunni og opnaður með fingrafari, andliti eða PIN-númeri.",
+			"passwordHeading": "Með lykilorði",
+			"submit": "Skrá inn",
+			"passkeyHeading": "Með aðgangslykli",
+			"passkeyHint": "Ekkert lykilorð þarf: tækið staðfestir að þetta séuð þið.",
+			"passkey": "Skrá inn með aðgangslykli",
+			"noAccount": "Enginn aðgangur enn?",
+			"signUpLink": "Stofna aðgang",
+			"totpHeading": "Sláið inn kóðann",
+			"backupHeading": "Sláið inn varakóða",
+			"totpLead": "Opnið auðkenningarforritið og sláið inn sex stafa kóðann sem birtist fyrir Apercura.",
+			"backupLead": "Hver varakóði virkar einu sinni. Þið fenguð þá þegar þið settuð upp auðkenningarforritið.",
+			"backupCode": "Varakóði",
+			"verify": "Staðfesta",
+			"useBackupCode": "Nota varakóða í staðinn",
+			"useTotp": "Nota auðkenningarforritið í staðinn",
+			"pscHeading": "Með Pro Santé Connect",
+			"pscHint": "Þegar e-CPS-forritið eða CPS-kortið er tengt aðganginum við yfirtöku skráir það ykkur inn án frekari kóða.",
+			"psc": "Skrá inn með Pro Santé Connect",
+			"pscFailed": "Innskráning með Pro Santé Connect tókst ekki. Tengið það fyrst aðganginum við yfirtökuna, eða skráið ykkur inn með lykilorði."
+		},
+		"signUp": {
+			"title": "Stofna aðgang",
+			"lead": "Án endurgjalds fyrir starfsstöðvar og starfsfólk þeirra.",
+			"asideSteps": "Þrjú skref: stofnið aðganginn, staðfestið netfangið og setjið svo upp annan auðkenningarþátt.",
+			"asideFree": "Að stofna aðgang breytir engri opinberri síðu. Yfirtaka síðunnar kemur á eftir.",
+			"name": "Fullt nafn",
+			"emailHint": "Við sendum staðfestingarhlekk á þetta netfang.",
+			"passwordHint": "Að minnsta kosti {min} stafir. Löng setning er auðveld að muna.",
+			"submit": "Stofna aðganginn",
+			"haveAccount": "Eruð þið þegar með aðgang?",
+			"signInLink": "Skrá inn",
+			"sentHeading": "Kíkið í pósthólfið",
+			"sentTitle": "Við sendum staðfestingarhlekk á {email}.",
+			"sentBody": "Opnið tölvupóstinn og fylgið hlekknum innan klukkustundar. Skráið ykkur svo inn til að setja upp annan auðkenningarþátt.",
+			"sentHint": "Hefur ekkert borist eftir nokkrar mínútur? Kíkið í ruslpóstinn, eða skráið ykkur inn: þá sendum við nýjan hlekk."
+		},
+		"verifyEmail": {
+			"title": "Staðfesta netfangið",
+			"successTitle": "Netfangið er staðfest.",
+			"successBody": "Skráið ykkur inn með lykilorðinu til að setja upp annan auðkenningarþátt.",
+			"errorTitle": "Þessi hlekkur virkar ekki lengur.",
+			"errorBody": "Hann gæti verið útrunninn eða þegar notaður. Skráið ykkur inn: þá sendum við nýjan hlekk.",
+			"signIn": "Skrá inn"
+		},
+		"challenge": {
+			"title": "Staðfestið að þetta séuð þið",
+			"lead": "Aðgangurinn hefur annan auðkenningarþátt: notið hann til að opna svæðið ykkar.",
+			"aside": "Lykilorðið eitt nægir ekki til að fá aðgang að tímabókunum.",
+			"passkeyHeading": "Með aðgangslykli",
+			"passkeyLead": "Tækið biður um fingrafar, andlit eða PIN-númer.",
+			"passkey": "Nota aðgangslykilinn minn",
+			"totpHeading": "Með auðkenningarforritinu",
+			"otherHeading": "Ekki þið, eða enginn aðgangur að auðkenningarþættinum?",
+			"otherLead": "Skráið ykkur út. Endurheimt aðgangs krefst nýrrar auðkenningar."
+		},
+		"security": {
+			"title": "Öryggi",
+			"lead": "Hvernig þið skráið ykkur inn og hvar þið eruð skráð inn.",
+			"enrolLead": "Eitt síðasta skref áður en þið komist á svæðið ykkar: setjið upp annan auðkenningarþátt.",
+			"enrolTitle": "Veljið annan auðkenningarþátt til að halda áfram",
+			"enrolBody": "Apercura krefst hans fyrir hvern aðgang með aðgang að tímabókunum. Auðkenningarforrit eða aðgangslykill virka bæði; þið getið bætt hinu við síðar.",
+			"continue": "Halda áfram á svæðið ykkar",
+			"actions": "Aðgerðir",
+			"totp": {
+				"heading": "Auðkenningarforrit",
+				"lead": "Forrit í símanum (til dæmis FreeOTP, Aegis eða Google Authenticator) sýnir nýjan sex stafa kóða á 30 sekúndna fresti.",
+				"enabledTitle": "Auðkenningarforritið er uppsett.",
+				"enabledBody": "Þið verðið beðin um kóða í hvert sinn sem þið skráið ykkur inn með lykilorði.",
+				"scanHeading": "1. Skannið QR-kóðann",
+				"scanLead": "Bætið við aðgangi í auðkenningarforritinu og skannið þennan kóða. Ef þið getið ekki skannað hann, sláið þá inn uppsetningarlykilinn.",
+				"qrLabel": "QR-kóði til að bæta Apercura við auðkenningarforritið",
+				"manualKey": "Uppsetningarlykill",
+				"codesHeading": "2. Geymið varakóðana",
+				"codesLead": "Ef þið týnið símanum getið þið skráð ykkur inn einu sinni með hverjum þessara kóða. Prentið þá út, eða geymið í lykilorðaumsýslu; þeir eru aðeins sýndir núna.",
+				"confirmHeading": "3. Sláið inn kóðann sem forritið sýnir",
+				"confirm": "Virkja",
+				"password": "Lykilorðið ykkar",
+				"passwordHint": "Við spyrjum aftur áður en innskráningarmátanum er breytt.",
+				"start": "Setja upp forritið"
+			},
+			"passkeys": {
+				"heading": "Aðgangslyklar",
+				"lead": "Aðgangslykill er geymdur í símanum, tölvunni eða á öryggislykli og opnaður með fingrafari, andliti eða PIN-númeri. Ekkert að skrifa, ekkert að stela.",
+				"addedTitle": "Aðgangslyklinum hefur verið bætt við.",
+				"name": "Heiti",
+				"added": "Bætt við",
+				"unnamed": "Aðgangslykill",
+				"removeNamed": "Fjarlægja {name}",
+				"remove": "Fjarlægja",
+				"none": "Enginn aðgangslykill enn.",
+				"nameLabel": "Heiti nýja aðgangslykilsins (valfrjálst)",
+				"nameHint": "Til dæmis: tölvan við afgreiðsluborðið.",
+				"add": "Bæta við aðgangslykli"
+			},
+			"sessions": {
+				"heading": "Hvar þið eruð skráð inn",
+				"lead": "Lotu lýkur eftir 12 klukkustundir án notkunar. Skráið út allar lotur sem þið kannist ekki við.",
+				"device": "Tæki",
+				"lastActive": "Síðast virk",
+				"unknownDevice": "Óþekkt tæki",
+				"current": "Þessi lota",
+				"revoke": "Skrá út",
+				"everywhereHint": "Hafið þið týnt tæki eða deilt lykilorðinu? Skráið út allar lotur, líka þessa.",
+				"everywhere": "Skrá út alls staðar"
+			},
+			"data": {
+				"heading": "Upplýsingarnar ykkar",
+				"lead": "Afrit af öllu sem við höfum um aðganginn, og eyðing hans.",
+				"exportHeading": "Sækja upplýsingarnar ykkar",
+				"exportBody": "JSON-skrá með aðganginum, innskráningarmátunum (aldrei leyndarmálum þeirra), lotunum, starfsstöðvunum, yfirtökunum og efni síðunnar.",
+				"export": "Sækja upplýsingarnar mínar",
+				"deleteHeading": "Eyða aðganginum",
+				"deleteBody": "Aðganginum, lotunum, yfirtökunum og skjölunum er eytt. Síðan fer aftur í upplýsingarnar af listanum: ekki yfirtekin, án ykkar efnis eða myndar.",
+				"closeEffect": "Þegar stað er lokað eru komandi tímabókanir hans afboðaðar (almenningur fær tölvupóst), dagatalshlekkir hans afturkallaðir og upplýsingum um almenning eytt innan sólarhrings. Aðgangsskráin er geymd í eitt ár.",
+				"practiceChoice": "Hvað verður um {name}?",
+				"close": "Loka staðnum: meðlimirnir missa aðganginn",
+				"transfer": "Færa hann til {name} ({email})",
+				"practiceAlone": "{name} er lokað ásamt aðganginum (þið eruð eini meðlimurinn).",
+				"confirmEmail": "Skrifið netfangið ykkar til að staðfesta",
+				"confirmEmailHint": "Ekki er hægt að afturkalla eyðinguna.",
+				"mismatch": "Þetta er ekki netfang aðgangsins.",
+				"hasTeam": "Veljið hvað verður um hvern stað sem hefur teymi.",
+				"lastAdmin": "Þið eruð síðasti stjórnandi vettvangsins: tilnefnið annan fyrst.",
+				"failed": "Ekki tókst að eyða aðganginum. Reynið aftur eftir smástund.",
+				"delete": "Eyða aðganginum mínum"
+			}
+		},
+		"app": {
+			"title": "Svæðið ykkar",
+			"lead": "Innskráð sem {email}.",
+			"homeLink": "Apercura, forsíða",
+			"nav": {
+				"label": "Svæði starfsstöðvarinnar",
+				"home": "Svæðið ykkar",
+				"security": "Öryggi",
+				"page": "Síðan ykkar",
+				"adminClaims": "Yfirtökur",
+				"adminReports": "Villutilkynningar",
+				"today": "Í dag",
+				"agenda": "Dagatal",
+				"team": "Teymi",
+				"menu": "Valmynd",
+				"stats": "Tölfræði",
+				"share": "Deila",
+				"adminContacts": "Beiðnir um samband",
+				"adminSection": "Stjórnun"
+			},
+			"practicesHeading": "Staðirnir ykkar",
+			"columns": {
+				"practice": "Staður",
+				"role": "Hlutverk ykkar",
+				"page": "Síða",
+				"status": "Staða",
+				"next": "Næsta skref"
+			},
+			"emptyTitle": "Engin starfsstöð enn",
+			"emptyBody": "Starfsstöðin birtist hér þegar síðan hefur verið tekin yfir og staðfest.",
+			"emptyAction": "Finna síðuna okkar",
+			"securityHeading": "Öryggi aðgangsins",
+			"securityBody": "Aðgangurinn er varinn með öðrum auðkenningarþætti. Haldið utan um auðkenningarforritið, aðgangslyklana og loturnar.",
+			"securityLink": "Öryggisstillingar",
+			"claimsHeading": "Síðan ykkar og yfirtökurnar ykkar",
+			"editPage": "Breyta síðunni",
+			"openClaim": "Opna yfirtökuna",
+			"adminRunningHead": "Stjórnun",
+			"agendaHeading": "Dagatal",
+			"agendaBody": "Dagurinn ykkar, vikan ykkar, beiðnirnar sem þarf að svara og bókunarstillingarnar.",
+			"agendaLink": "Opna dagatal dagsins",
+			"invitationsHeading": "Boð",
+			"invitationBody": "{practice} býður ykkur í teymið sitt.",
+			"invitationLink": "Svara boðinu",
+			"pageHeading": "Síðan ykkar",
+			"pageSummary": "{views, plural, =0 {Engar skoðanir} one {# skoðun} other {# skoðanir}} síðustu 30 daga; síðan er {score} % fullgerð.",
+			"statsLink": "Sjá tölfræðina og það sem vantar",
+			"shareLink": "Deila síðunni: hlekkur, QR-kóði, veggspjald"
+		},
+		"roles": {
+			"owner": "Eigandi",
+			"practitioner": "Lyfjafræðingur eða læknir",
+			"assistant": "Aðstoðarmaður"
+		},
+		"email": {
+			"wordmark": "Apercura",
+			"runningHead": "Svæði starfsstöðvarinnar",
+			"footer": "Apercura: opna skráin yfir apótek og læknastöðvar á Íslandi. Án endurgjalds og með opnum frumkóða.",
+			"verify": {
+				"subject": "Staðfestið netfangið ykkar",
+				"preview": "Staðfestið netfangið ykkar til að ljúka stofnun aðgangsins á Apercura.",
+				"title": "Staðfestið netfangið ykkar",
+				"greeting": "Halló {name}",
+				"body": "Þið voruð að stofna aðgang á Apercura. Staðfestið að þetta netfang sé ykkar til að halda áfram.",
+				"action": "Staðfesta netfangið mitt",
+				"fallback": "Ef hnappurinn virkar ekki, afritið þá þennan hlekk í vafrann:",
+				"expiry": "Hlekkurinn virkar í eina klukkustund.",
+				"ignore": "Stofnuðuð þið ekki þennan aðgang? Hunsið tölvupóstinn: ekkert gerist."
+			}
+		}
+	},
+	"emails": {
+		"fallback": "Ef hnappurinn virkar ekki, afritið þá þennan hlekk í vafrann:",
+		"claimRegistryLink": {
+			"subject": "Staðfestið yfirtöku á síðu starfsstöðvar",
+			"title": "Er þetta starfsstöðin {practitioner}?",
+			"body": [
+				"Einhver hefur beðið um að fá að halda utan um síðu {practitioner} á Apercura. Þessi tölvupóstur var sendur á netfangið sem opinbera skráin gefur upp fyrir staðinn.",
+				"Ef beiðnin kemur frá {practitioner}, opnið þá hlekkinn og staðfestið hana. Síðan verður þá staðfest."
+			],
+			"action": "Staðfesta yfirtökuna",
+			"notes": [
+				"Hlekkurinn virkar í 24 klukkustundir.",
+				"Áttuð þið ekki von á þessum tölvupósti? Hunsið hann: engu er breytt og síðan helst óbreytt."
+			]
+		},
+		"claimReceived": {
+			"subject": "Yfirtakan ykkar er í skoðun",
+			"title": "Yfirtakan ykkar er í skoðun",
+			"body": [
+				"Halló {name}",
+				"Við höfum tekið við yfirtökunni ykkar og skjölum hennar. Starfsmaður í teymi Apercura fer yfir þau og hefur samband ef eitthvað vantar.",
+				"Við förum yfir yfirtökur innan 48 klukkustunda á virkum dögum."
+			]
+		},
+		"claimVerified": {
+			"subject": "Síðan ykkar er staðfest",
+			"title": "Síðan ykkar er staðfest",
+			"body": [
+				"Halló {name}",
+				"Síðan ykkar er nú merkt sem staðfest. Farið yfir innfluttu upplýsingarnar, fyllið út verð og greiðsluleiðir og birtið svo síðuna."
+			],
+			"action": "Bæta við síðuna okkar"
+		},
+		"claimRejected": {
+			"subject": "Yfirtakan ykkar var ekki samþykkt",
+			"title": "Yfirtakan ykkar var ekki samþykkt",
+			"body": [
+				"Halló {name}",
+				"Við gátum ekki staðfest yfirtökuna ykkar. Ástæða frá þeim sem fór yfir málið: {reason}",
+				"Þið getið opnað nýja yfirtöku á svæði starfsstöðvarinnar, með læsilegu skjali sem sýnir að þið komið fram fyrir hönd starfsstöðvarinnar."
+			]
+		},
+		"claimSuperseded": {
+			"subject": "Aðgangur ykkar að síðu hefur verið afturkallaður",
+			"title": "Aðgangur ykkar að síðu hefur verið afturkallaður",
+			"body": [
+				"Halló {name}",
+				"Annar aðgangur hefur sýnt að hann komi fram fyrir hönd starfsstöðvarinnar að baki síðu sem aðgangurinn ykkar hélt utan um. Aðgangurinn ykkar er frystur og aðgangur hans að starfsstöðinni fjarlægður.",
+				"Ef þið komið fram fyrir hönd starfsstöðvarinnar, hafið þá samband við okkur: aðganginn er aðeins hægt að endurheimta með nýrri auðkenningu."
+			]
+		},
+		"removalReceived": {
+			"subject": "Beiðni þín um fjarlægingu hefur borist",
+			"title": "Beiðni þín um fjarlægingu hefur borist",
+			"body": [
+				"Síðan er falin frá og með núna: hún er ekki lengur birt, skráð í leitarvélar eða sýnd í listum.",
+				"Við förum yfir beiðnina og svörum innan mánaðar í mesta lagi. Þegar hún hefur verið staðfest er síðunni eytt; eydd síða kemur ekki aftur við næsta innflutning listans."
+			]
+		},
+		"removalConfirmed": {
+			"subject": "Síðunni hefur verið eytt",
+			"title": "Síðunni hefur verið eytt",
+			"body": [
+				"Síðunni sem þú baðst okkur að fjarlægja hefur verið eytt af Apercura. Hún kemur ekki aftur við næsta innflutning listans."
+			]
+		},
+		"removalRejected": {
+			"subject": "Beiðni þín um fjarlægingu var ekki samþykkt",
+			"title": "Beiðni þín um fjarlægingu var ekki samþykkt",
+			"body": [
+				"Við gátum ekki staðfest beiðni þína um fjarlægingu, svo síðan er birt aftur. Ástæða: {reason}",
+				"Ef þú rekur starfsstöðina getur þú líka tekið síðuna yfir og fjarlægt hana sjálf(ur) af svæðinu þínu."
+			]
+		},
+		"teamInvitation": {
+			"subject": "{inviter} býður þér í {practice}",
+			"title": "Gakktu í teymið hjá {practice}",
+			"body": [
+				"Halló",
+				"{inviter} býður þér í {practice} á Apercura, sem {role}.",
+				"Til að taka þátt skaltu skrá þig inn eða stofna aðgang með þessu netfangi og setja svo upp annan auðkenningarþátt (auðkenningarforrit eða aðgangslykil): hann verndar upplýsingarnar um almenning sem þú munt sjá."
+			],
+			"action": "Ganga í teymið",
+			"notes": [
+				"Boðið gildir í 48 klukkustundir.",
+				"Áttir þú ekki von á því? Hunsaðu þennan tölvupóst: ekkert gerist án þín."
+			]
+		},
+		"contactReceived": {
+			"subject": "Beiðni þín hefur borist",
+			"title": "Beiðni þín hefur borist",
+			"body": [
+				"Halló",
+				"Við höfum tekið við beiðni þinni um síðu í yfirliti Apercura. Starfsmaður í teyminu hefur samband til að staðfesta að þú komir fram fyrir hönd starfsstöðvarinnar og hjálpa þér að taka síðuna yfir.",
+				"Ef þú sendir ekki þessa beiðni skaltu hunsa þennan tölvupóst: engri síðu og engum aðgangi hefur verið breytt."
+			]
+		},
+		"adminClaims": {
+			"subject": "{count, plural, one {# yfirtaka til yfirferðar} other {# yfirtökur til yfirferðar}}",
+			"title": "{count, plural, one {Yfirtaka bíður ákvörðunar} other {# yfirtökur bíða ákvörðunar}}",
+			"body": [
+				"{count, plural, one {Yfirtaka hefur verið send til yfirferðar} other {# yfirtökur hafa verið sendar til yfirferðar}} frá síðustu áminningu.",
+				"Nánari upplýsingar eru í biðröðinni á svæði starfsstöðvarinnar, á bak við annan auðkenningarþátt þinn."
+			],
+			"action": "Opna yfirtökurnar"
+		},
+		"adminContactRequests": {
+			"subject": "{count, plural, one {# beiðni „Þetta er okkar starfsstöð“} other {# beiðnir „Þetta er okkar starfsstöð“}}",
+			"title": "{count, plural, one {Beiðni um samband bíður svars} other {# beiðnir um samband bíða svars}}",
+			"body": [
+				"{count, plural, one {Starfsstöð sem getur ekki tekið síðuna sína yfir biður} other {# starfsstöðvar sem geta ekki tekið síðuna sína yfir biðja}} um að haft sé samband, frá síðustu áminningu.",
+				"Upplýsingar þeirra, dulkóðaðar, má lesa í biðröðinni á svæði starfsstöðvarinnar."
+			],
+			"action": "Opna beiðnirnar"
+		}
+	},
+	"Profile": {
+		"presentationHeading": "Kynning",
+		"practicalHeading": "Hagnýtar upplýsingar",
+		"fields": {
+			"languages": "Tungumál",
+			"accessibility": "Aðgengi",
+			"website": "Vefsíða",
+			"fees": "Verð",
+			"paymentMethods": "Greiðsluleiðir"
+		},
+		"accessibility": {
+			"stepFree": "Inngangur án þrepa",
+			"lift": "Lyfta",
+			"parking": "Bílastæði í nágrenninu"
+		},
+		"languages": {
+			"fr": "Franska",
+			"en": "Enska",
+			"es": "Spænska",
+			"de": "Þýska",
+			"it": "Ítalska",
+			"pt": "Portúgalska",
+			"ar": "Arabíska",
+			"zh": "Kínverska",
+			"ru": "Rússneska",
+			"tr": "Tyrkneska",
+			"ro": "Rúmenska",
+			"pl": "Pólska",
+			"nl": "Hollenska",
+			"vi": "Víetnamska",
+			"fa": "Persneska",
+			"he": "Hebreska",
+			"uk": "Úkraínska",
+			"lsf": "Franskt táknmál"
+		},
+		"paymentMethods": {
+			"card": "Greiðslukort",
+			"cash": "Reiðufé",
+			"cheque": "Ávísun",
+			"transfer": "Millifærsla"
+		},
+		"fees": {
+			"range": "{min} til {max}",
+			"fromOwner": "Verðin eru gefin upp af starfsstöðinni."
+		}
+	},
+	"Claim": {
+		"metadata": {
+			"start": "Taka yfir síðu · Apercura",
+			"claim": "Yfirtakan ykkar · Apercura",
+			"emailLink": "Staðfesta yfirtöku · Apercura"
+		},
+		"pending": "Augnablik",
+		"errors": {
+			"generic": "Eitthvað fór úrskeiðis. Reynið aftur eftir smástund.",
+			"TOO_MANY": "Of margar beiðnir um yfirtöku í dag. Reynið aftur á morgun.",
+			"ALREADY_OWNER": "Þessi síða er þegar ykkar.",
+			"FROZEN": "Þessi aðgangur er frystur og getur ekki tekið yfir síðu.",
+			"NOT_FOUND": "Engin síða hefur þetta númer.",
+			"INVALID_RPPS": "Númerið er ekki gilt: skrifið enda slóðar síðunnar, til dæmis a3fa9c01b2e í apercura.org/is/starfsstod/daemaapotek-a3fa9c01b2e, eða alla slóðina.",
+			"NOT_OPEN": "Þessari yfirtöku er lokið og henni er ekki lengur hægt að breyta.",
+			"METHOD_UNAVAILABLE": "Þessi leið er ekki í boði fyrir þessa síðu.",
+			"TOO_MANY_ATTEMPTS": "Of margar tilraunir með þessari leið. Notið aðra.",
+			"NOT_SUBMITTABLE": "Hengið skjal við áður en þið sendið yfirtökuna til yfirferðar.",
+			"BAD_DOCUMENT": "Ekki er hægt að nota þessa skrá: sendið PDF, JPEG, PNG eða WebP, í mesta lagi 10 MB.",
+			"PSC_MISSING": "Pro Santé Connect skilaði engri auðkenningu. Reynið aftur."
+		},
+		"start": {
+			"title": "Takið síðuna ykkar yfir",
+			"lead": "Yfirtaka á við síðu starfsstöðvar, aldrei nafn.",
+			"recordHeading": "Síðan sem þið viljið taka yfir",
+			"unknownProfession": "Starfsstöð",
+			"viewPage": "Sjá opinberu síðuna",
+			"contestTitle": "Þessi síða hefur þegar staðfestan eiganda",
+			"contestBody": "Ef þetta er síða starfsstöðvarinnar ykkar (til dæmis vegna þess að þið misstuð aðganginn) getið þið samt tekið hana yfir: stjórnandi fer yfir skjalið og ákveður. Endurheimt aðgangs krefst alltaf nýrrar yfirferðar.",
+			"confirm": "Þetta er okkar starfsstöð: hefja yfirtökuna",
+			"goToPage": "Fara á síðuna okkar",
+			"findHeading": "Finna síðu starfsstöðvarinnar",
+			"notFound": "Engin opinber síða hefur þetta númer enn.",
+			"rppsLabel": "Númer eða slóð síðunnar",
+			"rppsHint": "Til dæmis enda slóðar síðunnar: a3fa9c01b2e í apercura.org/is/starfsstod/daemaapotek-a3fa9c01b2e. Þið getið líka límt inn alla slóðina.",
+			"find": "Finna síðuna okkar",
+			"searchHint": "Þið getið líka leitað að síðunni eftir nafni:",
+			"searchLink": "leita í yfirlitinu",
+			"howHeading": "Svona staðfestum við að þetta séuð þið",
+			"factorNote": "Aðgangurinn hefur þegar annan auðkenningarþátt: hann er skilyrði fyrir yfirtöku og verndar síðuna upp frá því.",
+			"contactLink": "Ekkert skjal við höndina? Hafið samband við okkur",
+			"optOutLink": "Fjallar síðan um þig og viltu helst ekki vera sýnileg(ur) opinberlega? Byrjaðu hér",
+			"identifierLabel": "Númer"
+		},
+		"methods": {
+			"psc": {
+				"title": "Pro Santé Connect",
+				"short": "Pro Santé Connect",
+				"summary": "Með e-CPS-forritinu eða CPS-kortinu. Staðfest strax, og hægt er að opna bókun á netinu um leið.",
+				"lead": "Skráið ykkur inn með e-CPS-forritinu eða CPS-kortinu. Síðan er staðfest um leið og auðkenningin passar við númer síðunnar.",
+				"action": "Halda áfram með Pro Santé Connect",
+				"hint": "Þið farið af Apercura yfir á síðu Pro Santé Connect og komið svo aftur hingað.",
+				"done": "Pro Santé Connect staðfesti auðkenninguna."
+			},
+			"registry_email": {
+				"title": "Netfang starfsstöðvarinnar",
+				"short": "Netfang úr skránni",
+				"summary": "Hlekkur sendur á netfangið sem skráin birtir fyrir staðinn. Staðfest um leið og þið opnið hann; bókun á netinu opnast 7 dögum síðar.",
+				"lead": "Við sendum hlekk á {email}, netfangið sem skráin birtir fyrir staðinn. Opnið hann og staðfestið.",
+				"action": "Senda hlekkinn",
+				"resend": "Senda hann aftur",
+				"sent": "Hlekkurinn hefur verið sendur. Hann virkar í 24 klukkustundir.",
+				"done": "Pósthólf staðarins staðfesti yfirtökuna."
+			},
+			"document": {
+				"title": "Skjal sem teymið okkar fer yfir",
+				"short": "Skjal",
+				"summary": "Skjal sem sýnir að þið rekið starfsstöðina eða komið fram fyrir hennar hönd: útdráttur úr fyrirtækjaskrá, lyfsöluleyfi eða umboð á bréfsefni starfsstöðvarinnar. Starfsmaður í teyminu okkar fer yfir það, yfirleitt innan 48 klukkustunda.",
+				"lead": "Sendið skjal sem sýnir að þið rekið starfsstöðina eða komið fram fyrir hennar hönd: útdrátt úr fyrirtækjaskrá, lyfsöluleyfi eða umboð á bréfsefni starfsstöðvarinnar. Það er dulkóðað áður en það er vistað og því eytt 30 dögum eftir ákvörðunina."
+			},
+			"phone_callback": {
+				"title": "Símtal",
+				"short": "Símtal",
+				"lead": "Við yfirferðina hringir starfsmaður í teyminu okkar í staðinn í {phone}, númerið í skránni (aldrei númer sem þið gefið okkur). Sá sem svarar les upp kóðann sem birtist hér.",
+				"action": "Sýna kóðann minn",
+				"newCode": "Sýna nýjan kóða",
+				"hint": "Sýnið hann þegar þið eruð á staðnum, eða látið þann sem svarar í símann þar fá hann. Nýr kóði kemur í stað þess fyrri.",
+				"codeLabel": "Kóði sem á að lesa upp",
+				"codeHint": "Látið hann standa á skjánum, eða skrifið hann niður: af öryggisástæðum er hann aðeins sýndur núna.",
+				"done": "Símtalið staðfesti yfirtökuna."
+			}
+		},
+		"check": {
+			"passed": "Lokið",
+			"failed": "Mistókst",
+			"pending": "Í gangi",
+			"notStarted": "Ekki hafið",
+			"claim": {
+				"open": "Í gangi",
+				"in_review": "Í yfirferð",
+				"verified": "Staðfest",
+				"rejected": "Hafnað",
+				"withdrawn": "Dregin til baka",
+				"superseded": "Dregin til baka eftir andmæli"
+			}
+		},
+		"workspace": {
+			"title": "Yfirtaka á {name}",
+			"lead": {
+				"open": "Sýnið með einni af leiðunum hér fyrir neðan að þið komið fram fyrir hönd þessarar starfsstöðvar.",
+				"in_review": "Yfirtakan er í yfirferð.",
+				"verified": "Næsta skref: bætið við síðuna.",
+				"rejected": "Þessi yfirtaka var ekki samþykkt.",
+				"withdrawn": "Þessi yfirtaka var dregin til baka.",
+				"superseded": "Þessi yfirtaka var dregin til baka eftir andmæli."
+			}
+		},
+		"documents": {
+			"kind": {
+				"cps_card": "Umboð á bréfsefni starfsstöðvarinnar",
+				"ordre_attestation": "Útdráttur úr fyrirtækjaskrá eða lyfsöluleyfi"
+			},
+			"kindLabel": "Tegund skjals",
+			"add": "Velja skrá",
+			"hint": "PDF, JPEG, PNG eða WebP, í mesta lagi 10 MB. Allt að 4 skrár.",
+			"kilobytes": "kB"
+		},
+		"review": {
+			"title": "Senda til yfirferðar",
+			"lead": "Stjórnandi fer yfir skjalið og skrifar ykkur tölvupóst innan 48 klukkustunda á virkum dögum.",
+			"submit": "Senda til yfirferðar",
+			"notYet": "Hengið fyrst við skjal."
+		},
+		"withdraw": "Draga þessa yfirtöku til baka",
+		"status": {
+			"verified": "Síðan er staðfest",
+			"bookingDelay": "Sjö daga biðtíminn fyrir bókun á netinu lýkur {date}.",
+			"continue": "Bæta við síðuna",
+			"in_review": "Yfirtakan er í yfirferð",
+			"contestReview": "Þessi síða hafði þegar staðfestan eiganda: stjórnandi ákveður út frá skjalinu ykkar.",
+			"reviewBody": "Starfsmaður í teyminu okkar fer yfir skjalið ykkar og skrifar ykkur tölvupóst.",
+			"rejected": "Þessi yfirtaka var ekki samþykkt",
+			"reason": "Ástæða: {reason}",
+			"withdrawn": "Þessi yfirtaka var dregin til baka",
+			"superseded": "Þessi yfirtaka var dregin til baka eftir andmæli",
+			"contestTitle": "Þessi síða hefur þegar staðfestan eiganda",
+			"contestBody": "Stjórnandi ákveður út frá skjalinu ykkar.",
+			"verifiedBadge": "Staðfest síða"
+		},
+		"emailLink": {
+			"title": "Staðfesta yfirtökuna",
+			"lead": "Þessi hlekkur var sendur á netfangið sem opinbera skráin gefur upp fyrir staðinn.",
+			"reading": "Les hlekkinn …",
+			"invalidTitle": "Þessi hlekkur virkar ekki lengur",
+			"invalidBody": "Hann er útrunninn (hann virkar í 24 klukkustundir) eða þegar notaður. Staðurinn getur sent nýjan úr yfirtöku sinni.",
+			"tooMany": "Of margar tilraunir. Bíðið í klukkustund og reynið aftur.",
+			"doneTitle": "Yfirtakan er staðfest",
+			"doneBody": "Staðurinn getur nú skráð sig inn og bætt við síðuna.",
+			"goToSpace": "Fara á svæði starfsstöðvarinnar",
+			"body": "Ef þessi staður hefur beðið um að halda utan um síðuna sína á Apercura, staðfestið það. Annars getið þið lokað síðunni: engu er breytt.",
+			"confirm": "Staðfesta yfirtökuna",
+			"pending": "Augnablik"
+		},
+		"withdrawDialog": {
+			"title": "Draga þessa yfirtöku til baka?",
+			"body": "Yfirtökunni er lokað fyrir fullt og allt: sönnunargögnin gilda ekki lengur og skjölunum er eytt eftir 30 daga. Þið getið opnað nýja yfirtöku síðar og hafið yfirferðina að nýju.",
+			"confirm": "Draga yfirtökuna til baka",
+			"cancel": "Halda yfirtökunni"
+		}
+	},
+	"Onboarding": {
+		"metaTitle": "Komið síðunni af stað · Apercura",
+		"title": "Komið síðunni af stað",
+		"lead": "Þrjú skref að fullgerðri síðu fyrir {name}.",
+		"stepsLabel": "Skref",
+		"stepNumber": "Skref {n} af {total}:",
+		"continue": "Halda áfram",
+		"pending": "Augnablik",
+		"publishFailed": "Ekki tókst að birta síðuna. Reynið aftur eftir smástund.",
+		"fields": {
+			"name": "Nafn",
+			"profession": "Tegund"
+		},
+		"steps": {
+			"check": {
+				"label": "Farið yfir innfluttu upplýsingarnar",
+				"title": "Farið yfir innfluttu upplýsingarnar",
+				"lead": "Síðan byggir á listum Lyfjastofnunar. Farið yfir nafn starfsstöðvarinnar, tegund og heimilisfang.",
+				"sites": "Heimilisföng",
+				"unnamed": "Heimilisfang án heitis",
+				"hidden": "Falið",
+				"registryNote": "Eitthvað rangt? Varanleg leiðrétting er gerð við upprunann: starfsstöðin tilkynnir breytinguna til Lyfjastofnunar og síðan fylgir þegar listinn hefur verið uppfærður. Í síðuritlinum getið þið falið heimilisfang eða bætt við nýju."
+			},
+			"publish": {
+				"label": "Birta",
+				"title": "Birta síðuna",
+				"lead": "Þegar þið birtið síðuna sjást kynningin, tungumálin og hagnýtu upplýsingarnar á opinberu síðunni. Þið getið breytt þeim eða falið þær hvenær sem er.",
+				"already": "Síðan er birt. Hver breyting sem þið vistið sést strax.",
+				"edit": "Breyta síðunni",
+				"action": "Birta síðuna",
+				"shareLead": "Kynnið síðuna: hlekkur, QR-kóði og veggspjald fyrir afgreiðsluna eru tilbúin.",
+				"shareLink": "Opna deilipakkann",
+				"statsLink": "Sjá tölfræði síðunnar"
+			}
+		}
+	},
+	"Editor": {
+		"metaTitle": "Síðan ykkar · Apercura",
+		"title": "Síðan ykkar",
+		"lead": "Bætið við opinberu síðuna fyrir {name}. Aðeins hreinn texti; það sem þið felið birtist aldrei.",
+		"empty": {
+			"title": "Engin síða til að breyta enn",
+			"body": "Síðan birtist hér þegar yfirtakan ykkar hefur verið staðfest.",
+			"action": "Taka yfir síðuna okkar"
+		},
+		"pending": "Augnablik",
+		"viewPublic": "Sjá opinberu síðuna",
+		"jumpToPreview": "Fara í forskoðunina",
+		"formLabel": "Efni síðunnar",
+		"removed": {
+			"title": "Síðan ykkar hefur verið fjarlægð úr yfirlitinu",
+			"body": "Enginn getur séð hana og efni hennar hefur verið eytt. Þið getið endurheimt hana neðst á þessari síðu: hún kemur aftur þegar listinn er lesinn næst."
+		},
+		"unpublished": {
+			"title": "Efnið ykkar hefur ekki verið birt enn",
+			"link": "Ljúka við síðuna"
+		},
+		"photo": {
+			"title": "Mynd",
+			"lead": "Valfrjálst. Mynd af starfsstöðinni eða inngangi hennar.",
+			"current": "Núverandi mynd",
+			"none": "Engin mynd.",
+			"add": "Bæta við mynd",
+			"replace": "Skipta um mynd",
+			"remove": "Fjarlægja myndina",
+			"hint": "JPEG, PNG eða WebP, í mesta lagi 5 MB. Við skerum hana ferningslaga og fjarlægjum lýsigögn hennar (staðsetningu, tæki)."
+		},
+		"visibility": {
+			"label": "Sýna {field} á síðunni",
+			"shown": "Sýnt"
+		},
+		"presentation": {
+			"title": "Kynning",
+			"lead": "Aðeins hlutlægar upplýsingar: engin meðmæli, engir samanburðir.",
+			"headline": "Yfirskrift",
+			"headlineHint": "Ein lína undir tegundinni, í mesta lagi {max} stafir.",
+			"bio": "Kynning",
+			"bioHint": "Hreinn texti, í mesta lagi {max} stafir. Hafið auða línu á milli efnisgreina."
+		},
+		"languages": {
+			"title": "Tungumál"
+		},
+		"fees": {
+			"title": "Verð og greiðsluþátttaka",
+			"lead": "Skilyrði áður en hægt er að opna bókun á netinu: verðin ykkar og greiðsluleiðirnar sem þið takið við.",
+			"requiredBadge": "Skilyrði fyrir bókun",
+			"ameliPrefill": "Forútfyllt úr skrá Assurance Maladie. Ykkar eigin upplýsingar koma í staðinn á síðunni.",
+			"sector": "Samningur",
+			"agreement": "Samningur",
+			"notStated": "Ekki tilgreint",
+			"optam": "Takmörkuð aukagjöld (OPTAM)",
+			"optamNone": "Ekki aðili",
+			"carteVitale": "Carte Vitale",
+			"carteVitaleYes": "Tekið við",
+			"carteVitaleNo": "Ekki tekið við",
+			"itemsTitle": "Verð",
+			"noItem": "Ekkert verð enn.",
+			"itemLabel": "Verð {n}: fyrir hvað",
+			"itemPlaceholder": "Ráðgjöf",
+			"amount": "Upphæð (€)",
+			"maxAmount": "Allt að (€)",
+			"removeItem": "Fjarlægja verð {n}",
+			"remove": "Fjarlægja",
+			"addItem": "Bæta við verði",
+			"note": "Athugasemd um verðin",
+			"noteHint": "Til dæmis hverju aukagjöld ráðast af.",
+			"payments": "Greiðsluleiðir sem tekið er við",
+			"requiredHint": "Bókunin er lokuð þar til að minnsta kosti eitt verð og ein greiðsluleið hafa verið tilgreind."
+		},
+		"access": {
+			"title": "Aðgengi",
+			"notes": "Upplýsingar um aðgengi",
+			"notesHint": "Hæð, inngangur, almenningssamgöngur."
+		},
+		"contact": {
+			"title": "Vefsíða og sími",
+			"website": "Vefsíða",
+			"websiteHint": "Vefsíða starfsstöðvarinnar, sem hefst á https://",
+			"showPhone": "Sýna símanúmer starfsstöðvarinnar",
+			"showPhoneHint": "Þegar það er falið stingur síðan ekki lengur upp á að hringja í starfsstöðina."
+		},
+		"failure": {
+			"generic": "Eitthvað fór úrskeiðis. Reynið aftur eftir smástund.",
+			"invalid": "Laga þarf nokkra reiti: sjáið skilaboðin undir þeim.",
+			"lastSite": "Að minnsta kosti eitt heimilisfang verður að vera sýnt áfram: ekki er hægt að birta síðu án heimilisfangs.",
+			"unknownPlace": "Við þekkjum ekki þetta póstnúmer og þennan bæ. Athugið þau.",
+			"badPhone": "Símanúmerið er ekki gilt.",
+			"photoTooLarge": "Myndin er stærri en 5 MB.",
+			"photoUnsupported": "Ekki er hægt að nota þessa skrá sem mynd: sendið JPEG, PNG eða WebP."
+		},
+		"saved": "Vistað. Opinbera síðan hefur verið uppfærð.",
+		"savedDraft": "Vistað. Birtið síðuna til að sýna það.",
+		"save": "Vista síðuna",
+		"lastSaved": "Síðast vistað {date}",
+		"sites": {
+			"title": "Heimilisföng",
+			"lead": "Veljið hvaða heimilisföng síðan sýnir. Heimilisföng af listanum má fela en ekki breyta.",
+			"unnamed": "Heimilisfang án heitis",
+			"added": "Bætt við af ykkur",
+			"shownNamed": "Sýna {name} á síðunni",
+			"remove": "Fjarlægja",
+			"registryNote": "Er heimilisfang af listanum rangt? Leiðréttingin er gerð við upprunann: starfsstöðin tilkynnir breytinguna til Lyfjastofnunar og síðan fylgir þegar listinn hefur verið uppfærður.",
+			"addTitle": "Bæta við heimilisfangi",
+			"name": "Heiti staðarins",
+			"address": "Götuheiti og númer",
+			"postcode": "Póstnúmer",
+			"city": "Bær",
+			"phone": "Sími (valfrjálst)",
+			"phoneHint": "Númer starfsstöðvarinnar, eins og það birtist á síðunni.",
+			"add": "Bæta við heimilisfanginu"
+		},
+		"remove": {
+			"title": "Fjarlægja síðuna ykkar",
+			"lead": "Síðan hverfur úr yfirlitinu, leitinni og leitarvélunum og kemur ekki aftur við næsta innflutning. Heimilisföngum hennar, kynningu, mynd, verðum og tölfræði er eytt strax; aðgangurinn og dagatalið haldast. Þið getið endurheimt hana hér: síða listans kemur aftur við næsta innflutning og þið bætið við hana á ný.",
+			"action": "Fjarlægja síðuna okkar úr yfirlitinu",
+			"restore": "Endurheimta síðuna okkar",
+			"dialog": {
+				"title": "Fjarlægja síðuna ykkar úr yfirlitinu?",
+				"intro": "Síðan hverfur strax úr yfirlitinu, leitinni og leitarvélunum. Þessu efni er eytt fyrir fullt og allt:",
+				"items": {
+					"places": "heimilisföngunum ykkar",
+					"presentation": "kynningunni ykkar (yfirskrift, lýsing, tungumál, hæfni)",
+					"photo": "myndinni ykkar",
+					"fees": "verðunum ykkar og greiðsluleiðum",
+					"statistics": "tölfræði síðunnar"
+				},
+				"restore": "Aðgangurinn og dagatalið haldast. Ef þið endurheimtið síðuna kemur hún aftur af listanum við næsta innflutning og þið fyllið hana út á ný.",
+				"understood": "Ég skil að þessu efni verður eytt",
+				"confirm": "Fjarlægja síðuna okkar",
+				"cancel": "Hætta við"
+			},
+			"busy": "Yfirlitið er verið að uppfæra með innflutningnum núna: síðunni ykkar hefur ekki verið breytt. Reynið aftur eftir nokkrar mínútur."
+		},
+		"preview": {
+			"title": "Forskoðun",
+			"note": "Ekki vistað enn",
+			"noSite": "Ekkert heimilisfang er sýnt.",
+			"unnamedPlace": "Heimilisfang"
+		},
+		"issues": {
+			"tooLong": "Textinn er of langur.",
+			"markup": "Aðeins hreinn texti: ekkert HTML, engir hlekkir innan hornklofa.",
+			"required": "Fylla þarf út þennan reit.",
+			"range": "Efri upphæðin verður að vera hærri en upphæðin.",
+			"website": "Þessi slóð er ekki vefsíða (https://…).",
+			"postcode": "Íslenskt póstnúmer hefur 3 tölustafi (til dæmis 101).",
+			"invalid": "Gildið er ekki gilt."
+		}
+	},
+	"Gdpr": {
+		"about": "Um síðu",
+		"rpps": "Númer síðunnar",
+		"rppsHint": "Endir slóðar síðunnar, til dæmis daemaapotek-a3fa9c01b2e, eða öll slóðin.",
+		"pending": "Augnablik",
+		"errors": {
+			"tooMany": "Of margar beiðnir frá þessari tengingu. Reyndu aftur eftir klukkustund.",
+			"notFound": "Engin síða hefur þetta númer.",
+			"claimed": "Starfsstöðin heldur utan um þessa síðu: aðeins hún getur fjarlægt hana, af svæði sínu.",
+			"invalid": "Athugaðu eyðublaðið: reit vantar eða hann er of langur.",
+			"generic": "Eitthvað fór úrskeiðis. Reyndu aftur eftir smástund."
+		},
+		"report": {
+			"metaTitle": "Tilkynna villu · Apercura",
+			"title": "Tilkynna villu",
+			"lead": "Segðu okkur hvað er rangt á þessari síðu. Skilaboðin eru dulkóðuð og aðeins teymi Apercura les þau.",
+			"doneTitle": "Takk, tilkynningin hefur borist",
+			"doneBody": "Við förum yfir hana. Upplýsingar af listum Lyfjastofnunar eru leiðréttar við upprunann; við höfum samband ef þú gafst upp netfang.",
+			"kind": "Hvað er rangt?",
+			"kinds": {
+				"wrong_info": "Rangar upplýsingar (heimilisfang, sími, nafn)",
+				"retired": "Starfsstöðinni hefur verið lokað",
+				"deceased": "Starfsstöðin er ekki lengur til",
+				"impersonation": "Einhver notar þessa síðu í nafni starfsstöðvarinnar"
+			},
+			"message": "Nánar",
+			"messageHint": "Hvað er rangt, og hvað er rétt ef þú veist það.",
+			"contact": "Netfangið þitt (valfrjálst)",
+			"contactHint": "Aðeins til að geta svarað þér.",
+			"privacy": "Skrifaðu engar heilsufarsupplýsingar.",
+			"submit": "Senda tilkynninguna"
+		},
+		"removal": {
+			"metaTitle": "Biðja um að síða verði fjarlægð · Apercura",
+			"title": "Biðja um að þessi síða verði fjarlægð",
+			"lead": "Samkvæmt 21. gr. almennu persónuverndarreglugerðarinnar getur þú andmælt því að síða um þig sé birt. Hún er falin um leið og beiðnin berst og henni eytt eftir einfalda athugun.",
+			"doneTitle": "Síðan er falin",
+			"doneBody": "Hún er ekki lengur birt, skráð í leitarvélar eða sýnd í listum. Við förum yfir beiðnina og svörum með tölvupósti innan mánaðar í mesta lagi. Þegar hún hefur verið staðfest er síðunni eytt fyrir fullt og allt og hún kemur ekki aftur með listum stofnunarinnar.",
+			"contact": "Netfangið þitt",
+			"contactHint": "Til að staðfesta beiðnina með þér. Það er dulkóðað og ekki notað í neitt annað.",
+			"message": "Skilaboð (valfrjálst)",
+			"messageHint": "Allt sem hjálpar okkur að fara yfir beiðnina.",
+			"confirm": "Síðan fjallar um mig eða starfsstöðina sem ég kem fram fyrir",
+			"privacy": "Eydd síða kemur ekki aftur við næsta innflutning listans.",
+			"submit": "Fela og fjarlægja síðuna",
+			"claimedTitle": "Starfsstöðin heldur utan um þessa síðu",
+			"claimedBody": "Aðeins handhafinn getur fjarlægt hana, úr síðuritlinum á svæði sínu: síðan hverfur þá strax og kemur ekki aftur með listum stofnunarinnar.",
+			"claimedLink": "Fjarlægja síðuna okkar af svæði starfsstöðvarinnar",
+			"alreadyTitle": "Verið er að fara yfir beiðni um fjarlægingu",
+			"alreadyBody": "Síðan er þegar falin."
+		},
+		"contact": {
+			"metaTitle": "Þetta er okkar starfsstöð · Apercura",
+			"title": "Þetta er okkar starfsstöð",
+			"lead": "Getið þið ekki tekið síðu starfsstöðvarinnar yfir með skjali? Skiljið eftir samskiptaupplýsingar: starfsmaður í teymi Apercura hefur samband til að staðfesta að þið komið fram fyrir hönd starfsstöðvarinnar, og aðstoðar ykkur.",
+			"patientsTitle": "Þetta eyðublað er aðeins fyrir starfsstöðina á þessari síðu",
+			"patientsBody": "Það er ekki til að panta tíma eða hafa samband við starfsstöðina: notaðu samskiptaupplýsingarnar á síðunni til þess.",
+			"claimFirst": "Með skjali sem sýnir að þið komið fram fyrir hönd starfsstöðvarinnar gengur yfirtakan hraðar:",
+			"claimFirstLink": "takið þessa síðu yfir",
+			"rpps": "Númer síðunnar",
+			"rppsHint": "Númer síðunnar sem þú komst frá. Því er ekki hægt að breyta.",
+			"name": "Fullt nafn þitt",
+			"email": "Vinnunetfangið þitt",
+			"emailHint": "Til að geta svarað þér. Við sendum líka staðfestingu á móttöku.",
+			"phone": "Símanúmerið þitt (valfrjálst)",
+			"phoneHint": "Ef þú vilt frekar að hringt sé í þig.",
+			"message": "Skilaboðin þín",
+			"messageHint": "Segðu okkur hvers vegna yfirtaka á netinu gengur ekki hjá ykkur.",
+			"privacy": "Upplýsingarnar og skilaboðin eru dulkóðuð, aðeins lesin af teymi Apercura til að svara þér og eytt 12 mánuðum eftir síðustu samskipti. Skrifaðu engar heilsufarsupplýsingar.",
+			"submit": "Senda beiðnina",
+			"doneTitle": "Beiðnin hefur borist",
+			"doneBody": [
+				"Starfsmaður í teymi Apercura hefur samband með tölvupósti eða í síma til að staðfesta að þið komið fram fyrir hönd starfsstöðvarinnar, og hjálpar ykkur svo að taka síðuna yfir.",
+				"Staðfesting á móttöku var að berast á netfangið sem þú gafst upp."
+			],
+			"claimedTitle": "Starfsstöðin heldur þegar utan um þessa síðu",
+			"claimedBody": "Handhafinn hefur verið staðfestur. Ef þetta er síðan ykkar og þið hafið ekki lengur aðgang að henni, opnið þá yfirtöku: teymið fer yfir hana.",
+			"claimedLink": "Taka þessa síðu yfir",
+			"withheldTitle": "Þessi síða er falin",
+			"withheldBody": "Verið er að fara yfir beiðni um fjarlægingu.",
+			"errors": {
+				"proof": "Vélmennaprófinu var ekki lokið. Reyndu aftur eftir smástund.",
+				"claimed": "Starfsstöðin heldur þegar utan um þessa síðu: opnið yfirtöku."
+			}
+		}
+	},
+	"Stats": {
+		"metaTitle": "Tölfræði · Svæði starfsstöðvarinnar · Apercura",
+		"title": "Tölfræði",
+		"lead": "Skoðanir á síðu {name}, bókanir hennar á netinu og það sem enn vantar á hana.",
+		"summaryHeading": "Í stuttu máli",
+		"summary": {
+			"views": "Skoðanir, síðustu 30 daga",
+			"bookings": "Bókanir á netinu, síðustu 12 vikur",
+			"completion": "Síðan fullgerð"
+		},
+		"dailyHeading": "Skoðanir á dag",
+		"noViews": "Engar skoðanir taldar síðustu 30 daga. Skoðanir eru taldar frá því að síðan er tekin yfir.",
+		"chartTitle": "Skoðanir á dag, síðustu 30 daga",
+		"chartSummary": "{total, plural, one {# skoðun} other {# skoðanir}} á 30 dögum; flestar: {max} þann {day}.",
+		"dailyTableToggle": "Sjá tölurnar dag fyrir dag",
+		"dailyCaption": "Skoðanir á dag",
+		"columns": {
+			"day": "Dagur",
+			"views": "Skoðanir",
+			"week": "Vika",
+			"bookings": "Bókanir á netinu"
+		},
+		"weeklyHeading": "Eftir vikum",
+		"weeklyCaption": "Skoðanir og bókanir á netinu eftir vikum",
+		"weekOf": "Vikan sem hefst {date}",
+		"bookingsNote": "Tímar sem almenningur bókaði á netinu þá vikuna, hvort sem heimsóknirnar hafa farið fram, verið færðar eða afboðaðar síðan.",
+		"checklistHeading": "Það sem vantar á síðuna",
+		"checklistLead": "{done} af {total}: síðan er {score} % fullgerð. Fullgerð síða hjálpar almenningi að vita hvort hægt sé að koma.",
+		"checklist": {
+			"published": "Síðan birt",
+			"photo": "Mynd",
+			"bio": "Kynning",
+			"languages": "Tungumál",
+			"fees": "Verð",
+			"paymentMethods": "Greiðsluleiðir sem tekið er við",
+			"accessibility": "Aðgengi staðarins",
+			"hours": "Opnunartími í dagatalinu",
+			"booking": "Bókun á netinu opin"
+		},
+		"done": "Lokið",
+		"todo": "Vantar",
+		"fix": {
+			"editor": "Bæta við",
+			"agenda": "Stilla dagatalið",
+			"askOwner": "Eigandi starfsstöðvarinnar tilgreinir"
+		},
+		"privacyHeading": "Svona er talið",
+		"privacy": {
+			"counted": "Skoðun er talin þegar síðan birtist í vafra, án vafrakaka eða auðkenna: engin IP-tala, enginn vafri og enginn gestur er skráður, aðeins samtala á dag.",
+			"excluded": "Vélmenni og forskoðanir hlekkja eru ekki taldar, gestur er talinn í mesta lagi einu sinni á hálftíma, og vafrar sem biðja um að vera ekki raktir eru alls ekki taldir: tölurnar sýna stærðargráðu.",
+			"kept": "Dagsamtölurnar eru geymdar í {months} mánuði og síðan eytt."
+		},
+		"shareLink": "Kynnið síðuna: deilipakkinn",
+		"countedSince": "Talið frá {date}, deginum sem yfirtaka ykkar var staðfest: skoðanir frá því áður eru ekki sýndar ykkur."
+	},
+	"Share": {
+		"metaTitle": "Deila síðunni okkar · Svæði starfsstöðvarinnar · Apercura",
+		"title": "Deila síðunni okkar",
+		"lead": "Hlekkurinn á síðu {name}, QR-kóði hennar, veggspjald fyrir afgreiðsluna og merki fyrir vefsíðuna ykkar.",
+		"removedTitle": "Síðan ykkar hefur verið fjarlægð",
+		"removedBody": "Hún er ekki lengur birt: hlekkurinn og QR-kóðinn leiða á síðu sem vantar. Ef þið endurheimtið hana kemur hún aftur við næsta innflutning listans.",
+		"unpublishedTitle": "Síðan ykkar hefur ekki verið birt enn",
+		"unpublishedBody": "Hlekkurinn leiðir á síðu listans, án þess sem þið hafið bætt við. Birtið hana svo almenningur og deilingar sýni ykkar útgáfu.",
+		"unpublishedLink": "Birta úr síðuritlinum",
+		"linkHeading": "Hlekkurinn á síðuna",
+		"linkLead": "Fyrir undirskrift tölvupóstsins ykkar, vefsíðuna ykkar eða skilaboð til viðskiptavina.",
+		"linkLabel": "Slóð síðunnar",
+		"copy": "Afrita",
+		"copied": "Afritað á klippiborðið.",
+		"copyFailed": "Afritunin mistókst: veljið textann og afritið hann handvirkt.",
+		"qrHeading": "QR-kóðinn",
+		"qrLead": "Viðskiptavinir skanna hann með myndavél símans til að opna síðuna. Skrár tilbúnar til prentunar, svart á hvítu.",
+		"qrLabel": "QR-kóði fyrir {url}",
+		"downloadSvg": "Sækja sem SVG",
+		"downloadPng": "Sækja sem PNG",
+		"qrHint": "Haldið hvítu spássíunni í kringum kóðann ({margin} einingar), og prentið hann að minnsta kosti 2 cm breiðan.",
+		"badgeHeading": "Merkið fyrir vefsíðuna ykkar",
+		"badgeLead": "Hlekkur „Finnið okkur á Apercura“ til að setja inn á vefsíðuna ykkar. Mynd og hlekkur, ekkert annað: engin skrifta, engar vafrakökur, engin rakning gesta.",
+		"badgePreview": "Forskoðun",
+		"badgeLabel": "HTML-kóði merkisins",
+		"badgeHint": "Setjið hann inn á þá síðu á vefnum ykkar þar sem merkið á að birtast.",
+		"posterHeading": "Veggspjaldið fyrir afgreiðsluna",
+		"posterLead": "Síða til prentunar með nafni starfsstöðvarinnar og QR-kóðanum. Hún opnast í forskoðun; prentið hana úr vafranum.",
+		"poster": {
+			"a4": "Veggspjald í A4",
+			"a5": "Veggspjald í A5",
+			"metaTitle": "Veggspjald til prentunar · Svæði starfsstöðvarinnar · Apercura",
+			"title": "Veggspjald til prentunar",
+			"lead": "Farið yfir forskoðunina og prentið svo. Veggspjaldið er á frönsku, tungumáli þeirra sjúklinga sem munu lesa það.",
+			"formatsLabel": "Stærð veggspjaldsins",
+			"print": "Prenta veggspjaldið",
+			"back": "Aftur í deilipakkann",
+			"printHint": "Veljið pappírsstærð veggspjaldsins og 100 % kvarða í prentglugganum, án síðuhauss og síðufótar.",
+			"sheetLabel": "Forskoðun veggspjaldsins"
+		},
+		"badge": {
+			"lead": "Finnið okkur á"
+		}
+	},
+	"Astryx": {
+		"button": {
+			"loading": "Hleður"
+		},
+		"calendar": {
+			"dayInRange": "{date}, innan bilsins",
+			"dayRangeEnd": "{date}, lok bilsins",
+			"dayRangeStart": "{date}, upphaf bilsins",
+			"dayRangeStartAndEnd": "{date}, upphaf og lok bilsins",
+			"daySelected": "{date}, valinn",
+			"nextMonth": "Næsti mánuður",
+			"previousMonth": "Fyrri mánuður",
+			"rangeClearedAnnounce": "Upphafsdagsetningin {date} hefur verið hreinsuð. Veldu upphafsdagsetningu.",
+			"rangeCompleteAnnounce": "Valið bil: {start} til {end}.",
+			"rangeStartAnnounce": "Upphafsdagsetning {date}. Veldu lokadagsetningu."
+		},
+		"contextMenu": {
+			"label": "Flýtivalmynd"
+		},
+		"dateInput": {
+			"calendarDescription": "Dagsetningarnar fylgja {calendar}",
+			"chooseMonthYear": "{monthYear}, veldu mánuð og ár",
+			"clear": "Hreinsa {label}",
+			"closeCalendar": "Loka dagatalinu",
+			"dialogLabel": "Veldu dagsetningu",
+			"doneChoosingMonth": "Lokið",
+			"formatHint": "t.d. {example}",
+			"invalidDate": "Ógild dagsetning",
+			"monthWheel": "Mánuður",
+			"nonexistentDate": "{named, select, yes {Sláðu inn dagsetningu sem er til ({calendar})} other {Sláðu inn dagsetningu sem er til}}",
+			"openCalendar": "Opna dagatalið",
+			"outOfRangeDate": "{bounds, select, both {Sláðu inn dagsetningu frá {min} til {max}} min {Sláðu inn dagsetningu frá og með {min}} max {Sláðu inn dagsetningu til og með {max}} other {Sláðu inn lausa dagsetningu}}",
+			"placeholder": "Veldu dagsetningu",
+			"resetPicking": "Endurstilla",
+			"savePicking": "Vista",
+			"toggleCalendarClose": "Loka dagatalinu",
+			"yearWheel": "Ár"
+		},
+		"dateTimeInput": {
+			"hourWheel": "Klukkustund",
+			"meridiemAM": "f.h.",
+			"meridiemPM": "e.h.",
+			"meridiemWheel": "f.h./e.h.",
+			"minuteWheel": "Mínúta",
+			"secondWheel": "Sekúnda",
+			"timeHint12h": "t.d. 2:30 e.h.",
+			"timeHint24h": "t.d. 14:30"
+		},
+		"dropdownMenu": {
+			"back": "Til baka",
+			"backTo": "Til baka í {parent}",
+			"label": "Valmynd"
+		},
+		"field": {
+			"errorFallback": "Ógilt gildi",
+			"labelTooltip": "Um {label}",
+			"optional": "Valfrjálst",
+			"required": "Verður að fylla út"
+		},
+		"infoTip": {
+			"label": "Nánari upplýsingar"
+		},
+		"input": {
+			"readOnly": "Aðeins til lestrar",
+			"statusButton": {
+				"error": "Um villuna",
+				"success": "Um staðfestinguna",
+				"warning": "Um viðvörunina"
+			}
+		},
+		"inputClearButton": {
+			"tooltip": "Hreinsa"
+		},
+		"kbd": {
+			"key": {
+				"alt": "Alt",
+				"altShort": "Alt",
+				"backspace": "Bakklykill",
+				"command": "Command",
+				"control": "Control",
+				"controlShort": "Ctrl",
+				"down": "Ör niður",
+				"enter": "Enter",
+				"escape": "Escape",
+				"escapeShort": "Esc",
+				"left": "Ör til vinstri",
+				"plus": "Plús",
+				"right": "Ör til hægri",
+				"shift": "Shift",
+				"shiftShort": "Shift",
+				"tab": "Tab",
+				"up": "Ör upp",
+				"windowsShort": "Win"
+			},
+			"shortcut": "{shortcut} + {key}"
+		},
+		"keyboardHint": {
+			"toNavigate": "til að fletta"
+		},
+		"link": {
+			"newTab": "(opnast í nýjum flipa)"
+		},
+		"popover": {
+			"close": "Loka glugganum"
+		},
+		"selector": {
+			"clearLabel": "Hreinsa {label}",
+			"empty": "Engir valkostir",
+			"emptySearchResults": "Engar niðurstöður",
+			"placeholder": "Veldu…",
+			"resultCount": "{count, number} {count, plural, one {niðurstaða} other {niðurstöður}}",
+			"searchOptions": "Leita í valkostunum",
+			"searchPlaceholder": "Leita…"
+		},
+		"spinner": {
+			"loading": "Hleður"
+		},
+		"switch": {
+			"loading": "Hleður"
+		},
+		"table": {
+			"label": "Tafla",
+			"noData": "Engin gögn"
+		},
+		"tabList": {
+			"label": "Flipar"
+		},
+		"textArea": {
+			"charactersOverLimit": "{count, number} {count, plural, one {stafur} other {stafir}} umfram hámarkið",
+			"charactersRemaining": "{count, number} {count, plural, one {stafur} other {stafir}} eftir",
+			"counter": "{count, number}/{limit, number}"
+		},
+		"textInput": {
+			"clearLabel": "Hreinsa {label}"
+		},
+		"timeInput": {
+			"clearLabel": "Hreinsa {label}",
+			"invalidTime": "Ógildur tími",
+			"openPicker": "Opna {label}",
+			"placeholder": "Veldu tíma"
+		},
+		"toast": {
+			"dismiss": "Loka tilkynningunni",
+			"viewport": "Tilkynningar"
+		},
+		"token": {
+			"remove": "Fjarlægja {label}"
+		},
+		"typeahead": {
+			"clearSelection": "Hreinsa valið",
+			"emptySearchResults": "Engar niðurstöður",
+			"loading": "Hleður",
+			"resultCount": "{count, number} {count, plural, one {niðurstaða} other {niðurstöður}}",
+			"searchPlaceholder": "Leita…",
+			"searchResults": "Leitarniðurstöður",
+			"selectionCleared": "{label} hefur verið hreinsað"
+		}
+	},
+	"LegalNoticeIs": {
+		"metaTitle": "Lagalegar upplýsingar · Apercura",
+		"metaDescription": "Lagalegar upplýsingar um íslensku síður Apercura: þjónustuveitandinn, heimilisfang hans, netfang, skráningarnúmer og virðisaukaskattsnúmer (lög nr. 30/2002 um rafræn viðskipti).",
+		"title": "Lagalegar upplýsingar",
+		"lead": "Hver veitir íslensku síður Apercura (apercura.org/is): upplýsingarnar sem lög nr. 30/2002 um rafræn viðskipti og aðra rafræna þjónustu krefjast að þjónustuveitandi í upplýsingasamfélaginu gefi.",
+		"sections": {
+			"provider": {
+				"heading": "Þjónustuveitandi (lög nr. 30/2002)",
+				"body": [
+					"Íslensku síður Apercura eru veittar af aðilanum hér fyrir neðan: heiti hans, landfræðilegt heimilisfang, netfang og, þar sem við á, skráningarnúmer og virðisaukaskattsnúmer. Hann rekur yfirlitið og ber ábyrgð á efni þess.",
+					"Þjónustuveitandinn hefur staðfestu í öðru ríki Evrópska efnahagssvæðisins: þjónusta hans fylgir reglum þess ríkis innan samræmda sviðs tilskipunarinnar um rafræn viðskipti, sem er hluti af EES-samningnum, og þessi tilkynning gefur einnig þær upplýsingar sem íslensk lög krefjast. Ekkert leyfi þarf til að reka yfirlit, svo ekkert leyfisveitandi stjórnvald er nefnt."
+				]
+			},
+			"service": {
+				"heading": "Þjónustan",
+				"body": [
+					"Ókeypis yfirlit yfir apótek á Íslandi, lyfjaútibú þeirra og læknastöðvar sem Lyfjastofnun hefur eftirlit með, af listum stofnunarinnar, án auglýsinga, með svæði þar sem starfsstöð getur bætt við eigin síðu. Síðurnar eru starfsstöðvar, aldrei lyfjafræðingarnir, læknarnir eða annað starfsfólk sem starfar þar. Engir tímar eru bókaðir og engin lyf seld í gegnum Apercura."
+				]
+			},
+			"marketing": {
+				"heading": "Hlutlægar síður",
+				"body": [
+					"Síðurnar eru ekki auglýsingar: þær sýna staðreyndir af opinberum listum (nafn, heimilisfang, síma, tegund starfsstöðvar) í hlutlausri röð, án einkunna, umsagna, auglýsinga eða keyptrar staðsetningar, í samræmi við lög nr. 57/2005 um eftirlit með viðskiptaháttum og markaðssetningu. Engin lyf eru nefnd eða kynnt, svo reglur lyfjalaga nr. 100/2020 um lyfjaauglýsingar eiga aldrei við. Starfsstöð sem bætir við síðuna sína er bundin af sömu reglum."
+				]
+			},
+			"editor": {
+				"heading": "Ábyrgð á efni",
+				"body": [
+					"Sá sem nefndur er hér fyrir neðan ber ábyrgð á því sem þjónustuveitandinn birtir. Upplýsingar sem starfsstöð bætir við eigin síðu eru á hennar ábyrgð; sem hýsingaraðili upplýsinga sem notendur leggja fram ber þjónustuveitandinn aðeins ábyrgð á þeim samkvæmt reglum um hýsingarþjónustu, sem reglugerðin um stafræna þjónustu (reglugerð (ESB) 2022/2065, 6. gr.) setur í Evrópusambandinu."
+				]
+			},
+			"liability": {
+				"heading": "Efni síðnanna",
+				"body": [
+					"Yfirlitið er byggt á opinberum listum (listum Lyfjastofnunar yfir apótek og yfir læknastöðvar), staðsett í sveitarfélögum og póstnúmerum GeoNames. Það getur verið ófullkomið eða úrelt: kannaðu upplýsingarnar hjá starfsstöðinni áður en þú ferð. Hver síða segir hvernig tilkynna má villu."
+				]
+			},
+			"ip": {
+				"heading": "Kóði og gögn",
+				"body": [
+					"Frumkóði Apercura er birtur undir AGPL-3.0-leyfinu. Listar Lyfjastofnunar eru endurnýttir samkvæmt heimildinni sem lagalegur fyrirvari hennar veitir, svo framarlega sem vísað er í heimildir á viðeigandi undirsíður („Heimild: Lyfjastofnun“, með slóð síðu hvers lista); staðaheiti GeoNames undir Creative Commons Attribution 4.0 (CC BY 4.0). Merki stofnunarinnar er aldrei notað. Gagnasíðan telur upp hverja heimild ásamt tilvísun."
+				]
+			},
+			"review": {
+				"heading": "Staða þessa texta",
+				"body": [
+					"Þessi texti eru drög, skrifuð áður en lögaðilinn var stofnaður. Lögmaður með réttindi á Íslandi mun fara yfir hann áður en íslensku síðurnar verða kynntar."
+				]
+			}
+		},
+		"fields": {
+			"name": "Heiti",
+			"legalForm": "Félagaform",
+			"registration": "Skráningarnúmer",
+			"address": "Heimilisfang",
+			"phone": "Sími",
+			"email": "Netfang",
+			"vatId": "Virðisaukaskattsnúmer",
+			"editor": "Ábyrgð á efni"
+		},
+		"dataLink": "Gögn og heimildir"
+	},
+	"PrivacyIs": {
+		"metaTitle": "Persónuvernd · Apercura",
+		"metaDescription": "Hvaða gögn íslensku síður Apercura vinna, hvaðan, hvers vegna og hve lengi, og réttindi þín, þar á meðal andmælaréttur (13., 14. og 21. gr. almennu persónuverndarreglugerðarinnar).",
+		"title": "Persónuvernd",
+		"lead": "Hvaða gögn íslensku síður Apercura vinna, hvaðan þau koma, hvers vegna, hve lengi og hver vinnur þau, og hvernig þú neytir réttinda þinna samkvæmt almennu persónuverndarreglugerðinni, sem er hluti af EES-samningnum, og lögum nr. 90/2018 um persónuvernd og vinnslu persónuupplýsinga.",
+		"sections": {
+			"controller": {
+				"heading": "Hver ber ábyrgð",
+				"body": [
+					"Þjónustuveitandinn sem nefndur er í lagalegu upplýsingunum er ábyrgðaraðili yfirlitsins, aðganga starfsstöðva, yfirtaka og beiðna sem sendar eru í gegnum vefinn."
+				]
+			},
+			"directory": {
+				"heading": "Yfirlitið: gögn um starfsstöðvar",
+				"body": [
+					"Gögn: fyrir apótek, lyfjaútibú eða læknastöð, nafn þess, götuheiti og númer, póstnúmer og póststöð, símanúmer og tegund, eins og listar Lyfjastofnunar birta þau; punktur póstnúmersins í GeoNames. Starfsstöð sem tekur síðuna sína yfir getur bætt við kynningu, tungumálum, mynd og opnunartíma.",
+					"Aldrei lesið né geymt: nafn lyfjafræðingsins sem hefur lyfsöluleyfi apóteksins (lyfsöluleyfishafi), netföngin (oft nafngreinds einstaklings), faxnúmerin og kennitölurnar sem listarnir gefa einnig upp.",
+					"Auðkenni: síða endar á lykli sem Apercura leiðir af tegund og nafni starfsstöðvarinnar, þar sem listarnir númera ekkert; aldrei númeri einstaklings.",
+					"Tilgangur: að gera almenningi kleift að finna apótek eða læknastöð, hvar hún er og hvernig ná má í hana. Lagagrundvöllur: lögmætir hagsmunir (f-liður 1. mgr. 6. gr. reglugerðarinnar), metnir hér á eftir.",
+					"Varðveislutími: á meðan listar stofnunarinnar nefna starfsstöðina. Síða hverfur þegar listarnir nefna hana ekki lengur; síða sem fjarlægð er eftir andmæli er aldrei birt aftur.",
+					"Upplýsingar: gögnin koma ekki frá starfsstöðvunum sjálfum (14. gr. reglugerðarinnar). Að skrifa hverri þeirra krefðist óhóflegrar fyrirhafnar (b-liður 5. mgr. 14. gr.); þessi tilkynning, gagnasíðan og tilkynning á hverri síðu gera upplýsingarnar opinberar."
+				]
+			},
+			"people": {
+				"heading": "Starfsstöðvar, ekki fólk",
+				"body": [
+					"Íslensk síða er apótek, lyfjaútibú eða læknastöð, aldrei prófíll einstaklings: yfirlitið les aldrei lyfjafræðinginn sem listinn nefnir sem leyfishafa. Nafn starfsstöðvar getur samt innihaldið nafn einstaklings og sími hennar getur náð til einstaklings; slíkar upplýsingar eru þá persónuupplýsingar viðkomandi. Hver sem í hlut á getur andmælt og síðan er fjarlægð.",
+					"Engu öðru er safnað um nokkurn einstakling: engu leyfi, engri kennitölu, engu einkaheimilisfangi, engu netfangi, engum einkunnum og engum umsögnum. Engin gögn sjúklinga og engar heilsufarsupplýsingar eru unnar í yfirlitinu."
+				]
+			},
+			"sources": {
+				"heading": "Heimildir",
+				"body": [
+					"Apótek og lyfjaútibú þeirra koma af lista Lyfjastofnunar „Öll apótek og lyfsölur“, læknastöðvar af lista hennar „Læknastöðvar“, hvort tveggja endurnýtt samkvæmt heimild í lagalegum fyrirvara stofnunarinnar, með vísun í heimildir á undirsíðum þeirra; landshlutar, sveitarfélög, þéttbýlisstaðir og póstnúmer frá GeoNames, undir Creative Commons Attribution 4.0 (CC BY 4.0). Vísað er til hverrar heimildar:"
+				]
+			},
+			"balancing": {
+				"heading": "Mat á lögmætum hagsmunum",
+				"body": [
+					"Tilgangur: sjúklingar þurfa að vita hvaða apótek og læknastöðvar eru til, hvar og hvernig ná má í þær, þörf sem Lyfjastofnun mætir þegar með því að birta þessa lista.",
+					"Nauðsyn: aðeins gögn starfsstöðvarinnar af listunum eru sýnd, gögn sem stofnunin birtir hvort sem er, og minna af þeim: enginn lyfjafræðingur er nefndur, ekkert netfang, engin kennitala, ekkert um einkalíf, engar einkunnir, engar umsagnir.",
+					"Jafnvægi: faglegt samhengi, hlutlægar upplýsingar, hlutlaus röð, engar auglýsingar, lágmark af reitum listanna, andmæli sem fela síðu strax og halda henni frá því að koma aftur, leiðréttingar við upprunann, og síður sem fylgja listum stofnunarinnar í hverri viku. Starfsstöð sem stofnunin skráir á von á því að finnast í yfirliti sem endurtekur þessar upplýsingar. Að þessu vegnu vega hagsmunir sjúklinga þyngra, og hver sem síða varðar getur andmælt án þess að gefa upp ástæðu."
+				]
+			},
+			"accounts": {
+				"heading": "Aðgangar og yfirtökur",
+				"body": [
+					"Gögn: netfang, nafn, lykilorð (geymt sem tætigildi), annar auðkenningarþáttur, skjölin sem send eru til að taka yfir síðu (sönnun þess að umsækjandinn reki starfsstöðina eða komi fram fyrir hennar hönd) og meðlimir teymisins.",
+					"Tilgangur: að halda utan um aðganginn og staðfesta að rétt starfsstöð taki síðu yfir. Lagagrundvöllur: efndir skilmálanna (b-liður 1. mgr. 6. gr.) og lögmætir hagsmunir af því að tryggja öryggi þjónustunnar (f-liður 1. mgr. 6. gr.).",
+					"Varðveislutími: aðgangurinn er geymdur þar til honum er eytt; fylgiskjölum, dulkóðuðum, er eytt 30 dögum eftir ákvörðunina."
+				]
+			},
+			"requests": {
+				"heading": "Villutilkynningar, andmæli og beiðnir um samband",
+				"body": [
+					"Gögn: skilaboðin, netfang til að svara þegar það er gefið upp og síðan sem um ræðir; fyrir beiðni „Þetta er okkar starfsstöð“ einnig nafn og símanúmer. Frjáls texti er dulkóðaður.",
+					"Tilgangur: að leiðrétta villur, framfylgja andmælum og aðstoða starfsstöð sem getur ekki tekið síðuna sína yfir á netinu. Lagagrundvöllur: lögmætir hagsmunir (f-liður 1. mgr. 6. gr.) og andmælarétturinn (21. gr.).",
+					"Varðveislutími: tilkynningu er eytt 6 mánuðum eftir að henni er lokað, höfnuðum andmælum einu ári eftir ákvörðun, beiðni um samband 12 mánuðum eftir síðustu samskipti. Þegar andmæli hafa verið staðfest, eða handhafi yfirtekinnar síðu fjarlægir hana, er síðunni og gögnunum um hana eytt strax, andmælunum meðtöldum; aðeins er haldið skrá um fjarlæginguna (auðkenni síðunnar, landið, ástæðan, hver skráði hana og hvenær), svo hún verði aldrei birt aftur."
+				]
+			},
+			"technical": {
+				"heading": "Tæknileg gögn og vafrakökur",
+				"body": [
+					"Aðeins vafrakökur sem eru bráðnauðsynlegar fyrir þjónustuna eru settar: lota innskráðra starfsstöðva. Engar auglýsinga- eða mælingarvafrakökur, engir rakningarbúnaðir og engar pixlar þriðju aðila: lög nr. 70/2022 um fjarskipti krefjast ekki samþykkis fyrir vafrakökum sem eru bráðnauðsynlegar fyrir þjónustu sem notandinn biður um. Tækið þitt geymir einnig ljósa eða dökka útlitið sem þú velur, ef þú velur það; það er aldrei sent vefnum.",
+					"Til að takmarka misnotkun er IP-tölum umbreytt með lykluðu falli áður en þær eru taldar og þær aldrei geymdar sem slíkar; lotur skrá stytta IP-tölu. Skoðanir á yfirteknum síðum eru taldar án vafraköku eða auðkennis, og aðeins handhafi síðunnar sér þær."
+				]
+			},
+			"audience": {
+				"heading": "Aðsóknarmæling",
+				"body": [
+					"Til að skilja hvernig vefurinn er notaður og bæta hann eru heimsóknir mældar með Umami, hugbúnaði með opnum frumkóða sem útgefandinn rekur á eigin þjóni: enginn þriðji aðili fær gögnin og vafrinn þinn talar aðeins við þennan vef. Það sem er mælt: síðan sem er heimsótt, án fyrirspurnarstrengs hennar (það sem þú leitar að er aldrei sent), vefurinn sem þú komst frá (aðeins lén hans), skjástærðin og tungumál vafrans, og nokkrir atburðir: leit send (aðeins hvort tegund staðar og staður voru gefin upp), tegund tillögu sem valin er, smellur á hringihnapp, breyting á landi, síða sem fannst ekki.",
+					"Það sem er aldrei mælt: svæði starfsstöðva, aðgangssíður eða nokkuð sem gæti auðkennt sjúkling. Engin vafrakaka er sett og ekkert er vistað á tækinu þínu. IP-tala þín er stytt (síðasti hluti hennar fjarlægður) áður en hún fer af þjóni vefsins, er aðeins notuð til að áætla land og borg og til að greina heimsóknir að innan sama mánaðar, og er aldrei geymd. Niðurstöðurnar eru samanteknar tölur: þær eru aldrei sameinaðar öðrum gögnum, aldrei notaðar til að fylgja neinum frá einum vef til annars og aldrei afhentar.",
+					"Þessi mæling er hönnuð þannig að hún þarfnist ekki samþykkis: útgefandinn einn rekur hana, hún er stranglega takmörkuð við að framleiða aðsóknartölur, án vafraköku, án þess að nokkuð sé vistað á tækinu þínu og án rakningar milli vefja. Lagagrundvöllur: lögmætir hagsmunir útgefandans af því að vita hvernig þjónustan er notuð. Varðveislutími: 25 mánuðir, eftir það er gögnunum eytt.",
+					"Til að afþakka skaltu kveikja á Global Privacy Control eða Do Not Track í vafranum: þá er ekkert sent. Þú getur einnig andmælt hvenær sem er með því að skrifa á netfangið á þessari síðu."
+				]
+			},
+			"recipients": {
+				"heading": "Viðtakendur og vinnsluaðilar",
+				"body": [
+					"Gögn eru hvorki seld né leigð og aldrei notuð í auglýsingar. Aðeins teymi þjónustuveitandans og vinnsluaðilarnir hér fyrir neðan fá þau, hver fyrir sinn hluta, samkvæmt samningi sem uppfyllir 28. gr. reglugerðarinnar. Gögn eru hýst innan Evrópska efnahagssvæðisins. Kort eru sótt á kortatíglaþjón, sem fær IP-tölu gestsins eins og hver annar vefur."
+				]
+			},
+			"transfers": {
+				"heading": "Flutningur út fyrir Evrópska efnahagssvæðið",
+				"body": [
+					"Gögn eru aðeins flutt út fyrir Evrópska efnahagssvæðið með þeim verndarráðstöfunum sem V. kafli reglugerðarinnar kveður á um (ákvörðun um fullnægjandi vernd eða staðlaðir samningsskilmálar). Tilkynnt verður hér um hverja breytingu á vinnsluaðila áður en hún tekur gildi."
+				]
+			},
+			"automated": {
+				"heading": "Sjálfvirkar ákvarðanir",
+				"body": [
+					"Engin ákvörðun um þig er tekin eingöngu með sjálfvirkum hætti. Einstaklingur, sem les skjölin, ákveður hverja yfirtöku."
+				]
+			},
+			"rights": {
+				"heading": "Réttindi þín",
+				"body": [
+					"Þú getur óskað eftir aðgangi að gögnum þínum, leiðréttingu eða eyðingu þeirra, takmörkun á vinnslu þeirra, að fá þau á flytjanlegu sniði og andmælt vinnslu þeirra. Skrifaðu á netfangið hér fyrir neðan; þú færð svar innan eins mánaðar.",
+					"Þú getur einnig lagt fram kvörtun hjá Persónuvernd, eftirlitsstjórnvaldi Íslands (77. gr. reglugerðarinnar), eða hjá eftirlitsstjórnvaldi landsins þar sem þú býrð eða starfar. Úrskurðum Persónuverndar má skjóta til íslenskra dómstóla."
+				]
+			},
+			"objection": {
+				"heading": "Andmæli við síðu (21. gr. reglugerðarinnar)",
+				"body": [
+					"Hver sem síða varðar getur andmælt birtingu hennar hvenær sem er, án þess að gefa upp ástæðu. Ef síðan hefur ekki verið tekin yfir nægir eyðublað: síðan er falin um leið og beiðnin berst, henni eytt eftir einfalda athugun, og listar stofnunarinnar birta hana aldrei aftur hér. Ef hún hefur verið tekin yfir fjarlægir handhafinn hana af svæði sínu."
+				]
+			},
+			"changes": {
+				"heading": "Breytingar á þessari tilkynningu",
+				"body": [
+					"Þessi tilkynning eru drög. Lögmaður með réttindi á Íslandi og persónuverndarfulltrúinn munu fara yfir hana; hver útgáfa er dagsett."
+				]
+			}
+		},
+		"fields": {
+			"controller": "Ábyrgðaraðili",
+			"address": "Heimilisfang",
+			"email": "Netfang fyrir beiðnir",
+			"dpo": "Persónuverndarfulltrúi",
+			"effectiveDate": "Gildistaka",
+			"hostingProvider": "Hýsingaraðili (vinnsluaðili)",
+			"smtp": "Sending tölvupósts (vinnsluaðili)",
+			"authority": "Eftirlitsstjórnvald"
+		},
+		"objectLink": "Hvernig andmæla má síðu",
+		"authorityLink": "Persónuvernd",
+		"authorityAddress": "Persónuvernd (personuvernd.is)"
+	},
+	"TermsIs": {
+		"metaTitle": "Skilmálar · Apercura",
+		"metaDescription": "Skilmálar íslensku síðna Apercura: ókeypis, hlutlægt yfirlit yfir apótek, lyfjaútibú og læknastöðvar af listum Lyfjastofnunar, án bókana.",
+		"title": "Skilmálar",
+		"lead": "Reglurnar um notkun íslensku síðna Apercura, jafnt fyrir almenning sem apótek og læknastöðvar.",
+		"sections": {
+			"service": {
+				"heading": "Þjónustan",
+				"body": [
+					"Apercura birtir, án endurgjalds, apótek, lyfjaútibú og læknastöðvar af listum Lyfjastofnunar. Það birtir starfsstöðvar, ekki lyfjafræðingana, læknana eða annað starfsfólk sem starfar þar. Það er aðeins yfirlit: engir tímar eru bókaðir og engin lyf seld í gegnum Apercura. Þjónustuveitandinn sem nefndur er í lagalegu upplýsingunum rekur það.",
+					"Notkun yfirlitsins krefst engins aðgangs. Með því að nota vefinn samþykkir þú þessa skilmála."
+				]
+			},
+			"content": {
+				"heading": "Hvað síðurnar innihalda",
+				"body": [
+					"Síðurnar sýna hlutlægar upplýsingar af opinberum listum, eins og þeir birta þær, í hlutlausri röð, án einkunna, umsagna, auglýsinga eða keyptrar staðsetningar, og nefna engin lyf.",
+					"Upplýsingarnar geta verið ófullkomnar eða úreltar: kannaðu þær hjá starfsstöðinni áður en þú ferð. Hver síða segir hvernig tilkynna má villu."
+				]
+			},
+			"health": {
+				"heading": "Ekki læknisráð",
+				"body": [
+					"Apercura veitir engin læknisráð og er ekki neyðarþjónusta. Í neyð skaltu hringja í 112. Fyrir heilbrigðisráðgjöf allan sólarhringinn skaltu hringja í upplýsingasíma heilsugæslunnar, 1700, eða fara á heilsuvera.is; utan opnunartíma heilsugæslustöðva tekur Læknavaktin á móti sjúklingum á höfuðborgarsvæðinu."
+				]
+			},
+			"providers": {
+				"heading": "Fyrir apótek og læknastöðvar",
+				"body": [
+					"Það kostar ekkert að taka yfir síðu. Til þess þarf skjal sem sannar að umsækjandinn reki starfsstöðina eða komi fram fyrir hennar hönd, og einstaklingur fer yfir það áður en síðan er afhent.",
+					"Handhafi síðu ber ábyrgð á þeim upplýsingum sem hann bætir við. Þær verða að vera hlutlægar, réttar og uppfærðar; þær mega hvorki kynna lyf né nefna starfsfólk sem hefur ekki samþykkt það."
+				]
+			},
+			"removal": {
+				"heading": "Að fjarlægja síðu",
+				"body": [
+					"Hver sem síða varðar getur hvenær sem er beðið um að hún verði fjarlægð: gagnasíðan útskýrir hvernig. Aðeins handhafi yfirtekinnar síðu getur fjarlægt hana."
+				]
+			},
+			"liability": {
+				"heading": "Ábyrgð",
+				"body": [
+					"Þjónustuveitandinn gerir sitt besta til að halda þjónustunni aðgengilegri og réttri, en getur ekki ábyrgst það. Hann ber ekki ábyrgð á upplýsingum sem starfsstöðvar bæta við síður sínar. Þessi mörk verða skilgreind nánar við lögfræðilega yfirferð."
+				]
+			},
+			"ip": {
+				"heading": "Kóði og gögn",
+				"body": [
+					"Frumkóðinn er birtur undir AGPL-3.0-leyfinu. Lyfjastofnun heimilar endurnýtingu upplýsinga á vef sínum svo framarlega sem vísað er í heimildir á viðeigandi undirsíður („Heimild: Lyfjastofnun“); merki hennar er aldrei notað. Staðaheiti GeoNames eru undir CC BY 4.0, með tilvísun í GeoNames."
+				]
+			},
+			"law": {
+				"heading": "Gildandi lög og ágreiningur",
+				"body": [
+					"Gildandi lög verða tilgreind við lögfræðilega yfirferð; ófrávíkjanlegar reglur um neytendavernd í búsetulandi gilda alltaf. Komi upp ágreiningur skaltu fyrst skrifa á netfangið til að leita sátta."
+				]
+			}
+		},
+		"fields": {
+			"publisher": "Þjónustuveitandi",
+			"effectiveDate": "Gildistaka",
+			"contact": "Samband"
+		}
+	},
+	"AccessibilityIs": {
+		"metaTitle": "Aðgengi · Apercura",
+		"metaDescription": "Aðgengi íslensku síðna Apercura: markmiðið WCAG 2.2 AA, það sem hefur verið kannað, það sem eftir er og hvernig tilkynna má vandamál.",
+		"title": "Aðgengi",
+		"lead": "Apercura er hannað fyrir alla, þar á meðal eldra fólk og sjónskerta. Þessi yfirlýsing segir hvar íslensku síðurnar standa.",
+		"sections": {
+			"scope": {
+				"heading": "Gildissvið",
+				"body": [
+					"Reglur um aðgengi vefja binda opinbera aðila, og evrópska aðgengistilskipunin nær til netverslunar og annarrar þjónustu sem hún telur upp, ekki til ókeypis yfirlits. Apercura er einkarekið yfirlit án opinbers fjár, svo þessi yfirlýsing er valfrjáls. Þjónustuveitandi Apercura stefnir að sama stigi á hverri síðu: WCAG 2.1 stig AA (EN 301 549), og WCAG 2.2 AA þar umfram."
+				]
+			},
+			"status": {
+				"heading": "Hvar vefurinn stendur",
+				"body": [
+					"Íslensku síðurnar deila kóða og prófunum síðna annarra markaða. Vefurinn uppfyllir WCAG 2.2 AA að hluta: þetta byggir á sjálfsmati og sjálfvirkum prófunum, ekki enn á fullri úttekt, sem er í vinnslu."
+				]
+			},
+			"tests": {
+				"heading": "Það sem hefur verið kannað",
+				"list": [
+					"Sjálfvirkar axe-core-prófanir (reglur WCAG 2.0, 2.1 og 2.2, stig A og AA) á hverri síðugerð, við hverja útgáfu.",
+					"Ferðir eingöngu með lyklaborði, með sýnilegum fókus.",
+					"Meginmál að minnsta kosti 18 px, smellisvæði að minnsta kosti 44 px, ekkert sem byggir eingöngu á lit, engin lárétt skrun við 390 px."
+				]
+			},
+			"pending": {
+				"heading": "Það sem á eftir að kanna",
+				"list": [
+					"Handvirk yfirferð með skjálesurunum VoiceOver og NVDA, á íslensku.",
+					"Full úttekt gagnvart WCAG 2.2 AA á úrtaki síðna, þar á meðal íslensku textunum."
+				]
+			},
+			"feedback": {
+				"heading": "Tilkynna vandamál",
+				"body": [
+					"Ef síða eða aðgerð er erfið í notkun skaltu skrifa á netfangið hér fyrir neðan: segðu hvaða síðu og hvað hindraði þig. Við svörum innan eins mánaðar og veitum þér, ef þörf krefur, upplýsingarnar á öðru formi. Stafrænt Ísland birtir leiðbeiningar stjórnvalda um stafræna þjónustu og aðgengi hennar."
+				]
+			}
+		},
+		"fields": {
+			"contact": "Samband",
+			"date": "Dagsetning þessarar yfirlýsingar"
+		},
+		"authorityLink": "Stafrænt Ísland (island.is)"
+	},
+	"DataIs": {
+		"metaTitle": "Gögn og heimildir · Apercura",
+		"metaDescription": "Hvaðan íslensku síður Apercura koma (Lyfjastofnun, GeoNames), með hvaða skilmálum, og hvernig leiðrétta eða fjarlægja má síðu.",
+		"title": "Gögn og heimildir",
+		"lead": "Hver íslensk síða er byggð á opinberum listum. Hér sérðu hvaðan gögnin koma, með hvaða skilmálum og tilvísun, hvað er geymt og hvers vegna, hvenær þau voru uppfærð og hvernig leiðrétta eða fjarlægja má síðu.",
+		"status": {
+			"heading": "Síðasta uppfærsla",
+			"body": "Lyfjastofnun heldur listum sínum yfir apótek og læknastöðvar uppfærðum á síðum sínum, sem lesa þá úr opinberri forritaskil hennar; yfirlitið les sömu forritaskil í hverri viku. Síða breytist aðeins þegar staðreyndir hennar breytast í listunum.",
+			"importedAt": "Síðasti innflutningur",
+			"checkedAt": "Heimildir síðast kannaðar",
+			"notImported": "Íslenska yfirlitið hefur ekki verið flutt inn á þennan vef enn.",
+			"notImportedValue": "Ekki flutt inn enn"
+		},
+		"sources": {
+			"heading": "Heimildir",
+			"body": "Lyfjastofnun heimilar endurnýtingu upplýsinga á vef sínum svo framarlega sem vísað er í heimildir á viðeigandi undirsíður; GeoNames birtir staðaheiti sín undir Creative Commons Attribution 4.0 (CC BY 4.0). Hver tilvísun hér fyrir neðan er birt orðrétt.",
+			"caption": "Gagnaheimildir íslenska yfirlitsins",
+			"columns": {
+				"source": "Heimild",
+				"use": "Notuð fyrir",
+				"licence": "Skilmálar og tilvísun",
+				"frequency": "Uppfærð"
+			},
+			"items": {
+				"is-lyfjastofnun-apotek": {
+					"use": "Apótek og lyfjaútibú þeirra: nöfn, heimilisföng, póstnúmer, póststöðvar, símanúmer og tegundir (aldrei lyfjafræðingurinn sem hefur leyfið, netföngin, faxnúmerin eða kennitölurnar)",
+					"frequency": "Jafnóðum, af Lyfjastofnun"
+				},
+				"is-lyfjastofnun-laeknastodvar": {
+					"use": "Læknastöðvar sem stofnunin hefur eftirlit með: nöfn, heimilisföng, póstnúmer, póststöðvar og símanúmer (aldrei netföngin eða kennitölurnar)",
+					"frequency": "Jafnóðum, af Lyfjastofnun"
+				},
+				"is-geonames": {
+					"use": "Sveitarfélögin 62 og póstnúmer þeirra, sem staðsetja hvert apótek og hverja læknastöð í sveitarfélagi sínu, og punktar póstnúmeranna",
+					"frequency": "Jafnóðum, af þátttakendum GeoNames; lesið aftur þegar staðirnir eru fluttir inn"
+				},
+				"geonames": {
+					"use": "Önnur heiti staða, sem leitin finnur þá eftir: bæirnir og þorpin innan hvers sveitarfélags (Selfoss, Húsavík)",
+					"frequency": "Jafnóðum, af þátttakendum GeoNames; lesið aftur þegar staðirnir eru fluttir inn"
+				},
+				"map": {
+					"name": "Kortagögn",
+					"publisher": "Þátttakendur OpenStreetMap, kortatíglar frá OpenFreeMap",
+					"use": "Kort á síðunum",
+					"frequency": "Jafnóðum"
+				}
+			},
+			"permission": "Heimild stofnunarinnar, með vísun í heimildir",
+			"ccBy": "CC BY 4.0",
+			"odbl": "ODbL"
+		},
+		"licence": {
+			"heading": "Skilmálar listanna",
+			"body": [
+				"Lagalegur fyrirvari Lyfjastofnunar segir: „Heimilt er að endurnýta upplýsingar sem koma fram á vefsvæði Lyfjastofnunar svo framarlega sem vísað er í heimildir á viðeigandi undirsíður.“"
+			],
+			"list": [
+				"Hver síða sem byggð er á listunum ber „Heimild: Lyfjastofnun“ með slóð síðu listans sem hún kemur af (island.is/s/lyfjastofnun/apotek eða island.is/s/lyfjastofnun/laeknastodvar), eins og stofnunin óskar, og það gerir þessi síða líka.",
+				"Merki stofnunarinnar er aldrei notað.",
+				"Staðaheiti GeoNames eru endurnýtt undir CC BY 4.0, með tilvísun í GeoNames.",
+				"Persónuupplýsingar: engin heimild til endurnýtingar upplýsinga er lagagrundvöllur fyrir vinnslu persónuupplýsinga. Yfirlitið birtir starfsstöðvar, aldrei fólk: lyfjafræðingurinn sem listinn nefnir sem leyfishafa er aldrei lesinn, né heldur netföngin.",
+				"Síðurnar sýna staðreyndir listanna án þess að afbaka þær og nota aldrei nafn stofnunarinnar til að mæla með Apercura."
+			],
+			"changesHeading": "Hvað er geymt, og hvers vegna",
+			"changes": "Listi apótekanna nefnir hvert apótek ásamt lyfjaútibúum þess (í flokkum A, B og C), og listi læknastöðvanna hverja læknastöð sem stofnunin hefur eftirlit með. Yfirlitið geymir eina síðu fyrir hvert apótek, hvert lyfjaútibú og hverja læknastöð, með nafni, heimilisfangi, póstnúmeri, póststöð og síma, og merkir hverja fyrir það sem hún er. Læknastöð er nefnd án félagaforms („ehf.“). Listarnir númera ekkert, svo lykill hverrar síðu er leiddur af tegund hennar og nafni. Hver starfsstöð er staðsett í sveitarfélagi póstnúmers síns og sýnd á punkti póstnúmersins: listarnir gefa engin hnit.",
+			"licenceLink": "Lagalegur fyrirvari Lyfjastofnunar (island.is)",
+			"datasetLink": "Listinn yfir öll apótek og lyfsölur (island.is)",
+			"centresLink": "Listinn yfir læknastöðvar (island.is)"
+		},
+		"coverage": {
+			"heading": "Starfsstöðvar sem eru með",
+			"body": [
+				"Síður eru búnar til fyrir hvert apótek, lyfjaútibú og hverja læknastöð á listum Lyfjastofnunar.",
+				"Ekki með: sjúkrahús, heilsugæslustöðvar, heimilislæknar, tannlæknar, sjúkraþjálfarar, sálfræðingar og aðrar starfsstöðvar, þar sem Ísland birtir engan opinn lista yfir þær; í starfsleyfaskrá embættis landlæknis er leitað að einum einstaklingi í einu, og hún nefnir fólk, ekki starfsstöðvar."
+			],
+			"kinds": {
+				"IS_PHARMACY": "Apótek (Lyfjastofnun)",
+				"IS_PHARMACY_BRANCH": "Lyfjaútibú sem apótek rekur annars staðar, í flokkum A, B og C (Lyfjastofnun)",
+				"IS_MEDICAL_CENTRE": "Læknastöðvar sem stofnunin hefur eftirlit með (Lyfjastofnun)"
+			},
+			"kindsLabel": "Flutt inn"
+		},
+		"identifiers": {
+			"heading": "Auðkenni",
+			"body": [
+				"Slóð hverrar síðu endar á lykli sem Apercura leiðir af tegund og nafni starfsstöðvarinnar, þar sem listar stofnunarinnar númera ekkert: bókstafur fyrir tegundina, svo tíu stafir."
+			],
+			"list": [
+				"/is/starfsstod/daemaapotek-a3fa9c01b2e: apótek (a).",
+				"/is/starfsstod/daemaapotek-lyfjautibu-b-daemavik-u3fa9c01b2e: lyfjaútibú (u).",
+				"/is/starfsstod/laeknastod-daemis-l3fa9c01b2e: læknastöð (l).",
+				"Starfsstöð sem skiptir um nafn fær nýja slóð. Kennitala einstaklings er aldrei notuð."
+			]
+		},
+		"correct": {
+			"heading": "Leiðrétta villu",
+			"body": [
+				"Síðurnar endurtaka listana: varanleg leiðrétting er gerð við upprunann, og síðan fylgir við næsta innflutning.",
+				"Fyrir allt annað skaltu nota eyðublaðið: við förum yfir hverja tilkynningu."
+			],
+			"list": [
+				"Apótek eða læknastöð tilkynnir breytingu á nafni, heimilisfangi eða síma til Lyfjastofnunar, sem uppfærir listana sína."
+			],
+			"formTitle": "Tilkynna villu",
+			"formBody": "Gefðu upp slóð síðunnar og hvað er rangt."
+		},
+		"remove": {
+			"heading": "Fjarlægja síðu",
+			"body": [
+				"Hver sem síða varðar getur andmælt birtingu hennar hvenær sem er, án þess að gefa upp ástæðu (21. gr. almennu persónuverndarreglugerðarinnar). Síða sem hefur ekki verið tekin yfir er falin um leið og beiðnin berst og henni eytt eftir einfalda athugun; hún kemur aldrei aftur með listum stofnunarinnar. Handhafi yfirtekinnar síðu fjarlægir hana af svæði sínu."
+			],
+			"formTitle": "Biðja um að síða verði fjarlægð",
+			"formBody": "Gefðu upp slóð síðunnar og netfang þar sem við getum svarað þér."
+		}
+	}
+}

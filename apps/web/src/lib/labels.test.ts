@@ -41,6 +41,7 @@ const CATALOGS = {
 	"fr-BE": messagesFor("fr-BE"),
 	"da-DK": messagesFor("da-DK"),
 	"sk-SK": messagesFor("sk-SK"),
+	"is-IS": messagesFor("is-IS"),
 } as const;
 
 /** A label of the catalog's taxonomy, rendered like `getTaxonomyLabels` does. */

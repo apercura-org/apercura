@@ -820,6 +820,7 @@ another market because of a postcode (#219).
 | GB                     | `TR18 4EL`, or the outward code alone (`TR18`)            |
 | IE                     | an Eircode (`D02 X285`), or its routing key alone (`D02`) |
 | MT                     | `MRS 2202`                                                |
+| IS                     | three figures (`101`, `600`), also written `IS-600`       |
 
 The places of a postcode are, in this order (`placesByPostcode`,
 `apps/web/src/server/queries/search.ts`):
@@ -6065,3 +6066,135 @@ Príklad`, one dental practice in two rows, an ambulance base and a closed pract
 practice whose only number is a mobile, rows naming the made-up representatives `PharmDr. Mária
 Vzorová` and `MUDr. Peter Vzor` with mobile numbers and e-mail addresses no page may show; and
 GeoNames' real codes, names and points for one district at least in each region.
+
+## Iceland
+
+`etl:is` builds Iceland's directory (`/is`, in Icelandic) from the Icelandic
+Medicines Agency's (Lyfjastofnun) lists of the places it supervises: every
+pharmacy and pharmacy branch ("Öll apótek og lyfsölur") and the medical centres
+("Læknastöðvar"), issue #294,
+[ADR 0002](./adr/0002-multi-country.md#iceland-is). Everything above about roles,
+ownership, the outbox and `--approve` applies; this section says what differs.
+
+```sh
+bun run etl:places --country is          # once (etl:is does it on its first run), then yearly
+bun run etl:is                           # weekly
+bun run etl:is --dry-run                 # everything, then roll back
+bun run etl:is --approve=<run_id> --source-dir <dir>   # accept a blocked run, on the files it kept
+```
+
+An Icelandic page is a **pharmacy, a pharmacy branch or a medical centre, never a
+person**: the lists name the pharmacist who holds each pharmacy's licence, which
+is never read. Iceland publishes no open list of its hospitals, health centres or
+health professionals (the Directorate of Health's register of licences,
+Starfsleyfaskrá, is searched one person at a time).
+
+### Sources
+
+Verified on 2 December 2026 on the agency's pages. Every credit is printed on
+every Icelandic page and on the data sources page (`/is/gogn`), and kept in
+`iceland.registries` (`packages/core/src/country/is.ts`).
+
+| File                                  | Distribution                                                                                                                                                        | Terms and credit                                                                                                                                                                                                                                                                                                                                           | Format, rows (2 December 2026)                                    |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `lyfjastofnun-lyfjabudir.json`        | `https://api.serlyfjaskra.is/api/v1/Eftirlit/lyfjabudir`, the API [island.is/s/lyfjastofnun/apotek](https://island.is/s/lyfjastofnun/apotek) reads                  | The agency's legal disclaimer ([Lagalegur fyrirvari](https://island.is/s/lyfjastofnun/lagalegur-fyrirvari), last updated 9 January 2023): "Heimilt er að endurnýta upplýsingar sem koma fram á vefsvæði Lyfjastofnunar svo framarlega sem vísað er í heimildir á viðeigandi undirsíður." Credit: `Heimild: Lyfjastofnun, island.is/s/lyfjastofnun/apotek`. | JSON, 79 pharmacies with 28 branches, 41,841 bytes                |
+| `lyfjastofnun-laeknastodvar.json`     | `https://api.serlyfjaskra.is/api/v1/Eftirlit/laeknastodvar`, the API [island.is/s/lyfjastofnun/laeknastodvar](https://island.is/s/lyfjastofnun/laeknastodvar) reads | The same disclaimer. Credit: `Heimild: Lyfjastofnun, island.is/s/lyfjastofnun/laeknastodvar`.                                                                                                                                                                                                                                                              | JSON, 13 medical centres, 4,095 bytes                             |
+| `is-geonames.txt`, `is-postcodes.txt` | GeoNames' `IS.zip` extract and postal codes ([download.geonames.org](https://download.geonames.org/export/))                                                        | CC BY 4.0. `GeoNames, geonames.org (CC BY 4.0)`                                                                                                                                                                                                                                                                                                            | 64 second-level divisions, 115 populated places, 195 postal codes |
+
+The permission is not a named licence: it lets anyone reuse the information on
+the agency's website when the sources are cited by reference to the relevant
+subpages, which the import does on every page (each list's credit names its
+page). The agency's logo is never used. The API is undated and answers today's
+lists: no edition is compared.
+
+### Kinds and fields
+
+- A pharmacy (`IS_PHARMACY`, kind `lyfjabudin`, "Apótek"), listing `lyfjabudir`;
+- a pharmacy branch (lyfjaútibú, `IS_PHARMACY_BRANCH`, kind `lyfjautibuid`,
+  "Lyfjaútibú"), from a pharmacy's `utibu` array, in class A (with a pharmacist),
+  B or C, listing `lyfjautibu`; its name begins with its pharmacy's;
+- a medical centre (læknastöð, `IS_MEDICAL_CENTRE`, kind `laeknastodin`,
+  "Læknastöð"), listing `laeknastodvar`, named without its company form
+  (`Corpus Medica ehf.` → `Corpus Medica`).
+
+Read: the name, the street (`gotuheiti1`, a branch's `gotuheiti`), the postcode,
+the post town (put in the nominative: `203 Kópavogi` → `Kópavogur`), the phone
+(its first number, in E.164) and a branch's class. Never read: the
+licence-holding pharmacist (`lyfsoluleyfishafi`), the fax, the e-mail address
+(often a named person's), the ID numbers (`kennitala`, `rek_Kennitala`), the
+operator's details (`rekstraradili`, `rek_*`) and the online-shop flag. An entry
+without a name, a postcode or an address is quarantined; one listed twice is
+counted in `skipped.duplicate`.
+
+### Identifiers
+
+The lists number nothing, so a place's key is ten hexadecimal digits of the
+SHA-256 of its kind and name, compared without case, accents, spaces or
+punctuation (`isPlaceKey`), under the scheme of its kind: `IS-APOTEK`,
+`IS-UTIBU` or `IS-LAEKNASTOD`. Its page URL ends with a letter for the kind and
+the key (`/is/starfsstod/lyfja-hafnarstraeti-a…`, `…-u…`, `…-l…`). A renamed
+place gets a new page, as the agency lists it anew. A place missing from two runs
+in a row is removed (its page kept if claimed).
+
+### Places and precision
+
+GeoNames' Icelandic extract gives the 62 municipalities (second-level
+divisions, by their four-digit National Registry code: `0000` Reykjavík, `6000`
+Akureyri) and the populated places; Tálknafjarðarhreppur (`4604`) and Skagabyggð
+(`5611`), merged into Vesturbyggð and Húnabyggð in 2024, are read as the
+survivors. A municipality's region (landshluti, ISO 3166-2 `IS-1` to `IS-8`) is
+the first digit of its code. GeoNames' postal codes give each postcode a point
+but no municipality: a postcode belongs to the municipality of the populated
+place within 2 km of its point (190 of the 195 codes; the others are rural codes
+whose point lies at no town).
+
+A place is placed in its postcode's municipality, else in the one municipality
+with a locality of its post town's name, else left out; it is shown at its
+postcode's point at city precision (no map pin): the lists give no coordinates.
+Iceland writes its own town (`directory.writes_own_town`, migration 0051): a
+page, a listing's card and a search result print the post town (`640 Húsavík`,
+in Norðurþing) where it is not the municipality's name. Postcodes are three
+digits, read as Iceland's on its pages only.
+
+### Guards
+
+- Each list: quarantine within 5%; at least 60 entries and places for the
+  pharmacies, 5 for the medical centres (never approvable); at most 15% (the
+  pharmacies) or 35% (the medical centres) more or fewer places and 50% more or
+  fewer bytes than the last successful run (approvable).
+- Placing: at least 95% of the places placed in a municipality (approvable).
+
+### Schedule and monitoring
+
+Every Saturday at 07:00 UTC (`docker/crontab`, after Denmark's; one import at a
+time). Unchanged lists end the run after their download (exit 0). Exit codes: 1
+failed (either list unreadable), 2 blocked. `ETL_IS_SCHEDULE_ARGS` adds flags.
+
+### Measured run (lists read on 2 December 2026)
+
+A dry run on the live sources, on an empty database: 107 entries in the
+pharmacies' list and 13 in the medical centres', 0 quarantined, none skipped;
+120 places read (79 pharmacies, 28 branches: 1 of class A, 17 of class B, 10 of
+class C; 13 medical centres), 119 placed by their postcode and 1 by its town
+(Ólafsfjörður, whose postcode's point lies 4 km from it), none left out; 120
+indexable pages, 116 with a phone, 67 listing pages of which 24 indexable.
+Places: 8 regions, 62 municipalities, 115 localities and 190 postcodes, 137
+other names. Release tasks `294-is-open-1` (the places) and `294-is-open-2` (the
+first import, after it) open the market on deploy, with no `markets` condition
+(#273).
+
+### Local development
+
+```sh
+bun run --cwd packages/etl fixtures:is                       # regenerate the synthetic fixtures
+bun run etl:places --country is --source-dir packages/etl/fixtures/is
+bun run etl:is --source-dir packages/etl/fixtures/is --offline
+ETL_TEST_DATABASE_URL=… bun run --cwd packages/etl test     # includes test/is-integration.test.ts
+```
+
+The fixtures (`packages/etl/fixtures/is`) are synthetic: made-up pharmacies,
+branches and medical centres in the API's exact shape (`Dæmaapótek Reykjavík 1`,
+invented streets and phones), a made-up licence holder, fax, e-mail and ID number
+a test checks are never stored, post towns in the dative, an entry without a
+postcode and a duplicate; and GeoNames' real codes, names and points for fifteen
+municipalities across the eight regions, a merged one included.

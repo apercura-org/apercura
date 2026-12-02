@@ -161,6 +161,9 @@ const PHONE_WORDS = new RegExp(
 		"nazov",
 		"\\bbel\\b",
 		"centrale",
+		"\\bsím",
+		"hring",
+		"skiptiborð",
 	].join("|"),
 	"iu",
 );
@@ -212,13 +215,15 @@ describe.each(LOCALES)("the %s texts of a page without a phone", (locale: Locale
 });
 
 describe("a page with a phone", () => {
-	it("still names it, in English (UK), Spanish, Czech and Latvian", () => {
+	it("still names it, in English (UK), Spanish, Czech, Latvian and Icelandic", () => {
 		const cases: [Locale, string, string][] = [
 			["en-GB", "PractitionerPage", "metaDescription"],
 			["es-ES", "PractitionerPage", "metaDescription"],
 			["es-ES", "Listing", "hubMetaDescription"],
 			["cs-CZ", "Listing", "metaDescription"],
 			["lv-LV", "PractitionerPage", "metaDescription"],
+			["is-IS", "PractitionerPage", "metaDescription"],
+			["is-IS", "Listing", "hubMetaDescription"],
 		];
 		for (const [locale, namespace, key] of cases) {
 			const t = createTranslator({

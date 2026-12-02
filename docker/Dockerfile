@@ -31,6 +31,7 @@
 #   docker run … apercura etl:be [flags]     Belgian care facilities (Flanders) and care homes (Wallonia) import
 #   docker run … apercura etl:dk [flags]     Danish Medicines Agency pharmacies and branches import
 #   docker run … apercura etl:sk [flags]     Slovak facilities and pharmacies (Banská Bystrica, Trnava) import
+#   docker run … apercura etl:is [flags]     Icelandic Medicines Agency pharmacies, branches and medical centres import
 #   docker run … apercura scheduler          supercronic: jobs and cache warm-up every 5 minutes,
 #                                            weekly and monthly imports
 #

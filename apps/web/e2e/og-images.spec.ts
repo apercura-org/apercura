@@ -81,6 +81,7 @@ const LAYERS: Record<Locale, readonly string[]> = {
 	"fr-BE": ["fr-BE", "fr"],
 	"da-DK": ["da", "en"],
 	"sk-SK": ["sk", "en"],
+	"is-IS": ["is", "en"],
 };
 
 type OgCatalog = { OgImage?: { titles?: Record<string, string> } };

@@ -5,9 +5,9 @@ import { type Locale, type MarketCountry, marketOf } from "~/i18n/locales";
  * opening. Each market shows what its directory lists, in its own language: practitioners in
  * France, Austria, Slovenia and Croatia (their doctors) and Czechia (practices under a doctor's name, a
  * pharmacy); practices, facilities, pharmacies or hospitals in the UK, Spain, Italy, Germany,
- * Switzerland, Estonia, Poland, Ireland, Finland, Cyprus, Sweden, Malta, the Netherlands, Denmark and Slovakia, licensed institutions in Lithuania. The names
+ * Switzerland, Estonia, Poland, Ireland, Finland, Cyprus, Sweden, Malta, the Netherlands, Denmark, Slovakia and Iceland, licensed institutions in Lithuania. The names
  * and addresses say plainly that they are examples ("Exemple", "Muster", "Example", "Ejemplo",
- * "Esempio", "Příklad", "Näidis", "Przykład", "Esimerkki", "Pavyzdys", "Primer", "Zgled", "Primjer", "Παράδειγμα", "Exempel", "Voorbeeld", "Príklad", "Vzor", "Eksempel"), never a
+ * "Esempio", "Příklad", "Näidis", "Przykład", "Esimerkki", "Pavyzdys", "Primer", "Zgled", "Primjer", "Παράδειγμα", "Exempel", "Voorbeeld", "Príklad", "Vzor", "Eksempel", "Dæmi"), never a
  * real person, practice or place of care; the identifiers are shaped like the market's but
  * synthetic.
  *
@@ -643,6 +643,32 @@ const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH" | "BE">, HomeSamples>
 			gender: "other",
 			address: "Ukážková 8, 917 01 Trnava",
 			identifier: "t999901",
+			status: "claimed",
+		},
+	],
+	IS: [
+		{
+			name: "Dæmaapótek",
+			listing: "lyfjabudir",
+			gender: "other",
+			address: "Dæmagata 12, 600 Akureyri",
+			identifier: "a0000000001",
+			status: "unclaimed",
+		},
+		{
+			name: "Læknastöð Dæmis",
+			listing: "laeknastodvar",
+			gender: "other",
+			address: "Dæmastræti 3, 101 Reykjavík",
+			identifier: "l0000000002",
+			status: "verified",
+		},
+		{
+			name: "Dæmaapótek - lyfjaútibú B Dæmavík",
+			listing: "lyfjautibu",
+			gender: "other",
+			address: "Dæmavegur 8, 640 Húsavík",
+			identifier: "u0000000003",
 			status: "claimed",
 		},
 	],

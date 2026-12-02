@@ -30,6 +30,9 @@ import {
 	hrUrlKey,
 	IE_ID_SCHEMES,
 	type IeIdScheme,
+	IS_ID_SCHEMES,
+	type IsIdScheme,
+	icelandUrlKey,
 	ieUrlKey,
 	isHrDerivedScheme,
 	LV_ID_SCHEMES,
@@ -57,6 +60,7 @@ import {
 	parseGbPracticeSegment,
 	parseHrPractitionerSegment,
 	parseIeFacilitySegment,
+	parseIsFacilitySegment,
 	parseItPlaceSegment,
 	parseLtFacilitySegment,
 	parseLvFacilitySegment,
@@ -200,6 +204,10 @@ export function parsePractitionerKey(locale: Locale, segment: string): Practitio
 		const parsed = parseSkFacilitySegment(segment);
 		return parsed ? { country, ...parsed } : null;
 	}
+	if (country === "IS") {
+		const parsed = parseIsFacilitySegment(segment);
+		return parsed ? { country, ...parsed } : null;
+	}
 	if (country === "GB") {
 		const parsed = parseGbPracticeSegment(segment);
 		return parsed ? { country, ...parsed } : null;
@@ -314,6 +322,9 @@ export const DK_SEGMENT_MARKER = "dk.";
 
 /** The marker of a Slovak page's segment outside a locale (`sk.{slug}`). */
 export const SK_SEGMENT_MARKER = "sk.";
+/** The marker of an Icelandic page's segment outside a locale (`is.{slug}`). */
+export const IS_SEGMENT_MARKER = "is.";
+
 /** The marker of each market whose segments are marked outside a locale. */
 const SEGMENT_MARKERS: Readonly<Partial<Record<MarketCountry, string>>> = {
 	GB: GB_SEGMENT_MARKER,
@@ -336,6 +347,7 @@ const SEGMENT_MARKERS: Readonly<Partial<Record<MarketCountry, string>>> = {
 	BE: BE_SEGMENT_MARKER,
 	DK: DK_SEGMENT_MARKER,
 	SK: SK_SEGMENT_MARKER,
+	IS: IS_SEGMENT_MARKER,
 };
 
 /**
@@ -398,9 +410,10 @@ export function parseAnyPractitionerKey(segment: string): PractitionerKey | null
  * it (`DL 001`); in the Netherlands the key of the page URL (`a990000000001`, `z990101`), since a
  * bare establishment or location number names neither list; in Belgium the key of the page URL
  * (`v99910`, `w162063901`), for the same reason; in Denmark the pharmacy's number in the Medicines
- * Agency's list, a branch's after its pharmacy's (`3`, `3-1`).
- * (`v99910`, `w162063901`), for the same reason; in Slovakia the key of the page URL (`b3fa9c01b2e`,
- * `bl14019`, `t26863`, `tl11719`), since a bare eVÚC number names neither region nor register.
+ * Agency's list, a branch's after its pharmacy's (`3`, `3-1`); in Slovakia the key of the page URL
+ * (`b3fa9c01b2e`, `bl14019`, `t26863`, `tl11719`), since a bare eVÚC number names neither region
+ * nor register; in Iceland the key of the page URL (`a3fa9c01b2e`), since the Medicines Agency's
+ * lists number nothing.
  */
 export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">): string {
 	// A Croatian pharmacy's or hospital's key is derived, not a number its list prints: its URL key.
@@ -423,6 +436,9 @@ export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">)
 	if (DK_ID_SCHEMES[key.idScheme as DkIdScheme]) return dkDisplayId(key.nationalId);
 	if (SK_ID_SCHEMES[key.idScheme as SkIdScheme]) {
 		return skUrlKey(key.idScheme as SkIdScheme, key.nationalId);
+	}
+	if (IS_ID_SCHEMES[key.idScheme as IsIdScheme]) {
+		return icelandUrlKey(key.idScheme as IsIdScheme, key.nationalId);
 	}
 	if (EE_ID_SCHEMES[key.idScheme as EeIdScheme]) {
 		return eeUrlKey(key.idScheme as EeIdScheme, key.nationalId);

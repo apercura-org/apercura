@@ -2599,3 +2599,98 @@ export function checkSkPlaces(placement: {
 		},
 	];
 }
+// Iceland (`etl:is`): the Medicines Agency's two lists
+// ---------------------------------------------------------------------------
+
+/**
+ * Limits of the Icelandic lists, per list. Floors catch an empty or broken answer on a first run
+ * (on 2 December 2026: 79 pharmacies with 28 branches, 107 entries, and 13 medical centres; see
+ * `docs/data-import.md`, "Iceland"); afterwards the change since the last successful run blocks a
+ * truncated one (approvable). The lists are short, so one place opening or closing moves them by
+ * a few percent: 15% for the pharmacies, 35% for the medical centres (four of thirteen), 50% in
+ * bytes. The API dates neither list: no edition is compared.
+ */
+export const IS_LIMITS = {
+	quarantineRatio: 0.05,
+	floors: {
+		apotek: { minLines: 60, minRows: 60, rowsDelta: 0.15, sizeDelta: 0.5 },
+		laeknastodvar: { minLines: 5, minRows: 5, rowsDelta: 0.35, sizeDelta: 0.5 },
+	},
+	/** Places placed in a municipality (else left out). */
+	minPlacedRatio: 0.95,
+} as const;
+
+/**
+ * Checks of an Icelandic list before the merge: quarantine within 5% and floors of rows (never
+ * approvable), then at most `rowsDelta` more or fewer places or `sizeDelta` more or fewer bytes
+ * than the last successful run (approvable).
+ */
+export function checkIsSource(
+	source: "apotek" | "laeknastodvar",
+	current: AtSourceStats & { bytes: number },
+	previous: (AtSourceStats & { bytes?: number }) | null,
+): GuardCheck[] {
+	const floors = IS_LIMITS.floors[source];
+	const ratio = current.lines === 0 ? 1 : current.quarantined / current.lines;
+	const checks: GuardCheck[] = [
+		{
+			name: `${source}.quarantine`,
+			ok: current.lines > 0 && ratio <= IS_LIMITS.quarantineRatio,
+			approvable: false,
+			detail: `${current.quarantined} of ${current.lines} entries quarantined (${percent(ratio)})`,
+		},
+		{
+			name: `${source}.lines`,
+			ok: current.lines >= floors.minLines,
+			approvable: false,
+			detail: `${current.lines} entries in the list (at least ${floors.minLines} expected)`,
+		},
+		{
+			name: `${source}.rows`,
+			ok: current.rows >= floors.minRows,
+			approvable: false,
+			detail: `${current.rows} places read (at least ${floors.minRows} expected)`,
+		},
+	];
+	if (previous) {
+		const rows = delta(current.people, previous.people);
+		checks.push({
+			name: `${source}.places`,
+			ok: rows <= floors.rowsDelta,
+			approvable: true,
+			detail: `${current.people} places vs ${previous.people} last time (${percent(rows)})`,
+		});
+		if (previous.bytes !== undefined) {
+			const size = delta(current.bytes, previous.bytes);
+			checks.push({
+				name: `${source}.size`,
+				ok: size <= floors.sizeDelta,
+				approvable: true,
+				detail: `${current.bytes} bytes vs ${previous.bytes} last time (${percent(size)})`,
+			});
+		}
+	}
+	return checks;
+}
+
+/**
+ * After placing: nearly every place must be placed in its municipality, or the lists or the
+ * places are not the expected ones (a places import missing, postcodes GeoNames no longer knows).
+ */
+export function checkIsPlaces(placement: {
+	byPostcode: number;
+	byTown: number;
+	unplaced: number;
+}): GuardCheck[] {
+	const placed = placement.byPostcode + placement.byTown;
+	const all = placed + placement.unplaced;
+	const ratio = all === 0 ? 1 : placed / all;
+	return [
+		{
+			name: "is.places",
+			ok: ratio >= IS_LIMITS.minPlacedRatio,
+			approvable: true,
+			detail: `${placed} of ${all} pharmacies, branches and medical centres placed in their municipality (${percent(ratio)})`,
+		},
+	];
+}

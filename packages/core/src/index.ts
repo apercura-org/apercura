@@ -36,6 +36,7 @@ export { FI_POSTCODE, formatPhoneFi, normalizeFiPostcode, toE164Fi } from "./pho
 export { formatPhoneGb, GB_POSTCODE, normalizeGbPostcode, toE164Gb } from "./phone-gb";
 export { formatPhoneHr, HR_POSTCODE, normalizeHrPostcode, toE164Hr } from "./phone-hr";
 export { findEircode, formatPhoneIe, IE_EIRCODE, normalizeEircode, toE164Ie } from "./phone-ie";
+export { formatPhoneIs, IS_POSTCODE, normalizeIsPostcode, toE164Is } from "./phone-is";
 export { formatPhoneIt, IT_POSTCODE, normalizeItPostcode, toE164It } from "./phone-it";
 export { formatPhoneLt, LT_POSTCODE, normalizeLtPostcode, toE164Lt } from "./phone-lt";
 export { formatPhoneLv, LV_POSTCODE, normalizeLvPostcode, toE164Lv } from "./phone-lv";
@@ -67,6 +68,7 @@ export {
 	slugifyDa,
 	slugifyDe,
 	slugifyEl,
+	slugifyIs,
 	slugifyNo,
 	slugifyPl,
 	transliterateCyrillic,
@@ -155,10 +157,16 @@ export {
 	type IeFacilityKey,
 	type IeFacilitySegment,
 	type IeIdScheme,
+	IS_ID_SCHEMES,
+	type IsFacilityKey,
+	type IsFacilitySegment,
+	type IsIdScheme,
 	IT_ID_SCHEMES,
 	type ItIdScheme,
 	type ItPlaceKey,
 	type ItPlaceSegment,
+	icelandFacilitySlug,
+	icelandUrlKey,
 	ieFacilitySlug,
 	ieUrlKey,
 	isHrDerivedScheme,
@@ -177,6 +185,7 @@ export {
 	isValidHrSchemeId,
 	isValidHrSourceId,
 	isValidIeSourceId,
+	isValidIsSourceId,
 	isValidItSourceId,
 	isValidLtSourceId,
 	isValidLvSourceId,
@@ -248,6 +257,8 @@ export {
 	parseHrPractitionerSegment,
 	parseIeFacilitySegment,
 	parseIeKey,
+	parseIsFacilitySegment,
+	parseIsKey,
 	parseItKey,
 	parseItPlaceSegment,
 	parseLtFacilitySegment,

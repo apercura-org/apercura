@@ -11,6 +11,7 @@ import {
 	formatPhoneFr,
 	formatPhoneGb,
 	formatPhoneIe,
+	formatPhoneIs,
 	formatPhoneIt,
 	formatPhoneLt,
 	formatPhoneLv,
@@ -54,7 +55,7 @@ export function label(value: string | null | undefined): string | null {
 /**
  * A phone number of any market as written there (`04 72 00 00 00`, `01 7673315`,
  * `020 7946 0000`, `326 357 125`, `910 000 001`, `06 12345678`, `030 45050`, `044 268 31 11`, `22 12 34 56`, `01 846 2115`,
- * `+370 5 212 3456`, `01 307 73 00`, `22 603000`, `67 123 456`).
+ * `+370 5 212 3456`, `01 307 73 00`, `22 603000`, `67 123 456`, `534 3080`).
  */
 export function formatPhone(stored: string): string {
 	// A French number stored with the trunk 0 after its code (`+330472000000`, #209).
@@ -80,6 +81,7 @@ export function formatPhone(stored: string): string {
 	if (e164.startsWith("+386")) return formatPhoneSi(e164);
 	if (e164.startsWith("+371")) return formatPhoneLv(e164);
 	if (e164.startsWith("+421")) return formatPhoneSk(e164);
+	if (e164.startsWith("+354")) return formatPhoneIs(e164);
 	return formatPhoneFr(e164);
 }
 
@@ -134,8 +136,8 @@ export function cardTownLine(
  * Markets whose addresses write their own town (`sites.commune_label`, the page's `locality`), not
  * the municipality the place is listed in: Slovenia (the post office), Croatia (the settlement),
  * the Netherlands (the woonplaats the BAG gives), Norway, Sweden and Finland (the post town, the
- * post office), Denmark (the postal district). The same list
- * as `directory.writes_own_town` (migrations 0049 and 0050), which gives the listings and the search
+ * post office), Denmark (the postal district), Iceland (the post town). The same list
+ * as `directory.writes_own_town` (migrations 0049, 0050 and 0051), which gives the listings and the search
  * results their town (`directory.address_town`); an integration test keeps the two equal.
  */
 export const OWN_TOWN_MARKETS: ReadonlySet<string> = new Set([
@@ -146,6 +148,7 @@ export const OWN_TOWN_MARKETS: ReadonlySet<string> = new Set([
 	"SE",
 	"FI",
 	"DK",
+	"IS",
 ]);
 
 /** The town a site's address writes in a market of `OWN_TOWN_MARKETS`, when its page carries it. */

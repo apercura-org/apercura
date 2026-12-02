@@ -1,0 +1,34 @@
+3413831	Reykjavíkurborg	Reykjavíkurborg		64.12109	-21.8264	A	ADM2	IS		39	0000			0		10	Atlantic/Reykjavik	2026-11-01
+3415215	Kópavogsbær	Kópavogsbær		64.09844	-21.86795	A	ADM2	IS		39	1000			0		10	Atlantic/Reykjavik	2026-11-01
+3417190	Garðabær	Garðabær		64.05365	-21.8569	A	ADM2	IS		39	1300			0		10	Atlantic/Reykjavik	2026-11-01
+3416708	Hafnarfjarðarkaupstaður	Hafnarfjarðarkaupstaður		64.02235	-21.9606	A	ADM2	IS		39	1400			0		10	Atlantic/Reykjavik	2026-11-01
+3426211	Reykjanesbær	Reykjanesbær		63.92397	-22.59951	A	ADM2	IS		43	2000			0		10	Atlantic/Reykjavik	2026-11-01
+3418655	Akraneskaupstaður	Akraneskaupstaður		64.3241	-22.04373	A	ADM2	IS		45	3000			0		10	Atlantic/Reykjavik	2026-11-01
+3415669	Ísafjarðarbær	Ísafjarðarbær		66.07586	-23.12794	A	ADM2	IS		44	4200			0		10	Atlantic/Reykjavik	2026-11-01
+3412697	Tálknafjarðarhreppur	Tálknafjarðarhreppur		65.61667	-23.88333	A	ADM2	IS		44	4604			0		10	Atlantic/Reykjavik	2026-11-01
+3426215	Vesturbyggð	Vesturbyggð		65.55404	-23.4652	A	ADM2	IS		44	4607			0		10	Atlantic/Reykjavik	2026-11-01
+3345263	Sveitarfélagið Skagafjörður	Sveitarfélagið Skagafjörður		65.50018	-19.44566	A	ADM2	IS		41	5200			0		10	Atlantic/Reykjavik	2026-11-01
+2633275	Akureyrarkaupstaður	Akureyrarkaupstaður		65.6457	-18.20646	A	ADM2	IS		40	6000			0		10	Atlantic/Reykjavik	2026-11-01
+9192054	Norðurþing	Norðurþing		66.02432	-16.43541	A	ADM2	IS		40	6100			0		10	Atlantic/Reykjavik	2026-11-01
+12504084	Múlaþing	Múlaþing		65.28664	-14.52352	A	ADM2	IS		38	7400			5020		10	Atlantic/Reykjavik	2026-11-01
+3345272	Sveitarfélagið Hornafjörður	Sveitarfélagið Hornafjörður		64.26772	-16.0204	A	ADM2	IS		38	7708			0		10	Atlantic/Reykjavik	2026-11-01
+3426218	Sveitarfélagið Árborg	Sveitarfélagið Árborg		63.88707	-21.04554	A	ADM2	IS		42	8200			0		10	Atlantic/Reykjavik	2026-11-01
+3413829	Reykjavík	Reykjavík		64.13548	-21.89541	P	PPLC	IS		39	0000			118918		10	Atlantic/Reykjavik	2026-11-01
+3415212	Kópavogur	Kópavogur		64.11234	-21.91298	P	PPL	IS		39	1000			40040		10	Atlantic/Reykjavik	2026-11-01
+3417195	Garðabær	Garðabær		64.08865	-21.92298	P	PPL	IS		39	1300			11421		10	Atlantic/Reykjavik	2026-11-01
+3417972	Álftanes	Álftanes		64.1	-22.01667	P	PPL	IS		39	1300			2484		10	Atlantic/Reykjavik	2026-11-01
+3416706	Hafnarfjörður	Hafnarfjörður		64.0671	-21.93774	P	PPL	IS		39	1400			31525		10	Atlantic/Reykjavik	2026-11-01
+8644037	Reykjanesbær	Reykjanesbær		63.99813	-22.56111	P	PPL	IS		43	2000			19724		10	Atlantic/Reykjavik	2026-11-01
+3418653	Akranes	Akranes		64.32179	-22.0749	P	PPLA2	IS		45	3000			7411		10	Atlantic/Reykjavik	2026-11-01
+3415667	Ísafjörður	Ísafjörður		66.07475	-23.13498	P	PPLA	IS		44	4200			2736		10	Atlantic/Reykjavik	2026-11-01
+3412173	Patreksfjörður	Patreksfjörður		65.59783	-23.99596	P	PPL	IS		44	4607			720		10	Atlantic/Reykjavik	2026-11-01
+8643899	Talknafjordur	Talknafjordur		65.62648	-23.8246	P	PPL	IS		44	4604			275		10	Atlantic/Reykjavik	2026-11-01
+2627309	Sauðárkrókur	Sauðárkrókur		65.74611	-19.63944	P	PPLA	IS		41	5200			2614		10	Atlantic/Reykjavik	2026-11-01
+2633274	Akureyri	Akureyri		65.68353	-18.0878	P	PPLA	IS		40	6000			19219		10	Atlantic/Reykjavik	2026-11-01
+2629833	Norðurþing	Norðurþing		66.04148	-17.33834	P	PPL	IS		40	6100			3234		10	Atlantic/Reykjavik	2026-11-01
+2627642	Raufarhöfn	Raufarhöfn		66.45429	-15.9511	P	PPL	IS		40	6100			188		10	Atlantic/Reykjavik	2026-11-01
+2632132	Egilsstaðir	Egilsstaðir		65.26687	-14.39485	P	PPLA	IS		38	7400			2572		10	Atlantic/Reykjavik	2026-11-01
+2627140	Seyðisfjörður	Seyðisfjörður		65.26008	-14.00577	P	PPL	IS		38	7400			676		10	Atlantic/Reykjavik	2026-11-01
+2630299	Höfn	Höfn		64.25388	-15.21212	P	PPL	IS		38	7708			1690		10	Atlantic/Reykjavik	2026-11-01
+3413604	Selfoss	Selfoss		63.93311	-20.99712	P	PPLA	IS		42	8200			9000		10	Atlantic/Reykjavik	2026-11-01
+3417528	Eyrarbakki	Eyrarbakki		63.86323	-21.14915	P	PPL	IS		42	8200			531		10	Atlantic/Reykjavik	2026-11-01

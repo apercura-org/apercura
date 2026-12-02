@@ -582,6 +582,24 @@ import every Wednesday at 06:30 UTC (`ETL_SK_SCHEDULE_ARGS` adds flags); exit co
 when a layer was left out, its item no longer naming an open licence included
 ([data-import.md](./data-import.md#slovakia)).
 
+Iceland (`/is`, in Icelandic) has its own import, from the Icelandic Medicines
+Agency's lists of pharmacies and of medical centres, read from its public API and
+reused under its legal disclaimer with "Heimild: Lyfjastofnun" and the list's page on
+every page: about 120 pharmacies, branches and medical centres, each at its
+postcode's point (the lists give no coordinates). Import the places first, then
+dry-run it once:
+
+```sh
+apercura-compose run --rm --entrypoint "apercura etl:places" etl --country is
+apercura-compose run --rm --entrypoint "apercura etl:is" etl --dry-run
+apercura-compose run --rm --entrypoint "apercura etl:is" etl
+```
+
+The places are GeoNames' 62 municipalities in the eight regions, their localities
+and postcodes (CC BY 4.0; the first `etl:is` imports them too). The scheduler reruns
+the import every Saturday at 07:00 UTC (`ETL_IS_SCHEDULE_ARGS` adds flags); exit code
+`1` when a list cannot be read ([data-import.md](./data-import.md#iceland)).
+
 ## Scheduled jobs
 
 The `scheduler` service runs [`docker/crontab`](../docker/crontab) with

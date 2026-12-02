@@ -51,6 +51,8 @@ Usage: apercura <command> [arguments]
                          Agency's list, "Kilde: Lægemiddelstyrelsen")
   etl:sk [flags]         Import the Slovak health facilities and pharmacies (the Banská
                          Bystrica and Trnava regions' eVÚC registers, CC BY)
+  etl:is [flags]         Import the Icelandic pharmacies, their branches and medical centres
+                         (the Medicines Agency's lists, "Heimild: Lyfjastofnun")
   etl:places [flags]     Import the communes, departments and regions (--country at: the
                          Austrian Bundesländer and Gemeinden; --country gb: the UK regions,
                          local authorities and towns; --country cz: the Czech regions,
@@ -141,7 +143,7 @@ jobs | jobs:tick)
 	jobs_database_url
 	exec bun /app/cli/jobs.js "$@"
 	;;
-etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:hr | etl:nl | etl:be | etl:sk | etl:dk | etl:places | etl:place-names | etl:outbox | etl:release-tasks)
+etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:hr | etl:nl | etl:be | etl:sk | etl:dk | etl:is | etl:places | etl:place-names | etl:outbox | etl:release-tasks)
 	# The import only uses APP_URL to send cache tags to the app: inside a private network it
 	# can reach it directly (INTERNAL_APP_URL, e.g. http://app:3000) instead of the public URL.
 	if [ -n "${INTERNAL_APP_URL:-}" ]; then

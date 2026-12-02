@@ -305,6 +305,21 @@ export const FACILITY_KIND_WORDS: Readonly<Record<SearchAliasLanguage, readonly 
 		"sundhedshus",
 		"center",
 	],
+	is: [
+		"apotek",
+		"apotekid",
+		"lyfjabud",
+		"lyfjautibu",
+		"utibu",
+		"laeknastod",
+		"laeknastodin",
+		"laeknastofa",
+		"laeknastofur",
+		"laeknasetur",
+		"laeknasetrid",
+		"klinikin",
+		"ehf",
+	],
 };
 
 /**

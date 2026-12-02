@@ -13,6 +13,7 @@ import {
 	germany,
 	HR_STREET_SOURCE_IDS,
 	HZZO_LISTS_PAGE,
+	iceland,
 	ireland,
 	italy,
 	latvia,
@@ -48,6 +49,7 @@ import {
 	HR_PROFESSIONS,
 	hasBillingSectors,
 	IE_PROFESSIONS,
+	IS_PROFESSIONS,
 	IT_PROFESSIONS,
 	LT_PROFESSIONS,
 	LV_GP_PRACTICE,
@@ -104,8 +106,8 @@ export function marketBooks(locale: Locale): boolean {
  * `EE_PHARMACY` → `apteegid`, `NO_PHARMACY` → `apotek`,
  * `IE_PHARMACY` → `pharmacy`, `LT_DENTAL` → `odontologijos-klinikos`, `SI_DENTIST` → `zobozdravnik`, `CY_PHARMACY` → `farmakeia`, `SE_PHARMACY` → `apoteken`,
  * `MT_PHARMACY` → `community-pharmacies`, `HR_DENTIST` → `dentalna-medicina`, `NL_PHARMACY` → `apotheek`, `BE_CARE_HOME` → `woonzorgcentra`,
- * `DK_PHARMACY_BRANCH` → `apoteker`).
- * `SK_DENTIST` → `zubne-ambulancie`).
+ * `DK_PHARMACY_BRANCH` → `apoteker`, `SK_DENTIST` → `zubne-ambulancie`, `IS_PHARMACY_BRANCH` →
+ * `lyfjautibu`).
  */
 export function professionSlugOf(code: string): string {
 	return (
@@ -133,6 +135,7 @@ export function professionSlugOf(code: string): string {
 		BE_PROFESSIONS[code]?.slug ??
 		DK_PROFESSIONS[code]?.slug ??
 		SK_PROFESSIONS[code]?.slug ??
+		IS_PROFESSIONS[code]?.slug ??
 		""
 	);
 }
@@ -831,6 +834,27 @@ export function slovakSourcesOf(
 		.map((registry) => ({ name: registry.name, attribution: registry.attribution ?? "" }));
 }
 
+/**
+ * The sources an Icelandic page is built from, with the credit each asks for: the Medicines
+ * Agency's list its page comes from, cited by its subpage ("Heimild: Lyfjastofnun,
+ * island.is/s/lyfjastofnun/apotek", as the agency's legal disclaimer asks), and GeoNames' places
+ * and postcodes (CC BY 4.0).
+ */
+export function icelandicSourcesOf(
+	activitySources: readonly (string | undefined)[],
+): { name: string; attribution: string }[] {
+	const sources = new Set(activitySources.filter(Boolean));
+	if (sources.size === 0) return [];
+	return iceland.registries
+		.filter(
+			(registry) =>
+				registry.attribution &&
+				registry.id !== "geonames" &&
+				(registry.id === "is-geonames" || sources.has(registry.id)),
+		)
+		.map((registry) => ({ name: registry.name, attribution: registry.attribution ?? "" }));
+}
+
 /** The sources of the HSE's Health Atlas, a March 2020 snapshot (`IE_HSE_ATLAS_DATE`). */
 export const IE_HSE_SOURCES: ReadonlySet<string> = new Set([
 	"ie-hse-hospitals",
@@ -845,7 +869,7 @@ export const IE_HSE_SOURCES: ReadonlySet<string> = new Set([
  * IODL 2.0 and CC BY 4.0, Germany's Destatis, CC BY 4.0 and dl-de/by-2-0 sources, Switzerland's,
  * Estonia's CC BY-NC-SA 3.0, CC0 and Land Board sources, Ireland's re-use conditions and CC BY 4.0, Lithuania's CC BY 4.0,
  * Sweden's CC BY 4.0 and CC0 lists, Malta's CC BY 4.0, the Netherlands' CC0, RIVM and CC BY 4.0
- * sources, Belgium's free-reuse and CC BY 4.0 lists, Slovakia's regional CC BY layers and GeoNames, Denmark's Medicines Agency list and GeoNames); empty for
+ * sources, Belgium's free-reuse and CC BY 4.0 lists, Slovakia's regional CC BY layers and GeoNames, Denmark's Medicines Agency list and GeoNames, Iceland's Medicines Agency lists and GeoNames); empty for
  * France, whose provenance line is the catalog's. `sourceDate` dates Spain's REGCESS line,
  * Italy's list and the obtaining of Poland's register, `producedAt` the production of Poland's.
  */
@@ -907,6 +931,7 @@ export function openDataSourcesOf(
 	if (country === "NL") return dutchSourcesOf(activities.map((activity) => activity.source));
 	if (country === "DK") return danishSourcesOf(activities.map((activity) => activity.source));
 	if (country === "SK") return slovakSourcesOf(activities.map((activity) => activity.source));
+	if (country === "IS") return icelandicSourcesOf(activities.map((activity) => activity.source));
 	if (country === "BE") {
 		return belgianSourcesOf(
 			activities.map((activity) => activity.source),

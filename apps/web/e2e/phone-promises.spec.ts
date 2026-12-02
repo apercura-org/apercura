@@ -52,6 +52,8 @@ test.describe("pages without a phone in other markets", () => {
 		["da-DK", "/dk/virksomhed/koebenhavn-eksempel-apotek-ap9001", /telefon|\bring\b/i],
 		// A Slovak pharmacy whose register gives no fixed line (mobile numbers are never read).
 		["sk-SK", "/sk/zariadenie/lekaren-vzor-2-bl99002", /telef|zavolaj/i],
+		// Iceland: a medical centre whose list gives no phone, among places that mostly have one.
+		["is-IS", "/is/starfsstod/daemamyndgreining-l24eac1f530", /sím|hring/i],
 	];
 	for (const [locale, path, words] of cases) {
 		test(`${path} (${locale}) promises no phone in its description`, async ({ browser }) => {
@@ -63,6 +65,14 @@ test.describe("pages without a phone in other markets", () => {
 			await context.close();
 		});
 	}
+
+	test("an Icelandic pharmacy with a phone names it", async ({ browser }) => {
+		const context = await browser.newContext({ locale: "is-IS" });
+		const page = await context.newPage();
+		await page.goto("/is/starfsstod/daemaapotek-reykjavik-1-aa7f96ece12");
+		expect(await description(page)).toMatch(/sími/);
+		await context.close();
+	});
 
 	test("a page with a phone still names it", async ({ browser }) => {
 		const context = await browser.newContext({ locale: "en-GB" });

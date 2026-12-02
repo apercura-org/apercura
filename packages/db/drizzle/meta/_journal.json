@@ -358,6 +358,13 @@
       "when": 1797368950000,
       "tag": "0050_dk_market",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1797455350000,
+      "tag": "0051_is_market",
+      "breakpoints": true
     }
   ]
 }

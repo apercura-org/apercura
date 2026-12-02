@@ -207,3 +207,10 @@
 # bbsk-zariadenia,bbsk-lekarne`. Exit codes: 1 failed, 2 blocked, 3 imported without a layer that
 # could not be fetched or read, or whose licence changed (see docs/data-import.md, "Slovakia").
 30 6 * * 3 apercura etl:sk $ETL_SK_SCHEDULE_ARGS
+
+# Iceland's pharmacies, their branches and medical centres (the Medicines Agency's two lists, read
+# from its API, "Heimild: Lyfjastofnun"), every Saturday at 07:00 UTC, after Denmark's (one import
+# at a time). Unchanged lists (about 46 kB together) end the run after their download.
+# ETL_IS_SCHEDULE_ARGS adds flags. Exit codes: 1 failed, 2 blocked (see docs/data-import.md,
+# "Iceland").
+0 7 * * 6 apercura etl:is $ETL_IS_SCHEDULE_ARGS

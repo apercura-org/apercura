@@ -2,7 +2,7 @@
  * Import configuration: environment variables and command-line flags.
  */
 
-import { DK_PHARMACIES_PAGE, HZZO_LISTS_PAGE } from "@apercura/core/country";
+import { DK_PHARMACIES_PAGE, HZZO_LISTS_PAGE, IS_API_URLS } from "@apercura/core/country";
 import { parseProfessionEnv, parseProfessionList } from "@apercura/core/taxonomy";
 import type { Closure } from "./closures";
 import { DEFAULT_AT_PLACES_URL, DEFAULT_AT_POSTCODES_URL } from "./sources/at/places";
@@ -39,6 +39,7 @@ import { GB_SOURCE_IDS, type GbSourceId } from "./sources/gb/types";
 import { HR_PLACES_URLS } from "./sources/hr/places";
 import { HR_SOURCE_IDS, type HrSourceId } from "./sources/hr/types";
 import { IE_SOURCE_IDS, type IeSourceId, ieSourceUrlVariable } from "./sources/ie/types";
+import { GEONAMES_IS_URLS } from "./sources/is/places";
 import { defaultItPlacesUrl } from "./sources/it/places";
 import { IT_SOURCE_IDS, type ItSourceId } from "./sources/it/types";
 import { DEFAULT_LT_ADDRESS_BASE } from "./sources/lt/places";
@@ -2104,6 +2105,68 @@ export function buildSkOptions(
 		layerUrls,
 		placesUrls: skPlacesUrls(env),
 		today: todayInBratislava(now),
+		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
+		appUrl: offline ? null : env.APP_URL || null,
+		revalidateSecret: env.REVALIDATE_SECRET || null,
+	};
+}
+// Iceland (`etl:is`)
+// ---------------------------------------------------------------------------
+
+export type IsOptions = {
+	databaseUrl: string;
+	dryRun: boolean;
+	approveRunId: number | null;
+	force: boolean;
+	sourceDir: string | null;
+	offline: boolean;
+	/** The Medicines Agency's API list of pharmacies and their branches (`ETL_IS_PHARMACIES_URL`). */
+	pharmaciesUrl: string;
+	/** The Medicines Agency's API list of medical centres (`ETL_IS_MEDICAL_CENTRES_URL`). */
+	medicalCentresUrl: string;
+	/** GeoNames' Icelandic extract and postal codes, for a first run without places. */
+	placesUrls: { geonames: string; postcodes: string };
+	/** The day of the run in Iceland (`YYYY-MM-DD`). */
+	today: string;
+	workDir: string | null;
+	appUrl: string | null;
+	revalidateSecret: string | null;
+};
+
+/** Today in Reykjavík, `YYYY-MM-DD`. */
+export function todayInReykjavik(now: Date = new Date()): string {
+	return new Intl.DateTimeFormat("en-CA", { timeZone: "Atlantic/Reykjavik" }).format(now);
+}
+
+/** The URLs of GeoNames' Icelandic files, overridable from the environment. */
+export function isPlacesUrls(env: NodeJS.ProcessEnv): IsOptions["placesUrls"] {
+	return {
+		geonames: env.ETL_IS_GEONAMES_URL || GEONAMES_IS_URLS.geonames,
+		postcodes: env.ETL_IS_POSTCODES_URL || GEONAMES_IS_URLS.postcodes,
+	};
+}
+
+export function buildIsOptions(
+	flags: ParsedArgs["flags"],
+	env: NodeJS.ProcessEnv,
+	now: Date = new Date(),
+): IsOptions {
+	const approve = flagString(flags, "approve");
+	if (approve !== null && !/^\d+$/.test(approve)) {
+		throw new Error(`--approve needs a run id, got ${approve}`);
+	}
+	const offline = flags.has("offline");
+	return {
+		databaseUrl: resolveDatabaseUrl(env),
+		dryRun: flags.has("dry-run"),
+		approveRunId: approve === null ? null : Number(approve),
+		force: flags.has("force"),
+		sourceDir: flagString(flags, "source-dir") ?? env.ETL_IS_SOURCE_DIR ?? null,
+		offline,
+		pharmaciesUrl: env.ETL_IS_PHARMACIES_URL || IS_API_URLS.pharmacies,
+		medicalCentresUrl: env.ETL_IS_MEDICAL_CENTRES_URL || IS_API_URLS.medicalCentres,
+		placesUrls: isPlacesUrls(env),
+		today: todayInReykjavik(now),
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
 		appUrl: offline ? null : env.APP_URL || null,
 		revalidateSecret: env.REVALIDATE_SECRET || null,

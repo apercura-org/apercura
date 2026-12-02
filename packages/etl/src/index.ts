@@ -23,6 +23,7 @@ export const COMMANDS = [
 	"etl:be",
 	"etl:dk",
 	"etl:sk",
+	"etl:is",
 	"etl:places",
 	"etl:place-names",
 	"etl:outbox",
@@ -129,6 +130,10 @@ Commands:
                 list of the units that dispense prescriptions (Lægemiddelstyrelsen, "Kilde:
                 Lægemiddelstyrelsen"; online-only pharmacies left out), placed by their
                 postcode in GeoNames' municipalities, rebuild read models.
+  etl:is        Import Icelandic pharmacies, pharmacy branches and medical centres from the
+                Medicines Agency's lists (Lyfjastofnun's API, "Heimild: Lyfjastofnun"; the
+                licence-holding pharmacist, fax and e-mail never read), placed by their
+                postcode in GeoNames' municipalities, rebuild read models.
   etl:places   Import regions, departments, communes and arrondissements
   etl:sk        Import Slovak health facilities and pharmacies from the eVÚC registers of
                 the two self-governing regions that publish them under an open licence
@@ -176,8 +181,9 @@ Commands:
                 CC BY 4.0), or with --country dk the Danish regions (as of 2027),
                 municipalities, localities and postcodes (GeoNames, CC BY 4.0), or with
                 --country sk the Slovak regions, districts and municipalities with their
-                postcodes (GeoNames, CC BY 4.0; the Statistical Office's codes). Run once,
-                then yearly.
+                postcodes (GeoNames, CC BY 4.0; the Statistical Office's codes), or with
+                --country is the Icelandic regions, municipalities, localities and postcodes
+                (GeoNames, CC BY 4.0). Run once, then yearly.
   etl:place-names
                 Import the other names of a market's places from GeoNames (CC BY 4.0):
                 the localities inside its municipalities (Visby, Mölnlycke, Ivalo,
@@ -384,6 +390,13 @@ Flags (etl:sk):
                           Slovakia has no places yet, sk-geonames.txt, sk-postcodes.txt and
                           sk-places-state.json.
 
+Flags (etl:is):
+  --dry-run, --approve=<run_id>, --force, --source-dir <path>, --offline, --work-dir <path>
+                          As for etl:fr. Two lists: when either cannot be read, the run fails
+                          (exit code 1). --source-dir reads lyfjastofnun-lyfjabudir.json and
+                          lyfjastofnun-laeknastodvar.json (and, when Iceland has no places
+                          yet, is-geonames.txt, is-postcodes.txt and is-places-state.json).
+
 Environment:
   DATABASE_URL_ETL (or DATABASE_URL), ETL_PROFESSIONS, ETL_ANS_URLS, ETL_AMELI_URL,
   ETL_FINESS_DATASET_URL, ETL_GEO_API_URL, ETL_GEOCODER_URL, ETL_SOURCE_DIR, ETL_WORK_DIR,
@@ -429,6 +442,8 @@ Environment:
   ETL_BE_POSTCODES_URL, ETL_BE_SOURCE_DIR,
   ETL_DK_PAGE_URL, ETL_DK_LIST_URL, ETL_DK_GEONAMES_URL, ETL_DK_POSTCODES_URL,
   ETL_DK_SOURCE_DIR,
+  ETL_IS_PHARMACIES_URL, ETL_IS_MEDICAL_CENTRES_URL, ETL_IS_GEONAMES_URL,
+  ETL_IS_POSTCODES_URL, ETL_IS_SOURCE_DIR,
   APP_URL and REVALIDATE_SECRET (cache revalidation).`;
 
 export {
@@ -448,6 +463,7 @@ export {
 	buildGbOptions,
 	buildHrOptions,
 	buildIeOptions,
+	buildIsOptions,
 	buildItOptions,
 	buildLtOptions,
 	buildLvOptions,
@@ -470,6 +486,7 @@ export {
 	type GbOptions,
 	type HrOptions,
 	type IeOptions,
+	type IsOptions,
 	type ItOptions,
 	type LtOptions,
 	type LvOptions,
@@ -496,6 +513,7 @@ export { type RunOutcome, runFr } from "./run-fr";
 export { type GbRunOutcome, runGb } from "./run-gb";
 export { type HrRunOutcome, runHr } from "./run-hr";
 export { type IeRunOutcome, runIe } from "./run-ie";
+export { type IsRunOutcome, runIs } from "./run-is";
 export { type ItRunOutcome, runIt } from "./run-it";
 export { type LtRunOutcome, runLt } from "./run-lt";
 export { type LvRunOutcome, runLv } from "./run-lv";

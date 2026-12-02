@@ -11,6 +11,7 @@ import {
 	allHrListingSlugs,
 	allHrTaxonomySlugs,
 	allIeListingSlugs,
+	allIsTaxonomySlugs,
 	allItListingSlugs,
 	allLtListingSlugs,
 	allLvListingSlugs,
@@ -28,6 +29,7 @@ import {
 	EE_DEFAULT_PROFESSIONS,
 	FI_DEFAULT_PROFESSIONS,
 	IE_DEFAULT_PROFESSIONS,
+	IS_DEFAULT_PROFESSIONS,
 	MT_DEFAULT_PROFESSIONS,
 	NL_DEFAULT_PROFESSIONS,
 	NO_DEFAULT_PROFESSIONS,
@@ -64,6 +66,7 @@ import frBE from "../../messages/fr-BE.json";
 import frCH from "../../messages/fr-CH.json";
 import gb from "../../messages/gb.json";
 import hr from "../../messages/hr.json";
+import isIS from "../../messages/is.json";
 import it_ from "../../messages/it.json";
 import itCH from "../../messages/it-CH.json";
 import itIT from "../../messages/it-IT.json";
@@ -152,6 +155,7 @@ const CATALOGS: Record<Locale, unknown> = {
 	),
 	"da-DK": mergeMessages(en, da as Record<string, unknown>),
 	"sk-SK": mergeMessages(en, sk as Record<string, unknown>),
+	"is-IS": mergeMessages(en, isIS as Record<string, unknown>),
 };
 
 /** Every message of a catalog by its dotted key (array items are indexed). */
@@ -1271,6 +1275,7 @@ describe("the Slovak texts", () => {
 			se,
 			hr,
 			da,
+			isIS,
 		]) {
 			expect(flatten(catalog).get("Search.markets.SK")).toBeTruthy();
 		}
@@ -1327,5 +1332,90 @@ describe("the Slovak texts", () => {
 		expect(slovak.get("PrivacySk.sections.recipients.body.0")).toContain(
 			"Európskom hospodárskom priestore",
 		);
+	});
+});
+describe("the Icelandic texts", () => {
+	it("only override keys of the English catalog", () => {
+		const english = flatten(en);
+		expect([...flatten(isIS).keys()].filter((key) => !english.has(key))).toEqual([]);
+	});
+
+	it("name every Icelandic listing and kind of place, in every catalog and in Icelandic", () => {
+		for (const catalog of [en, fr, de, es, it_, isIS]) {
+			const labels = flatten(catalog);
+			for (const slug of allIsTaxonomySlugs()) {
+				const label =
+					labels.get(`taxonomy.profession.${slug}`) ?? labels.get(`taxonomy.listing.${slug}`);
+				expect(label, slug).toBeTruthy();
+			}
+		}
+		const icelandic = flatten(isIS);
+		expect(icelandic.get("taxonomy.listing.lyfjabudir")).toBe("Apótek");
+		expect(icelandic.get("taxonomy.listing.laeknastodvar")).toBe("Læknastöðvar");
+		expect(icelandic.get("taxonomy.profession.lyfjautibuid")).toBe("Lyfjaútibú");
+		// Iceland is named in every catalog that names the markets.
+		for (const catalog of [
+			en,
+			fr,
+			de,
+			es,
+			it_,
+			nl,
+			cz,
+			ee,
+			pl,
+			no,
+			fi,
+			lt,
+			si,
+			cy,
+			lv,
+			se,
+			hr,
+			da,
+			sk,
+		]) {
+			expect(flatten(catalog).get("Search.markets.IS")).toBeTruthy();
+		}
+		expect(messagesFor("en").Search.markets.IS).toBe("Iceland");
+		expect(messagesFor("fr").Search.markets.IS).toBe("Islande");
+		expect(messagesFor("is-IS").Search.markets.IS).toBe("Ísland");
+	});
+
+	it("write Iceland's legal pages in Icelandic, list every kind and cite the Medicines Agency's subpages as it asks", () => {
+		const icelandic = flatten(messagesFor("is-IS"));
+		const english = flatten(en);
+		for (const key of [
+			"LegalNoticeIs.title",
+			"PrivacyIs.lead",
+			"TermsIs.title",
+			"AccessibilityIs.title",
+			"DataIs.title",
+			"HomePage.title",
+			"AboutPage.lead",
+		]) {
+			expect(icelandic.get(key), key).toBeTruthy();
+			expect(icelandic.get(key), key).not.toBe(english.get(key));
+		}
+		for (const code of IS_DEFAULT_PROFESSIONS) {
+			expect(icelandic.get(`DataIs.coverage.kinds.${code}`), code).toBeTruthy();
+			expect(english.get(`DataIs.coverage.kinds.${code}`), code).toBeTruthy();
+		}
+		expect(icelandic.get("LegalNoticeIs.lead")).toMatch(/lög nr\. 30\/2002/);
+		expect(icelandic.get("PrivacyIs.authorityLink")).toBe("Persónuvernd");
+		// The permission, word for word, and the credit it asks for.
+		expect(icelandic.get("DataIs.licence.body.0")).toContain(
+			"svo framarlega sem vísað er í heimildir á viðeigandi undirsíður",
+		);
+		expect(icelandic.get("DataIs.licence.list.0")).toContain("Heimild: Lyfjastofnun");
+		expect(icelandic.get("DataIs.licence.list.0")).toContain("island.is/s/lyfjastofnun/apotek");
+		// Places, never people: the pharmacist who holds the licence is never read.
+		expect(icelandic.get("PrivacyIs.sections.directory.body.1")).toMatch(/lyfsöluleyfishafi/);
+		// The privacy notice never names a host, keeps the data in the EEA, and describes no
+		// language cookie (the site sets none).
+		expect(icelandic.get("PrivacyIs.sections.recipients.body.0")).toContain(
+			"Evrópska efnahagssvæðisins",
+		);
+		expect(icelandic.get("PrivacyIs.sections.technical.body.0")).not.toMatch(/tungumál/);
 	});
 });
