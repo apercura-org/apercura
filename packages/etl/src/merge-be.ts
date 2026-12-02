@@ -3,18 +3,29 @@
  * import's one transaction.
  *
  * A place of care is a row of `directory.practitioners` (the page's subject) under its scheme
- * (`BE-VAZG` for a Flemish site, `BE-AVIQ` for a Walloon care home), its name in `last_name` and no
- * first name; its address is its one site, linked by an activity. A site is placed in its
- * municipality (`placeBeFacility`) and located at the point its list gives (address precision: a
- * map pin), else at its municipality's centre (city precision: no pin). A site placed in no
- * municipality is left out. The rows are built here, in memory (about 1,800 places), then upserted
- * set-based, guarded by row hashes, so a second run over the same files changes nothing.
+ * (`BE-VAZG` for a Flemish site, `BE-AVIQ` for a Walloon care home, `BE-RIZIV` for a community
+ * health centre of INAMI's list), its name in `last_name` and no first name; its address is its
+ * one site, linked by an activity. A site is placed in its municipality (`placeBeFacility`) and
+ * located at the point its list gives (address precision: a map pin), else at its municipality's
+ * centre (city precision: no pin), as every centre of INAMI's list, which gives no point. A site
+ * placed in no municipality is left out. A centre of INAMI's list that a regional list already
+ * gives (`matchCentres`) is no page of its own: the place's page takes an activity of INAMI's list
+ * at its site, which credits the list. The rows are built here, in memory (about 2,100 places),
+ * then upserted set-based, guarded by row hashes, so a second run over the same files changes
+ * nothing.
  */
 import { BE_ID_SCHEMES, type BeIdScheme, beFacilitySlug } from "@apercura/core";
 import { beListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { type BeKnownPlace, matchCentres } from "./sources/be/match";
 import { type BePlacementIndex, placeBeFacility } from "./sources/be/places";
-import { BE_SOURCES, type BeSourceId, type ParseResult } from "./sources/be/types";
+import {
+	BE_SOURCES,
+	BE_SOURCES_WITHOUT_POINTS,
+	type BeFacility,
+	type BeSourceId,
+	type ParseResult,
+} from "./sources/be/types";
 
 export type BePerson = {
 	id_scheme: BeIdScheme;
@@ -43,6 +54,8 @@ export type BeActivity = {
 	source_key: string;
 	id_scheme: BeIdScheme;
 	national_id: string;
+	/** The site's source: the activity's own, or a regional list's for a matched centre. */
+	site_source: string;
 	site_key: string;
 };
 
@@ -50,7 +63,8 @@ export type BeActivity = {
 export type BeMerge = {
 	id_scheme: BeIdScheme;
 	national_id: string;
-	/** The place it is now part of, in the same scheme. */
+	/** The place it is now part of: in the same scheme, or a regional list's for a matched centre. */
+	into_id_scheme: BeIdScheme;
 	into_national_id: string;
 };
 
@@ -65,40 +79,79 @@ export type BeBatch = {
 		byCode: number;
 		/** By their postcode (its only municipality, or the nearest of its municipalities). */
 		byPostcode: number;
+		/** By the town their list writes, among their postcode's municipalities. */
+		byTown: number;
 		/** By the locality nearest to their point (their postcode unknown). */
 		byPoint: number;
 		/** At the point their list gives. */
 		atPoint: number;
-		/** At their municipality's centre (the list gives no point). */
+		/** At their municipality's centre (their list gives points, but none for them). */
 		centre: number;
+		/** At their municipality's centre: their list gives no point at all (INAMI's). */
+		withoutPoint: number;
 		/** Sites no municipality could be told for: left out. */
 		unplaced: number;
 	};
 	/** Per source: sites read, with a point, placed. */
 	bySource: Record<string, { rows: number; withPoint: number; placed: number }>;
+	/** INAMI's centres matched against the regional lists' places (`matchCentres`). */
+	matching: {
+		/** Centres read and placed. */
+		centres: number;
+		/** With a page of their own. */
+		own: number;
+		/** A regional list's place, whose page credits INAMI's list. */
+		matched: number;
+		/** Matching several places, or a place other centres match: left out. */
+		ambiguous: number;
+	};
 };
 
-/** Groups the parsed rows into places of care, sites and activities, placed and located. */
-export function buildBeBatch(results: readonly ParseResult[], index: BePlacementIndex): BeBatch {
+/**
+ * Groups the parsed rows into places of care, sites and activities, placed and located. INAMI's
+ * centres come last, matched against the places the run's other lists give and `known`, those of
+ * the lists the run leaves out (kept from earlier runs).
+ */
+export function buildBeBatch(
+	results: readonly ParseResult[],
+	index: BePlacementIndex,
+	known: readonly BeKnownPlace[] = [],
+): BeBatch {
 	const batch: BeBatch = {
 		people: [],
 		sites: [],
 		activities: [],
 		merged: [],
-		placement: { byCode: 0, byPostcode: 0, byPoint: 0, atPoint: 0, centre: 0, unplaced: 0 },
+		placement: {
+			byCode: 0,
+			byPostcode: 0,
+			byTown: 0,
+			byPoint: 0,
+			atPoint: 0,
+			centre: 0,
+			withoutPoint: 0,
+			unplaced: 0,
+		},
 		bySource: {},
+		matching: { centres: 0, own: 0, matched: 0, ambiguous: 0 },
 	};
-	for (const result of results) {
+	const places: BeKnownPlace[] = [...known];
+	const ordered = [...results].sort(
+		(a, b) => Number(a.source === "inami") - Number(b.source === "inami"),
+	);
+	for (const result of ordered) {
 		const { siteSource, scheme } = BE_SOURCES[result.source];
 		for (const merge of result.mergedInto) {
 			batch.merged.push({
 				id_scheme: scheme,
 				national_id: merge.nationalId,
+				into_id_scheme: scheme,
 				into_national_id: merge.into,
 			});
 		}
 		const counts = { rows: result.rows.length, withPoint: 0, placed: 0 };
 		batch.bySource[result.source] = counts;
+		const placed: { row: BeFacility; code: string; placedBy: string }[] = [];
 		for (const row of result.rows) {
 			if (row.longitude !== null) counts.withPoint++;
 			const placement = placeBeFacility(row, index);
@@ -109,9 +162,55 @@ export function buildBeBatch(results: readonly ParseResult[], index: BePlacement
 			counts.placed++;
 			if (placement.placedBy === "code") batch.placement.byCode++;
 			else if (placement.placedBy === "postcode") batch.placement.byPostcode++;
+			else if (placement.placedBy === "town") batch.placement.byTown++;
 			else batch.placement.byPoint++;
 			if (row.longitude !== null) batch.placement.atPoint++;
+			else if (BE_SOURCES_WITHOUT_POINTS.has(result.source)) batch.placement.withoutPoint++;
 			else batch.placement.centre++;
+			placed.push({ row, code: placement.code, placedBy: placement.placedBy });
+		}
+		let own = placed;
+		if (result.source === "inami") {
+			const matching = matchCentres(
+				placed.map((entry) => entry.row),
+				places,
+			);
+			batch.matching = {
+				centres: placed.length,
+				own: matching.own.length,
+				matched: matching.matched.length,
+				ambiguous: matching.ambiguous.length,
+			};
+			const kept = new Set(matching.own);
+			own = placed.filter((entry) => kept.has(entry.row));
+			for (const { centre, place } of matching.matched) {
+				batch.activities.push({
+					source: siteSource,
+					source_key: `${centre.nationalId}@${place.idScheme}:${place.nationalId}`,
+					id_scheme: place.idScheme,
+					national_id: place.nationalId,
+					site_source: place.siteSource,
+					site_key: place.siteKey,
+				});
+				// A page an earlier run gave the centre now redirects to the place's.
+				batch.merged.push({
+					id_scheme: scheme,
+					national_id: centre.nationalId,
+					into_id_scheme: place.idScheme,
+					into_national_id: place.nationalId,
+				});
+			}
+		}
+		for (const { row, code, placedBy } of own) {
+			places.push({
+				idScheme: row.idScheme,
+				nationalId: row.nationalId,
+				name: row.name,
+				street: row.street,
+				postcode: row.postcode,
+				siteSource,
+				siteKey: row.nationalId,
+			});
 			batch.people.push({
 				id_scheme: row.idScheme,
 				national_id: row.nationalId,
@@ -128,14 +227,15 @@ export function buildBeBatch(results: readonly ParseResult[], index: BePlacement
 				longitude: row.longitude,
 				latitude: row.latitude,
 				phone: row.phone,
-				place_code: placement.code,
-				placed_by: placement.placedBy,
+				place_code: code,
+				placed_by: placedBy,
 			});
 			batch.activities.push({
 				source: siteSource,
 				source_key: `${row.nationalId}@${row.nationalId}`,
 				id_scheme: row.idScheme,
 				national_id: row.nationalId,
+				site_source: siteSource,
 				site_key: row.nationalId,
 			});
 		}
@@ -165,8 +265,9 @@ const SITE_COLUMNS = `source text, source_key text, address_line text, postcode 
 	longitude double precision, latitude double precision, phone text, place_code text,
 	placed_by text`;
 const ACTIVITY_COLUMNS =
-	"source text, source_key text, id_scheme text, national_id text, site_key text";
-const MERGE_COLUMNS = "id_scheme text, national_id text, into_national_id text";
+	"source text, source_key text, id_scheme text, national_id text, site_source text, site_key text";
+const MERGE_COLUMNS =
+	"id_scheme text, national_id text, into_id_scheme text, into_national_id text";
 
 const SCHEMES = Object.keys(BE_ID_SCHEMES);
 
@@ -200,12 +301,12 @@ export async function stageBe(tx: TransactionSql, batch: BeBatch) {
 	`;
 	// A municipality of the locator the places no longer hold (places imported since): left out,
 	// its page with it, rather than kept without a place.
-	const homeless = await tx<{ source_key: string }[]>`
-		DELETE FROM be_sites WHERE place_id IS NULL RETURNING source_key
+	const homeless = await tx<{ source: string; source_key: string }[]>`
+		DELETE FROM be_sites WHERE place_id IS NULL RETURNING source, source_key
 	`;
 	if (homeless.length > 0) {
-		const keys = homeless.map((row) => row.source_key);
-		await tx`DELETE FROM be_activities WHERE site_key = ANY (${keys}::text[])`;
+		const keys = homeless.map((row) => `${row.source}|${row.source_key}`);
+		await tx`DELETE FROM be_activities WHERE site_source || '|' || site_key = ANY (${keys}::text[])`;
 		await tx`
 			DELETE FROM be_people r
 			WHERE NOT EXISTS (
@@ -233,7 +334,7 @@ export async function stageBe(tx: TransactionSql, batch: BeBatch) {
 	await tx`
 		DELETE FROM be_sites s
 		WHERE NOT EXISTS (
-			SELECT 1 FROM be_activities a WHERE a.source = s.source AND a.site_key = s.source_key
+			SELECT 1 FROM be_activities a WHERE a.site_source = s.source AND a.site_key = s.source_key
 		)
 	`;
 	// A merge into a place this run does not list (left out, or suppressed) is no merge: the page
@@ -241,7 +342,8 @@ export async function stageBe(tx: TransactionSql, batch: BeBatch) {
 	await tx`
 		DELETE FROM be_merged m
 		WHERE NOT EXISTS (
-			SELECT 1 FROM be_people p WHERE p.id_scheme = m.id_scheme AND p.national_id = m.into_national_id
+			SELECT 1 FROM be_people p
+			WHERE p.id_scheme = m.into_id_scheme AND p.national_id = m.into_national_id
 		)
 	`;
 	const [staged] = await tx<
@@ -383,7 +485,7 @@ export async function markBeMerged(tx: TransactionSql) {
 			merged_into_id = t.id,
 			updated_at = now()
 		FROM be_merged m
-		JOIN directory.practitioners t ON t.country = 'BE' AND t.id_scheme = m.id_scheme
+		JOIN directory.practitioners t ON t.country = 'BE' AND t.id_scheme = m.into_id_scheme
 			AND t.national_id = m.into_national_id AND t.status = 'active'
 		WHERE p.country = 'BE' AND p.id_scheme = m.id_scheme AND p.national_id = m.national_id
 			AND p.status IN ('active', 'removed') AND p.claim_status = 'unclaimed'
@@ -405,7 +507,7 @@ export async function mergeBeActivities(tx: TransactionSql, sources: readonly Be
 		FROM be_activities a
 		JOIN directory.practitioners p ON p.country = 'BE' AND p.id_scheme = a.id_scheme
 			AND p.national_id = a.national_id
-		LEFT JOIN directory.sites s ON s.source = a.source AND s.source_key = a.site_key
+		LEFT JOIN directory.sites s ON s.source = a.site_source AND s.source_key = a.site_key
 	`;
 	await tx`ALTER TABLE run_be_activities ADD PRIMARY KEY (source, source_key)`;
 	await tx`ANALYZE run_be_activities`;
@@ -436,8 +538,12 @@ export async function mergeBeActivities(tx: TransactionSql, sources: readonly Be
 		FROM directory.practitioners p
 		WHERE p.id = act.practitioner_id AND p.country = 'BE' AND p.id_scheme = ANY (${SCHEMES}::text[])
 			AND act.source = ANY (${siteSources}::text[]) AND act.removed_at IS NULL
-			AND EXISTS (
-				SELECT 1 FROM be_people r WHERE r.id_scheme = p.id_scheme AND r.national_id = p.national_id
+			AND (
+				EXISTS (
+					SELECT 1 FROM be_people r WHERE r.id_scheme = p.id_scheme AND r.national_id = p.national_id
+				)
+				-- INAMI's credit on a regional list's place, whose centre no longer matches it.
+				OR (act.source = 'be-inami-mm' AND p.id_scheme <> 'BE-RIZIV')
 			)
 			AND NOT EXISTS (
 				SELECT 1 FROM run_be_activities r WHERE r.source = act.source AND r.source_key = act.source_key
@@ -454,6 +560,7 @@ export async function mergeBeActivities(tx: TransactionSql, sources: readonly Be
 export const BE_MISSING_RUNS: Readonly<Record<BeSourceId, number>> = {
 	vlaanderen: 2,
 	wallonie: 2,
+	inami: 2,
 };
 
 /**

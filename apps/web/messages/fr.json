@@ -775,7 +775,9 @@
 			"cobrha": "Numéro CoBRHA",
 			"cobrhaNote": "Le numéro de l’établissement dans CoBRHA, la base de données fédérale des prestataires de soins, tel que le Departement Zorg de Flandre l’indique.",
 			"spw": "Numéro SPW",
-			"spwNote": "Le numéro de la maison de repos au Service public de Wallonie, tel que la liste des établissements pour aînés de l’AViQ l’indique."
+			"spwNote": "Le numéro de la maison de repos au Service public de Wallonie, tel que la liste des établissements pour aînés de l’AViQ l’indique.",
+			"riziv": "Numéro INAMI",
+			"rizivNote": "Le numéro de la maison médicale à l’INAMI, tel que sa liste des maisons médicales au forfait l’indique."
 		},
 		"swedishFacts": {
 			"gln": "GLN",
@@ -875,6 +877,10 @@
 			},
 			"be-geonames": {
 				"name": "GeoNames : provinces, communes, localités et codes postaux de Belgique"
+			},
+			"be-inami-mm": {
+				"name": "Liste des maisons médicales (paiement forfaitaire)",
+				"publisher": "INAMI, Service des soins de santé (section maisons médicales)"
 			}
 		},
 		"noTracking": {
@@ -2300,6 +2306,7 @@
 			"psychiatrische-verzorgingstehuizen": "Maison de soins psychiatriques",
 			"geestelijke-gezondheidszorg": "Centre de santé mentale",
 			"thuisverpleging": "Service de soins infirmiers à domicile",
+			"wijkgezondheidscentra": "Maison médicale",
 			"specijalisticka-zastita": "Soins spécialisés ambulatoires",
 			"fizikalna-terapija-u-kuci": "Kinésithérapie à domicile",
 			"zdravstvena-njega-u-kuci": "Soins infirmiers à domicile",
@@ -2731,6 +2738,7 @@
 			"psychiatrische-verzorgingstehuizen": "Maisons de soins psychiatriques",
 			"geestelijke-gezondheidszorg": "Centres de santé mentale",
 			"thuisverpleging": "Services de soins infirmiers à domicile",
+			"wijkgezondheidscentra": "Maisons médicales",
 			"specijalisticka-zastita": "Soins spécialisés ambulatoires",
 			"fizikalna-terapija-u-kuci": "Kinésithérapie à domicile",
 			"zdravstvena-njega-u-kuci": "Soins infirmiers à domicile",
@@ -3843,6 +3851,7 @@
 			"NL-RIVM": "Numéro de site RIVM",
 			"BE-VAZG": "Numéro CoBRHA (Flandre)",
 			"BE-AVIQ": "Numéro SPW (Wallonie)",
+			"BE-RIZIV": "Numéro INAMI (maison médicale)",
 			"DK-LMST": "Danish Medicines Agency’s pharmacy number",
 			"IS-APOTEK": "Apercura key of an Icelandic pharmacy",
 			"SK-BBSK": "Clé de l’établissement (région de Banská Bystrica, eVÚC)",
@@ -13635,6 +13644,10 @@
 					"use": "Wallonia’s care homes (maisons de repos): names, addresses, points, landlines and numbers at the Public Service of Wallonia (never the directors’ or representatives’ names)",
 					"frequency": "Whenever the Public Service of Wallonia extracts it again, on no announced schedule (the date of its records is under “Last update”); read every month"
 				},
+				"be-inami-mm": {
+					"use": "The community health centres paid by the forfait (maisons médicales, wijkgezondheidscentra) of the three regions: names, addresses and INAMI numbers; a centre a regional list already gives (the same name and address) credits that place",
+					"frequency": "Whenever INAMI updates its list, on no announced schedule; read every month"
+				},
 				"be-geonames": {
 					"use": "Provinces, municipalities (with Statbel’s NIS codes), their localities and postcodes, which place every site in its municipality",
 					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
@@ -13652,6 +13665,7 @@
 			},
 			"freeReuse": "Modellicentie gratis hergebruik",
 			"ccBy": "CC BY 4.0",
+			"inami": "INAMI: free reuse, source named",
 			"odbl": "ODbL"
 		},
 		"licence": {
@@ -13661,6 +13675,7 @@
 			],
 			"list": [
 				"AViQ’s list of establishments for older people is reused under CC BY 4.0, with its credit; GeoNames’ places likewise.",
+				"INAMI’s list of the maisons médicales is reused as INAMI’s disclaimer allows: “Sauf mention contraire, les informations que vous trouvez sur le site web de l’INAMI sont libres de droit. Les informations peuvent être utilisées gratuitement mais moyennant mention de la source.” (Unless stated otherwise, the information on INAMI’s website is free of rights; it may be used free of charge, provided the source is named.) Every community health centre’s page names INAMI as its source.",
 				"Personal data: no licence is a legal basis for processing personal data. The directory lists places of care, never people: the Walloon list’s directors and representatives are never read.",
 				"The pages show the lists’ facts without distorting them, and never use a publisher’s name to recommend Apercura."
 			],
@@ -13668,7 +13683,8 @@
 			"changes": "Flanders’ list holds one point per site and kind of care. The directory keeps one page per site of the kinds it lists (a general or psychiatric hospital’s campus, a care home, a psychiatric care home, a mental-health centre’s site, a home nursing service), named after its facility where the site’s own name only says its kind; it leaves out a hospital’s services (emergency department, maternity, scanners), which are features of its campuses, and the short-stay, day-care and local service centres, assisted living and family care. Wallonia’s list holds care homes, service flats and day centres: the directory keeps the care homes (maisons de repos), and never reads the names of their directors, representatives or organising bodies, their e-mail addresses or their mobile numbers. Every site is placed at the point its list gives, in the municipality GeoNames’ places and postcodes tell.",
 			"freeReuseLink": "The Flemish model licence for free reuse (vlaanderen.be)",
 			"flandersLink": "Flanders’ list of recognised care facilities (metadata.vlaanderen.be)",
-			"walloniaLink": "Wallonia’s establishments for older people (geoportail.wallonie.be)"
+			"walloniaLink": "Wallonia’s establishments for older people (geoportail.wallonie.be)",
+			"inamiLink": "INAMI’s terms of reuse (inami.fgov.be)"
 		},
 		"coverage": {
 			"heading": "Places of care covered",
@@ -13682,7 +13698,8 @@
 				"BE_CARE_HOME": "Care homes: woonzorgcentra (Flanders) and maisons de repos (Wallonia)",
 				"BE_PSYCHIATRIC_CARE_HOME": "Psychiatric care homes (Flanders)",
 				"BE_MENTAL_HEALTH_CENTRE": "Mental-health centres, one page per site (Flanders)",
-				"BE_HOME_NURSING": "Home nursing services (Flanders)"
+				"BE_HOME_NURSING": "Home nursing services (Flanders)",
+				"BE_COMMUNITY_HEALTH_CENTRE": "Community health centres paid by the forfait (maisons médicales, wijkgezondheidscentra), at the centre of their municipality (the three regions)"
 			},
 			"kindsLabel": "Imported",
 			"notCoveredHeading": "Not covered yet",
@@ -13702,7 +13719,8 @@
 				"/be/zorglocatie/wzc-voorbeeldhof-v99910: a Flemish place of care and its facility’s number in CoBRHA (VAZG99910).",
 				"/be/zorglocatie/az-voorbeeld-campus-proefveld-v99901s0c3a30: one of several sites of a Flemish facility, by its CoBRHA number and a key of the site derived from its kind and address.",
 				"/be-fr/etablissement/residence-exemple-des-saules-w162063901: a Walloon care home and its number at the Public Service of Wallonia (162063901).",
-				"A person’s number (national register number, INAMI/RIZIV number) is never used."
+				"/be-fr/etablissement/maison-medicale-exemple-du-midi-r89900101: a community health centre and its INAMI number (89900101), the centre’s own.",
+				"A person’s number (national register number, a practitioner’s INAMI/RIZIV number) is never used."
 			]
 		},
 		"correct": {
@@ -13713,7 +13731,8 @@
 			],
 			"list": [
 				"A Flemish place of care reports a change of name, address or recognition to the Department of Care (Departement Zorg), which updates its list.",
-				"A Walloon care home reports a change to AViQ, which updates its list of establishments for older people."
+				"A Walloon care home reports a change to AViQ, which updates its list of establishments for older people.",
+				"A community health centre reports a change of name or address to INAMI, which updates its list of maisons médicales."
 			],
 			"formTitle": "Report an error",
 			"formBody": "Give the address of the page and what is wrong."

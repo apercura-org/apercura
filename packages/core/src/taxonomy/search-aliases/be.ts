@@ -2,9 +2,12 @@ import type { SearchAliasTable } from "./types";
 
 /**
  * Belgium: the pages list places of care (Flanders' hospitals, psychiatric hospitals, care homes,
- * psychiatric care homes, mental-health centres and home nursing services, and Wallonia's care
- * homes), in the market's two languages, as Belgians call them: "woonzorgcentrum" and "rusthuis"
- * in Flemish, "maison de repos" and "MRS" in Walloon, "CGG" for a mental-health centre. Doctors,
+ * psychiatric care homes, mental-health centres and home nursing services, Wallonia's care
+ * homes, and the community health centres paid by the forfait in the three regions), in the
+ * market's two languages, as Belgians call them: "woonzorgcentrum" and "rusthuis" in Flemish,
+ * "maison de repos" and "MRS" in Walloon, "CGG" for a mental-health centre, "WGC" and "MM" for a
+ * community health centre. A general practitioner stays "not listed here yet": the forfait
+ * centres are a few hundred of the country's general practices, never all of them. Doctors,
  * dentists, pharmacies and the other professions are not listed (practitioners are opt-in, the
  * national list of pharmacies may not be reproduced without leave): they read as "not listed here
  * yet". A short English list helps visitors who search in English.
@@ -67,6 +70,17 @@ export const BE_SEARCH_ALIASES = {
 				"dienst thuisverpleging",
 				"verpleegkundige aan huis",
 				"wit-gele kruis",
+			],
+			wijkgezondheidscentra: [
+				"wijkgezondheidscentrum",
+				"wijkgezondheidscentra",
+				"WGC",
+				"gezondheidscentrum",
+				"buurtgezondheidscentrum",
+				"medisch huis",
+				"medische huizen",
+				"forfaitaire praktijk",
+				"forfaitpraktijk",
 			],
 		},
 		unlisted: [
@@ -133,6 +147,15 @@ export const BE_SEARCH_ALIASES = {
 				"infirmière à domicile",
 				"infirmier à domicile",
 			],
+			wijkgezondheidscentra: [
+				"maison médicale",
+				"maisons médicales",
+				"MM",
+				"maison de santé",
+				"centre de santé",
+				"centre de santé intégré",
+				"maison médicale au forfait",
+			],
 		},
 		unlisted: [
 			"médecin généraliste",
@@ -158,6 +181,7 @@ export const BE_SEARCH_ALIASES = {
 			"psychiatrische-verzorgingstehuizen": ["psychiatric care home", "psychiatric nursing home"],
 			"geestelijke-gezondheidszorg": ["mental health centre", "mental health center"],
 			thuisverpleging: ["home nursing", "home care nurse", "district nurse"],
+			wijkgezondheidscentra: ["community health centre", "community health center"],
 		},
 		unlisted: ["GP", "family doctor", "dentist", "pharmacy", "pharmacist", "physiotherapist"],
 	},

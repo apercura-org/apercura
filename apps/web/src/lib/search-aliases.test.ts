@@ -774,6 +774,13 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["centre de santé mentale", listing("geestelijke-gezondheidszorg")],
 		["thuisverpleging", listing("thuisverpleging")],
 		["soins infirmiers à domicile", listing("thuisverpleging")],
+		["maison médicale", listing("wijkgezondheidscentra")],
+		["Maisons médicales", listing("wijkgezondheidscentra")],
+		["MM", listing("wijkgezondheidscentra")],
+		["wijkgezondheidscentrum", listing("wijkgezondheidscentra")],
+		["WGC", listing("wijkgezondheidscentra")],
+		["medisch huis", listing("wijkgezondheidscentra")],
+		["community health centre", listing("wijkgezondheidscentra")],
 		// Not listed: practitioners are opt-in, the pharmacies' national list is not open.
 		["huisarts", UNLISTED],
 		["tandarts", UNLISTED],

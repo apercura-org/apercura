@@ -1020,6 +1020,26 @@ specialties mapped to the market's own terms, with catalog labels under
   permission ([`docs/data-requests/be-afmps.md`](../data-requests/be-afmps.md), not sent). The data
   page, the about pages and the search's regional gap say so.
 
+#### The maisons médicales (#333)
+
+- **A national list of places joins the regional ones.** INAMI/RIZIV publishes on its site the
+  list of every community health centre paid by the forfait (maisons médicales,
+  wijkgezondheidscentra: 286 on 2 September 2026, 106 of them in Brussels, where the regional
+  lists give little), a workbook with each centre's INAMI number, name and address. INAMI's
+  disclaimer makes its information "libres de droit … moyennant mention de la source" (free of
+  rights, the source named); every page of a centre credits INAMI in the page's language. A
+  centre is a place, keyed by its institution number (`BE-RIZIV`, `…-r82653106`); a centre whose
+  name names a doctor by title is left out, since practitioners stay opt-in (BE5).
+- **A place two lists give is one page.** A centre is matched strictly against the regional
+  lists' places (the same postcode, street and number, and name, without case, accents or
+  punctuation): one match gives no second page but INAMI's credit on the place's page; an
+  ambiguous one gives nothing. The first run matched none (one centre shares a care home's
+  address under its own name).
+- **A list without points is placed, not pinned.** The list gives no point: a centre is placed in
+  its postcode's municipality, or, where several share it, the one the list's town names, and sits
+  at the municipality's centre without a map pin. The 90% points guard counts the lists that give
+  points only. All 283 centres read were placed (275 by their postcode, 8 by their town).
+
 #### Each language's own slugs (#262, amends #154 and #247)
 
 Switzerland and Belgium opened with one listing slug per kind in every language: the German one

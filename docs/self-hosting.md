@@ -543,6 +543,11 @@ apercura-compose run --rm --entrypoint "apercura etl:be" etl
 apercura-compose run --rm --entrypoint "apercura etl:place-names" etl --country be
 ```
 
+The same import reads INAMI/RIZIV's list of the maisons médicales paid by the forfait
+(the community health centres of the three regions; INAMI's information is "libres de
+droit … moyennant mention de la source"), each at its municipality's centre, since the
+list gives no point.
+
 The places are GeoNames' 10 provinces, the Brussels-Capital Region and the 565
 municipalities of 2025 with their postcodes (CC BY 4.0; the first `etl:be` imports
 them too). The scheduler reruns the import on the first Sunday of the month at

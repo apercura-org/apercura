@@ -13,6 +13,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { writeFixtures } from "../fixtures/generate";
 import {
 	flemishCollection,
+	INAMI_ALL,
+	inamiWorkbook,
 	NEVER_READ,
 	walloonCsv,
 	walloonRecords,
@@ -118,8 +120,13 @@ describe.skipIf(!url)("etl:be on synthetic fixtures, next to France", () => {
 			FROM directory.places WHERE country = 'BE'
 		`;
 		expect(places).toEqual({ departments: 11, communes: 20 });
-		// 174 places: a home's site at the home's own address is the home's page (merged).
-		expect((await snapshot())?.people).toBe(174);
+		// 330 places: a home's site at the home's own address is the home's page (merged); 156 of
+		// INAMI's centres have a page of their own.
+		expect((await snapshot())?.people).toBe(330);
+		expect(outcome.stats.batch).toMatchObject({
+			matching: { centres: 159, own: 156, matched: 1, ambiguous: 2 },
+			placement: { withoutPoint: 159, unplaced: 1 },
+		});
 
 		expect(await place("99910")).toMatchObject({
 			slug: "wzc-voorbeeldhof-v99910",
@@ -147,6 +154,73 @@ describe.skipIf(!url)("etl:be on synthetic fixtures, next to France", () => {
 			WHERE country = 'BE' AND (last_name LIKE '%(RS)%' OR last_name LIKE '%(CJ)%')
 		`;
 		expect(others).toBe(0);
+	});
+
+	it("gives INAMI's centres a page each at their municipality's centre, and credits it on the place a centre is", async () => {
+		expect(await place("89900101")).toMatchObject({
+			slug: "maison-medicale-exemple-du-midi-r89900101",
+			listing_slug: "wijkgezondheidscentra",
+			place_code: "21004",
+			precision: "city",
+			commune_label: "Bruxelles / Brussel",
+			address_line: "Rue de l'Exemple 12 / 3",
+		});
+		const [indexable] = await sql<{ n: number }[]>`
+			SELECT count(*)::integer AS n FROM directory.practitioners
+			WHERE country = 'BE' AND id_scheme = 'BE-RIZIV' AND indexable
+		`;
+		expect(indexable?.n).toBe(156);
+		// The centre that is a Flemish home nursing service, the two that are both one care home,
+		// the one named after a doctor and the nursing-only one: no page.
+		for (const nationalId of ["89900909", "89901010", "89901111", "89900808", "89900707"]) {
+			expect(await place(nationalId)).toBeUndefined();
+		}
+		const credits = await sql<{ source: string; site: string }[]>`
+			SELECT a.source, s.source AS site FROM directory.activities a
+			JOIN directory.practitioners p ON p.id = a.practitioner_id
+			JOIN directory.sites s ON s.id = a.site_id
+			WHERE p.country = 'BE' AND p.national_id = '99906' AND a.removed_at IS NULL
+			ORDER BY a.source
+		`;
+		expect(credits).toEqual([
+			{ source: "be-inami-mm", site: "be-vazg-zorg" },
+			{ source: "be-vazg-zorg", site: "be-vazg-zorg" },
+		]);
+		expect((await place("99906"))?.listing_slug).toBe("thuisverpleging");
+	});
+
+	it("redirects a centre's page to the place it turns out to be, and drops the credit when it no longer is", async () => {
+		const dir = beDir();
+		const renamed = INAMI_ALL.map((row) =>
+			row[0] === "89900909"
+				? ([
+						row[0],
+						row[1],
+						"Wijkgezondheidscentrum Voorbeeldzorg",
+						row[3],
+						row[4],
+						row[5],
+					] as const)
+				: row,
+		);
+		writeFileSync(join(dir, "inami-maisons-medicales.xlsx"), inamiWorkbook(renamed));
+		expect((await runBelgium(dir, { force: true })).status).toBe("succeeded");
+		expect((await place("89900909"))?.status).toBe("active");
+		const [credit] = await sql<{ n: number }[]>`
+			SELECT count(*)::integer AS n FROM directory.activities a
+			JOIN directory.practitioners p ON p.id = a.practitioner_id
+			WHERE p.national_id = '99906' AND a.source = 'be-inami-mm' AND a.removed_at IS NULL
+		`;
+		expect(credit?.n).toBe(0);
+
+		const merged = await runBelgium(base, { force: true });
+		expect(merged.status).toBe("succeeded");
+		const [pointer] = await sql<{ status: string; into: string | null }[]>`
+			SELECT p.status, t.national_id AS into FROM directory.practitioners p
+			LEFT JOIN directory.practitioners t ON t.id = p.merged_into_id
+			WHERE p.country = 'BE' AND p.id_scheme = 'BE-RIZIV' AND p.national_id = '89900909'
+		`;
+		expect(pointer).toEqual({ status: "removed", into: "99906" });
 	});
 
 	it("never stores a director's, a representative's or an organising body's name or e-mail", async () => {

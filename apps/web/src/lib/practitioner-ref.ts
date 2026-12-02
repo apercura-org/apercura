@@ -262,9 +262,10 @@ const BE_PATH = /^be(?:-[a-z]{2})?$/;
 
 /**
  * A Belgian place of care from the end of a page address or slug, or from its key (`v99910`,
- * `v99901s0c3a30`, `w162063901`), or from the number its page prints: a Flemish facility's CoBRHA
- * number as CoBRHA writes it (`vazg99910`, the caller drops spaces and case) or a Walloon care
- * home's SPW number (nine digits, `mr/162063901` as the list writes it).
+ * `v99901s0c3a30`, `w162063901`, `r89900101`), or from the number its page prints: a Flemish
+ * facility's CoBRHA number as CoBRHA writes it (`vazg99910`, the caller drops spaces and case), a
+ * Walloon care home's SPW number (nine digits, `mr/162063901` as the list writes it) or a
+ * community health centre's INAMI number (eight digits, `89900101`, `inami89900101`).
  */
 function beRef(segment: string): PractitionerRef | null {
 	const parsed = parseBeFacilitySegment(segment);
@@ -273,6 +274,8 @@ function beRef(segment: string): PractitionerRef | null {
 	if (cobrha) return { country: "BE", idScheme: "BE-VAZG", nationalId: cobrha };
 	const spw = /^(?:mr\/)?(\d{9})$/.exec(segment)?.[1];
 	if (spw) return { country: "BE", idScheme: "BE-AVIQ", nationalId: spw };
+	const riziv = /^(?:inami|riziv)?(\d{8})$/.exec(segment)?.[1];
+	if (riziv) return { country: "BE", idScheme: "BE-RIZIV", nationalId: riziv };
 	return null;
 }
 

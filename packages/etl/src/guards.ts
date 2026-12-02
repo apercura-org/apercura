@@ -2323,20 +2323,25 @@ export function checkNlPlaces(placement: {
 /**
  * Limits of the Belgian lists. Floors catch an empty or broken file on a first run (Flanders' list
  * of November 2026: 5,516 features, 1,166 sites of the kinds read; Wallonia's: 857 records, 583
- * care homes); afterwards the change since the last successful run that read the list blocks a
- * truncated one (approvable). Both are monthly and move little: 10% in rows, 30% in bytes.
+ * care homes; INAMI's maisons médicales of 2 September 2026: 286 centres, 283 read); afterwards
+ * the change since the last successful run that read the list blocks a truncated one
+ * (approvable). All move little from one month to the next: 10% in rows, 30% in bytes.
  */
 export const BE_LIMITS = {
 	quarantineRatio: 0.02,
 	floors: {
 		vlaanderen: { minLines: 200, minRows: 100, rowsDelta: 0.1, sizeDelta: 0.3 },
 		wallonie: { minLines: 100, minRows: 50, rowsDelta: 0.1, sizeDelta: 0.3 },
+		inami: { minLines: 150, minRows: 150, rowsDelta: 0.1, sizeDelta: 0.3 },
 	} as Readonly<
 		Record<string, { minLines: number; minRows: number; rowsDelta: number; sizeDelta: number }>
 	>,
 	/** Sites placed in their municipality (else left out). */
 	minPlacedRatio: 0.98,
-	/** Sites at the point their list gives (else at their municipality's centre). */
+	/**
+	 * Sites at the point their list gives (else at their municipality's centre), among the lists
+	 * that give points: INAMI's gives none.
+	 */
 	minLocatedRatio: 0.9,
 } as const;
 
@@ -2399,19 +2404,22 @@ export function checkBeSource(
 }
 
 /**
- * After placing: nearly every site must be placed in its municipality, and most at the point their
- * list gives, or the places or the lists are not the expected ones (a places import missing, a
- * list that lost its points).
+ * After placing: nearly every site must be placed in its municipality, and most of those whose list
+ * gives points at the point it gives, or the places or the lists are not the expected ones (a
+ * places import missing, a list that lost its points). The sites of a list without points (INAMI's,
+ * `withoutPoint`) count as placed, never as unlocated.
  */
 export function checkBePlaces(placement: {
 	atPoint: number;
 	centre: number;
+	withoutPoint?: number;
 	unplaced: number;
 }): GuardCheck[] {
-	const placed = placement.atPoint + placement.centre;
+	const pointed = placement.atPoint + placement.centre;
+	const placed = pointed + (placement.withoutPoint ?? 0);
 	const all = placed + placement.unplaced;
 	const ratio = all === 0 ? 1 : placed / all;
-	const located = placed === 0 ? 1 : placement.atPoint / placed;
+	const located = pointed === 0 ? 1 : placement.atPoint / pointed;
 	return [
 		{
 			name: "be.places",
@@ -2423,7 +2431,7 @@ export function checkBePlaces(placement: {
 			name: "be.points",
 			ok: located >= BE_LIMITS.minLocatedRatio,
 			approvable: true,
-			detail: `${placement.atPoint} of ${placed} places of care at their list's point (${percent(located)})`,
+			detail: `${placement.atPoint} of ${pointed} places of care at their list's point (${percent(located)})`,
 		},
 	];
 }

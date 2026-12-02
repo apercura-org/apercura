@@ -3,6 +3,7 @@ import { allAtListingSlugs } from "./at";
 import {
 	allBeListingSlugs,
 	BE_CARE_HOME,
+	BE_COMMUNITY_HEALTH_CENTRE,
 	BE_DEFAULT_PROFESSIONS,
 	BE_HOME_NURSING,
 	BE_HOSPITAL,
@@ -45,6 +46,7 @@ describe("the Belgian taxonomy", () => {
 		expect(beListingSlugFor(BE_PSYCHIATRIC_CARE_HOME)).toBe("psychiatrische-verzorgingstehuizen");
 		expect(beListingSlugFor(BE_MENTAL_HEALTH_CENTRE)).toBe("geestelijke-gezondheidszorg");
 		expect(beListingSlugFor(BE_HOME_NURSING)).toBe("thuisverpleging");
+		expect(beListingSlugFor(BE_COMMUNITY_HEALTH_CENTRE)).toBe("wijkgezondheidscentra");
 		expect(beListingSlugFor("XX")).toBeNull();
 		expect([...BE_DEFAULT_PROFESSIONS].sort()).toEqual(Object.keys(BE_PROFESSIONS).sort());
 	});
@@ -87,5 +89,11 @@ describe("the Belgian taxonomy", () => {
 		expect(equivalentListing("ziekenhuis", "NL", "BE")).toBe("ziekenhuizen");
 		expect(equivalentListing("pflegeheim", "CH", "BE")).toBe("woonzorgcentra");
 		expect(equivalentListing("woonzorgcentra", "BE", "IE")).toBe("nursing-homes");
+	});
+
+	it("leads a search for a health centre from another market to Belgium's community health centres", () => {
+		expect(equivalentListing("centros-de-salud", "ES", "BE")).toBe("wijkgezondheidscentra");
+		expect(equivalentListing("vardcentraler", "SE", "BE")).toBe("wijkgezondheidscentra");
+		expect(equivalentListing("wijkgezondheidscentra", "BE", "FI")).toBe("terveysasemat");
 	});
 });

@@ -36,6 +36,7 @@ describe("Belgium's pages", () => {
 			expect(isMarketListingSlug(locale, "woonzorgcentra")).toBe(true);
 			expect(isMarketListingSlug(locale, "ziekenhuizen")).toBe(true);
 			expect(isMarketListingSlug(locale, "thuisverpleging")).toBe(true);
+			expect(isMarketListingSlug(locale, "wijkgezondheidscentra")).toBe(true);
 			// The Netherlands' singular slugs name the Dutch market only.
 			expect(isMarketListingSlug(locale, "ziekenhuis")).toBe(false);
 			expect(isMarketListingSlug(locale, "zorglocatie")).toBe(false);
@@ -44,6 +45,7 @@ describe("Belgium's pages", () => {
 		}
 		expect(isMarketListingSlug("nl-NL", "ziekenhuizen")).toBe(false);
 		expect(professionSlugOf("BE_CARE_HOME")).toBe("woonzorgcentra");
+		expect(professionSlugOf("BE_COMMUNITY_HEALTH_CENTRE")).toBe("wijkgezondheidscentra");
 		expect(marketAdapter("fr-BE").code).toBe("BE");
 	});
 
@@ -147,6 +149,27 @@ describe("Belgium's pages", () => {
 		expect(walloonInDutch[0]?.attribution).toContain("bewerkt door Apercura");
 		// The Flemish credit is the publisher's, word for word, in every language.
 		expect(belgianSourcesOf(["be-vazg-zorg"], "fr")[0]?.attribution).toBe("Bron: VAZG");
+		// INAMI's list, named in the page's language; on a place a centre is, next to its own list.
+		expect(belgianSourcesOf(["be-inami-mm"], "fr")[0]?.attribution).toBe(
+			"Source : INAMI, liste des maisons médicales (paiement forfaitaire)",
+		);
+		expect(belgianSourcesOf(["be-inami-mm"], "nl")[0]?.attribution).toBe(
+			"Bron: RIZIV, lijst van de medische huizen (forfaitaire betaling)",
+		);
+		const credited = openDataSourcesOf(
+			"BE",
+			[
+				{ source: "be-vazg-zorg", site: null },
+				{ source: "be-inami-mm", site: null },
+			],
+			null,
+			{ language: "nl" },
+		);
+		expect(credited.map((source) => source.attribution)).toEqual([
+			"Bron: VAZG",
+			"Bron: RIZIV, lijst van de medische huizen (forfaitaire betaling)",
+			"GeoNames, geonames.org (CC BY 4.0)",
+		]);
 		expect(openDataSourcesOf("BE", [])).toEqual([]);
 	});
 });
@@ -155,6 +178,7 @@ describe("a Belgian place of care's key", () => {
 	const flemish = { country: "BE", idScheme: "BE-VAZG", nationalId: "99910" };
 	const campus = { country: "BE", idScheme: "BE-VAZG", nationalId: "99901s0c3a30" };
 	const walloon = { country: "BE", idScheme: "BE-AVIQ", nationalId: "162063901" };
+	const centre = { country: "BE", idScheme: "BE-RIZIV", nationalId: "89900101" };
 
 	it("reads a Flemish site's or a Walloon care home's segment, in Belgium only", () => {
 		for (const locale of ["nl-BE", "fr-BE"] as const) {
@@ -169,6 +193,10 @@ describe("a Belgian place of care's key", () => {
 			expect(parsePractitionerKey(locale, "residence-exemple-w162063901")).toEqual({
 				...walloon,
 				namePart: "residence-exemple",
+			});
+			expect(parsePractitionerKey(locale, "maison-medicale-exemple-du-midi-r89900101")).toEqual({
+				...centre,
+				namePart: "maison-medicale-exemple-du-midi",
 			});
 			// Another market's key never reaches Belgium's pages.
 			expect(parsePractitionerKey(locale, "voorbeeldapotheek-a990000000001")).toBeNull();
@@ -198,6 +226,9 @@ describe("a Belgian place of care's key", () => {
 		expect(parsePractitionerRef("WVG_VAZG99910", "BE")).toEqual(flemish);
 		expect(parsePractitionerRef("162063901", "BE")).toEqual(walloon);
 		expect(parsePractitionerRef("MR/162063901", "BE")).toEqual(walloon);
+		expect(parsePractitionerRef("be:r89900101")).toEqual(centre);
+		expect(parsePractitionerRef("89900101", "BE")).toEqual(centre);
+		expect(parsePractitionerRef("INAMI89900101", "BE")).toEqual(centre);
 		expect(parsePractitionerRef("be:12")).toBeNull();
 		// Other markets' references still read on a Belgian page.
 		expect(parsePractitionerRef("19999990013", "BE")?.country).toBe("FR");
@@ -224,6 +255,14 @@ describe("Belgium's search words", () => {
 		expect(resolveListing("woonzorgcentrum", "BE")).toBe("woonzorgcentra");
 		expect(resolveListing("maison de repos", "BE")).toBe("woonzorgcentra");
 		expect(resolveListing("CGG", "BE")).toBe("geestelijke-gezondheidszorg");
+		expect(resolveListing("maison médicale", "BE")).toBe("wijkgezondheidscentra");
+		expect(resolveListing("wijkgezondheidscentrum", "BE")).toBe("wijkgezondheidscentra");
+		expect(translateSearchTerm("centro de salud", "ES", "BE")).toEqual({
+			kind: "listing",
+			slug: "wijkgezondheidscentra",
+		});
+		expect(listingLabel("wijkgezondheidscentra", "nl-BE")).toBe("Wijkgezondheidscentra");
+		expect(listingLabel("wijkgezondheidscentra", "fr-BE")).toBe("Maisons médicales");
 		expect(translateSearchTerm("ziekenhuis", "NL", "BE")).toEqual({
 			kind: "listing",
 			slug: "ziekenhuizen",

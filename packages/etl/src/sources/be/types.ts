@@ -1,11 +1,12 @@
 /**
  * The shape the Belgian sources are parsed into: one row per place of care (a site of Flanders'
- * recognised care facilities, a care home of Wallonia's establishments for older people), ready
- * to be placed (`./places.ts`) and merged (`../../merge-be.ts`).
+ * recognised care facilities, a care home of Wallonia's establishments for older people, a
+ * community health centre of INAMI's list of the maisons médicales), ready to be placed (`./places.ts`) and merged (`../../merge-be.ts`).
  */
 import type { BeIdScheme } from "@apercura/core";
 import {
 	BE_CARE_HOME,
+	BE_COMMUNITY_HEALTH_CENTRE,
 	BE_HOME_NURSING,
 	BE_HOSPITAL,
 	BE_MENTAL_HEALTH_CENTRE,
@@ -15,9 +16,11 @@ import {
 
 /**
  * The sources read, as named in `stats.sources` and the guards: Flanders' care facilities
- * (`vlaanderen`) and Wallonia's establishments for older people (`wallonie`).
+ * (`vlaanderen`), Wallonia's establishments for older people (`wallonie`) and INAMI's list of
+ * the maisons médicales paid by the forfait (`inami`), read after the regional lists, whose
+ * places it is matched against.
  */
-export const BE_SOURCE_IDS = ["vlaanderen", "wallonie"] as const;
+export const BE_SOURCE_IDS = ["vlaanderen", "wallonie", "inami"] as const;
 
 export type BeSourceId = (typeof BE_SOURCE_IDS)[number];
 
@@ -38,12 +41,21 @@ export const BE_SOURCES: Readonly<
 		],
 	},
 	wallonie: { siteSource: "be-aviq-aines", scheme: "BE-AVIQ", kinds: [BE_CARE_HOME] },
+	inami: {
+		siteSource: "be-inami-mm",
+		scheme: "BE-RIZIV",
+		kinds: [BE_COMMUNITY_HEALTH_CENTRE],
+	},
 };
+
+/** The lists that give no point: their places are at their municipality's centre, by design. */
+export const BE_SOURCES_WITHOUT_POINTS: ReadonlySet<BeSourceId> = new Set(["inami"]);
 
 /** File names in `--source-dir` (fixtures, offline runs) and the work directory. */
 export const BE_FILES: Readonly<Record<BeSourceId, string>> = {
 	vlaanderen: "vazg-zorgvoorzieningen.json",
 	wallonie: "spw-etab-aines.csv",
+	inami: "inami-maisons-medicales.xlsx",
 };
 
 export type BeFacility = {
@@ -62,6 +74,11 @@ export type BeFacility = {
 	postcode: string;
 	/** The municipality's NIS code the list gives, when it gives one (Wallonia's). */
 	municipalityCode: string | null;
+	/**
+	 * The town the list writes after the postcode, when it gives one (INAMI's: `Couillet`,
+	 * `BRUXELLES`): it tells apart the municipalities that share a postcode.
+	 */
+	town?: string | null;
 	/** The point the list gives (WGS84), when it gives one inside Belgium. */
 	longitude: number | null;
 	latitude: number | null;

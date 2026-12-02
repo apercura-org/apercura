@@ -1678,15 +1678,20 @@ export function parseNlFacilitySegment(segment: string): NlFacilitySegment | nul
  *   each one by that number, `s` and six hexadecimal digits the import derives from the site's
  *   kind and address (`10265s3fa9c0`): a moved site gets a new page;
  * - a care home of Wallonia's establishments for older people (AViQ), keyed by the digits of its
- *   number at the Public Service of Wallonia (`MR/193088113` → `193088113`).
+ *   number at the Public Service of Wallonia (`MR/193088113` → `193088113`);
+ * - a community health centre of INAMI/RIZIV's list of the maisons médicales paid by the forfait,
+ *   keyed by its INAMI number, an institution's eight digits (`82654490`; the three the list
+ *   writes after it say which care the forfait covers, which may change, and are left out).
  * A page URL ends with the key after a letter naming its list (`campus-elim-v10265s3fa9c0`,
- * `residence-des-saules-w193088113`), so the two never meet.
+ * `residence-des-saules-w193088113`, `maison-medicale-du-midi-r82653106`), so they never meet.
  */
 export const BE_ID_SCHEMES = {
 	/** A Flemish care facility's site: its CoBRHA number, and a site key where it has several. */
 	"BE-VAZG": { prefix: "v", pattern: /^[1-9]\d{3,6}(?:s[0-9a-f]{6})?$/ },
 	/** A Walloon care home: the digits of its number at the Public Service of Wallonia. */
 	"BE-AVIQ": { prefix: "w", pattern: /^\d{9}$/ },
+	/** A community health centre paid by the forfait: its INAMI number, eight digits. */
+	"BE-RIZIV": { prefix: "r", pattern: /^\d{8}$/ },
 } as const;
 
 export type BeIdScheme = keyof typeof BE_ID_SCHEMES;
@@ -1699,7 +1704,10 @@ export function isValidBeSourceId(scheme: string, value: string): boolean {
 	return entry ? entry.pattern.test(value) : false;
 }
 
-/** The key of a Belgian page as its URL ends (`v10265`, `v10265s3fa9c0`, `w193088113`). */
+/**
+ * The key of a Belgian page as its URL ends (`v10265`, `v10265s3fa9c0`, `w193088113`,
+ * `r82653106`).
+ */
 export function beUrlKey(scheme: BeIdScheme, nationalId: string): string {
 	return `${BE_ID_SCHEMES[scheme].prefix}${nationalId}`;
 }
@@ -1751,7 +1759,7 @@ export function parseBeFacilitySegment(segment: string): BeFacilitySegment | nul
 /**
  * The number a Belgian page prints: a Flemish site's facility as CoBRHA writes it (`VAZG10265`,
  * its site key left out), a Walloon care home's as the Public Service of Wallonia does
- * (`193088113`).
+ * (`193088113`), a community health centre's INAMI number as INAMI's list does (`82653106`).
  */
 export function beDisplayId(scheme: BeIdScheme, nationalId: string): string {
 	if (scheme === "BE-VAZG") return `VAZG${nationalId.replace(/s[0-9a-f]{6}$/, "")}`;

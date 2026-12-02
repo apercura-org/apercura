@@ -379,8 +379,33 @@ export type BePlacementIndex = {
 	municipalities: Map<string, BeLocatorMunicipality>;
 	/** The municipalities of each postcode. */
 	byPostcode: Map<string, Set<string>>;
+	/**
+	 * The municipality each town name means under a postcode: the postcode's localities and the
+	 * names of its municipalities (both of a bilingual one), plain (`placeName`).
+	 */
+	townsByPostcode: Map<string, Map<string, string>>;
 	localities: readonly BeLocatorLocality[];
 };
+
+/**
+ * The names a list's town may be read as, plain, the whole first: `SAMBREVILLE (Tamines)` is
+ * Sambreville or Tamines, `LEDEBERG - GENT` Ledeberg or Gent.
+ */
+export function townNames(town: string): string[] {
+	const parts = [town, town.replace(/\(.*?\)/g, " "), ...(town.match(/\(([^)]*)\)/g) ?? [])];
+	parts.push(...town.split(/\s+-\s+|\s*\/\s*/));
+	return [...new Set(parts.map(placeName).filter(Boolean))];
+}
+
+/** A town's name compared with another: lower case, without accents or punctuation. */
+export function placeName(value: string): string {
+	return value
+		.normalize("NFKD")
+		.replace(/\p{M}/gu, "")
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, " ")
+		.trim();
+}
 
 export function buildBePlacementIndex(locator: BeLocator): BePlacementIndex {
 	const byPostcode = new Map<string, Set<string>>();
@@ -390,11 +415,26 @@ export function buildBePlacementIndex(locator: BeLocator): BePlacementIndex {
 		set.add(locality.municipality);
 		byPostcode.set(locality.postcode, set);
 	}
-	return {
-		municipalities: new Map(locator.municipalities.map((unit) => [unit.code, unit])),
-		byPostcode,
-		localities: locator.localities,
+	const municipalities = new Map(locator.municipalities.map((unit) => [unit.code, unit]));
+	const townsByPostcode = new Map<string, Map<string, string>>();
+	const name = (postcode: string, town: string, code: string) => {
+		const towns = townsByPostcode.get(postcode) ?? new Map<string, string>();
+		const key = placeName(town);
+		// A name two municipalities of the postcode share tells neither.
+		if (key) towns.set(key, towns.has(key) && towns.get(key) !== code ? "" : code);
+		townsByPostcode.set(postcode, towns);
 	};
+	for (const locality of locator.localities) {
+		if (locality.postcode) name(locality.postcode, locality.name, locality.municipality);
+	}
+	for (const [postcode, codes] of byPostcode) {
+		for (const code of codes) {
+			for (const part of (municipalities.get(code)?.name ?? "").split(" / ")) {
+				name(postcode, part, code);
+			}
+		}
+	}
+	return { municipalities, byPostcode, townsByPostcode, localities: locator.localities };
 }
 
 export type BePlacement = {
@@ -402,23 +442,26 @@ export type BePlacement = {
 	code: string;
 	/**
 	 * How it was told: the NIS code the list gives, the postcode's only municipality, the
-	 * postcode's municipality whose locality is nearest to the site's point, or the nearest
-	 * locality's when the postcode is unknown.
+	 * postcode's municipality whose locality is nearest to the site's point, the postcode's
+	 * municipality the list's town names (`town`), or the nearest locality's when the postcode is
+	 * unknown.
 	 */
-	placedBy: "code" | "postcode" | "point";
+	placedBy: "code" | "postcode" | "town" | "point";
 };
 
 /**
  * Places a site in its municipality: the one whose NIS code the list gives, when it is current
  * (Wallonia's lists predate the 2025 mergers); else its postcode's, when the postcode has one;
  * else, among its postcode's municipalities, the one whose locality is nearest to the site's
- * point; else, the postcode unknown, the municipality of the locality nearest to the point within
- * about 15 km. Null when none of these tells it.
+ * point, or, the list giving no point, the one its town names (INAMI's `Couillet`, `Bruxelles`);
+ * else, the postcode unknown, the municipality of the locality nearest to the point within about
+ * 15 km. Null when none of these tells it.
  */
 export function placeBeFacility(
 	site: {
 		municipalityCode: string | null;
 		postcode: string;
+		town?: string | null;
 		longitude: number | null;
 		latitude: number | null;
 	},
@@ -433,8 +476,16 @@ export function placeBeFacility(
 		if (only) return { code: only, placedBy: "postcode" };
 	}
 	if (site.longitude === null || site.latitude === null) {
-		// Several municipalities share the postcode and no point tells them apart: the first by
-		// code, a choice that stays the same from one run to the next.
+		// Several municipalities share the postcode: the one the list's town names.
+		const towns = index.townsByPostcode.get(site.postcode);
+		const named = site.town
+			? townNames(site.town)
+					.map((name) => towns?.get(name))
+					.find((code) => code && candidates?.has(code))
+			: undefined;
+		if (named) return { code: named, placedBy: "town" };
+		// No point and no town tells them apart: the first by code, a choice that stays the same
+		// from one run to the next.
 		const first = candidates ? [...candidates][0] : undefined;
 		return first ? { code: first, placedBy: "postcode" } : null;
 	}

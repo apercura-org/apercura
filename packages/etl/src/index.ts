@@ -125,8 +125,11 @@ Commands:
                 services (Departement Zorg, Modellicentie voor gratis hergebruik, "Bron:
                 VAZG") and Wallonia's care homes (AViQ via the Public Service of Wallonia,
                 CC BY 4.0; a home's site at its own address merged into its page; directors'
-                and representatives' names never read), at the lists' points, placed in
-                GeoNames' municipalities, rebuild read models.
+                and representatives' names never read), at the lists' points, and the
+                community health centres paid by the forfait (INAMI/RIZIV's list of the
+                maisons médicales, free re-use with the source named; a centre a regional
+                list already gives keeps that page), at their municipality's centre, placed
+                in GeoNames' municipalities, rebuild read models.
   etl:dk        Import Danish pharmacies and their branches from the Medicines Agency's
                 list of the units that dispense prescriptions (Lægemiddelstyrelsen, "Kilde:
                 Lægemiddelstyrelsen"; online-only pharmacies left out), placed by their
@@ -366,11 +369,12 @@ Flags (etl:nl):
                           cbs-gebieden.json and pdok-gemeenten.json.
 
 Flags (etl:be):
-  --sources <ids>         Lists to import: vlaanderen, wallonie (default ETL_BE_SOURCES, else
-                          both).
+  --sources <ids>         Lists to import: vlaanderen, wallonie, inami (default ETL_BE_SOURCES,
+                          else all three).
                           As for etl:at. A list that cannot be read or fails its checks is left
                           out and keeps its rows (exit code 3). --source-dir reads
-                          vazg-zorgvoorzieningen.json, spw-etab-aines.csv and, when
+                          vazg-zorgvoorzieningen.json, spw-etab-aines.csv,
+                          inami-maisons-medicales.xlsx and, when
                           Belgium has no places yet, be-geonames.txt, be-postcodes.txt and
                           be-places-state.json.
 
@@ -443,8 +447,8 @@ Environment:
   ETL_HR_SOURCES, ETL_HR_PAGE_URL, ETL_HR_GEONAMES_URL, ETL_HR_POSTCODES_URL, ETL_HR_SOURCE_DIR,
   ETL_NL_SOURCES, ETL_NL_APOTHEKEN_URL, ETL_NL_APOTHEKEN_PAGE_URL, ETL_NL_ZIEKENHUIZEN_URL,
   ETL_NL_PDOK_URL, ETL_NL_PLACES_TABLE, ETL_NL_SOURCE_DIR,
-  ETL_BE_SOURCES, ETL_BE_VLAANDEREN_URL, ETL_BE_WALLONIE_URL, ETL_BE_GEONAMES_URL,
-  ETL_BE_POSTCODES_URL, ETL_BE_SOURCE_DIR,
+  ETL_BE_SOURCES, ETL_BE_VLAANDEREN_URL, ETL_BE_WALLONIE_URL, ETL_BE_INAMI_URL,
+  ETL_BE_GEONAMES_URL, ETL_BE_POSTCODES_URL, ETL_BE_SOURCE_DIR,
   ETL_DK_PAGE_URL, ETL_DK_LIST_URL, ETL_DK_GEONAMES_URL, ETL_DK_POSTCODES_URL,
   ETL_DK_SOURCE_DIR,
   ETL_IS_PHARMACIES_URL, ETL_IS_MEDICAL_CENTRES_URL, ETL_IS_GEONAMES_URL,

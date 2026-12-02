@@ -2,19 +2,22 @@
  * `etl:be`: monthly import of Belgium's places of care into the shared directory,
  * `country = 'BE'`, from the open lists of two of its regions: Flanders' care facilities
  * recognised by the Department of Care (Digitaal Vlaanderen's OGC API, Modellicentie voor gratis
- * hergebruik, "Bron: VAZG") and Wallonia's establishments for older people (AViQ, republished by
- * ODWB, CC BY 4.0).
+ * hergebruik, "Bron: VAZG") and Wallonia's establishments for older people (AViQ, the Public
+ * Service of Wallonia's download, CC BY 4.0), and from INAMI/RIZIV's national list of the
+ * maisons médicales paid by the forfait (a workbook on INAMI's site, "libres de droit …
+ * moyennant mention de la source"), whose centres are matched against the regional lists' places
+ * (`sources/be/match.ts`).
  *
- * download each list (checksummed, retried) -> an unchanged pair of files ends the run (exit 0, a
- * cheap no-op) -> guards per list (quarantine, record and row floors, changes since the last
+ * download each list (checksummed, retried) -> unchanged files end the run (exit 0, a cheap
+ * no-op) -> guards per list (quarantine, record and row floors, changes since the last
  * success) -> places (once: GeoNames' provinces, municipalities, localities and postcodes) ->
  * placing (each site in its municipality, at the point its list gives) -> one merge transaction
  * (sites, places of care, activities, absences, suppressions, derived fields, read models, ANALYZE
  * points as in #90) -> circuit breakers on Belgium's own pages -> COMMIT -> drain the outbox.
  *
  * A list that cannot be downloaded or read is left out of the run and keeps its rows: the run
- * imports the other, says so in `stats.sourceErrors`, and the command exits with code 3, as in the
- * other markets. The Walloon list's names of directors and representatives are never read
+ * imports the others, says so in `stats.sourceErrors`, and the command exits with code 3, as in
+ * the other markets. The Walloon list's names of directors and representatives are never read
  * (`sources/be/wallonia.ts`).
  */
 import { mkdtemp, readFile, rm } from "node:fs/promises";
@@ -58,6 +61,8 @@ import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
 import { parseFlanders } from "./sources/be/flanders";
+import { parseInami } from "./sources/be/inami";
+import type { BeKnownPlace } from "./sources/be/match";
 import {
 	buildBePlacementIndex,
 	fetchBePlaceSources,
@@ -65,7 +70,13 @@ import {
 	loadBeLocator,
 	readBePlaceSources,
 } from "./sources/be/places";
-import { BE_FILES, BE_SOURCES, type BeSourceId, type ParseResult } from "./sources/be/types";
+import {
+	BE_FILES,
+	BE_SOURCE_IDS,
+	BE_SOURCES,
+	type BeSourceId,
+	type ParseResult,
+} from "./sources/be/types";
 import { parseWallonia } from "./sources/be/wallonia";
 import { SuppressedLines, type SuppressedLinesSummary } from "./suppressions";
 
@@ -91,8 +102,15 @@ type PreviousBeRun = {
 	files: Record<string, { sha256: string; bytes: number }> | null;
 };
 
-function parse(source: BeSourceId, data: Buffer): ParseResult {
+async function parse(source: BeSourceId, data: Buffer): Promise<ParseResult> {
+	if (source === "inami") return parseInami(data);
 	return source === "vlaanderen" ? parseFlanders(data) : parseWallonia(data);
+}
+
+/** The address each list is downloaded from. */
+function urlOf(source: BeSourceId, options: BeOptions): string {
+	if (source === "inami") return options.inamiUrl;
+	return source === "vlaanderen" ? options.vlaanderenUrl : options.wallonieUrl;
 }
 
 export async function runBe(options: BeOptions, log: Logger = console.log): Promise<BeRunOutcome> {
@@ -127,7 +145,7 @@ async function runLocked(
 	if (!run) throw new Error("Could not create the etl_runs row");
 	const runId = run.id;
 	log(
-		`Run ${runId}: Belgium, Flanders' care facilities and Wallonia's care homes (${options.sources.join(", ")})${options.dryRun ? " (dry run)" : ""}`,
+		`Run ${runId}: Belgium, Flanders' care facilities, Wallonia's care homes and INAMI's maisons médicales (${options.sources.join(", ")})${options.dryRun ? " (dry run)" : ""}`,
 	);
 
 	const timer = new StepTimer(log);
@@ -182,7 +200,7 @@ async function runLocked(
 						? await inspectLocalFile(key, join(options.sourceDir, BE_FILES[key]), false)
 						: await downloadFile({
 								key,
-								url: key === "vlaanderen" ? options.vlaanderenUrl : options.wallonieUrl,
+								url: urlOf(key, options),
 								path: join(workDir ?? tmpdir(), BE_FILES[key]),
 								text: false,
 							});
@@ -253,7 +271,7 @@ async function runLocked(
 				if (!file) continue;
 				let result: ParseResult;
 				try {
-					result = parse(source, await readFile(file.path));
+					result = await parse(source, await readFile(file.path));
 				} catch (error) {
 					sourceErrors[source] = `parse: ${error instanceof Error ? error.message : String(error)}`;
 					log(`${source}: left out of this run (${sourceErrors[source]})`);
@@ -332,16 +350,30 @@ async function runLocked(
 		const index = buildBePlacementIndex(locator);
 		const loaded = results.map((result) => result.source);
 		const siteSources = loaded.map((source) => BE_SOURCES[source].siteSource);
-		const batch = buildBeBatch(results, index);
+		// INAMI's centres are matched against the regional lists' places: those of a list left out
+		// of the run are read from the directory.
+		const known = loaded.includes("inami")
+			? await knownPlaces(
+					sql,
+					BE_SOURCE_IDS.filter((source) => source !== "inami" && !loaded.includes(source)),
+				)
+			: [];
+		const batch = buildBeBatch(results, index, known);
 		stats.batch = {
 			facilities: batch.people.length,
 			sites: batch.sites.length,
 			placement: batch.placement,
 			bySource: batch.bySource,
+			matching: batch.matching,
 		};
 		log(
-			`placed: ${batch.placement.byCode} by their NIS code, ${batch.placement.byPostcode} by their postcode, ${batch.placement.byPoint} by their point, ${batch.placement.unplaced} left out; ${batch.placement.atPoint} at their list's point, ${batch.placement.centre} at their municipality's centre`,
+			`placed: ${batch.placement.byCode} by their NIS code, ${batch.placement.byPostcode} by their postcode, ${batch.placement.byTown} by their town, ${batch.placement.byPoint} by their point, ${batch.placement.unplaced} left out; ${batch.placement.atPoint} at their list's point, ${batch.placement.centre} at their municipality's centre, ${batch.placement.withoutPoint} from a list without points at their municipality's centre`,
 		);
+		if (loaded.includes("inami")) {
+			log(
+				`INAMI's centres: ${batch.matching.centres} placed, ${batch.matching.own} with a page of their own, ${batch.matching.matched} a regional list's place, ${batch.matching.ambiguous} ambiguous and left out`,
+			);
+		}
 
 		// 5. Merge, in one transaction.
 		const ctx = {
@@ -445,6 +477,37 @@ async function runLocked(
 		await finish("failed", message).catch(() => {});
 		throw error;
 	}
+}
+
+/**
+ * The active places of the given regional lists, as INAMI's centres are matched against them: a
+ * list left out of the run keeps its places, which a centre must not duplicate.
+ */
+async function knownPlaces(sql: Sql, sources: readonly BeSourceId[]): Promise<BeKnownPlace[]> {
+	if (sources.length === 0) return [];
+	const schemes = sources.map((source) => BE_SOURCES[source].scheme);
+	const siteSources = sources.map((source) => BE_SOURCES[source].siteSource);
+	const rows = await sql<
+		{
+			idScheme: BeKnownPlace["idScheme"];
+			nationalId: string;
+			name: string;
+			street: string;
+			postcode: string;
+			siteSource: string;
+			siteKey: string;
+		}[]
+	>`
+		SELECT p.id_scheme AS "idScheme", p.national_id AS "nationalId", p.last_name AS name,
+			s.address_line AS street, s.postcode, s.source AS "siteSource", s.source_key AS "siteKey"
+		FROM directory.practitioners p
+		JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+		JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+			AND s.source = ANY (${siteSources}::text[])
+		WHERE p.country = 'BE' AND p.status = 'active' AND p.id_scheme = ANY (${schemes}::text[])
+			AND s.address_line IS NOT NULL AND s.postcode IS NOT NULL
+	`;
+	return rows;
 }
 
 /**

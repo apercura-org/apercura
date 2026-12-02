@@ -61,6 +61,7 @@ export const CARE_KINDS = {
 		SE: "vardcentraler",
 		HR: "obiteljska-medicina",
 		SK: "vseobecni-lekari-pre-dospelych",
+		BE: "wijkgezondheidscentra",
 	},
 	dentistry: {
 		FR: "chirurgien-dentiste",

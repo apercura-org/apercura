@@ -295,6 +295,11 @@ export const FACILITY_KIND_WORDS: Readonly<Record<SearchAliasLanguage, readonly 
 		"psychiatrisch",
 		"cgg",
 		"thuisverpleging",
+		"wijkgezondheidscentrum",
+		"wgc",
+		"gezondheidscentrum",
+		"praktijk",
+		"groepspraktijk",
 	],
 	da: [
 		"apotek",
