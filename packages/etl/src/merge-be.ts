@@ -17,6 +17,7 @@
 import { BE_ID_SCHEMES, type BeIdScheme, beFacilitySlug } from "@apercura/core";
 import { beListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { analyzeTables, REMOVAL_TABLES } from "./merge";
 import { type BeKnownPlace, matchCentres } from "./sources/be/match";
 import { type BePlacementIndex, placeBeFacility } from "./sources/be/places";
 import {
@@ -532,7 +533,7 @@ export async function mergeBeActivities(tx: TransactionSql, sources: readonly Be
 		RETURNING act.id, (xmax = 0) AS inserted
 	`;
 	// The rows just written are invisible to autovacuum (#90).
-	await tx`ANALYZE directory.practitioners, directory.activities`;
+	await analyzeTables(tx, REMOVAL_TABLES);
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p

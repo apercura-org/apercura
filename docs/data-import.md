@@ -629,6 +629,21 @@ as `apercura_etl` (the `role` startup parameter in the URL,
 `?role=apercura_etl`, which postgres.js passes on), and so should a test of any
 import that writes a new column.
 
+`apercura_etl` has `MAINTAIN` on the staging tables and taxonomy mirrors only.
+The directory tables a run writes (practitioners, activities, sites, places,
+qualifications, read models, outbox) are analyzed inside the run's transaction
+(#90) through `directory.analyze_import_tables` (migration 0054,
+`SECURITY DEFINER`), which runs only `ANALYZE`, only on that list, and fails
+rather than skip a table. `MAINTAIN` on them would also allow `VACUUM FULL`,
+`CLUSTER`, `REINDEX` and `LOCK ... IN ACCESS EXCLUSIVE MODE` on the tables the
+site reads. A plain `ANALYZE` of a table the role may not maintain does not
+fail: PostgreSQL skips it with a warning ("permission denied to analyze …,
+skipping it"), which is how every production import ran without these
+statistics until #345. The import's pool now prints PostgreSQL warnings to
+stderr (`PostgreSQL warning: …`), and
+`packages/etl/test/import-role-analyze.test.ts` runs every analyze step as
+`apercura_etl` and fails on any warning.
+
 ## Scheduled task (Clever Cloud)
 
 The import runs inside the HDS perimeter, so database credentials never leave

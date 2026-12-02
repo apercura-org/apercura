@@ -106,10 +106,21 @@ export const READ_MODEL_TABLES = [
  * national scale (#90). ANALYZE inside the transaction samples the
  * transaction's own rows; its statistics become visible to other sessions at
  * COMMIT and are rolled back with the run.
+ *
+ * Through `directory.analyze_import_tables` (migration 0054), which runs as the tables' owner:
+ * production imports as `apercura_etl`, which may not ANALYZE these tables itself, and a plain
+ * ANALYZE then skips them with a mere warning (#345). The function fails instead, and only
+ * accepts the directory tables the import writes.
  */
 export async function analyzeTables(tx: TransactionSql, tables: readonly string[]) {
-	await tx.unsafe(`ANALYZE ${tables.join(", ")}`);
+	await tx`SELECT directory.analyze_import_tables(${[...tables]}::text[])`;
 }
+
+/**
+ * Tables a market's merge analyzes before it marks removed activities, so the
+ * removal's join sees the rows it has just upserted (#90).
+ */
+export const REMOVAL_TABLES = ["directory.practitioners", "directory.activities"] as const;
 
 /**
  * Rewrites the taxonomy mirror tables from `@apercura/core/taxonomy`, for every

@@ -16,6 +16,7 @@ import { MT_ID_SCHEMES, type MtIdScheme, mtFacilitySlug } from "@apercura/core";
 import { mtLocalityOfName } from "@apercura/core/country";
 import { mtListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { analyzeTables, REMOVAL_TABLES } from "./merge";
 import type { MtPlaceIndex, MtPointPlace } from "./sources/mt/places";
 import { MT_SOURCES, type MtSourceId, type ParseResult } from "./sources/mt/types";
 
@@ -369,7 +370,7 @@ export async function mergeMtActivities(tx: TransactionSql, sources: readonly Mt
 		RETURNING act.id, (xmax = 0) AS inserted
 	`;
 	// The rows just written are invisible to autovacuum (#90).
-	await tx`ANALYZE directory.practitioners, directory.activities`;
+	await analyzeTables(tx, REMOVAL_TABLES);
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p

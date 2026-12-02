@@ -8,9 +8,20 @@ export type TransactionSql = postgres.TransactionSql;
 export function connect(url: string): Sql {
 	return postgres(url, {
 		max: 4,
-		onnotice: () => {},
+		onnotice: logDatabaseWarning,
 		connection: { application_name: "apercura-etl" },
 	});
+}
+
+/**
+ * Prints PostgreSQL's warnings to stderr and drops its notices (`NOTICE: relation ... already
+ * exists, skipping` and the like). A warning is how PostgreSQL reports what it did not do without
+ * failing the statement: "permission denied to analyze ..., skipping it" went unseen in every
+ * production import until #345.
+ */
+export function logDatabaseWarning(notice: postgres.Notice): void {
+	if (notice.severity !== "WARNING") return;
+	console.error(`PostgreSQL warning: ${notice.message}${notice.code ? ` (${notice.code})` : ""}`);
 }
 
 /** Advisory lock key shared by every import run ("apercura-etl"), and tried by the app. */

@@ -13,6 +13,7 @@
 import { seFacilitySlug } from "@apercura/core";
 import { seListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { analyzeTables, REMOVAL_TABLES } from "./merge";
 import type { LocatedSeFacility } from "./sources/se/locate";
 import { SE_SOURCES, type SeSourceId } from "./sources/se/types";
 
@@ -344,7 +345,7 @@ export async function mergeSeActivities(tx: TransactionSql, sources: readonly Se
 		RETURNING act.id, (xmax = 0) AS inserted
 	`;
 	// The rows just written are invisible to autovacuum (#90).
-	await tx`ANALYZE directory.practitioners, directory.activities`;
+	await analyzeTables(tx, REMOVAL_TABLES);
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p
