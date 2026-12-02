@@ -173,14 +173,9 @@ function nameMatch(
  * The listings of pharmacies, ranked after the other establishments of a name ("Gemelli",
  * "San Martino": the hospital before the pharmacies named after it, that would fill the
  * suggestions), unless the text names a pharmacy: those then rank first by their words
- * (`nameMatch`). France's pharmacists are people, ranked as the others.
+ * (`nameMatch`). France's are its pharmacies of FINESS+ (#323), never its pharmacists.
  */
-const PHARMACY_LISTINGS: string[] = [
-	...Object.entries(CARE_KINDS.pharmacy)
-		.filter(([market]) => market !== "FR")
-		.map(([, slug]) => slug),
-	"parafarmacie",
-];
+const PHARMACY_LISTINGS: string[] = [...Object.values(CARE_KINDS.pharmacy), "parafarmacie"];
 
 /**
  * The search documents of one market, as the names' trigram indexes key them (0046): a lookup
@@ -493,6 +488,11 @@ export type EstablishmentSuggestion = {
 	name: string;
 	/** `hospital`, `health_center`… (`sites.kind`). */
 	kind: string;
+	/**
+	 * The listing of a French establishment's kind of FINESS+ (`pharmacie`, `ehpad`, #323), which
+	 * says what it is better than the kind of place; null for the other establishments.
+	 */
+	listingSlug: string | null;
 	placeName: string | null;
 };
 
@@ -527,10 +527,22 @@ export async function findEstablishments(input: {
 	const placeId = input.placeId ?? null;
 	const rows = await sql<EstablishmentResult[]>`
 		SELECT s.slug, coalesce(s.finess_name, s.name) AS name, s.kind,
+			own.listing_slug AS "listingSlug",
 			directory.address_town(s.country_code, s.commune_label, pl.name) AS "placeName",
-			coalesce(s.geo_address_line, s.address_line) AS "addressLine", s.postcode, s.phone
+			coalesce(s.geo_address_line, s.address_line) AS "addressLine", s.postcode,
+			coalesce(s.phone, own.phone) AS phone
 		FROM directory.sites s
 		JOIN directory.places pl ON pl.id = s.place_id
+		-- The establishment's own page of FINESS+ (#323): its kind, and its own number.
+		LEFT JOIN LATERAL (
+			SELECT p.listing_slug, coalesce(f.phone, a.ameli_phone) AS phone
+			FROM directory.practitioners p
+			JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+			JOIN directory.sites f ON f.id = a.site_id
+			WHERE p.country = 'FR' AND p.id_scheme = 'FR-FINESS' AND p.status = 'active'
+				AND p.national_id = s.finess_et
+			LIMIT 1
+		) own ON true
 		WHERE s.slug IS NOT NULL AND s.removed_at IS NULL AND pl.country = ${country}
 			AND ${name.where}
 			${
@@ -621,7 +633,13 @@ export async function suggestEstablishments(
 	country = "FR",
 ): Promise<EstablishmentSuggestion[]> {
 	const rows = await findEstablishments({ query, country, limit });
-	return rows.map(({ slug, name, kind, placeName }) => ({ slug, name, kind, placeName }));
+	return rows.map(({ slug, name, kind, listingSlug, placeName }) => ({
+		slug,
+		name,
+		kind,
+		listingSlug,
+		placeName,
+	}));
 }
 
 /** The listing slugs of `slugs` whose market-wide hub exists in a market (`listingHubExists`). */

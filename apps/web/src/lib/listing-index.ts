@@ -36,6 +36,7 @@ import {
 	careKindsOfListing,
 	equivalentListing,
 	FR_PROFESSIONS,
+	isFrEstablishmentListingSlug,
 	listingOfCareKind,
 	professionOfListingSlug,
 	SEARCH_ALIASES,
@@ -106,6 +107,8 @@ function inMarket(slug: string, locale: Locale): boolean {
 	if (marketOf(locale) === "DK") return DK_LISTINGS.has(slug);
 	if (marketOf(locale) === "SK") return SK_LISTINGS.has(slug);
 	if (marketOf(locale) === "IS") return IS_LISTINGS.has(slug);
+	// France: its professions imported, and its kinds of establishments of FINESS+ (#323).
+	if (isFrEstablishmentListingSlug(slug)) return true;
 	const profession = professionOfListingSlug(slug);
 	return Boolean(profession && FR_PROFESSIONS[profession]?.enabled);
 }

@@ -16,6 +16,12 @@
  * keyed by slug (professions, specialties) or by source code (roles, modes).
  * Any code missing from these tables is reported by the import.
  */
+import {
+	FR_ESTABLISHMENT_KINDS,
+	FR_ESTABLISHMENT_LISTING_SLUGS,
+	frEstablishmentProfessionOfListing,
+	isFrEstablishmentProfession,
+} from "./fr-establishments";
 import type {
 	ActivityClass,
 	PracticeKind,
@@ -538,6 +544,10 @@ export function listingSlugFor(
 	professionCode: string,
 	specialtyCode: string | null | undefined,
 ): string | null {
+	// An establishment's page (#323) is listed under its kind.
+	if (isFrEstablishmentProfession(professionCode)) {
+		return FR_ESTABLISHMENT_KINDS[professionCode].slug;
+	}
 	const profession = FR_PROFESSIONS[professionCode];
 	if (!profession) return null;
 	if (specialtyCode && !SPECIALTY_AGNOSTIC_PROFESSIONS.has(professionCode)) {
@@ -549,18 +559,27 @@ export function listingSlugFor(
 	return profession.slug;
 }
 
-/** Every slug that can appear as the first URL segment of a listing. */
+/**
+ * Every slug that can appear as the first URL segment of a listing: the professions', the
+ * specialties' and the establishments' kinds' (#323).
+ */
 export function allListingSlugs(): Set<string> {
 	const slugs = new Set<string>();
 	for (const profession of Object.values(FR_PROFESSIONS)) slugs.add(profession.slug);
 	for (const specialty of Object.values(FR_SPECIALTIES)) slugs.add(specialty.slug);
+	for (const slug of FR_ESTABLISHMENT_LISTING_SLUGS) slugs.add(slug);
 	return slugs;
 }
 
 const LISTING_SLUGS: ReadonlySet<string> = allListingSlugs();
 
-/** Profession code of a listing slug (`cardiologue` -> `10`), or undefined. */
+/**
+ * Profession code of a listing slug (`cardiologue` -> `10`, an establishments' kind `pharmacie`
+ * -> `FR_PHARMACY`), or undefined.
+ */
 export function professionOfListingSlug(slug: string): string | undefined {
+	const establishment = frEstablishmentProfessionOfListing(slug);
+	if (establishment) return establishment;
 	for (const [code, profession] of Object.entries(FR_PROFESSIONS)) {
 		if (profession.slug === slug) return code;
 	}

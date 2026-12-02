@@ -1,7 +1,7 @@
 {
 	"Metadata": {
 		"title": "Apercura",
-		"description": "Offenes Verzeichnis und kostenloses Buchungstool für Ärzte, Zahnärzte, Hebammen, Pflegekräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten.",
+		"description": "Offenes Verzeichnis der Ärzte, Zahnärzte, Hebammen, Pflegekräfte, Apotheken, Pflegeheime, Labore und Kliniken Frankreichs, mit kostenlosem Buchungstool.",
 		"proTitle": "Ihre Seite existiert bereits · Apercura",
 		"proDescription": "Sachliche Seiten für Ärzte, Zahnärzte, Hebammen und freiberufliche Gesundheitsfachberufe, die das Register einem Behandlungsort in Frankreich zuordnet.",
 		"searchTitle": "Suche · Apercura",
@@ -113,7 +113,7 @@
 	},
 	"HomePage": {
 		"title": "Finden Sie eine Gesundheitsfachkraft in Frankreich",
-		"hook": "Alle Ärzte, Zahnärzte und Hebammen sowie alle freiberuflichen Pflegekräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten, die das Register einem Behandlungsort zuordnet, haben bereits eine eigene Seite.",
+		"hook": "Alle Ärzte, Zahnärzte und Hebammen sowie alle freiberuflichen Pflegekräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten, die das Register einem Behandlungsort zuordnet, haben bereits eine eigene Seite, ebenso jede Apotheke, jedes Pflegeheim, Labor, Gesundheitszentrum, jede Klinik und jedes Krankenhaus des Einrichtungsverzeichnisses.",
 		"figure": "{count, plural, one {# Eintrag, kostenlos für alle.} other {# Einträge, kostenlos für alle.}}",
 		"quickAccess": "Schnellzugriff",
 		"specimen": {
@@ -283,7 +283,7 @@
 		"unknownPlaceSuggest": "Meinten Sie einen dieser Orte?",
 		"unknownPlaceBody": "Schreibweise prüfen oder eine Postleitzahl eingeben.",
 		"unlistedTitle": "„{who}“ ist noch nicht im Verzeichnis",
-		"unlistedBody": "Für Frankreich enthält das Verzeichnis vorerst Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Hebammen sowie selbstständige Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten. Suchen Sie stattdessen nach einem Namen oder durchsuchen Sie das Verzeichnis.",
+		"unlistedBody": "Für Frankreich enthält das Verzeichnis vorerst Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Hebammen, selbstständige Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten sowie Apotheken, Pflegeheime, Labore, Gesundheitszentren, Kliniken und Krankenhäuser. Suchen Sie stattdessen nach einem Namen oder durchsuchen Sie das Verzeichnis.",
 		"regionalGapTitle": "{area}: noch nicht abgedeckt",
 		"regionalGapBody": "{listing}: Die offenen Listen, aus denen das Verzeichnis entsteht, decken vorerst nur {areas} ab. Suchen Sie einen Ort dort, oder sehen Sie sich alle abgedeckten Gebiete an.",
 		"regionalGapBodyMany": "{listing}: Die offenen Listen, aus denen das Verzeichnis entsteht, decken vorerst nur einen Teil der Gebiete ab (insgesamt {count}), dieses noch nicht. Sehen Sie sich alle abgedeckten Gebiete an.",
@@ -890,12 +890,12 @@
 		"metaTitle": "Über uns · Apercura",
 		"metaDescription": "Kostenlose, sachliche Seiten für Ärzte, Zahnärzte, Hebammen und freiberufliche Gesundheitsfachberufe in Frankreich, aus offenen Daten.",
 		"title": "Über Apercura",
-		"lead": "Ein offenes Verzeichnis der Ärzte, Zahnärzte und Hebammen sowie der freiberuflichen Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten in Frankreich und ein kostenloses Buchungstool für alle, die eines möchten.",
+		"lead": "Ein offenes Verzeichnis der Ärzte, Zahnärzte und Hebammen, der freiberuflichen Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten sowie der Apotheken, Pflegeheime, Labore, Gesundheitszentren und Krankenhäuser in Frankreich und ein kostenloses Buchungstool für alle, die eines möchten.",
 		"sections": {
 			"what": {
 				"heading": "Was Apercura macht",
 				"body": [
-					"Apercura veröffentlicht eine Seite für alle Ärzte, Zahnärzte und Hebammen sowie alle freiberuflichen Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten, die das nationale Register der Gesundheitsberufe einer Praxis, einem Gesundheitszentrum oder einem Krankenhaus zuordnet, erstellt aus diesem Register und weiteren öffentlichen offenen Daten. Die Datenseite nennt, wer keine Seite hat.",
+					"Apercura veröffentlicht eine Seite für alle Ärzte, Zahnärzte und Hebammen sowie alle freiberuflichen Pflegefachkräfte, Physiotherapeuten, Podologen, Logopäden und Orthoptisten, die das nationale Register der Gesundheitsberufe einer Praxis, einem Gesundheitszentrum oder einem Krankenhaus zuordnet, erstellt aus diesem Register und weiteren öffentlichen offenen Daten. Auch jede Einrichtung, die Patienten aufsuchen oder anrufen (Apotheke, Pflegeheim, Labor, Gesundheitszentrum, psychiatrisches Versorgungszentrum, Klinik, Krankenhaus…), hat eine Seite, aus dem nationalen Einrichtungsverzeichnis FINESS+. Die Datenseite nennt, wer keine Seite hat.",
 					"Patienten finden jede Gesundheitsfachkraft, nicht nur diejenigen, die eine Plattform bezahlen. Gesundheitsfachkräfte können ihre Seite kostenlos beanspruchen, prüfen und vervollständigen. Die kostenlose Online-Terminbuchung ohne Patientenkonto wird später geöffnet."
 				]
 			},
@@ -1007,7 +1007,7 @@
 	},
 	"DataPage": {
 		"metaTitle": "Daten und Quellen · Apercura",
-		"metaDescription": "Woher die Seiten der Gesundheitsfachkräfte stammen: Quellen, Lizenzen, Aktualisierungsdaten, wie man einen Fehler korrigiert und wie man einer Seite widerspricht.",
+		"metaDescription": "Woher die Seiten der Gesundheitsfachkräfte und Einrichtungen stammen: Quellen, Lizenzen, Aktualisierung, Korrekturen und Widerspruch gegen eine Seite.",
 		"title": "Daten und Quellen",
 		"lead": "Jede Seite basiert auf öffentlichen offenen Daten. Hier erfahren Sie, woher sie stammen, wann sie aktualisiert wurden und wie Sie eine Seite korrigieren oder entfernen lassen.",
 		"status": {
@@ -1048,12 +1048,17 @@
 				"finess": {
 					"name": "Einrichtungen in FINESS+",
 					"producer": "Agence du numérique en santé",
-					"use": "Namen und Standorte der Einrichtungen"
+					"use": "Seiten der Einrichtungen (Apotheken, Pflegeheime, Labore, Krankenhäuser…): Namen, Kategorien, Adressen, Standorte, Telefonnummern"
 				},
 				"ameli": {
 					"name": "Annuaire santé Ameli",
 					"producer": "Caisse nationale de l’Assurance Maladie",
 					"use": "Tarifsektor, OPTAM, Carte Vitale"
+				},
+				"ameliCds": {
+					"name": "Gesundheitsverzeichnis Ameli: Gesundheitszentren",
+					"producer": "Caisse nationale de l’Assurance Maladie",
+					"use": "Telefonnummern und Angebot der Gesundheitszentren"
 				},
 				"geo": {
 					"name": "Gemeinden und Départements (geo.api.gouv.fr)",
@@ -1078,10 +1083,11 @@
 			"sourceLabel": "Quelle"
 		},
 		"rules": {
-			"heading": "Welche Gesundheitsfachkräfte eine Seite haben",
+			"heading": "Welche Gesundheitsfachkräfte und Einrichtungen eine Seite haben",
 			"body": [
 				"Eine Gesundheitsfachkraft hat eine öffentliche Seite, wenn das Register sie mit mindestens einer für Patienten zugänglichen Tätigkeit (einer Praxis, einem Gesundheitszentrum oder einem Krankenhaus) an einer Adresse führt. Personen ohne festen Praxisort behalten einen Eintrag, den sie beanspruchen können, aber keine öffentliche Seite.",
 				"Daher haben keine öffentliche Seite: Eingetragene ohne gemeldete Tätigkeit (meist im Ruhestand), Praxisvertretungen und andere, die das Register keinem Ort zuordnet, sowie alle, die nur fern von vor Ort behandelten Patienten arbeiten: Arbeitsmedizin, Schulmedizin, Krankenversicherung, Behörden, Einrichtungen für ältere oder behinderte Menschen, Telekonsultation, Sanitätsdienst der Streitkräfte. Deshalb zählt das Verzeichnis weniger Ärzte als die Statistik der DREES, die Praxisvertretungen und diese Tätigkeiten einschließt.",
+				"Eine Einrichtung hat eine eigene Seite, wenn das Verzeichnis FINESS+ sie als geöffnet in einer Kategorie führt, die Patienten aufsuchen oder anrufen: Apotheken, Pflegeheime (EHPAD), medizinische Labore, Gesundheitszentren, psychiatrische Versorgungszentren (CMP und CMPP), Krankenhäuser und Kliniken, psychiatrische Kliniken, Dialyse-, Mutter-Kind- (PMI), Sucht- und sexuelle Gesundheitszentren sowie Versorgung ohne Termin. Rechtsträger und Hauptsitze, Dienste ohne Publikumsverkehr (häusliche Hilfe und Pflege), soziale Wohn- und Betreuungseinrichtungen, Schulen und Behörden haben keine. Telefonnummer und Angebot eines Gesundheitszentrums können aus dem Verzeichnis der Assurance Maladie stammen, wenn FINESS-Nummer und Postleitzahl dort übereinstimmen.",
 				"Die Seiten zeigen nur Fakten in neutraler Reihenfolge: Es gibt keine Bewertungen, keine Rezensionen und kein bezahltes Ranking."
 			]
 		},
@@ -1104,7 +1110,8 @@
 			"heading": "Widerspruch gegen eine Seite",
 			"body": [
 				"Nach Artikel 21 DSGVO kann eine Gesundheitsfachkraft der Veröffentlichung ihrer Seite widersprechen. Apercura veröffentlicht das Verzeichnis auf Grundlage eines berechtigten Interesses: der Information der Öffentlichkeit aus öffentlichen Daten.",
-				"Eine nicht beanspruchte Seite wird ausgeblendet, sobald der Antrag eingeht, und nach einer kurzen Prüfung des Antrags gelöscht. Eine beanspruchte Seite kann von ihrem Inhaber jederzeit entfernt werden. Eine entfernte Seite wird mit ihren Daten gelöscht; aufbewahrt wird nur ein Vermerk über die Entfernung (die RPPS-Nummer, das Land, der Grund, wer ihn erfasst hat und wann), damit die Seite mit den folgenden Importen nicht wieder erscheint. Ein Inhaber, der seine Seite entfernt, behält außerdem allein in seinem Konto und ohne Veröffentlichung den in seinem Bereich angezeigten Namen, Titel, Beruf und die RPPS-Nummer, seine Beanspruchung und die Orte, die sein Terminkalender nutzt."
+				"Eine nicht beanspruchte Seite wird ausgeblendet, sobald der Antrag eingeht, und nach einer kurzen Prüfung des Antrags gelöscht. Eine beanspruchte Seite kann von ihrem Inhaber jederzeit entfernt werden. Eine entfernte Seite wird mit ihren Daten gelöscht; aufbewahrt wird nur ein Vermerk über die Entfernung (die RPPS-Nummer, das Land, der Grund, wer ihn erfasst hat und wann), damit die Seite mit den folgenden Importen nicht wieder erscheint. Ein Inhaber, der seine Seite entfernt, behält außerdem allein in seinem Konto und ohne Veröffentlichung den in seinem Bereich angezeigten Namen, Titel, Beruf und die RPPS-Nummer, seine Beanspruchung und die Orte, die sein Terminkalender nutzt.",
+				"Eine Einrichtung trägt manchmal den Namen einer Person (zum Beispiel eine Apotheke). Diese Person kann der Seite der Einrichtung ebenso widersprechen, über das Meldeformular: Die Seite wird entfernt, und aufbewahrt wird nur ein Vermerk über die Entfernung (die FINESS-Nummer, das Land, der Grund, wer ihn erfasst hat und wann)."
 			],
 			"formTitle": "Entfernung einer Seite beantragen",
 			"formBody": "Für eine nicht beanspruchte Seite. Die Seite wird sofort ausgeblendet und nach einer kurzen Prüfung gelöscht. Eine beanspruchte Seite entfernt ihr Inhaber selbst über seinen Bereich."
@@ -1890,20 +1897,40 @@
 				"practitioner": "Einrichtungen"
 			}
 		},
-		"placeIn": "{kind, select, department {{code, select, 04000 {in the Brussels-Capital Region} other {in the province of {name}}}} other {in {name}}}"
+		"placeIn": "{kind, select, department {{code, select, 04000 {in the Brussels-Capital Region} other {in the province of {name}}}} other {in {name}}}",
+		"establishments": {
+			"count": "{count, plural, one {# Einrichtung} other {# Einrichtungen}}",
+			"departmentsIntro": "Wählen Sie ein Departement, um seine Einrichtungen und Gemeinden zu sehen.",
+			"hubLead": "{count, plural, one {Das nationale Verzeichnis FINESS+ führt # Einrichtung dieser Art in Frankreich.} other {Das nationale Verzeichnis FINESS+ führt # Einrichtungen dieser Art in Frankreich.}}",
+			"hubMetaDescription": "{count, plural, one {{listing} in Frankreich: # Einrichtung im nationalen Verzeichnis FINESS+, nach Departement, mit {phone, select, yes {Adresse und Telefonnummer} other {Adresse}}.} other {{listing} in Frankreich: # Einrichtungen im nationalen Verzeichnis FINESS+, nach Departement, mit {phone, select, yes {Adressen und Telefonnummern} other {Adressen}}.}}",
+			"hubMetaTitle": "{count, plural, one {{listing} in Frankreich: # Einrichtung · Apercura} other {{listing} in Frankreich: # Einrichtungen · Apercura}}",
+			"lead": "{count, plural, one {Das nationale Verzeichnis FINESS+ führt # Einrichtung dieser Art in {place}.} other {Das nationale Verzeichnis FINESS+ führt # Einrichtungen dieser Art in {place}.}}",
+			"metaDescription": "{count, plural, one {{listing} in {place}: # Einrichtung im nationalen Verzeichnis FINESS+, mit {phone, select, yes {Adresse, Telefonnummer und Karte} other {Adresse und Karte}}.} other {{listing} in {place}: # Einrichtungen im nationalen Verzeichnis FINESS+, mit {phone, select, yes {Adressen, Telefonnummern und Karten} other {Adressen und Karten}}.}}",
+			"metaDescriptionPage": "{count, plural, one {Seite {page} von {pages}: {listing} in {place}, # Einrichtung im nationalen Verzeichnis FINESS+.} other {Seite {page} von {pages}: {listing} in {place}, # Einrichtungen im nationalen Verzeichnis FINESS+.}}",
+			"metaDescriptionPageRange": "{count, plural, one {Seite {page} von {pages}, {first} bis {last}: {listing} in {place}, # Einrichtung im Verzeichnis FINESS+.} other {Seite {page} von {pages}, {first} bis {last}: {listing} in {place}, # Einrichtungen im Verzeichnis FINESS+.}}",
+			"metaTitle": "{count, plural, one {{listing} in {place}: # Einrichtung · Apercura} other {{listing} in {place}: # Einrichtungen · Apercura}}",
+			"pages": "{count, plural, one {# Seite} other {# Seiten}}",
+			"practitionersHeading": "{count, plural, one {Die Einrichtung} other {Die # Einrichtungen}}",
+			"columns": {
+				"practitioner": "Einrichtungen"
+			},
+			"facts": {
+				"sources": "FINESS+ (französisches Gesundheitsministerium)"
+			}
+		}
 	},
 	"Directory": {
 		"metaTitle": "Verzeichnis der Gesundheitsfachkräfte nach Ort · Apercura",
-		"metaDescription": "Alle Départements Frankreichs mit ihren Gesundheitsfachkräften aus dem nationalen Register: Ärzte, Zahnärzte, Hebammen, Pflegekräfte, Physiotherapeuten…",
+		"metaDescription": "Alle Départements Frankreichs mit ihren Gesundheitsfachkräften und Einrichtungen: Ärzte, Zahnärzte, Pflegekräfte, Apotheken, Pflegeheime, Labore…",
 		"title": "Verzeichnis nach Ort",
-		"lead": "{count, plural, one {# Gesundheitsfachkraft mit Praxisort, nach Département.} other {# Gesundheitsfachkräfte mit Praxisort, nach Département.}}",
+		"lead": "{count, plural, one {# Seite einer Gesundheitsfachkraft oder Einrichtung, nach Département.} other {# Seiten von Gesundheitsfachkräften und Einrichtungen, nach Département.}}",
 		"otherRegion": "Weitere Orte",
 		"emptyTitle": "Das Verzeichnis ist noch nicht importiert",
 		"emptyBody": "Das nationale Register wurde auf diesem Server noch nicht importiert. Schauen Sie nach dem nächsten Import wieder vorbei.",
 		"placeMetaTitle": "Gesundheitsfachkräfte in {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# Gesundheitsfachkraft in {place}, nach Fachgebiet, aus dem nationalen Register.} other {# Gesundheitsfachkräfte in {place}, nach Fachgebiet, aus dem nationalen Register.}}",
+		"placeMetaDescription": "{count, plural, one {# Seite in {place}, nach Fachgebiet oder Art der Einrichtung, aus den nationalen Registern.} other {# Seiten in {place}, nach Fachgebiet oder Art der Einrichtung, aus den nationalen Registern.}}",
 		"placeTitle": "Gesundheitsfachkräfte in {place}",
-		"placeLead": "{count, plural, one {# Gesundheitsfachkraft mit Praxisort in {place}.} other {# Gesundheitsfachkräfte mit Praxisort in {place}.}}",
+		"placeLead": "{count, plural, one {# Seite einer Gesundheitsfachkraft oder Einrichtung in {place}.} other {# Seiten von Gesundheitsfachkräften und Einrichtungen in {place}.}}",
 		"specialtiesHeading": "Nach Fachgebiet",
 		"communesHeading": "Gemeinden von {place}",
 		"arrondissementsHeading": "Nach Arrondissement",
@@ -1916,20 +1943,29 @@
 		"metaTitle": "{name} · Apercura",
 		"metaTitlePlace": "{name}, {place} · Apercura",
 		"metaDescription": "{count, plural, one {{name}: {phone, select, yes {Adresse, Zentrale und} other {Adresse und}} die # Gesundheitsfachkraft, die dort arbeitet, aus dem nationalen Register.} other {{name}: {phone, select, yes {Adresse, Zentrale und} other {Adresse und}} die # Gesundheitsfachkräfte, die dort arbeiten, aus dem nationalen Register.}}",
+		"metaDescriptionOwn": "{kind} in {place}: {name}. {phone, select, yes {Adresse, Telefonnummer und Karte} other {Adresse und Karte}} laut dem nationalen Verzeichnis FINESS+.",
+		"metaDescriptionOwnShort": "{kind} in {place}: {name}, laut dem nationalen Verzeichnis FINESS+.",
+		"metaDescriptionOwnNoPlace": "{kind}: {name}. {phone, select, yes {Adresse, Telefonnummer und Karte} other {Adresse und Karte}} laut dem nationalen Verzeichnis FINESS+.",
 		"directory": "Verzeichnis",
 		"folio": "FINESS {finess}",
 		"lead": "{count, plural, one {{kind}. Das nationale Register führt # Gesundheitsfachkraft, die hier arbeitet.} other {{kind}. Das nationale Register führt # Gesundheitsfachkräfte, die hier arbeiten.}}",
+		"leadOwn": "{kind} in {place}, laut dem nationalen Verzeichnis der Gesundheits- und Sozialeinrichtungen Frankreichs (FINESS+).",
+		"leadOwnNoPlace": "{kind}, laut dem nationalen Verzeichnis der Gesundheits- und Sozialeinrichtungen Frankreichs (FINESS+).",
 		"addressHeading": "Adresse",
 		"finess": "FINESS-Nummer",
+		"specialties": "Angebotene Versorgung",
 		"action": {
 			"call": "Termine werden über die Einrichtung vereinbart. Rufen Sie die Zentrale an und fragen Sie nach der gewünschten Abteilung.",
+			"callDirect": "Rufen Sie die Einrichtung direkt an: Dort erfahren Sie Öffnungszeiten und Leistungen.",
 			"noPhone": "Für diese Einrichtung ist keine Telefonnummer veröffentlicht.",
 			"noPhoneHint": "Die Angaben finden Sie auf deren eigener Website oder auf ameli.fr."
 		},
 		"practitionersHeading": "{count, plural, one {Die hier tätige Gesundheitsfachkraft} other {Die # hier tätigen Gesundheitsfachkräfte}}",
 		"practitionersIntro": "Nach Fachgebiet, in alphabetischer Reihenfolge.",
 		"otherProfessions": "Weitere Berufe",
-		"source": "Annuaire Santé (ANS) und FINESS+"
+		"source": "Annuaire Santé (ANS) und FINESS+",
+		"sourceFiness": "FINESS+ (französisches Gesundheitsministerium)",
+		"sourceFinessAmeli": "FINESS+ (französisches Gesundheitsministerium) und das Gesundheitsverzeichnis der Assurance Maladie"
 	},
 	"SearchForm": {
 		"specialties": "Fachgebiete",
@@ -2303,7 +2339,22 @@
 			"vydajna-zdravotnickych-pomocok": "Abgabestelle für Medizinprodukte",
 			"lyfjabudin": "Apotheke",
 			"lyfjautibuid": "Apothekenfiliale",
-			"laeknastodin": "Ärztezentrum"
+			"laeknastodin": "Ärztezentrum",
+			"pharmacie": "Apotheke",
+			"laboratoire": "Medizinisches Labor",
+			"ehpad": "Pflegeheim (EHPAD)",
+			"centre-de-sante": "Gesundheitszentrum",
+			"maison-de-sante": "Multiprofessionelles Gesundheitszentrum",
+			"centre-medico-psychologique": "Psychiatrisches Versorgungszentrum (CMP)",
+			"centre-medico-psycho-pedagogique": "Kinder- und Jugendberatungszentrum (CMPP)",
+			"hopital": "Krankenhaus",
+			"clinique": "Privatklinik",
+			"hopital-psychiatrique": "Psychiatrische Klinik",
+			"centre-de-dialyse": "Dialysezentrum",
+			"centre-de-pmi": "Mutter-Kind-Gesundheitszentrum (PMI)",
+			"centre-d-addictologie": "Suchthilfezentrum",
+			"centre-de-sante-sexuelle": "Zentrum für sexuelle Gesundheit",
+			"soins-non-programmes": "Versorgung ohne Termin"
 		},
 		"listing": {
 			"aerzte": "Ärztinnen und Ärzte ohne Fachangabe",
@@ -2689,7 +2740,22 @@
 			"vydajne-zdravotnickych-pomocok": "Abgabestellen für Medizinprodukte",
 			"lyfjabudir": "Apotheken",
 			"lyfjautibu": "Apothekenfilialen",
-			"laeknastodvar": "Ärztezentren"
+			"laeknastodvar": "Ärztezentren",
+			"pharmacie": "Apotheke",
+			"laboratoire": "Medizinisches Labor",
+			"ehpad": "Pflegeheim (EHPAD)",
+			"centre-de-sante": "Gesundheitszentrum",
+			"maison-de-sante": "Multiprofessionelles Gesundheitszentrum",
+			"centre-medico-psychologique": "Psychiatrisches Versorgungszentrum (CMP)",
+			"centre-medico-psycho-pedagogique": "Kinder- und Jugendberatungszentrum (CMPP)",
+			"hopital": "Krankenhaus",
+			"clinique": "Privatklinik",
+			"hopital-psychiatrique": "Psychiatrische Klinik",
+			"centre-de-dialyse": "Dialysezentrum",
+			"centre-de-pmi": "Mutter-Kind-Gesundheitszentrum (PMI)",
+			"centre-d-addictologie": "Suchthilfezentrum",
+			"centre-de-sante-sexuelle": "Zentrum für sexuelle Gesundheit",
+			"soins-non-programmes": "Versorgung ohne Termin"
 		},
 		"practiceKind": {
 			"office": "Praxis",

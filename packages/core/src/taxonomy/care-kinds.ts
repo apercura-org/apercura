@@ -93,7 +93,7 @@ export const CARE_KINDS = {
 		SK: "zubne-ambulancie",
 	},
 	pharmacy: {
-		FR: "pharmacien",
+		FR: "pharmacie",
 		GB: "pharmacies",
 		CZ: "lekarna",
 		ES: "farmacias",
@@ -114,6 +114,7 @@ export const CARE_KINDS = {
 		IS: "lyfjabudir",
 	},
 	hospital: {
+		FR: "hopital",
 		ES: "hospitales",
 		IT: "ospedali",
 		DE: "krankenhaeuser",
@@ -131,7 +132,7 @@ export const CARE_KINDS = {
 		HR: "bolnice",
 		SK: "nemocnice",
 	},
-	"nursing-home": { CH: "pflegeheim", IE: "nursing-homes", BE: "woonzorgcentra" },
+	"nursing-home": { FR: "ehpad", CH: "pflegeheim", IE: "nursing-homes", BE: "woonzorgcentra" },
 	// Outpatient specialist care where a market lists it as one kind (Lithuania's medical centres,
 	// Czechia's specialists whose field has no listing of its own, the Netherlands' outpatient
 	// clinics, Croatia's outpatient specialist institutions and practices, Iceland's medical centres).
@@ -488,7 +489,7 @@ export const CARE_KINDS = {
 	radiotherapy: { FR: "radiotherapeute", AT: "strahlentherapie" },
 	pathology: { FR: "anatomopathologiste", AT: "pathologie" },
 	"laboratory-medicine": {
-		FR: "biologiste-medical",
+		FR: "laboratoire",
 		AT: "labordiagnostik",
 		PL: "diagnostyka",
 		FI: "laboratoriot-ja-kuvantaminen",

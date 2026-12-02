@@ -222,7 +222,9 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 		// A directory imported before nurses and physiotherapists were in the default scope.
 		const before = await run(base, { professions: "10,40,50" });
 		expect(before.status).toBe("succeeded");
-		expect(await count("directory.practitioners WHERE status = 'active'")).toBe(215);
+		expect(
+			await count("directory.practitioners WHERE id_scheme = 'RPPS' AND status = 'active'"),
+		).toBe(215);
 		expect(await count("directory.practitioners WHERE profession_code = '60'")).toBe(0);
 
 		const outcome = await run(base);
@@ -238,9 +240,12 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 			// A salaried nurse's two lines and a salaried physiotherapist's.
 			notLiberalLines: { "60": 2, "70": 1 },
 		});
-		expect(await count("directory.practitioners WHERE status = 'active'")).toBe(218);
-		expect(await count("directory.practitioners WHERE indexable")).toBe(215);
-		expect(await count("directory.practitioner_pages")).toBe(218);
+		expect(
+			await count("directory.practitioners WHERE id_scheme = 'RPPS' AND status = 'active'"),
+		).toBe(218);
+		expect(await count("directory.practitioners WHERE id_scheme = 'RPPS' AND indexable")).toBe(215);
+		// The 218 practitioners and the ten establishments of FINESS+ (#323).
+		expect(await count("directory.practitioner_pages")).toBe(228);
 		// The locum, the registration without activity and the occupational doctor.
 		expect(
 			await count(
@@ -249,8 +254,8 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 		).toBe(3);
 		expect(await count("directory.landing_pages WHERE indexable")).toBeGreaterThan(0);
 		expect(await count("directory.practitioners WHERE ameli_matched_at IS NOT NULL")).toBe(6);
-		expect(await count("directory.sites WHERE geo_source = 'finess'")).toBe(2);
-		expect(await count("directory.sites WHERE slug IS NOT NULL")).toBe(2);
+		expect(await count("directory.sites WHERE source = 'ans' AND geo_source = 'finess'")).toBe(2);
+		expect(await count("directory.sites WHERE source = 'ans' AND slug IS NOT NULL")).toBe(2);
 		expect(await count("directory.invalidation_outbox")).toBeGreaterThan(0);
 		// Paris (75056 + postcode) and a postcode without commune both land in an arrondissement.
 		const places = await sql<{ code: string }[]>`
@@ -391,7 +396,9 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 			outcome.guards.find((check) => check.name === "personneActivite.final_newline")?.ok,
 		).toBe(false);
 		expect(await count("directory.practitioner_pages")).toBe(pages);
-		expect(await count("directory.practitioners WHERE status = 'active'")).toBe(218);
+		expect(
+			await count("directory.practitioners WHERE id_scheme = 'RPPS' AND status = 'active'"),
+		).toBe(218);
 	});
 
 	it("removes a practitioner after two consecutive runs without them", async () => {

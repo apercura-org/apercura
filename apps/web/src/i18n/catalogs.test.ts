@@ -207,7 +207,10 @@ function shapeOf(message: string): Shape {
  * them all), with plurals: a catalog over the English one inherits them, with English's forms,
  * and never prints them (Croatia's institutions, #292).
  */
-const ONE_MARKET: Readonly<Record<string, MarketCountry>> = { "Listing.croatian.": "HR" };
+const ONE_MARKET: Readonly<Record<string, MarketCountry>> = {
+	"Listing.croatian.": "HR",
+	"Listing.establishments.": "FR",
+};
 
 /** Gendered labels may take a `gender` argument the English source does not need. */
 const GENDERED = /^taxonomy\.(profession|listing|practiceKind)\./;

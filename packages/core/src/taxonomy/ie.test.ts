@@ -66,7 +66,7 @@ describe("the Irish taxonomy", () => {
 	});
 
 	it("carries pharmacy, hospital and nursing-home searches over from the other markets", () => {
-		expect(equivalentListing("pharmacien", "FR", "IE")).toBe("pharmacy");
+		expect(equivalentListing("pharmacie", "FR", "IE")).toBe("pharmacy");
 		expect(equivalentListing("pharmacies", "GB", "IE")).toBe("pharmacy");
 		expect(equivalentListing("pharmacy", "IE", "GB")).toBe("pharmacies");
 		expect(equivalentListing("ospedali", "IT", "IE")).toBe("hospitals");

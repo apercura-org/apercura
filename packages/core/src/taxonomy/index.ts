@@ -11,6 +11,7 @@ export * from "./es";
 export * from "./facility-words";
 export * from "./fi";
 export * from "./fr";
+export * from "./fr-establishments";
 export * from "./gb";
 export * from "./hr";
 export * from "./ie";

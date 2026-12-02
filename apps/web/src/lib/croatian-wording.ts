@@ -1,5 +1,11 @@
 import { croatia } from "@apercura/core/country";
-import { HR_PROFESSIONS, isHrFacilityListingSlug, isHrListingSlug } from "@apercura/core/taxonomy";
+import {
+	HR_PROFESSIONS,
+	isFrEstablishmentListingSlug,
+	isHrFacilityListingSlug,
+	isHrListingSlug,
+	isListingSlug,
+} from "@apercura/core/taxonomy";
 import type { MarketCountry } from "~/i18n/locales";
 import { asOfDate } from "~/lib/source-dates";
 
@@ -31,24 +37,44 @@ const INSTITUTION_KEYS: ReadonlySet<string> = new Set([
 type Translator = (key: any, values?: any) => string;
 
 /**
+ * France's establishments' listings (#323: pharmacies, EHPAD, laboratories…) count establishments
+ * from FINESS+, not practitioners of the national register: the same keys under
+ * `Listing.establishments`, and the source of their facts.
+ */
+const ESTABLISHMENT_KEYS: ReadonlySet<string> = new Set([...INSTITUTION_KEYS, "facts.sources"]);
+
+/**
  * The `Listing` translator for a listing: an institutions' listing of Croatia reads the keys that
- * count its pages under `Listing.croatian` ("# ustanova"); any other listing reads `t` itself.
+ * count its pages under `Listing.croatian` ("# ustanova"), an establishments' listing of France
+ * under `Listing.establishments` ("# établissements"); any other listing reads `t` itself.
  */
 export function forListing<T extends Translator>(t: T, listingSlug: string | null | undefined): T {
-	if (!isHrFacilityListingSlug(listingSlug)) return t;
+	const [prefix, keys] = isHrFacilityListingSlug(listingSlug)
+		? ["croatian", INSTITUTION_KEYS]
+		: isFrEstablishmentListingSlug(listingSlug)
+			? ["establishments", ESTABLISHMENT_KEYS]
+			: [null, null];
+	if (!prefix || !keys) return t;
 	return new Proxy(t, {
 		apply: (target, self, [key, ...rest]: [string, ...unknown[]]) =>
-			Reflect.apply(target, self, [INSTITUTION_KEYS.has(key) ? `croatian.${key}` : key, ...rest]),
+			Reflect.apply(target, self, [keys.has(key) ? `${prefix}.${key}` : key, ...rest]),
 	});
 }
 
 /**
  * The count of a link or tile of a list that mixes listings and places (`Listing` translator):
  * a listing's (its key, a listing slug) in its own words; in Croatia, a place's, which holds
- * doctors and institutions, as pages ("# stranica"); elsewhere `Listing.count`.
+ * doctors and institutions, as pages ("# stranica"); in France, which lists practitioners and
+ * establishments (#323), as pages too ("# fiches"); elsewhere `Listing.count`.
  */
 export function mixedCount(t: Translator, country: MarketCountry) {
 	return (value: number, key?: string | number): string => {
+		if (country === "FR") {
+			if (typeof key === "string" && isListingSlug(key)) {
+				return forListing(t, key)("count", { count: value });
+			}
+			return t("establishments.pages", { count: value });
+		}
 		if (country !== "HR") return t("count", { count: value });
 		if (typeof key === "string" && isHrListingSlug(key)) {
 			return forListing(t, key)("count", { count: value });

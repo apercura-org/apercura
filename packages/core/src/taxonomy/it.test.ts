@@ -72,7 +72,7 @@ describe("the Italian taxonomy", () => {
 	});
 
 	it("carries a pharmacy search over from the other markets", () => {
-		expect(equivalentListing("pharmacien", "FR", "IT")).toBe("farmacie");
+		expect(equivalentListing("pharmacie", "FR", "IT")).toBe("farmacie");
 		expect(equivalentListing("pharmacies", "GB", "IT")).toBe("farmacie");
 		expect(equivalentListing("lekarna", "CZ", "IT")).toBe("farmacie");
 		expect(equivalentListing("farmacie", "IT", "GB")).toBe("pharmacies");

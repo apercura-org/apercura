@@ -126,6 +126,396 @@
 				}
 			],
 			"etatObjet": "A"
+		},
+		{
+			"informationsGeneralesPMEJ": {
+				"pmSmsseId": "3",
+				"numFinessPm": "759999100"
+			},
+			"ege": [
+				{
+					"informationsGeneralesEGE": {
+						"egeId": "759999101",
+						"dateFermeture": null,
+						"nomEgeCourt": "PHARMACIE FICTIVE DE",
+						"nomEgeLong": "PHARMACIE FICTIVE DES GOBELINS            ",
+						"numFinessEge": "759999101"
+					},
+					"categorieentiteGeographiqueExercice": "620",
+					"adresse": [
+						{
+							"usageAdresse": "03",
+							"ligneQuatre": "12 AVENUE DES GOBELINS",
+							"lieuDit": "BP 5",
+							"ligneAcheminement": "PARIS CEDEX 13",
+							"cogCommune": "75113",
+							"codePostal": "75013",
+							"coordonneesGeographique": {
+								"directionLatitude": "48.836500",
+								"directionLongitude": "2.351500",
+								"scoreBAN": "0.95"
+							}
+						}
+					],
+					"contact": [
+						{
+							"typeContact": {
+								"roleContact": "01"
+							},
+							"telecom": {
+								"telephone": "0199000101",
+								"telecopie": null,
+								"courriel": null
+							}
+						}
+					],
+					"etatObjet": "A"
+				},
+				{
+					"informationsGeneralesEGE": {
+						"egeId": "759999102",
+						"dateFermeture": null,
+						"nomEgeCourt": "PHARMACIE FICTIVE DU",
+						"nomEgeLong": "PHARMACIE FICTIVE DU MARCHE            ",
+						"numFinessEge": "759999102"
+					},
+					"categorieentiteGeographiqueExercice": "620",
+					"adresse": [
+						{
+							"usageAdresse": "03",
+							"ligneQuatre": "3 RUE DU MARCHE FICTIF",
+							"ligneAcheminement": "PARIS",
+							"cogCommune": "75113",
+							"codePostal": "75013",
+							"coordonneesGeographique": null
+						}
+					],
+					"contact": [
+						{
+							"typeContact": {
+								"roleContact": "01"
+							},
+							"telecom": {
+								"telephone": null,
+								"telecopie": null,
+								"courriel": null
+							}
+						}
+					],
+					"etatObjet": "A"
+				},
+				{
+					"informationsGeneralesEGE": {
+						"egeId": "759999103",
+						"dateFermeture": null,
+						"nomEgeCourt": "PHARMACIE FICTIVE DE",
+						"nomEgeLong": "PHARMACIE FICTIVE DE LA GARE            ",
+						"numFinessEge": "759999103"
+					},
+					"categorieentiteGeographiqueExercice": "620",
+					"adresse": [
+						{
+							"usageAdresse": "03",
+							"ligneQuatre": "40 BOULEVARD DE LA GARE FICTIVE",
+							"ligneAcheminement": "PARIS",
+							"cogCommune": "75113",
+							"codePostal": "75013",
+							"coordonneesGeographique": {
+								"directionLatitude": "48.832000",
+								"directionLongitude": "2.355000",
+								"scoreBAN": "0.95"
+							}
+						}
+					],
+					"contact": [
+						{
+							"typeContact": {
+								"roleContact": "01"
+							},
+							"telecom": {
+								"telephone": "0199000103",
+								"telecopie": null,
+								"courriel": null
+							}
+						}
+					],
+					"etatObjet": "A"
+				},
+				{
+					"informationsGeneralesEGE": {
+						"egeId": "759999104",
+						"dateFermeture": null,
+						"nomEgeCourt": "EHPAD FICTIF LES TIL",
+						"nomEgeLong": "EHPAD FICTIF LES TILLEULS            ",
+						"numFinessEge": "759999104"
+					},
+					"categorieentiteGeographiqueExercice": "500",
+					"adresse": [
+						{
+							"usageAdresse": "03",
+							"ligneQuatre": "8 RUE DES TILLEULS FICTIFS",
+							"ligneAcheminement": "PARIS",
+							"cogCommune": "75115",
+							"codePostal": "75015",
+							"coordonneesGeographique": {
+								"directionLatitude": "48.842000",
+								"directionLongitude": "2.300000",
+								"scoreBAN": "0.95"
+							}
+						}
+					],
+					"contact": [
+						{
+							"typeContact": {
+								"roleContact": "01"
+							},
+							"telecom": {
+								"telephone": "0199000104",
+								"telecopie": null,
+								"courriel": null
+							}
+						}
+					],
+					"etatObjet": "A"
+				},
+				{
+					"informationsGeneralesEGE": {
+						"egeId": "759999105",
+						"dateFermeture": null,
+						"nomEgeCourt": "LABORATOIRE FICTIF D",
+						"nomEgeLong": "LABORATOIRE FICTIF DE BIOLOGIE MEDICALE            ",
+						"numFinessEge": "759999105"
+					},
+					"categorieentiteGeographiqueExercice": "611",
+					"adresse": [
+						{
+							"usageAdresse": "03",
+							"ligneQuatre": "21 RUE DU LABORATOIRE FICTIF",
+							"ligneAcheminement": "PARIS",
+							"cogCommune": "75113",
+							"codePostal": "75013",
+							"coordonneesGeographique": {
+								"directionLatitude": "48.833000",
+								"directionLongitude": "2.357000",
+								"scoreBAN": "0.95"
+							}
+						}
+					],
+					"contact": [
+						{
+							"typeContact": {
+								"roleContact": "01"
+							},
+							"telecom": {
+								"telephone": "0199000105",
+								"telecopie": null,
+								"courriel": null
+							}
+						}
+					],
+					"etatObjet": "A"
+				},
+				{
+					"informationsGeneralesEGE": {
+						"egeId": "759999106",
+						"dateFermeture": null,
+						"nomEgeCourt": "CENTRE DE SANTE FICT",
+						"nomEgeLong": "CENTRE DE SANTE FICTIF            ",
+						"numFinessEge": "759999106"
+					},
+					"categorieentiteGeographiqueExercice": "124",
+					"adresse": [
+						{
+							"usageAdresse": "03",
+							"ligneQuatre": "5 PLACE DU CENTRE FICTIF",
+							"ligneAcheminement": "PARIS",
+							"cogCommune": "75113",
+							"codePostal": "75013",
+							"coordonneesGeographique": {
+								"directionLatitude": "48.834000",
+								"directionLongitude": "2.358000",
+								"scoreBAN": "0.95"
+							}
+						}
+					],
+					"contact": [
+						{
+							"typeContact": {
+								"roleContact": "01"
+							},
+							"telecom": {
+								"telephone": null,
+								"telecopie": null,
+								"courriel": null
+							}
+						}
+					],
+					"etatObjet": "A"
+				},
+				{
+					"informationsGeneralesEGE": {
+						"egeId": "759999107",
+						"dateFermeture": null,
+						"nomEgeCourt": "SERVICE D'AIDE A DOM",
+						"nomEgeLong": "SERVICE D'AIDE A DOMICILE FICTIF            ",
+						"numFinessEge": "759999107"
+					},
+					"categorieentiteGeographiqueExercice": "460",
+					"adresse": [
+						{
+							"usageAdresse": "03",
+							"cogCommune": "75113",
+							"codePostal": "75013",
+							"coordonneesGeographique": {
+								"directionLatitude": "48.835500",
+								"directionLongitude": "2.359500",
+								"scoreBAN": "0.95"
+							}
+						}
+					],
+					"contact": [
+						{
+							"typeContact": {
+								"roleContact": "01"
+							},
+							"telecom": {
+								"telephone": "0199000100",
+								"telecopie": null,
+								"courriel": null
+							}
+						}
+					],
+					"etatObjet": "A"
+				},
+				{
+					"informationsGeneralesEGE": {
+						"egeId": "759999108",
+						"dateFermeture": "2020-01-01",
+						"nomEgeCourt": "PHARMACIE FERMEE FIC",
+						"nomEgeLong": "PHARMACIE FERMEE FICTIVE            ",
+						"numFinessEge": "759999108"
+					},
+					"categorieentiteGeographiqueExercice": "620",
+					"adresse": [
+						{
+							"usageAdresse": "03",
+							"cogCommune": "75113",
+							"codePostal": "75013",
+							"coordonneesGeographique": {
+								"directionLatitude": "48.837000",
+								"directionLongitude": "2.352000",
+								"scoreBAN": "0.95"
+							}
+						}
+					],
+					"contact": [
+						{
+							"typeContact": {
+								"roleContact": "01"
+							},
+							"telecom": {
+								"telephone": "0199000100",
+								"telecopie": null,
+								"courriel": null
+							}
+						}
+					],
+					"etatObjet": "I"
+				}
+			],
+			"etatObjet": "A"
+		},
+		{
+			"informationsGeneralesPMEJ": {
+				"pmSmsseId": "4",
+				"numFinessPm": "699999100"
+			},
+			"ege": [
+				{
+					"informationsGeneralesEGE": {
+						"egeId": "699999101",
+						"dateFermeture": null,
+						"nomEgeCourt": "PHARMACIE FICTIVE DE",
+						"nomEgeLong": "PHARMACIE FICTIVE DE LYON            ",
+						"numFinessEge": "699999101"
+					},
+					"categorieentiteGeographiqueExercice": "620",
+					"adresse": [
+						{
+							"usageAdresse": "03",
+							"ligneQuatre": "7 COURS FICTIF",
+							"ligneAcheminement": "LYON",
+							"cogCommune": "69123",
+							"codePostal": "69003",
+							"coordonneesGeographique": {
+								"directionLatitude": "45.760000",
+								"directionLongitude": "4.850000",
+								"scoreBAN": "0.95"
+							}
+						}
+					],
+					"contact": [
+						{
+							"typeContact": {
+								"roleContact": "01"
+							},
+							"telecom": {
+								"telephone": "0199000107",
+								"telecopie": null,
+								"courriel": null
+							}
+						}
+					],
+					"etatObjet": "A"
+				}
+			],
+			"etatObjet": "A"
+		},
+		{
+			"informationsGeneralesPMEJ": {
+				"pmSmsseId": "5",
+				"numFinessPm": "2A9999100"
+			},
+			"ege": [
+				{
+					"informationsGeneralesEGE": {
+						"egeId": "2A9999101",
+						"dateFermeture": null,
+						"nomEgeCourt": "PHARMACIE FICTIVE D'",
+						"nomEgeLong": "PHARMACIE FICTIVE D'AJACCIO            ",
+						"numFinessEge": "2A9999101"
+					},
+					"categorieentiteGeographiqueExercice": "620",
+					"adresse": [
+						{
+							"usageAdresse": "03",
+							"ligneQuatre": "2 RUE FICTIVE",
+							"ligneAcheminement": "AJACCIO",
+							"cogCommune": "2A004",
+							"codePostal": "20000",
+							"coordonneesGeographique": {
+								"directionLatitude": "41.926000",
+								"directionLongitude": "8.737000",
+								"scoreBAN": "0.95"
+							}
+						}
+					],
+					"contact": [
+						{
+							"typeContact": {
+								"roleContact": "01"
+							},
+							"telecom": {
+								"telephone": "0199000108",
+								"telecopie": null,
+								"courriel": null
+							}
+						}
+					],
+					"etatObjet": "A"
+				}
+			],
+			"etatObjet": "A"
 		}
 	]
 }

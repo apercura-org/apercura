@@ -32,9 +32,13 @@ async function establishmentOf(slug: string, finess: string): Promise<Establishm
 /** What the card prints and its text alternative say of the page, in `locale`. */
 async function establishmentCard(page: EstablishmentPage, locale: Locale) {
 	const labels = await getTaxonomyLabels(locale);
+	// An establishment of FINESS+ by its kind ("Pharmacie", "EHPAD", #323), else the kind of place.
+	const own = page.establishment
+		? labels.occupation(page.establishment.listingSlug, "other", page.establishment.professionCode)
+		: null;
 	return {
 		name: page.name,
-		occupation: labels.practiceKind(page.kind) ?? "",
+		occupation: own ?? labels.practiceKind(page.kind) ?? "",
 		place: page.commune ? shortPlaceName(page.commune.name) : null,
 	};
 }

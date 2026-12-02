@@ -11,7 +11,11 @@ import { existsSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { FR_EXCLUDED_PROFESSIONS, FR_PROFESSIONS } from "@apercura/core/taxonomy";
+import {
+	FR_EXCLUDED_PROFESSIONS,
+	FR_FINESS_SITE_SOURCE,
+	FR_PROFESSIONS,
+} from "@apercura/core/taxonomy";
 import { type AnsFileKey, type FrOptions, SOURCE_DIR_FILES } from "./config";
 import {
 	acceptGeocode,
@@ -63,8 +67,10 @@ import {
 	syncTaxonomy,
 	unpublishedExamples,
 } from "./merge";
+import { matchAmeliCds, mergeFinessEstablishments } from "./merge-fr-finess";
 import { drainOutbox } from "./outbox";
 import { loadAmeli } from "./sources/fr/ameli";
+import { loadAmeliCds } from "./sources/fr/ameli-cds";
 import {
 	type ActivityRow,
 	DIPLOMES_COLUMNS,
@@ -106,6 +112,7 @@ const STAGING_TABLES = [
 	"directory.stg_ans_qualifications",
 	"directory.stg_finess",
 	"directory.stg_ameli",
+	"directory.stg_ameli_cds",
 	"directory.stg_quarantine",
 ];
 
@@ -384,6 +391,12 @@ async function runLocked(
 					loadAmeli(sql, ameliFile.path, quarantine),
 				);
 			}
+			const ameliCdsFile = fileByKey.get("ameliCds");
+			if (ameliCdsFile) {
+				stats.ameliCdsLoad = await timer.run("load Ameli health centres", () =>
+					loadAmeliCds(sql, ameliCdsFile.path, quarantine),
+				);
+			}
 		} finally {
 			await quarantine.close();
 		}
@@ -452,14 +465,23 @@ async function runLocked(
 			merge.suppressions = await applySuppressions(tx, runId);
 			const finess = await timer.run("FINESS+ enrichment", () => enrichFromFiness(tx));
 			merge.finess = { ...finess, ids: undefined };
+			const establishments = await timer.run("FINESS+ establishments", () =>
+				mergeFinessEstablishments(tx, ctx, formerCommunes),
+			);
+			merge.establishments = { ...establishments, ids: undefined };
 			const geocoding = await timer.run("geocoding", () => geocodeSites(tx, sql, options, log));
 			merge.geocoding = { ...geocoding, labelledIds: undefined };
 			// Statistics for what this transaction wrote, which autovacuum cannot see (#90).
 			await timer.run("analyze merged tables", () => analyzeTables(tx, MERGED_TABLES));
-			const derived = await timer.run("derived fields", () => recomputeDerived(tx, ctx));
+			// The establishments' own places (#323) are removed with their establishment.
+			const derived = await timer.run("derived fields", () =>
+				recomputeDerived(tx, ctx, ["ans", FR_FINESS_SITE_SOURCE]),
+			);
 			merge.removedSites = derived.removedSites.length;
 			merge.indexableChanged = derived.indexableChanged;
 			merge.ameli = await timer.run("Ameli matching", () => matchAmeli(tx));
+			const ameliCds = await timer.run("Ameli health centres", () => matchAmeliCds(tx));
+			merge.ameliCds = { ...ameliCds, ids: undefined };
 			await timer.run("analyze derived fields", () => analyzeTables(tx, DERIVED_TABLES));
 			const examples = await unpublishedExamples(tx);
 			const models = await timer.run("read models", () => refreshReadModels(tx, runId, "FR"));
@@ -467,6 +489,8 @@ async function runLocked(
 			merge.siteTags = await enqueueSiteTags(tx, runId, [
 				...sites.ids,
 				...(finess.ids ?? []),
+				...establishments.ids,
+				...ameliCds.ids,
 				...geocoding.labelledIds,
 				...derived.removedSites,
 			]);
@@ -481,8 +505,10 @@ async function runLocked(
 			const breakerVerdict = verdict(breakers, approved);
 			const [totals] = await tx<Record<string, number>[]>`
 				SELECT
-					(SELECT count(*) FROM directory.practitioners WHERE country = 'FR' AND status = 'active')::integer AS practitioners,
-					(SELECT count(*) FROM directory.practitioners WHERE country = 'FR' AND indexable)::integer AS indexable,
+					(SELECT count(*) FROM directory.practitioners WHERE country = 'FR' AND id_scheme = 'RPPS' AND status = 'active')::integer AS practitioners,
+					(SELECT count(*) FROM directory.practitioners WHERE country = 'FR' AND id_scheme = 'RPPS' AND indexable)::integer AS indexable,
+					(SELECT count(*) FROM directory.practitioners WHERE country = 'FR' AND id_scheme = 'FR-FINESS' AND status = 'active')::integer AS establishments,
+					(SELECT count(*) FROM directory.practitioners WHERE country = 'FR' AND id_scheme = 'FR-FINESS' AND indexable)::integer AS establishments_indexable,
 					(SELECT count(*) FROM directory.sites WHERE source = 'ans' AND removed_at IS NULL)::integer AS sites,
 					(SELECT count(*) FROM directory.sites WHERE source = 'ans' AND removed_at IS NULL AND location IS NOT NULL)::integer AS located,
 					(SELECT count(*) FROM directory.sites WHERE source = 'ans' AND removed_at IS NULL AND geo_source = 'geocoder')::integer AS geocoded,
@@ -575,6 +601,7 @@ async function acquireFiles(
 				? local("finess", `${SOURCE_DIR_FILES.finess}.gz`, false, false)
 				: local("finess", SOURCE_DIR_FILES.finess, false, false),
 			local("ameli", SOURCE_DIR_FILES.ameli, true, false),
+			local("ameliCds", SOURCE_DIR_FILES.ameliCds, true, false),
 		]);
 		return found.filter((file): file is SourceFile => file !== null);
 	}
@@ -598,6 +625,14 @@ async function acquireFiles(
 			text: true,
 		}),
 	);
+	const ameliCds = optional("Ameli health centres", () =>
+		downloadFile({
+			key: "ameliCds",
+			url: options.ameliCdsUrl,
+			path: join(workDir, "ameli-cds.csv"),
+			text: true,
+		}),
+	);
 	const finess = optional("FINESS+", async () =>
 		downloadFile({
 			key: "finess",
@@ -606,7 +641,7 @@ async function acquireFiles(
 			text: false,
 		}),
 	);
-	const results = await Promise.all([...ans, ameli, finess]);
+	const results = await Promise.all([...ans, ameli, ameliCds, finess]);
 	return results.filter((file): file is SourceFile => file !== null);
 }
 
@@ -860,6 +895,15 @@ function summarizeChanges(merge: Record<string, unknown>) {
 			get("readModels.landing.deleted"),
 		searchDocs: get("readModels.search.written") + get("readModels.search.deleted"),
 		ameli: get("ameli.updated") + get("ameli.cleared"),
+		// The FINESS+ establishments' pages and places (#323), and Ameli's health centres.
+		establishments:
+			get("establishments.pages.inserted") +
+			get("establishments.pages.updated") +
+			get("establishments.sites.inserted") +
+			get("establishments.sites.updated") +
+			get("establishments.removed") +
+			get("ameliCds.updated") +
+			get("ameliCds.cleared"),
 		geocoded: get("geocoding.geocoded") + get("geocoding.centroid"),
 		labels: get("geocoding.labels.updated"),
 	};

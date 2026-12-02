@@ -1,4 +1,5 @@
 import { formatPhoneFr, parseEstablishmentSegment, withoutTrunkZero } from "@apercura/core";
+import { frEstablishmentSchemaTypeOf } from "@apercura/core/taxonomy";
 import {
 	Fact,
 	FactList,
@@ -40,7 +41,11 @@ import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, establishmentNode, graph, ids, webPageNode } from "~/lib/structured-data";
 import { databaseAvailable } from "~/server/db";
 import { establishmentOgImageOf } from "~/server/og/establishment-image";
-import { getEstablishment, sampleEstablishmentSlugs } from "~/server/queries/establishment";
+import {
+	type EstablishmentPage as EstablishmentView,
+	getEstablishment,
+	sampleEstablishmentSlugs,
+} from "~/server/queries/establishment";
 
 export const ensureStatic = "navigation";
 /**
@@ -76,15 +81,33 @@ async function resolve(params: Props["params"]) {
 	return {
 		locale,
 		page,
-		indexable: page.practitioners.some((practitioner) => practitioner.indexable),
+		// An establishment of a kind listed (#323), or a place where a practitioner with an indexed
+		// page works.
+		indexable:
+			Boolean(page.establishment?.indexable) ||
+			page.practitioners.some((practitioner) => practitioner.indexable),
 		href: { pathname: "/etablissement/[slug]", params: { slug: page.slug } } as const,
 	};
+}
+
+/** What the establishment is: its kind of FINESS+ (#323), else the kind of place. */
+function kindOf(
+	page: EstablishmentView,
+	labels: Awaited<ReturnType<typeof getTaxonomyLabels>>,
+): string | null {
+	const own = page.establishment
+		? labels.occupation(page.establishment.listingSlug, "other", page.establishment.professionCode)
+		: null;
+	return own ?? labels.practiceKind(page.kind);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale, page, indexable, href } = await resolve(params);
 	const t = await getTranslations({ locale, namespace: "Establishment" });
+	const labels = await getTaxonomyLabels(locale);
 	const place = page.commune ? shortPlaceName(page.commune.name) : null;
+	const kind = kindOf(page, labels) ?? "";
+	const phone = page.phone ? "yes" : "no";
 	return pageMetadata({
 		locale,
 		href,
@@ -93,14 +116,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			t("metaTitle", { name: page.name }),
 		]),
 		description: fitText(
-			[
-				t("metaDescription", {
-					name: page.name,
-					count: page.practitioners.length,
-					// The switchboard is named only when the establishment publishes one.
-					phone: page.phone ? "yes" : "no",
-				}),
-			],
+			page.practitioners.length > 0 || !page.establishment
+				? [
+						t("metaDescription", {
+							name: page.name,
+							count: page.practitioners.length,
+							// The switchboard is named only when the establishment publishes one.
+							phone,
+						}),
+					]
+				: place
+					? [
+							t("metaDescriptionOwn", { name: page.name, kind, place, phone }),
+							t("metaDescriptionOwnShort", { name: page.name, kind, place }),
+						]
+					: [t("metaDescriptionOwnNoPlace", { name: page.name, kind, phone })],
 			DESCRIPTION_MAX,
 		),
 		indexable,
@@ -118,16 +148,33 @@ export default async function EstablishmentPage({ params }: Props) {
 	const labels = await getTaxonomyLabels(locale);
 	const mapStrings = await getMapStrings(locale);
 	const lines = addressLines(page);
-	// Where the facts come from and when they were imported, printed under them.
+	const kind = kindOf(page, labels);
+	const own = page.establishment;
+	const place = page.commune ? shortPlaceName(page.commune.name) : null;
+	// Where the facts come from and when they were imported, printed under them: the registry
+	// and FINESS+ for a place where practitioners work, FINESS+ (and Ameli's list of health
+	// centres for its phone or its care) for an establishment alone (#323).
+	const source =
+		page.practitioners.length > 0
+			? t("source")
+			: own && (page.phoneSource === "ameli" || own.specialties.length > 0)
+				? t("sourceFinessAmeli")
+				: t("sourceFiness");
 	const provenance = (
 		<ProvenanceNote
 			locale={locale}
 			sourceLabel={tP("source.label")}
-			source={t("source")}
+			source={source}
 			updatedLabel={tP("source.updated")}
 			updatedAt={page.updatedAt}
 		/>
 	);
+	// A pharmacy, a laboratory or a centre answers its own phone; a hospital's switchboard puts
+	// the patient through to the department.
+	const callStatement = own && page.kind !== "hospital" ? t("action.callDirect") : t("action.call");
+	const specialties = (own?.specialties ?? [])
+		.map((slug) => labels.listing(slug))
+		.filter((name): name is string => Boolean(name));
 	const precise = page.geoPrecision === "address" || page.geoPrecision === "street";
 	const coordinates =
 		precise && page.latitude !== null && page.longitude !== null
@@ -183,6 +230,7 @@ export default async function EstablishmentPage({ params }: Props) {
 					establishmentNode({
 						url,
 						kind: page.kind,
+						schemaType: own ? frEstablishmentSchemaTypeOf(own.professionCode) : null,
 						name: page.name,
 						finess: page.finessEt,
 						addressLine: page.addressLine,
@@ -202,9 +250,7 @@ export default async function EstablishmentPage({ params }: Props) {
 						<Stamp ink="outlined" className="w-full min-w-0 sm:w-fit sm:min-w-[22rem]">
 							<div className="flex flex-col gap-1 px-4 pt-3 pb-3.5 sm:px-5 sm:pt-4">
 								<h1 className="type-headline">{page.name}</h1>
-								{labels.practiceKind(page.kind) ? (
-									<p className="text-lead">{labels.practiceKind(page.kind)}</p>
-								) : null}
+								{kind ? <p className="text-lead">{kind}</p> : null}
 								<p className="text-meta">{lines.join(", ")}</p>
 							</div>
 							<StampFoot>
@@ -215,10 +261,11 @@ export default async function EstablishmentPage({ params }: Props) {
 							</StampFoot>
 						</Stamp>
 						<p className="max-w-[60ch] text-lead text-ink">
-							{t("lead", {
-								count: page.practitioners.length,
-								kind: labels.practiceKind(page.kind) ?? "",
-							})}
+							{page.practitioners.length > 0 || !own
+								? t("lead", { count: page.practitioners.length, kind: kind ?? "" })
+								: place
+									? t("leadOwn", { kind: kind ?? "", place })
+									: t("leadOwnNoPlace", { kind: kind ?? "" })}
 						</p>
 					</div>
 				}
@@ -234,7 +281,7 @@ export default async function EstablishmentPage({ params }: Props) {
 								<NextStep
 									kind="call"
 									title={tP("action.title")}
-									statement={t("action.call")}
+									statement={callStatement}
 									action={
 										<ActionLink href={`tel:${phone.e164}`} icon={<PhoneIcon />}>
 											{tP("action.call.label", { phone: phone.display })}
@@ -302,40 +349,46 @@ export default async function EstablishmentPage({ params }: Props) {
 										) : null
 									}
 								/>
+								{specialties.length > 0 ? (
+									// What a health centre offers, from Ameli's list (#323).
+									<Fact label={t("specialties")} value={specialties.join(", ")} />
+								) : null}
 							</FactList>
 							{provenance}
 						</Place>
 					</div>
 				</div>
 
-				<PageSection
-					id="practitioners-heading"
-					title={t("practitionersHeading", { count: page.practitioners.length })}
-					intro={t("practitionersIntro")}
-				>
-					<div className={rhythm.blocks}>
-						{sortedGroups.map((group) => (
-							<div key={group.slug} className={rhythm.group}>
-								<h3 className="type-subtitle text-ink">{group.label}</h3>
-								<ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-									{group.items.map((practitioner) => (
-										<li key={practitioner.id}>
-											<Link
-												href={{
-													pathname: "/praticien/[slug]",
-													params: { slug: practitioner.slug },
-												}}
-												className={`link ${standaloneLink} text-body`}
-											>
-												{labels.personName(practitioner)}
-											</Link>
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</div>
-				</PageSection>
+				{page.practitioners.length > 0 ? (
+					<PageSection
+						id="practitioners-heading"
+						title={t("practitionersHeading", { count: page.practitioners.length })}
+						intro={t("practitionersIntro")}
+					>
+						<div className={rhythm.blocks}>
+							{sortedGroups.map((group) => (
+								<div key={group.slug} className={rhythm.group}>
+									<h3 className="type-subtitle text-ink">{group.label}</h3>
+									<ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+										{group.items.map((practitioner) => (
+											<li key={practitioner.id}>
+												<Link
+													href={{
+														pathname: "/praticien/[slug]",
+														params: { slug: practitioner.slug },
+													}}
+													className={`link ${standaloneLink} text-body`}
+												>
+													{labels.personName(practitioner)}
+												</Link>
+											</li>
+										))}
+									</ul>
+								</div>
+							))}
+						</div>
+					</PageSection>
+				) : null}
 			</PageFrame>
 		</PublicPage>
 	);

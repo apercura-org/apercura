@@ -1148,9 +1148,11 @@ export async function matchAmeliPhones(tx: TransactionSql) {
 		FROM ameli_phones x
 		WHERE a.id = x.activity_id AND a.ameli_phone IS DISTINCT FROM x.phone
 	`;
+	// Registry activities only: an establishment's phone from Ameli's list of health centres is
+	// matched on its own (`matchAmeliCds`, #323).
 	const cleared = await tx`
 		UPDATE directory.activities a SET ameli_phone = NULL, updated_at = now()
-		WHERE a.ameli_phone IS NOT NULL
+		WHERE a.ameli_phone IS NOT NULL AND a.source = 'ans'
 			AND NOT EXISTS (SELECT 1 FROM ameli_phones x WHERE x.activity_id = a.id)
 	`;
 	const coverage = await tx<
@@ -1296,7 +1298,8 @@ export async function recomputeDerived(
 				p.status = 'active'
 				-- Withheld by the app while a removal request is checked: stays hidden.
 				AND p.withheld_at IS NULL
-				AND p.profession_code = ANY (${ctx.professions}::text[])
+				-- A French establishment's page (#323) is in every import's scope.
+				AND (p.profession_code = ANY (${ctx.professions}::text[]) OR p.id_scheme = 'FR-FINESS')
 				-- Not suppressed (at most one row: suppressions are unique per national id).
 				AND x.national_id IS NULL
 				-- At least one patient-facing place in a commune.

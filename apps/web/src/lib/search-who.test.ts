@@ -17,7 +17,11 @@ describe("whoFilter", () => {
 		// "psychologue" is mapped but not imported in France: not a name search.
 		expect(resolveSearchTerm("psychologue", "FR")).toEqual({ kind: "unlisted" });
 		expect(whoFilter("psychologue", resolveSearchTerm("psychologue", "FR"))).toBeNull();
-		expect(whoFilter("pharmacie", resolveSearchTerm("pharmacie", "FR"))).toBeNull();
+		expect(whoFilter("opticien", resolveSearchTerm("opticien", "FR"))).toBeNull();
+		// France lists its pharmacies since #323: a listing, not a name.
+		expect(whoFilter("pharmacie", resolveSearchTerm("pharmacie", "FR"))).toEqual({
+			listingSlug: "pharmacie",
+		});
 	});
 
 	it("searches by name when the text names no care, and by nothing when it is empty", () => {

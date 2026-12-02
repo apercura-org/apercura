@@ -4,6 +4,7 @@ import {
 	LV_STATE_CITIES,
 	OSLO_MUNICIPALITY,
 } from "@apercura/core/country";
+import { FR_ESTABLISHMENT_LISTING_SLUGS } from "@apercura/core/taxonomy";
 import type { Sql } from "@apercura/db";
 import { EE_TOWN_CODES } from "~/lib/places";
 
@@ -106,6 +107,35 @@ const NOT_CITY = (alias: string) =>
 	`NOT (${alias}.country = 'FR' AND ${alias}.code = '75056') AND NOT (${alias}.country = 'AT' AND ${alias}.code = '90001') AND NOT (${alias}.country = 'DE' AND ${alias}.kind = 'commune' AND ${alias}.code LIKE '_____000') AND NOT (${alias}.country = 'EE' AND ${alias}.kind = 'commune' AND ${alias}.code IN (${EE_TOWN_CODES})) AND NOT (${alias}.country = 'PL' AND ${alias}.kind = 'commune' AND substr(${alias}.code, 3, 1) IN ('6', '7', '8', '9')) AND NOT (${alias}.country = 'NO' AND ${alias}.kind = 'commune' AND ${alias}.code = '${OSLO_MUNICIPALITY}') AND NOT (${alias}.country = 'FI' AND ${alias}.kind = 'commune' AND ${alias}.code = '091') AND NOT (${alias}.country = 'LT' AND ${alias}.kind = 'commune' AND ${alias}.code IN (${LT_CITY_CODES})) AND NOT (${alias}.country = 'LV' AND ${alias}.kind = 'commune' AND ${alias}.code IN (${LV_STATE_CITIES.map((code) => `'${code}'`).join(", ")})) AND NOT (${alias}.country = 'SE' AND ${alias}.kind = 'commune' AND ${alias}.code = '${GOTLAND_MUNICIPALITY}')`;
 
 /**
+ * A French establishment's own page of FINESS+ (#323), by its read model's row (`alias`, a
+ * `practitioner_pages` row): its URL is `/etablissement/{slug}`, listed among the establishments,
+ * never among the practitioners.
+ */
+const ESTABLISHMENT_PAGE = (alias: string) =>
+	`(${alias}.country = 'FR' AND coalesce(${alias}.listing_slug, '') IN (${FR_ESTABLISHMENT_LISTING_SLUGS.map((slug) => `'${slug}'`).join(", ")}))`;
+
+/**
+ * The establishment pages, one row per page and indexed practitioner or establishment (`id` the
+ * site that holds the slug, `country`, `slug`, `updated_at`): a place with a slug where a
+ * practitioner (or the establishment itself) with an indexed page works, and an establishment of
+ * FINESS+ whose slug a registry site holds (its page from before #323, with no indexed
+ * practitioner left there).
+ */
+const ESTABLISHMENT_PAGES = `
+	SELECT s.id, s.slug, pg.country, greatest(s.updated_at, pg.content_updated_at) AS updated_at
+	FROM directory.sites s
+	JOIN directory.activities a ON a.site_id = s.id AND a.removed_at IS NULL AND NOT a.hidden
+		AND a.practice_kind IN ('office', 'health_center', 'hospital')
+	JOIN directory.practitioner_pages pg ON pg.practitioner_id = a.practitioner_id AND pg.indexable
+	WHERE s.slug IS NOT NULL AND s.removed_at IS NULL
+	UNION ALL
+	SELECT s.id, s.slug, pg.country, greatest(s.updated_at, pg.content_updated_at)
+	FROM directory.practitioner_pages pg
+	JOIN directory.sites s ON s.slug = pg.slug AND s.removed_at IS NULL
+	WHERE pg.indexable AND ${ESTABLISHMENT_PAGE("pg")}
+`;
+
+/**
  * Non-empty chunks of every kind and market, with the latest change in each, once per language of
  * a market of several (`inEveryLanguage`).
  */
@@ -115,7 +145,7 @@ export async function selectSitemapChunks(sql: Sql): Promise<SitemapChunk[]> {
 			practitioner_id / ${SITEMAP_CHUNK} AS chunk,
 			to_char(max(content_updated_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS lastmod,
 			count(*)::integer AS urls
-		FROM directory.practitioner_pages WHERE indexable
+		FROM directory.practitioner_pages pg WHERE indexable AND NOT ${sql.unsafe(ESTABLISHMENT_PAGE("pg"))}
 		GROUP BY 1, 3
 		UNION ALL
 		SELECT lower(lp.country), 'listes', lp.id / ${SITEMAP_CHUNK},
@@ -134,14 +164,10 @@ export async function selectSitemapChunks(sql: Sql): Promise<SitemapChunk[]> {
 		WHERE lp.indexable
 		GROUP BY 1, 3
 		UNION ALL
-		SELECT lower(pg.country), 'etablissements', s.id / ${SITEMAP_CHUNK},
-			to_char(max(greatest(s.updated_at, pg.content_updated_at)) AT TIME ZONE 'UTC', 'YYYY-MM-DD'),
-			count(DISTINCT s.id)::integer
-		FROM directory.sites s
-		JOIN directory.activities a ON a.site_id = s.id AND a.removed_at IS NULL AND NOT a.hidden
-			AND a.practice_kind IN ('office', 'health_center', 'hospital')
-		JOIN directory.practitioner_pages pg ON pg.practitioner_id = a.practitioner_id AND pg.indexable
-		WHERE s.slug IS NOT NULL AND s.removed_at IS NULL
+		SELECT lower(e.country), 'etablissements', e.id / ${SITEMAP_CHUNK},
+			to_char(max(e.updated_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD'),
+			count(DISTINCT e.id)::integer
+		FROM (${sql.unsafe(ESTABLISHMENT_PAGES)}) e
 		GROUP BY 1, 3
 		ORDER BY 1 DESC, 2, 3
 	`;
@@ -163,8 +189,8 @@ export function selectSitemapEntries(
 			return sql<SitemapEntry[]>`
 				SELECT '/praticien/' || slug AS path,
 					to_char(content_updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS lastmod
-				FROM directory.practitioner_pages
-				WHERE indexable AND country = ${country}
+				FROM directory.practitioner_pages pg
+				WHERE indexable AND country = ${country} AND NOT ${sql.unsafe(ESTABLISHMENT_PAGE("pg"))}
 					AND practitioner_id >= ${from} AND practitioner_id < ${to}
 				ORDER BY practitioner_id
 			`;
@@ -205,17 +231,12 @@ export function selectSitemapEntries(
 			`;
 		case "etablissements":
 			return sql<SitemapEntry[]>`
-				SELECT '/etablissement/' || s.slug AS path,
-					to_char(max(greatest(s.updated_at, pg.content_updated_at)) AT TIME ZONE 'UTC', 'YYYY-MM-DD')
-						AS lastmod
-				FROM directory.sites s
-				JOIN directory.activities a ON a.site_id = s.id AND a.removed_at IS NULL AND NOT a.hidden
-					AND a.practice_kind IN ('office', 'health_center', 'hospital')
-				JOIN directory.practitioner_pages pg ON pg.practitioner_id = a.practitioner_id
-					AND pg.indexable AND pg.country = ${country}
-				WHERE s.slug IS NOT NULL AND s.removed_at IS NULL AND s.id >= ${from} AND s.id < ${to}
-				GROUP BY s.id, s.slug
-				ORDER BY s.id
+				SELECT '/etablissement/' || e.slug AS path,
+					to_char(max(e.updated_at) AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS lastmod
+				FROM (${sql.unsafe(ESTABLISHMENT_PAGES)}) e
+				WHERE e.country = ${country} AND e.id >= ${from} AND e.id < ${to}
+				GROUP BY e.id, e.slug
+				ORDER BY e.id
 			`;
 	}
 }

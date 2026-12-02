@@ -1,4 +1,5 @@
 import { isHrDerivedScheme } from "@apercura/core";
+import type { FrEstablishmentSchemaType } from "@apercura/core/taxonomy";
 import {
 	HR_DENTIST,
 	HR_FAMILY_DOCTOR,
@@ -13,6 +14,7 @@ import type {
 	BreadcrumbList,
 	CategoryCode,
 	Dentist,
+	DiagnosticLab,
 	GeoCoordinates,
 	Graph,
 	Hospital,
@@ -993,6 +995,11 @@ export function practitionerNodes(input: PractitionerInput): Thing[] {
 export type EstablishmentInput = AddressInput & {
 	url: string;
 	kind: string;
+	/**
+	 * The schema.org type of the establishment's kind (`Pharmacy`, `DiagnosticLab`, `MedicalOrganization`,
+	 * #323), when FINESS+ gives one of the kinds listed; else the place's kind decides.
+	 */
+	schemaType?: FrEstablishmentSchemaType | null;
 	name: string;
 	finess: string;
 	coordinates: { lat: number; lon: number } | null;
@@ -1001,10 +1008,13 @@ export type EstablishmentInput = AddressInput & {
 
 const ESTABLISHMENT_TYPES = { hospital: "Hospital", health_center: "MedicalClinic" } as const;
 
-/** A hospital or health center, with its FINESS number. */
+/** A pharmacy, a hospital, a health centre, a laboratory or a nursing home, with its FINESS number. */
 export function establishmentNode(input: EstablishmentInput): Thing {
 	return compact({
-		"@type": ESTABLISHMENT_TYPES[input.kind as keyof typeof ESTABLISHMENT_TYPES] ?? "MedicalClinic",
+		"@type":
+			input.schemaType ??
+			ESTABLISHMENT_TYPES[input.kind as keyof typeof ESTABLISHMENT_TYPES] ??
+			"MedicalClinic",
 		"@id": ids.establishment(input.url),
 		url: input.url,
 		name: input.name,
@@ -1013,7 +1023,7 @@ export function establishmentNode(input: EstablishmentInput): Thing {
 		geo: input.coordinates ? geoCoordinates(input.coordinates) : undefined,
 		telephone: e164(input.phone),
 		mainEntityOfPage: ref(ids.webPage(input.url)),
-	} as Hospital | MedicalClinic | MedicalOrganization);
+	} as Hospital | MedicalClinic | MedicalOrganization | Pharmacy | DiagnosticLab);
 }
 
 /** Keys that must never appear in Apercura's structured data (deontology, R.4127-19-1). */

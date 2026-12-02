@@ -1,10 +1,31 @@
 import "server-only";
 
+import { FR_FINESS_SCHEME } from "@apercura/core/taxonomy";
 import { cacheLife, cacheTag } from "next/cache";
 import { label } from "~/lib/practitioner-view";
 import { cacheTags } from "../cache-tags";
 import { getSql } from "../db";
 import type { PlaceRef, PractitionerLink } from "./types";
+
+/**
+ * The establishment's own page of FINESS+ (#323): one of the kinds a patient visits or contacts
+ * (a pharmacy, an EHPAD, a laboratory…), published whether or not a practitioner works there.
+ */
+export type EstablishmentOwn = {
+	/** Its page's row (`practitioners`, scheme `FR-FINESS`). */
+	id: number;
+	/** The kind's listing (`pharmacie`, `ehpad`…). */
+	listingSlug: string;
+	professionCode: string;
+	indexable: boolean;
+	/** Its own place (`sites`, source `finess`), whose tag its changes send. */
+	siteId: number;
+	/**
+	 * Ameli's list of health centres (#323): the listings of the specialties the centre offers,
+	 * when it matches (same FINESS number and postcode); empty otherwise.
+	 */
+	specialties: string[];
+};
 
 export type EstablishmentPage = {
 	siteId: number;
@@ -20,8 +41,12 @@ export type EstablishmentPage = {
 	longitude: number | null;
 	geoPrecision: string | null;
 	phone: string | null;
+	/** Where the phone comes from: the registry's site or FINESS+ (`registry`), or Ameli's list. */
+	phoneSource: "registry" | "ameli" | null;
 	commune: PlaceRef | null;
 	department: PlaceRef | null;
+	/** The establishment's own page of FINESS+, when it is one of the kinds listed. */
+	establishment: EstablishmentOwn | null;
 	/** Practitioners with a public page and a patient-facing activity here, alphabetical. */
 	practitioners: (PractitionerLink & { indexable: boolean })[];
 	updatedAt: string;
@@ -32,10 +57,47 @@ export type EstablishmentLookup =
 	| { kind: "moved"; slug: string }
 	| { kind: "not_found" };
 
+type SiteRow = {
+	siteId: number;
+	slug: string | null;
+	name: string;
+	kind: string;
+	finessEt: string;
+	addressLine: string | null;
+	addressComplement: string | null;
+	postcode: string | null;
+	placeName: string | null;
+	placeId: number | null;
+	latitude: number | null;
+	longitude: number | null;
+	geoPrecision: string | null;
+	phone: string | null;
+	updatedAt: string;
+};
+
+/** A site's facts as the page prints them (`s` its alias, `pl` its place's). */
+const SITE_COLUMNS = `
+	s.id AS "siteId", s.slug, coalesce(s.finess_name, s.name, s.slug) AS name, s.kind,
+	s.finess_et AS "finessEt", coalesce(s.geo_address_line, s.address_line) AS "addressLine",
+	s.address_complement AS "addressComplement", s.postcode,
+	directory.address_town(s.country_code, s.commune_label, pl.name) AS "placeName",
+	s.place_id AS "placeId",
+	round(ST_Y(s.location::geometry)::numeric, 6)::float8 AS latitude,
+	round(ST_X(s.location::geometry)::numeric, 6)::float8 AS longitude,
+	s.geo_precision AS "geoPrecision", s.phone,
+	to_char(s.updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS "updatedAt"
+`;
+
 /**
- * An establishment page by its slug, or by its trailing FINESS number when the
- * name part is outdated (308). An establishment without any practitioner page
- * has nothing to show: 404.
+ * An establishment page by its slug, or by its trailing FINESS number when the name part is
+ * outdated (308). The page is an establishment of FINESS+ of a kind listed (#323), with the
+ * practitioners who work there if any, or a registry site with at least one practitioner page:
+ * anything else has nothing to show (404).
+ *
+ * A page that existed before #323 keeps its URL: the registry's site of the number holds the
+ * slug, and the establishment's own page (`practitioners`, scheme `FR-FINESS`) has the same one.
+ * The facts are the registry site's when it has the slug (as before), else the establishment's
+ * own place's.
  */
 export async function getEstablishment(slug: string, finess: string): Promise<EstablishmentLookup> {
 	"use cache";
@@ -44,45 +106,71 @@ export async function getEstablishment(slug: string, finess: string): Promise<Es
 	cacheTag(cacheTags.coarse.site);
 	const sql = getSql();
 
-	type Row = Omit<EstablishmentPage, "commune" | "department" | "practitioners"> & {
-		placeId: number | null;
+	type OwnRow = EstablishmentOwn & {
+		slug: string;
+		ameliPhone: string | null;
+		status: string;
 	};
-	const [site] = await sql<Row[]>`
-		SELECT s.id AS "siteId", s.slug, coalesce(s.finess_name, s.name, s.slug) AS name, s.kind,
-			s.finess_et AS "finessEt", coalesce(s.geo_address_line, s.address_line) AS "addressLine",
-			s.address_complement AS "addressComplement", s.postcode,
-			-- The town the address writes, as the practitioner pages print it (#278).
-			directory.address_town(s.country_code, s.commune_label, pl.name) AS "placeName",
-			s.place_id AS "placeId",
-			round(ST_Y(s.location::geometry)::numeric, 6)::float8 AS latitude,
-			round(ST_X(s.location::geometry)::numeric, 6)::float8 AS longitude,
-			s.geo_precision AS "geoPrecision", s.phone,
-			to_char(s.updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS "updatedAt"
+	const [own] = await sql<OwnRow[]>`
+		SELECT p.id, p.slug, p.listing_slug AS "listingSlug", p.profession_code AS "professionCode",
+			p.indexable, p.status, s.id AS "siteId", a.ameli_phone AS "ameliPhone",
+			coalesce(s.ameli_specialties, '{}') AS specialties
+		FROM directory.practitioners p
+		JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+		JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+		WHERE p.country = 'FR' AND p.id_scheme = ${FR_FINESS_SCHEME} AND p.status = 'active'
+			AND p.withheld_at IS NULL AND (p.slug = ${slug} OR p.national_id = ${finess})
+		ORDER BY (p.slug = ${slug}) DESC, p.id
+		LIMIT 1
+	`;
+	// The registry's site that holds the page's slug, as before #323.
+	const [held] = await sql<SiteRow[]>`
+		SELECT ${sql.unsafe(SITE_COLUMNS)}
 		FROM directory.sites s
 		LEFT JOIN directory.places pl ON pl.id = s.place_id
 		WHERE s.removed_at IS NULL AND s.slug IS NOT NULL
-			AND (s.slug = ${slug} OR s.finess_et = ${finess})
-		ORDER BY (s.slug = ${slug}) DESC, s.id
+			AND (s.slug = ${own?.slug ?? slug} OR s.finess_et = ${finess})
+		ORDER BY (s.slug = ${own?.slug ?? slug}) DESC, s.id
 		LIMIT 1
 	`;
-	if (!site) return { kind: "not_found" };
-	cacheTag(cacheTags.site(site.siteId));
-	if (site.slug !== slug) return { kind: "moved", slug: site.slug };
+	const canonical = own?.slug ?? held?.slug ?? null;
+	if (!canonical) return { kind: "not_found" };
+	if (own) cacheTag(cacheTags.site(own.siteId));
+	if (held) cacheTag(cacheTags.site(held.siteId));
+	if (canonical !== slug) return { kind: "moved", slug: canonical };
 
+	const [site] =
+		held && held.slug === canonical
+			? [held]
+			: own
+				? await sql<SiteRow[]>`
+						SELECT ${sql.unsafe(SITE_COLUMNS)}
+						FROM directory.sites s
+						LEFT JOIN directory.places pl ON pl.id = s.place_id
+						WHERE s.id = ${own.siteId}
+					`
+				: [];
+	if (!site) return { kind: "not_found" };
+
+	// The practitioners of every live place of the number (the registry may file several
+	// structures under one), the establishment's own page aside.
 	type Listed = PractitionerLink & { indexable: boolean };
 	const rows = await sql<(Listed & { sort_last: string; sort_first: string })[]>`
 		SELECT DISTINCT p.id, p.slug, p.title_code AS "titleCode", p.civility_code AS "civilityCode",
 			p.first_name AS "firstName", p.last_name AS "lastName", p.listing_slug AS "listingSlug",
 			p.indexable, directory.text_norm(p.last_name) AS sort_last,
 			directory.text_norm(p.first_name) AS sort_first
-		FROM directory.activities a
-		JOIN directory.practitioners p ON p.id = a.practitioner_id AND p.status = 'active'
-		JOIN directory.practitioner_pages pg ON pg.practitioner_id = p.id
-		WHERE a.site_id = ${site.siteId} AND a.removed_at IS NULL AND NOT a.hidden
+		FROM directory.sites s
+		JOIN directory.activities a ON a.site_id = s.id AND a.removed_at IS NULL AND NOT a.hidden
 			AND a.practice_kind IN ('office', 'health_center', 'hospital')
+		JOIN directory.practitioners p ON p.id = a.practitioner_id AND p.status = 'active'
+			AND p.id_scheme <> ${FR_FINESS_SCHEME}
+		JOIN directory.practitioner_pages pg ON pg.practitioner_id = p.id
+		WHERE s.removed_at IS NULL
+			AND (s.id = ${site.siteId} OR (s.finess_et = ${site.finessEt} AND s.slug IS NULL))
 		ORDER BY sort_last, sort_first, p.id
 	`;
-	if (rows.length === 0) return { kind: "not_found" };
+	if (rows.length === 0 && !own) return { kind: "not_found" };
 	const practitioners: Listed[] = rows.map(
 		({ sort_last: _last, sort_first: _first, ...item }) => item,
 	);
@@ -99,22 +187,44 @@ export async function getEstablishment(slug: string, finess: string): Promise<Es
 				WHERE c.id = ${site.placeId}
 			`
 		: [];
-	const { placeId: _placeId, ...rest } = site;
-	rest.name = label(rest.name) ?? rest.name;
-	rest.addressLine = label(rest.addressLine);
-	rest.addressComplement = label(rest.addressComplement);
+	// The establishment's own number, else the registry site's, else Ameli's (#290, #323).
+	const [ownSite] =
+		own && own.siteId !== site.siteId
+			? await sql<{ phone: string | null }[]>`
+					SELECT phone FROM directory.sites WHERE id = ${own.siteId}
+				`
+			: [];
+	const registryPhone = site.phone ?? ownSite?.phone ?? null;
+	const phone = registryPhone ?? own?.ameliPhone ?? null;
+	const { placeId: _placeId, slug: _slug, ...rest } = site;
 	return {
 		kind: "found",
 		page: {
 			...rest,
+			slug: canonical,
+			name: label(rest.name) ?? rest.name,
+			addressLine: label(rest.addressLine),
+			addressComplement: label(rest.addressComplement),
+			phone,
+			phoneSource: registryPhone ? "registry" : phone ? "ameli" : null,
 			commune: places.find((place) => place.kind !== "department") ?? null,
 			department: places.find((place) => place.kind === "department") ?? null,
+			establishment: own
+				? {
+						id: own.id,
+						listingSlug: own.listingSlug,
+						professionCode: own.professionCode,
+						indexable: own.indexable,
+						siteId: own.siteId,
+						specialties: own.specialties,
+					}
+				: null,
 			practitioners,
 		},
 	};
 }
 
-/** Establishment slugs prerendered at build time. */
+/** Establishment slugs prerendered at build time: the largest hospitals, else establishments. */
 export async function sampleEstablishmentSlugs(limit: number): Promise<string[]> {
 	const rows = await getSql()<{ slug: string }[]>`
 		SELECT s.slug FROM directory.sites s

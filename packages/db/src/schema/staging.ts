@@ -93,6 +93,26 @@ export const stgFiness = directory.table("stg_finess", {
 	latitude: text(),
 	longitude: text(),
 	phone: text(),
+	/** The street line (`ligneQuatre`, else number, street type and name), #323. */
+	addressLine: text(),
+	/** The building or place name (`complementPointGeographique`, `lieuDit` but a PO box). */
+	addressComplement: text(),
+	/** The town the address writes (`ligneAcheminement`), without a CEDEX. */
+	city: text(),
+});
+
+/**
+ * Ameli's list of health centres (`liste-cds`, #323): one row per centre and specialty offered,
+ * keyed by the centre's FINESS ET number.
+ */
+export const stgAmeliCds = directory.table("stg_ameli_cds", {
+	lineNo: integer().notNull(),
+	finessEt: text().notNull(),
+	specialtyCode: text(),
+	/** E.164, French numbers only. */
+	phone: text(),
+	postcode: text(),
+	typeCode: text(),
 });
 
 /** Ameli (Cnam) directory rows for the professions in scope. */

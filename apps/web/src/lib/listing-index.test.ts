@@ -40,7 +40,10 @@ describe("listing index", () => {
 		expect(suggestListings("kine", "fr").map((entry) => entry.slug)).toContain(
 			"masseur-kinesitherapeute",
 		);
-		expect(suggestListings("psycholog", "fr")).toEqual([]);
+		// The psychologists are mapped but not imported: only the mental health centres (#323).
+		expect(suggestListings("psycholog", "fr").map((entry) => entry.slug)).toEqual([
+			"centre-medico-psychologique",
+		]);
 		expect(suggestListings("", "fr")).toEqual([]);
 	});
 
@@ -102,7 +105,8 @@ describe("listing index", () => {
 		expect(resolveListing("Clínica dental", "ES")).toBe("dentistas");
 		expect(resolveListing("farmacia", "ES")).toBe("farmacias");
 		expect(resolveListing("Cardiólogos", "ES")).toBe("cardiologos");
-		expect(resolveListing("Farmacias", "FR")).toBeNull();
+		// France's pharmacies (#323), as its Spanish interface names them.
+		expect(resolveListing("Farmacias", "FR")).toBe("pharmacie");
 		expect(suggestListings("Cardiol", "es").map((entry) => entry.slug)).not.toContain(
 			"cardiologos",
 		);
@@ -194,7 +198,8 @@ describe("Italy's listings", () => {
 		expect(resolveListing("Farmacie", "IT")).toBe("farmacie");
 		expect(resolveListing("Farmacia", "IT")).toBe("farmacie");
 		expect(resolveListing("Casa di cura accreditata", "IT")).toBe("case-di-cura");
-		expect(resolveListing("Farmacie", "FR")).toBeNull();
+		// France's pharmacies (#323), as its Italian interface names them.
+		expect(resolveListing("Farmacie", "FR")).toBe("pharmacie");
 		expect(suggestListings("ospedal", "it").map((entry) => entry.slug)).not.toContain("ospedali");
 	});
 });
