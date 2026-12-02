@@ -228,13 +228,14 @@ export function periodOfName(name: string): number | null {
 
 /**
  * The download URL of the latest CSV resource of a dataset of a CKAN portal
- * (opendata.nhs.scot, OpenDataNI), from its `package_show` answer: among the CSV resources
- * whose name matches `pattern`, the one of the latest period its name gives, then the most
+ * (opendata.nhs.scot, OpenDataNI), from its `package_show` answer: among the resources of the
+ * format (`CSV`, the RQIA's `XLSX`) whose name matches `pattern`, the one of the latest period its name gives, then the most
  * recently created.
  */
 export function latestResourceUrl(
 	packageShow: unknown,
 	pattern: RegExp = /./,
+	format = "CSV",
 ): { url: string; name: string; created: string } {
 	const resources = (
 		(packageShow as { result?: { resources?: unknown[] } })?.result?.resources ?? []
@@ -245,7 +246,7 @@ export function latestResourceUrl(
 				typeof r.url === "string" &&
 				typeof r.name === "string" &&
 				typeof r.created === "string" &&
-				String(r.format ?? "").toUpperCase() === "CSV" &&
+				String(r.format ?? "").toUpperCase() === format &&
 				pattern.test(r.name)
 			);
 		},
@@ -255,6 +256,6 @@ export function latestResourceUrl(
 			(periodOfName(b.name) ?? -1) - (periodOfName(a.name) ?? -1) ||
 			(a.created < b.created ? 1 : a.created > b.created ? -1 : 0),
 	)[0];
-	if (!latest) throw new Error("no CSV resource in the dataset");
+	if (!latest) throw new Error(`no ${format} resource in the dataset`);
 	return { url: latest.url, name: latest.name, created: latest.created };
 }

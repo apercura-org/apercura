@@ -11,9 +11,7 @@ import {
 	EE_DEFAULT_PROFESSIONS,
 	ES_DEFAULT_PROFESSIONS,
 	FI_DEFAULT_PROFESSIONS,
-	GB_DENTAL_PRACTICE,
-	GB_GP_PRACTICE,
-	GB_PHARMACY,
+	GB_DEFAULT_PROFESSIONS,
 	HR_DEFAULT_PROFESSIONS,
 	IE_DEFAULT_PROFESSIONS,
 	IS_DEFAULT_PROFESSIONS,
@@ -132,7 +130,7 @@ export async function HomeDirectory({ locale }: { locale: Locale }) {
 
 /** The profession codes a market counts, a row per listing (Austria: doctors and dentists). */
 const COUNTED: Readonly<Record<Exclude<MarketCountry, "FR" | "AT">, readonly string[]>> = {
-	GB: [GB_GP_PRACTICE, GB_DENTAL_PRACTICE, GB_PHARMACY],
+	GB: GB_DEFAULT_PROFESSIONS,
 	CZ: CZ_DEFAULT_PROFESSIONS,
 	ES: ES_DEFAULT_PROFESSIONS,
 	IT: IT_DEFAULT_PROFESSIONS,

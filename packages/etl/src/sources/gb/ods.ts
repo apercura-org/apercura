@@ -7,7 +7,13 @@
  *   non-primary role RO76 (GP PRACTICE) in column 26;
  * - `ebranchs`: branch surgeries, with their parent practice's code in column 15;
  * - `egdpprac`: NHS dental practices;
- * - `edispensary`: pharmacies (primary role RO182) and appliance contractors (RO94, left out).
+ * - `edispensary`: pharmacies (primary role RO182) and appliance contractors (RO94, left out);
+ * - `eoptsite`: optical sites (opticians) of England and Wales, without a status or a phone: the
+ *   open ones are those without a close date; domiciliary and mobile services, and the sites of
+ *   Scotland, Northern Ireland and the Crown Dependencies, are left out;
+ * - `ecarehomesite`: care home sites, from CQC for England and from Care Inspectorate Wales for
+ *   Wales (column 27 names the country): only the Welsh ones are read, CQC's own directory gives
+ *   England's with their phones.
  *
  * Every report is a headerless CSV of 27 quoted columns (reference data catalogue,
  * "GP Practices (Prescribing Cost Centres)"): 1 code, 2 name, 5–7 address lines, 8 town,
@@ -15,8 +21,20 @@
  */
 
 import { type GbIdScheme, isValidGbSourceId, normalizeGbPostcode, toE164Gb } from "@apercura/core";
-import { GB_DENTAL_PRACTICE, GB_GP_PRACTICE, GB_PHARMACY } from "@apercura/core/taxonomy";
-import { namesAPerson, PRACTICE_KIND_NAMES, practiceDisplayName, titleCaseGb } from "./names";
+import {
+	GB_CARE_HOME,
+	GB_DENTAL_PRACTICE,
+	GB_GP_PRACTICE,
+	GB_OPTICIAN,
+	GB_PHARMACY,
+} from "@apercura/core/taxonomy";
+import {
+	namesAPerson,
+	PRACTICE_KIND_NAMES,
+	practiceDisplayName,
+	serviceDisplayName,
+	titleCaseGb,
+} from "./names";
 import {
 	CROWN_DEPENDENCY,
 	csvRecords,
@@ -46,7 +64,18 @@ const COL = {
 	parent: 14,
 	phone: 17,
 	roles: 25,
+	country: 26,
 } as const;
+
+/**
+ * Postcodes of Scotland (every area but England's TD15, Berwick) and Northern Ireland: the
+ * optical sites report lists a few of their head offices, which those nations' own lists cover.
+ */
+export const SCOTTISH_OR_NI_POSTCODE =
+	/^(?:(?:AB|DD|DG|EH|FK|G|HS|IV|KA|KW|KY|ML|PA|PH|ZE)\d|TD(?:[1-9]|1[0-4]) |BT\d)/;
+
+/** Optical services that visit people at home or travel: no premises to go to. */
+export const DOMICILIARY = /\b(DOMICILIARY|AT HOME|MOBILE|HOME VISITS?|VISITING)\b/i;
 
 /**
  * Services inside prisons and immigration removal centres: listed by ODS, not open to the
@@ -66,9 +95,21 @@ type OdsList = {
 	professionCode: string;
 	/** Why an active line of the report is not one of the list's practices, or null. */
 	excluded(fields: readonly string[]): string | null;
+	/** False for the reports whose status column is empty (open: no close date). */
+	status?: boolean;
+	/** Why a site in the UK is not one of the list's, from its postcode, or null. */
+	outOfScope?(postcode: string): string | null;
+	/** The name shown, when the list's names need more than `practiceDisplayName`. */
+	name?(
+		published: string | undefined,
+		lines: readonly string[],
+		town: string | null,
+	): { name: string; minimised: boolean };
 };
 
-const LISTS: Record<"ods-gp" | "ods-dent" | "ods-pharm", OdsList> = {
+type OdsSource = "ods-gp" | "ods-dent" | "ods-pharm" | "ods-opt" | "ods-care";
+
+const LISTS: Record<OdsSource, OdsList> = {
 	"ods-gp": {
 		source: "ods-gp",
 		siteSource: "gb-ods-gp",
@@ -94,23 +135,55 @@ const LISTS: Record<"ods-gp" | "ods-dent" | "ods-pharm", OdsList> = {
 		excluded: (fields) =>
 			fields[COL.primaryRole] === PHARMACY_ROLE ? null : "not a pharmacy (appliance contractor)",
 	},
+	"ods-opt": {
+		source: "ods-opt",
+		siteSource: "gb-ods-opt",
+		idScheme: "GB-ODS-OPT",
+		professionCode: GB_OPTICIAN,
+		status: false,
+		excluded: (fields) =>
+			DOMICILIARY.test(fields[COL.name] ?? "") ? "domiciliary or mobile service" : null,
+		outOfScope: (postcode) =>
+			SCOTTISH_OR_NI_POSTCODE.test(postcode)
+				? "in Scotland or Northern Ireland (their own lists)"
+				: null,
+		name: (published, lines, town) =>
+			serviceDisplayName(published, lines, town, PRACTICE_KIND_NAMES[GB_OPTICIAN] ?? "", {
+				strict: true,
+			}),
+	},
+	"ods-care": {
+		source: "ods-care",
+		siteSource: "gb-ods-care",
+		idScheme: "GB-ODS-CARE",
+		professionCode: GB_CARE_HOME,
+		status: false,
+		excluded: (fields) =>
+			(fields[COL.country] ?? "").trim().toUpperCase() === "WALES"
+				? null
+				: "not in Wales (England's care homes come from the CQC)",
+		name: (published, lines, town) =>
+			serviceDisplayName(published, lines, town, PRACTICE_KIND_NAMES[GB_CARE_HOME] ?? ""),
+	},
 };
 
-/** Parses `epraccur`, `egdpprac` or `edispensary`: the active practices of the list. */
-export function parseOdsPractices(
-	source: "ods-gp" | "ods-dent" | "ods-pharm",
-	data: Buffer | string,
-): ParseResult {
+/**
+ * Parses `epraccur`, `egdpprac`, `edispensary`, `eoptsite` or `ecarehomesite`: the active
+ * practices or sites of the list.
+ */
+export function parseOdsPractices(source: OdsSource, data: Buffer | string): ParseResult {
 	const list = LISTS[source];
 	const result = emptyResult(source);
 	const text = typeof data === "string" ? data : decodeText(data);
+	const seen = new Set<string>();
 	for (const { lineNo, fields } of csvRecords(text)) {
 		result.lines++;
 		if (fields.length !== ODS_COLUMNS) {
 			quarantine(result, lineNo, `${fields.length} columns instead of ${ODS_COLUMNS}`, fields);
 			continue;
 		}
-		if (fields[COL.status] !== "ACTIVE" || field(fields[COL.closeDate])) {
+		const closed = list.status === false ? false : fields[COL.status] !== "ACTIVE";
+		if (closed || field(fields[COL.closeDate])) {
 			skip(result, "not active");
 			continue;
 		}
@@ -137,16 +210,30 @@ export function parseOdsPractices(
 			skip(result, "outside the UK (Crown Dependencies)");
 			continue;
 		}
+		const outOfScope = list.outOfScope?.(postcode);
+		if (outOfScope) {
+			skip(result, outOfScope);
+			continue;
+		}
 		const lines = [fields[COL.address1], fields[COL.address2], fields[COL.address3]]
 			.map(field)
 			.filter((line): line is string => line !== null);
 		const town = field(fields[COL.town]);
-		const { name, minimised } = practiceDisplayName(
-			fields[COL.name],
-			lines,
-			town,
-			PRACTICE_KIND_NAMES[list.professionCode],
-		);
+		const { name, minimised } = list.name
+			? list.name(fields[COL.name], lines, town)
+			: practiceDisplayName(
+					fields[COL.name],
+					lines,
+					town,
+					PRACTICE_KIND_NAMES[list.professionCode],
+				);
+		// One optician or care home listed twice, under two codes at one postcode: one page.
+		const duplicateKey = `${name.toUpperCase()}|${postcode}`;
+		if (list.status === false && seen.has(duplicateKey)) {
+			skip(result, "same name at the same postcode");
+			continue;
+		}
+		seen.add(duplicateKey);
 		if (minimised) result.minimised++;
 		result.rows.push({
 			source: list.siteSource,

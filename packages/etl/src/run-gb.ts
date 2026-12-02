@@ -19,7 +19,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { GB_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
 import {
+	GB_PAGE_LINKS,
 	GB_POSTCODES_FILES,
+	GB_RESOURCE_FORMATS,
 	GB_RESOURCE_PATTERNS,
 	GB_SOURCE_FILES,
 	type GbOptions,
@@ -33,7 +35,7 @@ import {
 	verdict,
 } from "./guards";
 import { acquireImportLock, connect, type Sql } from "./lib/db";
-import { downloadFile, fetchJson, inspectLocalFile, type SourceFile } from "./lib/files";
+import { downloadFile, fetchJson, fetchText, inspectLocalFile, type SourceFile } from "./lib/files";
 import {
 	analyzeTables,
 	applySuppressions,
@@ -59,7 +61,14 @@ import {
 import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
-import { parseBsoDental, parseBsoGp } from "./sources/gb/bso";
+import {
+	parseBsoDental,
+	parseBsoGp,
+	parseBsoOpticians,
+	parseBsoPharmacies,
+} from "./sources/gb/bso";
+import { parseCareInspectorate, parsePhsHospitals, parseRqia } from "./sources/gb/care";
+import { parseCqc } from "./sources/gb/cqc";
 import { parseOdsBranches, parseOdsPractices } from "./sources/gb/ods";
 import { latestResourceUrl, parsePhs } from "./sources/gb/phs";
 import { fetchGbPlaceSources, importGbPlaces, readGbPlaceSources } from "./sources/gb/places";
@@ -79,6 +88,14 @@ export const GB_SOURCE_SCHEMES: Record<GbSourceId, { scheme: string; siteSource:
 	"phs-pharm": { scheme: "GB-PHS-PHARM", siteSource: "gb-phs-pharm" },
 	"bso-gp": { scheme: "GB-BSO-GP", siteSource: "gb-bso-gp" },
 	"bso-dent": { scheme: "GB-BSO-DENT", siteSource: "gb-bso-dent" },
+	"ods-opt": { scheme: "GB-ODS-OPT", siteSource: "gb-ods-opt" },
+	"ods-care": { scheme: "GB-ODS-CARE", siteSource: "gb-ods-care" },
+	cqc: { scheme: "GB-CQC", siteSource: "gb-cqc" },
+	"ci-care": { scheme: "GB-CI", siteSource: "gb-ci" },
+	"phs-hosp": { scheme: "GB-PHS-HOSP", siteSource: "gb-phs-hosp" },
+	rqia: { scheme: "GB-RQIA", siteSource: "gb-rqia" },
+	"bso-opt": { scheme: "GB-BSO-OPT", siteSource: "gb-bso-opt" },
+	"bso-pharm": { scheme: "GB-BSO-PHARM", siteSource: "gb-bso-pharm" },
 };
 
 /** A size floor and ceiling per downloaded file: outside them the file is broken, not unusual. */
@@ -93,6 +110,8 @@ export async function parseGbFile(source: GbSourceId, path: string): Promise<Par
 		case "ods-gp":
 		case "ods-dent":
 		case "ods-pharm":
+		case "ods-opt":
+		case "ods-care":
 			return parseOdsPractices(source, data);
 		case "ods-branches":
 			return parseOdsBranches(data);
@@ -104,22 +123,64 @@ export async function parseGbFile(source: GbSourceId, path: string): Promise<Par
 			return parseBsoGp(data);
 		case "bso-dent":
 			return parseBsoDental(data);
+		case "cqc":
+			return parseCqc(data);
+		case "ci-care":
+			return parseCareInspectorate(data);
+		case "phs-hosp":
+			return parsePhsHospitals(data);
+		case "rqia":
+			return parseRqia(data);
+		case "bso-opt":
+			return parseBsoOpticians(data);
+		case "bso-pharm":
+			return parseBsoPharmacies(data);
 	}
 }
 
 /**
- * Downloads one list: an ODS report directly; a CKAN dataset's latest CSV resource (the
- * Scottish and Northern Irish lists publish a new file per period).
+ * The link of an HTML page that matches `pattern`, the first in the page's order, made absolute
+ * against the page's URL; throws when none does.
+ */
+export function pageLink(html: string, pageUrl: string, pattern: RegExp): string {
+	for (const match of html.matchAll(/\bhref\s*=\s*"([^"]+)"/gi)) {
+		const href = (match[1] ?? "").replace(/&amp;/g, "&").trim();
+		let url: URL;
+		try {
+			url = new URL(href, pageUrl);
+		} catch {
+			continue;
+		}
+		if (pattern.test(url.pathname)) return url.toString();
+	}
+	throw new Error(`no link matching ${pattern} on ${pageUrl}`);
+}
+
+/**
+ * Downloads one list: an ODS report directly; a CKAN dataset's latest resource (the Scottish and
+ * Northern Irish lists publish a new file per period); the file a web page links to (the CQC's
+ * weekly directory, the Care Inspectorate's monthly datastore), page after page.
  */
 async function fetchGbSource(
 	source: GbSourceId,
 	url: string,
 	path: string,
 ): Promise<SourceFile & { resource?: string }> {
+	const links = GB_PAGE_LINKS[source];
+	if (links) {
+		let target = url;
+		for (const pattern of links) target = pageLink(await fetchText(target), target, pattern);
+		const file = await downloadFile({ key: source, url: target, path, text: false });
+		return { ...file, url, resource: target.split("/").at(-1) };
+	}
 	if (!url.includes("/api/3/action/package_show")) {
 		return downloadFile({ key: source, url, path, text: false });
 	}
-	const resource = latestResourceUrl(await fetchJson<unknown>(url), GB_RESOURCE_PATTERNS[source]);
+	const resource = latestResourceUrl(
+		await fetchJson<unknown>(url),
+		GB_RESOURCE_PATTERNS[source],
+		GB_RESOURCE_FORMATS[source],
+	);
 	const file = await downloadFile({ key: source, url: resource.url, path, text: false });
 	return { ...file, url, resource: resource.name };
 }
@@ -403,6 +464,7 @@ async function runLocked(
 			orphanBranches: batch.orphanBranches,
 			duplicates: batch.duplicates,
 			dispensingPractices: batch.dispensing?.length ?? null,
+			cqcDentists: batch.cqcDentists,
 		};
 
 		// 4. Postcodes: Code-Point Open, read for the practices' postcodes only.

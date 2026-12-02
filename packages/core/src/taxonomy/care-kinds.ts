@@ -131,8 +131,20 @@ export const CARE_KINDS = {
 		BE: "ziekenhuizen",
 		HR: "bolnice",
 		SK: "nemocnice",
+		GB: "hospital-services",
 	},
-	"nursing-home": { FR: "ehpad", CH: "pflegeheim", IE: "nursing-homes", BE: "woonzorgcentra" },
+	"nursing-home": {
+		FR: "ehpad",
+		CH: "pflegeheim",
+		IE: "nursing-homes",
+		BE: "woonzorgcentra",
+		GB: "care-homes",
+	},
+	hospice: { PL: "hospicja", GB: "hospices" },
+	// Care without an appointment for what cannot wait but is no emergency: the UK's urgent care
+	// centres, Norway's legevakter.
+	"urgent-care": { GB: "urgent-care-centres", NO: "legevakter" },
+	optometry: { GB: "opticians", LT: "optometrijos-kabinetai" },
 	// Outpatient specialist care where a market lists it as one kind (Lithuania's medical centres,
 	// Czechia's specialists whose field has no listing of its own, the Netherlands' outpatient
 	// clinics, Croatia's outpatient specialist institutions and practices, Iceland's medical centres).

@@ -157,34 +157,60 @@ export function parseAtPractitionerSegment(segment: string): AtPractitionerSegme
 /**
  * United Kingdom identifiers: one scheme per open list (a list that fails to import keeps its
  * rows), and the shape of the key each list gives a practice. NHS England's Organisation Data
- * Service (England and Wales) codes are national and printed as they are (`A81001` for a GP
- * practice, `V00003` for a dental practice, `FM474` for a pharmacy); the Scottish and
- * Northern Irish lists number their practices, so their key carries letters naming the list
- * (`sg10002`). Northern Ireland's dental list gives no number: its key is derived from the
- * address (docs/data-import.md, "United Kingdom").
+ * Service (England and Wales) codes of GP practices, dental practices and pharmacies are
+ * national and printed as they are (`A81001` for a GP practice, `V00003` for a dental practice,
+ * `FM474` for a pharmacy); every other list's key carries letters naming the list (`sg10002`,
+ * `opa0c1w`), so that no two lists' keys read alike. Northern Ireland's dental and ophthalmic
+ * lists give no number: their key is derived from the address (docs/data-import.md, "United
+ * Kingdom"). An `upper` key is stored in capitals (`A0C1W`), the others as written.
  */
 export const GB_ID_SCHEMES = {
 	/** England and Wales GP practices: the ODS code (`A81001`, a letter and 5 digits). */
-	"GB-ODS-GP": { prefix: "", pattern: /^[A-UW-Z]\d{5}$/ },
+	"GB-ODS-GP": { prefix: "", pattern: /^[A-UW-Z]\d{5}$/, upper: true },
 	/** England and Wales dental practices: the ODS code (`V00003`, `V012345`). */
-	"GB-ODS-DENT": { prefix: "", pattern: /^V\d{5,6}$/ },
+	"GB-ODS-DENT": { prefix: "", pattern: /^V\d{5,6}$/, upper: true },
 	/** England and Wales pharmacies: the ODS code (`FM474`, `FA123`). */
-	"GB-ODS-PHARM": { prefix: "", pattern: /^F[A-Z][A-Z\d]\d{2}$/ },
+	"GB-ODS-PHARM": { prefix: "", pattern: /^F[A-Z][A-Z\d]\d{2}$/, upper: true },
 	/** Scotland GP practices: Public Health Scotland's practice code (5 digits). */
-	"GB-PHS-GP": { prefix: "sg", pattern: /^\d{1,6}$/ },
+	"GB-PHS-GP": { prefix: "sg", pattern: /^\d{1,6}$/, upper: false },
 	/** Scotland dental practices: Public Health Scotland's dental practice code. */
-	"GB-PHS-DENT": { prefix: "sd", pattern: /^\d{1,6}$/ },
+	"GB-PHS-DENT": { prefix: "sd", pattern: /^\d{1,6}$/, upper: false },
 	/** Scotland pharmacies: Public Health Scotland's dispenser code. */
-	"GB-PHS-PHARM": { prefix: "sp", pattern: /^\d{1,6}$/ },
+	"GB-PHS-PHARM": { prefix: "sp", pattern: /^\d{1,6}$/, upper: false },
 	/** Northern Ireland GP practices: the Business Services Organisation's practice number. */
-	"GB-BSO-GP": { prefix: "ng", pattern: /^\d{1,6}$/ },
+	"GB-BSO-GP": { prefix: "ng", pattern: /^\d{1,6}$/, upper: false },
 	/** Northern Ireland dental surgeries: 10 hex digits derived from the address (no number published). */
-	"GB-BSO-DENT": { prefix: "nd", pattern: /^[0-9a-f]{10}$/ },
+	"GB-BSO-DENT": { prefix: "nd", pattern: /^[0-9a-f]{10}$/, upper: false },
+	/** England and Wales opticians: the ODS code of the optical site (`A0C1W`). */
+	"GB-ODS-OPT": { prefix: "op", pattern: /^[A-Z][A-Z\d]{4}$/, upper: true },
+	/** Wales care homes: the ODS code of the care home site (`VLGY1`). */
+	"GB-ODS-CARE": { prefix: "oc", pattern: /^[A-Z][A-Z\d]{4}$/, upper: true },
+	/**
+	 * England's care homes, private dental practices, hospitals, hospices and urgent care centres:
+	 * the CQC location ID without its `1-` (`1-10801453805` -> `10801453805`), or the ODS code an
+	 * NHS trust's site is registered under (`RY901`).
+	 */
+	"GB-CQC": { prefix: "cq", pattern: /^(?:\d{6,12}|[A-Z][A-Z\d]{2,6})$/, upper: true },
+	/** Scotland care homes: the Care Inspectorate's service number (`CS2003000168`). */
+	"GB-CI": { prefix: "ci", pattern: /^CS\d{10}$/, upper: true },
+	/** Scotland NHS hospitals: Public Health Scotland's hospital code (`A101H`). */
+	"GB-PHS-HOSP": { prefix: "sh", pattern: /^[A-Z]\d{3}[A-Z]$/, upper: true },
+	/** Northern Ireland care homes: the RQIA's service number (`1299`, `021098`). */
+	"GB-RQIA": { prefix: "nr", pattern: /^\d{1,7}$/, upper: false },
+	/** Northern Ireland opticians: 10 hex digits derived from the address (no number published). */
+	"GB-BSO-OPT": { prefix: "no", pattern: /^[0-9a-f]{10}$/, upper: false },
+	/** Northern Ireland pharmacies: the Business Services Organisation's contractor (chemist) number. */
+	"GB-BSO-PHARM": { prefix: "np", pattern: /^\d{1,6}$/, upper: false },
 } as const;
 
 export type GbIdScheme = keyof typeof GB_ID_SCHEMES;
 
 const GB_SCHEMES = Object.keys(GB_ID_SCHEMES) as GbIdScheme[];
+
+/** The letters a prefixed list's keys start with: an unprefixed key never starts with one. */
+const GB_PREFIXES: readonly string[] = GB_SCHEMES.map(
+	(scheme) => GB_ID_SCHEMES[scheme].prefix,
+).filter((prefix) => prefix !== "");
 
 /** True when `value` is a key of the UK scheme (syntax only: the practice may not exist). */
 export function isValidGbSourceId(scheme: string, value: string): boolean {
@@ -219,10 +245,13 @@ export type GbPracticeKey = {
 export function parseGbKey(token: string): GbPracticeKey | null {
 	const lower = token.toLowerCase();
 	for (const idScheme of GB_SCHEMES) {
-		const { prefix, pattern } = GB_ID_SCHEMES[idScheme];
-		if (prefix ? !lower.startsWith(prefix) : /^(sg|sd|sp|ng|nd)/.test(lower)) continue;
+		const { prefix, pattern, upper } = GB_ID_SCHEMES[idScheme];
+		const other = prefix
+			? !lower.startsWith(prefix)
+			: GB_PREFIXES.some((known) => lower.startsWith(known));
+		if (other) continue;
 		const rest = lower.slice(prefix.length);
-		const nationalId = prefix ? rest : rest.toUpperCase();
+		const nationalId = upper ? rest.toUpperCase() : rest;
 		if (pattern.test(nationalId)) return { idScheme, nationalId };
 	}
 	return null;

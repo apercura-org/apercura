@@ -78,6 +78,29 @@ const SCHEME_NAMES: Record<GbIdScheme, { name: string; issuer: string }> = {
 		name: "Dental surgery key (nd, derived from the address)",
 		issuer: "Apercura, from the Business Services Organisation list",
 	},
+	"GB-ODS-OPT": {
+		name: "ODS code (optical site, after op)",
+		issuer: "NHS England, Organisation Data Service",
+	},
+	"GB-ODS-CARE": {
+		name: "ODS code (care home site, after oc)",
+		issuer: "NHS England, Organisation Data Service",
+	},
+	"GB-CQC": { name: "CQC location ID (after cq)", issuer: "Care Quality Commission" },
+	"GB-CI": { name: "Care service number (after ci)", issuer: "Care Inspectorate" },
+	"GB-PHS-HOSP": { name: "Hospital code (after sh)", issuer: "Public Health Scotland" },
+	"GB-RQIA": {
+		name: "Service number (after nr)",
+		issuer: "Regulation and Quality Improvement Authority",
+	},
+	"GB-BSO-OPT": {
+		name: "Ophthalmic surgery key (no, derived from the address)",
+		issuer: "Apercura, from the Business Services Organisation list",
+	},
+	"GB-BSO-PHARM": {
+		name: "Pharmacy contractor number (np)",
+		issuer: "Business Services Organisation",
+	},
 };
 
 const practitionerIds: IdentifierScheme[] = (Object.keys(GB_ID_SCHEMES) as GbIdScheme[]).map(
@@ -87,9 +110,12 @@ const practitionerIds: IdentifierScheme[] = (Object.keys(GB_ID_SCHEMES) as GbIdS
 /**
  * The United Kingdom, opened from NHS organisation data under the Open Government
  * Licence (docs/adr/0002-multi-country.md, "United Kingdom"): GP practices, dental
- * practices and pharmacies of England and Wales (NHS England's Organisation Data
- * Service), Scotland (Public Health Scotland) and Northern Ireland (Business
- * Services Organisation), located by postcode (Ordnance Survey Code-Point Open) and
+ * practices, pharmacies and opticians of England and Wales (NHS England's Organisation
+ * Data Service), Scotland (Public Health Scotland) and Northern Ireland (Business
+ * Services Organisation), and the care homes, hospitals, hospices and urgent care
+ * centres of the care regulators' registers (the CQC, the Care Inspectorate, the RQIA,
+ * the Welsh care home sites through ODS) and Scotland's NHS hospitals, located by
+ * postcode (Ordnance Survey Code-Point Open) and
  * placed in the ONS local authorities and the OS towns. Practice pages only: the
  * OGL "does not cover personal data", so no clinician is listed, and a practice
  * named after a person is shown under its premises or street. No booking and no
@@ -186,6 +212,94 @@ export const unitedKingdom: CountryAdapter = {
 			name: "Dentist and Surgery List (Dental Surgery List)",
 			publisher: "Business Services Organisation (Northern Ireland), on OpenDataNI",
 			url: "https://www.opendatani.gov.uk/@business-services-organisation/general-dental-services-statistics",
+			licence: OGL,
+			licenceUrl: OGL_URL,
+			attribution:
+				"Contains public sector information from the Business Services Organisation, licensed under the Open Government Licence v3.0.",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "gb-ods-opt",
+			name: "Optical sites (eoptsite)",
+			publisher: "NHS England, Organisation Data Service (England and Wales)",
+			url: "https://www.odsdatasearchandexport.nhs.uk/referenceDataCatalogue/Optical-Headquarters-and-Sites_571325595.html",
+			licence: OGL,
+			licenceUrl: OGL_URL,
+			attribution:
+				"Contains information from NHS England, Organisation Data Service, licensed under the Open Government Licence v3.0.",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "gb-ods-care",
+			name: "Care home sites (ecarehomesite), Welsh sites",
+			publisher:
+				"NHS England, Organisation Data Service (care homes of Wales, from Care Inspectorate Wales)",
+			url: "https://www.odsdatasearchandexport.nhs.uk/referenceDataCatalogue/Social-Care-Providers-and-Sites_587371757.html",
+			licence: OGL,
+			licenceUrl: OGL_URL,
+			attribution:
+				"Contains information from NHS England, Organisation Data Service, licensed under the Open Government Licence v3.0.",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "gb-cqc",
+			name: "CQC care directory",
+			publisher: "Care Quality Commission (England)",
+			url: "https://www.cqc.org.uk/about-us/transparency/using-cqc-data",
+			licence: OGL,
+			licenceUrl: OGL_URL,
+			attribution: "Contains CQC information, licensed under the Open Government Licence v3.0.",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "gb-ci",
+			name: "Care Inspectorate Datastore",
+			publisher: "Care Inspectorate (Scotland)",
+			url: "https://www.careinspectorate.scot/resources-data/data-and-statistics/datastore",
+			licence: OGL,
+			licenceUrl: OGL_URL,
+			attribution:
+				"Contains public sector information from the Care Inspectorate, licensed under the Open Government Licence v3.0.",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "gb-phs-hosp",
+			name: "Hospital Codes (Current NHS Hospitals in Scotland)",
+			publisher: "Public Health Scotland",
+			url: "https://www.opendata.nhs.scot/dataset/hospital-codes",
+			licence: OGL,
+			licenceUrl: OGL_URL,
+			attribution:
+				"Contains public sector information from Public Health Scotland, licensed under the Open Government Licence v3.0.",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "gb-rqia",
+			name: "RQIA Registered Services",
+			publisher: "Regulation and Quality Improvement Authority (Northern Ireland), on OpenDataNI",
+			url: "https://www.opendatani.gov.uk/@the-regulation-and-quality-improvement-authority/rqia-regulated-services",
+			licence: OGL,
+			licenceUrl: OGL_URL,
+			attribution:
+				"Contains public sector information from the Regulation and Quality Improvement Authority, licensed under the Open Government Licence v3.0.",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "gb-bso-opt",
+			name: "Ophthalmic Surgery List",
+			publisher: "Business Services Organisation (Northern Ireland), on OpenDataNI",
+			url: "https://www.opendatani.gov.uk/@business-services-organisation/ophthalmic-surgery-list",
+			licence: OGL,
+			licenceUrl: OGL_URL,
+			attribution:
+				"Contains public sector information from the Business Services Organisation, licensed under the Open Government Licence v3.0.",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "gb-bso-pharm",
+			name: "Dispensing by Contractor (Dispensed Items by GP and Pharmacy)",
+			publisher: "Business Services Organisation (Northern Ireland), on OpenDataNI",
+			url: "https://www.opendatani.gov.uk/@business-services-organisation/dispensing-by-contractor",
 			licence: OGL,
 			licenceUrl: OGL_URL,
 			attribution:

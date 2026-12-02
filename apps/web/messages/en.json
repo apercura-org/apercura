@@ -2038,6 +2038,11 @@
 			"gp-practices": "GP practice",
 			"dental-practices": "Dental practice",
 			"pharmacies": "Pharmacy",
+			"opticians": "Optician",
+			"care-homes": "Care home",
+			"hospital-services": "Hospital",
+			"hospices": "Hospice",
+			"urgent-care-centres": "Urgent care centre",
 			"prakticky-lekar": "General practitioner",
 			"detsky-lekar": "Paediatrician",
 			"zubni-lekar": "Dentist",
@@ -2498,6 +2503,11 @@
 			"gp-practices": "GP practices",
 			"dental-practices": "Dental practices",
 			"pharmacies": "Pharmacies",
+			"opticians": "Opticians",
+			"care-homes": "Care homes",
+			"hospital-services": "Hospitals",
+			"hospices": "Hospices",
+			"urgent-care-centres": "Urgent care centres",
 			"prakticky-lekar": "General practitioners",
 			"detsky-lekar": "Paediatricians",
 			"zubni-lekar": "Dentists",
@@ -3780,6 +3790,14 @@
 			"GB-PHS-PHARM": "Public Health Scotland code",
 			"GB-BSO-GP": "BSO practice number",
 			"GB-BSO-DENT": "BSO dental surgery",
+			"GB-ODS-OPT": "ODS code",
+			"GB-ODS-CARE": "ODS code",
+			"GB-CQC": "CQC location ID",
+			"GB-CI": "Care Inspectorate service number",
+			"GB-PHS-HOSP": "Public Health Scotland hospital code",
+			"GB-RQIA": "RQIA service number",
+			"GB-BSO-OPT": "BSO ophthalmic surgery",
+			"GB-BSO-PHARM": "BSO pharmacy number",
 			"CZ-NRPZS": "NRPZS facility number",
 			"SI-ZZZS": "ZZZS doctor number",
 			"EE-TTL": "Activity licence",
@@ -4913,7 +4931,7 @@
 			"service": {
 				"heading": "The service",
 				"body": [
-					"A free directory of NHS GP practices, and of dental practices and pharmacies in England, Wales, Scotland and Northern Ireland, built from open government data, without advertising, with a space where a practice can complete its own page. No appointment is booked through Apercura in the United Kingdom."
+					"A free directory of NHS GP practices and pharmacies, and of dental practices, opticians, care homes, hospitals, hospices and urgent care centres in England, Wales, Scotland and Northern Ireland, built from open government data, without advertising, with a space where a practice can complete its own page. No appointment is booked through Apercura in the United Kingdom."
 				]
 			},
 			"editor": {
@@ -4929,7 +4947,7 @@
 			"liability": {
 				"heading": "Content of the pages",
 				"body": [
-					"The directory is built from the organisation data NHS England, Public Health Scotland and the Business Services Organisation publish under the Open Government Licence. It can be incomplete or out of date: check the information with the practice before you go. Every page says how to report an error."
+					"The directory is built from the open data NHS England, Public Health Scotland, the Business Services Organisation, the Care Quality Commission, the Care Inspectorate and the Regulation and Quality Improvement Authority publish under the Open Government Licence. It can be incomplete or out of date: check the information with the practice or service before you go. Every page says how to report an error."
 				]
 			},
 			"ip": {
@@ -4975,8 +4993,8 @@
 			"directory": {
 				"heading": "Directory: data about practices",
 				"body": [
-					"Data: the name of the practice, its kind (GP practice, dental practice, pharmacy), the address of each site, including the branch surgeries of a GP practice, its location by postcode and its telephone number where the source gives one, as NHS England (Organisation Data Service), Public Health Scotland and the Business Services Organisation publish them. A practice that claims its page can add a presentation, languages, a photo and opening hours.",
-					"Identifiers: the code each source gives the practice (an ODS code in England and Wales, a Public Health Scotland or Business Services Organisation number elsewhere); Northern Ireland’s dental list gives none, so the identifier of such a page is derived from its address.",
+					"Data: the name of the practice or service, its kind (GP practice, dental practice, pharmacy, optician, care home, hospital, hospice, urgent care centre), the address of each site, including the branch surgeries of a GP practice, its location by postcode and its landline telephone number where the source gives one, as NHS England (Organisation Data Service), Public Health Scotland, the Business Services Organisation, the Care Quality Commission, the Care Inspectorate and the Regulation and Quality Improvement Authority publish them. A practice that claims its page can add a presentation, languages, a photo and opening hours.",
+					"Identifiers: the code each source gives the practice or service (an ODS code in England and Wales, a CQC location ID, a Public Health Scotland, Care Inspectorate, RQIA or Business Services Organisation number elsewhere); Northern Ireland’s dental and ophthalmic lists give none, so the identifier of such a page is derived from its address.",
 					"Purpose: letting the public find a practice, where it is and how to reach it. Lawful basis: legitimate interests (UK GDPR article 6(1)(f)), assessed below.",
 					"Retention: as long as the practice appears in its source. A page disappears after two weekly updates in which the practice is no longer in its source; a page removed after an objection is never published again.",
 					"Information: the data does not come from the practices themselves (UK GDPR article 14). Writing to each of them would involve a disproportionate effort (article 14(5)(e)); as article 14(7) asks, this notice, the data page and a notice on every page make the information public."
@@ -4985,8 +5003,8 @@
 			"people": {
 				"heading": "Practices, not people",
 				"body": [
-					"The UK pages list practices, never clinicians: the Open Government Licence under which the sources are published does not cover personal data, and the registers of individual doctors, dentists and nurses are not open data.",
-					"Some practices are published under the name of the person who runs them (for example “Dr A Example & Partners”). Such a practice is shown under the name of its premises, else its street, else its town, and the person’s name is never stored. The sources’ lists of named clinicians (Public Health Scotland’s GP contact details, the Business Services Organisation’s dentist list) are not imported.",
+					"The UK pages list practices and care services, never clinicians, managers or providers: the Open Government Licence under which the sources are published does not cover personal data, and the registers of individual doctors, dentists and nurses are not open data. The care regulators' names of registered managers and of providers, who can be individuals, are never read.",
+					"Some practices and services are published under the name of the person who runs them (for example “Dr A Example & Partners”, “Mrs A Example - 5 Example Road”). Such a practice is shown under the name of its premises, else its street, else its town, and the person’s name is never stored. The sources’ lists of named clinicians (Public Health Scotland’s GP contact details, the Business Services Organisation’s dentist list) and the regulators' lists of registered managers are not imported; a mobile number, which can be a sole trader's own, is not kept.",
 					"A practice run by one person can still be about that person: its page follows the safeguards below, and it can be removed on request."
 				]
 			},
@@ -5088,14 +5106,14 @@
 	},
 	"TermsGb": {
 		"metaTitle": "Terms of use (United Kingdom) · Apercura",
-		"metaDescription": "Terms of use of the UK pages of Apercura: a free, factual directory of NHS GP practices, and of dental practices and pharmacies, without online booking.",
+		"metaDescription": "Terms of use of the UK pages of Apercura: a free, factual directory of GP practices, dentists, pharmacies, opticians and care services, no booking.",
 		"title": "Terms of use",
 		"lead": "The rules for using the UK pages of Apercura, for the public and for practices alike.",
 		"sections": {
 			"service": {
 				"heading": "The service",
 				"body": [
-					"Apercura lists, free of charge, the GP practices, dental practices and pharmacies of the NHS organisation data of England, Wales, Scotland and Northern Ireland. It is a directory only: no appointment is booked through Apercura in the United Kingdom. It is run by the service provider named in the legal notice.",
+					"Apercura lists, free of charge, the GP practices, dental practices, pharmacies and opticians of the NHS organisation data, and the care homes, hospitals, hospices and urgent care centres of the care regulators' registers, of England, Wales, Scotland and Northern Ireland. It is a directory only: no appointment is booked through Apercura in the United Kingdom. It is run by the service provider named in the legal notice.",
 					"Using the directory requires no account. Using the site means accepting these terms."
 				]
 			},
@@ -5197,7 +5215,7 @@
 	},
 	"DataGb": {
 		"metaTitle": "Data and sources (United Kingdom) · Apercura",
-		"metaDescription": "Where the UK pages of Apercura come from: NHS organisation data and Ordnance Survey and ONS geography under the Open Government Licence, update dates, and how to correct or remove a page.",
+		"metaDescription": "Where the UK pages come from: NHS lists, care regulators' registers and OS and ONS geography under the Open Government Licence; dates; corrections.",
 		"title": "Data and sources",
 		"lead": "Every UK page is built from open government data. Here is where it comes from, under which licence and attribution, when it was updated, and how to correct or remove a page.",
 		"status": {
@@ -5224,7 +5242,7 @@
 					"frequency": "Every night, by NHS England (data supplied weekly by the NHS Business Services Authority)"
 				},
 				"gb-ods-dent": {
-					"use": "Dental practices of England and Wales, whether or not they hold an NHS contract: names, addresses, postcodes",
+					"use": "Dental practices of England and Wales, whether or not they hold an NHS contract: names, addresses, postcodes; a phone number where the CQC lists one dental practice at the same postcode",
 					"frequency": "Every night, by NHS England (data supplied monthly by NHS Dental Services)"
 				},
 				"gb-ods-pharm": {
@@ -5250,6 +5268,38 @@
 				"gb-bso-dent": {
 					"use": "Dental surgeries of Northern Ireland: names, addresses, postcodes, phone numbers, districts",
 					"frequency": "Every quarter"
+				},
+				"gb-ods-opt": {
+					"use": "Opticians of England and Wales: names, addresses, postcodes (opticians who only visit people at home are left out)",
+					"frequency": "Every night, by NHS England (data supplied by the NHS Business Services Authority and Digital Health and Care Wales)"
+				},
+				"gb-ods-care": {
+					"use": "Care homes of Wales: names, addresses, postcodes",
+					"frequency": "Every month, by NHS England, from Care Inspectorate Wales"
+				},
+				"gb-cqc": {
+					"use": "Care homes, hospitals, hospices, urgent care centres and private dental practices of England: names, addresses, postcodes, landline phone numbers (the providers' names are not used)",
+					"frequency": "Every week (the file states the day it was produced)"
+				},
+				"gb-ci": {
+					"use": "Care homes for adults of Scotland on the Care Inspectorate's public list: names, addresses, postcodes, landline phone numbers (managers and providers are not used; children's homes are left out)",
+					"frequency": "Every month (the datastore states the day it was drawn up)"
+				},
+				"gb-phs-hosp": {
+					"use": "NHS hospitals of Scotland: names, addresses, postcodes, council areas",
+					"frequency": "When a hospital opens or closes"
+				},
+				"gb-rqia": {
+					"use": "Nursing and residential care homes of Northern Ireland: names, addresses, postcodes, landline phone numbers (managers and providers are not used)",
+					"frequency": "Every month"
+				},
+				"gb-bso-opt": {
+					"use": "Opticians of Northern Ireland: names, addresses, postcodes, phone numbers, districts",
+					"frequency": "Every quarter"
+				},
+				"gb-bso-pharm": {
+					"use": "Pharmacies of Northern Ireland that dispensed NHS prescriptions in the month: names, addresses, postcodes (the columns naming GP practices are not used)",
+					"frequency": "Every month"
 				},
 				"gb-postcodes": {
 					"use": "The location of each postcode of Great Britain and its local authority",
@@ -5280,15 +5330,15 @@
 		"coverage": {
 			"heading": "Nations covered",
 			"body": [
-				"Pages are generated for the four nations, each from the open data of the NHS body that runs its practices.",
-				"Left out: practices of the Isle of Man, Guernsey and Jersey, which the English lists include but which are not in the United Kingdom; services inside prisons and immigration removal centres, which are not open to the public; and organisations that are not GP practices, dental practices or pharmacies.",
-				"Northern Irish postcodes cannot be located with open data: their location is licensed by Land & Property Services. Practices in Northern Ireland are placed in their town, from the OSNI gazetteer, and shown without a map pin."
+				"Pages are generated for the four nations, each from the open data of the NHS body that runs its practices and of the regulator that registers its care services.",
+				"Left out: practices of the Isle of Man, Guernsey and Jersey, which the English lists include but which are not in the United Kingdom; services inside prisons and immigration removal centres, which are not open to the public; opticians who only visit people at home; children's care homes; and organisations that are not GP practices, dental practices, pharmacies, opticians, care homes, hospitals, hospices or urgent care centres, such as home care agencies.",
+				"Northern Irish postcodes cannot be located with open data: their location is licensed by Land & Property Services. Practices and services in Northern Ireland are placed in their town, from the OSNI gazetteer, and shown without a map pin."
 			],
 			"nations": {
-				"E92000001": "GP practices, dental practices, pharmacies (NHS England)",
-				"W92000004": "GP practices, dental practices, pharmacies (NHS England, for NHS Wales)",
-				"S92000003": "GP practices, dental practices, pharmacies (Public Health Scotland)",
-				"N92000002": "GP practices, dental surgeries (Business Services Organisation)"
+				"E92000001": "GP practices, dental practices, pharmacies, opticians (NHS England); care homes, hospitals, hospices, urgent care centres, private dental practices (CQC)",
+				"W92000004": "GP practices, dental practices, pharmacies, opticians, care homes (NHS England, for NHS Wales and Care Inspectorate Wales)",
+				"S92000003": "GP practices, dental practices, pharmacies, NHS hospitals (Public Health Scotland); care homes (Care Inspectorate)",
+				"N92000002": "GP practices, dental surgeries, pharmacies, opticians (Business Services Organisation); care homes (RQIA)"
 			}
 		},
 		"identifiers": {
@@ -5299,7 +5349,8 @@
 			"list": [
 				"England and Wales: the ODS code of NHS England’s Organisation Data Service (A81001 for a GP practice, V00003 for a dental practice, FM474 for a pharmacy).",
 				"Scotland: Public Health Scotland’s practice, dental practice or dispenser code, after the letters sg, sd or sp (sg10002).",
-				"Northern Ireland: the Business Services Organisation’s practice number after ng (ng1); its dental list gives no number, so a dental surgery’s key is derived from its address, after nd."
+				"Northern Ireland: the Business Services Organisation’s practice number after ng (ng1); its dental list gives no number, so a dental surgery’s key is derived from its address, after nd.",
+				"Other lists: letters naming the list, then its code: op for an optician's ODS code, oc for a Welsh care home's, cq for a CQC location ID (without its 1-), ci for a Care Inspectorate service number, sh for a Scottish hospital code, nr for an RQIA service number, np for a Northern Irish pharmacy number, and no for a key derived from a Northern Irish optician's address."
 			]
 		},
 		"correct": {
@@ -5311,7 +5362,8 @@
 			"list": [
 				"England and Wales: the practice asks its commissioner (the integrated care board, or the local health board in Wales), which updates NHS England’s Organisation Data Service.",
 				"Scotland: the practice tells its NHS board, which updates Public Health Scotland’s lists.",
-				"Northern Ireland: the practice tells the Business Services Organisation."
+				"Northern Ireland: the practice tells the Business Services Organisation.",
+				"Care homes, hospitals, hospices and urgent care centres: the service tells its regulator (the CQC in England, Care Inspectorate Wales, the Care Inspectorate in Scotland, the RQIA in Northern Ireland)."
 			],
 			"formTitle": "Report an error",
 			"formBody": "Give the address of the page and what is wrong."

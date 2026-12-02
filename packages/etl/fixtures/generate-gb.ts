@@ -1,8 +1,9 @@
 /**
  * Generates the SYNTHETIC fixtures in `fixtures/gb/`: files in the exact formats of the UK
  * lists (the headerless 27-column ODS reports, Public Health Scotland's and the Business
- * Services Organisation's CSVs), of Code-Point Open, OS Open Names, the OSNI gazetteer and
- * the ONS local authority lookup and boundaries, filled with fictitious practices.
+ * Services Organisation's CSVs, the CQC's directory, the Care Inspectorate's datastore, the
+ * RQIA's workbook), of Code-Point Open, OS Open Names, the OSNI gazetteer and the ONS local
+ * authority lookup and boundaries, filled with fictitious practices and care services.
  *
  * Every practice is made up: names are made-up words (Example, Sample, Placeholder, Fiktiv,
  * Demo…), the "persons" some practices are named after are invented (`DR A EXAMPLE`),
@@ -17,6 +18,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeXlsxSheets } from "../src/lib/xlsx";
 
 export const GB_FIXTURES = join(import.meta.dirname, "gb");
 
@@ -292,7 +294,10 @@ export const GB_BRANCH_CASES: OdsCase[] = [
 	},
 ];
 
-/** Dental practices: one in Stockton, one named after a person, one in a prison (left out). */
+/**
+ * Dental practices: one in Stockton, one named after a person, one alone at its postcode in Yarm
+ * (the CQC's dentist there gives it its phone), one in a prison (left out).
+ */
 export const GB_DENTAL_CASES: OdsCase[] = [
 	{
 		code: "V99001",
@@ -307,6 +312,13 @@ export const GB_DENTAL_CASES: OdsCase[] = [
 		lines: ["11 PLACEHOLDER ROAD"],
 		town: "STOCKTON-ON-TEES",
 		postcode: "TS18 1ZB",
+	},
+	{
+		code: "V99004",
+		name: "YARM EXAMPLE DENTAL",
+		lines: ["25 SAMPLE HIGH STREET"],
+		town: "YARM",
+		postcode: "TS15 9ZZ",
 	},
 	{
 		code: "V99003",
@@ -378,7 +390,7 @@ export const GB_PRACTICES: GbFixtureSet = {
 
 export function writeGbFixtures(dir: string, set: GbFixtureSet = GB_PRACTICES) {
 	mkdirSync(dir, { recursive: true });
-	const write = (name: string, content: string) => writeFileSync(join(dir, name), content);
+	const write = (name: string, content: string | Buffer) => writeFileSync(join(dir, name), content);
 
 	const gpFillers = Array.from({ length: GB_FILLERS.gp }, (_, index) =>
 		ods({
@@ -799,6 +811,620 @@ export function writeGbFixtures(dir: string, set: GbFixtureSet = GB_PRACTICES) {
 	write(
 		"osni-place-names.csv",
 		`PLACENAME,X,Y,OBJECTID\n${OSNI_TOWNS.map((row) => row.join(",")).join("\n")}\n`,
+	);
+	writeGbCareFixtures(write);
+}
+
+/** One ODS line of the optical or care home site reports: no status, the country in column 27. */
+const siteLine = (item: OdsCase & { country?: string }) =>
+	odsLine({
+		0: item.code,
+		1: item.name,
+		2: "Y61",
+		3: "QHM",
+		4: item.lines[0],
+		5: item.lines[1] ?? "",
+		6: item.lines[2] ?? "",
+		7: item.town,
+		9: item.postcode,
+		10: "20200401",
+		11: item.closed ?? "",
+		14: "T1AA",
+		15: "20200401",
+		21: "1",
+		26: item.country ?? "",
+	});
+
+/**
+ * Opticians (`eoptsite`): one in Stockton, one named after a person (shown under its address), a
+ * domiciliary service, a closed site and a Scottish head office (all three left out).
+ */
+export const GB_OPTICIAN_CASES: OdsCase[] = [
+	{
+		code: "TX001",
+		name: "EXAMPLE OPTICIANS",
+		lines: ["15 SAMPLE STREET"],
+		town: "STOCKTON-ON-TEES",
+		postcode: "TS18 1ZA",
+	},
+	{
+		code: "TX002",
+		name: "MR D SAMPLE (PLACEHOLDER ROAD)",
+		lines: ["16 PLACEHOLDER ROAD"],
+		town: "STOCKTON-ON-TEES",
+		postcode: "TS18 1ZB",
+	},
+	{
+		code: "TX003",
+		name: "EXAMPLE DOMICILIARY EYECARE",
+		lines: ["17 SAMPLE STREET"],
+		town: "STOCKTON-ON-TEES",
+		postcode: "TS18 1ZA",
+	},
+	{
+		code: "TX004",
+		name: "CLOSED EXAMPLE OPTICIANS",
+		lines: ["18 SAMPLE STREET"],
+		town: "STOCKTON-ON-TEES",
+		postcode: "TS18 1ZA",
+		closed: "20250101",
+	},
+	{
+		code: "TX005",
+		name: "EXAMPLE EYECARE SCOTLAND",
+		lines: ["19 SAMPLE STREET"],
+		town: "GLASGOW",
+		postcode: "G1 1ZZ",
+	},
+];
+
+/** The rows of the CQC care directory, without its preamble: name to the location ID. */
+type CqcRow = [string, string, string, string, string, string, string];
+
+/**
+ * The CQC's locations: a care home, a care home named after a person, a hospital registered under
+ * an NHS trust site's ODS code, a hospice, an urgent care centre, a private dental practice, a
+ * dental practice at the postcode of an NHS England one (no page of its own), a dental practice
+ * alone with an NHS one at its postcode (the NHS page takes its phone), a care home with a mobile
+ * number (not kept) and a home care agency (left out). Fillers are care homes.
+ */
+export const GB_CQC_CASES: CqcRow[] = [
+	// Name, address, postcode, phone, service types, region, location ID
+	[
+		"Example Lodge Care Home Limited",
+		"20 Sample Street,Stockton-on-Tees",
+		"TS18 1ZA",
+		"01632960201",
+		"Residential homes|Nursing homes",
+		"North East",
+		"1-990000001",
+	],
+	[
+		"Mrs A Example - 21 Placeholder Road",
+		"21 Placeholder Road,Stockton-on-Tees",
+		"TS18 1ZB",
+		"01632960202",
+		"Residential homes",
+		"North East",
+		"1-990000002",
+	],
+	[
+		"Example General Hospital",
+		"Example Road,Birmingham",
+		"B1 1ZZ",
+		"01214960203",
+		"Hospital|Diagnosis/screening",
+		"West Midlands",
+		"RX901",
+	],
+	[
+		"Example Hospice",
+		"22 Sample Street,Stockton-on-Tees",
+		"TS18 1ZA",
+		"01632960204",
+		"Hospice|Home hospice care",
+		"North East",
+		"1-990000004",
+	],
+	[
+		"Example Urgent Treatment Centre",
+		"23 Sample Street,Stockton-on-Tees",
+		"TS18 1ZB",
+		"01632960205",
+		"Doctors/GPs|Urgent care centres",
+		"North East",
+		"1-990000005",
+	],
+	[
+		"Sample Smile Dental",
+		"24 Example Road,Birmingham",
+		"B1 1ZZ",
+		"01214960206",
+		"Dentist",
+		"West Midlands",
+		"1-990000006",
+	],
+	[
+		"Example Dental Practice",
+		"10 Sample Street,Stockton-on-Tees",
+		"TS18 1ZA",
+		"01632960207",
+		"Dentist",
+		"North East",
+		"1-990000007",
+	],
+	[
+		"Yarm Example Dental",
+		"25 Sample High Street,Yarm",
+		"TS15 9ZZ",
+		"01632960208",
+		"Dentist",
+		"North East",
+		"1-990000008",
+	],
+	[
+		"Example Mews",
+		"26 Sample Street,Stockton-on-Tees",
+		"TS18 1ZB",
+		"07700900209",
+		"Residential homes",
+		"North East",
+		"1-990000009",
+	],
+	[
+		"Example Home Care",
+		"27 Sample Street,Stockton-on-Tees",
+		"TS18 1ZA",
+		"01632960210",
+		"Homecare agencies",
+		"North East",
+		"1-990000010",
+	],
+];
+
+/** Fillers above the new lists' row floors (`GB_LIMITS.minRows`). */
+export const GB_CARE_FILLERS = {
+	opticians: 300,
+	walesCareHomes: 50,
+	cqc: 500,
+	scotlandCareHomes: 50,
+	scotlandHospitals: 12,
+	niCareHomes: 25,
+	niOpticians: 15,
+	niPharmacies: 25,
+} as const;
+
+type Write = (name: string, content: string | Buffer) => void;
+
+/** The fixtures of the opticians', care homes', hospitals' and Northern Irish pharmacies' lists. */
+function writeGbCareFixtures(write: Write) {
+	const opticianFillers = Array.from({ length: GB_CARE_FILLERS.opticians }, (_, index) =>
+		siteLine({
+			code: `Y${pad(index, 4)}`,
+			name: `FILLER EXAMPLE OPTICIANS ${pad(index, 3)}`,
+			lines: [`${index + 100} FILLER OPTICS ROAD`],
+			town: "STOCKTON-ON-TEES",
+			postcode: fillerPostcode(index),
+		}),
+	);
+	write(
+		"eoptsite.csv",
+		`${[...GB_OPTICIAN_CASES.map(siteLine), ...opticianFillers].join("\r\n")}\r\n`,
+	);
+
+	const careHomes = [
+		siteLine({
+			code: "VX001",
+			name: "EXAMPLE HOUSE CARE HOME LTD",
+			lines: ["28 SAMPLE STREET"],
+			town: "CARDIFF",
+			postcode: "CF10 1ZZ",
+			country: "WALES",
+		}),
+		// England's homes come from the CQC.
+		siteLine({
+			code: "VX002",
+			name: "EXAMPLE ENGLISH CARE HOME",
+			lines: ["29 SAMPLE STREET"],
+			town: "STOCKTON-ON-TEES",
+			postcode: "TS18 1ZA",
+			country: "ENGLAND",
+		}),
+		...Array.from({ length: GB_CARE_FILLERS.walesCareHomes }, (_, index) =>
+			siteLine({
+				code: `VY${pad(index, 3)}`,
+				name: `FILLER EXAMPLE HOUSE ${pad(index, 2)} (CARE HOME)`,
+				lines: [`${index + 100} FILLER CARE ROAD`],
+				town: "CARDIFF",
+				postcode: "CF10 1ZZ",
+				country: "WALES",
+			}),
+		),
+	];
+	write("ecarehomesite.csv", `${careHomes.join("\r\n")}\r\n`);
+
+	const cqcRows = [
+		...GB_CQC_CASES,
+		...Array.from(
+			{ length: GB_CARE_FILLERS.cqc },
+			(_, index): CqcRow => [
+				`Filler Example Lodge ${pad(index, 3)}`,
+				`${index + 100} Filler Care Street,Stockton-on-Tees`,
+				fillerPostcode(index),
+				`01632960${pad(300 + (index % 600), 3)}`,
+				"Residential homes",
+				"North East",
+				`1-99100${pad(index, 4)}`,
+			],
+		),
+	];
+	write(
+		"cqc-directory.csv",
+		`CQC Locations data,,,,,,,,,,,,,,\r\n,,,,,,,,,,,,,,\r\nThis data was produced on 25 November 2026,,,,,,,,,,,,,,\r\n,,,,,,,,,,,,,,\r\n${csv(
+			[
+				[
+					"Name",
+					"Also known as",
+					"Address",
+					"Postcode",
+					"Phone number",
+					"Service's website (if available)",
+					"Service types",
+					"Date of latest check",
+					"Specialisms/services",
+					"Provider name",
+					"Local authority",
+					"Region",
+					"Location URL",
+					"CQC Location ID (for office use only)",
+					"CQC Provider ID (for office use only)",
+				],
+				...cqcRows.map(([name, address, postcode, phone, services, region, id]) => [
+					name,
+					null,
+					address,
+					postcode,
+					phone,
+					null,
+					services,
+					"01/Jan/2026 - 00:00",
+					"Caring for adults over 65 yrs",
+					// A provider can be an individual: never read.
+					"Mr Provider Example",
+					"Stockton-on-Tees",
+					region,
+					`https://www.cqc.org.uk/location/${id}`,
+					id,
+					"1-990009999",
+				]),
+			],
+		).replace(/\n/g, "\r\n")}`,
+	);
+
+	const ciHeader = [
+		"CSNumber",
+		"CareService",
+		"Subtype",
+		"ServiceName",
+		"Address_line_1",
+		"Address_line_2",
+		"Address_line_3",
+		"Address_line_4",
+		"Service_town",
+		"Service_Postcode",
+		"Manager_Name",
+		"Service_Phone_Number",
+		"Eforms_email_address",
+		"ServiceProvider",
+		"ServiceStatus",
+		"PublicList",
+	];
+	const ciRow = (
+		id: string,
+		subtype: string,
+		name: string,
+		street: string,
+		town: string,
+		postcode: string,
+		status = "Active",
+		publicList = "Yes",
+	) => [
+		id,
+		"Care Home Service",
+		subtype,
+		name,
+		street,
+		null,
+		null,
+		null,
+		town,
+		postcode,
+		// Never read: the manager, the e-mail address, the provider.
+		"Manager Example",
+		"0141 496 0301",
+		"manager@example.org",
+		"Provider Example",
+		status,
+		publicList,
+	];
+	write(
+		"ci-datastore.csv",
+		csv([
+			ciHeader,
+			ciRow(
+				"CS2099000001",
+				"Older People",
+				"Example Court Care Home",
+				"30 Sample Street",
+				"Glasgow",
+				"G1 1ZZ",
+			),
+			ciRow(
+				"CS2099000002",
+				"Children & Young People",
+				"Example Children's House",
+				"31 Sample Street",
+				"Glasgow",
+				"G1 1ZZ",
+			),
+			ciRow(
+				"CS2099000003",
+				"Older People",
+				"Closed Example Home",
+				"32 Sample Street",
+				"Glasgow",
+				"G1 1ZZ",
+				"Inactive",
+			),
+			...Array.from({ length: GB_CARE_FILLERS.scotlandCareHomes }, (_, index) =>
+				ciRow(
+					`CS20991${pad(index, 5)}`,
+					"Older People",
+					`Filler Example Court ${pad(index, 2)}`,
+					`${index + 100} Filler Care Street`,
+					"Edinburgh",
+					"EH2 9ZZ",
+				),
+			),
+		]),
+	);
+
+	write(
+		"phs-hospitals.csv",
+		csv([
+			[
+				"HospitalCode",
+				"HospitalName",
+				"AddressLine1",
+				"AddressLine2",
+				"AddressLine2QF",
+				"AddressLine3",
+				"AddressLine3QF",
+				"AddressLine4",
+				"AddressLine4QF",
+				"Postcode",
+				"HealthBoard",
+				"HSCP",
+				"CouncilArea",
+				"IntermediateZone",
+				"DataZone",
+			],
+			[
+				"Z901H",
+				"Example Royal Infirmary",
+				"33 Sample Street",
+				"Glasgow",
+				null,
+				null,
+				"z",
+				null,
+				"z",
+				"G11ZZ",
+				"S08000031",
+				"S37000034",
+				"S12000049",
+				"S02000001",
+				"S01000001",
+			],
+			...Array.from({ length: GB_CARE_FILLERS.scotlandHospitals }, (_, index) => [
+				`Z${pad(910 + index, 3)}H`,
+				`Filler Example Hospital ${pad(index, 2)}`,
+				`${index + 100} Filler Hospital Road`,
+				"Edinburgh",
+				null,
+				null,
+				"z",
+				null,
+				"z",
+				"EH2 9ZZ",
+				"S08000024",
+				"S37000012",
+				"S12000036",
+				"S02000002",
+				"S01000002",
+			]),
+		]),
+	);
+
+	// The RQIA's workbook: a home registered for nursing and for residential care (one page), an
+	// agency (left out); the manager's and the provider's columns are never read.
+	const rqia = (name: string, street: string, town: string, postcode: string, type: string) => [
+		name,
+		street,
+		"",
+		town,
+		postcode,
+		"028 9649 6301",
+		type,
+		"40",
+		"NH-DE",
+		"",
+		"Manager Example",
+		"Provider Example",
+		"46000",
+	];
+	write(
+		"rqia.xlsx",
+		writeXlsxSheets(
+			[
+				{
+					name: "OpenData",
+					rows: [
+						[
+							"Service Name",
+							"Address Line1",
+							"Address Line2",
+							"Town",
+							"Postcode",
+							"Phone",
+							"Service Type",
+							"Max Approved Places",
+							"Categories of Care",
+							"Conditions (As per Certificate)",
+							"Current Manager",
+							"Provider",
+							"Last Inspected",
+						],
+						rqia(
+							"Example Care Home (99001)",
+							"9 Sample Avenue",
+							"Belfast",
+							"BT9 9ZV",
+							"Nursing (NH)",
+						),
+						rqia(
+							"Example Care Home (99002)",
+							"9 Sample Avenue",
+							"Belfast",
+							"BT9 9ZV",
+							"Residential (RC)",
+						),
+						rqia(
+							"Example Agency (99003)",
+							"10 Sample Avenue",
+							"Belfast",
+							"BT9 9ZV",
+							"Domiciliary Care Agency (DCA)",
+						),
+						...Array.from({ length: GB_CARE_FILLERS.niCareHomes }, (_, index) =>
+							rqia(
+								`Filler Example House ${pad(index, 2)} (${99100 + index})`,
+								`${index + 10} Filler Road`,
+								"Newry",
+								"BT35 9ZX",
+								"Residential (RC)",
+							),
+						),
+					],
+				},
+			],
+			{ deflate: true },
+		),
+	);
+
+	write(
+		"bso-opticians.csv",
+		csv([
+			["SURGERY_NAME", "ADDRESS", "POSTCODE", "TELEPHONE", "LCG", "LGD"],
+			[
+				"Example Opticians",
+				"11 Sample Ave Belfast",
+				"BT9 9ZV",
+				"028 9649 6311",
+				"Belfast",
+				"Belfast",
+			],
+			["Sample, A", "12 Placeholder Rd Belfast", "BT9 9ZV", "028 9649 6312", "Belfast", "Belfast"],
+			// A domiciliary service's head office in England: left out.
+			[
+				"Example Eyecare At Home",
+				"1 Sample Street Stockton England",
+				"TS18 1ZA",
+				"0800 000 0000",
+				"Belfast",
+				"Belfast",
+			],
+			...Array.from({ length: GB_CARE_FILLERS.niOpticians }, (_, index) => [
+				`Filler Eyecare ${pad(index, 2)}`,
+				`${index + 10} Filler St Newry`,
+				"BT35 9ZX",
+				null,
+				"Southern",
+				"Newry, Mourne and Down",
+			]),
+		]),
+	);
+
+	// One line per GP practice and pharmacy: the practice's columns name its partners (never read).
+	const dispensed = (
+		chemist: string,
+		contractor: string,
+		lines: [string, string, string, string],
+		postcode: string,
+	) => [
+		"901",
+		"DR. EXAMPLE & PARTNERS",
+		"EXAMPLE GROUP PRACTICE",
+		"5 SAMPLE AVENUE",
+		"BELFAST",
+		"BT9 9ZZ",
+		chemist,
+		contractor,
+		...lines,
+		postcode,
+		"2026",
+		"9",
+		"100",
+	];
+	write(
+		"bso-pharmacies.csv",
+		csv([
+			[
+				"Practice",
+				"Practice Name",
+				"Address 1",
+				"Address 2",
+				"Address 3",
+				"Postcode",
+				"Chemist",
+				"Contractor Name",
+				"Contractor Address Line 1",
+				"Contractor Address Line 2",
+				"Contractor Address Line 3",
+				"Contractor Address Line 4",
+				"Contractor Postcode",
+				"Year",
+				"Month",
+				"Number of Items",
+			],
+			dispensed(
+				"9901",
+				"A SAMPLE T/A SAMPLE ROAD PHARMACY",
+				["13 SAMPLE ROAD", "-", "-", "BELFAST"],
+				"BT9 9ZV",
+			),
+			dispensed(
+				"9901",
+				"A SAMPLE T/A SAMPLE ROAD PHARMACY",
+				["13 SAMPLE ROAD", "-", "-", "BELFAST"],
+				"BT9 9ZV",
+			),
+			dispensed(
+				"9902",
+				"EXAMPLE HOLDINGS LTD",
+				["14 PLACEHOLDER STREET", "CARRYDUFF", "-", "CO DOWN"],
+				"BT8 9ZZ",
+			),
+			dispensed("9903", "DR B EXAMPLE", ["15 SAMPLE STREET", "NEWRY", "", "CO DOWN"], "BT35 9ZX"),
+			...Array.from({ length: GB_CARE_FILLERS.niPharmacies }, (_, index) =>
+				dispensed(
+					String(9910 + index),
+					`FILLER EXAMPLE PHARMACY ${pad(index, 2)} LTD`,
+					[`${index + 10} FILLER STREET`, "NEWRY", "-", "CO DOWN"],
+					"BT35 9ZX",
+				),
+			),
+		]),
 	);
 }
 

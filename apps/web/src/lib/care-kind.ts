@@ -32,7 +32,7 @@ const KINDS: readonly (readonly [CareKind, RegExp])[] = [
 	// Care homes before nurses: a "nursing home" is a place.
 	[
 		"facility",
-		/nursing-home|sykehjem|pflegeheim|case-di-cura|opieka|zaklady|hospi|hopit|krankenh|klinik|clinic|spital|szpital|sykehus|nosokom|ligonin|haigla|sairaal|slimnic|ospedal|sanator|policlin|reha|labor|diagnost/,
+		/nursing-home|care-home|urgent-care|sykehjem|pflegeheim|case-di-cura|opieka|zaklady|hospi|hopit|krankenh|klinik|clinic|spital|szpital|sykehus|nosokom|ligonin|haigla|sairaal|slimnic|ospedal|sanator|policlin|reha|labor|diagnost/,
 	],
 	["nurse", /infirm|enfermer|pielegniar|nurs|domaci-pece|oendus|slauga|pflege/],
 	[

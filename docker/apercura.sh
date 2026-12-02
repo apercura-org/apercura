@@ -14,7 +14,7 @@ Usage: apercura <command> [arguments]
                          warm [--restart] for the next slice of the cache warm-up
   etl:fr [flags]         Import the French open data (e.g. --department 75, --dry-run)
   etl:at [flags]         Import the Austrian open data (Vienna, Styria, Salzburg lists)
-  etl:gb [flags]         Import the UK's NHS open data (GP practices, dental practices, pharmacies)
+  etl:gb [flags]         Import the UK's NHS and care regulators' open data (practices, opticians, care services)
   etl:cz [flags]         Import the Czech register of healthcare providers (NRPZS)
   etl:es [flags]         Import the Spanish register of health centres (REGCESS)
   etl:it [flags]         Import the Italian Ministry of Health's pharmacies and hospitals

@@ -645,7 +645,9 @@ const PLACE_TYPES = {
 const DOCTOR_PROFESSIONS = new Set(["10", "ARZT"]);
 
 /**
- * schema.org types of the UK's practices, Czechia's facilities, Spain's centres, Italy's places and
+ * schema.org types of the UK's practices and services (an optician is a `MedicalBusiness`, a
+ * care home or a hospice a `MedicalOrganization`, a hospital a `Hospital`, an urgent care centre
+ * a `MedicalClinic`), Czechia's facilities, Spain's centres, Italy's places and
  * Germany's facilities: the practice, facility, centre or place itself is the page's subject (those
  * markets list places of care, not people), and its branch surgeries are places of the same type.
  * A Czech facility or a Spanish centre is a `MedicalClinic` unless it is a dental practice, a
@@ -683,6 +685,11 @@ const PRACTICE_TYPES: Readonly<Record<string, PracticeType>> = {
 	GB_GP: "MedicalClinic",
 	GB_DENTAL: "Dentist",
 	GB_PHARMACY: "Pharmacy",
+	GB_OPTICIAN: "MedicalBusiness",
+	GB_CARE_HOME: "MedicalOrganization",
+	GB_HOSPITAL: "Hospital",
+	GB_HOSPICE: "MedicalOrganization",
+	GB_URGENT_CARE: "MedicalClinic",
 	CZ_DENTIST: "Dentist",
 	CZ_PHARMACY: "Pharmacy",
 	ES_HOSPITAL: "Hospital",

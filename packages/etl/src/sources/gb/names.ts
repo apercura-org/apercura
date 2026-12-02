@@ -135,7 +135,7 @@ export function titleCaseGb(value: string | null | undefined): string {
 
 /** Words of an organisation's name: a name with one of them is not a list of people's names. */
 const ORGANISATION_WORDS =
-	/\b(SURGERY|SURGERIES|PRACTICE|PRACT|PRAC|MEDICAL|MED|HEALTH|HEALTHCARE|CENTRE|CENTER|CTR|CTRE|CLINIC|CARE|GROUP|PARTNERSHIP|DENTAL|DENTISTRY|DENTISTS?|ORTHODONTICS?|SMILES?|TEETH|TOOTH|PHARMACY|PHARMACIES|CHEMISTS?|DISPENSARY|HOUSE|LODGE|HALL|COURT|NHS|PCS|MEDDYGFA|DEINTYDDFA|FFERYLLFA|LTD|LIMITED|LLP|PLC|UNIT|TRUST|SERVICES?|ROAD|STREET|LANE|AVENUE|PARK|SQUARE|VILLAGE|TOWN|CITY)\b/;
+	/\b(SURGERY|SURGERIES|PRACTICE|PRACT|PRAC|MEDICAL|MED|HEALTH|HEALTHCARE|CENTRE|CENTER|CTR|CTRE|CLINIC|CARE|GROUP|PARTNERSHIP|DENTAL|DENTISTRY|DENTISTS?|ORTHODONTICS?|SMILES?|TEETH|TOOTH|PHARMACY|PHARMACIES|CHEMISTS?|DISPENSARY|HOUSE|LODGE|HALL|COURT|NHS|PCS|MEDDYGFA|DEINTYDDFA|FFERYLLFA|LTD|LIMITED|LLP|PLC|UNIT|TRUST|SERVICES?|ROAD|STREET|LANE|AVENUE|PARK|SQUARE|VILLAGE|TOWN|CITY|OPTICIANS?|OPTOMETRISTS?|OPTOMETRY|OPTICAL|OPTICS|EYECARE|EYEWEAR|EYES?|VISION|SIGHT|SPECS|HOSPITAL|HOSPICE|INFIRMARY|NURSING|HOMES?|RESIDENTIAL|MANOR|GRANGE|COTTAGES?)\b/;
 
 /** A title before a person's name (`DR`, `Drs`, `MR`, `MRS`, `MS`, `MISS`, `PROF`). */
 const PERSONAL_TITLE = /(^|[\s,(&/])(DR|DRS|MR|MRS|MS|MISS|PROF)\.?(?=\s|$)/;
@@ -161,7 +161,7 @@ export function namesAPerson(name: string | null | undefined): boolean {
 export function isPremisesName(line: string | null | undefined): boolean {
 	const text = (line ?? "").toUpperCase().trim();
 	if (!text || /^\d/.test(text) || namesAPerson(text)) return false;
-	return /\b(SURGERY|SURGERIES|PRACTICE|MEDICAL|HEALTH|HEALTHCARE|CENTRE|CLINIC|DENTAL|DENTISTRY|PHARMACY|CHEMISTS?|DISPENSARY|MEDDYGFA|DEINTYDDFA|FFERYLLFA)\b/.test(
+	return /\b(SURGERY|SURGERIES|PRACTICE|MEDICAL|HEALTH|HEALTHCARE|CENTRE|CLINIC|DENTAL|DENTISTRY|PHARMACY|CHEMISTS?|DISPENSARY|MEDDYGFA|DEINTYDDFA|FFERYLLFA|HOSPITAL|HOSPICE|INFIRMARY|NURSING HOME|CARE HOME|OPTICIANS?)\b/.test(
 		text,
 	);
 }
@@ -208,7 +208,7 @@ export function practiceDisplayName(
 
 /** Words that make a line a practice's name rather than its address (`121 Pharmacy`, `130 Dental`). */
 const NAME_WORDS =
-	/\b(SURGERY|SURGERIES|PRACTICE|MEDICAL|HEALTH|HEALTHCARE|CLINIC|CARE|DENTAL|DENTISTS?|DENTISTRY|ORTHODONTICS?|SMILES?|TEETH|TOOTH|PHARMACY|PHARMACIST|PHARMACISTS|CHEMISTS?|DISPENSARY|MEDDYGFA|DEINTYDDFA|FFERYLLFA)\b/i;
+	/\b(SURGERY|SURGERIES|PRACTICE|MEDICAL|HEALTH|HEALTHCARE|CLINIC|CARE|DENTAL|DENTISTS?|DENTISTRY|ORTHODONTICS?|SMILES?|TEETH|TOOTH|PHARMACY|PHARMACIST|PHARMACISTS|CHEMISTS?|DISPENSARY|MEDDYGFA|DEINTYDDFA|FFERYLLFA|OPTICIANS?|OPTOMETRISTS?|OPTICAL|EYECARE|HOSPITAL|HOSPICE|INFIRMARY|NURSING|HOME)\b/i;
 
 /**
  * A line that only names a unit or a floor of a building (`UNIT 2`, `2ND FLOOR`, `UNIT 5 6`,
@@ -237,6 +237,11 @@ export const PRACTICE_KIND_NAMES: Readonly<Record<string, string>> = {
 	GB_GP: "GP practice",
 	GB_DENTAL: "Dental practice",
 	GB_PHARMACY: "Pharmacy",
+	GB_OPTICIAN: "Optician",
+	GB_CARE_HOME: "Care home",
+	GB_HOSPITAL: "Hospital",
+	GB_HOSPICE: "Hospice",
+	GB_URGENT_CARE: "Urgent care centre",
 };
 
 /**
@@ -292,6 +297,7 @@ const LEGAL_FORMS = [
 	"(SCOTLAND)",
 	"(PHARMACISTS)",
 	"(PHARMACIES)",
+	"(REGISTERED)",
 	"(CHEMISTS)",
 ];
 
@@ -302,7 +308,7 @@ const isSeparator = (char: string | undefined) => char === "," || (!!char && /\s
  * (RETAIL) LTD.` -> `EXAMPLE`). Plain string logic, from the end: linear on any input, where a
  * regular expression repeating `[\s,]+` before each form backtracked (CodeQL js/redos).
  */
-function stripLegalForm(text: string): string {
+export function stripLegalForm(text: string): string {
 	let end = text.length;
 	for (;;) {
 		const stop = text[end - 1] === "." ? end - 1 : end;
@@ -450,4 +456,153 @@ export function contractorPharmacyNames(
 		names[index] = place ? `${brands[index]}, ${titleCaseGb(place)}` : (brands[index] ?? "");
 	}
 	return names;
+}
+
+/**
+ * The trailing bracket of a name (`(CARE HOME)`, `(MIDSOMER NORTON)`): what it holds and where it
+ * starts, or null. Plain string logic, linear on any input.
+ */
+export function trailingBracket(text: string): { inner: string; index: number } | null {
+	const trimmed = text.trimEnd();
+	if (!trimmed.endsWith(")")) return null;
+	const open = trimmed.lastIndexOf("(");
+	if (open < 0) return null;
+	const inner = trimmed.slice(open + 1, -1);
+	return inner.includes(")") ? null : { inner, index: open };
+}
+
+/** What a care service's name brackets about its own kind (`(Care Home)`, `(Nursing Home)`). */
+const KIND_QUALIFIER = /^(?:CARE|NURSING|RESIDENTIAL)(?: HOME)?$/i;
+
+/** A company's legal form as a word (`LTD`, `Limited`): what follows it is the trading name. */
+const LEGAL_FORM_WORD = /^(?:LTD|LIMITED|PLC|LLP)\.?$/i;
+
+/**
+ * A company's name and its trading name run together (`PRIDE IN CARE LTD GLANDOVERY HOUSE`,
+ * `N&R GORDON LTD GORDONS CHEMISTS`): the words after the last legal form, else the name. Plain
+ * word logic, linear on any input.
+ */
+function afterLegalForm(text: string): string {
+	const words = text.split(" ").filter(Boolean);
+	let last = -1;
+	for (let index = 0; index < words.length - 1; index++) {
+		if (LEGAL_FORM_WORD.test(words[index] ?? "")) last = index;
+	}
+	return last < 0 ? text : words.slice(last + 1).join(" ");
+}
+
+/**
+ * Words of an optician's trading name beyond `ORGANISATION_WORDS` (`ISIGHT DIRECT`, `THE
+ * SPECTACLE SHOP`, `AYLESBURY EXTRA`, a Tesco Extra's): a name with one is no person's.
+ */
+const TRADE_WORDS =
+	/\b(SPECSAVERS|SPECSCAVERS|TESCO|ASDA|BOOTS|EXTRA|SPECTACLES?|GLASSES|OPTIC|OPTIK|OPTIKAL|OPITICAL|OPTOMERTY|LENS|LENSES|CONTACT|SHOP|STORE|FACTORY|DIRECT|LAB|ASSOCIATES|CONSULTANCY|SOLUTIONS|INCORPORATED|EXPORT|ISIGHT|EYEHUT|SEEABILITY|VISIONCARE|HEALTHCALL|OPHTHALMIC|FOCUS|RD|SUPERSTORE|SUPERMARKET|STATION|SQ|OPTICALS|OPTIQUE|OPTX|EYEWORKS|EYECENTRE|EYECLINIC|HOMECARE|SONS|TRADING|WHOLSALE|WHOLESALE|COSTCO|MOSCOT|OCCHIALI|EYEFUL|IMPACT|PLUS)\b/;
+
+/**
+ * True when a name, read as an optician's, names a person: the rule of `namesAPerson`, and also a
+ * surname and initials or a forename (`Wilson, Kenneth`, `Gervais, G`), or two to four words
+ * without any word of an organisation or a trade (`ROBERT LINSKY`, `PATRICIA WILD (DOUGLAS)`): it
+ * errs on the side of the person, and a place's name read so (`SHEFFIELD ABBEYDALE`) is only
+ * shown as the optician's address. A one-word name is a brand (`SPECSAVERS`, `Barbour`).
+ */
+export function namesAPersonStrictly(name: string | null | undefined): boolean {
+	const text = (name ?? "")
+		.replace(/\([^()]*\)/g, " ")
+		.toUpperCase()
+		.replace(/\s+/g, " ")
+		.trim();
+	if (!text) return false;
+	if (namesAPerson(text)) return true;
+	if (ORGANISATION_WORDS.test(text) || TRADE_WORDS.test(text)) return false;
+	if (/^[A-Z'-]+, ?[A-Z]/.test(text)) return true;
+	const words = text.split(" ");
+	return (
+		words.length >= 2 && words.length <= 4 && words.every((word) => /^[A-Z][A-Z'.-]*$/.test(word))
+	);
+}
+
+/**
+ * The name a care service, a hospital or an optician is shown under, from the name its register
+ * publishes (#309: a company or a person is never the name when a better one exists):
+ * - the trading name after `T/A` (`H & AM MCGRATH T/A VILLAGE PHARMACY` -> `Village Pharmacy`);
+ * - each part between dashes (`Mydentist - Church Street - Eccles` -> `Mydentist, Church Street,
+ *   Eccles`) without its legal form (`Ebury Court Residential Home Limited`), and the company's
+ *   name before a trading name (`PRIDE IN CARE LTD GLANDOVERY HOUSE` -> `Glandovery House`);
+ * - a part that names a person is left out (`Mrs A and Mr R Brooks - 5 Everton Road` -> `Care
+ *   home, 5 Everton Road`), and so is a trailing bracket naming the kind or a company (`TREMORA
+ *   COTTAGE (CARE HOME)`, `BRYN ILLYTDD ( CARE BY MORRIS LTD )`);
+ * - then `practiceDisplayName`: an address alone takes the kind first, and a name with nothing
+ *   left takes the premises, the street or the town.
+ *
+ * `strict` reads names as an optician's (`namesAPersonStrictly`).
+ */
+export function serviceDisplayName(
+	publishedName: string | null | undefined,
+	addressLines: readonly (string | null | undefined)[],
+	town: string | null | undefined,
+	kind: string,
+	{ strict = false }: { strict?: boolean } = {},
+): { name: string; minimised: boolean } {
+	const isPerson = strict ? namesAPersonStrictly : namesAPerson;
+	let text = (publishedName ?? "")
+		.replace(/\s+/g, " ")
+		.trim()
+		// `Dr.Mali Dental Clinic`: a title is a word of its own.
+		.replace(/\b(DR|DRS|MRS?|MISS|MS|PROF)\.(?=\p{L})/giu, "$1. ")
+		// `Allenbrook Home (Halesowen)Ltd`, `Leightons Limited-Putney`: the legal form apart.
+		.replace(/\)(?=(?:LTD|LIMITED)\b)/gi, ") ")
+		// `Leightons Limited-Putney`, `Moore Care (Registered) Limited, Woodsmoore`: the legal form
+		// apart, and what follows it a part of its own (a comma alone can be a surname's: `Wilson, K`).
+		.replace(/\b(LTD|LIMITED|PLC|LLP)\.? ?[-,] ?/gi, "$1 - ");
+	const tradingAs = /\bT\/A\b|\bTRADING AS\b/i.exec(text);
+	if (tradingAs) {
+		const traded = text.slice(tradingAs.index + tradingAs[0].length).trim();
+		if (traded && !isPerson(traded)) text = traded;
+		else text = text.slice(0, tradingAs.index).trim();
+	}
+	let dropped = false;
+	const bracket = trailingBracket(text);
+	if (bracket) {
+		const inner = bracket.inner;
+		const company = inner.split(" ").some((word) => LEGAL_FORM_WORD.test(word));
+		if (KIND_QUALIFIER.test(inner.trim()) || company || !inner.trim()) {
+			text = text.slice(0, bracket.index).trim();
+		} else if (isPerson(inner)) {
+			text = text.slice(0, bracket.index).trim();
+			dropped = true;
+		}
+	}
+	const parts: string[] = [];
+	let firstDropped = false;
+	// The text is single-spaced: a dash between spaces separates the parts. The first names the
+	// business; the others mostly its place (`SPECSAVERS - POTTERS BAR`), read by the plain rule.
+	const raws = text.replace(/ – /g, " - ").split(" - ");
+	raws.forEach((raw, index) => {
+		const part = afterLegalForm(stripLegalForm(raw.trim()).trim()).trim();
+		if (!part || LEGAL_FORM_WORD.test(part)) return;
+		if (index === 0 ? isPerson(part) : namesAPerson(part)) {
+			dropped = true;
+			if (index === 0) firstDropped = true;
+			return;
+		}
+		parts.push(part);
+	});
+	// The business's own name was a person's: what is left is its place (`CECIL AMEY LTD - HOLT`
+	// -> `Optician, Holt`), unless it names a practice (`Dr S Etemadi - DSE Dental Practice`).
+	if (firstDropped && parts.length > 0 && !parts.some((part) => NAME_WORDS.test(part))) {
+		const place = parts.map(titleCaseGb).join(", ");
+		return { name: place.startsWith(`${kind}, `) ? place : `${kind}, ${place}`, minimised: true };
+	}
+	if (parts.length === 0) {
+		// The premises, street or town, the kind first unless the line names one (`Rozelle Nursing
+		// Home`): a shopping centre is no optician's name (`Optician, Weston Favell Centre`).
+		const fallback = practiceDisplayName(null, addressLines, town, kind).name;
+		const name =
+			!fallback || NAME_WORDS.test(fallback) || fallback.startsWith(`${kind}, `)
+				? fallback
+				: `${kind}, ${fallback}`;
+		return { name, minimised: dropped || text !== "" };
+	}
+	const { name, minimised } = practiceDisplayName(parts.join(", "), addressLines, town, kind);
+	return { name, minimised: minimised || dropped };
 }

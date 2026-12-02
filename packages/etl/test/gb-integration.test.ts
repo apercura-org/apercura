@@ -132,7 +132,7 @@ describe.skipIf(!url)("etl:gb on synthetic fixtures, next to France and Austria"
 		await sql.end();
 	});
 
-	it("imports the nine lists without touching France or Austria", async () => {
+	it("imports the seventeen lists without touching France or Austria", async () => {
 		const france = await snapshot("FR");
 		const austria = await snapshot("AT");
 		const outcome = await runUk(base);
@@ -141,13 +141,22 @@ describe.skipIf(!url)("etl:gb on synthetic fixtures, next to France and Austria"
 		const totals = outcome.stats.totals as Record<string, unknown>;
 		expect(totals.bySource).toEqual({
 			"GB-ODS-GP": 307,
-			"GB-ODS-DENT": 502,
+			"GB-ODS-DENT": 503,
 			"GB-ODS-PHARM": 501,
 			"GB-PHS-GP": 42,
 			"GB-PHS-DENT": 51,
 			"GB-PHS-PHARM": 61,
 			"GB-BSO-GP": 18,
 			"GB-BSO-DENT": 17,
+			"GB-ODS-OPT": 302,
+			"GB-ODS-CARE": 51,
+			// The CQC's 510 locations less a home care agency and two dentists of NHS England's list.
+			"GB-CQC": 507,
+			"GB-CI": 51,
+			"GB-PHS-HOSP": 13,
+			"GB-RQIA": 26,
+			"GB-BSO-OPT": 17,
+			"GB-BSO-PHARM": 27,
 		});
 		expect(await snapshot("FR")).toEqual(france);
 		expect(await snapshot("AT")).toEqual(austria);
@@ -259,6 +268,91 @@ describe.skipIf(!url)("etl:gb on synthetic fixtures, next to France and Austria"
 				"directory.practitioners WHERE id_scheme = 'GB-PHS-PHARM' AND last_name ~* '\\mltd\\M'",
 			),
 		).toBe(0);
+	});
+
+	it("lists opticians, care homes, hospitals, hospices and urgent care centres (#325)", async () => {
+		expect(await practice("GB-CQC", "990000001")).toMatchObject({
+			last_name: "Example Lodge Care Home",
+			listing_slug: "care-homes",
+			indexable: true,
+		});
+		expect(await practice("GB-CQC", "RX901")).toMatchObject({
+			last_name: "Example General Hospital",
+			listing_slug: "hospital-services",
+			slug: "example-general-hospital-cqrx901",
+		});
+		expect((await practice("GB-CQC", "990000004"))?.listing_slug).toBe("hospices");
+		expect((await practice("GB-CQC", "990000005"))?.listing_slug).toBe("urgent-care-centres");
+		expect(await practice("GB-ODS-OPT", "TX001")).toMatchObject({
+			last_name: "Example Opticians",
+			listing_slug: "opticians",
+			slug: "example-opticians-optx001",
+		});
+		expect(await practice("GB-ODS-CARE", "VX001")).toMatchObject({
+			last_name: "Example House Care Home",
+			listing_slug: "care-homes",
+		});
+		expect((await practice("GB-PHS-HOSP", "Z901H"))?.listing_slug).toBe("hospital-services");
+		expect(await siteOf("gb-ci", "CS2099000001")).toMatchObject({ place: "Glasgow" });
+		expect(await siteOf("gb-rqia", "99001")).toMatchObject({
+			place: "Belfast",
+			precision: "city",
+		});
+		expect(await practice("GB-BSO-PHARM", "9901")).toMatchObject({
+			last_name: "Sample Road Pharmacy",
+			listing_slug: "pharmacies",
+		});
+		// A holding company is no trading name: the pharmacy is named by its place.
+		expect((await practice("GB-BSO-PHARM", "9902"))?.last_name).toBe("Pharmacy, Carryduff");
+		expect((await practice("GB-BSO-OPT", "635498d8b6"))?.listing_slug).toBe("opticians");
+		// Left out: a domiciliary optician, a closed one, a Scottish head office, an English care home
+		// of the Welsh list, a home care agency, a children's home, an inactive home, an agency, a home
+		// registered twice, a dispensing doctor.
+		for (const [scheme, id] of [
+			["GB-ODS-OPT", "TX003"],
+			["GB-ODS-OPT", "TX004"],
+			["GB-ODS-OPT", "TX005"],
+			["GB-ODS-CARE", "VX002"],
+			["GB-CQC", "990000010"],
+			["GB-CI", "CS2099000002"],
+			["GB-CI", "CS2099000003"],
+			["GB-RQIA", "99002"],
+			["GB-RQIA", "99003"],
+			["GB-BSO-PHARM", "9903"],
+		] as const) {
+			expect(await practice(scheme, id), `${scheme} ${id}`).toBeUndefined();
+		}
+	});
+
+	it("gives a CQC dentist no second page, and its phone to the NHS page it matches (#325)", async () => {
+		// A private practice keeps its page; a dentist at an NHS England practice's postcode has none.
+		expect((await practice("GB-CQC", "990000006"))?.listing_slug).toBe("dental-practices");
+		expect(await practice("GB-CQC", "990000007")).toBeUndefined();
+		expect(await practice("GB-CQC", "990000008")).toBeUndefined();
+		// Alone at its postcode with Yarm's NHS practice: the NHS page takes its phone.
+		expect(await siteOf("gb-ods-dent", "V99004")).toMatchObject({ phone: "+441632960208" });
+		// Several NHS practices at the postcode: none takes it.
+		expect((await siteOf("gb-ods-dent", "V99001"))?.phone).toBeNull();
+	});
+
+	it("never stores a regulator's manager or provider, nor a mobile number (#325)", async () => {
+		expect(await siteOf("gb-cqc", "990000009")).toMatchObject({ phone: null });
+		expect(
+			await count(
+				"directory.practitioner_pages WHERE country = 'GB' AND payload::text ~ '(Manager|Provider) Example|manager@example'",
+			),
+		).toBe(0);
+		expect(
+			await count(
+				"directory.practitioners WHERE country = 'GB' AND (last_name ~* '(Manager|Provider) Example' OR last_name ~* '\\mmrs? a example')",
+			),
+		).toBe(0);
+		expect((await practice("GB-CQC", "990000002"))?.last_name).toBe(
+			"Care home, 21 Placeholder Road",
+		);
+		expect((await practice("GB-BSO-OPT", "393efe0e5c"))?.last_name).toBe(
+			"Optician, 12 Placeholder Rd",
+		);
 	});
 
 	it("builds the UK's read models, with region listings", async () => {

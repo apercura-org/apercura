@@ -587,7 +587,9 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   points to the address and the way there; Slovakia 1,593 of 5,252 (#296), a fixed line
   only: the 581 mobile numbers its registers print are never read, so its home says "call
   where a number is given"; Iceland 116 of 120 (#294), its Medicines Agency's lists giving a
-  phone for almost every place.
+  phone for almost every place; the United Kingdom 43,412 of 60,218 (#325), a fixed line from
+  the care regulators' lists, none for England's and Wales's 6,468 opticians (NHS England's
+  optical list has no phone column), so only Northern Ireland's opticians' listings promise one.
   France's Ameli phones count as the pages show them.
 - One JSON-LD `@graph` per page (`src/lib/structured-data.ts`, typed with
   `schema-dts`), with `@id`s made of the canonical URL and a fragment:

@@ -313,6 +313,14 @@ export const GB_LIMITS = {
 		"phs-pharm": 60,
 		"bso-gp": 15,
 		"bso-dent": 15,
+		"ods-opt": 300,
+		"ods-care": 50,
+		cqc: 500,
+		"ci-care": 50,
+		"phs-hosp": 12,
+		rqia: 25,
+		"bso-opt": 15,
+		"bso-pharm": 25,
 	} as Record<string, number>,
 } as const;
 

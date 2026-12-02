@@ -8,8 +8,10 @@ import { parseQuotedRecord } from "../../lib/text";
 /**
  * The UK lists, as named in `--sources` and `ETL_GB_SOURCES`: NHS England's Organisation Data
  * Service reports for England and Wales (GP practices, their branch surgeries, dental practices,
- * pharmacies), Public Health Scotland's lists and the Northern Ireland Business Services
- * Organisation's.
+ * pharmacies, optical sites, and Wales's care home sites), Public Health Scotland's lists (its
+ * hospitals included), the Northern Ireland Business Services Organisation's (pharmacies and
+ * opticians included), and the care regulators' registers: the CQC's care directory (England),
+ * the Care Inspectorate's datastore (Scotland), the RQIA's registered services (Northern Ireland).
  */
 export const GB_SOURCE_IDS = [
 	"ods-gp",
@@ -21,6 +23,14 @@ export const GB_SOURCE_IDS = [
 	"phs-pharm",
 	"bso-gp",
 	"bso-dent",
+	"ods-opt",
+	"ods-care",
+	"cqc",
+	"ci-care",
+	"phs-hosp",
+	"rqia",
+	"bso-opt",
+	"bso-pharm",
 ] as const;
 
 export type GbSourceId = (typeof GB_SOURCE_IDS)[number];

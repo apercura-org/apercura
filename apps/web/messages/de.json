@@ -2040,6 +2040,11 @@
 			"gp-practices": "Hausarztpraxis",
 			"dental-practices": "Zahnarztpraxis",
 			"pharmacies": "Apotheke",
+			"opticians": "Optiker",
+			"care-homes": "Pflegeheim",
+			"hospital-services": "Krankenhaus",
+			"hospices": "Hospiz",
+			"urgent-care-centres": "Notfallpraxis",
 			"prakticky-lekar": "Allgemeinmedizinische Praxis",
 			"detsky-lekar": "Kinderarztpraxis",
 			"zubni-lekar": "Zahnarztpraxis",
@@ -2500,6 +2505,11 @@
 			"gp-practices": "Hausarztpraxen",
 			"dental-practices": "Zahnarztpraxen",
 			"pharmacies": "Apotheken",
+			"opticians": "Optiker",
+			"care-homes": "Pflegeheime",
+			"hospital-services": "Krankenhäuser",
+			"hospices": "Hospize",
+			"urgent-care-centres": "Notfallpraxen",
 			"prakticky-lekar": "Allgemeinmedizinerinnen und -mediziner",
 			"detsky-lekar": "Kinderärztinnen und -ärzte",
 			"zubni-lekar": "Zahnarztpraxen",
@@ -3782,6 +3792,14 @@
 			"GB-PHS-PHARM": "Code von Public Health Scotland",
 			"GB-BSO-GP": "Praxisnummer der BSO",
 			"GB-BSO-DENT": "Zahnarztpraxis der BSO",
+			"GB-ODS-OPT": "ODS-Code",
+			"GB-ODS-CARE": "ODS-Code",
+			"GB-CQC": "Standortnummer der CQC",
+			"GB-CI": "Dienstnummer des Care Inspectorate",
+			"GB-PHS-HOSP": "Krankenhauscode von Public Health Scotland",
+			"GB-RQIA": "Dienstnummer der RQIA",
+			"GB-BSO-OPT": "Optikerpraxis der BSO",
+			"GB-BSO-PHARM": "Apothekennummer der BSO",
 			"CZ-NRPZS": "NRPZS-Einrichtungsnummer",
 			"SI-ZZZS": "ZZZS-Arztnummer",
 			"EE-TTL": "Tätigkeitslizenz",
@@ -5226,7 +5244,7 @@
 					"frequency": "Every night, by NHS England (data supplied weekly by the NHS Business Services Authority)"
 				},
 				"gb-ods-dent": {
-					"use": "Dental practices of England and Wales, whether or not they hold an NHS contract: names, addresses, postcodes",
+					"use": "Zahnarztpraxen in England und Wales, mit oder ohne NHS-Vertrag: Namen, Adressen, Postleitzahlen; eine Telefonnummer, wenn die CQC unter derselben Postleitzahl eine einzige Zahnarztpraxis führt",
 					"frequency": "Every night, by NHS England (data supplied monthly by NHS Dental Services)"
 				},
 				"gb-ods-pharm": {
@@ -5252,6 +5270,38 @@
 				"gb-bso-dent": {
 					"use": "Dental surgeries of Northern Ireland: names, addresses, postcodes, phone numbers, districts",
 					"frequency": "Every quarter"
+				},
+				"gb-ods-opt": {
+					"use": "Optiker in England und Wales: Namen, Adressen, Postleitzahlen (Optiker, die nur Hausbesuche machen, sind nicht aufgenommen)",
+					"frequency": "Jede Nacht, durch NHS England (Daten der NHS Business Services Authority und von Digital Health and Care Wales)"
+				},
+				"gb-ods-care": {
+					"use": "Pflegeheime in Wales: Namen, Adressen, Postleitzahlen",
+					"frequency": "Jeden Monat, durch NHS England, nach Care Inspectorate Wales"
+				},
+				"gb-cqc": {
+					"use": "Pflegeheime, Krankenhäuser, Hospize, Notfallpraxen und private Zahnarztpraxen in England: Namen, Adressen, Postleitzahlen, Festnetznummern (die Namen der Betreiber werden nicht verwendet)",
+					"frequency": "Jede Woche (die Datei nennt den Tag ihrer Erstellung)"
+				},
+				"gb-ci": {
+					"use": "Pflegeheime für Erwachsene in Schottland auf der öffentlichen Liste des Care Inspectorate: Namen, Adressen, Postleitzahlen, Festnetznummern (Leitungen und Betreiber werden nicht verwendet; Kinderheime sind nicht aufgenommen)",
+					"frequency": "Jeden Monat (der Datenbestand nennt den Tag seiner Erstellung)"
+				},
+				"gb-phs-hosp": {
+					"use": "NHS-Krankenhäuser in Schottland: Namen, Adressen, Postleitzahlen, Council Areas",
+					"frequency": "Wenn ein Krankenhaus öffnet oder schließt"
+				},
+				"gb-rqia": {
+					"use": "Pflege- und Altenheime in Nordirland: Namen, Adressen, Postleitzahlen, Festnetznummern (Leitungen und Betreiber werden nicht verwendet)",
+					"frequency": "Jeden Monat"
+				},
+				"gb-bso-opt": {
+					"use": "Optiker in Nordirland: Namen, Adressen, Postleitzahlen, Telefonnummern, Bezirke",
+					"frequency": "Jedes Quartal"
+				},
+				"gb-bso-pharm": {
+					"use": "Apotheken in Nordirland, die im Monat NHS-Rezepte beliefert haben: Namen, Adressen, Postleitzahlen (die Spalten zu den Hausarztpraxen werden nicht verwendet)",
+					"frequency": "Jeden Monat"
 				},
 				"gb-postcodes": {
 					"use": "The location of each postcode of Great Britain and its local authority",
@@ -5287,10 +5337,10 @@
 				"Northern Irish postcodes cannot be located with open data: their location is licensed by Land & Property Services. Practices in Northern Ireland are placed in their town, from the OSNI gazetteer, and shown without a map pin."
 			],
 			"nations": {
-				"E92000001": "GP practices, dental practices, pharmacies (NHS England)",
-				"W92000004": "GP practices, dental practices, pharmacies (NHS England, for NHS Wales)",
-				"S92000003": "GP practices, dental practices, pharmacies (Public Health Scotland)",
-				"N92000002": "GP practices, dental surgeries (Business Services Organisation)"
+				"E92000001": "Hausarztpraxen, Zahnarztpraxen, Apotheken, Optiker (NHS England); Pflegeheime, Krankenhäuser, Hospize, Notfallpraxen, private Zahnarztpraxen (CQC)",
+				"W92000004": "Hausarztpraxen, Zahnarztpraxen, Apotheken, Optiker, Pflegeheime (NHS England, für NHS Wales und Care Inspectorate Wales)",
+				"S92000003": "Hausarztpraxen, Zahnarztpraxen, Apotheken, NHS-Krankenhäuser (Public Health Scotland); Pflegeheime (Care Inspectorate)",
+				"N92000002": "Hausarztpraxen, Zahnarztpraxen, Apotheken, Optiker (Business Services Organisation); Pflegeheime (RQIA)"
 			}
 		},
 		"identifiers": {
@@ -5301,7 +5351,8 @@
 			"list": [
 				"England and Wales: the ODS code of NHS England’s Organisation Data Service (A81001 for a GP practice, V00003 for a dental practice, FM474 for a pharmacy).",
 				"Scotland: Public Health Scotland’s practice, dental practice or dispenser code, after the letters sg, sd or sp (sg10002).",
-				"Northern Ireland: the Business Services Organisation’s practice number after ng (ng1); its dental list gives no number, so a dental surgery’s key is derived from its address, after nd."
+				"Northern Ireland: the Business Services Organisation’s practice number after ng (ng1); its dental list gives no number, so a dental surgery’s key is derived from its address, after nd.",
+				"Andere Listen: Buchstaben, die die Liste nennen, dann ihr Code: op für den ODS-Code eines Optikers, oc für den eines walisischen Pflegeheims, cq für eine Standortnummer der CQC (ohne ihr 1-), ci für eine Dienstnummer des Care Inspectorate, sh für einen schottischen Krankenhauscode, nr für eine Dienstnummer der RQIA, np für eine nordirische Apothekennummer und no für einen aus der Adresse eines nordirischen Optikers abgeleiteten Schlüssel."
 			]
 		},
 		"correct": {
@@ -5313,7 +5364,8 @@
 			"list": [
 				"England and Wales: the practice asks its commissioner (the integrated care board, or the local health board in Wales), which updates NHS England’s Organisation Data Service.",
 				"Scotland: the practice tells its NHS board, which updates Public Health Scotland’s lists.",
-				"Northern Ireland: the practice tells the Business Services Organisation."
+				"Northern Ireland: the practice tells the Business Services Organisation.",
+				"Pflegeheime, Krankenhäuser, Hospize und Notfallpraxen: Die Einrichtung meldet sich bei ihrer Aufsichtsbehörde (der CQC in England, Care Inspectorate Wales, dem Care Inspectorate in Schottland, der RQIA in Nordirland)."
 			],
 			"formTitle": "Report an error",
 			"formBody": "Give the address of the page and what is wrong."
