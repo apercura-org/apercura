@@ -3,10 +3,13 @@
 The UK's directory (`/gb`) is built from every NHS organisation list whose licence allows it
 ([`docs/data-import.md`](../data-import.md#united-kingdom)): GP practices (with their branch
 surgeries), dental practices and pharmacies of England, Wales, Scotland and Northern Ireland,
-about 31,000 practices, all under the Open Government Licence v3.0 (OGL). The OGL "does not
-cover personal data", so the UK pages list practices, never clinicians. This file lists every
-other candidate found on 25 November 2026, why it is not imported, and whom to ask, so that
-requests can be sent.
+and since #325 opticians, care homes, hospitals, hospices and urgent care centres from the
+care regulators' registers, about 60,000 pages, all under the Open Government Licence v3.0
+(OGL). The OGL "does not cover personal data", so the UK pages list practices and services,
+never clinicians. This file lists every other candidate found on 25 November 2026 (rechecked
+on 2 December 2026), why it is not imported, and whom to ask, so that requests can be sent.
+Still to request since #325: Scotland's opticians (only an FOI PDF of NSS without a licence)
+and Care Inspectorate Wales's own directory (by e-mail; ODS gives its care homes meanwhile).
 
 The search covered ODS Data Search and Export (NHS England), opendata.nhs.scot (Public Health
 Scotland, CKAN), OpenDataNI (CKAN), the OS Downloads API, the ONS Open Geography portal and
