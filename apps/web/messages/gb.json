@@ -2,7 +2,7 @@
 	"Metadata": {
 		"description": "UK GP practices, dentists, pharmacies, opticians, care homes, hospitals, hospices and urgent care centres, from NHS and care regulators' open data.",
 		"proDescription": "A factual page for every NHS GP practice, dental practice, pharmacy, optician, care home and hospital the UK's open lists give. Claim yours for free.",
-		"homeTitle": "Apercura · GP practices, dentists, pharmacies and care homes in the UK"
+		"homeTitle": "Apercura · GP practices, pharmacies and care homes in the UK"
 	},
 	"Site": {
 		"runningHead": "Open directory of practices and care services in the United Kingdom",
@@ -136,7 +136,7 @@
 		"lead": "{count, plural, one {# practice or service, by region, nation and local authority.} other {# practices and services, by region, nation and local authority.}}",
 		"otherRegion": "Other places",
 		"emptyBody": "The UK's lists have not been imported on this server yet. Come back after the next import.",
-		"placeMetaTitle": "GP practices, dentists, pharmacies and care homes in {place} · Apercura",
+		"placeMetaTitle": "Practices, pharmacies and care homes in {place} · Apercura",
 		"placeMetaDescription": "{count, plural, one {# practice or service in {place}, by type, from UK open data.} other {# practices and services in {place}, by type, from UK open data.}}",
 		"placeTitle": "Practices and services in {place}",
 		"placeLead": "{count, plural, one {# practice or service in {place}.} other {# practices and services in {place}.}}",

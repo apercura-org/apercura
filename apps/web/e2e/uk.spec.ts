@@ -4,7 +4,8 @@ import { axeViolations } from "./axe";
 /*
  * The United Kingdom market (/gb) against the SYNTHETIC database seeded from
  * packages/etl/fixtures/gb (`bun run etl:gb --source-dir packages/etl/fixtures/gb --offline`):
- * fictitious NHS practices of the ODS, Public Health Scotland and BSO lists, never real data.
+ * fictitious NHS practices of the ODS, Public Health Scotland and BSO lists, and care services
+ * of the CQC's, the Care Inspectorate's and the RQIA's registers, never real data.
  */
 
 const PRACTICE = "/gb/practice/the-example-surgery-a99001";
@@ -22,7 +23,14 @@ const PAGES = [
 	TOWN,
 	"/gb/dental-practices/stockton-on-tees",
 	"/gb/pharmacies/stockton-on-tees",
+	"/gb/opticians/stockton-on-tees",
+	"/gb/care-homes/stockton-on-tees",
+	"/gb/hospital-services",
+	"/gb/hospices/stockton-on-tees",
+	"/gb/urgent-care-centres/stockton-on-tees",
 	PRACTICE,
+	"/gb/practice/example-lodge-care-home-cq990000001",
+	"/gb/practice/example-opticians-optx001",
 	"/gb/practice/example-medical-centre-sg89001",
 	"/gb/practice/example-group-practice-ng901",
 	"/gb/directory",
@@ -197,10 +205,36 @@ test("everyday words go straight to their UK listing", async ({ page }) => {
 	await expect(page).toHaveURL(/\/gb\/gp-practices\/stockton-on-tees\/billingham$/);
 	await page.goto("/gb/search?quoi=dentist&ou=Glasgow");
 	await expect(page).toHaveURL(/\/gb\/dental-practices\/glasgow-city\/glasgow$/);
-	await page.goto("/gb/search?quoi=optician&ou=Billingham");
+	await page.goto("/gb/search?quoi=physio&ou=Billingham");
 	await expect(
-		page.getByRole("heading", { name: "“optician” is not in the directory yet" }),
+		page.getByRole("heading", { name: "“physio” is not in the directory yet" }),
 	).toBeVisible();
+	// #325: opticians, care homes, hospitals and urgent care centres are listed.
+	await page.goto("/gb/search?quoi=optician&ou=Stockton-on-Tees");
+	await expect(page).toHaveURL(/\/gb\/opticians\/stockton-on-tees\/stockton-on-tees$/);
+	await page.goto("/gb/search?quoi=nursing%20home&ou=Stockton-on-Tees");
+	await expect(page).toHaveURL(/\/gb\/care-homes\/stockton-on-tees\/stockton-on-tees$/);
+	await page.goto("/gb/search?quoi=walk-in%20centre&ou=Stockton-on-Tees");
+	await expect(page).toHaveURL(/\/gb\/urgent-care-centres\/stockton-on-tees\/stockton-on-tees$/);
+});
+
+test("care services are pages of their own, never naming a provider or a person (#325)", async ({
+	page,
+}) => {
+	await page.goto("/gb/practice/example-lodge-care-home-cq990000001");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Example Lodge Care Home/);
+	await expect(page.getByText(/Provider Example|Limited/)).toHaveCount(0);
+	expect((await graphOf(page)).some((item) => item["@type"] === "MedicalOrganization")).toBe(true);
+	await expect(page.getByText(/Contains CQC information/).first()).toBeVisible();
+	await page.goto("/gb/practice/example-general-hospital-cqrx901");
+	expect((await graphOf(page)).some((item) => item["@type"] === "Hospital")).toBe(true);
+	const named = await page.goto("/gb/practice/care-home-21-placeholder-road-cq990000002");
+	expect(named?.status()).toBe(200);
+	await expect(page.getByText(/Mrs A Example/)).toHaveCount(0);
+	// The CQC's dentist of the same postcode gives the NHS page its phone, and has no page.
+	await page.goto("/gb/practice/yarm-example-dental-v99004");
+	await expect(page.getByRole("link", { name: /01632 960208/ }).first()).toBeVisible();
+	expect((await page.goto("/gb/practice/yarm-example-dental-cq990000008"))?.status()).toBe(404);
 });
 
 test("the UK home lists types of practice and regions, and joins the homes' hreflang", async ({
@@ -240,6 +274,8 @@ test("the UK's sitemaps list its pages at their English paths, regions included"
 	const listings = await (await request.get("/sitemaps/gb/listes-0.xml")).text();
 	expect(listings).toContain("/gb/gp-practices/north-east</loc>");
 	expect(listings).toContain("/gb/gp-practices/stockton-on-tees/stockton-on-tees</loc>");
+	expect(listings).toContain("/gb/care-homes/stockton-on-tees/stockton-on-tees</loc>");
+	expect(listings).toContain("/gb/hospital-services</loc>");
 	const places = await (await request.get("/sitemaps/gb/lieux-0.xml")).text();
 	expect(places).toContain("/gb/directory/north-east</loc>");
 	expect(places).toContain("/gb/directory/stockton-on-tees</loc>");

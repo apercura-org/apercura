@@ -1215,7 +1215,21 @@ claimed pages for clinicians later (a GMC licence).
     Code-Point Open) [GB15][GB16]; the ONS ward-to-region lookup and local authority boundaries
     (2026 vintage, 361 authorities), "Source: Office for National Statistics licensed under the
     Open Government Licence v.3.0" [GB17]; the OSNI gazetteer of Northern Irish towns (336
-    places, 2015) [GB18].
+    places, 2015) [GB18];
+  - **more lists, from #325** (each VERIFIED on 2026-12-02 on its publisher's page or CKAN
+    licence field, all under the OGL): ODS `eoptsite` (optical sites of England and Wales, 6,468
+    open after leaving out domiciliary services) and `ecarehomesite` (its 1,049 Welsh care homes,
+    from Care Inspectorate Wales); the Care Quality Commission's weekly care directory, "Our data
+    is made available under the Open Government Licence … you should also acknowledge on your site
+    or service that you are using CQC information" (England's care homes, hospitals, hospices,
+    urgent care centres and private dental practices); the Care Inspectorate's datastore, "Unless
+    otherwise stated, all content is available under the Open Government Licence" (Scotland's
+    care homes for adults on its public list); Public Health Scotland's "Current NHS Hospitals in
+    Scotland" (244); the RQIA's "RQIA Registered Services" (Northern Ireland's care homes); the
+    BSO's "Ophthalmic Surgery List" and "Dispensing by Contractor" (Northern Ireland's opticians
+    and pharmacies). The regulators' registered managers and providers, who can be individuals,
+    are never read, nor are the GP columns of the BSO's dispensing file; a mobile number is not
+    kept.
 
   Northern Irish postcode locations (ONS Postcode Directory, NSPL) are not open: "you need a
   separate licence for commercial use direct from Land and Property Services", the ONS issuing
