@@ -35,6 +35,12 @@ describe("postcodes typed in a search, per market", () => {
 		["DK", "0800", null],
 		["DK", "88001", null],
 		["DK", "880", null],
+		["IS", "101", "101"],
+		["IS", "IS-600", "600"],
+		["IS", "is 203", "203"],
+		["IS", "010", null],
+		["IS", "1010", null],
+		["IS", "60", null],
 		// Five figures.
 		["FR", "75008", "75008"],
 		["FR", "7500", null],
@@ -157,6 +163,10 @@ describe("the search query's postcode", () => {
 		expect(parseSearchQuery({ ou: "8800" }, "DK").postcode).toBe("8800");
 		expect(parseSearchQuery({ ou: "8800" }, "FR").postcode).toBeUndefined();
 		expect(parseSearchQuery({ ou: "33100" }, "DK").postcode).toBeUndefined();
+		// An Icelandic postcode is read in Iceland only (#294).
+		expect(parseSearchQuery({ ou: "600" }, "IS").postcode).toBe("600");
+		expect(parseSearchQuery({ ou: "600" }, "FR").postcode).toBeUndefined();
+		expect(parseSearchQuery({ ou: "8800" }, "IS").postcode).toBeUndefined();
 		expect(parseSearchQuery({ ou: "2270" }, "FR").postcode).toBeUndefined();
 		expect(parseSearchQuery({ ou: "33-390" }, "FR").postcode).toBeUndefined();
 		expect(parseSearchQuery({ ou: "75008" }).postcode).toBe("75008");

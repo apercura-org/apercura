@@ -98,6 +98,10 @@ test.describe("the international home", () => {
 		const denmark = countries.getByRole("link", { name: "Apercura Denmark" });
 		await expect(denmark).toHaveAttribute("href", "/dk");
 		await expect(denmark).toHaveAttribute("hreflang", "da-DK");
+		// Iceland, open in Icelandic at /is.
+		const iceland = countries.getByRole("link", { name: "Apercura Iceland" });
+		await expect(iceland).toHaveAttribute("href", "/is");
+		await expect(iceland).toHaveAttribute("hreflang", "is-IS");
 		for (const [name, href] of [
 			["English", "/fr-en"],
 			["Deutsch", "/fr-de"],

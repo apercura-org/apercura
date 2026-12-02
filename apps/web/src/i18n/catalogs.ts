@@ -26,6 +26,9 @@ import frCH from "../../messages/fr-CH.json";
 import gb from "../../messages/gb.json";
 // Croatia's texts over the English catalog, as Slovenia's (`hr.json`, named after the segment).
 import hr from "../../messages/hr.json";
+// The Icelandic catalog over the English one (`is.json`, the language's and the segment's):
+// Iceland's pages read it.
+import isIS from "../../messages/is.json";
 import it from "../../messages/it.json";
 import itCH from "../../messages/it-CH.json";
 // Italy's overrides of the Italian catalog: `it.json` is the language's, the one `/fr-it` reads.
@@ -112,6 +115,7 @@ const CATALOGS: Record<
 		| "fr-BE"
 		| "da-DK"
 		| "sk-SK"
+		| "is-IS"
 	>,
 	unknown
 > = {
@@ -218,10 +222,16 @@ export function messagesFor(locale: Locale): Messages {
 																										: locale === "da-DK"
 																											? // Denmark: the English catalog, with the Danish texts on top.
 																												(mergeMessages(en, da as Tree) as Messages)
-																											: (mergeMessages(
-																													en,
-																													CATALOGS[locale] as Tree,
-																												) as Messages);
+																											: locale === "is-IS"
+																												? // Iceland: the English catalog, with the Icelandic texts on top.
+																													(mergeMessages(
+																														en,
+																														isIS as Tree,
+																													) as Messages)
+																												: (mergeMessages(
+																														en,
+																														CATALOGS[locale] as Tree,
+																													) as Messages);
 		merged.set(locale, found);
 	}
 	return found;
@@ -292,6 +302,9 @@ export const DUTCH_OVERRIDES: unknown = nl;
 
 /** The Danish texts over the English catalog (`messages/da.json`), for tests. */
 export const DANISH_OVERRIDES: unknown = da;
+
+/** The Icelandic texts over the English catalog (`messages/is.json`), for tests. */
+export const ICELANDIC_OVERRIDES: unknown = isIS;
 
 /** Belgium's overrides of the Dutch and French catalogs (`nl-BE.json`, `fr-BE.json`), for tests. */
 export const BELGIAN_MARKET_OVERRIDES: Readonly<Record<"nl-BE" | "fr-BE", unknown>> = {

@@ -198,6 +198,10 @@ jobs:
         run: |
           bun run etl:places --country sk --source-dir packages/etl/fixtures/sk
           bun run etl:sk --source-dir packages/etl/fixtures/sk --offline
+      - name: Import the synthetic Icelandic fixtures (places, then the lists)
+        run: |
+          bun run etl:places --country is --source-dir packages/etl/fixtures/is
+          bun run etl:is --source-dir packages/etl/fixtures/is --offline
       # After every market's places: the other names the search finds them by (#221).
       - name: Import the synthetic other names of places (GeoNames)
         run: bun run etl:place-names --country se,fi,ee,lv,lt,cy,nl,be,no --source-dir packages/etl/fixtures/geonames
@@ -466,6 +470,10 @@ jobs:
         run: |
           bun run etl:places --country sk --source-dir packages/etl/fixtures/sk
           bun run etl:sk --source-dir packages/etl/fixtures/sk --offline --dry-run
+      - name: Dry-run the Icelandic import on the fixtures
+        run: |
+          bun run etl:places --country is --source-dir packages/etl/fixtures/is
+          bun run etl:is --source-dir packages/etl/fixtures/is --offline --dry-run
       - name: Import the other names of the Swedish places (GeoNames fixtures)
         run: bun run etl:place-names --country se --source-dir packages/etl/fixtures/geonames
       - name: Integration test (import twice, guards, removals, suppressions)

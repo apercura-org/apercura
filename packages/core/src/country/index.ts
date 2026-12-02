@@ -12,6 +12,25 @@ import { france } from "./fr";
 import { unitedKingdom } from "./gb";
 import { croatia } from "./hr";
 import { ireland } from "./ie";
+
+export {
+	IS_API_URLS,
+	IS_DISCLAIMER_PAGE,
+	IS_MEDICAL_CENTRES_PAGE,
+	IS_MERGED_MUNICIPALITIES,
+	IS_MUNICIPALITIES,
+	IS_PERMISSION,
+	IS_PHARMACIES_PAGE,
+	IS_POST_TOWN_NOMINATIVES,
+	IS_REGIONS,
+	IS_SCHEME_IDS,
+	iceland,
+	isMunicipalityOf,
+	isPostTownNominative,
+	isRegionOfMunicipality,
+} from "./is";
+
+import { iceland } from "./is";
 import { italy } from "./it";
 import { lithuania } from "./lt";
 import { latvia } from "./lv";
@@ -166,7 +185,7 @@ export * from "./types";
 
 /**
  * Adapters of the markets the code supports: France, Austria, the United Kingdom, Czechia, Spain,
- * Italy, Germany, Switzerland, Poland, Estonia, Ireland, Norway, Finland, Lithuania, Slovenia, Latvia, Sweden, Malta, Croatia, the Netherlands, Belgium, Denmark and Slovakia.
+ * Italy, Germany, Switzerland, Poland, Estonia, Ireland, Norway, Finland, Lithuania, Slovenia, Latvia, Sweden, Malta, Croatia, the Netherlands, Belgium, Denmark, Slovakia and Iceland.
  */
 export const COUNTRY_ADAPTERS: Readonly<Partial<Record<CountryCode, CountryAdapter>>> = {
 	FR: france,
@@ -193,6 +212,7 @@ export const COUNTRY_ADAPTERS: Readonly<Partial<Record<CountryCode, CountryAdapt
 	BE: belgium,
 	DK: denmark,
 	SK: slovakia,
+	IS: iceland,
 };
 
 /** The adapter of a market, or an error naming a country the code does not support yet. */
@@ -202,7 +222,7 @@ export function countryAdapter(code: string): CountryAdapter {
 	return adapter;
 }
 
-/** The adapter whose pages live under a path segment (`fr`, `at`, `gb`, `cz`, `es`, `it`, `de`, `ch`, `pl`, `ee`, `no`, `ie`, `lt`, `si`, `cy`, `lv`, `se`, `mt`, `hr`, `nl`, `be`, `sk`, `dk`), or undefined. */
+/** The adapter whose pages live under a path segment (`fr`, `at`, `gb`, `cz`, `es`, `it`, `de`, `ch`, `pl`, `ee`, `no`, `ie`, `lt`, `si`, `cy`, `lv`, `se`, `mt`, `hr`, `nl`, `be`, `sk`, `dk`, `is`), or undefined. */
 export function adapterOfSegment(segment: string): CountryAdapter | undefined {
 	return Object.values(COUNTRY_ADAPTERS).find((adapter) => adapter?.segment === segment);
 }

@@ -475,6 +475,25 @@ Protection Act naming Datatilsynet, claims by documents, no phone, no booking
   hospitals and the other places of care.
 - The pharmacy outlets, over-the-counter outlets and collection points: on no open list.
 
+### 10a-quater. Iceland (`/is`): open, pharmacies, their branches and medical centres
+
+Done in [#294](https://github.com/apercura-org/apercura/issues/294): `/is` in Icelandic (locale
+`is-IS`), built weekly by `etl:is` from the Icelandic Medicines Agency's lists of pharmacies and
+of medical centres (its public API, reused under its legal disclaimer with "Heimild:
+Lyfjastofnun" and each list's subpage: 79 pharmacies, 28 branches and 13 medical centres, never
+the licence-holding pharmacist, the fax or the e-mail addresses), placed by postcode in
+GeoNames' 62 municipalities and eight regions (CC BY 4.0); a legal notice under the Act on
+Electronic Commerce, a privacy notice under the GDPR and the Data Protection Act naming
+Persónuvernd, claims by documents, phones, no booking
+([data import](./docs/data-import.md#iceland),
+[ADR 0002](./docs/adr/0002-multi-country.md#iceland-is)). Left:
+
+- Have a lawyer admitted in Iceland review the legal notice, privacy notice, terms and
+  accessibility statement (in Icelandic and in English), and a native speaker the Icelandic
+  catalog.
+- Hospitals, health centres and the other places of care: Iceland publishes no open list of
+  them; the Directorate of Health's register of licences is lookup-only.
+
 ### 10b. Other small open-data markets
 
 - Slovenia opened (section 15).
@@ -749,7 +768,7 @@ is listed. Left:
 ### Later
 
 Portugal, Romania,
-Hungary, Bulgaria, Iceland and Liechtenstein open with claimed pages when there is demand.
+Hungary, Bulgaria and Liechtenstein open with claimed pages when there is demand.
 Cyprus adds
 its doctors if the Medical Council's register is published under one. Booking in Finland waits for a ruling on whether a booking site is a registered system
 connected to Kanta, and Greece for a legal opinion on Law 3418/2005 art. 17.

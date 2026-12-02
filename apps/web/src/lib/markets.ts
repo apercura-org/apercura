@@ -41,6 +41,7 @@ export const MARKETS: readonly Market[] = [
 	{ country: "BE", status: "open", locale: MARKET_LOCALES.BE },
 	{ country: "DK", status: "open", locale: MARKET_LOCALES.DK },
 	{ country: "SK", status: "open", locale: MARKET_LOCALES.SK },
+	{ country: "IS", status: "open", locale: MARKET_LOCALES.IS },
 ];
 
 /**
@@ -55,6 +56,7 @@ export const MARKETS: readonly Market[] = [
  * (Flanders' hospitals, care homes, mental-health centres and home nursing, Wallonia's care homes) and Denmark (pharmacies and their branches). Their page names a place of care,
  * (Flanders' hospitals, care homes, mental-health centres and home nursing, Wallonia's care homes) and Slovakia (the
  * Banská Bystrica and Trnava regions' health facilities and pharmacies). Their page names a place of care,
+ * (Flanders' hospitals, care homes, mental-health centres and home nursing, Wallonia's care homes) Denmark (pharmacies and their branches) and Iceland (pharmacies, their branches and medical centres). Their page names a place of care,
  * without a
  * person's name split into first and last names, a gender or a kind of practice to tell apart.
  */
@@ -79,6 +81,7 @@ export const PRACTICE_MARKETS: ReadonlySet<string> = new Set([
 	"BE",
 	"DK",
 	"SK",
+	"IS",
 ]);
 
 /** True when the market's pages are practices or facilities (`PRACTICE_MARKETS`). */

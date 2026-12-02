@@ -24,6 +24,7 @@ import {
 	buildGbOptions,
 	buildHrOptions,
 	buildIeOptions,
+	buildIsOptions,
 	buildItOptions,
 	buildLtOptions,
 	buildLvOptions,
@@ -41,6 +42,7 @@ import {
 	gbPlacesUrls,
 	hrPlacesUrls,
 	iePlacesUrls,
+	isPlacesUrls,
 	itPlacesUrl,
 	mtPlacesUrl,
 	nlPlacesUrls,
@@ -53,6 +55,7 @@ import {
 	todayInBrussels,
 	todayInCopenhagen,
 	todayInLjubljana,
+	todayInReykjavik,
 	todayInZagreb,
 	todayInZurich,
 } from "./config";
@@ -75,6 +78,7 @@ import { runFr } from "./run-fr";
 import { runGb } from "./run-gb";
 import { runHr } from "./run-hr";
 import { runIe } from "./run-ie";
+import { runIs } from "./run-is";
 import { runIt } from "./run-it";
 import { runLt } from "./run-lt";
 import { runLv } from "./run-lv";
@@ -121,6 +125,7 @@ import {
 } from "./sources/geonames/place-names";
 import { fetchHrPlaceSources, importHrPlaces, readHrPlaceSources } from "./sources/hr/places";
 import { fetchIePlaceSources, importIePlaces, readIePlaceSources } from "./sources/ie/places";
+import { fetchIsPlaceSources, importIsPlaces, readIsPlaceSources } from "./sources/is/places";
 import { fetchItPlaceSources, importItPlaces, readItPlaceSources } from "./sources/it/places";
 import { PoliteClient } from "./sources/lt/download";
 import { fetchLtPlaceSources, importLtPlaces, readLtPlaceSources } from "./sources/lt/places";
@@ -371,6 +376,16 @@ async function fetchSkPlacesOnce() {
 	}
 }
 
+/** Downloads GeoNames' Icelandic extract and postal codes to a temporary directory, removed once read. */
+async function fetchIsPlacesOnce() {
+	const dir = await mkdtemp(join(tmpdir(), "apercura-etl-is-places-"));
+	try {
+		return await fetchIsPlaceSources(dir, todayInReykjavik(), isPlacesUrls(process.env));
+	} finally {
+		await rm(dir, { recursive: true, force: true });
+	}
+}
+
 const log = (message: string) => console.log(`[${new Date().toISOString()}] ${message}`);
 
 async function main(): Promise<number> {
@@ -465,7 +480,8 @@ async function main(): Promise<number> {
 		command === "etl:hr" ||
 		command === "etl:nl" ||
 		command === "etl:be" ||
-		command === "etl:dk"
+		command === "etl:dk" ||
+		command === "etl:is"
 	) {
 		const outcome =
 			command === "etl:at"
@@ -513,10 +529,15 @@ async function main(): Promise<number> {
 																										buildBeOptions(flags, process.env),
 																										log,
 																									)
-																								: await runDk(
-																										buildDkOptions(flags, process.env),
-																										log,
-																									);
+																								: command === "etl:dk"
+																									? await runDk(
+																											buildDkOptions(flags, process.env),
+																											log,
+																										)
+																									: await runIs(
+																											buildIsOptions(flags, process.env),
+																											log,
+																										);
 		log(`Run ${outcome.runId} ${outcome.status}`);
 		console.log(
 			JSON.stringify(
@@ -612,6 +633,7 @@ async function main(): Promise<number> {
 					"be",
 					"dk",
 					"sk",
+					"is",
 				].includes(country)
 			)
 				throw new Error(`Unknown --country ${country}`);
@@ -815,16 +837,24 @@ async function main(): Promise<number> {
 																															),
 																													runId,
 																												)
-																											: await importPlaces(
-																													sql,
-																													typeof sourceDir === "string"
-																														? await readPlaceSources(sourceDir)
-																														: await fetchPlaceSources(
-																																process.env.ETL_GEO_API_URL ||
-																																	"https://geo.api.gouv.fr",
-																															),
-																													runId,
-																												);
+																											: country === "is"
+																												? await importIsPlaces(
+																														sql,
+																														typeof sourceDir === "string"
+																															? await readIsPlaceSources(sourceDir)
+																															: await fetchIsPlacesOnce(),
+																														runId,
+																													)
+																												: await importPlaces(
+																														sql,
+																														typeof sourceDir === "string"
+																															? await readPlaceSources(sourceDir)
+																															: await fetchPlaceSources(
+																																	process.env.ETL_GEO_API_URL ||
+																																		"https://geo.api.gouv.fr",
+																																),
+																														runId,
+																													);
 			await sql`
 				UPDATE directory.etl_runs
 				SET status = 'succeeded', stats = ${JSON.stringify(stats)}::text::jsonb, finished_at = now()

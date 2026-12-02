@@ -199,6 +199,16 @@ export async function ProfessionSection({
 	// alone (it numbers providers, not facilities). The professional representative the registers
 	// name is never read.
 	const slovak = payload.country === "SK";
+	// Iceland lists the Medicines Agency's pharmacies, their branches and the medical centres it
+	// supervises: its lists number nothing, so a page says which list names it, and its key is the
+	// one Apercura derives from its name. The pharmacist who holds the licence is never read.
+	const icelandic = payload.country === "IS";
+	const icelandicKind =
+		payload.idScheme === "IS-UTIBU"
+			? "branch"
+			: payload.idScheme === "IS-LAEKNASTOD"
+				? "medicalCentre"
+				: "pharmacy";
 	// Sweden lists facilities: a pharmacy's GLN, its licence (Läkemedelsverket's case number and
 	// the day it took effect) and the company that holds it; a health centre's HSA-id and the care
 	// provider that runs it. A holder that is a person is never stored.
@@ -463,6 +473,18 @@ export async function ProfessionSection({
 												pharmacy: payload.nationalId.split("f")[0] ?? "",
 											})
 										: t("danishFacts.pharmacyNote")}
+								</span>
+							</>
+						}
+					/>
+				) : icelandic ? (
+					<Fact
+						label={t("icelandicFacts.register")}
+						value={
+							<>
+								{t(`icelandicFacts.${icelandicKind}`)}
+								<span className="mt-1 block text-meta text-ink-muted">
+									{t("icelandicFacts.keyNote", { key: identifier })}
 								</span>
 							</>
 						}

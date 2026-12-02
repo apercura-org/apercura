@@ -21,6 +21,7 @@ import { allListingSlugs } from "./fr";
 import { allGbListingSlugs } from "./gb";
 import { allHrListingSlugs } from "./hr";
 import { allIeListingSlugs } from "./ie";
+import { allIsListingSlugs } from "./is";
 import { allItListingSlugs } from "./it";
 import { allLtListingSlugs } from "./lt";
 import { allLvListingSlugs } from "./lv";
@@ -57,6 +58,7 @@ const LISTINGS: Record<CareMarket, Set<string>> = {
 	BE: allBeListingSlugs(),
 	DK: allDkListingSlugs(),
 	SK: allSkListingSlugs(),
+	IS: allIsListingSlugs(),
 };
 
 describe("the kinds of care shared by the markets", () => {
@@ -139,5 +141,8 @@ describe("the kinds of care shared by the markets", () => {
 		expect(equivalentListing("pediatre", "FR", "HR")).toBe("pedijatrija");
 		expect(equivalentListing("ginekologija", "HR", "AT")).toBe("frauenheilkunde");
 		expect(equivalentListing("pharmacien", "FR", "HR")).toBe("ljekarne");
+		expect(equivalentListing("pharmacien", "FR", "IS")).toBe("lyfjabudir");
+		expect(equivalentListing("lyfjabudir", "IS", "NO")).toBe("apotek");
+		expect(equivalentListing("laeknastodvar", "IS", "NL")).toBe("buitenpolikliniek");
 	});
 });

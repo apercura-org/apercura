@@ -14,6 +14,7 @@ export * from "./fr";
 export * from "./gb";
 export * from "./hr";
 export * from "./ie";
+export * from "./is";
 export * from "./it";
 export * from "./lt";
 export * from "./lv";

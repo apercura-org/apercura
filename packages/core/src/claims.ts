@@ -147,7 +147,7 @@ const FRANCE_POLICY: ClaimPolicy = {
 
 /**
  * A market without an e-identity open to Apercura nor registry contacts to
- * check against (Austria, the United Kingdom, Czechia, Spain, Germany, Estonia, Poland, Norway, Finland, Cyprus, Latvia, Sweden, Malta, Croatia, the Netherlands, Belgium, Slovakia, Denmark, and any market not listed): a document reviewed by
+ * check against (Austria, the United Kingdom, Czechia, Spain, Germany, Estonia, Poland, Norway, Finland, Cyprus, Latvia, Sweden, Malta, Croatia, the Netherlands, Belgium, Slovakia, Denmark, Iceland, and any market not listed): a document reviewed by
  * an administrator, who decides alone.
  */
 const DOCUMENT_REVIEW_POLICY: ClaimPolicy = {
@@ -175,6 +175,7 @@ export const CLAIM_POLICIES: Readonly<Record<string, ClaimPolicy>> = {
 	BE: DOCUMENT_REVIEW_POLICY,
 	DK: DOCUMENT_REVIEW_POLICY,
 	SK: DOCUMENT_REVIEW_POLICY,
+	IS: DOCUMENT_REVIEW_POLICY,
 };
 
 /** The claim policy of a market: France when none is given, document review for an unknown one. */

@@ -35,7 +35,8 @@ export type SearchAliasLanguage =
 	| "nl"
 	| "ru"
 	| "da"
-	| "sk";
+	| "sk"
+	| "is";
 
 export type SearchAliases = {
 	/**

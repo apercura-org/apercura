@@ -10,7 +10,15 @@
  * - Establishment: `{name}-{finess}`.
  */
 import { isValidRpps } from "./rpps";
-import { slugify, slugifyDa, slugifyDe, slugifyEl, slugifyNo, slugifyPl } from "./slugify";
+import {
+	slugify,
+	slugifyDa,
+	slugifyDe,
+	slugifyEl,
+	slugifyIs,
+	slugifyNo,
+	slugifyPl,
+} from "./slugify";
 
 /** Builds the canonical path segment of a practitioner page. */
 export function practitionerSlug(firstName: string, lastName: string, rpps: string): string {
@@ -1864,6 +1872,82 @@ export function parseSkFacilitySegment(segment: string): SkFacilitySegment | nul
 	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(segment)) return null;
 	const dash = segment.lastIndexOf("-");
 	const key = parseSkKey(dash < 0 ? segment : segment.slice(dash + 1));
+	if (!key) return null;
+	return { ...key, namePart: dash < 0 ? "" : segment.slice(0, dash) };
+}
+
+/**
+ * Icelandic identifiers. A page is a place, never a person. The Icelandic Medicines Agency's
+ * (Lyfjastofnun) lists number nothing: a pharmacy, a pharmacy branch (lyfjaútibú) and a medical
+ * centre (læknastöð) are each keyed by ten hexadecimal digits the import derives from its kind
+ * and its name as the list writes it (`3fa9c01b2e`): a renamed one gets a new page. The company
+ * ID numbers (kennitala) the lists give are never read: a pharmacy's is its operator's, shared by
+ * every pharmacy of a chain. A page URL ends with the key after a letter naming its kind
+ * (`lyfja-grafarholti-a3fa9c01b2e`, `lyfja-grafarholti-lyfjautibu-b-hofn-u3fa9c01b2e`,
+ * `laeknastodin-ehf-l3fa9c01b2e`), so the three never meet.
+ */
+export const IS_ID_SCHEMES = {
+	/** A pharmacy (apótek) of Lyfjastofnun's list: a key derived from its name. */
+	"IS-APOTEK": { prefix: "a", pattern: /^[0-9a-f]{10}$/ },
+	/** A pharmacy branch (lyfjaútibú) of Lyfjastofnun's list: a key derived from its name. */
+	"IS-UTIBU": { prefix: "u", pattern: /^[0-9a-f]{10}$/ },
+	/** A medical centre (læknastöð) Lyfjastofnun supervises: a key derived from its name. */
+	"IS-LAEKNASTOD": { prefix: "l", pattern: /^[0-9a-f]{10}$/ },
+} as const;
+
+export type IsIdScheme = keyof typeof IS_ID_SCHEMES;
+
+const IS_SCHEMES = Object.keys(IS_ID_SCHEMES) as IsIdScheme[];
+
+/** True when `value` is a key of an Icelandic scheme (syntax only: the place may not exist). */
+export function isValidIsSourceId(scheme: string, value: string): boolean {
+	const entry = IS_ID_SCHEMES[scheme as IsIdScheme];
+	return entry ? entry.pattern.test(value) : false;
+}
+
+/** The key of an Icelandic page as its URL ends (`a3fa9c01b2e`, `u3fa9c01b2e`, `l3fa9c01b2e`). */
+export function icelandUrlKey(scheme: IsIdScheme, nationalId: string): string {
+	return `${IS_ID_SCHEMES[scheme].prefix}${nationalId}`;
+}
+
+/**
+ * Canonical path segment of an Icelandic page: `{name}-{key}` (`lyfja-grafarholti-a3fa9c01b2e`),
+ * `þ` written `th`, `ð` `d`, `æ` `ae` and the accents dropped (`Apótekarinn Höfða` →
+ * `apotekarinn-hofda`), as Icelandic URLs write them.
+ */
+export function icelandFacilitySlug(name: string, scheme: IsIdScheme, nationalId: string): string {
+	const key = icelandUrlKey(scheme, nationalId);
+	const base = slugifyIs(name).slice(0, 80).replace(/-+$/, "");
+	return base ? `${base}-${key}` : key;
+}
+
+export type IsFacilityKey = { idScheme: IsIdScheme; nationalId: string };
+
+/** Reads an Icelandic key as its page URL ends (`a3fa9c01b2e`, `U3FA9C01B2E`). Null for anything else. */
+export function parseIsKey(token: string): IsFacilityKey | null {
+	const lower = token.trim().toLowerCase();
+	for (const idScheme of IS_SCHEMES) {
+		const { prefix, pattern } = IS_ID_SCHEMES[idScheme];
+		if (!lower.startsWith(prefix)) continue;
+		const nationalId = lower.slice(prefix.length);
+		if (pattern.test(nationalId)) return { idScheme, nationalId };
+	}
+	return null;
+}
+
+export type IsFacilitySegment = IsFacilityKey & {
+	/** Name part before the key, possibly empty. */
+	namePart: string;
+};
+
+/**
+ * Parses the last segment of an Icelandic page URL (`{name}-{key}`). Returns null unless it ends
+ * with a valid key, so invalid URLs never reach the database.
+ */
+export function parseIsFacilitySegment(segment: string): IsFacilitySegment | null {
+	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(segment)) return null;
+	const dash = segment.lastIndexOf("-");
+	const key = parseIsKey(dash < 0 ? segment : segment.slice(dash + 1));
 	if (!key) return null;
 	return { ...key, namePart: dash < 0 ? "" : segment.slice(0, dash) };
 }

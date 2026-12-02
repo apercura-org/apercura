@@ -282,6 +282,24 @@ the about page, the hubs and the data page say it. A facility named after its
 doctor shows its kind's label first, then its name as the register gives it. A
 postcode is read as `974 01` or `97401` on Slovakia's pages only.
 
+Iceland (#294) is the locale `is-IS` under `/is` (the English catalog with the
+Icelandic texts on top, `messages/is.json`), with the English route segments in
+Icelandic, `þ` written `th`, `ð` `d`, `æ` `ae` and the accents dropped
+(`ICELANDIC_SEGMENTS`): a pharmacy's, branch's or medical centre's page under
+`/is/starfsstod/…` (its URL ending with a letter for its kind and ten hexadecimal
+digits derived from its name, `…-a3fa9c01b2e`, `…-u…`, `…-l…`), the directory under
+`/is/yfirlit`, the search under `/is/leit`, and the legal pages under
+`/is/lagalegar-upplysingar`, `/is/personuvernd`, `/is/skilmalar`, `/is/adgengi` and
+`/is/gogn`. Its listings are `lyfjabudir`, `lyfjautibu` and `laeknastodvar`
+(`/is/lyfjabudir/nordurland-eystra/akureyri`): the eight regions are departments
+(`hofudborgarsvaedid`, `sudurnes`, `vesturland`, `vestfirdir`, `nordurland-vestra`,
+`nordurland-eystra`, `austurland`, `sudurland`), the 62 municipalities communes.
+Icelandic names a place with a case after "í" or "á", so the texts put a place
+after a dash or a colon (`Apótek – Akureyri`), as Finland's do. A page prints the
+post town its address writes (`640 Húsavík`), in the nominative, where it is not
+the municipality's name. A postcode is read as `600` or `IS-600` on Iceland's pages
+only.
+
 Each segment follows the locale's prefix: `/fr/annuaire`, `/fr-de/verzeichnis`.
 
 Only French pages are indexed in v1 (`INDEXABLE_LOCALES`): pages in the other
@@ -568,7 +586,8 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   542 pages (#295), the Medicines Agency's list having no phone column either, so its home
   points to the address and the way there; Slovakia 1,593 of 5,252 (#296), a fixed line
   only: the 581 mobile numbers its registers print are never read, so its home says "call
-  where a number is given".
+  where a number is given"; Iceland 116 of 120 (#294), its Medicines Agency's lists giving a
+  phone for almost every place.
   France's Ameli phones count as the pages show them.
 - One JSON-LD `@graph` per page (`src/lib/structured-data.ts`, typed with
   `schema-dts`), with `@id`s made of the canonical URL and a fragment:

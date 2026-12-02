@@ -176,6 +176,8 @@ const FORMATS: Record<string, PostcodeFormat> = {
 	IE: IE_FORMAT,
 	MT: MT_FORMAT,
 	NL: NL_FORMAT,
+	// Iceland (Pósturinn): three digits, the first not 0 (`101`, `600`); two are the start of one.
+	IS: digitsFormat(3, false),
 };
 
 /**
@@ -212,7 +214,8 @@ function formatOf(country: string): PostcodeFormat | undefined {
  * - GB: `TR18 4EL`, or its outward code alone (`TR18`);
  * - IE: an Eircode (`D02 X285`), or its routing key alone (`D02`);
  * - MT: `MRS 2202`;
- * - NL: `1431 LA` or `1431LA`, or its area alone (`1431`).
+ * - NL: `1431 LA` or `1431LA`, or its area alone (`1431`);
+ * - IS: three digits (`101`, `600`), `IS-101` too.
  */
 export function parseSearchPostcode(country: string, raw: string): SearchPostcode | null {
 	const format = formatOf(country);

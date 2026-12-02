@@ -12,6 +12,7 @@ import {
 	allGbListingSlugs,
 	allHrListingSlugs,
 	allIeListingSlugs,
+	allIsListingSlugs,
 	allItListingSlugs,
 	allLtListingSlugs,
 	allLvListingSlugs,
@@ -62,6 +63,7 @@ const MARKETS = [
 	"BE",
 	"DK",
 	"SK",
+	"IS",
 ] as const satisfies readonly MarketCountry[];
 
 /** The listings of each market (France: its imported professions only). */
@@ -93,6 +95,7 @@ const LISTED: Record<MarketCountry, (slug: string) => boolean> = {
 	BE: (slug) => allBeListingSlugs().has(slug),
 	DK: (slug) => allDkListingSlugs().has(slug),
 	SK: (slug) => allSkListingSlugs().has(slug),
+	IS: (slug) => allIsListingSlugs().has(slug),
 };
 
 /** Slugs a market maps but does not list yet: France's professions not imported. */
@@ -121,6 +124,7 @@ const MAPPED: Record<MarketCountry, (slug: string) => boolean> = {
 	BE: () => false,
 	DK: () => false,
 	SK: () => false,
+	IS: () => false,
 };
 
 const listing = (slug: string): SearchTerm => ({ kind: "listing", slug });
@@ -774,6 +778,21 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		// Visitors' languages.
 		["pharmacy", listing("lekarne")],
 		["chemist", listing("lekarne")],
+	],
+	IS: [
+		["apótek", listing("lyfjabudir")],
+		["Apótekið", listing("lyfjabudir")],
+		["lyfjabúð", listing("lyfjabudir")],
+		["lyfjaútibú", listing("lyfjautibu")],
+		["læknastöð", listing("laeknastodvar")],
+		["læknastofa", listing("laeknastodvar")],
+		// Not listed: Iceland publishes no open list of them.
+		["sjúkrahús", UNLISTED],
+		["heilsugæsla", UNLISTED],
+		["tannlæknir", UNLISTED],
+		// Visitors' languages.
+		["pharmacy", listing("lyfjabudir")],
+		["clinic", listing("laeknastodvar")],
 	],
 };
 

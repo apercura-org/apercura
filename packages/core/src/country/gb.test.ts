@@ -152,6 +152,7 @@ describe("the United Kingdom adapter", () => {
 			"BE",
 			"DK",
 			"SK",
+			"IS",
 		]);
 	});
 });

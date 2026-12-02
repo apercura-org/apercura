@@ -12,6 +12,7 @@ import { FR_SEARCH_ALIASES } from "./fr";
 import { GB_SEARCH_ALIASES } from "./gb";
 import { HR_SEARCH_ALIASES } from "./hr";
 import { IE_SEARCH_ALIASES } from "./ie";
+import { IS_SEARCH_ALIASES } from "./is";
 import { IT_SEARCH_ALIASES } from "./it";
 import { LT_SEARCH_ALIASES } from "./lt";
 import { LV_SEARCH_ALIASES } from "./lv";
@@ -40,6 +41,7 @@ export {
 	GB_SEARCH_ALIASES,
 	HR_SEARCH_ALIASES,
 	IE_SEARCH_ALIASES,
+	IS_SEARCH_ALIASES,
 	IT_SEARCH_ALIASES,
 	LT_SEARCH_ALIASES,
 	LV_SEARCH_ALIASES,
@@ -78,7 +80,8 @@ export const SEARCH_ALIASES: Readonly<
 		| "NL"
 		| "BE"
 		| "DK"
-		| "SK",
+		| "SK"
+		| "IS",
 		SearchAliasTable
 	>
 > = {
@@ -106,4 +109,5 @@ export const SEARCH_ALIASES: Readonly<
 	DK: DK_SEARCH_ALIASES,
 	BE: BE_SEARCH_ALIASES,
 	SK: SK_SEARCH_ALIASES,
+	IS: IS_SEARCH_ALIASES,
 };

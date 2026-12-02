@@ -40,7 +40,8 @@ export type CareMarket =
 	| "NL"
 	| "BE"
 	| "DK"
-	| "SK";
+	| "SK"
+	| "IS";
 
 export const CARE_KINDS = {
 	"general-practice": {
@@ -110,6 +111,7 @@ export const CARE_KINDS = {
 		HR: "ljekarne",
 		DK: "apoteker",
 		SK: "lekarne",
+		IS: "lyfjabudir",
 	},
 	hospital: {
 		ES: "hospitales",
@@ -132,13 +134,14 @@ export const CARE_KINDS = {
 	"nursing-home": { CH: "pflegeheim", IE: "nursing-homes", BE: "woonzorgcentra" },
 	// Outpatient specialist care where a market lists it as one kind (Lithuania's medical centres,
 	// Czechia's specialists whose field has no listing of its own, the Netherlands' outpatient
-	// clinics, Croatia's outpatient specialist institutions and practices).
+	// clinics, Croatia's outpatient specialist institutions and practices, Iceland's medical centres).
 	"specialist-care": {
 		CZ: "lekar-specialista",
 		LT: "medicinos-centrai",
 		NL: "buitenpolikliniek",
 		HR: "specijalisticka-zastita",
 		SK: "ine-specializovane-ambulancie",
+		IS: "laeknastodvar",
 	},
 	paediatrics: {
 		FR: "pediatre",

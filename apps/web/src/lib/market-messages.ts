@@ -12,6 +12,7 @@ import {
 	allGbListingSlugs,
 	allHrTaxonomySlugs,
 	allIeListingSlugs,
+	allIsTaxonomySlugs,
 	allItListingSlugs,
 	allListingSlugs,
 	allLtListingSlugs,
@@ -67,6 +68,8 @@ const MARKET_SLUGS: Readonly<Record<MarketCountry, ReadonlySet<string>>> = {
 	DK: allDkTaxonomySlugs(),
 	// Slovakia names each kind of facility in the singular (`verejna-lekaren`, `poliklinika`).
 	SK: allSkTaxonomySlugs(),
+	// Iceland names a pharmacy, a branch and a medical centre by keys of their own (`lyfjabudin`).
+	IS: allIsTaxonomySlugs(),
 };
 
 /** The `taxonomy` groups keyed by listing or profession slug. */

@@ -171,4 +171,12 @@ export const GLOBAL_ERROR_TEXT: Record<CatalogLanguage, GlobalErrorText> = {
 		home: "Späť na úvodnú stránku",
 		reference: "Kód pre podporu: {digest}",
 	},
+	is: {
+		metaTitle: "Síðan er ekki tiltæk · Apercura",
+		title: "Ekki tókst að birta þessa síðu",
+		body: "Eitthvað fór úrskeiðis hjá okkur þegar síðan var sett saman. Reyndu aftur; ef það gengur enn ekki, komdu aftur eftir nokkrar mínútur.",
+		retry: "Reyna aftur",
+		home: "Aftur á forsíðu",
+		reference: "Tilvísun fyrir aðstoð: {digest}",
+	},
 };

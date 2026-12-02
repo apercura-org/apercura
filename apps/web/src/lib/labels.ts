@@ -12,6 +12,8 @@ import {
 	fiKindSlugOf,
 	fiProfessionOfListingSlug,
 	hrKindSlugOf,
+	icelandKindSlugOf,
+	icelandProfessionOfListingSlug,
 	isBeListingSlug,
 	isChListingSlug,
 	isCyListingSlug,
@@ -24,6 +26,7 @@ import {
 	isGbListingSlug,
 	isHrListingSlug,
 	isIeListingSlug,
+	isIsListingSlug,
 	isItListingSlug,
 	isLtListingSlug,
 	isLvListingSlug,
@@ -78,7 +81,7 @@ export async function getTaxonomyLabels(locale: Locale) {
 		 * practices", "Kardiologové", "Cardiólogos", "Farmacie", "Spitäler"). With its profession code, a Spanish centre listed under its kind's listing
 		 * reads as its own kind (a local surgery listed with the health centres reads "Consultorio
 		 * local"). A German facility, an Estonian provider, a Norwegian establishment, a Finnish service
-		 * location, a Cypriot, a Swedish, a Dutch, a Danish or a Slovak facility reads as its kind ("Krankenhaus", "Apotheke", "Perearstikeskus", "Legekontor", "Terveysasema", "Φαρμακείο", "Öppenvårdsapotek", "Apoteksfilial", "Všeobecná ambulancia pre dospelých"), its listing being plural.
+		 * location, a Cypriot, a Swedish, a Dutch, a Danish, an Icelandic or a Slovak facility reads as its kind ("Krankenhaus", "Apotheke", "Perearstikeskus", "Legekontor", "Terveysasema", "Φαρμακείο", "Öppenvårdsapotek", "Apoteksfilial", "Lyfjaútibú", "Všeobecná ambulancia pre dospelých"), its listing being plural.
 		 * A Latvian or Lithuanian institution reads as its kind ("Slimnīca", "Ligoninė"), its listing
 		 * being plural ("Slimnīcas", "Ligoninės").
 		 * A Slovenian doctor reads as their field ("Družinska medicina"): the list gives no gender
@@ -101,7 +104,8 @@ export async function getTaxonomyLabels(locale: Locale) {
 				isSeListingSlug(slug) ||
 				isNlListingSlug(slug) ||
 				isDkListingSlug(slug) ||
-				isSkListingSlug(slug)
+				isSkListingSlug(slug) ||
+				isIsListingSlug(slug)
 			) {
 				const kind = isDeListingSlug(slug)
 					? deKindSlugOf(professionCode ?? deProfessionOfListingSlug(slug))
@@ -119,7 +123,11 @@ export async function getTaxonomyLabels(locale: Locale) {
 											? nlKindSlugOf(professionCode ?? nlProfessionOfListingSlug(slug))
 											: isDkListingSlug(slug)
 												? dkKindSlugOf(professionCode ?? dkProfessionOfListingSlug(slug))
-												: skKindSlugOf(professionCode ?? skProfessionOfListingSlug(slug));
+												: isSkListingSlug(slug)
+													? skKindSlugOf(professionCode ?? skProfessionOfListingSlug(slug))
+													: icelandKindSlugOf(
+															professionCode ?? icelandProfessionOfListingSlug(slug),
+														);
 				return (
 					(kind ? lookup(`profession.${kind}`) : null) ??
 					lookup(`profession.${slug}`) ??

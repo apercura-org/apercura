@@ -75,7 +75,8 @@ export function ogImageOf(professionCode: string): OgImage {
 		professionCode.startsWith("NL_") ||
 		professionCode.startsWith("BE_") ||
 		professionCode.startsWith("DK_") ||
-		professionCode.startsWith("SK_")
+		professionCode.startsWith("SK_") ||
+		professionCode.startsWith("IS_")
 	)
 		return "annuaire";
 	if (professionCode === "40") return "chirurgien-dentiste";

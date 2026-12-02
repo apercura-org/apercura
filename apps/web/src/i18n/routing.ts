@@ -33,6 +33,7 @@ type Pathnames = Record<
 				| "fr-BE"
 				| "da-DK"
 				| "sk-SK"
+				| "is-IS"
 			>,
 			string
 	  >
@@ -426,6 +427,36 @@ function danishPath(path: string): string {
 }
 
 /**
+ * The Icelandic form of each English path segment (`/practitioner/[slug]/report` ->
+ * `/starfsstod/[slug]/tilkynna-villu`): a page is a pharmacy, a pharmacy branch or a medical
+ * centre ("starfsstöð", a place of business), never a person, and an establishment is its
+ * operator ("rekstraraðili"). `þ` is written `th`, `ð` `d`, `æ` `ae` and the accents are dropped
+ * (`personuvernd`, `adgengi`), as Icelandic URLs write them. The first segments are the Icelandic
+ * reserved segments of `@apercura/core/taxonomy` (`IS_RESERVED_SEGMENTS`, tested), which never
+ * name a listing.
+ */
+export const ICELANDIC_SEGMENTS: Readonly<Record<string, string>> = {
+	search: "leit",
+	practitioner: "starfsstod",
+	report: "tilkynna-villu",
+	removal: "fjarlaeging",
+	"this-is-me": "thetta-er-eg",
+	establishment: "rekstraradili",
+	directory: "yfirlit",
+	about: "um",
+	data: "gogn",
+	accessibility: "adgengi",
+	privacy: "personuvernd",
+	"legal-notice": "lagalegar-upplysingar",
+	terms: "skilmalar",
+};
+
+/** An English path with its segments in Icelandic; parameters and unknown segments stay. */
+function icelandicPath(path: string): string {
+	return path.replace(/[^/]+/g, (segment) => ICELANDIC_SEGMENTS[segment] ?? segment);
+}
+
+/**
  * The Spanish market's form of a Spanish path: a centre's page under `/centro` (Spain lists
  * centres, never people), so an establishment's page moves from `/centro` to `/organizacion`.
  * Every first segment is a Spanish reserved segment of `@apercura/core/taxonomy`
@@ -522,9 +553,11 @@ function swissMarketPath(path: string, person: string, facility: string): string
  *   `/zorglocatie`), and Switzerland's French ones under `/be-fr` (`fr-BE`, under `/etablissement`,
  *   an establishment under `/organisation`);
  * - Denmark (`da-DK`): the English paths with their segments in Danish (`DANISH_SEGMENTS`), a
- *   pharmacy's page under `/virksomhed`.
+ *   pharmacy's page under `/virksomhed`;
  * - Slovakia (`sk-SK`): the English paths with their segments in Slovak (`SLOVAK_SEGMENTS`), a
- *   facility's or pharmacy's page under `/zariadenie`.
+ *   facility's or pharmacy's page under `/zariadenie`;
+ * - Iceland (`is-IS`): the English paths with their segments in Icelandic (`ICELANDIC_SEGMENTS`),
+ *   a pharmacy's, branch's or medical centre's page under `/starfsstod`.
  */
 function withMarkets<T extends Pathnames>(pathnames: T) {
 	return Object.fromEntries(
@@ -560,6 +593,7 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 						"fr-BE": swissMarketPath(value.fr, "praticien", "etablissement"),
 						"da-DK": danishPath(value.en),
 						"sk-SK": slovakPath(value.en),
+						"is-IS": icelandicPath(value.en),
 					},
 		]),
 	) as {
@@ -592,6 +626,7 @@ function withMarkets<T extends Pathnames>(pathnames: T) {
 					"fr-BE": string;
 					"da-DK": string;
 					"sk-SK": string;
+					"is-IS": string;
 				};
 	};
 }

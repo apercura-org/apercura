@@ -100,7 +100,8 @@ export async function getImportStatus(
 		| "nl"
 		| "be"
 		| "dk"
-		| "sk",
+		| "sk"
+		| "is",
 ): Promise<ImportStatus | null> {
 	"use cache";
 	cacheTag("registry");
