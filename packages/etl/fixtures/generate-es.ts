@@ -18,7 +18,16 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { writeDbf, writeShpPoints } from "../src/lib/shapefile";
 import { writeXlsx } from "../src/lib/xlsx";
+import { writeStoredZip } from "../src/lib/zip";
+import {
+	type CartoCandidate,
+	type CartoFixture,
+	esHouseNumber,
+	esQueries,
+} from "../src/sources/es/cartociudad";
+import { ES_POINT_LISTS } from "../src/sources/es/points";
 
 export const ES_FIXTURES = join(import.meta.dirname, "es");
 
@@ -806,6 +815,266 @@ export function ignCentres(): object {
 	return { type: "FeatureCollection", features, numberMatched: features.length };
 }
 
+/** The regional code the extracts give a centre (`R-00001`), as `sheetRow` writes it. */
+const regionalCodeOf = (item: EsCase) => `R-${item.id.slice(-5)}`;
+
+/** Fixture centres of a municipality and listing, in order (the first is the one the lists place). */
+const casesOf = (set: EsFixtureSet, municipality: string, type: string) =>
+	set.cases.filter((item) => item.municipality === municipality && item.type === type);
+
+/**
+ * The anchors and centres the point lists and the geocoder answer for, so the tests know what to
+ * expect: a regional point, a point set aside, CartoCiudad's entrance, or none.
+ */
+export const ES_POINT_CASES = {
+	/** Madrid's list gives the dental clinic a point (two rows: one per care unit). */
+	madridPoint: ES_ANCHORS.dental,
+	/** Madrid's list puts the health centre in Getafe: set aside, the centre stays in Madrid. */
+	madridOtherMunicipality: ES_ANCHORS.healthCentre,
+	/** Madrid's pharmacy list gives the pharmacy a point (by its centre code). */
+	madridPharmacy: ES_ANCHORS.pharmacy,
+} as const;
+
+/** The points the Madrid lists give, in ETRS89 / UTM 30N (Calle Alcalá, Puerta del Sol). */
+export const ES_MADRID_POINTS = {
+	dental: { x: 440310, y: 4474420 },
+	pharmacy: { x: 440900, y: 4474900 },
+} as const;
+
+/** Comunidad de Madrid, "Centros, servicios y establecimientos sanitarios" (`;`, a BOM). */
+export function madridCentresCsv(): string {
+	const header = [
+		"centro_nro_registro",
+		"centro_tipo",
+		"oferta_asistecial",
+		"municipio_nombre",
+		"direccion_vial_nombre",
+		"localizacion_coordenada_x",
+		"localizacion_coordenada_y",
+		"NIF",
+	];
+	const dental = ES_CENTRES.cases.find((item) => item.id === ES_POINT_CASES.madridPoint);
+	const health = ES_CENTRES.cases.find(
+		(item) => item.id === ES_POINT_CASES.madridOtherMunicipality,
+	);
+	const hospital = ES_CENTRES.cases.find((item) => item.id === ES_ANCHORS.hospital);
+	const { x, y } = ES_MADRID_POINTS.dental;
+	const rows = [
+		header,
+		// One row per care unit, as the list publishes them.
+		[
+			regionalCodeOf(dental as EsCase),
+			"Clinica dental",
+			"Odontología",
+			"Madrid",
+			"ALCALA",
+			`${x}`,
+			`${y}`,
+			"X0000000T",
+		],
+		[
+			regionalCodeOf(dental as EsCase),
+			"Clinica dental",
+			"Ortodoncia",
+			"Madrid",
+			"ALCALA",
+			`${x}`,
+			`${y}`,
+			"X0000000T",
+		],
+		[
+			regionalCodeOf(health as EsCase),
+			"Centro de salud",
+			"Medicina",
+			"Getafe",
+			"EJEMPLO",
+			"430000",
+			"4462000",
+			"Q0000000J",
+		],
+		// No point: unusable.
+		[
+			regionalCodeOf(hospital as EsCase),
+			"Hospital",
+			"Urgencias",
+			"Madrid",
+			"PRUEBA",
+			"",
+			"",
+			"Q0000000J",
+		],
+	];
+	return `﻿${rows.map((row) => row.join(";")).join("\n")}\n`;
+}
+
+/** Comunidad de Madrid, "Oficinas de farmacia" (decimal commas). */
+export function madridPharmaciesCsv(): string {
+	const { x, y } = ES_MADRID_POINTS.pharmacy;
+	const rows = [
+		[
+			"FARMACIA_NRO_SOE",
+			"TITULARES_NOMBRE",
+			"DIRECCION_VIAL_TIPO",
+			"DIRECCION_VIAL_NOMBRE",
+			"DIRECCION_VIAL_NRO",
+			"MUNICIPIO_NOMBRE",
+			"LOCALIZACION_COORDENADA_X",
+			"LOCALIZACION_COORDENADA_Y",
+			"CODIGO_NACIONAL_CCN",
+		],
+		[
+			"1",
+			"TITULAR FICTICIO EJEMPLO",
+			"CALLE",
+			"EJEMPLO",
+			"1",
+			"Madrid",
+			`${x},5`,
+			`${y},25`,
+			ES_POINT_CASES.madridPharmacy,
+		],
+	];
+	return `﻿${rows.map((row) => row.join(";")).join("\n")}\n`;
+}
+
+/** Castilla y León's register: no fixture centre is there, so its one row places nothing. */
+export function cylCentresCsv(): string {
+	const rows = [
+		["nombre_del_centro", "no_de_registro", "localidad", "titularidad", "posicion"],
+		["CENTRO FICTICIO", "09-C13-9999", "BURGOS", "TITULAR FICTICIO", "42.343926, -3.696977"],
+	];
+	return `﻿${rows.map((row) => row.join(";")).join("\n")}\n`;
+}
+
+/** Navarra's SITNA pharmacies (a zipped point shapefile in Windows-1252): none of the fixture's. */
+export function navarraPharmaciesZip(): Buffer {
+	const fields = [
+		{ name: "IDFARMACIA", type: "C", length: 10 },
+		{ name: "TITULAR", type: "C", length: 40 },
+		{ name: "CMUNICIPIO", type: "C", length: 5 },
+		{ name: "MUNICIPIO", type: "C", length: 40 },
+	];
+	const records = [
+		{
+			IDFARMACIA: "F09999",
+			TITULAR: "TITULAR FICTICIO",
+			CMUNICIPIO: "201",
+			MUNICIPIO: "Pamplona/Iruña",
+		},
+	];
+	return writeStoredZip([
+		{ name: "DOTACI_Sym_Farmacias.dbf", data: writeDbf(fields, records, { encoding: "latin1" }) },
+		{ name: "DOTACI_Sym_Farmacias.shp", data: writeShpPoints([{ x: 610000, y: 4741000 }]) },
+	]);
+}
+
+/** A Catalan list: the columns read, a holder's name never read, WGS 84 points. */
+function catalanCsv(
+	codeColumn: string,
+	rows: { code: string; type?: string; municipality: string; point: [number, number] }[],
+	withType: boolean,
+): string {
+	const header = [
+		codeColumn,
+		"Titular",
+		...(withType ? ["Codi tipus establiment"] : []),
+		"Codi municipi",
+		"Longitud",
+		"Latitud",
+	];
+	const lines = rows.map((row) => [
+		row.code,
+		'"TITULAR FICTICIO, SL"',
+		...(withType ? [row.type ?? "F"] : []),
+		row.municipality,
+		`${row.point[0]}`,
+		`${row.point[1]}`,
+	]);
+	return `${[header, ...lines].map((line) => line.join(",")).join("\n")}\n`;
+}
+
+/** Catalonia's establishments: its first Barcelona pharmacy, and an optician (not read). */
+export function catalanPharmaciesCsv(set: EsFixtureSet = ES_CENTRES): string {
+	const [pharmacy] = casesOf(set, "08019", TYPES.E1);
+	return catalanCsv(
+		"Número registre",
+		[
+			{
+				code: regionalCodeOf(pharmacy as EsCase),
+				type: "F",
+				municipality: "08019",
+				point: [2.1601, 41.3902],
+			},
+			{ code: "V08999999", type: "V", municipality: "08019", point: [2.17, 41.39] },
+		],
+		true,
+	);
+}
+
+/**
+ * Catalonia's dental clinics: the first Barcelona clinic, and the second one, which the list puts
+ * in L'Hospitalet de Llobregat: set aside.
+ */
+export function catalanDentalsCsv(set: EsFixtureSet = ES_CENTRES): string {
+	const [first, second] = casesOf(set, "08019", TYPES.C251);
+	return catalanCsv(
+		"Codi del centre",
+		[
+			{ code: regionalCodeOf(first as EsCase), municipality: "08019", point: [2.1551, 41.3952] },
+			{ code: regionalCodeOf(second as EsCase), municipality: "08101", point: [2.1101, 41.3601] },
+		],
+		false,
+	);
+}
+
+/**
+ * CartoCiudad's answers (`cartociudad.json`): the entrance of every numbered address in Valencia,
+ * each at its own number, and, for Alicante's dental clinics, an entrance in Mutxamel only (another
+ * municipality: not taken). The other addresses have no candidate.
+ */
+export function cartociudadFixture(set: EsFixtureSet = ES_CENTRES): CartoFixture {
+	const candidates: Record<string, CartoCandidate[]> = {};
+	const ask = (item: EsCase, candidate: (number: number) => CartoCandidate) => {
+		const suffix =
+			set.fillerStreetSuffix && !(Object.values(ES_ANCHORS) as string[]).includes(item.id)
+				? set.fillerStreetSuffix
+				: "";
+		const address = {
+			municipality: item.municipality,
+			city: MUNICIPALITY_NAMES[item.municipality] ?? "",
+			postcode: item.postcode,
+			wayType: item.wayType,
+			wayName: `${item.street}${suffix}`,
+			number: esHouseNumber(item.number),
+		};
+		const [first] = esQueries(address);
+		if (!first || address.number === null) return;
+		candidates[`${first.query}|${first.postcode ?? ""}`] = [candidate(address.number)];
+	};
+	set.cases.forEach((item, index) => {
+		if (item.municipality === "46250") {
+			ask(item, (number) => ({
+				type: "portal",
+				address: `${item.wayType} ${item.street} ${number}, València`,
+				muniCode: "46250",
+				portalNumber: number,
+				lng: -0.37 - (index % 50) / 10_000,
+				lat: 39.47 + (index % 50) / 10_000,
+			}));
+		} else if (item.municipality === "03014" && item.type === TYPES.C251) {
+			ask(item, (number) => ({
+				type: "portal",
+				address: `${item.wayType} ${item.street} ${number}, Mutxamel`,
+				muniCode: "03090",
+				portalNumber: number,
+				lng: -0.446,
+				lat: 38.415,
+			}));
+		}
+	});
+	return { candidates, reverse: {} };
+}
+
 export function writeEsFixtures(dir: string, set: EsFixtureSet = ES_CENTRES) {
 	mkdirSync(dir, { recursive: true });
 	for (const listing of ["C1", "C2", "E"] as const) {
@@ -819,6 +1088,17 @@ export function writeEsFixtures(dir: string, set: EsFixtureSet = ES_CENTRES) {
 		`${JSON.stringify(ignUnits(), null, "\t")}\n`,
 	);
 	writeFileSync(join(dir, "ign-nucleos.json"), `${JSON.stringify(ignCentres(), null, "\t")}\n`);
+	// The regional lists of points and CartoCiudad's answers (#329).
+	writeFileSync(join(dir, ES_POINT_LISTS["es-madrid-centros"].file), madridCentresCsv());
+	writeFileSync(join(dir, ES_POINT_LISTS["es-madrid-farmacias"].file), madridPharmaciesCsv());
+	writeFileSync(join(dir, ES_POINT_LISTS["es-cyl-centros"].file), cylCentresCsv());
+	writeFileSync(join(dir, ES_POINT_LISTS["es-navarra-farmacias"].file), navarraPharmaciesZip());
+	writeFileSync(join(dir, ES_POINT_LISTS["es-cat-farmacies"].file), catalanPharmaciesCsv(set));
+	writeFileSync(join(dir, ES_POINT_LISTS["es-cat-dentals"].file), catalanDentalsCsv(set));
+	writeFileSync(
+		join(dir, "cartociudad.json"),
+		`${JSON.stringify(cartociudadFixture(set), null, "\t")}\n`,
+	);
 }
 
 if (import.meta.main) {

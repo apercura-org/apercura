@@ -220,7 +220,11 @@ Its first run imports the Spanish communities, provinces and municipalities
 (the IGN's API, about 30 MB of JSON, under a minute). The scheduler reruns it
 every Monday at 08:30 UTC and skips unchanged extracts (`ETL_ES_SCHEDULE_ARGS`
 narrows it, e.g. `--sources regcess-e`); exit code `3` when an extract was left
-out, as for Austria ([data-import.md](./data-import.md#spain)).
+out, as for Austria ([data-import.md](./data-import.md#spain)). It also reads six
+regional lists of points and asks CartoCiudad (the IGN's geocoder) for the other
+addresses: the first time, some 64,000 of them, for about three hours, cached as
+they come (a stopped run goes on where it was); afterwards only new or changed
+addresses. `--geocode-limit <n>` spreads that first run over several.
 
 Italy (`/it`) has its own import, from the open data of the Ministry of Health
 (IODL 2.0, about 29,000 pharmacies, parapharmacies, hospitals and accredited

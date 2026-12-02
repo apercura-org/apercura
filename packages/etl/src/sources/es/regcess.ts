@@ -8,8 +8,10 @@
  * One row is one authorised centre, with its normalised code (`CCN`), type, name, autonomous
  * community, province and INE municipality codes, address, contact details, functional
  * dependency, authorisation dates and, for C1 and C2, its care units (`Oferta Asistencial`).
- * Only what a centre's page needs is read: the e-mail, fax, web address, regional code, health
- * area and authorisation dates are never read into a row, so they cannot be stored.
+ * Only what a centre's page needs is read: the e-mail, fax, web address, health area and
+ * authorisation dates are never read into a row, so they cannot be stored. The regional code
+ * (`Código Autonómico del Centro`) is read only to join the regional lists' points
+ * (`./points.ts`).
  */
 import { isValidEsSourceId, normalizeEsPostcode, toE164Es } from "@apercura/core";
 import { ES_PROVINCE_COMMUNITIES } from "@apercura/core/country";
@@ -21,7 +23,9 @@ import {
 	primaryEsSpecialty,
 } from "@apercura/core/taxonomy";
 import { xlsxRows } from "../../lib/xlsx";
+import { esHouseNumber } from "./cartociudad";
 import { esNumberedPharmacyName, esStreet, titleCaseEs } from "./names";
+import { esRegionalKey } from "./points";
 import { type EsSourceId, emptyResult, type ParseResult, quarantine, skip } from "./types";
 
 /** The columns every extract has, by header (whitespace collapsed), checked by name. */
@@ -43,6 +47,9 @@ export const REGCESS_COLUMNS = [
 
 /** The care units column, in the centres' extracts (C1, C2) only. */
 export const REGCESS_UNITS_COLUMN = "Oferta Asistencial";
+
+/** The regional code column: read when present, the join key of the regional lists' points. */
+export const REGCESS_REGIONAL_COLUMN = "Código Autonómico del Centro";
 
 /**
  * A published number is a centre's own when at most this many rows of the extract carry it; a
@@ -78,6 +85,7 @@ export async function parseRegcess(source: EsSourceId, data: Buffer): Promise<Pa
 	const result = emptyResult(source);
 	let index: Record<string, number> | null = null;
 	let unitsIndex = -1;
+	let regionalIndex = -1;
 	const lines: { lineNo: number; cells: string[] }[] = [];
 	const phoneLines = new Map<string, number>();
 	for await (const row of xlsxRows(data)) {
@@ -90,6 +98,7 @@ export async function parseRegcess(source: EsSourceId, data: Buffer): Promise<Pa
 			}
 			index = Object.fromEntries(REGCESS_COLUMNS.map((name) => [name, names.indexOf(name)]));
 			unitsIndex = names.indexOf(REGCESS_UNITS_COLUMN);
+			regionalIndex = names.indexOf(REGCESS_REGIONAL_COLUMN);
 			continue;
 		}
 		if (row.cells.every((cell) => cell.trim() === "")) continue;
@@ -183,6 +192,14 @@ export async function parseRegcess(source: EsSourceId, data: Buffer): Promise<Pa
 			units,
 			specialtyCode,
 			street: esStreet(get("Código Tipo Vía"), get("Nombre de la vía"), get("Número Vía")),
+			way: get("Nombre de la vía")
+				? {
+						type: get("Código Tipo Vía"),
+						name: get("Nombre de la vía"),
+						number: esHouseNumber(get("Número Vía")),
+					}
+				: null,
+			regionalCode: regionalIndex >= 0 ? esRegionalKey(text(cells[regionalIndex])) || null : null,
 			postcode,
 			city,
 			municipalityCode: municipality.slice(0, 5),

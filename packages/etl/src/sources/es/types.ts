@@ -80,6 +80,16 @@ export type EsCentre = {
 	specialtyCode: string | null;
 	/** `Calle Alcala, 10`, or null. */
 	street: string | null;
+	/**
+	 * The address as the register writes it, for the geocoder: the type of way (`AVDA`), its name
+	 * (`MADARIAGA`) and the house number (null for `S/N` or a kilometre). Null without a street.
+	 */
+	way: { type: string; name: string; number: number | null } | null;
+	/**
+	 * The code the autonomous community gives the centre (`Código Autonómico del Centro`), folded
+	 * to capitals and digits (`37C220582`): the key of the regional lists' points. Null when none.
+	 */
+	regionalCode: string | null;
 	/** Five digits, or null when not a Spanish postcode. */
 	postcode: string | null;
 	/** Municipality as the register writes it (`Roda, La`, `Alicante/Alacant`). */

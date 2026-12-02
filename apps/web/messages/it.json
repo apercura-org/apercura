@@ -6603,7 +6603,7 @@
 			"ip": {
 				"heading": "Code and data",
 				"body": [
-					"The source code of Apercura is published under the AGPL-3.0 licence. REGCESS data is reused under the Ministry of Health’s legal notice (Ley 37/2007 on the reuse of public sector information), citing the source and the date of its last update; the IGN’s data under the CC BY 4.0 licence. The data page lists every source with the attribution it requires."
+					"The source code of Apercura is published under the AGPL-3.0 licence. REGCESS data is reused under the Ministry of Health’s legal notice (Ley 37/2007 on the reuse of public sector information), citing the source and the date of its last update; the data of the IGN and CartoCiudad and the lists of the Comunidad de Madrid, Castilla y León and Navarra under the CC BY 4.0 licence; the Generalitat de Catalunya’s lists under its open licence, which does not allow sub-licensing. The data page lists every source with the attribution it requires."
 				]
 			},
 			"review": {
@@ -6641,7 +6641,7 @@
 				"heading": "Directory: data about health centres",
 				"body": [
 					"Data: the name of the centre as it is registered, its kind (health centre, dental clinic, pharmacy…), its care units (“oferta asistencial”), whether it is public or private, its address and municipality, and its telephone number when it is that centre’s own, as the General Register of health centres, services and establishments (REGCESS) of the Ministry of Health publishes them. A centre that claims its page can add a presentation, languages, a photo and opening hours.",
-					"Never stored, although the register publishes them: the centre’s e-mail address and fax, its regional code and the dates of its authorisations. A telephone number that the register gives for more than three centres is a head office’s and is not shown. The register publishes no coordinates: a centre is placed at its municipality’s main population centre, never at its address.",
+					"Never stored, although the register publishes them: the centre’s e-mail address and fax and the dates of its authorisations; its regional code is read only to find its point in its community’s list. A telephone number that the register gives for more than three centres is a head office’s and is not shown. The register publishes no coordinates: a centre is placed at the point its community’s list gives it, else at the entrance of its address found by CartoCiudad, else at its municipality’s main population centre.",
 					"Identifier: the normalised centre code the register gives each centre (CCN), at the end of the page’s address.",
 					"Purpose: letting the public find a health centre, where it is and how to reach it. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
 					"Retention: as long as the centre appears in the register. A page disappears after two updates in which the centre is no longer in the register; a page removed after an objection is never published again.",
@@ -6659,7 +6659,7 @@
 			"sources": {
 				"heading": "Sources",
 				"body": [
-					"Every page is built from REGCESS, the register the Ministry of Health keeps under Real Decreto 1277/2003 on the authorisation of health centres and publishes every month; its legal notice allows reuse, commercial or not, citing the source and the date of the last update and without distorting the data (Ley 37/2007). Places come from the IGN (CC BY 4.0). Each source is reused with its attribution:"
+					"Every page is built from REGCESS, the register the Ministry of Health keeps under Real Decreto 1277/2003 on the authorisation of health centres and publishes every month; its legal notice allows reuse, commercial or not, citing the source and the date of the last update and without distorting the data (Ley 37/2007). Places come from the IGN (CC BY 4.0); the centres’ map points from the lists of the Comunidad de Madrid, Castilla y León and Navarra (CC BY 4.0) and of the Generalitat de Catalunya (its open licence), and from CartoCiudad (IGN, CC BY 4.0). Each source is reused with its attribution:"
 				]
 			},
 			"balancing": {
@@ -6705,7 +6705,8 @@
 			"recipients": {
 				"heading": "Recipients and processors",
 				"body": [
-					"Data is neither sold nor rented, and never used for advertising. Only the operator’s team and the processors below receive it, each for its own part, under a contract that meets GDPR article 28. Maps are loaded from a tile server, which receives the visitor’s IP address like any website."
+					"Data is neither sold nor rented, and never used for advertising. Only the operator’s team and the processors below receive it, each for its own part, under a contract that meets GDPR article 28. Maps are loaded from a tile server, which receives the visitor’s IP address like any website.",
+					"To find the map point of a centre’s address, the address the register publishes (street, number, postcode and municipality, never a name) is sent to CartoCiudad, the geocoder of the Instituto Geográfico Nacional, a public body, which answers with the coordinates of its entrance. Each address is sent once, and again only when it changes."
 				]
 			},
 			"transfers": {
@@ -6863,12 +6864,12 @@
 	},
 	"DataEs": {
 		"metaTitle": "Data and sources (Spain) · Apercura",
-		"metaDescription": "Where the Spanish pages of Apercura come from: the Ministry of Health’s register of health centres (REGCESS) and the IGN, update dates, and how to correct or remove a page.",
+		"metaDescription": "Where the Spanish pages of Apercura come from: the Ministry of Health’s register of health centres (REGCESS), the IGN, and the regional lists and CartoCiudad that locate the centres; update dates, and how to correct or remove a page.",
 		"title": "Data and sources",
 		"lead": "Every Spanish page is built from public data. Here is where it comes from, under which conditions and attribution, when it was updated, and how to correct or remove a page.",
 		"status": {
 			"heading": "Last update",
-			"body": "The Ministry of Health publishes the register every month; the directory checks it every week and imports it when it has changed. A page changes only when its facts change in the register.",
+			"body": "The Ministry of Health publishes the register every month; the directory checks it every week and imports it when it has changed, with the regional lists of points. A page changes only when its facts change in the register, or its point in its source.",
 			"importedAt": "Last import",
 			"checkedAt": "Sources last checked",
 			"notImported": "The Spanish directory has not been imported yet on this site.",
@@ -6876,7 +6877,7 @@
 		},
 		"sources": {
 			"heading": "Sources",
-			"body": "The register is reused under the Ministry of Health’s legal notice, which allows reuse, commercial or not, provided the source and the date of the last update are cited and the data is not distorted (Ley 37/2007); the IGN’s data under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). Each attribution below is printed word for word.",
+			"body": "The register is reused under the Ministry of Health’s legal notice, which allows reuse, commercial or not, provided the source and the date of the last update are cited and the data is not distorted (Ley 37/2007); the data of the IGN and CartoCiudad and the lists of the Comunidad de Madrid, Castilla y León and Navarra under the Creative Commons Attribution 4.0 International licence (CC BY 4.0); the lists of the Generalitat de Catalunya under its open licence for the use of information, which asks for the source and the date of the last update and does not allow sub-licensing: their points are shown on these pages, and never passed on under another licence. Each attribution below is printed word for word, with the date of its data.",
 			"caption": "Data sources of the Spanish directory",
 			"columns": {
 				"source": "Source",
@@ -6893,6 +6894,34 @@
 					"use": "Autonomous communities, provinces and municipalities, and the main population centre of each municipality, where its centres are placed",
 					"frequency": "Every year, by the IGN"
 				},
+				"es-madrid-centros": {
+					"use": "Map points of the hospitals and centres of the Comunidad de Madrid, found by their regional code",
+					"frequency": "Every day, by the Comunidad de Madrid"
+				},
+				"es-madrid-farmacias": {
+					"use": "Map points of the pharmacies of the Comunidad de Madrid, found by their centre code",
+					"frequency": "Every week, by the Comunidad de Madrid"
+				},
+				"es-cyl-centros": {
+					"use": "Map points of the centres of Castilla y León, found by their regional code",
+					"frequency": "Every month, by the Junta de Castilla y León"
+				},
+				"es-navarra-farmacias": {
+					"use": "Map points of the pharmacies of Navarra, found by their regional code",
+					"frequency": "When the list changes, by the Gobierno de Navarra"
+				},
+				"es-cat-farmacies": {
+					"use": "Map points of the pharmacies of Catalonia, found by their regional code",
+					"frequency": "Every week, by the Departament de Salut"
+				},
+				"es-cat-dentals": {
+					"use": "Map points of the dental clinics of Catalonia, found by their regional code",
+					"frequency": "Every week, by the Departament de Salut"
+				},
+				"es-cartociudad": {
+					"use": "Map points of the other centres: the entrance of their address, in the municipality the register states",
+					"frequency": "At each import, for new or changed addresses"
+				},
 				"map": {
 					"name": "Map data",
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
@@ -6902,18 +6931,21 @@
 			},
 			"reuse": "Reuse authorised (Ley 37/2007)",
 			"ccBy": "CC BY 4.0",
+			"catalanLicence": "Llicència oberta d’ús d’informació – Catalunya",
 			"odbl": "ODbL",
 			"conditionsHeading": "Conditions of the Ministry of Health",
-			"conditions": "The register is shown as published: names title-cased, the centre’s own data only, never changed in meaning. Every Spanish page cites the source and the date of its last update.",
+			"conditions": "The register is shown as published: names title-cased, the centre’s own data only, never changed in meaning. Every Spanish page cites the source and the date of its last update, and the source of its map point.",
 			"legalNotice": "The Ministry of Health’s legal notice",
-			"ignLicence": "The IGN’s licence (Orden FOM/2807/2015)"
+			"ignLicence": "The IGN’s licence (Orden FOM/2807/2015)",
+			"catalanTerms": "The Generalitat de Catalunya’s open licence",
+			"cartociudadTerms": "CartoCiudad’s terms of use"
 		},
 		"coverage": {
 			"heading": "Centres covered",
 			"body": [
 				"Pages are generated for the kinds of health centre patients visit, from the register’s type of centre. A doctor’s practice or another health professional’s practice is listed under its main care unit; its other units are shown on its page.",
 				"Left out: other inpatient centres, mobile units, diagnostic, dialysis, assisted reproduction, day surgery and transfusion centres, tissue banks, mental health centres, medical examination centres, other specialised centres and providers, services inside a centre, and the establishments other than pharmacies (first-aid kits, opticians, orthopaedic and hearing-aid shops).",
-				"The register publishes no coordinates: a centre is placed at its municipality’s main population centre (IGN). Its map position and its distance are those of the municipality, never of its address."
+				"The register publishes no coordinates. A centre is shown at its address when a source gives its point: the list of its autonomous community (Madrid, Castilla y León, Navarra, Catalonia), found by the code the register gives the centre, else the entrance of its address in CartoCiudad, the IGN’s geocoder, in the municipality the register states. A point that would put a centre in another municipality, or that many centres share, is set aside: the page stays in its municipality. Otherwise the centre is placed at its municipality’s main population centre (IGN), and its map position and its distance are those of the municipality."
 			],
 			"kinds": {
 				"ES_HOSPITAL": "Hospitals (C11 to C14)",
@@ -6934,7 +6966,7 @@
 			],
 			"list": [
 				"/es/centro/clinica-dental-ejemplo-centro-1328900001: the centre code 1328900001.",
-				"The regional code of the centre and the owner’s tax number are not used."
+				"The regional code of the centre is read only to find its point in its community’s list, and is not shown; the owner’s tax number is not used."
 			]
 		},
 		"correct": {

@@ -5,14 +5,17 @@
  * A centre of REGCESS is a row of `directory.practitioners` (the page's subject), its name as
  * the register publishes it (cased) in `last_name` and no first name; its address is its site,
  * one activity links them, and its care units and its public or private dependency are its
- * qualifications. The register publishes no coordinates: a site is placed in its municipality
- * by the INE code and located at the municipality's point, at city precision (no map pin). The
- * rows are grouped here, in memory (about 115,000 centres), then upserted set-based, guarded by
- * row hashes, so a second run over the same files changes nothing.
+ * qualifications. A site is placed in its municipality by the register's INE code, always, and
+ * located where `./sources/es/locate.ts` says: a regional list's point or CartoCiudad's entrance
+ * of its address (a map pin), else the municipality's point at city precision (no pin), as the
+ * register publishes no coordinates. The rows are grouped here, in memory (about 115,000
+ * centres), then upserted set-based, guarded by row hashes, so a second run over the same files
+ * changes nothing.
  */
 import { ES_ID_SCHEME, esCentreSlug } from "@apercura/core";
 import { esListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import type { EsPlacement } from "./sources/es/locate";
 import {
 	ES_DEPENDENCY_SOURCE,
 	ES_SOURCES,
@@ -39,6 +42,14 @@ export type EsSite = {
 	municipality_code: string;
 	province_code: string;
 	phone: string | null;
+	/** The site's own point, when a source gives one; else its municipality's (or the one it has). */
+	longitude: number | null;
+	latitude: number | null;
+	geo_precision: "address" | "street" | null;
+	/** Where the point comes from: a point list's id, or `es-cartociudad`. */
+	geo_source: string | null;
+	/** A source of its point is missing for this run: the site keeps the point it has. */
+	keep_location: boolean;
 };
 
 export type EsActivity = {
@@ -58,8 +69,14 @@ export type EsBatch = {
 	qualifications: EsQualification[];
 };
 
-/** Groups the parsed rows into centres, sites, activities and qualifications. */
-export function buildEsBatch(results: readonly ParseResult[]): EsBatch {
+/**
+ * Groups the parsed rows into centres, sites, activities and qualifications, each site located
+ * as `placements` says (by centre code; its municipality's point when absent).
+ */
+export function buildEsBatch(
+	results: readonly ParseResult[],
+	placements: ReadonlyMap<string, EsPlacement> = new Map(),
+): EsBatch {
 	const people: EsPerson[] = [];
 	const sites: EsSite[] = [];
 	const activities: EsActivity[] = [];
@@ -88,6 +105,7 @@ export function buildEsBatch(results: readonly ParseResult[]): EsBatch {
 				municipality_code: row.municipalityCode,
 				province_code: row.provinceCode,
 				phone: row.phone,
+				...siteLocation(placements.get(row.nationalId)),
 			});
 			activities.push({
 				source,
@@ -117,6 +135,28 @@ export function buildEsBatch(results: readonly ParseResult[]): EsBatch {
 	return { people, sites, activities, qualifications };
 }
 
+/** A site's location columns from its placement. */
+function siteLocation(
+	placement: EsPlacement | undefined,
+): Pick<EsSite, "longitude" | "latitude" | "geo_precision" | "geo_source" | "keep_location"> {
+	if (placement?.kind === "point") {
+		return {
+			longitude: placement.longitude,
+			latitude: placement.latitude,
+			geo_precision: placement.precision,
+			geo_source: placement.source,
+			keep_location: false,
+		};
+	}
+	return {
+		longitude: null,
+		latitude: null,
+		geo_precision: null,
+		geo_source: null,
+		keep_location: placement?.kind === "keep",
+	};
+}
+
 /** Inserts rows into a temporary table, a JSON array per statement. */
 async function insertJson(
 	tx: TransactionSql,
@@ -136,7 +176,8 @@ async function insertJson(
 const PEOPLE_COLUMNS = `national_id text, name text, profession_code text,
 	primary_specialty_code text, listing_slug text, slug text`;
 const SITE_COLUMNS = `source text, source_key text, address_line text, postcode text, city text,
-	municipality_code text, province_code text, phone text`;
+	municipality_code text, province_code text, phone text, longitude double precision,
+	latitude double precision, geo_precision text, geo_source text, keep_location boolean`;
 const ACTIVITY_COLUMNS =
 	"source text, source_key text, national_id text, site_key text, skill_code text";
 const QUALIFICATION_COLUMNS = "national_id text, source text, code text, label text";
@@ -146,7 +187,8 @@ const QUALIFICATION_COLUMNS = "national_id text, source text, code text, label t
  * and places the sites by the register's INE municipality code:
  * 1. the municipality of that code;
  * 2. else (a municipality the IGN's units do not know yet) the province.
- * A site is located at its municipality's point, when the municipality has one.
+ * A site is located at its own point when it has one, else at its municipality's point, when
+ * the municipality has one.
  */
 export async function stageEs(tx: TransactionSql, batch: EsBatch) {
 	await tx.unsafe(`CREATE TEMP TABLE es_people (${PEOPLE_COLUMNS}) ON COMMIT DROP`);
@@ -158,7 +200,8 @@ export async function stageEs(tx: TransactionSql, batch: EsBatch) {
 	await insertJson(tx, "es_people", PEOPLE_COLUMNS, batch.people);
 	await insertJson(
 		tx,
-		"es_sites (source, source_key, address_line, postcode, city, municipality_code, province_code, phone)",
+		`es_sites (source, source_key, address_line, postcode, city, municipality_code, province_code,
+			phone, longitude, latitude, geo_precision, geo_source, keep_location)`,
 		SITE_COLUMNS,
 		batch.sites,
 	);
@@ -209,6 +252,8 @@ export async function stageEs(tx: TransactionSql, batch: EsBatch) {
 			people: number;
 			sites: number;
 			located: number;
+			atPoint: number;
+			kept: number;
 			placed: number;
 			inMunicipality: number;
 			inProvince: number;
@@ -216,17 +261,29 @@ export async function stageEs(tx: TransactionSql, batch: EsBatch) {
 	>`
 		SELECT (SELECT count(*) FROM es_people)::integer AS people,
 			count(*)::integer AS sites,
-			count(*) FILTER (WHERE p.centroid IS NOT NULL)::integer AS located,
+			count(*) FILTER (WHERE s.longitude IS NOT NULL OR p.centroid IS NOT NULL)::integer AS located,
+			count(*) FILTER (WHERE s.longitude IS NOT NULL)::integer AS "atPoint",
+			count(*) FILTER (WHERE s.keep_location)::integer AS kept,
 			count(s.place_id)::integer AS placed,
 			count(*) FILTER (WHERE s.placed_by = 'municipality')::integer AS "inMunicipality",
 			count(*) FILTER (WHERE s.placed_by = 'province')::integer AS "inProvince"
 		FROM es_sites s
 		LEFT JOIN directory.places p ON p.id = s.place_id AND p.kind = 'commune'
 	`;
+	const [bySource] = await tx<{ counts: Record<string, number> | null }[]>`
+		SELECT jsonb_object_agg(source, n) AS counts FROM (
+			SELECT coalesce(geo_source, CASE WHEN keep_location THEN 'kept' ELSE 'municipality' END) AS source,
+				count(*)::integer AS n
+			FROM es_sites GROUP BY 1
+		) x
+	`;
 	return {
 		people: counts?.people ?? 0,
 		sites: counts?.sites ?? 0,
 		located: counts?.located ?? 0,
+		atPoint: counts?.atPoint ?? 0,
+		kept: counts?.kept ?? 0,
+		bySource: bySource?.counts ?? {},
 		placed: counts?.placed ?? 0,
 		inMunicipality: counts?.inMunicipality ?? 0,
 		inProvince: counts?.inProvince ?? 0,
@@ -242,8 +299,10 @@ const split = (rows: Returned) => ({
 });
 
 /**
- * Upserts the staged sites, each at its municipality's point at city precision (the register
- * publishes no coordinates: no map pin), or unlocated when placed in its province only.
+ * Upserts the staged sites, each at its own point (a regional list's, CartoCiudad's: a map pin)
+ * when it has one, else at its municipality's point at city precision (no map pin), or
+ * unlocated when placed in its province only. A site whose point's source is missing for this
+ * run keeps the point it has, unless its address changed.
  */
 export async function mergeEsSites(tx: TransactionSql) {
 	const rows = await tx<Returned>`
@@ -252,6 +311,30 @@ export async function mergeEsSites(tx: TransactionSql) {
 				md5(concat_ws('|', s.address_line, s.postcode, s.city, s.place_id)) AS address_hash
 			FROM es_sites s
 			LEFT JOIN directory.places p ON p.id = s.place_id
+		),
+		located AS (
+			SELECT src.*,
+				CASE
+					WHEN src.longitude IS NOT NULL THEN
+						ST_SetSRID(ST_MakePoint(src.longitude, src.latitude), 4326)::geography
+					WHEN kept.location IS NOT NULL THEN kept.location
+					ELSE src.centroid
+				END AS point,
+				CASE
+					WHEN src.longitude IS NOT NULL THEN src.geo_precision
+					WHEN kept.location IS NOT NULL THEN kept.geo_precision
+					WHEN src.centroid IS NOT NULL THEN 'city'
+				END AS precision,
+				CASE
+					WHEN src.longitude IS NOT NULL THEN src.geo_source
+					WHEN kept.location IS NOT NULL THEN kept.geo_source
+					WHEN src.centroid IS NOT NULL THEN 'centroid'
+				END AS point_source
+			FROM src
+			LEFT JOIN directory.sites kept ON src.keep_location AND src.longitude IS NULL
+				AND kept.source = src.source AND kept.source_key = src.source_key
+				AND kept.address_hash = src.address_hash AND kept.location IS NOT NULL
+				AND kept.geo_source IS DISTINCT FROM 'centroid'
 		)
 		INSERT INTO directory.sites AS s (
 			source, source_key, kind, name, address_line, postcode, commune_label, country_code,
@@ -259,14 +342,15 @@ export async function mergeEsSites(tx: TransactionSql) {
 			source_seen_at
 		)
 		SELECT source, source_key, 'office', NULL, address_line, postcode, city, 'ES',
-			place_id, centroid,
-			CASE WHEN centroid IS NOT NULL THEN 'city' END,
-			CASE WHEN centroid IS NOT NULL THEN 'centroid' END,
+			place_id, point, precision, point_source,
 			address_hash, phone,
+			-- A site at its municipality's point hashes as before points existed (no rewrite).
 			md5(concat_ws('|', address_line, postcode, city, place_id, phone, address_hash,
-				ST_AsText(centroid::geometry))),
+				ST_AsText(point::geometry),
+				CASE WHEN point_source <> 'centroid' THEN precision END,
+				CASE WHEN point_source <> 'centroid' THEN point_source END)),
 			now()
-		FROM src
+		FROM located
 		ON CONFLICT (source, source_key) DO UPDATE SET
 			name = excluded.name,
 			address_line = excluded.address_line,

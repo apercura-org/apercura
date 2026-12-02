@@ -627,7 +627,7 @@ export const ES_LIMITS = {
 	} as Readonly<Record<string, { minLines: number; minRows: number }>>,
 	/** Sites placed in their municipality (else only in their province). */
 	minPlacedRatio: 0.99,
-	/** Sites located at their municipality's point. */
+	/** Sites located: at their own point (a regional list's, CartoCiudad's) or their municipality's. */
 	minLocatedRatio: 0.98,
 } as const;
 
@@ -706,7 +706,7 @@ export function checkEsPlaces(staged: {
 			name: "es.points",
 			ok: located >= ES_LIMITS.minLocatedRatio,
 			approvable: true,
-			detail: `${staged.located} of ${staged.sites} sites located at their municipality's point (${percent(located)})`,
+			detail: `${staged.located} of ${staged.sites} sites located, at their own point or their municipality's (${percent(located)})`,
 		},
 	];
 }

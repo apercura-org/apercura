@@ -122,8 +122,10 @@ function timeZoneOfRegion(code: string): string {
  * "Spain"): hospitals, the public network's health centres and local surgeries, doctors'
  * practices by specialty, the other health professions' practices, polyclinics, dental clinics
  * and pharmacies, placed in the IGN's autonomous communities, provinces and municipalities by
- * their INE code and located at their municipality's main population centre (the register
- * publishes no coordinates). The Ministry's legal notice allows reuse, commercial or not, with
+ * their INE code. The register publishes no coordinates: a centre is located at the point a
+ * regional open list gives it (Madrid, Castilla y León, Navarra, Catalonia, joined on the
+ * register's codes), else at its address's entrance in CartoCiudad (IGN), else at its
+ * municipality's main population centre. The Ministry's legal notice allows reuse, commercial or not, with
  * the source and its date and without distorting the data (Ley 37/2007). A page is a centre,
  * under its registered name (a sole trader's practice or pharmacy carries their name, LOPDGDD
  * art. 19.3, and an objection removes the page); e-mail, fax and the authorisation dates are
@@ -157,6 +159,84 @@ export const spain: CountryAdapter = {
 			licence: "CC BY 4.0 (Orden FOM/2807/2015)",
 			licenceUrl: "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf",
 			attribution: `Obra derivada de Líneas Límite Municipales e IGR Poblaciones ${IGN_YEAR} CC-BY 4.0 ign.es`,
+			provides: ["places"],
+		},
+		// The points of the centres (#329): regional lists joined on the register's codes, then
+		// CartoCiudad's entrances of their addresses.
+		{
+			id: "es-madrid-centros",
+			name: "Centros, servicios y establecimientos sanitarios",
+			publisher: "Comunidad de Madrid, Consejería de Sanidad",
+			url: "https://datos.comunidad.madrid/dataset/centros_servicios_establecimientos_sanitarios",
+			licence: "CC BY 4.0",
+			licenceUrl: "https://creativecommons.org/licenses/by/4.0/legalcode.es",
+			attribution:
+				"Fuente: Comunidad de Madrid, Centros, servicios y establecimientos sanitarios, CC BY 4.0",
+			provides: ["places"],
+		},
+		{
+			id: "es-madrid-farmacias",
+			name: "Oficinas de farmacia",
+			publisher: "Comunidad de Madrid, Consejería de Sanidad",
+			url: "https://datos.comunidad.madrid/dataset/oficinas_farmacia",
+			licence: "CC BY 4.0",
+			licenceUrl: "https://creativecommons.org/licenses/by/4.0/legalcode.es",
+			attribution: "Fuente: Comunidad de Madrid, Oficinas de farmacia, CC BY 4.0",
+			provides: ["places"],
+		},
+		{
+			id: "es-cyl-centros",
+			name: "Registro de centros sanitarios de Castilla y León",
+			publisher: "Junta de Castilla y León",
+			url: "https://analisis.datosabiertos.jcyl.es/explore/dataset/registro-de-centros-sanitarios-de-castilla-y-leon/",
+			licence: "CC BY 4.0",
+			licenceUrl: "https://creativecommons.org/licenses/by/4.0/deed.es_ES",
+			attribution:
+				"Fuente: Junta de Castilla y León, Registro de centros sanitarios de Castilla y León, CC BY 4.0",
+			provides: ["places"],
+		},
+		{
+			id: "es-navarra-farmacias",
+			name: "Farmacias (SITNA, Dotaciones)",
+			publisher: "Gobierno de Navarra",
+			url: "https://datosabiertos.navarra.es/dataset/spasitnadotaci_sym_farmacias-xml",
+			licence: "CC BY 4.0",
+			licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+			attribution: "Fuente: Gobierno de Navarra, SITNA, Farmacias, CC BY 4.0",
+			provides: ["places"],
+		},
+		{
+			// The Generalitat's open licence: the source as it words it and the date of the data; no
+			// sub-licensing (these points are never exported under another licence).
+			id: "es-cat-farmacies",
+			name: "Establiments sanitaris autoritzats a Catalunya (farmàcies)",
+			publisher: "Generalitat de Catalunya, Departament de Salut",
+			url: "https://analisi.transparenciacatalunya.cat/d/nrmq-ytje",
+			licence: "Llicència oberta d'ús d'informació – Catalunya",
+			licenceUrl:
+				"https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies/",
+			attribution: "Generalitat de Catalunya. Departament de Salut",
+			provides: ["places"],
+		},
+		{
+			id: "es-cat-dentals",
+			name: "Clíniques dentals autoritzades a Catalunya",
+			publisher: "Generalitat de Catalunya, Departament de Salut",
+			url: "https://analisi.transparenciacatalunya.cat/d/67jd-4x4g",
+			licence: "Llicència oberta d'ús d'informació – Catalunya",
+			licenceUrl:
+				"https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies/",
+			attribution: "Generalitat de Catalunya. Departament de Salut",
+			provides: ["places"],
+		},
+		{
+			id: "es-cartociudad",
+			name: "CartoCiudad (geocodificador)",
+			publisher: "Instituto Geográfico Nacional (IGN), CNIG",
+			url: "https://www.cartociudad.es/",
+			licence: "CC BY 4.0",
+			licenceUrl: "https://www.cartociudad.es/web/portal/faq",
+			attribution: "CC BY 4.0 www.scne.es/productos.html#CartoCiudad",
 			provides: ["places"],
 		},
 	],

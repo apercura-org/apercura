@@ -6603,7 +6603,7 @@
 			"ip": {
 				"heading": "Código y datos",
 				"body": [
-					"El código fuente de Apercura se publica con la licencia AGPL-3.0. Los datos del REGCESS se reutilizan conforme al aviso legal del Ministerio de Sanidad (Ley 37/2007, sobre reutilización de la información del sector público), citando la fuente y la fecha de su última actualización; los del IGN, con la licencia CC BY 4.0. La página de datos enumera cada fuente con la atribución que exige."
+					"El código fuente de Apercura se publica con la licencia AGPL-3.0. Los datos del REGCESS se reutilizan conforme al aviso legal del Ministerio de Sanidad (Ley 37/2007, sobre reutilización de la información del sector público), citando la fuente y la fecha de su última actualización; los datos del IGN y de CartoCiudad y las listas de la Comunidad de Madrid, Castilla y León y Navarra, con la licencia CC BY 4.0; las listas de la Generalitat de Catalunya, con su licencia abierta, que no autoriza la sublicencia. La página de datos enumera cada fuente con la atribución que exige."
 				]
 			},
 			"review": {
@@ -6641,7 +6641,7 @@
 				"heading": "Directorio: datos de los centros sanitarios",
 				"body": [
 					"Datos: el nombre del centro tal como está inscrito, su tipo (centro de salud, clínica dental, farmacia…), su oferta asistencial, si es público o privado, su dirección y municipio, y su número de teléfono cuando es el del propio centro, tal como los publica el Registro General de centros, servicios y establecimientos sanitarios (REGCESS) del Ministerio de Sanidad. Un centro que reclama su página puede añadir una presentación, idiomas, una foto y un horario.",
-					"Nunca se almacenan, aunque el registro los publica: el correo electrónico y el fax del centro, su código autonómico y las fechas de sus autorizaciones. Un número de teléfono que el registro da para más de tres centros es el de una sede central y no se muestra. El registro no publica coordenadas: cada centro se sitúa en el núcleo principal de su municipio, nunca en su dirección.",
+					"Nunca se almacenan, aunque el registro los publica: el correo electrónico y el fax del centro y las fechas de sus autorizaciones; su código autonómico solo se lee para encontrar su punto en la lista de su comunidad. Un número de teléfono que el registro da para más de tres centros es el de una sede central y no se muestra. El registro no publica coordenadas: cada centro se sitúa en el punto que le da la lista de su comunidad, o si no en el portal de su dirección encontrado por CartoCiudad, o si no en el núcleo principal de su municipio.",
 					"Identificador: el código de centro normalizado (CCN) que el registro asigna a cada centro, al final de la dirección de la página.",
 					"Finalidad: permitir al público encontrar un centro sanitario, saber dónde está y cómo contactarlo. Base jurídica: el interés legítimo (artículo 6.1.f del RGPD), ponderado más abajo.",
 					"Conservación: mientras el centro figure en el registro. Una página desaparece tras dos actualizaciones en las que el centro ya no figura en el registro; una página retirada tras una oposición no se vuelve a publicar nunca.",
@@ -6659,7 +6659,7 @@
 			"sources": {
 				"heading": "Fuentes",
 				"body": [
-					"Cada página se crea a partir del REGCESS, el registro que el Ministerio de Sanidad lleva conforme al Real Decreto 1277/2003, de autorización de centros sanitarios, y publica cada mes; su aviso legal autoriza la reutilización, comercial o no, citando la fuente y la fecha de la última actualización y sin desnaturalizar los datos (Ley 37/2007). Los lugares proceden del IGN (CC BY 4.0). Cada fuente se reutiliza con su atribución:"
+					"Cada página se crea a partir del REGCESS, el registro que el Ministerio de Sanidad lleva conforme al Real Decreto 1277/2003, de autorización de centros sanitarios, y publica cada mes; su aviso legal autoriza la reutilización, comercial o no, citando la fuente y la fecha de la última actualización y sin desnaturalizar los datos (Ley 37/2007). Los lugares proceden del IGN (CC BY 4.0); los puntos de los centros en el mapa, de las listas de la Comunidad de Madrid, Castilla y León y Navarra (CC BY 4.0) y de la Generalitat de Catalunya (su licencia abierta), y de CartoCiudad (IGN, CC BY 4.0). Cada fuente se reutiliza con su atribución:"
 				]
 			},
 			"balancing": {
@@ -6705,7 +6705,8 @@
 			"recipients": {
 				"heading": "Destinatarios y encargados del tratamiento",
 				"body": [
-					"Los datos no se venden ni se alquilan, y nunca se usan con fines publicitarios. Solo los reciben el equipo del titular y los encargados indicados a continuación, cada uno para su parte, con un contrato conforme al artículo 28 del RGPD. Los mapas se cargan desde un servidor de teselas, que recibe la dirección IP del visitante como cualquier sitio web."
+					"Los datos no se venden ni se alquilan, y nunca se usan con fines publicitarios. Solo los reciben el equipo del titular y los encargados indicados a continuación, cada uno para su parte, con un contrato conforme al artículo 28 del RGPD. Los mapas se cargan desde un servidor de teselas, que recibe la dirección IP del visitante como cualquier sitio web.",
+					"Para encontrar el punto en el mapa de la dirección de un centro, la dirección que publica el registro (vía, número, código postal y municipio, nunca un nombre) se envía a CartoCiudad, el geocodificador del Instituto Geográfico Nacional, un organismo público, que responde con las coordenadas de su portal. Cada dirección se envía una vez, y de nuevo solo cuando cambia."
 				]
 			},
 			"transfers": {
@@ -6863,12 +6864,12 @@
 	},
 	"DataEs": {
 		"metaTitle": "Datos y fuentes (España) · Apercura",
-		"metaDescription": "De dónde proceden las páginas españolas de Apercura: el registro de centros sanitarios del Ministerio de Sanidad (REGCESS) y el IGN, las fechas de actualización y cómo corregir o retirar una página.",
+		"metaDescription": "De dónde proceden las páginas españolas de Apercura: el registro de centros sanitarios del Ministerio de Sanidad (REGCESS), el IGN, y las listas autonómicas y CartoCiudad que sitúan los centros; las fechas de actualización y cómo corregir o retirar una página.",
 		"title": "Datos y fuentes",
 		"lead": "Cada página española se crea a partir de datos públicos. Aquí se indica de dónde proceden, en qué condiciones y con qué atribución, cuándo se actualizaron y cómo corregir o retirar una página.",
 		"status": {
 			"heading": "Última actualización",
-			"body": "El Ministerio de Sanidad publica el registro cada mes; el directorio lo comprueba cada semana y lo importa cuando ha cambiado. Una página solo cambia cuando cambian sus datos en el registro.",
+			"body": "El Ministerio de Sanidad publica el registro cada mes; el directorio lo comprueba cada semana y lo importa cuando ha cambiado, con las listas autonómicas de puntos. Una página solo cambia cuando cambian sus datos en el registro, o su punto en su fuente.",
 			"importedAt": "Última importación",
 			"checkedAt": "Última comprobación de las fuentes",
 			"notImported": "El directorio español todavía no se ha importado en este sitio.",
@@ -6876,7 +6877,7 @@
 		},
 		"sources": {
 			"heading": "Fuentes",
-			"body": "El registro se reutiliza conforme al aviso legal del Ministerio de Sanidad, que autoriza la reutilización, comercial o no, siempre que se cite la fuente y la fecha de la última actualización y no se desnaturalicen los datos (Ley 37/2007); los datos del IGN, con la licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0). Cada atribución se reproduce a continuación al pie de la letra.",
+			"body": "El registro se reutiliza conforme al aviso legal del Ministerio de Sanidad, que autoriza la reutilización, comercial o no, siempre que se cite la fuente y la fecha de la última actualización y no se desnaturalicen los datos (Ley 37/2007); los datos del IGN y de CartoCiudad y las listas de la Comunidad de Madrid, Castilla y León y Navarra, con la licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0); las listas de la Generalitat de Catalunya, con su licencia abierta de uso de información, que exige citar la fuente y la fecha de la última actualización y no autoriza la sublicencia: sus puntos se muestran en estas páginas y nunca se ceden con otra licencia. Cada atribución se reproduce a continuación al pie de la letra, con la fecha de sus datos.",
 			"caption": "Fuentes de datos del directorio español",
 			"columns": {
 				"source": "Fuente",
@@ -6893,6 +6894,34 @@
 					"use": "Comunidades autónomas, provincias y municipios, y el núcleo principal de cada municipio, donde se sitúan sus centros",
 					"frequency": "Cada año, por el IGN"
 				},
+				"es-madrid-centros": {
+					"use": "Puntos en el mapa de los hospitales y centros de la Comunidad de Madrid, por su código autonómico",
+					"frequency": "Cada día, por la Comunidad de Madrid"
+				},
+				"es-madrid-farmacias": {
+					"use": "Puntos en el mapa de las farmacias de la Comunidad de Madrid, por su código de centro",
+					"frequency": "Cada semana, por la Comunidad de Madrid"
+				},
+				"es-cyl-centros": {
+					"use": "Puntos en el mapa de los centros de Castilla y León, por su código autonómico",
+					"frequency": "Cada mes, por la Junta de Castilla y León"
+				},
+				"es-navarra-farmacias": {
+					"use": "Puntos en el mapa de las farmacias de Navarra, por su código autonómico",
+					"frequency": "Cuando cambia la lista, por el Gobierno de Navarra"
+				},
+				"es-cat-farmacies": {
+					"use": "Puntos en el mapa de las farmacias de Cataluña, por su código autonómico",
+					"frequency": "Cada semana, por el Departament de Salut"
+				},
+				"es-cat-dentals": {
+					"use": "Puntos en el mapa de las clínicas dentales de Cataluña, por su código autonómico",
+					"frequency": "Cada semana, por el Departament de Salut"
+				},
+				"es-cartociudad": {
+					"use": "Puntos en el mapa de los demás centros: el portal de su dirección, en el municipio que indica el registro",
+					"frequency": "En cada importación, para las direcciones nuevas o modificadas"
+				},
 				"map": {
 					"name": "Datos cartográficos",
 					"publisher": "Colaboradores de OpenStreetMap, teselas de OpenFreeMap",
@@ -6902,18 +6931,21 @@
 			},
 			"reuse": "Reutilización autorizada (Ley 37/2007)",
 			"ccBy": "CC BY 4.0",
+			"catalanLicence": "Llicència oberta d’ús d’informació – Catalunya",
 			"odbl": "ODbL",
 			"conditionsHeading": "Condiciones del Ministerio de Sanidad",
-			"conditions": "El registro se muestra tal como se publica: nombres en minúsculas con mayúscula inicial, solo los datos propios del centro, sin alterar nunca su sentido. Cada página española cita la fuente y la fecha de su última actualización.",
+			"conditions": "El registro se muestra tal como se publica: nombres en minúsculas con mayúscula inicial, solo los datos propios del centro, sin alterar nunca su sentido. Cada página española cita la fuente y la fecha de su última actualización, y la fuente de su punto en el mapa.",
 			"legalNotice": "Aviso legal del Ministerio de Sanidad",
-			"ignLicence": "Licencia del IGN (Orden FOM/2807/2015)"
+			"ignLicence": "Licencia del IGN (Orden FOM/2807/2015)",
+			"catalanTerms": "La licencia abierta de la Generalitat de Catalunya",
+			"cartociudadTerms": "Las condiciones de uso de CartoCiudad"
 		},
 		"coverage": {
 			"heading": "Centros incluidos",
 			"body": [
 				"Se generan páginas para los tipos de centro sanitario que visitan los pacientes, según el tipo de centro del registro. Una consulta médica o de otro profesional sanitario figura en el listado de su unidad asistencial principal; sus demás unidades se muestran en su página.",
 				"Quedan fuera: los demás centros con internamiento, los centros móviles, los centros de diagnóstico, de diálisis, de reproducción humana asistida, de cirugía mayor ambulatoria y de transfusión, los bancos de tejidos, los centros de salud mental, los centros de reconocimiento, los demás centros especializados y proveedores, los servicios dentro de un centro y los establecimientos distintos de las farmacias (botiquines, ópticas, ortopedias y establecimientos de audioprótesis).",
-				"El registro no publica coordenadas: cada centro se sitúa en el núcleo principal de su municipio (IGN). Su posición en el mapa y su distancia son las del municipio, nunca las de su dirección."
+				"El registro no publica coordenadas. Un centro se muestra en su dirección cuando una fuente da su punto: la lista de su comunidad autónoma (Madrid, Castilla y León, Navarra, Cataluña), por el código que el registro da al centro, o si no el portal de su dirección en CartoCiudad, el geocodificador del IGN, en el municipio que indica el registro. Un punto que situaría el centro en otro municipio, o que comparten muchos centros, se descarta: la página permanece en su municipio. En otro caso, el centro se sitúa en el núcleo principal de su municipio (IGN), y su posición en el mapa y su distancia son las del municipio."
 			],
 			"kinds": {
 				"ES_HOSPITAL": "Hospitales (C11 a C14)",
@@ -6934,7 +6966,7 @@
 			],
 			"list": [
 				"/es/centro/clinica-dental-ejemplo-centro-1328900001: el código de centro 1328900001.",
-				"No se usan el código autonómico del centro ni el NIF de su titular."
+				"El código autonómico del centro solo se lee para encontrar su punto en la lista de su comunidad, y no se muestra; no se usa el NIF de su titular."
 			]
 		},
 		"correct": {

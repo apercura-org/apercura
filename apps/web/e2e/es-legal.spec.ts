@@ -72,6 +72,23 @@ test("the privacy notice and the data page credit both sources word for word", a
 	await expect(
 		page.getByRole("link", { name: /Aviso legal del Ministerio de Sanidad/ }).first(),
 	).toHaveAttribute("href", "https://www.sanidad.gob.es/avisoLegal/home.htm");
+	// The sources of the centres' points, each with its licence and the date of its data (#329).
+	for (const credit of [
+		/Fuente: Comunidad de Madrid, Centros, servicios y establecimientos sanitarios, CC BY 4\.0, actualizado \d/,
+		/Fuente: Comunidad de Madrid, Oficinas de farmacia, CC BY 4\.0, actualizado \d/,
+		/Fuente: Junta de Castilla y León, Registro de centros sanitarios de Castilla y León, CC BY 4\.0, actualizado \d/,
+		/Fuente: Gobierno de Navarra, SITNA, Farmacias, CC BY 4\.0, actualizado \d/,
+		/Generalitat de Catalunya\. Departament de Salut, actualizado \d/,
+		/CC BY 4\.0 www\.scne\.es\/productos\.html#CartoCiudad, consultado \d/,
+	]) {
+		await expect(page.getByText(credit).first()).toBeVisible();
+	}
+	await expect(
+		page.getByRole("link", { name: /licencia abierta de la Generalitat de Catalunya/ }).first(),
+	).toHaveAttribute(
+		"href",
+		"https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies/",
+	);
 	await expect(page.locator("#remove form")).toBeVisible();
 });
 

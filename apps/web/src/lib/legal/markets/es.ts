@@ -2,7 +2,7 @@ import { spain } from "@apercura/core/country";
 import { ES_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
 import type { MarketLegal, SourceItem } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
-import { spanishAttribution } from "~/lib/market";
+import { spanishAttribution, spanishSourceDate } from "~/lib/market";
 import { getImportStatus } from "~/server/queries/registry";
 import {
 	audienceSection,
@@ -41,6 +41,16 @@ const SANIDAD_LEGAL_NOTICE = "https://www.sanidad.gob.es/avisoLegal/home.htm";
 
 /** The IGN's licence of its data (CC BY 4.0, Orden FOM/2807/2015). */
 const IGN_LICENCE = "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf";
+
+/** The Generalitat de Catalunya's open licence of its data, under which its lists are reused. */
+const CATALAN_LICENCE =
+	"https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies/";
+
+/** CartoCiudad's terms: free use with the credit «CC BY 4.0 www.scne.es/productos.html#CartoCiudad». */
+const CARTOCIUDAD_TERMS = "https://www.cartociudad.es/web/portal/faq";
+
+/** The Catalan lists, under the Generalitat's open licence (the others are REGCESS's or CC BY). */
+const CATALAN_SOURCES: ReadonlySet<string> = new Set(["es-cat-farmacies", "es-cat-dentals"]);
 
 /** The legal notice's facts (no host: it appears among the privacy page's processors). */
 const NOTICE_FACTS_ES = [
@@ -90,12 +100,13 @@ export const spainLegal: MarketLegal = {
 					prose: "sources",
 					blocks: [
 						{
-							// REGCESS dated by the last Spanish import, as the Ministry of Health asks.
+							// REGCESS dated by the last Spanish import, as the Ministry of Health asks; each
+							// point list by the date of its data.
 							kind: "sourceList",
-							items: async (ctx) => {
-								const status = await ctx.status();
+							items: async () => {
+								const status = await getImportStatus("es");
 								return spain.registries.map((source): SourceItem => {
-									const text = spanishAttribution(source.id, status?.importedAt ?? null);
+									const text = spanishAttribution(source.id, spanishSourceDate(source.id, status));
 									return {
 										id: source.id,
 										name: source.name,
@@ -171,16 +182,20 @@ export const spainLegal: MarketLegal = {
 				statusSection(),
 				sourcesSection(
 					sourcesTable(async (ctx) => {
-						const status = await ctx.status();
+						const status = await getImportStatus("es");
 						return [
 							...spain.registries.map((source) => {
-								const text = spanishAttribution(source.id, status?.importedAt ?? null);
+								const text = spanishAttribution(source.id, spanishSourceDate(source.id, status));
 								return registryRow(
 									ctx,
 									source,
 									{
 										name:
-											source.id === "es-regcess" ? ctx.t("sources.reuse") : ctx.t("sources.ccBy"),
+											source.id === "es-regcess"
+												? ctx.t("sources.reuse")
+												: CATALAN_SOURCES.has(source.id)
+													? ctx.t("sources.catalanLicence")
+													: ctx.t("sources.ccBy"),
 										href: source.licenceUrl ?? LINKS.ccBy4,
 									},
 									text ? { text, lang: "es" } : null,
@@ -202,6 +217,18 @@ export const spainLegal: MarketLegal = {
 									inline: true,
 								},
 								{ kind: "external", href: IGN_LICENCE, label: "sources.ignLicence", inline: true },
+								{
+									kind: "external",
+									href: CATALAN_LICENCE,
+									label: "sources.catalanTerms",
+									inline: true,
+								},
+								{
+									kind: "external",
+									href: CARTOCIUDAD_TERMS,
+									label: "sources.cartociudadTerms",
+									inline: true,
+								},
 							],
 						},
 					],
