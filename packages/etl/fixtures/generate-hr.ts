@@ -73,7 +73,9 @@ export const HR_FIXTURE_SETTLEMENTS: [string, string, string, number, number, nu
 export const HR_FIXTURE_POSTCODES: [string, string, string, string, number, number][] = [
 	["43000", "Bjelovar", "01", "Bjelovar", 45.8986, 16.8423],
 	["43290", "Grubišno Polje", "01", "Grubišno Polje", 45.7, 17.1667],
-	["43293", "Veliki Zdenci", "01", "Grubišno Polje", 45.65, 17.1167],
+	// GeoNames gives a village the head office its own post office reports to (Josipdol 47300,
+	// Ogulin's, for 47303): the register's addresses give Veliki Zdenci its own, 43293 (#350).
+	["43290", "Veliki Zdenci", "01", "Grubišno Polje", 45.65, 17.1167],
 	["21000", "Split", "15", "Split", 43.5089, 16.4392],
 	["10000", "Zagreb", "21", "Zagreb", 45.8144, 15.978],
 	["10010", "Zagreb", "21", "Zagreb", 45.7833, 15.9667],
@@ -169,18 +171,29 @@ export const HR_FIXTURE_DISTRICTS: [string, [number, number, number, number]][] 
 ];
 
 /**
- * The register's invented addresses: settlement, street, house numbers, longitude, latitude.
- * Primjerna ulica crosses from Donji grad (1–10) into Trešnjevka – sjever (11–20); Uzorna cesta
- * and Ulica Ivana Uzorka lie in one district each; "Avenija Velika Gorica" is a Zagreb street
- * named after a town of Zagreb County, whose own street is Zagrebačka ulica.
+ * The register's invented addresses: settlement, street, house numbers, longitude, latitude,
+ * post office. Primjerna ulica crosses from Donji grad (1–10) into Trešnjevka – sjever (11–20);
+ * Uzorna cesta and Ulica Ivana Uzorka lie in one district each; "Avenija Velika Gorica" is a
+ * Zagreb street named after a town of Zagreb County, whose own street is Zagrebačka ulica.
+ * Veliki Zdenci's addresses are its own post office's, 43293, but one filed under Grubišno
+ * Polje's, 43290: too few to make it the village's (#350).
  */
-export const HR_FIXTURE_ADDRESSES: [string, string, number[], number, number][] = [
-	["Zagreb", "Primjerna ulica", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 15.975, 45.81],
-	["Zagreb", "Primjerna ulica", [11, 12, 13, 14, 15, 16, 17, 18, 19, 20], 15.94, 45.795],
-	["Zagreb", "Uzorna cesta", [1, 2, 3, 4, 5, 6], 15.95, 45.775],
-	["Zagreb", "Ulica Ivana Uzorka", [1, 2, 3, 4], 15.97, 45.815],
-	["Zagreb", "Avenija Velika Gorica", [1, 3, 5, 7], 15.93, 45.795],
-	["Velika Gorica", "Zagrebačka ulica", [1, 2, 3], 16.08333, 45.7],
+export const HR_FIXTURE_ADDRESSES: [string, string, number[], number, number, string][] = [
+	["Zagreb", "Primjerna ulica", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 15.975, 45.81, "10000"],
+	["Zagreb", "Primjerna ulica", [11, 12, 13, 14, 15, 16, 17, 18, 19, 20], 15.94, 45.795, "10110"],
+	["Zagreb", "Uzorna cesta", [1, 2, 3, 4, 5, 6], 15.95, 45.775, "10020"],
+	["Zagreb", "Ulica Ivana Uzorka", [1, 2, 3, 4], 15.97, 45.815, "10000"],
+	["Zagreb", "Avenija Velika Gorica", [1, 3, 5, 7], 15.93, 45.795, "10110"],
+	["Velika Gorica", "Zagrebačka ulica", [1, 2, 3], 16.08333, 45.7, "10410"],
+	[
+		"Veliki Zdenci",
+		"Ogledna ulica",
+		Array.from({ length: 24 }, (_, index) => index + 1),
+		17.11667,
+		45.65,
+		"43293",
+	],
+	["Veliki Zdenci", "Ogledna ulica", [25], 17.11667, 45.65, "43290"],
 ];
 
 /** Projected coordinates of a point: `toLonLat` inverted by Newton's method (fixtures only). */
@@ -285,9 +298,10 @@ const nameFeature = (feature: string, id: number, name: string, level = "4thOrde
 export function addressesArchive(): Buffer {
 	const streets = [...new Set(HR_FIXTURE_ADDRESSES.map(([, street]) => street))];
 	const settlements = [...new Set(HR_FIXTURE_ADDRESSES.map(([settlement]) => settlement))];
+	const offices = [...new Set(HR_FIXTURE_ADDRESSES.map((address) => address[5]))];
 	const members: string[] = [];
 	let id = 1;
-	for (const [settlement, street, numbers, longitude, latitude] of HR_FIXTURE_ADDRESSES) {
+	for (const [settlement, street, numbers, longitude, latitude, office] of HR_FIXTURE_ADDRESSES) {
 		const [easting, northing] = project(
 			laeaEuropeToLonLat,
 			longitude,
@@ -296,7 +310,7 @@ export function addressesArchive(): Buffer {
 		);
 		for (const number of numbers) {
 			members.push(
-				`<wfs:member><ad:Address gml:id="Address.${id++}"><ad:position><ad:GeographicPosition><ad:geometry><gml:Point srsName="http://www.opengis.net/def/crs/EPSG/0/3035"><gml:pos>${northing.toFixed(3)} ${easting.toFixed(3)}</gml:pos></gml:Point></ad:geometry></ad:GeographicPosition></ad:position><ad:locator><ad:AddressLocator><ad:designator><ad:LocatorDesignator><ad:designator>${number}</ad:designator></ad:LocatorDesignator></ad:designator></ad:AddressLocator></ad:locator><ad:component xlink:href="#ThoroughfareName.${streets.indexOf(street) + 1}"/><ad:component xlink:href="#AdminUnitName.${settlements.indexOf(settlement) + 1}"/><ad:component xlink:href="#AdminUnitName.999"/></ad:Address></wfs:member>`,
+				`<wfs:member><ad:Address gml:id="Address.${id++}"><ad:position><ad:GeographicPosition><ad:geometry><gml:Point srsName="http://www.opengis.net/def/crs/EPSG/0/3035"><gml:pos>${northing.toFixed(3)} ${easting.toFixed(3)}</gml:pos></gml:Point></ad:geometry></ad:GeographicPosition></ad:position><ad:locator><ad:AddressLocator><ad:designator><ad:LocatorDesignator><ad:designator>${number}</ad:designator></ad:LocatorDesignator></ad:designator></ad:AddressLocator></ad:locator><ad:component xlink:href="#ThoroughfareName.${streets.indexOf(street) + 1}"/><ad:component xlink:href="#PostalDescriptor.${offices.indexOf(office) + 1}"/><ad:component xlink:href="#AdminUnitName.${settlements.indexOf(settlement) + 1}"/><ad:component xlink:href="#AdminUnitName.999"/></ad:Address></wfs:member>`,
 			);
 		}
 	}
@@ -316,6 +330,17 @@ export function addressesArchive(): Buffer {
 						...settlements.map((name, index) => nameFeature("AdminUnitName", index + 1, name)),
 						nameFeature("AdminUnitName", 999, "Hrvatska", "1stOrder"),
 					].join(""),
+				),
+			},
+			{
+				name: "PostalDescriptor.gml",
+				data: file(
+					offices
+						.map(
+							(code, index) =>
+								`<wfs:member><ad:PostalDescriptor gml:id="PostalDescriptor.${index + 1}"><ad:postName><gn:GeographicalName><gn:spelling><gn:SpellingOfName><gn:text>Pošta ${code}</gn:text></gn:SpellingOfName></gn:spelling></gn:GeographicalName></ad:postName><ad:postCode>${code}</ad:postCode></ad:PostalDescriptor></wfs:member>`,
+						)
+						.join(""),
 				),
 			},
 			{ name: "Address.gml", data: file(members.join("")) },

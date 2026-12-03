@@ -21,10 +21,13 @@ const POLYCLINIC = "/hr/ustanova/poliklinika-primjer-hrs555100001";
 const NURSING = "/hr/ustanova/z-nj-uzorak-ana-hrn555200001";
 /** A primary-care laboratory in Split. */
 const LABORATORY = "/hr/ustanova/med-lab-uzorak-petra-hrl555300002";
-/** A private pharmacy in Split, named after its (made-up) pharmacist: a key derived from it. */
-const PHARMACY = "/hr/ustanova/ljekarna-petra-uzorak-mag-pharm-hrpd114d1f9f4";
-/** A pharmacy's depot in a village of Grubišno Polje. */
-const DEPOT = "/hr/ustanova/ljekarna-primjer-hrp90dcaedc83";
+/**
+ * A private pharmacy in Split, named after its (made-up) pharmacist without the degree the list
+ * adds (`, mag. pharm.`, #350): a key derived from the list's own words.
+ */
+const PHARMACY = "/hr/ustanova/ljekarna-petra-uzorak-hrpd114d1f9f4";
+/** A pharmacy's depot in a village of Grubišno Polje, named by its brand and street (#350). */
+const DEPOT = "/hr/ustanova/ljekarna-primjer-ogledna-ulica-hrp90dcaedc83";
 /** A hospital the directory places in "Grad Zagreb", placed in the district of its street. */
 const HOSPITAL = "/hr/ustanova/specijalna-bolnica-primjer-hrb013b064bef";
 
@@ -128,9 +131,15 @@ test("a village's surgery is written with its settlement, not its town or munici
 }) => {
 	await page.goto(VILLAGE);
 	await expect(page.getByText(/Veliki Zdenci$/).first()).toBeVisible();
-	// Its town line is the settlement with its postcode; the municipality only names the place link.
-	await expect(page.getByText(/^\d{5} Veliki Zdenci$/).first()).toBeVisible();
+	// Its town line is the settlement with its own post office, the register's, never the head
+	// office GeoNames gives the village (43290, Grubišno Polje's, #350); the municipality only
+	// names the place link.
+	await expect(page.getByText(/^43293 Veliki Zdenci$/).first()).toBeVisible();
+	await expect(page.getByText(/43290/)).toHaveCount(0);
 	await expect(page.getByText(/^\d{5} Grubišno Polje$/)).toHaveCount(0);
+	// The practice is named, not coded (`P.O.Uzorak dr.Ana - opća medicina`, #350).
+	await expect(page.getByText("Privatna ordinacija dr. Ana Uzorak").first()).toBeVisible();
+	await expect(page.getByText(/P\.O\./)).toHaveCount(0);
 });
 
 test("a wrong name part redirects to the canonical Croatian slug, a malformed key is a 404", async ({
@@ -249,12 +258,14 @@ test("a pharmacy's and a hospital's pages, read from HZZO's .xls files", async (
 		expect([old.status(), old.headers().location]).toEqual([308, path]);
 	}
 	expect((await page.goto(PHARMACY))?.status()).toBe(200);
-	expect(page.url()).toMatch(/\/hr\/ustanova\/ljekarna-petra-uzorak-mag-pharm-hrpd114d1f9f4$/);
+	expect(page.url()).toMatch(/\/hr\/ustanova\/ljekarna-petra-uzorak-hrpd114d1f9f4$/);
 	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
 		"href",
-		/\/hr\/ustanova\/ljekarna-petra-uzorak-mag-pharm-hrpd114d1f9f4$/,
+		/\/hr\/ustanova\/ljekarna-petra-uzorak-hrpd114d1f9f4$/,
 	);
+	// The list's name without the pharmacist's degree (`, mag. pharm.`, #350).
 	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Ljekarna Petra Uzorak/);
+	await expect(page.getByRole("heading", { level: 1 })).not.toHaveText(/pharm/);
 	await expect(page.getByText("Ljekarna", { exact: true }).first()).toBeVisible();
 	await expect(page.getByText(/Ogledna obala 7/).first()).toBeVisible();
 	await expect(page.getByText(/^21000 Split$/).first()).toBeVisible();
@@ -394,4 +405,37 @@ test("a Zagreb institution is in the district of its street, else in the city as
 	await page.goto("/hr/ljekarne/grad-zagreb");
 	await expect(page.getByText("Ljekarna Ogledna").first()).toBeVisible();
 	await expect(page.getByText(/Gornji grad - Medveščak/)).toHaveCount(0);
+	// A chain's pharmacies read apart, by their street, and by its number on a shared street (#350).
+	await expect(page.getByText("Ljekarna Ogledna, Primjerna ulica 3").first()).toBeVisible();
+	await expect(page.getByText("Ljekarna Ogledna, Primjerna ulica 14").first()).toBeVisible();
+	await expect(page.getByText("Ljekarna Ogledna, Nepoznata ulica").first()).toBeVisible();
+});
+
+test("“Tko?” suggests an institution among the establishments, never as a person (#350)", async ({
+	page,
+}) => {
+	const response = await page.request.get(
+		`/api/trpc/search.who?input=${encodeURIComponent(
+			JSON.stringify({ json: { q: "Specijalna bolnica Primjer", locale: "hr-HR" } }),
+		)}`,
+	);
+	expect(response.ok()).toBe(true);
+	const { result } = (await response.json()) as {
+		result: {
+			data: {
+				json: {
+					establishments: { slug: string; name: string; page: string }[];
+					practitioners: { firstName: string }[];
+				};
+			};
+		};
+	};
+	expect(result.data.json.establishments).toContainEqual(
+		expect.objectContaining({
+			slug: "specijalna-bolnica-primjer-hrb013b064bef",
+			name: "Specijalna bolnica Primjer",
+			page: "practitioner",
+		}),
+	);
+	expect(result.data.json.practitioners.filter((person) => !person.firstName)).toEqual([]);
 });

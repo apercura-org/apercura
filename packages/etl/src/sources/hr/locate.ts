@@ -11,6 +11,7 @@
  * district cannot be told, in the City of Zagreb as a whole, never in a district picked by
  * default. Pure functions, no I/O.
  */
+import type { HrLabelContext } from "./labels";
 import { caseLabel, foldLabel, foldWord, houseNumber } from "./names";
 import type { HrLocator, HrLocatorCommune, HrLocatorSettlement } from "./places";
 import { HrStreetIndex, splitStreetLine, ZAGREB_COUNTY } from "./streets";
@@ -104,6 +105,8 @@ export class HrLocatorIndex {
 	readonly proper = new Map<string, string | null>();
 	/** Zagreb's streets and districts, when the places were read with them. */
 	private readonly streets: HrStreetIndex | null;
+	/** The places abbreviations were expanded to (`expandPlace`), by abbreviation. */
+	private readonly expanded = new Map<string, string | null>();
 
 	constructor(readonly locator: HrLocator) {
 		this.streets = locator.streets ? new HrStreetIndex(locator.streets) : null;
@@ -364,6 +367,43 @@ export class HrLocatorIndex {
 	/** A text in capitals written with the places' proper names (`caseLabel`). */
 	caseText(value: string | null): string | null {
 		return value ? caseLabel(value, this.proper) : null;
+	}
+
+	/**
+	 * A place a list abbreviates (`D.Miholjac`, `Sl.Brod`, `sv. Nedelja`), as the places write it
+	 * (`Donji Miholjac`): the one name of a settlement or commune whose first word starts with the
+	 * abbreviation and whose other words are the rest; null when no name, or several, fit.
+	 */
+	expandPlace(abbreviated: string): string | null {
+		const match = /^(\p{L}{1,4})\.\s?(\p{L}.*)$/u.exec(abbreviated.trim());
+		if (!match?.[1] || !match[2]) return null;
+		const key = `${foldWord(match[1])}|${foldLabel(match[2])}`;
+		const known = this.expanded.get(key);
+		if (known !== undefined) return known;
+		const head = foldWord(match[1]);
+		const rest = foldLabel(match[2]);
+		const fits = (items: Iterable<{ name: string }[]>) => {
+			const found = new Set<string>();
+			for (const { name } of [...items].flat()) {
+				const [first = "", ...others] = foldLabel(name).split(" ");
+				if (others.join(" ") === rest && first.length > head.length && first.startsWith(head)) {
+					found.add(name);
+				}
+			}
+			return found;
+		};
+		// A town or municipality first (`V.Gorica`: Velika Gorica, not the village of Vrhovačka
+		// Gorica), else any settlement.
+		const communes = fits(this.communesByName.values());
+		const found = communes.size > 0 ? communes : fits(this.settlementsByName.values());
+		const full = found.size === 1 ? ([...found][0] ?? null) : null;
+		this.expanded.set(key, full);
+		return full;
+	}
+
+	/** What the institutions' and practices' names are written with (`./labels.ts`). */
+	get labels(): HrLabelContext {
+		return { proper: this.proper, expandPlace: (text) => this.expandPlace(text) };
 	}
 
 	/**

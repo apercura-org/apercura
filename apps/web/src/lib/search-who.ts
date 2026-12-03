@@ -1,6 +1,7 @@
 import { type MarketCountry, marketOf, marketSegment } from "~/i18n/locales";
 import type { Href } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
+import type { EstablishmentSuggestion, PractitionerSuggestion } from "~/server/queries/search";
 import type { SearchTerm } from "./listing-index";
 
 /*
@@ -61,5 +62,46 @@ export function listingSuggestionHref(input: {
 			...(where && input.placeId ? { lieu: String(input.placeId) } : {}),
 			pays: marketSegment(input.market),
 		},
+	};
+}
+
+/** How many establishments "Qui ?" suggests, the institutions' own pages included. */
+const ESTABLISHMENTS_SUGGESTED = 6;
+
+/** An establishment "Qui ?" suggests, and the route of its page. */
+export type WhoEstablishment = EstablishmentSuggestion & {
+	/**
+	 * `establishment`: a place of care's page (`/etablissement/…`); `practitioner`: an
+	 * institution's own page in the directory, under its name alone (a Croatian pharmacy or
+	 * hospital, `/hr/ustanova/…`), which the practitioner route serves (#350).
+	 */
+	page: "establishment" | "practitioner";
+};
+
+/**
+ * The establishments and the practitioners "Qui ?" suggests: a page under a name alone, with no
+ * first name, is an institution's (a Croatian pharmacy or hospital, a Swiss clinic, a French
+ * establishment of FINESS+), suggested among the establishments, never as a person with an
+ * empty first name (#350); one the places of care already suggest (#323) is suggested once.
+ */
+export function splitWhoSuggestions(
+	establishments: readonly EstablishmentSuggestion[],
+	named: readonly PractitionerSuggestion[],
+): { establishments: WhoEstablishment[]; practitioners: PractitionerSuggestion[] } {
+	const slugs = new Set(establishments.map((place) => place.slug));
+	const institutions = named.filter((person) => !person.firstName && !slugs.has(person.slug));
+	return {
+		establishments: [
+			...establishments.map((place) => ({ ...place, page: "establishment" as const })),
+			...institutions.map((person) => ({
+				slug: person.slug,
+				name: person.lastName,
+				kind: person.practiceKind ?? "office",
+				listingSlug: person.listingSlug,
+				placeName: person.placeName,
+				page: "practitioner" as const,
+			})),
+		].slice(0, ESTABLISHMENTS_SUGGESTED),
+		practitioners: named.filter((person) => person.firstName && !slugs.has(person.slug)),
 	};
 }

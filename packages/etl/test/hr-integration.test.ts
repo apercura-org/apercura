@@ -55,8 +55,18 @@ const offline = (dir: string, flags: Record<string, string | true>) =>
 	]);
 
 const env = () => ({ DATABASE_URL_ETL: url });
+/**
+ * As production runs it: under the import's restricted role (`apercura_etl`, migration 0004), set
+ * for the session by the `role` startup parameter, which postgres.js takes from the URL (#343):
+ * a write the role may not make (a page's slug) fails here as it would there (#350).
+ */
+const importRoleEnv = () => {
+	const roleUrl = new URL(url ?? "");
+	roleUrl.searchParams.set("role", "apercura_etl");
+	return { DATABASE_URL_ETL: roleUrl.toString() };
+};
 const runCroatia = (dir: string, flags: Record<string, string | true> = {}) =>
-	runHr(buildHrOptions(offline(dir, flags), env()), () => {});
+	runHr(buildHrOptions(offline(dir, flags), importRoleEnv()), () => {});
 const runFrance = (dir: string, flags: Record<string, string | true> = {}) =>
 	runFr(buildFrOptions(offline(dir, flags), env()), () => {});
 
@@ -230,15 +240,19 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 		expect(villager?.activities.map((a) => [a.sectorCode, a.source])).toEqual([
 			["opca", "hr-hzzo-opca"],
 		]);
-		// A village of Grubišno Polje: the address says the village, the place is the town.
+		// A village of Grubišno Polje: the address says the village, the place is the town. Its
+		// post office is its own, as the register's addresses give it, never the head office
+		// GeoNames' postal file gives it (43290, Grubišno Polje's), #350.
 		expect(villager?.activities[0]?.site).toMatchObject({
+			name: "Privatna ordinacija dr. Ana Uzorak",
 			addressLine: null,
 			postcode: "43293",
 			locality: "Veliki Zdenci",
 			placeName: "Grubišno Polje",
 		});
 		expect((await page("5550001"))?.activities[0]?.site).toMatchObject({
-			name: "O.DZ Primjer lok.Bjelovar-om.",
+			// `O.DZ Primjer lok.Bjelovar-om.`, written as the health centre and its location.
+			name: "Dom zdravlja Primjer, Bjelovar",
 			addressLine: "Primjerna ulica 8",
 			postcode: "43000",
 			locality: "Bjelovar",
@@ -324,10 +338,10 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 	it("reads the pharmacies and hospitals of HZZO's .xls files, each a page at its address", async () => {
 		const [pharmacy] = await sql<{ slug: string; listing_slug: string; profession_code: string }[]>`
 			SELECT slug, listing_slug, profession_code FROM directory.practitioners
-			WHERE country = 'HR' AND id_scheme = 'HR-HZZO-LJEK' AND last_name = 'Ljekarna Petra Uzorak, mag. pharm.'
+			WHERE country = 'HR' AND id_scheme = 'HR-HZZO-LJEK' AND last_name = 'Ljekarna Petra Uzorak'
 		`;
 		expect(pharmacy).toMatchObject({ listing_slug: "ljekarne", profession_code: "HR_PHARMACY" });
-		expect(pharmacy?.slug).toMatch(/^ljekarna-petra-uzorak-mag-pharm-hrp[0-9a-f]{10}$/);
+		expect(pharmacy?.slug).toMatch(/^ljekarna-petra-uzorak-hrp[0-9a-f]{10}$/);
 		const [hospital] = await sql<{ national_id: string; listing_slug: string }[]>`
 			SELECT national_id, listing_slug FROM directory.practitioners
 			WHERE country = 'HR' AND id_scheme = 'HR-HZZO-BOL' AND last_name = 'Specijalna bolnica Primjer'
@@ -341,12 +355,44 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 			locality: "Zagreb",
 			placeName: "Novi Zagreb - zapad",
 		});
-		// An institution's seat beside its pharmacy is no page of its own.
-		expect(
-			await count(
-				"directory.practitioners WHERE country = 'HR' AND id_scheme = 'HR-HZZO-LJEK' AND last_name = 'Ljekarna Primjer'",
-			),
-		).toBe(3);
+		// An institution's seat beside its pharmacy is no page of its own; each of its pharmacies
+		// and its depot is named by its street, its health centre in full (#350).
+		const names = await sql<{ last_name: string }[]>`
+			SELECT last_name FROM directory.practitioners
+			WHERE country = 'HR' AND id_scheme = 'HR-HZZO-LJEK'
+				AND (last_name LIKE 'Ljekarna Primjer%' OR last_name LIKE 'Ljekarna Ogledna%'
+					OR last_name LIKE '%Primjer' AND last_name NOT LIKE 'Ljekarna%')
+			ORDER BY last_name
+		`;
+		expect(names.map((row) => row.last_name)).toEqual([
+			"Dom zdravlja Primjer",
+			"Ljekarna Ogledna, Avenija Velika Gorica",
+			"Ljekarna Ogledna, Nepoznata ulica",
+			"Ljekarna Ogledna, Primjerna ulica 14",
+			"Ljekarna Ogledna, Primjerna ulica 3",
+			"Ljekarna Primjer, Ogledna ulica",
+			"Ljekarna Primjer, Primjerna ulica",
+			"Ljekarna Primjer, Uzorna ulica",
+		]);
+	});
+
+	it("renames a page without moving it, under the import's role (#350)", async () => {
+		// A page made before #350, named and slugged as the list wrote it: the rename keeps its slug,
+		// which the import's role may not write.
+		const [before] = await sql<{ id: number; slug: string }[]>`
+			UPDATE directory.practitioners
+			SET last_name = 'Ljekarna Petra Uzorak, mag. pharm.',
+				slug = replace(slug, 'ljekarna-petra-uzorak-', 'ljekarna-petra-uzorak-mag-pharm-'),
+				source_hash = NULL
+			WHERE country = 'HR' AND id_scheme = 'HR-HZZO-LJEK' AND last_name = 'Ljekarna Petra Uzorak'
+			RETURNING id, slug
+		`;
+		expect(before?.slug).toMatch(/^ljekarna-petra-uzorak-mag-pharm-hrp[0-9a-f]{10}$/);
+		expect((await runCroatia(base, { force: true })).status).toBe("succeeded");
+		const [after] = await sql<{ slug: string; last_name: string }[]>`
+			SELECT slug, last_name FROM directory.practitioners WHERE id = ${before?.id ?? 0}
+		`;
+		expect(after).toEqual({ slug: before?.slug, last_name: "Ljekarna Petra Uzorak" });
 	});
 
 	it("places Zagreb's pharmacies in the district of their street, else in the city", async () => {
@@ -358,7 +404,7 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 			JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
 			JOIN directory.sites s ON s.id = a.site_id
 			JOIN directory.places pl ON pl.id = s.place_id
-			WHERE p.country = 'HR' AND p.last_name = 'Ljekarna Ogledna'
+			WHERE p.country = 'HR' AND p.last_name LIKE 'Ljekarna Ogledna, %'
 			ORDER BY s.address_line
 		`;
 		expect(sites).toEqual([
@@ -379,7 +425,7 @@ describe.skipIf(!url)("etl:hr on synthetic fixtures, next to France", () => {
 		expect(listed?.practitioner_count).toBe(5);
 		expect(
 			await count(
-				"directory.practitioners WHERE country = 'HR' AND last_name = 'Ljekarna Ogledna' AND indexable",
+				"directory.practitioners WHERE country = 'HR' AND last_name LIKE 'Ljekarna Ogledna, %' AND indexable",
 			),
 		).toBe(4);
 	});

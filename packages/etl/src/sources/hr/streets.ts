@@ -122,25 +122,43 @@ const decodeXml = (text: string) =>
 		.replace(/&gt;/g, ">")
 		.replace(/&amp;/g, "&");
 
+/**
+ * The post office of each `gml:id` of the register's `PostalDescriptor.gml` (`47303`, Josipdol's).
+ */
+export function postOfficesOf(gml: string): Map<string, string> {
+	const codes = new Map<string, string>();
+	for (const member of gml.split("</wfs:member>")) {
+		const id = /<ad:PostalDescriptor gml:id="PostalDescriptor\.(\d+)"/.exec(member)?.[1];
+		const code = /<ad:postCode>\s*(\d{5})\s*<\/ad:postCode>/.exec(member)?.[1];
+		if (id && code) codes.set(id, code);
+	}
+	return codes;
+}
+
 /** One address of the register, as read. */
 export type HrRegisterAddress = {
 	street: string | null;
 	settlement: string | null;
+	/** The settlement's `gml:id` (two settlements may share a name), or null. */
+	settlementId: string | null;
 	/** The house number's digits (`12` of `12A`), or null. */
 	number: number | null;
+	/** The address's post office (`47303`), or null. */
+	postcode: string | null;
 	point: Point;
 };
 
 /**
  * Reads the addresses of the register's `Address.gml` as a stream (2.6 GB inflated, never held
- * whole): each one's street and settlement by name (`streets`, `settlements`, by `gml:id`), house
- * number and point. Calls `keep` with each.
+ * whole): each one's street and settlement by name (`streets`, `settlements`, by `gml:id`), post
+ * office (`postOffices`, by `gml:id`), house number and point. Calls `keep` with each.
  */
 export async function readRegisterAddresses(
 	stream: Readable,
 	streets: ReadonlyMap<string, string>,
 	settlements: ReadonlyMap<string, string>,
 	keep: (address: HrRegisterAddress) => void,
+	postOffices: ReadonlyMap<string, string> = new Map(),
 ): Promise<number> {
 	const decoder = new TextDecoder("utf-8");
 	let buffer = "";
@@ -154,15 +172,22 @@ export async function readRegisterAddresses(
 		const digits = /^\d+/.exec(designator.trim())?.[0];
 		const street = /xlink:href="#ThoroughfareName\.(\d+)"/.exec(member)?.[1];
 		let settlement: string | null = null;
+		let settlementId: string | null = null;
 		for (const match of member.matchAll(/xlink:href="#AdminUnitName\.(\d+)"/g)) {
 			settlement = settlements.get(match[1] ?? "") ?? null;
-			if (settlement) break;
+			if (settlement) {
+				settlementId = match[1] ?? null;
+				break;
+			}
 		}
+		const post = /xlink:href="#PostalDescriptor\.(\d+)"/.exec(member)?.[1];
 		count++;
 		keep({
 			street: street ? (streets.get(street) ?? null) : null,
 			settlement,
+			settlementId,
 			number: digits ? Number(digits) : null,
+			postcode: post ? (postOffices.get(post) ?? null) : null,
 			point,
 		});
 	};
@@ -204,20 +229,43 @@ const inBox = (box: readonly number[], point: Point) =>
 	point.latitude <= (box[3] ?? 0);
 
 /**
+ * A settlement of the register (naselje), with the post offices of its addresses: what gives each
+ * settlement of the places its own post office (`./places.ts`, #350), where GeoNames' postal file
+ * gives the head office a village's sub-office reports to (`47300` Ogulin for Josipdol, `47303`).
+ */
+export type HrRegisterSettlement = {
+	name: string;
+	/** The mean point of its addresses. */
+	longitude: number;
+	latitude: number;
+	/** Its addresses with a post office, and how many are each post office's. */
+	addresses: number;
+	postcodes: Record<string, number>;
+};
+
+/** What the register's archive gives the places: Zagreb's streets, and every settlement's post offices. */
+export type HrRegister = { streets: HrStreets; settlements: HrRegisterSettlement[] };
+
+/**
  * Zagreb's streets and districts, and the streets around Zagreb, from the register's archive and
- * the city's districts (`readZagrebDistricts`). `around` bounds the settlements whose streets are
- * kept (Zagreb County's, from the places). Throws when the archive lacks one of its files or
- * places no address in Zagreb.
+ * the city's districts (`readZagrebDistricts`), and the post offices of every settlement's
+ * addresses. `around` bounds the settlements whose streets are kept (Zagreb County's, from the
+ * places). Throws when the archive lacks one of its files or places no address in Zagreb; an
+ * archive without its post offices (`PostalDescriptor.gml`) gives no settlement a post office.
  */
 export async function buildHrStreets(
 	addressesArchive: Buffer,
 	districts: readonly District[],
 	around: readonly [number, number, number, number],
-): Promise<HrStreets> {
+): Promise<HrRegister> {
 	const [streetsFile] = readZipEntries(addressesArchive, (name) => name === "ThoroughfareName.gml");
 	const [settlementsFile] = readZipEntries(
 		addressesArchive,
 		(name) => name === "AdminUnitName.gml",
+	);
+	const [postOfficesFile] = readZipEntries(
+		addressesArchive,
+		(name) => name === "PostalDescriptor.gml",
 	);
 	const stream = zipEntryStream(addressesArchive, "Address.gml", 2 ** 32 - 1);
 	if (!streetsFile || !settlementsFile || !stream) {
@@ -227,6 +275,9 @@ export async function buildHrStreets(
 	}
 	const streetNames = namesOf(streetsFile.data.toString("utf8"), "ThoroughfareName");
 	const settlementNames = namesOf(settlementsFile.data.toString("utf8"), "AdminUnitName");
+	const postOffices = postOfficesOf(postOfficesFile?.data.toString("utf8") ?? "");
+	type Tally = { name: string; lon: number; lat: number; n: number; codes: Map<string, number> };
+	const tallies = new Map<string, Tally>();
 	const city = districts.reduce<[number, number, number, number]>(
 		(box, district) => [
 			Math.min(box[0], district.box[0]),
@@ -242,7 +293,21 @@ export async function buildHrStreets(
 	type Street = { numbers: Map<number, Set<number>>; all: Set<number> };
 	const zagrebStreets = new Map<string, Map<string, Street>>();
 	const aroundStreets = new Map<string, Set<string>>();
-	await readRegisterAddresses(stream, streetNames, settlementNames, (address) => {
+	const keep = (address: HrRegisterAddress) => {
+		if (address.settlementId && address.settlement && address.postcode) {
+			const tally = tallies.get(address.settlementId) ?? {
+				name: address.settlement,
+				lon: 0,
+				lat: 0,
+				n: 0,
+				codes: new Map<string, number>(),
+			};
+			tally.lon += address.point.longitude;
+			tally.lat += address.point.latitude;
+			tally.n++;
+			tally.codes.set(address.postcode, (tally.codes.get(address.postcode) ?? 0) + 1);
+			tallies.set(address.settlementId, tally);
+		}
 		if (!address.street) return;
 		const district = inBox(city, address.point)
 			? districts.findIndex((candidate) =>
@@ -269,7 +334,8 @@ export async function buildHrStreets(
 			set.add(address.street);
 			aroundStreets.set(key, set);
 		}
-	});
+	};
+	await readRegisterAddresses(stream, streetNames, settlementNames, keep, postOffices);
 	if (zagrebStreets.size === 0) throw new Error("DGU addresses: no address in Zagreb's districts");
 	const zagreb: HrStreets["zagreb"] = {};
 	for (const settlement of [...zagrebStreets.keys()].sort()) {
@@ -296,7 +362,14 @@ export async function buildHrStreets(
 	for (const key of [...aroundStreets.keys()].sort()) {
 		aroundOut[key] = [...(aroundStreets.get(key) ?? [])].sort();
 	}
-	return { districts: codes, zagreb, around: aroundOut };
+	const settlements: HrRegisterSettlement[] = [...tallies.values()].map((tally) => ({
+		name: tally.name,
+		longitude: tally.lon / tally.n,
+		latitude: tally.lat / tally.n,
+		addresses: tally.n,
+		postcodes: Object.fromEntries([...tally.codes].sort(([a], [b]) => a.localeCompare(b))),
+	}));
+	return { streets: { districts: codes, zagreb, around: aroundOut }, settlements };
 }
 
 /** Words a street's name carries or drops at will (`Kišpatićeva` for `Kišpatićeva ulica`). */

@@ -31,10 +31,11 @@ const locatorWithStreets = async () => {
 		geonames: geonamesExtract(),
 		postcodes: postcodesFile(),
 	});
-	locator.streets = await buildHrLocatorStreets(locator, {
+	const register = await buildHrLocatorStreets(locator, {
 		addresses: addressesArchive(),
 		districts: districtsArchive(),
 	});
+	locator.streets = register.streets;
 	return locator;
 };
 
