@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { searchField } from "./search-field";
 
 const PAGES = [
 	"/",
@@ -24,8 +25,8 @@ test.describe("without JavaScript", () => {
 
 	test("the home search submits Qui and Où to /fr/recherche", async ({ page }) => {
 		await page.goto("/fr");
-		await page.getByLabel("Qui ?").fill("Exemple");
-		await page.getByLabel("Où ?").fill("Lyon");
+		await searchField(page, "quoi").fill("Exemple");
+		await searchField(page, "ou").fill("Lyon");
 		await page.getByRole("button", { name: "Chercher" }).click();
 		await expect(page).toHaveURL(/\/fr\/recherche\?quoi=Exemple&ou=Lyon&pays=fr$/);
 	});
@@ -33,7 +34,7 @@ test.describe("without JavaScript", () => {
 
 test("the English home page searches under /fr-en", async ({ page }) => {
 	await page.goto("/fr-en");
-	await page.getByLabel("Who?").fill("Exemple");
+	await searchField(page, "quoi").fill("Exemple");
 	// The open suggestion slip hides the rest of the page from assistive tech (React Aria).
 	await page.getByRole("button", { name: "Search", includeHidden: true }).click();
 	await expect(page).toHaveURL(/\/fr-en\/search\?quoi=Exemple&ou=&pays=fr$/);

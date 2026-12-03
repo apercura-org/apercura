@@ -381,7 +381,7 @@ test.describe("the specialty hub (#211)", () => {
 		await expect(form.locator('input[type="hidden"][name="quoi"]')).toHaveValue(
 			"Médecin généraliste",
 		);
-		await form.getByLabel("Où ?").fill("Paris");
+		await form.locator('input[name="ou"]').fill("Paris");
 		await form.getByRole("button", { name: "Chercher" }).click();
 		await expect(page).toHaveURL(/\/fr\/medecin-generaliste\/75-paris$/);
 	});

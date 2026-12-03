@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { searchField } from "./search-field";
 
 /*
  * The audience measurement (#268) is off unless UMAMI_URL and UMAMI_WEBSITE_ID are set at build
@@ -39,8 +40,8 @@ test("browsing and searching sends no beacon, reaches no third party and sets no
 	page.on("request", (request) => requests.push(request.url()));
 
 	await page.goto("/fr");
-	await page.getByLabel("Qui ?").fill("Essai");
-	await page.getByLabel("Où ?").fill("75015");
+	await searchField(page, "quoi").fill("Essai");
+	await searchField(page, "ou").fill("75015");
 	await page.getByRole("button", { name: "Chercher" }).click();
 	await expect(page).toHaveURL(/\/recherche\?quoi=Essai&ou=75015/);
 	await page.waitForLoadState("networkidle");
