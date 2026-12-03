@@ -181,6 +181,12 @@ export function exclusionOf(candidate: Candidate): string | null {
 /** Norwegian company forms dropped at the end of a name. */
 const TRAILING_FORM = /[\s,]+(?:AS|ASA|DA|ANS|NUF|SA|STI|BA|KF|IKS|FKF)\.?$/u;
 
+/**
+ * A limited company's form inside a name, between the company's name and its establishment's
+ * (`VOLVAT MEDISINSKE SENTER AS STORO`): `AS` or `ASA` in capitals, as a word, never the last.
+ */
+const INNER_FORM = /[\s,]+(?:AS|ASA)\.?(?=\s+\S)/gu;
+
 /** Abbreviations kept in capitals when a name is re-cased. */
 const KEPT_CAPITALS = new Set([
 	"AS",
@@ -228,10 +234,15 @@ function recaseWord(word: string, first: boolean): string {
 /**
  * The name a page prints: the trailing company form dropped (`EKSEMPEL LEGESENTER AS` →
  * `Eksempel Legesenter`), a name in capitals re-cased word by word, connectives in lower case
- * and abbreviations kept (`HELSE BERGEN HF AVD VOSS` → `Helse Bergen HF avd. Voss`).
+ * and abbreviations kept (`HELSE BERGEN HF AVD VOSS` → `Helse Bergen HF avd. Voss`). A
+ * company's establishment named after the company and its location drops the form inside the
+ * name too (`VOLVAT MEDISINSKE SENTER AS STORO` → `Volvat Medisinske Senter Storo`, `… AS AVD
+ * MOSS` → `… avd. Moss`, #357); with `inner: false`, only the trailing one goes (the key by which
+ * two establishments are told the same place, as before).
  */
-export function displayName(raw: string): string {
-	const name = clean(raw).replace(TRAILING_FORM, "").trim() || clean(raw);
+export function displayName(raw: string, inner = true): string {
+	const trimmed = clean(raw).replace(TRAILING_FORM, "").trim();
+	const name = (inner ? trimmed.replace(INNER_FORM, "").trim() : trimmed) || clean(raw);
 	if (!allCapitals(name)) return name;
 	return name
 		.split(" ")

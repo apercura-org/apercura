@@ -48,8 +48,18 @@ const offline = (dir: string, flags: Record<string, string | true>) =>
 	]);
 
 const env = () => ({ DATABASE_URL_ETL: url });
+/**
+ * As production runs it: under the import's restricted role (`apercura_etl`, migration 0004), set
+ * for the session by the `role` startup parameter, which postgres.js takes from the URL (#343):
+ * a write the role may not make (a page's slug) fails here as it would there (#357).
+ */
+const importRoleEnv = () => {
+	const roleUrl = new URL(url ?? "");
+	roleUrl.searchParams.set("role", "apercura_etl");
+	return { DATABASE_URL_ETL: roleUrl.toString() };
+};
 const runNorway = (dir: string, flags: Record<string, string | true> = {}) =>
-	runNo(buildNoOptions(offline(dir, flags), env()), () => {});
+	runNo(buildNoOptions(offline(dir, flags), importRoleEnv()), () => {});
 const runFrance = (dir: string, flags: Record<string, string | true> = {}) =>
 	runFr(buildFrOptions(offline(dir, flags), env()), () => {});
 
@@ -317,6 +327,27 @@ describe.skipIf(!url)("etl:no on synthetic fixtures, next to France", () => {
 		`;
 		expect(oslo?.site.placeName).toBe("Oslo");
 		expect(oslo && "locality" in oslo.site).toBe(false);
+	});
+
+	it("drops a company form inside a name and keeps a renamed page's slug (#357)", async () => {
+		// `EKSEMPEL DENTAL AS AVD 171 JESSHEIM`: the chain's form goes, inside the name too.
+		const chain = await establishment(NO_KEYS.dentalChain);
+		expect(chain?.last_name).toBe("Eksempel Dental avd. 171 Jessheim");
+		// A page imported under its former name is renamed, and keeps its slug: the import's role
+		// may not write one, and the URL still resolves.
+		const former = `eksempel-dental-as-avd-171-jessheim-${NO_KEYS.dentalChain}`;
+		await sql`
+			UPDATE directory.practitioners
+			SET last_name = 'Eksempel Dental AS avd. 171 Jessheim', slug = ${former},
+				last_name_source = 'EKSEMPEL DENTAL AS AVD 171 JESSHEIM', source_hash = 'stale'
+			WHERE country = 'NO' AND national_id = ${NO_KEYS.dentalChain}
+		`;
+		const outcome = await runNorway(base, { force: true });
+		expect(outcome.status).toBe("succeeded");
+		expect(await establishment(NO_KEYS.dentalChain)).toMatchObject({
+			last_name: "Eksempel Dental avd. 171 Jessheim",
+			slug: former,
+		});
 	});
 
 	it("skips unchanged files, and a forced rerun changes nothing", async () => {

@@ -50,6 +50,16 @@ describe("the Norwegian taxonomy", () => {
 		}
 	});
 
+	it("files a medical centre under the hospital code as a specialist practice, never a hospital (#357)", () => {
+		expect(noKindOf("86.101", "VOLVAT MEDISINSKE SENTER AS STORO")).toBe(NO_SPECIALIST);
+		expect(noKindOf("86.101", "VOLVAT MEDISINSKE SENTER AS OSLO - MAJORSTUEN")).toBe(NO_SPECIALIST);
+		// A private hospital that names a medical centre, and a district medical centre, stay.
+		expect(noKindOf("86.101", "PRIVATHOSPITALET FANA MEDISINSKE SENTER AS")).toBe(NO_HOSPITAL);
+		expect(noKindOf("86.101", "STJØRDAL DISTRIKTSMEDISINSK SENTER")).toBe(NO_HOSPITAL);
+		// Under the GP code, a medical centre stays a GP practice.
+		expect(noKindOf("86.210", "VOLVAT MEDISINSKE SENTER AS MOSS")).toBe(NO_GP);
+	});
+
 	it("files a legevakt as one whoever runs it, misspelt or named the emergency clinic (#281)", () => {
 		// Real names of the register: a health trust's legevakt under the hospital code, a
 		// municipality's under the GP code, misspelt or named `Akutten`.

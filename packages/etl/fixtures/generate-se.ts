@@ -183,7 +183,8 @@ function apotekRows(): string[][] {
 		row(
 			["Stockholm", "Stockholm"],
 			"Exempelapoteket Centrum",
-			"Exempelgatan 1",
+			// The P.O. box the list writes into some visiting addresses, left out (#357).
+			"Exempelgatan 1 (Box 1234)",
 			"111 22",
 			"Stockholm",
 			APOTEK_CASES.stockholm,

@@ -193,7 +193,7 @@ export async function parseBrreg(
 			row.kind,
 			row.municipality,
 			streetKey(street ?? ""),
-			displayName(row.rawName).toLowerCase(),
+			displayName(row.rawName, false).toLowerCase(),
 		].join("|");
 		if (seen.has(key)) {
 			skip(result, "same-place");

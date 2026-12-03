@@ -79,10 +79,27 @@ const PSYCHIATRIC_NAME =
 const CHILDRENS_NAME =
 	/kinderklinik|kinderkrankenhaus|kinderhospital|kinderspital|klinik für kinder|kinder- und jugendmedizin|kinderzentrum|perinatalzentrum|neonatolog/i;
 
+/** Neurology (`28xx`): a psychiatric hospital's second department as often as not. */
+const NEUROLOGY_DEPARTMENT = /^28\d{2}$/;
+
+/**
+ * The departments of a hospital for adults: internal medicine (`01xx`–`09xx`), general surgery
+ * (`15xx`), gynaecology and obstetrics (`24xx`, `25xx`), general psychiatry (`29xx`). A children's
+ * hospital has none.
+ */
+const ADULT_DEPARTMENT = /^(?:0[1-9]|15|24|25|29)\d{2}$/;
+
+/** A hospital's or a site's name that says it is a children's hospital, not a ward of one. */
+const CHILDRENS_HOSPITAL_NAME =
+	/kinderklinik|kinderkrankenhaus|kinderhospital|kinderspital|klinik für kinder/i;
+
 /**
  * The kind of a hospital site: psychiatric when every department is psychiatric or
- * psychosomatic, a children's hospital when every one is a children's department, else a
- * hospital; a site without departments is told by its names (the hospital's and the site's).
+ * psychosomatic, or neurology beside them (a psychiatric specialist hospital with its neurology:
+ * `Asklepios Fachklinikum Teupitz`, 2800 and 2900, #357); a children's hospital when every one is
+ * a children's department, or when its name says so, one of them is and none is an adult's (the
+ * surgical, ENT and child psychiatry departments of `AKK Altonaer Kinderkrankenhaus`, #357); else
+ * a hospital. A site without departments is told by its names (the hospital's and the site's).
  */
 export function deHospitalKind(departments: readonly string[], names: string): string {
 	if (departments.length > 0) {
@@ -90,6 +107,21 @@ export function deHospitalKind(departments: readonly string[], names: string): s
 			return DE_PSYCHIATRIC_HOSPITAL;
 		}
 		if (departments.every((code) => CHILDRENS_DEPARTMENT.test(code))) return DE_CHILDRENS_HOSPITAL;
+		if (
+			departments.some((code) => PSYCHIATRIC_DEPARTMENT.test(code)) &&
+			departments.every(
+				(code) => PSYCHIATRIC_DEPARTMENT.test(code) || NEUROLOGY_DEPARTMENT.test(code),
+			)
+		) {
+			return DE_PSYCHIATRIC_HOSPITAL;
+		}
+		if (
+			CHILDRENS_HOSPITAL_NAME.test(names) &&
+			departments.some((code) => CHILDRENS_DEPARTMENT.test(code)) &&
+			!departments.some((code) => ADULT_DEPARTMENT.test(code))
+		) {
+			return DE_CHILDRENS_HOSPITAL;
+		}
 		return DE_HOSPITAL;
 	}
 	if (PSYCHIATRIC_NAME.test(names)) return DE_PSYCHIATRIC_HOSPITAL;
