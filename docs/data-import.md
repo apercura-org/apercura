@@ -1998,7 +1998,13 @@ is neither shown nor stored.
   `000000000` stands for no number.
 - Names and streets are in capitals without most accents: `titleCaseEs`
   (`src/sources/es/names.ts`) cases them (`Centro de Salud de Albatera`, `Calle
-Alcala, 10`, `S.L.`, `Dra.`); no accent is added.
+Alcala, 10`, `S.L.`, `Dra.`); no accent is added, but for a name's municipality,
+  written as the register writes the municipality (`Centro de Salud de Cangas de
+  Onís`, `withTownSpelling`, #356). An article after the word naming a kind of
+  centre begins its proper name and takes a capital (`Hospital Universitario La
+  Paz`); elsewhere it stays small (`Farmacia de la Plaza`, `Isabel la
+  Catolica`). A street without a number reads `s/n` (`S/N 0`, `SN`, `S/N BAJO` →
+  `s/n, Bajo`); the register's `0` is no number.
 - The Comunidad de Madrid registers its pharmacies under their regional number
   (about 1,780 rows whose `Nombre Centro` is `1000`, the same as their
   `Código Autonómico`), with no other name. Such a pharmacy is named after its
@@ -2443,7 +2449,10 @@ never used as a key (nor read: below).
 - **Names.** `pharmacyNameIt`, `parapharmacyNameIt` and `hospitalNameIt`
   (`src/sources/it/names.ts`) print the place's own name: the company form and
   what follows it, and a title (`DOTT.`, `DR.SSA`) with the name after it, are
-  left out, the name is cased the Italian way (`Università`, `Sant'Anna`), and
+  left out, the name is cased the Italian way (`Università`, `Sant'Anna`;
+  a preposition with its article or a conjunction a name capitalises with its
+  other words in lower case, `Farmacia delle Pelagie`, but not `Di`, `De`, `Da`
+  or `Dal…`, which begin surnames, #356), and
   "Farmacia" is added when a pharmacy's name does not say it. The published
   name is **never stored**, not even as the "source" name;
   `stats.sources.{list}.counters.namesShortened` counts the shortened names. A
@@ -4888,8 +4897,11 @@ Read and stored: the doctor number; the name, split into first and last names
 and capitalised (`KOLAR  MIRAN` → Miran Kolar: the lists join the family name
 and the given name with two spaces); each practice's provider name, written
 from the lists' capitals the Slovenian way (proper names capitalised as the
-register's place names and the lists' doctors spell them, `d.o.o.` in small
-letters, acronyms such as `ZD` or `UKC` kept), its street (the register's
+register's place names and the lists' doctors spell them, a person's inflected
+name after a title too, `dr. Adolfa Drolca`, a public health centre's unit
+after a dash, `ZD Ljubljana - Bežigrad`, and a bilingual name's Hungarian or
+Italian half as that language writes it, `Egészségház Lendva`, #356; `d.o.o.`
+in small letters, acronyms such as `ZD` or `UKC` kept), its street (the register's
 spelling when the street is matched), postcode and post office; the ZZZS activity; whether the doctor still takes new patients, with
 the list's date. Never read or stored: the ZZZS regional unit (Območna enota
 izvajalca), the employment share (Obseg zaposlitve), the number of registered
