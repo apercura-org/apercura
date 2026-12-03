@@ -63,6 +63,7 @@ describe("quoted records (Ameli)", () => {
 						street: "12 RUE EXEMPLE",
 						complement: "",
 						locality: "",
+						company: "",
 					}[key] ??
 					"",
 			);
