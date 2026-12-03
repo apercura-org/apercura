@@ -28,6 +28,7 @@ export const AMELI_COLUMNS = {
 	street: "coordonnees_voie",
 	complement: "coordonnees_complement",
 	locality: "coordonnees_lieu_dit",
+	company: "ps_activite_raison_sociale",
 } as const;
 
 export const STG_AMELI_COLUMNS = [
@@ -51,15 +52,28 @@ export const STG_AMELI_COLUMNS = [
 const POSTAL_BOX = /^(?:BP|B\.P\.|CS|TSA|CP)\s*\d/i;
 
 /**
+ * On-call regulation, which Ameli lists as a GP's activity like a practice: the permanence des
+ * soins ambulatoires (`PDSA`), the SAMU's call centre (`centre 15`, `régulation`). Patients call
+ * the 15 there, nobody goes; the registry classes these activities as closed to patients too.
+ */
+const REGULATION = /\b(?:PDSA|SAMU|CENTRE 15|REGULATION)\b/;
+
+/**
  * The practice's street line and complement as people read them (#370), in the case of a street
  * name (`104 RUE DE SAINT FIACRE` -> `104 Rue de Saint Fiacre`): the street (`coordonnees_voie`),
- * else the lieu-dit, which then is not repeated as the complement. A postal box is no address.
+ * else the lieu-dit, which then is not repeated as the complement. A postal box is no address,
+ * nor is a row of on-call regulation (`REGULATION`, in any of its fields or its company name).
  */
 export function ameliAddress(
 	street: string | undefined,
 	complement: string | undefined,
 	locality: string | undefined,
+	company?: string,
 ): { line: string | null; complement: string | null } {
+	const regulation = [street, complement, locality, company].some((value) =>
+		REGULATION.test((value ?? "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()),
+	);
+	if (regulation) return { line: null, complement: null };
 	const clean = (value: string | undefined) => {
 		const text = nullIfEmpty(value);
 		return text && !POSTAL_BOX.test(text) ? formatStreetText(text) || null : null;
@@ -91,6 +105,7 @@ export function ameliRow(
 		fields[index.street],
 		fields[index.complement],
 		fields[index.locality],
+		fields[index.company],
 	);
 	return [
 		lineNo,

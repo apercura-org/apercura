@@ -142,6 +142,23 @@ describe("quoted records (Ameli)", () => {
 		// A postal box is where letters go, not patients.
 		expect(ameliAddress("BP 132", "", "")).toEqual({ line: null, complement: null });
 		expect(ameliAddress("CS 30001", "BATIMENT A", "")).toEqual({ line: null, complement: null });
+		// On-call regulation is where patients call, not where they go.
+		for (const [street, complement, locality, company] of [
+			["PDSA", "", "", "PDSA"],
+			["200 AVENUE DU CAPITAINE DHONNE", "DDSIS - SAMU 01", "", "PDSA"],
+			["RUE MARGUERITE CLERBOUT", "CH LAON", "SAMU RÉGULATION LIBÉRALE", ""],
+			["QUARTIER ST CHRISTOPHE", "CH DIGNE,CENTRE 15", "", ""],
+			["34 RUE DE MARLE", "", "", "CENTRE HOSPITALIER DE GUERET REGULATION"],
+		]) {
+			expect(ameliAddress(street, complement, locality, company)).toEqual({
+				line: null,
+				complement: null,
+			});
+		}
+		// A walk-in practice is one.
+		expect(
+			ameliAddress("12 RUE DE LA PAIX", "PERMANENCE MEDICALE", "", "SELARL PERMANENCE"),
+		).toEqual({ line: "12 Rue de la Paix", complement: "Permanence Medicale" });
 		expect(ameliAddress(undefined, undefined, undefined)).toEqual({
 			line: null,
 			complement: null,

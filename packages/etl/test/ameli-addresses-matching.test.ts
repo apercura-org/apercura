@@ -31,18 +31,21 @@ type Row = {
 	address?: string | null;
 };
 
-/** Ameli specialties: GP (01, 22), cardiologist (03), dentist (19), nurse (24). */
+/** Ameli specialties: GP (01, 22), cardiologist (03), biologist (38), dentist (19), nurse (24). */
 const PROFESSIONS = [
 	["01", "10"],
 	["22", "10"],
 	["03", "10"],
+	["38", "10"],
 	["19", "40"],
 	["24", "60"],
 ];
 const COMPATIBLE = [
 	["01", "medecin-generaliste"],
+	["01", "medecin"],
 	["22", "medecin-generaliste"],
 	["03", "cardiologue"],
+	["38", "biologiste-medical"],
 	["19", "chirurgien-dentiste"],
 	["24", "infirmier"],
 ];
@@ -75,8 +78,7 @@ describe.skipIf(!url)("Ameli practice addresses: the match (#370)", () => {
 	const seed = async (tx: TransactionSql, people: Person[], rows: Row[]) => {
 		await tx`
 			CREATE TEMP TABLE ameli_address_people ON COMMIT DROP AS
-			SELECT p.*, count(*) OVER (PARTITION BY last_key, first_key, profession_code) AS namesakes
-			FROM jsonb_to_recordset(${JSON.stringify(
+			SELECT p.* FROM jsonb_to_recordset(${JSON.stringify(
 				people.map((person) => ({
 					id: person.id,
 					profession_code: person.profession,
@@ -91,11 +93,14 @@ describe.skipIf(!url)("Ameli practice addresses: the match (#370)", () => {
 				id integer, profession_code text, listing_slug text, status text, last_key text,
 				first_key text, placed boolean, suppressed boolean
 			)
+			-- As the import builds it: the practitioners the registry has not removed.
+			WHERE status <> 'removed'
 		`;
 		await tx`
 			CREATE TEMP TABLE run_ameli ON COMMIT DROP AS
 			SELECT * FROM jsonb_to_recordset(${JSON.stringify(
-				rows.map((row) => ({
+				rows.map((row, index) => ({
+					line_no: index + 1,
 					last_key: row.last,
 					first_key: row.first,
 					specialty_code: row.specialty,
@@ -103,7 +108,8 @@ describe.skipIf(!url)("Ameli practice addresses: the match (#370)", () => {
 					address_line: row.address === undefined ? "1 Rue Exemple" : row.address,
 				})),
 			)}::text::jsonb) AS r (
-				last_key text, first_key text, specialty_code text, place_id integer, address_line text
+				line_no integer, last_key text, first_key text, specialty_code text, place_id integer,
+				address_line text
 			)
 		`;
 		await tx`
@@ -169,14 +175,40 @@ describe.skipIf(!url)("Ameli practice addresses: the match (#370)", () => {
 				[row("MARTIN", "JEAN")],
 			),
 		).toEqual({ 1: "namesakes" });
-		// A namesake of the same profession under another specialty counts too.
+		// A namesake without a listing could be anyone of the profession.
 		expect(
 			await verdicts(
-				[gp(1, "MARTIN", "JEAN"), gp(2, "MARTIN", "JEAN", { slug: "cardiologue", placed: true })],
+				[gp(1, "MARTIN", "JEAN"), gp(2, "MARTIN", "JEAN", { slug: null, placed: true })],
 				[row("MARTIN", "JEAN")],
 			),
 		).toEqual({ 1: "namesakes" });
-		// A namesake of another profession does not: Ameli's specialty tells them apart.
+		// A namesake under a listing the row's specialty may also describe (Ameli's 01 is a GP's or a
+		// doctor's without a specialty).
+		expect(
+			await verdicts(
+				[gp(1, "MARTIN", "JEAN"), gp(2, "MARTIN", "JEAN", { slug: "medecin", placed: true })],
+				[row("MARTIN", "JEAN")],
+			),
+		).toEqual({ 1: "namesakes" });
+		// Dr Yann Prigent's case: a GP the registry places nowhere, and a biologist of the same names
+		// placed in Brest, whom Ameli lists under his own specialty there. The GP row in Le Faouët
+		// can only be the GP's.
+		const prigent = [
+			gp(1, "PRIGENT", "YANN"),
+			gp(2, "PRIGENT", "YANN", { slug: "biologiste-medical", placed: true }),
+		];
+		expect(
+			await verdicts(prigent, [
+				row("PRIGENT", "YANN"),
+				row("PRIGENT", "YANN", { specialty: "38", place: 200 }),
+			]),
+		).toEqual({ 1: "published" });
+		expect(await verdicts(prigent, [row("PRIGENT", "YANN")])).toEqual({ 1: "published" });
+		// Only the biologist's row: the GP is not in Ameli at all.
+		expect(
+			await verdicts(prigent, [row("PRIGENT", "YANN", { specialty: "38", place: 200 })]),
+		).toEqual({});
+		// A namesake of another profession does not count: Ameli's specialty tells them apart.
 		expect(
 			await verdicts(
 				[
@@ -209,7 +241,8 @@ describe.skipIf(!url)("Ameli practice addresses: the match (#370)", () => {
 		expect(
 			await verdicts([gp(1, "COEUR", "ANNE", { slug: "cardiologue" })], [row("COEUR", "ANNE")]),
 		).toEqual({ 1: "specialty" });
-		// One row of another specialty of the same profession is enough to leave it out.
+		// One row of another specialty of the same profession, which no namesake explains, is enough
+		// to leave it out: the GP may be that cardiologist too.
 		expect(
 			await verdicts(
 				[gp(1, "COEUR", "ANNE")],

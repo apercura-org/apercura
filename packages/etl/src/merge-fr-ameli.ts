@@ -4,17 +4,24 @@
  * directory (Ameli) may list the same person at a practice. When the match leaves no doubt, the
  * practitioner gets a page at Ameli's address, which the page says comes from Ameli.
  *
- * Ameli publishes no RPPS number, so the match rests on names, and is kept only when nothing
- * else could be meant (`AMELI_PRACTICE_VERDICTS_QUERY`):
+ * Ameli publishes no RPPS number, so the match rests on names and specialties, and is kept only
+ * when nothing else could be meant (`AMELI_PRACTICE_VERDICTS_QUERY`). The practitioner's rows are
+ * Ameli's rows with their normalized last and first names and a specialty compatible with their
+ * listing (`FR_AMELI_SPECIALTY_SLUGS`):
  *
  * - the practitioner is active, of a profession imported, not suppressed, with no live registry
  *   activity at a place (an owner's own places do not count: the registry's gap is what is
  *   filled);
- * - no other practitioner of the registry, placed or not, has the same normalized last and first
- *   names in the same profession;
- * - every Ameli row with those names and a specialty of that profession is placed in a commune,
- *   all in the same commune, and each specialty is compatible with the practitioner's listing
- *   (`FR_AMELI_SPECIALTY_SLUGS`): one Ameli practitioner, at one place;
+ * - no other practitioner of the registry, placed or not, of the same names and profession could
+ *   be one of those rows: none whose listing is compatible with the row's specialty, nor any
+ *   without a listing. Dr Yann Prigent, a GP the registry places nowhere, gets Ameli's GP row in
+ *   Le Faouët although a biologist of the same names works in Brest: Ameli lists the biologist
+ *   under his own specialty there;
+ * - every Ameli row of those names in the profession is either one of the practitioner's or
+ *   could be a namesake's: a row nobody else explains (a GP Ameli lists as a cardiologist too)
+ *   leaves the person in doubt;
+ * - the practitioner's rows are all placed in a commune, the same one: one Ameli practitioner, at
+ *   one place;
  * - a row gives a street line (or a lieu-dit), not a postal box.
  *
  * Each distinct street address of those rows is a site of source `ameli` (keyed by its commune
@@ -42,13 +49,16 @@ const split = (rows: Returned) => ({
 /** Why a practitioner Ameli lists by name gets no address from it. */
 export type AmeliPracticeVerdict =
 	| "published"
-	/** Another practitioner of the registry has the same names in the same profession. */
+	/** Another practitioner of the registry, of the same names and profession, could be Ameli's. */
 	| "namesakes"
 	/** A row of theirs is in no commune the import knows (a CEDEX postcode…): it could be elsewhere. */
 	| "unplaced"
 	/** Their rows are in several communes: two people, or two practices nothing tells apart. */
 	| "several_communes"
-	/** A row's specialty is not the practitioner's (a cardiologist Ameli lists as a GP). */
+	/**
+	 * Ameli lists the names in the profession under a specialty neither the practitioner's listing
+	 * nor a namesake's explains (a cardiologist Ameli lists as a GP).
+	 */
 	| "specialty"
 	/** No street line, only a postal box or nothing. */
 	| "no_address";
@@ -57,7 +67,7 @@ export type AmeliPracticeMerge = {
 	skipped: boolean;
 	/**
 	 * Active practitioners of the professions imported, without any registry place, whose names an
-	 * Ameli row of their profession carries.
+	 * Ameli row of their profession carries, which no namesake of another specialty explains.
 	 */
 	candidates: number;
 	/** Those published at Ameli's address. */
@@ -90,9 +100,10 @@ const EMPTY: AmeliPracticeMerge = {
  * One verdict per candidate (see the module comment), from these tables:
  *
  * - `ameli_address_people` (id, profession_code, listing_slug, status, last_key, first_key,
- *   placed, suppressed, namesakes): every practitioner of the registry not removed, with whether
- *   they have a live registry place and how many share their names in their profession;
- * - `run_ameli` (last_key, first_key, specialty_code, place_id, address_line): Ameli's rows;
+ *   placed, suppressed): every practitioner of the registry not removed, with whether they have a
+ *   live registry place;
+ * - `run_ameli` (line_no, last_key, first_key, specialty_code, place_id, address_line): Ameli's
+ *   rows;
  * - `ameli_professions` (ameli_code, profession_code): the professions an Ameli specialty is of;
  * - `ameli_compatible` (ameli_code, listing_slug): the listings an Ameli specialty may describe.
  *
@@ -104,36 +115,50 @@ export const AMELI_PRACTICE_VERDICTS_QUERY = `
 		WHERE status = 'active' AND NOT placed AND NOT suppressed AND listing_slug IS NOT NULL
 			AND profession_code = ANY ($1::text[])
 	),
-	matched_rows AS (
-		SELECT c.id AS practitioner_id, ra.place_id, ra.address_line,
-			(t.ameli_code IS NOT NULL) AS compatible
+	-- Each Ameli row of a candidate's names in their profession: whether it may be theirs, and how
+	-- many namesakes of the profession it may be (one without a listing may be anyone).
+	profession_rows AS (
+		SELECT c.id AS practitioner_id, ra.line_no, ra.place_id, ra.address_line,
+			bool_or(t.ameli_code IS NOT NULL) AS own,
+			count(DISTINCT o.id) FILTER (
+				WHERE o.id IS NOT NULL AND (o.listing_slug IS NULL OR ot.ameli_code IS NOT NULL)
+			) AS others
 		FROM candidates c
 		JOIN run_ameli ra ON ra.last_key = c.last_key AND ra.first_key = c.first_key
 		JOIN ameli_professions ap ON ap.ameli_code = ra.specialty_code
 			AND ap.profession_code = c.profession_code
 		LEFT JOIN ameli_compatible t ON t.ameli_code = ra.specialty_code
 			AND t.listing_slug = c.listing_slug
+		LEFT JOIN ameli_address_people o ON o.last_key = c.last_key AND o.first_key = c.first_key
+			AND o.profession_code = c.profession_code AND o.id <> c.id
+		LEFT JOIN ameli_compatible ot ON ot.ameli_code = ra.specialty_code
+			AND ot.listing_slug = o.listing_slug
+		GROUP BY c.id, ra.line_no, ra.place_id, ra.address_line
 	),
 	per_candidate AS (
 		SELECT practitioner_id,
-			count(*) FILTER (WHERE place_id IS NULL) AS unplaced,
-			count(DISTINCT place_id) AS communes,
-			bool_and(compatible) AS compatible,
-			count(*) FILTER (WHERE address_line IS NOT NULL) AS addressed
-		FROM matched_rows
+			count(*) FILTER (WHERE own) AS own_rows,
+			count(*) FILTER (WHERE own AND others > 0) AS shared,
+			count(*) FILTER (WHERE NOT own AND others = 0) AS unexplained,
+			count(*) FILTER (WHERE own AND place_id IS NULL) AS unplaced,
+			count(DISTINCT place_id) FILTER (WHERE own) AS communes,
+			count(*) FILTER (WHERE own AND address_line IS NOT NULL) AS addressed
+		FROM profession_rows
 		GROUP BY practitioner_id
 	)
 	SELECT c.id AS practitioner_id, c.profession_code,
 		CASE
-			WHEN c.namesakes > 1 THEN 'namesakes'
+			WHEN m.shared > 0 THEN 'namesakes'
+			WHEN m.unexplained > 0 THEN 'specialty'
 			WHEN m.unplaced > 0 THEN 'unplaced'
 			WHEN m.communes > 1 THEN 'several_communes'
-			WHEN NOT m.compatible THEN 'specialty'
 			WHEN m.addressed = 0 THEN 'no_address'
 			ELSE 'published'
 		END AS verdict
 	FROM candidates c
 	JOIN per_candidate m ON m.practitioner_id = c.id
+	-- Rows a namesake of another specialty explains, and none of the candidate's: not them.
+	WHERE m.own_rows > 0 OR m.unexplained > 0
 `;
 
 /** Builds `ameli_practice_verdicts` (see `AMELI_PRACTICE_VERDICTS_QUERY`). */
@@ -189,8 +214,7 @@ export async function mergeAmeliPractices(
 			WHERE a.removed_at IS NULL AND a.source = 'ans'
 		)
 		SELECT k.*, (pl.practitioner_id IS NOT NULL) AS placed,
-			(x.national_id IS NOT NULL) AS suppressed,
-			count(*) OVER (PARTITION BY k.last_key, k.first_key, k.profession_code) AS namesakes
+			(x.national_id IS NOT NULL) AS suppressed
 		FROM keyed k
 		LEFT JOIN placed pl ON pl.practitioner_id = k.id
 		LEFT JOIN directory.suppressions x
@@ -198,10 +222,12 @@ export async function mergeAmeliPractices(
 		WHERE k.last_key <> '' AND k.first_key <> ''
 	`;
 	await tx`ALTER TABLE ameli_address_people ADD PRIMARY KEY (id)`;
+	await tx`CREATE INDEX ON ameli_address_people (last_key, first_key, profession_code)`;
 	await tx`ANALYZE ameli_address_people`;
 	await buildAmeliPracticeVerdicts(tx, ctx.professions);
 
-	// One row per practitioner and street address, with Ameli's phone there when its rows agree.
+	// One row per practitioner and street address of their rows (a specialty compatible with their
+	// listing), with Ameli's phone there when its rows agree.
 	await tx`
 		CREATE TEMP TABLE ameli_practices ON COMMIT DROP AS
 		SELECT x.*, x.place_code || ':' || x.address_key AS site_key,
@@ -216,8 +242,8 @@ export async function mergeAmeliPractices(
 			JOIN ameli_address_people p ON p.id = v.practitioner_id
 			JOIN run_ameli ra ON ra.last_key = p.last_key AND ra.first_key = p.first_key
 				AND ra.address_line IS NOT NULL
-			JOIN ameli_professions ap ON ap.ameli_code = ra.specialty_code
-				AND ap.profession_code = p.profession_code
+			JOIN ameli_compatible t ON t.ameli_code = ra.specialty_code
+				AND t.listing_slug = p.listing_slug
 			JOIN directory.places pl ON pl.id = ra.place_id
 			WHERE v.verdict = 'published'
 			GROUP BY v.practitioner_id, p.national_id, ra.place_id, pl.code,
