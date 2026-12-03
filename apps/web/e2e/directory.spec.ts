@@ -159,9 +159,12 @@ test("a practitioner the register places nowhere has a page at Ameli's address, 
 	await page.goto("/fr/medecin-generaliste/69-rhone/lyon-3e-arrondissement");
 	await expect(page.getByRole("link", { name: /Yves Cartographe/ }).first()).toBeVisible();
 	await page.goto("/fr/recherche?quoi=Cartographe");
+	const result = page.getByRole("list", { name: "1 résultat" }).getByRole("listitem");
+	await expect(result.getByRole("link", { name: "Dr Yves Cartographe" })).toBeVisible();
 	await expect(
-		page.getByRole("list", { name: "Résultats" }).getByRole("link", { name: /Yves Cartographe/ }),
+		result.getByText("104 Rue de Saint Fiacre, 69003 Lyon 3e Arrondissement"),
 	).toBeVisible();
+	await expect(result.getByRole("link", { name: "Appeler le 01 99 00 01 20" })).toBeVisible();
 	// Two namesakes the register places nowhere: Ameli's row could be either's, so neither has a
 	// page. A registry page names no address source of Ameli's.
 	expect((await page.request.get("/fr/praticien/zoe-homonyme-19999990245")).status()).toBe(404);
