@@ -15,6 +15,7 @@
 import { DK_ID_SCHEMES, type DkIdScheme, dkFacilitySlug } from "@apercura/core";
 import { dkListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { analyzeTables, REMOVAL_TABLES } from "./merge";
 import { type DkPlacementIndex, placeDkPharmacy } from "./sources/dk/places";
 import { DK_SCHEME, DK_SITE_SOURCE, type ParseResult } from "./sources/dk/types";
 
@@ -338,7 +339,7 @@ export async function mergeDkActivities(tx: TransactionSql) {
 		RETURNING act.id, (xmax = 0) AS inserted
 	`;
 	// The rows just written are invisible to autovacuum (#90).
-	await tx`ANALYZE directory.practitioners, directory.activities`;
+	await analyzeTables(tx, REMOVAL_TABLES);
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p

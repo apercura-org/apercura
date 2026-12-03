@@ -14,6 +14,7 @@
 import { chFacilitySlug } from "@apercura/core";
 import { chListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { analyzeTables, REMOVAL_TABLES } from "./merge";
 import type { LocatedFacility } from "./sources/ch/combine";
 import { CH_SOURCES, type ChSourceId } from "./sources/ch/sources";
 
@@ -336,7 +337,7 @@ export async function mergeChActivities(
 		RETURNING act.id, (xmax = 0) AS inserted
 	`;
 	// The rows just written are invisible to autovacuum (#90).
-	await tx`ANALYZE directory.practitioners, directory.activities`;
+	await analyzeTables(tx, REMOVAL_TABLES);
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p

@@ -379,6 +379,13 @@
       "when": 1797628150000,
       "tag": "0053_place_slugs_follow_names",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1797714550000,
+      "tag": "0054_import_analyze_tables",
+      "breakpoints": true
     }
   ]
 }

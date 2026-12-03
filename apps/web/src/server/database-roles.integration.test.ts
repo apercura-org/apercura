@@ -4,7 +4,9 @@
  * the variable is unset; CI runs it in the `migrations` job.
  *
  * - apercura_etl (the open data import) reads no patient data, no account and
- *   no claim, and cannot rewrite what practitioners own.
+ *   no claim, and cannot rewrite what practitioners own. It maintains its staging
+ *   tables only, and analyzes the directory tables it writes through a function
+ *   (migration 0054).
  * - apercura_readonly (support, audits) writes nothing and reads no secret.
  * - apercura_app cannot rewrite or erase the audit logs.
  * - apercura_jobs (audit log retention) holds no table privilege: it may only
@@ -197,6 +199,62 @@ describe.skipIf(!url)("database roles (database)", () => {
 				await tx`SELECT directory.follow_renamed_slugs('FR', '{}'::integer[], '{}'::text[])`;
 			}),
 		).rejects.toThrow(/ES and IT only/);
+	});
+
+	it("lets the import maintain its staging tables only, and analyze what it writes through a function", async () => {
+		// MAINTAIN (VACUUM, ANALYZE, REINDEX, CLUSTER, LOCK in any mode): only the tables each run
+		// truncates and reloads (0004, 0052). Never the directory tables the site reads, nor anything
+		// to the other roles.
+		const maintainable: string[] = [];
+		for (const role of ["apercura_etl", "apercura_app", "apercura_readonly", "apercura_jobs"]) {
+			for (const { schema, table } of tables) {
+				if (await can(role, qualified(schema, table), "MAINTAIN")) {
+					maintainable.push(`${role} ${schema}.${table}`);
+				}
+			}
+		}
+		expect(maintainable.sort()).toEqual(
+			[
+				"stg_ameli",
+				"stg_ameli_cds",
+				"stg_ans_activities",
+				"stg_ans_qualifications",
+				"stg_finess",
+				"stg_quarantine",
+				"taxonomy_ameli_specialties",
+				"taxonomy_listing_slugs",
+			].map((table) => `apercura_etl directory.${table}`),
+		);
+
+		// The in-transaction ANALYZE of #90 goes through a SECURITY DEFINER function (migration 0054,
+		// #345), which only the import may call and which runs nothing but ANALYZE on its own list.
+		const fn = "directory.analyze_import_tables(text[])";
+		const rows = await db.$client<{ role: string; ok: boolean }[]>`
+			SELECT role, has_function_privilege(role, ${fn}, 'EXECUTE') AS ok
+			FROM unnest(ARRAY['apercura_etl', 'apercura_app', 'apercura_readonly', 'apercura_jobs', 'public']) AS role
+		`;
+		expect(Object.fromEntries(rows.map((row) => [row.role, row.ok]))).toEqual({
+			apercura_etl: true,
+			apercura_app: false,
+			apercura_readonly: false,
+			apercura_jobs: false,
+			public: false,
+		});
+		const [definer] = await db.$client<{ definer: boolean; config: string[] | null }[]>`
+			SELECT prosecdef AS definer, proconfig AS config FROM pg_proc
+			WHERE oid = ${fn}::regprocedure
+		`;
+		expect(definer?.definer).toBe(true);
+		expect(definer?.config).toEqual(["search_path=pg_catalog, pg_temp"]);
+		for (const table of ["directory.suppressions", "directory.session", "care.appointments"]) {
+			await expect(
+				db.$client.begin(async (tx) => {
+					await tx`SET LOCAL ROLE apercura_etl`;
+					await tx`SELECT directory.analyze_import_tables(${[table]}::text[])`;
+				}),
+				table,
+			).rejects.toThrow(/is not a table the import analyzes/);
+		}
 	});
 
 	it("gives the read-only role no write access at all", async () => {

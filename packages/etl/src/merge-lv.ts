@@ -15,6 +15,7 @@
 import { LV_ID_SCHEMES, type LvIdScheme, lvFacilitySlug } from "@apercura/core";
 import { lvListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { analyzeTables, REMOVAL_TABLES } from "./merge";
 import { type LvPlaceIndex, loadLvPlaceIndex, placeSite } from "./sources/lv/places";
 import { LV_SOURCES, type LvSourceId, type ParseResult } from "./sources/lv/types";
 
@@ -366,7 +367,7 @@ export async function mergeLvActivities(tx: TransactionSql, sources: readonly Lv
 		RETURNING act.id, (xmax = 0) AS inserted
 	`;
 	// The rows just written are invisible to autovacuum (#90).
-	await tx`ANALYZE directory.practitioners, directory.activities`;
+	await analyzeTables(tx, REMOVAL_TABLES);
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p

@@ -19,6 +19,7 @@
 import { type ItIdScheme, itPlaceSlug } from "@apercura/core";
 import { itListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { analyzeTables, REMOVAL_TABLES } from "./merge";
 import {
 	IT_CREDIT_SOURCE,
 	IT_SOURCES,
@@ -441,7 +442,7 @@ export async function mergeItActivities(tx: TransactionSql, sources: readonly It
 		RETURNING act.id, (xmax = 0) AS inserted
 	`;
 	// The rows just written are invisible to autovacuum (#90).
-	await tx`ANALYZE directory.practitioners, directory.activities`;
+	await analyzeTables(tx, REMOVAL_TABLES);
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p

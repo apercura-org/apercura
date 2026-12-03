@@ -15,6 +15,7 @@
 import { FI_ID_SCHEMES, type FiIdScheme, fiFacilitySlug } from "@apercura/core";
 import { fiListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { analyzeTables, REMOVAL_TABLES } from "./merge";
 import type { FiPlaceIndex } from "./sources/fi/places";
 import { FI_SOURCES, type FiSourceId, type ParseResult } from "./sources/fi/types";
 
@@ -366,7 +367,7 @@ export async function mergeFiActivities(tx: TransactionSql, sources: readonly Fi
 		RETURNING act.id, (xmax = 0) AS inserted
 	`;
 	// The rows just written are invisible to autovacuum (#90).
-	await tx`ANALYZE directory.practitioners, directory.activities`;
+	await analyzeTables(tx, REMOVAL_TABLES);
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p

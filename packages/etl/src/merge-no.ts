@@ -15,6 +15,7 @@
 import { NO_ID_SCHEMES, type NoIdScheme, noFacilitySlug } from "@apercura/core";
 import { noListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { analyzeTables, REMOVAL_TABLES } from "./merge";
 import type { AddressIndex } from "./sources/no/addresses";
 import type { NoMunicipalityPlace } from "./sources/no/places";
 import { addressKey } from "./sources/no/text";
@@ -401,7 +402,7 @@ export async function mergeNoActivities(tx: TransactionSql, sources: readonly No
 		RETURNING act.id, (xmax = 0) AS inserted
 	`;
 	// The rows just written are invisible to autovacuum (#90).
-	await tx`ANALYZE directory.practitioners, directory.activities`;
+	await analyzeTables(tx, REMOVAL_TABLES);
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p

@@ -22,6 +22,7 @@
 import { NL_ID_SCHEMES, type NlIdScheme, nlFacilitySlug } from "@apercura/core";
 import { nlListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
+import { analyzeTables, REMOVAL_TABLES } from "./merge";
 import { addressCacheKey, metresBetween, type NlLocation } from "./sources/nl/locate";
 import { type NlPlaceIndex, placeFacility } from "./sources/nl/places";
 import { nameKey } from "./sources/nl/text";
@@ -516,7 +517,7 @@ export async function mergeNlActivities(tx: TransactionSql, sources: readonly Nl
 		RETURNING act.id, (xmax = 0) AS inserted
 	`;
 	// The rows just written are invisible to autovacuum (#90).
-	await tx`ANALYZE directory.practitioners, directory.activities`;
+	await analyzeTables(tx, REMOVAL_TABLES);
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p

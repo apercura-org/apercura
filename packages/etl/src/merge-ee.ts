@@ -18,7 +18,7 @@
 import { EE_ID_SCHEMES, type EeIdScheme, eeFacilitySlug } from "@apercura/core";
 import { eeListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
-import { MAIN_ROLE } from "./merge";
+import { analyzeTables, MAIN_ROLE, REMOVAL_TABLES } from "./merge";
 import type { AdsIndex } from "./sources/ee/ads";
 import { addressKey, locationKey } from "./sources/ee/names";
 import { type EePlaceIndex, placeAddress } from "./sources/ee/places";
@@ -413,7 +413,7 @@ export async function mergeEeActivities(tx: TransactionSql, sources: readonly Ee
 		RETURNING act.id, (xmax = 0) AS inserted
 	`;
 	// The rows just written are invisible to autovacuum (#90).
-	await tx`ANALYZE directory.practitioners, directory.activities`;
+	await analyzeTables(tx, REMOVAL_TABLES);
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p
