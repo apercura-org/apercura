@@ -1810,6 +1810,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: the localities inside each municipality and the former municipalities merged into another (Oberzeiring in Pölstal)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
 				}
 			},
 			"odbl": "ODbL"
@@ -6178,6 +6182,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: the hamlets and main localities of a municipality named otherwise (Lampedusa in Lampedusa e Linosa, Fregene in Fiumicino)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
 				}
 			},
 			"iodl": "IODL 2.0",

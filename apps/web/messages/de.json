@@ -1812,6 +1812,10 @@
 					"publisher": "OpenStreetMap-Mitwirkende, Kacheln von OpenFreeMap",
 					"use": "Karten auf den Seiten",
 					"frequency": "Laufend"
+				},
+				"geonames": {
+					"use": "Andere Namen von Orten, unter denen die Suche sie findet: die Ortschaften jeder Gemeinde und die früheren Gemeinden, die in einer anderen aufgegangen sind (Oberzeiring in Pölstal)",
+					"frequency": "Laufend, durch die Mitwirkenden von GeoNames; neu eingelesen, wenn die Orte importiert werden"
 				}
 			},
 			"odbl": "ODbL"
@@ -6180,6 +6184,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: the hamlets and main localities of a municipality named otherwise (Lampedusa in Lampedusa e Linosa, Fregene in Fiumicino)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
 				}
 			},
 			"iodl": "IODL 2.0",
