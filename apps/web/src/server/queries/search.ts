@@ -203,6 +203,11 @@ export type PractitionerSuggestion = {
 	lastName: string;
 	listingSlug: string | null;
 	placeName: string | null;
+	/**
+	 * The kind of the page's main place (`hospital`, `office`…), which says what an
+	 * establishment's own page is (#350); null when unknown.
+	 */
+	practiceKind: string | null;
 };
 
 /** Indexable practitioners whose normalized name contains the query's words. */
@@ -219,7 +224,8 @@ export async function suggestPractitioners(
 		SELECT sd.practitioner_id AS id, sd.payload->>'slug' AS slug,
 			sd.payload->>'titleCode' AS "titleCode", sd.payload->>'civilityCode' AS "civilityCode",
 			sd.payload->>'firstName' AS "firstName", sd.payload->>'lastName' AS "lastName",
-			sd.listing_slug AS "listingSlug", sd.payload->'site'->>'placeName' AS "placeName"
+			sd.listing_slug AS "listingSlug", sd.payload->'site'->>'placeName' AS "placeName",
+			sd.payload->'site'->>'practiceKind' AS "practiceKind"
 		FROM directory.search_docs sd
 		WHERE sd.indexable AND ${documentInMarket(sql, country)} AND ${name.where}
 		ORDER BY ${name.order}, ${documentKindRank(sql)}, ${name.rest}, sd.practitioner_id

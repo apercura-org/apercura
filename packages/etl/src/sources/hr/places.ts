@@ -32,6 +32,8 @@ import {
 	boxAround,
 	buildHrStreets,
 	HR_STREET_URLS,
+	type HrRegister,
+	type HrRegisterSettlement,
 	type HrStreets,
 	readZagrebDistricts,
 } from "./streets";
@@ -181,18 +183,67 @@ const AROUND_MARGIN = 0.02;
 
 /**
  * Zagreb's streets and districts for a locator, from the register's addresses and the city's
- * districts: the settlements around Zagreb are Zagreb County's (code 1), as GeoNames places them.
+ * districts (the settlements around Zagreb are Zagreb County's, code 1, as GeoNames places them),
+ * and the post offices of the register's settlements.
  */
 export async function buildHrLocatorStreets(
 	locator: HrLocator,
 	files: { addresses: Buffer; districts: Buffer },
-): Promise<HrStreets> {
+): Promise<HrRegister> {
 	const districts = readZagrebDistricts(files.districts, locator.communes);
 	const around = boxAround(
 		locator.settlements.filter((settlement) => settlement.county === "1"),
 		AROUND_MARGIN,
 	);
 	return buildHrStreets(files.addresses, districts, around);
+}
+
+/** A post office's share of a settlement's addresses under which it is not the settlement's. */
+const MINOR_POST_OFFICE = 0.05;
+
+/**
+ * Each settlement's post offices from the register's (#350): a settlement of the places takes the
+ * post offices of the register's settlement of its name nearest it (within about 12 km), those
+ * of at least 5% of its addresses (a handful of addresses filed under a neighbour's office is
+ * not the settlement's), in place of GeoNames' postal file's, which gives a village the head
+ * office its own office reports to (Josipdol `47300`, Ogulin's, for `47303`). A settlement the
+ * register has not, or has no address with a post office of, keeps GeoNames'; so does a town of
+ * several post offices whose GeoNames office is one of them. Returns how many settlements the
+ * register knows and how many of them changed.
+ */
+export function applyRegisterPostcodes(
+	locator: HrLocator,
+	register: readonly HrRegisterSettlement[],
+): { matched: number; changed: number } {
+	const byName = new Map<string, HrRegisterSettlement[]>();
+	for (const settlement of register) {
+		const key = foldLabel(settlement.name);
+		byName.set(key, [...(byName.get(key) ?? []), settlement]);
+	}
+	let matched = 0;
+	let changed = 0;
+	for (const settlement of locator.settlements) {
+		const nearest = (byName.get(foldLabel(settlement.name)) ?? [])
+			.filter((candidate) => squared(candidate, settlement) <= NEAR)
+			.sort((a, b) => squared(a, settlement) - squared(b, settlement))[0];
+		if (!nearest || nearest.addresses === 0) continue;
+		const postcodes = Object.entries(nearest.postcodes)
+			.filter(([, count]) => count >= nearest.addresses * MINOR_POST_OFFICE)
+			.map(([code]) => code)
+			.sort();
+		if (postcodes.length === 0) continue;
+		matched++;
+		// A town of several post offices (Sesvete: 10360, 10361, 10040) keeps GeoNames' head office
+		// when it is one of them: the settlement's post office is the street's, which the register
+		// alone tells, and a page of the town is as it was.
+		const own = settlement.postcodes;
+		if (postcodes.length > 1 && own.length > 0 && own.every((code) => postcodes.includes(code))) {
+			continue;
+		}
+		if (postcodes.join(",") !== settlement.postcodes.join(",")) changed++;
+		settlement.postcodes = postcodes;
+	}
+	return { matched, changed };
 }
 
 const round = (value: number) => Math.round(value * 1e6) / 1e6;
@@ -491,6 +542,8 @@ export async function importHrPlaces(
 		settlements: number;
 		names: PlaceNamesStats;
 		streets: { zagreb: number; acrossDistricts: number; around: number } | null;
+		/** Settlements given the register's post offices, and how many of them changed (#350). */
+		postOffices: { matched: number; changed: number } | null;
 	}
 > {
 	const locator = buildHrLocator(sources);
@@ -499,7 +552,12 @@ export async function importHrPlaces(
 	if (empty.length > 0)
 		throw new Error(`counties without towns or municipalities: ${empty.join(", ")}`);
 	// Before anything is written: a broken archive leaves the places and the locator as they were.
-	if (sources.streets) locator.streets = await buildHrLocatorStreets(locator, sources.streets);
+	let postOffices: { matched: number; changed: number } | null = null;
+	if (sources.streets) {
+		const register = await buildHrLocatorStreets(locator, sources.streets);
+		locator.streets = register.streets;
+		postOffices = applyRegisterPostcodes(locator, register.settlements);
+	}
 	const stats = await writePlaces(
 		sql,
 		"HR",
@@ -524,7 +582,7 @@ export async function importHrPlaces(
 				around: Object.keys(locator.streets.around).length,
 			}
 		: null;
-	return { ...stats, settlements: locator.settlements.length, names, streets };
+	return { ...stats, settlements: locator.settlements.length, names, streets, postOffices };
 }
 
 /** The locator written by `importHrPlaces`, or null before Croatia's places are imported. */

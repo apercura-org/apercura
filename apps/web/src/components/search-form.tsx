@@ -203,7 +203,12 @@ export function SearchForm({
 					]
 						.filter(Boolean)
 						.join(" · ") || undefined,
-				href: pathOf({ pathname: "/etablissement/[slug]", params: { slug: place.slug } }),
+				// An institution's own page (a Croatian pharmacy, `/hr/ustanova/…`, #350) by its route.
+				href: pathOf(
+					place.page === "practitioner"
+						? pageHrefOf(place)
+						: { pathname: "/etablissement/[slug]", params: { slug: place.slug } },
+				),
 			})),
 		},
 		{

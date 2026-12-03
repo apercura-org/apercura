@@ -4,7 +4,7 @@ import { z } from "zod";
 import { MARKET_COUNTRIES, type MarketCountry, marketOf } from "~/i18n/locales";
 import { routing } from "~/i18n/routing";
 import { suggestListings, translateSearchTerm } from "~/lib/listing-index";
-import { suggestsNames } from "~/lib/search-who";
+import { splitWhoSuggestions, suggestsNames } from "~/lib/search-who";
 import {
 	listingHubsOf,
 	type PractitionerSuggestion,
@@ -43,6 +43,7 @@ async function practitionersFor(q: string, country: MarketCountry) {
 				lastName,
 				listingSlug,
 				placeName,
+				practiceKind: null,
 			}) satisfies PractitionerSuggestion,
 	);
 }
@@ -94,11 +95,9 @@ export const searchRouter = createTRPCRouter({
 					label: entry.label,
 					hub: hubs.has(entry.slug),
 				})),
-				establishments,
-				// A French establishment of FINESS+ (#323) is suggested once, as an establishment.
-				practitioners: practitioners.filter(
-					(person) => !establishments.some((place) => place.slug === person.slug),
-				),
+				// A French establishment of FINESS+ (#323) is suggested once, as an establishment; an
+				// institution's own page among the establishments too (#350).
+				...splitWhoSuggestions(establishments, practitioners),
 			};
 		}),
 

@@ -5808,8 +5808,8 @@ sentence, the day they were read and their address:
   INSPIRE download "Adrese",
   `https://geoportal.dgu.hr/services/atom/INSPIRE_Addresses_(AD).zip`, about
   90 MB, updated weekly): every house number with its point (ETRS89-LAEA), its
-  street and its settlement, GML streamed from the archive (2.6 GB inflated,
-  never held whole);
+  street, its settlement and its post office (`PostalDescriptor`, 900 post
+  offices), GML streamed from the archive (2.6 GB inflated, never held whole);
 - the City of Zagreb's districts (data.zagreb.hr, "Gradske četvrti – prostorna
   jedinica mjesne samouprave za područje Grada Zagreba", a 250 kB shapefile in
   HTRS96/TM), whose seventeen polygons GeoNames names alike.
@@ -5903,6 +5903,46 @@ Not listed: the on-call pharmacies, palliative-care
 coordinators, patient transport, school medicine and occupational medicine
 lists, and the networks (`Mreža …`), which name no place to visit.
 
+### Names
+
+The lists write names in their own shorthand, in capitals, or under a company's
+legal name. The import writes them the way Croatian does, in sentence case
+(`src/sources/hr/labels.ts`, #350). It only expands, re-cases or drops what the
+list wrote, and never adds a word the list does not give:
+
+- a doctor's practice: a health centre's (`O.DZ Zagreb-centar
+  lok.Medveščak-om.`) as the health centre and its location (`Dom zdravlja
+  Zagreb – Centar, Medveščak`), the counties' abbreviations (`Zag.žup.`,
+  `Prim.-Goranske.žup.`, `BBŽ`) and the abbreviated towns (`D.Miholjac`) in
+  full; a private practice (`P.O.Čigoja-Šibarić dr.Bosiljka - opća med.`) as
+  the doctor's (`Privatna ordinacija dr. Bosiljka Čigoja-Šibarić`); a practice in
+  a health institution (`O.u ust.za zdrav.skrb …`) as the institution
+  (`Ustanova za zdravstvenu skrb …`). The activity the name ends with (`-om.`,
+  `- stomatolog`) is dropped: the page says the doctor's kind. Any other name
+  is kept, cased when written in capitals;
+- a pharmacy or depot: its brand, without the legal form (`FARMACIA zdravstvena
+  ustanova za ljekarničku djelatnost` → `Farmacia`, `Zdravstvena ustanova
+  Ljekarna "Jadran"` → `Ljekarna Jadran`), the quotes, the pharmacists' degrees
+  (`mag.pharm.`) and `d.o.o.`. Capitals are cased (`Ljekarne "JOUKHADAR"` →
+  `Ljekarne Joukhadar`), the list's misspelt noun corrected (`Ljakrne`) and a
+  health centre written in full (`DZ Gospić` → `Dom zdravlja Gospić`). A brand
+  with several pharmacies adds each one's street (`Ljekarne Prima Pharme,
+  Avenija Dubrava`), with the house number when two share the street;
+- a hospital: the common words the directory capitalises written in small
+  letters (`Klinika za Dječje Bolesti Zagreb` → `Klinika za dječje bolesti
+  Zagreb`), proper names kept (`Sveti Duh`, `Krapinske Toplice`).
+
+A page's key is derived from the list's own words, never from these names, so
+a renamed page keeps its address. Its slug is set when it is created and kept
+afterwards: the import's role may not write it.
+
+On HZZO's files of December 2026 (re-measured for #350 against the live lists
+and places, as `apercura_etl`), 1,140 pharmacy and depot pages and 31 of the 63
+hospitals were renamed, 4,578 of the 6,783 sites took a new practice name, and
+776 sites a new postcode (631 corrected, 145 that had none). Twelve
+pharmacies were placed anew, eleven of them unplaced before. Together that is
+5,786 of the 6,595 pages (87.73%), none unpublished.
+
 ### Places and precision
 
 `etl:places --country hr` (or the first `etl:hr`) imports the 20 counties and
@@ -5927,7 +5967,19 @@ and Zagreb County), at its settlement's point; without the settlement, at its
 municipality's seat; with an unknown municipality, at its settlement found by
 name in the office's counties. Precision is always `city`: the lists give no
 coordinates, and no geocoder is called. A postcode is written only where the
-settlement has exactly one (not in Zagreb, Split or Rijeka, which have several).
+settlement has exactly one (not in Zagreb, which has several).
+
+A settlement's post offices are the register's (#350): those of the addresses of
+the register's settlement of its name nearest it (within about 12 km), each
+holding at least 5% of them. GeoNames' postal file knows 309 post offices and
+gives a village the head office its own office reports to (Josipdol `47300`,
+Ogulin's, where the register says `47303`). A settlement the register does not
+have keeps GeoNames' office, and so does a town with several offices one of
+which is GeoNames' (Sesvete: `10360`, though some of its streets are `10361`).
+On the places of December 2026, 6,749 of the 12,406 settlements matched the
+register and 3,706 of them changed. A town a pharmacy list abbreviates
+(`G. Stupnik`, `V.Gorica`, `R.Gora`) is written in full when one place's name
+fits, a town or municipality first, before its post office is used to place it.
 The address's town line is the settlement (`sites.commune_label`, carried as
 `locality` by migration 0041, as 0033 does for Slovenia).
 

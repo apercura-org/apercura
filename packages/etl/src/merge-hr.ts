@@ -32,6 +32,13 @@ import type {
 	HrFacilityParseResult,
 	HrFacilityRow,
 } from "./sources/hr/facilities";
+import {
+	type HrPharmacyUnit,
+	hospitalName,
+	pharmacyBrand,
+	pharmacyUnitNames,
+	practiceName,
+} from "./sources/hr/labels";
 import type { HrLocatorIndex, HrPlacedBy } from "./sources/hr/locate";
 import { foldLabel, personName } from "./sources/hr/names";
 import {
@@ -240,7 +247,11 @@ export function buildHrBatch(
 				countPlacement(batch, location?.by, row.office);
 				site = {
 					source_key: siteKey,
-					name: locator.caseText(row.institutionName) ?? row.institutionName,
+					name: practiceName(
+						row.institutionName,
+						locator.labels,
+						(text) => locator.caseText(text) ?? text,
+					),
 					kind: hrPracticeKind(row.institutionName),
 					address_line: locator.streetLine(row.street, row.number),
 					postcode: location?.postcode ?? null,
@@ -276,6 +287,39 @@ export function buildHrBatch(
 	return batch;
 }
 
+/**
+ * The name of each institution's page, by its key, from its first row (#350): a hospital's in
+ * sentence case (`hospitalName`); a pharmacy's or depot's as its brand, with its street when the
+ * brand has several (`pharmacyBrand`, `pharmacyUnitNames`); any other's in capitals cased
+ * (`caseText`). A page's key is never derived from these names, only from the list's words.
+ */
+function facilityNames(
+	byPage: ReadonlyMap<string, readonly HrFacilityRow[]>,
+	locator: HrLocatorIndex,
+): Map<string, string> {
+	const names = new Map<string, string>();
+	const pharmacies: HrPharmacyUnit[] = [];
+	for (const [key, own] of byPage) {
+		const first = own[0];
+		if (!first) continue;
+		if (first.idScheme === "HR-HZZO-LJEK") {
+			const where = first.locations[0];
+			pharmacies.push({
+				key,
+				brand: pharmacyBrand(first.name, locator.labels),
+				line: where ? locator.streetLine(where.street, where.number) : null,
+				town: locator.placeName(where?.settlement ?? null),
+			});
+		} else if (first.professionCode === HR_HOSPITAL) {
+			names.set(key, hospitalName(first.name, locator.labels));
+		} else {
+			names.set(key, locator.caseText(first.name) ?? first.name);
+		}
+	}
+	for (const [key, name] of pharmacyUnitNames(pharmacies)) names.set(key, name);
+	return names;
+}
+
 /** An institution's pages, sites, activities and qualifications (`buildHrBatch`). */
 function buildFacilities(
 	batch: HrBatch,
@@ -293,12 +337,13 @@ function buildFacilities(
 		const key = hrUrlKey(row.idScheme, row.nationalId);
 		byPage.set(key, [...(byPage.get(key) ?? []), row]);
 	}
+	const names = facilityNames(byPage, locator);
 	const qualifications = new Map<string, HrQualification>();
-	for (const own of byPage.values()) {
+	for (const [key, own] of byPage) {
 		const first = own[0];
 		if (!first) continue;
 		const { idScheme, nationalId } = first;
-		const name = locator.caseText(first.name) ?? first.name;
+		const name = names.get(key) ?? first.name;
 		batch.people.push({
 			id_scheme: idScheme,
 			national_id: nationalId,
@@ -332,10 +377,20 @@ function buildFacilities(
 						number: where.number,
 						line: where.line,
 					};
+					// A town the list abbreviates (`G. Stupnik`, `V.Gorica`), written in full (#350).
+					const expanded = {
+						...place,
+						settlement: locator.expandPlace(where.settlement ?? "") ?? where.settlement,
+						municipality: locator.expandPlace(where.municipality ?? "") ?? where.municipality,
+					};
+					const abbreviated =
+						expanded.settlement !== where.settlement ||
+						expanded.municipality !== where.municipality;
 					const location =
 						locator.locate({ office: row.office, ...place }) ??
 						locator.locate({ office: "", ...place }) ??
-						// A town the list abbreviates (`Sl. Brod`): its post office's settlement.
+						(abbreviated ? locator.locate({ office: row.office, ...expanded }) : null) ??
+						// Else its post office's settlement.
 						locator.locateByPostcode(where.postcode);
 					countPlacement(batch, location?.by, row.office);
 					site = {

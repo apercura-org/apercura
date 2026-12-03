@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { resolveSearchTerm } from "./listing-index";
-import { listingSuggestionHref, suggestsNames, whoFilter } from "./search-who";
+import { listingSuggestionHref, splitWhoSuggestions, suggestsNames, whoFilter } from "./search-who";
 
 describe("whoFilter", () => {
 	it("lists a listing's practitioners when the text names it", () => {
@@ -67,5 +67,64 @@ describe("listingSuggestionHref", () => {
 			pathname: "/recherche",
 			query: { quoi: "Chirurgien-dentiste", pays: "gb" },
 		});
+	});
+});
+
+describe("splitWhoSuggestions", () => {
+	const person = (
+		slug: string,
+		firstName: string,
+		lastName: string,
+		practiceKind: string | null,
+	) => ({
+		id: slug.length,
+		slug,
+		titleCode: null,
+		civilityCode: null,
+		firstName,
+		lastName,
+		listingSlug: firstName ? "obiteljska-medicina" : "bolnice",
+		placeName: "Gospić",
+		practiceKind,
+	});
+
+	it("suggests an institution's own page among the establishments, never as a person (#350)", () => {
+		// search.who hr-HR "bolnica Gospić", 2 December 2026: institutions with an empty first name.
+		const split = splitWhoSuggestions(
+			[],
+			[
+				person("opca-bolnica-gospic-hrb27343a52b0", "", "Opća bolnica Gospić", "hospital"),
+				person("dz-gospic-hrp1", "", "Dom zdravlja Gospić", null),
+				person("ana-primjer-hr5550001", "Ana", "Primjer", "office"),
+			],
+		);
+		expect(split.establishments).toEqual([
+			{
+				slug: "opca-bolnica-gospic-hrb27343a52b0",
+				name: "Opća bolnica Gospić",
+				kind: "hospital",
+				listingSlug: "bolnice",
+				placeName: "Gospić",
+				page: "practitioner",
+			},
+			expect.objectContaining({ slug: "dz-gospic-hrp1", kind: "office", page: "practitioner" }),
+		]);
+		expect(split.practitioners.map((row) => row.slug)).toEqual(["ana-primjer-hr5550001"]);
+	});
+
+	it("suggests once an establishment the places of care already suggest (#323)", () => {
+		const place = {
+			slug: "pharmacie-test",
+			name: "Pharmacie Test",
+			kind: "office",
+			listingSlug: "pharmacie",
+			placeName: "Paris",
+		};
+		const split = splitWhoSuggestions(
+			[place],
+			[person("pharmacie-test", "", "Pharmacie Test", null)],
+		);
+		expect(split.establishments).toEqual([{ ...place, page: "establishment" }]);
+		expect(split.practitioners).toEqual([]);
 	});
 });

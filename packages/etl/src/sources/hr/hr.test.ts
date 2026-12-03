@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+	addressesArchive,
+	districtsArchive,
 	fixtureRows,
 	geonamesExtract,
 	HR_FIXTURE_PLACES_DATE,
@@ -12,7 +14,15 @@ import { buildHrBatch, hrPracticeKind, hrSiteKey } from "../../merge-hr";
 import { codeOf, editionOfUrl, listLinks, listOfTitle, parseHzzoList } from "./hzzo";
 import { countiesOfOffice, HrLocatorIndex } from "./locate";
 import { caseLabel, houseNumber, personName } from "./names";
-import { buildHrLocator, buildHrPlaceRows, communeName, hrPlaceNameRows } from "./places";
+import {
+	applyRegisterPostcodes,
+	buildHrLocator,
+	buildHrLocatorStreets,
+	buildHrPlaceRows,
+	communeName,
+	hrPlaceNameRows,
+} from "./places";
+import type { HrRegisterSettlement } from "./streets";
 
 const locator = () =>
 	buildHrLocator({
@@ -222,7 +232,8 @@ describe("Croatia's places", () => {
 			name: "Grubišno Polje",
 			slug: "grubisno-polje",
 			department_code: "7",
-			postcodes: ["43282", "43290", "43293"],
+			// GeoNames' postal file alone: Veliki Zdenci under its head office (see below, #350).
+			postcodes: ["43282", "43290"],
 		});
 		expect(rows.find((row) => row.code === "8531826")?.department_code).toBe("21");
 		// A village of the postal file GeoNames lacks is put in its municipality.
@@ -251,7 +262,8 @@ describe("Croatia's places", () => {
 			commune: "3199514",
 			by: "settlement",
 			settlement: "Veliki Zdenci",
-			postcode: "43293",
+			// Without the register's addresses, GeoNames' head office (#350).
+			postcode: "43290",
 		});
 		// Zagreb's districts: the capital's point, no postcode of its several.
 		expect(
@@ -309,9 +321,126 @@ describe("Croatia's places", () => {
 		});
 		expect(batch.sites.find((site) => site.settlement === "Veliki Zdenci")).toMatchObject({
 			address_line: null,
-			postcode: "43293",
+			postcode: "43290",
 			commune: "3199514",
 			kind: "office",
+			// `P.O.Uzorak dr.Ana - opća medicina`, written as a name (#350).
+			name: "Privatna ordinacija dr. Ana Uzorak",
 		});
+		expect(
+			batch.sites.find((site) => site.settlement === "Bjelovar" && site.kind === "health_center")
+				?.name,
+		).toBe("Dom zdravlja Primjer, Bjelovar");
+	});
+
+	it("gives each settlement the post office of its addresses in the register (#350)", async () => {
+		const built = locator();
+		const register = await buildHrLocatorStreets(built, {
+			addresses: addressesArchive(),
+			districts: districtsArchive(),
+		});
+		// Veliki Zdenci: 24 addresses at 43293, one at 43290 (under 5%: not the village's).
+		expect(register.settlements.find((s) => s.name === "Veliki Zdenci")).toMatchObject({
+			addresses: 25,
+			postcodes: { "43290": 1, "43293": 24 },
+		});
+		expect(applyRegisterPostcodes(built, register.settlements)).toEqual({
+			matched: 3,
+			changed: 3,
+		});
+		expect(built.settlements.find((s) => s.name === "Veliki Zdenci")?.postcodes).toEqual(["43293"]);
+		// Zagreb, of several post offices none of which is GeoNames' 10010: the register's.
+		expect(
+			built.settlements.find((s) => s.name === "Zagreb" && s.county === "21")?.postcodes,
+		).toEqual(["10000", "10020", "10110"]);
+		const index = new HrLocatorIndex(built);
+		expect(
+			index.locate({
+				office: "PU Bjelovar",
+				settlement: "VELIKI ZDENCI",
+				municipality: "GRUBIŠNO POLJE",
+			})?.postcode,
+		).toBe("43293");
+		expect(buildHrPlaceRows(built, []).find((row) => row.code === "3199514")?.postcodes).toEqual([
+			"43282",
+			"43290",
+			"43293",
+		]);
+	});
+
+	it("takes the register's post office of a village, keeps GeoNames' office of a town of several", () => {
+		// As GeoNames and the register gave them on 29 November 2026.
+		const built = {
+			date: "2026-11-29",
+			communes: [],
+			settlements: [
+				{
+					name: "Josipdol",
+					county: "4",
+					commune: null,
+					postcodes: ["47300"],
+					longitude: 15.29,
+					latitude: 45.2,
+					population: 900,
+				},
+				{
+					name: "Ogulin",
+					county: "4",
+					commune: null,
+					postcodes: ["47300"],
+					longitude: 15.23,
+					latitude: 45.27,
+					population: 8000,
+				},
+				{
+					name: "Sesvete",
+					county: "21",
+					commune: null,
+					postcodes: ["10360"],
+					longitude: 16.11,
+					latitude: 45.83,
+					population: 54000,
+				},
+				{
+					name: "Josipdol",
+					county: "3",
+					commune: null,
+					postcodes: [],
+					longitude: 16.2,
+					latitude: 45.5,
+					population: 50,
+				},
+			],
+		};
+		const register: HrRegisterSettlement[] = [
+			{
+				name: "Josipdol",
+				longitude: 15.291,
+				latitude: 45.205,
+				addresses: 523,
+				postcodes: { "47303": 523 },
+			},
+			{
+				name: "Ogulin",
+				longitude: 15.228,
+				latitude: 45.268,
+				addresses: 2928,
+				postcodes: { "47300": 2928 },
+			},
+			{
+				name: "Sesvete",
+				longitude: 16.115,
+				latitude: 45.828,
+				addresses: 11271,
+				postcodes: { "10040": 689, "10360": 8000, "10361": 2582 },
+			},
+		];
+		expect(applyRegisterPostcodes(built, register)).toEqual({ matched: 3, changed: 1 });
+		expect(built.settlements.map((s) => s.postcodes)).toEqual([
+			["47303"],
+			["47300"],
+			["10360"],
+			[],
+		]);
 	});
 });
