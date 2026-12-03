@@ -10983,7 +10983,7 @@
 			"heading": "Places covered",
 			"body": [
 				"Pages are generated for every service location of the Finnish Service Catalogue linked to a health care service, described by a public organiser: the 21 wellbeing services counties, the City of Helsinki, HUS and the other public bodies that describe their services there. A location is listed once, under the first kind its services give: a hospital, an emergency clinic, a health centre, a dental clinic, a maternity and child health clinic, a mental health or substance abuse service, a rehabilitation unit, then a laboratory or imaging unit. Every service is shown on the page.",
-				"Not listed: Åland, which organises its own health care, pharmacies (the Finnish Medicines Agency, Fimea, publishes no open-licensed list of pharmacies; its CC BY 4.0 open data covers medicines only), private clinics and practices (the register of private providers states no reuse licence), school and student health care, and the health workers, whom the catalogue does not name.",
+				"Not listed: pharmacies (the Finnish Medicines Agency, Fimea, publishes no open-licensed list of pharmacies; its CC BY 4.0 open data covers medicines only), private clinics and practices (the register of private providers states no reuse licence), school and student health care, and the health workers, whom the catalogue does not name. Åland, which organises its own health care, is not covered yet.",
 				"A location is placed at the catalogue’s point. A location without a point is placed at the centre of its municipality: its map position and its distance are then those of the municipality, never of the address."
 			],
 			"kinds": {

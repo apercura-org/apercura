@@ -2128,7 +2128,7 @@
 			"heading": "Mukana olevat paikat",
 			"body": [
 				"Sivu luodaan jokaiselle Suomi.fi-palvelutietovarannon palvelupaikalle, joka on liitetty terveydenhuollon palveluun ja jonka on kuvannut julkinen järjestäjä: 21 hyvinvointialuetta, Helsingin kaupunki, HUS ja muut julkiset toimijat, jotka kuvaavat palvelunsa tietovarantoon. Palvelupaikka luetellaan kerran, ensimmäisen sen palveluista ilmenevän tyypin alla: sairaala, päivystys, terveysasema, hammashoitola, neuvola, mielenterveys- tai päihdepalvelu, kuntoutusyksikkö ja lopuksi laboratorio tai kuvantamisyksikkö. Kaikki palvelut näytetään sivulla.",
-				"Ei mukana: Ahvenanmaa, joka järjestää itse terveydenhuoltonsa, apteekit (Lääkealan turvallisuus- ja kehittämiskeskus Fimea ei julkaise avoimesti lisensoitua apteekkiluetteloa; sen CC BY 4.0 -avoin data koskee vain lääkkeitä), yksityiset lääkäriasemat ja vastaanotot (yksityisten palveluntuottajien rekisterille ei ole ilmoitettu uudelleenkäytön lisenssiä), koulu- ja opiskeluterveydenhuolto sekä terveydenhuollon ammattilaiset, joita tietovaranto ei nimeä.",
+				"Ei mukana: apteekit (Lääkealan turvallisuus- ja kehittämiskeskus Fimea ei julkaise avoimesti lisensoitua apteekkiluetteloa; sen CC BY 4.0 -avoin data koskee vain lääkkeitä), yksityiset lääkäriasemat ja vastaanotot (yksityisten palveluntuottajien rekisterille ei ole ilmoitettu uudelleenkäytön lisenssiä), koulu- ja opiskeluterveydenhuolto sekä terveydenhuollon ammattilaiset, joita tietovaranto ei nimeä. Ahvenanmaa, joka järjestää itse terveydenhuoltonsa, ei ole vielä mukana.",
 				"Palvelupaikka sijoitetaan tietovarannon sijaintiin. Sijainniton palvelupaikka sijoitetaan kuntansa keskipisteeseen: sen paikka kartalla ja etäisyys ovat silloin kunnan, eivät osoitteen."
 			],
 			"kinds": {
