@@ -86,7 +86,9 @@ export const searchRouter = createTRPCRouter({
 							country,
 						)
 					: new Set<string>(),
-				input.q.length >= 2 ? suggestEstablishments(input.q, 4, country) : [],
+				// A text that names care suggests only the establishments its words name, never
+				// those that merely share a few letters with it ("kiné": not "CMP Enfants Diatkine").
+				input.q.length >= 2 ? suggestEstablishments(input.q, 4, country, term !== null) : [],
 				suggestsNames(input.q, term) ? practitionersFor(input.q, country) : [],
 			]);
 			return {

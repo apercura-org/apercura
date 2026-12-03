@@ -33,6 +33,7 @@ import { messagesFor } from "~/i18n/catalogs";
 import { LOCALES, type MarketCountry, marketOf } from "~/i18n/locales";
 import {
 	labelForms,
+	normalizeText,
 	resolveListing,
 	resolveSearchTerm,
 	type SearchTerm,
@@ -948,7 +949,56 @@ describe("the suggestions of “Qui ?”", () => {
 		expect(slugs("óptica", "es-ES")).toEqual([]);
 		expect(slugs("dentista", "it-IT")).toEqual([]);
 		expect(slugs("Zahnarzt", "de-CH")).toEqual([]);
-		expect(slugs("Apotheke", "it-IT")).toEqual([]);
+		// Italy's own German word for its pharmacies (South Tyrol), as the search reads it: never
+		// Switzerland's listing.
+		expect(slugs("Apotheke", "it-IT")).toEqual(["farmacie"]);
 		expect(slugs("οδοντίατρος", "el-CY")).toEqual([]);
 	});
+
+	it("read a word naming care as that care, never as the start of another (#352)", () => {
+		// Hospitals, which Sweden does not list: never its pharmacies for "sjukhusapotek".
+		expect(slugs("sjukhus", "sv-SE")).toEqual([]);
+		expect(slugs("sjukhusapo", "sv-SE")).toEqual(["apoteken"]);
+		// A physiotherapist, which Austria does not list: never its physiologists.
+		expect(slugs("Physio", "de-AT")).toEqual([]);
+		// An audiologist, not listed in France: never the cardiologists a typo away.
+		expect(slugs("audiologist", "en")).toEqual([]);
+		// The listing a word names comes first, then the longer words it starts.
+		expect(slugs("Arzt", "de-AT")[0]).toBe("allgemeinmedizin");
+		expect(slugs("neuro", "fr")[0]).toBe("neurologue");
+		expect(slugs("neuro", "fr")).toContain("neurochirurgien");
+	});
+
+	it.each(MARKETS)(
+		"never let a word of %s lead to a listing it only starts, over the care it names (#352)",
+		(country) => {
+			const wrong: string[] = [];
+			for (const locale of LOCALES.filter((locale) => marketOf(locale) === country)) {
+				const labels = messagesFor(locale).taxonomy.listing as Record<string, string>;
+				const words = new Set([
+					...aliasCases(country).map(([word]) => word),
+					...Object.entries(labels)
+						.filter(([slug]) => LISTED[country](slug))
+						.flatMap(([, message]) => labelForms(message)),
+				]);
+				for (const word of words) {
+					const term = resolveSearchTerm(word, country);
+					const suggested = suggestListings(word, locale, 50);
+					if (term?.kind === "listing" && suggested[0]?.slug !== term.slug) {
+						wrong.push(`${locale} ${word}: ${suggested[0]?.slug} before ${term.slug}`);
+					}
+					if (term?.kind !== "unlisted") continue;
+					const typed = normalizeText(word).split(" ");
+					for (const entry of suggested) {
+						const whole = entry.keys.some((key) => {
+							const own = new Set(key.split(" ").flatMap((w) => [w, w.replace(/s$/, "")]));
+							return typed.every((w) => own.has(w) || own.has(w.replace(/s$/, "")));
+						});
+						if (!whole) wrong.push(`${locale} ${word}: ${entry.slug}, care not listed`);
+					}
+				}
+			}
+			expect(wrong).toEqual([]);
+		},
+	);
 });

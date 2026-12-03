@@ -146,6 +146,19 @@ test("a listing names its doctors with whether each takes new patients", async (
 	expect(await robotsOf(page)).toBe("index, follow");
 });
 
+test("a municipality's neighbours come nearest first, whatever their count (#352)", async ({
+	page,
+}) => {
+	await page.goto("/si/druzinski-zdravnik/obalno-kraska/koper");
+	const nearby = page.getByRole("navigation", { name: /bližnje občine/ });
+	const names = (await nearby.getByRole("link").allTextContents()).map((text) =>
+		text.replace(/\d.*$/s, "").trim(),
+	);
+	// The six nearest shown (the others behind "all places") at the fixtures' made-up positions,
+	// never Celje's 51 doctors before Nova Gorica's 24.
+	expect(names).toEqual(["Ljubljana", "Nova Gorica", "Novo mesto", "Vojnik", "Postojna", "Celje"]);
+});
+
 test("the Slovenian search reads Slovenian words, and a place of Slovenia from another market", async ({
 	page,
 }) => {

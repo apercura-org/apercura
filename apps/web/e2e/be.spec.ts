@@ -395,6 +395,16 @@ test("a hospital and a mental-health centre read as their kind, a campus after i
 	await expect(page.getByRole("link", { name: /CGG Voorbeeldregio/ }).first()).toBeVisible();
 });
 
+test("a name typed with its kind's abbreviation lists the hospitals before the care homes (#352)", async ({
+	page,
+}) => {
+	// "UZ": a university hospital, as "UZ Gent" is; the care homes "WZC Voorbeeld …" share the name.
+	await page.goto("/be/zoeken?quoi=UZ+Voorbeeld");
+	const results = page.getByRole("list", { name: /resultaten/ }).locator(":scope > li");
+	for (const index of [0, 1, 2]) await expect(results.nth(index)).toContainText("Ziekenhuis");
+	await expect(results.nth(3)).toContainText("Woonzorgcentrum");
+});
+
 test("an unknown key, or another market's, never reaches a Belgian page", async ({ request }) => {
 	expect((await request.get("/be/zorglocatie/wzc-onbekend-v12345")).status()).toBe(404);
 	// A key without its list's letter never reaches the database.
