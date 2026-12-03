@@ -888,7 +888,9 @@ type CqcRow = [string, string, string, string, string, string, string];
  * an NHS trust site's ODS code, a hospice, an urgent care centre, a private dental practice, a
  * dental practice at the postcode of an NHS England one (no page of its own), a dental practice
  * alone with an NHS one at its postcode (the NHS page takes its phone), a care home with a mobile
- * number (not kept) and a home care agency (left out). Fillers are care homes.
+ * number (not kept) and a home care agency (left out). Fillers are care homes. The first one and
+ * the NHS practice's twin write their phone without its leading zero, as the live file does since
+ * 2 December 2026 (#364).
  */
 export const GB_CQC_CASES: CqcRow[] = [
 	// Name, address, postcode, phone, service types, region, location ID
@@ -896,7 +898,7 @@ export const GB_CQC_CASES: CqcRow[] = [
 		"Example Lodge Care Home Limited",
 		"20 Sample Street,Stockton-on-Tees",
 		"TS18 1ZA",
-		"01632960201",
+		"1632960201",
 		"Residential homes|Nursing homes",
 		"North East",
 		"1-990000001",
@@ -959,7 +961,7 @@ export const GB_CQC_CASES: CqcRow[] = [
 		"Yarm Example Dental",
 		"25 Sample High Street,Yarm",
 		"TS15 9ZZ",
-		"01632960208",
+		"1632960208",
 		"Dentist",
 		"North East",
 		"1-990000008",

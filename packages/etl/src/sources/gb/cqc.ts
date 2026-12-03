@@ -78,6 +78,17 @@ export function cqcKind(services: string | null | undefined): string | null {
 /** A UK mobile number (`+447…`), which a sole trader's can be: not kept from these lists. */
 export const isMobileGb = (e164: string | null) => !!e164 && e164.startsWith("+447");
 
+/**
+ * A CQC location's phone number in E.164. Since its file of 2 December 2026, the directory writes
+ * its numbers as numbers, without the leading zero: `1244350500` for 01244 350500, in 52,297 of
+ * its 52,406 phones. A UK national number never starts with 1 to 9 without that zero, so nine or
+ * ten such digits get it back. Otherwise every CQC phone would be lost (#364).
+ */
+export function cqcPhone(raw: string | null | undefined): string | null {
+	const value = raw?.trim() ?? "";
+	return toE164Gb(/^[1-9]\d{8,9}$/.test(value) ? `0${value}` : value);
+}
+
 /** The site source of a CQC location's page. */
 export const CQC_SITE_SOURCE = "gb-cqc";
 
@@ -144,7 +155,7 @@ export function parseCqc(data: Buffer | string): ParseResult {
 			PRACTICE_KIND_NAMES[professionCode] ?? "",
 		);
 		if (minimised) result.minimised++;
-		const phone = toE164Gb(get("phone"));
+		const phone = cqcPhone(get("phone"));
 		result.rows.push({
 			source: CQC_SITE_SOURCE,
 			lineNo,

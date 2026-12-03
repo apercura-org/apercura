@@ -1411,6 +1411,12 @@ overridden with `ETL_GB_{SOURCE}_URL` (`ETL_GB_ODS_GP_URL`, `ETL_GB_PHS_DENT_URL
 `ETL_GB_TOWNS_URL` and `ETL_GB_NI_TOWNS_URL` (next year's ONS vintage:
 `…WD27_LAD27…`, `…LAD_DEC_2027…`).
 
+Since its file of 2 December 2026, the CQC writes its phone numbers as numbers,
+without the leading zero (`1244350500` for 01244 350500). The reader (`cqcPhone`)
+puts the zero back on nine or ten digits that start with 1 to 9. Without it, a
+run drops every CQC phone and the phone each NHS England dental page took from
+the CQC. That is 42% of the UK's pages, which blocked `358-gb-reimport` (#364).
+
 Not imported, and why: Public Health Scotland's "General Practitioner Contact
 Details" (individual GPs with their GMC number) and the BSO's "Dentist
 Contractor List" name people; the CQC's "care directory with filters" names
