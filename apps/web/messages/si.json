@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: odprti seznami, iz katerih nastaja imenik, za zdaj zajemajo le ta območja: {areas}. Poiščite kraj na enem od njih ali si oglejte vsa zajeta območja.",
 		"regionalGapBodyMany": "{listing}: odprti seznami, iz katerih nastaja imenik, za zdaj zajemajo le del območij (skupaj {count}), tega še ne. Oglejte si vsa zajeta območja.",
 		"regionalGapHub": "Oglejte si zajeta območja",
+		"noneHereTitle": "{listing} – {where}: ni vpisov",
+		"noneHereAround": "V bližini: {area}",
 		"departmentPlace": "Statistična regija",
 		"regionPlace": "Regija",
 		"resultsHeading": "Rezultati",

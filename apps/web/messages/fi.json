@@ -166,7 +166,7 @@
 		},
 		"registry": {
 			"heading": "Koottu Suomi.fi-palvelutietovarannosta",
-			"intro": "Jokainen sivu perustuu valtakunnalliseen Suomi.fi-palvelutietovarantoon (PTV), johon hyvinvointialueet, Helsingin kaupunki, Ahvenanmaa ja muut julkiset järjestäjät kuvaavat palvelunsa ja jonka Digi- ja väestötietovirasto julkaisee vapaasti käytettäväksi (CC0 1.0). Kunnat, hyvinvointialueet ja maakunnat tulevat Tilastokeskukselta. Sivu kuvaa palvelupaikkaa, ei siellä työskenteleviä ammattilaisia. Kukaan ei maksa hakemistoon pääsystä. Koulu- ja opiskeluterveydenhuolto, työterveyshuolto ja kotihoito eivät ole mukana.",
+			"intro": "Jokainen sivu perustuu valtakunnalliseen Suomi.fi-palvelutietovarantoon (PTV), johon hyvinvointialueet, Helsingin kaupunki ja muut julkiset järjestäjät kuvaavat palvelunsa ja jonka Digi- ja väestötietovirasto julkaisee vapaasti käytettäväksi (CC0 1.0). Kunnat, hyvinvointialueet ja maakunnat tulevat Tilastokeskukselta. Sivu kuvaa palvelupaikkaa, ei siellä työskenteleviä ammattilaisia. Kukaan ei maksa hakemistoon pääsystä. Koulu- ja opiskeluterveydenhuolto, työterveyshuolto ja kotihoito eivät ole mukana, eikä vielä Ahvenanmaa, joka järjestää itse terveydenhuoltonsa.",
 			"doctors": "Lääkärit",
 			"dentists": "Hammaslääkärit",
 			"midwives": "Kätilöt",
@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: avoimet luettelot, joista hakemisto kootaan, kattavat toistaiseksi vain nämä alueet: {areas}. Hae paikkaa jostakin niistä tai katso kaikki mukana olevat alueet.",
 		"regionalGapBodyMany": "{listing}: avoimet luettelot, joista hakemisto kootaan, kattavat toistaiseksi vain osan alueista (yhteensä {count}), eivät vielä tätä. Katso kaikki mukana olevat alueet.",
 		"regionalGapHub": "Katso mukana olevat alueet",
+		"noneHereTitle": "{listing} – {where}: ei yhtään",
+		"noneHereAround": "Lähistöllä: {area}",
 		"departmentPlace": "Hyvinvointialue",
 		"regionPlace": "Maakunta",
 		"resultsHeading": "Tulokset",
@@ -254,6 +256,9 @@
 		"bookingOpenSome": "Osa palvelupaikoista ottaa vastaan varauksia verkossa: näytämme niiden seuraavan vapaan ajan. {phone, select, yes {Muihin ota yhteyttä puhelimitse.} other {Muihin ota yhteyttä suoraan.}}",
 		"notCoveredTitle": "Apercura ei vielä kata {country}",
 		"notCoveredBody": "Toistaiseksi Apercurassa ovat näiden maiden palvelut. Valitse maa, josta haluat hakea:"
+	},
+	"AreaGap": {
+		"aland": "Ahvenanmaa, joka järjestää itse terveydenhuoltonsa, ei ole vielä mukana: hakemistossa ei ole yhtään sen palvelupaikkaa."
 	},
 	"Practitioner": {
 		"rpps": "Tunniste",
@@ -463,7 +468,7 @@
 			"what": {
 				"heading": "Mitä Apercura tekee",
 				"body": [
-					"Apercura julkaisee sivun jokaisesta julkisesta terveyspalvelupaikasta, jonka hyvinvointialue, Helsingin kaupunki, Ahvenanmaa tai muu julkinen järjestäjä kuvaa Suomi.fi-palvelutietovarannossa (terveysasemat, sairaalat, päivystys, hammashoitolat, neuvolat, mielenterveys- ja päihdepalvelut, kuntoutus, laboratoriot ja kuvantaminen).",
+					"Apercura julkaisee sivun jokaisesta julkisesta terveyspalvelupaikasta, jonka hyvinvointialue, Helsingin kaupunki tai muu julkinen järjestäjä kuvaa Suomi.fi-palvelutietovarannossa (terveysasemat, sairaalat, päivystys, hammashoitolat, neuvolat, mielenterveys- ja päihdepalvelut, kuntoutus, laboratoriot ja kuvantaminen).",
 					"Potilaat löytävät jokaisen palvelupaikan, eivät vain niitä, jotka maksavat alustalle. Järjestäjät voivat ottaa sivunsa maksutta haltuun, tarkistaa sen ja täydentää sitä. Suomessa Apercura ei tarjoa ajanvarausta verkossa."
 				]
 			},
@@ -1766,7 +1771,7 @@
 			"service": {
 				"heading": "Palvelu",
 				"body": [
-					"Maksuton hakemisto Suomen julkisista terveyspalvelupaikoista (terveysasemat, sairaalat, päivystys, hammashoitolat, neuvolat, mielenterveys- ja päihdepalvelut, kuntoutus, laboratoriot ja kuvantaminen). Se on koottu valtakunnallisesta Suomi.fi-palvelutietovarannosta (PTV), johon hyvinvointialueet, Helsingin kaupunki, Ahvenanmaa ja muut julkiset järjestäjät kuvaavat palvelunsa. Hakemistossa ei ole mainontaa, ja järjestäjä voi täydentää omia sivujaan. Sivut kuvaavat palvelupaikkoja, eivät niissä työskenteleviä terveydenhuollon ammattilaisia. Apteekit ja yksityiset vastaanotot eivät ole mukana. Sivut ovat suomeksi; ruotsinkielinen versio on suunnitteilla."
+					"Maksuton hakemisto Suomen julkisista terveyspalvelupaikoista (terveysasemat, sairaalat, päivystys, hammashoitolat, neuvolat, mielenterveys- ja päihdepalvelut, kuntoutus, laboratoriot ja kuvantaminen). Se on koottu valtakunnallisesta Suomi.fi-palvelutietovarannosta (PTV), johon hyvinvointialueet, Helsingin kaupunki ja muut julkiset järjestäjät kuvaavat palvelunsa. Hakemistossa ei ole mainontaa, ja järjestäjä voi täydentää omia sivujaan. Sivut kuvaavat palvelupaikkoja, eivät niissä työskenteleviä terveydenhuollon ammattilaisia. Apteekit ja yksityiset vastaanotot eivät ole mukana. Sivut ovat suomeksi; ruotsinkielinen versio on suunnitteilla."
 				]
 			},
 			"booking": {
@@ -1957,7 +1962,7 @@
 			"service": {
 				"heading": "Palvelu",
 				"body": [
-					"Apercura luettelee maksutta julkiset terveyspalvelupaikat, jotka hyvinvointialueet, Helsingin kaupunki, Ahvenanmaa ja muut julkiset järjestäjät kuvaavat Suomi.fi-palvelutietovarannossa. Se luettelee paikkoja, ei niissä työskenteleviä ammattilaisia, eikä siinä ole apteekkeja eikä yksityisiä vastaanottoja. Se on pelkkä hakemisto: Apercuran kautta ei Suomessa varata aikoja, koska sitä, onko ajanvaraustyökalun oltava rekisteröity ja Kanta-palveluihin liitetty järjestelmä (laki 784/2021), ei ole ratkaistu. Palvelua ylläpitää oikeudellisissa tiedoissa mainittu palvelun tarjoaja.",
+					"Apercura luettelee maksutta julkiset terveyspalvelupaikat, jotka hyvinvointialueet, Helsingin kaupunki ja muut julkiset järjestäjät kuvaavat Suomi.fi-palvelutietovarannossa. Se luettelee paikkoja, ei niissä työskenteleviä ammattilaisia, eikä siinä ole apteekkeja eikä yksityisiä vastaanottoja. Se on pelkkä hakemisto: Apercuran kautta ei Suomessa varata aikoja, koska sitä, onko ajanvaraustyökalun oltava rekisteröity ja Kanta-palveluihin liitetty järjestelmä (laki 784/2021), ei ole ratkaistu. Palvelua ylläpitää oikeudellisissa tiedoissa mainittu palvelun tarjoaja.",
 					"Hakemiston käyttö ei vaadi käyttäjätiliä. Sivuston käyttäjä hyväksyy nämä ehdot."
 				]
 			},
@@ -2122,8 +2127,8 @@
 		"coverage": {
 			"heading": "Mukana olevat paikat",
 			"body": [
-				"Sivu luodaan jokaiselle Suomi.fi-palvelutietovarannon palvelupaikalle, joka on liitetty terveydenhuollon palveluun ja jonka on kuvannut julkinen järjestäjä: 21 hyvinvointialuetta, Helsingin kaupunki, Ahvenanmaa, HUS ja muut julkiset toimijat, jotka kuvaavat palvelunsa tietovarantoon. Palvelupaikka luetellaan kerran, ensimmäisen sen palveluista ilmenevän tyypin alla: sairaala, päivystys, terveysasema, hammashoitola, neuvola, mielenterveys- tai päihdepalvelu, kuntoutusyksikkö ja lopuksi laboratorio tai kuvantamisyksikkö. Kaikki palvelut näytetään sivulla.",
-				"Ei mukana: apteekit (Lääkealan turvallisuus- ja kehittämiskeskus Fimea ei julkaise avoimesti lisensoitua apteekkiluetteloa; sen CC BY 4.0 -avoin data koskee vain lääkkeitä), yksityiset lääkäriasemat ja vastaanotot (yksityisten palveluntuottajien rekisterille ei ole ilmoitettu uudelleenkäytön lisenssiä), koulu- ja opiskeluterveydenhuolto sekä terveydenhuollon ammattilaiset, joita tietovaranto ei nimeä.",
+				"Sivu luodaan jokaiselle Suomi.fi-palvelutietovarannon palvelupaikalle, joka on liitetty terveydenhuollon palveluun ja jonka on kuvannut julkinen järjestäjä: 21 hyvinvointialuetta, Helsingin kaupunki, HUS ja muut julkiset toimijat, jotka kuvaavat palvelunsa tietovarantoon. Palvelupaikka luetellaan kerran, ensimmäisen sen palveluista ilmenevän tyypin alla: sairaala, päivystys, terveysasema, hammashoitola, neuvola, mielenterveys- tai päihdepalvelu, kuntoutusyksikkö ja lopuksi laboratorio tai kuvantamisyksikkö. Kaikki palvelut näytetään sivulla.",
+				"Ei mukana: Ahvenanmaa, joka järjestää itse terveydenhuoltonsa, apteekit (Lääkealan turvallisuus- ja kehittämiskeskus Fimea ei julkaise avoimesti lisensoitua apteekkiluetteloa; sen CC BY 4.0 -avoin data koskee vain lääkkeitä), yksityiset lääkäriasemat ja vastaanotot (yksityisten palveluntuottajien rekisterille ei ole ilmoitettu uudelleenkäytön lisenssiä), koulu- ja opiskeluterveydenhuolto sekä terveydenhuollon ammattilaiset, joita tietovaranto ei nimeä.",
 				"Palvelupaikka sijoitetaan tietovarannon sijaintiin. Sijainniton palvelupaikka sijoitetaan kuntansa keskipisteeseen: sen paikka kartalla ja etäisyys ovat silloin kunnan, eivät osoitteen."
 			],
 			"kinds": {

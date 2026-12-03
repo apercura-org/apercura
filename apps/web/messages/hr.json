@@ -254,6 +254,8 @@
 		"regionalGapBody": "{listing}: otvoreni popisi iz kojih nastaje imenik zasad obuhvaćaju samo ova područja: {areas}. Potražite mjesto na jednom od njih ili pogledajte sva obuhvaćena područja.",
 		"regionalGapBodyMany": "{listing}: otvoreni popisi iz kojih nastaje imenik zasad obuhvaćaju samo dio područja (ukupno {count}), a ovo još ne. Pogledajte sva obuhvaćena područja.",
 		"regionalGapHub": "Pogledajte obuhvaćena područja",
+		"noneHereTitle": "{listing} – {where}: nema upisa",
+		"noneHereAround": "U blizini: {area}",
 		"departmentPlace": "Županija",
 		"regionPlace": "Regija",
 		"resultsHeading": "Rezultati",

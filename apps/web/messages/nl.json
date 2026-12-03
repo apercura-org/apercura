@@ -254,6 +254,8 @@
 		"regionalGapBody": "{listing}: de open lijsten waarop de gids is gebouwd, dekken voorlopig alleen deze gebieden: {areas}. Zoek daar een plaats, of bekijk alle gedekte gebieden.",
 		"regionalGapBodyMany": "{listing}: de open lijsten waarop de gids is gebouwd, dekken voorlopig maar een deel van de gebieden ({count} in totaal), dit gebied nog niet. Bekijk alle gedekte gebieden.",
 		"regionalGapHub": "Bekijk de gedekte gebieden",
+		"noneHereTitle": "{listing}: geen vermeld in {where}",
+		"noneHereAround": "In de buurt: {area}",
 		"departmentPlace": "Provincie",
 		"regionPlace": "Regio",
 		"resultsHeading": "Resultaten",

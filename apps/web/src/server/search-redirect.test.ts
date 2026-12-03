@@ -323,15 +323,6 @@ const listing = (locale: Locale, specialite: string, dept: string, commune: stri
 	locale,
 });
 
-/** A department's listing page, for a place with none of its own. */
-const department = (locale: Locale, specialite: string, dept: string) => ({
-	href: {
-		pathname: "/[specialite]/[dept]/[[...rest]]",
-		params: { specialite, dept, rest: undefined },
-	},
-	locale,
-});
-
 const searchPage = (locale: Locale, query: Record<string, string>) => ({
 	href: { pathname: "/recherche", query },
 	locale,
@@ -536,8 +527,9 @@ describe("a search for a place of another market", () => {
 		expect(await search("fr", { quoi: "pharmacie", ou: "Limassol" })).toEqual(
 			listing("el-CY", "farmakeia", "eparchia-lemesou", "lemesos"),
 		);
+		// Limassol lists no hospital of its own: Cyprus's search says so (#347).
 		expect(await search("en-GB", { quoi: "hospital", ou: "Limassol" })).toEqual(
-			department("el-CY", "nosokomeia", "eparchia-lemesou"),
+			searchPage("el-CY", { quoi: listingLabel("nosokomeia", "el-CY") ?? "", ou: "Λεμεσός" }),
 		);
 		expect(await search("el-CY", { quoi: "φαρμακείο", ou: "Στρόβολος" })).toEqual(
 			listing("el-CY", "farmakeia", "eparchia-lefkosias", "strovolos"),
@@ -753,37 +745,33 @@ describe("a search for a place of another market", () => {
 	});
 });
 
-describe("a search for a place with none of the care asked (#197)", () => {
-	it("lands on its department's listing when that one lists the care", async () => {
-		// Limassol's hospital is in Kato Polemidia: the district's hospitals, from any market.
+describe("a search for a place with none of the care asked (#197, #347)", () => {
+	it("is never widened to its department's listing without a word", async () => {
+		// Limassol's hospital is in Kato Polemidia: Cyprus's search says Limassol lists none and
+		// offers the district's hospitals, from any market.
+		const hospitals = listingLabel("nosokomeia", "el-CY") ?? "";
 		expect(await search("fr", { quoi: "hôpital", ou: "Limassol" })).toEqual(
-			department("el-CY", "nosokomeia", "eparchia-lemesou"),
+			searchPage("el-CY", { quoi: hospitals, ou: "Λεμεσός" }),
 		);
-		expect(await search("el-CY", { quoi: "νοσοκομείο", ou: "Λεμεσός" })).toEqual(
-			department("el-CY", "nosokomeia", "eparchia-lemesou"),
-		);
+		expect(await search("el-CY", { quoi: "νοσοκομείο", ou: "Λεμεσός" })).toBeNull();
 		expect(await search("en-GB", { quoi: "hospital", ou: "Λεμεσός" })).toEqual(
-			department("el-CY", "nosokomeia", "eparchia-lemesou"),
+			searchPage("el-CY", { quoi: hospitals, ou: "Λεμεσός" }),
 		);
-		// France: the department's dentists, in the page's own market too.
-		expect(await search("fr", { quoi: "dentiste", ou: "Sampleville" })).toEqual(
-			department("fr", "chirurgien-dentiste", "02-aisne"),
-		);
+		// France: its own search says so, in the page's own market too.
+		expect(await search("fr", { quoi: "dentiste", ou: "Sampleville" })).toBeNull();
 	});
 
-	it("lands on the department in the visitor's language of a multilingual market", async () => {
+	it("moves to the search in the visitor's language of a multilingual market", async () => {
 		expect(await search("fr", { quoi: "hôpital", ou: "Uster" })).toEqual(
-			department("fr-CH", "spital", "bezirk-uster"),
+			searchPage("fr-CH", { quoi: listingLabel("spital", "fr-CH") ?? "", ou: "Uster" }),
 		);
 		expect(await search("it", { quoi: "ospedale", ou: "Uster" })).toEqual(
-			department("it-CH", "spital", "bezirk-uster"),
+			searchPage("it-CH", { quoi: listingLabel("spital", "it-CH") ?? "", ou: "Uster" }),
 		);
 		expect(await search("en-GB", { quoi: "hospital", ou: "Uster" })).toEqual(
-			department("de-CH", "spital", "bezirk-uster"),
+			searchPage("de-CH", { quoi: listingLabel("spital", "de-CH") ?? "", ou: "Uster" }),
 		);
-		expect(await search("de-CH", { quoi: "Spital", ou: "Uster" })).toEqual(
-			department("de-CH", "spital", "bezirk-uster"),
-		);
+		expect(await search("de-CH", { quoi: "Spital", ou: "Uster" })).toBeNull();
 	});
 
 	it("keeps the place's own listing when it has one", async () => {
@@ -814,11 +802,25 @@ describe("a search for a place with none of the care asked (#197)", () => {
 		expect(await search("de-DE", { quoi: "Zahnarzt", ou: "Exampleton" })).toEqual(
 			listing("en-GB", "dental-practices", "kent", "exampleton"),
 		);
-		// Without a page of the place, a department's page still beats the search, in France's
-		// German pages.
+		// Without a page of the place, a market whose department lists the care still beats the
+		// others: France's search, in its German pages, says Sampleville lists none.
 		expect(await search("de-DE", { quoi: "Zahnarzt", ou: "Sampleville" })).toEqual(
-			department("de", "chirurgien-dentiste", "02-aisne"),
+			searchPage("de", {
+				quoi: listingLabel("chirurgien-dentiste", "de") ?? "",
+				ou: "Sampleville",
+			}),
 		);
+	});
+});
+
+describe("a town of an area a market's sources leave out (#347)", () => {
+	it("moves to that market's search, which says the area is not covered", async () => {
+		expect(await search("fr", { quoi: "pharmacie", ou: "Kyrenia" })).toEqual(
+			searchPage("el-CY", { quoi: listingLabel("farmakeia", "el-CY") ?? "", ou: "Kyrenia" }),
+		);
+		expect(await search("en-GB", { ou: "Girne" })).toEqual(searchPage("el-CY", { ou: "Girne" }));
+		// On Cyprus's own pages, its search says so.
+		expect(await search("el-CY", { quoi: "φαρμακείο", ou: "Κερύνεια" })).toBeNull();
 	});
 });
 

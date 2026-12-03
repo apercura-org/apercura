@@ -836,16 +836,21 @@ test.describe("names a search reads as the patient means them (#288)", () => {
 
 test.describe("a place chosen among the places of its name (#288)", () => {
 	const CHOICE = 'aria-labelledby="places-heading"';
+	/** The search of the place chosen, which lists none of the kind (#347). */
+	const SEARCH_OF_PLACE = /\/(?:gb\/search|cy\/anazitisi)\?quoi=[^&]+&ou=[^&]+&lieu=\d+$/;
 	const cases: {
 		search: string;
-		/** The choice's link, by its name and hint, and where it leads. */
-		choices: [RegExp, RegExp][];
+		/**
+		 * The choice's link, by its name and hint, where it leads, and, when the place lists none of
+		 * the kind, its department's listing the search offers instead (#347).
+		 */
+		choices: [RegExp, RegExp, string?][];
 	}[] = [
 		{
 			search: "/gb/search?quoi=GP&ou=Newton",
 			choices: [
-				[/Newton\s*Stockton-on-Tees/, /\/gb\/gp-practices\/stockton-on-tees$/],
-				[/Newton\s*Birmingham/, /\/gb\/gp-practices\/birmingham$/],
+				[/Newton\s*Stockton-on-Tees/, SEARCH_OF_PLACE, "/gb/gp-practices/stockton-on-tees"],
+				[/Newton\s*Birmingham/, SEARCH_OF_PLACE, "/gb/gp-practices/birmingham"],
 			],
 		},
 		{
@@ -858,8 +863,8 @@ test.describe("a place chosen among the places of its name (#288)", () => {
 		{
 			search: `/cy/anazitisi?quoi=${encodeURIComponent("φαρμακείο")}&ou=${encodeURIComponent("Αγία Μαρίνα")}`,
 			choices: [
-				[/Αγία Μαρίνα\s*Επαρχία Λευκωσίας/, /\/cy\/farmakeia\/eparchia-lefkosias$/],
-				[/Αγία Μαρίνα\s*Επαρχία Πάφου/, /\/cy\/farmakeia\/eparchia-pafou$/],
+				[/Αγία Μαρίνα\s*Επαρχία Λευκωσίας/, SEARCH_OF_PLACE, "/cy/farmakeia/eparchia-lefkosias"],
+				[/Αγία Μαρίνα\s*Επαρχία Πάφου/, SEARCH_OF_PLACE, "/cy/farmakeia/eparchia-pafou"],
 			],
 		},
 		{
@@ -869,13 +874,16 @@ test.describe("a place chosen among the places of its name (#288)", () => {
 	];
 
 	for (const { search, choices } of cases) {
-		for (const [choice, landing] of choices) {
+		for (const [choice, landing, around] of choices) {
 			test(`${decodeURIComponent(search)}: ${choice.source}`, async ({ page }) => {
 				await page.goto(search);
 				const places = page.locator(`[${CHOICE}]`);
 				await expect(places.locator("li")).toHaveCount(2);
 				await places.getByRole("link", { name: choice }).click();
 				await expect(page).toHaveURL(landing);
+				if (around) {
+					await expect(page.getByRole("main").locator(`a[href="${around}"]`)).toBeVisible();
+				}
 				// Never the place unknown, never the same question again (the page left stays in the
 				// document, hidden, for a return: only the page shown counts).
 				await expect(page.getByRole("main").locator(`[${CHOICE}]`)).toHaveCount(0);
@@ -907,17 +915,14 @@ test.describe("a place chosen among the places of its name (#288)", () => {
 		expect(counts.sort()).toEqual([0, 1]);
 	});
 
-	test("an old link with a department code in brackets still names its place", async ({
-		request,
-	}) => {
-		const response = await request.get(
+	test("an old link with a department code in brackets still names its place", async ({ page }) => {
+		// Paphos's Αγία Μαρίνα lists no pharmacy: the search says so and offers its district's.
+		await page.goto(
 			`/cy/anazitisi?quoi=${encodeURIComponent("φαρμακείο")}&ou=${encodeURIComponent("Αγία Μαρίνα (6)")}`,
-			{ maxRedirects: 0 },
 		);
-		expect(response.status()).toBe(307);
-		expect(new URL(response.headers().location ?? "", "http://localhost").pathname).toBe(
-			"/cy/farmakeia/eparchia-pafou",
-		);
+		const main = page.getByRole("main");
+		await expect(main.locator(`[${CHOICE}]`)).toHaveCount(0);
+		await expect(main.locator('a[href="/cy/farmakeia/eparchia-pafou"]')).toBeVisible();
 	});
 });
 
@@ -980,5 +985,69 @@ test.describe("a place found by another of its names (#221)", () => {
 		await expect(option).toContainText("Dublin");
 		await option.click();
 		await expect(where).toHaveValue("Tallaght");
+	});
+});
+
+/*
+ * A search that finds nothing in a place says why (#347), over the SYNTHETIC fixtures: a town
+ * whose county lists the kind but not the town itself (Killarney's pharmacies, Kerry's
+ * elsewhere), a town of an area its market's sources leave out (Åland's Mariehamn, Brussels, the
+ * German-speaking Community's Eupen), never a silent widening to the department's page.
+ */
+test.describe("a search with nothing in its place says why (#347)", () => {
+	test("a town with none of the kind offers the nearest places and its county's list", async ({
+		page,
+		request,
+	}) => {
+		const path = "/ie/search?quoi=pharmacy&ou=Killarney";
+		expect((await request.get(path, { maxRedirects: 0 })).status()).toBe(200);
+		await page.goto(path);
+		const main = page.getByRole("main");
+		await expect(main.getByRole("heading", { level: 2 }).first()).toContainText(
+			"none listed in Killarney",
+		);
+		await expect(main.locator('a[href="/ie/pharmacy/kerry"]')).toBeVisible();
+		await expect(main.locator('a[href^="/ie/pharmacy/kerry/"]').first()).toBeVisible();
+		expect(await axeViolations(page)).toEqual([]);
+	});
+
+	test("Åland, which the Service Catalogue does not cover, is said not to be covered", async ({
+		page,
+	}) => {
+		await page.goto("/fi/haku?quoi=centralsjukhus&ou=Mariehamn");
+		const main = page.getByRole("main");
+		await expect(main.getByRole("heading", { name: /ei vielä mukana/ })).toBeVisible();
+		await expect(main).toContainText("Ahvenanmaa, joka järjestää itse terveydenhuoltonsa");
+		// The home no longer names Åland among the organisers whose locations it lists.
+		await page.goto("/fi");
+		await expect(page.getByRole("main")).not.toContainText("Helsingin kaupunki, Ahvenanmaa");
+	});
+
+	test("a name searched in Brussels says which of its places of care are not listed", async ({
+		page,
+	}) => {
+		await page.goto("/be/zoeken?quoi=Saint-Pierre&ou=Bruxelles");
+		await expect(page.getByRole("main")).toContainText(
+			"Gemeenschappelijke Gemeenschapscommissie (Iriscare)",
+		);
+		await page.goto("/be-fr/recherche?quoi=Saint-Pierre&ou=Bruxelles");
+		await expect(page.getByRole("main")).toContainText(
+			"Commission communautaire commune (Iriscare)",
+		);
+	});
+
+	test("Eupen's care homes: the German-speaking Community's are not listed, Liège's are", async ({
+		page,
+		request,
+	}) => {
+		const path = "/be/zoeken?quoi=woonzorgcentrum&ou=Eupen";
+		expect((await request.get(path, { maxRedirects: 0 })).status()).toBe(200);
+		await page.goto(path);
+		const main = page.getByRole("main");
+		await expect(main).toContainText("Duitstalige Gemeenschap");
+		await expect(main.locator('a[href="/be/woonzorgcentra/luik"]')).toBeVisible();
+		// The province's listing says it too.
+		await page.goto("/be/woonzorgcentra/luik");
+		await expect(page.getByRole("main")).toContainText("Duitstalige Gemeenschap");
 	});
 });

@@ -6,7 +6,9 @@ import { headers } from "next/headers";
 import { connection } from "next/server";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { ReactNode } from "react";
 import { HomeSearch } from "~/components/home-search";
+import { CountLinks } from "~/components/listing";
 import { PageFrame } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { RegionalGapNotice } from "~/components/regional-gap-notice";
@@ -16,13 +18,15 @@ import { clientEnv } from "~/env";
 import { CATALOG_LANGUAGES, type MarketCountry, marketOf, marketOfSegment } from "~/i18n/locales";
 import { Link, redirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
+import { type AreaGap, areaGapNamed, areaGapOf } from "~/lib/area-gaps";
+import { forListing } from "~/lib/croatian-wording";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { resolveSearchTerm } from "~/lib/listing-index";
 import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
 import { pageHrefOf } from "~/lib/page-href";
 import { rowsPhoneArg } from "~/lib/phone-reach";
-import { placeHint, placeName } from "~/lib/places";
+import { placeHint, placeInText, placeName } from "~/lib/places";
 import { cardTownLine } from "~/lib/practitioner-view";
 import { listAreas, mayHaveRegionalGap, type RegionalGap, regionalGap } from "~/lib/regional-gap";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
@@ -31,6 +35,7 @@ import { getListingCoverage } from "~/server/queries/hubs";
 import {
 	type EstablishmentResult,
 	findEstablishments,
+	listingAround,
 	type PlaceSuggestion,
 	practiceSitesNamed,
 	SEARCH_PAGE_SIZE,
@@ -108,8 +113,25 @@ type Outcome =
 	 * in München, where Germany lists those of Thüringen and Brandenburg): a gap, not a typo.
 	 */
 	| { kind: "regional_gap"; listingSlug: string; gap: RegionalGap }
+	/**
+	 * Nothing found in a place, said with what the directory knows of it (#347), never widened
+	 * without a word: the care asked is listed around it (`around`: the nearest places that list
+	 * it, and its department's page), or the place lies in an area its market's sources leave out
+	 * (`gap`: the north of Cyprus, Åland, Brussels' non-Flemish places). `place` is null for a town
+	 * of such an area the market has no place for ("Kyrenia"), named as typed (`where`).
+	 */
+	| {
+			kind: "none_here";
+			place: PlaceSuggestion | null;
+			where: string;
+			listingSlug: string | null;
+			around: ListingAround | null;
+			gap: AreaGap | null;
+	  }
 	/** The place is in a country Apercura does not cover yet ("Berlin", "Allemagne"). */
 	| { kind: "not_covered"; country: EuropeanCountry };
+
+type ListingAround = NonNullable<Awaited<ReturnType<typeof listingAround>>>;
 
 /**
  * Applies the search rules, redirecting (307) when the query names a page: an
@@ -147,6 +169,18 @@ async function run(
 	if (wantsPlace && places.length > 1) return { kind: "ambiguous_place", candidates: places };
 	if (wantsPlace && places.length === 0) {
 		if (outside) return { kind: "not_covered", country: outside.country };
+		// A town of an area the market's sources leave out, which it has no place for ("Kyrenia").
+		const gap = query.postcode ? null : areaGapNamed(query.where, country);
+		if (gap) {
+			return {
+				kind: "none_here",
+				place: null,
+				where: query.where,
+				listingSlug: term?.kind === "listing" ? term.slug : null,
+				around: null,
+				gap,
+			};
+		}
 		return {
 			kind: "unknown_place",
 			candidates: await suggestPlaces(query.where || query.postcode || "", 5, country),
@@ -238,6 +272,22 @@ async function run(
 			listAreas(country, coverage.registries),
 		);
 		if (gap) return { kind: "regional_gap", listingSlug: term.slug, gap };
+	}
+	// Nothing in the place: the nearest places that list the care asked, or the area its market
+	// does not cover, rather than an empty list or a silent widening to the department (#347).
+	if (
+		found.results.length === 0 &&
+		establishments.length === 0 &&
+		page === 1 &&
+		place &&
+		!query.near
+	) {
+		const listingSlug = term?.kind === "listing" ? term.slug : null;
+		const gap = areaGapOf(country, place, listingSlug);
+		const around = listingSlug ? await listingAround(listingSlug, place, country) : null;
+		if (gap || around) {
+			return { kind: "none_here", place, where: place.name, listingSlug, around, gap };
+		}
 	}
 	// A French establishment of FINESS+ (#323) named above is not repeated among the results.
 	const shown = new Set(establishments.map((establishment) => establishment.slug));
@@ -466,6 +516,8 @@ async function OutcomeView({
 			);
 		case "not_covered":
 			return <NotCovered locale={locale} country={outcome.country} />;
+		case "none_here":
+			return <NoneHere locale={locale} outcome={outcome} action={browse} />;
 		case "regional_gap":
 			return (
 				<RegionalGapNotice locale={locale} listingSlug={outcome.listingSlug} gap={outcome.gap} />
@@ -512,6 +564,97 @@ async function NotCovered({ locale, country }: { locale: Locale; country: Europe
 					</li>
 				))}
 			</ul>
+		</div>
+	);
+}
+
+/**
+ * Nothing found in a place, and why (#347). An area its market does not cover at all (the north
+ * of Cyprus, Åland) is said not to be covered; an area some of whose places of care are on no
+ * list (Brussels, the German-speaking Community's homes) says which; a kind listed only around
+ * the place ("zdravnik" in Bovec) is said to be none there, with the nearest places that list it
+ * and its department's page, rather than that page without a word.
+ */
+async function NoneHere({
+	locale,
+	outcome,
+	action,
+}: {
+	locale: Locale;
+	outcome: Extract<Outcome, { kind: "none_here" }>;
+	action: ReactNode;
+}) {
+	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	const tGap = await getTranslations({ locale, namespace: "AreaGap" });
+	const tListing = forListing(
+		await getTranslations({ locale, namespace: "Listing" }),
+		outcome.listingSlug,
+	);
+	const labels = await getTaxonomyLabels(locale);
+	const { gap, around, listingSlug } = outcome;
+	const where = outcome.place ? placeName(outcome.place, locale) : outcome.where;
+	const listing = listingSlug ? (labels.listing(listingSlug) ?? listingSlug) : null;
+	const title = gap?.whole
+		? t("regionalGapTitle", { area: where })
+		: listing
+			? t("noneHereTitle", { listing, where })
+			: t("emptyTitle");
+	const department = around
+		? {
+				kind: "department" as const,
+				code: around.department.code,
+				name: around.department.name,
+				departmentCode: around.department.code,
+			}
+		: null;
+	return (
+		<div className="flex flex-col gap-6">
+			<EmptyState
+				title={title}
+				description={gap ? tGap(gap.id) : undefined}
+				action={around ? undefined : action}
+			/>
+			{around && listingSlug && listing && department ? (
+				<section aria-labelledby="around-heading" className={rhythm.group}>
+					<h2 id="around-heading" className={sectionTitle}>
+						{t("noneHereAround", { area: placeName(department, locale) })}
+					</h2>
+					{around.nearest.length > 0 ? (
+						<CountLinks
+							locale={locale}
+							listingSlug={listingSlug}
+							items={around.nearest.map((item) => ({
+								key: item.id,
+								label: item.name,
+								href: {
+									pathname: "/[specialite]/[dept]/[[...rest]]",
+									params: {
+										specialite: listingSlug,
+										dept: item.departmentSlug,
+										rest: [item.slug],
+									},
+								},
+								count: item.practitionerCount,
+							}))}
+						/>
+					) : null}
+					<p>
+						<Link
+							href={{
+								pathname: "/[specialite]/[dept]/[[...rest]]",
+								params: {
+									specialite: listingSlug,
+									dept: around.department.slug,
+									rest: undefined,
+								},
+							}}
+							className={buttonClass("ink")}
+						>
+							{tListing("title", { listing, place: placeInText(department, locale, tListing) })}
+						</Link>
+					</p>
+				</section>
+			) : null}
 		</div>
 	);
 }

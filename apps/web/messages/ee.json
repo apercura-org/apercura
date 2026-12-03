@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: avatud nimekirjad, millest kataloog on koostatud, katavad praegu ainult need piirkonnad: {areas}. Otsige kohta neist mõnes või vaadake kõiki kaetud piirkondi.",
 		"regionalGapBodyMany": "{listing}: avatud nimekirjad, millest kataloog on koostatud, katavad praegu ainult osa piirkondi (kokku {count}), seda veel mitte. Vaadake kõiki kaetud piirkondi.",
 		"regionalGapHub": "Vaata kaetud piirkondi",
+		"noneHereTitle": "{listing} – {where}: kirjeid pole",
+		"noneHereAround": "Lähedal: {area}",
 		"departmentPlace": "Omavalitsus",
 		"regionPlace": "Maakond",
 		"resultsHeading": "Tulemused",

@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: De öppna förteckningar som katalogen bygger på täcker än så länge bara de här områdena: {areas}. Sök på en ort där, eller se alla områden som täcks.",
 		"regionalGapBodyMany": "{listing}: De öppna förteckningar som katalogen bygger på täcker än så länge bara en del av områdena ({count} totalt), inte det här ännu. Se alla områden som täcks.",
 		"regionalGapHub": "Se områdena som täcks",
+		"noneHereTitle": "{listing}: inga i {where}",
+		"noneHereAround": "I närheten: {area}",
 		"departmentPlace": "Län",
 		"regionPlace": "Region",
 		"resultsHeading": "Träffar",

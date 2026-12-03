@@ -288,6 +288,8 @@
 		"regionalGapBody": "{listing}: las listas abiertas de las que se nutre el directorio solo cubren por ahora {areas}. Busque un lugar en esas zonas o consulte todas las zonas cubiertas.",
 		"regionalGapBodyMany": "{listing}: las listas abiertas de las que se nutre el directorio solo cubren por ahora algunas zonas ({count} en total), todavía no esta. Consulte todas las zonas cubiertas.",
 		"regionalGapHub": "Ver las zonas cubiertas",
+		"noneHereTitle": "{listing}: ninguna ficha en {where}",
+		"noneHereAround": "Cerca: {area}",
 		"departmentPlace": "Departamento",
 		"regionPlace": "Región",
 		"resultsHeading": "Resultados",
@@ -325,6 +327,12 @@
 		"bookingOpenSome": "Algunos profesionales sanitarios aceptan reservas en línea: se muestra su próxima hora libre. Para los demás, {phone, select, yes {llame a la consulta o póngase en contacto con el centro.} other {póngase en contacto con la consulta o el centro.}}",
 		"notCoveredTitle": "Apercura todavía no cubre {country}",
 		"notCoveredBody": "Por ahora, Apercura recoge a los profesionales de estos países. Elija uno para buscar allí:"
+	},
+	"AreaGap": {
+		"cyNorth": "This place lies in the areas where the Government of the Republic of Cyprus does not exercise effective control. The open lists this directory is built from do not cover them, so it lists no place of care there.",
+		"aland": "Åland, which organises its own health care, is not covered yet: this directory lists none of its places of care.",
+		"beBrussels": "In Brussels, the lists this directory is built from cover only the places of care the Flemish Community recognises, and the community health centres (maisons médicales): those the Common Community Commission (Iriscare) or the French Community Commission recognise are not listed yet.",
+		"beGermanCommunity": "The care homes of the German-speaking Community (Eupen, Sankt Vith and around) are not listed yet: Wallonia's list leaves them out."
 	},
 	"Practitioner": {
 		"rpps": "RPPS",
@@ -10618,7 +10626,7 @@
 			"service": {
 				"heading": "The service",
 				"body": [
-					"A free directory of the public health service locations of Finland (health centres, hospitals, emergency clinics, dental clinics, maternity and child health clinics, mental health and substance abuse services, rehabilitation units, laboratories and imaging), built from the national Finnish Service Catalogue (Suomi.fi-palvelutietovaranto, PTV), where the wellbeing services counties, the City of Helsinki, Åland and the other public organisers describe them, without advertising, with a space where an organiser can complete its own pages. Pages are places, never the health workers who work there. Pharmacies and private clinics are not listed. The pages are in Finnish; Swedish, Finland’s other national language, is planned."
+					"A free directory of the public health service locations of Finland (health centres, hospitals, emergency clinics, dental clinics, maternity and child health clinics, mental health and substance abuse services, rehabilitation units, laboratories and imaging), built from the national Finnish Service Catalogue (Suomi.fi-palvelutietovaranto, PTV), where the wellbeing services counties, the City of Helsinki and the other public organisers describe them, without advertising, with a space where an organiser can complete its own pages. Pages are places, never the health workers who work there. Pharmacies and private clinics are not listed. The pages are in Finnish; Swedish, Finland’s other national language, is planned."
 				]
 			},
 			"booking": {
@@ -10809,7 +10817,7 @@
 			"service": {
 				"heading": "The service",
 				"body": [
-					"Apercura lists, free of charge, the public health service locations that the wellbeing services counties, the City of Helsinki, Åland and the other public organisers describe in the Finnish Service Catalogue. It lists places, not the health workers who work there, and neither pharmacies nor private clinics. It is a directory only: no appointment is booked through Apercura in Finland, because whether a booking tool must be a registered system connected to Kanta (Act 784/2021) has not been settled. It is run by the provider named in the legal notice.",
+					"Apercura lists, free of charge, the public health service locations that the wellbeing services counties, the City of Helsinki and the other public organisers describe in the Finnish Service Catalogue. It lists places, not the health workers who work there, and neither pharmacies nor private clinics. It is a directory only: no appointment is booked through Apercura in Finland, because whether a booking tool must be a registered system connected to Kanta (Act 784/2021) has not been settled. It is run by the provider named in the legal notice.",
 					"Using the directory requires no account. Using the site means accepting these terms."
 				]
 			},
@@ -10974,8 +10982,8 @@
 		"coverage": {
 			"heading": "Places covered",
 			"body": [
-				"Pages are generated for every service location of the Finnish Service Catalogue linked to a health care service, described by a public organiser: the 21 wellbeing services counties, the City of Helsinki, Åland, HUS and the other public bodies that describe their services there. A location is listed once, under the first kind its services give: a hospital, an emergency clinic, a health centre, a dental clinic, a maternity and child health clinic, a mental health or substance abuse service, a rehabilitation unit, then a laboratory or imaging unit. Every service is shown on the page.",
-				"Not listed: pharmacies (the Finnish Medicines Agency, Fimea, publishes no open-licensed list of pharmacies; its CC BY 4.0 open data covers medicines only), private clinics and practices (the register of private providers states no reuse licence), school and student health care, and the health workers, whom the catalogue does not name.",
+				"Pages are generated for every service location of the Finnish Service Catalogue linked to a health care service, described by a public organiser: the 21 wellbeing services counties, the City of Helsinki, HUS and the other public bodies that describe their services there. A location is listed once, under the first kind its services give: a hospital, an emergency clinic, a health centre, a dental clinic, a maternity and child health clinic, a mental health or substance abuse service, a rehabilitation unit, then a laboratory or imaging unit. Every service is shown on the page.",
+				"Not listed: Åland, which organises its own health care, pharmacies (the Finnish Medicines Agency, Fimea, publishes no open-licensed list of pharmacies; its CC BY 4.0 open data covers medicines only), private clinics and practices (the register of private providers states no reuse licence), school and student health care, and the health workers, whom the catalogue does not name.",
 				"A location is placed at the catalogue’s point. A location without a point is placed at the centre of its municipality: its map position and its distance are then those of the municipality, never of the address."
 			],
 			"kinds": {

@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: atvērtie saraksti, no kuriem veidots katalogs, pagaidām aptver tikai šīs teritorijas: {areas}. Meklējiet vietu kādā no tām vai skatiet visas aptvertās teritorijas.",
 		"regionalGapBodyMany": "{listing}: atvērtie saraksti, no kuriem veidots katalogs, pagaidām aptver tikai daļu teritoriju (kopā {count}), šo vēl ne. Skatiet visas aptvertās teritorijas.",
 		"regionalGapHub": "Skatīt aptvertās teritorijas",
+		"noneHereTitle": "{listing} – {where}: ierakstu nav",
+		"noneHereAround": "Tuvumā: {area}",
 		"departmentPlace": "Pašvaldība",
 		"regionPlace": "Reģions",
 		"resultsHeading": "Rezultāti",

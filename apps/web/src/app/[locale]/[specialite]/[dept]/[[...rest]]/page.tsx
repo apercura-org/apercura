@@ -18,6 +18,7 @@ import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname, type Href, Link, permanentRedirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
+import { listingAreaGapOf } from "~/lib/area-gaps";
 import { forListing } from "~/lib/croatian-wording";
 import { guidesForListing } from "~/lib/guides/catalog";
 import { getTaxonomyLabels, inSentence } from "~/lib/labels";
@@ -233,6 +234,7 @@ export default async function LandingPage({ params }: Props) {
 		resolved;
 	setRequestLocale(locale);
 	const t = forListing(await getTranslations({ locale, namespace: "Listing" }), listingSlug);
+	const tGap = await getTranslations({ locale, namespace: "AreaGap" });
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(listingSlug) ?? listingSlug;
 	const placeName = placeInText(place, locale, t);
@@ -272,14 +274,23 @@ export default async function LandingPage({ params }: Props) {
 	const url = absoluteUrl(resolved.href, locale);
 	const origin = siteOrigin();
 
-	// What the listing covers when its source is partial, said under the lead.
-	const note = coverage
-		? coverage.key === "healthCentreCoverage"
-			? t("healthCentreCoverage", { regions: coverage.places })
-			: t(coverage.key, { states: coverage.places })
-		: gpCoverage
-			? t("gpCoverage")
-			: null;
+	// What the listing covers when its source is partial, said under the lead; and what its area's
+	// lists leave out (Brussels' places of care other than the Flemish Community's, the
+	// German-speaking Community's homes in the province of Liège: #347).
+	const areaGap = listingAreaGapOf(country, place, listingSlug);
+	const note =
+		[
+			coverage
+				? coverage.key === "healthCentreCoverage"
+					? t("healthCentreCoverage", { regions: coverage.places })
+					: t(coverage.key, { states: coverage.places })
+				: gpCoverage
+					? t("gpCoverage")
+					: null,
+			areaGap ? tGap(areaGap.id) : null,
+		]
+			.filter(Boolean)
+			.join(" ") || null;
 
 	const hubHref: Href = isTop
 		? { pathname: "/annuaire/[dept]", params: { dept: department.slug } }

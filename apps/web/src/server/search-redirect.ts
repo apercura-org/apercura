@@ -8,6 +8,7 @@ import {
 	marketOf,
 } from "~/i18n/locales";
 import type { Href } from "~/i18n/navigation";
+import { areaGapNamed } from "~/lib/area-gaps";
 import { standoutPlace } from "~/lib/homonyms";
 import { listingLabel, translateSearchTerm } from "~/lib/listing-index";
 import {
@@ -358,10 +359,15 @@ export async function searchRedirect(
 
 	const chosenPlace = await marketOfPlace(query, home, here, named);
 	if (chosenPlace) {
-		const { country, found, target } = chosenPlace;
-		if (target) return { href: listingHref(target), locale: marketLocaleFor(country, locale) };
-		// The page's own market lists what it finds (homonyms, no listing page, a name), under the
-		// name its places carry ("Roma" for "Rome").
+		const { country, found, target, around } = chosenPlace;
+		// The place's own listing page. A place that lists none of the care asked is never
+		// silently widened to its department's page (#347): the search says it lists none there,
+		// and offers the nearest places that do and the department's page.
+		if (target && !around) {
+			return { href: listingHref(target), locale: marketLocaleFor(country, locale) };
+		}
+		// The page's own market lists what it finds (homonyms, no listing page, a name, a place
+		// with none of the care), under the name its places carry ("Roma" for "Rome").
 		return country === here
 			? null
 			: elsewhere(
@@ -370,8 +376,14 @@ export async function searchRedirect(
 					found.where === query.where ? where : typedWhere({ ...query, where: found.where }),
 				);
 	}
-	// No market knows the place: this page says so when it is a city of a country not covered
-	// yet ("Berlin"), else the chosen market's search does.
+	// No market knows the place. A town of an area an open market's sources leave out
+	// ("Kyrenia"): that market's search says the area is not covered (#347).
+	const gap = query.postcode ? null : areaGapNamed(query.where);
+	if (gap && gap.country !== here) {
+		return elsewhere(gap.country, whoIn(gap.country));
+	}
+	// Else this page says so when it is a city of a country not covered yet ("Berlin"), else the
+	// chosen market's search does.
 	if (named?.kind === "city") {
 		if (!isOpenMarket(named.country.code)) return null;
 		// A city of an open market its places do not know yet ("Barcelona" before Spain's places
