@@ -74,6 +74,8 @@ describe("the Italian adapter", () => {
 			"it-toscana-farmacie",
 			"it-calabria",
 			"it-istat",
+			// The other names its places are found by (#347).
+			"geonames",
 		]);
 		for (const source of italy.registries.slice(0, 3)) {
 			expect(source.publisher).toBe("Ministero della Salute");
@@ -81,14 +83,14 @@ describe("the Italian adapter", () => {
 			expect(source.licenceUrl).toBe("https://www.dati.gov.it/iodl/2.0/");
 			expect(source.attribution).toMatch(/^Fonte: Ministero della Salute, .+, IODL 2\.0$/);
 		}
-		const istat = italy.registries.at(-1);
+		const istat = italy.registries.find((source) => source.id === "it-istat");
 		expect(istat?.licence).toBe("CC BY 4.0");
 		expect(istat?.attribution).toMatch(/^Fonte: Istat, .+ al 1° gennaio \d{4}, CC BY 4\.0/);
 		expect(istat?.provides).toEqual(["places"]);
 	});
 
 	it("names each regional list with its publisher, its open licence and its attribution (#331)", () => {
-		const regional = italy.registries.slice(3, -1);
+		const regional = italy.registries.slice(3, -2);
 		expect(Object.fromEntries(regional.map((source) => [source.id, source.licence]))).toEqual({
 			"it-piemonte-strutture": "CC BY 4.0",
 			"it-piemonte-residenze": "CC BY 4.0",

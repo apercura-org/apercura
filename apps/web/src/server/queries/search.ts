@@ -349,16 +349,29 @@ export async function suggestPlaces(
 		);
 	}
 	// A name typed whole comes first, a place's own or another of its names, before the names it
-	// only resembles: "Kirkenes", a town of Sør-Varanger, before Birkenes, a municipality.
-	const rows = await sql<(PlaceSuggestion & { matched: string; exact: boolean })[]>`
-		SELECT found.* FROM (
+	// only resembles: "Kirkenes", a town of Sør-Varanger, before Birkenes, a municipality. Another
+	// name several places go by (a village's name in seven towns) comes after the places whose own
+	// name holds the name as a whole word: "Dubrava" offers Zagreb's districts Gornja Dubrava and
+	// Donja Dubrava before the villages of that name in other towns (#347). One place's other name
+	// still comes before them: Jessheim, Ullensaker's town, before Jessheim Nord.
+	const whole = (name: PendingQuery<Row[]>) =>
+		sql`(' ' || ${name} || ' ') LIKE ('% ' || ${v()} || ' %')`;
+	const rows = await sql<
+		(PlaceSuggestion & { matched: string; exact: boolean; whole: boolean; shared: number })[]
+	>`
+		SELECT ranked.* FROM (
+		SELECT found.*,
+			count(*) FILTER (WHERE found.exact AND found.alias IS NOT NULL) OVER () AS shared
+		FROM (
 			(SELECT ${sql.unsafe(placeColumns("p"))}, directory.text_norm(p.name) AS matched,
-				directory.text_norm(p.name) = ${v()} AS exact
+				directory.text_norm(p.name) = ${v()} AS exact,
+				${whole(sql`directory.text_norm(p.name)`)} AS whole
 			FROM directory.places p
 			LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
 				AND d.code = p.department_code
 			WHERE p.id IN (${joined(sql, matches, " UNION ")})
 			ORDER BY (directory.text_norm(p.name) = ${v()}) DESC,
+				${whole(sql`directory.text_norm(p.name)`)} DESC,
 				(directory.text_norm(p.name) LIKE ${v()} || '%') DESC,
 				word_similarity(${v()}, directory.text_norm(p.name)) DESC,
 				p.population DESC NULLS LAST, p.id
@@ -367,7 +380,7 @@ export async function suggestPlaces(
 			-- Their other names, the best-matching one of each place, in the script typed.
 			(SELECT * FROM (
 				SELECT DISTINCT ON (p.id) ${sql.unsafe(placeColumns("p", "n.name"))}, n.name_key AS matched,
-					n.name_key = ${k()} AS exact
+					n.name_key = ${k()} AS exact, false AS whole
 				FROM directory.place_names n
 				JOIN directory.places p ON p.id = n.place_id
 				LEFT JOIN directory.places d ON d.country = p.country AND d.kind = 'department'
@@ -382,13 +395,21 @@ export async function suggestPlaces(
 				word_similarity(${k()}, other.matched) DESC, other.population DESC NULLS LAST, other.id
 			LIMIT ${limit})
 		) found
-		ORDER BY found.exact DESC, (found.matched LIKE ${k()} || '%') DESC,
-			word_similarity(${k()}, found.matched) DESC, (found.alias IS NULL) DESC,
-			found.population DESC NULLS LAST, found.id
+		) ranked
+		ORDER BY CASE
+				WHEN ranked.exact AND ranked.alias IS NULL THEN 0
+				WHEN ranked.exact AND ranked.shared = 1 THEN 1
+				WHEN ranked.whole THEN 2
+				WHEN ranked.exact THEN 3
+				ELSE 4
+			END,
+			(ranked.matched LIKE ${k()} || '%') DESC,
+			word_similarity(${k()}, ranked.matched) DESC, (ranked.alias IS NULL) DESC,
+			ranked.population DESC NULLS LAST, ranked.id
 	`;
 	return withoutPlacesOfCity(oncePerPlace(rows), country)
 		.slice(0, limit)
-		.map(({ matched: _, exact: __, ...place }) => place);
+		.map(({ matched: _, exact: __, whole: ___, shared: ____, ...place }) => place);
 }
 
 /**

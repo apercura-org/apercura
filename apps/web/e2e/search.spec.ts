@@ -960,6 +960,13 @@ test.describe("a place found by another of its names (#221)", () => {
 		["/cy/anazitisi?ou=Limassol", "Λεμεσός"],
 		["/nl/zoeken?ou=Scheveningen", "s-Gravenhage"],
 		["/nl/zoeken?ou=Snits", "Súdwest-Fryslân"],
+		// #347: an Austrian Gemeinde's locality, an Italian comune's frazione and German name, a
+		// Maltese locality's English name, a French commune's former commune.
+		[`/at/suche?ou=${encodeURIComponent("Göss")}`, "Leoben"],
+		["/it/cerca?ou=Fregene", "Fiumicino"],
+		["/it/cerca?ou=Bozen", "Bolzano"],
+		[`/mt/search?ou=${encodeURIComponent("St Julian's")}`, "San Ġiljan"],
+		["/fr/recherche?ou=Ancienne-Commune-Fictive", "Bron"],
 	] as const) {
 		test(`${decodeURIComponent(path)} lists the places of care of ${place}`, async ({ page }) => {
 			await page.goto(path);
@@ -985,6 +992,23 @@ test.describe("a place found by another of its names (#221)", () => {
 		await expect(option).toContainText("Dublin");
 		await option.click();
 		await expect(where).toHaveValue("Tallaght");
+	});
+
+	test("Marsalforn is Żebbuġ (Gozo)'s, in the suggestions and the search (#347)", async ({
+		page,
+	}) => {
+		await page.goto("/mt/search");
+		const where = searchField(page, "ou");
+		await where.click();
+		await where.pressSequentially("Marsalf");
+		const option = page.getByRole("option", { name: /Marsalforn/ });
+		await expect(option).toBeVisible();
+		await expect(option).toContainText("Żebbuġ (Gozo)");
+		// Żebbuġ lists no pharmacy of its own: whatever the search offers instead, never an
+		// unknown place.
+		await page.goto("/mt/search?quoi=pharmacy&ou=Marsalforn");
+		await expect(page.getByRole("main")).not.toContainText("do not know the place");
+		await expect(page.getByRole("main")).toContainText("Gozo");
 	});
 });
 

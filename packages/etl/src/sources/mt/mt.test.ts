@@ -18,7 +18,7 @@ import {
 	parseMtPharmacies,
 	streetOf,
 } from "./pharmacies";
-import { buildMtPlaceRows, localityAliases, parseMtPlaces } from "./places";
+import { buildMtPlaceRows, localityAliases, mtPlaceNameRows, parseMtPlaces } from "./places";
 
 describe("the Medicines Authority's register", () => {
 	it("reads the catalogue record's publisher, licence and date", () => {
@@ -177,6 +177,18 @@ describe("Malta's places", () => {
 		expect(again.find((row) => row.code === "01101")?.slug).toBe("valletta-old");
 		expect(localityAliases("02611")).toEqual(["Ir-Rabat (Għawdex)", "Victoria"]);
 		expect(localityAliases("01214")).toEqual(["Fleur-de-Lys"]);
+	});
+
+	it("gives the search the localities' other names, the Maltese one tagged (#347)", () => {
+		const rows = mtPlaceNameRows(["02666", "01214", "01117"]);
+		expect(rows).toEqual([
+			{ kind: "commune", code: "02666", name: "Iż-Żebbuġ (Għawdex)", lang: "mt" },
+			{ kind: "commune", code: "02666", name: "Marsalforn", lang: null },
+			{ kind: "commune", code: "01214", name: "Fleur-de-Lys", lang: null },
+			// Fgura's Maltese name is "Il-Fgura": another name too.
+			{ kind: "commune", code: "01117", name: "Il-Fgura", lang: "mt" },
+		]);
+		expect(mtPlaceNameRows(["99999"])).toEqual([]);
 	});
 });
 

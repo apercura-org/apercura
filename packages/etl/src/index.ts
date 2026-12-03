@@ -191,10 +191,13 @@ Commands:
   etl:place-names
                 Import the other names of a market's places from GeoNames (CC BY 4.0):
                 the localities inside its municipalities (Visby, Mölnlycke, Ivalo,
-                Jessheim), exonyms (Famagusta) and Cyrillic names (Нарва, Рига), which the
-                search finds the place by. --country se, fi, ee, lv, lt, cy, nl, be, no or sk
-                (several, comma separated), after the market's places; --source-dir reads <CC>.txt and
-                <CC>-alternatenames.txt (or .zip) instead of downloading them.
+                Jessheim, Oberzeiring, Lampedusa), exonyms (Famagusta) and Cyrillic names
+                (Нарва, Рига), which the search finds the place by. --country se, fi, ee,
+                lv, lt, cy, nl, be, no, sk, at or it (several, comma separated), after the
+                market's places; --source-dir reads <CC>.txt and <CC>-alternatenames.txt (or
+                .zip) instead of downloading them. --country fr reads geo.api's former
+                communes instead (Berneval-le-Grand in Petit-Caux; --source-dir:
+                communes-deleguees.json).
   etl:outbox    Send pending cache invalidations to the web app. --markets nl,be
                 (comma separated) first enqueues those markets' tags (market:<cc>):
                 their home figures and directory index are expired too.

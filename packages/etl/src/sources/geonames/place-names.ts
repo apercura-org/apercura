@@ -20,7 +20,8 @@
  *   Ullensaker), a Finnish one by its third-level code (Ivalo in Inari), a
  *   Cypriot district by its first-level code (Famagusta, whose town is outside the areas the
  *   census covers, in the district of Αμμόχωστος), a Belgian municipality by its fourth-level
- *   code, Statbel's NIS code (Borgerhout in Antwerpen).
+ *   code, Statbel's NIS code (Borgerhout in Antwerpen), an Austrian Gemeinde and an Italian
+ *   comune by their third-level code (Oberzeiring in Pölstal, Lampedusa in Lampedusa e Linosa).
  *
  * A name several localities give to different places stays with the largest when it has ten
  * times the people of the next one (Södermalm, Stockholm's district, not the hamlet of
@@ -83,6 +84,14 @@ export const GEONAMES_MARKETS: Readonly<Record<string, GeonamesMarket>> = {
 	// code: Podbrezová's parts, the Hungarian names of the south's towns (Dunaszerdahely for
 	// Dunajská Streda, Losonc for Lučenec).
 	SK: { container: { admin: 3, kind: "commune" } },
+	// A Gemeinde's code (Statistik Austria's Gemeindekennziffer, `62044`) is the locality's
+	// third-level code: the former Gemeinden merged in 2015 and since, now localities of the new
+	// one (Oberzeiring in Pölstal, #347).
+	AT: { container: { admin: 3, kind: "commune" } },
+	// A comune's ISTAT code (`084020`) is the locality's third-level code: the frazioni and main
+	// localities of a comune named otherwise (Lampedusa in Lampedusa e Linosa, #347), the German
+	// names of South Tyrol's towns (Bozen for Bolzano).
+	IT: { container: { admin: 3, kind: "commune" } },
 };
 
 /** How far a locality may be from the place whose name it bears (its centre). */

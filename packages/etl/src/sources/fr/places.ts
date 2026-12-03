@@ -9,7 +9,10 @@
  *
  * Former communes (communes déléguées and associées of a merger) are not
  * places: `etl:fr` reads them on every run to place a structure the registry
- * still files under one of their codes in the commune that absorbed it.
+ * still files under one of their codes in the commune that absorbed it, and
+ * `etl:place-names --country fr` writes their names as the other names of that
+ * commune (`directory.place_names`, source `fr-former-communes`), which "Où ?"
+ * finds it by ("Berneval-le-Grand" for Petit-Caux, #347).
  */
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -18,6 +21,7 @@ import { communeSlug, departmentSlug, regionSlug } from "@apercura/core";
 import { SOURCE_DIR_FILES } from "../../config";
 import type { Sql } from "../../lib/db";
 import { fetchJson } from "../../lib/files";
+import { type PlaceNameRow, type PlaceNamesStats, writePlaceNames } from "../../lib/place-names";
 import { type ExistingPlace, type PlaceRow, type PlacesStats, writePlaces } from "../../lib/places";
 
 type GeoPoint = { type: "Point"; coordinates: [number, number] };
@@ -129,6 +133,45 @@ export function formerCommuneTargets(list: readonly GeoFormerCommune[]): Map<str
 		targets.set(code, target);
 	}
 	return targets;
+}
+
+/** The source of the former communes' names in `directory.place_names`. */
+export const FR_FORMER_NAMES_SOURCE = "fr-former-communes";
+
+/**
+ * The names of the former communes, each on the commune that absorbed it (`chefLieu`), its own
+ * code included (the commune déléguée that bears the new commune's code keeps its old name:
+ * Saint-Martin-en-Campagne in Petit-Caux). A code the source gives two different chefs-lieux is
+ * left out, as `formerCommuneTargets` leaves it out.
+ */
+export function formerCommuneNameRows(list: readonly GeoFormerCommune[]): PlaceNameRow[] {
+	const byCode = new Map<string, { name: string; target: string } | null>();
+	for (const former of list) {
+		const code = former.code?.trim();
+		const target = former.chefLieu?.trim();
+		const name = former.nom?.trim();
+		if (!code || !target || !name) continue;
+		const known = byCode.get(code);
+		if (known === undefined) byCode.set(code, { name, target });
+		else if (known && known.target !== target) byCode.set(code, null);
+	}
+	return [...byCode.values()].flatMap((entry) =>
+		entry ? [{ kind: "commune" as const, code: entry.target, name: entry.name, lang: null }] : [],
+	);
+}
+
+/** Writes the former communes' names (source `fr-former-communes`). */
+export async function importFrFormerCommuneNames(
+	sql: Sql,
+	list: readonly GeoFormerCommune[],
+): Promise<{ formerCommunes: number; names: PlaceNamesStats }> {
+	const names = await writePlaceNames(
+		sql,
+		"FR",
+		FR_FORMER_NAMES_SOURCE,
+		formerCommuneNameRows(list),
+	);
+	return { formerCommunes: list.length, names };
 }
 
 export async function readPlaceSources(dir: string): Promise<PlaceSources> {
