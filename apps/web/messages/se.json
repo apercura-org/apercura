@@ -295,7 +295,8 @@
 			"label": "Källa",
 			"name": "Läkemedelsverket och Västra Götalandsregionen",
 			"updated": "Uppdaterad",
-			"retrieved": "Hämtad"
+			"retrieved": "Hämtad",
+			"checked": "Kontrollerad mot källan"
 		},
 		"action": {
 			"title": "Kontakt",

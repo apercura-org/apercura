@@ -295,7 +295,8 @@
 			"label": "Kilde",
 			"name": "Enhetsregisteret, Brønnøysundregistrene (NLOD 2.0)",
 			"updated": "Oppdatert",
-			"retrieved": "Hentet"
+			"retrieved": "Hentet",
+			"checked": "Kontrollert mot kilden"
 		},
 		"action": {
 			"title": "Timer",

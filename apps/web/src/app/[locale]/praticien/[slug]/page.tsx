@@ -37,6 +37,7 @@ import { type Locale, routing } from "~/i18n/routing";
 import { croatianSourceDates } from "~/lib/croatian-wording";
 import { relatedGuides } from "~/lib/guides/catalog";
 import { genderOf, getTaxonomyLabels, inSentence } from "~/lib/labels";
+import { sourcesCheckedAt } from "~/lib/legal/checked";
 import { professionFees, professionSlugOf, showsBillingFacts } from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
 import { ownerContentOf } from "~/lib/owner-content";
@@ -299,6 +300,8 @@ export default async function PractitionerPage({ params }: Props) {
 	const identifier = displayId(payload);
 	// The stamp prints the register's own code, never the page key Apercura derives from it (#354).
 	const stampCode = registerCode(payload);
+	// The day the market's sources were last read, as its data page gives it (#354).
+	const checkedAt = await sourcesCheckedAt(marketOf(locale));
 	const {
 		sources,
 		slovenianDates,
@@ -548,6 +551,8 @@ export default async function PractitionerPage({ params }: Props) {
 							source={[...new Set(factSources)].join("; ")}
 							updatedLabel={sourceDates ? tP("source.retrieved") : tP("source.updated")}
 							updatedAt={page.updatedAt}
+							checkedLabel={tP("source.checked")}
+							checkedAt={checkedAt}
 							sourceDatesLabel={tInstitutional("sourceDates.label")}
 							sourceDates={sourceDates}
 						/>

@@ -20,6 +20,7 @@ import {
 	mixedCount,
 } from "~/lib/croatian-wording";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
+import { sourcesCheckedAt } from "~/lib/legal/checked";
 import { pageRegistryIds, showsBillingFacts } from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
 import { isEstablishmentRow, pageHrefOf } from "~/lib/page-href";
@@ -120,6 +121,8 @@ export async function ListingFacts({
 			source={t("facts.sources")}
 			updatedLabel={tP("source.updated")}
 			updatedAt={updatedAt}
+			checkedLabel={tP("source.checked")}
+			checkedAt={await sourcesCheckedAt(country)}
 			sourceDatesLabel={tInstitutional("sourceDates.label")}
 			sourceDates={sourceDates}
 		/>

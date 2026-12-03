@@ -295,7 +295,8 @@
 			"label": "Źródło",
 			"name": "Rejestr Podmiotów Wykonujących Działalność Leczniczą (Centrum e-Zdrowia), CC BY 4.0",
 			"updated": "Zaktualizowano",
-			"retrieved": "Pobrano"
+			"retrieved": "Pobrano",
+			"checked": "Sprawdzono w źródle"
 		},
 		"action": {
 			"title": "Rejestracja",

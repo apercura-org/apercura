@@ -372,7 +372,8 @@
 			"label": "Quelle",
 			"name": "Annuaire Santé, Agence du numérique en santé",
 			"updated": "Aktualisiert",
-			"retrieved": "Abgerufen"
+			"retrieved": "Abgerufen",
+			"checked": "Mit der Quelle abgeglichen"
 		},
 		"action": {
 			"title": "Termine",

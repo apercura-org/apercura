@@ -372,7 +372,8 @@
 			"label": "Fonte",
 			"name": "Annuaire Santé, Agence du numérique en santé",
 			"updated": "Aggiornato",
-			"retrieved": "Consultato"
+			"retrieved": "Consultato",
+			"checked": "Verificato sulla fonte"
 		},
 		"action": {
 			"title": "Appuntamenti",

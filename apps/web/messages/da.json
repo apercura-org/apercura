@@ -331,7 +331,8 @@
 			"label": "Kilde",
 			"name": "Lægemiddelstyrelsen",
 			"updated": "Opdateret",
-			"retrieved": "Hentet"
+			"retrieved": "Hentet",
+			"checked": "Kontrolleret mod kilden"
 		},
 		"action": {
 			"title": "Kontakt",

@@ -372,7 +372,8 @@
 			"label": "Source",
 			"name": "Annuaire Santé, Agence du numérique en santé",
 			"updated": "Mise à jour",
-			"retrieved": "Récupéré"
+			"retrieved": "Récupéré",
+			"checked": "Vérifié auprès de la source"
 		},
 		"action": {
 			"title": "Rendez-vous",

@@ -331,7 +331,8 @@
 			"label": "Heimild",
 			"name": "Lyfjastofnun",
 			"updated": "Uppfært",
-			"retrieved": "Sótt"
+			"retrieved": "Sótt",
+			"checked": "Borið saman við heimildina"
 		},
 		"action": {
 			"title": "Samband",
