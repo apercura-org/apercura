@@ -18,7 +18,7 @@ import {
 	splitOneLineAddress,
 } from "./bso";
 import { parseCareInspectorate, parsePhsHospitals, parseRqia } from "./care";
-import { cqcKind, parseCqc } from "./cqc";
+import { cqcKind, cqcPhone, parseCqc } from "./cqc";
 import { namesAPersonStrictly, serviceDisplayName } from "./names";
 import { parseOdsPractices } from "./ods";
 import { latestResourceUrl } from "./phs";
@@ -126,6 +126,20 @@ describe("the CQC's care directory (#325)", () => {
 		expect(cqcKind("Dentist")).toBe(GB_DENTAL_PRACTICE);
 		expect(cqcKind("Homecare agencies|Supported living")).toBeNull();
 		expect(cqcKind("Doctors/GPs")).toBeNull();
+	});
+
+	it("reads a phone written without its leading zero, as since the file of 2 December 2026 (#364)", () => {
+		expect(cqcPhone("1244350500")).toBe("+441244350500");
+		expect(cqcPhone("2081910095")).toBe("+442081910095");
+		expect(cqcPhone("169772345")).toBe("+44169772345");
+		expect(cqcPhone("01244 350500")).toBe("+441244350500");
+		expect(cqcPhone("02476 647000")).toBe("+442476647000");
+		// Still not a UK number: too short, too long, or an exponent from a spreadsheet.
+		expect(cqcPhone("30012323")).toBeNull();
+		expect(cqcPhone("20812345678")).toBeNull();
+		expect(cqcPhone("7.9499E+20")).toBeNull();
+		expect(cqcPhone("")).toBeNull();
+		expect(cqcPhone(null)).toBeNull();
 	});
 
 	it("reads past the preamble, without the provider, a person's name or a mobile", () => {
