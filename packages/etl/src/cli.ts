@@ -115,7 +115,14 @@ import {
 } from "./sources/ee/places";
 import { fetchEsPlaceSources, importEsPlaces, readEsPlaceSources } from "./sources/es/places";
 import { fetchFiPlaceSources, importFiPlaces, readFiPlaceSources } from "./sources/fi/places";
-import { fetchPlaceSources, importPlaces, readPlaceSources } from "./sources/fr/places";
+import {
+	fetchFormerCommunes,
+	fetchPlaceSources,
+	importFrFormerCommuneNames,
+	importPlaces,
+	readFormerCommunes,
+	readPlaceSources,
+} from "./sources/fr/places";
 import { fetchGbPlaceSources, importGbPlaces, readGbPlaceSources } from "./sources/gb/places";
 import {
 	fetchGeonames,
@@ -565,10 +572,13 @@ async function main(): Promise<number> {
 				.split(",")
 				.map((code) => code.trim().toUpperCase())
 				.filter(Boolean);
-			const unknown = countries.filter((code) => !GEONAMES_MARKETS[code]);
+			// France's other names are its former communes', from geo.api (#347); the other
+			// markets' are GeoNames'.
+			const known = [...Object.keys(GEONAMES_MARKETS), "FR"];
+			const unknown = countries.filter((code) => !known.includes(code));
 			if (countries.length === 0 || unknown.length > 0) {
 				throw new Error(
-					`--country: one or more of ${Object.keys(GEONAMES_MARKETS).join(", ").toLowerCase()} (got ${unknown.join(", ") || "none"})`,
+					`--country: one or more of ${known.join(", ").toLowerCase()} (got ${unknown.join(", ") || "none"})`,
 				);
 			}
 			const sourceDir = flags.get("source-dir");
@@ -578,14 +588,27 @@ async function main(): Promise<number> {
 					VALUES (${`${country.toLowerCase()}-place-names`}, 'running', '{}'::jsonb) RETURNING id
 				`;
 				const dir =
-					typeof sourceDir === "string"
+					typeof sourceDir === "string" || country === "FR"
 						? null
 						: await mkdtemp(join(tmpdir(), `apercura-etl-geonames-${country.toLowerCase()}-`));
 				try {
-					const localities = dir
-						? await fetchGeonames(dir, country, process.env.ETL_GEONAMES_URL || undefined)
-						: await readGeonames(String(sourceDir), country);
-					const stats = await importGeonamesPlaceNames(sql, country, localities);
+					const stats =
+						country === "FR"
+							? await importFrFormerCommuneNames(
+									sql,
+									typeof sourceDir === "string"
+										? await readFormerCommunes(sourceDir)
+										: await fetchFormerCommunes(
+												process.env.ETL_GEO_API_URL || "https://geo.api.gouv.fr",
+											),
+								)
+							: await importGeonamesPlaceNames(
+									sql,
+									country,
+									dir
+										? await fetchGeonames(dir, country, process.env.ETL_GEONAMES_URL || undefined)
+										: await readGeonames(String(sourceDir), country),
+								);
 					await sql`
 						UPDATE directory.etl_runs
 						SET status = 'succeeded', stats = ${JSON.stringify(stats)}::text::jsonb, finished_at = now()

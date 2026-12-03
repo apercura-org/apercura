@@ -205,8 +205,10 @@ jobs:
           bun run etl:places --country is --source-dir packages/etl/fixtures/is
           bun run etl:is --source-dir packages/etl/fixtures/is --offline
       # After every market's places: the other names the search finds them by (#221).
-      - name: Import the synthetic other names of places (GeoNames)
-        run: bun run etl:place-names --country se,fi,ee,lv,lt,cy,nl,be,no --source-dir packages/etl/fixtures/geonames
+      - name: Import the synthetic other names of places (GeoNames, France's former communes)
+        run: |
+          bun run etl:place-names --country se,fi,ee,lv,lt,cy,nl,be,no,at,it --source-dir packages/etl/fixtures/geonames
+          bun run etl:place-names --country fr --source-dir packages/etl/fixtures/fr
       - name: Install Chromium
         working-directory: apps/web
         run: bunx playwright install --with-deps chromium

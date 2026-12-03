@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { buildPlaceRows, formerCommuneTargets, type PlaceSources } from "./places";
+import {
+	buildPlaceRows,
+	formerCommuneNameRows,
+	formerCommuneTargets,
+	type PlaceSources,
+} from "./places";
 
 const sources: PlaceSources = {
 	regions: [{ code: "11", nom: "Île-de-France" }],
@@ -148,5 +153,30 @@ describe("formerCommuneTargets", () => {
 			{ nom: "Seynod", code: "74268", type: "commune-deleguee", chefLieu: "74010" },
 		]);
 		expect(Object.fromEntries(targets)).toEqual({ "74268": "74010" });
+	});
+});
+
+describe("formerCommuneNameRows", () => {
+	it("names the commune that absorbed each former commune by its old name (#347)", () => {
+		const rows = formerCommuneNameRows([
+			{ nom: "Berneval-le-Grand", code: "76081", type: "commune-deleguee", chefLieu: "76618" },
+			// The déléguée bearing the new commune's code keeps its old name too.
+			{
+				nom: "Saint-Martin-en-Campagne",
+				code: "76618",
+				type: "commune-deleguee",
+				chefLieu: "76618",
+			},
+			{ nom: "Sans chef-lieu", code: "01001", type: "commune-deleguee", chefLieu: null },
+			{ nom: "Deux fois", code: "02002", type: "commune-deleguee", chefLieu: "02100" },
+			{ nom: "Deux fois", code: "02002", type: "commune-associee", chefLieu: "02200" },
+			{ nom: "Seynod", code: "74268", type: "commune-deleguee", chefLieu: "74010" },
+			{ nom: "Seynod", code: "74268", type: "commune-deleguee", chefLieu: "74010" },
+		]);
+		expect(rows).toEqual([
+			{ kind: "commune", code: "76618", name: "Berneval-le-Grand", lang: null },
+			{ kind: "commune", code: "76618", name: "Saint-Martin-en-Campagne", lang: null },
+			{ kind: "commune", code: "74010", name: "Seynod", lang: null },
+		]);
 	});
 });

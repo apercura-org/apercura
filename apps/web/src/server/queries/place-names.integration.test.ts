@@ -154,6 +154,41 @@ describe.skipIf(!url)(
 			await otherName(famagusta, "CY", "Famagusta");
 			await otherName(famagusta, "CY", "Фамагуста");
 
+			// #347: a Maltese locality's part, an Italian comune's main locality, an Austrian
+			// Gemeinde's and a French commune's former communes.
+			const zebbugGozo = await place("MT", "commune", "02666", "Żebbuġ (Gozo)", {
+				department: "026",
+			});
+			await otherName(zebbugGozo, "MT", "Marsalforn", "mt-places");
+			const lampedusa = await place("IT", "commune", "084020", "Lampedusa e Linosa", {
+				department: "084",
+			});
+			await otherName(lampedusa, "IT", "Lampedusa");
+			const polstal = await place("AT", "commune", "62044", "Pölstal", { department: "6" });
+			await otherName(polstal, "AT", "Oberzeiring");
+			const petitCaux = await place("FR", "commune", "76618", "Petit-Caux", { department: "76" });
+			await otherName(petitCaux, "FR", "Berneval-le-Grand", "fr-former-communes");
+			await otherName(petitCaux, "FR", "Saint-Martin-en-Campagne", "fr-former-communes");
+			await place("FR", "commune", "62118", "Berneville", { department: "62" });
+
+			// Croatia (#347): Zagreb's districts Gornja and Donja Dubrava, a municipality of the name,
+			// and villages of the name in seven other towns.
+			await place("HR", "commune", "hr-dubrava", "Dubrava", { department: "1" });
+			await place("HR", "commune", "hr-gornja-dubrava", "Gornja Dubrava", { department: "21" });
+			await place("HR", "commune", "hr-donja-dubrava", "Donja Dubrava", { department: "21" });
+			for (const [code, name] of [
+				["hr-split", "Split"],
+				["hr-sibenik", "Šibenik"],
+				["hr-vrgorac", "Vrgorac"],
+				["hr-omis", "Omiš"],
+				["hr-gospic", "Gospić"],
+				["hr-cestica", "Cestica"],
+				["hr-obrovac", "Obrovac"],
+			] as const) {
+				const town = await place("HR", "commune", code, name, { department: "17" });
+				await otherName(town, "HR", "Dubrava", "hr-places");
+			}
+
 			// Enough names in every market for the planner to choose the names' index.
 			await sql`
 			INSERT INTO directory.place_names (place_id, country, name, source)
@@ -231,6 +266,10 @@ describe.skipIf(!url)(
 			["LT", "Вильнюс", "Vilnius", "Вильнюс"],
 			["CY", "Famagusta", "Επαρχία Αμμοχώστου", "Famagusta"],
 			["CY", "Фамагуста", "Επαρχία Αμμοχώστου", "Фамагуста"],
+			["MT", "Marsalforn", "Żebbuġ (Gozo)", "Marsalforn"],
+			["IT", "Lampedusa", "Lampedusa e Linosa", "Lampedusa"],
+			["AT", "Oberzeiring", "Pölstal", "Oberzeiring"],
+			["FR", "Berneval-le-Grand", "Petit-Caux", "Berneval-le-Grand"],
 		];
 		for (const [country, typed, name, alias] of OTHER_NAMES) {
 			it(`finds ${name} by “${typed}” (${country}), in the search and its suggestions alike`, async () => {
@@ -261,6 +300,26 @@ describe.skipIf(!url)(
 			expect(jessheim).toContainEqual(["Jessheim Nord", null]);
 			// A place's own name typed whole still comes first.
 			expect((await suggested("NO", "Birkenes"))[0]).toEqual(["Birkenes", null]);
+		});
+
+		it("suggests a former commune by the start of its name (#347)", async () => {
+			const berneval = await suggested("FR", "Berneval");
+			expect(berneval[0]).toEqual(["Petit-Caux", "Berneval-le-Grand"]);
+			expect(berneval).toContainEqual(["Berneville", null]);
+		});
+
+		it("suggests the places whose own name holds the name typed before its other places (#347)", async () => {
+			const dubrava = await suggested("HR", "Dubrava");
+			expect(dubrava[0]).toEqual(["Dubrava", null]);
+			expect(dubrava.slice(1, 3)).toEqual(
+				expect.arrayContaining([
+					["Gornja Dubrava", null],
+					["Donja Dubrava", null],
+				]),
+			);
+			// The villages of that name in other towns follow, as many as the list holds.
+			expect(dubrava).toHaveLength(8);
+			expect(dubrava.slice(3).every(([, alias]) => alias === "Dubrava")).toBe(true);
 		});
 
 		it("suggests another name being typed, in the script typed", async () => {

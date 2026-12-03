@@ -165,6 +165,14 @@ describe.skipIf(!url)("etl:mt on synthetic fixtures, next to France", () => {
 		expect(await count("directory.place_lookup WHERE country = 'MT' AND area IS NOT NULL")).toBe(
 			68,
 		);
+		// The localities' other names are the search's too (#347): Marsalforn is Żebbuġ (Gozo)'s.
+		expect(
+			await count(
+				`directory.place_names n JOIN directory.places p ON p.id = n.place_id
+				WHERE n.country = 'MT' AND n.source = 'mt-places' AND n.name = 'Marsalforn'
+					AND p.name = 'Żebbuġ (Gozo)'`,
+			),
+		).toBe(1);
 		// France's next run keeps Malta as it is.
 		const malta = await snapshot("MT");
 		expect((await runFrance(frDir(), { force: true })).status).toBe("succeeded");

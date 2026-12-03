@@ -14,7 +14,9 @@
  *   surface computed in PostGIS (a centroid falls in the sea for some harbour localities).
  * Each locality's boundary and other names (its Maltese name, the parts and English names
  * `MT_LOCALITIES` lists) are kept in `directory.place_lookup`, where `etl:mt` places a pharmacy
- * by its point. Run once, then when the councils' boundaries change (`etl:places --country mt`).
+ * by its point; its other names in `directory.place_names` too (source `mt-places`), where "Où ?"
+ * finds it by them ("Marsalforn"). Run once, then when the councils' boundaries change
+ * (`etl:places --country mt`).
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -28,6 +30,7 @@ import {
 } from "@apercura/core/country";
 import type { Sql, TransactionSql } from "../../lib/db";
 import { downloadFile } from "../../lib/files";
+import { type PlaceNameRow, type PlaceNamesStats, writePlaceNames } from "../../lib/place-names";
 import { type ExistingPlace, type PlaceRow, type PlacesStats, writePlaces } from "../../lib/places";
 
 /** The Planning Authority's WFS, its local councils as GeoJSON in WGS 84 (`ETL_MT_PLACES_URL`). */
@@ -281,12 +284,40 @@ async function writeMtLookup(sql: Sql, areas: readonly MtLocalityArea[]) {
 	});
 }
 
-/** Upserts Malta's places (country `MT`) and their lookup rows; no other market's are read or touched. */
+/** The source of the localities' other names in `directory.place_names`. */
+export const MT_PLACE_NAMES_SOURCE = "mt-places";
+
+/**
+ * The localities' other names, as "Où ?" finds them (#347): the Maltese name of each local
+ * council and the parts and English names `MT_LOCALITIES` lists ("Marsalforn" for Żebbuġ (Gozo),
+ * "St Julian's" for San Ġiljan). They placed the pharmacies (`place_lookup`) but no search.
+ */
+export function mtPlaceNameRows(codes: readonly string[]): PlaceNameRow[] {
+	return codes.flatMap((code) => {
+		const maltese = MT_LOCALITIES[code]?.maltese;
+		return localityAliases(code).map((name) => ({
+			kind: "commune" as const,
+			code,
+			name,
+			lang: name === maltese ? "mt" : null,
+		}));
+	});
+}
+
+/**
+ * Upserts Malta's places (country `MT`), their lookup rows and their other names; no other
+ * market's are read or touched.
+ */
 export async function importMtPlaces(
 	sql: Sql,
 	areas: readonly MtLocalityArea[],
 	runId: number,
-): Promise<PlacesStats & { lookup: { written: number; areas: number; aliases: number } }> {
+): Promise<
+	PlacesStats & {
+		lookup: { written: number; areas: number; aliases: number };
+		names: PlaceNamesStats;
+	}
+> {
 	const points = await computeMtPoints(sql, areas);
 	const stats = await writePlaces(
 		sql,
@@ -296,7 +327,13 @@ export async function importMtPlaces(
 		{ regions: Object.keys(MT_REGIONS).length, communes: points.length, arrondissements: 0 },
 	);
 	const lookup = await writeMtLookup(sql, areas);
-	return { ...stats, lookup };
+	const names = await writePlaceNames(
+		sql,
+		"MT",
+		MT_PLACE_NAMES_SOURCE,
+		mtPlaceNameRows(areas.map((area) => area.code)),
+	);
+	return { ...stats, lookup, names };
 }
 
 // ---------------------------------------------------------------------------

@@ -34,6 +34,8 @@ describe("the Austrian adapter", () => {
 			["at-sbg", "Datenquelle: Land Salzburg – data.salzburg.gv.at"],
 			["at-sbg-zahn", "Datenquelle: Land Salzburg – data.salzburg.gv.at"],
 			["at-places", "Datenquelle: Statistik Austria - data.statistik.gv.at"],
+			// The other names its places are found by (#347).
+			["geonames", "GeoNames, geonames.org (CC BY 4.0)"],
 		]);
 		for (const source of austria.registries) {
 			expect(source.licence).toContain("CC BY 4.0");

@@ -6,6 +6,7 @@ import {
 	isItListingSlug,
 	itListingSlugFor,
 } from "../taxonomy/it";
+import { geonamesSource } from "./geonames";
 import type { CountryAdapter, IdentifierScheme } from "./types";
 
 const IODL = "Italian Open Data Licence v2.0 (IODL 2.0)";
@@ -257,6 +258,9 @@ export const italy: CountryAdapter = {
 			attribution: `Fonte: Istat, Confini delle unità amministrative a fini statistici al 1° gennaio ${ISTAT_BOUNDARIES_YEAR}, CC BY 4.0 (centroidi dei comuni calcolati da Apercura)`,
 			provides: ["places"],
 		},
+		// The other names of its places, which the search finds them by (`etl:place-names`): the
+		// frazioni and main localities of a comune named otherwise (Lampedusa, #347).
+		geonamesSource("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/deed.it"),
 	],
 	practitionerIds,
 	taxonomy: {

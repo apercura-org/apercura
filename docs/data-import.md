@@ -1028,11 +1028,13 @@ another name is read only where no place of the market bears the name typed
 (Kinsale the town, never Cork's locality of that name). The suggestions print the
 name typed, with the place it belongs to ("Tallaght · Dublin · County Dublin").
 
-| Source (`source`) | Markets                            | What it gives                                                                                                                                              | Written by                                                                     |
-| ----------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `ie-places`       | IE                                 | the gazetteer's localities inside each census town (Tallaght, Blanchardstown, Ballincollig), their Irish names, and `IE_MANUAL_ALIASES` (Douglas, Newpark) | `etl:places --country ie` (and backfilled by 0040 from `place_lookup.aliases`) |
-| `fi-places`       | FI                                 | Statistics Finland's Swedish names of the municipalities (Vasa, Helsingfors, Åbo, Mariehamn), CC BY 4.0, already credited                                  | `etl:places --country fi` (and a first `etl:fi`)                               |
-| `geonames`        | SE, FI, EE, LV, LT, CY, NL, BE, NO | GeoNames' populated places (seats, or 500 inhabitants and more) and their alternate names in the catalogs' languages and Russian, Ukrainian and Belarusian | `etl:place-names --country <cc>`                                               |
+| Source (`source`)    | Markets                                        | What it gives                                                                                                                                                             | Written by                                                                     |
+| -------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `ie-places`          | IE                                             | the gazetteer's localities inside each census town (Tallaght, Blanchardstown, Ballincollig), their Irish names, and `IE_MANUAL_ALIASES` (Douglas, Newpark)                | `etl:places --country ie` (and backfilled by 0040 from `place_lookup.aliases`) |
+| `fi-places`          | FI                                             | Statistics Finland's Swedish names of the municipalities (Vasa, Helsingfors, Åbo, Mariehamn), CC BY 4.0, already credited                                                 | `etl:places --country fi` (and a first `etl:fi`)                               |
+| `geonames`           | SE, FI, EE, LV, LT, CY, NL, BE, NO, SK, AT, IT | GeoNames' populated places (seats, or 500 inhabitants and more) and their alternate names in the catalogs' languages and Russian, Ukrainian and Belarusian                | `etl:place-names --country <cc>`                                               |
+| `mt-places`          | MT                                             | `MT_LOCALITIES`' Maltese names and the parts and English names of each locality (Marsalforn, St Julian's, Buġibba), which also place the pharmacies (#347)                | `etl:places --country mt` (and a first `etl:mt`)                               |
+| `fr-former-communes` | FR                                             | geo.api's communes déléguées and associées, each on the commune that absorbed it (Berneval-le-Grand on Petit-Caux), the list `etl:fr` places structures with (#261, #347) | `etl:place-names --country fr`                                                 |
 
 GeoNames (`https://download.geonames.org/export/dump/<CC>.zip` and
 `.../alternatenames/<CC>.zip`) is published under **CC BY 4.0**; it is credited
@@ -1046,6 +1048,11 @@ to (`packages/etl/src/sources/geonames/place-names.ts`):
   Finland's municipality code): Visby → Gotland, Mölnlycke → Härryda, Södermalm →
   Stockholm, Ivalo → Inari, Jessheim → Ullensaker, Kirkenes → Sør-Varanger,
   Sandvika → Bærum;
+- **AT, IT** (#347): the Gemeinde or comune of its third-level code (Statistik
+  Austria's Gemeindekennziffer, ISTAT's code of the comune): the former
+  Gemeinden merged into another (Oberzeiring → Pölstal), a comune's frazioni and
+  main localities (Lampedusa → Lampedusa e Linosa, Fregene → Fiumicino) and
+  South Tyrol's German names (Bozen → Bolzano);
 - **EE, LV, LT, CY**: the nearest place within 25 km bearing one of its names
   (Narva linn for Narva, whose names include Нарва; Rīga for Riga; Λεμεσός for
   Limassol); **CY** else its district by its first-level code (Famagusta, outside
@@ -1061,7 +1068,8 @@ names (only current places are found).
 ```sh
 bun run db:migrate                              # 0040: the table, its indexes, two functions; copies Ireland's names
 bun run etl:places --country fi                 # Statistics Finland's Swedish names
-bun run etl:place-names --country se,fi,ee,lv,lt,cy,no   # GeoNames (a few MB per market), after each market's places
+bun run etl:place-names --country se,fi,ee,lv,lt,cy,no,at,it   # GeoNames (a few MB per market), after each market's places
+bun run etl:place-names --country fr            # France's former communes (geo.api, about 2,600), after its places
 bun run etl:places --country ie                 # only for Kilkenny's Newpark (IE_MANUAL_ALIASES), then etl:ie
 bun run etl:ie                                  # re-places the nursing homes (Ballyraggett, Newpark)
 ```

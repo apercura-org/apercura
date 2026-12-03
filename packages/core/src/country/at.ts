@@ -6,6 +6,7 @@ import {
 	atListingSlugFor,
 	isAtListingSlug,
 } from "../taxonomy/at";
+import { geonamesSource } from "./geonames";
 import type { CountryAdapter } from "./types";
 
 const CC_BY_4 = "Creative Commons Namensnennung 4.0 International (CC BY 4.0)";
@@ -99,6 +100,9 @@ export const austria: CountryAdapter = {
 			attribution: "Datenquelle: Statistik Austria - data.statistik.gv.at",
 			provides: ["places"],
 		},
+		// The other names of its places, which the search finds them by (`etl:place-names`): the
+		// former Gemeinden merged into another (Oberzeiring in Pölstal, #347).
+		geonamesSource(CC_BY_4, CC_BY_4_URL),
 	],
 	practitionerIds: [
 		{
