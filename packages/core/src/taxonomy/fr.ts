@@ -719,6 +719,13 @@ export const FR_AMELI_SPECIALTY_SLUGS: Readonly<Record<string, readonly string[]
 	"86": ["infirmier-en-pratique-avancee", "infirmier"],
 };
 
+/**
+ * The source of a practice address the Assurance Maladie's directory gives for a practitioner
+ * the registry places nowhere (#370): `sites.source` of the address and `activities.source` of
+ * the practitioner's activity there, which pages read to say where the address comes from.
+ */
+export const FR_AMELI_SOURCE = "ameli";
+
 /** True when an Ameli specialty code may describe a practitioner with this listing slug. */
 export function ameliSpecialtyCompatible(ameliCode: string, listingSlug: string): boolean {
 	return FR_AMELI_SPECIALTY_SLUGS[ameliCode]?.includes(listingSlug) ?? false;

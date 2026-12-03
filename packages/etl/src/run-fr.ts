@@ -3,8 +3,8 @@
  *
  * download -> file guards -> stream-parse (lines of suppressed national ids
  * dropped) -> COPY into staging -> staging guards -> one merge transaction (sites, practitioners, activities,
- * qualifications, absences, suppressions, FINESS, geocoding, Ameli, derived
- * fields, read models) -> circuit breakers -> COMMIT -> drain the cache
+ * qualifications, absences, suppressions, FINESS, Ameli practice addresses,
+ * geocoding, Ameli, derived fields, read models) -> circuit breakers -> COMMIT -> drain the cache
  * invalidation outbox.
  */
 import { existsSync } from "node:fs";
@@ -12,6 +12,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
+	FR_AMELI_SOURCE,
 	FR_EXCLUDED_PROFESSIONS,
 	FR_FINESS_SITE_SOURCE,
 	FR_PROFESSIONS,
@@ -67,6 +68,7 @@ import {
 	syncTaxonomy,
 	unpublishedExamples,
 } from "./merge";
+import { mergeAmeliPractices } from "./merge-fr-ameli";
 import { matchAmeliCds, mergeFinessEstablishments } from "./merge-fr-finess";
 import { drainOutbox } from "./outbox";
 import { loadAmeli } from "./sources/fr/ameli";
@@ -469,13 +471,20 @@ async function runLocked(
 				mergeFinessEstablishments(tx, ctx, formerCommunes),
 			);
 			merge.establishments = { ...establishments, ids: undefined };
+			// Practitioners the registry places nowhere, at Ameli's practice address when the match
+			// leaves no doubt (#370); before geocoding, which locates these addresses too.
+			const ameliPractices = await timer.run("Ameli practice addresses", () =>
+				mergeAmeliPractices(tx, ctx),
+			);
+			merge.ameliPractices = { ...ameliPractices, ids: undefined };
 			const geocoding = await timer.run("geocoding", () => geocodeSites(tx, sql, options, log));
 			merge.geocoding = { ...geocoding, labelledIds: undefined };
 			// Statistics for what this transaction wrote, which autovacuum cannot see (#90).
 			await timer.run("analyze merged tables", () => analyzeTables(tx, MERGED_TABLES));
-			// The establishments' own places (#323) are removed with their establishment.
+			// The establishments' own places (#323) are removed with their establishment, and Ameli's
+			// practice addresses (#370) with their last practitioner.
 			const derived = await timer.run("derived fields", () =>
-				recomputeDerived(tx, ctx, ["ans", FR_FINESS_SITE_SOURCE]),
+				recomputeDerived(tx, ctx, ["ans", FR_FINESS_SITE_SOURCE, FR_AMELI_SOURCE]),
 			);
 			merge.removedSites = derived.removedSites.length;
 			merge.indexableChanged = derived.indexableChanged;
@@ -490,6 +499,7 @@ async function runLocked(
 				...sites.ids,
 				...(finess.ids ?? []),
 				...establishments.ids,
+				...ameliPractices.ids,
 				...ameliCds.ids,
 				...geocoding.labelledIds,
 				...derived.removedSites,
@@ -514,6 +524,7 @@ async function runLocked(
 					(SELECT count(*) FROM directory.sites WHERE source = 'ans' AND removed_at IS NULL AND geo_source = 'geocoder')::integer AS geocoded,
 					(SELECT count(*) FROM directory.sites WHERE source = 'ans' AND removed_at IS NULL AND geo_source = 'finess')::integer AS finess_located,
 					(SELECT count(*) FROM directory.sites WHERE source = 'ans' AND removed_at IS NULL AND geo_source = 'centroid')::integer AS centroid,
+					(SELECT count(*) FROM directory.sites WHERE source = ${FR_AMELI_SOURCE} AND removed_at IS NULL)::integer AS ameli_sites,
 					(SELECT count(*) FROM directory.practitioners WHERE ameli_matched_at IS NOT NULL)::integer AS ameli_matched,
 					(SELECT count(*) FROM directory.invalidation_outbox)::integer AS outbox
 			`;
@@ -904,6 +915,13 @@ function summarizeChanges(merge: Record<string, unknown>) {
 			get("establishments.removed") +
 			get("ameliCds.updated") +
 			get("ameliCds.cleared"),
+		// The practice addresses taken from Ameli (#370).
+		ameliPractices:
+			get("ameliPractices.sites.inserted") +
+			get("ameliPractices.sites.updated") +
+			get("ameliPractices.activities.inserted") +
+			get("ameliPractices.activities.updated") +
+			get("ameliPractices.removed"),
 		geocoded: get("geocoding.geocoded") + get("geocoding.centroid"),
 		labels: get("geocoding.labels.updated"),
 	};

@@ -393,6 +393,13 @@
       "when": 1797800950000,
       "tag": "0055_postcodes",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1797887350000,
+      "tag": "0056_fr_ameli_addresses",
+      "breakpoints": true
     }
   ]
 }

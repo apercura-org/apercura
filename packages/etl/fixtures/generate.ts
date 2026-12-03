@@ -606,6 +606,48 @@ export const CASES: Person[] = [
 			},
 		],
 	},
+	// #370: a GP the registry places nowhere (no structure), whom Ameli lists at a practice in
+	// Lyon 3e: published at Ameli's address, with Ameli's phone.
+	{
+		n: 23,
+		title: "DR",
+		civility: "M",
+		last: "CARTOGRAPHE",
+		first: "YVES",
+		profession: "10",
+		activities: [{ mode: "L", specialty: "SM53" }],
+	},
+	// Two GPs of the same names, neither placed by the registry, and one Ameli row: nothing tells
+	// which one Ameli lists, so neither gets its address.
+	{
+		n: 24,
+		title: "DR",
+		civility: "MME",
+		last: "HOMONYME",
+		first: "ZOE",
+		profession: "10",
+		activities: [{ mode: "L", specialty: "SM53" }],
+	},
+	{
+		n: 25,
+		title: "DR",
+		civility: "MME",
+		last: "HOMONYME",
+		first: "ZOE",
+		profession: "10",
+		activities: [{ mode: "L", specialty: "SM53" }],
+	},
+	// A GP the registry places nowhere, whom Ameli lists in two communes: two people, or two
+	// practices, nothing tells; no address.
+	{
+		n: 26,
+		title: "DR",
+		civility: "M",
+		last: "NOMADE",
+		first: "LEON",
+		profession: "10",
+		activities: [{ mode: "L", specialty: "SM53" }],
+	},
 ];
 
 const FIRST_NAMES = [
@@ -1239,6 +1281,28 @@ function ameliRows(): string[] {
 		row("SOIGNANTE", "PAULINE", ["24", "Infirmier"], "2", "75015", "PARIS", "1"),
 		// CEDEX postcode: commune not resolvable, no match.
 		row("MODELE", "JULIE", gp, "1", "97489", "SAINT DENIS CEDEX", "1"),
+		// #370: the registry places Yves Cartographe nowhere; Ameli at a practice in Lyon 3e, where
+		// his page is published.
+		row(
+			"CARTOGRAPHE",
+			"YVES",
+			gp,
+			"1",
+			"69003",
+			"LYON",
+			"1",
+			"",
+			"true",
+			"false",
+			"",
+			"0199000120",
+			"104 RUE DE SAINT FIACRE",
+		),
+		// Two registry namesakes: no address for either.
+		row("HOMONYME", "ZOE", gp, "1", "69003", "LYON", "1", "", "true", "false", "", "0199000121"),
+		// Two communes: no address.
+		row("NOMADE", "LEON", gp, "1", "69003", "LYON", "1", "", "true", "false", "", "0199000122"),
+		row("NOMADE", "LEON", gp, "1", "75015", "PARIS", "1", "", "true", "false", "", "0199000123"),
 	];
 }
 

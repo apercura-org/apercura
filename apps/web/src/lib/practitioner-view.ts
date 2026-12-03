@@ -34,6 +34,11 @@ export type SiteView = {
 	modeCode: string | null;
 	roleCode: string | null;
 	isPrimary: boolean;
+	/**
+	 * Where the place comes from (`ActivityPayload.source`): in France, `ameli` for a practice
+	 * address the Assurance Maladie's directory gives where the registry has none (#370).
+	 */
+	source?: string;
 	site: SitePayload;
 	/** Name printed on the card: the registry name, else the establishment's. */
 	name: string | null;
@@ -214,6 +219,7 @@ function toView(activity: ActivityPayload & { site: SitePayload }, country: stri
 		modeCode: activity.modeCode,
 		roleCode: activity.roleCode,
 		isPrimary: activity.isPrimary,
+		...(activity.source ? { source: activity.source } : {}),
 		site,
 		name: marketLabel(site.name ?? site.establishmentName, country),
 		addressLines: addressLines(site, country),

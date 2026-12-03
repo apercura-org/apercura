@@ -5,6 +5,7 @@ import {
 	dkKindSlugOf,
 	eeKindSlugOf,
 	esKindSlugOf,
+	FR_AMELI_SOURCE,
 	fiKindSlugOf,
 	hrKindSlugOf,
 	icelandKindSlugOf,
@@ -337,8 +338,9 @@ export default async function PractitionerPage({ params }: Props) {
 
 	// Where the facts come from, once, under them: each source by name, with its attribution
 	// word for word where an open licence (CC BY 4.0, the OGL) asks for it, and the date of the
-	// data; the fees' source joins them when the page prints fees, and Ameli's directory when a
-	// phone it prints is Ameli's, the registry having none for that place (#290).
+	// data; the fees' source joins them when the page prints fees, and Ameli's directory when an
+	// address it prints is Ameli's, the registry placing the practitioner nowhere (#370), or a
+	// phone it prints is, the registry having none for that place (#290).
 	const factSources = [
 		...(sources.length > 0
 			? sources.map((source) => `${source.name} (${source.attribution})`)
@@ -346,6 +348,7 @@ export default async function PractitionerPage({ params }: Props) {
 		...(showsBillingFacts(locale)
 			? [content.billing.source === "owner" ? t("fees.sourceOwner") : t("fees.source")]
 			: []),
+		...(sites.some((site) => site.source === FR_AMELI_SOURCE) ? [t("addressSource")] : []),
 		...(sites.some((site) => site.phone && site.site.phoneSource === "ameli")
 			? [t("phoneSource")]
 			: []),

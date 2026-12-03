@@ -14,6 +14,10 @@ Type d'identifiant PP|Identifiant PP|Identification nationale PP|Nom d'exercice|
 8|19999990138|819999990138|DOUBLON|KEVIN|DE|Diplôme d'Etat français |DE05|Diplôme d'État français de docteur en médecine||||
 8|19999990146|819999990146|DOUBLON|KEVIN|DE|Diplôme d'Etat français |DE05|Diplôme d'État français de docteur en médecine||||
 8|19999990153|819999990153|MAQUETTE|LAURA|DE|Diplôme d'Etat français |DE05|Diplôme d'État français de docteur en médecine||||
+8|19999990237|819999990237|CARTOGRAPHE|YVES|DE|Diplôme d'Etat français |DE05|Diplôme d'État français de docteur en médecine||||
+8|19999990245|819999990245|HOMONYME|ZOE|DE|Diplôme d'Etat français |DE05|Diplôme d'État français de docteur en médecine||||
+8|19999990252|819999990252|HOMONYME|ZOE|DE|Diplôme d'Etat français |DE05|Diplôme d'État français de docteur en médecine||||
+8|19999990260|819999990260|NOMADE|LEON|DE|Diplôme d'Etat français |DE05|Diplôme d'État français de docteur en médecine||||
 8|19999991003|819999991003|ESSAIAA|ANNE|DE|Diplôme d'Etat français |DE05|Diplôme d'État français de docteur en médecine||||
 8|19999991011|819999991011|ESSAIAB|BENOIT|DE|Diplôme d'Etat français |DE05|Diplôme d'État français de docteur en médecine||||
 8|19999991029|819999991029|ESSAIAC|CLAIRE|DE|Diplôme d'Etat français |DE05|Diplôme d'État français de docteur en médecine||||

@@ -690,6 +690,7 @@
 			"source": "Annuaire santé, Assurance Maladie",
 			"sourceOwner": "El profesional sanitario"
 		},
+		"addressSource": "Dirección: directorio sanitario de la Assurance Maladie, a falta de dirección en el registro; el profesional puede corregirla reclamando esta página, o solicitar su retirada",
 		"phoneSource": "Teléfono: directorio sanitario de la Assurance Maladie, a falta de número en el registro",
 		"claim": {
 			"heading": "¿Es usted?",
@@ -1075,7 +1076,7 @@
 				"ameli": {
 					"name": "Annuaire santé Ameli",
 					"producer": "Caisse nationale de l’Assurance Maladie",
-					"use": "Sector de tarifas, OPTAM, Carte Vitale"
+					"use": "Sector de tarifas, OPTAM, Carte Vitale; teléfonos que el registro no da; direcciones de ejercicio de los profesionales que el registro no vincula a ningún lugar"
 				},
 				"ameliCds": {
 					"name": "Directorio sanitario Ameli: centros de salud",
@@ -1111,8 +1112,8 @@
 		"rules": {
 			"heading": "Qué profesionales y centros tienen una página",
 			"body": [
-				"Un profesional sanitario tiene una página pública cuando el registro lo incluye con al menos una actividad abierta a los pacientes (una consulta, un centro de salud o un hospital) en una dirección. Las personas sin un lugar de ejercicio fijo conservan una ficha que pueden reclamar, pero no tienen página pública.",
-				"Así, no tienen página pública: los inscritos sin actividad declarada (sobre todo jubilados), los sustitutos y demás profesionales que el registro no vincula a ningún lugar, y quienes solo trabajan lejos de pacientes atendidos en el lugar: salud laboral, medicina escolar, seguro de enfermedad, administraciones, centros para personas mayores o con discapacidad, teleconsulta, servicio de salud de las fuerzas armadas. Por eso el directorio cuenta menos médicos que las estadísticas de la DREES, que incluyen a los sustitutos y estas actividades.",
+				"Un profesional sanitario tiene una página pública cuando el registro lo incluye con al menos una actividad abierta a los pacientes (una consulta, un centro de salud o un hospital) en una dirección. Cuando el registro no lo vincula a ningún lugar pero el directorio de la Assurance Maladie lo incluye en una dirección de ejercicio, se retoma esa dirección si la correspondencia no deja ninguna duda: mismos apellidos, nombre y profesión, ningún homónimo en el registro, un solo municipio en el directorio. La página indica entonces que la dirección procede del directorio de la Assurance Maladie. Las personas sin un lugar de ejercicio fijo conservan una ficha que pueden reclamar, pero no tienen página pública.",
+				"Así, no tienen página pública: los inscritos sin actividad declarada (sobre todo jubilados), los sustitutos y demás profesionales que ni el registro ni, en su defecto, el directorio de la Assurance Maladie vinculan a un lugar, y quienes solo trabajan lejos de pacientes atendidos en el lugar: salud laboral, medicina escolar, seguro de enfermedad, administraciones, centros para personas mayores o con discapacidad, teleconsulta, servicio de salud de las fuerzas armadas. Por eso el directorio cuenta menos médicos que las estadísticas de la DREES, que incluyen a los sustitutos y estas actividades.",
 				"Un centro tiene página propia cuando el registro FINESS+ lo recoge, abierto, en una categoría a la que los pacientes acuden o llaman: farmacias, residencias de mayores (EHPAD), laboratorios de análisis clínicos, centros de salud, centros de salud mental (CMP y CMPP), hospitales y clínicas, hospitales psiquiátricos, centros de diálisis, de salud materno-infantil (PMI), de adicciones y de salud sexual, y atención sin cita. Las entidades jurídicas y las sedes, los servicios sin atención al público (ayuda y cuidados a domicilio), el alojamiento social y sociosanitario, las escuelas y las administraciones no la tienen. El teléfono y la atención que ofrece un centro de salud pueden venir del directorio de la Assurance Maladie, cuando su número FINESS y su código postal coinciden.",
 				"Las páginas solo muestran datos, en un orden neutro: no hay valoraciones, ni opiniones, ni posicionamiento de pago."
 			]
@@ -1124,7 +1125,7 @@
 			],
 			"list": [
 				"Nombre, profesión, especialidad, lugar de ejercicio y teléfono: el profesional sanitario actualiza su inscripción ante su colegio profesional (Ordre) o ante el organismo que lo inscribió en el RPPS.",
-				"Sector de tarifas, OPTAM y Carte Vitale: proceden del directorio del Seguro de Enfermedad francés (ameli.fr).",
+				"Sector de tarifas, OPTAM y Carte Vitale: proceden del directorio del Seguro de Enfermedad francés (ameli.fr). También una dirección que la página indica tomada de ese directorio, a falta de dirección en el registro: el profesional la corrige ante su caja del seguro de enfermedad, o declara su lugar de ejercicio a su colegio profesional (Ordre), cuya dirección pasa entonces a ocupar su lugar.",
 				"Nombre y dirección de un centro: proceden del registro FINESS, que mantienen las agencias regionales de salud.",
 				"Los profesionales sanitarios también pueden reclamar su página desde el espacio de profesionales y después completarla y corregir lo que se muestra."
 			],
@@ -1234,7 +1235,7 @@
 			"practitioners": {
 				"heading": "Directorio: los datos sobre los profesionales de salud",
 				"body": [
-					"Datos: apellidos, nombre, tratamiento, número RPPS, profesión, especialidades y competencias, lugares y modalidades de ejercicio, teléfonos publicados (por el registro o, en su defecto, para el mismo profesional en la misma dirección, por el directorio de la Assurance Maladie), sector de concierto con el seguro de enfermedad (conventionnement), adhesión a la OPTAM y aceptación de la Carte Vitale. Un profesional de salud que reclama su página puede añadir su horario, sus honorarios, sus idiomas, una foto y una presentación.",
+					"Datos: apellidos, nombre, tratamiento, número RPPS, profesión, especialidades y competencias, lugares y modalidades de ejercicio (según el registro o, cuando no indica ninguno, la dirección de ejercicio que el directorio de la Assurance Maladie publica para el mismo profesional, identificado sin ambigüedad), teléfonos publicados (por el registro o, en su defecto, para el mismo profesional en la misma dirección, por el directorio de la Assurance Maladie), sector de concierto con el seguro de enfermedad (conventionnement), adhesión a la OPTAM y aceptación de la Carte Vitale. Un profesional de salud que reclama su página puede añadir su horario, sus honorarios, sus idiomas, una foto y una presentación.",
 					"Centros: nombre, categoría, número FINESS, dirección, ubicación y teléfono, según el registro FINESS y, para un centro de salud, el directorio de la Assurance Maladie. Son personas jurídicas, pero el nombre de un centro (una farmacia, por ejemplo) puede ser el de una persona: esta puede oponerse a la página como un profesional. Nunca se guarda el número SIRET de un centro.",
 					"Fuentes: el Annuaire Santé de la Agence du numérique en santé, el registro FINESS y el directorio de la Assurance Maladie, reutilizados bajo la Licence Ouverte 2.0 y actualizados cada semana.",
 					"Finalidad: permitir al público encontrar a un profesional de salud, sus lugares de ejercicio y la forma de contactarlo. Base jurídica: el interés legítimo de informar al público a partir de datos públicos (artículo 6.1.f del RGPD).",
@@ -1319,7 +1320,7 @@
 			"objection": {
 				"heading": "Oponerse a una página del directorio",
 				"body": [
-					"Un profesional puede oponerse a la publicación de su página sin tener que justificarse. Si la página no está reclamada, basta con un formulario: se oculta de inmediato, se suprime tras una verificación ligera y las actualizaciones no la vuelven a publicar. Si está reclamada, solo su titular puede retirarla, desde su espacio."
+					"Un profesional puede oponerse a la publicación de su página sin tener que justificarse. Si la página no está reclamada, basta con un formulario: se oculta de inmediato, se suprime tras una verificación ligera y las actualizaciones no la vuelven a publicar. Si está reclamada, solo su titular puede retirarla, desde su espacio. Lo mismo vale para una página publicada en la dirección que da el directorio de la Assurance Maladie, a falta de dirección en el registro."
 				]
 			},
 			"changes": {

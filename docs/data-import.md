@@ -30,7 +30,7 @@ All sources are published under the Licence Ouverte 2.0.
 | Annuaire Santé `SavoirFaire`                    | `https://www.data.gouv.fr/api/1/datasets/r/fb55f15f-bd61-4402-b551-51ef387f2fab`                  | specialties, competences, capacities                                                     |
 | Annuaire Santé `Dipl_AutExerc`                  | `https://www.data.gouv.fr/api/1/datasets/r/41ae70ac-90c8-4c4e-8644-4ef1b100f045`                  | diplomas, authorizations                                                                 |
 | FINESS+ Structures                              | latest daily `json.gz` resource of `https://www.data.gouv.fr/api/1/datasets/finess-structures-1/` | establishment names, categories, WGS84 coordinates; the establishments' own pages (#323) |
-| Annuaire santé Ameli                            | `https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f`                  | billing sector, OPTAM, Carte Vitale, phone backup                                        |
+| Annuaire santé Ameli                            | `https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f`                  | billing sector, OPTAM, Carte Vitale, phone backup, practice address backup (#370)        |
 | Annuaire santé Ameli, centres de santé          | `https://www.data.gouv.fr/api/1/datasets/r/767470ac-dcf9-4110-97b6-cb2be3b59ba2`                  | a health centre's phone and the care it offers (#323)                                    |
 | Communes, arrondissements, departments, regions | `https://geo.api.gouv.fr`                                                                         | `directory.places`                                                                       |
 | Géoplateforme geocoder                          | `POST https://data.geopf.fr/geocodage/search/csv`                                                 | site coordinates, during the import only                                                 |
@@ -96,13 +96,18 @@ The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`, `ETL_AMELI_CDS_
    - FINESS+ establishments (#323): every open establishment of the kinds a
      patient visits or contacts gets a page of its own (see
      [FINESS establishments](#finess-establishments-323));
+   - practice addresses from Ameli (#370): a practitioner the registry places
+     nowhere, whom Ameli lists at a practice without any doubt, gets that
+     address as a place of practice (see
+     [Addresses from Ameli](#addresses-from-ameli-370));
    - site names: accented letters the registry printed as capitals inside a
      word ("HElEne") regain their accents from the staged names and communes;
      then a word written without accents that is, accent-insensitively, a first
      or last name of a practitioner of that same structure takes that name's
      accents ("Cabinet du Dr Helene Aelion" for Hélène Aelion). A word two of
      these names spell differently is left as it is;
-   - geocoding of sites without coordinates: `geocode_cache` first, then the
+   - geocoding of sites without coordinates (the registry's, and the practice
+     addresses from Ameli): `geocode_cache` first, then the
      Géoplateforme CSV endpoint in chunks of 50,000 lines (results are cached
      on a separate connection, so they survive a rollback). A result is kept
      when its score is ≥ 0.6 and it lands in the site's commune (or one of its
@@ -256,8 +261,10 @@ department are merged, with all their activities. A practitioner is never
 
 `indexable` = active, not suppressed, profession in the import scope, and at
 least one activity of kind `office`, `health_center` or `hospital` at a site
-attached to a commune. People without a fixed place keep a record (they can
-claim it from `/pro`) but no public page.
+attached to a commune: the registry's, or, for a practitioner it places nowhere,
+the practice address Ameli gives ([below](#addresses-from-ameli-370)). People
+without a fixed place keep a record (they can claim it from `/pro`) but no
+public page.
 
 ### Coverage of doctors against DREES (#261)
 

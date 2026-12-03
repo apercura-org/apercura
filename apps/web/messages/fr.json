@@ -690,6 +690,7 @@
 			"source": "Annuaire santé, Assurance Maladie",
 			"sourceOwner": "Le praticien"
 		},
+		"addressSource": "Adresse : annuaire santé de l’Assurance Maladie, faute d’adresse au registre ; le professionnel peut la corriger en revendiquant cette page, ou en demander le retrait",
 		"phoneSource": "Téléphone : annuaire santé de l’Assurance Maladie, faute de numéro au registre",
 		"claim": {
 			"heading": "C’est vous ?",
@@ -1075,7 +1076,7 @@
 				"ameli": {
 					"name": "Annuaire santé Ameli",
 					"producer": "Caisse nationale de l’Assurance Maladie",
-					"use": "Secteur de conventionnement, OPTAM, Carte Vitale"
+					"use": "Secteur de conventionnement, OPTAM, Carte Vitale ; téléphones que le registre ne donne pas ; adresses d’exercice des professionnels que le registre ne rattache à aucun lieu"
 				},
 				"ameliCds": {
 					"name": "Annuaire santé Ameli : centres de santé",
@@ -1111,8 +1112,8 @@
 		"rules": {
 			"heading": "Quels professionnels et établissements ont une page",
 			"body": [
-				"Un professionnel a une page publique quand le registre le mentionne avec au moins une activité ouverte aux patients (cabinet, centre de santé ou hôpital) à une adresse. Les personnes sans lieu d’exercice fixe gardent une fiche qu’elles peuvent revendiquer, mais pas de page publique.",
-				"N’ont donc pas de page publique : les inscrits sans activité déclarée (des retraités pour la plupart), les remplaçants et les autres professionnels que le registre ne rattache à aucun lieu, et ceux qui n’exercent qu’en dehors des soins aux patients reçus sur place : santé au travail, médecine scolaire, Assurance Maladie, administrations, établissements pour personnes âgées ou handicapées, téléconsultation, Service de santé des armées. C’est pourquoi l’annuaire compte moins de médecins que les statistiques de la DREES, qui incluent les remplaçants et ces activités.",
+				"Un professionnel a une page publique quand le registre le mentionne avec au moins une activité ouverte aux patients (cabinet, centre de santé ou hôpital) à une adresse. Quand le registre ne le rattache à aucun lieu mais que l’annuaire de l’Assurance Maladie le mentionne à une adresse d’exercice, cette adresse est reprise si le rapprochement ne laisse aucun doute : mêmes nom, prénom et profession, aucun homonyme au registre, une seule commune dans l’annuaire. La page indique alors que l’adresse vient de l’annuaire de l’Assurance Maladie. Les personnes sans lieu d’exercice fixe gardent une fiche qu’elles peuvent revendiquer, mais pas de page publique.",
+				"N’ont donc pas de page publique : les inscrits sans activité déclarée (des retraités pour la plupart), les remplaçants et les autres professionnels que ni le registre ni, à défaut, l’annuaire de l’Assurance Maladie ne rattachent à un lieu, et ceux qui n’exercent qu’en dehors des soins aux patients reçus sur place : santé au travail, médecine scolaire, Assurance Maladie, administrations, établissements pour personnes âgées ou handicapées, téléconsultation, Service de santé des armées. C’est pourquoi l’annuaire compte moins de médecins que les statistiques de la DREES, qui incluent les remplaçants et ces activités.",
 				"Un établissement a sa propre page quand le répertoire FINESS+ le recense, ouvert, dans une catégorie que les patients fréquentent ou appellent : pharmacies, EHPAD, laboratoires de biologie médicale, centres et maisons de santé, centres médico-psychologiques (CMP et CMPP), hôpitaux et cliniques, établissements psychiatriques, centres de dialyse, de PMI, d’addictologie et de santé sexuelle, lieux de soins non programmés. Les entités juridiques et les sièges, les services sans accueil du public (aide et soins à domicile), l’hébergement social et médico-social, les écoles et les administrations n’en ont pas. Le téléphone et les soins proposés d’un centre de santé peuvent venir de l’annuaire de l’Assurance Maladie, quand son numéro FINESS et son code postal y sont les mêmes.",
 				"Les pages ne montrent que des faits, dans un ordre neutre : ni note, ni avis, ni classement payant."
 			]
@@ -1124,7 +1125,7 @@
 			],
 			"list": [
 				"Nom, profession, spécialité, lieu d’exercice et téléphone : le praticien met à jour son inscription auprès de son Ordre (ou de l’organisme qui l’a enregistré au RPPS).",
-				"Secteur de conventionnement, OPTAM et Carte Vitale : ils viennent de l’annuaire de l’Assurance Maladie (ameli.fr).",
+				"Secteur de conventionnement, OPTAM et Carte Vitale : ils viennent de l’annuaire de l’Assurance Maladie (ameli.fr). Il en va de même d’une adresse que la page dit reprise de cet annuaire, faute d’adresse au registre : le praticien la corrige auprès de sa caisse d’assurance maladie, ou déclare son lieu d’exercice à son Ordre, dont l’adresse prend alors la place.",
 				"Nom et adresse d’un établissement : ils viennent du répertoire FINESS, tenu par les agences régionales de santé.",
 				"Les praticiens peuvent aussi revendiquer leur page depuis l’espace praticien, puis la compléter et corriger ce qui est affiché."
 			],
@@ -1234,7 +1235,7 @@
 			"practitioners": {
 				"heading": "Annuaire : les données sur les professionnels",
 				"body": [
-					"Données : nom, prénom, civilité, numéro RPPS, profession, spécialités et savoir-faire, lieux et modes d’exercice, téléphones publiés (par le registre, ou à défaut, pour le même professionnel à la même adresse, par l’annuaire de l’Assurance Maladie), secteur de conventionnement, adhésion à l’OPTAM et acceptation de la carte Vitale. Un professionnel qui revendique sa page peut y ajouter ses horaires, ses honoraires, ses langues, une photo et une présentation.",
+					"Données : nom, prénom, civilité, numéro RPPS, profession, spécialités et savoir-faire, lieux et modes d’exercice (d’après le registre ou, quand il n’en indique aucun, l’adresse d’exercice que l’annuaire de l’Assurance Maladie publie pour le même professionnel, rapproché sans ambiguïté), téléphones publiés (par le registre, ou à défaut, pour le même professionnel à la même adresse, par l’annuaire de l’Assurance Maladie), secteur de conventionnement, adhésion à l’OPTAM et acceptation de la carte Vitale. Un professionnel qui revendique sa page peut y ajouter ses horaires, ses honoraires, ses langues, une photo et une présentation.",
 					"Établissements : nom, catégorie, numéro FINESS, adresse, emplacement et téléphone, d’après le répertoire FINESS et, pour un centre de santé, l’annuaire de l’Assurance Maladie. Ce sont des personnes morales, mais le nom d’un établissement (une pharmacie, par exemple) peut être celui d’une personne : elle peut s’opposer à la page comme un professionnel. Le numéro SIRET d’un établissement n’est jamais repris.",
 					"Sources : l’Annuaire Santé de l’Agence du numérique en santé, le répertoire FINESS et l’annuaire de l’Assurance Maladie, réutilisés sous Licence Ouverte 2.0 et mis à jour chaque semaine.",
 					"Finalité : permettre au public de trouver un professionnel de santé, ses lieux d’exercice et la façon de le joindre. Base légale : l’intérêt légitime d’informer le public à partir de données publiques (article 6.1.f du RGPD).",
@@ -1319,7 +1320,7 @@
 			"objection": {
 				"heading": "S’opposer à une page de l’annuaire",
 				"body": [
-					"Un professionnel peut s’opposer à la publication de sa page sans avoir à se justifier. Si la page n’est pas revendiquée, un formulaire suffit : elle est masquée tout de suite, puis supprimée après une vérification légère, et ne sera plus republiée par les mises à jour. Si elle est revendiquée, seul son titulaire peut la retirer, depuis son espace."
+					"Un professionnel peut s’opposer à la publication de sa page sans avoir à se justifier. Si la page n’est pas revendiquée, un formulaire suffit : elle est masquée tout de suite, puis supprimée après une vérification légère, et ne sera plus republiée par les mises à jour. Si elle est revendiquée, seul son titulaire peut la retirer, depuis son espace. Il en va de même d’une page publiée à l’adresse que donne l’annuaire de l’Assurance Maladie, faute d’adresse au registre."
 				]
 			},
 			"changes": {

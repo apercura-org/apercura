@@ -42,7 +42,11 @@ export type SitePayload = {
 
 export type ActivityPayload = {
 	id: number;
-	/** `ans` (registry) or `owner` (added by the practitioner). Absent before migration 0009. */
+	/**
+	 * `ans` (registry) or `owner` (added by the practitioner), or another market's source; in
+	 * France, `ameli` for the practice address the Assurance Maladie's directory gives a
+	 * practitioner the registry places nowhere (#370). Absent before migration 0009.
+	 */
 	source?: string;
 	practiceKind: string;
 	modeCode: string | null;

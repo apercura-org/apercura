@@ -15,7 +15,7 @@ import {
 	verdict,
 } from "../guards";
 import { coarseTag } from "../outbox";
-import { AMELI_COLUMNS, ameliRow } from "../sources/fr/ameli";
+import { AMELI_COLUMNS, ameliAddress, ameliRow } from "../sources/fr/ameli";
 import { finessRow } from "../sources/fr/finess";
 import { copyEscape, copyLine } from "./copy";
 import type { SourceFile } from "./files";
@@ -61,7 +61,10 @@ describe("quoted records (Ameli)", () => {
 						billingSector: "3",
 						phone: "01 99 00 00 42",
 						street: "12 RUE EXEMPLE",
-					}[key],
+						complement: "",
+						locality: "",
+					}[key] ??
+					"",
 			);
 		expect(ameliRow(row({}), index, 2)).toEqual([
 			2,
@@ -76,6 +79,8 @@ describe("quoted records (Ameli)", () => {
 			"3",
 			"+33199000042",
 			"12 RUE EXEMPLE",
+			"12 Rue Exemple",
+			null,
 		]);
 		// Pharmacists (50) and opticians (64) are not imported; nurses (24) and, since #290,
 		// physiotherapists (26) are.
@@ -101,6 +106,8 @@ describe("quoted records (Ameli)", () => {
 			null,
 			null,
 			null,
+			null,
+			null,
 		]);
 		expect(ameliRow(row({ postcode: "DAX" }), index, 4)).toBe("invalid");
 		expect(
@@ -108,6 +115,37 @@ describe("quoted records (Ameli)", () => {
 		).toEqual([null, null]);
 		// A number that is not a French one is dropped, the row kept.
 		expect(ameliRow(row({ phone: "12" }), index, 6)?.[10]).toBeNull();
+		// The practice address (#370), with its complement and lieu-dit.
+		expect(
+			ameliRow(
+				row({
+					street: "104 RUE DE SAINT FIACRE",
+					complement: "MAISON MEDICALE",
+					locality: "KERNE",
+				}),
+				index,
+				7,
+			)?.slice(12),
+		).toEqual(["104 Rue de Saint Fiacre", "Maison Medicale, Kerne"]);
+	});
+
+	it("reads Ameli's practice address as people read it, never a postal box (#370)", () => {
+		expect(ameliAddress("104 RUE DE SAINT FIACRE", "", "")).toEqual({
+			line: "104 Rue de Saint Fiacre",
+			complement: null,
+		});
+		// Without a street, the lieu-dit is the address, and not repeated as the complement.
+		expect(ameliAddress("", "CABINET MEDICAL", "LIEU DIT KERGOFF")).toEqual({
+			line: "Lieu Dit Kergoff",
+			complement: "Cabinet Medical",
+		});
+		// A postal box is where letters go, not patients.
+		expect(ameliAddress("BP 132", "", "")).toEqual({ line: null, complement: null });
+		expect(ameliAddress("CS 30001", "BATIMENT A", "")).toEqual({ line: null, complement: null });
+		expect(ameliAddress(undefined, undefined, undefined)).toEqual({
+			line: null,
+			complement: null,
+		});
 	});
 });
 

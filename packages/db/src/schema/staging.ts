@@ -131,6 +131,12 @@ export const stgAmeli = directory.table("stg_ameli", {
 	phone: text(),
 	/** Street line as published (`coordonnees_voie`). */
 	street: text(),
+	/**
+	 * The street line as people read it (else the lieu-dit; never a postal box) and its complement
+	 * (#370): the practice address of a practitioner the registry places nowhere.
+	 */
+	addressLine: text(),
+	addressComplement: text(),
 });
 
 /** Lines rejected while parsing (count and samples are reported in etl_runs). */
