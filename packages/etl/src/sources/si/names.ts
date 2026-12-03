@@ -160,24 +160,79 @@ const COMMON = new Set([
 
 const isOrdinal = (word: string) => /^\d+\.?$/.test(word);
 
+/** Titles written before a person's name (`DR. ADOLFA DROLCA`, `PRIM. MAJA …`). */
+const TITLES = new Set(["dr.", "prim.", "prof.", "doc.", "mag.", "sv."]);
+
+/** How many words after a title are a person's name, at most (`dr. Jožeta Potrča`). */
+const NAME_AFTER_TITLE = 3;
+
+/**
+ * Words after a title that are the title's own, not a person's name (`dr. med`, `dr. dentalne
+ * medicine`, `dr. splošne medicine`): they end the name.
+ */
+const TITLE_WORD =
+	/^(?:med|dent|spec|stom|univ|sci|splosn\p{L}*|dentaln\p{L}*|druzinsk\p{L}*|medicin\p{L}*|stomatolog\p{L}*|zobozdravstv\p{L}*)$/u;
+
+/**
+ * A name of a public health centre or hospital (`ZD LJUBLJANA - BEŽIGRAD`), whose part after a
+ * spaced dash is the unit's place, a name of its own.
+ */
+const PUBLIC_PROVIDER = /^(?:zd|ukc|sb|zdravstveni dom|splosna bolnisnica)\b/;
+
+/**
+ * The first words of a name's second half in the other official language of a bilingual
+ * municipality, written as that language writes them (`ZDRAVSTVENI DOM LENDAVA - EGESZSEGHAZ
+ * LENDVA`, `… KOPER CASA DELLA SANITA CAPODISTRIA`, `SPLOŠNA BOLNIŠNICA IZOLA OSPEDALE GENERALE
+ * ISOLA`), and their words the lists write without accents.
+ */
+const SECOND_LANGUAGE: ReadonlyMap<string, string> = new Map([
+	["egeszseghaz", "Egészségház"],
+	["korhaz", "Kórház"],
+	["casa", "Casa"],
+	["ospedale", "Ospedale"],
+	["sanita", "sanità"],
+]);
+
 /**
  * A provider's name or a street written in capitals, written the Slovenian way: the first word
  * and proper names capitalised (`proper`: the folded words of the register's place names and of
  * the lists' doctors), every other word in small letters, `d.o.o.`, `dr. med.` and the like in
  * small letters, acronyms (`ZD`, `UKC`) and Roman numerals in capitals. `proper` maps a folded
- * word to its spelling where the register gives one (`skofja` → `Škofja`).
+ * word to its spelling where the register gives one (`skofja` → `Škofja`). A name written after
+ * a title is a person's (`Zdravstveni dom dr. Adolfa Drolca Maribor`: its words are inflected, so
+ * the doctors' names do not know them), and a name after a spaced dash begins again
+ * (`ZD Ljubljana - Bežigrad`), unless its words are common ones; the Hungarian or Italian half of
+ * a bilingual name is written as that language does (`Egészségház Lendva`, #356).
  */
 export function caseLabel(raw: string, proper: ReadonlyMap<string, string | null>): string {
 	const words = raw.replace(/\s+/g, " ").trim().split(" ");
+	const unitsByPlace = PUBLIC_PROVIDER.test(foldLabel(raw));
 	let first = true;
+	// Words left of a person's name after a title, and whether a dash began a name again.
+	let named = 0;
+	let restart = false;
 	return words
 		.map((token) => {
+			if (/^[-–]$/.test(token)) {
+				restart = unitsByPlace;
+				named = 0;
+				return token;
+			}
 			// Keep separators glued to words ("DR.MED.,SPEC." → `dr.med.,spec.`): case each part.
 			const cased = token.replace(/[\p{L}\d][\p{L}\d.'’-]*/gu, (word) => {
 				const lower = word.toLocaleLowerCase("sl");
 				const folded = foldWord(word.replace(/\.+$/, ""));
+				const plain =
+					/\./.test(word) ||
+					TITLE_WORD.test(folded) ||
+					LOWER_ABBREVIATIONS.has(lower) ||
+					/^(?:[a-zčšžćđ]\.){2,}$/.test(lower) ||
+					(ACRONYMS.has(folded) && word === word.toUpperCase()) ||
+					isOrdinal(word);
 				let result: string;
-				if (LOWER_ABBREVIATIONS.has(lower) || /^(?:[a-zčšžćđ]\.){2,}$/.test(lower)) {
+				if (SECOND_LANGUAGE.has(folded)) {
+					result = SECOND_LANGUAGE.get(folded) ?? lower;
+				} else if (LOWER_ABBREVIATIONS.has(lower) || /^(?:[a-zčšžćđ]\.){2,}$/.test(lower)) {
 					result = lower;
 				} else if (ACRONYMS.has(folded) && word === word.toUpperCase()) {
 					result = word.toUpperCase();
@@ -185,14 +240,21 @@ export function caseLabel(raw: string, proper: ReadonlyMap<string, string | null
 					result = word;
 				} else if (first) {
 					result = proper.get(folded) ?? capitalise(word);
+				} else if ((named > 0 || restart) && !plain && !COMMON.has(folded)) {
+					result = proper.get(folded) ?? capitalise(word);
 				} else if (!COMMON.has(folded) && proper.has(folded)) {
 					result = proper.get(folded) ?? capitalise(word);
 				} else {
 					result = lower;
 				}
+				if (TITLES.has(lower)) named = NAME_AFTER_TITLE;
+				else if (named > 0) named = plain || COMMON.has(folded) ? 0 : named - 1;
 				first = false;
+				restart = false;
 				return result;
 			});
+			// A comma ends a person's name.
+			if (/,$/.test(token)) named = 0;
 			return cased;
 		})
 		.join(" ");

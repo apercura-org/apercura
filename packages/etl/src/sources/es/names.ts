@@ -43,6 +43,44 @@ const LOWERCASE = new Set([
 	"per",
 ]);
 
+/**
+ * Articles that begin a proper name after the words naming a kind of centre, and are written with
+ * a capital there (`Hospital Universitario La Paz`, `Clínica La Luz`, `CAP Les Corts`, #356).
+ * Elsewhere they stay in lowercase: after a preposition (`Farmacia de la Plaza`), inside a
+ * person's or a place's name (`Isabel la Católica`, `Fuente la Higuera`).
+ */
+const ARTICLES = new Set(["el", "la", "los", "las", "els", "les"]);
+
+/** The words naming a kind of centre, unaccented, after which an article begins a name. */
+const KIND_WORDS = new Set([
+	"hospital",
+	"hospitalario",
+	"universitario",
+	"comarcal",
+	"general",
+	"clinica",
+	"policlinica",
+	"policlinico",
+	"centro",
+	"centre",
+	"salud",
+	"salut",
+	"cap",
+	"c.s.",
+	"sanatorio",
+	"residencia",
+	"farmacia",
+	"consultorio",
+	"ambulatorio",
+	"optica",
+	"laboratorio",
+	"medico",
+	"dental",
+	"instituto",
+	"complejo",
+	"unidad",
+]);
+
 /** Words kept in capitals: company forms, acronyms of the health services, Roman numerals. */
 const UPPERCASE = new Set([
 	"SL",
@@ -126,8 +164,8 @@ const MOJIBAKE = /Ã\??Â[º°]|Â[º°]/g;
 const capitalise = (word: string) =>
 	word.length === 0 ? word : word.charAt(0).toLocaleUpperCase("es") + word.slice(1);
 
-/** One word of a name in capitals, cased. */
-function caseWord(word: string, first: boolean): string {
+/** One word of a name in capitals, cased; `previous` is the word before it, as cased. */
+function caseWord(word: string, first: boolean, previous = ""): string {
 	if (word === "") return word;
 	const upper = word.toLocaleUpperCase("es");
 	const title = TITLES[upper];
@@ -144,6 +182,18 @@ function caseWord(word: string, first: boolean): string {
 		return `${first ? article.toLocaleUpperCase("es") : article}'${capitalise(rest)}`;
 	}
 	const lower = word.toLocaleLowerCase("es");
+	if (
+		!first &&
+		ARTICLES.has(lower) &&
+		KIND_WORDS.has(
+			previous
+				.normalize("NFD")
+				.replace(/\p{Mark}/gu, "")
+				.toLocaleLowerCase("es"),
+		)
+	) {
+		return capitalise(lower);
+	}
 	if (!first && LOWERCASE.has(lower)) return lower;
 	// Hyphenated (`ALICANTE-VALENCIA`) and slashed (`PAMPLONA/IRUÑA`) words: each part cased.
 	if (/[-/]/.test(word)) {
@@ -164,10 +214,46 @@ export function titleCaseEs(value: string): string {
 	const text = value.replace(MOJIBAKE, "º").replace(/\s+/g, " ").trim();
 	if (!text) return text;
 	if (text !== text.toLocaleUpperCase("es")) return text;
-	return text
-		.split(" ")
-		.map((word, index) => caseWord(word, index === 0))
-		.join(" ");
+	const cased: string[] = [];
+	for (const [index, word] of text.split(" ").entries()) {
+		cased.push(caseWord(word, index === 0, cased[index - 1] ?? ""));
+	}
+	return cased.join(" ");
+}
+
+/** A text folded for comparing: no case, no accents. */
+const foldEs = (value: string) =>
+	value
+		.normalize("NFD")
+		.replace(/\p{Mark}/gu, "")
+		.toLocaleLowerCase("es");
+
+/**
+ * A name with its municipality's name written as the register writes the municipality, accents
+ * and articles included, where the name writes it otherwise (`Centro de Salud de Cangas de Onis`
+ * in Cangas de Onís → `Centro de Salud de Cangas de Onís`, `Consultorio de Fuente La Higuera` in
+ * Fuente la Higuera → `… Fuente la Higuera`, #356): the register's names often drop the accents
+ * its municipalities keep. Only whole words, and only a municipality of four letters or more
+ * whose name has an accent or several words; any other name is returned as it is.
+ */
+export function withTownSpelling(name: string, city: string): string {
+	const town = esTownName(city);
+	const plain = foldEs(town) === town.toLocaleLowerCase("es") && !town.includes(" ");
+	if (town.length < 4 || plain) return name;
+	const folded = foldEs(name);
+	const wanted = foldEs(town);
+	let at = folded.indexOf(wanted);
+	let result = name;
+	while (at >= 0) {
+		const before = at === 0 ? "" : (folded[at - 1] ?? "");
+		const after = folded[at + wanted.length] ?? "";
+		if (!/[\p{L}\d]/u.test(before) && !/[\p{L}\d]/u.test(after)) {
+			// NFD folding keeps the length of a name in its composed form (one letter per letter).
+			result = `${result.slice(0, at)}${town}${result.slice(at + wanted.length)}`;
+		}
+		at = folded.indexOf(wanted, at + wanted.length);
+	}
+	return result;
 }
 
 /** The register's types of way (`Código Tipo Vía`) and how they are written. */
@@ -259,20 +345,31 @@ function esStreetParts(
 	const startsWithType = type
 		? street.toLocaleLowerCase("es").startsWith(`${type.toLocaleLowerCase("es")} `)
 		: false;
-	// After its type, a name's leading particle is lowercase (`Avenida de la Prueba`).
+	// After its type, a name's leading particle is lowercase (`Avenida de la Prueba`), not an
+	// article that begins it (`Calle La Cárcel`).
 	const [head = "", ...rest] = street.split(" ");
-	const inner = LOWERCASE.has(head.toLocaleLowerCase("es"))
-		? [head.toLocaleLowerCase("es"), ...rest].join(" ")
-		: street;
+	const leading = head.toLocaleLowerCase("es");
+	const inner =
+		LOWERCASE.has(leading) && !ARTICLES.has(leading)
+			? [head.toLocaleLowerCase("es"), ...rest].join(" ")
+			: street;
 	const line = type && !startsWithType ? `${type} ${inner}` : street;
 	const cleaned = number
 		.replace(MOJIBAKE, "º")
 		.replace(/\s+/g, " ")
 		.replace(/^[\s,-]+|[\s,-]+$/g, "")
+		// A second field left at zero, joined to the number (`23 0`, `S/N 0`).
+		.replace(/\s+0+$/, "")
 		.trim();
-	if (!cleaned) return { line, number: null };
-	const written = /^S\/?N[º°]?$/i.test(cleaned) ? "s/n" : titleCaseEs(cleaned);
-	return { line, number: written };
+	// Zero is no number.
+	if (!cleaned || /^0+$/.test(cleaned)) return { line, number: null };
+	// Without a number (`S/N`, `SN`, `S/Nº`), and what the register writes after it (`S/N BAJO`).
+	const noNumber = /^(?:S\s?\/\s?N|SN(?![\p{L}\d]))[º°.]?[\s,.-]*(.*)$/iu.exec(cleaned);
+	if (noNumber) {
+		const rest = (noNumber[1] ?? "").trim();
+		return { line, number: rest ? `s/n, ${titleCaseEs(rest)}` : "s/n" };
+	}
+	return { line, number: titleCaseEs(cleaned) };
 }
 
 /**

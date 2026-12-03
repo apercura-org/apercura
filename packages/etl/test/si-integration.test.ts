@@ -48,8 +48,18 @@ const offline = (dir: string, flags: Record<string, string | true>) =>
 	]);
 
 const env = () => ({ DATABASE_URL_ETL: url });
+/**
+ * As production runs it: under the import's restricted role (`apercura_etl`, migration 0004), set
+ * for the session by the `role` startup parameter, which postgres.js takes from the URL (#343):
+ * a write the role may not make (a page's slug) fails here as it would there (#356).
+ */
+const importRoleEnv = () => {
+	const roleUrl = new URL(url ?? "");
+	roleUrl.searchParams.set("role", "apercura_etl");
+	return { DATABASE_URL_ETL: roleUrl.toString() };
+};
 const runSlovenia = (dir: string, flags: Record<string, string | true> = {}) =>
-	runSi(buildSiOptions(offline(dir, flags), env()), () => {});
+	runSi(buildSiOptions(offline(dir, flags), importRoleEnv()), () => {});
 const runFrance = (dir: string, flags: Record<string, string | true> = {}) =>
 	runFr(buildFrOptions(offline(dir, flags), env()), () => {});
 
@@ -191,6 +201,13 @@ describe.skipIf(!url)("etl:si on synthetic fixtures, next to France", () => {
 			locality: "Škofja vas",
 			placeName: "Celje",
 		});
+		// A health centre named after a doctor writes the doctor's name inflected, capitalised
+		// (`ZDRAVSTVENI DOM DR. JANEZA ZGLEDA TRBOVLJE`, #356).
+		const [centre] = await sql<{ name: string }[]>`
+			SELECT DISTINCT name FROM directory.sites
+			WHERE source = 'si-zzzs' AND name LIKE 'Zdravstveni dom dr.%'
+		`;
+		expect(centre?.name).toBe("Zdravstveni dom dr. Janeza Zgleda Trbovlje");
 		// Nothing the page does not need: no phone, no e-mail, no source column beyond the codes.
 		expect(
 			await count(

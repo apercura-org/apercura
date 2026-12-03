@@ -8,7 +8,13 @@ import {
 } from "../../../fixtures/generate-es";
 import { writeXlsx } from "../../lib/xlsx";
 import { buildEsBatch } from "../../merge-es";
-import { esNumberedPharmacyName, esStreet, esTownName, titleCaseEs } from "./names";
+import {
+	esNumberedPharmacyName,
+	esStreet,
+	esTownName,
+	titleCaseEs,
+	withTownSpelling,
+} from "./names";
 import { buildEsPlaceRows, esPlaceSlug, esPlacesUrl, parseEsPlaces } from "./places";
 import { centreCode, esDependencyOf, MAX_PHONE_ROWS, parseRegcess } from "./regcess";
 
@@ -193,6 +199,37 @@ describe("Spanish names and streets", () => {
 		expect(titleCaseEs("  ")).toBe("");
 	});
 
+	it("capitalises an article that begins a proper name, never one after a preposition (#356)", () => {
+		expect(titleCaseEs("HOSPITAL UNIVERSITARIO LA PAZ")).toBe("Hospital Universitario La Paz");
+		expect(titleCaseEs("CLINICA LA LUZ, S.L.")).toBe("Clinica La Luz, S.L.");
+		expect(titleCaseEs("CAP LES CORTS")).toBe("CAP Les Corts");
+		expect(titleCaseEs("FARMACIA DE LA PLAZA")).toBe("Farmacia de la Plaza");
+		expect(titleCaseEs("CENTRO DE SALUD DE LOS REALEJOS")).toBe("Centro de Salud de los Realejos");
+		expect(titleCaseEs("HOSPITAL DEL MAR")).toBe("Hospital del Mar");
+		// Inside a person's or a place's name, an article stays in lowercase.
+		expect(titleCaseEs("FARMACIA ISABEL LA CATOLICA")).toBe("Farmacia Isabel la Catolica");
+		expect(titleCaseEs("CONSULTORIO FUENTE LA HIGUERA")).toBe("Consultorio Fuente la Higuera");
+	});
+
+	it("writes a name's municipality with the accents the register gives it (#356)", () => {
+		expect(withTownSpelling("Centro de Salud de Cangas de Onis", "Cangas de Onís")).toBe(
+			"Centro de Salud de Cangas de Onís",
+		);
+		expect(withTownSpelling("Consultorio de Leon", "León")).toBe("Consultorio de León");
+		// Whole words only, a municipality without an accent, a name that does not say it: as is.
+		expect(withTownSpelling("Clinica Leonesa", "León")).toBe("Clinica Leonesa");
+		expect(withTownSpelling("Centro de Salud de Laredo", "Laredo")).toBe(
+			"Centro de Salud de Laredo",
+		);
+		expect(withTownSpelling("Farmacia Mayor", "Cangas de Onís")).toBe("Farmacia Mayor");
+		expect(withTownSpelling("Consultorio Local de los Realejos", "Realejos, Los")).toBe(
+			"Consultorio Local de Los Realejos",
+		);
+		expect(withTownSpelling("Centro de Salud de Rozas", "Rozas de Madrid, Las")).toBe(
+			"Centro de Salud de Rozas",
+		);
+	});
+
 	it("writes a street with its type and number", () => {
 		expect(esStreet("CALLE", "ALCALA", "10")).toBe("Calle Alcala, 10");
 		expect(esStreet("AVDA", "DE LA PRUEBA", "S/N")).toBe("Avenida de la Prueba, s/n");
@@ -203,6 +240,23 @@ describe("Spanish names and streets", () => {
 		expect(esStreet("XYZ", "MAYOR", "")).toBe("Mayor");
 		expect(esStreet("PLAZA", "MAYOR", "NÃ?Âº 5")).toBe("Plaza Mayor, Nº 5");
 		expect(esStreet("CALLE", "", "1")).toBeNull();
+	});
+
+	it("writes a street without a number as s/n, never with a stray zero (#356)", () => {
+		// Hospital Comarcal de Laredo: `S/N 0` in the register.
+		expect(esStreet("AVDA", "DERECHOS HUMANOS", "S/N 0")).toBe("Avenida Derechos Humanos, s/n");
+		expect(esStreet("CALLE", "MAYOR", "0")).toBe("Calle Mayor");
+		expect(esStreet("CALLE", "MAYOR", "23 0")).toBe("Calle Mayor, 23");
+		expect(esStreet("CALLE", "MAYOR", "S/N -")).toBe("Calle Mayor, s/n");
+		expect(esStreet("CALLE", "MAYOR", "SN")).toBe("Calle Mayor, s/n");
+		expect(esStreet("CALLE", "MAYOR", "S/N BAJO")).toBe("Calle Mayor, s/n, Bajo");
+		expect(esStreet("CALLE", "MAYOR", "S/NBAJO")).toBe("Calle Mayor, s/n, Bajo");
+		expect(esStreet("CALLE", "MAYOR", "S/NÃ?Âº")).toBe("Calle Mayor, s/n");
+		expect(esStreet("CALLE", "MAYOR", "S/N, LOCAL 1")).toBe("Calle Mayor, s/n, Local 1");
+		expect(esStreet("CALLE", "MAYOR", "10")).toBe("Calle Mayor, 10");
+		// An article that begins the street's name keeps its capital after the type.
+		expect(esStreet("CALLE", "LA CARCEL", "13")).toBe("Calle La Carcel, 13");
+		expect(esStreet("CALLE", "ISABEL LA CATOLICA", "22")).toBe("Calle Isabel la Catolica, 22");
 	});
 
 	it("puts a municipality's article first", () => {

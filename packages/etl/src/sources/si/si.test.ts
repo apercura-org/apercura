@@ -154,6 +154,65 @@ describe("names and addresses in capitals", () => {
 		);
 	});
 
+	it("write a person's name after a title, a name after a dash and a bilingual name's other half (#356)", () => {
+		const proper = new Map<string, string | null>([
+			["maribor", "Maribor"],
+			["ljubljana", "Ljubljana"],
+			["lendava", "Lendava"],
+			["lendva", "Lendva"],
+			["koper", "Koper"],
+			["capodistria", "Capodistria"],
+			["izola", "Izola"],
+			["isola", "Isola"],
+			["muamer", "Muamer"],
+			["music", "Mušić"],
+		]);
+		expect(caseLabel("ZDRAVSTVENI DOM DR. ADOLFA DROLCA MARIBOR", proper)).toBe(
+			"Zdravstveni dom dr. Adolfa Drolca Maribor",
+		);
+		expect(caseLabel("SPLOŠNA BOLNIŠNICA DR. JOŽETA POTRČA PTUJ", proper)).toBe(
+			"Splošna bolnišnica dr. Jožeta Potrča Ptuj",
+		);
+		expect(caseLabel("ZDRAVSTVENI DOM LENDAVA - EGESZSEGHAZ LENDVA", proper)).toBe(
+			"Zdravstveni dom Lendava - Egészségház Lendva",
+		);
+		expect(caseLabel("ZDRAVSTVENI DOM KOPER CASA DELLA SANITA CAPODISTRIA", proper)).toBe(
+			"Zdravstveni dom Koper Casa della sanità Capodistria",
+		);
+		expect(caseLabel("SPLOŠNA BOLNIŠNICA IZOLA OSPEDALE GENERALE ISOLA", proper)).toBe(
+			"Splošna bolnišnica Izola Ospedale generale Isola",
+		);
+		expect(caseLabel("ZD LJUBLJANA - BEŽIGRAD", proper)).toBe("ZD Ljubljana - Bežigrad");
+		// After the title, an abbreviation ends the name; a common word after a dash stays small.
+		expect(caseLabel("ALENKA NADLER ŽAGAR, DR. MED. SPLOŠNA MEDICINA", proper)).toBe(
+			"Alenka nadler žagar, dr. med. splošna medicina",
+		);
+		expect(caseLabel("AMBROŽIČ SELINA - ZASEBNA ZOBNA ORDINACIJA", proper)).toBe(
+			"Ambrožič selina - zasebna zobna ordinacija",
+		);
+		// Only a public provider's unit after a dash is a place; a title's own words stay small.
+		expect(caseLabel("CIGLER MARIJA - DOKTOR STOMATOLOGIJE", proper)).toBe(
+			"Cigler marija - doktor stomatologije",
+		);
+		expect(caseLabel("ZOBNA AMBULANTA TREIBER PLEH ESTERA, DR. DENT.MED.", proper)).toBe(
+			"Zobna ambulanta treiber pleh estera, dr. dent.med.",
+		);
+		expect(caseLabel("BEDENE ZVEZDANA - DR. DENTALNE MEDICINE", proper)).toBe(
+			"Bedene zvezdana - dr. dentalne medicine",
+		);
+		expect(caseLabel("ZASEBNA ORDINACIJA DR. JADEK D.O.O.", proper)).toBe(
+			"Zasebna ordinacija dr. Jadek d.o.o.",
+		);
+		expect(
+			caseLabel(
+				"ZASEBNA ORDINACIJA DRUŽINSKE MEDICINE MUAMER MUŠIĆ, DR. MED., SPECIALIST DRUŽINSKE MEDICINE",
+				proper,
+			),
+		).toBe(
+			"Zasebna ordinacija družinske medicine Muamer Mušić, dr. med., specialist družinske medicine",
+		);
+	});
+
 	it("split a street from its house number", () => {
 		expect(splitStreet("CELJSKA CESTA 24 B")).toEqual({ name: "CELJSKA CESTA", number: "24 B" });
 		expect(splitStreet("ZADOBROVA 49B")).toEqual({ name: "ZADOBROVA", number: "49B" });

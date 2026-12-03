@@ -281,7 +281,11 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 			geo_source: "centroid",
 		});
 		expect((await siteOf(ES_POINT_CASES.madridOtherMunicipality))?.lat).toBeCloseTo(40.419026, 5);
-		expect((await siteOf(ES_ANCHORS.hospital))?.source).toBe("es-regcess-c1");
+		expect(await siteOf(ES_ANCHORS.hospital)).toMatchObject({
+			source: "es-regcess-c1",
+			// `S/N 0` in the register (#356).
+			address_line: "Avenida de la Prueba, s/n",
+		});
 		// CartoCiudad: Valencia's numbered addresses at their entrance; Alicante's dental clinics
 		// found only in Mutxamel stay in Alicante, at its point.
 		expect(
