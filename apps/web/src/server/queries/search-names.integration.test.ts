@@ -193,7 +193,12 @@ describe.skipIf(!url)("search by name (database)", () => {
 		await facility("NO", "Tannlegevakt Oslo S og Legevakt Oslo S", "legevakter", "Oslo");
 		await facility("NO", "Oslo Universitetssykehus HF Oslo Legevakt", "legevakter", "Oslo");
 		await facility("NO", "Oslo Kommune Helseetaten Legevakten i Oslo", "legevakter", "Oslo");
-		await facility("NO", "Legevakt med Hjemmebesøk, Online og Dropin Oslo", "legevakter", "Nittedal");
+		await facility(
+			"NO",
+			"Legevakt med Hjemmebesøk, Online og Dropin Oslo",
+			"legevakter",
+			"Nittedal",
+		);
 		await facility("NO", "Oslo Tannlegesenter og Tannlegevakt", "tannklinikker", "Oslo");
 		for (const home of ["WZC Militza Gent", "Rh WZC Domino Gent", "WZC Zonnebloem Gent"]) {
 			await facility("BE", home, "woonzorgcentra", "Gent");
@@ -201,8 +206,18 @@ describe.skipIf(!url)("search by name (database)", () => {
 		await facility("BE", "WZC Zuiderlicht Gent", "woonzorgcentra", "Gent");
 		await facility("BE", "AZ Sint-Lucas Gent", "ziekenhuizen", "Gent");
 		await facility("BE", "Universitair Ziekenhuis Gent", "ziekenhuizen", "Gent");
-		await facility("BE", "Leuven- team Volwassenen en Ouderen", "geestelijke-gezondheidszorg", "Leuven");
-		await facility("BE", "CGG PassAnt, vestigingsplaats Leuven", "geestelijke-gezondheidszorg", "Leuven");
+		await facility(
+			"BE",
+			"Leuven- team Volwassenen en Ouderen",
+			"geestelijke-gezondheidszorg",
+			"Leuven",
+		);
+		await facility(
+			"BE",
+			"CGG PassAnt, vestigingsplaats Leuven",
+			"geestelijke-gezondheidszorg",
+			"Leuven",
+		);
 		for (const [campus, town] of [
 			["Stadscampus", "Leuven"],
 			["Pellenberg", "Lubbeek"],
