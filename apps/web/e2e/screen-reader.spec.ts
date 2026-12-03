@@ -16,6 +16,7 @@ import {
 import { BOOKING_PRACTITIONERS } from "./booking-seed";
 import { createProAccount, expectAgendaLoaded, testDb } from "./pro";
 import { expectPhrasesInOrder, ScreenReader } from "./screen-reader";
+import { searchField } from "./search-field";
 
 /*
  * Screen-reader flows (RGAA 4.1 / WCAG 2.2, the automatable part of issue #32): what a screen
@@ -124,7 +125,7 @@ test("home search, results and an unclaimed practitioner page read in order", as
 
 	// Search by name with the keyboard: the results say what was searched, how they are sorted
 	// and, honestly, that booking is not open for these practitioners yet.
-	await page.getByLabel("Qui ?").focus();
+	await searchField(page, "quoi").focus();
 	const who = page.getByRole("combobox", { name: "Qui ?" });
 	await expect(who).toBeFocused();
 	await who.fill("Fictif");

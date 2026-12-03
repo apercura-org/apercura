@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { axeViolations } from "./axe";
+import { searchField } from "./search-field";
 
 /*
  * Unknown addresses answer a real 404 with the site's own page: in the locale of the URL, with
@@ -112,7 +113,7 @@ for (const { path, title, lang, search } of LOCALIZED) {
 
 test("the 404 search submits to the locale's search page", async ({ page }) => {
 	await page.goto("/fr/cette-page-n-existe-pas");
-	await page.getByLabel("Qui ?").fill("Exemple");
+	await searchField(page, "quoi").fill("Exemple");
 	await page.getByRole("button", { name: "Chercher" }).click();
 	await expect(page).toHaveURL(/\/fr\/recherche\?quoi=Exemple/);
 });

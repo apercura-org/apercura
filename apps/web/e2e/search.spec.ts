@@ -1,14 +1,7 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { LOCALE_PREFIXES, LOCALES, marketOf } from "../src/i18n/locales";
 import { axeViolations } from "./axe";
-
-/**
- * A text field of the page's search, whichever form prints it: the plain GET form (a search box)
- * until the visitor reaches it, then the one with suggestions (a combo box), on the home and on
- * the results page alike.
- */
-const searchField = (page: Page, name: "quoi" | "ou") =>
-	page.locator(`main search input[name="${name}"]`);
+import { searchField } from "./search-field";
 
 /*
  * Search over the SYNTHETIC directory imported from packages/etl/fixtures
@@ -52,8 +45,8 @@ test.describe("without JavaScript", () => {
 
 	test("the home form submits Qui and Où and lands on results", async ({ page }) => {
 		await page.goto("/fr");
-		await page.getByLabel("Qui ?").fill("Essai");
-		await page.getByLabel("Où ?").fill("75015");
+		await searchField(page, "quoi").fill("Essai");
+		await searchField(page, "ou").fill("75015");
 		await page.getByRole("button", { name: "Chercher" }).click();
 		await expect(page).toHaveURL(/\/recherche\?quoi=Essai&ou=75015&pays=fr$/);
 		await expect(page.getByRole("list", { name: "Résultats" })).toBeVisible();
@@ -379,9 +372,9 @@ test("the home search gets its suggestions on first use, keeping the text and th
 	await page.goto("/fr");
 	// The plain GET form until the visitor reaches it: no combo box code at load (the country
 	// is a native select, a combo box to assistive tech, in both forms).
-	await expect(page.getByLabel("Qui ?")).toHaveAttribute("type", "search");
+	await expect(searchField(page, "quoi")).toHaveAttribute("type", "search");
 	await expect(page.getByRole("combobox", { name: /^(Qui|Où) \?$/ })).toHaveCount(0);
-	await page.getByLabel("Qui ?").focus();
+	await searchField(page, "quoi").focus();
 	await page.keyboard.type("Fic");
 	const who = page.getByRole("combobox", { name: "Qui ?" });
 	await expect(who).toBeFocused();
@@ -651,7 +644,7 @@ test.describe("the country searched", () => {
 
 		test("the home form submits the country chosen", async ({ page }) => {
 			await page.goto("/fr");
-			await page.getByLabel("Qui ?").fill("dentiste");
+			await searchField(page, "quoi").fill("dentiste");
 			await page.getByRole("combobox", { name: "Pays" }).selectOption("cz");
 			await page.getByRole("button", { name: "Chercher" }).click();
 			await expect(page).toHaveURL(/\/cz\/zubni-lekar$/);
