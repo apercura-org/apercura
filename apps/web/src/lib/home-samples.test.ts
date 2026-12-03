@@ -79,4 +79,15 @@ describe("homeSamples", () => {
 		]);
 		expect(JSON.stringify(homeSamples("en-MT"))).not.toMatch(/[A-Z]{3} ?\d{4}/);
 	});
+
+	it("writes each address as its market does, the postcode before the town (#354)", () => {
+		// Dutch postcodes: four digits, a space, two letters; Lithuanian ones: LT- and five digits.
+		for (const sample of homeSamples("nl-NL")) {
+			expect(sample.address).toMatch(/, [1-9]\d{3} [A-Z]{2} \p{L}+$/u);
+		}
+		for (const sample of homeSamples("lt-LT")) {
+			expect(sample.address).toMatch(/, LT-\d{5} \p{L}+$/u);
+		}
+		expect(specimenOf("nl-NL").address).toBe("Voorbeeldstraat 12, 1012 AB Amsterdam");
+	});
 });
