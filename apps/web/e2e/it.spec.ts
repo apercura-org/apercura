@@ -215,6 +215,14 @@ test("a hospital name cut at 40 characters reads whole, and its cut slug redirec
 	);
 });
 
+test("a place that starts with an a takes ad, not a (#354)", async ({ page }) => {
+	// Farmacia Succursale Campione, in Aosta: "farmacia ad Aosta", never "a Aosta".
+	const response = await page.goto("/it/struttura/farmacia-f9000015");
+	expect(response?.status()).toBe(200);
+	await expect(page).toHaveTitle(/ ad Aosta\b/);
+	await expect(page).not.toHaveTitle(/ a Aosta\b/);
+});
+
 test("a wrong name part redirects to the canonical Italian slug", async ({ page }) => {
 	const response = await page.goto("/it/struttura/nome-sbagliato-f9000001");
 	expect(response?.url()).toMatch(/\/it\/struttura\/farmacia-esempio-f9000001$/);

@@ -19,6 +19,7 @@ import {
 	forListing,
 	mixedCount,
 } from "~/lib/croatian-wording";
+import { euphonic } from "~/lib/euphony";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { sourcesCheckedAt } from "~/lib/legal/checked";
 import { pageRegistryIds, showsBillingFacts } from "~/lib/market";
@@ -74,7 +75,11 @@ export async function ListingFacts({
 	 */
 	figures?: boolean;
 }) {
-	const t = forListing(await getTranslations({ locale, namespace: "Listing" }), listingSlug);
+	const listingMessages = forListing(
+		await getTranslations({ locale, namespace: "Listing" }),
+		listingSlug,
+	);
+	const t = euphonic(listingMessages, locale);
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
 	const labels = await getTaxonomyLabels(locale);
 	const bySector = listingHasBillingSectors(listingSlug);
@@ -198,8 +203,8 @@ export async function PractitionerResults({
 	start?: number;
 	rows: ListedPractitioner[];
 }) {
-	const t = await getTranslations({ locale, namespace: "Listing" });
-	const tFees = await getTranslations({ locale, namespace: "PractitionerPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "Listing" }), locale);
+	const tFees = euphonic(await getTranslations({ locale, namespace: "PractitionerPage" }), locale);
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
 	const labels = await getTaxonomyLabels(locale);
 	const bySector = listingHasBillingSectors(listingSlug);
@@ -296,7 +301,7 @@ export async function Pagination({
 	hrefOf: (page: number) => Href;
 }) {
 	if (pages <= 1) return null;
-	const t = await getTranslations({ locale, namespace: "Listing" });
+	const t = euphonic(await getTranslations({ locale, namespace: "Listing" }), locale);
 	const { previous, next, nearby, jumps } = pager(page, pages);
 	const step = "link inline-flex min-h-11 items-center text-body font-semibold";
 	/** "Page 12", with "Page " for screen readers only. */
@@ -356,7 +361,7 @@ type HrefCount = { key: string | number; label: string; href: Href; count: numbe
  * establishments), else each link's (`mixedCount`: a place's listings, its places).
  */
 async function countLinks(locale: Locale, items: readonly HrefCount[], listingSlug?: string) {
-	const t = await getTranslations({ locale, namespace: "Listing" });
+	const t = euphonic(await getTranslations({ locale, namespace: "Listing" }), locale);
 	return {
 		links: items.map(
 			(item): CountLink => ({ ...item, href: getPathname({ href: item.href, locale }) }),
@@ -402,7 +407,7 @@ export async function PlaceChoice({
 	title: string;
 	items: readonly HrefCount[];
 }) {
-	const t = await getTranslations({ locale, namespace: "Listing" });
+	const t = euphonic(await getTranslations({ locale, namespace: "Listing" }), locale);
 	const { links, count } = await countLinks(
 		locale,
 		[...items].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, locale)),

@@ -35,6 +35,7 @@ import { marketOf } from "~/i18n/locales";
 import { getPathname, permanentRedirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
 import { croatianSourceDates } from "~/lib/croatian-wording";
+import { euphonic } from "~/lib/euphony";
 import { relatedGuides } from "~/lib/guides/catalog";
 import { genderOf, getTaxonomyLabels, inSentence } from "~/lib/labels";
 import { sourcesCheckedAt } from "~/lib/legal/checked";
@@ -149,7 +150,7 @@ async function resolve(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale, page } = await resolve(params);
-	const t = await getTranslations({ locale, namespace: "PractitionerPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "PractitionerPage" }), locale);
 	const labels = await getTaxonomyLabels(locale);
 	const { payload } = page;
 	const gender = genderOf(payload.civilityCode);
@@ -218,7 +219,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PractitionerPage({ params }: Props) {
 	const { locale, page } = await resolve(params);
 	setRequestLocale(locale);
-	const t = await getTranslations({ locale, namespace: "PractitionerPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "PractitionerPage" }), locale);
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
 	const tSite = await getTranslations({ locale, namespace: "Site" });
 	const tGuides = await getTranslations({ locale, namespace: "Guides" });
