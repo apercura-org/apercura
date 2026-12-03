@@ -235,9 +235,19 @@ describe("what the Norwegian import keeps", () => {
 		expect(displayName("SYKEHUSET I EKSEMPEL HF, DPS NORD")).toBe(
 			"Sykehuset i Eksempel HF, DPS Nord",
 		);
+		// A company form inside the name goes too (#357); the key two units are compared by keeps it.
 		expect(displayName("EKSEMPEL MEDISINSKE SENTER AS AVD. SØR")).toBe(
-			"Eksempel Medisinske Senter AS avd. Sør",
+			"Eksempel Medisinske Senter avd. Sør",
 		);
+		expect(displayName("VOLVAT MEDISINSKE SENTER AS STORO")).toBe("Volvat Medisinske Senter Storo");
+		expect(displayName("VOLVAT MEDISINSKE SENTER AS OSLO - SENTRUM")).toBe(
+			"Volvat Medisinske Senter Oslo - Sentrum",
+		);
+		expect(displayName("ORIS DENTAL AS AVD 119 HVALER")).toBe("Oris Dental avd. 119 Hvaler");
+		expect(displayName("VOLVAT MEDISINSKE SENTER AS STORO", false)).toBe(
+			"Volvat Medisinske Senter AS Storo",
+		);
+		expect(displayName("EKSEMPEL HOLDING ASA")).toBe("Eksempel Holding");
 		expect(displayName("EKSEMPEL ØRE-NESE-HALS DA")).toBe("Eksempel Øre-nese-hals");
 		expect(displayName("Eksempel klinikk")).toBe("Eksempel klinikk");
 		expect(displayTown("MO I RANA")).toBe("Mo i Rana");

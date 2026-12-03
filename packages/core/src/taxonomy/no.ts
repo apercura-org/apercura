@@ -105,10 +105,21 @@ const PSYCHIATRIC = /psykiatri/iu;
 const EMERGENCY_UNIT = /\bakutten\b/iu;
 
 /**
+ * A hospital code's unit named a medical centre (`Volvat Medisinske Senter AS Storo`): a private
+ * chain's outpatient centre of specialists and GPs, which registered the somatic hospital code for
+ * its day surgery (#357). A name that also says hospital (`Privathospitalet Fana Medisinske
+ * Senter`) is one; a district medical centre (`Stjørdal distriktsmedisinsk senter`, a compound)
+ * is not a medical centre.
+ */
+const MEDICAL_CENTRE = /\bmedisinske?\s+senter\b/iu;
+const HOSPITAL_NAME = /sykehus|sjukehus|hospital/iu;
+
+/**
  * The kind of an establishment from its main industry code and its name, or null when the code
  * is not one the market lists. A unit named a legevakt is an emergency clinic under the GP code
  * and under the hospital code (a health trust runs Oslo's: `Oslo universitetssykehus HF Oslo
- * legevakt`), never under the dental, mental health or pharmacy codes.
+ * legevakt`), never under the dental, mental health or pharmacy codes. A hospital code's unit
+ * named a medical centre, and not a hospital, is a specialist practice (`MEDICAL_CENTRE`).
  */
 export function noKindOf(industryCode: string, name: string): string | null {
 	const kind = NO_INDUSTRY_KINDS[industryCode] ?? null;
@@ -120,6 +131,9 @@ export function noKindOf(industryCode: string, name: string): string | null {
 		return NO_EMERGENCY;
 	}
 	if (kind === NO_GP && EMERGENCY_UNIT.test(name)) return NO_EMERGENCY;
+	if (kind === NO_HOSPITAL && MEDICAL_CENTRE.test(name) && !HOSPITAL_NAME.test(name)) {
+		return NO_SPECIALIST;
+	}
 	return kind;
 }
 

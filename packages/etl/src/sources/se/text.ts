@@ -11,6 +11,21 @@ export function cleanText(value: string | null | undefined): string {
 		.trim();
 }
 
+/**
+ * A visiting address without the P.O. box Läkemedelsverket's list writes into some
+ * (`Follingbovägen 70 (Box 1193)` → `Follingbovägen 70`, `Tumba torg 1, Box 237` → `Tumba torg
+ * 1`): a box is a postal address, which no one visits (#357). Other brackets stay (`Köpsvängen 6
+ * (huvudentré)`). A line that is a box alone is kept as written.
+ */
+export function withoutPostBox(value: string | null | undefined): string {
+	const text = cleanText(value);
+	const stripped = text
+		.replace(/\s*\(\s*(?:Box|Postbox)\s+\d+\s*\)/giu, "")
+		.replace(/\s*,\s*(?:Box|Postbox)\s+\d+\s*(?=,|$)/giu, "")
+		.trim();
+	return stripped || text;
+}
+
 /** A municipality's or town's name as compared (`Upplands-Väsby`, `UPPLANDS VÄSBY` → `upplands väsby`). */
 export function placeKey(value: string | null | undefined): string {
 	// Words, not a pattern over the whole name: a trailing `kommun` is dropped word by word, so a

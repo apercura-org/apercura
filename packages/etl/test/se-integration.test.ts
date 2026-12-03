@@ -58,8 +58,18 @@ const offline = (dir: string, flags: Record<string, string | true>) =>
 	]);
 
 const env = () => ({ DATABASE_URL_ETL: url });
+/**
+ * As production runs it: under the import's restricted role (`apercura_etl`, migration 0004), set
+ * for the session by the `role` startup parameter, which postgres.js takes from the URL (#343):
+ * a write the role may not make (a page's slug) fails here as it would there (#357).
+ */
+const importRoleEnv = () => {
+	const roleUrl = new URL(url ?? "");
+	roleUrl.searchParams.set("role", "apercura_etl");
+	return { DATABASE_URL_ETL: roleUrl.toString() };
+};
 const runSweden = (dir: string, flags: Record<string, string | true> = {}) =>
-	runSe(buildSeOptions(offline(dir, flags), env()), () => {});
+	runSe(buildSeOptions(offline(dir, flags), importRoleEnv()), () => {});
 const runFrance = (dir: string, flags: Record<string, string | true> = {}) =>
 	runFr(buildFrOptions(offline(dir, flags), env()), () => {});
 
@@ -182,6 +192,7 @@ describe.skipIf(!url)("etl:se on synthetic fixtures, next to France", () => {
 			county: "01",
 			precision: "city",
 			phone: null,
+			// `Exempelgatan 1 (Box 1234)` in the list: no P.O. box in a visiting address (#357).
 			address_line: "Exempelgatan 1",
 			postcode: "111 22",
 			commune_label: "Stockholm",

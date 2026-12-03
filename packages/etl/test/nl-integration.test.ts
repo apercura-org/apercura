@@ -54,8 +54,18 @@ const offline = (dir: string, flags: Record<string, string | true>) =>
 		["offline", true],
 		...Object.entries(flags),
 	]);
+/**
+ * As production runs it: under the import's restricted role (`apercura_etl`, migration 0004), set
+ * for the session by the `role` startup parameter, which postgres.js takes from the URL (#343):
+ * a write the role may not make (a page's slug) fails here as it would there (#357).
+ */
+const importRoleEnv = () => {
+	const roleUrl = new URL(url ?? "");
+	roleUrl.searchParams.set("role", "apercura_etl");
+	return { DATABASE_URL_ETL: roleUrl.toString() };
+};
 const runNetherlands = (dir: string, flags: Record<string, string | true> = {}) =>
-	runNl(buildNlOptions(offline(dir, flags), env()), () => {});
+	runNl(buildNlOptions(offline(dir, flags), importRoleEnv()), () => {});
 const runFrance = (dir: string) => runFr(buildFrOptions(offline(dir, {}), env()), () => {});
 
 describe.skipIf(!url)("etl:nl on synthetic fixtures, next to France", () => {
@@ -203,6 +213,18 @@ describe.skipIf(!url)("etl:nl on synthetic fixtures, next to France", () => {
 			)
 		`;
 		expect(found?.n).toBe(0);
+	});
+
+	it("names a pharmacy without the company form its register writes (#357)", async () => {
+		// `Apotheek Proefhuis B.V.` in the register.
+		const [pharmacy] = await sql<{ last_name: string; slug: string }[]>`
+			SELECT last_name, slug FROM directory.practitioners
+			WHERE country = 'NL' AND national_id = '990000000003'
+		`;
+		expect(pharmacy).toEqual({
+			last_name: "Apotheek Proefhuis",
+			slug: "apotheek-proefhuis-a990000000003",
+		});
 	});
 
 	it("changes nothing on a second run over the same files", async () => {

@@ -2819,7 +2819,12 @@ Behandlung`); a hospital with several sites prints `{hospital} – {site}` when
 - Kinds (`deHospitalKind`, `packages/core/src/taxonomy/de.ts`): a hospital site
   whose every department is psychiatric or psychosomatic (`29xx`, `30xx`, `31xx`)
   lists with the psychiatric hospitals, one whose every department is a
-  children's one (`10xx`–`13xx`, `3610`) with the children's hospitals, any other
+  children's one (`10xx`–`13xx`, `3610`) with the children's hospitals; one whose
+  departments are psychiatric beside neurology (`28xx`: Asklepios Fachklinikum
+  Teupitz) with the psychiatric hospitals, one its name calls a children's
+  hospital, with a children's department and none for adults (`01xx`–`09xx`,
+  `15xx`, `24xx`, `25xx`, `29xx`: AKK Altonaer Kinderkrankenhaus) with the
+  children's hospitals (#357); any other
   with the hospitals; a site without departments with beds (day clinics,
   outpatient clinics: 596 in 2024) by its names. `0000` (no department) and
   `3700` (other) never decide and are not shown.
@@ -3932,7 +3937,12 @@ for good. Minimisation:
 
 - Names are printed re-cased (the register writes capitals only) with the
   trailing company form dropped (`AS`, `ASA`, `DA`, `ANS`, `NUF`, `SA`, `STI`,
-  `BA`, `KF`, `IKS`, `FKF`); abbreviations stay (`HF`, `DPS`, `BUP`, `TSB`).
+  `BA`, `KF`, `IKS`, `FKF`), and `AS` or `ASA` inside the name too, between the
+  company's name and its establishment's (`Volvat Medisinske Senter AS Storo` →
+  `Volvat Medisinske Senter Storo`, #357); abbreviations stay (`HF`, `DPS`,
+  `BUP`, `TSB`). Two units are told the same place by the trailing form alone.
+- A unit of the somatic hospital code named a medical centre and not a hospital
+  (`Volvat Medisinske Senter`) lists as a specialist practice (`noKindOf`, #357).
 - An address line that is a care-of line (`c/o …`, which may name a person) is
   never kept (`counters.careOfLines`); a line naming a floor or an entrance is
   skipped for the street.
@@ -5493,8 +5503,9 @@ The export has no date of its own: the data page prints the run's day.
 
 ### Minimisation and what is left out
 
-- Pharmacies: name, visiting address, postcode, post town, municipality,
-  licence case number and date, GLN, holder. The holder (a company) and its
+- Pharmacies: name, visiting address (without the P.O. box the list writes
+  into some, `Follingbovägen 70 (Box 1193)`, #357), postcode, post town,
+  municipality, licence case number and date, GLN, holder. The holder (a company) and its
   organisation number are printed only when the number is a legal person's
   (`isValidSeLegalPersonNumber`: third digit 2 or more, Luhn digit): a sole
   trader's organisation number is the trader's personal identity number. None
@@ -6180,7 +6191,13 @@ access through CBS's microdata procedure only).
   Never read: `KvKnr` (the business's number: a sole trader's names a person),
   `BIGregistratienr`, `Vrl`, `Tussenvg.`, `Achternaam` (the pharmacist). Blank
   rows (a pharmacist without a site) are not counted; a pharmacy without a Dutch
-  postcode (Bonaire, Sint Eustatius, Saba) is skipped.
+  postcode (Bonaire, Sint Eustatius, Saba) is skipped. The page prints the name
+  the pharmacy trades under (after `h.o.d.n.`, `h/o`, a `|` or `locatie
+  Apotheek`) without its company form (`B.V.`, `V.O.F.`, `C.V.`, `N.V.`), and a
+  hospital pharmacy named after the hospital's foundation as the hospital's
+  pharmacy (`Stichting Ziekenhuis Gelderse Vallei` → `Apotheek Ziekenhuis
+  Gelderse Vallei`, `pharmacyName`, #357); its key still comes from the
+  register's name.
 - Hospitals (`ziekenhuis`): RIVM's types "Algemeen ziekenhuis", "Academisch
   ziekenhuis" and "Kinderziekenhuis"; outpatient clinics (`buitenpolikliniek`):
   "Buitenpolikliniek". Read: `Locnr`, `Naam`, `Straat`, `Nummer`, `Postcode`,

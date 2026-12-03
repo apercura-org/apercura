@@ -18,7 +18,15 @@
 import { createHash } from "node:crypto";
 import { normalizeNlPostcode } from "@apercura/core";
 import { NL_PHARMACY } from "@apercura/core/taxonomy";
-import { clean, columnsOf, csvRecords, houseNumberOf, nameKey, townName } from "./text";
+import {
+	clean,
+	columnsOf,
+	csvRecords,
+	houseNumberOf,
+	nameKey,
+	townName,
+	withoutCompanyForm,
+} from "./text";
 import { emptyResult, type NlFacility, type ParseResult, quarantine, skip } from "./types";
 
 /**
@@ -44,6 +52,52 @@ export function pharmacyKey(postcode: string, street: string, name: string): str
 		.update(`${postcode}|${nameKey(street)}|${nameKey(name)}`)
 		.digest("hex")
 		.slice(0, 10);
+}
+
+/** A name that says it is a pharmacy (`Apotheek`, `Farmacie`, `Pharmacy`, `ApoUnited`). */
+const PHARMACY_WORD = /apothe|apoth|farma|pharma|\bapo\b|\bapo[A-Z]/iu;
+
+/**
+ * A name that says it is a hospital or a care group running one (`Ziekenhuis Gelderse Vallei`,
+ * `Isala Klinieken`, `Erasmus MC`, `Meander Medisch Centrum`, `Treant Zorggroep`).
+ */
+const HOSPITAL_WORD =
+	/ziekenhuis|klinie?k|medisch centrum|\b(?:U?MC|UMCG|ZGT)\b|gasthuis|diakonessenhuis|zorggroep|ziekenhuisgroep/iu;
+
+/** `Stichting` (a foundation) as a word of a name, with the comma that may come before it. */
+const FOUNDATION = /,?\s*\bStichting\b\s*/giu;
+
+/**
+ * The name a pharmacy's page prints, from the register's official name, which is the business's
+ * (#357):
+ * - the name it trades under, written after `h.o.d.n.` or `h/o` (`Apothekersgroep Dongen V.O.F.
+ *   h/o Apotheek Racamy` → `Apotheek Racamy`), after a `|` when that part names a pharmacy (`Apo
+ *   LPK B.V. | Lopikse Apotheek`), or after `locatie` when that names one (`Apotheek Steyl B.V.,
+ *   locatie Apotheek de Goede`);
+ * - without its company forms (`Apotheek Vaals B.V.` → `Apotheek Vaals`);
+ * - without `Stichting`, and a hospital pharmacy the register names after the foundation that
+ *   runs the hospital is the hospital's pharmacy: `Stichting Ziekenhuis Gelderse Vallei` →
+ *   `Apotheek Ziekenhuis Gelderse Vallei`, `Erasmus MC` → `Apotheek Erasmus MC`, as the register
+ *   names most of them (`Apotheek Jeroen Bosch Ziekenhuis`).
+ * The page's key never comes from this name (`pharmacyKey` reads the register's).
+ */
+export function pharmacyName(official: string): string {
+	let name = clean(official);
+	const trading = /\s(?:h\.\s?o\.\s?d\.\s?n\.|h\/o)\s+(.+)$/iu.exec(name)?.[1];
+	if (trading && PHARMACY_WORD.test(trading)) name = trading;
+	const piped = name.split(/\s*\|\s*/);
+	if (piped.length === 2 && piped[1] && PHARMACY_WORD.test(piped[1])) name = piped[1];
+	else if (piped.length === 2 && piped[0]) name = piped[0];
+	const location = /,?\s+locatie\s+((?:Apotheek|Apotheken)\b.+)$/iu.exec(name)?.[1];
+	if (location) name = location;
+	const foundation = FOUNDATION.test(name);
+	FOUNDATION.lastIndex = 0;
+	name = withoutCompanyForm(name.replace(FOUNDATION, " ").trim());
+	if (!name) return clean(official);
+	if (!PHARMACY_WORD.test(name) && (foundation || HOSPITAL_WORD.test(name))) {
+		name = `Apotheek ${name}`;
+	}
+	return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 /** Reads the register. Throws when it is not the register (a missing column, no row). */
@@ -97,7 +151,7 @@ export function parsePharmacies(data: Buffer): ParseResult {
 			idScheme,
 			nationalId,
 			professionCode: NL_PHARMACY,
-			name,
+			name: pharmacyName(name),
 			street,
 			houseNumber: houseNumberOf(street),
 			postcode,

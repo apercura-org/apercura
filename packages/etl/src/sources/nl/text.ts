@@ -90,6 +90,31 @@ export function houseNumberOf(street: string): number | null {
 	return null;
 }
 
+/**
+ * A Dutch company form written as a word of a name: `B.V.`, `BV`, `V.O.F.`, `VOF` (and the
+ * register's `VO.F.`), `C.V.`, `N.V.`. `CV` and `NV` without dots are left alone: they may be
+ * initials.
+ */
+const COMPANY_FORM =
+	/(^|[\s,])(?:B\.\s?V\.?|BV|V\.?\s?O\.\s?F\.?|VOF|C\.\s?V\.?|N\.\s?V\.?)(?=$|[\s,|/])/giu;
+
+/**
+ * A name without its company forms (`Apotheek Vaals B.V.` → `Apotheek Vaals`, `V.O.F. Apotheek
+ * Terwinselen` → `Apotheek Terwinselen`, `Apotheek Steyl B.V., locatie …` → `Apotheek Steyl,
+ * locatie …`), the separators they leave behind cleaned. The name as written when nothing else
+ * would be left.
+ */
+export function withoutCompanyForm(value: string): string {
+	const stripped = clean(value)
+		.replace(COMPANY_FORM, "$1")
+		.replace(/\s+,/g, ",")
+		.replace(/,{2,}/g, ",")
+		.replace(/\s{2,}/g, " ")
+		.replace(/^[\s,|/-]+|[\s,|/-]+$/g, "")
+		.trim();
+	return stripped || clean(value);
+}
+
 /** Little words a Dutch place name keeps in lowercase (`Alphen aan den Rijn`, `Bergen op Zoom`). */
 const LOWERCASE_WORDS = new Set([
 	"aan",

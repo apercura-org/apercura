@@ -9,7 +9,7 @@ import {
 	pharmaciesCsv,
 } from "../../../fixtures/generate-nl";
 import { buildNlBatch } from "../../merge-nl";
-import { parsePharmacies, pharmacyKey, registerCsvUrl } from "./apotheken";
+import { parsePharmacies, pharmacyKey, pharmacyName, registerCsvUrl } from "./apotheken";
 import {
 	addressCacheKey,
 	fixtureLookup,
@@ -60,6 +60,58 @@ describe("the IGJ register", () => {
 		const result = parsePharmacies(csv(`${header}\r\n${row}\r\n${again}\r\n`));
 		expect(result.rows).toHaveLength(1);
 		expect(result.skipped).toEqual({ "same pharmacy": 1 });
+	});
+
+	it("names a pharmacy without its company form, under the name it trades as (#357)", () => {
+		expect(pharmacyName("Apotheek Vaals B.V.")).toBe("Apotheek Vaals");
+		expect(pharmacyName("Apotheek Albers BV")).toBe("Apotheek Albers");
+		expect(pharmacyName("Apotheek Bergh V.O.F.")).toBe("Apotheek Bergh");
+		expect(pharmacyName("V.O.F. Apotheek Terwinselen")).toBe("Apotheek Terwinselen");
+		expect(pharmacyName("Wolverlei Apotheek C.V.")).toBe("Wolverlei Apotheek");
+		expect(pharmacyName("DocMorris N.V.")).toBe("DocMorris");
+		expect(pharmacyName("Apotheek de Esdoorn B.V., locatie Borculo")).toBe(
+			"Apotheek de Esdoorn, locatie Borculo",
+		);
+		expect(pharmacyName("Apothekersgroep Dongen V.O.F. h/o Apotheek Racamy")).toBe(
+			"Apotheek Racamy",
+		);
+		expect(pharmacyName("apothekersgroep Hoogeveen VO.F. h.o.d.n. Apotheek Duivenstede")).toBe(
+			"Apotheek Duivenstede",
+		);
+		expect(pharmacyName("Apo LPK B.V. | Lopikse Apotheek")).toBe("Lopikse Apotheek");
+		expect(pharmacyName("Apotheek Steyl B.V., locatie Apotheek de Goede")).toBe(
+			"Apotheek de Goede",
+		);
+		// Initials and names that only look like a form stay.
+		expect(pharmacyName("Apotheek M. Cohen V.O.F.")).toBe("Apotheek M. Cohen");
+		expect(pharmacyName("Apotheek CV Noord")).toBe("Apotheek CV Noord");
+	});
+
+	it("names a hospital pharmacy after its hospital, never its foundation (#357)", () => {
+		expect(pharmacyName("Stichting Ziekenhuis Gelderse Vallei")).toBe(
+			"Apotheek Ziekenhuis Gelderse Vallei",
+		);
+		expect(pharmacyName("Stichting Isala Klinieken")).toBe("Apotheek Isala Klinieken");
+		expect(pharmacyName("Erasmus MC")).toBe("Apotheek Erasmus MC");
+		expect(pharmacyName("Stichting Catharina Ziekenhuis, ziekenhuisapotheek")).toBe(
+			"Catharina Ziekenhuis, ziekenhuisapotheek",
+		);
+		expect(pharmacyName("Apotheek, Stichting Protestants Christelijk Ziekenhuis Ikazia")).toBe(
+			"Apotheek Protestants Christelijk Ziekenhuis Ikazia",
+		);
+		expect(pharmacyName("Stichting Tergooi Apotheek")).toBe("Tergooi Apotheek");
+		// A pharmacy that names no hospital keeps its name.
+		expect(pharmacyName("Aevita B.V.")).toBe("Aevita");
+	});
+
+	it("keys a pharmacy without an establishment number by its register name, whatever its page prints", () => {
+		const header = pharmaciesCsv().split("\r\n")[0]?.replace(/^﻿/, "");
+		const row = ";;Stichting Ziekenhuis Gelderse Vallei;Willy Brandtlaan 10;6716 RP;EDE;1;A.;;B";
+		const [hospital] = parsePharmacies(csv(`${header}\r\n${row}\r\n`)).rows;
+		expect(hospital?.name).toBe("Apotheek Ziekenhuis Gelderse Vallei");
+		expect(hospital?.nationalId).toBe(
+			pharmacyKey("6716 RP", "Willy Brandtlaan 10", "Stichting Ziekenhuis Gelderse Vallei"),
+		);
 	});
 
 	it("refuses a file that is not the register", () => {

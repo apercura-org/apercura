@@ -136,7 +136,8 @@ export const NL_NAMED_PHARMACIES: PharmacyRow[] = [
 	{
 		kvk: "99000002",
 		establishment: "990000000003",
-		name: "Apotheek Proefhuis",
+		// The register writes the company form, which the page leaves out (#357).
+		name: "Apotheek Proefhuis B.V.",
 		street: "Voorbeeldplein 1",
 		postcode: "1431 EF",
 		town: "AALSMEER",

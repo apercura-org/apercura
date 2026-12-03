@@ -14,7 +14,7 @@ import { writeXlsxSheets } from "../../lib/xlsx";
 import { firstGln, legalPersonNumber, NOT_WALK_IN_HOLDERS, notWalkIn, parseApotek } from "./apotek";
 import { placeSeList, SeLocator } from "./locate";
 import { buildSePlaceRows, parseScbBoundaries, scbShapeLink } from "./places";
-import { checkSeLicence, cleanText, excelDate, placeKey } from "./text";
+import { checkSeLicence, cleanText, excelDate, placeKey, withoutPostBox } from "./text";
 import { CC_BY_4_URI, CC0_1_URI } from "./types";
 import { parseVardcentraler, swerefToLonLat } from "./vardcentraler";
 
@@ -26,6 +26,19 @@ describe("the Swedish lists' text", () => {
 		expect(placeKey("Ale kommun")).toBe("ale");
 		expect(placeKey("Ale - - kommun")).toBe("ale");
 		expect(placeKey(`a${" -".repeat(50_000)}x`)).toBe("a x");
+	});
+
+	it("drops the P.O. box a visiting address names, never another bracket (#357)", () => {
+		expect(withoutPostBox("Follingbovägen 70 (Box 1193)")).toBe("Follingbovägen 70");
+		expect(withoutPostBox("Hemlingby köpcentrum (Box 6178)")).toBe("Hemlingby köpcentrum");
+		expect(withoutPostBox("Midgårdsvägen 4, Box 6094")).toBe("Midgårdsvägen 4");
+		expect(withoutPostBox("Tumba torg 1, Box 237")).toBe("Tumba torg 1");
+		expect(withoutPostBox("Köpsvängen 6 (huvudentré), Bromma")).toBe(
+			"Köpsvängen 6 (huvudentré), Bromma",
+		);
+		expect(withoutPostBox("Hagvägen 31 (Runby Torg 9)")).toBe("Hagvägen 31 (Runby Torg 9)");
+		expect(withoutPostBox("Boxholmsvägen 3")).toBe("Boxholmsvägen 3");
+		expect(withoutPostBox("Box 1193")).toBe("Box 1193");
 	});
 
 	it("reads Excel serial days and ISO dates", () => {

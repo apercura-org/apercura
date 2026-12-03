@@ -37,6 +37,29 @@ describe("the German taxonomy", () => {
 		expect(deHospitalKind(["1000", "2900"], "Kinderklinik")).toBe(DE_HOSPITAL);
 	});
 
+	it("lists a psychiatric hospital with its neurology, and a children's hospital by its name (#357)", () => {
+		// Asklepios Fachklinikum Teupitz: Neurologie, Allgemeine Psychiatrie.
+		expect(deHospitalKind(["2800", "2900"], "Asklepios Fachklinikum Teupitz | ")).toBe(
+			DE_PSYCHIATRIC_HOSPITAL,
+		);
+		// Neurology alone, or beside another department, is no psychiatric hospital.
+		expect(deHospitalKind(["2800"], "Klinikum Musterstadt")).toBe(DE_HOSPITAL);
+		expect(deHospitalKind(["0100", "2800", "2900"], "Klinikum Musterstadt")).toBe(DE_HOSPITAL);
+		// AKK Altonaer Kinderkrankenhaus: children's departments beside surgical ones and child
+		// psychiatry, none an adult's.
+		const akk = ["1000", "1200", "1300", "1700", "2200", "2300", "2600", "3000", "3600"];
+		expect(deHospitalKind(akk, "AKK Altonaer Kinderkrankenhaus | ")).toBe(DE_CHILDRENS_HOSPITAL);
+		// The same departments under another name, and a children's clinic beside an adults'
+		// hospital (internal medicine, general surgery), stay hospitals.
+		expect(deHospitalKind(akk, "Klinikum Musterstadt")).toBe(DE_HOSPITAL);
+		expect(
+			deHospitalKind(
+				["0100", "0300", "1000", "1500", "1600", "1700", "1900", "2200"],
+				"Bergmannsheil und Kinderklinik Buer | ",
+			),
+		).toBe(DE_HOSPITAL);
+	});
+
 	it("tells a site without departments by its names", () => {
 		expect(deHospitalKind([], "Psychiatrische Tagesklinik Musterstadt")).toBe(
 			DE_PSYCHIATRIC_HOSPITAL,

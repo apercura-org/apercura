@@ -22,7 +22,7 @@
  */
 import { isValidGln, isValidSeLegalPersonNumber, normalizeSePostcode } from "@apercura/core";
 import { xlsxRows, xlsxSheets } from "../../lib/xlsx";
-import { cleanText, excelDate } from "./text";
+import { cleanText, excelDate, withoutPostBox } from "./text";
 import {
 	count,
 	emptyResult,
@@ -219,7 +219,7 @@ export async function parseApotek(data: Buffer): Promise<ParseResult> {
 		const rawPostcode = cell("Postnummer");
 		const postcode = normalizeSePostcode(rawPostcode);
 		if (rawPostcode && !postcode) count(result, "invalidPostcodes");
-		const street = cell("Besöksadress");
+		const street = withoutPostBox(cell("Besöksadress"));
 		if (!street) count(result, "noStreet");
 		result.rows.push({
 			source: "apotek",
