@@ -107,7 +107,7 @@ describe("German phone numbers", () => {
 		}
 	});
 
-	it("prints the area code apart when it can be told", () => {
+	it("prints the area code apart", () => {
 		expect(formatPhoneDe("+493045050")).toBe("030 45050");
 		expect(formatPhoneDe("+498912345")).toBe("089 12345");
 		expect(formatPhoneDe("+494618120")).toBe("0461 8120");
@@ -118,8 +118,17 @@ describe("German phone numbers", () => {
 		expect(formatPhoneDe("+4915112345678")).toBe("01511 2345678");
 		expect(formatPhoneDe("+491701234567")).toBe("0170 1234567");
 		expect(formatPhoneDe("+49800123456")).toBe("0800 123456");
-		// Four or five digits in the 03 zone: no guessed space.
-		expect(formatPhoneDe("+4933203123")).toBe("033203123");
+		// The 03 zone: five digits where the area code's block holds five-digit ones (Teupitz,
+		// Kleinmachnow), four elsewhere (Königs Wusterhausen, Brandenburg an der Havel).
+		expect(formatPhoneDe("+4933766660")).toBe("033766 660");
+		expect(formatPhoneDe("+4933203123")).toBe("033203 123");
+		expect(formatPhoneDe("+4933756789")).toBe("03375 6789");
+		expect(formatPhoneDe("+4933815880")).toBe("03381 5880");
+		expect(formatPhoneDe("+4934112345")).toBe("0341 12345");
+		// Haan's 02129 inside Solingen's 0212; Donauwörth's three-digit 0906.
+		expect(formatPhoneDe("+4921295550")).toBe("02129 5550");
+		expect(formatPhoneDe("+492122900")).toBe("0212 2900");
+		expect(formatPhoneDe("+49906123")).toBe("0906 123");
 		expect(formatPhoneDe("+4317673315")).toBe("+4317673315");
 	});
 
