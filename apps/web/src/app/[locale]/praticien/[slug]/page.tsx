@@ -42,7 +42,7 @@ import { listsPractices } from "~/lib/markets";
 import { ownerContentOf } from "~/lib/owner-content";
 import { pageShowsPhone, phoneArg } from "~/lib/phone-reach";
 import { isDepartmentCity, placeName } from "~/lib/places";
-import { displayId, identityOf, parsePractitionerKey } from "~/lib/practitioner-key";
+import { displayId, identityOf, parsePractitionerKey, registerCode } from "~/lib/practitioner-key";
 import {
 	actionPlan,
 	localityOf,
@@ -297,6 +297,8 @@ export default async function PractitionerPage({ params }: Props) {
 
 	const slovenian = payload.country === "SI";
 	const identifier = displayId(payload);
+	// The stamp prints the register's own code, never the page key Apercura derives from it (#354).
+	const stampCode = registerCode(payload);
 	const {
 		sources,
 		slovenianDates,
@@ -450,7 +452,7 @@ export default async function PractitionerPage({ params }: Props) {
 					<PractitionerHeader
 						name={name}
 						profession={listingLabel}
-						rpps={identifier}
+						rpps={stampCode}
 						rppsLabel={identifierLabel}
 						status={status}
 						statusLabel={tP(`status.${status}`)}

@@ -113,6 +113,9 @@ test("a practice named after a person is shown under its premises, never the per
 	const belfast = await page.goto("/gb/practice/example-group-practice-ng901");
 	expect(belfast?.status()).toBe(200);
 	await expect(page.getByText(/Partners/)).toHaveCount(0);
+	// The stamp prints the BSO's practice number, not the page key "ng901" (#354).
+	await expect(page.getByText("901", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText("ng901", { exact: true })).toHaveCount(0);
 });
 
 test("dental practices and pharmacies are Dentist and Pharmacy entities", async ({ page }) => {

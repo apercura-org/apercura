@@ -461,6 +461,21 @@ export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">)
 	return prefix ? `${prefix}${key.nationalId}` : key.nationalId;
 }
 
+/**
+ * The code a page's stamp prints: the register's own code where `displayId` is the key of the
+ * page URL. In the UK, the code the place's list gives it (`563`, Northern Ireland's practice
+ * number; `1297`, Public Health Scotland's dispenser code; `1-10801453805`, a CQC location ID),
+ * never Apercura's page key (`ng563`, `sp1297`, #354); null for a Northern Irish dental
+ * surgery, whose list numbers nothing (its key is derived from its address). Elsewhere `displayId`.
+ */
+export function registerCode(key: Pick<PractitionerKey, "idScheme" | "nationalId">): string | null {
+	if (!GB_ID_SCHEMES[key.idScheme as GbIdScheme]) return displayId(key);
+	if (key.idScheme === "GB-BSO-DENT") return null;
+	// The CQC writes its location IDs with their `1-`, which the page key leaves out.
+	if (key.idScheme === "GB-CQC" && /^\d+$/.test(key.nationalId)) return `1-${key.nationalId}`;
+	return key.nationalId;
+}
+
 /** The identity part of a key (the cache key of the page queries: never the name part). */
 export function identityOf(
 	key: PractitionerKey,

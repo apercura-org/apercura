@@ -5,6 +5,7 @@ import {
 	marketSegmentOf,
 	parseAnyPractitionerKey,
 	parsePractitionerKey,
+	registerCode,
 } from "./practitioner-key";
 
 describe("parsePractitionerKey", () => {
@@ -68,6 +69,21 @@ describe("UK practice keys", () => {
 		expect(parseAnyPractitionerKey("meddygfa-w91234")?.country).toBe("AT");
 		expect(displayId({ idScheme: "GB-ODS-GP", nationalId: "A99001" })).toBe("A99001");
 		expect(displayId({ idScheme: "GB-PHS-GP", nationalId: "89001" })).toBe("sg89001");
+	});
+
+	it("print on the stamp the register's code, never the page key (#354)", () => {
+		expect(registerCode({ idScheme: "GB-ODS-GP", nationalId: "A99001" })).toBe("A99001");
+		expect(registerCode({ idScheme: "GB-BSO-GP", nationalId: "563" })).toBe("563");
+		expect(registerCode({ idScheme: "GB-PHS-PHARM", nationalId: "1297" })).toBe("1297");
+		expect(registerCode({ idScheme: "GB-ODS-OPT", nationalId: "A0C1W" })).toBe("A0C1W");
+		expect(registerCode({ idScheme: "GB-CI", nationalId: "CS2003000168" })).toBe("CS2003000168");
+		expect(registerCode({ idScheme: "GB-CQC", nationalId: "10801453805" })).toBe("1-10801453805");
+		expect(registerCode({ idScheme: "GB-CQC", nationalId: "RY901" })).toBe("RY901");
+		// Northern Ireland's dental surgeries: a key derived from the address, no code to print.
+		expect(registerCode({ idScheme: "GB-BSO-DENT", nationalId: "0a1b2c3d4e" })).toBeNull();
+		// Other markets: what `displayId` prints.
+		expect(registerCode({ idScheme: "AT-WIEN", nationalId: "7983" })).toBe("w7983");
+		expect(registerCode({ idScheme: "RPPS", nationalId: "19999990013" })).toBe("19999990013");
 	});
 });
 
