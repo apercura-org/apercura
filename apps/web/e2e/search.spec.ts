@@ -966,13 +966,25 @@ test.describe("a place found by another of its names (#221)", () => {
 		["/it/cerca?ou=Fregene", "Fiumicino"],
 		["/it/cerca?ou=Bozen", "Bolzano"],
 		[`/mt/search?ou=${encodeURIComponent("St Julian's")}`, "San Ġiljan"],
-		["/fr/recherche?ou=Ancienne-Commune-Fictive", "Bron"],
 	] as const) {
 		test(`${decodeURIComponent(path)} lists the places of care of ${place}`, async ({ page }) => {
 			await page.goto(path);
 			await expect(page.locator("#results-heading")).toContainText(place);
 		});
 	}
+
+	// A French commune's former commune (#347). Bron's one fixture practitioner, Julie Modele, is
+	// the page `claims.spec.ts` objects to and removes: run in the same shard before this test, it
+	// leaves Bron without places of care (#350's CI). The search therefore asks for her listing,
+	// whose page names the place it found either way: Bron's general practitioners, or "aucune
+	// fiche à Bron".
+	test("/fr/recherche?ou=Ancienne-Commune-Fictive searches Bron", async ({ page }) => {
+		await page.goto(
+			`/fr/recherche?quoi=${encodeURIComponent("Médecin généraliste")}&ou=Ancienne-Commune-Fictive`,
+		);
+		await expect(page.getByRole("heading", { name: /Bron/ }).first()).toBeVisible();
+		await expect(page.getByText("Aucun professionnel ne correspond")).toHaveCount(0);
+	});
 
 	test("a listing in a locality goes to its town's listing page", async ({ page }) => {
 		await page.goto("/ie/search?quoi=pharmacy&ou=Tallaght");
