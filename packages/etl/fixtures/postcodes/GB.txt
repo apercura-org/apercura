@@ -1,0 +1,4 @@
+GB	B1	Birmingham							52.4800	-1.9025	4
+GB	BT1	Belfast							54.5990	-5.9300	4
+GB	BT35	Newry							54.1760	-6.3391	4
+GB	SW1A	London							51.5018	-0.1328	4

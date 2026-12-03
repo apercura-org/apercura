@@ -253,6 +253,8 @@
 		"regionalGapBody": "{listing}: De åbne lister, oversigten bygger på, dækker indtil videre kun disse områder: {areas}. Søg et sted der, eller se alle de områder, der er dækket.",
 		"regionalGapBodyMany": "{listing}: De åbne lister, oversigten bygger på, dækker indtil videre kun en del af områderne ({count} i alt), ikke dette endnu. Se alle de områder, der er dækket.",
 		"regionalGapHub": "Se de områder, der er dækket",
+		"nearGapBody": "De åbne lister, oversigten bygger på, dækker indtil videre kun disse områder: {areas}. Her er de nærmeste behandlingssteder, de omfatter.",
+		"nearGapBodyListing": "{listing}: De åbne lister, oversigten bygger på, dækker indtil videre kun disse områder: {areas}. Her er de nærmeste, de omfatter.",
 		"noneHereTitle": "{listing}: ingen i {where}",
 		"noneHereAround": "I nærheden: {area}",
 		"departmentPlace": "Region",
@@ -267,8 +269,11 @@
 		"countMore": "{count, plural, one {Mere end # resultat} other {Mere end # resultater}}",
 		"countMoreWhere": "{count, plural, one {Mere end # resultat i {where}} other {Mere end # resultater i {where}}}",
 		"countMoreNear": "{count, plural, one {Mere end # resultat i nærheden af dig} other {Mere end # resultater i nærheden af dig}}",
+		"countNearPostcode": "{count, plural, one {# resultat nær {where}} other {# resultater nær {where}}}",
+		"countMoreNearPostcode": "{count, plural, one {Mere end # resultat nær {where}} other {Mere end # resultater nær {where}}}",
 		"orderName": "Resultaterne er ordnet efter, hvor godt navnet passer, og derefter alfabetisk. Ingen betaler for at komme højere op.",
 		"orderNear": "Resultaterne er ordnet efter afstand fra dig. Ingen betaler for at komme højere op.",
+		"orderNearPostcode": "Resultaterne er ordnet efter afstand fra {where}. Ingen betaler for at komme højere op.",
 		"bookingNotOpen": "Apercura har ingen onlinebooking i Danmark: {phone, select, yes {ring til apoteket, eller gå forbi.} other {kontakt apoteket direkte.}}",
 		"action": {
 			"call": "Ring {phone}",
@@ -2164,6 +2169,10 @@
 					"publisher": "OpenStreetMaps bidragydere, kortfliser fra OpenFreeMap",
 					"use": "Kort på siderne",
 					"frequency": "Løbende"
+				},
+				"postcodes": {
+					"use": "Punktet for hvert postnummer, ud fra hvilket søgningen viser de nærmeste behandlingssteder ved et indtastet postnummer",
+					"frequency": "Løbende, af GeoNames’ bidragydere; læses igen, når postnumrene importeres"
 				}
 			},
 			"permission": "Styrelsens tilladelse, med kilden angivet",

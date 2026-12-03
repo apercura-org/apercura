@@ -718,6 +718,10 @@
 					"publisher": "Contributeurs d’OpenStreetMap, tuiles d’OpenFreeMap",
 					"use": "Les cartes des pages",
 					"frequency": "En continu"
+				},
+				"postcodes": {
+					"use": "Le point de chaque code postal, à partir duquel la recherche liste les lieux de soins les plus proches d’un code postal saisi",
+					"frequency": "En continu, par les contributeurs de GeoNames ; relu quand les codes postaux sont importés"
 				}
 			},
 			"freeReuse": "Modellicentie gratis hergebruik",

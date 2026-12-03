@@ -14,6 +14,7 @@ import {
 	NOTICE_FACTS,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryList,
@@ -141,6 +142,7 @@ export const austriaLegal: MarketLegal = {
 							}),
 						),
 						mapRow(ctx),
+						postcodesRow(ctx),
 					]),
 				),
 				dataSection("bundeslaender", "coverage", {

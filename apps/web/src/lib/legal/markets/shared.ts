@@ -291,3 +291,32 @@ export const mapRow = (ctx: LegalContext, licenceKey = "sources.odbl"): SourceRo
 	attribution: null,
 	last: ctx.t("sources.items.map.frequency"),
 });
+
+/** GeoNames' postal codes, credited as GeoNames asks (CC BY 4.0). */
+export const GEONAMES_POSTCODES = {
+	name: "GeoNames Postal Codes",
+	publisher: "GeoNames (geonames.org)",
+	href: "https://download.geonames.org/export/zip/",
+	licence: "CC BY 4.0",
+	licenceHref: "https://creativecommons.org/licenses/by/4.0/",
+	attribution: "GeoNames, geonames.org (CC BY 4.0)",
+} as const;
+
+/**
+ * The postcodes' row (#366): GeoNames' postal codes, the point of each postcode the search lists
+ * the places of care nearest to (`etl:postcodes`), on every market's data page. Its name and its
+ * publisher are GeoNames' own, in English; its use and how often it changes are the page's
+ * (`sources.items.postcodes`).
+ */
+export const postcodesRow = (ctx: LegalContext): SourceRow => ({
+	key: "postcodes",
+	name: GEONAMES_POSTCODES.name,
+	publisher: GEONAMES_POSTCODES.publisher,
+	href: GEONAMES_POSTCODES.href,
+	use: ctx.t("sources.items.postcodes.use"),
+	licence: GEONAMES_POSTCODES.licence,
+	licenceHref: GEONAMES_POSTCODES.licenceHref,
+	attribution: { text: GEONAMES_POSTCODES.attribution },
+	...(ctx.locale.startsWith("en") ? {} : { lang: "en" }),
+	last: ctx.t("sources.items.postcodes.frequency"),
+});

@@ -253,6 +253,8 @@
 		"regionalGapBody": "{listing}: adresár zatiaľ vychádza len z otvorených registrov týchto krajov: {areas}. Ostatné kraje svoje registre otvorene nezverejňujú. Hľadajte miesto v niektorom z nich, alebo si pozrite všetky pokryté oblasti.",
 		"regionalGapBodyMany": "{listing}: adresár zatiaľ vychádza len z otvorených registrov niektorých krajov (spolu {count}), tento medzi nimi ešte nie je. Pozrite si všetky pokryté oblasti.",
 		"regionalGapHub": "Zobraziť pokryté oblasti",
+		"nearGapBody": "Adresár zatiaľ vychádza len z otvorených registrov týchto krajov: {areas}. Nižšie sú najbližšie zariadenia, ktoré uvádzajú.",
+		"nearGapBodyListing": "{listing}: adresár zatiaľ vychádza len z otvorených registrov týchto krajov: {areas}. Nižšie sú najbližšie, ktoré uvádzajú.",
 		"noneHereTitle": "{listing} – {where}: žiadne záznamy",
 		"noneHereAround": "V blízkosti: {area}",
 		"departmentPlace": "Okres",
@@ -267,8 +269,11 @@
 		"countMore": "{count, plural, one {Viac ako # výsledok} few {Viac ako # výsledky} many {Viac ako # výsledku} other {Viac ako # výsledkov}}",
 		"countMoreWhere": "{count, plural, one {{where}: viac ako # výsledok} few {{where}: viac ako # výsledky} many {{where}: viac ako # výsledku} other {{where}: viac ako # výsledkov}}",
 		"countMoreNear": "{count, plural, one {Viac ako # výsledok vo vašom okolí} few {Viac ako # výsledky vo vašom okolí} many {Viac ako # výsledku vo vašom okolí} other {Viac ako # výsledkov vo vašom okolí}}",
+		"countNearPostcode": "{count, plural, one {{where}: # výsledok v okolí} few {{where}: # výsledky v okolí} many {{where}: # výsledku v okolí} other {{where}: # výsledkov v okolí}}",
+		"countMoreNearPostcode": "{count, plural, one {{where}: viac ako # výsledok v okolí} few {{where}: viac ako # výsledky v okolí} many {{where}: viac ako # výsledku v okolí} other {{where}: viac ako # výsledkov v okolí}}",
 		"orderName": "Výsledky sú zoradené podľa zhody s názvom, potom abecedne. Nikto neplatí za vyššiu pozíciu.",
 		"orderNear": "Výsledky sú zoradené podľa vzdialenosti od vás. Nikto neplatí za vyššiu pozíciu.",
+		"orderNearPostcode": "Výsledky sú zoradené podľa vzdialenosti od miesta {where}. Nikto neplatí za vyššiu pozíciu.",
 		"bookingNotOpen": "Apercura na Slovensku neponúka objednávanie online: {phone, select, yes {zavolajte priamo do zariadenia.} other {obráťte sa priamo na zariadenie.}}",
 		"action": {
 			"call": "Zavolať na {phone}",
@@ -2311,6 +2316,10 @@
 					"publisher": "Prispievatelia OpenStreetMap, dlaždice OpenFreeMap",
 					"use": "Mapy na stránkach",
 					"frequency": "Priebežne"
+				},
+				"postcodes": {
+					"use": "Bod každého PSČ, od ktorého vyhľadávanie zoraďuje najbližšie zdravotnícke zariadenia k zadanému PSČ",
+					"frequency": "Priebežne, prispievatelia GeoNames; znova načítané pri importe PSČ"
 				}
 			},
 			"ccBy": "CC BY 4.0",

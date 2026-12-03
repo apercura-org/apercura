@@ -288,6 +288,8 @@
 		"regionalGapBody": "{listing}: le liste aperte da cui nasce l’elenco coprono per ora solo {areas}. Cerchi un luogo in quelle zone oppure veda tutte le zone coperte.",
 		"regionalGapBodyMany": "{listing}: le liste aperte da cui nasce l’elenco coprono per ora solo alcune zone ({count} in tutto), non ancora questa. Veda tutte le zone coperte.",
 		"regionalGapHub": "Vedere le zone coperte",
+		"nearGapBody": "Le liste aperte da cui nasce l’elenco coprono per ora solo {areas}. Ecco le strutture più vicine che riportano.",
+		"nearGapBodyListing": "{listing}: le liste aperte da cui nasce l’elenco coprono per ora solo {areas}. Ecco i più vicini che riportano.",
 		"noneHereTitle": "{listing}: nessuna scheda a {where}",
 		"noneHereAround": "Nelle vicinanze: {area}",
 		"departmentPlace": "Dipartimento",
@@ -302,8 +304,11 @@
 		"countMore": "{count, plural, one {Più di # risultato} many {Più di # risultati} other {Più di # risultati}}",
 		"countMoreWhere": "{count, plural, one {Più di # risultato a {where}} many {Più di # risultati a {where}} other {Più di # risultati a {where}}}",
 		"countMoreNear": "{count, plural, one {Più di # risultato vicino a lei} many {Più di # risultati vicino a lei} other {Più di # risultati vicino a lei}}",
+		"countNearPostcode": "{count, plural, one {# risultato vicino a {where}} many {# risultati vicino a {where}} other {# risultati vicino a {where}}}",
+		"countMoreNearPostcode": "{count, plural, one {Più di # risultato vicino a {where}} many {Più di # risultati vicino a {where}} other {Più di # risultati vicino a {where}}}",
 		"orderName": "I risultati sono ordinati in base alla corrispondenza del nome, poi in ordine alfabetico. Nessuno paga per comparire più in alto.",
 		"orderNear": "I risultati sono ordinati per distanza da lei. Nessuno paga per comparire più in alto.",
+		"orderNearPostcode": "I risultati sono ordinati per distanza da {where}. Nessuno paga per comparire più in alto.",
 		"bookingNotOpen": "La prenotazione online non è ancora disponibile: {phone, select, yes {telefoni allo studio o contatti la struttura.} other {contatti lo studio o la struttura.}}",
 		"action": {
 			"call": "Chiamare il {phone}",
@@ -1091,6 +1096,10 @@
 					"name": "Dati cartografici",
 					"producer": "Collaboratori di OpenStreetMap, tile di OpenFreeMap",
 					"use": "Mappe sulle pagine"
+				},
+				"postcodes": {
+					"use": "Il punto di ogni codice postale, da cui la ricerca elenca le strutture più vicine a un codice postale digitato",
+					"frequency": "In modo continuo, dai contributori di GeoNames; riletto quando si importano i codici postali"
 				}
 			},
 			"licenceOuverte": "Licence Ouverte 2.0",
@@ -1811,6 +1820,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				},
 				"geonames": {
 					"use": "Other names of places, by which the search finds them: the localities inside each municipality and the former municipalities merged into another (Oberzeiring in Pölstal)",
@@ -5374,6 +5387,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each of Northern Ireland’s postcode districts (BT1…), from which the search lists the places of care nearest a postcode typed there; Great Britain’s come from Code-Point Open",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"ogl": "Open Government Licence v3.0",
@@ -5757,6 +5774,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"ccBy": "CC BY 4.0",
@@ -6183,6 +6204,10 @@
 					"publisher": "Contributori di OpenStreetMap, tessere di OpenFreeMap",
 					"use": "Mappe delle pagine",
 					"frequency": "In continuo"
+				},
+				"postcodes": {
+					"use": "Il punto di ogni codice postale, da cui la ricerca elenca le strutture più vicine a un codice postale digitato",
+					"frequency": "In modo continuo, dai contributori di GeoNames; riletto quando si importano i codici postali"
 				},
 				"geonames": {
 					"use": "Altri nomi dei luoghi, con cui la ricerca li trova: le frazioni e le località principali di un comune che porta un altro nome (Lampedusa, nel comune di Lampedusa e Linosa; Fregene, in quello di Fiumicino)",
@@ -6642,6 +6667,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"destatis": "Reproduction allowed with the source",
@@ -7065,6 +7094,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"reuse": "Reuse authorised (Ley 37/2007)",
@@ -7527,6 +7560,10 @@
 					"publisher": "Contributori di OpenStreetMap, tessere di OpenFreeMap",
 					"use": "La mappa di base delle pagine",
 					"frequency": "In continuo"
+				},
+				"postcodes": {
+					"use": "Il punto di ogni codice postale, da cui la ricerca elenca le strutture più vicine a un codice postale digitato",
+					"frequency": "In modo continuo, dai contributori di GeoNames; riletto quando si importano i codici postali"
 				}
 			},
 			"licences": {
@@ -7980,6 +8017,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"cc0": "CC0 1.0",
@@ -8370,6 +8411,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"ccBy": "CC BY 4.0",
@@ -8823,6 +8868,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"ccBy": "CC BY 4.0",
@@ -9231,6 +9280,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"ccByNcSa": "CC BY-NC-SA 3.0",
@@ -9673,6 +9726,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"ccBy": "CC BY 4.0",
@@ -10085,6 +10142,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"nlod": "NLOD 2.0",
@@ -10532,6 +10593,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "The base map of the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"licences": {
@@ -10970,6 +11035,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"cc0": "CC0 1.0",
@@ -11551,6 +11620,10 @@
 					"publisher": "OpenStreetMap contributors, tiles from OpenFreeMap",
 					"use": "The maps of the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"ccBy": "CC BY 4.0",
@@ -11965,6 +12038,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"ccBy": "CC BY 4.0",
@@ -12379,6 +12456,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "The base map of the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"licences": {
@@ -12793,6 +12874,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				},
 				"hr-hzzo-skzz": {
 					"use": "Outpatient specialist care, diagnostics (MR, CT, ultrasound) and home physiotherapy: institutions and private practices, their HZZO codes, contracted activities and locations",
@@ -13264,6 +13349,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"ccBy": "CC BY 4.0",
@@ -13689,6 +13778,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"freeReuse": "Modellicentie gratis hergebruik",
@@ -14116,6 +14209,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"permission": "The agency’s permission, with the source named",
@@ -14587,6 +14684,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"ccBy": "CC BY 4.0",
@@ -15003,6 +15104,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"postcodes": {
+					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
 			"permission": "The agency’s permission, with the sources cited",

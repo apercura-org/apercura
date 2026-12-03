@@ -15,6 +15,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryRow,
@@ -201,6 +202,7 @@ export const italyLegal: MarketLegal = {
 								),
 							),
 							mapRow(ctx),
+							postcodesRow(ctx),
 						];
 					}),
 					[

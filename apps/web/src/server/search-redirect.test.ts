@@ -263,6 +263,18 @@ const POSTCODES: Partial<Record<MarketCountry, Record<string, string>>> = {
 	BE: { "9000": "Gent", "4000": "Liège" },
 };
 
+/** The postcodes with a point (`directory.postcodes`, #366), by market. */
+const POINTS: Partial<Record<MarketCountry, ReadonlySet<string>>> = {
+	DE: new Set(["20144"]),
+	SI: new Set(["1000"]),
+	GB: new Set(["SW1A 1AA"]),
+};
+
+vi.mock("./queries/postcodes", () => ({
+	postcodePoint: async (country: MarketCountry, typed: string) =>
+		POINTS[country]?.has(typed) ? { code: typed, place: null, town: null, lat: 50, lon: 10 } : null,
+}));
+
 /** The markets the lookup across markets was asked about, by search (`acrossCalls`). */
 const acrossCalls: { countries: readonly MarketCountry[]; where: string }[] = [];
 
@@ -361,6 +373,25 @@ describe("a local postcode (#219)", () => {
 		expect(await search("nb-NO", { ou: "75008" })).toBeNull();
 		expect(acrossCalls).toEqual([]);
 		// France's own postcodes stay French.
+		expect(await search("fr", { quoi: "dentiste", ou: "75008" })).toEqual({
+			href: { pathname: "/[specialite]/[dept]/[[...rest]]", params: expect.anything() },
+			locale: "fr",
+		});
+	});
+
+	it("with a point, is searched around it, never sent to a place's listing page (#366)", async () => {
+		acrossCalls.length = 0;
+		// The page's own search lists what is nearest the postcode, of the kind asked.
+		expect(await search("de-DE", { quoi: "Krankenhaus", ou: "20144" })).toBeNull();
+		expect(await search("de-DE", { ou: "20144 Hamburg" })).toBeNull();
+		expect(await search("en-GB", { quoi: "dentist", ou: "sw1a1aa" })).toBeNull();
+		expect(await search("sl-SI", { ou: "1000" })).toBeNull();
+		// Another market chosen in the form: its own search, in its language.
+		expect(await search("fr", { quoi: "", ou: "20144" }, { chosen: "DE" })).toEqual(
+			searchPage("de-DE", { ou: "20144" }),
+		);
+		expect(acrossCalls).toEqual([]);
+		// Without a point (before the first load), a postcode leads where it led before.
 		expect(await search("fr", { quoi: "dentiste", ou: "75008" })).toEqual({
 			href: { pathname: "/[specialite]/[dept]/[[...rest]]", params: expect.anything() },
 			locale: "fr",

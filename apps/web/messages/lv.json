@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: atvērtie saraksti, no kuriem veidots katalogs, pagaidām aptver tikai šīs teritorijas: {areas}. Meklējiet vietu kādā no tām vai skatiet visas aptvertās teritorijas.",
 		"regionalGapBodyMany": "{listing}: atvērtie saraksti, no kuriem veidots katalogs, pagaidām aptver tikai daļu teritoriju (kopā {count}), šo vēl ne. Skatiet visas aptvertās teritorijas.",
 		"regionalGapHub": "Skatīt aptvertās teritorijas",
+		"nearGapBody": "Atvērtie saraksti, no kuriem veidots katalogs, pagaidām aptver tikai šīs teritorijas: {areas}. Zemāk ir tuvākās iestādes, kas tajos ir.",
+		"nearGapBodyListing": "{listing}: atvērtie saraksti, no kuriem veidots katalogs, pagaidām aptver tikai šīs teritorijas: {areas}. Zemāk ir tuvākie, kas tajos ir.",
 		"noneHereTitle": "{listing} – {where}: ierakstu nav",
 		"noneHereAround": "Tuvumā: {area}",
 		"departmentPlace": "Pašvaldība",
@@ -231,8 +233,11 @@
 		"countMore": "{count, plural, zero {Vairāk nekā # rezultātu} one {Vairāk nekā # rezultātu} other {Vairāk nekā # rezultātu}}",
 		"countMoreWhere": "{count, plural, zero {{where}: vairāk nekā # rezultātu} one {{where}: vairāk nekā # rezultātu} other {{where}: vairāk nekā # rezultātu}}",
 		"countMoreNear": "{count, plural, zero {Vairāk nekā # rezultātu jūsu tuvumā} one {Vairāk nekā # rezultātu jūsu tuvumā} other {Vairāk nekā # rezultātu jūsu tuvumā}}",
+		"countNearPostcode": "{count, plural, zero {{where}: # rezultātu tuvumā} one {{where}: # rezultāts tuvumā} other {{where}: # rezultāti tuvumā}}",
+		"countMoreNearPostcode": "{count, plural, zero {{where}: vairāk nekā # rezultātu tuvumā} one {{where}: vairāk nekā # rezultātu tuvumā} other {{where}: vairāk nekā # rezultātu tuvumā}}",
 		"orderName": "Rezultāti sakārtoti pēc tā, cik precīzi atbilst nosaukums, pēc tam alfabētiski. Neviens nemaksā par augstāku vietu.",
 		"orderNear": "Rezultāti sakārtoti pēc attāluma no jums. Neviens nemaksā par augstāku vietu.",
+		"orderNearPostcode": "Rezultāti sakārtoti pēc attāluma no vietas {where}. Neviens nemaksā par augstāku vietu.",
 		"bookingNotOpen": "Apercura Latvijā nepiedāvā pierakstu tiešsaistē: {phone, select, yes {zvaniet iestādei.} other {sazinieties ar iestādi tieši.}}",
 		"action": {
 			"call": "Zvanīt: {phone}",
@@ -2013,6 +2018,10 @@
 					"publisher": "OpenStreetMap dalībnieki, karšu fragmenti – OpenFreeMap",
 					"use": "Kartes lapās",
 					"frequency": "Nepārtraukti"
+				},
+				"postcodes": {
+					"use": "Katra pasta indeksa punkts, no kura meklēšana uzskaita ievadītajam pasta indeksam tuvākās veselības aprūpes iestādes",
+					"frequency": "Pastāvīgi, to atjaunina GeoNames līdzautori; tiek nolasīti no jauna, kad tiek importēti pasta indeksi"
 				}
 			},
 			"cc0": "CC0 1.0",

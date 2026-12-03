@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: otevřené seznamy, ze kterých adresář vzniká, zatím pokrývají jen tyto oblasti: {areas}. Hledejte místo v některé z nich, nebo si prohlédněte všechny pokryté oblasti.",
 		"regionalGapBodyMany": "{listing}: otevřené seznamy, ze kterých adresář vzniká, zatím pokrývají jen část oblastí (celkem {count}), tuto ještě ne. Prohlédněte si všechny pokryté oblasti.",
 		"regionalGapHub": "Zobrazit pokryté oblasti",
+		"nearGapBody": "Otevřené seznamy, ze kterých adresář vzniká, zatím pokrývají jen tyto oblasti: {areas}. Níže jsou nejbližší zařízení, která uvádějí.",
+		"nearGapBodyListing": "{listing}: otevřené seznamy, ze kterých adresář vzniká, zatím pokrývají jen tyto oblasti: {areas}. Níže jsou nejbližší, která uvádějí.",
 		"noneHereTitle": "{listing} – {where}: žádné záznamy",
 		"noneHereAround": "Poblíž: {area}",
 		"departmentPlace": "Okres",
@@ -231,8 +233,11 @@
 		"countMore": "{count, plural, one {Více než # výsledek} few {Více než # výsledky} many {Více než # výsledku} other {Více než # výsledků}}",
 		"countMoreWhere": "{count, plural, one {{where}: více než # výsledek} few {{where}: více než # výsledky} many {{where}: více než # výsledku} other {{where}: více než # výsledků}}",
 		"countMoreNear": "{count, plural, one {Více než # výsledek ve vašem okolí} few {Více než # výsledky ve vašem okolí} many {Více než # výsledku ve vašem okolí} other {Více než # výsledků ve vašem okolí}}",
+		"countNearPostcode": "{count, plural, one {{where}: # výsledek v okolí} few {{where}: # výsledky v okolí} many {{where}: # výsledku v okolí} other {{where}: # výsledků v okolí}}",
+		"countMoreNearPostcode": "{count, plural, one {{where}: více než # výsledek v okolí} few {{where}: více než # výsledky v okolí} many {{where}: více než # výsledku v okolí} other {{where}: více než # výsledků v okolí}}",
 		"orderName": "Výsledky jsou seřazeny podle shody s názvem, potom abecedně. Nikdo neplatí za vyšší pozici.",
 		"orderNear": "Výsledky jsou seřazeny podle vzdálenosti od vás. Nikdo neplatí za vyšší pozici.",
+		"orderNearPostcode": "Výsledky jsou seřazeny podle vzdálenosti od místa {where}. Nikdo neplatí za vyšší pozici.",
 		"bookingNotOpen": "Apercura v Česku nenabízí online objednávání: {phone, select, yes {zavolejte přímo do zařízení.} other {obraťte se přímo na zařízení.}}",
 		"action": {
 			"call": "Zavolat na {phone}",
@@ -2050,6 +2055,10 @@
 					"publisher": "Přispěvatelé OpenStreetMap, dlaždice OpenFreeMap",
 					"use": "Mapy na stránkách",
 					"frequency": "Průběžně"
+				},
+				"postcodes": {
+					"use": "Bod každého PSČ, od kterého vyhledávání řadí nejbližší zdravotnická zařízení k zadanému PSČ",
+					"frequency": "Průběžně, přispěvateli GeoNames; načítá se znovu při importu PSČ"
 				}
 			},
 			"ccBy": "CC BY 4.0",

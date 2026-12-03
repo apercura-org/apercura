@@ -1,0 +1,8 @@
+DE	07743	Jena							50.9335	11.5942	4
+DE	10178	Berlin							52.5211	13.4097	4
+DE	20095	Hamburg							53.5511	10.0006	4
+DE	20099	Hamburg St. Georg							53.5560	10.0150	4
+DE	20144	Hamburg Eimsbüttel							53.5725	9.9497	4
+DE	20144	Hamburg Rotherbaum							53.5694	9.9853	4
+DE	20144	Hamburg Harvestehude							53.5764	9.9867	4
+DE	80331	München							48.1372	11.5756	4

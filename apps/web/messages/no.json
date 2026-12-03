@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: De åpne listene katalogen bygger på, dekker foreløpig bare disse områdene: {areas}. Søk etter et sted der, eller se alle områdene som er dekket.",
 		"regionalGapBodyMany": "{listing}: De åpne listene katalogen bygger på, dekker foreløpig bare noen områder ({count} i alt), ikke dette ennå. Se alle områdene som er dekket.",
 		"regionalGapHub": "Se områdene som er dekket",
+		"nearGapBody": "De åpne listene katalogen bygger på, dekker foreløpig bare disse områdene: {areas}. Her er de nærmeste behandlingsstedene de omfatter.",
+		"nearGapBodyListing": "{listing}: De åpne listene katalogen bygger på, dekker foreløpig bare disse områdene: {areas}. Her er de nærmeste de omfatter.",
 		"noneHereTitle": "{listing}: ingen oppført i {where}",
 		"noneHereAround": "I nærheten: {area}",
 		"departmentPlace": "Fylke",
@@ -231,8 +233,11 @@
 		"countMore": "{count, plural, one {Mer enn # treff} other {Mer enn # treff}}",
 		"countMoreWhere": "{count, plural, one {Mer enn # treff i {where}} other {Mer enn # treff i {where}}}",
 		"countMoreNear": "{count, plural, one {Mer enn # treff i nærheten av deg} other {Mer enn # treff i nærheten av deg}}",
+		"countNearPostcode": "{count, plural, one {# treff nær {where}} other {# treff nær {where}}}",
+		"countMoreNearPostcode": "{count, plural, one {Mer enn # treff nær {where}} other {Mer enn # treff nær {where}}}",
 		"orderName": "Treffene er ordnet etter hvor godt navnet passer, deretter alfabetisk. Ingen betaler for å komme høyere opp.",
 		"orderNear": "Treffene er ordnet etter avstand fra deg. Ingen betaler for å komme høyere opp.",
+		"orderNearPostcode": "Treffene er ordnet etter avstand fra {where}. Ingen betaler for å komme høyere opp.",
 		"bookingNotOpen": "Apercura har ikke nettbestilling i Norge: {phone, select, yes {ring virksomheten.} other {kontakt virksomheten direkte.}}",
 		"action": {
 			"call": "Ring {phone}",
@@ -1543,6 +1548,10 @@
 					"publisher": "OpenStreetMap-bidragsytere, kartfliser fra OpenFreeMap",
 					"use": "Kartene på sidene",
 					"frequency": "Løpende"
+				},
+				"postcodes": {
+					"use": "Punktet for hvert postnummer, som søket viser de nærmeste behandlingsstedene til et innskrevet postnummer ut fra",
+					"frequency": "Løpende, av GeoNames' bidragsytere; leses på nytt når postnumrene importeres"
 				}
 			},
 			"nlod": "NLOD 2.0",

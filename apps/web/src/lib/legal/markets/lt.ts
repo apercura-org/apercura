@@ -14,6 +14,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryList,
@@ -157,6 +158,7 @@ export const lithuaniaLegal: MarketLegal = {
 							}),
 						),
 						mapRow(ctx),
+						postcodesRow(ctx),
 					]),
 					[
 						{

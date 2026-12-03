@@ -16,6 +16,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryRow,
@@ -239,6 +240,7 @@ export const switzerlandLegal: MarketLegal = {
 								),
 							),
 							mapRow(ctx, "sources.licences.odbl"),
+							postcodesRow(ctx),
 						];
 					}),
 					[

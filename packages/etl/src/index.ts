@@ -26,6 +26,7 @@ export const COMMANDS = [
 	"etl:is",
 	"etl:places",
 	"etl:place-names",
+	"etl:postcodes",
 	"etl:outbox",
 	"etl:release-tasks",
 ] as const;
@@ -198,6 +199,14 @@ Commands:
                 .zip) instead of downloading them. --country fr reads geo.api's former
                 communes instead (Berneval-le-Grand in Petit-Caux; --source-dir:
                 communes-deleguees.json).
+  etl:postcodes Import the point of every postcode of the markets (#366), which the search
+                lists the places of care nearest to: GeoNames' postal codes (CC BY 4.0),
+                and for Great Britain Code-Point Open's postcode sectors and outward codes
+                (OGL). Each code is placed in a place of its market. --country (several,
+                comma separated; every market by default), after the markets' places;
+                --source-dir reads <CC>.txt (or .zip) and GB-codepoint.csv (or
+                codepo_gb.zip) instead of downloading them; --dry-run writes, reports,
+                then rolls back.
   etl:outbox    Send pending cache invalidations to the web app. --markets nl,be
                 (comma separated) first enqueues those markets' tags (market:<cc>):
                 their home figures and directory index are expired too.

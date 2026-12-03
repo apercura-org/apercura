@@ -11,7 +11,7 @@ import { HomeSearch } from "~/components/home-search";
 import { CountLinks } from "~/components/listing";
 import { PageFrame } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
-import { RegionalGapNotice } from "~/components/regional-gap-notice";
+import { coverageAreaName, RegionalGapNotice } from "~/components/regional-gap-notice";
 import { EstablishmentAction, ResultAction, ResultItem, ResultList } from "~/components/results";
 import { ResultsMap } from "~/components/results-map";
 import { clientEnv } from "~/env";
@@ -29,10 +29,18 @@ import { pageHrefOf } from "~/lib/page-href";
 import { rowsPhoneArg } from "~/lib/phone-reach";
 import { placeHint, placeInText, placeName } from "~/lib/places";
 import { cardTownLine } from "~/lib/practitioner-view";
-import { listAreas, mayHaveRegionalGap, type RegionalGap, regionalGap } from "~/lib/regional-gap";
+import {
+	listAreas,
+	mayHaveRegionalGap,
+	NAMED_AREAS,
+	type RegionalGap,
+	regionalGap,
+} from "~/lib/regional-gap";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import { whoFilter } from "~/lib/search-who";
+import { type NearGap, nearGapOf } from "~/server/near-gap";
 import { getListingCoverage } from "~/server/queries/hubs";
+import { type PostcodePoint, postcodePoint } from "~/server/queries/postcodes";
 import {
 	type EstablishmentResult,
 	findEstablishments,
@@ -103,6 +111,11 @@ type Outcome =
 			 * listed as "Où ?" would list it (its pages' links are that search's).
 			 */
 			listed?: SearchQuery;
+			/**
+			 * The postcode "Où ?" named, whose point the list is ordered from, nearest first
+			 * (#366), and the area its market's sources leave out that it lies in, if any.
+			 */
+			postcode?: { point: PostcodePoint; gap: NearGap | null; listingSlug: string | null };
 	  }
 	/**
 	 * "Qui ?" names care the market does not list: said so, with the directory to browse, and
@@ -158,6 +171,12 @@ async function run(
 	if (query.rpps && country === "FR") return { kind: "rpps_missing", rpps: query.rpps };
 	const term = query.who ? resolveSearchTerm(query.who, country) : null;
 	const filter = whoFilter(query.who, term);
+	// A postcode is a point, not a name (#366): the places of care nearest it, nearest first,
+	// never the places that share it (Slovenia's 1000) nor the whole city around it.
+	if (query.postcode && !query.near) {
+		const point = await postcodePoint(country, query.postcode);
+		if (point) return nearPostcode(point, term, filter, page, country);
+	}
 	const wantsPlace = Boolean((query.where || query.postcode) && !query.near);
 	// A place of a country not covered yet: a country at once, a city once no market knows it.
 	const named = wantsPlace ? namedEuropeanPlace(query) : null;
@@ -165,11 +184,19 @@ async function run(
 	if (outside?.kind === "country") return { kind: "not_covered", country: outside.country };
 	// A city of this market typed in another language ("Rome" on /it) is found by its own name.
 	const places = wantsPlace ? (await placesOfQuery(country, query)).places : [];
-	const place = places.length === 1 ? (places[0] ?? null) : null;
+	// A postcode several places share, without a point yet: the first of them (the largest), never
+	// "which place?" (#366).
+	const place = places.length === 1 || query.postcode ? (places[0] ?? null) : null;
 
-	if (wantsPlace && places.length > 1) return { kind: "ambiguous_place", candidates: places };
+	if (wantsPlace && places.length > 1 && !query.postcode) {
+		return { kind: "ambiguous_place", candidates: places };
+	}
 	if (wantsPlace && places.length === 0) {
 		if (outside) return { kind: "not_covered", country: outside.country };
+		// The start of a postcode no place answers ("20"): the places of care nearest its codes,
+		// when they lie together (Hamburg's 20…).
+		const start = query.postcode ? null : await postcodePoint(country, query.where);
+		if (start) return nearPostcode(start, term, filter, page, country);
 		// A town of an area the market's sources leave out, which it has no place for ("Kyrenia").
 		const gap = query.postcode ? null : areaGapNamed(query.where, country);
 		if (gap) {
@@ -300,6 +327,110 @@ async function run(
 		establishments,
 		placeName: place?.name ?? null,
 	};
+}
+
+/**
+ * The places of care nearest a postcode's point, nearest first, with what "Qui ?" asks (#366):
+ * a kind, a name or the places of care it names, or anyone. On the first page, the area its
+ * market's sources leave out that the postcode lies in, if any (`nearGapOf`): the list then says
+ * so before the nearest it has.
+ */
+async function nearPostcode(
+	point: PostcodePoint,
+	term: ReturnType<typeof resolveSearchTerm>,
+	filter: ReturnType<typeof whoFilter>,
+	page: number,
+	country: MarketCountry,
+): Promise<Outcome> {
+	if (filter === null) return { kind: "unlisted" };
+	const siteIds = "name" in filter ? await practiceSitesNamed({ query: filter.name, country }) : [];
+	const [found, gap] = await Promise.all([
+		searchPractitioners({
+			country,
+			...(siteIds.length > 0 ? { siteIds } : filter),
+			near: { lat: point.lat, lon: point.lon },
+			page,
+		}),
+		page === 1
+			? nearGapOf(country, point.place, term?.kind === "listing" ? term.slug : null)
+			: null,
+	]);
+	return {
+		kind: "results",
+		...found,
+		establishments: [],
+		placeName: null,
+		postcode: { point, gap, listingSlug: term?.kind === "listing" ? term.slug : null },
+	};
+}
+
+/** A postcode as the page names it: its code and its town ("20144 Hamburg", "SW1A 1AA London"). */
+function postcodeLabel(point: PostcodePoint, locale: Locale): string {
+	return [point.code, point.place ? placeName(point.place, locale) : point.town]
+		.filter(Boolean)
+		.join(" ");
+}
+
+/**
+ * The area a postcode lies in that its market's sources leave out (`nearGapOf`), said before the
+ * places of care nearest it: an area its market does not cover, or covers in part (its own
+ * text, `AreaGap.<id>`), or a kind of care (or, in Slovakia, any) listed only in some regions,
+ * which are named, with the kind's hub where it has one.
+ */
+async function NearGapNotice({
+	locale,
+	postcode,
+	gap,
+}: {
+	locale: Locale;
+	postcode: NonNullable<Extract<Outcome, { kind: "results" }>["postcode"]>;
+	gap: NearGap;
+}) {
+	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
+	if (gap.kind === "area") {
+		const tGap = await getTranslations({ locale, namespace: "AreaGap" });
+		const text = <p className="max-w-[65ch] text-body text-ink">{tGap(gap.gap.id)}</p>;
+		if (!gap.gap.whole) return text;
+		return (
+			<section aria-labelledby="near-gap-heading" className={rhythm.group}>
+				<h2 id="near-gap-heading" className={sectionTitle}>
+					{t("regionalGapTitle", { area: postcodeLabel(postcode.point, locale) })}
+				</h2>
+				{text}
+			</section>
+		);
+	}
+	const labels = await getTaxonomyLabels(locale);
+	const name = await coverageAreaName(locale);
+	const { listingSlug } = postcode;
+	const listing = listingSlug ? (labels.listing(listingSlug) ?? listingSlug) : null;
+	const areas = new Intl.ListFormat(locale, { style: "long", type: "conjunction" }).format(
+		gap.gap.covered.map(name),
+	);
+	return (
+		<section aria-labelledby="near-gap-heading" className={rhythm.group}>
+			<h2 id="near-gap-heading" className={sectionTitle}>
+				{t("regionalGapTitle", { area: name(gap.gap.area) })}
+			</h2>
+			<p className="max-w-[65ch] text-body text-ink">
+				{listing && gap.gap.covered.length > NAMED_AREAS
+					? t("regionalGapBodyMany", { listing, count: gap.gap.covered.length })
+					: listing
+						? t("nearGapBodyListing", { listing, areas })
+						: t("nearGapBody", { areas })}
+			</p>
+			{listingSlug ? (
+				<p>
+					<Link
+						href={{ pathname: "/[specialite]", params: { specialite: listingSlug } }}
+						className={`link ${standaloneLink} text-body font-semibold`}
+					>
+						{t("regionalGapHub", { listing: listing ?? listingSlug })}
+					</Link>
+				</p>
+			) : null}
+		</section>
+	);
 }
 
 /** "Où ?" as typed, with its department hint. */
@@ -493,6 +624,15 @@ async function OutcomeView({
 						description={t("emptyBody")}
 						action={browse}
 					/>
+				);
+			}
+			if (outcome.postcode?.gap) {
+				// Near a postcode in an area the sources leave out: said first, then the nearest.
+				return (
+					<div className={rhythm.sections}>
+						<NearGapNotice locale={locale} postcode={outcome.postcode} gap={outcome.postcode.gap} />
+						<Results locale={locale} outcome={outcome} query={query} page={page} />
+					</div>
 				);
 			}
 			if (outcome.establishments.length === 0) {
@@ -741,11 +881,18 @@ async function Results({
 	// The count is exact on the last page; before it, at least what the pages so far hold.
 	const count = outcome.hasNext ? page * SEARCH_PAGE_SIZE : to;
 	const place = outcome.placeName ?? where;
+	// A postcode by its code and its town ("20144 Hamburg"), the town in the page's language.
+	const postcode = outcome.postcode ? postcodeLabel(outcome.postcode.point, locale) : null;
 	const countLine = query.near
 		? t(outcome.hasNext ? "countMoreNear" : "countNear", { count })
-		: place
-			? t(outcome.hasNext ? "countMoreWhere" : "countWhere", { count, where: place })
-			: t(outcome.hasNext ? "countMore" : "count", { count });
+		: postcode
+			? t(outcome.hasNext ? "countMoreNearPostcode" : "countNearPostcode", {
+					count,
+					where: postcode,
+				})
+			: place
+				? t(outcome.hasNext ? "countMoreWhere" : "countWhere", { count, where: place })
+				: t(outcome.hasNext ? "countMore" : "count", { count });
 
 	return (
 		<section aria-labelledby="results-heading" className={rhythm.section}>
@@ -760,7 +907,11 @@ async function Results({
 					) : null}
 				</div>
 				<p className="max-w-[65ch] text-meta text-ink-muted">
-					{query.near ? t("orderNear") : t("orderName")}{" "}
+					{query.near
+						? t("orderNear")
+						: postcode
+							? t("orderNearPostcode", { where: postcode })
+							: t("orderName")}{" "}
 					{/* "Call" only when most of the places listed give a number. */}
 					{outcome.results.some((result) => result.nextFreeAt)
 						? t("bookingOpenSome", { phone: rowsPhoneArg(outcome.results) })
@@ -799,7 +950,9 @@ async function Results({
 							siteName={result.siteName}
 							address={address}
 							notes={[
-								where && !query.near && !result.inPlace ? t("outsidePlace", { where }) : null,
+								where && !query.near && !postcode && !result.inPlace
+									? t("outsidePlace", { where })
+									: null,
 								result.distance !== null ? (
 									<span key="distance" className="tabular">
 										{t("distance", { km: kilometres.format(result.distance / 1000) })}

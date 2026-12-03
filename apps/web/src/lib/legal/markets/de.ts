@@ -14,6 +14,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryRow,
@@ -203,6 +204,7 @@ export const germanyLegal: MarketLegal = {
 							),
 						),
 						mapRow(ctx),
+						postcodesRow(ctx),
 					]),
 					[
 						{

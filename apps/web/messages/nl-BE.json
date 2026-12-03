@@ -605,6 +605,10 @@
 					"publisher": "Bijdragers van OpenStreetMap, tegels van OpenFreeMap",
 					"use": "Kaarten op de pagina’s",
 					"frequency": "Voortdurend"
+				},
+				"postcodes": {
+					"use": "Het punt van elke postcode, vanaf waar de zoekfunctie de dichtstbijzijnde zorgplekken bij een ingetypte postcode toont",
+					"frequency": "Voortdurend, door de bijdragers van GeoNames; opnieuw gelezen wanneer de postcodes worden geïmporteerd"
 				}
 			},
 			"freeReuse": "Modellicentie gratis hergebruik",

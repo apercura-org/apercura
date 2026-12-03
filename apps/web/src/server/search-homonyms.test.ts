@@ -116,6 +116,9 @@ const TWINS: readonly { country: MarketCountry; place: PlaceSuggestion }[] = [
 	},
 ];
 
+// No postcode has a point here: the homonyms are names (#366).
+vi.mock("./queries/postcodes", () => ({ postcodePoint: async () => null }));
+
 vi.mock("./queries/search", () => ({
 	matchPlaces: async ({ country, where }: { country: MarketCountry; where: string }) =>
 		[...PLACES, ...TWINS]

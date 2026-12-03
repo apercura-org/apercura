@@ -20,6 +20,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	serviceFacts,
@@ -287,6 +288,7 @@ export const croatiaLegal: MarketLegal = {
 								};
 							}),
 							mapRow(ctx),
+							postcodesRow(ctx),
 						];
 					}),
 					[

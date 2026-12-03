@@ -16,6 +16,7 @@ import {
 	NOTICE_FACTS,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryList,
@@ -148,6 +149,7 @@ export const maltaLegal: MarketLegal = {
 							}),
 						),
 						mapRow(ctx, "sources.licences.odbl"),
+						postcodesRow(ctx),
 					]),
 					[
 						{

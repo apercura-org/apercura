@@ -209,6 +209,10 @@ jobs:
         run: |
           bun run etl:place-names --country se,fi,ee,lv,lt,cy,nl,be,no,at,it --source-dir packages/etl/fixtures/geonames
           bun run etl:place-names --country fr --source-dir packages/etl/fixtures/fr
+      # After every market's places: the point of each postcode, which the search lists the
+      # nearest places of care from (#366).
+      - name: Import the synthetic postcodes
+        run: bun run etl:postcodes --source-dir packages/etl/fixtures/postcodes
       - name: Install Chromium
         working-directory: apps/web
         run: bunx playwright install --with-deps chromium
@@ -480,6 +484,8 @@ jobs:
           bun run etl:is --source-dir packages/etl/fixtures/is --offline --dry-run
       - name: Import the other names of the Swedish places (GeoNames fixtures)
         run: bun run etl:place-names --country se --source-dir packages/etl/fixtures/geonames
+      - name: Dry-run the postcodes on the fixtures
+        run: bun run etl:postcodes --source-dir packages/etl/fixtures/postcodes --dry-run
       - name: Integration test (import twice, guards, removals, suppressions)
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "CREATE DATABASE apercura_test"

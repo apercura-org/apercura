@@ -254,6 +254,8 @@
 		"regionalGapBody": "{listing}: de open lijsten waarop de gids is gebouwd, dekken voorlopig alleen deze gebieden: {areas}. Zoek daar een plaats, of bekijk alle gedekte gebieden.",
 		"regionalGapBodyMany": "{listing}: de open lijsten waarop de gids is gebouwd, dekken voorlopig maar een deel van de gebieden ({count} in totaal), dit gebied nog niet. Bekijk alle gedekte gebieden.",
 		"regionalGapHub": "Bekijk de gedekte gebieden",
+		"nearGapBody": "De open lijsten waarop de gids is gebouwd, dekken voorlopig alleen deze gebieden: {areas}. Hieronder staan de dichtstbijzijnde zorgplekken die ze bevatten.",
+		"nearGapBodyListing": "{listing}: de open lijsten waarop de gids is gebouwd, dekken voorlopig alleen deze gebieden: {areas}. Hieronder staan de dichtstbijzijnde die ze bevatten.",
 		"noneHereTitle": "{listing}: geen vermeld in {where}",
 		"noneHereAround": "In de buurt: {area}",
 		"departmentPlace": "Provincie",
@@ -268,8 +270,11 @@
 		"countMore": "{count, plural, one {Meer dan # resultaat} other {Meer dan # resultaten}}",
 		"countMoreWhere": "{count, plural, one {Meer dan # resultaat in {where}} other {Meer dan # resultaten in {where}}}",
 		"countMoreNear": "{count, plural, one {Meer dan # resultaat bij u in de buurt} other {Meer dan # resultaten bij u in de buurt}}",
+		"countNearPostcode": "{count, plural, one {# resultaat in de buurt van {where}} other {# resultaten in de buurt van {where}}}",
+		"countMoreNearPostcode": "{count, plural, one {Meer dan # resultaat in de buurt van {where}} other {Meer dan # resultaten in de buurt van {where}}}",
 		"orderName": "De resultaten staan op volgorde van hoe goed de naam overeenkomt, daarna alfabetisch. Niemand betaalt om hoger te staan.",
 		"orderNear": "De resultaten staan op volgorde van afstand tot u. Niemand betaalt om hoger te staan.",
+		"orderNearPostcode": "De resultaten staan op volgorde van afstand tot {where}. Niemand betaalt om hoger te staan.",
 		"bookingNotOpen": "Apercura biedt in Nederland geen online afspraken: neem contact op met de zorglocatie.",
 		"action": {
 			"call": "Bel {phone}",
@@ -2211,6 +2216,10 @@
 					"publisher": "Bijdragers van OpenStreetMap, kaarttegels van OpenFreeMap",
 					"use": "Kaarten op de pagina’s",
 					"frequency": "Doorlopend"
+				},
+				"postcodes": {
+					"use": "Het punt van elke postcode, vanaf waar de zoekfunctie de dichtstbijzijnde zorgplekken bij een ingetypte postcode toont",
+					"frequency": "Doorlopend, door de bijdragers van GeoNames; opnieuw ingelezen wanneer de postcodes worden geïmporteerd"
 				}
 			},
 			"ccBy": "CC BY 4.0",

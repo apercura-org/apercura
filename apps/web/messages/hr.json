@@ -254,6 +254,8 @@
 		"regionalGapBody": "{listing}: otvoreni popisi iz kojih nastaje imenik zasad obuhvaćaju samo ova područja: {areas}. Potražite mjesto na jednom od njih ili pogledajte sva obuhvaćena područja.",
 		"regionalGapBodyMany": "{listing}: otvoreni popisi iz kojih nastaje imenik zasad obuhvaćaju samo dio područja (ukupno {count}), a ovo još ne. Pogledajte sva obuhvaćena područja.",
 		"regionalGapHub": "Pogledajte obuhvaćena područja",
+		"nearGapBody": "Otvoreni popisi iz kojih nastaje imenik zasad obuhvaćaju samo ova područja: {areas}. U nastavku su najbliže ustanove koje navode.",
+		"nearGapBodyListing": "{listing}: otvoreni popisi iz kojih nastaje imenik zasad obuhvaćaju samo ova područja: {areas}. U nastavku su najbliži koje navode.",
 		"noneHereTitle": "{listing} – {where}: nema upisa",
 		"noneHereAround": "U blizini: {area}",
 		"departmentPlace": "Županija",
@@ -268,8 +270,11 @@
 		"countMore": "{count, plural, one {Više od # rezultata} few {Više od # rezultata} other {Više od # rezultata}}",
 		"countMoreWhere": "{count, plural, one {{where}: više od # rezultata} few {{where}: više od # rezultata} other {{where}: više od # rezultata}}",
 		"countMoreNear": "{count, plural, one {Više od # rezultata u Vašoj blizini} few {Više od # rezultata u Vašoj blizini} other {Više od # rezultata u Vašoj blizini}}",
+		"countNearPostcode": "{count, plural, one {{where}: # rezultat u blizini} few {{where}: # rezultata u blizini} other {{where}: # rezultata u blizini}}",
+		"countMoreNearPostcode": "{count, plural, one {{where}: više od # rezultata u blizini} few {{where}: više od # rezultata u blizini} other {{where}: više od # rezultata u blizini}}",
 		"orderName": "Rezultati su poredani prema podudarnosti s imenom, a zatim abecedno. Nitko ne plaća za više mjesto.",
 		"orderNear": "Rezultati su poredani prema udaljenosti od Vas. Nitko ne plaća za više mjesto.",
+		"orderNearPostcode": "Rezultati su poredani prema udaljenosti od mjesta {where}. Nitko ne plaća za više mjesto.",
 		"bookingNotOpen": "Apercura u Hrvatskoj ne omogućuje naručivanje putem interneta: {phone, select, yes {nazovite ordinaciju.} other {obratite se izravno ordinaciji ili ustanovi.}}",
 		"action": {
 			"call": "Nazovi {phone}",
@@ -2286,6 +2291,10 @@
 					"publisher": "Suradnici OpenStreetMapa, pločice OpenFreeMap",
 					"use": "Karte na stranicama",
 					"frequency": "Neprekidno"
+				},
+				"postcodes": {
+					"use": "Točka svakog poštanskog broja, od koje pretraga navodi zdravstvene ustanove najbliže upisanom poštanskom broju",
+					"frequency": "Stalno, od strane suradnika GeoNamesa; ponovno se učitava pri uvozu poštanskih brojeva"
 				},
 				"hr-hzzo-skzz": {
 					"use": "Specijalističko-konzilijarna zaštita, dijagnostika (MR, CT, UZV) i fizikalna terapija u kući: ustanove i privatne prakse, njihove HZZO-ove šifre, ugovorene djelatnosti i lokacije rada",

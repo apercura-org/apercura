@@ -13,6 +13,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	recipientFacts,
 	registryRow,
 	serviceFacts,
@@ -211,6 +212,7 @@ export const cyprusLegal: MarketLegal = {
 							}),
 						),
 						mapRow(ctx),
+						postcodesRow(ctx),
 					]),
 				),
 				dataSection("licence", "licence", {

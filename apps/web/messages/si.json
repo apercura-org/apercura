@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: odprti seznami, iz katerih nastaja imenik, za zdaj zajemajo le ta območja: {areas}. Poiščite kraj na enem od njih ali si oglejte vsa zajeta območja.",
 		"regionalGapBodyMany": "{listing}: odprti seznami, iz katerih nastaja imenik, za zdaj zajemajo le del območij (skupaj {count}), tega še ne. Oglejte si vsa zajeta območja.",
 		"regionalGapHub": "Oglejte si zajeta območja",
+		"nearGapBody": "Odprti seznami, iz katerih nastaja imenik, za zdaj zajemajo le ta območja: {areas}. Spodaj so najbližje ustanove, ki jih navajajo.",
+		"nearGapBodyListing": "{listing}: odprti seznami, iz katerih nastaja imenik, za zdaj zajemajo le ta območja: {areas}. Spodaj so najbližji, ki jih navajajo.",
 		"noneHereTitle": "{listing} – {where}: ni vpisov",
 		"noneHereAround": "V bližini: {area}",
 		"departmentPlace": "Statistična regija",
@@ -231,8 +233,11 @@
 		"countMore": "{count, plural, one {Več kot # rezultat} two {Več kot # rezultata} few {Več kot # rezultati} other {Več kot # rezultatov}}",
 		"countMoreWhere": "{count, plural, one {{where}: več kot # rezultat} two {{where}: več kot # rezultata} few {{where}: več kot # rezultati} other {{where}: več kot # rezultatov}}",
 		"countMoreNear": "{count, plural, one {Več kot # rezultat v vaši bližini} two {Več kot # rezultata v vaši bližini} few {Več kot # rezultati v vaši bližini} other {Več kot # rezultatov v vaši bližini}}",
+		"countNearPostcode": "{count, plural, one {{where}: # rezultat v bližini} two {{where}: # rezultata v bližini} few {{where}: # rezultati v bližini} other {{where}: # rezultatov v bližini}}",
+		"countMoreNearPostcode": "{count, plural, one {{where}: več kot # rezultat v bližini} two {{where}: več kot # rezultata v bližini} few {{where}: več kot # rezultati v bližini} other {{where}: več kot # rezultatov v bližini}}",
 		"orderName": "Rezultati so razvrščeni po ujemanju z imenom, nato po abecedi. Za višje mesto nihče ne plača.",
 		"orderNear": "Rezultati so razvrščeni po oddaljenosti od vas. Za višje mesto nihče ne plača.",
+		"orderNearPostcode": "Rezultati so razvrščeni po oddaljenosti od kraja {where}. Za višje mesto nihče ne plača.",
 		"bookingNotOpen": "Apercura v Sloveniji ne omogoča spletnega naročanja: {phone, select, yes {pokličite ambulanto.} other {obrnite se neposredno na ambulanto.}}",
 		"action": {
 			"call": "Pokliči {phone}",
@@ -1994,6 +1999,10 @@
 					"publisher": "Sodelavci OpenStreetMap, ploščice OpenFreeMap",
 					"use": "Zemljevidi na straneh",
 					"frequency": "Sproti"
+				},
+				"postcodes": {
+					"use": "Točka vsake poštne številke, od katere iskanje navede zdravstvene ustanove, najbližje vpisani poštni številki",
+					"frequency": "Sproti, prispevajo jo sodelavci GeoNames; ponovno prebrano ob uvozu poštnih številk"
 				}
 			},
 			"ccBy": "CC BY 4.0",

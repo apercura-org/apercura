@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: otwarte rejestry, z których powstaje katalog, obejmują na razie tylko te obszary: {areas}. Wyszukaj miejsce w jednym z nich albo zobacz wszystkie objęte obszary.",
 		"regionalGapBodyMany": "{listing}: otwarte rejestry, z których powstaje katalog, obejmują na razie tylko część obszarów (łącznie {count}), tego jeszcze nie. Zobacz wszystkie objęte obszary.",
 		"regionalGapHub": "Zobacz objęte obszary",
+		"nearGapBody": "Otwarte rejestry, z których powstaje katalog, obejmują na razie tylko te obszary: {areas}. Poniżej najbliższe placówki, które w nich figurują.",
+		"nearGapBodyListing": "{listing}: otwarte rejestry, z których powstaje katalog, obejmują na razie tylko te obszary: {areas}. Poniżej najbliższe, które w nich figurują.",
 		"noneHereTitle": "{listing} – {where}: brak wpisów",
 		"noneHereAround": "W pobliżu: {area}",
 		"departmentPlace": "Powiat",
@@ -231,8 +233,11 @@
 		"countMore": "{count, plural, one {Ponad # wynik} few {Ponad # wyniki} many {Ponad # wyników} other {Ponad # wyniku}}",
 		"countMoreWhere": "{count, plural, one {{where}: ponad # wynik} few {{where}: ponad # wyniki} many {{where}: ponad # wyników} other {{where}: ponad # wyniku}}",
 		"countMoreNear": "{count, plural, one {Ponad # wynik w Twojej okolicy} few {Ponad # wyniki w Twojej okolicy} many {Ponad # wyników w Twojej okolicy} other {Ponad # wyniku w Twojej okolicy}}",
+		"countNearPostcode": "{count, plural, one {{where}: # wynik w pobliżu} few {{where}: # wyniki w pobliżu} many {{where}: # wyników w pobliżu} other {{where}: # wyniku w pobliżu}}",
+		"countMoreNearPostcode": "{count, plural, one {{where}: ponad # wynik w pobliżu} few {{where}: ponad # wyniki w pobliżu} many {{where}: ponad # wyników w pobliżu} other {{where}: ponad # wyniku w pobliżu}}",
 		"orderName": "Wyniki są uporządkowane według zgodności z nazwą, a potem alfabetycznie. Nikt nie płaci za wyższą pozycję.",
 		"orderNear": "Wyniki są uporządkowane według odległości od Ciebie. Nikt nie płaci za wyższą pozycję.",
+		"orderNearPostcode": "Wyniki są uporządkowane według odległości od miejsca {where}. Nikt nie płaci za wyższą pozycję.",
 		"bookingNotOpen": "Apercura w Polsce nie oferuje rejestracji online: {phone, select, yes {zadzwoń bezpośrednio do placówki.} other {skontaktuj się bezpośrednio z placówką.}}",
 		"action": {
 			"call": "Zadzwoń: {phone}",
@@ -2090,6 +2095,10 @@
 					"publisher": "Współtwórcy OpenStreetMap, kafelki OpenFreeMap",
 					"use": "Mapy na stronach",
 					"frequency": "Na bieżąco"
+				},
+				"postcodes": {
+					"use": "Punkt każdego kodu pocztowego, od którego wyszukiwarka wymienia placówki najbliższe wpisanemu kodowi",
+					"frequency": "Na bieżąco, przez współtwórców GeoNames; wczytywane ponownie przy imporcie kodów pocztowych"
 				}
 			},
 			"ccBy": "CC BY 4.0",

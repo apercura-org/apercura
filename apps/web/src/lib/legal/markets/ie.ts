@@ -16,6 +16,7 @@ import {
 	NOTICE_FACTS,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryList,
@@ -196,6 +197,7 @@ export const irelandLegal: MarketLegal = {
 							}),
 						),
 						mapRow(ctx, "sources.licences.odbl"),
+						postcodesRow(ctx),
 					]),
 					[
 						{

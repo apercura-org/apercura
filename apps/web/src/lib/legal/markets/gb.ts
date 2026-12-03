@@ -15,6 +15,7 @@ import {
 	NOTICE_FACTS,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryList,
@@ -136,6 +137,7 @@ export const unitedKingdomLegal: MarketLegal = {
 							}),
 						),
 						mapRow(ctx),
+						postcodesRow(ctx),
 					]),
 				),
 				dataSection("nations", "coverage", {

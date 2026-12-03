@@ -13,6 +13,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	recipientFacts,
 	registryRow,
 	serviceFacts,
@@ -216,6 +217,7 @@ export const norwayLegal: MarketLegal = {
 							lang: "nb",
 						})),
 						mapRow(ctx),
+						postcodesRow(ctx),
 					]),
 				),
 				dataSection("licence", "licence", {
