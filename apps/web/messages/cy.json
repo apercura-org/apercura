@@ -684,14 +684,14 @@
 		"profession": {
 			"nosokomeia": "Νοσοκομείο",
 			"nosokomeio": "Νοσοκομείο",
-			"kentra-ygeias": "Κέντρο Υγείας",
-			"kentro-ygeias": "Κέντρο Υγείας",
+			"kentra-ygeias": "Κέντρο υγείας",
+			"kentro-ygeias": "Κέντρο υγείας",
 			"farmakeia": "Φαρμακείο",
 			"farmakeio": "Φαρμακείο"
 		},
 		"listing": {
 			"nosokomeia": "Νοσοκομεία",
-			"kentra-ygeias": "Κέντρα Υγείας",
+			"kentra-ygeias": "Κέντρα υγείας",
 			"farmakeia": "Φαρμακεία"
 		},
 		"practiceKind": {

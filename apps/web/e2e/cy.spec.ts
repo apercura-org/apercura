@@ -164,7 +164,9 @@ test("a state hospital and a health centre read as their kind, run by the state"
 	await expect(page).toHaveURL(
 		/\/cy\/monada\/kentro-ygeias-paradeigmatos-strovolou-m[0-9a-f]{10}$/,
 	);
-	await expect(page.getByText("Κέντρο Υγείας", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText("Κέντρο υγείας", { exact: true }).first()).toBeVisible();
+	// The kind inside the title in lower case, not "κέντρο Υγείας" (#354).
+	await expect(page).toHaveTitle(/^Κέντρο Υγείας Παραδείγματος Στροβόλου, κέντρο υγείας, /);
 	await expect(page.getByText(HEALTH_CENTRES_CREDIT).first()).toBeVisible();
 	await expect(page.getByRole("link", { name: /22 000301/ }).first()).toHaveAttribute(
 		"href",
