@@ -973,17 +973,20 @@ test.describe("a place found by another of its names (#221)", () => {
 		});
 	}
 
-	// A French commune's former commune (#347). Bron's one fixture practitioner, Julie Modele, is
-	// the page `claims.spec.ts` objects to and removes: run in the same shard before this test, it
-	// leaves Bron without places of care (#350's CI). The search therefore asks for her listing,
-	// whose page names the place it found either way: Bron's general practitioners, or "aucune
-	// fiche à Bron".
-	test("/fr/recherche?ou=Ancienne-Commune-Fictive searches Bron", async ({ page }) => {
-		await page.goto(
-			`/fr/recherche?quoi=${encodeURIComponent("Médecin généraliste")}&ou=Ancienne-Commune-Fictive`,
-		);
-		await expect(page.getByRole("heading", { name: /Bron/ }).first()).toBeVisible();
-		await expect(page.getByText("Aucun professionnel ne correspond")).toHaveCount(0);
+	// A French commune's former commune (#347), found as the place it is in. Bron's one fixture
+	// practitioner, Julie Modele, is the page `claims.spec.ts` objects to and purges: when that test
+	// runs first in the same shard, Bron has no places of care, and no results page names it (#350's
+	// CI). The place's suggestion reads the places and their other names only, whichever ran first.
+	test("Ancienne-Commune-Fictive is offered as Bron's former commune", async ({ page }) => {
+		await page.goto("/fr/recherche");
+		const where = searchField(page, "ou");
+		await where.click();
+		await where.pressSequentially("Ancienne-Comm");
+		const option = page.getByRole("option", { name: /Ancienne-Commune-Fictive/ });
+		await expect(option).toBeVisible();
+		await expect(option).toContainText("Bron");
+		await option.click();
+		await expect(where).toHaveValue("Ancienne-Commune-Fictive");
 	});
 
 	test("a listing in a locality goes to its town's listing page", async ({ page }) => {
