@@ -1,0 +1,2 @@
+MT	BKR	Birkirkara							35.8475	14.5033	4
+MT	VLT	Valletta							35.8158	14.3433	4

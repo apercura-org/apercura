@@ -15,6 +15,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryRow,
@@ -202,6 +203,7 @@ export const spainLegal: MarketLegal = {
 								);
 							}),
 							mapRow(ctx),
+							postcodesRow(ctx),
 						];
 					}),
 					[

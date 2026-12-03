@@ -7,7 +7,7 @@
  * robots directive. Pages apply it before their first Suspense boundary so a
  * late `notFound()` can never turn into a 200.
  */
-import { parseSearchPostcode } from "./postcode";
+import { searchPostcodeOf } from "./postcode";
 import type { PracticeKind } from "./taxonomy/types";
 
 export type RouteDecision<Page> =
@@ -142,7 +142,7 @@ export type SearchQuery = {
 	/** An 11-digit "Who?" is an RPPS lookup. */
 	rpps?: string;
 	/**
-	 * "Where?" as a postcode of the market searched, in its written form (`parseSearchPostcode`:
+	 * "Where?" as a postcode of the market searched, in its written form (`searchPostcodeOf`:
 	 * `75008` in France, `411 22` in Sweden, `TR18 4EL` or `TR18` in the UK). Never another
 	 * market's: `33100` is a Finnish postcode in Finland, and no postcode at all in France's search.
 	 */
@@ -189,7 +189,8 @@ export function parseSearchQuery(
 	if (where && placeId >= 1 && placeId <= MAX_PLACE_ID) query.placeId = placeId;
 	const compactWho = who.replace(/\s/g, "");
 	if (/^\d{11}$/.test(compactWho)) query.rpps = compactWho;
-	const postcode = where ? parseSearchPostcode(country, where) : null;
+	// A postcode alone, or followed by its town ("20144 Hamburg", as the suggestions write it).
+	const postcode = where ? searchPostcodeOf(country, where) : null;
 	if (postcode) query.postcode = postcode.code;
 
 	const near = /^(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/.exec(clean(params.pres));

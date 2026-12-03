@@ -248,24 +248,36 @@ export function SearchForm({
 					{
 						id: "places",
 						title: tForm("places"),
-						options: whereResults.data.places.map((place) => ({
-							id: `place:${place.id}`,
-							label: place.alias ?? place.name,
-							// Another name is searched as typed: it finds its place ("Tallaght").
-							textValue: place.alias
-								? place.alias
-								: place.departmentCode
-									? `${place.name} (${place.departmentCode})`
-									: place.name,
-							detail:
-								place.kind === "department"
-									? tForm("department")
-									: place.kind === "region"
-										? tForm("region")
-										: [place.alias ? place.name : null, place.departmentCode, place.departmentName]
-												.filter(Boolean)
-												.join(" · "),
-						})),
+						options: [
+							// A postcode and its town ("20144 Hamburg"), searched as written: the search
+							// reads the postcode and lists what is nearest it (#366).
+							...whereResults.data.postcodes.map((postcode) => {
+								const text = [postcode.code, postcode.town].filter(Boolean).join(" ");
+								return { id: `postcode:${postcode.code}`, label: text, textValue: text };
+							}),
+							...whereResults.data.places.map((place) => ({
+								id: `place:${place.id}`,
+								label: place.alias ?? place.name,
+								// Another name is searched as typed: it finds its place ("Tallaght").
+								textValue: place.alias
+									? place.alias
+									: place.departmentCode
+										? `${place.name} (${place.departmentCode})`
+										: place.name,
+								detail:
+									place.kind === "department"
+										? tForm("department")
+										: place.kind === "region"
+											? tForm("region")
+											: [
+													place.alias ? place.name : null,
+													place.departmentCode,
+													place.departmentName,
+												]
+													.filter(Boolean)
+													.join(" · "),
+							})),
+						],
 					},
 				];
 

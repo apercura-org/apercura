@@ -2,7 +2,7 @@ import { LEGAL_REVIEW_PLACEHOLDERS, transfersSection } from "~/lib/legal";
 import type { MarketLegal, SourceRow } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
 import { getRegistryStatus, type RegistryFile } from "~/server/queries/registry";
-import { audienceSection, errorLogsSection, noTrackingSection } from "./shared";
+import { audienceSection, errorLogsSection, noTrackingSection, postcodesRow } from "./shared";
 
 /*
  * France's institutional pages, also shown in the interface translations (`/fr-en`, `/fr-de`,
@@ -286,7 +286,7 @@ export const franceLegal: MarketLegal = {
 							},
 							rows: async (ctx) => {
 								const registry = await getRegistryStatus();
-								return SOURCES.map((source): SourceRow => {
+								const rows = SOURCES.map((source): SourceRow => {
 									const fileDate = isFileKey(source.key) ? registry?.files[source.key] : undefined;
 									return {
 										key: source.key,
@@ -299,6 +299,7 @@ export const franceLegal: MarketLegal = {
 										last: fileDate ? { date: fileDate } : { none: ctx.t("sources.noDate") },
 									};
 								});
+								return [...rows, postcodesRow(ctx)];
 							},
 						},
 						{

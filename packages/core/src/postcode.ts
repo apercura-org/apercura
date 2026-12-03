@@ -231,6 +231,74 @@ export function parseSearchPostcode(country: string, raw: string): SearchPostcod
 }
 
 /**
+ * A postcode followed by its town, as people write an address's last line and as the "Où ?"
+ * suggestions fill the field (`20144 Hamburg`, `00-001 Warszawa`, `SW1A 1AA London`, `811 01
+ * Bratislava`, `VLT 1000 Valletta`): the postcode, read as `parseSearchPostcode` reads it alone.
+ * The town is not checked: the postcode alone names the point searched. Null when the text does
+ * not start with one of the market's postcodes, or has no word after it.
+ */
+export function leadingSearchPostcode(country: string, raw: string): SearchPostcode | null {
+	const words = raw
+		.trim()
+		.split(/[\s,]+/)
+		.filter(Boolean);
+	if (words.length < 2 || words.length > 8) return null;
+	// The longest start first: `SW1A 1AA London` is SW1A 1AA, not the outward code SW1A alone.
+	for (const length of [2, 1]) {
+		if (words.length <= length) continue;
+		const rest = words.slice(length).join(" ");
+		if (!/\p{L}/u.test(rest)) continue;
+		const postcode = parseSearchPostcode(country, words.slice(0, length).join(" "));
+		if (postcode) return postcode;
+	}
+	return null;
+}
+
+/**
+ * The postcode a text typed in "Où ?" names in a market: the text itself (`parseSearchPostcode`),
+ * or its start when a town follows it (`leadingSearchPostcode`). Null otherwise.
+ */
+export function searchPostcodeOf(country: string, raw: string): SearchPostcode | null {
+	return parseSearchPostcode(country, raw) ?? leadingSearchPostcode(country, raw);
+}
+
+/**
+ * The codes a postcode's point may be found under in `directory.postcodes`, the most precise
+ * first: the postcode itself, then, where a market's postcodes nest, the larger areas holding it.
+ * A UK postcode's sector (`SW1A 1` for `SW1A 1AA`: the points are kept per sector, from
+ * Code-Point Open's postcode units) then its outward code (`SW1A`); an Eircode's routing key
+ * (`D02`, GeoNames publishes no more); a Maltese postcode's letters (`VLT`); a Dutch postcode's
+ * four figures (`1012`).
+ */
+export function postcodePointCodes(country: string, postcode: SearchPostcode): string[] {
+	const codes = [postcode.code];
+	if (country.toUpperCase() === "GB" && postcode.area && postcode.area !== postcode.code) {
+		codes.push(postcode.code.slice(0, -2));
+	}
+	if (postcode.area && postcode.area !== postcode.code) codes.push(postcode.area);
+	return codes;
+}
+
+/**
+ * The shorter starts of a postcode (or of the start of one typed) whose points stand for it when
+ * the postcode itself has none: `00-001` (a post office box code, in no list) by the codes
+ * starting `00-00`, then `00-0`; `20` by Hamburg's `20…` codes. Down to two figures (or letters),
+ * the longest first; none for the markets whose postcodes are areas (the UK's, Ireland's, Malta's),
+ * which `postcodePointCodes` widens instead.
+ */
+export function postcodePrefixes(country: string, code: string): string[] {
+	if (["GB", "IE", "MT"].includes(country.toUpperCase())) return [];
+	const prefixes: string[] = [];
+	for (let length = code.length - 1; length >= 2; length--) {
+		const prefix = code.slice(0, length).replace(/[\s-]+$/, "");
+		// At least two figures besides a country prefix (`LV-1`, `LT-0` are too wide).
+		if (prefix.replace(/^[A-Z]+-?/, "").replace(/\D/g, "").length < 2) break;
+		if (!prefixes.includes(prefix)) prefixes.push(prefix);
+	}
+	return prefixes;
+}
+
+/**
  * The written-form start of a postcode of a market being typed (`331`, `411 2`, `33-3`, `LV-10`),
  * for the suggestions; null when the text cannot start one, or is a whole postcode already
  * (`parseSearchPostcode`).

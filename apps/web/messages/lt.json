@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: atviri sąrašai, iš kurių sudarytas katalogas, kol kas aprėpia tik šias teritorijas: {areas}. Ieškokite vietos vienoje iš jų arba peržiūrėkite visas aprėptas teritorijas.",
 		"regionalGapBodyMany": "{listing}: atviri sąrašai, iš kurių sudarytas katalogas, kol kas aprėpia tik dalį teritorijų (iš viso {count}), šios dar ne. Peržiūrėkite visas aprėptas teritorijas.",
 		"regionalGapHub": "Peržiūrėti aprėptas teritorijas",
+		"nearGapBody": "Atviri sąrašai, iš kurių sudarytas katalogas, kol kas aprėpia tik šias teritorijas: {areas}. Žemiau – artimiausios juose esančios įstaigos.",
+		"nearGapBodyListing": "{listing}: atviri sąrašai, iš kurių sudarytas katalogas, kol kas aprėpia tik šias teritorijas: {areas}. Žemiau – artimiausi juose esantys.",
 		"noneHereTitle": "{listing} – {where}: įrašų nėra",
 		"noneHereAround": "Netoliese: {area}",
 		"departmentPlace": "Savivaldybė",
@@ -231,8 +233,11 @@
 		"countMore": "{count, plural, one {Daugiau nei # rezultatas} few {Daugiau nei # rezultatai} many {Daugiau nei # rezultato} other {Daugiau nei # rezultatų}}",
 		"countMoreWhere": "{count, plural, one {{where}: daugiau nei # rezultatas} few {{where}: daugiau nei # rezultatai} many {{where}: daugiau nei # rezultato} other {{where}: daugiau nei # rezultatų}}",
 		"countMoreNear": "{count, plural, one {Daugiau nei # rezultatas netoli jūsų} few {Daugiau nei # rezultatai netoli jūsų} many {Daugiau nei # rezultato netoli jūsų} other {Daugiau nei # rezultatų netoli jūsų}}",
+		"countNearPostcode": "{count, plural, one {{where}: # rezultatas netoliese} few {{where}: # rezultatai netoliese} many {{where}: # rezultato netoliese} other {{where}: # rezultatų netoliese}}",
+		"countMoreNearPostcode": "{count, plural, one {{where}: daugiau nei # rezultatas netoliese} few {{where}: daugiau nei # rezultatai netoliese} many {{where}: daugiau nei # rezultato netoliese} other {{where}: daugiau nei # rezultatų netoliese}}",
 		"orderName": "Rezultatai rikiuojami pagal tai, kiek pavadinimas atitinka paiešką, paskui abėcėlės tvarka. Niekas nemoka už aukštesnę vietą.",
 		"orderNear": "Rezultatai rikiuojami pagal atstumą nuo jūsų. Niekas nemoka už aukštesnę vietą.",
+		"orderNearPostcode": "Rezultatai rikiuojami pagal atstumą nuo vietos {where}. Niekas nemoka už aukštesnę vietą.",
 		"bookingNotOpen": "Apercura Lietuvoje registracijos internetu nesiūlo: kreipkitės tiesiai į įstaigą.",
 		"action": {
 			"call": "Skambinti {phone}",
@@ -1997,6 +2002,10 @@
 					"publisher": "OpenStreetMap bendraautoriai, plytelės – OpenFreeMap",
 					"use": "Žemėlapiai puslapiuose",
 					"frequency": "Nuolat"
+				},
+				"postcodes": {
+					"use": "Kiekvieno pašto kodo taškas, nuo kurio paieška išvardija įvestam pašto kodui artimiausias sveikatos priežiūros įstaigas",
+					"frequency": "Nuolat, atnaujina GeoNames bendraautoriai; nuskaitoma iš naujo importuojant pašto kodus"
 				}
 			},
 			"ccBy": "CC BY 4.0",

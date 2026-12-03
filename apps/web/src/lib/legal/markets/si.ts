@@ -14,6 +14,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	serviceFacts,
@@ -285,6 +286,7 @@ export const sloveniaLegal: MarketLegal = {
 								};
 							}),
 							mapRow(ctx),
+							postcodesRow(ctx),
 						];
 					}),
 					[

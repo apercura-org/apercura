@@ -280,7 +280,8 @@ export type PlaceSuggestion = {
 	alias: string | null;
 };
 
-const placeColumns = (alias: string, otherName = "NULL::text") => `
+/** The columns of a `PlaceSuggestion`, for the place alias given (its department as `d`). */
+export const placeColumns = (alias: string, otherName = "NULL::text") => `
 	${alias}.id, ${alias}.kind, ${alias}.code, ${alias}.name, ${alias}.slug,
 	${alias}.department_code AS "departmentCode", d.name AS "departmentName",
 	d.slug AS "departmentSlug", ${alias}.region_code AS "regionCode", ${alias}.population,

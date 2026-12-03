@@ -3,7 +3,11 @@ import { parseSearchQuery } from "./directory";
 import {
 	isPlaceLookupText,
 	isPlaceNameText,
+	leadingSearchPostcode,
 	parseSearchPostcode,
+	postcodePointCodes,
+	postcodePrefixes,
+	searchPostcodeOf,
 	searchPostcodePrefix,
 } from "./postcode";
 
@@ -178,5 +182,90 @@ describe("the search query's postcode", () => {
 			where: "tr18 4el",
 			postcode: "TR18 4EL",
 		});
+	});
+});
+
+describe("postcodes searched around their point (#366)", () => {
+	// Each market's format, with or without spaces, in any case, alone or before its town.
+	const cases: [string, string, string | null][] = [
+		["DE", "20144", "20144"],
+		["DE", "20144 Hamburg", "20144"],
+		["DE", "d-20144", "20144"],
+		["PL", "00-001", "00-001"],
+		["PL", "00001 Warszawa", "00-001"],
+		["LV", "LV-1050", "LV-1050"],
+		["LV", "lv1050 Rīga", "LV-1050"],
+		["LT", "01100 Vilnius", "LT-01100"],
+		["SK", "811 01", "811 01"],
+		["SK", "81101", "811 01"],
+		["SK", "811 01 Bratislava", "811 01"],
+		["CZ", "110 00 Praha 1", "110 00"],
+		["SE", "111 20 Stockholm", "111 20"],
+		["GB", "SW1A 1AA", "SW1A 1AA"],
+		["GB", "sw1a1aa", "SW1A 1AA"],
+		["GB", "SW1A 1AA London", "SW1A 1AA"],
+		["GB", "SW1A London", "SW1A"],
+		["IE", "D02", "D02"],
+		["IE", "D02 X285 Dublin", "D02 X285"],
+		["MT", "VLT 1000", "VLT 1000"],
+		["MT", "vlt1000 Valletta", "VLT 1000"],
+		["NL", "1012 AB Amsterdam", "1012 AB"],
+		["SI", "1000 Ljubljana", "1000"],
+		["HR", "10000 Zagreb", "10000"],
+		["NO", "0150 Oslo", "0150"],
+		["IS", "101 Reykjavík", "101"],
+		["FR", "69003 Lyon", "69003"],
+		// No postcode: a name, figures with no word after them, another market's format.
+		["DE", "Hamburg", null],
+		["DE", "20144 2", null],
+		["DE", "Hamburg 20144", null],
+		["FR", "1000 Ljubljana", null],
+		["SI", "8 Mai", null],
+	];
+	for (const [country, typed, code] of cases) {
+		it(`reads “${typed}” in ${country} as ${code ?? "no postcode"}`, () => {
+			expect(searchPostcodeOf(country, typed)?.code ?? null).toBe(code);
+			expect(parseSearchQuery({ ou: typed }, country).postcode).toBe(code ?? undefined);
+		});
+	}
+
+	it("keeps “Où ?” as typed beside a postcode followed by its town", () => {
+		expect(parseSearchQuery({ ou: "20144 Hamburg" }, "DE")).toEqual({
+			who: "",
+			where: "20144 Hamburg",
+			postcode: "20144",
+		});
+		expect(leadingSearchPostcode("DE", "20144")).toBeNull();
+	});
+
+	it("looks a point up under the postcode, then the areas holding it", () => {
+		const codes = (country: string, typed: string) => {
+			const postcode = parseSearchPostcode(country, typed);
+			return postcode ? postcodePointCodes(country, postcode) : null;
+		};
+		expect(codes("GB", "SW1A 1AA")).toEqual(["SW1A 1AA", "SW1A 1", "SW1A"]);
+		expect(codes("GB", "TR18 4EL")).toEqual(["TR18 4EL", "TR18 4", "TR18"]);
+		expect(codes("GB", "SW1A")).toEqual(["SW1A"]);
+		expect(codes("IE", "D02 X285")).toEqual(["D02 X285", "D02"]);
+		expect(codes("MT", "VLT 1000")).toEqual(["VLT 1000", "VLT"]);
+		expect(codes("NL", "1012 AB")).toEqual(["1012 AB", "1012"]);
+		expect(codes("NL", "1012")).toEqual(["1012"]);
+		expect(codes("DE", "20144")).toEqual(["20144"]);
+		expect(codes("LV", "LV-1050")).toEqual(["LV-1050"]);
+	});
+
+	it("falls back on the codes sharing the longest start, down to two figures", () => {
+		expect(postcodePrefixes("PL", "00-001")).toEqual(["00-00", "00-0", "00"]);
+		expect(postcodePrefixes("DE", "20144")).toEqual(["2014", "201", "20"]);
+		expect(postcodePrefixes("SK", "811 01")).toEqual(["811 0", "811", "81"]);
+		expect(postcodePrefixes("SE", "111 20")).toEqual(["111 2", "111", "11"]);
+		expect(postcodePrefixes("LV", "LV-1050")).toEqual(["LV-105", "LV-10"]);
+		expect(postcodePrefixes("LT", "LT-01100")).toEqual(["LT-0110", "LT-011", "LT-01"]);
+		expect(postcodePrefixes("CY", "1010")).toEqual(["101", "10"]);
+		expect(postcodePrefixes("DE", "20")).toEqual([]);
+		// Area codes widen to their area instead (`postcodePointCodes`).
+		expect(postcodePrefixes("GB", "SW1A 1AA")).toEqual([]);
+		expect(postcodePrefixes("IE", "D02 X285")).toEqual([]);
+		expect(postcodePrefixes("MT", "VLT 1000")).toEqual([]);
 	});
 });

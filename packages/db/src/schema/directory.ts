@@ -180,6 +180,37 @@ export const placeNames = directory.table(
 	],
 );
 
+/**
+ * The point of each postcode of a market (#366), which a postcode typed in "Où ?" is searched
+ * around, nearest first: GeoNames' postal codes (CC BY 4.0) for every market, and the UK's
+ * postcode sectors and outward codes from Code-Point Open (OGL), Northern Ireland's outward codes
+ * from GeoNames. Codes in the market's written form (`20144`, `00-950`, `LV-1050`, `811 01`,
+ * `SW1A 1`, `SW1A`, `D02`, `VLT`). Written by `etl:postcodes`, which replaces a market's rows
+ * whole; never shown as such.
+ */
+export const postcodes = directory.table(
+	"postcodes",
+	{
+		country: text().notNull(),
+		code: text().notNull(),
+		/** The town the source names the postcode after, when the place below is unknown. */
+		name: text(),
+		/** The mean of the source's points for the code (its localities, its units). */
+		location: geographyPoint().notNull(),
+		/** The place of the market the postcode is in, as `etl:postcodes` placed it. */
+		placeId: integer().references(() => places.id, { onDelete: "set null" }),
+		/** `geonames` or `gb-codepoint`. */
+		source: text().notNull(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		primaryKey({ columns: [table.country, table.code] }),
+		// The codes starting with a prefix (`code LIKE '00-00%'`), whatever the collation.
+		index("postcodes_code_prefix_idx").on(table.country, table.code.op("text_pattern_ops")),
+		index("postcodes_place_idx").on(table.placeId),
+	],
+);
+
 // ---------------------------------------------------------------------------
 // Practitioners
 // ---------------------------------------------------------------------------

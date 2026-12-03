@@ -11,6 +11,7 @@ import type { Href } from "~/i18n/navigation";
 import { areaGapNamed } from "~/lib/area-gaps";
 import { standoutPlace } from "~/lib/homonyms";
 import { listingLabel, translateSearchTerm } from "~/lib/listing-index";
+import { postcodePoint } from "./queries/postcodes";
 import {
 	departmentLandingTarget,
 	type LandingTarget,
@@ -213,7 +214,8 @@ async function marketOfPlace(
 		found: { places: PlaceSuggestion[]; where: string },
 	): Promise<PlaceMarket> => {
 		const term = query.who ? translateSearchTerm(query.who, here, country) : null;
-		const place = found.places.length === 1 ? found.places[0] : undefined;
+		// A postcode several places share (no point for it yet): the first, never "which place?".
+		const place = found.places.length === 1 || query.postcode ? found.places[0] : undefined;
 		const listing =
 			term?.kind === "listing" && place ? await listingTargetOf(term.slug, place, country) : null;
 		return { country, found, target: listing?.target ?? null, around: listing?.around ?? false };
@@ -354,6 +356,15 @@ export async function searchRedirect(
 				locale: marketLocaleFor(home, locale),
 			};
 		}
+		return home === here ? null : elsewhere(home, whoIn(home));
+	}
+
+	// A postcode with a point is searched around it, in its market (#366): the places of care
+	// nearest it, of the kind asked, never the listing page of the place it is in.
+	if (
+		query.postcode &&
+		(await timed("postcode", () => postcodePoint(home, query.postcode ?? "")))
+	) {
 		return home === here ? null : elsewhere(home, whoIn(home));
 	}
 

@@ -14,6 +14,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryRow,
@@ -193,6 +194,7 @@ export const latviaLegal: MarketLegal = {
 							);
 						}),
 						mapRow(ctx),
+						postcodesRow(ctx),
 					]),
 					[
 						{

@@ -15,6 +15,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryRow,
@@ -214,6 +215,7 @@ export const polandLegal: MarketLegal = {
 								);
 							}),
 							mapRow(ctx),
+							postcodesRow(ctx),
 						];
 					}),
 					[

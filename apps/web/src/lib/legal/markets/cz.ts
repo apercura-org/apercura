@@ -15,6 +15,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	providerFacts,
 	recipientFacts,
 	registryList,
@@ -156,6 +157,7 @@ export const czechiaLegal: MarketLegal = {
 							}),
 						),
 						mapRow(ctx),
+						postcodesRow(ctx),
 					]),
 					[
 						{

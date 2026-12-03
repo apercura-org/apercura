@@ -1,10 +1,11 @@
-import { localizedPlaceName } from "@apercura/core";
+import { localizedPlaceName, searchPostcodeOf } from "@apercura/core";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { MARKET_COUNTRIES, type MarketCountry, marketOf } from "~/i18n/locales";
 import { routing } from "~/i18n/routing";
 import { suggestListings, translateSearchTerm } from "~/lib/listing-index";
 import { splitWhoSuggestions, suggestsNames } from "~/lib/search-who";
+import { suggestPostcodes } from "~/server/queries/postcodes";
 import {
 	listingHubsOf,
 	type PractitionerSuggestion,
@@ -104,8 +105,9 @@ export const searchRouter = createTRPCRouter({
 		}),
 
 	/**
-	 * "Où ?": communes, arrondissements and departments, with their department: those of the
-	 * locale's market, or of the market chosen in the form (`market`).
+	 * "Où ?": postcodes with their town (`suggestPostcodes`), then communes, arrondissements and
+	 * departments, with their department: those of the locale's market, or of the market chosen
+	 * in the form (`market`).
 	 */
 	where: publicProcedure
 		.input(
@@ -118,12 +120,26 @@ export const searchRouter = createTRPCRouter({
 		.query(async ({ ctx, input }) => {
 			await limitSuggestions(ctx);
 			const country = input.market ?? marketOf(input.locale);
-			const places = input.q.length >= 2 ? await suggestPlaces(input.q, 8, country) : [];
+			// Figures typed: the postcodes with a point first ("20144 Hamburg", #366). A whole
+			// postcode is suggested alone: the search lists what is nearest it, not its places.
+			const postcodes = input.q.length >= 2 ? await suggestPostcodes(country, input.q) : [];
+			const whole = postcodes.length > 0 && searchPostcodeOf(country, input.q) !== null;
+			const places =
+				input.q.length >= 2 && !whole
+					? await suggestPlaces(input.q, 8 - postcodes.length, country)
+					: [];
 			// A Belgian province or Swiss canton in the form's language (`Luik`, `Genf`, #280).
 			const language = input.locale.split("-")[0] ?? input.locale;
 			const named = (kind: string, code: string | null, name: string) =>
 				code ? localizedPlaceName(country, language, { kind, code, name }) : name;
 			return {
+				postcodes: postcodes.map((postcode) => ({
+					code: postcode.code,
+					// The place it is in, in the form's language, else its source's town.
+					town: postcode.place
+						? named(postcode.place.kind, postcode.place.code, postcode.place.name)
+						: postcode.town,
+				})),
 				places: places.map((place) => ({
 					id: place.id,
 					kind: place.kind,

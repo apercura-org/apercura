@@ -86,6 +86,7 @@ import { runMt } from "./run-mt";
 import { runNl } from "./run-nl";
 import { runNo } from "./run-no";
 import { runPl } from "./run-pl";
+import { buildPostcodesOptions, importPostcodes } from "./run-postcodes";
 import { runSe } from "./run-se";
 import { runSi } from "./run-si";
 import { runSk } from "./run-sk";
@@ -626,6 +627,11 @@ async function main(): Promise<number> {
 					if (dir) await rm(dir, { recursive: true, force: true });
 				}
 			}
+			return 0;
+		}
+		if (command === "etl:postcodes") {
+			const results = await importPostcodes(sql, buildPostcodesOptions(flags, process.env), log);
+			console.log(JSON.stringify(results, null, 2));
 			return 0;
 		}
 		if (command === "etl:places") {

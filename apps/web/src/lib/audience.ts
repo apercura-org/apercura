@@ -178,7 +178,13 @@ export function audienceLanguage(raw: unknown): string | null {
 }
 
 /** The kinds of suggestion of the search form (the prefix of their ids, ~/components/search-form). */
-export const SUGGESTION_TYPES = ["listing", "establishment", "practitioner", "place"] as const;
+export const SUGGESTION_TYPES = [
+	"listing",
+	"establishment",
+	"practitioner",
+	"place",
+	"postcode",
+] as const;
 export type SuggestionType = (typeof SUGGESTION_TYPES)[number];
 
 /**

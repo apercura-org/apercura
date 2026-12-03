@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: avoimet luettelot, joista hakemisto kootaan, kattavat toistaiseksi vain nämä alueet: {areas}. Hae paikkaa jostakin niistä tai katso kaikki mukana olevat alueet.",
 		"regionalGapBodyMany": "{listing}: avoimet luettelot, joista hakemisto kootaan, kattavat toistaiseksi vain osan alueista (yhteensä {count}), eivät vielä tätä. Katso kaikki mukana olevat alueet.",
 		"regionalGapHub": "Katso mukana olevat alueet",
+		"nearGapBody": "Avoimet luettelot, joista hakemisto kootaan, kattavat toistaiseksi vain nämä alueet: {areas}. Alla ovat lähimmät hoitopaikat, jotka niissä ovat.",
+		"nearGapBodyListing": "{listing}: avoimet luettelot, joista hakemisto kootaan, kattavat toistaiseksi vain nämä alueet: {areas}. Alla ovat lähimmät, jotka niissä ovat.",
 		"noneHereTitle": "{listing} – {where}: ei yhtään",
 		"noneHereAround": "Lähistöllä: {area}",
 		"departmentPlace": "Hyvinvointialue",
@@ -231,8 +233,11 @@
 		"countMore": "{count, plural, one {Yli # tulosta} other {Yli # tulosta}}",
 		"countMoreWhere": "{count, plural, one {{where}: yli # tulosta} other {{where}: yli # tulosta}}",
 		"countMoreNear": "{count, plural, one {Yli # tulosta lähelläsi} other {Yli # tulosta lähelläsi}}",
+		"countNearPostcode": "{count, plural, one {{where}: # tulos lähistöllä} other {{where}: # tulosta lähistöllä}}",
+		"countMoreNearPostcode": "{count, plural, one {{where}: yli # tulosta lähistöllä} other {{where}: yli # tulosta lähistöllä}}",
 		"orderName": "Tulokset on järjestetty nimen vastaavuuden mukaan ja sitten aakkosjärjestykseen. Kukaan ei maksa korkeammasta sijasta.",
 		"orderNear": "Tulokset on järjestetty etäisyyden mukaan sinusta. Kukaan ei maksa korkeammasta sijasta.",
+		"orderNearPostcode": "Tulokset on järjestetty etäisyyden mukaan paikasta {where}. Kukaan ei maksa korkeammasta sijasta.",
 		"bookingNotOpen": "Apercura ei tarjoa Suomessa ajanvarausta verkossa: ota yhteyttä palvelupaikkaan.",
 		"action": {
 			"call": "Soita {phone}",
@@ -2105,6 +2110,10 @@
 					"publisher": "OpenStreetMapin tekijät, karttatiilet OpenFreeMap",
 					"use": "Sivujen kartat",
 					"frequency": "Jatkuvasti"
+				},
+				"postcodes": {
+					"use": "Kunkin postinumeron piste, josta haku listaa syötettyä postinumeroa lähimmät hoitopaikat",
+					"frequency": "Jatkuvasti, GeoNamesin osallistujien päivittämänä; luetaan uudelleen, kun postinumerot tuodaan"
 				}
 			},
 			"cc0": "CC0 1.0",

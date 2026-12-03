@@ -13,6 +13,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	recipientFacts,
 	registryRow,
 	serviceFacts,
@@ -308,6 +309,7 @@ export const belgiumLegal: MarketLegal = {
 							};
 						}),
 						mapRow(ctx),
+						postcodesRow(ctx),
 					]),
 				),
 				dataSection("licence", "licence", {

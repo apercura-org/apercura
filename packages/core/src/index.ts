@@ -57,8 +57,12 @@ export {
 export {
 	isPlaceLookupText,
 	isPlaceNameText,
+	leadingSearchPostcode,
 	parseSearchPostcode,
+	postcodePointCodes,
+	postcodePrefixes,
 	type SearchPostcode,
+	searchPostcodeOf,
 	searchPostcodePrefix,
 } from "./postcode";
 export * from "./profile";

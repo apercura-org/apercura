@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: De öppna förteckningar som katalogen bygger på täcker än så länge bara de här områdena: {areas}. Sök på en ort där, eller se alla områden som täcks.",
 		"regionalGapBodyMany": "{listing}: De öppna förteckningar som katalogen bygger på täcker än så länge bara en del av områdena ({count} totalt), inte det här ännu. Se alla områden som täcks.",
 		"regionalGapHub": "Se områdena som täcks",
+		"nearGapBody": "De öppna förteckningar som katalogen bygger på täcker än så länge bara de här områdena: {areas}. Här är de närmaste vårdställen de tar upp.",
+		"nearGapBodyListing": "{listing}: De öppna förteckningar som katalogen bygger på täcker än så länge bara de här områdena: {areas}. Här är de närmaste de tar upp.",
 		"noneHereTitle": "{listing}: inga i {where}",
 		"noneHereAround": "I närheten: {area}",
 		"departmentPlace": "Län",
@@ -231,8 +233,11 @@
 		"countMore": "{count, plural, one {Fler än # träff} other {Fler än # träffar}}",
 		"countMoreWhere": "{count, plural, one {Fler än # träff i {where}} other {Fler än # träffar i {where}}}",
 		"countMoreNear": "{count, plural, one {Fler än # träff nära dig} other {Fler än # träffar nära dig}}",
+		"countNearPostcode": "{count, plural, one {# träff nära {where}} other {# träffar nära {where}}}",
+		"countMoreNearPostcode": "{count, plural, one {Fler än # träff nära {where}} other {Fler än # träffar nära {where}}}",
 		"orderName": "Träffarna är ordnade efter hur väl namnet matchar, sedan i bokstavsordning. Ingen betalar för att hamna högre upp.",
 		"orderNear": "Träffarna är ordnade efter avstånd från dig. Ingen betalar för att hamna högre upp.",
+		"orderNearPostcode": "Träffarna är ordnade efter avstånd från {where}. Ingen betalar för att hamna högre upp.",
 		"bookingNotOpen": "Apercura har ingen onlinebokning i Sverige: kontakta verksamheten.",
 		"action": {
 			"call": "Ring {phone}",
@@ -1537,6 +1542,10 @@
 					"publisher": "OpenStreetMaps bidragsgivare, kartbilder från OpenFreeMap",
 					"use": "Kartor på sidorna",
 					"frequency": "Löpande"
+				},
+				"postcodes": {
+					"use": "Punkten för varje postnummer, utifrån vilken sökningen listar vårdställena närmast ett inskrivet postnummer",
+					"frequency": "Löpande, av GeoNames bidragsgivare; läses på nytt när postnumren importeras"
 				}
 			},
 			"ccBy": "CC BY 4.0",

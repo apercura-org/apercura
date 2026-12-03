@@ -13,6 +13,7 @@ import {
 	mapRow,
 	noTrackingSection,
 	PRIVACY_FACTS,
+	postcodesRow,
 	recipientFacts,
 	registryRow,
 	serviceFacts,
@@ -217,6 +218,7 @@ export const swedenLegal: MarketLegal = {
 							lang: "sv",
 						})),
 						mapRow(ctx),
+						postcodesRow(ctx),
 					]),
 				),
 				dataSection("licence", "licence", {

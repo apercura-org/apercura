@@ -24,6 +24,7 @@
 		"etl:at": "bun packages/etl/src/cli.ts etl:at",
 		"etl:places": "bun packages/etl/src/cli.ts etl:places",
 		"etl:place-names": "bun packages/etl/src/cli.ts etl:place-names",
+		"etl:postcodes": "bun packages/etl/src/cli.ts etl:postcodes",
 		"etl:gb": "bun packages/etl/src/cli.ts etl:gb",
 		"etl:cz": "bun packages/etl/src/cli.ts etl:cz",
 		"etl:es": "bun packages/etl/src/cli.ts etl:es",

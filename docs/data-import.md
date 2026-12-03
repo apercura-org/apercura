@@ -955,8 +955,67 @@ another market because of a postcode (#219).
 | MT                     | `MRS 2202`                                                |
 | IS                     | three figures (`101`, `600`), also written `IS-600`       |
 
-The places of a postcode are, in this order (`placesByPostcode`,
-`apps/web/src/server/queries/search.ts`):
+**A postcode is a point (#366).** A postcode typed in "Où ?" (alone, or
+followed by its town as the suggestions write it, `20144 Hamburg`,
+`searchPostcodeOf`) lists the places of care **nearest its point, nearest
+first**, of the kind "Qui ?" asks, or by name, or all of them
+(`postcodePoint`, `apps/web/src/server/queries/postcodes.ts`; the list is
+`searchPractitioners` near a point, as "near me"). The heading names the
+postcode and the place it is in, in the page's language ("Near 20144
+Hamburg"); a postcode several places share (Slovenia's 1000, Croatia's 10000)
+never asks which place. The search never redirects a postcode to a place's
+listing page.
+
+The points are in `directory.postcodes` (migration 0055), one row per code in
+the market's written form, written by `etl:postcodes`:
+
+| Markets             | Source (`source`)                                                                       | Codes                                                                                    |
+| ------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| every market        | GeoNames' postal codes (`https://download.geonames.org/export/zip/<CC>.zip`, CC BY 4.0) | every code (the mean of its localities' points), CEDEX codes left out in France          |
+| IE, MT, NL          | the same                                                                                | the routing keys (`D02`), the letters (`VLT`), the four figures (`1012`) only            |
+| GB (`gb-codepoint`) | Code-Point Open (OGL), the archive `etl:gb` reads                                       | each postcode sector (`SW1A 1`) and outward code (`SW1A`): the mean of its units' points |
+| GB, NI              | GeoNames                                                                                | Northern Ireland's outward codes (`BT1`), which Code-Point Open leaves out               |
+
+A postcode's point is looked up under the postcode itself, then the areas
+holding it (`postcodePointCodes`: `SW1A 1AA` → `SW1A 1` → `SW1A`, `D02 X285` →
+`D02`, `VLT 1000` → `VLT`, `1012 AB` → `1012`). A code no list carries
+(`00-001`, a post office box's) and the start of one typed alone (`20`, once no
+place answers it) stand for the centre of the codes sharing their longest start
+(`postcodePrefixes`, down to two figures), when those lie within 25 km of it:
+Hamburg's `20…`, never Saxony's `01…`.
+
+Each code is placed in a place of its market (`place_id`), which names it and
+tells the area gaps (#347): the place whose own postcode list has it (an
+arrondissement before its city, the nearest of several), else the place most of
+its places of care are in (by the code's area in GB, IE, MT, NL), else the place
+whose boundary holds its point (`place_lookup`), else the nearest place's centre
+within 30 km, else none (the source's town names it). A postcode in an area its
+market's sources leave out (Slovakia's six regions without a register, a kind
+listed in some Länder only, the north of Cyprus) says so first, then lists the
+nearest places of care there are (`nearGapOf`, `apps/web/src/server/near-gap.ts`).
+
+```sh
+bun run db:migrate                                # 0055: the table, its indexes and grants
+bun run etl:postcodes --dry-run                   # every market: counts, then roll back
+bun run etl:postcodes                             # every market, after their places (36 s, 0.4 GB)
+bun run etl:postcodes --country de,pl             # some markets
+```
+
+Production loads it with the release task `366-postcodes` (123,273 codes in 25
+markets, measured on 3 December 2026). Each market is written in its own
+transaction and its own `etl_runs` row (`<cc>-postcodes`): its rows are
+replaced whole, and an empty download keeps them. `--source-dir` reads `<CC>.txt`
+(or `.zip`) and `GB-codepoint.csv` (or `codepo_gb.zip`), as the fixtures do
+(`packages/etl/fixtures/postcodes`, synthetic rows beside the fixtures' places).
+`ETL_GEONAMES_POSTCODES_URL` overrides GeoNames' address,
+`ETL_GB_POSTCODES_URL` Code-Point Open's. GeoNames is credited "GeoNames,
+geonames.org (CC BY 4.0)" with a link on every market's data page
+(`postcodesRow`). Run it again after a market's places change (a new market, a
+reform of its municipalities), or yearly: postcodes seldom move.
+
+Without a point (before the first load, or a code none of the sources has), a
+postcode is read as before (`placesByPostcode`,
+`apps/web/src/server/queries/search.ts`), its places being, in this order:
 
 1. the places whose own postcode list has it (`places.postcodes`, from the
    places import): France (API Géo, Licence Ouverte), Switzerland (swisstopo's
@@ -964,41 +1023,20 @@ The places of a postcode are, in this order (`placesByPostcode`,
    Germany, the postcode of each Gemeinde's seat only (GV-ISys);
 2. else the places its places of care are in, by the postcode their address
    gives (`sites.postcode`, which every import stores in the market's written
-   form, from the market's own registry and under its licence, listed in its
-   section below). This is what answers a postcode in the markets whose places
-   carry no list: AT, CZ, DE (every code but the seat's), EE, ES, FI, GB, IE,
-   IT, LV, MT, NO, PL and SE. A place holding less than a tenth of the code's
-   places of care is left out (a misplaced address does not make the search
-   ask which place);
+   form). A place holding less than a tenth of the code's places of care is
+   left out;
 3. else, for a whole UK postcode, Eircode or Maltese postcode, the places of
    its area (outward code, routing key, letters), found the same two ways.
 
-Both steps are index lookups (`places_postcodes_idx`,
-`sites_postcode_place_idx`, migration 0037). Nothing has to be imported again:
-the postcodes of the places of care are already in the database, and
-`bun run db:migrate` (0037) creates the two indexes (a few seconds of write
-lock on `places` and `sites`).
+When several places share it, the search takes the first (the largest) rather
+than asking which.
 
-What this leaves out:
-
-- a postcode no place of care has (a rural code without a GP, a pharmacy or a
-  practice) is an unknown place in the markets of step 2: the search says so
-  and suggests names;
-- **Lithuania**: the VASPVT register's addresses seldom write a postcode (the
-  import keeps one when they do, `LT-44001`), so most Lithuanian postcodes
-  find no place yet.
-
-A full postcode list per place for the markets of step 2 would come from the
-GeoNames postal code dumps (`https://download.geonames.org/export/zip/<CC>.zip`,
-one per country; all 19 markets are published, refreshed daily), under
-**CC BY 4.0**: the import may use them if the data page of each market credits
-GeoNames with a link. Limits checked in their readme (November 2026): the UK
-file has the outward codes only (the full one, `GB_full.csv.zip`, is Royal Mail
-data), Ireland's and Malta's the first letters only (routing keys), and most
-countries' points are estimated by matching place names, so a code would be
-given to a place by its name within its region, not by its point alone. Not
-imported yet: it needs a `place_postcodes` table the places imports do not
-overwrite, and a source line on fourteen markets' data pages in every catalog.
+What this leaves out: GeoNames' points of most countries are estimated by
+matching place names (its `accuracy` column), so a rural code's point is its
+main locality's rather than its area's centre; Ireland's Eircodes and Malta's
+postcodes are searched from their routing key's or letters' point only (the
+full lists are not open data); the Netherlands' full postcodes (`NL_full`) are
+not read: their four figures' point is near enough.
 
 ## Cities that are a region, and the places' other names (every market)
 

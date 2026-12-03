@@ -253,6 +253,8 @@
 		"regionalGapBody": "{listing}: Opnu listarnir sem yfirlitið byggir á ná enn sem komið er aðeins yfir þessi svæði: {areas}. Leitaðu á stað þar, eða sjáðu öll svæðin sem eru komin.",
 		"regionalGapBodyMany": "{listing}: Opnu listarnir sem yfirlitið byggir á ná enn sem komið er aðeins yfir hluta svæðanna ({count} alls), ekki þetta enn. Sjáðu öll svæðin sem eru komin.",
 		"regionalGapHub": "Sjá svæðin sem eru komin",
+		"nearGapBody": "Opnu listarnir sem yfirlitið byggir á ná enn sem komið er aðeins yfir þessi svæði: {areas}. Hér eru næstu heilbrigðisstaðir sem þeir ná yfir.",
+		"nearGapBodyListing": "{listing}: Opnu listarnir sem yfirlitið byggir á ná enn sem komið er aðeins yfir þessi svæði: {areas}. Hér eru þeir næstu sem þeir ná yfir.",
 		"noneHereTitle": "{listing} – {where}: engin skráning",
 		"noneHereAround": "Í nágrenninu: {area}",
 		"departmentPlace": "Landshluti",
@@ -267,8 +269,11 @@
 		"countMore": "{count, plural, one {Fleiri en # niðurstaða} other {Fleiri en # niðurstöður}}",
 		"countMoreWhere": "{count, plural, one {{where}: fleiri en # niðurstaða} other {{where}: fleiri en # niðurstöður}}",
 		"countMoreNear": "{count, plural, one {Fleiri en # niðurstaða nálægt þér} other {Fleiri en # niðurstöður nálægt þér}}",
+		"countNearPostcode": "{count, plural, one {{where}: # niðurstaða í grenndinni} other {{where}: # niðurstöður í grenndinni}}",
+		"countMoreNearPostcode": "{count, plural, one {{where}: fleiri en # niðurstaða í grenndinni} other {{where}: fleiri en # niðurstöður í grenndinni}}",
 		"orderName": "Niðurstöðunum er raðað eftir því hve vel nafnið passar, og síðan í stafrófsröð. Enginn greiðir fyrir að komast ofar.",
 		"orderNear": "Niðurstöðunum er raðað eftir fjarlægð frá þér. Enginn greiðir fyrir að komast ofar.",
+		"orderNearPostcode": "Niðurstöðunum er raðað eftir fjarlægð frá {where}. Enginn greiðir fyrir að komast ofar.",
 		"bookingNotOpen": "Apercura býður ekki upp á bókun á netinu á Íslandi: {phone, select, yes {hringdu í starfsstöðina, eða komdu við.} other {hafðu beint samband við starfsstöðina.}}",
 		"action": {
 			"call": "Hringja í {phone}",
@@ -2171,6 +2176,10 @@
 					"publisher": "Þátttakendur OpenStreetMap, kortatíglar frá OpenFreeMap",
 					"use": "Kort á síðunum",
 					"frequency": "Jafnóðum"
+				},
+				"postcodes": {
+					"use": "Hnit hvers póstnúmers, en út frá þeim sýnir leitin þá heilbrigðisstaði sem eru næst póstnúmerinu sem slegið er inn",
+					"frequency": "Jafnóðum, af þátttakendum GeoNames; lesið aftur þegar póstnúmerin eru flutt inn"
 				}
 			},
 			"permission": "Heimild stofnunarinnar, með vísun í heimildir",
