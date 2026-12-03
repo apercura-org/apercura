@@ -57,6 +57,27 @@ describe("Italian names", () => {
 		expect(titleCaseIt("  ")).toBe("");
 	});
 
+	it("write a capitalised preposition or conjunction inside a name in lower case (#356)", () => {
+		expect(titleCaseIt("Farmacia Delle Pelagie")).toBe("Farmacia delle Pelagie");
+		expect(titleCaseIt("Farmacia Al Duomo")).toBe("Farmacia al Duomo");
+		expect(titleCaseIt("Casa di Cura Privata Villa Dei Pini")).toBe(
+			"Casa di Cura Privata Villa dei Pini",
+		);
+		expect(titleCaseIt("Dispensario Farmaceutico In Corniglia")).toBe(
+			"Dispensario Farmaceutico in Corniglia",
+		);
+		expect(titleCaseIt("Farmacia Alessandrì Nicola Ed Esposito Chiara")).toBe(
+			"Farmacia Alessandrì Nicola ed Esposito Chiara",
+		);
+		// A surname's particle stays, and so does a name's first word.
+		expect(titleCaseIt("Farmacia Di Stefano")).toBe("Farmacia Di Stefano");
+		expect(titleCaseIt("Farmacia De Luca")).toBe("Farmacia De Luca");
+		expect(titleCaseIt("Via C. A. Dalla Chiesa, 10")).toBe("Via C. A. Dalla Chiesa, 10");
+		expect(titleCaseIt("Via Del Mercato 4")).toBe("Via del Mercato 4");
+		expect(titleCaseIt("Al Duomo")).toBe("Al Duomo");
+		expect(pharmacyNameIt("Farmacia Delle Pelagie").name).toBe("Farmacia delle Pelagie");
+	});
+
 	it("leave out a pharmacy's owners: titles, company forms and what follows them", () => {
 		const cases: [string, string][] = [
 			["FARMACIA ESEMPIO S.N.C. DEI DOTT.RI FITTIZIO MARIO E PROVA ANNA", "Farmacia Esempio"],

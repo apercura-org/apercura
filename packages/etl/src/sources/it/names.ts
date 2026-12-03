@@ -151,6 +151,13 @@ function restoreAccents(value: string): string {
 	);
 }
 
+/**
+ * A preposition with its article, or a conjunction, written with a capital inside a name
+ * ("Delle", "Al", "In", "Ed"), which Italian writes in lower case there.
+ */
+const CAPITALISED_PARTICLE =
+	/^(?:Del|Dello|Della|Dei|Degli|Delle|Al|Allo|Alla|Ai|Agli|Alle|Nel|Nello|Nella|Nei|Negli|Nelle|Sul|Sullo|Sulla|Sui|Sugli|Sulle|In|E|Ed)$/u;
+
 /** A word in title case; letters after an apostrophe or a dot are words of their own. */
 function casedWord(word: string, first: boolean): string {
 	const lower = word.toLowerCase();
@@ -184,11 +191,19 @@ export function titleCaseIt(raw: string): string {
 	const hasUpper = /\p{Lu}/u.test(value);
 	const hasLower = /\p{Ll}/u.test(value);
 	if (hasUpper && hasLower) {
-		// Mixed case: the words written in capitals are cased ("Parafarmacia IL SORRISO").
+		// Mixed case: the words written in capitals are cased ("Parafarmacia IL SORRISO"), and a
+		// preposition with its article or a conjunction a name capitalises with its other words
+		// is in lower case, as in a name written in capitals ("Farmacia Delle Pelagie" → "Farmacia
+		// delle Pelagie", #356). "Di", "De", "Da" and "Dal…" stay: they begin surnames ("Di
+		// Stefano", "Via C. A. Dalla Chiesa").
 		const mixed = value
 			.split(" ")
 			.map((word, index) =>
-				/\p{Ll}/u.test(word) || !/[AEIOUÀÈÉÌÒÙ]/u.test(word) ? word : casedWord(word, index === 0),
+				index > 0 && CAPITALISED_PARTICLE.test(word)
+					? word.toLowerCase()
+					: /\p{Ll}/u.test(word) || !/[AEIOUÀÈÉÌÒÙ]/u.test(word)
+						? word
+						: casedWord(word, index === 0),
 			)
 			.join(" ");
 		return mixed.charAt(0).toUpperCase() + mixed.slice(1);

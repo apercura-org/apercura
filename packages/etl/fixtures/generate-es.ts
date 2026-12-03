@@ -288,7 +288,8 @@ export function esCases(): EsCase[] {
 		name: "HOSPITAL GENERAL EJEMPLO",
 		wayType: "AVDA",
 		street: "DE LA PRUEBA",
-		number: "S/N",
+		// No number, and a second field left at zero (`S/N 0`, #356): `s/n`.
+		number: "S/N 0",
 		phone: "910000004, 910000040",
 		dependency: "Publicos",
 		units: units(

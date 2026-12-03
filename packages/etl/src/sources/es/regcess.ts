@@ -24,7 +24,7 @@ import {
 } from "@apercura/core/taxonomy";
 import { xlsxRows } from "../../lib/xlsx";
 import { esHouseNumber } from "./cartociudad";
-import { esNumberedPharmacyName, esStreet, titleCaseEs } from "./names";
+import { esNumberedPharmacyName, esStreet, titleCaseEs, withTownSpelling } from "./names";
 import { esRegionalKey } from "./points";
 import { type EsSourceId, emptyResult, type ParseResult, quarantine, skip } from "./types";
 
@@ -147,7 +147,8 @@ export async function parseRegcess(source: EsSourceId, data: Buffer): Promise<Pa
 						city,
 					)
 				: null;
-		const name = addressName ?? titleCaseEs(get("Nombre Centro"));
+		// The municipality's accents where the name drops them (`Cangas de Onis` in Cangas de Onís).
+		const name = addressName ?? withTownSpelling(titleCaseEs(get("Nombre Centro")), city);
 		if (!name) {
 			quarantine(result, lineNo, "no name", id);
 			continue;
