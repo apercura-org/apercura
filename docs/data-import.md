@@ -1547,8 +1547,13 @@ It is placed (`stageGb` in `src/merge-gb.ts`):
    postcode's, else the Northern Irish district the dental list names, else the
    district the dental list's surgeries of the same postcode district all name
    (`BT20` → Ards and North Down);
-2. in the town of that authority named like the address's post town, else like
-   one of its locality lines; without an authority (Northern Ireland, a postcode
+2. in the town or village of that authority its address's last line before the
+   post town names, when it is not the post town and lies within 3 km of the
+   postcode (`3 High Street, Cuckfield, Haywards Heath` is in Cuckfield, #358:
+   `placed_by = 'locality'`; the page then prints that town after the street,
+   as it prints any town it places a site in); else in the town of that
+   authority named like the address's post town, else like one of its locality
+   lines; without an authority (Northern Ireland, a postcode
    too new for Code-Point Open), the only town of the nation with that name; a
    village is tried before its post town (`Brookeborough, Enniskillen`);
    in Northern Ireland, whose GP list often gives no town (`Erne Health Centre,
@@ -4216,7 +4221,11 @@ becomes "X Health Centre" (171); 47 health-centre names the layer double-encoded
   Boundaries – 2019 – Generalised 20m, CC BY 4.0; code `CO_ID`, name "County
   Cork", slug `cork`);
 - the CSO's Census 2022 Built Up Areas as communes (867 towns, CC BY 4.0, code
-  `BUA_CODE`, population; "Dublin city and suburbs" is named Dublin), each
+  `BUA_CODE`, population; "Dublin city and suburbs" is named Dublin; a town the
+  census names in Irish takes the English name of the gazetteer's point of
+  that Irish name inside it, as the pages are in English: `Béal An Mhuirthead`
+  is Belmullet, `An Clochán Liath` Dunglow, its Irish name another name of the
+  town, #358), each
   town's point computed in PostGIS (`ST_PointOnSurface`: a centroid falls outside
   about a hundred concave or coastal towns) and its county by the largest
   overlap;

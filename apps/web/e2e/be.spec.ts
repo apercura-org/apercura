@@ -307,7 +307,9 @@ test("each language names the provinces, Brussels and its municipalities in its 
 		],
 		["/be-fr/maisons-de-repos/anvers", "Maisons de repos dans la province d’Anvers"],
 		[LIEGE_CARE_HOMES, "Maisons de repos à Liège"],
-		[LIEGE_CARE_HOMES_NL, "Woonzorgcentra in Liège"],
+		// A municipality by Statbel's name in the language (#358).
+		[LIEGE_CARE_HOMES_NL, "Woonzorgcentra in Luik"],
+		["/be-fr/maisons-de-repos/flandre-orientale/gent", "Maisons de repos à Gand"],
 		[
 			"/be-fr/maisons-de-repos/bruxelles-capitale",
 			"Maisons de repos dans la Région de Bruxelles-Capitale",
@@ -332,7 +334,7 @@ test("each language names the provinces, Brussels and its municipalities in its 
 			.getByRole("navigation", { name: "Vous êtes ici" })
 			.getByRole("link", { name: "Flandre orientale" }),
 	).toBeVisible();
-	await expect(page).toHaveTitle(/Maisons de repos à Gent/);
+	await expect(page).toHaveTitle(/Maisons de repos à Gand/);
 	await page.goto(LIEGE_CARE_HOMES_NL);
 	await expect(
 		page.locator("main").getByRole("link", { name: "Luik", exact: true }).first(),

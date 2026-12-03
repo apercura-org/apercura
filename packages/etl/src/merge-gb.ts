@@ -287,7 +287,9 @@ const NEAREST_TOWN_METRES = 3_000;
  * WGS 84) and places them:
  * 1. the local authority: the list's own (Scottish council areas), else the postcode's, else
  *    the Northern Irish district the list names;
- * 2. the town of the authority with the address's post town name, else with one of its
+ * 2. the town of the authority its address's last line before the post town names, within 3 km
+ *    of the postcode (a village its post town serves: Cuckfield, not Haywards Heath, #358); else
+ *    the town of the authority with the address's post town name, else with one of its
  *    locality lines (Northern Ireland: any town of Northern Ireland with that name, which also
  *    gives the authority); in Northern Ireland, else the town in which every other site of the
  *    same postcode sector (`BT74 6`), else district (`BT74`), is placed by its address;
@@ -398,6 +400,28 @@ export async function stageGb(
 		WHERE n.name IS NOT NULL AND n.name <> ''
 	`;
 	await tx`ANALYZE gb_site_names`;
+	// A village or town its address names before the post town, in the authority and close to the
+	// postcode, is where the site is ("3 High Street, Cuckfield, Haywards Heath": Cuckfield, not its
+	// post town, #358): the address's last line before the post town, when it is not the post town
+	// and only one town of the authority has its name.
+	await tx`
+		UPDATE gb_sites s SET place_id = x.place_id, placed_by = 'locality'
+		FROM (
+			SELECT s.source, s.source_key, min(p.id) AS place_id
+			FROM gb_sites s
+			JOIN directory.places p ON p.country = 'GB' AND p.kind = 'commune' AND p.removed_at IS NULL
+				AND p.department_code = s.lad_code
+				AND directory.match_key(p.name) = directory.match_key(
+					regexp_replace(s.address_line, '^.*,\\s*', ''))
+			WHERE s.lad_code IS NOT NULL AND s.location IS NOT NULL AND s.address_line LIKE '%,%'
+				AND directory.match_key(regexp_replace(s.address_line, '^.*,\\s*', ''))
+					IS DISTINCT FROM directory.match_key(s.city)
+			GROUP BY s.source, s.source_key
+			HAVING count(*) = 1
+				AND bool_and(p.centroid IS NOT NULL AND ST_DWithin(p.centroid, s.location, ${NEAREST_TOWN_METRES}))
+		) x
+		WHERE x.source = s.source AND x.source_key = s.source_key
+	`;
 	await tx`
 		UPDATE gb_sites s SET place_id = x.place_id, placed_by = coalesce(s.placed_by, 'town')
 		FROM (
@@ -406,7 +430,7 @@ export async function stageGb(
 			JOIN gb_sites s ON s.source = n.source AND s.source_key = n.source_key
 			JOIN directory.places p ON p.country = 'GB' AND p.kind = 'commune' AND p.removed_at IS NULL
 				AND p.department_code = s.lad_code AND directory.match_key(p.name) = n.key
-			WHERE s.lad_code IS NOT NULL
+			WHERE s.lad_code IS NOT NULL AND s.place_id IS NULL
 			GROUP BY n.source, n.source_key, n.ord
 			HAVING count(*) = 1
 			ORDER BY n.source, n.source_key, n.ord
@@ -503,6 +527,7 @@ export async function stageGb(
 			placed: number;
 			britishSites: number;
 			inTown: number;
+			byLocality: number;
 		}[]
 	>`
 		SELECT (SELECT count(*) FROM gb_people)::integer AS people,
@@ -512,7 +537,8 @@ export async function stageGb(
 			count(*) FILTER (WHERE postcode NOT LIKE 'BT%')::integer AS "britishSites",
 			count(*) FILTER (WHERE place_id IN (
 				SELECT id FROM directory.places WHERE country = 'GB' AND kind = 'commune'
-			))::integer AS "inTown"
+			))::integer AS "inTown",
+			count(*) FILTER (WHERE placed_by = 'locality')::integer AS "byLocality"
 		FROM gb_sites
 	`;
 	return {
@@ -522,6 +548,7 @@ export async function stageGb(
 		placed: counts?.placed ?? 0,
 		britishSites: counts?.britishSites ?? 0,
 		inTown: counts?.inTown ?? 0,
+		byLocality: counts?.byLocality ?? 0,
 		suppressed: suppressed.count,
 	};
 }

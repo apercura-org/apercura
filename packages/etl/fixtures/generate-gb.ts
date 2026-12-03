@@ -296,7 +296,8 @@ export const GB_BRANCH_CASES: OdsCase[] = [
 
 /**
  * Dental practices: one in Stockton, one named after a person, one alone at its postcode in Yarm
- * (the CQC's dentist there gives it its phone), one in a prison (left out).
+ * (the CQC's dentist there gives it its phone; its address names Yarm before its post town), one
+ * in a prison (left out).
  */
 export const GB_DENTAL_CASES: OdsCase[] = [
 	{
@@ -313,11 +314,12 @@ export const GB_DENTAL_CASES: OdsCase[] = [
 		town: "STOCKTON-ON-TEES",
 		postcode: "TS18 1ZB",
 	},
+	// Its address names Yarm before the post town: placed in Yarm, not Stockton (#358).
 	{
 		code: "V99004",
 		name: "YARM EXAMPLE DENTAL",
-		lines: ["25 SAMPLE HIGH STREET"],
-		town: "YARM",
+		lines: ["25 SAMPLE HIGH STREET", "YARM"],
+		town: "STOCKTON-ON-TEES",
 		postcode: "TS15 9ZZ",
 	},
 	{
