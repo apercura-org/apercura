@@ -958,6 +958,67 @@ export async function departmentLandingTarget(
 	return row ? { listingSlug, deptSlug: place.departmentSlug } : null;
 }
 
+/** A place listing a kind near a place that lists none: its listing page and how many it lists. */
+export type NearbyListing = {
+	id: number;
+	name: string;
+	slug: string;
+	departmentSlug: string;
+	practitionerCount: number;
+};
+
+/**
+ * What a search for a kind of care in a place that lists none of it offers instead (#347): the
+ * listing page of the place's department, with its count, and up to `limit` places of that
+ * department that list the kind, nearest first (by their centres; the largest first where a
+ * place has none). Null when the department lists none of it either (`departmentLandingTarget`).
+ * The places are the department's communes and arrondissements, each probed by its listing key.
+ */
+export async function listingAround(
+	listingSlug: string,
+	place: PlaceSuggestion,
+	country = "FR",
+	limit = 5,
+): Promise<{
+	department: { name: string; slug: string; code: string; practitionerCount: number };
+	nearest: NearbyListing[];
+} | null> {
+	if (!place.departmentSlug || !place.departmentCode || place.kind === "department") return null;
+	if (place.kind === "commune" && isDepartmentCity(country, place.code)) return null;
+	const sql = getSql();
+	const [department] = await sql<
+		{ name: string; slug: string; code: string; practitionerCount: number }[]
+	>`
+		SELECT d.name, d.slug, d.code, lp.practitioner_count AS "practitionerCount"
+		FROM directory.places d
+		JOIN directory.landing_pages lp ON lp.key = ${`${listingSlug}:`} || d.id::text
+		WHERE d.country = ${country} AND d.kind = 'department' AND d.code = ${place.departmentCode}
+			AND d.removed_at IS NULL AND lp.practitioner_count > 0
+		LIMIT 1
+	`;
+	if (!department) return null;
+	const nearest = await sql<NearbyListing[]>`
+		SELECT p.id, p.name, p.slug, ${department.slug}::text AS "departmentSlug",
+			lp.practitioner_count AS "practitionerCount"
+		FROM directory.places here
+		JOIN directory.places p ON p.country = here.country AND p.department_code = here.department_code
+			AND p.kind IN ('commune', 'arrondissement') AND p.removed_at IS NULL AND p.id <> here.id
+		JOIN directory.landing_pages lp ON lp.key = ${`${listingSlug}:`} || p.id::text
+			AND lp.practitioner_count > 0
+		WHERE here.id = ${place.id}
+		ORDER BY ST_Distance(p.centroid, here.centroid) NULLS LAST, lp.practitioner_count DESC, p.id
+		LIMIT ${limit}
+	`;
+	return {
+		department: { ...department, practitionerCount: Number(department.practitionerCount) },
+		nearest: nearest.map((row) => ({
+			...row,
+			id: Number(row.id),
+			practitionerCount: Number(row.practitionerCount),
+		})),
+	};
+}
+
 /** True when the market-wide hub of a listing slug exists. */
 export async function listingHubExists(listingSlug: string, country = "FR"): Promise<boolean> {
 	const [row] = await getSql()<{ key: string }[]>`

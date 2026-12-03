@@ -253,6 +253,8 @@
 		"regionalGapBody": "{listing}: De åbne lister, oversigten bygger på, dækker indtil videre kun disse områder: {areas}. Søg et sted der, eller se alle de områder, der er dækket.",
 		"regionalGapBodyMany": "{listing}: De åbne lister, oversigten bygger på, dækker indtil videre kun en del af områderne ({count} i alt), ikke dette endnu. Se alle de områder, der er dækket.",
 		"regionalGapHub": "Se de områder, der er dækket",
+		"noneHereTitle": "{listing}: ingen i {where}",
+		"noneHereAround": "I nærheden: {area}",
 		"departmentPlace": "Region",
 		"regionPlace": "Region",
 		"resultsHeading": "Resultater",

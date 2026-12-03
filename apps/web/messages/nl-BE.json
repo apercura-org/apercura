@@ -689,5 +689,9 @@
 			"formTitle": "Vragen om een pagina te verwijderen",
 			"formBody": "Geef het adres van de pagina en een e-mailadres waarop we u kunnen antwoorden."
 		}
+	},
+	"AreaGap": {
+		"beBrussels": "In Brussel vermelden de lijsten waarop deze gids steunt alleen de zorgvoorzieningen die de Vlaamse Gemeenschap erkent, en de wijkgezondheidscentra: die van de Gemeenschappelijke Gemeenschapscommissie (Iriscare) of de Franse Gemeenschapscommissie staan er nog niet in.",
+		"beGermanCommunity": "De woonzorgcentra van de Duitstalige Gemeenschap (Eupen, Sankt Vith en omgeving) staan er nog niet in: de Waalse lijst laat ze weg."
 	}
 }

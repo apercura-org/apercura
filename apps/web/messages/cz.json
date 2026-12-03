@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: otevřené seznamy, ze kterých adresář vzniká, zatím pokrývají jen tyto oblasti: {areas}. Hledejte místo v některé z nich, nebo si prohlédněte všechny pokryté oblasti.",
 		"regionalGapBodyMany": "{listing}: otevřené seznamy, ze kterých adresář vzniká, zatím pokrývají jen část oblastí (celkem {count}), tuto ještě ne. Prohlédněte si všechny pokryté oblasti.",
 		"regionalGapHub": "Zobrazit pokryté oblasti",
+		"noneHereTitle": "{listing} – {where}: žádné záznamy",
+		"noneHereAround": "Poblíž: {area}",
 		"departmentPlace": "Okres",
 		"regionPlace": "Kraj",
 		"resultsHeading": "Výsledky",

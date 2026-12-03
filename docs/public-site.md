@@ -356,7 +356,14 @@ decision, `instant = false`), with the pure rules of `@apercura/core`
   past the end; 308 for old place slugs, merged communes, the Paris city
   (its department page) and page `1`;
 - search: a query naming a page (an RPPS, a specialty in one place, a
-  specialty alone) answers 307 from the proxy, before the page streams;
+  specialty alone) answers 307 from the proxy, before the page streams. A
+  place that lists none of the specialty is never widened to its department's
+  page without a word (#347): the search says it lists none there, with the
+  nearest places of its department that do and the department's page; a place
+  of an area its market's sources leave out (the north of Cyprus, Åland,
+  Brussels' places of care other than the Flemish Community's, the
+  German-speaking Community's care homes: `AREA_GAPS`) says so, and so do
+  the listing pages of those areas;
 - former scheme, in the proxy (`marketPath`): on the canonical host an
   unprefixed French path answers 301 (308 for other methods than GET and HEAD)
   to its `/fr` path, a former locale prefix 307 to `/fr-{locale}` (temporary:

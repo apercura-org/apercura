@@ -217,6 +217,8 @@
 		"regionalGapBody": "{listing}: otwarte rejestry, z których powstaje katalog, obejmują na razie tylko te obszary: {areas}. Wyszukaj miejsce w jednym z nich albo zobacz wszystkie objęte obszary.",
 		"regionalGapBodyMany": "{listing}: otwarte rejestry, z których powstaje katalog, obejmują na razie tylko część obszarów (łącznie {count}), tego jeszcze nie. Zobacz wszystkie objęte obszary.",
 		"regionalGapHub": "Zobacz objęte obszary",
+		"noneHereTitle": "{listing} – {where}: brak wpisów",
+		"noneHereAround": "W pobliżu: {area}",
 		"departmentPlace": "Powiat",
 		"regionPlace": "Województwo",
 		"resultsHeading": "Wyniki",

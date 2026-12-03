@@ -191,6 +191,11 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"Establishment.sourceFinessAmeli": ["FR"],
 	// A place with its preposition, where a province shares its chief town's name (`placeInText`).
 	"Listing.placeIn": ["BE"],
+	// The areas a market's sources leave out, said by its search and listings (`AREA_GAPS`, #347).
+	"AreaGap.cyNorth": ["CY"],
+	"AreaGap.aland": ["FI"],
+	"AreaGap.beBrussels": ["BE"],
+	"AreaGap.beGermanCommunity": ["BE"],
 	// A registry's name or publisher in a page's language, on the data and privacy pages of the
 	// markets that print it (`inPageLanguage`, `components/legal-page.tsx`).
 	"Institutional.registries.cz-nrpzs": ["CZ"],

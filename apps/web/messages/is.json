@@ -253,6 +253,8 @@
 		"regionalGapBody": "{listing}: Opnu listarnir sem yfirlitið byggir á ná enn sem komið er aðeins yfir þessi svæði: {areas}. Leitaðu á stað þar, eða sjáðu öll svæðin sem eru komin.",
 		"regionalGapBodyMany": "{listing}: Opnu listarnir sem yfirlitið byggir á ná enn sem komið er aðeins yfir hluta svæðanna ({count} alls), ekki þetta enn. Sjáðu öll svæðin sem eru komin.",
 		"regionalGapHub": "Sjá svæðin sem eru komin",
+		"noneHereTitle": "{listing} – {where}: engin skráning",
+		"noneHereAround": "Í nágrenninu: {area}",
 		"departmentPlace": "Landshluti",
 		"regionPlace": "Landshluti",
 		"resultsHeading": "Niðurstöður",

@@ -225,26 +225,53 @@ test("a search for a Cypriot place and kind lands on its listing", async ({ requ
 	}
 });
 
-test("a search for a town with none of the kind lands on its district's listing (#197)", async ({
+test("a search for a town with none of the kind says so, and offers its district's (#197, #347)", async ({
+	page,
 	request,
 }) => {
-	for (const [from, to] of [
-		// Nicosia lists no hospital of its own; its district's is in Strovolos.
-		[
-			`/cy/anazitisi?quoi=${encodeURIComponent("νοσοκομείο")}&ou=${encodeURIComponent("Λευκωσία")}`,
-			"/cy/nosokomeia/eparchia-lefkosias",
-		],
-		["/fr/recherche?quoi=h%C3%B4pital&ou=Nicosie", "/cy/nosokomeia/eparchia-lefkosias"],
-	] as const) {
-		const response = await request.get(from, { maxRedirects: 0 });
-		expect(response.status(), from).toBe(307);
-		const location = new URL(response.headers().location ?? "", "http://localhost");
-		expect(decodeURIComponent(location.pathname + location.search), from).toBe(to);
-		expect((await request.get(to)).status(), to).toBe(200);
-	}
+	// Nicosia lists no hospital of its own; its district's is in Strovolos. The search says so,
+	// never landing on the district's listing without a word.
+	const nicosia = `/cy/anazitisi?quoi=${encodeURIComponent("νοσοκομείο")}&ou=${encodeURIComponent("Λευκωσία")}`;
+	expect((await request.get(nicosia, { maxRedirects: 0 })).status(), nicosia).toBe(200);
+	// From another market, the same answer on Cyprus's search.
+	const fromFrance = await request.get("/fr/recherche?quoi=h%C3%B4pital&ou=Nicosie", {
+		maxRedirects: 0,
+	});
+	expect(fromFrance.status()).toBe(307);
+	expect(new URL(fromFrance.headers().location ?? "", "http://localhost").pathname).toBe(
+		"/cy/anazitisi",
+	);
+	await page.goto(nicosia);
+	const main = page.getByRole("main");
+	await expect(main.getByRole("heading", { level: 2 }).first()).toContainText("Λευκωσία");
+	await expect(main.getByRole("link", { name: /Στρόβολος/ })).toHaveAttribute(
+		"href",
+		"/cy/nosokomeia/eparchia-lefkosias/strovolos",
+	);
+	await expect(main.locator('a[href="/cy/nosokomeia/eparchia-lefkosias"]')).toBeVisible();
+	expect(await axeViolations(page)).toEqual([]);
 	// Neither Larnaka nor its district lists a hospital: the search, as before.
 	const larnaka = `/cy/anazitisi?quoi=${encodeURIComponent("νοσοκομείο")}&ou=${encodeURIComponent("Λάρνακα")}`;
 	expect((await request.get(larnaka, { maxRedirects: 0 })).status(), larnaka).toBe(200);
+});
+
+test("a town of the areas the Republic does not control is said not to be covered (#347)", async ({
+	page,
+	request,
+}) => {
+	await page.goto(`/cy/anazitisi?quoi=${encodeURIComponent("φαρμακείο")}&ou=Kyrenia`);
+	const main = page.getByRole("main");
+	await expect(main.getByRole("heading", { name: "Kyrenia: δεν καλύπτεται ακόμη" })).toBeVisible();
+	await expect(main).toContainText("δεν ασκεί αποτελεσματικό έλεγχο");
+	await expect(main).not.toContainText("Δεν γνωρίζουμε");
+	// From another market, Cyprus's search says so.
+	const fromFrance = await request.get("/fr/recherche?quoi=pharmacie&ou=Girne", {
+		maxRedirects: 0,
+	});
+	expect(fromFrance.status()).toBe(307);
+	expect(new URL(fromFrance.headers().location ?? "", "http://localhost").pathname).toBe(
+		"/cy/anazitisi",
+	);
 });
 
 test("the sitemaps list Cyprus's pages under /sitemaps/cy", async ({ request }) => {

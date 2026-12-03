@@ -802,5 +802,9 @@
 			"formTitle": "Demander le retrait d’une page",
 			"formBody": "Indiquez l’adresse de la page et une adresse e-mail où nous pouvons vous répondre."
 		}
+	},
+	"AreaGap": {
+		"beBrussels": "À Bruxelles, les listes dont ce répertoire est tiré ne couvrent que les lieux de soins reconnus par la Communauté flamande, et les maisons médicales : ceux que reconnaît la Commission communautaire commune (Iriscare) ou la Commission communautaire française n’y figurent pas encore.",
+		"beGermanCommunity": "Les maisons de repos de la Communauté germanophone (Eupen, Saint-Vith et environs) n’y figurent pas encore : la liste wallonne les exclut."
 	}
 }
