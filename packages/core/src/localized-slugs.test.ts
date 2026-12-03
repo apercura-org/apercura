@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { BE_BRUSSELS_MUNICIPALITIES, BE_PROVINCE_NAMES, BE_PROVINCES } from "./country/be-places";
+import {
+	BE_BRUSSELS_MUNICIPALITIES,
+	BE_MUNICIPALITY_NAMES,
+	BE_PROVINCE_NAMES,
+	BE_PROVINCES,
+} from "./country/be-places";
 import { CH_CANTON_NAMES, CH_CANTONS } from "./country/ch-cantons";
 import {
 	chCantonSlug,
@@ -179,14 +184,33 @@ describe("place names by language (#280)", () => {
 		}
 	});
 
-	it("names Brussels' municipalities in the page's language, every other one as stored", () => {
+	it("names Brussels' municipalities in the page's language", () => {
 		expect(name("BE", "fr", "commune", "21009", "Ixelles / Elsene")).toBe("Ixelles");
 		expect(name("BE", "nl", "commune", "21009", "Ixelles / Elsene")).toBe("Elsene");
 		expect(name("BE", "nl", "commune", "21001", "Anderlecht")).toBe("Anderlecht");
-		// Liège the city keeps its one name: Luik is the Dutch name of its province here.
-		expect(name("BE", "nl", "commune", "62063", "Liège")).toBe("Liège");
-		expect(name("BE", "fr", "commune", "44021", "Gent")).toBe("Gent");
 		expect(Object.keys(BE_BRUSSELS_MUNICIPALITIES)).toHaveLength(19);
+	});
+
+	it("names the other municipalities by Statbel's name in the page's language (#358)", () => {
+		expect(name("BE", "fr", "commune", "44021", "Gent")).toBe("Gand");
+		expect(name("BE", "nl", "commune", "44021", "Gent")).toBe("Gent");
+		expect(name("BE", "fr", "commune", "11002", "Antwerpen")).toBe("Anvers");
+		expect(name("BE", "fr", "commune", "24062", "Leuven")).toBe("Louvain");
+		expect(name("BE", "nl", "commune", "62063", "Liège")).toBe("Luik");
+		expect(name("BE", "nl", "commune", "53053", "Mons")).toBe("Bergen");
+		expect(name("BE", "fr", "commune", "53053", "Mons")).toBe("Mons");
+		expect(name("BE", "fr", "commune", "63001", "Amel")).toBe("Amblève");
+		expect(name("BE", "nl", "commune", "63001", "Amel")).toBe("Amel");
+		// One name in both languages: as stored.
+		expect(name("BE", "fr", "commune", "44083", "Zelzate")).toBe("Zelzate");
+		// Belgium's communes only: neither another market's place with the code, nor a province.
+		expect(name("NL", "nl", "commune", "44021", "Gent")).toBe("Gent");
+		expect(name("BE", "fr", "department", "40000", "Oost-Vlaanderen")).toBe("Flandre orientale");
+		for (const [code, names] of Object.entries(BE_MUNICIPALITY_NAMES)) {
+			expect(code, code).toMatch(/^[1-9]\d{4}$/);
+			expect(code.startsWith("21"), code).toBe(false);
+			expect(names.nl, code).not.toBe(names.fr);
+		}
 	});
 
 	it("names Switzerland's cantons in the page's language, its districts and communes as stored", () => {

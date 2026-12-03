@@ -325,7 +325,35 @@ export type IeTownFacts = {
 	latitude: number;
 	/** The gazetteer's names whose point is inside the town (its other names). */
 	aliases: string[];
+	/** The town's English name, when the census names it in Irish (`englishTownName`). */
+	englishName?: string | null;
 };
+
+/**
+ * The English name of a town the census names in Irish (a Gaeltacht town: `Béal An Mhuirthead`,
+ * `An Clochán Liath`), from the gazetteer's point of that Irish name inside the town (`Belmullet`,
+ * `Dunglow`), or null: a town the census names in English, a gazetteer without such a point, or
+ * points that disagree. The pages are in English, so they print the English name; the Irish one
+ * stays another name of the town, which the search finds (#358).
+ */
+export function englishTownName(
+	censusName: string,
+	inside: readonly Pick<IePlacename, "english" | "irish">[],
+): string | null {
+	const own = townKey(townName(censusName));
+	if (!own) return null;
+	const english = new Set(
+		inside
+			.filter((name) => name.irish && name.english && townKey(name.irish) === own)
+			.map((name) => cleanText(name.english))
+			.filter((name) => townKey(name) !== own),
+	);
+	return english.size === 1 ? ([...english][0] ?? null) : null;
+}
+
+/** The name a town's page prints: its English name, else the census's (`townName`). */
+export const ieTownPlaceName = (censusName: string, fact: Pick<IeTownFacts, "englishName">) =>
+	fact.englishName ?? townName(censusName);
 
 /** Boundaries as a JSON array for `jsonb_to_recordset` (code and GeoJSON geometry). */
 const areasJson = (areas: readonly { code: string; geometry: unknown }[]) =>
@@ -381,13 +409,16 @@ export async function computeIeTowns(sql: Sql, sources: IePlaceSources): Promise
 			JOIN ie_town_areas t ON ST_Intersects(t.area, ST_SetSRID(ST_MakePoint(r.x, r.y), 4326))
 		`;
 		const aliases = new Map<string, Set<string>>();
+		const gazetteer = new Map<string, IePlacename[]>();
 		for (const row of inside) {
 			const name = sources.placenames[row.id];
 			if (!name) continue;
 			const set = aliases.get(row.code) ?? new Set<string>();
 			for (const alias of [name.english, name.irish]) if (alias) set.add(alias);
 			aliases.set(row.code, set);
+			gazetteer.set(row.code, [...(gazetteer.get(row.code) ?? []), name]);
 		}
+		const censusNames = new Map(sources.towns.map((town) => [town.code, town.name]));
 		const missing = towns.filter((town) => !town.county).map((town) => town.code);
 		if (missing.length > 0) throw new Error(`towns outside every county: ${missing.join(", ")}`);
 		return towns.map((town) => ({
@@ -396,6 +427,10 @@ export async function computeIeTowns(sql: Sql, sources: IePlaceSources): Promise
 			longitude: town.longitude,
 			latitude: town.latitude,
 			aliases: [...(aliases.get(town.code) ?? [])].sort(),
+			englishName: englishTownName(
+				censusNames.get(town.code) ?? "",
+				gazetteer.get(town.code) ?? [],
+			),
 		}));
 	});
 }
@@ -515,7 +550,7 @@ export function buildIePlaceRows(
 		const fact = factsByCode.get(town.code);
 		const county = fact ? IE_COUNTIES[fact.countyCode] : undefined;
 		if (!fact || !county) continue;
-		const name = townName(town.name);
+		const name = ieTownPlaceName(town.name, fact);
 		communes.push(
 			row(
 				"commune",
@@ -553,11 +588,15 @@ export function townAliases(name: string, gazetteer: readonly string[], code: st
 
 /** Every town's other names (`townAliases`), by its census code. */
 function ieTownAliases(sources: IePlaceSources, facts: readonly IeTownFacts[]) {
-	const byCode = new Map(facts.map((fact) => [fact.code, fact.aliases]));
-	return sources.towns.map((town) => ({
-		code: town.code,
-		aliases: townAliases(town.name, byCode.get(town.code) ?? [], town.code),
-	}));
+	const byCode = new Map(facts.map((fact) => [fact.code, fact]));
+	return sources.towns.map((town) => {
+		const fact = byCode.get(town.code);
+		// Other names than the page's: an Irish census name the page prints in English is one.
+		const name = fact ? ieTownPlaceName(town.name, fact) : town.name;
+		const gazetteer = [...(fact?.aliases ?? [])];
+		if (fact?.englishName) gazetteer.push(townName(town.name));
+		return { code: town.code, aliases: townAliases(name, gazetteer, town.code) };
+	});
 }
 
 /** The towns' other names as the search's (`directory.place_names`, source `ie-places`). */

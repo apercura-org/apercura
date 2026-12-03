@@ -60,8 +60,18 @@ const offline = (dir: string, flags: Record<string, string | true>) =>
 	]);
 
 const env = () => ({ DATABASE_URL_ETL: url });
+/**
+ * As production runs it: under the import's restricted role (`apercura_etl`, migration 0004), set
+ * for the session by the `role` startup parameter, which postgres.js takes from the URL (#343):
+ * a write the role may not make (a page's slug) fails here as it would there (#358).
+ */
+const importRoleEnv = () => {
+	const roleUrl = new URL(url ?? "");
+	roleUrl.searchParams.set("role", "apercura_etl");
+	return { DATABASE_URL_ETL: roleUrl.toString() };
+};
 const runIreland = (dir: string, flags: Record<string, string | true> = {}) =>
-	runIe(buildIeOptions(offline(dir, flags), env()), () => {});
+	runIe(buildIeOptions(offline(dir, flags), importRoleEnv()), () => {});
 const runFrance = (dir: string, flags: Record<string, string | true> = {}) =>
 	runFr(buildFrOptions(offline(dir, flags), env()), () => {});
 
@@ -321,6 +331,27 @@ describe.skipIf(!url)("etl:ie on synthetic fixtures, next to France", () => {
 		expect(await count("directory.search_docs WHERE country = 'IE'")).toBe(
 			await count("directory.practitioners WHERE country = 'IE' AND status = 'active'"),
 		);
+	});
+
+	it("names a town the census names in Irish by its English name, found by both (#358)", async () => {
+		const [town] = await sql<{ id: number; name: string; slug: string }[]>`
+			SELECT id, name, slug FROM directory.places
+			WHERE country = 'IE' AND kind = 'commune' AND code = '27299'
+		`;
+		expect(town).toMatchObject({ name: "Spiddle", slug: "spiddle" });
+		expect(
+			await count(
+				`directory.place_names WHERE place_id = ${town?.id ?? 0} AND name = 'An Spidéal'`,
+			),
+		).toBe(1);
+		// The health centre whose address names An Spidéal is placed there.
+		const [centre] = await sql<{ place_id: number }[]>`
+			SELECT s.place_id FROM directory.practitioners p
+			JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+			JOIN directory.sites s ON s.id = a.site_id
+			WHERE p.country = 'IE' AND p.last_name = 'Ionad Sláinte Sampla'
+		`;
+		expect(centre?.place_id).toBe(town?.id);
 	});
 
 	it("skips unchanged lists, and a forced rerun changes nothing", async () => {

@@ -33,7 +33,7 @@ import {
 	townName,
 } from "./names";
 import { applyIeOverrides, IE_HSE_OVERRIDES } from "./overrides";
-import { townAliases } from "./places";
+import { englishTownName, ieTownPlaceName, townAliases } from "./places";
 import { isHospitalPharmacy, parsePsi, psiCorrectAt, psiStreet } from "./psi";
 import { emptyResult, type IeFacility } from "./types";
 
@@ -102,6 +102,28 @@ describe("Irish names", () => {
 			townAliases("Dublin city and suburbs", ["Tallaght", "Dublin", "Tamhlacht"], "02341"),
 		).toEqual(expect.arrayContaining(["Tallaght", "Tamhlacht", "Glenageary"]));
 		expect(townAliases("Dublin city and suburbs", ["Dublin"], "02341")).not.toContain("Dublin");
+	});
+
+	it("names a town the census names in Irish by the gazetteer's English name inside it (#358)", () => {
+		const belmullet = [{ english: "Belmullet", irish: "Béal an Mhuirthead" }];
+		expect(englishTownName("Béal An Mhuirthead", belmullet)).toBe("Belmullet");
+		expect(ieTownPlaceName("Béal An Mhuirthead", { englishName: "Belmullet" })).toBe("Belmullet");
+		expect(
+			englishTownName("An Clochán Liath", [
+				{ english: "Dunglow", irish: "An Clochán Liath" },
+				{ english: "Meenmore", irish: "An Mhín Mhór" },
+			]),
+		).toBe("Dunglow");
+		// A town the census names in English, no point of its Irish name, or two English names: as is.
+		expect(englishTownName("Ballina", [{ english: "Ballina", irish: "Béal an Átha" }])).toBeNull();
+		expect(englishTownName("Bearna", [{ english: "Furbo", irish: "Na Forbacha" }])).toBeNull();
+		expect(
+			englishTownName("An Rinn", [
+				{ english: "Ring", irish: "An Rinn" },
+				{ english: "Ringville", irish: "An Rinn" },
+			]),
+		).toBeNull();
+		expect(ieTownPlaceName("Dublin city and suburbs", { englishName: null })).toBe("Dublin");
 	});
 });
 
@@ -267,6 +289,11 @@ describe("the HSE's layers", () => {
 	it("names a health centre its layer names by its street", () => {
 		expect(isNotCare("Materials Management Supplies Department")).toBe(true);
 		expect(isNotCare("Example Health Centre")).toBe(false);
+		// A council's civic offices are not a health centre; a civic centre housing one is (#358).
+		expect(isNotCare("Hse - Tipperary Civic Offices / Nenagh Civic Offices")).toBe(true);
+		expect(isNotCare("Civic Offices")).toBe(true);
+		expect(isNotCare("Bray Civic Centre Health Centre")).toBe(false);
+		expect(isNotCare("HSE - Ballymun Civic Centre")).toBe(false);
 		expect(healthCentreName("Example Road")).toEqual({
 			name: "Example Road Health Centre",
 			completed: true,
@@ -567,6 +594,14 @@ describe("the HSE snapshot's override list (#286)", () => {
 		expect(limerick?.matchNames).toContain(facilityMatchKey("Bon Secours Hospital Limerick"));
 		expect(result.skipped["closed or listed twice (override list)"]).toBe(1);
 		expect(result.counters.correctedByOverride).toBe(2);
+	});
+
+	it("removes the councils' civic offices the health centres' layer lists (#358)", () => {
+		const removed = IE_HSE_OVERRIDES.filter(
+			(entry) => entry.source === "hse-health-centres" && entry.action === "remove",
+		).map((entry) => entry.nationalId);
+		// `/ie/facility/tipperary-civic-offices-nenagh-civic-offices-c959771020`, `…/civic-offices-c284823690`.
+		expect(removed).toEqual(expect.arrayContaining(["959771020", "284823690"]));
 	});
 
 	it("leaves a list without overrides as it is", () => {

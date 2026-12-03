@@ -1064,7 +1064,8 @@ engine a URL in another language than its page. Amended 2026-11-30:
   market or another listing's key (tested), and `/ch/farmacie` stays a 404.
 - **What keeps its one slug, and why.** A district, a commune and a municipality outside Brussels
   have one official name (the BFS register names each district once; `Biel/Bienne` is one name;
-  `Luik` is the Dutch name of the province, not of the city of Liège), and GeoNames' other names
+  a Belgian municipality's other official name, Statbel's, names it on its pages since #358, not
+  in its URL), and GeoNames' other names
   are exonyms (`Amblève`), not official ones, so they are not used for URLs. A facility's or an
   establishment's slug is its own name as its source writes it, with its key: a proper name is not
   translated, and the page's route segment already says the language (`/ch-fr/etablissement/…`).
@@ -1093,7 +1094,10 @@ is not French. Amended 2026-12-01:
   on `/be`, `Ixelles` on `/be-fr`), a Swiss canton (`Genf`, `Zurich`, `Ginevra`): in titles,
   trails, lists of places, the homes, the search's suggestions and its coverage message. The
   database keeps its one name. Every other place keeps its one name, for the reasons its slug
-  does (`Gent` on `/be-fr` too).
+  does (`Gent` on `/be-fr` too). Amended 2026-12-03 (#358): a Belgian municipality outside
+  Brussels whose names Statbel's register of territorial units (REFNIS 2025) gives in Dutch and
+  in French takes the page's (`BE_MUNICIPALITY_NAMES`: `Gand` on `/be-fr`, `Luik` and `Bergen` on
+  `/be`, 80 municipalities); its URL slug stays its stored name's.
 - **Belgium's texts take a place with its preposition.** Its listing and hub texts say `{place}`
   where the other markets say "à {place}" or "in {place}", and the place comes with its
   preposition (`Listing.placeIn`): "dans la province de Liège", "dans la province d’Anvers",

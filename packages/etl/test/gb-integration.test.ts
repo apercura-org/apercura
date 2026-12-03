@@ -54,8 +54,18 @@ const offline = (dir: string, flags: Record<string, string | true>) =>
 		...Object.entries(flags),
 	]);
 
+/**
+ * As production runs it: under the import's restricted role (`apercura_etl`, migration 0004), set
+ * for the session by the `role` startup parameter, which postgres.js takes from the URL (#343):
+ * a write the role may not make (a page's slug) fails here as it would there (#358).
+ */
+const importRoleEnv = () => {
+	const roleUrl = new URL(url ?? "");
+	roleUrl.searchParams.set("role", "apercura_etl");
+	return { DATABASE_URL_ETL: roleUrl.toString() };
+};
 const runUk = (dir: string, flags: Record<string, string | true> = {}) =>
-	runGb(buildGbOptions(offline(dir, flags), { DATABASE_URL_ETL: url }), () => {});
+	runGb(buildGbOptions(offline(dir, flags), importRoleEnv()), () => {});
 const runFrance = (dir: string, flags: Record<string, string | true> = {}) =>
 	runFr(buildFrOptions(offline(dir, flags), { DATABASE_URL_ETL: url }), () => {});
 const runAustria = (dir: string, flags: Record<string, string | true> = {}) =>
@@ -221,6 +231,12 @@ describe.skipIf(!url)("etl:gb on synthetic fixtures, next to France and Austria"
 			await count("directory.sites WHERE source = 'gb-ods-branch' AND source_key = 'A9B2Z'"),
 		).toBe(0);
 		expect(await siteOf("gb-ods-gp", "A99008")).toMatchObject({ place: "Yarm" });
+		// A village its address names before the post town ("25 Sample High Street, Yarm,
+		// Stockton-on-Tees"): placed there, its address without the town the page prints (#358).
+		expect(await siteOf("gb-ods-dent", "V99004")).toMatchObject({
+			place: "Yarm",
+			address_line: "25 Sample High Street",
+		});
 		// A London borough without a town of OS Open Names: the authority itself.
 		expect(await siteOf("gb-ods-gp", "A99005")).toMatchObject({
 			place: "Camden",

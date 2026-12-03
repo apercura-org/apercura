@@ -113,7 +113,9 @@ describe("Belgium's pages", () => {
 		expect(titleNl({ kind: "department", code: "60000", name: "Liège" })).toBe(
 			"X in de provincie Luik",
 		);
-		expect(titleNl({ kind: "commune", code: "62063", name: "Liège" })).toBe("X in Liège");
+		// The city too, by Statbel's Dutch name of it (#358).
+		expect(titleNl({ kind: "commune", code: "62063", name: "Liège" })).toBe("X in Luik");
+		expect(titleFr({ kind: "commune", code: "44021", name: "Gent" })).toBe("X à Gand");
 		expect(titleNl({ kind: "department", code: "04000", name: "Brussel-Hoofdstad" })).toBe(
 			"X in het Brussels Hoofdstedelijk Gewest",
 		);

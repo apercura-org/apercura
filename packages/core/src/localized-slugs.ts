@@ -13,16 +13,22 @@
  *   `/be-fr/maisons-de-repos/anvers`), a municipality of Brussels under its name in the language
  *   (`BE_BRUSSELS_MUNICIPALITIES`: `…/brussel-hoofdstad/elsene`, `…/bruxelles-capitale/ixelles`).
  *
- * Every other place keeps its one slug in every language: a district, a commune or a municipality
- * outside Brussels has one official name (`Biel/Bienne` is one name; `Luik` is the Dutch name of
- * Liège's province, not of the city), and GeoNames' other names are exonyms, not official ones.
+ * Every other place keeps its one slug in every language: a district or a commune has one official
+ * name (`Biel/Bienne` is one name), and GeoNames' other names are exonyms, not official ones. A
+ * Belgian municipality outside Brussels keeps its one slug too, though its page names it in the
+ * page's language where Statbel gives it two names (`Gent` / `Gand`, `localizedPlaceName`, #358).
  * Practitioner, facility and establishment pages keep theirs too: a page's slug is its own name
  * as its source writes it, with its key.
  *
  * Pure data and functions, no other import than the plain tables, so the links of every client
  * island can use them.
  */
-import { BE_BRUSSELS_MUNICIPALITIES, BE_PROVINCE_NAMES, BE_PROVINCES } from "./country/be-places";
+import {
+	BE_BRUSSELS_MUNICIPALITIES,
+	BE_MUNICIPALITY_NAMES,
+	BE_PROVINCE_NAMES,
+	BE_PROVINCES,
+} from "./country/be-places";
 import { CH_CANTON_NAMES, CH_CANTONS } from "./country/ch-cantons";
 import { slugify, slugifyDe } from "./slugify";
 import { BE_LISTING_SLUGS_BY_LANGUAGE } from "./taxonomy/be";
@@ -139,9 +145,11 @@ export type NamedPlace = { kind: string; code: string; name: string };
  * each, as its URL slug already is (#280): a Belgian province or the Brussels-Capital Region under
  * its official name in the language (`BE_PROVINCE_NAMES`: `Luik` on `/be`, `Flandre orientale`
  * on `/be-fr`), a municipality of Brussels under its name in the language
- * (`BE_BRUSSELS_MUNICIPALITIES`: `Elsene`, `Ixelles`), a Swiss canton under its official name in
+ * (`BE_BRUSSELS_MUNICIPALITIES`: `Elsene`, `Ixelles`), another Belgian municipality under
+ * Statbel's name of it in the language (`BE_MUNICIPALITY_NAMES`: `Gand` on `/be-fr`, `Bergen` on
+ * `/be`, #358; its URL slug stays its stored name's), a Swiss canton under its official name in
  * the language (`CH_CANTON_NAMES`: `Genf`, `Genève`, `Ginevra`). Every other place keeps its stored
- * name, in every language and market, for the reasons the slugs give.
+ * name, in every language and market.
  */
 export function localizedPlaceName(market: string, language: string, place: NamedPlace): string {
 	if (market === "BE" && (language === "nl" || language === "fr")) {
@@ -152,7 +160,8 @@ export function localizedPlaceName(market: string, language: string, place: Name
 			const [fr = brussels, nl = fr] = brussels.split(" / ");
 			return language === "fr" ? fr : nl;
 		}
-		return place.name;
+		const other = place.kind === "commune" ? BE_MUNICIPALITY_NAMES[place.code] : undefined;
+		return other?.[language] ?? place.name;
 	}
 	if (market === "CH" && (language === "de" || language === "fr" || language === "it")) {
 		if (place.kind === "region") return CH_CANTON_NAMES[place.code]?.[language] ?? place.name;

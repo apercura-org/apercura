@@ -126,6 +126,24 @@ export const IE_HSE_OVERRIDES: readonly IeOverride[] = [
 		evidence: "https://upmc.ie/locations/hospitals/sports-surgery-clinic",
 		name: "UPMC Sports Surgery Clinic",
 	},
+	{
+		source: "hse-health-centres",
+		idScheme: "IE-HSE-HC",
+		nationalId: "959771020",
+		action: "remove",
+		reason:
+			"Not a place of care (#358): 'HSE - Tipperary Civic Offices / Nenagh Civic Offices', Limerick Road, Nenagh (E45 A099), is Tipperary County Council's head office, which the layer files as a health centre",
+		evidence: "https://www.tipperarycoco.ie/",
+	},
+	{
+		source: "hse-health-centres",
+		idScheme: "IE-HSE-HC",
+		nationalId: "284823690",
+		action: "remove",
+		reason:
+			"Not a place of care (#358): 'Civic Offices', 1/2 Main Street, Duleek (A92 R9KW), names civic offices and no health service; Duleek's health centre is the layer's own 'Duleek Health Centre', Navan Road (A92 KRN8)",
+		evidence: "https://www.meath.ie/",
+	},
 ];
 
 /** The overrides of a list, by key. */

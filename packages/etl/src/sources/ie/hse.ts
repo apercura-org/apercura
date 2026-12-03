@@ -161,10 +161,13 @@ const SERVICE_WORD =
 
 /**
  * Premises of the HSE's layer that are not a place the public goes for care (a stores
- * department, another department's office, the civil registration service): not imported.
+ * department, another department's office, the civil registration service, a council's civic
+ * offices: `Hse - Tipperary Civic Offices / Nenagh Civic Offices`, #358): not imported. A civic
+ * centre that houses a health centre (`Bray Civic Centre Health Centre`, `HSE - Ballymun Civic
+ * Centre`) is one.
  */
 const NOT_CARE =
-	/\b(?:materials management|supplies department|civil registration|department of employment affairs|social protection)\b/i;
+	/\b(?:materials management|supplies department|civil registration|department of employment affairs|social protection|civic offices)\b/i;
 
 /** True when the layer's row is premises that are not a place of care (`NOT_CARE`). */
 export const isNotCare = (name: string) => NOT_CARE.test(name);
