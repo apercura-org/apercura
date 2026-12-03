@@ -199,6 +199,8 @@ test("the home is the Netherlands', in Dutch, with Dutch samples and the lists' 
 	await page.goto("/nl");
 	await expect(page.locator("html")).toHaveAttribute("lang", "nl-NL");
 	await expect(page.getByText(/Voorbeeld/).first()).toBeVisible();
+	// The sample card writes its address the Dutch way, postcode before the town (#354).
+	await expect(page.getByText("Voorbeeldstraat 12, 1012 AB Amsterdam").first()).toBeVisible();
 	await expect(page.getByText(/Inspectie Gezondheidszorg en Jeugd/).first()).toBeVisible();
 	await expect(page.locator("[data-source-dates]")).toContainText("Datum van de bronnen");
 });

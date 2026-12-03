@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
+import { euphonic } from "~/lib/euphony";
 import { formatPhone, placeStep } from "~/lib/practitioner-view";
 import { standaloneLink } from "~/lib/rhythm";
 import { slotParts, slotTime } from "~/lib/slot-format";
@@ -34,7 +35,7 @@ export type ResultPlace = {
  * is its search.
  */
 export async function ResultAction({ locale, place }: { locale: Locale; place: ResultPlace }) {
-	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
 	if (place.nextFreeAt && place.bookingTimeZone) {
 		const next = slotParts(new Date(place.nextFreeAt).getTime(), place.bookingTimeZone, locale);
 		return (
@@ -82,7 +83,7 @@ export async function EstablishmentAction({
 	locale: Locale;
 	phone: string | null;
 }) {
-	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
 	if (!phone) return <span className="text-ink-muted">{t("action.noPhone")}</span>;
 	return (
 		<a href={`tel:${withoutTrunkZero(phone)}`} className={`link ${standaloneLink} tabular`}>

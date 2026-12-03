@@ -454,13 +454,14 @@ const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH" | "BE">, HomeSamples>
 		},
 	],
 	// Lithuania: VASPVT's licensed institutions (a medical centre, a primary care clinic, a dental
-	// clinic), under their legal form as the register writes them.
+	// clinic), under their legal form as the register writes them, the postcode before the town
+	// (`LT-01100 Vilnius`).
 	LT: [
 		{
 			name: "UAB „Pavyzdinė klinika“",
 			listing: "medicinos-centrai",
 			gender: "other",
-			address: "Pavyzdžio g. 12, Vilnius",
+			address: "Pavyzdžio g. 12, LT-01100 Vilnius",
 			identifier: "9000-90000009",
 			status: "unclaimed",
 		},
@@ -468,7 +469,7 @@ const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH" | "BE">, HomeSamples>
 			name: "VšĮ Pavyzdžio šeimos klinika",
 			listing: "seimos-medicina",
 			gender: "other",
-			address: "Pavyzdinė g. 3, Kaunas",
+			address: "Pavyzdinė g. 3, LT-44280 Kaunas",
 			identifier: "9001-90000017",
 			status: "verified",
 		},
@@ -476,7 +477,7 @@ const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH" | "BE">, HomeSamples>
 			name: "MB „Pavyzdžio odontologija“",
 			listing: "odontologijos-klinikos",
 			gender: "other",
-			address: "Pavyzdžių a. 8, Klaipėda",
+			address: "Pavyzdžių a. 8, LT-92100 Klaipėda",
 			identifier: "9002-90000025",
 			status: "claimed",
 		},
@@ -565,13 +566,14 @@ const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH" | "BE">, HomeSamples>
 		},
 	],
 	// The Netherlands: a pharmacy of the IGJ register (one page per site, never its pharmacist), a
-	// hospital and an outpatient clinic of RIVM's list, printed with their page key (synthetic).
+	// hospital and an outpatient clinic of RIVM's list, printed with their page key (synthetic), the
+	// postcode of four digits and two letters before the town (`1012 AB Amsterdam`).
 	NL: [
 		{
 			name: "Voorbeeldapotheek Centrum",
 			listing: "apotheek",
 			gender: "other",
-			address: "Voorbeeldstraat 12, Amsterdam",
+			address: "Voorbeeldstraat 12, 1012 AB Amsterdam",
 			identifier: "a990000000901",
 			status: "unclaimed",
 		},
@@ -579,7 +581,7 @@ const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH" | "BE">, HomeSamples>
 			name: "Voorbeeld Ziekenhuis",
 			listing: "ziekenhuis",
 			gender: "other",
-			address: "Proefziekenhuislaan 1, Utrecht",
+			address: "Proefziekenhuislaan 1, 3512 AB Utrecht",
 			identifier: "z990917",
 			status: "verified",
 		},
@@ -587,7 +589,7 @@ const SAMPLES: Readonly<Record<Exclude<MarketCountry, "CH" | "BE">, HomeSamples>
 			name: "Voorbeeld Polikliniek",
 			listing: "buitenpolikliniek",
 			gender: "other",
-			address: "Proefstraat 2, Goes",
+			address: "Proefstraat 2, 4461 AB Goes",
 			identifier: "z990925",
 			status: "claimed",
 		},

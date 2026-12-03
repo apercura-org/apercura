@@ -7,6 +7,7 @@ import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname, type Href } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
+import { euphonic } from "~/lib/euphony";
 import { getTaxonomyLabels } from "~/lib/labels";
 import { placeInText, placeLabel } from "~/lib/places";
 import { CONTENT_LANGUAGES } from "~/lib/seo";
@@ -34,8 +35,8 @@ export async function PlaceHub({
 	place: PlaceRef;
 	hub: PlaceHubData;
 }) {
-	const t = await getTranslations({ locale, namespace: "Directory" });
-	const tListing = await getTranslations({ locale, namespace: "Listing" });
+	const t = euphonic(await getTranslations({ locale, namespace: "Directory" }), locale);
+	const tListing = euphonic(await getTranslations({ locale, namespace: "Listing" }), locale);
 	const labels = await getTaxonomyLabels(locale);
 	// A province says so where it shares its name with its chief town ("dans la province de Liège").
 	const name = placeInText(place, locale, tListing);

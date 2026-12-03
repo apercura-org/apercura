@@ -332,7 +332,8 @@
 			"label": "Izvor",
 			"name": "Hrvatski zavod za zdravstveno osiguranje (HZZO), Otvorena dozvola",
 			"updated": "Ažurirano",
-			"retrieved": "Preuzeto"
+			"retrieved": "Preuzeto",
+			"checked": "Provjereno u izvoru"
 		},
 		"action": {
 			"title": "Naručivanje",

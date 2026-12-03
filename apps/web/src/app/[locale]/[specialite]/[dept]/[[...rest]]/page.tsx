@@ -20,6 +20,7 @@ import { getPathname, type Href, Link, permanentRedirect } from "~/i18n/navigati
 import { type Locale, routing } from "~/i18n/routing";
 import { listingAreaGapOf } from "~/lib/area-gaps";
 import { forListing } from "~/lib/croatian-wording";
+import { euphonic } from "~/lib/euphony";
 import { guidesForListing } from "~/lib/guides/catalog";
 import { getTaxonomyLabels, inSentence } from "~/lib/labels";
 import {
@@ -178,10 +179,11 @@ function nameRange(rows: readonly { firstName: string; lastName: string }[]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const resolved = await resolve(params);
 	const { locale, data, page, pages } = resolved;
-	const t = forListing(
+	const listingMessages = forListing(
 		await getTranslations({ locale, namespace: "Listing" }),
 		resolved.listingSlug,
 	);
+	const t = euphonic(listingMessages, locale);
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(resolved.listingSlug) ?? resolved.listingSlug;
 	// A province says so where it shares its name with its chief town ("dans la province de Liège").
@@ -233,7 +235,11 @@ export default async function LandingPage({ params }: Props) {
 	const { locale, country, data, department, place, placeSlug, listingSlug, page, pages } =
 		resolved;
 	setRequestLocale(locale);
-	const t = forListing(await getTranslations({ locale, namespace: "Listing" }), listingSlug);
+	const listingMessages = forListing(
+		await getTranslations({ locale, namespace: "Listing" }),
+		listingSlug,
+	);
+	const t = euphonic(listingMessages, locale);
 	const tGap = await getTranslations({ locale, namespace: "AreaGap" });
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(listingSlug) ?? listingSlug;

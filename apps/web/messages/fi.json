@@ -298,7 +298,8 @@
 			"label": "Lähde",
 			"name": "Suomi.fi-palvelutietovaranto, Digi- ja väestötietovirasto (CC0 1.0)",
 			"updated": "Päivitetty",
-			"retrieved": "Haettu"
+			"retrieved": "Haettu",
+			"checked": "Tarkistettu lähteestä"
 		},
 		"action": {
 			"title": "Ajanvaraus",

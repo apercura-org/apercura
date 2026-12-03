@@ -20,6 +20,7 @@ import { Link, redirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
 import { type AreaGap, areaGapNamed, areaGapOf } from "~/lib/area-gaps";
 import { forListing } from "~/lib/croatian-wording";
+import { euphonic } from "~/lib/euphony";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { resolveSearchTerm } from "~/lib/listing-index";
 import { getMapStrings } from "~/lib/map-strings";
@@ -322,7 +323,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
 	const page = pageOf(first(raw.page));
 	const outcome = await run(query, page, locale, chosen);
 
-	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
 
 	return (
 		<PublicPage locale={locale} href="/recherche">
@@ -397,7 +398,7 @@ async function PlaceList({
 	candidates: PlaceSuggestion[];
 	locale: Locale;
 }) {
-	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
 	return (
 		<ul className="flex flex-col">
 			{candidates.map((candidate) => (
@@ -437,7 +438,7 @@ async function OutcomeView({
 	query: SearchQuery;
 	page: number;
 }) {
-	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
 	const browse = (
 		<Link href="/annuaire" className={buttonClass("ink")}>
 			{t("browseDirectory")}
@@ -543,7 +544,7 @@ async function OutcomeView({
  * countries, each a link to its home in the visitor's language where it offers it.
  */
 async function NotCovered({ locale, country }: { locale: Locale; country: EuropeanCountry }) {
-	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
 	const tSearch = await getTranslations({ locale, namespace: "Search" });
 	return (
 		<div className="flex flex-col gap-4">
@@ -584,12 +585,13 @@ async function NoneHere({
 	outcome: Extract<Outcome, { kind: "none_here" }>;
 	action: ReactNode;
 }) {
-	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
 	const tGap = await getTranslations({ locale, namespace: "AreaGap" });
-	const tListing = forListing(
+	const listingMessages = forListing(
 		await getTranslations({ locale, namespace: "Listing" }),
 		outcome.listingSlug,
 	);
+	const tListing = euphonic(listingMessages, locale);
 	const labels = await getTaxonomyLabels(locale);
 	const { gap, around, listingSlug } = outcome;
 	const where = outcome.place ? placeName(outcome.place, locale) : outcome.where;
@@ -670,7 +672,7 @@ async function Establishments({
 	locale: Locale;
 	establishments: EstablishmentResult[];
 }) {
-	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
 	const labels = await getTaxonomyLabels(locale);
 	return (
 		<section aria-labelledby="establishments-heading" className={rhythm.section}>
@@ -716,7 +718,7 @@ async function Results({
 	query: SearchQuery;
 	page: number;
 }) {
-	const t = await getTranslations({ locale, namespace: "SearchPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
 	const labels = await getTaxonomyLabels(locale);
 	const mapStrings = await getMapStrings(locale);
 	const kilometres = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });

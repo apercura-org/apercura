@@ -166,6 +166,9 @@ describe("Austrian addresses and phones", () => {
 	it("formats each market's numbers its own way", () => {
 		expect(formatPhone("+4317673315")).toBe("01 7673315");
 		expect(formatPhone("+33155347620")).toBe("01 55 34 76 20");
+		// Every Austrian area code apart, Zell am See's landline as well (#354).
+		expect(formatPhone("+43654212345")).toBe("06542 12345");
+		expect(formatPhone("+43724245678")).toBe("07242 45678");
 	});
 });
 
@@ -397,6 +400,8 @@ describe("Spain's pages", () => {
 		expect(addressLines(site, "DE")).toEqual(["Musterstraße 1", "10117 Berlin"]);
 		expect(formatPhone("+493099990000")).toBe("030 99990000");
 		expect(formatPhone("+494618120")).toBe("0461 8120");
+		// The 03 zone's five-digit area codes: Teupitz (#354).
+		expect(formatPhone("+4933766660")).toBe("033766 660");
 	});
 
 	it("credit each German source a page is built from, and the municipalities that place it", () => {

@@ -880,7 +880,7 @@ describe("the Greek texts", () => {
 		}
 		const greek = flatten(cy);
 		expect(greek.get("taxonomy.listing.farmakeia")).toBe("Φαρμακεία");
-		expect(greek.get("taxonomy.listing.kentra-ygeias")).toBe("Κέντρα Υγείας");
+		expect(greek.get("taxonomy.listing.kentra-ygeias")).toBe("Κέντρα υγείας");
 		expect(greek.get("taxonomy.profession.nosokomeio")).toBe("Νοσοκομείο");
 		expect(greek.get("ErrorPages.notFound.title")).toBe("Η σελίδα δεν υπάρχει");
 		expect(greek.get("Search.submit")).toBe("Αναζήτηση");

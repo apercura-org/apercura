@@ -4,51 +4,34 @@
  */
 
 /**
- * Area codes ("Ortsnetzkennzahlen") and service prefixes printed apart from the
- * subscriber number, longest first when one is the prefix of another. Vienna
- * (1), the mobile networks (650–699), the location-independent and service
- * numbers (720, 780, 800, 810, 820, 821, 900, 901, 930, 931) and the cities
- * whose code the directory prints most; any other number is printed without
- * a break after its leading 0 rather than with a guessed one.
+ * The Austrian numbering plan as RTR publishes it (open data `tn-ortsnetze` and `tn-dienste`).
+ * Of its 1,022 area codes ("Ortsnetzkennzahlen"), Vienna's has one digit (1); Graz's,
+ * Klagenfurt's, Innsbruck's, Salzburg's and Linz's have three (316, 463, 512, 662, 732); the
+ * 1,016 others have four (2622 Wiener Neustadt, 6542 Zell am See). Then the private networks'
+ * 5 (`05 0100`, always followed by a 0) and the three digits of the mobile networks (650 to 699,
+ * except 654, 656 and 658, which begin the Pinzgau's and Pongau's landlines, and Salzburg's 662).
+ * Last, the three digits of the location-independent and service numbers.
  */
-const AREA_CODES: readonly string[] = [
-	...Array.from({ length: 50 }, (_, index) => String(650 + index)),
-	"720",
-	"780",
-	"800",
-	"810",
-	"820",
-	"821",
-	"900",
-	"901",
-	"930",
-	"931",
-	"316", // Graz
-	"662", // Salzburg
-	"732", // Linz
-	"512", // Innsbruck
-	"463", // Klagenfurt
-	"2622", // Wiener Neustadt
-	"2742", // St. Pölten
-	"3842", // Leoben
-	"3862", // Bruck an der Mur
-	"3172", // Weiz
-	"3452", // Leibnitz
-	"3332", // Hartberg
-	"3462", // Deutschlandsberg
-	"3612", // Liezen
-	"3852", // Mürzzuschlag
-	"3142", // Voitsberg
-	"3152", // Feldbach
-	"3512", // Knittelfeld
-	"3532", // Murau
-	"3572", // Judenburg
-	"3382", // Fürstenfeld
-	"3124", // Gratkorn
-	"2236", // Mödling
-	"2252", // Baden
-	"1",
-];
+const THREE_DIGIT: ReadonlySet<string> = new Set([
+	// Graz, Klagenfurt, Innsbruck, Salzburg, Linz.
+	"316",
+	"463",
+	"512",
+	"662",
+	"732",
+	// The mobile networks.
+	..."650 651 652 653 655 657 659 660 661 663 664 665 666 667 668 669".split(" "),
+	...Array.from({ length: 30 }, (_, index) => String(670 + index)),
+	// Location-independent, convergent, dial-up, tariff-free and premium-rate services.
+	..."718 720 780 800 804 810 820 821 828 900 901 930 931".split(" "),
+]);
+
+/** The length of the area code or range of a national number (without its leading 0). */
+function areaCodeLength(national: string): number {
+	if (national.startsWith("1") || national.startsWith("50")) return 1;
+	if (THREE_DIGIT.has(national.slice(0, 3))) return 3;
+	return 4;
+}
 
 /**
  * Converts an Austrian number as published (`01 7673315`, `+43 1 7673315`,
@@ -80,19 +63,17 @@ export function toE164At(
 }
 
 /**
- * Prints an Austrian E.164 number the way it is written in Austria: the area
- * code with its leading 0, a space, the subscriber number (`+4317673315` ->
- * `01 7673315`, `+436641458428` -> `0664 1458428`, `+43316123456` ->
- * `0316 123456`). Unknown area codes are printed without the space; other
- * countries' numbers are returned unchanged.
+ * Prints an Austrian E.164 number the way it is written in Austria (ÖNORM A 1080): the area
+ * code with its leading 0, a space, the subscriber number (`+4317673315` -> `01 7673315`,
+ * `+436641458428` -> `0664 1458428`, `+43316123456` -> `0316 123456`, `+4365422345` ->
+ * `06542 2345`). An extension stays joined to the subscriber number (`01 360668000`): the
+ * stored number does not tell where it begins. Other countries' numbers are returned unchanged.
  */
 export function formatPhoneAt(e164: string): string {
 	if (!e164.startsWith("+43")) return e164;
 	const national = e164.slice(3);
 	if (!/^\d+$/.test(national)) return e164;
-	const code = AREA_CODES.filter((prefix) => national.startsWith(prefix)).sort(
-		(a, b) => b.length - a.length,
-	)[0];
-	if (!code || national.length <= code.length) return `0${national}`;
-	return `0${code} ${national.slice(code.length)}`;
+	const length = areaCodeLength(national);
+	if (national.length <= length) return `0${national}`;
+	return `0${national.slice(0, length)} ${national.slice(length)}`;
 }

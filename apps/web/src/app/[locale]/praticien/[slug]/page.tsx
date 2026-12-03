@@ -35,14 +35,16 @@ import { marketOf } from "~/i18n/locales";
 import { getPathname, permanentRedirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
 import { croatianSourceDates } from "~/lib/croatian-wording";
+import { euphonic } from "~/lib/euphony";
 import { relatedGuides } from "~/lib/guides/catalog";
 import { genderOf, getTaxonomyLabels, inSentence } from "~/lib/labels";
+import { sourcesCheckedAt } from "~/lib/legal/checked";
 import { professionFees, professionSlugOf, showsBillingFacts } from "~/lib/market";
 import { listsPractices } from "~/lib/markets";
 import { ownerContentOf } from "~/lib/owner-content";
 import { pageShowsPhone, phoneArg } from "~/lib/phone-reach";
 import { isDepartmentCity, placeName } from "~/lib/places";
-import { displayId, identityOf, parsePractitionerKey } from "~/lib/practitioner-key";
+import { displayId, identityOf, parsePractitionerKey, registerCode } from "~/lib/practitioner-key";
 import {
 	actionPlan,
 	localityOf,
@@ -148,7 +150,7 @@ async function resolve(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale, page } = await resolve(params);
-	const t = await getTranslations({ locale, namespace: "PractitionerPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "PractitionerPage" }), locale);
 	const labels = await getTaxonomyLabels(locale);
 	const { payload } = page;
 	const gender = genderOf(payload.civilityCode);
@@ -217,7 +219,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PractitionerPage({ params }: Props) {
 	const { locale, page } = await resolve(params);
 	setRequestLocale(locale);
-	const t = await getTranslations({ locale, namespace: "PractitionerPage" });
+	const t = euphonic(await getTranslations({ locale, namespace: "PractitionerPage" }), locale);
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
 	const tSite = await getTranslations({ locale, namespace: "Site" });
 	const tGuides = await getTranslations({ locale, namespace: "Guides" });
@@ -297,6 +299,10 @@ export default async function PractitionerPage({ params }: Props) {
 
 	const slovenian = payload.country === "SI";
 	const identifier = displayId(payload);
+	// The stamp prints the register's own code, never the page key Apercura derives from it (#354).
+	const stampCode = registerCode(payload);
+	// The day the market's sources were last read, as its data page gives it (#354).
+	const checkedAt = await sourcesCheckedAt(marketOf(locale));
 	const {
 		sources,
 		slovenianDates,
@@ -450,7 +456,7 @@ export default async function PractitionerPage({ params }: Props) {
 					<PractitionerHeader
 						name={name}
 						profession={listingLabel}
-						rpps={identifier}
+						rpps={stampCode}
 						rppsLabel={identifierLabel}
 						status={status}
 						statusLabel={tP(`status.${status}`)}
@@ -546,6 +552,8 @@ export default async function PractitionerPage({ params }: Props) {
 							source={[...new Set(factSources)].join("; ")}
 							updatedLabel={sourceDates ? tP("source.retrieved") : tP("source.updated")}
 							updatedAt={page.updatedAt}
+							checkedLabel={tP("source.checked")}
+							checkedAt={checkedAt}
 							sourceDatesLabel={tInstitutional("sourceDates.label")}
 							sourceDates={sourceDates}
 						/>

@@ -6,6 +6,7 @@ import { PlaceHub } from "~/components/place-hub";
 import { marketOf } from "~/i18n/locales";
 import { permanentRedirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
+import { euphonic } from "~/lib/euphony";
 import { isDepartmentSlug, placeInText, placeName } from "~/lib/places";
 import { DESCRIPTION_MAX, fitText, pageMetadata, pickTitle, shortPlaceName } from "~/lib/seo";
 import { databaseAvailable } from "~/server/db";
@@ -54,8 +55,8 @@ async function resolve(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale, department, hub, href } = await resolve(params);
-	const t = await getTranslations({ locale, namespace: "Directory" });
-	const tListing = await getTranslations({ locale, namespace: "Listing" });
+	const t = euphonic(await getTranslations({ locale, namespace: "Directory" }), locale);
+	const tListing = euphonic(await getTranslations({ locale, namespace: "Listing" }), locale);
 	const place = placeInText(department, locale, tListing);
 	const short = placeInText(
 		{ ...department, name: shortPlaceName(department.name) },
@@ -78,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function DepartmentHub({ params }: Props) {
 	const { locale, department, hub, href } = await resolve(params);
 	setRequestLocale(locale);
-	const t = await getTranslations({ locale, namespace: "Directory" });
+	const t = euphonic(await getTranslations({ locale, namespace: "Directory" }), locale);
 	return (
 		<PlaceHub
 			locale={locale}

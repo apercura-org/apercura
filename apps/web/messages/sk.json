@@ -331,7 +331,8 @@
 			"label": "Zdroj",
 			"name": "Registre eVÚC Banskobystrického samosprávneho kraja (CC BY) a Trnavského samosprávneho kraja (CC BY 4.0)",
 			"updated": "Aktualizované",
-			"retrieved": "Stiahnuté"
+			"retrieved": "Stiahnuté",
+			"checked": "Overené v zdroji"
 		},
 		"action": {
 			"title": "Objednanie",

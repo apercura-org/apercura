@@ -35,6 +35,7 @@ import { type MarketCountry, marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { mixedCount } from "~/lib/croatian-wording";
+import { euphonic } from "~/lib/euphony";
 import { type FigureRow, homePlaces, listingRows } from "~/lib/home";
 import { getTaxonomyLabels } from "~/lib/labels";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
@@ -68,8 +69,8 @@ const HOME_PLACES_SHOWN = 16;
  */
 export async function HomeDirectory({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "HomePage" });
-	const tDirectory = await getTranslations({ locale, namespace: "Directory" });
-	const tListing = await getTranslations({ locale, namespace: "Listing" });
+	const tDirectory = euphonic(await getTranslations({ locale, namespace: "Directory" }), locale);
+	const tListing = euphonic(await getTranslations({ locale, namespace: "Listing" }), locale);
 	const labels = await getTaxonomyLabels(locale);
 	const country = marketOf(locale);
 	const [overview, index] = await Promise.all([

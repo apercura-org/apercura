@@ -916,10 +916,12 @@ export function practitionerNodes(input: PractitionerInput): Thing[] {
 		}),
 	);
 	const placeRefs = places.map((place) => ref((place as { "@id": string })["@id"]));
-	// A key Apercura derives (a Croatian pharmacy's or hospital's) is nobody's identifier: none.
-	const identifier: PropertyValue | undefined = isHrDerivedScheme(input.idScheme)
-		? undefined
-		: { "@type": "PropertyValue", propertyID: input.idScheme ?? "RPPS", value: input.rpps };
+	// A key Apercura derives (a Croatian pharmacy's or hospital's, a Northern Irish dental
+	// surgery's) is nobody's identifier: none.
+	const identifier: PropertyValue | undefined =
+		isHrDerivedScheme(input.idScheme) || input.idScheme === "GB-BSO-DENT"
+			? undefined
+			: { "@type": "PropertyValue", propertyID: input.idScheme ?? "RPPS", value: input.rpps };
 	const common = {
 		"@id": practitionerSubjectId(input.url, input.professionCode),
 		url: input.url,

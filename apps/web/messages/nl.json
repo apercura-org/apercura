@@ -332,7 +332,8 @@
 			"label": "Bron",
 			"name": "IGJ en RIVM (VZinfo.nl)",
 			"updated": "Bijgewerkt",
-			"retrieved": "Opgehaald"
+			"retrieved": "Opgehaald",
+			"checked": "Gecontroleerd bij de bron"
 		},
 		"action": {
 			"title": "Contact",

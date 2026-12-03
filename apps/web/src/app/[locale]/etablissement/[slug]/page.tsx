@@ -1,4 +1,4 @@
-import { formatPhoneFr, parseEstablishmentSegment, withoutTrunkZero } from "@apercura/core";
+import { parseEstablishmentSegment, withoutTrunkZero } from "@apercura/core";
 import { frEstablishmentSchemaTypeOf } from "@apercura/core/taxonomy";
 import {
 	Fact,
@@ -26,8 +26,9 @@ import { marketOf } from "~/i18n/locales";
 import { Link, permanentRedirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
 import { getTaxonomyLabels } from "~/lib/labels";
+import { sourcesCheckedAt } from "~/lib/legal/checked";
 import { getMapStrings } from "~/lib/map-strings";
-import { addressLines } from "~/lib/practitioner-view";
+import { addressLines, formatPhone } from "~/lib/practitioner-view";
 import { rhythm, standaloneLink } from "~/lib/rhythm";
 import {
 	CONTENT_LANGUAGES,
@@ -167,6 +168,8 @@ export default async function EstablishmentPage({ params }: Props) {
 			source={source}
 			updatedLabel={tP("source.updated")}
 			updatedAt={page.updatedAt}
+			checkedLabel={tP("source.checked")}
+			checkedAt={await sourcesCheckedAt("FR")}
 		/>
 	);
 	// A pharmacy, a laboratory or a centre answers its own phone; a hospital's switchboard puts
@@ -181,7 +184,7 @@ export default async function EstablishmentPage({ params }: Props) {
 			? { lat: Number(page.latitude), lon: Number(page.longitude) }
 			: null;
 	const phone = page.phone
-		? { e164: withoutTrunkZero(page.phone), display: formatPhoneFr(page.phone) }
+		? { e164: withoutTrunkZero(page.phone), display: formatPhone(page.phone) }
 		: null;
 
 	const trail: TrailItem[] = [{ label: t("directory"), href: "/annuaire" }];

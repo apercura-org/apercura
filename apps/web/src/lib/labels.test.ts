@@ -1,7 +1,7 @@
 import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "~/i18n/catalogs";
-import type { Locale } from "~/i18n/locales";
+import { LOCALES, type Locale } from "~/i18n/locales";
 import de from "../../messages/de.json";
 import en from "../../messages/en.json";
 import es from "../../messages/es.json";
@@ -73,6 +73,29 @@ describe("inSentence", () => {
 		["fr", "", ""],
 	] as const)("%s: %j inside a sentence is %j", (locale, label, expected) => {
 		expect(inSentence(label, locale)).toBe(expected);
+	});
+
+	it("never leaves a capital inside a kind's label it lowers (κέντρο Υγείας, #354)", () => {
+		// A label in title case ("Κέντρο Υγείας") lost only its first capital inside a sentence.
+		// Acronyms keep theirs (ENT specialist).
+		const mixed: string[] = [];
+		for (const locale of LOCALES) {
+			const taxonomy = (messagesFor(locale) as { taxonomy: Record<string, unknown> }).taxonomy;
+			for (const group of ["profession", "listing", "practiceKind"]) {
+				const labels = (taxonomy[group] ?? {}) as Record<string, unknown>;
+				for (const [slug, label] of Object.entries(labels)) {
+					if (typeof label !== "string") continue;
+					const inside = inSentence(label, locale);
+					if (inside === label) continue;
+					const capitalised = inside
+						.split(/[\s-]+/u)
+						.slice(1)
+						.filter((word) => /^\p{Lu}/u.test(word) && word !== word.toLocaleUpperCase(locale));
+					if (capitalised.length > 0) mixed.push(`${locale} ${group}.${slug}: ${inside}`);
+				}
+			}
+		}
+		expect([...new Set(mixed)]).toEqual([]);
 	});
 });
 
@@ -276,7 +299,7 @@ describe("Cyprus's labels", () => {
 			namespace: "taxonomy",
 		});
 		expect(t("listing.farmakeia" as never)).toBe("Φαρμακεία");
-		expect(t("listing.kentra-ygeias" as never)).toBe("Κέντρα Υγείας");
+		expect(t("listing.kentra-ygeias" as never)).toBe("Κέντρα υγείας");
 		expect(t("profession.farmakeio" as never)).toBe("Φαρμακείο");
 		// Greek writes a common noun in lower case inside a sentence.
 		expect(inSentence(t("profession.nosokomeio" as never), "el-CY")).toBe("νοσοκομείο");

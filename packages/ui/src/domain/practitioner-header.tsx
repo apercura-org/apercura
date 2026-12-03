@@ -10,7 +10,8 @@ export interface PractitionerHeaderProps {
 	name: string;
 	/** Profession and specialty line, e.g. "Médecin généraliste". */
 	profession: string;
-	rpps: string;
+	/** The register's number of the page; null where the register gives none (not printed). */
+	rpps: string | null;
 	/** "RPPS", or its local name, printed before the number. */
 	rppsLabel: string;
 	status: PageStatus;
@@ -71,10 +72,12 @@ export function PractitionerHeader({
 						{address ? <p className="text-meta">{address}</p> : null}
 					</div>
 					<StampFoot>
-						<span>
-							<span className="me-1.5">{rppsLabel}</span>
-							<span>{rpps}</span>
-						</span>
+						{rpps ? (
+							<span>
+								<span className="me-1.5">{rppsLabel}</span>
+								<span>{rpps}</span>
+							</span>
+						) : null}
 						<StampState className="inline-flex items-center gap-1.5">
 							{verified ? <CheckIcon className="size-4" strokeWidth={2.5} /> : null}
 							{statusLabel}

@@ -110,7 +110,17 @@ describe("Austrian phone numbers", () => {
 		expect(formatPhoneAt("+436641458428")).toBe("0664 1458428");
 		expect(formatPhoneAt("+43316123456")).toBe("0316 123456");
 		expect(formatPhoneAt("+433842123456")).toBe("03842 123456");
-		expect(formatPhoneAt("+43555512345")).toBe("0555512345");
+		// Every other area code has four digits (RTR's list): Bludenz, Wels, Zell am See and
+		// Bischofshofen, whose 0654x are landlines, not mobiles.
+		expect(formatPhoneAt("+43555212345")).toBe("05552 12345");
+		expect(formatPhoneAt("+43724245678")).toBe("07242 45678");
+		expect(formatPhoneAt("+43654212345")).toBe("06542 12345");
+		expect(formatPhoneAt("+43646252345")).toBe("06462 52345");
+		// A private network's 05, a location-independent number's 0720.
+		expect(formatPhoneAt("+435010020111")).toBe("05 010020111");
+		expect(formatPhoneAt("+43720123456")).toBe("0720 123456");
+		// An extension stays with the subscriber number: where it begins is not stored.
+		expect(formatPhoneAt("+431360668000")).toBe("01 360668000");
 		expect(formatPhoneAt("+33155347620")).toBe("+33155347620");
 	});
 });

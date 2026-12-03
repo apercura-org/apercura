@@ -9,8 +9,15 @@ export interface ProvenanceNoteProps {
 	sourceHref?: string;
 	/** "Updated", in the page language. */
 	updatedLabel: string;
-	/** ISO date (YYYY-MM-DD) of the last refresh from the source. */
+	/** ISO date (YYYY-MM-DD) the facts last changed with the source. */
 	updatedAt: string;
+	/** "Checked against the source", in the page language: the label of `checkedAt`. */
+	checkedLabel?: string;
+	/**
+	 * ISO date (YYYY-MM-DD) the source was last read, the facts found unchanged: the data page's
+	 * "sources last checked". Printed only when later than `updatedAt`.
+	 */
+	checkedAt?: string | null;
 	/** "Source dates", in the page language: the label of `sourceDates`. */
 	sourceDatesLabel?: string;
 	/**
@@ -26,8 +33,17 @@ export interface ProvenanceNoteProps {
 }
 
 /**
- * Where facts come from and when they were last imported, printed under them like the source
- * line of a form: the register, then the date, then how old the register's own content is where
+ * The day the source was last checked, when it says more than the day the facts last changed:
+ * later than it (ISO dates compare as strings). Null otherwise.
+ */
+export function laterCheck(updatedAt: string, checkedAt: string | null | undefined): string | null {
+	return checkedAt && checkedAt > updatedAt ? checkedAt : null;
+}
+
+/**
+ * Where facts come from and when, printed under them like the source line of a form: the
+ * register, the date the facts last changed with it, the date it was last checked when that is
+ * later (the date the data page gives, #354), then how old the register's own content is where
  * its publisher dates it behind the import.
  */
 export function ProvenanceNote({
@@ -36,15 +52,17 @@ export function ProvenanceNote({
 	sourceHref,
 	updatedLabel,
 	updatedAt,
+	checkedLabel,
+	checkedAt,
 	sourceDatesLabel,
 	sourceDates,
 	locale,
 	externalLabel,
 	className,
 }: ProvenanceNoteProps) {
-	const date = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
-		new Date(`${updatedAt}T00:00:00Z`),
-	);
+	const format = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
+	const long = (value: string) => format.format(new Date(`${value}T00:00:00Z`));
+	const checked = checkedLabel ? laterCheck(updatedAt, checkedAt) : null;
 	return (
 		<p className={cn("flex flex-wrap gap-x-5 gap-y-0.5 pt-2 text-meta text-ink-muted", className)}>
 			<span>
@@ -63,8 +81,14 @@ export function ProvenanceNote({
 			</span>
 			<span>
 				<span className="type-caption me-1.5 text-ink">{updatedLabel}</span>
-				<time dateTime={updatedAt}>{date}</time>
+				<time dateTime={updatedAt}>{long(updatedAt)}</time>
 			</span>
+			{checked ? (
+				<span data-checked="">
+					<span className="type-caption me-1.5 text-ink">{checkedLabel}</span>
+					<time dateTime={checked}>{long(checked)}</time>
+				</span>
+			) : null}
 			{sourceDates && sourceDatesLabel ? (
 				<span data-source-dates="">
 					<span className="type-caption me-1.5 text-ink">{sourceDatesLabel}</span>

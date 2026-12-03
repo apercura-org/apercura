@@ -372,7 +372,8 @@
 			"label": "Fonte",
 			"name": "Annuaire Santé, Agence du numérique en santé",
 			"updated": "Aggiornato",
-			"retrieved": "Consultato"
+			"retrieved": "Consultato",
+			"checked": "Verificato sulla fonte"
 		},
 		"action": {
 			"title": "Appuntamenti",
@@ -1810,6 +1811,10 @@
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
 					"use": "Maps on the pages",
 					"frequency": "Continuously"
+				},
+				"geonames": {
+					"use": "Other names of places, by which the search finds them: the localities inside each municipality and the former municipalities merged into another (Oberzeiring in Pölstal)",
+					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
 				}
 			},
 			"odbl": "ODbL"
@@ -6178,6 +6183,10 @@
 					"publisher": "Contributori di OpenStreetMap, tessere di OpenFreeMap",
 					"use": "Mappe delle pagine",
 					"frequency": "In continuo"
+				},
+				"geonames": {
+					"use": "Altri nomi dei luoghi, con cui la ricerca li trova: le frazioni e le località principali di un comune che porta un altro nome (Lampedusa, nel comune di Lampedusa e Linosa; Fregene, in quello di Fiumicino)",
+					"frequency": "In continuo, dai contributori di GeoNames; riletti a ogni importazione dei luoghi"
 				}
 			},
 			"iodl": "IODL 2.0",
