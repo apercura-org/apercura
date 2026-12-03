@@ -54,6 +54,13 @@ export type SearchAliases = {
 	 * name), never read as a listing.
 	 */
 	readonly institutions?: Readonly<Record<string, string>>;
+	/**
+	 * Abbreviations of the words a place of care's name spells out, keyed by the abbreviation,
+	 * with those words ("UZ": "Universitair Ziekenhuis"): a name typed with one is also searched
+	 * with its words ("UZ Gent" finds "Universitair Ziekenhuis Gent"). The abbreviation may also
+	 * name a listing (`listings`), as "UZ" names the hospitals.
+	 */
+	readonly abbreviations?: Readonly<Record<string, string>>;
 };
 
 /** A market's aliases by language. Every language of a market's table works on all its pages. */

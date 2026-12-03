@@ -266,6 +266,26 @@ test("a kind Sweden does not list says so, in Swedish", async ({ page }) => {
 	await expect(page.getByText(/finns inte i katalogen ännu/).first()).toBeVisible();
 });
 
+test("“sjukhus” is a hospital, which Sweden does not list, never its pharmacies (#352)", async ({
+	page,
+	request,
+}) => {
+	const listings = async (q: string) => {
+		const input = encodeURIComponent(JSON.stringify({ json: { q, locale: "sv-SE" } }));
+		const response = await request.get(`/api/trpc/search.who?input=${input}`);
+		expect(response.ok()).toBe(true);
+		const body = (await response.json()) as {
+			result: { data: { json: { listings: { slug: string }[] } } };
+		};
+		return body.result.data.json.listings.map((listing) => listing.slug);
+	};
+	// "sjukhusapotek", a pharmacy's word, starts with it: suggested once typed.
+	expect(await listings("sjukhus")).toEqual([]);
+	expect(await listings("sjukhusapo")).toEqual(["apoteken"]);
+	await page.goto("/se/sok?quoi=sjukhus");
+	await expect(page.getByText(/finns inte i katalogen ännu/).first()).toBeVisible();
+});
+
 test("the sitemaps list Sweden's pages under /sitemaps/se", async ({ request }) => {
 	const index = await (await request.get("/sitemap.xml")).text();
 	expect(index).toContain("/sitemaps/se/");

@@ -100,6 +100,12 @@ export const BE_SEARCH_ALIASES = {
 			"kortverblijf",
 			"assistentiewoning",
 		],
+		// The university hospitals' names spell "UZ" out ("Universitair Ziekenhuis Gent",
+		// "Universitaire Ziekenhuizen … Leuven"), as some general hospitals' do "AZ" (#352).
+		abbreviations: {
+			UZ: "Universitair Ziekenhuis",
+			AZ: "Algemeen Ziekenhuis",
+		},
 	},
 	fr: {
 		listings: {

@@ -58,6 +58,20 @@ describe("nameQueriesOf", () => {
 			"Medyczne Laboratorium Diagnostyka",
 		]);
 	});
+
+	it("adds the words an abbreviation of a name spells out (#352)", () => {
+		expect(nameQueriesOf("UZ Gent", "BE").map((query) => query.full)).toEqual([
+			"UZ Gent",
+			"Universitair Ziekenhuis Gent",
+		]);
+		expect(nameQueriesOf("uz leuven", "BE").map((query) => query.words)).toEqual([
+			["leuven"],
+			["leuven"],
+		]);
+		// The abbreviation alone is the hospitals' listing, not a name; another market's is a name.
+		expect(nameQueriesOf("UZ", "BE")).toHaveLength(1);
+		expect(nameQueriesOf("UZ Gent", "NL")).toHaveLength(1);
+	});
 });
 
 describe("a Slovenian health centre (#288)", () => {

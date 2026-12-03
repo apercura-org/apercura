@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	labelForms,
 	listingLabel,
+	listingsNamedWithin,
 	normalizeText,
 	resolveListing,
 	resolveSearchTerm,
@@ -60,6 +61,16 @@ describe("listing index", () => {
 		expect(resolveListing("cardi")).toBeNull();
 		expect(resolveListing("cardiolo")).toBe("cardiologue");
 		expect(resolveListing("Dupont")).toBeNull();
+	});
+
+	it("reads the kinds of care a name is typed with (#352)", () => {
+		expect(listingsNamedWithin("Stryn apotek", "NO")).toEqual(["apotek"]);
+		expect(listingsNamedWithin("Oslo legevakt", "NO")).toEqual(["legevakter"]);
+		expect(listingsNamedWithin("UZ Gent", "BE")).toEqual(["ziekenhuizen"]);
+		expect(listingsNamedWithin("Universitair Ziekenhuis Leuven", "BE")).toContain("ziekenhuizen");
+		// Never a typo away, never a word of a person's name.
+		expect(listingsNamedWithin("Stryn apotk", "NO")).toEqual([]);
+		expect(listingsNamedWithin("Marie Dupont", "FR")).toEqual([]);
 	});
 
 	it("suggests and resolves each market's own listings only", () => {

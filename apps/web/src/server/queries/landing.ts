@@ -166,8 +166,9 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 
 /**
  * Places a listing page links to: every commune of the department (by count),
- * the nearest communes of a commune, the local authorities of a UK region, or the
- * departments of the market (the UK: its regions and nations).
+ * the eight nearest communes of a commune (nearest first, as the page lists them, #352), the
+ * local authorities of a UK region, or the departments of the market (the UK: its regions and
+ * nations).
  */
 async function nearbyPlaces(
 	country: string,

@@ -11,7 +11,7 @@ import { CARE_KINDS } from "@apercura/core/taxonomy";
 import type { Sql } from "@apercura/db";
 import type { PendingQuery, Row, TransactionSql } from "postgres";
 import type { MarketCountry } from "~/i18n/locales";
-import { normalizeText } from "~/lib/listing-index";
+import { listingsNamedWithin, normalizeText } from "~/lib/listing-index";
 import { type NameQuery, nameQueriesOf } from "~/lib/name-query";
 import { isDepartmentCity, isRegionCity, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
@@ -178,6 +178,29 @@ function nameMatch(
 const PHARMACY_LISTINGS: string[] = [...Object.values(CARE_KINDS.pharmacy), "parafarmacie"];
 
 /**
+ * A row's rank by the kind of care a name search names beside the name (`listingsNamedWithin`:
+ * "Stryn apotek", "UZ Gent", "Oslo legevakt"), within a name rank: first the places of that
+ * kind in a town the text names ("Vitusapotek Stryn", in Stryn), then the others of that kind
+ * ("Universitaire Ziekenhuizen … Leuven, Campus Pellenberg", in Lubbeek), then the rest (the
+ * dental clinics, care homes and GP offices of the town's name). Constant when the text names
+ * no kind: the town is read for the rows of the kind only.
+ */
+function kindNamedRank(
+	sql: Sql,
+	text: string,
+	country: string,
+	listing: PendingQuery<Row[]>,
+	town: PendingQuery<Row[]>,
+) {
+	const slugs = listingsNamedWithin(text, country as MarketCountry);
+	if (slugs.length === 0) return sql`NULL::integer`;
+	return sql`CASE WHEN NOT coalesce(${listing} = ANY (${slugs}::text[]), false) THEN 2
+		WHEN position(' ' || directory.text_norm(${town}) || ' '
+			IN ' ' || ${normalisedOnce(sql, text)} || ' ') > 0 THEN 0
+		ELSE 1 END`;
+}
+
+/**
  * The search documents of one market, as the names' trigram indexes key them (0046): a lookup
  * by name reads its market's candidates only, never every market's (#288).
  */
@@ -187,6 +210,10 @@ const documentInMarket = (sql: Sql, country: string) =>
 /** A search document's kind rank within a name rank: pharmacies after the rest. */
 const documentKindRank = (sql: Sql) =>
 	sql`coalesce(sd.listing_slug = ANY (${PHARMACY_LISTINGS}::text[]), false)`;
+
+/** A search document's rank by the kind and town a name search names (`kindNamedRank`). */
+const documentKindNamedRank = (sql: Sql, text: string, country: string) =>
+	kindNamedRank(sql, text, country, sql`sd.listing_slug`, sql`sd.payload->'site'->>'placeName'`);
 
 /**
  * Whether a search document names an establishment: the facilities of the markets that list
@@ -228,7 +255,8 @@ export async function suggestPractitioners(
 			sd.payload->'site'->>'practiceKind' AS "practiceKind"
 		FROM directory.search_docs sd
 		WHERE sd.indexable AND ${documentInMarket(sql, country)} AND ${name.where}
-		ORDER BY ${name.order}, ${documentKindRank(sql)}, ${name.rest}, sd.practitioner_id
+		ORDER BY ${name.order}, ${documentKindNamedRank(sql, query, country)}, ${documentKindRank(sql)},
+			${name.rest}, sd.practitioner_id
 		LIMIT ${limit}
 	`;
 }
@@ -535,14 +563,21 @@ export type EstablishmentResult = EstablishmentSuggestion & {
  * practitioner with a page practising there, as the page itself asks), matched as
  * practitioners' names are (`nameMatch`) on both their names, the directory's and FINESS's
  * (`site_name_norm`, its trigram index `sites_name_norm_trgm_idx`, 0039), hospitals first
- * within a rank, then health centres, then the rest. With a place, those in it (its
- * arrondissements, or the communes of a department), as a search's practitioners.
+ * within a rank, then health centres, then the rest; a kind the text names beside the name
+ * first ("Pharmacie Martin", `kindNamedRank`). With a place, those in it (its arrondissements,
+ * or the communes of a department), as a search's practitioners.
+ *
+ * `strict`: only the names each word typed starts, or the name itself (`nameMatch`'s first two
+ * ranks), never a near spelling nor a name that shares a few letters with the text: the
+ * suggestions for a text that names care ("kiné": the physiotherapists' listing, never "CMP
+ * Enfants Diatkine" nor "Clinique … Kantys", #352).
  */
 export async function findEstablishments(input: {
 	query: string;
 	country?: string;
 	placeId?: number;
 	limit: number;
+	strict?: boolean;
 }): Promise<EstablishmentResult[]> {
 	const sql = getSql();
 	const country = input.country ?? "FR";
@@ -572,6 +607,7 @@ export async function findEstablishments(input: {
 		) own ON true
 		WHERE s.slug IS NOT NULL AND s.removed_at IS NULL AND pl.country = ${country}
 			AND ${name.where}
+			${input.strict ? sql`AND ${name.order} <= 1` : sql``}
 			${
 				placeId
 					? sql`AND EXISTS (
@@ -588,6 +624,7 @@ export async function findEstablishments(input: {
 				WHERE a.site_id = s.id AND a.removed_at IS NULL AND NOT a.hidden
 					AND a.practice_kind IN ('office', 'health_center', 'hospital'))
 		ORDER BY ${name.order},
+			${kindNamedRank(sql, input.query, country, sql`own.listing_slug`, sql`pl.name`)},
 			CASE s.kind WHEN 'hospital' THEN 0 WHEN 'health_center' THEN 1 ELSE 2 END,
 			${name.rest}, s.id
 		LIMIT ${input.limit}
@@ -655,13 +692,17 @@ export async function practiceSitesNamed(input: {
 	return rows.filter((row) => row.tier === best).map((row) => Number(row.id));
 }
 
-/** Establishments for "Qui ?" (`findEstablishments`), in the market searched. */
+/**
+ * Establishments for "Qui ?" (`findEstablishments`), in the market searched; `strict` for a text
+ * that names care.
+ */
 export async function suggestEstablishments(
 	query: string,
 	limit = 4,
 	country = "FR",
+	strict = false,
 ): Promise<EstablishmentSuggestion[]> {
-	const rows = await findEstablishments({ query, country, limit });
+	const rows = await findEstablishments({ query, country, limit, strict });
 	return rows.map(({ slug, name, kind, listingSlug, placeName }) => ({
 		slug,
 		name,
@@ -1146,8 +1187,9 @@ export async function searchPractitioners(input: {
 	const order = () =>
 		point
 			? sql`sd.location <-> ${point}, sd.practitioner_id`
-			: byName
-				? sql`${byName.order}, ${documentKindRank(sql)}, ${byName.rest}, sd.practitioner_id`
+			: byName && name
+				? sql`${byName.order}, ${documentKindNamedRank(sql, name, country)}, ${documentKindRank(sql)},
+					${byName.rest}, sd.practitioner_id`
 				: sql`sd.name_norm, sd.practitioner_id`;
 	const offset = (input.page - 1) * SEARCH_PAGE_SIZE;
 	const online = bookingEnabled() && countryAdapter(country).features.booking;

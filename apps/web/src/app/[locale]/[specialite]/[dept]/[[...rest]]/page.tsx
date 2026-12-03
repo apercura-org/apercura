@@ -370,6 +370,8 @@ export default async function LandingPage({ params }: Props) {
 							),
 							count: item.practitionerCount,
 						}))}
+						// A commune's neighbours come nearest first (`nearbyPlaces`), never by count.
+						nearest={!isTop}
 					/>
 				) : null}
 

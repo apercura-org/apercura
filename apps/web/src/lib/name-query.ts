@@ -48,16 +48,27 @@ export function nameQueryOf(text: string, country: MarketCountry): NameQuery {
 }
 
 /**
- * The name queries of a "Qui ?" text: the text itself and, for a proper name of one institution
- * (`institutions` of the market's search aliases: "CHUV", "HUG"), the name its pages carry.
+ * The name queries of a "Qui ?" text: the text itself; for a proper name of one institution
+ * (`institutions` of the market's search aliases: "CHUV", "HUG"), the name its pages carry; and
+ * for a text holding an abbreviation of a name's words (`abbreviations`: "UZ Gent"), the text
+ * with those words ("Universitair Ziekenhuis Gent", #352).
  */
 export function nameQueriesOf(text: string, country: MarketCountry): NameQuery[] {
 	const typed = normalizeText(text);
 	const queries = [nameQueryOf(text, country)];
+	const spelt = new Map<string, string>();
 	for (const aliases of Object.values(SEARCH_ALIASES[country])) {
 		for (const [word, name] of Object.entries(aliases.institutions ?? {})) {
 			if (normalizeText(word) === typed) queries.push(nameQueryOf(name, country));
 		}
+		for (const [abbreviation, words] of Object.entries(aliases.abbreviations ?? {})) {
+			spelt.set(normalizeText(abbreviation), words);
+		}
+	}
+	const tokens = tokensOf(text);
+	if (tokens.length > 1 && tokens.some((token) => spelt.has(normalizeText(token)))) {
+		const expanded = tokens.map((token) => spelt.get(normalizeText(token)) ?? token).join(" ");
+		queries.push(nameQueryOf(expanded, country));
 	}
 	return queries;
 }

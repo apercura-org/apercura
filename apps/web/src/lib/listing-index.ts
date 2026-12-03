@@ -228,10 +228,24 @@ function prefixMatch(queryWords: string[], key: string): boolean {
 	return queryWords.every((word) => words.some((candidate) => candidate.startsWith(word)));
 }
 
+/** True when every word of the query is a whole word of the key, either singular or plural. */
+function wholeWordMatch(queryWords: string[], key: string): boolean {
+	const words = new Set(key.split(" ").flatMap((word) => [word, singularOf(word)]));
+	return queryWords.every((word) => words.has(word) || words.has(singularOf(word)));
+}
+
 /**
  * Listing labels matching the query by word prefix, shortest label first. When none does, those
  * the words being typed start with a typo or two ("cardilo", "Kinderartz", "farmcia":
  * `typedStartCost`), the closest only, so a tie suggests each of them.
+ *
+ * A query that names care exactly in the market's words (`resolveSearchTerm`) is read as that
+ * care, never as the start of another word: the listing it names comes first ("Arzt", general
+ * practice, before "Ärzte"; "cardio" before "Chirurgien thoracique et cardiovasculaire"), and
+ * care the market does not list suggests no listing whose word merely starts with it, nor one a
+ * typo away ("sjukhus", hospitals, which Sweden does not list, never suggests the pharmacies
+ * for "sjukhusapotek"; "audiologist" never suggests cardiologists). A listing whose words hold
+ * each word typed whole stays.
  */
 export function suggestListings(query: string, locale: Locale, limit = 5): ListingEntry[] {
 	const words = normalizeText(query).split(" ").filter(Boolean);
@@ -241,6 +255,18 @@ export function suggestListings(query: string, locale: Locale, limit = 5): Listi
 	const matches = indexFor(locale).filter((entry) =>
 		entry.keys.some((key) => prefixMatch(words, key)),
 	);
+	const term = exactTermIn(queryForms(query), marketOf(locale));
+	if (term?.kind === "listing") {
+		const named = indexFor(locale).find((entry) => entry.slug === term.slug);
+		const others = matches.filter((entry) => entry !== named).sort(byLabel);
+		return [...(named ? [named] : []), ...others].slice(0, limit);
+	}
+	if (term?.kind === "unlisted") {
+		return matches
+			.filter((entry) => entry.keys.some((key) => wholeWordMatch(words, key)))
+			.sort(byLabel)
+			.slice(0, limit);
+	}
 	if (matches.length > 0) return matches.sort(byLabel).slice(0, limit);
 	return typoStartIndexFor(locale).closest(words).sort(byLabel).slice(0, limit);
 }
@@ -599,6 +625,28 @@ function closestSlugIn(forms: string[], country: MarketCountry): string | null {
 function misspeltListingIn(forms: string[], country: MarketCountry): SearchTerm | null {
 	const slug = misspeltSlugIn(forms, country);
 	return slug !== null && listedIn(slug, country) ? { kind: "listing", slug } : null;
+}
+
+/** The longest run of words `listingsNamedWithin` reads as one ("centre médico psychologique"). */
+const LONGEST_KIND_WORDS = 4;
+
+/**
+ * The listings of a market that words of a query name beside its other words ("Stryn apotek":
+ * the pharmacies; "UZ Gent": the hospitals; "Oslo legevakt": the out-of-hours clinics): each run
+ * of up to four of its words naming one exactly, in the market's words (`resolveSearchTerm`,
+ * without typos). A name search ranks the places of those kinds first (#352).
+ */
+export function listingsNamedWithin(query: string, country: MarketCountry): string[] {
+	const words = foldText(query).split(" ").filter(Boolean);
+	const slugs = new Set<string>();
+	for (let start = 0; start < words.length; start++) {
+		const end = Math.min(words.length, start + LONGEST_KIND_WORDS);
+		for (let stop = start + 1; stop <= end; stop++) {
+			const term = exactTermIn(queryForms(words.slice(start, stop).join(" ")), country);
+			if (term?.kind === "listing") slugs.add(term.slug);
+		}
+	}
+	return [...slugs];
 }
 
 /** The listing slug of a market a query names (`resolveSearchTerm`), or null. */

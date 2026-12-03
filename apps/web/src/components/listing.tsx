@@ -390,7 +390,9 @@ export async function CountLinks({
 /**
  * The narrowing of a listing, before its results: its places (the communes of a department, a
  * commune's neighbours, a region's local authorities) as plain links, the busiest few shown and
- * the others behind a disclosure that works without JavaScript.
+ * the others behind a disclosure that works without JavaScript. A commune's neighbours keep
+ * their order, nearest first (`nearest`): Koper's are Izola and Piran before Nova Gorica, however
+ * many practitioners each lists (#352).
  */
 export async function PlaceChoice({
 	locale,
@@ -398,6 +400,7 @@ export async function PlaceChoice({
 	id,
 	title,
 	items,
+	nearest = false,
 }: {
 	locale: Locale;
 	/** The listing whose places these are: its words count them. */
@@ -406,11 +409,15 @@ export async function PlaceChoice({
 	id: string;
 	title: string;
 	items: readonly HrefCount[];
+	/** The items are a place's neighbours, nearest first: shown in that order. */
+	nearest?: boolean;
 }) {
 	const t = euphonic(await getTranslations({ locale, namespace: "Listing" }), locale);
 	const { links, count } = await countLinks(
 		locale,
-		[...items].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, locale)),
+		nearest
+			? items
+			: [...items].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, locale)),
 		listingSlug,
 	);
 	return (
