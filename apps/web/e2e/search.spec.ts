@@ -449,8 +449,10 @@ test.describe("a place of another market", () => {
 		["/cz/hledat?quoi=nemocnice&ou=Warszawa", "/pl/szpitale/warszawa"],
 		// Austria lists none: "hôpital" (France's hospitals since #323) is care it does not list.
 		[`/fr/recherche?quoi=${encodeURIComponent("hôpital")}&ou=Wien`, "/at/suche?ou=Wien"],
-		// Germany lists no dentists: its search, with the place set; Germany by name: its home.
-		["/fr/recherche?quoi=dentiste&ou=Berlin", "/de/suche?ou=Berlin"],
+		// Germany lists the dental practices OpenStreetMap maps (#376): its listing for Berlin; it
+		// lists no midwives: its search, with the place set; Germany by name: its home.
+		["/fr/recherche?quoi=dentiste&ou=Berlin", "/de/zahnarztpraxen/berlin"],
+		["/fr/recherche?quoi=sage-femme&ou=Berlin", "/de/suche?ou=Berlin"],
 		["/fr/recherche?ou=Allemagne", "/de"],
 		["/de/suche?quoi=Zahnarzt&ou=Paris", "/fr-de/chirurgien-dentiste/75-paris"],
 		["/fr-en/search?quoi=GP&ou=Glasgow", "/gb/gp-practices/glasgow-city/glasgow"],

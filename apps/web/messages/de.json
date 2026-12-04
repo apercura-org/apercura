@@ -6642,7 +6642,7 @@
 	},
 	"DataDe": {
 		"metaTitle": "Daten und Quellen (Deutschland) · Apercura",
-		"metaDescription": "Woher die deutschen Seiten stammen (Destatis, Apotheken-, Pflegeheim- und Hospizlisten der Länder, Praxen aus OpenStreetMap) und wie Sie eine Seite berichtigen oder entfernen.",
+		"metaDescription": "Woher die deutschen Seiten stammen (Destatis, Listen der Länder, OpenStreetMap) und wie Sie eine Seite berichtigen oder entfernen.",
 		"title": "Daten und Quellen",
 		"lead": "Jede deutsche Seite beruht auf öffentlichen Daten. Hier steht, woher sie stammen, unter welchen Bedingungen und mit welcher Namensnennung, wann sie aktualisiert wurden und wie Sie eine Seite berichtigen oder entfernen lassen.",
 		"status": {

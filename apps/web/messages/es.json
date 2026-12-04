@@ -6640,7 +6640,7 @@
 	},
 	"DataDe": {
 		"metaTitle": "Data and sources (Germany) · Apercura",
-		"metaDescription": "Where the German pages come from (Destatis, the Länder’s lists of pharmacies, care homes and hospices, practices from OpenStreetMap) and how to correct or remove a page.",
+		"metaDescription": "Where the German pages come from (Destatis, the Länder’s lists, OpenStreetMap) and how to correct or remove a page.",
 		"title": "Data and sources",
 		"lead": "Every German page is built from public data. Here is where it comes from, under which conditions and attribution, when it was updated, and how to correct or remove a page.",
 		"status": {

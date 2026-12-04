@@ -1,8 +1,8 @@
 {
 	"Metadata": {
-		"description": "Krankenhäuser und Kliniken Deutschlands nach dem Krankenhausverzeichnis, Apotheken, Pflegeheime und Hospize der Länder mit offenen Listen, dazu Arzt- und Zahnarztpraxen aus OpenStreetMap.",
-		"proDescription": "Eine sachliche Seite für jedes Krankenhaus, jede Klinik, Apotheke, jedes Pflegeheim und Hospiz der offenen Verzeichnisse und jede Praxis aus OpenStreetMap, kostenlos zu beanspruchen.",
-		"homeTitle": "Apercura · Krankenhäuser, Arztpraxen und Pflegeheime in Deutschland"
+		"description": "Krankenhäuser und Kliniken (Krankenhausverzeichnis), Apotheken, Pflegeheime und Hospize offener Länderlisten, Arzt- und Zahnarztpraxen aus OpenStreetMap.",
+		"proDescription": "Eine sachliche Seite für jedes Krankenhaus, jede Klinik, Apotheke, jedes Pflegeheim, Hospiz und jede Praxis aus OpenStreetMap, kostenlos zu beanspruchen.",
+		"homeTitle": "Apercura · Krankenhäuser und Arztpraxen in Deutschland"
 	},
 	"Site": {
 		"runningHead": "Offenes Verzeichnis der Krankenhäuser, Kliniken und Praxen in Deutschland",
@@ -135,7 +135,7 @@
 	},
 	"Directory": {
 		"metaTitle": "Krankenhäuser, Kliniken und Praxen nach Ort · Apercura",
-		"metaDescription": "Die Länder und Kreise Deutschlands mit ihren Krankenhäusern und Kliniken (Destatis), den Apotheken, Pflegeheimen und Hospizen der offenen Länderlisten und den Praxen aus OpenStreetMap.",
+		"metaDescription": "Die Länder und Kreise mit ihren Krankenhäusern und Kliniken (Destatis), Apotheken, Pflegeheimen und Hospizen der Länderlisten und Praxen aus OpenStreetMap.",
 		"lead": "{count, plural, one {# Einrichtung, nach Land und Kreis.} other {# Einrichtungen, nach Land und Kreis.}}",
 		"otherRegion": "Weitere Orte",
 		"emptyBody": "Die Verzeichnisse wurden auf diesem Server noch nicht importiert. Schauen Sie nach dem nächsten Import wieder vorbei.",
