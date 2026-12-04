@@ -2986,7 +2986,7 @@ and physiotherapists' practices come from OpenStreetMap, the source `osm` of `et
 (`src/sources/de/osm.ts`).
 
 - **Extract.** One Overpass API query per Land (its `ISO3166-2` boundary, `admin_level=4`), one
-  after the other with a 5-second pause, each tried up to five times (60, 120, 180, 240 s apart:
+  after the other with a 5-second pause, each tried up to five times, with an exponential backoff (60, 120, 240, 480 s:
   the public server answers 502 and 504 when busy, and a 200 with a "runtime error" remark when
   it stops a query, read as a failure); a Land that still fails, or answers no
   practice, leaves the whole source out of the run, which keeps its pages. Selected:
@@ -3038,8 +3038,14 @@ and physiotherapists' practices come from OpenStreetMap, the source `osm` of `et
   name); a building of practices (`Ärztehaus`, `Ärztezentrum`, `Gesundheitszentrum`); a disused
   practice; a practice mapped twice (its node and its building, one name at one address: the
   node's). A practice the registers already list, at the same postcode under the same name (a
-  hospital's psychiatric outpatient clinic mapped as a doctor's practice), is not staged
-  (`osmDuplicates`, `stats.staged.osmDuplicates`): one place of care, one page, the register's.
+  hospital's psychiatric outpatient clinic or day clinic, a private clinic, mapped as a doctor's
+  practice), is not staged (`osmDuplicates`, `stats.staged.osmDuplicates`): one place of care,
+  one page, the register's. The same name is the same words but the town's, one name the start
+  of the other, or at least two words in common making three quarters of the shorter name and
+  half of the longer (`sameFacilityName`); a medical care centre (MVZ), a practice, or a practice
+  "am Klinikum" or "im Krankenhaus" is never a register's facility, whatever it shares with one.
+  On the extract of 4 December 2026, 23 practices were left out so, of them two practices on a
+  hospital's grounds that the rule takes for the hospital.
 - **Never read**: e-mail addresses, opening hours, operators, descriptions and notes. A phone
   number of practices at more than three addresses is a call centre's and is not stored.
 - **Keys.** `DE-OSM`, the object's type letter and id (`n123456`, `w42`, `r7`), in the URL after

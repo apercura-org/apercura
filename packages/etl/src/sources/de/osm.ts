@@ -228,7 +228,8 @@ export async function fetchOsmExtract(options: OsmFetchOptions): Promise<OsmExtr
 			} catch (error) {
 				lastError = error instanceof Error ? error.message : String(error);
 				options.log?.(`osm: ${iso} attempt ${attempt} failed (${lastError})`);
-				if (attempt < attempts) await sleep(retry * attempt);
+				// Exponential backoff, as the public server asks when it is at capacity (502, 504).
+				if (attempt < attempts) await sleep(retry * 2 ** (attempt - 1));
 			}
 		}
 		if (lastError) throw new Error(lastError);

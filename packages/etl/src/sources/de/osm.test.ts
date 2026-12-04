@@ -329,6 +329,17 @@ describe("OpenStreetMap's practices in Germany (#376)", () => {
 		).toBe(true);
 		expect(sameFacilityName("Praxis Dr. Probe", "Klinikum Musterstadt")).toBe(false);
 		expect(sameFacilityName("Notfallpraxis Musterstadt", "Klinikum Beispielhausen")).toBe(false);
+		expect(sameFacilityName("Zahnklinik Probe", "Zahnklinik PROBE Potsdamer Platz")).toBe(true);
+		// A practice on a hospital's grounds, a medical care centre, a practice of the same town:
+		// places of care of their own.
+		expect(sameFacilityName("MVZ am Klinikum Musterstadt", "Klinikum Musterstadt")).toBe(false);
+		expect(sameFacilityName("Urologie am Probe-Hospital", "Probe-Hospital Musterstadt")).toBe(
+			false,
+		);
+		expect(
+			sameFacilityName("Augenzentrum Musterstadt-Mitte", "Klinikum Musterstadt", "Musterstadt"),
+		).toBe(false);
+		expect(sameFacilityName("Praxis Schöneberg", "Klinik Schöneberg")).toBe(false);
 		const site = (postcode: string) => ({
 			source: "x",
 			source_key: "x",

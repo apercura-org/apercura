@@ -324,18 +324,51 @@ const nameWords = (name: string) =>
 			.filter((word) => word.length >= 3 && !COMMON_WORDS.has(word)),
 	);
 
+/** Lowercase letters and digits only, umlauts spelled out: how two whole names are compared. */
+const compact = (name: string) =>
+	name
+		.toLowerCase()
+		.replace(/ß/g, "ss")
+		.replace(/ä/g, "ae")
+		.replace(/ö/g, "oe")
+		.replace(/ü/g, "ue")
+		.normalize("NFKD")
+		.replace(/\p{Mark}/gu, "")
+		.replace(/[^a-z0-9]+/g, "");
+
 /**
- * True when two names at one postcode name one place of care: the words of one are all words of
- * the other (`Psychiatrische Institutsambulanz Musterstadt` and `Klinikum Musterstadt –
- * Psychiatrische Institutsambulanz`), or they share at least two thirds of their words.
+ * A practice by its name, never a register's facility, whatever it shares with one: a medical
+ * care centre (MVZ), a practice, a practice "am Klinikum" or "im Krankenhaus" (on a hospital's
+ * grounds, a place of care of its own).
  */
-export function sameFacilityName(a: string, b: string): boolean {
-	const left = nameWords(a);
-	const right = nameWords(b);
+const PRACTICE_NAME =
+	/\b(?:mvz|medizinische[sn]?\s+versorgungszentr\w*|\w*praxis|\w*praxen)\b|\b(?:am|im)\s+(?:[\w.-]+\s+)?[\w-]*(?:krankenhaus|klinikum|hospital|klinik)\b/i;
+
+/**
+ * True when two names at one postcode name one place of care, the town's own words aside (a
+ * practice and a hospital of one town share its name, not their identity): the same name
+ * (`Klinik & Gesundheitszentrum am Kurpark`), one name the start of the other (`Zahnklinik
+ * Medeco`, `Zahnklinik MEDECO Potsdamer Platz`), or at least two words in common that make three
+ * quarters of the shorter name and half of the longer (`Psychiatrische Institutsambulanz
+ * Musterstadt`, `Klinikum Musterstadt – Psychiatrische Institutsambulanz`). An MVZ "am Klinikum"
+ * is no clinic's page: it shares one word with it.
+ */
+export function sameFacilityName(a: string, b: string, town = ""): boolean {
+	if (PRACTICE_NAME.test(a)) return false;
+	const ignored = nameWords(town);
+	const left = new Set([...nameWords(a)].filter((word) => !ignored.has(word)));
+	const right = new Set([...nameWords(b)].filter((word) => !ignored.has(word)));
 	if (left.size === 0 || right.size === 0) return false;
+	const [short, long] = [compact(a), compact(b)].sort((x, y) => x.length - y.length);
+	if (short && long && (short === long || (short.length >= 10 && long.startsWith(short)))) {
+		return true;
+	}
 	const shared = [...left].filter((word) => right.has(word)).length;
-	const smaller = Math.min(left.size, right.size);
-	return shared === smaller || shared / Math.max(left.size, right.size) >= 2 / 3;
+	return (
+		shared >= 2 &&
+		shared >= 0.75 * Math.min(left.size, right.size) &&
+		shared >= 0.5 * Math.max(left.size, right.size)
+	);
 }
 
 /**
@@ -360,9 +393,14 @@ export function osmDuplicates(
 	const duplicates = new Set<string>();
 	batch.people.forEach((person, index) => {
 		if (person.id_scheme !== "DE-OSM") return;
-		const postcode = batch.sites[index]?.postcode;
-		if (!postcode) return;
-		if ((byPostcode.get(postcode) ?? []).some((name) => sameFacilityName(person.name, name))) {
+		const site = batch.sites[index];
+		if (!site?.postcode) return;
+		const town = site.city;
+		if (
+			(byPostcode.get(site.postcode) ?? []).some((name) =>
+				sameFacilityName(person.name, name, town),
+			)
+		) {
 			duplicates.add(person.national_id);
 		}
 	});
