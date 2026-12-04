@@ -389,7 +389,7 @@ test("the German data page credits OpenStreetMap and offers its practices under 
 		"osm_type,osm_id,osm_url,name,kind,fields,street,postcode,city,municipality_code,latitude,longitude,phone,website",
 	);
 	expect(lines).toContain(
-		"node,9000000001,https://www.openstreetmap.org/node/9000000001,Dr. med. Erika Probefrau,hausarztpraxen,Allgemeinmedizin,Fiktivweg 12,07743,Jena,16053000,50.9301,11.5862,+493641999101,https://www.praxis-probefrau.invalid/",
+		"node,9000000001,https://www.openstreetmap.org/node/9000000001,Dr. med. Erika Probefrau,hausarztpraxen,Allgemeinmedizin,Fiktivweg 12,07743,Jena,16053000,50.9334,11.594,+493641999101,https://www.praxis-probefrau.invalid/",
 	);
 	// The register's facilities are not OpenStreetMap's: never in the export.
 	expect(lines.some((line) => line.includes("Universitätsklinikum"))).toBe(false);
@@ -432,6 +432,7 @@ test("Germany's sitemaps list its pages at their German paths", async ({ request
 	expect(facilities).toContain(`${HOSPITAL}</loc>`);
 	expect(facilities).toContain(`${CARE_HOME_NW}</loc>`);
 	expect(facilities).toContain(`${HOSPICE_TH}</loc>`);
+	expect(facilities).toContain(`${PRACTICE}</loc>`);
 	expect(facilities).not.toContain("/praticien/");
 	const listings = await sitemapOf(request, "de", "listes");
 	// Potsdam, a kreisfreie Stadt: its Kreis's listing, never a city listing of its own.

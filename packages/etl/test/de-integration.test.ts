@@ -531,8 +531,8 @@ describe.skipIf(!url)("etl:de on synthetic fixtures, next to France and Spain", 
 			phone: "+493641999101",
 			commune_label: "Jena",
 		});
-		expect(jena?.lat).toBeCloseTo(50.9301, 4);
-		expect(jena?.lon).toBeCloseTo(11.5862, 4);
+		expect(jena?.lat).toBeCloseTo(50.9334, 4);
+		expect(jena?.lon).toBeCloseTo(11.594, 4);
 		expect(await qualifications(jena?.id ?? 0)).toEqual([
 			{ source: "fachrichtung", code: "general", label: "Allgemeinmedizin" },
 			{ source: "website", code: "url", label: "https://www.praxis-probefrau.invalid/" },

@@ -2076,8 +2076,8 @@
 				{
 					"type": "node",
 					"id": 9000000001,
-					"lat": 50.9301,
-					"lon": 11.5862,
+					"lat": 50.9334,
+					"lon": 11.594,
 					"tags": {
 						"amenity": "doctors",
 						"healthcare": "doctor",

@@ -272,7 +272,7 @@ describe("OpenStreetMap's practices in Germany (#376)", () => {
 			city: "Jena",
 			stateCode: "16",
 			phone: "+493641999101",
-			point: { longitude: 11.5862, latitude: 50.9301 },
+			point: { longitude: 11.594, latitude: 50.9334 },
 			qualifications: [
 				{ source: "fachrichtung", code: "general", label: "Allgemeinmedizin" },
 				{ source: "website", code: "url", label: "https://www.praxis-probefrau.invalid/" },

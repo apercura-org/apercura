@@ -31,7 +31,7 @@ const node = (
 export const DE_NAMED_OSM: DeOsmCase[] = [
 	// A general practice in Jena, a person's name as its name: the page the e2e specs open, found
 	// by a search for its postcode.
-	node(1, "16", 50.9301, 11.5862, {
+	node(1, "16", 50.9334, 11.594, {
 		amenity: "doctors",
 		healthcare: "doctor",
 		"healthcare:speciality": "general",
