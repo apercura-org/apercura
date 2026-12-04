@@ -135,10 +135,12 @@ export const searchRouter = createTRPCRouter({
 			return {
 				postcodes: postcodes.map((postcode) => ({
 					code: postcode.code,
-					// The place it is in, in the form's language, else its source's town.
-					town: postcode.place
-						? named(postcode.place.kind, postcode.place.code, postcode.place.name)
-						: postcode.town,
+					// The place it is in, in the form's language, else its source's town, which names
+					// it too where the place is a district of its city ("10000 Zagreb", #378).
+					town:
+						postcode.place && !postcode.byTown
+							? named(postcode.place.kind, postcode.place.code, postcode.place.name)
+							: postcode.town,
 				})),
 				places: places.map((place) => ({
 					id: place.id,

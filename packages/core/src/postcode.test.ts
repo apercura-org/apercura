@@ -5,6 +5,7 @@ import {
 	isPlaceNameText,
 	leadingSearchPostcode,
 	parseSearchPostcode,
+	postcodeNamedByTown,
 	postcodePointCodes,
 	postcodePrefixes,
 	searchPostcodeOf,
@@ -267,5 +268,70 @@ describe("postcodes searched around their point (#366)", () => {
 		expect(postcodePrefixes("GB", "SW1A 1AA")).toEqual([]);
 		expect(postcodePrefixes("IE", "D02 X285")).toEqual([]);
 		expect(postcodePrefixes("MT", "VLT 1000")).toEqual([]);
+	});
+});
+
+describe("a postcode named after its town or its place (#378)", () => {
+	const named = (
+		town: string | null,
+		name: string,
+		departmentName: string | null,
+		ownCode = false,
+	) => postcodeNamedByTown({ town, place: { name, departmentName }, ownCode });
+
+	it("names a code after its city where the place is one of the city's districts", () => {
+		// Croatia: Zagreb's districts are communes of the City of Zagreb; 10000 is all of theirs.
+		expect(named("Zagreb", "Gornji grad - Medveščak", "Grad Zagreb")).toBe(true);
+		expect(named("Zagreb", "Novi Zagreb - zapad", "Grad Zagreb")).toBe(true);
+		// A post office of a district of Zagreb names its codes.
+		expect(named("Zagreb-Sloboština", "Novi Zagreb - istok", "Grad Zagreb")).toBe(true);
+		// Estonia: Tallinn's districts are settlements of the municipality of Tallinn.
+		expect(named("Tallinn", "Kesklinna linnaosa", "Tallinn")).toBe(true);
+		expect(named("Kohtla-Järve", "Järve linnaosa", "Kohtla-Järve linn")).toBe(true);
+		// A village of a town's municipality, which the town's post office serves.
+		expect(named("Narva-Jõesuu", "Meriküla", "Narva-Jõesuu linn")).toBe(true);
+		// A neighbour of a city that is a department of its own: München-Laim's 80689.
+		expect(named("München", "Neuried", "München")).toBe(true);
+	});
+
+	it("keeps a district's name where the code is its own", () => {
+		// France: 69003 is Lyon 3e's own (GeoNames names it "Lyon").
+		expect(named("Lyon", "Lyon 3e Arrondissement", "Rhône", true)).toBe(false);
+		expect(named("Paris", "Paris 1er Arrondissement", "Paris", true)).toBe(false);
+		expect(named("Zagreb", "Gornji grad - Medveščak", "Grad Zagreb", true)).toBe(false);
+		// Austria: 1010 is Innere Stadt's; GeoNames writes it with a comma.
+		expect(named("Wien, Innere Stadt", "Wien-Innere Stadt", "Wien", true)).toBe(false);
+	});
+
+	it("keeps the place where either name holds the other", () => {
+		expect(named("Wien, Innere Stadt", "Wien-Innere Stadt", "Wien")).toBe(false);
+		expect(named("Wien", "Wien-Rudolfsheim-Fünfhaus", "Wien")).toBe(false);
+		// Czechia: GeoNames' "Praha 1-Vinohrady" is Praha 1's, "Brno-Staré Brno" Brno's.
+		expect(named("Praha 1-Vinohrady", "Praha 1", "Praha")).toBe(false);
+		expect(named("Brno-Staré Brno", "Brno", "Brno-město")).toBe(false);
+		// Slovakia: a borough of Košice is named after Košice already.
+		expect(named("Košice", "Košice-Staré Mesto", "Košice I")).toBe(false);
+		expect(named("Bratislava-Staré Mesto", "Bratislava-Staré Mesto", "Bratislava I")).toBe(false);
+		// Estonia: a town is a settlement of its municipality, named with its kind.
+		expect(named("Tartu", "Tartu linn", "Tartu linn")).toBe(false);
+		expect(named("Väike-Rakke", "Väike-Rakke küla", "Väike-Maarja vald")).toBe(false);
+		// Germany: a city named in full, or in its two languages.
+		expect(named("Offenbach", "Offenbach am Main", "Offenbach am Main")).toBe(false);
+		expect(named("Cottbus", "Cottbus/Chóśebuz", "Cottbus/Chóśebuz")).toBe(false);
+		// Spain, Italy: accents, languages, a word between.
+		expect(named("Valencia", "València", "Valencia/València")).toBe(false);
+		expect(named("Alicante/Alacant", "Alacant/Alicante", "Alacant/Alicante")).toBe(false);
+		expect(named("Reggio Calabria", "Reggio di Calabria", "Reggio Calabria")).toBe(false);
+	});
+
+	it("keeps the place where the town is no city its department is", () => {
+		expect(named("Nové Město", "Praha 2", "Praha")).toBe(false);
+		expect(named("Lučko", "Brezovica", "Grad Zagreb")).toBe(false);
+		expect(named("Jüri", "Jüri alevik", "Rae vald")).toBe(false);
+		expect(named("Trnitá", "Brno", "Brno-město")).toBe(false);
+		expect(named("Belgrade", "Namur", "Namur")).toBe(false);
+		expect(named("Zagreb", "Velika Gorica", null)).toBe(false);
+		expect(named(null, "Gornji grad - Medveščak", "Grad Zagreb")).toBe(false);
+		expect(postcodeNamedByTown({ town: "Zagreb", place: null, ownCode: false })).toBe(false);
 	});
 });

@@ -19,6 +19,8 @@
  * 4. else the place whose centre is nearest the point, within 30 km.
  *
  * A code none of these places stays without a place: the search names it by its source's town.
+ * So does it a code whose place is a district of the city its town names, the code not being the
+ * district's own (Zagreb's 10000, Tallinn's 10111: `postcodeNamedByTown`, #378).
  */
 import type { PostcodePoint } from "../sources/geonames/postcodes";
 import type { Sql, TransactionSql } from "./db";
