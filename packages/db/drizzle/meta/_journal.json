@@ -400,6 +400,13 @@
       "when": 1797887350000,
       "tag": "0056_fr_ameli_addresses",
       "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1797973750000,
+      "tag": "0057_import_status",
+      "breakpoints": true
     }
   ]
 }

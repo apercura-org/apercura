@@ -674,6 +674,10 @@ Migration `0016_retention_and_closures` adds a fourth, `apercura_jobs`, with no
 table privilege at all: it may only call `care.purge_audit_events()` (the
 audit log retention of `jobs:tick`, `DATABASE_URL_JOBS`). The read-only role
 does not read the address and browser of practitioner sessions.
+`apercura_app` holds nothing on `release_task_runs` (0044): the public import
+status reads it through `directory.release_task_status()` and
+`directory.import_run_status()` (migration 0057, `SECURITY DEFINER`), which
+return no free text ([Reading production's state](#reading-productions-state)).
 
 Passwords are never set in migrations. Set them once per environment, with a
 superuser or the database owner:
@@ -913,7 +917,119 @@ measure, and only where the PR expected a block.
 
 A blocked task is resolved by a person, as before: read the import run named in
 the task's `detail` (`etl_runs.guards`, `stats.blockedExamples`), then approve
-it by hand, or add a new task with a new id and a bound that fits.
+it by hand, or add a new task with a new id and a bound that fits. Without a
+shell on the server, `/api/status/imports` (below) names the guard and its
+measure.
+
+### Reading production's state
+
+Nobody can read production's database or logs. When `374-es-reimport` (#374)
+did not take effect, the only way to tell a block from a task given up was to
+reproduce the whole import (#382, as #364 before it). So the app publishes what
+the runner and the imports recorded, read-only, at **`GET /api/status/imports`**
+(JSON, `Cache-Control: no-store`, linked from nowhere):
+
+```json
+{
+	"status": "ok",
+	"generatedAt": "2026-12-04T12:00:00.000Z",
+	"releaseTasks": [
+		{
+			"id": "374-es-reimport",
+			"state": "blocked",
+			"attempts": 1,
+			"failures": 0,
+			"interruptions": 0,
+			"lastAttempt": {
+				"status": "blocked",
+				"startedAt": "2026-12-04T02:00:00.000Z",
+				"finishedAt": "2026-12-04T02:30:00.000Z",
+				"exitCode": 2,
+				"failure": null,
+				"block": {
+					"class": "above_approval_bound",
+					"approvalBound": 0.18,
+					"guards": [
+						{
+							"name": "breaker.modified",
+							"approvable": true,
+							"share": 0.4203,
+							"measure": "breaker.modified 42.03% > bound 18.00%"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "t-broken",
+			"state": "gave_up",
+			"attempts": 3,
+			"failures": 3,
+			"interruptions": 0,
+			"lastAttempt": {
+				"status": "failed",
+				"startedAt": "2026-12-04T02:00:00.000Z",
+				"finishedAt": "2026-12-04T02:30:00.000Z",
+				"exitCode": 3,
+				"failure": "source_left_out",
+				"block": null
+			}
+		}
+	],
+	"imports": [
+		{
+			"source": "es",
+			"status": "blocked",
+			"startedAt": "2026-12-04T02:00:00.000Z",
+			"finishedAt": "2026-12-04T02:30:00.000Z",
+			"lastSucceededAt": "2026-12-03T02:40:00.000Z",
+			"failedGuards": ["breaker.modified"],
+			"leftOut": [{ "source": "es-regcess-08", "stage": "fetch" }]
+		}
+	]
+}
+```
+
+- **`releaseTasks`**: every task with at least one attempt, in the order of
+  its first attempt. A task the runner has not reached yet is not listed: the
+  runner goes in order, so it is pending behind the last one listed. `state` is
+  the runner's own (`pending`, `succeeded`, `blocked`, `skipped`, `gave_up`, as
+  `etl:release-tasks --list` says it); `lastAttempt.status` is the last row's
+  (`running`, `succeeded`, `failed`, `blocked`, `skipped`, `interrupted`).
+- **`failure`**, for a failed or interrupted attempt, a class read from the
+  runner's columns, never its message: `import_failed` (the import exited with
+  an error), `source_left_out` (exit code 3: it ran, but left a list out),
+  `approval_failed` (approving within the bound failed), `runner_error` (no
+  exit code: the runner could not start or record the import), `interrupted`.
+- **`block`**, for a blocked attempt: its `class` (`no_approval_bound`,
+  `above_approval_bound`, `not_approvable` for a guard no approval overrides,
+  `blocked_after_approval`, `no_blocked_run`, `blocked`), the task's
+  `approvalBound` it went above, and the blocked run's failed `guards`: name,
+  whether an approval may override it, and its `share` when the guard measures
+  one (the digits its detail ends with), with a `measure` that reads them.
+- **`imports`**: per `etl_runs.source` (a market, or `places`…), its last run
+  that was not a dry run, the last success, the names of the guards that
+  failed, and the lists it left out (`stats.sourceErrors` keys) with the stage
+  each failed at (`fetch`, `parse`, `guards`, `other`).
+
+It reads through two `SECURITY DEFINER` functions of migration 0057,
+`directory.release_task_status()` and `directory.import_run_status()`, which
+only `apercura_app` and `apercura_readonly` may call; the app's role still
+holds no privilege on `release_task_runs`. They never return a column of free
+text: `detail`, `error`, a guard's detail, a list's error, the command, the
+files' URLs. What they read from those is a fixed word picked by a pattern, or
+digits; a guard or list name out of `[A-Za-z0-9_.:-]` reads `guard` or is left
+out, and the app checks every value against the same vocabularies again
+(`apps/web/src/server/queries/import-status.ts`). The function derives the
+states as `taskStates` does, with the caps (`MAX_ATTEMPTS`, `MAX_INTERRUPTIONS`)
+as its parameters' defaults; a unit test keeps them equal, and the integration
+test compares both on the runs it makes.
+
+So, for a task that did not take effect: `state` `blocked` with its guard and
+measure is for a person (approve, or a new task with a bound); `gave_up` with
+`source_left_out` or `import_failed`, and the market's `leftOut`, says which
+list was missing and at which stage. Either way, a new task with a new id runs
+it again (`382-es-reimport`).
 
 ### Writing a task
 
@@ -1007,7 +1123,12 @@ migrates a fresh database next to `ETL_TEST_DATABASE_URL`'s. On the Maltese
 fixtures it runs places, then the import as real `etl:*` processes under the
 runner's lock, a skipped task and a failing one. It then checks the retries,
 the idle run, lock contention, and that a process given a pid that does not
-hold the lock refuses to run.
+hold the lock refuses to run. It ends by reading `directory.release_task_status()`
+as `apercura_app` and checking that it agrees with the runner on every task.
+`apps/web/src/server/queries/import-status.integration.test.ts` reads the
+status as the app's role on synthetic rows full of free text (an error, a
+path, a URL, SQL, a name) and checks that none of it reaches the answer;
+`apps/web/e2e/import-status.spec.ts` checks the route on the built app.
 
 ## Postcodes in the search (every market)
 

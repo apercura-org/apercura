@@ -307,6 +307,26 @@ About 768 MB at most, 350 MB in practice. Bugsink handles thousands of events a 
 core; Apercura sends a few a day when all is well. Disk: a few hundred MB for months of
 reports.
 
+## The imports' status
+
+Nobody can read production's database or its logs, so the app publishes what the imports and
+the release tasks recorded at **`GET /api/status/imports`** (#382): every release task the
+runner attempted (state, attempts, failures, interruptions, its last attempt's times and exit
+code, the class of a failure, the guard and the measure that blocked it), and each import
+source's last run (status, times, the names of the guards that failed, the lists left out and
+the stage they failed at). JSON, `Cache-Control: no-store`; 503 `{ "status": "unavailable" }`
+without a database, never saying why. Linked from nowhere, and safe to publish: no message,
+command, file, URL, host or row of data is in it. What each field means, and how to read a
+blocked or given-up task with it: [data import, "Reading production's state"](./data-import.md#reading-productions-state).
+
+```sh
+curl -s https://apercura.org/api/status/imports | jq '.releaseTasks[] | select(.state != "succeeded" and .state != "skipped")'
+curl -s https://apercura.org/api/status/imports | jq '.imports[] | select(.source == "es")'
+```
+
+It is a read, not an alert: the scheduler's exit codes and the error tracking above
+([What is reported](#what-is-reported)) still tell a failure as it happens.
+
 ## The server
 
 | Tool                 | Memory limits            | Typical use   |

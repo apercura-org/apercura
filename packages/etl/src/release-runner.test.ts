@@ -3,6 +3,8 @@
  * `etl_runs`, the places' markets and the imports' lock in memory, and a fake spawner stands for
  * the `etl:*` processes.
  */
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { GuardCheck } from "./guards";
 import type { Sql } from "./lib/db";
@@ -965,5 +967,23 @@ describe("withinBound", () => {
 			ok: true,
 			reason: "breaker.unpublished 3.00% within 4.00%, breaker.modified 12.50% within 15.00%",
 		});
+	});
+});
+
+describe("the public import status (migration 0057, #382)", () => {
+	it("gives up a task at the runner's caps", () => {
+		// `directory.release_task_status()` derives the states as `taskStates` does, with the caps as
+		// its parameters' defaults: the latest migration that defines it must keep them equal.
+		const drizzle = join(import.meta.dirname, "..", "..", "db", "drizzle");
+		const latest = readdirSync(drizzle)
+			.filter((name) => name.endsWith(".sql"))
+			.sort()
+			.map((name) => readFileSync(join(drizzle, name), "utf8"))
+			.filter((text) => /FUNCTION directory\.release_task_status\(/.test(text))
+			.at(-1);
+		expect(latest).toMatch(new RegExp(`p_max_attempts integer DEFAULT ${MAX_ATTEMPTS}\\b`));
+		expect(latest).toMatch(
+			new RegExp(`p_max_interruptions integer DEFAULT ${MAX_INTERRUPTIONS}\\b`),
+		);
 	});
 });
