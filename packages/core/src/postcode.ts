@@ -355,7 +355,8 @@ export type PlacedPostcode = {
 export function postcodeNamedByTown({ town, place, ownCode }: PlacedPostcode): boolean {
 	if (!town?.trim() || !place || ownCode || !place.departmentName) return false;
 	if (sameTown(town, place.name)) return false;
-	const city = foldName(town.split(/\s*[,\-–/]\s*/u)[0] ?? "");
+	// The words before its first comma, hyphen or slash (foldName trims them).
+	const city = foldName(town.split(/[,\-–/]/u)[0] ?? "");
 	const departments = namesOf(place.departmentName).map((words) => ` ${words.join(" ")} `);
 	return city !== "" && departments.some((department) => department.includes(` ${city} `));
 }

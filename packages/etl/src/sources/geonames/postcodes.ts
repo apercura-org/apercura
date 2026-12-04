@@ -84,7 +84,8 @@ export function townOfRow(country: string, fields: readonly string[]): string {
 	const locality = fields[2] ?? "";
 	if (country === "HR") return fields[7]?.trim() || locality;
 	if (country === "EE" && /\slinnaosa$/u.test(fields[7]?.trim() ?? "")) {
-		return fields[5]?.replace(/\s+linn$/u, "").trim() || locality;
+		const city = fields[5]?.trim() ?? "";
+		return (city.endsWith(" linn") ? city.slice(0, -" linn".length).trim() : city) || locality;
 	}
 	return locality;
 }
