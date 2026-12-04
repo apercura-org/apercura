@@ -2,6 +2,9 @@
 
 Thanks for helping. This guide covers how work is organised and what a pull request needs.
 
+Coding agents, and anyone new, should also read [AGENTS.md](./AGENTS.md): the house rules and
+production's pitfalls (release tasks, circuit breakers, the import role) in one page.
+
 ## Language
 
 Everything in the repository is written in **English**: code, identifiers, comments, docs,
