@@ -49,7 +49,7 @@ const BRANDENBURG_DATASET =
 	germany.registries.find((source) => source.id === "de-apo-bb")?.url ?? DL_DE_BY_2;
 
 /** The licence of each German source, as the data page names it. */
-const LICENCE_OF: Readonly<Record<string, "destatis" | "ccBy" | "dlDeBy" | "dlDeZero">> = {
+const LICENCE_OF: Readonly<Record<string, "destatis" | "ccBy" | "dlDeBy" | "dlDeZero" | "odbl">> = {
 	"de-destatis-khv": "destatis",
 	"de-destatis-gv": "destatis",
 	"de-apo-th": "ccBy",
@@ -62,7 +62,15 @@ const LICENCE_OF: Readonly<Record<string, "destatis" | "ccBy" | "dlDeBy" | "dlDe
 	"de-pfl-hh": "dlDeBy",
 	"de-pfl-th": "ccBy",
 	"de-hos-th": "ccBy",
+	"de-osm": "odbl",
 };
+
+/**
+ * The export of the practices taken from OpenStreetMap (#376): a derivative database of
+ * OpenStreetMap's, offered under the ODbL as its share-alike clause asks
+ * (`app/exports/de-openstreetmap.csv/route.ts`).
+ */
+export const DE_OSM_EXPORT = "/exports/de-openstreetmap.csv";
 
 /** The Impressum's facts (no host: it appears among the privacy page's processors). */
 const IMPRESSUM_FACTS = [
@@ -219,6 +227,17 @@ export const germanyLegal: MarketLegal = {
 									label: "sources.datasetLink",
 									inline: true,
 								},
+							],
+						},
+						{
+							// #376: the practices are OpenStreetMap's, a derivative database under the ODbL.
+							kind: "subsection",
+							id: "openstreetmap",
+							heading: "sources.osmHeading",
+							blocks: [
+								{ kind: "paragraphs", texts: { raw: "sources.osm" } },
+								{ kind: "download", href: DE_OSM_EXPORT, label: "sources.osmExport" },
+								{ kind: "external", href: LINKS.odbl, label: "sources.odblLink", inline: true },
 							],
 						},
 					],

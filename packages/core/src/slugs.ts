@@ -584,6 +584,11 @@ export const DE_ID_SCHEMES = {
 	"DE-PFL-TH": { prefix: "pth", pattern: /^[0-9a-f]{10}$/ },
 	/** A hospice or ambulant hospice service of Thuringia's list: derived key. */
 	"DE-HOS-TH": { prefix: "hth", pattern: /^[0-9a-f]{10}$/ },
+	/**
+	 * A practice OpenStreetMap maps (#376): its object, the type's letter and the id (`n123456`
+	 * for node 123456, `w…` a way, `r…` a relation), which the page links back to.
+	 */
+	"DE-OSM": { prefix: "osm", pattern: /^[nwr][1-9]\d{0,11}$/ },
 } as const;
 
 export type DeIdScheme = keyof typeof DE_ID_SCHEMES;

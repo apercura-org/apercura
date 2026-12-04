@@ -247,7 +247,10 @@ come from OpenStreetMap ([data-import.md](./data-import.md#italy)).
 Germany (`/de`) has its own import, from the statistical offices' yearly
 directory of hospitals and of prevention and rehabilitation clinics (Destatis,
 about 3,800 facilities), the pharmacy lists of Thuringia, Brandenburg and Berlin
-(about 1,700) and the care homes' and hospices' lists of five Länder (about 3,350):
+(about 1,700), the care homes' and hospices' lists of five Länder (about 3,350) and the
+doctors', dentists', psychotherapists' and physiotherapists' practices OpenStreetMap maps
+(about 68,000, ODbL, read from the public Overpass API in some 20 minutes: `ETL_DE_OSM_URL`
+points it at your own Overpass server):
 
 ```sh
 apercura-compose run --rm --entrypoint "apercura etl:de" etl

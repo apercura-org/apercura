@@ -38,6 +38,14 @@ Of the care lists, the contact persons, e-mail addresses, operators and free pla
 the ambulant services and day care, the Thuringian hospice list's palliative wards, SAPV teams and
 groups are left out ([`docs/data-import.md`](../data-import.md#care-homes-hospices-and-berlins-pharmacies-327)).
 
+Until the KBV and the chambers answer, the doctors', dentists', psychotherapists' and
+physiotherapists' practices come from [OpenStreetMap](https://www.openstreetmap.org/copyright)
+(#376: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), `© OpenStreetMap contributors,
+ODbL`), read through the Overpass API, not complete, and offered back under the ODbL as a
+derivative database (`/exports/de-openstreetmap.csv`,
+[`docs/data-import.md`](../data-import.md#practices-from-openstreetmap-376)). A register's licence
+would replace them, kind by kind.
+
 ## Not imported, and why
 
 | Candidate                                                                                                                                    | What it would add                                                                   | Why not now                                                                                                                                                                                                                                                                                      | Whom to ask                                                                                              |

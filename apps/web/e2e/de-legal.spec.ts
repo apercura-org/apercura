@@ -77,6 +77,10 @@ test("the privacy notice and the data page credit every source word for word", a
 		await expect(page.getByText(DESTATIS).first()).toBeVisible();
 		await expect(page.getByText(THURINGIA, { exact: true }).first()).toBeVisible();
 		await expect(page.getByText(BRANDENBURG, { exact: true }).first()).toBeVisible();
+		// The practices (#376): OpenStreetMap's credit, as its licence asks.
+		await expect(
+			page.getByText("© OpenStreetMap contributors, ODbL", { exact: true }).first(),
+		).toBeVisible();
 	}
 	await page.goto("/de/daten");
 	await expect(

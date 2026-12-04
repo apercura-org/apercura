@@ -5,9 +5,11 @@
  * A German page is a facility: a hospital site or a prevention or rehabilitation clinic of the
  * statistical offices' directory (Destatis, "Verzeichnis der Krankenhäuser und Vorsorge- oder
  * Rehabilitationseinrichtungen"), or a pharmacy of a Land that publishes its pharmacies as open
- * data, or a care home or hospice of a Land that publishes its list of them as open data (#327).
- * Its kind is its profession code (`DE_HOSPITAL`, `DE_PHARMACY`…). A hospital whose every
- * department (Fachabteilung, the § 301 SGB V codes of the directory: `2900` Allgemeine
+ * data, or a care home or hospice of a Land that publishes its list of them as open data (#327),
+ * or a practice OpenStreetMap maps (#376): a doctor's, a dentist's, a psychotherapist's or a
+ * physiotherapist's, filed under the field its tags or its name give (`deOsmPracticeKind` in
+ * @apercura/etl), never under a person. Its kind is its profession code (`DE_HOSPITAL`,
+ * `DE_PHARMACY`…). A hospital whose every department (Fachabteilung, the § 301 SGB V codes of the directory: `2900` Allgemeine
  * Psychiatrie) is psychiatric or psychosomatic lists with the psychiatric hospitals, one whose
  * every department is a children's one with the children's hospitals, any other with the
  * hospitals; a site the directory gives no department (a day clinic, an outpatient clinic) is
@@ -37,6 +39,50 @@ export const DE_CARE_HOME = "DE_CARE_HOME";
 /** Hospices: stationary hospices (stationäre Hospize) and ambulant hospice services. */
 export const DE_HOSPICE = "DE_HOSPICE";
 
+/**
+ * The practices OpenStreetMap maps (#376), by field: a general practice (Allgemeinmedizin,
+ * hausärztliche Innere Medizin), a dentist's (orthodontics and oral surgery included), a
+ * paediatrician's, a gynaecologist's, an ophthalmologist's, an ENT's, a dermatologist's, an
+ * orthopaedist's, an internist's (cardiology, gastroenterology and the other fields of internal
+ * medicine), a urologist's, a psychotherapist's (psychological and medical psychotherapy), a
+ * physiotherapist's; any other doctor's practice, or one whose field is not mapped, is a doctor's
+ * practice.
+ */
+export const DE_GP_PRACTICE = "DE_GP_PRACTICE";
+export const DE_DENTAL_PRACTICE = "DE_DENTAL_PRACTICE";
+export const DE_PAEDIATRIC_PRACTICE = "DE_PAEDIATRIC_PRACTICE";
+export const DE_GYNAECOLOGY_PRACTICE = "DE_GYNAECOLOGY_PRACTICE";
+export const DE_EYE_PRACTICE = "DE_EYE_PRACTICE";
+export const DE_ENT_PRACTICE = "DE_ENT_PRACTICE";
+export const DE_DERMATOLOGY_PRACTICE = "DE_DERMATOLOGY_PRACTICE";
+export const DE_ORTHOPAEDIC_PRACTICE = "DE_ORTHOPAEDIC_PRACTICE";
+export const DE_INTERNAL_MEDICINE_PRACTICE = "DE_INTERNAL_MEDICINE_PRACTICE";
+export const DE_UROLOGY_PRACTICE = "DE_UROLOGY_PRACTICE";
+export const DE_PSYCHOTHERAPY_PRACTICE = "DE_PSYCHOTHERAPY_PRACTICE";
+export const DE_PHYSIOTHERAPY_PRACTICE = "DE_PHYSIOTHERAPY_PRACTICE";
+export const DE_MEDICAL_PRACTICE = "DE_MEDICAL_PRACTICE";
+
+/** The practices' kinds (#376), in the order the pages and the data page name them. */
+export const DE_PRACTICE_KINDS: readonly string[] = [
+	DE_GP_PRACTICE,
+	DE_DENTAL_PRACTICE,
+	DE_PAEDIATRIC_PRACTICE,
+	DE_GYNAECOLOGY_PRACTICE,
+	DE_EYE_PRACTICE,
+	DE_ENT_PRACTICE,
+	DE_DERMATOLOGY_PRACTICE,
+	DE_ORTHOPAEDIC_PRACTICE,
+	DE_INTERNAL_MEDICINE_PRACTICE,
+	DE_UROLOGY_PRACTICE,
+	DE_PSYCHOTHERAPY_PRACTICE,
+	DE_PHYSIOTHERAPY_PRACTICE,
+	DE_MEDICAL_PRACTICE,
+];
+
+/** True for a practice of OpenStreetMap's (#376), false for the registers' facilities. */
+export const isDePractice = (professionCode: string | null | undefined): boolean =>
+	professionCode ? DE_PRACTICE_KINDS.includes(professionCode) : false;
+
 /** Profession codes of the German facilities and their listing. */
 export const DE_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: boolean }>> = {
 	[DE_HOSPITAL]: { slug: "krankenhaeuser", enabled: true },
@@ -46,6 +92,19 @@ export const DE_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: bo
 	[DE_PHARMACY]: { slug: "apotheken", enabled: true },
 	[DE_CARE_HOME]: { slug: "pflegeheime", enabled: true },
 	[DE_HOSPICE]: { slug: "hospize", enabled: true },
+	[DE_GP_PRACTICE]: { slug: "hausarztpraxen", enabled: true },
+	[DE_DENTAL_PRACTICE]: { slug: "zahnarztpraxen", enabled: true },
+	[DE_PAEDIATRIC_PRACTICE]: { slug: "kinderarztpraxen", enabled: true },
+	[DE_GYNAECOLOGY_PRACTICE]: { slug: "frauenarztpraxen", enabled: true },
+	[DE_EYE_PRACTICE]: { slug: "augenarztpraxen", enabled: true },
+	[DE_ENT_PRACTICE]: { slug: "hno-praxen", enabled: true },
+	[DE_DERMATOLOGY_PRACTICE]: { slug: "hautarztpraxen", enabled: true },
+	[DE_ORTHOPAEDIC_PRACTICE]: { slug: "orthopaedische-praxen", enabled: true },
+	[DE_INTERNAL_MEDICINE_PRACTICE]: { slug: "internistische-praxen", enabled: true },
+	[DE_UROLOGY_PRACTICE]: { slug: "urologische-praxen", enabled: true },
+	[DE_PSYCHOTHERAPY_PRACTICE]: { slug: "psychotherapeutische-praxen", enabled: true },
+	[DE_PHYSIOTHERAPY_PRACTICE]: { slug: "physiotherapiepraxen", enabled: true },
+	[DE_MEDICAL_PRACTICE]: { slug: "arztpraxen", enabled: true },
 };
 
 export const DE_DEFAULT_PROFESSIONS = Object.keys(DE_PROFESSIONS);
@@ -63,6 +122,19 @@ export const DE_KIND_SLUGS: Readonly<Record<string, string>> = {
 	// Switzerland's listing slug: the label is shared, and de-DE words it as Germany does.
 	[DE_CARE_HOME]: "pflegeheim",
 	[DE_HOSPICE]: "hospiz",
+	[DE_GP_PRACTICE]: "hausarztpraxis",
+	[DE_DENTAL_PRACTICE]: "zahnarztpraxis",
+	[DE_PAEDIATRIC_PRACTICE]: "kinderarztpraxis",
+	[DE_GYNAECOLOGY_PRACTICE]: "frauenarztpraxis",
+	[DE_EYE_PRACTICE]: "augenarztpraxis",
+	[DE_ENT_PRACTICE]: "hno-praxis",
+	[DE_DERMATOLOGY_PRACTICE]: "hautarztpraxis",
+	[DE_ORTHOPAEDIC_PRACTICE]: "orthopaedische-praxis",
+	[DE_INTERNAL_MEDICINE_PRACTICE]: "internistische-praxis",
+	[DE_UROLOGY_PRACTICE]: "urologische-praxis",
+	[DE_PSYCHOTHERAPY_PRACTICE]: "psychotherapeutische-praxis",
+	[DE_PHYSIOTHERAPY_PRACTICE]: "physiotherapiepraxis",
+	[DE_MEDICAL_PRACTICE]: "arztpraxis",
 };
 
 /** Psychiatric and psychosomatic departments: `29xx`, `30xx` (children and adolescents), `31xx`. */

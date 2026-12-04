@@ -1149,6 +1149,17 @@ which ranked Lithuania first, is kept as research in
   e-mail addresses (many personal), operators and free places are never read; a sole trader's
   "Inh. <name>" is cut from the name; ambulant care services and day care, often named after
   their owner, are not imported.
+- **Practices from OpenStreetMap (#376, 2026-12-04).** While the KBV and the 17
+  Landesärztekammern consider the licence asked for on 2026-12-03, the doctors', dentists',
+  psychotherapists' and physiotherapists' practices come from OpenStreetMap (ODbL 1.0, "©
+  OpenStreetMap contributors"): one Overpass query per Land, about 68,000 named practices of
+  72,000 objects in December 2026, filed by field under thirteen kinds of practice
+  (`hausarztpraxen`, `zahnarztpraxen`, `frauenarztpraxen`… `arztpraxen`). The rule holds: a
+  page is a practice, under the name OpenStreetMap gives it even when it is a person's, never a
+  person record, keyed by its OpenStreetMap object (`DE-OSM`, `osmn123456`), which it links to so
+  errors are fixed at the source. The practices are a derivative database offered under the ODbL
+  (`/exports/de-openstreetmap.csv`, docs/data-import.md). The registers' searches and the 116117
+  API stay unused.
 - **Registry.** No open national register of practitioners. The KBV's
   Bundesarztregister is not public; only the Kassenärztliche Vereinigungen (KV)
   and health insurers can use it [1]. Single records can be looked up on

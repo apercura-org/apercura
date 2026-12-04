@@ -18,6 +18,7 @@ import { DEFAULT_CY_CENSUS_URL, DEFAULT_CY_POSTCODES_URL } from "./sources/cy/pl
 import { CY_SOURCE_IDS, type CySourceId } from "./sources/cy/types";
 import { defaultCzPlacesUrls } from "./sources/cz/places";
 import { DE_CLOSURES } from "./sources/de/closures";
+import { DEFAULT_DE_OSM_URL } from "./sources/de/osm";
 import { DEFAULT_DE_PLACES_URL } from "./sources/de/places";
 import { DE_SOURCE_IDS, type DeFileId, type DeSourceId } from "./sources/de/types";
 import { GEONAMES_DK_URLS } from "./sources/dk/places";
@@ -984,6 +985,11 @@ export function buildDeOptions(
 			"pfl-hh": [env.ETL_DE_PFL_HH_URL || DEFAULT_DE_CARE_URLS["pfl-hh"]],
 			"pfl-th": [env.ETL_DE_PFL_TH_URL || DEFAULT_DE_CARE_URLS["pfl-th"]],
 			"hos-th": [env.ETL_DE_HOS_TH_URL || DEFAULT_DE_CARE_URLS["hos-th"]],
+			// The Overpass API server the practices are read from (#376).
+			osm: (env.ETL_DE_OSM_URL || DEFAULT_DE_OSM_URL)
+				.split(",")
+				.map((url) => url.trim())
+				.filter(Boolean),
 		},
 		khvIndexUrl: env.ETL_DE_KHV_URL ? null : env.ETL_DE_KHV_INDEX_URL || DEFAULT_DE_KHV_INDEX_URL,
 		placesUrl: env.ETL_DE_PLACES_URL || DEFAULT_DE_PLACES_URL,

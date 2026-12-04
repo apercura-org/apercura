@@ -6,7 +6,8 @@ import { sitemapOf } from "./sitemap-chunks";
  * The German market (/de) against the SYNTHETIC database seeded from packages/etl/fixtures/de
  * (`bun run etl:places --country de --source-dir packages/etl/fixtures/de`, then
  * `bun run etl:de --source-dir packages/etl/fixtures/de --offline`): fictitious hospitals,
- * clinics and pharmacies placed in Destatis's Länder, Kreise and Gemeinden, never real data.
+ * clinics and pharmacies placed in Destatis's Länder, Kreise and Gemeinden, and made-up
+ * practices in OpenStreetMap's format (#376), never real data.
  * Their keys are derived from the fixtures, so the slugs below are stable.
  */
 
@@ -26,6 +27,9 @@ const CARE_HOME_BB = "/de/einrichtung/pflegeheim-probehaus-pbb83ef216811";
 const HOSPICE_BE = "/de/einrichtung/hospiz-musterhaus-hbe469990001";
 const HOSPICE_TH = "/de/einrichtung/hospiz-am-musterberg-htha27bbbb96f";
 const PHARMACY_BE = "/de/einrichtung/fiktiv-apotheke-am-gendarmenmarkt-bec86a5edf38";
+// The practices OpenStreetMap maps (#376), keyed by their object.
+const PRACTICE = "/de/einrichtung/dr-med-erika-probefrau-osmn9000000001";
+const DENTAL_PRACTICE = "/de/einrichtung/zahnarztpraxis-beispiel-am-park-osmw9000000002";
 
 test.use({ locale: "de-DE" });
 
@@ -52,6 +56,10 @@ const PAGES = [
 	CARE_HOME_BB,
 	HOSPICE_BE,
 	PHARMACY_BE,
+	PRACTICE,
+	DENTAL_PRACTICE,
+	"/de/hausarztpraxen",
+	"/de/zahnarztpraxen/berlin",
 	"/de/verzeichnis",
 	"/de/verzeichnis/landkreis-muenchen",
 	"/de/verzeichnis/landkreis-muenchen/unterhaching",
@@ -291,11 +299,100 @@ test("everyday words go straight to their German listing", async ({ page }) => {
 	await expect(page).toHaveURL(/\/de\/pflegeheime\/hamburg$/);
 	await page.goto("/de/suche?quoi=Hospiz");
 	await expect(page).toHaveURL(/\/de\/hospize$/);
+	// The practices OpenStreetMap maps (#376).
 	await page.goto("/de/suche?quoi=Hausarzt");
+	await expect(page).toHaveURL(/\/de\/hausarztpraxen$/);
+	await page.goto("/de/suche?quoi=Zahnarzt&ou=Berlin");
+	await expect(page).toHaveURL(/\/de\/zahnarztpraxen\/berlin$/);
+	// What OpenStreetMap's practices leave out is not listed yet, and the search says what is.
+	await page.goto("/de/suche?quoi=Hebamme");
 	await expect(
-		page.getByRole("heading", { name: "„Hausarzt“ ist noch nicht im Verzeichnis" }),
+		page.getByRole("heading", { name: "„Hebamme“ ist noch nicht im Verzeichnis" }),
 	).toBeVisible();
-	await expect(page.getByText(/keine Ärztinnen und Ärzte/).first()).toBeVisible();
+	await expect(
+		page.getByText(/Arztpraxen aus OpenStreetMap, noch nicht vollständig/).first(),
+	).toBeVisible();
+});
+
+test("a practice from OpenStreetMap: its name, field and links, credited, never a person (#376)", async ({
+	page,
+}) => {
+	await page.goto(PRACTICE);
+	// A person's name is the practice's: no person, no identifier made of it.
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Dr\. med\. Erika Probefrau/);
+	await expect(page.getByText("Hausarztpraxis", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText("Fachrichtung", { exact: true })).toBeVisible();
+	await expect(page.getByText("Allgemeinmedizin", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText(/Fiktivweg 12/).first()).toBeVisible();
+	await expect(page.getByRole("link", { name: /03641 / }).first()).toHaveAttribute(
+		"href",
+		/^tel:\+493641/,
+	);
+	await expect(page.getByRole("link", { name: /praxis-probefrau\.invalid/ })).toHaveAttribute(
+		"href",
+		"https://www.praxis-probefrau.invalid/",
+	);
+	// Errors are fixed at the source: the page links its object and its editor.
+	await expect(page.getByRole("link", { name: /Auf OpenStreetMap bearbeiten/ })).toHaveAttribute(
+		"href",
+		"https://www.openstreetmap.org/edit?node=9000000001",
+	);
+	await expect(page.getByRole("link", { name: /Eintrag ansehen/ })).toHaveAttribute(
+		"href",
+		"https://www.openstreetmap.org/node/9000000001",
+	);
+	await expect(page.getByText(/© OpenStreetMap contributors, ODbL/).first()).toBeVisible();
+	await expect(page.getByText(/keine Online-Terminbuchung/).first()).toBeVisible();
+	expect(await robotsOf(page)).toBe("index, follow");
+	const data = await graphOf(page);
+	const practice = data.find((item) => item["@type"] === "MedicalClinic");
+	expect(practice?.name).toBe("Dr. med. Erika Probefrau");
+	expect(
+		data.some((item) => ["Person", "IndividualPhysician", "Physician"].includes(item["@type"])),
+	).toBe(false);
+	await page.goto(DENTAL_PRACTICE);
+	await expect(page.getByText("Zahnarztpraxis", { exact: true }).first()).toBeVisible();
+	await expect(page.getByRole("link", { name: /Auf OpenStreetMap bearbeiten/ })).toHaveAttribute(
+		"href",
+		"https://www.openstreetmap.org/edit?way=9000000002",
+	);
+	expect((await graphOf(page)).some((item) => item["@type"] === "Dentist")).toBe(true);
+});
+
+test("a postcode search finds the practices OpenStreetMap maps there (#376)", async ({ page }) => {
+	await page.goto("/de/suche?ou=07743");
+	await expect(page.locator("#results-heading")).toContainText("Jena");
+	await expect(
+		page.getByRole("link", { name: /Dr\. med\. Erika Probefrau/ }).first(),
+	).toBeVisible();
+	await page.goto("/de/suche?quoi=Hausarzt&ou=07743");
+	await expect(
+		page.getByRole("link", { name: /Dr\. med\. Erika Probefrau/ }).first(),
+	).toBeVisible();
+});
+
+test("the German data page credits OpenStreetMap and offers its practices under the ODbL (#376)", async ({
+	page,
+	request,
+}) => {
+	await page.goto("/de/daten");
+	await expect(page.getByRole("heading", { name: "Praxen aus OpenStreetMap" })).toBeVisible();
+	await expect(page.getByText(/© OpenStreetMap contributors, ODbL/).first()).toBeVisible();
+	const download = page.getByRole("link", { name: /Die Praxen aus OpenStreetMap herunterladen/ });
+	await expect(download).toHaveAttribute("href", "/exports/de-openstreetmap.csv");
+	const response = await request.get("/exports/de-openstreetmap.csv");
+	expect(response.status()).toBe(200);
+	expect(response.headers()["content-type"]).toMatch(/^text\/csv/);
+	expect(response.headers().link).toMatch(/odbl/);
+	const lines = (await response.text()).trim().split("\r\n");
+	expect(lines[0]).toBe(
+		"osm_type,osm_id,osm_url,name,kind,fields,street,postcode,city,municipality_code,latitude,longitude,phone,website",
+	);
+	expect(lines).toContain(
+		"node,9000000001,https://www.openstreetmap.org/node/9000000001,Dr. med. Erika Probefrau,hausarztpraxen,Allgemeinmedizin,Fiktivweg 12,07743,Jena,16053000,50.9301,11.5862,+493641999101,https://www.praxis-probefrau.invalid/",
+	);
+	// The register's facilities are not OpenStreetMap's: never in the export.
+	expect(lines.some((line) => line.includes("Universitätsklinikum"))).toBe(false);
 });
 
 test("the German home lists kinds and Kreise, and joins the homes' hreflang", async ({ page }) => {

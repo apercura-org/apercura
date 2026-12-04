@@ -82,6 +82,7 @@ export {
 	DESTATIS_AS_OF,
 	DESTATIS_REPORTING_YEAR,
 	DESTATIS_YEAR,
+	deOsmObject,
 	germany,
 } from "./de";
 export {

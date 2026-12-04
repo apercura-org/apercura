@@ -36,6 +36,8 @@ export const APP_SEGMENTS = [
 	"equipe",
 	"error",
 	"etablissement",
+	"exports",
+	"de-openstreetmap.csv",
 	"guides",
 	"health",
 	"ics",

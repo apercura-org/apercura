@@ -1,11 +1,11 @@
 {
 	"Metadata": {
-		"description": "Krankenhäuser und Kliniken Deutschlands nach dem Krankenhausverzeichnis, dazu Apotheken, Pflegeheime und Hospize der Länder mit offenen Listen.",
-		"proDescription": "Eine sachliche Seite für jedes Krankenhaus, jede Klinik, Apotheke, jedes Pflegeheim und Hospiz der offenen Verzeichnisse, kostenlos zu beanspruchen.",
-		"homeTitle": "Apercura · Krankenhäuser und Pflegeheime in Deutschland"
+		"description": "Krankenhäuser und Kliniken Deutschlands nach dem Krankenhausverzeichnis, Apotheken, Pflegeheime und Hospize der Länder mit offenen Listen, dazu Arzt- und Zahnarztpraxen aus OpenStreetMap.",
+		"proDescription": "Eine sachliche Seite für jedes Krankenhaus, jede Klinik, Apotheke, jedes Pflegeheim und Hospiz der offenen Verzeichnisse und jede Praxis aus OpenStreetMap, kostenlos zu beanspruchen.",
+		"homeTitle": "Apercura · Krankenhäuser, Arztpraxen und Pflegeheime in Deutschland"
 	},
 	"Site": {
-		"runningHead": "Offenes Verzeichnis der Krankenhäuser und Kliniken in Deutschland",
+		"runningHead": "Offenes Verzeichnis der Krankenhäuser, Kliniken und Praxen in Deutschland",
 		"navPro": "Für Einrichtungen",
 		"footer": {
 			"free": "Kostenlos für Einrichtungen und Patienten."
@@ -13,8 +13,8 @@
 		"folioRpps": "Kennung {rpps}"
 	},
 	"Search": {
-		"label": "Krankenhaus, Klinik, Apotheke oder Pflegeheim finden",
-		"whoHint": "Name der Einrichtung, oder Krankenhaus, Reha-Klinik, Apotheke, Pflegeheim, Hospiz",
+		"label": "Krankenhaus, Arztpraxis, Apotheke oder Pflegeheim finden",
+		"whoHint": "Name der Einrichtung oder Praxis, oder Hausarzt, Zahnarzt, Krankenhaus, Apotheke, Pflegeheim",
 		"whereHint": "Ort oder Kreis"
 	},
 	"SearchForm": {
@@ -27,20 +27,20 @@
 	"SearchPage": {
 		"emptyTitle": "Keine passende Einrichtung",
 		"emptyBody": "Prüfen Sie die Schreibweise, versuchen Sie einen Nachbarort oder einen allgemeineren Begriff wie „Krankenhaus“.",
-		"queryOnlyNear": "Einrichtungen in Ihrer Nähe (ungefähre Lage: die Mitte der Gemeinde)",
+		"queryOnlyNear": "Einrichtungen und Praxen in Ihrer Nähe",
 		"startTitle": "Was suchen Sie?",
-		"startBody": "Geben Sie unter „Wer?“ den Namen einer Einrichtung ein, oder Krankenhaus, Kinderklinik, psychiatrische Klinik, Reha-Klinik, Apotheke, Pflegeheim oder Hospiz, und unter „Wo?“ einen Ort oder einen Kreis. Sie können das Verzeichnis auch nach Land und Kreis durchsuchen.",
+		"startBody": "Geben Sie unter „Wer?“ den Namen einer Einrichtung oder Praxis ein, oder Hausarzt, Zahnarzt, Frauenarzt, Krankenhaus, Reha-Klinik, Apotheke, Pflegeheim oder Hospiz, und unter „Wo?“ einen Ort, einen Kreis oder eine Postleitzahl. Sie können das Verzeichnis auch nach Land und Kreis durchsuchen.",
 		"unknownPlaceBody": "Prüfen Sie die Schreibweise oder geben Sie einen Nachbarort ein.",
-		"unlistedBody": "In Deutschland enthält das Verzeichnis vorerst Einrichtungen, keine Ärztinnen und Ärzte: Krankenhäuser, psychiatrische Kliniken, Kinderkliniken, Vorsorge- und Reha-Kliniken, die Apotheken in Thüringen, Brandenburg und Berlin, die Pflegeheime in Berlin, Brandenburg, Hamburg, Nordrhein-Westfalen und Thüringen und die Hospize in Berlin und Thüringen. Suchen Sie nach dem Namen einer Einrichtung oder durchsuchen Sie das Verzeichnis.",
+		"unlistedBody": "In Deutschland enthält das Verzeichnis Krankenhäuser, psychiatrische Kliniken, Kinderkliniken, Vorsorge- und Reha-Kliniken, die Apotheken in Thüringen, Brandenburg und Berlin, die Pflegeheime in Berlin, Brandenburg, Hamburg, Nordrhein-Westfalen und Thüringen, die Hospize in Berlin und Thüringen und die Arzt-, Zahnarzt-, psychotherapeutischen und Physiotherapiepraxen, die OpenStreetMap führt: Arztpraxen aus OpenStreetMap, noch nicht vollständig. Andere Gesundheitsberufe sind noch nicht aufgeführt. Suchen Sie nach dem Namen einer Einrichtung oder Praxis oder durchsuchen Sie das Verzeichnis.",
 		"departmentPlace": "Kreis",
 		"bookingNotOpen": "In Deutschland bietet Apercura keine Online-Terminbuchung an: {phone, select, yes {Rufen Sie die Einrichtung an.} other {Wenden Sie sich direkt an die Einrichtung.}}",
 		"outsidePlace": "Außerhalb von {where}",
-		"rppsBody": "Diese Kennung ist ungültig, oder die Einrichtung hat keine öffentliche Seite: Das Verzeichnis enthält Krankenhäuser, Reha-Kliniken und, für einige Länder, Apotheken, Pflegeheime und Hospize. Die Leitung einer Einrichtung kann ihre Seite trotzdem finden und beanspruchen.",
-		"distance": "Etwa {km} km entfernt (Mitte der Gemeinde)"
+		"rppsBody": "Diese Kennung ist ungültig, oder die Einrichtung hat keine öffentliche Seite: Das Verzeichnis enthält Krankenhäuser, Reha-Kliniken, die Praxen aus OpenStreetMap und, für einige Länder, Apotheken, Pflegeheime und Hospize. Die Leitung einer Einrichtung kann ihre Seite trotzdem finden und beanspruchen.",
+		"distance": "Etwa {km} km entfernt"
 	},
 	"HomePage": {
-		"title": "Finden Sie ein Krankenhaus, eine Klinik, eine Apotheke oder ein Pflegeheim in Deutschland",
-		"hook": "Jedes Krankenhaus und jede Vorsorge- oder Reha-Klinik des Krankenhausverzeichnisses hat bereits eine Seite, ebenso die Apotheken, Pflegeheime und Hospize der Länder, die ihre Listen als offene Daten veröffentlichen.",
+		"title": "Finden Sie ein Krankenhaus, eine Arztpraxis, eine Apotheke oder ein Pflegeheim in Deutschland",
+		"hook": "Jedes Krankenhaus und jede Vorsorge- oder Reha-Klinik des Krankenhausverzeichnisses hat bereits eine Seite, ebenso die Apotheken, Pflegeheime und Hospize der Länder, die ihre Listen als offene Daten veröffentlichen, und die Arzt- und Zahnarztpraxen aus OpenStreetMap, noch nicht vollständig.",
 		"pillars": {
 			"free": {
 				"description": "Kostenlos für Einrichtungen und Patienten, ohne Abonnement und ohne Provision."
@@ -48,14 +48,14 @@
 		},
 		"registry": {
 			"heading": "Aus offenen amtlichen Verzeichnissen erstellt",
-			"intro": "Jede Seite eines Krankenhauses oder einer Klinik beruht auf dem Verzeichnis der Krankenhäuser und Vorsorge- oder Rehabilitationseinrichtungen, das die Statistischen Ämter des Bundes und der Länder jedes Jahr veröffentlichen. Apotheken werden für Thüringen, Brandenburg und Berlin aufgeführt (Berlins Liste ist vom Juli 2024), Pflegeheime für Berlin, Brandenburg, Hamburg, Nordrhein-Westfalen und Thüringen, Hospize für Berlin und Thüringen: die Länder, die diese Listen als offene Daten veröffentlichen. Aufgeführt werden Einrichtungen, keine Ärztinnen und Ärzte. Niemand zahlt für einen Eintrag.",
-			"sourceName": "Statistisches Bundesamt (Destatis) und die offenen Listen der Länder"
+			"intro": "Jede Seite eines Krankenhauses oder einer Klinik beruht auf dem Verzeichnis der Krankenhäuser und Vorsorge- oder Rehabilitationseinrichtungen, das die Statistischen Ämter des Bundes und der Länder jedes Jahr veröffentlichen. Apotheken werden für Thüringen, Brandenburg und Berlin aufgeführt (Berlins Liste ist vom Juli 2024), Pflegeheime für Berlin, Brandenburg, Hamburg, Nordrhein-Westfalen und Thüringen, Hospize für Berlin und Thüringen: die Länder, die diese Listen als offene Daten veröffentlichen. Die Arzt-, Zahnarzt-, psychotherapeutischen und Physiotherapiepraxen stammen aus OpenStreetMap (© OpenStreetMap contributors, ODbL) und sind noch nicht vollständig; Ärztinnen und Ärzte werden nicht als Personen aufgeführt. Niemand zahlt für einen Eintrag.",
+			"sourceName": "Statistisches Bundesamt (Destatis), die offenen Listen der Länder und OpenStreetMap"
 		},
 		"pro": {
-			"heading": "Leiten Sie ein Krankenhaus, eine Klinik, eine Apotheke oder ein Pflegeheim?",
+			"heading": "Leiten Sie ein Krankenhaus, eine Klinik, eine Praxis, eine Apotheke oder ein Pflegeheim?",
 			"body": "Die Seite Ihrer Einrichtung gibt es bereits. Sie zu beanspruchen ist kostenlos."
 		},
-		"tagline": "Das offene Verzeichnis der Krankenhäuser, Kliniken, Apotheken und Pflegeheime in Deutschland.",
+		"tagline": "Das offene Verzeichnis der Krankenhäuser, Kliniken, Praxen, Apotheken und Pflegeheime in Deutschland.",
 		"market": {
 			"listingsHeading": "Nach Art der Einrichtung",
 			"placesHeading": "Kreise und kreisfreie Städte mit den meisten Einrichtungen"
@@ -117,7 +117,7 @@
 			"practitioner": "Einrichtung"
 		},
 		"facts": {
-			"sources": "Statistisches Bundesamt (Destatis); Apotheken, Pflegeheime und Hospize: die offenen Listen der Länder"
+			"sources": "Statistisches Bundesamt (Destatis); Apotheken, Pflegeheime und Hospize: die offenen Listen der Länder; Praxen: © OpenStreetMap contributors, ODbL"
 		},
 		"communesHeading": "{listing}: Gemeinden in {place}",
 		"nearbyHeading": "{listing}: Gemeinden in der Nähe",
@@ -134,12 +134,12 @@
 		"allSpecialties": "Alle Arten von Einrichtungen in {place}"
 	},
 	"Directory": {
-		"metaTitle": "Krankenhäuser und Kliniken nach Ort · Apercura",
-		"metaDescription": "Die Länder und Kreise Deutschlands mit ihren Krankenhäusern und Kliniken (Destatis) und den Apotheken, Pflegeheimen und Hospizen der offenen Länderlisten.",
+		"metaTitle": "Krankenhäuser, Kliniken und Praxen nach Ort · Apercura",
+		"metaDescription": "Die Länder und Kreise Deutschlands mit ihren Krankenhäusern und Kliniken (Destatis), den Apotheken, Pflegeheimen und Hospizen der offenen Länderlisten und den Praxen aus OpenStreetMap.",
 		"lead": "{count, plural, one {# Einrichtung, nach Land und Kreis.} other {# Einrichtungen, nach Land und Kreis.}}",
 		"otherRegion": "Weitere Orte",
 		"emptyBody": "Die Verzeichnisse wurden auf diesem Server noch nicht importiert. Schauen Sie nach dem nächsten Import wieder vorbei.",
-		"placeMetaTitle": "Krankenhäuser, Apotheken und Pflegeheime in {place} · Apercura",
+		"placeMetaTitle": "Krankenhäuser, Arztpraxen, Apotheken und Pflegeheime in {place} · Apercura",
 		"placeMetaDescription": "{count, plural, one {# Einrichtung in {place}, nach Art, nach offenen amtlichen Verzeichnissen.} other {# Einrichtungen in {place}, nach Art, nach offenen amtlichen Verzeichnissen.}}",
 		"placeTitle": "Einrichtungen in {place}",
 		"placeLead": "{count, plural, one {# Einrichtung in {place}.} other {# Einrichtungen in {place}.}}",
@@ -149,9 +149,9 @@
 		"placeMetaTitleShort": "Einrichtungen in {place} · Apercura"
 	},
 	"OgImage": {
-		"runningHead": "Offenes Verzeichnis der Krankenhäuser und Kliniken",
+		"runningHead": "Offenes Verzeichnis der Krankenhäuser, Kliniken und Praxen",
 		"titles": {
-			"annuaire": "Krankenhäuser, Kliniken, Apotheken und Pflegeheime, nach Art und nach Ort."
+			"annuaire": "Krankenhäuser, Kliniken, Praxen, Apotheken und Pflegeheime, nach Art und nach Ort."
 		},
 		"practitioner": {
 			"folio": "Kennung {rpps}"
@@ -205,7 +205,7 @@
 			"notFound": "Keine Seite hat diese Kennung."
 		},
 		"report": {
-			"doneBody": "Wir prüfen die Meldung. Angaben aus den Verzeichnissen werden an der Quelle berichtigt: beim Statistischen Landesamt für Krankenhäuser und Kliniken, bei der Apothekenaufsicht des Landes für Apotheken, bei der Stelle, die die Liste des Landes führt, für Pflegeheime und Hospize. Wenn Sie eine Adresse hinterlassen haben, informieren wir Sie."
+			"doneBody": "Wir prüfen die Meldung. Angaben aus den Verzeichnissen werden an der Quelle berichtigt: beim Statistischen Landesamt für Krankenhäuser und Kliniken, bei der Apothekenaufsicht des Landes für Apotheken, bei der Stelle, die die Liste des Landes führt, für Pflegeheime und Hospize, in OpenStreetMap für Praxen. Wenn Sie eine Adresse hinterlassen haben, informieren wir Sie."
 		},
 		"removal": {
 			"doneBody": "Sie wird nicht mehr angezeigt, indexiert oder aufgeführt. Wir prüfen den Antrag und antworten per E-Mail innerhalb von höchstens einem Monat. Wird er bestätigt, wird die Seite endgültig gelöscht und kehrt mit den Aktualisierungen der Verzeichnisse nicht zurück.",
@@ -249,13 +249,13 @@
 		"steps": {
 			"check": {
 				"lead": "Ihre Seite beruht auf einem offenen amtlichen Verzeichnis. Prüfen Sie den Namen der Einrichtung, ihre Art, ihre Fachabteilungen und ihre Adresse.",
-				"registryNote": "Etwas ist falsch? Die dauerhafte Berichtigung erfolgt an der Quelle (beim Statistischen Landesamt, für Apotheken bei der Apothekenaufsicht des Landes, für Pflegeheime und Hospize bei der Stelle, die die Liste des Landes führt); die Seite übernimmt sie beim nächsten Import. Im Seiten-Editor können Sie eine Adresse ausblenden oder hinzufügen."
+				"registryNote": "Etwas ist falsch? Die dauerhafte Berichtigung erfolgt an der Quelle (beim Statistischen Landesamt, für Apotheken bei der Apothekenaufsicht des Landes, für Pflegeheime und Hospize bei der Stelle, die die Liste des Landes führt, für Praxen in OpenStreetMap über den Link der Seite); die Seite übernimmt sie beim nächsten Import. Im Seiten-Editor können Sie eine Adresse ausblenden oder hinzufügen."
 			}
 		}
 	},
 	"ProPage": {
 		"title": "Die Seite Ihrer Einrichtung existiert bereits.",
-		"lead": "Apercura veröffentlicht eine sachliche Seite für jedes Krankenhaus und jede Reha-Klinik des amtlichen Krankenhausverzeichnisses und für die Apotheken, Pflegeheime und Hospize der Länder, die ihre Listen als offene Daten veröffentlichen. Finden Sie die Seite Ihrer Einrichtung, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
+		"lead": "Apercura veröffentlicht eine sachliche Seite für jedes Krankenhaus und jede Reha-Klinik des amtlichen Krankenhausverzeichnisses, für die Apotheken, Pflegeheime und Hospize der Länder, die ihre Listen als offene Daten veröffentlichen, und für die Praxen, die OpenStreetMap führt. Finden Sie die Seite Ihrer Einrichtung, beanspruchen Sie sie kostenlos und vervollständigen Sie sie.",
 		"search": {
 			"label": "Die Seite Ihrer Einrichtung finden",
 			"field": "Name der Einrichtung",
@@ -289,7 +289,7 @@
 	},
 	"auth": {
 		"email": {
-			"footer": "Apercura: das offene Verzeichnis der Krankenhäuser, Kliniken, Apotheken und Pflegeheime in Deutschland. Kostenlos und Open Source."
+			"footer": "Apercura: das offene Verzeichnis der Krankenhäuser, Kliniken, Praxen, Apotheken und Pflegeheime in Deutschland. Kostenlos und Open Source."
 		}
 	}
 }

@@ -136,6 +136,7 @@ async function readBlock(block: Block, ctx: LegalContext): Promise<void> {
 		case "paragraphs":
 			return readTexts(block.texts, ctx);
 		case "link":
+		case "download":
 			return readText(block.label, ctx);
 		case "external":
 			if (typeof block.href === "function") block.href(ctx);

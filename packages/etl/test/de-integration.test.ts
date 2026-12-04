@@ -185,7 +185,7 @@ describe.skipIf(!url)("etl:de on synthetic fixtures, next to France and Spain", 
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.facilities).toBe(879);
+		expect(totals.facilities).toBe(1009);
 		expect(totals.unlocated).toBe(0);
 		expect(totals.byProfession).toEqual({
 			DE_HOSPITAL: 176,
@@ -195,6 +195,16 @@ describe.skipIf(!url)("etl:de on synthetic fixtures, next to France and Spain", 
 			DE_PHARMACY: 181,
 			DE_CARE_HOME: 318,
 			DE_HOSPICE: 55,
+			// OpenStreetMap's practices (#376).
+			DE_GP_PRACTICE: 41,
+			DE_DENTAL_PRACTICE: 41,
+			DE_PAEDIATRIC_PRACTICE: 1,
+			DE_GYNAECOLOGY_PRACTICE: 1,
+			DE_ENT_PRACTICE: 1,
+			DE_INTERNAL_MEDICINE_PRACTICE: 1,
+			DE_PSYCHOTHERAPY_PRACTICE: 1,
+			DE_PHYSIOTHERAPY_PRACTICE: 1,
+			DE_MEDICAL_PRACTICE: 42,
 		});
 		expect(outcome.stats.sources).toMatchObject({
 			khv: { lines: 222, rows: 220, quarantined: 2, edition: 2024 },
@@ -224,7 +234,23 @@ describe.skipIf(!url)("etl:de on synthetic fixtures, next to France and Spain", 
 					"not a hospice (Selbsthilfegruppen)": 1,
 				},
 			},
+			osm: {
+				lines: 137,
+				rows: 131,
+				quarantined: 0,
+				skipped: {
+					"no name": 1,
+					"not a practice (name)": 2,
+					"not a practice (hospital)": 1,
+					disused: 1,
+					"duplicate practice": 1,
+				},
+				counters: { sharedPhones: 4 },
+			},
 		});
+		// The practice the directory already lists as a psychiatric day clinic: one page, the
+		// register's.
+		expect(outcome.stats.staged).toMatchObject({ osmDuplicates: 1 });
 		expect(await snapshot("FR")).toEqual(others.FR);
 		expect(await snapshot("ES")).toEqual(others.ES);
 		const places = async (kind: string) =>
@@ -484,6 +510,87 @@ describe.skipIf(!url)("etl:de on synthetic fixtures, next to France and Spain", 
 		).toBe(0);
 	});
 
+	it("lists OpenStreetMap's practices under the names it gives them, never their people (#376)", async () => {
+		// A person's name is the practice's: no first name, no person, a practice's kind.
+		const jena = await facility("Dr. med. Erika Probefrau");
+		expect(jena).toMatchObject({
+			id_scheme: "DE-OSM",
+			national_id: "n9000000001",
+			slug: "dr-med-erika-probefrau-osmn9000000001",
+			first_name: "",
+			profession_code: "DE_GP_PRACTICE",
+			listing_slug: "hausarztpraxen",
+			status: "active",
+			indexable: true,
+			place: "Jena",
+			place_kind: "commune",
+			precision: "address",
+			geo_source: "source",
+			address_line: "Fiktivweg 12",
+			postcode: "07743",
+			phone: "+493641999101",
+			commune_label: "Jena",
+		});
+		expect(jena?.lat).toBeCloseTo(50.9301, 4);
+		expect(jena?.lon).toBeCloseTo(11.5862, 4);
+		expect(await qualifications(jena?.id ?? 0)).toEqual([
+			{ source: "fachrichtung", code: "general", label: "Allgemeinmedizin" },
+			{ source: "website", code: "url", label: "https://www.praxis-probefrau.invalid/" },
+		]);
+		// A building's centre, Berlin by its key; a practice without its town, placed by its
+		// postcode's Gemeinde and printing its name.
+		expect(await facility("Zahnarztpraxis Beispiel am Park")).toMatchObject({
+			national_id: "w9000000002",
+			listing_slug: "zahnarztpraxen",
+			place: "Berlin",
+		});
+		expect(await facility("HNO-Praxis Beispiel")).toMatchObject({
+			listing_slug: "hno-praxen",
+			place: "Weimar",
+			commune_label: "Weimar",
+		});
+		expect(await facility("Praxis für Frauenheilkunde Probe")).toMatchObject({
+			listing_slug: "frauenarztpraxen",
+			place: "München",
+		});
+		expect(await facility("Praxis für Psychiatrie und Psychotherapie Probe")).toMatchObject({
+			listing_slug: "arztpraxen",
+		});
+		// The node and the building of one practice: one page.
+		expect(
+			await count(
+				"directory.practitioners WHERE country = 'DE' AND last_name = 'Kinderarztpraxis Musterkind'",
+			),
+		).toBe(1);
+		// The psychiatric day clinic the directory lists, mapped as a doctor's practice: no second page.
+		expect(
+			await count(
+				"directory.practitioners WHERE country = 'DE' AND last_name LIKE 'Muster-Tagesklinik%'",
+			),
+		).toBe(1);
+		expect(
+			await count("directory.practitioners WHERE country = 'DE' AND national_id = 'n9000000012'"),
+		).toBe(0);
+		// What is no practice is left out; opening hours and e-mail addresses are never read.
+		for (const name of [
+			"Naturheilpraxis Heilpraktikerin Probe",
+			"Fiktivklinik Ambulanz",
+			"Tierarztpraxis Probe",
+			"Praxis Geschlossen Muster",
+		]) {
+			expect(await facility(name), name).toBeUndefined();
+		}
+		expect(
+			await count(
+				"directory.practitioner_qualifications q JOIN directory.practitioners p ON p.id = q.practitioner_id WHERE p.id_scheme = 'DE-OSM' AND q.label ~ '(@|08:00)'",
+			),
+		).toBe(0);
+		// Listed by kind and place, like the registers' facilities.
+		expect((await listing("hausarztpraxen", "commune", "16053000"))?.n).toBe(1);
+		expect((await listing("zahnarztpraxen", "department", "10041"))?.n).toBe(40);
+		expect((await listing("hausarztpraxen", "department", "10041"))?.indexable).toBe(true);
+	});
+
 	it("builds Germany's read models: country, Kreis and Gemeinde listings, no Land listing", async () => {
 		expect((await listing("krankenhaeuser", "department", "11000"))?.n).toBe(2);
 		expect((await listing("krankenhaeuser", "commune", "09184148"))?.n).toBe(1);
@@ -495,8 +602,8 @@ describe.skipIf(!url)("etl:de on synthetic fixtures, next to France and Spain", 
 				"directory.landing_pages lp JOIN directory.places p ON p.id = lp.place_id WHERE p.kind = 'region' AND p.country = 'DE'",
 			),
 		).toBe(0);
-		expect(await count("directory.search_docs WHERE country = 'DE'")).toBe(879);
-		expect(await count("directory.practitioner_pages WHERE country = 'DE'")).toBe(879);
+		expect(await count("directory.search_docs WHERE country = 'DE'")).toBe(1009);
+		expect(await count("directory.practitioner_pages WHERE country = 'DE'")).toBe(1009);
 		// The care homes and hospices have listings of their own, by Kreis and Gemeinde.
 		expect((await listing("pflegeheime", "department", "05315"))?.n).toBe(112);
 		expect((await listing("pflegeheime", "commune", "11000000"))?.indexable).toBe(true);

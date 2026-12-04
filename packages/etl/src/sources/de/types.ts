@@ -10,6 +10,7 @@ import {
 	DE_HOSPICE,
 	DE_HOSPITAL,
 	DE_PHARMACY,
+	DE_PRACTICE_KINDS,
 	DE_PSYCHIATRIC_HOSPITAL,
 	DE_REHAB_CLINIC,
 } from "@apercura/core/taxonomy";
@@ -19,7 +20,8 @@ import {
  * prevention and rehabilitation clinics (`rhv`) of the statistical offices' yearly directory, two
  * worksheets of one workbook; the pharmacy lists of Thuringia, Brandenburg and Berlin; and the
  * care homes' and hospices' lists of North Rhine-Westphalia, Berlin, Brandenburg, Hamburg and
- * Thuringia (#327), each read and left out on its own.
+ * Thuringia (#327), and the practices OpenStreetMap maps (`osm`, #376), each read and left out on
+ * its own.
  */
 export const DE_SOURCE_IDS = [
 	"khv",
@@ -34,6 +36,7 @@ export const DE_SOURCE_IDS = [
 	"pfl-hh",
 	"pfl-th",
 	"hos-th",
+	"osm",
 ] as const;
 
 export type DeSourceId = (typeof DE_SOURCE_IDS)[number];
@@ -51,6 +54,7 @@ export const DE_FILE_IDS = [
 	"pfl-hh",
 	"pfl-th",
 	"hos-th",
+	"osm",
 ] as const;
 
 export type DeFileId = (typeof DE_FILE_IDS)[number];
@@ -139,6 +143,12 @@ export const DE_SOURCES: Readonly<
 		siteSource: "de-hos-th",
 		professions: [DE_HOSPICE],
 	},
+	osm: {
+		file: "osm",
+		scheme: "DE-OSM",
+		siteSource: "de-osm",
+		professions: DE_PRACTICE_KINDS,
+	},
 };
 
 /** File names in `--source-dir` (fixtures, offline runs). */
@@ -154,6 +164,7 @@ export const DE_FILES: Readonly<Record<DeFileId, string>> = {
 	"pfl-hh": "pflegeheime_hh.json",
 	"pfl-th": "altenheime_th.zip",
 	"hos-th": "hospiz_th.zip",
+	osm: "osm_de.json",
 };
 
 /** The `directory.practitioner_qualifications.source` of each kind of qualification. */
@@ -169,6 +180,10 @@ export const DE_QUALIFICATION_SOURCES = {
 	careOffer: "pflegeangebot",
 	/** A hospice's kind: stationary hospice or ambulant hospice service. */
 	hospiceType: "hospiz",
+	/** A practice's fields, as OpenStreetMap's `healthcare:speciality` or its name gives them (#376). */
+	field: "fachrichtung",
+	/** A practice's own website, as OpenStreetMap gives it (#376): the label is the address. */
+	website: "website",
 } as const;
 
 export type DeQualification = {

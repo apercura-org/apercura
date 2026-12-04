@@ -7,10 +7,15 @@ import {
 	allDeTaxonomySlugs,
 	DE_CARE_HOME,
 	DE_CHILDRENS_HOSPITAL,
+	DE_DENTAL_PRACTICE,
+	DE_GP_PRACTICE,
+	DE_GYNAECOLOGY_PRACTICE,
 	DE_HOSPICE,
 	DE_HOSPITAL,
 	DE_KIND_SLUGS,
+	DE_MEDICAL_PRACTICE,
 	DE_PHARMACY,
+	DE_PRACTICE_KINDS,
 	DE_PROFESSIONS,
 	DE_PSYCHIATRIC_HOSPITAL,
 	DE_REHAB_CLINIC,
@@ -20,6 +25,7 @@ import {
 	deListingSlugFor,
 	deProfessionOfListingSlug,
 	isDeListingSlug,
+	isDePractice,
 } from "./de";
 import { allEsTaxonomySlugs } from "./es";
 import { allListingSlugs } from "./fr";
@@ -90,6 +96,23 @@ describe("the German taxonomy", () => {
 		expect(equivalentListing("hospices", "GB", "DE")).toBe("hospize");
 		expect(equivalentListing("pflegeheime", "DE", "FR")).toBe("ehpad");
 		expect(deListingSlugFor("XX")).toBeNull();
+	});
+
+	it("lists OpenStreetMap's practices by field, and leads other markets' kinds to them (#376)", () => {
+		expect(deListingSlugFor(DE_GP_PRACTICE)).toBe("hausarztpraxen");
+		expect(deListingSlugFor(DE_DENTAL_PRACTICE)).toBe("zahnarztpraxen");
+		expect(deListingSlugFor(DE_MEDICAL_PRACTICE)).toBe("arztpraxen");
+		expect(deKindSlugOf(DE_GYNAECOLOGY_PRACTICE)).toBe("frauenarztpraxis");
+		expect(DE_PRACTICE_KINDS.every((code) => isDePractice(code) && DE_PROFESSIONS[code])).toBe(
+			true,
+		);
+		expect(isDePractice(DE_HOSPITAL)).toBe(false);
+		expect(equivalentListing("medecin-generaliste", "FR", "DE")).toBe("hausarztpraxen");
+		expect(equivalentListing("allgemeinmedizin", "AT", "DE")).toBe("hausarztpraxen");
+		expect(equivalentListing("dental-practices", "GB", "DE")).toBe("zahnarztpraxen");
+		expect(equivalentListing("gynecologue", "FR", "DE")).toBe("frauenarztpraxen");
+		expect(equivalentListing("zahnarztpraxen", "DE", "AT")).toBe("zahnaerzte");
+		expect(equivalentListing("internistische-praxen", "DE", "FR")).toBe("interniste");
 	});
 
 	it("never shares a listing or kind slug with another market, Austria's German ones included", () => {
