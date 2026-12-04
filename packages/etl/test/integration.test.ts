@@ -224,7 +224,7 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 		expect(before.status).toBe("succeeded");
 		expect(
 			await count("directory.practitioners WHERE id_scheme = 'RPPS' AND status = 'active'"),
-		).toBe(215);
+		).toBe(219);
 		expect(await count("directory.practitioners WHERE profession_code = '60'")).toBe(0);
 
 		const outcome = await run(base);
@@ -242,10 +242,10 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 		});
 		expect(
 			await count("directory.practitioners WHERE id_scheme = 'RPPS' AND status = 'active'"),
-		).toBe(218);
-		expect(await count("directory.practitioners WHERE id_scheme = 'RPPS' AND indexable")).toBe(215);
-		// The 218 practitioners and the ten establishments of FINESS+ (#323).
-		expect(await count("directory.practitioner_pages")).toBe(228);
+		).toBe(222);
+		expect(await count("directory.practitioners WHERE id_scheme = 'RPPS' AND indexable")).toBe(216);
+		// The 222 practitioners and the ten establishments of FINESS+ (#323).
+		expect(await count("directory.practitioner_pages")).toBe(232);
 		// The locum, the registration without activity and the occupational doctor.
 		expect(
 			await count(
@@ -253,7 +253,8 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 			),
 		).toBe(3);
 		expect(await count("directory.landing_pages WHERE indexable")).toBeGreaterThan(0);
-		expect(await count("directory.practitioners WHERE ameli_matched_at IS NOT NULL")).toBe(6);
+		// Six registry practitioners, and the GP placed at Ameli's address (#370).
+		expect(await count("directory.practitioners WHERE ameli_matched_at IS NOT NULL")).toBe(7);
 		expect(await count("directory.sites WHERE source = 'ans' AND geo_source = 'finess'")).toBe(2);
 		expect(await count("directory.sites WHERE source = 'ans' AND slug IS NOT NULL")).toBe(2);
 		expect(await count("directory.invalidation_outbox")).toBeGreaterThan(0);
@@ -398,7 +399,7 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 		expect(await count("directory.practitioner_pages")).toBe(pages);
 		expect(
 			await count("directory.practitioners WHERE id_scheme = 'RPPS' AND status = 'active'"),
-		).toBe(218);
+		).toBe(222);
 	});
 
 	it("removes a practitioner after two consecutive runs without them", async () => {

@@ -690,6 +690,7 @@
 			"source": "Annuaire santé, Assurance Maladie",
 			"sourceOwner": "The practitioner"
 		},
+		"addressSource": "Address: the Assurance Maladie's health directory, where the register has none; the practitioner can correct it by claiming this page, or ask for the page to be removed",
 		"phoneSource": "Phone: the Assurance Maladie's health directory, where the register has no number",
 		"claim": {
 			"heading": "Is this you?",
@@ -1075,7 +1076,7 @@
 				"ameli": {
 					"name": "Annuaire santé Ameli",
 					"producer": "Caisse nationale de l’Assurance Maladie",
-					"use": "Agreement sector, OPTAM, Carte Vitale"
+					"use": "Agreement sector, OPTAM, Carte Vitale; phones the register does not give; practice addresses of practitioners the register attaches to no place"
 				},
 				"ameliCds": {
 					"name": "Ameli health directory: health centres",
@@ -1111,8 +1112,8 @@
 		"rules": {
 			"heading": "Which practitioners and establishments have a page",
 			"body": [
-				"A practitioner has a public page when the register lists them with at least one activity open to patients (a practice, a health centre or a hospital) at an address. People without a fixed place of practice keep a record they can claim, but no public page.",
-				"So these have no public page: people registered without a declared activity (retired practitioners, mostly), locums and others the register attaches to no place, and those who only work away from patients seen on site: occupational health, school medicine, the health insurance, public administrations, homes for older or disabled people, teleconsultation companies, the armed forces' health service. This is why the directory counts fewer doctors than the DREES statistics, which include locums and these activities.",
+				"A practitioner has a public page when the register lists them with at least one activity open to patients (a practice, a health centre or a hospital) at an address. When the register attaches them to no place but the Assurance Maladie's directory lists them at a practice address, that address is used if the match leaves no doubt: the same last name, first name and profession, no namesake in the register, a single commune in the directory. The page then says the address comes from the Assurance Maladie's directory. People without a fixed place of practice keep a record they can claim, but no public page.",
+				"So these have no public page: people registered without a declared activity (retired practitioners, mostly), locums and others that neither the register nor, failing it, the Assurance Maladie's directory attaches to a place, and those who only work away from patients seen on site: occupational health, school medicine, the health insurance, public administrations, homes for older or disabled people, teleconsultation companies, the armed forces' health service. This is why the directory counts fewer doctors than the DREES statistics, which include locums and these activities.",
 				"An establishment has a page of its own when the FINESS+ register lists it, open, in a category patients visit or call: pharmacies, nursing homes (EHPAD), medical laboratories, health centres, mental health centres (CMP and CMPP), hospitals and clinics, psychiatric hospitals, dialysis, mother and child health (PMI), addiction and sexual health centres, and walk-in care. Legal entities and head offices, services without public reception (home help and home nursing), social housing and care, schools and administrations have none. A health centre’s phone number and the care it offers may come from the Assurance Maladie’s directory, when its FINESS number and postcode are the same there.",
 				"Pages show facts only, in a neutral order: there are no ratings, no reviews and no paid ranking."
 			]
@@ -1124,7 +1125,7 @@
 			],
 			"list": [
 				"Name, profession, specialty, place of practice and phone: the practitioner updates their registration with their Ordre (or the body that registered them in the RPPS).",
-				"Agreement sector, OPTAM and Carte Vitale: they come from the Assurance Maladie directory (ameli.fr).",
+				"Agreement sector, OPTAM and Carte Vitale: they come from the Assurance Maladie directory (ameli.fr). So does an address the page says was taken from that directory, the register having none: the practitioner corrects it with their health insurance fund, or declares their place of practice to their Ordre, whose address then takes its place.",
 				"Name and address of an establishment: they come from the FINESS register, kept by the regional health agencies.",
 				"Practitioners can also claim their page from the practitioners’ area, then complete it and correct what is shown."
 			],
@@ -1234,7 +1235,7 @@
 			"practitioners": {
 				"heading": "Directory: data about practitioners",
 				"body": [
-					"Data: last name, first name, title, RPPS number, profession, specialties and skills, places and modes of practice, published phone numbers (by the register or, failing that, for the same practitioner at the same address, by the Assurance Maladie's directory), conventionnement sector, OPTAM membership and Carte Vitale acceptance. A practitioner who claims their page can add their hours, fees, languages, a photo and a presentation.",
+					"Data: last name, first name, title, RPPS number, profession, specialties and skills, places and modes of practice (from the register or, when it gives none, the practice address the Assurance Maladie's directory publishes for the same practitioner, matched without ambiguity), published phone numbers (by the register or, failing that, for the same practitioner at the same address, by the Assurance Maladie's directory), conventionnement sector, OPTAM membership and Carte Vitale acceptance. A practitioner who claims their page can add their hours, fees, languages, a photo and a presentation.",
 					"Establishments: name, category, FINESS number, address, location and phone number, from the FINESS register and, for a health centre, the Assurance Maladie’s directory. They are legal entities, but an establishment’s name (a pharmacy’s, for instance) may be a person’s: that person can object to the page as a practitioner can. An establishment’s SIRET number is never kept.",
 					"Sources: the Annuaire Santé of the Agence du numérique en santé, the FINESS register and the Assurance Maladie directory, reused under the Licence Ouverte 2.0 and refreshed every week.",
 					"Purpose: letting the public find a health practitioner, where they practise and how to reach them. Legal basis: the legitimate interest of informing the public from public data (GDPR article 6.1.f).",
@@ -1319,7 +1320,7 @@
 			"objection": {
 				"heading": "Objecting to a directory page",
 				"body": [
-					"A practitioner can object to the publication of their page without giving a reason. If the page is unclaimed, a form is enough: it is hidden at once, then deleted after a light check, and the updates never publish it again. If it is claimed, only its holder can remove it, from their space."
+					"A practitioner can object to the publication of their page without giving a reason. If the page is unclaimed, a form is enough: it is hidden at once, then deleted after a light check, and the updates never publish it again. If it is claimed, only its holder can remove it, from their space. The same holds for a page published at the address the Assurance Maladie's directory gives, the register having none."
 				]
 			},
 			"changes": {

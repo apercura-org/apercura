@@ -690,6 +690,7 @@
 			"source": "Annuaire santé, Assurance Maladie",
 			"sourceOwner": "Die Gesundheitsfachkraft"
 		},
+		"addressSource": "Adresse: Gesundheitsverzeichnis der Assurance Maladie, da das Register keine nennt; die Fachperson kann sie berichtigen, indem sie diese Seite beansprucht, oder die Entfernung der Seite beantragen",
 		"phoneSource": "Telefon: Gesundheitsverzeichnis der Assurance Maladie, da das Register keine Nummer nennt",
 		"claim": {
 			"heading": "Sind Sie das?",
@@ -1075,7 +1076,7 @@
 				"ameli": {
 					"name": "Annuaire santé Ameli",
 					"producer": "Caisse nationale de l’Assurance Maladie",
-					"use": "Tarifsektor, OPTAM, Carte Vitale"
+					"use": "Tarifsektor, OPTAM, Carte Vitale; Telefonnummern, die das Register nicht nennt; Praxisadressen von Fachkräften, die das Register keinem Ort zuordnet"
 				},
 				"ameliCds": {
 					"name": "Gesundheitsverzeichnis Ameli: Gesundheitszentren",
@@ -1111,8 +1112,8 @@
 		"rules": {
 			"heading": "Welche Gesundheitsfachkräfte und Einrichtungen eine Seite haben",
 			"body": [
-				"Eine Gesundheitsfachkraft hat eine öffentliche Seite, wenn das Register sie mit mindestens einer für Patienten zugänglichen Tätigkeit (einer Praxis, einem Gesundheitszentrum oder einem Krankenhaus) an einer Adresse führt. Personen ohne festen Praxisort behalten einen Eintrag, den sie beanspruchen können, aber keine öffentliche Seite.",
-				"Daher haben keine öffentliche Seite: Eingetragene ohne gemeldete Tätigkeit (meist im Ruhestand), Praxisvertretungen und andere, die das Register keinem Ort zuordnet, sowie alle, die nur fern von vor Ort behandelten Patienten arbeiten: Arbeitsmedizin, Schulmedizin, Krankenversicherung, Behörden, Einrichtungen für ältere oder behinderte Menschen, Telekonsultation, Sanitätsdienst der Streitkräfte. Deshalb zählt das Verzeichnis weniger Ärzte als die Statistik der DREES, die Praxisvertretungen und diese Tätigkeiten einschließt.",
+				"Eine Gesundheitsfachkraft hat eine öffentliche Seite, wenn das Register sie mit mindestens einer für Patienten zugänglichen Tätigkeit (einer Praxis, einem Gesundheitszentrum oder einem Krankenhaus) an einer Adresse führt. Ordnet das Register sie keinem Ort zu, führt das Verzeichnis der Assurance Maladie sie aber an einer Praxisadresse, wird diese Adresse übernommen, wenn die Zuordnung keinen Zweifel lässt: gleicher Name, Vorname und Beruf, keine Namensgleichheit im Register, eine einzige Gemeinde im Verzeichnis. Die Seite gibt dann an, dass die Adresse aus dem Verzeichnis der Assurance Maladie stammt. Personen ohne festen Praxisort behalten einen Eintrag, den sie beanspruchen können, aber keine öffentliche Seite.",
+				"Daher haben keine öffentliche Seite: Eingetragene ohne gemeldete Tätigkeit (meist im Ruhestand), Praxisvertretungen und andere, die weder das Register noch ersatzweise das Verzeichnis der Assurance Maladie einem Ort zuordnet, sowie alle, die nur fern von vor Ort behandelten Patienten arbeiten: Arbeitsmedizin, Schulmedizin, Krankenversicherung, Behörden, Einrichtungen für ältere oder behinderte Menschen, Telekonsultation, Sanitätsdienst der Streitkräfte. Deshalb zählt das Verzeichnis weniger Ärzte als die Statistik der DREES, die Praxisvertretungen und diese Tätigkeiten einschließt.",
 				"Eine Einrichtung hat eine eigene Seite, wenn das Verzeichnis FINESS+ sie als geöffnet in einer Kategorie führt, die Patienten aufsuchen oder anrufen: Apotheken, Pflegeheime (EHPAD), medizinische Labore, Gesundheitszentren, psychiatrische Versorgungszentren (CMP und CMPP), Krankenhäuser und Kliniken, psychiatrische Kliniken, Dialyse-, Mutter-Kind- (PMI), Sucht- und sexuelle Gesundheitszentren sowie Versorgung ohne Termin. Rechtsträger und Hauptsitze, Dienste ohne Publikumsverkehr (häusliche Hilfe und Pflege), soziale Wohn- und Betreuungseinrichtungen, Schulen und Behörden haben keine. Telefonnummer und Angebot eines Gesundheitszentrums können aus dem Verzeichnis der Assurance Maladie stammen, wenn FINESS-Nummer und Postleitzahl dort übereinstimmen.",
 				"Die Seiten zeigen nur Fakten in neutraler Reihenfolge: Es gibt keine Bewertungen, keine Rezensionen und kein bezahltes Ranking."
 			]
@@ -1124,7 +1125,7 @@
 			],
 			"list": [
 				"Name, Beruf, Fachgebiet, Praxisort und Telefon: Die Gesundheitsfachkraft aktualisiert ihre Eintragung bei ihrer Berufskammer (Ordre) oder bei der Stelle, die sie im RPPS registriert hat.",
-				"Tarifsektor, OPTAM und Carte Vitale: Diese Angaben stammen aus dem Verzeichnis der Assurance Maladie (ameli.fr).",
+				"Tarifsektor, OPTAM und Carte Vitale: Diese Angaben stammen aus dem Verzeichnis der Assurance Maladie (ameli.fr). Ebenso eine Adresse, die laut der Seite aus diesem Verzeichnis übernommen wurde, weil das Register keine nennt: Die Gesundheitsfachkraft berichtigt sie bei ihrer Krankenkasse oder meldet ihren Praxisort ihrer Berufskammer (Ordre), deren Adresse dann an ihre Stelle tritt.",
 				"Name und Adresse einer Einrichtung: Sie stammen aus dem FINESS-Register, das von den regionalen Gesundheitsbehörden (ARS) geführt wird.",
 				"Gesundheitsfachkräfte können ihre Seite auch im Bereich für Gesundheitsfachkräfte beanspruchen, sie dann vervollständigen und die angezeigten Angaben korrigieren."
 			],
@@ -1234,7 +1235,7 @@
 			"practitioners": {
 				"heading": "Verzeichnis: Daten über Gesundheitsfachkräfte",
 				"body": [
-					"Daten: Name, Vorname, Anrede, RPPS-Nummer, Beruf, Fachgebiete und Fachkenntnisse, Orte und Formen der Berufsausübung, veröffentlichte Telefonnummern (aus dem Register oder, wenn es keine nennt, für dieselbe Fachkraft an derselben Adresse aus dem Verzeichnis der Assurance Maladie), Sektor der Vertragsbindung mit der Krankenversicherung (secteur de conventionnement), OPTAM-Teilnahme und Akzeptanz der Carte Vitale. Eine Gesundheitsfachkraft, die ihre Seite beansprucht, kann dort ihre Sprechzeiten, ihre Honorare, ihre Sprachen, ein Foto und eine Vorstellung ergänzen.",
+					"Daten: Name, Vorname, Anrede, RPPS-Nummer, Beruf, Fachgebiete und Fachkenntnisse, Orte und Formen der Berufsausübung (aus dem Register oder, wenn es keinen nennt, die Praxisadresse, die das Verzeichnis der Assurance Maladie für dieselbe, zweifelsfrei zugeordnete Fachkraft veröffentlicht), veröffentlichte Telefonnummern (aus dem Register oder, wenn es keine nennt, für dieselbe Fachkraft an derselben Adresse aus dem Verzeichnis der Assurance Maladie), Sektor der Vertragsbindung mit der Krankenversicherung (secteur de conventionnement), OPTAM-Teilnahme und Akzeptanz der Carte Vitale. Eine Gesundheitsfachkraft, die ihre Seite beansprucht, kann dort ihre Sprechzeiten, ihre Honorare, ihre Sprachen, ein Foto und eine Vorstellung ergänzen.",
 					"Einrichtungen: Name, Kategorie, FINESS-Nummer, Adresse, Standort und Telefonnummer, aus dem Verzeichnis FINESS und, für ein Gesundheitszentrum, dem Verzeichnis der Assurance Maladie. Es sind juristische Personen, doch der Name einer Einrichtung (etwa einer Apotheke) kann der einer Person sein: Diese kann der Seite widersprechen wie eine Gesundheitsfachkraft. Die SIRET-Nummer einer Einrichtung wird nie übernommen.",
 					"Quellen: das Annuaire Santé der Agence du numérique en santé, das FINESS-Verzeichnis und das Verzeichnis der Assurance Maladie, weiterverwendet unter der Licence Ouverte 2.0 und jede Woche aktualisiert.",
 					"Zweck: der Öffentlichkeit ermöglichen, eine Gesundheitsfachkraft, ihre Praxisorte und die Art, sie zu erreichen, zu finden. Rechtsgrundlage: das berechtigte Interesse, die Öffentlichkeit auf Grundlage öffentlicher Daten zu informieren (Artikel 6 Abs. 1 lit. f DSGVO).",
@@ -1319,7 +1320,7 @@
 			"objection": {
 				"heading": "Widerspruch gegen eine Verzeichnisseite",
 				"body": [
-					"Eine Gesundheitsfachkraft kann der Veröffentlichung ihrer Seite widersprechen, ohne dies begründen zu müssen. Ist die Seite nicht beansprucht, genügt ein Formular: Die Seite wird sofort ausgeblendet, nach einer kurzen Prüfung gelöscht und von den Aktualisierungen nicht wieder veröffentlicht. Ist sie beansprucht, kann nur ihre Inhaberin oder ihr Inhaber sie entfernen, über den eigenen Bereich."
+					"Eine Gesundheitsfachkraft kann der Veröffentlichung ihrer Seite widersprechen, ohne dies begründen zu müssen. Ist die Seite nicht beansprucht, genügt ein Formular: Die Seite wird sofort ausgeblendet, nach einer kurzen Prüfung gelöscht und von den Aktualisierungen nicht wieder veröffentlicht. Ist sie beansprucht, kann nur ihre Inhaberin oder ihr Inhaber sie entfernen, über den eigenen Bereich. Dasselbe gilt für eine Seite, die an der Adresse aus dem Verzeichnis der Assurance Maladie veröffentlicht ist, weil das Register keine nennt."
 				]
 			},
 			"changes": {

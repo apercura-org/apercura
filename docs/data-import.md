@@ -30,7 +30,7 @@ All sources are published under the Licence Ouverte 2.0.
 | Annuaire Santé `SavoirFaire`                    | `https://www.data.gouv.fr/api/1/datasets/r/fb55f15f-bd61-4402-b551-51ef387f2fab`                  | specialties, competences, capacities                                                     |
 | Annuaire Santé `Dipl_AutExerc`                  | `https://www.data.gouv.fr/api/1/datasets/r/41ae70ac-90c8-4c4e-8644-4ef1b100f045`                  | diplomas, authorizations                                                                 |
 | FINESS+ Structures                              | latest daily `json.gz` resource of `https://www.data.gouv.fr/api/1/datasets/finess-structures-1/` | establishment names, categories, WGS84 coordinates; the establishments' own pages (#323) |
-| Annuaire santé Ameli                            | `https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f`                  | billing sector, OPTAM, Carte Vitale, phone backup                                        |
+| Annuaire santé Ameli                            | `https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f`                  | billing sector, OPTAM, Carte Vitale, phone backup, practice address backup (#370)        |
 | Annuaire santé Ameli, centres de santé          | `https://www.data.gouv.fr/api/1/datasets/r/767470ac-dcf9-4110-97b6-cb2be3b59ba2`                  | a health centre's phone and the care it offers (#323)                                    |
 | Communes, arrondissements, departments, regions | `https://geo.api.gouv.fr`                                                                         | `directory.places`                                                                       |
 | Géoplateforme geocoder                          | `POST https://data.geopf.fr/geocodage/search/csv`                                                 | site coordinates, during the import only                                                 |
@@ -96,13 +96,18 @@ The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`, `ETL_AMELI_CDS_
    - FINESS+ establishments (#323): every open establishment of the kinds a
      patient visits or contacts gets a page of its own (see
      [FINESS establishments](#finess-establishments-323));
+   - practice addresses from Ameli (#370): a practitioner the registry places
+     nowhere, whom Ameli lists at a practice without any doubt, gets that
+     address as a place of practice (see
+     [Addresses from Ameli](#addresses-from-ameli-370));
    - site names: accented letters the registry printed as capitals inside a
      word ("HElEne") regain their accents from the staged names and communes;
      then a word written without accents that is, accent-insensitively, a first
      or last name of a practitioner of that same structure takes that name's
      accents ("Cabinet du Dr Helene Aelion" for Hélène Aelion). A word two of
      these names spell differently is left as it is;
-   - geocoding of sites without coordinates: `geocode_cache` first, then the
+   - geocoding of sites without coordinates (the registry's, and the practice
+     addresses from Ameli): `geocode_cache` first, then the
      Géoplateforme CSV endpoint in chunks of 50,000 lines (results are cached
      on a separate connection, so they survive a rollback). A result is kept
      when its score is ≥ 0.6 and it lands in the site's commune (or one of its
@@ -256,8 +261,10 @@ department are merged, with all their activities. A practitioner is never
 
 `indexable` = active, not suppressed, profession in the import scope, and at
 least one activity of kind `office`, `health_center` or `hospital` at a site
-attached to a commune. People without a fixed place keep a record (they can
-claim it from `/pro`) but no public page.
+attached to a commune: the registry's, or, for a practitioner it places nowhere,
+the practice address Ameli gives ([below](#addresses-from-ameli-370)). People
+without a fixed place keep a record (they can claim it from `/pro`) but no
+public page.
 
 ### Coverage of doctors against DREES (#261)
 
@@ -351,35 +358,104 @@ an Ameli phone), the share of indexable practitioners whose page shows a phone:
 | Speech therapists (`91`) | 24,633  | 2.8%           | 69.4%        |
 | Orthoptists (`92`)       | 3,999   | 4.9%           | 62.1%        |
 
-**No address from Ameli (#290).** At least 7,000 people Ameli lists at a
-practice have an RPPS record without any structure (doctors 2,028, dentists
-1,320, midwives 63, nurses 2,419, physiotherapists 1,090, chiropodists 105,
-speech therapists 232, orthoptists 121: unique nationwide name matches in the
-files of 29 and 30/11/2026), so they have no page; Dr Yann Prigent, a GP in Le
-Faouët, is one. Their Ameli address is not used as a place of practice:
+### Addresses from Ameli (#370)
 
-- The Ameli file has no RPPS and no other identifier shared with the registry.
-  Every Ameli fact the import stores today needs the practitioner's names, a
-  compatible specialty **and** a registry site in the same commune; a record
-  without a structure leaves the names and the specialty alone, nationwide.
-- That is not strict enough to publish a person at an address. Measured on the
-  practitioners who do have a structure, a unique nationwide name match lands
-  at none of their registry postcodes for 5.5% of doctors, 3.1% of dentists,
-  2.5% of midwives and 1.0–3.2% of the other professions (moves, second
-  practices, namesakes). For those without a structure nothing can check it.
-- The page's promise is the national register: its places of practice, dated
-  by the register's update, which the practitioner keeps through their order.
-  An address only Ameli knows (a billing address, sometimes a hospital's
-  permanence de soins) would be a second, unverifiable source for the one fact
-  patients act on.
+Some practitioners Ameli lists at a practice have an RPPS record without any
+structure, so the registry gives them no place and no page: Dr Yann Prigent, a
+GP in Le Faouët (RPPS 10002659315), was one. #290 left their Ameli address
+unused, the Ameli file having no RPPS and no other identifier shared with the
+registry. The owner decided to publish them (#370), under a match strict enough
+to never put a person at someone else's address, with the page saying where the
+address comes from. `mergeAmeliPractices` (`packages/etl/src/merge-fr-ameli.ts`)
+runs after the registry's merge and before geocoding.
 
-The licence is not the obstacle (the Ameli directory is under the Licence
-Ouverte 2.0, already reused for fees), nor the purpose. These practitioners
-can still claim their record from `/pro` and add their place of practice. Each
-run counts them (`stats.ameli.withoutStructure`: active practitioners without
-any site whose names and a compatible specialty match an Ameli row, and no
-other practitioner's), so the gap can be reported to the ANS, whose register
-it is: 5,233 on the files of 1 December 2026, the eight professions together.
+**The match.** A practitioner's rows are the Ameli rows with their normalized
+last and first names (`directory.match_key`) and a specialty compatible with
+their listing (`FR_AMELI_SPECIALTY_SLUGS`). The address is kept only when
+(`AMELI_PRACTICE_VERDICTS_QUERY`):
+
+- the practitioner is active, of a profession imported, not suppressed, and has
+  no live registry activity at a place (a place the owner added does not count);
+- no other practitioner of the registry (placed or not, not removed) of the
+  same names and profession could be one of those rows: none whose listing is
+  compatible with the row's specialty, nor any without a listing. Dr Prigent
+  gets Ameli's GP row although a biologist of the same names works in Brest:
+  Ameli lists the biologist under his own specialty, at his laboratory;
+- every Ameli row of those names in the profession is the practitioner's or
+  could be such a namesake's: a row nobody else explains (the GP Ameli also
+  lists as a cardiologist) leaves the person in doubt;
+- the practitioner's rows are all placed in a commune (as the fee matching
+  places them: arrondissement, only commune of the postcode, else the commune
+  the city names), and all in the same one;
+- a row gives a street line (else a lieu-dit), not a postal box, and is no
+  on-call regulation: a row whose company, street, complement or lieu-dit
+  names the PDSA, the SAMU, the centre 15 or a régulation is where patients
+  call the 15, not where they go (the registry classes these activities as
+  closed to patients too).
+
+**What is written.** Each distinct street address of the practitioner's rows
+(`directory.street_match_key`, else the whole line) is a site of source
+`ameli` keyed by its commune code and that key, shared by everyone Ameli lists
+there, with Ameli's street line as people read it (`104 Rue de Saint Fiacre`,
+`stg_ameli.address_line`, migration 0056) and its complement. The
+practitioner's activity there is an activity of source `ameli`, an office,
+holding Ameli's phone for that address when its rows agree
+(`activities.ameli_phone`: shown as Ameli's, never a claim's callback number).
+Geocoding locates and labels these sites as the registry's; the Ameli fee
+matching then finds the practitioner in Ameli's commune, so their page shows
+their sector too. The read models need no change: the listings, the search and
+the counts read every activity at a place in a commune, and the page reads its
+activities' source. A practitioner who no longer matches (the registry places
+them, a namesake registers, Ameli moves or drops them) loses the activity on the
+next run, and the site goes with its last activity. A run without the Ameli
+file, or of one department (whose scope only holds practitioners the registry
+places there), leaves every Ameli address as it is.
+
+**Pages, privacy, removal.** The page names the Ameli directory as the
+address's source, the registry having none, and says the practitioner can
+correct it by claiming the page or have the page removed
+(`PractitionerPage.addressSource`); the data page (`DataPage.rules`,
+`DataPage.correct`, the Ameli source's use) and the privacy policy
+(`PrivacyPage.sections.practitioners`, `objection`) say so too, in the five
+catalogs that carry France's texts. Correcting the address at the source means
+updating it with the practitioner's health insurance fund, or declaring a place
+of practice to their order, whose address then replaces Ameli's. A removal
+request or a confirmed objection works as for any page (its suppression drops
+the RPPS's lines before staging, so no Ameli address comes back).
+
+**Measured** in a dry run as `apercura_etl` on the files of 3 December 2026
+(Ameli's of 30 November), over an import of the same files by the code before
+this change: 9,494 practitioners without a registry place whose names Ameli
+carries in their profession; 4,121 published at 3,719 addresses (4,173
+activities, 3,237 with Ameli's phone); left out, 3,275 for a namesake who could
+be Ameli's row, 1,524 for a row of another specialty nobody explains, 353 for a
+row placed in no commune, 170 for rows in several communes and 51 without a
+street address (or only on-call regulation). Dr Prigent is published at 104 Rue
+de Saint Fiacre, Le Faouët.
+
+| Profession               | Published |
+| ------------------------ | --------- |
+| Physicians (`10`)        | 1,225     |
+| Dental surgeons (`40`)   | 1,189     |
+| Midwives (`50`)          | 50        |
+| Nurses (`60`)            | 1,131     |
+| Physiotherapists (`70`)  | 348       |
+| Chiropodists (`80`)      | 60        |
+| Speech therapists (`91`) | 76        |
+| Orthoptists (`92`)       | 42        |
+
+The circuit breakers pass: 4,122 of 824,496 existing pages change (0.50%: the
+practitioners' pages, which become indexable), none is unpublished, every
+indexable page is listed. Release
+task `370-fr-reimport` runs `etl:fr --force` once after the deploy, without
+approval.
+
+Each run still counts the registry's gap (`stats.ameli.withoutStructure`:
+active practitioners without any registry site whose names and a compatible
+specialty match an Ameli row, and no other practitioner's), so it can be
+reported to the ANS, whose register it is: 5,158 on the files of 3 December
+2026, the eight professions together; `stats.ameliPractices` gives the verdicts
+above.
 
 ### FINESS establishments (#323)
 

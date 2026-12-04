@@ -118,7 +118,10 @@ advertising, no resale of data.
 - From the registries: RPPS number and PSC identifier (`8` + RPPS), civility and title codes,
   first and last names, profession, specialties, competences and diplomas, places of practice
   (structure name, address, geocoded position), published phone numbers, Ameli billing sector,
-  OPTAM, Carte Vitale. The registry email and fax of a place are also stored (`sites.email`,
+  OPTAM, Carte Vitale. For a practitioner the registry attaches to no place, the practice
+  address and phone Ameli publishes for them, when the match by names, profession and commune
+  leaves no doubt (#370); the page says the address comes from Ameli, and the practitioner can
+  correct it by claiming the page or object to the page as to any other. The registry email and fax of a place are also stored (`sites.email`,
   `sites.fax`); the email serves the registry-email claim method, and neither appears to be
   shown on public pages (**to confirm**).
 - Added by the owner of a claimed page (`practitioner_profiles`): photo (re-encoded WebP without

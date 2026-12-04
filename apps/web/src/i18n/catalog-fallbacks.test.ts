@@ -113,13 +113,15 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"taxonomy.optam": ["FR"],
 	"taxonomy.title": ["FR", "AT"],
 	// France's register block (`getRegistryFigures`): the professions only France imports and
-	// its total; and the Ameli directory as a phone's source, only French pages have (#290).
+	// its total; and the Ameli directory as a phone's source (#290) and an address's (#370), only
+	// French pages have.
 	"HomePage.registry.physiotherapists": ["FR"],
 	"HomePage.registry.chiropodists": ["FR"],
 	"HomePage.registry.speechTherapists": ["FR"],
 	"HomePage.registry.orthoptists": ["FR"],
 	"HomePage.registry.total": ["FR"],
 	"PractitionerPage.phoneSource": ["FR"],
+	"PractitionerPage.addressSource": ["FR"],
 	// The practitioner landing still tells France's story (RPPS numbers, Pro Santé Connect, French
 	// medical ethics): another market needs a text of its own, not a translation of France's.
 	"ProPage.title": ["FR"],

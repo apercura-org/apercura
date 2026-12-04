@@ -690,6 +690,7 @@
 			"source": "Annuaire santé, Assurance Maladie",
 			"sourceOwner": "Il professionista"
 		},
+		"addressSource": "Indirizzo: elenco sanitario dell’Assurance Maladie, in mancanza di un indirizzo nel registro; il professionista può correggerlo rivendicando questa pagina, o chiederne la rimozione",
 		"phoneSource": "Telefono: elenco sanitario dell’Assurance Maladie, in mancanza di un numero nel registro",
 		"claim": {
 			"heading": "È lei?",
@@ -1075,7 +1076,7 @@
 				"ameli": {
 					"name": "Annuaire santé Ameli",
 					"producer": "Caisse nationale de l’Assurance Maladie",
-					"use": "Settore tariffario, OPTAM, Carte Vitale"
+					"use": "Settore tariffario, OPTAM, Carte Vitale; telefoni che il registro non indica; indirizzi di esercizio dei professionisti che il registro non collega ad alcun luogo"
 				},
 				"ameliCds": {
 					"name": "Annuario sanitario Ameli: centri di salute",
@@ -1111,8 +1112,8 @@
 		"rules": {
 			"heading": "Quali professionisti e strutture hanno una pagina",
 			"body": [
-				"Un professionista ha una pagina pubblica quando il registro lo riporta con almeno un’attività aperta ai pazienti (uno studio, un centro sanitario o un ospedale) a un indirizzo. Le persone senza una sede di esercizio fissa conservano una scheda che possono rivendicare, ma nessuna pagina pubblica.",
-				"Non hanno quindi una pagina pubblica: gli iscritti senza attività dichiarata (perlopiù pensionati), i sostituti e gli altri che il registro non collega ad alcun luogo, e chi lavora solo lontano dai pazienti ricevuti in sede: medicina del lavoro, medicina scolastica, assicurazione malattia, amministrazioni, strutture per anziani o persone con disabilità, teleconsulto, servizio sanitario delle forze armate. Per questo l’elenco conta meno medici delle statistiche della DREES, che includono i sostituti e queste attività.",
+				"Un professionista ha una pagina pubblica quando il registro lo riporta con almeno un’attività aperta ai pazienti (uno studio, un centro sanitario o un ospedale) a un indirizzo. Quando il registro non lo collega ad alcun luogo ma l’elenco dell’Assurance Maladie lo riporta a un indirizzo di esercizio, quell’indirizzo viene ripreso se l’abbinamento non lascia alcun dubbio: stessi cognome, nome e professione, nessun omonimo nel registro, un solo comune nell’elenco. La pagina indica allora che l’indirizzo proviene dall’elenco dell’Assurance Maladie. Le persone senza una sede di esercizio fissa conservano una scheda che possono rivendicare, ma nessuna pagina pubblica.",
+				"Non hanno quindi una pagina pubblica: gli iscritti senza attività dichiarata (perlopiù pensionati), i sostituti e gli altri che né il registro né, in mancanza, l’elenco dell’Assurance Maladie collegano a un luogo, e chi lavora solo lontano dai pazienti ricevuti in sede: medicina del lavoro, medicina scolastica, assicurazione malattia, amministrazioni, strutture per anziani o persone con disabilità, teleconsulto, servizio sanitario delle forze armate. Per questo l’elenco conta meno medici delle statistiche della DREES, che includono i sostituti e queste attività.",
 				"Una struttura ha una pagina propria quando il registro FINESS+ la riporta, aperta, in una categoria che i pazienti frequentano o chiamano: farmacie, residenze per anziani (EHPAD), laboratori di analisi, centri di salute, centri di salute mentale (CMP e CMPP), ospedali e cliniche, ospedali psichiatrici, centri dialisi, consultori materno-infantili (PMI), centri per le dipendenze e per la salute sessuale, cure senza appuntamento. Gli enti giuridici e le sedi, i servizi senza accesso del pubblico (aiuto e cure a domicilio), l’alloggio sociale e socio-sanitario, le scuole e le amministrazioni non ne hanno. Il telefono e le cure offerte da un centro di salute possono venire dall’annuario dell’Assurance Maladie, quando il suo numero FINESS e il suo codice postale coincidono.",
 				"Le pagine mostrano solo informazioni oggettive, in un ordine neutro: non ci sono valutazioni, recensioni né posizionamenti a pagamento."
 			]
@@ -1124,7 +1125,7 @@
 			],
 			"list": [
 				"Nome, professione, specializzazione, sede di esercizio e telefono: il professionista aggiorna la propria iscrizione presso il suo Ordine (o l’ente che lo ha registrato nell’RPPS).",
-				"Settore tariffario, OPTAM e Carte Vitale: provengono dall’elenco dell’Assurance Maladie (ameli.fr).",
+				"Settore tariffario, OPTAM e Carte Vitale: provengono dall’elenco dell’Assurance Maladie (ameli.fr). Così anche un indirizzo che la pagina dice ripreso da quell’elenco, in mancanza di un indirizzo nel registro: il professionista lo corregge presso la sua cassa di assicurazione malattia, oppure dichiara la sua sede di esercizio al suo Ordine, il cui indirizzo prende allora il suo posto.",
 				"Nome e indirizzo di una struttura: provengono dal registro FINESS, tenuto dalle agenzie regionali di sanità.",
 				"I professionisti possono anche rivendicare la propria pagina dall’area professionisti, poi completarla e correggere ciò che viene mostrato."
 			],
@@ -1234,7 +1235,7 @@
 			"practitioners": {
 				"heading": "Elenco: i dati sui professionisti sanitari",
 				"body": [
-					"Dati: cognome, nome, titolo, numero RPPS, professione, specialità e competenze, luoghi e modalità di esercizio, numeri di telefono pubblicati (dal registro o, in mancanza, per lo stesso professionista allo stesso indirizzo, dall’elenco dell’Assurance Maladie), settore di convenzionamento con l’assicurazione sanitaria (conventionnement), adesione all’OPTAM e accettazione della Carte Vitale. Un professionista che rivendica la propria pagina può aggiungervi orari, onorari, lingue, una foto e una presentazione.",
+					"Dati: cognome, nome, titolo, numero RPPS, professione, specialità e competenze, luoghi e modalità di esercizio (secondo il registro o, quando non ne indica alcuno, l’indirizzo di esercizio che l’elenco dell’Assurance Maladie pubblica per lo stesso professionista, abbinato senza ambiguità), numeri di telefono pubblicati (dal registro o, in mancanza, per lo stesso professionista allo stesso indirizzo, dall’elenco dell’Assurance Maladie), settore di convenzionamento con l’assicurazione sanitaria (conventionnement), adesione all’OPTAM e accettazione della Carte Vitale. Un professionista che rivendica la propria pagina può aggiungervi orari, onorari, lingue, una foto e una presentazione.",
 					"Strutture: nome, categoria, numero FINESS, indirizzo, posizione e telefono, dal registro FINESS e, per un centro di salute, dall’annuario dell’Assurance Maladie. Sono persone giuridiche, ma il nome di una struttura (una farmacia, per esempio) può essere quello di una persona: questa può opporsi alla pagina come un professionista. Il numero SIRET di una struttura non è mai ripreso.",
 					"Fonti: l’Annuaire Santé dell’Agence du numérique en santé, il registro FINESS e l’elenco dell’Assurance Maladie, riutilizzati con Licence Ouverte 2.0 e aggiornati ogni settimana.",
 					"Finalità: permettere al pubblico di trovare un professionista sanitario, i suoi luoghi di esercizio e il modo di contattarlo. Base giuridica: il legittimo interesse a informare il pubblico a partire da dati pubblici (articolo 6.1.f del GDPR).",
@@ -1319,7 +1320,7 @@
 			"objection": {
 				"heading": "Opporsi a una pagina dell’elenco",
 				"body": [
-					"Un professionista può opporsi alla pubblicazione della propria pagina senza doverne indicare il motivo. Se la pagina non è rivendicata, basta un modulo: viene nascosta subito, poi cancellata dopo una verifica leggera, e gli aggiornamenti non la ripubblicheranno più. Se è rivendicata, solo il suo titolare può rimuoverla, dalla propria area riservata."
+					"Un professionista può opporsi alla pubblicazione della propria pagina senza doverne indicare il motivo. Se la pagina non è rivendicata, basta un modulo: viene nascosta subito, poi cancellata dopo una verifica leggera, e gli aggiornamenti non la ripubblicheranno più. Se è rivendicata, solo il suo titolare può rimuoverla, dalla propria area riservata. Lo stesso vale per una pagina pubblicata all’indirizzo indicato dall’elenco dell’Assurance Maladie, in mancanza di un indirizzo nel registro."
 				]
 			},
 			"changes": {

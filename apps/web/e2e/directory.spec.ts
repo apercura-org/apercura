@@ -17,6 +17,8 @@ const NURSE = "/fr/praticien/pauline-soignante-19999990187";
 const NURSE_LANDING = "/fr/infirmier/75-paris/paris-15e-arrondissement";
 /** A self-employed physiotherapist (fixture 16) whose only phone is Ameli's (#290). */
 const PHYSIOTHERAPIST = "/fr/praticien/marc-mouvement-19999990161";
+/** A GP the register places nowhere, published at Ameli's practice address (fixture 23, #370). */
+const AMELI_ONLY = "/fr/praticien/yves-cartographe-19999990237";
 /** A pharmacy of FINESS+ where no practitioner of the register works (#323). */
 const PHARMACY = "/fr/etablissement/pharmacie-chrysalide-des-gobelins-759999101";
 /** The three fictitious pharmacies of the 13th arrondissement: an indexable listing. */
@@ -38,6 +40,7 @@ const PAGES = [
 	"/fr/annuaire/69-rhone/lyon",
 	NURSE,
 	NURSE_LANDING,
+	AMELI_ONLY,
 	PHARMACY,
 	PHARMACY_LANDING,
 	"/fr/pharmacie",
@@ -135,6 +138,38 @@ test("a physiotherapist's page shows Ameli's phone where the register has none, 
 	// A practice whose phone is the register's names no other source for it.
 	await page.goto(OFFICE);
 	await expect(page.getByText(/faute de numéro au registre/)).toHaveCount(0);
+});
+
+test("a practitioner the register places nowhere has a page at Ameli's address, and it says so (#370)", async ({
+	page,
+}) => {
+	await page.goto(AMELI_ONLY);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Yves Cartographe/);
+	await expect(page.locator("main").getByText("104 Rue de Saint Fiacre").first()).toBeVisible();
+	await expect(page.locator('a[href="tel:+33199000120"]').first()).toBeVisible();
+	await expect(
+		page.getByText(
+			/Adresse : annuaire santé de l’Assurance Maladie, faute d’adresse au registre ; le professionnel peut la corriger en revendiquant cette page, ou en demander le retrait/,
+		),
+	).toBeVisible();
+	await expect(page.getByText(/faute de numéro au registre/)).toBeVisible();
+	await expect(page.getByRole("link", { name: "Demander le retrait de cette page" })).toBeVisible();
+	expect(await robotsOf(page)).toBe("index, follow");
+	// Listed with the GPs of his commune, and found by name.
+	await page.goto("/fr/medecin-generaliste/69-rhone/lyon-3e-arrondissement");
+	await expect(page.getByRole("link", { name: /Yves Cartographe/ }).first()).toBeVisible();
+	await page.goto("/fr/recherche?quoi=Cartographe");
+	const result = page.getByRole("list", { name: "1 résultat" }).getByRole("listitem");
+	await expect(result.getByRole("link", { name: "Dr Yves Cartographe" })).toBeVisible();
+	await expect(
+		result.getByText("104 Rue de Saint Fiacre, 69003 Lyon 3e Arrondissement"),
+	).toBeVisible();
+	await expect(result.getByRole("link", { name: "Appeler le 01 99 00 01 20" })).toBeVisible();
+	// Two namesakes the register places nowhere: Ameli's row could be either's, so neither has a
+	// page. A registry page names no address source of Ameli's.
+	expect((await page.request.get("/fr/praticien/zoe-homonyme-19999990245")).status()).toBe(404);
+	await page.goto(OFFICE);
+	await expect(page.getByText(/faute d’adresse au registre/)).toHaveCount(0);
 });
 
 test("a hospital practitioner is reached through the establishment page", async ({ page }) => {

@@ -23,6 +23,7 @@ import {
 	eeListingSlugFor,
 	esListingSlugFor,
 	FI_PROFESSIONS,
+	FR_AMELI_SOURCE,
 	FR_AMELI_SPECIALTY_SLUGS,
 	FR_PROFESSIONS,
 	FR_SPECIALTIES,
@@ -828,9 +829,9 @@ export type GeocodeCandidate = {
 };
 
 /**
- * Every registry site in the directory: those without coordinates (new or
- * moved, and not located by FINESS) to locate, and all of them to label with
- * the geocoder's street name (see `siteLabel`).
+ * Every registry site in the directory, and every practice address taken from Ameli (#370): those
+ * without coordinates (new or moved, and not located by FINESS) to locate, and all of them to
+ * label with the geocoder's street name (see `siteLabel`).
  */
 export async function sitesToGeocode(tx: TransactionSql): Promise<GeocodeCandidate[]> {
 	return tx<GeocodeCandidate[]>`
@@ -851,7 +852,7 @@ export async function sitesToGeocode(tx: TransactionSql): Promise<GeocodeCandida
 			(p.centroid IS NOT NULL) AS "hasCentroid"
 		FROM directory.sites s
 		LEFT JOIN directory.places p ON p.id = s.place_id
-		WHERE s.source = 'ans' AND s.removed_at IS NULL
+		WHERE s.source IN ('ans', ${FR_AMELI_SOURCE}) AND s.removed_at IS NULL
 		ORDER BY s.id
 	`;
 }
@@ -964,27 +965,23 @@ export async function buildAmeliMatches(tx: TransactionSql) {
 	await tx`ANALYZE ameli_matches`;
 }
 
-/** Strict Ameli matching: unique 1:1 on names + commune + compatible specialty. */
-export async function matchAmeli(tx: TransactionSql) {
-	const [{ staged } = { staged: 0 }] = await tx<{ staged: number }[]>`
-		SELECT count(*)::integer AS staged FROM directory.stg_ameli
+/**
+ * The Ameli rows of the run (`run_ameli`), keyed for matching and placed in their commune (from
+ * the postcode, an arrondissement first, else the only commune of the postcode, else the one the
+ * city names). Built once per transaction: the practice addresses (#370, `merge-fr-ameli.ts`)
+ * read it before geocoding, the matching after the derived fields.
+ */
+export async function stageAmeliRows(tx: TransactionSql) {
+	const [{ built } = { built: false }] = await tx<{ built: boolean }[]>`
+		SELECT to_regclass('pg_temp.run_ameli') IS NOT NULL AS built
 	`;
-	if (staged === 0)
-		return {
-			staged,
-			resolvedRows: 0,
-			groups: 0,
-			matched: 0,
-			updated: 0,
-			cleared: 0,
-			skipped: true,
-		};
+	if (built) return;
 	await tx`
 		CREATE TEMP TABLE run_ameli ON COMMIT DROP AS
 		SELECT a.line_no,
 			directory.match_key(a.last_name) AS last_key,
 			directory.match_key(a.first_name) AS first_key,
-			a.specialty_code, a.postcode,
+			a.specialty_code, a.postcode, a.city,
 			directory.match_key(regexp_replace(coalesce(a.city, ''), '\\s+CEDEX.*$', '', 'i')) AS city_key,
 			(a.carte_vitale = 'true') AS carte_vitale,
 			(a.apcv = 'true') AS apcv,
@@ -992,6 +989,10 @@ export async function matchAmeli(tx: TransactionSql) {
 			CASE a.option_code WHEN '3' THEN 'optam' WHEN '4' THEN 'optam_aco' END AS optam,
 			a.phone,
 			directory.street_match_key(a.street) AS street_key,
+			a.address_line, a.address_complement,
+			-- One practice address however it is written ("12 R DE L EXEMPLE", "12 Rue de l Exemple").
+			coalesce(directory.street_match_key(a.address_line), directory.match_key(a.address_line))
+				AS address_key,
 			NULL::integer AS place_id
 		FROM directory.stg_ameli a
 	`;
@@ -1017,6 +1018,26 @@ export async function matchAmeli(tx: TransactionSql) {
 		) x
 		WHERE x.line_no = ra.line_no AND x.place_id IS NOT NULL
 	`;
+	await tx`CREATE INDEX ON run_ameli (last_key, first_key)`;
+	await tx`ANALYZE run_ameli`;
+}
+
+/** Strict Ameli matching: unique 1:1 on names + commune + compatible specialty. */
+export async function matchAmeli(tx: TransactionSql) {
+	const [{ staged } = { staged: 0 }] = await tx<{ staged: number }[]>`
+		SELECT count(*)::integer AS staged FROM directory.stg_ameli
+	`;
+	if (staged === 0)
+		return {
+			staged,
+			resolvedRows: 0,
+			groups: 0,
+			matched: 0,
+			updated: 0,
+			cleared: 0,
+			skipped: true,
+		};
+	await stageAmeliRows(tx);
 	// One group per (names, commune, specialty); groups whose rows disagree are dropped.
 	await tx`
 		CREATE TEMP TABLE ameli_groups ON COMMIT DROP AS
@@ -1081,8 +1102,9 @@ export async function matchAmeli(tx: TransactionSql) {
 			AND NOT EXISTS (SELECT 1 FROM ameli_matches m WHERE m.practitioner_id = p.id)
 	`;
 	const phones = await matchAmeliPhones(tx);
-	// Practitioners without any site that Ameli lists at a practice (docs/data-import.md, "No
-	// address from Ameli"): counted only, for the register's keeper.
+	// Practitioners without any registry site that Ameli lists at a practice, by name alone
+	// (docs/data-import.md, "Addresses from Ameli"): the register's gap, reported to its keeper.
+	// Those matched without doubt have a page at Ameli's address (`mergeAmeliPractices`, #370).
 	const [{ without_structure: withoutStructure } = { without_structure: 0 }] = await tx<
 		{ without_structure: number }[]
 	>`
@@ -1092,6 +1114,7 @@ export async function matchAmeli(tx: TransactionSql) {
 				EXISTS (
 					SELECT 1 FROM directory.activities a
 					WHERE a.practitioner_id = p.id AND a.removed_at IS NULL AND a.site_id IS NOT NULL
+						AND a.source = 'ans'
 				) AS placed
 			FROM directory.practitioners p
 			WHERE p.country = 'FR' AND p.status = 'active' AND p.listing_slug IS NOT NULL
