@@ -2997,7 +2997,13 @@ and physiotherapists' practices come from OpenStreetMap, the source `osm` of `et
   sixteen are written as one file, `osm_de.json` (about 20 MB). Germany's planet file (4 GB,
   Geofabrik) is never downloaded: the production image has no osmium, and a streaming PBF parser
   would still need every way's nodes. `ETL_DE_OSM_URL` points the queries at other servers (a
-  mirror, a self-hosted Overpass; comma separated, a retry goes to the next one).
+  mirror, a self-hosted Overpass; comma separated, a retry goes to the next one). The public
+  server is shared: sixteen queries a month stay far under its usage policy (10,000 queries and
+  1 GB a day), but when busy it answers "at capacity" and asks automated users to back off, or
+  to run their own instance. Each refusal is logged (`osm: DE-NW attempt 2 failed (… 502)`);
+  if the source is left out month after month, set `ETL_DE_OSM_URL` to an Overpass server of
+  your own. The other mirrors tried on 4 December 2026 (`overpass.private.coffee`,
+  `overpass.kumi.systems`) answered errors.
 - **Licence.** Open Database License 1.0, credited "© OpenStreetMap contributors, ODbL"
   (`germany.registries`, `de-osm`) on every practice's page, the practices' listings, the data
   page and the privacy notice.
