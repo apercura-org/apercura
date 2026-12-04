@@ -19,6 +19,7 @@ import type { TransactionSql } from "./lib/db";
 import { analyzeTables, REMOVAL_TABLES } from "./merge";
 import {
 	type DePlaceIndex,
+	distanceKm,
 	loadDePlaceIndex,
 	type Placement,
 	placeFacility,
@@ -156,6 +157,64 @@ const placeable = (site: DeSite) => ({
 			: null,
 });
 
+/** How far, and how many, of a point's placed neighbours `NeighbourIndex` reads. */
+export const NEIGHBOUR_KM = 1.5;
+export const NEIGHBOURS = 5;
+
+/**
+ * The facilities of a run placed for sure (by their municipality key, or by their town's name
+ * beside their point), in cells of about a kilometre, to place a point by its neighbours: the
+ * Gemeinde most of its `NEIGHBOURS` nearest neighbours within `NEIGHBOUR_KM` lie in, in its Land
+ * (the nearest's on a tie). Germany publishes no open boundaries of its Gemeinden, and a city's
+ * practices are dense: its neighbours tell a practice in a city's outskirts from one across the
+ * boundary far better than the nearest Gemeinde centre does.
+ */
+export class NeighbourIndex {
+	private readonly cells = new Map<
+		string,
+		{ longitude: number; latitude: number; placeId: number }[]
+	>();
+
+	constructor(points: readonly { longitude: number; latitude: number; placeId: number }[]) {
+		for (const point of points) {
+			const key = this.cell(point.longitude, point.latitude);
+			const cell = this.cells.get(key) ?? [];
+			cell.push(point);
+			this.cells.set(key, cell);
+		}
+	}
+
+	private cell(longitude: number, latitude: number, dx = 0, dy = 0): string {
+		return `${Math.floor(longitude * 70) + dx}:${Math.floor(latitude * 100) + dy}`;
+	}
+
+	/** The Gemeinde of a point's neighbours in its Land, or null without enough of them. */
+	placeOf(
+		point: { longitude: number; latitude: number },
+		stateCode: string,
+		communes: ReadonlyMap<number, { stateCode: string }>,
+	): number | null {
+		const near: { distance: number; placeId: number }[] = [];
+		for (let dx = -2; dx <= 2; dx++) {
+			for (let dy = -2; dy <= 2; dy++) {
+				for (const other of this.cells.get(this.cell(point.longitude, point.latitude, dx, dy)) ??
+					[]) {
+					if (communes.get(other.placeId)?.stateCode !== stateCode) continue;
+					const distance = distanceKm(point, other);
+					if (distance <= NEIGHBOUR_KM) near.push({ distance, placeId: other.placeId });
+				}
+			}
+		}
+		if (near.length < 3) return null;
+		const nearest = near.sort((a, b) => a.distance - b.distance).slice(0, NEIGHBOURS);
+		const votes = new Map<number, number>();
+		for (const { placeId } of nearest) votes.set(placeId, (votes.get(placeId) ?? 0) + 1);
+		const best = Math.max(...votes.values());
+		// On a tie, the nearest neighbour's Gemeinde among the tied.
+		return nearest.find(({ placeId }) => votes.get(placeId) === best)?.placeId ?? null;
+	}
+}
+
 /**
  * Places every site (`placeFacility`): a first pass by municipality key, town name and point;
  * then a site without a point that is still not in a Gemeinde (Brandenburg's care homes, whose
@@ -175,8 +234,44 @@ export function placeDeSites(sites: readonly DeSite[], places: DePlaceIndex): Pl
 		const key = postcodeKey(site.state_code, site.postcode);
 		byPostcode.set(key, (byPostcode.get(key) ?? new Set()).add(placement.placeId));
 	});
+	const communes = new Map(places.communes.map((commune) => [commune.id, commune]));
+	const neighbours = new NeighbourIndex(
+		sites.flatMap((site, index) => {
+			const placement = first[index];
+			return (placement?.placedBy === "code" || placement?.placedBy === "name") &&
+				placement.placeId !== null &&
+				site.longitude !== null &&
+				site.latitude !== null
+				? [{ longitude: site.longitude, latitude: site.latitude, placeId: placement.placeId }]
+				: [];
+		}),
+	);
 	return sites.map((site, index) => {
 		const placement = first[index] ?? { placeId: null, placedBy: null };
+		// A practice OpenStreetMap maps without its town, or with a town no Gemeinde is named (a
+		// village of one, a district, #376): the Gemeinde the facilities around it lie in, those
+		// placed by their key or by their name and point (`NeighbourIndex`); else its postcode's, as
+		// the run's facilities with that postcode place it (the one nearest its point when several
+		// do); never first the Gemeinde whose centre is nearest, which in a city's outskirts is
+		// often a neighbour's.
+		if (
+			site.source === "de-osm" &&
+			site.longitude !== null &&
+			site.latitude !== null &&
+			(!site.city || placement.placedBy === "nearest" || placement.placedBy === null)
+		) {
+			const point = { longitude: site.longitude, latitude: site.latitude };
+			const around = neighbours.placeOf(point, site.state_code, communes);
+			if (around !== null) return { placeId: around, placedBy: "neighbours" };
+			const ids = site.postcode
+				? byPostcode.get(postcodeKey(site.state_code, site.postcode))
+				: undefined;
+			const nearest = [...(ids ?? [])]
+				.map((id) => communes.get(id))
+				.filter((commune) => commune !== undefined)
+				.sort((a, b) => distanceKm(point, a) - distanceKm(point, b))[0];
+			return nearest ? { placeId: nearest.id, placedBy: "postcode" } : placement;
+		}
 		if (
 			site.longitude !== null ||
 			(placement.placedBy !== null && placement.placedBy !== "district")
@@ -189,13 +284,175 @@ export function placeDeSites(sites: readonly DeSite[], places: DePlaceIndex): Pl
 }
 
 /**
- * Stages the batch in temporary tables, drops suppressed facilities (GDPR objections always
- * win) and places every site (`placeDeSites`: municipality key, town name, point, postcode,
- * Kreis).
+ * Words two names of one place of care share when they name it: the name's words of three
+ * letters or more, without the words every practice's or clinic's name may hold.
  */
-export async function stageDe(tx: TransactionSql, batch: DeBatch, index?: DePlaceIndex) {
+const COMMON_WORDS = new Set([
+	"praxis",
+	"arztpraxis",
+	"gemeinschaftspraxis",
+	"fuer",
+	"und",
+	"der",
+	"die",
+	"das",
+	"med",
+	"dipl",
+	"prof",
+	"dres",
+	"mvz",
+	"medizinisches",
+	"versorgungszentrum",
+	"gmbh",
+	"klinik",
+	"klinikum",
+	"zentrum",
+	"ambulanz",
+]);
+
+const nameWords = (name: string) =>
+	new Set(
+		name
+			.toLowerCase()
+			.replace(/ß/g, "ss")
+			.replace(/ä/g, "ae")
+			.replace(/ö/g, "oe")
+			.replace(/ü/g, "ue")
+			.normalize("NFKD")
+			.replace(/\p{Mark}/gu, "")
+			.split(/[^a-z0-9]+/)
+			.filter((word) => word.length >= 3 && !COMMON_WORDS.has(word)),
+	);
+
+/** Lowercase letters and digits only, umlauts spelled out: how two whole names are compared. */
+const compact = (name: string) =>
+	name
+		.toLowerCase()
+		.replace(/ß/g, "ss")
+		.replace(/ä/g, "ae")
+		.replace(/ö/g, "oe")
+		.replace(/ü/g, "ue")
+		.normalize("NFKD")
+		.replace(/\p{Mark}/gu, "")
+		.replace(/[^a-z0-9]+/g, "");
+
+/**
+ * A practice by its name, never a register's facility, whatever it shares with one: a medical
+ * care centre (MVZ), a practice, a practice "am Klinikum" or "im Krankenhaus" (on a hospital's
+ * grounds, a place of care of its own).
+ */
+const PRACTICE_NAME =
+	/\b(?:mvz|medizinische[sn]?\s+versorgungszentr\w*|\w*praxis|\w*praxen)\b|\b(?:am|im)\s+(?:[\w.-]+\s+)?[\w-]*(?:krankenhaus|klinikum|hospital|klinik)\b/i;
+
+/**
+ * True when two names at one postcode name one place of care, the town's own words aside (a
+ * practice and a hospital of one town share its name, not their identity): the same name
+ * (`Klinik & Gesundheitszentrum am Kurpark`), one name the start of the other (`Zahnklinik
+ * Medeco`, `Zahnklinik MEDECO Potsdamer Platz`), or at least two words in common that make three
+ * quarters of the shorter name and half of the longer (`Psychiatrische Institutsambulanz
+ * Musterstadt`, `Klinikum Musterstadt – Psychiatrische Institutsambulanz`). An MVZ "am Klinikum"
+ * is no clinic's page: it shares one word with it.
+ */
+export function sameFacilityName(a: string, b: string, town = ""): boolean {
+	if (PRACTICE_NAME.test(a)) return false;
+	const ignored = nameWords(town);
+	const left = new Set([...nameWords(a)].filter((word) => !ignored.has(word)));
+	const right = new Set([...nameWords(b)].filter((word) => !ignored.has(word)));
+	if (left.size === 0 || right.size === 0) return false;
+	const [short, long] = [compact(a), compact(b)].sort((x, y) => x.length - y.length);
+	if (short && long && (short === long || (short.length >= 10 && long.startsWith(short)))) {
+		return true;
+	}
+	const shared = [...left].filter((word) => right.has(word)).length;
+	return (
+		shared >= 2 &&
+		shared >= 0.75 * Math.min(left.size, right.size) &&
+		shared >= 0.5 * Math.max(left.size, right.size)
+	);
+}
+
+/**
+ * The practices OpenStreetMap maps that the directory already lists (#376): a hospital's
+ * outpatient clinic, a rehabilitation clinic or a care home the registers list, mapped as a
+ * doctor's practice at the same postcode under the same name. The register's page stays, and the
+ * practice is not staged: one place of care, one page.
+ */
+export function osmDuplicates(
+	batch: DeBatch,
+	listed: readonly { name: string; postcode: string | null }[],
+): Set<string> {
+	const byPostcode = new Map<string, string[]>();
+	const add = (name: string, postcode: string | null) => {
+		if (!postcode) return;
+		byPostcode.set(postcode, [...(byPostcode.get(postcode) ?? []), name]);
+	};
+	batch.people.forEach((person, index) => {
+		if (person.id_scheme !== "DE-OSM") add(person.name, batch.sites[index]?.postcode ?? null);
+	});
+	for (const facility of listed) add(facility.name, facility.postcode);
+	const duplicates = new Set<string>();
+	batch.people.forEach((person, index) => {
+		if (person.id_scheme !== "DE-OSM") return;
+		const site = batch.sites[index];
+		if (!site?.postcode) return;
+		const town = site.city;
+		if (
+			(byPostcode.get(site.postcode) ?? []).some((name) =>
+				sameFacilityName(person.name, name, town),
+			)
+		) {
+			duplicates.add(person.national_id);
+		}
+	});
+	return duplicates;
+}
+
+/** The batch without the practices of `osmKeys` (`osmDuplicates`). */
+export function withoutOsm(batch: DeBatch, osmKeys: ReadonlySet<string>): DeBatch {
+	if (osmKeys.size === 0) return batch;
+	const kept = (scheme: string, key: string) => scheme !== "DE-OSM" || !osmKeys.has(key);
+	const keptIndexes = batch.people
+		.map((person, index) => (kept(person.id_scheme, person.national_id) ? index : -1))
+		.filter((index) => index >= 0);
+	return {
+		people: keptIndexes.flatMap((index) => batch.people[index] ?? []),
+		sites: keptIndexes.flatMap((index) => batch.sites[index] ?? []),
+		activities: batch.activities.filter((row) => kept(row.id_scheme, row.national_id)),
+		qualifications: batch.qualifications.filter((row) => kept(row.id_scheme, row.national_id)),
+	};
+}
+
+/**
+ * The facilities the directory lists from the sources this run does not read (left out, or not
+ * asked for), with their postcode: what a practice of OpenStreetMap's is compared with, beside the
+ * run's own facilities.
+ */
+async function listedElsewhere(tx: TransactionSql, batch: DeBatch) {
+	const staged = [...new Set(batch.people.map((person) => person.id_scheme))];
+	return tx<{ name: string; postcode: string | null }[]>`
+		SELECT p.last_name AS name, s.postcode
+		FROM directory.practitioners p
+		JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+		JOIN directory.sites s ON s.id = a.site_id
+		WHERE p.country = 'DE' AND p.status = 'active' AND p.id_scheme <> 'DE-OSM'
+			AND NOT (p.id_scheme = ANY (${staged}::text[]))
+	`;
+}
+
+/**
+ * Stages the batch in temporary tables, drops suppressed facilities (GDPR objections always
+ * win) and the practices of OpenStreetMap's the registers already list (`osmDuplicates`), and
+ * places every site (`placeDeSites`: municipality key, town name, point, postcode, Kreis). A
+ * practice mapped without its town prints its Gemeinde's name.
+ */
+export async function stageDe(tx: TransactionSql, input: DeBatch, index?: DePlaceIndex) {
 	const places = index ?? (await loadDePlaceIndex(tx));
-	const counts = { code: 0, name: 0, nearest: 0, postcode: 0, district: 0, none: 0 };
+	const duplicates = input.people.some((person) => person.id_scheme === "DE-OSM")
+		? osmDuplicates(input, await listedElsewhere(tx, input))
+		: new Set<string>();
+	const batch = withoutOsm(input, duplicates);
+	const communes = new Map(places.communes.map((commune) => [commune.id, commune]));
+	const counts = { code: 0, name: 0, nearest: 0, neighbours: 0, postcode: 0, district: 0, none: 0 };
 	const placements = placeDeSites(batch.sites, places);
 	const sites = batch.sites.map((site, index) => {
 		const placement = placements[index] ?? { placeId: null, placedBy: null };
@@ -205,7 +462,9 @@ export async function stageDe(tx: TransactionSql, batch: DeBatch, index?: DePlac
 			source_key: site.source_key,
 			address_line: site.address_line,
 			postcode: site.postcode,
-			city: site.city,
+			city:
+				site.city ||
+				(placement.placeId !== null ? (communes.get(placement.placeId)?.name ?? "") : ""),
 			longitude: site.longitude,
 			latitude: site.latitude,
 			phone: site.phone,
@@ -279,6 +538,7 @@ export async function stageDe(tx: TransactionSql, batch: DeBatch, index?: DePlac
 		located: staged?.located ?? 0,
 		placedBy: counts,
 		suppressed: suppressed.count,
+		osmDuplicates: duplicates.size,
 	};
 }
 
@@ -496,6 +756,7 @@ export const DE_MISSING_RUNS: Readonly<Record<DeSourceId, number>> = {
 	"pfl-hh": 2,
 	"pfl-th": 2,
 	"hos-th": 2,
+	osm: 2,
 };
 
 /**

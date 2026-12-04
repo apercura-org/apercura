@@ -169,6 +169,8 @@ export type Block =
 			label: TextRef;
 			inline?: boolean;
 	  }
+	/** A file of this site to download (an export of the data, #376), on a line of its own. */
+	| { kind: "download"; href: string; label: TextRef }
 	/** A heading of the section's own, with its blocks. */
 	| { kind: "subsection"; id?: string; heading?: TextRef; blocks: Block[] }
 	/** A bulleted list, under a heading of its own. */

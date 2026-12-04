@@ -4,7 +4,9 @@
  * rehabilitation clinics (Destatis; reproduction allowed with the source), the pharmacy lists
  * of Thuringia (CC BY 4.0), Brandenburg (dl-de/by-2-0) and Berlin (dl-de/zero-2-0, July 2024),
  * and the care homes' and hospices' lists of North Rhine-Westphalia and Hamburg (dl-de/by-2-0),
- * Berlin and Brandenburg (dl-de/zero-2-0) and Thuringia (CC BY 4.0) (#327).
+ * Berlin and Brandenburg (dl-de/zero-2-0) and Thuringia (CC BY 4.0) (#327), and the doctors',
+ * dentists', psychotherapists' and physiotherapists' practices OpenStreetMap maps (ODbL 1.0,
+ * one Overpass query per Land, #376).
  *
  * download each file (the directory's newest edition among the addresses tried, checksummed,
  * retried) -> an unchanged set of files ends the run (exit 0, a cheap no-op) -> guards per
@@ -18,7 +20,7 @@
  * imports the others, says so in `stats.sourceErrors`, and the command exits with code 3, as in
  * the other markets. When none can be read the run fails and the pages stay as they are.
  */
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DESTATIS_REPORTING_YEAR } from "@apercura/core/country";
@@ -69,6 +71,7 @@ import {
 	parseThuringiaHospices,
 } from "./sources/de/care";
 import { latestDirectoryLink, parseDestatis } from "./sources/de/destatis";
+import { fetchOsmExtract, parseOsm, serializeOsmExtract } from "./sources/de/osm";
 import { parseBerlinPharmacies, parseBrandenburg, parseThuringia } from "./sources/de/pharmacies";
 import { fetchDePlaceSources, importDePlaces, readDePlaceSources } from "./sources/de/places";
 import {
@@ -105,9 +108,14 @@ type PreviousDeRun = {
 	closures: string | null;
 };
 
-/** Parses one of the Länder's lists (every source but the directory's two sheets). */
+/**
+ * Parses one of the Länder's lists, or OpenStreetMap's extract (every source but the directory's
+ * two sheets).
+ */
 export function parseList(source: Exclude<DeSourceId, "khv" | "rhv">, data: Buffer): ParseResult {
 	switch (source) {
+		case "osm":
+			return parseOsm(data);
 		case "apo-th":
 			return parseThuringia(data);
 		case "apo-bb":
@@ -215,7 +223,7 @@ async function runLocked(
 	if (!run) throw new Error("Could not create the etl_runs row");
 	const runId = run.id;
 	log(
-		`Run ${runId}: Germany, Destatis and the Länder's lists (${options.sources.join(", ")})${options.dryRun ? " (dry run)" : ""}`,
+		`Run ${runId}: Germany, Destatis, the Länder's lists and OpenStreetMap (${options.sources.join(", ")})${options.dryRun ? " (dry run)" : ""}`,
 	);
 
 	const timer = new StepTimer(log);
@@ -275,6 +283,17 @@ async function runLocked(
 					let file: SourceFile;
 					if (options.sourceDir) {
 						file = await inspectLocalFile(key, join(options.sourceDir, DE_FILES[key]), false);
+					} else if (key === "osm") {
+						// The practices: one Overpass query per Land, written as one extract (#376).
+						const path = join(workDir ?? tmpdir(), DE_FILES.osm);
+						const extract = await fetchOsmExtract({ urls: options.urls.osm, log });
+						await writeFile(path, serializeOsmExtract(extract));
+						file = {
+							...(await inspectLocalFile(key, path, false)),
+							url: options.urls.osm.join(","),
+							resolvedUrl: options.urls.osm[0] ?? "",
+							lastModified: extract.timestamp,
+						};
 					} else {
 						let urls = options.urls[key];
 						if (key === "destatis" && options.khvIndexUrl && !options.offline) {

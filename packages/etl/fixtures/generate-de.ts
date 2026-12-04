@@ -34,6 +34,7 @@ import {
 	thuringiaHomesArchive,
 	thuringiaHospicesArchive,
 } from "./generate-de-care";
+import { DE_OSM_PRACTICES, type DeOsmCase, osmExtract } from "./generate-de-osm";
 
 export const DE_FIXTURES = join(import.meta.dirname, "de");
 
@@ -191,6 +192,8 @@ export type DeFixtureSet = {
 	brandenburg: DeBrandenburgCase[];
 	/** The care homes', hospices' and Berlin's pharmacies' lists (#327). */
 	lists: DeListSet;
+	/** The practices of the OpenStreetMap extract (#376, `generate-de-osm.ts`). */
+	osm: DeOsmCase[];
 	/** Reporting year of the directory (`KHV_2024`). */
 	edition: number;
 };
@@ -598,6 +601,7 @@ export const DE_FACILITIES: DeFixtureSet = {
 	thuringia: [...DE_NAMED_THURINGIA, ...fillerThuringia(60)],
 	brandenburg: [...DE_NAMED_BRANDENBURG, ...fillerBrandenburg(60)],
 	lists: DE_LISTS,
+	osm: DE_OSM_PRACTICES,
 	edition: 2024,
 };
 
@@ -992,6 +996,8 @@ export function writeDeFixtures(dir: string, set: DeFixtureSet = DE_FACILITIES) 
 	json("pflegeheime_hh.json", hamburgCollection(lists.hamburg));
 	writeFileSync(join(dir, "altenheime_th.zip"), thuringiaHomesArchive(lists.thuringiaHomes));
 	writeFileSync(join(dir, "hospiz_th.zip"), thuringiaHospicesArchive(lists.thuringiaHospices));
+	// The extract `etl:de` writes, formatted as Biome formats JSON: it reads either way.
+	json("osm_de.json", osmExtract(set.osm));
 }
 
 if (import.meta.main) {

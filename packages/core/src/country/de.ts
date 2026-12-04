@@ -14,6 +14,8 @@ const DL_DE_BY_2 = "Datenlizenz Deutschland – Namensnennung – Version 2.0 (d
 const DL_DE_BY_2_URL = "https://www.govdata.de/dl-de/by-2-0";
 const DL_DE_ZERO_2 = "Datenlizenz Deutschland – Zero – Version 2.0 (dl-de/zero-2-0)";
 const DL_DE_ZERO_2_URL = "https://www.govdata.de/dl-de/zero-2-0";
+const ODBL = "Open Data Commons Open Database License (ODbL) 1.0";
+const ODBL_URL = "https://opendatacommons.org/licenses/odbl/1-0/";
 /** Destatis's terms, printed on every edition: reproduction and distribution with the source. */
 const DESTATIS_TERMS =
 	"Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet";
@@ -83,6 +85,26 @@ export const DE_HOSPICE_STATES: readonly string[] = ["11", "16"];
 export const DE_BERLIN_PHARMACIES_AS_OF = "2024-07-03";
 
 /**
+ * The OpenStreetMap object a practice's key names (`DE-OSM`, #376: `n123456`), with the address of
+ * its page and of its editor, so an error is fixed where the data comes from; null for any other
+ * key.
+ */
+export function deOsmObject(
+	nationalId: string,
+): { type: "node" | "way" | "relation"; id: string; url: string; editUrl: string } | null {
+	const match = /^([nwr])([1-9]\d{0,11})$/.exec(nationalId);
+	if (!match?.[1] || !match[2]) return null;
+	const type = ({ n: "node", w: "way", r: "relation" } as const)[match[1] as "n" | "w" | "r"];
+	const id = match[2];
+	return {
+		type,
+		id,
+		url: `https://www.openstreetmap.org/${type}/${id}`,
+		editUrl: `https://www.openstreetmap.org/edit?${type}=${id}`,
+	};
+}
+
+/**
  * The Land whose list each regional source is, by registry id (the activities' sources): what
  * the search says a regional gap's covered Länder are (#287), from the lists, never from where
  * their facilities were placed. The directory of hospitals is national and absent here.
@@ -128,8 +150,11 @@ const scheme = (id: DeIdScheme, name: string, issuer: string): IdentifierScheme 
  * Thuringia (#327: dl-de/by-2-0, dl-de/zero-2-0, CC BY 4.0), placed in the Länder, Kreise and Gemeinden
  * of Destatis's municipalities' directory (GV-ISys) by their official code. The hospital
  * directory publishes no coordinates: a site is located at its Gemeinde's geographic centre, at
- * city precision. Facilities only: Germany's registers of doctors and dentists are not open
- * (docs/adr/0002-multi-country.md, "Germany"), and the hospital directory's e-mail and web
+ * city precision. Germany's registers of doctors and dentists are not open
+ * (docs/adr/0002-multi-country.md, "Germany"): the doctors', dentists', psychotherapists' and
+ * physiotherapists' practices are OpenStreetMap's (#376, ODbL 1.0, "© OpenStreetMap
+ * contributors"), each a practice under the name OpenStreetMap gives it, never a person, at its
+ * mapped point, linking back to its object. The hospital directory's e-mail and web
  * addresses, operators' names, beds and pseudonymous ids are never stored, nor the care lists'
  * contact persons, e-mail addresses, operators and free places. No booking and no
  * e-identity claim: a facility claims its page with documents checked by an administrator.
@@ -294,6 +319,21 @@ export const germany: CountryAdapter = {
 			asOf: "2026-04-01",
 			provides: ["practitioners", "activities"],
 		},
+		{
+			// #376: the practices, read from an Overpass API server at every run (`sources/de/osm.ts`
+			// in @apercura/etl). A derivative database of OpenStreetMap's, offered under the same
+			// licence: the data page links its export (`/exports/de-openstreetmap.csv`).
+			id: "de-osm",
+			name: "OpenStreetMap",
+			publisher: "OpenStreetMap-Mitwirkende (OpenStreetMap Foundation)",
+			url: "https://www.openstreetmap.org/copyright",
+			licence: ODBL,
+			licenceUrl: ODBL_URL,
+			// The credit the OpenStreetMap Foundation asks for, the licence named.
+			attribution: "© OpenStreetMap contributors, ODbL",
+			// Read at every run: the import's day is the data's.
+			provides: ["practitioners", "activities"],
+		},
 	],
 	practitionerIds: [
 		scheme("DE-KHV", "Hospital site key (derived)", "Apercura, from the Destatis directory"),
@@ -320,6 +360,7 @@ export const germany: CountryAdapter = {
 		scheme("DE-PFL-HH", "Care home key (derived)", "Apercura, from Hamburg's list"),
 		scheme("DE-PFL-TH", "Care home key (derived)", "Apercura, from Thuringia's list"),
 		scheme("DE-HOS-TH", "Hospice key (derived)", "Apercura, from Thuringia's list"),
+		scheme("DE-OSM", "OpenStreetMap object (type and id)", "OpenStreetMap contributors"),
 	],
 	taxonomy: {
 		professions: DE_PROFESSIONS,

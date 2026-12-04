@@ -2859,7 +2859,9 @@ the breaker and `--approve`.
 directory of hospitals and of prevention and rehabilitation clinics, from the
 pharmacy lists of the Länder that publish one as open data (issue #152,
 [ADR 0002](./adr/0002-multi-country.md#germany-de)), and from the Länder's lists of
-care homes and hospices (#327, [below](#care-homes-hospices-and-berlins-pharmacies-327)). Everything above about
+care homes and hospices (#327, [below](#care-homes-hospices-and-berlins-pharmacies-327)), and the
+doctors', dentists', psychotherapists' and physiotherapists' practices OpenStreetMap maps
+(#376, [below](#practices-from-openstreetmap-376)). Everything above about
 roles, ownership, the outbox and `--approve` applies; this section says what
 differs.
 
@@ -2871,9 +2873,10 @@ bun run etl:de --approve=<run_id> # accept what a blocked run reported
 ```
 
 A German page is a **facility**: a hospital site, a prevention or rehabilitation
-clinic, a pharmacy, a care home, a hospice. Germany's registers of doctors and dentists are not open
-(the KBV's Bundesarztregister, the chambers' searches and 116117 forbid reuse;
-ADR 0002), so no page names a practitioner. The directory names facilities by
+clinic, a pharmacy, a care home, a hospice, or a practice OpenStreetMap maps. Germany's registers
+of doctors and dentists are not open (the KBV's Bundesarztregister, the chambers' searches and
+116117 forbid reuse; ADR 0002), so no page is a practitioner: a practice prints the name
+OpenStreetMap gives it, even a person's, as the practice's name. The directory names facilities by
 their operator's registered name; a page drops the legal form and prints the
 site.
 
@@ -2968,10 +2971,128 @@ override the addresses (`DEFAULT_DE_CARE_URLS`, `src/config.ts`).
   the same (`Listing.careHomeCoverage`, `hospiceCoverage`, `pharmacyCoverage`).
 
 **Not used**: the Bundes-Klinik-Atlas (reuse needs the G-BA's permission), the
-KBV's and 116117's searches, InEK's site list, OpenStreetMap (ODbL share-alike),
-and every per-person source. Saarland's open pharmacy list (CC BY 4.0, "© GDI-SL")
+KBV's and 116117's searches (and the 116117 API), InEK's site list, OpenStreetMap for
+anything but the practices (#376: hospitals, pharmacies and care homes come from their
+registers), and every per-person source. Saarland's open pharmacy list (CC BY 4.0, "© GDI-SL")
 was digitised in March 2021 and its ids are row numbers: not imported, see
 [`data-requests/de.md`](./data-requests/de.md).
+
+### Practices from OpenStreetMap (#376)
+
+No open register of German doctors exists: the KBV and the 17 Landesärztekammern were asked
+for a licence on 3 December 2026 ([`data-requests/de.md`](./data-requests/de.md)), and their
+searches and the 116117 API stay unused. Until then the doctors', dentists', psychotherapists'
+and physiotherapists' practices come from OpenStreetMap, the source `osm` of `etl:de`
+(`src/sources/de/osm.ts`).
+
+- **Extract.** One Overpass API query per Land (its `ISO3166-2` boundary, `admin_level=4`), one
+  after the other with a 5-second pause, each tried up to five times, with an exponential backoff (60, 120, 240, 480 s:
+  the public server answers 502 and 504 when busy, and a 200 with a "runtime error" remark when
+  it stops a query, read as a failure); a Land that still fails, or answers no
+  practice, leaves the whole source out of the run, which keeps its pages. Selected:
+  `amenity=doctors|dentist`, `healthcare=doctor|dentist|psychotherapist|physiotherapist`, with
+  their tags and a way's or relation's centre (`out center tags`). Each answer is cut to the tags
+  a page or the export reads (`name`, `amenity`, `healthcare`, `healthcare:speciality`, `addr:*`,
+  `phone`, `contact:phone`, `website`, `contact:website`, `url`, `disused`, `abandoned`) and the
+  sixteen are written as one file, `osm_de.json` (about 20 MB). Germany's planet file (4 GB,
+  Geofabrik) is never downloaded: the production image has no osmium, and a streaming PBF parser
+  would still need every way's nodes. `ETL_DE_OSM_URL` points the queries at other servers (a
+  mirror, a self-hosted Overpass; comma separated, a retry goes to the next one). The public
+  server is shared: sixteen queries a month stay far under its usage policy (10,000 queries and
+  1 GB a day), but when busy it answers "at capacity" and asks automated users to back off, or
+  to run their own instance. Each refusal is logged (`osm: DE-NW attempt 2 failed (… 502)`);
+  if the source is left out month after month, set `ETL_DE_OSM_URL` to an Overpass server of
+  your own. The other mirrors tried on 4 December 2026 (`overpass.private.coffee`,
+  `overpass.kumi.systems`) answered errors.
+- **Licence.** Open Database License 1.0, credited "© OpenStreetMap contributors, ODbL"
+  (`germany.registries`, `de-osm`) on every practice's page, the practices' listings, the data
+  page and the privacy notice.
+- **Share-alike.** The practices are a derivative database of OpenStreetMap's, offered under the
+  ODbL as its section 4.4 asks: `/exports/de-openstreetmap.csv`
+  (`apps/web/src/app/exports/de-openstreetmap.csv/route.ts`) serves every listed practice, read
+  from the database at each request (cached a day by HTTP caches), with its OpenStreetMap type, id
+  and URL, name, kind (listing slug), fields, street, postcode, town, Gemeinde key, point, phone
+  and website: what the import derived from each object, never what an owner adds to a claimed
+  page. The response carries a `Link: <…odbl/1-0/>; rel="license"` header, and the data page
+  (`/de/daten#openstreetmap`) states the licence and links the file.
+- **Back to the source.** Each practice's page links its object
+  (`https://www.openstreetmap.org/node/123`) and its editor (`…/edit?node=123`, "Auf
+  OpenStreetMap bearbeiten"): an error is corrected in OpenStreetMap, and the next monthly run
+  carries it.
+- **Kinds** (`deOsmPracticeKind`, profession codes in `packages/core/src/taxonomy/de.ts`): a
+  dentist's (`amenity`/`healthcare=dentist`, `zahnarztpraxen`), a physiotherapist's
+  (`physiotherapiepraxen`), a psychotherapist's (`healthcare=psychotherapist`,
+  `psychotherapeutische-praxen`); a doctor's is filed by its `healthcare:speciality` (the tag's
+  values, and the German and misspelt ones mappers write: `allgemeinmedizin`, `innere_medizin`,
+  `gynecology`): `general` → `hausarztpraxen` whenever it is one of the fields, psychiatry and
+  neurology → `arztpraxen` (a psychiatrist is no psychotherapist's practice), else the first field
+  that has a kind: `paediatrics` → `kinderarztpraxen`, `gynaecology`/`obstetrics` →
+  `frauenarztpraxen`, `ophthalmology` → `augenarztpraxen`, `otolaryngology` → `hno-praxen`,
+  `dermatology` → `hautarztpraxen`, `orthopaedics`/`trauma` → `orthopaedische-praxen`,
+  `internal`, `cardiology`, `gastroenterology` and the other fields of internal medicine →
+  `internistische-praxen`, `urology` → `urologische-praxen`, `psychotherapy` →
+  `psychotherapeutische-praxen`, `dentistry`, `orthodontics`, `oral_surgery` → `zahnarztpraxen`;
+  without a known field, what its name says (`Hausarztpraxis`, `Praxis für Frauenheilkunde`,
+  `HNO-Praxis`, `Dr. med. dent.`); else `arztpraxen`. Each field is printed on the page
+  (`fachrichtung`, the Weiterbildungsordnung's names: "Frauenheilkunde und Geburtshilfe").
+- **Names.** As mapped, a partnership's or company's legal form at the end dropped (`GbR`,
+  `PartG mbB`, `GmbH`). A person's name stays the practice's name ("Dr. med. Erika
+  Probefrau"): no person record, no first name, no identifier is made of it.
+- **Left out, and counted** (`stats.sources.osm.skipped`): objects without a name; what is no
+  practice (a hospital's or a laboratory's tags beside the doctor's, `healthcare=alternative`,
+  `optometrist`, `midwife`, a vet's, an alternative practitioner's or an emergency department's
+  name); a building of practices (`Ärztehaus`, `Ärztezentrum`, `Gesundheitszentrum`); a disused
+  practice; a practice mapped twice (its node and its building, one name at one address: the
+  node's). A practice the registers already list, at the same postcode under the same name (a
+  hospital's psychiatric outpatient clinic or day clinic, a private clinic, mapped as a doctor's
+  practice), is not staged (`osmDuplicates`, `stats.staged.osmDuplicates`): one place of care,
+  one page, the register's. The same name is the same words but the town's, one name the start
+  of the other, or at least two words in common making three quarters of the shorter name and
+  half of the longer (`sameFacilityName`); a medical care centre (MVZ), a practice, or a practice
+  "am Klinikum" or "im Krankenhaus" is never a register's facility, whatever it shares with one.
+  On the extract of 4 December 2026, 24 practices were left out so (private and day clinics,
+  psychiatric outpatient clinics), and a couple of practices on a hospital's grounds that share
+  two words with it (`Kardiologie Zentrum München Bogenhausen`).
+- **Never read**: e-mail addresses, opening hours, operators, descriptions and notes. A phone
+  number of practices at more than three addresses is a call centre's and is not stored.
+- **Keys.** `DE-OSM`, the object's type letter and id (`n123456`, `w42`, `r7`), in the URL after
+  `osm` (`/de/einrichtung/dr-med-erika-probefrau-osmn9000000001`). A practice re-mapped as another
+  object gets a new page and the old one is removed after two runs without it
+  (`DE_MISSING_RUNS.osm`).
+- **Places.** A practice is at its mapped point (`geo_precision = 'address'`), so the postcode
+  search (#366) lists it by distance. Its Gemeinde is the one its `addr:city` names (the homonym
+  nearest its point), Berlin's and Hamburg's by their key; a practice mapped without its town, or
+  with a town no Gemeinde is named (a district, a village), is placed by its neighbours
+  (`NeighbourIndex`: the Gemeinde most of the five nearest facilities placed for sure within
+  1.5 km lie in), else by its postcode's Gemeinde as the run's facilities place it, else at the
+  Gemeinde whose centre is nearest within 15 km. Germany publishes no open boundaries of its
+  Gemeinden: a practice in a city's outskirts is told from one across the boundary by its
+  neighbours, which the nearest centre cannot do. A practice without its town prints its
+  Gemeinde's name.
+- **Guards.** The floors of `osm` (100 lines, 80 practices) only catch an empty extract; every
+  Land must answer, and the 10% change in practices or 30% in bytes since the last successful run
+  is approvable. Mappers add about 1% a month.
+- **Coverage.** OpenStreetMap is not complete: the search, the data page and the legal pages
+  say so ("Arztpraxen aus OpenStreetMap, noch nicht vollständig"). The practices are national:
+  they are filed under no Land (`DE_LIST_STATES`), and a search for a kind in a Kreis without it
+  reads its gap from the listing pages.
+- **Schedule.** The extract differs at every download (mappers edit every day), so the monthly
+  run never ends as unchanged; an approval of a blocked run reads the kept files
+  (`approve.sameFiles`).
+
+Measured on 4 December 2026, as `apercura_etl`, on a database where main's code (bb714ad3) had
+imported Germany from the live lists (8,834 pages), then `etl:de --dry-run` with this source
+against the live Overpass API:
+
+|            |                                                                                                                                                                                                                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Extract    | 72,094 objects, 19.5 MB; 68,361 practices read; left out: 2,542 without a name, 640 buildings of practices, 237 by their name, 153 alternative practitioners, 81 mapped twice, 20 opticians, 21 laboratories, 13 midwives, 10 hospitals, 8 vets and a few more; 75 shared numbers    |
+| Kinds      | dentists' 17,109 · doctors' (other or unknown field) 11,452 · GPs' 10,749 · physiotherapists' 10,586 · psychotherapists' 4,214 · internists' 3,210 · gynaecologists' 2,327 · eye 1,851 · paediatric 1,841 · orthopaedic 1,716 · ENT 1,328 · dermatology 1,137 · urology 817 (68,337) |
+| Duplicates | 24 practices the registers already list, not staged                                                                                                                                                                                                                                  |
+| Places     | 68,334 of 68,337 in their Gemeinde: by town name 37,536, by neighbours 21,284, nearest centre 5,983, by key (Berlin, Hamburg) 2,952, postcode 579; 3 unplaced (unpublished)                                                                                                          |
+| Phones     | 39,250 practices with a phone; 31,102 with a website                                                                                                                                                                                                                                 |
+| Pages      | +68,337 pages (68,334 indexable), 2 of 8,834 changed (the lists' own changes since the import), 0 unpublished; +23,574 listing pages (10,042 indexable listings in all); no breaker trips                                                                                            |
+| Duration   | 41 minutes: the extract 40 (the public server answered 502 "at capacity" to about one query in two, each retried), the merge 54 s; peak RSS 0.37 GB (0.78 GB for the whole process, `time -l`)                                                                                       |
 
 ### Identifiers
 
@@ -2991,6 +3112,7 @@ source, so a source left out keeps its rows (`DE_ID_SCHEMES` in
 | `DE-PFL-NW`                                        | derived from the postcode and the street with its number (one page per address)                                   | `/de/einrichtung/seniorenzentrum-beispielhof-pnw393d4613cb`      |
 | `DE-PFL-BE`, `DE-HOS-BE`                           | the facility's Institutionskennzeichen (IK), nine digits                                                          | `/de/einrichtung/hospiz-musterhaus-hbe469990001`                 |
 | `DE-PFL-BB`, `DE-PFL-HH`, `DE-PFL-TH`, `DE-HOS-TH` | derived from the postcode, street (and number) and name                                                           | `/de/einrichtung/pflegeheim-probehaus-pbb83ef216811`             |
+| `DE-OSM`                                           | the OpenStreetMap object: its type's letter (`n`, `w`, `r`) and its id (#376)                                     | `/de/einrichtung/dr-med-erika-probefrau-osmn9000000001`          |
 
 A derived key compares its parts without case, accents, spaces or punctuation and
 reads `Str.` as `Straße` (`deSiteKey`, `src/sources/de/names.ts`), so an edition

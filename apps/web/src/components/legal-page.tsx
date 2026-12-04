@@ -242,6 +242,15 @@ async function BlockView({
 			);
 			return block.inline ? <p className="text-body">{link}</p> : <p>{link}</p>;
 		}
+		case "download":
+			// A plain anchor: a file, never a page to prefetch.
+			return (
+				<p>
+					<a href={block.href} download className={`link ${actionLink}`}>
+						{await text(block.label, ctx)}
+					</a>
+				</p>
+			);
 		case "subsection":
 			return (
 				<div id={block.id} className={`${rhythm.group} max-w-[65ch]`}>

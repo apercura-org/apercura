@@ -1,5 +1,5 @@
 import { type BeIdScheme, beDisplayId, isHrDerivedScheme } from "@apercura/core";
-import { IE_HSE_ATLAS_DATE } from "@apercura/core/country";
+import { deOsmObject, IE_HSE_ATLAS_DATE } from "@apercura/core/country";
 import {
 	CZ_SPECIALIST,
 	ES_MEDICAL_PRACTICE,
@@ -10,6 +10,7 @@ import {
 import { Fact, FactList } from "@apercura/ui";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ExternalLink } from "~/components/institutional";
+import { TextLink } from "~/components/text-link";
 import { CATALOG_LANGUAGES } from "~/i18n/locales";
 import type { Locale } from "~/i18n/routing";
 import { irishFacilityFacts } from "~/lib/irish-facility";
@@ -120,8 +121,14 @@ export async function ProfessionSection({
 					.filter((item) => item.source === source && item.label)
 					.map((item) => item.label as string)
 			: [];
+	// A practice OpenStreetMap maps (#376): its fields, its own website, and its object, where
+	// anyone fixes what is wrong.
+	const osmObject =
+		german && payload.idScheme === "DE-OSM" ? deOsmObject(payload.nationalId) : null;
+	const osmWebsite = osmObject ? (germanLabels("website")[0] ?? null) : null;
 	const germanFacts = german
 		? [
+				{ key: "fields", values: germanLabels("fachrichtung") },
 				{ key: "departments", values: germanLabels("fachabteilung") },
 				{
 					key: "emergencyCare",
@@ -643,15 +650,48 @@ export async function ProfessionSection({
 						/>
 					</>
 				) : german ? (
-					germanFacts.map((fact) => (
-						<Fact
-							key={fact.key}
-							label={t(`germanFacts.${fact.key}` as never)}
-							value={
-								fact.values.length > 0 ? <span lang="de">{fact.values.join(", ")}</span> : null
-							}
-						/>
-					))
+					<>
+						{germanFacts.map((fact) => (
+							<Fact
+								key={fact.key}
+								label={t(`germanFacts.${fact.key}` as never)}
+								value={
+									fact.values.length > 0 ? <span lang="de">{fact.values.join(", ")}</span> : null
+								}
+							/>
+						))}
+						{osmWebsite ? (
+							<Fact
+								label={t("germanFacts.website")}
+								value={
+									// A mapper's link: followed by no crawler on the page's word.
+									<TextLink
+										href={osmWebsite}
+										rel="nofollow ugc noopener noreferrer"
+										externalLabel={tSite("externalLink")}
+									>
+										{websiteLabel(osmWebsite)}
+									</TextLink>
+								}
+							/>
+						) : null}
+						{osmObject ? (
+							<Fact
+								label={t("germanFacts.openStreetMap")}
+								value={
+									<span data-osm-object={`${osmObject.type}/${osmObject.id}`}>
+										<ExternalLink href={osmObject.url} externalLabel={tSite("externalLink")}>
+											{t("germanFacts.osmView")}
+										</ExternalLink>
+										{" · "}
+										<ExternalLink href={osmObject.editUrl} externalLabel={tSite("externalLink")}>
+											{t("germanFacts.osmEdit")}
+										</ExternalLink>
+									</span>
+								}
+							/>
+						) : null}
+					</>
 				) : spanish ? (
 					<>
 						{spanishPractice ? (
@@ -868,4 +908,12 @@ export async function ProfessionSection({
 			) : null}
 		</section>
 	);
+}
+
+/** A website as its link reads: its host and path, without the scheme or a trailing slash. */
+export function websiteLabel(url: string): string {
+	return url
+		.replace(/^https?:\/\//i, "")
+		.replace(/^www\./i, "")
+		.replace(/\/$/, "");
 }

@@ -62,6 +62,7 @@ export const CARE_KINDS = {
 		HR: "obiteljska-medicina",
 		SK: "vseobecni-lekari-pre-dospelych",
 		BE: "wijkgezondheidscentra",
+		DE: "hausarztpraxen",
 	},
 	dentistry: {
 		FR: "chirurgien-dentiste",
@@ -77,6 +78,7 @@ export const CARE_KINDS = {
 		SI: "zobozdravnik",
 		HR: "dentalna-medicina",
 		SK: "zubne-ambulancie",
+		DE: "zahnarztpraxen",
 	},
 	orthodontics: {
 		FR: "orthodontiste",
@@ -92,6 +94,7 @@ export const CARE_KINDS = {
 		SI: "zobozdravnik",
 		HR: "dentalna-medicina",
 		SK: "zubne-ambulancie",
+		DE: "zahnarztpraxen",
 	},
 	pharmacy: {
 		FR: "pharmacie",
@@ -165,6 +168,7 @@ export const CARE_KINDS = {
 		HR: "specijalisticka-zastita",
 		SK: "ine-specializovane-ambulancie",
 		IS: "laeknastodvar",
+		DE: "arztpraxen",
 	},
 	paediatrics: {
 		FR: "pediatre",
@@ -176,6 +180,7 @@ export const CARE_KINDS = {
 		SI: "otroski-zdravnik",
 		HR: "pedijatrija",
 		SK: "vseobecni-lekari-pre-deti-a-dorast",
+		DE: "kinderarztpraxen",
 	},
 	gynaecology: {
 		FR: "gynecologue",
@@ -188,6 +193,7 @@ export const CARE_KINDS = {
 		SI: "ginekolog",
 		HR: "ginekologija",
 		SK: "gynekologicke-ambulancie",
+		DE: "frauenarztpraxen",
 	},
 	obstetrics: {
 		FR: "gynecologue-obstetricien",
@@ -230,6 +236,7 @@ export const CARE_KINDS = {
 		FI: "kuntoutus",
 		LT: "reabilitacija",
 		HR: "fizikalna-terapija-u-kuci",
+		DE: "physiotherapiepraxen",
 	},
 	psychology: {
 		FR: "psychologue",
@@ -241,6 +248,7 @@ export const CARE_KINDS = {
 		LT: "psichikos-sveikatos-centrai",
 		BE: "geestelijke-gezondheidszorg",
 		SK: "klinicki-psychologovia",
+		DE: "psychotherapeutische-praxen",
 	},
 	"speech-therapy": {
 		FR: "orthophoniste",
@@ -260,6 +268,7 @@ export const CARE_KINDS = {
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
 		SK: "ocne-ambulancie",
+		DE: "augenarztpraxen",
 	},
 	"ear-nose-throat": {
 		FR: "orl",
@@ -271,6 +280,7 @@ export const CARE_KINDS = {
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
 		SK: "orl-ambulancie",
+		DE: "hno-praxen",
 	},
 	dermatology: {
 		FR: "dermatologue",
@@ -281,6 +291,7 @@ export const CARE_KINDS = {
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
 		SK: "kozne-ambulancie",
+		DE: "hautarztpraxen",
 	},
 	cardiology: {
 		FR: "cardiologue",
@@ -359,6 +370,7 @@ export const CARE_KINDS = {
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
 		SK: "interne-ambulancie",
+		DE: "internistische-praxen",
 	},
 	allergology: {
 		FR: "allergologue",
@@ -375,6 +387,7 @@ export const CARE_KINDS = {
 		PL: "poradnie-urologiczne",
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
+		DE: "urologische-praxen",
 	},
 	neurology: {
 		FR: "neurologue",
@@ -423,6 +436,7 @@ export const CARE_KINDS = {
 		LT: "medicinos-centrai",
 		HR: "specijalisticka-zastita",
 		SK: "ortopedicke-ambulancie",
+		DE: "orthopaedische-praxen",
 	},
 	"trauma-surgery": {
 		FR: "chirurgien-orthopediste",

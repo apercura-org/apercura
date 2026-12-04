@@ -157,7 +157,9 @@ describe("listing index", () => {
 		expect(translateSearchTerm("hospital", "GB", "DE")).toEqual(listing("krankenhaeuser"));
 		expect(translateSearchTerm("pharmacie", "FR", "DE")).toEqual(listing("apotheken"));
 		expect(translateSearchTerm("Kinderklinik", "AT", "DE")).toEqual(listing("kinderkliniken"));
-		expect(translateSearchTerm("dentiste", "FR", "DE")).toEqual({ kind: "unlisted" });
+		// The practices OpenStreetMap maps (#376): "dentiste" typed on /fr, for Berlin.
+		expect(translateSearchTerm("dentiste", "FR", "DE")).toEqual(listing("zahnarztpraxen"));
+		expect(translateSearchTerm("orthophoniste", "FR", "DE")).toEqual({ kind: "unlisted" });
 		expect(translateSearchTerm("Hausarzt", "DE", "AT")).toEqual(listing("allgemeinmedizin"));
 		expect(translateSearchTerm("Zahnarzt", "GB", "AT")).toEqual(listing("zahnaerzte"));
 		// Italy: "pharmacie" typed on /fr, "lékárna" on /cz, "pharmacy" on /gb, for Roma.

@@ -710,6 +710,7 @@
 		"metaDescriptionBookable": "{name}, {occupation}: reserva en línea, dirección, datos de contacto y {fees, select, sector {sector de tarifas} other {convenio de honorarios}}.",
 		"metaDescriptionBookablePlace": "{name}, {occupation} en {place}: reserva en línea, dirección, datos de contacto y {fees, select, sector {sector de tarifas} other {convenio de honorarios}}.",
 		"germanFacts": {
+			"fields": "Especialidad",
 			"departments": "Servicios",
 			"emergencyCare": "Urgencias",
 			"facilityType": "Autorización",
@@ -717,7 +718,11 @@
 			"pharmacyType": "Farmacia principal o sucursal",
 			"careOffer": "Otros servicios",
 			"hospiceType": "Tipo de centro",
-			"accessibility": "Accesibilidad"
+			"accessibility": "Accesibilidad",
+			"website": "Sitio web",
+			"openStreetMap": "OpenStreetMap",
+			"osmView": "Ver la ficha",
+			"osmEdit": "Editar en OpenStreetMap"
 		},
 		"latvianFacts": {
 			"gps": "Médicos de familia",
@@ -2198,6 +2203,32 @@
 			"kinderklinik": "Hospital infantil",
 			"reha-klinik": "Clínica de rehabilitación",
 			"hospiz": "Centro de cuidados paliativos",
+			"hausarztpraxen": "Consulta de medicina general",
+			"zahnarztpraxen": "Clínica dental",
+			"kinderarztpraxen": "Consulta de pediatría",
+			"frauenarztpraxen": "Consulta de ginecología",
+			"augenarztpraxen": "Consulta de oftalmología",
+			"hno-praxen": "Consulta de otorrinolaringología",
+			"hautarztpraxen": "Consulta de dermatología",
+			"orthopaedische-praxen": "Consulta de traumatología",
+			"internistische-praxen": "Consulta de medicina interna",
+			"urologische-praxen": "Consulta de urología",
+			"psychotherapeutische-praxen": "Consulta de psicoterapia",
+			"physiotherapiepraxen": "Centro de fisioterapia",
+			"arztpraxen": "Consulta médica",
+			"hausarztpraxis": "Consulta de medicina general",
+			"zahnarztpraxis": "Clínica dental",
+			"kinderarztpraxis": "Consulta de pediatría",
+			"frauenarztpraxis": "Consulta de ginecología",
+			"augenarztpraxis": "Consulta de oftalmología",
+			"hno-praxis": "Consulta de otorrinolaringología",
+			"hautarztpraxis": "Consulta de dermatología",
+			"orthopaedische-praxis": "Consulta de traumatología",
+			"internistische-praxis": "Consulta de medicina interna",
+			"urologische-praxis": "Consulta de urología",
+			"psychotherapeutische-praxis": "Consulta de psicoterapia",
+			"physiotherapiepraxis": "Centro de fisioterapia",
+			"arztpraxis": "Consulta médica",
 			"gimenes-arstu-prakses": "Consulta de medicina de familia",
 			"slimnicas": "Hospital",
 			"aptiekas": "Farmacia",
@@ -2667,6 +2698,19 @@
 			"apotheken": "Farmacias",
 			"pflegeheime": "Residencias de mayores",
 			"hospize": "Centros de cuidados paliativos",
+			"hausarztpraxen": "Consultas de medicina general",
+			"zahnarztpraxen": "Clínicas dentales",
+			"kinderarztpraxen": "Consultas de pediatría",
+			"frauenarztpraxen": "Consultas de ginecología",
+			"augenarztpraxen": "Consultas de oftalmología",
+			"hno-praxen": "Consultas de otorrinolaringología",
+			"hautarztpraxen": "Consultas de dermatología",
+			"orthopaedische-praxen": "Consultas de traumatología",
+			"internistische-praxen": "Consultas de medicina interna",
+			"urologische-praxen": "Consultas de urología",
+			"psychotherapeutische-praxen": "Consultas de psicoterapia",
+			"physiotherapiepraxen": "Centros de fisioterapia",
+			"arztpraxen": "Consultas médicas",
 			"gimenes-arstu-prakses": "Consultas de medicina de familia",
 			"slimnicas": "Hospitales",
 			"aptiekas": "Farmacias",
@@ -6312,7 +6356,7 @@
 			"service": {
 				"heading": "The service",
 				"body": [
-					"A free directory of the facilities of Germany that patients visit (hospitals, psychiatric hospitals, children’s hospitals, prevention and rehabilitation clinics, the pharmacies of Thuringia, Brandenburg and Berlin, the care homes of Berlin, Brandenburg, Hamburg, North Rhine-Westphalia and Thuringia, and the hospices of Berlin and Thuringia), built from the directory of hospitals and of prevention and rehabilitation clinics that the statistical offices of the Federation and the Länder publish every year and from the lists of pharmacies, care homes and hospices these Länder publish as open data, without advertising, with a space where a facility can complete its own page. Doctors, dentists and the other health professions are not listed. No appointment is booked through Apercura in Germany."
+					"A free directory of the facilities of Germany that patients visit (hospitals, psychiatric hospitals, children’s hospitals, prevention and rehabilitation clinics, the pharmacies of Thuringia, Brandenburg and Berlin, the care homes of Berlin, Brandenburg, Hamburg, North Rhine-Westphalia and Thuringia, and the hospices of Berlin and Thuringia, and the doctors’, dentists’, psychotherapists’ and physiotherapists’ practices OpenStreetMap maps), built from the directory of hospitals and of prevention and rehabilitation clinics that the statistical offices of the Federation and the Länder publish every year and from the lists of pharmacies, care homes and hospices these Länder publish as open data, without advertising, with a space where a facility can complete its own page. Doctors and dentists are not listed as persons, only their practices, as far as OpenStreetMap maps them. No appointment is booked through Apercura in Germany."
 				]
 			},
 			"editor": {
@@ -6373,9 +6417,9 @@
 			"directory": {
 				"heading": "Directory: data about facilities",
 				"body": [
-					"Data: the name of the hospital, clinic, pharmacy, care home or hospice as the directory publishes it, its kind, its departments, whether it takes part in emergency care and at which level, the kind of its operator (public, non-profit or private) and of the facility, its address and its telephone number when it is that facility’s own; for a pharmacy of Thuringia, whether it is a main pharmacy or a branch and how accessible it is; for a care home, whether it offers short-term care, for a hospice, whether it is inpatient or a home service; never the contact persons, e-mail addresses or operators the care homes’ lists name. A facility that claims its page can add a presentation, languages, a photo and opening hours.",
-					"Never stored, although the sources publish them: the e-mail and web addresses, the name of the operator, the number of beds and the pseudonymous identifier the hospital directory draws anew every year. A telephone number that a source gives for more than three facilities is a head office’s and is not shown. The hospital directory publishes no coordinates: a hospital or clinic is placed at the geographic centre of its municipality, never at its address; a pharmacy is placed at the point its Land publishes.",
-					"Identifier: a key that names the source and the facility (for example k0a1b2c3d4e), at the end of the page’s address. The sources publish no national number: for a hospital or clinic the key is derived from its municipality, address and names; for a pharmacy of Thuringia it is the number of its file at the supervising authority, for a care home or hospice of Berlin its institution code (IK); for the other pharmacies, care homes and hospices it is derived from the address and name.",
+					"Data: the name of the hospital, clinic, pharmacy, care home or hospice as the directory publishes it, its kind, its departments, whether it takes part in emergency care and at which level, the kind of its operator (public, non-profit or private) and of the facility, its address and its telephone number when it is that facility’s own; for a pharmacy of Thuringia, whether it is a main pharmacy or a branch and how accessible it is; for a care home, whether it offers short-term care, for a hospice, whether it is inpatient or a home service; never the contact persons, e-mail addresses or operators the care homes’ lists name. For a practice from OpenStreetMap: its name, kind and fields, its address, location, telephone number and website, as its entry gives them. A facility that claims its page can add a presentation, languages, a photo and opening hours.",
+					"Never stored, although the sources publish them: the e-mail addresses, the web addresses (but a practice’s website from OpenStreetMap), the opening hours and notes of OpenStreetMap’s entries, the name of the operator, the number of beds and the pseudonymous identifier the hospital directory draws anew every year. A telephone number that a source gives for more than three facilities is a head office’s and is not shown. The hospital directory publishes no coordinates: a hospital or clinic is placed at the geographic centre of its municipality, never at its address; a pharmacy is placed at the point its Land publishes.",
+					"Identifier: a key that names the source and the facility (for example k0a1b2c3d4e), at the end of the page’s address. The sources publish no national number: for a hospital or clinic the key is derived from its municipality, address and names; for a pharmacy of Thuringia it is the number of its file at the supervising authority, for a care home or hospice of Berlin its institution code (IK); for the other pharmacies, care homes and hospices it is derived from the address and name; for a practice it is the number of its object in OpenStreetMap.",
 					"Purpose: letting the public find a hospital, a clinic or a pharmacy, where it is and how to reach it. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
 					"Retention: as long as the facility appears in its source. A page disappears when an edition of its source no longer lists the facility; a page removed after an objection is never published again.",
 					"Information: the data does not come from the facilities themselves (GDPR article 14). Writing to each of them would involve a disproportionate effort (article 14(5)(b)); this notice, the data page and a notice on every page make the information public."
@@ -6384,7 +6428,7 @@
 			"people": {
 				"heading": "Facilities, and the people they name",
 				"body": [
-					"A German page is a facility, never a person’s profile: Germany’s registers of doctors and dentists are not open, and no person is listed. A pharmacy belongs to a pharmacist; when its name as the Land publishes it includes the owner’s name, the page shows it, as a professional detail.",
+					"A German page is a facility or a practice, never a person’s profile: Germany’s registers of doctors and dentists are not open, and no person is listed. A practice from OpenStreetMap bears the name its entry there gives; when that is a doctor’s name, the page shows it as the practice’s name, a professional detail, with nothing else about the person. A pharmacy belongs to a pharmacist; when its name as the Land publishes it includes the owner’s name, the page shows it, as a professional detail.",
 					"Nothing else about any person is collected: no date of birth, no identity or tax number, no private address, no ratings and no reviews. No patient’s data, and no health data, is processed by the directory.",
 					"Anyone a page is about can object to it at any time, and the page is removed."
 				]
@@ -6392,7 +6436,7 @@
 			"sources": {
 				"heading": "Sources",
 				"body": [
-					"Hospitals and clinics come from the directory of hospitals and of prevention and rehabilitation clinics (Verzeichnis der Krankenhäuser und Vorsorge- oder Rehabilitationseinrichtungen) that the Federal Statistical Office publishes every year on behalf of the statistical offices of the Federation and the Länder; its terms allow reproduction and distribution, even in part, with the source. Pharmacies come from the lists of the authorities of Thuringia (CC BY 4.0), Brandenburg (Data licence Germany – Attribution – Version 2.0) and Berlin (Data licence Germany – Zero – Version 2.0, as of 3 July 2024); care homes and hospices from the lists of North Rhine-Westphalia and Hamburg (Data licence Germany – Attribution – Version 2.0), Berlin and Brandenburg (Data licence Germany – Zero – Version 2.0) and Thuringia (CC BY 4.0). The other Länder publish no such list as open data, so their facilities of these kinds are not listed. Places come from Destatis’s directory of municipalities. Each source is reused with its attribution:"
+					"Hospitals and clinics come from the directory of hospitals and of prevention and rehabilitation clinics (Verzeichnis der Krankenhäuser und Vorsorge- oder Rehabilitationseinrichtungen) that the Federal Statistical Office publishes every year on behalf of the statistical offices of the Federation and the Länder; its terms allow reproduction and distribution, even in part, with the source. Pharmacies come from the lists of the authorities of Thuringia (CC BY 4.0), Brandenburg (Data licence Germany – Attribution – Version 2.0) and Berlin (Data licence Germany – Zero – Version 2.0, as of 3 July 2024); care homes and hospices from the lists of North Rhine-Westphalia and Hamburg (Data licence Germany – Attribution – Version 2.0), Berlin and Brandenburg (Data licence Germany – Zero – Version 2.0) and Thuringia (CC BY 4.0). The other Länder publish no such list as open data, so their facilities of these kinds are not listed. The doctors’, dentists’, psychotherapists’ and physiotherapists’ practices come from OpenStreetMap (Open Database License 1.0, “© OpenStreetMap contributors, ODbL”). Places come from Destatis’s directory of municipalities. Each source is reused with its attribution:"
 				]
 			},
 			"balancing": {
@@ -6494,7 +6538,7 @@
 			"service": {
 				"heading": "The service",
 				"body": [
-					"Apercura lists, free of charge, the hospitals, psychiatric hospitals, children’s hospitals and prevention and rehabilitation clinics of the statistical offices’ directory, and the pharmacies, care homes and hospices of the Länder that publish their lists as open data. It lists facilities, not doctors. It is a directory only: no appointment is booked through Apercura in Germany. It is run by the provider named in the legal notice.",
+					"Apercura lists, free of charge, the hospitals, psychiatric hospitals, children’s hospitals and prevention and rehabilitation clinics of the statistical offices’ directory, and the pharmacies, care homes and hospices of the Länder that publish their lists as open data. It also lists the doctors’, dentists’, psychotherapists’ and physiotherapists’ practices OpenStreetMap maps (not complete yet). It lists facilities and practices, not persons. It is a directory only: no appointment is booked through Apercura in Germany. It is run by the provider named in the legal notice.",
 					"Using the directory requires no account. Using the site means accepting these terms."
 				]
 			},
@@ -6596,12 +6640,12 @@
 	},
 	"DataDe": {
 		"metaTitle": "Data and sources (Germany) · Apercura",
-		"metaDescription": "Where the German pages come from (Destatis, the Länder’s lists of pharmacies, care homes and hospices) and how to correct or remove a page.",
+		"metaDescription": "Where the German pages come from (Destatis, the Länder’s lists, OpenStreetMap) and how to correct or remove a page.",
 		"title": "Data and sources",
 		"lead": "Every German page is built from public data. Here is where it comes from, under which conditions and attribution, when it was updated, and how to correct or remove a page.",
 		"status": {
 			"heading": "Last update",
-			"body": "The statistical offices publish the directory of hospitals once a year, the Länder their lists of pharmacies, care homes and hospices when they change (North Rhine-Westphalia every day, Hamburg every month); the directory checks them every month and imports a source when it has changed. A page changes only when its facts change in its source.",
+			"body": "The statistical offices publish the directory of hospitals once a year, the Länder their lists of pharmacies, care homes and hospices when they change (North Rhine-Westphalia every day, Hamburg every month); OpenStreetMap changes continuously; the directory checks them every month and imports a source when it has changed. A page changes only when its facts change in its source.",
 			"importedAt": "Last import",
 			"checkedAt": "Sources last checked",
 			"notImported": "The German directory has not been imported yet on this site.",
@@ -6609,7 +6653,7 @@
 		},
 		"sources": {
 			"heading": "Sources",
-			"body": "The statistical offices allow the reproduction and distribution of their publications, even in part, with the source. The Länder’s lists are published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0: Thuringia), the Data licence Germany – Attribution – Version 2.0 (dl-de/by-2-0: Brandenburg’s pharmacies, North Rhine-Westphalia, Hamburg) or the Data licence Germany – Zero – Version 2.0 (dl-de/zero-2-0: Berlin, Brandenburg’s care homes). Each attribution below is printed word for word, and each source gives its date.",
+			"body": "The statistical offices allow the reproduction and distribution of their publications, even in part, with the source. The Länder’s lists are published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0: Thuringia), the Data licence Germany – Attribution – Version 2.0 (dl-de/by-2-0: Brandenburg’s pharmacies, North Rhine-Westphalia, Hamburg) or the Data licence Germany – Zero – Version 2.0 (dl-de/zero-2-0: Berlin, Brandenburg’s care homes). The practices come from OpenStreetMap, under the Open Database License 1.0 (ODbL). Each attribution below is printed word for word, and each source gives its date.",
 			"caption": "Data sources of the German directory",
 			"columns": {
 				"source": "Source",
@@ -6666,6 +6710,10 @@
 					"use": "Inpatient hospices and home hospice services of Thuringia: names, addresses and points",
 					"frequency": "As of 1 April 2026 (Thuringia’s hospice and palliative care association)"
 				},
+				"de-osm": {
+					"use": "Doctors’, dentists’, psychotherapists’ and physiotherapists’ practices: names, fields, addresses, telephone numbers, websites and locations",
+					"frequency": "Continuously, by OpenStreetMap’s contributors; read again every month"
+				},
 				"map": {
 					"name": "Map data",
 					"publisher": "OpenStreetMap contributors, tiles by OpenFreeMap",
@@ -6686,15 +6734,23 @@
 			"conditions": "The statistical offices’ editions read: “Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet” (reproduction and distribution, even in part, allowed with the source). The data is shown as published, never changed in meaning.",
 			"changes": "Changes made to the data (dl-de/by-2-0): the pharmacies of hospitals in Brandenburg’s list are left out (they do not serve the public); the entries of North Rhine-Westphalia’s Heimfinder at one address (a home and its short-term care) are one page, and day care is left out; the legal form at the end of a name is dropped, and names and streets are otherwise shown as published; every facility is placed in its municipality by its official code or its town’s name; a telephone number shared by more than three facilities is left out. Contact persons, e-mail addresses, operators and free places are never taken.",
 			"licenceLink": "The Data licence Germany – Attribution – Version 2.0",
-			"datasetLink": "Brandenburg’s pharmacy dataset"
+			"datasetLink": "Brandenburg’s pharmacy dataset",
+			"osmHeading": "Practices from OpenStreetMap",
+			"osm": [
+				"Germany has no open register of doctors: the doctors’, dentists’, psychotherapists’ and physiotherapists’ practices come from OpenStreetMap, a free map of the world that volunteers make. They are not complete yet: a practice is listed when someone has mapped it in OpenStreetMap, under the name its entry gives, even when that name is a doctor’s. Its field comes from the entry (healthcare:speciality) or, when the entry gives none, from the practice’s name.",
+				"OpenStreetMap’s data is under the Open Database License 1.0 (ODbL), attribution “© OpenStreetMap contributors, ODbL”. The practices of this directory are a database derived from OpenStreetMap and are offered under the same licence: the file below holds every practice listed, with the identifier of its OpenStreetMap object and what the directory took from it (name, kind, fields, address, municipality, location, telephone number, website). A practice already listed as a hospital or clinic gets no second page.",
+				"An error is corrected at the source: every practice’s page links to its entry in OpenStreetMap, which anyone can edit; the page takes the change at the next monthly import."
+			],
+			"osmExport": "Download the practices from OpenStreetMap (CSV, ODbL)",
+			"odblLink": "The Open Database License 1.0"
 		},
 		"coverage": {
 			"heading": "Facilities covered",
 			"body": [
-				"Pages are generated for every hospital site and every prevention or rehabilitation clinic of the statistical offices’ directory, for the public pharmacies of Thuringia, Brandenburg and Berlin, for the care homes of Berlin, Brandenburg, Hamburg, North Rhine-Westphalia and Thuringia, and for the hospices of Berlin and Thuringia. A hospital whose every department is psychiatric or psychosomatic is listed with the psychiatric hospitals, one whose every department is a children’s one with the children’s hospitals; a site without departments (a day or outpatient clinic) is told by its name. Every department is shown on the page.",
-				"Not listed: doctors, dentists, psychotherapists and the other health professions, whose registers are not open; medical care centres (MVZ); home-care services and day care, often named after a person; the palliative wards, palliative care teams, self-help and bereavement groups of Thuringia’s hospice list; the pharmacies, care homes and hospices of the other Länder, whose lists are not open data or not current (Saarland’s open pharmacy list dates from March 2021).",
+				"Pages are generated for every hospital site and every prevention or rehabilitation clinic of the statistical offices’ directory, for the public pharmacies of Thuringia, Brandenburg and Berlin, for the care homes of Berlin, Brandenburg, Hamburg, North Rhine-Westphalia and Thuringia, and for the hospices of Berlin and Thuringia, and for every doctor’s, dentist’s, psychotherapist’s and physiotherapist’s practice that OpenStreetMap maps with its name. A hospital whose every department is psychiatric or psychosomatic is listed with the psychiatric hospitals, one whose every department is a children’s one with the children’s hospitals; a site without departments (a day or outpatient clinic) is told by its name. Every department is shown on the page.",
+				"Not listed: doctors, dentists and psychotherapists as persons, whose registers are not open (their practices are listed as far as OpenStreetMap maps them, and are not complete yet); the practices of the other health professions; alternative practitioners (Heilpraktiker); medical care centres (MVZ); home-care services and day care, often named after a person; the palliative wards, palliative care teams, self-help and bereavement groups of Thuringia’s hospice list; the pharmacies, care homes and hospices of the other Länder, whose lists are not open data or not current (Saarland’s open pharmacy list dates from March 2021).",
 				"Each list has its date, and each page gives it: Berlin’s list of pharmacies describes 3 July 2024, Thuringia’s list of care homes December 2023. Some facilities may have closed or moved since; tell us with the form below.",
-				"The hospital directory publishes no coordinates: a hospital or clinic is placed at the geographic centre of its municipality (Destatis). Its map position and its distance are those of the municipality, never of its address. Pharmacies, care homes and hospices are placed at the point their Land publishes; Brandenburg’s care homes, whose list has no coordinates, at the centre of their municipality."
+				"The hospital directory publishes no coordinates: a hospital or clinic is placed at the geographic centre of its municipality (Destatis). Its map position and its distance are those of the municipality, never of its address. Pharmacies, care homes and hospices are placed at the point their Land publishes; Brandenburg’s care homes, whose list has no coordinates, at the centre of their municipality. A practice is placed at the point where OpenStreetMap maps it."
 			],
 			"kinds": {
 				"DE_HOSPITAL": "Hospitals (university hospitals, hospitals of the Länder’s plans, hospitals with or without a care contract, Bundeswehr hospitals)",
@@ -6703,7 +6759,20 @@
 				"DE_REHAB_CLINIC": "Prevention and rehabilitation clinics",
 				"DE_PHARMACY": "Pharmacies of Thuringia, Brandenburg and Berlin",
 				"DE_CARE_HOME": "Care homes of Berlin, Brandenburg, Hamburg, North Rhine-Westphalia and Thuringia (residential and short-term care)",
-				"DE_HOSPICE": "Hospices of Berlin and Thuringia (inpatient hospices, and home hospice services in Thuringia)"
+				"DE_HOSPICE": "Hospices of Berlin and Thuringia (inpatient hospices, and home hospice services in Thuringia)",
+				"DE_GP_PRACTICE": "GP practices (general medicine, general internal medicine), from OpenStreetMap",
+				"DE_DENTAL_PRACTICE": "Dental practices, orthodontics and oral surgery included, from OpenStreetMap",
+				"DE_PAEDIATRIC_PRACTICE": "Paediatric practices, from OpenStreetMap",
+				"DE_GYNAECOLOGY_PRACTICE": "Gynaecology practices, from OpenStreetMap",
+				"DE_EYE_PRACTICE": "Eye practices, from OpenStreetMap",
+				"DE_ENT_PRACTICE": "ENT practices, from OpenStreetMap",
+				"DE_DERMATOLOGY_PRACTICE": "Dermatology practices, from OpenStreetMap",
+				"DE_ORTHOPAEDIC_PRACTICE": "Orthopaedic practices, from OpenStreetMap",
+				"DE_INTERNAL_MEDICINE_PRACTICE": "Internal medicine practices (cardiology, gastroenterology and the other fields of internal medicine), from OpenStreetMap",
+				"DE_UROLOGY_PRACTICE": "Urology practices, from OpenStreetMap",
+				"DE_PSYCHOTHERAPY_PRACTICE": "Psychotherapy practices, from OpenStreetMap",
+				"DE_PHYSIOTHERAPY_PRACTICE": "Physiotherapy practices, from OpenStreetMap",
+				"DE_MEDICAL_PRACTICE": "Other doctors’ practices, and practices whose field is not given, from OpenStreetMap"
 			},
 			"kindsLabel": "Imported"
 		},
@@ -6715,7 +6784,8 @@
 			"list": [
 				"/de/einrichtung/klinikum-beispiel-k0a1b2c3d4e: a hospital site (k) or a clinic (r) of the statistical offices’ directory, with a key derived from its municipality, address and names. The directory’s own identifier is a pseudonym drawn anew every year, and is not used.",
 				"/de/einrichtung/beispiel-apotheke-th420: a pharmacy of Thuringia (th) and the number of its file at the supervising authority; bb and be: a pharmacy of Brandenburg or Berlin, with a key derived from its name and address.",
-				"/de/einrichtung/haus-am-see-pbe501106098: a care home (pbe) or hospice (hbe) of Berlin and its institution code (IK); pnw, pbb, phh and pth: a care home of North Rhine-Westphalia, Brandenburg, Hamburg or Thuringia, hth: a hospice of Thuringia, with a key derived from its address and name (in North Rhine-Westphalia from its address alone, where a home and its short-term care are one page)."
+				"/de/einrichtung/haus-am-see-pbe501106098: a care home (pbe) or hospice (hbe) of Berlin and its institution code (IK); pnw, pbb, phh and pth: a care home of North Rhine-Westphalia, Brandenburg, Hamburg or Thuringia, hth: a hospice of Thuringia, with a key derived from its address and name (in North Rhine-Westphalia from its address alone, where a home and its short-term care are one page).",
+				"/de/einrichtung/dr-med-erika-musterfrau-osmn123456: a practice from OpenStreetMap (osm) and its object there, n for a point (node), w for a building or an area (way), r for a relation, followed by its number."
 			]
 		},
 		"correct": {
@@ -6727,7 +6797,8 @@
 			"list": [
 				"Hospitals and clinics: the facility reports the change to the statistical office of its Land, which collects the hospital statistics; the next edition of the directory carries it.",
 				"Pharmacies: the owner reports the change to the supervising authority of the Land (in Thuringia the Landesamt für Verbraucherschutz, in Brandenburg the Landesamt für Arbeitsschutz, Verbraucherschutz und Gesundheit, in Berlin the Landesamt für Gesundheit und Soziales).",
-				"Care homes and hospices: the facility reports the change to the body that keeps its Land’s list (in North Rhine-Westphalia through the PfAD.wtg notification procedure, in Berlin the Senatsverwaltung für Wissenschaft, Gesundheit und Pflege, in Brandenburg the Landesamt für Soziales und Versorgung, in Hamburg the Sozialbehörde, in Thuringia the Ministerium für Soziales, Gesundheit, Arbeit und Familie or, for hospices, the Thüringer Hospiz- und Palliativverband)."
+				"Care homes and hospices: the facility reports the change to the body that keeps its Land’s list (in North Rhine-Westphalia through the PfAD.wtg notification procedure, in Berlin the Senatsverwaltung für Wissenschaft, Gesundheit und Pflege, in Brandenburg the Landesamt für Soziales und Versorgung, in Hamburg the Sozialbehörde, in Thuringia the Ministerium für Soziales, Gesundheit, Arbeit und Familie or, for hospices, the Thüringer Hospiz- und Palliativverband).",
+				"Practices: anyone can correct the practice’s entry in OpenStreetMap, through the “Edit on OpenStreetMap” link of its page; the page takes the change at the next monthly import."
 			],
 			"formTitle": "Report an error",
 			"formBody": "Give the address of the page and what is wrong."

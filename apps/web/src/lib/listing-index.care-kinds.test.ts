@@ -203,7 +203,7 @@ describe("a kind of care searched from another market", () => {
 		expect(translateSearchTerm("hôpital", "FR", "AT")).toEqual({ kind: "unlisted" });
 		expect(translateSearchTerm("hospital", "GB", "AT")).toEqual({ kind: "unlisted" });
 		expect(translateSearchTerm("Krankenhaus", "DE", "AT")).toEqual({ kind: "unlisted" });
-		expect(translateSearchTerm("dentiste", "FR", "DE")).toEqual({ kind: "unlisted" });
+		expect(translateSearchTerm("orthophoniste", "FR", "DE")).toEqual({ kind: "unlisted" });
 		expect(translateSearchTerm("Dupont", "FR", "PL")).toBeNull();
 	});
 });

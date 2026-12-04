@@ -514,11 +514,14 @@ describe("a search for a place of another market", () => {
 		expect(await search("de-DE", { quoi: "Zahnarzt", ou: "Paris" })).toEqual(
 			listing("de", "chirurgien-dentiste", "75-paris", "paris"),
 		);
-		// Germany lists no practitioner: its search says so, in German.
+		// Germany lists the practices OpenStreetMap maps (#376), never a practitioner: the kind in
+		// German, searched where no listing page of it is known.
 		expect(await search("fr", { quoi: "dentiste", ou: "Berlin" })).toEqual(
+			searchPage("de-DE", { quoi: "Zahnarztpraxen", ou: "Berlin" }),
+		);
+		expect(await search("fr", { quoi: "sage-femme", ou: "Berlin" })).toEqual(
 			searchPage("de-DE", { ou: "Berlin" }),
 		);
-		expect(await search("de-DE", { quoi: "Hausarzt", ou: "Berlin" })).toBeNull();
 	});
 	it("moves to Estonia's listing, in Estonian, for the care it lists", async () => {
 		expect(await search("fr", { quoi: "pharmacie", ou: "Tartu linn" })).toEqual(

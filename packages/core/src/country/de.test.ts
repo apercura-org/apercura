@@ -66,9 +66,14 @@ describe("the German adapter", () => {
 	it("files every Land's list under its Land and dates the lists their publishers date (#327)", () => {
 		const lists = germany.registries.filter(
 			(registry) =>
-				registry.provides.includes("practitioners") && !registry.id.startsWith("de-destatis"),
+				registry.provides.includes("practitioners") &&
+				!registry.id.startsWith("de-destatis") &&
+				registry.id !== "de-osm",
 		);
 		for (const registry of lists) expect(DE_LIST_STATES[registry.id], registry.id).toBeTruthy();
+		// OpenStreetMap's practices are national (#376): filed under no Land, their gaps are read from
+		// the listing pages.
+		expect(DE_LIST_STATES["de-osm"]).toBeUndefined();
 		const asOf = Object.fromEntries(germany.registries.map((r) => [r.id, r.asOf]));
 		expect(asOf["de-apo-be"]).toBe("2024-07-03");
 		expect(asOf["de-pfl-th"]).toBe("2023-12");

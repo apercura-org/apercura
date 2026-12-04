@@ -853,6 +853,10 @@ export const DE_LIMITS = {
 		"pfl-hh": { minLines: 30, minRows: 25, rowsDelta: 0.1, sizeDelta: 0.3 },
 		"pfl-th": { minLines: 50, minRows: 40, rowsDelta: 0.1, sizeDelta: 0.3 },
 		"hos-th": { minLines: 20, minRows: 10, rowsDelta: 0.2, sizeDelta: 0.3 },
+		// OpenStreetMap's practices (#376): about 80,000 objects in December 2026, of which some
+		// 60,000 named practices. Every Land must answer (`fetchOsmExtract`), so a short extract is
+		// a broken one; mappers add about 1% a month.
+		osm: { minLines: 100, minRows: 80, rowsDelta: 0.1, sizeDelta: 0.3 },
 	} as Readonly<
 		Record<string, { minLines: number; minRows: number; rowsDelta: number; sizeDelta: number }>
 	>,

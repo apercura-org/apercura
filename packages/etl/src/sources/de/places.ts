@@ -378,7 +378,7 @@ export function buildDePlaceIndex(
 }
 
 /** Distance in kilometres between two points (equirectangular: fine at a Land's scale). */
-function distanceKm(
+export function distanceKm(
 	a: { longitude: number; latitude: number },
 	b: { longitude: number | null; latitude: number | null },
 ): number {
@@ -394,7 +394,7 @@ export const NEAREST_MAX_KM = 15;
 
 export type Placement = {
 	placeId: number | null;
-	placedBy: "code" | "name" | "nearest" | "postcode" | "district" | null;
+	placedBy: "code" | "name" | "nearest" | "neighbours" | "postcode" | "district" | null;
 };
 
 /**
