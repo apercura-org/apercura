@@ -1738,8 +1738,8 @@
 			"directory": {
 				"heading": "Imenik: podatki o zdravnikih",
 				"body": [
-					"Podatki: ime in priimek zdravnika, kot ju objavljajo seznami ZZZS (prilagojene so le velike in male črke), njegova šifra zdravnika pri ZZZS, vrsta zdravnika (družinski zdravnik, otroški in šolski zdravnik, ginekolog, zobozdravnik) ter za vsakega izvajalca, ki ga seznami navajajo, ime izvajalca, njegov naslov (ulica, poštna številka in pošta), dejavnost ZZZS in ali zdravnik še sprejema nove paciente, z datumom seznama. Stran je umeščena v naselje naslova, ne na stavbo. Zdravnik, ki prevzame svojo stran, lahko doda predstavitev, jezike, fotografijo in ordinacijski čas.",
-					"Nikoli ne shranjujemo in ne prikazujemo, čeprav jih seznami objavljajo: obsega zaposlitve zdravnika, števila zavarovanih oseb, ki so ga izbrale, podatkov o glavarini, podatka, ali je zdravnik specializant, stolpca o novorojencih in območne enote ZZZS. Seznami ne vsebujejo telefonskih številk, e-poštnih ali domačih naslovov, o spolu zdravnika pa ne beležimo ničesar.",
+					"Podatki: ime in priimek zdravnika, kot ju objavljajo seznami ZZZS (prilagojene so le velike in male črke), njegova šifra zdravnika pri ZZZS, vrsta zdravnika (družinski zdravnik, otroški in šolski zdravnik, ginekolog, zobozdravnik) ter za vsakega izvajalca, ki ga seznami navajajo, ime izvajalca, naslov, kjer zdravnik dela (ulica, poštna številka in pošta), in telefonska številka te lokacije iz datoteke ZZZS o lokacijah osebnih zdravnikov, dejavnost ZZZS in ali zdravnik še sprejema nove paciente, z datumom seznama. Stran je umeščena v naselje naslova, ne na stavbo. Zdravnik, ki prevzame svojo stran, lahko doda predstavitev, jezike, fotografijo in ordinacijski čas.",
+					"Nikoli ne shranjujemo in ne prikazujemo, čeprav jih seznami objavljajo: obsega zaposlitve zdravnika, števila zavarovanih oseb, ki so ga izbrale, podatkov o glavarini, podatka, ali je zdravnik specializant, stolpca o novorojencih in območne enote ZZZS. Seznami ne vsebujejo e-poštnih ali domačih naslovov; edina prikazana telefonska številka je tista, ki jo datoteka ZZZS navaja za lokacijo, kjer zdravnik dela, o spolu zdravnika pa ne beležimo ničesar.",
 					"Identifikator: šifra, ki jo ZZZS dodeli vsakemu zdravniku, na koncu naslova strani.",
 					"Namen: javnosti omogočiti, da najde zdravnika, ki ga lahko izbere za osebnega zdravnika, izve, kje dela, in ali še sprejema nove paciente. Pravna podlaga: zakoniti interes (točka (f) člena 6(1) GDPR), ocenjen spodaj.",
 					"Hramba: dokler je zdravnik na seznamih ZZZS. Stran izgine po dveh tedenskih posodobitvah, v katerih zdravnika ni več na seznamih; stran, odstranjena po ugovoru, ni nikoli več objavljena.",
@@ -1749,7 +1749,7 @@
 			"sources": {
 				"heading": "Viri",
 				"body": [
-					"Vsaka stran je pripravljena iz poimenskih seznamov zdravnikov, ki so lahko osebni zdravniki, ki jih ZZZS vsak dan objavlja na nacionalnem portalu odprtih podatkov (podatki.gov.si) pod licenco CC BY 4.0. ZZZS navaja, da podatke o zdravnikih sporočajo izvajalci, ki odgovarjajo za njihovo točnost. Kraji so iz Registra prostorskih enot Geodetske uprave Republike Slovenije (GURS), prav tako pod licenco CC BY 4.0. Vsak vir je ponovno uporabljen z navedbo, ki jo zahteva:"
+					"Vsaka stran je pripravljena iz poimenskih seznamov zdravnikov, ki so lahko osebni zdravniki, ki jih ZZZS vsak dan objavlja na nacionalnem portalu odprtih podatkov (podatki.gov.si) pod licenco CC BY 4.0. ZZZS navaja, da podatke o zdravnikih sporočajo izvajalci, ki odgovarjajo za njihovo točnost. Datoteko lokacij osebnih zdravnikov (LokacijeZdrDelavcevOC.xlsx), ki navaja naslov in telefonsko številko vsake lokacije, kjer zdravnik dela, ZZZS objavlja brez navedene licence; za ponovno uporabo smo ZZZS zaprosili 3. decembra 2026. Kraji so iz Registra prostorskih enot Geodetske uprave Republike Slovenije (GURS), prav tako pod licenco CC BY 4.0. Vsak vir je ponovno uporabljen z navedbo, ki jo zahteva:"
 				]
 			},
 			"balancing": {
@@ -1955,12 +1955,12 @@
 	},
 	"DataSi": {
 		"metaTitle": "Podatki in viri · Apercura",
-		"metaDescription": "Od kod so slovenske strani Apercure: poimenski seznami zdravnikov ZZZS, ki so lahko osebni zdravniki, in Register prostorskih enot GURS pod licenco CC BY 4.0, datumi posodobitev, kaj stran prikazuje ter kako stran popravite ali odstranite.",
+		"metaDescription": "Od kod so slovenske strani Apercure: poimenski seznami zdravnikov ZZZS, ki so lahko osebni zdravniki, datoteka ZZZS o njihovih lokacijah in Register prostorskih enot GURS pod licenco CC BY 4.0, datumi posodobitev, kaj stran prikazuje ter kako stran popravite ali odstranite.",
 		"title": "Podatki in viri",
 		"lead": "Vsaka slovenska stran je pripravljena iz javnih odprtih podatkov. Tu je, od kod so, pod katero licenco in navedbo, kdaj so bili posodobljeni, kaj stran prikazuje in česa nikoli ne hrani ter kako stran popravite ali odstranite.",
 		"status": {
 			"heading": "Zadnja posodobitev",
-			"body": "ZZZS sezname objavlja vsak dan; imenik jih uvozi vsak teden. Stran se spremeni le, ko se njeni podatki spremenijo na seznamih.",
+			"body": "ZZZS sezname in datoteko lokacij zdravnikov objavlja vsak dan; imenik jih uvozi vsak teden. Stran se spremeni le, ko se njeni podatki spremenijo v virih.",
 			"importedAt": "Zadnji uvoz",
 			"checkedAt": "Zadnje preverjanje virov",
 			"listDate": "Podatki seznamov ZZZS",
@@ -1969,7 +1969,7 @@
 		},
 		"sources": {
 			"heading": "Viri",
-			"body": "Oba izdajatelja ti podatki objavljata pod licenco Creative Commons Priznanje avtorstva 4.0 Mednarodna (CC BY 4.0), ki dovoljuje ponovno uporabo, tudi komercialno, če je vir naveden. Vsaka spodnja navedba je natisnjena dobesedno.",
+			"body": "Seznami ZZZS in register GURS so objavljeni pod licenco Creative Commons Priznanje avtorstva 4.0 Mednarodna (CC BY 4.0), ki dovoljuje ponovno uporabo, tudi komercialno, če je vir naveden. Datoteko lokacij osebnih zdravnikov ZZZS objavlja brez navedene licence: za ponovno uporabo smo ZZZS zaprosili 3. decembra 2026, vir pa navajamo, kot zahtevajo pogoji ZZZS. Vsaka spodnja navedba je natisnjena dobesedno.",
 			"caption": "Viri podatkov slovenskega imenika",
 			"columns": {
 				"source": "Vir",
@@ -1990,6 +1990,10 @@
 					"use": "Zobozdravniki za odrasle, mladino in študente: imena, šifre zdravnikov ZZZS, izvajalci, njihovi naslovi in dejavnosti, ali sprejemajo nove paciente",
 					"frequency": "Vsak dan, ZZZS"
 				},
+				"si-zzzs-lok": {
+					"use": "Kje zdravnik dela: naslov in telefonska številka vsake lokacije izvajalca, na kateri zdravnik dela (zdravstvena postaja namesto sedeža zdravstvenega doma), povezani s seznami prek šifre zdravnika ZZZS",
+					"frequency": "Vsak dan, ZZZS"
+				},
 				"si-rpe": {
 					"use": "Statistične regije, občine, naselja, poštni okoliši in ulice z njihovimi središči",
 					"frequency": "Sproti, GURS"
@@ -2006,6 +2010,7 @@
 				}
 			},
 			"ccBy": "CC BY 4.0",
+			"locationsLicence": "Licenca ni navedena · ponovna uporaba zaprošena pri ZZZS 3. 12. 2026",
 			"odbl": "ODbL",
 			"stateOf": "Stanje podatkov: {date}",
 			"gursTerms": "Pogoji GURS za njegove odprte podatke"
@@ -2027,7 +2032,7 @@
 		"pages": {
 			"heading": "Kaj prikazuje stran",
 			"body": [
-				"Stran je zdravnik, poimenovan tako, kot ga objavlja ZZZS (prilagojene so le velike in male črke), z njegovo šifro zdravnika pri ZZZS in vrsto. Za vsakega izvajalca, ki ga seznami navajajo, prikazuje ime izvajalca, njegov naslov (ulica, poštna številka in pošta), dejavnost ZZZS in ali zdravnik še sprejema nove paciente, z oznako, da podatek izvira od ZZZS, in datumom. Stran je umeščena v naselje svojega naslova iz registra GURS: nima oznake na zemljevidu, razdalje pa so približne.",
+				"Stran je zdravnik, poimenovan tako, kot ga objavlja ZZZS (prilagojene so le velike in male črke), z njegovo šifro zdravnika pri ZZZS in vrsto. Za vsakega izvajalca, ki ga seznami navajajo, prikazuje ime izvajalca, naslov, kjer zdravnik dela (ulica, poštna številka in pošta: lokacija iz datoteke ZZZS o lokacijah, sicer sedež izvajalca s seznamov), in njeno telefonsko številko, če jo datoteka navaja, dejavnost ZZZS in ali zdravnik še sprejema nove paciente, z oznako, da podatek izvira od ZZZS, in datumom. Stran je umeščena v naselje svojega naslova iz registra GURS: nima oznake na zemljevidu, razdalje pa so približne.",
 				"Nikoli jih ne beremo v imenik in ne shranjujemo, čeprav jih seznami objavljajo:"
 			],
 			"list": [
@@ -2035,7 +2040,7 @@
 				"število zavarovanih oseb, ki so zdravnika izbrale, in podatki o glavarini;",
 				"ali je zdravnik specializant, in stolpec o novorojencih;",
 				"območna enota ZZZS;",
-				"e-poštni naslovi, zasebni naslovi in spol. Seznami ne vsebujejo telefonskih številk."
+				"e-poštni naslovi, zasebni naslovi in spol. Edina telefonska številka je tista, ki jo datoteka ZZZS navaja za lokacijo."
 			]
 		},
 		"acceptance": {

@@ -107,21 +107,34 @@ export class SiLocatorIndex {
 
 	/**
 	 * Locates one practice. The settlement is, in order: the one holding a street of the address's
-	 * name in its postal area; a settlement of the postal area named by the address (a village
-	 * without streets); the settlement of the post office (in the postal area, else the one of
-	 * that name nearest to it, `1231 LJUBLJANA - ČRNUČE` being in Ljubljana); the settlement of the
-	 * postal area nearest to its centre. Null when the postcode is unknown and nothing matches.
+	 * name in its postal area (in the settlement the address names, when it names one); a
+	 * settlement of the postal area named by the address (a village without streets); the
+	 * settlement of the postal area the address names (ZZZS's workbook of locations names it:
+	 * `LAHOV GRABEN 6A`, `LAHOV GRABEN`, `3273 JURKLOŠTER`); the settlement of the post office (in
+	 * the postal area, else the one of that name nearest to it, `1231 LJUBLJANA - ČRNUČE` being in
+	 * Ljubljana); the settlement of the postal area nearest to its centre. Null when the postcode
+	 * is unknown and nothing matches.
 	 */
 	locate(address: {
 		street: string | null;
 		postcode: string | null;
 		postOffice: string | null;
+		/** The settlement, where the source names it apart from the street and post office. */
+		settlement?: string | null;
 	}): SiLocation | null {
 		const area = this.postalArea(address.postcode);
 		const inArea = address.postcode ? (this.byPostcode.get(address.postcode) ?? []) : [];
 		const { name: streetName, number } = splitStreet(address.street ?? "");
 		const streetKey = foldLabel(streetName);
 		const officeKeys = this.officeKeys(address.postOffice, area);
+		const named = address.settlement ? foldLabel(address.settlement) : "";
+		const isNamed = (settlement: SiLocatorSettlement | undefined) =>
+			Boolean(
+				named &&
+					settlement &&
+					(foldLabel(settlement.name) === named ||
+						(settlement.nameDj && foldLabel(settlement.nameDj) === named)),
+			);
 		const centre = area && (area.longitude !== 0 || area.latitude !== 0) ? area : null;
 		const nearest = <T extends { longitude: number | null; latitude: number | null }>(
 			items: T[],
@@ -158,11 +171,14 @@ export class SiLocatorIndex {
 					street.postcode === address.postcode ||
 					inArea.some((settlement) => settlement.code === street.settlement),
 			);
+			const inNamed = streets.filter((street) => isNamed(this.settlements.get(street.settlement)));
 			const preferred =
-				streets.filter((street) => {
-					const settlement = this.settlements.get(street.settlement);
-					return settlement && officeKeys.includes(foldLabel(settlement.name));
-				}) ?? [];
+				inNamed.length > 0
+					? inNamed
+					: streets.filter((street) => {
+							const settlement = this.settlements.get(street.settlement);
+							return settlement && officeKeys.includes(foldLabel(settlement.name));
+						});
 			const street = nearest(preferred.length > 0 ? preferred : streets);
 			const settlement = street ? this.settlements.get(street.settlement) : undefined;
 			if (street && settlement) return result(settlement, "street", written(street.name), street);
@@ -170,6 +186,8 @@ export class SiLocatorIndex {
 			if (village) return result(village, "settlement", written(village.name));
 		}
 		const street = streetName ? written(this.caseText(streetName) ?? streetName) : null;
+		const namedSettlement = nearest(inArea.filter(isNamed));
+		if (namedSettlement) return result(namedSettlement, "settlement", street);
 		for (const key of officeKeys) {
 			const local = nearest(inArea.filter((item) => foldLabel(item.name) === key));
 			if (local) return result(local, "postOffice", street);

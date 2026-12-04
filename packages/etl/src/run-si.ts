@@ -3,9 +3,11 @@
  * personal doctor (ZZZS, CC BY 4.0) into the shared directory, `country = 'SI'`.
  *
  * read the insurer's page once (it links the day's workbooks) -> download the three lists that
- * name doctors, one after the other (checksummed, retried) -> per-list guards (header, quarantine,
- * row floor, row and size changes) -> places and the locator (once: `etl:places --country si`) ->
- * locate every practice on the register's streets and settlements -> one merge transaction
+ * name doctors, then ZZZS's workbook of the doctors' locations, one after the other (checksummed,
+ * retried) -> per-file guards (header, quarantine, row floor, row and size changes) -> places and
+ * the locator (once: `etl:places --country si`) -> each list's row at the locations the workbook
+ * gives its doctor, activity and contract, else at the provider's seat the list gives -> locate
+ * every practice on the register's streets and settlements -> one merge transaction
  * (sites, doctors, activities with whether the doctor takes new patients, absences, suppressions,
  * derived fields, read models) -> circuit breakers on Slovenia's own pages -> COMMIT -> drain the
  * outbox.
@@ -14,13 +16,18 @@
  * are neither updated nor counted missing); the run says so in `stats.sourceErrors` and the
  * command exits with code 3. The date of each list's data (the sheet's own) is recorded as its
  * file's `lastModified`: the pages print it with whether a doctor takes new patients.
+ *
+ * The workbook of locations (`si-zzzs-lok`, no licence stated, its re-use requested from ZZZS)
+ * is read the same way: when it cannot be downloaded, read or checked, the run says so
+ * (`sourceErrors.lok`) and places the lists' rows at the seats the lists give, which moves the
+ * pages of every doctor it had placed elsewhere: the circuit breaker stops that run for review.
  */
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SI_ID_SCHEME } from "@apercura/core";
 import { SI_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
-import { SI_SOURCE_FILES, type SiOptions } from "./config";
+import { SI_LOCATIONS_FILE, SI_SOURCE_FILES, type SiOptions } from "./config";
 import {
 	checkBreakers,
 	checkOrphans,
@@ -56,6 +63,7 @@ import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
 import { SiLocatorIndex } from "./sources/si/locate";
+import { parseZzzsLocations, SiLocations } from "./sources/si/lokacije";
 import {
 	fetchSiPlaceSources,
 	importSiPlaces,
@@ -64,6 +72,7 @@ import {
 } from "./sources/si/places";
 import {
 	SI_LIST_SOURCE,
+	SI_LOCATIONS_SOURCE,
 	SI_SITE_SOURCE,
 	type SiParseResult,
 	type SiSourceId,
@@ -76,6 +85,9 @@ const FILE_BYTES = { min: 2_000, max: 20 * 1024 * 1024 };
 
 /** The pause between two downloads from the insurer's site: one request at a time, never a burst. */
 const POLITE_PAUSE_MS = 2_000;
+
+/** The workbook of locations' key in `stats.sources`, `sourceErrors` and the guards' names. */
+const LOCATIONS = "lok";
 
 export type SiRunOutcome = RunOutcome & { sourceErrors: Record<string, string> };
 
@@ -219,9 +231,36 @@ async function runLocked(
 					log(`${source}: left out of this run (${sourceErrors[source]})`);
 				}
 			}
+			// The workbook of locations, at its own stable address, after the lists.
+			try {
+				if (!options.sourceDir) await sleep(POLITE_PAUSE_MS);
+				const file = options.sourceDir
+					? await inspectLocalFile(
+							SI_LOCATIONS_SOURCE,
+							join(options.sourceDir, SI_LOCATIONS_FILE),
+							false,
+						)
+					: await downloadFile({
+							key: SI_LOCATIONS_SOURCE,
+							url: options.locationsUrl,
+							path: join(workDir, SI_LOCATIONS_FILE),
+							text: false,
+						});
+				if (file.bytes < FILE_BYTES.min || file.bytes > FILE_BYTES.max) {
+					throw new Error(`${file.bytes} bytes, outside ${FILE_BYTES.min}–${FILE_BYTES.max}`);
+				}
+				fetched.push(file);
+				log(`${LOCATIONS}: ${file.bytes} bytes, sha256 ${file.sha256.slice(0, 12)}`);
+			} catch (error) {
+				sourceErrors[LOCATIONS] =
+					`fetch: ${error instanceof Error ? error.message : String(error)}`;
+				log(`${LOCATIONS}: left out of this run (${sourceErrors[LOCATIONS]})`);
+			}
 			return fetched;
 		});
-		if (files.length === 0) return await finish("failed", "no Slovenian list could be fetched");
+		if (!files.some((file) => file.key !== SI_LOCATIONS_SOURCE)) {
+			return await finish("failed", "no Slovenian list could be fetched");
+		}
 
 		const previous = await previousSiRun(sql);
 		if (
@@ -273,6 +312,7 @@ async function runLocked(
 		const suppressedLines: Record<string, SuppressedLinesSummary[string] | null> = {};
 		await timer.run("parse lists", async () => {
 			for (const file of files) {
+				if (file.key === SI_LOCATIONS_SOURCE) continue;
 				const source = (Object.entries(SI_LIST_SOURCE).find(([, key]) => key === file.key)?.[0] ??
 					"sa") as SiSourceId;
 				let result: SiParseResult;
@@ -332,13 +372,53 @@ async function runLocked(
 				);
 			}
 		});
+		// The workbook of locations: parsed and checked as a list is, never fatal to the run.
+		const locations = await timer.run("parse locations", async () => {
+			const file = files.find((item) => item.key === SI_LOCATIONS_SOURCE);
+			if (!file) return null;
+			try {
+				const parsed = await parseZzzsLocations(await readFile(file.path));
+				if (parsed.dataDate) file.lastModified = parsed.dataDate;
+				const current: SourceStats = {
+					lines: parsed.lines,
+					rows: parsed.rows.length,
+					people: new Set(parsed.rows.map((row) => row.doctorCode)).size,
+					quarantined: parsed.quarantined.length,
+					bytes: file.bytes,
+					skipped: parsed.skipped,
+					dataDate: parsed.dataDate,
+				};
+				sourceStats[LOCATIONS] = current;
+				stats.unreadablePhones = parsed.unreadablePhones;
+				for (const line of parsed.quarantined.slice(0, 20)) {
+					quarantineSamples.push({ source: LOCATIONS, lineNo: line.lineNo, reason: line.reason });
+				}
+				const checks = checkSiSource(LOCATIONS, current, await previousSourceStats(sql, LOCATIONS));
+				guards.push(...checks);
+				const broken = checks.filter((check) => !check.ok && !check.approvable);
+				if (broken.length > 0) {
+					throw new Error(`guards: ${broken.map((check) => check.detail).join("; ")}`);
+				}
+				log(
+					`${LOCATIONS}: ${current.rows} rows, ${current.people} doctors, ${current.quarantined} quarantined, data of ${parsed.dataDate ?? "unknown date"}`,
+				);
+				return new SiLocations(parsed.rows);
+			} catch (error) {
+				const message = error instanceof Error ? error.message : String(error);
+				sourceErrors[LOCATIONS] = message.startsWith("guards:") ? message : `parse: ${message}`;
+				log(`${LOCATIONS}: left out of this run (${sourceErrors[LOCATIONS]})`);
+				return null;
+			}
+		});
 		stats.sources = sourceStats;
 		stats.quarantine = { samples: quarantineSamples };
 		stats.suppressedLines = suppressedLines;
 		if (results.length === 0) return await finish("failed", "no Slovenian list passed its checks");
 		const fileVerdict = verdict(
-			guards.filter((check) =>
-				results.some((result) => check.name.startsWith(`${result.source}.`)),
+			guards.filter(
+				(check) =>
+					results.some((result) => check.name.startsWith(`${result.source}.`)) ||
+					(locations !== null && check.name.startsWith(`${LOCATIONS}.`)),
 			),
 			approved,
 		);
@@ -350,8 +430,10 @@ async function runLocked(
 		}
 
 		const loaded = results.map((result) => SI_LIST_SOURCE[result.source]);
-		const batch = await timer.run("locate practices", async () => buildSiBatch(results, index));
-		stats.located = { by: batch.placedBy, unplaced: batch.unplaced };
+		const batch = await timer.run("locate practices", async () =>
+			buildSiBatch(results, index, locations),
+		);
+		stats.located = { by: batch.placedBy, unplaced: batch.unplaced, locations: batch.locations };
 
 		// 4. Merge, in one transaction.
 		const ctx = {
@@ -371,7 +453,9 @@ async function runLocked(
 				await tx.rollback();
 				return { committed: false, merge, breakers: placeChecks, verdict: placeVerdict };
 			}
-			const sites = await timer.run("merge sites", () => mergeSiSites(tx));
+			// A run without every list or without the workbook keeps the phones it cannot give.
+			const keepPhones = loaded.length < Object.keys(SI_LIST_SOURCE).length || !locations;
+			const sites = await timer.run("merge sites", () => mergeSiSites(tx, { keepPhones }));
 			merge.sites = { inserted: sites.inserted, updated: sites.updated };
 			merge.practitioners = await timer.run("merge doctors", () => mergeSiPractitioners(tx));
 			merge.activities = await timer.run("merge activities", () => mergeSiActivities(tx, loaded));

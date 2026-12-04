@@ -2,6 +2,7 @@
  * The shape the health insurer's lists are parsed into: one row per doctor, practice (izvajalec)
  * and ZZZS activity, ready for the locator (`./locate.ts`) and the merge (`../../merge-si.ts`).
  */
+import { SI_LOCATIONS_ID } from "@apercura/core/country";
 
 /** The ZZZS lists, as named in `--sources` and `ETL_SI_SOURCES`. */
 export const SI_SOURCE_IDS = ["sa", "gin", "zob"] as const;
@@ -58,7 +59,10 @@ export type SiParseResult = {
 	skipped: Record<string, number>;
 };
 
-export const skip = (result: SiParseResult, reason: string) => {
+/** What `skip` and `quarantine` count into: a list's parse, or the workbook of locations'. */
+type Counted = Pick<SiParseResult, "quarantined" | "skipped">;
+
+export const skip = (result: Counted, reason: string) => {
 	result.skipped[reason] = (result.skipped[reason] ?? 0) + 1;
 };
 
@@ -68,10 +72,54 @@ export const skip = (result: SiParseResult, reason: string) => {
  * drops it (`SuppressedLines`).
  */
 export const quarantine = (
-	result: SiParseResult,
+	result: Counted,
 	lineNo: number,
 	reason: string,
 	codes: readonly string[],
 ) => {
 	result.quarantined.push({ lineNo, reason, sample: JSON.stringify(codes).slice(0, 300) });
+};
+
+/**
+ * `directory.etl_runs.files` key (and `stats.sources` key `lok`) of ZZZS's workbook of the
+ * personal doctors' locations (`LokacijeZdrDelavcevOC.xlsx`, `./lokacije.ts`).
+ */
+export const SI_LOCATIONS_SOURCE = SI_LOCATIONS_ID;
+
+/** One row of the workbook of locations: a doctor, an activity, a contract, a location. */
+export type SiLocationRow = {
+	/** Row of the worksheet, from 1. */
+	lineNo: number;
+	/** `Šifra ZZZS dejavnosti` (`302001`). */
+	activityCode: string;
+	/** `RIZDDZ številka pogodbenega izvajalca`: the provider of the lists' `Šifra izvajalca`. */
+	contractCode: string;
+	/** `RIZDDZ številka izbranega osebnega zdravnika`: the lists' `Šifra zdravnika`. */
+	doctorCode: string;
+	/** `RIZDDZ številka izvajalca`: whose location it is (another provider's, at times). */
+	providerCode: string;
+	/** `RIZDDZ številka lokacije izvajalca` (`0` is the provider's seat). */
+	locationNo: string;
+	/** `Ulica in hišna številka lokacije` as published (`KOT 85`). */
+	street: string | null;
+	/** `Naselje lokacije` as published (`BOVEC`). */
+	settlement: string | null;
+	/** The four digits of `Poštna številka in naziv pošte lokacije` (`5230 BOVEC`). */
+	postcode: string | null;
+	postOffice: string | null;
+	/** `Telefonska številka` in E.164 (`+38656203320`), or null when empty or unreadable. */
+	phone: string | null;
+};
+
+export type SiLocationsResult = {
+	/** The workbook's date (`Datum in čas priprave: 03.12.2026 07:30:02`). */
+	dataDate: string | null;
+	/** Data lines of the worksheet. */
+	lines: number;
+	rows: SiLocationRow[];
+	quarantined: QuarantinedLine[];
+	/** Lines left out on purpose, by reason (an activity of no personal doctor's list). */
+	skipped: Record<string, number>;
+	/** Rows whose phone is not a plausible number (kept, without the phone). */
+	unreadablePhones: number;
 };

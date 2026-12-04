@@ -1,16 +1,26 @@
 import { describe, expect, it } from "vitest";
 import {
 	fixtureRows,
+	LOCATIONS_HEADER,
 	listsPage,
 	listWorkbook,
+	locationsWorkbook,
 	registerLayers,
 	SI_FIXTURE_PLACES_DATE,
 } from "../../../fixtures/generate-si";
-import { buildSiOptions, parseSiSources, SI_SOURCE_FILES } from "../../config";
+import { buildSiOptions, parseSiSources, SI_LOCATIONS_FILE, SI_SOURCE_FILES } from "../../config";
 import { checkSiPlaces, checkSiSource } from "../../guards";
 import { AreaIndex, bboxCentre, contains, type PolygonGeometry } from "../../lib/geometry";
+import { writeXlsx } from "../../lib/xlsx";
 import { buildSiBatch, siPracticeKind, siSiteKey } from "../../merge-si";
 import { SiLocatorIndex } from "./locate";
+import {
+	listAddress,
+	locationPhone,
+	parseZzzsLocations,
+	SiLocations,
+	ZZZS_LOCATIONS_URL,
+} from "./lokacije";
 import { caseLabel, houseNumber, splitDoctorName, splitStreet } from "./names";
 import {
 	buildSiPlaceRows,
@@ -19,7 +29,7 @@ import {
 	parseSiPlaceSources,
 	SI_PLACE_LAYERS,
 } from "./places";
-import { SI_LIST_SOURCE } from "./types";
+import { SI_LIST_SOURCE, type SiLocationRow, type SiRow } from "./types";
 import { codeOf, listLinks, listOfTitle, parseZzzsList, sheetDate, splitPlace } from "./zzzs";
 
 /** The fixtures' register, read as the places import reads it. */
@@ -319,6 +329,234 @@ describe("locating a practice", () => {
 		).toMatchObject({ municipality: "50", postOffice: "Koper - Capodistria" });
 		expect(index.locate({ street: "X 1", postcode: "9999", postOffice: "NIKJER" })).toBeNull();
 	});
+
+	it("prefers the settlement an address names, as ZZZS's workbook of locations names it", () => {
+		const unknownStreet = { street: "NEZNANA POT 7", postcode: "3211", postOffice: "ŠKOFJA VAS" };
+		expect(index.locate(unknownStreet)).toMatchObject({ settlement: "11040", by: "postOffice" });
+		expect(index.locate({ ...unknownStreet, settlement: "ZADOBROVA" })).toMatchObject({
+			municipality: "11",
+			settlement: "11055",
+			by: "settlement",
+			street: "Neznana pot 7",
+			postOffice: "Škofja vas",
+		});
+		// A settlement the postal area does not hold changes nothing.
+		expect(index.locate({ ...unknownStreet, settlement: "KRANJ" })).toMatchObject({
+			settlement: "11040",
+			by: "postOffice",
+		});
+		expect(
+			index.locate({
+				street: "CELJSKA CESTA 5",
+				postcode: "3212",
+				postOffice: "VOJNIK",
+				settlement: "VOJNIK",
+			}),
+		).toMatchObject({ municipality: "133", by: "street", street: "Celjska cesta 5" });
+	});
+});
+
+/** A list's row of the fixtures' kind, for matching. */
+const listRow = (row: Partial<SiRow>): SiRow => ({
+	source: "sa",
+	lineNo: 1,
+	nationalId: "91001",
+	nameSource: "PRIMER  ANA",
+	providerCode: "90001",
+	providerName: "ZDRAVSTVENI DOM PRIMER LJUBLJANA",
+	street: "PRIMERNA ULICA 12",
+	postcode: "1000",
+	postOffice: "LJUBLJANA",
+	activityCode: "302001",
+	acceptance: "accepting",
+	...row,
+});
+
+/** A row of the workbook of locations. */
+const locationRow = (row: Partial<SiLocationRow>): SiLocationRow => ({
+	lineNo: 7,
+	activityCode: "302001",
+	contractCode: "90001",
+	doctorCode: "91001",
+	providerCode: "90001",
+	locationNo: "0",
+	street: "PRIMERNA ULICA 12",
+	settlement: "LJUBLJANA",
+	postcode: "1000",
+	postOffice: "LJUBLJANA",
+	phone: null,
+	...row,
+});
+
+describe("ZZZS's workbook of locations", () => {
+	it("reads a slice in the workbook's layout: its date, its header with line breaks, its rows", async () => {
+		const slice = writeXlsx([
+			["", "", "", "", "", ""],
+			["Datum in čas priprave: 03.12.2026 07:30:02"],
+			LOCATIONS_HEADER,
+			[
+				"302001",
+				"302001Z0031 Splošne ambulante, hišni obiski in zdravljenje na domu / količnik skupaj",
+				"Z0031 količnik skupaj",
+				"90014",
+				"",
+				"91234",
+				"dr. med., spec. družinske medicine",
+				"90014",
+				"3",
+				"KOT  85",
+				"PRIMERNA VAS",
+				"6230 POSTOJNA",
+				"(05) 620-33-20",
+			],
+			// A dentist at another provider's location, without a phone.
+			[
+				"404101",
+				"404101Z0030 Zobozdravstvena dejavnost za odrasle - zdravljenje / točke skupaj",
+				"Z0030 točke skupaj",
+				"350",
+				"",
+				"13548",
+				"",
+				"8626",
+				"0",
+				"VZORČNA CESTA 4",
+				"MARIBOR",
+				"2000 MARIBOR",
+				"",
+			],
+			// A care home's practice: no list has the activity.
+			[
+				"302002",
+				"",
+				"",
+				"2371",
+				"",
+				"6690",
+				"",
+				"2371",
+				"2",
+				"ARTO 13",
+				"ARTO",
+				"8293 STUDENEC",
+				"",
+			],
+			// No location's number, then no address.
+			[
+				"302001",
+				"",
+				"",
+				"5750",
+				"",
+				"39",
+				"",
+				"5750",
+				"",
+				"TRG 8",
+				"MIRNA PEČ",
+				"8216 MIRNA PEČ",
+				"",
+			],
+			["327009", "", "", "1239", "", "64", "", "1239", "0", "", "", "", "02 729 18 33"],
+		]);
+		const parsed = await parseZzzsLocations(slice);
+		expect(parsed.dataDate).toBe("2026-12-03");
+		expect(parsed.lines).toBe(5);
+		expect(parsed.rows).toEqual([
+			{
+				lineNo: 4,
+				activityCode: "302001",
+				contractCode: "90014",
+				doctorCode: "91234",
+				providerCode: "90014",
+				locationNo: "3",
+				street: "KOT 85",
+				settlement: "PRIMERNA VAS",
+				postcode: "6230",
+				postOffice: "POSTOJNA",
+				phone: "+38656203320",
+			},
+			expect.objectContaining({
+				contractCode: "350",
+				doctorCode: "13548",
+				providerCode: "8626",
+				phone: null,
+			}),
+		]);
+		expect(parsed.skipped).toEqual({ "activity 302002": 1 });
+		expect(parsed.quarantined.map((line) => [line.lineNo, line.reason])).toEqual([
+			[7, "provider code"],
+			[8, "address"],
+		]);
+		// A quarantined sample holds codes only.
+		expect(parsed.quarantined[0]?.sample).toBe('["302001","5750","39","5750",""]');
+		await expect(parseZzzsLocations(writeXlsx([["Šifra ZZZS dejavnosti"]]))).rejects.toThrow(
+			/no header/,
+		);
+		expect(ZZZS_LOCATIONS_URL).toBe("https://api.zzzs.si/lokacijeOC/LokacijeZdrDelavcevOC.xlsx");
+	});
+
+	it("reads the fixtures' workbook: every list's row but one, a phone it cannot read counted", async () => {
+		const rows = fixtureRows();
+		const parsed = await parseZzzsLocations(locationsWorkbook(rows));
+		const listed = rows.sa.length + rows.gin.length + rows.zob.length;
+		// 90003 is left out, 90010 is at two locations, a doctor of no list is read.
+		expect(parsed.rows).toHaveLength(listed - 1 + 1 + 1);
+		expect(parsed.skipped).toEqual({ "activity 302002": 1 });
+		expect(parsed.quarantined.map((line) => line.reason)).toEqual(["doctor code"]);
+		expect(parsed.unreadablePhones).toBe(1);
+		expect(parsed.rows.find((row) => row.doctorCode === "90006")).toMatchObject({
+			street: "CELJSKA CESTA 5",
+			settlement: "VOJNIK",
+			postcode: "3212",
+			postOffice: "VOJNIK",
+			phone: "+38637800006",
+		});
+	});
+
+	it("takes the first number of a cell that gives two", () => {
+		expect(locationPhone("(05) 33 83 456")).toBe("+38653383456");
+		expect(locationPhone("01/70-50-162 01/70-50-100")).toBe("+38617050162");
+		expect(locationPhone("(01) 70-50-100 (01) 70-50-180")).toBe("+38617050100");
+		expect(locationPhone("017886817    051300415")).toBe("+38617886817");
+		expect(locationPhone("08 200 30 22")).toBe("+38682003022");
+		// A number without its area code, or with a digit too many, is no number.
+		expect(locationPhone("33 83 369")).toBeNull();
+		expect(locationPhone("02 870 05 200")).toBeNull();
+	});
+
+	it("matches a list's row by doctor, contract and activity, else by its very address", () => {
+		const locations = new SiLocations([
+			locationRow({ doctorCode: "91001", locationNo: "0", phone: "+38613000001" }),
+			// The same doctor at a health station, and the seat again for another service.
+			locationRow({
+				doctorCode: "91001",
+				locationNo: "4",
+				street: "KOT 85",
+				settlement: "PRIMERNA VAS",
+				postcode: "1000",
+			}),
+			locationRow({ doctorCode: "91001", locationNo: "0" }),
+			// Under another contract number, at the list's address: its phone only.
+			locationRow({ doctorCode: "91002", contractCode: "17001", phone: "+38613000002" }),
+			// Under another contract number, elsewhere: another job, not this row's.
+			locationRow({ doctorCode: "91003", contractCode: "17001", street: "DRUGA ULICA 1" }),
+		]);
+		const both = locations.addressesOf(listRow({ nationalId: "91001" }));
+		expect(both.map((address) => [address.street, address.phone, address.fromLocations])).toEqual([
+			["PRIMERNA ULICA 12", "+38613000001", true],
+			["KOT 85", null, true],
+		]);
+		expect(both[1]?.settlement).toBe("PRIMERNA VAS");
+		expect(locations.addressesOf(listRow({ nationalId: "91002" }))[0]?.phone).toBe("+38613000002");
+		const elsewhere = listRow({ nationalId: "91003" });
+		expect(locations.addressesOf(elsewhere)).toEqual([listAddress(elsewhere)]);
+		// Another activity of the same doctor is another row.
+		expect(
+			locations.addressesOf(listRow({ nationalId: "91001", activityCode: "327009" }))[0]
+				?.fromLocations,
+		).toBe(false);
+	});
 });
 
 describe("the batch of a run", () => {
@@ -364,6 +602,63 @@ describe("the batch of a run", () => {
 		expect(siSiteKey({ providerCode: "1", street: "a  1", postcode: "1000" })).toBe(
 			siSiteKey({ providerCode: "1", street: "A 1", postcode: "1000" }),
 		);
+		expect(batch.locations).toBeNull();
+		expect(batch.sites.every((site) => site.phone === null)).toBe(true);
+	});
+
+	it("practises each row where the workbook of locations says, with the location's phone", async () => {
+		const rows = fixtureRows();
+		const results = await Promise.all(
+			(["sa", "gin", "zob"] as const).map(async (list) =>
+				parseZzzsList(list, listWorkbook(list, rows[list])),
+			),
+		);
+		const index = new SiLocatorIndex(buildSiPlaces(fixturePlaces()).locator);
+		const locations = new SiLocations((await parseZzzsLocations(locationsWorkbook(rows))).rows);
+		const plain = buildSiBatch(results, new SiLocatorIndex(buildSiPlaces(fixturePlaces()).locator));
+		const batch = buildSiBatch(results, index, locations);
+		expect(batch.unplaced).toEqual({});
+		// The seats stay where the lists put them; a health station in Vojnik and a second
+		// location in Kranj are new.
+		expect(batch.sites).toHaveLength(18);
+		const keys = new Set(batch.sites.map((site) => site.source_key));
+		expect(plain.sites.every((site) => keys.has(site.source_key))).toBe(true);
+		const siteOf = (id: string) =>
+			batch.activities
+				.filter((activity) => activity.national_id === id)
+				.map((activity) => batch.sites.find((site) => site.source_key === activity.site_key));
+		expect(siteOf("90006")).toEqual([
+			expect.objectContaining({
+				name: "Zasebna ambulanta Zgled d.o.o.",
+				address_line: "Celjska cesta 5",
+				postcode: "3212",
+				post_office: "Vojnik",
+				municipality: "133",
+				phone: "+38637800006",
+			}),
+		]);
+		expect(
+			siteOf("90010").map((site) => [site?.address_line, site?.municipality, site?.phone]),
+		).toEqual([
+			["Cesta zgledov 13", "61", "+38613000010"],
+			["Cesta primerov 3", "52", "+38642000010"],
+		]);
+		// Under another contract number at the list's address: the list's practice, with a phone.
+		expect(siteOf("90008").map((site) => [site?.address_line, site?.phone])).toEqual([
+			["Celjska cesta 24 b", "+38635770008"],
+			["Celjska cesta 24 b", "+38635770008"],
+		]);
+		// Not in the workbook: the list's address, no phone.
+		expect(siteOf("90003")[0]).toMatchObject({ address_line: "Zadobrova 49 b", phone: null });
+		// Every list's row but 90003's is matched (90010's twice located row once); 90006's and
+		// 90010's rows moved; five practices have a phone (90001's, 90006's, 90008's, 90010's two).
+		expect(batch.locations).toEqual({
+			matched: rows.sa.length + rows.gin.length + rows.zob.length - 1,
+			unmatched: 1,
+			moved: 2,
+			several: 1,
+			sitesWithPhone: 5,
+		});
 	});
 });
 
@@ -378,6 +673,14 @@ describe("the run's options and guards", () => {
 		);
 		expect(options.appUrl).toBeNull();
 		expect(SI_SOURCE_FILES.zob).toBe("zzzs-zob.xlsx");
+		expect(SI_LOCATIONS_FILE).toBe("zzzs-lokacije.xlsx");
+		expect(options.locationsUrl).toBe(ZZZS_LOCATIONS_URL);
+		expect(
+			buildSiOptions(new Map(), {
+				DATABASE_URL: "postgres://x",
+				ETL_SI_LOCATIONS_URL: "http://localhost/lok.xlsx",
+			}).locationsUrl,
+		).toBe("http://localhost/lok.xlsx");
 	});
 
 	it("stop a broken or shrinking list, and a run that places too few practices", () => {
@@ -391,6 +694,10 @@ describe("the run's options and guards", () => {
 			name: "sa.people",
 			approvable: true,
 		});
+		// The workbook of locations has its own floor.
+		expect(
+			checkSiSource("lok", { ...current, rows: 800 }, null).find((check) => !check.ok),
+		).toMatchObject({ name: "lok.rows", approvable: false });
 		expect(checkSiPlaces({ sites: 100, placed: 97 })[0]?.ok).toBe(false);
 		expect(checkSiPlaces({ sites: 100, placed: 99 })[0]?.ok).toBe(true);
 	});

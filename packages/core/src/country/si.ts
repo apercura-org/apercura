@@ -50,6 +50,15 @@ const ZZZS_ATTRIBUTION =
 	"Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Poimenski seznami zdravnikov, ki so lahko osebni zdravniki, CC BY 4.0";
 
 /**
+ * ZZZS's workbook of the personal doctors' locations (`LokacijeZdrDelavcevOC.xlsx`), whose
+ * locations and phones place each doctor where they work. No licence is published with it, and
+ * it is not on podatki.gov.si; its re-use was requested from ZZZS on 3 December 2026
+ * (docs/data-requests/si.md). ZZZS's site terms ask that the source be named: the credit names
+ * the insurer and the file, never a licence.
+ */
+export const SI_LOCATIONS_ID = "si-zzzs-lok";
+
+/**
  * Slovenia has one time zone. A region code is a statistical region (`1`–`12`) or a municipality
  * code of the RPE (`1`–`213`); any other one is an error, never a guess.
  */
@@ -65,8 +74,9 @@ function timeZoneOfRegion(code: string): string {
  * personal doctor (Zavod za zdravstveno zavarovanje Slovenije, CC BY 4.0 on podatki.gov.si,
  * docs/adr/0002-multi-country.md, "Slovenia"): family doctors, children's and school doctors,
  * gynaecologists and dentists, each at the practices (izvajalci) the list names, with whether
- * they still take new patients, placed in the statistical regions and municipalities of the
- * Register of Spatial Units (GURS, CC BY 4.0). A page is a doctor, named as the insurer
+ * they still take new patients, at the locations and with the phones of the insurer's workbook
+ * of the doctors' locations (no licence stated, re-use requested), placed in the statistical
+ * regions and municipalities of the Register of Spatial Units (GURS, CC BY 4.0). A page is a doctor, named as the insurer
  * publishes them: a legitimate-interest assessment, an article 14 notice and removal on
  * objection cover it. The Medical Chamber's register forbids republication and is never read.
  * No booking and no e-identity claim: a doctor claims their page with documents checked by an
@@ -109,6 +119,16 @@ export const slovenia: CountryAdapter = {
 			licenceUrl: CC_BY_4_URL,
 			attribution: ZZZS_ATTRIBUTION,
 			provides: ["practitioners", "activities"],
+		},
+		{
+			id: SI_LOCATIONS_ID,
+			name: "Lokacije osebnih zdravnikov (LokacijeZdrDelavcevOC.xlsx)",
+			publisher: "Zavod za zdravstveno zavarovanje Slovenije (ZZZS)",
+			url: "https://api.zzzs.si/lokacijeOC/LokacijeZdrDelavcevOC.xlsx",
+			licence: "No licence stated; re-use requested from ZZZS on 3 December 2026",
+			attribution:
+				"Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Lokacije osebnih zdravnikov",
+			provides: ["activities"],
 		},
 		{
 			id: "si-rpe",

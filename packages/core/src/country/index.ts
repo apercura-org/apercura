@@ -171,7 +171,7 @@ export {
 	seCountyOfName,
 	sweden,
 } from "./se";
-export { SI_LIST_IDS, SI_REGIONS, type SiListId, slovenia } from "./si";
+export { SI_LIST_IDS, SI_LOCATIONS_ID, SI_REGIONS, type SiListId, slovenia } from "./si";
 export {
 	SK_BBSK_PORTAL,
 	SK_COVERED_REGIONS,

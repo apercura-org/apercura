@@ -59,6 +59,7 @@ import { DEFAULT_NO_PLACES_URL } from "./sources/no/places";
 import { NO_SOURCE_IDS, type NoFileId, type NoSourceId } from "./sources/no/types";
 import { DEFAULT_PL_PRG_URL, DEFAULT_PL_TERC_URL } from "./sources/pl/places";
 import { SE_SOURCE_IDS, type SeSourceId, seSourceUrlVariable } from "./sources/se/types";
+import { ZZZS_LOCATIONS_URL } from "./sources/si/lokacije";
 import { GURS_WFS } from "./sources/si/places";
 import { SI_SOURCE_IDS, type SiSourceId } from "./sources/si/types";
 import { ZZZS_LISTS_PAGE } from "./sources/si/zzzs";
@@ -1481,6 +1482,9 @@ export const SI_SOURCE_FILES: Record<SiSourceId, string> = {
 	zob: "zzzs-zob.xlsx",
 };
 
+/** File name of ZZZS's workbook of the doctors' locations in `--source-dir` for `etl:si`. */
+export const SI_LOCATIONS_FILE = "zzzs-lokacije.xlsx";
+
 export type SiOptions = {
 	databaseUrl: string;
 	/** The lists to import (default: all three). */
@@ -1492,6 +1496,8 @@ export type SiOptions = {
 	offline: boolean;
 	/** The insurer's page linking the day's workbooks (`ETL_SI_PAGE_URL`). */
 	pageUrl: string;
+	/** ZZZS's workbook of the doctors' locations (`ETL_SI_LOCATIONS_URL`). */
+	locationsUrl: string;
 	/** The register's web feature service, for a first run without places (`ETL_SI_PLACES_URL`). */
 	placesUrl: string;
 	today: string;
@@ -1536,6 +1542,7 @@ export function buildSiOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		sourceDir: flagString(flags, "source-dir") ?? env.ETL_SI_SOURCE_DIR ?? null,
 		offline,
 		pageUrl: env.ETL_SI_PAGE_URL || ZZZS_LISTS_PAGE,
+		locationsUrl: env.ETL_SI_LOCATIONS_URL || ZZZS_LOCATIONS_URL,
 		placesUrl: env.ETL_SI_PLACES_URL || GURS_WFS,
 		today: todayInLjubljana(),
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,

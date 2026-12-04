@@ -3,11 +3,12 @@
  * the import's one transaction.
  *
  * The rows of the lists are first grouped here, in memory (about 2,900 doctors): one person per
- * insurer's doctor number, one site per practice (the provider at its address), one activity per
- * doctor, practice and ZZZS activity, carrying whether the doctor still takes new patients (the
- * list's `DA` or `NE`, `mode_code`) and the activity's code (`skill_code`, and `sector_code`,
- * which the page's read model carries). The SQL then upserts them set-based, guarded by row
- * hashes, so a second run over the same files changes nothing.
+ * insurer's doctor number, one site per practice (the provider at an address: the location where
+ * ZZZS's workbook of locations says the doctor works, else the provider's seat the list gives),
+ * one activity per doctor, practice and ZZZS activity, carrying whether the doctor still takes
+ * new patients (the list's `DA` or `NE`, `mode_code`) and the activity's code (`skill_code`, and
+ * `sector_code`, which the page's read model carries). The SQL then upserts them set-based,
+ * guarded by row hashes, so a second run over the same files changes nothing.
  */
 import { createHash } from "node:crypto";
 import { SI_ID_SCHEME, siPractitionerSlug } from "@apercura/core";
@@ -19,6 +20,7 @@ import {
 } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
 import type { SiLocatorIndex, SiPlacedBy } from "./sources/si/locate";
+import { listAddress, type SiLocations, type SiPracticeAddress } from "./sources/si/lokacije";
 import { foldLabel, splitDoctorName } from "./sources/si/names";
 import { SI_LIST_SOURCE, SI_SITE_SOURCE, type SiParseResult, type SiRow } from "./sources/si/types";
 
@@ -46,6 +48,8 @@ export type SiSite = {
 	longitude: number | null;
 	latitude: number | null;
 	placed_by: SiPlacedBy | null;
+	/** The location's phone (E.164) from ZZZS's workbook: the one most of its rows give. */
+	phone: string | null;
 };
 
 export type SiActivity = {
@@ -66,6 +70,21 @@ export type SiBatch = {
 	unplaced: Record<string, number>;
 	/** How the practices were placed. */
 	placedBy: Record<string, number>;
+	/** What ZZZS's workbook of locations did to the lists' rows (null when the run had none). */
+	locations: SiLocationStats | null;
+};
+
+export type SiLocationStats = {
+	/** Rows of the lists the workbook knows (by doctor, provider and activity, or address). */
+	matched: number;
+	/** Rows of the lists it does not: they keep the provider's seat. */
+	unmatched: number;
+	/** Matched rows practised elsewhere than the seat the list gives (at one location at least). */
+	moved: number;
+	/** Matched rows practised at more than one location. */
+	several: number;
+	/** Practices with a phone. */
+	sitesWithPhone: number;
 };
 
 /**
@@ -80,7 +99,11 @@ export function siPracticeKind(providerName: string): SiSite["kind"] {
 	return "office";
 }
 
-/** The key of a practice: its provider and a short hash of its address, as the list gives them. */
+/**
+ * The key of a practice: its provider and a short hash of its address (the list's, or the
+ * location's ZZZS's workbook gives), so a doctor at the provider's seat keeps the practice they
+ * had before the workbook was read.
+ */
 export function siSiteKey(row: Pick<SiRow, "providerCode" | "street" | "postcode">): string {
 	const hash = createHash("sha256")
 		.update(`${foldLabel(row.street ?? "")}|${row.postcode ?? ""}`)
@@ -92,13 +115,28 @@ export function siSiteKey(row: Pick<SiRow, "providerCode" | "street" | "postcode
 /** The order rows are read in: the lists' order, then their lines. */
 const LIST_ORDER = Object.keys(SI_LIST_SOURCE);
 
+/** The phone most of a practice's rows give (the smallest number on a tie), or null. */
+function mostGiven(votes: ReadonlyMap<string, number> | undefined): string | null {
+	if (!votes) return null;
+	return (
+		[...votes.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? null
+	);
+}
+
 /**
  * Groups the parsed rows of the lists into people, sites and activities. A doctor's names come
  * from their first row; their kind from `primarySiProfession`, their specialty from the activity
- * of that kind they have most rows of. Each practice is located once (`SiLocatorIndex`), its
- * provider's name and street written with the register's and the lists' proper names.
+ * of that kind they have most rows of. Each row is practised where ZZZS's workbook of locations
+ * says (`locations`: one practice per location of the doctor, activity and contract), else at
+ * the address the list gives. Each practice is located once (`SiLocatorIndex`), its provider's
+ * name and street written with the register's and the lists' proper names, and takes the phone
+ * most of its rows' locations give.
  */
-export function buildSiBatch(results: readonly SiParseResult[], locator: SiLocatorIndex): SiBatch {
+export function buildSiBatch(
+	results: readonly SiParseResult[],
+	locator: SiLocatorIndex,
+	locations: SiLocations | null = null,
+): SiBatch {
 	const rows = results
 		.flatMap((result) => result.rows)
 		.sort(
@@ -123,6 +161,14 @@ export function buildSiBatch(results: readonly SiParseResult[], locator: SiLocat
 	const activities = new Map<string, SiActivity>();
 	const unplaced: Record<string, number> = {};
 	const placedBy: Record<string, number> = {};
+	const phones = new Map<string, Map<string, number>>();
+	const stats: SiLocationStats = {
+		matched: 0,
+		unmatched: 0,
+		moved: 0,
+		several: 0,
+		sitesWithPhone: 0,
+	};
 	for (const [id, own] of byPerson) {
 		const first = own[0];
 		const name = names.get(id);
@@ -150,40 +196,70 @@ export function buildSiBatch(results: readonly SiParseResult[], locator: SiLocat
 			slug: siPractitionerSlug(name.firstName, name.lastName, id),
 		});
 		for (const row of own) {
-			const siteKey = siSiteKey(row);
-			let site = sites.get(siteKey);
-			if (!site) {
-				const location = locator.locate(row);
-				const kind = siPracticeKind(row.providerName);
-				if (location) placedBy[location.by] = (placedBy[location.by] ?? 0) + 1;
-				else unplaced[row.postcode ?? "unknown"] = (unplaced[row.postcode ?? "unknown"] ?? 0) + 1;
-				site = {
-					source_key: siteKey,
-					name: locator.caseText(row.providerName) ?? row.providerName,
-					kind,
-					address_line: location?.street ?? locator.caseText(row.street),
-					postcode: row.postcode,
-					post_office: location?.postOffice ?? locator.caseText(row.postOffice),
-					municipality: location?.municipality ?? null,
-					longitude: location?.longitude ?? null,
-					latitude: location?.latitude ?? null,
-					placed_by: location?.by ?? null,
-				};
-				sites.set(siteKey, site);
+			const addresses: SiPracticeAddress[] = locations
+				? locations.addressesOf(row)
+				: [listAddress(row)];
+			if (locations) {
+				if (addresses[0]?.fromLocations) {
+					stats.matched++;
+					const seat = siSiteKey(row);
+					if (addresses.some((address) => siSiteKey({ ...row, ...address }) !== seat)) {
+						stats.moved++;
+					}
+					if (addresses.length > 1) stats.several++;
+				} else {
+					stats.unmatched++;
+				}
 			}
-			const activityKey = `${id}@${siteKey}:${row.activityCode}`;
-			if (!activities.has(activityKey) && SI_ACTIVITIES[row.activityCode]) {
-				activities.set(activityKey, {
-					source: SI_LIST_SOURCE[row.source],
-					source_key: activityKey,
-					national_id: id,
-					site_key: siteKey,
-					activity_code: row.activityCode,
-					acceptance: row.acceptance,
-					practice_kind: site.kind,
-				});
+			for (const address of addresses) {
+				const siteKey = siSiteKey({ providerCode: row.providerCode, ...address });
+				let site = sites.get(siteKey);
+				if (!site) {
+					const location = locator.locate(address);
+					const kind = siPracticeKind(row.providerName);
+					if (location) placedBy[location.by] = (placedBy[location.by] ?? 0) + 1;
+					else {
+						const postcode = address.postcode ?? "unknown";
+						unplaced[postcode] = (unplaced[postcode] ?? 0) + 1;
+					}
+					site = {
+						source_key: siteKey,
+						name: locator.caseText(row.providerName) ?? row.providerName,
+						kind,
+						address_line: location?.street ?? locator.caseText(address.street),
+						postcode: address.postcode,
+						post_office: location?.postOffice ?? locator.caseText(address.postOffice),
+						municipality: location?.municipality ?? null,
+						longitude: location?.longitude ?? null,
+						latitude: location?.latitude ?? null,
+						placed_by: location?.by ?? null,
+						phone: null,
+					};
+					sites.set(siteKey, site);
+				}
+				if (address.phone) {
+					const votes = phones.get(siteKey) ?? new Map<string, number>();
+					votes.set(address.phone, (votes.get(address.phone) ?? 0) + 1);
+					phones.set(siteKey, votes);
+				}
+				const activityKey = `${id}@${siteKey}:${row.activityCode}`;
+				if (!activities.has(activityKey) && SI_ACTIVITIES[row.activityCode]) {
+					activities.set(activityKey, {
+						source: SI_LIST_SOURCE[row.source],
+						source_key: activityKey,
+						national_id: id,
+						site_key: siteKey,
+						activity_code: row.activityCode,
+						acceptance: row.acceptance,
+						practice_kind: site.kind,
+					});
+				}
 			}
 		}
+	}
+	for (const site of sites.values()) {
+		site.phone = mostGiven(phones.get(site.source_key));
+		if (site.phone) stats.sitesWithPhone++;
 	}
 	return {
 		people,
@@ -191,6 +267,7 @@ export function buildSiBatch(results: readonly SiParseResult[], locator: SiLocat
 		activities: [...activities.values()],
 		unplaced,
 		placedBy,
+		locations: locations ? stats : null,
 	};
 }
 
@@ -215,7 +292,7 @@ const PEOPLE_COLUMNS = `national_id text, first_name text, last_name text, first
 	slug text`;
 const SITE_COLUMNS = `source_key text, name text, kind text, address_line text, postcode text,
 	post_office text, municipality text, longitude double precision, latitude double precision,
-	placed_by text`;
+	placed_by text, phone text`;
 const ACTIVITY_COLUMNS = `source text, source_key text, national_id text, site_key text,
 	activity_code text, acceptance text, practice_kind text`;
 
@@ -232,7 +309,7 @@ export async function stageSi(tx: TransactionSql, batch: SiBatch) {
 	await insertJson(tx, "si_people", PEOPLE_COLUMNS, batch.people);
 	await insertJson(
 		tx,
-		"si_sites (source_key, name, kind, address_line, postcode, post_office, municipality, longitude, latitude, placed_by)",
+		"si_sites (source_key, name, kind, address_line, postcode, post_office, municipality, longitude, latitude, placed_by, phone)",
 		SITE_COLUMNS,
 		batch.sites,
 	);
@@ -292,9 +369,23 @@ const split = (rows: Returned) => ({
 /**
  * Upserts the staged practices. Every one is at its settlement's point (`city` precision: the
  * register's street or settlement, never the building), with the post office as its town line
- * (`commune_label`) and its municipality as its place.
+ * (`commune_label`), its municipality as its place, and the location's phone ZZZS's workbook
+ * gives. A practice without a phone hashes as before the workbook was read (`concat_ws` skips a
+ * null), so reading it changes only the practices it moves or gives a phone.
+ *
+ * `keepPhones`, for a run that read only some of the lists or not the workbook: a practice the
+ * run gives no phone keeps the one it has, since the rows that gave it may be in a list the run
+ * left out (a dentist's phone at a health centre all its doctors share).
  */
-export async function mergeSiSites(tx: TransactionSql) {
+export async function mergeSiSites(tx: TransactionSql, { keepPhones = false } = {}) {
+	if (keepPhones) {
+		await tx`
+			UPDATE si_sites s SET phone = d.phone
+			FROM directory.sites d
+			WHERE s.phone IS NULL AND d.source = ${SI_SITE_SOURCE} AND d.source_key = s.source_key
+				AND d.removed_at IS NULL AND d.phone IS NOT NULL
+		`;
+	}
 	const rows = await tx<Returned>`
 		WITH src AS (
 			SELECT s.*, p.centroid,
@@ -305,15 +396,17 @@ export async function mergeSiSites(tx: TransactionSql) {
 		)
 		INSERT INTO directory.sites AS s (
 			source, source_key, kind, name, address_line, postcode, commune_label, country_code,
-			place_id, location, geo_precision, geo_source, address_hash, source_hash, source_seen_at
+			place_id, location, geo_precision, geo_source, address_hash, phone, source_hash,
+			source_seen_at
 		)
 		SELECT ${SI_SITE_SOURCE}, source_key, kind, name, address_line, postcode, post_office, 'SI',
 			place_id, coalesce(location, centroid),
 			CASE WHEN coalesce(location, centroid) IS NOT NULL THEN 'city' END,
 			-- The register's street or settlement, else the municipality's seat: never the building.
 			CASE WHEN coalesce(location, centroid) IS NOT NULL THEN 'centroid' END,
-			address_hash,
-			md5(concat_ws('|', kind, name, address_line, postcode, post_office, place_id, address_hash)),
+			address_hash, phone,
+			md5(concat_ws('|', kind, name, address_line, postcode, post_office, place_id, address_hash,
+				phone)),
 			now()
 		FROM src
 		ON CONFLICT (source, source_key) DO UPDATE SET
@@ -328,6 +421,7 @@ export async function mergeSiSites(tx: TransactionSql) {
 			geo_precision = excluded.geo_precision,
 			geo_source = excluded.geo_source,
 			address_hash = excluded.address_hash,
+			phone = excluded.phone,
 			source_hash = excluded.source_hash,
 			source_seen_at = excluded.source_seen_at,
 			removed_at = NULL,

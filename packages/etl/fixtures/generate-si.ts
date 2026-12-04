@@ -1,8 +1,10 @@
 /**
  * Generates the SYNTHETIC fixtures in `fixtures/si/`: the health insurer's three workbooks of
- * personal doctors (general practice, gynaecology, dentistry) in the exact layout ZZZS publishes,
- * and the Register of Spatial Units' layers (regions, postal areas, municipalities, settlements,
- * streets) as its web feature service returns them, filled with fictitious doctors and practices.
+ * personal doctors (general practice, gynaecology, dentistry) and its workbook of the doctors'
+ * locations in the exact layouts ZZZS publishes, and the Register of Spatial Units' layers
+ * (regions, postal areas, municipalities, settlements, streets) as its web feature service
+ * returns them, filled with fictitious doctors and practices. Phones are made up too (`01 300 00
+ * 01`), in ranges no real practice of the fixtures' towns is known to use.
  *
  * Every person and practice is made up: family names are made-up words (Primer, Zgled, Vzorec…,
  * "example" and "sample" in Slovenian), doctor numbers are in a range (90000 and up) far above the
@@ -536,6 +538,153 @@ export function listWorkbook(list: "sa" | "gin" | "zob", rows: readonly SiFixtur
 	return writeXlsx([...head, ...data, ...totals, [""], [""]], { deflate: true });
 }
 
+/** The header of ZZZS's workbook of locations, word for word (line breaks included). */
+export const LOCATIONS_HEADER = [
+	"Šifra ZZZS dejavnosti",
+	"Šifra in naziv dejavnosti s storitvijo",
+	"Šifra in naziv storitve",
+	"RIZDDZ številka \r\npogodbenega \r\nizvajalca",
+	"Znanstveni naziv\r\nosebnega zdravnika",
+	"RIZDDZ številka izbranega \r\nosebnega zdravnika",
+	"Strokovni naziv\r\nosebnega zdravnika",
+	"RIZDDZ številka \r\nizvajalca",
+	"RIZDDZ številka \r\nlokacije\r\nizvajalca",
+	"Ulica in hišna \r\nštevilka lokacije",
+	"Naselje lokacije",
+	"Poštna številka in \r\nnaziv pošte lokacije",
+	"Telefonska številka",
+];
+
+/** A location of the workbook: provider and location numbers, street, settlement, place, phone. */
+export type SiFixtureLocation = {
+	/** `RIZDDZ številka pogodbenega izvajalca` when it is not the list's provider number. */
+	contract?: string;
+	provider?: string;
+	location: string;
+	street: string;
+	settlement: string;
+	place: string;
+	phone: string;
+};
+
+/**
+ * The hand-written doctors' locations, by doctor number; every other row of the lists is at its
+ * provider's seat, without a phone, and 90003 (the village) is not in the workbook at all.
+ */
+export const SI_FIXTURE_LOCATIONS: Readonly<Record<string, readonly SiFixtureLocation[]>> = {
+	// At the health centre's seat, with the practice's phone.
+	"90001": [
+		{
+			location: "0",
+			street: "PRIMERNA ULICA 12",
+			settlement: "LJUBLJANA",
+			place: "1000 LJUBLJANA",
+			phone: "01 300 00 01",
+		},
+	],
+	// A gynaecologist of a Celje practice who works at a health station in Vojnik.
+	"90006": [
+		{
+			location: "2",
+			street: "CELJSKA CESTA 5",
+			settlement: "VOJNIK",
+			place: "3212 VOJNIK",
+			phone: "(03) 780-00-06",
+		},
+	],
+	// A dentist under another contract number at the list's very address: only the phone is new.
+	"90008": [
+		{
+			contract: "17004",
+			provider: "17004",
+			location: "0",
+			street: "CELJSKA CESTA 24 B",
+			settlement: "VOJNIK",
+			place: "3212 VOJNIK",
+			phone: "03/577 00 08",
+		},
+	],
+	// A dentist at the seat in Ljubljana and at a second location, in Kranj.
+	"90010": [
+		{
+			location: "0",
+			street: "CESTA ZGLEDOV 13",
+			settlement: "LJUBLJANA",
+			place: "1000 LJUBLJANA",
+			phone: "01 300 00 10",
+		},
+		{
+			provider: "90013",
+			location: "1",
+			street: "CESTA PRIMEROV 3",
+			settlement: "KRANJ",
+			place: "4000 KRANJ",
+			phone: "04 200 00 10",
+		},
+	],
+};
+
+/** Doctors the workbook of locations leaves out (the lists give their seat only). */
+const NOT_LOCATED = new Set(["90003"]);
+
+/**
+ * ZZZS's workbook of the doctors' locations in its layout: three empty lines, its date, an empty
+ * line, the header, then a row per doctor, activity, contract and location. Every row of the
+ * lists is there, at its seat or at the locations above, plus a care home's practice (an activity
+ * of no list), a doctor of no list and a line without a doctor number.
+ */
+export function locationsWorkbook(lists: Record<"sa" | "gin" | "zob", SiFixtureRow[]>): Buffer {
+	const line = (row: SiFixtureRow, location: SiFixtureLocation) => [
+		row.activity,
+		`${row.activity}Z0031 ${(ACTIVITY_NAMES[row.activity] ?? "").trim()} / količnik skupaj`,
+		"Z0031 količnik skupaj",
+		location.contract ?? row.provider[0],
+		"",
+		row.doctor,
+		"dr. med.",
+		location.provider ?? row.provider[0],
+		location.location,
+		location.street,
+		location.settlement,
+		location.place,
+		location.phone,
+	];
+	const seat = (row: SiFixtureRow): SiFixtureLocation => ({
+		location: "0",
+		street: row.provider[2],
+		settlement: row.provider[3].replace(/^\d{4}\s+/, "").split(" - ")[0] ?? "",
+		place: row.provider[3],
+		phone: "",
+	});
+	const data = [...lists.sa, ...lists.gin, ...lists.zob]
+		.filter((row) => !NOT_LOCATED.has(row.doctor))
+		.flatMap((row) =>
+			(SI_FIXTURE_LOCATIONS[row.doctor] ?? [seat(row)]).map((location) => line(row, location)),
+		);
+	const first = lists.sa[0] as SiFixtureRow;
+	const extra = [
+		// A general practice in a care home: an activity no list has.
+		line({ ...first, activity: "302002" }, { ...seat(first), phone: "01 300 99 99" }),
+		// A doctor of no list, with a phone no Slovenian number could be (its area code left out).
+		line({ ...first, doctor: "99999" }, { ...seat(first), phone: "33 83 369" }),
+		// A line without a doctor number.
+		line({ ...first, doctor: "" }, seat(first)),
+	];
+	return writeXlsx(
+		[
+			[""],
+			[""],
+			[""],
+			["Datum in čas priprave: 03.12.2026 07:30:02"],
+			[""],
+			LOCATIONS_HEADER,
+			...data,
+			...extra,
+		],
+		{ deflate: true },
+	);
+}
+
 /** The page of the insurer linking the day's workbooks (for the link reader's tests). */
 export function listsPage(): string {
 	const link = (id: number, title: string) =>
@@ -566,6 +715,7 @@ export function generateSiFixtures(
 	writeFileSync(join(dir, "zzzs-sa.xlsx"), listWorkbook("sa", rows.sa));
 	writeFileSync(join(dir, "zzzs-gin.xlsx"), listWorkbook("gin", rows.gin));
 	writeFileSync(join(dir, "zzzs-zob.xlsx"), listWorkbook("zob", rows.zob));
+	writeFileSync(join(dir, "zzzs-lokacije.xlsx"), locationsWorkbook(rows));
 	writeFileSync(join(dir, "seznami-zdravnikov.html"), listsPage());
 }
 

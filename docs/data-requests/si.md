@@ -11,28 +11,30 @@ No other specialist, no pharmacy and no hospital is listed.
 
 ## Imported
 
-| List                                                                                                   | Publisher                                         | Terms                                                                         | Credit printed                                                                                                                  |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Poimenski seznami zdravnikov, ki so lahko osebni zdravniki: general practice, gynaecologists, dentists | Zavod za zdravstveno zavarovanje Slovenije (ZZZS) | Priznanje avtorstva (CC BY 4.0); "Ni omejitev (navedba vira)"; free of charge | `Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Poimenski seznami zdravnikov, ki so lahko osebni zdravniki, CC BY 4.0` |
-| Register prostorskih enot (regions, municipalities, settlements, postal areas, streets)                | Geodetska uprava Republike Slovenije (GURS)       | CC BY 4.0; GURS's terms: its name, the kind of data, the date of its state    | `Vir: Geodetska uprava Republike Slovenije, Register prostorskih enot, stanje {date}`                                           |
+| List                                                                                                   | Publisher                                         | Terms                                                                                               | Credit printed                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Poimenski seznami zdravnikov, ki so lahko osebni zdravniki: general practice, gynaecologists, dentists | Zavod za zdravstveno zavarovanje Slovenije (ZZZS) | Priznanje avtorstva (CC BY 4.0); "Ni omejitev (navedba vira)"; free of charge                       | `Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Poimenski seznami zdravnikov, ki so lahko osebni zdravniki, CC BY 4.0` |
+| Register prostorskih enot (regions, municipalities, settlements, postal areas, streets)                | Geodetska uprava Republike Slovenije (GURS)       | CC BY 4.0; GURS's terms: its name, the kind of data, the date of its state                          | `Vir: Geodetska uprava Republike Slovenije, Register prostorskih enot, stanje {date}`                                           |
+| The personal doctors' locations (`LokacijeZdrDelavcevOC.xlsx`), since #372                             | Zavod za zdravstveno zavarovanje Slovenije (ZZZS) | No licence stated; re-use requested from ZZZS on 3 December 2026 ([below](#where-the-doctors-work)) | `Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Lokacije osebnih zdravnikov, stanje {date}`                            |
 
 Read into a row: the ZZZS doctor number, the doctor's name, each practice's provider name, street,
 postcode and post office, the ZZZS activity, and whether the doctor still takes new patients
 (`DA`/`NE`) with the list's date. Never read: the ZZZS regional unit, the employment share, the
 number of registered patients and the capitation figures, the trainee flag and the obligation to
-accept newborns. The lists have no e-mail, phone, private address or gender.
+accept newborns. The lists have no e-mail, phone, private address or gender. Read from the
+workbook of locations, by the doctor's number: each location's street, settlement, postcode, post
+office and phone ([data import](../data-import.md#zzzss-workbook-of-the-doctors-locations)).
 
 ## Not imported, and why
 
-| Candidate                                                                              | What it would add                                  | Why not now                                                                                                                                                                                    | Whom to ask, for what                                                                 |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| The Medical Chamber's register of doctors and dentists (Zdravniška zbornica Slovenije) | Every doctor and dentist, with their specialties   | Its legal notice (`zdravniskazbornica.si/pravno-obvestilo`) forbids republication without permission                                                                                           | The Chamber: permission to republish names, specialties and places of work            |
-| ZZZS's monthly detailed lists of active doctors (partner.zzzs.si)                      | Doctors of other activities                        | CC BY 4.0 too, but built around patient counts per doctor, which a page does not need                                                                                                          | Nobody for now                                                                        |
-| ZZZS's fourth workbook (additional practices for adults without a personal doctor)     | Practices taking adults without a doctor           | Names no doctor                                                                                                                                                                                | Nobody: a decision of the project                                                     |
-| Seznam izvajalcev lekarniške dejavnosti na primarni ravni (Ministry of Health)         | 355 pharmacies with names and addresses            | CC BY 4.0, XLSX, updated as needed (last on 1 June 2026); not in this opening: Slovenia's pages and URLs are doctors' (`/si/zdravnik/…`), a facility needs its own page handling               | The Ministry of Health: how often the list is updated (a follow-up, licence verified) |
-| ZZZS's workbook of the personal doctors' locations (`LokacijeZdrDelavcevOC.xlsx`)      | Where each doctor works, with the location's phone | No open licence: not on podatki.gov.si, and ZZZS's site terms reserve all rights (checked on 2 December 2026, [below](#where-the-doctors-work))                                                | ZZZS: confirm re-use with credit, or add it to the CC BY 4.0 dataset                  |
-| An open register of providers (NIJZ, RIZDDZ)                                           | Every provider and practice                        | Not on podatki.gov.si (searched on 27 November 2026); NIJZ's monthly extract on nijz.si has locations but no doctor and no phone, under contradictory terms ([below](#where-the-doctors-work)) | NIJZ: publication of the register of providers as open data                           |
-| Municipalities' own lists of practices                                                 | Local practices                                    | Uneven, local, of unclear terms; the ZZZS lists already cover the personal doctors                                                                                                             | Nobody                                                                                |
+| Candidate                                                                              | What it would add                                | Why not now                                                                                                                                                                                    | Whom to ask, for what                                                                 |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| The Medical Chamber's register of doctors and dentists (Zdravniška zbornica Slovenije) | Every doctor and dentist, with their specialties | Its legal notice (`zdravniskazbornica.si/pravno-obvestilo`) forbids republication without permission                                                                                           | The Chamber: permission to republish names, specialties and places of work            |
+| ZZZS's monthly detailed lists of active doctors (partner.zzzs.si)                      | Doctors of other activities                      | CC BY 4.0 too, but built around patient counts per doctor, which a page does not need                                                                                                          | Nobody for now                                                                        |
+| ZZZS's fourth workbook (additional practices for adults without a personal doctor)     | Practices taking adults without a doctor         | Names no doctor                                                                                                                                                                                | Nobody: a decision of the project                                                     |
+| Seznam izvajalcev lekarniške dejavnosti na primarni ravni (Ministry of Health)         | 355 pharmacies with names and addresses          | CC BY 4.0, XLSX, updated as needed (last on 1 June 2026); not in this opening: Slovenia's pages and URLs are doctors' (`/si/zdravnik/…`), a facility needs its own page handling               | The Ministry of Health: how often the list is updated (a follow-up, licence verified) |
+| An open register of providers (NIJZ, RIZDDZ)                                           | Every provider and practice                      | Not on podatki.gov.si (searched on 27 November 2026); NIJZ's monthly extract on nijz.si has locations but no doctor and no phone, under contradictory terms ([below](#where-the-doctors-work)) | NIJZ: publication of the register of providers as open data                           |
+| Municipalities' own lists of practices                                                 | Local practices                                  | Uneven, local, of unclear terms; the ZZZS lists already cover the personal doctors                                                                                                             | Nobody                                                                                |
 
 ## The download addresses
 
@@ -46,7 +48,8 @@ ETL's identifying user agent, once a week. ZZZS should still be asked for a stab
 for its acknowledgement of the weekly download.
 
 The lists give the provider's address (the seat named by `Ulica` and `Kraj`), which is not always
-where the doctor sees patients (the ambulanta). The pages print it as the provider's address.
+where the doctor sees patients (the ambulanta). Since #372 the pages print the location ZZZS's
+workbook of locations gives, and the seat only for a doctor the workbook does not know.
 
 ## Where the doctors work
 
@@ -94,8 +97,19 @@ mandatory condition of re-use. The Ministry of Public Administration's opinion 0
 public-sector body, must allow access and re-use, updates included, to every applicant on equal
 terms, and that applicants should file the re-use request with ZZZS
 (`https://www.gov.si/assets/ministrstva/MNZJU/MJU/STIPS/Transparentnost/Pravna-mnenja-MJU/Ponovna-uporaba/Ponovna_uporaba_centralna_baza_zdravil.pdf`).
-Whether to rely on that route without ZZZS's answer is the owner's decision: the import waits
-for it, and the request is point 5 of the letter below.
+Whether to rely on that route without ZZZS's answer is the owner's decision; the request is
+point 5 of the letter below, sent on 3 December 2026.
+
+**Decision (4 December 2026, #372).** The owner decided to import the workbook without waiting for
+ZZZS's answer, to take the most data: each doctor at the locations it gives, with the location's
+phone. The pages credit it as ZZZS's terms ask, by naming the source (`Vir: Zavod za zdravstveno
+zavarovanje Slovenije (ZZZS), Lokacije osebnih zdravnikov, stanje {date}`), without claiming a
+licence, and the data page says that no licence is stated and that its re-use was requested from
+ZZZS on 3 December 2026. Should ZZZS refuse, or attach a condition the pages cannot meet, the
+import stops reading it (the lists alone place every doctor at the seat again). Measured on the
+files of 3 December 2026: 2,354 of the lists' 3,124 rows matched, 650 pages at another address (387
+in another municipality), 60 at a second location, 1,885 with a phone; practices went from 793 to
+1,008, and the indexable listing pages from 280 to 327 ([data import](../data-import.md#zzzss-workbook-of-the-doctors-locations)).
 
 **NIJZ's register of providers.** NIJZ publishes a monthly extract of the register of providers
 (RIZDDZ), "Izvajalci po hierarhiji z odprtimi VZD", as XLSX

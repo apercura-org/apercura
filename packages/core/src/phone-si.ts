@@ -6,13 +6,18 @@
  * numbers have a one-digit area code (1 Ljubljana, 2 Maribor, 3 Celje, 4 Kranj, 5 Koper and
  * Nova Gorica, 7 Novo mesto) and seven digits, written `01 234 56 78`; mobile and other
  * non-geographic numbers a two-digit code (`30`, `31`, `40`, `41`, `51`, `59`, `64`–`71`) and six
- * digits, written `041 123 456`. Freephone and premium numbers (`080`, `090`) have four to six
+ * digits, written `041 123 456`. The numbers of the `08` range (`081`–`089`, fixed lines over
+ * the internet that many health centres use) have eight digits after the trunk, written as a
+ * geographic one (`08 200 30 22`). Freephone and premium numbers (`080`, `090`) have four to six
  * digits after their code (`080 1234`). Postcodes: four digits, the first 1 to 9
  * (`1000 Ljubljana`, `3211 Škofja vas`).
  */
 
 /** Mobile and other non-geographic codes and their six digits. */
 const NON_GEOGRAPHIC = /^(?:3[01]|4[01]|51|59|6[4-9]|7[01])\d{6}$/;
+
+/** A geographic number after the trunk (`1`–`5`, `7` and seven digits), or one of the `08` range. */
+const GEOGRAPHIC = /^(?:[1-57]\d|8[1-9])\d{6}$/;
 
 /**
  * Converts a Slovenian number as published (`01 30 77 300`, `+386 1 307 73 00`,
@@ -34,7 +39,7 @@ export function toE164Si(raw: string | null | undefined): string | null {
 	} else {
 		return null;
 	}
-	if (/^[1-57]\d{7}$/.test(digits) || NON_GEOGRAPHIC.test(digits)) return `+386${digits}`;
+	if (GEOGRAPHIC.test(digits) || NON_GEOGRAPHIC.test(digits)) return `+386${digits}`;
 	return /^(?:80|90)\d{4,6}$/.test(digits) ? `+386${digits}` : null;
 }
 
@@ -46,7 +51,7 @@ export function toE164Si(raw: string | null | undefined): string | null {
 export function formatPhoneSi(e164: string): string {
 	if (!e164.startsWith("+386")) return e164;
 	const national = e164.slice(4);
-	if (/^[1-57]\d{7}$/.test(national) && !NON_GEOGRAPHIC.test(national)) {
+	if (GEOGRAPHIC.test(national) && !NON_GEOGRAPHIC.test(national)) {
 		return `0${national.slice(0, 1)} ${national.slice(1, 4)} ${national.slice(4, 6)} ${national.slice(6)}`;
 	}
 	if (/^\d{8}$/.test(national)) {

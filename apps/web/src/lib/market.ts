@@ -626,6 +626,9 @@ export function polishSourcesOf(
 /** The Register of Spatial Units (GURS), whose regions, municipalities and settlements place Slovenia's doctors. */
 export const SI_PLACES_SOURCE_ID = "si-rpe";
 
+/** ZZZS's workbook of the doctors' locations (no licence stated), which places them where they work. */
+export const SI_LOCATIONS_SOURCE_ID = "si-zzzs-lok";
+
 /** A date (`YYYY-MM-DD`) as Slovenia writes it (`26. 11. 2026`), whatever the interface. */
 export function slovenianDate(date: string): string {
 	return new Intl.DateTimeFormat("sl-SI", {
@@ -651,8 +654,10 @@ export function slovenianAttribution(sourceId: string, date: string | null | und
 /**
  * The sources a Slovenian doctor's page is built from, with the attribution each requires: the
  * ZZZS list of each of its practices (`si-zzzs-sa`, `si-zzzs-gin`, `si-zzzs-zob`, one line for
- * the three, dated by the newest list of the page) and the GURS register that places it. `dates`
- * holds the date of each list's data (`directory.etl_runs.files`, by source id).
+ * the three, dated by the newest list of the page), ZZZS's workbook of the doctors' locations
+ * when the last import read it (`si-zzzs-lok`, dated by the workbook: it gives the practices'
+ * addresses and phones) and the GURS register that places it. `dates` holds the date of each
+ * file's data (`directory.etl_runs.files`, by source id).
  */
 export function slovenianSourcesOf(
 	activitySources: readonly (string | undefined)[],
@@ -671,8 +676,18 @@ export function slovenianSourcesOf(
 		.filter((registry) => lists.includes(registry.id))
 		.map((registry) => registry.name);
 	const places = slovenia.registries.find((registry) => registry.id === SI_PLACES_SOURCE_ID);
+	const locations = slovenia.registries.find((registry) => registry.id === SI_LOCATIONS_SOURCE_ID);
+	const located = dates[SI_LOCATIONS_SOURCE_ID];
 	return [
 		{ name: names.join("; "), attribution: slovenianAttribution(lists[0] ?? "", newest) },
+		...(locations && located
+			? [
+					{
+						name: locations.name,
+						attribution: slovenianAttribution(SI_LOCATIONS_SOURCE_ID, located),
+					},
+				]
+			: []),
 		...(places
 			? [
 					{
