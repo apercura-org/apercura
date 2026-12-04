@@ -62,9 +62,9 @@ jobs:
     name: "End-to-end and accessibility (${{ matrix.run == 'lighthouse' && 'Lighthouse CI' || format('shard {0}', matrix.run) }})"
     runs-on: ubuntu-latest
     # A shard takes 9 to 12 minutes (about 4 of them install, fixtures and build, 5 to 8
-    # Playwright), and up to 5 more when the npm registry or the apt mirror is slow; Lighthouse
-    # CI about 6 to 8 (#337).
-    timeout-minutes: 25
+    # Playwright); Lighthouse CI about 6 to 8 (#337). The headroom is for a slow runner or
+    # registry: a cancelled shard fails the required check below and skips main's deploy (#380).
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -213,9 +213,20 @@ jobs:
       # nearest places of care from (#366).
       - name: Import the synthetic postcodes
         run: bun run etl:postcodes --source-dir packages/etl/fixtures/postcodes
+      # Without apt: the runner image already has every library Chromium links to, and
+      # `--with-deps` only upgraded a few of them and added fonts the suite does not use (CJK,
+      # Thai, X), 35 MB that a slow Azure mirror served in 10 to 23 minutes, past the job's
+      # timeout (#380). The libraries are installed only if the image ever lacks one.
       - name: Install Chromium
         working-directory: apps/web
-        run: bunx playwright install --with-deps chromium
+        run: |
+          bunx playwright install chromium
+          missing=$(find ~/.cache/ms-playwright -maxdepth 3 -type f \( -name chrome -o -name chrome-headless-shell \) \
+            -exec ldd {} + | grep 'not found' || true)
+          if [ -n "$missing" ]; then
+            echo "::warning::Chromium lacks system libraries, installing them with apt: $missing"
+            bunx playwright install-deps chromium
+          fi
       # The app the tests (or Lighthouse CI) run against, built after the imports as before.
       - name: Build the web app
         run: bunx turbo run build --filter=@apercura/web
