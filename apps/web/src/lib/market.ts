@@ -214,6 +214,12 @@ export function lithuanianSourcesOf(): { name: string; attribution: string }[] {
 /** The REGCESS source of Spain's centres: its attribution takes the date of the data. */
 export const REGCESS_SOURCE_ID = "es-regcess";
 
+/**
+ * Catalonia's register of social services (RESES, #374), the source of its care homes' pages (and
+ * of their sites and activities, `es-cat-reses`): dated by its file.
+ */
+export const RESES_SOURCE_ID = "es-cat-reses";
+
 /** The IGN's units and population centres: their line names the year of their data itself. */
 const IGN_SOURCE_ID = "es-ign";
 
@@ -231,8 +237,12 @@ export const ES_POINT_SOURCE_IDS: readonly string[] = [
 	"es-navarra-farmacias",
 	"es-cat-farmacies",
 	"es-cat-dentals",
+	"es-cat-equipaments",
 	CARTOCIUDAD_SOURCE_ID,
 ];
+
+/** The Spanish sources dated by their own data: the point lists, CartoCiudad and RESES. */
+export const ES_DATED_SOURCE_IDS: readonly string[] = [...ES_POINT_SOURCE_IDS, RESES_SOURCE_ID];
 
 /**
  * The date of a Spanish source's data (`YYYY-MM-DD`): a point list's own (its catalogue's date,
@@ -278,17 +288,22 @@ export function spanishAttribution(sourceId: string, updatedAt: string | null): 
 /**
  * The sources a Spanish centre's page is built from, with the attribution each requires word for
  * word: REGCESS (Ministerio de Sanidad: its name, kind, care units and address), dated by
- * `updatedAt` (the last Spanish import, `YYYY-MM-DD`), the IGN (CC BY 4.0), whose communities,
- * provinces and municipalities place it, and the source of its point when it has one
- * (`pointSources`: a regional list or CartoCiudad), dated by `dates` (by source id).
+ * `updatedAt` (the last Spanish import, `YYYY-MM-DD`), or, for a Catalan care home (an activity of
+ * `es-cat-reses` in `activitySources`), Catalonia's register of social services, dated by `dates`;
+ * the IGN (CC BY 4.0), whose communities, provinces and municipalities place it; and the source of
+ * its point when it has one (`pointSources`: a regional list or CartoCiudad), dated by `dates` (by
+ * source id).
  */
 export function spanishSourcesOf(
 	updatedAt: string | null,
 	pointSources: readonly string[] = [],
 	dates: Readonly<Record<string, string>> = {},
+	activitySources: readonly string[] = [],
 ): { name: string; attribution: string }[] {
+	const careHome =
+		activitySources.length > 0 && activitySources.every((id) => id === RESES_SOURCE_ID);
 	const ids = new Set([
-		REGCESS_SOURCE_ID,
+		careHome ? RESES_SOURCE_ID : REGCESS_SOURCE_ID,
 		IGN_SOURCE_ID,
 		...pointSources.filter((id) => ES_POINT_SOURCE_IDS.includes(id)),
 	]);
@@ -998,7 +1013,14 @@ export function openDataSourcesOf(
 	if (country === "LT") return activities.length > 0 ? lithuanianSourcesOf() : [];
 	if (country === "ES") {
 		// `sources`: the sources of the page's points; `dates`: the date of each source's data.
-		return activities.length > 0 ? spanishSourcesOf(sourceDate, sources, dates) : [];
+		return activities.length > 0
+			? spanishSourcesOf(
+					sourceDate,
+					sources,
+					dates,
+					activities.flatMap((activity) => (activity.source ? [activity.source] : [])),
+				)
+			: [];
 	}
 	if (country === "IT") {
 		// `sourceDate` is the import's day, `dates` the date of each list's file; `sources` the

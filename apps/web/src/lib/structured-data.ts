@@ -708,6 +708,7 @@ const PRACTICE_TYPES: Readonly<Record<string, PracticeType>> = {
 	ES_HOSPITAL: "Hospital",
 	ES_DENTAL: "Dentist",
 	ES_PHARMACY: "Pharmacy",
+	ES_CARE_HOME: "MedicalOrganization",
 	IT_PHARMACY: "Pharmacy",
 	IT_PARAPHARMACY: "MedicalBusiness",
 	IT_HOSPITAL: "Hospital",

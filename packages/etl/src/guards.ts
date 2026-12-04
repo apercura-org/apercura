@@ -624,6 +624,9 @@ export const ES_LIMITS = {
 		"regcess-c1": { minLines: 50, minRows: 30 },
 		"regcess-c2": { minLines: 1_000, minRows: 100 },
 		"regcess-e": { minLines: 300, minRows: 30 },
+		// Catalonia's register of social services (#374): 6,883 services, 1,051 care homes for older
+		// people on 3 December 2026.
+		"es-cat-reses": { minLines: 1_000, minRows: 300 },
 	} as Readonly<Record<string, { minLines: number; minRows: number }>>,
 	/** Sites placed in their municipality (else only in their province). */
 	minPlacedRatio: 0.99,

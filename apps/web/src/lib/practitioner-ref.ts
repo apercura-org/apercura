@@ -20,6 +20,7 @@ import {
 	EE_ID_SCHEMES,
 	type EeIdScheme,
 	ES_ID_SCHEME,
+	ES_RESES_ID_SCHEME,
 	eeUrlKey,
 	FI_ID_SCHEMES,
 	type FiIdScheme,
@@ -723,7 +724,9 @@ export function practitionerRefOf(practitioner: { idScheme: string; nationalId: 
 	if (HR_ID_SCHEMES[practitioner.idScheme as HrIdScheme]) {
 		return hrUrlKey(practitioner.idScheme as HrIdScheme, practitioner.nationalId);
 	}
-	if (practitioner.idScheme === ES_ID_SCHEME) return `${ES_REF}${practitioner.nationalId}`;
+	if (practitioner.idScheme === ES_ID_SCHEME || practitioner.idScheme === ES_RESES_ID_SCHEME) {
+		return `${ES_REF}${practitioner.nationalId}`;
+	}
 	if (IT_ID_SCHEMES[practitioner.idScheme as ItIdScheme]) {
 		return `${IT_REF}${itUrlKey(practitioner.idScheme as ItIdScheme, practitioner.nationalId)}`;
 	}

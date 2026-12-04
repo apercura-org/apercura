@@ -1,7 +1,8 @@
 /**
  * Where a REGCESS centre's site is located, best source first:
- * 1. the point of a regional open list joined on the centre's code (`./points.ts`), at address
- *    precision, unless it is suspect (below);
+ * 1. the point of a regional open list joined on the centre's code (`./points.ts`; a Catalan care
+ *    home, which has none, on its municipality and name), at address precision, unless it is
+ *    suspect (below); the list's phone completes a centre whose register gives none;
  * 2. else its address's entrance found by CartoCiudad (`./cartociudad.ts`), at address precision
  *    (its own number) or street precision (the nearest number on the same side), always in the
  *    register's municipality;
@@ -33,7 +34,7 @@ import {
 	geocodable,
 } from "./cartociudad";
 import { esTownName } from "./names";
-import { ES_POINT_LISTS, type EsPoint, type EsPointListId } from "./points";
+import { ES_POINT_LISTS, type EsPoint, type EsPointListId, esNameKey } from "./points";
 import type { EsCentre } from "./types";
 
 /** The geocoder's id among the sites' `geo_source` and the Spanish registries. */
@@ -56,6 +57,8 @@ export type EsPlacement =
 			precision: "address" | "street";
 			/** A point list's id, or `es-cartociudad`. */
 			source: EsPointListId | typeof CARTOCIUDAD_SOURCE_ID;
+			/** The phone the list gives the centre, for one whose register gives none. */
+			phone?: string | null;
 	  }
 	/** Its municipality's point. */
 	| { kind: "municipality" }
@@ -65,13 +68,17 @@ export type EsPlacement =
 export type SuspectReason = "municipality" | "far" | "stack";
 
 export type EsLocateStats = {
-	/** Per list: rows read, centres it places, and its suspect points by reason. */
+	/**
+	 * Per list: rows read, centres it places, the phones it gives centres whose register has none,
+	 * and its suspect points by reason.
+	 */
 	lists: Record<
 		string,
 		{
 			points: number;
 			joined: number;
 			used: number;
+			phones: number;
 			suspect: Partial<Record<SuspectReason, number>>;
 		}
 	>;
@@ -113,6 +120,7 @@ function sameMunicipality(listName: string, registerName: string): boolean {
 function rowKey(row: EsCentre, list: EsPointListId): string | null {
 	const meta = ES_POINT_LISTS[list];
 	if (row.communityCode !== meta.community || !meta.extracts.includes(row.source)) return null;
+	if (meta.join === "name") return esNameKey(row.municipalityCode, row.name);
 	return meta.join === "ccn" ? row.nationalId : row.regionalCode;
 }
 
@@ -151,7 +159,9 @@ export async function regionalPoints(
 	) => Promise<ReadonlyMap<string, string | null>> = async () => new Map(),
 ): Promise<{ placements: Map<string, EsPlacement>; stats: EsLocateStats }> {
 	const stats: EsLocateStats = { lists: {}, suspectSamples: {} };
-	for (const list of read) stats.lists[list] = { points: 0, joined: 0, used: 0, suspect: {} };
+	for (const list of read) {
+		stats.lists[list] = { points: 0, joined: 0, used: 0, phones: 0, suspect: {} };
+	}
 	// A list's first point per code (a code listed twice keeps its first row).
 	const byList = new Map<EsPointListId, Map<string, EsPoint>>();
 	for (const point of points) {
@@ -195,12 +205,16 @@ export async function regionalPoints(
 	const place = (row: EsCentre, point: EsPoint) => {
 		const entry = stats.lists[point.list];
 		if (entry) entry.used++;
+		// The list's phone completes a centre whose register gives none (never replaces one).
+		const phone = row.phone ? null : (point.phone ?? null);
+		if (entry && phone) entry.phones++;
 		placements.set(row.nationalId, {
 			kind: "point",
 			longitude: point.longitude,
 			latitude: point.latitude,
 			precision: "address",
 			source: point.list,
+			...(phone ? { phone } : {}),
 		});
 	};
 	const far: { row: EsCentre; point: EsPoint }[] = [];

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { irishFacilityFacts } from "./irish-facility";
 import {
 	austrianSourcesOf,
+	ES_DATED_SOURCE_IDS,
 	ES_POINT_SOURCE_IDS,
 	gpCoverageNoteOf,
 	isMarketListingSlug,
@@ -388,6 +389,32 @@ describe("Spain's pages", () => {
 		expect(spanishAttribution("es-ign", "2026-12-07")).toBe(
 			"Obra derivada de Líneas Límite Municipales e IGR Poblaciones 2025 CC-BY 4.0 ign.es",
 		);
+	});
+
+	it("credit a Catalan care home with the register of social services, never REGCESS (#374)", () => {
+		const status = {
+			importedAt: "2026-12-07",
+			files: { "es-cat-reses": "2026-12-03", "es-cat-equipaments": "2026-12-02" },
+		};
+		const dates = Object.fromEntries(
+			ES_DATED_SOURCE_IDS.map((id) => [id, spanishSourceDate(id, status) ?? ""]),
+		);
+		const careHome = openDataSourcesOf(
+			"ES",
+			[{ source: "es-cat-reses", site: null }],
+			"2026-12-07",
+			{ sources: ["es-cat-equipaments"], dates },
+		);
+		expect(careHome.map((source) => source.attribution)).toEqual([
+			"Obra derivada de Líneas Límite Municipales e IGR Poblaciones 2025 CC-BY 4.0 ign.es",
+			"Generalitat de Catalunya. Departament de Drets Socials i Inclusió, actualizado 3 de diciembre de 2026",
+			"Generalitat de Catalunya. Departament de la Presidència. Direcció General de Serveis Digitals i Experiència Ciutadana, actualizado 2 de diciembre de 2026",
+		]);
+		// A REGCESS centre is still credited to the Ministry.
+		expect(
+			openDataSourcesOf("ES", [{ source: "es-regcess-e", site: null }], "2026-12-07")[0]
+				?.attribution,
+		).toBe("Fuente: Ministerio de Sanidad, REGCESS, actualizado 7 de diciembre de 2026");
 	});
 
 	it("write German addresses street, then postcode and town, and German numbers", () => {

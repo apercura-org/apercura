@@ -3,7 +3,9 @@ import { claimPolicyOf } from "../claims";
 import { formatPhoneEs, normalizeEsPostcode, toE164Es } from "../phone-es";
 import {
 	ES_ID_SCHEME,
+	ES_RESES_ID_SCHEME,
 	esCentreSlug,
+	isValidEsResesId,
 	isValidEsSourceId,
 	parseCzFacilitySegment,
 	parseEsCentreSegment,
@@ -60,6 +62,8 @@ describe("the Spanish adapter", () => {
 			"es-navarra-farmacias",
 			"es-cat-farmacies",
 			"es-cat-dentals",
+			"es-cat-reses",
+			"es-cat-equipaments",
 			"es-cartociudad",
 		]);
 		const [regcess, ign] = spain.registries;
@@ -68,11 +72,23 @@ describe("the Spanish adapter", () => {
 		expect(ign?.licence).toContain("CC BY 4.0");
 		expect(ign?.attribution).toMatch(/^Obra derivada de .+ CC-BY 4\.0 ign\.es$/);
 		const byId = (id: string) => spain.registries.find((source) => source.id === id);
-		// The Generalitat's licence: the source as it words it (the date is added where printed).
+		// The Generalitat's lists: the source as its licences page words it (the date is added where
+		// printed); their own licence is not stated, under review (#374), never claimed open.
 		expect(byId("es-cat-farmacies")?.attribution).toBe(
 			"Generalitat de Catalunya. Departament de Salut",
 		);
-		expect(byId("es-cat-dentals")?.licence).toBe("Llicència oberta d'ús d'informació – Catalunya");
+		expect(byId("es-cat-reses")?.attribution).toBe(
+			"Generalitat de Catalunya. Departament de Drets Socials i Inclusió",
+		);
+		expect(byId("es-cat-reses")?.provides).toEqual(["practitioners", "activities"]);
+		expect(byId("es-cat-equipaments")?.provides).toEqual(["places"]);
+		for (const id of ["es-cat-farmacies", "es-cat-dentals", "es-cat-reses", "es-cat-equipaments"]) {
+			expect(byId(id)?.licence).toMatch(/^Licencia no indicada .+: en revisión$/);
+			expect(byId(id)?.licence).not.toMatch(/Llicència oberta|CC BY/);
+			expect(byId(id)?.licenceUrl).toBe(
+				"https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
+			);
+		}
 		// CartoCiudad's terms: «CC BY 4.0 www.scne.es/productos.html#CartoCiudad», word for word.
 		expect(byId("es-cartociudad")?.attribution).toBe(
 			"CC BY 4.0 www.scne.es/productos.html#CartoCiudad",
@@ -113,6 +129,26 @@ describe("the Spanish adapter", () => {
 		// A Czech facility number never reads as a Spanish code, nor the reverse.
 		expect(parseCzFacilitySegment("clinica-1003000254")).toBeNull();
 		expect(parseEsCentreSegment("lekarna-54227")).toBeNull();
+	});
+
+	it("identifies a Catalan care home by its RESES number (#374)", () => {
+		const [, reses] = spain.practitionerIds;
+		expect(reses?.id).toBe(ES_RESES_ID_SCHEME);
+		expect(isValidEsResesId("S04784")).toBe(true);
+		for (const id of ["s04784", "S4784", "S047840", "04784", ""]) {
+			expect(isValidEsResesId(id)).toBe(false);
+		}
+		expect(esCentreSlug("Residència Sant Jordi", "S04784")).toBe("residencia-sant-jordi-s04784");
+		expect(esCentreSlug("", "S04784")).toBe("s04784");
+		expect(parseEsCentreSegment("residencia-sant-jordi-s04784")).toEqual({
+			idScheme: ES_RESES_ID_SCHEME,
+			nationalId: "S04784",
+			namePart: "residencia-sant-jordi",
+		});
+		expect(parseEsCentreSegment("s04784")?.nationalId).toBe("S04784");
+		expect(parseEsCentreSegment("residencia-S04784")).toBeNull();
+		// An Italian hospital's key (`s` and six digits) is no care home's.
+		expect(parseEsCentreSegment("ospedale-s010030")).toBeNull();
 	});
 
 	it("normalizes and prints Spanish phone numbers", () => {

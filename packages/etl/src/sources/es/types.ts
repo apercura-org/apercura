@@ -3,7 +3,9 @@
  * Register of health centres, services and establishments (REGCESS), ready for the merge
  * (`../../merge-es.ts`).
  */
+import { ES_ID_SCHEME, ES_RESES_ID_SCHEME } from "@apercura/core";
 import {
+	ES_CARE_HOME,
 	ES_DENTAL,
 	ES_HEALTH_CENTRE,
 	ES_HOSPITAL,
@@ -15,31 +17,45 @@ import {
 } from "@apercura/core/taxonomy";
 
 /**
- * The three monthly extracts read, as named in `stats.sources` and the guards: hospitals (C1),
- * centres without inpatient care (C2) and establishments (E, of which pharmacies). The services
- * within centres (C3) are not read.
+ * The lists of pages read, as named in `stats.sources` and the guards: REGCESS's three monthly
+ * extracts, hospitals (C1), centres without inpatient care (C2) and establishments (E, of which
+ * pharmacies); and Catalonia's register of social services (RESES, weekly, #374), of which the
+ * care homes for older people. The services within centres (C3) are not read.
  */
-export const ES_SOURCE_IDS = ["regcess-c1", "regcess-c2", "regcess-e"] as const;
+export const ES_SOURCE_IDS = ["regcess-c1", "regcess-c2", "regcess-e", "es-cat-reses"] as const;
 
 export type EsSourceId = (typeof ES_SOURCE_IDS)[number];
 
-/** Per extract: its `tipoListado`, file name, site source and the professions it holds. */
+/**
+ * Per list: its key in the URL variable (`ETL_ES_<listing>_URL`; REGCESS's `tipoListado`), its
+ * own URL when it is not a REGCESS extract, file name, site source, the scheme of its pages' keys
+ * and the professions it holds.
+ */
 export const ES_SOURCES: Readonly<
 	Record<
 		EsSourceId,
-		{ listing: string; file: string; siteSource: string; professions: readonly string[] }
+		{
+			listing: string;
+			url?: string;
+			file: string;
+			siteSource: string;
+			idScheme: string;
+			professions: readonly string[];
+		}
 	>
 > = {
 	"regcess-c1": {
 		listing: "C1",
 		file: "centros_C1.xlsx",
 		siteSource: "es-regcess-c1",
+		idScheme: ES_ID_SCHEME,
 		professions: [ES_HOSPITAL],
 	},
 	"regcess-c2": {
 		listing: "C2",
 		file: "centros_C2.xlsx",
 		siteSource: "es-regcess-c2",
+		idScheme: ES_ID_SCHEME,
 		professions: [
 			ES_HEALTH_CENTRE,
 			ES_LOCAL_CLINIC,
@@ -53,9 +69,28 @@ export const ES_SOURCES: Readonly<
 		listing: "E",
 		file: "centros_E.xlsx",
 		siteSource: "es-regcess-e",
+		idScheme: ES_ID_SCHEME,
 		professions: [ES_PHARMACY],
 	},
+	"es-cat-reses": {
+		listing: "CAT_RESES",
+		url: "https://analisi.transparenciacatalunya.cat/api/views/ivft-vegh/rows.csv?accessType=DOWNLOAD",
+		file: "cat-reses.csv",
+		siteSource: "es-cat-reses",
+		idScheme: ES_RESES_ID_SCHEME,
+		professions: [ES_CARE_HOME],
+	},
 };
+
+/** Whether a list is one of REGCESS's extracts (its rows are centres of the register). */
+export const isRegcess = (source: EsSourceId) => source.startsWith("regcess-");
+
+/**
+ * A published number is a centre's own when at most this many rows of its list carry it; a
+ * number on more rows is a chain's head office or a regional switchboard, not the centre's:
+ * not stored.
+ */
+export const MAX_PHONE_ROWS = 3;
 
 /** The `directory.practitioner_qualifications.source` of a centre's care units. */
 export const ES_UNIT_SOURCE = "oferta";
@@ -67,8 +102,13 @@ export type EsCentre = {
 	source: EsSourceId;
 	/** Row of the worksheet, from 1 (the header is row 1). */
 	lineNo: number;
-	/** REGCESS normalised centre code (`CCN`): the page's and the site's key. */
+	/**
+	 * The page's and the site's key: REGCESS's normalised centre code (`CCN`), or a Catalan care
+	 * home's RESES number (`S04784`).
+	 */
 	nationalId: string;
+	/** The scheme of `nationalId`: `ES-REGCESS`, or `ES-CAT-RESES` for a Catalan care home. */
+	idScheme: string;
 	professionCode: string;
 	/** The register's centre type code (`C251`). */
 	typeCode: string;

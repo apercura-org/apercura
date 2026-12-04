@@ -699,8 +699,10 @@ export function buildEsOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 		throw new Error(`--approve needs a run id, got ${approve}`);
 	}
 	const offline = flags.has("offline");
+	// `ETL_ES_C1_URL`…, `ETL_ES_CAT_RESES_URL`; else the list's own URL, or REGCESS's.
 	const urlOf = (source: EsSourceId) =>
 		env[`ETL_ES_${ES_SOURCES[source].listing}_URL`] ||
+		ES_SOURCES[source].url ||
 		`${DEFAULT_ES_URL_BASE}${ES_SOURCES[source].listing}`;
 	return {
 		databaseUrl: resolveDatabaseUrl(env),
@@ -714,6 +716,7 @@ export function buildEsOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 			"regcess-c1": urlOf("regcess-c1"),
 			"regcess-c2": urlOf("regcess-c2"),
 			"regcess-e": urlOf("regcess-e"),
+			"es-cat-reses": urlOf("es-cat-reses"),
 		},
 		placesBase: esPlacesBase(env),
 		pointLists: parseEsPointLists(flagString(flags, "point-lists") ?? env.ETL_ES_POINT_LISTS),

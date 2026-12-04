@@ -79,16 +79,23 @@ test("the privacy notice and the data page credit both sources word for word", a
 		/Fuente: Junta de Castilla y León, Registro de centros sanitarios de Castilla y León, CC BY 4\.0, actualizado \d/,
 		/Fuente: Gobierno de Navarra, SITNA, Farmacias, CC BY 4\.0, actualizado \d/,
 		/Generalitat de Catalunya\. Departament de Salut, actualizado \d/,
+		// Catalonia's care homes and the directory that locates them (#374).
+		/Generalitat de Catalunya\. Departament de Drets Socials i Inclusió, actualizado \d/,
+		/Direcció General de Serveis Digitals i Experiència Ciutadana, actualizado \d/,
 		/CC BY 4\.0 www\.scne\.es\/productos\.html#CartoCiudad, consultado \d/,
 	]) {
 		await expect(page.getByText(credit).first()).toBeVisible();
 	}
+	// The Generalitat's datasets state no licence of their own: said so, never an open licence.
+	await expect(page.getByText("Licencia no indicada: en revisión").first()).toBeVisible();
+	await expect(page.getByText(/Llicència oberta d’ús d’informació/)).toHaveCount(0);
 	await expect(
-		page.getByRole("link", { name: /licencia abierta de la Generalitat de Catalunya/ }).first(),
+		page.getByRole("link", { name: /condiciones de uso de la Generalitat de Catalunya/ }).first(),
 	).toHaveAttribute(
 		"href",
-		"https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies/",
+		"https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/",
 	);
+	await expect(page.getByText("Residencias de mayores, en Cataluña (RESES)")).toBeVisible();
 	await expect(page.locator("#remove form")).toBeVisible();
 });
 

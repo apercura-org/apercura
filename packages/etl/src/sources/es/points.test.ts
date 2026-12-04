@@ -308,6 +308,7 @@ describe("where a centre is located", async () => {
 			points: 3,
 			joined: 2,
 			used: 1,
+			phones: 0,
 			suspect: { municipality: 1 },
 		});
 		expect(stats.lists["es-cat-dentals"]).toMatchObject({

@@ -17,6 +17,9 @@ const CARDIOLOGY = "/es/centro/consulta-de-cardiologia-ejemplo-1328900005";
 const PSYCHOLOGY = "/es/centro/consulta-de-psicologia-sanitaria-ejemplo-1328900006";
 const LOCAL_CLINIC = "/es/centro/consultorio-local-ejemplo-norte-1328900007";
 const MADRID_DENTISTS = "/es/dentistas/madrid/madrid";
+/** A Catalan care home of the register of social services (RESES, #374). */
+const CARE_HOME = "/es/centro/residencia-exemple-s99001";
+const BARCELONA_CARE_HOMES = "/es/residencias/barcelona/barcelona";
 
 test.use({ locale: "es-ES" });
 
@@ -35,6 +38,8 @@ const PAGES = [
 	CARDIOLOGY,
 	PSYCHOLOGY,
 	LOCAL_CLINIC,
+	CARE_HOME,
+	BARCELONA_CARE_HOMES,
 	"/es/directorio",
 	"/es/directorio/madrid",
 	"/es/directorio/madrid/madrid",
@@ -109,6 +114,61 @@ test("a dental clinic's page: the centre at its point, Spanish formats, no booki
 		(item) => item["@type"] === "ProfilePage" || item["@type"] === "WebPage",
 	);
 	expect(pageNode?.inLanguage).toBe("es-ES");
+});
+
+test("a Catalan care home: its register's credit, the directory's point and phone (#374)", async ({
+	page,
+}) => {
+	await page.goto(CARE_HOME);
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Residència Exemple/);
+	await expect(page.getByText("Residencia de mayores", { exact: true }).first()).toBeVisible();
+	await expect(
+		page.getByText("Carrer Ficticia, 12, baixos", { exact: true }).first(),
+	).toBeVisible();
+	await expect(page.getByRole("link", { name: /932 990 001/ }).first()).toHaveAttribute(
+		"href",
+		"tel:+34932990001",
+	);
+	// Credited to Catalonia's register and directory, with their dates; never to REGCESS.
+	await expect(
+		page
+			.getByText(
+				/Generalitat de Catalunya\. Departament de Drets Socials i Inclusió, actualizado \d{1,2} de [a-z]+ de \d{4}/,
+			)
+			.first(),
+	).toBeVisible();
+	await expect(
+		page
+			.getByText(/Direcció General de Serveis Digitals i Experiència Ciutadana, actualizado \d/)
+			.first(),
+	).toBeVisible();
+	await expect(page.getByText(IGN, { exact: false }).first()).toBeVisible();
+	await expect(page.getByText(/Ministerio de Sanidad, REGCESS/)).toHaveCount(0);
+	const home = (await graphOf(page)).find((item) => item["@type"] === "MedicalOrganization");
+	expect(home.name).toBe("Residència Exemple");
+	expect(home.identifier).toMatchObject({ propertyID: "ES-CAT-RESES", value: "S99001" });
+	// An organisation, not a place: no `geo` (its point, the directory's, is on the map).
+	expect(home.geo).toBeUndefined();
+	await page.goto(BARCELONA_CARE_HOMES);
+	await expect(page.getByRole("link", { name: /Residència Exemple/ }).first()).toBeVisible();
+	// A key in capitals, or a wrong name part, leads to the canonical page.
+	for (const path of ["/es/centro/residencia-S99001", "/es/centro/residencia-antigua-s99001"]) {
+		expect((await page.goto(path))?.url()).toMatch(/\/es\/centro\/residencia-exemple-s99001$/);
+	}
+	expect((await page.goto("/es/centro/residencia-s9999"))?.status()).toBe(404);
+});
+
+test("Catalonia's list gives a pharmacy the register gives no number its phone (#374)", async ({
+	page,
+}) => {
+	await page.goto("/es/centro/farmacia-exemple-gracia-0908900014");
+	await expect(page.getByRole("link", { name: /932 990 014/ }).first()).toHaveAttribute(
+		"href",
+		"tel:+34932990014",
+	);
+	await expect(
+		page.getByText(/Generalitat de Catalunya\. Departament de Salut, actualizado \d/).first(),
+	).toBeVisible();
 });
 
 test("a practice names its specialty, its care units and its ownership", async ({ page }) => {

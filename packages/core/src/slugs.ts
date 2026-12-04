@@ -366,29 +366,48 @@ export function isValidEsSourceId(value: string): boolean {
 }
 
 /**
+ * Catalonia's care homes for older people (#374) are not REGCESS centres: they are keyed by the
+ * number the Generalitat's register of social entities, services and establishments (RESES)
+ * gives the service, an `S` and five digits (`S04784`). The owner's tax number is never used.
+ */
+export const ES_RESES_ID_SCHEME = "ES-CAT-RESES";
+
+/** True for a RESES service number: `S` and five digits (`S04784`). */
+export function isValidEsResesId(value: string): boolean {
+	return /^S\d{5}$/.test(value);
+}
+
+/**
  * Canonical path segment of a Spanish centre page: `{centre-name}-{ccn}`
- * (`clinica-dental-sonrisa-1003000254`, `farmacia-ana-maria-1106002194`), diacritics dropped.
+ * (`clinica-dental-sonrisa-1003000254`, `farmacia-ana-maria-1106002194`), diacritics dropped; a
+ * Catalan care home's ends with its RESES number in lower case
+ * (`residencia-sant-jordi-s04784`).
  */
 export function esCentreSlug(name: string, nationalId: string): string {
+	const key = nationalId.toLowerCase();
 	const base = slugify(name).slice(0, 80).replace(/-+$/, "");
-	return base ? `${base}-${nationalId}` : nationalId;
+	return base ? `${base}-${key}` : key;
 }
 
 export type EsCentreSegment = {
-	idScheme: typeof ES_ID_SCHEME;
+	idScheme: typeof ES_ID_SCHEME | typeof ES_RESES_ID_SCHEME;
 	nationalId: string;
 	/** Name part before the code, possibly empty. */
 	namePart: string;
 };
 
 /**
- * Parses the last segment of a Spanish centre URL (`{centre-name}-{ccn}`). Returns null unless
- * it ends with a valid REGCESS centre code, so invalid URLs never reach the database.
+ * Parses the last segment of a Spanish centre URL (`{centre-name}-{ccn}`, or `{name}-s{number}`
+ * for a Catalan care home). Returns null unless it ends with a valid REGCESS centre code or RESES
+ * number, so invalid URLs never reach the database.
  */
 export function parseEsCentreSegment(segment: string): EsCentreSegment | null {
-	const match = /^(?:([a-z0-9]+(?:-[a-z0-9]+)*)-)?((?:0[1-9]|1\d)\d{8})$/.exec(segment);
+	const match = /^(?:([a-z0-9]+(?:-[a-z0-9]+)*)-)?((?:0[1-9]|1\d)\d{8}|s\d{5})$/.exec(segment);
 	if (!match) return null;
-	return { idScheme: ES_ID_SCHEME, nationalId: match[2] ?? "", namePart: match[1] ?? "" };
+	const key = match[2] ?? "";
+	return key.startsWith("s")
+		? { idScheme: ES_RESES_ID_SCHEME, nationalId: key.toUpperCase(), namePart: match[1] ?? "" }
+		: { idScheme: ES_ID_SCHEME, nationalId: key, namePart: match[1] ?? "" };
 }
 
 /**

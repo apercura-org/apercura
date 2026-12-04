@@ -2136,6 +2136,7 @@
 			"policlinicas": "Polyclinique",
 			"dentistas": "Cabinet dentaire",
 			"farmacias": "Pharmacie",
+			"residencias": "Maison de retraite",
 			"psiquiatras": "Cabinet de psychiatrie",
 			"oftalmologos": "Cabinet d'ophtalmologie",
 			"pediatras": "Cabinet de pédiatrie",
@@ -2185,6 +2186,7 @@
 			"policlinica": "Polyclinique",
 			"clinica-dental": "Cabinet dentaire",
 			"farmacia": "Pharmacie",
+			"residencia": "Maison de retraite",
 			"krankenhaeuser": "Hôpital",
 			"psychiatrische-kliniken": "Hôpital psychiatrique",
 			"kinderkliniken": "Hôpital pour enfants",
@@ -2616,6 +2618,7 @@
 			"policlinicas": "Polycliniques",
 			"dentistas": "Dentistes",
 			"farmacias": "Pharmacies",
+			"residencias": "Maisons de retraite",
 			"psiquiatras": "Psychiatres",
 			"oftalmologos": "Ophtalmologues",
 			"pediatras": "Pédiatres",
@@ -6808,9 +6811,9 @@
 			"directory": {
 				"heading": "Directory: data about health centres",
 				"body": [
-					"Data: the name of the centre as it is registered, its kind (health centre, dental clinic, pharmacy…), its care units (“oferta asistencial”), whether it is public or private, its address and municipality, and its telephone number when it is that centre’s own, as the General Register of health centres, services and establishments (REGCESS) of the Ministry of Health publishes them. A centre that claims its page can add a presentation, languages, a photo and opening hours.",
-					"Never stored, although the register publishes them: the centre’s e-mail address and fax and the dates of its authorisations; its regional code is read only to find its point in its community’s list. A telephone number that the register gives for more than three centres is a head office’s and is not shown. The register publishes no coordinates: a centre is placed at the point its community’s list gives it, else at the entrance of its address found by CartoCiudad, else at its municipality’s main population centre.",
-					"Identifier: the normalised centre code the register gives each centre (CCN), at the end of the page’s address.",
+					"Data: the name of the centre as it is registered, its kind (health centre, dental clinic, pharmacy…), its care units (“oferta asistencial”), whether it is public or private, its address and municipality, and its telephone number when it is that centre’s own, as the General Register of health centres, services and establishments (REGCESS) of the Ministry of Health publishes them. A centre that claims its page can add a presentation, languages, a photo and opening hours. Catalonia’s care homes for older people come from the Generalitat’s register of social entities, services and establishments (RESES): their name, kind, address and municipality, telephone number, and whether a public body or a private one runs them; never their holder’s name or tax number, their capacity or the date of their registration.",
+					"Never stored, although the register publishes them: the centre’s e-mail address and fax and the dates of its authorisations; its regional code is read only to find its point in its community’s list. A telephone number that the register gives for more than three centres is a head office’s and is not shown. The register publishes no coordinates: a centre is placed at the point its community’s list gives it, else at the entrance of its address found by CartoCiudad, else at its municipality’s main population centre. A telephone number the register does not give may come from the list of its community that gives the centre its point (Catalonia).",
+					"Identifier: the normalised centre code the register gives each centre (CCN), at the end of the page’s address. A care home in Catalonia: the number the register of social services gives it (S99001).",
 					"Purpose: letting the public find a health centre, where it is and how to reach it. Legal basis: legitimate interests (GDPR article 6(1)(f)), assessed below.",
 					"Retention: as long as the centre appears in the register. A page disappears after two updates in which the centre is no longer in the register; a page removed after an objection is never published again.",
 					"Information: the data does not come from the centres themselves (GDPR article 14). Writing to each of them would involve a disproportionate effort (article 14(5)(b)); this notice, the data page and a notice on every page make the information public."
@@ -6827,7 +6830,7 @@
 			"sources": {
 				"heading": "Sources",
 				"body": [
-					"Every page is built from REGCESS, the register the Ministry of Health keeps under Real Decreto 1277/2003 on the authorisation of health centres and publishes every month; its legal notice allows reuse, commercial or not, citing the source and the date of the last update and without distorting the data (Ley 37/2007). Places come from the IGN (CC BY 4.0); the centres’ map points from the lists of the Comunidad de Madrid, Castilla y León and Navarra (CC BY 4.0) and of the Generalitat de Catalunya (its open licence), and from CartoCiudad (IGN, CC BY 4.0). Each source is reused with its attribution:"
+					"Every page is built from REGCESS, the register the Ministry of Health keeps under Real Decreto 1277/2003 on the authorisation of health centres and publishes every month; its legal notice allows reuse, commercial or not, citing the source and the date of the last update and without distorting the data (Ley 37/2007). Catalonia’s care homes come from the Generalitat’s register of social services (RESES). Places come from the IGN (CC BY 4.0); the centres’ map points from the lists of the Comunidad de Madrid, Castilla y León and Navarra (CC BY 4.0) and of the Generalitat de Catalunya (licence not stated, under review), and from CartoCiudad (IGN, CC BY 4.0). Each source is reused with its attribution:"
 				]
 			},
 			"balancing": {
@@ -7032,7 +7035,7 @@
 	},
 	"DataEs": {
 		"metaTitle": "Data and sources (Spain) · Apercura",
-		"metaDescription": "Where the Spanish pages of Apercura come from: the Ministry of Health’s register of health centres (REGCESS), the IGN, and the regional lists and CartoCiudad that locate the centres; update dates, and how to correct or remove a page.",
+		"metaDescription": "Where the Spanish pages of Apercura come from: the Ministry of Health’s register of health centres (REGCESS), the IGN, the regional lists and CartoCiudad that locate the centres, and Catalonia’s register of social services for its care homes; update dates, and how to correct or remove a page.",
 		"title": "Data and sources",
 		"lead": "Every Spanish page is built from public data. Here is where it comes from, under which conditions and attribution, when it was updated, and how to correct or remove a page.",
 		"status": {
@@ -7045,7 +7048,7 @@
 		},
 		"sources": {
 			"heading": "Sources",
-			"body": "The register is reused under the Ministry of Health’s legal notice, which allows reuse, commercial or not, provided the source and the date of the last update are cited and the data is not distorted (Ley 37/2007); the data of the IGN and CartoCiudad and the lists of the Comunidad de Madrid, Castilla y León and Navarra under the Creative Commons Attribution 4.0 International licence (CC BY 4.0); the lists of the Generalitat de Catalunya under its open licence for the use of information, which asks for the source and the date of the last update and does not allow sub-licensing: their points are shown on these pages, and never passed on under another licence. Each attribution below is printed word for word, with the date of its data.",
+			"body": "The register is reused under the Ministry of Health’s legal notice, which allows reuse, commercial or not, provided the source and the date of the last update are cited and the data is not distorted (Ley 37/2007); the data of the IGN and CartoCiudad and the lists of the Comunidad de Madrid, Castilla y León and Navarra under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). The lists of the Generalitat de Catalunya state no licence of their own: each says “See Terms of Use” and links to the Generalitat’s page on licences, whose open licence for the use of information asks for the source and the date of the last update and does not allow sub-licensing. Their licence is under review; meanwhile they are credited as that page asks, their data is shown on these pages only, and never passed on under another licence. Each attribution below is printed word for word, with the date of its data.",
 			"caption": "Data sources of the Spanish directory",
 			"columns": {
 				"source": "Source",
@@ -7079,12 +7082,20 @@
 					"frequency": "When the list changes, by the Gobierno de Navarra"
 				},
 				"es-cat-farmacies": {
-					"use": "Map points of the pharmacies of Catalonia, found by their regional code",
+					"use": "Map points of the pharmacies of Catalonia, found by their regional code, and the telephone number of those the register gives none",
 					"frequency": "Every week, by the Departament de Salut"
 				},
 				"es-cat-dentals": {
-					"use": "Map points of the dental clinics of Catalonia, found by their regional code",
+					"use": "Map points of the dental clinics of Catalonia, found by their regional code, and the telephone number of those the register gives none",
 					"frequency": "Every week, by the Departament de Salut"
+				},
+				"es-cat-reses": {
+					"use": "Care homes for older people in Catalonia (assisted residences and residential homes): names, addresses, municipalities, telephone numbers, public or private",
+					"frequency": "Every week, by the Departament de Drets Socials i Inclusió"
+				},
+				"es-cat-equipaments": {
+					"use": "Map points of the care homes of Catalonia, found by their municipality and name, and the telephone number of those the register gives none",
+					"frequency": "Every week, by the Generalitat de Catalunya"
 				},
 				"es-cartociudad": {
 					"use": "Map points of the other centres: the entrance of their address, in the municipality the register states",
@@ -7103,21 +7114,22 @@
 			},
 			"reuse": "Reuse authorised (Ley 37/2007)",
 			"ccBy": "CC BY 4.0",
-			"catalanLicence": "Llicència oberta d’ús d’informació – Catalunya",
+			"catalanLicence": "Licence not stated: under review",
 			"odbl": "ODbL",
 			"conditionsHeading": "Conditions of the Ministry of Health",
 			"conditions": "The register is shown as published: names title-cased, the centre’s own data only, never changed in meaning. Every Spanish page cites the source and the date of its last update, and the source of its map point.",
 			"legalNotice": "The Ministry of Health’s legal notice",
 			"ignLicence": "The IGN’s licence (Orden FOM/2807/2015)",
-			"catalanTerms": "The Generalitat de Catalunya’s open licence",
+			"catalanTerms": "The Generalitat de Catalunya’s conditions of use",
 			"cartociudadTerms": "CartoCiudad’s terms of use"
 		},
 		"coverage": {
 			"heading": "Centres covered",
 			"body": [
 				"Pages are generated for the kinds of health centre patients visit, from the register’s type of centre. A doctor’s practice or another health professional’s practice is listed under its main care unit; its other units are shown on its page.",
+				"Care homes for older people are not in the register, which holds health centres. In Catalonia they come from the Generalitat’s register of social entities, services and establishments (RESES): its assisted residences and residential homes for older people. Elsewhere in Spain they are not listed yet. The register’s other social services are left out, among them the homes of people at risk of exclusion or in a crisis, whose addresses are never published.",
 				"Left out: other inpatient centres, mobile units, diagnostic, dialysis, assisted reproduction, day surgery and transfusion centres, tissue banks, mental health centres, medical examination centres, other specialised centres and providers, services inside a centre, and the establishments other than pharmacies (first-aid kits, opticians, orthopaedic and hearing-aid shops).",
-				"The register publishes no coordinates. A centre is shown at its address when a source gives its point: the list of its autonomous community (Madrid, Castilla y León, Navarra, Catalonia), found by the code the register gives the centre, else the entrance of its address in CartoCiudad, the IGN’s geocoder, in the municipality the register states. A point that would put a centre in another municipality, or that many centres share, is set aside: the page stays in its municipality. Otherwise the centre is placed at its municipality’s main population centre (IGN), and its map position and its distance are those of the municipality."
+				"The register publishes no coordinates. A centre is shown at its address when a source gives its point: the list of its autonomous community (Madrid, Castilla y León, Navarra, Catalonia), found by the code the register gives the centre, else the entrance of its address in CartoCiudad, the IGN’s geocoder, in the municipality the register states. A point that would put a centre in another municipality, or that many centres share, is set aside: the page stays in its municipality. Otherwise the centre is placed at its municipality’s main population centre (IGN), and its map position and its distance are those of the municipality. A care home in Catalonia is found in the Generalitat’s directory of facilities by its municipality and name."
 			],
 			"kinds": {
 				"ES_HOSPITAL": "Hospitals (C11 to C14)",
@@ -7127,7 +7139,8 @@
 				"ES_OTHER_PRACTICE": "Practices of the other health professions, by main care unit (C22)",
 				"ES_POLYCLINIC": "Polyclinics (C24)",
 				"ES_DENTAL": "Dental clinics (C251)",
-				"ES_PHARMACY": "Pharmacies (E1)"
+				"ES_PHARMACY": "Pharmacies (E1)",
+				"ES_CARE_HOME": "Care homes for older people, in Catalonia (RESES)"
 			},
 			"kindsLabel": "Imported (register type)"
 		},
@@ -7138,6 +7151,7 @@
 			],
 			"list": [
 				"/es/centro/clinica-dental-ejemplo-centro-1328900001: the centre code 1328900001.",
+				"/es/centro/residencia-exemple-s99001: a care home in Catalonia, by the number S99001 the register of social services gives it.",
 				"The regional code of the centre is read only to find its point in its community’s list, and is not shown; the owner’s tax number is not used."
 			]
 		},
@@ -7149,6 +7163,7 @@
 			],
 			"list": [
 				"Name, address, kind of centre, care units: the centre’s owner notifies the health authority of its autonomous community (consejería de sanidad), which authorised the centre and records the change in the register.",
+				"Care homes in Catalonia: their owner notifies the Departament de Drets Socials i Inclusió, which keeps the register of social services.",
 				"Telephone number: the same way, with the health authority of the autonomous community."
 			],
 			"formTitle": "Report an error",

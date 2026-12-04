@@ -13,7 +13,7 @@
  * (`Código Autonómico del Centro`) is read only to join the regional lists' points
  * (`./points.ts`).
  */
-import { isValidEsSourceId, normalizeEsPostcode, toE164Es } from "@apercura/core";
+import { ES_ID_SCHEME, isValidEsSourceId, normalizeEsPostcode, toE164Es } from "@apercura/core";
 import { ES_PROVINCE_COMMUNITIES } from "@apercura/core/country";
 import {
 	ES_PHARMACY,
@@ -26,7 +26,14 @@ import { xlsxRows } from "../../lib/xlsx";
 import { esHouseNumber } from "./cartociudad";
 import { esNumberedPharmacyName, esStreet, titleCaseEs, withTownSpelling } from "./names";
 import { esRegionalKey } from "./points";
-import { type EsSourceId, emptyResult, type ParseResult, quarantine, skip } from "./types";
+import {
+	type EsSourceId,
+	emptyResult,
+	MAX_PHONE_ROWS,
+	type ParseResult,
+	quarantine,
+	skip,
+} from "./types";
 
 /** The columns every extract has, by header (whitespace collapsed), checked by name. */
 export const REGCESS_COLUMNS = [
@@ -51,12 +58,7 @@ export const REGCESS_UNITS_COLUMN = "Oferta Asistencial";
 /** The regional code column: read when present, the join key of the regional lists' points. */
 export const REGCESS_REGIONAL_COLUMN = "Código Autonómico del Centro";
 
-/**
- * A published number is a centre's own when at most this many rows of the extract carry it; a
- * number on more rows is a chain's head office or a regional switchboard, not the centre's:
- * not stored.
- */
-export const MAX_PHONE_ROWS = 3;
+export { MAX_PHONE_ROWS } from "./types";
 
 /** A header as the workbook writes it (`Código\nPostal`) in one line (`Código Postal`). */
 export const headerName = (value: string) => value.replace(/\s+/g, " ").trim();
@@ -187,6 +189,7 @@ export async function parseRegcess(source: EsSourceId, data: Buffer): Promise<Pa
 			source,
 			lineNo,
 			nationalId: id,
+			idScheme: ES_ID_SCHEME,
 			professionCode,
 			typeCode: esCentreTypeCode(type) ?? "",
 			name,
