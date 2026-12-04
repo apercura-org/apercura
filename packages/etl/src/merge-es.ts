@@ -10,9 +10,10 @@
  * of its address (a map pin), else the municipality's point at city precision (no pin), as the
  * register publishes no coordinates. The rows are grouped here, in memory (about 115,000
  * centres), then upserted set-based, guarded by row hashes, so a second run over the same files
- * changes nothing.
+ * changes nothing. Catalonia's care homes for older people (RESES, #374) are merged the same way,
+ * under their own scheme (`ES-CAT-RESES`, keyed by their RESES number).
  */
-import { ES_ID_SCHEME, esCentreSlug } from "@apercura/core";
+import { ES_ID_SCHEME, ES_RESES_ID_SCHEME, esCentreSlug } from "@apercura/core";
 import { esListingSlugFor } from "@apercura/core/taxonomy";
 import type { TransactionSql } from "./lib/db";
 import { analyzeTables, REMOVAL_TABLES } from "./merge";
@@ -26,6 +27,7 @@ import {
 } from "./sources/es/types";
 
 export type EsPerson = {
+	id_scheme: string;
 	national_id: string;
 	name: string;
 	profession_code: string;
@@ -56,12 +58,19 @@ export type EsSite = {
 export type EsActivity = {
 	source: string;
 	source_key: string;
+	id_scheme: string;
 	national_id: string;
 	site_key: string;
 	skill_code: string | null;
 };
 
-export type EsQualification = { national_id: string; source: string; code: string; label: string };
+export type EsQualification = {
+	id_scheme: string;
+	national_id: string;
+	source: string;
+	code: string;
+	label: string;
+};
 
 export type EsBatch = {
 	people: EsPerson[];
@@ -89,7 +98,9 @@ export function buildEsBatch(
 			// A code is unique across the extracts; were one repeated, the first extract keeps it.
 			if (seen.has(row.nationalId)) continue;
 			seen.add(row.nationalId);
+			const placement = placements.get(row.nationalId);
 			people.push({
+				id_scheme: row.idScheme,
 				national_id: row.nationalId,
 				name: row.name,
 				profession_code: row.professionCode,
@@ -105,18 +116,21 @@ export function buildEsBatch(
 				city: row.city,
 				municipality_code: row.municipalityCode,
 				province_code: row.provinceCode,
-				phone: row.phone,
-				...siteLocation(placements.get(row.nationalId)),
+				// A list that places the centre completes the phone its register does not give.
+				phone: row.phone ?? (placement?.kind === "point" ? (placement.phone ?? null) : null),
+				...siteLocation(placement),
 			});
 			activities.push({
 				source,
 				source_key: `${row.nationalId}@${row.nationalId}`,
+				id_scheme: row.idScheme,
 				national_id: row.nationalId,
 				site_key: row.nationalId,
 				skill_code: row.specialtyCode,
 			});
 			for (const unit of row.units) {
 				qualifications.push({
+					id_scheme: row.idScheme,
 					national_id: row.nationalId,
 					source: ES_UNIT_SOURCE,
 					code: unit.code,
@@ -125,6 +139,7 @@ export function buildEsBatch(
 			}
 			if (row.dependency) {
 				qualifications.push({
+					id_scheme: row.idScheme,
 					national_id: row.nationalId,
 					source: ES_DEPENDENCY_SOURCE,
 					code: row.dependency.code,
@@ -174,14 +189,15 @@ async function insertJson(
 	}
 }
 
-const PEOPLE_COLUMNS = `national_id text, name text, profession_code text,
+const PEOPLE_COLUMNS = `id_scheme text, national_id text, name text, profession_code text,
 	primary_specialty_code text, listing_slug text, slug text`;
 const SITE_COLUMNS = `source text, source_key text, address_line text, postcode text, city text,
 	municipality_code text, province_code text, phone text, longitude double precision,
 	latitude double precision, geo_precision text, geo_source text, keep_location boolean`;
 const ACTIVITY_COLUMNS =
-	"source text, source_key text, national_id text, site_key text, skill_code text";
-const QUALIFICATION_COLUMNS = "national_id text, source text, code text, label text";
+	"source text, source_key text, id_scheme text, national_id text, site_key text, skill_code text";
+const QUALIFICATION_COLUMNS =
+	"id_scheme text, national_id text, source text, code text, label text";
 
 /**
  * Stages the batch in temporary tables, drops suppressed centres (GDPR objections always win)
@@ -208,7 +224,7 @@ export async function stageEs(tx: TransactionSql, batch: EsBatch) {
 	);
 	await insertJson(tx, "es_activities", ACTIVITY_COLUMNS, batch.activities);
 	await insertJson(tx, "es_quals", QUALIFICATION_COLUMNS, batch.qualifications);
-	await tx`ALTER TABLE es_people ADD PRIMARY KEY (national_id)`;
+	await tx`ALTER TABLE es_people ADD PRIMARY KEY (id_scheme, national_id)`;
 	await tx`ALTER TABLE es_sites ADD PRIMARY KEY (source, source_key)`;
 	await tx`ALTER TABLE es_activities ADD PRIMARY KEY (source, source_key)`;
 	await tx`ANALYZE es_people, es_sites, es_activities, es_quals`;
@@ -216,15 +232,19 @@ export async function stageEs(tx: TransactionSql, batch: EsBatch) {
 	const suppressed = await tx`
 		DELETE FROM es_people r
 		USING directory.suppressions s
-		WHERE s.country = 'ES' AND s.id_scheme = ${ES_ID_SCHEME} AND s.national_id = r.national_id
+		WHERE s.country = 'ES' AND s.id_scheme = r.id_scheme AND s.national_id = r.national_id
 	`;
 	await tx`
 		DELETE FROM es_activities a
-		WHERE NOT EXISTS (SELECT 1 FROM es_people p WHERE p.national_id = a.national_id)
+		WHERE NOT EXISTS (
+			SELECT 1 FROM es_people p WHERE p.id_scheme = a.id_scheme AND p.national_id = a.national_id
+		)
 	`;
 	await tx`
 		DELETE FROM es_quals q
-		WHERE NOT EXISTS (SELECT 1 FROM es_people p WHERE p.national_id = q.national_id)
+		WHERE NOT EXISTS (
+			SELECT 1 FROM es_people p WHERE p.id_scheme = q.id_scheme AND p.national_id = q.national_id
+		)
 	`;
 	await tx`
 		DELETE FROM es_sites s
@@ -292,6 +312,9 @@ export async function stageEs(tx: TransactionSql, batch: EsBatch) {
 	};
 }
 
+/** The schemes of Spain's pages: REGCESS's centres and Catalonia's care homes (#374). */
+const ES_ID_SCHEMES = [ES_ID_SCHEME, ES_RESES_ID_SCHEME];
+
 type Returned = { id: number; inserted: boolean }[];
 
 const split = (rows: Returned) => ({
@@ -330,7 +353,11 @@ export async function mergeEsSites(tx: TransactionSql) {
 					WHEN src.longitude IS NOT NULL THEN src.geo_source
 					WHEN kept.location IS NOT NULL THEN kept.geo_source
 					WHEN src.centroid IS NOT NULL THEN 'centroid'
-				END AS point_source
+				END AS point_source,
+				-- The phone a missing Catalan list gave a centre its register gives none stays with the
+				-- point that list gave it (#374).
+				coalesce(src.phone, CASE WHEN kept.geo_source LIKE 'es-cat-%' THEN kept.phone END)
+					AS site_phone
 			FROM src
 			LEFT JOIN directory.sites kept ON src.keep_location AND src.longitude IS NULL
 				AND kept.source = src.source AND kept.source_key = src.source_key
@@ -344,9 +371,9 @@ export async function mergeEsSites(tx: TransactionSql) {
 		)
 		SELECT source, source_key, 'office', NULL, address_line, postcode, city, 'ES',
 			place_id, point, precision, point_source,
-			address_hash, phone,
+			address_hash, site_phone,
 			-- A site at its municipality's point hashes as before points existed (no rewrite).
-			md5(concat_ws('|', address_line, postcode, city, place_id, phone, address_hash,
+			md5(concat_ws('|', address_line, postcode, city, place_id, site_phone, address_hash,
 				ST_AsText(point::geometry),
 				CASE WHEN point_source <> 'centroid' THEN precision END,
 				CASE WHEN point_source <> 'centroid' THEN point_source END)),
@@ -385,7 +412,7 @@ export async function mergeEsPractitioners(tx: TransactionSql) {
 	await tx`
 		SELECT directory.follow_renamed_slugs('ES', array_agg(p.id), array_agg(r.slug))
 		FROM es_people r
-		JOIN directory.practitioners p ON p.country = 'ES' AND p.id_scheme = ${ES_ID_SCHEME}
+		JOIN directory.practitioners p ON p.country = 'ES' AND p.id_scheme = r.id_scheme
 			AND p.national_id = r.national_id
 		WHERE p.last_name IS DISTINCT FROM r.name
 	`;
@@ -395,7 +422,7 @@ export async function mergeEsPractitioners(tx: TransactionSql) {
 			last_name_source, profession_code, primary_specialty_code, listing_slug, slug,
 			source_hash, source_seen_at, missing_runs, status
 		)
-		SELECT 'ES', ${ES_ID_SCHEME}, r.national_id, '', r.name, '', r.name, r.profession_code,
+		SELECT 'ES', r.id_scheme, r.national_id, '', r.name, '', r.name, r.profession_code,
 			r.primary_specialty_code, r.listing_slug, r.slug,
 			md5(concat_ws('|', r.name, r.profession_code, r.primary_specialty_code, r.listing_slug)),
 			now(), 0, 'active'
@@ -432,7 +459,7 @@ export async function mergeEsActivities(tx: TransactionSql, sources: readonly Es
 		CREATE TEMP TABLE run_es_activities ON COMMIT DROP AS
 		SELECT a.source, a.source_key, p.id AS practitioner_id, s.id AS site_id, a.skill_code
 		FROM es_activities a
-		JOIN directory.practitioners p ON p.country = 'ES' AND p.id_scheme = ${ES_ID_SCHEME}
+		JOIN directory.practitioners p ON p.country = 'ES' AND p.id_scheme = a.id_scheme
 			AND p.national_id = a.national_id
 		LEFT JOIN directory.sites s ON s.source = a.source AND s.source_key = a.site_key
 	`;
@@ -464,7 +491,7 @@ export async function mergeEsActivities(tx: TransactionSql, sources: readonly Es
 	const removed = await tx<{ id: number }[]>`
 		UPDATE directory.activities act SET removed_at = now(), updated_at = now()
 		FROM directory.practitioners p
-		WHERE p.id = act.practitioner_id AND p.country = 'ES' AND p.id_scheme = ${ES_ID_SCHEME}
+		WHERE p.id = act.practitioner_id AND p.country = 'ES'
 			AND act.source = ANY (${siteSources}::text[]) AND act.removed_at IS NULL
 			AND NOT EXISTS (
 				SELECT 1 FROM run_es_activities r WHERE r.source = act.source AND r.source_key = act.source_key
@@ -483,7 +510,7 @@ export async function mergeEsQualifications(tx: TransactionSql) {
 		CREATE TEMP TABLE run_es_quals ON COMMIT DROP AS
 		SELECT DISTINCT ON (p.id, q.source, q.code) p.id AS practitioner_id, q.source, q.code, q.label
 		FROM es_quals q
-		JOIN directory.practitioners p ON p.country = 'ES' AND p.id_scheme = ${ES_ID_SCHEME}
+		JOIN directory.practitioners p ON p.country = 'ES' AND p.id_scheme = q.id_scheme
 			AND p.national_id = q.national_id
 		ORDER BY p.id, q.source, q.code, q.label
 	`;
@@ -492,7 +519,7 @@ export async function mergeEsQualifications(tx: TransactionSql) {
 		CREATE TEMP TABLE run_es_qual_changes ON COMMIT DROP AS
 		SELECT p.id AS practitioner_id, h.hash
 		FROM directory.practitioners p
-		JOIN es_people r ON p.country = 'ES' AND p.id_scheme = ${ES_ID_SCHEME}
+		JOIN es_people r ON p.country = 'ES' AND p.id_scheme = r.id_scheme
 			AND p.national_id = r.national_id
 		LEFT JOIN (
 			SELECT practitioner_id,
@@ -531,19 +558,23 @@ export async function markEsMissing(tx: TransactionSql, sources: readonly EsSour
 	const professions = sources.flatMap((source) => [...ES_SOURCES[source].professions]);
 	await tx`
 		UPDATE directory.practitioners p SET missing_runs = 0, updated_at = now()
-		WHERE p.country = 'ES' AND p.id_scheme = ${ES_ID_SCHEME} AND p.missing_runs > 0
-			AND EXISTS (SELECT 1 FROM es_people r WHERE r.national_id = p.national_id)
+		WHERE p.country = 'ES' AND p.id_scheme = ANY (${ES_ID_SCHEMES}::text[]) AND p.missing_runs > 0
+			AND EXISTS (
+				SELECT 1 FROM es_people r WHERE r.id_scheme = p.id_scheme AND r.national_id = p.national_id
+			)
 	`;
 	const missing = await tx`
 		UPDATE directory.practitioners p SET missing_runs = p.missing_runs + 1, updated_at = now()
-		WHERE p.country = 'ES' AND p.id_scheme = ${ES_ID_SCHEME} AND p.status = 'active'
+		WHERE p.country = 'ES' AND p.id_scheme = ANY (${ES_ID_SCHEMES}::text[]) AND p.status = 'active'
 			AND p.profession_code = ANY (${professions}::text[])
-			AND NOT EXISTS (SELECT 1 FROM es_people r WHERE r.national_id = p.national_id)
+			AND NOT EXISTS (
+				SELECT 1 FROM es_people r WHERE r.id_scheme = p.id_scheme AND r.national_id = p.national_id
+			)
 	`;
 	const removed = await tx`
 		UPDATE directory.practitioners SET status = 'removed', removed_at = now(), indexable = false,
 			updated_at = now()
-		WHERE country = 'ES' AND id_scheme = ${ES_ID_SCHEME} AND status = 'active'
+		WHERE country = 'ES' AND id_scheme = ANY (${ES_ID_SCHEMES}::text[]) AND status = 'active'
 			AND profession_code = ANY (${professions}::text[])
 			AND missing_runs >= 2 AND claim_status = 'unclaimed'
 	`;

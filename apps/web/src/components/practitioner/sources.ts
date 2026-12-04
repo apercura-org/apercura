@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { CATALOG_LANGUAGES } from "~/i18n/locales";
 import type { Locale } from "~/i18n/routing";
 import {
-	ES_POINT_SOURCE_IDS,
+	ES_DATED_SOURCE_IDS,
 	italianCredits,
 	openDataSourcesOf,
 	pageRegistryIds,
@@ -38,9 +38,10 @@ export async function pageSourcesOf(page: PractitionerPage, locale: Locale) {
 	// Italy's, the date of each list's file: the ministry's and the regions' (#331).
 	const italianStatus = country === "IT" ? await getImportStatus("it") : null;
 	const spanishStatus = country === "ES" ? await getImportStatus("es") : null;
-	// Spain's point lists are dated by their own data, CartoCiudad by the lookups.
+	// Spain's point lists and Catalonia's register of social services are dated by their own
+	// data, CartoCiudad by the lookups.
 	const spanishDates: Record<string, string> = {};
-	for (const id of ES_POINT_SOURCE_IDS) {
+	for (const id of ES_DATED_SOURCE_IDS) {
 		const date = spanishSourceDate(id, spanishStatus);
 		if (date) spanishDates[id] = date;
 	}

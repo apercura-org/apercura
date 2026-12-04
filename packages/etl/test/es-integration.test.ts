@@ -15,6 +15,10 @@ import { writeFixtures } from "../fixtures/generate";
 import { writeCzFixtures } from "../fixtures/generate-cz";
 import {
 	ES_ANCHORS,
+	ES_CARE_HOME_PAGES,
+	ES_CARE_HOME_POINT,
+	ES_CARE_HOMES,
+	ES_CATALAN_PHONE,
 	ES_CENTRES,
 	ES_MADRID_POINTS,
 	ES_POINT_CASES,
@@ -159,6 +163,37 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 		return row;
 	};
 
+	/** A Catalan care home's page and site (#374). */
+	const careHome = async (id: string) => {
+		const [row] = await sql<
+			{
+				slug: string;
+				last_name: string;
+				profession_code: string;
+				listing_slug: string;
+				status: string;
+				missing_runs: number;
+				source: string | null;
+				place: string | null;
+				precision: string | null;
+				geo_source: string | null;
+				lat: number | null;
+				address_line: string | null;
+				phone: string | null;
+			}[]
+		>`
+			SELECT p.slug, p.last_name, p.profession_code, p.listing_slug, p.status, p.missing_runs,
+				s.source, pl.code AS place, s.geo_precision AS precision, s.geo_source,
+				ST_Y(s.location::geometry) AS lat, s.address_line, s.phone
+			FROM directory.practitioners p
+			LEFT JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+			LEFT JOIN directory.sites s ON s.id = a.site_id
+			LEFT JOIN directory.places pl ON pl.id = s.place_id
+			WHERE p.country = 'ES' AND p.id_scheme = 'ES-CAT-RESES' AND p.national_id = ${id}
+		`;
+		return row;
+	};
+
 	beforeAll(async () => {
 		await sql.unsafe(`
 			TRUNCATE directory.etl_runs, directory.invalidation_outbox, directory.geocode_cache,
@@ -178,11 +213,12 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 		expect(outcome.status).toBe("succeeded");
 		expect(outcome.sourceErrors).toEqual({});
 		const totals = outcome.stats.totals as Record<string, unknown>;
-		expect(totals.centres).toBe(ES_CENTRES.cases.length);
+		expect(totals.centres).toBe(ES_CENTRES.cases.length + ES_CARE_HOME_PAGES);
 		expect(totals.byProfession).toMatchObject({
 			ES_HOSPITAL: 39,
 			ES_DENTAL: 41,
-			ES_PHARMACY: 45,
+			ES_PHARMACY: 46,
+			ES_CARE_HOME: ES_CARE_HOME_PAGES,
 			ES_HEALTH_CENTRE: 31,
 			ES_LOCAL_CLINIC: 9,
 		});
@@ -352,6 +388,95 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 		expect((await siteOf(ES_ANCHORS.dental))?.geo_source).toBe("es-madrid-centros");
 	});
 
+	it("imports Catalonia's care homes, located by its directory of facilities (#374)", async () => {
+		expect(await careHome(ES_CARE_HOMES.located)).toMatchObject({
+			slug: `residencia-exemple-${ES_CARE_HOMES.located.toLowerCase()}`,
+			last_name: "Residència Exemple",
+			profession_code: "ES_CARE_HOME",
+			listing_slug: "residencias",
+			status: "active",
+			source: "es-cat-reses",
+			place: "08019",
+			precision: "address",
+			geo_source: "es-cat-equipaments",
+			address_line: "Carrer Ficticia, 12, baixos",
+			// RESES gives it no number: the directory does.
+			phone: `+34${ES_CARE_HOME_POINT.phone}`,
+		});
+		expect((await careHome(ES_CARE_HOMES.located))?.lat).toBeCloseTo(
+			ES_CARE_HOME_POINT.latitude,
+			6,
+		);
+		// No row in the directory, or a name two rows share: its municipality's point.
+		expect(await careHome(ES_CARE_HOMES.unlocated)).toMatchObject({
+			place: "08101",
+			precision: "city",
+			geo_source: "centroid",
+			phone: "+34933990002",
+		});
+		expect(await careHome(ES_CARE_HOMES.ambiguous)).toMatchObject({
+			place: "08019",
+			geo_source: "centroid",
+		});
+		const quals = await sql<{ code: string; source: string }[]>`
+			SELECT q.code, q.source FROM directory.practitioner_qualifications q
+			JOIN directory.practitioners p ON p.id = q.practitioner_id
+			WHERE p.country = 'ES' AND p.national_id = ${ES_CARE_HOMES.unlocated}
+		`;
+		expect(quals).toEqual([{ code: "PUBLIC", source: "dependencia" }]);
+		// The other services (a home for people at risk of exclusion), a home in an unknown
+		// municipality, the holders and their tax numbers: never stored.
+		for (const id of [ES_CARE_HOMES.excluded, ES_CARE_HOMES.unknownMunicipality]) {
+			expect(await count(`directory.practitioners WHERE national_id = '${id}'`)).toBe(0);
+		}
+		expect(
+			await count(
+				"directory.sites WHERE concat_ws('|', address_line, name, legal_name, trade_name, email) ~ '(Amagada|Titular|B00000000|example\\.invalid|Imaginaria)'",
+			),
+		).toBe(0);
+		expect(
+			await count("directory.etl_runs WHERE source = 'es' AND stats::text ~ 'Titular|B00000000'"),
+		).toBe(0);
+		// Catalonia's establishments give the pharmacy the register gives no number its phone.
+		const [pharmacy] = await sql<{ phone: string | null; geo_source: string | null }[]>`
+			SELECT phone, geo_source FROM directory.sites
+			WHERE source = 'es-regcess-e' AND source_key = ${ES_ANCHORS.catalanPhone}
+		`;
+		expect(pharmacy).toEqual({ phone: `+34${ES_CATALAN_PHONE}`, geo_source: "es-cat-farmacies" });
+		const [run] = await sql<{ points: Record<string, unknown>; reses: Record<string, unknown> }[]>`
+			SELECT stats -> 'points' AS points, stats -> 'sources' -> 'es-cat-reses' AS reses
+			FROM directory.etl_runs WHERE source = 'es' AND status = 'succeeded' ORDER BY id LIMIT 1
+		`;
+		expect(run?.points).toMatchObject({
+			lists: {
+				"es-cat-equipaments": { points: 1, joined: 1, used: 1, phones: 1 },
+				"es-cat-farmacies": { joined: 1, used: 1, phones: 1 },
+			},
+		});
+		expect(run?.reses).toMatchObject({ rows: ES_CARE_HOME_PAGES, quarantined: 1 });
+	});
+
+	it("leaves out a register of social services it cannot read, and keeps its care homes", async () => {
+		const dir = esDir();
+		writeFileSync(join(dir, "cat-reses.csv"), "Nom,Adreça\nA,B\n".repeat(400));
+		// The establishments' list missing too: the pharmacy keeps the point and phone it gave.
+		writeFileSync(join(dir, "cat-establiments.csv"), "not,the,list\n".repeat(20));
+		const outcome = await runSpain(dir, { force: true });
+		expect(outcome.status).toBe("succeeded");
+		expect(Object.keys(outcome.sourceErrors).sort()).toEqual(["es-cat-farmacies", "es-cat-reses"]);
+		expect(await careHome(ES_CARE_HOMES.located)).toMatchObject({
+			status: "active",
+			missing_runs: 0,
+			geo_source: "es-cat-equipaments",
+		});
+		const [pharmacy] = await sql<{ phone: string | null; geo_source: string | null }[]>`
+			SELECT phone, geo_source FROM directory.sites
+			WHERE source = 'es-regcess-e' AND source_key = ${ES_ANCHORS.catalanPhone}
+		`;
+		expect(pharmacy).toEqual({ phone: `+34${ES_CATALAN_PHONE}`, geo_source: "es-cat-farmacies" });
+		expect((await runSpain(base)).status).toBe("succeeded");
+	});
+
 	it("builds Spain's read models: country, province and municipality listings", async () => {
 		expect(await listing("dentistas", "commune", "28079")).toMatchObject({ indexable: true });
 		expect((await listing("dentistas", "department", "28"))?.n).toBeGreaterThanOrEqual(14);
@@ -369,8 +494,10 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 			await count("directory.practitioners WHERE country = 'ES' AND status = 'active'"),
 		);
 		expect(await count("directory.practitioner_pages WHERE country = 'ES'")).toBe(
-			ES_CENTRES.cases.length,
+			ES_CENTRES.cases.length + ES_CARE_HOME_PAGES,
 		);
+		expect((await listing("residencias", "commune", "08019"))?.indexable).toBe(true);
+		expect((await listing("residencias", "department", "08"))?.n).toBe(ES_CARE_HOME_PAGES);
 	});
 
 	it("skips unchanged extracts, and a forced rerun changes nothing", async () => {
@@ -411,6 +538,17 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 		expect(await count(`directory.practitioner_pages WHERE slug = '${slug}'`)).toBe(1);
 		expect((await centre(ES_ANCHORS.otherProfessional))?.slug).toBe(
 			`ancien-${ES_ANCHORS.otherProfessional}`,
+		);
+		// A renamed care home follows its name too, under its RESES key.
+		await sql`
+			UPDATE directory.practitioners
+			SET last_name = 'Residencia Antiga', last_name_source = 'Residencia Antiga',
+				slug = ${`residencia-antiga-${ES_CARE_HOMES.located.toLowerCase()}`}, source_hash = 'old'
+			WHERE country = 'ES' AND id_scheme = 'ES-CAT-RESES' AND national_id = ${ES_CARE_HOMES.located}
+		`;
+		expect((await runSpainAsImportRole(base, { force: true })).status).toBe("succeeded");
+		expect((await careHome(ES_CARE_HOMES.located))?.slug).toBe(
+			`residencia-exemple-${ES_CARE_HOMES.located.toLowerCase()}`,
 		);
 	});
 
@@ -494,6 +632,16 @@ describe.skipIf(!url)("etl:es on synthetic fixtures, next to France and Czechia"
 		expect(outcome.guards.filter((check) => !check.ok)).toEqual([]);
 		expect(await centre(ES_ANCHORS.namedDoctor)).toBeUndefined();
 		expect(await siteOf(ES_ANCHORS.namedDoctor)).toBeUndefined();
+		// A care home's objection, under its own scheme (#374).
+		await sql`
+			INSERT INTO directory.suppressions (country, id_scheme, national_id, reason)
+			VALUES ('ES', 'ES-CAT-RESES', ${ES_CARE_HOMES.ambiguous}, 'objection (test)')
+		`;
+		const careHomes = await runSpain(base, { force: true });
+		expect(careHomes.stats.suppressedLines).toMatchObject({
+			"es-cat-reses": { idScheme: "ES-CAT-RESES", ids: 1, lines: 1 },
+		});
+		expect(await careHome(ES_CARE_HOMES.ambiguous)).toBeUndefined();
 		expect((await runSpain(base, { force: true })).status).toBe("succeeded");
 		expect(
 			await count(

@@ -32,6 +32,12 @@ export const ES_POLYCLINIC = "ES_POLYCLINIC";
 export const ES_DENTAL = "ES_DENTAL";
 /** Pharmacies (E1 Oficinas de farmacia). */
 export const ES_PHARMACY = "ES_PHARMACY";
+/**
+ * Care homes for older people. Not a REGCESS type: the register holds health centres, not social
+ * care. Read from Catalonia's register of social services (RESES, #374): its assisted residences
+ * and residential homes for older people.
+ */
+export const ES_CARE_HOME = "ES_CARE_HOME";
 
 /**
  * Profession codes of the Spanish centres and the listing they are in when no care unit decides
@@ -47,6 +53,7 @@ export const ES_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: bo
 	[ES_POLYCLINIC]: { slug: "policlinicas", enabled: true },
 	[ES_DENTAL]: { slug: "dentistas", enabled: true },
 	[ES_PHARMACY]: { slug: "farmacias", enabled: true },
+	[ES_CARE_HOME]: { slug: "residencias", enabled: true },
 };
 
 export const ES_DEFAULT_PROFESSIONS = Object.keys(ES_PROFESSIONS);
@@ -65,6 +72,7 @@ export const ES_KIND_SLUGS: Readonly<Record<string, string>> = {
 	[ES_POLYCLINIC]: "policlinica",
 	[ES_DENTAL]: "clinica-dental",
 	[ES_PHARMACY]: "farmacia",
+	[ES_CARE_HOME]: "residencia",
 };
 
 /**

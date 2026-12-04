@@ -11,24 +11,32 @@
  * - Navarra, "Farmacias" of SITNA's facilities (CC BY 4.0, shapefile): `IDFARMACIA` (`F00242`)
  *   is the regional code;
  * - Catalonia, "Establiments sanitaris autoritzats" (pharmacies) and "Clíniques dentals
- *   autoritzades" (weekly, Llicència oberta d'ús d'informació – Catalunya): `Número registre`
- *   and `Codi del centre` (`F08020335`, `E25992740`) are the regional codes.
+ *   autoritzades" (weekly): `Número registre` and `Codi del centre` (`F08020335`, `E25992740`)
+ *   are the regional codes;
+ * - Catalonia, "Equipaments de Catalunya" (weekly, #374): the care homes for older people of
+ *   Catalonia's register of social services (`./reses.ts`), which share no code with it, joined
+ *   on their INE municipality and their name, which the directory copies from the register; a
+ *   name two homes of a municipality share joins neither.
  *
- * Only the code, the point and the municipality are read: never a holder's name (`TITULARES`,
- * `titularidad`, `TITULAR`, `Titular`), a tax number (`NIF`) or a phone. The Catalan licence
- * forbids sub-licensing the data (docs/data-import.md, "Spain"): its points are shown on the
- * pages with the Generalitat's credit and date, and never put in an export under another licence.
+ * Only the code, the point, the municipality and, in Catalonia's lists, the centre's phone are
+ * read: never a holder's name (`TITULARES`, `titularidad`, `TITULAR`, `Titular`) or a tax number
+ * (`NIF`). A list's phone completes a centre the list places whose register gives none (#374);
+ * a number more than `MAX_PHONE_ROWS` rows of the list share is a chain's, never read. The
+ * Generalitat's datasets state no licence of their own (docs/data-import.md, "Spain"): their
+ * points and phones are shown on the pages with the Generalitat's credit and date, and never put
+ * in an export under another licence.
  *
  * Checked before use (`./locate.ts`): the list's municipality is the register's, and a point
  * shared by more than twenty centres is a town's point, not an address.
  */
 import { readFile } from "node:fs/promises";
+import { toE164Es } from "@apercura/core";
 import { readDbf, readShpPoints } from "../../lib/shapefile";
 import { readQuotedRecords } from "../../lib/text";
 import { utmToLonLat } from "../../lib/utm";
 import { readZipEntries } from "../../lib/zip";
-import { insideSpain } from "./cartociudad";
-import type { EsSourceId } from "./types";
+import { fold, insideSpain } from "./cartociudad";
+import { type EsSourceId, MAX_PHONE_ROWS } from "./types";
 
 export const ES_POINT_LIST_IDS = [
 	"es-madrid-centros",
@@ -37,12 +45,16 @@ export const ES_POINT_LIST_IDS = [
 	"es-navarra-farmacias",
 	"es-cat-farmacies",
 	"es-cat-dentals",
+	"es-cat-equipaments",
 ] as const;
 
 export type EsPointListId = (typeof ES_POINT_LIST_IDS)[number];
 
-/** How a list's rows find their centre: by the regional code or by the register's own code (CCN). */
-export type EsPointJoin = "regional" | "ccn";
+/**
+ * How a list's rows find their centre: by the regional code, by the register's own code (CCN),
+ * or by the INE municipality and the name (`esNameKey`), for lists that share no code.
+ */
+export type EsPointJoin = "regional" | "ccn" | "name";
 
 export type EsPointList = {
 	/** File name in the work directory and in `--source-dir`. */
@@ -102,6 +114,13 @@ export const ES_POINT_LISTS: Readonly<Record<EsPointListId, EsPointList>> = {
 		extracts: ["regcess-c2"],
 		join: "regional",
 	},
+	"es-cat-equipaments": {
+		file: "cat-equipaments.csv",
+		url: "https://analisi.transparenciacatalunya.cat/api/views/8gmd-gz7i/rows.csv?accessType=DOWNLOAD",
+		community: "09",
+		extracts: ["es-cat-reses"],
+		join: "name",
+	},
 };
 
 /** One row of a list: the code it gives and its point. */
@@ -115,6 +134,8 @@ export type EsPoint = {
 	municipalityCode: string | null;
 	/** The municipality's name as the list writes it, when it gives no code. */
 	municipalityName: string | null;
+	/** The centre's phone (E.164), in the lists that give one and when no chain shares it. */
+	phone?: string | null;
 };
 
 export type EsPointParse = {
@@ -137,8 +158,16 @@ const decimal = (value: string | undefined) => {
 	return text === "" ? Number.NaN : Number(text);
 };
 
-/** The columns of a delimited file by header name; throws when one is missing. */
-function columnsOf(header: string[], names: readonly string[], file: string): Map<string, number> {
+/**
+ * The columns of a delimited file by header name; throws when one of `names` is missing (an
+ * `optional` one missing reads as empty).
+ */
+function columnsOf(
+	header: string[],
+	names: readonly string[],
+	file: string,
+	optional: readonly string[] = [],
+): Map<string, number> {
 	const normalized = header.map((name) => name.replace(/^﻿/, "").trim());
 	const columns = new Map<string, number>();
 	const missing: string[] = [];
@@ -147,6 +176,7 @@ function columnsOf(header: string[], names: readonly string[], file: string): Ma
 		if (index < 0) missing.push(name);
 		columns.set(name, index);
 	}
+	for (const name of optional) columns.set(name, normalized.indexOf(name));
 	if (missing.length > 0) throw new Error(`${file}: no column ${missing.join(", ")}`);
 	return columns;
 }
@@ -158,12 +188,13 @@ async function readDelimited(
 	delimiter: string,
 	names: readonly string[],
 	pointOf: (get: (name: string) => string) => Omit<EsPoint, "list"> | null,
+	optional: readonly string[] = [],
 ): Promise<EsPointParse> {
 	const result: EsPointParse = { list, lines: 0, points: [], unusable: 0 };
 	let columns: Map<string, number> | null = null;
 	for await (const { fields } of readQuotedRecords(path, delimiter)) {
 		if (!columns) {
-			columns = columnsOf(fields, names, ES_POINT_LISTS[list].file);
+			columns = columnsOf(fields, names, ES_POINT_LISTS[list].file, optional);
 			continue;
 		}
 		if (fields.every((field) => field.trim() === "")) continue;
@@ -177,8 +208,23 @@ async function readDelimited(
 		result.points.push({ list, ...point });
 	}
 	if (!columns) throw new Error(`${ES_POINT_LISTS[list].file}: no header`);
+	// A number more rows of the list share than `MAX_PHONE_ROWS` is a chain's: not read.
+	const phoneRows = new Map<string, number>();
+	for (const point of result.points) {
+		if (point.phone) phoneRows.set(point.phone, (phoneRows.get(point.phone) ?? 0) + 1);
+	}
+	for (const point of result.points) {
+		if (point.phone && (phoneRows.get(point.phone) ?? 0) > MAX_PHONE_ROWS) point.phone = null;
+	}
 	return result;
 }
+
+/**
+ * The key a list joined by name finds a centre by: its INE municipality and its name, folded
+ * (`08019|RESIDENCIA SANT JORDI`).
+ */
+export const esNameKey = (municipalityCode: string, name: string) =>
+	`${municipalityCode}|${fold(name)}`;
 
 /** A point of ETRS89 / UTM 30N (EPSG:25830) in degrees. */
 const utm30 = (x: number, y: number) =>
@@ -261,7 +307,10 @@ export async function parseCylCentros(path: string): Promise<EsPointParse> {
 	});
 }
 
-/** Catalonia's lists: the code column, WGS 84 `Longitud`/`Latitud`, the INE `Codi municipi`. */
+/**
+ * Catalonia's lists: the code column, WGS 84 `Longitud`/`Latitud`, the INE `Codi municipi`, and
+ * the establishment's `Telèfon` when the file has one.
+ */
 async function parseCatalan(
 	list: "es-cat-farmacies" | "es-cat-dentals",
 	path: string,
@@ -282,9 +331,68 @@ async function parseCatalan(
 				latitude: decimal(get("Latitud")),
 				municipalityCode: ineCode(get("Codi municipi")),
 				municipalityName: null,
+				phone: toE164Es(get("Telèfon")),
+			};
+		},
+		["Telèfon"],
+	);
+}
+
+/**
+ * The categories of "Equipaments de Catalunya" read: the care homes for older people of the
+ * register of social services (its assisted residences and residential homes).
+ */
+const EQUIPAMENT_CARE_HOMES = [
+	"Servei de residència assistida per a gent gran",
+	"Servei de llar residència per a gent gran",
+];
+
+/**
+ * An INE municipality code as the directory writes it: six digits with the check digit, its
+ * leading zero dropped (`80193` is Barcelona, `08019`).
+ */
+export function equipamentMunicipality(raw: string): string | null {
+	const value = raw.trim();
+	return /^\d{5,6}$/.test(value) ? value.padStart(6, "0").slice(0, 5) : null;
+}
+
+/**
+ * Catalonia's directory of facilities: its care homes for older people, keyed by municipality and
+ * name (`esNameKey`), with their WGS 84 point and main phone. A key two homes share joins
+ * neither: both are dropped (`unusable`).
+ */
+export async function parseCatEquipaments(path: string): Promise<EsPointParse> {
+	const parsed = await readDelimited(
+		"es-cat-equipaments",
+		path,
+		",",
+		["Nom", "Categoria", "Codi del municipi", "Longitud", "Latitud", "Telèfon principal"],
+		(get) => {
+			const category = get("Categoria");
+			if (!EQUIPAMENT_CARE_HOMES.some((kind) => category.includes(kind))) return null;
+			const municipality = equipamentMunicipality(get("Codi del municipi"));
+			const name = get("Nom");
+			if (!municipality || !name) return null;
+			return {
+				code: esNameKey(municipality, name),
+				longitude: decimal(get("Longitud")),
+				latitude: decimal(get("Latitud")),
+				municipalityCode: municipality,
+				municipalityName: null,
+				phone: toE164Es(get("Telèfon principal")),
 			};
 		},
 	);
+	// Every other facility (schools, libraries, health centres…) is not a line of this list.
+	const counts = new Map<string, number>();
+	for (const point of parsed.points) counts.set(point.code, (counts.get(point.code) ?? 0) + 1);
+	const points = parsed.points.filter((point) => counts.get(point.code) === 1);
+	return {
+		...parsed,
+		lines: parsed.points.length,
+		unusable: parsed.points.length - points.length,
+		points,
+	};
 }
 
 /** Catalonia's pharmacies (`F`): the other establishments (opticians, first-aid kits) are not read. */
@@ -352,5 +460,7 @@ export function parseEsPointList(list: EsPointListId, path: string): Promise<EsP
 			return parseCatFarmacies(path);
 		case "es-cat-dentals":
 			return parseCatDentals(path);
+		case "es-cat-equipaments":
+			return parseCatEquipaments(path);
 	}
 }

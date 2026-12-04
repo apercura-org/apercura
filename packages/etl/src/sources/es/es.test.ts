@@ -45,6 +45,7 @@ describe("the REGCESS extracts", async () => {
 			source: "regcess-c2",
 			lineNo: 2,
 			nationalId: ES_ANCHORS.dental,
+			idScheme: "ES-REGCESS",
 			professionCode: "ES_DENTAL",
 			typeCode: "C251",
 			name: "Clinica Dental Ejemplo Centro",
@@ -153,19 +154,28 @@ describe("the REGCESS extracts", async () => {
 		const quals = batch.qualifications.filter((q) => q.national_id === ES_ANCHORS.cardiology);
 		expect(quals).toEqual([
 			{
+				id_scheme: "ES-REGCESS",
 				national_id: ES_ANCHORS.cardiology,
 				source: "oferta",
 				code: "U.13",
 				label: "Medicina interna",
 			},
-			{ national_id: ES_ANCHORS.cardiology, source: "oferta", code: "U.7", label: "Cardiología" },
 			{
+				id_scheme: "ES-REGCESS",
+				national_id: ES_ANCHORS.cardiology,
+				source: "oferta",
+				code: "U.7",
+				label: "Cardiología",
+			},
+			{
+				id_scheme: "ES-REGCESS",
 				national_id: ES_ANCHORS.cardiology,
 				source: "oferta",
 				code: "U.84",
 				label: "Depósito de medicamentos",
 			},
 			{
+				id_scheme: "ES-REGCESS",
 				national_id: ES_ANCHORS.cardiology,
 				source: "dependencia",
 				code: "PRIVATE",

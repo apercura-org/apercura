@@ -1,5 +1,5 @@
 import { ES_POSTCODE, formatPhoneEs, toE164Es } from "../phone-es";
-import { ES_ID_SCHEME, isValidEsSourceId } from "../slugs";
+import { ES_ID_SCHEME, ES_RESES_ID_SCHEME, isValidEsResesId, isValidEsSourceId } from "../slugs";
 import {
 	ES_DEFAULT_PROFESSIONS,
 	ES_PROFESSIONS,
@@ -13,6 +13,18 @@ import type { CountryAdapter } from "./types";
  * licence asks for it ("Obra derivada de <producto> <fecha> CC-BY 4.0 ign.es").
  */
 const IGN_YEAR = 2025;
+
+/**
+ * The Generalitat de Catalunya's datasets name no licence of their own: their metadata says "See
+ * Terms of Use" and links to the Generalitat's licences page, which describes its open licence
+ * (Llicència oberta d'ús d'informació – Catalunya: the source and the date of the last update, no
+ * sub-licensing) and warns that it is not the only one in use. Recorded as not stated, under
+ * review (#374); the credit is the one that page asks for, with the date of the data.
+ */
+const CATALAN_LICENCE =
+	"Licencia no indicada en el conjunto de datos (remite a las condiciones de uso de la Generalitat de Catalunya): en revisión";
+const CATALAN_TERMS_URL =
+	"https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/";
 
 /**
  * The seventeen autonomous communities and two autonomous cities, by their INE code: the code
@@ -131,6 +143,11 @@ function timeZoneOfRegion(code: string): string {
  * art. 19.3, and an objection removes the page); e-mail, fax and the authorisation dates are
  * never stored. No booking and no e-identity claim: a centre claims its page with documents
  * checked by an administrator.
+ *
+ * Catalonia's care homes for older people, which REGCESS does not hold, come from the
+ * Generalitat's register of social services (RESES, #374), located by its directory of
+ * facilities. The Generalitat's datasets state no licence of their own ("See Terms of Use", a
+ * link to its licences page): recorded as not stated, under review.
  */
 export const spain: CountryAdapter = {
 	code: "ES",
@@ -206,15 +223,14 @@ export const spain: CountryAdapter = {
 			provides: ["places"],
 		},
 		{
-			// The Generalitat's open licence: the source as it words it and the date of the data; no
-			// sub-licensing (these points are never exported under another licence).
+			// The Generalitat's lists (CATALAN_LICENCE): the source as its licences page words it and
+			// the date of the data; these points and phones are never exported under another licence.
 			id: "es-cat-farmacies",
 			name: "Establiments sanitaris autoritzats a Catalunya (farmàcies)",
 			publisher: "Generalitat de Catalunya, Departament de Salut",
 			url: "https://analisi.transparenciacatalunya.cat/d/nrmq-ytje",
-			licence: "Llicència oberta d'ús d'informació – Catalunya",
-			licenceUrl:
-				"https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies/",
+			licence: CATALAN_LICENCE,
+			licenceUrl: CATALAN_TERMS_URL,
 			attribution: "Generalitat de Catalunya. Departament de Salut",
 			provides: ["places"],
 		},
@@ -223,10 +239,33 @@ export const spain: CountryAdapter = {
 			name: "Clíniques dentals autoritzades a Catalunya",
 			publisher: "Generalitat de Catalunya, Departament de Salut",
 			url: "https://analisi.transparenciacatalunya.cat/d/67jd-4x4g",
-			licence: "Llicència oberta d'ús d'informació – Catalunya",
-			licenceUrl:
-				"https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies/",
+			licence: CATALAN_LICENCE,
+			licenceUrl: CATALAN_TERMS_URL,
 			attribution: "Generalitat de Catalunya. Departament de Salut",
+			provides: ["places"],
+		},
+		// Catalonia's care homes for older people (#374): the register of social services, and the
+		// directory of facilities that locates them.
+		{
+			id: "es-cat-reses",
+			name: "Registre d'entitats, serveis i establiments socials (residències per a gent gran)",
+			publisher: "Generalitat de Catalunya, Departament de Drets Socials i Inclusió",
+			url: "https://analisi.transparenciacatalunya.cat/d/ivft-vegh",
+			licence: CATALAN_LICENCE,
+			licenceUrl: CATALAN_TERMS_URL,
+			attribution: "Generalitat de Catalunya. Departament de Drets Socials i Inclusió",
+			provides: ["practitioners", "activities"],
+		},
+		{
+			id: "es-cat-equipaments",
+			name: "Equipaments de Catalunya (residències per a gent gran)",
+			publisher:
+				"Generalitat de Catalunya, Direcció General de Serveis Digitals i Experiència Ciutadana",
+			url: "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+			licence: CATALAN_LICENCE,
+			licenceUrl: CATALAN_TERMS_URL,
+			attribution:
+				"Generalitat de Catalunya. Departament de la Presidència. Direcció General de Serveis Digitals i Experiència Ciutadana",
 			provides: ["places"],
 		},
 		{
@@ -246,6 +285,12 @@ export const spain: CountryAdapter = {
 			name: "REGCESS normalised centre code (CCN)",
 			issuer: "Ministerio de Sanidad, REGCESS",
 			isValid: isValidEsSourceId,
+		},
+		{
+			id: ES_RESES_ID_SCHEME,
+			name: "RESES service number (Catalonia's care homes)",
+			issuer: "Generalitat de Catalunya, Departament de Drets Socials i Inclusió, RESES",
+			isValid: isValidEsResesId,
 		},
 	],
 	taxonomy: {

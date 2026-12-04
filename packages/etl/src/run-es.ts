@@ -25,7 +25,6 @@
 import { access, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { ES_ID_SCHEME } from "@apercura/core";
 import { ES_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
 import type { EsOptions } from "./config";
 import {
@@ -78,6 +77,7 @@ import {
 import {
 	addressesToGeocode,
 	type Centroid,
+	municipalityKey,
 	placeEsCentres,
 	regionalPoints,
 } from "./sources/es/locate";
@@ -89,8 +89,12 @@ import {
 	parseEsPointList,
 } from "./sources/es/points";
 import { parseRegcess } from "./sources/es/regcess";
-import { ES_SOURCES, type EsSourceId, type ParseResult } from "./sources/es/types";
+import { type MunicipalityOf, parseReses } from "./sources/es/reses";
+import { ES_SOURCES, type EsSourceId, isRegcess, type ParseResult } from "./sources/es/types";
 import { SuppressedLines, type SuppressedLinesSummary } from "./suppressions";
+
+/** The sources of Spain's sites: REGCESS's extracts and Catalonia's care homes. */
+const ES_SITE_SOURCES = Object.values(ES_SOURCES).map((source) => source.siteSource);
 
 /** A size floor and ceiling of an extract: outside them the file is broken, not unusual. */
 const FILE_BYTES = { min: 5_000, max: 200 * 1024 * 1024 };
@@ -219,7 +223,7 @@ async function runLocked(
 			}
 			return fetched;
 		});
-		if (files.length === 0) return await finish("failed", "no REGCESS extract could be fetched");
+		if (files.length === 0) return await finish("failed", "no Spanish list could be fetched");
 		const pointFiles = await timer.run("fetch point lists", () =>
 			fetchPointLists(options, workDir, sourceErrors, log),
 		);
@@ -274,11 +278,17 @@ async function runLocked(
 		const quarantineSamples: { source: string; lineNo: number; reason: string }[] = [];
 		const suppressedLines: Record<string, SuppressedLinesSummary[string] | null> = {};
 		await timer.run("parse extracts", async () => {
+			// Catalonia's care homes are placed by their municipality's name (RESES gives no code).
+			const municipalityOf = files.some((file) => file.key === "es-cat-reses")
+				? await catalanMunicipalities(sql)
+				: () => null;
 			for (const file of files.filter((candidate) => !isPointList(candidate.key))) {
 				const source = file.key as EsSourceId;
 				let result: ParseResult;
 				try {
-					result = await parseRegcess(source, await readFile(file.path));
+					result = isRegcess(source)
+						? await parseRegcess(source, await readFile(file.path))
+						: await parseReses(file.path, municipalityOf);
 				} catch (error) {
 					sourceErrors[source] = `parse: ${error instanceof Error ? error.message : String(error)}`;
 					log(`${source}: left out of this run (${sourceErrors[source]})`);
@@ -290,7 +300,7 @@ async function runLocked(
 				// staged, and so are quarantined samples that name one (#116).
 				const suppressed = await SuppressedLines.load(sql, {
 					country: "ES",
-					idScheme: ES_ID_SCHEME,
+					idScheme: ES_SOURCES[source].idScheme,
 				});
 				result = {
 					...result,
@@ -333,7 +343,7 @@ async function runLocked(
 		stats.sources = sourceStats;
 		stats.quarantine = { samples: quarantineSamples };
 		stats.suppressedLines = suppressedLines;
-		if (results.length === 0) return await finish("failed", "no REGCESS extract passed its checks");
+		if (results.length === 0) return await finish("failed", "no Spanish list passed its checks");
 		const fileVerdict = verdict(
 			guards.filter((check) =>
 				results.some((result) => check.name.startsWith(`${result.source}.`)),
@@ -453,12 +463,12 @@ async function runLocked(
 				SELECT
 					(SELECT count(*) FROM directory.practitioners WHERE country = 'ES' AND status = 'active')::integer AS centres,
 					(SELECT count(*) FROM directory.practitioners WHERE country = 'ES' AND indexable)::integer AS indexable,
-					(SELECT count(*) FROM directory.sites WHERE source LIKE 'es-regcess-%' AND removed_at IS NULL)::integer AS sites,
-					(SELECT count(*) FROM directory.sites WHERE source LIKE 'es-regcess-%' AND removed_at IS NULL AND geo_source = 'centroid')::integer AS centroid,
-					(SELECT count(*) FROM directory.sites WHERE source LIKE 'es-regcess-%' AND removed_at IS NULL AND geo_precision = 'address')::integer AS "atAddress",
-					(SELECT count(*) FROM directory.sites WHERE source LIKE 'es-regcess-%' AND removed_at IS NULL AND geo_precision = 'street')::integer AS "atStreet",
-					(SELECT count(*) FROM directory.sites WHERE source LIKE 'es-regcess-%' AND removed_at IS NULL AND location IS NULL)::integer AS unlocated,
-					(SELECT count(*) FROM directory.sites WHERE source LIKE 'es-regcess-%' AND removed_at IS NULL AND phone IS NOT NULL)::integer AS "withPhone",
+					(SELECT count(*) FROM directory.sites WHERE source = ANY (${ES_SITE_SOURCES}::text[]) AND removed_at IS NULL)::integer AS sites,
+					(SELECT count(*) FROM directory.sites WHERE source = ANY (${ES_SITE_SOURCES}::text[]) AND removed_at IS NULL AND geo_source = 'centroid')::integer AS centroid,
+					(SELECT count(*) FROM directory.sites WHERE source = ANY (${ES_SITE_SOURCES}::text[]) AND removed_at IS NULL AND geo_precision = 'address')::integer AS "atAddress",
+					(SELECT count(*) FROM directory.sites WHERE source = ANY (${ES_SITE_SOURCES}::text[]) AND removed_at IS NULL AND geo_precision = 'street')::integer AS "atStreet",
+					(SELECT count(*) FROM directory.sites WHERE source = ANY (${ES_SITE_SOURCES}::text[]) AND removed_at IS NULL AND location IS NULL)::integer AS unlocated,
+					(SELECT count(*) FROM directory.sites WHERE source = ANY (${ES_SITE_SOURCES}::text[]) AND removed_at IS NULL AND phone IS NOT NULL)::integer AS "withPhone",
 					(SELECT count(*) FROM directory.landing_pages WHERE country = 'ES')::integer AS "listingPages",
 					(SELECT count(*) FROM directory.landing_pages WHERE country = 'ES' AND indexable)::integer AS listings,
 					(SELECT count(*) FROM directory.invalidation_outbox)::integer AS outbox
@@ -479,14 +489,14 @@ async function runLocked(
 				SELECT jsonb_object_agg(geo_source, n) AS counts FROM (
 					SELECT coalesce(geo_source, 'none') AS geo_source, count(*)::integer AS n
 					FROM directory.sites
-					WHERE source LIKE 'es-regcess-%' AND removed_at IS NULL GROUP BY 1
+					WHERE source = ANY (${ES_SITE_SOURCES}::text[]) AND removed_at IS NULL GROUP BY 1
 				) x
 			`;
 			const [byPlaceKind] = await tx<{ counts: Record<string, number> | null }[]>`
 				SELECT jsonb_object_agg(kind, n) AS counts FROM (
 					SELECT coalesce(p.kind, 'none') AS kind, count(*)::integer AS n
 					FROM directory.sites s LEFT JOIN directory.places p ON p.id = s.place_id
-					WHERE s.source LIKE 'es-regcess-%' AND s.removed_at IS NULL GROUP BY 1
+					WHERE s.source = ANY (${ES_SITE_SOURCES}::text[]) AND s.removed_at IS NULL GROUP BY 1
 				) x
 			`;
 			merge.totals = {
@@ -698,6 +708,28 @@ async function pointListDate(list: EsPointListId, file: SourceFile): Promise<str
 	} catch {
 		return null;
 	}
+}
+
+/**
+ * The INE code of a Catalan municipality from its name as the register of social services writes
+ * it (`Masnou, el`), within the province of the home's postcode: the IGN's name compared without
+ * article, accent or punctuation (`municipalityKey`). A name two municipalities of a province
+ * share places neither.
+ */
+async function catalanMunicipalities(sql: Sql): Promise<MunicipalityOf> {
+	const rows = await sql<{ code: string; name: string }[]>`
+		SELECT code, name FROM directory.places
+		WHERE country = 'ES' AND kind = 'commune' AND removed_at IS NULL
+			AND left(code, 2) IN ('08', '17', '25', '43')
+	`;
+	const byKey = new Map<string, string | null>();
+	for (const row of rows) {
+		for (const name of new Set([row.name, ...row.name.split("/")])) {
+			const key = `${row.code.slice(0, 2)}|${municipalityKey(name)}`;
+			byKey.set(key, byKey.has(key) && byKey.get(key) !== row.code ? null : row.code);
+		}
+	}
+	return (name, province) => byKey.get(`${province}|${municipalityKey(name)}`) ?? null;
 }
 
 /** Every Spanish municipality's point, by INE code. */

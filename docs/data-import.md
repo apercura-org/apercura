@@ -2005,6 +2005,13 @@ cased, as the data of a sole trader or liberal professional in that capacity
 (LOPDGDD, art. 19.3), with the article 14 information on the privacy page, and an
 objection removes it.
 
+Catalonia's **care homes for older people** (#374), which REGCESS does not hold (it
+registers health centres, not social care), are pages too: the assisted residences
+and residential homes of the Generalitat's register of social entities, services and
+establishments (RESES), keyed by their RESES number, listed under `residencias` and
+located by the Generalitat's directory of facilities. Elsewhere in Spain no care home
+is listed yet.
+
 ### Sources
 
 Verified on 26 November 2026 on each publisher's page.
@@ -2013,6 +2020,7 @@ Verified on 26 November 2026 on each publisher's page.
 | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | REGCESS, monthly extracts (Ministerio de Sanidad)                                                               | `https://regcesslm.sanidad.gob.es/recesAdminWeb/lm/GetExcelListadoMensual?tipoListado={C1,C2,E}` (linked from the register's download page, regcess.mscbs.es) | XLSX, one worksheet, shared strings: `centros_C1.xlsx` 0.2 MB (929 hospitals), `centros_C2.xlsx` 18 MB (119,577 centres), `centros_E.xlsx` 5.6 MB (40,541 establishments); monthly, no date header |
 | IGN, OGC API Features: `administrativeunit` (Líneas Límite Municipales) and `nuc` (IGR Poblaciones, INE nuclei) | `https://api-features.ign.es/collections/{administrativeunit,nuc}/items?f=json&limit=10000&skipGeometry=true`, following the `next` links                     | GeoJSON without geometry: 8,294 units (4 MB) and 37,497 population centres (26 MB, 4 pages); places import only                                                                                    |
+| Generalitat de Catalunya, "Registre d'entitats, serveis i establiments socials" (RESES, `es-cat-reses`, #374)   | `https://analisi.transparenciacatalunya.cat/api/views/ivft-vegh/rows.csv?accessType=DOWNLOAD`                                                                 | CSV, 1.9 MB, 6,883 services (3 December 2026); weekly. 974 assisted residences and 77 residential homes for older people read; `Registre` (`S04784`) is the page's key                             |
 
 The points of the centres (#329), verified on 2 December 2026 on each publisher's
 page:
@@ -2025,12 +2033,18 @@ page:
 | Gobierno de Navarra, SITNA "Farmacias" (`es-navarra-farmacias`)                                  | `https://idena.navarra.es/descargas/DOTACI_Sym_Farmacias.zip`                                                                                                                          | Zipped point shapefile (Windows-1252), 602 pharmacies; when it changes. `IDFARMACIA` (`F00242`) is the `Código Autonómico`; UTM 30N                                                                                       |
 | Generalitat de Catalunya, "Establiments sanitaris autoritzats" (`es-cat-farmacies`)              | `https://analisi.transparenciacatalunya.cat/api/views/nrmq-ytje/rows.csv?accessType=DOWNLOAD`                                                                                          | CSV, 1.8 MB; weekly. Pharmacies only (`Codi tipus establiment = F`, 3,289 with a point); `Número registre` is the `Código Autonómico`, `Codi municipi` the INE code; WGS 84                                               |
 | Generalitat de Catalunya, "Clíniques dentals autoritzades" (`es-cat-dentals`)                    | `https://analisi.transparenciacatalunya.cat/api/views/67jd-4x4g/rows.csv?accessType=DOWNLOAD`                                                                                          | CSV, 1 MB, 3,630 clinics with a point; weekly. `Codi del centre` is the `Código Autonómico` of the C251 clinics                                                                                                           |
+| Generalitat de Catalunya, "Equipaments de Catalunya" (`es-cat-equipaments`, #374)                | `https://analisi.transparenciacatalunya.cat/api/views/8gmd-gz7i/rows.csv?accessType=DOWNLOAD`                                                                                          | CSV, 16 MB, 34,545 facilities; weekly. Only its 1,050 care homes for older people are read, joined on the INE municipality (`Codi del municipi`, six digits, its leading zero dropped) and the name RESES gives           |
 | CartoCiudad's geocoder, IGN/CNIG (`es-cartociudad`)                                              | `https://www.cartociudad.es/geocoder/api/geocoder/candidates` and `/reverseGeocode`                                                                                                    | JSON, one address (or point) a request; asked for the addresses no list locates                                                                                                                                           |
 
-Only a list's code, point and municipality are read: never a holder's name
-(`TITULARES_NOMBRE`, `titularidad`, `TITULAR`, `Titular`), a tax number (`NIF`) or
-a phone. `ETL_ES_POINT_LISTS` (`--point-lists`) chooses the lists,
-`ETL_ES_POINTS_<LIST>_URL` overrides one, `ETL_ES_CARTOCIUDAD_URL` the geocoder.
+Only a list's code, point and municipality are read, and in Catalonia's lists the
+establishment's phone (#374): never a holder's name (`TITULARES_NOMBRE`,
+`titularidad`, `TITULAR`, `Titular`), a tax number (`NIF`), an e-mail or a capacity.
+A Catalan list's phone completes a centre it places whose register gives none (never
+replaces one); a number more than three rows of the list share is a chain's and is not
+read (`stats.points.lists.<list>.phones` counts the phones given). `ETL_ES_POINT_LISTS`
+(`--point-lists`) chooses the lists, `ETL_ES_POINTS_<LIST>_URL` overrides one,
+`ETL_ES_CAT_RESES_URL` the register of social services, `ETL_ES_CARTOCIUDAD_URL` the
+geocoder.
 
 Considered and left out, with the reason:
 
@@ -2048,10 +2062,22 @@ Considered and left out, with the reason:
   REGCESS codes, but only 40% of a sample of 200 current centres was found, some
   under older codes; their entrances are used when a candidate names the
   centre's own street and number in brackets.
-- **Catalonia's opening hours** ("Equipaments de Catalunya", 964 public centres
-  with an "Horari" text, same licence): the licence allows them, but they join by
-  name and postcode only and Spanish pages have no model for a source's opening
-  hours yet; left for a follow-up.
+- **Catalonia's health centres in "Equipaments de Catalunya"** (730 primary care
+  centres and local surgeries, 70 hospitals, 99 continuous care, 162 mental health,
+  122 social-health and 59 addiction centres, with points, phones and an "Horari"
+  text, #374): they share no code with REGCESS, and only 135 of the 730 primary care
+  centres have a REGCESS centre of the same name in their municipality (names and
+  addresses are written otherwise: `CAP Larrard - Equip La Salut`, `Consultori local
+  Menàrguens` at another address than the register's), so a point or a phone could
+  land on the wrong centre; Spanish pages have no model for a source's opening hours
+  either. CartoCiudad locates them from the register's address instead.
+- **The other establishments of "Establiments sanitaris autoritzats"** (1,389
+  opticians, 665 hearing-aid and 214 orthopaedic shops, 109 first-aid kits): REGCESS
+  types left out for all of Spain (E2 to E5), not added for one community.
+- **RESES's other services** (day centres, home help, homes for people at risk of
+  exclusion, with HIV, a mental illness or in a crisis, sheltered housing): not care
+  homes, and several are homes of vulnerable people whose addresses must never be
+  published.
 
 The register's server answers a descriptive client (`apercura-etl …`, the import's
 user agent); the old host regcess.mscbs.es refuses a bare browser user agent.
@@ -2071,19 +2097,28 @@ is not used (ODbL share-alike). The points' sources:
 - Madrid's two lists (CKAN `cc-by`, the CC BY 4.0 legal code), Castilla y León's
   ("CC BY 4.0 ES") and Navarra's (CKAN `CC-BY-4.0`): "Fuente: {publisher}, {list},
   CC BY 4.0, actualizado {date of its data}".
-- Catalonia's two lists, under the "Llicència oberta d'ús d'informació –
-  Catalunya" (web.gencat.cat/…/dades-obertes/llicencies): reuse, distribution,
-  public communication and derived works are allowed, citing "Generalitat de
-  Catalunya. Departament de Salut" with the date of the last update, without
-  altering the data or its meaning; **"No s'autoritza el subllicenciament de les
-  dades"**. Sub-licensing is granting others a licence to the data: Apercura does
-  not. Its pages show the points with the Generalitat's credit and date (public
-  communication), each deployment downloads the lists from the Generalitat itself
-  (the repository holds code and synthetic fixtures, never a Catalan row), and no
-  export, API or dump offers the points under another licence; one that ever did
-  would have to leave them out. Under those conditions the licence is compatible
-  with an open-source project whose data others reuse: they reuse it from the
-  Generalitat, under its licence.
+- Catalonia's four lists (establishments, dental clinics, RESES, "Equipaments de
+  Catalunya") **state no licence of their own**: each dataset's metadata reads "See
+  Terms of Use" (`license: SEE_TERMS_OF_USE`, checked on 4 December 2026 on
+  analisi.transparenciacatalunya.cat) and links to the Generalitat's licences page
+  (administraciodigital.gencat.cat/…/dades-obertes/informacio-practica/llicencies/).
+  That page describes the "Llicència oberta d'ús d'informació – Catalunya" (reuse,
+  distribution, public communication and derived works, citing "Generalitat de
+  Catalunya. Departament de [nom departament]" with the date of the last update,
+  without altering the data or its meaning; **"No s'autoritza el subllicenciament de
+  les dades"**), but also warns that it is not the only licence in use and that each
+  dataset's metadata names the one that applies, which these do not. Their licence is
+  therefore recorded as **not stated, under review**: the registries, the data page
+  and this file say so, never "open licence". The owner decided to take the data now
+  and settle the licence later (#374). Meanwhile they are used as that page asks:
+  credited with the department and the date of their data (RESES: "Generalitat de
+  Catalunya. Departament de Drets Socials i Inclusió"; the directory: "… Departament de
+  la Presidència. Direcció General de Serveis Digitals i Experiència Ciutadana"), shown
+  on the pages only (public communication), downloaded by each deployment from the
+  Generalitat itself (the repository holds code and synthetic fixtures, never a
+  Catalan row), and never offered by an export, API or dump under another licence (no
+  sub-licensing). The request to confirm the licence is in
+  [`docs/data-requests/es.md`](./data-requests/es.md).
 - CartoCiudad: "Se permite el uso libre y gratuito de los datos para cualquier
   propósito legítimo, incluido el comercial y la publicación … siempre que se
   mencionen la autoría y propiedad del siguiente modo: «CC BY 4.0
@@ -2099,9 +2134,13 @@ import); a centre's page credits REGCESS, the IGN and the source of its own poin
 
 ### Identifiers
 
-One scheme, `ES-REGCESS`: the normalised centre code `CCN` (ten digits, the
+Two schemes. `ES-REGCESS`: the normalised centre code `CCN` (ten digits, the
 community's INE code first, `1328900001`), and the page URL ends with it
-(`/es/centro/clinica-dental-ejemplo-centro-1328900001`). A centre has one site,
+(`/es/centro/clinica-dental-ejemplo-centro-1328900001`). `ES-CAT-RESES` (#374): a
+Catalan care home's RESES number (`S` and five digits, `S99001`), which the URL ends
+with in lower case (`/es/centro/residencia-exemple-s99001`); its site and activity are
+keyed by the same number (`source = 'es-cat-reses'`). The two never meet: a CCN has
+ten digits, a RESES number a letter. A centre has one site,
 its address, keyed by the same code (`source` per extract: `es-regcess-c1`,
 `es-regcess-c2`, `es-regcess-e`), and one activity `{CCN}@{CCN}`. The regional
 code (`Código Autonómico`) is read only to find a centre's point in its
@@ -2159,9 +2198,20 @@ Alcala, 10`, `S.L.`, `Dra.`); no accent is added, but for a name's municipality,
 - Every care unit of a centre is stored as a qualification (`source =
 'oferta'`, `U.7` "Cardiología"), and its dependency (`source = 'dependencia'`,
   `PUBLIC` "Público" or `PRIVATE` "Privado").
+- RESES (#374): read from a row, the service number, name, typology, address,
+  municipality, postcode, phone and whether a public body or a private one runs it
+  (`Qualificació`, stored as the dependency). **Never read**: the holder's name
+  (`Titular`), tax number (`NIF`), capacity, registration date, district and
+  comarca. Only the typologies "Servei de residència assistida per a gent gran" (`RA`)
+  and "Servei de llar residència per a gent gran" (`LR`) are imported
+  (`ES_CARE_HOME`, listing `residencias`); every other service is counted in
+  `stats.sources.es-cat-reses.skipped`. The address is printed with its type of way
+  spelt out (`C.  Bonavista, 10-14` → `Carrer Bonavista, 10-14`); names are printed as
+  the register writes them, accents included. A phone more than three services share
+  is a group's, not stored.
 - GDPR objections: the rows of a suppressed centre code are dropped while parsing
   (`stats.suppressedLines`), and the purge of #116/#118 runs in the merge, as in
-  the other markets.
+  the other markets; a care home's objection is recorded under `ES-CAT-RESES`.
 
 ### Places and precision
 
@@ -2178,7 +2228,13 @@ Places (`directory.places`, `country = 'ES'`), from the IGN, imported once:
 
 A municipality's point is its capital population centre's (the IGN's `nuc` with
 the municipality flag), else its most populous centre's; 33 municipalities have
-none (8,099 of 8,132 located, 8,056 by their capital). A site is placed
+none (8,099 of 8,132 located, 8,056 by their capital).
+
+RESES gives a municipality's name (`Masnou, el`), not its code: a care home is placed
+in the municipality of the province of its postcode whose IGN name is the same
+without article, accent or punctuation (`municipalityKey`: `El Masnou`); a name two
+municipalities of a province share places neither, and a home whose municipality is
+not found is quarantined (all 1,051 were found on 3 December 2026). A site is placed
 (`stageEs` in `src/merge-es.ts`) in the municipality of the register's INE code,
 else in its province, **always**: a point never moves a page to another
 municipality.
@@ -2190,7 +2246,10 @@ The register publishes **no coordinates**. A site is located
 
 1. **A regional list's point**, joined on the code the register gives the centre
    (`Código Autonómico`, or the CCN for Madrid's pharmacies), at address precision
-   (`geo_precision = 'address'`, `geo_source` the list's id: a map pin).
+   (`geo_precision = 'address'`, `geo_source` the list's id: a map pin). A Catalan care
+   home, which shares no code with the directory of facilities, is joined on its INE
+   municipality and its name, which the directory copies from RESES (1,049 of 1,051
+   on 3 December 2026); a name two rows of a municipality share joins neither.
 2. Else **CartoCiudad's entrance of its address** (`src/sources/es/cartociudad.ts`,
    `geo_source = 'es-cartociudad'`): the register's address is asked for up to three
    times, stopping at the first exact answer: `<type> <name> <number>, <town>`,
@@ -2262,7 +2321,7 @@ León's: median 13 m, 90th percentile 500 m).
 ### Guards
 
 Per extract (`checkEsSource`): quarantine within 1%, floors of lines and centres
-(C1 50 and 30, C2 1,000 and 100, E 300 and 30; never approvable), and at most 5%
+(C1 50 and 30, C2 1,000 and 100, E 300 and 30, RESES 1,000 and 300; never approvable), and at most 5%
 more or fewer centres and 15% more or fewer bytes than the last successful run
 that read it (approvable). An extract that cannot be fetched, read or pass its
 floors is left out and keeps its centres (its centres are not counted missing);
@@ -2307,6 +2366,26 @@ WHERE source LIKE 'es-regcess-%' AND removed_at IS NULL GROUP BY 1, 2 ORDER BY 3
 SELECT max(finished_at) AS last_import, extract(day FROM now() - max(finished_at))::integer AS age_days
 FROM directory.etl_runs WHERE source = 'es' AND status = 'succeeded';
 ```
+
+### Measured run of Catalonia's lists (#374, files of 2 and 3 December 2026)
+
+Laptop, local PostGIS 17, as `apercura_etl`: the live extracts and lists imported by
+origin/main (bb714ad3, `--geocode-limit 0`), whose own dry run then changed nothing
+(0 of 114,942 pages), then a dry run of this change on the same files:
+
+|           |                                                                                                                                                                                |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| RESES     | 6,883 lines, 1,051 care homes (974 assisted residences, 77 residential homes), 5,832 other services left out, 0 quarantined, 51 shared numbers left out                        |
+| Directory | 1,050 care homes read; 1,049 joined, 1,010 at its point, 39 set aside as `far` (points tens of kilometres from their municipality: CartoCiudad asks for their address instead) |
+| Phones    | 75 REGCESS centres given the phone their register lacks (20 pharmacies, 55 dental clinics), 49 care homes given the directory's; sites with a phone 95,460 → 96,546            |
+| Pages     | 1,051 added (115,993 in all, every one in its municipality), 75 of 114,942 existing pages changed (0.07%), none unpublished; both breakers pass                                |
+
+What the Catalan lists add over REGCESS in Catalonia (15,271 centres): REGCESS
+already holds the pharmacies (3,322) and dental clinics (3,752) that the
+Generalitat lists (3,306 and 3,683 join on their regional code); the lists add their
+points (already used since #329) and the phones of 24 pharmacies and 90 clinics the
+register gives none (75 taken: for the others the list's number is not a valid one or
+a chain's, or the centre's point is set aside). The care homes are new places.
 
 ### Measured run (extracts of 26 November 2026)
 

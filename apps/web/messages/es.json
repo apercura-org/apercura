@@ -2136,6 +2136,7 @@
 			"policlinicas": "Policlínica",
 			"dentistas": "Clínica dental",
 			"farmacias": "Farmacia",
+			"residencias": "Residencia de mayores",
 			"psiquiatras": "Consulta de psiquiatría",
 			"oftalmologos": "Consulta de oftalmología",
 			"pediatras": "Consulta de pediatría",
@@ -2185,6 +2186,7 @@
 			"policlinica": "Policlínica",
 			"clinica-dental": "Clínica dental",
 			"farmacia": "Farmacia",
+			"residencia": "Residencia de mayores",
 			"krankenhaeuser": "Hospital",
 			"psychiatrische-kliniken": "Hospital psiquiátrico",
 			"kinderkliniken": "Hospital infantil",
@@ -2616,6 +2618,7 @@
 			"policlinicas": "Policlínicas",
 			"dentistas": "Dentistas",
 			"farmacias": "Farmacias",
+			"residencias": "Residencias de mayores",
 			"psiquiatras": "Psiquiatras",
 			"oftalmologos": "Oftalmólogos",
 			"pediatras": "Pediatras",
@@ -6808,9 +6811,9 @@
 			"directory": {
 				"heading": "Directorio: datos de los centros sanitarios",
 				"body": [
-					"Datos: el nombre del centro tal como está inscrito, su tipo (centro de salud, clínica dental, farmacia…), su oferta asistencial, si es público o privado, su dirección y municipio, y su número de teléfono cuando es el del propio centro, tal como los publica el Registro General de centros, servicios y establecimientos sanitarios (REGCESS) del Ministerio de Sanidad. Un centro que reclama su página puede añadir una presentación, idiomas, una foto y un horario.",
-					"Nunca se almacenan, aunque el registro los publica: el correo electrónico y el fax del centro y las fechas de sus autorizaciones; su código autonómico solo se lee para encontrar su punto en la lista de su comunidad. Un número de teléfono que el registro da para más de tres centros es el de una sede central y no se muestra. El registro no publica coordenadas: cada centro se sitúa en el punto que le da la lista de su comunidad, o si no en el portal de su dirección encontrado por CartoCiudad, o si no en el núcleo principal de su municipio.",
-					"Identificador: el código de centro normalizado (CCN) que el registro asigna a cada centro, al final de la dirección de la página.",
+					"Datos: el nombre del centro tal como está inscrito, su tipo (centro de salud, clínica dental, farmacia…), su oferta asistencial, si es público o privado, su dirección y municipio, y su número de teléfono cuando es el del propio centro, tal como los publica el Registro General de centros, servicios y establecimientos sanitarios (REGCESS) del Ministerio de Sanidad. Un centro que reclama su página puede añadir una presentación, idiomas, una foto y un horario. Las residencias de mayores de Cataluña proceden del registro de entidades, servicios y establecimientos sociales de la Generalitat (RESES): su nombre, tipo, dirección y municipio, teléfono, y si las gestiona una entidad pública o privada; nunca el nombre ni el NIF de su titular, su capacidad ni la fecha de su inscripción.",
+					"Nunca se almacenan, aunque el registro los publica: el correo electrónico y el fax del centro y las fechas de sus autorizaciones; su código autonómico solo se lee para encontrar su punto en la lista de su comunidad. Un número de teléfono que el registro da para más de tres centros es el de una sede central y no se muestra. El registro no publica coordenadas: cada centro se sitúa en el punto que le da la lista de su comunidad, o si no en el portal de su dirección encontrado por CartoCiudad, o si no en el núcleo principal de su municipio. Un teléfono que el registro no da puede proceder de la lista de su comunidad que da el punto del centro (Cataluña).",
+					"Identificador: el código de centro normalizado (CCN) que el registro asigna a cada centro, al final de la dirección de la página. Una residencia de Cataluña: el número que le da el registro de servicios sociales (S99001).",
 					"Finalidad: permitir al público encontrar un centro sanitario, saber dónde está y cómo contactarlo. Base jurídica: el interés legítimo (artículo 6.1.f del RGPD), ponderado más abajo.",
 					"Conservación: mientras el centro figure en el registro. Una página desaparece tras dos actualizaciones en las que el centro ya no figura en el registro; una página retirada tras una oposición no se vuelve a publicar nunca.",
 					"Información: los datos no proceden de los propios centros (artículo 14 del RGPD). Escribir a cada uno de ellos supondría un esfuerzo desproporcionado (artículo 14.5.b); este aviso, la página de datos y una nota en cada página hacen pública esta información."
@@ -6827,7 +6830,7 @@
 			"sources": {
 				"heading": "Fuentes",
 				"body": [
-					"Cada página se crea a partir del REGCESS, el registro que el Ministerio de Sanidad lleva conforme al Real Decreto 1277/2003, de autorización de centros sanitarios, y publica cada mes; su aviso legal autoriza la reutilización, comercial o no, citando la fuente y la fecha de la última actualización y sin desnaturalizar los datos (Ley 37/2007). Los lugares proceden del IGN (CC BY 4.0); los puntos de los centros en el mapa, de las listas de la Comunidad de Madrid, Castilla y León y Navarra (CC BY 4.0) y de la Generalitat de Catalunya (su licencia abierta), y de CartoCiudad (IGN, CC BY 4.0). Cada fuente se reutiliza con su atribución:"
+					"Cada página se crea a partir del REGCESS, el registro que el Ministerio de Sanidad lleva conforme al Real Decreto 1277/2003, de autorización de centros sanitarios, y publica cada mes; su aviso legal autoriza la reutilización, comercial o no, citando la fuente y la fecha de la última actualización y sin desnaturalizar los datos (Ley 37/2007). Las residencias de Cataluña proceden del registro de servicios sociales de la Generalitat (RESES). Los lugares proceden del IGN (CC BY 4.0); los puntos de los centros en el mapa, de las listas de la Comunidad de Madrid, Castilla y León y Navarra (CC BY 4.0) y de la Generalitat de Catalunya (licencia no indicada, en revisión), y de CartoCiudad (IGN, CC BY 4.0). Cada fuente se reutiliza con su atribución:"
 				]
 			},
 			"balancing": {
@@ -7032,7 +7035,7 @@
 	},
 	"DataEs": {
 		"metaTitle": "Datos y fuentes (España) · Apercura",
-		"metaDescription": "De dónde proceden las páginas españolas de Apercura: el registro de centros sanitarios del Ministerio de Sanidad (REGCESS), el IGN, y las listas autonómicas y CartoCiudad que sitúan los centros; las fechas de actualización y cómo corregir o retirar una página.",
+		"metaDescription": "De dónde proceden las páginas españolas de Apercura: el registro de centros sanitarios del Ministerio de Sanidad (REGCESS), el IGN, las listas autonómicas y CartoCiudad que sitúan los centros, y el registro de servicios sociales de Cataluña para sus residencias; las fechas de actualización y cómo corregir o retirar una página.",
 		"title": "Datos y fuentes",
 		"lead": "Cada página española se crea a partir de datos públicos. Aquí se indica de dónde proceden, en qué condiciones y con qué atribución, cuándo se actualizaron y cómo corregir o retirar una página.",
 		"status": {
@@ -7045,7 +7048,7 @@
 		},
 		"sources": {
 			"heading": "Fuentes",
-			"body": "El registro se reutiliza conforme al aviso legal del Ministerio de Sanidad, que autoriza la reutilización, comercial o no, siempre que se cite la fuente y la fecha de la última actualización y no se desnaturalicen los datos (Ley 37/2007); los datos del IGN y de CartoCiudad y las listas de la Comunidad de Madrid, Castilla y León y Navarra, con la licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0); las listas de la Generalitat de Catalunya, con su licencia abierta de uso de información, que exige citar la fuente y la fecha de la última actualización y no autoriza la sublicencia: sus puntos se muestran en estas páginas y nunca se ceden con otra licencia. Cada atribución se reproduce a continuación al pie de la letra, con la fecha de sus datos.",
+			"body": "El registro se reutiliza conforme al aviso legal del Ministerio de Sanidad, que autoriza la reutilización, comercial o no, siempre que se cite la fuente y la fecha de la última actualización y no se desnaturalicen los datos (Ley 37/2007); los datos del IGN y de CartoCiudad y las listas de la Comunidad de Madrid, Castilla y León y Navarra, con la licencia Creative Commons Reconocimiento 4.0 Internacional (CC BY 4.0). Las listas de la Generalitat de Catalunya no indican licencia propia: cada una remite a sus «condiciones de uso» y enlaza la página de licencias de la Generalitat, cuya licencia abierta de uso de información exige citar la fuente y la fecha de la última actualización y no autoriza la sublicencia. Su licencia está en revisión; entretanto se citan como pide esa página, sus datos solo se muestran en estas páginas y nunca se ceden con otra licencia. Cada atribución se reproduce a continuación al pie de la letra, con la fecha de sus datos.",
 			"caption": "Fuentes de datos del directorio español",
 			"columns": {
 				"source": "Fuente",
@@ -7079,12 +7082,20 @@
 					"frequency": "Cuando cambia la lista, por el Gobierno de Navarra"
 				},
 				"es-cat-farmacies": {
-					"use": "Puntos en el mapa de las farmacias de Cataluña, por su código autonómico",
+					"use": "Puntos en el mapa de las farmacias de Cataluña, por su código autonómico, y el teléfono de las que el registro no da",
 					"frequency": "Cada semana, por el Departament de Salut"
 				},
 				"es-cat-dentals": {
-					"use": "Puntos en el mapa de las clínicas dentales de Cataluña, por su código autonómico",
+					"use": "Puntos en el mapa de las clínicas dentales de Cataluña, por su código autonómico, y el teléfono de las que el registro no da",
 					"frequency": "Cada semana, por el Departament de Salut"
+				},
+				"es-cat-reses": {
+					"use": "Residencias de mayores de Cataluña (residencias asistidas y hogares residencia): nombres, direcciones, municipios, teléfonos, públicas o privadas",
+					"frequency": "Cada semana, por el Departament de Drets Socials i Inclusió"
+				},
+				"es-cat-equipaments": {
+					"use": "Puntos en el mapa de las residencias de Cataluña, por su municipio y su nombre, y el teléfono de las que el registro no da",
+					"frequency": "Cada semana, por la Generalitat de Catalunya"
 				},
 				"es-cartociudad": {
 					"use": "Puntos en el mapa de los demás centros: el portal de su dirección, en el municipio que indica el registro",
@@ -7103,21 +7114,22 @@
 			},
 			"reuse": "Reutilización autorizada (Ley 37/2007)",
 			"ccBy": "CC BY 4.0",
-			"catalanLicence": "Llicència oberta d’ús d’informació – Catalunya",
+			"catalanLicence": "Licencia no indicada: en revisión",
 			"odbl": "ODbL",
 			"conditionsHeading": "Condiciones del Ministerio de Sanidad",
 			"conditions": "El registro se muestra tal como se publica: nombres en minúsculas con mayúscula inicial, solo los datos propios del centro, sin alterar nunca su sentido. Cada página española cita la fuente y la fecha de su última actualización, y la fuente de su punto en el mapa.",
 			"legalNotice": "Aviso legal del Ministerio de Sanidad",
 			"ignLicence": "Licencia del IGN (Orden FOM/2807/2015)",
-			"catalanTerms": "La licencia abierta de la Generalitat de Catalunya",
+			"catalanTerms": "Las condiciones de uso de la Generalitat de Catalunya",
 			"cartociudadTerms": "Las condiciones de uso de CartoCiudad"
 		},
 		"coverage": {
 			"heading": "Centros incluidos",
 			"body": [
 				"Se generan páginas para los tipos de centro sanitario que visitan los pacientes, según el tipo de centro del registro. Una consulta médica o de otro profesional sanitario figura en el listado de su unidad asistencial principal; sus demás unidades se muestran en su página.",
+				"Las residencias de mayores no figuran en el registro, que recoge centros sanitarios. En Cataluña proceden del registro de entidades, servicios y establecimientos sociales de la Generalitat (RESES): sus residencias asistidas y hogares residencia para personas mayores. En el resto de España aún no se listan. Los demás servicios sociales del registro quedan fuera, entre ellos los hogares de personas en riesgo de exclusión o en crisis, cuyas direcciones nunca se publican.",
 				"Quedan fuera: los demás centros con internamiento, los centros móviles, los centros de diagnóstico, de diálisis, de reproducción humana asistida, de cirugía mayor ambulatoria y de transfusión, los bancos de tejidos, los centros de salud mental, los centros de reconocimiento, los demás centros especializados y proveedores, los servicios dentro de un centro y los establecimientos distintos de las farmacias (botiquines, ópticas, ortopedias y establecimientos de audioprótesis).",
-				"El registro no publica coordenadas. Un centro se muestra en su dirección cuando una fuente da su punto: la lista de su comunidad autónoma (Madrid, Castilla y León, Navarra, Cataluña), por el código que el registro da al centro, o si no el portal de su dirección en CartoCiudad, el geocodificador del IGN, en el municipio que indica el registro. Un punto que situaría el centro en otro municipio, o que comparten muchos centros, se descarta: la página permanece en su municipio. En otro caso, el centro se sitúa en el núcleo principal de su municipio (IGN), y su posición en el mapa y su distancia son las del municipio."
+				"El registro no publica coordenadas. Un centro se muestra en su dirección cuando una fuente da su punto: la lista de su comunidad autónoma (Madrid, Castilla y León, Navarra, Cataluña), por el código que el registro da al centro, o si no el portal de su dirección en CartoCiudad, el geocodificador del IGN, en el municipio que indica el registro. Un punto que situaría el centro en otro municipio, o que comparten muchos centros, se descarta: la página permanece en su municipio. En otro caso, el centro se sitúa en el núcleo principal de su municipio (IGN), y su posición en el mapa y su distancia son las del municipio. Una residencia de Cataluña se busca en el directorio de equipamientos de la Generalitat por su municipio y su nombre."
 			],
 			"kinds": {
 				"ES_HOSPITAL": "Hospitales (C11 a C14)",
@@ -7127,7 +7139,8 @@
 				"ES_OTHER_PRACTICE": "Consultas de otros profesionales sanitarios, por unidad asistencial principal (C22)",
 				"ES_POLYCLINIC": "Centros polivalentes (C24)",
 				"ES_DENTAL": "Clínicas dentales (C251)",
-				"ES_PHARMACY": "Oficinas de farmacia (E1)"
+				"ES_PHARMACY": "Oficinas de farmacia (E1)",
+				"ES_CARE_HOME": "Residencias de mayores, en Cataluña (RESES)"
 			},
 			"kindsLabel": "Importados (tipo del registro)"
 		},
@@ -7138,6 +7151,7 @@
 			],
 			"list": [
 				"/es/centro/clinica-dental-ejemplo-centro-1328900001: el código de centro 1328900001.",
+				"/es/centro/residencia-exemple-s99001: una residencia de Cataluña, por el número S99001 que le da el registro de servicios sociales.",
 				"El código autonómico del centro solo se lee para encontrar su punto en la lista de su comunidad, y no se muestra; no se usa el NIF de su titular."
 			]
 		},
@@ -7149,6 +7163,7 @@
 			],
 			"list": [
 				"Nombre, dirección, tipo de centro, oferta asistencial: el titular del centro lo comunica a la consejería de sanidad de su comunidad autónoma, que autorizó el centro e inscribe el cambio en el registro.",
+				"Residencias de Cataluña: su titular lo comunica al Departament de Drets Socials i Inclusió, que lleva el registro de servicios sociales.",
 				"Número de teléfono: del mismo modo, ante la consejería de sanidad de la comunidad autónoma."
 			],
 			"formTitle": "Notificar un error",

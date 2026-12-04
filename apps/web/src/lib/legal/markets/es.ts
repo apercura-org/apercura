@@ -43,15 +43,26 @@ const SANIDAD_LEGAL_NOTICE = "https://www.sanidad.gob.es/avisoLegal/home.htm";
 /** The IGN's licence of its data (CC BY 4.0, Orden FOM/2807/2015). */
 const IGN_LICENCE = "https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf";
 
-/** The Generalitat de Catalunya's open licence of its data, under which its lists are reused. */
-const CATALAN_LICENCE =
-	"https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies/";
+/**
+ * The Generalitat de Catalunya's conditions of use, to which its datasets refer ("See Terms of
+ * Use") without naming a licence of their own (#374).
+ */
+const CATALAN_TERMS =
+	"https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/";
 
 /** CartoCiudad's terms: free use with the credit «CC BY 4.0 www.scne.es/productos.html#CartoCiudad». */
 const CARTOCIUDAD_TERMS = "https://www.cartociudad.es/web/portal/faq";
 
-/** The Catalan lists, under the Generalitat's open licence (the others are REGCESS's or CC BY). */
-const CATALAN_SOURCES: ReadonlySet<string> = new Set(["es-cat-farmacies", "es-cat-dentals"]);
+/**
+ * The Generalitat de Catalunya's lists, whose licence is not stated and under review (the others
+ * are REGCESS's or CC BY).
+ */
+const CATALAN_SOURCES: ReadonlySet<string> = new Set([
+	"es-cat-farmacies",
+	"es-cat-dentals",
+	"es-cat-reses",
+	"es-cat-equipaments",
+]);
 
 /** The legal notice's facts (no host: it appears among the privacy page's processors). */
 const NOTICE_FACTS_ES = [
@@ -221,7 +232,7 @@ export const spainLegal: MarketLegal = {
 								{ kind: "external", href: IGN_LICENCE, label: "sources.ignLicence", inline: true },
 								{
 									kind: "external",
-									href: CATALAN_LICENCE,
+									href: CATALAN_TERMS,
 									label: "sources.catalanTerms",
 									inline: true,
 								},

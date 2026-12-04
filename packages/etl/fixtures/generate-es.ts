@@ -28,6 +28,7 @@ import {
 	esQueries,
 } from "../src/sources/es/cartociudad";
 import { ES_POINT_LISTS } from "../src/sources/es/points";
+import { ES_SOURCES } from "../src/sources/es/types";
 
 export const ES_FIXTURES = join(import.meta.dirname, "es");
 
@@ -226,6 +227,8 @@ export const ES_ANCHORS = {
 	plainPractice: "1328900012",
 	/** A Madrid pharmacy the register names by its regional number only (`1000`). */
 	numberedPharmacy: "1328900013",
+	/** A Barcelona pharmacy without a number in the register, whose phone Catalonia's list gives. */
+	catalanPhone: "0908900014",
 } as const;
 
 /** The fictitious centres of the fixture, deterministic. */
@@ -386,6 +389,16 @@ export function esCases(): EsCase[] {
 		street: "DE LA PRUEBA",
 		number: "15",
 		phone: "910000013",
+		units: "",
+	});
+	add({
+		...base("08019", 14),
+		id: ES_ANCHORS.catalanPhone,
+		listing: "E",
+		type: TYPES.E1,
+		name: "FARMACIA EXEMPLE GRACIA",
+		// No number in the register: Catalonia's list gives it one (#374).
+		phone: "000000000",
 		units: "",
 	});
 
@@ -969,16 +982,23 @@ export function navarraPharmaciesZip(): Buffer {
 	]);
 }
 
-/** A Catalan list: the columns read, a holder's name never read, WGS 84 points. */
+/** A Catalan list: the columns read, a holder's name never read, WGS 84 points, a phone. */
 function catalanCsv(
 	codeColumn: string,
-	rows: { code: string; type?: string; municipality: string; point: [number, number] }[],
+	rows: {
+		code: string;
+		type?: string;
+		municipality: string;
+		point: [number, number];
+		phone?: string;
+	}[],
 	withType: boolean,
 ): string {
 	const header = [
 		codeColumn,
 		"Titular",
 		...(withType ? ["Codi tipus establiment"] : []),
+		"Telèfon",
 		"Codi municipi",
 		"Longitud",
 		"Latitud",
@@ -987,6 +1007,7 @@ function catalanCsv(
 		row.code,
 		'"TITULAR FICTICIO, SL"',
 		...(withType ? [row.type ?? "F"] : []),
+		row.phone ?? "",
 		row.municipality,
 		`${row.point[0]}`,
 		`${row.point[1]}`,
@@ -994,7 +1015,13 @@ function catalanCsv(
 	return `${[header, ...lines].map((line) => line.join(",")).join("\n")}\n`;
 }
 
-/** Catalonia's establishments: its first Barcelona pharmacy, and an optician (not read). */
+/** The phone Catalonia's establishments give the Barcelona pharmacy the register gives none. */
+export const ES_CATALAN_PHONE = "932990014";
+
+/**
+ * Catalonia's establishments: its first Barcelona pharmacy (the anchor without a number in the
+ * register, to which it gives one), and an optician (not read).
+ */
 export function catalanPharmaciesCsv(set: EsFixtureSet = ES_CENTRES): string {
 	const [pharmacy] = casesOf(set, "08019", TYPES.E1);
 	return catalanCsv(
@@ -1005,8 +1032,15 @@ export function catalanPharmaciesCsv(set: EsFixtureSet = ES_CENTRES): string {
 				type: "F",
 				municipality: "08019",
 				point: [2.1601, 41.3902],
+				phone: ES_CATALAN_PHONE,
 			},
-			{ code: "V08999999", type: "V", municipality: "08019", point: [2.17, 41.39] },
+			{
+				code: "V08999999",
+				type: "V",
+				municipality: "08019",
+				point: [2.17, 41.39],
+				phone: "932990099",
+			},
 		],
 		true,
 	);
@@ -1026,6 +1060,243 @@ export function catalanDentalsCsv(set: EsFixtureSet = ES_CENTRES): string {
 		],
 		false,
 	);
+}
+
+/**
+ * Catalonia's register of social services (RESES, #374): made-up care homes for older people
+ * and other services. The anchors the tests read: `ES_CARE_HOMES`.
+ */
+export const ES_CARE_HOMES = {
+	/** An assisted residence in Barcelona, located by the directory of facilities (and its phone). */
+	located: "S99001",
+	/** A residential home in L'Hospitalet with no row in the directory: its municipality's point. */
+	unlocated: "S99002",
+	/** A Barcelona home whose name two rows of the directory share: neither joins. */
+	ambiguous: "S99003",
+	/** A home for people at risk of exclusion: never read. */
+	excluded: "S99004",
+	/** A home in a municipality the places do not know: quarantined. */
+	unknownMunicipality: "S99005",
+	/** Care homes of the filler, after the anchors (enough for the list's floors). */
+	filler: 320,
+	/** Other services of the filler (day centres, home help…), never read. */
+	otherServices: 700,
+} as const;
+
+/** The care homes the fixture imports: the located, unlocated and ambiguous ones, and the filler. */
+export const ES_CARE_HOME_PAGES = 3 + ES_CARE_HOMES.filler;
+
+/** The point and phone the directory of facilities gives the located care home. */
+export const ES_CARE_HOME_POINT = { longitude: 2.1612, latitude: 41.3961, phone: "932990001" };
+
+const RESES_HEADER = [
+	"Registre",
+	"Nom",
+	"Tipologia",
+	"Inscripció ",
+	"Capacitat",
+	"Adreça",
+	"Municipi",
+	"Districte",
+	"CP",
+	"Comarca",
+	"Telèfon",
+	"Titular",
+	"Qualificació",
+	"NIF",
+];
+
+const RESIDENCE = "Servei de residència assistida per a gent gran de caràcter temporal o permanent";
+const HOME = "Servei de llar residència per a gent gran de caràcter temporal o permanent";
+
+/** A made-up word as a name writes it (`Ejemplo`). */
+const cased = (word = "") => `${word.slice(0, 1)}${word.slice(1).toLowerCase()}`;
+
+/** A CSV field, quoted when it holds a comma or a quote. */
+const csvField = (value: string) =>
+	/[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+
+type ResesRow = {
+	id: string;
+	name: string;
+	typology: string;
+	address: string;
+	municipality: string;
+	postcode: string;
+	phone: string;
+	qualification: string;
+};
+
+/** The care homes and services of the fixture, in order. */
+export function resesRows(): ResesRow[] {
+	const rows: ResesRow[] = [
+		{
+			id: ES_CARE_HOMES.located,
+			name: "Residència Exemple",
+			typology: RESIDENCE,
+			address: "C.  Ficticia, 12, baixos",
+			municipality: "Barcelona",
+			postcode: "08001",
+			phone: "",
+			qualification: "Entitat privada d'iniciativa social",
+		},
+		{
+			id: ES_CARE_HOMES.unlocated,
+			name: "Llar Residència Mostra",
+			typology: HOME,
+			address: "Pça.de la Prova, 3",
+			municipality: "Hospitalet de Llobregat, L'",
+			postcode: "08901",
+			phone: "933990002",
+			qualification: "Entitat d'iniciativa pública",
+		},
+		{
+			id: ES_CARE_HOMES.ambiguous,
+			name: "Residència Duplicada",
+			typology: RESIDENCE,
+			address: "Av. Inventada, 40",
+			municipality: "Barcelona",
+			postcode: "08001",
+			phone: "933990003",
+			qualification: "Entitat privada d'iniciativa mercantil",
+		},
+		{
+			id: ES_CARE_HOMES.excluded,
+			name: "Llar Acollida Secreta",
+			typology:
+				"Servei de residència temporal per a persones adultes en situació d'exclusió social",
+			address: "C.  Amagada, 1, 2n 1a",
+			municipality: "Barcelona",
+			postcode: "08001",
+			phone: "933990004",
+			qualification: "Entitat privada d'iniciativa social",
+		},
+		{
+			id: ES_CARE_HOMES.unknownMunicipality,
+			name: "Residència Vila Inventada",
+			typology: RESIDENCE,
+			address: "C.  Major, 5",
+			municipality: "Vilainventada del Camp",
+			postcode: "08999",
+			phone: "933990005",
+			qualification: "Entitat privada d'iniciativa mercantil",
+		},
+	];
+	for (let index = 0; index < ES_CARE_HOMES.filler; index++) {
+		const barcelona = index % 4 !== 0;
+		rows.push({
+			id: `S9${String(1000 + index).padStart(4, "0")}`,
+			name: `Residència Fictícia ${cased(WORDS[index % WORDS.length])} ${index + 1}`,
+			typology: index % 5 === 0 ? HOME : RESIDENCE,
+			address: `C.  ${cased(WORDS[(index + 3) % WORDS.length])}, ${(index % 80) + 1}`,
+			municipality: barcelona ? "Barcelona" : "Hospitalet de Llobregat, L'",
+			postcode: barcelona ? "08001" : "08901",
+			phone: `93399${String(1000 + index).padStart(4, "0")}`,
+			qualification:
+				index % 3 === 0 ? "Entitat d'iniciativa pública" : "Entitat privada d'iniciativa mercantil",
+		});
+	}
+	for (let index = 0; index < ES_CARE_HOMES.otherServices; index++) {
+		rows.push({
+			id: `S9${String(5000 + index).padStart(4, "0")}`,
+			name: `Servei Fictici ${index + 1}`,
+			typology:
+				index % 2 === 0
+					? "Servei d'ajuda a domicili"
+					: "Servei de centre de dia per a gent gran de caràcter temporal o permanent",
+			address: `C.  Imaginaria, ${index + 1}`,
+			municipality: "Barcelona",
+			postcode: "08001",
+			phone: "934990000",
+			qualification: "Entitat privada d'iniciativa social",
+		});
+	}
+	return rows;
+}
+
+/** RESES's CSV: the columns as the register writes them, a made-up holder and tax number. */
+export function resesCsv(): string {
+	const lines = resesRows().map((row) =>
+		[
+			row.id,
+			row.name,
+			row.typology,
+			"2003-01-01",
+			"40",
+			row.address,
+			row.municipality,
+			"",
+			row.postcode,
+			"Barcelonès",
+			row.phone,
+			"Titular Ficticia, SL",
+			row.qualification,
+			"B00000000",
+		]
+			.map(csvField)
+			.join(","),
+	);
+	return `${[RESES_HEADER.join(","), ...lines].join("\n")}\n`;
+}
+
+/**
+ * "Equipaments de Catalunya": the located care home (its point and phone), the two rows that
+ * share the ambiguous home's name, and a health centre (not read).
+ */
+export function catalanEquipamentsCsv(): string {
+	const header = [
+		"Identificador",
+		"Àlies",
+		"Nom",
+		"Categoria",
+		"Via",
+		"Codi postal",
+		"Població",
+		"Codi del municipi",
+		"Telèfon principal",
+		"Longitud",
+		"Latitud",
+		"Correu electrònic",
+		"Propietats addicionals",
+	];
+	const category = `Serveis socials especialitzats|Serveis adreçats a persones grans amb dependència o risc social|${RESIDENCE}|`;
+	const row = (id: string, name: string, kind: string, point: [number, number], phone: string) =>
+		[
+			id,
+			name,
+			name,
+			kind,
+			"C.  Ficticia, 12",
+			"8001",
+			"Barcelona",
+			"80193",
+			phone,
+			`${point[0]}`,
+			`${point[1]}`,
+			"residencia@example.invalid",
+			"Qualificacio|Entitat privada|Titular|Titular Ficticia, SLCapacitat|40",
+		]
+			.map(csvField)
+			.join(",");
+	const lines = [
+		row(
+			"99000001",
+			"Residència Exemple",
+			category,
+			[ES_CARE_HOME_POINT.longitude, ES_CARE_HOME_POINT.latitude],
+			ES_CARE_HOME_POINT.phone,
+		),
+		row("99000002", "Residència Duplicada", category, [2.17, 41.4], "933990093"),
+		row("99000003", "Residència Duplicada", category, [2.18, 41.41], "933990094"),
+		row(
+			"99000004",
+			"CAP Exemple",
+			"Salut|Centres sanitaris|1. Centres d'atenció primària (CAP)|",
+			[2.15, 41.38],
+			"933990095",
+		),
+	];
+	return `${[header.join(","), ...lines].join("\n")}\n`;
 }
 
 /**
@@ -1096,6 +1367,9 @@ export function writeEsFixtures(dir: string, set: EsFixtureSet = ES_CENTRES) {
 	writeFileSync(join(dir, ES_POINT_LISTS["es-navarra-farmacias"].file), navarraPharmaciesZip());
 	writeFileSync(join(dir, ES_POINT_LISTS["es-cat-farmacies"].file), catalanPharmaciesCsv(set));
 	writeFileSync(join(dir, ES_POINT_LISTS["es-cat-dentals"].file), catalanDentalsCsv(set));
+	// Catalonia's care homes and the directory that locates them (#374).
+	writeFileSync(join(dir, ES_SOURCES["es-cat-reses"].file), resesCsv());
+	writeFileSync(join(dir, ES_POINT_LISTS["es-cat-equipaments"].file), catalanEquipamentsCsv());
 	writeFileSync(
 		join(dir, "cartociudad.json"),
 		`${JSON.stringify(cartociudadFixture(set), null, "\t")}\n`,
