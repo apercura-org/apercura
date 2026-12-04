@@ -308,4 +308,61 @@ describe.skipIf(!url)("etl:release-tasks on a fresh database", () => {
 			interruptions: 0,
 		});
 	});
+
+	it("publishes the states the runner derives, without its details (#382)", async () => {
+		// Every task the tests above ran, in the runner's order.
+		const tasks: ReleaseTask[] = [
+			...TASKS,
+			...["t-outbox", "t-lv", "t-lv-narrow", "t-lv-phones", "t-redeployed"].map(
+				(id): ReleaseTask => ({ id, command: "etl:outbox", args: [], reason: "test" }),
+			),
+			{
+				id: "t-after-redeployed",
+				command: "etl:outbox",
+				args: [],
+				reason: "test",
+				after: ["t-redeployed"],
+			},
+		];
+		const listed = await listReleaseTasks(sql, tasks);
+		// As the web app reads it: its own role, through the function only.
+		const published = await sql.begin(async (tx) => {
+			await tx`SET LOCAL ROLE apercura_app`;
+			return tx<
+				{
+					taskId: string;
+					state: string;
+					attempts: number;
+					failures: number;
+					interruptions: number;
+					failureClass: string | null;
+					blockClass: string | null;
+					approvalBound: string | null;
+					blockedGuards: { name: string; approvable: boolean; share: number | null }[] | null;
+				}[]
+			>`
+				SELECT task_id AS "taskId", state, attempts, failures, interruptions,
+					failure_class AS "failureClass", block_class AS "blockClass",
+					approval_bound AS "approvalBound", blocked_guards AS "blockedGuards"
+				FROM directory.release_task_status()
+			`;
+		});
+		const byId = new Map(published.map((row) => [row.taskId, row]));
+		for (const task of listed) {
+			expect(byId.get(task.id), task.id).toMatchObject({
+				state: task.state,
+				attempts: task.attempts,
+				failures: task.failures,
+				interruptions: task.interruptions,
+			});
+		}
+		expect(byId.get("t-broken")).toMatchObject({ failureClass: "import_failed", blockClass: null });
+		const narrow = byId.get("t-lv-narrow");
+		expect(narrow).toMatchObject({ blockClass: "above_approval_bound", failureClass: null });
+		expect(Number(narrow?.approvalBound)).toBe(0.01);
+		expect(narrow?.blockedGuards?.map((guard) => [guard.name, guard.approvable])).toEqual([
+			["breaker.modified", true],
+		]);
+		expect(Number(narrow?.blockedGuards?.[0]?.share)).toBeGreaterThan(0.1);
+	});
 });
