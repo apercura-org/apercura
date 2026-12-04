@@ -67,6 +67,18 @@ sets the conditions of its re-use, though it does not oblige a region to publish
 does not wait for the answers**: a region's list joins the import (`packages/etl/src/sources/se`)
 once it is open. ROADMAP.md lists sending it as a founder action.
 
+**Sent on 3 December 2026** to the twenty regions. Answers so far (4 December 2026; tracking:
+[README](README.md#tracking)):
+
+- **Kronoberg** sent a link to its public PDF of its 32 health centres (name, the operator's legal
+  form, the head of each centre with an e-mail address, a link to 1177). It gives no address and
+  states no licence, so it is not imported; the staff's names and e-mail addresses are never read.
+  The file is archived, with its provenance, in the private repository `apercura-data`.
+- **Dalarna**, **Kalmar** and **Västerbotten** keep no such list: Dalarna and Kalmar point to
+  1177's directory ("Hitta vård"), Västerbotten to its web page of the health centres' contact
+  details.
+- **Skåne**, **Gotland** and **Värmland** registered the request.
+
 ### Brev (svenska)
 
 **Ämne: Begäran om vårdcentralerna i vårdvalet som öppna data**

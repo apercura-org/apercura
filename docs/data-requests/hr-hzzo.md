@@ -55,6 +55,9 @@ data.gov.hr with the Otvorena dozvola and refresh them, (2) keep the four lists 
 (their file names change every month: `web_opca_102026.xlsx`), (3) publish the pharmacy and hospital
 lists as `.xlsx` or CSV as well as `.xls`.
 
+**Sent on 3 December 2026**, the "Dozvola" paragraph rewritten into those three requests, to the
+information officer with a copy to the DPO ([tracking](README.md#tracking)).
+
 | Item              | Value                                                                                                                                                                                   |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Recipient         | Hrvatski zavod za zdravstveno osiguranje (HZZO), n/p službenik za informiranje, Margaretska 3, 10000 Zagreb; copy to the DPO                                                            |

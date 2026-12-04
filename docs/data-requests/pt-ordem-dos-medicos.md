@@ -1,6 +1,7 @@
 # Portugal: Ordem dos Médicos, re-use of the public register of doctors
 
-> Ready to send. Checked 2026-11-25. Not legal advice. Tracking: [README](README.md).
+> Sent 2026-12-03; receipt acknowledged on 2026-12-04. Checked 2026-11-25. Not legal advice.
+> Tracking: [README](README.md).
 
 | Item              | Value                                                                                                                                                                           |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

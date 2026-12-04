@@ -1,11 +1,12 @@
 # Switzerland: Stiftung Refdata, consent to republish GLN partner data
 
-> Ready to send. Checked 2026-11-25. Not legal advice. Tracking: [README](README.md).
+> Sent 2026-12-03 to `info@refdata.ch`, which refused it (550 5.4.1 Access denied); resent the same
+> day to the addresses below. Checked 2026-11-25. Not legal advice. Tracking: [README](README.md).
 
 | Item              | Value                                                                                           |
 | ----------------- | ----------------------------------------------------------------------------------------------- |
 | Recipient         | Stiftung Refdata, Baarerstrasse 2, 6300 Zug                                                     |
-| Channel           | Email to `info@refdata.ch`                                                                      |
+| Channel           | Email to `partner@refdata.ch`, copy `admin@refdata.ch` (refdata.ch/de/kontakt, 2026-12-03)      |
 | Legal basis       | **None.** Refdata is a private non-profit foundation; this is a request for its written consent |
 | Response deadline | None                                                                                            |
 | Redress           | None                                                                                            |
