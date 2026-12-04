@@ -4952,8 +4952,9 @@ bun run etl:si --approve=<run_id>        # accept what a blocked run reported
 
 A Slovenian page is a **doctor**: a family doctor, a children's and school
 doctor, a gynaecologist or a dentist, named as the insurer publishes them, with
-each practice the lists give and whether the doctor still takes new patients
-there. No other specialist is listed: the Medical Chamber's register
+each practice the lists give, at the locations where the insurer's workbook of
+locations says the doctor works, with the location's phone, and whether the
+doctor still takes new patients there. No other specialist is listed: the Medical Chamber's register
 (Zdravniška zbornica Slovenije) forbids republication without permission and is
 never read ([`docs/data-requests/si.md`](./data-requests/si.md)).
 
@@ -4992,8 +4993,51 @@ prepared; the data page says so. A list's columns are found by their headers
 zdravnika, Šifra ZZZS dejavnosti, Zdravnik še sprejema zavarovane osebe): a
 workbook without them is left out.
 
-`ETL_SI_PAGE_URL` overrides the insurer's page, `ETL_SI_PLACES_URL` the
-register's service. Every other candidate (the Medical Chamber's register, the
+### ZZZS's workbook of the doctors' locations
+
+ZZZS also publishes, at a stable address, a workbook of the personal doctors'
+locations, `https://api.zzzs.si/lokacijeOC/LokacijeZdrDelavcevOC.xlsx`,
+regenerated every day ("Datum in čas priprave: 03.12.2026 07:30:02", recorded
+as the file's `lastModified`, key `si-zzzs-lok`). It is not on podatki.gov.si
+and **no licence is stated** with it; ZZZS's site terms ask that the source be
+named. Its re-use was requested from ZZZS on 3 December 2026
+([`docs/data-requests/si.md`](./data-requests/si.md#where-the-doctors-work));
+the owner decided to read it meanwhile (#372). Its credit names the insurer and
+the file, never a licence: `Vir: Zavod za zdravstveno zavarovanje Slovenije
+(ZZZS), Lokacije osebnih zdravnikov, stanje {date}`, on every Slovenian page
+once an import has read it, on the privacy notice and on `/si/podatki`, whose
+row says "No licence stated · re-use requested from ZZZS on 3 December 2026"
+and links ZZZS's legal notices.
+
+One sheet, one row per doctor, activity, contract and location, its columns
+found by their headers: `Šifra ZZZS dejavnosti`, `RIZDDZ številka pogodbenega
+izvajalca` (the lists' `Šifra izvajalca`), `RIZDDZ številka izbranega osebnega
+zdravnika` (the lists' `Šifra zdravnika`), `RIZDDZ številka izvajalca` (whose
+location it is, another provider's at times), `RIZDDZ številka lokacije
+izvajalca` (`0` is the seat), `Ulica in hišna številka lokacije`, `Naselje
+lokacije`, `Poštna številka in naziv pošte lokacije` and `Telefonska številka`.
+It names no doctor. Never read: the activity's and the service's names, the
+doctor's titles (`Znanstveni naziv`, `Strokovni naziv`).
+
+A row of the lists (doctor, provider, activity) takes the workbook's locations
+of the same doctor and activity under the same contract; when the provider
+numbers differ, the location of the same doctor and activity at the very
+address the list gives (its phone, then). It is practised at each of them (a
+doctor who works at two locations has two practices); a row the workbook does
+not know stays at the provider's seat the list gives. A practice is keyed by
+its provider and its address as before, so a doctor at the seat keeps the
+practice they had. Its phone is the one most of its rows' locations give (the
+smallest on a tie), in E.164 (`toE164Si`; a cell that gives two numbers apart
+with spaces gives its first; numbers of the `08` range are read). On
+3 December 2026: 2,667 rows for 2,282 doctors, 2,494 of the lists' activities
+(the others: a care home's practice `302002` and other activities of no list,
+skipped); 2,354 of the lists' 3,124 rows matched, 722 of them practised away
+from the seat, 57 at several locations; 770 rows of doctors the workbook does
+not know kept their seat; 70 phones unreadable (an area code left out, a digit
+too many), dropped.
+
+`ETL_SI_PAGE_URL` overrides the insurer's page, `ETL_SI_LOCATIONS_URL` the
+workbook of locations, `ETL_SI_PLACES_URL` the register's service. Every other candidate (the Medical Chamber's register, the
 insurer's monthly lists of active doctors, the Ministry of Health's list of
 pharmacies) and why it is not imported:
 [`docs/data-requests/si.md`](./data-requests/si.md).
@@ -5001,7 +5045,8 @@ pharmacies) and why it is not imported:
 ### Fetching
 
 A run reads the insurer's page once (one GET), then downloads the three
-workbooks one after the other with a pause of 2 seconds between them, with the
+workbooks and the workbook of locations one after the other with a pause of 2
+seconds between them, with the
 ETL's user agent (`apercura-etl (open data import; https://github.com/apercura-org/apercura)`),
 once a week. The site's `robots.txt` has `Disallow: /*cHash`, a rule against
 non-speaking URLs for search engines, and the download links carry a `cHash`:
@@ -5011,6 +5056,11 @@ acknowledgement ([`docs/data-requests/si.md`](./data-requests/si.md#how-to-ask))
 When the page cannot be read, or no longer links one of the three lists, or
 links one twice, nothing is guessed: the run fails (exit code 1) and every page
 stays as it was. A workbook that cannot be downloaded is left out on its own.
+Without the workbook of locations (`sourceErrors.lok`, exit code 3), the lists'
+rows are at the seats the lists give: the pages of every doctor it had placed
+elsewhere move back, and the circuit breaker stops that run for review. A run
+without every list, or without the workbook, keeps the phone of a practice it
+gives none (the rows that gave it may be in a list left out).
 
 ### Identifiers and deduplication
 
@@ -5046,7 +5096,10 @@ the list's date. Never read or stored: the ZZZS regional unit (Območna enota
 izvajalca), the employment share (Obseg zaposlitve), the number of registered
 patients and the capitation figures, the trainee flag (Specializant), the
 general practice list's obligation to accept newborns. The lists have no
-e-mail, phone, private address or gender, and none is derived.
+e-mail, phone, private address or gender, and none is derived. From the
+workbook of locations: the location's street, settlement, postcode, post office
+and phone, matched by the doctor's number; the phone is the location's (a
+practice's line), shown with its practice.
 
 Rows skipped on purpose (`stats.sources.{list}.skipped`): totals lines, and
 rows whose activity is none of the eight above.
@@ -5066,9 +5119,11 @@ in `directory.meta` (`si:locator`, about 2 MB) and written by
 
 The lists give no coordinates and no geocoder is called. A practice is placed
 by the locator, best first: a register street of a settlement of its postal
-area, a village named in its address (`ZADOBROVA 49 B`), the settlement of its
-post office (`3212 VOJNIK`), else the settlement nearest its postal area's
-centre. It is located at its street's or settlement's point (`city` precision,
+area (in the settlement the workbook of locations names, when it names one), a
+village named in its address (`ZADOBROVA 49 B`), the settlement of its postal
+area the workbook names (`LAHOV GRABEN` under `3273 JURKLOŠTER`), the settlement
+of its post office (`3212 VOJNIK`), else the settlement nearest its postal
+area's centre. It is located at its street's or settlement's point (`city` precision,
 `geo_source = 'centroid'`: no map pin, distances said to be approximate).
 
 An address's town line is its post office (`3211 Škofja vas`), not the
@@ -5080,8 +5135,8 @@ of Slovenian pages only; no other market's payload, or its hash, changes.
 
 Per list (`SI_LIMITS` in `src/guards.ts`): the workbook between 2 KB and 20 MB
 with its header row, at most 1% of its lines quarantined and a floor of rows
-(general practice 500, gynaecologists 100, dentists 350), never approvable: a
-broken file, not an unusual one. Then at most 5% more or fewer doctors and 15%
+(general practice 500, gynaecologists 100, dentists 350, the workbook of
+locations 900), never approvable: a broken file, not an unusual one. Then at most 5% more or fewer doctors and 15%
 more or fewer bytes than the last successful run that read the list
 (approvable). After staging, 98% of the practices placed in their municipality
 (`si.places`, approvable), and the circuit breakers on Slovenia's own pages as
@@ -5096,8 +5151,8 @@ exit codes as for Austria. The lists change every day, so a weekly run rarely
 finds them unchanged; unchanged workbooks (same checksums) end the run.
 `--force` reruns anyway, `--offline` sends no cache tags to the app, `--work-dir` keeps
 the downloads, `--source-dir` (or `ETL_SI_SOURCE_DIR`) reads the three
-workbooks (`zzzs-sa.xlsx`, `zzzs-gin.xlsx`, `zzzs-zob.xlsx`) and the
-register's layers from a directory; `ETL_SI_SOURCES` sets the default lists.
+workbooks (`zzzs-sa.xlsx`, `zzzs-gin.xlsx`, `zzzs-zob.xlsx`), the workbook of
+locations (`zzzs-lokacije.xlsx`) and the register's layers from a directory; `ETL_SI_SOURCES` sets the default lists.
 Rerun `etl:places --country si` once a year for the register's changes.
 
 ### Measured run (files of 26–27 November 2026)

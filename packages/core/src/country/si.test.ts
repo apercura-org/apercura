@@ -12,7 +12,7 @@ import {
 	slugifySl,
 } from "../slugs";
 import { isSiListingSlug } from "../taxonomy/si";
-import { adapterOfSegment, SI_LIST_IDS, SI_REGIONS, slovenia } from "./index";
+import { adapterOfSegment, SI_LIST_IDS, SI_LOCATIONS_ID, SI_REGIONS, slovenia } from "./index";
 
 describe("the Slovenian adapter", () => {
 	it("is a Slovenian-language directory market without booking or e-identity claims", () => {
@@ -47,8 +47,21 @@ describe("the Slovenian adapter", () => {
 	});
 
 	it("names the insurer's three lists and the spatial units under CC BY 4.0 with their credit", () => {
-		expect(slovenia.registries.map((source) => source.id)).toEqual([...SI_LIST_IDS, "si-rpe"]);
-		for (const source of slovenia.registries) {
+		expect(slovenia.registries.map((source) => source.id)).toEqual([
+			...SI_LIST_IDS,
+			SI_LOCATIONS_ID,
+			"si-rpe",
+		]);
+		// The workbook of locations states no licence: its credit names the insurer and the file only.
+		const locations = slovenia.registries.find((source) => source.id === SI_LOCATIONS_ID);
+		expect(locations).toMatchObject({
+			url: "https://api.zzzs.si/lokacijeOC/LokacijeZdrDelavcevOC.xlsx",
+			attribution:
+				"Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Lokacije osebnih zdravnikov",
+		});
+		expect(locations?.licence).toMatch(/No licence stated; re-use requested from ZZZS/);
+		expect(locations).not.toHaveProperty("licenceUrl");
+		for (const source of slovenia.registries.filter((item) => item !== locations)) {
 			expect(source.licence).toContain("CC BY 4.0");
 			expect(source.licenceUrl).toBe("https://creativecommons.org/licenses/by/4.0/deed.sl");
 			expect(source.attribution).toMatch(/^Vir: /);
@@ -97,6 +110,10 @@ describe("the Slovenian adapter", () => {
 		expect(toE164Si("041/123-456")).toBe("+38641123456");
 		expect(toE164Si("+386 (0)3 428 11 00")).toBe("+38634281100");
 		expect(toE164Si("080 1234")).toBe("+386801234");
+		// The 08 range: fixed lines over the internet, which health centres use.
+		expect(toE164Si("08 200 30 22")).toBe("+38682003022");
+		expect(toE164Si("082020073")).toBe("+38682020073");
+		expect(formatPhoneSi("+38682003022")).toBe("08 200 30 22");
 		expect(toE164Si("+43 1 234567")).toBe("+431234567");
 		expect(toE164Si("12345")).toBeNull();
 		expect(toE164Si("")).toBeNull();

@@ -2419,6 +2419,13 @@ doctors.
   data and answer for its accuracy, and that the data are valid when the file is prepared
   (VERIFIED [SI4]). Only the doctor number, name, provider, address, activity and acceptance are
   read.
+- **Locations (#372).** ZZZS's daily workbook of the personal doctors' locations
+  (`https://api.zzzs.si/lokacijeOC/LokacijeZdrDelavcevOC.xlsx`) links each doctor number to the
+  locations where the doctor works, with their address and phone. No licence is stated with it
+  and it is not on podatki.gov.si; its re-use was requested from ZZZS on 2026-12-03 (#341,
+  `docs/data-requests/si.md`). The owner decided on 2026-12-04 to read it meanwhile: doctors are
+  shown at its locations, with the location's phone, credited by naming the source, never with a
+  licence.
 - **Places.** GURS's Register of Spatial Units through its web feature service, CC BY 4.0,
   credited with GURS's name, the kind of data and the date of its state (VERIFIED [SI5]): 12
   statistical regions, 212 municipalities, 6,035 settlements, 466 postal areas and about 10,500

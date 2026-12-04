@@ -1598,8 +1598,9 @@ export function checkFiPlaces(placement: {
  * Limits of the insurer's lists. They are published every day and change a little every day (a
  * doctor who retires, a practice that opens), so a run a week apart is allowed the Austrian
  * lists' room. The floors (about a third of each list in November 2026: 1,442 general
- * practitioners and children's doctors, 329 gynaecologists, 1,110 dentists) stop an empty or
- * truncated workbook.
+ * practitioners and children's doctors, 329 gynaecologists, 1,110 dentists; of ZZZS's workbook of
+ * the doctors' locations, `lok`, 2,667 rows on 3 December 2026) stop an empty or truncated
+ * workbook.
  */
 export const SI_LIMITS = {
 	fileSizeDelta: 0.15,
@@ -1607,7 +1608,7 @@ export const SI_LIMITS = {
 	rowsDelta: 0.05,
 	/** Practices placed in their municipality. */
 	minPlacedRatio: 0.98,
-	minRows: { sa: 500, gin: 100, zob: 350 } as Record<string, number>,
+	minRows: { sa: 500, gin: 100, zob: 350, lok: 900 } as Record<string, number>,
 } as const;
 
 /**

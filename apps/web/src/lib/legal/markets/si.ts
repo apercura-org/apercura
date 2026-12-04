@@ -1,4 +1,9 @@
-import { type RegistrySource, SI_LIST_IDS, slovenia } from "@apercura/core/country";
+import {
+	type RegistrySource,
+	SI_LIST_IDS,
+	SI_LOCATIONS_ID,
+	slovenia,
+} from "@apercura/core/country";
 import { SI_PROFESSIONS } from "@apercura/core/taxonomy";
 import type { LegalContext, MarketLegal, SourceItem, SourceRow } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
@@ -43,6 +48,12 @@ const IP_COMPLAINT =
  */
 const GURS_TERMS = "https://www.e-prostor.gov.si/dostopi/javni-dostop/?acitem=1821-1822";
 
+/**
+ * ZZZS's legal notices, whose "Avtorske pravice" govern the workbook of the doctors' locations,
+ * published without a licence (checked 2026-12-02).
+ */
+const ZZZS_TERMS = "https://www.zzzs.si/pravna-obvestila-in-varovanje-zasebnosti/";
+
 /** The GURS register of spatial units, whose credit carries the date of the data's state. */
 const PLACES_SOURCE_ID = "si-rpe";
 
@@ -79,12 +90,15 @@ type Credit = {
 
 /**
  * Every distinct credit of the Slovenian sources, once each: the three ZZZS lists share the
- * insurer's line, dated by the list's data, and GURS's register keeps its own, whose date of
- * state GURS asks to be part of the line.
+ * insurer's line, dated by the list's data; ZZZS's workbook of the doctors' locations has its own
+ * (no licence stated: the insurer and the file), dated by the workbook; GURS's register keeps its
+ * own, whose date of state GURS asks to be part of the line.
  */
 function slovenianCredits(status: ImportStatus | null): Credit[] {
 	const lists = slovenia.registries.filter(isListSource);
-	const places = slovenia.registries.filter((source) => source.id === PLACES_SOURCE_ID);
+	const places = slovenia.registries.filter(
+		(source) => source.id === SI_LOCATIONS_ID || source.id === PLACES_SOURCE_ID,
+	);
 	const first = lists[0];
 	const credits: Credit[] = [];
 	if (first) {
@@ -104,7 +118,7 @@ function slovenianCredits(status: ImportStatus | null): Credit[] {
 			name: source.name,
 			publisher: source.publisher,
 			href: source.url,
-			licenceHref: source.licenceUrl ?? LINKS.ccBy4,
+			licenceHref: source.licenceUrl ?? (source.id === SI_LOCATIONS_ID ? ZZZS_TERMS : LINKS.ccBy4),
 			attribution: source.attribution ?? "",
 			date: status ? (status.files[source.id] ?? null) : null,
 		});
@@ -277,8 +291,12 @@ export const sloveniaLegal: MarketLegal = {
 									publisher: source.publisher,
 									href: source.url,
 									use: ctx.t(`sources.items.${source.id}.use`),
-									licence: ctx.t("sources.ccBy"),
-									licenceHref: source.licenceUrl ?? LINKS.ccBy4,
+									// The workbook of locations states no licence; its re-use was requested.
+									licence:
+										source.id === SI_LOCATIONS_ID
+											? ctx.t("sources.locationsLicence")
+											: ctx.t("sources.ccBy"),
+									licenceHref: credit?.licenceHref ?? source.licenceUrl ?? LINKS.ccBy4,
 									attribution: attribution ? { text: attribution, lang: "sl" } : null,
 									last: ctx.t(`sources.items.${source.id}.frequency`),
 									lang: "sl",

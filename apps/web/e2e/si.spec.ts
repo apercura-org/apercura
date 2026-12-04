@@ -15,6 +15,8 @@ const FAMILY_DOCTOR = "/si/zdravnik/ana-primer-si90001";
 const DENTIST = "/si/zdravnik/ana-primernik-si90008";
 /** A family doctor in a village of Celje, under Škofja vas's post office. */
 const VILLAGE = "/si/zdravnik/nina-vzorec-kos-si90003";
+/** A gynaecologist of a Celje practice, at its health station in Vojnik (ZZZS's workbook of locations). */
+const STATION = "/si/zdravnik/eva-zglednik-si90006";
 
 test.use({ locale: "sl-SI" });
 
@@ -29,6 +31,7 @@ const PAGES = [
 	FAMILY_DOCTOR,
 	DENTIST,
 	VILLAGE,
+	STATION,
 	"/si/imenik",
 	"/si/imenik/osrednjeslovenska",
 	"/si/imenik/osrednjeslovenska/ljubljana",
@@ -56,6 +59,10 @@ const graphOf = async (page: Page) =>
 const ZZZS =
 	"Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Poimenski seznami zdravnikov, ki so lahko osebni zdravniki, CC BY 4.0";
 
+/** The credit of ZZZS's workbook of the doctors' locations, which states no licence. */
+const LOCATIONS =
+	"Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Lokacije osebnih zdravnikov";
+
 test("a family doctor's page: named as the list names them, whether they take new patients, the credits", async ({
 	page,
 }) => {
@@ -65,6 +72,8 @@ test("a family doctor's page: named as the list names them, whether they take ne
 	await expect(page.getByText("Zdravstveni dom Primer Ljubljana").first()).toBeVisible();
 	await expect(page.getByText("Primerna ulica 12", { exact: true }).first()).toBeVisible();
 	await expect(page.getByText("1000 Ljubljana", { exact: true }).first()).toBeVisible();
+	// The practice's phone, from ZZZS's workbook of locations.
+	await expect(page.locator('a[href="tel:+38613000001"]').first()).toContainText("01 300 00 01");
 	// Whether the doctor takes new patients, as the insurer's list of that day says.
 	await expect(page.getByText("Splošna ambulanta", { exact: true })).toBeVisible();
 	await expect(page.getByText("Sprejema nove paciente", { exact: true })).toBeVisible();
@@ -115,6 +124,18 @@ test("a dentist's page says, per activity, whom the dentist still takes on", asy
 	await expect(page.getByText("Celjska cesta 24 b", { exact: true }).first()).toBeVisible();
 	await expect(page.getByText("3212 Vojnik", { exact: true }).first()).toBeVisible();
 	expect((await graphOf(page)).some((item) => item["@type"] === "Dentist")).toBe(true);
+});
+
+test("a doctor is shown where ZZZS's workbook of locations says they work, with its phone", async ({
+	page,
+}) => {
+	await page.goto(STATION);
+	await expect(page.getByText("Celjska cesta 5", { exact: true }).first()).toBeVisible();
+	await expect(page.getByText("3212 Vojnik", { exact: true }).first()).toBeVisible();
+	// Not at the seat the list gives in Celje.
+	await expect(page.getByText("Zgledna ulica 3", { exact: true })).toHaveCount(0);
+	await expect(page.locator('a[href="tel:+38637800006"]').first()).toContainText("03 780 00 06");
+	await expect(page.getByText(`${LOCATIONS}, stanje 3. 12. 2026`).first()).toBeVisible();
 });
 
 test("a village's practice is written with its post office, not its municipality", async ({

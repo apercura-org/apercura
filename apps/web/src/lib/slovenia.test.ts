@@ -121,6 +121,22 @@ describe("the insurer's credit", () => {
 		).toHaveLength(2);
 		expect(professionSlugOf("SI_DENTIST")).toBe("zobozdravnik");
 	});
+
+	it("credits ZZZS's workbook of locations, dated, once an import has read it", () => {
+		const sources = slovenianSourcesOf(["si-zzzs-gin"], {
+			"si-zzzs-gin": "2026-12-03",
+			"si-zzzs-lok": "2026-12-03",
+			"si-rpe": "2026-11-20",
+		});
+		expect(sources.map((source) => source.attribution)).toEqual([
+			"Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Poimenski seznami zdravnikov, ki so lahko osebni zdravniki, CC BY 4.0, stanje 3. 12. 2026",
+			"Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Lokacije osebnih zdravnikov, stanje 3. 12. 2026",
+			"Vir: Geodetska uprava Republike Slovenije, Register prostorskih enot, stanje 20. 11. 2026",
+		]);
+		// No licence is claimed for it.
+		expect(sources[1]?.attribution).not.toContain("CC BY");
+		expect(sources[1]?.name).toBe("Lokacije osebnih zdravnikov (LokacijeZdrDelavcevOC.xlsx)");
+	});
 });
 
 describe("the activities of a Slovenian practice", () => {

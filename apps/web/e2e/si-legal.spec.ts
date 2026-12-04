@@ -15,9 +15,13 @@ const PAGES = [
 	"/si/podatki",
 ] as const;
 
-/** The attributions CC BY 4.0 requires, word for word (adapter `slovenia.registries`). */
+/**
+ * The attributions CC BY 4.0 requires, word for word, and the one ZZZS's site terms ask of its
+ * workbook of locations, which states no licence (adapter `slovenia.registries`).
+ */
 const ATTRIBUTIONS = [
 	"Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Poimenski seznami zdravnikov, ki so lahko osebni zdravniki, CC BY 4.0",
+	"Vir: Zavod za zdravstveno zavarovanje Slovenije (ZZZS), Lokacije osebnih zdravnikov",
 	"Vir: Geodetska uprava Republike Slovenije, Register prostorskih enot",
 ];
 
@@ -66,22 +70,34 @@ test("the legal notice shows its facts as placeholders until they are configured
 	await expect(page.getByText("{{PUBLISHER_NAME}}", { exact: true }).first()).toBeVisible();
 });
 
-test("the privacy notice and the data page credit both sources word for word", async ({ page }) => {
+test("the privacy notice and the data page credit every source word for word", async ({ page }) => {
 	for (const path of ["/si/varstvo-osebnih-podatkov", "/si/podatki"]) {
 		await page.goto(path);
 		for (const attribution of ATTRIBUTIONS) {
 			await expect(page.getByText(attribution, { exact: true }).first()).toBeVisible();
 		}
 	}
-	// The three ZZZS lists share one credit line, printed once on the privacy notice.
+	// The three ZZZS lists share one credit line, printed once on the privacy notice; the
+	// workbook of locations and the register have their own.
 	await page.goto("/si/varstvo-osebnih-podatkov");
-	await expect(page.locator("#sources [data-attribution]")).toHaveCount(2);
+	await expect(page.locator("#sources [data-attribution]")).toHaveCount(3);
+	await expect(page.getByText(/zaprosili 3\. decembra 2026/).first()).toBeVisible();
 	await page.goto("/si/podatki");
 	await expect(page.getByRole("link", { name: /Seznam zobozdravnikov/ }).first()).toHaveAttribute(
 		"href",
 		/podatki\.gov\.si\/dataset\/poimenski-seznami-zdravnikov/,
 	);
 	await expect(page.locator("#remove form")).toBeVisible();
+	// The workbook of locations states no licence, and the page says its re-use was requested.
+	const locations = page.getByRole("row").filter({ hasText: "LokacijeZdrDelavcevOC.xlsx" });
+	await expect(locations).toContainText(
+		"Licenca ni navedena · ponovna uporaba zaprošena pri ZZZS 3. 12. 2026",
+	);
+	await expect(locations).not.toContainText("CC BY 4.0");
+	await expect(locations.getByRole("link").first()).toHaveAttribute(
+		"href",
+		"https://api.zzzs.si/lokacijeOC/LokacijeZdrDelavcevOC.xlsx",
+	);
 });
 
 test.describe("the Slovenian objection form", () => {
