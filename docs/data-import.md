@@ -3050,8 +3050,9 @@ and physiotherapists' practices come from OpenStreetMap, the source `osm` of `et
   of the other, or at least two words in common making three quarters of the shorter name and
   half of the longer (`sameFacilityName`); a medical care centre (MVZ), a practice, or a practice
   "am Klinikum" or "im Krankenhaus" is never a register's facility, whatever it shares with one.
-  On the extract of 4 December 2026, 23 practices were left out so, of them two practices on a
-  hospital's grounds that the rule takes for the hospital.
+  On the extract of 4 December 2026, 24 practices were left out so (private and day clinics,
+  psychiatric outpatient clinics), and a couple of practices on a hospital's grounds that share
+  two words with it (`Kardiologie Zentrum München Bogenhausen`).
 - **Never read**: e-mail addresses, opening hours, operators, descriptions and notes. A phone
   number of practices at more than three addresses is a call centre's and is not stored.
 - **Keys.** `DE-OSM`, the object's type letter and id (`n123456`, `w42`, `r7`), in the URL after
@@ -3075,6 +3076,23 @@ and physiotherapists' practices come from OpenStreetMap, the source `osm` of `et
   say so ("Arztpraxen aus OpenStreetMap, noch nicht vollständig"). The practices are national:
   they are filed under no Land (`DE_LIST_STATES`), and a search for a kind in a Kreis without it
   reads its gap from the listing pages.
+- **Schedule.** The extract differs at every download (mappers edit every day), so the monthly
+  run never ends as unchanged; an approval of a blocked run reads the kept files
+  (`approve.sameFiles`).
+
+Measured on 4 December 2026, as `apercura_etl`, on a database where main's code (bb714ad3) had
+imported Germany from the live lists (8,834 pages), then `etl:de --dry-run` with this source
+against the live Overpass API:
+
+|            |                                                                                                                                                                                                                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Extract    | 72,094 objects, 19.5 MB; 68,361 practices read; left out: 2,542 without a name, 640 buildings of practices, 237 by their name, 153 alternative practitioners, 81 mapped twice, 20 opticians, 21 laboratories, 13 midwives, 10 hospitals, 8 vets and a few more; 75 shared numbers    |
+| Kinds      | dentists' 17,109 · doctors' (other or unknown field) 11,452 · GPs' 10,749 · physiotherapists' 10,586 · psychotherapists' 4,214 · internists' 3,210 · gynaecologists' 2,327 · eye 1,851 · paediatric 1,841 · orthopaedic 1,716 · ENT 1,328 · dermatology 1,137 · urology 817 (68,337) |
+| Duplicates | 24 practices the registers already list, not staged                                                                                                                                                                                                                                  |
+| Places     | 68,334 of 68,337 in their Gemeinde: by town name 37,536, by neighbours 21,284, nearest centre 5,983, by key (Berlin, Hamburg) 2,952, postcode 579; 3 unplaced (unpublished)                                                                                                          |
+| Phones     | 39,250 practices with a phone; 31,102 with a website                                                                                                                                                                                                                                 |
+| Pages      | +68,337 pages (68,334 indexable), 2 of 8,834 changed (the lists' own changes since the import), 0 unpublished; +23,574 listing pages (10,042 indexable listings in all); no breaker trips                                                                                            |
+| Duration   | 41 minutes: the extract 40 (the public server answered 502 "at capacity" to about one query in two, each retried), the merge 54 s; peak RSS 0.37 GB (0.78 GB for the whole process, `time -l`)                                                                                       |
 
 ### Identifiers
 
