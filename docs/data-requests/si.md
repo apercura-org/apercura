@@ -183,5 +183,12 @@ is updated, before deciding on pharmacies. To NIJZ: whether the register of prov
 published as open data, and which of its two statements on re-use applies to the monthly extract
 ([above](#where-the-doctors-work)).
 
+**Sent on 3 December 2026.** The letter to ZZZS went first to `info@zzzs.si` (read on the dataset's
+record on podatki.gov.si), a mailbox that does not exist; it was resent the same day to ZZZS's public-information address
+(`gp@zzzs.si`, given in its catalogue of public information), copied to the dataset's contact on
+podatki.gov.si, and ZZZS acknowledged it automatically on 4 December. The permission request to
+the Medical Chamber was sent the same day to the Chamber's office address (`gp.zzs@zzs-mcs.si`,
+footer of its legal notice). Tracking: [README](README.md#tracking).
+
 Record every answer in the Slovenia section of
 [ADR 0002](../adr/0002-multi-country.md#slovenia-si) and here.

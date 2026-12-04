@@ -49,6 +49,11 @@ exists ([README](README.md#how-to-send)), to the contact each dataset page on da
 (its contact e-mail or its feedback form). **The opening does not wait for the answers.** ROADMAP.md
 lists sending them as founder actions.
 
+**Both sent on 3 December 2026.** Letter (a) went first to the contact on the dataset pages,
+which bounced (unknown user); it was resent the same day to the Ministry's Permanent Secretary
+(`perm.sec@moh.gov.cy`, gov.cy/moh/contact), copied to ΟΚΥπΥ (`info@shso.org.cy`). Letter (b) went
+to the Pharmaceutical Services (`phscentral@phs.moh.gov.cy`). Tracking: [README](README.md#tracking).
+
 ### (a) To the Ministry of Health and the State Health Services Organisation: an updated list of state hospitals and health centres
 
 #### Επιστολή (ελληνικά)

@@ -1,7 +1,8 @@
 # Bulgaria: Ministry of Health and NZIS, an open licence for the public registers of pharmacies, hospitals and outpatient facilities
 
-> Not sent. Prepared 2026-11-30 for issue #248, completed 2026-12-02 (#339: the ИАМН register on
-> data.egov.bg). Not legal advice. Tracking: [README](README.md).
+> Sent 2026-12-03; the Ministry registered it on 2026-12-04 under incoming number 99-00-606, and
+> the ЗДОИ deadline runs from that day. Prepared 2026-11-30 for issue #248, completed 2026-12-02
+> (#339: the ИАМН register on data.egov.bg). Not legal advice. Tracking: [README](README.md).
 > Have a native speaker proofread the Bulgarian text before sending.
 
 | Item              | Value                                                                                                                                                                                       |

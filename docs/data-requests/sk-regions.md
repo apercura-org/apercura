@@ -1,6 +1,9 @@
 # Slovakia: CC BY 4.0 on the eVÚC extracts of the six other self-governing regions
 
-> Not sent. Prepared 2026-12-01 for issue #296. Not legal advice. Tracking: [README](README.md).
+> Sent 2026-12-03 to the Bratislava, Košice, Prešov, Trenčín and Nitra regions, and to Trnava for a
+> fresh extract, each copied to SK 8. Not sent to Žilina, which publishes no e-mail address: send
+> it through the region's slovensko.sk mailbox. Prepared 2026-12-01 for issue #296. Not legal
+> advice. Tracking: [README](README.md).
 > Have a native speaker proofread the Slovak text before sending.
 
 | Item              | Value                                                                                                                                                                                                                                                                                                                                                                                                                      |

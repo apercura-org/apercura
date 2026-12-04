@@ -56,6 +56,10 @@ activities (621/1999) and the act on information management in public administra
 does not wait for it**: the register is not imported until a licence is stated. ROADMAP.md lists
 sending it as a founder action.
 
+**Sent on 3 December 2026** to THL's registry (`kirjaamo@thl.fi`, read that day on
+<https://thl.fi/tietoa-meista/yhteystiedot>), in Finnish with the English version below
+([tracking](README.md#tracking)).
+
 ### Letter (English; send in Finnish)
 
 **Subject: Licence for the re-use of the SOTE organisation register (OID 1.2.246.537.6.202)**

@@ -64,3 +64,8 @@ Suggested request, to VLK (adapt for VVKT and VASPVT):
 
 The letter is a draft: a native speaker reviews it before it is sent, once the legal entity
 exists (see [`README.md`](README.md#how-to-send)).
+
+**Sent on 3 December 2026** by e-mail to VLK, VVKT (pharmacy licences), VASPVT (kind, postcode and
+phone of the licence data) and VĮ Registrų centras (the current address points). VASPVT
+acknowledged it the same day and will examine it within the legal deadline. Tracking:
+[README](README.md#tracking).

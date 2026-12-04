@@ -2580,7 +2580,10 @@ Open since 2026-11-27 (#154), facilities only.
   (VERIFIED). The FOPH's "Kennzahlen der Schweizer Spitäler 2023" (opendata.swiss, "Open use.
   Must provide the source."; the workbook: "Auszugsweiser Abdruck unter Quellenangabe
   gestattet") list 275 hospitals and 596 sites; the 2024 edition requires permission for
-  commercial use (VERIFIED 2026-11-27). Cantonal open lists: Bern (hospitals, homes), Geneva
+  commercial use (VERIFIED 2026-11-27), which the FOPH granted on 2026-12-04: "Alle publizierten
+  Zahlen und Angaben (sei es aus der XLS Datei oder aus dem PDF Dokument) dürfen unter Angabe der
+  Quelle weiterverwendet werden" (the 2024 edition and later ones, with the source credited;
+  [`ch.md`](../data-requests/ch.md#how-to-ask)). Cantonal open lists: Bern (hospitals, homes), Geneva
   (hospitals and clinics, EMS, vaccinating pharmacies; SITG level A, commercial use allowed),
   Basel-Landschaft (pharmacies, homes), Basel-Stadt (hospitals, homes, CC BY 4.0), Zürich (homes),
   Jura (institutions), all "Open use" on opendata.swiss with a credit (VERIFIED 2026-11-27); no

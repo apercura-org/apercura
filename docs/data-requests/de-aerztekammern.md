@@ -1,7 +1,8 @@
 # Germany: Landesärztekammern, licence for the doctor search data
 
-> Ready to send, one copy per chamber. Checked 2026-11-25. Not legal advice. Tracking:
-> [README](README.md).
+> Sent 2026-12-03, one copy per chamber (17). Landesärztekammer Thüringen refused on 2026-12-04:
+> it gives out no personal data of its members and has no doctor search. Checked 2026-11-25. Not
+> legal advice. Tracking: [README](README.md).
 
 | Item              | Value                                                                                                                                                                   |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
