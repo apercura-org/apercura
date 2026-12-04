@@ -71,6 +71,26 @@ export function townOf(names: readonly string[]): string | null {
 }
 
 /**
+ * The town a row of GeoNames' file names its code after, as the market's postal authority does
+ * (#378), from the row's fields (2 the locality, 3–8 the admin names and codes):
+ * - Croatia: the post office (the third admin name), which Hrvatska pošta names the code after:
+ *   `Zagreb` for 10000's localities (`Zagreb-Trnje`, `Sljeme (Medvednica-Tomislavac)`),
+ *   `Zagreb-Sloboština` for 10010's, `Brezovica` for 10257's villages;
+ * - Estonia: a district of a city (a `linnaosa`, the third admin name) its city, the second
+ *   admin name without `linn`: `Tallinn` for `Kesklinna`, `Kohtla-Järve` for `Järve`;
+ * - elsewhere the locality.
+ */
+export function townOfRow(country: string, fields: readonly string[]): string {
+	const locality = fields[2] ?? "";
+	if (country === "HR") return fields[7]?.trim() || locality;
+	if (country === "EE" && /\slinnaosa$/u.test(fields[7]?.trim() ?? "")) {
+		const city = fields[5]?.trim() ?? "";
+		return (city.endsWith(" linn") ? city.slice(0, -" linn".length).trim() : city) || locality;
+	}
+	return locality;
+}
+
+/**
  * The postcodes of a market's GeoNames file, one point each: the mean of its localities' points
  * (rows without a usable point left out). `keep` filters the codes kept (Northern Ireland's
  * only, for the UK).
@@ -91,7 +111,7 @@ export function parseGeonamesPostcodes(
 		if (!Number.isFinite(lat) || !Number.isFinite(lon) || (lat === 0 && lon === 0)) continue;
 		if (Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
 		const entry = codes.get(code) ?? { names: [], lat: 0, lon: 0, n: 0 };
-		entry.names.push(fields[2] ?? "");
+		entry.names.push(townOfRow(country, fields));
 		entry.lat += lat;
 		entry.lon += lon;
 		entry.n += 1;

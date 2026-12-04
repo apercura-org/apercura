@@ -298,6 +298,69 @@ export function postcodePrefixes(country: string, code: string): string[] {
 	return prefixes;
 }
 
+/** A name folded for comparison: lower case, without accents, its spaces, hyphens and commas one. */
+const foldName = (name: string) =>
+	name
+		.normalize("NFD")
+		.replace(/\p{M}/gu, "")
+		.toLocaleLowerCase("und")
+		.replace(/[\s,\-–]+/gu, " ")
+		.trim();
+
+/** The words of each name a place goes by (`Alacant/Alicante`, `Biel/Bienne`: two). */
+const namesOf = (name: string) =>
+	name
+		.split("/")
+		.map((one) => foldName(one).split(" ").filter(Boolean))
+		.filter((words) => words.length > 0);
+
+/**
+ * Whether two names name the same town: they start with the same word, and every word of one of
+ * them is a word of the other (`Offenbach` and `Offenbach am Main`, `Reggio Calabria` and `Reggio
+ * di Calabria`, `Wien, Innere Stadt` and `Wien-Innere Stadt`, `València` and `Valencia`), in any
+ * of their languages. `Novi Zagreb - zapad` is no Zagreb: a district named after its city.
+ */
+function sameTown(a: string, b: string): boolean {
+	const within = (part: string[], whole: string[]) =>
+		part[0] === whole[0] && part.every((word) => whole.includes(word));
+	return namesOf(a).some((one) =>
+		namesOf(b).some((other) => within(one, other) || within(other, one)),
+	);
+}
+
+/** A postcode with the place it is in, as the search reads it from `directory.postcodes`. */
+export type PlacedPostcode = {
+	/** The town its postal authority names it after (GeoNames' post office or locality). */
+	town: string | null;
+	/** The place `etl:postcodes` placed it in, with that place's department. */
+	place: { name: string; departmentName: string | null } | null;
+	/** Whether the code is the place's own: its list holds it, no other place's of its kind does. */
+	ownCode: boolean;
+};
+
+/**
+ * Whether the search names a postcode after its town rather than the place it is in (#378):
+ * when the place is a district (or a neighbour) of the city the town names, and the code is not
+ * the place's own. Zagreb's 10000 is all of Zagreb's ("10000 Zagreb", never "Gornji grad -
+ * Medveščak"), Tallinn's 10111 is Tallinn's ("Tallinn", not "Kesklinna linnaosa").
+ *
+ * The place keeps naming the code where the code is its own (Lyon 3e for 69003, which GeoNames
+ * names "Lyon"; Wien-Innere Stadt for 1010), or where either name holds the other's words: the
+ * town names the place already (`Košice-Staré Mesto`, `Tartu linn`, `Offenbach am Main`), or the
+ * place the town (`Praha 1` for `Praha 1-Vinohrady`, `Brno` for `Brno-Staré Brno`). Otherwise the
+ * town names it when the city it starts with (`Zagreb` in `Zagreb-Sloboština`) is in the name of
+ * the place's department, which is the city itself where a city is split into districts (`Grad
+ * Zagreb`, `Tallinn`) or is a department of its own (`München`, `Madrid`).
+ */
+export function postcodeNamedByTown({ town, place, ownCode }: PlacedPostcode): boolean {
+	if (!town?.trim() || !place || ownCode || !place.departmentName) return false;
+	if (sameTown(town, place.name)) return false;
+	// The words before its first comma, hyphen or slash (foldName trims them).
+	const city = foldName(town.split(/[,\-–/]/u)[0] ?? "");
+	const departments = namesOf(place.departmentName).map((words) => ` ${words.join(" ")} `);
+	return city !== "" && departments.some((department) => department.includes(` ${city} `));
+}
+
 /**
  * The written-form start of a postcode of a market being typed (`331`, `411 2`, `33-3`, `LV-10`),
  * for the suggestions; null when the text cannot start one, or is a whole postcode already

@@ -1,2 +1,2 @@
-EE	10111	Kesklinna							59.4427	24.7557	4
-EE	10118	Kesklinna							59.4371	24.7536	4
+EE	10111	Kesklinna	Harju maakond	01	Tallinn	0784	Kesklinna linnaosa	0298	59.4427	24.7557	4
+EE	10118	Kesklinna	Harju maakond	01	Tallinn	0784	Kesklinna linnaosa	0298	59.4371	24.7536	4

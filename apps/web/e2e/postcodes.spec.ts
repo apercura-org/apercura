@@ -45,7 +45,8 @@ test.describe("each market finds its own postcodes", () => {
 		["/de/suche?ou=07743", "Jena"],
 		["/es/buscar?ou=03001", "Alacant/Alicante"],
 		["/it/cerca?ou=00047", "Marino"],
-		["/ee/otsing?ou=10118", "Kesklinna"],
+		// A code of Tallinn's city centre: Tallinn, as Omniva names it, not its district (#378).
+		["/ee/otsing?ou=10118", "Tallinn"],
 		["/no/sok?ou=0150", "Oslo"],
 		["/si/iskanje?ou=1000", "Ljubljana"],
 		["/cy/anazitisi?ou=2003", "Στρόβολος"],
@@ -99,6 +100,12 @@ test.describe("a postcode is a point: the places of care nearest it, nearest fir
 		["/gb/search?ou=SW1A%201AA", "SW1A 1AA London"],
 		["/gb/search?ou=sw1a", "SW1A London"],
 		["/lv/meklet?ou=lv1050", "LV-1050 Rīga"],
+		// A city's code its districts share is named after the city, as its post office is (#378);
+		// a district's own code after the district.
+		["/hr/trazilica?ou=10000", "10000 Zagreb"],
+		["/ee/otsing?ou=10111", "10111 Tallinn"],
+		["/fr/recherche?ou=69003", "69003 Lyon 3e Arrondissement"],
+		["/at/suche?ou=1010", "1010 Wien-Innere Stadt"],
 	] as const) {
 		test(`${path} lists what is nearest ${heading}`, async ({ page }) => {
 			await page.goto(path);

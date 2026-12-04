@@ -16,10 +16,17 @@ describe.skipIf(!url)("postcodes as points (database)", () => {
 	let sql: ReturnType<typeof postgres>;
 	let postcodes: typeof import("./postcodes");
 
-	const place = async (country: string, code: string, name: string) => {
+	const place = async (
+		country: string,
+		code: string,
+		name: string,
+		options: { kind?: string; department?: string; postcodes?: string[] } = {},
+	) => {
 		const [row] = await sql<{ id: number }[]>`
-			INSERT INTO directory.places (country, kind, code, name, slug)
-			VALUES (${country}, 'commune', ${code}, ${name}, ${`${name.toLowerCase()}-${code}`})
+			INSERT INTO directory.places (country, kind, code, name, slug, department_code, postcodes)
+			VALUES (${country}, ${options.kind ?? "commune"}, ${code}, ${name},
+				${`${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${code}`},
+				${options.department ?? null}, ${options.postcodes ?? []})
 			RETURNING id
 		`;
 		return Number(row?.id);
@@ -62,6 +69,29 @@ describe.skipIf(!url)("postcodes as points (database)", () => {
 		await point("GB", "SW1A", 51.5018, -0.1328, london, "London");
 		await point("SK", "811 01", 48.1504, 17.09, null, "Bratislava-Staré Mesto");
 		await point("IE", "D02", 53.34, -6.2543, null, "Dublin 2");
+
+		// Cities split into districts (#378). Zagreb's are communes of the City of Zagreb, and all
+		// of them list its main postcode, 10000, which Hrvatska pošta names "Zagreb".
+		await place("HR", "21", "Grad Zagreb", { kind: "department" });
+		const medvescak = await place("HR", "HR-GM", "Gornji grad - Medveščak", {
+			department: "21",
+			postcodes: ["10000"],
+		});
+		await place("HR", "HR-DG", "Donji grad", { department: "21", postcodes: ["10000"] });
+		await point("HR", "10000", 45.8311, 15.9803, medvescak, "Zagreb");
+		// Tallinn's districts are settlements of the municipality of Tallinn; no list of postcodes.
+		await place("EE", "0784", "Tallinn", { kind: "department" });
+		const kesklinn = await place("EE", "0298", "Kesklinna linnaosa", { department: "0784" });
+		await point("EE", "10111", 59.4427, 24.7557, kesklinn, "Tallinn");
+		// Lyon's 3rd arrondissement: 69003 is its own, which GeoNames names "Lyon".
+		await place("FR", "69", "Rhône", { kind: "department" });
+		await place("FR", "69123", "Lyon", { department: "69", postcodes: ["69001", "69003"] });
+		const lyon3 = await place("FR", "69383", "Lyon 3e Arrondissement", {
+			kind: "arrondissement",
+			department: "69",
+			postcodes: ["69003"],
+		});
+		await point("FR", "69003", 45.7485, 4.8467, lyon3, "Lyon");
 	});
 
 	afterAll(async () => {
@@ -80,6 +110,25 @@ describe.skipIf(!url)("postcodes as points (database)", () => {
 			place: null,
 			town: "Bratislava-Staré Mesto",
 		});
+	});
+
+	it("names a code after its town where its place is one of the town's districts (#378)", async () => {
+		// The district stays the code's place (its department, its region); the town names it.
+		const zagreb = await postcodes.postcodePoint("HR", "10000");
+		expect(zagreb).toMatchObject({ code: "10000", town: "Zagreb", byTown: true });
+		expect(zagreb?.place?.name).toBe("Gornji grad - Medveščak");
+		expect(await postcodes.postcodePoint("EE", "10111")).toMatchObject({
+			town: "Tallinn",
+			byTown: true,
+		});
+		expect(await postcodes.suggestPostcodes("HR", "10000")).toEqual([
+			expect.objectContaining({ code: "10000", town: "Zagreb", byTown: true }),
+		]);
+		// A district whose own the code is keeps its name.
+		const lyon3 = await postcodes.postcodePoint("FR", "69003");
+		expect(lyon3).toMatchObject({ town: "Lyon", byTown: false });
+		expect(lyon3?.place?.name).toBe("Lyon 3e Arrondissement");
+		expect(await postcodes.postcodePoint("DE", "20144")).toMatchObject({ byTown: false });
 	});
 
 	it("stands a UK postcode, an Eircode for their area's point", async () => {
@@ -134,7 +183,12 @@ describe.skipIf(!url)("postcodes as points (database)", () => {
 
 	it("suggests a whole postcode alone, and the codes a start begins", async () => {
 		expect(await postcodes.suggestPostcodes("DE", "20144")).toEqual([
-			{ code: "20144", place: expect.objectContaining({ name: "Hamburg" }), town: "Hamburg" },
+			{
+				code: "20144",
+				place: expect.objectContaining({ name: "Hamburg" }),
+				town: "Hamburg",
+				byTown: false,
+			},
 		]);
 		expect((await postcodes.suggestPostcodes("DE", "201")).map((row) => row.code)).toEqual([
 			"20144",

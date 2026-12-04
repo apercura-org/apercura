@@ -34,6 +34,121 @@ describe("GeoNames' postal codes (#366)", () => {
 		expect(townOf([])).toBeNull();
 	});
 
+	it("names a code after its postal town where GeoNames writes its districts (#378)", () => {
+		/** A row with its admin names, as GeoNames' Croatian and Estonian files have them. */
+		const admin = (fields: string[]) => fields.join("\t");
+		const zagreb = (name: string, office: string) =>
+			admin(["HR", "10000", name, "Grad Zagreb", "21", "", "", office, "", "45.83", "15.98", "4"]);
+		const croatia = parseGeonamesPostcodes(
+			"HR",
+			[
+				zagreb("Zagreb-Trnje", "Zagreb"),
+				zagreb("Zagreb-Gornji Grad- Medveščak", "Zagreb"),
+				// A locality that is no "Zagreb-…" no longer makes the code one district's.
+				zagreb("Sljeme (Medvednica-Tomislavac)", "Zagreb"),
+				admin([
+					"HR",
+					"10257",
+					"Desprim",
+					"Grad Zagreb",
+					"21",
+					"",
+					"",
+					"Brezovica",
+					"",
+					"45.7",
+					"15.9",
+					"4",
+				]),
+				admin([
+					"HR",
+					"21000",
+					"Split",
+					"Splitsko-Dalmatinska",
+					"17",
+					"",
+					"",
+					"Split",
+					"",
+					"43.5",
+					"16.4",
+					"4",
+				]),
+			].join("\n"),
+		);
+		expect(croatia.map((point) => [point.code, point.name])).toEqual([
+			["10000", "Zagreb"],
+			["10257", "Brezovica"],
+			["21000", "Split"],
+		]);
+		const district = (code: string, name: string, city: string, unit: string) =>
+			admin([
+				"EE",
+				code,
+				name,
+				"Harju maakond",
+				"01",
+				city,
+				"0784",
+				unit,
+				"",
+				"59.44",
+				"24.75",
+				"6",
+			]);
+		const estonia = parseGeonamesPostcodes(
+			"EE",
+			[
+				district("10111", "Põhja-Tallinna", "Tallinn", "Põhja-Tallinna linnaosa"),
+				district("10111", "Kesklinna", "Tallinn", "Kesklinna linnaosa"),
+				district("30328", "Järve", "Kohtla-Järve linn", "Järve linnaosa"),
+				district("50090", "Tartu", "Tartu linn", "Tartu linn"),
+				district("75301", "Jüri", "Rae vald", "Jüri alevik"),
+			].join("\n"),
+		);
+		expect(estonia.map((point) => [point.code, point.name])).toEqual([
+			["10111", "Tallinn"],
+			["30328", "Kohtla-Järve"],
+			["50090", "Tartu"],
+			["75301", "Jüri"],
+		]);
+		// Elsewhere the locality, as before: Lyon for 69003, whose arrondissement names it.
+		const france = parseGeonamesPostcodes(
+			"FR",
+			[
+				admin([
+					"FR",
+					"69003",
+					"Lyon",
+					"Auvergne-Rhône-Alpes",
+					"84",
+					"Rhône",
+					"69",
+					"Lyon",
+					"691",
+					"45.75",
+					"4.85",
+					"5",
+				]),
+				admin([
+					"FR",
+					"69003",
+					"Lyon 03",
+					"Auvergne-Rhône-Alpes",
+					"84",
+					"Rhône",
+					"69",
+					"Lyon",
+					"691",
+					"45.76",
+					"4.85",
+					"5",
+				]),
+			].join("\n"),
+		);
+		expect(france.map((point) => [point.code, point.name])).toEqual([["69003", "Lyon"]]);
+	});
+
 	it("gives each code the mean point of its localities", () => {
 		const points = parseGeonamesPostcodes(
 			"DE",

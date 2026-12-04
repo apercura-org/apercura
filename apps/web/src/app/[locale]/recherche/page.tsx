@@ -364,9 +364,12 @@ async function nearPostcode(
 	};
 }
 
-/** A postcode as the page names it: its code and its town ("20144 Hamburg", "SW1A 1AA London"). */
+/**
+ * A postcode as the page names it: its code and its place ("20144 Hamburg", "SW1A 1AA London",
+ * "69003 Lyon 3e Arrondissement"), or its town where that names it (`byTown`: "10000 Zagreb").
+ */
 function postcodeLabel(point: PostcodePoint, locale: Locale): string {
-	return [point.code, point.place ? placeName(point.place, locale) : point.town]
+	return [point.code, point.place && !point.byTown ? placeName(point.place, locale) : point.town]
 		.filter(Boolean)
 		.join(" ");
 }

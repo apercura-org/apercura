@@ -1,6 +1,7 @@
 import "server-only";
 
 import {
+	postcodeNamedByTown,
 	postcodePointCodes,
 	postcodePrefixes,
 	searchPostcodeOf,
@@ -12,9 +13,11 @@ import { type PlaceSuggestion, placeColumns } from "./search";
 /**
  * Postcodes as points (#366): what a postcode typed in "Où ?" is searched around. Each market's
  * postcodes and their points are in `directory.postcodes` (migration 0055, `etl:postcodes`),
- * each placed in a place of the market, which names it ("20144 Hamburg"). Every lookup is one
- * probe of the table's index; an empty table (before its first load) finds nothing, and the
- * search reads the postcode as it did before.
+ * each placed in a place of the market, which names it ("20144 Hamburg"), unless the place is a
+ * district of the city its town names and the code is not the district's own: the town names it
+ * then ("10000 Zagreb", not one of Zagreb's districts, `postcodeNamedByTown`, #378). Every lookup
+ * is one probe of the table's index; an empty table (before its first load) finds nothing, and
+ * the search reads the postcode as it did before.
  */
 
 /** A postcode's point, as the search lists the places of care nearest it. */
@@ -23,8 +26,13 @@ export type PostcodePoint = {
 	code: string;
 	/** The place it is in, when the import placed it in one (the search names it by it). */
 	place: PlaceSuggestion | null;
-	/** The town its source names it after, for a postcode in no place. */
+	/** The town its source names it after, which names a postcode in no place (and `byTown`). */
 	town: string | null;
+	/**
+	 * Whether the page names it after its town rather than its place (`postcodeNamedByTown`): the
+	 * place, a district of the town's city, stays for what it is in (its department, its region).
+	 */
+	byTown: boolean;
 	lat: number;
 	lon: number;
 };
@@ -43,11 +51,23 @@ type PointRow = PlaceSuggestion & {
 	lat: number;
 	lon: number;
 	placeFound: boolean;
+	ownCode: boolean;
 };
 
+/**
+ * A postcode's point and place, from `pc` and `p` (its department as `d`). The code is the
+ * place's own when its list holds it and no other place's of its kind does (Lyon 3e's 69003, not
+ * Zagreb's 10000, which all of Zagreb's districts list): one probe of the places' postcodes index.
+ */
 const pointColumns = `
 	pc.name AS "pcName", ST_Y(pc.location::geometry) AS lat, ST_X(pc.location::geometry) AS lon,
-	(p.id IS NOT NULL) AS "placeFound", ${placeColumns("p")}
+	(p.id IS NOT NULL) AS "placeFound",
+	coalesce(p.postcodes @> ARRAY[pc.code] AND NOT EXISTS (
+		SELECT 1 FROM directory.places o
+		WHERE o.postcodes @> ARRAY[pc.code] AND o.country = p.country AND o.kind = p.kind
+			AND o.id <> p.id AND o.removed_at IS NULL
+	), false) AS "ownCode",
+	${placeColumns("p")}
 `;
 
 /**
@@ -61,11 +81,13 @@ function afterPrefix(prefix: string): string {
 }
 
 function pointOf(code: string, row: PointRow): PostcodePoint {
-	const { pcName, lat, lon, placeFound, ...place } = row;
+	const { pcName, lat, lon, placeFound, ownCode, ...place } = row;
+	const placed = placeFound ? { ...place, id: Number(place.id) } : null;
 	return {
 		code,
-		place: placeFound ? { ...place, id: Number(place.id) } : null,
+		place: placed,
 		town: pcName,
+		byTown: postcodeNamedByTown({ town: pcName, place: placed, ownCode }),
 		lat: Number(lat),
 		lon: Number(lon),
 	};
@@ -149,21 +171,20 @@ export async function postcodePoint(
 				WHERE p.id = ${area.placeId} AND p.removed_at IS NULL
 			`
 		: [];
+	const placed = place ? { ...place, id: Number(place.id) } : null;
 	return {
 		code,
-		place: place ? { ...place, id: Number(place.id) } : null,
+		place: placed,
 		town: area.town,
+		// The start of several codes is no place's own ("750": Paris, not its 1st arrondissement).
+		byTown: postcodeNamedByTown({ town: area.town, place: placed, ownCode: false }),
 		lat: Number(area.lat),
 		lon: Number(area.lon),
 	};
 }
 
 /** A postcode "Où ?" suggests: its code and the place it is in (or its source's town). */
-export type PostcodeSuggestion = {
-	code: string;
-	place: PlaceSuggestion | null;
-	town: string | null;
-};
+export type PostcodeSuggestion = Pick<PostcodePoint, "code" | "place" | "town" | "byTown">;
 
 /**
  * The postcodes "Où ?" suggests for a text: a whole postcode (or its area) that has a point, as
@@ -177,7 +198,9 @@ export async function suggestPostcodes(
 	limit = 5,
 ): Promise<PostcodeSuggestion[]> {
 	const whole = await postcodePoint(country, typed, { prefixes: false });
-	if (whole) return [{ code: whole.code, place: whole.place, town: whole.town }];
+	if (whole) {
+		return [{ code: whole.code, place: whole.place, town: whole.town, byTown: whole.byTown }];
+	}
 	const start = searchPostcodePrefix(country, typed);
 	if (!start) return [];
 	const sql = getSql();
@@ -193,6 +216,6 @@ export async function suggestPostcodes(
 	`;
 	return rows.map(({ postcode, ...row }) => {
 		const point = pointOf(postcode, row);
-		return { code: postcode, place: point.place, town: point.town };
+		return { code: postcode, place: point.place, town: point.town, byTown: point.byTown };
 	});
 }
