@@ -48,7 +48,8 @@
 		"etl:dk": "bun packages/etl/src/cli.ts etl:dk",
 		"etl:sk": "bun packages/etl/src/cli.ts etl:sk",
 		"etl:is": "bun packages/etl/src/cli.ts etl:is",
-		"etl:release-tasks": "bun packages/etl/src/cli.ts etl:release-tasks"
+		"etl:release-tasks": "bun packages/etl/src/cli.ts etl:release-tasks",
+		"etl:source-preflight": "bun packages/etl/src/cli.ts etl:source-preflight"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.9",
