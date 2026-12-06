@@ -59,6 +59,8 @@ export const IT_SEARCH_ALIASES = {
 			],
 			poliambulatori: [
 				"poliambulatorio",
+				"ambulatorio",
+				"ambulatori",
 				"ambulatorio specialistico",
 				"specialistica ambulatoriale",
 				"casa della comunità",

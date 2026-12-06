@@ -45,3 +45,54 @@ is not proof that a URL is absent from Google's index.
   gives health information particular weight; [scaled content abuse](https://developers.google.com/search/docs/essentials/spam-policies)
   includes high-volume low-value pages. A sitemap helps discovery but does not guarantee
   ranking or inclusion ([Google crawling and indexing FAQ](https://developers.google.com/search/help/crawling-index-faq)).
+
+## All-market facility audit (6 December 2026)
+
+The second pass used the public production site's plain GET search form, without JavaScript:
+30 named-facility queries, 20 spelling/operator/postcode follow-ups and one everyday
+care-kind query for each of the 25 markets. Candidates were checked against independent
+publisher or provider websites, rather than selected from Apercura. A nearby result or a
+similar name is not proof of identity. The results below describe the live deployment at
+the time of the audit, before the fixes made in this issue; they are not a coverage estimate.
+
+| Market | Named facility or practice                                                           | Everyday care query                                               |
+| ------ | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| AT     | Practice brand not searchable (registry has no practice name); named doctor found    | General practice listing, Vienna                                  |
+| BE     | Named primary care centre found                                                      | Primary care centres, Brussels                                    |
+| CH     | Hospital found under acronym, not full name                                          | Named doctors not covered                                         |
+| CY     | Related health centre followed by unrelated pharmacies; identity not established     | Two health centres, Nicosia                                       |
+| CZ     | Polyclinic brand not established; dental service and pharmacy with similar names     | 622 general practice facilities, Prague                           |
+| DE     | Sample practice not established; hospital found in alternate query                   | 465 general practices, Berlin                                     |
+| DK     | Named pharmacy found                                                                 | General practice not covered                                      |
+| EE     | Named family practice found                                                          | 103 family practices, Tallinn                                     |
+| ES     | Named hospital found                                                                 | 142 health centres, Madrid                                        |
+| FI     | Named centre found after its other services                                          | 23 health centres, Helsinki                                       |
+| FR     | Named multidisciplinary centre found by postcode                                     | 4,450 general practitioners, Paris                                |
+| GB     | Named surgery found                                                                  | 1,142 GP practices, London                                        |
+| HR     | Named health-centre doctors found without city; pre-fix Zagreb district ambiguity    | Whole-city resolution fixed separately (#411)                     |
+| IE     | Named primary care centre found; hospital ranked after pharmacies                    | GP practices not covered as such                                  |
+| IS     | Named public health centre not found; medical centre and pharmacy listings available | Public health centres not covered                                 |
+| IT     | Named hospital found                                                                 | Everyday outpatient-clinic singular was not recognized            |
+| LT     | Named polyclinic found                                                               | 153 family care facilities, Vilnius                               |
+| LV     | New family health centre missing; named hospital found                               | 110 GP practices, Riga                                            |
+| MT     | Pharmacy with similar name, not the health centre                                    | GP practices not covered                                          |
+| NL     | Hospital campus found by its registered campus acronym; umbrella name incomplete     | GP practices not covered                                          |
+| NO     | Named local medical centre found                                                     | 174 general practices, Oslo                                       |
+| PL     | Multiple practices with similar names; exact identity unconfirmed                    | Inflected family-practice phrase was not recognized as a category |
+| SE     | Pharmacy returned instead of named health centre; fixed separately (#416)            | Stockholm region not covered                                      |
+| SI     | Health-centre clinicians found through workplace name                                | 143 family doctors, Ljubljana                                     |
+| SK     | Named polyclinic found under multiple licensed records                               | Bratislava region not covered by the selected kind                |
+
+This pass motivates reciprocal institutional aliases and stronger care-kind rank, and the
+Italian and Polish everyday aliases plus explicit coverage notices for GP practice in Ireland
+and Malta. The results depend on source coverage; an absent facility must never be replaced
+with an invented practitioner, guessed address or unrelated pharmacy.
+
+Additional licensed candidate: Geofabrik's [Malta country extract](https://download.geofabrik.de/europe/malta.html)
+of 5 December 2026 (data timestamp 21:22:02 UTC, ODbL 1.0, credit
+[OpenStreetMap contributors](https://www.openstreetmap.org/copyright)). The downloaded PBF
+contained 68 named clinical nodes or ways (pharmacies excluded), of which 33 carry a street
+and 19 a telephone. This is a map inventory, not a licence register: some facilities have
+misleading category tags and there can be duplicate map objects. A separate import must
+preserve that distinction, verify placement, deduplicate and provide a share-alike export.
+No map records are committed here or published by this search fix.

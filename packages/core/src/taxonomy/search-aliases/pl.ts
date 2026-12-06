@@ -31,6 +31,8 @@ export const PL_SEARCH_ALIASES = {
 				"POZ",
 				"podstawowa opieka zdrowotna",
 				"lekarz rodzinny",
+				"poradnia lekarza rodzinnego",
+				"poradnia lekarzy rodzinnych",
 				"lekarka rodzinna",
 				"lekarz pierwszego kontaktu",
 				"lekarz POZ",

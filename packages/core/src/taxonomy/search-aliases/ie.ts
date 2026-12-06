@@ -58,6 +58,8 @@ export const IE_SEARCH_ALIASES = {
 		},
 		unlisted: [
 			"GP",
+			"GP practice",
+			"general practice",
 			"doctor",
 			"family doctor",
 			"general practitioner",

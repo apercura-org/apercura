@@ -36,6 +36,8 @@ export const MT_SEARCH_ALIASES = {
 			"emergency",
 			"A&E",
 			"GP",
+			"GP practice",
+			"general practice",
 			"doctor",
 			"family doctor",
 			"general practitioner",
