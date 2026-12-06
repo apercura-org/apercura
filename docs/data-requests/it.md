@@ -16,6 +16,37 @@ FNOMCeO's Albo unico) is [`it-fnomceo.md`](it-fnomceo.md).
 The search covered the ministry's portal (dati.salute.gov.it), the national catalogue
 (dati.gov.it), ISTAT's boundaries and legal notes, and the FNOMCeO's Albo unico.
 
+## Regional download availability (6 December 2026, #390)
+
+- The Piemonte catalogue still advertises both ARPE lists under CC BY 4.0
+  ([public structures](https://www.dati.gov.it/view-dataset/dataset?id=70d75dbd-c84f-4704-bb3a-e67e2dbfed67),
+  [private non-hospital production units](https://www.dati.gov.it/view-dataset/dataset?id=e3feb658-0fde-4ee2-a15d-234235f6b6bd)),
+  but both published SmartDataNet download URLs timed out locally, matching production's
+  fetch failures. No replacement distribution of the same two lists was verified.
+- The Lombardy CSV answered locally from both `www.dati.lombardia.it` and the publisher's
+  alternate host `dati.lombardia.it`: identical 49,034 bytes and SHA-256, 191 hospital sites,
+  186 public fixed lines. The importer tries the latter if the standard CSV fails, with
+  the same guards. The Socrata query CSV contains equivalent rows but differed in raw size
+  by 19.03%; that distribution failed the size guard and is not used.
+- A real restricted-role dry run over the imported ministry hospitals and Lombardy
+  enrichment (1,044 indexable pages) with the byte-identical alternate distribution
+  completed with no pages changed or unpublished. Production's actual availability is
+  not yet verified; the next scheduled full run will report it.
+
+Prepared request to the contact shown by the Italian open-data catalogue,
+`riuso@dati.piemonte.it` (CSI Piemonte; not sent):
+
+> Oggetto: Download non disponibili — strutture sanitarie pubbliche e UP private non ospedaliere
+>
+> Buongiorno, Apercura (apercura.org) è un elenco gratuito e open source delle strutture
+> sanitarie. I download dei dataset ARPE sopra indicati (ID 22166 e 22122, CC BY 4.0)
+> non rispondono più. Potreste indicarci i nuovi URL di download o fornire i CSV aggiornati
+> con le relative condizioni di riutilizzo? Richiediamo soltanto i dati delle strutture,
+> senza dati personali. Grazie.
+
+English: the two ARPE download URLs no longer respond. Please provide current bulk CSVs
+or replacement distribution URLs with the re-use conditions, for facilities only.
+
 ## Imported
 
 | Dataset                                                                                                                                                                                             | Publisher                                  | Licence                                                      | Attribution                                                                                                                                     |

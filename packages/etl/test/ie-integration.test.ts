@@ -395,6 +395,27 @@ describe.skipIf(!url)("etl:ie on synthetic fixtures, next to France", () => {
 		rmSync(dir, { recursive: true, force: true });
 	});
 
+	it("treats an inaccessible ArcGIS item as a fetch failure and keeps published layers", async () => {
+		const dir = ieDir();
+		writeFileSync(join(dir, "hse-hospitals.item.json"), JSON.stringify({ error: { code: 403 } }));
+		writeFileSync(
+			join(dir, "hse-health-centres.item.json"),
+			JSON.stringify({ error: { code: 403 } }),
+		);
+		try {
+			const previous = await snapshot("IE");
+			const result = await runIreland(dir, { force: true });
+			expect(result.status).toBe("succeeded");
+			expect(result.sourceErrors).toEqual({
+				"hse-hospitals": "fetch: ArcGIS item unavailable (code 403)",
+				"hse-health-centres": "fetch: ArcGIS item unavailable (code 403)",
+			});
+			expect(await snapshot("IE")).toEqual(previous);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	});
+
 	it("without HIQA's register, reads no HSE community hospital and keeps their pages", async () => {
 		const outcome = await runIreland(base, { sources: "-hiqa", force: true });
 		expect(outcome.status).toBe("succeeded");

@@ -12,6 +12,16 @@ the State Agency of Medicines' register ([data import](../data-import.md#estonia
 request to the Health Board for a more open licence of the whole register, health workers included,
 still stands: [`ee-terviseamet.md`](ee-terviseamet.md).
 
+## Pharmacy export availability (6 December 2026, #390)
+
+Production's 3 December import reports the `apteegid` list left out at fetch. On 6 December
+the existing public search page and its documented CSV export succeeded locally: 494 lines,
+468 eligible pharmacy facilities, no quarantined rows. This does not reproduce the
+production network failure; the existing reader already retries three times, using a new
+session each time. Keep the URL and parser unchanged. Check the next scheduled import's
+public status; if fetch still fails, ask Ravimiamet for a stable bulk distribution or for
+help diagnosing access from the hosting server.
+
 ## Imported
 
 | Dataset                                                                      | Publisher                                              | Licence (as published)                                        | Credit printed                                                                                                                |

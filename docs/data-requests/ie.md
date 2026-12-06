@@ -85,6 +85,20 @@ Fields never read into a row:
 | Eircode (ECAD)                                                         | Address-level points for pharmacies and nursing homes | Licensed database (Eircode, operated under contract to the Department), not open data                                                                                                                                                                 | Nobody: the towns' points are enough for a directory                                                                                                                                             |
 | OpenStreetMap                                                          | Points of pharmacies and practices                    | ODbL (share-alike) and of uneven provenance: never a source of facilities or points                                                                                                                                                                   | Nobody                                                                                                                                                                                           |
 
+## The two HSE layers are unavailable (6 December 2026)
+
+Production's public import status reports both layers left out on 3 December (#390).
+On 6 December both documented ArcGIS item metadata endpoints returned HTTP 200 with a
+JSON error code 403 (permission denied), not a publicly readable item or its licence.
+The importer correctly retains the existing pages and must continue to refuse a list when
+its licence cannot be verified. Classify this as a fetch failure, distinct from an actual
+change to the terms. Do not use a token from another organisation or assume the old item
+is still public.
+
+Extend the request below to ask the HSE Health Atlas team (via GeoHive) for a working
+public distribution or a current licensed extract; explain that the two items are now
+inaccessible, and ask whether access was intentionally withdrawn. No request sent yet.
+
 ## How to ask
 
 The HSE, the PSI and HIQA are public sector bodies under the European Union (Open Data and Re-use
