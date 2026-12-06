@@ -724,12 +724,14 @@
 		"profession": {
 			"lyfjabudin": "Apótek",
 			"lyfjautibuid": "Lyfjaútibú",
-			"laeknastodin": "Læknastöð"
+			"laeknastodin": "Læknastöð",
+			"heilsugaeslustodin": "Heilsugæslustöð"
 		},
 		"listing": {
 			"lyfjabudir": "Apótek",
 			"lyfjautibu": "Lyfjaútibú",
-			"laeknastodvar": "Læknastöðvar"
+			"laeknastodvar": "Læknastöðvar",
+			"heilsugaeslustodvar": "Heilsugæslustöðvar"
 		},
 		"practiceKind": {
 			"office": "Heimilisfang",
@@ -2180,11 +2182,16 @@
 				"postcodes": {
 					"use": "Hnit hvers póstnúmers, en út frá þeim sýnir leitin þá heilbrigðisstaði sem eru næst póstnúmerinu sem slegið er inn",
 					"frequency": "Jafnóðum, af þátttakendum GeoNames; lesið aftur þegar póstnúmerin eru flutt inn"
+				},
+				"is-osm": {
+					"use": "Yfirfarnar heilsugæslustöðvar af korti á höfuðborgarsvæðinu; ekki skrá yfir lækna.",
+					"frequency": "Yfirfarið 6. desember 2026"
 				}
 			},
 			"permission": "Heimild stofnunarinnar, með vísun í heimildir",
 			"ccBy": "CC BY 4.0",
-			"odbl": "ODbL"
+			"odbl": "ODbL",
+			"osmExport": "Sækja CSV-gögn af korti með ODbL-leyfi"
 		},
 		"licence": {
 			"heading": "Skilmálar listanna",
@@ -2208,12 +2215,13 @@
 			"heading": "Starfsstöðvar sem eru með",
 			"body": [
 				"Síður eru búnar til fyrir hvert apótek, lyfjaútibú og hverja læknastöð á listum Lyfjastofnunar.",
-				"Ekki með: sjúkrahús, heilsugæslustöðvar, heimilislæknar, tannlæknar, sjúkraþjálfarar, sálfræðingar og aðrar starfsstöðvar, þar sem Ísland birtir engan opinn lista yfir þær; í starfsleyfaskrá embættis landlæknis er leitað að einum einstaklingi í einu, og hún nefnir fólk, ekki starfsstöðvar."
+				"Yfirfarnar heilsugæslustöðvar af korti á höfuðborgarsvæðinu; ekki skrá yfir lækna."
 			],
 			"kinds": {
 				"IS_PHARMACY": "Apótek (Lyfjastofnun)",
 				"IS_PHARMACY_BRANCH": "Lyfjaútibú sem apótek rekur annars staðar, í flokkum A, B og C (Lyfjastofnun)",
-				"IS_MEDICAL_CENTRE": "Læknastöðvar sem stofnunin hefur eftirlit með (Lyfjastofnun)"
+				"IS_MEDICAL_CENTRE": "Læknastöðvar sem stofnunin hefur eftirlit með (Lyfjastofnun)",
+				"IS_HEALTH_CENTRE": "Yfirfarnar heilsugæslustöðvar af korti á höfuðborgarsvæðinu; ekki skrá yfir lækna."
 			},
 			"kindsLabel": "Flutt inn"
 		},

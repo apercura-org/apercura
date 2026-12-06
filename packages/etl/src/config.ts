@@ -2282,6 +2282,7 @@ export function buildSkOptions(
 // ---------------------------------------------------------------------------
 
 export type IsOptions = {
+	includeMapped?: boolean;
 	databaseUrl: string;
 	dryRun: boolean;
 	approveRunId: number | null;
@@ -2333,6 +2334,7 @@ export function buildIsOptions(
 		offline,
 		pharmaciesUrl: env.ETL_IS_PHARMACIES_URL || IS_API_URLS.pharmacies,
 		medicalCentresUrl: env.ETL_IS_MEDICAL_CENTRES_URL || IS_API_URLS.medicalCentres,
+		includeMapped: flags.has("mapped-health-centres"),
 		placesUrls: isPlacesUrls(env),
 		today: todayInReykjavik(now),
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,

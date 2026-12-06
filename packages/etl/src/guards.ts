@@ -2667,6 +2667,7 @@ export const IS_LIMITS = {
 	floors: {
 		apotek: { minLines: 60, minRows: 60, rowsDelta: 0.15, sizeDelta: 0.5 },
 		laeknastodvar: { minLines: 5, minRows: 5, rowsDelta: 0.35, sizeDelta: 0.5 },
+		mapped: { minLines: 15, minRows: 15, rowsDelta: 0, sizeDelta: 0.5 },
 	},
 	/** Places placed in a municipality (else left out). */
 	minPlacedRatio: 0.95,
@@ -2678,7 +2679,7 @@ export const IS_LIMITS = {
  * than the last successful run (approvable).
  */
 export function checkIsSource(
-	source: "apotek" | "laeknastodvar",
+	source: "apotek" | "laeknastodvar" | "mapped",
 	current: AtSourceStats & { bytes: number },
 	previous: (AtSourceStats & { bytes?: number }) | null,
 ): GuardCheck[] {

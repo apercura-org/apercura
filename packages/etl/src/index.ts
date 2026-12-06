@@ -421,6 +421,8 @@ Flags (etl:is):
                           (exit code 1). --source-dir reads lyfjastofnun-lyfjabudir.json and
                           lyfjastofnun-laeknastodvar.json (and, when Iceland has no places
                           yet, is-geonames.txt, is-postcodes.txt and is-places-state.json).
+  --mapped-health-centres Include the separately reviewed pinned OSM health centres;
+                          --source-dir also reads reviewed-osm-nodes.json.
 
 Environment:
   DATABASE_URL_ETL (or DATABASE_URL), ETL_PROFESSIONS, ETL_ANS_URLS, ETL_AMELI_URL, ETL_AMELI_CDS_URL,

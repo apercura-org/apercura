@@ -24,6 +24,7 @@ export const IS_SEARCH_ALIASES = {
 				"netapótek",
 			],
 			lyfjautibu: ["lyfjaútibú", "útibú", "lyfjaafgreiðsla"],
+			heilsugaeslustodvar: ["heilsugæsla", "heilsugæslustöð", "heilsugæslustöðvar"],
 			laeknastodvar: [
 				"læknastöð",
 				"læknastöðvar",
@@ -41,8 +42,6 @@ export const IS_SEARCH_ALIASES = {
 			"spítali",
 			"Landspítali",
 			"bráðamóttaka",
-			"heilsugæsla",
-			"heilsugæslustöð",
 			"heimilislæknir",
 			"tannlæknir",
 			"sjúkraþjálfari",
@@ -58,12 +57,12 @@ export const IS_SEARCH_ALIASES = {
 		listings: {
 			lyfjabudir: ["pharmacy", "pharmacist", "chemist", "drugstore"],
 			lyfjautibu: ["pharmacy branch", "pharmacy outlet"],
+			heilsugaeslustodvar: ["health centre", "health center", "primary care centre"],
 			laeknastodvar: ["medical centre", "medical center", "clinic", "private clinic"],
 		},
 		unlisted: [
 			"hospital",
 			"A&E",
-			"health centre",
 			"GP",
 			"family doctor",
 			"dentist",

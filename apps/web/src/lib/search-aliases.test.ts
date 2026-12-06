@@ -864,7 +864,7 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["læknastofa", listing("laeknastodvar")],
 		// Not listed: Iceland publishes no open list of them.
 		["sjúkrahús", UNLISTED],
-		["heilsugæsla", UNLISTED],
+		["heilsugæsla", listing("heilsugaeslustodvar")],
 		["tannlæknir", UNLISTED],
 		// Visitors' languages.
 		["pharmacy", listing("lyfjabudir")],

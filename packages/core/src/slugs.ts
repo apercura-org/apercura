@@ -1995,6 +1995,7 @@ export const IS_ID_SCHEMES = {
 	"IS-UTIBU": { prefix: "u", pattern: /^[0-9a-f]{10}$/ },
 	/** A medical centre (læknastöð) Lyfjastofnun supervises: a key derived from its name. */
 	"IS-LAEKNASTOD": { prefix: "l", pattern: /^[0-9a-f]{10}$/ },
+	"IS-OSM": { prefix: "m", pattern: /^n[1-9][0-9]{0,15}$/ },
 } as const;
 
 export type IsIdScheme = keyof typeof IS_ID_SCHEMES;

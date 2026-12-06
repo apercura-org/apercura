@@ -8,12 +8,13 @@ import type { IsIdScheme } from "@apercura/core";
 /** The two sources, as named in `stats.sources` and the guards. */
 export const IS_SOURCES = ["apotek", "laeknastodvar"] as const;
 
-export type IsSourceId = (typeof IS_SOURCES)[number];
+export type IsSourceId = (typeof IS_SOURCES)[number] | "mapped";
 
 /** The site source (the registry id) of each list. */
 export const IS_SITE_SOURCES: Readonly<Record<IsSourceId, string>> = {
 	apotek: "is-lyfjastofnun-apotek",
 	laeknastodvar: "is-lyfjastofnun-laeknastodvar",
+	mapped: "is-osm",
 };
 
 /** File names in `--source-dir` (fixtures, offline runs) and the work directory. */
@@ -22,6 +23,7 @@ export const IS_FILES: Readonly<Record<IsSourceId, string>> = {
 	apotek: "lyfjastofnun-lyfjabudir.json",
 	/** The medical centres the agency supervises (JSON). */
 	laeknastodvar: "lyfjastofnun-laeknastodvar.json",
+	mapped: "reviewed-osm-nodes.json",
 };
 
 export type IsPlace = {
@@ -43,6 +45,7 @@ export type IsPlace = {
 	town: string;
 	/** The phone in E.164 (`+3545343080`), or null. */
 	phone: string | null;
+	mappedPoint?: { latitude: number; longitude: number };
 };
 
 export type QuarantinedLine = { lineNo: number; reason: string; sample: string };
