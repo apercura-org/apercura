@@ -1,5 +1,6 @@
 import "server-only";
 
+import { REGISTRY_CACHE_TAG } from "@apercura/core/revalidation";
 import { cacheLife, cacheTag } from "next/cache";
 import {
 	countedProfessions,
@@ -105,7 +106,7 @@ export async function getImportStatus(
 		| "is",
 ): Promise<ImportStatus | null> {
 	"use cache";
-	cacheTag("registry");
+	cacheTag(REGISTRY_CACHE_TAG);
 	if (!hasDatabaseUrl()) {
 		cacheLife("minutes");
 		return null;
@@ -155,7 +156,7 @@ export async function getImportStatus(
  */
 export async function getRegistryFigures(): Promise<RegistryFigures | null> {
 	"use cache";
-	cacheTag("registry", cacheTags.sitemap, cacheTags.coarse.practitioner);
+	cacheTag(REGISTRY_CACHE_TAG, cacheTags.sitemap, cacheTags.coarse.practitioner);
 	if (!hasDatabaseUrl()) {
 		cacheLife("minutes");
 		return null;

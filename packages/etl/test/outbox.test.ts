@@ -12,7 +12,13 @@ function fakeSql(tags: string[], options: { warmupFails?: boolean } = {}) {
 	const tag = (strings: TemplateStringsArray, ...values: unknown[]) => {
 		const text = strings.join("?").replace(/\s+/g, " ").trim();
 		queries.push(text);
-		if (text.startsWith("SELECT count(*)")) return Promise.resolve([{ pending: pending.length }]);
+		if (text.startsWith("SELECT count(*)"))
+			return Promise.resolve([
+				{
+					pending: pending.length,
+					changed: pending.filter((row) => row.tag !== "registry").length,
+				},
+			]);
 		if (text.startsWith("SELECT id, tag")) {
 			const after = values[0] as number;
 			return Promise.resolve(pending.filter((row) => row.id > after).slice(0, 100));
@@ -63,6 +69,18 @@ describe("outbox drain and cache warm-up", () => {
 	it("derives no market or hub tag from an empty outbox", async () => {
 		const { sql, queries } = fakeSql([]);
 		await drainOutbox(sql, { appUrl: "http://app:3000", secret: "s".repeat(32) });
+		expect(queries.some((query) => query.startsWith("WITH pending AS"))).toBe(false);
+	});
+
+	it("sends a date-only invalidation without restarting the warm-up", async () => {
+		const fetchMock = vi.fn(async () => new Response(null, { status: 200 }));
+		vi.stubGlobal("fetch", fetchMock);
+		const { sql, queries } = fakeSql(["registry"]);
+		expect(await drainOutbox(sql, { appUrl: "http://app:3000", secret: "s" })).toMatchObject({
+			status: "done",
+			sent: 1,
+		});
+		expect(queries).not.toContain(restartQuery);
 		expect(queries.some((query) => query.startsWith("WITH pending AS"))).toBe(false);
 	});
 

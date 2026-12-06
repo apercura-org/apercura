@@ -23,6 +23,9 @@ export const REVALIDATE_MAX_SKEW_SECONDS = 300;
  */
 export const SITEMAP_CACHE_TAG = "sitemap";
 
+/** Import and source check dates, even when no directory page changed. */
+export const REGISTRY_CACHE_TAG = "registry";
+
 export function signRevalidation(secret: string, timestamp: number, body: string): string {
 	return createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex");
 }

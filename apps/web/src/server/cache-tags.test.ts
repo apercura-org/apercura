@@ -1,4 +1,4 @@
-import { SITEMAP_CACHE_TAG } from "@apercura/core/revalidation";
+import { REGISTRY_CACHE_TAG, SITEMAP_CACHE_TAG } from "@apercura/core/revalidation";
 import { describe, expect, it } from "vitest";
 import { cacheTags, revalidationProfile } from "./cache-tags";
 
@@ -25,6 +25,7 @@ describe("cache tags", () => {
 
 	it("expire the sitemaps at once, pages stale-while-revalidate", () => {
 		expect(revalidationProfile(cacheTags.sitemap)).toEqual({ expire: 0 });
+		expect(revalidationProfile(REGISTRY_CACHE_TAG)).toEqual({ expire: 0 });
 		for (const tag of [
 			...Object.values(cacheTags.coarse),
 			cacheTags.practitioner(12),

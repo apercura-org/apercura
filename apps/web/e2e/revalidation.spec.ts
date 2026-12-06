@@ -248,3 +248,43 @@ test("a market's small import refreshes its home, directory index and hubs", asy
 		drain(baseURL);
 	}
 });
+
+// #392: a successful import may change no page at all, but both summaries must print its date.
+test("a date-only invalidation updates the home and data page", async ({ page, baseURL }) => {
+	if (!baseURL) throw new Error("no base URL");
+	const [run] = await sql<{ id: number; finishedAt: Date }[]>`
+		SELECT id, finished_at AS "finishedAt" FROM directory.etl_runs
+		WHERE source = 'es' AND status = 'succeeded' ORDER BY id DESC LIMIT 1
+	`;
+	if (!run) throw new Error("Import the Spanish fixtures first");
+	const originalDate = run.finishedAt.toISOString().slice(0, 10);
+	const newDate = "2031-06-17";
+	const dates = async (date: string) => {
+		await page.goto("/es");
+		await expect(page.locator('section[aria-labelledby="registry-heading"] time')).toHaveAttribute(
+			"datetime",
+			date,
+		);
+		await page.goto("/es/datos");
+		await expect(page.locator(`time[datetime="${date}"]`).first()).toBeVisible();
+	};
+	const enqueue = async () => {
+		await sql`
+			INSERT INTO directory.invalidation_outbox (tag) VALUES ('registry')
+			ON CONFLICT (tag) DO NOTHING
+		`;
+		expect(drain(baseURL)).toMatchObject({ status: "done" });
+	};
+	await dates(originalDate);
+	try {
+		await sql`
+			UPDATE directory.etl_runs SET finished_at = ${newDate}::date + interval '12 hours'
+			WHERE id = ${run.id}
+		`;
+		await enqueue();
+		await dates(newDate);
+	} finally {
+		await sql`UPDATE directory.etl_runs SET finished_at = ${run.finishedAt} WHERE id = ${run.id}`;
+		await enqueue();
+	}
+});

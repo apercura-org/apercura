@@ -22,6 +22,7 @@ import { join } from "node:path";
 import { IS_SCHEME_IDS } from "@apercura/core/country";
 import { IS_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
 import type { IsOptions } from "./config";
+import { finishImportRun } from "./finish-import-run";
 import {
 	checkBreakers,
 	checkIsPlaces,
@@ -53,7 +54,6 @@ import {
 	mergeIsSites,
 	stageIs,
 } from "./merge-is";
-import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
 import { parseIsList } from "./sources/is/lists";
@@ -171,17 +171,18 @@ async function runLocked(
 				},
 			]),
 		);
-		await sql`
-			UPDATE directory.etl_runs SET
-				status = ${status},
-				files = ${JSON.stringify(fileInfo)}::text::jsonb,
-				stats = ${JSON.stringify(stats)}::text::jsonb,
-				guards = ${JSON.stringify(guards)}::text::jsonb,
-				error = ${error ?? null},
-				peak_rss_bytes = ${peakRss()},
-				finished_at = now()
-			WHERE id = ${runId}
-		`;
+		await finishImportRun(sql, {
+			runId,
+			status,
+			fileInfo,
+			stats,
+			guards,
+			error,
+			peakRss: peakRss(),
+			appUrl: options.appUrl,
+			secret: options.revalidateSecret,
+			log,
+		});
 		if (createdWorkDir && workDir) {
 			// A blocked run keeps its files: the API answers today's lists only, so only the same
 			// files can be approved (`--approve=<id> --source-dir <dir>`).
@@ -226,11 +227,6 @@ async function runLocked(
 		) {
 			log(`Lists unchanged since run ${previous.id}: nothing to do`);
 			stats.unchangedSince = previous.id;
-			stats.outbox = await drainOutbox(sql, {
-				appUrl: options.appUrl,
-				secret: options.revalidateSecret,
-				log,
-			});
 			return await finish("skipped");
 		}
 		const approved = await checkIsApproval(sql, options.approveRunId, files);
@@ -434,10 +430,7 @@ async function runLocked(
 			return await finish("dry_run");
 		}
 
-		// 6. After COMMIT: drain the cache invalidation outbox.
-		stats.outbox = await timer.run("revalidation", () =>
-			drainOutbox(sql, { appUrl: options.appUrl, secret: options.revalidateSecret, log }),
-		);
+		// The directory committed; finish records the date before draining the outbox.
 		return await finish("succeeded");
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);
