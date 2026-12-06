@@ -170,3 +170,9 @@ Yours faithfully,
 - Pharmacy Council, Code of Ethics (refused automated reads):
   <https://pharmacycouncil.gov.mt/wp-content/uploads/2024/02/Code-of-Ethics.pdf>.
 - Re-use of Public Sector Information Act, Cap. 546: <https://legislation.mt/eli/cap/546/eng>.
+
+### Supplementary mapped facilities (6 December 2026)
+
+The [Malta and Iceland map-source qualification](osm-mt-is.md) records an openly licensed
+Geofabrik extract and reproducible review of 68 named clinical map objects for Malta.
+It is not an official register, not imported, and not a licence to republish doctors.
