@@ -703,6 +703,14 @@ describe("Switzerland's pages", () => {
 		expect(openDataSourcesOf("CH", [], null, { language: "de" })).toEqual([]);
 	});
 
+	it("credits the edition actually imported", () => {
+		expect(swissAttribution("ch-bag-kzp", "fr", null, 2023)).toContain("2023");
+		expect(
+			openDataSourcesOf("CH", [{ source: "ch-bag-kzp", site: null }], null, { swissYear: 2023 })[0]
+				?.name,
+		).toContain("2023");
+	});
+
 	it("date Geneva's SITG line with the day of the Swiss import, in French", () => {
 		expect(swissAttribution("ch-ge-ems", "de", "2026-11-27")).toBe(
 			"Source : Portail des données SITG (État de Genève), téléchargé en date du 27 novembre 2026 ; données compilées par Apercura",

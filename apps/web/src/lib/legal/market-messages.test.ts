@@ -33,6 +33,7 @@ vi.mock("~/server/queries/registry", () => ({
 	getRegistryStatus: async () => importStatus,
 }));
 vi.mock("~/server/queries/swiss-coverage", () => ({
+	getSwissRegistries: async () => (await import("@apercura/core/country")).switzerland.registries,
 	getSwissCoverageTexts: async () => ({ summary: [] }),
 }));
 

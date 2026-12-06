@@ -7278,7 +7278,7 @@
 			"liability": {
 				"heading": "Inhalt der Seiten",
 				"body": [
-					"Das Verzeichnis beruht auf den Kennzahlen der Schweizer Spitäler 2024 des Bundesamts für Gesundheit und auf den Listen von Spitälern, Alters- und Pflegeheimen und Apotheken, die Kantone als offene Daten veröffentlichen; verortet wird mit dem Gemeindeverzeichnis des Bundesamts für Statistik und dem Ortschaftenverzeichnis von swisstopo. Es kann unvollständig oder veraltet sein: Prüfen Sie die Angaben vor Ihrem Besuch bei der Einrichtung. Jede Seite sagt, wie Sie einen Fehler melden."
+					"Das Verzeichnis beruht auf den Kennzahlen der Schweizer Spitäler des Bundesamts für Gesundheit und auf den Listen von Spitälern, Alters- und Pflegeheimen und Apotheken, die Kantone als offene Daten veröffentlichen; verortet wird mit dem Gemeindeverzeichnis des Bundesamts für Statistik und dem Ortschaftenverzeichnis von swisstopo. Es kann unvollständig oder veraltet sein: Prüfen Sie die Angaben vor Ihrem Besuch bei der Einrichtung. Jede Seite sagt, wie Sie einen Fehler melden."
 				]
 			},
 			"ip": {
@@ -7344,7 +7344,7 @@
 			"sources": {
 				"heading": "Quellen",
 				"body": [
-					"Jede Seite beruht auf offenen Behördendaten: den «Kennzahlen der Schweizer Spitäler 2024» des Bundesamts für Gesundheit (BAG), den Listen von Spitälern, Alters- und Pflegeheimen und Apotheken, die die Kantone Zürich, Bern, Genf, Basel-Stadt, Basel-Landschaft und Jura auf opendata.swiss veröffentlichen, dem Amtlichen Gemeindeverzeichnis des Bundesamts für Statistik und dem Amtlichen Ortschaftenverzeichnis mit Postleitzahl von swisstopo. Jede Quelle wird mit der Quellenangabe weiterverwendet, die sie verlangt:"
+					"Jede Seite beruht auf offenen Behördendaten: den «Kennzahlen der Schweizer Spitäler» des Bundesamts für Gesundheit (BAG), den Listen von Spitälern, Alters- und Pflegeheimen und Apotheken, die die Kantone Zürich, Bern, Genf, Basel-Stadt, Basel-Landschaft und Jura auf opendata.swiss veröffentlichen, dem Amtlichen Gemeindeverzeichnis des Bundesamts für Statistik und dem Amtlichen Ortschaftenverzeichnis mit Postleitzahl von swisstopo. Jede Quelle wird mit der Quellenangabe weiterverwendet, die sie verlangt:"
 				]
 			},
 			"grounds": {
@@ -7567,7 +7567,7 @@
 		"lead": "Jede Schweizer Seite beruht auf offenen Behördendaten. Hier steht, woher sie stammen, unter welchen Bedingungen und mit welcher Quellenangabe, wann sie aktualisiert wurden, was weggelassen wird und warum, und wie Sie eine Seite berichtigen oder entfernen lassen.",
 		"status": {
 			"heading": "Letzte Aktualisierung",
-			"body": "Die Spitalkennzahlen des BAG erscheinen als jährliche Ausgabe, und das Verzeichnis liest jene von 2024; die Kantone aktualisieren ihre Listen in eigenem Rhythmus. Das Verzeichnis prüft die Listen jeden Monat und importiert eine Liste, wenn sie sich geändert hat. Eine Seite ändert sich nur, wenn sich ihre Angaben in ihrer Liste ändern.",
+			"body": "Die Spitalkennzahlen des BAG erscheinen als jährliche Ausgabe, die verwendete Ausgabe ist unten angegeben; die Kantone aktualisieren ihre Listen in eigenem Rhythmus. Das Verzeichnis prüft die Listen jeden Monat und importiert eine Liste, wenn sie sich geändert hat. Eine Seite ändert sich nur, wenn sich ihre Angaben in ihrer Liste ändern.",
 			"importedAt": "Letzter Import",
 			"checkedAt": "Quellen zuletzt geprüft",
 			"notImported": "Das Schweizer Verzeichnis wurde auf dieser Website noch nicht importiert.",
@@ -7586,7 +7586,7 @@
 			"items": {
 				"ch-bag-kzp": {
 					"use": "Spital- und Klinikstandorte in allen Kantonen: Namen, Adressen, Spitaltyp des BFS, Aktivitätstypen, Notfallstation und Intensivstation, ambulantes und stationäres Angebot, Rechtsformgruppe, Betreiberin",
-					"frequency": "Jährliche Ausgabe; gelesen werden die Kennzahlen 2024"
+					"frequency": "Jährliche Ausgabe; das Jahr steht bei der Quelle"
 				},
 				"ch-be-spitaeler": {
 					"use": "Spitäler und Kliniken des Kantons Bern, auch jene, die in den Kennzahlen des BAG fehlen: Namen, Adressen",
@@ -7737,7 +7737,7 @@
 			],
 			"list": [
 				"Eine Einrichtung aus der Liste eines Kantons: Bitten Sie die kantonale Stelle, die die Liste veröffentlicht und oben bei den Quellen genannt ist, um die Berichtigung.",
-				"Ein Spital- oder Klinikstandort aus den Kennzahlen des BAG: Die Kennzahlen 2024 werden nicht neu veröffentlicht; melden Sie den Fehler mit dem Formular unten.",
+				"Ein Spital- oder Klinikstandort aus den Kennzahlen des BAG: Die veröffentlichte Ausgabe wird nicht überarbeitet; melden Sie den Fehler mit dem Formular unten.",
 				"Telefon, Website und Öffnungszeiten: Wo die Liste keine angibt, ergänzt sie eine Einrichtung, indem sie ihre Seite beansprucht."
 			],
 			"formTitle": "Einen Fehler melden",
@@ -8623,10 +8623,10 @@
 		"pharmaciesOf": "{amount, select, one {die Apotheken des Kantons {cantons}} other {die Apotheken der Kantone {cantons}}}",
 		"hook": "Jedes Spital und jede Klinik der Schweiz hat schon eine Seite.",
 		"hookWith": "Jedes Spital und jede Klinik der Schweiz hat schon eine Seite, ebenso {others}.",
-		"hospitals": "Spitäler und Kliniken: alle Kantone, aus den Kennzahlen der Schweizer Spitäler 2024 des Bundesamts für Gesundheit (BAG){amount, select, none {} one { und der Spitalliste des Kantons {cantons}} other { und den Spitallisten der Kantone {cantons}}}.",
+		"hospitals": "Spitäler und Kliniken: alle Kantone, aus den Kennzahlen der Schweizer Spitäler {year} des Bundesamts für Gesundheit (BAG){amount, select, none {} one { und der Spitalliste des Kantons {cantons}} other { und den Spitallisten der Kantone {cantons}}}.",
 		"homes": "Alters- und Pflegeheime: {amount, select, none {noch keine aufgeführt.} one {nur der Kanton {cantons}.} other {nur die Kantone {cantons}.}}",
 		"pharmacies": "Apotheken: {amount, select, none {noch keine aufgeführt.} one {nur der Kanton {cantons}.} other {nur die Kantone {cantons}.}}",
-		"listing": "{kind, select, pflegeheim {{amount, select, none {Noch sind keine Alters- und Pflegeheime aufgeführt: Bisher wurde keine Liste eines Kantons übernommen.} one {Alters- und Pflegeheime sind nur für den Kanton {cantons} aufgeführt: Die Heime der anderen Kantone sind noch nicht erfasst.} other {Alters- und Pflegeheime sind nur für die Kantone {cantons} aufgeführt: Die Heime der anderen Kantone sind noch nicht erfasst.}}} apotheke {{amount, select, none {Noch sind keine Apotheken aufgeführt: Bisher wurde keine Liste eines Kantons übernommen.} one {Apotheken sind nur für den Kanton {cantons} aufgeführt: Die Apotheken der anderen Kantone sind noch nicht erfasst.} other {Apotheken sind nur für die Kantone {cantons} aufgeführt: Die Apotheken der anderen Kantone sind noch nicht erfasst.}}} other {Spitäler und Kliniken sind in allen Kantonen aufgeführt, aus den Kennzahlen der Schweizer Spitäler 2024 des Bundesamts für Gesundheit{amount, select, none {.} one { und der Spitalliste des Kantons {cantons}.} other { und den Spitallisten der Kantone {cantons}.}}}}",
+		"listing": "{kind, select, pflegeheim {{amount, select, none {Noch sind keine Alters- und Pflegeheime aufgeführt: Bisher wurde keine Liste eines Kantons übernommen.} one {Alters- und Pflegeheime sind nur für den Kanton {cantons} aufgeführt: Die Heime der anderen Kantone sind noch nicht erfasst.} other {Alters- und Pflegeheime sind nur für die Kantone {cantons} aufgeführt: Die Heime der anderen Kantone sind noch nicht erfasst.}}} apotheke {{amount, select, none {Noch sind keine Apotheken aufgeführt: Bisher wurde keine Liste eines Kantons übernommen.} one {Apotheken sind nur für den Kanton {cantons} aufgeführt: Die Apotheken der anderen Kantone sind noch nicht erfasst.} other {Apotheken sind nur für die Kantone {cantons} aufgeführt: Die Apotheken der anderen Kantone sind noch nicht erfasst.}}} other {Spitäler und Kliniken sind in allen Kantonen aufgeführt, aus den Kennzahlen der Schweizer Spitäler {year} des Bundesamts für Gesundheit{amount, select, none {.} one { und der Spitalliste des Kantons {cantons}.} other { und den Spitallisten der Kantone {cantons}.}}}}",
 		"hospitalsEverywhere": "die Spitäler und Kliniken aller Kantone",
 		"unlisted": "In der Schweiz führt das Verzeichnis vorerst Einrichtungen, keine Personen: {listed}. Ärztinnen und Ärzte, Zahnärztinnen und Zahnärzte, Psychologinnen und Psychologen und andere Gesundheitsfachpersonen sind hier noch nicht aufgeführt: Kein offenes Register führt sie. Suchen Sie nach dem Namen einer Einrichtung oder durchsuchen Sie das Verzeichnis."
 	},

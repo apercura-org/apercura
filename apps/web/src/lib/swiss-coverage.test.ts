@@ -33,11 +33,12 @@ const FIXTURES: SwissCoverageRow[] = [
 /** The same directory after runs that could not read Geneva's lists (or turned them off). */
 const WITHOUT_GENEVA = FIXTURES.filter((row) => !row.registry.startsWith("ch-ge-"));
 
-const texts = (locale: "de-CH" | "fr-CH" | "it-CH", coverage: SwissCoverage) =>
+const texts = (locale: "de-CH" | "fr-CH" | "it-CH", coverage: SwissCoverage, year?: number) =>
 	swissCoverageTexts(
 		createTranslator({ locale, messages: messagesFor(locale), namespace: "SwissCoverage" }),
 		locale,
 		coverage,
+		year,
 	);
 
 const everyText = (coverage: SwissCoverage, locale: "de-CH" | "fr-CH" | "it-CH") => {
@@ -147,6 +148,15 @@ describe("Switzerland's coverage", () => {
 		expect(texts("it-CH", NO_SWISS_COVERAGE).listing("rehaklinik")).toBe(
 			"Gli ospedali e le cliniche sono elencati in tutti i Cantoni, secondo le cifre chiave 2024 degli ospedali dell’Ufficio federale della sanità pubblica.",
 		);
+	});
+
+	it("names the edition actually published", () => {
+		for (const locale of ["de-CH", "fr-CH", "it-CH"] as const) {
+			const coverage = texts(locale, shapeSwissCoverage(FIXTURES), 2023);
+			expect(coverage.summary[0]).toContain("2023");
+			expect(coverage.summary[0]).not.toContain("2024");
+			expect(coverage.listing("rehaklinik")).toContain("2023");
+		}
 	});
 
 	it("names every canton a list can come from, in every Swiss language", () => {

@@ -319,15 +319,32 @@ async function runLocked(
 						if (checks.some((check) => !check.ok))
 							throw new Error("identity reference failed its guards");
 						const plan = planBagIdentityTransition(prior.rows, result.rows);
-						// A change of owner control is never automatic even when an address matches.
-						const [claimed] = await sql<{ n: number }[]>`
-							SELECT count(*)::int AS n FROM directory.practitioners
-							WHERE country = 'CH' AND id_scheme = 'CH-BAG'
-								AND national_id = ANY(${[...plan.aliases.values()]}::text[])
-								AND claim_status <> 'unclaimed'
+						// A transition of a claimed identity needs review. Once these exact
+						// two editions have been committed, a later claim is on the
+						// reconciled site, so normal re-imports must not block it.
+						const [lastBag] = await sql<{ current: string | null; reference: string | null }[]>`
+							SELECT files -> 'bag' ->> 'sha256' AS current,
+								files -> 'bag-reference' ->> 'sha256' AS reference
+							FROM directory.etl_runs
+							WHERE source = 'ch' AND status = 'succeeded'
+								AND stats -> 'sources' ? 'bag'
+								AND NOT coalesce(stats -> 'sourceErrors' ? 'bag', false)
+							ORDER BY id DESC LIMIT 1
 						`;
-						if (claimed?.n)
-							throw new Error(`identity transition requires review of ${claimed.n} claimed pages`);
+						const alreadyReconciled =
+							lastBag?.current === file.sha256 && lastBag?.reference === reference.sha256;
+						if (!alreadyReconciled) {
+							const [claimed] = await sql<{ n: number }[]>`
+								SELECT count(*)::int AS n FROM directory.practitioners
+								WHERE country = 'CH' AND id_scheme = 'CH-BAG'
+									AND national_id = ANY(${[...plan.aliases.values(), ...plan.aliases.keys()]}::text[])
+									AND claim_status <> 'unclaimed'
+							`;
+							if (claimed?.n)
+								throw new Error(
+									`identity transition requires review of ${claimed.n} claimed pages`,
+								);
+						}
 						stats.bagIdentityTransition = {
 							changedKeys: plan.changedKeys,
 							preserved: plan.aliases.size,

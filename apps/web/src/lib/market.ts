@@ -2,6 +2,7 @@ import {
 	austria,
 	belgium,
 	CH_ATTRIBUTION_DATE,
+	CH_HOSPITAL_FIGURES_YEAR,
 	croatia,
 	cyprus,
 	czechia,
@@ -32,7 +33,7 @@ import {
 	slovenia,
 	spain,
 	sweden,
-	switzerland,
+	swissRegistriesForYear,
 	unitedKingdom,
 } from "@apercura/core/country";
 import {
@@ -553,8 +554,9 @@ export function swissAttribution(
 	sourceId: string,
 	language: string,
 	importedAt: string | null,
+	year = CH_HOSPITAL_FIGURES_YEAR,
 ): string {
-	const registry = switzerland.registries.find((source) => source.id === sourceId);
+	const registry = swissRegistriesForYear(year).find((source) => source.id === sourceId);
 	const attribution = registry?.attributions?.[language] ?? registry?.attribution ?? "";
 	if (!attribution.includes(CH_ATTRIBUTION_DATE)) return attribution;
 	const date = importedAt
@@ -578,13 +580,14 @@ export function swissSourcesOf(
 	sourceIds: readonly (string | undefined)[],
 	language: string,
 	importedAt: string | null,
+	year = CH_HOSPITAL_FIGURES_YEAR,
 ): { name: string; attribution: string }[] {
 	const ids = new Set([...sourceIds.filter(Boolean), ...CH_PLACE_SOURCE_IDS]);
-	return switzerland.registries
+	return swissRegistriesForYear(year)
 		.filter((registry) => ids.has(registry.id) && registry.attribution)
 		.map((registry) => ({
 			name: registry.name,
-			attribution: swissAttribution(registry.id, language, importedAt),
+			attribution: swissAttribution(registry.id, language, importedAt, year),
 		}));
 }
 
@@ -999,8 +1002,10 @@ export function openDataSourcesOf(
 		sources = [],
 		producedAt = null,
 		dates = {},
+		swissYear = CH_HOSPITAL_FIGURES_YEAR,
 	}: {
 		language?: string;
+		swissYear?: number;
 		sources?: readonly string[];
 		producedAt?: string | null;
 		/** Slovenia, Croatia and Spain: the date of each list's data, by source id. */
@@ -1074,6 +1079,7 @@ export function openDataSourcesOf(
 					[...activities.map((activity) => activity.source), ...sources],
 					language,
 					sourceDate,
+					swissYear,
 				)
 			: [];
 	}

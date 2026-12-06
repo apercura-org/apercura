@@ -7,7 +7,7 @@ import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { shapeSwissCoverage } from "~/lib/swiss-coverage";
 import { isolatedDatabase } from "~/test/isolated-database";
-import { readSwissCoverageRows } from "./swiss-coverage";
+import { readSwissBagYear, readSwissCoverageRows } from "./swiss-coverage";
 
 const url = process.env.DATABASE_URL_TEST;
 
@@ -154,5 +154,26 @@ describe.skipIf(!url)("Switzerland's coverage (database)", () => {
 			nursingHomes: ["ZH", "BS", "BL"],
 			pharmacies: ["BL"],
 		});
+	});
+	it("credits the last committed BAG edition, not a blocked run or a partial run without BAG", async () => {
+		const record = async (year: number, status: string, stats: object) => {
+			await sql`
+    INSERT INTO directory.etl_runs (source, status, scope, stats, finished_at)
+    VALUES ('ch', ${status}, ${sql.json({ year })}, ${sql.json(stats)}, now())
+   `;
+		};
+		expect(await readSwissBagYear(sql)).toBe(2023);
+		await record(2023, "succeeded", { sources: { bag: { rows: 5 } } });
+		await record(2024, "blocked", { sources: { bag: { rows: 5 } } });
+		await record(2024, "succeeded", {
+			sources: { "zh-heime": { rows: 2 } },
+			sourceErrors: { bag: "fetch" },
+		});
+		expect(await readSwissBagYear(sql)).toBe(2023);
+		await record(2024, "succeeded", {
+			sources: { bag: { rows: 5 } },
+			sourceErrors: { "ge-ems": "fetch" },
+		});
+		expect(await readSwissBagYear(sql)).toBe(2024);
 	});
 });

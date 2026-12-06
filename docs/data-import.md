@@ -3507,6 +3507,26 @@ again and no longer finds a facility removes it, after two runs as everywhere.
 A run with the same selection on unchanged files is skipped; changing the
 selection always runs.
 
+#### FOPH hospital edition transition (#389)
+
+The import reads the 2024 edition and the archived 2023 workbook (identity reference
+only). The FOPH has no durable site identifier in these sheets, and many operator
+and site names change between editions. A conservative reciprocal matcher first
+keeps identical keys, then reconciles unique sites with corroborating names,
+addresses or the same operator; ambiguous sites stay separate. The canonical 2023
+key is retained so existing page identities, claims, closures and suppressions
+continue to apply. If the reference cannot be read, BAG is left out; the other
+lists may still run. A later edition must review the identity transition against
+all previously published editions, including new sites from 2024.
+
+On a real baseline of 1,246 indexable Swiss facilities (the production home
+count), a restricted-role dry run of the 2024 edition preserved 109 of 120 changed
+keys. It would modify 297 pages (23.84%), insert 12 and unpublish 10 (0.80%).
+The modified guard alone blocked. Release task `389-ch-reimport` has a 48%
+modified bound and does not raise the unpublished bound. Its result remains
+visible on `/api/status/imports`. Public attribution, edition dates and coverage
+copy use the latest successful BAG run, not the configured next edition.
+
 #### Geneva's lists from the production server
 
 Geneva's SITG servers (`extract.sitg.ge.ch`, `vector.sitg.ge.ch`) answer HTTP
