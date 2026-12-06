@@ -44,6 +44,7 @@ jobs:
           bun audit --prod
           bun audit --audit-level=high
       - run: bun run check
+      - run: bun docker/render-image-compose.ts --check
       - run: bun run typecheck
       - run: bun run test
         env:

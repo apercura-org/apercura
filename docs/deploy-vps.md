@@ -387,6 +387,49 @@ Without `COOLIFY_TOKEN` or `COOLIFY_APP_UUID` (forks) the deploy job does
 nothing. The token never appears in the logs: it is sent through a header
 file, and GitHub masks secrets.
 
+### Optional: build the deployment image outside the production server
+
+The default deployment is unchanged. To keep the expensive Next.js build off
+the server while the scheduler imports data, the trusted deployment workflow
+can publish an image to GitHub Container Registry (GHCR). It checks out the
+exact CI-passed commit, builds for Linux amd64, publishes
+`ghcr.io/apercura-org/apercura:sha-<full-commit>`, and advances the
+`production` tag only if main still points at the tested commit. No registry
+or deployment credentials enter the Docker build.
+
+The operator can migrate in two stages:
+
+1. In the GitHub `production` environment, mirror Coolify's **public build
+   arguments**: `PUBLIC_HDS_HOST`, `NEXT_PUBLIC_MAP_STYLE_URL`, all
+   `LEGAL_*` facts used by the Dockerfile, `GOOGLE_SITE_VERIFICATION`,
+   `BING_SITE_VERIFICATION`, `HSTS_PRELOAD`, `UMAMI_URL` and `UMAMI_WEBSITE_ID`.
+   The repository's existing `PRODUCTION_URL` supplies `APP_URL`. Check the
+   public legal pages and analytics configuration before publishing: the
+   static pages bake these values. Never copy database, mail, S3, encryption,
+   publisher API, or private archive credentials into these build variables.
+   Set `PUBLISH_GHCR_IMAGE=true` and run Deploy on a CI-passed main. Verify a
+   successful push and the image's commit tag and revision label. At this
+   stage Coolify still builds as before, so the publication can be validated
+   before changing the running stack.
+2. Configure Coolify with pull-only access to the GHCR package (a credential
+   with only package-read access if the package is private). In the **existing**
+   application, select `docker/compose.registry.yml` instead of
+   `docker/compose.app.yml`, and set
+   `APERCURA_IMAGE=ghcr.io/apercura-org/apercura:production`. Keep the
+   same domains, network, application UUID, runtime variables and external
+   PostgreSQL/MinIO resources. Keep Coolify's automatic deploy disabled.
+   Redeploy and confirm health, migrations and import status. All four
+   Apercura services use the same published image; the stack contains no
+   build directive.
+
+The registry Compose file is generated from the source-built file with
+`bun docker/render-image-compose.ts`. CI checks for drift and validates that
+both Compose configurations are identical except for image build/pull policy.
+If the registry rollout fails, restore the source Compose path and the
+previous image configuration in Coolify; disable `PUBLISH_GHCR_IMAGE` if
+returning permanently to server-side builds. Do not roll back schema changes
+by running an older image without assessing migration compatibility.
+
 ## Deploy over SSH (without Coolify)
 
 On a plain Compose VPS (Caddy on the host, `docker/compose.vps.yml`), the
