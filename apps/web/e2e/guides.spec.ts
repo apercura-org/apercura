@@ -1,6 +1,14 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { LOCALE_PREFIXES } from "../src/i18n/locales";
-import { registeredArticles } from "../src/lib/editorial/registered";
+import type { EditorialArticle } from "../src/lib/editorial/catalog";
+
+const directory = join(process.cwd(), "content/editorial");
+const registeredArticles = readdirSync(directory)
+	.filter((file) => file.endsWith(".json"))
+	.map((file) => JSON.parse(readFileSync(join(directory, file), "utf8")) as EditorialArticle);
+
 import { axeViolations } from "./axe";
 
 /*
