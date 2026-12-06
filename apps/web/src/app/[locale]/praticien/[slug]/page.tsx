@@ -62,6 +62,7 @@ import {
 	ogImageOf,
 	pageMetadata,
 	pickTitle,
+	practitionerSeoPlaces,
 	shortPlaceName,
 	withoutBrand,
 } from "~/lib/seo";
@@ -165,6 +166,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	// A London practice is listed in its borough, without a town: the borough names its place.
 	const locality = page.commune ?? (listsPractices(payload.country) ? page.department : null);
 	const place = locality ? shortPlaceName(placeName(locality, locale)) : null;
+	const localSite = payload.activities.find(
+		(activity) => activity.site?.placeId === payload.primaryPlaceId,
+	)?.site;
+	const places = practitionerSeoPlaces(place, payload.country, localSite?.locality);
 	const href = { pathname: "/praticien/[slug]", params: { slug: page.slug } } as const;
 	// The description only mentions online booking when the agenda is open.
 	const bookable = page.booking.open;
@@ -178,26 +183,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	};
 	// A Croatian institution's description names its locations, never a doctor's practices.
 	const institution = payload.country === "HR" && isHrFacilityProfession(payload.professionCode);
-	const descriptionOf = (withPlace: boolean) =>
+	const descriptionOf = (withPlace: boolean, candidate = place ?? "") =>
 		bookable
-			? t(withPlace ? "metaDescriptionBookablePlace" : "metaDescriptionBookable", values)
+			? t(withPlace ? "metaDescriptionBookablePlace" : "metaDescriptionBookable", {
+					...values,
+					place: candidate,
+				})
 			: institution
-				? t(
-						withPlace ? "croatianFacts.metaDescriptionPlace" : "croatianFacts.metaDescription",
-						values,
-					)
-				: t(withPlace ? "metaDescriptionPlace" : "metaDescription", values);
+				? t(withPlace ? "croatianFacts.metaDescriptionPlace" : "croatianFacts.metaDescription", {
+						...values,
+						place: candidate,
+					})
+				: t(withPlace ? "metaDescriptionPlace" : "metaDescription", {
+						...values,
+						place: candidate,
+					});
 	return pageMetadata({
 		locale,
 		href,
 		// The commune tells namesakes apart: the brand goes before it does.
 		title: pickTitle([
-			...(place ? [t("metaTitlePlace", values), withoutBrand(t("metaTitlePlace", values))] : []),
+			...places.flatMap((candidate) => {
+				const title = t("metaTitlePlace", { ...values, place: candidate });
+				return [title, withoutBrand(title)];
+			}),
 			t("metaTitle", values),
 			t("metaTitleName", values),
 		]),
 		description: fitText(
-			place ? [descriptionOf(true), descriptionOf(false)] : [descriptionOf(false)],
+			[...places.map((candidate) => descriptionOf(true, candidate)), descriptionOf(false)],
 			DESCRIPTION_MAX,
 		),
 		indexable: page.indexable,

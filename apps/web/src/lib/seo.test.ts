@@ -13,6 +13,7 @@ import {
 	ogImageOf,
 	ogImageUrl,
 	pickTitle,
+	practitionerSeoPlaces,
 	shortPlaceName,
 	sitemapAlternates,
 	siteVerification,
@@ -21,6 +22,20 @@ import {
 } from "./seo";
 import { siteOrigin } from "./site-url";
 import { francePath, sitemapIndexXml, urlSetXml } from "./sitemap-xml";
+
+describe("practitioner title localities", () => {
+	it("keeps the postal city as a shorter candidate before dropping the location", () => {
+		expect(practitionerSeoPlaces("Wien-Alsergrund", "AT")).toEqual(["Wien-Alsergrund", "Wien"]);
+		expect(practitionerSeoPlaces("Gornja Dubrava", "HR", "Zagreb")).toEqual([
+			"Zagreb, Gornja Dubrava",
+			"Zagreb",
+		]);
+		expect(practitionerSeoPlaces("Gornja Dubrava", "HR")).toEqual(["Gornja Dubrava"]);
+		expect(practitionerSeoPlaces("Gornja Dubrava", "HR", "Sesvete")).toEqual(["Gornja Dubrava"]);
+		expect(practitionerSeoPlaces("Lyon", "FR", "Lyon")).toEqual(["Lyon"]);
+		expect(practitionerSeoPlaces(null, "HR", "Zagreb")).toEqual([]);
+	});
+});
 
 describe("Open Graph images", () => {
 	it("picks one image per profession", () => {
