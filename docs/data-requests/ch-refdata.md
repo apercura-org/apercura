@@ -12,7 +12,33 @@
 | Redress           | None                                                                                            |
 | Language          | German, with the English version below                                                          |
 
-## Before sending
+## Answer and implementation status (2026-12-06)
+
+Refdata Services granted written permission on 4 December 2026. The agreement is stored in
+`apercura-org/apercura-data/ch-refdata/agreement.md`. The published downloads may be reused
+without fees or a query limit, in any application, provided Refdata is credited and the
+published reference values are not altered. Supplementary information may be added; Refdata
+accepts no liability. The directory will credit Refdata in German, French and Italian with
+the retrieval date. Preserve the original GLN, name, profession and active status; a derived
+listing kind or commune must not overwrite a reference value. Only active Swiss health
+professionals and the fields requested below are in scope; no helpers, organisations,
+private street addresses or additional personal data.
+
+The FOPH standard MedReg interface was declined for a publisher without a Swiss seat, so this
+consented source is the route to practitioner pages.
+
+Since 2 April 2026 the [publisher's XML download instructions](https://www.refdata.ch/de/partner-refdatabase-zugang-ueber-xml-und-soap)
+require registration and an API subscription key at [developer.refdata.ch](https://developer.refdata.ch/).
+The [API guide](https://www.refdata.ch/images/UserGuideApiPortalRefdata-1v0.pdf) names the
+Refdata Public Files product, which delivers daily ZIP-compressed XML and requires a subscription
+key. No key or IHP XML/ZIP is in the private data repository as of 6 December. Do not guess the
+new bulk XML schema from the previous SOAP interface or scrape the person-by-person search.
+Obtain the IHP file through the documented product, archive it privately with retrieval date
+and provenance, and keep the subscription key only in the hosting secret store. The import
+and its synthetic fixture can then be based on the actual file layout, and a real dry run as
+`apercura_etl` must precede a first-import release task (#388).
+
+## Original request, before sending
 
 - **Status.** A private non-profit foundation, operated by its subsidiary Refdata Services GmbH
   (Partner-refdatabase guide, version 2/2026; VERIFIED). Not a public body.
