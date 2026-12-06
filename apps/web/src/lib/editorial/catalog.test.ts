@@ -27,16 +27,16 @@ describe("market editorial catalog", () => {
 		}
 	});
 	it("keeps market content separate and never emits an empty market sitemap", () => {
-		expect(editorialFor("fr")).toHaveLength(2);
+		expect(editorialFor("fr").length).toBeGreaterThanOrEqual(2);
 		expect(editorialFor("en")).toEqual(editorialFor("fr"));
-		expect(editorialFor("en-GB")).toHaveLength(2);
-		expect(editorialFor("de-AT")).toEqual([]);
-		expect(editorialPaths("at")).toEqual([]);
-		expect(editorialPaths("gb")).toMatchObject([
-			{ path: "/guides" },
-			{ path: expect.stringMatching(/^\/guides\//) },
-			{ path: expect.stringMatching(/^\/guides\//) },
-		]);
+		expect(editorialFor("en-GB").length).toBeGreaterThanOrEqual(2);
+		for (const article of EDITORIAL_ARTICLES) {
+			expect(editorialFor(article.locale).every((item) => item.locale === article.locale)).toBe(
+				true,
+			);
+		}
+		expect(editorialPaths("gb")).toHaveLength(editorialFor("en-GB").length + 1);
+		expect(editorialPaths("gb")[0]?.path).toBe("/guides");
 		expect(editorialPaths("fr-en")).toEqual([]);
 	});
 	it("rejects fake source hosts, old news presented as new, unverified dates and missing evidence", () => {

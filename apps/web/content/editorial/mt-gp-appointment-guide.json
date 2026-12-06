@@ -1,0 +1,53 @@
+{
+  "locale": "en-MT",
+  "kind": "guide",
+  "slug": "book-gp-community-clinic-malta",
+  "title": "How to book a GP appointment at a community clinic in Malta",
+  "description": "Find out how Malta’s public GP appointment clinics work, how to contact Primary HealthCare and what to check before visiting.",
+  "publishedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sources": [
+    {
+      "title": "GP Appointment Clinics",
+      "publisher": "Primary HealthCare, Government of Malta",
+      "url": "https://primaryhealthcare.gov.mt/en/clinics/gp-appointment-clinics/",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "title": "Services offered",
+      "publisher": "Primary HealthCare, Government of Malta",
+      "url": "https://primaryhealthcare.gov.mt/en/faqs/services-offered/",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Which service should you look for?",
+      "paragraphs": [
+        "The public Primary HealthCare department describes a network of community clinics alongside its main health centres. Its GP appointment clinics are different from a walk-in consultation: an appointment is required. Not every location offers every service."
+      ],
+      "evidence": [
+        0,
+        1
+      ]
+    },
+    {
+      "heading": "How to arrange an appointment",
+      "paragraphs": [
+        "The department directs patients to its central contact service to request a GP appointment at a local community clinic. The official appointment-clinic page lists the current contact details. Ask about a suitable location and confirm the appointment before travelling."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Choosing the right location",
+      "paragraphs": [
+        "The official FAQ recommends using the health centre serving your catchment area. Check the information for the particular location and service. A directory listing alone does not establish appointment availability or eligibility for public care."
+      ],
+      "evidence": [
+        1
+      ]
+    }
+  ]
+}

@@ -10,7 +10,9 @@ access-to-care information for France and England, not treatment recommendations
 
 The daily `apercura-editorial` skill researches each currently imported market in
 its own language and prepares two candidates (news and evergreen) outside the
-repository. Drafts require editorial review; do not publish to fill a quota.
+repository. Record the source watch first, then review each candidate against its original publisher.
+Only verified administrative/access-to-care material is eligible for the daily publication
+runner; clinical advice and unsupported or stale news remain drafts. Do not publish to fill a quota.
 See [the editorial plan](editorial-plan.md) and
 [Google's people-first guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
 
@@ -19,8 +21,9 @@ the exact indexed locale, unique slug, type (`news` or `guide`), title,
 description, publication/update dates, original event date for news, source
 titles/URLs/publishers/check dates and sections with zero-based evidence
 references. Review and add the exact official source host to the locale's
-allowlist in `apps/web/src/lib/editorial/catalog.ts`, then register the file
-there. The catalog rejects malformed dates, non-official hosts, invalid
+allowlist in `apps/web/src/lib/editorial/catalog.ts`, then run `bun scripts/register-editorial.ts` to regenerate the explicit build-time imports.
+The scheduled publisher only accepts exact already-reviewed hosts, checks source availability
+and opens a signed editorial PR; full CI is required before merging. The catalog rejects malformed dates, non-official hosts, invalid
 source references and stale initial news. All claims are checked by the editor;
 source validation is not a substitute for that review.
 
@@ -28,3 +31,7 @@ Keep each issue, signed branch and PR small. Validate with the catalog unit test
 the guide accessibility and metadata tests, and the normal full CI before merge.
 The footer, index, canonical article metadata, source links, structured data and
 the market's static sitemap are generated from accepted articles only.
+
+Every registered article has an end-to-end metadata check: canonical, indexability, matching
+Article/NewsArticle identity and dates, citations, attribution and static sitemap lastmod.
+The daily runner separately records the same checks against the deployed public pages.

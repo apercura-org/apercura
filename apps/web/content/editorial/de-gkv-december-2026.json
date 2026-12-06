@@ -1,0 +1,47 @@
+{
+  "locale": "de-DE",
+  "kind": "news",
+  "slug": "gkv-finanzentwicklung-dezember-2026",
+  "title": "Gesetzliche Krankenversicherung: neue Zahlen für Januar bis September 2026",
+  "description": "Das Bundesgesundheitsministerium hat am 4. Dezember 2026 die Finanzentwicklung der gesetzlichen Krankenkassen veröffentlicht.",
+  "publishedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sources": [
+    {
+      "title": "Finanzentwicklung der GKV im 1. bis 3. Quartal 2026",
+      "publisher": "Bundesministerium für Gesundheit",
+      "url": "https://www.bundesgesundheitsministerium.de/ministerium/meldungen/finanzentwicklung-gkv-1-bis-3-quartal-2026",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Was wurde veröffentlicht?",
+      "paragraphs": [
+        "Am 4. Dezember 2026 veröffentlichte das Bundesgesundheitsministerium Ergebnisse zur Finanzentwicklung der gesetzlichen Krankenversicherung für die ersten drei Quartale. Die Ausgaben stiegen gegenüber dem Vorjahreszeitraum um 6,9 Prozent, die Beitragseinnahmen um 4,1 Prozent."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Was bedeutet das für Versicherte?",
+      "paragraphs": [
+        "Die Mitteilung beschreibt die Entwicklung der gesetzlichen Krankenkassen insgesamt. Daraus lässt sich weder der persönliche Beitrag einer versicherten Person noch die Verfügbarkeit eines Arzttermins ableiten. Für individuelle Fragen sind die Informationen der eigenen Krankenkasse maßgeblich."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wie geht es weiter?",
+      "paragraphs": [
+        "Das Ministerium kündigt vorläufige Jahresergebnisse für Ende Februar 2027 an. Die endgültigen Ergebnisse sollen Mitte Juni 2027 vorliegen. Diese Termine betreffen die Veröffentlichung von Statistiken und sind keine Änderung der Terminvergabe in Praxen."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ],
+  "eventDate": "2026-12-04"
+}
