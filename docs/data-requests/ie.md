@@ -95,6 +95,11 @@ its licence cannot be verified. Classify this as a fetch failure, distinct from 
 change to the terms. Do not use a token from another organisation or assume the old item
 is still public.
 
+A separately published [Heritage Council Health Centres layer](https://www.arcgis.com/home/item.html?id=5993f5720d1a4fd6be1da191fd092445)
+is accessible but its item terms state a disclaimer, not a re-use licence for the data.
+It points to an old HSE listing. Do not replace the HSE layer with it until the data
+rights and scope are confirmed. The source remains unavailable.
+
 Extend the request below to ask the HSE Health Atlas team (via GeoHive) for a working
 public distribution or a current licensed extract; explain that the two items are now
 inaccessible, and ask whether access was intentionally withdrawn. No request sent yet.
