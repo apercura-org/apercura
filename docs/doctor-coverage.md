@@ -24,8 +24,8 @@ because its search offers a doctor category.
 Counts in the first column were read from the public home section titled for the registry
 (`section[aria-labelledby="registry-heading"]`). Latest import runs can be checked at
 [the public status API](https://apercura.org/api/status/imports); the page counts themselves
-are rendered and may lag the import until revalidation (#392). No individual registry rows,
-names or private data were collected for this audit.
+are rendered and may lag the import until revalidation (#392). No individual names, addresses or registry rows are included in this report. The French
+validation below used an isolated local import of the public sources.
 
 The benchmark is the number of practising physicians in 2024 from
 [Eurostat health personnel (hlth_rs_prs2)](https://ec.europa.eu/eurostat/databrowser/view/hlth_rs_prs2/default/table?lang=en),
@@ -74,6 +74,45 @@ directory includes some categories outside DREES's field and excludes locums or 
 with no public clinical workplace. The Austrian benchmark includes doctors in training while
 the open regional lists have their own scopes.
 
+## France: full public-source validation
+
+A fresh isolated import on 6 December ran as the restricted `apercura_etl` role,
+with profession 10 only, the current national RPPS, FINESS and Ameli sources,
+and no production access. It succeeded with 401,690 distinct RPPS doctor records
+and 217,674 indexable physician pages (13 more than the live home at the time
+of the audit). There were no invalid RPPS numbers or orphan pages; 26 malformed
+Ameli rows were quarantined. No production suppression records were available in
+this local database, so its total need not exactly match production.
+
+The directory's active record flag alone is not DREES's definition of practising.
+These mutually exclusive counts describe the **imported civilian records**
+(category C), not the DREES workforce:
+
+| Imported civilian doctor records                       |       Count |
+| ------------------------------------------------------ | ----------: |
+| Published, indexable                                   |     213,213 |
+| No current activity row in the imported database       |     117,836 |
+| Activity but no site                                   |       1,071 |
+| Sites exist, but no clinical activity open to patients |      18,776 |
+| Clinical site without a resolved commune               |          42 |
+| Clinical site in a resolved commune but not indexable  |           0 |
+| **Total civilian records**                             | **350,938** |
+
+Another 3,736 category E (students/junior doctors) and 725 category M (military)
+records are indexable, explaining the total of 217,674. Ameli's strict practice
+placement alone published 1,234 doctors. The 1,793 namesake, 1,519 specialty,
+223 unplaced, 127 multi-commune and 37 no-address candidate rejections from
+that matcher must not be bypassed by guessing identities or addresses.
+
+For 41 of the 42 civilian doctors with unplaced clinical sites, the [INSEE
+2003–2026 commune correspondence table](https://www.insee.fr/fr/information/7671867)
+gives exactly one current commune, and its postcode agrees with the registry.
+The remaining doctor has no commune code and an ambiguous postcode. The INSEE
+table is reusable under [INSEE's Open Licence 2.0 terms](https://www.insee.fr/fr/information/2008466?page=copyright.htm)
+(Source: Insee, 19 March 2026); implementation and attribution are tracked in
+[#405](https://github.com/apercura-org/apercura/issues/405). This is a concrete
+placement gap, not an estimate of every doctor missing from the workforce benchmark.
+
 ## Planned markets without an import
 
 | Market        | Eurostat 2024 practising physicians | Prerequisite                                                                                                                                      |
@@ -95,9 +134,9 @@ independent population statistics, not a licence to use individual records.
 1. **Import the licensed Swiss IHP file** (#388), using the actual download schema, active Swiss
    professionals, their public practice town/postcode and matching the written agreement. Do not
    publish helpers or private addresses.
-2. **France:** rerun the eligibility/placement audit on a current full RPPS and Ameli extract.
-   Separate suppressed, inactive, non-clinical, unplaced and genuinely missed clinical activities,
-   without committing real registry data. Improve strict placement when a source supports it.
+2. **France:** the full public-source validation above found 41 historical-code placements
+   supported by INSEE (#405). Improve strict placement without committing real registry data
+   or guessing identities and addresses.
 3. **Austria:** pursue the six missing Länder and nationwide chamber list; reuse existing
    German-language requests rather than duplicate them. Track answers and archive grants privately.
 4. **Largest unserved individual directories:** Germany (KBV/chambers), UK (GMC), Italy (FNOMCeO),
