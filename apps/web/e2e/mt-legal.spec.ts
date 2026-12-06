@@ -132,7 +132,11 @@ test("the data page states the licence and the advertising rules, and says what 
 	]) {
 		await expect(main.locator(`section#${id} h2`), `#${id}`).toBeVisible();
 	}
-	await expect(main.locator("#coverage li")).toHaveCount(1);
+	await expect(main.locator("#coverage li")).toHaveCount(2);
+	await expect(main.locator("#coverage")).toContainText("not complete national coverage");
+	await expect(
+		main.getByRole("link", { name: /Download the reviewed OpenStreetMap data/ }),
+	).toHaveAttribute("href", "/exports/mt-openstreetmap.csv");
 	await expect(page.locator("#remove form")).toBeVisible();
 });
 
