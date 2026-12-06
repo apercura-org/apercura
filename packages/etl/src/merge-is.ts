@@ -104,8 +104,8 @@ export function buildIsBatch(rows: readonly IsPlace[], index: IsPlacementIndex):
 			address_line: row.street,
 			postcode: row.postcode,
 			city: row.town,
-			longitude: placed.longitude,
-			latitude: placed.latitude,
+			longitude: row.mappedPoint?.longitude ?? placed.longitude,
+			latitude: row.mappedPoint?.latitude ?? placed.latitude,
 			phone: row.phone,
 			place_code: placed.code,
 			placed_by: placed.placedBy,
@@ -253,8 +253,8 @@ export async function mergeIsSites(tx: TransactionSql) {
 			place_id, location, geo_precision, geo_source, address_hash, phone, source_hash,
 			source_seen_at
 		)
-		SELECT source, source_key, 'office', NULL, address_line, postcode, city, 'IS',
-			place_id, location, 'city', 'postcode', address_hash, phone,
+		SELECT source, source_key, CASE WHEN source = 'is-osm' THEN 'health_center' ELSE 'office' END, NULL, address_line, postcode, city, 'IS',
+			place_id, location, CASE WHEN source = 'is-osm' THEN 'address' ELSE 'city' END, CASE WHEN source = 'is-osm' THEN 'source' ELSE 'postcode' END, address_hash, phone,
 			md5(concat_ws('|', address_line, postcode, city, place_id, phone, placed_by, address_hash)),
 			now()
 		FROM src
@@ -335,7 +335,7 @@ export async function mergeIsActivities(tx: TransactionSql) {
 			practitioner_id, site_id, source, source_key, skill_type_code, skill_code, practice_kind,
 			source_hash, source_seen_at
 		)
-		SELECT r.practitioner_id, r.site_id, r.source, r.source_key, NULL, NULL, 'office',
+		SELECT r.practitioner_id, r.site_id, r.source, r.source_key, NULL, NULL, CASE WHEN r.source = 'is-osm' THEN 'health_center' ELSE 'office' END,
 			md5(concat_ws('|', r.practitioner_id, r.site_id)), now()
 		FROM run_is_activities r
 		ON CONFLICT (source, source_key) DO UPDATE SET
@@ -378,7 +378,8 @@ export const IS_MISSING_RUNS = 2;
  * Absences: a place missing from the lists is counted missing, and removed after `IS_MISSING_RUNS`
  * runs in a row (an owner-claimed page is kept and counted for review).
  */
-export async function markIsMissing(tx: TransactionSql) {
+export async function markIsMissing(tx: TransactionSql, includeMapped = false) {
+	const schemes = includeMapped ? SCHEMES : SCHEMES.filter((scheme) => scheme !== "IS-OSM");
 	await tx`
 		UPDATE directory.practitioners p SET missing_runs = 0, updated_at = now()
 		WHERE p.country = 'IS' AND p.missing_runs > 0
@@ -388,7 +389,7 @@ export async function markIsMissing(tx: TransactionSql) {
 	`;
 	const missing = await tx`
 		UPDATE directory.practitioners p SET missing_runs = p.missing_runs + 1, updated_at = now()
-		WHERE p.country = 'IS' AND p.id_scheme = ANY (${SCHEMES}::text[]) AND p.status = 'active'
+		WHERE p.country = 'IS' AND p.id_scheme = ANY (${schemes}::text[]) AND p.status = 'active'
 			AND NOT EXISTS (
 				SELECT 1 FROM is_people r WHERE r.id_scheme = p.id_scheme AND r.national_id = p.national_id
 			)
@@ -396,7 +397,7 @@ export async function markIsMissing(tx: TransactionSql) {
 	const removed = await tx`
 		UPDATE directory.practitioners SET status = 'removed', removed_at = now(), indexable = false,
 			updated_at = now()
-		WHERE country = 'IS' AND id_scheme = ANY (${SCHEMES}::text[]) AND status = 'active'
+		WHERE country = 'IS' AND id_scheme = ANY (${schemes}::text[]) AND status = 'active'
 			AND missing_runs >= ${IS_MISSING_RUNS} AND claim_status = 'unclaimed'
 	`;
 	const [review] = await tx<{ count: number }[]>`

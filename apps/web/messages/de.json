@@ -2450,7 +2450,8 @@
 			"serd": "Suchtberatung (SerD)",
 			"guardia-medica": "Ärztlicher Bereitschaftsdienst",
 			"centri-riabilitazione": "Rehabilitationszentrum",
-			"hospice": "Hospiz"
+			"hospice": "Hospiz",
+			"heilsugaeslustodin": "Gesundheitszentrum"
 		},
 		"listing": {
 			"aerzte": "Ärztinnen und Ärzte ohne Fachangabe",
@@ -2883,7 +2884,8 @@
 			"serd": "Suchtberatungsstellen (SerD)",
 			"guardia-medica": "Ärztliche Bereitschaftsdienste",
 			"centri-riabilitazione": "Rehabilitationszentren",
-			"hospice": "Hospize"
+			"hospice": "Hospize",
+			"heilsugaeslustodvar": "Gesundheitszentren"
 		},
 		"practiceKind": {
 			"office": "Praxis",
@@ -15207,11 +15209,16 @@
 				"postcodes": {
 					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
 					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
+				},
+				"is-osm": {
+					"use": "Geprüfte kartierte Gesundheitszentren im Hauptstadtgebiet; kein Ärzteregister.",
+					"frequency": "Geprüfter Datenstand vom 6. Dezember 2026"
 				}
 			},
 			"permission": "The agency’s permission, with the sources cited",
 			"ccBy": "CC BY 4.0",
-			"odbl": "ODbL"
+			"odbl": "ODbL",
+			"osmExport": "ODbL-Kartendaten als CSV herunterladen"
 		},
 		"licence": {
 			"heading": "The terms of the lists",
@@ -15235,12 +15242,13 @@
 			"heading": "Places covered",
 			"body": [
 				"Pages are generated for every pharmacy, pharmacy branch and medical centre of the Icelandic Medicines Agency’s lists.",
-				"Not listed: hospitals, health centres (heilsugæslustöðvar), GPs, dentists, physiotherapists, psychologists and other places of care, for which Iceland publishes no open list; the Directorate of Health’s register of licences (Starfsleyfaskrá) is searched one person at a time and names people, not places."
+				"Geprüfte kartierte Gesundheitszentren im Hauptstadtgebiet; kein Ärzteregister."
 			],
 			"kinds": {
 				"IS_PHARMACY": "Pharmacies (Icelandic Medicines Agency)",
 				"IS_PHARMACY_BRANCH": "Pharmacy branches a pharmacy runs elsewhere, in classes A, B and C (lyfjaútibú, Icelandic Medicines Agency)",
-				"IS_MEDICAL_CENTRE": "Medical centres the agency supervises (læknastöðvar, Icelandic Medicines Agency)"
+				"IS_MEDICAL_CENTRE": "Medical centres the agency supervises (læknastöðvar, Icelandic Medicines Agency)",
+				"IS_HEALTH_CENTRE": "Geprüfte kartierte Gesundheitszentren im Hauptstadtgebiet; kein Ärzteregister."
 			},
 			"kindsLabel": "Imported"
 		},

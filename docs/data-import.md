@@ -7438,11 +7438,22 @@ bun run etl:is --dry-run                 # everything, then roll back
 bun run etl:is --approve=<run_id> --source-dir <dir>   # accept a blocked run, on the files it kept
 ```
 
-An Icelandic page is a **pharmacy, a pharmacy branch or a medical centre, never a
+An Icelandic page is a **pharmacy, a pharmacy branch, a medical centre or a reviewed public health centre, never a
 person**: the lists name the pharmacist who holds each pharmacy's licence, which
-is never read. Iceland publishes no open list of its hospitals, health centres or
+is never read. Iceland publishes no comprehensive reusable register of its hospitals, health centres or
 health professionals (the Directorate of Health's register of licences,
 Starfsleyfaskrá, is searched one person at a time).
+
+The optional `--mapped-health-centres` flag adds the 15 capital-region public health centres
+independently matched to the official provider list on 6 December 2026 (#422). Names, public
+contact fields and map points come from the pinned OpenStreetMap object versions, under ODbL
+1.0. The official list is used only to check identity and location; no official register
+fields are copied. The derivative export is `/exports/is-openstreetmap.csv`. Ordinary
+weekly runs leave the mapped selection untouched. Changes to the selection require review
+and a new release task. The restricted-role baseline of 120 pages and the same-snapshot
+dry run of 134 pages passed the default guards: one of the 15 reviewed map objects
+matched an existing official address. A subsequent ordinary import retained 134 pages. Offline runs with the flag additionally read
+`reviewed-osm-nodes.json`. An official record at the same complete address takes precedence.
 
 ### Sources
 

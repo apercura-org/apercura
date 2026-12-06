@@ -268,6 +268,17 @@ export const iceland: CountryAdapter = {
 			provides: ["practitioners", "activities"],
 		},
 		{
+			id: "is-osm",
+			name: "OpenStreetMap",
+			publisher: "OpenStreetMap contributors",
+			url: "https://www.openstreetmap.org/copyright",
+			licence: "ODbL 1.0",
+			licenceUrl: "https://opendatacommons.org/licenses/odbl/1-0/",
+			attribution: "© OpenStreetMap contributors (ODbL 1.0)",
+			provides: ["practitioners", "activities"],
+			asOf: "2026-12-06",
+		},
+		{
 			id: "is-geonames",
 			name: "GeoNames: landshlutar, sveitarfélög, þéttbýlisstaðir og póstnúmer á Íslandi",
 			publisher: "GeoNames (geonames.org)",
@@ -296,6 +307,7 @@ export const iceland: CountryAdapter = {
 			"Key of a medical centre (læknastöð), derived from its name in Lyfjastofnun's list",
 			"Apercura, from Lyfjastofnun's list of medical centres, which numbers none",
 		),
+		scheme("IS-OSM", "OpenStreetMap node identifier", "OpenStreetMap"),
 	],
 	taxonomy: {
 		professions: IS_PROFESSIONS,

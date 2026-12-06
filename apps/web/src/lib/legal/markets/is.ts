@@ -56,17 +56,19 @@ const CC_BY_4 =
 	"https://creativecommons.org/licenses/by/4.0/deed.is";
 
 /** The licence of each Icelandic source, as the data page names it. */
-const LICENCE_OF: Readonly<Record<string, "permission" | "ccBy">> = {
+const LICENCE_OF: Readonly<Record<string, "permission" | "ccBy" | "odbl">> = {
 	"is-lyfjastofnun-apotek": "permission",
 	"is-lyfjastofnun-laeknastodvar": "permission",
 	"is-geonames": "ccBy",
+	"is-osm": "odbl",
 	geonames: "ccBy",
 };
 
 /** Where each licence's text is. */
-const LICENCE_HREF: Readonly<Record<"permission" | "ccBy", string>> = {
+const LICENCE_HREF: Readonly<Record<"permission" | "ccBy" | "odbl", string>> = {
 	permission: IS_DISCLAIMER_PAGE,
 	ccBy: CC_BY_4,
+	odbl: "https://opendatacommons.org/licenses/odbl/1-0/",
 };
 
 export const icelandLegal: MarketLegal = {
@@ -253,6 +255,7 @@ export const icelandLegal: MarketLegal = {
 				dataSection("licence", "licence", {
 					list: true,
 					blocks: [
+						{ kind: "download", href: "/exports/is-openstreetmap.csv", label: "sources.osmExport" },
 						{
 							kind: "subsection",
 							heading: "licence.changesHeading",

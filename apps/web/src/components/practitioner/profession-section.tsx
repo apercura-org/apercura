@@ -493,6 +493,18 @@ export async function ProfessionSection({
 							</>
 						}
 					/>
+				) : payload.idScheme === "IS-OSM" ? (
+					<Fact
+						label={t("icelandicFacts.register")}
+						value={
+							<a
+								className="link"
+								href={"https://www.openstreetmap.org/node/" + payload.nationalId.slice(1)}
+							>
+								OpenStreetMap · {payload.nationalId}
+							</a>
+						}
+					/>
 				) : icelandic ? (
 					<Fact
 						label={t("icelandicFacts.register")}

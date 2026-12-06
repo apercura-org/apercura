@@ -2448,7 +2448,8 @@
 			"serd": "Servizio per le dipendenze (SerD)",
 			"guardia-medica": "Guardia medica",
 			"centri-riabilitazione": "Centro di riabilitazione",
-			"hospice": "Hospice"
+			"hospice": "Hospice",
+			"heilsugaeslustodin": "Centro sanitario"
 		},
 		"listing": {
 			"aerzte": "Medici senza specialità indicata",
@@ -2881,7 +2882,8 @@
 			"serd": "Servizi per le dipendenze (SerD)",
 			"guardia-medica": "Guardie mediche",
 			"centri-riabilitazione": "Centri di riabilitazione",
-			"hospice": "Hospice"
+			"hospice": "Hospice",
+			"heilsugaeslustodvar": "Centri sanitari"
 		},
 		"practiceKind": {
 			"office": "Studio",
@@ -15205,11 +15207,16 @@
 				"postcodes": {
 					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
 					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
+				},
+				"is-osm": {
+					"use": "Centri di assistenza primaria mappati e verificati nella regione della capitale; non un registro dei medici.",
+					"frequency": "Dati verificati il 6 dicembre 2026"
 				}
 			},
 			"permission": "The agency’s permission, with the sources cited",
 			"ccBy": "CC BY 4.0",
-			"odbl": "ODbL"
+			"odbl": "ODbL",
+			"osmExport": "Scarica il CSV cartografico ODbL"
 		},
 		"licence": {
 			"heading": "The terms of the lists",
@@ -15233,12 +15240,13 @@
 			"heading": "Places covered",
 			"body": [
 				"Pages are generated for every pharmacy, pharmacy branch and medical centre of the Icelandic Medicines Agency’s lists.",
-				"Not listed: hospitals, health centres (heilsugæslustöðvar), GPs, dentists, physiotherapists, psychologists and other places of care, for which Iceland publishes no open list; the Directorate of Health’s register of licences (Starfsleyfaskrá) is searched one person at a time and names people, not places."
+				"Centri di assistenza primaria mappati e verificati nella regione della capitale; non un registro dei medici."
 			],
 			"kinds": {
 				"IS_PHARMACY": "Pharmacies (Icelandic Medicines Agency)",
 				"IS_PHARMACY_BRANCH": "Pharmacy branches a pharmacy runs elsewhere, in classes A, B and C (lyfjaútibú, Icelandic Medicines Agency)",
-				"IS_MEDICAL_CENTRE": "Medical centres the agency supervises (læknastöðvar, Icelandic Medicines Agency)"
+				"IS_MEDICAL_CENTRE": "Medical centres the agency supervises (læknastöðvar, Icelandic Medicines Agency)",
+				"IS_HEALTH_CENTRE": "Centri di assistenza primaria mappati e verificati nella regione della capitale; non un registro dei medici."
 			},
 			"kindsLabel": "Imported"
 		},

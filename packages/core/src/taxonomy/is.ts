@@ -27,12 +27,14 @@ export const IS_PHARMACY = "IS_PHARMACY";
 export const IS_PHARMACY_BRANCH = "IS_PHARMACY_BRANCH";
 /** The medical centres (læknastöðvar) Lyfjastofnun supervises. */
 export const IS_MEDICAL_CENTRE = "IS_MEDICAL_CENTRE";
+export const IS_HEALTH_CENTRE = "IS_HEALTH_CENTRE";
 
 /** Profession codes of the Icelandic places and their listing. */
 export const IS_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: boolean }>> = {
 	[IS_PHARMACY]: { slug: "lyfjabudir", enabled: true },
 	[IS_PHARMACY_BRANCH]: { slug: "lyfjautibu", enabled: true },
 	[IS_MEDICAL_CENTRE]: { slug: "laeknastodvar", enabled: true },
+	[IS_HEALTH_CENTRE]: { slug: "heilsugaeslustodvar", enabled: true },
 };
 
 export const IS_DEFAULT_PROFESSIONS = Object.keys(IS_PROFESSIONS);
@@ -42,6 +44,7 @@ export const IS_KIND_SLUGS: Readonly<Record<string, string>> = {
 	[IS_PHARMACY]: "lyfjabudin",
 	[IS_PHARMACY_BRANCH]: "lyfjautibuid",
 	[IS_MEDICAL_CENTRE]: "laeknastodin",
+	[IS_HEALTH_CENTRE]: "heilsugaeslustodin",
 };
 
 /** Listing slug of an Icelandic place: its kind's (no specialty decides a listing). */

@@ -83,3 +83,14 @@ does not contact publishers, change the registry, publish a page or modify the d
 - Record the source in ADR 0002 and the market data page before publishing; run synthetic
   tests, real baseline and restricted-role dry run, and append a release task only after
   reviewed counts and guard measurements. Never weaken a circuit breaker.
+
+### Reviewed Icelandic subset (6 December 2026)
+
+The [capital-area health service's centre list](https://island.is/en/o/hh/health-centers)
+corroborates the names and street addresses of 15 mapped clinical nodes from the qualified
+extract. The official [telephone directory](https://island.is/s/hh/simaskra-og-skrifstofa)
+provides a separate check for public contact information. The retained values come only
+from OSM, under ODbL 1.0; the government pages are corroboration, not a redistribution
+licence. The reviewed node IDs and versions identify the immutable source selection,
+not a list of physicians. A single public versioned OSM multi-fetch reads the selected
+nodes; no contributor metadata is staged. New nodes or changed versions require review.

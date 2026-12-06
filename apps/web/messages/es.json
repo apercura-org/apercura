@@ -2448,7 +2448,8 @@
 			"serd": "Servicio de adicciones (SerD)",
 			"guardia-medica": "Guardia médica",
 			"centri-riabilitazione": "Centro de rehabilitación",
-			"hospice": "Hospice (cuidados paliativos)"
+			"hospice": "Hospice (cuidados paliativos)",
+			"heilsugaeslustodin": "Centro de salud"
 		},
 		"listing": {
 			"aerzte": "Médicos sin especialidad indicada",
@@ -2881,7 +2882,8 @@
 			"serd": "Servicios de adicciones (SerD)",
 			"guardia-medica": "Guardias médicas",
 			"centri-riabilitazione": "Centros de rehabilitación",
-			"hospice": "Hospices (cuidados paliativos)"
+			"hospice": "Hospices (cuidados paliativos)",
+			"heilsugaeslustodvar": "Centros de salud"
 		},
 		"practiceKind": {
 			"office": "Consulta",
@@ -15203,11 +15205,16 @@
 				"postcodes": {
 					"use": "The point of each postcode, from which the search lists the places of care nearest a postcode typed",
 					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
+				},
+				"is-osm": {
+					"use": "Centros de atención primaria cartografiados y verificados de la región de la capital; no es un registro médico.",
+					"frequency": "Revisión del 6 de diciembre de 2026"
 				}
 			},
 			"permission": "The agency’s permission, with the sources cited",
 			"ccBy": "CC BY 4.0",
-			"odbl": "ODbL"
+			"odbl": "ODbL",
+			"osmExport": "Descargar CSV de datos cartográficos ODbL"
 		},
 		"licence": {
 			"heading": "The terms of the lists",
@@ -15231,12 +15238,13 @@
 			"heading": "Places covered",
 			"body": [
 				"Pages are generated for every pharmacy, pharmacy branch and medical centre of the Icelandic Medicines Agency’s lists.",
-				"Not listed: hospitals, health centres (heilsugæslustöðvar), GPs, dentists, physiotherapists, psychologists and other places of care, for which Iceland publishes no open list; the Directorate of Health’s register of licences (Starfsleyfaskrá) is searched one person at a time and names people, not places."
+				"Centros de atención primaria cartografiados y verificados de la región de la capital; no es un registro médico."
 			],
 			"kinds": {
 				"IS_PHARMACY": "Pharmacies (Icelandic Medicines Agency)",
 				"IS_PHARMACY_BRANCH": "Pharmacy branches a pharmacy runs elsewhere, in classes A, B and C (lyfjaútibú, Icelandic Medicines Agency)",
-				"IS_MEDICAL_CENTRE": "Medical centres the agency supervises (læknastöðvar, Icelandic Medicines Agency)"
+				"IS_MEDICAL_CENTRE": "Medical centres the agency supervises (læknastöðvar, Icelandic Medicines Agency)",
+				"IS_HEALTH_CENTRE": "Centros de atención primaria cartografiados y verificados de la región de la capital; no es un registro médico."
 			},
 			"kindsLabel": "Imported"
 		},

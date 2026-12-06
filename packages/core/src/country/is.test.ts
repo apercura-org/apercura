@@ -39,13 +39,14 @@ describe("the Icelandic adapter", () => {
 		expect(iceland.taxonomy.listingSlugFor(IS_PHARMACY, null)).toBe("lyfjabudir");
 		expect(iceland.taxonomy.listingSlugFor(IS_PHARMACY_BRANCH, null)).toBe("lyfjautibu");
 		expect(iceland.taxonomy.listingSlugFor(IS_MEDICAL_CENTRE, null)).toBe("laeknastodvar");
-		expect(IS_SCHEME_IDS).toEqual(["IS-APOTEK", "IS-UTIBU", "IS-LAEKNASTOD"]);
+		expect(IS_SCHEME_IDS).toEqual(["IS-APOTEK", "IS-UTIBU", "IS-LAEKNASTOD", "IS-OSM"]);
 	});
 
 	it("cites the Medicines Agency's lists by their subpages, as its disclaimer asks", () => {
 		expect(iceland.registries.map((source) => source.id)).toEqual([
 			"is-lyfjastofnun-apotek",
 			"is-lyfjastofnun-laeknastodvar",
+			"is-osm",
 			"is-geonames",
 			"geonames",
 		]);

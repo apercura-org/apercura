@@ -57,6 +57,7 @@ import {
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
 import { parseIsList } from "./sources/is/lists";
+import { IS_MAPPED_URL, parseIsMapped } from "./sources/is/mapped";
 import {
 	buildIsPlacementIndex,
 	fetchIsPlaceSources,
@@ -78,6 +79,7 @@ import { SuppressedLines, type SuppressedLinesSummary } from "./suppressions";
 const FILE_BYTES: Readonly<Record<IsSourceId, { min: number; max: number }>> = {
 	apotek: { min: 5_000, max: 5 * 1024 * 1024 },
 	laeknastodvar: { min: 500, max: 1024 * 1024 },
+	mapped: { min: 1000, max: 1024 * 1024 },
 };
 
 export type IsRunOutcome = RunOutcome & { sourceErrors: Record<string, string> };
@@ -120,7 +122,12 @@ async function sourceFile(
 	}
 	return downloadFile({
 		key: source,
-		url: source === "apotek" ? options.pharmaciesUrl : options.medicalCentresUrl,
+		url:
+			source === "mapped"
+				? IS_MAPPED_URL
+				: source === "apotek"
+					? options.pharmaciesUrl
+					: options.medicalCentresUrl,
 		path: join(workDir, IS_FILES[source]),
 		text: true,
 	});
@@ -132,9 +139,12 @@ async function runLocked(
 	log: Logger,
 	peakRss: () => number,
 ): Promise<IsRunOutcome> {
+	const selected: IsSourceId[] = options.includeMapped
+		? [...IS_SOURCES, "mapped"]
+		: [...IS_SOURCES];
 	const [run] = await sql<{ id: number }[]>`
 		INSERT INTO directory.etl_runs (source, status, scope, dry_run, approved_run_id)
-		VALUES ('is', 'running', ${JSON.stringify({ sources: IS_SOURCES, asOf: options.today })}::text::jsonb,
+		VALUES ('is', 'running', ${JSON.stringify({ sources: selected, asOf: options.today })}::text::jsonb,
 			${options.dryRun}, ${options.approveRunId})
 		RETURNING id
 	`;
@@ -197,7 +207,7 @@ async function runLocked(
 
 	try {
 		// 1. Both lists, from the API or the files of `--source-dir`.
-		for (const source of IS_SOURCES) {
+		for (const source of selected) {
 			try {
 				const file = await timer.run(`fetch ${source}`, () =>
 					sourceFile(options, source, workDir ?? tmpdir()),
@@ -258,6 +268,13 @@ async function runLocked(
 		for (const idScheme of IS_SCHEME_IDS) {
 			suppressed.set(idScheme, await SuppressedLines.load(sql, { country: "IS", idScheme }));
 		}
+		const key = (row: IsPlace) =>
+			`${row.street}|${row.postcode}`
+				.normalize("NFKC")
+				.toLocaleLowerCase("is")
+				.replace(/\s+/g, " ")
+				.trim();
+		const official = new Set<string>();
 		const rows: IsPlace[] = [];
 		const sourceStats: Record<string, SourceStats> = {};
 		const samples: { source: string; lineNo: number; reason: string }[] = [];
@@ -266,7 +283,9 @@ async function runLocked(
 			let result: ParseResult;
 			try {
 				result = await timer.run(`parse ${source}`, async () =>
-					parseIsList(source, await readFile(file.path, "utf8")),
+					source === "mapped"
+						? parseIsMapped(await readFile(file.path, "utf8"))
+						: parseIsList(source, await readFile(file.path, "utf8")),
 				);
 			} catch (error) {
 				sourceErrors[source] = `parse: ${error instanceof Error ? error.message : String(error)}`;
@@ -274,6 +293,7 @@ async function runLocked(
 			}
 			// Counted as the source holds them: a suppression never looks like a shrinking list.
 			const rowCount = result.rows.length;
+			if (source !== "mapped") for (const row of result.rows) official.add(key(row));
 			// GDPR objections: the rows of a suppressed place are dropped here, before anything is
 			// staged, and so are quarantined samples that name one (#116).
 			rows.push(
@@ -322,7 +342,9 @@ async function runLocked(
 		}
 
 		// 4. Placing: each place in the municipality of its postcode, else of its town.
-		const batch = buildIsBatch(rows, buildIsPlacementIndex(locator));
+		// An official centre at the same complete street/postcode takes precedence over a map object.
+		const retained = rows.filter((row) => row.source !== "mapped" || !official.has(key(row)));
+		const batch = buildIsBatch(retained, buildIsPlacementIndex(locator));
 		stats.batch = {
 			places: batch.people.length,
 			sites: batch.sites.length,
@@ -353,7 +375,7 @@ async function runLocked(
 			merge.sites = { inserted: sites.inserted, updated: sites.updated };
 			merge.practitioners = await timer.run("merge places", () => mergeIsPractitioners(tx));
 			merge.activities = await timer.run("merge activities", () => mergeIsActivities(tx));
-			merge.absences = await markIsMissing(tx);
+			merge.absences = await markIsMissing(tx, options.includeMapped === true);
 			merge.suppressions = await applySuppressions(tx, runId);
 			// Statistics for what this transaction wrote, which autovacuum cannot see (#90).
 			await timer.run("analyze merged tables", () => analyzeTables(tx, MERGED_TABLES));

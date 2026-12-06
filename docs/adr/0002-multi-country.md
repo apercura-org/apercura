@@ -3119,3 +3119,12 @@ Market study (#82), labelled by country, all checked on 2026-11-25:
 Possibly outdated: the ICO is still revising its guidance after the Data (Use
 and Access) Act; the C5:2026 criteria catalogue is new; the Italian VAT
 consolidated text applies from 2027; some regional Italian datasets are stale.
+
+### Iceland: reviewed supplementary mapped health centres (#422)
+
+The 15 capital-area primary-care facility nodes independently corroborated by the official
+health-service centre list are a separate OSM source, licensed ODbL 1.0, credited to
+© OpenStreetMap contributors, with a public share-alike CSV export. The versioned object
+selection and its provenance are described in [the qualification dossier](../data-requests/osm-mt-is.md).
+These are places, not licensed practitioners; the official Medicines Agency's lists remain
+separate and their routine imports do not age out the reviewed map selection.
