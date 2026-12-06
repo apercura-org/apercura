@@ -211,6 +211,17 @@ const documentInMarket = (sql: Sql, country: string) =>
 const documentKindRank = (sql: Sql) =>
 	sql`coalesce(sd.listing_slug = ANY (${PHARMACY_LISTINGS}::text[]), false)`;
 
+/** Sweden currently lists exactly two kinds. An explicit request for one must never
+ * return the other as a name-only fallback (a health centre is not a pharmacy).
+ */
+function strictSwedishListing(text: string, country: string): string | null {
+	if (country !== "SE") return null;
+	const kinds = listingsNamedWithin(text, "SE");
+	return kinds.length === 1 && (kinds[0] === "vardcentraler" || kinds[0] === "apoteken")
+		? (kinds[0] ?? null)
+		: null;
+}
+
 /** A search document's rank by the kind and town a name search names (`kindNamedRank`). */
 const documentKindNamedRank = (sql: Sql, text: string, country: string) =>
 	kindNamedRank(sql, text, country, sql`sd.listing_slug`, sql`sd.payload->'site'->>'placeName'`);
@@ -244,6 +255,7 @@ export async function suggestPractitioners(
 	country = "FR",
 ): Promise<PractitionerSuggestion[]> {
 	const sql = getSql();
+	const listing = strictSwedishListing(query, country);
 	const name = nameMatch(sql, nameQueriesOf(query, country as MarketCountry), sql`sd.name_norm`, {
 		facility: documentNamesFacility(sql),
 	});
@@ -255,6 +267,7 @@ export async function suggestPractitioners(
 			sd.payload->'site'->>'practiceKind' AS "practiceKind"
 		FROM directory.search_docs sd
 		WHERE sd.indexable AND ${documentInMarket(sql, country)} AND ${name.where}
+			${listing ? sql`AND sd.listing_slug = ${listing}` : sql``}
 		ORDER BY ${name.order}, ${documentKindNamedRank(sql, query, country)}, ${documentKindRank(sql)},
 			${name.rest}, sd.practitioner_id
 		LIMIT ${limit}
@@ -596,6 +609,9 @@ export async function findEstablishments(input: {
 }): Promise<EstablishmentResult[]> {
 	const sql = getSql();
 	const country = input.country ?? "FR";
+	const listing = strictSwedishListing(input.query, country);
+	const siteKind =
+		listing === "vardcentraler" ? "health_center" : listing === "apoteken" ? "office" : null;
 	const column = sql`directory.site_name_norm(s.finess_name, s.name)`;
 	const name = nameMatch(sql, nameQueriesOf(input.query, country as MarketCountry), column, {
 		exact: [sql`directory.text_norm(s.finess_name)`, sql`directory.text_norm(s.name)`],
@@ -622,6 +638,7 @@ export async function findEstablishments(input: {
 		) own ON true
 		WHERE s.slug IS NOT NULL AND s.removed_at IS NULL AND pl.country = ${country}
 			AND ${name.where}
+			${siteKind ? sql`AND s.kind = ${siteKind}` : sql``}
 			${input.strict ? sql`AND ${name.order} <= 1` : sql``}
 			${
 				placeId
@@ -672,6 +689,7 @@ export async function practiceSitesNamed(input: {
 	country: string;
 	placeId?: number;
 }): Promise<number[]> {
+	if (strictSwedishListing(input.query, input.country) === "apoteken") return [];
 	const queries = nameQueriesOf(input.query, input.country as MarketCountry);
 	if (!queries.some((query) => query.facility)) return [];
 	const sql = getSql();
@@ -1173,7 +1191,8 @@ export async function searchPractitioners(input: {
 }): Promise<{ results: SearchResult[]; hasNext: boolean }> {
 	const sql = getSql();
 	const name = input.name?.trim() || null;
-	const listingSlug = input.listingSlug ?? null;
+	const listingSlug =
+		input.listingSlug ?? (name ? strictSwedishListing(name, input.country ?? "FR") : null);
 	const placeId = input.placeId ?? null;
 	const siteIds = input.siteIds ? [...input.siteIds] : null;
 	// A region (London): any of its departments, which every search document of a place of care

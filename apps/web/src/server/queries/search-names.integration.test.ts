@@ -118,6 +118,11 @@ describe.skipIf(!url)("search by name (database)", () => {
 		const database = await isolated.create();
 		sql = postgres(database, { max: 1, onnotice: () => {} });
 		process.env.DATABASE_URL = database;
+		// A real search exposed this false positive: a centre not in the imported regions
+		// must not be replaced by an unrelated pharmacy with the same distinctive name.
+		await practitioner("Apoteket Exempel", "", { country: "SE", listing: "apoteken" });
+		await practitioner("Apoteket Prov", "", { country: "SE", listing: "apoteken" });
+		await practitioner("Prov vårdcentral", "", { country: "SE", listing: "vardcentraler" });
 
 		// France: FINESS sites, under the directory's name and FINESS's.
 		await place("FR", "department", "75", "Paris");
@@ -373,6 +378,20 @@ describe.skipIf(!url)("search by name (database)", () => {
 		expect((await names("Kliinikum", "EE"))[0]).toBe("Tartu Ülikooli Kliinikum");
 		const found = await searchPractitioners({ country: "PL", name: "Diagnostyka", page: 1 });
 		expect(found.results.map((row) => row.lastName)).toEqual(["MEDYCZNE LABORATORIUM DIAGNOSTYKA"]);
+	});
+
+	it("does not substitute a pharmacy for an explicitly named Swedish health centre", async () => {
+		expect(await names("Exempel vårdcentral", "SE")).toEqual([]);
+		expect(await names("Exempel", "SE")).toEqual(["Apoteket Exempel"]);
+		expect(await names("Prov vårdcentral", "SE")).toEqual(["Prov vårdcentral"]);
+		expect(await names("Prov apotek", "SE")).toEqual(["Apoteket Prov"]);
+		const results = async (name: string) =>
+			(await searchPractitioners({ country: "SE", name, page: 1 })).results.map(
+				(row) => row.lastName,
+			);
+		expect(await results("Exempel vårdcentral")).toEqual([]);
+		expect(await results("Prov vårdcentral")).toEqual(["Prov vårdcentral"]);
+		expect(await results("Prov apotek")).toEqual(["Apoteket Prov"]);
 	});
 
 	it("lists the doctors of a health centre named as such, never by a person's name (#288)", async () => {
