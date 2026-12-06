@@ -2249,5 +2249,15 @@
 			"formTitle": "Biðja um að síða verði fjarlægð",
 			"formBody": "Gefðu upp slóð síðunnar og netfang þar sem við getum svarað þér."
 		}
+	},
+	"Editorial": {
+		"title": "Heilbrigðisfréttir og leiðbeiningar",
+		"lead": "Staðfestar upplýsingar um heilbrigðisþjónustu, aðgengi að umönnun og hagnýt skref í þínu landi.",
+		"news": "Fréttir",
+		"guide": "Hagnýtar leiðbeiningar",
+		"sources": "Opinberar heimildir",
+		"published": "Birt",
+		"updated": "Uppfært",
+		"checked": "Staðfest"
 	}
 }

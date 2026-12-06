@@ -2269,5 +2269,15 @@
 		"badge": {
 			"lead": "Hitta oss på"
 		}
+	},
+	"Editorial": {
+		"title": "Hälsonyheter och guider",
+		"lead": "Verifierad information om vårdtjänster, tillgång till vård och praktiska steg i ditt land.",
+		"news": "Nyheter",
+		"guide": "Praktiska guider",
+		"sources": "Officiella källor",
+		"published": "Publicerad",
+		"updated": "Uppdaterad",
+		"checked": "Kontrollerad"
 	}
 }

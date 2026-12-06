@@ -2366,5 +2366,15 @@
 		"badge": {
 			"lead": "Najdete mě na"
 		}
+	},
+	"Editorial": {
+		"title": "Zdravotnické novinky a průvodci",
+		"lead": "Ověřené informace o zdravotních službách, přístupu k péči a praktických postupech ve vaší zemi.",
+		"news": "Aktuality",
+		"guide": "Praktičtí průvodci",
+		"sources": "Oficiální zdroje",
+		"published": "Zveřejněno",
+		"updated": "Aktualizováno",
+		"checked": "Ověřeno"
 	}
 }

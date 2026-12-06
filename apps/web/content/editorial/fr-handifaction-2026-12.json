@@ -1,0 +1,47 @@
+{
+	"locale": "fr",
+	"kind": "news",
+	"slug": "handifaction-campagne-decembre-2026",
+	"title": "Handifaction : une campagne pour mieux connaître les obstacles aux soins",
+	"description": "L’Assurance Maladie a lancé une campagne le 3 décembre 2026 pour encourager le retour d’expérience des personnes handicapées et de leurs aidants.",
+	"publishedAt": "2026-12-06",
+	"updatedAt": "2026-12-06",
+	"sources": [
+		{
+			"title": "Une nouvelle campagne de l’Assurance Maladie pour promouvoir le baromètre handifaction",
+			"publisher": "Assurance Maladie",
+			"url": "https://www.assurance-maladie.ameli.fr/actualites-et-publications/actualites/une-nouvelle-campagne-de-lassurance-maladie-pour-promouvoir-le-barometre-handifaction",
+			"checkedAt": "2026-12-06"
+		}
+	],
+	"sections": [
+		{
+			"heading": "Ce qui a été annoncé",
+			"paragraphs": [
+				"Le 3 décembre 2026, journée internationale des personnes handicapées, l’Assurance Maladie a annoncé une campagne consacrée à Handifaction. Le baromètre permet de signaler ce qui facilite ou complique l’accès aux soins. Il ne constitue pas un avis sur la compétence d’un médecin."
+			],
+			"evidence": [
+				0
+			]
+		},
+		{
+			"heading": "Qui peut participer ?",
+			"paragraphs": [
+				"Le questionnaire est destiné aux personnes handicapées ainsi qu’aux personnes qui les accompagnent. Il peut être rempli après un rendez-vous, ou lorsque des difficultés ont empêché d’accéder à des soins. Les questions sont proposées dans un format conçu pour être facile à comprendre."
+			],
+			"evidence": [
+				0
+			]
+		},
+		{
+			"heading": "À quoi servent les réponses ?",
+			"paragraphs": [
+				"Les retours doivent éclairer les améliorations nécessaires dans l’accès aux soins. Pour les démarches pratiques, consultez le lien officiel de l’Assurance Maladie ci-dessous. Ce dispositif ne réserve pas de rendez-vous et ne garantit pas qu’un cabinet soit accessible."
+			],
+			"evidence": [
+				0
+			]
+		}
+	],
+	"eventDate": "2026-12-03"
+}

@@ -293,5 +293,15 @@
 		"errorLogs": {
 			"basis": "Scopi: individuare, comprendere e correggere i malfunzionamenti e mantenere il servizio sicuro e disponibile. Motivi: il trattamento rispetta i principi degli art. 6 e 8 nLPD, tra cui la sicurezza dei dati, e si fonda, nella misura in cui riguardi dati personali, sull’interesse preponderante a un servizio funzionante e sicuro (art. 31 cpv. 1 nLPD); secondo il GDPR, sul legittimo interesse (art. 6 par. 1 lett. f GDPR), al servizio della sicurezza del trattamento (art. 32 GDPR)."
 		}
+	},
+	"Editorial": {
+		"title": "Notizie e guide sulla salute",
+		"lead": "Informazioni verificate sui servizi sanitari, sull’accesso alle cure e sulle procedure nel tuo Paese.",
+		"news": "Notizie",
+		"guide": "Guide pratiche",
+		"sources": "Fonti ufficiali",
+		"published": "Pubblicato",
+		"updated": "Aggiornato",
+		"checked": "Verificato"
 	}
 }

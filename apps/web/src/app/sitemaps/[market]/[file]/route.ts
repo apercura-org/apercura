@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import { FRANCE_SEGMENT } from "~/i18n/locales";
+import { editorialPaths } from "~/lib/editorial/catalog";
 import { guidePaths } from "~/lib/guides/catalog";
 import { sitemapAlternates } from "~/lib/seo";
 import { siteOrigin } from "~/lib/site-url";
@@ -37,16 +38,24 @@ export async function GET(
 	if (kind === "pages" && chunk === 0) {
 		// The static pages (the home and the institutional pages with the hreflang set of their
 		// head), then the guides with the date of their last change.
+		const articles = new Map<string, string>();
+		for (const entry of [
+			...(segment === FRANCE_SEGMENT ? guidePaths() : []),
+			...editorialPaths(segment),
+		]) {
+			const previous = articles.get(entry.path);
+			if (!previous || entry.lastmod > previous) articles.set(entry.path, entry.lastmod);
+		}
 		return xmlResponse(
 			urlSetXml([
 				...MARKET_STATIC_PATHS[segment].map((path) => ({
 					loc: `${origin}${marketPagePath(segment, path)}`,
 					alternates: sitemapAlternates(path),
 				})),
-				// The guides are French articles: France's sitemap only.
-				...(segment === FRANCE_SEGMENT ? guidePaths() : []).map((guide) => ({
-					loc: `${origin}${marketPagePath(segment, guide.path)}`,
-					lastmod: guide.lastmod,
+				// Articles are included only in their own language and market.
+				...[...articles].map(([path, lastmod]) => ({
+					loc: `${origin}${marketPagePath(segment, path)}`,
+					lastmod,
 				})),
 			]),
 		);

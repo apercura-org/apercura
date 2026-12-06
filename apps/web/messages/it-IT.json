@@ -291,5 +291,15 @@
 		"email": {
 			"footer": "Apercura: l’elenco aperto delle farmacie, degli ospedali e delle case di cura d’Italia. Gratuito e open source."
 		}
+	},
+	"Editorial": {
+		"title": "Notizie e guide sulla salute",
+		"lead": "Informazioni verificate sui servizi sanitari, sull’accesso alle cure e sulle procedure nel tuo Paese.",
+		"news": "Notizie",
+		"guide": "Guide pratiche",
+		"sources": "Fonti ufficiali",
+		"published": "Pubblicato",
+		"updated": "Aggiornato",
+		"checked": "Verificato"
 	}
 }

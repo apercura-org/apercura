@@ -2430,5 +2430,15 @@
 		"badge": {
 			"lead": "Löydä meidät palvelusta"
 		}
+	},
+	"Editorial": {
+		"title": "Terveysuutiset ja oppaat",
+		"lead": "Tarkistettua tietoa terveyspalveluista, hoitoon pääsystä ja käytännön toimista maassasi.",
+		"news": "Uutiset",
+		"guide": "Käytännön oppaat",
+		"sources": "Viralliset lähteet",
+		"published": "Julkaistu",
+		"updated": "Päivitetty",
+		"checked": "Tarkistettu"
 	}
 }

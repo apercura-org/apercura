@@ -810,5 +810,15 @@
 	"AreaGap": {
 		"beBrussels": "À Bruxelles, les listes dont ce répertoire est tiré ne couvrent que les lieux de soins reconnus par la Communauté flamande, et les maisons médicales : ceux que reconnaît la Commission communautaire commune (Iriscare) ou la Commission communautaire française n’y figurent pas encore.",
 		"beGermanCommunity": "Les maisons de repos de la Communauté germanophone (Eupen, Saint-Vith et environs) n’y figurent pas encore : la liste wallonne les exclut."
+	},
+	"Editorial": {
+		"title": "Actualités et guides de santé",
+		"lead": "Des informations vérifiées sur les services de santé, l’accès aux soins et les démarches dans votre pays.",
+		"news": "Actualités",
+		"guide": "Guides pratiques",
+		"sources": "Sources officielles",
+		"published": "Publié",
+		"updated": "Mis à jour",
+		"checked": "Vérifié"
 	}
 }

@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { marketOf } from "~/i18n/locales";
 import { type Href, Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
+import { editorialFor } from "~/lib/editorial/catalog";
 import { LINKS } from "~/lib/links";
 import { ThemeSwitch } from "./theme-switch";
 
@@ -27,6 +28,7 @@ const footerLink =
  */
 export async function SiteFooter({ locale }: { locale: Locale }) {
 	const t = await getTranslations({ locale, namespace: "Site" });
+	const tEditorial = await getTranslations({ locale, namespace: "Editorial" });
 	return (
 		<footer className="surface-paper mt-auto">
 			<div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-16 pb-10 sm:px-8">
@@ -38,11 +40,16 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
 					<ul className="flex flex-wrap gap-x-6">
 						{FOOTER_LINKS.filter(
 							// The guides are French articles: France's pages only.
-							(item) => item.href !== "/guides" || marketOf(locale) === "FR",
+							(item) =>
+								item.href !== "/guides" ||
+								marketOf(locale) === "FR" ||
+								editorialFor(locale).length > 0,
 						).map((item) => (
 							<li key={item.key}>
 								<Link href={item.href} className={footerLink}>
-									{t(`footerNav.${item.key}`)}
+									{item.href === "/guides" && marketOf(locale) !== "FR"
+										? tEditorial("title")
+										: t(`footerNav.${item.key}`)}
 								</Link>
 							</li>
 						))}

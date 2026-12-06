@@ -289,5 +289,15 @@
 		"email": {
 			"footer": "Apercura: el directorio abierto de los centros sanitarios y las farmacias de España. Gratuito y de código abierto."
 		}
+	},
+	"Editorial": {
+		"title": "Noticias y guías de salud",
+		"lead": "Información verificada sobre los servicios de salud, el acceso a la atención y los trámites en tu país.",
+		"news": "Noticias",
+		"guide": "Guías prácticas",
+		"sources": "Fuentes oficiales",
+		"published": "Publicado",
+		"updated": "Actualizado",
+		"checked": "Comprobado"
 	}
 }

@@ -286,5 +286,15 @@
 		"email": {
 			"footer": "Apercura: the open directory of Malta's and Gozo's community pharmacies. Free and open source."
 		}
+	},
+	"Editorial": {
+		"title": "Health news and guides",
+		"lead": "Verified information about healthcare services, access to care and practical steps in your country.",
+		"news": "News",
+		"guide": "Practical guides",
+		"sources": "Official sources",
+		"published": "Published",
+		"updated": "Updated",
+		"checked": "Checked"
 	}
 }

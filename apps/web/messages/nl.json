@@ -2294,5 +2294,15 @@
 			"formTitle": "Verwijdering van een pagina aanvragen",
 			"formBody": "Vermeld het adres van de pagina en een e-mailadres waarop wij u kunnen antwoorden."
 		}
+	},
+	"Editorial": {
+		"title": "Gezondheidsnieuws en gidsen",
+		"lead": "Gecontroleerde informatie over gezondheidsdiensten, toegang tot zorg en praktische stappen in uw land.",
+		"news": "Nieuws",
+		"guide": "Praktische gidsen",
+		"sources": "Officiële bronnen",
+		"published": "Gepubliceerd",
+		"updated": "Bijgewerkt",
+		"checked": "Gecontroleerd"
 	}
 }
