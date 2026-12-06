@@ -147,6 +147,9 @@ x-etl-env: &etl-env
   INTERNAL_APP_URL: ${INTERNAL_APP_URL:-http://app:3000}
   # Empty: the default list of the code (`FR_DEFAULT_PROFESSIONS`, docs/data-import.md#professions).
   ETL_PROFESSIONS: ${ETL_PROFESSIONS:-}
+  # Optional, read-only publisher access; never passed to the web app or build.
+  ETL_DATA_REPO_TOKEN: ${ETL_DATA_REPO_TOKEN:-}
+  ETL_CH_REFDATA_API_KEY: ${ETL_CH_REFDATA_API_KEY:-}
 
 services:
   # Waits for the database, applies pending migrations, then the roles' passwords below (LOGIN

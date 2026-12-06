@@ -170,6 +170,7 @@ const VALUE_FLAGS = new Set([
 	"professions",
 	"approve",
 	"source-dir",
+	"source",
 	"work-dir",
 	"sources",
 	"country",

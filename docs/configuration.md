@@ -369,3 +369,37 @@ the Bugsink server and what reports contain: [monitoring.md](monitoring.md).
 | `VERIFY_EXPECTED_MIGRATIONS` | Migrations the restored dump must record (default: those of the checkout).                                                  |
 | `PRODUCTION_URL`             | Repository **variable** (not a secret) read by `.github/workflows/uptime.yml`; the scheduled check skips while it is unset. |
 | `UPTIME_PRACTITIONER_PATH`   | Repository variable: the practitioner page the uptime check fetches (default: the first page of the practitioner sitemap).  |
+
+## Authorized publisher extracts
+
+The scheduler and ETL service (not the web app, build arguments, migration or
+database services) accept these optional runtime secrets:
+
+| Variable                 | Scope                                                                                                 |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `ETL_DATA_REPO_TOKEN`    | Fine-grained GitHub token restricted to `apercura-org/apercura-data`, repository Contents: Read only. |
+| `ETL_CH_REFDATA_API_KEY` | Refdata Public Files subscription key from the publisher's developer portal.                          |
+
+The owner creates the credentials and stores them as runtime secrets in the
+hosting platform. Never use a broad GitHub CLI token or put either key in the
+URL, source code, build arguments, shell history, logs, a workflow artifact or
+the public repository. The data repo must remain private.
+
+`bun run etl:source-preflight --source refdata` checks the documented ZIP
+download using its header-only key. `--source refdata-archive` and
+`--source stockholm` check only the fixed expected files in the private data
+repo. `--source-dir <directory>` reads the same filename from a private local
+directory instead, without credentials or network. The equivalent command is
+available in the application image (`apercura etl:source-preflight`). It uses a
+private temporary directory, refuses redirects, bounds the ZIP and XML sizes,
+verifies archive structure, prints only sizes, checksums and entry counts,
+and removes the temporary file. It does not import records, enable a schedule,
+or prove that an archive's schema and licence are suitable.
+
+The agreed receipt paths in the private repo are
+`ch-refdata/Refdata.Partners.zip` and
+`se-stockholm/stockholm-health-centres.xlsx`. Preserve the original bytes;
+record publisher, original filename, receipt date, SHA-256 and permission in a
+private provenance note. Files are not present yet. The actual import, public
+attribution and first release task follow schema and rights review, and a real
+restricted-role dry run.

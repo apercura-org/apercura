@@ -12,7 +12,7 @@ import type { Command } from "./index";
 import { releaseTaskFiles } from "./release-task-files" with { type: "macro" };
 
 /** The commands a release task may run: any import command but this one. */
-export type ReleaseTaskCommand = Exclude<Command, "etl:release-tasks">;
+export type ReleaseTaskCommand = Exclude<Command, "etl:release-tasks" | "etl:source-preflight">;
 
 /**
  * How far a task may approve its own import's block (`--approve=<run_id>`), because the PR that

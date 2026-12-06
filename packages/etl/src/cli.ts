@@ -394,6 +394,13 @@ async function fetchIsPlacesOnce() {
 	}
 }
 
+import {
+	downloadPublisherArchive,
+	inspectPublisherArchive,
+	isPublisherSource,
+	PUBLISHER_SOURCES,
+} from "./lib/publisher-source";
+
 const log = (message: string) => console.log(`[${new Date().toISOString()}] ${message}`);
 
 async function main(): Promise<number> {
@@ -401,6 +408,29 @@ async function main(): Promise<number> {
 	if (!isCommand(command) || flags.has("help")) {
 		console.log(USAGE);
 		return command === undefined || flags.has("help") ? 0 : 1;
+	}
+
+	if (command === "etl:source-preflight") {
+		const source = flags.get("source");
+		if (!isPublisherSource(source))
+			throw new Error("Choose --source refdata, refdata-archive or stockholm");
+		const local = flags.get("source-dir");
+		if (local === true) throw new Error("--source-dir needs a directory");
+		if (typeof local === "string") {
+			console.log(
+				JSON.stringify(
+					await inspectPublisherArchive(source, join(local, PUBLISHER_SOURCES[source].file)),
+				),
+			);
+			return 0;
+		}
+		const dir = await mkdtemp(join(tmpdir(), "apercura-publisher-"));
+		try {
+			console.log(JSON.stringify(await downloadPublisherArchive(source, dir, process.env)));
+			return 0;
+		} finally {
+			await rm(dir, { recursive: true, force: true });
+		}
 	}
 
 	if (command === "etl:release-tasks") {

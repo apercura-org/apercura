@@ -29,6 +29,7 @@ export const COMMANDS = [
 	"etl:postcodes",
 	"etl:outbox",
 	"etl:release-tasks",
+	"etl:source-preflight",
 ] as const;
 
 export type Command = (typeof COMMANDS)[number];
@@ -36,6 +37,9 @@ export type Command = (typeof COMMANDS)[number];
 export const USAGE = `Usage: apercura-etl <command> [flags]
 
 Commands:
+  etl:source-preflight --source refdata|refdata-archive|stockholm
+                Check an authorized archive, printing metadata only (never import);
+                --source-dir reads the archive locally without network or credentials.
   etl:fr        Import French practitioners from the national open data
                 (Annuaire Santé, FINESS+, Ameli), geocode, rebuild read models.
   etl:at        Import Austrian doctors and dentists from the Länder open data

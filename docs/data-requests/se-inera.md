@@ -28,6 +28,16 @@ The private data repository contains no Stockholm workbook as of 6 December 2026
 Kronoberg PDF is present. The latter has no practice addresses and includes staff contact details;
 do not import it. Keep the regional requests open while pursuing the national source.
 
+A further source check on 6 December found [Vårdbetyg's open comparison dataset](https://github.com/arpi09/vardbetyg-open-data).
+Its compilation has a CC BY 4.0 statement, but the underlying data retains its
+respective terms. The national survey-derived unit list gives names, municipalities
+and some HSA IDs, not visiting addresses or facility coordinates. It is useful as
+a coverage cross-check, not a substitute for a licensed current directory with
+public workplace addresses. Do not infer a point or import ratings.
+The private workbook preflight is ready (`etl:source-preflight --source stockholm`);
+it does not claim the workbook is received or importable until its provenance and
+schema are verified.
+
 ## Swedish
 
 **Ämne: Begäran om vidareutnyttjande av publika vårdenhetsuppgifter från HSA / Hitta vård**

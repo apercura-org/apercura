@@ -38,6 +38,21 @@ and provenance, and keep the subscription key only in the hosting secret store. 
 and its synthetic fixture can then be based on the actual file layout, and a real dry run as
 `apercura_etl` must precede a first-import release task (#388).
 
+The official [2026 reference-data guide](https://www.refdata.ch/images/PDF_DE/Guide_Partner-refdatabase_DE.pdf)
+clarifies a crucial coverage limitation: only about 31% of active individual
+entries have a published workplace location; a private address yields no
+published town. It also distinguishes health professionals from administrative
+helpers and says that specialist titles, street addresses, phone numbers and
+emails are not published. A GLN alone is therefore not evidence of a public
+place of care or a medical specialty. Do not infer missing places or publish a
+private address.
+
+The [developer API guide](https://www.refdata.ch/images/UserGuideApiPortalRefdata-1v0.pdf)
+specifies the official ZIP endpoint and the `X-API-Key` header. An opt-in
+`etl:source-preflight --source refdata` command now prepares retrieval without
+publishing any records; see [runtime credentials](../configuration.md#authorized-publisher-extracts).
+The actual new XML format must still be verified on an authorized download.
+
 ## Original request, before sending
 
 - **Status.** A private non-profit foundation, operated by its subsidiary Refdata Services GmbH
