@@ -3124,4 +3124,3 @@ Market study (#82), labelled by country, all checked on 2026-11-25:
 Possibly outdated: the ICO is still revising its guidance after the Data (Use
 and Access) Act; the C5:2026 criteria catalogue is new; the Italian VAT
 consolidated text applies from 2027; some regional Italian datasets are stale.
-
