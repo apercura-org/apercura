@@ -156,6 +156,15 @@ describe("a kind of care searched from another market", () => {
 		expect(changed).toEqual([]);
 	});
 
+	it("keeps the ambiguous Italian outpatient word local without changing Spanish primary care", () => {
+		const listing = (slug: string) => ({ kind: "listing", slug });
+		expect(resolveSearchTerm("ambulatorio", "IT")).toEqual(listing("poliambulatori"));
+		expect(translateSearchTerm("ambulatorio", "FR", "CZ")).toEqual(listing("prakticky-lekar"));
+		expect(translateSearchTerm("ambulatorio", "FR", "NL")).not.toEqual(
+			listing("buitenpolikliniek"),
+		);
+	});
+
 	it("reaches Poland's and Spain's hospitals from a French page", () => {
 		const listing = (slug: string) => ({ kind: "listing", slug });
 		expect(translateSearchTerm("hôpital", "FR", "PL")).toEqual(listing("szpitale"));

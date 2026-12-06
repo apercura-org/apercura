@@ -59,8 +59,6 @@ export const IT_SEARCH_ALIASES = {
 			],
 			poliambulatori: [
 				"poliambulatorio",
-				"ambulatorio",
-				"ambulatori",
 				"ambulatorio specialistico",
 				"specialistica ambulatoriale",
 				"casa della comunità",
@@ -125,6 +123,7 @@ export const IT_SEARCH_ALIASES = {
 			],
 			hospice: ["hospice", "cure palliative"],
 		},
+		localListings: { poliambulatori: ["ambulatorio", "ambulatori"] },
 		unlisted: [
 			"medico",
 			"medica",

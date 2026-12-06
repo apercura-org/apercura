@@ -46,6 +46,10 @@ export type SearchAliases = {
 	 * from then on.
 	 */
 	readonly listings: Readonly<Record<string, readonly string[]>>;
+	/** Local readings of ambiguous words; never exported into another market's care vocabulary.
+	 * Italian "ambulatorio" means outpatient clinic locally, while the same Spanish word
+	 * names primary care. These words still resolve and autocomplete in their own market. */
+	readonly localListings?: Readonly<Record<string, readonly string[]>>;
 	/** Words naming care the market does not list, with no slug of its own (pharmacies in Austria). */
 	readonly unlisted?: readonly string[];
 	/**

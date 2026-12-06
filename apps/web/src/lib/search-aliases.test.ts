@@ -136,7 +136,10 @@ const UNLISTED: SearchTerm = { kind: "unlisted" };
 /** Every alias of a market's table with what it must resolve to. */
 function aliasCases(country: MarketCountry): [string, SearchTerm][] {
 	return Object.entries(SEARCH_ALIASES[country]).flatMap(([, aliases]) => [
-		...Object.entries(aliases.listings).flatMap(([slug, words]) =>
+		...[
+			...Object.entries(aliases.listings),
+			...Object.entries(aliases.localListings ?? {}),
+		].flatMap(([slug, words]) =>
 			words.map((word): [string, SearchTerm] => [
 				word,
 				LISTED[country](slug) ? listing(slug) : UNLISTED,
@@ -149,7 +152,7 @@ function aliasCases(country: MarketCountry): [string, SearchTerm][] {
 describe.each(MARKETS)("the %s search aliases", (country) => {
 	it("name only slugs the market lists, or maps without listing them yet", () => {
 		const unknown = Object.values(SEARCH_ALIASES[country]).flatMap((aliases) =>
-			Object.keys(aliases.listings).filter(
+			[...Object.keys(aliases.listings), ...Object.keys(aliases.localListings ?? {})].filter(
 				(slug) => !LISTED[country](slug) && !MAPPED[country](slug),
 			),
 		);
