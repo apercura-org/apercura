@@ -1,0 +1,46 @@
+{
+  "locale": "en-IE",
+  "kind": "guide",
+  "slug": "find-gp-practice-ireland",
+  "title": "How to find a GP practice in Ireland using the HSE directory",
+  "description": "Use the official HSE GP finder to search by address or locality, check public practice contact details and ask about registration.",
+  "publishedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sources": [
+    {
+      "title": "Find a GP",
+      "publisher": "Health Service Executive (HSE)",
+      "url": "https://www2.hse.ie/services/find-a-gp/",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Search in your area",
+      "paragraphs": [
+        "The HSE provides a public GP finder. Enter a place or address and choose a suggested location. The results give practice names and addresses, so you can identify practices in the area you are interested in."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Check the practice's contact details",
+      "paragraphs": [
+        "The results may include a telephone number, a link to directions or a practice website. Use the published contact details to ask the practice directly whether it currently accepts new patients and how to register. A listing is not proof of availability."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Understand what Apercura covers",
+      "paragraphs": [
+        "Apercura uses reusable public sources and coverage varies across Ireland. The HSE's own GP finder is a useful additional official resource when you cannot find a particular practice in Apercura."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

@@ -35,3 +35,8 @@ the market's static sitemap are generated from accepted articles only.
 Every registered article has an end-to-end metadata check: canonical, indexability, matching
 Article/NewsArticle identity and dates, citations, attribution and static sitemap lastmod.
 The daily runner separately records the same checks against the deployed public pages.
+
+The separate healthcare-service publishers approved in #428 include public patient portals,
+health ministries and statutory insurers. They are approved as sources for original editorial
+explanations of access and administration only. Citation of an official page (including
+1177 or the HSE GP finder) is not permission to bulk copy its directory or other database.

@@ -1,0 +1,46 @@
+{
+  "locale": "sv-SE",
+  "kind": "guide",
+  "slug": "jamfor-vardcentraler",
+  "title": "Så jämför du vårdcentraler inför ett byte",
+  "description": "Använd 1177:s jämförelsetjänst för att hitta uppgifter om vårdcentraler, deras kontaktvägar och möjligheten att lista dig.",
+  "publishedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sources": [
+    {
+      "title": "Jämför vårdcentraler",
+      "publisher": "1177 (Inera)",
+      "url": "https://www.1177.se/hitta-vard/jamfor-vardcentral/",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Hitta mottagningar att jämföra",
+      "paragraphs": [
+        "På 1177 finns en tjänst där du kan lägga till vårdcentraler och jämföra dem sida vid sida. Det kan vara särskilt användbart när du flyttat till en ny ort eller funderar på att byta mottagning."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kontrollera kontaktvägar och öppettider",
+      "paragraphs": [
+        "Jämförelsen visar bland annat vilka digitala tjänster mottagningarna har, när det går att ringa och när de håller öppet. Tjänsten innehåller också uppgifter från nationella patientenkäten och väntetidsstatistik."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Välj mottagning",
+      "paragraphs": [
+        "Att lista sig innebär att välja vilken vårdcentral man tillhör. Om mottagningen är full kan du enligt 1177 ställa dig i kö. Gå vidare till den officiella tjänsten för att se alternativen där du bor."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
