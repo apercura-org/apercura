@@ -7276,7 +7276,7 @@
 			"liability": {
 				"heading": "Contenu des pages",
 				"body": [
-					"L’annuaire repose sur les chiffres-clés 2023 des hôpitaux suisses de l’Office fédéral de la santé publique et sur les listes d’hôpitaux, d’établissements médico-sociaux et de pharmacies que des cantons publient en données ouvertes ; il est situé grâce au répertoire des communes de l’Office fédéral de la statistique et au répertoire des localités de swisstopo. Il peut être incomplet ou dépassé : vérifiez les informations auprès de l’établissement avant de vous déplacer. Chaque page indique comment signaler une erreur."
+					"L’annuaire repose sur les chiffres-clés des hôpitaux suisses de l’Office fédéral de la santé publique et sur les listes d’hôpitaux, d’établissements médico-sociaux et de pharmacies que des cantons publient en données ouvertes ; il est situé grâce au répertoire des communes de l’Office fédéral de la statistique et au répertoire des localités de swisstopo. Il peut être incomplet ou dépassé : vérifiez les informations auprès de l’établissement avant de vous déplacer. Chaque page indique comment signaler une erreur."
 				]
 			},
 			"ip": {
@@ -7342,7 +7342,7 @@
 			"sources": {
 				"heading": "Sources",
 				"body": [
-					"Chaque page repose sur des données publiques ouvertes : les « Kennzahlen der Schweizer Spitäler 2023 » (chiffres-clés des hôpitaux suisses) de l’Office fédéral de la santé publique (OFSP), les listes d’hôpitaux, d’établissements médico-sociaux et de pharmacies que les cantons de Zurich, Berne, Genève, Bâle-Ville, Bâle-Campagne et du Jura publient sur opendata.swiss, le répertoire officiel des communes de l’Office fédéral de la statistique et le répertoire officiel des localités avec leurs numéros postaux de swisstopo. Chaque source est réutilisée avec la mention qu’elle demande :"
+					"Chaque page repose sur des données publiques ouvertes : les « Kennzahlen der Schweizer Spitäler » (chiffres-clés des hôpitaux suisses) de l’Office fédéral de la santé publique (OFSP), les listes d’hôpitaux, d’établissements médico-sociaux et de pharmacies que les cantons de Zurich, Berne, Genève, Bâle-Ville, Bâle-Campagne et du Jura publient sur opendata.swiss, le répertoire officiel des communes de l’Office fédéral de la statistique et le répertoire officiel des localités avec leurs numéros postaux de swisstopo. Chaque source est réutilisée avec la mention qu’elle demande :"
 				]
 			},
 			"grounds": {
@@ -7565,7 +7565,7 @@
 		"lead": "Chaque page suisse repose sur des données publiques ouvertes. Voici d’où elles viennent, sous quelles conditions et avec quelle mention, quand elles ont été mises à jour, ce qui est laissé de côté et pourquoi, et comment corriger ou retirer une page.",
 		"status": {
 			"heading": "Dernière mise à jour",
-			"body": "Les chiffres-clés des hôpitaux de l’OFSP paraissent en éditions annuelles, et l’annuaire lit celle de 2023 ; les cantons mettent leurs listes à jour à leur propre rythme. L’annuaire vérifie les listes chaque mois et importe une liste lorsqu’elle a changé. Une page ne change que si ses informations changent dans sa liste.",
+			"body": "Les chiffres-clés des hôpitaux de l’OFSP paraissent en éditions annuelles, et l’édition utilisée est indiquée ci-dessous ; les cantons mettent leurs listes à jour à leur propre rythme. L’annuaire vérifie les listes chaque mois et importe une liste lorsqu’elle a changé. Une page ne change que si ses informations changent dans sa liste.",
 			"importedAt": "Dernière importation",
 			"checkedAt": "Dernière vérification des sources",
 			"notImported": "L’annuaire suisse n’a pas encore été importé sur ce site.",
@@ -7584,7 +7584,7 @@
 			"items": {
 				"ch-bag-kzp": {
 					"use": "Sites d’hôpitaux et de cliniques dans tous les cantons : noms, adresses, type d’hôpital de l’OFS, types d’activité, service des urgences et soins intensifs, offre ambulatoire et stationnaire, groupe de forme juridique, exploitant",
-					"frequency": "Édition annuelle ; les chiffres 2023 sont lus"
+					"frequency": "Édition annuelle ; son année est indiquée avec la source"
 				},
 				"ch-be-spitaeler": {
 					"use": "Hôpitaux et cliniques du canton de Berne, y compris ceux qui manquent dans les chiffres de l’OFSP : noms, adresses",
@@ -7659,7 +7659,8 @@
 				"ccBy": "CC BY 4.0",
 				"sitg": "Conditions générales d’utilisation du SITG, niveau A (accès libre)",
 				"swisstopo": "Données ouvertes de swisstopo, utilisation libre avec indication de la source",
-				"odbl": "ODbL"
+				"odbl": "ODbL",
+				"fophPermission": "Autorisation écrite de l’OFSP du 4 décembre 2026 : réutilisation avec mention de la source"
 			},
 			"conditionsHeading": "Conditions de réutilisation",
 			"conditions": "Les listes sont montrées telles que publiées, sans en altérer le sens : le nom d’un établissement tel que sa liste l’écrit, sans une mention « c/o » et ce qui la suit, et les seules données propres à l’établissement. Chaque page suisse cite les listes dont elle est issue, avec leurs mentions.",
@@ -7691,7 +7692,6 @@
 				"Les professionnels de la santé : les registres fédéraux des professions médicales universitaires (MedReg), des professions de la psychologie (PsyReg) et des professions de la santé (GesReg) se consultent entrée par entrée ; leurs données en bloc exigent une convention avec l’OFSP, que l’annuaire n’a pas. Aucune personne n’est répertoriée.",
 				"Les données de partenaires de Refdata (GLN des professionnels et des entreprises) : ce ne sont pas des données ouvertes ; les republier exige le consentement écrit de Refdata.",
 				"OpenStreetMap : utilisé pour le fond de carte seulement, jamais comme source d’établissements ou de leur position, car sa licence Open Database Licence (ODbL) impose le partage aux mêmes conditions.",
-				"Les chiffres-clés 2024 des hôpitaux de l’OFSP : leurs conditions exigent une autorisation avant toute utilisation commerciale ; c’est donc l’édition 2023, libre avec indication de la source, qui est lue.",
 				"Les données sur des personnes, jamais : aucun registre de personnes, aucune note, aucun avis."
 			]
 		},
@@ -7735,7 +7735,7 @@
 			],
 			"list": [
 				"Un établissement de la liste d’un canton : demandez la correction au service cantonal qui publie la liste, nommé dans les sources ci-dessus.",
-				"Un site d’hôpital ou de clinique des chiffres de l’OFSP : les chiffres 2023 ne sont pas republiés ; signalez l’erreur avec le formulaire ci-dessous.",
+				"Un site d’hôpital ou de clinique des chiffres de l’OFSP : l’édition publiée n’est pas révisée ; signalez l’erreur avec le formulaire ci-dessous.",
 				"Téléphone, site web et horaires : lorsque la liste n’en donne pas, un établissement les ajoute en revendiquant sa page."
 			],
 			"formTitle": "Signaler une erreur",
@@ -8621,10 +8621,10 @@
 		"pharmaciesOf": "{amount, select, one {les pharmacies du canton {cantons}} other {les pharmacies des cantons {cantons}}}",
 		"hook": "Chaque hôpital et chaque clinique de Suisse a déjà sa page.",
 		"hookWith": "Chaque hôpital et chaque clinique de Suisse a déjà sa page, de même que {others}.",
-		"hospitals": "Hôpitaux et cliniques : tous les cantons, d’après les chiffres-clés des hôpitaux suisses 2023 de l’Office fédéral de la santé publique (OFSP){amount, select, none {} one { et la liste d’hôpitaux du canton {cantons}} other { et les listes d’hôpitaux des cantons {cantons}}}.",
+		"hospitals": "Hôpitaux et cliniques : tous les cantons, d’après les chiffres-clés des hôpitaux suisses {year} de l’Office fédéral de la santé publique (OFSP){amount, select, none {} one { et la liste d’hôpitaux du canton {cantons}} other { et les listes d’hôpitaux des cantons {cantons}}}.",
 		"homes": "EMS : {amount, select, none {aucun n’est encore listé.} one {seulement le canton {cantons}.} other {seulement les cantons {cantons}.}}",
 		"pharmacies": "Pharmacies : {amount, select, none {aucune n’est encore listée.} one {seulement le canton {cantons}.} other {seulement les cantons {cantons}.}}",
-		"listing": "{kind, select, pflegeheim {{amount, select, none {Aucun EMS n’est encore listé : aucune liste cantonale n’a encore été importée.} one {Les EMS ne sont listés que pour le canton {cantons} : ceux des autres cantons ne le sont pas encore.} other {Les EMS ne sont listés que pour les cantons {cantons} : ceux des autres cantons ne le sont pas encore.}}} apotheke {{amount, select, none {Aucune pharmacie n’est encore listée : aucune liste cantonale n’a encore été importée.} one {Les pharmacies ne sont listées que pour le canton {cantons} : celles des autres cantons ne le sont pas encore.} other {Les pharmacies ne sont listées que pour les cantons {cantons} : celles des autres cantons ne le sont pas encore.}}} other {Les hôpitaux et cliniques sont listés dans tous les cantons, d’après les chiffres-clés 2023 des hôpitaux de l’Office fédéral de la santé publique{amount, select, none {.} one { et la liste d’hôpitaux du canton {cantons}.} other { et les listes d’hôpitaux des cantons {cantons}.}}}}",
+		"listing": "{kind, select, pflegeheim {{amount, select, none {Aucun EMS n’est encore listé : aucune liste cantonale n’a encore été importée.} one {Les EMS ne sont listés que pour le canton {cantons} : ceux des autres cantons ne le sont pas encore.} other {Les EMS ne sont listés que pour les cantons {cantons} : ceux des autres cantons ne le sont pas encore.}}} apotheke {{amount, select, none {Aucune pharmacie n’est encore listée : aucune liste cantonale n’a encore été importée.} one {Les pharmacies ne sont listées que pour le canton {cantons} : celles des autres cantons ne le sont pas encore.} other {Les pharmacies ne sont listées que pour les cantons {cantons} : celles des autres cantons ne le sont pas encore.}}} other {Les hôpitaux et cliniques sont listés dans tous les cantons, d’après les chiffres-clés {year} des hôpitaux de l’Office fédéral de la santé publique{amount, select, none {.} one { et la liste d’hôpitaux du canton {cantons}.} other { et les listes d’hôpitaux des cantons {cantons}.}}}}",
 		"hospitalsEverywhere": "les hôpitaux et cliniques de tous les cantons",
 		"unlisted": "En Suisse, l’annuaire recense pour l’instant des établissements, jamais des personnes : {listed}. Les médecins, dentistes, psychologues et autres professionnels de santé ne sont pas encore listés ici : aucun registre ouvert ne les publie. Cherchez le nom d’un établissement ou parcourez l’annuaire."
 	},

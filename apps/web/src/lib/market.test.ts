@@ -678,14 +678,14 @@ describe("Switzerland's pages", () => {
 		expect(
 			openDataSourcesOf("CH", bag, "2026-11-27", { language: "de" }).map((s) => s.attribution),
 		).toEqual([
-			"Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler 2023",
+			"Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler 2024",
 			"Quelle: BFS – Amtliches Gemeindeverzeichnis der Schweiz",
 			"© swisstopo, Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter",
 		]);
 		expect(
 			openDataSourcesOf("CH", bag, "2026-11-27", { language: "fr" }).map((s) => s.attribution),
 		).toEqual([
-			"Source : © Office fédéral de la santé publique (OFSP), Chiffres-clés des hôpitaux suisses 2023",
+			"Source : © Office fédéral de la santé publique (OFSP), Chiffres-clés des hôpitaux suisses 2024",
 			"Source : OFS – Répertoire officiel des communes de Suisse",
 			"© swisstopo, Répertoire officiel des localités avec code postal et périmètre",
 		]);
@@ -701,6 +701,14 @@ describe("Switzerland's pages", () => {
 			)[1],
 		).toBe("Hôpitaux et cliniques © Office de la santé du canton de Berne");
 		expect(openDataSourcesOf("CH", [], null, { language: "de" })).toEqual([]);
+	});
+
+	it("credits the edition actually imported", () => {
+		expect(swissAttribution("ch-bag-kzp", "fr", null, 2023)).toContain("2023");
+		expect(
+			openDataSourcesOf("CH", [{ source: "ch-bag-kzp", site: null }], null, { swissYear: 2023 })[0]
+				?.name,
+		).toContain("2023");
 	});
 
 	it("date Geneva's SITG line with the day of the Swiss import, in French", () => {

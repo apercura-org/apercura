@@ -31,6 +31,7 @@ import { datedSources, sourceDatesLine } from "~/lib/source-dates";
 import { getListingCoverage } from "~/server/queries/hubs";
 import type { ListedPractitioner } from "~/server/queries/landing";
 import { getImportStatus } from "~/server/queries/registry";
+import { getSwissRegistries } from "~/server/queries/swiss-coverage";
 import type { LandingPayload } from "~/server/queries/types";
 
 /*
@@ -100,7 +101,8 @@ export async function ListingFacts({
 	// never gives the hospitals' date (#287). Queried only where the market has such a source.
 	const tInstitutional = await getTranslations({ locale, namespace: "Institutional" });
 	const country = marketOf(locale);
-	const { registries } = countryAdapter(country);
+	const registries =
+		country === "CH" ? await getSwissRegistries() : countryAdapter(country).registries;
 	// Croatia: the date of the HZZO list the listing comes from (each list its own, kept by the
 	// import), beside the day of the import.
 	const sourceDates =

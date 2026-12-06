@@ -61,6 +61,7 @@ export {
 	CH_HOSPITAL_FIGURES_YEAR,
 	CH_LIST_CANTONS,
 	chCantonOfNumber,
+	swissRegistriesForYear,
 	switzerland,
 } from "./ch";
 export {

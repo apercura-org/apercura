@@ -43,7 +43,7 @@ import { sourceDatesLine } from "~/lib/source-dates";
 import { getHomeSources } from "~/server/queries/home";
 import { getDirectoryIndex, getMarketOverview } from "~/server/queries/hubs";
 import { getImportStatus, getRegistryFigures } from "~/server/queries/registry";
-import { getSwissCoverageTexts } from "~/server/queries/swiss-coverage";
+import { getSwissCoverageTexts, getSwissRegistries } from "~/server/queries/swiss-coverage";
 
 /*
  * The sections of the home that read the directory, the same for every market: its listings
@@ -231,7 +231,11 @@ async function getFigures(locale: Locale): Promise<Figures | null> {
 		rows,
 		sources: sources ?? "",
 		updatedAt: status?.importedAt ?? overview.updatedAt,
-		sourceDates: sourceDatesLine(tInstitutional, locale, adapter.registries),
+		sourceDates: sourceDatesLine(
+			tInstitutional,
+			locale,
+			country === "CH" ? await getSwissRegistries() : adapter.registries,
+		),
 	};
 }
 

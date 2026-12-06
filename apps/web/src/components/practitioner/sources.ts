@@ -1,4 +1,4 @@
-import { countryAdapter } from "@apercura/core/country";
+import { countryAdapter, swissRegistriesForYear } from "@apercura/core/country";
 import { getTranslations } from "next-intl/server";
 import { CATALOG_LANGUAGES } from "~/i18n/locales";
 import type { Locale } from "~/i18n/routing";
@@ -13,6 +13,7 @@ import { sourceDatesLine } from "~/lib/source-dates";
 import { swissFacilityFacts } from "~/lib/swiss-facility";
 import type { PractitionerPage } from "~/server/queries/practitioner";
 import { getImportStatus } from "~/server/queries/registry";
+import { getSwissBagYear } from "~/server/queries/swiss-coverage";
 
 /**
  * Where a page's facts come from: each open-data source with its attribution, and the dates of
@@ -63,8 +64,10 @@ export async function pageSourcesOf(page: PractitionerPage, locale: Locale) {
 				: country === "IT"
 					? italianCredits(payload.qualifications)
 					: [];
+	const swissYear = country === "CH" ? await getSwissBagYear() : undefined;
 	const sources = openDataSourcesOf(country, payload.activities, sourceDate, {
 		language,
+		swissYear,
 		sources: credited,
 		producedAt: polishStatus?.files.rpwdl ?? null,
 		dates:
@@ -79,7 +82,9 @@ export async function pageSourcesOf(page: PractitionerPage, locale: Locale) {
 	const sourceDates = sourceDatesLine(
 		await getTranslations({ locale, namespace: "Institutional" }),
 		locale,
-		countryAdapter(country).registries,
+		swissYear === undefined
+			? countryAdapter(country).registries
+			: swissRegistriesForYear(swissYear),
 		pageRegistryIds(
 			payload.activities.map((activity) => activity.source),
 			credited,

@@ -3460,7 +3460,9 @@ turned off or never imported is never claimed:
 Verified on 27 November 2026 on opendata.swiss (`rights` of each distribution)
 and on each publisher's own terms. Only "Open use" (`terms_open`) and "Open
 use. Must provide the source." (`terms_by`) lists are read; a list whose terms
-ask for permission before commercial use is not (the FOPH's 2024 figures). Every
+ask for permission before commercial use is not read without permission. The FOPH's
+2024 figures and later editions have written permission to be reused with attribution
+(4 December 2026; [request and grant](data-requests/ch.md#how-to-ask)). Every
 credit is printed on the pages built from the list and on the data sources page
 (`/ch/daten`, `/ch-fr/donnees`, `/ch-it/dati`), in the publisher's own words and
 languages, and kept in `switzerland.registries`
@@ -3468,7 +3470,7 @@ languages, and kept in `switzerland.registries`
 
 | List (`--sources`)                           | Distribution                                                                                                                                                                                                                                   | Terms and credit                                                                                                                        | Format, rows (27 November 2026)                                                                                                                                                                                              |
 | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FOPH hospital figures 2023 (`bag`)           | `kzp23_data.xlsx` of [Kennzahlen der Schweizer Spitäler 2023](https://opendata.swiss/de/dataset/kennzahlen-der-schweizer-spitaler-2023), from `spitalstatistik-ld.bagapps.ch` (the distribution's `opendata.bagnet.ch` answered 503 for a day) | `terms_by`; the workbook: "Auszugsweiser Abdruck unter Quellenangabe gestattet"; "Quelle: © Bundesamt für Gesundheit (BAG), …"          | XLSX, sheets `KZ2023_KZP23` (275 hospitals) and `Standorte_KZ2023_KZP23` (596 sites, 8 of them a hospital's administration, not read); yearly, the edition is fixed in `CH_HOSPITAL_FIGURES_YEAR`                            |
+| FOPH hospital figures 2024 (`bag`)           | `kzp24_data.xlsx` of [Kennzahlen der Schweizer Spitäler 2024](https://opendata.swiss/de/dataset/kennzahlen-der-schweizer-spitaler-2024), from `spitalstatistik-ld.bagapps.ch` (the distribution's `opendata.bagnet.ch` answered 503 for a day) | FOPH written permission of 4 December 2026, credit "Quelle: © Bundesamt für Gesundheit (BAG), …"                                        | XLSX, sheets `KZ2024_KZP24` (270 hospitals) and `Standorte_KZ2024_KZP24` (596 sites, 8 administrative sites not read); yearly, the edition is fixed in `CH_HOSPITAL_FIGURES_YEAR`                                            |
 | Bern hospitals (`be-spitaeler`)              | the canton's web feature service, layer `SPITAL_SPITKLIN_VW_8200`, GeoJSON                                                                                                                                                                     | `terms_open`; the canton's terms: "Freie Nutzung. Quellenangabe ist Pflicht"; "Spitäler und Kliniken © Gesundheitsamt des Kantons Bern" | 72 sites, WGS 84 points, four flags (acute, psychiatry, rehabilitation, birth)                                                                                                                                               |
 | Bern homes (`be-heime`)                      | the same service, layer `ILV_STOALTER_VW_20214`                                                                                                                                                                                                | `terms_open`, the same terms; "… © Amt für Integration und Soziales des Kantons Bern"                                                   | 269 homes, phone, operator (e-mail not read)                                                                                                                                                                                 |
 | Geneva hospitals (`ge-hopitaux`)             | SITG `DAS_HOPITAUX_CLINIQUES-geojson.zip`                                                                                                                                                                                                      | `terms_open`; SITG's conditions, level A (free access): « Source : Portail des données SITG (État de Genève), téléchargé en date du … » | 40 entries, 23 read (hospitals and clinics; the HUG's outpatient consultations are departments)                                                                                                                              |
@@ -3504,6 +3506,28 @@ naming its canton while they are published). Only a run that reads the list
 again and no longer finds a facility removes it, after two runs as everywhere.
 A run with the same selection on unchanged files is skipped; changing the
 selection always runs.
+
+#### FOPH hospital edition transition (#389)
+
+The import reads the 2024 edition and the archived 2023 workbook (identity reference
+only). The FOPH has no durable site identifier in these sheets, and many operator
+and site names change between editions. A conservative reciprocal matcher first
+keeps identical keys, then reconciles unique sites with corroborating names,
+addresses or the same operator; ambiguous sites stay separate. The canonical 2023
+key is retained so existing page identities, claims, closures and suppressions
+continue to apply. If the reference cannot be read, BAG is left out; the other
+lists may still run. A later edition must review the identity transition against
+all previously published editions, including new sites from 2024.
+
+On a real baseline of 1,246 indexable Swiss facilities (the production home
+count), a restricted-role dry run of the 2024 edition preserved 109 of 120 changed
+keys. It would modify 297 pages (23.84%), insert 12 and unpublish 10 (0.80%).
+The modified guard alone blocked. Release task `389-ch-reimport` has a 48%
+modified bound and does not raise the unpublished bound. Basel-Stadt can serve
+differently ordered CSVs on repeat requests, so the task approves the identical
+downloaded files (`sameFiles`). Its result remains
+visible on `/api/status/imports`. Public attribution, edition dates and coverage
+copy use the latest successful BAG run, not the configured next edition.
 
 #### Geneva's lists from the production server
 

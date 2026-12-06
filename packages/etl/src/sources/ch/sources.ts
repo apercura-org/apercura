@@ -17,6 +17,14 @@ import {
 	CH_SPECIALTY_CLINIC,
 } from "@apercura/core/taxonomy";
 
+/** Identity reference for the transition away from the edition already published. */
+export const CH_BAG_REFERENCE = {
+	year: 2023,
+	url: "https://spitalstatistik-ld.bagapps.ch/data/download/archiv/KZP/2023/kzp23_data.xlsx",
+	file: "bag-kzp-reference.xlsx",
+	key: "bag-reference",
+} as const;
+
 export const CH_SOURCE_IDS = [
 	"bag",
 	"be-spitaeler",
@@ -70,8 +78,9 @@ export const CH_SOURCES: Readonly<Record<ChSourceId, ChSourceConfig>> = {
 	bag: {
 		canton: null,
 		// The FOPH's own server of the opendata.swiss distribution (opendata.bagnet.ch) answers
-		// 503 at times; its statistics site serves the same workbook.
-		url: `https://spitalstatistik-ld.bagapps.ch/data/download/archiv/KZP/${CH_HOSPITAL_FIGURES_YEAR}/kzp${String(CH_HOSPITAL_FIGURES_YEAR).slice(2)}_data.xlsx`,
+		// 503 at times; its statistics site serves the same workbook. The current
+		// edition is under KZP directly; older editions are under archiv/KZP/<year>.
+		url: `https://spitalstatistik-ld.bagapps.ch/data/download/KZP/kzp${String(CH_HOSPITAL_FIGURES_YEAR).slice(2)}_data.xlsx`,
 		format: "xlsx",
 		file: "bag-kzp.xlsx",
 		idScheme: "CH-BAG",

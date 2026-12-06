@@ -12,6 +12,7 @@ import type {
 } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
 import { datedSources, sourceDatesLine } from "~/lib/source-dates";
+import { getSwissRegistries } from "~/server/queries/swiss-coverage";
 
 /*
  * The pieces most markets' pages share, so each market module says only what differs.
@@ -162,7 +163,11 @@ export const sourceDatesRow: FactRow = {
 	label: async (ctx) => (await ctx.messages("Institutional"))("sourceDates.label"),
 	when: (ctx) => datedSources(registriesOf(ctx)).length > 0,
 	value: async (ctx) =>
-		sourceDatesLine(await ctx.messages("Institutional"), ctx.locale, registriesOf(ctx)),
+		sourceDatesLine(
+			await ctx.messages("Institutional"),
+			ctx.locale,
+			marketOf(ctx.locale) === "CH" ? await getSwissRegistries() : registriesOf(ctx),
+		),
 };
 
 /**

@@ -12,11 +12,11 @@ import type { CountryAdapter, IdentifierScheme, RegistrySource } from "./types";
 export { CH_CANTON_NAMES, CH_CANTONS, chCantonOfNumber } from "./ch-cantons";
 
 /**
- * The edition of the FOPH's "Kennzahlen der Schweizer Spitäler" the import reads: the 2023
- * figures, published on opendata.swiss under "Open use. Must provide the source." The 2024
- * edition's terms ask for permission before any commercial use, so it is not read.
+ * The edition of the FOPH's "Kennzahlen der Schweizer Spitäler" the import reads.
+ * The FOPH granted re-use of the 2024 edition and subsequent editions with attribution
+ * in writing on 4 December 2026 (docs/data-requests/ch.md).
  */
-export const CH_HOSPITAL_FIGURES_YEAR = 2023;
+export const CH_HOSPITAL_FIGURES_YEAR = 2024;
 
 /** opendata.swiss's "Open use. Must provide the source." (`terms_by`). */
 const TERMS_BY = "opendata.swiss: Open use. Must provide the source.";
@@ -129,24 +129,34 @@ const practitionerIds: IdentifierScheme[] = (Object.keys(CH_ID_SCHEMES) as ChIdS
  * places of the Federal Statistical Office and swisstopo. Ids are the activities' sources
  * (`ch-bag-kzp`…) and the `quelle` qualifications' codes.
  */
-const REGISTRIES: readonly RegistrySource[] = [
-	{
+function bagRegistry(year: number): RegistrySource {
+	return {
 		id: "ch-bag-kzp",
-		name: `Kennzahlen der Schweizer Spitäler ${CH_HOSPITAL_FIGURES_YEAR}`,
+		name: `Kennzahlen der Schweizer Spitäler ${year}`,
 		publisher: "Bundesamt für Gesundheit (BAG)",
-		url: `https://opendata.swiss/de/dataset/kennzahlen-der-schweizer-spitaler-${CH_HOSPITAL_FIGURES_YEAR}`,
-		licence: TERMS_BY,
-		licenceUrl: TERMS_BY_URL,
-		attribution: `Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler ${CH_HOSPITAL_FIGURES_YEAR}`,
+		url: `https://opendata.swiss/de/dataset/kennzahlen-der-schweizer-spitaler-${year}`,
+		licence:
+			year === 2023
+				? TERMS_BY
+				: "FOPH written permission of 4 December 2026: re-use with attribution",
+		licenceUrl:
+			year === 2023
+				? TERMS_BY_URL
+				: `https://opendata.swiss/de/dataset/kennzahlen-der-schweizer-spitaler-${year}`,
+		attribution: `Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler ${year}`,
 		attributions: {
-			de: `Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler ${CH_HOSPITAL_FIGURES_YEAR}`,
-			fr: `Source : © Office fédéral de la santé publique (OFSP), Chiffres-clés des hôpitaux suisses ${CH_HOSPITAL_FIGURES_YEAR}`,
-			it: `Fonte: © Ufficio federale della sanità pubblica (UFSP), Cifre chiave degli ospedali svizzeri ${CH_HOSPITAL_FIGURES_YEAR}`,
+			de: `Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler ${year}`,
+			fr: `Source : © Office fédéral de la santé publique (OFSP), Chiffres-clés des hôpitaux suisses ${year}`,
+			it: `Fonte: © Ufficio federale della sanità pubblica (UFSP), Cifre chiave degli ospedali svizzeri ${year}`,
 		},
 		// The figures describe the hospitals of their year, not the import's day.
-		asOf: String(CH_HOSPITAL_FIGURES_YEAR),
+		asOf: String(year),
 		provides: ["practitioners", "activities"],
-	},
+	};
+}
+
+const REGISTRIES: readonly RegistrySource[] = [
+	bagRegistry(CH_HOSPITAL_FIGURES_YEAR),
 	{
 		id: "ch-be-spitaeler",
 		name: "Spitäler und Kliniken (Kanton Bern)",
@@ -313,7 +323,7 @@ const REGISTRIES: readonly RegistrySource[] = [
 /**
  * Switzerland, opened from the Federal Office of Public Health's hospital figures and the
  * cantons' open lists (docs/adr/0002-multi-country.md, "Switzerland"): every hospital and clinic
- * site of the "Kennzahlen der Schweizer Spitäler" (2023, open use with the source), the
+ * site of the "Kennzahlen der Schweizer Spitäler" (2024, permission with attribution), the
  * hospitals, nursing homes and pharmacies of the cantons that publish theirs under open terms,
  * placed in the cantons, districts and communes of the Federal Statistical Office. A page is a
  * facility under the name its list publishes; no health professional is listed (the federal
@@ -325,6 +335,11 @@ const REGISTRIES: readonly RegistrySource[] = [
  * `de-CH`), French under `/ch-fr` (`fr-CH`) and Italian under `/ch-it` (`it-CH`), each indexed;
  * `defaultLocale` is the language of `/ch`.
  */
+/** Registry metadata for the edition actually imported, not the edition awaiting import. */
+export function swissRegistriesForYear(year: number): readonly RegistrySource[] {
+	return REGISTRIES.map((source) => (source.id === "ch-bag-kzp" ? bagRegistry(year) : source));
+}
+
 export const switzerland: CountryAdapter = {
 	code: "CH",
 	segment: "ch",

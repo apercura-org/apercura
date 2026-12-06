@@ -414,7 +414,7 @@ const FILLER_PLACES: [string, string][] = [
 ];
 
 /** The figures' workbook: the hospitals' sheet (with the total line) and the sites' sheet. */
-function bagWorkbook(): Buffer {
+function bagWorkbook(year = 2024): Buffer {
 	const hospitals: Hospital[] = [
 		...HOSPITALS,
 		{
@@ -461,7 +461,7 @@ function bagWorkbook(): Buffer {
 		"BettenStat",
 	];
 	const hospitalRows = hospitals.map((hospital) => [
-		"2023",
+		String(year),
 		hospital.canton,
 		hospital.name,
 		hospital.street,
@@ -505,7 +505,7 @@ function bagWorkbook(): Buffer {
 					];
 		for (const site of sites) {
 			siteRows.push([
-				"2023",
+				String(year),
 				hospital.canton,
 				hospital.name,
 				hospital.street,
@@ -539,12 +539,12 @@ function bagWorkbook(): Buffer {
 				],
 			},
 			{
-				name: "KZ2023_KZP23",
+				name: `KZ${year}_KZP${String(year).slice(2)}`,
 				rows: [
 					header,
 					...hospitalRows,
 					[
-						"2023",
+						String(year),
 						"",
 						"Alle Betriebe - Tous les établissements - Tutti gli stabilimenti",
 						"",
@@ -555,7 +555,7 @@ function bagWorkbook(): Buffer {
 					],
 				],
 			},
-			{ name: "Standorte_KZ2023_KZP23", rows: [siteHeader, ...siteRows] },
+			{ name: `Standorte_KZ${year}_KZP${String(year).slice(2)}`, rows: [siteHeader, ...siteRows] },
 		],
 		{ deflate: true },
 	);
@@ -1186,6 +1186,7 @@ export function generateChFixtures(dir: string = CH_FIXTURES): void {
 	writeFileSync(join(dir, "bfs-gemeinden.csv"), communeRegister());
 	writeFileSync(join(dir, "plz.zip"), postcodeDirectory());
 	writeFileSync(join(dir, "bag-kzp.xlsx"), bagWorkbook());
+	writeFileSync(join(dir, "bag-kzp-reference.xlsx"), bagWorkbook(2023));
 	writeFileSync(join(dir, "be-spitaeler.geojson"), bernHospitals());
 	writeFileSync(join(dir, "be-heime.geojson"), bernHomes());
 	writeFileSync(join(dir, "ge-hopitaux.zip"), genevaHospitals());

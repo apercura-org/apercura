@@ -1,5 +1,7 @@
 import "server-only";
 
+import { CH_HOSPITAL_FIGURES_YEAR, swissRegistriesForYear } from "@apercura/core/country";
+import { REGISTRY_CACHE_TAG } from "@apercura/core/revalidation";
 import type { Sql } from "@apercura/db";
 import { cacheLife, cacheTag } from "next/cache";
 import { getTranslations } from "next-intl/server";
@@ -58,11 +60,40 @@ export async function getSwissCoverage(): Promise<SwissCoverage> {
 	return shapeSwissCoverage(await readSwissCoverageRows(getSql()));
 }
 
+/** Only a committed run that read BAG can change the edition credited on public pages. */
+export async function readSwissBagYear(sql: Sql): Promise<number> {
+	const [row] = await sql<{ year: string | null }[]>`
+  SELECT scope ->> 'year' AS year FROM directory.etl_runs
+  WHERE source = 'ch' AND status = 'succeeded' AND finished_at IS NOT NULL
+   AND stats -> 'sources' ? 'bag'
+   AND NOT coalesce(stats -> 'sourceErrors' ? 'bag', false)
+  ORDER BY id DESC LIMIT 1
+ `;
+	const year = Number(row?.year);
+	return Number.isInteger(year) && year >= 2023 && year <= CH_HOSPITAL_FIGURES_YEAR ? year : 2023;
+}
+
+export async function getSwissBagYear(): Promise<number> {
+	"use cache";
+	cacheTag(REGISTRY_CACHE_TAG, cacheTags.market("CH"), cacheTags.coarse.market);
+	if (!hasDatabaseUrl()) {
+		cacheLife("minutes");
+		return 2023;
+	}
+	cacheLife("hours");
+	return readSwissBagYear(getSql());
+}
+
+export async function getSwissRegistries() {
+	return swissRegistriesForYear(await getSwissBagYear());
+}
+
 /** The coverage statements of a Swiss page, in its language. */
 export async function getSwissCoverageTexts(locale: Locale): Promise<SwissCoverageTexts> {
-	const [t, coverage] = await Promise.all([
+	const [t, coverage, year] = await Promise.all([
 		getTranslations({ locale, namespace: "SwissCoverage" }),
 		getSwissCoverage(),
+		getSwissBagYear(),
 	]);
-	return swissCoverageTexts(t, locale, coverage);
+	return swissCoverageTexts(t, locale, coverage, year);
 }

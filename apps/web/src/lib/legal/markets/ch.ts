@@ -1,10 +1,10 @@
-import { type RegistrySource, switzerland } from "@apercura/core/country";
+import type { RegistrySource } from "@apercura/core/country";
 import { CH_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
 import type { LegalFact } from "~/lib/legal";
 import type { LegalContext, MarketLegal, SourceItem } from "~/lib/legal/pages";
 import { swissAttribution } from "~/lib/market";
 import { getImportStatus } from "~/server/queries/registry";
-import { getSwissCoverageTexts } from "~/server/queries/swiss-coverage";
+import { getSwissCoverageTexts, getSwissRegistries } from "~/server/queries/swiss-coverage";
 import {
 	audienceSection,
 	contactFacts,
@@ -70,16 +70,22 @@ function chAttribution(
 	language: ChLanguage,
 	importedAt: string | null,
 ): { text: string; lang: string } | null {
-	const text = swissAttribution(source.id, language, importedAt);
+	const text = swissAttribution(
+		source.id,
+		language,
+		importedAt,
+		source.id === "ch-bag-kzp" ? Number(source.asOf) : undefined,
+	);
 	if (!text) return null;
 	const own = Boolean(source.attributions?.[language]);
 	return { text, lang: own ? language : FRENCH_SOURCES.has(source.id) ? "fr" : "de" };
 }
 
-type LicenceKey = "termsBy" | "termsOpen" | "ccBy" | "sitg" | "swisstopo";
+type LicenceKey = "fophPermission" | "termsBy" | "termsOpen" | "ccBy" | "sitg" | "swisstopo";
 
 /** The licence a source is reused under, by its licence's text. */
 function licenceKey(source: RegistrySource): LicenceKey {
+	if (source.id === "ch-bag-kzp" && source.asOf !== "2023") return "fophPermission";
 	const url = source.licenceUrl ? new URL(source.licenceUrl) : null;
 	const host = url?.hostname ?? "";
 	if (host === "creativecommons.org") return "ccBy";
@@ -147,7 +153,7 @@ export const switzerlandLegal: MarketLegal = {
 							items: async (ctx) => {
 								const language = chLanguage(ctx.locale);
 								const date = await importedAt(ctx);
-								return switzerland.registries.map(
+								return (await getSwissRegistries()).map(
 									(source): SourceItem => ({
 										id: source.id,
 										name: source.name,
@@ -228,7 +234,7 @@ export const switzerlandLegal: MarketLegal = {
 						const language = chLanguage(ctx.locale);
 						const date = await importedAt(ctx);
 						return [
-							...switzerland.registries.map((source) =>
+							...(await getSwissRegistries()).map((source) =>
 								registryRow(
 									ctx,
 									source,

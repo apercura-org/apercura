@@ -71,10 +71,10 @@ describe("the Swiss adapter", () => {
 		expect(bag?.id).toBe("ch-bag-kzp");
 		expect(bag?.publisher).toBe("Bundesamt für Gesundheit (BAG)");
 		expect(bag?.attribution).toBe(
-			"Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler 2023",
+			"Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler 2024",
 		);
 		expect(bag?.attributions?.fr).toBe(
-			"Source : © Office fédéral de la santé publique (OFSP), Chiffres-clés des hôpitaux suisses 2023",
+			"Source : © Office fédéral de la santé publique (OFSP), Chiffres-clés des hôpitaux suisses 2024",
 		);
 		expect(bag?.attributions?.it).toMatch(/^Fonte: © Ufficio federale della sanità pubblica/);
 		const sitg = switzerland.registries.find((source) => source.id === "ch-ge-ems");

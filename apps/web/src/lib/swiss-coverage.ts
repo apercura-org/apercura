@@ -1,4 +1,4 @@
-import { CH_CANTONS, CH_LIST_CANTONS } from "@apercura/core/country";
+import { CH_CANTONS, CH_HOSPITAL_FIGURES_YEAR, CH_LIST_CANTONS } from "@apercura/core/country";
 import {
 	CH_HOSPITAL_KINDS,
 	CH_NURSING_HOME,
@@ -89,6 +89,7 @@ export function swissCoverageTexts(
 	t: Translator,
 	locale: string,
 	coverage: SwissCoverage,
+	year = CH_HOSPITAL_FIGURES_YEAR,
 ): SwissCoverageTexts {
 	const join = (items: string[]) =>
 		new Intl.ListFormat(locale, { style: "long", type: "conjunction" }).format(items);
@@ -112,10 +113,15 @@ export function swissCoverageTexts(
 	];
 	return {
 		hook: others.length > 0 ? t("hookWith", { others: join(others) }) : t("hook"),
-		summary: [t("hospitals", hospitals), t("homes", homes), t("pharmacies", pharmacyLists)],
+		summary: [
+			t("hospitals", { ...hospitals, year: String(year) }),
+			t("homes", homes),
+			t("pharmacies", pharmacyLists),
+		],
 		listing: (listingSlug) =>
 			t("listing", {
 				kind: listingSlug,
+				year: String(year),
 				...(listingSlug === CH_PROFESSIONS[CH_NURSING_HOME]?.slug
 					? homes
 					: listingSlug === CH_PROFESSIONS[CH_PHARMACY]?.slug
