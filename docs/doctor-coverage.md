@@ -112,6 +112,16 @@ table is reusable under [INSEE's Open Licence 2.0 terms](https://www.insee.fr/fr
 (Source: Insee, 19 March 2026); implementation and attribution are tracked in
 [#405](https://github.com/apercura-org/apercura/issues/405). This is a concrete
 placement gap, not an estimate of every doctor missing from the workforce benchmark.
+A repeat nationwide restricted-role physician-only baseline on the same day's source
+snapshots (217,680 indexable physicians) and a dry run with the pinned INSEE table
+resolved 85 historical site codes and published 41 additional individual physician pages
+(217,721 in the local dry run). 122 of 452,644 existing pages changed (0.027%),
+none were unpublished. The actual production re-import must retain all configured
+professions; the physician-only run measures the placement change, not a safe
+production scope. The subsequent full-scope real restricted-role baseline and
+dry run passed both guards: 281 historical site code matches and 216 additional
+indexable practitioner pages across all configured professions (315 of 824,490
+existing pages changed, 0.038%, none unpublished).
 
 ## Planned markets without an import
 

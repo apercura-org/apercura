@@ -23,6 +23,8 @@ import {
 } from "../fixtures/generate";
 import { buildFrOptions } from "../src/config";
 import { parseQuotedRecord } from "../src/lib/text";
+import { stageSites } from "../src/merge";
+import { mergeFinessEstablishments } from "../src/merge-fr-finess";
 import { COARSE_TAG_THRESHOLD, drainOutbox, enqueueMarketTags } from "../src/outbox";
 import { runFr } from "../src/run-fr";
 import type { SuppressedLinesSummary } from "../src/suppressions";
@@ -356,6 +358,82 @@ describe.skipIf(!url)("etl:fr on synthetic fixtures", () => {
 		expect((outcome.stats.ameli as { phones: { byProfession: unknown } }).phones).toMatchObject({
 			byProfession: { "70": { practitioners: 1, registry: 0, ameliOnly: 1 } },
 		});
+	});
+
+	it("resolves only corroborated historical commune successors after direct and current former codes", async () => {
+		const rollback = new Error("rollback historical placement test");
+		await expect(
+			sql.begin(async (tx) => {
+				await tx`
+					UPDATE directory.stg_ans_activities SET postcode = '69500'
+					WHERE structure_id = 'R10999999000010'
+				`;
+				await tx`
+					UPDATE directory.stg_ans_activities SET commune_code = '69998', postcode = '69990', commune_label = 'Unknown'
+					WHERE structure_id = 'R10999999000004'
+				`;
+				const result = await stageSites(
+					tx,
+					new Map(),
+					new Map([
+						["69999", "69029"],
+						["69998", "69029"],
+						["75056", "69029"],
+					]),
+				);
+				expect(result.historicalCommunes).toBe(1);
+				const placed = await tx<{ structure_id: string; code: string | null }[]>`
+					SELECT s.structure_id, p.code FROM run_sites s
+					LEFT JOIN directory.places p ON p.id = s.place_id
+					WHERE s.structure_id IN ('R10999999000003', 'R10999999000004', 'R10999999000010')
+					ORDER BY s.structure_id
+				`;
+				expect(placed).toEqual([
+					{ structure_id: "R10999999000003", code: "75106" },
+					{ structure_id: "R10999999000004", code: null },
+					{ structure_id: "R10999999000010", code: "69029" },
+				]);
+				throw rollback;
+			}),
+		).rejects.toBe(rollback);
+	});
+
+	it("applies the same corroborated historical placement to FINESS establishments", async () => {
+		const rollback = new Error("rollback FINESS historical placement test");
+		await expect(
+			sql.begin(async (tx) => {
+				await tx`
+					UPDATE directory.stg_finess SET commune_code = '69997', postcode = '69500'
+					WHERE finess_et = '759999101'
+				`;
+				await tx`
+					UPDATE directory.stg_finess SET commune_code = '69996', postcode = '69990'
+					WHERE finess_et = '759999102'
+				`;
+				const result = await mergeFinessEstablishments(
+					tx,
+					{ runId: 1, country: "FR", professions: ["10"], department: null },
+					new Map(),
+					new Map([
+						["69997", "69029"],
+						["69996", "69029"],
+					]),
+				);
+				expect(result.historicalCommunes).toBe(1);
+				const placed = await tx<{ finess_et: string; code: string | null }[]>`
+					SELECT e.finess_et, p.code FROM run_establishments e
+					LEFT JOIN directory.places p ON p.id = e.place_id
+					WHERE e.finess_et IN ('759999101', '759999102', '759999103')
+					ORDER BY e.finess_et
+				`;
+				expect(placed).toEqual([
+					{ finess_et: "759999101", code: "69029" },
+					{ finess_et: "759999102", code: null },
+					{ finess_et: "759999103", code: "75113" },
+				]);
+				throw rollback;
+			}),
+		).rejects.toBe(rollback);
 	});
 
 	it("skips unchanged sources, and a forced rerun changes nothing", async () => {

@@ -1093,6 +1093,11 @@
 					"producer": "INSEE and IGN, via the API Géo",
 					"use": "Towns, postcodes, departments"
 				},
+				"cogPassage": {
+					"name": "Municipal correspondence table (2003–2026)",
+					"producer": "Source: Insee, Code officiel géographique",
+					"use": "Historical commune codes mapped to their unique current commune"
+				},
 				"geocoder": {
 					"name": "Géoplateforme geocoding service",
 					"producer": "IGN",

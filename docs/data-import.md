@@ -33,6 +33,7 @@ All sources are published under the Licence Ouverte 2.0.
 | Annuaire santé Ameli                            | `https://www.data.gouv.fr/api/1/datasets/r/432983b9-2e6f-473a-b35a-20403c300a5f`                  | billing sector, OPTAM, Carte Vitale, phone backup, practice address backup (#370)        |
 | Annuaire santé Ameli, centres de santé          | `https://www.data.gouv.fr/api/1/datasets/r/767470ac-dcf9-4110-97b6-cb2be3b59ba2`                  | a health centre's phone and the care it offers (#323)                                    |
 | Communes, arrondissements, departments, regions | `https://geo.api.gouv.fr`                                                                         | `directory.places`                                                                       |
+| INSEE commune correspondence 2003–2026          | [Table de passage](https://www.insee.fr/fr/information/7671867), published 19 March 2026          | Unique historical commune code successors (Source: Insee, Code officiel géographique)    |
 | Géoplateforme geocoder                          | `POST https://data.geopf.fr/geocodage/search/csv`                                                 | site coordinates, during the import only                                                 |
 
 The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`, `ETL_AMELI_CDS_URL`,
@@ -72,7 +73,9 @@ The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`, `ETL_AMELI_CDS_
    - places of structures: published commune code, then the commune that
      absorbed a former commune (a commune déléguée or associée, read on every
      run from geo.api's `/communes_associees_deleguees`, or
-     `communes-deleguees.json` in `--source-dir`; optional), then the
+     `communes-deleguees.json` in `--source-dir`; optional), then unique historical
+     codes from the pinned INSEE correspondence, corroborated by the postcode when
+     present, then the
      arrondissement of a whole Paris/Lyon/Marseille code by postcode, then the
      only commune of the postcode. The registry keeps former codes for years
      after a merger (Seynod, Pringy and Annecy-le-Vieux in Annecy), and their
@@ -309,6 +312,34 @@ with a postcode alone that several communes share.
 Landing pages exist from 1 practitioner, are indexable from 3 and are only
 deindexed below 2. Lyon and Marseille get a city page grouping their
 arrondissements; the Paris city page is its department page.
+
+### Historical commune correspondences (#405)
+
+The annual [INSEE 2003–2026 correspondence table](https://www.insee.fr/fr/information/7671867)
+([Open Licence 2.0 terms](https://www.insee.fr/fr/information/2008466?page=copyright.htm))
+contains historical codes even after delegated commune status has ended.
+Source: Insee, Code officiel géographique, 19 March 2026. The pinned snapshot
+`packages/etl/src/sources/fr/cog-passage-2026.json` contains only geographic code
+pairs, not practitioner records: 36,743 source rows, 1,839 unique non-self
+successors. Conflicting and split mappings are omitted. The live commune and
+arrondissement codes and geo.api's current delegated/associated mappings take
+precedence; for the historical fallback the target must be a current commune
+and a recorded postcode must agree. No postcode or personal address is inferred.
+
+To review and refresh the snapshot for a later COG edition, download the official
+archive, run `bun packages/etl/src/sources/fr/generate-cog-passage.ts <archive.zip> <year>`,
+review the resulting map and update the source date on the data page in the same PR.
+The versioned snapshot avoids losing placements when an external download fails.
+
+On 6 December 2026 a nationwide baseline and dry run, as `apercura_etl` on the
+same actual RPPS, FINESS, Ameli and geographic snapshots (offline, no external
+geocoder), kept all eight configured professions: 281 historical site code
+matches, 198 net additional resolved sites and 216 additional indexable
+practitioner pages (527,606 → 527,822). 315 of 824,490 existing pages changed
+(0.038%), none unpublished; neither circuit breaker needed an approval.
+The staging guard counts the same valid commune codes and postcodes via distinct
+sets instead of correlated scans; the old and new counts agreed on the real
+physician staging snapshot. The release task uses the full default scope.
 
 ### Ameli strict matching
 

@@ -11,6 +11,9 @@ import type { CountryAdapter } from "./types";
 
 const LICENCE_OUVERTE = "Licence Ouverte 2.0 (Etalab)";
 
+/** INSEE's pinned commune correspondence edition, credited on France's data page. */
+export const FR_COG_PASSAGE_DATE = "2026-03-19";
+export const FR_COG_PASSAGE_URL = "https://www.insee.fr/fr/information/7671867";
 /**
  * France, the v1 market. Every member delegates to the code the app already
  * uses (RPPS check, department time zones, phone normalization, the FR

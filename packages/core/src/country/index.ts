@@ -99,7 +99,7 @@ export {
 export { EE_COUNTIES, EE_PLACES_DATE, EE_SCHEME_IDS, estonia } from "./ee";
 export { ES_COMMUNITIES, ES_PROVINCE_COMMUNITIES, spain } from "./es";
 export { FI_COUNTIES, FI_PLACES_YEAR, FI_SCHEME_IDS, finland, HELSINKI_CODE } from "./fi";
-export { france } from "./fr";
+export { FR_COG_PASSAGE_DATE, FR_COG_PASSAGE_URL, france } from "./fr";
 export { GB_LONDON_REGION, GB_NATIONS, GB_REGIONS, gbNationOf, unitedKingdom } from "./gb";
 export {
 	croatia,
