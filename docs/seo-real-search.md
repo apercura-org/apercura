@@ -67,7 +67,7 @@ the time of the audit, before the fixes made in this issue; they are not a cover
 | EE     | Named family practice found                                                          | 103 family practices, Tallinn                                     |
 | ES     | Named hospital found                                                                 | 142 health centres, Madrid                                        |
 | FI     | Named centre found after its other services                                          | 23 health centres, Helsinki                                       |
-| FR     | Named multidisciplinary centre found by postcode                                     | 4,450 general practitioners, Paris                                |
+| FR     | Similar multidisciplinary centres found; requested centre not established            | 4,450 general practitioners, Paris                                |
 | GB     | Named surgery found                                                                  | 1,142 GP practices, London                                        |
 | HR     | Named health-centre doctors found without city; pre-fix Zagreb district ambiguity    | Whole-city resolution fixed separately (#411)                     |
 | IE     | Named primary care centre found; hospital ranked after pharmacies                    | GP practices not covered as such                                  |
@@ -84,7 +84,7 @@ the time of the audit, before the fixes made in this issue; they are not a cover
 | SK     | Named polyclinic found under multiple licensed records                               | Bratislava region not covered by the selected kind                |
 
 This pass motivates reciprocal institutional aliases and stronger care-kind rank, and the
-Italian and Polish everyday aliases plus explicit coverage notices for GP practice in Ireland
+French, Italian and Polish everyday aliases plus explicit coverage notices for GP practice in Ireland
 and Malta. The results depend on source coverage; an absent facility must never be replaced
 with an invented practitioner, guessed address or unrelated pharmacy.
 
@@ -95,4 +95,4 @@ contained 68 named clinical nodes or ways (pharmacies excluded), of which 33 car
 and 19 a telephone. This is a map inventory, not a licence register: some facilities have
 misleading category tags and there can be duplicate map objects. A separate import must
 preserve that distinction, verify placement, deduplicate and provide a share-alike export.
-No map records are committed here or published by this search fix.
+A second [Iceland country extract](https://download.geofabrik.de/europe/iceland.html) with the same data timestamp contained 97 named clinical nodes or ways, including the requested public health centre; 52 have a street and 39 a phone. Both extracts remain source candidates, not authoritative lists of licensed practitioners. No map records are committed here or published by this search fix.

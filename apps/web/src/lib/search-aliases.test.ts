@@ -244,6 +244,7 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["Pharmacienne", UNLISTED],
 		["psychologue", UNLISTED],
 		["ostéopathe", UNLISTED],
+		["maison de santé pluridisciplinaire", listing("maison-de-sante")],
 	],
 	AT: [
 		["Hausarzt", listing("allgemeinmedizin")],

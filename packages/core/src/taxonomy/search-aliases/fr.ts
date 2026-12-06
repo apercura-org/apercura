@@ -181,6 +181,7 @@ export const FR_SEARCH_ALIASES = {
 			"maison-de-sante": [
 				"maison médicale",
 				"maison de santé pluriprofessionnelle",
+				"maison de santé pluridisciplinaire",
 				"pôle de santé",
 				"MSP",
 			],
