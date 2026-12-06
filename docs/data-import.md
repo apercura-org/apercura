@@ -3523,7 +3523,9 @@ On a real baseline of 1,246 indexable Swiss facilities (the production home
 count), a restricted-role dry run of the 2024 edition preserved 109 of 120 changed
 keys. It would modify 297 pages (23.84%), insert 12 and unpublish 10 (0.80%).
 The modified guard alone blocked. Release task `389-ch-reimport` has a 48%
-modified bound and does not raise the unpublished bound. Its result remains
+modified bound and does not raise the unpublished bound. Basel-Stadt can serve
+differently ordered CSVs on repeat requests, so the task approves the identical
+downloaded files (`sameFiles`). Its result remains
 visible on `/api/status/imports`. Public attribution, edition dates and coverage
 copy use the latest successful BAG run, not the configured next edition.
 

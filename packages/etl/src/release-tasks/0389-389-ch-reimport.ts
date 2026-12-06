@@ -12,5 +12,7 @@ export default {
 	reason:
 		"#389: FOPH 2024 hospital edition with reconciled site identities; 23.84% modified in the real restricted-role dry run, approved up to 48%",
 	markets: ["CH"],
-	approve: { maxModified: 0.48 },
+	// Basel-Stadt serves differently ordered CSVs between downloads. Approve the exact
+	// measured snapshot, not a second download.
+	approve: { maxModified: 0.48, sameFiles: true },
 } satisfies ReleaseTask;
