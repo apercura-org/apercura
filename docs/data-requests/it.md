@@ -31,7 +31,10 @@ The search covered the ministry's portal (dati.salute.gov.it), the national cata
 - A real restricted-role dry run over the imported ministry hospitals and Lombardy
   enrichment (1,044 indexable pages) with the byte-identical alternate distribution
   completed with no pages changed or unpublished. Production's actual availability is
-  not yet verified; the next scheduled full run will report it.
+  not yet verified. The full available Italian baseline (all sources except the two
+  inaccessible Piemonte lists) of 6 December produced 29,655 indexable pages. A second
+  restricted-role dry run using the alternate host's identical CSV changed and unpublished
+  no page. Release task `390-it-lombardy` retries those lists without an override.
 
 Prepared request to the contact shown by the Italian open-data catalogue,
 `riuso@dati.piemonte.it` (CSI Piemonte; not sent):

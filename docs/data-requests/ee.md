@@ -18,8 +18,9 @@ Production's 3 December import reports the `apteegid` list left out at fetch. On
 the existing public search page and its documented CSV export succeeded locally: 494 lines,
 468 eligible pharmacy facilities, no quarantined rows. This does not reproduce the
 production network failure; the existing reader already retries three times, using a new
-session each time. Keep the URL and parser unchanged. Check the next scheduled import's
-public status; if fetch still fails, ask Ravimiamet for a stable bulk distribution or for
+session each time. Keep the URL and parser unchanged. A real restricted-role baseline including both lists produced 1,984 pages. A subsequent
+pharmacy-only dry run on the identical files succeeded with no changed or unpublished
+page. Release task `390-ee-pharmacies` retries the public export; check its status; if fetch still fails, ask Ravimiamet for a stable bulk distribution or for
 help diagnosing access from the hosting server.
 
 ## Imported
