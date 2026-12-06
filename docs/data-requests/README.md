@@ -97,6 +97,8 @@ the fields a licence allows.
 | Bulgaria (27)      | NZIS public registers: [bg-nzis.md](bg-nzis.md)                                                 | Ministry of Health, for NZIS                                 | Email                                                                                                       | ЗДОИ, chapter three (re-use; UNVERIFIED article)                     | sent     | 2026-12-03 | 2026-12-04: registered under incoming number 99-00-606; the ЗДОИ deadline runs from that day                                                                                                                                            |                   |
 | Finland (30)       | SOTE organisation register: [fi.md](fi.md#how-to-ask)                                           | THL (Terveyden ja hyvinvoinnin laitos)                       | Email to the registry, in Finnish with the English below                                                    | Directive (EU) 2019/1024: licence request                            | sent     | 2026-12-03 |                                                                                                                                                                                                                                         |                   |
 
+| Sweden | National public care units: [se-inera.md](se-inera.md) | Inera AB | Public-record request to registrator; services enquiry if necessary | Lag (2022:818); alternatively written permission | not sent | | Contractual public-unit HSA access found; no open national export verified on 2026-12-06 | |
+
 ## How to send
 
 1. **Only once the legal entity exists.** Replace every placeholder (`{{PUBLISHER_NAME}}`,
