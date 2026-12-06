@@ -147,6 +147,9 @@ outage. Details: [docs/deploy-vps.md, "Deploys gated on CI"](./docs/deploy-vps.m
 
 ## Where things stand (December 2026)
 
+For the actual coverage of named physicians, distinct from establishment pages, see
+[the coverage audit](./docs/doctor-coverage.md).
+
 Open:
 
 - [#388](https://github.com/apercura-org/apercura/issues/388) Switzerland: practitioner pages from
