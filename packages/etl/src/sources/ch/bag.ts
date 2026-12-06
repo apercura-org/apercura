@@ -1,10 +1,10 @@
 /**
  * The Federal Office of Public Health's "Kennzahlen der Schweizer Spitäler" (opendata.swiss,
- * "Open use. Must provide the source."), the 2023 edition: one workbook (`kzp23_data.xlsx`) whose
- * sheet `KZ2023_KZP23` gives every hospital (Betrieb) with its canton, address, the Federal
+ * re-use with attribution by the FOPH's written permission), the 2024 edition: one workbook
+ * (`kzp24_data.xlsx`) whose sheet `KZ2024_KZP24` gives every hospital (Betrieb) with its canton, address, the Federal
  * Statistical Office's type (`Typ`, K111–K235), legal form group (`RForm`), activity types
  * (`Akt`), specific services (`SL`: emergency department, intensive care) and offer (`LA`), and
- * whose sheet `Standorte_KZ2023_KZP23` lists the sites of each hospital with their canton,
+ * whose sheet `Standorte_KZ2024_KZP24` lists the sites of each hospital with their canton,
  * name, address and offer.
  *
  * A page is a site: what a patient goes to. A site inherits its hospital's type, activity types,

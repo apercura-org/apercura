@@ -46,6 +46,6 @@ describe("source dates", () => {
 		const ch = sourceDatesLine(translator("de-CH"), "de-CH", switzerland.registries, [
 			"ch-bag-kzp",
 		]);
-		expect(ch).toContain("2023");
+		expect(ch).toContain("2024");
 	});
 });

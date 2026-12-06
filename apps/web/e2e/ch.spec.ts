@@ -157,14 +157,14 @@ test("a hospital's page: its facts in the page's language, Swiss formats, no boo
 	await expect(page.getByText("Öffentlich", { exact: true })).toBeVisible();
 	// The attributions, in German: the FOPH's figures and the places.
 	for (const attribution of [
-		"Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler 2023",
+		"Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler 2024",
 		"Quelle: BFS – Amtliches Gemeindeverzeichnis der Schweiz",
 		"© swisstopo, Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter",
 	]) {
 		await expect(page.getByText(attribution, { exact: false }).first()).toBeVisible();
 	}
-	// The figures describe 2023, not the import's day (#287).
-	await expect(page.getByText(/Stand 2023/).first()).toBeVisible();
+	// The figures describe 2024, not the import's day (#287).
+	await expect(page.getByText(/Stand 2024/).first()).toBeVisible();
 	for (const foreign of ["Carte Vitale", "RPPS", "ameli", "NHS", "Assurance Maladie"]) {
 		await expect(page.getByText(foreign, { exact: false })).toHaveCount(0);
 	}
@@ -202,7 +202,7 @@ test("the same hospital in French and in Italian: the typology and the credits i
 	await expect(
 		page
 			.getByText(
-				"Source : © Office fédéral de la santé publique (OFSP), Chiffres-clés des hôpitaux suisses 2023",
+				"Source : © Office fédéral de la santé publique (OFSP), Chiffres-clés des hôpitaux suisses 2024",
 				{ exact: false },
 			)
 			.first(),

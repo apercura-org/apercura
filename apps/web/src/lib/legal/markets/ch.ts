@@ -76,10 +76,11 @@ function chAttribution(
 	return { text, lang: own ? language : FRENCH_SOURCES.has(source.id) ? "fr" : "de" };
 }
 
-type LicenceKey = "termsBy" | "termsOpen" | "ccBy" | "sitg" | "swisstopo";
+type LicenceKey = "fophPermission" | "termsBy" | "termsOpen" | "ccBy" | "sitg" | "swisstopo";
 
 /** The licence a source is reused under, by its licence's text. */
 function licenceKey(source: RegistrySource): LicenceKey {
+	if (source.id === "ch-bag-kzp") return "fophPermission";
 	const url = source.licenceUrl ? new URL(source.licenceUrl) : null;
 	const host = url?.hostname ?? "";
 	if (host === "creativecommons.org") return "ccBy";

@@ -87,7 +87,7 @@ describe("Switzerland's coverage", () => {
 			"Chaque hôpital et chaque clinique de Suisse a déjà sa page, de même que les EMS des cantons de Zurich, de Berne, de Bâle-Ville, de Bâle-Campagne, de Genève et du Jura et les pharmacies des cantons de Bâle-Campagne et de Genève.",
 		);
 		expect(fr.summary).toEqual([
-			"Hôpitaux et cliniques : tous les cantons, d’après les chiffres-clés des hôpitaux suisses 2023 de l’Office fédéral de la santé publique (OFSP) et les listes d’hôpitaux des cantons de Berne, de Bâle-Ville, de Genève et du Jura.",
+			"Hôpitaux et cliniques : tous les cantons, d’après les chiffres-clés des hôpitaux suisses 2024 de l’Office fédéral de la santé publique (OFSP) et les listes d’hôpitaux des cantons de Berne, de Bâle-Ville, de Genève et du Jura.",
 			"EMS : seulement les cantons de Zurich, de Berne, de Bâle-Ville, de Bâle-Campagne, de Genève et du Jura.",
 			"Pharmacies : seulement les cantons de Bâle-Campagne (toutes les pharmacies) et de Genève (seulement celles qui vaccinent).",
 		]);
@@ -102,7 +102,7 @@ describe("Switzerland's coverage", () => {
 			"Alters- und Pflegeheime sind nur für die Kantone Zürich, Bern, Basel-Stadt, Basel-Landschaft, Genf und Jura aufgeführt: Die Heime der anderen Kantone sind noch nicht erfasst.",
 		);
 		expect(de.listing("spital")).toBe(
-			"Spitäler und Kliniken sind in allen Kantonen aufgeführt, aus den Kennzahlen der Schweizer Spitäler 2023 des Bundesamts für Gesundheit und den Spitallisten der Kantone Bern, Basel-Stadt, Genf und Jura.",
+			"Spitäler und Kliniken sind in allen Kantonen aufgeführt, aus den Kennzahlen der Schweizer Spitäler 2024 des Bundesamts für Gesundheit und den Spitallisten der Kantone Bern, Basel-Stadt, Genf und Jura.",
 		);
 		const it_ = texts("it-CH", coverage);
 		expect(it_.summary[1]).toBe(
@@ -136,7 +136,7 @@ describe("Switzerland's coverage", () => {
 		const de = texts("de-CH", NO_SWISS_COVERAGE);
 		expect(de.hook).toBe("Jedes Spital und jede Klinik der Schweiz hat schon eine Seite.");
 		expect(de.summary).toEqual([
-			"Spitäler und Kliniken: alle Kantone, aus den Kennzahlen der Schweizer Spitäler 2023 des Bundesamts für Gesundheit (BAG).",
+			"Spitäler und Kliniken: alle Kantone, aus den Kennzahlen der Schweizer Spitäler 2024 des Bundesamts für Gesundheit (BAG).",
 			"Alters- und Pflegeheime: noch keine aufgeführt.",
 			"Apotheken: noch keine aufgeführt.",
 		]);
@@ -145,7 +145,7 @@ describe("Switzerland's coverage", () => {
 			"Aucun EMS n’est encore listé : aucune liste cantonale n’a encore été importée.",
 		);
 		expect(texts("it-CH", NO_SWISS_COVERAGE).listing("rehaklinik")).toBe(
-			"Gli ospedali e le cliniche sono elencati in tutti i Cantoni, secondo le cifre chiave 2023 degli ospedali dell’Ufficio federale della sanità pubblica.",
+			"Gli ospedali e le cliniche sono elencati in tutti i Cantoni, secondo le cifre chiave 2024 degli ospedali dell’Ufficio federale della sanità pubblica.",
 		);
 	});
 

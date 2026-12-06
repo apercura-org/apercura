@@ -1,7 +1,7 @@
 /**
  * `etl:ch`: monthly import of Switzerland's facilities into the shared directory,
  * `country = 'CH'`: the hospital and clinic sites of the FOPH's "Kennzahlen der Schweizer
- * Spitäler" (2023 edition) and the cantons' open lists of hospitals, nursing homes and pharmacies
+ * Spitäler" (2024 edition) and the cantons' open lists of hospitals, nursing homes and pharmacies
  * (`sources/ch/sources.ts`), each under opendata.swiss's "Open use" terms with its source.
  *
  * download each list (retried) -> parse and guard each list (quarantine, floors, changes) ->

@@ -7276,7 +7276,7 @@
 			"liability": {
 				"heading": "Contenuto delle pagine",
 				"body": [
-					"L’elenco si basa sulle cifre chiave 2023 degli ospedali svizzeri dell’Ufficio federale della sanità pubblica e sugli elenchi di ospedali, case per anziani e farmacie che alcuni Cantoni pubblicano come dati aperti; le strutture sono localizzate con l’elenco dei Comuni dell’Ufficio federale di statistica e l’elenco delle località di swisstopo. Può essere incompleto o non aggiornato: verificate le informazioni presso la struttura prima di recarvi. Ogni pagina indica come segnalare un errore."
+					"L’elenco si basa sulle cifre chiave 2024 degli ospedali svizzeri dell’Ufficio federale della sanità pubblica e sugli elenchi di ospedali, case per anziani e farmacie che alcuni Cantoni pubblicano come dati aperti; le strutture sono localizzate con l’elenco dei Comuni dell’Ufficio federale di statistica e l’elenco delle località di swisstopo. Può essere incompleto o non aggiornato: verificate le informazioni presso la struttura prima di recarvi. Ogni pagina indica come segnalare un errore."
 				]
 			},
 			"ip": {
@@ -7342,7 +7342,7 @@
 			"sources": {
 				"heading": "Fonti",
 				"body": [
-					"Ogni pagina si basa su dati pubblici aperti: le «Kennzahlen der Schweizer Spitäler 2023» (cifre chiave degli ospedali svizzeri) dell’Ufficio federale della sanità pubblica (UFSP), gli elenchi di ospedali, case per anziani e farmacie che i Cantoni di Zurigo, Berna, Ginevra, Basilea Città, Basilea Campagna e Giura pubblicano su opendata.swiss, l’elenco ufficiale dei Comuni dell’Ufficio federale di statistica e l’elenco ufficiale delle località con i loro numeri postali d’avviamento di swisstopo. Ogni fonte è riutilizzata con l’indicazione che chiede:"
+					"Ogni pagina si basa su dati pubblici aperti: le «Kennzahlen der Schweizer Spitäler 2024» (cifre chiave degli ospedali svizzeri) dell’Ufficio federale della sanità pubblica (UFSP), gli elenchi di ospedali, case per anziani e farmacie che i Cantoni di Zurigo, Berna, Ginevra, Basilea Città, Basilea Campagna e Giura pubblicano su opendata.swiss, l’elenco ufficiale dei Comuni dell’Ufficio federale di statistica e l’elenco ufficiale delle località con i loro numeri postali d’avviamento di swisstopo. Ogni fonte è riutilizzata con l’indicazione che chiede:"
 				]
 			},
 			"grounds": {
@@ -7565,7 +7565,7 @@
 		"lead": "Ogni pagina svizzera si basa su dati pubblici aperti. Ecco da dove vengono, a quali condizioni e con quale indicazione della fonte, quando sono stati aggiornati, che cosa resta escluso e perché, e come correggere o rimuovere una pagina.",
 		"status": {
 			"heading": "Ultimo aggiornamento",
-			"body": "Le cifre chiave degli ospedali dell’UFSP escono in edizioni annuali, e l’elenco legge quella del 2023; i Cantoni aggiornano i loro elenchi con ritmi propri. L’elenco controlla gli elenchi ogni mese e importa un elenco quando è cambiato. Una pagina cambia solo se i suoi dati cambiano nel suo elenco.",
+			"body": "Le cifre chiave degli ospedali dell’UFSP escono in edizioni annuali, e l’elenco legge quella del 2024; i Cantoni aggiornano i loro elenchi con ritmi propri. L’elenco controlla gli elenchi ogni mese e importa un elenco quando è cambiato. Una pagina cambia solo se i suoi dati cambiano nel suo elenco.",
 			"importedAt": "Ultima importazione",
 			"checkedAt": "Ultimo controllo delle fonti",
 			"notImported": "L’elenco svizzero non è ancora stato importato su questo sito.",
@@ -7584,7 +7584,7 @@
 			"items": {
 				"ch-bag-kzp": {
 					"use": "Sedi di ospedali e cliniche in tutti i Cantoni: nomi, indirizzi, tipo di ospedale dell’UST, tipi di attività, pronto soccorso e cure intense, offerta ambulatoriale e stazionaria, gruppo di forma giuridica, gestore",
-					"frequency": "Edizione annuale; si leggono le cifre 2023"
+					"frequency": "Edizione annuale; si leggono le cifre 2024"
 				},
 				"ch-be-spitaeler": {
 					"use": "Ospedali e cliniche del Cantone di Berna, compresi quelli che mancano nelle cifre dell’UFSP: nomi, indirizzi",
@@ -7659,7 +7659,8 @@
 				"ccBy": "CC BY 4.0",
 				"sitg": "Condizioni generali d’uso del SITG, livello A (accesso libero)",
 				"swisstopo": "Dati aperti di swisstopo, libero utilizzo con indicazione della fonte",
-				"odbl": "ODbL"
+				"odbl": "ODbL",
+				"fophPermission": "Autorizzazione scritta dell’UFSP del 4 dicembre 2026: riutilizzo con indicazione della fonte"
 			},
 			"conditionsHeading": "Condizioni di riutilizzo",
 			"conditions": "Gli elenchi sono mostrati come pubblicati, senza alterarne il senso: il nome di una struttura come lo scrive il suo elenco, senza un’indicazione «c/o» e quanto la segue, e i soli dati propri della struttura. Ogni pagina svizzera cita gli elenchi da cui è costruita, con le loro indicazioni della fonte.",
@@ -7691,7 +7692,6 @@
 				"I professionisti della salute: i registri federali delle professioni mediche universitarie (MedReg), delle professioni psicologiche (PsyReg) e delle professioni sanitarie (GesReg) si consultano una voce alla volta; i loro dati in blocco richiedono un accordo con l’UFSP, che l’elenco non ha. Nessuna persona è elencata.",
 				"I dati dei partner di Refdata (GLN di professionisti e aziende): non sono dati aperti; ripubblicarli richiede il consenso scritto di Refdata.",
 				"OpenStreetMap: usato solo per la mappa di base, mai come fonte di strutture o della loro posizione, perché la sua licenza Open Database Licence (ODbL) impone la condivisione alle stesse condizioni.",
-				"Le cifre chiave 2024 degli ospedali dell’UFSP: le loro condizioni chiedono un’autorizzazione prima di qualsiasi uso commerciale; si legge quindi l’edizione 2023, libera con indicazione della fonte.",
 				"I dati su singole persone, mai: nessun registro di persone, nessuna valutazione, nessuna recensione."
 			]
 		},
@@ -7735,7 +7735,7 @@
 			],
 			"list": [
 				"Una struttura dell’elenco di un Cantone: chiedete la correzione al servizio cantonale che pubblica l’elenco, indicato nelle fonti qui sopra.",
-				"Una sede di ospedale o di clinica delle cifre dell’UFSP: le cifre 2023 non vengono ripubblicate; segnalate l’errore con il modulo qui sotto.",
+				"Una sede di ospedale o di clinica delle cifre dell’UFSP: le cifre 2024 non vengono ripubblicate; segnalate l’errore con il modulo qui sotto.",
 				"Telefono, sito web e orari: se l’elenco non li indica, una struttura li aggiunge rivendicando la propria pagina."
 			],
 			"formTitle": "Segnalare un errore",
@@ -8621,10 +8621,10 @@
 		"pharmaciesOf": "{amount, select, one {le farmacie del Cantone {cantons}} other {le farmacie dei Cantoni {cantons}}}",
 		"hook": "Ogni ospedale e ogni clinica della Svizzera ha già la sua pagina.",
 		"hookWith": "Ogni ospedale e ogni clinica della Svizzera ha già la sua pagina, come {others}.",
-		"hospitals": "Ospedali e cliniche: tutti i Cantoni, secondo le cifre chiave degli ospedali svizzeri 2023 dell’Ufficio federale della sanità pubblica (UFSP){amount, select, none {} one { e l’elenco degli ospedali del Cantone {cantons}} other { e gli elenchi degli ospedali dei Cantoni {cantons}}}.",
+		"hospitals": "Ospedali e cliniche: tutti i Cantoni, secondo le cifre chiave degli ospedali svizzeri 2024 dell’Ufficio federale della sanità pubblica (UFSP){amount, select, none {} one { e l’elenco degli ospedali del Cantone {cantons}} other { e gli elenchi degli ospedali dei Cantoni {cantons}}}.",
 		"homes": "Case per anziani: {amount, select, none {nessuna ancora elencata.} one {solo il Cantone {cantons}.} other {solo i Cantoni {cantons}.}}",
 		"pharmacies": "Farmacie: {amount, select, none {nessuna ancora elencata.} one {solo il Cantone {cantons}.} other {solo i Cantoni {cantons}.}}",
-		"listing": "{kind, select, pflegeheim {{amount, select, none {Nessuna casa per anziani è ancora elencata: non è ancora stato importato l’elenco di alcun Cantone.} one {Le case per anziani sono elencate solo per il Cantone {cantons}: quelle degli altri Cantoni non lo sono ancora.} other {Le case per anziani sono elencate solo per i Cantoni {cantons}: quelle degli altri Cantoni non lo sono ancora.}}} apotheke {{amount, select, none {Nessuna farmacia è ancora elencata: non è ancora stato importato l’elenco di alcun Cantone.} one {Le farmacie sono elencate solo per il Cantone {cantons}: quelle degli altri Cantoni non lo sono ancora.} other {Le farmacie sono elencate solo per i Cantoni {cantons}: quelle degli altri Cantoni non lo sono ancora.}}} other {Gli ospedali e le cliniche sono elencati in tutti i Cantoni, secondo le cifre chiave 2023 degli ospedali dell’Ufficio federale della sanità pubblica{amount, select, none {.} one { e l’elenco degli ospedali del Cantone {cantons}.} other { e gli elenchi degli ospedali dei Cantoni {cantons}.}}}}",
+		"listing": "{kind, select, pflegeheim {{amount, select, none {Nessuna casa per anziani è ancora elencata: non è ancora stato importato l’elenco di alcun Cantone.} one {Le case per anziani sono elencate solo per il Cantone {cantons}: quelle degli altri Cantoni non lo sono ancora.} other {Le case per anziani sono elencate solo per i Cantoni {cantons}: quelle degli altri Cantoni non lo sono ancora.}}} apotheke {{amount, select, none {Nessuna farmacia è ancora elencata: non è ancora stato importato l’elenco di alcun Cantone.} one {Le farmacie sono elencate solo per il Cantone {cantons}: quelle degli altri Cantoni non lo sono ancora.} other {Le farmacie sono elencate solo per i Cantoni {cantons}: quelle degli altri Cantoni non lo sono ancora.}}} other {Gli ospedali e le cliniche sono elencati in tutti i Cantoni, secondo le cifre chiave 2024 degli ospedali dell’Ufficio federale della sanità pubblica{amount, select, none {.} one { e l’elenco degli ospedali del Cantone {cantons}.} other { e gli elenchi degli ospedali dei Cantoni {cantons}.}}}}",
 		"hospitalsEverywhere": "gli ospedali e le cliniche di tutti i Cantoni",
 		"unlisted": "In Svizzera l’elenco comprende per ora strutture, mai persone: {listed}. Medici, dentisti, psicologi e altri professionisti della salute non sono ancora elencati qui: nessun registro aperto li pubblica. Cerchi il nome di una struttura o consulti l’elenco."
 	},

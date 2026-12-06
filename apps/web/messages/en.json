@@ -7276,7 +7276,7 @@
 			"liability": {
 				"heading": "Content of the pages",
 				"body": [
-					"The directory is built from the Federal Office of Public Health’s hospital figures for 2023 and from the lists of hospitals, nursing homes and pharmacies that cantons publish as open data, placed with the Federal Statistical Office’s commune register and swisstopo’s directory of localities. It can be incomplete or out of date: check the information with the facility before you go. Every page says how to report an error."
+					"The directory is built from the Federal Office of Public Health’s hospital figures for 2024 and from the lists of hospitals, nursing homes and pharmacies that cantons publish as open data, placed with the Federal Statistical Office’s commune register and swisstopo’s directory of localities. It can be incomplete or out of date: check the information with the facility before you go. Every page says how to report an error."
 				]
 			},
 			"ip": {
@@ -7342,7 +7342,7 @@
 			"sources": {
 				"heading": "Sources",
 				"body": [
-					"Every page is built from open government data: the Federal Office of Public Health’s (FOPH) “Kennzahlen der Schweizer Spitäler 2023”, the lists of hospitals, nursing homes and pharmacies that the cantons of Zürich, Bern, Geneva, Basel-Stadt, Basel-Landschaft and Jura publish on opendata.swiss, the Federal Statistical Office’s official commune register and swisstopo’s official directory of localities with their postcodes. Each source is reused with the attribution it asks for:"
+					"Every page is built from open government data: the Federal Office of Public Health’s (FOPH) “Kennzahlen der Schweizer Spitäler 2024”, the lists of hospitals, nursing homes and pharmacies that the cantons of Zürich, Bern, Geneva, Basel-Stadt, Basel-Landschaft and Jura publish on opendata.swiss, the Federal Statistical Office’s official commune register and swisstopo’s official directory of localities with their postcodes. Each source is reused with the attribution it asks for:"
 				]
 			},
 			"grounds": {
@@ -7565,7 +7565,7 @@
 		"lead": "Every Swiss page is built from open government data. Here is where it comes from, under which terms and attribution, when it was updated, what is left out and why, and how to correct or remove a page.",
 		"status": {
 			"heading": "Last update",
-			"body": "The FOPH’s hospital figures are a yearly edition, and the directory reads the 2023 one; the cantons update their lists at their own pace. The directory checks the lists every month and imports a list when it has changed. A page changes only when its facts change in its list.",
+			"body": "The FOPH’s hospital figures are a yearly edition, and the directory reads the 2024 one; the cantons update their lists at their own pace. The directory checks the lists every month and imports a list when it has changed. A page changes only when its facts change in its list.",
 			"importedAt": "Last import",
 			"checkedAt": "Sources last checked",
 			"notImported": "The Swiss directory has not been imported yet on this site.",
@@ -7584,7 +7584,7 @@
 			"items": {
 				"ch-bag-kzp": {
 					"use": "Hospital and clinic sites in every canton: names, addresses, the FSO’s hospital type, activity types, emergency department and intensive care, outpatient and inpatient offer, legal form group, operator",
-					"frequency": "A yearly edition; the 2023 figures are read"
+					"frequency": "A yearly edition; the 2024 figures are read"
 				},
 				"ch-be-spitaeler": {
 					"use": "Hospitals and clinics of the canton of Bern, with those the FOPH’s figures lack: names, addresses",
@@ -7659,7 +7659,8 @@
 				"ccBy": "CC BY 4.0",
 				"sitg": "SITG terms of use, level A (open access)",
 				"swisstopo": "swisstopo open government data, free use with the source",
-				"odbl": "ODbL"
+				"odbl": "ODbL",
+				"fophPermission": "FOPH written permission of 4 December 2026: reuse with attribution"
 			},
 			"conditionsHeading": "Conditions of reuse",
 			"conditions": "The lists are shown as published, without changing their meaning: a facility’s name as its list writes it, without a care-of address and what follows it, and the facility’s own data only. Every Swiss page cites the lists it is built from, with their attributions.",
@@ -7689,7 +7690,6 @@
 				"Health professionals: the federal registers of the medical professions (MedReg), the psychology professions (PsyReg) and the health professions (GesReg) can be consulted one entry at a time; their bulk data needs an agreement with the FOPH, which the directory does not have. No person is listed.",
 				"Refdata’s partner data (GLN numbers of professionals and businesses): not open data; republishing it needs Refdata’s written consent.",
 				"OpenStreetMap: used for the base map only, never as a source of facilities or of their positions, since its Open Database Licence (ODbL) is share-alike.",
-				"The FOPH’s hospital figures for 2024: their terms ask for permission before any commercial use, so the 2023 edition, open with the source, is read.",
 				"Data about individuals, never: no register of people, no ratings, no reviews."
 			]
 		},
@@ -7733,7 +7733,7 @@
 			],
 			"list": [
 				"A facility from a canton’s list: ask the cantonal office that publishes the list, named in the sources above, to correct it.",
-				"A hospital or clinic site from the FOPH’s figures: the 2023 figures are not published again; report the error with the form below.",
+				"A hospital or clinic site from the FOPH’s figures: the 2024 figures are not published again; report the error with the form below.",
 				"Phone, website and opening hours: where the list gives none, a facility adds them by claiming its page."
 			],
 			"formTitle": "Report an error",
@@ -8619,10 +8619,10 @@
 		"pharmaciesOf": "{amount, select, one {the pharmacies of the canton of {cantons}} other {the pharmacies of the cantons of {cantons}}}",
 		"hook": "Every hospital and clinic in Switzerland already has a page.",
 		"hookWith": "Every hospital and clinic in Switzerland already has a page, as do {others}.",
-		"hospitals": "Hospitals and clinics: every canton, from the Federal Office of Public Health’s (FOPH) 2023 hospital figures{amount, select, none {} one { and the hospital list of the canton of {cantons}} other { and the hospital lists of the cantons of {cantons}}}.",
+		"hospitals": "Hospitals and clinics: every canton, from the Federal Office of Public Health’s (FOPH) 2024 hospital figures{amount, select, none {} one { and the hospital list of the canton of {cantons}} other { and the hospital lists of the cantons of {cantons}}}.",
 		"homes": "Nursing homes: {amount, select, none {none listed yet.} one {the canton of {cantons} only.} other {the cantons of {cantons} only.}}",
 		"pharmacies": "Pharmacies: {amount, select, none {none listed yet.} one {the canton of {cantons} only.} other {the cantons of {cantons} only.}}",
-		"listing": "{kind, select, pflegeheim {{amount, select, none {No nursing home is listed yet: no canton’s list has been imported.} one {Nursing homes are listed only for the canton of {cantons}: those of the other cantons are not listed yet.} other {Nursing homes are listed only for the cantons of {cantons}: those of the other cantons are not listed yet.}}} apotheke {{amount, select, none {No pharmacy is listed yet: no canton’s list has been imported.} one {Pharmacies are listed only for the canton of {cantons}: those of the other cantons are not listed yet.} other {Pharmacies are listed only for the cantons of {cantons}: those of the other cantons are not listed yet.}}} other {Hospitals and clinics are listed in every canton, from the Federal Office of Public Health’s 2023 hospital figures{amount, select, none {.} one { and the hospital list of the canton of {cantons}.} other { and the hospital lists of the cantons of {cantons}.}}}}",
+		"listing": "{kind, select, pflegeheim {{amount, select, none {No nursing home is listed yet: no canton’s list has been imported.} one {Nursing homes are listed only for the canton of {cantons}: those of the other cantons are not listed yet.} other {Nursing homes are listed only for the cantons of {cantons}: those of the other cantons are not listed yet.}}} apotheke {{amount, select, none {No pharmacy is listed yet: no canton’s list has been imported.} one {Pharmacies are listed only for the canton of {cantons}: those of the other cantons are not listed yet.} other {Pharmacies are listed only for the cantons of {cantons}: those of the other cantons are not listed yet.}}} other {Hospitals and clinics are listed in every canton, from the Federal Office of Public Health’s 2024 hospital figures{amount, select, none {.} one { and the hospital list of the canton of {cantons}.} other { and the hospital lists of the cantons of {cantons}.}}}}",
 		"hospitalsEverywhere": "the hospitals and clinics of every canton",
 		"unlisted": "In Switzerland the directory lists facilities for now, never people: {listed}. Doctors, dentists, psychologists and other health professionals are not listed here yet: no open register publishes them. Search for a facility’s name or browse the directory."
 	},

@@ -461,7 +461,7 @@ function bagWorkbook(): Buffer {
 		"BettenStat",
 	];
 	const hospitalRows = hospitals.map((hospital) => [
-		"2023",
+		"2024",
 		hospital.canton,
 		hospital.name,
 		hospital.street,
@@ -505,7 +505,7 @@ function bagWorkbook(): Buffer {
 					];
 		for (const site of sites) {
 			siteRows.push([
-				"2023",
+				"2024",
 				hospital.canton,
 				hospital.name,
 				hospital.street,
@@ -539,12 +539,12 @@ function bagWorkbook(): Buffer {
 				],
 			},
 			{
-				name: "KZ2023_KZP23",
+				name: "KZ2024_KZP24",
 				rows: [
 					header,
 					...hospitalRows,
 					[
-						"2023",
+						"2024",
 						"",
 						"Alle Betriebe - Tous les établissements - Tutti gli stabilimenti",
 						"",
@@ -555,7 +555,7 @@ function bagWorkbook(): Buffer {
 					],
 				],
 			},
-			{ name: "Standorte_KZ2023_KZP23", rows: [siteHeader, ...siteRows] },
+			{ name: "Standorte_KZ2024_KZP24", rows: [siteHeader, ...siteRows] },
 		],
 		{ deflate: true },
 	);

@@ -12,11 +12,11 @@ import type { CountryAdapter, IdentifierScheme, RegistrySource } from "./types";
 export { CH_CANTON_NAMES, CH_CANTONS, chCantonOfNumber } from "./ch-cantons";
 
 /**
- * The edition of the FOPH's "Kennzahlen der Schweizer Spitäler" the import reads: the 2023
- * figures, published on opendata.swiss under "Open use. Must provide the source." The 2024
- * edition's terms ask for permission before any commercial use, so it is not read.
+ * The edition of the FOPH's "Kennzahlen der Schweizer Spitäler" the import reads.
+ * The FOPH granted re-use of the 2024 edition and subsequent editions with attribution
+ * in writing on 4 December 2026 (docs/data-requests/ch.md).
  */
-export const CH_HOSPITAL_FIGURES_YEAR = 2023;
+export const CH_HOSPITAL_FIGURES_YEAR = 2024;
 
 /** opendata.swiss's "Open use. Must provide the source." (`terms_by`). */
 const TERMS_BY = "opendata.swiss: Open use. Must provide the source.";
@@ -135,8 +135,8 @@ const REGISTRIES: readonly RegistrySource[] = [
 		name: `Kennzahlen der Schweizer Spitäler ${CH_HOSPITAL_FIGURES_YEAR}`,
 		publisher: "Bundesamt für Gesundheit (BAG)",
 		url: `https://opendata.swiss/de/dataset/kennzahlen-der-schweizer-spitaler-${CH_HOSPITAL_FIGURES_YEAR}`,
-		licence: TERMS_BY,
-		licenceUrl: TERMS_BY_URL,
+		licence: "FOPH written permission of 4 December 2026: re-use with attribution",
+		licenceUrl: "https://opendata.swiss/de/dataset/kennzahlen-der-schweizer-spitaler-2024",
 		attribution: `Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler ${CH_HOSPITAL_FIGURES_YEAR}`,
 		attributions: {
 			de: `Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler ${CH_HOSPITAL_FIGURES_YEAR}`,
@@ -313,7 +313,7 @@ const REGISTRIES: readonly RegistrySource[] = [
 /**
  * Switzerland, opened from the Federal Office of Public Health's hospital figures and the
  * cantons' open lists (docs/adr/0002-multi-country.md, "Switzerland"): every hospital and clinic
- * site of the "Kennzahlen der Schweizer Spitäler" (2023, open use with the source), the
+ * site of the "Kennzahlen der Schweizer Spitäler" (2024, permission with attribution), the
  * hospitals, nursing homes and pharmacies of the cantons that publish theirs under open terms,
  * placed in the cantons, districts and communes of the Federal Statistical Office. A page is a
  * facility under the name its list publishes; no health professional is listed (the federal

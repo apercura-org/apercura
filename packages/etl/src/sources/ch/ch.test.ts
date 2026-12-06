@@ -38,7 +38,7 @@ const dir = mkdtempSync(join(tmpdir(), "apercura-ch-unit-"));
 const file = (source: ChSourceId) => readFileSync(join(dir, CH_SOURCES[source].file));
 const parse = async (source: ChSourceId): Promise<ParseResult<ChSourceId>> =>
 	source === "bag"
-		? ((await parseBag(file(source), 2023)) as ParseResult<ChSourceId>)
+		? ((await parseBag(file(source), 2024)) as ParseResult<ChSourceId>)
 		: parseCantonalSource(source, file(source));
 
 let places: ChPlaceSources;
@@ -187,7 +187,7 @@ describe("the FOPH's hospital figures", () => {
 	});
 
 	it("refuse a workbook without the year's sheets", async () => {
-		await expect(parseBag(file("bag"), 2024)).rejects.toThrow(/no sheets for 2024/);
+		await expect(parseBag(file("bag"), 2023)).rejects.toThrow(/no sheets for 2023/);
 	});
 });
 
@@ -548,7 +548,7 @@ describe("Swiss guards and sources", () => {
 		expect(chSourceUrlVariable("zh-heime")).toBe("ETL_CH_ZH_HEIME_URL");
 		expect(chSourceUrlVariable("bag")).toBe("ETL_CH_BAG_URL");
 		expect(CH_SOURCES.bag.url).toBe(
-			"https://spitalstatistik-ld.bagapps.ch/data/download/archiv/KZP/2023/kzp23_data.xlsx",
+			"https://spitalstatistik-ld.bagapps.ch/data/download/KZP/kzp24_data.xlsx",
 		);
 	});
 });

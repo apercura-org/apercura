@@ -678,14 +678,14 @@ describe("Switzerland's pages", () => {
 		expect(
 			openDataSourcesOf("CH", bag, "2026-11-27", { language: "de" }).map((s) => s.attribution),
 		).toEqual([
-			"Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler 2023",
+			"Quelle: © Bundesamt für Gesundheit (BAG), Kennzahlen der Schweizer Spitäler 2024",
 			"Quelle: BFS – Amtliches Gemeindeverzeichnis der Schweiz",
 			"© swisstopo, Amtliches Ortschaftenverzeichnis mit Postleitzahl und Perimeter",
 		]);
 		expect(
 			openDataSourcesOf("CH", bag, "2026-11-27", { language: "fr" }).map((s) => s.attribution),
 		).toEqual([
-			"Source : © Office fédéral de la santé publique (OFSP), Chiffres-clés des hôpitaux suisses 2023",
+			"Source : © Office fédéral de la santé publique (OFSP), Chiffres-clés des hôpitaux suisses 2024",
 			"Source : OFS – Répertoire officiel des communes de Suisse",
 			"© swisstopo, Répertoire officiel des localités avec code postal et périmètre",
 		]);
