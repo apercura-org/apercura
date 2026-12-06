@@ -146,7 +146,11 @@ The URLs can be overridden with `ETL_ANS_URLS`, `ETL_AMELI_URL`, `ETL_AMELI_CDS_
    sha256 as the blocked run. `--approve` also overrides the volume guards
    (size, rows, RPPS, communes), never the integrity ones (truncation, UTF-8,
    quarantine, Luhn).
-8. **Revalidation**, after `COMMIT`: the outbox is sent to
+8. **Revalidation**, after `COMMIT`: a successful import or skipped check records its
+   completion date and queues the `registry` cache tag in one transaction, before
+   the outbox is sent. This also refreshes the dates on homes and data pages
+   when no directory facts changed; a date-only invalidation neither expires the
+   sitemaps nor restarts the cache warm-up. The outbox is sent to
    `POST {APP_URL}/api/revalidate` (HMAC-SHA256 over `{timestamp}.{body}` with
    `REVALIDATE_SECRET`, headers `x-apercura-timestamp` and
    `x-apercura-signature`, at most 100 tags per request, retried with backoff).

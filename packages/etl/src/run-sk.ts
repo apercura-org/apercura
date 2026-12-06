@@ -22,6 +22,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SK_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
 import type { SkOptions } from "./config";
+import { finishImportRun } from "./finish-import-run";
 import {
 	checkBreakers,
 	checkOrphans,
@@ -53,7 +54,6 @@ import {
 	mergeSkSites,
 	stageSk,
 } from "./merge-sk";
-import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
 import { checkSkLayer, fetchSkLayer, parseSkLayer, readSkLayerFiles } from "./sources/sk/evuc";
@@ -174,17 +174,18 @@ async function runLocked(
 		);
 		// The day the places the facilities were placed with were read.
 		if (placesDate) fileInfo["sk-geonames"] = { lastModified: placesDate };
-		await sql`
-			UPDATE directory.etl_runs SET
-				status = ${status},
-				files = ${JSON.stringify(fileInfo)}::text::jsonb,
-				stats = ${JSON.stringify(stats)}::text::jsonb,
-				guards = ${JSON.stringify(guards)}::text::jsonb,
-				error = ${error ?? null},
-				peak_rss_bytes = ${peakRss()},
-				finished_at = now()
-			WHERE id = ${runId}
-		`;
+		await finishImportRun(sql, {
+			runId,
+			status,
+			fileInfo,
+			stats,
+			guards,
+			error,
+			peakRss: peakRss(),
+			appUrl: options.appUrl,
+			secret: options.revalidateSecret,
+			log,
+		});
 		if (createdWorkDir && workDir) {
 			// A blocked run keeps its files: the layers change every night, so only the same files
 			// can be approved (`--approve=<id> --source-dir <dir>`).
@@ -249,11 +250,6 @@ async function runLocked(
 		) {
 			log(`Layers unchanged since run ${previous.id}: nothing to do`);
 			stats.unchangedSince = previous.id;
-			stats.outbox = await drainOutbox(sql, {
-				appUrl: options.appUrl,
-				secret: options.revalidateSecret,
-				log,
-			});
 			return await finish("skipped");
 		}
 		const approved = await checkSkApproval(
@@ -479,10 +475,7 @@ async function runLocked(
 			return await finish("dry_run");
 		}
 
-		// 6. After COMMIT: drain the cache invalidation outbox.
-		stats.outbox = await timer.run("revalidation", () =>
-			drainOutbox(sql, { appUrl: options.appUrl, secret: options.revalidateSecret, log }),
-		);
+		// The directory committed; finish records the date before draining the outbox.
 		return await finish("succeeded");
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);

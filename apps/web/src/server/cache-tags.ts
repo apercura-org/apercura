@@ -1,4 +1,4 @@
-import { SITEMAP_CACHE_TAG } from "@apercura/core/revalidation";
+import { REGISTRY_CACHE_TAG, SITEMAP_CACHE_TAG } from "@apercura/core/revalidation";
 
 /**
  * Cache tags shared with the import (`packages/etl`), which enqueues them in
@@ -51,5 +51,5 @@ export const cacheTags = {
  * for them, and the copy it would get otherwise is the one from before the import.
  */
 export function revalidationProfile(tag: string): "max" | { expire: number } {
-	return tag === cacheTags.sitemap ? { expire: 0 } : "max";
+	return tag === cacheTags.sitemap || tag === REGISTRY_CACHE_TAG ? { expire: 0 } : "max";
 }
