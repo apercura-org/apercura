@@ -18,6 +18,7 @@ import {
 	FR_PROFESSIONS,
 } from "@apercura/core/taxonomy";
 import { type AnsFileKey, type FrOptions, SOURCE_DIR_FILES } from "./config";
+import { finishImportRun } from "./finish-import-run";
 import {
 	acceptGeocode,
 	emptyGeocodeResult,
@@ -70,7 +71,6 @@ import {
 } from "./merge";
 import { mergeAmeliPractices } from "./merge-fr-ameli";
 import { matchAmeliCds, mergeFinessEstablishments } from "./merge-fr-finess";
-import { drainOutbox } from "./outbox";
 import { loadAmeli } from "./sources/fr/ameli";
 import { loadAmeliCds } from "./sources/fr/ameli-cds";
 import {
@@ -207,17 +207,18 @@ async function runLocked(
 				},
 			]),
 		);
-		await sql`
-			UPDATE directory.etl_runs SET
-				status = ${status},
-				files = ${JSON.stringify(fileInfo)}::text::jsonb,
-				stats = ${JSON.stringify(stats)}::text::jsonb,
-				guards = ${JSON.stringify(guards)}::text::jsonb,
-				error = ${error ?? null},
-				peak_rss_bytes = ${peakRss()},
-				finished_at = now()
-			WHERE id = ${runId}
-		`;
+		await finishImportRun(sql, {
+			runId,
+			status,
+			fileInfo,
+			stats,
+			guards,
+			error,
+			peakRss: peakRss(),
+			appUrl: options.appUrl,
+			secret: options.revalidateSecret,
+			log,
+		});
 		return { runId, status, stats, guards };
 	};
 
@@ -243,11 +244,6 @@ async function runLocked(
 		) {
 			log(`Sources unchanged since run ${previousSameScope.id}: nothing to do`);
 			stats.unchangedSince = previousSameScope.id;
-			stats.outbox = await drainOutbox(sql, {
-				appUrl: options.appUrl,
-				secret: options.revalidateSecret,
-				log,
-			});
 			if (createdWorkDir && workDir) await rm(workDir, { recursive: true, force: true });
 			return await finish("skipped");
 		}
@@ -556,10 +552,7 @@ async function runLocked(
 			return await finish("dry_run");
 		}
 
-		// 7. After COMMIT: drain the cache invalidation outbox.
-		stats.outbox = await timer.run("revalidation", () =>
-			drainOutbox(sql, { appUrl: options.appUrl, secret: options.revalidateSecret, log }),
-		);
+		// The directory committed; finish records the date before draining the outbox.
 		if (createdWorkDir && workDir) await rm(workDir, { recursive: true, force: true });
 		return await finish("succeeded");
 	} catch (error) {

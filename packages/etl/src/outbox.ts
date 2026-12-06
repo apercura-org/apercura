@@ -10,6 +10,7 @@
  * from the precise ones (`enqueueScopeTags`): `market:nl`, `hub:123`.
  */
 import {
+	REGISTRY_CACHE_TAG,
 	REVALIDATE_MAX_TAGS,
 	REVALIDATE_SIGNATURE_HEADER,
 	REVALIDATE_TIMESTAMP_HEADER,
@@ -170,15 +171,21 @@ export async function drainOutbox(
 ): Promise<DrainResult> {
 	// Whether the precise tags are too many to send one by one: counted before the derived
 	// ones, which follow the same mode.
-	const [{ pending: queued } = { pending: 0 }] = await sql<{ pending: number }[]>`
-		SELECT count(*)::integer AS pending FROM directory.invalidation_outbox
+	const [{ pending: queued, changed = 0 } = { pending: 0, changed: 0 }] = await sql<
+		{ pending: number; changed: number }[]
+	>`
+		SELECT count(*)::integer AS pending,
+			count(*) FILTER (WHERE tag <> ${REGISTRY_CACHE_TAG})::integer AS changed
+		FROM directory.invalidation_outbox
 	`;
-	if (queued > 0) await enqueueScopeTags(sql);
+	if (changed > 0) await enqueueScopeTags(sql);
 	// Whatever changed may change what the sitemaps list: their tag goes with the others (and
 	// stays with them when the app cannot be reached).
 	await sql`
 		INSERT INTO directory.invalidation_outbox (tag)
-		SELECT ${SITEMAP_CACHE_TAG}::text WHERE EXISTS (SELECT 1 FROM directory.invalidation_outbox)
+		SELECT ${SITEMAP_CACHE_TAG}::text WHERE EXISTS (
+			SELECT 1 FROM directory.invalidation_outbox WHERE tag <> ${REGISTRY_CACHE_TAG}
+		)
 		ON CONFLICT (tag) DO NOTHING
 	`;
 	const [{ pending } = { pending: 0 }] = await sql<{ pending: number }[]>`
@@ -209,7 +216,7 @@ export async function drainOutbox(
 			return { pending, sent: 0, coarse: true, status: "unreachable", error: String(error) };
 		}
 		await sql`DELETE FROM directory.invalidation_outbox`;
-		await requestWarmRestart(sql, options.log);
+		if (changed > 0) await requestWarmRestart(sql, options.log);
 		return { pending, sent: pending, coarse: true, status: "done" };
 	}
 
@@ -232,7 +239,7 @@ export async function drainOutbox(
 				batch.map((row) => row.tag),
 			);
 		} catch (error) {
-			if (sent > 0) await requestWarmRestart(sql, options.log);
+			if (sent > 0 && changed > 0) await requestWarmRestart(sql, options.log);
 			await sql`
 				UPDATE directory.invalidation_outbox
 				SET attempts = attempts + 1, last_error = ${String(error).slice(0, 500)}
@@ -249,6 +256,6 @@ export async function drainOutbox(
 		await sql`DELETE FROM directory.invalidation_outbox WHERE id = ANY (${ids}::bigint[])`;
 		sent += batch.length;
 	}
-	await requestWarmRestart(sql, options.log);
+	if (changed > 0) await requestWarmRestart(sql, options.log);
 	return { pending, sent, coarse: false, status: "done" };
 }

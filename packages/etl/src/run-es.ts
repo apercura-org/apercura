@@ -27,6 +27,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ES_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
 import type { EsOptions } from "./config";
+import { finishImportRun } from "./finish-import-run";
 import {
 	checkBreakers,
 	checkEsPlaces,
@@ -59,7 +60,6 @@ import {
 	mergeEsSites,
 	stageEs,
 } from "./merge-es";
-import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
 import {
@@ -178,17 +178,18 @@ async function runLocked(
 				},
 			]),
 		);
-		await sql`
-			UPDATE directory.etl_runs SET
-				status = ${status},
-				files = ${JSON.stringify(fileInfo)}::text::jsonb,
-				stats = ${JSON.stringify(stats)}::text::jsonb,
-				guards = ${JSON.stringify(guards)}::text::jsonb,
-				error = ${error ?? null},
-				peak_rss_bytes = ${peakRss()},
-				finished_at = now()
-			WHERE id = ${runId}
-		`;
+		await finishImportRun(sql, {
+			runId,
+			status,
+			fileInfo,
+			stats,
+			guards,
+			error,
+			peakRss: peakRss(),
+			appUrl: options.appUrl,
+			secret: options.revalidateSecret,
+			log,
+		});
 		if (createdWorkDir && workDir) await rm(workDir, { recursive: true, force: true });
 		return { runId, status, stats, guards, sourceErrors };
 	};
@@ -241,11 +242,6 @@ async function runLocked(
 		) {
 			log(`Extracts unchanged since run ${previous.id}: nothing to do`);
 			stats.unchangedSince = previous.id;
-			stats.outbox = await drainOutbox(sql, {
-				appUrl: options.appUrl,
-				secret: options.revalidateSecret,
-				log,
-			});
 			return await finish("skipped");
 		}
 		// An approval holds for the same extracts; the point lists (Madrid's change daily) only
@@ -532,10 +528,7 @@ async function runLocked(
 			return await finish("dry_run");
 		}
 
-		// 6. After COMMIT: drain the cache invalidation outbox.
-		stats.outbox = await timer.run("revalidation", () =>
-			drainOutbox(sql, { appUrl: options.appUrl, secret: options.revalidateSecret, log }),
-		);
+		// The directory committed; finish records the date before draining the outbox.
 		return await finish("succeeded");
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);

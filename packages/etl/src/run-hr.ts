@@ -23,6 +23,7 @@ import { HR_ID_SCHEME } from "@apercura/core";
 import { HR_STREET_SOURCE_IDS } from "@apercura/core/country";
 import { HR_DEFAULT_PROFESSIONS } from "@apercura/core/taxonomy";
 import { HR_SOURCE_FILES, type HrOptions } from "./config";
+import { finishImportRun } from "./finish-import-run";
 import {
 	checkBreakers,
 	checkHrPlaces,
@@ -55,7 +56,6 @@ import {
 	mergeHrSites,
 	stageHr,
 } from "./merge-hr";
-import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
 import {
@@ -185,17 +185,18 @@ async function runLocked(
 		if (placesDate && placedByStreets) {
 			for (const id of HR_STREET_SOURCE_IDS) fileInfo[id] = { lastModified: placesDate };
 		}
-		await sql`
-			UPDATE directory.etl_runs SET
-				status = ${status},
-				files = ${JSON.stringify(fileInfo)}::text::jsonb,
-				stats = ${JSON.stringify(stats)}::text::jsonb,
-				guards = ${JSON.stringify(guards)}::text::jsonb,
-				error = ${error ?? null},
-				peak_rss_bytes = ${peakRss()},
-				finished_at = now()
-			WHERE id = ${runId}
-		`;
+		await finishImportRun(sql, {
+			runId,
+			status,
+			fileInfo,
+			stats,
+			guards,
+			error,
+			peakRss: peakRss(),
+			appUrl: options.appUrl,
+			secret: options.revalidateSecret,
+			log,
+		});
 		if (createdWorkDir) await rm(workDir, { recursive: true, force: true });
 		return { runId, status, stats, guards, sourceErrors };
 	};
@@ -266,11 +267,6 @@ async function runLocked(
 		) {
 			log(`Lists unchanged since run ${previous.id}: nothing to do`);
 			stats.unchangedSince = previous.id;
-			stats.outbox = await drainOutbox(sql, {
-				appUrl: options.appUrl,
-				secret: options.revalidateSecret,
-				log,
-			});
 			return await finish("skipped");
 		}
 		const approved = await checkHrApproval(sql, options.approveRunId, files);
@@ -512,10 +508,7 @@ async function runLocked(
 			return await finish("dry_run");
 		}
 
-		// 5. After COMMIT: drain the cache invalidation outbox.
-		stats.outbox = await timer.run("revalidation", () =>
-			drainOutbox(sql, { appUrl: options.appUrl, secret: options.revalidateSecret, log }),
-		);
+		// The directory committed; finish records the date before draining the outbox.
 		return await finish("succeeded");
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);

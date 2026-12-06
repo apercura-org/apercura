@@ -24,6 +24,7 @@ import { CH_HOSPITAL_FIGURES_YEAR } from "@apercura/core/country";
 import { CH_DEFAULT_PROFESSIONS, CH_HOSPITAL_KINDS } from "@apercura/core/taxonomy";
 import { Closures, closuresDigest, logClosures, removeAtOnce } from "./closures";
 import type { ChOptions } from "./config";
+import { finishImportRun } from "./finish-import-run";
 import {
 	type AtSourceStats,
 	checkBreakers,
@@ -57,7 +58,6 @@ import {
 	mergeChSites,
 	stageCh,
 } from "./merge-ch";
-import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
 import { parseBag } from "./sources/ch/bag";
@@ -155,17 +155,18 @@ async function runLocked(
 				},
 			]),
 		);
-		await sql`
-			UPDATE directory.etl_runs SET
-				status = ${status},
-				files = ${JSON.stringify(fileInfo)}::text::jsonb,
-				stats = ${JSON.stringify(stats)}::text::jsonb,
-				guards = ${JSON.stringify(guards)}::text::jsonb,
-				error = ${error ?? null},
-				peak_rss_bytes = ${peakRss()},
-				finished_at = now()
-			WHERE id = ${runId}
-		`;
+		await finishImportRun(sql, {
+			runId,
+			status,
+			fileInfo,
+			stats,
+			guards,
+			error,
+			peakRss: peakRss(),
+			appUrl: options.appUrl,
+			secret: options.revalidateSecret,
+			log,
+		});
 		if (createdWorkDir && workDir) await rm(workDir, { recursive: true, force: true });
 		return { runId, status, stats, guards, sourceErrors };
 	};
@@ -231,11 +232,6 @@ async function runLocked(
 		) {
 			log(`Lists unchanged since run ${previous.id}: nothing to do`);
 			stats.unchangedSince = previous.id;
-			stats.outbox = await drainOutbox(sql, {
-				appUrl: options.appUrl,
-				secret: options.revalidateSecret,
-				log,
-			});
 			return await finish("skipped");
 		}
 		const approved = await checkChApproval(sql, options.approveRunId, files, closuresVersion);
@@ -498,10 +494,7 @@ async function runLocked(
 			return await finish("dry_run");
 		}
 
-		// 5. After COMMIT: drain the cache invalidation outbox.
-		stats.outbox = await timer.run("revalidation", () =>
-			drainOutbox(sql, { appUrl: options.appUrl, secret: options.revalidateSecret, log }),
-		);
+		// The directory committed; finish records the date before draining the outbox.
 		return await finish("succeeded");
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);
