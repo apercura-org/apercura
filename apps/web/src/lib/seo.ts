@@ -171,6 +171,23 @@ export function shortPlaceName(name: string): string {
 		.replace(/ apskritis$/, " apskr.");
 }
 
+/** Real postal cities as title candidates, before dropping the location for length.
+ * Zagreb's districts are separate places, while the public practice address names Zagreb.
+ * A Vienna district's postal locality is Wien (not a guessed nearby city).
+ */
+export function practitionerSeoPlaces(
+	place: string | null,
+	country: string,
+	addressLocality?: string | null,
+): string[] {
+	if (!place) return [];
+	if (country === "AT" && place.startsWith("Wien-")) return [place, "Wien"];
+	if (country === "HR" && addressLocality === "Zagreb" && place !== "Zagreb") {
+		return [`Zagreb, ${place}`, "Zagreb"];
+	}
+	return [place];
+}
+
 export type PageMetadataInput = {
 	locale: Locale;
 	/** The page itself: its canonical URL, absolute on APP_URL. */

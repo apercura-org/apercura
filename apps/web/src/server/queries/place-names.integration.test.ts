@@ -102,6 +102,12 @@ describe.skipIf(!url)(
 			await listing("gp-practices", town, "GB", 41);
 			await listing("gp-practices", camden, "GB", 180);
 
+			// Croatia: Zagreb's county is the whole city; a same-named settlement in one
+			// district must not narrow a whole-city search.
+			const zagreb = await place("HR", "department", "21", "Grad Zagreb");
+			await otherName(zagreb, "HR", "Zagreb", "hr-places");
+			await place("HR", "commune", "90001", "Zagreb", { department: "21" });
+
 			// Switzerland: a canton named as its city, Italy: a region alone.
 			await place("CH", "region", "ZH", "Zürich");
 			await place("CH", "commune", "261", "Zürich", { department: "112", region: "ZH" });
@@ -174,7 +180,10 @@ describe.skipIf(!url)(
 			// Croatia (#347): Zagreb's districts Gornja and Donja Dubrava, a municipality of the name,
 			// and villages of the name in seven other towns.
 			await place("HR", "commune", "hr-dubrava", "Dubrava", { department: "1" });
-			await place("HR", "commune", "hr-gornja-dubrava", "Gornja Dubrava", { department: "21" });
+			const gornjaDubrava = await place("HR", "commune", "hr-gornja-dubrava", "Gornja Dubrava", {
+				department: "21",
+			});
+			await otherName(gornjaDubrava, "HR", "Zagreb", "hr-places");
 			await place("HR", "commune", "hr-donja-dubrava", "Donja Dubrava", { department: "21" });
 			for (const [code, name] of [
 				["hr-split", "Split"],
@@ -219,6 +228,16 @@ describe.skipIf(!url)(
 			).map((row) => [row.kind, row.name, row.alias] as const);
 		const suggested = async (country: string, typed: string) =>
 			(await search.suggestPlaces(typed, 8, country)).map((row) => [row.name, row.alias] as const);
+
+		it("searches all Zagreb districts by the city name, but keeps an explicit district", async () => {
+			expect(await matched("HR", "Zagreb")).toEqual([["department", "Grad Zagreb", "Zagreb"]]);
+			expect((await suggested("HR", "Zagreb"))[0]?.[0]).toBe("Grad Zagreb");
+			const [district] = await search.matchPlaces({ country: "HR", where: "Gornja Dubrava" });
+			expect(district?.name).toBe("Gornja Dubrava");
+			expect(
+				await search.matchPlaces({ country: "HR", where: "Zagreb", placeId: district?.id }),
+			).toMatchObject([{ name: "Gornja Dubrava" }]);
+		});
 
 		it("reads London as its region, not as Westminster's town of that name", async () => {
 			expect(await matched("GB", "London")).toEqual([["region", "London", null]]);

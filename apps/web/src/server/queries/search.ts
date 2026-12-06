@@ -311,7 +311,16 @@ const NAMED_KINDS = (alias: string) =>
  * "Wien" name both a commune and its department, "Genève" a commune and its canton: the commune,
  * whose pages are the department's when it is a department city anyway).
  */
+/** Zagreb is a city whose districts are communes, and the whole city is county 21.
+ * Do not interpret the public alias "Zagreb" as just one of those districts.
+ */
+function isZagrebCity(row: PlaceSuggestion, country: string): boolean {
+	return country === "HR" && row.kind === "department" && row.code === "21";
+}
+
 function placesMeant<T extends PlaceSuggestion>(rows: T[], country: string): T[] {
+	const zagreb = rows.find((row) => isZagrebCity(row, country));
+	if (zagreb) return [zagreb];
 	const city = rows.find((row) => row.kind === "region" && isRegionCity(country, row.code));
 	const kept = city
 		? rows.filter((row) => row === city || (row.kind !== "region" && row.regionCode !== city.code))
@@ -442,7 +451,12 @@ export async function suggestPlaces(
 			word_similarity(${k()}, ranked.matched) DESC, (ranked.alias IS NULL) DESC,
 			ranked.population DESC NULLS LAST, ranked.id
 	`;
-	return withoutPlacesOfCity(oncePerPlace(rows), country)
+	const distinct = withoutPlacesOfCity(oncePerPlace(rows), country);
+	const zagreb =
+		normalizeText(query) === "zagreb"
+			? distinct.find((row) => isZagrebCity(row, country))
+			: undefined;
+	return (zagreb ? [zagreb, ...distinct.filter((row) => row.id !== zagreb.id)] : distinct)
 		.slice(0, limit)
 		.map(({ matched: _, exact: __, whole: ___, shared: ____, ...place }) => place);
 }
@@ -852,7 +866,7 @@ async function placesNamed(
 			(row) =>
 				(row.alias === null && !row.bracketed && (row.exact || row.country === "EE")) ||
 				(row.bracketed && !own.has(row.country)) ||
-				(row.alias !== null && !named.has(row.country)),
+				(row.alias !== null && (!named.has(row.country) || isZagrebCity(row, row.country))),
 		),
 	).map(({ exact: _, bracketed: __, ...place }) => place);
 }
