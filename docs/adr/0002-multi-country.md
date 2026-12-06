@@ -2576,8 +2576,14 @@ Open since 2026-11-27 (#154), facilities only.
 - **Registries.** MedReg (doctors, dentists, pharmacists, chiropractors, vets), PsyReg and GesReg
   are public lookups; bulk access needs an agreement with the FOPH under the Registerverordnung
   MedBG art. 11 (VERIFIED, [`ch-medreg.md`](../data-requests/ch-medreg.md)). The FMH's
-  doctorfmh.ch and Refdata's GLN partner data are private, with no reuse terms for a directory
-  (VERIFIED). The FOPH's "Kennzahlen der Schweizer Spitäler 2023" (opendata.swiss, "Open use.
+  doctorfmh.ch is private, with no directory re-use grant. Refdata's GLN partner data are
+  also private, but its written agreement of 2026-12-04 authorises free re-use of published
+  downloads in any application with attribution and unaltered reference values; additions
+  are allowed, no liability. Credit Refdata and the retrieval date, retain the published
+  GLN, names, profession and status, and import only the agreed active professionals and
+  public place fields ([grant and access requirements](../data-requests/ch-refdata.md#answer-and-implementation-status-2026-12-06)).
+  Bulk IHP XML requires a Refdata Public Files subscription key; the file is not yet available
+  to the importer (#388). The FOPH's "Kennzahlen der Schweizer Spitäler 2023" (opendata.swiss, "Open use.
   Must provide the source."; the workbook: "Auszugsweiser Abdruck unter Quellenangabe
   gestattet") list 275 hospitals and 596 sites; the 2024 edition requires permission for
   commercial use (VERIFIED 2026-11-27), which the FOPH granted on 2026-12-04: "Alle publizierten
