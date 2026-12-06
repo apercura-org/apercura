@@ -17,6 +17,14 @@ import {
 	CH_SPECIALTY_CLINIC,
 } from "@apercura/core/taxonomy";
 
+/** Identity reference for the transition away from the edition already published. */
+export const CH_BAG_REFERENCE = {
+	year: 2023,
+	url: "https://spitalstatistik-ld.bagapps.ch/data/download/archiv/KZP/2023/kzp23_data.xlsx",
+	file: "bag-kzp-reference.xlsx",
+	key: "bag-reference",
+} as const;
+
 export const CH_SOURCE_IDS = [
 	"bag",
 	"be-spitaeler",

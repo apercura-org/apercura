@@ -60,6 +60,8 @@ export type ChFacility<Source extends string = string> = {
 	website: string | null;
 	/** Keys that tell the facility apart across lists (`nameMatchKeyCh`), for deduplication. */
 	matchKeys: string[];
+	/** The FOPH site’s operator, normalised only for matching successive editions. Never stored. */
+	bagOperatorKey?: string;
 };
 
 export type QuarantinedLine = { lineNo: number; reason: string; sample: string };

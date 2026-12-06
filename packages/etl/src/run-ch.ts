@@ -61,6 +61,7 @@ import { drainOutbox } from "./outbox";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
 import { parseBag } from "./sources/ch/bag";
+import { planBagIdentityTransition } from "./sources/ch/bag-identities";
 import { parseCantonalSource, withoutZurichCityEntry } from "./sources/ch/cantons";
 import { combineChLists } from "./sources/ch/combine";
 import {
@@ -70,7 +71,7 @@ import {
 	parsePostcodeDirectory,
 	readChPlaceSources,
 } from "./sources/ch/places";
-import { CH_POSTCODES, CH_SOURCES, type ChSourceId } from "./sources/ch/sources";
+import { CH_BAG_REFERENCE, CH_POSTCODES, CH_SOURCES, type ChSourceId } from "./sources/ch/sources";
 import type { ParseResult } from "./sources/ch/types";
 import { SuppressedLines, type SuppressedLinesSummary } from "./suppressions";
 
@@ -199,6 +200,31 @@ async function runLocked(
 		});
 		if (files.length === 0) return await finish("failed", "no list could be fetched");
 
+		// The historical workbook is used for identity reconciliation, never as an
+		// additional provider list. If it cannot be read, keep the existing BAG list.
+		const bagFile = files.find((file) => file.key === "bag");
+		if (bagFile) {
+			try {
+				const reference = options.sourceDir
+					? await inspectLocalFile(
+							CH_BAG_REFERENCE.key,
+							join(options.sourceDir, CH_BAG_REFERENCE.file),
+							false,
+						)
+					: await downloadFile({
+							key: CH_BAG_REFERENCE.key,
+							url: CH_BAG_REFERENCE.url,
+							path: join(workDir ?? tmpdir(), CH_BAG_REFERENCE.file),
+							text: false,
+						});
+				files.push(reference);
+			} catch (error) {
+				sourceErrors.bag = `fetch: identity reference unavailable: ${String(error)}`;
+				log(`bag: left out of this run (${sourceErrors.bag})`);
+				files = files.filter((file) => file.key !== "bag");
+			}
+		}
+
 		// The postcode directory locates every facility: without it nothing can be placed.
 		const postcodes = await timer.run("fetch postcode directory", async () =>
 			options.sourceDir
@@ -269,15 +295,59 @@ async function runLocked(
 		const closed: ParseResult<ChSourceId>["rows"] = [];
 		await timer.run("parse lists", async () => {
 			for (const file of files) {
-				if (file.key === "postcodes") continue;
+				if (file.key === "postcodes" || file.key === CH_BAG_REFERENCE.key) continue;
 				const source = file.key as ChSourceId;
 				let result: ParseResult<ChSourceId>;
+				const sourceIdByCanonical = new Map<string, string>();
 				try {
 					const data = await readFile(file.path);
 					result =
 						source === "bag"
 							? ((await parseBag(data, CH_HOSPITAL_FIGURES_YEAR)) as ParseResult<ChSourceId>)
 							: parseCantonalSource(source, data);
+					if (source === "bag") {
+						const reference = files.find((item) => item.key === CH_BAG_REFERENCE.key);
+						if (!reference) throw new Error("identity reference missing");
+						const prior = await parseBag(await readFile(reference.path), CH_BAG_REFERENCE.year);
+						const checks = checkChSource(
+							"bag",
+							{
+								lines: prior.lines,
+								rows: prior.rows.length,
+								people: prior.rows.length,
+								quarantined: prior.quarantined.length,
+								bytes: reference.bytes,
+							},
+							null,
+						);
+						if (checks.some((check) => !check.ok))
+							throw new Error("identity reference failed its guards");
+						const plan = planBagIdentityTransition(prior.rows, result.rows);
+						// A change of owner control is never automatic even when an address matches.
+						const [claimed] = await sql<{ n: number }[]>`
+							SELECT count(*)::int AS n FROM directory.practitioners
+							WHERE country = 'CH' AND id_scheme = 'CH-BAG'
+								AND national_id = ANY(${[...plan.aliases.values()]}::text[])
+								AND claim_status <> 'unclaimed'
+						`;
+						if (claimed?.n)
+							throw new Error(`identity transition requires review of ${claimed.n} claimed pages`);
+						stats.bagIdentityTransition = {
+							changedKeys: plan.changedKeys,
+							preserved: plan.aliases.size,
+							unresolvedOld: plan.unresolvedOld,
+							unresolvedNew: plan.unresolvedNew,
+						};
+						for (const [sourceId, canonical] of plan.aliases)
+							sourceIdByCanonical.set(canonical, sourceId);
+						result.rows = result.rows.map((row) => ({
+							...row,
+							nationalId: plan.aliases.get(row.nationalId) ?? row.nationalId,
+						}));
+						log(
+							`bag: ${plan.aliases.size} historical keys preserved, ${plan.unresolvedOld} old keys unresolved`,
+						);
+					}
 				} catch (error) {
 					sourceErrors[source] = `parse: ${error instanceof Error ? error.message : String(error)}`;
 					log(`${source}: left out of this run (${sourceErrors[source]})`);
@@ -293,9 +363,11 @@ async function runLocked(
 				});
 				result = {
 					...result,
-					rows: result.rows.filter(
-						(row) => !suppressed.skip(source, [row.nationalId], 0, 1, row.professionCode),
-					),
+					rows: result.rows.filter((row) => {
+						if (suppressed.skip(source, [row.nationalId], 0, 1, row.professionCode)) return false;
+						const rawId = sourceIdByCanonical.get(row.nationalId);
+						return !rawId || !suppressed.skip(source, [rawId], 0, 1, row.professionCode);
+					}),
 					quarantined: result.quarantined.filter(
 						(line) => !suppressed.skip(source, line.sample.split("|"), -1, -1),
 					),

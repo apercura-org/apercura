@@ -14,6 +14,7 @@
  * mix) are not read: a page needs none of them. The figures publish no coordinates, no phone and
  * no person.
  */
+import { slugifyDe } from "@apercura/core";
 import { CH_CANTONS } from "@apercura/core/country";
 import { CH_HOSPITAL_TYPES, chHospitalKindOf } from "@apercura/core/taxonomy";
 import { xlsxRows, xlsxSheets } from "../../lib/xlsx";
@@ -329,6 +330,10 @@ export async function parseBag(archive: Buffer, year: number): Promise<ParseResu
 			phone: null,
 			website: null,
 			matchKeys: [nameMatchKeyCh(siteName.name), nameMatchKeyCh(name)],
+			bagOperatorKey:
+				nameMatchKeyCh(operator.name).length >= 4
+					? nameMatchKeyCh(operator.name)
+					: slugifyDe(operator.name),
 		};
 		result.rows.push(row);
 	}
