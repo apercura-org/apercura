@@ -15274,5 +15274,15 @@
 			"formTitle": "Ask for a page to be removed",
 			"formBody": "Give the address of the page and an e-mail address where we can answer you."
 		}
+	},
+	"Editorial": {
+		"title": "Actualités et guides de santé",
+		"lead": "Des informations vérifiées sur les services de santé, l’accès aux soins et les démarches dans votre pays.",
+		"news": "Actualités",
+		"guide": "Guides pratiques",
+		"sources": "Sources officielles",
+		"published": "Publié",
+		"updated": "Mis à jour",
+		"checked": "Vérifié"
 	}
 }

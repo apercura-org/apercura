@@ -1,0 +1,53 @@
+{
+	"locale": "en-GB",
+	"kind": "news",
+	"slug": "nhs-app-gp-booking-figures-december-2026",
+	"title": "NHS App: new figures on GP appointment bookings in England",
+	"description": "NHS England published monthly GP practice booking counts on 3 December 2026. What the figures show, and what they cannot tell patients.",
+	"publishedAt": "2026-12-06",
+	"updatedAt": "2026-12-06",
+	"sources": [
+		{
+			"title": "GP practices with appointments booked through the NHS App",
+			"publisher": "NHS England Digital",
+			"url": "https://digital.nhs.uk/supplementary-information/2026/gp-practices-with-appointments-booked-through-the-nhs-app-april-2023-to-october-2026",
+			"checkedAt": "2026-12-06"
+		},
+		{
+			"title": "Register with a GP surgery",
+			"publisher": "NHS",
+			"url": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/",
+			"checkedAt": "2026-12-06"
+		}
+	],
+	"sections": [
+		{
+			"heading": "What was released on 3 December",
+			"paragraphs": [
+				"NHS England Digital published monthly counts of GP practices in England where patients had booked at least one appointment through the NHS App. The series covers April 2023 to October 2026. It answers a request for information about practices using digital appointment booking."
+			],
+			"evidence": [
+				0
+			]
+		},
+		{
+			"heading": "A booking is not a measure of available appointments",
+			"paragraphs": [
+				"The publication explains that it does not directly measure which practices had bookable slots. A surgery may make appointments available without a patient booking through the app. The counts can also change when practices merge or their organisation codes change."
+			],
+			"evidence": [
+				0
+			]
+		},
+		{
+			"heading": "Finding your own practice",
+			"paragraphs": [
+				"Use your practice’s official information to check how to book or register. The Apercura UK directory shows practices, not every individual GP, and a directory entry is not a promise of an available appointment."
+			],
+			"evidence": [
+				1
+			]
+		}
+	],
+	"eventDate": "2026-12-03"
+}

@@ -15272,5 +15272,15 @@
 			"formTitle": "Ask for a page to be removed",
 			"formBody": "Give the address of the page and an e-mail address where we can answer you."
 		}
+	},
+	"Editorial": {
+		"title": "Health news and guides",
+		"lead": "Verified information about healthcare services, access to care and practical steps in your country.",
+		"news": "News",
+		"guide": "Practical guides",
+		"sources": "Official sources",
+		"published": "Published",
+		"updated": "Updated",
+		"checked": "Checked"
 	}
 }

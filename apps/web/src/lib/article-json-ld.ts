@@ -1,4 +1,4 @@
-import type { Article, CreativeWork, Organization } from "schema-dts";
+import type { Article, CreativeWork, NewsArticle, Organization } from "schema-dts";
 import { ids } from "./structured-data";
 
 /*
@@ -38,9 +38,10 @@ export type ArticleInput = {
 	editorialTeam: { name: string; url: string };
 	citations: readonly { name: string; url: string; publisher: string }[];
 	wordCount?: number;
+	kind?: "Article" | "NewsArticle";
 };
 
-export function articleJsonLd(input: ArticleInput): Article {
+export function articleJsonLd(input: ArticleInput): Article | NewsArticle {
 	const team: Organization = {
 		"@type": "Organization",
 		"@id": articleIds.editorialTeam(input.origin),
@@ -55,7 +56,7 @@ export function articleJsonLd(input: ArticleInput): Article {
 		publisher: { "@type": "Organization", name: citation.publisher },
 	}));
 	return {
-		"@type": "Article",
+		"@type": input.kind ?? "Article",
 		"@id": articleIds.article(input.url),
 		mainEntityOfPage: { "@id": ids.webPage(input.url) },
 		url: input.url,

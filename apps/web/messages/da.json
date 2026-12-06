@@ -2240,5 +2240,15 @@
 			"formTitle": "Bed om at få en side fjernet",
 			"formBody": "Oplys sidens adresse og en e-mailadresse, hvor vi kan svare dig."
 		}
+	},
+	"Editorial": {
+		"title": "Sundhedsnyheder og vejledninger",
+		"lead": "Kontrollerede oplysninger om sundhedstjenester, adgang til behandling og praktiske trin i dit land.",
+		"news": "Nyheder",
+		"guide": "Praktiske vejledninger",
+		"sources": "Officielle kilder",
+		"published": "Udgivet",
+		"updated": "Opdateret",
+		"checked": "Kontrolleret"
 	}
 }

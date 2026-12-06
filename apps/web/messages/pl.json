@@ -2412,5 +2412,15 @@
 		"badge": {
 			"lead": "Znajdziesz mnie w"
 		}
+	},
+	"Editorial": {
+		"title": "Aktualności i poradniki zdrowotne",
+		"lead": "Sprawdzone informacje o usługach zdrowotnych, dostępie do opieki i praktycznych formalnościach w Twoim kraju.",
+		"news": "Aktualności",
+		"guide": "Poradniki praktyczne",
+		"sources": "Oficjalne źródła",
+		"published": "Opublikowano",
+		"updated": "Zaktualizowano",
+		"checked": "Sprawdzono"
 	}
 }

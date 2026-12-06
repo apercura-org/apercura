@@ -2441,5 +2441,15 @@
 		"badge": {
 			"lead": "Leia mind"
 		}
+	},
+	"Editorial": {
+		"title": "Terviseuudised ja juhendid",
+		"lead": "Kontrollitud teave tervishoiuteenuste, ravile pääsemise ja praktiliste toimingute kohta teie riigis.",
+		"news": "Uudised",
+		"guide": "Praktilised juhendid",
+		"sources": "Ametlikud allikad",
+		"published": "Avaldatud",
+		"updated": "Uuendatud",
+		"checked": "Kontrollitud"
 	}
 }

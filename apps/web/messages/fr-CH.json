@@ -295,5 +295,15 @@
 		"errorLogs": {
 			"basis": "Finalités : détecter, comprendre et corriger les dysfonctionnements, et garder le service sûr et disponible. Motifs : le traitement respecte les principes des art. 6 et 8 nLPD, dont la sécurité des données, et repose, pour autant qu’il touche des données personnelles, sur l’intérêt prépondérant à un service qui fonctionne et reste sûr (art. 31, al. 1, nLPD) ; au regard du RGPD, sur l’intérêt légitime (art. 6, par. 1, let. f, RGPD), au service de la sécurité du traitement (art. 32 RGPD)."
 		}
+	},
+	"Editorial": {
+		"title": "Actualités et guides de santé",
+		"lead": "Des informations vérifiées sur les services de santé, l’accès aux soins et les démarches dans votre pays.",
+		"news": "Actualités",
+		"guide": "Guides pratiques",
+		"sources": "Sources officielles",
+		"published": "Publié",
+		"updated": "Mis à jour",
+		"checked": "Vérifié"
 	}
 }

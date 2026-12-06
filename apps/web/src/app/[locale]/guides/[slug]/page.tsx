@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { EditorialPage, editorialMetadata } from "~/components/editorial";
 import { GuideBody } from "~/components/guide-body";
 import { GuideList, GuideSources, GuideToc } from "~/components/guides";
 import { JsonLd } from "~/components/json-ld";
@@ -13,6 +14,7 @@ import { LOCALE_TAGS, marketOf } from "~/i18n/locales";
 import { getPathname, Link } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
 import { articleJsonLd } from "~/lib/article-json-ld";
+import { editorialBySlug } from "~/lib/editorial/catalog";
 import { GUIDES, guideBySlug, guidesIn } from "~/lib/guides/catalog";
 import { formatGuideDate, readingMinutes } from "~/lib/guides/format";
 import { guideOgImageUrl } from "~/lib/guides/og";
@@ -50,6 +52,12 @@ async function resolve(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+	const { locale: requested, slug } = await params;
+	const editorialLocale: Locale = hasLocale(routing.locales, requested)
+		? requested
+		: routing.defaultLocale;
+	const article = editorialBySlug(editorialLocale, slug);
+	if (article) return editorialMetadata(editorialLocale, article);
 	const { locale, guide, href } = await resolve(params);
 	const metadata = await pageMetadata({
 		locale,
@@ -76,6 +84,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function GuidePage({ params }: Props) {
+	const { locale: requested, slug } = await params;
+	const editorialLocale: Locale = hasLocale(routing.locales, requested)
+		? requested
+		: routing.defaultLocale;
+	const article = editorialBySlug(editorialLocale, slug);
+	if (article) {
+		setRequestLocale(editorialLocale);
+		return <EditorialPage locale={editorialLocale} article={article} />;
+	}
 	const { locale, guide, href } = await resolve(params);
 	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "Guides" });

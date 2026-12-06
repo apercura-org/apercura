@@ -261,5 +261,15 @@
 		"email": {
 			"footer": "Apercura: das offene Verzeichnis der Ärztinnen und Ärzte in Österreich. Kostenlos und Open Source."
 		}
+	},
+	"Editorial": {
+		"title": "Gesundheitsnachrichten und Ratgeber",
+		"lead": "Geprüfte Informationen zu Gesundheitsdiensten, dem Zugang zur Versorgung und wichtigen Schritten in Ihrem Land.",
+		"news": "Aktuelles",
+		"guide": "Ratgeber",
+		"sources": "Offizielle Quellen",
+		"published": "Veröffentlicht",
+		"updated": "Aktualisiert",
+		"checked": "Geprüft"
 	}
 }

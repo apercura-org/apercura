@@ -1,0 +1,52 @@
+{
+	"locale": "fr",
+	"kind": "guide",
+	"slug": "verifier-accessibilite-cabinet",
+	"title": "Comment préparer une visite dans un cabinet de santé accessible",
+	"description": "Les démarches et les questions utiles pour vérifier l’accès à un lieu de soins en France, sans présumer que tous les cabinets sont accessibles.",
+	"publishedAt": "2026-12-06",
+	"updatedAt": "2026-12-06",
+	"sources": [
+		{
+			"title": "Acceslibre, plateforme collaborative de l’accessibilité",
+			"publisher": "République française",
+			"url": "https://acceslibre.beta.gouv.fr/",
+			"checkedAt": "2026-12-06"
+		},
+		{
+			"title": "Une nouvelle campagne de l’Assurance Maladie pour promouvoir le baromètre handifaction",
+			"publisher": "Assurance Maladie",
+			"url": "https://www.assurance-maladie.ameli.fr/actualites-et-publications/actualites/une-nouvelle-campagne-de-lassurance-maladie-pour-promouvoir-le-barometre-handifaction",
+			"checkedAt": "2026-12-06"
+		}
+	],
+	"sections": [
+		{
+			"heading": "Vérifier le lieu de consultation",
+			"paragraphs": [
+				"Repérez l’adresse du cabinet ou de l’établissement dans l’annuaire. La plateforme publique et collaborative Acceslibre permet de chercher un lieu et de consulter ses informations d’accessibilité, lorsqu’elles existent. Vérifiez que la fiche correspond bien à l’adresse de votre rendez-vous."
+			],
+			"evidence": [
+				0
+			]
+		},
+		{
+			"heading": "Préparer les questions avant de partir",
+			"paragraphs": [
+				"Les besoins diffèrent selon les personnes. Vous pouvez demander au cabinet si son entrée est praticable, si l’étage est desservi par un ascenseur, et si une aide ou un aménagement est possible. Une donnée absente ne signifie pas que l’accès est adapté ou inadapté ; elle mérite d’être vérifiée."
+			],
+			"evidence": [
+				0
+			]
+		},
+		{
+			"heading": "Partager une difficulté",
+			"paragraphs": [
+				"Si vous rencontrez un obstacle pour recevoir des soins, le baromètre Handifaction recueille les expériences des personnes handicapées et de leurs aidants. Il est distinct de l’annuaire et n’est pas un service de réservation."
+			],
+			"evidence": [
+				1
+			]
+		}
+	]
+}

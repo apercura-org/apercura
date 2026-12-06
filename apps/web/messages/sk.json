@@ -2390,5 +2390,15 @@
 			"formTitle": "Požiadať o odstránenie stránky",
 			"formBody": "Uveďte adresu stránky a e-mailovú adresu, na ktorú vám môžeme odpovedať."
 		}
+	},
+	"Editorial": {
+		"title": "Zdravotné aktuality a príručky",
+		"lead": "Overené informácie o zdravotných službách, prístupe k starostlivosti a praktických postupoch vo vašej krajine.",
+		"news": "Aktuality",
+		"guide": "Praktické príručky",
+		"sources": "Oficiálne zdroje",
+		"published": "Zverejnené",
+		"updated": "Aktualizované",
+		"checked": "Overené"
 	}
 }

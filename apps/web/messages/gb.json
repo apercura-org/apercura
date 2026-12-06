@@ -290,5 +290,15 @@
 		"errorLogs": {
 			"basis": "Purposes: detecting, understanding and fixing malfunctions, and keeping the service secure and available. Legal basis: legitimate interests (UK GDPR article 6(1)(f)); these reports are also part of securing the processing (article 32)."
 		}
+	},
+	"Editorial": {
+		"title": "Health news and guides",
+		"lead": "Verified information about healthcare services, access to care and practical steps in your country.",
+		"news": "News",
+		"guide": "Practical guides",
+		"sources": "Official sources",
+		"published": "Published",
+		"updated": "Updated",
+		"checked": "Checked"
 	}
 }

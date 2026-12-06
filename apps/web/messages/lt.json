@@ -2312,5 +2312,15 @@
 		"badge": {
 			"lead": "Raskite mane"
 		}
+	},
+	"Editorial": {
+		"title": "Sveikatos naujienos ir vadovai",
+		"lead": "Patikrinta informacija apie sveikatos paslaugas, galimybes gauti priežiūrą ir praktinius veiksmus jūsų šalyje.",
+		"news": "Naujienos",
+		"guide": "Praktiniai vadovai",
+		"sources": "Oficialūs šaltiniai",
+		"published": "Paskelbta",
+		"updated": "Atnaujinta",
+		"checked": "Patikrinta"
 	}
 }

@@ -293,5 +293,15 @@
 		"errorLogs": {
 			"basis": "Zwecke: Störungen erkennen, verstehen und beheben und den Dienst sicher und verfügbar halten. Rechtfertigung: Die Bearbeitung folgt den Grundsätzen der Art. 6 und 8 DSG, zu denen die Datensicherheit gehört, und stützt sich, soweit sie überhaupt Personendaten betrifft, auf das überwiegende Interesse an einem funktionierenden und sicheren Dienst (Art. 31 Abs. 1 DSG); nach der DSGVO auf berechtigte Interessen (Art. 6 Abs. 1 Bst. f DSGVO), im Dienst der Sicherheit der Verarbeitung (Art. 32 DSGVO)."
 		}
+	},
+	"Editorial": {
+		"title": "Gesundheitsnachrichten und Ratgeber",
+		"lead": "Geprüfte Informationen zu Gesundheitsdiensten, dem Zugang zur Versorgung und wichtigen Schritten in Ihrem Land.",
+		"news": "Aktuelles",
+		"guide": "Ratgeber",
+		"sources": "Offizielle Quellen",
+		"published": "Veröffentlicht",
+		"updated": "Aktualisiert",
+		"checked": "Geprüft"
 	}
 }

@@ -697,5 +697,15 @@
 	"AreaGap": {
 		"beBrussels": "In Brussel vermelden de lijsten waarop deze gids steunt alleen de zorgvoorzieningen die de Vlaamse Gemeenschap erkent, en de wijkgezondheidscentra: die van de Gemeenschappelijke Gemeenschapscommissie (Iriscare) of de Franse Gemeenschapscommissie staan er nog niet in.",
 		"beGermanCommunity": "De woonzorgcentra van de Duitstalige Gemeenschap (Eupen, Sankt Vith en omgeving) staan er nog niet in: de Waalse lijst laat ze weg."
+	},
+	"Editorial": {
+		"title": "Gezondheidsnieuws en gidsen",
+		"lead": "Gecontroleerde informatie over gezondheidsdiensten, toegang tot zorg en praktische stappen in uw land.",
+		"news": "Nieuws",
+		"guide": "Praktische gidsen",
+		"sources": "Officiële bronnen",
+		"published": "Gepubliceerd",
+		"updated": "Bijgewerkt",
+		"checked": "Gecontroleerd"
 	}
 }

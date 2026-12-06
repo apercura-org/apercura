@@ -2280,5 +2280,15 @@
 		"badge": {
 			"lead": "Finn oss på"
 		}
+	},
+	"Editorial": {
+		"title": "Helsenyheter og veiledninger",
+		"lead": "Kontrollert informasjon om helsetjenester, tilgang til helsehjelp og praktiske fremgangsmåter i landet ditt.",
+		"news": "Nyheter",
+		"guide": "Praktiske veiledninger",
+		"sources": "Offisielle kilder",
+		"published": "Publisert",
+		"updated": "Oppdatert",
+		"checked": "Kontrollert"
 	}
 }

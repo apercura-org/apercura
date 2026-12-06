@@ -136,3 +136,54 @@ test("the static pages sitemap lists the guides with their last change", async (
 	);
 	expect(xml).not.toContain("/fr-en/guides");
 });
+
+test("country editorial news and guide are accessible, canonical and listed in their own sitemap", async ({
+	page,
+	request,
+}) => {
+	const news = "/gb/guides/nhs-app-gp-booking-figures-december-2026";
+	const guide = "/gb/guides/register-with-gp-surgery-england";
+	await page.goto("/gb/guides");
+	await expect(page.getByRole("heading", { name: "Health news and guides" })).toBeVisible();
+	await expect(
+		page.getByRole("link", { name: "NHS App: new figures on GP appointment bookings in England" }),
+	).toBeVisible();
+	expect(await axeViolations(page)).toEqual([]);
+	for (const [path, type] of [
+		[news, "NewsArticle"],
+		[guide, "Article"],
+	] as const) {
+		expect((await page.goto(path))?.status()).toBe(200);
+		await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index/);
+		await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+			"href",
+			new RegExp(path + "$"),
+		);
+		expect((await graphOf(page)).map((node) => node["@type"])).toContain(type);
+		expect(await axeViolations(page)).toEqual([]);
+	}
+	const xml = await (await request.get("/sitemaps/gb/pages-0.xml")).text();
+	expect(xml).toContain(news);
+	expect(xml).toContain(guide);
+	expect(xml).not.toContain("handifaction");
+	expect((await request.get("/at/guides")).status()).toBe(404);
+	expect((await request.get("/fr/guides/register-with-gp-surgery-england")).status()).toBe(404);
+});
+
+test("French news preserves French language and alternate interfaces are noindex", async ({
+	page,
+	request,
+}) => {
+	const slug = "/guides/handifaction-campagne-decembre-2026";
+	expect((await page.goto(`/fr${slug}`))?.status()).toBe(200);
+	await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index/);
+	expect((await graphOf(page)).map((node) => node["@type"])).toContain("NewsArticle");
+	expect(await axeViolations(page)).toEqual([]);
+	expect((await page.goto(`/fr-en${slug}`))?.status()).toBe(200);
+	await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^noindex/);
+	await expect(page.locator("main article")).toHaveAttribute("lang", "fr-FR");
+	const xml = await (await request.get("/sitemaps/fr/pages-0.xml")).text();
+	expect(xml).toContain(`/fr${slug}`);
+	expect(xml.match(/<loc>[^<]+\/fr\/guides<\/loc>/g)).toHaveLength(1);
+	expect(xml).not.toContain(`/fr-en${slug}`);
+});

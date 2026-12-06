@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { EditorialIndex, EditorialList, editorialIndexMetadata } from "~/components/editorial";
 import { GuideList } from "~/components/guides";
 import { PageFrame } from "~/components/page-frame";
 import { PageGraph } from "~/components/page-graph";
@@ -7,6 +8,7 @@ import { PublicPage } from "~/components/public-page";
 import { Trail } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname } from "~/i18n/navigation";
+import { editorialFor } from "~/lib/editorial/catalog";
 import { GUIDES, guidesIn } from "~/lib/guides/catalog";
 import { GUIDE_CATEGORIES } from "~/lib/guides/guide";
 import { localeOf } from "~/lib/institutional";
@@ -22,7 +24,10 @@ const HREF = "/guides" as const;
 export async function generateMetadata({ params }: PageProps<"/[locale]/guides">) {
 	const locale = await localeOf(params);
 	// French articles about France's health system: France's pages only.
-	if (marketOf(locale) !== "FR") notFound();
+	if (marketOf(locale) !== "FR") {
+		if (editorialFor(locale).length === 0) notFound();
+		return editorialIndexMetadata(locale);
+	}
 	const t = await getTranslations({ locale, namespace: "Guides" });
 	return pageMetadata({
 		locale,
@@ -36,7 +41,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/guides">
 /** The guides, by audience: patients first, then health practitioners. */
 export default async function GuidesIndex({ params }: PageProps<"/[locale]/guides">) {
 	const locale = await localeOf(params);
-	if (marketOf(locale) !== "FR") notFound();
+	if (marketOf(locale) !== "FR") {
+		if (editorialFor(locale).length === 0) notFound();
+		setRequestLocale(locale);
+		return <EditorialIndex locale={locale} />;
+	}
 	setRequestLocale(locale);
 	const t = await getTranslations({ locale, namespace: "Guides" });
 	const origin = siteOrigin();
@@ -65,7 +74,7 @@ export default async function GuidesIndex({ params }: PageProps<"/[locale]/guide
 						itemListNode({
 							url,
 							name: t("title"),
-							items: GUIDES.map((guide) => ({
+							items: [...editorialFor(locale), ...GUIDES].map((guide) => ({
 								name: guide.title,
 								url: `${origin}${getPathname({
 									href: { pathname: "/guides/[slug]", params: { slug: guide.slug } },
@@ -75,6 +84,7 @@ export default async function GuidesIndex({ params }: PageProps<"/[locale]/guide
 						}),
 					]}
 				/>
+				<EditorialList locale={locale} />
 				{GUIDE_CATEGORIES.map((category) => (
 					<section
 						key={category}

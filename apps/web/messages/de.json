@@ -15276,5 +15276,15 @@
 			"formTitle": "Ask for a page to be removed",
 			"formBody": "Give the address of the page and an e-mail address where we can answer you."
 		}
+	},
+	"Editorial": {
+		"title": "Gesundheitsnachrichten und Ratgeber",
+		"lead": "Geprüfte Informationen zu Gesundheitsdiensten, dem Zugang zur Versorgung und wichtigen Schritten in Ihrem Land.",
+		"news": "Aktuelles",
+		"guide": "Ratgeber",
+		"sources": "Offizielle Quellen",
+		"published": "Veröffentlicht",
+		"updated": "Aktualisiert",
+		"checked": "Geprüft"
 	}
 }

@@ -2327,5 +2327,15 @@
 		"badge": {
 			"lead": "Atrodiet mani"
 		}
+	},
+	"Editorial": {
+		"title": "Veselības jaunumi un ceļveži",
+		"lead": "Pārbaudīta informācija par veselības aprūpes pakalpojumiem, to pieejamību un praktiskajām darbībām jūsu valstī.",
+		"news": "Jaunumi",
+		"guide": "Praktiski ceļveži",
+		"sources": "Oficiālie avoti",
+		"published": "Publicēts",
+		"updated": "Atjaunināts",
+		"checked": "Pārbaudīts"
 	}
 }

@@ -2412,5 +2412,15 @@
 			"formTitle": "Zatražite uklanjanje stranice",
 			"formBody": "Navedite adresu stranice i adresu e-pošte na koju Vam možemo odgovoriti."
 		}
+	},
+	"Editorial": {
+		"title": "Zdravstvene novosti i vodiči",
+		"lead": "Provjerene informacije o zdravstvenim uslugama, pristupu skrbi i praktičnim postupcima u vašoj zemlji.",
+		"news": "Novosti",
+		"guide": "Praktični vodiči",
+		"sources": "Službeni izvori",
+		"published": "Objavljeno",
+		"updated": "Ažurirano",
+		"checked": "Provjereno"
 	}
 }

@@ -1,0 +1,53 @@
+{
+	"locale": "en-GB",
+	"kind": "guide",
+	"slug": "register-with-gp-surgery-england",
+	"title": "How to register with a GP surgery in England",
+	"description": "Find a local GP surgery, understand registration options and know where to turn if you have difficulty registering in England.",
+	"publishedAt": "2026-12-06",
+	"updatedAt": "2026-12-06",
+	"sources": [
+		{
+			"title": "Register with a GP surgery",
+			"publisher": "NHS",
+			"url": "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/",
+			"checkedAt": "2026-12-06"
+		},
+		{
+			"title": "How to choose and register with a GP",
+			"publisher": "NHS England",
+			"url": "https://www.england.nhs.uk/contact-us/common-questions/how-do-i-choose-and-register-with-a-gp/",
+			"checkedAt": "2026-12-06"
+		}
+	],
+	"sections": [
+		{
+			"heading": "Find a surgery near you",
+			"paragraphs": [
+				"Registration with an NHS GP surgery is free for people in England. Look for a surgery covering your home postcode and consider whether its location works for you. Some surgeries accept patients from outside their usual area; contact the surgery about local services if that is your choice."
+			],
+			"evidence": [
+				0,
+				1
+			]
+		},
+		{
+			"heading": "Choose how to register",
+			"paragraphs": [
+				"Many surgeries accept applications online. You can also ask the practice for a paper form. The NHS website explains the online procedure; if you are already registered and use the NHS App, you can use it to change surgeries. Apercura helps you locate practices but does not register you with the NHS."
+			],
+			"evidence": [
+				0
+			]
+		},
+		{
+			"heading": "If you do not have documents or are refused",
+			"paragraphs": [
+				"The NHS says you do not need an NHS number, proof of address, immigration documents or identification to register yourself. A surgery can decline registration in certain circumstances, for example if it is not accepting new patients. If registration is refused, the surgery must explain why in writing within 14 days. Your local integrated care board can help if you encounter difficulties."
+			],
+			"evidence": [
+				0
+			]
+		}
+	]
+}

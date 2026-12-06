@@ -2334,5 +2334,15 @@
 		"badge": {
 			"lead": "Najdete me na"
 		}
+	},
+	"Editorial": {
+		"title": "Zdravstvene novice in vodniki",
+		"lead": "Preverjene informacije o zdravstvenih storitvah, dostopu do oskrbe in praktičnih postopkih v vaši državi.",
+		"news": "Novice",
+		"guide": "Praktični vodniki",
+		"sources": "Uradni viri",
+		"published": "Objavljeno",
+		"updated": "Posodobljeno",
+		"checked": "Preverjeno"
 	}
 }
