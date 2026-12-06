@@ -21,6 +21,8 @@ export type NameQuery = {
 	words: string[];
 	/** The text names a kind of establishment: a word may also be a near spelling of the name's. */
 	facility: boolean;
+	/** An exact institutional expansion may match its registered acronym, not a longer word. */
+	wholeWords?: true;
 };
 
 /** The words of a text, as typed: split on spaces and punctuation, as `text_norm` splits them. */
@@ -49,7 +51,7 @@ export function nameQueryOf(text: string, country: MarketCountry): NameQuery {
 
 /**
  * The name queries of a "Qui ?" text: the text itself; for a proper name of one institution
- * (`institutions` of the market's search aliases: "CHUV", "HUG"), the name its pages carry; and
+ * (`institutions` of the market's search aliases: "CHUV", "HUG"), the name its pages carry (or the exact full name, to find pages carrying its acronym); and
  * for a text holding an abbreviation of a name's words (`abbreviations`: "UZ Gent"), the text
  * with those words ("Universitair Ziekenhuis Gent", #352).
  */
@@ -60,6 +62,9 @@ export function nameQueriesOf(text: string, country: MarketCountry): NameQuery[]
 	for (const aliases of Object.values(SEARCH_ALIASES[country])) {
 		for (const [word, name] of Object.entries(aliases.institutions ?? {})) {
 			if (normalizeText(word) === typed) queries.push(nameQueryOf(name, country));
+			else if (normalizeText(name) === typed) {
+				queries.push({ ...nameQueryOf(word, country), wholeWords: true });
+			}
 		}
 		for (const [abbreviation, words] of Object.entries(aliases.abbreviations ?? {})) {
 			spelt.set(normalizeText(abbreviation), words);

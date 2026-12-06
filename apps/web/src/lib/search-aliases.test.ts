@@ -136,7 +136,10 @@ const UNLISTED: SearchTerm = { kind: "unlisted" };
 /** Every alias of a market's table with what it must resolve to. */
 function aliasCases(country: MarketCountry): [string, SearchTerm][] {
 	return Object.entries(SEARCH_ALIASES[country]).flatMap(([, aliases]) => [
-		...Object.entries(aliases.listings).flatMap(([slug, words]) =>
+		...[
+			...Object.entries(aliases.listings),
+			...Object.entries(aliases.localListings ?? {}),
+		].flatMap(([slug, words]) =>
 			words.map((word): [string, SearchTerm] => [
 				word,
 				LISTED[country](slug) ? listing(slug) : UNLISTED,
@@ -149,7 +152,7 @@ function aliasCases(country: MarketCountry): [string, SearchTerm][] {
 describe.each(MARKETS)("the %s search aliases", (country) => {
 	it("name only slugs the market lists, or maps without listing them yet", () => {
 		const unknown = Object.values(SEARCH_ALIASES[country]).flatMap((aliases) =>
-			Object.keys(aliases.listings).filter(
+			[...Object.keys(aliases.listings), ...Object.keys(aliases.localListings ?? {})].filter(
 				(slug) => !LISTED[country](slug) && !MAPPED[country](slug),
 			),
 		);
@@ -244,6 +247,7 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["Pharmacienne", UNLISTED],
 		["psychologue", UNLISTED],
 		["ostéopathe", UNLISTED],
+		["maison de santé pluridisciplinaire", listing("maison-de-sante")],
 	],
 	AT: [
 		["Hausarzt", listing("allgemeinmedizin")],
@@ -384,6 +388,8 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["casa di riposo", listing("rsa")],
 		["consultorio", listing("consultori")],
 		["poliambulatorio", listing("poliambulatori")],
+		["ambulatorio", listing("poliambulatori")],
+		["ambulatori", listing("poliambulatori")],
 		["casa della comunità", listing("poliambulatori")],
 		["laboratorio analisi", listing("laboratori-analisi")],
 		["centro prelievi", listing("laboratori-analisi")],
@@ -522,6 +528,8 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["szpital", listing("szpitale")],
 		["SOR", listing("szpitale")],
 		["lekarz rodzinny", listing("przychodnie-poz")],
+		["poradnia lekarza rodzinnego", listing("przychodnie-poz")],
+		["poradnia lekarzy rodzinnych", listing("przychodnie-poz")],
 		["przychodnia", listing("przychodnie-poz")],
 		["POZ", listing("przychodnie-poz")],
 		["dentysta", listing("stomatologia")],
@@ -578,6 +586,8 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["Krankenhaus", listing("hospitals")],
 		["GP", UNLISTED],
 		["dentist", UNLISTED],
+		["GP practice", UNLISTED],
+		["general practice", UNLISTED],
 	],
 	FI: [
 		["terveyskeskus", listing("terveysasemat")],
@@ -750,6 +760,8 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["GP", UNLISTED],
 		["dentist", UNLISTED],
 		["sptar", UNLISTED],
+		["GP practice", UNLISTED],
+		["general practice", UNLISTED],
 	],
 	NL: [
 		["apotheek", listing("apotheek")],

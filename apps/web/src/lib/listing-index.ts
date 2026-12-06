@@ -189,13 +189,15 @@ function buildIndex(locale: Locale): ListingEntry[] {
 	// The everyday words of the locale's language suggest their listing too ("Hausarzt" →
 	// Allgemeinmedizin).
 	const aliases =
-		SEARCH_ALIASES[marketOf(locale)][CATALOG_LANGUAGES[locale] as SearchAliasLanguage]?.listings;
+		SEARCH_ALIASES[marketOf(locale)][CATALOG_LANGUAGES[locale] as SearchAliasLanguage];
 	const entries: ListingEntry[] = [];
 	for (const [slug, message] of Object.entries(listing)) {
 		if (!inMarket(slug, locale)) continue;
 		const profession = singular ? professions[slug] : undefined;
 		const forms = [...labelForms(message), ...(profession ? labelForms(profession) : [])];
-		const words = (aliases?.[slug] ?? []).flatMap(spellings).map(foldText);
+		const words = [...(aliases?.listings[slug] ?? []), ...(aliases?.localListings?.[slug] ?? [])]
+			.flatMap(spellings)
+			.map(foldText);
 		entries.push({
 			slug,
 			label: forms[0] ?? slug,
@@ -380,7 +382,10 @@ function buildAliasIndex(country: MarketCountry): Map<string, AliasTarget> {
 		}
 	};
 	for (const aliases of Object.values(SEARCH_ALIASES[country])) {
-		for (const [slug, words] of Object.entries(aliases.listings)) {
+		for (const [slug, words] of [
+			...Object.entries(aliases.listings),
+			...Object.entries(aliases.localListings ?? {}),
+		]) {
 			for (const word of words) add(word, slug);
 		}
 		for (const word of aliases.unlisted ?? []) add(word, UNLISTED);
@@ -681,8 +686,16 @@ function buildKindIndex(language: SearchAliasLanguage): Map<string, CareKind[][]
 	for (const locale of LOCALES) {
 		if (CATALOG_LANGUAGES[locale] !== language) continue;
 		for (const entry of indexFor(locale)) {
-			const kinds = careKindsOfListing(entry.slug, marketOf(locale));
-			for (const key of entry.keys) add(key, kinds);
+			const market = marketOf(locale);
+			const kinds = careKindsOfListing(entry.slug, market);
+			// Suggestions also carry local-only ambiguous aliases. They must not be
+			// exported here through the locale's suggestion index either.
+			const local = new Set(
+				(SEARCH_ALIASES[market][language]?.localListings?.[entry.slug] ?? [])
+					.flatMap(spellings)
+					.map(foldText),
+			);
+			for (const key of entry.keys) if (!local.has(key)) add(key, kinds);
 		}
 	}
 	return index;

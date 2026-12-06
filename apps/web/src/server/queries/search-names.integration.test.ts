@@ -189,6 +189,12 @@ describe.skipIf(!url)("search by name (database)", () => {
 		);
 		await facility("CH", "Hugo Apotheke", "apotheke");
 
+		// Synthetic names model the public audit: the hospital register may abbreviate the
+		// institution, and a pharmacy may have a closer spelling of the hospital's name.
+		await facility("CH", "HUG - Example Unit", "spital");
+		await facility("IE", "Saint Example's Hospital", "hospitals");
+		await facility("IE", "St Example's Late Night Pharmacy", "pharmacy");
+
 		// Norway and Belgium (#352): a kind typed beside a name, as in production's audit.
 		await facility("NO", "Stryn Tannklinikk", "tannklinikker", "Stryn");
 		await facility("NO", "Stryn Omsorgssenter", "sykehjem", "Stryn");
@@ -355,11 +361,26 @@ describe.skipIf(!url)("search by name (database)", () => {
 	it("finds an institution's pages by its proper name", async () => {
 		expect(await names("CHUV", "CH")).toEqual(["Centre hospitalier universitaire vaudois"]);
 		expect((await names("HUG", "CH")).sort()).toEqual([
+			"HUG - Example Unit",
 			"Hugo Apotheke",
 			"Hôpitaux Universitaires de Genève - Site Belle-Idée",
 			"Hôpitaux Universitaires de Genève - Site Cluse-Roseraie",
 		]);
 		expect((await names("HUG", "CH")).at(-1)).toBe("Hugo Apotheke");
+	});
+
+	it("matches the full institutional name to whole-word acronym records", async () => {
+		const results = await names("Hôpitaux universitaires de Genève", "CH");
+		expect(results).toContain("HUG - Example Unit");
+		expect(results).not.toContain("Hugo Apotheke");
+	});
+
+	it("ranks the explicitly requested hospital before a closer pharmacy name", async () => {
+		const query = "St Example's Hospital";
+		expect((await names(query, "IE"))[0]).toBe("Saint Example's Hospital");
+		expect(
+			(await searchPractitioners({ country: "IE", name: query, page: 1 })).results[0]?.lastName,
+		).toBe("Saint Example's Hospital");
 	});
 
 	it("keeps people's names strict", async () => {

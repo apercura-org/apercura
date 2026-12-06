@@ -123,6 +123,7 @@ export const IT_SEARCH_ALIASES = {
 			],
 			hospice: ["hospice", "cure palliative"],
 		},
+		localListings: { poliambulatori: ["ambulatorio", "ambulatori"] },
 		unlisted: [
 			"medico",
 			"medica",

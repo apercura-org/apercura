@@ -48,6 +48,14 @@ describe("nameQueriesOf", () => {
 		expect(nameQueriesOf("CHUV", "FR")).toHaveLength(1);
 	});
 
+	it("also finds an institution whose record carries its acronym, without expanding partial names", () => {
+		const query = nameQueriesOf("Hôpitaux universitaires de Genève", "CH");
+		expect(query).toHaveLength(2);
+		expect(query[1]).toMatchObject({ full: "HUG", wholeWords: true });
+		expect(nameQueriesOf("Hôpitaux universitaires", "CH")).toHaveLength(1);
+		expect(nameQueriesOf("Hôpitaux universitaires de Genève", "FR")).toHaveLength(1);
+	});
+
 	it("adds the name of the institution a kind's word also names (#288)", () => {
 		expect(nameQueriesOf("Regionaalhaigla", "EE").map((query) => query.full)).toEqual([
 			"Regionaalhaigla",

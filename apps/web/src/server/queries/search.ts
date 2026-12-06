@@ -40,8 +40,8 @@ import { getSql } from "../db";
  *
  * They rank by how fully they answer the text (`order`): the exact name first, then the names
  * every word typed starts (its kind words included), then those the required words start,
- * then the rest. Within a rank the caller's kind rank comes next where it has one (pharmacies
- * after the other establishments), then `rest`: word similarity, similarity to the whole text
+ * then the rest. An explicitly named care kind leads that rank; otherwise pharmacies come after other
+ * establishments within the name rank. Then `rest`: word similarity, similarity to the whole text
  * (the name nearest in length first), the name.
  */
 
@@ -143,7 +143,9 @@ function nameMatch(
 				? establishment
 				: sql`CASE WHEN ${options.facility} THEN ${establishment} ELSE ${person} END`;
 		return {
-			where: sql`(${gate} AND ${rule})`,
+			where: query.wholeWords
+				? sql`(${gate} AND position(' ' || ${full} || ' ' IN ' ' || ${column} || ' ') > 0)`
+				: sql`(${gate} AND ${rule})`,
 			tier: sql`CASE WHEN ${joined(
 				sql,
 				exact.map((name) => sql`${name} = ${full}`),
@@ -179,7 +181,7 @@ const PHARMACY_LISTINGS: string[] = [...Object.values(CARE_KINDS.pharmacy), "par
 
 /**
  * A row's rank by the kind of care a name search names beside the name (`listingsNamedWithin`:
- * "Stryn apotek", "UZ Gent", "Oslo legevakt"), within a name rank: first the places of that
+ * "Stryn apotek", "UZ Gent", "Oslo legevakt"), ahead of the name rank: first the places of that
  * kind in a town the text names ("Vitusapotek Stryn", in Stryn), then the others of that kind
  * ("Universitaire Ziekenhuizen … Leuven, Campus Pellenberg", in Lubbeek), then the rest (the
  * dental clinics, care homes and GP offices of the town's name). Constant when the text names
@@ -268,7 +270,7 @@ export async function suggestPractitioners(
 		FROM directory.search_docs sd
 		WHERE sd.indexable AND ${documentInMarket(sql, country)} AND ${name.where}
 			${listing ? sql`AND sd.listing_slug = ${listing}` : sql``}
-		ORDER BY ${name.order}, ${documentKindNamedRank(sql, query, country)}, ${documentKindRank(sql)},
+		ORDER BY ${documentKindNamedRank(sql, query, country)}, ${name.order}, ${documentKindRank(sql)},
 			${name.rest}, sd.practitioner_id
 		LIMIT ${limit}
 	`;
@@ -1222,7 +1224,7 @@ export async function searchPractitioners(input: {
 		point
 			? sql`sd.location <-> ${point}, sd.practitioner_id`
 			: byName && name
-				? sql`${byName.order}, ${documentKindNamedRank(sql, name, country)}, ${documentKindRank(sql)},
+				? sql`${documentKindNamedRank(sql, name, country)}, ${byName.order}, ${documentKindRank(sql)},
 					${byName.rest}, sd.practitioner_id`
 				: sql`sd.name_norm, sd.practitioner_id`;
 	const offset = (input.page - 1) * SEARCH_PAGE_SIZE;
