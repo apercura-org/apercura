@@ -1,14 +1,37 @@
 import { z } from "zod";
 import { isIndexableLocale, LOCALE_PREFIXES, LOCALES, type Locale, marketOf } from "~/i18n/locales";
-import frGuide from "../../../content/editorial/fr-accessibilite-cabinet.json";
-import frNews from "../../../content/editorial/fr-handifaction-2026-12.json";
-import gbNews from "../../../content/editorial/gb-nhs-app-bookings-2026-12.json";
-import gbGuide from "../../../content/editorial/gb-register-with-gp.json";
+import { registeredArticles } from "./registered";
 
 // An exact official host must be reviewed before adding an article from a new publisher.
-const OFFICIAL_HOSTS: Readonly<Partial<Record<Locale, readonly string[]>>> = {
-	fr: ["www.assurance-maladie.ameli.fr", "acceslibre.beta.gouv.fr"],
+export const OFFICIAL_HOSTS: Readonly<Partial<Record<Locale, readonly string[]>>> = {
+	fr: ["www.assurance-maladie.ameli.fr", "www.ameli.fr", "acceslibre.beta.gouv.fr"],
 	"en-GB": ["www.nhs.uk", "digital.nhs.uk", "www.england.nhs.uk"],
+	"en-MT": ["primaryhealthcare.gov.mt"],
+	"is-IS": ["island.is"],
+	"de-DE": ["www.bundesgesundheitsministerium.de"],
+	"de-AT": ["www.data.gv.at", "www.ris.bka.gv.at"],
+	"cs-CZ": ["www.nzip.cz"],
+	"es-ES": ["www.sanidad.gob.es", "www.boe.es"],
+	"it-IT": ["www.dati.salute.gov.it", "www.dati.gov.it"],
+	"de-CH": ["opendata.swiss", "www.fedlex.admin.ch"],
+	"fr-CH": ["opendata.swiss", "www.fedlex.admin.ch"],
+	"it-CH": ["opendata.swiss", "www.fedlex.admin.ch"],
+	"et-EE": ["andmed.eesti.ee", "www.riigiteataja.ee"],
+	"pl-PL": ["dane.gov.pl", "isap.sejm.gov.pl"],
+	"nb-NO": ["data.norge.no", "lovdata.no"],
+	"en-IE": ["www.hiqa.ie", "www.psi.ie"],
+	"fi-FI": ["avoindata.suomi.fi", "www.finlex.fi"],
+	"lt-LT": ["data.gov.lt", "vdai.lrv.lt"],
+	"sl-SI": ["api.zzzs.si", "podatki.gov.si"],
+	"el-CY": ["www.data.gov.cy"],
+	"lv-LV": ["data.gov.lv", "likumi.lv"],
+	"sv-SE": ["www.lakemedelsverket.se", "www.riksdagen.se"],
+	"hr-HR": ["hzzo.hr", "data.gov.hr"],
+	"nl-NL": ["www.igj.nl", "www.vzinfo.nl"],
+	"nl-BE": ["www.inami.fgov.be", "www.vlaanderen.be"],
+	"fr-BE": ["www.inami.fgov.be"],
+	"da-DK": ["laegemiddelstyrelsen.dk"],
+	"sk-SK": ["opendata.bbsk.sk"],
 };
 const date = z
 	.string()
@@ -74,7 +97,7 @@ export const editorialSchema = z
 export type EditorialArticle = z.infer<typeof editorialSchema>;
 
 // Explicit imports bundle reviewed content at build time, never scheduled drafts.
-export const EDITORIAL_ARTICLES: readonly EditorialArticle[] = [frNews, frGuide, gbNews, gbGuide]
+export const EDITORIAL_ARTICLES: readonly EditorialArticle[] = registeredArticles
 	.map((item) => editorialSchema.parse(item))
 	.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.slug.localeCompare(b.slug));
 

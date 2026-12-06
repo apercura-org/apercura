@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { LOCALE_PREFIXES } from "../src/i18n/locales";
+import { registeredArticles } from "../src/lib/editorial/registered";
 import { axeViolations } from "./axe";
 
 /*
@@ -166,7 +168,6 @@ test("country editorial news and guide are accessible, canonical and listed in t
 	expect(xml).toContain(news);
 	expect(xml).toContain(guide);
 	expect(xml).not.toContain("handifaction");
-	expect((await request.get("/at/guides")).status()).toBe(404);
 	expect((await request.get("/fr/guides/register-with-gp-surgery-england")).status()).toBe(404);
 });
 
@@ -186,4 +187,39 @@ test("French news preserves French language and alternate interfaces are noindex
 	expect(xml).toContain(`/fr${slug}`);
 	expect(xml.match(/<loc>[^<]+\/fr\/guides<\/loc>/g)).toHaveLength(1);
 	expect(xml).not.toContain(`/fr-en${slug}`);
+});
+
+test.describe("every registered editorial article publishes the matching metadata", () => {
+	for (const article of registeredArticles) {
+		const prefix = LOCALE_PREFIXES[article.locale as keyof typeof LOCALE_PREFIXES];
+		const path = `${prefix}/guides/${article.slug}`;
+		test(path, async ({ request }) => {
+			const response = await request.get(path);
+			expect(response.status()).toBe(200);
+			const html = await response.text();
+			const scripts = [
+				...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs),
+			];
+			expect(scripts).toHaveLength(1);
+			const graph = JSON.parse(scripts[0]?.[1] ?? "{}")["@graph"] as Node[];
+			const node = graph.find(
+				(item) => item["@type"] === (article.kind === "news" ? "NewsArticle" : "Article"),
+			);
+			expect(node).toMatchObject({
+				headline: article.title,
+				description: article.description,
+				datePublished: article.publishedAt,
+				dateModified: article.updatedAt,
+				citation: article.sources.map((source) => expect.objectContaining({ url: source.url })),
+				author: expect.objectContaining({ "@type": "Organization" }),
+				publisher: expect.objectContaining({ "@id": expect.stringMatching(/#organization$/) }),
+			});
+			expect(node?.url).toEqual(expect.stringMatching(path + "$"));
+			const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*>/)?.[1];
+			expect(canonical).toEqual(node?.url);
+			expect(html).toMatch(/<meta[^>]*name="robots"[^>]*content="index/);
+			const xml = await (await request.get(`/sitemaps/${prefix.slice(1)}/pages-0.xml`)).text();
+			expect(xml).toContain(`<loc>${canonical}</loc><lastmod>${article.updatedAt}</lastmod>`);
+		});
+	}
 });

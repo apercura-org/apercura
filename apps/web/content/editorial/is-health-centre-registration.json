@@ -1,0 +1,52 @@
+{
+  "locale": "is-IS",
+  "kind": "guide",
+  "slug": "skraning-a-heilsugaeslustod",
+  "title": "Hvernig breyti ég skráningu á heilsugæslustöð?",
+  "description": "Leiðbeiningar um hvernig má skoða skráningu á heilsugæslustöð, velja aðra stöð og finna opinberar upplýsingar um þjónustuna.",
+  "publishedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sources": [
+    {
+      "title": "Skráning og breyting á heilsugæslu",
+      "publisher": "Ísland.is",
+      "url": "https://island.is/skraning-og-breyting-a-heilsugaeslu",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "title": "Upplýsingamiðstöð",
+      "publisher": "Heilsugæsla höfuðborgarsvæðisins",
+      "url": "https://island.is/s/hh/upplysingamidstod",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Hvar sé ég skráninguna mína?",
+      "paragraphs": [
+        "Á Ísland.is eru leiðbeiningar um skráningu á heilsugæslu. Ef þú vilt kanna hvar þú ert skráð eða skráður geturðu farið inn á Mínar síður hjá Sjúkratryggingum og valið heilsugæslu undir heilsuupplýsingum."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Hvernig breyti ég um stöð?",
+      "paragraphs": [
+        "Í sama kerfi er hægt að velja aðra heilsugæslustöð og staðfesta breytinguna. Samkvæmt opinberu leiðbeiningunum tekur breytingin gildi næsta virka dag og eldri skráning fellur úr gildi."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Athugaðu þjónustu áður en þú ferð",
+      "paragraphs": [
+        "Upplýsingamiðstöð heilsugæslunnar bendir á þjónustuvefsjá Heilsuveru þar sem upplýsingar um stöðvar og opnunartíma eru birtar. Athugaðu þjónustu viðkomandi stöðvar og hafðu samband við hana ef þú þarft að fá tíma."
+      ],
+      "evidence": [
+        1
+      ]
+    }
+  ]
+}
