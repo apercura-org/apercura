@@ -322,7 +322,11 @@ describe("the HSE's layers", () => {
 	it("checks the layer's licence", () => {
 		expect(checkHseItem(hseItem("Hospitals"))).toEqual({ modified: "2025-12-18T09:53:51.000Z" });
 		expect(() => checkHseItem(hseItem("Hospitals", false))).toThrow(/licence changed/);
-		expect(() => checkHseItem("<html>")).toThrow(/licence changed/);
+		expect(() => checkHseItem("<html>")).toThrow(/not JSON/);
+		expect(() => checkHseItem("null")).toThrow(/not an object/);
+		expect(() =>
+			checkHseItem(JSON.stringify({ error: { code: 403, message: "Forbidden" } })),
+		).toThrow(/item unavailable \(code 403\)/);
 	});
 
 	it("reads the hospitals and health centres, the geometry being the point", () => {

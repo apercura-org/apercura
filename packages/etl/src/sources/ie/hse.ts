@@ -62,9 +62,16 @@ export function checkHseItem(raw: string): { modified: string | null } {
 	try {
 		item = JSON.parse(raw) as typeof item;
 	} catch {
-		throw new LicenceChangedError("the layer's item is not JSON");
+		throw new Error("ArcGIS item is not JSON");
 	}
+	if (!item || typeof item !== "object") throw new Error("ArcGIS item is not an object");
 	const licence = typeof item.licenseInfo === "string" ? item.licenseInfo : "";
+	// ArcGIS returns HTTP 200 even for an unavailable/private item, with an error object.
+	// This is a fetch failure, not evidence that the publisher changed its licence.
+	if (item.error) {
+		const code = (item.error as { code?: unknown })?.code;
+		throw new Error(`ArcGIS item unavailable${typeof code === "number" ? ` (code ${code})` : ""}`);
+	}
 	if (!CC_BY_4.test(licence)) {
 		throw new LicenceChangedError("the layer's item no longer names CC BY 4.0");
 	}

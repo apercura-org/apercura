@@ -67,6 +67,7 @@ import {
 	IT_SOURCES,
 	type ItSourceId,
 	isItMinistrySource,
+	LOMBARDIA_RICOVERI_FALLBACK,
 	type ParseResult,
 } from "./sources/it/types";
 import { SuppressedLines, type SuppressedLinesSummary } from "./suppressions";
@@ -108,6 +109,29 @@ export async function runIt(options: ItOptions, log: Logger = console.log): Prom
 	} finally {
 		memory.stop();
 		await sql.end();
+	}
+}
+
+/** Both Lombardy URLs are distributions of the same CC0 dataset. An explicit override is
+ * respected; otherwise try the publisher’s alternate host when the standard export cannot be fetched. */
+export async function downloadItList(
+	source: ItSourceId,
+	options: ItOptions,
+	path: string,
+	log: Logger,
+	download = downloadFile,
+): Promise<SourceFile> {
+	const override = options.urls[source];
+	const url =
+		override ??
+		IT_SOURCES[source].url ??
+		(isItMinistrySource(source) ? await resolveItSourceUrl(source, options.portalUrl) : "");
+	try {
+		return await download({ key: source, url, path, text: false });
+	} catch (error) {
+		if (source !== "lombardia-ricoveri" || override) throw error;
+		log("lombardia-ricoveri: standard CSV unavailable, trying the publisher's alternate host");
+		return download({ key: source, url: LOMBARDIA_RICOVERI_FALLBACK, path, text: false });
 	}
 }
 
@@ -189,17 +213,12 @@ async function runLocked(
 								join(options.sourceDir, IT_SOURCES[source].file),
 								false,
 							)
-						: await downloadFile({
-								key: source,
-								url:
-									options.urls[source] ??
-									IT_SOURCES[source].url ??
-									(isItMinistrySource(source)
-										? await resolveItSourceUrl(source, options.portalUrl)
-										: ""),
-								path: join(workDir ?? tmpdir(), IT_SOURCES[source].file),
-								text: false,
-							});
+						: await downloadItList(
+								source,
+								options,
+								join(workDir ?? tmpdir(), IT_SOURCES[source].file),
+								log,
+							);
 					if (file.bytes < FILE_BYTES.min || file.bytes > FILE_BYTES.max) {
 						throw new Error(`${file.bytes} bytes, outside ${FILE_BYTES.min}–${FILE_BYTES.max}`);
 					}

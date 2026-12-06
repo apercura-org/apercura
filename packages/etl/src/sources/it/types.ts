@@ -44,6 +44,10 @@ export const IT_REGIONAL_SOURCE_IDS = [
 ] as const;
 
 /** Every list read, as named in `stats.sources` and the guards. */
+/** The same Lombardy dataset through its public Socrata query API, if the CSV export fails. */
+export const LOMBARDIA_QUERY_LIMIT = 10_000;
+export const LOMBARDIA_RICOVERI_FALLBACK = `https://www.dati.lombardia.it/resource/bxt2-8ckt.csv?$limit=${LOMBARDIA_QUERY_LIMIT}`;
+
 export const IT_SOURCE_IDS = [...IT_MINISTRY_SOURCE_IDS, ...IT_REGIONAL_SOURCE_IDS] as const;
 
 export type ItSourceId = (typeof IT_SOURCE_IDS)[number];
