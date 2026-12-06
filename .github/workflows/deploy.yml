@@ -3,7 +3,8 @@ name: Deploy
 # Deploys main to production through the Coolify API once CI has passed on a push to main
 # (docs/deploy-vps.md, "Under Coolify"). Coolify builds and restarts the stack itself; the runner
 # only asks for a deployment, follows it, then checks the public health endpoint. No code,
-# image or environment file leaves GitHub or the server.
+# image or environment file leaves GitHub or the server by default. Opt in to publishing a
+# tested image to GHCR before deployment with PUBLISH_GHCR_IMAGE=true (see the deploy guide).
 #
 # Coolify deploys the head of the application's branch: it cannot be given a commit. So the job
 # only deploys when the head of main is the commit CI tested, and checks after the deploy which
@@ -37,12 +38,16 @@ jobs:
   deploy:
     name: Deploy main with Coolify
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
-    # The image is built on the server: about 20 minutes, plus the start and the health check.
-    timeout-minutes: 40
+    # Allow for an optional runner-side build and push, then the existing Coolify deployment.
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: read
+      packages: write
     environment: production
     env:
       COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
@@ -94,9 +99,92 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Check out the tested commit for the optional image build
+        if: steps.sha.outputs.skip == 'false' && vars.PUBLISH_GHCR_IMAGE == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.sha.outputs.sha }}
+          persist-credentials: false
+
+      - name: Publish the tested image to GHCR
+        id: image
+        if: steps.sha.outputs.skip == 'false' && vars.PUBLISH_GHCR_IMAGE == 'true'
+        timeout-minutes: 30
+        env:
+          SHA: ${{ steps.sha.outputs.sha }}
+          APP_URL: ${{ vars.PRODUCTION_URL }}
+          PUBLIC_HDS_HOST: ${{ vars.PUBLIC_HDS_HOST }}
+          NEXT_PUBLIC_MAP_STYLE_URL: ${{ vars.NEXT_PUBLIC_MAP_STYLE_URL }}
+          LEGAL_PUBLISHER_NAME: ${{ vars.LEGAL_PUBLISHER_NAME }}
+          LEGAL_PUBLISHER_LEGAL_FORM: ${{ vars.LEGAL_PUBLISHER_LEGAL_FORM }}
+          LEGAL_PUBLISHER_ADDRESS: ${{ vars.LEGAL_PUBLISHER_ADDRESS }}
+          LEGAL_PUBLISHER_PHONE: ${{ vars.LEGAL_PUBLISHER_PHONE }}
+          LEGAL_PUBLISHER_REGISTRATION: ${{ vars.LEGAL_PUBLISHER_REGISTRATION }}
+          LEGAL_PUBLICATION_DIRECTOR: ${{ vars.LEGAL_PUBLICATION_DIRECTOR }}
+          LEGAL_PUBLISHER_VAT_ID: ${{ vars.LEGAL_PUBLISHER_VAT_ID }}
+          LEGAL_CONTACT_EMAIL: ${{ vars.LEGAL_CONTACT_EMAIL }}
+          LEGAL_DPO_CONTACT: ${{ vars.LEGAL_DPO_CONTACT }}
+          LEGAL_HOST_NAME: ${{ vars.LEGAL_HOST_NAME }}
+          LEGAL_HOST_ADDRESS: ${{ vars.LEGAL_HOST_ADDRESS }}
+          LEGAL_HOST_PHONE: ${{ vars.LEGAL_HOST_PHONE }}
+          LEGAL_SMTP_PROVIDER: ${{ vars.LEGAL_SMTP_PROVIDER }}
+          LEGAL_EFFECTIVE_DATE: ${{ vars.LEGAL_EFFECTIVE_DATE }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+          HSTS_PRELOAD: ${{ vars.HSTS_PRELOAD }}
+          UMAMI_URL: ${{ vars.UMAMI_URL }}
+          UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
+        run: |
+          set -euo pipefail
+          # Only public build-time facts enter the build; runtime secrets stay in Coolify.
+          test -n "$APP_URL" || { echo "::error::PRODUCTION_URL is not set"; exit 1; }
+          test "$(git rev-parse HEAD)" = "$SHA"
+          image="ghcr.io/${GH_REPO,,}"
+          build_args=(--build-arg "SOURCE_COMMIT=$SHA" --build-arg APP_URL)
+          build_args+=(--build-arg PUBLIC_HDS_HOST)
+          build_args+=(--build-arg NEXT_PUBLIC_MAP_STYLE_URL)
+          build_args+=(--build-arg LEGAL_PUBLISHER_NAME)
+          build_args+=(--build-arg LEGAL_PUBLISHER_LEGAL_FORM)
+          build_args+=(--build-arg LEGAL_PUBLISHER_ADDRESS)
+          build_args+=(--build-arg LEGAL_PUBLISHER_PHONE)
+          build_args+=(--build-arg LEGAL_PUBLISHER_REGISTRATION)
+          build_args+=(--build-arg LEGAL_PUBLICATION_DIRECTOR)
+          build_args+=(--build-arg LEGAL_PUBLISHER_VAT_ID)
+          build_args+=(--build-arg LEGAL_CONTACT_EMAIL)
+          build_args+=(--build-arg LEGAL_DPO_CONTACT)
+          build_args+=(--build-arg LEGAL_HOST_NAME)
+          build_args+=(--build-arg LEGAL_HOST_ADDRESS)
+          build_args+=(--build-arg LEGAL_HOST_PHONE)
+          build_args+=(--build-arg LEGAL_SMTP_PROVIDER)
+          build_args+=(--build-arg LEGAL_EFFECTIVE_DATE)
+          build_args+=(--build-arg GOOGLE_SITE_VERIFICATION)
+          build_args+=(--build-arg BING_SITE_VERIFICATION)
+          build_args+=(--build-arg HSTS_PRELOAD)
+          build_args+=(--build-arg UMAMI_URL)
+          build_args+=(--build-arg UMAMI_WEBSITE_ID)
+          docker build --platform linux/amd64 -f docker/Dockerfile \
+            --label "org.opencontainers.image.revision=$SHA" \
+            --label "org.opencontainers.image.source=https://github.com/$GH_REPO" \
+            "${build_args[@]}" -t "$image:sha-$SHA" .
+          # Never persist the registry token in the checkout/build context.
+          DOCKER_CONFIG="$(mktemp -d "$RUNNER_TEMP/ghcr.XXXXXX")"
+          export DOCKER_CONFIG
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true; rm -rf "$DOCKER_CONFIG"' EXIT
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image:sha-$SHA"
+          echo "Published \`$image:sha-$SHA\`." >> "$GITHUB_STEP_SUMMARY"
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          if [ "$head" != "$SHA" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Skipped production tag and rollout: main has advanced to \`$head\`." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          docker tag "$image:sha-$SHA" "$image:production"
+          docker push "$image:production"
+
       - name: Deploy with Coolify
         id: deploy
-        if: steps.sha.outputs.skip == 'false'
+        if: steps.sha.outputs.skip == 'false' && steps.image.outputs.skip != 'true'
         timeout-minutes: 32
         env:
           SHA: ${{ steps.sha.outputs.sha }}

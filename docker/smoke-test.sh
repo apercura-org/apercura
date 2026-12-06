@@ -137,6 +137,25 @@ minio_password=$(hex)
 	docker run --rm "$image" keys
 } >"$env_file"
 
+# Verify the pull-only deployment has the exact same services and environment as the
+# source-built stack. No registry credentials or network pulls are needed for this check.
+if [ "$variant" = external ]; then
+	step "Check the pull-only stack"
+	compose --profile tools config --format json >"$work/source.json"
+	docker compose -p "$project" -f "$root/docker/compose.registry.yml" --env-file "$env_file" \
+		--profile tools config --format json >"$work/registry.json"
+	jq -e --arg image "$image" '
+		.services as $services |
+		($services | all(.[]; has("build") | not)) and
+		(["app", "scheduler", "migrate", "etl"] | all(.[]; . as $name |
+			$services[$name].image == $image and $services[$name].pull_policy == "always"))
+	' "$work/registry.json" >/dev/null
+	jq -S 'del(.services[].build, .services[].pull_policy, ."x-image".build, ."x-image".pull_policy)' "$work/source.json" >"$work/source-normalized.json"
+	jq -S 'del(.services[].pull_policy, ."x-image".pull_policy)' "$work/registry.json" >"$work/registry-normalized.json"
+	# Do not print the normalized environment, even in a test.
+	cmp -s "$work/source-normalized.json" "$work/registry-normalized.json"
+fi
+
 password_of() { sed -n "s/^$1=//p" "$env_file"; }
 
 # valkey-cli in the valkey container, with its password when it has one.
