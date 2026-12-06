@@ -24,6 +24,13 @@ import { fetchJson } from "../../lib/files";
 import { type PlaceNameRow, type PlaceNamesStats, writePlaceNames } from "../../lib/place-names";
 import { type ExistingPlace, type PlaceRow, type PlacesStats, writePlaces } from "../../lib/places";
 
+import cogPassage from "./cog-passage-2026.json";
+
+/** The pinned public geographic correspondence: only unique non-self successors. */
+export const historicalCommuneTargets: ReadonlyMap<string, string> = new Map(
+	Object.entries(cogPassage.targets),
+);
+
 type GeoPoint = { type: "Point"; coordinates: [number, number] };
 
 export type GeoCommune = {

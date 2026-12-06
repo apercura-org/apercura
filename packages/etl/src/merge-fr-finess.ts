@@ -56,6 +56,8 @@ export type EstablishmentMerge = {
 	byKind: Record<string, number>;
 	/** Placed in no commune (their code and postcode match none): left out. */
 	unplaced: number;
+	/** Sites placed using INSEE historical commune codes. */
+	historicalCommunes: number;
 	/** Out of `--department`. */
 	outOfScope: number;
 	/** Objected to (`directory.suppressions`, scheme `FR-FINESS`): left out. */
@@ -78,6 +80,7 @@ const EMPTY: EstablishmentMerge = {
 	kept: 0,
 	byKind: {},
 	unplaced: 0,
+	historicalCommunes: 0,
 	outOfScope: 0,
 	suppressed: 0,
 	pages: { inserted: 0, updated: 0 },
@@ -99,6 +102,7 @@ export async function mergeFinessEstablishments(
 	tx: TransactionSql,
 	ctx: MergeContext,
 	formerCommunes: ReadonlyMap<string, string> = new Map(),
+	historicalCommunes: ReadonlyMap<string, string> = new Map(),
 ): Promise<EstablishmentMerge> {
 	const [{ staged } = { staged: 0 }] = await tx<{ staged: number }[]>`
 		SELECT count(*)::integer AS staged FROM directory.stg_finess
@@ -128,7 +132,7 @@ export async function mergeFinessEstablishments(
 	await tx`ALTER TABLE run_establishments ADD PRIMARY KEY (finess_et)`;
 	await tx`ANALYZE run_establishments`;
 
-	await placeEstablishments(tx, formerCommunes);
+	const historicalResolved = await placeEstablishments(tx, formerCommunes, historicalCommunes);
 	const suppressed = await tx`
 		UPDATE run_establishments e SET suppressed = true
 		FROM directory.suppressions s
@@ -334,6 +338,7 @@ export async function mergeFinessEstablishments(
 		kept: counts?.kept ?? 0,
 		byKind: Object.fromEntries(byKind.map((row) => [row.profession_code, row.count])),
 		unplaced: counts?.unplaced ?? 0,
+		historicalCommunes: historicalResolved,
 		outOfScope: counts?.out_of_scope ?? 0,
 		suppressed: suppressed.count,
 		pages: split(pages),
@@ -357,7 +362,8 @@ export async function mergeFinessEstablishments(
 async function placeEstablishments(
 	tx: TransactionSql,
 	formerCommunes: ReadonlyMap<string, string>,
-): Promise<void> {
+	historicalCommunes: ReadonlyMap<string, string>,
+): Promise<number> {
 	await tx`
 		UPDATE run_establishments e SET place_id = p.id
 		FROM directory.places p
@@ -374,6 +380,20 @@ async function placeEstablishments(
 			WHERE e.place_id IS NULL AND e.commune_code = f.code
 		`;
 	}
+	let historicalResolved = 0;
+	if (historicalCommunes.size > 0) {
+		const pairs = [...historicalCommunes].map(([code, target]) => ({ code, target }));
+		const updated = await tx`
+			UPDATE run_establishments e SET place_id = p.id
+			FROM jsonb_to_recordset(${JSON.stringify(pairs)}::text::jsonb) AS f (code text, target text)
+			JOIN directory.places p ON p.country = 'FR' AND p.kind = 'commune' AND p.code = f.target
+				AND p.removed_at IS NULL
+			WHERE e.place_id IS NULL AND e.commune_code = f.code
+				AND (e.postcode IS NULL OR p.postcodes @> ARRAY[e.postcode])
+		`;
+		historicalResolved = updated.count;
+	}
+
 	await tx`
 		UPDATE run_establishments e SET place_id = x.child_id
 		FROM (
@@ -408,6 +428,7 @@ async function placeEstablishments(
 		) x
 		WHERE x.finess_et = e.finess_et AND x.place_id IS NOT NULL
 	`;
+	return historicalResolved;
 }
 
 export type AmeliCdsMatch = {

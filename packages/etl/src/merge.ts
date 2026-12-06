@@ -186,7 +186,13 @@ export async function syncTaxonomy(tx: TransactionSql): Promise<void> {
 export async function stageSites(
 	tx: TransactionSql,
 	formerCommunes: ReadonlyMap<string, string> = new Map(),
-): Promise<{ structures: number; resolved: number; formerCommunes: number }> {
+	historicalCommunes: ReadonlyMap<string, string> = new Map(),
+): Promise<{
+	structures: number;
+	resolved: number;
+	formerCommunes: number;
+	historicalCommunes: number;
+}> {
 	await tx`
 		CREATE TEMP TABLE run_rpps ON COMMIT DROP AS
 		SELECT DISTINCT rpps FROM directory.stg_ans_activities
@@ -229,6 +235,22 @@ export async function stageSites(
 		`;
 		formerResolved = updated.count;
 	}
+	// 1c. The INSEE table also covers historical codes that are no longer delegated
+	// or associated communes. Direct codes and current geo.api relationships won
+	// above; require the published postcode to agree with the unique target.
+	let historicalResolved = 0;
+	if (historicalCommunes.size > 0) {
+		const pairs = [...historicalCommunes].map(([code, target]) => ({ code, target }));
+		const updated = await tx`
+			UPDATE run_sites rs SET place_id = p.id
+			FROM jsonb_to_recordset(${JSON.stringify(pairs)}::text::jsonb) AS f (code text, target text)
+			JOIN directory.places p ON p.country = 'FR' AND p.kind = 'commune' AND p.code = f.target
+				AND p.removed_at IS NULL
+			WHERE rs.place_id IS NULL AND rs.commune_code = f.code
+				AND (rs.postcode IS NULL OR p.postcodes @> ARRAY[rs.postcode])
+		`;
+		historicalResolved = updated.count;
+	}
 	// 2. A whole PLM city (75056, 69123, 13055): its arrondissement by postcode.
 	await tx`
 		UPDATE run_sites rs SET place_id = x.child_id
@@ -269,7 +291,11 @@ export async function stageSites(
 	const [counts] = await tx<{ structures: number; resolved: number }[]>`
 		SELECT count(*)::integer AS structures, count(place_id)::integer AS resolved FROM run_sites
 	`;
-	return { ...(counts ?? { structures: 0, resolved: 0 }), formerCommunes: formerResolved };
+	return {
+		...(counts ?? { structures: 0, resolved: 0 }),
+		formerCommunes: formerResolved,
+		historicalCommunes: historicalResolved,
+	};
 }
 
 /**

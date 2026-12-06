@@ -1093,6 +1093,11 @@
 					"producer": "INSEE und IGN, über die API Géo",
 					"use": "Orte, Postleitzahlen, Départements"
 				},
+				"cogPassage": {
+					"name": "Gemeinde-Zuordnungstabelle (2003–2026)",
+					"producer": "Quelle: Insee, Code officiel géographique",
+					"use": "Historische Gemeindecodes ihrer eindeutigen heutigen Gemeinde zuordnen"
+				},
 				"geocoder": {
 					"name": "Geokodierungsdienst der Géoplateforme",
 					"producer": "IGN",

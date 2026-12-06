@@ -1093,6 +1093,11 @@
 					"producer": "INSEE e IGN, a través de la API Géo",
 					"use": "Ciudades, códigos postales, departamentos"
 				},
+				"cogPassage": {
+					"name": "Tabla de correspondencia de municipios (2003–2026)",
+					"producer": "Fuente: Insee, Code officiel géographique",
+					"use": "Códigos históricos de municipios y su correspondencia actual inequívoca"
+				},
 				"geocoder": {
 					"name": "Servicio de geocodificación de la Géoplateforme",
 					"producer": "IGN",

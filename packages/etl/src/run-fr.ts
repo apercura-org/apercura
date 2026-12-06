@@ -90,6 +90,7 @@ import {
 	fetchFormerCommunes,
 	fetchPlaceSources,
 	formerCommuneTargets,
+	historicalCommuneTargets,
 	importPlaces,
 	readFormerCommunes,
 	readPlaceSources,
@@ -448,7 +449,9 @@ async function runLocked(
 		const merged = await sql.begin(async (tx) => {
 			await syncTaxonomy(tx);
 			const merge: Record<string, unknown> = {};
-			merge.structures = await timer.run("resolve places", () => stageSites(tx, formerCommunes));
+			merge.structures = await timer.run("resolve places", () =>
+				stageSites(tx, formerCommunes, historicalCommuneTargets),
+			);
 			merge.siteNameAccents = await restoreSiteNameAccents(tx);
 			merge.ownNameAccents = await timer.run("own name accents", () =>
 				restoreOwnNameAccentsInSites(tx),
@@ -464,7 +467,7 @@ async function runLocked(
 			const finess = await timer.run("FINESS+ enrichment", () => enrichFromFiness(tx));
 			merge.finess = { ...finess, ids: undefined };
 			const establishments = await timer.run("FINESS+ establishments", () =>
-				mergeFinessEstablishments(tx, ctx, formerCommunes),
+				mergeFinessEstablishments(tx, ctx, formerCommunes, historicalCommuneTargets),
 			);
 			merge.establishments = { ...establishments, ids: undefined };
 			// Practitioners the registry places nowhere, at Ameli's practice address when the match
@@ -702,19 +705,24 @@ async function stagingStats(sql: Sql): Promise<StagingStats> {
 	const [counts] = await sql<
 		{ rows: number; with_structure: number; with_commune: number; invalid: number }[]
 	>`
+		-- One set of valid codes and postcodes, instead of a correlated scan of
+		-- all communes for every registry row without a current commune code.
+		WITH codes AS MATERIALIZED (
+			SELECT DISTINCT p.code FROM directory.places p
+			WHERE p.country = 'FR' AND p.kind IN ('commune', 'arrondissement')
+		), postcodes AS MATERIALIZED (
+			SELECT DISTINCT unnest(p.postcodes) AS postcode FROM directory.places p
+			WHERE p.country = 'FR' AND p.kind IN ('commune', 'arrondissement')
+		)
 		SELECT
 			count(*)::integer AS rows,
 			count(*) FILTER (WHERE a.structure_id IS NOT NULL)::integer AS with_structure,
-			count(*) FILTER (WHERE a.structure_id IS NOT NULL AND (
-				EXISTS (SELECT 1 FROM directory.places p
-					WHERE p.country = 'FR' AND p.kind IN ('commune', 'arrondissement')
-						AND p.code = a.commune_code)
-				OR EXISTS (SELECT 1 FROM directory.places p
-					WHERE p.country = 'FR' AND p.kind IN ('commune', 'arrondissement')
-						AND p.postcodes @> ARRAY[a.postcode])
-			))::integer AS with_commune,
+			count(*) FILTER (WHERE a.structure_id IS NOT NULL AND
+				(c.code IS NOT NULL OR pc.postcode IS NOT NULL))::integer AS with_commune,
 			count(*) FILTER (WHERE NOT directory.luhn_valid(a.rpps))::integer AS invalid
 		FROM directory.stg_ans_activities a
+		LEFT JOIN codes c ON c.code = a.commune_code
+		LEFT JOIN postcodes pc ON pc.postcode = a.postcode
 	`;
 	const professions = await sql<{ profession_code: string; rpps: number }[]>`
 		SELECT profession_code, count(DISTINCT rpps)::integer AS rpps

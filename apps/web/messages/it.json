@@ -1093,6 +1093,11 @@
 					"producer": "INSEE e IGN, tramite l’API Géo",
 					"use": "Città, codici postali, dipartimenti"
 				},
+				"cogPassage": {
+					"name": "Tabella di corrispondenza dei comuni (2003–2026)",
+					"producer": "Fonte: Insee, Code officiel géographique",
+					"use": "Corrispondenza univoca dei codici storici dei comuni con quelli attuali"
+				},
 				"geocoder": {
 					"name": "Servizio di geocodifica Géoplateforme",
 					"producer": "IGN",

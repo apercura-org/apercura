@@ -1093,6 +1093,11 @@
 					"producer": "Insee et IGN, via l’API Géo",
 					"use": "Communes, codes postaux, départements"
 				},
+				"cogPassage": {
+					"name": "Table de passage des communes (2003–2026)",
+					"producer": "Source : Insee, Code officiel géographique",
+					"use": "Correspondance des anciens codes de communes vers leur commune actuelle unique"
+				},
 				"geocoder": {
 					"name": "Service de géocodage de la Géoplateforme",
 					"producer": "IGN",

@@ -16,6 +16,12 @@ cannot guess: where the practitioner data comes from and under which licence, ho
 identified, which rules apply to hosting health data, which legal notices a site
 must carry, how phone numbers and addresses are written.
 
+France's geographic placement also uses the [INSEE 2003–2026 commune correspondence
+table](https://www.insee.fr/fr/information/7671867), published 19 March 2026 under
+the [Open Licence 2.0](https://www.insee.fr/fr/information/2008466?page=copyright.htm)
+(Source: Insee, Code officiel géographique). Only unique historical successors
+agreeing with the address's postcode when present are used (#405).
+
 Two things must not be confused:
 
 - an **interface locale** is a language of the interface (`fr`, `en`, `de`,

@@ -1,3 +1,4 @@
+import { FR_COG_PASSAGE_DATE, FR_COG_PASSAGE_URL } from "@apercura/core/country";
 import { LEGAL_REVIEW_PLACEHOLDERS, transfersSection } from "~/lib/legal";
 import type { MarketLegal, SourceRow } from "~/lib/legal/pages";
 import { LINKS } from "~/lib/links";
@@ -11,7 +12,7 @@ import { audienceSection, errorLogsSection, noTrackingSection, postcodesRow } fr
  * RGAA 4.1 statement with the Défenseur des droits, and the data page on the Licence Ouverte.
  */
 
-type SourceKey = RegistryFile | "geo" | "geocoder" | "map";
+type SourceKey = RegistryFile | "geo" | "cogPassage" | "geocoder" | "map";
 
 /** The sources of the directory, in the order the import uses them. */
 const SOURCES: { key: SourceKey; href: string; licence: "licenceOuverte" | "odbl" }[] = [
@@ -22,12 +23,13 @@ const SOURCES: { key: SourceKey; href: string; licence: "licenceOuverte" | "odbl
 	{ key: "ameli", href: LINKS.ameli, licence: "licenceOuverte" },
 	{ key: "ameliCds", href: LINKS.ameli, licence: "licenceOuverte" },
 	{ key: "geo", href: LINKS.geoApi, licence: "licenceOuverte" },
+	{ key: "cogPassage", href: FR_COG_PASSAGE_URL, licence: "licenceOuverte" },
 	{ key: "geocoder", href: LINKS.geocoder, licence: "licenceOuverte" },
 	{ key: "map", href: LINKS.openStreetMap, licence: "odbl" },
 ];
 
 const isFileKey = (key: SourceKey): key is RegistryFile =>
-	key !== "geo" && key !== "geocoder" && key !== "map";
+	key !== "geo" && key !== "cogPassage" && key !== "geocoder" && key !== "map";
 
 export const franceLegal: MarketLegal = {
 	status: getRegistryStatus,
@@ -287,7 +289,12 @@ export const franceLegal: MarketLegal = {
 							rows: async (ctx) => {
 								const registry = await getRegistryStatus();
 								const rows = SOURCES.map((source): SourceRow => {
-									const fileDate = isFileKey(source.key) ? registry?.files[source.key] : undefined;
+									const fileDate =
+										source.key === "cogPassage"
+											? FR_COG_PASSAGE_DATE
+											: isFileKey(source.key)
+												? registry?.files[source.key]
+												: undefined;
 									return {
 										key: source.key,
 										name: ctx.t(`sources.items.${source.key}.name`),
