@@ -3119,3 +3119,9 @@ Market study (#82), labelled by country, all checked on 2026-11-25:
 Possibly outdated: the ICO is still revising its guidance after the Data (Use
 and Access) Act; the C5:2026 criteria catalogue is new; the Italian VAT
 consolidated text applies from 2027; some regional Italian datasets are stale.
+
+### Malta: reviewed mapped health centres (#423)
+
+Four OpenStreetMap nodes independently corroborated by Primary HealthCare's November 2026
+service charter, only OSM fields reused under ODbL 1.0. Separate MT-OSM identifiers and primary-care
+classification; see [source review](../data-requests/osm-mt-is.md).

@@ -70,6 +70,15 @@ uv run scripts/test_qualify_osm_facilities.py
 The qualifier prints aggregate statistics only and creates a private local review file. It
 does not contact publishers, change the registry, publish a page or modify the database.
 
+## Reviewed Maltese subset (6 December 2026)
+
+Four mapped nodes were checked against the [official health-centre list](https://primaryhealthcare.gov.mt/en/health-centers/)
+and the [November 2026 service charter](https://primaryhealthcare.gov.mt/wp-content/uploads/2026/11/November-2026-Quality-Service-Charter.pdf).
+The public provider identifies them as primary-care health centres even where OSM calls them
+hospitals. Their identity and street are corroborated. Mosta has a different street in
+OSM and is left out until the address is resolved. Only OSM data is reused (ODbL 1.0);
+no missing postcode or telephone is filled from the provider site.
+
 ## Import acceptance criteria
 
 - Verify the meaning of each proposed kind, deduplicate against the official directory and

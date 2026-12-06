@@ -6,20 +6,27 @@
 import type { MtIdScheme } from "@apercura/core";
 
 /** The source read, as named in `stats.sources` and the guards: the register of pharmacies. */
-export const MT_SOURCE_IDS = ["pharmacies"] as const;
+export const MT_SOURCE_IDS = ["pharmacies", "mapped"] as const;
 
 export type MtSourceId = (typeof MT_SOURCE_IDS)[number];
 
 /** Per source: its scheme and site source. */
 export const MT_SOURCES: Readonly<Record<MtSourceId, { scheme: MtIdScheme; siteSource: string }>> =
-	{ pharmacies: { scheme: "MT-MA", siteSource: "mt-ma" } };
+	{
+		pharmacies: { scheme: "MT-MA", siteSource: "mt-ma" },
+		mapped: { scheme: "MT-OSM", siteSource: "mt-osm" },
+	};
 
 /**
  * File names in `--source-dir` (fixtures, offline runs) and in the work directory: the register
  * (the API's answer) and its record in the European data portal's catalogue, harvested from
  * data.gov.mt, which carries the publisher, the licence and the date of the data.
  */
-export const MT_FILES = { pharmacies: "pharmacies.json", catalogue: "catalogue.json" } as const;
+export const MT_FILES = {
+	pharmacies: "pharmacies.json",
+	catalogue: "catalogue.json",
+	mapped: "reviewed-osm-nodes.json",
+} as const;
 
 export type MtPharmacy = {
 	source: MtSourceId;

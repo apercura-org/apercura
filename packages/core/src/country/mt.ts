@@ -297,6 +297,16 @@ export const malta: CountryAdapter = {
 	timeZoneOf: timeZoneOfRegion,
 	registries: [
 		{
+			id: "mt-osm",
+			name: "OpenStreetMap (reviewed health centres)",
+			publisher: "OpenStreetMap contributors",
+			url: "https://www.openstreetmap.org/copyright",
+			licence: "ODbL 1.0",
+			licenceUrl: "https://opendatacommons.org/licenses/odbl/1-0/",
+			attribution: "© OpenStreetMap contributors, ODbL",
+			provides: ["practitioners", "activities"],
+		},
+		{
 			id: "mt-pharmacies",
 			name: "Licensed Pharmacies in Malta and Gozo",
 			publisher: "Medicines Authority (Malta), published on data.gov.mt",
@@ -332,8 +342,9 @@ export const malta: CountryAdapter = {
 	],
 	practitionerIds: (Object.keys(MT_ID_SCHEMES) as MtIdScheme[]).map((id) => ({
 		id,
-		name: "Pharmacy licence number (DL)",
-		issuer: "Medicines Authority, register of licensed pharmacies",
+		name: id === "MT-OSM" ? "OpenStreetMap object" : "Pharmacy licence number (DL)",
+		issuer:
+			id === "MT-OSM" ? "OpenStreetMap" : "Medicines Authority, register of licensed pharmacies",
 		isValid: (value) => isValidMtSourceId(id, value),
 	})),
 	taxonomy: {

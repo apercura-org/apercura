@@ -20,6 +20,7 @@
 
 /** Community pharmacies licensed by the Medicines Authority. */
 export const MT_PHARMACY = "MT_PHARMACY";
+export const MT_HEALTH_CENTRE = "MT_HEALTH_CENTRE";
 
 /** The register's types of pharmacy that serve the public, as it writes them. */
 export const MT_COMMUNITY_TYPES: readonly string[] = [
@@ -30,9 +31,10 @@ export const MT_COMMUNITY_TYPES: readonly string[] = [
 /** Profession codes of the Maltese list (kinds of facility) and their URL slugs. */
 export const MT_PROFESSIONS: Readonly<Record<string, { slug: string; enabled: boolean }>> = {
 	[MT_PHARMACY]: { slug: "community-pharmacies", enabled: true },
+	[MT_HEALTH_CENTRE]: { slug: "primary-care-centres", enabled: true },
 };
 
-export const MT_DEFAULT_PROFESSIONS = [MT_PHARMACY] as const;
+export const MT_DEFAULT_PROFESSIONS = [MT_PHARMACY, MT_HEALTH_CENTRE] as const;
 
 /** Listing slug of a Maltese facility: its kind's (`community-pharmacies`). The list names no specialty. */
 export function mtListingSlugFor(

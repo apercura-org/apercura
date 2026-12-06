@@ -2103,6 +2103,7 @@ export const MT_LIMITS = {
 	quarantineRatio: 0.02,
 	floors: {
 		pharmacies: { minLines: 100, minRows: 80, rowsDelta: 0.15, sizeDelta: 0.4 },
+		mapped: { minLines: 4, minRows: 4, rowsDelta: 0, sizeDelta: 0.4 },
 	} as Readonly<
 		Record<string, { minLines: number; minRows: number; rowsDelta: number; sizeDelta: number }>
 	>,

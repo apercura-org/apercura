@@ -12,6 +12,12 @@ import type { SearchAliasTable } from "./types";
 export const MT_SEARCH_ALIASES = {
 	en: {
 		listings: {
+			"primary-care-centres": [
+				"health centre",
+				"health center",
+				"ċentru tas-saħħa",
+				"primary care centre",
+			],
 			"community-pharmacies": [
 				"pharmacy",
 				"pharmacies",
@@ -30,8 +36,6 @@ export const MT_SEARCH_ALIASES = {
 		},
 		unlisted: [
 			"hospital",
-			"health centre",
-			"health center",
 			"polyclinic",
 			"emergency",
 			"A&E",
@@ -50,7 +54,6 @@ export const MT_SEARCH_ALIASES = {
 			"paediatrician",
 			"sptar",
 			"tabib",
-			"ċentru tas-saħħa",
 		],
 	},
 	fr: { listings: { "community-pharmacies": ["pharmacie", "pharmacien"] } },

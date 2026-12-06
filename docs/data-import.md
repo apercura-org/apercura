@@ -6187,11 +6187,20 @@ bun run etl:mt --dry-run                 # everything, then roll back
 bun run etl:mt --approve=<run_id> --source-dir <dir>   # accept a blocked run, on the files it kept
 ```
 
-A Maltese page is a **community pharmacy, never a person**: the register names no
+A Maltese page is a **community pharmacy or reviewed public health centre, never a person**: the register names no
 pharmacist, and no register of doctors, dentists or pharmacists is read
 ([`docs/data-requests/mt.md`](./data-requests/mt.md)). The written
 legitimate-interest assessment is
 [`docs/legal/legitimate-interest-mt.md`](./legal/legitimate-interest-mt.md).
+
+The optional `--mapped-health-centres` flag includes the independently reviewed OSM
+primary-care centres (#423), pinned to four object versions and checked against Primary
+HealthCare's November service charter. The fields are from OSM only under ODbL 1.0;
+missing fields stay missing. Their export is `/exports/mt-openstreetmap.csv`.
+Restricted-role baseline: 241 indexable pharmacies. Dry run: 245 indexable facilities,
+all four reviewed centres placed, no exceptional guard approval. The ordinary re-import
+retained all 245 pages. Ordinary weekly imports preserve the separately identified mapped centres. Offline
+runs with this flag also require `reviewed-osm-nodes.json`.
 
 ### Sources
 

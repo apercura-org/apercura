@@ -144,7 +144,9 @@ export const maltaLegal: MarketLegal = {
 					sourcesTable((ctx) => [
 						...malta.registries.map((source) =>
 							registryRow(ctx, source, {
-								name: ctx.t("sources.licences.ccBy"),
+								name: ctx.t(
+									source.id === "mt-osm" ? "sources.licences.odbl" : "sources.licences.ccBy",
+								),
 								href: source.licenceUrl ?? "https://creativecommons.org/licenses/by/4.0/",
 							}),
 						),
@@ -158,6 +160,12 @@ export const maltaLegal: MarketLegal = {
 							heading: "sources.conditionsHeading",
 							blocks: [
 								{ kind: "paragraphs", texts: { raw: "sources.conditions" } },
+								{
+									kind: "external",
+									href: "/exports/mt-openstreetmap.csv",
+									label: "sources.osmExport",
+									inline: true,
+								},
 								{
 									kind: "external",
 									href: REGISTER_RECORD,

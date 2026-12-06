@@ -326,7 +326,19 @@ export async function ProfessionSection({
 					label={croatianInstitution ? t("croatianFacts.kind") : tP("fields.profession")}
 					value={professionLabel}
 				/>
-				{practice ? (
+				{payload.idScheme === "MT-OSM" ? (
+					<Fact
+						label="OpenStreetMap"
+						value={
+							<ExternalLink
+								href={`https://www.openstreetmap.org/node/${payload.nationalId.slice(1)}`}
+								externalLabel={tSite("externalLink")}
+							>
+								{payload.nationalId}
+							</ExternalLink>
+						}
+					/>
+				) : practice ? (
 					dispensing ? (
 						<Fact label={t("britishFacts.dispensing")} value={t("britishFacts.dispensingValue")} />
 					) : null

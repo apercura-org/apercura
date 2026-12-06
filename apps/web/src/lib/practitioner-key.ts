@@ -426,6 +426,7 @@ export function displayId(key: Pick<PractitionerKey, "idScheme" | "nationalId">)
 	}
 	if (key.idScheme === "EE-TTL") return eeLicenceNumber(key.nationalId);
 	if (FI_ID_SCHEMES[key.idScheme as FiIdScheme]) return fiPtvChannelId(key.nationalId);
+	if (key.idScheme === "MT-OSM") return `OpenStreetMap · ${key.nationalId}`;
 	if (MT_ID_SCHEMES[key.idScheme as MtIdScheme]) return mtLicenceNumber(key.nationalId);
 	if (NL_ID_SCHEMES[key.idScheme as NlIdScheme]) {
 		return nlUrlKey(key.idScheme as NlIdScheme, key.nationalId);

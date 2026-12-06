@@ -57,16 +57,18 @@ describe("the Maltese adapter", () => {
 
 	it("credits the Medicines Authority and the places' publishers under CC BY 4.0", () => {
 		expect(malta.registries.map((registry) => registry.id)).toEqual([
+			"mt-osm",
 			"mt-pharmacies",
 			"mt-local-councils",
 			"mt-localities",
 		]);
-		for (const registry of malta.registries) {
+		for (const registry of malta.registries.filter((r) => r.id !== "mt-osm")) {
 			expect(registry.licence, registry.id).toMatch(/CC BY 4\.0/);
 			expect(registry.licenceUrl).toBe("https://creativecommons.org/licenses/by/4.0/");
 			expect(registry.attribution, registry.id).toMatch(/^Source: .*CC BY 4\.0/);
 		}
-		expect(malta.registries[0]?.attribution).toContain("Medicines Authority");
+		expect(malta.registries[0]?.attribution).toContain("OpenStreetMap");
+		expect(malta.registries[1]?.attribution).toContain("Medicines Authority");
 	});
 
 	it("has one time zone and refuses codes that are not regions, districts or localities", () => {
@@ -144,7 +146,7 @@ describe("the Maltese adapter", () => {
 	});
 
 	it("keys a pharmacy by its licence number", () => {
-		expect(Object.keys(MT_ID_SCHEMES)).toEqual(["MT-MA"]);
+		expect(Object.keys(MT_ID_SCHEMES)).toEqual(["MT-MA", "MT-OSM"]);
 		expect(mtLicenceKey("DL 001")).toBe("001");
 		expect(mtLicenceKey("dl256")).toBe("256");
 		expect(mtLicenceKey("DL 1234")).toBe("1234");
@@ -204,7 +206,7 @@ describe("the Maltese adapter", () => {
 
 describe("the Maltese taxonomy", () => {
 	it("lists community pharmacies under a slug no other English market uses", () => {
-		expect(allMtListingSlugs()).toEqual(new Set(["community-pharmacies"]));
+		expect(allMtListingSlugs()).toEqual(new Set(["community-pharmacies", "primary-care-centres"]));
 		expect(mtListingSlugFor(MT_PHARMACY)).toBe("community-pharmacies");
 		expect(mtListingSlugFor("IE_PHARMACY")).toBeNull();
 		expect(mtProfessionOfListingSlug("community-pharmacies")).toBe(MT_PHARMACY);

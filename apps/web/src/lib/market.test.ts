@@ -1045,6 +1045,9 @@ describe("Malta's pages", () => {
 			"Source: National Statistics Office, districts and localities; Office of the Address Registrar, Local Councils of Malta; CC BY 4.0.",
 		]);
 		expect(openDataSourcesOf("MT", [])).toEqual([]);
+		const mapped = openDataSourcesOf("MT", [{ source: "mt-osm", site: null }]);
+		expect(mapped.map((x) => x.attribution)).toContain("© OpenStreetMap contributors, ODbL");
+		expect(mapped.some((x) => x.attribution.includes("Medicines Authority"))).toBe(false);
 	});
 });
 
