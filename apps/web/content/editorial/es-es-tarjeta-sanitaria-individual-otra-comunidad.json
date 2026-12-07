@@ -1,0 +1,46 @@
+{
+  "locale": "es-ES",
+  "kind": "guide",
+  "slug": "tarjeta-sanitaria-individual-otra-comunidad",
+  "title": "¿Sirve mi tarjeta sanitaria en otra comunidad autónoma?",
+  "description": "Qué identifica la tarjeta sanitaria individual del Sistema Nacional de Salud, quién la expide y qué ocurre al usarla en otra comunidad.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Tarjeta Sanitaria Individual (TSI)",
+      "publisher": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/areas/saludDigital/tarjetaSanitariaSNS/home.htm",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Una tarjeta válida en todo el SNS",
+      "paragraphs": [
+        "La tarjeta sanitaria individual (TSI) acredita la identificación del usuario en el Sistema Nacional de Salud. El Ministerio indica que una tarjeta expedida por una administración sanitaria competente tiene validez en todo el SNS."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Quién expide la tarjeta",
+      "paragraphs": [
+        "La gestión corresponde a las comunidades autónomas y al INGESA en su ámbito territorial. La tarjeta se expide a las personas residentes que tienen reconocido el derecho a la asistencia sanitaria pública."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Qué comprobar al buscar un centro",
+      "paragraphs": [
+        "La tarjeta también permite identificar al paciente en la farmacia cuando presenta una receta. Si necesita localizar un centro en otra comunidad, compruebe con el servicio de salud correspondiente cómo se organiza la atención. Que la tarjeta sea válida no equivale a una cita confirmada."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

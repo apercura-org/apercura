@@ -1,0 +1,46 @@
+{
+  "locale": "fr",
+  "kind": "guide",
+  "slug": "obtenir-attestation-droits-ameli",
+  "title": "Comment obtenir une attestation de droits à l’Assurance Maladie ?",
+  "description": "Où télécharger son attestation de droits dans le compte ameli et comment joindre sa caisse lorsqu’on ne peut pas utiliser le service en ligne.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Obtenir une attestation de droits",
+      "publisher": "Assurance Maladie",
+      "url": "https://www.ameli.fr/assure/adresses-et-contacts/l-obtention-d-un-document/obtenir-une-attestation/obtenir-une-attestation-de-droits",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Depuis le compte ameli",
+      "paragraphs": [
+        "Connectez-vous à votre compte ameli, puis ouvrez la rubrique Documents pour télécharger votre attestation. Le document est aussi accessible dans l’application pour téléphone Compte ameli."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Sans accès au compte",
+      "paragraphs": [
+        "Si vous ne disposez pas d’un compte ameli et ne pouvez pas vous déplacer, l’Assurance Maladie indique de contacter un conseiller au 3646 depuis la métropole. Gardez votre carte Vitale à portée de main pour faciliter l’échange."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Depuis Mayotte ou l’étranger",
+      "paragraphs": [
+        "La page officielle fournit des numéros différents pour Mayotte et pour les appels depuis l’étranger. Elle propose également un accès à un conseiller par visio-interprétation pour les personnes sourdes ou malentendantes. Vérifiez ces coordonnées sur la source ci-dessous."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "locale": "pl-PL",
+  "kind": "guide",
+  "slug": "skierowanie-do-specjalisty-nfz",
+  "title": "Skierowanie do specjalisty na NFZ: jak wybrać poradnię?",
+  "description": "Sprawdź, do której poradni możesz zgłosić się ze skierowaniem, kiedy zachowuje ono ważność i jak zgłosić odwołanie wizyty.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Skierowanie do specjalisty",
+      "publisher": "Narodowy Fundusz Zdrowia",
+      "url": "https://pacjent.gov.pl/skierowanie-do-specjalisty",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Wybór poradni",
+      "paragraphs": [
+        "Po otrzymaniu skierowania możesz samodzielnie wybrać poradnię specjalistyczną spośród placówek mających umowę z NFZ. Jeśli potrzebujesz pomocy w wyborze, zapytaj swojego lekarza rodzinnego."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Ważność skierowania",
+      "paragraphs": [
+        "Skierowanie do poradni pozostaje ważne, dopóki istnieje przyczyna jego wystawienia. Skierowanie na fizjoterapię ma inną zasadę: trzeba je zarejestrować w ciągu 30 dni."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kolejne wizyty",
+      "paragraphs": [
+        "Jeżeli specjalista uzna, że potrzebne są dalsze konsultacje w ramach prowadzonej opieki, nie musisz wracać do lekarza POZ po kolejne skierowanie. Jeżeli nie możesz stawić się na umówionej wizycie, poinformuj wcześniej poradnię."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

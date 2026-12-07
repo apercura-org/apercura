@@ -1,0 +1,46 @@
+{
+  "locale": "fr-BE",
+  "kind": "guide",
+  "slug": "inscription-maison-medicale-forfait",
+  "title": "S’inscrire dans une maison médicale au forfait en Belgique",
+  "description": "Comment fonctionne l’inscription auprès d’une maison médicale au forfait et quelles prestations peuvent être incluses dans cet accord.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Soins dans les maisons médicales (au forfait)",
+      "publisher": "INAMI",
+      "url": "https://www.inami.fgov.be/fr/themes/soins-de-sante-cout-et-remboursement/les-prestations-de-sante-que-vous-rembourse-votre-mutualite/soins-dans-les-maisons-medicales",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Le choix du forfait",
+      "paragraphs": [
+        "Une maison médicale qui a conclu un accord de paiement forfaitaire avec votre mutualité peut vous inscrire pour des soins généraux. Le périmètre du forfait peut comprendre la médecine générale, les soins infirmiers et la kinésithérapie."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Vérifier avant de signer",
+      "paragraphs": [
+        "L’inscription repose sur un contrat avec la maison médicale. Demandez quelles disciplines sont comprises dans l’accord avant de signer. L’INAMI propose une liste officielle des maisons médicales qui fonctionnent au forfait."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Consulter ailleurs",
+      "paragraphs": [
+        "Avec le forfait, les soins compris dans l’accord doivent en principe être obtenus auprès de la maison médicale. Si vous consultez de votre propre initiative un autre prestataire pour ces mêmes prestations, elles ne sont normalement pas remboursées, sauf exceptions prévues. Vérifiez les règles avec la maison médicale et votre mutualité."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

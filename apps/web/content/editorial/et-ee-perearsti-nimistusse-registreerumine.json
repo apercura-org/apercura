@@ -1,0 +1,46 @@
+{
+  "locale": "et-EE",
+  "kind": "guide",
+  "slug": "perearsti-nimistusse-registreerumine",
+  "title": "Kuidas registreeruda perearsti nimistusse või vahetada perearsti?",
+  "description": "Kust leida oma perearsti nimi, kuidas esitada avaldus uuele perearstile ja millal saab registreerimise kohta vastuse.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Perearstiabi",
+      "publisher": "Tervisekassa",
+      "url": "https://tervisekassa.ee/perearstiabi",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kontrolli oma perearsti",
+      "paragraphs": [
+        "Oma perearsti nime saad vaadata riigiportaalis eesti.ee Tervisekassa andmete teenuses pärast sisselogimist. Tervisekassa veebilehel on ka viited perearstide nimekirjadele ja vabade kohtade teabele."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Avaldus uuele perearstile",
+      "paragraphs": [
+        "Nimistusse registreerimiseks või perearsti vahetamiseks tuleb saata valitud arstile avaldus. Selle võib esitada digiallkirjaga elektrooniliselt või postiga. Iga pereliikme jaoks on vaja eraldi avaldust."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Vastuse saamine",
+      "paragraphs": [
+        "Perearst peab avaldusele kirjalikult vastama seitsme tööpäeva jooksul. Kui registreerimisest keeldutakse, peab vastuses olema ka põhjus. Keskuse leidmine kataloogist ei asenda nimistusse registreerimise kinnitust."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

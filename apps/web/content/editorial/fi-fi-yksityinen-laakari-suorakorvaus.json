@@ -1,0 +1,46 @@
+{
+  "locale": "fi-FI",
+  "kind": "guide",
+  "slug": "yksityinen-laakari-suorakorvaus",
+  "title": "Yksityislääkärin Kela-korvaus: suoraan vai jälkikäteen?",
+  "description": "Milloin yksityinen hoitopaikka voi vähentää Kela-korvauksen hinnasta ja miten toimia, jos korvausta ei saa heti vastaanotolla.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Korvaukset yksityisestä sairaanhoidosta",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/korvaukset-yksityisesta-sairaanhoidosta",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Tarkista suorakorvaus ennen käyntiä",
+      "paragraphs": [
+        "Kelan kanssa suorakorvausmenettelystä sopinut yksityinen hoitopaikka voi vähentää korvattavan osuuden suoraan laskusta. Kysy hoitopaikasta etukäteen, onko suorakorvaus käytössä."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Mitä vastaanotolla tarvitaan?",
+      "paragraphs": [
+        "Suorakorvausta varten voi esittää Kela-kortin. Jos hoitopaikka käyttää suorakorvaustietojen kyselypalvelua, myös henkilöllisyystodistus voi riittää. Jos suorakorvausta ei saa, korvausta voi hakea Kelalta jälkikäteen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kaikki maksut eivät ole korvattavia",
+      "paragraphs": [
+        "Kela ei korvaa esimerkiksi julkisen terveydenhuollon kustannuksia eikä yksityisen hoitopaikan toimisto- tai Kanta-maksuja. Tarkista korvattavuuden ehdot Kelan sivulta ennen käyntiä."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

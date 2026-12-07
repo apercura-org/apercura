@@ -1,0 +1,46 @@
+{
+  "locale": "sl-SI",
+  "kind": "guide",
+  "slug": "izbira-osebnega-zdravnika-zzzs",
+  "title": "Kako izbrati osebnega zdravnika in preveriti izbiro v zVEM?",
+  "description": "Kje preveriti sprejemanje novih pacientov, kako izpolniti izjavo o izbiri in kdaj je postopek izbire osebnega zdravnika končan.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Izbira in zamenjava osebnega zdravnika",
+      "publisher": "ZZZS",
+      "url": "https://zavarovanec.zzzs.si/izbira-in-zamenjava-osebnega-zdravnika/",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Najprej preverite sprejem novih pacientov",
+      "paragraphs": [
+        "Zavarovane osebe lahko izberejo osebnega zdravnika v zdravstvenem domu ali pri zasebnem zdravniku, ki ima pogodbo z ZZZS. Na portalu ZZZS je na voljo dnevno posodobljen seznam zdravnikov, ki še sprejemajo nove paciente."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Izjava o izbiri",
+      "paragraphs": [
+        "Pri izbranem zdravniku izpolnite izjavo o izbiri. Za otroka, mlajšega od 15 let, jo uredi eden od staršev ali skrbnik."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Potrditev izbire",
+      "paragraphs": [
+        "Zdravnik izbiro vnese v sistem ZZZS, zato po tem vnosu ni potreben še obisk na ZZZS. Izbranega osebnega zdravnika lahko preverite v portalu zVEM. Če ordinacija presega dogovorjeno mejo za opredeljevanje, lahko izbiro odkloni."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

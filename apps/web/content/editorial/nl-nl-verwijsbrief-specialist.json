@@ -1,0 +1,46 @@
+{
+  "locale": "nl-NL",
+  "kind": "guide",
+  "slug": "verwijsbrief-specialist",
+  "title": "Wanneer heeft u een verwijsbrief van de huisarts nodig?",
+  "description": "Lees wanneer een verwijzing nodig is voor specialistische zorg, welke uitzonderingen er zijn en wat u vooraf bij uw verzekeraar kunt vragen.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Wanneer heb ik een verwijsbrief van de huisarts nodig?",
+      "publisher": "Rijksoverheid",
+      "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/eerstelijnszorg/vraag-en-antwoord/eerstelijnszorg/wanneer-heb-ik-een-verwijsbrief-van-mijn-huisarts-nodig-en-wanneer-mag-hij-deze-weigeren",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Voor specialistische zorg",
+      "paragraphs": [
+        "Voor specialistische zorg in bijvoorbeeld een ziekenhuis is een verwijzing nodig. Als de huisarts geen medische reden ziet voor een verwijzing, moet deze uitleggen waarom de verwijsbrief niet wordt afgegeven."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Zonder geldige verwijzing",
+      "paragraphs": [
+        "Als u zonder een geldige verwijzing naar een specialist gaat, kan het zijn dat u de kosten zelf moet dragen of dat de specialist eerst om een verwijzing vraagt. Wie ervoor kiest de behandeling zelf te betalen, kan de rekening volgens de Rijksoverheid niet later alsnog bij de verzekeraar indienen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Uitzonderingen en polis",
+      "paragraphs": [
+        "Meestal kunt u zonder verwijzing naar bijvoorbeeld een fysiotherapeut, diëtist of logopedist. Controleer wel de voorwaarden van uw polis: een verwijzing kan verplicht zijn en vergoeding is afhankelijk van uw verzekering. U mag uw verwijsbrief zelf inzien."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
