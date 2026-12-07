@@ -74,3 +74,11 @@ acknowledged it the same day and will examine it within the legal deadline. Trac
 name, company details and legal entity code, addressed to its official mailbox. No dataset or
 permission to reuse it has been provided. This is a procedural reply, not a refusal or grant.
 The applicant identity requirements remain unresolved; no follow-up has been sent.
+
+The agency's [published procedure for requests and complaints](https://vvkt.lrv.lt/lt/svarbi-informacija/prasymu-ir-skundu-pateikimas-ir-nagrinejimas-tarnyboje/)
+(updated 16 November 2026, checked 7 December 2026) distinguishes natural-person requests
+(Rules 23.1 and 23.3: identity and contact information) from requests on behalf of a legal
+person (23.2). Rule 24.5 requires an authenticated or signed written submission, including a
+digital copy of a signed request or a qualified electronic signature. This establishes a
+general natural-person route, not a guarantee of access to this specific register. Clarify
+the applicant's capacity before preparing the application; do not invent company details.
