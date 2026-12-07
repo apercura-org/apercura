@@ -133,17 +133,27 @@ outage. Details: [docs/deploy-vps.md, "Deploys gated on CI"](./docs/deploy-vps.m
 
 - Every source's licence and attribution is recorded: on the market's data page, in
   [docs/data-import.md](./docs/data-import.md) and in [ADR 0002](./docs/adr/0002-multi-country.md).
-  **Do not import a source without a stated basis for re-use.** Record a grant in
-  [docs/data-requests](./docs/data-requests/README.md) and ADR 0002 before writing the import.
+  **Do not import a source without a stated basis for re-use.** Document the public source,
+  confirmed re-use basis, attribution, allowed fields and limits in ADR 0002 and the market's
+  documentation before writing the import. Keep the original grant and correspondence private.
 - Where a licence is not stated (Catalonia's lists: "not stated, under review"), say so honestly on
   the data pages; never call it an open licence.
-- Re-use requests: letters and the tracking table in
-  [docs/data-requests/](./docs/data-requests/README.md). No names of officials or other personal
-  data in this repository.
-- Raw files received from publishers, with their provenance, live in the organisation's **private**
-  repository `apercura-org/apercura-data`. They may hold personal data: never copy them into this
-  repository or onto pages. Production cannot read that repository yet (it needs a read token
-  configured in the hosting platform).
+- **Private intake, public implementation.** Publisher replies, administrative follow-up, drafts,
+  deadlines, contact details, request identifiers, written agreements and raw files belong in
+  the organisation's **private** repository `apercura-org/apercura-data`, not here or in public
+  issues/PRs. Read its `AGENTS.md` and update `requests/replies.md` when the user provides a
+  response; record its actual decision and next prerequisite, not assumed permission. Archive
+  raw files with provenance; never commit real registry records or personal data here.
+- The public [data-requests documentation](./docs/data-requests/README.md) is a historical source
+  study and set of generic templates, not the live administrative tracker. Open a public
+  implementation issue only when the source is genuinely usable; publish only its technical
+  source and re-use facts, not the correspondence. If a permission cannot be safely summarized
+  publicly, clarify its conditions before implementation.
+- **No correspondence by default:** do not send emails, reminders, letters or forms unless the
+  user explicitly authorizes that particular action. Preparing and recording a request is not
+  permission to send it. Do not invent legal entity details or licence terms.
+- Production cannot read the private data repository yet (it needs a read token configured in
+  the hosting platform).
 
 ## Where things stand (December 2026)
 
