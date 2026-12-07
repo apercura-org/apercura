@@ -2355,6 +2355,7 @@
 			"vardcentraler": "Centro di salute",
 			"vardcentral": "Centro di salute",
 			"community-pharmacies": "Farmacia territoriale",
+			"primary-care-centres": "Centro di cure primarie",
 			"obiteljska-medicina": "Medicina di famiglia",
 			"pedijatrija": "Pediatria",
 			"ginekologija": "Ginecologia",
@@ -2797,6 +2798,7 @@
 			"paivystys": "Pronto soccorso",
 			"terveysasemat": "Centri sanitari",
 			"community-pharmacies": "Farmacie territoriali",
+			"primary-care-centres": "Centri di cure primarie",
 			"hammashoitolat": "Ambulatori odontoiatrici",
 			"neuvolat": "Consultori materno-infantili",
 			"mielenterveys-ja-paihdepalvelut": "Salute mentale e dipendenze",
@@ -12231,7 +12233,7 @@
 			"service": {
 				"heading": "The service",
 				"body": [
-					"A free directory of the community pharmacies licensed by the Medicines Authority in Malta and Gozo, built from the Authority's register published as open data, without advertising, with a space where a pharmacy can complete its own page. Pages are pharmacies, never individual pharmacists. No appointment is booked and nothing is sold through Apercura in Malta."
+					"A free directory of licensed community pharmacies in Malta and Gozo and a reviewed selection of public health centres from OpenStreetMap, without advertising. Pages are facilities, never individual health professionals. No appointment is booked and nothing is sold through Apercura in Malta."
 				]
 			},
 			"editor": {
@@ -12247,7 +12249,7 @@
 			"liability": {
 				"heading": "Content of the pages",
 				"body": [
-					"The directory is built from the Medicines Authority's register of licensed pharmacies in Malta and Gozo. It can be incomplete or out of date: check the information with the pharmacy before you go, and check which pharmacies are open on Sundays and public holidays on the official roster. Every page says how to report an error."
+					"The directory uses the official pharmacy register and selected mapped health centres. It can be incomplete or out of date: check the information with the facility before you go, and check which pharmacies are open on Sundays and public holidays on the official roster. Every page says how to report an error."
 				]
 			},
 			"ip": {
@@ -12303,7 +12305,7 @@
 			"people": {
 				"heading": "Pharmacies, and the people they may name",
 				"body": [
-					"A Maltese page is a pharmacy, never a person's profile. The register names no pharmacist, and no register of doctors, dentists, pharmacists or other health professionals is imported.",
+					"A Maltese page is a facility, never a person's profile. The register names no pharmacist, and no register of doctors, dentists, pharmacists or other health professionals is imported.",
 					"A pharmacy's details can still be about a person in two cases. Its trading name may contain a person's first or family name (“Example's Pharmacy”): it is shown as the register publishes it, since another name would mislead. Its phone is the pharmacy's line, but one that reaches a sole trader directly can be personal data.",
 					"Nothing else is read: no name of a licence holder or pharmacist, no email address, no rating and no review."
 				]
@@ -12311,7 +12313,7 @@
 			"sources": {
 				"heading": "Sources",
 				"body": [
-					"Every page is built from the Medicines Authority's register of licensed pharmacies in Malta and Gozo, which the Authority publishes on the national open data portal (data.gov.mt) under the Creative Commons Attribution 4.0 International licence, and from open data on places, each re-used with the attribution its publisher asks for:"
+					"Pages use the Medicines Authority's open pharmacy register or reviewed health centres from OpenStreetMap (ODbL 1.0), and open data on places, with the attribution of each publisher:"
 				]
 			},
 			"balancing": {
@@ -12407,14 +12409,14 @@
 	},
 	"TermsMt": {
 		"metaTitle": "Terms of use (Malta) · Apercura",
-		"metaDescription": "Terms of use of the Maltese pages of Apercura: a free, factual directory of community pharmacies in Malta and Gozo, without online booking.",
+		"metaDescription": "Terms of use of the Maltese pages of Apercura: a free, factual directory of community pharmacies and selected public health centres, without online booking.",
 		"title": "Terms of use",
-		"lead": "The rules for using the Maltese pages of Apercura, for the public and for pharmacies alike.",
+		"lead": "The rules for using the Maltese pages of Apercura, for the public and for facilities alike.",
 		"sections": {
 			"service": {
 				"heading": "The service",
 				"body": [
-					"Apercura lists, free of charge, the community pharmacies on the Medicines Authority's register of licensed pharmacies in Malta and Gozo. It is a directory only: no appointment is booked and no medicine is sold through Apercura in Malta. It is run by the service provider named in the legal notice.",
+					"Apercura lists, free of charge, the licensed community pharmacies in Malta and Gozo and a reviewed selection of public health centres. It is a directory only: no appointment is booked and no medicine is sold through Apercura in Malta. It is run by the service provider named in the legal notice.",
 					"Using the directory requires no account. Using the site means accepting these terms."
 				]
 			},
@@ -12518,7 +12520,7 @@
 		"metaTitle": "Data and sources (Malta) · Apercura",
 		"metaDescription": "Where the Maltese pages of Apercura come from: the Medicines Authority's register of licensed pharmacies and the places of the Planning Authority, the NSO and the Address Registrar, with their licence, what is not imported, and how to correct or remove a page.",
 		"title": "Data and sources",
-		"lead": "Every Maltese page is built from the Medicines Authority's register of licensed pharmacies, published as open data. Here is where it comes from, under which licence and attribution, what is left out and why, and how to correct or remove a page.",
+		"lead": "Maltese pages use the open pharmacy register or a reviewed selection of public health centres from OpenStreetMap. Here is where it comes from, under which licence and attribution, what is left out and why, and how to correct or remove a page.",
 		"status": {
 			"heading": "Last update",
 			"body": "The Medicines Authority updates its register on the national open data portal when a licence is granted, moved or revoked. The directory reads it every week and imports it when it has changed; a page changes only when its facts change in the register.",
@@ -12529,7 +12531,7 @@
 		},
 		"sources": {
 			"heading": "Sources",
-			"body": "Every source is published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), which asks for the source to be credited. Each attribution below is printed word for word, and every Maltese page prints those of its sources.",
+			"body": "Official sources are licensed under CC BY 4.0; reviewed OpenStreetMap centres are under ODbL 1.0. Each attribution below is printed word for word, and every Maltese page prints those of its sources.",
 			"caption": "Data sources of the Maltese directory",
 			"columns": {
 				"source": "Source",
@@ -12538,6 +12540,10 @@
 				"frequency": "Updated"
 			},
 			"items": {
+				"mt-osm": {
+					"use": "Independently reviewed mapped public primary-care centres",
+					"frequency": "After source review"
+				},
 				"mt-pharmacies": {
 					"use": "Community pharmacies: names as licensed, licence numbers, addresses, localities, postcodes, phone numbers and points",
 					"frequency": "When a licence changes, by the Medicines Authority"
@@ -12570,14 +12576,16 @@
 				"The Medicines Authority publishes its register of licensed pharmacies on data.gov.mt under CC BY 4.0, which allows re-use, commercial or not, provided the source is credited and changes are indicated. Apercura reads that dataset, not the Authority's website, whose terms forbid the commercial reproduction of the website's own content.",
 				"The rules on advertising bind those who advertise: the Medicinal Products (Advertising) Regulations (S.L. 458.32) govern the advertising of medicines, and the Pharmacy Council's Code of Ethics limits pharmacists' self-advertising. Apercura names no medicine, and lists every licensed community pharmacy the same way, free, in a neutral order, without ranking or paid placement: a pharmacy that claims its page must keep what it adds factual and within those rules."
 			],
+			"osmExport": "Download the reviewed OpenStreetMap data (ODbL)",
 			"termsText": "The dataset on the European data portal"
 		},
 		"coverage": {
-			"heading": "Pharmacies covered",
-			"body": ["A page is a pharmacy, never a person. Malta's pages list:"],
+			"heading": "Facilities covered",
+			"body": ["A page is a facility, never a person. Malta's pages list:"],
 			"kindsLabel": "Kinds of facility",
 			"kinds": {
-				"MT_PHARMACY": "Community pharmacies: every pharmacy of the Medicines Authority's register that serves the public, in Malta and Gozo"
+				"MT_PHARMACY": "Community pharmacies: every pharmacy of the Medicines Authority's register that serves the public, in Malta and Gozo",
+				"MT_HEALTH_CENTRE": "A reviewed selection of public primary-care centres from OpenStreetMap; not complete national coverage"
 			}
 		},
 		"excluded": {
@@ -12587,9 +12595,9 @@
 			],
 			"list": [
 				"The register's other pharmacies: the in-patient pharmacies of hospitals, the pharmacies of government entities (health centres, the Armed Forces, Sedqa), medical-oxygen dispensaries and a parenteral-nutrition dispensary. None serves the public at a counter.",
-				"Hospitals and health centres: no open list of Malta's state hospitals and health centres was found.",
+				"Hospitals and the remaining health centres: comprehensive reusable registers have not been obtained.",
 				"Doctors and dentists: the Medical Council lists its registers on the national catalogue, but publishes them as a search and in documents, and their republication waits for its written confirmation. No person is listed.",
-				"OpenStreetMap: used for the base map only, never as a source of pharmacies or of their positions, since its Open Database Licence (ODbL) is share-alike.",
+				"OpenStreetMap health-centre data is separately credited and offered under ODbL 1.0; no mapped pharmacies are imported.",
 				"Data about individuals, never: no register of people, no ratings, no reviews."
 			]
 		},
@@ -14160,7 +14168,7 @@
 		"metaTitle": "Terms of use (Denmark) · Apercura",
 		"metaDescription": "Terms of use of the Danish pages of Apercura: a free, factual directory of pharmacies and their branches from the Danish Medicines Agency’s list, without booking.",
 		"title": "Terms of use",
-		"lead": "The rules for using the Danish pages of Apercura, for the public and for pharmacies alike.",
+		"lead": "The rules for using the Danish pages of Apercura, for the public and for facilities alike.",
 		"sections": {
 			"service": {
 				"heading": "The service",

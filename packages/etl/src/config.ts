@@ -1880,6 +1880,7 @@ export function buildSeOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 // ---------------------------------------------------------------------------
 
 export type MtOptions = {
+	includeMapped?: boolean;
 	databaseUrl: string;
 	dryRun: boolean;
 	approveRunId: number | null;
@@ -1926,6 +1927,7 @@ export function buildMtOptions(
 		force: flags.has("force"),
 		sourceDir: flagString(flags, "source-dir") ?? env.ETL_MT_SOURCE_DIR ?? null,
 		offline,
+		includeMapped: flags.has("mapped-health-centres"),
 		pharmaciesUrl: env.ETL_MT_PHARMACIES_URL || DEFAULT_MT_PHARMACIES_URL,
 		catalogueUrl: env.ETL_MT_CATALOGUE_URL || DEFAULT_MT_CATALOGUE_URL,
 		placesUrl: mtPlacesUrl(env),

@@ -870,7 +870,15 @@ export function malteseSourcesOf(
 ): { name: string; attribution: string }[] {
 	if (!activitySources.some(Boolean)) return [];
 	return malta.registries
-		.filter((registry) => registry.attribution)
+		.filter(
+			(registry) =>
+				registry.attribution &&
+				(registry.id === "mt-osm"
+					? activitySources.includes("mt-osm")
+					: registry.id === "mt-pharmacies"
+						? activitySources.includes("mt-ma")
+						: true),
+		)
 		.map((registry) => ({ name: registry.name, attribution: registry.attribution ?? "" }));
 }
 

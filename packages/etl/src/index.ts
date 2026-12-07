@@ -363,6 +363,9 @@ Flags (etl:mt):
                           catalogue.json (and mt-local-councils.geojson when Malta has no
                           places yet).
 
+  --mapped-health-centres Include the separately reviewed OSM health centres; offline
+                          requires reviewed-osm-nodes.json.
+
 Flags (etl:hr):
   --sources <ids>         Lists to import: opca (family medicine), ped (pre-school children),
                           gin (women's health), dent (dentistry) (default ETL_HR_SOURCES,

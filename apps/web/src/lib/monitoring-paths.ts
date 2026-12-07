@@ -37,6 +37,7 @@ export const APP_SEGMENTS = [
 	"error",
 	"etablissement",
 	"exports",
+	"mt-openstreetmap.csv",
 	"de-openstreetmap.csv",
 	"is-openstreetmap.csv",
 	"guides",

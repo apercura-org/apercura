@@ -264,7 +264,7 @@ export async function mergeMtSites(tx: TransactionSql) {
 			place_id, location, geo_precision, geo_source, address_hash, phone, source_hash,
 			source_seen_at
 		)
-		SELECT source, source_key, 'office', NULL, address_line, postcode, city, 'MT',
+		SELECT source, source_key, CASE WHEN source = 'mt-osm' THEN 'health_center' ELSE 'office' END, NULL, address_line, postcode, city, 'MT',
 			place_id, coalesce(location, centroid),
 			CASE WHEN location IS NOT NULL THEN 'address' WHEN centroid IS NOT NULL THEN 'city' END,
 			CASE WHEN location IS NOT NULL THEN 'source' WHEN centroid IS NOT NULL THEN 'centroid' END,
@@ -354,7 +354,7 @@ export async function mergeMtActivities(tx: TransactionSql, sources: readonly Mt
 			practitioner_id, site_id, source, source_key, skill_type_code, skill_code, practice_kind,
 			source_hash, source_seen_at
 		)
-		SELECT r.practitioner_id, r.site_id, r.source, r.source_key, NULL, NULL, 'office',
+		SELECT r.practitioner_id, r.site_id, r.source, r.source_key, NULL, NULL, CASE WHEN r.source = 'mt-osm' THEN 'health_center' ELSE 'office' END,
 			md5(concat_ws('|', r.practitioner_id, r.site_id)), now()
 		FROM run_mt_activities r
 		ON CONFLICT (source, source_key) DO UPDATE SET
@@ -391,7 +391,7 @@ export async function mergeMtActivities(tx: TransactionSql, sources: readonly Mt
  * How many runs in a row a pharmacy must be missing from the register before its page is
  * removed: two, as in the other markets (a licence transferred for a week keeps its page).
  */
-export const MT_MISSING_RUNS: Readonly<Record<MtSourceId, number>> = { pharmacies: 2 };
+export const MT_MISSING_RUNS: Readonly<Record<MtSourceId, number>> = { pharmacies: 2, mapped: 2 };
 
 /**
  * Absences: a pharmacy of a source read in this run and missing from it is counted missing, and

@@ -56,6 +56,7 @@ import {
 } from "./merge-mt";
 import type { Logger, RunOutcome, RunStatus } from "./run-fr";
 import { StepTimer, startMemorySampler } from "./run-fr";
+import { MT_MAPPED_URL, parseMtMapped } from "./sources/mt/mapped";
 import { mtTermsProblem, parseMtCatalogue, parseMtPharmacies } from "./sources/mt/pharmacies";
 import {
 	fetchMtPlaceSources,
@@ -137,7 +138,7 @@ async function runLocked(
 ): Promise<MtRunOutcome> {
 	const [run] = await sql<{ id: number }[]>`
 		INSERT INTO directory.etl_runs (source, status, scope, dry_run, approved_run_id)
-		VALUES ('mt', 'running', ${JSON.stringify({ sources: [SOURCE], asOf: options.today })}::text::jsonb,
+		VALUES ('mt', 'running', ${JSON.stringify({ sources: options.includeMapped ? [SOURCE, "mapped"] : [SOURCE], asOf: options.today })}::text::jsonb,
 			${options.dryRun}, ${options.approveRunId})
 		RETURNING id
 	`;
@@ -208,6 +209,23 @@ async function runLocked(
 			sourceErrors[SOURCE] = `fetch: ${error instanceof Error ? error.message : String(error)}`;
 			return await finish("failed", sourceErrors[SOURCE]);
 		}
+		if (options.includeMapped) {
+			try {
+				files.push(
+					options.sourceDir
+						? await inspectLocalFile("mapped", join(options.sourceDir, MT_FILES.mapped), true)
+						: await downloadFile({
+								key: "mapped",
+								url: MT_MAPPED_URL,
+								path: join(workDir ?? tmpdir(), MT_FILES.mapped),
+								text: true,
+							}),
+				);
+			} catch (error) {
+				sourceErrors.mapped = `fetch: ${error instanceof Error ? error.message : String(error)}`;
+				return await finish("failed", sourceErrors.mapped);
+			}
+		}
 		const [file, record] = files;
 		if (!file || !record) return await finish("failed", "the register could not be fetched");
 		if (file.bytes < FILE_BYTES.min || file.bytes > FILE_BYTES.max) {
@@ -243,7 +261,7 @@ async function runLocked(
 			!options.force &&
 			!options.dryRun &&
 			options.approveRunId === null &&
-			previous.files[file.key]?.sha256 === file.sha256
+			files.every((item) => previous.files?.[item.key]?.sha256 === item.sha256)
 		) {
 			log(`Register unchanged since run ${previous.id}: nothing to do`);
 			stats.unchangedSince = previous.id;
@@ -328,25 +346,74 @@ async function runLocked(
 			return await finish(fileVerdict.approvable ? "blocked" : "failed", "source guards failed");
 		}
 
+		const results = [result];
+		const sources: MtSourceId[] = [SOURCE];
+		if (options.includeMapped) {
+			try {
+				const mappedFile = files.find((f) => f.key === "mapped");
+				if (!mappedFile) throw new Error("Missing map source");
+				const mapped = parseMtMapped(await readFile(mappedFile.path, "utf8"));
+				const mappedStats: SourceStats = {
+					lines: mapped.lines,
+					rows: mapped.rows.length,
+					people: mapped.rows.length,
+					quarantined: 0,
+					bytes: mappedFile.bytes,
+					edition: null,
+					skipped: mapped.skipped,
+					counters: mapped.counters,
+				};
+				const mapChecks = checkMtSource(
+					"mapped",
+					mappedStats,
+					await previousSourceStats(sql, "mapped"),
+				);
+				guards.push(...mapChecks);
+				const mapVerdict = verdict(mapChecks, approved);
+				if (!mapVerdict.ok)
+					return await finish(mapVerdict.approvable ? "blocked" : "failed", "map guards failed");
+				const objections = await SuppressedLines.load(sql, { country: "MT", idScheme: "MT-OSM" });
+				mapped.rows = mapped.rows.filter(
+					(row) => !objections.skip("mapped", [row.nationalId], 0, 1, row.professionCode),
+				);
+				stats.sources = { [SOURCE]: current, mapped: mappedStats };
+				stats.suppressedLines = { ...suppressedLines, mapped: objections.summary().MT ?? null };
+				results.push(mapped);
+				sources.push("mapped");
+			} catch (error) {
+				sourceErrors.mapped = `parse: ${error instanceof Error ? error.message : String(error)}`;
+				return await finish("failed", sourceErrors.mapped);
+			}
+		}
+
 		// 5. Placing: the register's points in the localities' boundaries, else its localities.
 		const placeIndex = await loadMtPlaceIndex(sql);
 		const located = await timer.run("locate the points", () =>
 			locateMtPoints(
 				sql,
-				result.rows.flatMap((row) =>
-					row.longitude !== null && row.latitude !== null
-						? [
-								{
-									key: pointKey(SOURCE, row.nationalId),
-									longitude: row.longitude,
-									latitude: row.latitude,
-								},
-							]
-						: [],
-				),
+				results
+					.flatMap((r) => r.rows)
+					.flatMap((row) =>
+						row.longitude !== null && row.latitude !== null
+							? [
+									{
+										key: pointKey(row.source, row.nationalId),
+										longitude: row.longitude,
+										latitude: row.latitude,
+									},
+								]
+							: [],
+					),
 			),
 		);
-		const batch = buildMtBatch([result], placeIndex, located);
+		const batch = buildMtBatch(results, placeIndex, located);
+		if (
+			options.includeMapped &&
+			batch.people.filter((row) => row.id_scheme === "MT-OSM").length !==
+				results.find((r) => r.source === "mapped")?.rows.length
+		) {
+			return await finish("failed", "Reviewed mapped centres could not all be placed");
+		}
 		stats.batch = {
 			pharmacies: batch.people.length,
 			sites: batch.sites.length,
@@ -357,7 +424,7 @@ async function runLocked(
 		);
 
 		// 6. Merge, in one transaction.
-		const siteSources = [MT_SOURCES[SOURCE].siteSource];
+		const siteSources = Object.values(MT_SOURCES).map((source) => source.siteSource);
 		const ctx = {
 			runId,
 			country: "MT",
@@ -377,8 +444,8 @@ async function runLocked(
 			const sites = await timer.run("merge sites", () => mergeMtSites(tx));
 			merge.sites = { inserted: sites.inserted, updated: sites.updated };
 			merge.practitioners = await timer.run("merge pharmacies", () => mergeMtPractitioners(tx));
-			merge.activities = await timer.run("merge activities", () => mergeMtActivities(tx, [SOURCE]));
-			merge.absences = await markMtMissing(tx, [SOURCE]);
+			merge.activities = await timer.run("merge activities", () => mergeMtActivities(tx, sources));
+			merge.absences = await markMtMissing(tx, sources);
 			merge.suppressions = await applySuppressions(tx, runId);
 			// Statistics for what this transaction wrote, which autovacuum cannot see (#90).
 			await timer.run("analyze merged tables", () => analyzeTables(tx, MERGED_TABLES));
@@ -482,10 +549,13 @@ async function previousMtRun(
 }
 
 /** The source's stats in the last successful run. */
-async function previousSourceStats(sql: Sql): Promise<SourceStats | null> {
+async function previousSourceStats(
+	sql: Sql,
+	source: MtSourceId = SOURCE,
+): Promise<SourceStats | null> {
 	const [row] = await sql<{ stats: SourceStats }[]>`
-		SELECT stats -> 'sources' -> ${SOURCE} AS stats FROM directory.etl_runs
-		WHERE source = 'mt' AND status = 'succeeded' AND stats -> 'sources' ? ${SOURCE}
+		SELECT stats -> 'sources' -> ${source} AS stats FROM directory.etl_runs
+		WHERE source = 'mt' AND status = 'succeeded' AND stats -> 'sources' ? ${source}
 		ORDER BY id DESC
 		LIMIT 1
 	`;

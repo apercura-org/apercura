@@ -754,9 +754,9 @@ const EVERYDAY: Record<MarketCountry, [string, SearchTerm][]> = {
 		["pharmacie", listing("community-pharmacies")],
 		["Apotheke", listing("community-pharmacies")],
 		["farmacia", listing("community-pharmacies")],
-		// No hospital, health centre or practitioner is listed in Malta.
+		// Hospitals and individual practitioners are not listed in Malta.
 		["hospital", UNLISTED],
-		["health centre", UNLISTED],
+		["health centre", listing("primary-care-centres")],
 		["GP", UNLISTED],
 		["dentist", UNLISTED],
 		["sptar", UNLISTED],

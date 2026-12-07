@@ -1542,6 +1542,7 @@ export function parseSeFacilitySegment(segment: string): SeFacilitySegment | nul
 export const MT_ID_SCHEMES = {
 	/** A pharmacy of the Medicines Authority's register: the digits of its licence number. */
 	"MT-MA": { prefix: "dl", pattern: /^\d{3,4}$/ },
+	"MT-OSM": { prefix: "m", pattern: /^n[1-9]\d*$/ },
 } as const;
 
 export type MtIdScheme = keyof typeof MT_ID_SCHEMES;
@@ -1568,7 +1569,7 @@ export function mtLicenceNumber(key: string): string {
 
 /** The key of a Maltese page as its URL ends (`dl001`). */
 export function mtUrlKey(nationalId: string): string {
-	return `${MT_ID_SCHEMES["MT-MA"].prefix}${nationalId}`;
+	return `${nationalId.startsWith("n") ? "m" : "dl"}${nationalId}`;
 }
 
 /**
@@ -1586,6 +1587,8 @@ export type MtFacilityKey = { idScheme: MtIdScheme; nationalId: string };
 
 /** Reads a Maltese key as its page URL ends (`dl001`, `DL256`). Null for anything else. */
 export function parseMtKey(token: string): MtFacilityKey | null {
+	const mapped = /^m(n[1-9]\d*)$/.exec(token.toLowerCase());
+	if (mapped?.[1]) return { idScheme: "MT-OSM", nationalId: mapped[1] };
 	const match = /^dl(\d{3,4})$/.exec(token.toLowerCase());
 	if (!match?.[1]) return null;
 	return { idScheme: "MT-MA", nationalId: match[1] };

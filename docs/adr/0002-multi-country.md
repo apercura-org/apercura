@@ -2114,6 +2114,11 @@ website only`. Places: the Address Register of VĮ Registrų centras, CC BY 4.0 
 
 **Open since 2026-11-27 (#176): community pharmacies, under `/mt` in English.**
 
+- **Reviewed mapped health centres (#423, 6 December 2026).** Four OpenStreetMap nodes
+  independently corroborated by Primary HealthCare’s November 2026 service charter; only OSM
+  fields reused under ODbL 1.0. Separate MT-OSM identifiers and primary-care classification;
+  see [source review](../data-requests/osm-mt-is.md).
+
 - **Registry.** The Medical Council keeps the registers of doctors (principal, provisional,
   temporary, specialist) and dentists, with a statutory duty "to keep, publish and update" them
   (Cap. 464 art. 10, VERIFIED [MT1]); online search and PDF lists, many addresses withheld
