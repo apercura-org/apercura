@@ -1,0 +1,46 @@
+{
+  "locale": "nl-NL",
+  "kind": "guide",
+  "slug": "huisarts-wisselen",
+  "title": "Hoe vind en kies ik een andere huisarts?",
+  "description": "Lees hoe u een nieuwe huisartsenpraktijk benadert, uw dossier laat overdragen en hulp bij uw zorgverzekeraar kunt vragen.",
+  "publishedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sources": [
+    {
+      "title": "Hoe verander ik van huisarts?",
+      "publisher": "Rijksoverheid",
+      "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/eerstelijnszorg/vraag-en-antwoord/eerstelijnszorg/ben-ik-vrij-om-zelf-een-huisarts-te-kiezen-en-hoe-verander-ik-van-huisarts",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Vraag eerst of de praktijk plaats heeft",
+      "paragraphs": [
+        "Informeer bij de huisartsenpraktijk of deze nieuwe patiënten inschrijft. Volgens de Rijksoverheid kan een praktijk bijvoorbeeld geen nieuwe patiënten aannemen wanneer zij vol zit of wanneer u buiten het verzorgingsgebied woont."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Regel uw dossier",
+      "paragraphs": [
+        "Als u een andere huisarts hebt gekozen, brengt u uw vorige praktijk daarvan op de hoogte. Vraag hoe uw medisch dossier aan de nieuwe praktijk kan worden overgedragen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Lukt het niet een huisarts te vinden?",
+      "paragraphs": [
+        "De Rijksoverheid verwijst u in dit geval naar uw zorgverzekeraar. Die kan u ondersteunen bij het zoeken naar een huisarts en zo nodig bemiddelen. Apercura toont openbare praktijkinformatie voor zover die voor het land beschikbaar is, maar bevestigt geen vrije plaatsen."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

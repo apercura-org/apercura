@@ -1,0 +1,46 @@
+{
+  "locale": "pl-PL",
+  "kind": "guide",
+  "slug": "jak-wybrac-lekarza-poz",
+  "title": "Jak wybrać lub zmienić lekarza podstawowej opieki zdrowotnej",
+  "description": "Sprawdź, gdzie złożyć deklarację wyboru lekarza POZ i gdzie znaleźć oficjalne informacje o zmianie przychodni.",
+  "publishedAt": "2026-12-06",
+  "updatedAt": "2026-12-06",
+  "sources": [
+    {
+      "title": "Jak wybrać lub zmienić świadczeniodawcę POZ",
+      "publisher": "Narodowy Fundusz Zdrowia",
+      "url": "https://pacjent.gov.pl/jak-wybrac-lub-zmienic-swiadczeniodawce-poz",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Deklaracja wyboru",
+      "paragraphs": [
+        "Wybór lekarza podstawowej opieki zdrowotnej odbywa się przez złożenie deklaracji. Oficjalny portal pacjent.gov.pl udostępnia odnośniki do aktualnych wzorów dokumentów oraz informacje o Internetowym Koncie Pacjenta."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kiedy zmienia się lekarza?",
+      "paragraphs": [
+        "Portal wyjaśnia, że można dokonać dwóch bezpłatnych zmian w roku kalendarzowym. W określonych sytuacjach, takich jak przeprowadzka lub zamknięcie przychodni, obowiązują dodatkowe możliwości zmiany."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Sprawdź aktualne zasady",
+      "paragraphs": [
+        "Przed złożeniem deklaracji przeczytaj zasady i wyjątki na stronie NFZ wskazanej poniżej. Opis zawiera także informacje dla opiekunów i odnośniki do dokumentów urzędowych."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
