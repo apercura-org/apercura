@@ -1,0 +1,46 @@
+{
+  "locale": "hr-HR",
+  "kind": "guide",
+  "slug": "izbor-lijecnika-obiteljske-medicine",
+  "title": "Kako izabrati ili promijeniti liječnika obiteljske medicine?",
+  "description": "Gdje provjeriti ugovorne ordinacije HZZO-a i na koja tri načina predati izjavu o izboru liječnika obiteljske medicine.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Pravo na slobodan izbor doktora primarne zdravstvene zaštite",
+      "publisher": "Hrvatski zavod za zdravstveno osiguranje",
+      "url": "https://hzzo.hr/pitanja-i-odgovori/15",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Provjerite ugovorne ordinacije",
+      "paragraphs": [
+        "HZZO na svojoj stranici objavljuje popis ugovornih timova primarne zdravstvene zaštite i lokacije ordinacija. U pravilu se liječnik bira prema mjestu prebivališta. Prije izbora provjerite može li vas ordinacija primiti."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kako predati izjavu",
+      "paragraphs": [
+        "Izbor se može obaviti u ordinaciji koju želite izabrati ili elektroničkom izjavom kroz uslugu HZZO-a u sustavu e-Građani. Treća mogućnost je predaja potpisanog i ovjerenog obrasca u nadležnoj jedinici HZZO-a."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Promjena liječnika",
+      "paragraphs": [
+        "HZZO navodi da se nakon godine dana od prethodnog izbora može promijeniti izabrani liječnik. Za uvjete izbora i eventualne posebne okolnosti provjerite aktualne upute HZZO-a."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

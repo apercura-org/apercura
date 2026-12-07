@@ -1,0 +1,46 @@
+{
+  "locale": "fr-CH",
+  "kind": "guide",
+  "slug": "franchise-assurance-maladie",
+  "title": "Franchise de l’assurance de base : comment fonctionne-t-elle ?",
+  "description": "Comprendre la différence entre prime et franchise, le montant de la franchise ordinaire et le moment où il est possible d’en changer.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Assurance-maladie : Franchises à option",
+      "publisher": "Office fédéral de la santé publique",
+      "url": "https://www.bag.admin.ch/fr/assurance-maladie-franchises-a-option",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "La franchise n’est pas la prime",
+      "paragraphs": [
+        "La franchise est un montant annuel fixe que l’assuré prend en charge sur les dépenses de soins concernées, en plus de la prime qu’il verse à son assureur. La franchise ordinaire est de 300 francs pour les adultes et de zéro franc pour les enfants."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Une franchise plus élevée",
+      "paragraphs": [
+        "Pour les adultes, choisir une franchise supérieure au montant ordinaire permet de bénéficier d’une réduction de prime. Le rabais maximal est limité par la législation. Il faut donc distinguer la cotisation d’assurance des dépenses à assumer lors des soins."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Quand changer de franchise ?",
+      "paragraphs": [
+        "Le changement de franchise ne prend effet qu’au début d’une année civile. Les assureurs ne proposent pas nécessairement toutes les options. Vérifiez auprès de votre caisse les choix disponibles et les modalités de changement."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

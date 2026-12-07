@@ -1,0 +1,47 @@
+{
+  "locale": "de-AT",
+  "kind": "guide",
+  "slug": "kassenarzt-wahlarzt-privatarzt",
+  "title": "Kassenarzt, Wahlarzt oder Privatarzt: Was ist der Unterschied?",
+  "description": "Was der Kassenvertrag in Österreich für die Abrechnung bedeutet und welche Fragen Sie vor einem Praxisbesuch klären können.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Kassen-, Wahl- oder Privatarzt?",
+      "publisher": "Österreichisches Gesundheitsportal",
+      "url": "https://www.gesundheit.gv.at/gesundheitsleistungen/arztbesuch/wahlarzt-kosten.html",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Vor der Terminvereinbarung",
+      "paragraphs": [
+        "Ob eine Ordination mit Ihrer Krankenkasse abrechnet, ist für die Kosten wichtiger als die Bezeichnung Allgemeinmedizin oder Facharztpraxis. Fragen Sie deshalb nach dem Vertrag mit Ihrem eigenen Versicherungsträger."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kassenordination und Wahlarzt",
+      "paragraphs": [
+        "Bei einer Kassenordination sind die vertraglich vereinbarten Leistungen über die Sozialversicherung gedeckt. Je nach Versicherungsträger kann ein Selbstbehalt anfallen. Nicht jede angebotene Leistung gehört zum Vertrag.",
+        "In einer Wahlarztordination zahlen Sie zunächst die Rechnung selbst. Anschließend können Sie bei Ihrer Kasse eine teilweise Rückerstattung beantragen. Erkundigen Sie sich vorab nach dem Honorar und bei der Kasse nach der möglichen Erstattung."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Privatordination",
+      "paragraphs": [
+        "Bei einer Privatordination besteht laut Gesundheitsportal kein Anspruch auf eine Kostenerstattung durch die gesetzliche Kasse. Klären Sie vor dem Besuch, ob der Termin als Kassenleistung, Wahlarztleistung oder Privatleistung abgerechnet wird."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

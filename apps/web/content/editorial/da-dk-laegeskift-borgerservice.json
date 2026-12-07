@@ -1,0 +1,46 @@
+{
+  "locale": "da-DK",
+  "kind": "guide",
+  "slug": "laegeskift-borgerservice",
+  "title": "Hvordan skifter man praktiserende læge i Danmark?",
+  "description": "Hvor du gennemfører et lægeskift, hvad sygesikringsgruppe 1 betyder, og hvilke forhold du bør afklare med Borgerservice inden skiftet.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Overvejer du at skifte læge?",
+      "publisher": "Patienthåndbogen på sundhed.dk",
+      "url": "https://www.sundhed.dk/borger/patienthaandbogen/sundhedsoplysning/medicininformationer/den-fejlbarlige-medicin/overvejer-du-at-skifte-laege/",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Hvor sker lægeskiftet?",
+      "paragraphs": [
+        "Du kan skifte praktiserende læge gennem Borgerservice i din kommune eller digitalt på borger.dk. Spørg Borgerservice om den aktuelle pris og betingelserne for skiftet."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Hvad betyder din sikringsgruppe?",
+      "paragraphs": [
+        "Som gruppe 1-sikret er du tilknyttet en bestemt læge eller lægepraksis. I gruppe 2 kan du vælge praktiserende læger og speciallæger uden henvisning, men du betaler selv en del af honoraret."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Henvisning til speciallæge",
+      "paragraphs": [
+        "For gruppe 1-sikrede er en henvisning fra egen læge hovedreglen ved konsultation hos en praktiserende speciallæge. Øjenlæger og øre-næse-halslæger er undtagelser. Afklar din sikringsgruppe, før du ændrer den eller vælger en anden praksis."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

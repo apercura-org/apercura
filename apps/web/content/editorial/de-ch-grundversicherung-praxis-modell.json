@@ -1,0 +1,46 @@
+{
+  "locale": "de-CH",
+  "kind": "guide",
+  "slug": "grundversicherung-praxis-modell",
+  "title": "Grundversicherung: Was bedeutet das Versicherungsmodell PRAXIS?",
+  "description": "Wie die eingeschränkte Wahl von Leistungserbringern funktioniert und welche neue Modellkategorie ab dem Prämienjahr 2027 verwendet wird.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Krankenversicherung: Versicherungsmodelle mit eingeschränkter Wahl der Leistungserbringer",
+      "publisher": "Bundesamt für Gesundheit",
+      "url": "https://www.bag.admin.ch/de/krankenversicherung-versicherungsmodelle-mit-eingeschraenkter-wahl-der-leistungserbringer",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Erste Anlaufstelle prüfen",
+      "paragraphs": [
+        "Bei einem Modell mit eingeschränkter Leistungserbringerwahl gelten die vereinbarten Zugangsvorgaben des Versicherers. In der Kategorie PRAXIS ist eine vorgegebene Arztpraxis oder ein Ärztezentrum die erste Anlaufstelle."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Neue Bezeichnung ab 2027",
+      "paragraphs": [
+        "Das Bundesamt für Gesundheit erläutert, dass die früheren Kategorien Hausarzt und HMO im Prämienrechner für das Prämienjahr 2027 unter PRAXIS zusammengefasst werden. Das bedeutet nicht, dass jede beliebige Praxis zu Ihrem Modell gehört."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Vor dem Praxiswechsel",
+      "paragraphs": [
+        "Vergleichen Sie die Praxis, die Sie im Verzeichnis finden, mit den Vorgaben Ihres Versicherers. Klären Sie, welche Anlaufstelle Ihr Vertrag vorsieht und wie eine Weiterleitung an eine Fachpraxis organisiert wird."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

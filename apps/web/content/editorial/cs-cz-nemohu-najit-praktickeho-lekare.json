@@ -1,0 +1,46 @@
+{
+  "locale": "cs-CZ",
+  "kind": "guide",
+  "slug": "nemohu-najit-praktickeho-lekare",
+  "title": "Nemohu najít praktického lékaře: na koho se obrátit?",
+  "description": "Jak postupovat při hledání registrujícího praktického lékaře a kdy požádat o pomoc svou zdravotní pojišťovnu.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Registrující lékař",
+      "publisher": "Národní zdravotnický informační portál",
+      "url": "https://www.nzip.cz/kategorie/58-vas-registrujici-lekar",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Když vás ordinace nemůže přijmout",
+      "paragraphs": [
+        "Pokud se vám nedaří najít praktického lékaře, který vás přijme do péče, kontaktujte svou zdravotní pojišťovnu. Podle NZIP má pojišťovna zajistit potřebnou péči prostřednictvím svých smluvních poskytovatelů."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Výběr konkrétního lékaře",
+      "paragraphs": [
+        "Registrujícího poskytovatele si můžete zvolit. Pokud má poskytovatel v daném oboru více lékařů, můžete se registrovat ke konkrétnímu lékaři."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Registrace není totéž co vyhledání ordinace",
+      "paragraphs": [
+        "Registrace není povinná, některé výkony jsou však z veřejného zdravotního pojištění hrazeny právě u registrujícího lékaře. Při hledání v adresáři si ověřte u ordinace, zda přijímá nové pacienty, a při neúspěchu požádejte o pomoc pojišťovnu."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

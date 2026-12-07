@@ -1,0 +1,46 @@
+{
+  "locale": "it-CH",
+  "kind": "guide",
+  "slug": "fattura-medica-terzo-garante-pagante",
+  "title": "Fatture mediche in Svizzera: terzo garante e terzo pagante",
+  "description": "Come distinguere una fattura da pagare personalmente da una fattura trasmessa all’assicuratore nel sistema dell’assicurazione di base.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Assicurazione malattie: L’essenziale in breve",
+      "publisher": "Ufficio federale della sanità pubblica",
+      "url": "https://www.bag.admin.ch/it/assicurazione-malattie-lessenziale-in-breve",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Due modalità di fatturazione",
+      "paragraphs": [
+        "L’UFSP distingue due modalità di remunerazione nell’assicurazione di base. Nel sistema del terzo garante il paziente paga il fornitore e chiede poi all’assicuratore il rimborso delle prestazioni riconosciute."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Il terzo pagante",
+      "paragraphs": [
+        "Quando fornitore e assicuratore si accordano per il pagamento diretto, è l’assicuratore a remunerare il fornitore. L’UFSP cita come esempi fatture ospedaliere e medicinali."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Prima della visita",
+      "paragraphs": [
+        "Chiedete allo studio o alla struttura quale sistema di fatturazione applica. Il metodo di pagamento non elimina la partecipazione ai costi dell’assicurato: l’assicurazione di base prevede franchigia e aliquota percentuale, oltre agli altri contributi previsti."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

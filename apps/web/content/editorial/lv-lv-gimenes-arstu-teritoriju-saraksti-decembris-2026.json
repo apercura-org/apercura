@@ -1,0 +1,47 @@
+{
+  "locale": "lv-LV",
+  "kind": "news",
+  "slug": "gimenes-arstu-teritoriju-saraksti-decembris-2026",
+  "title": "NVD 3. decembrī papildinājis ģimenes ārstu teritoriju sarakstus",
+  "description": "Nacionālā veselības dienesta vietnē pievienoti reģionālie ģimenes ārstu saraksti, kas palīdz noskaidrot praksi pēc deklarētās adreses.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "eventDate": "2026-12-03",
+  "sources": [
+    {
+      "title": "Ģimenes ārsti atbilstoši teritorijām",
+      "publisher": "Nacionālais veselības dienests",
+      "url": "https://www.vmnvd.gov.lv/lv/gimenes-arsti-atbilstosi-teritorijam",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kas publicēts decembrī?",
+      "paragraphs": [
+        "NVD ģimenes ārstu teritoriju lapā Rīgas, Kurzemes un Latgales reģionu sarakstiem norādīts pievienošanas datums 2026. gada 3. decembris. Pati lapa atjaunināta 4. decembrī."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kā atrast atbilstošu praksi",
+      "paragraphs": [
+        "Saraksti palīdz orientēties pēc deklarētās dzīvesvietas. Lai noskaidrotu, pie kura ārsta var reģistrēties, NVD iesaka sazināties ar dienestu pa informatīvo tālruni vai e-pastu, kas norādīts oficiālajā lapā."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Ja reģistrācija tiek atteikta",
+      "paragraphs": [
+        "NVD aicina ziņot dienestam, ja teritoriālais ģimenes ārsts atsaka reģistrāciju. Saraksta atjaunināšana pati par sevi nenozīmē jaunas ārstu vietas vai brīvus pierakstus."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

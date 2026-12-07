@@ -1,0 +1,46 @@
+{
+  "locale": "de-DE",
+  "kind": "guide",
+  "slug": "terminservicestelle-ueberweisung-vermittlungscode",
+  "title": "Facharzttermin über 116117: Brauche ich einen Vermittlungscode?",
+  "description": "Welche Unterlagen die Terminservicestelle für Facharzttermine benötigt und für welche Arztgruppen keine Überweisung nötig ist.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Stärkung der Patientenrechte",
+      "publisher": "Bundesministerium für Gesundheit",
+      "url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/staerkung-der-patientenrechte",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Terminvermittlung statt Wunschpraxis",
+      "paragraphs": [
+        "Die Terminservicestellen der Kassenärztlichen Vereinigungen vermitteln Termine. Sie erreichen den Dienst telefonisch unter 116117 oder über dessen Online-Angebot. Eine Vermittlung zu einer bestimmten Wunschpraxis ist dabei nicht vorgesehen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Überweisung und Code",
+      "paragraphs": [
+        "Für die Terminvermittlung zu einer Facharztpraxis wird im Allgemeinen eine Überweisung mit Vermittlungscode benötigt. Der Code belegt, dass eine Überweisung ausgestellt wurde. Fragen Sie die überweisende Praxis, falls Ihnen der Code fehlt."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Ausnahmen von der Überweisung",
+      "paragraphs": [
+        "Für die Vermittlung zu Hausarztpraxen, Kinder- und Jugendärzten, Augenärzten, Frauenärzten und Psychotherapeuten ist keine Überweisung erforderlich. Die Terminservicestellen helfen außerdem bei der Suche nach einer dauerhaft betreuenden Hausarzt- oder Kinderarztpraxis."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

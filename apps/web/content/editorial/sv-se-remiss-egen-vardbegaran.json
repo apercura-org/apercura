@@ -1,0 +1,46 @@
+{
+  "locale": "sv-SE",
+  "kind": "guide",
+  "slug": "remiss-egen-vardbegaran",
+  "title": "Remiss eller egen vårdbegäran: vad behöver mottagningen?",
+  "description": "Så kontrollerar du om en specialistmottagning kräver remiss, om egen vårdbegäran är möjlig och vad som gäller mellan regioner.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Remiss och egen vårdbegäran",
+      "publisher": "1177",
+      "url": "https://www.1177.se/stockholm/sa-fungerar-varden/att-valja-vardmottagning/remiss/",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kontrollera mottagningens regler",
+      "paragraphs": [
+        "Regionerna har olika regler för remisser. Fråga den mottagning du vill besöka om du behöver en remiss från vården eller om en egen vårdbegäran kan användas."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Så fungerar egen vårdbegäran",
+      "paragraphs": [
+        "En egen vårdbegäran, även kallad egenremiss, är en förfrågan till mottagningen. Du beskriver med egna ord varför du söker vård. I vissa regioner kan den skickas via inloggat läge på 1177. Mottagningen bedömer förfrågan innan en eventuell kallelse."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Om du väljer en annan region",
+      "paragraphs": [
+        "När du själv söker specialiserad öppenvård i en annan region behöver du kontrollera reglerna i både din hemregion och den region du vill besöka. En egen vårdbegäran över regiongränsen är möjlig bara när ingen av regionerna kräver remiss."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

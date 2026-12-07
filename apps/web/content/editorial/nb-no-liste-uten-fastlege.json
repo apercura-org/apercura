@@ -1,0 +1,46 @@
+{
+  "locale": "nb-NO",
+  "kind": "guide",
+  "slug": "liste-uten-fastlege",
+  "title": "Hva betyr det å stå på en liste uten fast lege?",
+  "description": "Slik fungerer tilknytningen til et legekontor uten fast lege, hvem som har ansvar for tilbudet og hvor du kan lete etter en annen fastlege.",
+  "publishedAt": "2026-12-07",
+  "updatedAt": "2026-12-07",
+  "sources": [
+    {
+      "title": "Rett til fastlege",
+      "publisher": "Helfo via Helsenorge",
+      "url": "https://www.helsenorge.no/fastlegen/om/rett-til-fastlege/",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Du er fortsatt tilknyttet et legekontor",
+      "paragraphs": [
+        "En liste uten fast lege betyr ikke at tilknytningen til et legekontor er borte. Ifølge Helsenorge vil en vikar ofte ivareta fastlegens ansvar. Det kan også være andre leger i kommunen som har dette ansvaret."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Søk etter en annen fastlege",
+      "paragraphs": [
+        "Du kan velge fastlege utenfor bostedskommunen. På Helsenorge kan du finne og bytte fastlege eller stille deg i kø dersom den ønskede legen ikke har ledig plass."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kommunens ansvar",
+      "paragraphs": [
+        "Kommunen har ansvar for tilbudet av allmennlegetjenester. Hvis det ikke finnes ledige fastleger i kommunen og du ønsker å klage på dette, skal klagen rettes til kommunen. Et legekontor i en katalog er ikke i seg selv en bekreftelse på ledig plass."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
