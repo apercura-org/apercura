@@ -32,19 +32,17 @@ for their registers of people still stand).
 
 ## Tracking
 
-Update a row the day something happens. Status: `not sent`, `sent`, `extended`, `answered`,
-`appealed`, `closed`. A receipt, a registration number or a forwarding is written in the Answer
-column and leaves the status at `sent`; `answered` means a reply on the substance that does not
-settle the request yet; `closed` means it is settled, and then the Outcome is set. Outcome:
-`granted`, `granted with conditions`, `refused`, `no answer`, or `answered: no list` (the body
-keeps no such list, or points to a public page or directory instead). A letter sent to several
-bodies at once keeps one row, and a body that answers gets its own row below it.
+**Historical table; no new administrative updates here.** The authoritative live request and
+response log is `requests/replies.md` in the organisation's private repository
+`apercura-org/apercura-data`, as defined in both repositories' AGENTS.md files. Record new
+replies, request identifiers, deadlines, drafting and administrative prerequisites privately.
+Do not open public issues or PRs merely to track a request or response.
 
-Raw files that publishers send in answer (a list, a workbook, a PDF) are never committed here: they
-are kept, each with its provenance (who sent it, when, in answer to which request, and under which
-terms), in the organisation's private repository `apercura-data`. They may hold personal data
-(names and e-mail addresses of staff, for example) and are never published; an import reads only
-the fields a licence allows.
+A public source being visible is not a re-use grant. Only when a source is genuinely usable,
+document its technical source, confirmed re-use basis, attribution, allowed fields and coverage
+limits in the public implementation issue and market documentation. Keep the original permission,
+correspondence and raw received files with their provenance in the private repository. No
+personal fields or raw registry records belong in this repository or its fixtures.
 
 | Market (launch #)  | Registry and letter                                                                             | Recipient                                                    | Channel                                                                                                     | Legal basis                                                          | Status   | Date sent  | Answer                                                                                                                                                                                                                                  | Outcome                 |
 | ------------------ | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
@@ -101,7 +99,7 @@ the fields a licence allows.
 
 ## How to send
 
-1. **Only once the legal entity exists.** Replace every placeholder (`{{PUBLISHER_NAME}}`,
+1. **Only with explicit authorization to send, and a confirmed applicant identity.** Replace every placeholder (`{{PUBLISHER_NAME}}`,
    `{{PUBLISHER_ADDRESS}}`, `{{CONTACT_EMAIL}}`, `{{PUBLICATION_DIRECTOR}}`) with the values the
    legal pages print (`LEGAL_*` configuration, `apps/web/src/lib/legal.ts`); the German chamber
    letter also has `{{CHAMBER_NAME}}` and `{{CHAMBER_ADDRESS}}`. Never send a letter that still
@@ -118,15 +116,16 @@ the fields a licence allows.
    page, and the registered-post or burofax receipt where the letter says to send by post. The
    date sent is the day the email left, or the post receipt date. Files received in answer go to
    the private repository `apercura-data` (see [Tracking](#tracking)).
-7. **Write the date sent in the table**, and the date the deadline falls (below).
-8. **Follow up the day after the deadline** with a one-line reminder quoting the date sent and the
+7. **Record the date sent and response deadline privately**, in the private request tracker.
+8. **Prepare a possible follow-up after the deadline**; send it only with explicit authorization.
+   A reminder may quote the date sent and the
    article giving the deadline; if a second deadline passes, or the answer is a refusal without
    reasons, use the redress route the letter names. Silence counts as a refusal in Spain (REPS)
    and can be appealed straight away.
-9. **Record the outcome**, summarised in a line, in the table. No names of officials or other
-   personal data in this repository: keep the correspondence itself in the publisher's records.
-10. **If a licence is granted**, add its text, conditions and attribution wording to ADR 0002 (the
-    market's section and the launch order) before any import is written.
+9. **Record the outcome privately** in `apercura-data/requests/replies.md`. Do not publish
+   correspondence or administration details.
+10. **If a licence is granted**, keep the original privately and document its public re-use
+    basis, conditions and attribution in ADR 0002 before any import is written.
 
 ## Response deadlines
 
