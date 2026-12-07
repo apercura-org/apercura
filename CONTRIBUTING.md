@@ -14,9 +14,12 @@ other locales translate it).
 
 ## Workflow
 
-1. Pick or open an issue first, so the work is discussed before it is written.
-2. Create a branch named `issue-<number>-<slug>`, for example `issue-12-practitioner-search`.
-3. Keep pull requests focused on one issue and reference it (`Closes #12`).
+1. Maintainers track planned work in the private backlog; do not create duplicate tracking
+   issues. Contributors can report bugs or discuss proposals through GitHub issues when needed.
+2. Create a focused branch named `task-<slug>`, or `issue-<number>-<slug>` when working on an
+   existing issue.
+3. Keep pull requests focused on one task. Reference and close an existing issue only when
+   the PR really resolves it. A new issue is not required for a PR.
 
 ## Commits
 
