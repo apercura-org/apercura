@@ -69,3 +69,8 @@ exists (see [`README.md`](README.md#how-to-send)).
 phone of the licence data) and VĮ Registrų centras (the current address points). VASPVT
 acknowledged it the same day and will examine it within the legal deadline. Tracking:
 [README](README.md#tracking).
+
+**7 December 2026 (VVKT):** the agency asked for a formal request specifying the applicant company
+name, company details and legal entity code, addressed to its official mailbox. No dataset or
+permission to reuse it has been provided. This is a procedural reply, not a refusal or grant.
+The applicant identity requirements remain unresolved; no follow-up has been sent.
