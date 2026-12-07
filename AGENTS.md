@@ -45,8 +45,10 @@ synthetic: never commit real registry or patient data.
 
 From [CONTRIBUTING.md](./CONTRIBUTING.md) and practice:
 
-- **One issue, one branch, one PR.** Open or pick an issue first; branch `issue-<n>-<slug>`; the PR
-  closes it (`Closes #<n>`). Keep PRs small.
+- **One task, one branch, one PR.** The maintainer backlog is the private
+  `apercura-org/apercura-data/TODO.md`. Read and update it; do not create GitHub tracking
+  issues by default. Use `task-<slug>` (or `issue-<n>-<slug>` for an existing reported issue),
+  keep PRs focused, and reference an existing issue only when relevant.
 - **English everywhere in the repository**: code, comments, docs, commits, branches, issues, PRs.
 - **No hard-coded user-facing text.** It goes through next-intl, in every catalog of
   `apps/web/messages/` (`en.json` is the source; every other locale gets its translation).
@@ -80,7 +82,7 @@ Data changes reach production only through **release tasks**: one file each in
 by the scheduler every 15 minutes
 ([docs/data-import.md, "Release tasks"](./docs/data-import.md#release-tasks)).
 
-- File `<issue on 4 digits>-<id>.ts` (`0386-386-es-reimport.ts` for `386-es-reimport`). **Append
+- File `<issue or PR number on 4 digits>-<id>.ts` (`0386-386-es-reimport.ts` for `386-es-reimport`). **Append
   only**: never rename, renumber, edit or remove a task; to run something again, add a new id.
 - `markets` is for **re-imports only**; a skip is final, so a market's first import never has it.
 - `--force` when the change is in the code, not the files (an unchanged file is skipped).
@@ -145,8 +147,8 @@ outage. Details: [docs/deploy-vps.md, "Deploys gated on CI"](./docs/deploy-vps.m
   response; record its actual decision and next prerequisite, not assumed permission. Archive
   raw files with provenance; never commit real registry records or personal data here.
 - The public [data-requests documentation](./docs/data-requests/README.md) is a historical source
-  study and set of generic templates, not the live administrative tracker. Open a public
-  implementation issue only when the source is genuinely usable; publish only its technical
+  study and set of generic templates, not the live administrative tracker. Open a focused
+  public implementation PR only when the source is genuinely usable; publish only its technical
   source and re-use facts, not the correspondence. If a permission cannot be safely summarized
   publicly, clarify its conditions before implementation.
 - **No correspondence by default:** do not send emails, reminders, letters or forms unless the
@@ -155,46 +157,17 @@ outage. Details: [docs/deploy-vps.md, "Deploys gated on CI"](./docs/deploy-vps.m
 - Production cannot read the private data repository yet (it needs a read token configured in
   the hosting platform).
 
-## Where things stand (December 2026)
+## Where things stand
 
-For the actual coverage of named physicians, distinct from establishment pages, see
-[the coverage audit](./docs/doctor-coverage.md).
-
-Open:
-
-- [#388](https://github.com/apercura-org/apercura/issues/388) Switzerland: practitioner pages from
-  Refdata's Partner-refdatabase, under its written agreement of 4 December 2026. Credit Refdata and
-  do not alter the reference data.
-- [#389](https://github.com/apercura-org/apercura/issues/389) Switzerland: hospitals from the
-  FOPH's 2024 figures, now that the FOPH allows re-use.
-- [#390](https://github.com/apercura-org/apercura/issues/390) Lists left out of production runs:
-  Estonian pharmacies, Lombardy and Piedmont, Ireland's HSE layers.
-- [#391](https://github.com/apercura-org/apercura/issues/391) Sweden: Stockholm's file, and a
-  national source (Inera / 1177).
-- [#392](https://github.com/apercura-org/apercura/issues/392) The import date shown is not refreshed
-  after a successful re-import.
-
-Recently shipped:
-
-- Postcode search in every market (#367, #379).
-- France: practitioners placed at their Ameli practice address (#371).
-- Slovenia: doctors at their real practice locations (#373).
-- Spain: Catalonia's care homes and phones (#375), its re-import approved within 25% (#386, #387).
-- Germany: practices from OpenStreetMap, under the ODbL with an export (#377).
-- UK: CQC phones read without their leading zero (#365).
-- CI: Chromium installed without apt (#381).
-- The public import status route (#385).
-
-Blocked outside the code:
-
-- Geneva's SITG refuses the production server's address. A letter has been sent; meanwhile the three
-  Geneva lists are switched off with `ETL_CH_SCHEDULE_ARGS`
-  ([how](./docs/data-import.md#genevas-lists-from-the-production-server)).
-- Error tracking (Bugsink) is not deployed yet ([docs/monitoring.md](./docs/monitoring.md#error-tracking)).
+The active backlog, blockers, decisions and completed work are tracked in the organisation's
+private `apercura-data/TODO.md` (not a parallel list here, nor new tracking issues). Closed
+historical issues remain references, not proof that an external prerequisite was resolved.
+For named-physician versus establishment coverage, see [the coverage audit](./docs/doctor-coverage.md);
+for actual import state, read the public status endpoint.
 
 ## Working method
 
-- Small PRs, one issue each.
+- Small PRs, one task each; update the private backlog after verifying the result.
 - For a production problem, read `/api/status/imports` first, then build a faithful local
   reproduction: production-like data, run as `apercura_etl`.
 - Never weaken a circuit breaker to get a run through. Measure, then approve within a bound.

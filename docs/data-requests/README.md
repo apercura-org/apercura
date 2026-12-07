@@ -40,7 +40,7 @@ Do not open public issues or PRs merely to track a request or response.
 
 A public source being visible is not a re-use grant. Only when a source is genuinely usable,
 document its technical source, confirmed re-use basis, attribution, allowed fields and coverage
-limits in the public implementation issue and market documentation. Keep the original permission,
+limits in the public implementation PR and market documentation. Keep the original permission,
 correspondence and raw received files with their provenance in the private repository. No
 personal fields or raw registry records belong in this repository or its fixtures.
 

@@ -27,7 +27,7 @@ and opens a signed editorial PR; full CI is required before merging. The catalog
 source references and stale initial news. All claims are checked by the editor;
 source validation is not a substitute for that review.
 
-Keep each issue, signed branch and PR small. Validate with the catalog unit tests,
+Keep each task, signed branch and PR small; do not create daily tracking issues. Validate with the catalog unit tests,
 the guide accessibility and metadata tests, and the normal full CI before merge.
 The footer, index, canonical article metadata, source links, structured data and
 the market's static sitemap are generated from accepted articles only.
