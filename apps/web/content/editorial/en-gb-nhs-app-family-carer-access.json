@@ -1,0 +1,46 @@
+{
+  "locale": "en-GB",
+  "kind": "guide",
+  "slug": "nhs-app-family-carer-access",
+  "title": "NHS App: applying to help another adult with their health services",
+  "description": "How adults registered at the same GP surgery in England can request family and carer access in the NHS App and who decides the request.",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "sources": [
+    {
+      "title": "Apply for family and carer access in the NHS App: Terms of use",
+      "publisher": "NHS England",
+      "url": "https://www.nhs.uk/nhs-services/gps/health-services-for-someone-else-family-carer-access/apply-for-family-carer-access-nhs-app/terms-of-use/",
+      "checkedAt": "2026-12-09"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Who can apply",
+      "paragraphs": [
+        "People aged 16 or older can use this service to request access for another person aged at least 16. Both must be registered with the same GP practice in England. The person must know about the request and consent to it if they have capacity."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "What the request can cover",
+      "paragraphs": [
+        "Where the service is available, you can request permission to help with appointments, repeat prescriptions or records. It is free to apply and requires a verified NHS login. The available services depend on the practice."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Who decides",
+      "paragraphs": [
+        "The GP practice, not the app, reviews the application and verifies consent or considers capacity and the patient's interests where appropriate. The practice decides what access to grant, if any. Contact the practice for questions about your application."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
