@@ -1,0 +1,46 @@
+{
+  "locale": "sl-SI",
+  "kind": "guide",
+  "slug": "narocanje-z-napotnico",
+  "title": "Kako se naročiti na pregled z napotnico?",
+  "description": "Načini naročanja v Sloveniji, roki za predložitev napotnice in kaj preveriti pred izbiro izvajalca zdravstvene storitve.",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "sources": [
+    {
+      "title": "Naročanje na zdravstvene storitve, čakalne dobe in ordinacijski časi",
+      "publisher": "ZZZS",
+      "url": "https://zavarovanec.zzzs.si/pravice-do-zdravstvenih-storitev/narocanje-na-zdravstvene-storitve-cakalne-dobe-in-ordinacijski-casi/",
+      "checkedAt": "2026-12-09"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kako oddati napotnico",
+      "paragraphs": [
+        "Na pregled se lahko naročite prek sistema eNaročanje, po elektronski pošti, prek spletne strani izvajalca, po telefonu, po pošti ali osebno. Naroči vas lahko tudi zdravnik, ki je izdal napotnico."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Rok za predložitev",
+      "paragraphs": [
+        "Rok je odvisen od stopnje nujnosti na napotnici: pri oznaki nujno najpozneje naslednji dan, pri zelo hitro v sedmih dneh, pri hitro ali redno v 21 dneh po izdaji. To so roki za predložitev napotnice, ne termini pregleda."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Izbira izvajalca",
+      "paragraphs": [
+        "Pred naročanjem primerjajte objavljene čakalne dobe za konkretno storitev. ZZZS opozarja, da se lahko med izvajalci precej razlikujejo."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

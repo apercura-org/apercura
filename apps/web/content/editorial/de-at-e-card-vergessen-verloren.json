@@ -1,0 +1,46 @@
+{
+  "locale": "de-AT",
+  "kind": "guide",
+  "slug": "e-card-vergessen-verloren",
+  "title": "e-card vergessen oder verloren: Was tun beim Arztbesuch?",
+  "description": "Wie Sie in Österreich Ihren Versicherungsanspruch auch ohne mitgebrachte e-card prüfen lassen und eine verlorene Karte ersetzen.",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09",
+  "sources": [
+    {
+      "title": "Die e-card",
+      "publisher": "Österreichisches Gesundheitsportal",
+      "url": "https://www.gesundheit.gv.at/gesundheitsleistungen/arztbesuch/e-card.html",
+      "checkedAt": "2026-12-09"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Wenn die Karte zu Hause liegt",
+      "paragraphs": [
+        "Auch ohne mitgebrachte e-card kann die Ordination Ihre Sozialversicherungsnummer manuell erfassen und damit den Versicherungsstatus prüfen. Halten Sie die Nummer bereit."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Karte nachreichen",
+      "paragraphs": [
+        "Manche Ordinationen verlangen zunächst eine Kaution. Wird die Karte nachgereicht, erhalten Sie diese laut Gesundheitsportal zurück. Bringen Sie die Karte beim nächsten Besuch mit."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Bei Verlust oder Diebstahl",
+      "paragraphs": [
+        "Melden Sie den Verlust unverzüglich Ihrer Sozialversicherung. Diese veranlasst die Zusendung einer neuen Karte. Teilen Sie der Ordination Ihre Versicherungsnummer mit, falls Sie vorher einen Arztbesuch benötigen. Für eine Ersatzkarte kann eine Gebühr anfallen."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
