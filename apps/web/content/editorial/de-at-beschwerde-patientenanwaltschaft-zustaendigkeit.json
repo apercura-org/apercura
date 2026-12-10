@@ -1,0 +1,46 @@
+{
+  "locale": "de-AT",
+  "kind": "guide",
+  "slug": "beschwerde-patientenanwaltschaft-zustaendigkeit",
+  "title": "Patientenanwaltschaft: Wohin bei einer Beschwerde?",
+  "description": "Welche Patientenanwaltschaft in Österreich zuständig ist und welche Anlaufstellen bei Fragen zur Arztpraxis helfen können.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "sources": [
+    {
+      "title": "Die Rechte der Patientinnen und Patienten | Gesundheitsportal",
+      "publisher": "Öffentliches Gesundheitsportal Österreich",
+      "url": "https://www.gesundheit.gv.at/gesundheitsleistungen/arztbesuch/patientenrechte.html",
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Welche Stelle ist zuständig?",
+      "paragraphs": [
+        "Bei einer Beschwerde über eine Gesundheitseinrichtung ist deren Standort entscheidend, nicht Ihr Wohnort. Jedes Bundesland hat eine unabhängige Patientenanwaltschaft. Deren Leistungen sind kostenlos."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Geht es um eine Ordination oder ein Spital?",
+      "paragraphs": [
+        "Die Patientenanwaltschaften sind überwiegend für Spitäler zuständig. In Wien, Niederösterreich, Kärnten, Burgenland, Steiermark und Vorarlberg umfasst die Zuständigkeit laut Gesundheitsportal auch niedergelassene Ärztinnen und Ärzte."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Weitere Anlaufstellen",
+      "paragraphs": [
+        "Beschwerden über niedergelassene Ärztinnen und Ärzte können Sie auch an die Ombudsstelle der jeweiligen Landesärztekammer richten. Bei Fragen zur Sozialversicherung ist die Ombudsstelle Ihres Versicherungsträgers eine weitere Anlaufstelle. Die Patientenanwaltschaft übernimmt keine gerichtliche Vertretung."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

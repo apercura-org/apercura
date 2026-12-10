@@ -1,0 +1,46 @@
+{
+  "locale": "nl-BE",
+  "kind": "guide",
+  "slug": "gmd-overdragen-nieuwe-huisarts",
+  "title": "Van huisarts veranderen: wat gebeurt er met uw GMD?",
+  "description": "Hoe u bij een nieuwe huisarts in België de overname van uw globaal medisch dossier vraagt en wat die overdracht kost.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "sources": [
+    {
+      "title": "Dankzij een globaal medisch dossier (GMD) kan u goedkoper naar de huisarts | RIZIV",
+      "publisher": "RIZIV",
+      "url": "https://www.riziv.fgov.be/nl/thema-s/verzorging-kosten-en-terugbetaling/financiele-toegankelijkheid/dankzij-een-globaal-medisch-dossier-gmd-kan-u-goedkoper-naar-de-huisarts?trk=article-ssr-frontend-pulse_little-text-block",
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Moet u bij dezelfde huisarts blijven?",
+      "paragraphs": [
+        "U kiest zelf bij welke huisarts u een globaal medisch dossier laat beheren. Een GMD betekent niet dat u verplicht bij die huisarts moet blijven."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Hoe vraagt u de overdracht?",
+      "paragraphs": [
+        "Vraag bij een raadpleging aan uw nieuwe vaste huisarts om het beheer van uw GMD over te nemen. De nieuwe huisarts regelt de overdracht met de vorige huisarts. Voor die overdracht betaalt u geen bijkomende kosten."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Als u tijdelijk een andere huisarts raadpleegt",
+      "paragraphs": [
+        "Het RIZIV legt uit dat een hogere terugbetaling bij een huisarts buiten de groepering van uw vaste huisarts in principe niet geldt, tenzij die huisarts uw GMD mag raadplegen en u daarvoor toestemming hebt gegeven."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

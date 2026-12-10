@@ -1,0 +1,46 @@
+{
+  "locale": "sl-SI",
+  "kind": "guide",
+  "slug": "izgubljena-kartica-zdravstvenega-zavarovanja",
+  "title": "Izgubljena kartica zdravstvenega zavarovanja: kako do nove?",
+  "description": "Kako pri ZZZS naročiti nadomestno kartico za uporabo v Sloveniji in kaj uporabiti med čakanjem na novo kartico.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "sources": [
+    {
+      "title": "Naročilo nove slovenske kartice zdravstvenega zavarovanja (za storitve v Sloveniji) - Portal za zavarovance",
+      "publisher": "ZZZS",
+      "url": "https://zavarovanec.zzzs.si/e-storitve-zzzs/narocilo-nove-slovenske-kartice-zdravstvenega-zavarovanja-za-storitve-v-sloveniji/",
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kdaj naročiti nadomestno kartico?",
+      "paragraphs": [
+        "Če kartico zdravstvenega zavarovanja izgubite, če ne deluje ali se spremenijo podatki, vidni na kartici, lahko prek spletne storitve ZZZS naročite nadomestno. Uspešno naročilo razveljavi prejšnjo kartico."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kaj uporabiti do prejema kartice?",
+      "paragraphs": [
+        "Po oddaji uspešnega naročila prejmete po elektronski pošti začasno potrdilo. Za uveljavljanje zdravstvenih storitev ga lahko uporabite skupaj z osebnim dokumentom."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Ne zamenjajte dveh postopkov",
+      "paragraphs": [
+        "Če je izdaja plačljiva, ZZZS pošlje račun po elektronski pošti. Naročilo je namenjeno zamenjavi kartice za storitve v Sloveniji, ne prvi izdaji ali naročilu evropske kartice za tujino."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "locale": "fr-CH",
+  "kind": "guide",
+  "slug": "suspension-couverture-accidents-lamal",
+  "title": "Assurance-maladie suisse : suspendre la couverture accidents",
+  "description": "Dans quelles conditions demander à sa caisse-maladie de suspendre la couverture accidents lorsque celle-ci est déjà assurée par l'employeur.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "sources": [
+    {
+      "title": "Assurance-maladie : Assurés pouvant suspendre le risque accidents",
+      "publisher": "Office fédéral de la santé publique",
+      "url": "https://www.bag.admin.ch/fr/assurance-maladie-assures-pouvant-suspendre-le-risque-accidents",
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Qui peut demander la suspension ?",
+      "paragraphs": [
+        "Si vous bénéficiez déjà d'une assurance complète contre les accidents professionnels et non professionnels selon la LAA, vous pouvez demander de retirer la couverture accidents de votre assurance-maladie obligatoire."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Comment procéder auprès de la caisse ?",
+      "paragraphs": [
+        "Adressez votre demande à votre assureur-maladie en joignant une preuve de votre couverture complète selon la LAA. La suspension peut commencer au plus tôt le premier jour du mois suivant la demande et entraîne une réduction de prime."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "En cas de changement de travail",
+      "paragraphs": [
+        "Si vous n'êtes plus salarié ou si vous travaillez moins de huit heures par semaine, vérifiez votre couverture accidents avec votre caisse-maladie. L’OFSP invite les assurés à consulter leur caisse pour les questions propres à leur situation."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

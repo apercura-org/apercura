@@ -1,0 +1,46 @@
+{
+  "locale": "et-EE",
+  "kind": "guide",
+  "slug": "ravikindlustuse-kehtivuse-kontroll",
+  "title": "Kuidas kontrollida ravikindlustuse kehtivust?",
+  "description": "Kolm võimalust oma ravikindlustuse kehtivuse kontrollimiseks Eestis enne perearstikeskuse või muu raviasutuse külastust.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "sources": [
+    {
+      "title": "Ravikindlustus | Tervisekassa",
+      "publisher": "Tervisekassa",
+      "url": "https://tervisekassa.ee/inimesele/ravikindlustus",
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kust kontrollida kindlustust?",
+      "paragraphs": [
+        "Ravikindlustuse kehtivust saab kontrollida Terviseportaalis või riigiportaalis eesti.ee. Riigiportaalis otsige teenust „Arvelduskonto ja andmed Tervisekassas“."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kui te ei saa portaali kasutada",
+      "paragraphs": [
+        "Tervisekassa võimaldab kontrollida kindlustuse kehtivust ka klienditelefoni teel. Ajakohase telefoninumbri leiate Tervisekassa ravikindlustuse teabelehelt."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Miks kehtivust eraldi kontrollida?",
+      "paragraphs": [
+        "Kindlustuse õigus sõltub muu hulgas elamisõigusest ja kindlustuse alusest. Tervisekassa ametlikult teabelehelt saab tutvuda eri kindlustusalustega. Pelgalt raviasutuse leidmine ei näita teie ravikindlustuse kehtivust."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

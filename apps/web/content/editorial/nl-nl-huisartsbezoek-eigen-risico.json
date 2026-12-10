@@ -1,0 +1,46 @@
+{
+  "locale": "nl-NL",
+  "kind": "guide",
+  "slug": "huisartsbezoek-eigen-risico",
+  "title": "Huisarts en eigen risico: welke kosten tellen mee?",
+  "description": "Een bezoek aan de huisarts valt niet onder het verplichte eigen risico. Voor aanvullend onderzoek of medicijnen kan dat anders zijn.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "sources": [
+    {
+      "title": "Moet ik de huisartskosten zelf betalen? | Rijksoverheid.nl",
+      "publisher": "Rijksoverheid",
+      "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/eerstelijnszorg/huisartskosten-op-zorgnota",
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Betaal ik eigen risico bij de huisarts?",
+      "paragraphs": [
+        "De zorgverzekeraar betaalt de rekening voor huisartsenzorg rechtstreeks aan de huisarts. Uw bezoek aan de huisarts gaat niet van het verplichte eigen risico af. Dat geldt ook voor zorg op de huisartsenpost."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wat als de huisarts onderzoek aanvraagt?",
+      "paragraphs": [
+        "Een bloedonderzoek of geneesmiddelen die de huisarts voorschrijft, kunnen wel onder het eigen risico vallen. Vraag uw verzekeraar wat er bij uw polis voor deze kosten wordt vergoed."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Waarom staat er een inschrijftarief op mijn zorgnota?",
+      "paragraphs": [
+        "Op uw zorgnota kan ook het tarief voor inschrijving bij de huisarts staan. Volgens de Rijksoverheid wordt dit tarief eveneens door uw verzekeraar aan de huisarts betaald."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "locale": "fi-FI",
+  "kind": "guide",
+  "slug": "eurooppalainen-sairaanhoitokortti-hakeminen",
+  "title": "Eurooppalainen sairaanhoitokortti: hakeminen ja voimassaolo",
+  "description": "Näin haet eurooppalaista sairaanhoitokorttia Kelasta ja tarkistat, miten kortin voimassaolo ja uusiminen toimivat.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "sources": [
+    {
+      "title": "Eurooppalainen sairaanhoitokortti | Henkilöasiakkaat | Kela",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/eurooppalainen-sairaanhoitokortti",
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Mistä korttia haetaan?",
+      "paragraphs": [
+        "Voit hakea eurooppalaista sairaanhoitokorttia OmaKelassa. Lapsen korttia haetaan toisen henkilön puolesta asioinnin kautta. Jos sähköinen asiointi ei onnistu, hakemuksen voi tehdä lomakkeella SV 193."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kuinka kauan kortti on voimassa?",
+      "paragraphs": [
+        "Kelan mukaan 15.1.2026 alkaen tilattujen korttien voimassaoloaika on viisi vuotta. Kela tarkistaa uusimisen yhteydessä, täyttyvätkö kortin myöntämisen ehdot edelleen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Mihin kortti on tarkoitettu?",
+      "paragraphs": [
+        "Kortti koskee tilapäisen ulkomailla oleskelun aikana tarvittavaa lääketieteellisesti välttämätöntä hoitoa asianomaisissa maissa. Se ei ole tarkoitettu tilanteeseen, jossa matkustat ulkomaille nimenomaan saadaksesi siellä hoitoa."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
