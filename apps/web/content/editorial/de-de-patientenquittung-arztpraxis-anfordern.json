@@ -1,0 +1,46 @@
+{
+  "locale": "de-DE",
+  "kind": "guide",
+  "slug": "patientenquittung-arztpraxis-anfordern",
+  "title": "Patientenquittung: Abgerechnete Leistungen nachvollziehen",
+  "description": "So können gesetzlich Versicherte bei der Praxis oder Krankenkasse eine Übersicht über Leistungen und Kosten anfordern.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "sources": [
+    {
+      "title": "Patientenquittung | BMG",
+      "publisher": "Bundesministerium für Gesundheit",
+      "url": "https://www.bundesgesundheitsministerium.de/themen/praevention/patientenrechte/patientenquittung",
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Was ist eine Patientenquittung?",
+      "paragraphs": [
+        "Gesetzlich Versicherte können eine verständliche Zusammenstellung der abgerechneten Leistungen und Kosten verlangen. Das gilt für ärztliche und zahnärztliche Praxen sowie Krankenhäuser."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wann kann ich die Übersicht erhalten?",
+      "paragraphs": [
+        "In der Praxis können Sie unmittelbar nach der Behandlung darum bitten oder eine Übersicht nach Ende des Abrechnungsquartals anfordern. Für die schriftliche Quartalsübersicht fällt laut Bundesgesundheitsministerium ein Euro an; beim Postversand kommen Versandkosten hinzu."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Was kann die Krankenkasse mitteilen?",
+      "paragraphs": [
+        "Auch Ihre gesetzliche Krankenkasse kann Ihnen auf Antrag über die beanspruchten Leistungen und die damit verbundenen Kosten Auskunft geben. Die Patientenquittung dient der Information darüber, was abgerechnet wurde."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

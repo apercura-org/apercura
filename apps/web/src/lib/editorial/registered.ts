@@ -2,40 +2,50 @@
 import article0 from "../../../content/editorial/be-riziv-campaign-december-2026.json";
 import article1 from "../../../content/editorial/cs-cz-nemohu-najit-praktickeho-lekare.json";
 import article2 from "../../../content/editorial/da-dk-laegeskift-borgerservice.json";
-import article3 from "../../../content/editorial/de-at-e-card-vergessen-verloren.json";
-import article4 from "../../../content/editorial/de-at-kassenarzt-wahlarzt-privatarzt.json";
-import article5 from "../../../content/editorial/de-ch-grundversicherung-praxis-modell.json";
-import article6 from "../../../content/editorial/de-de-terminservicestelle-ueberweisung-vermittlungscode.json";
-import article7 from "../../../content/editorial/de-gkv-december-2026.json";
-import article8 from "../../../content/editorial/en-gb-nhs-app-family-carer-access.json";
-import article9 from "../../../content/editorial/es-es-tarjeta-sanitaria-individual-otra-comunidad.json";
-import article10 from "../../../content/editorial/et-ee-perearsti-nimistusse-registreerumine.json";
-import article11 from "../../../content/editorial/fi-fi-yksityinen-laakari-suorakorvaus.json";
-import article12 from "../../../content/editorial/fr-accessibilite-cabinet.json";
-import article13 from "../../../content/editorial/fr-be-inscription-maison-medicale-forfait.json";
-import article14 from "../../../content/editorial/fr-ch-franchise-assurance-maladie.json";
-import article15 from "../../../content/editorial/fr-ch-sages-femmes-remboursement-opas-2027.json";
-import article16 from "../../../content/editorial/fr-handifaction-2026-12.json";
-import article17 from "../../../content/editorial/fr-obtenir-attestation-droits-ameli.json";
-import article18 from "../../../content/editorial/gb-nhs-app-bookings-2026-12.json";
-import article19 from "../../../content/editorial/gb-register-with-gp.json";
-import article20 from "../../../content/editorial/hr-hr-izbor-lijecnika-obiteljske-medicine.json";
-import article21 from "../../../content/editorial/ie-find-gp-hse.json";
-import article22 from "../../../content/editorial/is-health-centre-registration.json";
-import article23 from "../../../content/editorial/it-ch-fattura-medica-terzo-garante-pagante.json";
-import article24 from "../../../content/editorial/it-ch-proposta-franchigia-minima-dicembre-2026.json";
-import article25 from "../../../content/editorial/lv-lv-gimenes-arstu-teritoriju-saraksti-decembris-2026.json";
-import article26 from "../../../content/editorial/mt-gp-appointment-guide.json";
-import article27 from "../../../content/editorial/nb-no-liste-uten-fastlege.json";
-import article28 from "../../../content/editorial/nl-be-verwijzing-specialist-lager-remgeld.json";
-import article29 from "../../../content/editorial/nl-change-gp.json";
-import article30 from "../../../content/editorial/nl-nl-verwijsbrief-specialist.json";
-import article31 from "../../../content/editorial/pl-choose-primary-care.json";
-import article32 from "../../../content/editorial/pl-pl-skierowanie-do-specjalisty-nfz.json";
-import article33 from "../../../content/editorial/se-compare-health-centres.json";
-import article34 from "../../../content/editorial/sl-si-izbira-osebnega-zdravnika-zzzs.json";
-import article35 from "../../../content/editorial/sl-si-narocanje-z-napotnico.json";
-import article36 from "../../../content/editorial/sv-se-remiss-egen-vardbegaran.json";
+import article3 from "../../../content/editorial/de-at-beschwerde-patientenanwaltschaft-zustaendigkeit.json";
+import article4 from "../../../content/editorial/de-at-e-card-vergessen-verloren.json";
+import article5 from "../../../content/editorial/de-at-kassenarzt-wahlarzt-privatarzt.json";
+import article6 from "../../../content/editorial/de-ch-grundversicherung-praxis-modell.json";
+import article7 from "../../../content/editorial/de-de-facharzttermin-sieben-tage-modellregionen.json";
+import article8 from "../../../content/editorial/de-de-patientenquittung-arztpraxis-anfordern.json";
+import article9 from "../../../content/editorial/de-de-terminservicestelle-ueberweisung-vermittlungscode.json";
+import article10 from "../../../content/editorial/de-gkv-december-2026.json";
+import article11 from "../../../content/editorial/en-gb-nhs-app-family-carer-access.json";
+import article12 from "../../../content/editorial/es-es-tarjeta-sanitaria-individual-otra-comunidad.json";
+import article13 from "../../../content/editorial/et-ee-perearsti-nimistusse-registreerumine.json";
+import article14 from "../../../content/editorial/et-ee-ravikindlustuse-kehtivuse-kontroll.json";
+import article15 from "../../../content/editorial/fi-fi-eurooppalainen-sairaanhoitokortti-hakeminen.json";
+import article16 from "../../../content/editorial/fi-fi-yksityinen-laakari-suorakorvaus.json";
+import article17 from "../../../content/editorial/fr-accessibilite-cabinet.json";
+import article18 from "../../../content/editorial/fr-be-inscription-maison-medicale-forfait.json";
+import article19 from "../../../content/editorial/fr-ch-franchise-assurance-maladie.json";
+import article20 from "../../../content/editorial/fr-ch-sages-femmes-remboursement-opas-2027.json";
+import article21 from "../../../content/editorial/fr-ch-suspension-couverture-accidents-lamal.json";
+import article22 from "../../../content/editorial/fr-handifaction-2026-12.json";
+import article23 from "../../../content/editorial/fr-obtenir-attestation-droits-ameli.json";
+import article24 from "../../../content/editorial/gb-nhs-app-bookings-2026-12.json";
+import article25 from "../../../content/editorial/gb-register-with-gp.json";
+import article26 from "../../../content/editorial/hr-hr-izbor-lijecnika-obiteljske-medicine.json";
+import article27 from "../../../content/editorial/ie-find-gp-hse.json";
+import article28 from "../../../content/editorial/is-health-centre-registration.json";
+import article29 from "../../../content/editorial/it-ch-fattura-medica-terzo-garante-pagante.json";
+import article30 from "../../../content/editorial/it-ch-proposta-franchigia-minima-dicembre-2026.json";
+import article31 from "../../../content/editorial/lv-lv-gimenes-arstu-teritoriju-saraksti-decembris-2026.json";
+import article32 from "../../../content/editorial/mt-gp-appointment-guide.json";
+import article33 from "../../../content/editorial/nb-no-frikort-sjekke-egenandeler.json";
+import article34 from "../../../content/editorial/nb-no-liste-uten-fastlege.json";
+import article35 from "../../../content/editorial/nl-be-gmd-overdragen-nieuwe-huisarts.json";
+import article36 from "../../../content/editorial/nl-be-verwijzing-specialist-lager-remgeld.json";
+import article37 from "../../../content/editorial/nl-change-gp.json";
+import article38 from "../../../content/editorial/nl-nl-huisartsbezoek-eigen-risico.json";
+import article39 from "../../../content/editorial/nl-nl-verwijsbrief-specialist.json";
+import article40 from "../../../content/editorial/pl-choose-primary-care.json";
+import article41 from "../../../content/editorial/pl-pl-skierowanie-do-specjalisty-nfz.json";
+import article42 from "../../../content/editorial/se-compare-health-centres.json";
+import article43 from "../../../content/editorial/sl-si-izbira-osebnega-zdravnika-zzzs.json";
+import article44 from "../../../content/editorial/sl-si-izgubljena-kartica-zdravstvenega-zavarovanja.json";
+import article45 from "../../../content/editorial/sl-si-narocanje-z-napotnico.json";
+import article46 from "../../../content/editorial/sv-se-remiss-egen-vardbegaran.json";
 
 export const registeredArticles = [
 	article0,
@@ -75,4 +85,14 @@ export const registeredArticles = [
 	article34,
 	article35,
 	article36,
+	article37,
+	article38,
+	article39,
+	article40,
+	article41,
+	article42,
+	article43,
+	article44,
+	article45,
+	article46,
 ];

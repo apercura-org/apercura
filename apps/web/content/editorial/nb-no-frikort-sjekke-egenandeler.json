@@ -1,0 +1,46 @@
+{
+  "locale": "nb-NO",
+  "kind": "guide",
+  "slug": "frikort-sjekke-egenandeler",
+  "title": "Frikort: Slik sjekker du registrerte egenandeler",
+  "description": "Se hvordan du finner frikortet på Helsenorge, og hvorfor det er lurt å ta vare på kvitteringer fra helsetjenesten.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "sources": [
+    {
+      "title": "Frikort for helsetjenester - Helsenorge",
+      "publisher": "Helsenorge",
+      "url": "https://www.helsenorge.no/betaling-for-helsetjenester/frikort-for-helsetjenester",
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Hvor finner du frikortet?",
+      "paragraphs": [
+        "Frikortordningen er normalt automatisk. Når du har betalt nok godkjente egenandeler, kan du finne frikortet og vedtaket ved å logge inn på Helsenorge. Har du reservert deg mot ordningen, må du selv ta vare på kvitteringer og søke."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Hvordan følger du med på egenandelene?",
+      "paragraphs": [
+        "Behandlere og andre tjenesteytere skal rapportere godkjente egenandeler til Helfo minst hver fjortende dag. Ta vare på kvitteringene slik at du kan kontrollere registreringen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Hva skjer ved for mye innbetalt?",
+      "paragraphs": [
+        "Hvis du har betalt mer enn du skal etter reglene i frikortordningen, blir beløpet du har krav på tilbakebetalt automatisk. Frikortet gjelder godkjente egenandeler resten av kalenderåret."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

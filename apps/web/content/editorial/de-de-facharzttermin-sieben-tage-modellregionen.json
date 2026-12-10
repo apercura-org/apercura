@@ -1,0 +1,47 @@
+{
+  "locale": "de-DE",
+  "kind": "news",
+  "slug": "facharzttermin-sieben-tage-modellregionen",
+  "title": "Facharzttermin in sieben Werktagen: Was das BMG plant",
+  "description": "Das BMG kündigt eine Termingarantie für dringliche Facharztbesuche an. Der geplante Modellstart liegt im vierten Quartal 2027.",
+  "publishedAt": "2026-12-10",
+  "updatedAt": "2026-12-10",
+  "eventDate": "2026-12-03",
+  "sources": [
+    {
+      "title": "Linnemann: 7-Tage-Garantie für besonders dringliche Arzttermine | BMG",
+      "publisher": "Bundesministerium für Gesundheit",
+      "url": "https://www.bundesgesundheitsministerium.de/ministerium/meldungen/dringliche-arzttermine",
+      "checkedAt": "2026-12-10"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Was hat das Ministerium angekündigt?",
+      "paragraphs": [
+        "Am 3. Dezember 2026 stellte das Bundesgesundheitsministerium eine geplante Garantie für gesetzlich Versicherte vor: Bei besonders dringendem Bedarf soll ein Facharzttermin binnen sieben Werktagen möglich werden."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Welche Voraussetzung ist vorgesehen?",
+      "paragraphs": [
+        "Nach dem Vorschlag muss die Hausarztpraxis die medizinische Dringlichkeit beurteilen und eine entsprechende Überweisung ausstellen. Die Regelung soll alle Facharztgruppen umfassen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Gilt die Garantie bereits?",
+      "paragraphs": [
+        "Nein. Das Ministerium nennt das vierte Quartal 2027 als geplanten Beginn in zunächst zwei bis drei Bundesländern. Die Mitteilung beschreibt ein Vorhaben, keinen bereits geltenden bundesweiten Anspruch. Wer jetzt einen Termin sucht, sollte daraus keine Zusage für eine bestimmte Praxis ableiten."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
