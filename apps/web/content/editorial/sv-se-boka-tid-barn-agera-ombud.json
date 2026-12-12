@@ -1,0 +1,38 @@
+{
+  "locale": "sv-SE",
+  "kind": "guide",
+  "slug": "boka-tid-barn-agera-ombud",
+  "title": "Hur bokar jag tid åt mitt barn på 1177?",
+  "description": "Som registrerad vårdnadshavare kan du boka åt barnet fram till 13-årsdagen. Välj barnets namn under Agera ombud när du har loggat in.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Gör ditt barns vårdärenden",
+      "publisher": "1177",
+      "url": "https://www.1177.se/Skane/om-1177/nar-du-loggar-in-pa-1177.se/det-har-kan-du-gora-nar-du-loggat-in/gor-ditt-barns-vardarenden-via-natet/",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Välj barnet före mottagningen",
+      "paragraphs": [
+        "Logga in på 1177 och välj barnets namn under Agera ombud. Välj sedan vårdcentralen eller mottagningen och öppna ärendet för tidsbokning. Det kan till exempel heta Boka tid direkt eller Beställ tid."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Varför syns inte barnet?",
+      "paragraphs": [
+        "1177 hämtar uppgifterna om vårdnadshavare från folkbokföringen. Du kan inte agera ombud om du eller barnet har skyddad identitet.",
+        "Från den dag barnet fyller 13 år behöver barnet själv logga in för att göra sina vårdärenden."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "locale": "fr-CH",
+  "kind": "guide",
+  "slug": "transmettre-dossier-patient-changement-medecin",
+  "title": "Comment récupérer son dossier quand on change de médecin en Suisse ?",
+  "description": "Vous pouvez demander une remise en mains propres ou un transfert direct au nouveau médecin. En cas de refus, le canton peut intervenir.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Droit pour le patient de consulter son dossier",
+      "publisher": "Office fédéral de la santé publique",
+      "url": "https://www.bag.admin.ch/fr/droit-pour-le-patient-de-consulter-son-dossier",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Choisir qui reçoit le dossier",
+      "paragraphs": [
+        "Demandez à votre ancien médecin de transmettre le dossier au professionnel que vous avez choisi. Si vous préférez le remettre vous-même, demandez à le recevoir en mains propres.",
+        "En principe, vous pouvez obtenir gratuitement les pièces originales ou des copies. Vous pouvez aussi demander qu’on vous explique le contenu du dossier."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Quelles pièces peut-on consulter ?",
+      "paragraphs": [
+        "Le droit de consultation couvre les documents papier et informatiques, notamment les résultats d’analyses et les rapports d’hospitalisation. Les notes personnelles du professionnel et les informations sur des tiers couvertes par le secret professionnel en sont exclues.",
+        "Une observation manuscrite qui fait partie du dossier reste accessible. Le seul fait de l’avoir écrite à la main ne suffit pas à en faire une note personnelle.",
+        "Si le professionnel hésite à remettre le dossier ou refuse, adressez-vous aux organismes compétents de votre canton. La page de l’Office fédéral de la santé publique indique où les trouver."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

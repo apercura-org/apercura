@@ -1,0 +1,46 @@
+{
+  "locale": "nb-NO",
+  "kind": "guide",
+  "slug": "fastlege-venteliste-koeplass",
+  "title": "Hvor ser jeg plassen min på ventelisten til fastlegen?",
+  "description": "Sjekk køplassen på Helsenorge. Får du plass, skjer byttet automatisk. Velger du en annen lege i mellomtiden, må du selv gå ut av køen.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Om bytte av fastlege",
+      "publisher": "Helfo via Helsenorge",
+      "url": "https://www.helsenorge.no/bytte-fastlege/om",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Finn køplassen i appen eller på nett",
+      "paragraphs": [
+        "Logg inn på Helsenorge eller åpne Helsenorge-appen og velg «Bytte fastlege». Der ser du plassen din i køen. Du kan bare stå på én venteliste om gangen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Hva skjer når du får plass?",
+      "paragraphs": [
+        "Byttet gjelder automatisk fra første dag i neste måned. Helfo sender deg brev om byttet. Hvor lenge du må vente, varierer."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Hvis du ombestemmer deg",
+      "paragraphs": [
+        "Fjern deg selv fra ventelisten hvis du ikke lenger vil bytte til denne legen. Det må du også gjøre hvis du bytter til en annen fastlege mens du venter."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

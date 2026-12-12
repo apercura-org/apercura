@@ -1,0 +1,39 @@
+{
+  "locale": "fi-FI",
+  "kind": "news",
+  "slug": "terapiapaatoksen-tarkistus-palveluntuottaja-2027",
+  "title": "Kela pyytää kirjeen saaneita ilmoittamaan terapian palveluntuottajan",
+  "description": "Vastaa Kelan kirjeeseen mahdollisimman pian myös silloin, kun jatkat terapiaa saman palveluntuottajan luona vuonna 2027.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "eventDate": "2026-12-11",
+  "sources": [
+    {
+      "title": "Jos saat Kelalta kirjeen terapiapäätöksesi tarkistamisesta, vastaa siihen pian",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/ajankohtaista/jos-saat-kelalta-kirjeen-terapiapaatoksesi-tarkistamisesta-vastaa-siihen-pian",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Keitä pyyntö koskee?",
+      "paragraphs": [
+        "Kela kertoi 11. joulukuuta 2026 lähettäneensä noin 10 000 asiakkaalle kirjeen vaativan lääkinnällisen kuntoutuksen terapiasta. Uusi sopimuskausi alkaa 1. tammikuuta 2027. Sen vuoksi Kelan täytyy tarkistaa osa kuntoutuspäätöksistä."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Mitä ilmoitan OmaKelassa?",
+      "paragraphs": [
+        "Jos sait kirjeen, ilmoita sen ohjeiden mukaan, minkä palveluntuottajan luona jatkat terapiaa vuoden alusta. Voit lähettää pyydetyt tiedot OmaKelassa. Vastaa myös silloin, kun palveluntuottaja pysyy samana.",
+        "Kela tarkistaa päätöksiä sitä mukaa kuin asiakkaat ilmoittavat palveluntuottajansa."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

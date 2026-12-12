@@ -1,0 +1,38 @@
+{
+  "locale": "fi-FI",
+  "kind": "guide",
+  "slug": "kadonnut-kela-kortti-uusiminen",
+  "title": "Kela-kortti katosi – miten saan uuden ja voinko asioida terveysasemalla?",
+  "description": "Voit hakea uuden kortin maksutta OmaKelassa. Julkisessa terveydenhuollossa voit tunnistautua myös muulla tavalla.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Kela-kortti",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/kela-kortti",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Näin seuraat hakemustasi",
+      "paragraphs": [
+        "Hae kadonneen Kela-kortin tilalle uutta OmaKelassa. Näet samasta palvelusta, onko Kela käsitellyt hakemuksesi. Voit myös antaa Kelalle luvan lähettää sinulle viestejä."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Tarvitsenko kortin vastaanotolla?",
+      "paragraphs": [
+        "Kela-kortti osoittaa oikeutesi Kela-korvauksiin. Kortin katoaminen ei vaikuta oikeuteesi saada julkisia terveyspalveluja.",
+        "Vaikka terveysasemalla pyydettäisiin Kela-korttia tunnistautumista varten, voit tunnistautua muullakin tavalla."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

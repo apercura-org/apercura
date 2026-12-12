@@ -1,0 +1,38 @@
+{
+  "locale": "sl-SI",
+  "kind": "guide",
+  "slug": "evropska-kartica-otroka-ni-prispela",
+  "title": "Zakaj otrokova evropska kartica po spletnem naročilu ni prispela?",
+  "description": "Najprej preverite odgovor ZZZS po elektronski pošti. Če stara kartica še velja, nove morda niste uspešno naročili.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Pogosta vprašanja (naročilo evropske kartice)",
+      "publisher": "ZZZS",
+      "url": "https://zavarovanec.zzzs.si/cezmejno-zdravstveno-varstvo/zacasno-bivanje-v-tujini/narocilo-evropske-kartice-zdravstvenega-zavarovanja/pogosta-vprasanja-narocanje-evropske-kartice/",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kaj piše v povratnem sporočilu?",
+      "paragraphs": [
+        "Po spletnem naročilu v elektronskem sporočilu preverite, ali je bilo naročilo uspešno. Če ZZZS sporoča, da nove kartice ne more izdati, ker stara še velja, preverite datum veljavnosti na stari kartici.",
+        "Veljavnost lahko preverite tudi na certifikatu, ki ste ga prejeli v povratnem sporočilu."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kaj če ste staro kartico zavrgli?",
+      "paragraphs": [
+        "Če ste zavrgli otrokovo evropsko kartico, ki je še veljavna, lahko novo naročite samo na območni enoti ali izpostavi ZZZS."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

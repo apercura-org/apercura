@@ -1,0 +1,39 @@
+{
+  "locale": "lv-LV",
+  "kind": "guide",
+  "slug": "registracijas-vizite-pie-gimenes-arsta",
+  "title": "Kā pieteikt reģistrācijas vizīti pie ģimenes ārsta?",
+  "description": "Sazinieties ar izvēlēto praksi, lai vienotos par vizītes laiku. Noskaidrojiet arī, kā turpmāk sazināties ar ārstu un pieteikt mājas vizīti.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Ģimenes ārsta prakse",
+      "publisher": "Nacionālais veselības dienests",
+      "url": "https://www.vmnvd.gov.lv/lv/gimenes-arsta-prakse",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kuru praksi izvēlēties?",
+      "paragraphs": [
+        "Nacionālais veselības dienests iesaka izvēlēties ģimenes ārstu tuvu deklarētajai dzīvesvietai. Sazinieties ar praksi un sarunājiet reģistrācijas vizītes dienu un laiku.",
+        "Ja dzīvojat ārpus ārsta darbības teritorijas, ārsts var jūs reģistrēt, iepriekš par to rakstiski vienojoties ar jums."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Ko pārrunāt vizītes laikā?",
+      "paragraphs": [
+        "Vizītes laikā ar ārstu noslēgsiet vienošanos par veselības aprūpi praksē. Pajautājiet, kādus pakalpojumus varēsiet saņemt uz vietas un kā pieteikt mājas vizīti.",
+        "Noskaidrojiet prakses darba laiku un to, kā sazināties pa tālruni vai e-pastu."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
