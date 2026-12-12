@@ -1,0 +1,39 @@
+{
+  "locale": "fr",
+  "kind": "guide",
+  "slug": "changement-adresse-compte-ameli",
+  "title": "Comment signaler un déménagement si ameli ne reconnaît pas votre adresse ?",
+  "description": "Sur le compte ameli, vous pouvez corriger votre saisie ou demander une vérification par un agent si l’adresse est exacte.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Tuto ameli – Changement d'adresse",
+      "publisher": "Assurance Maladie",
+      "url": "https://www.ameli.fr/content/tuto-ameli-changement-dadresse",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Où saisir la nouvelle adresse ?",
+      "paragraphs": [
+        "Sur le site, ouvrez « Mes démarches », puis « Changement d’adresse ». Indiquez le numéro et la rue, le code postal et la ville. Ajoutez si besoin le bâtiment ou les indications d’accès.",
+        "Dans l’application, le chemin est différent. Ouvrez « Mes Informations », puis « Adresse ». Saisissez votre adresse et vérifiez-la avant de confirmer."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Que faire si la vérification échoue sur le site ?",
+      "paragraphs": [
+        "Si le site ne reconnaît pas l’adresse, choisissez « non » pour la saisir à nouveau. Si vous êtes sûr de votre saisie, choisissez « oui ». Un agent de l’Assurance Maladie la vérifiera ensuite.",
+        "L’accusé de réception confirme votre démarche. Une notification dans le compte vous indique ensuite que la nouvelle adresse a été enregistrée."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

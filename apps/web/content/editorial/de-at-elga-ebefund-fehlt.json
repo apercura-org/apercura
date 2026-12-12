@@ -1,0 +1,38 @@
+{
+  "locale": "de-AT",
+  "kind": "guide",
+  "slug": "elga-ebefund-fehlt",
+  "title": "Warum fehlt ein Befund in meiner ELGA?",
+  "description": "Ob ein Befund in ELGA erscheint, hängt von der Ordination oder dem Spital, Ihrer Teilnahme und dem Zeitpunkt des Befunds ab.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "ELGA: eBefund",
+      "publisher": "Öffentliches Gesundheitsportal Österreichs",
+      "url": "https://www.gesundheit.gv.at/gesundheitsleistungen/elga/e-befund.html",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Hat die Ordination den Befund in ELGA gespeichert?",
+      "paragraphs": [
+        "Fragen Sie bei der Ordination oder im Spital nach, ob die Einrichtung Befunde in ELGA speichert. Befunde aus der Zeit vor Ihrer ELGA-Nutzung lassen sich auch nachträglich nicht eintragen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wer kann den Befund sehen?",
+      "paragraphs": [
+        "Wenn Sie sich ganz von ELGA oder nur von der Funktion eBefund abgemeldet haben, stehen Ihnen die eBefunde dort nicht zur Verfügung.",
+        "Sehen Sie selbst einen Befund, den Ihre Ärztin oder Ihr Arzt nicht aufrufen kann? Prüfen Sie die Sichtbarkeit dieses Befunds. In ELGA können Sie einzelne Befunde für ansonsten zugriffsberechtigte Behandelnde sperren."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

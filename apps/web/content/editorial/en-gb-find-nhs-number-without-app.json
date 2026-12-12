@@ -1,0 +1,38 @@
+{
+  "locale": "en-GB",
+  "kind": "guide",
+  "slug": "find-nhs-number-without-app",
+  "title": "How to find your NHS number without the NHS App",
+  "description": "Look for a ten-digit number on an NHS letter or ask your GP surgery. You can use NHS services even if you don’t know your number.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Find your NHS number",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/nhs-services/find-nhs-number/",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Where to look on paper",
+      "paragraphs": [
+        "Check an appointment letter, a test result or a prescription sent by the NHS. The number you’re looking for has ten digits."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "What if you have no paperwork?",
+      "paragraphs": [
+        "You can sign in to your account on the NHS website or contact your GP surgery. The NHS has closed its separate Find your NHS number service.",
+        "If you need to use NHS services before you find the number, you can still do so."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

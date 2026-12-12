@@ -1,0 +1,48 @@
+{
+  "locale": "et-EE",
+  "kind": "guide",
+  "slug": "euroopa-ravikindlustuskaart-asendussertifikaat",
+  "title": "Millal tellida Euroopa ravikindlustuskaardi asemel asendussertifikaat?",
+  "description": "Kui ravikindlustus kehtib alla kolme kuu või kaart jäi teise ELi riiki sõites koju, saab abi asendussertifikaadist.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Euroopa ravikindlustuskaart",
+      "publisher": "Tervisekassa",
+      "url": "https://tervisekassa.ee/kontaktpunkt/arstiabi-euroopas/euroopa-ravikindlustuskaart",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kontrolli enne tellimist kindlustuse kehtivust",
+      "paragraphs": [
+        "Euroopa ravikindlustuskaardi tellimiseks peab ravikindlustus kehtima vähemalt kolm kuud. Kui kindlustusperiood on lühem, saad tellida asendussertifikaadi.",
+        "Kaardi saab tasuta tellida Terviseportaalist. Tervisekassa saadab selle postiaadressile kümne päeva jooksul pärast taotluse esitamist."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kuidas saada sertifikaat välismaal?",
+      "paragraphs": [
+        "Kui vajad teises Euroopa Liidu riigis ootamatult arstiabi ja kaarti pole kaasas, saad tellida asendussertifikaadi. Ava Terviseportaalis „Minu seaded“ ja vali „Ravikindlustus“. Sertifikaat laaditakse sinu seadmesse.",
+        "Kui tellid sertifikaadi hoopis eesti.ee teenuse „Euroopa ravikindlustuskaardi tellimine“ kaudu, leiad selle riigiportaali postkastist."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Mida raviasutuses esitada?",
+      "paragraphs": [
+        "Võta lisaks kaardile või asendussertifikaadile kaasa isikut tõendav dokument. Euroopa ravikindlustuskaart ei asenda reisikindlustust ega kata kõiki kulusid."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

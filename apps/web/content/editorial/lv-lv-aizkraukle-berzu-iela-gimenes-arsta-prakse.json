@@ -1,0 +1,38 @@
+{
+  "locale": "lv-LV",
+  "kind": "news",
+  "slug": "aizkraukle-berzu-iela-gimenes-arsta-prakse",
+  "title": "Aizkrauklē no 7. decembra ģimenes ārsta praksei Bērzu ielā ir līgums ar NVD",
+  "description": "Nacionālais veselības dienests norāda pacientu pieņemšanas vietu Aizkrauklē un publicē prakses tālruni Zemgales nodaļas ziņās.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "eventDate": "2026-12-07",
+  "sources": [
+    {
+      "title": "Zemgales nodaļas aktualitātes",
+      "publisher": "Nacionālais veselības dienests",
+      "url": "https://www.vmnvd.gov.lv/lv/zemgales-nodalas-aktualitates",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kur atrodas prakse?",
+      "paragraphs": [
+        "No 2026. gada 7. decembra Anetes Stalmeistares ģimenes ārsta praksei ir līgums ar Nacionālo veselības dienestu (NVD). Pacientu pieņemšanas vieta ir Bērzu ielā 5, Aizkrauklē."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kur meklēt prakses tālruni?",
+      "paragraphs": [
+        "Atveriet NVD lapu «Zemgales nodaļas aktualitātes». Ierakstā par 7. decembri pie prakses adreses ir norādīts arī tālrunis. Ja rodas jautājumi par paziņojumu, NVD aicina sazināties ar dienestu."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "locale": "fr-BE",
+  "kind": "guide",
+  "slug": "verifier-conventionnement-medecin-inami",
+  "title": "Comment vérifier si un médecin est conventionné en Belgique ?",
+  "description": "Recherchez le médecin par son nom ou son numéro INAMI. Si la convention est partielle, l’horaire de la consultation compte.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Rechercher un dispensateur de soins",
+      "publisher": "INAMI",
+      "url": "https://www.inami.fgov.be/fr/programmes-web/rechercher-un-dispensateur-de-soins",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Que saisir dans le moteur de l’INAMI ?",
+      "paragraphs": [
+        "Ouvrez le programme de recherche depuis la page de l’INAMI citée ci-dessous. Saisissez le nom du professionnel ou son numéro INAMI. Vérifiez le prénom, la profession et la qualification affichés avant de lire le statut de conventionnement."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Que signifie « partiellement conventionné » ?",
+      "paragraphs": [
+        "Le médecin applique les tarifs officiels pendant certaines plages horaires. Avant de choisir une heure de consultation, demandez au cabinet quels créneaux sont concernés.",
+        "Un médecin conventionné applique les tarifs officiels. Un médecin non conventionné fixe librement ses honoraires."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "locale": "nl-NL",
+  "kind": "guide",
+  "slug": "kopie-medisch-dossier-aanvragen",
+  "title": "Hoe vraag ik een kopie van mijn medisch dossier aan?",
+  "description": "Vanaf 12 jaar kunt u uw arts of zorginstelling mondeling of schriftelijk om een kopie vragen. U hoeft geen reden op te geven.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Heb ik recht op een kopie van mijn medisch dossier?",
+      "publisher": "Rijksoverheid",
+      "url": "https://www.rijksoverheid.nl/themas/familie-zorg-en-gezondheid/rechten-van-patient-en-privacy/uw-medisch-dossier/kopie-medisch-dossier",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kan ik ook een deel opvragen?",
+      "paragraphs": [
+        "Ja. Geef bij uw arts of zorginstelling aan of u een kopie van het hele dossier wilt of alleen van een bepaald deel. Uw arts kan u vragen om een legitimatiebewijs. Het originele dossier mag u niet mee naar huis nemen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wat kost een tweede kopie?",
+      "paragraphs": [
+        "U hebt recht op één gratis kopie. Vraagt u een tweede exemplaar aan, dan mag de arts of zorginstelling daarvoor een redelijke vergoeding voor de administratiekosten vragen."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

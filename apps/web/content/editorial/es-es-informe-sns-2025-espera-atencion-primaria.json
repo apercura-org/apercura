@@ -1,0 +1,40 @@
+{
+  "locale": "es-ES",
+  "kind": "news",
+  "slug": "informe-sns-2025-espera-atencion-primaria",
+  "title": "La espera media en atención primaria subió a 9,1 días en 2025",
+  "description": "El informe del SNS publicado el 10 de diciembre recoge un aumento en atención primaria y una bajada en la primera consulta hospitalaria.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "eventDate": "2026-12-10",
+  "sources": [
+    {
+      "title": "España alcanza los 84 años de esperanza de vida al nacer, un máximo histórico",
+      "publisher": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/gabinete/notasPrensa.do?id=7021&metodo=detalle",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "¿Cuánto se esperó para ver al médico de atención primaria?",
+      "paragraphs": [
+        "En España, la espera media para una consulta médica de atención primaria pasó de 8,7 días en 2024 a 9,1 en 2025. El 10,8 % de las personas recibió atención el mismo día en que pidió cita.",
+        "El Ministerio de Sanidad publicó estos datos el 10 de diciembre de 2026 en el Informe Anual del Sistema Nacional de Salud 2025."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "¿Qué mide la cifra de 102 días?",
+      "paragraphs": [
+        "Corresponde a la primera consulta hospitalaria. En 2025 la espera media para esa consulta bajó tres días respecto a 2024. El 61,5 % de los pacientes esperó más de 60 días.",
+        "Al consultar el informe, distinga entre ambos tipos de cita. Las medias nacionales de 2025 no indican cuándo podrá atenderle un centro concreto."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

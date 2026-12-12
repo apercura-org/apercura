@@ -1,0 +1,46 @@
+{
+  "locale": "hr-HR",
+  "kind": "guide",
+  "slug": "ekzo-preuzimanje-dostava",
+  "title": "Kako zatražiti EKZO i odabrati mjesto preuzimanja?",
+  "description": "Pri podnošenju zahtjeva za europsku karticu zdravstvenog osiguranja u područnom uredu HZZO-a možete zatražiti i dostavu na kućnu adresu.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "2. Postupak za izdavanje EKZO",
+      "publisher": "Hrvatski zavod za zdravstveno osiguranje",
+      "url": "https://hzzo.hr/nacionalna-kontaktna-tocka-ncp/koristenje-zdravstvene-zastite-u-drugoj-drzavi-clanici/nuzna/2",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Gdje predati zahtjev?",
+      "paragraphs": [
+        "Zahtjev možete podnijeti putem portala HZZO-a, sustava e-Građani ili u područnom uredu HZZO-a. Ako karticu želite preuzeti osobno, lokaciju HZZO-a odaberite pri podnošenju zahtjeva."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Na koju adresu stiže kartica?",
+      "paragraphs": [
+        "Ako u područnom uredu zatražite dostavu, kartica će stići na službeno prijavljenu adresu prebivališta ili boravišta. Ako je ondje ne možete preuzeti, odaberite preuzimanje u područnom uredu."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kako do kartice na redomatu u Zagrebu?",
+      "paragraphs": [
+        "HZZO navodi redomate u Klovićevoj 1 i Jukićevoj 12. Upišite OIB ili MBO kako biste zatražili i odmah preuzeli karticu."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

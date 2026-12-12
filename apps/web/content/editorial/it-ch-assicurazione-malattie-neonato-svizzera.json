@@ -1,0 +1,38 @@
+{
+  "locale": "it-CH",
+  "kind": "guide",
+  "slug": "assicurazione-malattie-neonato-svizzera",
+  "title": "Entro quando bisogna assicurare un neonato in Svizzera?",
+  "description": "Per un bambino nato e domiciliato in Svizzera il termine ordinario è di tre mesi dalla nascita. La data di iscrizione incide sulla copertura.",
+  "publishedAt": "2026-12-12",
+  "updatedAt": "2026-12-12",
+  "sources": [
+    {
+      "title": "Assicurazione malattie: Obbligo d’assicurazione per assicurati domiciliati in Svizzera",
+      "publisher": "Ufficio federale della sanità pubblica",
+      "url": "https://www.bag.admin.ch/it/assicurazione-malattie-obbligo-dassicurazione-per-assicurati-domiciliati-in-svizzera",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Il bambino va assicurato separatamente?",
+      "paragraphs": [
+        "Sì. Ogni componente della famiglia ha un’assicurazione individuale, anche se minorenne. Di regola i genitori hanno tre mesi dalla nascita per affiliare il bambino a un assicuratore malattie."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Da quando si pagano i premi?",
+      "paragraphs": [
+        "Se rispettate il termine, la copertura decorre dalla nascita. Anche i premi sono dovuti retroattivamente. Per il primo mese l’assicuratore calcola il premio a partire dal giorno esatto della nascita.",
+        "In caso di iscrizione tardiva, la copertura inizia solo al momento dell’affiliazione. Se il ritardo è ingiustificato, si aggiunge un supplemento di premio."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
