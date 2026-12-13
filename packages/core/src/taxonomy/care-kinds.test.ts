@@ -145,4 +145,38 @@ describe("the kinds of care shared by the markets", () => {
 		expect(equivalentListing("lyfjabudir", "IS", "NO")).toBe("apotek");
 		expect(equivalentListing("laeknastodvar", "IS", "NL")).toBe("buitenpolikliniek");
 	});
+
+	it("map the nursing homes, hospices and rehabilitation clinics of every market listing them", () => {
+		expect(equivalentListing("ehpad", "FR", "NO")).toBe("sykehjem");
+		expect(equivalentListing("sykehjem", "NO", "DE")).toBe("pflegeheime");
+		expect(equivalentListing("care-homes", "GB", "PL")).toBe("zaklady-opiekuncze");
+		expect(equivalentListing("zaklady-opiekuncze", "PL", "FR")).toBe("ehpad");
+		expect(equivalentListing("rsa", "IT", "ES")).toBe("residencias");
+		expect(equivalentListing("residencias", "ES", "IE")).toBe("nursing-homes");
+		// Slovakia's nursing houses and hospices are one listing: a nursing home read back.
+		expect(careKindsOfListing("osetrovatelske-domy-a-hospice", "SK")).toEqual([
+			"nursing-home",
+			"hospice",
+		]);
+		expect(equivalentListing("pflegeheim", "CH", "SK")).toBe("osetrovatelske-domy-a-hospice");
+		expect(equivalentListing("hospicja", "PL", "SK")).toBe("osetrovatelske-domy-a-hospice");
+		expect(equivalentListing("osetrovatelske-domy-a-hospice", "SK", "FR")).toBe("ehpad");
+		// Germany's and Switzerland's rehabilitation clinics.
+		expect(equivalentListing("centri-riabilitazione", "IT", "DE")).toBe("reha-kliniken");
+		expect(equivalentListing("medecin-reeducateur", "FR", "CH")).toBe("rehaklinik");
+		expect(equivalentListing("reha-kliniken", "DE", "CH")).toBe("rehaklinik");
+		expect(equivalentListing("rehaklinik", "CH", "AT")).toBe("physikalische-medizin");
+		// A listing that also lists physiotherapy still reads back as physiotherapy.
+		expect(careKindOfListing("rehabilitacja", "PL")).toBe("physiotherapy");
+		expect(equivalentListing("rehabilitacja", "PL", "DE")).toBe("physiotherapiepraxen");
+	});
+
+	it("leave out what is no shared kind of care", () => {
+		// A parapharmacy dispenses no prescription: no pharmacy.
+		expect(careKindsOfListing("parafarmacie", "IT")).toEqual([]);
+		// Medical device outlets are shops, out of scope.
+		expect(careKindsOfListing("vydajne-zdravotnickych-pomocok", "SK")).toEqual([]);
+		// No other market lists orthoptists.
+		expect(careKindsOfListing("orthoptiste", "FR")).toEqual([]);
+	});
 });
