@@ -170,6 +170,25 @@ describe("listing index", () => {
 		expect(translateSearchTerm("parapharmacie", "FR", "IT")).toEqual(listing("parafarmacie"));
 		expect(translateSearchTerm("farmacia", "IT", "GB")).toEqual(listing("pharmacies"));
 		expect(translateSearchTerm("dentiste", "FR", "IT")).toEqual({ kind: "unlisted" });
+		// Nursing homes, hospices and rehabilitation clinics: "EHPAD" typed on /fr, for Oslo,
+		// Kraków, Barcelona or Banská Bystrica; "hospice" on /gb, for Slovakia's nursing houses and
+		// hospices; "Reha" on /at, for Berlin and Zürich.
+		expect(translateSearchTerm("EHPAD", "FR", "NO")).toEqual(listing("sykehjem"));
+		expect(translateSearchTerm("EHPAD", "FR", "PL")).toEqual(listing("zaklady-opiekuncze"));
+		expect(translateSearchTerm("EHPAD", "FR", "ES")).toEqual(listing("residencias"));
+		expect(translateSearchTerm("EHPAD", "FR", "SK")).toEqual(
+			listing("osetrovatelske-domy-a-hospice"),
+		);
+		expect(translateSearchTerm("hospice", "GB", "SK")).toEqual(
+			listing("osetrovatelske-domy-a-hospice"),
+		);
+		expect(translateSearchTerm("dom ošetrovateľskej starostlivosti", "SK", "PL")).toEqual(
+			listing("zaklady-opiekuncze"),
+		);
+		expect(translateSearchTerm("médecin rééducateur", "FR", "DE")).toEqual(
+			listing("reha-kliniken"),
+		);
+		expect(translateSearchTerm("rééducation", "FR", "CH")).toEqual(listing("rehaklinik"));
 		// Care the market searched does not list, and names.
 		expect(translateSearchTerm("cardiologue", "FR", "GB")).toEqual({ kind: "unlisted" });
 		expect(translateSearchTerm("pharmacie", "FR", "AT")).toEqual({ kind: "unlisted" });

@@ -145,8 +145,20 @@ export const CARE_KINDS = {
 		BE: "woonzorgcentra",
 		GB: "care-homes",
 		IT: "rsa",
+		NO: "sykehjem",
+		PL: "zaklady-opiekuncze",
+		ES: "residencias",
+		SK: "osetrovatelske-domy-a-hospice",
 	},
-	hospice: { PL: "hospicja", GB: "hospices", DE: "hospize", IT: "hospice" },
+	// Slovakia lists its nursing houses and hospices together: the listing reads back as a nursing
+	// home, and words for a hospice lead there too.
+	hospice: {
+		PL: "hospicja",
+		GB: "hospices",
+		DE: "hospize",
+		IT: "hospice",
+		SK: "osetrovatelske-domy-a-hospice",
+	},
 	// Care without an appointment for what cannot wait but is no emergency: the UK's urgent care
 	// centres, Norway's legevakter, Italy's guardia medica, the Netherlands' huisartsenposten.
 	"urgent-care": {
@@ -547,6 +559,8 @@ export const CARE_KINDS = {
 		HR: "specijalisticka-zastita",
 		SK: "fyziatria-a-rehabilitacia",
 		IT: "centri-riabilitazione",
+		DE: "reha-kliniken",
+		CH: "rehaklinik",
 	},
 	"occupational-medicine": {
 		FR: "medecin-du-travail",
