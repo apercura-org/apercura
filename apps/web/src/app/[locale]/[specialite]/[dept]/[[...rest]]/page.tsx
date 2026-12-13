@@ -1,8 +1,10 @@
 import { LISTING_PAGE_SIZE, landingRoute, pageCount, parsePageSegment } from "@apercura/core";
+import { isDutyPharmacyListing } from "@apercura/core/duty";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { DutyLink } from "~/components/duty/duty-link";
 import { RelatedGuides } from "~/components/guides";
 import { JsonLd } from "~/components/json-ld";
 import {
@@ -345,7 +347,15 @@ export default async function LandingPage({ params }: Props) {
 						t("lead", { count, listing, place: placeName })
 					)
 				}
-				meta={note ? <p className="max-w-[65ch] text-body text-ink-muted">{note}</p> : null}
+				meta={
+					<>
+						{note ? <p className="max-w-[65ch] text-body text-ink-muted">{note}</p> : null}
+						{/* A market's pharmacies with a rota: who is on duty, here and now. */}
+						{isDutyPharmacyListing(country, listingSlug) ? (
+							<DutyLink locale={locale} department={department} commune={isTop ? null : place} />
+						) : null}
+					</>
+				}
 			>
 				{/* Narrowing first: the places of this listing, before its results. */}
 				{data.nearby.length > 0 ? (

@@ -10,13 +10,14 @@ import { croatianPageMove, institutionRoute } from "./lib/institution-path";
 import { slugMove, storedSlugPath } from "./lib/localized-slugs";
 import { isPagePath, marketPath, parseHosts } from "./lib/market-path";
 import { hasOwnStaticForm, ownPathnames } from "./lib/own-pathname";
-import { publicPageCacheControl } from "./lib/public-cache";
+import { DUTY_PAGES, publicPageCacheControl } from "./lib/public-cache";
 import {
 	contentSecurityPolicy,
 	newNonce,
 	noncePathPattern,
 	originOf,
 } from "./lib/security-headers";
+import { type DutyRouteAnswer, dutyNotFoundPath, dutyRouteAnswer } from "./server/duty-route";
 import { SEARCH_CHECKED_HEADER, searchRedirect } from "./server/search-redirect";
 import { timed, withServerTiming } from "./server/server-timing";
 
@@ -262,6 +263,16 @@ async function searchShortcut(request: NextRequest): Promise<{
 	};
 }
 
+/** The proxy's answer to a page of on-duty pharmacies; null when the lookup fails (the page decides). */
+async function dutyAnswer(pathname: string): Promise<DutyRouteAnswer | null> {
+	if (!DUTY_PAGES.test(pathname)) return null;
+	try {
+		return await dutyRouteAnswer(pathname);
+	} catch {
+		return null;
+	}
+}
+
 /** The public pages' Cache-Control on a page about to render (not on redirects). */
 function cacheable<T extends Response>(request: NextRequest, response: T): T {
 	if (response.status >= 300) return response;
@@ -290,6 +301,8 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  *    listing and place slugs (`slugMove`: `/ch-fr/apotheke/…` → `/ch-fr/pharmacies/…`), in one
  *    hop; a Croatian page under the other segment to its own (`croatianPageMove`).
  * 6. Search shortcuts: 307 to the page a query names.
+ * 6b. Pages of on-duty pharmacies: their 404 (the prerendered one) and 308 decided here, as
+ *    they render for each request (`dutyRouteAnswer`).
  * 7. Locale routing (next-intl): every locale under its prefix (`/fr`, `/fr-en`, `/fr-de`…).
  *    Its redirects of a localized path in the wrong form (`/fr-en/annuaire` →
  *    `/fr-en/directory`) are permanent.
@@ -329,6 +342,18 @@ export default async function proxy(request: NextRequest) {
 		return answer;
 	};
 	if (shortcut.redirect) return timing(secured(shortcut.redirect, policy));
+	// A page of on-duty pharmacies, rendered for each request, has its 404 and 308 decided here,
+	// before it starts streaming (`dutyRouteAnswer`); the page applies the same rules.
+	const duty = await dutyAnswer(pathname);
+	if (duty?.kind === "moved") {
+		return secured(NextResponse.redirect(new URL(duty.path, request.url), 308), policy);
+	}
+	if (duty?.kind === "not_found") {
+		// The route's prerendered 404, at the address asked.
+		const target = request.nextUrl.clone();
+		target.pathname = dutyNotFoundPath(duty.locale);
+		return cacheable(request, secured(NextResponse.rewrite(target), policy));
+	}
 	// A Croatian institution's page (`/hr/ustanova/…`) is served by the practitioner route, a
 	// listing or directory page in its language's slugs at its stored ones (`/ch-fr/pharmacies/…`
 	// by `/ch-fr/apotheke/…`).

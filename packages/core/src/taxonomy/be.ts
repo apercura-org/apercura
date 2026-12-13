@@ -144,6 +144,8 @@ export const BE_RESERVED_SEGMENTS = [
 	"og",
 	"sitemaps",
 	"_ui",
+	"on-duty-pharmacies",
+	"pharmacie-de-garde",
 ] as const;
 
 /** True when `slug` can be served as a Belgian listing page. */

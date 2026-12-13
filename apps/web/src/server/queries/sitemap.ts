@@ -3,6 +3,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { cacheTags } from "../cache-tags";
 import { getSql } from "../db";
+import { dutyClockNow } from "../duty-clock";
 import {
 	SITEMAP_KINDS,
 	type SitemapChunk,
@@ -43,14 +44,17 @@ const tagsOf = (kind: SitemapKind) =>
 		? [cacheTags.coarse.practitioner]
 		: kind === "etablissements"
 			? [cacheTags.coarse.site, cacheTags.coarse.practitioner]
-			: [cacheTags.coarse.listing, cacheTags.coarse.place];
+			: kind === "gardes"
+				? [cacheTags.coarse.duty, cacheTags.coarse.place]
+				: [cacheTags.coarse.listing, cacheTags.coarse.place];
 
 /** Non-empty chunks of every kind, with the latest change in each. */
 export async function getSitemapChunks(): Promise<SitemapChunk[]> {
 	"use cache";
 	cacheLife(SITEMAP_CACHE_LIFE);
 	cacheTag(cacheTags.sitemap, ...SITEMAP_KINDS.flatMap(tagsOf));
-	return selectSitemapChunks(getSql());
+	// The duty pages are listed while indexed, at the duty clock's time (a test pins it).
+	return selectSitemapChunks(getSql(), dutyClockNow());
 }
 
 /** The URLs of one chunk of a market, ordered by id. */
@@ -62,5 +66,5 @@ export async function getSitemapEntries(
 	"use cache";
 	cacheLife(SITEMAP_CACHE_LIFE);
 	cacheTag(cacheTags.sitemap, ...tagsOf(kind));
-	return selectSitemapEntries(getSql(), market, kind, chunk);
+	return selectSitemapEntries(getSql(), market, kind, chunk, dutyClockNow());
 }

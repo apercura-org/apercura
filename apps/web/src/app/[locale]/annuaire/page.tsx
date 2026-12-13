@@ -2,6 +2,7 @@ import { EmptyState } from "@apercura/ui";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { DutyLink } from "~/components/duty/duty-link";
 import { JsonLd } from "~/components/json-ld";
 import { CountLinks } from "~/components/listing";
 import { PageFrame, PageSection } from "~/components/page-frame";
@@ -82,6 +83,7 @@ export default async function DirectoryPage({ params }: PageProps<"/[locale]/ann
 				trail={<Trail locale={locale} items={trail} />}
 				title={t("title")}
 				lead={t("lead", { count: index.total })}
+				meta={<DutyLink locale={locale} />}
 			>
 				{index.regions.length === 0 ? (
 					<EmptyState title={t("emptyTitle")} description={t("emptyBody")} />

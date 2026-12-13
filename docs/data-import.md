@@ -1371,8 +1371,8 @@ under 500 inhabitants (and that seats no division) is not read.
 
 `etl:duty` refreshes, every hour, the pharmacies on duty of each market that
 publishes an open rota (`DutySource`, `packages/etl/src/duty`): today Cyprus's
-([below](#cyprus-cy-diimereyonta)). It is the data layer only: no page reads
-`directory.pharmacy_duty` yet.
+([below](#cyprus-cy-diimereyonta)). The pages of on-duty pharmacies read
+`directory.pharmacy_duty` ([public-site.md](./public-site.md#pharmacies-on-duty)).
 
 ```sh
 bun run etl:duty                                   # every rota (ETL_DUTY_SOURCES narrows it)

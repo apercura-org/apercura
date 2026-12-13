@@ -46,7 +46,9 @@ import type {
  *
  * Deontology (R.4127-19-1): only registry facts and what the owner states. No
  * `aggregateRating`, `review` or any comparison is ever emitted, and opening
- * hours only come from the owner.
+ * hours only come from the owner, or, for a pharmacy on duty, from a source
+ * that states them: its authority's rota and the law that sets the rota's hours
+ * (`dutyListNode`), each slot dated.
  *
  * Every builder is pure and takes absolute URLs, so it is unit-tested without
  * Next.js.
@@ -63,6 +65,9 @@ export const ids = {
 	/** An establishment's page, and a practice page whose subject is an organisation. */
 	establishment: (url: string) => `${url}#establishment`,
 	site: (url: string, siteId: number) => `${url}#site-${siteId}`,
+	/** A pharmacy on duty without a page of its own, by its rota's key. */
+	dutyPharmacy: (url: string, key: string) =>
+		`${url}#pharmacy-${key.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
 };
 
 const ref = (id: string) => ({ "@id": id });
@@ -610,6 +615,10 @@ export type OpeningHoursInput = {
 	days: readonly string[];
 	opens: string;
 	closes: string;
+	/** The first day the hours hold (`YYYY-MM-DD`), for hours of given dates (a duty). */
+	validFrom?: string;
+	/** The last day the hours hold (`YYYY-MM-DD`), included. */
+	validThrough?: string;
 };
 
 export type PractitionerInput = {
@@ -868,6 +877,8 @@ function openingHoursOf(
 		dayOfWeek: item.days.map((day) => `https://schema.org/${day}`) as never,
 		opens: item.opens,
 		closes: item.closes,
+		validFrom: item.validFrom,
+		validThrough: item.validThrough,
 	}));
 }
 
@@ -1076,6 +1087,57 @@ export function establishmentNode(input: EstablishmentInput): Thing {
 		telephone: e164(input.phone),
 		mainEntityOfPage: ref(ids.webPage(input.url)),
 	} as Hospital | MedicalClinic | MedicalOrganization | Pharmacy | DiagnosticLab);
+}
+
+// ------------------------------------------------------------ pharmacies on duty
+
+export type DutyPharmacyInput = AddressInput & {
+	/**
+	 * `@id`: the pharmacy's own page's subject when the rota names its page (`practitionerSubjectId`,
+	 * the same entity as on that page), else a fragment of the page of pharmacies on duty.
+	 */
+	id: string;
+	name: string;
+	/** The pharmacy's page, when it has one. */
+	url: string | null;
+	phone: string | null;
+	/** Its duties, each on its date (`validFrom` = `validThrough`). */
+	hours: readonly OpeningHoursInput[];
+};
+
+/**
+ * The pharmacies on duty of a page as an `ItemList` of `Pharmacy` nodes, each with its duties as
+ * dated `OpeningHoursSpecification`s (`validFrom`, `validThrough`): opening hours Apercura prints
+ * only from a source that states them. A rota names the pharmacy on duty and the day; the hours
+ * are the rota's own or, where it gives none (Cyprus), the law's that it applies (the decree on
+ * pharmacies' opening hours, `CY_DUTY_HOURS`). A duty past midnight closes before it opens, on
+ * the next day, as schema.org reads it.
+ */
+export function dutyListNode(input: {
+	url: string;
+	name: string;
+	pharmacies: readonly DutyPharmacyInput[];
+}): ItemList {
+	return compact({
+		"@type": "ItemList",
+		"@id": ids.list(input.url),
+		name: input.name,
+		numberOfItems: input.pharmacies.length,
+		itemListOrder: "https://schema.org/ItemListOrderAscending",
+		itemListElement: input.pharmacies.map((pharmacy, index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			item: {
+				"@type": "Pharmacy",
+				"@id": pharmacy.id,
+				name: pharmacy.name,
+				url: pharmacy.url ?? undefined,
+				address: postalAddress(pharmacy),
+				telephone: e164(pharmacy.phone),
+				openingHoursSpecification: openingHoursOf(pharmacy.hours),
+			},
+		})),
+	} as ItemList);
 }
 
 /** Keys that must never appear in Apercura's structured data (deontology, R.4127-19-1). */

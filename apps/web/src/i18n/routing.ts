@@ -307,6 +307,9 @@ export const CYPRIOT_SEGMENTS: Readonly<Record<string, string>> = {
 	privacy: "aporrito",
 	"legal-notice": "nomiki-dilosi",
 	terms: "oroi-chrisis",
+	// The pharmacies on duty, as the Pharmaceutical Services' rota names them ("διημερεύοντα
+	// φαρμακεία", not Greece's "εφημερεύοντα").
+	"on-duty-pharmacies": "diimerevonta-farmakeia",
 };
 
 /** An English path with its segments in Greek; parameters and unknown segments stay. */
@@ -744,6 +747,34 @@ export const routing = defineRouting({
 			de: "/verzeichnis/[dept]/[commune]",
 			es: "/directorio/[dept]/[commune]",
 			it: "/elenco/[dept]/[commune]",
+		},
+		/*
+		 * The pharmacies on duty of a market with a rota (`DUTY_MARKETS` in `@apercura/core/duty`):
+		 * the market, a department (district), a commune. Every locale has the route, and every
+		 * market's reserved segments hold its form; a market without a rota answers 404. A market's
+		 * language takes its own word where its segment table gives one (Cyprus:
+		 * `diimerevonta-farmakeia`), else the English paths' (`on-duty-pharmacies`).
+		 */
+		"/pharmacie-de-garde": {
+			fr: "/pharmacie-de-garde",
+			en: "/on-duty-pharmacies",
+			de: "/apotheken-notdienst",
+			es: "/farmacias-de-guardia",
+			it: "/farmacie-di-turno",
+		},
+		"/pharmacie-de-garde/[dept]": {
+			fr: "/pharmacie-de-garde/[dept]",
+			en: "/on-duty-pharmacies/[dept]",
+			de: "/apotheken-notdienst/[dept]",
+			es: "/farmacias-de-guardia/[dept]",
+			it: "/farmacie-di-turno/[dept]",
+		},
+		"/pharmacie-de-garde/[dept]/[commune]": {
+			fr: "/pharmacie-de-garde/[dept]/[commune]",
+			en: "/on-duty-pharmacies/[dept]/[commune]",
+			de: "/apotheken-notdienst/[dept]/[commune]",
+			es: "/farmacias-de-guardia/[dept]/[commune]",
+			it: "/farmacie-di-turno/[dept]/[commune]",
 		},
 		"/[specialite]": "/[specialite]",
 		"/[specialite]/[dept]/[[...rest]]": "/[specialite]/[dept]/[[...rest]]",

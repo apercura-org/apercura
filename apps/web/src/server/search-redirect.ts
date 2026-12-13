@@ -1,4 +1,5 @@
 import { isPlaceNameText, isValidRpps, type SearchQuery } from "@apercura/core";
+import { dutyMarketOf, isDutySearch } from "@apercura/core/duty";
 import { type EuropeanPlace, europeanPlaceOf, isEuropeanCityOf } from "@apercura/core/geo";
 import {
 	type Locale,
@@ -127,6 +128,32 @@ export async function placesOfQuery(
 		return { places, where: query.where };
 	}
 	return { places: await placesIn(country, { ...query, where: named.city }), where: named.city };
+}
+
+/**
+ * The page of on-duty pharmacies a search for one names in a market with a rota
+ * (`DUTY_MARKETS`): the market's without a place or with the country itself, a department's or a
+ * commune's when "Où ?" names one place of the market. Null when it names none, or several: the
+ * search then reads the query as before.
+ */
+async function dutyTarget(
+	country: MarketCountry,
+	query: SearchQuery,
+	named: EuropeanPlace | null,
+): Promise<Href | null> {
+	if (!query.where && !query.postcode) return "/pharmacie-de-garde";
+	if (named?.kind === "country" && named.country.code === country) return "/pharmacie-de-garde";
+	const { places } = await placesOfQuery(country, query);
+	const [place] = places;
+	if (!place || places.length > 1) return null;
+	if (place.kind === "department") {
+		return { pathname: "/pharmacie-de-garde/[dept]", params: { dept: place.slug } };
+	}
+	if (place.kind === "region" || !place.departmentSlug) return null;
+	return {
+		pathname: "/pharmacie-de-garde/[dept]/[commune]",
+		params: { dept: place.departmentSlug, commune: place.slug },
+	};
 }
 
 /**
@@ -328,9 +355,17 @@ export async function searchRedirect(
 	// A later page or a search near the visitor: the chosen market's search lists them.
 	if (page !== 1 || query.near) return home === here ? null : elsewhere(home, whoIn(home));
 
+	const named = namedEuropeanPlace(query);
+	// A pharmacy on duty asked in a market with a rota ("pharmacie de garde", "διημερεύοντα
+	// φαρμακεία"): its pages of on-duty pharmacies, the place's when "Où ?" names one. Any other
+	// market reads the query as before (its pharmacies' listing).
+	if (query.who && isDutySearch(query.who) && dutyMarketOf(home)) {
+		const target = await dutyTarget(home, query, named);
+		if (target) return { href: target, locale: marketLocaleFor(home, locale) };
+	}
+
 	// "Où ?" names a country. An open market is searched there, from its hub or its home
 	// ("Autriche", "UK"); any other country is said not to be covered yet, on this page.
-	const named = namedEuropeanPlace(query);
 	if (named?.kind === "country") {
 		const country = named.country.code;
 		if (!isOpenMarket(country)) return null;

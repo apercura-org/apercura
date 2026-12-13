@@ -27,6 +27,50 @@ market: its pages live under `/fr`, their interface translations under
 | `/fr/a-propos`, `/fr/donnees`, …               | `/fr-en/about`, `/fr-en/data` | yes                                                         |
 | `/fr/guides`, `/fr/guides/{slug}`              | `/fr-en/guides/…`             | yes (fr); the articles are French only                      |
 
+### Pharmacies on duty
+
+A market with a rota of pharmacies on duty (`DUTY_MARKETS`, `@apercura/core/duty`; today
+Cyprus) has a page of them, a page per department (a Cypriot district) and a page per
+commune: `/cy/diimerevonta-farmakeia[/{dept}[/{commune}]]`, `/pharmacie-de-garde…` in the
+routing (`farmacias-de-guardia`, `farmacie-di-turno`, `apotheken-notdienst`,
+`on-duty-pharmacies` in the other languages). Every other market answers 404; the segment is
+reserved in each taxonomy so no listing slug takes it. A renamed or merged place moves (308)
+as its directory page does.
+
+The proxy decides both answers (`dutyRouteAnswer`, `src/server/duty-route.ts`), not the
+pages: a page rendered per request streams its shell with a 200 before a `notFound()` or a
+redirect can run. An unknown market, place or depth is rewritten to
+`/{locale}/pharmacie-de-garde/-`, a 404 the build prerenders; a moved place is redirected
+(308) before rendering. The pages keep the same checks as a fallback.
+
+Each page shows the pharmacies on duty **now** (or, when none is, when the next duty starts),
+the next 7 days by local day, the areas below it, the notice to call before going with the
+market's emergency numbers (112 and 199), what the rota does not say (Cyprus's hours are the
+decree's: `CY_DUTY_HOURS`), the source's credit and when the rota was last read
+(`fetched_at`). A pharmacy whose page is published is linked; the call is a `tel:` link of
+44 px. No directions: a rota gives no coordinates, the pharmacy's page has them.
+
+- **Per request, no JavaScript.** "Now" is computed for each request from the slots
+  (`dutyBoard`), never cached: the pages `await connection()` and render the whole HTML
+  (`instant = false`, no `ensureStatic`). The slots are read through `getDutyEntries`
+  (`use cache`, five minutes, fifteen at most, tags `duty:<cc>` / `duty:<cc>:<placeId>`),
+  keyed by the local day.
+- **Indexed** only while the page has a duty on now or on a day it shows (`hasDutyAhead`),
+  `noindex` otherwise; listed in the `gardes` sitemap on the same rule, `lastmod` the latest
+  `fetched_at`. JSON-LD: `CollectionPage`, `BreadcrumbList` and an `ItemList` of `Pharmacy`
+  nodes whose dated `openingHoursSpecification` (`validFrom` = `validThrough`) are the
+  source-backed hours of each duty.
+- **A pharmacy's page** shows its own duties of the coming week (`PharmacyDuty`, read from
+  `getPharmacyDuty`, a cache of its own of five minutes tagged `duty:<cc>`): dates and hours,
+  never "on duty now", which a cached copy could get wrong.
+- **Search**: "Qui ?" asking for a pharmacy on duty (`isDutySearch`: "διημερεύοντα
+  φαρμακεία", "pharmacie de garde"…) in a market with a rota goes to its page, the place's
+  when "Où ?" names one; elsewhere the query reads as before. The market's pharmacies'
+  listings, its home and its directory link to the pages.
+- **Test clock.** `DUTY_TEST_NOW` pins the clock on a test server (the synthetic rota is
+  December 2026's), and the `x-apercura-duty-now` header then moves it per request
+  (`src/server/duty-clock.ts`); production reads the real time.
+
 ### Guides
 
 The guides are articles in French stored in the repository as Markdown with a YAML
@@ -530,6 +574,10 @@ it Next.js would derive the header from the cache lifetimes
 Next.js keeps a Cache-Control the response already has, and still answers
 errors with `private, no-cache, no-store`.
 
+The pages of on-duty pharmacies say who is on duty at the time of the request:
+they get `public, max-age=0, s-maxage=60` instead (`DUTY_PAGE_CACHE_CONTROL`),
+a minute in a shared cache and never a stale copy.
+
 The practitioners' presentation page (`/fr/pro`, `/fr-en/pro`…) gets it too: it
 is static, without a nonce (Next.js would give it a year). Never on the
 practitioner space below it (`/fr/pro/connexion`, `/fr/pro/agenda`…), `/rdv`
@@ -551,7 +599,9 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   `k` holds the ids `[k × 20,000, (k + 1) × 20,000)`. Only indexable canonical
   URLs (`/` and France's French pages), `lastmod` = `content_updated_at`, no
   `changefreq`/`priority`. A market that opens adds its own
-  `/sitemaps/{segment}/…`.
+  `/sitemaps/{segment}/…`. A market with a rota of pharmacies on duty adds
+  `gardes-0.xml`: its pages of on-duty pharmacies with a duty ahead
+  ([Pharmacies on duty](#pharmacies-on-duty)).
   Fresh on the first request after an import (`sitemap` tag expired at once),
   five minutes old at most otherwise (see
   [Revalidation after an import](#revalidation-after-an-import)).

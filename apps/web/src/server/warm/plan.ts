@@ -19,7 +19,10 @@ import {
 
 export const PAGES_UNIT = "pages";
 
-/** Walk order of the chunk kinds. */
+/**
+ * Walk order of the chunk kinds. `gardes` (the pages of on-duty pharmacies) is left out: they
+ * are rendered for each request, so a warm copy would serve nothing.
+ */
 export const WARM_KIND_ORDER: readonly SitemapKind[] = [
 	"listes",
 	"lieux",
