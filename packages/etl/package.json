@@ -49,6 +49,7 @@
 		"fixtures:si": "bun fixtures/generate-si.ts",
 		"etl:cy": "bun src/cli.ts etl:cy",
 		"fixtures:cy": "bun fixtures/generate-cy.ts",
+		"etl:duty": "bun src/cli.ts etl:duty",
 		"etl:lv": "bun src/cli.ts etl:lv",
 		"fixtures:lv": "bun fixtures/generate-lv.ts",
 		"etl:se": "bun src/cli.ts etl:se",

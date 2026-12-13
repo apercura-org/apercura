@@ -39,6 +39,7 @@ export type WarmStore = {
 		errors: number;
 		completed: boolean;
 	}): Promise<void>;
+	/** The last successful import run; the hourly duty refreshes (`duty-*`) change no page. */
 	lastImportRun(): Promise<number | null>;
 	chunks(): Promise<SitemapChunk[]>;
 	entries(market: SitemapMarket, kind: SitemapKind, chunk: number): Promise<string[]>;
@@ -93,7 +94,8 @@ export function sqlWarmStore(sql: Sql): WarmStore {
 		},
 		async lastImportRun() {
 			const [row] = await sql<{ id: number | null }[]>`
-				SELECT max(id) AS id FROM directory.etl_runs WHERE status = 'succeeded'
+				SELECT max(id) AS id FROM directory.etl_runs
+				WHERE status = 'succeeded' AND source NOT LIKE 'duty-%'
 			`;
 			return row?.id ?? null;
 		},

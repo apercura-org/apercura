@@ -23,6 +23,7 @@
 #   docker run … apercura etl:lt [flags]     Lithuanian VASPVT licence register import
 #   docker run … apercura etl:si [flags]     Slovenian ZZZS personal doctors open data import
 #   docker run … apercura etl:cy [flags]     Cypriot Ministry of Health lists import
+#   docker run … apercura etl:duty [flags]   Pharmacies on duty refresh (Cyprus's rota), hourly
 #   docker run … apercura etl:lv [flags]     Latvian NVD, medical institutions and ZVA open data import
 #   docker run … apercura etl:se [flags]     Swedish pharmacies and Västra Götaland health centres import
 #   docker run … apercura etl:mt [flags]     Maltese Medicines Authority pharmacies open data import

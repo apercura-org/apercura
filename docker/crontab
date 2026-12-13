@@ -20,6 +20,16 @@
 # its approval bound (see docs/data-import.md, "Release tasks"). ETL_RELEASE_TASKS=false: off.
 */15 * * * * apercura etl:release-tasks
 
+# The pharmacies on duty (`etl:duty`, docs/data-import.md, "On-duty pharmacies"): every rota
+# (Cyprus's, the Pharmaceutical Services' on data.gov.cy, CC BY 4.0) read again every hour at
+# minute 17, its slots from yesterday to two weeks ahead replaced in one transaction. A lock of
+# its own, not the imports': it never waits for a weekly import nor makes one fail, and two
+# refreshes never overlap. It touches no page. ETL_DUTY_SCHEDULE_ARGS adds flags, e.g.
+# `--source cy-diimereyonta`. Exit codes: 1 a rota failed (a file could not be fetched or read),
+# 2 a rota was blocked by its guards (empty, shrunk by half, rows unread, slots unplaced); either
+# way the slots stored stay. ETL_DUTY=false: off.
+17 * * * * apercura etl:duty $ETL_DUTY_SCHEDULE_ARGS
+
 # Open data import, every Monday at 03:00 UTC. ETL_SCHEDULE_ARGS narrows it, e.g.
 # `--department 75`; empty imports all of France. Exit codes: 1 failed, 2 blocked (see
 # docs/data-import.md).

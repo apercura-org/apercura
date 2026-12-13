@@ -5,7 +5,7 @@ first), Austria ([below](#austria)), the United Kingdom
 ([below](#united-kingdom)), Czechia ([below](#czechia)), Spain
 ([below](#spain)), Italy ([below](#italy)), Germany ([below](#germany)),
 Switzerland ([below](#switzerland)), Estonia ([below](#estonia)), Poland ([below](#poland)), Norway ([below](#norway)), Ireland ([below](#ireland)), Lithuania
-([below](#lithuania)), Slovenia ([below](#slovenia)), Cyprus ([below](#cyprus)), Latvia ([below](#latvia)) and Croatia ([below](#croatia)). It is a Bun CLI that runs as a
+([below](#lithuania)), Slovenia ([below](#slovenia)), Cyprus ([below](#cyprus)), Latvia ([below](#latvia)) and Croatia ([below](#croatia)), and, every hour, the pharmacies on duty of the markets that publish a rota ([below](#on-duty-pharmacies-every-market)). It is a Bun CLI that runs as a
 scheduled task next to the app, with its own database role that cannot reach
 patient data. Each market's import writes the shared `directory` schema with
 its own `country` and never reads or writes another market's rows.
@@ -744,6 +744,11 @@ as `apercura_etl` (the `role` startup parameter in the URL,
 `?role=apercura_etl`, which postgres.js passes on), and so should a test of any
 import that writes a new column.
 
+`directory.pharmacy_duty` (migration 0058, the pharmacies on duty) is the one
+directory table `apercura_app` only reads: `apercura_etl` holds `SELECT`,
+`INSERT` and `DELETE` on it, and the app's default write privileges are revoked
+([On-duty pharmacies](#on-duty-pharmacies-every-market)).
+
 `apercura_etl` has `MAINTAIN` on the staging tables and taxonomy mirrors only.
 The directory tables a run writes (practitioners, activities, sites, places,
 qualifications, read models, outbox) are analyzed inside the run's transaction
@@ -1361,6 +1366,223 @@ What this leaves out: GeoNames is read for the markets above only; the other
 markets' localities (the UK's suburbs outside OS Open Names' towns, Germany's
 Ortsteile) would take a rule of their own per market. A locality GeoNames counts
 under 500 inhabitants (and that seats no division) is not read.
+
+## On-duty pharmacies (every market)
+
+`etl:duty` refreshes, every hour, the pharmacies on duty of each market that
+publishes an open rota (`DutySource`, `packages/etl/src/duty`): today Cyprus's
+([below](#cyprus-cy-diimereyonta)). It is the data layer only: no page reads
+`directory.pharmacy_duty` yet.
+
+```sh
+bun run etl:duty                                   # every rota (ETL_DUTY_SOURCES narrows it)
+bun run etl:duty --source cy-diimereyonta          # one rota
+bun run etl:duty --dry-run                         # everything, then roll back
+bun run etl:duty --approve=<run_id>                # accept the volume a blocked run reported
+bun run etl:duty --as-of 2026-12-14                # count the window from that day (fixtures)
+```
+
+It stands apart from the imports on purpose:
+
+- **Its own lock** (`DUTY_LOCK_KEY`, not `IMPORT_LOCK_KEY`): a refresh never
+  waits for a weekly import nor makes one fail, and two refreshes never
+  overlap (the second stops: "Another duty refresh is running").
+- **Its own table**, `directory.pharmacy_duty` (migration `0058`). It writes no
+  page, site or read model, so the pages' circuit breakers never count it.
+- **Its own runs**: one `etl_runs` row per rota and refresh, source
+  `duty-<rota>` (`duty-cy-diimereyonta`), which `directory.import_run_status()`
+  and `/api/status/imports` list like an import's. About 24 rows a day per rota.
+- **Its own cache tags** (below): never the sitemaps', never the `registry`
+  tag (a refresh dates no page), never a restart of the cache warm-up, whose
+  generation also ignores the duty's runs (`source NOT LIKE 'duty-%'`).
+
+### The table
+
+One row per slot: a pharmacy on duty from `starts_at` to `ends_at`
+(`timestamptz`, the end excluded; `CHECK (ends_at > starts_at)`), of a `kind`
+(`night`, `weekend`, `holiday`, `day`). `place_id` is the municipality or
+community the slot is in (required: a slot that cannot be placed is not
+stored); `practitioner_id` the pharmacy's page when one is found (`ON DELETE SET
+NULL`), else null. `name`, `address` and `phone_public` are the rota's own, so a
+pharmacy without a page still shows. `source_key` is the rota's key of the
+pharmacy (its registration number in Cyprus), unique with `source` and
+`starts_at`. `fetched_at` and `run_id` say which refresh wrote it. Indexes:
+`(country, place_id, starts_at, ends_at)` for "on duty here now" and
+`(practitioner_id, starts_at)` for a page.
+
+`apercura_etl` holds `SELECT`, `INSERT` and `DELETE` on it (and its sequence);
+`apercura_app` and `apercura_readonly` read it only (the app's default write
+privileges are revoked: it has no business writing a rota).
+
+### How a run goes
+
+For each rota: fetch its files (a file that cannot be fetched or read fails the
+run: no partial rota replaces a whole one), read the rows into slots that start
+in the **window**, from the day before to fourteen days ahead in the rota's time
+zone (`dutyWindow`, `DUTY_WINDOW_DAYS`); drop the slots of a pharmacy that
+objected (`directory.suppressions`, as in the imports); match each slot to a
+page and place it; guards; then **one transaction**: the rota's slots in the
+window deleted and the new ones inserted, the slots that ended more than seven
+days ago purged (`DUTY_RETENTION_DAYS`), and the cache tags of the places whose
+slots changed queued. A blocked or failed run changes nothing: the slots stored
+stay, and a page reading them shows yesterday's rota rather than none.
+
+**Matching** (`buildDutyMatcher`), never a guess:
+
+1. by the **official number** the rota gives, in the market's scheme
+   (`CY-FARM` in Cyprus), among the active pages of the rota's kinds;
+2. else by the **address** (`dutyAddressKey`: the street transliterated and
+   reduced to its words and numbers) among the pages of the place the slot is
+   in: one page there, it is the one; two or more, none (`ambiguous`).
+
+A slot matched to no page keeps the place its town names, and its own name and
+address. `stats.matching` counts each way (`id`, `address`, `ambiguous`,
+`none`).
+
+### Guards
+
+`checkDutyFeed`, `DUTY_LIMITS`:
+
+| Guard                    | Fails when                                             | Approvable |
+| ------------------------ | ------------------------------------------------------ | ---------- |
+| `duty.<rota>.quarantine` | more than 2% of the files' rows cannot be read         | no         |
+| `duty.<rota>.placement`  | more than 5% of the window's slots name no known place | no         |
+| `duty.<rota>.slots`      | no slot in the window (an empty or expired rota)       | no         |
+| `duty.<rota>.volume`     | fewer than half the slots stored for the window        | yes        |
+
+The refresh runs every hour, so only the volume may be approved: an approval
+settles it for good (the next runs compare with what it stored), whereas a limit
+an approval would have to lift every hour is no guard. `--approve=<run_id>`
+accepts a blocked run of the same rota that read exactly the same files.
+
+### Cache tags
+
+`duty:<cc>` (`duty:cy`) and `duty:<cc>:<placeId>` for each place whose slots
+changed and its district (`dutyCacheTag`), queued in the outbox with the run
+and sent by `drainOutbox`. A refresh that changes nothing queues nothing. The
+outbox counts no `duty:*` tag as a change of the directory, and the page cache
+expires them at once (`revalidationProfile`): a rota a day stale misleads.
+
+### Cyprus (`cy-diimereyonta`)
+
+Verified on 13 December 2026 on the dataset page, its DCAT-AP description and
+the five files themselves (read, never committed).
+
+| Source                                                                           | Distribution                                                                                                                                                                                                                                                 | Licence, format, update                                                                                                                                                                                                     |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Κατάλογος Διημερευόντων Φαρμακείων (Pharmaceutical Services, Ministry of Health) | `https://www.data.gov.cy/el/dataset/katalogos-diimereyonton-farmakeion`; the five district CSVs (Λευκωσία, Λεμεσός, Λάρνακα, Αμμόχωστος, Πάφος) found by their titles in its DCAT-AP description (`https://www.data.gov.cy/el/dataset/817/dcat-ap-2.0/json`) | **CC BY 4.0**; UTF-8 CSV with a byte order mark, 72 to 280 kB a district, 3,850 rows in all; one season a file (1 October 2026 to 30 April 2027), every day; a new season comes under new file names, hence the DCAT lookup |
+
+`ETL_DUTY_CY_DCAT_URL` overrides the description. The files are plain
+downloads: no login, CAPTCHA or rate limit.
+
+**Attribution** (`cyprus.registries`, printed on the data sources page):
+"Κατάλογος Διημερευόντων Φαρμακείων: Φαρμακευτικές Υπηρεσίες, Υπουργείο Υγείας,
+CC BY 4.0· με αλλαγές της Apercura".
+
+**What is read.** The header is
+`Date,Day,Reg. No.,Surmame,Name,Address,Additional Address Info,Muniuciplity /
+Community,Pharmacy Tel. No.,House Tel. No.` (the typos are the source's).
+Columns are mapped by header name, and only these: the date (`dd/mm/yy`,
+`dd/mm/yyyy` in Paphos's file) and its Greek weekday, checked against each other
+so a date read the wrong way round never passes; the registration number (ΑΜ,
+the list of pharmacies' `S/N`); the address (at times on two lines); the
+municipality or community; the pharmacy's telephone. **Never read**: the
+pharmacist's surname and first name, the additional address line (landmarks,
+at times people) and the **house telephone number**, personal data whose columns
+are not even mapped, so no value of theirs is ever parsed, stored or logged. A
+mobile number in the pharmacy's column is not kept either (`counters`). Blank
+rows separate the months and are skipped. A row without a date, a matching
+weekday, a registration number, an address or a town is quarantined; its sample
+keeps the line and the reason only. A row given twice (same number, same date)
+is one slot.
+
+**Hours.** The rota names the pharmacies on duty each date, no hours: they are
+the law's, the decree on pharmacies' opening hours (Κ.Δ.Π. 210/2022, as amended
+by Κ.Δ.Π. 335/2024 and 51/2026; read from excerpts and the Ministry's page, the
+official texts could not be fetched: to check against the Gazette). Winter runs
+from 1 October to 30 April, summer from 1 May to 30 September (`cyDutySlot`,
+`CY_DUTY_HOURS`, time zone Europe/Nicosia):
+
+| Day           | On duty (winter) | On duty (summer) | Kind      |
+| ------------- | ---------------- | ---------------- | --------- |
+| Monday–Friday | 13:30–22:00      | 13:30–23:00      | `night`   |
+| Saturday      | 13:30–22:00      | 13:30–23:00      | `weekend` |
+| Sunday        | 08:00–22:00      | 08:00–23:00      | `weekend` |
+
+On Monday, Tuesday, Thursday and Friday the decree's duty is 13:30–15:00 and
+18:30–22:00 (16:00 and 19:30–23:00 in summer); in between every pharmacy keeps
+its ordinary afternoon hours, the one on duty too, so it is open without a
+break. **Not modelled**: the night from closing time to 08:00, when the
+pharmacist answers urgent prescriptions on their house telephone (not an
+opening, and a number never read); the pharmacies' holidays the decree lists,
+which keep Sunday's hours: a weekday holiday starts at 13:30 here, later than
+the pharmacy opens (an understatement, never a pharmacy shown open when it is
+not).
+
+**Places.** A slot is placed in its municipality or community by its town in its
+district (`placeCyDutyTown`): the census name as `etl:cy` places a facility
+without a postcode (`placeFacility`), else a town the rota writes its own way
+(Nicosia's quarters Παλλουριώτισσα and Άγιος Ανδρέας, in the municipality of
+Nicosia; Ορόκλινη, the census's Βορόκληνη (Ορόκληνη)), else the census name that
+is the town and its district's genitive, exactly (`Σωτήρα` in Famagusta's
+district is `Σωτήρα Αμμοχώστου`). A town naming two places (`Πολεμίδια`: Κάτω or
+Πάνω) stays unplaced.
+
+**Measured run** (13 December 2026, laptop, local PostGIS 17, a throwaway
+database after a real `etl:cy`, as `apercura_etl`): 3,850 rows read, none
+quarantined; 291 slots in the window (12 to 27 December); 254 matched to a page
+by number, 11 by address, none ambiguous, 26 without a page placed by their
+town, 1 unplaced (`Πολεμίδια`, 0.34%); 36 places; every slot with the pharmacy's
+telephone. About 1.7 s, downloads (about 800 kB) included; the same files again
+changed nothing and queued no tag.
+
+### Schedule and monitoring
+
+The scheduler runs `etl:duty $ETL_DUTY_SCHEDULE_ARGS` every hour at minute 17
+(`docker/crontab`); `ETL_DUTY=false` turns it off. Exit codes: `1` a rota failed
+(a file could not be fetched or read), `2` a rota was blocked by a guard; either
+way the slots stored stay. A rota whose season has ended blocks on
+`duty.<rota>.slots` until the next season's files appear: alert on a blocked
+duty run that lasts more than a few hours.
+
+```sql
+-- The last refreshes: status, window, counts, matching, quarantine, what changed.
+SELECT id, status, finished_at, scope -> 'window' AS window, stats -> 'slots' AS slots,
+	stats -> 'matching' AS matching, stats -> 'quarantine' -> 'byReason' AS quarantine,
+	stats -> 'replaced' AS replaced, stats -> 'sourceErrors' AS errors
+FROM directory.etl_runs WHERE source LIKE 'duty-%' ORDER BY id DESC LIMIT 5;
+
+-- On duty now, per place.
+SELECT p.name AS place, d.name, d.phone_public, d.starts_at, d.ends_at
+FROM directory.pharmacy_duty d JOIN directory.places p ON p.id = d.place_id
+WHERE d.country = 'CY' AND now() >= d.starts_at AND now() < d.ends_at ORDER BY p.name;
+```
+
+`/api/status/imports` (`directory.import_run_status()`) lists
+`duty-cy-diimereyonta` with its status, last success and failed guards.
+
+### Local development
+
+```sh
+bun run etl:cy --source-dir packages/etl/fixtures/cy --offline                         # places and pages
+bun run etl:duty --source-dir packages/etl/fixtures/cy --offline --as-of 2026-12-14    # synthetic rota
+```
+
+`packages/etl/fixtures/cy/diimereyonta-<district>.csv` are **synthetic** files
+in the rota's exact format (the real header, a byte order mark, `dd/mm/yyyy` in
+Paphos's file, blank rows between the months, a made-up pharmacist, landmark and
+house telephone on every row), generated with the other Cypriot fixtures by
+`packages/etl/fixtures/generate-cy.ts`: 1 December 2026 to 15 January 2027, two
+pharmacies a day in Nicosia and one elsewhere, taken from the synthetic list of
+pharmacies (so they match its pages), an address on two lines, the second
+pharmacist of a pharmacy matched by address, a mobile number, a pharmacy the list
+does not hold, and a row given twice. They are read `--as-of 2026-12-14` (96
+slots). Never commit real rows. CI dry-runs them after the Cypriot dry run and
+imports them for the end-to-end tests. `test/duty-integration.test.ts` runs as
+`apercura_etl` (`?role=apercura_etl`): a dry run, the window stored and matched
+(nothing of the pharmacist stored or logged), idempotence, an atomic replace, an
+empty window and an unreadable file blocked or failed with the slots kept, the
+volume guard and `--approve`, the purge, the import status, and the locks.
 
 ## Austria
 
@@ -5601,6 +5823,10 @@ Verified on 27 November 2026 on each dataset page of data.gov.cy (its "Άδει�
 | Κατάλογος Κρατικών Κέντρων Υγείας Κύπρου (Ministry of Health) (`kentra`)                          | `https://www.data.gov.cy/el/dataset/katalogos-kratikon-kentron-ygeias-kyproy`, its CSV "Κέντρα Υγείας Κύπρου.csv"                                                                                                                                                                                                                       | **CC BY 4.0**; CSV, 2.3 kB, 35 health centres: name, telephone, fax, no address; released 13/03/2018, modified 01/07/2024, frequency irregular                                           |
 | Ταχυδρομικοί Κώδικες ανά Δήμο, Κοινότητα και Επαρχία (Department of Postal Services, Cyprus Post) | `https://www.data.gov.cy/el/dataset/tahydromikoi-kodikes-ana-dimo-koinotita-kai-eparhia`, its workbook "ΤΚ_Δήμοι και Κοινότητες Vs LAU Codes - Αντιστοίχηση 2021.xlsx", sheet "Postal Codes Vs LAU2 Codes"                                                                                                                              | **CC BY 4.0**; XLSX, 240 kB, 1,117 postcodes, each with its municipality's or community's LAU code (CYSTAT's code), Greek and official Latin names and centre (2021); places import only |
 | Απογραφή 2021: πληθυσμός κατά επαρχία, δήμο/κοινότητα και ενορία (Statistical Service, CYSTAT)    | `https://www.data.gov.cy/el/dataset/katoikies-noikokyria-idrymata-kai-plithysmos-poy-katagrafikan-kata-eparhia-dimokoinotita`, table 1891164G of CYSTAT's PxWeb database, read through its API (a POST asking for the total population, `"format": "json-stat2"`: `https://cystatdb.cystat.gov.cy/api/v1/el/8.CYSTAT-DB/…/1891164G.px`) | **CC BY 4.0**; JSON-stat 2.0, 28 kB, every municipality and community the 2021 census counted, with its population; updated 16/04/2025; places import only                               |
+
+The Pharmaceutical Services' rota of pharmacies on duty (data.gov.cy, CC BY
+4.0) is refreshed every hour by `etl:duty`, not by this import:
+[On-duty pharmacies](#cyprus-cy-diimereyonta).
 
 `ETL_CY_FARMAKEIA_URL`, `ETL_CY_NOSOKOMEIA_URL`, `ETL_CY_KENTRA_URL`,
 `ETL_CY_CENSUS_URL` and `ETL_CY_POSTCODES_URL` override them. The files are

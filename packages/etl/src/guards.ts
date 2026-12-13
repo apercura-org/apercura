@@ -2748,3 +2748,73 @@ export function checkIsPlaces(placement: {
 		},
 	];
 }
+
+// ---------------------------------------------------------------------------
+// On-duty pharmacies (`etl:duty`): the same verdicts, per rota
+// ---------------------------------------------------------------------------
+
+/**
+ * Limits of a rota of pharmacies on duty. A run replaces the slots stored for its window: one with
+ * no slot there, or with less than half the slots stored for that window, is held back (the
+ * stored slots kept), as is one with more rows it cannot read than the Cypriot lists allow (2%),
+ * or more of the window's slots it cannot place than 5%. The refresh runs every hour: only the
+ * volume, which an approval settles for good (the next runs compare with what it stored), may be
+ * approved; a limit an approval would have to lift every hour is no guard.
+ */
+export const DUTY_LIMITS = {
+	/** Rows of the files that cannot be read (no date, a weekday that does not match it…). */
+	quarantineRatio: 0.02,
+	/** Slots of the window that name no known place (a new pharmacy in a quarter or a village). */
+	unplacedRatio: 0.05,
+	/** The share of the window's stored slots a run must keep. */
+	minKeptRatio: 0.5,
+} as const;
+
+/**
+ * Checks of a rota before its slots replace the stored ones: quarantine within 2% of the rows read
+ * and at most 5% of the window's slots left unplaced (neither approvable), at least one slot in the
+ * window (never approvable: an empty or expired rota keeps the slots stored), and at least half
+ * the slots stored for the window (approvable, `--approve=<run_id>`: a rota that really shrank).
+ */
+export function checkDutyFeed(
+	source: string,
+	current: { lines: number; quarantined: number; slots: number; unplaced: number },
+	stored: number,
+): GuardCheck[] {
+	const ratio = current.lines === 0 ? 0 : current.quarantined / current.lines;
+	const placed = current.slots + current.unplaced;
+	const unplaced = placed === 0 ? 0 : current.unplaced / placed;
+	const checks: GuardCheck[] = [
+		{
+			name: `duty.${source}.quarantine`,
+			ok: current.lines > 0 && ratio <= DUTY_LIMITS.quarantineRatio,
+			approvable: false,
+			detail:
+				current.lines === 0
+					? "no data lines"
+					: `${current.quarantined} of ${current.lines} lines quarantined (${percent(ratio)})`,
+		},
+		{
+			name: `duty.${source}.placement`,
+			ok: unplaced <= DUTY_LIMITS.unplacedRatio,
+			approvable: false,
+			detail: `${current.unplaced} of ${placed} slots in the window not placed (${percent(unplaced)})`,
+		},
+		{
+			name: `duty.${source}.slots`,
+			ok: current.slots > 0,
+			approvable: false,
+			detail: `${current.slots} slots in the window`,
+		},
+	];
+	if (stored > 0) {
+		const lost = Math.max(0, 1 - current.slots / stored);
+		checks.push({
+			name: `duty.${source}.volume`,
+			ok: current.slots >= stored * DUTY_LIMITS.minKeptRatio,
+			approvable: true,
+			detail: `${current.slots} slots in the window vs ${stored} stored (${percent(lost)})`,
+		});
+	}
+	return checks;
+}

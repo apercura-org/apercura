@@ -11706,6 +11706,10 @@
 					"use": "State health centres: the name and the telephone number (the list gives no address)",
 					"frequency": "Irregularly, by the Ministry of Health (list of 2018)"
 				},
+				"cy-diimereyonta": {
+					"use": "Notdienstapotheken: für jedes Datum und jeden Bezirk die Registrierungsnummer (ΑΜ), die Adresse, die Gemeinde und die Telefonnummer jeder Apotheke im Notdienst. Name und private Telefonnummer der Apothekerin oder des Apothekers werden nie gelesen.",
+					"frequency": "Zweimal im Jahr, im Voraus, von den Pharmazeutischen Diensten; stündlich gelesen"
+				},
 				"cy-tk": {
 					"use": "The postcodes of every municipality and community, the official Latin form of their names and their centre",
 					"frequency": "Once a year, by the Department of Postal Services"

@@ -86,6 +86,9 @@ Usage: apercura <command> [arguments]
                          Open, OGL, for Great Britain), which the search lists the nearest
                          places of care from: --country (several, comma separated; every
                          market by default), after the markets' places; --dry-run
+  etl:duty [flags]       Refresh the pharmacies on duty from each rota (Cyprus: the
+                         Pharmaceutical Services' rota on data.gov.cy, CC BY 4.0), the next two
+                         weeks; the scheduler runs it every hour (--source, --dry-run)
   etl:outbox             Send the pending cache tags to the app
   etl:source-preflight --source refdata|refdata-archive|stockholm
                          Check an authorized source archive without importing it
@@ -150,7 +153,7 @@ jobs | jobs:tick)
 	jobs_database_url
 	exec bun /app/cli/jobs.js "$@"
 	;;
-etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:hr | etl:nl | etl:be | etl:sk | etl:dk | etl:is | etl:places | etl:place-names | etl:postcodes | etl:outbox | etl:release-tasks | etl:source-preflight)
+etl:fr | etl:at | etl:gb | etl:cz | etl:es | etl:it | etl:de | etl:ch | etl:ee | etl:lt | etl:lv | etl:no | etl:cy | etl:pl | etl:ie | etl:fi | etl:si | etl:se | etl:mt | etl:hr | etl:nl | etl:be | etl:sk | etl:dk | etl:is | etl:places | etl:place-names | etl:postcodes | etl:duty | etl:outbox | etl:release-tasks | etl:source-preflight)
 	# The import only uses APP_URL to send cache tags to the app: inside a private network it
 	# can reach it directly (INTERNAL_APP_URL, e.g. http://app:3000) instead of the public URL.
 	if [ -n "${INTERNAL_APP_URL:-}" ]; then

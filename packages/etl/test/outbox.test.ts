@@ -16,7 +16,8 @@ function fakeSql(tags: string[], options: { warmupFails?: boolean } = {}) {
 			return Promise.resolve([
 				{
 					pending: pending.length,
-					changed: pending.filter((row) => row.tag !== "registry").length,
+					changed: pending.filter((row) => row.tag !== "registry" && !row.tag.startsWith("duty:"))
+						.length,
 				},
 			]);
 		if (text.startsWith("SELECT id, tag")) {
@@ -80,6 +81,19 @@ describe("outbox drain and cache warm-up", () => {
 			status: "done",
 			sent: 1,
 		});
+		expect(queries).not.toContain(restartQuery);
+		expect(queries.some((query) => query.startsWith("WITH pending AS"))).toBe(false);
+	});
+
+	it("sends the on-duty pharmacies' tags as no change of the directory", async () => {
+		const fetchMock = vi.fn(async () => new Response(null, { status: 200 }));
+		vi.stubGlobal("fetch", fetchMock);
+		const { sql, queries } = fakeSql(["duty:cy", "duty:cy:12", "registry"]);
+		expect(await drainOutbox(sql, { appUrl: "http://app:3000", secret: "s" })).toMatchObject({
+			status: "done",
+			sent: 3,
+		});
+		// No restart of the warm-up and no market or hub tags derived: nothing a page shows changed.
 		expect(queries).not.toContain(restartQuery);
 		expect(queries.some((query) => query.startsWith("WITH pending AS"))).toBe(false);
 	});

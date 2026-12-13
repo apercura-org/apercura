@@ -367,6 +367,22 @@ month at 22:30 UTC; unchanged lists are skipped (`ETL_CY_SCHEDULE_ARGS` adds
 flags). A list that cannot be fetched or read is left out of the run and keeps
 its pages (exit code `3`) ([data-import.md](./data-import.md#cyprus)).
 
+The scheduler also refreshes Cyprus's rota of pharmacies on duty every hour, at
+minute 17 (`etl:duty`: five district files, about 800 kB, CC BY 4.0, the
+pharmacist's names and house telephone never read). It runs under a lock of its
+own, so it never waits for an import; it writes `directory.pharmacy_duty` only
+and touches no page. It needs the Cypriot places, and links a slot to a
+pharmacy's page once `etl:cy` has run. A rota that cannot be read fails the run
+(exit code `1`) and one a guard holds back is blocked (exit code `2`); either
+way the slots stored stay. `ETL_DUTY=false` turns it off,
+`ETL_DUTY_SCHEDULE_ARGS` adds flags
+([data-import.md](./data-import.md#on-duty-pharmacies-every-market)):
+
+```sh
+apercura-compose run --rm --entrypoint "apercura etl:duty" etl --dry-run
+apercura-compose run --rm --entrypoint "apercura etl:duty" etl
+```
+
 Ireland (`/ie`) has its own import, from the PSI's register of pharmacies,
 HIQA's register of nursing homes and the HSE's hospitals and health centres
 (about 3,600 facilities). Import the places first, then dry-run it once:

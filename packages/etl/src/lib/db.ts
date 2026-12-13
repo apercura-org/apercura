@@ -1,4 +1,4 @@
-import { IMPORT_LOCK_KEY } from "@apercura/core";
+import { DUTY_LOCK_KEY, IMPORT_LOCK_KEY } from "@apercura/core";
 import postgres from "postgres";
 
 export type Sql = postgres.Sql;
@@ -78,6 +78,30 @@ export async function holdImportLock(
 				reserved.release();
 			}
 		},
+	};
+}
+
+/**
+ * Takes the on-duty pharmacies' session advisory lock (`DUTY_LOCK_KEY`) on a reserved connection,
+ * so two duty refreshes never run at the same time. Not the import's lock: an hourly refresh never
+ * waits for a weekly import, nor makes one starting meanwhile fail. Returns a release function, or
+ * null when another refresh holds it.
+ */
+export async function acquireDutyLock(sql: Sql): Promise<(() => Promise<void>) | null> {
+	const reserved = await sql.reserve();
+	const [row] = await reserved<{ locked: boolean }[]>`
+		SELECT pg_try_advisory_lock(${DUTY_LOCK_KEY}) AS locked
+	`;
+	if (!row?.locked) {
+		reserved.release();
+		return null;
+	}
+	return async () => {
+		try {
+			await reserved`SELECT pg_advisory_unlock(${DUTY_LOCK_KEY})`;
+		} finally {
+			reserved.release();
+		}
 	};
 }
 

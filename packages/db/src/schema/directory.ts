@@ -563,6 +563,65 @@ export const etlRuns = directory.table(
 	(table) => [index("etl_runs_source_status_idx").on(table.source, table.status, table.id)],
 );
 
+// ---------------------------------------------------------------------------
+// On-duty pharmacies (import-owned, refreshed every hour by `etl:duty`)
+// ---------------------------------------------------------------------------
+
+/**
+ * The periods a pharmacy is on duty, from its authority's rota (`packages/etl/src/duty`): one row
+ * per slot, in UTC. Kept apart from the pages on purpose: it changes every hour and never touches
+ * `practitioners`, `sites` or the read models, so the pages' circuit breakers never count it.
+ *
+ * Each run of a source replaces its slots that start in its window (yesterday to two weeks ahead,
+ * in the rota's time zone) in one transaction, and deletes those that ended more than seven days
+ * ago. A slot is linked to the pharmacy's page when the rota names it without doubt
+ * (`practitioner_id`), and always placed (`place_id`): a row that cannot be placed is quarantined.
+ * Name, address and telephone are the rota's, never a person's.
+ */
+export const pharmacyDuty = directory.table(
+	"pharmacy_duty",
+	{
+		id: integer().primaryKey().generatedAlwaysAsIdentity(),
+		/** ISO 3166-1 alpha-2 code of the market. */
+		country: text().notNull(),
+		/** The duty source (`cy-diimereyonta`), as `RegistrySource.id`. */
+		source: text().notNull(),
+		/** The pharmacy in the source: its official number, else a key of its address. */
+		sourceKey: text().notNull(),
+		/** The pharmacy's page, when the rota names it without doubt. */
+		practitionerId: integer().references(() => practitioners.id, { onDelete: "set null" }),
+		placeId: integer()
+			.notNull()
+			.references(() => places.id, { onDelete: "cascade" }),
+		/** As a page prints it, built from the rota's address (never a person's name). */
+		name: text().notNull(),
+		address: text(),
+		/** The pharmacy's own telephone number (E.164), never a home or mobile number. */
+		phonePublic: text(),
+		startsAt: timestamp({ withTimezone: true }).notNull(),
+		endsAt: timestamp({ withTimezone: true }).notNull(),
+		/** night, weekend, holiday or day (`DUTY_KINDS` in `@apercura/core/duty`). */
+		kind: text().notNull(),
+		/** When the run that wrote the row read its source. */
+		fetchedAt: timestamp({ withTimezone: true }).notNull(),
+		runId: integer()
+			.notNull()
+			.references(() => etlRuns.id),
+	},
+	(table) => [
+		uniqueIndex("pharmacy_duty_source_key_uq").on(table.source, table.sourceKey, table.startsAt),
+		index("pharmacy_duty_place_time_idx").on(
+			table.country,
+			table.placeId,
+			table.startsAt,
+			table.endsAt,
+		),
+		index("pharmacy_duty_practitioner_idx").on(table.practitionerId, table.startsAt),
+		check("pharmacy_duty_period_check", sql`${table.endsAt} > ${table.startsAt}`),
+		check("pharmacy_duty_kind_check", sql`${table.kind} in ('night', 'weekend', 'holiday', 'day')`),
+	],
+);
+
 /**
  * One row per attempt of a release task (`packages/etl/src/release-tasks/`): the one-off data
  * operations a deploy needs, run by `etl:release-tasks` from the scheduler.

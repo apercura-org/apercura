@@ -122,6 +122,8 @@ minio_password=$(hex)
 	# Nor runs the release tasks: they import real data (a market's first import) and would take
 	# the imports' lock from the fixture import below. The step at the end checks the command.
 	echo "ETL_RELEASE_TASKS=false"
+	# Nor refreshes the pharmacies on duty every hour: that downloads a real rota.
+	echo "ETL_DUTY=false"
 	if [ "$variant" = selfhost ]; then
 		echo "POSTGRES_PASSWORD=$postgres_password"
 	else

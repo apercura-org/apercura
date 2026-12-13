@@ -10,6 +10,7 @@
  * from the precise ones (`enqueueScopeTags`): `market:nl`, `hub:123`.
  */
 import {
+	DUTY_CACHE_TAG_PREFIX,
 	REGISTRY_CACHE_TAG,
 	REVALIDATE_MAX_TAGS,
 	REVALIDATE_SIGNATURE_HEADER,
@@ -170,12 +171,16 @@ export async function drainOutbox(
 	options: { appUrl: string | null; secret: string | null; log?: (message: string) => void },
 ): Promise<DrainResult> {
 	// Whether the precise tags are too many to send one by one: counted before the derived
-	// ones, which follow the same mode.
+	// ones, which follow the same mode. Neither the dates (`registry`) nor the on-duty pharmacies
+	// (`duty:*`, every hour) are a change of the directory: they never expire the sitemaps nor
+	// restart the cache warm-up.
 	const [{ pending: queued, changed = 0 } = { pending: 0, changed: 0 }] = await sql<
 		{ pending: number; changed: number }[]
 	>`
 		SELECT count(*)::integer AS pending,
-			count(*) FILTER (WHERE tag <> ${REGISTRY_CACHE_TAG})::integer AS changed
+			count(*) FILTER (
+				WHERE tag <> ${REGISTRY_CACHE_TAG} AND left(tag, ${DUTY_CACHE_TAG_PREFIX.length}) <> ${DUTY_CACHE_TAG_PREFIX}
+			)::integer AS changed
 		FROM directory.invalidation_outbox
 	`;
 	if (changed > 0) await enqueueScopeTags(sql);
@@ -184,7 +189,8 @@ export async function drainOutbox(
 	await sql`
 		INSERT INTO directory.invalidation_outbox (tag)
 		SELECT ${SITEMAP_CACHE_TAG}::text WHERE EXISTS (
-			SELECT 1 FROM directory.invalidation_outbox WHERE tag <> ${REGISTRY_CACHE_TAG}
+			SELECT 1 FROM directory.invalidation_outbox
+			WHERE tag <> ${REGISTRY_CACHE_TAG} AND left(tag, ${DUTY_CACHE_TAG_PREFIX.length}) <> ${DUTY_CACHE_TAG_PREFIX}
 		)
 		ON CONFLICT (tag) DO NOTHING
 	`;

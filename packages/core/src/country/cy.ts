@@ -120,6 +120,20 @@ export const cyprus: CountryAdapter = {
 			provides: ["practitioners", "activities"],
 		},
 		{
+			// The rota of the pharmacies on duty, per district, read every hour (`etl:duty`): no page
+			// of its own, the slots of `directory.pharmacy_duty`. Kept current (a new rota every six
+			// months, published ahead): no `asOf`.
+			id: "cy-diimereyonta",
+			name: "Κατάλογος Διημερευόντων Φαρμακείων",
+			publisher: "Φαρμακευτικές Υπηρεσίες, Υπουργείο Υγείας",
+			url: "https://www.data.gov.cy/el/dataset/katalogos-diimereyonton-farmakeion",
+			licence: CC_BY_4,
+			licenceUrl: CC_BY_4_URL,
+			attribution:
+				"Κατάλογος Διημερευόντων Φαρμακείων: Φαρμακευτικές Υπηρεσίες, Υπουργείο Υγείας, CC BY 4.0· με αλλαγές της Apercura",
+			provides: ["duty"],
+		},
+		{
 			id: "cy-tk",
 			name: "Ταχυδρομικοί Κώδικες ανά Δήμο, Κοινότητα και Επαρχία",
 			publisher: "Τμήμα Ταχυδρομικών Υπηρεσιών (Κυπριακά Ταχυδρομεία)",

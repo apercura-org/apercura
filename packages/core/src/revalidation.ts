@@ -26,6 +26,27 @@ export const SITEMAP_CACHE_TAG = "sitemap";
 /** Import and source check dates, even when no directory page changed. */
 export const REGISTRY_CACHE_TAG = "registry";
 
+/**
+ * The prefix of the on-duty pharmacies' tags (`duty:cy`, `duty:cy:12`). The duty refresh runs
+ * every hour and changes no directory page: its tags never count as a change of the directory
+ * (no sitemap expiry, no restart of the cache warm-up).
+ */
+export const DUTY_CACHE_TAG_PREFIX = "duty:";
+
+/**
+ * The tag of a market's on-duty pharmacies (`duty:cy`, lowercase), or of those placed in one
+ * place (`duty:cy:12`, the place's id): queued by the duty refresh when slots changed.
+ */
+export function dutyCacheTag(country: string, placeId?: number | null): string {
+	const market = `${DUTY_CACHE_TAG_PREFIX}${country.toLowerCase()}`;
+	return placeId === undefined || placeId === null ? market : `${market}:${placeId}`;
+}
+
+/** Whether a tag is one of the on-duty pharmacies' ({@link dutyCacheTag}). */
+export function isDutyCacheTag(tag: string): boolean {
+	return tag.startsWith(DUTY_CACHE_TAG_PREFIX);
+}
+
 export function signRevalidation(secret: string, timestamp: number, body: string): string {
 	return createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex");
 }

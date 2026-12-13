@@ -27,6 +27,7 @@ export const COMMANDS = [
 	"etl:places",
 	"etl:place-names",
 	"etl:postcodes",
+	"etl:duty",
 	"etl:outbox",
 	"etl:release-tasks",
 	"etl:source-preflight",
@@ -211,6 +212,17 @@ Commands:
                 --source-dir reads <CC>.txt (or .zip) and GB-codepoint.csv (or
                 codepo_gb.zip) instead of downloading them; --dry-run writes, reports,
                 then rolls back.
+  etl:duty      Refresh the pharmacies on duty (directory.pharmacy_duty) from each rota
+                (Cyprus: the Pharmaceutical Services' rota on data.gov.cy, CC BY 4.0; the
+                pharmacist's name and house telephone are never read): the slots from
+                yesterday to two weeks ahead replaced in one transaction, matched to the
+                pharmacies' pages, those ended more than seven days ago deleted. Hourly,
+                under a lock of its own (never the imports'). --source <ids> (default
+                every rota: cy-diimereyonta), --source-dir <path> and --offline (local
+                files, no network), --as-of YYYY-MM-DD (the day the window is counted
+                from), --dry-run, --approve=<run_id> (a blocked run's volume guard, same
+                files only). ETL_DUTY=false turns it off. Exit codes: 1 a rota failed,
+                2 a rota was blocked (its stored slots kept).
   etl:outbox    Send pending cache invalidations to the web app. --markets nl,be
                 (comma separated) first enqueues those markets' tags (market:<cc>):
                 their home figures and directory index are expired too.

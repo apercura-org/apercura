@@ -11702,6 +11702,10 @@
 					"use": "State health centres: the name and the telephone number (the list gives no address)",
 					"frequency": "Irregularly, by the Ministry of Health (list of 2018)"
 				},
+				"cy-diimereyonta": {
+					"use": "Pharmacies on duty: for each date and district, the registration number (ΑΜ), the address, the municipality or community and the telephone number of each pharmacy on duty. The pharmacist’s name and home telephone number are never read.",
+					"frequency": "Twice a year, ahead of time, by the Pharmaceutical Services; read every hour"
+				},
 				"cy-tk": {
 					"use": "The postcodes of every municipality and community, the official Latin form of their names and their centre",
 					"frequency": "Once a year, by the Department of Postal Services"
