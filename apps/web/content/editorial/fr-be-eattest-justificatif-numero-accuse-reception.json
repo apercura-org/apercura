@@ -1,0 +1,37 @@
+{
+  "locale": "fr-BE",
+  "kind": "guide",
+  "slug": "eattest-justificatif-numero-accuse-reception",
+  "title": "eAttest en Belgique : quel numéro garder pour suivre le remboursement ?",
+  "description": "Le numéro d’accusé de réception figure sur le justificatif remis après l’envoi de l’attestation électronique à votre mutualité.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Attester les soins de manière électronique avec eAttest",
+      "publisher": "INAMI",
+      "url": "https://www.inami.fgov.be/fr/professionnels/info-pour-tous/attester-les-soins-de-maniere-electronique-avec-eattest",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Qui transmet l’attestation ?",
+      "paragraphs": [
+        "Quand vous payez la consultation sans tiers payant et que votre médecin utilise eAttest, il envoie directement l’attestation à votre mutualité. Celle-ci lui renvoie un accusé de réception. Si elle accepte l’attestation, elle verse le remboursement sur votre compte bancaire."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Où retrouver le numéro de suivi ?",
+      "paragraphs": [
+        "Votre médecin vous remet un justificatif ou, avec votre accord, vous l’envoie dans votre eBox. Repérez le numéro d’accusé de réception sur ce document. Il permet de suivre le traitement de l’attestation auprès de la mutualité."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

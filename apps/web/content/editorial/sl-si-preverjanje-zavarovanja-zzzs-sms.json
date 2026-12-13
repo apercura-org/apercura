@@ -1,0 +1,37 @@
+{
+  "locale": "sl-SI",
+  "kind": "guide",
+  "slug": "preverjanje-zavarovanja-zzzs-sms",
+  "title": "Kako preverim urejenost zdravstvenega zavarovanja prek spleta ali SMS-a?",
+  "description": "Na portalu ZZZS lahko uporabite EMŠO ali številko ZZZS. Za preverjanje s sporočilom SMS potrebujete številko ZZZS s kartice.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Status zavarovanja",
+      "publisher": "ZZZS",
+      "url": "https://zavarovanec.zzzs.si/e-storitve-zzzs/status-zavarovanja/",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Katero številko vpišem na spletu?",
+      "paragraphs": [
+        "V obrazcu »Imam urejeno zavarovanje?« izpolnite polje za izbrani identifikator. Če ne veste, kje na kartici je številka ZZZS, si oglejte sliko pod poljema za vnos."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kako sestavim sporočilo SMS?",
+      "paragraphs": [
+        "Na številko 031 771 009 pošljite črki ZZ in takoj za njima brez presledka svojo številko ZZZS. Storitev deluje v domačih mobilnih omrežjih. Med gostovanjem v tujem omrežju je ne morete uporabiti. Poslano sporočilo plačate po ceniku operaterja."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "locale": "de-CH",
+  "kind": "guide",
+  "slug": "grundversicherung-kuendigung-eingang-bestaetigung",
+  "title": "Krankenkasse wechseln: Wann muss die Kündigung eintreffen?",
+  "description": "Für einen Wechsel der Grundversicherung auf den 1. Januar muss Ihre bisherige Kasse die Kündigung spätestens am 30. November erhalten.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Prämien und Kosten: Antworten auf häufige Fragen und hilfreiche Links",
+      "publisher": "Bundesamt für Gesundheit",
+      "url": "https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Wie lässt sich die Frist einhalten?",
+      "paragraphs": [
+        "Entscheidend ist der Eingang bei der Kasse. Der Poststempel allein reicht dafür nicht aus. Das Bundesamt für Gesundheit empfiehlt, die Kündigung bis Mitte November eingeschrieben oder per A-Post Plus zu versenden und den Beleg aufzubewahren."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wann melde ich mich bei der neuen Kasse an?",
+      "paragraphs": [
+        "Melden Sie sich gleichzeitig an. Sie müssen keine Kündigungsbestätigung abwarten. Die neue Kasse muss Ihnen und der bisherigen Kasse den Versicherungsschutz schriftlich bestätigen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Was kann den Wechsel verhindern?",
+      "paragraphs": [
+        "Prüfen Sie offene Mahnungen. Sind am 31. Dezember noch Schulden bei der bisherigen Kasse offen, für die Sie bis zum 30. November eine Mahnung erhalten haben, ist der Wechsel nicht möglich."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

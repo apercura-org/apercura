@@ -1,0 +1,37 @@
+{
+  "locale": "et-EE",
+  "kind": "guide",
+  "slug": "saatekirja-kehtivus-aja-broneerimine",
+  "title": "Kas eriarsti vastuvõtt võib olla pärast saatekirja kehtivusaja lõppu?",
+  "description": "Jah. Aeg tuleb broneerida saatekirja kehtivuse ajal. Kui vastuvõtt toimub hiljem, jääb tehtud broneering kehtima.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Saatekiri",
+      "publisher": "Tervisekassa",
+      "url": "https://tervisekassa.ee/tervisekassa/e-tervise-tooted/suunamised/saatekiri",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kust näen, kas saatekiri on juba kasutatud?",
+      "paragraphs": [
+        "Logi sisse Terviseportaali. Seal näed nii aktiivseid kui ka kasutatud saatekirju. Ühe saatekirjaga saab korraga broneerida ühe aja."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Mis saab siis, kui loobun broneeritud ajast?",
+      "paragraphs": [
+        "Kui broneering tühistatakse, saad sama saatekirjaga uue aja valida seni, kuni saatekiri veel kehtib. Enne aja tühistamist kontrolli kehtivusaega, sest arst võib vaikimisi määratud tähtaega muuta."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

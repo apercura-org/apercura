@@ -1,0 +1,37 @@
+{
+  "locale": "es-ES",
+  "kind": "guide",
+  "slug": "acceso-historia-clinica-digital-sin-tarjeta-activa",
+  "title": "Cómo consultar la historia clínica digital del SNS sin tarjeta sanitaria activa",
+  "description": "Si no tienes una tarjeta activa en ningún servicio de salud, el Ministerio de Sanidad ofrece una vía de consulta desde su página de accesos.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Accesos a la Historia Clínica Digital del Sistema Nacional de Salud (HCDSNS) de las comunidades autónomas",
+      "publisher": "Ministerio de Sanidad",
+      "url": "https://www.sanidad.gob.es/areas/saludDigital/historiaClinicaSNS/Accesos_HCD_SNS.htm",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Dónde está el enlace sin tarjeta activa",
+      "paragraphs": [
+        "Abre la página de accesos a la Historia Clínica Digital del Sistema Nacional de Salud. En el párrafo anterior a la lista de comunidades, sigue el enlace para personas sin tarjeta activa. Lleva a la consulta de la información disponible en el SNS."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Si tienes una tarjeta activa en otra comunidad",
+      "paragraphs": [
+        "Busca en la lista el servicio de salud en el que tienes la tarjeta activa. Por ejemplo, para Madrid la entrada figura como Servicio Madrileño de Salud (SERMAS). Cada enlace da acceso al contenido que ofrece ese servicio."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

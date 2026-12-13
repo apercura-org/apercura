@@ -1,0 +1,38 @@
+{
+  "locale": "de-DE",
+  "kind": "news",
+  "slug": "bundestag-pflegeneuordnungsgesetz-pflegebegleitung",
+  "title": "Bundestag beschließt Pflegebegleitung für die häusliche Pflege",
+  "description": "Der Bundestag hat am 11. Dezember 2026 die Pflegereform beschlossen. Sie sieht eine persönliche Begleitung und eine digitale Übersicht vor.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "eventDate": "2026-12-11",
+  "sources": [
+    {
+      "title": "Bundestag beschließt Pflegeneuordnungsgesetz",
+      "publisher": "Bundesministerium für Gesundheit",
+      "url": "https://www.bundesgesundheitsministerium.de/presse/pressemitteilungen/bundestag-beschliesst-pflegeneuordnungsgesetz",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Welche Unterstützung ist zu Hause vorgesehen?",
+      "paragraphs": [
+        "Das Pflegeneuordnungsgesetz sieht eine individuelle Begleitung für Menschen vor, die zu Hause gepflegt werden. Eine digitale Übersicht soll ihnen helfen, sich über Leistungen und Angebote zu informieren."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wann kann ich das Pflegecockpit nutzen?",
+      "paragraphs": [
+        "Das Bundesgesundheitsministerium nennt in seiner Mitteilung vom 11. Dezember keinen Starttermin für das digitale Pflegecockpit. Wer den weiteren Verlauf des Gesetzgebungsverfahrens nachlesen möchte, findet am Ende der Mitteilung die „Chronik des Gesetzes“."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

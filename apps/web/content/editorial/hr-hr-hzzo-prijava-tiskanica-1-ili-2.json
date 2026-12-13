@@ -1,0 +1,37 @@
+{
+  "locale": "hr-HR",
+  "kind": "guide",
+  "slug": "hzzo-prijava-tiskanica-1-ili-2",
+  "title": "Prijava na obvezno zdravstveno osiguranje: tiskanica 1 ili 2?",
+  "description": "HZZO za osiguranika navodi tiskanicu 1. Za prijavu člana obitelji osiguranika predviđena je tiskanica 2.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Prijava, promjena i odjava u obveznom zdravstvenom osiguranju",
+      "publisher": "Hrvatski zavod za zdravstveno osiguranje",
+      "url": "https://hzzo.hr/obvezno-zdravstveno-osiguranje-0/prijava-promjena-i-odjava-u-obveznom-zdravstvenom-osiguranju",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Koji obrazac potražiti za promjenu ili odjavu?",
+      "paragraphs": [
+        "Obje tiskanice služe i za promjenu podataka o osiguranju i za odjavu. Na stranici HZZO-a uz naziv obrasca provjerite na koga se odnosi. Uz obje je naveden početak primjene 16. travnja 2026."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Tko podnosi prijavu?",
+      "paragraphs": [
+        "Prijavu podnosi obveznik plaćanja doprinosa. To može biti sama osigurana osoba ako je obveznik plaćanja ili pravna odnosno fizička osoba koja prijavu podnosi za nju. Status osigurane osobe utvrđuje HZZO."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

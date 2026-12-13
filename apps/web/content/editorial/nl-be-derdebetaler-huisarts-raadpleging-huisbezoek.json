@@ -1,0 +1,37 @@
+{
+  "locale": "nl-BE",
+  "kind": "guide",
+  "slug": "derdebetaler-huisarts-raadpleging-huisbezoek",
+  "title": "Wanneer moet de huisarts de derdebetalersregeling toepassen?",
+  "description": "Bij een raadpleging op afstand geldt de regeling voor alle patiënten. In de praktijk geldt de verplichting voor wie verhoogde tegemoetkoming krijgt.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Derdebetalersregeling voor huisartsen",
+      "publisher": "RIZIV",
+      "url": "https://www.riziv.fgov.be/nl/professionals/individuele-zorgverleners/artsen/uitoefening-van-het-beroep/derdebetalersregeling-voor-huisartsen",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Wat betaalt het ziekenfonds rechtstreeks?",
+      "paragraphs": [
+        "Bij de derdebetalersregeling krijgt de huisarts het verzekerde deel rechtstreeks van je ziekenfonds. Hoe groot dat deel is, hangt af van de prestatie en je statuut."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Geldt dezelfde verplichting bij een huisbezoek?",
+      "paragraphs": [
+        "De verplichting voor patiënten met verhoogde tegemoetkoming kent een uitzondering voor de bezoeken die het RIZIV opsomt en de prestaties tijdens die bezoeken. Vraag bij een huisbezoek vooraf of je huisarts de regeling toepast."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

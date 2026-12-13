@@ -1,0 +1,37 @@
+{
+  "locale": "en-GB",
+  "kind": "guide",
+  "slug": "missing-test-results-nhs-app-gp-record",
+  "title": "Why a test result may be missing from your NHS App in England",
+  "description": "Your online GP record can show hospital results once the hospital sends them to your surgery. You may need to ask for access to older results.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "View your test results",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/nhs-services/gps/view-your-test-results/",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Check which service holds the result",
+      "paragraphs": [
+        "To view results online you must be at least 16 and registered with a GP surgery. If the hospital has not sent a result to your surgery, it will be missing from the GP record. The hospital may contact you with the result or explain how to get it."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Ask for results from before 2023",
+      "paragraphs": [
+        "Older results may not appear automatically. Call or email your GP surgery, or speak to reception. Ask for the results to be made available in your NHS App or account. If the surgery declines, you can ask why. You can also ask whether it can provide a printout or a digital copy."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

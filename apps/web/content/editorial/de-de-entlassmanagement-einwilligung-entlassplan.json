@@ -1,0 +1,37 @@
+{
+  "locale": "de-DE",
+  "kind": "guide",
+  "slug": "entlassmanagement-einwilligung-entlassplan",
+  "title": "Entlassmanagement im Krankenhaus: Wozu gebe ich meine Einwilligung?",
+  "description": "Ihre Zustimmung umfasst die Organisation der Anschlussversorgung und die dafür nötige Weitergabe von Daten. Die freie Arztwahl bleibt bestehen.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Entlassmanagement",
+      "publisher": "Bundesministerium für Gesundheit",
+      "url": "https://www.bundesgesundheitsministerium.de/service/begriffe-von-a-z/e/entlassmanagement?trk=public_post_comment-text",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Was plant das Krankenhaus?",
+      "paragraphs": [
+        "Das Krankenhaus soll möglichst früh klären, welche Unterstützung Sie nach dem Aufenthalt brauchen. Es erstellt dafür einen Entlassplan. Fragen Sie auf der Station, welche weiteren Leistungen für Sie eingeplant sind."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wie stimme ich der Weitergabe zu?",
+      "paragraphs": [
+        "Sie können schriftlich oder elektronisch einwilligen. Die Zustimmung betrifft das Entlassmanagement und die dafür erforderliche Übermittlung von Daten an die Praxen und Einrichtungen, die Sie weiter betreuen. Sie können Ihre Ärztin oder Ihren Arzt weiterhin frei wählen."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

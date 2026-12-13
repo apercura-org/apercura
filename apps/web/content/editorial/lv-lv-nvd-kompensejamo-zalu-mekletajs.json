@@ -1,0 +1,45 @@
+{
+  "locale": "lv-LV",
+  "kind": "news",
+  "slug": "nvd-kompensejamo-zalu-mekletajs",
+  "title": "NVD publicējis meklētāju kompensējamo zāļu un medicīnisko ierīču sarakstiem",
+  "description": "Nacionālais veselības dienests 10. decembrī paziņoja par meklētāju, kurā iedzīvotāji var pārbaudīt kompensācijas apmēru un izrakstīšanas nosacījumus.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "eventDate": "2026-12-10",
+  "sources": [
+    {
+      "title": "NVD tīmekļvietnē publicēts Kompensējamo zāļu meklētājs",
+      "publisher": "Nacionālais veselības dienests",
+      "url": "https://www.vmnvd.gov.lv/lv/jaunums/nvd-timeklvietne-publicets-kompensejamo-zalu-mekletajs",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "title": "Kompensējamo zāļu meklētājs",
+      "publisher": "Nacionālais veselības dienests",
+      "url": "https://www.vmnvd.gov.lv/lv/kompensejamo-zalu-mekletajs",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kur meklēt informāciju par kompensāciju?",
+      "paragraphs": [
+        "NVD vietnē atveriet sadaļu “Kompensējamie medikamenti” un izvēlieties “Kompensējamo zāļu meklētājs”. Tajā apkopota informācija arī par valsts sarakstos iekļautajām medicīniskajām ierīcēm."
+      ],
+      "evidence": [
+        0,
+        1
+      ]
+    },
+    {
+      "heading": "Ko var noskaidrot pirms sarunas ar ārstu?",
+      "paragraphs": [
+        "Līdzās kompensācijas apmēram var pārbaudīt, kādi nosacījumi attiecas uz konkrēto zāļu vai ierīces izrakstīšanu un kas tās drīkst izrakstīt."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "locale": "nb-NO",
+  "kind": "guide",
+  "slug": "fullmakt-helsenorge-samtykke-helfo",
+  "title": "Fullmakt på Helsenorge: Hvem kan få den, og når trenger du en egen?",
+  "description": "Du kan gi en annen person tilgang til tjenester på Helsenorge. Skal personen også kontakte Helfo for deg, kreves en egen fullmakt.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Fullmakt til å bruke Helsenorge på vegne av andre",
+      "publisher": "Helsenorge",
+      "url": "https://www.helsenorge.no/fullmakt/",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Sjekk alder og samtykke før du logger inn",
+      "paragraphs": [
+        "Du må være over 16 år for å gi fullmakt. Den som får den, må være over 18 år. Tjenesten krever at du har samtykket til tilgangsnivå Basis eller høyere."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Hvor finner du innstillingene?",
+      "paragraphs": [
+        "Åpne Innstillinger og velg «Ditt samtykke til å bruke Helsenorge» for å se eller endre nivået. På siden «Fullmakt» finner du innloggingen for å gi eller få fullmakt og en egen lenke til skjemaet for kontakt med Helfo."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

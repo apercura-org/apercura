@@ -1,0 +1,37 @@
+{
+  "locale": "it-CH",
+  "kind": "guide",
+  "slug": "riduzione-premi-domanda-cantone",
+  "title": "Riduzione dei premi di cassa malati: serve una domanda?",
+  "description": "Dipende dal Cantone. Alcuni applicano la riduzione automaticamente, altri richiedono una domanda all’autorità competente.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Assicurazione malattie: Riduzione dei premi",
+      "publisher": "Ufficio federale della sanità pubblica",
+      "url": "https://www.bag.admin.ch/it/assicurazione-malattie-riduzione-dei-premi",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Come trovare l’ufficio competente",
+      "paragraphs": [
+        "Nella pagina dell’Ufficio federale della sanità pubblica cerca il documento «Servizi competenti per la riduzione dei premi». Verifica presso il tuo Cantone quale procedura seguire. Il Cantone stabilisce chi ha diritto alla riduzione e a quanto ammonta."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Chi riceve il versamento?",
+      "paragraphs": [
+        "Il Cantone tiene conto del reddito e della situazione familiare. Se hai diritto alla riduzione, versa il contributo direttamente alla cassa malati, che riduce il premio a tuo carico."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
