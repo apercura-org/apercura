@@ -55,6 +55,7 @@ describe("the Cypriot adapter", () => {
 			"cy-farmakeia",
 			"cy-nosokomeia",
 			"cy-kentra-ygeias",
+			"cy-diimereyonta",
 			"cy-tk",
 			"cy-apografi",
 			"geonames",

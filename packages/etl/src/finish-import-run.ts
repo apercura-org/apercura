@@ -15,6 +15,11 @@ type FinishedRun = {
 	appUrl: string | null;
 	secret: string | null;
 	log: Logger;
+	/**
+	 * Whether a checked run queues the `registry` tag (the import and check dates the pages print).
+	 * False for the on-duty pharmacies' hourly refresh, which dates no page.
+	 */
+	registryTag?: boolean;
 };
 
 /**
@@ -37,7 +42,7 @@ export async function finishImportRun(sql: Sql, run: FinishedRun): Promise<void>
 				finished_at = now()
 			WHERE id = ${run.runId}
 		`;
-		if (checked) {
+		if (checked && run.registryTag !== false) {
 			await tx`
 				INSERT INTO directory.invalidation_outbox (tag, run_id)
 				VALUES (${REGISTRY_CACHE_TAG}, ${run.runId})

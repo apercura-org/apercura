@@ -11704,6 +11704,10 @@
 					"use": "State health centres: the name and the telephone number (the list gives no address)",
 					"frequency": "Irregularly, by the Ministry of Health (list of 2018)"
 				},
+				"cy-diimereyonta": {
+					"use": "Farmacie di turno: per ogni data e distretto, il numero di registrazione (ΑΜ), l’indirizzo, il comune o la comunità e il telefono di ogni farmacia di turno. Il nome del farmacista e il suo telefono di casa non vengono mai letti.",
+					"frequency": "Due volte l’anno, in anticipo, dai Servizi farmaceutici; letto ogni ora"
+				},
 				"cy-tk": {
 					"use": "The postcodes of every municipality and community, the official Latin form of their names and their centre",
 					"frequency": "Once a year, by the Department of Postal Services"

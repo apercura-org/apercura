@@ -267,6 +267,10 @@ services:
       ETL_DK_SCHEDULE_ARGS: ${ETL_DK_SCHEDULE_ARGS:-}
       ETL_SK_SCHEDULE_ARGS: ${ETL_SK_SCHEDULE_ARGS:-}
       ETL_IS_SCHEDULE_ARGS: ${ETL_IS_SCHEDULE_ARGS:-}
+      ETL_DUTY_SCHEDULE_ARGS: ${ETL_DUTY_SCHEDULE_ARGS:-}
+      # The pharmacies on duty every hour (`etl:duty`, docs/data-import.md): `false` turns them
+      # off.
+      ETL_DUTY: ${ETL_DUTY:-true}
       # Release tasks every 15 minutes (`etl:release-tasks`, docs/data-import.md): `false` turns
       # them off.
       ETL_RELEASE_TASKS: ${ETL_RELEASE_TASKS:-true}

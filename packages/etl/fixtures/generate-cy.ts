@@ -4,7 +4,10 @@
  * their pharmacist's name and house telephone; `nosokomeia.csv`, the state hospitals with their
  * points; `kentra-ygeias.csv`, the state health centres), CYSTAT's census table as its PxWeb
  * database answers (`apografi-2021.json`, JSON-stat 2.0) and Cyprus Post's workbook of postcodes
- * and LAU codes (`tk-lau.xlsx`) that `etl:places --country cy` reads.
+ * and LAU codes (`tk-lau.xlsx`) that `etl:places --country cy` reads, and the Pharmaceutical
+ * Services' rota of pharmacies on duty that `etl:duty` reads, one file per district
+ * (`diimereyonta-<district>.csv`, the real header, the pharmacist's columns and house telephone
+ * made up on every row), whose pharmacies are the list's own.
  *
  * Every facility, street and person is made up: names say they are examples (Παράδειγμα,
  * Υπόδειγμα), registration numbers start from numbers no real row uses, phone numbers are in a
@@ -468,6 +471,138 @@ export function postcodesXlsx(): Buffer {
 	);
 }
 
+// ---------------------------------------------------------------------------
+// The rota of pharmacies on duty (`etl:duty`), one file per district
+// ---------------------------------------------------------------------------
+
+/** The days the synthetic rota covers (CI and the e2e import read it `--as-of 2026-12-14`). */
+export const CY_DUTY_DAYS = { first: "2026-12-01", last: "2027-01-15" } as const;
+
+/** A row of the rota as the Pharmaceutical Services write it (the pharmacist's columns made up). */
+export type CyDutyRow = {
+	/** The district's file (`lefkosia`). */
+	file: string;
+	/** `YYYY-MM-DD`; written `dd/mm/yy`, or `dd/mm/yyyy` in Paphos's file, as the real files do. */
+	date: string;
+	number: string;
+	street: string;
+	town: string;
+	phone: string;
+};
+
+const GREEK_WEEKDAYS = ["Κυριακή", "Δευτέρα", "Τρίτη", "Τετάρτη", "Πέμπτη", "Παρασκευή", "Σάββατο"];
+
+/** The districts' files, their district as the list of pharmacies names it, and pharmacies a day. */
+const DUTY_DISTRICTS: [string, string, number][] = [
+	["lefkosia", "Λευκωσία", 2],
+	["lemesos", "Λεμεσός", 1],
+	["larnaka", "Λάρνακα", 1],
+	["pafos", "Πάφος", 1],
+	["ammochostos", "Αμμόχωστος", 1],
+];
+
+/**
+ * The pharmacies of a district's rota, in turn: the list's own pharmacies (so the duty matches
+ * their pages) and their towns, which name a place (Αγλαντζιά, whose census name is longer, is
+ * left out: a slot of a pharmacy no page holds is placed by its town).
+ */
+function dutyPharmacies(district: string): Omit<CyDutyRow, "file" | "date">[] {
+	const listed = [...CY_PHARMACIES, ...fillerPharmacies()].filter(
+		(row) =>
+			row.district === district &&
+			/^\d+$/.test(row.number) &&
+			row.number !== "108" &&
+			row.town !== "Αγλαντζιά",
+	);
+	const own = listed.map(({ number, street, town, phone }) => ({ number, street, town, phone }));
+	const special: Omit<CyDutyRow, "file" | "date">[] = [];
+	// 103's address on two lines, as a real rota writes some: matched by its number all the same.
+	const larnaca = own.find((row) => row.number === "103");
+	if (larnaca) larnaca.street = `${larnaca.street},\nΣυνοικία Παραδείγματος`;
+	// A pharmacy the list of pharmacies does not hold: no page, placed by its town.
+	if (district === "Αμμόχωστος") {
+		special.push({
+			number: "990",
+			street: "Οδός Υποδείγματος 990",
+			town: "Αγία Νάπα",
+			phone: "23000990",
+		});
+	}
+	return [...own.slice(0, 7), ...special];
+}
+
+/**
+ * The synthetic rota: every day of {@link CY_DUTY_DAYS}, each district's pharmacies in turn
+ * (106, the second pharmacist of 101's pharmacy, matched by its address; 107 with a mobile number,
+ * not kept), and one row given twice.
+ */
+export function cyDutyRows(): CyDutyRow[] {
+	const rows: CyDutyRow[] = [];
+	const first = Date.parse(`${CY_DUTY_DAYS.first}T12:00:00Z`);
+	const last = Date.parse(`${CY_DUTY_DAYS.last}T12:00:00Z`);
+	for (const [file, district, perDay] of DUTY_DISTRICTS) {
+		const pharmacies = dutyPharmacies(district);
+		let turn = 0;
+		for (let day = first; day <= last; day += 86_400_000) {
+			const date = new Date(day).toISOString().slice(0, 10);
+			for (let index = 0; index < perDay; index++) {
+				const pharmacy = pharmacies[turn % pharmacies.length];
+				turn++;
+				if (pharmacy) rows.push({ file, date, ...pharmacy });
+			}
+		}
+	}
+	const repeated = rows.find((row) => row.file === "lemesos" && row.date === "2026-12-20");
+	if (repeated) rows.splice(rows.indexOf(repeated) + 1, 0, { ...repeated });
+	return rows;
+}
+
+/** One district's file: the real header, a byte order mark, a blank row between the months. */
+export function cyDutyCsv(rows: readonly CyDutyRow[], file: string): string {
+	const lines: string[][] = [
+		[
+			"Date",
+			"Day",
+			"Reg. No.",
+			"Surmame",
+			"Name",
+			"Address",
+			"Additional Address Info",
+			"Muniuciplity / Community",
+			"Pharmacy Tel. No.",
+			"House Tel. No.",
+		],
+	];
+	let month = "";
+	for (const row of rows.filter((candidate) => candidate.file === file)) {
+		const [year = "", mm = "", dd = ""] = row.date.split("-");
+		if (month && month !== mm) lines.push(["", "", "          ", "", "", "", "", "", "", ""]);
+		month = mm;
+		const weekday = GREEK_WEEKDAYS[new Date(`${row.date}T12:00:00Z`).getUTCDay()] ?? "";
+		lines.push([
+			`${dd}/${mm}/${file === "pafos" ? year : year.slice(2)}`,
+			weekday,
+			row.number,
+			CY_PHARMACIST.surname,
+			CY_PHARMACIST.name,
+			row.street,
+			CY_PHARMACIST.landmark,
+			row.town,
+			row.phone,
+			CY_PHARMACIST.house,
+		]);
+	}
+	return csv(lines);
+}
+
+/** Writes the five districts' files of the rota (`diimereyonta-<district>.csv`). */
+export function writeCyDutyFixtures(dir: string, rows: readonly CyDutyRow[] = cyDutyRows()) {
+	mkdirSync(dir, { recursive: true });
+	for (const [file] of DUTY_DISTRICTS) {
+		writeFileSync(join(dir, `diimereyonta-${file}.csv`), cyDutyCsv(rows, file));
+	}
+}
+
 export type CyFixtureSet = {
 	pharmacies: CyPharmacyRow[];
 	hospitals: (readonly string[])[];
@@ -487,6 +622,7 @@ export function writeCyFixtures(dir: string, set: CyFixtureSet = CY_FACILITIES) 
 	writeFileSync(join(dir, "kentra-ygeias.csv"), centresCsv(set.centres));
 	writeFileSync(join(dir, "apografi-2021.json"), censusJson());
 	writeFileSync(join(dir, "tk-lau.xlsx"), postcodesXlsx());
+	writeCyDutyFixtures(dir);
 }
 
 if (import.meta.main) {

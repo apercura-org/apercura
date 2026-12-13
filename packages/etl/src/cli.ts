@@ -17,6 +17,7 @@ import {
 	buildCzOptions,
 	buildDeOptions,
 	buildDkOptions,
+	buildDutyOptions,
 	buildEeOptions,
 	buildEsOptions,
 	buildFiOptions,
@@ -59,6 +60,7 @@ import {
 	todayInZagreb,
 	todayInZurich,
 } from "./config";
+import { dutyExitCode, runDuty } from "./duty/run-duty";
 import { COMMANDS, type Command, USAGE } from "./index";
 import { connect } from "./lib/db";
 import { drainOutbox, enqueueMarketTags } from "./outbox";
@@ -472,6 +474,36 @@ async function main(): Promise<number> {
 		if (outcome.status === "failed") return 1;
 		if (outcome.status === "blocked") return 2;
 		return 0;
+	}
+
+	if (command === "etl:duty") {
+		// The scheduler's hourly refresh, off where no real rota may be downloaded (the Docker
+		// smoke test's stack of synthetic fixtures).
+		if (process.env.ETL_DUTY === "false") {
+			log("Pharmacies on duty: turned off (ETL_DUTY=false)");
+			console.log(JSON.stringify({ status: "off" }));
+			return 0;
+		}
+		const outcomes = await runDuty(buildDutyOptions(flags, process.env), log);
+		for (const outcome of outcomes)
+			log(`Run ${outcome.runId} (${outcome.source}) ${outcome.status}`);
+		console.log(
+			JSON.stringify(
+				outcomes.map((outcome) => ({
+					runId: outcome.runId,
+					source: outcome.source,
+					status: outcome.status,
+					sourceErrors: outcome.sourceErrors,
+					slots: outcome.stats.slots,
+					replaced: outcome.stats.replaced,
+				})),
+				null,
+				2,
+			),
+		);
+		// 1 a rota failed (a file could not be fetched or read), 2 one was blocked by its guards:
+		// either way its stored slots were kept.
+		return dutyExitCode(outcomes);
 	}
 
 	if (command === "etl:sk") {

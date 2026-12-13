@@ -84,13 +84,17 @@ export interface RegistrySource {
 	 * import date in the home's figures and on the data page; absent for a source kept current.
 	 */
 	readonly asOf?: string | { readonly edition: string };
-	/** What the source provides to the directory. */
+	/**
+	 * What the source provides to the directory. `duty`: the rota of the pharmacies on duty
+	 * (`directory.pharmacy_duty`), which builds no page of its own.
+	 */
 	readonly provides: readonly (
 		| "practitioners"
 		| "activities"
 		| "establishments"
 		| "billing"
 		| "places"
+		| "duty"
 	)[];
 }
 

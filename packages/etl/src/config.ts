@@ -5,6 +5,8 @@
 import { DK_PHARMACIES_PAGE, HZZO_LISTS_PAGE, IS_API_URLS } from "@apercura/core/country";
 import { parseProfessionEnv, parseProfessionList } from "@apercura/core/taxonomy";
 import type { Closure } from "./closures";
+import type { DutyOptions } from "./duty/run-duty";
+import { parseDutySources } from "./duty/sources";
 import { DEFAULT_AT_PLACES_URL, DEFAULT_AT_POSTCODES_URL } from "./sources/at/places";
 import { AT_SOURCE_IDS, type AtSourceId } from "./sources/at/types";
 import { DEFAULT_BE_VLAANDEREN_URL } from "./sources/be/flanders";
@@ -1725,6 +1727,41 @@ export function buildCyOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEn
 			census: env.ETL_CY_CENSUS_URL || DEFAULT_CY_CENSUS_URL,
 			postcodes: env.ETL_CY_POSTCODES_URL || DEFAULT_CY_POSTCODES_URL,
 		},
+		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
+		appUrl: offline ? null : env.APP_URL || null,
+		revalidateSecret: env.REVALIDATE_SECRET || null,
+	};
+}
+
+// ---------------------------------------------------------------------------
+// On-duty pharmacies (`etl:duty`)
+// ---------------------------------------------------------------------------
+
+/**
+ * `etl:duty`: `--source <ids>` (comma separated; default `ETL_DUTY_SOURCES`, else every rota),
+ * `--source-dir` and `--offline` (fixtures, no network), `--as-of YYYY-MM-DD` (the day the window
+ * is counted from, else today), `--dry-run`, `--approve=<run_id>`.
+ */
+export function buildDutyOptions(flags: ParsedArgs["flags"], env: NodeJS.ProcessEnv): DutyOptions {
+	const approve = flagString(flags, "approve");
+	if (approve !== null && !/^\d+$/.test(approve)) {
+		throw new Error(`--approve needs a run id, got ${approve}`);
+	}
+	const asOf = flagString(flags, "as-of");
+	if (asOf !== null && !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) {
+		throw new Error(`--as-of needs a date (YYYY-MM-DD), got ${asOf}`);
+	}
+	const offline = flags.has("offline");
+	const sourceDir = flagString(flags, "source-dir") ?? env.ETL_DUTY_SOURCE_DIR ?? null;
+	if (offline && !sourceDir) throw new Error("--offline needs --source-dir (no network)");
+	return {
+		databaseUrl: resolveDatabaseUrl(env),
+		dryRun: flags.has("dry-run"),
+		approveRunId: approve === null ? null : Number(approve),
+		sources: parseDutySources(flagString(flags, "source") ?? env.ETL_DUTY_SOURCES),
+		sourceDir,
+		offline,
+		asOf,
 		workDir: flagString(flags, "work-dir") ?? env.ETL_WORK_DIR ?? null,
 		appUrl: offline ? null : env.APP_URL || null,
 		revalidateSecret: env.REVALIDATE_SECRET || null,

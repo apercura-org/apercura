@@ -1,4 +1,9 @@
-import { REGISTRY_CACHE_TAG, SITEMAP_CACHE_TAG } from "@apercura/core/revalidation";
+import {
+	dutyCacheTag,
+	isDutyCacheTag,
+	REGISTRY_CACHE_TAG,
+	SITEMAP_CACHE_TAG,
+} from "@apercura/core/revalidation";
 
 /**
  * Cache tags shared with the import (`packages/etl`), which enqueues them in
@@ -29,6 +34,12 @@ export const cacheTags = {
 	 */
 	hub: (placeId: number) => `hub:${placeId}`,
 	/**
+	 * The pharmacies on duty (`directory.pharmacy_duty`, `etl:duty` every hour): a market's
+	 * (`duty:cy`), or a place's (`duty:cy:12`), queued when the slots of that place, or of a
+	 * commune of that department, changed.
+	 */
+	duty: (country: string, placeId?: number | null) => dutyCacheTag(country, placeId),
+	/**
 	 * Every sitemap query: expired when the app changes what is indexable, and sent by the
 	 * import with any change.
 	 */
@@ -40,6 +51,7 @@ export const cacheTags = {
 		place: "place:*",
 		market: "market:*",
 		hub: "hub:*",
+		duty: "duty:*",
 	},
 } as const;
 
@@ -48,8 +60,11 @@ export const cacheTags = {
  * next visitor (or the cache warm-up) gets the old copy once and triggers the render, so an
  * import that touches 400,000 pages never makes every visitor wait. The sitemaps are expired
  * at once (`expire: 0`): the next request reads the new data. A crawler rarely comes back
- * for them, and the copy it would get otherwise is the one from before the import.
+ * for them, and the copy it would get otherwise is the one from before the import. So are the
+ * pharmacies on duty: an old copy would send someone to a pharmacy that is closed tonight.
  */
 export function revalidationProfile(tag: string): "max" | { expire: number } {
-	return tag === cacheTags.sitemap || tag === REGISTRY_CACHE_TAG ? { expire: 0 } : "max";
+	return tag === cacheTags.sitemap || tag === REGISTRY_CACHE_TAG || isDutyCacheTag(tag)
+		? { expire: 0 }
+		: "max";
 }

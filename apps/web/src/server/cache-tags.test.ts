@@ -13,6 +13,7 @@ describe("cache tags", () => {
 			place: `${cacheTags.place(75).split(":")[0]}:*`,
 			market: `${cacheTags.market("NL").split(":")[0]}:*`,
 			hub: `${cacheTags.hub(75).split(":")[0]}:*`,
+			duty: `${cacheTags.duty("CY", 12).split(":")[0]}:*`,
 		});
 	});
 
@@ -23,11 +24,20 @@ describe("cache tags", () => {
 		expect(cacheTags.hub(42)).toBe("hub:42");
 	});
 
-	it("expire the sitemaps at once, pages stale-while-revalidate", () => {
+	it("name the pharmacies on duty as the duty refresh queues them", () => {
+		// packages/etl/src/duty/run-duty.ts: `dutyCacheTag(country)` and `dutyCacheTag(country, id)`.
+		expect(cacheTags.duty("CY")).toBe("duty:cy");
+		expect(cacheTags.duty("CY", 12)).toBe("duty:cy:12");
+	});
+
+	it("expire the sitemaps and the duty at once, pages stale-while-revalidate", () => {
 		expect(revalidationProfile(cacheTags.sitemap)).toEqual({ expire: 0 });
 		expect(revalidationProfile(REGISTRY_CACHE_TAG)).toEqual({ expire: 0 });
+		expect(revalidationProfile(cacheTags.duty("CY"))).toEqual({ expire: 0 });
+		expect(revalidationProfile(cacheTags.duty("CY", 12))).toEqual({ expire: 0 });
+		expect(revalidationProfile(cacheTags.coarse.duty)).toEqual({ expire: 0 });
 		for (const tag of [
-			...Object.values(cacheTags.coarse),
+			...Object.values(cacheTags.coarse).filter((tag) => tag !== cacheTags.coarse.duty),
 			cacheTags.practitioner(12),
 			cacheTags.listing("medecin-generaliste", null),
 		]) {

@@ -75,6 +75,13 @@ export function practitionerRoute(
  */
 export const IMPORT_LOCK_KEY = 4_281_337_001;
 
+/**
+ * Postgres advisory lock key of the on-duty pharmacies' refresh (`etl:duty`), held by every run so
+ * two never overlap. Not the import's: an hourly refresh must neither wait for a weekly import nor
+ * make one fail.
+ */
+export const DUTY_LOCK_KEY = 4_281_337_002;
+
 /** Practitioners a landing page needs before it is indexed. */
 export const LANDING_INDEX_THRESHOLD = 3;
 /** An indexed landing page is only deindexed below this count (no flapping). */
