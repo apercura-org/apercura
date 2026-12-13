@@ -1,0 +1,37 @@
+{
+  "locale": "lv-LV",
+  "kind": "guide",
+  "slug": "evak-pieteikums-pasta-piegade",
+  "title": "Kā pieteikt EVAK tiešsaistē un cik ilgi jāgaida vēstule?",
+  "description": "NVD elektronisku pieteikumu izskata trīs darbdienu laikā pēc saņemšanas. Kopā ar piegādi pa pastu kartes saņemšana var aizņemt divas nedēļas.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "EVAK",
+      "publisher": "Nacionālais veselības dienests",
+      "url": "https://www.vmnvd.gov.lv/lv/evak",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Kā atrast pakalpojumu?",
+      "paragraphs": [
+        "Autorizējieties portālā Latvija.gov.lv. Meklētājā ierakstiet “Eiropas veselības apdrošināšanas kartes (EVAK) izsniegšana, anulēšana fiziskai personai”."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kuru adresi izmantos piegādei?",
+      "paragraphs": [
+        "Aizpildiet pieteikumu un apmaksājiet pasta izdevumus e-pakalpojumā. Karti nosūtīs uz pieteikumā norādīto adresi, tāpēc pārbaudiet to pirms iesniegšanas. Saņemšanas laiks ir atkarīgs arī no pasta piegādes ātruma."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

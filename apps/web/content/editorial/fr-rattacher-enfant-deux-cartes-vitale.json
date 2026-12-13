@@ -1,0 +1,37 @@
+{
+  "locale": "fr",
+  "kind": "guide",
+  "slug": "rattacher-enfant-deux-cartes-vitale",
+  "title": "Comment rattacher un enfant aux cartes Vitale de ses deux parents ?",
+  "description": "Vous pouvez demander le rattachement aux deux cartes depuis votre compte ameli, quelle que soit votre situation familiale.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Rattacher votre enfant à ses deux parents",
+      "publisher": "Assurance Maladie",
+      "url": "https://www.ameli.fr/assure/adresses-et-contacts/un-changement-de-situation/maternite-et-paternite/rattacher-votre-enfant-ses-deux-parents",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Où faire la demande en ligne ?",
+      "paragraphs": [
+        "Dans votre compte ameli, ouvrez « Démarches », puis « Modifier vos informations personnelles ». Vous pouvez y inscrire votre enfant sur les deux cartes. L’application Compte ameli permet aussi de faire cette demande."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Comment connaître le délai de traitement ?",
+      "paragraphs": [
+        "Revenez dans « Démarches » pour consulter l’estimation du délai. Si vous préférez faire la demande par courrier, sélectionnez votre caisse sur la page de l’Assurance Maladie pour afficher les consignes locales."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

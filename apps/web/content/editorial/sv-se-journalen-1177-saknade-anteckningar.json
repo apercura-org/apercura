@@ -1,0 +1,37 @@
+{
+  "locale": "sv-SE",
+  "kind": "guide",
+  "slug": "journalen-1177-saknade-anteckningar",
+  "title": "Så hittar du fler journalanteckningar på 1177",
+  "description": "Om du bara ser en del av journalen kan du behöva hämta fler anteckningar. Kontakta mottagningen om uppgifter fortfarande saknas.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Varför saknas information i min journal?",
+      "publisher": "1177",
+      "url": "https://www.1177.se/Stockholm/fragor--svar/e-tjanster/fragor-om-journalen/varfor-saknas-information-i-min-journal/",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Börja högst upp på sidan",
+      "paragraphs": [
+        "Har du många anteckningar kan du behöva välja ”Fortsätt hämta” eller ”Ladda fler” högst upp på sidan. Alla mottagningar visar inte sina uppgifter på 1177."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Vad gör jag vid ett tillfälligt avbrott?",
+      "paragraphs": [
+        "Underhåll i mottagningens journalsystem kan ge korta avbrott. Logga ut och logga in igen senare samma dag. Om du ser andra anteckningar men fortfarande saknar en viss uppgift, vänd dig till mottagningen."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

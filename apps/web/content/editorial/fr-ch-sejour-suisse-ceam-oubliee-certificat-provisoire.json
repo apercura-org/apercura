@@ -1,0 +1,37 @@
+{
+  "locale": "fr-CH",
+  "kind": "guide",
+  "slug": "sejour-suisse-ceam-oubliee-certificat-provisoire",
+  "title": "Carte européenne oubliée en Suisse : à qui demander un justificatif ?",
+  "description": "En séjour temporaire en Suisse, vous pouvez demander à votre assurance maladie de vous envoyer un certificat provisoire si vous avez oublié votre carte.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Assurance-maladie : Touristes en Suisse",
+      "publisher": "Office fédéral de la santé publique",
+      "url": "https://www.bag.admin.ch/fr/assurance-maladie-touristes-en-suisse",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Quel document demander ?",
+      "paragraphs": [
+        "Si vous relevez du régime légal d’un pays de l’Union européenne, de l’Association européenne de libre-échange ou du Royaume-Uni, demandez un certificat provisoire de remplacement de la carte européenne d’assurance maladie (CEAM). Sa durée de validité est limitée."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Quels séjours sont concernés ?",
+      "paragraphs": [
+        "L’Office fédéral de la santé publique cite notamment les vacances et les voyages professionnels. Avec la CEAM, la nécessité des soins s’apprécie en fonction de leur nature et de la durée prévue du séjour en Suisse."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

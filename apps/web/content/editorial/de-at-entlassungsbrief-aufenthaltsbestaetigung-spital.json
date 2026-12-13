@@ -1,0 +1,37 @@
+{
+  "locale": "de-AT",
+  "kind": "guide",
+  "slug": "entlassungsbrief-aufenthaltsbestaetigung-spital",
+  "title": "Was bekomme ich am Entlassungstag im Spital schriftlich?",
+  "description": "Am Entlassungstag erhalten Sie einen Brief für Ihre Ärztin oder Ihren Arzt. Eine Bestätigung über den Aufenthalt bekommen Sie auf Wunsch.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Der Entlassungstag",
+      "publisher": "Gesundheitsportal Österreich",
+      "url": "https://www.gesundheit.gv.at/gesundheitsleistungen/krankenhausaufenthalt/entlassungstag-krankenhaus.html",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Warum habe ich nur einen Kurzbericht bekommen?",
+      "paragraphs": [
+        "Ist der ausführliche Entlassungsbrief noch nicht fertig, gibt Ihnen das Spital einen vorläufigen Bericht mit. Darin stehen die wichtigsten Angaben für die weitere Betreuung in der Ordination. Den vollständigen Brief erhalten Sie oder Ihre Ärztin oder Ihr Arzt per Post."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Welche Unterlagen gibt es zusätzlich?",
+      "paragraphs": [
+        "Brauchen Sie einen Nachweis über die Zeit im Spital, bitten Sie um eine Aufenthaltsbestätigung. Wenn Sie nach dem Aufenthalt Pflege benötigen, stellt das Pflegeteam einen eigenen pflegerischen Entlassungsbrief aus."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

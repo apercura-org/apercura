@@ -1,0 +1,45 @@
+{
+  "locale": "fr",
+  "kind": "news",
+  "slug": "ameli-demele-remboursements-arrets-maladie",
+  "title": "« ameli démêle » ouvre trois dossiers sur les prestations et la fraude",
+  "description": "Depuis le 10 décembre, l’Assurance Maladie explique les remboursements, les arrêts maladie et la lutte contre les fraudes dans une nouvelle rubrique.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "eventDate": "2026-12-10",
+  "sources": [
+    {
+      "title": "Contre les idées reçues et les fausses informations, l’Assurance Maladie lance « ameli démêle »",
+      "publisher": "Assurance Maladie",
+      "url": "https://www.ameli.fr/assure/actualites/contre-les-idees-recues-et-les-fausses-informations-l-assurance-maladie-lance-ameli-demele",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "title": "ameli démêle : les faits, les chiffres, le comment, le pourquoi",
+      "publisher": "Assurance Maladie",
+      "url": "https://www.assurance-maladie.ameli.fr/ameli-demele-les-faits-les-chiffres-le-comment-le-pourquoi",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Où trouver les explications sur les remboursements ?",
+      "paragraphs": [
+        "Sur le site institutionnel de l’Assurance Maladie, ouvrez « ameli démêle ». Le premier dossier porte sur la prise en charge des soins en France. Il permet de vérifier les idées reçues sur le niveau des remboursements."
+      ],
+      "evidence": [
+        0,
+        1
+      ]
+    },
+    {
+      "heading": "Quel dossier choisir pour un arrêt de travail ?",
+      "paragraphs": [
+        "La rubrique propose une entrée distincte pour les arrêts maladie et une autre pour la lutte contre les fraudes. L’Assurance Maladie précise que les questions relatives aux traitements ou à la vaccination restent en dehors de cette rubrique."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

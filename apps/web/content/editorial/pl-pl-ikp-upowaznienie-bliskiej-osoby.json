@@ -1,0 +1,37 @@
+{
+  "locale": "pl-PL",
+  "kind": "guide",
+  "slug": "ikp-upowaznienie-bliskiej-osoby",
+  "title": "Jak dać bliskiej osobie dostęp do danych w IKP bez podawania hasła?",
+  "description": "Na Internetowym Koncie Pacjenta lub w aplikacji mojeIKP możesz upoważnić bliską osobę i określić, które informacje jej udostępnisz.",
+  "publishedAt": "2026-12-13",
+  "updatedAt": "2026-12-13",
+  "sources": [
+    {
+      "title": "Jak mojeIKP dba o bezpieczeństwo Twoich danych",
+      "publisher": "Pacjent.gov.pl",
+      "url": "https://pacjent.gov.pl/aktualnosc/jak-mojeikp-dba-o-bezpieczenstwo-twoich-danych",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Jak ustalić zakres pomocy?",
+      "paragraphs": [
+        "Wybierz osobę, która ma Ci pomagać, i ustal zakres upoważnienia w IKP lub mojeIKP. Dzięki temu zachowasz dla siebie login i hasło do swojego konta."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Co zrobić, gdy pomoc nie jest już potrzebna?",
+      "paragraphs": [
+        "Sprawdź, kto ma dostęp do Twoich informacji i jakie dane widzi. Jeśli chcesz nadal udostępniać tylko część informacji, zmień zakres upoważnienia. Możesz je też całkowicie cofnąć."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
