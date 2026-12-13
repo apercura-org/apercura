@@ -152,7 +152,6 @@ test("a place without a duty in the days shown is not indexed and points to its 
 test("answers 404 in a market without a rota, and for an unknown place", async ({ request }) => {
 	for (const path of [
 		"/fr/pharmacie-de-garde",
-		"/it/farmacie-di-turno",
 		"/de/apotheken-notdienst",
 		"/gb/on-duty-pharmacies",
 		`${NICOSIA}/no-such-place`,
@@ -269,6 +268,51 @@ test.describe("Spain", () => {
 			"/es/farmacias-de-guardia/valencia",
 			"/es/farmacias-de-guardia/valencia/valencia",
 		]) {
+			expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(404);
+		}
+	});
+});
+
+/*
+ * Italy: Florence's SYNTHETIC rota (packages/etl/fixtures/it, `bun run etl:it … && bun run etl:duty
+ * --source it-firenze-turni-farmacie --source-dir packages/etl/fixtures/it --offline --as-of
+ * 2026-12-14`). The clock, 17:00 in Rome, is inside all three of that day's duties. Only the
+ * provinces a rota covers have pages: South Tyrol's, whose service did not answer, is not read.
+ */
+test.describe("Italy", () => {
+	test.use({ locale: "it-IT" });
+	const FLORENCE = "/it/farmacie-di-turno/firenze/firenze";
+
+	test("Florence: on duty now, matched to its page by the address", async ({ page }) => {
+		const response = await page.goto(FLORENCE);
+		expect(response?.status()).toBe(200);
+		await expect(page.locator("html")).toHaveAttribute("lang", "it-IT");
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText("Farmacie di turno a Firenze");
+		await expect(page.getByText(/Telefonate alla farmacia prima di andarci/)).toContainText("112");
+		const now = page.getByRole("list", { name: "Di turno ora" });
+		await expect(now.getByRole("listitem")).toHaveCount(3);
+		await expect(now).toContainText("Fino alle 20:00");
+		// The page at the rota's address; two pages at one address, and none, keep the address.
+		await expect(
+			now.getByRole("link", { name: "Farmacia Via della Prova 17R, Firenze" }),
+		).toHaveAttribute("href", "/it/struttura/farmacia-prova-f9000017");
+		await expect(now).toContainText("Piazza dei Gemelli 18, Firenze");
+		await expect(now).toContainText("Via Inventata 99R, Firenze");
+		await expect(now.getByRole("link", { name: /Piazza dei Gemelli/ })).toHaveCount(0);
+		// Its source, word for word.
+		await expect(
+			page.getByRole("link", {
+				name: /Fonte: Comune di Firenze, Direzione Servizi Sociali, Turni Farmacie, CC BY 4\.0; con modifiche di Apercura/,
+			}),
+		).toBeVisible();
+		await expect(robotsOf(page)).resolves.toMatch(/^index/);
+	});
+
+	test("the sitemap lists Florence's page, a province no rota covers answers 404", async ({
+		request,
+	}) => {
+		expect(await sitemapOf(request, "it", "gardes")).toContain(`${FLORENCE}</loc>`);
+		for (const path of ["/it/farmacie-di-turno/bolzano", "/it/farmacie-di-turno/bolzano/bolzano"]) {
 			expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(404);
 		}
 	});

@@ -153,6 +153,11 @@ jobs:
         run: bun run etl:duty --source es-madrid-guardias --source-dir packages/etl/fixtures/es --offline --as-of 2026-12-14
       - name: Import the synthetic Italian fixtures
         run: bun run etl:it --source-dir packages/etl/fixtures/it --offline
+      # The synthetic rota of Florence is of 14 December 2026: read as of that day. (The fixture's
+      # places hold no municipality of Friuli Venezia Giulia: its rota is read by the unit and
+      # integration tests.)
+      - name: Import the synthetic rota of pharmacies on duty of Florence
+        run: bun run etl:duty --source it-firenze-turni-farmacie --source-dir packages/etl/fixtures/it --offline --as-of 2026-12-14
       - name: Import the synthetic German fixtures
         run: bun run etl:de --source-dir packages/etl/fixtures/de --offline
       - name: Import the synthetic Swiss fixtures
@@ -447,6 +452,8 @@ jobs:
         run: bun run etl:duty --source es-madrid-guardias --source-dir packages/etl/fixtures/es --offline --dry-run --as-of 2026-12-14
       - name: Dry-run the Italian import on the fixtures
         run: bun run etl:it --source-dir packages/etl/fixtures/it --offline --dry-run
+      - name: Dry-run the pharmacies on duty on Florence's fixture
+        run: bun run etl:duty --source it-firenze-turni-farmacie --source-dir packages/etl/fixtures/it --offline --dry-run --as-of 2026-12-14
       - name: Dry-run the German import on the fixtures
         run: bun run etl:de --source-dir packages/etl/fixtures/de --offline --dry-run
       - name: Dry-run the Swiss import on the fixtures

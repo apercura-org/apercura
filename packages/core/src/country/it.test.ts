@@ -73,6 +73,9 @@ describe("the Italian adapter", () => {
 			"it-lombardia-ricoveri",
 			"it-toscana-farmacie",
 			"it-calabria",
+			// The rotas of pharmacies on duty (`etl:duty`).
+			"it-fvg-farmacie-turno",
+			"it-firenze-turni-farmacie",
 			"it-istat",
 			// The other names its places are found by (#347).
 			"geonames",
@@ -90,7 +93,7 @@ describe("the Italian adapter", () => {
 	});
 
 	it("names each regional list with its publisher, its open licence and its attribution (#331)", () => {
-		const regional = italy.registries.slice(3, -2);
+		const regional = italy.registries.slice(3, -4);
 		expect(Object.fromEntries(regional.map((source) => [source.id, source.licence]))).toEqual({
 			"it-piemonte-strutture": "CC BY 4.0",
 			"it-piemonte-residenze": "CC BY 4.0",
@@ -111,6 +114,23 @@ describe("the Italian adapter", () => {
 		expect(
 			italy.registries.find((source) => source.id === "it-toscana-farmacie")?.provides,
 		).toEqual(["activities"]);
+	});
+
+	it("credits each rota of pharmacies on duty word for word", () => {
+		const duty = italy.registries.filter((source) => source.provides.includes("duty"));
+		expect(duty.map((source) => [source.id, source.licence, source.attribution])).toEqual([
+			[
+				"it-fvg-farmacie-turno",
+				"Italian Open Data Licence v2.0 (IODL 2.0)",
+				"Fonte: Regione Autonoma Friuli Venezia Giulia, Direzione Centrale Salute, Politiche Sociali e Disabilità, Farmacie, IODL 2.0",
+			],
+			[
+				"it-firenze-turni-farmacie",
+				"CC BY 4.0",
+				"Fonte: Comune di Firenze, Direzione Servizi Sociali, Turni Farmacie, CC BY 4.0; con modifiche di Apercura",
+			],
+		]);
+		for (const source of duty) expect(source.provides).toEqual(["duty"]);
 	});
 
 	it("identifies places by the ministry's codes, one scheme per list", () => {

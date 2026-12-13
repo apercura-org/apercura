@@ -434,6 +434,8 @@ describe("etl:duty options", () => {
 			"es-navarra-guardias",
 			"es-castellon-guardias",
 			"es-zaragoza-guardias",
+			"it-fvg-farmacie-turno",
+			"it-firenze-turni-farmacie",
 		]);
 		expect(parseDutySources("cy-diimereyonta").map((source) => source.runSource)).toEqual([
 			"duty-cy-diimereyonta",

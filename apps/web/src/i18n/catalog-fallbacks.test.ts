@@ -144,7 +144,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	// The poster is printed in French whatever the locale (`pro/partager/affiche`).
 	"Share.poster.sheet": ["FR"],
 	// Pharmacies on duty: the markets with a duty rota (`DUTY_MARKETS`).
-	Duty: ["CY", "ES"],
+	Duty: ["CY", "ES", "IT"],
 	// The about page's market-neutral texts, read where the catalog's own about text is France's
 	// (`aboutReadsMarketTexts`).
 	"AboutPage.market": ["AT", "DE", "CH", "GB", "IE", "MT", "ES", "IT"],

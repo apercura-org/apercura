@@ -600,6 +600,10 @@ describe("Italy's pages", () => {
 		).toBe("Fonte: Ministero della Salute, Posti letto per struttura ospedaliera, IODL 2.0");
 		expect(openDataSourcesOf("IT", [])).toEqual([]);
 		expect(italianAttribution("it-istat", "2026-11-26")).not.toContain("aggiornato");
+		// A rota of pharmacies on duty: word for word, its page prints when it was read.
+		expect(italianAttribution("it-firenze-turni-farmacie", "2026-12-07")).toBe(
+			"Fonte: Comune di Firenze, Direzione Servizi Sociali, Turni Farmacie, CC BY 4.0; con modifiche di Apercura",
+		);
 		const status = { importedAt: "2026-11-26", files: { "posti-letto": "2025-07-29" } };
 		expect(italianSourceDate("it-posti-letto", status)).toBe("2025-07-29");
 		expect(italianSourceDate("it-farmacie", status)).toBe("2026-11-26");

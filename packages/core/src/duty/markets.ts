@@ -5,15 +5,17 @@
  * an entry has no such pages (they answer 404) and its searches for a pharmacy on duty go to its
  * pharmacies' listing, as before.
  *
- * Adding a rota (Friuli Venezia Giulia, Florence…) is one entry here once its import is in
+ * Adding a rota is one entry here once its import is in
  * `packages/etl/src/duty/sources.ts`, plus the route segment of the market's language in
  * `apps/web/src/i18n/routing.ts` when it is not already Spanish's, Italian's or another listed
  * one's (`farmacias-de-guardia`, `farmacie-di-turno`).
  */
 import { CY_PHARMACY } from "../taxonomy/cy";
 import { ES_PHARMACY } from "../taxonomy/es";
+import { IT_PHARMACY } from "../taxonomy/it";
 import { CY_DUTY_TIME_ZONE } from "./cy";
 import { ES_DUTY_SOURCES, ES_DUTY_TIME_ZONE } from "./es";
+import { IT_DUTY_SOURCES, IT_DUTY_TIME_ZONE } from "./it";
 
 export type DutyMarket = {
 	/** The rotas of the market (`RegistrySource.id`, `directory.pharmacy_duty.source`). */
@@ -51,6 +53,15 @@ export const DUTY_MARKETS: Readonly<Record<string, DutyMarket>> = {
 		pharmacyListings: ["farmacias"],
 		emergencyNumbers: ["112"],
 		departments: [...new Set(Object.values(ES_DUTY_SOURCES))],
+	},
+	IT: {
+		sources: Object.keys(IT_DUTY_SOURCES),
+		timeZone: IT_DUTY_TIME_ZONE,
+		pharmacyProfessions: [IT_PHARMACY],
+		pharmacyListings: ["farmacie"],
+		// 112, and 118, the medical emergency number, which still answers everywhere.
+		emergencyNumbers: ["112", "118"],
+		departments: [...new Set(Object.values(IT_DUTY_SOURCES).flat())],
 	},
 };
 

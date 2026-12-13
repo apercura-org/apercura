@@ -9,6 +9,7 @@ import {
 	contactFacts,
 	controllerFacts,
 	dataSection,
+	dutyRow,
 	errorLogsSection,
 	facts,
 	formSections,
@@ -191,7 +192,8 @@ export const italyLegal: MarketLegal = {
 						const status = await getImportStatus("it");
 						return [
 							...italy.registries.map((source) =>
-								registryRow(
+								// A rota of pharmacies on duty: one use and one frequency for every rota.
+								(source.provides.includes("duty") ? dutyRow : registryRow)(
 									ctx,
 									source,
 									{

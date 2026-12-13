@@ -13,6 +13,10 @@
  * made-up VAT number starting with 999 so the tests can check it is never stored. Never commit
  * real rows. Run with `bun run --cwd packages/etl fixtures:it`.
  *
+ * It also writes the rotas of pharmacies on duty `etl:duty` reads, in their exact formats:
+ * Friuli Venezia Giulia's API answer (`fvg-farmacie.json`) and Florence's extraction
+ * (`firenze-turni-farmacie.geojson`), with a made-up pharmacist in the fields never read.
+ *
  * The regions, provinces and municipalities are real public ISTAT names and codes; their shapes
  * are squares around their real interior points (WGS 84 / UTM 32N), not their boundaries.
  */
@@ -805,6 +809,115 @@ export function postiLettoCsv(set: ItFixtureSet = IT_PLACES): Buffer {
 	return Buffer.from(`${lines.join("\r\n")}\r\n`, "latin1");
 }
 
+// The rotas of pharmacies on duty (`etl:duty`): Friuli Venezia Giulia's and Florence's
+
+/** A made-up pharmacist, in the fields the import never reads. */
+export const IT_DUTY_PERSON = "DOTT.SSA FITTIZIA ESEMPIA";
+
+/** Friuli Venezia Giulia's answer: the two days it gives (the region's answer has two). */
+export const IT_FVG_DUTY_DAYS = ["2026-12-14", "2026-12-15"] as const;
+
+/** The region's ids of its pharmacies in the fixture (none is the ministry's code). */
+export const IT_FVG_DUTY = {
+	/** On duty the night of the 14th (19:30 to 23:59, then 00:00 to 08:30): one slot. */
+	night: "901",
+	/** On duty at lunchtime on the 15th, a mobile number. */
+	lunch: "902",
+	/** Its own hours only: no slot. */
+	normal: "903",
+} as const;
+
+/**
+ * Friuli Venezia Giulia's pharmacies (`fvg-farmacie.json`), as the region's API answers: every
+ * field, the sign and the company name filled with a made-up pharmacist, local times, a day's end
+ * written `23:59`.
+ */
+export function fvgDutyJson(): object[] {
+	const [first = "", second = ""] = IT_FVG_DUTY_DAYS;
+	const base = (
+		id: string,
+		idcomune: string,
+		comune: string,
+		indirizzo: string,
+		telefono: string,
+	) => ({
+		id,
+		insegna: `FARMACIA ${IT_DUTY_PERSON}`,
+		ass: "ASU FC",
+		ragionesociale: IT_DUTY_PERSON,
+		idcomune,
+		comune,
+		indirizzo,
+		telefono,
+		longitudine: "13.2",
+		latitudine: "46.0",
+	});
+	const period = (n: number, da: string, a: string, tipo: string) => ({
+		[`orari_${n}_da`]: `${da}.000`,
+		[`orari_${n}_a`]: `${a}.000`,
+		[`orari_${n}_tipo`]: tipo,
+	});
+	return [
+		{
+			...base(
+				IT_FVG_DUTY.night,
+				"30129",
+				"Udine",
+				"Via Fittizia 12 - Udine (Centro)",
+				"0432 990001",
+			),
+			...period(0, `${first}T08:30:00`, `${first}T19:30:00`, "normale"),
+			...period(1, `${first}T19:30:00`, `${first}T23:59:00`, "turno"),
+			...period(2, `${second}T00:00:00`, `${second}T08:30:00`, "turno"),
+		},
+		{
+			...base(IT_FVG_DUTY.lunch, "32006", "Trieste", "Piazza Esempio 3", "333 9900002"),
+			...period(0, `${second}T08:30:00`, `${second}T12:30:00`, "normale"),
+			...period(1, `${second}T12:30:00`, `${second}T15:00:00`, "turno"),
+		},
+		{
+			...base(IT_FVG_DUTY.normal, "31007", "Gorizia", "Via Prova 7", "0481 990003"),
+			...period(0, `${first}T08:30:00`, `${first}T19:30:00`, "normale"),
+		},
+	];
+}
+
+/** Florence's extraction: the day it gives. */
+export const IT_FIRENZE_DUTY_DAY = "2026-12-14";
+
+/**
+ * Florence's extraction (`firenze-turni-farmacie.geojson`): a pharmacy of the ministry's fixture
+ * list by its address (Via della Prova, 17, written with a red number) all day, two at one
+ * address (no page: ambiguous) and one no page is at, with a made-up name never read.
+ */
+export function firenzeDutyGeojson(): object {
+	const date = IT_FIRENZE_DUTY_DAY.split("-").reverse().join("-");
+	const feature = (n: number, via: string, civico: string, orario: string) => ({
+		type: "Feature",
+		id: `turno_farmacie.fid-fittizio-${n}`,
+		geometry: { type: "Point", coordinates: [11.25 + n / 1000, 43.77] },
+		geometry_name: "SHAPE",
+		properties: {
+			DENOMINAZIONE: `FARMACIA ${IT_DUTY_PERSON}`,
+			VIA: via,
+			NCIVICO: civico,
+			ESPONENTECIV: null,
+			TIPO_CIVICO: null,
+			DATA_VALIDITA: date,
+			ORARIO_TURNO: orario,
+		},
+	});
+	return {
+		type: "FeatureCollection",
+		features: [
+			feature(1, "Via della Prova", "17R", "H24"),
+			feature(2, "Piazza dei Gemelli", "18", "9.00/20.00"),
+			feature(3, "Via Inventata", "99R", "9.00/20.00"),
+		],
+		totalFeatures: 3,
+	};
+}
+
 export function writeItFixtures(dir: string = IT_FIXTURES, set: ItFixtureSet = IT_PLACES) {
 	mkdirSync(dir, { recursive: true });
 	writeFileSync(join(dir, "farmacie.csv"), farmacieCsv(set));
@@ -812,6 +925,12 @@ export function writeItFixtures(dir: string = IT_FIXTURES, set: ItFixtureSet = I
 	writeFileSync(join(dir, "posti-letto.csv"), postiLettoCsv(set));
 	writeItRegionalFixtures(dir);
 	writeFileSync(join(dir, "istat-confini.zip"), istatZip());
+	// The rotas of pharmacies on duty (`etl:duty`).
+	writeFileSync(join(dir, "fvg-farmacie.json"), `${JSON.stringify(fvgDutyJson(), null, "\t")}\n`);
+	writeFileSync(
+		join(dir, "firenze-turni-farmacie.geojson"),
+		`${JSON.stringify(firenzeDutyGeojson(), null, "\t")}\n`,
+	);
 }
 
 if (import.meta.main) {

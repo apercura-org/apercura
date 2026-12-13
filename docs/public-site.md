@@ -30,13 +30,15 @@ market: its pages live under `/fr`, their interface translations under
 ### Pharmacies on duty
 
 A market with a rota of pharmacies on duty (`DUTY_MARKETS`, `@apercura/core/duty`; today
-Cyprus and Spain) has a page of them, a page per department (a Cypriot district, a Spanish
-province) and a page per commune: `/cy/diimerevonta-farmakeia[/{dept}[/{commune}]]`,
-`/es/farmacias-de-guardia[/{dept}[/{commune}]]`, `/pharmacie-de-garde…` in the routing
-(`farmacie-di-turno`, `apotheken-notdienst`, `on-duty-pharmacies` in the other languages).
+Cyprus, Spain and Italy) has a page of them, a page per department (a Cypriot district, a Spanish
+province, an Italian province or metropolitan city) and a page per commune:
+`/cy/diimerevonta-farmakeia[/{dept}[/{commune}]]`, `/es/farmacias-de-guardia[/{dept}[/{commune}]]`,
+`/it/farmacie-di-turno[/{dept}[/{commune}]]`, `/pharmacie-de-garde…` in the routing
+(`apotheken-notdienst`, `on-duty-pharmacies` in the other languages).
 Every other market answers 404; the segment is reserved in each taxonomy so no listing slug
 takes it. A market whose rotas cover some departments only lists them (`departments`: Spain's
-Madrid, Navarra, Castellón and Zaragoza, `isDutyCovered`): elsewhere its places answer 404,
+Madrid, Navarra, Castellón and Zaragoza; Italy's Friuli Venezia Giulia and Florence,
+`isDutyCovered`): elsewhere its places answer 404,
 and neither their listings nor the search link to a page of pharmacies on duty. The credit
 shown is that of the rotas the page reads (`dutySourcesOf`). A renamed or merged place moves (308)
 as its directory page does.

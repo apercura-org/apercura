@@ -6271,6 +6271,10 @@
 					"frequency": "In continuo, dai contributori di GeoNames; riletti a ogni importazione dei luoghi"
 				}
 			},
+			"duty": {
+				"use": "Farmacie di turno, con i loro orari, indirizzi e numeri di telefono",
+				"frequency": "Ogni ora"
+			},
 			"iodl": "IODL 2.0",
 			"ccBy": "CC BY 4.0",
 			"cc0": "CC0 1.0",
