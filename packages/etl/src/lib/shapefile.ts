@@ -12,14 +12,20 @@ export type DbfTable = { fields: DbfField[]; records: Record<string, string>[] }
 /**
  * Parses a .dbf file. Text is decoded as UTF-8 (the `.cpg` of the source says
  * so), or as `encoding` for a file written in another one (Jura's, in
- * Windows-1252), and trimmed; deleted records are dropped. Throws on a header
- * that does not add up, so a truncated file never yields a partial table.
+ * Windows-1252), and trimmed; deleted records are dropped. With `only`, the
+ * other fields are never decoded (a holder's name the caller does not read).
+ * Throws on a header that does not add up, so a truncated file never yields a
+ * partial table.
  */
 export function readDbf(
 	data: Buffer,
 	{
 		encoding = "utf-8",
-	}: { encoding?: "utf-8" | "windows-1250" | "windows-1252" | "windows-1257" } = {},
+		only,
+	}: {
+		encoding?: "utf-8" | "windows-1250" | "windows-1252" | "windows-1257";
+		only?: readonly string[];
+	} = {},
 ): DbfTable {
 	if (data.length < 33) throw new Error("DBF file too short");
 	const count = data.readUInt32LE(4);
@@ -48,7 +54,9 @@ export function readDbf(
 		const record: Record<string, string> = {};
 		let offset = start + 1;
 		for (const field of fields) {
-			record[field.name] = decoder.decode(data.subarray(offset, offset + field.length)).trim();
+			if (!only || only.includes(field.name)) {
+				record[field.name] = decoder.decode(data.subarray(offset, offset + field.length)).trim();
+			}
 			offset += field.length;
 		}
 		records.push(record);

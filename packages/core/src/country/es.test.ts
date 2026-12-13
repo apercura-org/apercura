@@ -65,6 +65,10 @@ describe("the Spanish adapter", () => {
 			"es-cat-reses",
 			"es-cat-equipaments",
 			"es-cartociudad",
+			"es-madrid-guardias",
+			"es-navarra-guardias",
+			"es-castellon-guardias",
+			"es-zaragoza-guardias",
 		]);
 		const [regcess, ign] = spain.registries;
 		expect(regcess?.attribution).toBe("Fuente: Ministerio de Sanidad, REGCESS");
@@ -92,6 +96,19 @@ describe("the Spanish adapter", () => {
 		// CartoCiudad's terms: «CC BY 4.0 www.scne.es/productos.html#CartoCiudad», word for word.
 		expect(byId("es-cartociudad")?.attribution).toBe(
 			"CC BY 4.0 www.scne.es/productos.html#CartoCiudad",
+		);
+		// The rotas of pharmacies on duty: the publisher each names, and the city of Zaragoza's
+		// words for the origin of its data.
+		for (const id of ["es-madrid-guardias", "es-navarra-guardias", "es-castellon-guardias"]) {
+			expect(byId(id)?.attribution).toMatch(/^Fuente: .+, CC BY 4\.0; con cambios de Apercura$/);
+			expect(byId(id)?.provides).toEqual(["duty"]);
+		}
+		expect(byId("es-madrid-guardias")?.attribution).toContain(
+			"Colegio Oficial de Farmacéuticos de Madrid",
+		);
+		expect(byId("es-castellon-guardias")?.attribution).toContain("(ICOFCS)");
+		expect(byId("es-zaragoza-guardias")?.attribution).toBe(
+			"Origen de los datos: Ayuntamiento de Zaragoza",
 		);
 		for (const id of [
 			"es-madrid-centros",

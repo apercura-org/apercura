@@ -1,0 +1,54 @@
+[
+	{
+		"direccion": "Calle EJEMPLO, Nº 7",
+		"horario": "14/12/2026 De 9:30 a 9:30 del día siguiente",
+		"poblacion": "Castellón",
+		"farmacia": "TITULAR FICTICIA EJEMPLAR",
+		"telefono": "964990001",
+		"horariofin": "Cierra en 3 horas",
+		"codpostal": "12001",
+		"coordenadas": {
+			"lon": -0.04,
+			"lat": 39.98
+		}
+	},
+	{
+		"direccion": "AVENIDA FICTICIA, Nº 2 BAJO",
+		"horario": "14/12/2026 De 9 mañana a 22:00 h.",
+		"poblacion": "Alcora (l')",
+		"farmacia": "TITULAR FICTICIA EJEMPLAR",
+		"telefono": "964990002",
+		"horariofin": "Cierra en 3 horas",
+		"codpostal": "12110",
+		"coordenadas": {
+			"lon": -0.04,
+			"lat": 39.98
+		}
+	},
+	{
+		"direccion": "Calle MUESTRA, 5",
+		"horario": "14/12/2026 De 21:00 h a 9:00 h. del  día siguiente.",
+		"poblacion": "Grao de Castellón",
+		"farmacia": "TITULAR FICTICIA EJEMPLAR",
+		"telefono": "964990003",
+		"horariofin": "Cierra en 3 horas",
+		"codpostal": "12100",
+		"coordenadas": {
+			"lon": -0.04,
+			"lat": 39.98
+		}
+	},
+	{
+		"direccion": "Calle PRUEBA, 1",
+		"horario": "14/12/2026 De 9:00 h a 21:00 h.",
+		"poblacion": "Vilafamés",
+		"farmacia": "TITULAR FICTICIA EJEMPLAR",
+		"telefono": "964990004",
+		"horariofin": "Cierra en 3 horas",
+		"codpostal": "12192",
+		"coordenadas": {
+			"lon": -0.04,
+			"lat": 39.98
+		}
+	}
+]

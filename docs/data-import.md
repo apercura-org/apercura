@@ -1370,8 +1370,9 @@ under 500 inhabitants (and that seats no division) is not read.
 ## On-duty pharmacies (every market)
 
 `etl:duty` refreshes, every hour, the pharmacies on duty of each market that
-publishes an open rota (`DutySource`, `packages/etl/src/duty`): today Cyprus's
-([below](#cyprus-cy-diimereyonta)). The pages of on-duty pharmacies read
+publishes an open rota (`DutySource`, `packages/etl/src/duty`): Cyprus's
+([below](#cyprus-cy-diimereyonta)) and, in Spain, the city of Madrid's, Navarra's,
+the province of Castellón's and the city of Zaragoza's ([below](#spain-four-rotas)). The pages of on-duty pharmacies read
 `directory.pharmacy_duty` ([public-site.md](./public-site.md#pharmacies-on-duty)).
 
 ```sh
@@ -1422,7 +1423,10 @@ in the **window**, from the day before to fourteen days ahead in the rota's time
 zone (`dutyWindow`, `DUTY_WINDOW_DAYS`); drop the slots of a pharmacy that
 objected (`directory.suppressions`, as in the imports); match each slot to a
 page and place it; guards; then **one transaction**: the rota's slots in the
-window deleted and the new ones inserted, the slots that ended more than seven
+window deleted and the new ones inserted (for a rota that only ever publishes a
+day or two, `replaces: "days"`: only its slots on the days from the first to the
+last its files give, within the window, so yesterday's and next week's stay;
+`stats.replacedRange`), the slots that ended more than seven
 days ago purged (`DUTY_RETENTION_DAYS`), and the cache tags of the places whose
 slots changed queued. A blocked or failed run changes nothing: the slots stored
 stay, and a page reading them shows yesterday's rota rather than none.
@@ -1432,7 +1436,8 @@ stay, and a page reading them shows yesterday's rota rather than none.
 1. by the **official number** the rota gives, in the market's scheme
    (`CY-FARM` in Cyprus), among the active pages of the rota's kinds;
 2. else by the **address** (`dutyAddressKey`: the street transliterated and
-   reduced to its words and numbers) among the pages of the place the slot is
+   reduced to its words and numbers; a rota may key it its own way,
+   `addressKey`, as Spain's do) among the pages of the place the slot is
    in: one page there, it is the one; two or more, none (`ambiguous`).
 
 A slot matched to no page keeps the place its town names, and its own name and
@@ -1536,6 +1541,115 @@ town, 1 unplaced (`Πολεμίδια`, 0.34%); 36 places; every slot with the p
 telephone. About 1.7 s, downloads (about 800 kB) included; the same files again
 changed nothing and queued no tag.
 
+### Spain: four rotas
+
+Spain has no national rota: each Colegio Oficial de Farmacéuticos draws up its
+own, and only a few are published as open data. Four are read, each verified on
+13 December 2026 on its dataset page, its licence page and the files themselves
+(read in a temporary directory, never committed). Their pages are REGCESS
+centres (`ES-REGCESS`, the CCN) of the pharmacies' listing (`farmacias`), placed
+in the IGN's municipalities; the market (`DUTY_MARKETS.ES`) lists the provinces
+they cover (`departments`: 28, 31, 12, 50), and a province no rota covers has no
+page of pharmacies on duty (404) nor any link to one.
+
+| Rota (`--source`)       | Source and distribution                                                                                                                                                                                                                                                                                                 | Licence, format, update                                                                                                                                                                                 |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `es-madrid-guardias`    | Ayuntamiento de Madrid, "Farmacias de guardia" (`https://datos.madrid.es/dataset/214440-0-farmacias-guardia`; its source, the Colegio Oficial de Farmacéuticos de Madrid). The CSV of each year is found by its description ("Farmacias de guardia 2026") in the CKAN `package_show` (`ETL_DUTY_ES_MADRID_PACKAGE_URL`) | **CC BY 4.0** (the portal's conditions of use); UTF-8 CSV with a byte order mark, `;`, 3.0 MB, 25,679 rows: every day of the year, the city's districts; updated monthly                                |
+| `es-navarra-guardias`   | Gobierno de Navarra, Departamento de Salud, "Farmacias de guardia" (`https://datosabiertos.navarra.es/dataset/farmacias-de-guardia`), its CSV found in the CKAN `package_show` (`ETL_DUTY_ES_NAVARRA_PACKAGE_URL`)                                                                                                      | **CC BY 4.0**; UTF-8 CSV with a byte order mark, 57 kB, 451 rows: two weeks (7 to 20 December 2026 when read), the whole Comunidad Foral                                                                |
+| `es-castellon-guardias` | Diputación Provincial de Castelló/Castellón, "Ubicación y disponibilidad de las farmacias de guardia en la provincia de Castellón" (Opendatasoft, data of the Ilustre Colegio Oficial de Farmacéuticos de Castellón, ICOFCS); its JSON export (`ETL_DUTY_ES_CASTELLON_URL`)                                             | **CC BY 4.0** (the dataset's metadata, `license_url`); JSON, 13 kB, 36 records: today only, the whole province; updated daily                                                                           |
+| `es-zaragoza-guardias`  | Ayuntamiento de Zaragoza, the API of its electronic office (`https://www.zaragoza.es/docs-api_sede/`): `/sede/servicio/farmacia.json?tipo=guardia&fecha=dd-mm-yyyy&fl=id,calle,telefonos,guardia`, one request per day of the window (`ETL_DUTY_ES_ZARAGOZA_URL`)                                                       | **Reuse authorised** by the city's general conditions of reuse (its legal notice: commercial and non-commercial reuse, citing the origin, never altering the meaning); JSON, 1 to 25 kB a day, any date |
+
+The files are plain downloads, the API answers without a key: no login,
+CAPTCHA or rate limit met.
+
+**Attribution** (`spain.registries`, printed word for word on the pages and the
+data sources page): "Fuente: Ayuntamiento de Madrid, Farmacias de guardia
+(Colegio Oficial de Farmacéuticos de Madrid), CC BY 4.0; con cambios de
+Apercura"; "Fuente: Gobierno de Navarra, Farmacias de guardia, CC BY 4.0; con
+cambios de Apercura"; "Fuente: Diputación de Castellón, datos facilitados por el
+Ilustre Colegio Oficial de Farmacéuticos de Castellón (ICOFCS), CC BY 4.0; con
+cambios de Apercura"; "Origen de los datos: Ayuntamiento de Zaragoza" (the
+wording of Zaragoza's conditions; its API gives no date of update, the page
+prints when the rota was last read).
+
+**What is read, and never.** Each file's columns or fields are mapped by name,
+and only these; a pharmacist's name is in none of them, so it is never parsed,
+stored or logged:
+
+- **Madrid**: `Municipio`, `Fecha`, `Farmacia` (the Comunidad de Madrid's
+  number of the pharmacy, `FARMACIA_NRO_SOE`), `Dirección`, `Duración`,
+  `Teléfono`. Not read: `Barrio`.
+- **Navarra**: `fecha`, `desde`, `hasta`, `localidad`, `direccion`,
+  `cod_Farmacia` (the regional code, `F00028`), `telefono`. **Never read**:
+  `farmacia`, the pharmacist's name; `grupo` (the duty zone).
+- **Castellón**: `horario` (the date and a sentence of hours), `direccion`,
+  `poblacion`, `codpostal`, `telefono`. **Never read**: `farmacia`, the
+  pharmacist's name; `horariofin` (a countdown), `coordenadas`.
+- **Zaragoza**: asks for `id` (the city's), `calle`, `telefonos` and `guardia`
+  (its date and hours) only. **Never asked for**: `title`, which names some
+  pharmacies after their pharmacist, nor the e-mail, web site and descriptions.
+
+A mobile number (6 or 7), more often a person's line than a pharmacy's, is never
+kept; of two numbers, the first (`esDutyPhone`, `counters`). A row without a
+date, a number or code, an address, a town or hours it can read is quarantined;
+its sample keeps the number, the code or the town only.
+
+**Hours**, all from the data itself (`Europe/Madrid`), never a rule of thumb:
+Madrid's `SERVICIO DIURNO (09:30-23:00 H)` or `SERVICIO 24 HORAS (09:30-09:30 H
+DÍA SIGUIENTE)`; Navarra's whole hours `desde`–`hasta` (`21` to `9`: the next
+morning); Castellón's and Zaragoza's sentences, every `de … a …` they hold
+(`esDutyHoursText`): `De 9 mañana a 22:00 h.`, `De 21:00 h a 9:00 h. del día
+siguiente.`, `Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche`
+(two slots); on Saturdays Zaragoza adds the pharmacies open in the morning, `de
+9:30 a 13:30 horas (en Junio de 9:15 a 13:45 horas)`, the bracket's hours in
+June only. An end at or before the start is the next day's. The kind
+(`dutyKindOf`): `weekend` on Saturday and Sunday, else `night` when the duty runs
+past 20:00, else `day`.
+
+**What a refresh replaces.** Madrid's file holds the whole year: its slots in
+the window are replaced. Navarra (two weeks), Castellón (today) and Zaragoza
+(asked day by day) give some days only: `replaces: "days"`, the days their
+files give.
+
+**Matching** (`esDutyStreetKey`, the `addressKey` of the four): the street's
+words without its type of way, abbreviated or not (`CL`, `Avda.`, `Pl`, `Bº`),
+nor its particles, sorted, then the house number, the first after the comma
+(`CL BLANCA DE CASTILLA,  11` and `Calle de Blanca de Castilla, 11` meet;
+`Calle SAN LUIS, Nº 2 BAJO A 6-7` meets `Calle San Luis, 2`); an address
+without a number (`S/N`) is never compared. Madrid's pharmacy number is the
+Comunidad's, whose list of pharmacies (`es-madrid-farmacias`, CC BY 4.0, which
+`etl:es` reads already) gives each one's CCN: only those two columns
+(`FARMACIA_NRO_SOE`, `CODIGO_NACIONAL_CCN`) are read, never its holders'
+names. The others are matched by their address in their municipality, never by
+a looser match: a rota that writes a street another way than REGCESS (a
+Valencian name, a shorter one) leaves the slot without a page, shown with the
+rota's own address.
+
+**Places.** Madrid's and Zaragoza's are their city (INE `28079`, `50297`).
+Navarra's: the municipality of SITNA's list of pharmacies (`es-navarra-farmacias`,
+its `IDFARMACIA` and `CMUNICIPIO` only), else the town. Castellón's: the town.
+A town is the one municipality of its province whose name, or a name of its
+bilingual pair, is the town's (`placeEsDutyTown`: `Pamplona / Iruña`, `Alcora
+(l')`), else an alias read on the rotas (`ES_NAVARRA_DUTY_TOWNS`: Mutilva, a
+council of Aranguren; `ES_CASTELLON_DUTY_TOWNS`: `Castellón` and `Grao de
+Castellón` for Castelló de la Plana, `Grao de Moncofa`, `Villafamés`); none or
+two, unplaced.
+
+**Measured run** (13 December 2026, laptop, local PostGIS 17, a throwaway
+database after a real `etl:es --sources regcess-e --point-lists
+es-madrid-farmacias,es-navarra-farmacias`, as `apercura_etl`, window 12 to 27
+December):
+
+| Rota      | Rows read | Slots in the window | By number | By address | No page | Quarantined, unplaced    | Time   |
+| --------- | --------- | ------------------- | --------- | ---------- | ------- | ------------------------ | ------ |
+| Madrid    | 25,679    | 1,116               | 1,116     | 0          | 0       | 0, 0                     | 13.8 s |
+| Navarra   | 451       | 296                 | 0         | 248        | 48      | 0, 0                     | 4.0 s  |
+| Castellón | 36        | 36                  | 0         | 24         | 12      | 0, 0                     | 0.8 s  |
+| Zaragoza  | 352       | 407                 | 0         | 265        | 142     | 2 (no address, 0.57%), 0 | 2.9 s  |
+
+No guard failed, none ambiguous; the same files again changed nothing and
+queued no tag. Madrid's time is mostly its 3.0 MB download.
+
 ### Schedule and monitoring
 
 The scheduler runs `etl:duty $ETL_DUTY_SCHEDULE_ARGS` every hour at minute 17
@@ -1559,13 +1673,16 @@ WHERE d.country = 'CY' AND now() >= d.starts_at AND now() < d.ends_at ORDER BY p
 ```
 
 `/api/status/imports` (`directory.import_run_status()`) lists
-`duty-cy-diimereyonta` with its status, last success and failed guards.
+`duty-cy-diimereyonta` and each Spanish rota's (`duty-es-madrid-guardias`…) with
+its status, last success and failed guards.
 
 ### Local development
 
 ```sh
 bun run etl:cy --source-dir packages/etl/fixtures/cy --offline                         # places and pages
-bun run etl:duty --source-dir packages/etl/fixtures/cy --offline --as-of 2026-12-14    # synthetic rota
+bun run etl:duty --source cy-diimereyonta --source-dir packages/etl/fixtures/cy --offline --as-of 2026-12-14
+bun run etl:es --source-dir packages/etl/fixtures/es --offline
+bun run etl:duty --source es-madrid-guardias --source-dir packages/etl/fixtures/es --offline --as-of 2026-12-14
 ```
 
 `packages/etl/fixtures/cy/diimereyonta-<district>.csv` are **synthetic** files
@@ -1583,6 +1700,20 @@ imports them for the end-to-end tests. `test/duty-integration.test.ts` runs as
 (nothing of the pharmacist stored or logged), idempotence, an atomic replace, an
 empty window and an unreadable file blocked or failed with the slots kept, the
 volume guard and `--approve`, the purge, the import status, and the locks.
+
+Spain's synthetic rotas are written with the other Spanish fixtures by
+`packages/etl/fixtures/generate-es.ts`, in their exact formats, with a made-up
+pharmacist in every column or field never read: `madrid-guardias-2026.csv`
+(December 2026: the anchor pharmacy by the Comunidad's number every day, another
+by its address on 24-hour duty every other day, a pharmacy no page is at with a
+mobile number; 40 slots `--as-of 2026-12-14`), `navarra-guardias.csv` (7 to 20
+December: a pharmacy of SITNA's fixture list, one in Mutilva, one in a town
+nowhere), `castellon-guardias.json` (14 December) and
+`zaragoza-guardias-2026-12-14.json`, `…-19.json` (a Monday; a Saturday with a
+pharmacy open in the morning). The fixture's places hold Madrid but no
+municipality of the other three: CI imports and dry-runs Madrid's only, and
+`src/duty/es.test.ts` and `test/duty-es-integration.test.ts` (which adds their
+municipalities, as `apercura_etl`) read the four.
 
 ## Austria
 

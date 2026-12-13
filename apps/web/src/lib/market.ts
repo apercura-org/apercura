@@ -270,13 +270,16 @@ export function spanishSourceDate(
  * ("Fuente: Ministerio de Sanidad, REGCESS, actualizado 1 de diciembre de 2026"), and so does the
  * Generalitat's open licence ("Generalitat de Catalunya. Departament de Salut, actualizado …"):
  * every list's line takes the date of its data. CartoCiudad's is the credit its terms ask for,
- * with the day of the lookups ("consultado …"); the IGN's names its year itself. Without a date
+ * with the day of the lookups ("consultado …"); the IGN's names its year itself, and a rota of
+ * pharmacies on duty none (its pages print when it was last read, every hour). Without a date
  * (no import recorded) the line is the source alone.
  */
 export function spanishAttribution(sourceId: string, updatedAt: string | null): string {
 	const registry = spain.registries.find((source) => source.id === sourceId);
 	const attribution = registry?.attribution ?? "";
-	if (sourceId === IGN_SOURCE_ID || !updatedAt || !attribution) return attribution;
+	// A rota of pharmacies on duty is read every hour: its pages print when it was last read.
+	const duty = registry?.provides.includes("duty") ?? false;
+	if (sourceId === IGN_SOURCE_ID || duty || !updatedAt || !attribution) return attribution;
 	const date = new Intl.DateTimeFormat("es-ES", {
 		dateStyle: "long",
 		timeZone: "UTC",

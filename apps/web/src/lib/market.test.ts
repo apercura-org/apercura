@@ -389,6 +389,13 @@ describe("Spain's pages", () => {
 		expect(spanishAttribution("es-ign", "2026-12-07")).toBe(
 			"Obra derivada de Líneas Límite Municipales e IGR Poblaciones 2025 CC-BY 4.0 ign.es",
 		);
+		// A rota of pharmacies on duty: word for word, its page prints when it was read.
+		expect(spanishAttribution("es-zaragoza-guardias", "2026-12-07")).toBe(
+			"Origen de los datos: Ayuntamiento de Zaragoza",
+		);
+		expect(spanishAttribution("es-madrid-guardias", "2026-12-07")).toMatch(
+			/^Fuente: Ayuntamiento de Madrid, .+, CC BY 4\.0; con cambios de Apercura$/,
+		);
 	});
 
 	it("credit a Catalan care home with the register of social services, never REGCESS (#374)", () => {

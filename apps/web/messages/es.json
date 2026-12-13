@@ -7192,6 +7192,10 @@
 					"frequency": "De forma continua, por los colaboradores de GeoNames; se vuelve a leer al importar los códigos postales"
 				}
 			},
+			"duty": {
+				"use": "Farmacias de guardia, con sus horarios, direcciones y teléfonos",
+				"frequency": "Cada hora"
+			},
 			"reuse": "Reutilización autorizada (Ley 37/2007)",
 			"ccBy": "CC BY 4.0",
 			"catalanLicence": "Licencia no indicada: en revisión",

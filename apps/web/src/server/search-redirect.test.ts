@@ -61,7 +61,10 @@ const PLACES: Record<MarketCountry, PlaceSuggestion[]> = {
 		place(24, "Exampleton", "exampleton", "kent"),
 	],
 	CZ: [place(30, "Brno", "brno", "brno-mesto"), place(31, "Praha", "praha", "praha")],
-	ES: [place(40, "Madrid", "madrid", "madrid"), place(41, "València", "valencia", "valencia")],
+	ES: [
+		{ ...place(40, "Madrid", "madrid", "madrid", "28079"), departmentCode: "28" },
+		{ ...place(41, "València", "valencia", "valencia", "46250"), departmentCode: "46" },
+	],
 	IT: [
 		place(40, "Roma", "roma", "roma"),
 		place(41, "Milano", "milano", "milano"),
@@ -1207,6 +1210,23 @@ describe("a search for a pharmacy on duty", () => {
 			},
 			locale: "el-CY",
 		});
+	});
+
+	it("goes there only where a rota covers the place, in a market covered in part", async () => {
+		// Spain: the city of Madrid has a rota; València has none, so its pharmacies' listing.
+		expect(await search("es-ES", { quoi: "farmacia de guardia", ou: "Madrid" })).toEqual({
+			href: {
+				pathname: "/pharmacie-de-garde/[dept]/[commune]",
+				params: { dept: "madrid", commune: "madrid" },
+			},
+			locale: "es-ES",
+		});
+		expect(await search("es-ES", { quoi: "farmacias de guardia" })).toEqual({
+			href: "/pharmacie-de-garde",
+			locale: "es-ES",
+		});
+		const valencia = await search("es-ES", { quoi: "farmacia de guardia", ou: "València" });
+		expect(JSON.stringify(valencia ?? null)).not.toContain("pharmacie-de-garde");
 	});
 
 	it("reads the query as before where no page of on-duty pharmacies answers", async () => {

@@ -284,6 +284,28 @@ export const registryRow = (
 	last: ctx.t(`sources.items.${source.id}.frequency`),
 });
 
+/**
+ * A row of the sources table for a rota of pharmacies on duty (`provides: ["duty"]`): one use and
+ * one frequency for every rota of the market (`sources.duty.use`, `sources.duty.frequency`), its
+ * publisher and name telling them apart.
+ */
+export const dutyRow = (
+	ctx: LegalContext,
+	source: RegistrySource,
+	licence: { name: string; href: string },
+	attribution: SourceRow["attribution"] = source.attribution ? { text: source.attribution } : null,
+): SourceRow => ({
+	key: source.id,
+	name: source.name,
+	publisher: source.publisher,
+	href: source.url,
+	use: ctx.t("sources.duty.use"),
+	licence: licence.name,
+	licenceHref: licence.href,
+	attribution,
+	last: ctx.t("sources.duty.frequency"),
+});
+
 /** The map's row: OpenStreetMap's contributors, under the ODbL named by `licenceKey`. */
 export const mapRow = (ctx: LegalContext, licenceKey = "sources.odbl"): SourceRow => ({
 	key: "map",

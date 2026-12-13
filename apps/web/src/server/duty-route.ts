@@ -1,6 +1,6 @@
 import "server-only";
 
-import { dutyMarketOf } from "@apercura/core/duty";
+import { dutyMarketOf, isDutyCovered } from "@apercura/core/duty";
 import { LOCALE_PREFIXES, marketOf } from "~/i18n/locales";
 import { getPathname, type Href } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
@@ -34,7 +34,7 @@ export type DutyRouteAnswer =
 /**
  * The answer to a page path of the on-duty pharmacies, or null when the path is not one, or the
  * page itself answers (a market's page, a place that exists). A market without a rota, a slug
- * no place bears and a path too deep are 404s; a renamed or merged place moves (308).
+ * no place bears, a place no rota covers and a path too deep are 404s; a renamed or merged place moves (308).
  */
 export async function dutyRouteAnswer(pathname: string): Promise<DutyRouteAnswer | null> {
 	const found = DUTY_ROOTS.find(({ root }) => pathname === root || pathname.startsWith(`${root}/`));
@@ -65,6 +65,8 @@ export async function dutyRouteAnswer(pathname: string): Promise<DutyRouteAnswer
 	}
 	// The city whose page is its department's has no commune page.
 	if (commune !== null && !resolution.place) return { kind: "not_found", locale };
+	// A province no rota covers (Spain's rotas are a few cities and provinces).
+	if (!isDutyCovered(country, resolution.department.code)) return { kind: "not_found", locale };
 	return null;
 }
 

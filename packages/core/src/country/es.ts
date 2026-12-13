@@ -278,6 +278,55 @@ export const spain: CountryAdapter = {
 			attribution: "CC BY 4.0 www.scne.es/productos.html#CartoCiudad",
 			provides: ["places"],
 		},
+		// The rotas of pharmacies on duty (`etl:duty`, every hour): no page of their own, the slots
+		// of `directory.pharmacy_duty`, each with the hours it gives. Kept current: no `asOf`.
+		{
+			id: "es-madrid-guardias",
+			name: "Farmacias de guardia",
+			publisher: "Ayuntamiento de Madrid (datos del Colegio Oficial de Farmacéuticos de Madrid)",
+			url: "https://datos.madrid.es/dataset/214440-0-farmacias-guardia",
+			licence: "CC BY 4.0",
+			licenceUrl: "https://creativecommons.org/licenses/by/4.0/legalcode.es",
+			attribution:
+				"Fuente: Ayuntamiento de Madrid, Farmacias de guardia (Colegio Oficial de Farmacéuticos de Madrid), CC BY 4.0; con cambios de Apercura",
+			provides: ["duty"],
+		},
+		{
+			id: "es-navarra-guardias",
+			name: "Farmacias de guardia",
+			publisher: "Gobierno de Navarra, Departamento de Salud",
+			url: "https://datosabiertos.navarra.es/dataset/farmacias-de-guardia",
+			licence: "CC BY 4.0",
+			licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+			attribution:
+				"Fuente: Gobierno de Navarra, Farmacias de guardia, CC BY 4.0; con cambios de Apercura",
+			provides: ["duty"],
+		},
+		{
+			id: "es-castellon-guardias",
+			name: "Ubicación y disponibilidad de las farmacias de guardia en la provincia de Castellón",
+			publisher:
+				"Diputación Provincial de Castelló/Castellón (datos del Ilustre Colegio Oficial de Farmacéuticos de Castellón)",
+			url: "https://datosabiertos.dipcas.es/explore/assets/ubicacion-y-disponibilidad-de-las-farmacias-de-guardia-en-la-provincia-de-castel/",
+			licence: "CC BY 4.0",
+			licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
+			attribution:
+				"Fuente: Diputación de Castellón, datos facilitados por el Ilustre Colegio Oficial de Farmacéuticos de Castellón (ICOFCS), CC BY 4.0; con cambios de Apercura",
+			provides: ["duty"],
+		},
+		{
+			// The city's general conditions of reuse (legal notice): commercial and non-commercial
+			// reuse, citing the origin of the data in the words they give.
+			id: "es-zaragoza-guardias",
+			name: "Farmacias de guardia (API de la sede electrónica)",
+			publisher: "Ayuntamiento de Zaragoza",
+			url: "https://www.zaragoza.es/docs-api_sede/",
+			licence:
+				"Reutilización autorizada (condiciones generales de reutilización del Ayuntamiento de Zaragoza), citando el origen de los datos",
+			licenceUrl: "https://www.zaragoza.es/sede/portal/aviso-legal",
+			attribution: "Origen de los datos: Ayuntamiento de Zaragoza",
+			provides: ["duty"],
+		},
 	],
 	practitionerIds: [
 		{

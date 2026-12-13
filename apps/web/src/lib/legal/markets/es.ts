@@ -9,6 +9,7 @@ import {
 	contactFacts,
 	controllerFacts,
 	dataSection,
+	dutyRow,
 	errorLogsSection,
 	facts,
 	formSections,
@@ -198,6 +199,21 @@ export const spainLegal: MarketLegal = {
 						return [
 							...spain.registries.map((source) => {
 								const text = spanishAttribution(source.id, spanishSourceDate(source.id, status));
+								// A rota of pharmacies on duty: read every hour, under CC BY or, Zaragoza's,
+								// the city's conditions of reuse.
+								if (source.provides.includes("duty")) {
+									return dutyRow(
+										ctx,
+										source,
+										{
+											name: source.licence.startsWith("CC BY")
+												? ctx.t("sources.ccBy")
+												: ctx.t("sources.reuse"),
+											href: source.licenceUrl ?? LINKS.ccBy4,
+										},
+										text ? { text, lang: "es" } : null,
+									);
+								}
 								return registryRow(
 									ctx,
 									source,

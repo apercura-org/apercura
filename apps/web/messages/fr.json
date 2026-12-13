@@ -7192,6 +7192,10 @@
 					"frequency": "Continuously, by GeoNames’ contributors; read again when the postcodes are imported"
 				}
 			},
+			"duty": {
+				"use": "Pharmacies on duty, with their hours, addresses and telephone numbers",
+				"frequency": "Every hour"
+			},
 			"reuse": "Reuse authorised (Ley 37/2007)",
 			"ccBy": "CC BY 4.0",
 			"catalanLicence": "Licence not stated: under review",
