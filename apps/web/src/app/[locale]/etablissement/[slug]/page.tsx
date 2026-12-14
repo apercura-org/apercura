@@ -25,6 +25,11 @@ import { clientEnv } from "~/env";
 import { marketOf } from "~/i18n/locales";
 import { Link, permanentRedirect } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
+import {
+	establishmentIndexable,
+	establishmentKindOf,
+	establishmentSourceKey,
+} from "~/lib/establishment-page-facts";
 import { getTaxonomyLabels } from "~/lib/labels";
 import { sourcesCheckedAt } from "~/lib/legal/checked";
 import { getMapStrings } from "~/lib/map-strings";
@@ -43,11 +48,7 @@ import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, establishmentNode, graph, ids, webPageNode } from "~/lib/structured-data";
 import { databaseAvailable } from "~/server/db";
 import { establishmentOgImageOf } from "~/server/og/establishment-image";
-import {
-	type EstablishmentPage as EstablishmentView,
-	getEstablishment,
-	sampleEstablishmentSlugs,
-} from "~/server/queries/establishment";
+import { getEstablishment, sampleEstablishmentSlugs } from "~/server/queries/establishment";
 
 export const ensureStatic = "navigation";
 /**
@@ -85,23 +86,13 @@ async function resolve(params: Props["params"]) {
 		page,
 		// An establishment of a kind listed (#323), or a place where a practitioner with an indexed
 		// page works.
-		indexable:
-			Boolean(page.establishment?.indexable) ||
-			page.practitioners.some((practitioner) => practitioner.indexable),
+		indexable: establishmentIndexable(page),
 		href: { pathname: "/etablissement/[slug]", params: { slug: page.slug } } as const,
 	};
 }
 
 /** What the establishment is: its kind of FINESS+ (#323), else the kind of place. */
-function kindOf(
-	page: EstablishmentView,
-	labels: Awaited<ReturnType<typeof getTaxonomyLabels>>,
-): string | null {
-	const own = page.establishment
-		? labels.occupation(page.establishment.listingSlug, "other", page.establishment.professionCode)
-		: null;
-	return own ?? labels.practiceKind(page.kind);
-}
+const kindOf = establishmentKindOf;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const { locale, page, indexable, href } = await resolve(params);
@@ -161,12 +152,7 @@ export default async function EstablishmentPage({ params }: Props) {
 	// Where the facts come from and when they were imported, printed under them: the registry
 	// and FINESS+ for a place where practitioners work, FINESS+ (and Ameli's list of health
 	// centres for its phone or its care) for an establishment alone (#323).
-	const source =
-		page.practitioners.length > 0
-			? t("source")
-			: own && (page.phoneSource === "ameli" || own.specialties.length > 0)
-				? t("sourceFinessAmeli")
-				: t("sourceFiness");
+	const source = t(establishmentSourceKey(page));
 	const provenance = (
 		<ProvenanceNote
 			locale={locale}

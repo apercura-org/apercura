@@ -372,9 +372,10 @@ export default async function proxy(request: NextRequest) {
 
 export const config = {
 	matcher: [
-		// Pages: everything but API routes, Next.js internals and files with an extension.
-		// The site icons (`/icon/{size}`, `/apple-icon`) are metadata routes, outside the locales.
-		"/((?!api|trpc|_next|_vercel|icon/|apple-icon|.*\\..*).*)",
+		// Pages: everything but API routes (the MCP server's `/mcp` among them), Next.js internals
+		// and files with an extension. The site icons (`/icon/{size}`, `/apple-icon`) are metadata
+		// routes, outside the locales.
+		"/((?!api|trpc|mcp(?:/|$)|_next|_vercel|icon/|apple-icon|.*\\..*).*)",
 		// What a former host must redirect too, for crawlers and shared links: robots.txt,
 		// sitemaps, the Open Graph images, security.txt, the icons and the logo files. Never API
 		// routes, whose request bodies a proxy would buffer.

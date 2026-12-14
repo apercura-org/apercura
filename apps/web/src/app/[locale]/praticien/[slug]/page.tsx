@@ -1,21 +1,5 @@
 import { isHrDerivedScheme, practitionerRoute } from "@apercura/core";
 import { dutyPlaceLevel, isDutyListing, isDutyPharmacy } from "@apercura/core/duty";
-import {
-	cyKindSlugOf,
-	deKindSlugOf,
-	dkKindSlugOf,
-	eeKindSlugOf,
-	esKindSlugOf,
-	FR_AMELI_SOURCE,
-	fiKindSlugOf,
-	hrKindSlugOf,
-	icelandKindSlugOf,
-	isHrFacilityProfession,
-	nlKindSlugOf,
-	noKindSlugOf,
-	seKindSlugOf,
-	skKindSlugOf,
-} from "@apercura/core/taxonomy";
 import { PractitionerHeader, ProvenanceNote } from "@apercura/ui";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -32,7 +16,7 @@ import { NextStepCard } from "~/components/practitioner/next-step-card";
 import { OwnerCard } from "~/components/practitioner/owner-card";
 import { PlaceCard } from "~/components/practitioner/place-card";
 import { ProfessionSection } from "~/components/practitioner/profession-section";
-import { pageSourcesOf } from "~/components/practitioner/sources";
+import { factSourcesOf, pageSourcesOf } from "~/components/practitioner/sources";
 import { PublicPage } from "~/components/public-page";
 import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
@@ -49,13 +33,13 @@ import { ownerContentOf } from "~/lib/owner-content";
 import { pageShowsPhone, phoneArg } from "~/lib/phone-reach";
 import { isDepartmentCity, placeName, placeText } from "~/lib/places";
 import { displayId, identityOf, parsePractitionerKey, registerCode } from "~/lib/practitioner-key";
+import { isInstitutionPage, pageSites, professionKindSlugOf } from "~/lib/practitioner-page-facts";
 import {
 	actionPlan,
 	localityOf,
 	marketLabel,
 	ownTown,
 	PLACES_SHOWN,
-	siteViews,
 } from "~/lib/practitioner-view";
 import { rhythm, sectionTitle } from "~/lib/rhythm";
 import {
@@ -185,7 +169,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		phone: phoneArg(pageShowsPhone(payload)),
 	};
 	// A Croatian institution's description names its locations, never a doctor's practices.
-	const institution = payload.country === "HR" && isHrFacilityProfession(payload.professionCode);
+	const institution = isInstitutionPage(payload);
 	const descriptionOf = (withPlace: boolean, candidate = place ?? "") =>
 		bookable
 			? t(withPlace ? "metaDescriptionBookablePlace" : "metaDescriptionBookable", {
@@ -245,7 +229,7 @@ export default async function PractitionerPage({ params }: Props) {
 
 	const { payload } = page;
 	// A Croatian institution of HZZO's lists (not a doctor): its locations are its own premises.
-	const institution = payload.country === "HR" && isHrFacilityProfession(payload.professionCode);
+	const institution = isInstitutionPage(payload);
 	const gender = genderOf(payload.civilityCode);
 	const name = labels.personName(payload);
 	const content = ownerContentOf(payload, photoUrl);
@@ -257,36 +241,15 @@ export default async function PractitionerPage({ params }: Props) {
 	// ambulancia pre dospelých", "Poliklinika"). A Slovak facility named after its doctor still says
 	// first what it is.
 	const professionLabel =
-		labels.profession(
-			esKindSlugOf(payload.professionCode) ??
-				deKindSlugOf(payload.professionCode) ??
-				eeKindSlugOf(payload.professionCode) ??
-				noKindSlugOf(payload.professionCode) ??
-				fiKindSlugOf(payload.professionCode) ??
-				cyKindSlugOf(payload.professionCode) ??
-				seKindSlugOf(payload.professionCode) ??
-				nlKindSlugOf(payload.professionCode) ??
-				dkKindSlugOf(payload.professionCode) ??
-				icelandKindSlugOf(payload.professionCode) ??
-				hrKindSlugOf(payload.professionCode) ??
-				skKindSlugOf(payload.professionCode) ??
-				professionSlugOf(payload.professionCode),
-			gender,
-		) ?? t("unknownProfession");
+		labels.profession(professionKindSlugOf(payload.professionCode), gender) ??
+		t("unknownProfession");
 	const listingLabel =
 		labels.occupation(payload.listingSlug, gender, payload.professionCode) ?? professionLabel;
 	const specialty =
 		payload.listingSlug && labels.profession(professionSlug, gender) === null ? listingLabel : null;
-	// The owner may hide the practice's phone from the page.
-	const sites = siteViews(payload)
-		.map((site) => (content.showPhone ? site : { ...site, phone: null }))
-		// A practice's or facility's own address is the place of care: its card carries its name, at
-		// each of a Croatian institution's locations.
-		.map((site, index) =>
-			((listsPractices(payload.country) && index === 0) || institution) && !site.name
-				? { ...site, name }
-				: site,
-		);
+	// The owner may hide the practice's phone from the page. A practice's or facility's own address
+	// is the place of care: its card carries its name, at each of a Croatian institution's locations.
+	const sites = pageSites(payload, { showPhone: content.showPhone, name });
 	const plan = actionPlan(sites);
 	// The first places in full; the others summed up by region and listing (`otherPlaces`).
 	const shown = sites.slice(0, PLACES_SHOWN);
@@ -358,18 +321,16 @@ export default async function PractitionerPage({ params }: Props) {
 	// data; the fees' source joins them when the page prints fees, and Ameli's directory when an
 	// address it prints is Ameli's, the registry placing the practitioner nowhere (#370), or a
 	// phone it prints is, the registry having none for that place (#290).
-	const factSources = [
-		...(sources.length > 0
-			? sources.map((source) => `${source.name} (${source.attribution})`)
-			: [tP("source.name")]),
-		...(showsBillingFacts(locale)
-			? [content.billing.source === "owner" ? t("fees.sourceOwner") : t("fees.source")]
-			: []),
-		...(sites.some((site) => site.source === FR_AMELI_SOURCE) ? [t("addressSource")] : []),
-		...(sites.some((site) => site.phone && site.site.phoneSource === "ameli")
-			? [t("phoneSource")]
-			: []),
-	];
+	const factSources = factSourcesOf({
+		sources,
+		billing: showsBillingFacts(locale)
+			? content.billing.source === "owner"
+				? t("fees.sourceOwner")
+				: t("fees.source")
+			: null,
+		sites,
+		texts: { registry: tP("source.name"), address: t("addressSource"), phone: t("phoneSource") },
+	});
 
 	const trail: TrailItem[] = [];
 	if (payload.listingSlug && page.listings.country) {
@@ -586,7 +547,7 @@ export default async function PractitionerPage({ params }: Props) {
 						<ProvenanceNote
 							locale={locale}
 							sourceLabel={tP("source.label")}
-							source={[...new Set(factSources)].join("; ")}
+							source={factSources.join("; ")}
 							updatedLabel={sourceDates ? tP("source.retrieved") : tP("source.updated")}
 							updatedAt={page.updatedAt}
 							checkedLabel={tP("source.checked")}

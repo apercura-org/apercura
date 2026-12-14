@@ -65,6 +65,13 @@ const nextConfig: NextConfig = {
 			{ key: "Content-Security-Policy", value: API_CONTENT_SECURITY_POLICY },
 			{ key: "Cross-Origin-Resource-Policy", value: "same-origin" },
 		];
+		// The public MCP server (`/mcp`): data as the API's, readable from any origin (it is public,
+		// read-only and cookieless; the route sets its CORS headers), never indexed.
+		const mcp = [
+			{ key: "Content-Security-Policy", value: API_CONTENT_SECURITY_POLICY },
+			{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" },
+			{ key: "X-Robots-Tag", value: "noindex, nofollow" },
+		];
 		// The appointment page reads its token from the URL fragment: no referrer may leave it,
 		// it is never indexed and never stored by a shared cache.
 		const manage = [
@@ -91,6 +98,7 @@ const nextConfig: NextConfig = {
 		return [
 			{ source: "/:path*", headers: security },
 			{ source: "/api/:path((?!admin/claim-documents/).*)", headers: api },
+			{ source: "/mcp", headers: mcp },
 			{ source: `/${notIndexed}`, headers: noindex },
 			{ source: `/${notIndexed}/:path*`, headers: noindex },
 			// Search results in every locale, at its own path (`/fr/recherche`, `/gb/search`…).

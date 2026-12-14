@@ -26,6 +26,7 @@ market: its pages live under `/fr`, their interface translations under
 | `/fr/rdv#t={token}` (manage an appointment)    | `/fr-en/rdv#t=…`              | never (`noindex`, no referrer, no cache)                    |
 | `/fr/a-propos`, `/fr/donnees`, …               | `/fr-en/about`, `/fr-en/data` | yes                                                         |
 | `/fr/guides`, `/fr/guides/{slug}`              | `/fr-en/guides/…`             | yes (fr); the articles are French only                      |
+| `/mcp` (MCP server for AI assistants)          | n/a, not localized            | never (`X-Robots-Tag: noindex`); see [mcp.md](mcp.md)       |
 
 ### Pharmacies on duty
 

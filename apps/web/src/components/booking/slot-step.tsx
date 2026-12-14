@@ -13,6 +13,7 @@ export function SlotStep({
 	calendar,
 	type,
 	slotMs,
+	preselectMs = null,
 	callHint,
 	onChange,
 	onBack,
@@ -21,6 +22,8 @@ export function SlotStep({
 	calendar: BookingCalendar;
 	type: BookingType;
 	slotMs: number | null;
+	/** A booking link's time (epoch ms): its window opens first, and it is selected if free. */
+	preselectMs?: number | null;
 	callHint?: string | undefined;
 	onChange: (slotMs: number) => void;
 	onBack: (() => void) | null;
@@ -38,6 +41,7 @@ export function SlotStep({
 					client.booking.slots.query({ calendarId: calendar.id, typeId: type.id, fromDate, days })
 				}
 				value={slotMs}
+				preselect={preselectMs}
 				onChange={(ms) => {
 					setMissing(false);
 					onChange(ms);

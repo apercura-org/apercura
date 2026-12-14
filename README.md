@@ -15,6 +15,8 @@ open data (RPPS / Annuaire Santé), and gives every practitioner a free online b
 - **Health data encrypted** at the application level, and built to run on an HDS-certified host. The official instance runs on an interim host in the European Economic Area for now, and will name its HDS-certified host only once it runs there.
 - **Run it all yourself**: self-hostable with Docker, open data import included
   ([guide](./docs/self-hosting.md)).
+- **Open to AI assistants**: a public, read-only MCP server at `https://apercura.org/mcp`
+  ([guide](./docs/mcp.md)).
 
 > **Status: work in progress.** Nothing here is production-ready yet. See the
 > [roadmap](./ROADMAP.md) and the [issues](https://github.com/apercura-org/apercura/issues).

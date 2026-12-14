@@ -49,6 +49,7 @@ export const APP_SEGMENTS = [
 	"invitation",
 	"jobs",
 	"journal",
+	"mcp",
 	"media",
 	"mentions-legales",
 	"monitoring",

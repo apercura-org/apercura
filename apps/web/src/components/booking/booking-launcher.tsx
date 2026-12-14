@@ -2,6 +2,14 @@
 
 import dynamic from "next/dynamic";
 import { type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
+import {
+	type BookingPreselection,
+	CALENDAR_PARAM,
+	PANEL_PARAM,
+	parseBookingPreselection,
+	SLOT_PARAM,
+	TYPE_PARAM,
+} from "./preselection";
 
 /**
  * The panel (forms, slot grid, proof of work) and the API client it needs load
@@ -13,7 +21,7 @@ const BookingPanel = dynamic(() => loadPanel().then((module) => module.BookingPa
 });
 
 /** `?rdv=1`: the panel is open. Read on the client only, so the page HTML stays cacheable. */
-const PARAM = "rdv";
+const PARAM = PANEL_PARAM;
 
 function urlHasPanel() {
 	return new URLSearchParams(window.location.search).has(PARAM);
@@ -24,7 +32,10 @@ function urlWith(open: boolean) {
 	if (open) {
 		url.searchParams.set(PARAM, "1");
 	} else {
-		url.searchParams.delete(PARAM);
+		// A booking link's preselection goes with the panel it opened.
+		for (const name of [PARAM, CALENDAR_PARAM, TYPE_PARAM, SLOT_PARAM]) {
+			url.searchParams.delete(name);
+		}
 	}
 	return `${url.pathname}${url.search}${url.hash}`;
 }
@@ -58,6 +69,8 @@ export function BookingLauncher({
 }: BookingLauncherProps) {
 	const [open, setOpen] = useState(false);
 	const [loaded, setLoaded] = useState(false);
+	// A booking link's calendar, reason and time (`preselection.ts`), read once with the URL.
+	const [preselect, setPreselect] = useState<BookingPreselection | null>(null);
 	const pushed = useRef(false);
 	const trigger = useRef<HTMLAnchorElement>(null);
 
@@ -73,6 +86,9 @@ export function BookingLauncher({
 			}
 		};
 		sync();
+		if (urlHasPanel()) {
+			setPreselect(parseBookingPreselection(window.location.search));
+		}
 		window.addEventListener("popstate", sync);
 		return () => window.removeEventListener("popstate", sync);
 	}, []);
@@ -134,6 +150,7 @@ export function BookingLauncher({
 					isOpen={open}
 					onOpenChange={onOpenChange}
 					callHint={callHint}
+					preselect={preselect}
 				/>
 			) : null}
 		</>
