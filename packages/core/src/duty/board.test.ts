@@ -168,7 +168,8 @@ describe("the markets with a rota", () => {
 		expect(isDutyPharmacy("FR", "CY_PHARMACY")).toBe(false);
 		expect(isDutyPharmacyListing("CY", "farmakeia")).toBe(true);
 		expect(isDutyPharmacyListing("CY", "nosokomeia")).toBe(false);
-		expect(isDutyPharmacyListing("IT", "farmacie")).toBe(false);
+		expect(isDutyPharmacyListing("FR", "pharmacies")).toBe(false);
+		expect(isDutyPharmacyListing("IT", "farmacie")).toBe(true);
 		expect(isDutyPharmacy("ES", "ES_PHARMACY")).toBe(true);
 		expect(isDutyPharmacyListing("ES", "farmacias")).toBe(true);
 	});
@@ -184,6 +185,10 @@ describe("the markets with a rota", () => {
 		expect(isDutyCovered("CY", "4")).toBe(true);
 		expect(isDutyCovered("CY", null)).toBe(true);
 		expect(isDutyCovered("FR", "75")).toBe(false);
+		// Italy's: Friuli Venezia Giulia's four provinces and Florence's metropolitan city.
+		expect(dutyMarketOf("IT")?.departments).toEqual(["030", "031", "032", "093", "248"]);
+		expect(isDutyCovered("IT", "248")).toBe(true);
+		expect(isDutyCovered("IT", "258")).toBe(false);
 	});
 });
 

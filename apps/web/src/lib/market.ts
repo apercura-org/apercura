@@ -375,12 +375,15 @@ export function italianSourceDate(
  * the source and the licensor, and the Ministry of Health's lists are cited with the date of
  * their data ("Fonte: Ministero della Salute, Farmacie, IODL 2.0, aggiornato al 26 novembre
  * 2026"), written in Italian whatever the interface. Without a date (no import recorded) the
- * line is the source alone; ISTAT's names the year of its boundaries itself.
+ * line is the source alone; ISTAT's names the year of its boundaries itself, and a rota of
+ * pharmacies on duty none (its pages print when it was last read, every hour).
  */
 export function italianAttribution(sourceId: string, updatedAt: string | null): string {
 	const registry = italy.registries.find((source) => source.id === sourceId);
 	const attribution = registry?.attribution ?? "";
-	if (sourceId === ISTAT_SOURCE_ID || !updatedAt || !attribution) return attribution;
+	// A rota of pharmacies on duty is read every hour: its pages print when it was last read.
+	const duty = registry?.provides.includes("duty") ?? false;
+	if (sourceId === ISTAT_SOURCE_ID || duty || !updatedAt || !attribution) return attribution;
 	const date = new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" }).format(
 		new Date(`${updatedAt.slice(0, 10)}T00:00:00Z`),
 	);

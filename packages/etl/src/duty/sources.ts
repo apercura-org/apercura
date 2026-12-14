@@ -4,6 +4,8 @@ import { esCastellonDutySource } from "./es-castellon";
 import { esMadridDutySource } from "./es-madrid";
 import { esNavarraDutySource } from "./es-navarra";
 import { esZaragozaDutySource } from "./es-zaragoza";
+import { itFirenzeDutySource } from "./it-firenze";
+import { itFvgDutySource } from "./it-fvg";
 import type { DutySource } from "./types";
 
 export const DUTY_SOURCES: readonly DutySource[] = [
@@ -12,6 +14,8 @@ export const DUTY_SOURCES: readonly DutySource[] = [
 	esNavarraDutySource,
 	esCastellonDutySource,
 	esZaragozaDutySource,
+	itFvgDutySource,
+	itFirenzeDutySource,
 ];
 
 export const DUTY_SOURCE_IDS = DUTY_SOURCES.map((source) => source.id);

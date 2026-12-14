@@ -1371,8 +1371,9 @@ under 500 inhabitants (and that seats no division) is not read.
 
 `etl:duty` refreshes, every hour, the pharmacies on duty of each market that
 publishes an open rota (`DutySource`, `packages/etl/src/duty`): Cyprus's
-([below](#cyprus-cy-diimereyonta)) and, in Spain, the city of Madrid's, Navarra's,
-the province of Castellón's and the city of Zaragoza's ([below](#spain-four-rotas)). The pages of on-duty pharmacies read
+([below](#cyprus-cy-diimereyonta)); in Spain, the city of Madrid's, Navarra's,
+the province of Castellón's and the city of Zaragoza's ([below](#spain-four-rotas)); in Italy,
+Friuli Venezia Giulia's and the city of Florence's ([below](#italy-two-rotas)). The pages of on-duty pharmacies read
 `directory.pharmacy_duty` ([public-site.md](./public-site.md#pharmacies-on-duty)).
 
 ```sh
@@ -1650,6 +1651,101 @@ December):
 No guard failed, none ambiguous; the same files again changed nothing and
 queued no tag. Madrid's time is mostly its 3.0 MB download.
 
+### Italy: two rotas
+
+Italy publishes no national rota as open data, and few regions or cities
+publish theirs. Two are read, each
+verified on 13 December 2026 on its dataset page, its licence and the answer
+itself (read in a temporary directory, never committed). Their pages are the
+ministry's pharmacies (`IT-FARM`, its `cod_farmacia`) of the pharmacies' listing
+(`farmacie`), placed in ISTAT's municipalities; the market (`DUTY_MARKETS.IT`)
+lists the supra-municipal units they cover (`departments`: 030, 031, 032 and 093
+for Friuli Venezia Giulia, 248 for the metropolitan city of Florence), and any
+other province has no page of pharmacies on duty (404) nor any link to one.
+
+| Rota (`--source`)           | Source and distribution                                                                                                                                                                                                                                               | Licence, format, update                                                                                                                                     |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `it-fvg-farmacie-turno`     | Regione Autonoma Friuli Venezia Giulia, Direzione Centrale Salute, Politiche Sociali e Disabilità, "Farmacie" (`https://www.dati.friuliveneziagiulia.it/Salute/Farmacie/jbxd-m6xe`), read through the portal's API, `resource/jbxd-m6xe.json` (`ETL_DUTY_IT_FVG_URL`) | **IODL 2.0** (the dataset's metadata); JSON, 226 kB, 417 rows: every pharmacy of the region with its opening periods of today and tomorrow                  |
+| `it-firenze-turni-farmacie` | Comune di Firenze, Direzione Servizi Sociali, "Turni Farmacie" (`https://dati.toscana.it/dataset/cac33ab9-7331-4ecc-a365-712e6913da08`), its GeoJSON distribution (`ETL_DUTY_IT_FIRENZE_URL`)                                                                         | **CC BY 4.0** (the dataset's metadata); GeoJSON, 4.6 kB, 12 points: the city's pharmacies on duty today ("estrazione giornaliera dei turni"); updated daily |
+
+Both are plain downloads, without a key: no login, CAPTCHA or rate limit met.
+
+**Not read: South Tyrol.** The Province of Bolzano's "Webservice der
+Südtiroler Turnusapotheken" (`https://data.civis.bz.it/dataset/farmacie-di-turno-dell-alto-adige1`,
+CC0) has open metadata, but its service
+(`daten.buergernetz.bz.it/services/pharmacy/v1/json`, `/csv`) timed out or
+answered `504` after 60 seconds, every time it was tried on 13 December 2026. A rota
+that cannot be read is not added; the province (021) has no page of pharmacies
+on duty.
+
+**Attribution** (`italy.registries`, printed word for word on the pages and the
+data sources page): "Fonte: Regione Autonoma Friuli Venezia Giulia, Direzione
+Centrale Salute, Politiche Sociali e Disabilità, Farmacie, IODL 2.0"; "Fonte:
+Comune di Firenze, Direzione Servizi Sociali, Turni Farmacie, CC BY 4.0; con
+modifiche di Apercura". Neither gives a date of update: the page prints when
+the rota was last read.
+
+**What is read, and never.** Each answer's fields are mapped by name, and only
+these; a slot is named after where the pharmacy is (`Farmacia Via Roma 17,
+Udine`):
+
+- **Friuli Venezia Giulia**: `id` (the region's id of the pharmacy, not the
+  ministry's code), `idcomune` (the municipality's ISTAT code), `comune`,
+  `indirizzo`, `telefono`, and each period, `orari_<n>_da`, `orari_<n>_a`,
+  `orari_<n>_tipo`. **Never read**: `insegna` and `ragionesociale`, the sign and
+  the company name, which name some pharmacies after their pharmacist; `ass`
+  (the health authority) and the coordinates.
+- **Florence**: `VIA`, `NCIVICO` (Florence's red numbers, `79R`),
+  `ESPONENTECIV`, `DATA_VALIDITA` (`13-12-2026`), `ORARIO_TURNO`. **Never
+  read**: `DENOMINAZIONE`, the name, which may be the pharmacist's, and the
+  point. The extraction gives no telephone.
+
+A mobile number (`3…`) is never kept, nor one that is no Italian number; of two,
+the first (`itDutyPhone`, `counters`). A row without hours it can read, an id,
+a municipality or an address is quarantined; its sample keeps the id or the
+street only.
+
+**Hours**, all from the data itself (`Europe/Rome`), never a rule of thumb.
+Friuli Venezia Giulia: only the periods whose `tipo` is `turno` are slots (a
+pharmacy's `normale` periods are its own hours, and a pharmacy with no `turno`
+period is skipped, `not on duty`); their local times, a day's end written
+`23:59` read as midnight, and periods that follow each other (`19:30` to
+`23:59`, then `00:00` to `08:30`) made one, up to 48 hours (`itFvgDutyPeriods`).
+Florence: `ORARIO_TURNO`, `9.00/20.00`, several such separated by `-` or `;`,
+or `H24`, the whole day; an end at or before its start is the next day's
+(`itFirenzeDutyHours`). The kind (`dutyKindOf`), as in Spain.
+
+**What a refresh replaces.** Both give some days only (the region today and
+tomorrow, Florence today): `replaces: "days"`, the days their answers give.
+
+**Matching** (`itDutyStreetKey`, the `addressKey` of the two): neither gives the
+ministry's code, so a pharmacy is matched by its address in its municipality,
+never by a looser match: the street's words without its type of way or its
+particles (`streetKey`, the key `etl:it` matches regional lists by), sorted, then the
+first house number without its letter or Florence's red `R` (`Via della Prova
+17R` and `VIA PROVA 17` meet); what follows the number, a hamlet or the town
+(`Viale Capricorno 10 - Grado (Pineta)`, `Via Martiri Garibaldini, 3, Caneva di
+Sacile`), is dropped on both sides. A street written another way than the
+ministry's (an abbreviated first name, another number) leaves the slot without
+a page, shown with the rota's own address.
+
+**Places.** Friuli Venezia Giulia's: the municipality of `idcomune`, padded to
+ISTAT's six digits, among the region's four units. Florence's: the city (ISTAT
+`048017`).
+
+**Measured run** (13 December 2026, a Sunday, laptop, local PostGIS 17, a
+throwaway database after a real `etl:it --sources farmacie,toscana-farmacie`
+(20,782 pharmacies), as `apercura_etl`, window 12 to 27 December):
+
+| Rota                  | Rows read | Slots in the window | By number | By address | No page | Quarantined, unplaced | Time  |
+| --------------------- | --------- | ------------------- | --------- | ---------- | ------- | --------------------- | ----- |
+| Friuli Venezia Giulia | 417       | 101                 | 0         | 83         | 18      | 0, 0                  | 1.1 s |
+| Florence              | 12        | 12                  | 0         | 10         | 2       | 0, 0                  | 0.9 s |
+
+No guard failed, none ambiguous; the region's answer had 366 pharmacies not on
+duty and one mobile number, dropped. The same answers again changed nothing
+and queued no tag (the volume guard: 101 and 12 slots against as many stored).
+
 ### Schedule and monitoring
 
 The scheduler runs `etl:duty $ETL_DUTY_SCHEDULE_ARGS` every hour at minute 17
@@ -1673,7 +1769,8 @@ WHERE d.country = 'CY' AND now() >= d.starts_at AND now() < d.ends_at ORDER BY p
 ```
 
 `/api/status/imports` (`directory.import_run_status()`) lists
-`duty-cy-diimereyonta` and each Spanish rota's (`duty-es-madrid-guardias`…) with
+`duty-cy-diimereyonta` and each Spanish and Italian rota's (`duty-es-madrid-guardias`,
+`duty-it-fvg-farmacie-turno`…) with
 its status, last success and failed guards.
 
 ### Local development
@@ -1683,6 +1780,8 @@ bun run etl:cy --source-dir packages/etl/fixtures/cy --offline                  
 bun run etl:duty --source cy-diimereyonta --source-dir packages/etl/fixtures/cy --offline --as-of 2026-12-14
 bun run etl:es --source-dir packages/etl/fixtures/es --offline
 bun run etl:duty --source es-madrid-guardias --source-dir packages/etl/fixtures/es --offline --as-of 2026-12-14
+bun run etl:it --source-dir packages/etl/fixtures/it --offline
+bun run etl:duty --source it-firenze-turni-farmacie --source-dir packages/etl/fixtures/it --offline --as-of 2026-12-14
 ```
 
 `packages/etl/fixtures/cy/diimereyonta-<district>.csv` are **synthetic** files
@@ -1714,6 +1813,19 @@ pharmacy open in the morning). The fixture's places hold Madrid but no
 municipality of the other three: CI imports and dry-runs Madrid's only, and
 `src/duty/es.test.ts` and `test/duty-es-integration.test.ts` (which adds their
 municipalities, as `apercura_etl`) read the four.
+
+Italy's synthetic rotas are written with the other Italian fixtures by
+`packages/etl/fixtures/generate-it.ts`, in their exact formats, with a made-up
+pharmacist in the fields never read: `fvg-farmacie.json` (14 and 15 December
+2026: a night in Udine from 19:30 to 23:59 then 00:00 to 08:30, one slot, its
+address followed by a hamlet; a lunchtime duty in Trieste with a mobile number;
+a pharmacy of Gorizia with its normal hours only) and
+`firenze-turni-farmacie.geojson` (14 December: a pharmacy of the fixture's
+list by its address, `H24`; two pages at one address, never matched; a street
+no page is in). The fixture's places hold Florence but no municipality of Friuli
+Venezia Giulia: CI imports and dry-runs Florence's only, and `src/duty/it.test.ts`
+and `test/duty-it-integration.test.ts` (which adds three of its municipalities,
+as `apercura_etl`) read the two.
 
 ## Austria
 

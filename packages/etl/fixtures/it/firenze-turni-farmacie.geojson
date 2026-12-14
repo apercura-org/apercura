@@ -1,0 +1,69 @@
+{
+	"type": "FeatureCollection",
+	"features": [
+		{
+			"type": "Feature",
+			"id": "turno_farmacie.fid-fittizio-1",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					11.251,
+					43.77
+				]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"DENOMINAZIONE": "FARMACIA DOTT.SSA FITTIZIA ESEMPIA",
+				"VIA": "Via della Prova",
+				"NCIVICO": "17R",
+				"ESPONENTECIV": null,
+				"TIPO_CIVICO": null,
+				"DATA_VALIDITA": "14-12-2026",
+				"ORARIO_TURNO": "H24"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "turno_farmacie.fid-fittizio-2",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					11.252,
+					43.77
+				]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"DENOMINAZIONE": "FARMACIA DOTT.SSA FITTIZIA ESEMPIA",
+				"VIA": "Piazza dei Gemelli",
+				"NCIVICO": "18",
+				"ESPONENTECIV": null,
+				"TIPO_CIVICO": null,
+				"DATA_VALIDITA": "14-12-2026",
+				"ORARIO_TURNO": "9.00/20.00"
+			}
+		},
+		{
+			"type": "Feature",
+			"id": "turno_farmacie.fid-fittizio-3",
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					11.253,
+					43.77
+				]
+			},
+			"geometry_name": "SHAPE",
+			"properties": {
+				"DENOMINAZIONE": "FARMACIA DOTT.SSA FITTIZIA ESEMPIA",
+				"VIA": "Via Inventata",
+				"NCIVICO": "99R",
+				"ESPONENTECIV": null,
+				"TIPO_CIVICO": null,
+				"DATA_VALIDITA": "14-12-2026",
+				"ORARIO_TURNO": "9.00/20.00"
+			}
+		}
+	],
+	"totalFeatures": 3
+}

@@ -107,9 +107,9 @@ describe("the status of a page of on-duty pharmacies, decided in the proxy", () 
 			kind: "not_found",
 			locale: "fr",
 		});
-		expect(await dutyRouteAnswer("/it/farmacie-di-turno/roma")).toEqual({
+		expect(await dutyRouteAnswer("/de/apotheken-notdienst/berlin")).toEqual({
 			kind: "not_found",
-			locale: "it-IT",
+			locale: "de-DE",
 		});
 		for (const path of [
 			"/cy/diimerevonta-farmakeia/no-such",

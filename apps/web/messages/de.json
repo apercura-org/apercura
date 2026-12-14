@@ -6273,6 +6273,10 @@
 					"frequency": "Continuously, by GeoNames’ contributors; read again when the places are imported"
 				}
 			},
+			"duty": {
+				"use": "Pharmacies on duty, with their hours, addresses and telephone numbers",
+				"frequency": "Every hour"
+			},
 			"iodl": "IODL 2.0",
 			"ccBy": "CC BY 4.0",
 			"cc0": "CC0 1.0",

@@ -248,6 +248,31 @@ export const italy: CountryAdapter = {
 				"Fonte: Regione Calabria, Registro delle strutture sanitarie private accreditate, CC BY 4.0",
 			provides: ["practitioners", "activities"],
 		},
+		// The rotas of pharmacies on duty (`etl:duty`, every hour): no page of their own, the slots
+		// of `directory.pharmacy_duty`, each with the hours it gives. Kept current: no `asOf`.
+		{
+			id: "it-fvg-farmacie-turno",
+			name: "Farmacie",
+			publisher:
+				"Regione Autonoma Friuli Venezia Giulia, Direzione Centrale Salute, Politiche Sociali e Disabilità",
+			url: "https://www.dati.friuliveneziagiulia.it/Salute/Farmacie/jbxd-m6xe",
+			licence: IODL,
+			licenceUrl: IODL_URL,
+			attribution:
+				"Fonte: Regione Autonoma Friuli Venezia Giulia, Direzione Centrale Salute, Politiche Sociali e Disabilità, Farmacie, IODL 2.0",
+			provides: ["duty"],
+		},
+		{
+			id: "it-firenze-turni-farmacie",
+			name: "Turni Farmacie",
+			publisher: "Comune di Firenze, Direzione Servizi Sociali",
+			url: "https://dati.toscana.it/dataset/cac33ab9-7331-4ecc-a365-712e6913da08",
+			licence: CC_BY,
+			licenceUrl: CC_BY_URL,
+			attribution:
+				"Fonte: Comune di Firenze, Direzione Servizi Sociali, Turni Farmacie, CC BY 4.0; con modifiche di Apercura",
+			provides: ["duty"],
+		},
 		{
 			id: "it-istat",
 			name: `Confini delle unità amministrative a fini statistici al 1° gennaio ${ISTAT_BOUNDARIES_YEAR}`,
