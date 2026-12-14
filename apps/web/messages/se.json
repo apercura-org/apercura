@@ -2279,5 +2279,78 @@
 		"published": "Publicerad",
 		"updated": "Uppdaterad",
 		"checked": "Kontrollerad"
+	},
+	"DutyInfo": {
+		"trail": "Jourapotek",
+		"title": "Jourapotek i {place}",
+		"metaTitle": "Jourapotek i {place}",
+		"metaTitleShort": "Jourapotek, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# apotek} other {# apotek}} i {place}, och vem du kan fråga om vilket som har jour på natten, på söndagar och helgdagar: {channel}.",
+		"metaDescriptionNone": "Vem du kan fråga om vilket apotek som har jour i {place} på natten, på söndagar och helgdagar: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Vilket apotek som har öppet i {place} på natten, på söndagar och helgdagar, och vem du kan fråga.",
+		"noRota": "Apercura får inte jourschemat för {place}: de officiella tjänsterna nedan talar om vilket apotek som har jour. Ring apoteket innan du åker dit.",
+		"hubLead": "Hur apoteken turas om att ha jour, vem du kan fråga om vilket som har öppet på natten, på söndagar och helgdagar, och nödnumren.",
+		"hubNotice": "Apercura får inte det här landets jourscheman: de officiella tjänsterna nedan talar om vilket apotek som har jour. Ring apoteket innan du åker dit.",
+		"systemHeading": "Så fungerar jouren",
+		"channelsHeading": "Vem du kan fråga",
+		"channelsIntro": "De officiella tjänster som talar om vilket apotek som har jour.",
+		"channelsMarketIntro": "Ingen officiell sida anger en tjänst för enbart {place}: det här är tjänsterna för hela landet.",
+		"localHeading": "Lokala tjänster",
+		"localIntro": "Tjänsterna i en region, ett län eller en ort, så som deras officiella sidor anger dem.",
+		"designatedHeading": "Apotek utsedda för jour",
+		"designatedIntro": "De apotek som hälsomyndigheterna utser att ha öppet utanför ordinarie öppettider.",
+		"pharmaciesHeading": "Apotek i {place}",
+		"pharmaciesIntro": "Apoteken i {place} i katalogen. Utanför deras öppettider har bara jourapoteket öppet: fråga tjänsterna ovan vilket det är.",
+		"pharmaciesNone": "Katalogen har inget apotek i {place}: tjänsterna ovan talar om vilket apotek i närheten som har jour.",
+		"listingLink": "Alla apotek i {place}",
+		"nightHeading": "På natten, på söndagar och helgdagar",
+		"callFirst": "Ring apoteket innan du åker dit: ett jourschema kan ändras med kort varsel.",
+		"emergencyHeading": "Nödnummer",
+		"emergencyIntro": "Leta inte efter ett apotek i en nödsituation: ring.",
+		"emergency": {
+			"emergency": "Europeiskt nödnummer",
+			"medical": "Medicinska nödsituationer",
+			"police": "Polis",
+			"fire": "Räddningstjänst",
+			"deaf": "Nödnummer för döva och hörselskadade",
+			"outOfHours": "Sjukvård utanför kontorstid",
+			"advice": "Sjukvårdsrådgivning per telefon",
+			"poison": "Giftinformation"
+		},
+		"price": "Pris:",
+		"call": "Ring {number}",
+		"text": "Skicka sms till {number}",
+		"open": "Öppna {site}",
+		"source": "Källa: <link>{publisher}</link>, kontrollerad {date}",
+		"areasHeading": "Efter område",
+		"areasIntro": "Apoteken i varje område, och vem du kan fråga där.",
+		"townsHeading": "Efter ort",
+		"townsIntro": "Apoteken på varje ort, och vem du kan fråga där.",
+		"nearbyHeading": "Orter i närheten",
+		"nearbyIntro": "Orterna runt omkring med apotek i katalogen.",
+		"otherAreasHeading": "Andra områden",
+		"otherAreasIntro": "Apercura får inte jourschemat för de här områdena: deras sidor anger vem du kan fråga.",
+		"count": "{count, plural, one {# apotek} other {# apotek}}",
+		"linksLabel": "Relaterade sidor",
+		"link": "Jourapotek: vem du kan fråga på natten och på söndagar",
+		"linkIn": "Jourapotek i {place}: vem du kan fråga på natten och på söndagar"
+	},
+	"DutyMarkets": {
+		"SE": {
+			"hubTitle": "Jourapotek i Sverige",
+			"system": "Det finns inget jourschema och inget apotek utsett för jour: varje apoteks ägare bestämmer var det öppnar och vilka öppettider det har, och ingen officiell tjänst listar de apotek som har öppet på natten.",
+			"channels": {
+				"healthAdvice": {
+					"label": "Sjukvårdsrådgivning per telefon (1177)",
+					"detail": "Svarar dygnet runt."
+				},
+				"hospitalReferral": {
+					"label": "Apotek med sena öppettider enligt {name}",
+					"detail": "Ett sjukhus i Region Stockholm hänvisar hit, bland annat till ett apotek som har öppet dygnet runt: inget officiellt jouruppdrag."
+				}
+			}
+		}
 	}
 }

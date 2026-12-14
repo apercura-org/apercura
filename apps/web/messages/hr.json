@@ -2422,5 +2422,86 @@
 		"published": "Objavljeno",
 		"updated": "Ažurirano",
 		"checked": "Provjereno"
+	},
+	"DutyInfo": {
+		"trail": "Dežurne ljekarne",
+		"title": "Dežurna ljekarna – {place}",
+		"metaTitle": "Dežurna ljekarna – {place}",
+		"metaTitleShort": "Dežurna ljekarna, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# ljekarna} few {# ljekarne} other {# ljekarni}} u mjestu {place} i koga pitati koja je ljekarna dežurna noću, nedjeljom i blagdanom: {channel}.",
+		"metaDescriptionNone": "Koga pitati koja je ljekarna dežurna u mjestu {place} noću, nedjeljom i blagdanom: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Koja ljekarna radi u mjestu {place} noću, nedjeljom i blagdanom i koga pitati.",
+		"noRota": "Apercura ne dobiva raspored dežurstava ljekarni za mjesto {place}: koja je ljekarna dežurna, doznat ćete iz službenih izvora u nastavku. Nazovite ljekarnu prije nego što krenete.",
+		"hubLead": "Kako se ljekarne izmjenjuju u dežurstvu, koga pitati koja radi noću, nedjeljom i blagdanom te brojevi hitnih službi.",
+		"hubNotice": "Apercura ne dobiva rasporede dežurstava ljekarni u ovoj zemlji: koja je ljekarna dežurna, doznat ćete iz službenih izvora u nastavku. Nazovite ljekarnu prije nego što krenete.",
+		"systemHeading": "Kako funkcionira dežurstvo",
+		"channelsHeading": "Koga pitati",
+		"channelsIntro": "Službeni izvori iz kojih ćete doznati koja je ljekarna dežurna.",
+		"channelsMarketIntro": "Nijedna službena stranica ne navodi izvor samo za mjesto {place}: ovo su izvori za cijelu zemlju.",
+		"localHeading": "Lokalni izvori",
+		"localIntro": "Izvori za regiju, županiju ili grad, kako ih navode njihove službene stranice.",
+		"designatedHeading": "Ljekarne određene za dežurstvo",
+		"designatedIntro": "Ljekarne koje zdravstvena tijela određuju za rad izvan uobičajenog radnog vremena.",
+		"pharmaciesHeading": "Ljekarne u mjestu {place}",
+		"pharmaciesIntro": "Ljekarne u mjestu {place} navedene u imeniku. Izvan njihova radnog vremena radi samo dežurna ljekarna: koja je to, doznat ćete iz izvora navedenih gore.",
+		"pharmaciesNone": "Imenik ne navodi nijednu ljekarnu u mjestu {place}: koja je ljekarna u blizini dežurna, doznat ćete iz izvora navedenih gore.",
+		"listingLink": "Sve ljekarne u mjestu {place}",
+		"nightHeading": "Noću, nedjeljom i blagdanom",
+		"callFirst": "Nazovite ljekarnu prije nego što krenete: raspored se može promijeniti u kratkom roku.",
+		"emergencyHeading": "Brojevi hitnih službi",
+		"emergencyIntro": "U hitnom slučaju ne tražite ljekarnu: nazovite.",
+		"emergency": {
+			"emergency": "Jedinstveni europski broj za hitne slučajeve",
+			"medical": "Hitna medicinska pomoć",
+			"police": "Policija",
+			"fire": "Vatrogasci",
+			"deaf": "Hitni pozivi za gluhe i nagluhe osobe",
+			"outOfHours": "Liječnička pomoć izvan radnog vremena",
+			"advice": "Savjetodavna zdravstvena linija",
+			"poison": "Informacije o otrovanjima"
+		},
+		"price": "Cijena:",
+		"call": "Nazovite {number}",
+		"text": "Pošaljite SMS na {number}",
+		"open": "Otvorite {site}",
+		"source": "Izvor: <link>{publisher}</link>, provjereno {date}",
+		"areasHeading": "Po područjima",
+		"areasIntro": "Ljekarne svakog područja i koga ondje pitati.",
+		"townsHeading": "Po mjestima",
+		"townsIntro": "Ljekarne svakog mjesta i koga ondje pitati.",
+		"nearbyHeading": "Obližnja mjesta",
+		"nearbyIntro": "Okolna mjesta s ljekarnama u imeniku.",
+		"otherAreasHeading": "Ostala područja",
+		"otherAreasIntro": "Apercura ne dobiva raspored dežurstava ljekarni za ova područja: na njihovim stranicama piše koga pitati.",
+		"count": "{count, plural, one {# ljekarna} few {# ljekarne} other {# ljekarni}}",
+		"linksLabel": "Povezane stranice",
+		"link": "Dežurne ljekarne: koga pitati noću i nedjeljom",
+		"linkIn": "Dežurna ljekarna – {place}: koga pitati noću i nedjeljom"
+	},
+	"DutyMarkets": {
+		"HR": {
+			"hubTitle": "Dežurne ljekarne u Hrvatskoj",
+			"system": "Nema nacionalnog rasporeda: svaka lokalna ljekarnička ustanova sama određuje svoje dežurne ljekarne ili ljekarne koje rade 24 sata, a pravilnik ministarstva propisuje uobičajeno radno vrijeme ljekarni.",
+			"channels": {
+				"zagrebCity": {
+					"label": "Dežurne ljekarne Grada Zagreba",
+					"detail": "Pet ljekarni ustanove Gradska ljekarna Zagreb u noćnom dežurstvu, od 20:00 do 07:00."
+				},
+				"gljz": {
+					"label": "Dežurne ljekarne ustanove Gradska ljekarna Zagreb",
+					"detail": "Dnevno dežurstvo subotom od 15:00 do 20:00 te nedjeljom i blagdanom od 07:00 do 20:00; noćno dežurstvo od 20:00 do 07:00."
+				},
+				"split": {
+					"label": "Ljekarna otvorena 24 sata – {name}",
+					"detail": "Ljekarna Lučac, Pupačićeva 4, otvorena 24 sata svaki dan."
+				},
+				"zadar": {
+					"label": "Dežurna ljekarna – {name}",
+					"detail": "Ljekarna Jadran, Put Murvice 2, dežurna 24 sata."
+				}
+			}
+		}
 	}
 }

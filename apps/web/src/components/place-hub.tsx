@@ -1,4 +1,6 @@
+import { isDutyListing } from "@apercura/core/duty";
 import { getTranslations } from "next-intl/server";
+import { DutyLink } from "~/components/duty/duty-link";
 import { JsonLd } from "~/components/json-ld";
 import { CountLinks } from "~/components/listing";
 import { PageFrame, PageSection } from "~/components/page-frame";
@@ -82,6 +84,19 @@ export async function PlaceHub({
 				trail={<Trail locale={locale} items={trail} />}
 				title={title}
 				lead={t("placeLead", { count: hub.total, place: name })}
+				meta={
+					// A place with pharmacies: who is on duty there, or who to ask at night and on Sundays.
+					hub.listings.some(
+						(listing) =>
+							listing.practitionerCount > 0 && isDutyListing(marketOf(locale), listing.listingSlug),
+					) ? (
+						<DutyLink
+							locale={locale}
+							department={isDepartment || isRegion ? place : department}
+							commune={isDepartment || isRegion ? null : place}
+						/>
+					) : null
+				}
 			>
 				<PageSection id="specialties-heading" title={t("specialtiesHeading")}>
 					<CountLinks

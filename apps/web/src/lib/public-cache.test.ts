@@ -56,6 +56,14 @@ describe("public page Cache-Control", () => {
 		expect(page("/fr/pharmacie-de-garde-test")).toBe(PUBLIC_PAGE_CACHE_CONTROL);
 	});
 
+	it("keeps a guide page of on-duty pharmacies as a listing (no rota read there)", () => {
+		for (const path of ["/fr/pharmacie-de-garde/69-rhone/lyon", "/at/apotheken-notdienst"]) {
+			expect(publicPageCacheControl({ method: "GET", pathname: path }, undefined, true), path).toBe(
+				PUBLIC_PAGE_CACHE_CONTROL,
+			);
+		}
+	});
+
 	it("never applies to the practitioner space, appointments, search or the forms", () => {
 		for (const path of [
 			"/fr/pro/connexion",

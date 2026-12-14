@@ -2322,5 +2322,77 @@
 		"published": "Paskelbta",
 		"updated": "Atnaujinta",
 		"checked": "Patikrinta"
+	},
+	"DutyInfo": {
+		"trail": "Budinčios vaistinės",
+		"title": "Budinti vaistinė – {place}",
+		"metaTitle": "Budinti vaistinė – {place}",
+		"metaTitleShort": "Budinti vaistinė, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{place}: {count, plural, one {# vaistinė} few {# vaistinės} many {# vaistinės} other {# vaistinių}} ir kur sužinoti, kuri iš jų budi naktį, sekmadieniais ir švenčių dienomis: {channel}.",
+		"metaDescriptionNone": "{place}: kur sužinoti, kuri vaistinė budi naktį, sekmadieniais ir švenčių dienomis: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "{place}: kuri vaistinė dirba naktį, sekmadieniais ir švenčių dienomis ir kur tai sužinoti.",
+		"noRota": "Apercura negauna vietovės {place} vaistinių budėjimo grafiko: toliau nurodytos oficialios paslaugos praneša, kuri vaistinė budi. Prieš eidami paskambinkite į vaistinę.",
+		"hubLead": "Kaip vaistinės budi pakaitomis, kur sužinoti, kuri vaistinė dirba naktį, sekmadieniais ir švenčių dienomis, ir skubios pagalbos numeriai.",
+		"hubNotice": "Apercura negauna šios šalies vaistinių budėjimo grafikų: toliau nurodytos oficialios paslaugos praneša, kuri vaistinė budi. Prieš eidami paskambinkite į vaistinę.",
+		"systemHeading": "Kaip organizuojamas budėjimas",
+		"channelsHeading": "Kur kreiptis",
+		"channelsIntro": "Oficialios paslaugos, kurios praneša, kuri vaistinė budi.",
+		"channelsMarketIntro": "Jokiame oficialiame puslapyje nenurodyta paslauga, skirta tik vietovei {place}: tai visos šalies paslaugos.",
+		"localHeading": "Vietinės paslaugos",
+		"localIntro": "Regiono, apskrities ar miesto paslaugos, kaip nurodyta jų oficialiuose puslapiuose.",
+		"designatedHeading": "Budėti paskirtos vaistinės",
+		"designatedIntro": "Vaistinės, kurias sveikatos institucijos paskiria dirbti ne įprastomis darbo valandomis.",
+		"pharmaciesHeading": "Vaistinės – {place}",
+		"pharmaciesIntro": "Kataloge esančios vietovės {place} vaistinės. Ne jų darbo valandomis dirba tik budinti vaistinė: paklauskite pirmiau nurodytų paslaugų, kuri tai yra.",
+		"pharmaciesNone": "Kataloge nėra nė vienos vaistinės vietovėje {place}: pirmiau nurodytos paslaugos praneša, kuri netoliese esanti vaistinė budi.",
+		"listingLink": "Visos vaistinės – {place}",
+		"nightHeading": "Naktį, sekmadieniais ir švenčių dienomis",
+		"callFirst": "Prieš eidami paskambinkite į vaistinę: budėjimo grafikas gali pasikeisti paskutinę minutę.",
+		"emergencyHeading": "Skubios pagalbos numeriai",
+		"emergencyIntro": "Skubiu atveju neieškokite vaistinės: skambinkite.",
+		"emergency": {
+			"emergency": "Europos bendrasis pagalbos numeris",
+			"medical": "Greitoji medicinos pagalba",
+			"police": "Policija",
+			"fire": "Ugniagesiai gelbėtojai",
+			"deaf": "Skubi pagalba kurtiesiems ir neprigirdintiesiems",
+			"outOfHours": "Medicinos pagalba ne darbo valandomis",
+			"advice": "Sveikatos konsultacijų linija",
+			"poison": "Informacija apie apsinuodijimus"
+		},
+		"price": "Kaina:",
+		"call": "Skambinti {number}",
+		"text": "Siųsti SMS {number}",
+		"open": "Atidaryti {site}",
+		"source": "Šaltinis: <link>{publisher}</link>, patikrinta {date}",
+		"areasHeading": "Pagal regioną",
+		"areasIntro": "Kiekvieno regiono vaistinės ir kur ten kreiptis.",
+		"townsHeading": "Pagal miestą",
+		"townsIntro": "Kiekvieno miesto vaistinės ir kur ten kreiptis.",
+		"nearbyHeading": "Netoliese esantys miestai",
+		"nearbyIntro": "Aplinkiniai miestai, kurių vaistinės yra kataloge.",
+		"otherAreasHeading": "Kiti regionai",
+		"otherAreasIntro": "Apercura negauna šių regionų budėjimo grafikų: jų puslapiuose nurodyta, kur kreiptis.",
+		"count": "{count, plural, one {# vaistinė} few {# vaistinės} many {# vaistinės} other {# vaistinių}}",
+		"linksLabel": "Susiję puslapiai",
+		"link": "Budinčios vaistinės: kur kreiptis naktį ir sekmadieniais",
+		"linkIn": "Budinti vaistinė – {place}: kur kreiptis naktį ir sekmadieniais"
+	},
+	"DutyMarkets": {
+		"LT": {
+			"hubTitle": "Budinčios vaistinės Lietuvoje",
+			"system": "Budėjimo grafiko nėra ir budėti paskirtų vaistinių nėra: kiekviena vaistinė prie įėjimo privalo nurodyti artimiausios visą parą dirbančios vaistinės pavadinimą, adresą ir telefono numerį.",
+			"channels": {
+				"notice": {
+					"label": "Skelbimas prie kiekvienos vaistinės įėjimo",
+					"detail": "Jame nurodyta artimiausia visą parą dirbanti vaistinė, jos adresas ir telefono numeris."
+				}
+			},
+			"emergency": {
+				"fourServices": "Vienas numeris keturioms tarnyboms: policijai, greitajai medicinos pagalbai, ugniagesiams gelbėtojams ir aplinkos apsaugai."
+			}
+		}
 	}
 }

@@ -149,14 +149,8 @@ test("a place without a duty in the days shown is not indexed and points to its 
 	).toHaveAttribute("href", NICOSIA);
 });
 
-test("answers 404 in a market without a rota, and for an unknown place", async ({ request }) => {
-	for (const path of [
-		"/fr/pharmacie-de-garde",
-		"/de/apotheken-notdienst",
-		"/gb/on-duty-pharmacies",
-		`${NICOSIA}/no-such-place`,
-		`${HUB}/no-such-district`,
-	]) {
+test("answers 404 for an unknown place", async ({ request }) => {
+	for (const path of [`${NICOSIA}/no-such-place`, `${HUB}/no-such-district`]) {
 		expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(404);
 	}
 });
@@ -260,15 +254,22 @@ test.describe("Spain", () => {
 		await expect(robotsOf(page)).resolves.toMatch(/^index/);
 	});
 
-	test("the sitemap lists Madrid's page, a province no rota covers answers 404", async ({
+	test("the sitemap lists Madrid's page, and a province no rota covers has its guide", async ({
 		request,
 	}) => {
-		expect(await sitemapOf(request, "es", "gardes")).toContain(`${MADRID}</loc>`);
+		const xml = await sitemapOf(request, "es", "gardes");
+		expect(xml).toContain(`${MADRID}</loc>`);
 		for (const path of [
 			"/es/farmacias-de-guardia/valencia",
 			"/es/farmacias-de-guardia/valencia/valencia",
 		]) {
-			expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(404);
+			const response = await request.get(path, { maxRedirects: 0 });
+			expect(response.status(), path).toBe(200);
+			// A guide page says nothing of the time: cached as the listings are.
+			expect(response.headers()["cache-control"], path).toBe(
+				"public, max-age=0, s-maxage=300, stale-while-revalidate=3600",
+			);
+			expect(xml).toContain(`${path}</loc>`);
 		}
 	});
 });
@@ -308,12 +309,169 @@ test.describe("Italy", () => {
 		await expect(robotsOf(page)).resolves.toMatch(/^index/);
 	});
 
-	test("the sitemap lists Florence's page, a province no rota covers answers 404", async ({
+	test("the sitemap lists Florence's page, and a province no rota covers has its guide", async ({
 		request,
 	}) => {
-		expect(await sitemapOf(request, "it", "gardes")).toContain(`${FLORENCE}</loc>`);
+		const xml = await sitemapOf(request, "it", "gardes");
+		expect(xml).toContain(`${FLORENCE}</loc>`);
 		for (const path of ["/it/farmacie-di-turno/bolzano", "/it/farmacie-di-turno/bolzano/bolzano"]) {
-			expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(404);
+			expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(200);
+			expect(xml).toContain(`${path}</loc>`);
+		}
+	});
+});
+
+/*
+ * The guide pages: a place no rota Apercura reads covers, in a market with pharmacy pages (France,
+ * Germany…), and the hub of a market without them (Austria). Read against the SYNTHETIC
+ * pharmacies of packages/etl/fixtures, with the official channels of the registry
+ * (`@apercura/core/duty`, `DUTY_INFO`). Server-rendered and cached: no JavaScript.
+ */
+test.describe("guide pages", () => {
+	const LYON = "/fr/pharmacie-de-garde/69-rhone/lyon";
+	const RHONE = "/fr/pharmacie-de-garde/69-rhone";
+	const VILLEURBANNE = "/fr/pharmacie-de-garde/69-rhone/villeurbanne";
+	const BRIESELANG = "/de/apotheken-notdienst/landkreis-havelland/brieselang";
+	const AUSTRIA = "/at/apotheken-notdienst";
+	const LISTING_CACHE = "public, max-age=0, s-maxage=300, stale-while-revalidate=3600";
+
+	test.describe("accessibility", () => {
+		test.use({ javaScriptEnabled: true });
+		for (const [path, locale] of [
+			[LYON, "fr"],
+			[RHONE, "fr"],
+			["/fr/pharmacie-de-garde", "fr"],
+			[BRIESELANG, "de-DE"],
+			[AUSTRIA, "de-AT"],
+		] as const) {
+			test(`${path} answers 200 with no axe violations, in both themes`, async ({ page }) => {
+				const response = await page.goto(path);
+				expect(response?.status()).toBe(200);
+				expect(response?.headers()["cache-control"]).toBe(LISTING_CACHE);
+				await expect(page.locator("html")).toHaveAttribute("lang", locale);
+				await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+				expect(await axeViolations(page)).toEqual([]);
+			});
+		}
+	});
+
+	test.describe("France", () => {
+		test.use({ locale: "fr" });
+
+		test("Lyon: no rota received, the official channels, then its pharmacies", async ({ page }) => {
+			const response = await page.goto(LYON);
+			expect(response?.status()).toBe(200);
+			await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+				/^Pharmacie de garde à Lyon/,
+			);
+			await expect(page.getByText(/Apercura ne reçoit pas/)).toBeVisible();
+			const channels = page.getByRole("list", { name: "À qui s’adresser" });
+			// The town hall first (service-public.fr), then 3237, which the Rhône's agency confirms.
+			await expect(channels.getByRole("heading", { level: 3 }).first()).toContainText(/mairie/i);
+			await expect(channels.getByRole("link", { name: /3237/ }).first()).toHaveAttribute(
+				"href",
+				"tel:3237",
+			);
+			await expect(channels).toContainText("0,35");
+			await expect(
+				channels.getByRole("link", { name: /Service-Public\.fr/ }).first(),
+			).toHaveAttribute("href", "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954");
+			await expect(channels).not.toContainText("pharmacie-de-garde.net");
+			// Its pharmacies, each linked to its page, then the night fees and the numbers.
+			const pharmacies = page.getByRole("list", { name: /^Pharmacies à Lyon/ });
+			await expect(pharmacies.getByRole("listitem")).toHaveCount(1);
+			await expect(page.getByText(/20 €/).first()).toBeVisible();
+			await expect(page.getByRole("link", { name: "15", exact: true })).toHaveAttribute(
+				"href",
+				"tel:15",
+			);
+			// No "on duty now", no hours: Apercura does not know who is on duty here.
+			await expect(page.getByText("De garde maintenant")).toHaveCount(0);
+			await expect(robotsOf(page)).resolves.toMatch(/^index/);
+			await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+				"href",
+				new RegExp(`${LYON}$`),
+			);
+			const graph = await graphOf(page);
+			expect(graph.some((node) => node["@type"] === "FAQPage")).toBe(false);
+			const list = graph.find((node) => node["@type"] === "ItemList");
+			expect(JSON.stringify(list)).not.toContain("openingHoursSpecification");
+			// Back to the department's page and to the regular listing.
+			await expect(
+				page.getByRole("link", {
+					name: /^Pharmacie de garde à .*Rhône/,
+				}),
+			).toHaveAttribute("href", RHONE);
+		});
+
+		test("a commune without a pharmacy page is not indexed", async ({ page }) => {
+			const response = await page.goto(VILLEURBANNE);
+			expect(response?.status()).toBe(200);
+			await expect(robotsOf(page)).resolves.toMatch(/noindex/);
+		});
+
+		test("the listing links to the guide, and the guide back to the listing", async ({ page }) => {
+			await page.goto("/fr/pharmacie/69-rhone/lyon");
+			await page.getByRole("link", { name: /^Pharmacie de garde à Lyon/ }).click();
+			await expect(page).toHaveURL(new RegExp(`${LYON}$`));
+			await expect(
+				page.getByRole("link", { name: /^Toutes les pharmacies à Lyon/ }),
+			).toHaveAttribute("href", "/fr/pharmacie/69-rhone/lyon");
+		});
+
+		test("the sitemap lists the hub and the places with pharmacies, never the others", async ({
+			request,
+		}) => {
+			const xml = await sitemapOf(request, "fr", "gardes");
+			for (const path of ["/fr/pharmacie-de-garde", RHONE, LYON])
+				expect(xml).toContain(`${path}</loc>`);
+			expect(xml).not.toContain(`${VILLEURBANNE}</loc>`);
+		});
+	});
+
+	test.describe("Germany", () => {
+		test.use({ locale: "de-DE" });
+
+		test("Brieselang: the chamber's search, 22 8 33 and the €2.50 fee", async ({ page }) => {
+			const response = await page.goto(BRIESELANG);
+			expect(response?.status()).toBe(200);
+			await expect(page.getByRole("heading", { level: 1 })).toContainText("Brieselang");
+			await expect(page.getByRole("link", { name: /22 8 33/ }).first()).toHaveAttribute(
+				"href",
+				"tel:22833",
+			);
+			await expect(page.getByText(/2,50/).first()).toBeVisible();
+			await expect(page.getByRole("link", { name: /lakbb\.de/ }).first()).toBeVisible();
+			await expect(robotsOf(page)).resolves.toMatch(/^index/);
+		});
+	});
+
+	test.describe("Austria, a market without pharmacy pages", () => {
+		test.use({ locale: "de-AT" });
+
+		test("has its hub, with 1450, and no page below it", async ({ page, request }) => {
+			const response = await page.goto(AUSTRIA);
+			expect(response?.status()).toBe(200);
+			await expect(page.getByRole("link", { name: /1450/ }).first()).toHaveAttribute(
+				"href",
+				"tel:1450",
+			);
+			await expect(robotsOf(page)).resolves.toMatch(/^index/);
+			expect((await request.get(`${AUSTRIA}/wien`, { maxRedirects: 0 })).status()).toBe(404);
+		});
+	});
+
+	test("every market's hub answers 200", async ({ request }) => {
+		for (const path of [
+			"/fr/pharmacie-de-garde",
+			"/gb/on-duty-pharmacies",
+			"/de/apotheken-notdienst",
+			"/ch/apotheken-notdienst",
+			"/be/on-duty-pharmacies",
+			"/pl/on-duty-pharmacies",
+			"/dk/on-duty-pharmacies",
+		]) {
+			expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(200);
 		}
 	});
 });

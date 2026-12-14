@@ -2290,5 +2290,78 @@
 		"published": "Publisert",
 		"updated": "Oppdatert",
 		"checked": "Kontrollert"
+	},
+	"DutyInfo": {
+		"trail": "Vaktapotek",
+		"title": "Vaktapotek i {place}",
+		"metaTitle": "Vaktapotek i {place}",
+		"metaTitleShort": "Vaktapotek, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# apotek} other {# apotek}} i {place}, og hvem du kan spørre om hvilket som har vakt om natten, på søndager og helligdager: {channel}.",
+		"metaDescriptionNone": "Hvem du kan spørre om hvilket apotek som har vakt i {place} om natten, på søndager og helligdager: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Hvilket apotek som har vakt i {place} om natten, på søndager og helligdager, og hvem du kan spørre.",
+		"noRota": "Apercura mottar ikke vaktlisten for {place}: de offisielle tjenestene nedenfor forteller deg hvilket apotek som har vakt. Ring apoteket før du drar dit.",
+		"hubLead": "Hvordan apotekene bytter på å ha vakt, hvem du kan spørre om hvilket som har vakt om natten, på søndager og helligdager, og nødnumrene.",
+		"hubNotice": "Apercura mottar ikke vaktlistene i dette landet: de offisielle tjenestene nedenfor forteller deg hvilket apotek som har vakt. Ring apoteket før du drar dit.",
+		"systemHeading": "Slik fungerer vaktordningen",
+		"channelsHeading": "Hvem du kan spørre",
+		"channelsIntro": "De offisielle tjenestene som forteller deg hvilket apotek som har vakt.",
+		"channelsMarketIntro": "Ingen offisiell side oppgir en tjeneste bare for {place}: dette er tjenestene for hele landet.",
+		"localHeading": "Lokale tjenester",
+		"localIntro": "Tjenestene i en region, et fylke eller en by, slik de offisielle sidene deres oppgir dem.",
+		"designatedHeading": "Apotek utpekt til vakt",
+		"designatedIntro": "Apotekene som helsemyndighetene utpeker til å holde åpent utenom vanlig åpningstid.",
+		"pharmaciesHeading": "Apotek i {place}",
+		"pharmaciesIntro": "Apotekene i {place} i katalogen. Utenom åpningstiden deres er det bare vaktapoteket som har åpent: spør tjenestene ovenfor hvilket det er.",
+		"pharmaciesNone": "Katalogen har ingen apotek i {place}: tjenestene ovenfor forteller deg hvilket apotek i nærheten som har vakt.",
+		"listingLink": "Alle apotek i {place}",
+		"nightHeading": "Om natten, på søndager og helligdager",
+		"callFirst": "Ring apoteket før du drar dit: en vaktliste kan endres på kort varsel.",
+		"emergencyHeading": "Nødnumre",
+		"emergencyIntro": "I en nødsituasjon skal du ikke lete etter et apotek: ring.",
+		"emergency": {
+			"emergency": "Felles europeisk nødnummer",
+			"medical": "Medisinsk nødhjelp",
+			"police": "Politi",
+			"fire": "Brannvesen",
+			"deaf": "Nødmeldinger for døve og hørselshemmede",
+			"outOfHours": "Legehjelp utenom kontortid",
+			"advice": "Helseråd på telefon",
+			"poison": "Giftinformasjon"
+		},
+		"price": "Pris:",
+		"call": "Ring {number}",
+		"text": "Send SMS til {number}",
+		"open": "Åpne {site}",
+		"source": "Kilde: <link>{publisher}</link>, kontrollert {date}",
+		"areasHeading": "Etter område",
+		"areasIntro": "Apotekene i hvert område, og hvem du kan spørre der.",
+		"townsHeading": "Etter sted",
+		"townsIntro": "Apotekene på hvert sted, og hvem du kan spørre der.",
+		"nearbyHeading": "Steder i nærheten",
+		"nearbyIntro": "Stedene rundt med apotek i katalogen.",
+		"otherAreasHeading": "Andre områder",
+		"otherAreasIntro": "Apercura mottar ikke vaktlisten for disse områdene: sidene deres forteller hvem du kan spørre.",
+		"count": "{count, plural, one {# apotek} other {# apotek}}",
+		"linksLabel": "Relaterte sider",
+		"link": "Vaktapotek: hvem du kan spørre om natten og på søndager",
+		"linkIn": "Vaktapotek i {place}: hvem du kan spørre om natten og på søndager"
+	},
+	"DutyMarkets": {
+		"NO": {
+			"hubTitle": "Vaktapotek i Norge",
+			"system": "Det finnes ingen nasjonal vaktliste: apotekene bestemmer selv åpningstidene sine, og et apoteks konsesjon kan pålegge det å være vaktapotek. Hver kommune har en legevakt som er åpen hele døgnet.",
+			"channels": {
+				"legevakt": {
+					"label": "Legevakten",
+					"detail": "Setter deg over til den lokale legevaktsentralen, hele døgnet.",
+					"price": "Gratis"
+				}
+			},
+			"notes": {
+				"legevaktFee": "Legevakten tar egenandel med mindre du har frikort. Ring før du drar dit."
+			}
+		}
 	}
 }

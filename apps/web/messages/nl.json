@@ -2304,5 +2304,79 @@
 		"published": "Gepubliceerd",
 		"updated": "Bijgewerkt",
 		"checked": "Gecontroleerd"
+	},
+	"DutyInfo": {
+		"trail": "Dienstapotheken",
+		"title": "Dienstapotheek in {place}",
+		"metaTitle": "Dienstapotheek in {place}",
+		"metaTitleShort": "Dienstapotheek, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# apotheek} other {# apotheken}} in {place}, en bij wie u navraagt welke ’s nachts, op zondag en op feestdagen dienst heeft: {channel}.",
+		"metaDescriptionNone": "Bij wie u navraagt welke apotheek in {place} ’s nachts, op zondag en op feestdagen dienst heeft: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Welke apotheek in {place} ’s nachts, op zondag en op feestdagen open is, en bij wie u dat navraagt.",
+		"noRota": "Apercura ontvangt het dienstrooster van {place} niet: de officiële diensten hieronder vertellen u welke apotheek dienst heeft. Bel de apotheek voordat u gaat.",
+		"hubLead": "Hoe apotheken de diensten onderling verdelen, bij wie u navraagt welke ’s nachts, op zondag en op feestdagen open is, en de noodnummers.",
+		"hubNotice": "Apercura ontvangt de dienstroosters van dit land niet: de officiële diensten hieronder vertellen u welke apotheek dienst heeft. Bel de apotheek voordat u gaat.",
+		"systemHeading": "Hoe de diensten geregeld zijn",
+		"channelsHeading": "Bij wie u het navraagt",
+		"channelsIntro": "De officiële diensten die u vertellen welke apotheek dienst heeft.",
+		"channelsMarketIntro": "Geen enkele officiële pagina noemt een dienst voor alleen {place}: dit zijn de diensten voor het hele land.",
+		"localHeading": "Lokale diensten",
+		"localIntro": "De diensten van een regio, een provincie of een gemeente, zoals hun officiële pagina’s ze vermelden.",
+		"designatedHeading": "Voor de dienst aangewezen apotheken",
+		"designatedIntro": "De apotheken die de gezondheidsautoriteiten aanwijzen om buiten de gewone openingstijden open te zijn.",
+		"pharmaciesHeading": "Apotheken in {place}",
+		"pharmaciesIntro": "De apotheken van {place} in de gids. Buiten hun openingstijden is alleen de apotheek met dienst open: vraag bij de diensten hierboven na welke dat is.",
+		"pharmaciesNone": "De gids vermeldt geen apotheek in {place}: de diensten hierboven vertellen u welke apotheek in de buurt dienst heeft.",
+		"listingLink": "Alle apotheken in {place}",
+		"nightHeading": "’s Nachts, op zondag en op feestdagen",
+		"callFirst": "Bel de apotheek voordat u gaat: een rooster kan op korte termijn wijzigen.",
+		"emergencyHeading": "Noodnummers",
+		"emergencyIntro": "Zoek in een noodgeval geen apotheek: bel.",
+		"emergency": {
+			"emergency": "Europees alarmnummer",
+			"medical": "Medische noodgevallen",
+			"police": "Politie",
+			"fire": "Brandweer",
+			"deaf": "Noodnummer voor doven en slechthorenden",
+			"outOfHours": "Medische zorg buiten kantooruren",
+			"advice": "Telefonisch gezondheidsadvies",
+			"poison": "Informatie over vergiftigingen"
+		},
+		"price": "Prijs:",
+		"call": "Bel {number}",
+		"text": "Sms naar {number}",
+		"open": "Open {site}",
+		"source": "Bron: <link>{publisher}</link>, gecontroleerd op {date}",
+		"areasHeading": "Per regio",
+		"areasIntro": "De apotheken van elke regio, en bij wie u het daar navraagt.",
+		"townsHeading": "Per plaats",
+		"townsIntro": "De apotheken van elke plaats, en bij wie u het daar navraagt.",
+		"nearbyHeading": "Plaatsen in de buurt",
+		"nearbyIntro": "De omliggende plaatsen met apotheken in de gids.",
+		"otherAreasHeading": "Andere regio’s",
+		"otherAreasIntro": "Apercura ontvangt het dienstrooster van deze regio’s niet: hun pagina’s vermelden bij wie u het navraagt.",
+		"count": "{count, plural, one {# apotheek} other {# apotheken}}",
+		"linksLabel": "Gerelateerde pagina’s",
+		"link": "Dienstapotheken: bij wie u ’s nachts en op zondag navraagt welke open is",
+		"linkIn": "Dienstapotheek in {place}: bij wie u ’s nachts en op zondag navraagt welke open is"
+	},
+	"DutyMarkets": {
+		"NL": {
+			"hubTitle": "Dienstapotheken in Nederland",
+			"system": "Apotheken wisselen elkaar niet af: buiten openingstijden neemt elke apotheek deel aan een regionale 24-uursdienst, die wordt verzorgd door een dienstapotheek.",
+			"channels": {
+				"dienstapotheek": {
+					"label": "Dienstapotheek zoeken op apotheek.nl (KNMP)",
+					"detail": "Vermeldt de regionale dienstapotheken met hun telefoonnummers en openingstijden."
+				}
+			},
+			"notes": {
+				"tariff": "Een dienstapotheek rekent een kostendekkend tarief dat hoger is dan dat van een gewone apotheek; geneesmiddelen uit het basispakket worden nog steeds vergoed.",
+				"hours": "De openingstijden verschillen per dienstapotheek: meerdere sluiten om 23.00 uur, andere zijn de hele nacht open.",
+				"huisartsenpost": "Neem buiten de openingstijden van de huisarts contact op met de huisartsenpost voordat u naar de spoedeisende hulp gaat, behalve in een levensbedreigende situatie (112). Het nummer is regionaal: het staat op de website of in het telefoonbandje van uw huisarts. De huisartsenpost valt niet onder het eigen risico; de spoedeisende hulp wel."
+			}
+		}
 	}
 }

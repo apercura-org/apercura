@@ -2376,5 +2376,83 @@
 		"published": "Zveřejněno",
 		"updated": "Aktualizováno",
 		"checked": "Ověřeno"
+	},
+	"DutyInfo": {
+		"trail": "Pohotovostní lékárny",
+		"title": "Pohotovostní lékárna – {place}",
+		"metaTitle": "Pohotovostní lékárna – {place}",
+		"metaTitleShort": "Pohotovostní lékárna, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# lékárna} few {# lékárny} many {# lékárny} other {# lékáren}} v lokalitě {place} a koho se zeptat, která lékárna má pohotovost v noci, v neděli a ve svátek: {channel}.",
+		"metaDescriptionNone": "Koho se zeptat, která lékárna má v lokalitě {place} pohotovost v noci, v neděli a ve svátek: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Která lékárna slouží v lokalitě {place} v noci, v neděli a ve svátek a koho se zeptat.",
+		"noRota": "Apercura nedostává rozpis pohotovostních služeb lékáren pro lokalitu {place}: která lékárna má pohotovost, vám řeknou oficiální služby uvedené níže. Než vyrazíte, lékárně zavolejte.",
+		"hubLead": "Jak se lékárny střídají v pohotovostních službách, koho se zeptat, která slouží v noci, v neděli a ve svátek, a čísla tísňového volání.",
+		"hubNotice": "Apercura nedostává rozpisy pohotovostních služeb lékáren v této zemi: která lékárna má pohotovost, vám řeknou oficiální služby uvedené níže. Než vyrazíte, lékárně zavolejte.",
+		"systemHeading": "Jak funguje lékárenská pohotovost",
+		"channelsHeading": "Koho se zeptat",
+		"channelsIntro": "Oficiální služby, které vám řeknou, která lékárna má pohotovost.",
+		"channelsMarketIntro": "Žádná oficiální stránka neuvádí službu jen pro lokalitu {place}: toto jsou služby pro celou zemi.",
+		"localHeading": "Místní služby",
+		"localIntro": "Služby kraje, okresu nebo města, jak je uvádějí jejich oficiální stránky.",
+		"designatedHeading": "Lékárny určené k pohotovostní službě",
+		"designatedIntro": "Lékárny, které zdravotnické úřady určují ke službě mimo běžnou otevírací dobu.",
+		"pharmaciesHeading": "Lékárny v lokalitě {place}",
+		"pharmaciesIntro": "Lékárny v lokalitě {place} uvedené v adresáři. Mimo jejich otevírací dobu slouží jen ta, která má pohotovost: která to je, vám řeknou služby uvedené výše.",
+		"pharmaciesNone": "Adresář neuvádí v lokalitě {place} žádnou lékárnu: která lékárna v okolí má pohotovost, vám řeknou služby uvedené výše.",
+		"listingLink": "Všechny lékárny v lokalitě {place}",
+		"nightHeading": "V noci, v neděli a ve svátek",
+		"callFirst": "Než vyrazíte, lékárně zavolejte: rozpis se může změnit i na poslední chvíli.",
+		"emergencyHeading": "Čísla tísňového volání",
+		"emergencyIntro": "V naléhavém případě lékárnu nehledejte: volejte.",
+		"emergency": {
+			"emergency": "Jednotné evropské číslo tísňového volání",
+			"medical": "Zdravotnická záchranná služba",
+			"police": "Policie",
+			"fire": "Hasiči",
+			"deaf": "Tísňové volání pro neslyšící a nedoslýchavé",
+			"outOfHours": "Lékařská pohotovostní služba",
+			"advice": "Zdravotní poradenská linka",
+			"poison": "Toxikologické informace"
+		},
+		"price": "Cena:",
+		"call": "Zavolat na {number}",
+		"text": "Poslat SMS na {number}",
+		"open": "Otevřít {site}",
+		"source": "Zdroj: <link>{publisher}</link>, ověřeno {date}",
+		"areasHeading": "Podle oblasti",
+		"areasIntro": "Lékárny v jednotlivých oblastech a koho se tam zeptat.",
+		"townsHeading": "Podle obce",
+		"townsIntro": "Lékárny v jednotlivých obcích a koho se tam zeptat.",
+		"nearbyHeading": "Okolní obce",
+		"nearbyIntro": "Okolní obce s lékárnami v adresáři.",
+		"otherAreasHeading": "Další oblasti",
+		"otherAreasIntro": "Apercura nedostává rozpis pohotovostních služeb lékáren v těchto oblastech: koho se zeptat, uvádějí jejich stránky.",
+		"count": "{count, plural, one {# lékárna} few {# lékárny} many {# lékárny} other {# lékáren}}",
+		"linksLabel": "Související stránky",
+		"link": "Pohotovostní lékárny: koho se zeptat v noci a v neděli",
+		"linkIn": "Pohotovostní lékárna – {place}: koho se zeptat v noci a v neděli"
+	},
+	"DutyMarkets": {
+		"CZ": {
+			"hubTitle": "Pohotovostní lékárny v Česku",
+			"system": "Od 1. ledna 2026 zajišťují lékárenskou pohotovostní službu zdravotní pojišťovny a každá pojišťovna zveřejňuje vlastní seznam pohotovostních lékáren.",
+			"channels": {
+				"vzpList": {
+					"label": "Pohotovostní lékárny Všeobecné zdravotní pojišťovny (VZP)",
+					"detail": "Podle krajů. Seznam je určen pojištěncům VZP; každá zdravotní pojišťovna zveřejňuje vlastní."
+				},
+				"insurersLists": {
+					"label": "Seznamy všech sedmi zdravotních pojišťoven ({name})"
+				}
+			},
+			"notes": {
+				"minimumHours": "Pohotovostní lékárna musí mít otevřeno nejméně 3 hodiny v kuse, v pracovní dny mezi 17:00 a 23:00 a v sobotu, v neděli a ve svátek mezi 15:00 a 20:00: nemusí mít tedy nutně otevřeno celou noc."
+			},
+			"emergency": {
+				"czech112": "Volání přijímá Hasičský záchranný sbor, který zdravotnická volání s určitým zpožděním přepojuje na 155; funguje i bez SIM karty a operátoři mluví několika jazyky"
+			}
+		}
 	}
 }

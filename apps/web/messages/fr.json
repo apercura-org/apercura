@@ -15355,5 +15355,719 @@
 		"hoursNote": {
 			"cy-diimereyonta": "Le tableau de garde désigne les pharmacies de garde, pas leurs horaires : ce sont ceux de la loi (le décret sur les heures d’ouverture des pharmacies, Κ.Δ.Π. 210/2022 modifié), de 13 h 30 à 22 h du lundi au samedi et de 8 h à 22 h le dimanche, jusqu’à 23 h de mai à septembre. De la fermeture à 8 h, le pharmacien de garde répond par téléphone aux ordonnances urgentes : ce service de nuit n’est pas indiqué ici. Un jour férié de semaine, la pharmacie de garde peut ouvrir plus tôt qu’indiqué."
 		}
+	},
+	"DutyInfo": {
+		"trail": "Pharmacies de garde",
+		"title": "Pharmacie de garde à {place}",
+		"metaTitle": "Pharmacie de garde à {place} : ce soir, la nuit et le dimanche",
+		"metaTitleShort": "Pharmacie de garde, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# pharmacie} many {# pharmacies} other {# pharmacies}} à {place}, et à qui demander laquelle est de garde la nuit, le dimanche et les jours fériés : {channel}.",
+		"metaDescriptionNone": "À qui demander quelle pharmacie est de garde à {place} la nuit, le dimanche et les jours fériés : {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Quelle pharmacie est de garde à {place} la nuit, le dimanche et les jours fériés, et à qui le demander.",
+		"noRota": "Apercura ne reçoit pas le tableau de garde de {place} : les services officiels ci-dessous indiquent quelle pharmacie est de garde. Appelez la pharmacie avant de vous déplacer.",
+		"hubLead": "Comment les pharmacies se relaient pour assurer la garde, à qui demander laquelle est ouverte la nuit, le dimanche et les jours fériés, et les numéros d’urgence.",
+		"hubNotice": "Apercura ne reçoit pas les tableaux de garde de ce pays : les services officiels ci-dessous indiquent quelle pharmacie est de garde. Appelez la pharmacie avant de vous déplacer.",
+		"systemHeading": "Comment fonctionne la garde",
+		"channelsHeading": "À qui s’adresser",
+		"channelsIntro": "Les services officiels qui indiquent quelle pharmacie est de garde.",
+		"channelsMarketIntro": "Aucune page officielle n’indique de service propre à {place} : voici les services valables pour tout le pays.",
+		"localHeading": "Services locaux",
+		"localIntro": "Les services d’une région, d’une province ou d’une ville, tels que leurs pages officielles les présentent.",
+		"designatedHeading": "Pharmacies désignées pour la garde",
+		"designatedIntro": "Les pharmacies que les autorités sanitaires désignent pour assurer le service en dehors des horaires d’ouverture habituels.",
+		"pharmaciesHeading": "Pharmacies à {place}",
+		"pharmaciesIntro": "Les pharmacies de {place} présentes dans l’annuaire. En dehors de leurs horaires d’ouverture, seule celle qui est de garde vous accueille : demandez aux services ci-dessus de laquelle il s’agit.",
+		"pharmaciesNone": "L’annuaire ne recense aucune pharmacie à {place} : les services ci-dessus indiquent quelle pharmacie des environs est de garde.",
+		"listingLink": "Toutes les pharmacies à {place}",
+		"nightHeading": "La nuit, le dimanche et les jours fériés",
+		"callFirst": "Appelez la pharmacie avant de vous déplacer : un tableau de garde peut changer au dernier moment.",
+		"emergencyHeading": "Numéros d’urgence",
+		"emergencyIntro": "En cas d’urgence, ne cherchez pas de pharmacie : appelez.",
+		"emergency": {
+			"emergency": "Numéro d’urgence européen",
+			"medical": "Urgences médicales",
+			"police": "Police",
+			"fire": "Pompiers",
+			"deaf": "Urgences pour les personnes sourdes et malentendantes",
+			"outOfHours": "Permanence des soins (médecin de garde)",
+			"advice": "Ligne de conseils santé",
+			"poison": "Centre antipoison"
+		},
+		"price": "Tarif :",
+		"call": "Appeler le {number}",
+		"text": "Envoyer un SMS au {number}",
+		"open": "Ouvrir {site}",
+		"source": "Source : <link>{publisher}</link>, vérifiée le {date}",
+		"areasHeading": "Par secteur",
+		"areasIntro": "Les pharmacies de chaque secteur, et à qui s’adresser.",
+		"townsHeading": "Par commune",
+		"townsIntro": "Les pharmacies de chaque commune, et à qui s’adresser.",
+		"nearbyHeading": "Communes voisines",
+		"nearbyIntro": "Les communes alentour qui comptent des pharmacies dans l’annuaire.",
+		"otherAreasHeading": "Autres secteurs",
+		"otherAreasIntro": "Apercura ne reçoit pas le tableau de garde de ces secteurs : leurs pages indiquent à qui s’adresser.",
+		"count": "{count, plural, one {# pharmacie} many {# pharmacies} other {# pharmacies}}",
+		"linksLabel": "Pages associées",
+		"link": "Pharmacies de garde : à qui s’adresser la nuit et le dimanche",
+		"linkIn": "Pharmacie de garde à {place} : à qui s’adresser la nuit et le dimanche"
+	},
+	"DutyMarkets": {
+		"FR": {
+			"hubTitle": "Pharmacies de garde en France",
+			"system": "Toutes les pharmacies participent au service de garde, à tour de rôle dans chaque département : quelques pharmacies restent ouvertes, ou joignables, le soir à partir de 20 h, la nuit, le dimanche et les jours fériés.",
+			"channels": {
+				"mairie": {
+					"label": "Votre mairie",
+					"detail": "La mairie communique la liste des médecins et des pharmacies de garde, souvent sur son site internet."
+				},
+				"resogardes": {
+					"label": "3237 (RésoGardes)",
+					"detail": "Le service propre aux syndicats de pharmaciens, par téléphone et sur 3237.fr : un service privé, et non public.",
+					"price": "0,35 € la minute (numéro surtaxé)",
+					"coverage": "Il ne couvre pas tous les départements : vérifiez le vôtre sur 3237.fr."
+				},
+				"monPharmacien": {
+					"label": "MonPharmacien",
+					"detail": "Le site et l’application de l’agence régionale de santé et des pharmaciens d’Île-de-France, gratuits."
+				},
+				"servigardes": {
+					"label": "Servigardes",
+					"price": "0,15 € la minute"
+				},
+				"arsRota": {
+					"label": "Les tableaux de garde mensuels de l’agence régionale de santé",
+					"detail": "Le 3237 ne couvre pas ce département : l’agence publie les tableaux de garde."
+				},
+				"arsGuadeloupe": {
+					"label": "La liste des pharmacies de garde de l’agence régionale de santé"
+				},
+				"arsGuadeloupePhone": {
+					"label": "L’agence régionale de santé de Guadeloupe"
+				}
+			},
+			"notes": {
+				"fees": "En dehors des heures d’ouverture, la pharmacie ajoute des honoraires à chaque ordonnance qu’elle délivre : 10 € le soir (de 20 h à minuit) et tôt le matin (de 6 h à 8 h), 20 € la nuit (de minuit à 6 h), 6 € le dimanche et les jours fériés (de 8 h à 20 h), 2 € en journée en dehors des horaires d’ouverture habituels. L’Assurance Maladie en rembourse 65 %.",
+				"parisNight": "À Paris, vous pouvez vous rendre directement dans une pharmacie de nuit.",
+				"idfPolice": "La nuit, en dehors de Paris, c’est généralement le commissariat qui indique la pharmacie de garde. Munissez-vous d’une pièce d’identité, de l’ordonnance du jour, de votre Carte Vitale et, si possible, de votre attestation de mutuelle.",
+				"notCovered3237": "Le 3237 ne couvre pas ce département.",
+				"charenteNight": "La nuit, adressez-vous au commissariat à Angoulême et à Cognac, à la gendarmerie (17) ailleurs.",
+				"deuxSevresNight": "La nuit, adressez-vous d’abord au commissariat à Niort et à Thouars.",
+				"charenteMaritimeNight": "La nuit, adressez-vous d’abord au commissariat à La Rochelle, Rochefort, Saintes et Royan.",
+				"vienneNight": "La nuit, adressez-vous d’abord au commissariat à Poitiers et à Châtellerault."
+			},
+			"emergency": {
+				"deaf": "Pour les personnes sourdes, sourdaveugles, malentendantes et aphasiques : par application, site internet ou SMS."
+			}
+		},
+		"AT": {
+			"hubTitle": "Pharmacies de garde en Autriche",
+			"system": "Les pharmacies assurent à tour de rôle la garde de nuit et de week-end (Notfallbereitschaft), fixée par chaque autorité de district : environ 220 pharmacies sont de garde chaque nuit dans toute l’Autriche.",
+			"channels": {
+				"health1450": {
+					"label": "Ligne santé 1450",
+					"detail": "Jour et nuit, dans toute l’Autriche : elle vous indique la pharmacie de garde la plus proche.",
+					"price": "Gratuit : vous ne payez que le tarif de votre opérateur"
+				},
+				"apothekensuche": {
+					"label": "Recherche de pharmacies de la Chambre autrichienne des pharmaciens"
+				},
+				"apoApp": {
+					"label": "ApoApp de la Chambre autrichienne des pharmaciens",
+					"detail": "Indique quelle pharmacie assure la garde de nuit aujourd’hui (iOS et Android)."
+				}
+			}
+		},
+		"GB": {
+			"hubTitle": "Pharmacies de garde au Royaume-Uni",
+			"system": "Il n’existe pas de tableau de garde national : chaque nation organise l’ouverture des pharmacies le soir, le dimanche et les jours fériés. En Angleterre et en Écosse, le NHS recense par secteur les pharmacies ouvertes les jours fériés ; au pays de Galles, les pharmacies se relaient généralement le dimanche, les jours fériés et le soir, et en Irlande du Nord, en dehors des villes et des grandes agglomérations, le week-end et les jours fériés.",
+			"channels": {
+				"findPharmacy": {
+					"label": "Recherche de pharmacies du NHS (Find a pharmacy)",
+					"detail": "Recherche par ville ou par code postal en Angleterre."
+				},
+				"nhs111": {
+					"label": "NHS 111",
+					"detail": "En ligne, dans l’application NHS App ou par téléphone. Il peut vous orienter vers un pharmacien, et le service 111 en ligne peut transmettre à une pharmacie proche une demande de délivrance d’urgence d’un médicament que vous prenez régulièrement."
+				},
+				"healthBoard": {
+					"label": "Horaires d’ouverture des pharmacies les jours fériés, selon {name}"
+				},
+				"wales111": {
+					"label": "NHS 111 Wales : services près de chez vous",
+					"detail": "Avec un filtre pour les services ouverts en dehors des heures habituelles."
+				},
+				"nhs24": {
+					"label": "NHS 24",
+					"detail": "Des pharmaciens répondent aux questions sur les médicaments."
+				},
+				"nhsInform": {
+					"label": "Ligne d’assistance NHS inform"
+				},
+				"bsoRotas": {
+					"label": "Tableaux de garde des pharmacies le dimanche et les jours fériés, de la Business Services Organisation",
+					"detail": "Par secteur."
+				}
+			},
+			"notes": {
+				"englandEmergencySupply": "Les pharmacies peuvent délivrer certains médicaments d’urgence sans ordonnance ; cela peut être payant.",
+				"walesEmergencySupply": "Certaines pharmacies proposent un service gratuit de délivrance de médicaments d’urgence (Emergency Medicines Supply) en dehors des heures d’ouverture des cabinets de médecine générale. Il est réservé aux véritables urgences : appelez avant de vous déplacer.",
+				"scotlandOutOfHours": "Le service de médecine générale en dehors des heures d’ouverture (GP Out of Hours) reçoit sur rendez-vous, pris par le 111, et ne délivre pas les traitements habituels.",
+				"niOutOfHours": "Le service de médecine générale en dehors des heures d’ouverture ne sert pas au renouvellement d’ordonnances."
+			},
+			"emergency": {
+				"eu112": "L’équivalent européen du 999, utilisable au Royaume-Uni",
+				"belfastNorthWest": "Belfast Nord et Ouest",
+				"belfastSouthEast": "Belfast Sud et Est",
+				"ardsNorthDown": "Ards et North Down",
+				"lisburnDownpatrick": "Lisburn et Downpatrick",
+				"dalriada": "Dalriada Urgent Care (Antrim, Ballymena, Coleraine, Larne, Newtownabbey et environs)",
+				"southern": "Secteur du Southern Trust",
+				"western": "Western Urgent Care (Enniskillen, Omagh, Strabane, Derry/Londonderry, Limavady)"
+			}
+		},
+		"CZ": {
+			"hubTitle": "Pharmacies de garde en Tchéquie",
+			"system": "Depuis le 1er janvier 2026, ce sont les caisses d’assurance maladie qui organisent le service de garde des pharmacies, et chaque caisse publie sa propre liste de pharmacies de garde.",
+			"channels": {
+				"vzpList": {
+					"label": "Pharmacies de garde de la Caisse générale d’assurance maladie (VZP)",
+					"detail": "Par région. La liste s’adresse aux assurés de la VZP ; chaque caisse d’assurance maladie publie la sienne."
+				},
+				"insurersLists": {
+					"label": "Les listes des sept caisses d’assurance maladie, publiées par {name}"
+				}
+			},
+			"notes": {
+				"minimumHours": "Une pharmacie de garde doit ouvrir au moins 3 heures d’affilée entre 17 h et 23 h les jours ouvrables, et entre 15 h et 20 h le samedi, le dimanche et les jours fériés : elle n’est pas forcément ouverte toute la nuit."
+			},
+			"emergency": {
+				"czech112": "Les appels sont reçus par le corps des sapeurs-pompiers, qui transfère les appels médicaux au 155 avec un certain délai ; fonctionne sans carte SIM, et ses opérateurs parlent plusieurs langues"
+			}
+		},
+		"ES": {
+			"hubTitle": "Pharmacies de garde en Espagne",
+			"system": "Les pharmacies assurent la garde à tour de rôle (guardias) selon les règles de chaque communauté autonome : les ordres des pharmaciens publient les tableaux de garde, province par province.",
+			"channels": {
+				"cgcof": {
+					"label": "Pharmacies de garde par province, Conseil général des pharmaciens",
+					"detail": "Renvoie au tableau de garde de chaque province."
+				},
+				"college": {
+					"label": "Pharmacies de garde du {name}"
+				},
+				"catsalut": {
+					"label": "Pharmacies de garde en Catalogne, Service catalan de la santé (CatSalut)"
+				},
+				"euskadi": {
+					"label": "Pharmacies de garde au Pays basque, gouvernement basque"
+				},
+				"cacof": {
+					"label": "Recherche des pharmacies de garde des ordres des pharmaciens d’Andalousie"
+				},
+				"cofcam": {
+					"label": "Pharmacies de garde en Castille-La Manche, conseil des ordres des pharmaciens"
+				},
+				"miSaludDigital": {
+					"label": "Application Mi Salud Digital de Castille-La Manche"
+				}
+			}
+		},
+		"IT": {
+			"hubTitle": "Pharmacies de garde en Italie",
+			"system": "Les pharmacies assurent la garde à tour de rôle (turni) selon la loi de chaque région, et les tours sont fixés par l’autorité sanitaire locale, la province ou la commune : il n’existe pas de tableau de garde national, les services à consulter sont donc locaux.",
+			"channels": {
+				"local": {
+					"label": "Pharmacies de garde, {name}"
+				},
+				"farmaciaAperta": {
+					"label": "Farmacia Aperta, application et site de Federfarma Lombardia",
+					"detail": "Une pharmacie ouverte ou de garde partout en Lombardie."
+				},
+				"atsBrescia": {
+					"label": "Numéro vert de l’ATS Brescia pour les pharmacies de garde"
+				},
+				"apoFarmBz": {
+					"label": "ApoFarmBZ, application gratuite des pharmaciens du Tyrol du Sud"
+				}
+			}
+		},
+		"DE": {
+			"hubTitle": "Pharmacies de garde en Allemagne",
+			"system": "Les pharmacies assurent la garde à tour de rôle (Notdienst) par secteur, selon le tableau fixé par la chambre des pharmaciens de chaque Land : une pharmacie de garde assure le service jour et nuit, généralement pendant 24 heures.",
+			"channels": {
+				"mobile": {
+					"label": "Recherche de pharmacie par téléphone, depuis un mobile",
+					"detail": "Sans indicatif, depuis n’importe quel réseau mobile.",
+					"price": "69 centimes la minute au maximum"
+				},
+				"landline": {
+					"label": "Recherche de pharmacie par téléphone, depuis un fixe",
+					"price": "Gratuit"
+				},
+				"sms": {
+					"label": "Recherche de pharmacie par SMS",
+					"detail": "Envoyez « apo » à ce numéro.",
+					"price": "69 centimes le SMS"
+				},
+				"aponet": {
+					"label": "Recherche des pharmacies de garde sur aponet.de",
+					"detail": "À partir des données officielles de la Chambre fédérale des pharmaciens."
+				},
+				"chamber": {
+					"label": "Recherche des pharmacies de garde, {name}"
+				}
+			},
+			"notes": {
+				"fee": "Une pharmacie de garde peut facturer un supplément de 2,50 € TTC de 20 h à 6 h, le dimanche et les jours fériés, ainsi que le 24 décembre (un jour de semaine) jusqu’à 6 h et à partir de 14 h."
+			}
+		},
+		"CH": {
+			"hubTitle": "Pharmacies de garde en Suisse",
+			"system": "Il n’existe pas de tableau de garde national : chaque canton organise son service de pharmacie d’urgence, le plus souvent par l’intermédiaire de son association de pharmaciens, par zones qui se relaient. Beaucoup de pharmacies de garde ouvrent sur appel plutôt que toute la nuit ; Genève désigne une pharmacie ouverte jour et nuit, et certains cantons n’ont pas de pharmacie d’urgence, ou pas la nuit.",
+			"channels": {
+				"association": {
+					"label": "Service de pharmacie d’urgence, {name}"
+				},
+				"aerztefon": {
+					"label": "AERZTEFON, la ligne d’urgence médicale du canton",
+					"detail": "Jour et nuit, pour tout le canton : elle vous met en relation avec les services des pharmacies.",
+					"price": "Gratuit"
+				},
+				"apoFon": {
+					"label": "Ligne de pharmacie d’urgence ApoFon",
+					"detail": "Vous met en relation avec la pharmacie d’urgence.",
+					"price": "1,50 CHF la minute"
+				},
+				"bernLine": {
+					"label": "Ligne d’urgence des pharmacies (Apothekennotruf)",
+					"detail": "Pour la ville de Berne et les communes environnantes.",
+					"price": "0,98 CHF la minute"
+				},
+				"bielLine": {
+					"label": "Ligne des pharmacies de la ville de Biel/Bienne"
+				},
+				"zugLine": {
+					"label": "Service d’urgence des pharmacies (Apotheken Notfalldienst)"
+				},
+				"fribourgLine": {
+					"label": "Ligne des pharmacies de garde des pharmaciens fribourgeois",
+					"detail": "Le canton est divisé en six zones.",
+					"price": "Gratuit"
+				},
+				"mnz": {
+					"label": "Centrale d’appels des urgences médicales (Medizinische Notrufzentrale)",
+					"detail": "La centrale d’appels officielle de Bâle-Ville et de Bâle-Campagne, 24 h sur 24 ; elle renseigne sur les pharmacies d’urgence de Bâle-Campagne."
+				},
+				"grLine": {
+					"label": "Renseignements sur la pharmacie de garde, par le Bündner Apothekerverband"
+				},
+				"aargauLine": {
+					"label": "Ligne Apotheken-Notfall des pharmaciens argoviens",
+					"detail": "Jour et nuit : elle indique la pharmacie de garde de la région en ce moment.",
+					"price": "Gratuit"
+				},
+				"thurgauLine": {
+					"label": "Ligne de pharmacie d’urgence, {name}",
+					"detail": "Le dimanche et les jours fériés, de 8 h à 18 h."
+				},
+				"valaisLine": {
+					"label": "Ligne de la pharmacie de garde, {name}"
+				},
+				"centraleSante": {
+					"label": "Centrale santé",
+					"detail": "La ligne santé de Vaud et de Neuchâtel depuis le 2 novembre 2026 : en dehors des horaires d’ouverture, elle peut toujours joindre la pharmacie de garde.",
+					"price": "Le service est gratuit ; les frais d’appel de votre opérateur peuvent s’appliquer."
+				},
+				"districtLine": {
+					"label": "Ligne de la pharmacie de garde, {name}"
+				},
+				"cantonPage": {
+					"label": "Services d’urgence : {name}"
+				},
+				"windowList": {
+					"label": "La liste des pharmacies d’urgence locales, affichée dans la vitrine de chaque pharmacie"
+				}
+			},
+			"notes": {
+				"emergencyItem": "Lorsqu’une pharmacie de garde officielle délivre un médicament sur ordonnance en urgence en dehors des heures d’ouverture habituelles, le tarif national ajoute une prestation de service d’urgence (12 points de taxe) ; l’heure est notée sur l’ordonnance.",
+				"bernSurcharge": "En ville de Berne, un supplément d’urgence de 50 CHF s’applique de 21 h à 7 h ; l’assurance-maladie le prend en charge pour les médicaments prescrits qu’elle rembourse.",
+				"luzernNight": "La nuit, à partir de 18 h 30, l’association des pharmaciens renvoie au service médical d’urgence ou à la permanence du Luzerner Kantonsspital.",
+				"schwyzNone": "Il n’y a pas de pharmacie d’urgence dans le canton de Schwytz : le canton renvoie à celles de Lucerne, de Zoug et de Zurich.",
+				"onCall": "Les pharmacies de garde ouvrent leurs portes sur appel.",
+				"nonUrgentFee": "Faire ouvrir la pharmacie pour une demande non urgente coûte 50 CHF.",
+				"schaffhausenHours": "Depuis le 1er juin 2025, les pharmacies assurent le service du lundi au samedi de 7 h à 20 h et le dimanche et les jours fériés de 8 h à 18 h, selon leurs propres horaires d’ouverture ; en dehors de ces horaires, il n’y a pas de pharmacie d’urgence, et le canton renvoie à la permanence et aux Spitäler Schaffhausen.",
+				"ticinoOnCall": "La pharmacie de garde n’est pas ouverte 24 h sur 24 : le pharmacien est joignable au numéro du Circolo.",
+				"neuchatelFee": "Une participation forfaitaire aux frais est facturée : munissez-vous de votre carte d’assurance-maladie.",
+				"geneveRota": "Les pharmacies du tableau de garde de Pharma Genève sont ouvertes de 8 h à 23 h aux dates qui leur sont attribuées ; pharma24, la pharmacie de garde du canton, est ouverte jour et nuit."
+			},
+			"emergency": {
+				"perMinute323": "Médecin de garde, 3,23 CHF la minute",
+				"glarusNord": "Service d’urgence des médecins de famille, Glarus Nord, 24 h sur 24",
+				"glarus": "Service d’urgence des médecins de famille, Glaris, 24 h sur 24",
+				"glarusSued": "Service d’urgence des médecins de famille, Glarus Süd, 24 h sur 24",
+				"triage24h": "Ligne d’urgence et de triage, 24 h sur 24",
+				"stGallenCity": "Médecin de garde, ville de Saint-Gall, 2,80 CHF la minute",
+				"nonVital": "Soins urgents sans danger vital, jour et nuit"
+			},
+			"designated": {
+				"allDay": "Ouverte tous les jours, 24 h sur 24"
+			}
+		},
+		"EE": {
+			"hubTitle": "Pharmacies de garde en Estonie",
+			"system": "Il n’existe pas de tableau de garde : les pharmacies fixent elles-mêmes leurs horaires d’ouverture. Lorsqu’un comté compte une pharmacie ouverte 24 h sur 24, toutes les pharmacies du comté affichent son nom et son emplacement.",
+			"channels": {
+				"countyNotice": {
+					"label": "L’affiche présente dans chaque pharmacie",
+					"detail": "Elle indique la pharmacie du comté ouverte 24 h sur 24, s’il y en a une."
+				}
+			},
+			"emergency": {
+				"familyDoctorLine": "Ligne de conseil des médecins de famille : jour et nuit en estonien et en russe, en anglais tous les jours de 9 h à 17 h ; facturée au tarif normal de votre opérateur",
+				"familyDoctorLineAbroad": "Ligne de conseil des médecins de famille, depuis l’étranger"
+			}
+		},
+		"PL": {
+			"hubTitle": "Pharmacies de garde en Pologne",
+			"system": "Chaque conseil de district fixe les horaires des pharmacies et, lorsque ces horaires laissent des nuits ou des jours chômés sans pharmacie ouverte, désigne des pharmacies de garde par une résolution annuelle.",
+			"channels": {
+				"nfzLine": {
+					"label": "Ligne d’information des patients du NFZ (Telefoniczna Informacja Pacjenta)",
+					"detail": "Jour et nuit, tous les jours : elle indique la pharmacie de garde, les soins de nuit et des jours fériés et le service d’urgences le plus proche. Les conseillers parlent aussi anglais, ukrainien et russe.",
+					"price": "Gratuit"
+				},
+				"nfzLineAbroad": {
+					"label": "Ligne d’information des patients du NFZ, depuis l’étranger",
+					"price": "Facturé aux tarifs de votre opérateur"
+				},
+				"citySchedule": {
+					"label": "Horaires d’ouverture des pharmacies à {name}",
+					"detail": "Publiés par la ville dans son bulletin d’information publique."
+				},
+				"krakow24h": {
+					"label": "Pharmacies ouvertes 24 h sur 24 à Cracovie, selon la ville"
+				}
+			},
+			"notes": {
+				"dutyHours": "Selon la loi, une garde de nuit ne dure que 2 heures consécutives entre 19 h et 23 h, et une garde un jour chômé 4 heures consécutives entre 10 h et 18 h ; le conseil de district peut fixer des horaires plus longs.",
+				"nightCare": "Les soins de nuit et des jours fériés (nocna i świąteczna opieka zdrowotna) sont assurés de 18 h à 8 h en semaine et 24 h sur 24 les jours fériés, sans condition de secteur de résidence."
+			},
+			"emergency": {
+				"tpk": "Plateforme de téléconsultation de premier recours : du lundi au vendredi de 18 h à 8 h, le week-end et les jours fériés de 8 h à 8 h"
+			}
+		},
+		"NO": {
+			"hubTitle": "Pharmacies de garde en Norvège",
+			"system": "Il n’existe pas de tableau de garde national : les pharmacies fixent elles-mêmes leurs horaires, et l’autorisation d’une pharmacie peut l’obliger à assurer la garde (vaktapotek). Chaque commune dispose d’un service médical de garde (legevakt) ouvert jour et nuit.",
+			"channels": {
+				"legevakt": {
+					"label": "Service médical de garde (legevakt)",
+					"detail": "Vous met en relation avec le centre de legevakt local, jour et nuit.",
+					"price": "Gratuit"
+				}
+			},
+			"notes": {
+				"legevaktFee": "Le legevakt facture une participation (egenandel), sauf si vous avez une carte d’exonération (frikort). Appelez avant de vous déplacer."
+			}
+		},
+		"IE": {
+			"hubTitle": "Pharmacies de garde en Irlande",
+			"system": "Aucune page officielle ne décrit de tableau de garde des pharmacies. En dehors des heures d’ouverture, les soins urgents passent par les services locaux de médecine générale de garde.",
+			"channels": {
+				"gpOutOfHours": {
+					"label": "Le numéro de votre médecin généraliste, en dehors des heures d’ouverture",
+					"detail": "Le message enregistré indique le service local de médecine générale de garde. Il faut prendre rendez-vous : on ne peut pas s’y présenter sans rendez-vous."
+				}
+			},
+			"notes": {
+				"gpOutOfHoursFees": "Les consultations de médecine générale de garde sont gratuites avec une medical card ou une GP visit card ; les autres patients paient le tarif des patients privés.",
+				"emergencySupply": "En cas d’urgence, un pharmacien peut délivrer sans ordonnance certains médicaments soumis à prescription, sous conditions : notamment, le médicament doit vous avoir déjà été prescrit, la quantité délivrée ne peut dépasser 5 jours de traitement, et la plupart des stupéfiants sont exclus."
+			}
+		},
+		"FI": {
+			"hubTitle": "Pharmacies de garde en Finlande",
+			"system": "Il n’existe ni tableau de garde ni pharmacie désignée pour la garde : chaque pharmacie fixe ses horaires d’ouverture et les déclare à la commune.",
+			"channels": {
+				"apteekkihaku": {
+					"label": "Recherche de pharmacies de l’Association des pharmacies finlandaises (Apteekkihaku)",
+					"detail": "Indique les horaires d’ouverture de chaque pharmacie."
+				}
+			},
+			"notes": {
+				"alandNo116117": "Le 116117 n’est pas disponible aux Åland : appelez la ligne de conseils santé de l’ÅHS."
+			},
+			"emergency": {
+				"paivystysapu": "Päivystysapu : conseils en cas de problème de santé soudain, gratuits, jour et nuit ; consultez les consignes propres à votre secteur",
+				"ahsAdvice": "Ligne de conseils santé de l’ÅHS (Sjukvårdsupplysning), tous les jours de 8 h à 20 h"
+			}
+		},
+		"LT": {
+			"hubTitle": "Pharmacies de garde en Lituanie",
+			"system": "Il n’existe ni tableau de garde ni pharmacie désignée pour la garde : chaque pharmacie doit afficher à son entrée le nom, l’adresse et le numéro de téléphone de la pharmacie ouverte 24 h sur 24 la plus proche.",
+			"channels": {
+				"notice": {
+					"label": "Affiche à l’entrée de chaque pharmacie",
+					"detail": "Elle indique la pharmacie ouverte 24 h sur 24 la plus proche, avec son adresse et son numéro de téléphone."
+				}
+			},
+			"emergency": {
+				"fourServices": "Un seul numéro pour quatre services : police, aide médicale urgente, pompiers et secours, et environnement."
+			}
+		},
+		"SI": {
+			"hubTitle": "Pharmacies de garde en Slovénie",
+			"system": "Il n’existe pas de tableau de garde : douze pharmacies de garde, recensées par la Chambre des pharmaciens et gérées par les établissements publics de pharmacie et un concessionnaire, assurent le service la nuit et le week-end, 24 h sur 24 ou à des heures de garde fixes.",
+			"channels": {
+				"lzs": {
+					"label": "Liste des pharmacies de garde de la Chambre des pharmaciens de Slovénie",
+					"detail": "Avec une carte des pharmacies du pays."
+				},
+				"institution": {
+					"label": "Page des pharmacies de garde de {name}"
+				}
+			},
+			"notes": {
+				"ljubljanaUrgent": "Le service de garde de Lekarna Ljubljana est réservé aux cas urgents : il délivre les ordonnances établies le jour même ou portant la mention « urgent ».",
+				"mariborSurcharge": "À la Lekarna Tabor de Maribor, un supplément de garde s’ajoute à chaque article pendant les heures de garde ; les médicaments, les aliments pour bébé, les aiguilles, les seringues et les préservatifs en sont exemptés.",
+				"koperSurcharge": "À la Lekarna Koper, un supplément pour le service 24 h sur 24 s’ajoute à chaque article, sauf pour les médicaments sur ordonnance, les médicaments vendus uniquement en pharmacie et les pansements."
+			},
+			"designated": {
+				"ljubljana": "Service de garde du lundi au samedi de 20 h à 7 h, 24 h sur 24 le dimanche et les jours fériés",
+				"allDay": "Ouverte 24 h sur 24, tous les jours",
+				"maribor": "Service de garde la nuit de 20 h à 7 h, le samedi de 13 h à 20 h et le dimanche de 7 h à 20 h",
+				"kranj": "Service de garde du lundi au vendredi de 19 h 30 à 7 h, le samedi de 13 h à 19 h 30 et le dimanche de 7 h à 19 h 30",
+				"koper": "Service de garde du lundi au vendredi de 19 h à 7 h 30, le samedi de 13 h à 7 h 30 et le dimanche de 12 h à 8 h, avec une pause de 16 h à 16 h 30"
+			}
+		},
+		"CY": {
+			"hubTitle": "Pharmacies de garde à Chypre",
+			"system": "Les pharmacies sont de garde à tour de rôle, ville par ville et date par date : le Conseil de la pharmacie publie la liste par avis au Journal officiel, pour les municipalités couvertes par le décret sur les heures d’ouverture des pharmacies.",
+			"channels": {
+				"councilLists": {
+					"label": "Listes des pharmacies de garde du Conseil de la pharmacie",
+					"detail": "Publiées par les Services pharmaceutiques du ministère de la Santé, une liste par district : Nicosie, Limassol, Larnaca, Paphos et Famagouste."
+				},
+				"openData": {
+					"label": "Jeu de données ouvertes des pharmacies de garde sur data.gov.cy",
+					"detail": "Un fichier par district, fourni par les Services pharmaceutiques."
+				},
+				"windowNotice": {
+					"label": "Affiche dans la vitrine de chaque pharmacie",
+					"detail": "À la fermeture, chaque pharmacie affiche dans une vitrine éclairée le nom, l’adresse et le numéro de téléphone des pharmacies de garde."
+				}
+			},
+			"notes": {
+				"winterHours": "Du 1er octobre 2026 au 30 avril 2027, la pharmacie de garde est ouverte de 13 h 30 à 15 h et de 18 h 30 à 22 h (le mercredi et le samedi de 13 h 30 à 22 h), et de 8 h à 22 h le dimanche et les jours fériés indiqués dans la liste.",
+				"nightOnCall": "De 22 h à 8 h, le pharmacien de garde doit être joignable par téléphone pour délivrer toute ordonnance jugée urgente ; le numéro est affiché dans une vitrine éclairée avant la fermeture.",
+				"unavailableProduct": "Si un produit prescrit n’est disponible dans aucune pharmacie de garde, il est marqué « Μη διαθέσιμο φαρμακευτικό προϊόν » et n’importe quelle pharmacie peut alors ouvrir pour le délivrer, sauf pour les stupéfiants."
+			},
+			"emergency": {
+				"ambulance": "Pour une ambulance : appel gratuit, reçu par la police."
+			}
+		},
+		"LV": {
+			"hubTitle": "Pharmacies de garde en Lettonie",
+			"system": "Il n’existe pas de tableau de garde : l’ouverture 24 h sur 24 est une condition particulière de la licence d’une pharmacie, enregistrée par l’Agence nationale des médicaments. Une commune sans pharmacie ouverte 24 h sur 24 peut demander à l’agence d’organiser un concours entre ses pharmacies.",
+			"channels": {
+				"zvaMap": {
+					"label": "Carte des pharmacies de l’Agence nationale des médicaments",
+					"detail": "Le filtre « Diennakts aptieka 24h » affiche les pharmacies autorisées à ouvrir 24 h sur 24, signalées par une icône rouge."
+				}
+			},
+			"notes": {
+				"nightWindow": "Une pharmacie ouverte 24 h sur 24 doit disposer, à son entrée, d’un guichet spécial pour servir et encaisser la nuit."
+			},
+			"emergency": {
+				"noNetwork": "En cas de danger pour la vie ou la santé, appelez le 113 ou le 112 ; utilisez le 112 lorsque votre opérateur n’a pas de réseau.",
+				"familyDoctors": "Ligne de conseil des médecins de famille : en semaine de 17 h à 8 h, 24 h sur 24 le week-end et les jours fériés. Elle ne communique ni les coordonnées ni les adresses des établissements de santé."
+			},
+			"designated": {
+				"licensed24h": "Autorisée à ouvrir 24 h sur 24"
+			}
+		},
+		"SE": {
+			"hubTitle": "Pharmacies de garde en Suède",
+			"system": "Il n’existe ni tableau de garde ni pharmacie désignée pour la garde : le propriétaire de chaque pharmacie décide de son implantation et de ses horaires, et aucun service officiel ne recense les pharmacies ouvertes la nuit.",
+			"channels": {
+				"healthAdvice": {
+					"label": "Conseils santé par téléphone (1177)",
+					"detail": "Répond 24 h sur 24."
+				},
+				"hospitalReferral": {
+					"label": "Pharmacies ouvertes tard indiquées par {name}",
+					"detail": "Une orientation donnée par un hôpital de la Region Stockholm, qui inclut une pharmacie ouverte 24 h sur 24 : il ne s’agit pas d’une désignation officielle de garde."
+				}
+			}
+		},
+		"MT": {
+			"hubTitle": "Pharmacies de garde à Malte",
+			"system": "L’Autorité des médicaments publie un tableau des pharmacies ouvertes le dimanche, les jours fériés et le samedi : Malte et Gozo sont divisées en secteurs numérotés dont les pharmacies se relaient, et les tableaux du samedi sont établis par localité.",
+			"channels": {
+				"roster": {
+					"label": "Tableau de garde des pharmacies de l’Autorité des médicaments",
+					"detail": "Tableaux du dimanche, des jours fériés et du samedi à télécharger."
+				},
+				"notice": {
+					"label": "L’affiche apposée sur chaque pharmacie fermée",
+					"detail": "Visible depuis la rue, elle indique le nom et l’adresse des pharmacies ouvertes du district."
+				}
+			},
+			"notes": {
+				"healthCentres": "Les centres de santé de Mosta, Floriana et Paola sont ouverts jour et nuit ; ce ne sont pas des pharmacies."
+			},
+			"emergency": {
+				"notSure": "Si vous n’êtes pas sûr qu’il s’agisse d’une urgence",
+				"telemedicine": "Télémédecine des soins de santé primaires (Primary HealthCare) : l’avis d’un médecin généraliste par téléphone, jour et nuit ; ce n’est pas un service d’urgence"
+			}
+		},
+		"HR": {
+			"hubTitle": "Pharmacies de garde en Croatie",
+			"system": "Il n’existe pas de tableau de garde national : chaque établissement pharmaceutique local désigne ses propres pharmacies de garde ou ouvertes 24 h sur 24, et un règlement ministériel fixe les horaires habituels des pharmacies.",
+			"channels": {
+				"zagrebCity": {
+					"label": "Pharmacies de garde de la Ville de Zagreb",
+					"detail": "Cinq pharmacies de Gradska ljekarna Zagreb assurent la garde de nuit, de 20 h à 7 h."
+				},
+				"gljz": {
+					"label": "Pharmacies de garde de Gradska ljekarna Zagreb",
+					"detail": "Garde de jour le samedi de 15 h à 20 h et le dimanche et les jours fériés de 7 h à 20 h ; garde de nuit de 20 h à 7 h."
+				},
+				"split": {
+					"label": "Pharmacie ouverte 24 h sur 24 de {name}",
+					"detail": "Ljekarna Lučac, Pupačićeva 4, ouverte 24 h sur 24 tous les jours."
+				},
+				"zadar": {
+					"label": "Pharmacie de garde de {name}",
+					"detail": "Ljekarna Jadran, Put Murvice 2, de garde 24 h sur 24."
+				}
+			}
+		},
+		"NL": {
+			"hubTitle": "Pharmacies de garde aux Pays-Bas",
+			"system": "Les pharmacies ne se relaient pas : en dehors des heures d’ouverture, chaque pharmacie participe à un service régional assuré 24 h sur 24 par une pharmacie de garde (dienstapotheek).",
+			"channels": {
+				"dienstapotheek": {
+					"label": "Recherche de pharmacie de garde sur apotheek.nl (KNMP)",
+					"detail": "Recense les pharmacies de garde régionales avec leur numéro de téléphone et leurs horaires d’ouverture."
+				}
+			},
+			"notes": {
+				"tariff": "Une pharmacie de garde applique un tarif au prix coûtant, plus élevé que celui d’une pharmacie ordinaire ; les médicaments du panier de base de l’assurance maladie restent remboursés.",
+				"hours": "Les horaires d’ouverture varient d’une pharmacie de garde à l’autre : plusieurs ferment à 23 h, d’autres sont ouvertes toute la nuit.",
+				"huisartsenpost": "En dehors des heures d’ouverture des médecins généralistes, contactez le poste de garde de médecine générale (huisartsenpost) avant de vous rendre aux urgences, sauf en cas de danger de mort (112). Son numéro est régional : il figure sur le site internet ou sur le message téléphonique enregistré de votre médecin généraliste. Le huisartsenpost n’entre pas dans la franchise (eigen risico) ; les urgences, si."
+			}
+		},
+		"BE": {
+			"hubTitle": "Pharmacies de garde en Belgique",
+			"system": "Toutes les pharmacies participent au rôle de garde, établi par les organisations professionnelles locales : la garde commence à 19 h en semaine, à 13 h le samedi et à 9 h le dimanche et les jours fériés, et se termine chaque fois à 9 h le lendemain.",
+			"channels": {
+				"pharmacieBe": {
+					"label": "Recherche de pharmacie de garde sur pharmacie.be / apotheek.be",
+					"detail": "Un service des pharmaciens indépendants, accessible 24 h sur 24."
+				},
+				"postedRota": {
+					"label": "Liste de garde affichée à chaque pharmacie",
+					"detail": "Lisible depuis l’extérieur."
+				},
+				"phone0903": {
+					"label": "Ligne téléphonique des pharmacies de garde",
+					"detail": "24 h sur 24.",
+					"price": "1,50 € la minute"
+				},
+				"nightLine": {
+					"label": "Ligne de nuit de la zone de {name}",
+					"detail": "Pour savoir quelle pharmacie est de garde après 22 h."
+				}
+			},
+			"notes": {
+				"dutyHours": "La garde de jour va de 9 h à 22 h, la garde de nuit de 22 h à 9 h.",
+				"hatch": "La nuit, de nombreux pharmaciens servent par un guichet de garde spécial.",
+				"callAfter22": "Dans certaines zones, après 22 h, il faut appeler un numéro pour savoir quelle pharmacie est de garde.",
+				"surcharge": "Avec une ordonnance, le pharmacien ne peut pas vous facturer de supplément de garde. Sans ordonnance, un supplément peut être facturé pendant les heures de garde : fixé par la pharmacie, il doit être raisonnable et clairement affiché.",
+				"dutyFee": "Pour une ordonnance comportant au moins un médicament remboursable, c’est l’assurance maladie (INAMI-RIZIV), et non le patient, qui verse à la pharmacie un honoraire de garde de 6,72 € par passage."
+			},
+			"emergency": {
+				"doctorOnCall": "Médecin de garde pour les soins non urgents et non programmés, au tarif d’un appel local : disponible dans la plus grande partie de la Belgique, pas encore partout.",
+				"foreignSim": "La ligne du médecin de garde depuis une carte SIM étrangère."
+			}
+		},
+		"DK": {
+			"hubTitle": "Pharmacies de garde au Danemark",
+			"system": "L’Agence danoise des médicaments désigne les pharmacies de garde (vagtapoteker) sur recommandation des régions, chacune inscrite sur une liste d’horaires d’ouverture. Entre minuit et 6 h, seule Steno Apotek, à Copenhague, est ouverte.",
+			"channels": {
+				"agencyList": {
+					"label": "Liste des pharmacies de garde de l’Agence danoise des médicaments",
+					"detail": "Par région, en vigueur depuis le 1er janvier 2023."
+				},
+				"apoteket": {
+					"label": "Pharmacies de garde sur apoteket.dk (Association des pharmacies danoises)",
+					"detail": "Son outil de recherche de pharmacies indique les horaires d’ouverture et les gardes."
+				},
+				"pharmacyAdvice": {
+					"label": "Ligne de conseil des pharmacies",
+					"detail": "24 h sur 24, par téléphone ou par chat."
+				},
+				"notice": {
+					"label": "Affiche à l’entrée de chaque pharmacie",
+					"detail": "Elle indique où se trouve la pharmacie de garde la plus proche."
+				},
+				"regionList": {
+					"label": "Pharmacies de garde, {name}"
+				}
+			},
+			"notes": {
+				"night": "Entre minuit et 6 h, toutes les pharmacies sauf Steno Apotek sont fermées : ce sont alors les médecins de garde et les services d’urgences des régions qui délivrent les médicaments nécessaires.",
+				"delivery": "Une pharmacie de garde doit livrer gratuitement les médicaments lorsqu’un médecin de garde régional en demande la livraison.",
+				"nightFee": "Des frais de garde (vagtgebyr) s’appliquent aux ordonnances qui n’ont pas été établies le jour même : en semaine de 20 h à 8 h 30, le samedi de 17 h à 8 h 30, et le dimanche et les jours fériés."
+			},
+			"emergency": {
+				"nordjylland": "Médecin de garde (lægevagt) de la Region Nordjylland, de 16 h à 8 h.",
+				"midtjylland": "Médecin de garde (lægevagt) de la Region Midtjylland : en semaine de 16 h à 8 h, 24 h sur 24 le week-end et les jours fériés.",
+				"hovedstaden": "Ligne d’urgence (akuttelefon) de la Région de la capitale (Region Hovedstaden).",
+				"sjaelland": "Médecin de garde (lægevagt) de la Région Zélande (Region Sjælland) : appelez avant de vous déplacer."
+			},
+			"designated": {
+				"national24h": "Ouverte 24 h sur 24 : la pharmacie nationale ouverte jour et nuit",
+				"listA": "Liste A : de 6 h à 24 h tous les jours",
+				"listAX": "Liste AX : une exception à la liste A",
+				"listB": "Liste B : en semaine de 8 h à 21 h ; le samedi de 8 h à 9 h et de 18 h à 21 h ; le dimanche et les jours de fermeture de 10 h à 15 h",
+				"listC": "Liste C : en semaine de 8 h à 19 h ; le samedi de 8 h à 9 h et de 16 h à 18 h ; le dimanche de 10 h à 13 h",
+				"listCX": "Liste CX : le dimanche et les jours fériés de 10 h à 13 h"
+			}
+		},
+		"SK": {
+			"hubTitle": "Pharmacies de garde en Slovaquie",
+			"system": "Les pharmacies assurent le service de garde à tour de rôle : chaque région autonome l’organise avec la Chambre slovaque des pharmaciens et publie le planning au moins un mois à l’avance, avec chaque date, chaque horaire et chaque pharmacie.",
+			"channels": {
+				"eVuc": {
+					"label": "Plannings de garde des pharmacies sur e-VÚC",
+					"detail": "Le portail commun des régions : plannings mensuels par district."
+				}
+			},
+			"notes": {
+				"hoursVary": "Les horaires de garde varient selon le district et figurent dans chaque planning ; beaucoup de gardes n’ont lieu que le soir.",
+				"outpatientService": "Pour un problème soudain qui ne met pas la vie en danger, le service ambulatoire de garde (ambulantná pohotovostná služba) est ouvert de 16 h à 22 h les jours ouvrables et de 7 h à 22 h les jours chômés ; ses plannings figurent aussi sur e-VÚC.",
+				"fees": "La liste des frais à la charge des patients fixée par la loi prévoit 2 € pour une consultation au service ambulatoire de garde, et aucune somme pour le service de garde des pharmacies."
+			}
+		},
+		"IS": {
+			"hubTitle": "Pharmacies de garde en Islande",
+			"system": "Il n’existe ni tableau de garde ni pharmacie désignée pour la garde : les pharmacies ouvrent généralement de 10 h à 18 h en semaine, et un propriétaire peut pratiquer des horaires plus larges.",
+			"channels": {
+				"line1700": {
+					"label": "Ligne santé 1700",
+					"detail": "Conseils d’infirmiers pour les problèmes urgents, 24 h sur 24, dans tout le pays."
+				},
+				"heilsuveraChat": {
+					"label": "Chat en ligne Heilsuvera"
+				}
+			},
+			"notes": {
+				"doctorStock": "Lorsqu’aucune pharmacie n’est ouverte dans le secteur, une pharmacie peut confier des médicaments à un médecin, qui les délivre en dehors des horaires d’ouverture.",
+				"laeknavaktin": "Dans la région de la capitale, Læknavaktin, le service de médecine générale de garde, est ouvert en semaine de 17 h à 22 h et le week-end et les jours fériés de 9 h à 22 h ; les visites à domicile se demandent au 1700 et se terminent avant 23 h 30."
+			}
+		}
 	}
 }

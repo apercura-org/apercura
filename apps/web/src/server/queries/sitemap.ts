@@ -45,7 +45,7 @@ const tagsOf = (kind: SitemapKind) =>
 		: kind === "etablissements"
 			? [cacheTags.coarse.site, cacheTags.coarse.practitioner]
 			: kind === "gardes"
-				? [cacheTags.coarse.duty, cacheTags.coarse.place]
+				? [cacheTags.coarse.duty, cacheTags.coarse.place, cacheTags.coarse.listing]
 				: [cacheTags.coarse.listing, cacheTags.coarse.place];
 
 /** Non-empty chunks of every kind, with the latest change in each. */

@@ -200,18 +200,26 @@ describe.skipIf(!url)("pharmacies on duty (database)", () => {
 			{ path: "/pharmacie-de-garde/eparchia-lefkosias/strovolos", lastmod: "2026-12-14" },
 		]);
 		expect(await selectSitemapEntries(sql, "cy", "gardes", 1, NOW)).toEqual([]);
-		// A market without a rota has none.
-		expect(await selectSitemapEntries(sql, "fr", "gardes", 0, NOW)).toEqual([]);
+		// A market without a rota lists its hub, at the registry's check at least.
+		const french = await selectSitemapEntries(sql, "fr", "gardes", 0, NOW);
+		expect(french[0]?.path).toBe("/pharmacie-de-garde");
+		expect((french[0]?.lastmod ?? "") >= "2026-12-13").toBe(true);
 		const chunks = await selectSitemapChunks(sql, NOW);
-		expect(chunks.filter((chunk) => chunk.kind === "gardes")).toEqual([
-			{ market: "cy", kind: "gardes", chunk: 0, lastmod: "2026-12-14", urls: 4 },
-		]);
+		expect(chunks.find((chunk) => chunk.kind === "gardes" && chunk.market === "cy")).toEqual({
+			market: "cy",
+			kind: "gardes",
+			chunk: 0,
+			lastmod: "2026-12-14",
+			urls: 4,
+		});
+		// Every market has its hub, in each of its languages.
+		expect(chunks.filter((chunk) => chunk.kind === "gardes").length).toBeGreaterThanOrEqual(25);
 	});
 
-	it("lists nothing once every duty is over", async () => {
+	it("lists only the hub once every duty is over", async () => {
 		const later = Date.parse("2027-01-15T12:00:00Z");
-		expect(await selectSitemapEntries(sql, "cy", "gardes", 0, later)).toEqual([]);
-		const chunks = await selectSitemapChunks(sql, later);
-		expect(chunks.some((chunk) => chunk.kind === "gardes")).toBe(false);
+		expect(await selectSitemapEntries(sql, "cy", "gardes", 0, later)).toEqual([
+			{ path: "/pharmacie-de-garde", lastmod: "2026-12-13" },
+		]);
 	});
 });

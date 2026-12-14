@@ -2337,5 +2337,84 @@
 		"published": "Publicēts",
 		"updated": "Atjaunināts",
 		"checked": "Pārbaudīts"
+	},
+	"DutyInfo": {
+		"trail": "Dežūraptiekas",
+		"title": "Dežūraptieka – {place}",
+		"metaTitle": "Dežūraptieka – {place}",
+		"metaTitleShort": "Dežūraptieka, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{place}: {count, plural, zero {# aptieku} one {# aptieka} other {# aptiekas}} un kur uzzināt, kura no tām dežurē naktī, svētdienās un svētku dienās: {channel}.",
+		"metaDescriptionNone": "{place}: kur uzzināt, kura aptieka dežurē naktī, svētdienās un svētku dienās: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "{place}: kura aptieka strādā naktī, svētdienās un svētku dienās, un kur to uzzināt.",
+		"noRota": "Apercura nesaņem aptieku dežūru grafiku vietai {place}: zemāk norādītie oficiālie pakalpojumi pasaka, kura aptieka dežurē. Pirms dodaties uz aptieku, piezvaniet tai.",
+		"hubLead": "Kā aptiekas dežurē pēc kārtas, kur uzzināt, kura aptieka strādā naktī, svētdienās un svētku dienās, un neatliekamās palīdzības numuri.",
+		"hubNotice": "Apercura nesaņem šīs valsts aptieku dežūru grafikus: zemāk norādītie oficiālie pakalpojumi pasaka, kura aptieka dežurē. Pirms dodaties uz aptieku, piezvaniet tai.",
+		"systemHeading": "Kā tiek organizētas dežūras",
+		"channelsHeading": "Kur vērsties",
+		"channelsIntro": "Oficiālie pakalpojumi, kas pasaka, kura aptieka dežurē.",
+		"channelsMarketIntro": "Neviena oficiāla lapa nenorāda pakalpojumu tikai vietai {place}: šie ir visas valsts pakalpojumi.",
+		"localHeading": "Vietējie pakalpojumi",
+		"localIntro": "Reģiona, novada vai pilsētas pakalpojumi, kā tie norādīti to oficiālajās lapās.",
+		"designatedHeading": "Dežūrām noteiktās aptiekas",
+		"designatedIntro": "Aptiekas, kuras veselības iestādes nosaka strādāt ārpus parastā darba laika.",
+		"pharmaciesHeading": "Aptiekas – {place}",
+		"pharmaciesIntro": "{place}: katalogā iekļautās aptiekas. Ārpus to darba laika strādā tikai dežūraptieka: jautājiet augstāk norādītajiem pakalpojumiem, kura tā ir.",
+		"pharmaciesNone": "Katalogā nav nevienas aptiekas vietā {place}: augstāk norādītie pakalpojumi pasaka, kura tuvumā esošā aptieka dežurē.",
+		"listingLink": "Visas aptiekas – {place}",
+		"nightHeading": "Naktī, svētdienās un svētku dienās",
+		"callFirst": "Pirms dodaties uz aptieku, piezvaniet tai: dežūru grafiks var mainīties pēdējā brīdī.",
+		"emergencyHeading": "Neatliekamās palīdzības numuri",
+		"emergencyIntro": "Ārkārtas situācijā nemeklējiet aptieku: zvaniet.",
+		"emergency": {
+			"emergency": "Eiropas vienotais ārkārtas palīdzības numurs",
+			"medical": "Neatliekamā medicīniskā palīdzība",
+			"police": "Policija",
+			"fire": "Ugunsdzēsības un glābšanas dienests",
+			"deaf": "Ārkārtas palīdzība nedzirdīgiem un vājdzirdīgiem cilvēkiem",
+			"outOfHours": "Medicīniskā palīdzība ārpus darba laika",
+			"advice": "Veselības konsultāciju tālrunis",
+			"poison": "Informācija par saindēšanos"
+		},
+		"price": "Cena:",
+		"call": "Zvanīt: {number}",
+		"text": "Sūtīt SMS: {number}",
+		"open": "Atvērt {site}",
+		"source": "Avots: <link>{publisher}</link>, pārbaudīts {date}",
+		"areasHeading": "Pa reģioniem",
+		"areasIntro": "Katra reģiona aptiekas un kur tur vērsties.",
+		"townsHeading": "Pa pilsētām",
+		"townsIntro": "Katras pilsētas aptiekas un kur tur vērsties.",
+		"nearbyHeading": "Tuvējās pilsētas",
+		"nearbyIntro": "Apkārtējās pilsētas, kuru aptiekas ir katalogā.",
+		"otherAreasHeading": "Citi reģioni",
+		"otherAreasIntro": "Apercura nesaņem šo reģionu dežūru grafikus: to lapās norādīts, kur vērsties.",
+		"count": "{count, plural, zero {# aptieku} one {# aptieka} other {# aptiekas}}",
+		"linksLabel": "Saistītās lapas",
+		"link": "Dežūraptiekas: kur vērsties naktī un svētdienās",
+		"linkIn": "Dežūraptieka – {place}: kur vērsties naktī un svētdienās"
+	},
+	"DutyMarkets": {
+		"LV": {
+			"hubTitle": "Dežūraptiekas Latvijā",
+			"system": "Dežūru grafika nav: darbs visu diennakti ir aptiekas speciālās atļaujas (licences) īpašs nosacījums, ko ieraksta Zāļu valsts aģentūra. Pašvaldība, kurā nav diennakts aptiekas, var lūgt aģentūru rīkot konkursu starp tās aptiekām.",
+			"channels": {
+				"zvaMap": {
+					"label": "Zāļu valsts aģentūras aptieku karte",
+					"detail": "Filtrs „Diennakts aptieka 24h” parāda aptiekas, kurām atļauts strādāt visu diennakti; tās apzīmētas ar sarkanu ikonu."
+				}
+			},
+			"notes": {
+				"nightWindow": "Aptiekai, kas strādā visu diennakti, pie ieejas jābūt īpašam lodziņam apkalpošanai un norēķiniem naktī."
+			},
+			"emergency": {
+				"noNetwork": "Ja apdraudēta dzīvība vai veselība, zvaniet 113 vai 112; ja jūsu operatoram nav tīkla, izmantojiet 112.",
+				"familyDoctors": "Ģimenes ārstu konsultatīvais tālrunis: darbdienās 17.00–8.00, brīvdienās un svētku dienās visu diennakti. Tas nesniedz ārstniecības iestāžu kontaktinformāciju vai adreses."
+			},
+			"designated": {
+				"licensed24h": "Atļauts strādāt visu diennakti"
+			}
+		}
 	}
 }

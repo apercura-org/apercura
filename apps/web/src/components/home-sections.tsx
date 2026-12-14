@@ -125,7 +125,7 @@ export async function HomeDirectory({ locale }: { locale: Locale }) {
 						{tDirectory("title")}
 					</TextLink>
 				</p>
-				{/* A market with a pharmacy rota: who is on duty now (nothing elsewhere). */}
+				{/* Every market: its pharmacies on duty, or who to ask at night and on Sundays. */}
 				<DutyLink locale={locale} />
 			</div>
 		</section>

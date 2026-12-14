@@ -15353,5 +15353,719 @@
 		"hoursNote": {
 			"cy-diimereyonta": "El cuadrante designa las farmacias de guardia, no sus horarios: son los de la ley (el decreto sobre el horario de las farmacias, Κ.Δ.Π. 210/2022, modificado), de 13:30 a 22:00 de lunes a sábado y de 8:00 a 22:00 el domingo, hasta las 23:00 de mayo a septiembre. Desde el cierre hasta las 8:00, el farmacéutico de guardia atiende por teléfono las recetas urgentes: ese servicio nocturno no se muestra aquí. En un festivo entre semana, la farmacia de guardia puede abrir antes de lo indicado."
 		}
+	},
+	"DutyInfo": {
+		"trail": "Farmacias de guardia",
+		"title": "Farmacia de guardia en {place}",
+		"metaTitle": "Farmacia de guardia en {place}",
+		"metaTitleShort": "Farmacia de guardia, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# farmacia} many {# de farmacias} other {# farmacias}} en {place}, y a quién preguntar cuál está de guardia de noche, los domingos y festivos: {channel}.",
+		"metaDescriptionNone": "A quién preguntar qué farmacia está de guardia en {place} de noche, los domingos y festivos: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Qué farmacia atiende en {place} de noche, los domingos y festivos, y a quién preguntar.",
+		"noRota": "Apercura no recibe el cuadrante de guardias de {place}: los servicios oficiales que figuran a continuación le indican qué farmacia está de guardia. Llame a la farmacia antes de ir.",
+		"hubLead": "Cómo se turnan las farmacias para hacer guardia, a quién preguntar cuál atiende de noche, los domingos y festivos, y los números de emergencia.",
+		"hubNotice": "Apercura no recibe los cuadrantes de guardias de este país: los servicios oficiales que figuran a continuación le indican qué farmacia está de guardia. Llame a la farmacia antes de ir.",
+		"systemHeading": "Cómo funcionan las guardias",
+		"channelsHeading": "A quién preguntar",
+		"channelsIntro": "Los servicios oficiales que le indican qué farmacia está de guardia.",
+		"channelsMarketIntro": "Ninguna página oficial indica un servicio solo para {place}: estos son los servicios de todo el país.",
+		"localHeading": "Servicios locales",
+		"localIntro": "Los servicios de una región, una provincia o un municipio, tal como los indican sus páginas oficiales.",
+		"designatedHeading": "Farmacias designadas para las guardias",
+		"designatedIntro": "Las farmacias que las autoridades sanitarias designan para atender fuera del horario habitual.",
+		"pharmaciesHeading": "Farmacias en {place}",
+		"pharmaciesIntro": "Las farmacias de {place} que figuran en el directorio. Fuera de su horario, solo atiende la que está de guardia: pregunte a los servicios anteriores cuál es.",
+		"pharmaciesNone": "El directorio no incluye ninguna farmacia en {place}: los servicios anteriores le indican qué farmacia cercana está de guardia.",
+		"listingLink": "Todas las farmacias de {place}",
+		"nightHeading": "De noche, los domingos y festivos",
+		"callFirst": "Llame a la farmacia antes de ir: un cuadrante puede cambiar con poca antelación.",
+		"emergencyHeading": "Números de emergencia",
+		"emergencyIntro": "En caso de emergencia, no busque una farmacia: llame.",
+		"emergency": {
+			"emergency": "Número europeo de emergencias",
+			"medical": "Urgencias médicas",
+			"police": "Policía",
+			"fire": "Bomberos",
+			"deaf": "Emergencias para personas sordas o con discapacidad auditiva",
+			"outOfHours": "Atención médica fuera del horario habitual",
+			"advice": "Línea de consejo sanitario",
+			"poison": "Información toxicológica"
+		},
+		"price": "Precio:",
+		"call": "Llamar al {number}",
+		"text": "Enviar un SMS al {number}",
+		"open": "Abrir {site}",
+		"source": "Fuente: <link>{publisher}</link>, consultada el {date}",
+		"areasHeading": "Por zona",
+		"areasIntro": "Las farmacias de cada zona, y a quién preguntar allí.",
+		"townsHeading": "Por municipio",
+		"townsIntro": "Las farmacias de cada municipio, y a quién preguntar allí.",
+		"nearbyHeading": "Municipios cercanos",
+		"nearbyIntro": "Los municipios de los alrededores con farmacias en el directorio.",
+		"otherAreasHeading": "Otras zonas",
+		"otherAreasIntro": "Apercura no recibe el cuadrante de guardias de estas zonas: sus páginas indican a quién preguntar.",
+		"count": "{count, plural, one {# farmacia} many {# de farmacias} other {# farmacias}}",
+		"linksLabel": "Páginas relacionadas",
+		"link": "Farmacias de guardia: a quién preguntar de noche y los domingos",
+		"linkIn": "Farmacia de guardia en {place}: a quién preguntar de noche y los domingos"
+	},
+	"DutyMarkets": {
+		"FR": {
+			"hubTitle": "Farmacias de guardia en Francia",
+			"system": "Todas las farmacias participan en el servicio de guardia, por turnos en cada departamento: algunas farmacias permanecen abiertas, o se las puede llamar, por la tarde a partir de las 20:00, de noche, los domingos y los festivos.",
+			"channels": {
+				"mairie": {
+					"label": "Su ayuntamiento (mairie)",
+					"detail": "El ayuntamiento facilita la lista de los médicos y las farmacias de guardia, a menudo en su sitio web."
+				},
+				"resogardes": {
+					"label": "3237 (RésoGardes)",
+					"detail": "El servicio propio de los sindicatos de farmacéuticos, por teléfono y en 3237.fr: un servicio privado, no público.",
+					"price": "0,35 € el minuto (tarificación especial)",
+					"coverage": "No cubre todos los departamentos: compruebe el suyo en 3237.fr."
+				},
+				"monPharmacien": {
+					"label": "MonPharmacien",
+					"detail": "El sitio web y la aplicación de la agencia regional de salud y de los farmacéuticos de Île-de-France, gratuitos."
+				},
+				"servigardes": {
+					"label": "Servigardes",
+					"price": "0,15 € el minuto"
+				},
+				"arsRota": {
+					"label": "Los cuadrantes mensuales de la agencia regional de salud",
+					"detail": "El 3237 no cubre este departamento: la agencia publica los cuadrantes."
+				},
+				"arsGuadeloupe": {
+					"label": "La lista de farmacias de guardia de la agencia regional de salud"
+				},
+				"arsGuadeloupePhone": {
+					"label": "La agencia regional de salud de Guadalupe"
+				}
+			},
+			"notes": {
+				"fees": "Fuera del horario habitual, la farmacia añade un recargo a cada receta que dispensa: 10 € por la tarde-noche (de 20:00 a 00:00) y a primera hora de la mañana (de 06:00 a 08:00), 20 € por la noche (de 00:00 a 06:00), 6 € los domingos y festivos (de 08:00 a 20:00) y 2 € durante el día fuera del horario de apertura habitual. El seguro de enfermedad reembolsa el 65 %.",
+				"parisNight": "En París, puede ir directamente a una farmacia de noche.",
+				"idfPolice": "De noche, fuera de París, la comisaría de policía (commissariat) suele indicar la farmacia de guardia. Lleve un documento de identidad, la receta del día, su Carte Vitale y, si puede, el certificado de su mutuelle.",
+				"notCovered3237": "El 3237 no cubre este departamento.",
+				"charenteNight": "De noche, pregunte en la comisaría de policía (commissariat) en Angoulême y Cognac, y en la gendarmería (17) en los demás lugares.",
+				"deuxSevresNight": "De noche, pregunte primero en la comisaría de policía (commissariat) en Niort y Thouars.",
+				"charenteMaritimeNight": "De noche, pregunte primero en la comisaría de policía (commissariat) en La Rochelle, Rochefort, Saintes y Royan.",
+				"vienneNight": "De noche, pregunte primero en la comisaría de policía (commissariat) en Poitiers y Châtellerault."
+			},
+			"emergency": {
+				"deaf": "Para personas sordas, sordociegas, con discapacidad auditiva o con afasia: por aplicación, sitio web o SMS."
+			}
+		},
+		"AT": {
+			"hubTitle": "Farmacias de guardia en Austria",
+			"system": "Las farmacias se turnan para hacer las guardias nocturnas y de fin de semana (Notfallbereitschaft), según lo dispone cada autoridad de distrito: cada noche hay unas 220 farmacias de guardia en toda Austria.",
+			"channels": {
+				"health1450": {
+					"label": "Línea de salud 1450",
+					"detail": "De día y de noche, en toda Austria: le indica la farmacia de guardia más cercana.",
+					"price": "Gratuito: solo paga la tarifa de su operador telefónico"
+				},
+				"apothekensuche": {
+					"label": "Buscador de farmacias de la Cámara Austriaca de Farmacéuticos"
+				},
+				"apoApp": {
+					"label": "ApoApp de la Cámara Austriaca de Farmacéuticos",
+					"detail": "Muestra qué farmacia está hoy de guardia nocturna (iOS y Android)."
+				}
+			}
+		},
+		"GB": {
+			"hubTitle": "Farmacias de guardia en el Reino Unido",
+			"system": "No hay un cuadrante nacional de guardias: cada nación organiza la cobertura por la tarde, los domingos y los festivos. En Inglaterra y Escocia, el NHS indica por zona las farmacias abiertas en los festivos; en Gales, las farmacias suelen turnarse los domingos, los festivos y por la tarde, y en Irlanda del Norte, fuera de las ciudades y de las localidades más grandes, los fines de semana y los festivos.",
+			"channels": {
+				"findPharmacy": {
+					"label": "Buscador de farmacias del NHS (Find a pharmacy)",
+					"detail": "Búsqueda por localidad, ciudad o código postal en Inglaterra."
+				},
+				"nhs111": {
+					"label": "NHS 111",
+					"detail": "En línea, en la NHS App o por teléfono. Puede indicarle que consulte a un farmacéutico, y el servicio 111 en línea puede enviar a una farmacia local una solicitud de suministro urgente de un medicamento habitual."
+				},
+				"healthBoard": {
+					"label": "Horarios de las farmacias en festivos, publicados por {name}"
+				},
+				"wales111": {
+					"label": "NHS 111 Wales: servicios cerca de usted",
+					"detail": "Incluye un filtro para los servicios fuera del horario habitual."
+				},
+				"nhs24": {
+					"label": "NHS 24",
+					"detail": "Los farmacéuticos responden a preguntas sobre medicamentos."
+				},
+				"nhsInform": {
+					"label": "Línea de atención de NHS inform"
+				},
+				"bsoRotas": {
+					"label": "Cuadrantes de farmacias de domingos y festivos de la Business Services Organisation",
+					"detail": "Por zona."
+				}
+			},
+			"notes": {
+				"englandEmergencySupply": "Las farmacias pueden dispensar ciertos medicamentos de urgencia sin receta; puede haber un cargo.",
+				"walesEmergencySupply": "Algunas farmacias ofrecen un suministro urgente de medicamentos gratuito (Emergency Medicines Supply) fuera del horario de los médicos de cabecera. Solo está disponible en verdaderas urgencias: llame antes.",
+				"scotlandOutOfHours": "El servicio de médicos de cabecera fuera de horario (GP Out of Hours) funciona con cita a través del 111, y no se facilitan los medicamentos habituales.",
+				"niOutOfHours": "El servicio de médicos de cabecera fuera de horario no atiende la renovación de recetas."
+			},
+			"emergency": {
+				"eu112": "El equivalente paneuropeo del 999, utilizable en el Reino Unido",
+				"belfastNorthWest": "Belfast Norte y Oeste",
+				"belfastSouthEast": "Belfast Sur y Este",
+				"ardsNorthDown": "Ards y North Down",
+				"lisburnDownpatrick": "Lisburn y Downpatrick",
+				"dalriada": "Dalriada Urgent Care (Antrim, Ballymena, Coleraine, Larne, Newtownabbey y alrededores)",
+				"southern": "Zona del Southern Trust",
+				"western": "Western Urgent Care (Enniskillen, Omagh, Strabane, Derry/Londonderry, Limavady)"
+			}
+		},
+		"CZ": {
+			"hubTitle": "Farmacias de guardia en Chequia",
+			"system": "Desde el 1 de enero de 2026, las aseguradoras de salud organizan el servicio de urgencias farmacéuticas, y cada aseguradora publica su propia lista de farmacias de urgencia.",
+			"channels": {
+				"vzpList": {
+					"label": "Farmacias de urgencia de la Aseguradora General de Salud (VZP)",
+					"detail": "Por región. La lista está destinada a los asegurados de la VZP; cada aseguradora de salud publica la suya."
+				},
+				"insurersLists": {
+					"label": "Las listas de las siete aseguradoras de salud, publicadas por {name}"
+				}
+			},
+			"notes": {
+				"minimumHours": "Una farmacia de urgencia debe abrir al menos 3 horas seguidas entre las 17:00 y las 23:00 los días laborables, y entre las 15:00 y las 20:00 los sábados, domingos y festivos: no está necesariamente abierta toda la noche."
+			},
+			"emergency": {
+				"czech112": "Lo atiende el Cuerpo de Bomberos y Rescate, que transfiere las llamadas médicas al 155 con cierto retraso; funciona sin tarjeta SIM y sus operadores hablan varios idiomas"
+			}
+		},
+		"ES": {
+			"hubTitle": "Farmacias de guardia en España",
+			"system": "Las farmacias se turnan para hacer guardias según la normativa de cada comunidad autónoma: los colegios oficiales de farmacéuticos publican los cuadrantes, provincia por provincia.",
+			"channels": {
+				"cgcof": {
+					"label": "Farmacias de guardia por provincia, Consejo General de Colegios Farmacéuticos",
+					"detail": "Enlaces al cuadrante de cada provincia."
+				},
+				"college": {
+					"label": "Farmacias de guardia del {name}"
+				},
+				"catsalut": {
+					"label": "Farmacias de guardia en Cataluña, Servicio Catalán de la Salud (CatSalut)"
+				},
+				"euskadi": {
+					"label": "Farmacias de guardia en Euskadi, Gobierno Vasco"
+				},
+				"cacof": {
+					"label": "Buscadores de farmacias de guardia de los colegios de farmacéuticos de Andalucía"
+				},
+				"cofcam": {
+					"label": "Farmacias de guardia en Castilla-La Mancha, Consejo de Colegios Oficiales de Farmacéuticos"
+				},
+				"miSaludDigital": {
+					"label": "Aplicación Mi Salud Digital de Castilla-La Mancha"
+				}
+			}
+		},
+		"IT": {
+			"hubTitle": "Farmacias de guardia en Italia",
+			"system": "Las farmacias hacen guardias por turnos (turni) según la ley de cada región; los fija la autoridad sanitaria local, la provincia o el municipio: no hay un cuadrante nacional, por lo que los canales son locales.",
+			"channels": {
+				"local": {
+					"label": "Farmacias de guardia, {name}"
+				},
+				"farmaciaAperta": {
+					"label": "Farmacia Aperta, aplicación y sitio web de Federfarma Lombardia",
+					"detail": "Una farmacia abierta o de guardia en cualquier punto de Lombardía."
+				},
+				"atsBrescia": {
+					"label": "Teléfono gratuito de la ATS Brescia para las farmacias de guardia"
+				},
+				"apoFarmBz": {
+					"label": "ApoFarmBZ, aplicación gratuita de los farmacéuticos del Tirol del Sur"
+				}
+			}
+		},
+		"DE": {
+			"hubTitle": "Farmacias de guardia en Alemania",
+			"system": "Las farmacias se turnan para hacer el servicio de urgencias (Notdienst) por zonas, según lo fija la cámara de farmacéuticos de cada Land: una farmacia de guardia atiende de día y de noche, normalmente durante 24 horas.",
+			"channels": {
+				"mobile": {
+					"label": "Buscador de farmacias por teléfono, desde un móvil",
+					"detail": "Sin prefijo, desde cualquier red móvil.",
+					"price": "Como máximo 69 céntimos el minuto"
+				},
+				"landline": {
+					"label": "Buscador de farmacias por teléfono, desde un fijo",
+					"price": "Gratuito"
+				},
+				"sms": {
+					"label": "Buscador de farmacias por SMS",
+					"detail": "Envíe «apo» a este número.",
+					"price": "69 céntimos por SMS"
+				},
+				"aponet": {
+					"label": "Buscador de farmacias de guardia en aponet.de",
+					"detail": "A partir de los datos oficiales de la Cámara Federal de Farmacéuticos."
+				},
+				"chamber": {
+					"label": "Buscador de farmacias de guardia de la {name}"
+				}
+			},
+			"notes": {
+				"fee": "Una farmacia de guardia puede cobrar un recargo de 2,50 € (IVA incluido) de 20:00 a 06:00, los domingos y festivos, y el 24 de diciembre (si es día laborable) hasta las 06:00 y a partir de las 14:00."
+			}
+		},
+		"CH": {
+			"hubTitle": "Farmacias de guardia en Suiza",
+			"system": "No hay un cuadrante nacional: cada cantón organiza su servicio de farmacias de urgencia, sobre todo a través de su asociación de farmacéuticos, por zonas que se turnan. Muchas farmacias de guardia abren cuando se las llama en lugar de permanecer abiertas toda la noche; Ginebra designa una farmacia abierta de día y de noche, y algunos cantones no tienen farmacia de urgencia, o no la tienen de noche.",
+			"channels": {
+				"association": {
+					"label": "Servicio de farmacias de urgencia: {name}"
+				},
+				"aerztefon": {
+					"label": "AERZTEFON, la línea de urgencias médicas del cantón",
+					"detail": "De día y de noche, para todo el cantón: le pone en contacto con los servicios de farmacia.",
+					"price": "Gratuito"
+				},
+				"apoFon": {
+					"label": "Línea de farmacias de urgencia ApoFon",
+					"detail": "Le pone en contacto con la farmacia de urgencia.",
+					"price": "1,50 CHF el minuto"
+				},
+				"bernLine": {
+					"label": "Línea de urgencias farmacéuticas (Apothekennotruf)",
+					"detail": "Para la ciudad de Berna y los municipios de los alrededores.",
+					"price": "0,98 CHF el minuto"
+				},
+				"bielLine": {
+					"label": "Línea de farmacias de la ciudad de Biel/Bienne"
+				},
+				"zugLine": {
+					"label": "Servicio de urgencias farmacéuticas (Apotheken Notfalldienst)"
+				},
+				"fribourgLine": {
+					"label": "Línea de farmacias de guardia de los farmacéuticos de Friburgo",
+					"detail": "El cantón está dividido en seis zonas.",
+					"price": "Gratuito"
+				},
+				"mnz": {
+					"label": "Centro de llamadas de urgencias médicas (Medizinische Notrufzentrale)",
+					"detail": "El centro de llamadas oficial de Basel-Stadt y Basel-Landschaft, las 24 horas; informa sobre las farmacias de urgencia de Basel-Landschaft."
+				},
+				"grLine": {
+					"label": "Información sobre la farmacia de guardia, del Bündner Apothekerverband"
+				},
+				"aargauLine": {
+					"label": "Línea Apotheken-Notfall de los farmacéuticos de Aargau",
+					"detail": "De día y de noche: indica la farmacia regional que está de guardia en ese momento.",
+					"price": "Gratuito"
+				},
+				"thurgauLine": {
+					"label": "Línea de farmacias de urgencia, {name}",
+					"detail": "Domingos y festivos, de 8:00 a 18:00."
+				},
+				"valaisLine": {
+					"label": "Línea de farmacias de guardia, {name}"
+				},
+				"centraleSante": {
+					"label": "Centrale santé",
+					"detail": "La línea de salud de Vaud y Neuchâtel desde el 2 de noviembre de 2026: fuera del horario de apertura, siempre puede contactar con la farmacia de guardia.",
+					"price": "El servicio es gratuito; pueden aplicarse los costes de llamada de su operador."
+				},
+				"districtLine": {
+					"label": "Línea de farmacias de guardia, {name}"
+				},
+				"cantonPage": {
+					"label": "Servicios de urgencia: {name}"
+				},
+				"windowList": {
+					"label": "La lista de farmacias de urgencia locales en el escaparate de cada farmacia"
+				}
+			},
+			"notes": {
+				"emergencyItem": "Cuando una farmacia de guardia oficial dispensa una receta en caso de urgencia fuera del horario de apertura habitual, la tarifa nacional añade una prestación por servicio de urgencia (12 puntos de tarifa); la hora se anota en la receta.",
+				"bernSurcharge": "En la ciudad de Berna se aplica un recargo de urgencia de 50 CHF de 21:00 a 07:00; el seguro de enfermedad lo cubre para los medicamentos recetados que reembolsa.",
+				"luzernNight": "De noche, a partir de las 18:30, la asociación de farmacéuticos remite al servicio médico de urgencias o a la consulta de urgencias del Luzerner Kantonsspital.",
+				"schwyzNone": "No hay farmacia de urgencia en el cantón de Schwyz: el cantón remite a las de Lucerna, Zug y Zúrich.",
+				"onCall": "Las farmacias de guardia abren sus puertas cuando se las llama.",
+				"nonUrgentFee": "Abrir la farmacia por una solicitud que no es urgente cuesta 50 CHF.",
+				"schaffhausenHours": "Desde el 1 de junio de 2025, las farmacias cubren de lunes a sábado de 07:00 a 20:00 y los domingos y festivos de 08:00 a 18:00, según su propio horario de apertura; fuera de ese horario no hay farmacia de urgencia, y el cantón remite a la consulta de urgencias y a Spitäler Schaffhausen.",
+				"ticinoOnCall": "La farmacia de guardia no abre las 24 horas: se puede contactar con el farmacéutico en el número del Circolo.",
+				"neuchatelFee": "Se cobra una contribución a tanto alzado a los gastos: lleve su tarjeta del seguro de enfermedad.",
+				"geneveRota": "Las farmacias del cuadrante de Pharma Genève abren de 08:00 a 23:00 en sus fechas; pharma24, la farmacia de guardia del cantón, abre de día y de noche."
+			},
+			"emergency": {
+				"perMinute323": "Médico de guardia, 3,23 CHF el minuto",
+				"glarusNord": "Servicio de urgencias de los médicos de familia, Glarus Nord, 24 horas",
+				"glarus": "Servicio de urgencias de los médicos de familia, Glarus, 24 horas",
+				"glarusSued": "Servicio de urgencias de los médicos de familia, Glarus Süd, 24 horas",
+				"triage24h": "Línea de urgencias y triaje, 24 horas",
+				"stGallenCity": "Médico de guardia, ciudad de St. Gallen, 2,80 CHF el minuto",
+				"nonVital": "Atención urgente sin riesgo vital, de día y de noche"
+			},
+			"designated": {
+				"allDay": "Abierta todos los días, las 24 horas"
+			}
+		},
+		"EE": {
+			"hubTitle": "Farmacias de guardia en Estonia",
+			"system": "No hay cuadrante de guardias: las farmacias fijan su propio horario de apertura. Donde un condado tiene una farmacia abierta las 24 horas, todas las farmacias de ese condado indican su nombre y su ubicación.",
+			"channels": {
+				"countyNotice": {
+					"label": "El aviso en cada farmacia",
+					"detail": "Indica la farmacia abierta las 24 horas del condado, si la hay."
+				}
+			},
+			"emergency": {
+				"familyDoctorLine": "Línea de consejo del médico de familia: de día y de noche en estonio y ruso, en inglés todos los días de 9:00 a 17:00; se cobra la tarifa normal de su operador",
+				"familyDoctorLineAbroad": "Línea de consejo del médico de familia, desde el extranjero"
+			}
+		},
+		"PL": {
+			"hubTitle": "Farmacias de guardia en Polonia",
+			"system": "Cada junta de distrito fija el horario de las farmacias y, cuando ese horario deja sin cubrir las noches o los días no laborables, designa farmacias de guardia mediante una resolución anual.",
+			"channels": {
+				"nfzLine": {
+					"label": "Línea de información al paciente del NFZ (Telefoniczna Informacja Pacjenta)",
+					"detail": "De día y de noche, todos los días: le indica la farmacia de guardia, la atención nocturna y en días festivos y el servicio de urgencias más cercano. Los asesores también hablan inglés, ucraniano y ruso.",
+					"price": "Gratuito"
+				},
+				"nfzLineAbroad": {
+					"label": "Línea de información al paciente del NFZ, desde el extranjero",
+					"price": "Según las tarifas de su operador"
+				},
+				"citySchedule": {
+					"label": "Calendario de horarios de apertura de las farmacias en {name}",
+					"detail": "Publicado por la ciudad en su boletín de información pública."
+				},
+				"krakow24h": {
+					"label": "Farmacias abiertas las 24 horas en Cracovia, según la ciudad"
+				}
+			},
+			"notes": {
+				"dutyHours": "Por ley, una guardia nocturna es de solo 2 horas seguidas entre las 19:00 y las 23:00, y una guardia en día no laborable, de 4 horas seguidas entre las 10:00 y las 18:00; la junta de distrito puede fijar un horario más amplio.",
+				"nightCare": "La atención nocturna y en días festivos (nocna i świąteczna opieka zdrowotna) funciona de 18:00 a 8:00 los días laborables y las 24 horas los festivos, sin restricción por zona de residencia."
+			},
+			"emergency": {
+				"tpk": "Plataforma de teleconsulta de primer contacto: de lunes a viernes de 18:00 a 8:00, fines de semana y festivos de 8:00 a 8:00"
+			}
+		},
+		"NO": {
+			"hubTitle": "Farmacias de guardia en Noruega",
+			"system": "No hay un cuadrante nacional de guardias: las farmacias fijan su propio horario, y la licencia de una farmacia puede obligarla a actuar como farmacia de guardia (vaktapotek). Todos los municipios tienen un servicio médico de urgencias fuera de horario (legevakt) abierto de día y de noche.",
+			"channels": {
+				"legevakt": {
+					"label": "Servicio médico de urgencias fuera de horario (legevakt)",
+					"detail": "Le pone en contacto con el centro de legevakt local, de día y de noche.",
+					"price": "Gratuito"
+				}
+			},
+			"notes": {
+				"legevaktFee": "El legevakt cobra un copago (egenandel) salvo que tenga una tarjeta de exención (frikort). Llame antes de ir."
+			}
+		},
+		"IE": {
+			"hubTitle": "Farmacias de guardia en Irlanda",
+			"system": "Ninguna página oficial describe un cuadrante de farmacias de guardia. Fuera del horario habitual, la atención urgente se presta a través de los servicios locales de médicos de cabecera fuera de horario.",
+			"channels": {
+				"gpOutOfHours": {
+					"label": "El número de teléfono de su médico de cabecera, fuera de horario",
+					"detail": "El mensaje grabado indica el servicio local de médicos de cabecera fuera de horario. Debe pedir cita: no se atiende sin cita."
+				}
+			},
+			"notes": {
+				"gpOutOfHoursFees": "La atención de los médicos de cabecera fuera de horario es gratuita con una medical card o una GP visit card; a los demás pacientes se les cobra como pacientes privados.",
+				"emergencySupply": "En caso de urgencia, un farmacéutico puede dispensar sin receta ciertos medicamentos sujetos a prescripción, con condiciones: entre ellas, que el medicamento se le haya recetado antes, que se dispense para 5 días como máximo y que no sea uno de los medicamentos controlados, que en su mayoría quedan excluidos."
+			}
+		},
+		"FI": {
+			"hubTitle": "Farmacias de guardia en Finlandia",
+			"system": "No hay cuadrante de guardias ni farmacias designadas para las guardias: cada farmacia fija su horario de apertura y lo comunica al municipio.",
+			"channels": {
+				"apteekkihaku": {
+					"label": "Buscador de farmacias de la Asociación de Farmacias de Finlandia (Apteekkihaku)",
+					"detail": "Indica el horario de apertura de cada farmacia."
+				}
+			},
+			"notes": {
+				"alandNo116117": "El 116117 no está disponible en Åland: llame a la línea de consejo sanitario del ÅHS."
+			},
+			"emergency": {
+				"paivystysapu": "Päivystysapu: consejo sobre problemas de salud repentinos, gratuito, de día y de noche; consulte las instrucciones de su zona",
+				"ahsAdvice": "Línea de consejo sanitario del ÅHS (Sjukvårdsupplysning), todos los días de 08:00 a 20:00"
+			}
+		},
+		"LT": {
+			"hubTitle": "Farmacias de guardia en Lituania",
+			"system": "No hay cuadrante ni farmacias designadas para las guardias: cada farmacia debe indicar en su entrada el nombre, la dirección y el número de teléfono de la farmacia más cercana abierta las 24 horas.",
+			"channels": {
+				"notice": {
+					"label": "Aviso en la entrada de cada farmacia",
+					"detail": "Indica la farmacia más cercana abierta las 24 horas, con su dirección y su número de teléfono."
+				}
+			},
+			"emergency": {
+				"fourServices": "Un único número para cuatro servicios: policía, asistencia médica urgente, bomberos y salvamento, y medio ambiente."
+			}
+		},
+		"SI": {
+			"hubTitle": "Farmacias de guardia en Eslovenia",
+			"system": "No hay cuadrante: doce farmacias de guardia, que recoge la Cámara de Farmacia y gestionan las instituciones farmacéuticas públicas y un concesionario, atienden de noche y los fines de semana, las 24 horas o en un horario de guardia fijo.",
+			"channels": {
+				"lzs": {
+					"label": "Lista de farmacias de guardia de la Cámara de Farmacia de Eslovenia",
+					"detail": "Con un mapa de las farmacias del país."
+				},
+				"institution": {
+					"label": "Página de farmacias de guardia de {name}"
+				}
+			},
+			"notes": {
+				"ljubljanaUrgent": "El servicio de guardia de Lekarna Ljubljana es para casos urgentes: dispensa las recetas expedidas el mismo día o marcadas como urgentes.",
+				"mariborSurcharge": "En Lekarna Tabor, en Maribor, se añade a cada artículo un recargo por servicio de guardia durante el horario de guardia; están exentos los medicamentos, los alimentos infantiles, las agujas, las jeringuillas y los preservativos.",
+				"koperSurcharge": "En Lekarna Koper se añade a cada artículo un recargo por servicio de 24 horas, salvo a los medicamentos con receta, a los de dispensación exclusiva en farmacia y a los apósitos."
+			},
+			"designated": {
+				"ljubljana": "Servicio de guardia de lunes a sábado de 20:00 a 07:00, las 24 horas los domingos y festivos",
+				"allDay": "Abierta las 24 horas todos los días",
+				"maribor": "Servicio de guardia de noche de 20:00 a 07:00, los sábados de 13:00 a 20:00 y los domingos de 07:00 a 20:00",
+				"kranj": "Servicio de guardia de lunes a viernes de 19:30 a 07:00, los sábados de 13:00 a 19:30 y los domingos de 07:00 a 19:30",
+				"koper": "Servicio de guardia de lunes a viernes de 19:00 a 07:30, los sábados de 13:00 a 07:30 y los domingos de 12:00 a 08:00, con una pausa de 16:00 a 16:30"
+			}
+		},
+		"CY": {
+			"hubTitle": "Farmacias de guardia en Chipre",
+			"system": "Las farmacias hacen guardia por turnos, ciudad por ciudad y fecha por fecha: el Consejo de Farmacia publica la lista mediante un anuncio en el Boletín Oficial, para los municipios a los que se aplica el decreto sobre el horario de las farmacias.",
+			"channels": {
+				"councilLists": {
+					"label": "Listas de farmacias de guardia del Consejo de Farmacia",
+					"detail": "Publicadas por los Servicios Farmacéuticos del Ministerio de Sanidad, una lista por distrito: Nicosia, Limasol, Lárnaca, Pafos y Famagusta."
+				},
+				"openData": {
+					"label": "Conjunto de datos abiertos de farmacias de guardia en data.gov.cy",
+					"detail": "Un archivo por distrito, de los Servicios Farmacéuticos."
+				},
+				"windowNotice": {
+					"label": "Aviso en el escaparate de cada farmacia",
+					"detail": "A la hora de cierre, cada farmacia muestra en un escaparate iluminado el nombre, la dirección y el número de teléfono de las farmacias de guardia."
+				}
+			},
+			"notes": {
+				"winterHours": "Del 1 de octubre de 2026 al 30 de abril de 2027, la farmacia de guardia abre de 13:30 a 15:00 y de 18:30 a 22:00 (los miércoles y sábados, de 13:30 a 22:00), y de 08:00 a 22:00 los domingos y los festivos indicados.",
+				"nightOnCall": "De 22:00 a 08:00, el farmacéutico de guardia debe estar localizable por teléfono para dispensar cualquier receta que se considere urgente; el número se anuncia en un escaparate iluminado antes del cierre.",
+				"unavailableProduct": "Si un producto recetado no está disponible en ninguna farmacia de guardia, se marca como «Μη διαθέσιμο φαρμακευτικό προϊόν» y cualquier farmacia puede entonces abrir para dispensarlo, salvo en el caso de los medicamentos controlados."
+			},
+			"emergency": {
+				"ambulance": "Para una ambulancia: gratuito, lo atiende la policía."
+			}
+		},
+		"LV": {
+			"hubTitle": "Farmacias de guardia en Letonia",
+			"system": "No hay cuadrante: abrir las 24 horas es una condición especial de la licencia de una farmacia, que registra la Agencia Estatal de Medicamentos. Un municipio sin farmacia abierta las 24 horas puede pedir a la agencia que convoque un concurso entre sus farmacias.",
+			"channels": {
+				"zvaMap": {
+					"label": "Mapa de farmacias de la Agencia Estatal de Medicamentos",
+					"detail": "El filtro «Diennakts aptieka 24h» muestra las farmacias autorizadas a abrir las 24 horas, marcadas con un icono rojo."
+				}
+			},
+			"notes": {
+				"nightWindow": "Una farmacia abierta las 24 horas debe tener en su entrada una ventanilla especial para atender y cobrar de noche."
+			},
+			"emergency": {
+				"noNetwork": "Si hay peligro para la vida o la salud, llame al 113 o al 112; use el 112 cuando su operador no tenga cobertura.",
+				"familyDoctors": "Línea de consejo de los médicos de familia: los días laborables de 17:00 a 08:00, las 24 horas los fines de semana y festivos. No facilita los datos de contacto ni las direcciones de los centros sanitarios."
+			},
+			"designated": {
+				"licensed24h": "Autorizada para abrir las 24 horas"
+			}
+		},
+		"SE": {
+			"hubTitle": "Farmacias de guardia en Suecia",
+			"system": "No hay cuadrante ni farmacias designadas para las guardias: el propietario de cada farmacia decide dónde abre y en qué horario, y ningún servicio oficial indica las farmacias abiertas de noche.",
+			"channels": {
+				"healthAdvice": {
+					"label": "Consejo sanitario por teléfono (1177)",
+					"detail": "Atiende las 24 horas."
+				},
+				"hospitalReferral": {
+					"label": "Farmacias con horario ampliado indicadas por {name}",
+					"detail": "La recomendación de un hospital de Region Stockholm, que incluye una farmacia abierta las 24 horas: no es una designación oficial de guardia."
+				}
+			}
+		},
+		"MT": {
+			"hubTitle": "Farmacias de guardia en Malta",
+			"system": "La Autoridad de Medicamentos publica un cuadrante de las farmacias abiertas los domingos, los festivos y los sábados: Malta y Gozo están divididas en zonas numeradas cuyas farmacias se turnan, y los cuadrantes de los sábados son por localidad.",
+			"channels": {
+				"roster": {
+					"label": "Cuadrante de farmacias de la Autoridad de Medicamentos",
+					"detail": "Cuadrantes de domingos, festivos y sábados para descargar."
+				},
+				"notice": {
+					"label": "El aviso en cada farmacia cerrada",
+					"detail": "Visible desde la calle, indica el nombre y la dirección de las farmacias abiertas del distrito."
+				}
+			},
+			"notes": {
+				"healthCentres": "Los centros de salud de Mosta, Floriana y Paola abren de día y de noche; no son farmacias."
+			},
+			"emergency": {
+				"notSure": "Si no está seguro de si es una emergencia",
+				"telemedicine": "Telemedicina de Primary HealthCare: consejo de un médico de cabecera por teléfono, de día y de noche; no es un servicio de emergencia"
+			}
+		},
+		"HR": {
+			"hubTitle": "Farmacias de guardia en Croacia",
+			"system": "No hay un cuadrante nacional: cada institución farmacéutica local designa sus propias farmacias de guardia o abiertas las 24 horas, y un reglamento del ministerio fija el horario habitual de las farmacias.",
+			"channels": {
+				"zagrebCity": {
+					"label": "Farmacias de guardia de la Ciudad de Zagreb",
+					"detail": "Cinco farmacias de Gradska ljekarna Zagreb de guardia nocturna, de 20:00 a 07:00."
+				},
+				"gljz": {
+					"label": "Farmacias de guardia de Gradska ljekarna Zagreb",
+					"detail": "Guardia diurna los sábados de 15:00 a 20:00 y los domingos y festivos de 07:00 a 20:00; guardia nocturna de 20:00 a 07:00."
+				},
+				"split": {
+					"label": "Farmacia abierta las 24 horas de {name}",
+					"detail": "Ljekarna Lučac, Pupačićeva 4, abierta las 24 horas todos los días."
+				},
+				"zadar": {
+					"label": "Farmacia de guardia de {name}",
+					"detail": "Ljekarna Jadran, Put Murvice 2, de guardia las 24 horas."
+				}
+			}
+		},
+		"NL": {
+			"hubTitle": "Farmacias de guardia en los Países Bajos",
+			"system": "Las farmacias no se turnan: fuera del horario de apertura, todas participan en un servicio regional de 24 horas, a cargo de una farmacia de guardia (dienstapotheek).",
+			"channels": {
+				"dienstapotheek": {
+					"label": "Buscador de farmacias de guardia en apotheek.nl (KNMP)",
+					"detail": "Indica las farmacias de guardia regionales con su número de teléfono y su horario de apertura."
+				}
+			},
+			"notes": {
+				"tariff": "Una farmacia de guardia aplica una tarifa a precio de coste más alta que la de una farmacia normal; los medicamentos incluidos en el paquete básico del seguro de salud se siguen reembolsando.",
+				"hours": "El horario de apertura varía de una farmacia de guardia a otra: varias cierran a las 23:00, otras abren toda la noche.",
+				"huisartsenpost": "Fuera del horario del médico de cabecera, contacte con el servicio de médicos de cabecera fuera de horario (huisartsenpost) antes de ir a urgencias, salvo en una situación de riesgo vital (112). Su número es regional: figura en el sitio web o en el mensaje telefónico grabado de su médico de cabecera. El huisartsenpost no computa para la franquicia (eigen risico); urgencias sí."
+			}
+		},
+		"BE": {
+			"hubTitle": "Farmacias de guardia en Bélgica",
+			"system": "Todas las farmacias participan en el cuadrante de guardias, que elaboran las organizaciones profesionales locales: la guardia empieza a las 19:00 los días laborables, a las 13:00 los sábados y a las 09:00 los domingos y festivos, y dura en cada caso hasta las 09:00 del día siguiente.",
+			"channels": {
+				"pharmacieBe": {
+					"label": "Buscador de farmacias de guardia en pharmacie.be / apotheek.be",
+					"detail": "Gestionado por los farmacéuticos independientes, las 24 horas."
+				},
+				"postedRota": {
+					"label": "Lista de guardias expuesta en cada farmacia",
+					"detail": "Legible desde el exterior."
+				},
+				"phone0903": {
+					"label": "Línea telefónica de farmacias de guardia",
+					"detail": "Las 24 horas.",
+					"price": "1,50 € por minuto"
+				},
+				"nightLine": {
+					"label": "Línea nocturna de la zona de {name}",
+					"detail": "Para saber qué farmacia está de guardia después de las 22:00."
+				}
+			},
+			"notes": {
+				"dutyHours": "La guardia de día va de las 09:00 a las 22:00, y la de noche, de las 22:00 a las 09:00.",
+				"hatch": "De noche, muchos farmacéuticos atienden a través de una ventanilla de guardia especial.",
+				"callAfter22": "En algunas zonas, después de las 22:00, debe llamar a un número para saber qué farmacia está de guardia.",
+				"surcharge": "Con receta, el farmacéutico no puede cobrarle un recargo de guardia. Sin receta, puede cobrarse un recargo durante el horario de guardia: lo fija la farmacia y debe ser razonable y estar claramente indicado.",
+				"dutyFee": "Por una receta con al menos un medicamento reembolsable, es el seguro de enfermedad (INAMI-RIZIV), y no el paciente, quien paga a la farmacia unos honorarios de guardia de 6,72 € por visita."
+			},
+			"emergency": {
+				"doctorOnCall": "Médico de guardia para la atención no programada que no es urgente, a tarifa local: disponible en la mayor parte de Bélgica, pero todavía no en todas partes.",
+				"foreignSim": "La línea del médico de guardia desde una tarjeta SIM extranjera."
+			}
+		},
+		"DK": {
+			"hubTitle": "Farmacias de guardia en Dinamarca",
+			"system": "La Agencia Danesa de Medicamentos designa farmacias de guardia (vagtapoteker) a propuesta de las regiones, cada una en una lista de horarios de apertura. Entre la medianoche y las 06:00, solo abre Steno Apotek, en Copenhague.",
+			"channels": {
+				"agencyList": {
+					"label": "Lista de farmacias de guardia de la Agencia Danesa de Medicamentos",
+					"detail": "Por región, en vigor desde el 1 de enero de 2023."
+				},
+				"apoteket": {
+					"label": "Farmacias de guardia en apoteket.dk (Asociación de Farmacias de Dinamarca)",
+					"detail": "Su buscador de farmacias muestra el horario de apertura y si la farmacia está de guardia."
+				},
+				"pharmacyAdvice": {
+					"label": "Línea de consejo farmacéutico",
+					"detail": "Las 24 horas, por teléfono o chat."
+				},
+				"notice": {
+					"label": "Aviso en la entrada de cada farmacia",
+					"detail": "Indica dónde está la farmacia de guardia más cercana."
+				},
+				"regionList": {
+					"label": "Farmacias de guardia de {name}"
+				}
+			},
+			"notes": {
+				"night": "Entre la medianoche y las 06:00, todas las farmacias salvo Steno Apotek están cerradas: los médicos de guardia y los servicios de urgencias de las regiones facilitan entonces los medicamentos necesarios.",
+				"delivery": "Una farmacia de guardia debe entregar los medicamentos gratuitamente cuando un médico de guardia regional solicita la entrega.",
+				"nightFee": "Se aplica una tasa de guardia (vagtgebyr) a las recetas no expedidas el mismo día: los días laborables de 20:00 a 08:30, los sábados de 17:00 a 08:30, y los domingos y festivos."
+			},
+			"emergency": {
+				"nordjylland": "Médico de guardia (lægevagt) de Region Nordjylland, de 16:00 a 08:00.",
+				"midtjylland": "Médico de guardia (lægevagt) de Region Midtjylland: los días laborables de 16:00 a 08:00, las 24 horas los fines de semana y festivos.",
+				"hovedstaden": "Línea de urgencias (akuttelefon) de la Región Capital (Region Hovedstaden).",
+				"sjaelland": "Médico de guardia (lægevagt) de la Región de Zelanda (Region Sjælland): llame antes de ir."
+			},
+			"designated": {
+				"national24h": "Abierta las 24 horas: la farmacia nacional de 24 horas",
+				"listA": "Lista A: de 06:00 a 24:00 todos los días",
+				"listAX": "Lista AX: una excepción a la lista A",
+				"listB": "Lista B: días laborables de 08:00 a 21:00; sábados de 08:00 a 09:00 y de 18:00 a 21:00; domingos y días de cierre de 10:00 a 15:00",
+				"listC": "Lista C: días laborables de 08:00 a 19:00; sábados de 08:00 a 09:00 y de 16:00 a 18:00; domingos de 10:00 a 13:00",
+				"listCX": "Lista CX: domingos y festivos de 10:00 a 13:00"
+			}
+		},
+		"SK": {
+			"hubTitle": "Farmacias de guardia en Eslovaquia",
+			"system": "Las farmacias hacen el servicio de urgencias por turnos: cada región autónoma lo organiza con la Cámara Eslovaca de Farmacéuticos y publica el calendario con al menos un mes de antelación, con cada fecha, hora y farmacia.",
+			"channels": {
+				"eVuc": {
+					"label": "Calendarios de guardias farmacéuticas de urgencia en e-VÚC",
+					"detail": "El portal común de las regiones: calendarios mensuales por distrito."
+				}
+			},
+			"notes": {
+				"hoursVary": "El horario de guardia varía según el distrito y figura en cada calendario; muchas guardias son solo por la tarde.",
+				"outpatientService": "Para un problema repentino que no pone en peligro la vida, el servicio ambulatorio de urgencias (ambulantná pohotovostná služba) abre de 16:00 a 22:00 los días laborables y de 07:00 a 22:00 los días no laborables; sus calendarios también están en e-VÚC.",
+				"fees": "La lista de tasas para pacientes que fija la ley incluye 2 € por una visita al servicio ambulatorio de urgencias, y ninguna tasa por el servicio de urgencias farmacéuticas."
+			}
+		},
+		"IS": {
+			"hubTitle": "Farmacias de guardia en Islandia",
+			"system": "No hay cuadrante ni farmacias designadas para las guardias: las farmacias suelen abrir de 10:00 a 18:00 los días laborables, y un propietario puede ampliar el horario.",
+			"channels": {
+				"line1700": {
+					"label": "Línea de salud 1700",
+					"detail": "Consejo de enfermería para asuntos urgentes, las 24 horas, en todo el país."
+				},
+				"heilsuveraChat": {
+					"label": "Chat web de Heilsuvera"
+				}
+			},
+			"notes": {
+				"doctorStock": "Donde no hay ninguna farmacia abierta en la zona, una farmacia puede dejar medicamentos a cargo de un médico, que los dispensa fuera del horario de apertura.",
+				"laeknavaktin": "En la zona de la capital, Læknavaktin, el servicio de médicos de cabecera fuera de horario, abre los días laborables de 17:00 a 22:00 y los fines de semana y festivos de 09:00 a 22:00; las visitas a domicilio se solicitan en el 1700 y terminan antes de las 23:30."
+			}
+		}
 	}
 }

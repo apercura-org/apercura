@@ -15357,5 +15357,719 @@
 		"hoursNote": {
 			"cy-diimereyonta": "Der Plan nennt die Apotheken im Notdienst, nicht ihre Zeiten: Diese stehen in der Verordnung über die Öffnungszeiten der Apotheken (Κ.Δ.Π. 210/2022, geändert), montags bis samstags 13:30–22:00 Uhr, sonntags 8:00–22:00 Uhr, von Mai bis September bis 23:00 Uhr. Von Ladenschluss bis 8:00 Uhr nimmt die Notdienst-Apotheke dringende Rezepte telefonisch an: Dieser Nachtdienst ist hier nicht aufgeführt. An einem Feiertag unter der Woche kann sie früher öffnen als angegeben."
 		}
+	},
+	"DutyInfo": {
+		"trail": "Apotheken im Notdienst",
+		"title": "Notdienst-Apotheke in {place}",
+		"metaTitle": "Notdienst-Apotheke {place}: heute, nachts und am Wochenende",
+		"metaTitleShort": "Notdienst-Apotheke, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# Apotheke} other {# Apotheken}} in {place}, und wo Sie erfahren, welche nachts, sonntags und an Feiertagen Notdienst hat: {channel}.",
+		"metaDescriptionNone": "Wo Sie erfahren, welche Apotheke in {place} nachts, sonntags und an Feiertagen Notdienst hat: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Welche Apotheke in {place} nachts, sonntags und an Feiertagen dienstbereit ist, und wo Sie nachfragen können.",
+		"noRota": "Apercura erhält den Notdienstplan von {place} nicht: Die offiziellen Dienste unten sagen Ihnen, welche Apotheke Notdienst hat. Rufen Sie die Apotheke an, bevor Sie hingehen.",
+		"hubLead": "Wie sich die Apotheken im Notdienst abwechseln, wo Sie erfahren, welche nachts, sonntags und an Feiertagen dienstbereit ist, und die Notrufnummern.",
+		"hubNotice": "Apercura erhält die Notdienstpläne dieses Landes nicht: Die offiziellen Dienste unten sagen Ihnen, welche Apotheke Notdienst hat. Rufen Sie die Apotheke an, bevor Sie hingehen.",
+		"systemHeading": "So funktioniert der Notdienst",
+		"channelsHeading": "Wo Sie nachfragen können",
+		"channelsIntro": "Die offiziellen Dienste, die Ihnen sagen, welche Apotheke Notdienst hat.",
+		"channelsMarketIntro": "Keine offizielle Seite nennt einen Dienst nur für {place}: Dies sind die Dienste für das ganze Land.",
+		"localHeading": "Örtliche Dienste",
+		"localIntro": "Die Dienste einer Region, einer Provinz oder eines Orts, so wie ihre offiziellen Seiten sie angeben.",
+		"designatedHeading": "Für den Notdienst bestimmte Apotheken",
+		"designatedIntro": "Die Apotheken, die die Gesundheitsbehörden bestimmen, um außerhalb der üblichen Öffnungszeiten dienstbereit zu sein.",
+		"pharmaciesHeading": "Apotheken in {place}",
+		"pharmaciesIntro": "Die Apotheken von {place} im Verzeichnis. Außerhalb ihrer Öffnungszeiten ist nur die Apotheke im Notdienst dienstbereit: Fragen Sie bei den Diensten oben nach, welche es ist.",
+		"pharmaciesNone": "Das Verzeichnis führt keine Apotheke in {place}: Die Dienste oben sagen Ihnen, welche Apotheke in der Nähe Notdienst hat.",
+		"listingLink": "Alle Apotheken in {place}",
+		"nightHeading": "Nachts, sonntags und an Feiertagen",
+		"callFirst": "Rufen Sie die Apotheke an, bevor Sie hingehen: Ein Notdienstplan kann sich kurzfristig ändern.",
+		"emergencyHeading": "Notrufnummern",
+		"emergencyIntro": "Suchen Sie im Notfall keine Apotheke: Rufen Sie an.",
+		"emergency": {
+			"emergency": "Europäische Notrufnummer",
+			"medical": "Medizinische Notfälle",
+			"police": "Polizei",
+			"fire": "Feuerwehr",
+			"deaf": "Notruf für gehörlose und schwerhörige Menschen",
+			"outOfHours": "Ärztlicher Bereitschaftsdienst",
+			"advice": "Telefonische Gesundheitsberatung",
+			"poison": "Giftnotruf"
+		},
+		"price": "Preis:",
+		"call": "{number} anrufen",
+		"text": "SMS an {number}",
+		"open": "{site} öffnen",
+		"source": "Quelle: <link>{publisher}</link>, geprüft am {date}",
+		"areasHeading": "Nach Gebiet",
+		"areasIntro": "Die Apotheken jedes Gebiets und wo Sie dort nachfragen können.",
+		"townsHeading": "Nach Ort",
+		"townsIntro": "Die Apotheken jedes Orts und wo Sie dort nachfragen können.",
+		"nearbyHeading": "Orte in der Nähe",
+		"nearbyIntro": "Die umliegenden Orte mit Apotheken im Verzeichnis.",
+		"otherAreasHeading": "Weitere Gebiete",
+		"otherAreasIntro": "Apercura erhält den Notdienstplan dieser Gebiete nicht: Ihre Seiten sagen, wo Sie nachfragen können.",
+		"count": "{count, plural, one {# Apotheke} other {# Apotheken}}",
+		"linksLabel": "Weiterführende Seiten",
+		"link": "Notdienst-Apotheken: wo Sie nachts und sonntags nachfragen können",
+		"linkIn": "Notdienst-Apotheke in {place}: wo Sie nachts und sonntags nachfragen können"
+	},
+	"DutyMarkets": {
+		"FR": {
+			"hubTitle": "Notdienst-Apotheken in Frankreich",
+			"system": "Jede Apotheke nimmt am Notdienst teil, im Wechsel in jedem Département: Einige Apotheken bleiben abends ab 20:00 Uhr, nachts, sonntags und an Feiertagen geöffnet oder sind telefonisch erreichbar.",
+			"channels": {
+				"mairie": {
+					"label": "Ihr Rathaus (mairie)",
+					"detail": "Das Rathaus nennt die Liste der Ärzte und Apotheken im Notdienst, oft auf seiner Website."
+				},
+				"resogardes": {
+					"label": "3237 (RésoGardes)",
+					"detail": "Der eigene Dienst der Apothekerverbände, per Telefon und auf 3237.fr: ein privater Dienst, kein öffentlicher.",
+					"price": "0,35 € pro Minute (Mehrwertnummer)",
+					"coverage": "Er deckt nicht jedes Département ab: Prüfen Sie Ihres auf 3237.fr."
+				},
+				"monPharmacien": {
+					"label": "MonPharmacien",
+					"detail": "Die Website und App der regionalen Gesundheitsbehörde und der Apothekerschaft der Île-de-France, kostenlos."
+				},
+				"servigardes": {
+					"label": "Servigardes",
+					"price": "0,15 € pro Minute"
+				},
+				"arsRota": {
+					"label": "Die monatlichen Notdienstpläne der regionalen Gesundheitsbehörde",
+					"detail": "3237 deckt dieses Département nicht ab: Die Behörde veröffentlicht die Notdienstpläne."
+				},
+				"arsGuadeloupe": {
+					"label": "Die Liste der Apotheken im Notdienst der regionalen Gesundheitsbehörde"
+				},
+				"arsGuadeloupePhone": {
+					"label": "Die regionale Gesundheitsbehörde von Guadeloupe"
+				}
+			},
+			"notes": {
+				"fees": "Außerhalb der Öffnungszeiten berechnet die Apotheke für jedes Rezept, das sie beliefert, eine Gebühr: 10 € abends (20:00–00:00 Uhr) und frühmorgens (06:00–08:00 Uhr), 20 € nachts (00:00–06:00 Uhr), 6 € an Sonn- und Feiertagen (08:00–20:00 Uhr), 2 € tagsüber außerhalb der üblichen Öffnungszeiten. Die Krankenversicherung erstattet davon 65 %.",
+				"parisNight": "In Paris können Sie direkt zu einer Nachtapotheke gehen.",
+				"idfPolice": "Nachts nennt außerhalb von Paris in der Regel die Polizeiwache (commissariat) die Apotheke im Notdienst. Bringen Sie einen Ausweis, das Rezept des Tages, Ihre Carte Vitale und, wenn möglich, die Bescheinigung Ihrer mutuelle mit.",
+				"notCovered3237": "3237 deckt dieses Département nicht ab.",
+				"charenteNight": "Fragen Sie nachts in Angoulême und Cognac bei der Polizeiwache (commissariat) nach, anderswo bei der Gendarmerie (17).",
+				"deuxSevresNight": "Fragen Sie nachts in Niort und Thouars zuerst bei der Polizeiwache (commissariat) nach.",
+				"charenteMaritimeNight": "Fragen Sie nachts in La Rochelle, Rochefort, Saintes und Royan zuerst bei der Polizeiwache (commissariat) nach.",
+				"vienneNight": "Fragen Sie nachts in Poitiers und Châtellerault zuerst bei der Polizeiwache (commissariat) nach."
+			},
+			"emergency": {
+				"deaf": "Für gehörlose, taubblinde, schwerhörige und aphasische Menschen: per App, Website oder SMS."
+			}
+		},
+		"AT": {
+			"hubTitle": "Notdienst-Apotheken in Österreich",
+			"system": "Die Apotheken wechseln sich im Nacht- und Wochenenddienst (Notfallbereitschaft) ab, angeordnet von der jeweiligen Bezirksverwaltungsbehörde: Jede Nacht sind in ganz Österreich rund 220 Apotheken dienstbereit.",
+			"channels": {
+				"health1450": {
+					"label": "Gesundheitsnummer 1450",
+					"detail": "Tag und Nacht, in ganz Österreich: Sie nennt Ihnen die nächstgelegene Apotheke im Notdienst.",
+					"price": "Kostenlos: Sie zahlen nur den Tarif Ihres Telefonanbieters"
+				},
+				"apothekensuche": {
+					"label": "Apothekensuche der Österreichischen Apothekerkammer"
+				},
+				"apoApp": {
+					"label": "ApoApp der Österreichischen Apothekerkammer",
+					"detail": "Zeigt, welche Apotheke heute Nachtdienst hat (iOS und Android)."
+				}
+			}
+		},
+		"GB": {
+			"hubTitle": "Notdienst-Apotheken im Vereinigten Königreich",
+			"system": "Es gibt keinen landesweiten Notdienstplan: Jeder Landesteil regelt die Versorgung abends, sonntags und an Bank Holidays selbst. In England und Schottland führt der NHS die an Bank Holidays geöffneten Apotheken nach Gebiet auf; in Wales wechseln sich die Apotheken meist sonntags, an Bank Holidays und abends ab, in Nordirland außerhalb der Städte und größeren Orte an Wochenenden und Feiertagen.",
+			"channels": {
+				"findPharmacy": {
+					"label": "Apothekensuche des NHS (Find a pharmacy)",
+					"detail": "Suche nach Ort, Stadt oder Postleitzahl in England."
+				},
+				"nhs111": {
+					"label": "NHS 111",
+					"detail": "Online, in der NHS App oder per Telefon. Der Dienst kann Sie an eine Apotheke verweisen, und 111 online kann bei einer örtlichen Apotheke die Notfallabgabe eines regelmäßig eingenommenen Arzneimittels anfragen."
+				},
+				"healthBoard": {
+					"label": "Feiertags-Öffnungszeiten der Apotheken, von {name}"
+				},
+				"wales111": {
+					"label": "NHS 111 Wales: Dienste in Ihrer Nähe",
+					"detail": "Mit einem Filter für Dienste außerhalb der Sprechzeiten."
+				},
+				"nhs24": {
+					"label": "NHS 24",
+					"detail": "Apothekerinnen und Apotheker beantworten Fragen zu Arzneimitteln."
+				},
+				"nhsInform": {
+					"label": "Telefonhotline von NHS inform"
+				},
+				"bsoRotas": {
+					"label": "Sonntags- und Feiertags-Notdienstpläne der Apotheken, von der Business Services Organisation",
+					"detail": "Nach Gebiet."
+				}
+			},
+			"notes": {
+				"englandEmergencySupply": "Apotheken können bestimmte Notfallarzneimittel ohne Rezept abgeben; dafür kann eine Gebühr anfallen.",
+				"walesEmergencySupply": "Einige Apotheken bieten außerhalb der hausärztlichen Sprechzeiten eine kostenlose Notfallabgabe von Arzneimitteln (Emergency Medicines Supply) an. Sie ist nur in echten Notfällen möglich: Rufen Sie vorher an.",
+				"scotlandOutOfHours": "Der hausärztliche Bereitschaftsdienst (GP Out of Hours) arbeitet nur mit Termin über 111, und regelmäßig benötigte Arzneimittel werden nicht ausgegeben.",
+				"niOutOfHours": "Der hausärztliche Bereitschaftsdienst ist nicht für Folgerezepte da."
+			},
+			"emergency": {
+				"eu112": "Das europaweite Gegenstück zur 999, auch im Vereinigten Königreich nutzbar",
+				"belfastNorthWest": "Belfast Nord und West",
+				"belfastSouthEast": "Belfast Süd und Ost",
+				"ardsNorthDown": "Ards and North Down",
+				"lisburnDownpatrick": "Lisburn und Downpatrick",
+				"dalriada": "Dalriada Urgent Care (Antrim, Ballymena, Coleraine, Larne, Newtownabbey und Umgebung)",
+				"southern": "Gebiet des Southern Trust",
+				"western": "Western Urgent Care (Enniskillen, Omagh, Strabane, Derry/Londonderry, Limavady)"
+			}
+		},
+		"CZ": {
+			"hubTitle": "Notdienst-Apotheken in Tschechien",
+			"system": "Seit dem 1. Januar 2026 organisieren die Krankenversicherungen den Apothekennotdienst, und jede Krankenversicherung veröffentlicht ihre eigene Liste der Notdienstapotheken.",
+			"channels": {
+				"vzpList": {
+					"label": "Notdienstapotheken der Allgemeinen Krankenversicherungsanstalt (VZP)",
+					"detail": "Nach Region. Die Liste richtet sich an Versicherte der VZP; jede Krankenversicherung veröffentlicht ihre eigene."
+				},
+				"insurersLists": {
+					"label": "Die Listen aller sieben Krankenversicherungen, von {name}"
+				}
+			},
+			"notes": {
+				"minimumHours": "Eine Notdienstapotheke muss an Werktagen mindestens 3 zusammenhängende Stunden zwischen 17:00 und 23:00 Uhr geöffnet haben, an Samstagen, Sonntagen und Feiertagen zwischen 15:00 und 20:00 Uhr: Sie ist nicht unbedingt die ganze Nacht geöffnet."
+			},
+			"emergency": {
+				"czech112": "Wird vom Feuerwehr-Rettungskorps angenommen, das medizinische Anrufe mit etwas Verzögerung an die 155 weiterleitet; funktioniert ohne SIM-Karte, und die Mitarbeitenden sprechen mehrere Sprachen"
+			}
+		},
+		"ES": {
+			"hubTitle": "Notdienst-Apotheken in Spanien",
+			"system": "Die Apotheken wechseln sich im Notdienst (guardias) nach den Regeln der jeweiligen Autonomen Gemeinschaft ab: Die Apothekerkammern veröffentlichen die Notdienstpläne, Provinz für Provinz.",
+			"channels": {
+				"cgcof": {
+					"label": "Notdienstapotheken nach Provinz, Generalrat der Apothekerkammern",
+					"detail": "Verlinkt auf den Notdienstplan jeder Provinz."
+				},
+				"college": {
+					"label": "Notdienstapotheken, {name}"
+				},
+				"catsalut": {
+					"label": "Notdienstapotheken in Katalonien, Katalanischer Gesundheitsdienst (CatSalut)"
+				},
+				"euskadi": {
+					"label": "Notdienstapotheken im Baskenland, Baskische Regierung"
+				},
+				"cacof": {
+					"label": "Notdienstsuchen der andalusischen Apothekerkammern"
+				},
+				"cofcam": {
+					"label": "Notdienstapotheken in Kastilien-La Mancha, Rat der Apothekerkammern"
+				},
+				"miSaludDigital": {
+					"label": "App Mi Salud Digital von Kastilien-La Mancha"
+				}
+			}
+		},
+		"IT": {
+			"hubTitle": "Notdienst-Apotheken in Italien",
+			"system": "Die Apotheken wechseln sich im Notdienst (turni) nach dem Gesetz der jeweiligen Region ab, festgelegt von der örtlichen Gesundheitsbehörde, der Provinz oder der Gemeinde: Es gibt keinen landesweiten Notdienstplan, daher sind die Dienste örtlich.",
+			"channels": {
+				"local": {
+					"label": "Apotheken im Notdienst, {name}"
+				},
+				"farmaciaAperta": {
+					"label": "Farmacia Aperta, App und Website von Federfarma Lombardia",
+					"detail": "Eine geöffnete Apotheke oder Apotheke im Notdienst, überall in der Lombardei."
+				},
+				"atsBrescia": {
+					"label": "Gebührenfreie Nummer der ATS Brescia für die Apotheken im Notdienst"
+				},
+				"apoFarmBz": {
+					"label": "ApoFarmBZ, kostenlose App der Südtiroler Apothekerschaft"
+				}
+			}
+		},
+		"DE": {
+			"hubTitle": "Notdienst-Apotheken in Deutschland",
+			"system": "Die Apotheken wechseln sich im Notdienst nach Gebieten ab, festgelegt von der jeweiligen Landesapothekerkammer: Eine Apotheke im Notdienst ist Tag und Nacht dienstbereit, in der Regel 24 Stunden lang.",
+			"channels": {
+				"mobile": {
+					"label": "Apothekenfinder per Telefon, vom Mobiltelefon",
+					"detail": "Ohne Vorwahl, aus jedem Mobilfunknetz.",
+					"price": "Höchstens 69 Cent pro Minute"
+				},
+				"landline": {
+					"label": "Apothekenfinder per Telefon, vom Festnetz",
+					"price": "Kostenlos"
+				},
+				"sms": {
+					"label": "Apothekenfinder per SMS",
+					"detail": "Senden Sie „apo“ an diese Nummer.",
+					"price": "69 Cent pro SMS"
+				},
+				"aponet": {
+					"label": "Notdienstsuche auf aponet.de",
+					"detail": "Mit den offiziellen Daten der Bundesapothekerkammer."
+				},
+				"chamber": {
+					"label": "Notdienstsuche, {name}"
+				}
+			},
+			"notes": {
+				"fee": "Eine Apotheke im Notdienst darf eine zusätzliche Gebühr von 2,50 € (inklusive Mehrwertsteuer) berechnen: von 20:00 bis 06:00 Uhr, an Sonn- und Feiertagen sowie am 24. Dezember (an einem Werktag) bis 06:00 Uhr und ab 14:00 Uhr."
+			}
+		},
+		"CH": {
+			"hubTitle": "Notdienst-Apotheken in der Schweiz",
+			"system": "Es gibt keinen landesweiten Notdienstplan: Jeder Kanton organisiert seinen Apotheken-Notfalldienst, meist über seinen Apothekerverband, in Zonen, die sich abwechseln. Viele Apotheken im Notdienst öffnen auf Abruf statt die ganze Nacht; Genf bestimmt eine Apotheke, die Tag und Nacht geöffnet ist, und einige Kantone haben keine Notfallapotheke oder keine in der Nacht.",
+			"channels": {
+				"association": {
+					"label": "Apotheken-Notfalldienst, {name}"
+				},
+				"aerztefon": {
+					"label": "AERZTEFON, die medizinische Notrufnummer des Kantons",
+					"detail": "Tag und Nacht, für den ganzen Kanton: Es verbindet Sie mit den Apothekendiensten.",
+					"price": "Kostenlos"
+				},
+				"apoFon": {
+					"label": "Apotheken-Notrufnummer ApoFon",
+					"detail": "Verbindet Sie mit der Notfallapotheke.",
+					"price": "CHF 1,50 pro Minute"
+				},
+				"bernLine": {
+					"label": "Apothekennotruf",
+					"detail": "Für die Stadt Bern und die umliegenden Gemeinden.",
+					"price": "CHF 0,98 pro Minute"
+				},
+				"bielLine": {
+					"label": "Apothekentelefon der Stadt Biel/Bienne"
+				},
+				"zugLine": {
+					"label": "Apotheken Notfalldienst"
+				},
+				"fribourgLine": {
+					"label": "Notdienst-Telefon der Freiburger Apothekerschaft",
+					"detail": "Der Kanton ist in sechs Zonen eingeteilt.",
+					"price": "Kostenlos"
+				},
+				"mnz": {
+					"label": "Medizinische Notrufzentrale",
+					"detail": "Die offizielle 24-Stunden-Notrufzentrale von Basel-Stadt und Basel-Landschaft; sie gibt Auskunft über die Notfallapotheken von Basel-Landschaft."
+				},
+				"grLine": {
+					"label": "Auskunft zur Apotheke im Notdienst, vom Bündner Apothekerverband"
+				},
+				"aargauLine": {
+					"label": "Apotheken-Notfall-Nummer der Aargauer Apothekerschaft",
+					"detail": "Tag und Nacht: Sie nennt die regionale Apotheke, die gerade Notdienst hat.",
+					"price": "Kostenlos"
+				},
+				"thurgauLine": {
+					"label": "Notfallapotheken-Nummer, {name}",
+					"detail": "Sonn- und Feiertage, 8:00–18:00 Uhr."
+				},
+				"valaisLine": {
+					"label": "Telefon der Notdienstapotheken, {name}"
+				},
+				"centraleSante": {
+					"label": "Centrale santé",
+					"detail": "Die Gesundheitsnummer der Kantone Waadt und Neuenburg seit dem 2. November 2026: Außerhalb der Öffnungszeiten erreicht sie immer die Apotheke im Notdienst.",
+					"price": "Der Dienst ist kostenlos; es können die Gesprächsgebühren Ihres Anbieters anfallen."
+				},
+				"districtLine": {
+					"label": "Telefon der Notdienstapotheken, {name}"
+				},
+				"cantonPage": {
+					"label": "Notfalldienste: {name}"
+				},
+				"windowList": {
+					"label": "Die Liste der örtlichen Notfallapotheken im Schaufenster jeder Apotheke"
+				}
+			},
+			"notes": {
+				"emergencyItem": "Gibt eine offizielle Apotheke im Notdienst im Notfall außerhalb der regulären Öffnungszeiten ein Rezept ab, kommt nach dem nationalen Tarif eine Notfalldienst-Position (12 Taxpunkte) hinzu; die Uhrzeit wird auf dem Rezept vermerkt.",
+				"bernSurcharge": "In der Stadt Bern gilt von 21:00 bis 07:00 Uhr ein Notfallzuschlag von CHF 50; die Krankenversicherung übernimmt ihn bei verschriebenen Arzneimitteln, die sie vergütet.",
+				"luzernNight": "Nachts, ab 18:30 Uhr, verweist der Apothekerverband an den ärztlichen Notfalldienst oder an die Notfallpraxis des Luzerner Kantonsspitals.",
+				"schwyzNone": "Im Kanton Schwyz gibt es keine Notfallapotheke: Der Kanton verweist auf jene in Luzern, Zug und Zürich.",
+				"onCall": "Die Apotheken im Notdienst öffnen auf Abruf.",
+				"nonUrgentFee": "Das Öffnen der Apotheke für ein nicht dringendes Anliegen kostet CHF 50.",
+				"schaffhausenHours": "Seit dem 1. Juni 2025 decken die Apotheken mit ihren eigenen Öffnungszeiten Montag bis Samstag 07:00–20:00 Uhr sowie Sonn- und Feiertage 08:00–18:00 Uhr ab; außerhalb dieser Zeiten gibt es keine Notfallapotheke, und der Kanton verweist auf die Notfallpraxis und die Spitäler Schaffhausen.",
+				"ticinoOnCall": "Die Apotheke im Notdienst ist nicht rund um die Uhr geöffnet: Die Apothekerin oder der Apotheker ist über die Nummer des Circolo erreichbar.",
+				"neuchatelFee": "Es wird ein pauschaler Kostenbeitrag erhoben: Bringen Sie Ihre Krankenversicherungskarte mit.",
+				"geneveRota": "Die Apotheken im Notdienstplan von Pharma Genève sind an ihren Tagen von 08:00 bis 23:00 Uhr geöffnet; pharma24, die Notdienstapotheke des Kantons, ist Tag und Nacht geöffnet."
+			},
+			"emergency": {
+				"perMinute323": "Ärztlicher Notfalldienst, CHF 3,23 pro Minute",
+				"glarusNord": "Hausärztlicher Notfalldienst, Glarus Nord, 24 Stunden",
+				"glarus": "Hausärztlicher Notfalldienst, Glarus, 24 Stunden",
+				"glarusSued": "Hausärztlicher Notfalldienst, Glarus Süd, 24 Stunden",
+				"triage24h": "Notfall- und Triagenummer, 24 Stunden",
+				"stGallenCity": "Ärztlicher Notfalldienst, Stadt St. Gallen, CHF 2,80 pro Minute",
+				"nonVital": "Dringende, nicht lebensbedrohliche Versorgung, Tag und Nacht"
+			},
+			"designated": {
+				"allDay": "Täglich rund um die Uhr geöffnet"
+			}
+		},
+		"EE": {
+			"hubTitle": "Notdienst-Apotheken in Estland",
+			"system": "Es gibt keinen Notdienstplan: Die Apotheken legen ihre Öffnungszeiten selbst fest. Wo ein Kreis eine rund um die Uhr geöffnete Apotheke hat, hängt jede Apotheke dieses Kreises deren Namen und Standort aus.",
+			"channels": {
+				"countyNotice": {
+					"label": "Der Aushang in jeder Apotheke",
+					"detail": "Er nennt die 24-Stunden-Apotheke des Kreises, sofern es eine gibt."
+				}
+			},
+			"emergency": {
+				"familyDoctorLine": "Hausärztliche Beratungsnummer: Tag und Nacht auf Estnisch und Russisch, auf Englisch täglich 9:00–17:00 Uhr; zum normalen Tarif Ihres Anbieters",
+				"familyDoctorLineAbroad": "Hausärztliche Beratungsnummer, aus dem Ausland"
+			}
+		},
+		"PL": {
+			"hubTitle": "Notdienst-Apotheken in Polen",
+			"system": "Jeder Kreisvorstand legt die Öffnungszeiten der Apotheken fest und bestimmt, wo diese Nächte oder freie Tage nicht abdecken, per Jahresbeschluss Apotheken im Notdienst.",
+			"channels": {
+				"nfzLine": {
+					"label": "Patienteninformationstelefon des NFZ (Telefoniczna Informacja Pacjenta)",
+					"detail": "Tag und Nacht, jeden Tag: Es nennt Ihnen die Apotheke im Notdienst, die nächtliche und Feiertagsversorgung und die nächstgelegene Notaufnahme. Die Beraterinnen und Berater sprechen auch Englisch, Ukrainisch und Russisch.",
+					"price": "Kostenlos"
+				},
+				"nfzLineAbroad": {
+					"label": "Patienteninformationstelefon des NFZ, aus dem Ausland",
+					"price": "Zu den Tarifen Ihres Anbieters"
+				},
+				"citySchedule": {
+					"label": "Plan der Apothekenöffnungszeiten in {name}",
+					"detail": "Von der Stadt in ihrem öffentlichen Informationsbulletin veröffentlicht."
+				},
+				"krakow24h": {
+					"label": "24-Stunden-Apotheken in Krakau, von der Stadt"
+				}
+			},
+			"notes": {
+				"dutyHours": "Nach dem Gesetz umfasst ein Nachtdienst nur 2 aufeinanderfolgende Stunden zwischen 19:00 und 23:00 Uhr und ein Dienst an einem freien Tag 4 aufeinanderfolgende Stunden zwischen 10:00 und 18:00 Uhr; der Kreisvorstand kann längere Zeiten festlegen.",
+				"nightCare": "Die nächtliche und Feiertagsversorgung (nocna i świąteczna opieka zdrowotna) läuft werktags von 18:00 bis 8:00 Uhr und an Feiertagen rund um die Uhr, ohne Bindung an ein Einzugsgebiet."
+			},
+			"emergency": {
+				"tpk": "Teleberatungsplattform für den Erstkontakt: Montag bis Freitag 18:00–8:00 Uhr, an Wochenenden und Feiertagen 8:00–8:00 Uhr"
+			}
+		},
+		"NO": {
+			"hubTitle": "Notdienst-Apotheken in Norwegen",
+			"system": "Es gibt keinen landesweiten Notdienstplan: Die Apotheken legen ihre Öffnungszeiten selbst fest, und die Betriebserlaubnis einer Apotheke kann sie verpflichten, als Notdienstapotheke (vaktapotek) zu dienen. Jede Gemeinde hat einen ärztlichen Bereitschaftsdienst (legevakt), der Tag und Nacht geöffnet ist.",
+			"channels": {
+				"legevakt": {
+					"label": "Ärztlicher Bereitschaftsdienst (legevakt)",
+					"detail": "Verbindet Sie Tag und Nacht mit der örtlichen Legevakt-Zentrale.",
+					"price": "Kostenlos"
+				}
+			},
+			"notes": {
+				"legevaktFee": "Die Legevakt erhebt einen Eigenanteil (egenandel), außer Sie haben eine Befreiungskarte (frikort). Rufen Sie an, bevor Sie hingehen."
+			}
+		},
+		"IE": {
+			"hubTitle": "Notdienst-Apotheken in Irland",
+			"system": "Keine offizielle Seite beschreibt einen Notdienstplan der Apotheken. Außerhalb der Sprechzeiten läuft die dringende Versorgung über die örtlichen hausärztlichen Bereitschaftsdienste.",
+			"channels": {
+				"gpOutOfHours": {
+					"label": "Die Telefonnummer Ihrer Hausarztpraxis, außerhalb der Sprechzeiten",
+					"detail": "Die Bandansage nennt den örtlichen hausärztlichen Bereitschaftsdienst. Sie müssen einen Termin vereinbaren: Eine Sprechstunde ohne Termin gibt es nicht."
+				}
+			},
+			"notes": {
+				"gpOutOfHoursFees": "Der hausärztliche Bereitschaftsdienst ist mit einer Medical Card oder einer GP Visit Card kostenlos; andere Patientinnen und Patienten zahlen als Privatpatienten.",
+				"emergencySupply": "Im Notfall darf eine Apothekerin oder ein Apotheker bestimmte verschreibungspflichtige Arzneimittel unter Bedingungen ohne Rezept abgeben: Unter anderem muss Ihnen das Arzneimittel schon einmal verschrieben worden sein, die Abgabe reicht für höchstens 5 Tage, und die meisten Betäubungsmittel sind ausgeschlossen."
+			}
+		},
+		"FI": {
+			"hubTitle": "Notdienst-Apotheken in Finnland",
+			"system": "Es gibt keinen Notdienstplan und keine für den Notdienst bestimmte Apotheke: Jede Apotheke legt ihre Öffnungszeiten selbst fest und meldet sie der Gemeinde.",
+			"channels": {
+				"apteekkihaku": {
+					"label": "Apothekensuche des Finnischen Apothekerverbands (Apteekkihaku)",
+					"detail": "Nennt die Öffnungszeiten jeder Apotheke."
+				}
+			},
+			"notes": {
+				"alandNo116117": "Die 116117 ist auf Åland nicht erreichbar: Rufen Sie die Gesundheitsberatung der ÅHS an."
+			},
+			"emergency": {
+				"paivystysapu": "Päivystysapu: Beratung bei plötzlichen Gesundheitsproblemen, kostenlos, Tag und Nacht; beachten Sie die Hinweise für Ihr Gebiet",
+				"ahsAdvice": "Gesundheitsberatung der ÅHS (Sjukvårdsupplysning), täglich 08:00–20:00 Uhr"
+			}
+		},
+		"LT": {
+			"hubTitle": "Notdienst-Apotheken in Litauen",
+			"system": "Es gibt keinen Notdienstplan und keine für den Notdienst bestimmte Apotheke: Jede Apotheke muss an ihrem Eingang Name, Adresse und Telefonnummer der nächstgelegenen rund um die Uhr geöffneten Apotheke aushängen.",
+			"channels": {
+				"notice": {
+					"label": "Aushang am Eingang jeder Apotheke",
+					"detail": "Er nennt die nächstgelegene rund um die Uhr geöffnete Apotheke, mit Adresse und Telefonnummer."
+				}
+			},
+			"emergency": {
+				"fourServices": "Eine Nummer für vier Dienste: Polizei, medizinische Nothilfe, Feuerwehr und Rettung sowie Umweltschutz."
+			}
+		},
+		"SI": {
+			"hubTitle": "Notdienst-Apotheken in Slowenien",
+			"system": "Es gibt keinen Notdienstplan: Zwölf Notdienstapotheken, von der Apothekerkammer aufgeführt und von den öffentlichen Apothekeneinrichtungen und einem Konzessionär betrieben, sind nachts und am Wochenende dienstbereit, rund um die Uhr oder zu festgelegten Dienstzeiten.",
+			"channels": {
+				"lzs": {
+					"label": "Liste der Notdienstapotheken der Apothekerkammer Sloweniens",
+					"detail": "Mit einer Karte der Apotheken des Landes."
+				},
+				"institution": {
+					"label": "Seite zum Apothekennotdienst, {name}"
+				}
+			},
+			"notes": {
+				"ljubljanaUrgent": "Der Notdienst von Lekarna Ljubljana ist für dringende Fälle da: Er beliefert Rezepte, die am selben Tag ausgestellt oder als dringend gekennzeichnet wurden.",
+				"mariborSurcharge": "In der Lekarna Tabor in Maribor wird während der Notdienstzeiten auf jeden Artikel ein Notdienstzuschlag erhoben; Arzneimittel, Babynahrung, Nadeln, Spritzen und Kondome sind davon ausgenommen.",
+				"koperSurcharge": "In der Lekarna Koper wird auf jeden Artikel ein Zuschlag für den 24-Stunden-Dienst erhoben, außer auf verschreibungs- und apothekenpflichtige Arzneimittel und Verbandsmaterial."
+			},
+			"designated": {
+				"ljubljana": "Notdienst Montag bis Samstag 20:00–07:00 Uhr, an Sonn- und Feiertagen rund um die Uhr",
+				"allDay": "Täglich rund um die Uhr geöffnet",
+				"maribor": "Notdienst nachts 20:00–07:00 Uhr, samstags 13:00–20:00 Uhr und sonntags 07:00–20:00 Uhr",
+				"kranj": "Notdienst Montag bis Freitag 19:30–07:00 Uhr, samstags 13:00–19:30 Uhr und sonntags 07:00–19:30 Uhr",
+				"koper": "Notdienst Montag bis Freitag 19:00–07:30 Uhr, samstags 13:00–07:30 Uhr und sonntags 12:00–08:00 Uhr, mit einer Pause von 16:00 bis 16:30 Uhr"
+			}
+		},
+		"CY": {
+			"hubTitle": "Notdienst-Apotheken in Zypern",
+			"system": "Die Apotheken haben im Wechsel Notdienst, Ort für Ort und Datum für Datum: Der Apothekenrat veröffentlicht die Liste per Bekanntmachung im Amtsblatt, für die Gemeinden, die die Verordnung über die Öffnungszeiten der Apotheken erfasst.",
+			"channels": {
+				"councilLists": {
+					"label": "Listen der Notdienstapotheken des Apothekenrats",
+					"detail": "Veröffentlicht von den Pharmazeutischen Diensten des Gesundheitsministeriums, eine Liste pro Bezirk: Nikosia, Limassol, Larnaka, Paphos und Famagusta."
+				},
+				"openData": {
+					"label": "Offener Datensatz der Notdienstapotheken auf data.gov.cy",
+					"detail": "Eine Datei pro Bezirk, von den Pharmazeutischen Diensten."
+				},
+				"windowNotice": {
+					"label": "Aushang im Schaufenster jeder Apotheke",
+					"detail": "Bei Ladenschluss zeigt jede Apotheke in einem beleuchteten Schaufenster Name, Adresse und Telefonnummer der Notdienstapotheken."
+				}
+			},
+			"notes": {
+				"winterHours": "Vom 1. Oktober 2026 bis zum 30. April 2027 ist die Notdienstapotheke von 13:30 bis 15:00 Uhr und von 18:30 bis 22:00 Uhr geöffnet (mittwochs und samstags 13:30–22:00 Uhr), sonntags und an den aufgeführten Feiertagen 08:00–22:00 Uhr.",
+				"nightOnCall": "Von 22:00 bis 08:00 Uhr muss die Apothekerin oder der Apotheker im Notdienst telefonisch erreichbar sein, um jedes als dringend eingestufte Rezept zu beliefern; die Nummer wird vor Ladenschluss in einem beleuchteten Schaufenster ausgehängt.",
+				"unavailableProduct": "Ist ein verschriebenes Produkt in keiner Notdienstapotheke erhältlich, wird es mit „Μη διαθέσιμο φαρμακευτικό προϊόν“ gekennzeichnet, und jede Apotheke darf dann öffnen, um es abzugeben, außer bei Betäubungsmitteln."
+			},
+			"emergency": {
+				"ambulance": "Für einen Rettungswagen: kostenlos, von der Polizei angenommen."
+			}
+		},
+		"LV": {
+			"hubTitle": "Notdienst-Apotheken in Lettland",
+			"system": "Es gibt keinen Notdienstplan: Der Betrieb rund um die Uhr ist eine besondere Bedingung der Apothekenlizenz, eingetragen von der Staatlichen Arzneimittelagentur. Eine Gemeinde ohne 24-Stunden-Apotheke kann die Agentur bitten, unter ihren Apotheken eine Ausschreibung durchzuführen.",
+			"channels": {
+				"zvaMap": {
+					"label": "Apothekenkarte der Staatlichen Arzneimittelagentur",
+					"detail": "Der Filter „Diennakts aptieka 24h“ zeigt die Apotheken mit einer Lizenz für den Betrieb rund um die Uhr, markiert mit einem roten Symbol."
+				}
+			},
+			"notes": {
+				"nightWindow": "Eine rund um die Uhr geöffnete Apotheke muss an ihrem Eingang ein besonderes Fenster haben, um nachts zu bedienen und Zahlungen entgegenzunehmen."
+			},
+			"emergency": {
+				"noNetwork": "Wenn Leben oder Gesundheit in Gefahr sind, rufen Sie 113 oder 112 an; wählen Sie 112, wenn Ihr Anbieter kein Netz hat.",
+				"familyDoctors": "Hausärztliche Beratungsnummer: werktags 17:00–08:00 Uhr, an Wochenenden und Feiertagen rund um die Uhr. Sie gibt keine Kontaktdaten oder Adressen medizinischer Einrichtungen heraus."
+			},
+			"designated": {
+				"licensed24h": "Mit Lizenz für den Betrieb rund um die Uhr"
+			}
+		},
+		"SE": {
+			"hubTitle": "Notdienst-Apotheken in Schweden",
+			"system": "Es gibt keinen Notdienstplan und keine für den Notdienst bestimmte Apotheke: Der Inhaber jeder Apotheke entscheidet über Standort und Öffnungszeiten, und kein offizieller Dienst führt die nachts geöffneten Apotheken auf.",
+			"channels": {
+				"healthAdvice": {
+					"label": "Gesundheitsberatung per Telefon (1177)",
+					"detail": "Rund um die Uhr erreichbar."
+				},
+				"hospitalReferral": {
+					"label": "Länger geöffnete Apotheken, aufgeführt von {name}",
+					"detail": "Ein Hinweis eines Krankenhauses der Region Stockholm, darunter eine rund um die Uhr geöffnete Apotheke: keine offizielle Bestimmung zum Notdienst."
+				}
+			}
+		},
+		"MT": {
+			"hubTitle": "Notdienst-Apotheken in Malta",
+			"system": "Die Arzneimittelbehörde (Medicines Authority) gibt einen Plan der an Sonntagen, Feiertagen und Samstagen geöffneten Apotheken heraus: Malta und Gozo sind in nummerierte Gebiete eingeteilt, deren Apotheken sich abwechseln, und die Samstagspläne gelten nach Ortschaft.",
+			"channels": {
+				"roster": {
+					"label": "Apothekenplan der Arzneimittelbehörde",
+					"detail": "Sonntags-, Feiertags- und Samstagspläne zum Herunterladen."
+				},
+				"notice": {
+					"label": "Der Aushang an jeder geschlossenen Apotheke",
+					"detail": "Von der Straße aus sichtbar, nennt er Name und Adresse der geöffneten Apotheken des Bezirks."
+				}
+			},
+			"notes": {
+				"healthCentres": "Die Gesundheitszentren in Mosta, Floriana und Paola sind Tag und Nacht geöffnet; sie sind keine Apotheken."
+			},
+			"emergency": {
+				"notSure": "Wenn Sie nicht sicher sind, ob es ein Notfall ist",
+				"telemedicine": "Telemedizin der Primary HealthCare: hausärztliche Beratung per Telefon, Tag und Nacht; kein Notdienst"
+			}
+		},
+		"HR": {
+			"hubTitle": "Notdienst-Apotheken in Kroatien",
+			"system": "Es gibt keinen landesweiten Notdienstplan: Jede örtliche Apothekeneinrichtung bestimmt ihre eigenen Notdienst- oder Rund-um-die-Uhr-Apotheken, und eine Verordnung des Ministeriums legt die üblichen Öffnungszeiten der Apotheken fest.",
+			"channels": {
+				"zagrebCity": {
+					"label": "Notdienstapotheken der Stadt Zagreb",
+					"detail": "Fünf Apotheken der Gradska ljekarna Zagreb im Nachtdienst, 20:00–07:00 Uhr."
+				},
+				"gljz": {
+					"label": "Notdienstapotheken der Gradska ljekarna Zagreb",
+					"detail": "Tagdienst samstags 15:00–20:00 Uhr sowie an Sonn- und Feiertagen 07:00–20:00 Uhr; Nachtdienst 20:00–07:00 Uhr."
+				},
+				"split": {
+					"label": "Rund-um-die-Uhr-Apotheke, {name}",
+					"detail": "Ljekarna Lučac, Pupačićeva 4, täglich rund um die Uhr geöffnet."
+				},
+				"zadar": {
+					"label": "Notdienstapotheke, {name}",
+					"detail": "Ljekarna Jadran, Put Murvice 2, rund um die Uhr im Notdienst."
+				}
+			}
+		},
+		"NL": {
+			"hubTitle": "Notdienst-Apotheken in den Niederlanden",
+			"system": "Die Apotheken wechseln sich nicht ab: Außerhalb der Öffnungszeiten ist jede Apotheke an einem regionalen 24-Stunden-Dienst beteiligt, den eine Dienstapotheke (dienstapotheek) betreibt.",
+			"channels": {
+				"dienstapotheek": {
+					"label": "Suche nach Dienstapotheken auf apotheek.nl (KNMP)",
+					"detail": "Führt die regionalen Dienstapotheken mit ihren Telefonnummern und Öffnungszeiten auf."
+				}
+			},
+			"notes": {
+				"tariff": "Eine Dienstapotheke berechnet einen Selbstkostentarif, der höher ist als der einer gewöhnlichen Apotheke; Arzneimittel aus dem Basispaket der Krankenversicherung werden dennoch erstattet.",
+				"hours": "Die Öffnungszeiten der Dienstapotheken unterscheiden sich: Mehrere schließen um 23:00 Uhr, andere sind die ganze Nacht geöffnet.",
+				"huisartsenpost": "Wenden Sie sich außerhalb der hausärztlichen Sprechzeiten an den hausärztlichen Bereitschaftsdienst (huisartsenpost), bevor Sie in eine Notaufnahme gehen, außer in einer lebensbedrohlichen Situation (112). Seine Nummer ist regional: Sie steht auf der Website oder in der Bandansage Ihrer Hausarztpraxis. Die huisartsenpost wird nicht auf den Selbstbehalt (eigen risico) angerechnet, die Notaufnahme schon."
+			}
+		},
+		"BE": {
+			"hubTitle": "Notdienst-Apotheken in Belgien",
+			"system": "Jede Apotheke nimmt am Notdienstplan teil, den örtliche Berufsorganisationen aufstellen: Der Notdienst beginnt werktags um 19:00 Uhr, samstags um 13:00 Uhr und an Sonn- und Feiertagen um 09:00 Uhr und dauert jeweils bis 09:00 Uhr am nächsten Tag.",
+			"channels": {
+				"pharmacieBe": {
+					"label": "Notdienstsuche auf pharmacie.be / apotheek.be",
+					"detail": "Betrieben von den selbstständigen Apothekerinnen und Apothekern, rund um die Uhr."
+				},
+				"postedRota": {
+					"label": "An jeder Apotheke ausgehängte Notdienstliste",
+					"detail": "Von außen lesbar."
+				},
+				"phone0903": {
+					"label": "Telefonnummer der Notdienstapotheken",
+					"detail": "Rund um die Uhr.",
+					"price": "1,50 € pro Minute"
+				},
+				"nightLine": {
+					"label": "Nachtnummer des Gebiets {name}",
+					"detail": "Um zu erfahren, welche Apotheke nach 22:00 Uhr Notdienst hat."
+				}
+			},
+			"notes": {
+				"dutyHours": "Der Tagdienst dauert von 09:00 bis 22:00 Uhr, der Nachtdienst von 22:00 bis 09:00 Uhr.",
+				"hatch": "Nachts bedienen viele Apothekerinnen und Apotheker durch eine spezielle Notdienstklappe.",
+				"callAfter22": "In einigen Gebieten müssen Sie nach 22:00 Uhr eine Nummer anrufen, um zu erfahren, welche Apotheke Notdienst hat.",
+				"surcharge": "Mit Rezept darf Ihnen die Apothekerin oder der Apotheker keinen Notdienstzuschlag berechnen. Ohne Rezept kann während der Notdienstzeiten ein Zuschlag erhoben werden: Er wird von der Apotheke festgelegt, muss angemessen sein und deutlich ausgehängt werden.",
+				"dutyFee": "Für ein Rezept mit mindestens einem erstattungsfähigen Arzneimittel zahlt die Krankenversicherung (INAMI-RIZIV), nicht die Patientin oder der Patient, der Apotheke ein Notdiensthonorar von 6,72 € pro Besuch."
+			},
+			"emergency": {
+				"doctorOnCall": "Ärztlicher Bereitschaftsdienst für nicht dringende, ungeplante Versorgung, zum Ortstarif: in den meisten Teilen Belgiens verfügbar, noch nicht überall.",
+				"foreignSim": "Die Nummer des ärztlichen Bereitschaftsdienstes von einer ausländischen SIM-Karte aus."
+			}
+		},
+		"DK": {
+			"hubTitle": "Notdienst-Apotheken in Dänemark",
+			"system": "Die Dänische Arzneimittelbehörde bestimmt auf Empfehlung der Regionen Notdienstapotheken (vagtapoteker), jede auf einer Liste mit Öffnungszeiten. Zwischen Mitternacht und 06:00 Uhr ist nur die Steno Apotek in Kopenhagen geöffnet.",
+			"channels": {
+				"agencyList": {
+					"label": "Liste der Notdienstapotheken der Dänischen Arzneimittelbehörde",
+					"detail": "Nach Region, gültig seit dem 1. Januar 2023."
+				},
+				"apoteket": {
+					"label": "Notdienstapotheken auf apoteket.dk (Dänischer Apothekerverband)",
+					"detail": "Seine Apothekensuche zeigt Öffnungszeiten und Notdienststatus."
+				},
+				"pharmacyAdvice": {
+					"label": "Apotheken-Beratungstelefon",
+					"detail": "Rund um die Uhr, per Telefon oder Chat."
+				},
+				"notice": {
+					"label": "Aushang am Eingang jeder Apotheke",
+					"detail": "Er nennt die nächstgelegene Notdienstapotheke."
+				},
+				"regionList": {
+					"label": "Notdienstapotheken, {name}"
+				}
+			},
+			"notes": {
+				"night": "Zwischen Mitternacht und 06:00 Uhr sind alle Apotheken außer der Steno Apotek geschlossen: Dann geben die ärztlichen Bereitschaftsdienste und Notaufnahmen der Regionen notwendige Arzneimittel aus.",
+				"delivery": "Eine Notdienstapotheke muss Arzneimittel kostenlos liefern, wenn ein regionaler ärztlicher Bereitschaftsdienst die Lieferung anordnet.",
+				"nightFee": "Für Rezepte, die nicht am selben Tag ausgestellt wurden, fällt eine Notdienstgebühr (vagtgebyr) an: werktags 20:00–08:30 Uhr, samstags 17:00–08:30 Uhr sowie an Sonn- und Feiertagen."
+			},
+			"emergency": {
+				"nordjylland": "Ärztlicher Bereitschaftsdienst (lægevagt) der Region Nordjylland, 16:00–08:00 Uhr.",
+				"midtjylland": "Ärztlicher Bereitschaftsdienst (lægevagt) der Region Midtjylland: werktags 16:00–08:00 Uhr, an Wochenenden und Feiertagen rund um die Uhr.",
+				"hovedstaden": "Notfalltelefon (akuttelefon) der Hauptstadtregion (Region Hovedstaden).",
+				"sjaelland": "Ärztlicher Bereitschaftsdienst (lægevagt) der Region Seeland (Region Sjælland): Rufen Sie an, bevor Sie hingehen."
+			},
+			"designated": {
+				"national24h": "Rund um die Uhr geöffnet: die landesweite 24-Stunden-Apotheke",
+				"listA": "Liste A: täglich 06:00–24:00 Uhr",
+				"listAX": "Liste AX: eine Ausnahme von Liste A",
+				"listB": "Liste B: werktags 08:00–21:00 Uhr; samstags 08:00–09:00 und 18:00–21:00 Uhr; sonntags und an Schließtagen 10:00–15:00 Uhr",
+				"listC": "Liste C: werktags 08:00–19:00 Uhr; samstags 08:00–09:00 und 16:00–18:00 Uhr; sonntags 10:00–13:00 Uhr",
+				"listCX": "Liste CX: an Sonn- und Feiertagen 10:00–13:00 Uhr"
+			}
+		},
+		"SK": {
+			"hubTitle": "Notdienst-Apotheken in der Slowakei",
+			"system": "Die Apotheken haben im Wechsel Notdienst: Jede selbstverwaltete Region organisiert ihn mit der Slowakischen Apothekerkammer und veröffentlicht den Plan mindestens einen Monat im Voraus, mit jedem Datum, jeder Uhrzeit und jeder Apotheke.",
+			"channels": {
+				"eVuc": {
+					"label": "Pläne des Apothekennotdienstes auf e-VÚC",
+					"detail": "Das gemeinsame Portal der Regionen: monatliche Pläne nach Bezirk."
+				}
+			},
+			"notes": {
+				"hoursVary": "Die Notdienstzeiten unterscheiden sich je nach Bezirk und stehen in jedem Plan; viele Notdienste finden nur abends statt.",
+				"outpatientService": "Bei einem plötzlichen, nicht lebensbedrohlichen Zustand ist der ambulante Bereitschaftsdienst (ambulantná pohotovostná služba) an Werktagen von 16:00 bis 22:00 Uhr und an freien Tagen von 07:00 bis 22:00 Uhr geöffnet; seine Pläne stehen ebenfalls auf e-VÚC.",
+				"fees": "Die gesetzliche Liste der Patientengebühren sieht 2 € für einen Besuch beim ambulanten Bereitschaftsdienst vor und keine Gebühr für den Apothekennotdienst."
+			}
+		},
+		"IS": {
+			"hubTitle": "Notdienst-Apotheken in Island",
+			"system": "Es gibt keinen Notdienstplan und keine für den Notdienst bestimmte Apotheke: Die Apotheken haben werktags meist von 10:00 bis 18:00 Uhr geöffnet, und ein Inhaber kann länger öffnen.",
+			"channels": {
+				"line1700": {
+					"label": "Gesundheitsnummer 1700",
+					"detail": "Pflegerische Beratung bei dringenden Anliegen, rund um die Uhr, landesweit."
+				},
+				"heilsuveraChat": {
+					"label": "Webchat von Heilsuvera"
+				}
+			},
+			"notes": {
+				"doctorStock": "Wo in der Gegend keine Apotheke geöffnet ist, kann eine Apotheke Arzneimittel bei einem Arzt hinterlegen, der sie außerhalb der Öffnungszeiten abgibt.",
+				"laeknavaktin": "Im Hauptstadtgebiet ist Læknavaktin, der hausärztliche Bereitschaftsdienst, werktags von 17:00 bis 22:00 Uhr und an Wochenenden und Feiertagen von 09:00 bis 22:00 Uhr geöffnet; Hausbesuche werden über die 1700 angefragt und enden vor 23:30 Uhr."
+			}
+		}
 	}
 }

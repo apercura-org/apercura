@@ -2250,5 +2250,108 @@
 		"published": "Udgivet",
 		"updated": "Opdateret",
 		"checked": "Kontrolleret"
+	},
+	"DutyInfo": {
+		"trail": "Vagtapoteker",
+		"title": "Vagtapotek i {place}",
+		"metaTitle": "Vagtapotek i {place}",
+		"metaTitleShort": "Vagtapotek, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# apotek} other {# apoteker}} i {place}, og hvem du kan spørge om, hvilket der har vagt om natten, på søndage og helligdage: {channel}.",
+		"metaDescriptionNone": "Hvem du kan spørge om, hvilket apotek der har vagt i {place} om natten, på søndage og helligdage: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Hvilket apotek der har åbent i {place} om natten, på søndage og helligdage, og hvem du kan spørge.",
+		"noRota": "Apercura modtager ikke vagtplanen for {place}: de officielle tjenester nedenfor fortæller dig, hvilket apotek der har vagt. Ring til apoteket, før du tager derhen.",
+		"hubLead": "Hvordan apotekerne skiftes til at have vagt, hvem du kan spørge om, hvilket der har åbent om natten, på søndage og helligdage, og alarmnumrene.",
+		"hubNotice": "Apercura modtager ikke dette lands vagtplaner: de officielle tjenester nedenfor fortæller dig, hvilket apotek der har vagt. Ring til apoteket, før du tager derhen.",
+		"systemHeading": "Sådan fungerer vagtordningen",
+		"channelsHeading": "Hvem du kan spørge",
+		"channelsIntro": "De officielle tjenester, der fortæller dig, hvilket apotek der har vagt.",
+		"channelsMarketIntro": "Ingen officiel side nævner en tjeneste alene for {place}: her er tjenesterne for hele landet.",
+		"localHeading": "Lokale tjenester",
+		"localIntro": "Tjenesterne i en region, en provins eller en by, sådan som deres officielle sider angiver dem.",
+		"designatedHeading": "Apoteker udpeget til vagt",
+		"designatedIntro": "De apoteker, som sundhedsmyndighederne udpeger til at have åbent uden for normal åbningstid.",
+		"pharmaciesHeading": "Apoteker i {place}",
+		"pharmaciesIntro": "Apotekerne i {place} i oversigten. Uden for deres åbningstid har kun vagtapoteket åbent: spørg tjenesterne ovenfor, hvilket det er.",
+		"pharmaciesNone": "Oversigten har intet apotek i {place}: tjenesterne ovenfor fortæller dig, hvilket apotek i nærheden der har vagt.",
+		"listingLink": "Alle apoteker i {place}",
+		"nightHeading": "Om natten, på søndage og helligdage",
+		"callFirst": "Ring til apoteket, før du tager derhen: en vagtplan kan ændres med kort varsel.",
+		"emergencyHeading": "Alarmnumre",
+		"emergencyIntro": "I en nødsituation skal du ikke lede efter et apotek: ring.",
+		"emergency": {
+			"emergency": "Europæisk alarmnummer",
+			"medical": "Medicinske nødsituationer",
+			"police": "Politi",
+			"fire": "Brandvæsen",
+			"deaf": "Nødopkald for døve og hørehæmmede",
+			"outOfHours": "Lægehjælp uden for dagtid",
+			"advice": "Sundhedsrådgivning på telefon",
+			"poison": "Giftinformation"
+		},
+		"price": "Pris:",
+		"call": "Ring {number}",
+		"text": "Send sms til {number}",
+		"open": "Åbn {site}",
+		"source": "Kilde: <link>{publisher}</link>, kontrolleret {date}",
+		"areasHeading": "Efter område",
+		"areasIntro": "Apotekerne i hvert område, og hvem du kan spørge der.",
+		"townsHeading": "Efter by",
+		"townsIntro": "Apotekerne i hver by, og hvem du kan spørge der.",
+		"nearbyHeading": "Byer i nærheden",
+		"nearbyIntro": "Byerne omkring med apoteker i oversigten.",
+		"otherAreasHeading": "Andre områder",
+		"otherAreasIntro": "Apercura modtager ikke vagtplanen for disse områder: deres sider fortæller, hvem du kan spørge.",
+		"count": "{count, plural, one {# apotek} other {# apoteker}}",
+		"linksLabel": "Relaterede sider",
+		"link": "Vagtapoteker: hvem du kan spørge om natten og på søndage",
+		"linkIn": "Vagtapotek i {place}: hvem du kan spørge om natten og på søndage"
+	},
+	"DutyMarkets": {
+		"DK": {
+			"hubTitle": "Vagtapoteker i Danmark",
+			"system": "Lægemiddelstyrelsen udpeger vagtapoteker efter indstilling fra regionerne, hver på en liste med åbningstider. Mellem midnat og kl. 06.00 har kun Steno Apotek i København åbent.",
+			"channels": {
+				"agencyList": {
+					"label": "Lægemiddelstyrelsens liste over vagtapoteker",
+					"detail": "Efter region, gældende fra 1. januar 2023."
+				},
+				"apoteket": {
+					"label": "Vagtapoteker på apoteket.dk (Danmarks Apotekerforening)",
+					"detail": "Apotekssøgningen viser åbningstider og vagtstatus."
+				},
+				"pharmacyAdvice": {
+					"label": "Apotekernes rådgivningslinje",
+					"detail": "Døgnet rundt, på telefon eller chat."
+				},
+				"notice": {
+					"label": "Opslag ved indgangen til alle apoteker",
+					"detail": "Det oplyser, hvor det nærmeste vagtapotek ligger."
+				},
+				"regionList": {
+					"label": "Vagtapoteker i {name}"
+				}
+			},
+			"notes": {
+				"night": "Mellem midnat og kl. 06.00 er alle apoteker undtagen Steno Apotek lukket: regionernes lægevagter og akutmodtagelser udleverer da nødvendig medicin.",
+				"delivery": "Et vagtapotek skal levere medicin gratis, når en regional lægevagt bestiller levering.",
+				"nightFee": "Der betales et vagtgebyr for recepter, der ikke er udstedt samme dag: på hverdage kl. 20.00–08.30, på lørdage kl. 17.00–08.30 og på søn- og helligdage."
+			},
+			"emergency": {
+				"nordjylland": "Lægevagten i Region Nordjylland, kl. 16.00–08.00.",
+				"midtjylland": "Lægevagten i Region Midtjylland: hverdage kl. 16.00–08.00, døgnet rundt i weekender og på helligdage.",
+				"hovedstaden": "Akuttelefonen i Region Hovedstaden.",
+				"sjaelland": "Lægevagten i Region Sjælland: ring, før du tager derhen."
+			},
+			"designated": {
+				"national24h": "Åbent døgnet rundt: det landsdækkende døgnapotek",
+				"listA": "Liste A: kl. 06.00–24.00 alle dage",
+				"listAX": "Liste AX: en undtagelse fra liste A",
+				"listB": "Liste B: hverdage kl. 08.00–21.00; lørdage kl. 08.00–09.00 og 18.00–21.00; søndage og lukkedage kl. 10.00–15.00",
+				"listC": "Liste C: hverdage kl. 08.00–19.00; lørdage kl. 08.00–09.00 og 16.00–18.00; søndage kl. 10.00–13.00",
+				"listCX": "Liste CX: søn- og helligdage kl. 10.00–13.00"
+			}
+		}
 	}
 }

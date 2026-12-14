@@ -2400,5 +2400,79 @@
 		"published": "Zverejnené",
 		"updated": "Aktualizované",
 		"checked": "Overené"
+	},
+	"DutyInfo": {
+		"trail": "Lekárenská pohotovosť",
+		"title": "Lekárenská pohotovosť – {place}",
+		"metaTitle": "Lekárenská pohotovosť – {place}",
+		"metaTitleShort": "Lekárenská pohotovosť, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# lekáreň} few {# lekárne} many {# lekárne} other {# lekární}} v lokalite {place} a koho sa opýtať, ktorá lekáreň má pohotovosť v noci, v nedeľu a vo sviatok: {channel}.",
+		"metaDescriptionNone": "Koho sa opýtať, ktorá lekáreň má v lokalite {place} pohotovosť v noci, v nedeľu a vo sviatok: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Ktorá lekáreň slúži v lokalite {place} v noci, v nedeľu a vo sviatok a koho sa opýtať.",
+		"noRota": "Apercura nedostáva rozpis lekárenskej pohotovosti pre lokalitu {place}: ktorá lekáreň má pohotovosť, vám povedia oficiálne služby uvedené nižšie. Pred cestou lekárni zavolajte.",
+		"hubLead": "Ako sa lekárne striedajú v pohotovosti, koho sa opýtať, ktorá slúži v noci, v nedeľu a vo sviatok, a čísla tiesňového volania.",
+		"hubNotice": "Apercura nedostáva rozpisy lekárenskej pohotovosti v tejto krajine: ktorá lekáreň má pohotovosť, vám povedia oficiálne služby uvedené nižšie. Pred cestou lekárni zavolajte.",
+		"systemHeading": "Ako funguje lekárenská pohotovosť",
+		"channelsHeading": "Koho sa opýtať",
+		"channelsIntro": "Oficiálne služby, ktoré vám povedia, ktorá lekáreň má pohotovosť.",
+		"channelsMarketIntro": "Žiadna oficiálna stránka neuvádza službu len pre lokalitu {place}: toto sú služby pre celú krajinu.",
+		"localHeading": "Miestne služby",
+		"localIntro": "Služby kraja, okresu alebo mesta, ako ich uvádzajú ich oficiálne stránky.",
+		"designatedHeading": "Lekárne určené na pohotovosť",
+		"designatedIntro": "Lekárne, ktoré zdravotnícke orgány určujú na službu mimo bežných otváracích hodín.",
+		"pharmaciesHeading": "Lekárne v lokalite {place}",
+		"pharmaciesIntro": "Lekárne v lokalite {place} uvedené v adresári. Mimo ich otváracích hodín slúži len tá, ktorá má pohotovosť: ktorá to je, vám povedia služby uvedené vyššie.",
+		"pharmaciesNone": "Adresár neuvádza v lokalite {place} žiadnu lekáreň: ktorá lekáreň v okolí má pohotovosť, vám povedia služby uvedené vyššie.",
+		"listingLink": "Všetky lekárne v lokalite {place}",
+		"nightHeading": "V noci, v nedeľu a vo sviatok",
+		"callFirst": "Pred cestou lekárni zavolajte: rozpis sa môže zmeniť aj na poslednú chvíľu.",
+		"emergencyHeading": "Čísla tiesňového volania",
+		"emergencyIntro": "V naliehavom prípade lekáreň nehľadajte: volajte.",
+		"emergency": {
+			"emergency": "Jednotné európske číslo tiesňového volania",
+			"medical": "Záchranná zdravotná služba",
+			"police": "Polícia",
+			"fire": "Hasiči",
+			"deaf": "Tiesňové volanie pre nepočujúcich a nedoslýchavých",
+			"outOfHours": "Ambulantná pohotovostná služba",
+			"advice": "Zdravotná poradenská linka",
+			"poison": "Toxikologické informácie"
+		},
+		"price": "Cena:",
+		"call": "Zavolať na {number}",
+		"text": "Poslať SMS na {number}",
+		"open": "Otvoriť {site}",
+		"source": "Zdroj: <link>{publisher}</link>, overené {date}",
+		"areasHeading": "Podľa oblasti",
+		"areasIntro": "Lekárne v jednotlivých oblastiach a koho sa tam opýtať.",
+		"townsHeading": "Podľa obce",
+		"townsIntro": "Lekárne v jednotlivých obciach a koho sa tam opýtať.",
+		"nearbyHeading": "Okolité obce",
+		"nearbyIntro": "Okolité obce s lekárňami v adresári.",
+		"otherAreasHeading": "Ďalšie oblasti",
+		"otherAreasIntro": "Apercura nedostáva rozpis lekárenskej pohotovosti v týchto oblastiach: koho sa opýtať, uvádzajú ich stránky.",
+		"count": "{count, plural, one {# lekáreň} few {# lekárne} many {# lekárne} other {# lekární}}",
+		"linksLabel": "Súvisiace stránky",
+		"link": "Lekárenská pohotovosť: koho sa opýtať v noci a v nedeľu",
+		"linkIn": "Lekárenská pohotovosť – {place}: koho sa opýtať v noci a v nedeľu"
+	},
+	"DutyMarkets": {
+		"SK": {
+			"hubTitle": "Lekárenská pohotovosť na Slovensku",
+			"system": "Lekárne vykonávajú lekárenskú pohotovostnú službu podľa rozpisu: každý samosprávny kraj ju organizuje so Slovenskou lekárnickou komorou a rozpis zverejňuje najmenej mesiac vopred, s každým dátumom, hodinou a lekárňou.",
+			"channels": {
+				"eVuc": {
+					"label": "Rozpisy lekárenskej pohotovostnej služby na e-VÚC",
+					"detail": "Spoločný portál krajov: mesačné rozpisy podľa okresov."
+				}
+			},
+			"notes": {
+				"hoursVary": "Hodiny pohotovosti sa líšia podľa okresu a uvádza ich každý rozpis; mnohé pohotovosti sú len večer.",
+				"outpatientService": "Pri náhlej zmene zdravotného stavu, ktorá neohrozuje život, je ambulantná pohotovostná služba otvorená v pracovné dni od 16:00 do 22:00 a v dňoch pracovného pokoja od 07:00 do 22:00; jej rozpisy sú tiež na e-VÚC.",
+				"fees": "Zákonný zoznam poplatkov, ktoré platí pacient, obsahuje 2 € za návštevu ambulantnej pohotovostnej služby a žiadny poplatok za lekárenskú pohotovostnú službu."
+			}
+		}
 	}
 }

@@ -75,6 +75,11 @@ const BUDGETS_KB: Record<string, number> = {
 	// Cyprus's pharmacies on duty (synthetic rota): server-rendered for each request, no island
 	// of their own.
 	"/cy/diimerevonta-farmakeia/eparchia-lefkosias/strovolos": 60,
+	// The guide pages of on-duty pharmacies (no rota read there): a commune's, a department's, a
+	// market's hub without place pages.
+	"/fr/pharmacie-de-garde/69-rhone/lyon": 60,
+	"/de/apotheken-notdienst/landkreis-havelland": 60,
+	"/at/apotheken-notdienst": 60,
 	// Iceland (synthetic fixtures): a pharmacy, a municipality's listing, the home.
 	"/is/starfsstod/daemaapotek-reykjavik-1-aa7f96ece12": 61,
 	"/is/lyfjabudir/hofudborgarsvaedid/reykjavik": 60,
