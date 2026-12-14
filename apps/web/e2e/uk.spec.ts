@@ -137,7 +137,9 @@ test("a wrong name part redirects to the canonical UK slug, and a Welsh code sta
 
 test("a region's listing links its local authorities, an authority its towns", async ({ page }) => {
 	await page.goto(REGION);
-	await expect(page.getByRole("heading", { level: 1 })).toHaveText("GP practices in North East");
+	await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+		"GP practices in the North East",
+	);
 	await expect(page.getByRole("link", { name: /^Stockton-on-Tees/ }).first()).toHaveAttribute(
 		"href",
 		LISTING,

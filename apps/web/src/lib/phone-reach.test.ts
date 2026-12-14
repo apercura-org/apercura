@@ -174,6 +174,8 @@ const VALUES = {
 	occupation: "kind",
 	listing: "Kind",
 	place: "Place",
+	placeAt: "in Place",
+	placeOf: "of Place",
 	count: 3,
 	page: 2,
 	pages: 4,

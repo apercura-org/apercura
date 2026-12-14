@@ -34,7 +34,7 @@
 		"unlistedBody": "In Deutschland enthält das Verzeichnis Krankenhäuser, psychiatrische Kliniken, Kinderkliniken, Vorsorge- und Reha-Kliniken, die Apotheken in Thüringen, Brandenburg und Berlin, die Pflegeheime in Berlin, Brandenburg, Hamburg, Nordrhein-Westfalen und Thüringen, die Hospize in Berlin und Thüringen und die Arzt-, Zahnarzt-, psychotherapeutischen und Physiotherapiepraxen, die OpenStreetMap führt: Arztpraxen aus OpenStreetMap, noch nicht vollständig. Andere Gesundheitsberufe sind noch nicht aufgeführt. Suchen Sie nach dem Namen einer Einrichtung oder Praxis oder durchsuchen Sie das Verzeichnis.",
 		"departmentPlace": "Kreis",
 		"bookingNotOpen": "In Deutschland bietet Apercura keine Online-Terminbuchung an: {phone, select, yes {Rufen Sie die Einrichtung an.} other {Wenden Sie sich direkt an die Einrichtung.}}",
-		"outsidePlace": "Außerhalb von {where}",
+		"outsidePlace": "Außerhalb {whereOf}",
 		"rppsBody": "Diese Kennung ist ungültig, oder die Einrichtung hat keine öffentliche Seite: Das Verzeichnis enthält Krankenhäuser, Reha-Kliniken, die Praxen aus OpenStreetMap und, für einige Länder, Apotheken, Pflegeheime und Hospize. Die Leitung einer Einrichtung kann ihre Seite trotzdem finden und beanspruchen.",
 		"distance": "Etwa {km} km entfernt"
 	},
@@ -87,9 +87,9 @@
 	},
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
-		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
+		"metaTitlePlace": "{name}, {occupation} {placeAt} · Apercura",
 		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Honorare} other {Adresse und Honorare}}} other {{phone, select, yes {Adresse und Telefon} other {Adresse}}}}, nach offenen amtlichen Verzeichnissen.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Honorare} other {Adresse und Honorare}}} other {{phone, select, yes {Adresse und Telefon} other {Adresse}}}}, nach offenen amtlichen Verzeichnissen.",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Honorare} other {Adresse und Honorare}}} other {{phone, select, yes {Adresse und Telefon} other {Adresse}}}}, nach offenen amtlichen Verzeichnissen.",
 		"unknownProfession": "Einrichtung",
 		"professionHeading": "Einrichtung",
 		"unnamedPlace": "Einrichtung",
@@ -104,14 +104,14 @@
 			"contactLink": "Kein Nachweis zur Hand? Kontaktieren Sie uns"
 		},
 		"ring": {
-			"heading": "Weitere Einrichtungen: {occupation} in {place}"
+			"heading": "Weitere Einrichtungen: {occupation} {placeAt}"
 		}
 	},
 	"Listing": {
 		"count": "{count, plural, one {# Einrichtung} other {# Einrichtungen}}",
-		"metaTitle": "{count, plural, one {{listing} in {place}: # Einrichtung · Apercura} other {{listing} in {place}: # Einrichtungen · Apercura}}",
-		"metaDescription": "{count, plural, one {# Einrichtung unter „{occupation}“ in {place}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Honorare} other {Adresse und Honorare}}} other {{phone, select, yes {Adresse und Telefon} other {Adresse}}}}, nach offenen amtlichen Verzeichnissen.} other {# Einrichtungen unter „{occupation}“ in {place}: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Honorare} other {Adressen und Honorare}}} other {{phone, select, yes {Adressen und Telefonnummern} other {Adressen}}}}, nach offenen amtlichen Verzeichnissen.}}",
-		"lead": "{count, plural, one {Die offenen amtlichen Verzeichnisse führen unter dieser Rubrik # Einrichtung in {place}.} other {Die offenen amtlichen Verzeichnisse führen unter dieser Rubrik # Einrichtungen in {place}.}}",
+		"metaTitle": "{count, plural, one {{listing} {placeAt}: # Einrichtung · Apercura} other {{listing} {placeAt}: # Einrichtungen · Apercura}}",
+		"metaDescription": "{count, plural, one {# Einrichtung unter „{occupation}“ {placeAt}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Honorare} other {Adresse und Honorare}}} other {{phone, select, yes {Adresse und Telefon} other {Adresse}}}}, nach offenen amtlichen Verzeichnissen.} other {# Einrichtungen unter „{occupation}“ {placeAt}: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Honorare} other {Adressen und Honorare}}} other {{phone, select, yes {Adressen und Telefonnummern} other {Adressen}}}}, nach offenen amtlichen Verzeichnissen.}}",
+		"lead": "{count, plural, one {Die offenen amtlichen Verzeichnisse führen unter dieser Rubrik # Einrichtung {placeAt}.} other {Die offenen amtlichen Verzeichnisse führen unter dieser Rubrik # Einrichtungen {placeAt}.}}",
 		"practitionersHeading": "{count, plural, one {Die Einrichtung} other {Die # Einrichtungen}}",
 		"columns": {
 			"practitioner": "Einrichtung"
@@ -119,19 +119,19 @@
 		"facts": {
 			"sources": "Statistisches Bundesamt (Destatis); Apotheken, Pflegeheime und Hospize: die offenen Listen der Länder; Praxen: © OpenStreetMap contributors, ODbL"
 		},
-		"communesHeading": "{listing}: Gemeinden in {place}",
+		"communesHeading": "{listing}: Gemeinden {placeAt}",
 		"nearbyHeading": "{listing}: Gemeinden in der Nähe",
-		"authoritiesHeading": "{listing}: Kreise in {place}",
+		"authoritiesHeading": "{listing}: Kreise {placeAt}",
 		"hubMetaTitle": "{count, plural, one {{listing} in Deutschland: # Einrichtung · Apercura} other {{listing} in Deutschland: # Einrichtungen · Apercura}}",
 		"hubMetaDescription": "{count, plural, one {# Einrichtung unter „{occupation}“ in Deutschland, nach Kreis: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Honorare} other {Adresse und Honorare}}} other {{phone, select, yes {Adresse und Telefon} other {Adresse}}}}, nach offenen amtlichen Verzeichnissen.} other {# Einrichtungen unter „{occupation}“ in Deutschland, nach Kreis: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Honorare} other {Adressen und Honorare}}} other {{phone, select, yes {Adressen und Telefonnummern} other {Adressen}}}}, nach offenen amtlichen Verzeichnissen.}}",
 		"hubTitle": "{listing} in Deutschland",
 		"hubLead": "{count, plural, one {Die offenen amtlichen Verzeichnisse führen unter dieser Rubrik # Einrichtung in Deutschland.} other {Die offenen amtlichen Verzeichnisse führen unter dieser Rubrik # Einrichtungen in Deutschland.}}",
 		"departmentsHeading": "{listing} nach Kreis",
 		"departmentsIntro": "Wählen Sie einen Kreis oder eine kreisfreie Stadt, um seine Gemeinden und Einrichtungen zu sehen.",
-		"metaDescriptionPage": "{count, plural, one {Seite {page} von {pages}: # Einrichtung unter „{occupation}“ in {place}.} other {Seite {page} von {pages}: # Einrichtungen unter „{occupation}“ in {place}.}}",
-		"metaDescriptionPageRange": "{count, plural, one {Seite {page} von {pages}, {first} bis {last}: # Einrichtung unter „{occupation}“ in {place}.} other {Seite {page} von {pages}, {first} bis {last}: # Einrichtungen unter „{occupation}“ in {place}.}}",
+		"metaDescriptionPage": "{count, plural, one {Seite {page} von {pages}: # Einrichtung unter „{occupation}“ {placeAt}.} other {Seite {page} von {pages}: # Einrichtungen unter „{occupation}“ {placeAt}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Seite {page} von {pages}, {first} bis {last}: # Einrichtung unter „{occupation}“ {placeAt}.} other {Seite {page} von {pages}, {first} bis {last}: # Einrichtungen unter „{occupation}“ {placeAt}.}}",
 		"hubMetaTitleShort": "{listing} in Deutschland · Apercura",
-		"allSpecialties": "Alle Arten von Einrichtungen in {place}"
+		"allSpecialties": "Alle Arten von Einrichtungen {placeAt}"
 	},
 	"Directory": {
 		"metaTitle": "Krankenhäuser, Kliniken und Praxen nach Ort · Apercura",
@@ -139,14 +139,14 @@
 		"lead": "{count, plural, one {# Einrichtung, nach Land und Kreis.} other {# Einrichtungen, nach Land und Kreis.}}",
 		"otherRegion": "Weitere Orte",
 		"emptyBody": "Die Verzeichnisse wurden auf diesem Server noch nicht importiert. Schauen Sie nach dem nächsten Import wieder vorbei.",
-		"placeMetaTitle": "Krankenhäuser, Arztpraxen, Apotheken und Pflegeheime in {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# Einrichtung in {place}, nach Art, nach offenen amtlichen Verzeichnissen.} other {# Einrichtungen in {place}, nach Art, nach offenen amtlichen Verzeichnissen.}}",
-		"placeTitle": "Einrichtungen in {place}",
-		"placeLead": "{count, plural, one {# Einrichtung in {place}.} other {# Einrichtungen in {place}.}}",
+		"placeMetaTitle": "Krankenhäuser, Arztpraxen, Apotheken und Pflegeheime {placeAt} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# Einrichtung {placeAt}, nach Art, nach offenen amtlichen Verzeichnissen.} other {# Einrichtungen {placeAt}, nach Art, nach offenen amtlichen Verzeichnissen.}}",
+		"placeTitle": "Einrichtungen {placeAt}",
+		"placeLead": "{count, plural, one {# Einrichtung {placeAt}.} other {# Einrichtungen {placeAt}.}}",
 		"specialtiesHeading": "Nach Art der Einrichtung",
-		"communesHeading": "Gemeinden in {place}",
-		"authoritiesHeading": "Kreise in {place}",
-		"placeMetaTitleShort": "Einrichtungen in {place} · Apercura"
+		"communesHeading": "Gemeinden {placeAt}",
+		"authoritiesHeading": "Kreise {placeAt}",
+		"placeMetaTitleShort": "Einrichtungen {placeAt} · Apercura"
 	},
 	"OgImage": {
 		"runningHead": "Offenes Verzeichnis der Krankenhäuser, Kliniken und Praxen",

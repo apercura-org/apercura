@@ -75,7 +75,7 @@
 	},
 	"PractitionerPage": {
 		"metaDescription": "{name}, {occupation}: Ordination und Kontaktdaten aus den offenen Ärztelisten der Länder.{fees, select, sector {} other {}}",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: Ordination und Kontaktdaten aus den offenen Ärztelisten der Länder.{fees, select, sector {} other {}}",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: Ordination und Kontaktdaten aus den offenen Ärztelisten der Länder.{fees, select, sector {} other {}}",
 		"unknownProfession": "Ärztin/Arzt",
 		"asideLabel": "Kontakt und Seite",
 		"action": {
@@ -86,14 +86,14 @@
 			"contactLink": "Fragen zur Beanspruchung? Kontaktieren Sie uns"
 		},
 		"ring": {
-			"heading": "Weitere Ärztinnen und Ärzte: {occupation} in {place}"
+			"heading": "Weitere Ärztinnen und Ärzte: {occupation} {placeAt}"
 		}
 	},
 	"Listing": {
 		"count": "{count, plural, one {# Ärztin oder Arzt} other {# Ärztinnen und Ärzte}}",
-		"metaTitle": "{count, plural, one {{listing} in {place}: # Ärztin oder Arzt · Apercura} other {{listing} in {place}: # Ärztinnen und Ärzte · Apercura}}",
-		"metaDescription": "{count, plural, one {# Eintrag unter „{occupation}“ in {place}, aus den offenen Ärztelisten der Länder: Adresse und Kontaktdaten{fees, select, sector {} other {}}.} other {# Einträge unter „{occupation}“ in {place}, aus den offenen Ärztelisten der Länder: Adressen und Kontaktdaten{fees, select, sector {} other {}}.}}",
-		"lead": "{count, plural, one {Die offenen Ärztelisten der Länder führen unter dieser Rubrik # Ärztin oder Arzt mit einer Ordination in {place}.} other {Die offenen Ärztelisten der Länder führen unter dieser Rubrik # Ärztinnen und Ärzte mit einer Ordination in {place}.}}",
+		"metaTitle": "{count, plural, one {{listing} {placeAt}: # Ärztin oder Arzt · Apercura} other {{listing} {placeAt}: # Ärztinnen und Ärzte · Apercura}}",
+		"metaDescription": "{count, plural, one {# Eintrag unter „{occupation}“ {placeAt}, aus den offenen Ärztelisten der Länder: Adresse und Kontaktdaten{fees, select, sector {} other {}}.} other {# Einträge unter „{occupation}“ {placeAt}, aus den offenen Ärztelisten der Länder: Adressen und Kontaktdaten{fees, select, sector {} other {}}.}}",
+		"lead": "{count, plural, one {Die offenen Ärztelisten der Länder führen unter dieser Rubrik # Ärztin oder Arzt mit einer Ordination {placeAt}.} other {Die offenen Ärztelisten der Länder führen unter dieser Rubrik # Ärztinnen und Ärzte mit einer Ordination {placeAt}.}}",
 		"practitionersHeading": "{count, plural, one {Die Ärztin oder der Arzt} other {Die # Ärztinnen und Ärzte}}",
 		"columns": {
 			"practitioner": "Ärztin/Arzt"
@@ -101,7 +101,7 @@
 		"facts": {
 			"sources": "Offene Ärztelisten von Stadt Wien, Land Steiermark und Land Salzburg (CC BY 4.0)"
 		},
-		"communesHeading": "{listing}: Orte in {place}",
+		"communesHeading": "{listing}: Orte {placeAt}",
 		"nearbyHeading": "{listing}: Orte in der Nähe",
 		"hubMetaTitle": "{count, plural, one {{listing} in Österreich: # Ärztin oder Arzt · Apercura} other {{listing} in Österreich: # Ärztinnen und Ärzte · Apercura}}",
 		"hubMetaDescription": "{count, plural, one {# Eintrag unter „{occupation}“ in den offenen Ärztelisten der Länder, nach Bundesland: Adresse und Kontaktdaten{fees, select, sector {} other {}}.} other {# Einträge unter „{occupation}“ in den offenen Ärztelisten der Länder, nach Bundesland: Adressen und Kontaktdaten{fees, select, sector {} other {}}.}}",
@@ -109,7 +109,7 @@
 		"hubLead": "{count, plural, one {Die offenen Ärztelisten der Länder führen unter dieser Rubrik # Ärztin oder Arzt mit einer Ordination in Österreich.} other {Die offenen Ärztelisten der Länder führen unter dieser Rubrik # Ärztinnen und Ärzte mit einer Ordination in Österreich.}}",
 		"departmentsHeading": "{listing} nach Bundesland",
 		"departmentsIntro": "Wählen Sie ein Bundesland, um seine Ärztinnen, Ärzte und Orte zu sehen.",
-		"metaDescriptionPage": "{count, plural, one {Seite {page} von {pages}: # Eintrag unter „{occupation}“ in {place}.} other {Seite {page} von {pages}: # Einträge unter „{occupation}“ in {place}.}}",
+		"metaDescriptionPage": "{count, plural, one {Seite {page} von {pages}: # Eintrag unter „{occupation}“ {placeAt}.} other {Seite {page} von {pages}: # Einträge unter „{occupation}“ {placeAt}.}}",
 		"hubMetaTitleShort": "{listing} in Österreich · Apercura"
 	},
 	"Directory": {
@@ -118,13 +118,13 @@
 		"lead": "{count, plural, one {# Ärztin oder Arzt mit Ordination, nach Bundesland.} other {# Ärztinnen und Ärzte mit Ordination, nach Bundesland.}}",
 		"otherRegion": "Bundesländer",
 		"emptyBody": "Die Ärztelisten der Länder wurden auf diesem Server noch nicht importiert. Schauen Sie nach dem nächsten Import wieder vorbei.",
-		"placeMetaTitle": "Ärztinnen und Ärzte in {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# Ärztin oder Arzt in {place}, nach Fachgebiet, aus den offenen Ärztelisten der Länder.} other {# Ärztinnen und Ärzte in {place}, nach Fachgebiet, aus den offenen Ärztelisten der Länder.}}",
-		"placeTitle": "Ärztinnen und Ärzte in {place}",
-		"placeLead": "{count, plural, one {# Ärztin oder Arzt mit Ordination in {place}.} other {# Ärztinnen und Ärzte mit Ordination in {place}.}}",
-		"communesHeading": "Orte in {place}",
+		"placeMetaTitle": "Ärztinnen und Ärzte {placeAt} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# Ärztin oder Arzt {placeAt}, nach Fachgebiet, aus den offenen Ärztelisten der Länder.} other {# Ärztinnen und Ärzte {placeAt}, nach Fachgebiet, aus den offenen Ärztelisten der Länder.}}",
+		"placeTitle": "Ärztinnen und Ärzte {placeAt}",
+		"placeLead": "{count, plural, one {# Ärztin oder Arzt mit Ordination {placeAt}.} other {# Ärztinnen und Ärzte mit Ordination {placeAt}.}}",
+		"communesHeading": "Orte {placeAt}",
 		"arrondissementsHeading": "Nach Bezirk",
-		"placeMetaTitleShort": "Ärzte in {place} · Apercura"
+		"placeMetaTitleShort": "Ärzte {placeAt} · Apercura"
 	},
 	"OgImage": {
 		"runningHead": "Offenes Ärzteverzeichnis für Österreich",

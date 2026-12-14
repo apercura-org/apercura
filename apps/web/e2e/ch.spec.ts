@@ -356,7 +356,7 @@ test("each language names the cantons in its own words, as their URLs do (#280)"
 	page,
 }) => {
 	const headings: [string, RegExp][] = [
-		["/ch-fr/hopitaux/zurich", /^Hôpitaux à Zurich$/],
+		["/ch-fr/hopitaux/zurich", /^Hôpitaux dans le canton de Zurich$/],
 		["/ch-it/farmacie/ginevra", /Ginevra$/],
 		["/ch/apotheke/genf", /Genf$/],
 	];

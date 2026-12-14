@@ -35,7 +35,7 @@
 		"departmentPlace": "Bezirk",
 		"regionPlace": "Kanton",
 		"bookingNotOpen": "Apercura bietet in der Schweiz keine Online-Terminbuchung an: Kontaktieren Sie die Einrichtung.",
-		"outsidePlace": "Ausserhalb von {where}",
+		"outsidePlace": "Ausserhalb {whereOf}",
 		"rppsBody": "Dieser Schlüssel ist ungültig oder die Einrichtung hat keine öffentliche Seite: Das Verzeichnis führt nur Spitäler, Kliniken, Alters- und Pflegeheime und Apotheken. Wer eine Einrichtung führt, kann ihre Seite trotzdem finden und beanspruchen.",
 		"distance": "Etwa {km} km entfernt"
 	},
@@ -87,9 +87,9 @@
 	},
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
-		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
+		"metaTitlePlace": "{name}, {occupation} {placeAt} · Apercura",
 		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Tarife} other {Adresse und Tarife}}} other {Adresse und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Tarife} other {Adresse und Tarife}}} other {Adresse und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {Adresse, Telefon und Tarife} other {Adresse und Tarife}}} other {Adresse und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.",
 		"unknownProfession": "Gesundheitseinrichtung",
 		"professionHeading": "Einrichtung",
 		"unnamedPlace": "Einrichtung",
@@ -104,14 +104,14 @@
 			"contactLink": "Kein Dokument zur Hand? Kontaktieren Sie uns"
 		},
 		"ring": {
-			"heading": "Weitere Einrichtungen: {occupation} in {place}"
+			"heading": "Weitere Einrichtungen: {occupation} {placeAt}"
 		}
 	},
 	"Listing": {
 		"count": "{count, plural, one {# Einrichtung} other {# Einrichtungen}}",
-		"metaTitle": "{count, plural, one {{listing} in {place}: # Einrichtung · Apercura} other {{listing} in {place}: # Einrichtungen · Apercura}}",
-		"metaDescription": "{count, plural, one {# Einrichtung als {occupation} in {place} aufgeführt: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Tarife} other {Adressen und Tarife}}} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.} other {# Einrichtungen als {occupation} in {place} aufgeführt: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Tarife} other {Adressen und Tarife}}} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.}}",
-		"lead": "{count, plural, one {Die offenen Listen führen # Einrichtung dieser Art in {place}.} other {Die offenen Listen führen # Einrichtungen dieser Art in {place}.}}",
+		"metaTitle": "{count, plural, one {{listing} {placeAt}: # Einrichtung · Apercura} other {{listing} {placeAt}: # Einrichtungen · Apercura}}",
+		"metaDescription": "{count, plural, one {# Einrichtung als {occupation} {placeAt} aufgeführt: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Tarife} other {Adressen und Tarife}}} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.} other {# Einrichtungen als {occupation} {placeAt} aufgeführt: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Tarife} other {Adressen und Tarife}}} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.}}",
+		"lead": "{count, plural, one {Die offenen Listen führen # Einrichtung dieser Art {placeAt}.} other {Die offenen Listen führen # Einrichtungen dieser Art {placeAt}.}}",
 		"practitionersHeading": "{count, plural, one {Die Einrichtung} other {Die # Einrichtungen}}",
 		"columns": {
 			"practitioner": "Einrichtung"
@@ -119,19 +119,19 @@
 		"facts": {
 			"sources": "BAG, Kantone, BFS und swisstopo"
 		},
-		"communesHeading": "{listing}: Gemeinden von {place}",
+		"communesHeading": "{listing}: Gemeinden {placeAt}",
 		"nearbyHeading": "{listing}: Nachbargemeinden",
-		"authoritiesHeading": "{listing}: Bezirke von {place}",
+		"authoritiesHeading": "{listing}: Bezirke {placeAt}",
 		"hubMetaTitle": "{count, plural, one {{listing} in der Schweiz: # Einrichtung · Apercura} other {{listing} in der Schweiz: # Einrichtungen · Apercura}}",
 		"hubMetaDescription": "{count, plural, one {# Einrichtung als {occupation} in der Schweiz aufgeführt, nach Kanton: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Tarife} other {Adressen und Tarife}}} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.} other {# Einrichtungen als {occupation} in der Schweiz aufgeführt, nach Kanton: {fees, select, sector {{phone, select, yes {Adressen, Telefonnummern und Tarife} other {Adressen und Tarife}}} other {Adressen und Art der Einrichtung}}, aus den offenen Daten des Bundes und der Kantone.}}",
 		"hubTitle": "{listing} in der Schweiz",
 		"hubLead": "{count, plural, one {Die offenen Listen führen # Einrichtung dieser Art in der Schweiz.} other {Die offenen Listen führen # Einrichtungen dieser Art in der Schweiz.}}",
 		"departmentsHeading": "{listing} nach Kanton",
 		"departmentsIntro": "Wählen Sie einen Kanton oder einen Bezirk, um seine Gemeinden und Einrichtungen zu sehen.",
-		"metaDescriptionPage": "{count, plural, one {Seite {page} von {pages}: # Einrichtung als {occupation} in {place} aufgeführt.} other {Seite {page} von {pages}: # Einrichtungen als {occupation} in {place} aufgeführt.}}",
-		"metaDescriptionPageRange": "{count, plural, one {Seite {page} von {pages}, von {first} bis {last}: # Einrichtung als {occupation} in {place} aufgeführt.} other {Seite {page} von {pages}, von {first} bis {last}: # Einrichtungen als {occupation} in {place} aufgeführt.}}",
+		"metaDescriptionPage": "{count, plural, one {Seite {page} von {pages}: # Einrichtung als {occupation} {placeAt} aufgeführt.} other {Seite {page} von {pages}: # Einrichtungen als {occupation} {placeAt} aufgeführt.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Seite {page} von {pages}, von {first} bis {last}: # Einrichtung als {occupation} {placeAt} aufgeführt.} other {Seite {page} von {pages}, von {first} bis {last}: # Einrichtungen als {occupation} {placeAt} aufgeführt.}}",
 		"hubMetaTitleShort": "{listing} in der Schweiz · Apercura",
-		"allSpecialties": "Alle Arten von Einrichtungen in {place}"
+		"allSpecialties": "Alle Arten von Einrichtungen {placeAt}"
 	},
 	"Directory": {
 		"metaTitle": "Verzeichnis der Gesundheitseinrichtungen nach Ort · Apercura",
@@ -139,14 +139,14 @@
 		"lead": "{count, plural, one {# Einrichtung, nach Kanton und Bezirk.} other {# Einrichtungen, nach Kanton und Bezirk.}}",
 		"otherRegion": "Andere Orte",
 		"emptyBody": "Die offenen Daten der Schweiz wurden hier noch nicht importiert. Schauen Sie nach dem nächsten Import wieder vorbei.",
-		"placeMetaTitle": "Spitäler, Heime und Apotheken in {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# Gesundheitseinrichtung in {place}, nach Art, aus den offenen Daten des Bundes und der Kantone.} other {# Gesundheitseinrichtungen in {place}, nach Art, aus den offenen Daten des Bundes und der Kantone.}}",
-		"placeTitle": "Gesundheitseinrichtungen in {place}",
-		"placeLead": "{count, plural, one {# Einrichtung in {place}.} other {# Einrichtungen in {place}.}}",
+		"placeMetaTitle": "Spitäler, Heime und Apotheken {placeAt} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# Gesundheitseinrichtung {placeAt}, nach Art, aus den offenen Daten des Bundes und der Kantone.} other {# Gesundheitseinrichtungen {placeAt}, nach Art, aus den offenen Daten des Bundes und der Kantone.}}",
+		"placeTitle": "Gesundheitseinrichtungen {placeAt}",
+		"placeLead": "{count, plural, one {# Einrichtung {placeAt}.} other {# Einrichtungen {placeAt}.}}",
 		"specialtiesHeading": "Nach Art der Einrichtung",
-		"communesHeading": "Gemeinden von {place}",
-		"authoritiesHeading": "Bezirke von {place}",
-		"placeMetaTitleShort": "Gesundheitseinrichtungen in {place} · Apercura"
+		"communesHeading": "Gemeinden {placeAt}",
+		"authoritiesHeading": "Bezirke {placeAt}",
+		"placeMetaTitleShort": "Gesundheitseinrichtungen {placeAt} · Apercura"
 	},
 	"OgImage": {
 		"runningHead": "Offenes Verzeichnis der Gesundheitseinrichtungen",

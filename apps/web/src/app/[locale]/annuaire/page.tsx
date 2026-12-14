@@ -11,7 +11,7 @@ import { Trail, type TrailItem, trailEntries } from "~/components/trail";
 import { marketOf } from "~/i18n/locales";
 import { getPathname, Link } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
-import { placeLabel, placeName } from "~/lib/places";
+import { placeLabel, placeName, placeText } from "~/lib/places";
 import { standaloneLink } from "~/lib/rhythm";
 import { CONTENT_LANGUAGES, pageMetadata } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
@@ -111,7 +111,13 @@ export default async function DirectoryPage({ params }: PageProps<"/[locale]/ann
 										href={{ pathname: "/annuaire/[dept]", params: { dept: region.slug } }}
 										className={`link ${standaloneLink} text-body`}
 									>
-										{t("regionLink", { place: placeName({ kind: "region", ...region }, locale) })}
+										{t(
+											"regionLink",
+											placeText(placeName({ kind: "region", ...region }, locale), locale, {
+												kind: "region",
+												code: region.code,
+											}),
+										)}
 									</Link>
 								</p>
 							) : null}

@@ -224,9 +224,11 @@ const PHONE_AWARE =
 	/^(PractitionerPage\.metaDescription|Listing\.(metaDescription|hubMetaDescription)$|Establishment\.metaDescription$|SearchPage\.booking(NotOpen|OpenSome)$)/;
 
 /**
- * The forms of a place a French catalog writes with their preposition (`~/lib/french-place`):
- * `{placeAt}` ("au Mans") and `{placeOf}` ("du Mans") stand for the source's `{place}`, as do
- * `{whereAt}`, `{whereOf}` for `{where}` and `{nameAt}` for `Listing.placeIn`'s `{name}`.
+ * The forms of a place a catalog writes with their preposition (`~/lib/place-forms`: French,
+ * Italian, German and English): `{placeAt}` ("au Mans", "in Toscana") and `{placeOf}` ("du
+ * Mans", "della Toscana") stand for `{place}`, as do `{whereAt}`, `{whereOf}` for `{where}` and
+ * `{nameAt}` for `Listing.placeIn`'s `{name}`, in the English source as in any other catalog:
+ * every call site passes all three, and a catalog reads the ones its grammar needs.
  */
 const PLACE_FORM = /^(place|where|name)(?:At|Of)$/;
 
@@ -251,7 +253,7 @@ describe.each(LOCALES)("the %s catalog", (locale) => {
 			const optional = (arg: string) =>
 				(GENDERED.test(key) && arg === "gender") || (PHONE_AWARE.test(key) && arg === "phone");
 			const args = [...new Set([...shape.args].map(sourceArg))].filter((arg) => !optional(arg));
-			const expected = [...reference.args].filter(
+			const expected = [...new Set([...reference.args].map(sourceArg))].filter(
 				(arg) => !(PHONE_AWARE.test(key) && arg === "phone"),
 			);
 			if (
