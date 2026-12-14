@@ -9,12 +9,10 @@ import {
 	appointments,
 	appointmentTypes,
 	calendars,
-	practitionerProfiles,
 	practitioners,
 	sites,
 } from "@apercura/db/schema";
 import { and, eq, isNull } from "drizzle-orm";
-import { ownerShowsPhone } from "~/lib/owner-phone";
 import { hashOpaqueToken, readAppointmentPatients } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
 import {
@@ -110,13 +108,10 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 			postcode: sites.postcode,
 			communeLabel: sites.communeLabel,
 			phone: sites.phone,
-			publishedAt: practitionerProfiles.publishedAt,
-			showPhone: practitionerProfiles.showPhone,
 		})
 		.from(calendars)
 		.innerJoin(practitioners, eq(practitioners.id, calendars.practitionerId))
 		.innerJoin(sites, eq(sites.id, calendars.siteId))
-		.leftJoin(practitionerProfiles, eq(practitionerProfiles.practitionerId, practitioners.id))
 		.where(eq(calendars.id, row.calendarId))
 		.limit(1);
 	const patient = (
@@ -178,16 +173,11 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 					postcode: place.postcode,
 					communeLabel: place.communeLabel,
 					/**
-					 * E.164 number of the place: past the cutoff, the patient calls. Not where the page's
-					 * owner hid its phone (`ownerShowsPhone`), as everywhere else.
+					 * E.164 number of the place: past the cutoff, the patient calls. Shown even where the
+					 * page's owner hid its phone on public pages (`ownerShowsPhone`): that choice is about
+					 * the public, not a patient the practice has booked.
 					 */
-					phone: ownerShowsPhone(
-						place.showPhone === null
-							? null
-							: { publishedAt: place.publishedAt, showPhone: place.showPhone },
-					)
-						? place.phone
-						: null,
+					phone: place.phone,
 				}
 			: null,
 		patient: { firstName: patient?.firstName ?? null, lastName: patient?.lastName ?? null },
