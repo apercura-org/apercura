@@ -8,7 +8,7 @@ import { DutyGuidePage } from "~/components/duty/duty-guide-page";
 import { getPathname, type Href, permanentRedirect } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { euphonic } from "~/lib/euphony";
-import { isDepartmentSlug, isPlaceSlug, placeInText, placeName } from "~/lib/places";
+import { isDepartmentSlug, isPlaceSlug, placeInText, placeName, placeText } from "~/lib/places";
 import { shortPlaceName } from "~/lib/seo";
 import { dutyGuideMetadata, getDutyGuideData, guideAreas } from "~/server/duty-guide";
 import { dutyContext, dutyMarketContext, dutyMetadata, liveMarket } from "~/server/duty-page";
@@ -75,12 +75,16 @@ async function resolve({ params }: Props) {
 	return { kind: "live" as const, context, department, place, data, href: pageHref };
 }
 
-/** A place's three names: in a sentence, as a name, and shortened for a title. */
+/**
+ * A place's names: in a sentence, as a name (alone, and in a sentence), and shortened for a title.
+ */
 async function placeTexts(locale: Locale, place: PlaceRef) {
 	const tListing = euphonic(await getTranslations({ locale, namespace: "Listing" }), locale);
+	const name = placeName(place, locale);
 	return {
 		text: placeInText(place, locale, tListing),
-		name: placeName(place, locale),
+		name,
+		nameText: placeText(name, locale, place),
 		short: placeInText({ ...place, name: shortPlaceName(place.name) }, locale, tListing),
 	};
 }
@@ -97,10 +101,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 			country,
 			href,
 			titles: [
-				t("metaTitle", { place: names.text }),
-				t("metaTitle", { place: names.name }),
-				t("metaTitle", { place: names.short }),
-				t("metaTitleShort", { place: names.short }),
+				t("metaTitle", names.text),
+				t("metaTitle", names.nameText),
+				t("metaTitle", names.short),
+				t("metaTitleShort", names.short),
 			],
 			place: names.text,
 			data: guide,
@@ -141,7 +145,7 @@ export default async function DutyCommunePage(props: Props) {
 			areas={null}
 			emptyLink={{
 				href: departmentHref,
-				label: t("areaLink", { place: placeInText(department, locale, tListing) }),
+				label: t("areaLink", placeInText(department, locale, tListing)),
 			}}
 		/>
 	);
@@ -189,11 +193,11 @@ async function DutyCommuneGuide({
 								rest: [place.slug],
 							},
 						} as Href,
-						label: t("listingLink", { place: names.text }),
+						label: t("listingLink", names.text),
 					},
 				]
 			: []),
-		{ href: departmentHref, label: t("title", { place: departmentNames.text }) },
+		{ href: departmentHref, label: t("title", departmentNames.text) },
 		{ href: "/pharmacie-de-garde", label: tm(`${country}.hubTitle`) },
 	];
 	return (
@@ -206,9 +210,9 @@ async function DutyCommuneGuide({
 				{ label: departmentNames.name, href: departmentHref },
 				{ label: names.name, href },
 			]}
-			title={t("title", { place: names.text })}
-			lead={t("lead", { place: names.text })}
-			notice={t("noRota", { place: names.text })}
+			title={t("title", names.text)}
+			lead={t("lead", names.text)}
+			notice={t("noRota", names.text)}
 			place={names.text}
 			data={guide}
 			areas={{ heading: t("nearbyHeading"), intro: t("nearbyIntro"), items: areas }}

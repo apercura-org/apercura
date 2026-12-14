@@ -223,6 +223,16 @@ const GENDERED = /^taxonomy\.(profession|listing|practiceKind)\./;
 const PHONE_AWARE =
 	/^(PractitionerPage\.metaDescription|Listing\.(metaDescription|hubMetaDescription)$|Establishment\.metaDescription$|SearchPage\.booking(NotOpen|OpenSome)$)/;
 
+/**
+ * The forms of a place a French catalog writes with their preposition (`~/lib/french-place`):
+ * `{placeAt}` ("au Mans") and `{placeOf}` ("du Mans") stand for the source's `{place}`, as do
+ * `{whereAt}`, `{whereOf}` for `{where}` and `{nameAt}` for `Listing.placeIn`'s `{name}`.
+ */
+const PLACE_FORM = /^(place|where|name)(?:At|Of)$/;
+
+/** An argument under the source's name: a place's form stands for the place. */
+const sourceArg = (arg: string) => arg.replace(PLACE_FORM, "$1");
+
 const source = flatten(en);
 
 describe.each(LOCALES)("the %s catalog", (locale) => {
@@ -240,7 +250,7 @@ describe.each(LOCALES)("the %s catalog", (locale) => {
 			const shape = shapeOf(message);
 			const optional = (arg: string) =>
 				(GENDERED.test(key) && arg === "gender") || (PHONE_AWARE.test(key) && arg === "phone");
-			const args = [...shape.args].filter((arg) => !optional(arg));
+			const args = [...new Set([...shape.args].map(sourceArg))].filter((arg) => !optional(arg));
 			const expected = [...reference.args].filter(
 				(arg) => !(PHONE_AWARE.test(key) && arg === "phone"),
 			);

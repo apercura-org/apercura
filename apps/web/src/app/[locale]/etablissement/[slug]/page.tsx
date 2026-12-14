@@ -28,6 +28,7 @@ import { type Locale, routing } from "~/i18n/routing";
 import { getTaxonomyLabels } from "~/lib/labels";
 import { sourcesCheckedAt } from "~/lib/legal/checked";
 import { getMapStrings } from "~/lib/map-strings";
+import { placeText } from "~/lib/places";
 import { addressLines, formatPhone } from "~/lib/practitioner-view";
 import { rhythm, standaloneLink } from "~/lib/rhythm";
 import {
@@ -128,8 +129,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 					]
 				: place
 					? [
-							t("metaDescriptionOwn", { name: page.name, kind, place, phone }),
-							t("metaDescriptionOwnShort", { name: page.name, kind, place }),
+							t("metaDescriptionOwn", {
+								name: page.name,
+								kind,
+								...placeText(place, locale),
+								phone,
+							}),
+							t("metaDescriptionOwnShort", { name: page.name, kind, ...placeText(place, locale) }),
 						]
 					: [t("metaDescriptionOwnNoPlace", { name: page.name, kind, phone })],
 			DESCRIPTION_MAX,
@@ -267,7 +273,7 @@ export default async function EstablishmentPage({ params }: Props) {
 							{page.practitioners.length > 0 || !own
 								? t("lead", { count: page.practitioners.length, kind: kind ?? "" })
 								: place
-									? t("leadOwn", { kind: kind ?? "", place })
+									? t("leadOwn", { kind: kind ?? "", ...placeText(place, locale) })
 									: t("leadOwnNoPlace", { kind: kind ?? "" })}
 						</p>
 					</div>

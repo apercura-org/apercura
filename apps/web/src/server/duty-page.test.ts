@@ -3,6 +3,7 @@ import { createTranslator } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import { messagesFor } from "~/i18n/catalogs";
 import type { Locale } from "~/i18n/locales";
+import { placeText } from "~/lib/places";
 import { TITLE_MAX } from "~/lib/seo";
 import { type DutyContext, dutyMetadata } from "./duty-page";
 import type { DutyEntry } from "./queries/duty";
@@ -37,7 +38,7 @@ describe("the metadata of a page of on-duty pharmacies", () => {
 		const metadata = await dutyMetadata({
 			context: at("2026-12-14T16:00:00Z"),
 			href: HREF,
-			place: "Επαρχία Λευκωσίας",
+			place: placeText("Επαρχία Λευκωσίας", "el-CY"),
 			data: {
 				entries: [slot("2026-12-16T11:30:00Z", "2026-12-16T20:00:00Z")],
 				fetchedAt: "2026-12-14T15:00:00.000Z",
@@ -64,7 +65,7 @@ describe("the metadata of a page of on-duty pharmacies", () => {
 			const metadata = await dutyMetadata({
 				context: at("2026-12-14T16:00:00Z"),
 				href: HREF,
-				place: "Επαρχία Λευκωσίας",
+				place: placeText("Επαρχία Λευκωσίας", "el-CY"),
 				data: { entries, fetchedAt: null },
 			});
 			expect(metadata.robots).toMatchObject({ index: false });
@@ -77,8 +78,8 @@ describe("the metadata of a page of on-duty pharmacies", () => {
 		const metadata = await dutyMetadata({
 			context: at("2026-12-14T16:00:00Z"),
 			href: HREF,
-			place: "Κοινότητα Αγίου Αμβροσίου Κερύνειας Παραδείγματος Δοκιμής",
-			shortPlace: "Αγίου Αμβροσίου",
+			place: placeText("Κοινότητα Αγίου Αμβροσίου Κερύνειας Παραδείγματος Δοκιμής", "el-CY"),
+			shortPlace: placeText("Αγίου Αμβροσίου", "el-CY"),
 			data: { entries: [], fetchedAt: null },
 		});
 		expect(String(metadata.title).length).toBeLessThanOrEqual(TITLE_MAX);

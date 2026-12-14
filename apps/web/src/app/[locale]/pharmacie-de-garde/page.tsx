@@ -8,7 +8,7 @@ import { PageSection } from "~/components/page-frame";
 import { getPathname } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { euphonic } from "~/lib/euphony";
-import { placeName } from "~/lib/places";
+import { countryText, placeName } from "~/lib/places";
 import {
 	type DutyGuideData,
 	dutyGuideMetadata,
@@ -47,7 +47,11 @@ function areaLinks(locale: Locale, country: string, data: DutyGuideData): CountL
 async function resolve({ params }: Props) {
 	const base = dutyMarketContext((await params).locale);
 	const tSearch = await getTranslations({ locale: base.locale, namespace: "Search" });
-	const country = tSearch(`markets.${base.country}` as "markets.CY");
+	const country = countryText(
+		tSearch(`markets.${base.country}` as "markets.CY"),
+		base.country,
+		base.locale,
+	);
 	const guide = await getDutyGuideData({
 		country: base.country,
 		department: null,

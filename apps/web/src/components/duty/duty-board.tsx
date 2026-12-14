@@ -10,7 +10,7 @@ import { getPathname, type Href, Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { dutyAreas, dutyPharmacies } from "~/lib/duty-view";
 import { euphonic } from "~/lib/euphony";
-import { placeName } from "~/lib/places";
+import { type PlaceText, placeName } from "~/lib/places";
 import { rhythm, standaloneLink } from "~/lib/rhythm";
 import { CONTENT_LANGUAGES } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
@@ -52,7 +52,7 @@ export async function DutyBoardPage({
 	href: Href;
 	trail: TrailItem[];
 	/** The area in the page's sentences ("Cyprus", "Larnaca"). */
-	place: string;
+	place: PlaceText;
 	data: DutyEntries;
 	/** The instant of the request (UTC ms). */
 	now: number;
@@ -68,7 +68,7 @@ export async function DutyBoardPage({
 	const timeZone = market.timeZone;
 	const board = dutyBoard(data.entries, now, timeZone);
 	const hasAhead = board.now.length > 0 || board.days.some((day) => day.slots.length > 0);
-	const title = t("title", { place });
+	const title = t("title", place);
 	const url = absoluteUrl(href, locale);
 	const origin = siteOrigin();
 	const clock = slotParts(now, timeZone, locale);

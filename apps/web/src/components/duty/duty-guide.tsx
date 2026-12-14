@@ -13,6 +13,7 @@ import { PageSection } from "~/components/page-frame";
 import { CATALOG_LANGUAGES } from "~/i18n/locales";
 import type { Locale } from "~/i18n/routing";
 import { euphonic } from "~/lib/euphony";
+import type { PlaceText } from "~/lib/places";
 import { formatPhone } from "~/lib/practitioner-view";
 import { rhythm, standaloneLink } from "~/lib/rhythm";
 
@@ -270,7 +271,7 @@ export async function DutyGuideSections({
 	country: string;
 	guide: DutyGuide;
 	/** The area in the page's sentences; null on a market's hub. */
-	place: string | null;
+	place: PlaceText | null;
 	/** A market's hub: how duty works first. */
 	hub?: boolean;
 	/** On a hub: the channels of the market's areas, which no place page prints. */
@@ -281,9 +282,7 @@ export async function DutyGuideSections({
 	const tm = await marketTexts(locale);
 	const notes = guide.notes.filter((note) => tm.has(`${country}.notes.${note.key}`));
 	const channelsIntro =
-		place !== null && !guide.hasAreaEntry
-			? t("channelsMarketIntro", { place })
-			: t("channelsIntro");
+		place !== null && !guide.hasAreaEntry ? t("channelsMarketIntro", place) : t("channelsIntro");
 	return (
 		<>
 			{hub ? (

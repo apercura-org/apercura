@@ -35,7 +35,7 @@
 		"departmentPlace": "Province",
 		"regionPlace": "Région",
 		"bookingNotOpen": "Apercura ne propose pas la prise de rendez-vous en ligne en Belgique : contactez l’établissement.",
-		"outsidePlace": "Hors de {where}",
+		"outsidePlace": "Hors {whereOf}",
 		"rppsBody": "Cette clé n’est pas valide ou l’établissement n’a pas de page publique : l’annuaire ne recense que les établissements des listes ouvertes de Flandre, de Wallonie et de l’INAMI. Qui dirige un établissement peut tout de même trouver et revendiquer sa page.",
 		"unlistedBody": "En Belgique, l’annuaire recense des établissements, pas les professionnels qui y travaillent : les hôpitaux, hôpitaux psychiatriques, maisons de repos, maisons de soins psychiatriques, centres de santé mentale et services de soins infirmiers à domicile de Flandre, les maisons de repos de Wallonie, et les maisons médicales au forfait des trois régions. Les médecins hors de ces maisons médicales, les dentistes, pharmacies et autres professionnels n’y figurent pas (encore). Cherchez plutôt le nom d’un établissement, ou parcourez l’annuaire.",
 		"distance": "À environ {km} km"
@@ -89,9 +89,9 @@
 	},
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
-		"metaTitlePlace": "{name}, {occupation} à {place} · Apercura",
+		"metaTitlePlace": "{name}, {occupation} {placeAt} · Apercura",
 		"metaDescription": "{name}, {occupation} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.",
-		"metaDescriptionPlace": "{name}, {occupation} à {place} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les listes ouvertes de Flandre, de Wallonie et de l’INAMI.",
 		"unknownProfession": "Établissement de soins",
 		"professionHeading": "Établissement",
 		"unnamedPlace": "Établissement",
@@ -106,7 +106,7 @@
 			"contactLink": "Pas de document sous la main ? Contactez-nous"
 		},
 		"ring": {
-			"heading": "Autres établissements : {occupation} à {place}"
+			"heading": "Autres établissements : {occupation} {placeAt}"
 		}
 	},
 	"Listing": {
