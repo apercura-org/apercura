@@ -398,6 +398,39 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   revalidation replay and stored SMTP errors; `e2e/security.spec.ts` for
   headers, nonces, CSP violations, cross-site refusals and body caps.
 
+## MCP endpoint (`/mcp`)
+
+Added after the review (December 2026, [ADR 0003](adr/0003-mcp-server.md),
+[docs/mcp.md](mcp.md)): a public, read-only MCP server for AI assistants, served by the web app.
+
+- **Read-only and public data only.** Four tools over the same query functions as the public
+  pages; no write, no hold, no patient field in either direction. A withheld, suppressed or
+  unknown page answers `NOT_FOUND`, a `noindex` page `NOT_AVAILABLE`; owner-hidden phones and
+  fields stay hidden; search results carry no phone; free times only, never taken ones. The
+  agenda is read only after the page's visibility and its open booking are checked.
+- **Booking stays on the website.** Results link into the booking panel with a preselection
+  (`?rdv=1&agenda=&motif=&creneau=`) that the page parses strictly and checks against the
+  server's open calendars, active types and free times; the hold still needs the ALTCHA proof
+  and the email code.
+- **No identity.** No cookie, session or `Authorization` header reaches the server (they are
+  dropped); stateless transport, nothing kept between requests.
+- **Origin and CORS.** A request without `Origin` is accepted (server-side clients); one with
+  `Origin` must carry a well-formed http(s) origin, else 403. CORS is `*` without credentials:
+  the endpoint holds nothing a page could read on someone's behalf.
+- **Abuse.** 60 calls a minute and 1,000 an hour per keyed IP hash (own buckets `mcp` and
+  `mcp-hour`), plus the booking reads' own limit; 64 KiB body cap; 10-second tool timeout;
+  result sizes capped. Errors are tool results with stable codes; an unexpected error's message
+  never reaches the client.
+- **Headers and logs.** The API's content security policy, `X-Robots-Tag: noindex, nofollow`,
+  `Cross-Origin-Resource-Policy: cross-origin`, `Cache-Control: no-store`; the proxy does not
+  localize the path. Logs carry a failed tool's name and the error's kind and first frame, never
+  the body or the arguments.
+- **Tests**: `apps/web/src/server/mcp/server.test.ts` (tools, visibility rules, rate limits,
+  error redaction, the HTTP layer with the SDK's client and raw JSON-RPC: origins, preflight,
+  body cap, dropped headers), `mcp.integration.test.ts` (visibility through the real read
+  model), `components/booking/preselection.test.ts`, and `e2e/mcp.spec.ts` (a slot link opens
+  the panel on that time).
+
 ## Residual risks
 
 - **Cached public pages run inline scripts.** Their policy needs
@@ -429,6 +462,9 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   (bounded per address); the figures are shown as an order of
   magnitude, never used to rank pages. A restart of the process forgets the
   in-memory limits.
+- **MCP clients** see what the public pages show, through a third party (the assistant's
+  provider): the same exposure as the pages, with nothing about patients. A crawler can use
+  the endpoint as it can the pages, within the same order of rate limits.
 - **Keys** live in environment variables of the host; `BLIND_INDEX_KEY`
   cannot be rotated without rebuilding the indexes. Backups keep purged data
   until their own expiry.

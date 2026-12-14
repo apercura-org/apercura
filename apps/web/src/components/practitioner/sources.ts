@@ -1,4 +1,5 @@
 import { countryAdapter, swissRegistriesForYear } from "@apercura/core/country";
+import { FR_AMELI_SOURCE } from "@apercura/core/taxonomy";
 import { getTranslations } from "next-intl/server";
 import { CATALOG_LANGUAGES } from "~/i18n/locales";
 import type { Locale } from "~/i18n/routing";
@@ -9,6 +10,7 @@ import {
 	pageRegistryIds,
 	spanishSourceDate,
 } from "~/lib/market";
+import type { SiteView } from "~/lib/practitioner-view";
 import { sourceDatesLine } from "~/lib/source-dates";
 import { swissFacilityFacts } from "~/lib/swiss-facility";
 import type { PractitionerPage } from "~/server/queries/practitioner";
@@ -91,4 +93,32 @@ export async function pageSourcesOf(page: PractitionerPage, locale: Locale) {
 		),
 	);
 	return { sources, slovenianDates, sourceDates, croatianDates };
+}
+
+/**
+ * The page's provenance line (`ProvenanceNote`'s source), each source once: every open-data source
+ * by name with its attribution word for word where an open licence (CC BY 4.0, the OGL) asks for
+ * it (`sources`, from `pageSourcesOf`), else the registry's name; the fees' source when the page
+ * prints fees (`billing`); and Ameli's directory when an address it prints is Ameli's, the
+ * registry placing the practitioner nowhere (#370), or a phone it prints is, the registry having
+ * none for that place (#290). `sites` are the places the page prints, a phone its owner hid
+ * already removed. Shared by the page and the MCP server's `get_page`.
+ */
+export function factSourcesOf(input: {
+	sources: readonly { name: string; attribution: string }[];
+	/** The fees' source the page prints, or null when it prints no fees. */
+	billing: string | null;
+	sites: readonly Pick<SiteView, "source" | "phone" | "site">[];
+	texts: { registry: string; address: string; phone: string };
+}): string[] {
+	const { sources, billing, sites, texts } = input;
+	const all = [
+		...(sources.length > 0
+			? sources.map((source) => `${source.name} (${source.attribution})`)
+			: [texts.registry]),
+		...(billing ? [billing] : []),
+		...(sites.some((site) => site.source === FR_AMELI_SOURCE) ? [texts.address] : []),
+		...(sites.some((site) => site.phone && site.site.phoneSource === "ameli") ? [texts.phone] : []),
+	];
+	return [...new Set(all)];
 }

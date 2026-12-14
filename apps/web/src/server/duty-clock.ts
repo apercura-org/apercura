@@ -35,9 +35,17 @@ export function dutyClockNow(): number {
  * the real time, or on the test server the pinned time, moved by the request's header.
  */
 export async function dutyRequestNow(): Promise<number> {
+	return dutyNowOf(await headers());
+}
+
+/**
+ * `dutyRequestNow` for a request whose headers are at hand (the MCP server's route handler): the
+ * real time, or on the test server the pinned time, moved by the request's header.
+ */
+export function dutyNowOf(requestHeaders: Pick<Headers, "get">): number {
 	const base = pinned();
 	if (base === null) return Date.now();
-	const header = (await headers()).get(DUTY_NOW_HEADER);
+	const header = requestHeaders.get(DUTY_NOW_HEADER);
 	const moved = header ? Date.parse(header) : Number.NaN;
 	return Number.isFinite(moved) ? moved : base;
 }

@@ -10,6 +10,7 @@ import { type BookingCalendar, type BookingType, homeCommune } from "./booking-t
 import { CodeStep } from "./code-step";
 import { DetailsStep } from "./details-step";
 import { DoneStep, TakenStep } from "./outcome-steps";
+import type { BookingPreselection } from "./preselection";
 import { ReasonStep } from "./reason-step";
 import { SlotStep } from "./slot-step";
 
@@ -34,6 +35,11 @@ export interface BookingPanelProps {
 	onOpenChange: (open: boolean) => void;
 	/** "or call 01 00 00 00 00", shown when no time is free. */
 	callHint?: string | undefined;
+	/**
+	 * A booking link's calendar, reason and time (`preselection.ts`): kept only when the server
+	 * lists them as open, active and free.
+	 */
+	preselect?: BookingPreselection | null | undefined;
 }
 
 /**
@@ -48,6 +54,7 @@ export function BookingPanel({
 	isOpen,
 	onOpenChange,
 	callHint,
+	preselect = null,
 }: BookingPanelProps) {
 	const t = useTranslations("booking.panel");
 	const trpc = useTRPC();
@@ -73,6 +80,31 @@ export function BookingPanel({
 			? calendars[0]
 			: undefined;
 	const commune = type ? homeCommune(type, state.communeCode) : null;
+
+	// A booking link's calendar and reason, once, when the server lists them as open and active: a
+	// reason at the practice goes straight to its times; a home visit still asks for the commune.
+	// Its time is only offered to the slot grid, which selects it if it is free.
+	const preselected = useRef(false);
+	const [preselectSlotMs, setPreselectSlotMs] = useState<number | null>(null);
+	useEffect(() => {
+		if (preselected.current || !preselect || !options.data) return;
+		preselected.current = true;
+		const chosen = options.data.calendars.find((item) => item.id === preselect.calendarId);
+		if (!chosen) return;
+		const reason = chosen.types.find((item) => item.id === preselect.typeId);
+		const atSite = reason?.location === "site";
+		setState((current) =>
+			current.step === "reason" && current.calendarId === null
+				? {
+						...current,
+						calendarId: chosen.id,
+						typeId: reason?.id ?? null,
+						step: atSite ? "slot" : "reason",
+					}
+				: current,
+		);
+		if (atSite) setPreselectSlotMs(preselect.slotMs);
+	}, [preselect, options.data]);
 
 	// One calendar with one reason: nothing to choose, start at the time.
 	useEffect(() => {
@@ -174,6 +206,11 @@ export function BookingPanel({
 				calendar={calendar}
 				type={type}
 				slotMs={state.slotMs}
+				preselectMs={
+					state.calendarId === preselect?.calendarId && state.typeId === preselect?.typeId
+						? preselectSlotMs
+						: null
+				}
 				callHint={callHint}
 				onChange={(slotMs) => update({ slotMs })}
 				onBack={onlyChoice ? null : () => update({ step: "reason" })}

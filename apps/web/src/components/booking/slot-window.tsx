@@ -3,7 +3,7 @@
 import { Button, EmptyState, Notice, SkeletonText, type SlotDay, SlotPicker } from "@apercura/ui";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
 	addLocalDays,
 	localDayLabel,
@@ -13,6 +13,7 @@ import {
 	timeZoneName,
 } from "~/lib/slot-format";
 import type { SlotPage } from "./booking-types";
+import { windowStartFor } from "./preselection";
 
 /** The engine answers at most 14 local days per call. */
 export const WINDOW_DAYS = 14;
@@ -34,6 +35,11 @@ export interface SlotWindowProps {
 	 * the time) and in speech (`spoken`).
 	 */
 	current?: { startMs: number; short: string; spoken: string } | null;
+	/**
+	 * A booking link's time (epoch ms): the grid opens on its window, and selects it once the
+	 * server lists it as free; a time no longer free is simply not selected.
+	 */
+	preselect?: number | null;
 }
 
 /**
@@ -48,13 +54,18 @@ export function SlotWindow({
 	onChange,
 	emptyHint,
 	current = null,
+	preselect = null,
 }: SlotWindowProps) {
 	const t = useTranslations("booking.panel.slot");
 	const tSlots = useTranslations("Practitioner.slots");
 	const tPanel = useTranslations("booking.panel");
 	const locale = useLocale();
 	const today = useMemo(() => localToday(timeZone), [timeZone]);
-	const [from, setFrom] = useState(today);
+	const [from, setFrom] = useState(() =>
+		preselect === null
+			? today
+			: windowStartFor(today, localToday(timeZone, preselect), WINDOW_DAYS, addLocalDays),
+	);
 	const until = addLocalDays(from, WINDOW_DAYS - 1);
 
 	const query = useQuery({
@@ -63,6 +74,19 @@ export function SlotWindow({
 		placeholderData: keepPreviousData,
 		staleTime: 20_000,
 	});
+
+	// The link's time, selected once if this window's free times include it.
+	const preselected = useRef(false);
+	useEffect(() => {
+		if (preselected.current || preselect === null || !query.data || query.isPlaceholderData) {
+			return;
+		}
+		preselected.current = true;
+		if (value !== null) return;
+		if (query.data.slots.some((start) => new Date(start).getTime() === preselect)) {
+			onChange(preselect);
+		}
+	}, [preselect, query.data, query.isPlaceholderData, value, onChange]);
 
 	const { days, repeatedDay } = useMemo(() => {
 		const byDay = new Map<string, SlotDay["slots"]>();
