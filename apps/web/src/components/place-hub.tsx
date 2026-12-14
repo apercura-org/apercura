@@ -53,7 +53,7 @@ export async function PlaceHub({
 			rest: isDepartment || isRegion ? undefined : [place.slug],
 		},
 	});
-	const title = t("placeTitle", { place: name });
+	const title = t("placeTitle", name);
 	const url = absoluteUrl(href, locale);
 	const origin = siteOrigin();
 	return (
@@ -83,7 +83,7 @@ export async function PlaceHub({
 			<PageFrame
 				trail={<Trail locale={locale} items={trail} />}
 				title={title}
-				lead={t("placeLead", { count: hub.total, place: name })}
+				lead={t("placeLead", { count: hub.total, ...name })}
 				meta={
 					// A place with pharmacies: who is on duty there, or who to ask at night and on Sundays.
 					hub.listings.some(
@@ -114,9 +114,9 @@ export async function PlaceHub({
 						id="places-heading"
 						title={
 							isRegion
-								? t("authoritiesHeading", { place: name })
+								? t("authoritiesHeading", name)
 								: isDepartment
-									? t("communesHeading", { place: name })
+									? t("communesHeading", name)
 									: t("arrondissementsHeading")
 						}
 					>
@@ -138,10 +138,7 @@ export async function PlaceHub({
 					</PageSection>
 				) : null}
 				{hub.establishments.length > 0 ? (
-					<PageSection
-						id="establishments-heading"
-						title={t("establishmentsHeading", { place: name })}
-					>
+					<PageSection id="establishments-heading" title={t("establishmentsHeading", name)}>
 						<CountLinks
 							locale={locale}
 							items={hub.establishments.map((item) => ({

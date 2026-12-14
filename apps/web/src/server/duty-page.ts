@@ -11,6 +11,7 @@ import { marketOf } from "~/i18n/locales";
 import type { Href } from "~/i18n/navigation";
 import { type Locale, routing } from "~/i18n/routing";
 import { euphonic } from "~/lib/euphony";
+import type { PlaceText } from "~/lib/places";
 import { DESCRIPTION_MAX, fitText, pageMetadata, pickTitle } from "~/lib/seo";
 import { dutyRequestNow } from "./duty-clock";
 import type { DutyEntries } from "./queries/duty";
@@ -68,9 +69,9 @@ export async function dutyMetadata(input: {
 	context: DutyContext;
 	href: Href;
 	/** The area in the page's sentences. */
-	place: string;
+	place: PlaceText;
 	/** A shorter name of the area, for a title over the length a result shows. */
-	shortPlace?: string;
+	shortPlace?: PlaceText;
 	data: DutyEntries;
 	/** A market's hub: indexed whatever its rota says (it also says who to ask, `DUTY_INFO`). */
 	hub?: boolean;
@@ -82,11 +83,11 @@ export async function dutyMetadata(input: {
 		locale,
 		href: input.href,
 		title: pickTitle([
-			t("metaTitle", { place: input.place }),
-			t("metaTitle", { place: short }),
-			t("metaTitleShort", { place: short }),
+			t("metaTitle", input.place),
+			t("metaTitle", short),
+			t("metaTitleShort", short),
 		]),
-		description: fitText([t("metaDescription", { place: input.place })], DESCRIPTION_MAX),
+		description: fitText([t("metaDescription", input.place)], DESCRIPTION_MAX),
 		indexable: input.hub === true || hasDutyAhead(input.data.entries, now, market.timeZone),
 	});
 }

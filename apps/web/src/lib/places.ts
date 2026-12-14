@@ -9,8 +9,9 @@ import {
 	OSLO_MUNICIPALITY,
 	PRAGUE_CODE,
 } from "@apercura/core/country";
-import { type Locale, marketOf } from "~/i18n/locales";
+import { CATALOG_LANGUAGES, type Locale, marketOf } from "~/i18n/locales";
 import type { PlaceRef } from "~/server/queries/types";
+import { type FrenchPlaceRef, frenchPlaceForms } from "./french-place";
 
 /**
  * Cities whose page is their department's, by market: Paris (INSEE 75056, department 75),
@@ -245,23 +246,71 @@ const PLACE_PHRASE_MARKETS: ReadonlySet<string> = new Set(["BE"]);
 type PlaceInTranslator = (key: "placeIn", values: any) => string;
 
 /**
- * The place as a listing's or a hub's texts take it (`{place}`): where its market names the kind
- * of place in the sentence (`PLACE_PHRASE_MARKETS`), the place with its preposition, which the
- * market's texts then leave out ("Maisons de repos {place}"): "dans la province de Liège",
- * "dans la Région de Bruxelles-Capitale", "à Liège"; else its label.
+ * A place as the texts take it: `place` alone ("Puy-de-Dôme (63)"), and, for the French
+ * catalogs, which write the preposition with the place (`french-place.ts`), `placeAt` with "à"
+ * or its form ("dans le Puy-de-Dôme (63)", "au Mans (72)") and `placeOf` with "de" ("du
+ * Puy-de-Dôme (63)", "d’Issoire (63)"). Every other catalog reads `place` only: there both forms
+ * are the place itself.
+ */
+export type PlaceText = { place: string; placeAt: string; placeOf: string };
+
+/** True for a locale whose catalog is French (`fr`, `fr-CH`, `fr-BE`). */
+function readsFrench(locale: Locale): boolean {
+	return CATALOG_LANGUAGES[locale] === "fr";
+}
+
+/**
+ * A place's label as the texts take it (`PlaceText`). `place` says what it names, when known
+ * (a French department takes its article); without it, the label reads as a town's ("Le Mans",
+ * a typed "le havre", a practitioner's locality).
+ */
+export function placeText(
+	label: string,
+	locale: Locale,
+	place?: Omit<FrenchPlaceRef, "country"> | null,
+): PlaceText {
+	if (!readsFrench(locale)) return { place: label, placeAt: label, placeOf: label };
+	const forms = frenchPlaceForms(label, place ? { ...place, country: marketOf(locale) } : null);
+	return { place: label, placeAt: forms.at, placeOf: forms.of };
+}
+
+/** A `PlaceText` under the names of the search's texts (`{where}`, `{whereAt}`, `{whereOf}`). */
+export function asWhere(text: PlaceText): { where: string; whereAt: string; whereOf: string } {
+	return { where: text.place, whereAt: text.placeAt, whereOf: text.placeOf };
+}
+
+/**
+ * The place as a listing's or a hub's texts take it (`{place}`, `{placeAt}`, `{placeOf}`):
+ * where its market names the kind of place in the sentence (`PLACE_PHRASE_MARKETS`), the place
+ * with its preposition, which the market's texts then leave out ("Maisons de repos {place}"):
+ * "dans la province de Liège", "dans la Région de Bruxelles-Capitale", "à Liège", "au Rœulx";
+ * else its label (`placeText`).
  */
 export function placeInText(
 	place: Pick<PlaceRef, "kind" | "code" | "name" | "departmentCode">,
 	locale: Locale,
 	t: PlaceInTranslator,
-): string {
+): PlaceText {
 	const country = marketOf(locale);
-	if (!PLACE_PHRASE_MARKETS.has(country)) return placeLabel(place, country, locale);
-	return t("placeIn", {
-		kind: place.kind === "department" ? "department" : "other",
-		code: place.code,
-		name: placeName(place, locale),
-	});
+	if (!PLACE_PHRASE_MARKETS.has(country)) {
+		return placeText(placeLabel(place, country, locale), locale, place);
+	}
+	const name = placeName(place, locale);
+	const kind = place.kind === "department" ? "department" : "other";
+	const town = placeText(name, locale);
+	const phrase = t("placeIn", { kind, code: place.code, name, nameAt: town.placeAt });
+	if (!readsFrench(locale)) return { place: phrase, placeAt: phrase, placeOf: phrase };
+	// A province's phrase is "dans la province de Liège": of it, "de la province de Liège".
+	const of = kind === "department" ? phrase.replace(/^dans /, "de ") : town.placeOf;
+	return { place: phrase, placeAt: phrase, placeOf: of };
+}
+
+/**
+ * A market as the texts take it (a market's hub: "Pharmacies de garde en France"): its name in
+ * the page's language (`name`), and `country` its ISO code.
+ */
+export function countryText(name: string, country: string, locale: Locale): PlaceText {
+	return placeText(name, locale, { kind: "country", code: country });
 }
 
 /**

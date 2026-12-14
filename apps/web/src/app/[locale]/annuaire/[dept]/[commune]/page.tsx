@@ -75,12 +75,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		locale,
 		href,
 		title: pickTitle([
-			t("placeMetaTitle", { place: name }),
-			t("placeMetaTitle", { place: short }),
-			t("placeMetaTitleShort", { place: short }),
+			t("placeMetaTitle", name),
+			t("placeMetaTitle", short),
+			t("placeMetaTitleShort", short),
 		]),
 		description: fitText(
-			[t("placeMetaDescription", { place: name, count: hub.total })],
+			[t("placeMetaDescription", { ...name, count: hub.total })],
 			DESCRIPTION_MAX,
 		),
 		indexable: hub.listings.some((listing) => listing.indexable),

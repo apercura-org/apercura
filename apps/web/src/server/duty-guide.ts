@@ -16,6 +16,7 @@ import { channelName, marketTexts } from "~/components/duty/duty-guide";
 import type { Href } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { euphonic } from "~/lib/euphony";
+import type { PlaceText } from "~/lib/places";
 import { DESCRIPTION_MAX, fitText, pageMetadata, pickTitle } from "~/lib/seo";
 import { getLandingPage, type LandingPage, type NearbyPlace } from "./queries/landing";
 import type { PlaceRef } from "./queries/types";
@@ -114,7 +115,7 @@ export async function dutyGuideMetadata(input: {
 	/** The page's title candidates, longest first (`pickTitle`). */
 	titles: readonly string[];
 	/** The area in the description's sentence. */
-	place: string;
+	place: PlaceText;
 	data: DutyGuideData;
 	indexable: boolean;
 }): Promise<Metadata> {
@@ -128,8 +129,8 @@ export async function dutyGuideMetadata(input: {
 		: t("emergencyHeading");
 	const description =
 		data.count > 0
-			? t("metaDescription", { count: data.count, place: input.place, channel })
-			: t("metaDescriptionNone", { place: input.place, channel });
+			? t("metaDescription", { count: data.count, ...input.place, channel })
+			: t("metaDescriptionNone", { ...input.place, channel });
 	return pageMetadata({
 		locale,
 		href: input.href,

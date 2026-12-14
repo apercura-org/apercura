@@ -89,7 +89,7 @@ describe("Belgium's pages", () => {
 			return (place: { kind: "department" | "commune"; code: string; name: string }) =>
 				t("title", {
 					listing: "X",
-					place: placeInText({ ...place, departmentCode: null }, locale, t),
+					...placeInText({ ...place, departmentCode: null }, locale, t),
 				});
 		};
 		const titleFr = say("fr-BE");
@@ -97,6 +97,11 @@ describe("Belgium's pages", () => {
 			"X dans la province de Liège",
 		);
 		expect(titleFr({ kind: "commune", code: "62063", name: "Liège" })).toBe("X à Liège");
+		// A commune named with its article contracts it ("au Rœulx", "à La Louvière").
+		expect(titleFr({ kind: "commune", code: "55035", name: "Le Rœulx" })).toBe("X au Rœulx");
+		expect(titleFr({ kind: "commune", code: "55086", name: "La Louvière" })).toBe(
+			"X à La Louvière",
+		);
 		expect(titleFr({ kind: "department", code: "10000", name: "Antwerpen" })).toBe(
 			"X dans la province d’Anvers",
 		);

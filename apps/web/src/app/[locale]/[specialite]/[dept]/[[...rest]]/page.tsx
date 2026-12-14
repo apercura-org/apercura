@@ -198,7 +198,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const count = data.landing.practitionerCount;
 	const values = {
 		listing,
-		place,
+		...place,
 		count,
 		page,
 		pages,
@@ -207,7 +207,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		// The description promises phone numbers only when most of the page's rows have one.
 		phone: rowsPhoneArg(data.rows),
 	};
-	const shortValues = { ...values, place: short };
+	const shortValues = { ...values, ...short };
 	return pageMetadata({
 		locale,
 		href: resolved.href,
@@ -245,7 +245,7 @@ export default async function LandingPage({ params }: Props) {
 	const tGap = await getTranslations({ locale, namespace: "AreaGap" });
 	const labels = await getTaxonomyLabels(locale);
 	const listing = labels.listing(listingSlug) ?? listingSlug;
-	const placeName = placeInText(place, locale, t);
+	const placeText = placeInText(place, locale, t);
 	const count = data.landing.practitionerCount;
 	// Germany's pharmacies, care homes and hospices (some Länder) and Sweden's health centres (one
 	// region): said under the title.
@@ -278,7 +278,7 @@ export default async function LandingPage({ params }: Props) {
 		trail.push({ label: t("pagination.status", { page, pages }), href: resolved.href });
 	}
 
-	const title = t("title", { listing, place: placeName });
+	const title = t("title", { listing, ...placeText });
 	const url = absoluteUrl(resolved.href, locale);
 	const origin = siteOrigin();
 
@@ -341,10 +341,10 @@ export default async function LandingPage({ params }: Props) {
 					// The cantons Switzerland covers for this kind, after the count.
 					swissCoverage ? (
 						<>
-							{t("lead", { count, listing, place: placeName })} {swissCoverage}
+							{t("lead", { count, listing, ...placeText })} {swissCoverage}
 						</>
 					) : (
-						t("lead", { count, listing, place: placeName })
+						t("lead", { count, listing, ...placeText })
 					)
 				}
 				meta={
@@ -365,9 +365,9 @@ export default async function LandingPage({ params }: Props) {
 						id="nearby-heading"
 						title={
 							isRegion
-								? t("authoritiesHeading", { listing, place: placeName })
+								? t("authoritiesHeading", { listing, ...placeText })
 								: isDepartment
-									? t("communesHeading", { listing, place: placeName })
+									? t("communesHeading", { listing, ...placeText })
 									: t("nearbyHeading", { listing })
 						}
 						items={data.nearby.map((item) => ({
@@ -415,7 +415,7 @@ export default async function LandingPage({ params }: Props) {
 				{data.establishments.length > 0 ? (
 					<PageSection
 						id="establishments-heading"
-						title={t("establishmentsHeading", { place: placeName })}
+						title={t("establishmentsHeading", placeText)}
 						intro={t("establishmentsIntro", { occupation: inSentence(listing, locale) })}
 					>
 						<CountLinks
@@ -432,7 +432,7 @@ export default async function LandingPage({ params }: Props) {
 
 				<p>
 					<Link href={hubHref} className={`link ${standaloneLink} text-body`}>
-						{t("allSpecialties", { place: placeName })}
+						{t("allSpecialties", placeText)}
 					</Link>
 				</p>
 

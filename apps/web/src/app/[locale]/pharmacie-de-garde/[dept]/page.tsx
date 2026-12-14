@@ -91,9 +91,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 			country,
 			href,
 			titles: [
-				t("metaTitle", { place: names.text }),
-				t("metaTitle", { place: names.short }),
-				t("metaTitleShort", { place: names.short }),
+				t("metaTitle", names.text),
+				t("metaTitle", names.short),
+				t("metaTitleShort", names.short),
 			],
 			place: names.text,
 			data: guide,
@@ -168,7 +168,7 @@ async function DutyDepartmentGuide({
 							pathname: "/[specialite]/[dept]/[[...rest]]",
 							params: { specialite: guide.listingSlug, dept: department.slug },
 						} as Href,
-						label: t("listingLink", { place: names.text }),
+						label: t("listingLink", names.text),
 					},
 				]
 			: []),
@@ -183,9 +183,9 @@ async function DutyDepartmentGuide({
 				{ label: t("trail"), href: "/pharmacie-de-garde" },
 				{ label: names.name, href },
 			]}
-			title={t("title", { place: names.text })}
-			lead={t("lead", { place: names.text })}
-			notice={t("noRota", { place: names.text })}
+			title={t("title", names.text)}
+			lead={t("lead", names.text)}
+			notice={t("noRota", names.text)}
 			place={names.text}
 			data={guide}
 			areas={{

@@ -47,7 +47,7 @@ import { professionFees, professionSlugOf, showsBillingFacts } from "~/lib/marke
 import { listsPractices } from "~/lib/markets";
 import { ownerContentOf } from "~/lib/owner-content";
 import { pageShowsPhone, phoneArg } from "~/lib/phone-reach";
-import { isDepartmentCity, placeName } from "~/lib/places";
+import { isDepartmentCity, placeName, placeText } from "~/lib/places";
 import { displayId, identityOf, parsePractitionerKey, registerCode } from "~/lib/practitioner-key";
 import {
 	actionPlan,
@@ -179,7 +179,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	const values = {
 		name,
 		occupation,
-		place: place ?? "",
+		...placeText(place ?? "", locale),
 		fees: professionFees(locale, payload.professionCode) ? "sector" : "other",
 		// The description names a phone only when the page shows one.
 		phone: phoneArg(pageShowsPhone(payload)),
@@ -190,16 +190,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		bookable
 			? t(withPlace ? "metaDescriptionBookablePlace" : "metaDescriptionBookable", {
 					...values,
-					place: candidate,
+					...placeText(candidate, locale),
 				})
 			: institution
 				? t(withPlace ? "croatianFacts.metaDescriptionPlace" : "croatianFacts.metaDescription", {
 						...values,
-						place: candidate,
+						...placeText(candidate, locale),
 					})
 				: t(withPlace ? "metaDescriptionPlace" : "metaDescription", {
 						...values,
-						place: candidate,
+						...placeText(candidate, locale),
 					});
 	return pageMetadata({
 		locale,
@@ -207,7 +207,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 		// The commune tells namesakes apart: the brand goes before it does.
 		title: pickTitle([
 			...places.flatMap((candidate) => {
-				const title = t("metaTitlePlace", { ...values, place: candidate });
+				const title = t("metaTitlePlace", { ...values, ...placeText(candidate, locale) });
 				return [title, withoutBrand(title)];
 			}),
 			t("metaTitle", values),
@@ -615,7 +615,7 @@ export default async function PractitionerPage({ params }: Props) {
 									labels.listing(payload.listingSlug, gender) ?? listingLabel,
 									locale,
 								),
-								place: placeName(page.commune, locale),
+								...placeText(placeName(page.commune, locale), locale),
 							})}
 							items={page.neighbours.map((neighbour) => ({
 								key: neighbour.id,

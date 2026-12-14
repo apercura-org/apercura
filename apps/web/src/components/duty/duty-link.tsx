@@ -54,8 +54,8 @@ export async function DutyLink({
 				? tLive("link")
 				: tGuide("link")
 			: live
-				? tLive("linkIn", { place })
-				: tGuide("linkIn", { place });
+				? tLive("linkIn", place)
+				: tGuide("linkIn", place);
 	return (
 		<p className={className}>
 			<Link href={href} className={`link ${standaloneLink} font-semibold`}>

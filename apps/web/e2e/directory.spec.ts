@@ -326,7 +326,7 @@ test("search results offer the next step and stay in the searched place", async 
 	const calls = results.getByRole("link", { name: /^Appeler le / });
 	expect(await calls.count()).toBeGreaterThan(0);
 	await expect(calls.first()).toHaveAttribute("href", /^tel:\+/);
-	await expect(results.getByText(/^Exerce hors de/)).toHaveCount(0);
+	await expect(results.getByText(/^Exerce hors (de |d’|du |des )/)).toHaveCount(0);
 });
 
 test.describe("on a phone", () => {

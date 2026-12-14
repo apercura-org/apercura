@@ -27,7 +27,7 @@ import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
 import { pageHrefOf } from "~/lib/page-href";
 import { rowsPhoneArg } from "~/lib/phone-reach";
-import { placeHint, placeInText, placeName } from "~/lib/places";
+import { asWhere, placeHint, placeInText, placeName, placeText } from "~/lib/places";
 import { cardTownLine } from "~/lib/practitioner-view";
 import {
 	listAreas,
@@ -742,7 +742,7 @@ async function NoneHere({
 	const title = gap?.whole
 		? t("regionalGapTitle", { area: where })
 		: listing
-			? t("noneHereTitle", { listing, where })
+			? t("noneHereTitle", { listing, ...asWhere(placeText(where, locale, outcome.place)) })
 			: t("emptyTitle");
 	const department = around
 		? {
@@ -795,7 +795,7 @@ async function NoneHere({
 							}}
 							className={buttonClass("ink")}
 						>
-							{tListing("title", { listing, place: placeInText(department, locale, tListing) })}
+							{tListing("title", { listing, ...placeInText(department, locale, tListing) })}
 						</Link>
 					</p>
 				</section>
@@ -891,10 +891,13 @@ async function Results({
 		: postcode
 			? t(outcome.hasNext ? "countMoreNearPostcode" : "countNearPostcode", {
 					count,
-					where: postcode,
+					...asWhere(placeText(postcode, locale)),
 				})
 			: place
-				? t(outcome.hasNext ? "countMoreWhere" : "countWhere", { count, where: place })
+				? t(outcome.hasNext ? "countMoreWhere" : "countWhere", {
+						count,
+						...asWhere(placeText(place, locale)),
+					})
 				: t(outcome.hasNext ? "countMore" : "count", { count });
 
 	return (
@@ -954,7 +957,7 @@ async function Results({
 							address={address}
 							notes={[
 								where && !query.near && !postcode && !result.inPlace
-									? t("outsidePlace", { where })
+									? t("outsidePlace", asWhere(placeText(where, locale)))
 									: null,
 								result.distance !== null ? (
 									<span key="distance" className="tabular">

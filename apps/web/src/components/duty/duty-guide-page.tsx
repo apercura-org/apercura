@@ -12,12 +12,16 @@ import type { Locale } from "~/i18n/routing";
 import { euphonic } from "~/lib/euphony";
 import { getTaxonomyLabels } from "~/lib/labels";
 import { pageHrefOf } from "~/lib/page-href";
+import type { PlaceText } from "~/lib/places";
 import { rhythm, standaloneLink } from "~/lib/rhythm";
 import { CONTENT_LANGUAGES } from "~/lib/seo";
 import { absoluteUrl, siteOrigin } from "~/lib/site-url";
 import { breadcrumbNode, dutyListNode, graph, ids, webPageNode } from "~/lib/structured-data";
 import type { DutyGuideData } from "~/server/duty-guide";
 import { DutyGuideSections } from "./duty-guide";
+
+/** No place: a market's hub, which lists no pharmacies of its own. */
+const NO_PLACE: PlaceText = { place: "", placeAt: "", placeOf: "" };
 
 /**
  * A guide page of on-duty pharmacies: a market's hub without a rota, a department's or a
@@ -50,7 +54,7 @@ export async function DutyGuidePage({
 	/** What Apercura does not receive here, first on the page. */
 	notice: string;
 	/** The area in the page's sentences; null on a market's hub. */
-	place: string | null;
+	place: PlaceText | null;
 	data: DutyGuideData;
 	hub?: boolean;
 	localChannels?: readonly ResolvedChannel[];
@@ -100,7 +104,7 @@ export async function DutyGuidePage({
 						? [
 								dutyListNode({
 									url,
-									name: t("pharmaciesHeading", { place: place ?? "" }),
+									name: t("pharmaciesHeading", place ?? NO_PLACE),
 									pharmacies,
 								}),
 							]
@@ -128,8 +132,8 @@ export async function DutyGuidePage({
 						place !== null && data.listingSlug ? (
 							<PageSection
 								id="pharmacies-heading"
-								title={t("pharmaciesHeading", { place })}
-								intro={count > 0 ? t("pharmaciesIntro", { place }) : t("pharmaciesNone", { place })}
+								title={t("pharmaciesHeading", place)}
+								intro={count > 0 ? t("pharmaciesIntro", place) : t("pharmaciesNone", place)}
 							>
 								{rows.length > 0 ? (
 									<PractitionerResults

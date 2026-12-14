@@ -3,6 +3,7 @@ import { createTranslator } from "next-intl";
 import { describe, expect, it, vi } from "vitest";
 import { messagesFor } from "~/i18n/catalogs";
 import type { Locale } from "~/i18n/locales";
+import { placeText } from "~/lib/places";
 import { DESCRIPTION_MAX, TITLE_MAX } from "~/lib/seo";
 import { type DutyGuideData, dutyGuideMetadata, dutyScopeOf, guideAreas } from "./duty-guide";
 import type { NearbyPlace } from "./queries/landing";
@@ -34,7 +35,8 @@ const COMMUNE = {
 /** The title candidates the commune page passes, as the catalog of `locale` words them. */
 function titles(locale: Locale, place: string) {
 	const t = createTranslator({ locale, messages: messagesFor(locale), namespace: "DutyInfo" });
-	return [t("metaTitle", { place }), t("metaTitleShort", { place })];
+	const text = placeText(place, locale);
+	return [t("metaTitle", text), t("metaTitleShort", text)];
 }
 
 describe("the metadata of a guide page of on-duty pharmacies", () => {
@@ -44,7 +46,7 @@ describe("the metadata of a guide page of on-duty pharmacies", () => {
 			country: "FR",
 			href: COMMUNE,
 			titles: titles("fr", "Lyon"),
-			place: "Lyon (69)",
+			place: placeText("Lyon (69)", "fr"),
 			data: data("FR", { departmentCode: "69", regionCode: "84" }, 3),
 			indexable: true,
 		});
@@ -68,7 +70,7 @@ describe("the metadata of a guide page of on-duty pharmacies", () => {
 			country: "FR",
 			href: COMMUNE,
 			titles: titles("fr", "Villeurbanne"),
-			place: "Villeurbanne (69)",
+			place: placeText("Villeurbanne (69)", "fr"),
 			data: data("FR", { departmentCode: "69", regionCode: "84" }, 0),
 			indexable: false,
 		});
@@ -97,7 +99,7 @@ describe("the metadata of a guide page of on-duty pharmacies", () => {
 				country,
 				href: COMMUNE,
 				titles: titles(locale, place),
-				place,
+				place: placeText(place, locale),
 				data: data(country, scope, 2),
 				indexable: true,
 			});

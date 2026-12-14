@@ -8,6 +8,7 @@ import es from "../../messages/es.json";
 import fr from "../../messages/fr.json";
 import it_ from "../../messages/it.json";
 import { inSentence } from "./labels";
+import { placeText } from "./places";
 
 const CATALOGS = {
 	fr,
@@ -112,7 +113,11 @@ describe("titles and descriptions that embed a profession", () => {
 	] as const)("practitioner title in %s", (locale, expected) => {
 		const occupation = inSentence(listing(locale, "cardiologue"), locale);
 		expect(
-			translate(locale, "PractitionerPage")("metaTitlePlace", { name, occupation, place }),
+			translate(locale, "PractitionerPage")("metaTitlePlace", {
+				name,
+				occupation,
+				...placeText(place, locale),
+			}),
 		).toBe(expected);
 	});
 
@@ -124,9 +129,12 @@ describe("titles and descriptions that embed a profession", () => {
 		["it", "Altri professionisti: cardiologa a Paris 16e"],
 	] as const)("heading of the other practitioners in %s", (locale, expected) => {
 		const occupation = inSentence(listing(locale, "cardiologue"), locale);
-		expect(translate(locale, "PractitionerPage")("ring.heading", { occupation, place })).toBe(
-			expected,
-		);
+		expect(
+			translate(locale, "PractitionerPage")("ring.heading", {
+				occupation,
+				...placeText(place, locale),
+			}),
+		).toBe(expected);
 	});
 
 	it.each([
@@ -139,11 +147,11 @@ describe("titles and descriptions that embed a profession", () => {
 		const label = listing(locale, "cardiologue", "male");
 		const t = translate(locale, "Listing");
 		// A heading starts with the label: capitalized in every language.
-		expect(t("title", { listing: label, place })).toBe(title);
+		expect(t("title", { listing: label, ...placeText(place, locale) })).toBe(title);
 		const values = {
 			listing: label,
 			occupation: inSentence(label, locale),
-			place,
+			...placeText(place, locale),
 			count: 12,
 			fees: "sector",
 		};
@@ -169,13 +177,18 @@ describe("fees of professions without sectors", () => {
 		(locale, sector, agreement) => {
 			const t = translate(locale, "PractitionerPage");
 			const occupation = inSentence(listing(locale, "infirmier"), locale);
-			const values = { name, occupation, place };
+			const values = { name, occupation, ...placeText(place, locale) };
 			expect(t("metaDescriptionPlace", { ...values, fees: "sector" })).toContain(sector);
 			const nurse = t("metaDescriptionPlace", { ...values, fees: "other" });
 			expect(nurse).toContain(agreement);
 			expect(nurse).not.toContain(sector);
 			const listingT = translate(locale, "Listing");
-			const listingValues = { occupation, place, count: 3, fees: "other" };
+			const listingValues = {
+				occupation,
+				...placeText(place, locale),
+				count: 3,
+				fees: "other",
+			};
 			expect(listingT("metaDescription", listingValues)).not.toContain(sector);
 			expect(listingT("hubMetaDescription", listingValues)).not.toContain(sector);
 		},

@@ -399,7 +399,7 @@ test.describe("guide pages", () => {
 			// Back to the department's page and to the regular listing.
 			await expect(
 				page.getByRole("link", {
-					name: /^Pharmacie de garde à .*Rhône/,
+					name: /^Pharmacie de garde dans le Rhône/,
 				}),
 			).toHaveAttribute("href", RHONE);
 		});

@@ -35,7 +35,7 @@
 		"departmentPlace": "District",
 		"regionPlace": "Canton",
 		"bookingNotOpen": "Apercura ne propose pas la prise de rendez-vous en ligne en Suisse : contactez l’établissement.",
-		"outsidePlace": "Hors de {where}",
+		"outsidePlace": "Hors {whereOf}",
 		"rppsBody": "Cette clé n’est pas valide ou l’établissement n’a pas de page publique : l’annuaire ne recense que des hôpitaux, cliniques, EMS et pharmacies. Qui dirige un établissement peut tout de même trouver et revendiquer sa page.",
 		"distance": "À environ {km} km"
 	},
@@ -87,9 +87,9 @@
 	},
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
-		"metaTitlePlace": "{name}, {occupation} à {place} · Apercura",
+		"metaTitlePlace": "{name}, {occupation} {placeAt} · Apercura",
 		"metaDescription": "{name}, {occupation} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.",
-		"metaDescriptionPlace": "{name}, {occupation} à {place} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt} : {fees, select, sector {{phone, select, yes {adresse, téléphone et tarifs} other {adresse et tarifs}}} other {adresse et type d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.",
 		"unknownProfession": "Établissement de santé",
 		"professionHeading": "Établissement",
 		"unnamedPlace": "Établissement",
@@ -104,14 +104,14 @@
 			"contactLink": "Pas de document sous la main ? Contactez-nous"
 		},
 		"ring": {
-			"heading": "Autres établissements : {occupation} à {place}"
+			"heading": "Autres établissements : {occupation} {placeAt}"
 		}
 	},
 	"Listing": {
 		"count": "{count, plural, one {# établissement} many {# établissements} other {# établissements}}",
-		"metaTitle": "{count, plural, one {{listing} à {place} : # établissement · Apercura} many {{listing} à {place} : # établissements · Apercura} other {{listing} à {place} : # établissements · Apercura}}",
-		"metaDescription": "{count, plural, one {# établissement recensé comme {occupation} à {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.} many {# établissements recensés comme {occupation} à {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.} other {# établissements recensés comme {occupation} à {place} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.}}",
-		"lead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type à {place}.} many {Les listes ouvertes comptent # établissements de ce type à {place}.} other {Les listes ouvertes comptent # établissements de ce type à {place}.}}",
+		"metaTitle": "{count, plural, one {{listing} {placeAt} : # établissement · Apercura} many {{listing} {placeAt} : # établissements · Apercura} other {{listing} {placeAt} : # établissements · Apercura}}",
+		"metaDescription": "{count, plural, one {# établissement recensé comme {occupation} {placeAt} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.} many {# établissements recensés comme {occupation} {placeAt} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.} other {# établissements recensés comme {occupation} {placeAt} : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.}}",
+		"lead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type {placeAt}.} many {Les listes ouvertes comptent # établissements de ce type {placeAt}.} other {Les listes ouvertes comptent # établissements de ce type {placeAt}.}}",
 		"practitionersHeading": "{count, plural, one {L’établissement} many {Les # établissements} other {Les # établissements}}",
 		"columns": {
 			"practitioner": "Établissement"
@@ -119,19 +119,19 @@
 		"facts": {
 			"sources": "OFSP, cantons, OFS et swisstopo"
 		},
-		"communesHeading": "{listing} : communes de {place}",
+		"communesHeading": "{listing} : communes {placeOf}",
 		"nearbyHeading": "{listing} : communes voisines",
-		"authoritiesHeading": "{listing} : districts de {place}",
+		"authoritiesHeading": "{listing} : districts {placeOf}",
 		"hubMetaTitle": "{count, plural, one {{listing} en Suisse : # établissement · Apercura} many {{listing} en Suisse : # établissements · Apercura} other {{listing} en Suisse : # établissements · Apercura}}",
 		"hubMetaDescription": "{count, plural, one {# établissement recensé comme {occupation} en Suisse, par canton : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.} many {# établissements recensés comme {occupation} en Suisse, par canton : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.} other {# établissements recensés comme {occupation} en Suisse, par canton : {fees, select, sector {{phone, select, yes {adresses, téléphones et tarifs} other {adresses et tarifs}}} other {adresses et types d’établissement}}, d’après les données ouvertes de la Confédération et des cantons.}}",
 		"hubTitle": "{listing} en Suisse",
 		"hubLead": "{count, plural, one {Les listes ouvertes comptent # établissement de ce type en Suisse.} many {Les listes ouvertes comptent # établissements de ce type en Suisse.} other {Les listes ouvertes comptent # établissements de ce type en Suisse.}}",
 		"departmentsHeading": "{listing} par canton",
 		"departmentsIntro": "Choisissez un canton ou un district pour voir ses communes et ses établissements.",
-		"metaDescriptionPage": "{count, plural, one {Page {page} sur {pages} : # établissement recensé comme {occupation} à {place}.} many {Page {page} sur {pages} : # établissements recensés comme {occupation} à {place}.} other {Page {page} sur {pages} : # établissements recensés comme {occupation} à {place}.}}",
-		"metaDescriptionPageRange": "{count, plural, one {Page {page} sur {pages}, de {first} à {last} : # établissement recensé comme {occupation} à {place}.} many {Page {page} sur {pages}, de {first} à {last} : # établissements recensés comme {occupation} à {place}.} other {Page {page} sur {pages}, de {first} à {last} : # établissements recensés comme {occupation} à {place}.}}",
+		"metaDescriptionPage": "{count, plural, one {Page {page} sur {pages} : # établissement recensé comme {occupation} {placeAt}.} many {Page {page} sur {pages} : # établissements recensés comme {occupation} {placeAt}.} other {Page {page} sur {pages} : # établissements recensés comme {occupation} {placeAt}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Page {page} sur {pages}, de {first} à {last} : # établissement recensé comme {occupation} {placeAt}.} many {Page {page} sur {pages}, de {first} à {last} : # établissements recensés comme {occupation} {placeAt}.} other {Page {page} sur {pages}, de {first} à {last} : # établissements recensés comme {occupation} {placeAt}.}}",
 		"hubMetaTitleShort": "{listing} en Suisse · Apercura",
-		"allSpecialties": "Tous les types d’établissement à {place}"
+		"allSpecialties": "Tous les types d’établissement {placeAt}"
 	},
 	"Directory": {
 		"metaTitle": "Annuaire des établissements de santé par lieu · Apercura",
@@ -139,14 +139,14 @@
 		"lead": "{count, plural, one {# établissement, par canton et par district.} many {# établissements, par canton et par district.} other {# établissements, par canton et par district.}}",
 		"otherRegion": "Autres lieux",
 		"emptyBody": "Les données ouvertes de Suisse n’ont pas encore été importées ici. Revenez après le prochain import.",
-		"placeMetaTitle": "Hôpitaux, EMS et pharmacies à {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# établissement de santé à {place}, par type, d’après les données ouvertes de la Confédération et des cantons.} many {# établissements de santé à {place}, par type, d’après les données ouvertes de la Confédération et des cantons.} other {# établissements de santé à {place}, par type, d’après les données ouvertes de la Confédération et des cantons.}}",
-		"placeTitle": "Établissements de santé à {place}",
-		"placeLead": "{count, plural, one {# établissement à {place}.} many {# établissements à {place}.} other {# établissements à {place}.}}",
+		"placeMetaTitle": "Hôpitaux, EMS et pharmacies {placeAt} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# établissement de santé {placeAt}, par type, d’après les données ouvertes de la Confédération et des cantons.} many {# établissements de santé {placeAt}, par type, d’après les données ouvertes de la Confédération et des cantons.} other {# établissements de santé {placeAt}, par type, d’après les données ouvertes de la Confédération et des cantons.}}",
+		"placeTitle": "Établissements de santé {placeAt}",
+		"placeLead": "{count, plural, one {# établissement {placeAt}.} many {# établissements {placeAt}.} other {# établissements {placeAt}.}}",
 		"specialtiesHeading": "Par type d’établissement",
-		"communesHeading": "Communes de {place}",
-		"authoritiesHeading": "Districts de {place}",
-		"placeMetaTitleShort": "Établissements de santé à {place} · Apercura"
+		"communesHeading": "Communes {placeOf}",
+		"authoritiesHeading": "Districts {placeOf}",
+		"placeMetaTitleShort": "Établissements de santé {placeAt} · Apercura"
 	},
 	"OgImage": {
 		"runningHead": "Annuaire ouvert des établissements de santé",
