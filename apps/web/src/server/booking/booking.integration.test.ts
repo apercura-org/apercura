@@ -685,6 +685,29 @@ describe.skipIf(!url)("booking (database)", { timeout: 30_000 }, () => {
 			patient: { firstName: who.firstName, lastName: who.lastName },
 		});
 
+		// The place's number to call past the cutoff, unless the page's owner hid it once published
+		// (`ownerShowsPhone`), as on every other page.
+		const managedPhone = async () =>
+			(await patientCaller().booking.manage.get({ token: verified.manageToken })).site?.phone;
+		await db.update(sites).set({ phone: "+33100000099" }).where(eq(sites.id, ids.siteA));
+		try {
+			const hidePhone = (publishedAt: Date | null) =>
+				db
+					.update(practitionerProfiles)
+					.set({ showPhone: false, publishedAt })
+					.where(eq(practitionerProfiles.practitionerId, ids.practitionerA));
+			await hidePhone(null);
+			expect(await managedPhone()).toBe("+33100000099");
+			await hidePhone(new Date());
+			expect(await managedPhone()).toBeNull();
+		} finally {
+			await db
+				.update(practitionerProfiles)
+				.set({ showPhone: true, publishedAt: null })
+				.where(eq(practitionerProfiles.practitionerId, ids.practitionerA));
+			await db.update(sites).set({ phone: null }).where(eq(sites.id, ids.siteA));
+		}
+
 		const own = await patientCaller().booking.manage.slots({
 			token: verified.manageToken,
 			fromDate: new Date(base).toISOString().slice(0, 10),

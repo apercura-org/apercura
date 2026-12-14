@@ -9,10 +9,12 @@ import {
 	appointments,
 	appointmentTypes,
 	calendars,
+	practitionerProfiles,
 	practitioners,
 	sites,
 } from "@apercura/db/schema";
 import { and, eq, isNull } from "drizzle-orm";
+import { ownerShowsPhone } from "~/lib/owner-phone";
 import { hashOpaqueToken, readAppointmentPatients } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
 import {
@@ -108,10 +110,13 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 			postcode: sites.postcode,
 			communeLabel: sites.communeLabel,
 			phone: sites.phone,
+			publishedAt: practitionerProfiles.publishedAt,
+			showPhone: practitionerProfiles.showPhone,
 		})
 		.from(calendars)
 		.innerJoin(practitioners, eq(practitioners.id, calendars.practitionerId))
 		.innerJoin(sites, eq(sites.id, calendars.siteId))
+		.leftJoin(practitionerProfiles, eq(practitionerProfiles.practitionerId, practitioners.id))
 		.where(eq(calendars.id, row.calendarId))
 		.limit(1);
 	const patient = (
@@ -172,8 +177,17 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 					addressLine: place.addressLine,
 					postcode: place.postcode,
 					communeLabel: place.communeLabel,
-					/** E.164 number of the place: past the cutoff, the patient calls. */
-					phone: place.phone,
+					/**
+					 * E.164 number of the place: past the cutoff, the patient calls. Not where the page's
+					 * owner hid its phone (`ownerShowsPhone`), as everywhere else.
+					 */
+					phone: ownerShowsPhone(
+						place.showPhone === null
+							? null
+							: { publishedAt: place.publishedAt, showPhone: place.showPhone },
+					)
+						? place.phone
+						: null,
 				}
 			: null,
 		patient: { firstName: patient?.firstName ?? null, lastName: patient?.lastName ?? null },

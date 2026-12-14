@@ -12,6 +12,7 @@ import { type LocalDate, localToInstant, parseLocalDate } from "@apercura/core/t
 import type { Sql } from "@apercura/db";
 import { cacheLife, cacheTag } from "next/cache";
 import { type DutyHours, dutyContact, dutyHours } from "~/lib/duty-view";
+import { OWNER_SHOWS_PHONE } from "~/lib/owner-phone";
 import { cacheTags } from "../cache-tags";
 import { getSql, hasDatabaseUrl } from "../db";
 import { dutyClockNow } from "../duty-clock";
@@ -67,7 +68,11 @@ export type DutyEntry = {
 	address: string | null;
 	/** Whether `address` is the rota's, which names its town (a page's street does not). */
 	addressFromRota: boolean;
-	/** E.164: the rota's public number, else the page's when the rota gives none (Florence's). */
+	/**
+	 * E.164: the rota's public number, else the page's when the rota gives none (Florence's) and
+	 * the page's owner has not hidden it (`OWNER_SHOWS_PHONE`). The rota's own number is its
+	 * publisher's, shown whatever the page's owner chose.
+	 */
 	phone: string | null;
 	/** The municipality or community the slot is in, and its department. */
 	place: PlaceRef;
@@ -146,7 +151,9 @@ export async function readDutyEntries(
 			dp.slug AS "departmentSlug",
 			pg.slug AS "pageSlug", pr.title_code AS "titleCode", pr.civility_code AS "civilityCode",
 			pr.first_name AS "firstName", pr.last_name AS "lastName",
-			site.address_line AS "pageAddress", site.phone AS "pagePhone"
+			site.address_line AS "pageAddress",
+			-- The page's number only where its owner shows it; the rota's is the publisher's.
+			CASE WHEN ${sql.unsafe(OWNER_SHOWS_PHONE("pr.id"))} THEN site.phone END AS "pagePhone"
 		FROM directory.pharmacy_duty d
 		JOIN directory.places p ON p.id = d.place_id
 		LEFT JOIN directory.places dp ON dp.country = p.country AND dp.kind = 'department'

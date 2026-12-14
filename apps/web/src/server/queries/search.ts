@@ -13,6 +13,7 @@ import type { PendingQuery, Row, TransactionSql } from "postgres";
 import type { MarketCountry } from "~/i18n/locales";
 import { listingsNamedWithin, normalizeText } from "~/lib/listing-index";
 import { type NameQuery, nameQueriesOf } from "~/lib/name-query";
+import { OWNER_SHOWS_PHONE } from "~/lib/owner-phone";
 import { isDepartmentCity, isRegionCity, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
 import { bookingEnabled } from "../booking/config";
@@ -584,7 +585,10 @@ export type EstablishmentSuggestion = {
 export type EstablishmentResult = EstablishmentSuggestion & {
 	addressLine: string | null;
 	postcode: string | null;
-	/** E.164 phone, when the registry publishes one. */
+	/**
+	 * E.164 phone, when the registry publishes one; its own page's (FINESS+) only while that page's
+	 * owner shows it (`OWNER_SHOWS_PHONE`).
+	 */
 	phone: string | null;
 };
 
@@ -625,12 +629,19 @@ export async function findEstablishments(input: {
 			own.listing_slug AS "listingSlug",
 			directory.address_town(s.country_code, s.commune_label, pl.name) AS "placeName",
 			coalesce(s.geo_address_line, s.address_line) AS "addressLine", s.postcode,
-			coalesce(s.phone, own.phone) AS phone
+			-- The site's number, unless it is the place of an own page whose owner hid its phone (as
+			-- the establishment's page, getEstablishment).
+			coalesce(
+				CASE WHEN own.site_id = s.id AND NOT own.shows_phone THEN NULL ELSE s.phone END,
+				CASE WHEN own.shows_phone THEN own.phone END
+			) AS phone
 		FROM directory.sites s
 		JOIN directory.places pl ON pl.id = s.place_id
-		-- The establishment's own page of FINESS+ (#323): its kind, and its own number.
+		-- The establishment's own page of FINESS+ (#323): its kind, and its own number unless its
+		-- owner hid it.
 		LEFT JOIN LATERAL (
-			SELECT p.listing_slug, coalesce(f.phone, a.ameli_phone) AS phone
+			SELECT p.listing_slug, coalesce(f.phone, a.ameli_phone) AS phone, f.id AS site_id,
+				${sql.unsafe(OWNER_SHOWS_PHONE("p.id"))} AS shows_phone
 			FROM directory.practitioners p
 			JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
 			JOIN directory.sites f ON f.id = a.site_id
@@ -1147,7 +1158,10 @@ export type SearchResult = PractitionerSuggestion & {
 	/** The place shown is inside the searched place (always, when one was given). */
 	inPlace: boolean;
 	siteName: string | null;
-	/** E.164 phone of the place shown, when the registry publishes one. */
+	/**
+	 * E.164 phone of the place shown, when the registry publishes one and the page's owner has not
+	 * hidden it (`OWNER_SHOWS_PHONE`).
+	 */
 	phone: string | null;
 	/** `switchboard` when the number is shared by many practitioners. */
 	phoneKind: string | null;
@@ -1237,7 +1251,10 @@ export async function searchPractitioners(input: {
 			shown.place_name AS "placeName", shown.practice_kind AS "practiceKind",
 			coalesce(sd.local_found, false) AS "inPlace",
 			shown.name AS "siteName", shown.address_line AS "addressLine", shown.postcode,
-			shown.phone, shown.phone_kind AS "phoneKind", shown.slug AS "establishmentSlug",
+			-- Unless the page's owner hid it, as the page itself does.
+			CASE WHEN shown.shows_phone THEN shown.phone END AS phone,
+			CASE WHEN shown.shows_phone THEN shown.phone_kind END AS "phoneKind",
+			shown.slug AS "establishmentSlug",
 			ST_Y(coalesce(shown.location, sd.location)::geometry) AS lat,
 			ST_X(coalesce(shown.location, sd.location)::geometry) AS lon,
 			${point ? sql`ST_Distance(sd.location, ${point})` : sql`NULL::float8`} AS distance,
@@ -1303,6 +1320,7 @@ export async function searchPractitioners(input: {
 				coalesce(s.phone, ameli.phone) AS phone,
 				CASE WHEN s.phone IS NULL AND ameli.phone IS NOT NULL THEN 'direct' ELSE s.phone_kind END
 					AS phone_kind,
+				${sql.unsafe(OWNER_SHOWS_PHONE("sd.practitioner_id"))} AS shows_phone,
 				s.slug, s.location,
 				coalesce(sd.local_practice_kind, sd.payload->'site'->>'practiceKind') AS practice_kind
 			FROM directory.sites s

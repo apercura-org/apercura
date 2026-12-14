@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import { OWNER_SHOWS_PHONE } from "~/lib/owner-phone";
 import { getSql, hasDatabaseUrl } from "~/server/db";
 import { csvField } from "~/server/queries/osm-export";
 
@@ -6,8 +7,11 @@ import { csvField } from "~/server/queries/osm-export";
 export async function GET() {
 	await connection();
 	if (!hasDatabaseUrl()) return new Response("Not found", { status: 404 });
-	const rows = await getSql()`SELECT p.national_id, p.last_name_source, s.address_line, s.postcode,
-		s.commune_label, ST_Y(s.location::geometry) AS latitude, ST_X(s.location::geometry) AS longitude, s.phone
+	const sql = getSql();
+	// The phone only where the page's owner shows it, as the page does (OWNER_SHOWS_PHONE).
+	const rows = await sql`SELECT p.national_id, p.last_name_source, s.address_line, s.postcode,
+		s.commune_label, ST_Y(s.location::geometry) AS latitude, ST_X(s.location::geometry) AS longitude,
+		CASE WHEN ${sql.unsafe(OWNER_SHOWS_PHONE("p.id"))} THEN s.phone END AS phone
 		FROM directory.practitioners p
 		JOIN directory.activities a ON a.practitioner_id=p.id AND a.source='mt-osm' AND a.removed_at IS NULL
 		JOIN directory.sites s ON s.id=a.site_id AND s.source='mt-osm'
