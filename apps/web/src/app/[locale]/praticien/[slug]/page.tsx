@@ -1,5 +1,5 @@
 import { isHrDerivedScheme, practitionerRoute } from "@apercura/core";
-import { isDutyPharmacy } from "@apercura/core/duty";
+import { dutyPlaceLevel, isDutyListing, isDutyPharmacy } from "@apercura/core/duty";
 import {
 	cyKindSlugOf,
 	deKindSlugOf,
@@ -21,6 +21,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { DutyLink } from "~/components/duty/duty-link";
 import { PharmacyDuty } from "~/components/duty/pharmacy-duty";
 import { JsonLd } from "~/components/json-ld";
 import { LinkColumns } from "~/components/link-columns";
@@ -547,6 +548,13 @@ export default async function PractitionerPage({ params }: Props) {
 								department={page.department}
 								commune={page.commune}
 							/>
+						) : null}
+						{/* A pharmacy where no rota is read: who to ask which pharmacy is on duty there. */}
+						{payload.listingSlug &&
+						isDutyListing(payload.country, payload.listingSlug) &&
+						page.department &&
+						dutyPlaceLevel(payload.country, page.department.code) === "guide" ? (
+							<DutyLink locale={locale} department={page.department} commune={page.commune} />
 						) : null}
 						<ProfessionSection
 							page={page}

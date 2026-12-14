@@ -1,5 +1,5 @@
 import { landingRoute } from "@apercura/core";
-import { isDutyPharmacyListing } from "@apercura/core/duty";
+import { isDutyListing } from "@apercura/core/duty";
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound } from "next/navigation";
@@ -206,7 +206,7 @@ export default async function SpecialtyHub({ params }: Props) {
 			</HeroBand>
 			<div className={`${rhythm.column} flex flex-col gap-14 py-12 lg:gap-20 lg:py-16`}>
 				{/* A market's pharmacies with a rota: who is on duty now, before the places. */}
-				{isDutyPharmacyListing(country, listingSlug) ? <DutyLink locale={locale} /> : null}
+				{isDutyListing(country, listingSlug) ? <DutyLink locale={locale} /> : null}
 				<PageSection
 					id="departments-heading"
 					title={t("departmentsHeading", { listing })}

@@ -84,7 +84,7 @@ describe("the status of a page of on-duty pharmacies, decided in the proxy", () 
 		}
 	});
 
-	it("answers 404 for a place no rota of its market covers", async () => {
+	it("serves a guide page for a place no rota of its market covers", async () => {
 		expect(await dutyRouteAnswer("/es/farmacias-de-guardia")).toBeNull();
 		expect(await dutyRouteAnswer("/es/farmacias-de-guardia/madrid")).toBeNull();
 		expect(await dutyRouteAnswer("/es/farmacias-de-guardia/madrid/madrid")).toBeNull();
@@ -92,7 +92,17 @@ describe("the status of a page of on-duty pharmacies, decided in the proxy", () 
 			"/es/farmacias-de-guardia/valencia-valencia",
 			"/es/farmacias-de-guardia/valencia-valencia/valencia",
 		]) {
-			expect(await dutyRouteAnswer(path), path).toEqual({ kind: "not_found", locale: "es-ES" });
+			expect(await dutyRouteAnswer(path), path).toEqual({ kind: "guide" });
+		}
+	});
+
+	it("serves every market's hub, a guide where it has no rota", async () => {
+		for (const path of [
+			"/fr/pharmacie-de-garde",
+			"/at/apotheken-notdienst",
+			"/gb/on-duty-pharmacies",
+		]) {
+			expect(await dutyRouteAnswer(path), path).toEqual({ kind: "guide" });
 		}
 	});
 
@@ -102,10 +112,10 @@ describe("the status of a page of on-duty pharmacies, decided in the proxy", () 
 		}
 	});
 
-	it("answers 404 in a market without a rota, for an unknown place or a path too deep", async () => {
-		expect(await dutyRouteAnswer("/fr/pharmacie-de-garde")).toEqual({
+	it("answers 404 below the hub of a market without pharmacy pages, for an unknown place or a path too deep", async () => {
+		expect(await dutyRouteAnswer("/at/apotheken-notdienst/wien")).toEqual({
 			kind: "not_found",
-			locale: "fr",
+			locale: "de-AT",
 		});
 		expect(await dutyRouteAnswer("/de/apotheken-notdienst/berlin")).toEqual({
 			kind: "not_found",

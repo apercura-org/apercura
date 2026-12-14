@@ -137,6 +137,11 @@ export type PlaceRef = {
 	name: string;
 	slug: string;
 	departmentCode: string | null;
+	/**
+	 * The code of its region (a French region, a Swiss canton, a German Land), where the query
+	 * reads it (a department's, by `resolvePlace`): the area of its official duty channels.
+	 */
+	regionCode?: string | null;
 };
 
 /** A practitioner as listed in a table or linked from another page. */

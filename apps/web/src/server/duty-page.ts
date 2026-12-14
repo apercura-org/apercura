@@ -16,8 +16,9 @@ import { dutyRequestNow } from "./duty-clock";
 import type { DutyEntries } from "./queries/duty";
 
 /*
- * What the three pages of on-duty pharmacies (a market's, a department's, a commune's) share:
- * the market and the request's instant, and their metadata.
+ * What the three live pages of on-duty pharmacies (a market's, a department's, a commune's)
+ * share: the market and the request's instant, and their metadata. The guide pages (no rota
+ * there) are `./duty-guide`'s.
  */
 
 export type DutyContext = {
@@ -30,13 +31,21 @@ export type DutyContext = {
 	day: string;
 };
 
-/** The market of the page's locale, which has a rota; 404 for a market without one. */
-export function dutyMarketContext(requested: string): Omit<DutyContext, "now" | "day"> {
+/** The market of the page's locale, and its rota: null for a market without one (a guide hub). */
+export function dutyMarketContext(requested: string): DutyMarketContext {
 	const locale: Locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
 	const country = marketOf(locale);
-	const market = dutyMarketOf(country);
-	if (!market) notFound();
-	return { locale, country, market };
+	return { locale, country, market: dutyMarketOf(country) };
+}
+
+export type DutyMarketContext = Omit<DutyContext, "now" | "day" | "market"> & {
+	market: DutyMarket | null;
+};
+
+/** The context of a live page: its market has a rota (`dutyPlaceLevel` said so). */
+export function liveMarket(base: DutyMarketContext): Omit<DutyContext, "now" | "day"> {
+	if (!base.market) notFound();
+	return { ...base, market: base.market };
 }
 
 /**
@@ -53,7 +62,7 @@ export async function dutyContext(base: Omit<DutyContext, "now" | "day">): Promi
 
 /**
  * The page's metadata: indexed only while it has a pharmacy on duty now or on a day it shows,
- * `noindex` otherwise (it then only says when to look again).
+ * `noindex` otherwise (it then only says when to look again); a market's hub always.
  */
 export async function dutyMetadata(input: {
 	context: DutyContext;
@@ -63,6 +72,8 @@ export async function dutyMetadata(input: {
 	/** A shorter name of the area, for a title over the length a result shows. */
 	shortPlace?: string;
 	data: DutyEntries;
+	/** A market's hub: indexed whatever its rota says (it also says who to ask, `DUTY_INFO`). */
+	hub?: boolean;
 }): Promise<Metadata> {
 	const { locale, market, now } = input.context;
 	const t = euphonic(await getTranslations({ locale, namespace: "Duty" }), locale);
@@ -76,6 +87,6 @@ export async function dutyMetadata(input: {
 			t("metaTitleShort", { place: short }),
 		]),
 		description: fitText([t("metaDescription", { place: input.place })], DESCRIPTION_MAX),
-		indexable: hasDutyAhead(input.data.entries, now, market.timeZone),
+		indexable: input.hub === true || hasDutyAhead(input.data.entries, now, market.timeZone),
 	});
 }

@@ -707,5 +707,41 @@
 		"published": "Gepubliceerd",
 		"updated": "Bijgewerkt",
 		"checked": "Gecontroleerd"
+	},
+	"DutyMarkets": {
+		"BE": {
+			"hubTitle": "Apotheken van wacht in België",
+			"system": "Elke apotheek neemt deel aan de wachtdienst, die door lokale beroepsorganisaties wordt opgesteld: de wachtdienst loopt vanaf 19.00 uur op weekdagen, 13.00 uur op zaterdag en 9.00 uur op zon- en feestdagen, telkens tot 9.00 uur de volgende dag.",
+			"channels": {
+				"pharmacieBe": {
+					"label": "Apotheek van wacht zoeken op pharmacie.be / apotheek.be",
+					"detail": "Beheerd door de zelfstandige apothekers, 24 uur op 24."
+				},
+				"postedRota": {
+					"label": "Wachtlijst uitgehangen aan elke apotheek",
+					"detail": "Leesbaar van buitenaf."
+				},
+				"phone0903": {
+					"label": "Telefoonlijn voor de apotheek van wacht",
+					"detail": "24 uur op 24.",
+					"price": "€ 1,50 per minuut"
+				},
+				"nightLine": {
+					"label": "Nachtlijn van de regio {name}",
+					"detail": "Om te weten welke apotheek na 22.00 uur van wacht is."
+				}
+			},
+			"notes": {
+				"dutyHours": "De dagwacht loopt van 9.00 tot 22.00 uur, de nachtwacht van 22.00 tot 9.00 uur.",
+				"hatch": "’s Nachts bedienen veel apothekers via een speciaal wachtluikje.",
+				"callAfter22": "In sommige regio’s moet u na 22.00 uur een nummer bellen om te weten welke apotheek van wacht is.",
+				"surcharge": "Met een voorschrift mag de apotheker u geen wachttoeslag aanrekenen. Zonder voorschrift mag tijdens de wachturen een toeslag worden aangerekend: die wordt door de apotheek bepaald, moet redelijk zijn en duidelijk worden aangegeven.",
+				"dutyFee": "Voor een voorschrift met minstens één terugbetaalbaar geneesmiddel betaalt de ziekteverzekering (RIZIV), niet de patiënt, de apotheek een wachthonorarium van € 6,72 per bezoek."
+			},
+			"emergency": {
+				"doctorOnCall": "Huisarts van wacht voor niet-dringende, onvoorziene zorg, tegen lokaal tarief: beschikbaar in het grootste deel van België, maar nog niet overal.",
+				"foreignSim": "Het nummer van de huisarts van wacht vanaf een buitenlandse simkaart."
+			}
+		}
 	}
 }

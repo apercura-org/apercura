@@ -1,5 +1,5 @@
 import { LISTING_PAGE_SIZE, landingRoute, pageCount, parsePageSegment } from "@apercura/core";
-import { isDutyPharmacyListing } from "@apercura/core/duty";
+import { isDutyListing } from "@apercura/core/duty";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -350,8 +350,8 @@ export default async function LandingPage({ params }: Props) {
 				meta={
 					<>
 						{note ? <p className="max-w-[65ch] text-body text-ink-muted">{note}</p> : null}
-						{/* A market's pharmacies with a rota: who is on duty, here and now. */}
-						{isDutyPharmacyListing(country, listingSlug) ? (
+						{/* A market's pharmacies: who is on duty here, or who to ask at night and on Sundays. */}
+						{isDutyListing(country, listingSlug) ? (
 							<DutyLink locale={locale} department={department} commune={isTop ? null : place} />
 						) : null}
 					</>

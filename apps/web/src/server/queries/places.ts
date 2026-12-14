@@ -16,7 +16,8 @@ export type PlaceResolution =
 	| { kind: "moved"; departmentSlug: string; placeSlug: string | null }
 	| { kind: "not_found" };
 
-const PLACE_COLUMNS = `id, kind, code, name, slug, department_code AS "departmentCode"`;
+const PLACE_COLUMNS = `id, kind, code, name, slug, department_code AS "departmentCode",
+	region_code AS "regionCode"`;
 
 /**
  * A slug no place bears yet: tagged with its market too, which the next places import of the
@@ -68,7 +69,8 @@ export async function lookupPlace(
 	let moved = false;
 	if (!department) {
 		[department] = await sql<PlaceRef[]>`
-			SELECT p.id, p.kind, p.code, p.name, p.slug, p.department_code AS "departmentCode"
+			SELECT p.id, p.kind, p.code, p.name, p.slug, p.department_code AS "departmentCode",
+				p.region_code AS "regionCode"
 			FROM directory.place_slug_aliases a
 			JOIN directory.places p ON p.id = a.place_id AND p.kind = ANY (${kinds}::text[])
 			WHERE a.country = ${country} AND a.department_code IS NULL AND a.slug = ${departmentSlug}

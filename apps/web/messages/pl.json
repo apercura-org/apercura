@@ -2422,5 +2422,93 @@
 		"published": "Opublikowano",
 		"updated": "Zaktualizowano",
 		"checked": "Sprawdzono"
+	},
+	"DutyInfo": {
+		"trail": "Apteki dyżurne",
+		"title": "Apteka dyżurna – {place}",
+		"metaTitle": "Apteka dyżurna – {place}",
+		"metaTitleShort": "Apteka dyżurna, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# apteka} few {# apteki} many {# aptek} other {# apteki}} (miejsce: {place}) i kogo zapytać, która apteka ma dyżur w nocy, w niedziele i święta: {channel}.",
+		"metaDescriptionNone": "Kogo zapytać, która apteka ma dyżur w nocy, w niedziele i święta (miejsce: {place}): {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Która apteka ma dyżur w nocy, w niedziele i święta (miejsce: {place}) i kogo o to zapytać.",
+		"noRota": "Apercura nie otrzymuje harmonogramu dyżurów aptek dla tego miejsca ({place}): która apteka ma dyżur, podają oficjalne źródła poniżej. Zanim pójdziesz, zadzwoń do apteki.",
+		"hubLead": "Jak apteki dzielą się dyżurami, kogo zapytać, która apteka jest czynna w nocy, w niedziele i święta, oraz numery alarmowe.",
+		"hubNotice": "Apercura nie otrzymuje harmonogramów dyżurów aptek w tym kraju: która apteka ma dyżur, podają oficjalne źródła poniżej. Zanim pójdziesz, zadzwoń do apteki.",
+		"systemHeading": "Jak działają dyżury",
+		"channelsHeading": "Kogo zapytać",
+		"channelsIntro": "Oficjalne źródła, które podają, która apteka ma dyżur.",
+		"channelsMarketIntro": "Żadna oficjalna strona nie wskazuje źródła tylko dla tego miejsca ({place}): oto źródła dla całego kraju.",
+		"localHeading": "Źródła lokalne",
+		"localIntro": "Źródła dla województwa, powiatu lub miasta, tak jak podają je ich oficjalne strony.",
+		"designatedHeading": "Apteki wyznaczone do dyżurów",
+		"designatedIntro": "Apteki, które organy ochrony zdrowia wyznaczają do pracy poza zwykłymi godzinami otwarcia.",
+		"pharmaciesHeading": "Apteki – {place}",
+		"pharmaciesIntro": "Apteki z katalogu (miejsce: {place}). Poza ich godzinami otwarcia czynna jest tylko apteka dyżurna: sprawdź w źródłach powyżej, która to jest.",
+		"pharmaciesNone": "Katalog nie wymienia żadnej apteki (miejsce: {place}): która apteka w pobliżu ma dyżur, podają źródła powyżej.",
+		"listingLink": "Wszystkie apteki – {place}",
+		"nightHeading": "W nocy, w niedziele i święta",
+		"callFirst": "Zanim pójdziesz, zadzwoń do apteki: harmonogram może się zmienić w ostatniej chwili.",
+		"emergencyHeading": "Numery alarmowe",
+		"emergencyIntro": "W nagłym wypadku nie szukaj apteki: dzwoń.",
+		"emergency": {
+			"emergency": "Europejski numer alarmowy",
+			"medical": "Pogotowie ratunkowe",
+			"police": "Policja",
+			"fire": "Straż pożarna",
+			"deaf": "Numer alarmowy dla osób głuchych i słabosłyszących",
+			"outOfHours": "Nocna i świąteczna opieka zdrowotna",
+			"advice": "Infolinia z poradami zdrowotnymi",
+			"poison": "Informacja toksykologiczna"
+		},
+		"price": "Cena:",
+		"call": "Zadzwoń: {number}",
+		"text": "Wyślij SMS: {number}",
+		"open": "Otwórz {site}",
+		"source": "Źródło: <link>{publisher}</link>, sprawdzono {date}",
+		"areasHeading": "Według obszaru",
+		"areasIntro": "Apteki na każdym obszarze i kogo tam zapytać.",
+		"townsHeading": "Według miejscowości",
+		"townsIntro": "Apteki w każdej miejscowości i kogo tam zapytać.",
+		"nearbyHeading": "Pobliskie miejscowości",
+		"nearbyIntro": "Okoliczne miejscowości z aptekami w katalogu.",
+		"otherAreasHeading": "Inne obszary",
+		"otherAreasIntro": "Apercura nie otrzymuje harmonogramów dyżurów aptek z tych obszarów: ich strony podają, kogo zapytać.",
+		"count": "{count, plural, one {# apteka} few {# apteki} many {# aptek} other {# apteki}}",
+		"linksLabel": "Powiązane strony",
+		"link": "Apteki dyżurne: kogo zapytać w nocy i w niedziele",
+		"linkIn": "Apteka dyżurna – {place}: kogo zapytać w nocy i w niedziele"
+	},
+	"DutyMarkets": {
+		"PL": {
+			"hubTitle": "Apteki dyżurne w Polsce",
+			"system": "Zarząd każdego powiatu ustala godziny pracy aptek, a jeśli nie obejmują one nocy lub dni wolnych od pracy, wyznacza w corocznej uchwale apteki pełniące dyżur.",
+			"channels": {
+				"nfzLine": {
+					"label": "Telefoniczna Informacja Pacjenta NFZ",
+					"detail": "Całą dobę, codziennie: wskazuje aptekę dyżurną, nocną i świąteczną opiekę zdrowotną oraz najbliższy szpitalny oddział ratunkowy. Konsultanci mówią także po angielsku, ukraińsku i rosyjsku.",
+					"price": "Bezpłatnie"
+				},
+				"nfzLineAbroad": {
+					"label": "Telefoniczna Informacja Pacjenta NFZ – z zagranicy",
+					"price": "Według stawek Twojego operatora"
+				},
+				"citySchedule": {
+					"label": "Rozkład godzin pracy aptek – {name}",
+					"detail": "Publikowany przez miasto w Biuletynie Informacji Publicznej."
+				},
+				"krakow24h": {
+					"label": "Apteki całodobowe w Krakowie – informacja miasta"
+				}
+			},
+			"notes": {
+				"dutyHours": "Zgodnie z ustawą dyżur nocny to tylko 2 kolejne godziny między 19:00 a 23:00, a dyżur w dzień wolny od pracy – 4 kolejne godziny między 10:00 a 18:00; zarząd powiatu może ustalić dłuższe godziny.",
+				"nightCare": "Nocna i świąteczna opieka zdrowotna działa w dni powszednie od 18:00 do 8:00, a w święta całą dobę, bez rejonizacji."
+			},
+			"emergency": {
+				"tpk": "Teleplatforma Pierwszego Kontaktu: od poniedziałku do piątku 18:00–8:00, w weekendy i święta 8:00–8:00"
+			}
+		}
 	}
 }

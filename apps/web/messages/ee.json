@@ -2451,5 +2451,78 @@
 		"published": "Avaldatud",
 		"updated": "Uuendatud",
 		"checked": "Kontrollitud"
+	},
+	"DutyInfo": {
+		"trail": "Valveapteegid",
+		"title": "Valveapteek – {place}",
+		"metaTitle": "Valveapteek – {place}",
+		"metaTitleShort": "Valveapteek, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{place}: {count, plural, one {# apteek} other {# apteeki}} ja kellelt küsida, milline neist on öösel, pühapäeval ja riigipühal valves: {channel}.",
+		"metaDescriptionNone": "{place}: kellelt küsida, milline apteek on öösel, pühapäeval ja riigipühal valves: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "{place}: milline apteek teenindab öösel, pühapäeval ja riigipühal ning kellelt seda küsida.",
+		"noRota": "Apercura ei saa valvegraafikut asukoha {place} kohta: allpool olevad ametlikud teenused ütlevad, milline apteek on valves. Helistage apteeki enne kohale minekut.",
+		"hubLead": "Kuidas apteegid kordamööda valves on, kellelt küsida, milline apteek teenindab öösel, pühapäeval ja riigipühal, ning hädaabinumbrid.",
+		"hubNotice": "Apercura ei saa selle riigi apteekide valvegraafikuid: allpool olevad ametlikud teenused ütlevad, milline apteek on valves. Helistage apteeki enne kohale minekut.",
+		"systemHeading": "Kuidas valve on korraldatud",
+		"channelsHeading": "Kellelt küsida",
+		"channelsIntro": "Ametlikud teenused, mis ütlevad, milline apteek on valves.",
+		"channelsMarketIntro": "Ükski ametlik leht ei nimeta teenust ainult asukoha {place} jaoks: need on kogu riigi teenused.",
+		"localHeading": "Kohalikud teenused",
+		"localIntro": "Piirkonna, maakonna või linna teenused nii, nagu need on kirjas nende ametlikel lehtedel.",
+		"designatedHeading": "Valveks määratud apteegid",
+		"designatedIntro": "Apteegid, mille terviseasutused määravad teenindama väljaspool tavalist lahtiolekuaega.",
+		"pharmaciesHeading": "Apteegid – {place}",
+		"pharmaciesIntro": "Kataloogis olevad apteegid, asukoht {place}. Väljaspool nende lahtiolekuaega teenindab ainult valves olev apteek: küsige ülaltoodud teenustelt, milline see on.",
+		"pharmaciesNone": "Kataloogis ei ole ühtegi apteeki, asukoht {place}: ülaltoodud teenused ütlevad, milline lähedal asuv apteek on valves.",
+		"listingLink": "Kõik apteegid – {place}",
+		"nightHeading": "Öösel, pühapäeval ja riigipühal",
+		"callFirst": "Helistage apteeki enne kohale minekut: valvegraafik võib lühikese etteteatamisega muutuda.",
+		"emergencyHeading": "Hädaabinumbrid",
+		"emergencyIntro": "Hädaolukorras ärge otsige apteeki: helistage.",
+		"emergency": {
+			"emergency": "Üleeuroopaline hädaabinumber",
+			"medical": "Meditsiiniline hädaabi",
+			"police": "Politsei",
+			"fire": "Päästeteenistus",
+			"deaf": "Hädaabi kurtidele ja vaegkuuljatele",
+			"outOfHours": "Arstiabi väljaspool tööaega",
+			"advice": "Tervisenõuande liin",
+			"poison": "Mürgistusteave"
+		},
+		"price": "Hind:",
+		"call": "Helista {number}",
+		"text": "Saada SMS {number}",
+		"open": "Ava {site}",
+		"source": "Allikas: <link>{publisher}</link>, kontrollitud {date}",
+		"areasHeading": "Piirkondade kaupa",
+		"areasIntro": "Iga piirkonna apteegid ja kellelt seal küsida.",
+		"townsHeading": "Linnade kaupa",
+		"townsIntro": "Iga linna apteegid ja kellelt seal küsida.",
+		"nearbyHeading": "Lähedal asuvad linnad",
+		"nearbyIntro": "Ümbritsevad linnad, mille apteegid on kataloogis.",
+		"otherAreasHeading": "Muud piirkonnad",
+		"otherAreasIntro": "Apercura ei saa nende piirkondade valvegraafikut: nende lehed ütlevad, kellelt küsida.",
+		"count": "{count, plural, one {# apteek} other {# apteeki}}",
+		"linksLabel": "Seotud lehed",
+		"link": "Valveapteegid: kellelt küsida öösel ja pühapäeval",
+		"linkIn": "Valveapteek – {place}: kellelt küsida öösel ja pühapäeval"
+	},
+	"DutyMarkets": {
+		"EE": {
+			"hubTitle": "Valveapteegid Eestis",
+			"system": "Valvegraafikut ei ole: apteegid määravad oma lahtiolekuajad ise. Kui maakonnas on ööpäev läbi avatud apteek, on selle nimi ja asukoht välja pandud kõigis selle maakonna apteekides.",
+			"channels": {
+				"countyNotice": {
+					"label": "Teade igas apteegis",
+					"detail": "Selles on nimetatud maakonna ööpäevaringne apteek, kui see on olemas."
+				}
+			},
+			"emergency": {
+				"familyDoctorLine": "Perearsti nõuandeliin: ööpäev läbi eesti ja vene keeles, inglise keeles iga päev kell 9.00–17.00; tasu teie operaatori tavahinna järgi",
+				"familyDoctorLineAbroad": "Perearsti nõuandeliin välismaalt helistades"
+			}
+		}
 	}
 }

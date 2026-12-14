@@ -145,6 +145,33 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	"Share.poster.sheet": ["FR"],
 	// Pharmacies on duty: the markets with a duty rota (`DUTY_MARKETS`).
 	Duty: ["CY", "ES", "IT"],
+	// The guide pages of on-duty pharmacies: each market's own channels, rules and numbers
+	// (`DUTY_INFO`), read by its own pages only; `DutyInfo` by every market's.
+	"DutyMarkets.FR": ["FR"],
+	"DutyMarkets.AT": ["AT"],
+	"DutyMarkets.GB": ["GB"],
+	"DutyMarkets.CZ": ["CZ"],
+	"DutyMarkets.ES": ["ES"],
+	"DutyMarkets.IT": ["IT"],
+	"DutyMarkets.DE": ["DE"],
+	"DutyMarkets.CH": ["CH"],
+	"DutyMarkets.EE": ["EE"],
+	"DutyMarkets.PL": ["PL"],
+	"DutyMarkets.NO": ["NO"],
+	"DutyMarkets.IE": ["IE"],
+	"DutyMarkets.FI": ["FI"],
+	"DutyMarkets.LT": ["LT"],
+	"DutyMarkets.SI": ["SI"],
+	"DutyMarkets.CY": ["CY"],
+	"DutyMarkets.LV": ["LV"],
+	"DutyMarkets.SE": ["SE"],
+	"DutyMarkets.MT": ["MT"],
+	"DutyMarkets.HR": ["HR"],
+	"DutyMarkets.NL": ["NL"],
+	"DutyMarkets.BE": ["BE"],
+	"DutyMarkets.DK": ["DK"],
+	"DutyMarkets.SK": ["SK"],
+	"DutyMarkets.IS": ["IS"],
 	// The about page's market-neutral texts, read where the catalog's own about text is France's
 	// (`aboutReadsMarketTexts`).
 	"AboutPage.market": ["AT", "DE", "CH", "GB", "IE", "MT", "ES", "IT"],

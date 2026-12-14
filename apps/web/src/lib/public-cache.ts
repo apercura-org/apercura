@@ -19,7 +19,9 @@
  *
  * The pages of on-duty pharmacies (`/cy/diimerevonta-farmakeia…`) say who is on duty at the
  * time of the request: a shared cache keeps them a minute, and never serves an older copy
- * (`DUTY_PAGE_CACHE_CONTROL`), so "on duty now" is never more than a minute late.
+ * (`DUTY_PAGE_CACHE_CONTROL`), so "on duty now" is never more than a minute late. Their guide
+ * pages (a place no rota covers: who to ask, the place's pharmacies) say nothing of the time and
+ * get the listings' header (the proxy tells them apart, `dutyRouteAnswer`).
  *
  * Never on what is personal or per request: the practitioner space (everything below `/pro`)
  * and the appointment page (`/rdv`, both have a per-request nonce),
@@ -93,9 +95,11 @@ export const DUTY_PAGES = privatePagePattern(
 export function publicPageCacheControl(
 	request: { method: string; pathname: string },
 	privatePages: RegExp = PRIVATE_PAGES,
+	/** A guide page of on-duty pharmacies (no rota read there): cached as the listings are. */
+	dutyGuide = false,
 ): string | null {
 	if (request.method !== "GET" && request.method !== "HEAD") return null;
 	if (privatePages.test(request.pathname)) return null;
-	if (DUTY_PAGES.test(request.pathname)) return DUTY_PAGE_CACHE_CONTROL;
+	if (DUTY_PAGES.test(request.pathname) && !dutyGuide) return DUTY_PAGE_CACHE_CONTROL;
 	return PUBLIC_PAGE_CACHE_CONTROL;
 }

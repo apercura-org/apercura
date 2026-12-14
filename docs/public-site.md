@@ -29,25 +29,61 @@ market: its pages live under `/fr`, their interface translations under
 
 ### Pharmacies on duty
 
-A market with a rota of pharmacies on duty (`DUTY_MARKETS`, `@apercura/core/duty`; today
-Cyprus, Spain and Italy) has a page of them, a page per department (a Cypriot district, a Spanish
-province, an Italian province or metropolitan city) and a page per commune:
-`/cy/diimerevonta-farmakeia[/{dept}[/{commune}]]`, `/es/farmacias-de-guardia[/{dept}[/{commune}]]`,
-`/it/farmacie-di-turno[/{dept}[/{commune}]]`, `/pharmacie-de-garde…` in the routing
-(`apotheken-notdienst`, `on-duty-pharmacies` in the other languages).
-Every other market answers 404; the segment is reserved in each taxonomy so no listing slug
-takes it. A market whose rotas cover some departments only lists them (`departments`: Spain's
-Madrid, Navarra, Castellón and Zaragoza; Italy's Friuli Venezia Giulia and Florence,
-`isDutyCovered`): elsewhere its places answer 404,
-and neither their listings nor the search link to a page of pharmacies on duty. The credit
-shown is that of the rotas the page reads (`dutySourcesOf`). A renamed or merged place moves (308)
-as its directory page does.
+Every market has a page of pharmacies on duty, `/pharmacie-de-garde…` in the routing
+(`/cy/diimerevonta-farmakeia`, `/es/farmacias-de-guardia`, `/it/farmacie-di-turno`,
+`/fr/pharmacie-de-garde`, `apotheken-notdienst`, `on-duty-pharmacies` in the other languages),
+with a page per department (a district, province, Kreis, region where the market lists by
+region) and per commune below it. What a place's page is depends on its market
+(`dutyPlaceLevel`, `@apercura/core/duty`):
+
+- **Live** where a rota Apercura reads covers it (`DUTY_MARKETS`: Cyprus; Spain's Madrid,
+  Navarra, Castellón and Zaragoza; Italy's Friuli Venezia Giulia and Florence, `isDutyCovered`):
+  who is on duty now and over the next 7 days (below). The credit shown is that of the rotas the
+  page reads (`dutySourcesOf`).
+- **Guide** elsewhere in a market with pharmacy pages (`CARE_KINDS.pharmacy`: France, the UK,
+  Germany, Switzerland… and Spain's and Italy's other provinces): first that Apercura does not
+  receive the area's rota, then who to ask (the official channels of the registry `DUTY_INFO`,
+  each with its official source and the day it was checked), the pharmacies an authority
+  designates (Denmark, Latvia, Slovenia, Geneva), the place's pharmacies from the directory
+  (each linked to its page, its address and a `tel:` call), the rules of the night (France's fees
+  per prescription, Germany's €2.50, the police station first where the regional agency says
+  so), the emergency numbers, then the towns around and the links to the place's pharmacy
+  listing and its department's page. No "on duty now", no hours: Apercura does not know the rota.
+- **Hub only** in a market without pharmacy pages (Austria, Belgium, Finland, Lithuania, Poland,
+  Slovenia): its hub, with the channels of its areas; every path below it answers 404.
+
+Each market's hub says how duty works there, its official channels and emergency numbers, and
+links to its departments (or regions) with pharmacies; a market with a rota shows its rota first.
+
+The registry (`packages/core/src/duty/channels.ts`, one `registry-<cc>.ts` per market) holds only
+facts an official page states (a ministry, a health agency, a pharmacists' chamber, a law),
+with that page and the day it was read; a private paid directory is never cited (tested). An
+area whose own channel is not verified falls back to the market's channels, and a channel whose
+coverage is not verified area by area (France's 3237) tells the reader to check it. Texts live
+in the catalogs: `DutyInfo` (every market's pages) and `DutyMarkets.<CC>` (the market's own).
+A renamed or merged place moves (308) as its directory page does.
 
 The proxy decides both answers (`dutyRouteAnswer`, `src/server/duty-route.ts`), not the
 pages: a page rendered per request streams its shell with a 200 before a `notFound()` or a
-redirect can run. An unknown market, place or depth is rewritten to
+redirect can run. An unknown place or depth, or a place of a hub-only market, is rewritten to
 `/{locale}/pharmacie-de-garde/-`, a 404 the build prerenders; a moved place is redirected
-(308) before rendering. The pages keep the same checks as a fallback.
+(308) before rendering. The pages keep the same checks as a fallback. The proxy also tells a
+guide page apart (`{ kind: "guide" }`): it gets the listings' `Cache-Control`
+(`s-maxage=300, stale-while-revalidate=3600`) instead of the live pages' minute. Guide pages
+never call `connection()`: they read the place's pharmacy listing (`getLandingPage`, cached for
+weeks with the listing's tags) and the registry, so they are cached as the listings are.
+
+Guide pages are **indexed** when the place has at least one pharmacy page (a department or
+region with one, its communes with one), `noindex` otherwise; every hub is indexed. Their title
+is the market's search ("Pharmacie de garde à {city} : ce soir, la nuit et le dimanche",
+"Notdienst-Apotheke {city}: heute, nachts und am Wochenende", "Farmacia di turno a {city}",
+"Farmacia de guardia en {city}", "On-duty pharmacy in {city}"), the description the number of
+pharmacies and the main official channel; canonical to itself, distinct in intent from the
+pharmacy listing of the same place (night, Sunday and urgent, who to ask), each linking to the
+other. JSON-LD: `CollectionPage`, `BreadcrumbList` and an `ItemList` of `Pharmacy` (name,
+address, telephone, url), no opening hours. The `gardes` sitemap lists every hub, the live
+pages with a duty ahead and the indexed guide pages, `lastmod` the place's pharmacies' last
+change or the registry's check, the later (never the time of the request).
 
 Each page shows the pharmacies on duty **now** (or, when none is, when the next duty starts),
 the next 7 days by local day, the areas below it, the notice to call before going with the
@@ -61,8 +97,8 @@ decree's: `CY_DUTY_HOURS`), the source's credit and when the rota was last read
   (`instant = false`, no `ensureStatic`). The slots are read through `getDutyEntries`
   (`use cache`, five minutes, fifteen at most, tags `duty:<cc>` / `duty:<cc>:<placeId>`),
   keyed by the local day.
-- **Indexed** only while the page has a duty on now or on a day it shows (`hasDutyAhead`),
-  `noindex` otherwise; listed in the `gardes` sitemap on the same rule, `lastmod` the latest
+- **Indexed** only while the page has a duty on now or on a day it shows (`hasDutyAhead`; a
+  market's hub always), `noindex` otherwise; listed in the `gardes` sitemap on the same rule, `lastmod` the latest
   `fetched_at`. JSON-LD: `CollectionPage`, `BreadcrumbList` and an `ItemList` of `Pharmacy`
   nodes whose dated `openingHoursSpecification` (`validFrom` = `validThrough`) are the
   source-backed hours of each duty.
@@ -71,8 +107,9 @@ decree's: `CY_DUTY_HOURS`), the source's credit and when the rota was last read
   never "on duty now", which a cached copy could get wrong.
 - **Search**: "Qui ?" asking for a pharmacy on duty (`isDutySearch`: "διημερεύοντα
   φαρμακεία", "pharmacie de garde"…) in a market with a rota goes to its page, the place's
-  when "Où ?" names one; elsewhere the query reads as before. The market's pharmacies'
-  listings, its home and its directory link to the pages.
+  when "Où ?" names one; elsewhere the query reads as before. Every market's pharmacies'
+  listings, home, directory and place hubs link to the pages (the live one or the guide), and a
+  pharmacy's page where no rota is read links to its town's guide.
 - **Test clock.** `DUTY_TEST_NOW` pins the clock on a test server (the synthetic rota is
   December 2026's), and the `x-apercura-duty-now` header then moves it per request
   (`src/server/duty-clock.ts`); production reads the real time.

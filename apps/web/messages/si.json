@@ -2344,5 +2344,89 @@
 		"published": "Objavljeno",
 		"updated": "Posodobljeno",
 		"checked": "Preverjeno"
+	},
+	"DutyInfo": {
+		"trail": "Dežurne lekarne",
+		"title": "Dežurna lekarna – {place}",
+		"metaTitle": "Dežurna lekarna – {place}",
+		"metaTitleShort": "Dežurna lekarna, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# lekarna} two {# lekarni} few {# lekarne} other {# lekarn}} v kraju {place} in koga vprašati, katera lekarna je dežurna ponoči, ob nedeljah in praznikih: {channel}.",
+		"metaDescriptionNone": "Koga vprašati, katera lekarna je v kraju {place} dežurna ponoči, ob nedeljah in praznikih: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Katera lekarna v kraju {place} dela ponoči, ob nedeljah in praznikih in koga vprašati.",
+		"noRota": "Apercura ne prejema razporeda dežurstev lekarn za kraj {place}: katera lekarna je dežurna, vam povedo uradni viri spodaj. Pred odhodom pokličite lekarno.",
+		"hubLead": "Kako se lekarne izmenjujejo v dežurstvu, koga vprašati, katera dela ponoči, ob nedeljah in praznikih, ter številke za nujne primere.",
+		"hubNotice": "Apercura ne prejema razporedov dežurstev lekarn v tej državi: katera lekarna je dežurna, vam povedo uradni viri spodaj. Pred odhodom pokličite lekarno.",
+		"systemHeading": "Kako deluje dežurstvo",
+		"channelsHeading": "Koga vprašati",
+		"channelsIntro": "Uradni viri, ki povedo, katera lekarna je dežurna.",
+		"channelsMarketIntro": "Nobena uradna stran ne navaja vira samo za kraj {place}: to so viri za vso državo.",
+		"localHeading": "Lokalni viri",
+		"localIntro": "Viri za regijo, pokrajino ali kraj, kot jih navajajo njihove uradne strani.",
+		"designatedHeading": "Lekarne, določene za dežurstvo",
+		"designatedIntro": "Lekarne, ki jih zdravstveni organi določijo za delo zunaj običajnega delovnega časa.",
+		"pharmaciesHeading": "Lekarne v kraju {place}",
+		"pharmaciesIntro": "Lekarne v kraju {place} iz imenika. Zunaj njihovega delovnega časa dela samo dežurna lekarna: katera je to, vam povedo zgoraj navedeni viri.",
+		"pharmaciesNone": "Imenik ne navaja nobene lekarne v kraju {place}: katera lekarna v bližini je dežurna, vam povedo zgoraj navedeni viri.",
+		"listingLink": "Vse lekarne v kraju {place}",
+		"nightHeading": "Ponoči, ob nedeljah in praznikih",
+		"callFirst": "Pred odhodom pokličite lekarno: razpored se lahko spremeni na kratko.",
+		"emergencyHeading": "Številke za nujne primere",
+		"emergencyIntro": "V nujnem primeru ne iščite lekarne: pokličite.",
+		"emergency": {
+			"emergency": "Enotna evropska številka za klic v sili",
+			"medical": "Nujna medicinska pomoč",
+			"police": "Policija",
+			"fire": "Gasilci",
+			"deaf": "Klic v sili za gluhe in naglušne",
+			"outOfHours": "Zdravniška pomoč zunaj delovnega časa",
+			"advice": "Svetovalni telefon za zdravje",
+			"poison": "Informacije o zastrupitvah"
+		},
+		"price": "Cena:",
+		"call": "Pokličite {number}",
+		"text": "Pošljite SMS na {number}",
+		"open": "Odprite {site}",
+		"source": "Vir: <link>{publisher}</link>, preverjeno {date}",
+		"areasHeading": "Po območjih",
+		"areasIntro": "Lekarne posameznih območij in koga tam vprašati.",
+		"townsHeading": "Po krajih",
+		"townsIntro": "Lekarne posameznih krajev in koga tam vprašati.",
+		"nearbyHeading": "Bližnji kraji",
+		"nearbyIntro": "Okoliški kraji z lekarnami v imeniku.",
+		"otherAreasHeading": "Druga območja",
+		"otherAreasIntro": "Apercura ne prejema razporeda dežurstev lekarn za ta območja: njihove strani povedo, koga vprašati.",
+		"count": "{count, plural, one {# lekarna} two {# lekarni} few {# lekarne} other {# lekarn}}",
+		"linksLabel": "Sorodne strani",
+		"link": "Dežurne lekarne: koga vprašati ponoči in ob nedeljah",
+		"linkIn": "Dežurna lekarna – {place}: koga vprašati ponoči in ob nedeljah"
+	},
+	"DutyMarkets": {
+		"SI": {
+			"hubTitle": "Dežurne lekarne v Sloveniji",
+			"system": "Razporeda ni: dvanajst dežurnih lekarn, ki jih navaja Lekarniška zbornica Slovenije in jih vodijo javni lekarniški zavodi ter en koncesionar, dela ponoči in ob koncih tedna, 24 ur na dan ali ob določenih urah dežurstva.",
+			"channels": {
+				"lzs": {
+					"label": "Seznam dežurnih lekarn Lekarniške zbornice Slovenije",
+					"detail": "Z zemljevidom lekarn v državi."
+				},
+				"institution": {
+					"label": "Stran o dežurni lekarni – {name}"
+				}
+			},
+			"notes": {
+				"ljubljanaUrgent": "Dežurna služba Lekarne Ljubljana je namenjena nujnim primerom: izdaja zdravila na recepte, izdane isti dan ali označene kot nujne.",
+				"mariborSurcharge": "V Lekarni Tabor v Mariboru se v času dežurstva vsakemu artiklu prišteje doplačilo za dežurno službo; izvzeti so zdravila, otroška hrana, igle, brizge in kondomi.",
+				"koperSurcharge": "V Lekarni Koper se vsakemu artiklu prišteje doplačilo za 24-urno službo, razen pri zdravilih na recept, zdravilih, ki se izdajajo samo v lekarnah, in obvezilnem materialu."
+			},
+			"designated": {
+				"ljubljana": "Dežurna služba od ponedeljka do sobote od 20:00 do 07:00, ob nedeljah in praznikih 24 ur na dan",
+				"allDay": "Odprto vsak dan 24 ur na dan",
+				"maribor": "Dežurna služba ponoči od 20:00 do 07:00, ob sobotah od 13:00 do 20:00 in ob nedeljah od 07:00 do 20:00",
+				"kranj": "Dežurna služba od ponedeljka do petka od 19:30 do 07:00, ob sobotah od 13:00 do 19:30 in ob nedeljah od 07:00 do 19:30",
+				"koper": "Dežurna služba od ponedeljka do petka od 19:00 do 07:30, ob sobotah od 13:00 do 07:30 in ob nedeljah od 12:00 do 08:00, z odmorom od 16:00 do 16:30"
+			}
+		}
 	}
 }

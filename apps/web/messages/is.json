@@ -2267,5 +2267,81 @@
 		"published": "Birt",
 		"updated": "Uppfært",
 		"checked": "Staðfest"
+	},
+	"DutyInfo": {
+		"trail": "Vaktþjónusta lyfjabúða",
+		"title": "Vaktþjónusta lyfjabúða – {place}",
+		"metaTitle": "Vaktþjónusta lyfjabúða – {place}",
+		"metaTitleShort": "Vaktþjónusta lyfjabúða, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# lyfjabúð} other {# lyfjabúðir}}, staður: {place}, og hvert má leita til að vita hvaða lyfjabúð er á vakt á nóttunni, á sunnudögum og á helgidögum: {channel}.",
+		"metaDescriptionNone": "Staður: {place}. Hvert má leita til að vita hvaða lyfjabúð er á vakt á nóttunni, á sunnudögum og á helgidögum: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Staður: {place}. Hvaða lyfjabúð þjónar á nóttunni, á sunnudögum og á helgidögum, og hvert má leita.",
+		"noRota": "Apercura fær ekki vaktaskrá staðarins {place}: opinberu þjónusturnar hér fyrir neðan segja þér hvaða lyfjabúð er á vakt. Hringdu í lyfjabúðina áður en þú ferð.",
+		"hubLead": "Hvernig lyfjabúðir skiptast á að vera á vakt, hvert má leita til að vita hver þeirra þjónar á nóttunni, á sunnudögum og á helgidögum, og neyðarnúmerin.",
+		"hubNotice": "Apercura fær ekki vaktaskrár þessa lands: opinberu þjónusturnar hér fyrir neðan segja þér hvaða lyfjabúð er á vakt. Hringdu í lyfjabúðina áður en þú ferð.",
+		"systemHeading": "Hvernig vaktþjónustan virkar",
+		"channelsHeading": "Hvert má leita",
+		"channelsIntro": "Opinberu þjónusturnar sem segja þér hvaða lyfjabúð er á vakt.",
+		"channelsMarketIntro": "Engin opinber síða tilgreinir þjónustu eingöngu fyrir staðinn {place}: þetta eru þjónustur alls landsins.",
+		"localHeading": "Staðbundin þjónusta",
+		"localIntro": "Þjónusta einstakra landshluta, héraða eða bæja, eins og opinberar síður hennar tilgreina hana.",
+		"designatedHeading": "Lyfjabúðir tilnefndar til vaktþjónustu",
+		"designatedIntro": "Lyfjabúðirnar sem heilbrigðisyfirvöld tilnefna til að þjóna utan hefðbundins afgreiðslutíma.",
+		"pharmaciesHeading": "Lyfjabúðir – {place}",
+		"pharmaciesIntro": "Lyfjabúðir staðarins {place} í yfirlitinu. Utan afgreiðslutíma þeirra þjónar aðeins sú sem er á vakt: spyrðu þjónusturnar hér að ofan hver hún er.",
+		"pharmaciesNone": "Yfirlitið nefnir enga lyfjabúð á staðnum {place}: þjónusturnar hér að ofan segja þér hvaða lyfjabúð í nágrenninu er á vakt.",
+		"listingLink": "Allar lyfjabúðir – {place}",
+		"nightHeading": "Á nóttunni, á sunnudögum og á helgidögum",
+		"callFirst": "Hringdu í lyfjabúðina áður en þú ferð: vaktaskrá getur breyst með stuttum fyrirvara.",
+		"emergencyHeading": "Neyðarnúmer",
+		"emergencyIntro": "Í neyð skaltu ekki leita að lyfjabúð: hringdu.",
+		"emergency": {
+			"emergency": "Evrópska neyðarnúmerið",
+			"medical": "Bráð veikindi og slys",
+			"police": "Lögregla",
+			"fire": "Slökkvilið",
+			"deaf": "Neyðarþjónusta fyrir heyrnarlausa og heyrnarskerta",
+			"outOfHours": "Læknisþjónusta utan dagvinnutíma",
+			"advice": "Heilsuráðgjöf í síma",
+			"poison": "Upplýsingar um eitranir"
+		},
+		"price": "Verð:",
+		"call": "Hringja í {number}",
+		"text": "Senda SMS í {number}",
+		"open": "Opna {site}",
+		"source": "Heimild: <link>{publisher}</link>, athugað {date}",
+		"areasHeading": "Eftir svæðum",
+		"areasIntro": "Lyfjabúðir hvers svæðis og hvert má leita þar.",
+		"townsHeading": "Eftir bæjum",
+		"townsIntro": "Lyfjabúðir hvers bæjar og hvert má leita þar.",
+		"nearbyHeading": "Bæir í nágrenninu",
+		"nearbyIntro": "Bæirnir í kring sem eru með lyfjabúðir í yfirlitinu.",
+		"otherAreasHeading": "Önnur svæði",
+		"otherAreasIntro": "Apercura fær ekki vaktaskrá þessara svæða: síður þeirra segja hvert má leita.",
+		"count": "{count, plural, one {# lyfjabúð} other {# lyfjabúðir}}",
+		"linksLabel": "Tengdar síður",
+		"link": "Vaktþjónusta lyfjabúða: hvert má leita á nóttunni og á sunnudögum",
+		"linkIn": "Vaktþjónusta lyfjabúða – {place}: hvert má leita á nóttunni og á sunnudögum"
+	},
+	"DutyMarkets": {
+		"IS": {
+			"hubTitle": "Vaktþjónusta lyfjabúða á Íslandi",
+			"system": "Engin vaktaskrá er til og engin lyfjabúð er tilnefnd til vaktþjónustu: lyfjabúðir eru yfirleitt opnar kl. 10:00 til 18:00 á virkum dögum og eigandi getur haft lengri afgreiðslutíma.",
+			"channels": {
+				"line1700": {
+					"label": "Símaráðgjöf 1700",
+					"detail": "Hjúkrunarfræðingar veita ráðgjöf í bráðum málum, allan sólarhringinn, um allt land."
+				},
+				"heilsuveraChat": {
+					"label": "Netspjall Heilsuveru"
+				}
+			},
+			"notes": {
+				"doctorStock": "Þar sem engin lyfjabúð er opin á svæðinu getur lyfjabúð haft lyf í vörslu læknis, sem afhendir þau utan afgreiðslutíma.",
+				"laeknavaktin": "Á höfuðborgarsvæðinu er Læknavaktin, vaktþjónusta heimilislækna, opin á virkum dögum kl. 17:00–22:00 og um helgar og á helgidögum kl. 09:00–22:00; óskað er eftir vitjun í síma 1700 og vitjunum lýkur fyrir kl. 23:30."
+			}
+		}
 	}
 }

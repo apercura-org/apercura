@@ -4,10 +4,17 @@ import {
 	LV_STATE_CITIES,
 	OSLO_MUNICIPALITY,
 } from "@apercura/core/country";
-import { DUTY_MARKETS, dutyBoardWindow } from "@apercura/core/duty";
+import {
+	DUTY_INFO,
+	DUTY_MARKETS,
+	dutyBoardWindow,
+	dutyInfoChecked,
+	dutyInfoOf,
+	dutyPharmacyListingOf,
+} from "@apercura/core/duty";
 import { FR_ESTABLISHMENT_LISTING_SLUGS } from "@apercura/core/taxonomy";
 import type { Sql } from "@apercura/db";
-import { EE_TOWN_CODES } from "~/lib/places";
+import { EE_TOWN_CODES, REGION_LISTING_MARKETS } from "~/lib/places";
 
 /*
  * The sitemaps' queries, without the cache: the sitemap routes run them through the cached
@@ -25,9 +32,11 @@ import { EE_TOWN_CODES } from "~/lib/places";
 export const SITEMAP_CHUNK = 20_000;
 
 /**
- * `gardes`: the pages of on-duty pharmacies (a market with a rota, its departments and communes),
- * listed while each is indexed: a pharmacy on duty now or on a day it shows. Rendered for each
- * request, so the cache warm-up leaves them out (`WARM_KIND_ORDER`).
+ * `gardes`: the pages of on-duty pharmacies. Every market's hub; where a rota is read, the
+ * departments and communes with a pharmacy on duty now or on a day the page shows (rendered for
+ * each request, so the cache warm-up leaves them out, `WARM_KIND_ORDER`); elsewhere, in a market
+ * with pharmacy pages, the guide pages of the departments, regions and communes with at least one
+ * pharmacy page.
  */
 export const SITEMAP_KINDS = ["praticiens", "listes", "lieux", "etablissements", "gardes"] as const;
 export type SitemapKind = (typeof SITEMAP_KINDS)[number];
@@ -199,11 +208,11 @@ function dutyIndexWindow(country: string, now: number) {
 }
 
 /**
- * The indexed pages of on-duty pharmacies of one market at `now`, as internal paths: the
- * market's own (`/pharmacie-de-garde`), each department's and each commune's with a duty ahead,
- * `lastmod` the latest reading of their rota (`fetched_at`).
+ * The live pages of on-duty pharmacies of one market at `now`, as internal paths: the market's
+ * own (`/pharmacie-de-garde`), each department's and each commune's with a duty ahead, `lastmod`
+ * the latest reading of their rota (`fetched_at`).
  */
-function selectDutyEntries(sql: Sql, country: string, now: number): Promise<SitemapEntry[]> {
+function selectLiveDutyEntries(sql: Sql, country: string, now: number): Promise<SitemapEntry[]> {
 	const window = dutyIndexWindow(country, now);
 	if (!window) return Promise.resolve([]);
 	return sql<SitemapEntry[]>`
@@ -237,10 +246,83 @@ function selectDutyEntries(sql: Sql, country: string, now: number): Promise<Site
 	`;
 }
 
-/** The one chunk of duty pages of each market with a rota and a duty ahead. */
+/**
+ * The guide pages of one market (`dutyPlaceLevel`: no rota read there, pharmacy pages): each
+ * department, region and commune with at least one pharmacy page, outside the departments a rota
+ * covers, `lastmod` its pharmacies' last change or the registry's check, the later. The hub's
+ * own `lastmod`: the market's pharmacies' last change or the registry's check.
+ */
+async function selectGuideDutyEntries(
+	sql: Sql,
+	country: string,
+	checked: string,
+): Promise<{ hub: string; entries: SitemapEntry[] }> {
+	const listingSlug = dutyPharmacyListingOf(country);
+	const market = DUTY_MARKETS[country];
+	// A rota that covers the whole market (Cyprus's) leaves no guide page below the hub.
+	if (!listingSlug || (market && !market.departments)) return { hub: checked, entries: [] };
+	const covered = [...(market?.departments ?? [])];
+	const regions = REGION_LISTING_MARKETS.has(country);
+	const entries = await sql<(SitemapEntry & { rank: number })[]>`
+		SELECT path, to_char(greatest(updated, ${checked}::date) , 'YYYY-MM-DD') AS lastmod, rank
+		FROM (
+			SELECT '/pharmacie-de-garde' AS path, (lp.content_updated_at AT TIME ZONE 'UTC')::date AS updated,
+				0 AS rank, '' AS slug
+			FROM directory.landing_pages lp
+			WHERE lp.country = ${country} AND lp.listing_slug = ${listingSlug} AND lp.place_id IS NULL
+			UNION ALL
+			SELECT '/pharmacie-de-garde/' || p.slug, (lp.content_updated_at AT TIME ZONE 'UTC')::date,
+				1, p.slug
+			FROM directory.landing_pages lp
+			JOIN directory.places p ON p.id = lp.place_id AND p.removed_at IS NULL
+				AND (p.kind = 'department' OR (${regions} AND p.kind = 'region'))
+			WHERE lp.country = ${country} AND lp.listing_slug = ${listingSlug}
+				AND lp.practitioner_count > 0
+				AND NOT (p.kind = 'department' AND p.code = ANY (${covered}::text[]))
+			UNION ALL
+			SELECT '/pharmacie-de-garde/' || dp.slug || '/' || p.slug,
+				(lp.content_updated_at AT TIME ZONE 'UTC')::date, 2, dp.slug || '/' || p.slug
+			FROM directory.landing_pages lp
+			JOIN directory.places p ON p.id = lp.place_id AND p.removed_at IS NULL
+				AND p.kind IN ('commune', 'arrondissement') AND (${sql.unsafe(NOT_CITY("p"))})
+			JOIN directory.places dp ON dp.country = p.country AND dp.kind = 'department'
+				AND dp.code = p.department_code AND dp.removed_at IS NULL
+			WHERE lp.country = ${country} AND lp.listing_slug = ${listingSlug}
+				AND lp.practitioner_count > 0 AND NOT (dp.code = ANY (${covered}::text[]))
+		) pages
+		ORDER BY rank, slug
+	`;
+	const hub = entries.find((entry) => entry.rank === 0)?.lastmod ?? checked;
+	return {
+		hub,
+		entries: entries
+			.filter((entry) => entry.rank > 0)
+			.map(({ path, lastmod }) => ({ path, lastmod })),
+	};
+}
+
+/**
+ * The indexed pages of on-duty pharmacies of one market at `now`, as internal paths: its hub
+ * (always), then its live pages and its guide pages.
+ */
+async function selectDutyEntries(sql: Sql, country: string, now: number): Promise<SitemapEntry[]> {
+	const info = dutyInfoOf(country);
+	if (!info) return [];
+	const checked = dutyInfoChecked(info);
+	const live = await selectLiveDutyEntries(sql, country, now);
+	const guide = await selectGuideDutyEntries(sql, country, checked);
+	const hub = "/pharmacie-de-garde";
+	return [
+		live.find((entry) => entry.path === hub) ?? { path: hub, lastmod: guide.hub },
+		...live.filter((entry) => entry.path !== hub),
+		...guide.entries,
+	];
+}
+
+/** The one chunk of duty pages of each market: its hub at least. */
 async function selectDutyChunks(sql: Sql, now: number): Promise<SitemapChunk[]> {
 	const chunks: SitemapChunk[] = [];
-	for (const country of Object.keys(DUTY_MARKETS)) {
+	for (const country of Object.keys(DUTY_INFO)) {
 		const entries = await selectDutyEntries(sql, country, now);
 		if (entries.length === 0) continue;
 		chunks.push({
@@ -317,7 +399,7 @@ export function selectSitemapEntries(
 				ORDER BY p.id
 			`;
 		case "gardes":
-			// One chunk per market: a rota lists a few hundred places at most.
+			// One chunk per market: a market's communes with a pharmacy are far fewer than 20,000.
 			return chunk === 0 ? selectDutyEntries(sql, country, now) : Promise.resolve([]);
 		case "etablissements":
 			return sql<SitemapEntry[]>`

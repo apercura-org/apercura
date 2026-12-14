@@ -15355,5 +15355,719 @@
 		"hoursNote": {
 			"cy-diimereyonta": "Il calendario indica le farmacie di turno, non i loro orari: sono quelli di legge (il decreto sugli orari di apertura delle farmacie, Κ.Δ.Π. 210/2022 e successive modifiche), dalle 13:30 alle 22:00 dal lunedì al sabato e dalle 8:00 alle 22:00 la domenica, fino alle 23:00 da maggio a settembre. Dalla chiusura alle 8:00 il farmacista di turno risponde per telefono alle ricette urgenti: questo servizio notturno non è indicato qui. In un giorno festivo infrasettimanale la farmacia di turno può aprire prima dell’orario indicato."
 		}
+	},
+	"DutyInfo": {
+		"trail": "Farmacie di turno",
+		"title": "Farmacia di turno a {place}",
+		"metaTitle": "Farmacia di turno a {place}",
+		"metaTitleShort": "Farmacia di turno, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# farmacia} many {# di farmacie} other {# farmacie}} a {place}, e a chi chiedere quale sia di turno di notte, la domenica e nei giorni festivi: {channel}.",
+		"metaDescriptionNone": "A chi chiedere quale farmacia sia di turno a {place} di notte, la domenica e nei giorni festivi: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Quale farmacia è di turno a {place} di notte, la domenica e nei giorni festivi, e a chi chiederlo.",
+		"noRota": "Apercura non riceve il calendario dei turni di {place}: i servizi ufficiali qui sotto indicano quale farmacia è di turno. Telefonate alla farmacia prima di andarci.",
+		"hubLead": "Come le farmacie si alternano nei turni, a chi chiedere quale sia aperta di notte, la domenica e nei giorni festivi, e i numeri di emergenza.",
+		"hubNotice": "Apercura non riceve i calendari dei turni di questo paese: i servizi ufficiali qui sotto indicano quale farmacia è di turno. Telefonate alla farmacia prima di andarci.",
+		"systemHeading": "Come funzionano i turni",
+		"channelsHeading": "A chi chiedere",
+		"channelsIntro": "I servizi ufficiali che indicano quale farmacia è di turno.",
+		"channelsMarketIntro": "Nessuna pagina ufficiale indica un servizio specifico per {place}: questi sono i servizi validi in tutto il paese.",
+		"localHeading": "Servizi locali",
+		"localIntro": "I servizi di una regione, di una provincia o di un comune, così come li indicano le loro pagine ufficiali.",
+		"designatedHeading": "Farmacie designate per il servizio di turno",
+		"designatedIntro": "Le farmacie che le autorità sanitarie designano per il servizio fuori dal normale orario di apertura.",
+		"pharmaciesHeading": "Farmacie a {place}",
+		"pharmaciesIntro": "Le farmacie di {place} presenti nell’elenco. Fuori dal loro orario di apertura è aperta solo quella di turno: chiedete ai servizi qui sopra quale sia.",
+		"pharmaciesNone": "L’elenco non riporta alcuna farmacia a {place}: i servizi qui sopra indicano quale farmacia nelle vicinanze è di turno.",
+		"listingLink": "Tutte le farmacie a {place}",
+		"nightHeading": "Di notte, la domenica e nei giorni festivi",
+		"callFirst": "Telefonate alla farmacia prima di andarci: un turno può cambiare con poco preavviso.",
+		"emergencyHeading": "Numeri di emergenza",
+		"emergencyIntro": "In caso di emergenza, non cercate una farmacia: chiamate.",
+		"emergency": {
+			"emergency": "Numero unico di emergenza europeo",
+			"medical": "Emergenza sanitaria",
+			"police": "Polizia",
+			"fire": "Vigili del fuoco",
+			"deaf": "Emergenze per persone sorde e con ipoacusia",
+			"outOfHours": "Guardia medica",
+			"advice": "Linea di consulenza sanitaria",
+			"poison": "Centro antiveleni"
+		},
+		"price": "Costo:",
+		"call": "Chiamare il {number}",
+		"text": "Inviare un SMS al {number}",
+		"open": "Aprire {site}",
+		"source": "Fonte: <link>{publisher}</link>, verificata il {date}",
+		"areasHeading": "Per zona",
+		"areasIntro": "Le farmacie di ogni zona e a chi chiedere sul posto.",
+		"townsHeading": "Per comune",
+		"townsIntro": "Le farmacie di ogni comune e a chi chiedere sul posto.",
+		"nearbyHeading": "Comuni vicini",
+		"nearbyIntro": "I comuni dei dintorni con farmacie presenti nell’elenco.",
+		"otherAreasHeading": "Altre zone",
+		"otherAreasIntro": "Apercura non riceve il calendario dei turni di queste zone: le loro pagine indicano a chi chiedere.",
+		"count": "{count, plural, one {# farmacia} many {# di farmacie} other {# farmacie}}",
+		"linksLabel": "Pagine correlate",
+		"link": "Farmacie di turno: a chi chiedere di notte e la domenica",
+		"linkIn": "Farmacia di turno a {place}: a chi chiedere di notte e la domenica"
+	},
+	"DutyMarkets": {
+		"FR": {
+			"hubTitle": "Farmacie di turno in Francia",
+			"system": "Tutte le farmacie partecipano al servizio di turno, a rotazione in ogni dipartimento: alcune farmacie restano aperte, o sono reperibili su chiamata, la sera dalle 20:00, di notte, la domenica e nei giorni festivi.",
+			"channels": {
+				"mairie": {
+					"label": "Il vostro municipio (mairie)",
+					"detail": "Il municipio fornisce l’elenco dei medici e delle farmacie di turno, spesso sul proprio sito web."
+				},
+				"resogardes": {
+					"label": "3237 (RésoGardes)",
+					"detail": "Il servizio dei sindacati dei farmacisti stessi, per telefono e su 3237.fr: un servizio privato, non pubblico.",
+					"price": "0,35 € al minuto (numero a tariffa maggiorata)",
+					"coverage": "Non copre tutti i dipartimenti: verificate il vostro su 3237.fr."
+				},
+				"monPharmacien": {
+					"label": "MonPharmacien",
+					"detail": "Il sito web e l’app dell’agenzia regionale di sanità e dei farmacisti dell’Île-de-France, gratuiti."
+				},
+				"servigardes": {
+					"label": "Servigardes",
+					"price": "0,15 € al minuto"
+				},
+				"arsRota": {
+					"label": "I calendari mensili dei turni dell’agenzia regionale di sanità",
+					"detail": "Il 3237 non copre questo dipartimento: è l’agenzia a pubblicare i calendari dei turni."
+				},
+				"arsGuadeloupe": {
+					"label": "L’elenco delle farmacie di turno dell’agenzia regionale di sanità"
+				},
+				"arsGuadeloupePhone": {
+					"label": "L’agenzia regionale di sanità della Guadalupa"
+				}
+			},
+			"notes": {
+				"fees": "Fuori orario, la farmacia aggiunge un supplemento a ogni ricetta che dispensa: 10 € la sera (20:00–24:00) e al mattino presto (6:00–8:00), 20 € di notte (0:00–6:00), 6 € la domenica e nei giorni festivi (8:00–20:00), 2 € di giorno fuori dal normale orario di apertura. L’assicurazione malattia ne rimborsa il 65%.",
+				"parisNight": "A Parigi potete recarvi direttamente in una farmacia notturna.",
+				"idfPolice": "Di notte, fuori Parigi, è di solito il commissariato di polizia (commissariat) a indicare la farmacia di turno. Portate un documento d’identità, la ricetta del giorno, la vostra Carte Vitale e, se possibile, il certificato della vostra mutuelle.",
+				"notCovered3237": "Il 3237 non copre questo dipartimento.",
+				"charenteNight": "Di notte rivolgetevi al commissariato di polizia (commissariat) ad Angoulême e a Cognac, altrove alla gendarmeria (17).",
+				"deuxSevresNight": "Di notte rivolgetevi prima al commissariato di polizia (commissariat) a Niort e a Thouars.",
+				"charenteMaritimeNight": "Di notte rivolgetevi prima al commissariato di polizia (commissariat) a La Rochelle, Rochefort, Saintes e Royan.",
+				"vienneNight": "Di notte rivolgetevi prima al commissariato di polizia (commissariat) a Poitiers e a Châtellerault."
+			},
+			"emergency": {
+				"deaf": "Per le persone sorde, sordocieche, con ipoacusia e afasiche: tramite app, sito web o SMS."
+			}
+		},
+		"AT": {
+			"hubTitle": "Farmacie di turno in Austria",
+			"system": "Le farmacie si alternano nei turni di notte e del fine settimana (Notfallbereitschaft), stabiliti da ciascuna autorità distrettuale: ogni notte sono di turno circa 220 farmacie in tutta l’Austria.",
+			"channels": {
+				"health1450": {
+					"label": "Linea sanitaria 1450",
+					"detail": "Giorno e notte, in tutta l’Austria: indica la farmacia di turno più vicina.",
+					"price": "Gratuito: si paga solo la tariffa del proprio operatore telefonico"
+				},
+				"apothekensuche": {
+					"label": "Ricerca farmacie della Camera dei farmacisti austriaca"
+				},
+				"apoApp": {
+					"label": "ApoApp della Camera dei farmacisti austriaca",
+					"detail": "Indica quale farmacia fa il turno di notte oggi (iOS e Android)."
+				}
+			}
+		},
+		"GB": {
+			"hubTitle": "Farmacie di turno nel Regno Unito",
+			"system": "Non esiste un calendario nazionale dei turni: ogni nazione organizza la copertura della sera, della domenica e dei giorni festivi. In Inghilterra e in Scozia l’NHS elenca per zona le farmacie aperte nei giorni festivi; in Galles le farmacie si alternano di solito la domenica, nei giorni festivi e la sera, e in Irlanda del Nord, fuori dalle città e dai centri più grandi, nei fine settimana e nei giorni festivi.",
+			"channels": {
+				"findPharmacy": {
+					"label": "Ricerca farmacie dell’NHS (Find a pharmacy)",
+					"detail": "Ricerca per località o codice postale in Inghilterra."
+				},
+				"nhs111": {
+					"label": "NHS 111",
+					"detail": "Online, nella NHS App o per telefono. Può indirizzarvi a un farmacista, e 111 online può inviare a una farmacia locale una richiesta di fornitura d’emergenza di un medicinale che assumete regolarmente."
+				},
+				"healthBoard": {
+					"label": "Orari delle farmacie nei giorni festivi: {name}"
+				},
+				"wales111": {
+					"label": "NHS 111 Wales: servizi vicino a voi",
+					"detail": "Comprende un filtro per i servizi fuori orario."
+				},
+				"nhs24": {
+					"label": "NHS 24",
+					"detail": "I farmacisti rispondono alle domande sui medicinali."
+				},
+				"nhsInform": {
+					"label": "Linea telefonica NHS inform"
+				},
+				"bsoRotas": {
+					"label": "Turni delle farmacie della domenica e dei giorni festivi della Business Services Organisation",
+					"detail": "Per zona."
+				}
+			},
+			"notes": {
+				"englandEmergencySupply": "Le farmacie possono fornire alcuni medicinali d’emergenza senza ricetta; può essere richiesto un pagamento.",
+				"walesEmergencySupply": "Alcune farmacie offrono gratuitamente una fornitura d’emergenza di medicinali (Emergency Medicines Supply) fuori dagli orari dei medici di base. È disponibile solo in caso di vera emergenza: telefonate prima.",
+				"scotlandOutOfHours": "Il servizio GP Out of Hours funziona su appuntamento tramite il 111 e non rilascia i medicinali di uso abituale.",
+				"niOutOfHours": "Il servizio di guardia medica (GP out-of-hours) non è destinato al rinnovo delle ricette."
+			},
+			"emergency": {
+				"eu112": "L’equivalente paneuropeo del 999, utilizzabile nel Regno Unito",
+				"belfastNorthWest": "Belfast Nord e Ovest",
+				"belfastSouthEast": "Belfast Sud ed Est",
+				"ardsNorthDown": "Ards and North Down",
+				"lisburnDownpatrick": "Lisburn e Downpatrick",
+				"dalriada": "Dalriada Urgent Care (Antrim, Ballymena, Coleraine, Larne, Newtownabbey e dintorni)",
+				"southern": "Zona del Southern Trust",
+				"western": "Western Urgent Care (Enniskillen, Omagh, Strabane, Derry/Londonderry, Limavady)"
+			}
+		},
+		"CZ": {
+			"hubTitle": "Farmacie di turno in Cechia",
+			"system": "Dal 1° gennaio 2026 il servizio di emergenza delle farmacie è organizzato dalle assicurazioni sanitarie, e ciascuna pubblica il proprio elenco delle farmacie di emergenza.",
+			"channels": {
+				"vzpList": {
+					"label": "Farmacie di emergenza della Cassa generale di assicurazione sanitaria (VZP)",
+					"detail": "Per regione. L’elenco è destinato agli assicurati VZP; ogni assicurazione sanitaria pubblica il proprio."
+				},
+				"insurersLists": {
+					"label": "Gli elenchi di tutte e sette le assicurazioni sanitarie, pubblicati da {name}"
+				}
+			},
+			"notes": {
+				"minimumHours": "Una farmacia di emergenza deve restare aperta almeno 3 ore consecutive tra le 17:00 e le 23:00 nei giorni lavorativi, e tra le 15:00 e le 20:00 il sabato, la domenica e nei giorni festivi: non è necessariamente aperta tutta la notte."
+			},
+			"emergency": {
+				"czech112": "Risponde il Corpo dei vigili del fuoco, che trasferisce le chiamate mediche al 155 con un certo ritardo; funziona senza scheda SIM e gli operatori parlano diverse lingue"
+			}
+		},
+		"ES": {
+			"hubTitle": "Farmacie di turno in Spagna",
+			"system": "Le farmacie si alternano nei turni (guardias) secondo le norme di ciascuna comunità autonoma: gli ordini dei farmacisti pubblicano i calendari dei turni, provincia per provincia.",
+			"channels": {
+				"cgcof": {
+					"label": "Farmacie di turno per provincia, Consiglio generale degli ordini dei farmacisti",
+					"detail": "Rimanda al calendario dei turni di ogni provincia."
+				},
+				"college": {
+					"label": "Farmacie di turno: {name}"
+				},
+				"catsalut": {
+					"label": "Farmacie di turno in Catalogna, Servizio sanitario catalano (CatSalut)"
+				},
+				"euskadi": {
+					"label": "Farmacie di turno nei Paesi Baschi, Governo basco"
+				},
+				"cacof": {
+					"label": "Ricerca delle farmacie di turno degli ordini dei farmacisti dell’Andalusia"
+				},
+				"cofcam": {
+					"label": "Farmacie di turno in Castiglia-La Mancia, consiglio degli ordini dei farmacisti"
+				},
+				"miSaludDigital": {
+					"label": "App Mi Salud Digital di Castiglia-La Mancia"
+				}
+			}
+		},
+		"IT": {
+			"hubTitle": "Farmacie di turno in Italia",
+			"system": "Le farmacie si alternano nei turni secondo la legge di ciascuna regione, e i turni sono stabiliti dall’azienda sanitaria locale, dalla provincia o dal comune: non esiste un calendario nazionale, per cui i canali sono locali.",
+			"channels": {
+				"local": {
+					"label": "Farmacie di turno, {name}"
+				},
+				"farmaciaAperta": {
+					"label": "Farmacia Aperta, app e sito web di Federfarma Lombardia",
+					"detail": "Una farmacia aperta o di turno ovunque in Lombardia."
+				},
+				"atsBrescia": {
+					"label": "Numero verde dell’ATS Brescia per le farmacie di turno"
+				},
+				"apoFarmBz": {
+					"label": "ApoFarmBZ, app gratuita dei farmacisti dell’Alto Adige"
+				}
+			}
+		},
+		"DE": {
+			"hubTitle": "Farmacie di turno in Germania",
+			"system": "Le farmacie si alternano nel servizio di turno (Notdienst) per zona, secondo i turni stabiliti dalla camera dei farmacisti di ciascun Land: una farmacia di turno presta servizio giorno e notte, di solito per 24 ore.",
+			"channels": {
+				"mobile": {
+					"label": "Ricerca farmacie per telefono, da cellulare",
+					"detail": "Senza prefisso, da qualsiasi rete mobile.",
+					"price": "Al massimo 69 centesimi al minuto"
+				},
+				"landline": {
+					"label": "Ricerca farmacie per telefono, da rete fissa",
+					"price": "Gratuito"
+				},
+				"sms": {
+					"label": "Ricerca farmacie via SMS",
+					"detail": "Inviate «apo» a questo numero.",
+					"price": "69 centesimi a SMS"
+				},
+				"aponet": {
+					"label": "Ricerca delle farmacie di turno su aponet.de",
+					"detail": "Dai dati ufficiali della Camera federale dei farmacisti (Bundesapothekerkammer)."
+				},
+				"chamber": {
+					"label": "Ricerca delle farmacie di turno: {name}"
+				}
+			},
+			"notes": {
+				"fee": "Una farmacia di turno può applicare un supplemento di 2,50 € (IVA inclusa) dalle 20:00 alle 6:00, la domenica e nei giorni festivi, e il 24 dicembre (se cade in un giorno feriale) fino alle 6:00 e dalle 14:00."
+			}
+		},
+		"CH": {
+			"hubTitle": "Farmacie di turno in Svizzera",
+			"system": "Non esiste un calendario nazionale: ogni Cantone organizza il proprio servizio farmaceutico d’urgenza, per lo più tramite la propria associazione dei farmacisti, per zone che si alternano. Molte farmacie di turno aprono su chiamata anziché restare aperte tutta la notte; Ginevra designa una farmacia aperta giorno e notte, e alcuni Cantoni non hanno alcuna farmacia d’urgenza, o non ne hanno di notte.",
+			"channels": {
+				"association": {
+					"label": "Servizio farmaceutico d’urgenza: {name}"
+				},
+				"aerztefon": {
+					"label": "AERZTEFON, la linea d’urgenza medica del Cantone",
+					"detail": "Giorno e notte, per tutto il Cantone: vi mette in contatto con i servizi farmaceutici.",
+					"price": "Gratuito"
+				},
+				"apoFon": {
+					"label": "Linea delle farmacie d’urgenza ApoFon",
+					"detail": "Vi mette in contatto con la farmacia d’urgenza.",
+					"price": "CHF 1,50 al minuto"
+				},
+				"bernLine": {
+					"label": "Linea d’urgenza delle farmacie (Apothekennotruf)",
+					"detail": "Per la città di Berna e i Comuni limitrofi.",
+					"price": "CHF 0,98 al minuto"
+				},
+				"bielLine": {
+					"label": "Linea delle farmacie della città di Biel/Bienne"
+				},
+				"zugLine": {
+					"label": "Servizio d’urgenza delle farmacie (Apotheken Notfalldienst)"
+				},
+				"fribourgLine": {
+					"label": "Linea delle farmacie di turno dei farmacisti friburghesi",
+					"detail": "Il Cantone è suddiviso in sei zone.",
+					"price": "Gratuito"
+				},
+				"mnz": {
+					"label": "Centrale d’allarme sanitario (Medizinische Notrufzentrale)",
+					"detail": "La centrale ufficiale attiva 24 ore su 24 di Basilea Città e Basilea Campagna; fornisce informazioni sulle farmacie d’urgenza di Basilea Campagna."
+				},
+				"grLine": {
+					"label": "Informazioni sulla farmacia di turno, a cura del Bündner Apothekerverband"
+				},
+				"aargauLine": {
+					"label": "Linea Apotheken-Notfall dei farmacisti argoviesi",
+					"detail": "Giorno e notte: indica la farmacia della regione di turno in quel momento.",
+					"price": "Gratuito"
+				},
+				"thurgauLine": {
+					"label": "Linea delle farmacie d’urgenza, {name}",
+					"detail": "Domenica e giorni festivi, 8:00–18:00."
+				},
+				"valaisLine": {
+					"label": "Linea delle farmacie di turno, {name}"
+				},
+				"centraleSante": {
+					"label": "Centrale santé",
+					"detail": "La linea sanitaria dei Cantoni di Vaud e Neuchâtel dal 2 novembre 2026: fuori dagli orari di apertura può sempre raggiungere la farmacia di turno.",
+					"price": "Il servizio è gratuito; possono essere applicati i costi di chiamata del vostro operatore."
+				},
+				"districtLine": {
+					"label": "Linea delle farmacie di turno, {name}"
+				},
+				"cantonPage": {
+					"label": "Servizi d’urgenza: {name}"
+				},
+				"windowList": {
+					"label": "L’elenco delle farmacie d’urgenza della zona, esposto in vetrina in ogni farmacia"
+				}
+			},
+			"notes": {
+				"emergencyItem": "Quando una farmacia di turno ufficiale dispensa una ricetta in urgenza fuori dagli orari di apertura regolari, la tariffa nazionale aggiunge una prestazione per servizio d’urgenza (12 punti tariffali); l’ora viene annotata sulla ricetta.",
+				"bernSurcharge": "Nella città di Berna si applica un supplemento d’urgenza di CHF 50 dalle 21:00 alle 7:00; l’assicurazione malattia lo copre per i medicinali prescritti che rimborsa.",
+				"luzernNight": "Di notte, dalle 18:30, l’associazione dei farmacisti rimanda al servizio medico d’urgenza o allo studio medico d’urgenza del Luzerner Kantonsspital.",
+				"schwyzNone": "Nel Cantone di Svitto non c’è alcuna farmacia d’urgenza: il Cantone rimanda a quelle di Lucerna, Zugo e Zurigo.",
+				"onCall": "Le farmacie di turno aprono su chiamata.",
+				"nonUrgentFee": "L’apertura della farmacia per una richiesta non urgente costa CHF 50.",
+				"schaffhausenHours": "Dal 1° giugno 2025 le farmacie coprono dal lunedì al sabato la fascia 7:00–20:00 e la domenica e i giorni festivi la fascia 8:00–18:00, con i propri orari di apertura; al di fuori di questi orari non c’è alcuna farmacia d’urgenza, e il Cantone rimanda allo studio medico d’urgenza e agli Spitäler Schaffhausen.",
+				"ticinoOnCall": "La farmacia di turno non è aperta 24 ore su 24: il farmacista è raggiungibile al numero del Circolo.",
+				"neuchatelFee": "Viene richiesto un contributo forfettario alle spese: portate la tessera dell’assicurazione malattia.",
+				"geneveRota": "Le farmacie del calendario dei turni di Pharma Genève sono aperte 8:00–23:00 nelle date indicate; pharma24, la farmacia di turno del Cantone, è aperta giorno e notte."
+			},
+			"emergency": {
+				"perMinute323": "Medico di turno, CHF 3,23 al minuto",
+				"glarusNord": "Servizio d’urgenza dei medici di famiglia, Glarona Nord, 24 ore su 24",
+				"glarus": "Servizio d’urgenza dei medici di famiglia, Glarona, 24 ore su 24",
+				"glarusSued": "Servizio d’urgenza dei medici di famiglia, Glarona Sud, 24 ore su 24",
+				"triage24h": "Linea d’urgenza e di triage, 24 ore su 24",
+				"stGallenCity": "Medico di turno, città di San Gallo, CHF 2,80 al minuto",
+				"nonVital": "Cure urgenti senza pericolo di vita, giorno e notte"
+			},
+			"designated": {
+				"allDay": "Aperta tutti i giorni, 24 ore su 24"
+			}
+		},
+		"EE": {
+			"hubTitle": "Farmacie di turno in Estonia",
+			"system": "Non esiste un calendario dei turni: le farmacie stabiliscono i propri orari di apertura. Dove una contea ha una farmacia aperta 24 ore su 24, ogni farmacia della contea ne espone il nome e l’ubicazione.",
+			"channels": {
+				"countyNotice": {
+					"label": "L’avviso esposto in ogni farmacia",
+					"detail": "Indica la farmacia della contea aperta 24 ore su 24, dove ce n’è una."
+				}
+			},
+			"emergency": {
+				"familyDoctorLine": "Linea di consulenza dei medici di famiglia: giorno e notte in estone e in russo, in inglese tutti i giorni 9:00–17:00; costo secondo la tariffa normale del vostro operatore",
+				"familyDoctorLineAbroad": "Linea di consulenza dei medici di famiglia, dall’estero"
+			}
+		},
+		"PL": {
+			"hubTitle": "Farmacie di turno in Polonia",
+			"system": "Ogni giunta distrettuale stabilisce gli orari delle farmacie e, dove questi lasciano scoperte le notti o i giorni non lavorativi, designa le farmacie di turno con una delibera annuale.",
+			"channels": {
+				"nfzLine": {
+					"label": "Linea informativa per i pazienti dell’NFZ (Telefoniczna Informacja Pacjenta)",
+					"detail": "Giorno e notte, tutti i giorni: indica la farmacia di turno, l’assistenza notturna e festiva e il pronto soccorso più vicino. Gli operatori parlano anche inglese, ucraino e russo.",
+					"price": "Gratuito"
+				},
+				"nfzLineAbroad": {
+					"label": "Linea informativa per i pazienti dell’NFZ, dall’estero",
+					"price": "Secondo le tariffe del vostro operatore"
+				},
+				"citySchedule": {
+					"label": "Calendario degli orari delle farmacie a {name}",
+					"detail": "Pubblicato dalla città nel suo bollettino di informazione pubblica."
+				},
+				"krakow24h": {
+					"label": "Farmacie aperte 24 ore su 24 a Cracovia, a cura della città"
+				}
+			},
+			"notes": {
+				"dutyHours": "Per legge, un turno notturno dura solo 2 ore consecutive tra le 19:00 e le 23:00, e un turno in un giorno non lavorativo 4 ore consecutive tra le 10:00 e le 18:00; la giunta distrettuale può stabilire orari più lunghi.",
+				"nightCare": "L’assistenza notturna e festiva (nocna i świąteczna opieka zdrowotna) è attiva dalle 18:00 alle 8:00 nei giorni feriali e 24 ore su 24 nei giorni festivi, senza vincoli territoriali."
+			},
+			"emergency": {
+				"tpk": "Piattaforma di teleconsulto di primo contatto: dal lunedì al venerdì 18:00–8:00, fine settimana e giorni festivi 8:00–8:00"
+			}
+		},
+		"NO": {
+			"hubTitle": "Farmacie di turno in Norvegia",
+			"system": "Non esiste un calendario nazionale dei turni: le farmacie stabiliscono i propri orari, e la licenza di una farmacia può obbligarla a fungere da farmacia di turno (vaktapotek). Ogni comune dispone di un servizio di guardia medica (legevakt) aperto giorno e notte.",
+			"channels": {
+				"legevakt": {
+					"label": "Guardia medica (legevakt)",
+					"detail": "Vi mette in contatto con il centro legevakt locale, giorno e notte.",
+					"price": "Gratuito"
+				}
+			},
+			"notes": {
+				"legevaktFee": "La legevakt applica un ticket (egenandel), salvo se avete una tessera di esenzione (frikort). Telefonate prima di andarci."
+			}
+		},
+		"IE": {
+			"hubTitle": "Farmacie di turno in Irlanda",
+			"system": "Nessuna pagina ufficiale descrive un calendario delle farmacie di turno. Fuori orario, le cure urgenti passano per i servizi locali di guardia medica dei medici di base (GP out-of-hours).",
+			"channels": {
+				"gpOutOfHours": {
+					"label": "Il numero di telefono del vostro medico di base, fuori orario",
+					"detail": "Il messaggio registrato indica il servizio locale di guardia medica. Occorre prenotare un appuntamento: non è possibile presentarsi senza."
+				}
+			},
+			"notes": {
+				"gpOutOfHoursFees": "La guardia medica è gratuita con una medical card o una GP visit card; gli altri pazienti pagano come pazienti privati.",
+				"emergencySupply": "In caso di emergenza, un farmacista può fornire senza ricetta alcuni medicinali soggetti a prescrizione, a determinate condizioni: tra queste, che il medicinale vi sia già stato prescritto in precedenza, che la fornitura copra al massimo 5 giorni e che la maggior parte delle sostanze controllate sia esclusa."
+			}
+		},
+		"FI": {
+			"hubTitle": "Farmacie di turno in Finlandia",
+			"system": "Non esistono né un calendario dei turni né farmacie designate per il servizio di turno: ogni farmacia stabilisce i propri orari di apertura e li comunica al comune.",
+			"channels": {
+				"apteekkihaku": {
+					"label": "Ricerca farmacie dell’Associazione delle farmacie finlandesi (Apteekkihaku)",
+					"detail": "Indica gli orari di apertura di ogni farmacia."
+				}
+			},
+			"notes": {
+				"alandNo116117": "Il 116117 non è disponibile nelle Åland: chiamate la linea di consulenza sanitaria dell’ÅHS."
+			},
+			"emergency": {
+				"paivystysapu": "Päivystysapu: consulenza per problemi di salute improvvisi, gratuita, giorno e notte; verificate le indicazioni della vostra zona",
+				"ahsAdvice": "Linea di consulenza sanitaria dell’ÅHS (Sjukvårdsupplysning), tutti i giorni 8:00–20:00"
+			}
+		},
+		"LT": {
+			"hubTitle": "Farmacie di turno in Lituania",
+			"system": "Non esistono né un calendario dei turni né farmacie designate per il servizio di turno: ogni farmacia deve esporre all’ingresso il nome, l’indirizzo e il numero di telefono della farmacia aperta 24 ore su 24 più vicina.",
+			"channels": {
+				"notice": {
+					"label": "Avviso all’ingresso di ogni farmacia",
+					"detail": "Indica la farmacia aperta 24 ore su 24 più vicina, con indirizzo e numero di telefono."
+				}
+			},
+			"emergency": {
+				"fourServices": "Un unico numero per quattro servizi: polizia, soccorso sanitario d’urgenza, vigili del fuoco e soccorso, e ambiente."
+			}
+		},
+		"SI": {
+			"hubTitle": "Farmacie di turno in Slovenia",
+			"system": "Non esiste un calendario dei turni: dodici farmacie di turno, elencate dalla Camera dei farmacisti e gestite dagli enti farmaceutici pubblici e da un concessionario, prestano servizio di notte e nel fine settimana, 24 ore su 24 o in orari di turno stabiliti.",
+			"channels": {
+				"lzs": {
+					"label": "Elenco delle farmacie di turno della Camera dei farmacisti della Slovenia",
+					"detail": "Con una mappa delle farmacie del paese."
+				},
+				"institution": {
+					"label": "Pagina delle farmacie di turno: {name}"
+				}
+			},
+			"notes": {
+				"ljubljanaUrgent": "Il servizio di turno di Lekarna Ljubljana è riservato ai casi urgenti: dispensa le ricette emesse in giornata o contrassegnate come urgenti.",
+				"mariborSurcharge": "Alla Lekarna Tabor di Maribor, durante le ore di turno, si aggiunge a ogni articolo un supplemento per il servizio di turno; sono esenti medicinali, alimenti per l’infanzia, aghi, siringhe e preservativi.",
+				"koperSurcharge": "Alla Lekarna Koper si aggiunge a ogni articolo un supplemento per il servizio 24 ore su 24, tranne che per i medicinali soggetti a prescrizione o venduti solo in farmacia e per le medicazioni."
+			},
+			"designated": {
+				"ljubljana": "Servizio di turno dal lunedì al sabato 20:00–7:00, 24 ore su 24 la domenica e nei giorni festivi",
+				"allDay": "Aperta 24 ore su 24 tutti i giorni",
+				"maribor": "Servizio di turno di notte 20:00–7:00, il sabato 13:00–20:00 e la domenica 7:00–20:00",
+				"kranj": "Servizio di turno dal lunedì al venerdì 19:30–7:00, il sabato 13:00–19:30 e la domenica 7:00–19:30",
+				"koper": "Servizio di turno dal lunedì al venerdì 19:00–7:30, il sabato 13:00–7:30 e la domenica 12:00–8:00, con una pausa dalle 16:00 alle 16:30"
+			}
+		},
+		"CY": {
+			"hubTitle": "Farmacie di turno a Cipro",
+			"system": "Le farmacie sono di turno a rotazione, città per città e data per data: il Consiglio farmaceutico pubblica l’elenco con avviso nella Gazzetta ufficiale, per i comuni coperti dal decreto sugli orari di apertura delle farmacie.",
+			"channels": {
+				"councilLists": {
+					"label": "Elenchi delle farmacie di turno del Consiglio farmaceutico",
+					"detail": "Pubblicati dai Servizi farmaceutici del Ministero della Salute, un elenco per distretto: Nicosia, Limassol, Larnaca, Pafo e Famagosta."
+				},
+				"openData": {
+					"label": "Dataset aperto delle farmacie di turno su data.gov.cy",
+					"detail": "Un file per distretto, a cura dei Servizi farmaceutici."
+				},
+				"windowNotice": {
+					"label": "Avviso nella vetrina di ogni farmacia",
+					"detail": "All’orario di chiusura, ogni farmacia espone in una vetrina illuminata il nome, l’indirizzo e il numero di telefono delle farmacie di turno."
+				}
+			},
+			"notes": {
+				"winterHours": "Dal 1° ottobre 2026 al 30 aprile 2027 la farmacia di turno è aperta 13:30–15:00 e 18:30–22:00 (mercoledì e sabato 13:30–22:00), e 8:00–22:00 la domenica e nei giorni festivi indicati.",
+				"nightOnCall": "Dalle 22:00 alle 8:00 il farmacista di turno deve essere reperibile per telefono per dispensare qualsiasi ricetta ritenuta urgente; il numero è esposto in una vetrina illuminata prima della chiusura.",
+				"unavailableProduct": "Se un prodotto prescritto non è disponibile in nessuna farmacia di turno, viene contrassegnato con la dicitura «Μη διαθέσιμο φαρμακευτικό προϊόν» e qualsiasi farmacia può allora aprire per dispensarlo, salvo per le sostanze controllate."
+			},
+			"emergency": {
+				"ambulance": "Per un’ambulanza: gratuito, risponde la polizia."
+			}
+		},
+		"LV": {
+			"hubTitle": "Farmacie di turno in Lettonia",
+			"system": "Non esiste un calendario dei turni: l’apertura 24 ore su 24 è una condizione speciale della licenza di una farmacia, registrata dall’Agenzia statale dei medicinali. Un comune senza farmacia aperta 24 ore su 24 può chiedere all’agenzia di bandire un concorso tra le sue farmacie.",
+			"channels": {
+				"zvaMap": {
+					"label": "Mappa delle farmacie dell’Agenzia statale dei medicinali",
+					"detail": "Il filtro «Diennakts aptieka 24h» mostra le farmacie autorizzate a operare 24 ore su 24, contrassegnate da un’icona rossa."
+				}
+			},
+			"notes": {
+				"nightWindow": "Una farmacia aperta 24 ore su 24 deve avere all’ingresso uno sportello speciale per servire i clienti e incassare i pagamenti di notte."
+			},
+			"emergency": {
+				"noNetwork": "In caso di pericolo per la vita o la salute, chiamate il 113 o il 112; usate il 112 quando il vostro operatore non ha rete.",
+				"familyDoctors": "Linea di consulenza dei medici di famiglia: giorni feriali 17:00–8:00, 24 ore su 24 nel fine settimana e nei giorni festivi. Non fornisce recapiti né indirizzi delle strutture sanitarie."
+			},
+			"designated": {
+				"licensed24h": "Autorizzata a operare 24 ore su 24"
+			}
+		},
+		"SE": {
+			"hubTitle": "Farmacie di turno in Svezia",
+			"system": "Non esistono né un calendario dei turni né farmacie designate per il servizio di turno: il titolare di ogni farmacia decide dove aprirla e con quali orari, e nessun servizio ufficiale elenca le farmacie aperte di notte.",
+			"channels": {
+				"healthAdvice": {
+					"label": "Consulenza sanitaria telefonica (1177)",
+					"detail": "Risponde 24 ore su 24."
+				},
+				"hospitalReferral": {
+					"label": "Farmacie con orario prolungato indicate da {name}",
+					"detail": "Un’indicazione di un ospedale della Region Stockholm, che comprende una farmacia aperta 24 ore su 24: non una designazione ufficiale per il servizio di turno."
+				}
+			}
+		},
+		"MT": {
+			"hubTitle": "Farmacie di turno a Malta",
+			"system": "L’Autorità per i medicinali (Medicines Authority) emana un calendario delle farmacie aperte la domenica, nei giorni festivi e il sabato: Malta e Gozo sono suddivise in zone numerate le cui farmacie si alternano, e i calendari del sabato sono per località.",
+			"channels": {
+				"roster": {
+					"label": "Calendario delle farmacie dell’Autorità per i medicinali",
+					"detail": "Calendari della domenica, dei giorni festivi e del sabato da scaricare."
+				},
+				"notice": {
+					"label": "L’avviso su ogni farmacia chiusa",
+					"detail": "Visibile dalla strada, indica il nome e l’indirizzo delle farmacie aperte del distretto."
+				}
+			},
+			"notes": {
+				"healthCentres": "I centri sanitari di Mosta, Floriana e Paola sono aperti giorno e notte; non sono farmacie."
+			},
+			"emergency": {
+				"notSure": "Se non siete sicuri che si tratti di un’emergenza",
+				"telemedicine": "Telemedicina della Primary HealthCare: il consiglio di un medico di base per telefono, giorno e notte; non è un servizio di emergenza"
+			}
+		},
+		"HR": {
+			"hubTitle": "Farmacie di turno in Croazia",
+			"system": "Non esiste un calendario nazionale: ogni ente farmaceutico locale designa le proprie farmacie di turno o aperte 24 ore su 24, e un regolamento ministeriale fissa gli orari abituali delle farmacie.",
+			"channels": {
+				"zagrebCity": {
+					"label": "Farmacie di turno della Città di Zagabria",
+					"detail": "Cinque farmacie della Gradska ljekarna Zagreb di turno di notte, 20:00–7:00."
+				},
+				"gljz": {
+					"label": "Farmacie di turno della Gradska ljekarna Zagreb",
+					"detail": "Turno diurno il sabato 15:00–20:00 e la domenica e nei giorni festivi 7:00–20:00; turno notturno 20:00–7:00."
+				},
+				"split": {
+					"label": "Farmacia aperta 24 ore su 24: {name}",
+					"detail": "Ljekarna Lučac, Pupačićeva 4, aperta 24 ore su 24 tutti i giorni."
+				},
+				"zadar": {
+					"label": "Farmacia di turno: {name}",
+					"detail": "Ljekarna Jadran, Put Murvice 2, di turno 24 ore su 24."
+				}
+			}
+		},
+		"NL": {
+			"hubTitle": "Farmacie di turno nei Paesi Bassi",
+			"system": "Le farmacie non si alternano nei turni: fuori dagli orari di apertura, ogni farmacia partecipa a un servizio regionale attivo 24 ore su 24, gestito da una farmacia di turno (dienstapotheek).",
+			"channels": {
+				"dienstapotheek": {
+					"label": "Ricerca delle farmacie di turno su apotheek.nl (KNMP)",
+					"detail": "Elenca le farmacie di turno regionali con numeri di telefono e orari di apertura."
+				}
+			},
+			"notes": {
+				"tariff": "Una farmacia di turno applica una tariffa a prezzo di costo più alta di quella di una farmacia ordinaria; i medicinali compresi nel pacchetto dell’assicurazione sanitaria di base restano rimborsati.",
+				"hours": "Gli orari di apertura variano da una farmacia di turno all’altra: diverse chiudono alle 23:00, altre sono aperte tutta la notte.",
+				"huisartsenpost": "Fuori dagli orari del medico di base, contattate la guardia medica (huisartsenpost) prima di recarvi al pronto soccorso, salvo in caso di pericolo di vita (112). Il suo numero è regionale: si trova sul sito web del vostro medico di base o nel suo messaggio telefonico registrato. La huisartsenpost non incide sulla franchigia (eigen risico); il pronto soccorso sì."
+			}
+		},
+		"BE": {
+			"hubTitle": "Farmacie di turno in Belgio",
+			"system": "Tutte le farmacie partecipano al calendario dei turni, stabilito dalle organizzazioni professionali locali: il turno inizia alle 19:00 nei giorni feriali, alle 13:00 il sabato e alle 9:00 la domenica e nei giorni festivi, e dura ogni volta fino alle 9:00 del giorno dopo.",
+			"channels": {
+				"pharmacieBe": {
+					"label": "Ricerca delle farmacie di turno su pharmacie.be / apotheek.be",
+					"detail": "Gestita dai farmacisti indipendenti, 24 ore su 24."
+				},
+				"postedRota": {
+					"label": "Elenco dei turni esposto in ogni farmacia",
+					"detail": "Leggibile dall’esterno."
+				},
+				"phone0903": {
+					"label": "Linea telefonica delle farmacie di turno",
+					"detail": "24 ore su 24.",
+					"price": "1,50 € al minuto"
+				},
+				"nightLine": {
+					"label": "Linea notturna della zona di {name}",
+					"detail": "Per sapere quale farmacia è di turno dopo le 22:00."
+				}
+			},
+			"notes": {
+				"dutyHours": "Il turno diurno va dalle 9:00 alle 22:00, il turno notturno dalle 22:00 alle 9:00.",
+				"hatch": "Di notte molti farmacisti servono attraverso uno speciale sportello di turno.",
+				"callAfter22": "In alcune zone, dopo le 22:00, occorre chiamare un numero per sapere quale farmacia è di turno.",
+				"surcharge": "Con una ricetta, il farmacista non può farvi pagare un supplemento di turno. Senza ricetta, durante le ore di turno può essere applicato un supplemento: stabilito dalla farmacia, deve essere ragionevole e chiaramente esposto.",
+				"dutyFee": "Per una ricetta con almeno un medicinale rimborsabile, è l’assicurazione malattia (INAMI-RIZIV), non il paziente, a pagare alla farmacia un onorario di turno di 6,72 € per ogni visita."
+			},
+			"emergency": {
+				"doctorOnCall": "Medico di guardia per le cure non urgenti e non programmate, a tariffa locale: disponibile nella maggior parte del Belgio, non ancora ovunque.",
+				"foreignSim": "La linea del medico di guardia da una scheda SIM straniera."
+			}
+		},
+		"DK": {
+			"hubTitle": "Farmacie di turno in Danimarca",
+			"system": "L’Agenzia danese per i medicinali designa le farmacie di turno (vagtapoteker) su raccomandazione delle regioni, ciascuna in un elenco di orari di apertura. Tra mezzanotte e le 6:00 è aperta solo la Steno Apotek di Copenaghen.",
+			"channels": {
+				"agencyList": {
+					"label": "Elenco delle farmacie di turno dell’Agenzia danese per i medicinali",
+					"detail": "Per regione, in vigore dal 1° gennaio 2023."
+				},
+				"apoteket": {
+					"label": "Farmacie di turno su apoteket.dk (Associazione delle farmacie danesi)",
+					"detail": "La sua ricerca farmacie mostra gli orari di apertura e lo stato di turno."
+				},
+				"pharmacyAdvice": {
+					"label": "Linea di consulenza delle farmacie",
+					"detail": "24 ore su 24, per telefono o in chat."
+				},
+				"notice": {
+					"label": "Avviso all’ingresso di ogni farmacia",
+					"detail": "Indica dove si trova la farmacia di turno più vicina."
+				},
+				"regionList": {
+					"label": "Farmacie di turno: {name}"
+				}
+			},
+			"notes": {
+				"night": "Tra mezzanotte e le 6:00 tutte le farmacie tranne la Steno Apotek sono chiuse: i medici di guardia e i pronto soccorso delle regioni forniscono allora i medicinali necessari.",
+				"delivery": "Una farmacia di turno deve consegnare gratuitamente i medicinali quando un medico di guardia regionale ne dispone la consegna.",
+				"nightFee": "Si applica un supplemento di turno (vagtgebyr) alle ricette non emesse in giornata: nei giorni feriali 20:00–8:30, il sabato 17:00–8:30, e la domenica e nei giorni festivi."
+			},
+			"emergency": {
+				"nordjylland": "Medico di guardia (lægevagt) della Region Nordjylland, 16:00–8:00.",
+				"midtjylland": "Medico di guardia (lægevagt) della Region Midtjylland: giorni feriali 16:00–8:00, 24 ore su 24 nel fine settimana e nei giorni festivi.",
+				"hovedstaden": "Linea d’urgenza (akuttelefon) della Regione della Capitale (Region Hovedstaden).",
+				"sjaelland": "Medico di guardia (lægevagt) della Regione Zelanda (Region Sjælland): chiamate prima di andarci."
+			},
+			"designated": {
+				"national24h": "Aperta 24 ore su 24: la farmacia h24 nazionale",
+				"listA": "Elenco A: 6:00–24:00 tutti i giorni",
+				"listAX": "Elenco AX: un’eccezione all’elenco A",
+				"listB": "Elenco B: giorni feriali 8:00–21:00; sabato 8:00–9:00 e 18:00–21:00; domenica e giorni di chiusura 10:00–15:00",
+				"listC": "Elenco C: giorni feriali 8:00–19:00; sabato 8:00–9:00 e 16:00–18:00; domenica 10:00–13:00",
+				"listCX": "Elenco CX: domenica e giorni festivi 10:00–13:00"
+			}
+		},
+		"SK": {
+			"hubTitle": "Farmacie di turno in Slovacchia",
+			"system": "Le farmacie fanno il servizio di emergenza a turno: ogni regione autonoma lo organizza con la Camera slovacca dei farmacisti e ne pubblica il calendario con almeno un mese di anticipo, con ogni data, orario e farmacia.",
+			"channels": {
+				"eVuc": {
+					"label": "Calendari del servizio di emergenza delle farmacie su e-VÚC",
+					"detail": "Il portale comune delle regioni: calendari mensili per distretto."
+				}
+			},
+			"notes": {
+				"hoursVary": "Gli orari dei turni variano da un distretto all’altro e sono indicati in ogni calendario; molti turni sono solo serali.",
+				"outpatientService": "Per un disturbo improvviso che non mette in pericolo la vita, il servizio ambulatoriale di emergenza (ambulantná pohotovostná služba) è aperto 16:00–22:00 nei giorni lavorativi e 7:00–22:00 nei giorni non lavorativi; anche i suoi calendari sono su e-VÚC.",
+				"fees": "L’elenco dei ticket previsti dalla legge comprende 2 € per una visita al servizio ambulatoriale di emergenza, e nessun ticket per il servizio di emergenza delle farmacie."
+			}
+		},
+		"IS": {
+			"hubTitle": "Farmacie di turno in Islanda",
+			"system": "Non esistono né un calendario dei turni né farmacie designate per il servizio di turno: le farmacie sono di solito aperte dalle 10:00 alle 18:00 nei giorni feriali, e un titolare può prolungare gli orari.",
+			"channels": {
+				"line1700": {
+					"label": "Linea sanitaria 1700",
+					"detail": "Consulenza infermieristica per questioni urgenti, 24 ore su 24, in tutto il paese."
+				},
+				"heilsuveraChat": {
+					"label": "Chat web di Heilsuvera"
+				}
+			},
+			"notes": {
+				"doctorStock": "Dove nella zona non c’è alcuna farmacia aperta, una farmacia può affidare dei medicinali a un medico, che li dispensa fuori dagli orari di apertura.",
+				"laeknavaktin": "Nell’area della capitale, Læknavaktin, il servizio di guardia medica, è aperto nei giorni feriali 17:00–22:00 e nel fine settimana e nei giorni festivi 9:00–22:00; le visite a domicilio si richiedono al 1700 e terminano prima delle 23:30."
+			}
+		}
 	}
 }

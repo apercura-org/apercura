@@ -1,6 +1,7 @@
 import { type DutyMarket, dutyBoard } from "@apercura/core/duty";
 import { EmptyState, Notice } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
 import { JsonLd } from "~/components/json-ld";
 import { PageFrame, PageSection } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
@@ -43,6 +44,7 @@ export async function DutyBoardPage({
 	now,
 	areas,
 	emptyLink,
+	children,
 }: {
 	locale: Locale;
 	country: string;
@@ -58,6 +60,8 @@ export async function DutyBoardPage({
 	areas: "department" | "place" | null;
 	/** Where to look when the page has no duty ahead (a commune's department). */
 	emptyLink?: { href: Href; label: string };
+	/** More sections, before the rota's source (a market's hub: who to ask where no rota is read). */
+	children?: ReactNode;
 }) {
 	const t = euphonic(await getTranslations({ locale, namespace: "Duty" }), locale);
 	const tSite = await getTranslations({ locale, namespace: "Site" });
@@ -230,6 +234,8 @@ export async function DutyBoardPage({
 						</ul>
 					</PageSection>
 				) : null}
+
+				{children}
 
 				<div className={`${rhythm.group} max-w-[65ch]`}>
 					{sources.map((source) => {

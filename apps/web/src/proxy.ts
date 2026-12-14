@@ -273,13 +273,17 @@ async function dutyAnswer(pathname: string): Promise<DutyRouteAnswer | null> {
 	}
 }
 
-/** The public pages' Cache-Control on a page about to render (not on redirects). */
-function cacheable<T extends Response>(request: NextRequest, response: T): T {
+/**
+ * The public pages' Cache-Control on a page about to render (not on redirects). `dutyGuide`: a
+ * guide page of on-duty pharmacies, cached as the listings are (`dutyRouteAnswer`).
+ */
+function cacheable<T extends Response>(request: NextRequest, response: T, dutyGuide = false): T {
 	if (response.status >= 300) return response;
-	const value = publicPageCacheControl({
-		method: request.method,
-		pathname: request.nextUrl.pathname,
-	});
+	const value = publicPageCacheControl(
+		{ method: request.method, pathname: request.nextUrl.pathname },
+		undefined,
+		dutyGuide,
+	);
 	if (value) response.headers.set("Cache-Control", value);
 	return response;
 }
@@ -363,7 +367,7 @@ export default async function proxy(request: NextRequest) {
 	if (response.status === 307 && LOCALE_PREFIX.test(request.nextUrl.pathname)) {
 		return secured(new NextResponse(null, { status: 308, headers: response.headers }), policy);
 	}
-	return timing(cacheable(routed, secured(response, policy)));
+	return timing(cacheable(routed, secured(response, policy), duty?.kind === "guide"));
 }
 
 export const config = {

@@ -2440,5 +2440,81 @@
 		"published": "Julkaistu",
 		"updated": "Päivitetty",
 		"checked": "Tarkistettu"
+	},
+	"DutyInfo": {
+		"trail": "Päivystävät apteekit",
+		"title": "Päivystävä apteekki – {place}",
+		"metaTitle": "Päivystävä apteekki – {place}",
+		"metaTitleShort": "Päivystävä apteekki, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{place}: {count, plural, one {# apteekki} other {# apteekkia}} ja keneltä kysyä, mikä niistä päivystää öisin, sunnuntaisin ja pyhäpäivinä: {channel}.",
+		"metaDescriptionNone": "{place}: keneltä kysyä, mikä apteekki päivystää öisin, sunnuntaisin ja pyhäpäivinä: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "{place}: mikä apteekki palvelee öisin, sunnuntaisin ja pyhäpäivinä, ja keneltä sitä kysyä.",
+		"noRota": "Apercura ei saa paikan {place} päivystysvuorolistaa: alla olevat viralliset palvelut kertovat, mikä apteekki päivystää. Soita apteekkiin ennen kuin lähdet.",
+		"hubLead": "Miten apteekit vuorottelevat päivystyksessä, keneltä kysyä, mikä apteekki palvelee öisin, sunnuntaisin ja pyhäpäivinä, sekä hätänumerot.",
+		"hubNotice": "Apercura ei saa tämän maan apteekkien päivystysvuorolistoja: alla olevat viralliset palvelut kertovat, mikä apteekki päivystää. Soita apteekkiin ennen kuin lähdet.",
+		"systemHeading": "Miten päivystys toimii",
+		"channelsHeading": "Keneltä kysyä",
+		"channelsIntro": "Viralliset palvelut, jotka kertovat, mikä apteekki päivystää.",
+		"channelsMarketIntro": "Mikään virallinen sivu ei nimeä palvelua pelkästään paikalle {place}: nämä ovat koko maan palvelut.",
+		"localHeading": "Paikalliset palvelut",
+		"localIntro": "Alueen, maakunnan tai kunnan palvelut niiden virallisten sivujen mukaan.",
+		"designatedHeading": "Päivystämään määrätyt apteekit",
+		"designatedIntro": "Apteekit, jotka terveysviranomaiset määräävät palvelemaan tavallisten aukioloaikojen ulkopuolella.",
+		"pharmaciesHeading": "Apteekit – {place}",
+		"pharmaciesIntro": "Hakemiston apteekit, paikka {place}. Aukioloaikojensa ulkopuolella palvelee vain päivystävä apteekki: kysy yllä olevilta palveluilta, mikä se on.",
+		"pharmaciesNone": "Hakemistossa ei ole yhtään apteekkia, paikka {place}: yllä olevat palvelut kertovat, mikä lähellä oleva apteekki päivystää.",
+		"listingLink": "Kaikki apteekit – {place}",
+		"nightHeading": "Öisin, sunnuntaisin ja pyhäpäivinä",
+		"callFirst": "Soita apteekkiin ennen kuin lähdet: päivystysvuorot voivat muuttua lyhyelläkin varoitusajalla.",
+		"emergencyHeading": "Hätänumerot",
+		"emergencyIntro": "Hätätilanteessa älä etsi apteekkia: soita.",
+		"emergency": {
+			"emergency": "Eurooppalainen hätänumero",
+			"medical": "Lääkinnälliset hätätilanteet",
+			"police": "Poliisi",
+			"fire": "Palokunta",
+			"deaf": "Hätäpalvelu kuuroille ja huonokuuloisille",
+			"outOfHours": "Lääkäripäivystys virka-ajan ulkopuolella",
+			"advice": "Terveysneuvonta",
+			"poison": "Myrkytystietokeskus"
+		},
+		"price": "Hinta:",
+		"call": "Soita {number}",
+		"text": "Lähetä tekstiviesti numeroon {number}",
+		"open": "Avaa {site}",
+		"source": "Lähde: <link>{publisher}</link>, tarkistettu {date}",
+		"areasHeading": "Alueittain",
+		"areasIntro": "Kunkin alueen apteekit ja keneltä siellä kysyä.",
+		"townsHeading": "Kunnittain",
+		"townsIntro": "Kunkin kunnan apteekit ja keneltä siellä kysyä.",
+		"nearbyHeading": "Lähikunnat",
+		"nearbyIntro": "Ympäröivät kunnat, joiden apteekkeja on hakemistossa.",
+		"otherAreasHeading": "Muut alueet",
+		"otherAreasIntro": "Apercura ei saa näiden alueiden päivystysvuorolistoja: niiden sivuilla kerrotaan, keneltä kysyä.",
+		"count": "{count, plural, one {# apteekki} other {# apteekkia}}",
+		"linksLabel": "Aiheeseen liittyvät sivut",
+		"link": "Päivystävät apteekit: keneltä kysyä öisin ja sunnuntaisin",
+		"linkIn": "Päivystävä apteekki – {place}: keneltä kysyä öisin ja sunnuntaisin"
+	},
+	"DutyMarkets": {
+		"FI": {
+			"hubTitle": "Päivystävät apteekit Suomessa",
+			"system": "Päivystysvuoroja ei ole, eikä apteekkeja määrätä päivystämään: kukin apteekki päättää aukioloajoistaan ja ilmoittaa ne kunnalle.",
+			"channels": {
+				"apteekkihaku": {
+					"label": "Suomen Apteekkariliiton apteekkihaku (Apteekkihaku)",
+					"detail": "Kertoo kunkin apteekin aukioloajat."
+				}
+			},
+			"notes": {
+				"alandNo116117": "Numero 116117 ei ole käytössä Ahvenanmaalla: soita ÅHS:n terveysneuvontaan."
+			},
+			"emergency": {
+				"paivystysapu": "Päivystysapu: neuvontaa äkillisissä terveysongelmissa, maksuton, ympäri vuorokauden; tarkista oman alueesi ohjeet",
+				"ahsAdvice": "ÅHS:n terveysneuvonta (Sjukvårdsupplysning), joka päivä klo 8.00–20.00"
+			}
+		}
 	}
 }

@@ -15353,5 +15353,719 @@
 		"hoursNote": {
 			"cy-diimereyonta": "The rota names the pharmacies on duty, not their hours: these are the law’s (the decree on the opening hours of pharmacies, Κ.Δ.Π. 210/2022 as amended), 13:30 to 22:00 from Monday to Saturday and 08:00 to 22:00 on Sunday, until 23:00 from May to September. From closing time to 08:00 the pharmacist on duty takes urgent prescriptions by telephone: that night service is not shown here. On a public holiday that falls on a weekday, the pharmacy on duty may open earlier than shown."
 		}
+	},
+	"DutyInfo": {
+		"trail": "On-duty pharmacies",
+		"title": "On-duty pharmacy in {place}",
+		"metaTitle": "On-duty pharmacy in {place}",
+		"metaTitleShort": "On-duty pharmacy, {place} · Apercura",
+		"brand": "{title} · Apercura",
+		"metaDescription": "{count, plural, one {# pharmacy} other {# pharmacies}} in {place}, and who to ask which one is on duty at night, on Sundays and public holidays: {channel}.",
+		"metaDescriptionNone": "Who to ask which pharmacy is on duty in {place} at night, on Sundays and public holidays: {channel}.",
+		"withNumber": "{label}, {number}",
+		"lead": "Which pharmacy serves in {place} at night, on Sundays and public holidays, and who to ask.",
+		"noRota": "Apercura does not receive the duty rota of {place}: the official services below tell you which pharmacy is on duty. Call the pharmacy before you go.",
+		"hubLead": "How pharmacies take turns on duty, who to ask which one serves at night, on Sundays and public holidays, and the emergency numbers.",
+		"hubNotice": "Apercura does not receive this country’s duty rotas: the official services below tell you which pharmacy is on duty. Call the pharmacy before you go.",
+		"systemHeading": "How duty works",
+		"channelsHeading": "Who to ask",
+		"channelsIntro": "The official services that tell you which pharmacy is on duty.",
+		"channelsMarketIntro": "No official page names a service for {place} alone: these are the services of the whole country.",
+		"localHeading": "Local services",
+		"localIntro": "The services of a region, a province or a town, as their official pages state them.",
+		"designatedHeading": "Pharmacies designated for duty",
+		"designatedIntro": "The pharmacies the health authorities designate to serve outside normal opening hours.",
+		"pharmaciesHeading": "Pharmacies in {place}",
+		"pharmaciesIntro": "The pharmacies of {place} in the directory. Outside their opening hours, only the one on duty serves: ask the services above which one it is.",
+		"pharmaciesNone": "The directory lists no pharmacy in {place}: the services above tell you which pharmacy nearby is on duty.",
+		"listingLink": "All pharmacies in {place}",
+		"nightHeading": "At night, on Sundays and public holidays",
+		"callFirst": "Call the pharmacy before you go: a rota can change at short notice.",
+		"emergencyHeading": "Emergency numbers",
+		"emergencyIntro": "In an emergency, do not look for a pharmacy: call.",
+		"emergency": {
+			"emergency": "European emergency number",
+			"medical": "Medical emergencies",
+			"police": "Police",
+			"fire": "Fire service",
+			"deaf": "Emergencies for deaf and hard-of-hearing people",
+			"outOfHours": "Out-of-hours medical care",
+			"advice": "Health advice line",
+			"poison": "Poison information"
+		},
+		"price": "Price:",
+		"call": "Call {number}",
+		"text": "Text {number}",
+		"open": "Open {site}",
+		"source": "Source: <link>{publisher}</link>, checked {date}",
+		"areasHeading": "By area",
+		"areasIntro": "Each area’s pharmacies, and who to ask there.",
+		"townsHeading": "By town",
+		"townsIntro": "Each town’s pharmacies, and who to ask there.",
+		"nearbyHeading": "Nearby towns",
+		"nearbyIntro": "The towns around it with pharmacies in the directory.",
+		"otherAreasHeading": "Other areas",
+		"otherAreasIntro": "Apercura does not receive the duty rota of these areas: their pages say who to ask.",
+		"count": "{count, plural, one {# pharmacy} other {# pharmacies}}",
+		"linksLabel": "Related pages",
+		"link": "On-duty pharmacies: who to ask at night and on Sundays",
+		"linkIn": "On-duty pharmacy in {place}: who to ask at night and on Sundays"
+	},
+	"DutyMarkets": {
+		"FR": {
+			"hubTitle": "On-duty pharmacies in France",
+			"system": "Every pharmacy takes part in the duty service, by rota in each département: a few pharmacies stay open, or can be called, in the evening from 20:00, at night, on Sundays and on public holidays.",
+			"channels": {
+				"mairie": {
+					"label": "Your town hall (mairie)",
+					"detail": "The town hall gives the list of the doctors and pharmacies on duty, often on its website."
+				},
+				"resogardes": {
+					"label": "3237 (RésoGardes)",
+					"detail": "The pharmacists’ unions’ own service, by phone and on 3237.fr: a private service, not a public one.",
+					"price": "€0.35 a minute (premium rate)",
+					"coverage": "It does not cover every département: check yours on 3237.fr."
+				},
+				"monPharmacien": {
+					"label": "MonPharmacien",
+					"detail": "The website and app of the regional health agency and the pharmacists of Île-de-France, free."
+				},
+				"servigardes": {
+					"label": "Servigardes",
+					"price": "€0.15 a minute"
+				},
+				"arsRota": {
+					"label": "The monthly rotas of the regional health agency",
+					"detail": "3237 does not cover this département: the agency publishes the rotas."
+				},
+				"arsGuadeloupe": {
+					"label": "The list of pharmacies on duty of the regional health agency"
+				},
+				"arsGuadeloupePhone": {
+					"label": "The regional health agency of Guadeloupe"
+				}
+			},
+			"notes": {
+				"fees": "Out of hours, the pharmacy adds a fee to each prescription it dispenses: €10 in the evening (20:00–00:00) and early morning (06:00–08:00), €20 at night (00:00–06:00), €6 on Sundays and public holidays (08:00–20:00), €2 in the daytime outside normal opening hours. The health insurance reimburses 65% of it.",
+				"parisNight": "In Paris, you can go straight to a night pharmacy.",
+				"idfPolice": "At night, outside Paris, the police station (commissariat) usually gives the pharmacy on duty. Bring an identity document, the day’s prescription, your Carte Vitale and, if you can, your mutuelle certificate.",
+				"notCovered3237": "3237 does not cover this département.",
+				"charenteNight": "At night, ask the police station (commissariat) in Angoulême and Cognac, the gendarmerie (17) elsewhere.",
+				"deuxSevresNight": "At night, ask the police station (commissariat) first in Niort and Thouars.",
+				"charenteMaritimeNight": "At night, ask the police station (commissariat) first in La Rochelle, Rochefort, Saintes and Royan.",
+				"vienneNight": "At night, ask the police station (commissariat) first in Poitiers and Châtellerault."
+			},
+			"emergency": {
+				"deaf": "For deaf, deafblind, hard-of-hearing and aphasic people: by app, website or text message."
+			}
+		},
+		"AT": {
+			"hubTitle": "On-duty pharmacies in Austria",
+			"system": "Pharmacies take turns on night and weekend duty (Notfallbereitschaft), ordered by each district authority: about 220 pharmacies are on duty every night across Austria.",
+			"channels": {
+				"health1450": {
+					"label": "Health hotline 1450",
+					"detail": "Day and night, all over Austria: it tells you the nearest pharmacy on duty.",
+					"price": "Free: you pay only your phone provider’s rate"
+				},
+				"apothekensuche": {
+					"label": "Pharmacy search of the Austrian Chamber of Pharmacists"
+				},
+				"apoApp": {
+					"label": "ApoApp of the Austrian Chamber of Pharmacists",
+					"detail": "Shows which pharmacy is on night duty today (iOS and Android)."
+				}
+			}
+		},
+		"GB": {
+			"hubTitle": "On-duty pharmacies in the United Kingdom",
+			"system": "There is no national duty rota: each nation arranges evening, Sunday and bank holiday cover. In England and Scotland the NHS lists the pharmacies open on bank holidays by area; in Wales pharmacies usually take turns on Sundays, bank holidays and evenings, and in Northern Ireland, outside the cities and larger towns, on weekends and public holidays.",
+			"channels": {
+				"findPharmacy": {
+					"label": "NHS pharmacy search (Find a pharmacy)",
+					"detail": "Search by town, city or postcode in England."
+				},
+				"nhs111": {
+					"label": "NHS 111",
+					"detail": "Online, in the NHS App or by phone. It can tell you to see a pharmacist, and 111 online can send a request to a local pharmacy for an emergency supply of a regular medicine."
+				},
+				"healthBoard": {
+					"label": "Holiday pharmacy opening times from {name}"
+				},
+				"wales111": {
+					"label": "NHS 111 Wales: services near you",
+					"detail": "Includes a filter for out-of-hours services."
+				},
+				"nhs24": {
+					"label": "NHS 24",
+					"detail": "Pharmacists answer questions about medicines."
+				},
+				"nhsInform": {
+					"label": "NHS inform helpline"
+				},
+				"bsoRotas": {
+					"label": "Sunday and public holiday pharmacy rotas of the Business Services Organisation",
+					"detail": "By area."
+				}
+			},
+			"notes": {
+				"englandEmergencySupply": "Pharmacies can provide certain emergency medicines without a prescription; there may be a charge.",
+				"walesEmergencySupply": "Some pharmacies offer a free Emergency Medicines Supply outside GP hours. It is only available in genuine emergencies: phone ahead.",
+				"scotlandOutOfHours": "The GP Out of Hours service is by appointment through 111, and routine medications will not be issued.",
+				"niOutOfHours": "The GP out-of-hours service is not for repeat prescriptions."
+			},
+			"emergency": {
+				"eu112": "The pan-European equivalent of 999, usable in the UK",
+				"belfastNorthWest": "Belfast North and West",
+				"belfastSouthEast": "Belfast South and East",
+				"ardsNorthDown": "Ards and North Down",
+				"lisburnDownpatrick": "Lisburn and Downpatrick",
+				"dalriada": "Dalriada Urgent Care (Antrim, Ballymena, Coleraine, Larne, Newtownabbey and nearby)",
+				"southern": "Southern Trust area",
+				"western": "Western Urgent Care (Enniskillen, Omagh, Strabane, Derry/Londonderry, Limavady)"
+			}
+		},
+		"CZ": {
+			"hubTitle": "On-duty pharmacies in Czechia",
+			"system": "Since 1 January 2026 the health insurers organise the pharmacy emergency service, and each insurer publishes its own list of emergency pharmacies.",
+			"channels": {
+				"vzpList": {
+					"label": "Emergency pharmacies of the General Health Insurance Company (VZP)",
+					"detail": "By region. The list is meant for VZP policyholders; each health insurer publishes its own."
+				},
+				"insurersLists": {
+					"label": "The lists of all seven health insurers, from the {name}"
+				}
+			},
+			"notes": {
+				"minimumHours": "An emergency pharmacy must open at least 3 continuous hours between 17:00 and 23:00 on working days, and between 15:00 and 20:00 on Saturdays, Sundays and public holidays: it is not necessarily open all night."
+			},
+			"emergency": {
+				"czech112": "Answered by the Fire Rescue Service, which transfers medical calls to 155 with some delay; works without a SIM card, and its operators speak several languages"
+			}
+		},
+		"ES": {
+			"hubTitle": "On-duty pharmacies in Spain",
+			"system": "Pharmacies take turns on duty (guardias) under each autonomous community’s rules: the colleges of pharmacists publish the rotas, province by province.",
+			"channels": {
+				"cgcof": {
+					"label": "Duty pharmacies by province, General Council of Pharmacists",
+					"detail": "Links to each province’s rota."
+				},
+				"college": {
+					"label": "Duty pharmacies of the {name}"
+				},
+				"catsalut": {
+					"label": "Duty pharmacies in Catalonia, Catalan Health Service (CatSalut)"
+				},
+				"euskadi": {
+					"label": "Duty pharmacies in the Basque Country, Basque Government"
+				},
+				"cacof": {
+					"label": "Duty pharmacy searches of the Andalusian colleges of pharmacists"
+				},
+				"cofcam": {
+					"label": "Duty pharmacies in Castilla-La Mancha, council of the colleges of pharmacists"
+				},
+				"miSaludDigital": {
+					"label": "Mi Salud Digital app of Castilla-La Mancha"
+				}
+			}
+		},
+		"IT": {
+			"hubTitle": "On-duty pharmacies in Italy",
+			"system": "Pharmacies take turns on duty (turni) under each region’s law, set by the local health authority, the province or the town: there is no national rota, so the channels are local.",
+			"channels": {
+				"local": {
+					"label": "Pharmacies on duty, {name}"
+				},
+				"farmaciaAperta": {
+					"label": "Farmacia Aperta, app and website of Federfarma Lombardia",
+					"detail": "An open or on-duty pharmacy anywhere in Lombardy."
+				},
+				"atsBrescia": {
+					"label": "Freephone of ATS Brescia for the pharmacies on duty"
+				},
+				"apoFarmBz": {
+					"label": "ApoFarmBZ, free app of the pharmacists of South Tyrol"
+				}
+			}
+		},
+		"DE": {
+			"hubTitle": "On-duty pharmacies in Germany",
+			"system": "Pharmacies take turns on emergency duty (Notdienst) by area, set by each Land’s chamber of pharmacists: a pharmacy on duty serves day and night, usually for 24 hours.",
+			"channels": {
+				"mobile": {
+					"label": "Pharmacy finder by phone, from a mobile",
+					"detail": "Without an area code, from any mobile network.",
+					"price": "At most 69 cents a minute"
+				},
+				"landline": {
+					"label": "Pharmacy finder by phone, from a landline",
+					"price": "Free"
+				},
+				"sms": {
+					"label": "Pharmacy finder by text message",
+					"detail": "Send “apo” to this number.",
+					"price": "69 cents a text"
+				},
+				"aponet": {
+					"label": "Emergency duty search on aponet.de",
+					"detail": "From the official data of the Federal Chamber of Pharmacists."
+				},
+				"chamber": {
+					"label": "Emergency duty search of the {name}"
+				}
+			},
+			"notes": {
+				"fee": "A pharmacy on emergency duty may charge an extra fee of €2.50 (VAT included) from 20:00 to 06:00, on Sundays and public holidays, and on 24 December (on a weekday) until 06:00 and from 14:00."
+			}
+		},
+		"CH": {
+			"hubTitle": "On-duty pharmacies in Switzerland",
+			"system": "There is no national rota: each canton organises its emergency pharmacy service, mostly through its pharmacists’ association, by zones that take turns. Many pharmacies on duty open on call rather than all night; Geneva designates one pharmacy open day and night, and some cantons have no emergency pharmacy, or none at night.",
+			"channels": {
+				"association": {
+					"label": "Emergency pharmacy service of the {name}"
+				},
+				"aerztefon": {
+					"label": "AERZTEFON, the canton’s medical emergency line",
+					"detail": "Day and night, for the whole canton: it puts you through to the pharmacy services.",
+					"price": "Free"
+				},
+				"apoFon": {
+					"label": "ApoFon emergency pharmacy line",
+					"detail": "Puts you through to the emergency pharmacy.",
+					"price": "CHF 1.50 a minute"
+				},
+				"bernLine": {
+					"label": "Pharmacy emergency line (Apothekennotruf)",
+					"detail": "For the city of Bern and the surrounding communes.",
+					"price": "CHF 0.98 a minute"
+				},
+				"bielLine": {
+					"label": "Pharmacy line of the city of Biel/Bienne"
+				},
+				"zugLine": {
+					"label": "Pharmacy emergency service (Apotheken Notfalldienst)"
+				},
+				"fribourgLine": {
+					"label": "Duty pharmacy line of the Fribourg pharmacists",
+					"detail": "The canton is divided into six zones.",
+					"price": "Free"
+				},
+				"mnz": {
+					"label": "Medical emergency call centre (Medizinische Notrufzentrale)",
+					"detail": "The official 24-hour call centre of Basel-Stadt and Basel-Landschaft; it gives information on the emergency pharmacies of Basel-Landschaft."
+				},
+				"grLine": {
+					"label": "Information on the pharmacy on duty, from the Bündner Apothekerverband"
+				},
+				"aargauLine": {
+					"label": "Apotheken-Notfall line of the Aargau pharmacists",
+					"detail": "Day and night: it gives the regional pharmacy on duty now.",
+					"price": "Free"
+				},
+				"thurgauLine": {
+					"label": "Emergency pharmacy line, {name}",
+					"detail": "Sundays and public holidays, 8:00–18:00."
+				},
+				"valaisLine": {
+					"label": "Duty pharmacy line, {name}"
+				},
+				"centraleSante": {
+					"label": "Centrale santé",
+					"detail": "The health line of Vaud and Neuchâtel since 2 November 2026: outside opening hours it can always reach the pharmacy on duty.",
+					"price": "The service is free; your operator’s call charges may apply."
+				},
+				"districtLine": {
+					"label": "Duty pharmacy line, {name}"
+				},
+				"cantonPage": {
+					"label": "Emergency services: {name}"
+				},
+				"windowList": {
+					"label": "The list of local emergency pharmacies in every pharmacy’s window"
+				}
+			},
+			"notes": {
+				"emergencyItem": "When an official pharmacy on duty dispenses a prescription in an emergency outside regular opening hours, the national tariff adds an emergency service item (12 tax points); the time is noted on the prescription.",
+				"bernSurcharge": "In the city of Bern, an emergency surcharge of CHF 50 applies from 21:00 to 07:00; health insurance covers it for prescribed medicines it reimburses.",
+				"luzernNight": "At night, from 18:30, the pharmacists’ association refers to the medical emergency service or to the emergency practice of the Luzerner Kantonsspital.",
+				"schwyzNone": "There is no emergency pharmacy in the canton of Schwyz: the canton refers to those of Lucerne, Zug and Zürich.",
+				"onCall": "The pharmacies on duty open their doors on call.",
+				"nonUrgentFee": "Opening the pharmacy for a request that is not urgent costs CHF 50.",
+				"schaffhausenHours": "Since 1 June 2025 pharmacies cover Monday to Saturday 07:00–20:00 and Sundays and public holidays 08:00–18:00, by their own opening hours; outside those hours there is no emergency pharmacy, and the canton refers to the emergency practice and Spitäler Schaffhausen.",
+				"ticinoOnCall": "The pharmacy on duty is not open 24 hours a day: the pharmacist can be reached on the number of the Circolo.",
+				"neuchatelFee": "A flat contribution to costs is charged: bring your health insurance card.",
+				"geneveRota": "The pharmacies on the Pharma Genève rota are open 08:00–23:00 on their dates; pharma24, the canton’s pharmacy on duty, is open day and night."
+			},
+			"emergency": {
+				"perMinute323": "Doctor on duty, CHF 3.23 a minute",
+				"glarusNord": "Family doctors’ emergency service, Glarus Nord, 24 hours",
+				"glarus": "Family doctors’ emergency service, Glarus, 24 hours",
+				"glarusSued": "Family doctors’ emergency service, Glarus Süd, 24 hours",
+				"triage24h": "Emergency and triage line, 24 hours",
+				"stGallenCity": "Doctor on duty, city of St. Gallen, CHF 2.80 a minute",
+				"nonVital": "Urgent care that is not life-threatening, day and night"
+			},
+			"designated": {
+				"allDay": "Open every day, 24 hours a day"
+			}
+		},
+		"EE": {
+			"hubTitle": "On-duty pharmacies in Estonia",
+			"system": "There is no duty rota: pharmacies set their own opening hours. Where a county has a pharmacy open 24 hours, every pharmacy in that county displays its name and location.",
+			"channels": {
+				"countyNotice": {
+					"label": "The notice in every pharmacy",
+					"detail": "It names the county’s 24-hour pharmacy, where there is one."
+				}
+			},
+			"emergency": {
+				"familyDoctorLine": "Family doctor advice line: day and night in Estonian and Russian, in English daily 9:00–17:00; charged at your operator’s normal rate",
+				"familyDoctorLineAbroad": "Family doctor advice line, from abroad"
+			}
+		},
+		"PL": {
+			"hubTitle": "On-duty pharmacies in Poland",
+			"system": "Each county board sets the pharmacies’ hours and, where they leave nights or days off uncovered, designates pharmacies on duty by an annual resolution.",
+			"channels": {
+				"nfzLine": {
+					"label": "NFZ patient information line (Telefoniczna Informacja Pacjenta)",
+					"detail": "Day and night, every day: it tells you the pharmacy on duty, night and holiday care and the nearest emergency department. Consultants also speak English, Ukrainian and Russian.",
+					"price": "Free"
+				},
+				"nfzLineAbroad": {
+					"label": "NFZ patient information line, from abroad",
+					"price": "Charged at your operator’s rates"
+				},
+				"citySchedule": {
+					"label": "Schedule of pharmacy opening hours in {name}",
+					"detail": "Published by the city in its public information bulletin."
+				},
+				"krakow24h": {
+					"label": "24-hour pharmacies in Kraków, from the city"
+				}
+			},
+			"notes": {
+				"dutyHours": "By law, a night duty is only 2 consecutive hours between 19:00 and 23:00, and a duty on a day off 4 consecutive hours between 10:00 and 18:00; the county board may set longer hours.",
+				"nightCare": "Night and holiday care (nocna i świąteczna opieka zdrowotna) runs from 18:00 to 8:00 on weekdays and around the clock on public holidays, with no catchment restriction."
+			},
+			"emergency": {
+				"tpk": "First-contact teleconsultation platform: Monday to Friday 18:00–8:00, weekends and public holidays 8:00–8:00"
+			}
+		},
+		"NO": {
+			"hubTitle": "On-duty pharmacies in Norway",
+			"system": "There is no national duty rota: pharmacies set their own hours, and a pharmacy’s licence may require it to act as a duty pharmacy (vaktapotek). Every municipality has an out-of-hours medical service (legevakt) open day and night.",
+			"channels": {
+				"legevakt": {
+					"label": "Out-of-hours medical service (legevakt)",
+					"detail": "Puts you through to the local legevakt centre, day and night.",
+					"price": "Free"
+				}
+			},
+			"notes": {
+				"legevaktFee": "The legevakt charges a user fee (egenandel) unless you have an exemption card (frikort). Phone before you go."
+			}
+		},
+		"IE": {
+			"hubTitle": "On-duty pharmacies in Ireland",
+			"system": "No official page describes a rota of pharmacies on duty. Out of hours, urgent care runs through local GP out-of-hours services.",
+			"channels": {
+				"gpOutOfHours": {
+					"label": "Your GP’s phone number, out of hours",
+					"detail": "The recorded message gives the local GP out-of-hours service. You must book an appointment: there is no drop-in facility."
+				}
+			},
+			"notes": {
+				"gpOutOfHoursFees": "GP out-of-hours care is free with a medical card or a GP visit card; other patients are charged as private patients.",
+				"emergencySupply": "In an emergency, a pharmacist may supply certain prescription-only medicines without a prescription, under conditions: among them, the medicine was prescribed to you before, the supply is at most 5 days’ worth, and most controlled drugs are excluded."
+			}
+		},
+		"FI": {
+			"hubTitle": "On-duty pharmacies in Finland",
+			"system": "There is no duty rota and no pharmacy designated for duty: each pharmacy sets its opening hours and reports them to the municipality.",
+			"channels": {
+				"apteekkihaku": {
+					"label": "Pharmacy search of the Association of Finnish Pharmacies (Apteekkihaku)",
+					"detail": "Gives each pharmacy’s opening hours."
+				}
+			},
+			"notes": {
+				"alandNo116117": "116117 is not available in Åland: call the ÅHS health advice line."
+			},
+			"emergency": {
+				"paivystysapu": "Päivystysapu: advice on sudden health problems, free, day and night; check your own area’s instructions",
+				"ahsAdvice": "ÅHS health advice line (Sjukvårdsupplysning), daily 08:00–20:00"
+			}
+		},
+		"LT": {
+			"hubTitle": "On-duty pharmacies in Lithuania",
+			"system": "There is no rota and no pharmacy designated for duty: every pharmacy must display at its entrance the name, address and phone number of the nearest pharmacy open around the clock.",
+			"channels": {
+				"notice": {
+					"label": "Notice at the entrance of every pharmacy",
+					"detail": "It names the nearest pharmacy open around the clock, with its address and phone number."
+				}
+			},
+			"emergency": {
+				"fourServices": "One number for four services: police, emergency medical aid, fire and rescue, and the environment."
+			}
+		},
+		"SI": {
+			"hubTitle": "On-duty pharmacies in Slovenia",
+			"system": "There is no rota: twelve duty pharmacies, listed by the Chamber of Pharmacy and run by the public pharmacy institutions and one concessionaire, serve at night and at weekends, around the clock or at set duty hours.",
+			"channels": {
+				"lzs": {
+					"label": "List of duty pharmacies of the Chamber of Pharmacy of Slovenia",
+					"detail": "With a map of the country’s pharmacies."
+				},
+				"institution": {
+					"label": "Duty pharmacy page of {name}"
+				}
+			},
+			"notes": {
+				"ljubljanaUrgent": "Lekarna Ljubljana’s duty service is for urgent cases: it dispenses prescriptions issued the same day or marked urgent.",
+				"mariborSurcharge": "At Lekarna Tabor in Maribor, a duty-service surcharge is added to each item during duty hours; medicines, baby food, needles, syringes and condoms are exempt.",
+				"koperSurcharge": "At Lekarna Koper, a 24-hour-service surcharge is added to each item, except prescription and pharmacy-only medicines and dressings."
+			},
+			"designated": {
+				"ljubljana": "Duty service Monday to Saturday 20:00–07:00, around the clock on Sundays and public holidays",
+				"allDay": "Open around the clock every day",
+				"maribor": "Duty service at night 20:00–07:00, on Saturdays 13:00–20:00 and on Sundays 07:00–20:00",
+				"kranj": "Duty service Monday to Friday 19:30–07:00, on Saturdays 13:00–19:30 and on Sundays 07:00–19:30",
+				"koper": "Duty service Monday to Friday 19:00–07:30, on Saturdays 13:00–07:30 and on Sundays 12:00–08:00, with a break from 16:00 to 16:30"
+			}
+		},
+		"CY": {
+			"hubTitle": "On-duty pharmacies in Cyprus",
+			"system": "Pharmacies are on duty by rota, town by town and date by date: the Pharmacy Council publishes the list by notice in the Official Gazette, for the municipalities the order on pharmacy opening hours covers.",
+			"channels": {
+				"councilLists": {
+					"label": "Lists of duty pharmacies of the Pharmacy Council",
+					"detail": "Published by the Pharmaceutical Services of the Ministry of Health, one list per district: Nicosia, Limassol, Larnaca, Paphos and Famagusta."
+				},
+				"openData": {
+					"label": "Open dataset of duty pharmacies on data.gov.cy",
+					"detail": "One file per district, from the Pharmaceutical Services."
+				},
+				"windowNotice": {
+					"label": "Notice in every pharmacy’s window",
+					"detail": "At closing time, every pharmacy displays in a lit window the name, address and phone number of the duty pharmacies."
+				}
+			},
+			"notes": {
+				"winterHours": "From 1 October 2026 to 30 April 2027, the duty pharmacy is open 13:30–15:00 and 18:30–22:00 (Wednesdays and Saturdays 13:30–22:00), and 08:00–22:00 on Sundays and the listed holidays.",
+				"nightOnCall": "From 22:00 to 08:00, the duty pharmacist must be reachable by phone to fill any prescription judged urgent; the number is posted in a lit window before closing.",
+				"unavailableProduct": "If a prescribed product is unavailable at every duty pharmacy, it is marked “Μη διαθέσιμο φαρμακευτικό προϊόν” and any pharmacy may then open to fill it, except for controlled drugs."
+			},
+			"emergency": {
+				"ambulance": "For an ambulance: free, answered by the police."
+			}
+		},
+		"LV": {
+			"hubTitle": "On-duty pharmacies in Latvia",
+			"system": "There is no rota: working around the clock is a special condition of a pharmacy’s licence, recorded by the State Agency of Medicines. A municipality without a 24-hour pharmacy may ask the agency to hold a competition among its pharmacies.",
+			"channels": {
+				"zvaMap": {
+					"label": "Pharmacy map of the State Agency of Medicines",
+					"detail": "The filter “Diennakts aptieka 24h” shows the pharmacies licensed to work around the clock, marked with a red icon."
+				}
+			},
+			"notes": {
+				"nightWindow": "A pharmacy open around the clock must have a special window at its entrance for serving and taking payment at night."
+			},
+			"emergency": {
+				"noNetwork": "If life or health is in danger, call 113 or 112; use 112 when your operator has no network.",
+				"familyDoctors": "Family doctors’ advice line: weekdays 17:00–08:00, around the clock at weekends and on public holidays. It does not give the contact details or addresses of medical institutions."
+			},
+			"designated": {
+				"licensed24h": "Licensed to work around the clock"
+			}
+		},
+		"SE": {
+			"hubTitle": "On-duty pharmacies in Sweden",
+			"system": "There is no rota and no pharmacy designated for duty: each pharmacy’s owner decides where it opens and its hours, and no official service lists the pharmacies open at night.",
+			"channels": {
+				"healthAdvice": {
+					"label": "Healthcare advice by phone (1177)",
+					"detail": "Answers around the clock."
+				},
+				"hospitalReferral": {
+					"label": "Late-opening pharmacies listed by {name}",
+					"detail": "A Region Stockholm hospital’s referral, including a pharmacy open around the clock: not an official duty designation."
+				}
+			}
+		},
+		"MT": {
+			"hubTitle": "On-duty pharmacies in Malta",
+			"system": "The Medicines Authority issues a roster of the pharmacies open on Sundays, public holidays and Saturdays: Malta and Gozo are divided into numbered areas whose pharmacies take turns, and Saturday rosters are by locality.",
+			"channels": {
+				"roster": {
+					"label": "Pharmacy roster of the Medicines Authority",
+					"detail": "Sunday, public holiday and Saturday rosters to download."
+				},
+				"notice": {
+					"label": "The notice on every closed pharmacy",
+					"detail": "Visible from the street, it gives the name and address of the open pharmacies of the district."
+				}
+			},
+			"notes": {
+				"healthCentres": "The Mosta, Floriana and Paola health centres are open day and night; they are not pharmacies."
+			},
+			"emergency": {
+				"notSure": "If you are not sure whether it is an emergency",
+				"telemedicine": "Primary HealthCare telemedicine: a GP’s advice by phone, day and night; not an emergency service"
+			}
+		},
+		"HR": {
+			"hubTitle": "On-duty pharmacies in Croatia",
+			"system": "There is no national rota: each local pharmacy institution names its own duty or round-the-clock pharmacies, and a ministry rulebook sets pharmacies’ usual hours.",
+			"channels": {
+				"zagrebCity": {
+					"label": "Duty pharmacies of the City of Zagreb",
+					"detail": "Five Gradska ljekarna Zagreb pharmacies on night duty, 20:00–07:00."
+				},
+				"gljz": {
+					"label": "Duty pharmacies of Gradska ljekarna Zagreb",
+					"detail": "Day duty on Saturdays 15:00–20:00 and on Sundays and public holidays 07:00–20:00; night duty 20:00–07:00."
+				},
+				"split": {
+					"label": "Round-the-clock pharmacy of {name}",
+					"detail": "Ljekarna Lučac, Pupačićeva 4, open around the clock every day."
+				},
+				"zadar": {
+					"label": "Duty pharmacy of {name}",
+					"detail": "Ljekarna Jadran, Put Murvice 2, on duty around the clock."
+				}
+			}
+		},
+		"NL": {
+			"hubTitle": "On-duty pharmacies in the Netherlands",
+			"system": "Pharmacies do not take turns: outside opening hours, every pharmacy takes part in a regional 24-hour service, run by a duty pharmacy (dienstapotheek).",
+			"channels": {
+				"dienstapotheek": {
+					"label": "Duty pharmacy search on apotheek.nl (KNMP)",
+					"detail": "Lists the regional duty pharmacies with their phone numbers and opening hours."
+				}
+			},
+			"notes": {
+				"tariff": "A duty pharmacy charges a cost-price tariff higher than an ordinary pharmacy’s; medicines in the basic health insurance package are still reimbursed.",
+				"hours": "Opening hours differ between duty pharmacies: several close at 23:00, others are open all night.",
+				"huisartsenpost": "Outside GP hours, contact the out-of-hours GP service (huisartsenpost) before going to an emergency department, except in a life-threatening situation (112). Its number is regional: it is on your GP’s website or recorded phone message. The huisartsenpost does not count towards the deductible (eigen risico); the emergency department does."
+			}
+		},
+		"BE": {
+			"hubTitle": "On-duty pharmacies in Belgium",
+			"system": "Every pharmacy takes part in the duty rota, drawn up by local professional organisations: duty runs from 19:00 on weekdays, 13:00 on Saturdays and 09:00 on Sundays and public holidays, each until 09:00 the next day.",
+			"channels": {
+				"pharmacieBe": {
+					"label": "Duty pharmacy search on pharmacie.be / apotheek.be",
+					"detail": "Run by the independent pharmacists, around the clock."
+				},
+				"postedRota": {
+					"label": "Duty list posted at every pharmacy",
+					"detail": "Readable from outside."
+				},
+				"phone0903": {
+					"label": "Duty pharmacy phone line",
+					"detail": "Around the clock.",
+					"price": "€1.50 per minute"
+				},
+				"nightLine": {
+					"label": "Night line of the {name} area",
+					"detail": "To learn which pharmacy is on duty after 22:00."
+				}
+			},
+			"notes": {
+				"dutyHours": "Day duty runs from 09:00 to 22:00, night duty from 22:00 to 09:00.",
+				"hatch": "At night, many pharmacists serve through a special duty hatch.",
+				"callAfter22": "In some areas, after 22:00, you must call a number to learn which pharmacy is on duty.",
+				"surcharge": "With a prescription, the pharmacist may not charge you a duty surcharge. Without one, a surcharge may be charged during duty hours: set by the pharmacy, it must be reasonable and clearly displayed.",
+				"dutyFee": "For a prescription with at least one reimbursable medicine, the health insurance (INAMI-RIZIV), not the patient, pays the pharmacy a duty fee of €6.72 per visit."
+			},
+			"emergency": {
+				"doctorOnCall": "Doctor on call for non-urgent unplanned care, at the local rate: available in most of Belgium, not yet everywhere.",
+				"foreignSim": "The doctor-on-call line from a foreign SIM card."
+			}
+		},
+		"DK": {
+			"hubTitle": "On-duty pharmacies in Denmark",
+			"system": "The Danish Medicines Agency designates duty pharmacies (vagtapoteker) on the regions’ recommendation, each on a list of opening hours. Between midnight and 06:00, only Steno Apotek in Copenhagen is open.",
+			"channels": {
+				"agencyList": {
+					"label": "List of duty pharmacies of the Danish Medicines Agency",
+					"detail": "By region, in force since 1 January 2023."
+				},
+				"apoteket": {
+					"label": "Duty pharmacies on apoteket.dk (Association of Danish Pharmacies)",
+					"detail": "Its pharmacy finder shows opening hours and duty status."
+				},
+				"pharmacyAdvice": {
+					"label": "Pharmacy advice line",
+					"detail": "Around the clock, by phone or chat."
+				},
+				"notice": {
+					"label": "Notice at every pharmacy’s entrance",
+					"detail": "It says where the nearest duty pharmacy is."
+				},
+				"regionList": {
+					"label": "Duty pharmacies of {name}"
+				}
+			},
+			"notes": {
+				"night": "Between midnight and 06:00, every pharmacy but Steno Apotek is closed: the regions’ out-of-hours doctors and emergency departments then give out necessary medicine.",
+				"delivery": "A duty pharmacy must deliver medicine free of charge when a regional out-of-hours doctor orders delivery.",
+				"nightFee": "A duty fee (vagtgebyr) applies to prescriptions not issued the same day: on weekdays 20:00–08:30, on Saturdays 17:00–08:30, and on Sundays and public holidays."
+			},
+			"emergency": {
+				"nordjylland": "Out-of-hours doctor (lægevagt) of Region Nordjylland, 16:00–08:00.",
+				"midtjylland": "Out-of-hours doctor (lægevagt) of Region Midtjylland: weekdays 16:00–08:00, around the clock at weekends and on public holidays.",
+				"hovedstaden": "Emergency line (akuttelefon) of the Capital Region (Region Hovedstaden).",
+				"sjaelland": "Out-of-hours doctor (lægevagt) of Region Zealand (Region Sjælland): call before you go."
+			},
+			"designated": {
+				"national24h": "Open around the clock: the national 24-hour pharmacy",
+				"listA": "List A: 06:00–24:00 every day",
+				"listAX": "List AX: an exception to list A",
+				"listB": "List B: weekdays 08:00–21:00; Saturdays 08:00–09:00 and 18:00–21:00; Sundays and closing days 10:00–15:00",
+				"listC": "List C: weekdays 08:00–19:00; Saturdays 08:00–09:00 and 16:00–18:00; Sundays 10:00–13:00",
+				"listCX": "List CX: Sundays and public holidays 10:00–13:00"
+			}
+		},
+		"SK": {
+			"hubTitle": "On-duty pharmacies in Slovakia",
+			"system": "Pharmacies are on emergency duty by rota: each self-governing region organises it with the Slovak Chamber of Pharmacists and publishes the schedule at least a month ahead, with each date, hour and pharmacy.",
+			"channels": {
+				"eVuc": {
+					"label": "Pharmacy emergency duty schedules on e-VÚC",
+					"detail": "The regions’ shared portal: monthly schedules by district."
+				}
+			},
+			"notes": {
+				"hoursVary": "Duty hours differ by district and are stated in each schedule; many duties are in the evening only.",
+				"outpatientService": "For a sudden condition that does not threaten life, the outpatient emergency service (ambulantná pohotovostná služba) is open 16:00–22:00 on working days and 07:00–22:00 on days off; its schedules are also on e-VÚC.",
+				"fees": "The law’s list of patient fees includes €2 for a visit to the outpatient emergency service, and no fee for the pharmacy emergency service."
+			}
+		},
+		"IS": {
+			"hubTitle": "On-duty pharmacies in Iceland",
+			"system": "There is no rota and no pharmacy designated for duty: pharmacies usually open from 10:00 to 18:00 on weekdays, and an owner may keep longer hours.",
+			"channels": {
+				"line1700": {
+					"label": "Health line 1700",
+					"detail": "Nurse advice for urgent matters, around the clock, nationwide."
+				},
+				"heilsuveraChat": {
+					"label": "Heilsuvera web chat"
+				}
+			},
+			"notes": {
+				"doctorStock": "Where no pharmacy is open in the area, a pharmacy may keep medicines with a doctor, who dispenses them outside opening hours.",
+				"laeknavaktin": "In the capital area, Læknavaktin, the out-of-hours GP service, is open on weekdays 17:00–22:00 and at weekends and on public holidays 09:00–22:00; home visits are requested on 1700 and end before 23:30."
+			}
+		}
 	}
 }
