@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { Sql } from "@apercura/db";
 import { cacheLife, cacheTag } from "next/cache";
 import { CITY_IS_DEPARTMENT, isDepartmentCity, REGION_LISTING_MARKETS } from "~/lib/places";
 import { cacheTags } from "../cache-tags";
@@ -22,8 +23,8 @@ const PLACE_COLUMNS = `id, kind, code, name, slug, department_code AS "departmen
  * market expires (#275). Only misses carry it, so a market's import never expires every page
  * that resolves a place.
  */
-function notFound(country: string): PlaceResolution {
-	cacheTag(cacheTags.market(country), cacheTags.coarse.market);
+function notFound(country: string, tag: (...tags: string[]) => void): PlaceResolution {
+	tag(cacheTags.market(country), cacheTags.coarse.market);
 	return { kind: "not_found" };
 }
 
@@ -41,8 +42,21 @@ export async function resolvePlace(
 	"use cache";
 	cacheLife("weeks");
 	cacheTag(cacheTags.coarse.place);
-	const sql = getSql();
+	return lookupPlace(getSql(), country, departmentSlug, placeSlug, cacheTag);
+}
 
+/**
+ * `resolvePlace` without the cache, for the proxy, which decides the status of a page rendered
+ * for each request before it starts streaming (the pages of on-duty pharmacies). `tag` receives
+ * the cache tags of what was read.
+ */
+export async function lookupPlace(
+	sql: Sql,
+	country: string,
+	departmentSlug: string,
+	placeSlug: string | null,
+	tag: (...tags: string[]) => void = () => {},
+): Promise<PlaceResolution> {
 	// The UK lists by region too (England's regions and the other nations): a region's slug
 	// takes the department's slot, and has no commune below it (its places are authorities).
 	const kinds = REGION_LISTING_MARKETS.has(country) ? ["department", "region"] : ["department"];
@@ -59,10 +73,10 @@ export async function resolvePlace(
 			JOIN directory.places p ON p.id = a.place_id AND p.kind = ANY (${kinds}::text[])
 			WHERE a.country = ${country} AND a.department_code IS NULL AND a.slug = ${departmentSlug}
 		`;
-		if (!department) return notFound(country);
+		if (!department) return notFound(country, tag);
 		moved = true;
 	}
-	cacheTag(cacheTags.place(department.id));
+	tag(cacheTags.place(department.id));
 	if (department.kind === "region" && placeSlug !== null) return { kind: "not_found" };
 
 	if (placeSlug === null) {
@@ -89,10 +103,10 @@ export async function resolvePlace(
 			WHERE a.country = ${country} AND a.department_code = ${department.code}
 				AND a.slug = ${placeSlug}
 		`;
-		if (!place) return notFound(country);
+		if (!place) return notFound(country, tag);
 		moved = true;
 	}
-	cacheTag(cacheTags.place(place.id));
+	tag(cacheTags.place(place.id));
 	if (isDepartmentCity(country, place.code)) {
 		return { kind: "moved", departmentSlug: department.slug, placeSlug: null };
 	}

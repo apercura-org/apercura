@@ -28,6 +28,7 @@ import {
 } from "@apercura/core/taxonomy";
 import { Fact, FactList, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
+import { DutyLink } from "~/components/duty/duty-link";
 import { PlaceColumns, SpecialtyTiles } from "~/components/home-tiles";
 import { FIGURES_GRID } from "~/components/listing";
 import { TextLink } from "~/components/text-link";
@@ -124,6 +125,8 @@ export async function HomeDirectory({ locale }: { locale: Locale }) {
 						{tDirectory("title")}
 					</TextLink>
 				</p>
+				{/* A market with a pharmacy rota: who is on duty now (nothing elsewhere). */}
+				<DutyLink locale={locale} />
 			</div>
 		</section>
 	);

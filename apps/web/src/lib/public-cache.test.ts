@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+	DUTY_PAGE_CACHE_CONTROL,
 	PUBLIC_PAGE_CACHE_CONTROL,
 	privatePagePattern,
 	publicPageCacheControl,
@@ -37,6 +38,22 @@ describe("public page Cache-Control", () => {
 			expect(page(path), path).toBe(PUBLIC_PAGE_CACHE_CONTROL);
 		}
 		expect(page("/fr/annuaire", "HEAD")).toBe(PUBLIC_PAGE_CACHE_CONTROL);
+	});
+
+	it("keeps the pages of on-duty pharmacies a minute, never stale", () => {
+		expect(DUTY_PAGE_CACHE_CONTROL).toBe("public, max-age=0, s-maxage=60");
+		for (const path of [
+			"/cy/diimerevonta-farmakeia",
+			"/cy/diimerevonta-farmakeia/lefkosia",
+			"/cy/diimerevonta-farmakeia/lefkosia/strovolos",
+			"/fr/pharmacie-de-garde",
+			"/es/farmacias-de-guardia",
+		]) {
+			expect(page(path), path).toBe(DUTY_PAGE_CACHE_CONTROL);
+		}
+		// Cyprus's pharmacies' listing is a listing like any other.
+		expect(page("/cy/farmakeia")).toBe(PUBLIC_PAGE_CACHE_CONTROL);
+		expect(page("/fr/pharmacie-de-garde-test")).toBe(PUBLIC_PAGE_CACHE_CONTROL);
 	});
 
 	it("never applies to the practitioner space, appointments, search or the forms", () => {

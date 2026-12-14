@@ -1,4 +1,5 @@
 import { isHrDerivedScheme, practitionerRoute } from "@apercura/core";
+import { isDutyPharmacy } from "@apercura/core/duty";
 import {
 	cyKindSlugOf,
 	deKindSlugOf,
@@ -20,6 +21,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { PharmacyDuty } from "~/components/duty/pharmacy-duty";
 import { JsonLd } from "~/components/json-ld";
 import { LinkColumns } from "~/components/link-columns";
 import { FeesSection, PracticalSection, PresentationSection } from "~/components/owner-sections";
@@ -536,6 +538,16 @@ export default async function PractitionerPage({ params }: Props) {
 								</div>
 							) : null}
 						</section>
+						{/* A pharmacy on a rota: its duties over the coming week (Cyprus). */}
+						{isDutyPharmacy(payload.country, payload.professionCode) ? (
+							<PharmacyDuty
+								locale={locale}
+								country={payload.country}
+								practitionerId={page.practitionerId}
+								department={page.department}
+								commune={page.commune}
+							/>
+						) : null}
 						<ProfessionSection
 							page={page}
 							locale={locale}

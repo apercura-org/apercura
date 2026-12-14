@@ -1183,3 +1183,41 @@ describe("a search for a place of Belgium", () => {
 		);
 	});
 });
+
+describe("a search for a pharmacy on duty", () => {
+	it("goes to the pages of on-duty pharmacies in a market with a rota", async () => {
+		expect(await search("el-CY", { quoi: "διημερεύοντα φαρμακεία" })).toEqual({
+			href: "/pharmacie-de-garde",
+			locale: "el-CY",
+		});
+		expect(await search("el-CY", { quoi: "Εφημερεύον φαρμακείο", ou: "Στρόβολος" })).toEqual({
+			href: {
+				pathname: "/pharmacie-de-garde/[dept]/[commune]",
+				params: { dept: "eparchia-lefkosias", commune: "strovolos" },
+			},
+			locale: "el-CY",
+		});
+		// Chosen in the form from another market: Cyprus's page, in Greek.
+		expect(
+			await search("fr", { quoi: "pharmacie de garde", ou: "Λάρνακα" }, { chosen: "CY" }),
+		).toEqual({
+			href: {
+				pathname: "/pharmacie-de-garde/[dept]/[commune]",
+				params: { dept: "eparchia-larnakas", commune: "larnaka" },
+			},
+			locale: "el-CY",
+		});
+	});
+
+	it("reads the query as before where no page of on-duty pharmacies answers", async () => {
+		// A place Cyprus does not know: its search, as for any query.
+		const unknown = await search("el-CY", { quoi: "διημερεύοντα φαρμακεία", ou: "Κερύνεια" });
+		expect(JSON.stringify(unknown ?? null)).not.toContain("pharmacie-de-garde");
+		// A market without a rota: no page of on-duty pharmacies.
+		expect(await search("fr", { quoi: "pharmacie de garde" })).toBeNull();
+		// "Pharmacy" alone is the pharmacies' listing.
+		expect(await search("el-CY", { quoi: "φαρμακείο", ou: "Στρόβολος" })).toEqual(
+			listing("el-CY", "farmakeia", "eparchia-lefkosias", "strovolos"),
+		);
+	});
+});

@@ -412,6 +412,7 @@ export const RESERVED_SEGMENTS = [
 	"og",
 	"sitemaps",
 	"_ui",
+	"pharmacie-de-garde",
 ] as const;
 
 /** True when `segment` is reserved by the app and must never resolve to a listing. */

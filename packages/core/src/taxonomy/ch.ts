@@ -258,6 +258,9 @@ export const CH_RESERVED_SEGMENTS = [
 	"og",
 	"sitemaps",
 	"_ui",
+	"apotheken-notdienst",
+	"pharmacie-de-garde",
+	"farmacie-di-turno",
 ] as const;
 
 /** True when `slug` can be served as a Swiss listing page. */

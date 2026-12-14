@@ -34,6 +34,8 @@ const PSC = {
 	PSC_CLIENT_SECRET: "e2e-only-secret-not-used-anywhere-else",
 };
 const PROD_URL = `http://localhost:${PROD_PORT}`;
+/** The duty clock of the test server (e2e/duty.spec.ts): 18:00 in Nicosia, 14 December 2026. */
+const E2E_DUTY_NOW = "2026-12-14T16:00:00Z";
 const isCI = Boolean(process.env.CI);
 
 export default defineConfig({
@@ -92,6 +94,11 @@ export default defineConfig({
 				SMTP_ALLOW_INSECURE: "true",
 				// The administrators' alerts (claims, contact requests), read back from Mailpit.
 				ADMIN_NOTIFY_EMAIL: "admin-alerts@example.test",
+				// The synthetic rota of pharmacies on duty is December 2026's (`etl:duty --as-of
+				// 2026-12-14`): its clock is pinned at 18:00 in Nicosia on Monday 14 December, inside
+				// that day's duty, and a test moves it with the `x-apercura-duty-now` header
+				// (src/server/duty-clock.ts). Test servers only: production reads the real time.
+				DUTY_TEST_NOW: E2E_DUTY_NOW,
 				...PSC,
 				...E2E_BOOKING_ENV,
 			},

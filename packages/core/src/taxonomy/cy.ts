@@ -80,6 +80,7 @@ export const CY_RESERVED_SEGMENTS = [
 	"og",
 	"sitemaps",
 	"_ui",
+	"diimerevonta-farmakeia",
 ] as const;
 
 /** True when `slug` can be served as a Cypriot listing page. */

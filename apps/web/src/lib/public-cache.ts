@@ -17,6 +17,10 @@
  * The practitioners' presentation page (`/fr/pro`, `/fr-en/pro`…) is a public page like the
  * others: static, without a nonce, it gets the same header (Next.js would give it a year).
  *
+ * The pages of on-duty pharmacies (`/cy/diimerevonta-farmakeia…`) say who is on duty at the
+ * time of the request: a shared cache keeps them a minute, and never serves an older copy
+ * (`DUTY_PAGE_CACHE_CONTROL`), so "on duty now" is never more than a minute late.
+ *
  * Never on what is personal or per request: the practitioner space (everything below `/pro`)
  * and the appointment page (`/rdv`, both have a per-request nonce),
  * search results, the report and removal forms, API routes (outside the proxy's pages), and
@@ -33,6 +37,9 @@ import { routing } from "~/i18n/routing";
 
 export const PUBLIC_PAGE_CACHE_CONTROL =
 	"public, max-age=0, s-maxage=300, stale-while-revalidate=3600";
+
+/** The pages of on-duty pharmacies: a minute in a shared cache, no stale copy. */
+export const DUTY_PAGE_CACHE_CONTROL = "public, max-age=0, s-maxage=60";
 
 /**
  * A pattern matching the given page paths and everything below them. `[param]` segments
@@ -73,6 +80,15 @@ export const PRIVATE_PAGES = privatePagePattern(
 	),
 );
 
+/** The pages of on-duty pharmacies, in every locale, and everything below them. */
+export const DUTY_PAGES = privatePagePattern(
+	routing.locales.map((locale) => {
+		const localized = routing.pathnames["/pharmacie-de-garde"];
+		const path = typeof localized === "string" ? localized : localized[locale];
+		return `${LOCALE_PREFIXES[locale]}${path}`;
+	}),
+);
+
 /** The Cache-Control a page answer gets, or null to leave the one Next.js sets. */
 export function publicPageCacheControl(
 	request: { method: string; pathname: string },
@@ -80,5 +96,6 @@ export function publicPageCacheControl(
 ): string | null {
 	if (request.method !== "GET" && request.method !== "HEAD") return null;
 	if (privatePages.test(request.pathname)) return null;
+	if (DUTY_PAGES.test(request.pathname)) return DUTY_PAGE_CACHE_CONTROL;
 	return PUBLIC_PAGE_CACHE_CONTROL;
 }

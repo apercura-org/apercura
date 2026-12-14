@@ -244,6 +244,7 @@ export const DE_RESERVED_SEGMENTS = [
 	"og",
 	"sitemaps",
 	"_ui",
+	"apotheken-notdienst",
 ] as const;
 
 /** True when `slug` can be served as a German listing page. */

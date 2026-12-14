@@ -57,6 +57,7 @@ export const APP_SEGMENTS = [
 	"page",
 	"page-views",
 	"partager",
+	"pharmacie-de-garde",
 	"photo",
 	"photos",
 	"praticien",

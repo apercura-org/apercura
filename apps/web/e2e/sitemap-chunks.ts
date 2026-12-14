@@ -11,7 +11,7 @@ import type { APIRequestContext } from "@playwright/test";
 export async function sitemapOf(
 	request: APIRequestContext,
 	market: string,
-	kind: "praticiens" | "listes" | "lieux" | "etablissements",
+	kind: "praticiens" | "listes" | "lieux" | "etablissements" | "gardes",
 ): Promise<string> {
 	const index = await (await request.get("/sitemap.xml")).text();
 	const chunks = [
