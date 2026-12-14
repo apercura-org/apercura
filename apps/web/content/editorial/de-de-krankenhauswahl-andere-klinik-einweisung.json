@@ -1,0 +1,38 @@
+{
+  "locale": "de-DE",
+  "kind": "guide",
+  "slug": "krankenhauswahl-andere-klinik-einweisung",
+  "title": "Darf ich ein anderes Krankenhaus wählen als auf der Einweisung steht?",
+  "description": "Bei einer geplanten Aufnahme können Sie eine andere zugelassene Klinik wählen. Wann die Krankenkasse Ihnen Mehrkosten auferlegen kann.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "sources": [
+    {
+      "title": "Versorgung im Krankenhaus",
+      "publisher": "Bundesministerium für Gesundheit",
+      "url": "https://www.bundesgesundheitsministerium.de/themen/krankenversicherung/online-ratgeber-krankenversicherung/krankenversicherung/versorgung-im-krankenhaus",
+      "checkedAt": "2026-12-14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Welche Klinik kommt infrage?",
+      "paragraphs": [
+        "Für eine geplante stationäre Behandlung können Sie auch ein zugelassenes Krankenhaus wählen, das nicht auf Ihrer Einweisung steht. Die behandelnde Ärztin oder der behandelnde Arzt nennt dort die beiden nächstgelegenen geeigneten Krankenhäuser.",
+        "Zugelassen sind Universitätskliniken, Krankenhäuser im Krankenhausplan des Bundeslandes und Häuser mit einem Versorgungsvertrag mit den Krankenkassen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Wann lohnt sich eine Rückfrage bei der Krankenkasse?",
+      "paragraphs": [
+        "In der Regel müssen Sie die Krankenkasse vor der Aufnahme nicht kontaktieren. Wählen Sie ohne zwingenden Grund eine andere Klinik als auf der Einweisung, kann die Kasse jedoch verlangen, dass Sie die dadurch entstehenden Mehrkosten tragen. Fragen Sie in diesem Fall vorab nach möglichen Mehrkosten."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

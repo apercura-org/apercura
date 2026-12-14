@@ -1,0 +1,38 @@
+{
+  "locale": "nb-NO",
+  "kind": "guide",
+  "slug": "flytte-tilbake-tidligere-fastlege",
+  "title": "Kan jeg få tilbake fastlegen når jeg flytter hjem igjen?",
+  "description": "Sjekk hvilke frister som gjelder når du flytter tilbake til kommunen, og hva som gjelder for studenter hvis fastlegelisten er full.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "sources": [
+    {
+      "title": "Rett til fastlege",
+      "publisher": "Helfo – Helsenorge",
+      "url": "https://www.helsenorge.no/fastlegen/om/rett-til-fastlege",
+      "checkedAt": "2026-12-14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Hvilke to frister må jeg sjekke?",
+      "paragraphs": [
+        "Har du flyttet til en annen kommune i Norge og meldt flyttingen til Folkeregisteret, kan du få tilbake den tidligere fastlegen din hvis du flytter tilbake innen tre år.",
+        "Når du er tilbake, har du seks måneder på deg til å benytte muligheten. Fristen løper fra flyttingen tilbake ble registrert i Folkeregisteret."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Hva hvis jeg har studert og listen er full?",
+      "paragraphs": [
+        "Studenter som flytter tilbake til den tidligere bostedskommunen innen tre år, har rett til å få tilbake fastlegen selv om listen er full. Muligheten gjelder i seks måneder etter at de flyttet tilbake. Studenter som har meldt flytting til utlandet, har ikke denne retten."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

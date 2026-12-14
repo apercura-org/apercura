@@ -1,0 +1,38 @@
+{
+  "locale": "fr",
+  "kind": "guide",
+  "slug": "releves-remboursement-ameli-feuille-papier",
+  "title": "Où retrouver le relevé de remboursement d’une consultation ?",
+  "description": "Retrouvez vos relevés dans le compte ameli et vérifiez le délai de traitement si vous avez envoyé une feuille de soins papier.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "sources": [
+    {
+      "title": "Suivez vos délais de remboursement et consultez vos relevés sur votre compte ameli",
+      "publisher": "Assurance Maladie",
+      "url": "https://www.ameli.fr/assure/remboursements/suivre-remboursements/delai-remboursement",
+      "checkedAt": "2026-12-14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Le remboursement a déjà été versé",
+      "paragraphs": [
+        "Dès que l’Assurance Maladie a payé, vous pouvez consulter le remboursement dans votre compte ameli. Les relevés mensuels des 27 derniers mois y sont disponibles. Téléchargez le relevé du mois concerné pour le conserver plus longtemps.",
+        "Si vous avez un compte, vous ne recevez plus ces relevés par courrier. Sans compte, vous les recevez par la poste dans les quatre mois qui suivent le paiement par l’Assurance Maladie."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Vous attendez encore le traitement d’une feuille papier",
+      "paragraphs": [
+        "Dans « Mes démarches », ouvrez la rubrique consacrée aux délais de traitement de votre caisse primaire d’assurance maladie (CPAM). Indiquez la date à laquelle vous avez envoyé ou déposé la feuille de soins. Votre caisse vous donne alors une estimation du délai."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
