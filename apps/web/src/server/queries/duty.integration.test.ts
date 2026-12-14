@@ -1,7 +1,9 @@
 /**
  * The pharmacies on duty as the pages and the sitemaps read them, against a real, migrated
  * database of its own (DATABASE_URL_TEST): a slot carries its place, department and pharmacy's
- * page while that page is published, the window is read whole, and the sitemap lists the pages
+ * page while that page is published, the rota's address and number over the page's (a pharmacy
+ * that moved keeps its old address on a page built from an older register), the page's only for
+ * what the rota does not give, the window is read whole, and the sitemap lists the pages
  * of on-duty pharmacies with a duty ahead only, `lastmod` the rota's latest reading. Synthetic
  * rows only; skipped when the variable is unset.
  */
@@ -66,12 +68,16 @@ describe.skipIf(!url)("pharmacies on duty (database)", () => {
 		ends: string,
 		practitionerId: number | null = null,
 		fetchedAt = "2026-12-14T15:00:00Z",
+		rota: { address: string | null; phone: string | null } = {
+			address: `Οδός Παραδείγματος ${key}, Λευκωσία`,
+			phone: "+35722000101",
+		},
 	) => {
 		await sql`
 			INSERT INTO directory.pharmacy_duty (country, source, source_key, practitioner_id, place_id,
 				name, address, phone_public, starts_at, ends_at, kind, fetched_at, run_id)
 			VALUES ('CY', 'cy-diimereyonta', ${key}, ${practitionerId}, ${placeId},
-				${`Φαρμακείο, Οδός Παραδείγματος ${key}`}, ${`Οδός Παραδείγματος ${key}`}, '+35722000101',
+				${`Φαρμακείο, Οδός Παραδείγματος ${key}`}, ${rota.address}, ${rota.phone},
 				${starts}, ${ends}, 'night', ${fetchedAt}, ${runId})
 		`;
 	};
@@ -91,6 +97,7 @@ describe.skipIf(!url)("pharmacies on duty (database)", () => {
 		larnaka = await place("commune", "4000", "Λάρνακα", "larnaka", "4");
 		const published = await pharmacy("101", "farmakeio-101");
 		const withheld = await pharmacy("102", "farmakeio-102", true);
+		const silent = await pharmacy("103", "farmakeio-103");
 		// Today in Strovolos, linked to its page; tomorrow in Lefkosia, its page withheld.
 		await duty("101", strovolos, "2026-12-14T11:30:00Z", "2026-12-14T20:00:00Z", published);
 		await duty(
@@ -100,6 +107,16 @@ describe.skipIf(!url)("pharmacies on duty (database)", () => {
 			"2026-12-15T20:00:00Z",
 			withheld,
 			"2026-12-14T15:30:00Z",
+		);
+		// Wednesday in Strovolos, the rota giving neither address nor number: its page's.
+		await duty(
+			"103",
+			strovolos,
+			"2026-12-16T11:30:00Z",
+			"2026-12-16T20:00:00Z",
+			silent,
+			"2026-12-14T15:00:00Z",
+			{ address: null, phone: null },
 		);
 		// Larnaca's only duty is over, and a later one is past the days a page shows.
 		await duty("401", larnaka, "2026-12-10T11:30:00Z", "2026-12-10T20:00:00Z");
@@ -121,20 +138,31 @@ describe.skipIf(!url)("pharmacies on duty (database)", () => {
 		expect(entries.map((entry) => [entry.sourceKey, entry.place.slug])).toEqual([
 			["101", "strovolos"],
 			["102", "lefkosia"],
+			["103", "strovolos"],
 		]);
-		const [linked, unlinked] = entries;
-		// The page's own address and phone, its slug for the link.
+		const [linked, unlinked, silent] = entries;
+		// The page and the rota disagree (the pharmacy moved): the rota's address and number, the
+		// page's slug for the link.
 		expect(linked).toMatchObject({
 			page: { slug: "farmakeio-101" },
-			address: "Οδός Σελίδας 1",
-			phone: "+35722000901",
+			address: "Οδός Παραδείγματος 101, Λευκωσία",
+			addressFromRota: true,
+			phone: "+35722000101",
 			department: { slug: "eparchia-lefkosias" },
 		});
 		// A withheld page is never linked: the rota's own address and number.
 		expect(unlinked).toMatchObject({
 			page: null,
-			address: "Οδός Παραδείγματος 102",
+			address: "Οδός Παραδείγματος 102, Λευκωσία",
+			addressFromRota: true,
 			phone: "+35722000101",
+		});
+		// The rota gives neither: the page's address and number.
+		expect(silent).toMatchObject({
+			page: { slug: "farmakeio-103" },
+			address: "Οδός Σελίδας 1",
+			addressFromRota: false,
+			phone: "+35722000901",
 		});
 		expect(fetchedAt).toBe("2026-12-14T15:30:00.000Z");
 	});

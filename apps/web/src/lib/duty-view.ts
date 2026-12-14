@@ -37,6 +37,41 @@ export function localClock(ms: number, timeZone: string): string {
 	return clock.format(ms);
 }
 
+/** An address and a phone, either of which a rota or a page may not give. */
+type Contact = { address: string | null; phone: string | null };
+
+/**
+ * Where and how to reach a pharmacy on duty: the rota's address and number, the freshest (the
+ * pharmacy's page may come from an older edition of a register and still hold the address it
+ * moved from), each else the page's when the rota gives none (Florence's rota has no number).
+ * `page` is null when the slot has no published page.
+ */
+export function dutyContact(
+	rota: Contact,
+	page: Contact | null,
+): Pick<DutyEntry, "address" | "addressFromRota" | "phone"> {
+	return {
+		address: rota.address || page?.address || null,
+		addressFromRota: Boolean(rota.address),
+		phone: rota.phone || page?.phone || null,
+	};
+}
+
+/**
+ * The address line of a duty: the rota's as it writes it, which ends with its own town (the name
+ * of the place it is in may differ: `Castellón` in Castelló de la Plana, `Mutilva` in Aranguren);
+ * else the page's street, then the place's name `town`; else that name alone.
+ */
+export function dutyAddressLine(
+	entry: Pick<DutyEntry, "address" | "addressFromRota">,
+	town: string,
+): string {
+	if (entry.address && (entry.addressFromRota || entry.address.endsWith(town))) {
+		return entry.address;
+	}
+	return [entry.address, town].filter(Boolean).join(", ");
+}
+
 /** A duty's local hours: the day it starts on, its opening and closing time. */
 export type DutyHours = {
 	/** The local day the duty starts on (`YYYY-MM-DD`). */

@@ -2,7 +2,14 @@ import { CY_DUTY_TIME_ZONE } from "@apercura/core/duty";
 import { describe, expect, it } from "vitest";
 import type { DutyEntry } from "~/server/queries/duty";
 import type { PlaceRef } from "~/server/queries/types";
-import { dutyAreas, dutyHours, dutyOpeningHours, dutyPharmacies } from "./duty-view";
+import {
+	dutyAddressLine,
+	dutyAreas,
+	dutyContact,
+	dutyHours,
+	dutyOpeningHours,
+	dutyPharmacies,
+} from "./duty-view";
 import { dutyListNode, ids } from "./structured-data";
 
 /*
@@ -54,12 +61,84 @@ const entry = (
 	source: "cy-diimereyonta",
 	sourceKey: String(100 + nextId),
 	name: `Φαρμακείο, Οδός Παραδείγματος ${nextId}, ${place.name}`,
-	address: `Οδός Παραδείγματος ${nextId}`,
+	address: `Οδός Παραδείγματος ${nextId}, ${place.name}`,
+	addressFromRota: true,
 	phone: "+35722000101",
 	place,
 	department: departmentOf(place),
 	page: null,
 	...overrides,
+});
+
+describe("dutyContact", () => {
+	// A pharmacy that moved: the rota has its new address, its page the one it left.
+	const rota = { address: "Οδός Νέα 11, Λάρνακα", phone: "+35724000111" };
+	const page = { address: "Οδός Παλαιά 24", phone: "+35724000999" };
+
+	it("gives the rota's address and number over the page's when they disagree", () => {
+		expect(dutyContact(rota, page)).toEqual({
+			address: "Οδός Νέα 11, Λάρνακα",
+			addressFromRota: true,
+			phone: "+35724000111",
+		});
+	});
+
+	it("falls back to the page's for what the rota does not give", () => {
+		// Florence's rota has no number: the page's.
+		expect(dutyContact({ address: "Via della Prova 17R, Firenze", phone: null }, page)).toEqual({
+			address: "Via della Prova 17R, Firenze",
+			addressFromRota: true,
+			phone: "+35724000999",
+		});
+		expect(dutyContact({ address: null, phone: "" }, page)).toEqual({
+			address: "Οδός Παλαιά 24",
+			addressFromRota: false,
+			phone: "+35724000999",
+		});
+	});
+
+	it("gives the rota's alone without a page, and nothing it lacks", () => {
+		expect(dutyContact(rota, null)).toEqual({ ...rota, addressFromRota: true });
+		expect(dutyContact({ address: null, phone: null }, null)).toEqual({
+			address: null,
+			addressFromRota: false,
+			phone: null,
+		});
+	});
+});
+
+describe("dutyAddressLine", () => {
+	it("prints the rota's address as it writes it: it ends with its own town", () => {
+		expect(
+			dutyAddressLine({ address: "Οδός Νέα 11, Λάρνακα", addressFromRota: true }, "Λάρνακα"),
+		).toBe("Οδός Νέα 11, Λάρνακα");
+		expect(
+			dutyAddressLine(
+				{ address: "Paseo Prueba Supuesto 4, Madrid", addressFromRota: true },
+				"Madrid",
+			),
+		).toBe("Paseo Prueba Supuesto 4, Madrid");
+		expect(
+			dutyAddressLine({ address: "Via Inventata 99R, Firenze", addressFromRota: true }, "Firenze"),
+		).toBe("Via Inventata 99R, Firenze");
+		// The rota's town under a name other than the place's: never both.
+		expect(
+			dutyAddressLine(
+				{ address: "Calle Ejemplo, Nº 7, 12001 Castellón", addressFromRota: true },
+				"Castelló de la Plana",
+			),
+		).toBe("Calle Ejemplo, Nº 7, 12001 Castellón");
+		expect(
+			dutyAddressLine({ address: "Calle Prueba 3, Mutilva", addressFromRota: true }, "Aranguren"),
+		).toBe("Calle Prueba 3, Mutilva");
+	});
+
+	it("prints a page's street with the place's name, or that name alone", () => {
+		expect(dutyAddressLine({ address: "Οδός Παλαιά 24", addressFromRota: false }, "Λάρνακα")).toBe(
+			"Οδός Παλαιά 24, Λάρνακα",
+		);
+		expect(dutyAddressLine({ address: null, addressFromRota: false }, "Λάρνακα")).toBe("Λάρνακα");
+	});
 });
 
 describe("dutyHours", () => {
