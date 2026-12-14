@@ -1,5 +1,6 @@
 import "server-only";
 import { deOsmObject } from "@apercura/core/country";
+import { OWNER_SHOWS_PHONE } from "~/lib/owner-phone";
 import { getSql } from "~/server/db";
 
 /** The export's columns, in order (`/exports/de-openstreetmap.csv`, #376). */
@@ -68,7 +69,8 @@ export function deOsmExportLine(row: DeOsmExportRow): string {
 /**
  * The export as a stream: its header, then each practice OpenStreetMap gave the German directory
  * that is listed today (active, not withheld), with what the import read from its object, never
- * what an owner added to the page. Read with a cursor, so the whole table never sits in memory.
+ * what an owner added to the page, and its phone only where the page's owner shows it
+ * (`OWNER_SHOWS_PHONE`). Read with a cursor, so the whole table never sits in memory.
  */
 export function streamDeOsmExport(): ReadableStream<Uint8Array> {
 	const encoder = new TextEncoder();
@@ -76,7 +78,8 @@ export function streamDeOsmExport(): ReadableStream<Uint8Array> {
 		async start(controller) {
 			try {
 				controller.enqueue(encoder.encode(`${DE_OSM_EXPORT_COLUMNS.join(",")}\r\n`));
-				const cursor = getSql()<DeOsmExportRow[]>`
+				const sql = getSql();
+				const cursor = sql<DeOsmExportRow[]>`
 					SELECT p.national_id AS "nationalId", p.last_name AS name, p.listing_slug AS kind,
 						(SELECT string_agg(q.label, '; ' ORDER BY q.id)
 							FROM directory.practitioner_qualifications q
@@ -85,7 +88,8 @@ export function streamDeOsmExport(): ReadableStream<Uint8Array> {
 						pl.code AS "municipalityCode",
 						round(ST_Y(s.location::geometry)::numeric, 7)::float8 AS latitude,
 						round(ST_X(s.location::geometry)::numeric, 7)::float8 AS longitude,
-						s.phone,
+						-- The phone only where the page's owner shows it, as the page does.
+						CASE WHEN ${sql.unsafe(OWNER_SHOWS_PHONE("p.id"))} THEN s.phone END AS phone,
 						(SELECT q.label FROM directory.practitioner_qualifications q
 							WHERE q.practitioner_id = p.id AND q.source = 'website' LIMIT 1) AS website
 					FROM directory.practitioners p

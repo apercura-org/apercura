@@ -2,6 +2,7 @@ import "server-only";
 
 import { PUBLIC_PRACTICE_KINDS } from "@apercura/core";
 import { cacheLife, cacheTag } from "next/cache";
+import { PROFILE_SHOWS_PHONE } from "~/lib/owner-phone";
 import type { PhoneCount } from "~/lib/phone-reach";
 import { NOT_DEPARTMENT_CITY, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
@@ -310,7 +311,8 @@ export async function getPhoneCoverage(country: string): Promise<PhoneCoverage> 
 		return { pages: 0, withPhone: 0, listings: {} };
 	}
 	cacheLife("days");
-	const rows = await getSql()<{ listingSlug: string | null; pages: number; withPhone: number }[]>`
+	const sql = getSql();
+	const rows = await sql<{ listingSlug: string | null; pages: number; withPhone: number }[]>`
 		WITH phoned AS (
 			SELECT DISTINCT a.practitioner_id
 			FROM directory.activities a
@@ -323,7 +325,7 @@ export async function getPhoneCoverage(country: string): Promise<PhoneCoverage> 
 		)
 		SELECT p.listing_slug AS "listingSlug", count(*)::integer AS pages,
 			count(*) FILTER (
-				WHERE (pr.published_at IS NULL OR pr.show_phone) AND ph.practitioner_id IS NOT NULL
+				WHERE ${sql.unsafe(PROFILE_SHOWS_PHONE("pr"))} AND ph.practitioner_id IS NOT NULL
 			)::integer AS "withPhone"
 		FROM directory.practitioners p
 		LEFT JOIN directory.practitioner_profiles pr ON pr.practitioner_id = p.id

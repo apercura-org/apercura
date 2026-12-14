@@ -172,7 +172,11 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 					addressLine: place.addressLine,
 					postcode: place.postcode,
 					communeLabel: place.communeLabel,
-					/** E.164 number of the place: past the cutoff, the patient calls. */
+					/**
+					 * E.164 number of the place: past the cutoff, the patient calls. Shown even where the
+					 * page's owner hid its phone on public pages (`ownerShowsPhone`): that choice is about
+					 * the public, not a patient the practice has booked.
+					 */
 					phone: place.phone,
 				}
 			: null,

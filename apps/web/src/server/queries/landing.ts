@@ -4,6 +4,7 @@ import { LISTING_PAGE_SIZE } from "@apercura/core";
 import { isFrEstablishmentListingSlug } from "@apercura/core/taxonomy";
 import type { Sql } from "@apercura/db";
 import { cacheLife, cacheTag } from "next/cache";
+import { OWNER_SHOWS_PHONE } from "~/lib/owner-phone";
 import { NOT_DEPARTMENT_CITY, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
 import { cacheTags } from "../cache-tags";
@@ -30,7 +31,10 @@ export type ListedPractitioner = PractitionerLink & {
 	addressLine: string | null;
 	postcode: string | null;
 	placeName: string | null;
-	/** E.164 phone of the place listed, when the registry publishes one: the row's next step. */
+	/**
+	 * E.164 phone of the place listed, when the registry publishes one and the page's owner has not
+	 * hidden it: the row's next step.
+	 */
 	phone: string | null;
 	/** Establishment page of the place listed (FINESS establishments only). */
 	establishmentSlug: string | null;
@@ -143,7 +147,9 @@ export async function getLandingPage(scope: LandingScope): Promise<LandingPage |
 					first_name AS "firstName", last_name AS "lastName", listing_slug AS "listingSlug",
 					billing_sector AS "billingSector", optam, carte_vitale AS "carteVitale",
 					practice_kind AS "practiceKind", site_name AS "siteName", address_line AS "addressLine",
-					postcode, place_name AS "placeName", phone,
+					postcode, place_name AS "placeName",
+					-- Unless the page's owner hid it (OWNER_SHOWS_PHONE), read for the rows listed only.
+					CASE WHEN ${sql.unsafe(OWNER_SHOWS_PHONE("members.id"))} THEN phone END AS phone,
 					establishment_slug AS "establishmentSlug",
 					CASE WHEN ${country} = 'SI' THEN (
 						SELECT bool_or(x.mode_code = 'accepting') FROM directory.activities x

@@ -2,6 +2,7 @@ import "server-only";
 
 import { FR_FINESS_SCHEME } from "@apercura/core/taxonomy";
 import { cacheLife, cacheTag } from "next/cache";
+import { OWNER_SHOWS_PHONE } from "~/lib/owner-phone";
 import { label } from "~/lib/practitioner-view";
 import { cacheTags } from "../cache-tags";
 import { getSql } from "../db";
@@ -40,6 +41,10 @@ export type EstablishmentPage = {
 	latitude: number | null;
 	longitude: number | null;
 	geoPrecision: string | null;
+	/**
+	 * Its number; its own page's (FINESS+, Ameli's) only while that page's owner shows its phone
+	 * (`OWNER_SHOWS_PHONE`).
+	 */
 	phone: string | null;
 	/** Where the phone comes from: the registry's site or FINESS+ (`registry`), or Ameli's list. */
 	phoneSource: "registry" | "ameli" | null;
@@ -109,11 +114,14 @@ export async function getEstablishment(slug: string, finess: string): Promise<Es
 	type OwnRow = EstablishmentOwn & {
 		slug: string;
 		ameliPhone: string | null;
+		/** Its owner has not hidden its phone (`OWNER_SHOWS_PHONE`). */
+		showsPhone: boolean;
 		status: string;
 	};
 	const [own] = await sql<OwnRow[]>`
 		SELECT p.id, p.slug, p.listing_slug AS "listingSlug", p.profession_code AS "professionCode",
 			p.indexable, p.status, s.id AS "siteId", a.ameli_phone AS "ameliPhone",
+			${sql.unsafe(OWNER_SHOWS_PHONE("p.id"))} AS "showsPhone",
 			coalesce(s.ameli_specialties, '{}') AS specialties
 		FROM directory.practitioners p
 		JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
@@ -187,15 +195,19 @@ export async function getEstablishment(slug: string, finess: string): Promise<Es
 				WHERE c.id = ${site.placeId}
 			`
 		: [];
-	// The establishment's own number, else the registry site's, else Ameli's (#290, #323).
+	// The establishment's own number, else the registry site's, else Ameli's (#290, #323). The
+	// numbers of its own page (its place's, Ameli's) only while that page's owner shows its phone,
+	// as the page itself would; a registry site's of the number is the establishment's own.
+	const ownPhones = own?.showsPhone ?? false;
 	const [ownSite] =
-		own && own.siteId !== site.siteId
+		own && ownPhones && own.siteId !== site.siteId
 			? await sql<{ phone: string | null }[]>`
 					SELECT phone FROM directory.sites WHERE id = ${own.siteId}
 				`
 			: [];
-	const registryPhone = site.phone ?? ownSite?.phone ?? null;
-	const phone = registryPhone ?? own?.ameliPhone ?? null;
+	const sitePhone = own && !ownPhones && own.siteId === site.siteId ? null : site.phone;
+	const registryPhone = sitePhone ?? ownSite?.phone ?? null;
+	const phone = registryPhone ?? (ownPhones ? own?.ameliPhone : null) ?? null;
 	const { placeId: _placeId, slug: _slug, ...rest } = site;
 	return {
 		kind: "found",
