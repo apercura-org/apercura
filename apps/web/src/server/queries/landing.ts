@@ -7,7 +7,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { NOT_DEPARTMENT_CITY, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
 import { cacheTags } from "../cache-tags";
-import { getSql } from "../db";
+import { getSql, hasDatabaseUrl } from "../db";
 import { type PlaceAreaScope, placeArea } from "./place-area";
 import type { LandingPayload, PlaceRef, PractitionerLink } from "./types";
 
@@ -88,14 +88,21 @@ function listedUnder(sql: Sql, country: string, listingSlug: string) {
  * One page of a listing (`listing slug x place`): the read-model row from
  * `landing_pages` (null when the listing has no practitioner there), its
  * practitioners in alphabetical order, nearby places and establishments.
+ * Without a database (a build without one: CI's, the Docker image's), null with a short cache
+ * life, as the hubs' queries (`hasDatabaseUrl`): the duty hubs of every market, which have no
+ * URL param to keep out of the build, read it when they are prerendered.
  */
 export async function getLandingPage(scope: LandingScope): Promise<LandingPage | null> {
 	"use cache";
+	const { country, listingSlug, place, isCity, page } = scope;
+	cacheTag(cacheTags.coarse.listing, cacheTags.listing(listingSlug, place?.id ?? null, country));
+	if (!hasDatabaseUrl()) {
+		cacheLife("minutes");
+		return null;
+	}
 	// Lists and counts of neighbours change with other pages: refreshed weekly at
 	// most, and at once when this listing's members change (its tag).
 	cacheLife("weeks");
-	const { country, listingSlug, place, isCity, page } = scope;
-	cacheTag(cacheTags.coarse.listing, cacheTags.listing(listingSlug, place?.id ?? null, country));
 	const sql = getSql();
 
 	const key = `${listingSlug}:${place?.id ?? country.toLowerCase()}`;
