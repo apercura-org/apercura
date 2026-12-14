@@ -89,9 +89,9 @@
 	},
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
-		"metaTitlePlace": "{name}, {occupation} a {place} · Apercura",
+		"metaTitlePlace": "{name}, {occupation} {placeAt} · Apercura",
 		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {indirizzo, telefono e tariffe} other {indirizzo e tariffe}}} other {{phone, select, yes {indirizzo, telefono e tipo di struttura} other {indirizzo e tipo di struttura}}}}, secondo i dati aperti pubblici.",
-		"metaDescriptionPlace": "{name}, {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzo, telefono e tariffe} other {indirizzo e tariffe}}} other {{phone, select, yes {indirizzo, telefono e tipo di struttura} other {indirizzo e tipo di struttura}}}}, secondo i dati aperti pubblici.",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {indirizzo, telefono e tariffe} other {indirizzo e tariffe}}} other {{phone, select, yes {indirizzo, telefono e tipo di struttura} other {indirizzo e tipo di struttura}}}}, secondo i dati aperti pubblici.",
 		"unknownProfession": "Struttura sanitaria",
 		"professionHeading": "Struttura",
 		"fieldsOfCare": "Aree di ricovero",
@@ -107,14 +107,14 @@
 			"contactLink": "Non ha un documento a portata di mano? Ci contatti"
 		},
 		"ring": {
-			"heading": "Altre strutture: {occupation} a {place}"
+			"heading": "Altre strutture: {occupation} {placeAt}"
 		}
 	},
 	"Listing": {
 		"count": "{count, plural, one {# struttura} many {# di strutture} other {# strutture}}",
-		"metaTitle": "{count, plural, one {{listing} a {place}: # struttura · Apercura} many {{listing} a {place}: # di strutture · Apercura} other {{listing} a {place}: # strutture · Apercura}}",
-		"metaDescription": "{count, plural, one {# struttura registrata come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.} many {# di strutture registrate come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.} other {# strutture registrate come {occupation} a {place}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.}}",
-		"lead": "{count, plural, one {I dati aperti pubblici contano # struttura di questo tipo a {place}.} many {I dati aperti pubblici contano # di strutture di questo tipo a {place}.} other {I dati aperti pubblici contano # strutture di questo tipo a {place}.}}",
+		"metaTitle": "{count, plural, one {{listing} {placeAt}: # struttura · Apercura} many {{listing} {placeAt}: # di strutture · Apercura} other {{listing} {placeAt}: # strutture · Apercura}}",
+		"metaDescription": "{count, plural, one {# struttura registrata come {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.} many {# di strutture registrate come {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.} other {# strutture registrate come {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.}}",
+		"lead": "{count, plural, one {I dati aperti pubblici contano # struttura di questo tipo {placeAt}.} many {I dati aperti pubblici contano # di strutture di questo tipo {placeAt}.} other {I dati aperti pubblici contano # strutture di questo tipo {placeAt}.}}",
 		"practitionersHeading": "{count, plural, one {La struttura} many {Le # di strutture} other {Le # strutture}}",
 		"columns": {
 			"practitioner": "Struttura"
@@ -122,19 +122,19 @@
 		"facts": {
 			"sources": "Ministero della Salute, regioni e Istat"
 		},
-		"communesHeading": "{listing}: comuni di {place}",
+		"communesHeading": "{listing}: comuni {placeOf}",
 		"nearbyHeading": "{listing}: comuni vicini",
-		"authoritiesHeading": "{listing}: province di {place}",
+		"authoritiesHeading": "{listing}: province {placeOf}",
 		"hubMetaTitle": "{count, plural, one {{listing} in Italia: # struttura · Apercura} many {{listing} in Italia: # di strutture · Apercura} other {{listing} in Italia: # strutture · Apercura}}",
 		"hubMetaDescription": "{count, plural, one {# struttura registrata come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.} many {# di strutture registrate come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.} other {# strutture registrate come {occupation} in Italia, per regione: {fees, select, sector {{phone, select, yes {indirizzi, telefoni e tariffe} other {indirizzi e tariffe}}} other {{phone, select, yes {indirizzi, telefoni e tipi di struttura} other {indirizzi e tipi di struttura}}}}, secondo i dati aperti pubblici.}}",
 		"hubTitle": "{listing} in Italia",
 		"hubLead": "{count, plural, one {I dati aperti pubblici contano # struttura di questo tipo in Italia.} many {I dati aperti pubblici contano # di strutture di questo tipo in Italia.} other {I dati aperti pubblici contano # strutture di questo tipo in Italia.}}",
 		"departmentsHeading": "{listing} per regione",
 		"departmentsIntro": "Scelga una regione o una provincia per vederne i comuni e le strutture.",
-		"metaDescriptionPage": "{count, plural, one {Pagina {page} di {pages}: # struttura registrata come {occupation} a {place}.} many {Pagina {page} di {pages}: # di strutture registrate come {occupation} a {place}.} other {Pagina {page} di {pages}: # strutture registrate come {occupation} a {place}.}}",
-		"metaDescriptionPageRange": "{count, plural, one {Pagina {page} di {pages}, da {first} a {last}: # struttura registrata come {occupation} a {place}.} many {Pagina {page} di {pages}, da {first} a {last}: # di strutture registrate come {occupation} a {place}.} other {Pagina {page} di {pages}, da {first} a {last}: # strutture registrate come {occupation} a {place}.}}",
+		"metaDescriptionPage": "{count, plural, one {Pagina {page} di {pages}: # struttura registrata come {occupation} {placeAt}.} many {Pagina {page} di {pages}: # di strutture registrate come {occupation} {placeAt}.} other {Pagina {page} di {pages}: # strutture registrate come {occupation} {placeAt}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Pagina {page} di {pages}, da {first} a {last}: # struttura registrata come {occupation} {placeAt}.} many {Pagina {page} di {pages}, da {first} a {last}: # di strutture registrate come {occupation} {placeAt}.} other {Pagina {page} di {pages}, da {first} a {last}: # strutture registrate come {occupation} {placeAt}.}}",
 		"hubMetaTitleShort": "{listing} in Italia · Apercura",
-		"allSpecialties": "Tutti i tipi di struttura a {place}"
+		"allSpecialties": "Tutti i tipi di struttura {placeAt}"
 	},
 	"Directory": {
 		"metaTitle": "Elenco delle strutture sanitarie per luogo · Apercura",
@@ -142,14 +142,14 @@
 		"lead": "{count, plural, one {# struttura, per regione e provincia.} many {# di strutture, per regione e provincia.} other {# strutture, per regione e provincia.}}",
 		"otherRegion": "Altri luoghi",
 		"emptyBody": "I dati aperti italiani non sono ancora stati importati su questo server. Torni dopo la prossima importazione.",
-		"placeMetaTitle": "Farmacie, parafarmacie e ospedali a {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# struttura sanitaria a {place}, per tipo, secondo i dati aperti pubblici.} many {# di strutture sanitarie a {place}, per tipo, secondo i dati aperti pubblici.} other {# strutture sanitarie a {place}, per tipo, secondo i dati aperti pubblici.}}",
-		"placeTitle": "Strutture sanitarie a {place}",
-		"placeLead": "{count, plural, one {# struttura a {place}.} many {# di strutture a {place}.} other {# strutture a {place}.}}",
+		"placeMetaTitle": "Farmacie, parafarmacie e ospedali {placeAt} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# struttura sanitaria {placeAt}, per tipo, secondo i dati aperti pubblici.} many {# di strutture sanitarie {placeAt}, per tipo, secondo i dati aperti pubblici.} other {# strutture sanitarie {placeAt}, per tipo, secondo i dati aperti pubblici.}}",
+		"placeTitle": "Strutture sanitarie {placeAt}",
+		"placeLead": "{count, plural, one {# struttura {placeAt}.} many {# di strutture {placeAt}.} other {# strutture {placeAt}.}}",
 		"specialtiesHeading": "Per tipo di struttura",
-		"communesHeading": "Comuni di {place}",
-		"authoritiesHeading": "Province di {place}",
-		"placeMetaTitleShort": "Strutture sanitarie a {place} · Apercura"
+		"communesHeading": "Comuni {placeOf}",
+		"authoritiesHeading": "Province {placeOf}",
+		"placeMetaTitleShort": "Strutture sanitarie {placeAt} · Apercura"
 	},
 	"OgImage": {
 		"runningHead": "Elenco aperto delle strutture sanitarie",

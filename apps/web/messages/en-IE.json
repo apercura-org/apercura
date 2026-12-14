@@ -86,9 +86,9 @@
 	},
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
-		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
+		"metaTitlePlace": "{name}, {occupation} {placeAt} · Apercura",
 		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address, phone and type of facility} other {address and type of facility}}}}, from Ireland's public registers.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address, phone and type of facility} other {address and type of facility}}}}, from Ireland's public registers.",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address, phone and type of facility} other {address and type of facility}}}}, from Ireland's public registers.",
 		"unknownProfession": "Health facility",
 		"professionHeading": "Facility",
 		"unnamedPlace": "Facility",
@@ -103,14 +103,14 @@
 			"contactLink": "No document to hand? Contact us"
 		},
 		"ring": {
-			"heading": "Other facilities: {occupation} in {place}"
+			"heading": "Other facilities: {occupation} {placeAt}"
 		}
 	},
 	"Listing": {
 		"count": "{count, plural, one {# facility} other {# facilities}}",
-		"metaTitle": "{count, plural, one {{listing} in {place}: # facility · Apercura} other {{listing} in {place}: # facilities · Apercura}}",
-		"metaDescription": "{count, plural, one {# facility listed as {occupation} in {place}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from Ireland's public registers.} other {# facilities listed as {occupation} in {place}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from Ireland's public registers.}}",
-		"lead": "{count, plural, one {The public registers list # facility of this kind in {place}.} other {The public registers list # facilities of this kind in {place}.}}",
+		"metaTitle": "{count, plural, one {{listing} {placeAt}: # facility · Apercura} other {{listing} {placeAt}: # facilities · Apercura}}",
+		"metaDescription": "{count, plural, one {# facility listed as {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from Ireland's public registers.} other {# facilities listed as {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from Ireland's public registers.}}",
+		"lead": "{count, plural, one {The public registers list # facility of this kind {placeAt}.} other {The public registers list # facilities of this kind {placeAt}.}}",
 		"practitionersHeading": "{count, plural, one {The facility} other {The # facilities}}",
 		"columns": {
 			"practitioner": "Facility"
@@ -118,7 +118,7 @@
 		"facts": {
 			"sources": "PSI, HIQA, HSE, Tailte Éireann and the CSO"
 		},
-		"communesHeading": "{listing}: towns of {place}",
+		"communesHeading": "{listing}: towns {placeOf}",
 		"nearbyHeading": "{listing}: nearby towns",
 		"hubMetaTitle": "{count, plural, one {{listing} in Ireland: # facility · Apercura} other {{listing} in Ireland: # facilities · Apercura}}",
 		"hubMetaDescription": "{count, plural, one {# facility listed as {occupation} in Ireland, by county: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from Ireland's public registers.} other {# facilities listed as {occupation} in Ireland, by county: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from Ireland's public registers.}}",
@@ -126,10 +126,10 @@
 		"hubLead": "{count, plural, one {The public registers list # facility of this kind in Ireland.} other {The public registers list # facilities of this kind in Ireland.}}",
 		"departmentsHeading": "{listing} by county",
 		"departmentsIntro": "Choose a county to see its towns and facilities.",
-		"metaDescriptionPage": "{count, plural, one {Page {page} of {pages}: # facility listed as {occupation} in {place}.} other {Page {page} of {pages}: # facilities listed as {occupation} in {place}.}}",
-		"metaDescriptionPageRange": "{count, plural, one {Page {page} of {pages}, {first} to {last}: # facility listed as {occupation} in {place}.} other {Page {page} of {pages}, {first} to {last}: # facilities listed as {occupation} in {place}.}}",
+		"metaDescriptionPage": "{count, plural, one {Page {page} of {pages}: # facility listed as {occupation} {placeAt}.} other {Page {page} of {pages}: # facilities listed as {occupation} {placeAt}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Page {page} of {pages}, {first} to {last}: # facility listed as {occupation} {placeAt}.} other {Page {page} of {pages}, {first} to {last}: # facilities listed as {occupation} {placeAt}.}}",
 		"hubMetaTitleShort": "{listing} in Ireland · Apercura",
-		"allSpecialties": "Every type of facility in {place}"
+		"allSpecialties": "Every type of facility {placeAt}"
 	},
 	"Directory": {
 		"metaTitle": "Directory of health facilities by place · Apercura",
@@ -137,14 +137,14 @@
 		"lead": "{count, plural, one {# facility, by province and county.} other {# facilities, by province and county.}}",
 		"otherRegion": "Other places",
 		"emptyBody": "Ireland's public registers have not been imported on this server yet. Come back after the next import.",
-		"placeMetaTitle": "Pharmacies, nursing homes and hospitals in {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# health facility in {place}, by type, from Ireland's public registers.} other {# health facilities in {place}, by type, from Ireland's public registers.}}",
-		"placeTitle": "Health facilities in {place}",
-		"placeLead": "{count, plural, one {# facility in {place}.} other {# facilities in {place}.}}",
+		"placeMetaTitle": "Pharmacies, nursing homes and hospitals {placeAt} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# health facility {placeAt}, by type, from Ireland's public registers.} other {# health facilities {placeAt}, by type, from Ireland's public registers.}}",
+		"placeTitle": "Health facilities {placeAt}",
+		"placeLead": "{count, plural, one {# facility {placeAt}.} other {# facilities {placeAt}.}}",
 		"specialtiesHeading": "By type of facility",
-		"communesHeading": "Towns of {place}",
-		"authoritiesHeading": "Counties of {place}",
-		"placeMetaTitleShort": "Health facilities in {place} · Apercura"
+		"communesHeading": "Towns {placeOf}",
+		"authoritiesHeading": "Counties {placeOf}",
+		"placeMetaTitleShort": "Health facilities {placeAt} · Apercura"
 	},
 	"OgImage": {
 		"runningHead": "Open directory of health facilities",

@@ -2,6 +2,7 @@ import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "~/i18n/catalogs";
 import { euphonic, italianEuphony } from "./euphony";
+import { placeText } from "./places";
 
 describe("italianEuphony", () => {
 	it.each([
@@ -37,8 +38,13 @@ describe("euphonic", () => {
 		for (const locale of ["it-IT", "it-CH"] as const) {
 			const t = euphonic(translator(locale), locale);
 			const values = { name: "Ospedale Regionale Umberto Parini", occupation: "ospedale" };
-			expect(t("metaTitlePlace", { ...values, place: "Aosta" })).toMatch(/ospedale ad Aosta/);
-			expect(t("metaTitlePlace", { ...values, place: "Bari" })).toMatch(/ospedale a Bari/);
+			// The place's own form says "ad" (`~/lib/italian-place`); the translator, a bare "a".
+			const at = (place: string) => ({ place, placeAt: `a ${place}`, placeOf: `di ${place}` });
+			expect(t("metaTitlePlace", { ...values, ...at("Aosta") })).toMatch(/ospedale ad Aosta/);
+			expect(t("metaTitlePlace", { ...values, ...at("Bari") })).toMatch(/ospedale a Bari/);
+			expect(t("metaTitlePlace", { ...values, ...placeText("Aosta", locale) })).toMatch(
+				/ospedale ad Aosta/,
+			);
 		}
 	});
 

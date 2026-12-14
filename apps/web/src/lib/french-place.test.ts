@@ -1,10 +1,16 @@
+import { CH_CANTON_NAMES, CH_CANTONS } from "@apercura/core/country";
 import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "~/i18n/catalogs";
 import fr from "../../messages/fr.json";
 import frBE from "../../messages/fr-BE.json";
 import frCH from "../../messages/fr-CH.json";
-import { FR_DEPARTMENT_ARTICLES, frenchPlaceForms } from "./french-place";
+import {
+	CH_CANTON_ARTICLES,
+	FR_DEPARTMENT_ARTICLES,
+	frenchPlaceForms,
+	MUTE_H_COMMUNES,
+} from "./french-place";
 import { countryText, placeInText, placeText } from "./places";
 
 const commune = (label: string) => frenchPlaceForms(label);
@@ -87,10 +93,105 @@ describe("a French department's forms", () => {
 		expect(
 			frenchPlaceForms("Île de Clipperton", { country: "FR", kind: "department", code: "989" }),
 		).toEqual({ at: "à Île de Clipperton", of: "d’Île de Clipperton" });
-		expect(frenchPlaceForms("Vaud", { country: "CH", kind: "region", code: "VD" })).toEqual({
+		expect(frenchPlaceForms("Vaud", { country: "FR", kind: "region", code: "VD" })).toEqual({
 			at: "à Vaud",
 			of: "de Vaud",
 		});
+	});
+});
+
+describe("a commune whose h is mute", () => {
+	it.each([
+		["Hyères (83)", "d’Hyères (83)"],
+		["Hyères", "d’Hyères"],
+		["Hendaye (64)", "d’Hendaye (64)"],
+		["Hérouville-Saint-Clair (14)", "d’Hérouville-Saint-Clair (14)"],
+		["Hénin-Beaumont (62)", "d’Hénin-Beaumont (62)"],
+		["Héricourt (70)", "d’Héricourt (70)"],
+	])("%s elides de: %s", (label, of) => {
+		expect(commune(label).of).toBe(of);
+		expect(commune(label).at).toBe(`à ${label}`);
+	});
+
+	it.each([
+		// Aspirated: their town hall writes "de".
+		"Haguenau (67)",
+		"Houilles (78)",
+		"Honfleur (14)",
+		"Hem (59)",
+		// Another commune of the same name, in another department.
+		"Héricourt (62)",
+	])("%s keeps de", (label) => {
+		expect(commune(label).of).toBe(`de ${label}`);
+	});
+
+	it("lists each commune once, with its department", () => {
+		const names = MUTE_H_COMMUNES.map(({ name }) => name);
+		expect(new Set(names).size).toBe(names.length);
+		for (const { name, department } of MUTE_H_COMMUNES) {
+			expect(name).toMatch(/^H/);
+			expect(FR_DEPARTMENT_ARTICLES[department]).toBeDefined();
+		}
+	});
+});
+
+describe("a Swiss canton's forms", () => {
+	const canton = (code: string) =>
+		frenchPlaceForms(CH_CANTON_NAMES[code]?.fr ?? "", { country: "CH", kind: "region", code });
+
+	it.each([
+		["VD", "dans le canton de Vaud", "du canton de Vaud"],
+		["VS", "dans le canton du Valais", "du canton du Valais"],
+		["JU", "dans le canton du Jura", "du canton du Jura"],
+		["TI", "dans le canton du Tessin", "du canton du Tessin"],
+		["GR", "dans le canton des Grisons", "du canton des Grisons"],
+		["AG", "dans le canton d’Argovie", "du canton d’Argovie"],
+		["UR", "dans le canton d’Uri", "du canton d’Uri"],
+		["OW", "dans le canton d’Obwald", "du canton d’Obwald"],
+		[
+			"AR",
+			"dans le canton d’Appenzell Rhodes-Extérieures",
+			"du canton d’Appenzell Rhodes-Extérieures",
+		],
+		["GE", "dans le canton de Genève", "du canton de Genève"],
+		["BS", "dans le canton de Bâle-Ville", "du canton de Bâle-Ville"],
+		["SG", "dans le canton de Saint-Gall", "du canton de Saint-Gall"],
+		["NW", "dans le canton de Nidwald", "du canton de Nidwald"],
+	])("%s: %s, %s", (code, at, of) => {
+		expect(canton(code)).toEqual({ at, of });
+	});
+
+	it("has the article of every canton", () => {
+		expect(Object.keys(CH_CANTON_ARTICLES).sort()).toEqual(Object.keys(CH_CANTONS).sort());
+	});
+});
+
+describe("a Swiss district's forms", () => {
+	const district = (label: string) =>
+		frenchPlaceForms(label, { country: "CH", kind: "department", code: "2225" });
+
+	it.each([
+		["District de Lausanne", "dans le district de Lausanne", "du district de Lausanne"],
+		["District de la Sarine", "dans le district de la Sarine", "du district de la Sarine"],
+		["District d'Aigle", "dans le district d'Aigle", "du district d'Aigle"],
+		["Canton de Genève", "dans le canton de Genève", "du canton de Genève"],
+		[
+			"Arrondissement administratif Jura bernois",
+			"dans l’arrondissement administratif Jura bernois",
+			"de l’arrondissement administratif Jura bernois",
+		],
+		// Another language's noun keeps its capital, and its gender ("die Region").
+		["Bezirk Zürich", "dans le Bezirk Zürich", "du Bezirk Zürich"],
+		["Wahlkreis St. Gallen", "dans le Wahlkreis St. Gallen", "du Wahlkreis St. Gallen"],
+		["Kanton Zug", "dans le Kanton Zug", "du Kanton Zug"],
+		["Distretto di Lugano", "dans le Distretto di Lugano", "du Distretto di Lugano"],
+		["Region Albula", "dans la Region Albula", "de la Region Albula"],
+	])("%s: %s, %s", (label, at, of) => {
+		expect(district(label)).toEqual({ at, of });
+	});
+
+	it("takes the commune's rules for a label that names no kind of district", () => {
+		expect(district("Le Locle")).toEqual({ at: "au Locle", of: "du Locle" });
 	});
 });
 
@@ -133,6 +234,25 @@ describe("a place as the French texts take it", () => {
 		});
 	});
 
+	it("names a Swiss canton with its noun", () => {
+		const t = createTranslator({
+			locale: "fr-CH",
+			messages: messagesFor("fr-CH"),
+			namespace: "Listing",
+		});
+		const valais = {
+			kind: "region",
+			code: "VS",
+			name: "Valais / Wallis",
+			departmentCode: null,
+		} as const;
+		expect(placeInText(valais, "fr-CH", t)).toEqual({
+			place: "Valais",
+			placeAt: "dans le canton du Valais",
+			placeOf: "du canton du Valais",
+		});
+	});
+
 	it("names a market with 'en'", () => {
 		expect(countryText("France", "FR", "fr")).toEqual({
 			place: "France",
@@ -141,8 +261,8 @@ describe("a place as the French texts take it", () => {
 		});
 	});
 
-	it("leaves the place alone in another language", () => {
-		expect(placeText("Le Mans", "en")).toEqual({
+	it("leaves the place alone in a language without place forms", () => {
+		expect(placeText("Le Mans", "es")).toEqual({
 			place: "Le Mans",
 			placeAt: "Le Mans",
 			placeOf: "Le Mans",

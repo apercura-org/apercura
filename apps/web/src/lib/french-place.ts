@@ -1,3 +1,6 @@
+import type { PlaceForms, PlaceRef } from "./place-ref";
+import { isSwissCanton, isSwissDistrict, lowerFirst, swissDistrictNoun } from "./swiss-place";
+
 /*
  * French joins a place to "à" and "de" by its article: "Pharmacie de garde à Le Mans" and "Les
  * pharmacies de Issoire" are wrong. The catalogs write the preposition with the place
@@ -7,22 +10,28 @@
  *   "du Mans"; "Les Sables-d'Olonne" → "aux Sables-d'Olonne", "des Sables-d'Olonne". "La" and "L’"
  *   never contract and keep their capital: "à La Rochelle", "de L’Isle-Adam";
  * - "de" elides before a vowel or a Y, accented capitals included: "d’Issoire", "d’Évreux",
- *   "d’Yssingeaux". Never before an H: an aspirated h keeps "de" ("de Haguenau", "du Havre"), and a
- *   name does not say whether its h is aspirated, so "de" stays rather than a guessed elision;
+ *   "d’Yssingeaux". Before an H only for the communes of `MUTE_H_COMMUNES`, whose own town hall
+ *   writes the elision ("Ville d’Hyères"): most h of place names are aspirated ("de Haguenau",
+ *   "du Havre", "Ville de Houilles"), and a name does not say which it is, so "de" stays rather
+ *   than a guessed elision;
  * - a French department takes its article from `FR_DEPARTMENT_ARTICLES` ("dans le Puy-de-Dôme",
  *   "de l’Ain", "en Guadeloupe"), as its name, unlike a commune's, does not carry it;
+ * - a Swiss canton reads as the Confederation's French texts name it, "canton" and its article
+ *   included (`CH_CANTON_ARTICLES`: "dans le canton de Vaud", "du canton du Valais", "du canton
+ *   des Grisons"), and a Swiss district by the noun its label starts with ("dans le district de
+ *   Lausanne", "du Bezirk Zürich", `~/lib/swiss-place`);
  * - the markets a French catalog shows by name ("Pharmacies de garde en France") take "en".
  *
- * Any other place (a region, a Swiss canton or district) has no article data: it takes the
- * commune's rules, which only ever change an article written in the name or elide "de", so it
- * reads as before otherwise ("à Vaud").
+ * Any other place (a French region, a Belgian province outside its phrase, a Swiss district whose
+ * label names no kind of district) has no article data: it takes the commune's rules, which only
+ * ever change an article written in the name or elide "de".
  */
 
 /** The two forms of a place in a French sentence: "à" (where) and "de" (of). */
-export type FrenchPlaceForms = { at: string; of: string };
+export type FrenchPlaceForms = PlaceForms;
 
 /** What a label names, when known: its market, kind of place and official code. */
-export type FrenchPlaceRef = { country: string; kind: string; code: string };
+export type FrenchPlaceRef = PlaceRef;
 
 /**
  * How a French department joins its preposition: `le`, `la`, `l’` or `les` ("dans le Nord",
@@ -149,23 +158,119 @@ export const FR_DEPARTMENT_ARTICLES: Readonly<Record<string, DepartmentArticle>>
 };
 
 /**
+ * How the Confederation's French texts join "canton" to each canton's name, by its official
+ * abbreviation (the region code of the Swiss market): "de" ("le canton de Vaud"), "du" ("le
+ * canton du Valais"), "des" ("le canton des Grisons") or "d’" ("le canton d’Argovie"). The page
+ * gives the name (`localizedPlaceName`: "Vaud", "Valais", "Grisons"), this table its article.
+ */
+export const CH_CANTON_ARTICLES: Readonly<Record<string, "de" | "du" | "des" | "d’">> = {
+	ZH: "de", // Zurich
+	BE: "de", // Berne
+	LU: "de", // Lucerne
+	UR: "d’", // Uri
+	SZ: "de", // Schwytz
+	OW: "d’", // Obwald
+	NW: "de", // Nidwald
+	GL: "de", // Glaris
+	ZG: "de", // Zoug
+	FR: "de", // Fribourg
+	SO: "de", // Soleure
+	BS: "de", // Bâle-Ville
+	BL: "de", // Bâle-Campagne
+	SH: "de", // Schaffhouse
+	AR: "d’", // Appenzell Rhodes-Extérieures
+	AI: "d’", // Appenzell Rhodes-Intérieures
+	SG: "de", // Saint-Gall
+	GR: "des", // Grisons
+	AG: "d’", // Argovie
+	TG: "de", // Thurgovie
+	TI: "du", // Tessin
+	VD: "de", // Vaud
+	VS: "du", // Valais
+	NE: "de", // Neuchâtel
+	GE: "de", // Genève
+	JU: "du", // Jura
+};
+
+/**
+ * Communes whose h is mute, so "de" elides before it ("d’Hyères", "d’Hendaye"): only those whose
+ * own website writes the elision in its name ("Ville d’…", "Mairie d’…"), each with that source.
+ * A commune with a department code matches its label with that code only ("Héricourt (70)": the
+ * Héricourt of Pas-de-Calais is another commune), and its bare name. Every other h keeps "de".
+ * Checked and left out, as their town hall writes "de": Houilles ("ville de Houilles",
+ * https://www.ville-houilles.fr), Honfleur ("Mairie de Honfleur", https://www.ville-honfleur.com),
+ * Harnes, Hem; and Herblay-sur-Seine, Hagondange, Hellemmes, whose sites write neither or both.
+ */
+export const MUTE_H_COMMUNES: readonly { name: string; department: string }[] = [
+	// "Ville d'Hyères les Palmiers" (title and logo): https://www.hyeres.fr
+	{ name: "Hyères", department: "83" },
+	// "Ville d'Hendaye", "Mairie d'Hendaye": https://www.hendaye.fr
+	{ name: "Hendaye", department: "64" },
+	// "Ville d'Hérouville": https://www.herouville.net
+	{ name: "Hérouville-Saint-Clair", department: "14" },
+	// "Ville d'Hénin-Beaumont" (title): https://www.henin-beaumont.fr/site/
+	{ name: "Hénin-Beaumont", department: "62" },
+	// "Ville d'Hazebrouck" (title): https://www.ville-hazebrouck.fr
+	{ name: "Hazebrouck", department: "59" },
+	// "Site officiel de la ville d'Haubourdin" (title): https://www.haubourdin.fr
+	{ name: "Haubourdin", department: "59" },
+	// "Ville d'Halluin": https://www.halluin.fr
+	{ name: "Halluin", department: "59" },
+	// "Ville d'Héricourt" (title), "Mairie d’Héricourt": https://www.hericourt.com
+	{ name: "Héricourt", department: "70" },
+	// "ville d'Hennebont": https://www.hennebont.bzh
+	{ name: "Hennebont", department: "56" },
+	// "ville d'Hirson", "Mairie d'Hirson": https://www.ville-hirson.fr
+	{ name: "Hirson", department: "02" },
+];
+
+/** The labels of `MUTE_H_COMMUNES`: each name alone and with its department ("Hyères (83)"). */
+const MUTE_H_LABELS: ReadonlySet<string> = new Set(
+	MUTE_H_COMMUNES.flatMap(({ name, department }) => [name, `${name} (${department})`]),
+);
+
+/**
  * The markets a French catalog names as a place (a market's hub: "Pharmacies de garde en
  * France"): France and the markets with French pages, Belgium and Switzerland, all feminine.
  */
 const COUNTRIES_TAKING_EN: ReadonlySet<string> = new Set(["FR", "BE", "CH"]);
 
 /**
- * A capital or small vowel or Y, accented ones included, before which "de" elides. Never H: see
- * the module's comment.
+ * A capital or small vowel or Y, accented ones included, before which "de" elides. An H only for
+ * `MUTE_H_COMMUNES`: see the module's comment.
  */
 const ELIDING = /^[AEIOUYÀÂÄÉÈÊËÎÏÔÖÙÛÜŒÆaeiouyàâäéèêëîïôöùûüœæ]/u;
 
 /** A leading article that contracts with "à" and "de" ("Le Mans", "Les Abymes"). */
 const CONTRACTING_ARTICLE = /^(les|le)\s+(?=\S)/iu;
 
-/** "de" before `text`, elided before a vowel or a Y: "de Paris", "d’Issoire". */
+/** "de" before `text`, elided before a vowel, a Y or a mute h: "de Paris", "d’Issoire", "d’Hyères". */
 function de(text: string): string {
-	return ELIDING.test(text) ? `d’${text}` : `de ${text}`;
+	return ELIDING.test(text) || MUTE_H_LABELS.has(text) ? `d’${text}` : `de ${text}`;
+}
+
+/** The forms of a Swiss canton: "dans le canton de Vaud", "du canton du Valais". */
+function cantonForms(label: string, code: string): FrenchPlaceForms | null {
+	const article = CH_CANTON_ARTICLES[code.toUpperCase()];
+	if (!article) return null;
+	const name = article === "d’" ? `d’${label}` : `${article} ${label}`;
+	return { at: `dans le canton ${name}`, of: `du canton ${name}` };
+}
+
+/**
+ * The forms of a Swiss district by the noun its label starts with: a French noun in lower case
+ * ("dans le district de Lausanne", "de l’arrondissement administratif Jura bernois"), another
+ * language's as written, masculine but for "Region" ("dans le Bezirk Zürich", "dans la Region
+ * Albula").
+ */
+function districtForms(label: string): FrenchPlaceForms | null {
+	const kind = swissDistrictNoun(label);
+	if (!kind) return null;
+	const text = kind.french ? lowerFirst(label) : label;
+	if (ELIDING.test(text)) return { at: `dans l’${text}`, of: `de l’${text}` };
+	return kind.feminine
+		? { at: `dans la ${text}`, of: `de la ${text}` }
+		: { at: `dans le ${text}`, of: `du ${text}` };
 }
 
 /** The forms of a commune's label (or of any place without article data). */
@@ -202,8 +307,9 @@ function departmentForms(label: string, article: DepartmentArticle): FrenchPlace
 /**
  * The "à" and "de" forms of a place as a French page displays it (`label`, with its department's
  * code where it has one: "Puy-de-Dôme (63)", "Le Mans (72)"). `place` says what it names: a
- * French department takes its article ("dans le Puy-de-Dôme (63)"), a market "en"; without it,
- * or for any other place, the commune's rules ("au Mans (72)", "d’Issoire (63)").
+ * French department takes its article ("dans le Puy-de-Dôme (63)"), a Swiss canton or district
+ * its noun's ("dans le canton de Vaud", "dans le district de Lausanne"), a market "en"; without
+ * it, or for any other place, the commune's rules ("au Mans (72)", "d’Issoire (63)").
  */
 export function frenchPlaceForms(label: string, place?: FrenchPlaceRef | null): FrenchPlaceForms {
 	if (place?.kind === "country" && COUNTRIES_TAKING_EN.has(place.code)) {
@@ -213,5 +319,7 @@ export function frenchPlaceForms(label: string, place?: FrenchPlaceRef | null): 
 		const article = FR_DEPARTMENT_ARTICLES[place.code.toUpperCase()];
 		if (article) return departmentForms(label, article);
 	}
+	if (place && isSwissCanton(place)) return cantonForms(label, place.code) ?? communeForms(label);
+	if (isSwissDistrict(place)) return districtForms(label) ?? communeForms(label);
 	return communeForms(label);
 }

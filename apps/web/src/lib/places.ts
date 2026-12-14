@@ -11,7 +11,8 @@ import {
 } from "@apercura/core/country";
 import { CATALOG_LANGUAGES, type Locale, marketOf } from "~/i18n/locales";
 import type { PlaceRef } from "~/server/queries/types";
-import { type FrenchPlaceRef, frenchPlaceForms } from "./french-place";
+import { placeForms } from "./place-forms";
+import type { PlaceRef as FormsRef } from "./place-ref";
 
 /**
  * Cities whose page is their department's, by market: Paris (INSEE 75056, department 75),
@@ -246,11 +247,12 @@ const PLACE_PHRASE_MARKETS: ReadonlySet<string> = new Set(["BE"]);
 type PlaceInTranslator = (key: "placeIn", values: any) => string;
 
 /**
- * A place as the texts take it: `place` alone ("Puy-de-Dôme (63)"), and, for the French
- * catalogs, which write the preposition with the place (`french-place.ts`), `placeAt` with "à"
- * or its form ("dans le Puy-de-Dôme (63)", "au Mans (72)") and `placeOf` with "de" ("du
- * Puy-de-Dôme (63)", "d’Issoire (63)"). Every other catalog reads `place` only: there both forms
- * are the place itself.
+ * A place as the texts take it: `place` alone ("Puy-de-Dôme (63)"), and, for the catalogs that
+ * write the preposition with the place (French, Italian, German and English: `~/lib/place-forms`),
+ * `placeAt` with its preposition of place ("dans le Puy-de-Dôme (63)", "au Mans (72)", "in
+ * Toscana", "im Landkreis München", "in the North East") and `placeOf` with its preposition of
+ * belonging ("du Puy-de-Dôme (63)", "della Toscana", "vom Landkreis München", "of the North
+ * East"). Every other catalog reads `place` only: there both forms are the place itself.
  */
 export type PlaceText = { place: string; placeAt: string; placeOf: string };
 
@@ -261,16 +263,17 @@ function readsFrench(locale: Locale): boolean {
 
 /**
  * A place's label as the texts take it (`PlaceText`). `place` says what it names, when known
- * (a French department takes its article); without it, the label reads as a town's ("Le Mans",
- * a typed "le havre", a practitioner's locality).
+ * (a French department, an Italian region, a Swiss canton, a German Kreis take their article);
+ * without it, the label reads as a town's ("Le Mans", a typed "le havre", a practitioner's
+ * locality).
  */
 export function placeText(
 	label: string,
 	locale: Locale,
-	place?: Omit<FrenchPlaceRef, "country"> | null,
+	place?: Omit<FormsRef, "country"> | null,
 ): PlaceText {
-	if (!readsFrench(locale)) return { place: label, placeAt: label, placeOf: label };
-	const forms = frenchPlaceForms(label, place ? { ...place, country: marketOf(locale) } : null);
+	const ref = place ? { kind: place.kind, code: place.code, country: marketOf(locale) } : null;
+	const forms = placeForms(CATALOG_LANGUAGES[locale], label, ref);
 	return { place: label, placeAt: forms.at, placeOf: forms.of };
 }
 

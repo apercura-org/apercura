@@ -84,9 +84,9 @@
 	},
 	"PractitionerPage": {
 		"metaTitle": "{name}, {occupation} · Apercura",
-		"metaTitlePlace": "{name}, {occupation} in {place} · Apercura",
+		"metaTitlePlace": "{name}, {occupation} {placeAt} · Apercura",
 		"metaDescription": "{name}, {occupation}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address, phone and practice details} other {address and practice details}}}}, from UK open data.",
-		"metaDescriptionPlace": "{name}, {occupation} in {place}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address, phone and practice details} other {address and practice details}}}}, from UK open data.",
+		"metaDescriptionPlace": "{name}, {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {address, phone and fees} other {address and fees}}} other {{phone, select, yes {address, phone and practice details} other {address and practice details}}}}, from UK open data.",
 		"unknownProfession": "Practice",
 		"professionHeading": "Practice",
 		"unnamedPlace": "Branch surgery",
@@ -101,14 +101,14 @@
 			"contactLink": "No document to hand? Contact us"
 		},
 		"ring": {
-			"heading": "Others nearby: {occupation} in {place}"
+			"heading": "Others nearby: {occupation} {placeAt}"
 		}
 	},
 	"Listing": {
 		"count": "{count, plural, one {# listed} other {# listed}}",
-		"metaTitle": "{count, plural, one {{listing} in {place}: # listed · Apercura} other {{listing} in {place}: # listed · Apercura}}",
-		"metaDescription": "{count, plural, one {# listed as {occupation} in {place}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from UK open data.} other {# listed as {occupation} in {place}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from UK open data.}}",
-		"lead": "{count, plural, one {The UK's open lists give # under this heading in {place}.} other {The UK's open lists give # under this heading in {place}.}}",
+		"metaTitle": "{count, plural, one {{listing} {placeAt}: # listed · Apercura} other {{listing} {placeAt}: # listed · Apercura}}",
+		"metaDescription": "{count, plural, one {# listed as {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from UK open data.} other {# listed as {occupation} {placeAt}: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from UK open data.}}",
+		"lead": "{count, plural, one {The UK's open lists give # under this heading {placeAt}.} other {The UK's open lists give # under this heading {placeAt}.}}",
 		"practitionersHeading": "{count, plural, one {The one listed} other {The # listed}}",
 		"columns": {
 			"practitioner": "Name"
@@ -116,19 +116,19 @@
 		"facts": {
 			"sources": "NHS England (ODS), Public Health Scotland, Business Services Organisation, CQC, Care Inspectorate, RQIA"
 		},
-		"communesHeading": "{listing}: towns of {place}",
+		"communesHeading": "{listing}: towns {placeOf}",
 		"nearbyHeading": "{listing}: nearby towns",
-		"authoritiesHeading": "{listing}: local authorities of {place}",
+		"authoritiesHeading": "{listing}: local authorities {placeOf}",
 		"hubMetaTitle": "{count, plural, one {{listing} in the UK: # listed · Apercura} other {{listing} in the UK: # listed · Apercura}}",
 		"hubMetaDescription": "{count, plural, one {# listed as {occupation} in the UK, by region and nation: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from UK open data.} other {# listed as {occupation} in the UK, by region and nation: {fees, select, sector {{phone, select, yes {addresses, phone numbers and fees} other {addresses and fees}}} other {{phone, select, yes {addresses and phone numbers} other {addresses}}}}, from UK open data.}}",
 		"hubTitle": "{listing} in the UK",
 		"hubLead": "{count, plural, one {The UK's open lists give # under this heading in the United Kingdom.} other {The UK's open lists give # under this heading in the United Kingdom.}}",
 		"departmentsHeading": "{listing} by region and nation",
 		"departmentsIntro": "Choose England's region or a nation to see its local authorities and what they list.",
-		"metaDescriptionPage": "{count, plural, one {Page {page} of {pages}: # listed as {occupation} in {place}.} other {Page {page} of {pages}: # listed as {occupation} in {place}.}}",
-		"metaDescriptionPageRange": "{count, plural, one {Page {page} of {pages}, {first} to {last}: # listed as {occupation} in {place}.} other {Page {page} of {pages}, {first} to {last}: # listed as {occupation} in {place}.}}",
+		"metaDescriptionPage": "{count, plural, one {Page {page} of {pages}: # listed as {occupation} {placeAt}.} other {Page {page} of {pages}: # listed as {occupation} {placeAt}.}}",
+		"metaDescriptionPageRange": "{count, plural, one {Page {page} of {pages}, {first} to {last}: # listed as {occupation} {placeAt}.} other {Page {page} of {pages}, {first} to {last}: # listed as {occupation} {placeAt}.}}",
 		"hubMetaTitleShort": "{listing} in the UK · Apercura",
-		"allSpecialties": "Every type of practice and service in {place}"
+		"allSpecialties": "Every type of practice and service {placeAt}"
 	},
 	"Directory": {
 		"metaTitle": "Directory of practices and care services by place · Apercura",
@@ -136,14 +136,14 @@
 		"lead": "{count, plural, one {# practice or service, by region, nation and local authority.} other {# practices and services, by region, nation and local authority.}}",
 		"otherRegion": "Other places",
 		"emptyBody": "The UK's lists have not been imported on this server yet. Come back after the next import.",
-		"placeMetaTitle": "Practices, pharmacies and care homes in {place} · Apercura",
-		"placeMetaDescription": "{count, plural, one {# practice or service in {place}, by type, from UK open data.} other {# practices and services in {place}, by type, from UK open data.}}",
-		"placeTitle": "Practices and services in {place}",
-		"placeLead": "{count, plural, one {# practice or service in {place}.} other {# practices and services in {place}.}}",
+		"placeMetaTitle": "Practices, pharmacies and care homes {placeAt} · Apercura",
+		"placeMetaDescription": "{count, plural, one {# practice or service {placeAt}, by type, from UK open data.} other {# practices and services {placeAt}, by type, from UK open data.}}",
+		"placeTitle": "Practices and services {placeAt}",
+		"placeLead": "{count, plural, one {# practice or service {placeAt}.} other {# practices and services {placeAt}.}}",
 		"specialtiesHeading": "By type of practice or service",
-		"communesHeading": "Towns of {place}",
-		"authoritiesHeading": "Local authorities of {place}",
-		"placeMetaTitleShort": "Practices and services in {place} · Apercura"
+		"communesHeading": "Towns {placeOf}",
+		"authoritiesHeading": "Local authorities {placeOf}",
+		"placeMetaTitleShort": "Practices and services {placeAt} · Apercura"
 	},
 	"OgImage": {
 		"runningHead": "Open directory of UK practices and care services",

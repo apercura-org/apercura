@@ -1983,7 +1983,7 @@
 		"establishmentsHeading": "Établissements {placeAt}",
 		"placeMetaTitleShort": "Soignants {placeAt} · Apercura",
 		"authoritiesHeading": "Autorités locales {placeOf}",
-		"regionLink": "Tout {place}"
+		"regionLink": "Tous les établissements {placeOf}"
 	},
 	"Establishment": {
 		"metaTitle": "{name} · Apercura",
