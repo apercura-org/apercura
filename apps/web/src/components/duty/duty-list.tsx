@@ -3,7 +3,7 @@ import { PhoneIcon } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
-import { dutyHours } from "~/lib/duty-view";
+import { dutyAddressLine, dutyHours } from "~/lib/duty-view";
 import { euphonic } from "~/lib/euphony";
 import { placeName } from "~/lib/places";
 import { formatPhone } from "~/lib/practitioner-view";
@@ -55,11 +55,7 @@ export async function DutyList({
 						: hours.overnight
 							? t("hoursOvernight", { start: hours.opens, end: hours.closes })
 							: t("hours", { start: hours.opens, end: hours.closes });
-				// The town after the address, unless the rota's address already ends with it.
-				const town = placeName(entry.place, locale);
-				const address = entry.address?.endsWith(town)
-					? entry.address
-					: [entry.address, town].filter(Boolean).join(", ");
+				const address = dutyAddressLine(entry, placeName(entry.place, locale));
 				return (
 					<li
 						key={entry.id}

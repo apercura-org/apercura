@@ -11,7 +11,7 @@ import {
 import { type LocalDate, localToInstant, parseLocalDate } from "@apercura/core/time";
 import type { Sql } from "@apercura/db";
 import { cacheLife, cacheTag } from "next/cache";
-import { type DutyHours, dutyHours } from "~/lib/duty-view";
+import { type DutyHours, dutyContact, dutyHours } from "~/lib/duty-view";
 import { cacheTags } from "../cache-tags";
 import { getSql, hasDatabaseUrl } from "../db";
 import { dutyClockNow } from "../duty-clock";
@@ -59,9 +59,15 @@ export type DutyEntry = {
 	sourceKey: string;
 	/** The rota's own name of the pharmacy (built from its address, never a person's). */
 	name: string;
-	/** The address: the page's when it has one, else the rota's. */
+	/**
+	 * The address: the rota's (its street, then its postcode and town), the freshest and the one
+	 * the pharmacy on duty is at (a page, from an older edition of a register, can still hold the
+	 * address a pharmacy left); the page's street only when the rota gives none.
+	 */
 	address: string | null;
-	/** E.164: the page's when it shows one, else the rota's public number. */
+	/** Whether `address` is the rota's, which names its town (a page's street does not). */
+	addressFromRota: boolean;
+	/** E.164: the rota's public number, else the page's when the rota gives none (Florence's). */
 	phone: string | null;
 	/** The municipality or community the slot is in, and its department. */
 	place: PlaceRef;
@@ -184,8 +190,10 @@ export async function readDutyEntries(
 				source: row.source,
 				sourceKey: row.sourceKey,
 				name: row.name,
-				address: (page && row.pageAddress) || row.rotaAddress,
-				phone: (page && row.pagePhone) || row.rotaPhone,
+				...dutyContact(
+					{ address: row.rotaAddress, phone: row.rotaPhone },
+					page ? { address: row.pageAddress, phone: row.pagePhone } : null,
+				),
 				place: {
 					id: row.placeId,
 					kind: row.placeKind,
