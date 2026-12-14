@@ -1,0 +1,46 @@
+{
+  "locale": "pl-PL",
+  "kind": "guide",
+  "slug": "centralna-e-rejestracja-poczekalnia-brak-terminow",
+  "title": "Brak wolnych terminów w centralnej e-rejestracji. Jak działa poczekalnia?",
+  "description": "Zobacz, jak skorzystać z poczekalni, gdy brakuje terminów, i co zrobić, jeśli musisz zmienić umówioną wizytę.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "sources": [
+    {
+      "title": "Poznaj centralną e-rejestrację",
+      "publisher": "Pacjent.gov.pl",
+      "url": "https://pacjent.gov.pl/e-rejestracja",
+      "checkedAt": "2026-12-14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Co zrobić, gdy nie ma terminu?",
+      "paragraphs": [
+        "Jeśli w centralnej e-rejestracji nie ma wolnego terminu na wybrane świadczenie, możesz zgłosić się do poczekalni. Gdy pojawi się wolny termin, system automatycznie powiadomi Cię o możliwości skorzystania z wizyty."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Gdzie szukać wizyty?",
+      "paragraphs": [
+        "Dostępne placówki i terminy sprawdzisz na Internetowym Koncie Pacjenta lub w aplikacji mojeIKP. Jeśli wolisz zapisać się telefonicznie albo osobiście, placówka może dokonać zgłoszenia w systemie w Twoim imieniu."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Masz już termin, ale nie możesz przyjść?",
+      "paragraphs": [
+        "W centralnej e-rejestracji możesz samodzielnie zmienić termin lub odwołać wizytę. Nie musisz w tym celu dzwonić do placówki."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

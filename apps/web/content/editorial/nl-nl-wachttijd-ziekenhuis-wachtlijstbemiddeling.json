@@ -1,0 +1,38 @@
+{
+  "locale": "nl-NL",
+  "kind": "guide",
+  "slug": "wachttijd-ziekenhuis-wachtlijstbemiddeling",
+  "title": "Lang wachten op het ziekenhuis? Vraag om wachtlijstbemiddeling",
+  "description": "Uw zorgverzekeraar kan nagaan of u ergens anders eerder terechtkunt. Zo vergelijkt u de juiste wachttijden van ziekenhuizen.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "sources": [
+    {
+      "title": "Krijg ik te maken met wachttijden als ik zorg nodig heb?",
+      "publisher": "Rijksoverheid",
+      "url": "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/zorgverzekering/krijg-ik-te-maken-met-wachttijden-als-ik-zorg-nodig-heb",
+      "checkedAt": "2026-12-14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Wie kan een eerdere plek zoeken?",
+      "paragraphs": [
+        "Vindt u dat u te lang moet wachten op geplande zorg? Vraag uw zorgverzekeraar om wachtlijstbemiddeling. De verzekeraar zoekt dan uit of een andere zorgaanbieder u eerder kan helpen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Welke wachttijden kunt u vergelijken?",
+      "paragraphs": [
+        "Ziekenhuizen moeten op hun website de wachttijden per specialisme publiceren. Zoek bij elk ziekenhuis hetzelfde specialisme op en kijk voor welk soort bezoek de wachttijd geldt.",
+        "Wacht u op een afspraak op de polikliniek? Vergelijk dan de wachttijden voor de polikliniek. Voor een dagbehandeling of een opname van meerdere dagen kunnen bij hetzelfde ziekenhuis andere wachttijden gelden."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

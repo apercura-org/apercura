@@ -1,0 +1,37 @@
+{
+  "locale": "fi-FI",
+  "kind": "guide",
+  "slug": "matkakorvaus-julkinen-liikenne-sv-67",
+  "title": "Tarvitsenko SV 67 -todistuksen bussimatkasta terveysasemalle?",
+  "description": "Kun haet Kelasta matkakorvausta, todistuksen tarve riippuu siitä, matkustitko julkisella liikenteellä julkiseen vai yksityiseen hoitoon.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "sources": [
+    {
+      "title": "Matkakorvaukset",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/matkat",
+      "checkedAt": "2026-12-14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Bussilla julkiselle terveysasemalle",
+      "paragraphs": [
+        "Et tarvitse matkakorvaushakemuksen liitteeksi erillistä SV 67 -todistusta, jos matkustit bussilla julkiselle terveysasemalle. Sama koskee matkaa julkisilla kulkuvälineillä julkiseen sairaalaan tai Kelan järjestämään kuntoutukseen."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Entä jos menin bussilla yksityiselle vastaanotolle?",
+      "paragraphs": [
+        "Pyydä vastaanotolta todistus matkakorvausta varten (SV 67). Tarvitset sen, kun haet korvausta julkisella liikennevälineellä tehdystä matkasta yksityiseen terveydenhuoltoon."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

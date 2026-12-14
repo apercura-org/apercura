@@ -1,0 +1,38 @@
+{
+  "locale": "lv-LV",
+  "kind": "guide",
+  "slug": "slimnicu-gaidisanas-rindas-nulle-nedelas",
+  "title": "Ko nozīmē nulle slimnīcu gaidīšanas rindu tabulā?",
+  "description": "Kā Nacionālā veselības dienesta tabulā atrast plānveida pakalpojumu un salīdzināt gaidīšanas laiku dažādās ārstniecības iestādēs.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "sources": [
+    {
+      "title": "Stacionāro pakalpojumu gaidīšanas rindas",
+      "publisher": "Nacionālais veselības dienests",
+      "url": "https://www.vmnvd.gov.lv/lv/stacionaro-pakalpojumu-gaidisanas-rindas",
+      "checkedAt": "2026-12-14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Ko rāda skaitlis tabulā?",
+      "paragraphs": [
+        "Ja pie pakalpojuma norādīta nulle, ārstniecības iestāde šo pakalpojumu sniedz un rindas nav. Ja rinda ir, skaitlis rāda, cik nedēļu jāgaida."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Kā salīdzināt slimnīcas?",
+      "paragraphs": [
+        "Nacionālā veselības dienesta lapā atveriet stacionāro pakalpojumu gaidīšanas rindu sarakstu. Kreisajā pusē atrodiet vajadzīgo valsts apmaksāto pakalpojumu, piemēram, endoprotezēšanu.",
+        "Tabulas augšdaļā atrodiet ārstniecības iestāžu nosaukumus. Lai salīdzinātu gaidīšanas laiku, lasiet vienu un to pašu pakalpojuma rindu zem katras izvēlētās iestādes nosaukuma."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

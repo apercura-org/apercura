@@ -1,0 +1,38 @@
+{
+  "locale": "it-CH",
+  "kind": "guide",
+  "slug": "sospensione-assicurazione-malattie-servizio-civile",
+  "title": "Servizio civile o militare in Svizzera, quando si può sospendere la cassa malati?",
+  "description": "Conta la durata consecutiva del servizio. Ecco a chi chiedere come sospendere l’assicurazione malattie obbligatoria per quel periodo.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "sources": [
+    {
+      "title": "Assicurazione malattie: Assicurati che prestano servizio militare o civile",
+      "publisher": "Ufficio federale della sanità pubblica UFSP",
+      "url": "https://www.bag.admin.ch/it/assicurazione-malattie-assicurati-che-prestano-servizio-militare-o-civile",
+      "checkedAt": "2026-12-14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Come contare i giorni di servizio",
+      "paragraphs": [
+        "Puoi sospendere l’assicurazione malattie obbligatoria se presti servizio per più di 60 giorni consecutivi nell’esercito, nel servizio civile o nella protezione civile. Un periodo di esattamente 60 giorni non supera la soglia."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Chi spiega la procedura?",
+      "paragraphs": [
+        "Rivolgiti all’autorità competente per il servizio che svolgi. È l’autorità a indicarti come procedere e a rispondere alle domande sul tuo caso.",
+        "La sospensione riguarda il periodo di servizio. Durante questo periodo l’assicurazione militare copre sia la malattia sia l’infortunio."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

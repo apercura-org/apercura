@@ -1,0 +1,38 @@
+{
+  "locale": "en-GB",
+  "kind": "guide",
+  "slug": "nhs-e-referral-missing-booking-reference",
+  "title": "Missing your NHS e-Referral booking reference or access code?",
+  "description": "Find out who can help with missing details and how to change a hospital appointment in England while keeping your referral.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "sources": [
+    {
+      "title": "Book a hospital or clinic appointment using the NHS e-Referral Service",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/nhs-services/hospitals/book-an-appointment/",
+      "checkedAt": "2026-12-14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Who has the missing details?",
+      "paragraphs": [
+        "Contact the person or organisation that referred you to the specialist. To use Manage Your Referral online, you need the booking reference number and either a password or an access code."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "How do I change the date?",
+      "paragraphs": [
+        "On the NHS e-Referral Service page linked below, select “Start now” to open Manage Your Referral. Check the appointment details, then choose the option to change your appointment if the date no longer suits you.",
+        "The service has separate options for cancelling an appointment and cancelling the referral itself. If you only need a different date, choose the appointment change option."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}

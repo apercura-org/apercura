@@ -1,0 +1,55 @@
+{
+  "locale": "en-GB",
+  "kind": "news",
+  "slug": "england-october-2026-waiting-list-pathways",
+  "title": "England’s NHS waiting list in October 2026 counted 7.4 million pathways",
+  "description": "NHS England estimates that about 6.3 million people were waiting for planned care. Here’s why the totals differ and where to check your own wait.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "eventDate": "2026-12-10",
+  "sources": [
+    {
+      "title": "Statistical Press Notice – NHS referral to treatment (RTT) waiting times data – October 2026",
+      "publisher": "NHS England",
+      "url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/Oct26-RTT-SPN-Publication-PDF-397K-OxlPCI.pdf#page=1",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "title": "Viewing waiting lists - NHS App help",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/nhs-app/help/appointments/view-waiting-lists/",
+      "checkedAt": "2026-12-14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "How many people were waiting?",
+      "paragraphs": [
+        "NHS England estimates that around 6.3 million people were waiting to start planned, consultant-led treatment in England at the end of October 2026. Its 10 December release puts the number of open treatment pathways at 7.4 million."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Why are there two figures?",
+      "paragraphs": [
+        "A pathway tracks a referral through to treatment. One person waiting for treatment after two separate referrals can appear twice in the pathway total.",
+        "Seven NHS trusts supplied no figures for October. NHS England included estimates for those trusts in its national totals, using their most recent submissions."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Where can I check my own wait?",
+      "paragraphs": [
+        "In the NHS App, open Appointments and select Waiting lists. A list can take two weeks to appear. Some providers do not supply this information, and a list may appear without an estimated wait.",
+        "If you have questions about your place on the list, contact your GP or the service you were referred to."
+      ],
+      "evidence": [
+        1
+      ]
+    }
+  ]
+}

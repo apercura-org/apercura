@@ -1,0 +1,37 @@
+{
+  "locale": "sv-SE",
+  "kind": "guide",
+  "slug": "1177-bokade-tider-ombokning-saknas",
+  "title": "Kan du inte boka om din tid på 1177?",
+  "description": "Så ser du vilka tider du kan ändra på 1177 och var du hittar mottagningens instruktioner när det saknas ett val för ombokning.",
+  "publishedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "sources": [
+    {
+      "title": "Hur avbokar eller ombokar jag en tid?",
+      "publisher": "1177",
+      "url": "https://www.1177.se/Stockholm/fragor--svar/e-tjanster/fragor-om-att-boka-avboka-eller-omboka-vardbesok/hur-avbokar-eller-ombokar-jag-en-tid/",
+      "checkedAt": "2026-12-14"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Börja under Bokade tider",
+      "paragraphs": [
+        "Öppna Bokade tider på startsidan på 1177. Leta upp besöket du vill ändra. Där ser du om du kan boka om tiden eller avboka besöket."
+      ],
+      "evidence": [
+        0
+      ]
+    },
+    {
+      "heading": "Tiden syns men går inte att ändra",
+      "paragraphs": [
+        "Vissa mottagningar erbjuder inte ombokning eller avbokning under Bokade tider. Gå då till mottagningens egen sida på 1177. Där kan du läsa hur du gör för just den mottagningen."
+      ],
+      "evidence": [
+        0
+      ]
+    }
+  ]
+}
