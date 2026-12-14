@@ -1,8 +1,18 @@
 /** The rotas of pharmacies on duty `etl:duty` refreshes, by id (`--source`). */
 import { cyDutySource } from "./cy";
+import { esCastellonDutySource } from "./es-castellon";
+import { esMadridDutySource } from "./es-madrid";
+import { esNavarraDutySource } from "./es-navarra";
+import { esZaragozaDutySource } from "./es-zaragoza";
 import type { DutySource } from "./types";
 
-export const DUTY_SOURCES: readonly DutySource[] = [cyDutySource];
+export const DUTY_SOURCES: readonly DutySource[] = [
+	cyDutySource,
+	esMadridDutySource,
+	esNavarraDutySource,
+	esCastellonDutySource,
+	esZaragozaDutySource,
+];
 
 export const DUTY_SOURCE_IDS = DUTY_SOURCES.map((source) => source.id);
 

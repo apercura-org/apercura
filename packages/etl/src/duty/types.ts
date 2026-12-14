@@ -56,6 +56,11 @@ export type DutySlotRow = DutySlot & {
 	town: string | null;
 	/** The district or region the rota (or its file) names. */
 	district: string | null;
+	/**
+	 * The code of the place the slot is in (an INE municipality), when the rota, or a list it is
+	 * read with, gives one: the place resolution tries it before the town's name.
+	 */
+	placeCode?: string | null;
 	/** The address as a page prints it. */
 	address: string | null;
 	/** The pharmacy's own telephone number, E.164; never a home or mobile number. */
@@ -99,4 +104,16 @@ export interface DutySource {
 	normalize(fetched: DutyFetch, window: DutyWindow): DutyNormalized;
 	/** The place of a slot that matched no page (the market's own place resolution). */
 	placeResolver(sql: Sql): Promise<DutyPlaceResolver>;
+	/**
+	 * The key a slot's street and a page's address are compared by (`dutyAddressKey` when absent):
+	 * a market whose rotas abbreviate the type of way (`CL`, `Avda.`) gives its own.
+	 */
+	readonly addressKey?: (street: string) => string;
+	/**
+	 * What a run replaces: the source's slots that start in the whole window (`window`, the
+	 * default: a rota published ahead, every day of it), or only on the local days its slots start
+	 * on, from the first to the last (`days`: a rota that gives today, or a few days, at a time,
+	 * whose earlier slots must stay until they end).
+	 */
+	readonly replaces?: "window" | "days";
 }

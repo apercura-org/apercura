@@ -5,13 +5,15 @@
  * an entry has no such pages (they answer 404) and its searches for a pharmacy on duty go to its
  * pharmacies' listing, as before.
  *
- * Adding a rota (Madrid, Navarra, Friuli Venezia Giulia…) is one entry here once its import is in
+ * Adding a rota (Friuli Venezia Giulia, Florence…) is one entry here once its import is in
  * `packages/etl/src/duty/sources.ts`, plus the route segment of the market's language in
  * `apps/web/src/i18n/routing.ts` when it is not already Spanish's, Italian's or another listed
  * one's (`farmacias-de-guardia`, `farmacie-di-turno`).
  */
 import { CY_PHARMACY } from "../taxonomy/cy";
+import { ES_PHARMACY } from "../taxonomy/es";
 import { CY_DUTY_TIME_ZONE } from "./cy";
+import { ES_DUTY_SOURCES, ES_DUTY_TIME_ZONE } from "./es";
 
 export type DutyMarket = {
 	/** The rotas of the market (`RegistrySource.id`, `directory.pharmacy_duty.source`). */
@@ -24,6 +26,13 @@ export type DutyMarket = {
 	readonly pharmacyListings: readonly string[];
 	/** The numbers to call in an emergency, printed beside the rota (the first is 112). */
 	readonly emergencyNumbers: readonly string[];
+	/**
+	 * The departments (codes) the rotas cover, when they cover only part of the market (Spain's
+	 * cities and provinces); absent when they cover all of it. The pages of a department outside
+	 * them answer 404, nothing links to them, and a search for a pharmacy on duty there reads as
+	 * before.
+	 */
+	readonly departments?: readonly string[];
 };
 
 export const DUTY_MARKETS: Readonly<Record<string, DutyMarket>> = {
@@ -35,11 +44,32 @@ export const DUTY_MARKETS: Readonly<Record<string, DutyMarket>> = {
 		// 112, and 199, the national emergency number Cyprus keeps beside it.
 		emergencyNumbers: ["112", "199"],
 	},
+	ES: {
+		sources: Object.keys(ES_DUTY_SOURCES),
+		timeZone: ES_DUTY_TIME_ZONE,
+		pharmacyProfessions: [ES_PHARMACY],
+		pharmacyListings: ["farmacias"],
+		emergencyNumbers: ["112"],
+		departments: [...new Set(Object.values(ES_DUTY_SOURCES))],
+	},
 };
 
 /** The market's duty settings, or null for a market without a rota. */
 export function dutyMarketOf(country: string): DutyMarket | null {
 	return DUTY_MARKETS[country.toUpperCase()] ?? null;
+}
+
+/**
+ * Whether the market's rotas cover the department `departmentCode` (a market without a list of
+ * departments covers them all); false in a market without a rota.
+ */
+export function isDutyCovered(country: string, departmentCode: string | null | undefined): boolean {
+	const market = dutyMarketOf(country);
+	if (!market) return false;
+	if (!market.departments) return true;
+	return departmentCode !== null && departmentCode !== undefined
+		? market.departments.includes(departmentCode)
+		: false;
 }
 
 /** Whether a page of the market's profession `professionCode` can be on a rota. */

@@ -5,8 +5,11 @@
  */
 import { parseQuotedRecord } from "../../lib/text";
 
-/** The records of a CSV file, its header first, a record per row (quoted line breaks joined). */
-export function csvRecords(data: Buffer): { lineNo: number; fields: string[] }[] {
+/**
+ * The records of a CSV file, its header first, a record per row (quoted line breaks joined);
+ * comma-separated unless `delimiter` says otherwise.
+ */
+export function csvRecords(data: Buffer, delimiter = ","): { lineNo: number; fields: string[] }[] {
 	const text = new TextDecoder("utf-8", { fatal: true }).decode(data).replace(/^\uFEFF/, "");
 	const records: { lineNo: number; fields: string[] }[] = [];
 	let pending: string | null = null;
@@ -15,7 +18,7 @@ export function csvRecords(data: Buffer): { lineNo: number; fields: string[] }[]
 	lines.forEach((line, index) => {
 		const input: string = pending === null ? line : `${pending}\n${line}`;
 		if (pending === null) start = index + 1;
-		const fields = parseQuotedRecord(input, ",");
+		const fields = parseQuotedRecord(input, delimiter);
 		if (fields === null) {
 			pending = input;
 			return;

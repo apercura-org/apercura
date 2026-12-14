@@ -5,10 +5,11 @@
  * per source: an `etl_runs` row (`duty-<id>`) -> fetch the files -> normalize the rows into slots
  * (those that start in the window: yesterday to two weeks ahead, in the rota's time zone) -> drop
  * the slots of a suppressed pharmacy -> match each slot to a pharmacy's page (its official number,
- * else its address in its place; never a guess) and place it (a slot that cannot be placed is
+ * else its address in its place, keyed by the rota's `addressKey`; never a guess) and place it (a slot that cannot be placed is
  * left out) -> guards (rows quarantined, slots unplaced, an empty window, less than half the
- * stored slots) -> one transaction: the source's slots in the window replaced, those ended more
- * than seven days ago deleted, the cache tags of the places whose slots changed queued -> finish
+ * stored slots) -> one transaction: the source's slots in the window replaced (only on the days
+ * its files give, for a rota that publishes a day or two at a time: `replaces: "days"`), those
+ * ended more than seven days ago deleted, the cache tags of the places whose slots changed queued -> finish
  * the run and drain the outbox.
  *
  * A file that cannot be fetched or read fails the run, and a guard blocks it: either way nothing
@@ -18,8 +19,8 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { localToInstant, parseLocalDate } from "@apercura/core";
-import { dutyRetentionCutoff, dutyWindow } from "@apercura/core/duty";
+import { instantToLocalDate, localToInstant, parseLocalDate } from "@apercura/core";
+import { type DutyWindow, dutyRetentionCutoff, dutyWindow } from "@apercura/core/duty";
 import { dutyCacheTag } from "@apercura/core/revalidation";
 import { finishImportRun } from "../finish-import-run";
 import { checkDutyFeed, type GuardCheck, verdict } from "../guards";
@@ -208,7 +209,12 @@ async function runDutySource(
 
 		// 3. Pages and places.
 		const candidates = await loadDutyCandidates(sql, source);
-		const match = buildDutyMatcher(candidates, source.idScheme, await source.placeResolver(sql));
+		const match = buildDutyMatcher(
+			candidates,
+			source.idScheme,
+			await source.placeResolver(sql),
+			source.addressKey,
+		);
 		const matching: Record<DutyMatch["by"], number> = { id: 0, address: 0, ambiguous: 0, none: 0 };
 		const quarantined: DutyQuarantined[] = [...normalized.quarantined];
 		const skipped = { ...normalized.skipped };
@@ -264,13 +270,19 @@ async function runDutySource(
 			`${normalized.lines} rows, ${rows.length} slots in the window; pages by number ${matching.id}, by address ${matching.address}, ambiguous ${matching.ambiguous}, none ${matching.none}; ${quarantined.length + unplaced.length} quarantined ${JSON.stringify(byReason)}`,
 		);
 
-		// 4. Guards, then the slots replaced in one transaction.
+		// 4. Guards, then the slots replaced in one transaction: those that start in the window, or
+		// on the days the rota gives (`replaces: "days"`).
+		const range = replacedRange(source, window, rows);
+		stats.replacedRange = {
+			from: new Date(range.from).toISOString(),
+			to: new Date(range.to).toISOString(),
+		};
 		const approved = await checkDutyApproval(sql, source, options.approveRunId, fetched.files);
 		const result = await sql.begin(async (tx) => {
 			const [stored] = await tx<{ n: number }[]>`
 				SELECT count(*)::integer AS n FROM directory.pharmacy_duty
-				WHERE source = ${source.id} AND starts_at >= ${new Date(window.from)}
-					AND starts_at < ${new Date(window.to)}
+				WHERE source = ${source.id} AND starts_at >= ${new Date(range.from)}
+					AND starts_at < ${new Date(range.to)}
 			`;
 			const checks = checkDutyFeed(
 				source.id,
@@ -301,8 +313,8 @@ async function runDutySource(
 					SELECT source_key, practitioner_id, place_id, name, address, phone_public, starts_at,
 						ends_at, kind
 					FROM directory.pharmacy_duty
-					WHERE source = ${source.id} AND starts_at >= ${new Date(window.from)}
-						AND starts_at < ${new Date(window.to)}
+					WHERE source = ${source.id} AND starts_at >= ${new Date(range.from)}
+						AND starts_at < ${new Date(range.to)}
 				),
 				diff AS (
 					(SELECT * FROM old EXCEPT SELECT * FROM duty_new)
@@ -313,8 +325,8 @@ async function runDutySource(
 			`;
 			const deleted = await tx`
 				DELETE FROM directory.pharmacy_duty
-				WHERE source = ${source.id} AND starts_at >= ${new Date(window.from)}
-					AND starts_at < ${new Date(window.to)}
+				WHERE source = ${source.id} AND starts_at >= ${new Date(range.from)}
+					AND starts_at < ${new Date(range.to)}
 			`;
 			const inserted = await tx`
 				INSERT INTO directory.pharmacy_duty (
@@ -386,6 +398,35 @@ async function runDutySource(
 		await finish("failed", message).catch(() => {});
 		throw error;
 	}
+}
+
+/**
+ * The period a run replaces the source's slots in: the window, or for a source that gives a few
+ * days at a time (`replaces: "days"`) the local days its slots start on, from the first to the
+ * last, within the window. Without a slot, the window (the slots guard holds such a run back).
+ */
+export function replacedRange(
+	source: Pick<DutySource, "replaces" | "timeZone">,
+	window: DutyWindow,
+	rows: readonly { starts_at: string }[],
+): { from: number; to: number } {
+	if (source.replaces !== "days" || rows.length === 0) {
+		return { from: window.from, to: window.to };
+	}
+	let first: string | null = null;
+	let last: string | null = null;
+	for (const row of rows) {
+		const day = instantToLocalDate(Date.parse(row.starts_at), source.timeZone).toString();
+		if (first === null || day < first) first = day;
+		if (last === null || day > last) last = day;
+	}
+	const from = localToInstant(parseLocalDate(first ?? window.firstDay), 0, source.timeZone);
+	const to = localToInstant(
+		parseLocalDate(last ?? window.lastDay).add({ days: 1 }),
+		0,
+		source.timeZone,
+	);
+	return { from: Math.max(from, window.from), to: Math.min(to, window.to) };
 }
 
 const quarantineOf = (slot: DutySlotRow, reason: string): DutyQuarantined => ({

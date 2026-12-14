@@ -1,3 +1,4 @@
+import { isDutyCovered } from "@apercura/core/duty";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -40,6 +41,8 @@ async function resolve({ params }: Props) {
 		});
 	}
 	const department = resolution.department;
+	// A province no rota covers (Spain's are a few cities and provinces): no page.
+	if (!isDutyCovered(market.country, department.code)) notFound();
 	const context = await dutyContext(market);
 	const data = await getDutyEntries(
 		context.country,

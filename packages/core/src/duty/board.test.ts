@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { countryAdapter } from "../country";
 import { isCyListingSlug } from "../taxonomy/cy";
+import { isEsListingSlug } from "../taxonomy/es";
 import {
 	CY_DUTY_TIME_ZONE,
 	cyDutySlot,
@@ -10,7 +11,9 @@ import {
 	dutyBoardWindow,
 	dutyMarketOf,
 	dutySearchKey,
+	ES_DUTY_SOURCES,
 	hasDutyAhead,
+	isDutyCovered,
 	isDutyPharmacy,
 	isDutyPharmacyListing,
 	isDutySearch,
@@ -154,6 +157,7 @@ describe("the markets with a rota", () => {
 			expect(market.emergencyNumbers[0]).toBe("112");
 		}
 		expect(isCyListingSlug("farmakeia")).toBe(true);
+		expect(isEsListingSlug("farmacias")).toBe(true);
 	});
 
 	it("tells a market's pharmacies and listings from the others", () => {
@@ -165,6 +169,21 @@ describe("the markets with a rota", () => {
 		expect(isDutyPharmacyListing("CY", "farmakeia")).toBe(true);
 		expect(isDutyPharmacyListing("CY", "nosokomeia")).toBe(false);
 		expect(isDutyPharmacyListing("IT", "farmacie")).toBe(false);
+		expect(isDutyPharmacy("ES", "ES_PHARMACY")).toBe(true);
+		expect(isDutyPharmacyListing("ES", "farmacias")).toBe(true);
+	});
+
+	it("covers Spain where a rota is only: its provinces", () => {
+		expect(dutyMarketOf("ES")?.sources).toEqual(Object.keys(ES_DUTY_SOURCES));
+		expect(dutyMarketOf("ES")?.departments).toEqual(["28", "31", "12", "50"]);
+		expect(isDutyCovered("ES", "28")).toBe(true);
+		expect(isDutyCovered("ES", "50")).toBe(true);
+		expect(isDutyCovered("ES", "46")).toBe(false);
+		expect(isDutyCovered("ES", null)).toBe(false);
+		// Cyprus's rota covers the whole country; no market, no rota.
+		expect(isDutyCovered("CY", "4")).toBe(true);
+		expect(isDutyCovered("CY", null)).toBe(true);
+		expect(isDutyCovered("FR", "75")).toBe(false);
 	});
 });
 

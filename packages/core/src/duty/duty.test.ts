@@ -8,6 +8,7 @@ import {
 	cyDutySlot,
 	DUTY_KINDS,
 	dutyAddressKey,
+	dutyKindOf,
 	dutyRetentionCutoff,
 	dutyWindow,
 	isDutyKind,
@@ -110,6 +111,17 @@ describe("duty slots", () => {
 			dutyAddressKey("Οδός Παραδείγματος 14"),
 		);
 		expect(dutyAddressKey("Rue de l'Église 3")).toBe("RUE DE L EGLISE 3");
+	});
+});
+
+describe("the kind of a duty", () => {
+	it("a weekend's on Saturday and Sunday, else a night's past 20:00, else a day's", () => {
+		expect(dutyKindOf("2026-12-19", 825)).toBe("weekend");
+		expect(dutyKindOf("2026-12-20", 1260)).toBe("weekend");
+		expect(dutyKindOf("2026-12-14", 825)).toBe("day");
+		expect(dutyKindOf("2026-12-14", 1200)).toBe("day");
+		expect(dutyKindOf("2026-12-14", 1260)).toBe("night");
+		expect(dutyKindOf(new CalendarDate(2026, 12, 14), 570 + 1440)).toBe("night");
 	});
 });
 

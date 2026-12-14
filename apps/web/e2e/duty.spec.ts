@@ -152,7 +152,6 @@ test("a place without a duty in the days shown is not indexed and points to its 
 test("answers 404 in a market without a rota, and for an unknown place", async ({ request }) => {
 	for (const path of [
 		"/fr/pharmacie-de-garde",
-		"/es/farmacias-de-guardia",
 		"/it/farmacie-di-turno",
 		"/de/apotheken-notdienst",
 		"/gb/on-duty-pharmacies",
@@ -221,4 +220,56 @@ test("the pharmacies' listings and the home link to the pharmacies on duty", asy
 	await expect(
 		page.getByRole("link", { name: "Διημερεύοντα φαρμακεία, σήμερα και τις επόμενες 7 ημέρες" }),
 	).toHaveAttribute("href", HUB);
+});
+
+/*
+ * Spain: the city of Madrid's SYNTHETIC rota (packages/etl/fixtures/es, `bun run etl:es … && bun
+ * run etl:duty --source es-madrid-guardias --source-dir packages/etl/fixtures/es --offline
+ * --as-of 2026-12-14`). The clock, 17:00 in Madrid, is inside the anchor pharmacy's day
+ * (09:30–23:00). Only the provinces a rota covers have pages.
+ */
+test.describe("Spain", () => {
+	test.use({ locale: "es-ES" });
+	const MADRID = "/es/farmacias-de-guardia/madrid/madrid";
+
+	test("Madrid: on duty now, matched to its page by the Comunidad's number", async ({ page }) => {
+		const response = await page.goto(MADRID);
+		expect(response?.status()).toBe(200);
+		await expect(page.locator("html")).toHaveAttribute("lang", "es-ES");
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+			"Farmacias de guardia en Madrid",
+		);
+		await expect(page.getByText(/Llame a la farmacia antes de ir/)).toContainText("112");
+		const now = page.getByRole("list", { name: "De guardia ahora" });
+		await expect(now.getByRole("listitem")).toHaveCount(2);
+		await expect(now).toContainText("Hasta las 23:00");
+		await expect(now.getByRole("link", { name: "Llamar al 910 000 003" })).toHaveAttribute(
+			"href",
+			"tel:+34910000003",
+		);
+		// The anchor's page, by the Comunidad's number; the pharmacy no page is at, its address.
+		await expect(
+			now.getByRole("link", { name: "Farmacia Paseo Prueba Supuesto 4, Madrid" }),
+		).toHaveAttribute("href", "/es/centro/farmacia-ejemplo-mayor-1328900003");
+		await expect(now).toContainText("Calle Inventada Inexistente, 99");
+		// Its source, word for word.
+		await expect(
+			page.getByRole("link", {
+				name: /Fuente: Ayuntamiento de Madrid, Farmacias de guardia \(Colegio Oficial de Farmacéuticos de Madrid\), CC BY 4\.0; con cambios de Apercura/,
+			}),
+		).toBeVisible();
+		await expect(robotsOf(page)).resolves.toMatch(/^index/);
+	});
+
+	test("the sitemap lists Madrid's page, a province no rota covers answers 404", async ({
+		request,
+	}) => {
+		expect(await sitemapOf(request, "es", "gardes")).toContain(`${MADRID}</loc>`);
+		for (const path of [
+			"/es/farmacias-de-guardia/valencia",
+			"/es/farmacias-de-guardia/valencia/valencia",
+		]) {
+			expect((await request.get(path, { maxRedirects: 0 })).status(), path).toBe(404);
+		}
+	});
 });

@@ -90,7 +90,9 @@ export async function DutyBoardPage({
 		fragmentId: ids.dutyPharmacy,
 	});
 	const areaList = areas ? dutyAreas(data.entries, areas, now, timeZone, locale) : [];
-	const sources = dutySourcesOf(country);
+	// The rotas the page's slots come from (a Spanish city's page credits its own city's), else
+	// every rota of the market.
+	const sources = dutySourcesOf(country, data.entries);
 	const fetched = data.fetchedAt ? Date.parse(data.fetchedAt) : null;
 	const fetchedParts = fetched === null ? null : slotParts(fetched, timeZone, locale);
 	const numbers = new Intl.ListFormat(locale, { type: "disjunction" }).format(

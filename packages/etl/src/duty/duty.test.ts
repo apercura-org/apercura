@@ -428,7 +428,13 @@ describe("etl:duty options", () => {
 	const env = { DATABASE_URL_ETL: "postgres://localhost/x" };
 
 	it("refreshes every rota by default, or those named", () => {
-		expect(parseDutySources(undefined).map((source) => source.id)).toEqual(["cy-diimereyonta"]);
+		expect(parseDutySources(undefined).map((source) => source.id)).toEqual([
+			"cy-diimereyonta",
+			"es-madrid-guardias",
+			"es-navarra-guardias",
+			"es-castellon-guardias",
+			"es-zaragoza-guardias",
+		]);
 		expect(parseDutySources("cy-diimereyonta").map((source) => source.runSource)).toEqual([
 			"duty-cy-diimereyonta",
 		]);

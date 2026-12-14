@@ -19,7 +19,27 @@ const STROVOLOS = {
 	slug: "strovolos",
 } as const;
 
-/** A synthetic places table: Strovolos, its former slug, and the district's. */
+/** Two Spanish provinces: Madrid, which a rota covers, and València, which none does. */
+const ES_PROVINCES = {
+	madrid: {
+		id: 28,
+		kind: "department",
+		code: "28",
+		name: "Madrid",
+		slug: "madrid",
+		departmentCode: "28",
+	},
+	"valencia-valencia": {
+		id: 46,
+		kind: "department",
+		code: "46",
+		name: "València/Valencia",
+		slug: "valencia-valencia",
+		departmentCode: "46",
+	},
+} as const;
+
+/** A synthetic places table: Strovolos, its former slug, and the district's; two provinces. */
 vi.mock("./db", () => ({ getSql: () => null }));
 vi.mock("./queries/places", () => ({
 	lookupPlace: async (
@@ -28,6 +48,15 @@ vi.mock("./queries/places", () => ({
 		dept: string,
 		place: string | null,
 	): Promise<PlaceResolution> => {
+		if (country === "ES") {
+			const province = ES_PROVINCES[dept as keyof typeof ES_PROVINCES];
+			if (!province) return { kind: "not_found" };
+			const commune =
+				place === null
+					? null
+					: ({ ...province, id: province.id * 1000, kind: "commune", slug: place } as const);
+			return { kind: "found", department: province, place: commune, isCity: false };
+		}
 		if (country !== "CY") return { kind: "not_found" };
 		if (dept === "lefkosia-palaia") {
 			return { kind: "moved", departmentSlug: DISTRICT.slug, placeSlug: place };
@@ -55,6 +84,18 @@ describe("the status of a page of on-duty pharmacies, decided in the proxy", () 
 		}
 	});
 
+	it("answers 404 for a place no rota of its market covers", async () => {
+		expect(await dutyRouteAnswer("/es/farmacias-de-guardia")).toBeNull();
+		expect(await dutyRouteAnswer("/es/farmacias-de-guardia/madrid")).toBeNull();
+		expect(await dutyRouteAnswer("/es/farmacias-de-guardia/madrid/madrid")).toBeNull();
+		for (const path of [
+			"/es/farmacias-de-guardia/valencia-valencia",
+			"/es/farmacias-de-guardia/valencia-valencia/valencia",
+		]) {
+			expect(await dutyRouteAnswer(path), path).toEqual({ kind: "not_found", locale: "es-ES" });
+		}
+	});
+
 	it("leaves every other path alone", async () => {
 		for (const path of ["/cy", "/cy/farmakeia", "/fr/pharmacie", "/fr/pharmacie-de-garde-x"]) {
 			expect(await dutyRouteAnswer(path), path).toBeNull();
@@ -66,9 +107,9 @@ describe("the status of a page of on-duty pharmacies, decided in the proxy", () 
 			kind: "not_found",
 			locale: "fr",
 		});
-		expect(await dutyRouteAnswer("/es/farmacias-de-guardia/madrid")).toEqual({
+		expect(await dutyRouteAnswer("/it/farmacie-di-turno/roma")).toEqual({
 			kind: "not_found",
-			locale: "es-ES",
+			locale: "it-IT",
 		});
 		for (const path of [
 			"/cy/diimerevonta-farmakeia/no-such",

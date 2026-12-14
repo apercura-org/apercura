@@ -277,10 +277,18 @@ export async function getPharmacyDuty(
 	return entries.map((entry) => ({ id: entry.id, ...dutyHours(entry, market.timeZone) }));
 }
 
-/** The rotas of a market, as its registry credits them (name, publisher, licence, attribution). */
-export function dutySourcesOf(country: string): RegistrySource[] {
+/**
+ * The rotas of a market, as its registry credits them (name, publisher, licence, attribution):
+ * those the `entries` of a page come from, or every rota of the market when it shows none.
+ */
+export function dutySourcesOf(
+	country: string,
+	entries: readonly Pick<DutyEntry, "source">[] = [],
+): RegistrySource[] {
 	const market = dutyMarketOf(country);
 	if (!market) return [];
 	const registries = countryAdapter(country).registries;
-	return market.sources.flatMap((id) => registries.filter((registry) => registry.id === id));
+	const shown = new Set(entries.map((entry) => entry.source));
+	const ids = shown.size > 0 ? market.sources.filter((id) => shown.has(id)) : market.sources;
+	return ids.flatMap((id) => registries.filter((registry) => registry.id === id));
 }

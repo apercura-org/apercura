@@ -17,6 +17,7 @@ import {
 	DAY_MINUTES,
 	HOUR_MS,
 	instantToLocalDate,
+	isoWeekday,
 	type LocalDate,
 	localToInstant,
 	parseLocalDate,
@@ -146,6 +147,21 @@ export function localDutySlot(
 		endsAt: localToInstant(day, end, timeZone),
 		kind,
 	};
+}
+
+/** A working day's slot ending after this (minutes after its midnight) is an evening's. */
+const EVENING = 20 * 60;
+
+/**
+ * The kind of a slot a rota gives with its own hours, from its local date and the minutes after
+ * that date's midnight at which it ends: `weekend` on a Saturday or a Sunday; on a
+ * working day `night` when it runs into the evening or past midnight, else `day`. A rota that
+ * does not mark its public holidays gives none (`holiday` is never guessed).
+ */
+export function dutyKindOf(date: LocalDate | CalendarDate, end: number): DutyKind {
+	const day = typeof date === "string" ? parseLocalDate(date) : date;
+	if (isoWeekday(day) >= 6) return "weekend";
+	return end > EVENING ? "night" : "day";
 }
 
 /** Whether the slot covers the instant `at` (UTC ms). */

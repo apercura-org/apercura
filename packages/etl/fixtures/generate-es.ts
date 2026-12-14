@@ -5,6 +5,11 @@
  * `etl:places --country es` reads (`ign-unidades-administrativas.json`, `ign-nucleos.json`),
  * filled with fictitious centres.
  *
+ * It also writes the rotas of pharmacies on duty `etl:duty` reads, in their exact formats: the
+ * city of Madrid's (`madrid-guardias-2026.csv`), Navarra's (`navarra-guardias.csv`), the
+ * province of Castellón's (`castellon-guardias.json`) and two days of Zaragoza's API
+ * (`zaragoza-guardias-<day>.json`), with a made-up pharmacist in the columns never read.
+ *
  * Every centre is made up: names are made-up words (Ejemplo, Muestra, Ficticio, Prueba,
  * Modelo…), the professionals some practices and pharmacies are named after are invented (`DRA.
  * ANA EJEMPLAR FICTICIA`), streets do not exist, centre codes use the sequence 900001 and above
@@ -1347,6 +1352,265 @@ export function cartociudadFixture(set: EsFixtureSet = ES_CENTRES): CartoFixture
 	return { candidates, reverse: {} };
 }
 
+// The rotas of pharmacies on duty (`etl:duty`): Madrid, Navarra, Castellón and Zaragoza
+
+/** The days the synthetic rotas give: the end-to-end tests' clock is 14 December 2026. */
+export const ES_DUTY_DAYS = { first: "2026-12-01", last: "2026-12-31" } as const;
+
+/** The days of Zaragoza's answers in the fixture: a Monday, and a Saturday with morning shops. */
+export const ES_ZARAGOZA_DUTY_DAYS = ["2026-12-14", "2026-12-19"] as const;
+
+/** A made-up pharmacist, in the columns and fields the import never reads. */
+export const ES_DUTY_PERSON = "TITULAR FICTICIA EJEMPLAR";
+
+/** Madrid's rota: the anchor by the Comunidad's number, the others by their address. */
+export const ES_MADRID_DUTY = {
+	/** The anchor pharmacy's number in the Comunidad's list (`madridPharmaciesCsv`). */
+	anchorNumber: "1",
+	anchor: ES_ANCHORS.pharmacy,
+	/** A number the list does not hold: the pharmacy is matched by its address. */
+	byAddressNumber: "9001",
+	byAddress: ES_ANCHORS.numberedPharmacy,
+	/** A pharmacy no page is at: shown by its address, linked to none. */
+	unknownNumber: "9002",
+	unknownStreet: "CL INVENTADA INEXISTENTE, 99",
+} as const;
+
+/** The days of a range, `YYYY-MM-DD`, in order. */
+function daysOf(first: string, last: string): string[] {
+	const days: string[] = [];
+	for (let at = Date.parse(`${first}T12:00:00Z`); at <= Date.parse(`${last}T12:00:00Z`); ) {
+		days.push(new Date(at).toISOString().slice(0, 10));
+		at += 86_400_000;
+	}
+	return days;
+}
+
+const dmy = (day: string, separator = "/") => day.split("-").reverse().join(separator);
+
+/**
+ * The city of Madrid's rota (`madrid-guardias-2026.csv`): its exact header, a byte order mark and
+ * `;`. Every day of {@link ES_DUTY_DAYS}: the anchor in the daytime, the pharmacy matched by its
+ * address on 24-hour duty every other day, a pharmacy no page is at, and a mobile number.
+ */
+export function madridDutyCsv(): string {
+	const rows = [["Municipio", "Barrio", "Fecha", "Farmacia", "Dirección", "Duración", "Teléfono"]];
+	const day = "SERVICIO DIURNO (09:30-23:00 H)";
+	const full = "SERVICIO 24 HORAS (09:30-09:30 H DÍA SIGUIENTE)";
+	daysOf(ES_DUTY_DAYS.first, ES_DUTY_DAYS.last).forEach((date, index) => {
+		const fecha = dmy(date);
+		rows.push([
+			"MADRID",
+			"BARRIO FICTICIO",
+			fecha,
+			ES_MADRID_DUTY.anchorNumber,
+			"PS PRUEBA SUPUESTO, 4",
+			day,
+			"910000003",
+		]);
+		if (index % 2 === 0) {
+			rows.push([
+				"MADRID",
+				"BARRIO FICTICIO",
+				fecha,
+				ES_MADRID_DUTY.byAddressNumber,
+				"AV DE LA PRUEBA, 15 LC 2",
+				full,
+				"910000013",
+			]);
+		}
+		rows.push([
+			"MADRID",
+			"BARRIO INVENTADO",
+			fecha,
+			ES_MADRID_DUTY.unknownNumber,
+			ES_MADRID_DUTY.unknownStreet,
+			"SERVICIO DIURNO (09:30-21:30 H)",
+			"600000000",
+		]);
+	});
+	return `﻿${rows.map((row) => row.join(";")).join("\r\n")}\r\n`;
+}
+
+/** Navarra's rota: a pharmacy SITNA's list holds (`F09999`), one in a council, one nowhere. */
+export const ES_NAVARRA_DUTY = {
+	listed: "F09999",
+	/** Not in SITNA's list; its town, Mutilva, is a council of Aranguren (`31023`). */
+	council: "F09998",
+	/** Not in SITNA's list, in a town that is no municipality: unplaced. */
+	nowhere: "F09997",
+	first: "2026-12-07",
+	last: "2026-12-20",
+} as const;
+
+/** Navarra's rota (`navarra-guardias.csv`): its header, the pharmacist's column filled. */
+export function navarraDutyCsv(): string {
+	const rows = [
+		[
+			"fecha",
+			"desde",
+			"hasta",
+			"localidad",
+			"grupo",
+			"direccion",
+			"farmacia",
+			"cod_Farmacia",
+			"telefono",
+		],
+	];
+	for (const date of daysOf(ES_NAVARRA_DUTY.first, ES_NAVARRA_DUTY.last)) {
+		const fecha = dmy(date);
+		rows.push([
+			fecha,
+			"9",
+			"22",
+			"Pamplona / Iruña",
+			"Pamplona y comarca/Iruñerria",
+			"C/ Ficticia, 12",
+			ES_DUTY_PERSON,
+			ES_NAVARRA_DUTY.listed,
+			"948990001",
+		]);
+		rows.push([
+			fecha,
+			"22",
+			"9",
+			"Pamplona / Iruña",
+			"Pamplona y comarca/Iruñerria",
+			"Avda. Inventada, 3",
+			ES_DUTY_PERSON,
+			ES_NAVARRA_DUTY.listed,
+			"948990001",
+		]);
+		rows.push([
+			fecha,
+			"9",
+			"9",
+			"Mutilva",
+			"Pamplona y comarca/Iruñerria",
+			"Pl Ejemplo, 1",
+			ES_DUTY_PERSON,
+			ES_NAVARRA_DUTY.council,
+			"948990002",
+		]);
+	}
+	rows.push([
+		dmy(ES_NAVARRA_DUTY.first),
+		"9",
+		"21",
+		"Lugar Inventado",
+		"Zona ficticia",
+		"C/ Muestra, 5",
+		ES_DUTY_PERSON,
+		ES_NAVARRA_DUTY.nowhere,
+		"699000000",
+	]);
+	const field = (value: string) =>
+		/[",]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
+	return `﻿${rows.map((row) => row.map(field).join(",")).join("\r\n")}\r\n`;
+}
+
+/** The day of Castellón's export in the fixture (the export only ever gives today). */
+export const ES_CASTELLON_DUTY_DAY = "2026-12-14";
+
+/**
+ * The province of Castellón's export (`castellon-guardias.json`): the day's records, with the
+ * pharmacist's field and the countdown the import never reads.
+ */
+export function castellonDutyJson(): object[] {
+	const fecha = dmy(ES_CASTELLON_DUTY_DAY);
+	const record = (
+		direccion: string,
+		horario: string,
+		poblacion: string,
+		codpostal: string,
+		telefono: string,
+	) => ({
+		direccion,
+		horario: `${fecha} ${horario}`,
+		poblacion,
+		farmacia: ES_DUTY_PERSON,
+		telefono,
+		horariofin: "Cierra en 3 horas",
+		codpostal,
+		coordenadas: { lon: -0.04, lat: 39.98 },
+	});
+	return [
+		record(
+			"Calle EJEMPLO, Nº 7",
+			"De 9:30 a 9:30 del día siguiente",
+			"Castellón",
+			"12001",
+			"964990001",
+		),
+		record(
+			"AVENIDA FICTICIA, Nº 2 BAJO",
+			"De 9 mañana a 22:00 h.",
+			"Alcora (l')",
+			"12110",
+			"964990002",
+		),
+		record(
+			"Calle MUESTRA, 5",
+			"De 21:00 h a 9:00 h. del  día siguiente.",
+			"Grao de Castellón",
+			"12100",
+			"964990003",
+		),
+		record("Calle PRUEBA, 1", "De 9:00 h a 21:00 h.", "Vilafamés", "12192", "964990004"),
+	];
+}
+
+/** Zaragoza's answer for a day: the four fields asked for, and a title the import never asks for. */
+export function zaragozaDutyJson(day: string): object {
+	const saturday = new Date(`${day}T12:00:00Z`).getUTCDay() === 6;
+	const fecha = `${day}T00:00:00`;
+	const result = [
+		{
+			id: 99001,
+			calle: "C/ Ficticia, 36",
+			telefonos: "976990001",
+			guardia: {
+				fecha,
+				turno: "R-1",
+				horario: "Abiertas de 9:15 h. a 9:15 h. del día siguiente",
+				sector: "Sector Inventado",
+			},
+		},
+		{
+			id: 99002,
+			calle: "Avda. Inventada, 5-7",
+			telefonos: "976990002",
+			guardia: {
+				fecha,
+				turno: "R-1",
+				horario: "Abiertas de 9:15 h. a 13:45 h. y de 17:00 h. a 21:30 h. noche",
+				sector: "Sector Inventado",
+			},
+		},
+	];
+	if (saturday) {
+		result.push({
+			id: 99003,
+			calle: "Pza. Ejemplo, 1",
+			telefonos: "976990003",
+			guardia: {
+				fecha,
+				turno: "R-2",
+				horario:
+					"Además de las Farmacias que figuran en el cartel de _x000d_\nServicio de Urgencia del día de hoy, de 9:30 a 13:30 horas _x000d_\n(en Junio de 9:15 a 13:45 horas), _x000d_\ntambién se encuentran de Servicio las siguientes:",
+				sector: "Sector Ficticio",
+			},
+		});
+	}
+	return {
+		totalCount: result.length,
+		start: 0,
+		rows: 500,
+		result: result.map((row) => ({ ...row, title: ES_DUTY_PERSON })),
+	};
+}
+
 export function writeEsFixtures(dir: string, set: EsFixtureSet = ES_CENTRES) {
 	mkdirSync(dir, { recursive: true });
 	for (const listing of ["C1", "C2", "E"] as const) {
@@ -1374,6 +1638,19 @@ export function writeEsFixtures(dir: string, set: EsFixtureSet = ES_CENTRES) {
 		join(dir, "cartociudad.json"),
 		`${JSON.stringify(cartociudadFixture(set), null, "\t")}\n`,
 	);
+	// The rotas of pharmacies on duty (`etl:duty`).
+	writeFileSync(join(dir, "madrid-guardias-2026.csv"), madridDutyCsv());
+	writeFileSync(join(dir, "navarra-guardias.csv"), navarraDutyCsv());
+	writeFileSync(
+		join(dir, "castellon-guardias.json"),
+		`${JSON.stringify(castellonDutyJson(), null, "\t")}\n`,
+	);
+	for (const day of ES_ZARAGOZA_DUTY_DAYS) {
+		writeFileSync(
+			join(dir, `zaragoza-guardias-${day}.json`),
+			`${JSON.stringify(zaragozaDutyJson(day), null, "\t")}\n`,
+		);
+	}
 }
 
 if (import.meta.main) {

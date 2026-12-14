@@ -48,6 +48,7 @@ const flagsOf = (dir: string, flags: Record<string, string | true>) =>
 		["source-dir", dir],
 		["offline", true],
 		["as-of", "2026-12-14"],
+		["source", SOURCE],
 		...Object.entries(flags),
 	]);
 

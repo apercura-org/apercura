@@ -1,5 +1,5 @@
 import { isPlaceNameText, isValidRpps, type SearchQuery } from "@apercura/core";
-import { dutyMarketOf, isDutySearch } from "@apercura/core/duty";
+import { dutyMarketOf, isDutyCovered, isDutySearch } from "@apercura/core/duty";
 import { type EuropeanPlace, europeanPlaceOf, isEuropeanCityOf } from "@apercura/core/geo";
 import {
 	type Locale,
@@ -133,8 +133,8 @@ export async function placesOfQuery(
 /**
  * The page of on-duty pharmacies a search for one names in a market with a rota
  * (`DUTY_MARKETS`): the market's without a place or with the country itself, a department's or a
- * commune's when "Où ?" names one place of the market. Null when it names none, or several: the
- * search then reads the query as before.
+ * commune's when "Où ?" names one place of the market its rotas cover. Null when it names none,
+ * several, or one outside the rotas: the search then reads the query as before.
  */
 async function dutyTarget(
 	country: MarketCountry,
@@ -146,6 +146,9 @@ async function dutyTarget(
 	const { places } = await placesOfQuery(country, query);
 	const [place] = places;
 	if (!place || places.length > 1) return null;
+	// A place no rota of the market covers: the search reads the query as before.
+	const department = place.kind === "department" ? place.code : place.departmentCode;
+	if (!isDutyCovered(country, department)) return null;
 	if (place.kind === "department") {
 		return { pathname: "/pharmacie-de-garde/[dept]", params: { dept: place.slug } };
 	}
