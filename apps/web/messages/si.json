@@ -897,6 +897,7 @@
 				"home": "Vaš prostor",
 				"security": "Varnost",
 				"page": "Vaša stran",
+				"schedule": "Ordinacijski čas in odsotnosti",
 				"adminClaims": "Prevzemi",
 				"adminReports": "Prijave napak",
 				"today": "Danes",
@@ -1511,6 +1512,69 @@
 			"postcode": "Slovenska poštna številka ima 4 števke.",
 			"invalid": "Ta vrednost ni veljavna."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Ordinacijski čas in odsotnosti · Apercura",
+		"title": "Ordinacijski čas in odsotnosti",
+		"lead": "Vaš ordinacijski čas, dopusti in začasna zaprtja, kot jih prikazuje vaša javna stran.",
+		"hours": {
+			"heading": "Ordinacijski čas",
+			"lead": "Običajni teden na vsaki lokaciji. Dan brez ur je prikazan kot zaprt.",
+			"hidden": "Skrito na vaši strani",
+			"day": "Dan",
+			"hours": "Ure",
+			"opens": "odprtje",
+			"closes": "zaprtje",
+			"add": "Dodaj ure",
+			"copy": "Kopiraj na druge dneve",
+			"copyTo": "Kopiraj te ure na",
+			"copySubmit": "Kopiraj",
+			"midnight": "Za polnoč vpišite 00:00 kot uro zaprtja.",
+			"note": "Opomba za paciente (neobvezno)",
+			"noteHint": "Največ {max} znakov, na primer kako ste dosegljivi zunaj teh ur.",
+			"save": "Shrani ure",
+			"order": "Vsako zaprtje mora biti po odprtju.",
+			"overlap": "Te ure se prekrivajo.",
+			"missing": "Vpišite uro odprtja in uro zaprtja."
+		},
+		"absences": {
+			"heading": "Odsotnosti in zaprtja",
+			"lead": "Dopust, izobraževanje, obnova. Vaša stran jih napove {days} dni pred začetkom in preneha, ko se končajo.",
+			"empty": "Ni načrtovanih odsotnosti.",
+			"add": "Dodaj odsotnost",
+			"edit": "Uredi",
+			"editTitle": "Uredi odsotnost",
+			"delete": "Izbriši",
+			"place": "Lokacija",
+			"everyPlace": "Vse lokacije",
+			"from": "Prvi dan",
+			"until": "Zadnji dan",
+			"save": "Shrani odsotnost",
+			"saved": "Odsotnost je shranjena.",
+			"deleted": "Odsotnost je izbrisana.",
+			"order": "Zadnji dan ne more biti pred prvim.",
+			"tooLong": "Odsotnost traja največ {max} dni.",
+			"past": "Zadnji dan je že minil.",
+			"overlap": "Druga odsotnost že zajema nekatere od teh dni na isti lokaciji.",
+			"tooMany": "Odsotnosti je preveč. Najprej izbrišite eno.",
+			"status": {
+				"scheduled": "Na vaši strani, začetek: {date}",
+				"announced": "Napovedano na vaši strani",
+				"running": "V teku"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Zaprto",
+		"allDay": "Odprto 24 ur na dan",
+		"byAppointment": "Samo po dogovoru",
+		"away": "Odsotnost: {from} – {until}",
+		"awayDay": "Odsotnost: {from}",
+		"closedDates": "Zaprto: {from} – {until}",
+		"closedDay": "Zaprto: {from}",
+		"awayUntil": "Odsotnost, zadnji dan: {date}",
+		"closedUntil": "Zaprto, zadnji dan: {date}",
+		"emergency": "Ob življenjski ogroženosti pokličite {numbers}."
 	},
 	"Admin": {
 		"claims": {

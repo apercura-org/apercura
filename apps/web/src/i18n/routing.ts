@@ -668,6 +668,7 @@ export const routing = defineRouting({
 		"/pro/revendication-email": "/pro/revendication-email",
 		"/pro/bienvenue": "/pro/bienvenue",
 		"/pro/page": "/pro/page",
+		"/pro/horaires": "/pro/horaires",
 		"/pro/statistiques": "/pro/statistiques",
 		"/pro/partager": "/pro/partager",
 		"/pro/partager/affiche": "/pro/partager/affiche",

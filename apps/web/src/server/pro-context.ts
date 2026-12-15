@@ -18,6 +18,7 @@ export const getProContext = cache(async (userId: string) => {
 			role: member.role,
 			practitionerId: practitioners.id,
 			slug: practitioners.slug,
+			country: practitioners.country,
 			firstName: practitioners.firstName,
 			lastName: practitioners.lastName,
 			titleCode: practitioners.titleCode,

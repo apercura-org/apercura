@@ -33,6 +33,7 @@ export async function ProfessionSection({
 	listingLabel,
 	specialty,
 	identifier,
+	hoursWithPlaces,
 }: {
 	page: PractitionerPage;
 	locale: Locale;
@@ -44,6 +45,8 @@ export async function ProfessionSection({
 	specialty: string | null;
 	/** The register number as printed. */
 	identifier: string;
+	/** Each place says its opening hours, or that none are provided: not repeated here. */
+	hoursWithPlaces: boolean;
 }) {
 	const t = await getTranslations({ locale, namespace: "PractitionerPage" });
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
@@ -923,7 +926,7 @@ export async function ProfessionSection({
 						/>
 					</>
 				)}
-				<Fact label={tP("fields.hours")} />
+				{hoursWithPlaces ? null : <Fact label={tP("fields.hours")} />}
 			</FactList>
 			{atlasDate ? (
 				<p data-atlas-note className="max-w-[65ch] text-body text-ink-muted">

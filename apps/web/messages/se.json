@@ -911,6 +911,69 @@
 			"invalid": "Värdet är inte giltigt."
 		}
 	},
+	"ScheduleEditor": {
+		"metaTitle": "Öppettider och frånvaro · Apercura",
+		"title": "Öppettider och frånvaro",
+		"lead": "Era öppettider, ledigheter och tillfälliga stängningar, så som den offentliga sidan visar dem.",
+		"hours": {
+			"heading": "Öppettider",
+			"lead": "Den vanliga veckan på varje plats. En dag utan tider visas som stängd.",
+			"hidden": "Dold på er sida",
+			"day": "Dag",
+			"hours": "Tider",
+			"opens": "öppnar",
+			"closes": "stänger",
+			"add": "Lägg till tider",
+			"copy": "Kopiera till andra dagar",
+			"copyTo": "Kopiera tiderna till",
+			"copySubmit": "Kopiera",
+			"midnight": "Skriv 00:00 som stängningstid för midnatt.",
+			"note": "Meddelande till patienterna (valfritt)",
+			"noteHint": "Högst {max} tecken, till exempel hur ni nås utanför dessa tider.",
+			"save": "Spara tiderna",
+			"order": "Varje stängningstid måste komma efter öppningstiden.",
+			"overlap": "Tiderna överlappar varandra.",
+			"missing": "Ange både öppningstid och stängningstid."
+		},
+		"absences": {
+			"heading": "Frånvaro och stängningar",
+			"lead": "Semester, utbildning, ombyggnad. Er sida visar dem {days} dagar innan de börjar och slutar när de är över.",
+			"empty": "Ingen frånvaro planerad.",
+			"add": "Lägg till frånvaro",
+			"edit": "Ändra",
+			"editTitle": "Ändra frånvaron",
+			"delete": "Radera",
+			"place": "Plats",
+			"everyPlace": "Alla platser",
+			"from": "Första dagen",
+			"until": "Sista dagen",
+			"save": "Spara frånvaron",
+			"saved": "Frånvaron är sparad.",
+			"deleted": "Frånvaron är raderad.",
+			"order": "Den sista dagen kan inte vara före den första.",
+			"tooLong": "En frånvaro varar i högst {max} dagar.",
+			"past": "Den sista dagen har redan passerat.",
+			"overlap": "En annan frånvaro täcker redan några av dessa dagar på samma plats.",
+			"tooMany": "Det finns för många frånvaron. Radera en först.",
+			"status": {
+				"scheduled": "Visas på er sida från {date}",
+				"announced": "Visas på er sida",
+				"running": "Pågår"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Stängt",
+		"allDay": "Öppet dygnet runt",
+		"byAppointment": "Endast efter överenskommelse",
+		"away": "Borta från {from} till {until}",
+		"awayDay": "Borta {from}",
+		"closedDates": "Stängt från {from} till {until}",
+		"closedDay": "Stängt {from}",
+		"awayUntil": "Borta till och med {date}",
+		"closedUntil": "Stängt till och med {date}",
+		"emergency": "Ring {numbers} vid livsfara."
+	},
 	"Claim": {
 		"metadata": {
 			"start": "Ta över en sida · Apercura",
@@ -2101,6 +2164,7 @@
 				"home": "Ert utrymme",
 				"security": "Säkerhet",
 				"page": "Er sida",
+				"schedule": "Öppettider och frånvaro",
 				"adminClaims": "Övertaganden",
 				"adminReports": "Felanmälningar",
 				"today": "I dag",

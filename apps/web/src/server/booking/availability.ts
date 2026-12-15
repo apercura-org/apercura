@@ -21,8 +21,9 @@ import {
 	availabilityExceptions,
 	availabilityRules,
 	calendars,
+	practitionerAbsences,
 } from "@apercura/db/schema";
-import { and, eq, gt, inArray, lt, ne, or, sql } from "drizzle-orm";
+import { and, eq, gt, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import type { Executor } from "~/server/db-executor";
 import { inBookingMarket } from "./config";
 import { BookingError } from "./errors";
@@ -110,17 +111,44 @@ async function loadRules(db: Executor, calendar: CalendarRow): Promise<Availabil
 	}));
 }
 
-async function loadExceptions(db: Executor, calendarId: string): Promise<AvailabilityException[]> {
-	const rows = await db
-		.select()
-		.from(availabilityExceptions)
-		.where(eq(availabilityExceptions.calendarId, calendarId));
-	return rows.map((row): AvailabilityException => {
+/**
+ * The calendar's own exceptions, and the absences its practitioner declared for this place or
+ * every place (`directory.practitioner_absences`) as closed days: what the engine offers and what
+ * it accepts leave the same days out.
+ */
+async function loadExceptions(
+	db: Executor,
+	calendar: CalendarRow,
+): Promise<AvailabilityException[]> {
+	const [rows, absences] = await Promise.all([
+		db
+			.select()
+			.from(availabilityExceptions)
+			.where(eq(availabilityExceptions.calendarId, calendar.id)),
+		db
+			.select({
+				fromDate: practitionerAbsences.startsOn,
+				untilDate: practitionerAbsences.endsOn,
+			})
+			.from(practitionerAbsences)
+			.where(
+				and(
+					eq(practitionerAbsences.practitionerId, calendar.practitionerId),
+					eq(practitionerAbsences.blocksBooking, true),
+					or(isNull(practitionerAbsences.siteId), eq(practitionerAbsences.siteId, calendar.siteId)),
+				),
+			),
+	]);
+	const exceptions = rows.map((row): AvailabilityException => {
 		const base = { kind: row.kind as "closed" | "open", typeIds: row.typeIds };
 		return row.span === "days"
 			? { ...base, span: "days", fromDate: row.fromDate ?? "", untilDate: row.untilDate ?? "" }
 			: { ...base, span: "time", from: row.fromLocal ?? "", until: row.untilLocal ?? "" };
 	});
+	return [
+		...exceptions,
+		...absences.map((days) => ({ kind: "closed" as const, span: "days" as const, ...days })),
+	];
 }
 
 /**
@@ -183,7 +211,7 @@ export async function slotQuery(
 	const endMs = localToInstant(from.add({ days: range.days + 1 }), 0, calendar.timeZone) + DAY_MS;
 	const [rules, exceptions, busy] = await Promise.all([
 		loadRules(db, calendar),
-		loadExceptions(db, calendar.id),
+		loadExceptions(db, calendar),
 		options.ignoreBusy
 			? Promise.resolve([])
 			: busyIntervals(

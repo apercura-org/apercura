@@ -1,0 +1,147 @@
+import {
+	type AbsencePhase,
+	absencePhase,
+	awayUntil,
+	checkOpeningWeek,
+	type OpeningWeek,
+} from "@apercura/core/schedule";
+import { instantToLocalDate } from "@apercura/core/time";
+import type { Sql } from "@apercura/db";
+import { scheduleTimeZone } from "./time-zone";
+
+/*
+ * What an owner stated about their presence, as the public pages print it on a civil day. One
+ * reader for the practitioner page, the result cards, the MCP server and the `absences` job, so
+ * none of them can disagree about the day an absence starts.
+ */
+
+/** The places an owner can speak for: those of the page editor (`editorData`). */
+export const SCHEDULE_PRACTICE_KINDS = ["office", "health_center", "hospital"] as const;
+
+export const statesHours = (practiceKind: string): boolean =>
+	(SCHEDULE_PRACTICE_KINDS as readonly string[]).includes(practiceKind);
+
+export type PlaceHours = {
+	siteId: number;
+	week: OpeningWeek;
+	byAppointmentOnly: boolean;
+	note: string | null;
+};
+
+export type ShownAbsence = {
+	id: number;
+	/** Null: every place. */
+	siteId: number | null;
+	startsOn: string;
+	endsOn: string;
+	note: string | null;
+	phase: Extract<AbsencePhase, "announced" | "running">;
+};
+
+export type PractitionerSchedule = {
+	practitionerId: number;
+	hours: PlaceHours[];
+	/** Running, or starting within 30 days; soonest first. */
+	absences: ShownAbsence[];
+	/** Last day of the absence that covers every place today, else null. */
+	awayUntil: string | null;
+	/**
+	 * An absence is still to be announced, running or to end: what the pages print changes with
+	 * the day, so whoever caches this takes the `schedule` tag the job sends.
+	 */
+	changesWithDay: boolean;
+};
+
+type ScheduleRow = {
+	id: number;
+	country: string;
+	places: { siteId: number; regionCode: string | null }[];
+	hours: PlaceHours[];
+	absences: {
+		id: number;
+		siteId: number | null;
+		startsOn: string;
+		endsOn: string;
+		note: string | null;
+	}[];
+};
+
+/**
+ * The schedules the public pages may show among `ids`: claimed, owned and published pages with
+ * hours or an absence, at the places their owner shows. Nothing for any other id.
+ */
+export async function readSchedules(
+	sql: Sql,
+	ids: readonly number[],
+	nowMs: number,
+): Promise<PractitionerSchedule[]> {
+	if (ids.length === 0) return [];
+	// A civil day is over at the latest half a day after it is in UTC: one day of margin.
+	const ended = new Date(nowMs - 86_400_000).toISOString().slice(0, 10);
+	const rows = await sql<ScheduleRow[]>`
+		WITH shown AS (
+			SELECT DISTINCT ON (a.practitioner_id, a.site_id) a.practitioner_id, a.site_id,
+				a.is_primary, a.id AS activity_id, pl.department_code
+			FROM directory.practitioners p
+			JOIN directory.practitioner_profiles pr ON pr.practitioner_id = p.id
+				AND pr.published_at IS NOT NULL
+			JOIN directory.activities a ON a.practitioner_id = p.id AND a.removed_at IS NULL
+				AND NOT a.hidden AND a.practice_kind = ANY (${[...SCHEDULE_PRACTICE_KINDS]}::text[])
+			JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+			LEFT JOIN directory.places pl ON pl.id = s.place_id
+			WHERE p.id = ANY (${[...ids]}::integer[]) AND p.claim_status = 'claimed'
+				AND p.owner_org_id IS NOT NULL AND p.status = 'active' AND p.withheld_at IS NULL
+			ORDER BY a.practitioner_id, a.site_id, a.is_primary DESC, a.id
+		), stated AS (
+			SELECT p.id, p.country,
+				(SELECT jsonb_agg(jsonb_build_object('siteId', sh.site_id,
+						'regionCode', sh.department_code) ORDER BY sh.is_primary DESC, sh.activity_id)
+					FROM shown sh WHERE sh.practitioner_id = p.id) AS places,
+				coalesce((SELECT jsonb_agg(jsonb_build_object('siteId', h.site_id, 'week', h.hours,
+						'byAppointmentOnly', h.by_appointment_only, 'note', h.note) ORDER BY h.site_id)
+					FROM directory.practitioner_opening_hours h
+					JOIN shown sh ON sh.practitioner_id = h.practitioner_id AND sh.site_id = h.site_id
+					WHERE h.practitioner_id = p.id), '[]'::jsonb) AS hours,
+				coalesce((SELECT jsonb_agg(jsonb_build_object('id', x.id, 'siteId', x.site_id,
+						'startsOn', x.starts_on, 'endsOn', x.ends_on, 'note', x.note)
+						ORDER BY x.starts_on, x.id)
+					FROM directory.practitioner_absences x
+					WHERE x.practitioner_id = p.id AND x.ends_on >= ${ended}::date
+						AND (x.site_id IS NULL OR EXISTS (
+							SELECT 1 FROM shown sh
+							WHERE sh.practitioner_id = x.practitioner_id AND sh.site_id = x.site_id
+						))), '[]'::jsonb) AS absences
+			FROM directory.practitioners p
+			WHERE p.id IN (SELECT practitioner_id FROM shown)
+		)
+		SELECT * FROM stated
+		WHERE hours <> '[]'::jsonb OR absences <> '[]'::jsonb
+		ORDER BY id
+	`;
+	return rows.map((row) => scheduleOf(row, nowMs));
+}
+
+function scheduleOf(row: ScheduleRow, nowMs: number): PractitionerSchedule {
+	const zoneOf = (siteId: number | null) =>
+		scheduleTimeZone(
+			row.country,
+			(row.places.find((place) => place.siteId === siteId) ?? row.places[0])?.regionCode ?? null,
+		);
+	const absences = row.absences.map((absence) => ({
+		...absence,
+		phase: absencePhase(absence, instantToLocalDate(nowMs, zoneOf(absence.siteId)).toString()),
+	}));
+	return {
+		practitionerId: row.id,
+		hours: row.hours.map((hours) => ({ ...hours, week: checkOpeningWeek(hours.week).week })),
+		absences: absences.filter(
+			(absence): absence is ShownAbsence =>
+				absence.phase === "announced" || absence.phase === "running",
+		),
+		awayUntil: awayUntil(
+			absences,
+			row.places.map((place) => place.siteId),
+		),
+		changesWithDay: absences.some((absence) => absence.phase !== "ended"),
+	};
+}

@@ -749,12 +749,46 @@ Next.js separates them with `Vary: rsc, …` and a `?_rsc=` parameter.
   `/og/etablissement/{slug}.png` (`fr-en.{slug}` in English…): the name, the
   kind, the commune and the FINESS number, cached as the page is (the site's
   tag, weekly).
-- Opening hours: the JSON-LD builder accepts owner-entered hours
-  (`openingHoursSpecification`), but nothing enters them yet. The booking
-  agenda's weekly windows (`care.availability_rules`) are when patients may
-  book online, for some appointment types, between two dates: not when the
-  practice is open, so they are never published as opening hours. Owner-entered
-  hours are in the [roadmap](../ROADMAP.md#practitioner-tools).
+- Opening hours: `openingHoursSpecification`, only from what the owner states
+  ([below](#opening-hours-and-absences)): one specification per range with the days that share it
+  (a day that ends at midnight closes at 23:59), and one per announced absence, closed from 00:00
+  to 00:00 between `validFrom` and `validThrough`. Not on a place with an establishment page (one
+  practitioner's hours there are not the establishment's) nor on a `MedicalOrganization`, which
+  schema.org gives none.
+
+## Opening hours and absences
+
+The owner of a claimed page states them at `/pro/horaires` (permission `page: update`), and they
+show once the page is published:
+
+- **Opening hours**, per place (`directory.practitioner_opening_hours`): at most four ranges a
+  day, "by appointment only" and a note of 200 characters. The page prints the seven days in the
+  place's facts, a day without hours as closed, and a place without any among what is not provided.
+- **Absences** (`directory.practitioner_absences`): whole days, at one place or every place, with a
+  note. The page announces one 30 days before its first day, above everything else: its dates, the
+  note, and the market's emergency numbers (`src/lib/emergency-numbers.ts`). Result cards say
+  "Away until {date}" while every place is covered. The MCP server's `get_page` gives the same.
+
+Nothing shows for an unclaimed or unpublished page, nor of a place the owner hid; and the page
+never says whether a place is open now, since it is cached and the reader's clock is not the
+place's. The rules are in `@apercura/core/schedule`; one reader (`src/server/schedule/read.ts`)
+serves every surface.
+
+They are never derived from the booking agenda: its weekly windows (`care.availability_rules`) are
+when patients may book online, for some appointment types, between two dates, not when the practice
+is open. The other way round, an absence closes its days to online booking unless the owner unticks
+it: `src/server/booking/availability.ts` reads it as a closed exception, for the times offered and
+for the one a request asks for. Appointments already taken stay; the editor counts them and links
+to the agenda.
+
+**Cached apart from the page's read model.** The import's circuit breakers count the pages whose
+payload changes, and an absence changes what shows with the day, so neither table is in
+`directory.practitioner_pages`. The queries (`src/server/queries/schedule.ts`) take the tag
+`schedule:{id}`. An edit expires it at once, with `practitioner:{id}`; then `jobs:tick absences`
+sends it through `/api/revalidate` on the day an absence is announced, starts or ends in its
+place's time zone, and writes what the pages were told (`displayed_phase`) only once the app took
+every tag, so a run repeats nothing and a failed one is made again. An entry that holds an absence
+also lives an hour only, for an installation without `REVALIDATE_SECRET`.
 
 ## Client JavaScript
 

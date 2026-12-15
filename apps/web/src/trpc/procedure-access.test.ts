@@ -108,6 +108,12 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"profile.removePhoto": PAGE_WRITE,
 	"profile.setRemoved": member({ organization: ["delete"] }),
 
+	// Opening hours and absences, with the rights of the page editor.
+	"schedule.get": PAGE_READ,
+	"schedule.saveHours": PAGE_WRITE,
+	"schedule.saveAbsence": PAGE_WRITE,
+	"schedule.deleteAbsence": PAGE_WRITE,
+
 	"gdpr.requestRemoval": PUBLIC,
 	"gdpr.report": PUBLIC,
 	// "I am this practitioner": rate limited, proof of work, stored encrypted, no access granted.

@@ -138,6 +138,7 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	booking: ["FR"],
 	Agenda: ["FR"],
 	Team: ["FR"],
+	"ScheduleEditor.agenda": ["FR"],
 	Invitation: ["FR"],
 	"Onboarding.steps.booking": ["FR"],
 	"Claim.psc": ["FR"],

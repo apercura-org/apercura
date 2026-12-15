@@ -11,6 +11,7 @@ import { JsonLd } from "~/components/json-ld";
 import { LinkColumns } from "~/components/link-columns";
 import { FeesSection, PracticalSection, PresentationSection } from "~/components/owner-sections";
 import { PageFrame } from "~/components/page-frame";
+import { AbsenceNotice } from "~/components/practitioner/absence-notice";
 import { LinkRows } from "~/components/practitioner/link-rows";
 import { NextStepCard } from "~/components/practitioner/next-step-card";
 import { OwnerCard } from "~/components/practitioner/owner-card";
@@ -42,6 +43,7 @@ import {
 	PLACES_SHOWN,
 } from "~/lib/practitioner-view";
 import { rhythm, sectionTitle } from "~/lib/rhythm";
+import { openingHoursInput } from "~/lib/schedule-structured-data";
 import {
 	CONTENT_LANGUAGES,
 	DESCRIPTION_MAX,
@@ -69,6 +71,8 @@ import {
 	getPractitionerPage,
 	samplePractitionerSlugs,
 } from "~/server/queries/practitioner";
+import { getPractitionerSchedule } from "~/server/queries/schedule";
+import { statesHours } from "~/server/schedule/read";
 import { photoUrl } from "~/server/storage";
 
 /** The first request of a page waits for the complete page, never a shell. */
@@ -273,6 +277,11 @@ export default async function PractitionerPage({ params }: Props) {
 		count: group.siteCount,
 	}));
 	const claimed = payload.claimStatus === "claimed";
+	// What the owner of a claimed page states about their presence: read beside the page's facts,
+	// as it changes with the day.
+	const schedule = await getPractitionerSchedule(payload);
+	const ownerStatesHours = (practiceKind: string) =>
+		claimed && payload.profile !== null && statesHours(practiceKind);
 	// The stamp's ink: outlined while unclaimed, hatched while a claim is checked, solid once verified.
 	const status = claimed ? "verified" : payload.claimStatus === "pending" ? "claimed" : "unclaimed";
 	const href = { pathname: "/praticien/[slug]", params: { slug: page.slug } } as const;
@@ -420,6 +429,11 @@ export default async function PractitionerPage({ params }: Props) {
 							establishmentUrl: site.establishment
 								? establishmentUrl(site.establishment.slug)
 								: null,
+							// A practitioner's hours at an establishment are not the establishment's own.
+							openingHours:
+								schedule && !site.establishment
+									? openingHoursInput(schedule, site.site.id)
+									: undefined,
 						})),
 						bookingUrl: page.booking.open ? `${url}?rdv=1` : null,
 					}),
@@ -450,6 +464,18 @@ export default async function PractitionerPage({ params }: Props) {
 					/>
 				}
 			>
+				{schedule ? (
+					<AbsenceNotice
+						absences={schedule.absences}
+						places={sites.map((site) => ({
+							siteId: site.site.id,
+							name: site.name ?? labels.practiceKind(site.practiceKind) ?? t("unnamedPlace"),
+						}))}
+						closes={listsPractices(payload.country) || institution}
+						country={payload.country}
+						locale={locale}
+					/>
+				) : null}
 				<div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-16 lg:gap-y-16">
 					<div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
 						<div className="lg:sticky lg:top-8">
@@ -480,6 +506,11 @@ export default async function PractitionerPage({ params }: Props) {
 										mode: institution ? null : labels.mode(site.modeCode),
 									}}
 									premises={institution}
+									hours={
+										ownerStatesHours(site.practiceKind)
+											? (schedule?.hours.find((item) => item.siteId === site.site.id) ?? null)
+											: undefined
+									}
 									slovenian={
 										slovenian
 											? slovenianActivitiesAt(payload.activities, site.site.id, slovenianDates)
@@ -524,6 +555,7 @@ export default async function PractitionerPage({ params }: Props) {
 							listingLabel={listingLabel}
 							specialty={specialty}
 							identifier={identifier}
+							hoursWithPlaces={shown.some((site) => ownerStatesHours(site.practiceKind))}
 						/>
 						<PracticalSection
 							content={content}

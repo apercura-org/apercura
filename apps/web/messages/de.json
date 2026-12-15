@@ -3507,6 +3507,7 @@
 				"home": "Ihr Bereich",
 				"security": "Sicherheit",
 				"page": "Ihre Seite",
+				"schedule": "Zeiten und Abwesenheiten",
 				"adminClaims": "Beanspruchungen",
 				"adminReports": "Meldungen",
 				"today": "Heute",
@@ -4154,6 +4155,76 @@
 			"postcode": "Eine französische Postleitzahl hat 5 Ziffern.",
 			"invalid": "Dieser Wert ist ungültig."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Zeiten und Abwesenheiten · Apercura",
+		"title": "Zeiten und Abwesenheiten",
+		"lead": "Ihre Öffnungszeiten, Ihr Urlaub und vorübergehende Schließungen, wie Ihre öffentliche Seite sie zeigt.",
+		"hours": {
+			"heading": "Öffnungszeiten",
+			"lead": "Die übliche Woche an jedem Ort. Ein Tag ohne Zeiten wird als geschlossen angezeigt.",
+			"hidden": "Auf Ihrer Seite ausgeblendet",
+			"day": "Tag",
+			"hours": "Zeiten",
+			"opens": "öffnet",
+			"closes": "schließt",
+			"add": "Zeiten hinzufügen",
+			"copy": "Auf andere Tage übertragen",
+			"copyTo": "Diese Zeiten übertragen auf",
+			"copySubmit": "Übertragen",
+			"midnight": "Für Mitternacht geben Sie 00:00 als Ende ein.",
+			"note": "Hinweis für Patientinnen und Patienten (optional)",
+			"noteHint": "Höchstens {max} Zeichen, zum Beispiel wie Sie außerhalb dieser Zeiten erreichbar sind.",
+			"save": "Zeiten speichern",
+			"order": "Jedes Ende muss nach seinem Beginn liegen.",
+			"overlap": "Diese Zeiten überschneiden sich.",
+			"missing": "Geben Sie Beginn und Ende ein."
+		},
+		"absences": {
+			"heading": "Abwesenheiten und Schließungen",
+			"lead": "Urlaub, Fortbildung, Umbau. Ihre Seite kündigt sie {days} Tage vor Beginn an und entfernt sie nach dem Ende.",
+			"empty": "Keine Abwesenheit geplant.",
+			"add": "Abwesenheit hinzufügen",
+			"edit": "Bearbeiten",
+			"editTitle": "Abwesenheit bearbeiten",
+			"delete": "Löschen",
+			"place": "Ort",
+			"everyPlace": "Alle Orte",
+			"from": "Erster Tag",
+			"until": "Letzter Tag",
+			"save": "Abwesenheit speichern",
+			"saved": "Abwesenheit gespeichert.",
+			"deleted": "Abwesenheit gelöscht.",
+			"order": "Der letzte Tag darf nicht vor dem ersten liegen.",
+			"tooLong": "Eine Abwesenheit dauert höchstens {max} Tage.",
+			"past": "Der letzte Tag ist bereits vorbei.",
+			"overlap": "Eine andere Abwesenheit umfasst bereits einige dieser Tage am selben Ort.",
+			"tooMany": "Es gibt zu viele Abwesenheiten. Löschen Sie zuerst eine.",
+			"status": {
+				"scheduled": "Auf Ihrer Seite ab {date}",
+				"announced": "Auf Ihrer Seite angekündigt",
+				"running": "Läuft"
+			}
+		},
+		"agenda": {
+			"hoursNote": "Diese Öffnungszeiten ändern nicht die Zeiten der Online-Buchung, die Sie im Kalender festlegen.",
+			"blocks": "An diesen Tagen keine Online-Termine anbieten",
+			"stillOpen": "Die Online-Buchung bleibt an diesen Tagen offen.",
+			"booked": "{count, plural, one {An diesen Tagen ist bereits # Termin gebucht. Er bleibt bestehen: Verschieben oder stornieren Sie ihn bei Bedarf im Kalender.} other {An diesen Tagen sind bereits # Termine gebucht. Sie bleiben bestehen: Verschieben oder stornieren Sie sie bei Bedarf im Kalender.}}",
+			"link": "Kalender öffnen"
+		}
+	},
+	"Schedule": {
+		"closed": "Geschlossen",
+		"allDay": "24 Stunden geöffnet",
+		"byAppointment": "Nur nach Vereinbarung",
+		"away": "Abwesend vom {from} bis {until}",
+		"awayDay": "Abwesend am {from}",
+		"closedDates": "Geschlossen vom {from} bis {until}",
+		"closedDay": "Geschlossen am {from}",
+		"awayUntil": "Abwesend bis {date}",
+		"closedUntil": "Geschlossen bis {date}",
+		"emergency": "Bei Lebensgefahr wählen Sie {numbers}."
 	},
 	"Admin": {
 		"claims": {

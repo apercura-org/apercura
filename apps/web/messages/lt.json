@@ -900,6 +900,7 @@
 				"home": "Jūsų paskyra",
 				"security": "Saugumas",
 				"page": "Jūsų puslapis",
+				"schedule": "Darbo laikas ir nedarbo dienos",
 				"adminClaims": "Perėmimai",
 				"adminReports": "Pranešimai",
 				"today": "Šiandien",
@@ -1513,6 +1514,69 @@
 			"postcode": "Lietuvos pašto kodas – LT ir 5 skaitmenys (LT-01100).",
 			"invalid": "Ši reikšmė negalioja."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Darbo laikas ir nedarbo dienos · Apercura",
+		"title": "Darbo laikas ir nedarbo dienos",
+		"lead": "Jūsų darbo laikas, atostogos ir laikini uždarymai, kaip juos rodo jūsų viešas puslapis.",
+		"hours": {
+			"heading": "Darbo laikas",
+			"lead": "Įprasta savaitė kiekvienoje vietoje. Diena be darbo laiko rodoma kaip nedarbo.",
+			"hidden": "Paslėpta jūsų puslapyje",
+			"day": "Diena",
+			"hours": "Laikas",
+			"opens": "atidaroma",
+			"closes": "uždaroma",
+			"add": "Pridėti laiką",
+			"copy": "Kopijuoti į kitas dienas",
+			"copyTo": "Kopijuoti šį laiką į",
+			"copySubmit": "Kopijuoti",
+			"midnight": "Vidurnakčiui kaip uždarymo laiką įrašykite 00:00.",
+			"note": "Pastaba pacientams (neprivaloma)",
+			"noteHint": "Ne daugiau kaip {max} ženklų, pavyzdžiui, kaip su jumis susisiekti ne darbo metu.",
+			"save": "Išsaugoti darbo laiką",
+			"order": "Uždarymo laikas turi būti vėlesnis už atidarymo laiką.",
+			"overlap": "Šie laikai persidengia.",
+			"missing": "Įrašykite atidarymo ir uždarymo laiką."
+		},
+		"absences": {
+			"heading": "Nedarbo dienos ir uždarymai",
+			"lead": "Atostogos, mokymai, remontas. Jūsų puslapis apie juos praneša likus {days} dienų iki pradžios ir nustoja jiems pasibaigus.",
+			"empty": "Nedarbo dienų nenumatyta.",
+			"add": "Pridėti nedarbo dienas",
+			"edit": "Keisti",
+			"editTitle": "Keisti nedarbo dienas",
+			"delete": "Ištrinti",
+			"place": "Vieta",
+			"everyPlace": "Visos vietos",
+			"from": "Pirma diena",
+			"until": "Paskutinė diena",
+			"save": "Išsaugoti nedarbo dienas",
+			"saved": "Nedarbo dienos išsaugotos.",
+			"deleted": "Nedarbo dienos ištrintos.",
+			"order": "Paskutinė diena negali būti ankstesnė už pirmą.",
+			"tooLong": "Galima nurodyti ne daugiau kaip {max} dienų.",
+			"past": "Paskutinė diena jau praėjo.",
+			"overlap": "Dalis šių dienų toje pačioje vietoje jau nurodyta.",
+			"tooMany": "Įrašų per daug. Pirmiausia ištrinkite vieną.",
+			"status": {
+				"scheduled": "Jūsų puslapyje rodoma nuo {date}",
+				"announced": "Paskelbta jūsų puslapyje",
+				"running": "Vyksta dabar"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Uždaryta",
+		"allDay": "Dirba visą parą",
+		"byAppointment": "Tik iš anksto susitarus",
+		"away": "Nedirba nuo {from} iki {until}",
+		"awayDay": "Nedirba {from}",
+		"closedDates": "Uždaryta nuo {from} iki {until}",
+		"closedDay": "Uždaryta {from}",
+		"awayUntil": "Nedirba iki {date}",
+		"closedUntil": "Uždaryta iki {date}",
+		"emergency": "Iškilus pavojui gyvybei, skambinkite {numbers}."
 	},
 	"Admin": {
 		"claims": {

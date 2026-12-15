@@ -894,6 +894,7 @@
 				"home": "Jūsu sadaļa",
 				"security": "Drošība",
 				"page": "Jūsu lapa",
+				"schedule": "Darba laiks un prombūtne",
 				"adminClaims": "Pārņemšanas pieteikumi",
 				"adminReports": "Ziņojumi",
 				"today": "Šodien",
@@ -1507,6 +1508,69 @@
 			"postcode": "Latvijas pasta indekss ir formā LV-1234.",
 			"invalid": "Šī vērtība nav derīga."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Darba laiks un prombūtne · Apercura",
+		"title": "Darba laiks un prombūtne",
+		"lead": "Jūsu darba laiks, atvaļinājumi un īslaicīga slēgšana, kā tos rāda jūsu publiskā lapa.",
+		"hours": {
+			"heading": "Darba laiks",
+			"lead": "Parastā nedēļa katrā vietā. Diena bez darba laika tiek rādīta kā slēgta.",
+			"hidden": "Paslēpts jūsu lapā",
+			"day": "Diena",
+			"hours": "Laiks",
+			"opens": "atver",
+			"closes": "slēdz",
+			"add": "Pievienot laiku",
+			"copy": "Kopēt uz citām dienām",
+			"copyTo": "Kopēt šo laiku uz",
+			"copySubmit": "Kopēt",
+			"midnight": "Pusnaktij kā slēgšanas laiku ievadiet 00:00.",
+			"note": "Piezīme pacientiem (neobligāti)",
+			"noteHint": "Ne vairāk kā {max} rakstzīmes, piemēram, kā ar jums sazināties ārpus darba laika.",
+			"save": "Saglabāt darba laiku",
+			"order": "Slēgšanas laikam jābūt pēc atvēršanas laika.",
+			"overlap": "Šie laiki pārklājas.",
+			"missing": "Ievadiet atvēršanas un slēgšanas laiku."
+		},
+		"absences": {
+			"heading": "Prombūtne un slēgšana",
+			"lead": "Atvaļinājums, mācības, remonts. Jūsu lapa par to paziņo {days} dienas pirms sākuma un pārstāj, kad tā beidzas.",
+			"empty": "Prombūtne nav plānota.",
+			"add": "Pievienot prombūtni",
+			"edit": "Labot",
+			"editTitle": "Labot prombūtni",
+			"delete": "Dzēst",
+			"place": "Vieta",
+			"everyPlace": "Visas vietas",
+			"from": "Pirmā diena",
+			"until": "Pēdējā diena",
+			"save": "Saglabāt prombūtni",
+			"saved": "Prombūtne saglabāta.",
+			"deleted": "Prombūtne dzēsta.",
+			"order": "Pēdējā diena nevar būt pirms pirmās.",
+			"tooLong": "Prombūtne ilgst ne vairāk kā {max} dienas.",
+			"past": "Pēdējā diena jau ir pagājusi.",
+			"overlap": "Cita prombūtne tajā pašā vietā jau aptver dažas no šīm dienām.",
+			"tooMany": "Prombūtņu ir pārāk daudz. Vispirms dzēsiet kādu.",
+			"status": {
+				"scheduled": "Jūsu lapā redzama, sākot ar: {date}",
+				"announced": "Paziņota jūsu lapā",
+				"running": "Notiek pašlaik"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Slēgts",
+		"allDay": "Atvērts visu diennakti",
+		"byAppointment": "Tikai pēc pieraksta",
+		"away": "Prombūtne: {from} – {until}",
+		"awayDay": "Prombūtne: {from}",
+		"closedDates": "Slēgts: {from} – {until}",
+		"closedDay": "Slēgts: {from}",
+		"awayUntil": "Prombūtne, pēdējā diena: {date}",
+		"closedUntil": "Slēgts, pēdējā diena: {date}",
+		"emergency": "Ja apdraudēta dzīvība, zvaniet {numbers}."
 	},
 	"Admin": {
 		"claims": {

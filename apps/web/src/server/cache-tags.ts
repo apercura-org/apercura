@@ -5,6 +5,8 @@ import {
 	SITEMAP_CACHE_TAG,
 } from "@apercura/core/revalidation";
 
+const SCHEDULE_TAG_PREFIX = "schedule:";
+
 /**
  * Cache tags shared with the import (`packages/etl`), which enqueues them in
  * `directory.invalidation_outbox` and sends them to `/api/revalidate`.
@@ -40,6 +42,12 @@ export const cacheTags = {
 	 */
 	duty: (country: string, placeId?: number | null) => dutyCacheTag(country, placeId),
 	/**
+	 * A practitioner's opening hours and absences (`getPractitionerSchedule`, `getAwayDates`):
+	 * the app expires it on an owner's edit, and `jobs:tick absences` on the day an absence is
+	 * announced, starts or ends. The import never sends it.
+	 */
+	schedule: (practitionerId: number) => `${SCHEDULE_TAG_PREFIX}${practitionerId}`,
+	/**
 	 * Every sitemap query: expired when the app changes what is indexable, and sent by the
 	 * import with any change.
 	 */
@@ -61,10 +69,14 @@ export const cacheTags = {
  * import that touches 400,000 pages never makes every visitor wait. The sitemaps are expired
  * at once (`expire: 0`): the next request reads the new data. A crawler rarely comes back
  * for them, and the copy it would get otherwise is the one from before the import. So are the
- * pharmacies on duty: an old copy would send someone to a pharmacy that is closed tonight.
+ * pharmacies on duty: an old copy would send someone to a pharmacy that is closed tonight, and
+ * a practitioner's absences, for the same reason.
  */
 export function revalidationProfile(tag: string): "max" | { expire: number } {
-	return tag === cacheTags.sitemap || tag === REGISTRY_CACHE_TAG || isDutyCacheTag(tag)
+	return tag === cacheTags.sitemap ||
+		tag === REGISTRY_CACHE_TAG ||
+		isDutyCacheTag(tag) ||
+		tag.startsWith(SCHEDULE_TAG_PREFIX)
 		? { expire: 0 }
 		: "max";
 }

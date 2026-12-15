@@ -994,6 +994,7 @@
 				"home": "Teie keskkond",
 				"security": "Turvalisus",
 				"page": "Teie leht",
+				"schedule": "Ajad ja puudumised",
 				"adminClaims": "Ülevõtmistaotlused",
 				"adminReports": "Teated",
 				"today": "Täna",
@@ -1609,6 +1610,69 @@
 			"postcode": "Eesti postiindeksis on 5 numbrit.",
 			"invalid": "See väärtus ei kehti."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Ajad ja puudumised · Apercura",
+		"title": "Ajad ja puudumised",
+		"lead": "Teie lahtiolekuajad, puhkused ja ajutised sulgemised nii, nagu avalik leht neid näitab.",
+		"hours": {
+			"heading": "Lahtiolekuajad",
+			"lead": "Tavaline nädal igas kohas. Aegadeta päev kuvatakse suletuna.",
+			"hidden": "Teie lehel peidetud",
+			"day": "Päev",
+			"hours": "Ajad",
+			"opens": "avamine",
+			"closes": "sulgemine",
+			"add": "Lisa ajad",
+			"copy": "Kopeeri teistele päevadele",
+			"copyTo": "Kopeeri need ajad päevadele",
+			"copySubmit": "Kopeeri",
+			"midnight": "Kesköö jaoks sisestage sulgemisajaks 00:00.",
+			"note": "Märkus patsientidele (valikuline)",
+			"noteHint": "Kuni {max} tähemärki, näiteks kuidas teiega väljaspool neid aegu ühendust saada.",
+			"save": "Salvesta ajad",
+			"order": "Sulgemisaeg peab olema pärast avamisaega.",
+			"overlap": "Need ajad kattuvad.",
+			"missing": "Sisestage nii avamis- kui ka sulgemisaeg."
+		},
+		"absences": {
+			"heading": "Puudumised ja sulgemised",
+			"lead": "Puhkus, koolitus, remont. Teie leht teatab neist {days} päeva enne algust ja lõpetab, kui need lõpevad.",
+			"empty": "Ühtegi puudumist pole plaanis.",
+			"add": "Lisa puudumine",
+			"edit": "Muuda",
+			"editTitle": "Muuda puudumist",
+			"delete": "Kustuta",
+			"place": "Koht",
+			"everyPlace": "Kõik kohad",
+			"from": "Esimene päev",
+			"until": "Viimane päev",
+			"save": "Salvesta puudumine",
+			"saved": "Puudumine on salvestatud.",
+			"deleted": "Puudumine on kustutatud.",
+			"order": "Viimane päev ei saa olla enne esimest.",
+			"tooLong": "Puudumine kestab kuni {max} päeva.",
+			"past": "Viimane päev on juba möödas.",
+			"overlap": "Teine puudumine katab samas kohas juba osa neist päevadest.",
+			"tooMany": "Puudumisi on liiga palju. Kustutage enne mõni.",
+			"status": {
+				"scheduled": "Nähtav teie lehel alates: {date}",
+				"announced": "Teie lehel teatatud",
+				"running": "Kestab praegu"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Suletud",
+		"allDay": "Avatud ööpäev läbi",
+		"byAppointment": "Ainult kokkuleppel",
+		"away": "Ära {from} – {until}",
+		"awayDay": "Ära {from}",
+		"closedDates": "Suletud {from} – {until}",
+		"closedDay": "Suletud {from}",
+		"awayUntil": "Ära kuni {date}",
+		"closedUntil": "Suletud kuni {date}",
+		"emergency": "Eluohtlikus olukorras helistage {numbers}."
 	},
 	"Admin": {
 		"claims": {

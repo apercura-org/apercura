@@ -55,6 +55,7 @@ export async function ProShell({
 		...(context && context.pages.length > 0
 			? [
 					{ href: PRO_ROUTES.pageEditor, label: t("app.nav.page") },
+					{ href: PRO_ROUTES.schedule, label: t("app.nav.schedule") },
 					{ href: PRO_ROUTES.stats, label: t("app.nav.stats") },
 					{ href: PRO_ROUTES.share, label: t("app.nav.share") },
 				]

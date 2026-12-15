@@ -917,6 +917,7 @@
 				"home": "Svæðið ykkar",
 				"security": "Öryggi",
 				"page": "Síðan ykkar",
+				"schedule": "Opnunartími og fjarvera",
 				"adminClaims": "Yfirtökur",
 				"adminReports": "Villutilkynningar",
 				"today": "Í dag",
@@ -1489,6 +1490,69 @@
 			"postcode": "Íslenskt póstnúmer hefur 3 tölustafi (til dæmis 101).",
 			"invalid": "Gildið er ekki gilt."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Opnunartími og fjarvera · Apercura",
+		"title": "Opnunartími og fjarvera",
+		"lead": "Opnunartími ykkar, frí og tímabundnar lokanir, eins og opinbera síðan sýnir.",
+		"hours": {
+			"heading": "Opnunartími",
+			"lead": "Venjuleg vika á hverjum stað. Dagur án tíma birtist sem lokaður.",
+			"hidden": "Falinn á síðunni ykkar",
+			"day": "Dagur",
+			"hours": "Tímar",
+			"opens": "opnar",
+			"closes": "lokar",
+			"add": "Bæta við tíma",
+			"copy": "Afrita á aðra daga",
+			"copyTo": "Afrita þessa tíma á",
+			"copySubmit": "Afrita",
+			"midnight": "Skrifið 00:00 sem lokunartíma fyrir miðnætti.",
+			"note": "Athugasemd til sjúklinga (valfrjálst)",
+			"noteHint": "Mest {max} stafir, til dæmis hvernig ná má í ykkur utan þessa tíma.",
+			"save": "Vista tímana",
+			"order": "Hver lokunartími verður að vera á eftir opnunartíma.",
+			"overlap": "Þessir tímar skarast.",
+			"missing": "Skrifið bæði opnunartíma og lokunartíma."
+		},
+		"absences": {
+			"heading": "Fjarvera og lokanir",
+			"lead": "Frí, námskeið, framkvæmdir. Síðan ykkar tilkynnir þær {days} dögum áður en þær hefjast og hættir þegar þeim lýkur.",
+			"empty": "Engin fjarvera er fyrirhuguð.",
+			"add": "Bæta við fjarveru",
+			"edit": "Breyta",
+			"editTitle": "Breyta fjarverunni",
+			"delete": "Eyða",
+			"place": "Staður",
+			"everyPlace": "Allir staðir",
+			"from": "Fyrsti dagur",
+			"until": "Síðasti dagur",
+			"save": "Vista fjarveruna",
+			"saved": "Fjarveran var vistuð.",
+			"deleted": "Fjarverunni var eytt.",
+			"order": "Síðasti dagurinn getur ekki verið á undan þeim fyrsta.",
+			"tooLong": "Fjarvera varir mest {max} daga.",
+			"past": "Síðasti dagurinn er þegar liðinn.",
+			"overlap": "Önnur fjarvera nær þegar yfir suma þessara daga á sama stað.",
+			"tooMany": "Of margar fjarverur eru skráðar. Eyðið einni fyrst.",
+			"status": {
+				"scheduled": "Birtist á síðunni ykkar frá {date}",
+				"announced": "Tilkynnt á síðunni ykkar",
+				"running": "Stendur yfir"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Lokað",
+		"allDay": "Opið allan sólarhringinn",
+		"byAppointment": "Aðeins eftir samkomulagi",
+		"away": "Fjarvera frá {from} til {until}",
+		"awayDay": "Fjarvera {from}",
+		"closedDates": "Lokað frá {from} til {until}",
+		"closedDay": "Lokað {from}",
+		"awayUntil": "Fjarvera til og með {date}",
+		"closedUntil": "Lokað til og með {date}",
+		"emergency": "Hringið í {numbers} í lífshættu."
 	},
 	"Gdpr": {
 		"about": "Um síðu",

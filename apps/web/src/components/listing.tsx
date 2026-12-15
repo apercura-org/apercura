@@ -9,7 +9,7 @@ import { Fact, FactList, ProvenanceNote } from "@apercura/ui";
 import { getTranslations } from "next-intl/server";
 import { type CountLink, LinkColumns, ShortList } from "~/components/link-columns";
 import { PageSection } from "~/components/page-frame";
-import { ResultAction, ResultItem, ResultList } from "~/components/results";
+import { AwayNote, ResultAction, ResultItem, ResultList } from "~/components/results";
 import { marketOf } from "~/i18n/locales";
 import { getPathname, type Href, Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
@@ -31,6 +31,7 @@ import { datedSources, sourceDatesLine } from "~/lib/source-dates";
 import { getListingCoverage } from "~/server/queries/hubs";
 import type { ListedPractitioner } from "~/server/queries/landing";
 import { getImportStatus } from "~/server/queries/registry";
+import { getAwayDates } from "~/server/queries/schedule";
 import { getSwissRegistries } from "~/server/queries/swiss-coverage";
 import type { LandingPayload } from "~/server/queries/types";
 
@@ -211,6 +212,7 @@ export async function PractitionerResults({
 	const labels = await getTaxonomyLabels(locale);
 	const bySector = listingHasBillingSectors(listingSlug);
 	const billing = showsBillingFacts(locale);
+	const away = rows.length > 0 ? await getAwayDates(rows.map((row) => row.id)) : {};
 	const notProvided = tP("notProvided");
 	const country = marketOf(locale);
 	const carteVitale = (value: boolean | null) =>
@@ -225,6 +227,7 @@ export async function PractitionerResults({
 				// A French establishment of FINESS+ (#323) is its own place: its kind, no fees, and its
 				// own phone as the next step.
 				const establishment = isEstablishmentRow(row);
+				const awayUntil = away[row.id];
 				const occupation = [
 					labels.occupation(row.listingSlug, genderOf(row.civilityCode)),
 					// A UK practice, Czech facility, Spanish centre or Croatian institution is its premises: no
@@ -250,18 +253,24 @@ export async function PractitionerResults({
 						occupation={occupation}
 						siteName={establishment ? null : row.siteName}
 						address={address}
-						notes={
-							billing && !establishment
-								? [
-										<span key="fees" className="text-ink-muted">
-											{t(bySector ? "rowFacts" : "rowFactsAgreement", {
-												sector: sector ?? notProvided,
-												carteVitale: carteVitale(row.carteVitale) ?? notProvided,
-											})}
-										</span>,
-									]
-								: undefined
-						}
+						notes={[
+							awayUntil ? (
+								<AwayNote
+									key="away"
+									locale={locale}
+									until={awayUntil}
+									closes={listsPractices(country) || isHrFacilityListingSlug(row.listingSlug)}
+								/>
+							) : null,
+							billing && !establishment ? (
+								<span key="fees" className="text-ink-muted">
+									{t(bySector ? "rowFacts" : "rowFactsAgreement", {
+										sector: sector ?? notProvided,
+										carteVitale: carteVitale(row.carteVitale) ?? notProvided,
+									})}
+								</span>
+							) : null,
+						]}
 						action={
 							<ResultAction
 								locale={locale}

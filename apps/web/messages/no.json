@@ -1117,6 +1117,69 @@
 			"invalid": "Denne verdien er ikke gyldig."
 		}
 	},
+	"ScheduleEditor": {
+		"metaTitle": "Åpningstider og fravær · Apercura",
+		"title": "Åpningstider og fravær",
+		"lead": "Åpningstidene, ferien og midlertidige stenginger, slik den offentlige siden viser dem.",
+		"hours": {
+			"heading": "Åpningstider",
+			"lead": "Den vanlige uken på hvert sted. En dag uten tider vises som stengt.",
+			"hidden": "Skjult på siden deres",
+			"day": "Dag",
+			"hours": "Tider",
+			"opens": "åpner",
+			"closes": "stenger",
+			"add": "Legg til tider",
+			"copy": "Kopier til andre dager",
+			"copyTo": "Kopier disse tidene til",
+			"copySubmit": "Kopier",
+			"midnight": "Skriv 00:00 som stengetid for midnatt.",
+			"note": "Merknad til pasientene (valgfritt)",
+			"noteHint": "Høyst {max} tegn, for eksempel hvordan dere nås utenom disse tidene.",
+			"save": "Lagre tidene",
+			"order": "Hver stengetid må komme etter åpningstiden.",
+			"overlap": "Disse tidene overlapper.",
+			"missing": "Skriv inn både åpningstid og stengetid."
+		},
+		"absences": {
+			"heading": "Fravær og stenginger",
+			"lead": "Ferie, kurs, ombygging. Siden varsler dem {days} dager før de begynner og slutter når de er over.",
+			"empty": "Ingen fravær planlagt.",
+			"add": "Legg til fravær",
+			"edit": "Endre",
+			"editTitle": "Endre fraværet",
+			"delete": "Slett",
+			"place": "Sted",
+			"everyPlace": "Alle steder",
+			"from": "Første dag",
+			"until": "Siste dag",
+			"save": "Lagre fraværet",
+			"saved": "Fraværet er lagret.",
+			"deleted": "Fraværet er slettet.",
+			"order": "Den siste dagen kan ikke være før den første.",
+			"tooLong": "Et fravær varer høyst {max} dager.",
+			"past": "Den siste dagen er allerede passert.",
+			"overlap": "Et annet fravær dekker allerede noen av disse dagene på samme sted.",
+			"tooMany": "Det er for mange fravær. Slett ett først.",
+			"status": {
+				"scheduled": "Vises på siden deres fra {date}",
+				"announced": "Varslet på siden deres",
+				"running": "Pågår"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Stengt",
+		"allDay": "Døgnåpent",
+		"byAppointment": "Bare etter avtale",
+		"away": "Borte fra {from} til {until}",
+		"awayDay": "Borte {from}",
+		"closedDates": "Stengt fra {from} til {until}",
+		"closedDay": "Stengt {from}",
+		"awayUntil": "Borte til og med {date}",
+		"closedUntil": "Stengt til og med {date}",
+		"emergency": "Ring {numbers} ved fare for liv."
+	},
 	"Gdpr": {
 		"about": "Om siden til",
 		"rpps": "Sidens organisasjonsnummer",
@@ -2112,6 +2175,7 @@
 				"home": "Området deres",
 				"security": "Sikkerhet",
 				"page": "Siden deres",
+				"schedule": "Åpningstider og fravær",
 				"adminClaims": "Overtakelser",
 				"adminReports": "Feilmeldinger",
 				"today": "I dag",

@@ -28,6 +28,7 @@ const ROUTE_GROUPS = [
 	[
 		"/fr/pro/tableau-de-bord",
 		"/fr/pro/page",
+		"/fr/pro/horaires",
 		"/fr/pro/revendiquer",
 		"/fr/pro/statistiques",
 		"/fr/pro/partager",
@@ -44,6 +45,7 @@ const ROUTE_GROUPS = [
 	[
 		"/ie/pro/tableau-de-bord",
 		"/ie/pro/page",
+		"/ie/pro/horaires",
 		"/ie/pro/admin/signalements",
 		"/ie/pro/admin/contacts",
 		"/gb/pro/page",

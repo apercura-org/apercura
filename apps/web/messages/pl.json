@@ -870,6 +870,7 @@
 				"home": "Twoja strefa",
 				"security": "Bezpieczeństwo",
 				"page": "Twoja strona",
+				"schedule": "Godziny i nieobecności",
 				"adminClaims": "Wnioski o przejęcie",
 				"adminReports": "Zgłoszenia",
 				"today": "Dzisiaj",
@@ -1484,6 +1485,69 @@
 			"postcode": "Kod pocztowy ma postać 00-000.",
 			"invalid": "Ta wartość jest nieprawidłowa."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Godziny i nieobecności · Apercura",
+		"title": "Godziny i nieobecności",
+		"lead": "Godziny otwarcia, urlopy i tymczasowe zamknięcia, tak jak pokazuje je Twoja strona publiczna.",
+		"hours": {
+			"heading": "Godziny otwarcia",
+			"lead": "Zwykły tydzień w każdym miejscu. Dzień bez godzin jest pokazywany jako zamknięty.",
+			"hidden": "Ukryte na Twojej stronie",
+			"day": "Dzień",
+			"hours": "Godziny",
+			"opens": "otwarcie",
+			"closes": "zamknięcie",
+			"add": "Dodaj godziny",
+			"copy": "Skopiuj na inne dni",
+			"copyTo": "Skopiuj te godziny na",
+			"copySubmit": "Skopiuj",
+			"midnight": "Północ wpisz jako 00:00 w godzinie zamknięcia.",
+			"note": "Uwaga dla pacjentów (opcjonalnie)",
+			"noteHint": "Najwyżej {max} znaków, na przykład jak się skontaktować poza tymi godzinami.",
+			"save": "Zapisz godziny",
+			"order": "Godzina zamknięcia musi być późniejsza niż godzina otwarcia.",
+			"overlap": "Te godziny się nakładają.",
+			"missing": "Wpisz godzinę otwarcia i godzinę zamknięcia."
+		},
+		"absences": {
+			"heading": "Nieobecności i zamknięcia",
+			"lead": "Urlop, szkolenie, remont. Twoja strona zapowiada je {days} dni przed rozpoczęciem i przestaje, gdy się skończą.",
+			"empty": "Nie zaplanowano żadnej nieobecności.",
+			"add": "Dodaj nieobecność",
+			"edit": "Zmień",
+			"editTitle": "Zmień nieobecność",
+			"delete": "Usuń",
+			"place": "Miejsce",
+			"everyPlace": "Wszystkie miejsca",
+			"from": "Pierwszy dzień",
+			"until": "Ostatni dzień",
+			"save": "Zapisz nieobecność",
+			"saved": "Nieobecność zapisana.",
+			"deleted": "Nieobecność usunięta.",
+			"order": "Ostatni dzień nie może poprzedzać pierwszego.",
+			"tooLong": "Nieobecność trwa najwyżej {max} dni.",
+			"past": "Ostatni dzień już minął.",
+			"overlap": "Inna nieobecność obejmuje już część tych dni w tym samym miejscu.",
+			"tooMany": "Nieobecności jest zbyt wiele. Najpierw usuń jedną z nich.",
+			"status": {
+				"scheduled": "Na Twojej stronie od {date}",
+				"announced": "Zapowiedziana na Twojej stronie",
+				"running": "Trwa"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Zamknięte",
+		"allDay": "Otwarte całą dobę",
+		"byAppointment": "Tylko po umówieniu wizyty",
+		"away": "Nieobecność od {from} do {until}",
+		"awayDay": "Nieobecność {from}",
+		"closedDates": "Zamknięte od {from} do {until}",
+		"closedDay": "Zamknięte {from}",
+		"awayUntil": "Nieobecność do {date}",
+		"closedUntil": "Zamknięte do {date}",
+		"emergency": "W razie zagrożenia życia zadzwoń pod {numbers}."
 	},
 	"Admin": {
 		"claims": {
