@@ -15351,7 +15351,7 @@
 		"pharmacyHeading": "On duty",
 		"pharmacyIntro": "When this pharmacy stays open while the others are closed, from the official rota.",
 		"hoursNote": {
-			"cy-diimereyonta": "The rota names the pharmacies on duty, not their hours: these are the law’s (the decree on the opening hours of pharmacies, Κ.Δ.Π. 210/2022 as amended), 13:30 to 22:00 from Monday to Saturday and 08:00 to 22:00 on Sunday, until 23:00 from May to September. From closing time to 08:00 the pharmacist on duty takes urgent prescriptions by telephone: that night service is not shown here. On a public holiday that falls on a weekday, the pharmacy on duty may open earlier than shown."
+			"cy-diimereyonta": "The rota names the pharmacies on duty, not their hours: these are the law’s (the decree on the opening hours of pharmacies, Κ.Δ.Π. 210/2022 as amended), 13:30 to 22:00 from Monday to Saturday and 08:00 to 22:00 on Sunday, until 23:00 from May to September; from October 2026 to April 2027, the holidays the Pharmacy Council’s notice lists keep Sunday’s hours. From closing time to 08:00 the pharmacist on duty takes urgent prescriptions by telephone: that night service is not shown here. On another public holiday that falls on a weekday, the pharmacy on duty may open earlier than shown."
 		}
 	},
 	"DutyInfo": {
@@ -15854,7 +15854,7 @@
 				}
 			},
 			"notes": {
-				"winterHours": "From 1 October 2026 to 30 April 2027, the duty pharmacy is open 13:30–15:00 and 18:30–22:00 (Wednesdays and Saturdays 13:30–22:00), and 08:00–22:00 on Sundays and the listed holidays.",
+				"winterHours": "From 1 October 2026 to 30 April 2027, the duty pharmacy is open 13:30–15:00 and 18:30–22:00 (Wednesdays and Saturdays 13:30–22:00), and 08:00–22:00 on Sundays and on the holidays the notice lists: 1 and 28 October, 25 and 26 December, 1 and 6 January, 15 and 25 March and 1 April.",
 				"nightOnCall": "From 22:00 to 08:00, the duty pharmacist must be reachable by phone to fill any prescription judged urgent; the number is posted in a lit window before closing.",
 				"unavailableProduct": "If a prescribed product is unavailable at every duty pharmacy, it is marked “Μη διαθέσιμο φαρμακευτικό προϊόν” and any pharmacy may then open to fill it, except for controlled drugs."
 			},

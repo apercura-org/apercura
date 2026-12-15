@@ -1110,7 +1110,8 @@ export type DutyPharmacyInput = AddressInput & {
  * dated `OpeningHoursSpecification`s (`validFrom`, `validThrough`): opening hours Apercura prints
  * only from a source that states them. A rota names the pharmacy on duty and the day; the hours
  * are the rota's own or, where it gives none (Cyprus), the law's that it applies (the decree on
- * pharmacies' opening hours, `CY_DUTY_HOURS`). A duty past midnight closes before it opens, on
+ * pharmacies' opening hours, `CY_DUTY_HOURS`, Sunday's on the holidays of the Pharmacy
+ * Council's notice, `CY_DUTY_HOLIDAYS`). A duty past midnight closes before it opens, on
  * the next day, as schema.org reads it.
  */
 export function dutyListNode(input: {

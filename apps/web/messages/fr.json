@@ -15353,7 +15353,7 @@
 		"pharmacyHeading": "Gardes",
 		"pharmacyIntro": "Quand cette pharmacie reste ouverte alors que les autres sont fermées, d’après le tableau de garde officiel.",
 		"hoursNote": {
-			"cy-diimereyonta": "Le tableau de garde désigne les pharmacies de garde, pas leurs horaires : ce sont ceux de la loi (le décret sur les heures d’ouverture des pharmacies, Κ.Δ.Π. 210/2022 modifié), de 13 h 30 à 22 h du lundi au samedi et de 8 h à 22 h le dimanche, jusqu’à 23 h de mai à septembre. De la fermeture à 8 h, le pharmacien de garde répond par téléphone aux ordonnances urgentes : ce service de nuit n’est pas indiqué ici. Un jour férié de semaine, la pharmacie de garde peut ouvrir plus tôt qu’indiqué."
+			"cy-diimereyonta": "Le tableau de garde désigne les pharmacies de garde, pas leurs horaires : ce sont ceux de la loi (le décret sur les heures d’ouverture des pharmacies, Κ.Δ.Π. 210/2022 modifié), de 13 h 30 à 22 h du lundi au samedi et de 8 h à 22 h le dimanche, jusqu’à 23 h de mai à septembre ; d’octobre 2026 à avril 2027, les jours fériés que liste l’avis du Conseil de la pharmacie suivent les horaires du dimanche. De la fermeture à 8 h, le pharmacien de garde répond par téléphone aux ordonnances urgentes : ce service de nuit n’est pas indiqué ici. Un autre jour férié de semaine, la pharmacie de garde peut ouvrir plus tôt qu’indiqué."
 		}
 	},
 	"DutyInfo": {
@@ -15856,7 +15856,7 @@
 				}
 			},
 			"notes": {
-				"winterHours": "Du 1er octobre 2026 au 30 avril 2027, la pharmacie de garde est ouverte de 13 h 30 à 15 h et de 18 h 30 à 22 h (le mercredi et le samedi de 13 h 30 à 22 h), et de 8 h à 22 h le dimanche et les jours fériés indiqués dans la liste.",
+				"winterHours": "Du 1er octobre 2026 au 30 avril 2027, la pharmacie de garde est ouverte de 13 h 30 à 15 h et de 18 h 30 à 22 h (le mercredi et le samedi de 13 h 30 à 22 h), et de 8 h à 22 h le dimanche et les jours fériés que liste l’avis : les 1er et 28 octobre, 25 et 26 décembre, 1er et 6 janvier, 15 et 25 mars et le 1er avril.",
 				"nightOnCall": "De 22 h à 8 h, le pharmacien de garde doit être joignable par téléphone pour délivrer toute ordonnance jugée urgente ; le numéro est affiché dans une vitrine éclairée avant la fermeture.",
 				"unavailableProduct": "Si un produit prescrit n’est disponible dans aucune pharmacie de garde, il est marqué « Μη διαθέσιμο φαρμακευτικό προϊόν » et n’importe quelle pharmacie peut alors ouvrir pour le délivrer, sauf pour les stupéfiants."
 			},
