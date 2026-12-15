@@ -15755,9 +15755,6 @@
 			"notes": {
 				"dutyHours": "Nach dem Gesetz umfasst ein Nachtdienst nur 2 aufeinanderfolgende Stunden zwischen 19:00 und 23:00 Uhr und ein Dienst an einem freien Tag 4 aufeinanderfolgende Stunden zwischen 10:00 und 18:00 Uhr; der Kreisvorstand kann längere Zeiten festlegen.",
 				"nightCare": "Die nächtliche und Feiertagsversorgung (nocna i świąteczna opieka zdrowotna) läuft werktags von 18:00 bis 8:00 Uhr und an Feiertagen rund um die Uhr, ohne Bindung an ein Einzugsgebiet."
-			},
-			"emergency": {
-				"tpk": "Teleberatungsplattform für den Erstkontakt: Montag bis Freitag 18:00–8:00 Uhr, an Wochenenden und Feiertagen 8:00–8:00 Uhr"
 			}
 		},
 		"NO": {

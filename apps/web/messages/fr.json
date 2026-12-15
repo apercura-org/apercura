@@ -15753,9 +15753,6 @@
 			"notes": {
 				"dutyHours": "Selon la loi, une garde de nuit ne dure que 2 heures consécutives entre 19 h et 23 h, et une garde un jour chômé 4 heures consécutives entre 10 h et 18 h ; le conseil de district peut fixer des horaires plus longs.",
 				"nightCare": "Les soins de nuit et des jours fériés (nocna i świąteczna opieka zdrowotna) sont assurés de 18 h à 8 h en semaine et 24 h sur 24 les jours fériés, sans condition de secteur de résidence."
-			},
-			"emergency": {
-				"tpk": "Plateforme de téléconsultation de premier recours : du lundi au vendredi de 18 h à 8 h, le week-end et les jours fériés de 8 h à 8 h"
 			}
 		},
 		"NO": {

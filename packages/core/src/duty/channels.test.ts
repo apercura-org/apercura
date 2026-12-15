@@ -77,6 +77,21 @@ describe("the registry of official duty channels", () => {
 		}
 	});
 
+	it("never offers a line known to be closed", () => {
+		// Poland's Teleplatforma Pierwszego Kontaktu closed on 15 December 2023:
+		// https://www.gov.pl/web/rpp/wazne-od-15-grudnia-2023-r-nie-funkcjonuje-juz-teleplatforma-pierwszego-kontaktu
+		const closed = ["+48800137200"];
+		for (const [country, info] of MARKETS) {
+			const dials = [
+				...allChannels(info).map((channel) => channel.dial),
+				...[...info.emergency, ...info.areas.flatMap((a) => a.emergency ?? [])].map(
+					(entry) => entry.dial,
+				),
+			];
+			for (const dial of closed) expect(dials, country).not.toContain(dial);
+		}
+	});
+
 	it("only replaces or confirms channels its market has", () => {
 		for (const [country, info] of MARKETS) {
 			const ids = new Set(info.channels.map((channel) => channel.id));
