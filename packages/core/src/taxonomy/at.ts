@@ -219,6 +219,7 @@ export const AT_RESERVED_SEGMENTS = [
 	"sitemaps",
 	"_ui",
 	"apotheken-notdienst",
+	"praxisvertretung",
 ] as const;
 
 /** True when `slug` can be served as an Austrian listing page. */

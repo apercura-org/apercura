@@ -25,6 +25,8 @@ const BUDGETS_KB: Record<string, number> = {
 	"/fr/annuaire/75-paris": 60,
 	// The search form's combo boxes and API client load on first interaction.
 	"/fr": 60,
+	// The locum fee split calculator: its form on the server-drawn controls, no Astryx runtime.
+	"/fr/remplacement/calcul-retrocession": 60,
 	// The international home: one small island (the language suggestion).
 	"/": 60,
 	// Switzerland (synthetic fixtures): a facility, a canton's listing, the French home.

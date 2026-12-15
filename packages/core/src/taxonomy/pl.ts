@@ -521,6 +521,7 @@ export const PL_RESERVED_SEGMENTS = [
 	"sitemaps",
 	"_ui",
 	"on-duty-pharmacies",
+	"locum",
 ] as const;
 
 /** True when `slug` can be served as a Polish listing page. */

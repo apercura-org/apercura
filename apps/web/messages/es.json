@@ -261,6 +261,107 @@
 			"un kit para compartir: enlace, código QR y cartel."
 		]
 	},
+	"Retrocession": {
+		"promo": {
+			"heading": "Al final de una sustitución",
+			"body": "La calculadora reparte los honorarios entre el sustituto y el titular de la consulta, con la fórmula a la vista. Sin cuenta, y sus importes no se envían ni se guardan.",
+			"link": "Calcular el reparto de honorarios"
+		},
+		"page": {
+			"metaTitle": "Reparto de honorarios en sustituciones · Apercura",
+			"metaDescription": "Calcule qué parte conservan el sustituto y el titular al final de una sustitución en Francia. Gratis y sin cuenta: sus importes no se envían ni se guardan.",
+			"title": "Reparto de honorarios de una sustitución",
+			"lead": "Lo que el sustituto y el titular de la consulta conservan de los honorarios al final de una sustitución en Francia. El cálculo se hace en su navegador: sus importes no se envían ni se guardan.",
+			"calculatorHeading": "Su cálculo",
+			"noScript": "La calculadora necesita JavaScript, que aquí está desactivado. La fórmula y el ejemplo de más abajo explican el método.",
+			"whatHeading": "¿Qué es el reparto de honorarios?",
+			"what": [
+				"En francés, «rétrocession d’honoraires»: un profesional autónomo entrega a un colega una parte de los honorarios. Al final de una sustitución, una parte corresponde al sustituto y el resto al titular de la consulta.",
+				"La administración tributaria francesa describe el caso de un médico: los pacientes pagan al titular, que después entrega un porcentaje al sustituto. La parte que conserva el titular cubre los gastos de funcionamiento (locales, instalaciones).",
+				"El porcentaje es el que las dos partes escriben en su contrato. El modelo del Colegio de Médicos francés lo deja en blanco y precisa que debe guardar relación con los gastos de la consulta. Esta página no propone ningún porcentaje.",
+				"Las indemnizaciones por desplazamiento se calculan aparte, porque un contrato puede tratarlas de otro modo: un contrato tipo del Colegio de Fisioterapeutas francés las deja íntegramente al sustituto."
+			],
+			"formulaHeading": "La fórmula",
+			"formula": [
+				"Parte del sustituto = total de honorarios × porcentaje del sustituto, redondeado al céntimo.",
+				"Parte del titular = total de honorarios − parte del sustituto.",
+				"Las indemnizaciones por desplazamiento siguen la misma fórmula, con su propio porcentaje.",
+				"Un importe fijo por día se multiplica por el número de días y pasa de la parte que lo paga a la que lo recibe."
+			],
+			"rounding": "El redondeo se hace una sola vez, sobre el total del período y no día por día; el medio céntimo se redondea al alza. Por eso las dos partes siempre suman el total, al céntimo.",
+			"exampleHeading": "Un ejemplo con cifras",
+			"example": "Tres días con {days} de honorarios, una parte del sustituto del {share} y {travel} de indemnizaciones por desplazamiento, de las que el {travelShare} corresponde al sustituto. Estas cifras solo ilustran el cálculo: no son porcentajes habituales.",
+			"booksHeading": "Qué conservar para la contabilidad",
+			"books": [
+				"Los honorarios entregados a un colega se deducen de los ingresos de quien los paga, siempre que se declaren.",
+				"Quien los paga los declara a la administración tributaria cuando superan 2400 € al año para un mismo beneficiario (DSN o declaración DAS2) y conserva los documentos contables que justifican el importe anual.",
+				"En el régimen de «déclaration contrôlée», el libro diario y los justificantes se conservan seis años."
+			],
+			"disclaimer": "Esta página explica un cálculo. No es asesoramiento jurídico ni fiscal: para su situación, consulte a su colegio profesional o a un asesor contable.",
+			"sourcesIntro": "La información de esta página procede de estas páginas oficiales, en francés. La fecha indica el día en que leímos cada una."
+		},
+		"form": {
+			"feesLegend": "Honorarios de la sustitución",
+			"feesHint": "Todos los honorarios del período, los haya cobrado quien los haya cobrado, sin las indemnizaciones por desplazamiento.",
+			"modeLabel": "Introducir",
+			"modeTotal": "Un total",
+			"modeDaily": "Un importe por día",
+			"total": "Total de honorarios (€)",
+			"day": "Día {number} (€)",
+			"addDay": "Añadir un día",
+			"removeDay": "Quitar el día {number}",
+			"dayHint": "Un día vacío no se cuenta.",
+			"share": "Parte del sustituto sobre los honorarios (%)",
+			"shareHint": "El porcentaje escrito en su contrato.",
+			"travelLegend": "Indemnizaciones por desplazamiento (opcional)",
+			"travelTotal": "Total de indemnizaciones (€)",
+			"travelShare": "Parte del sustituto sobre las indemnizaciones (%)",
+			"travelShareHint": "100 si corresponden íntegramente al sustituto.",
+			"dailyLegend": "Importe fijo por día (opcional)",
+			"dailyHint": "Si su contrato prevé uno, además del porcentaje.",
+			"dailyAmount": "Importe por día (€)",
+			"dailyDays": "Número de días",
+			"dailyDaysCounted": "Multiplicado por el número de días introducidos arriba.",
+			"paidTo": "Se paga",
+			"paidToOwner": "Al titular",
+			"paidToLocum": "Al sustituto",
+			"submit": "Calcular",
+			"resultHeading": "Resultado",
+			"errors": {
+				"amount": {
+					"empty": "Indique un importe.",
+					"invalid": "Escriba el importe en cifras, por ejemplo 1234,56.",
+					"too_large": "El importe supera 10 000 000 €."
+				},
+				"share": {
+					"empty": "Indique el porcentaje previsto en el contrato.",
+					"invalid": "Escriba un porcentaje, por ejemplo 62,5.",
+					"too_large": "El porcentaje no puede superar 100."
+				},
+				"days": {
+					"empty": "Indique el número de días.",
+					"invalid": "Escriba un número entero de días, por ejemplo 5.",
+					"too_large": "Como máximo 366 días."
+				}
+			}
+		},
+		"breakdown": {
+			"locumKeeps": "El sustituto conserva",
+			"ownerKeeps": "El titular conserva",
+			"owes": "Un importe negativo significa que el importe fijo supera las partes de esa persona: debe la diferencia a la otra.",
+			"detail": "El detalle del cálculo",
+			"fees": "Honorarios",
+			"travel": "Indemnizaciones por desplazamiento",
+			"daily": "Importe fijo por día",
+			"result": "Total de cada uno",
+			"sum": "Total: {sum} = {total}",
+			"locum": "Sustituto: {sum} = {amount}",
+			"owner": "Titular: {sum} = {amount}",
+			"dailyToOwner": "{sum} = {total}, del sustituto al titular",
+			"dailyToLocum": "{sum} = {total}, del titular al sustituto",
+			"check": "Comprobación: {sum} = {total}"
+		}
+	},
 	"SearchPage": {
 		"title": "Buscar",
 		"query": "Ha buscado «{who}»",

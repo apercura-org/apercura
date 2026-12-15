@@ -261,6 +261,107 @@
 			"ein Teilen-Paket: Link, QR-Code und Aushang."
 		]
 	},
+	"Retrocession": {
+		"promo": {
+			"heading": "Am Ende einer Praxisvertretung",
+			"body": "Der Rechner teilt die Honorare zwischen Vertretung und Praxisinhaber auf und zeigt die Formel dazu. Ohne Konto, und Ihre Beträge werden weder gesendet noch gespeichert.",
+			"link": "Honoraraufteilung berechnen"
+		},
+		"page": {
+			"metaTitle": "Honoraraufteilung bei Vertretung (Frankreich) · Apercura",
+			"metaDescription": "Berechnen Sie, was Vertretung und Praxisinhaber am Ende einer Praxisvertretung in Frankreich behalten. Kostenlos, ohne Konto, ohne Übertragung der Beträge.",
+			"title": "Honoraraufteilung bei einer Praxisvertretung",
+			"lead": "Was die Vertretung und der Praxisinhaber am Ende einer Praxisvertretung in Frankreich jeweils von den Honoraren behalten. Gerechnet wird in Ihrem Browser: Ihre Beträge werden weder gesendet noch gespeichert.",
+			"calculatorHeading": "Ihre Berechnung",
+			"noScript": "Der Rechner braucht JavaScript, das hier ausgeschaltet ist. Die Formel und das Rechenbeispiel unten zeigen die Methode.",
+			"whatHeading": "Was ist die Honoraraufteilung?",
+			"what": [
+				"Auf Französisch „rétrocession d’honoraires“: Ein Freiberufler gibt einen Teil der Honorare an einen Kollegen weiter. Am Ende einer Vertretung geht ein Teil an die Vertretung, der Rest bleibt beim Praxisinhaber.",
+				"Die französische Steuerverwaltung beschreibt den Fall eines Arztes: Die Patienten zahlen an den Praxisinhaber, der anschließend einen Prozentsatz an die Vertretung weitergibt. Der Teil, den der Inhaber behält, deckt die laufenden Kosten (Räume, Ausstattung).",
+				"Den Prozentsatz legen beide Seiten in ihrem Vertrag fest. Der Mustervertrag der französischen Ärztekammer lässt ihn offen und hält fest, dass er im Verhältnis zu den Kosten der Praxis stehen muss. Diese Seite schlägt keinen Satz vor.",
+				"Wegegelder werden getrennt berechnet, weil ein Vertrag sie anders behandeln kann: Ein Mustervertrag der französischen Physiotherapeutenkammer überlässt sie vollständig der Vertretung."
+			],
+			"formulaHeading": "Die Formel",
+			"formula": [
+				"Anteil der Vertretung = Summe der Honorare × Prozentsatz der Vertretung, auf den Cent gerundet.",
+				"Anteil des Inhabers = Summe der Honorare − Anteil der Vertretung.",
+				"Für Wegegelder gilt dieselbe Formel mit eigenem Prozentsatz.",
+				"Ein fester Betrag pro Tag wird mit der Zahl der Tage multipliziert und geht dann von der zahlenden an die empfangende Seite."
+			],
+			"rounding": "Gerundet wird nur einmal, auf die Summe des Zeitraums und nicht Tag für Tag; ein halber Cent wird aufgerundet. Beide Anteile ergeben zusammen deshalb immer genau die Summe, auf den Cent.",
+			"exampleHeading": "Ein Rechenbeispiel",
+			"example": "Drei Tage mit {days} Honorar, ein Anteil der Vertretung von {share} und {travel} Wegegeld, davon {travelShare} für die Vertretung. Diese Zahlen zeigen nur den Rechenweg: Es sind keine üblichen Sätze.",
+			"booksHeading": "Was Sie für die Buchhaltung aufbewahren",
+			"books": [
+				"An einen Kollegen weitergegebene Honorare werden von den Einnahmen der zahlenden Person abgezogen, sofern sie gemeldet sind.",
+				"Die zahlende Person meldet sie der Steuerverwaltung, wenn sie 2.400 € pro Jahr und Empfänger übersteigen (DSN oder Erklärung DAS2), und bewahrt die Buchungsunterlagen auf, die den Jahresbetrag belegen.",
+				"Bei der „déclaration contrôlée“ werden das Tagebuch der Einnahmen und Ausgaben und die Belege sechs Jahre aufbewahrt."
+			],
+			"disclaimer": "Diese Seite erklärt eine Berechnung. Sie ist keine Rechts- oder Steuerberatung: Wenden Sie sich für Ihre Situation an Ihre Berufskammer oder eine Steuerberatung.",
+			"sourcesIntro": "Die Angaben auf dieser Seite stammen von diesen offiziellen Seiten auf Französisch. Das Datum ist der Tag, an dem wir sie gelesen haben."
+		},
+		"form": {
+			"feesLegend": "Honorare der Vertretung",
+			"feesHint": "Alle Honorare des Zeitraums, egal wer sie eingenommen hat, ohne Wegegelder.",
+			"modeLabel": "Eingabe",
+			"modeTotal": "Eine Summe",
+			"modeDaily": "Betrag pro Tag",
+			"total": "Summe der Honorare (€)",
+			"day": "Tag {number} (€)",
+			"addDay": "Tag hinzufügen",
+			"removeDay": "Tag {number} entfernen",
+			"dayHint": "Ein leerer Tag wird nicht gezählt.",
+			"share": "Anteil der Vertretung an den Honoraren (%)",
+			"shareHint": "Der Prozentsatz aus Ihrem Vertrag.",
+			"travelLegend": "Wegegelder (optional)",
+			"travelTotal": "Summe der Wegegelder (€)",
+			"travelShare": "Anteil der Vertretung an den Wegegeldern (%)",
+			"travelShareHint": "100, wenn sie vollständig an die Vertretung gehen.",
+			"dailyLegend": "Fester Betrag pro Tag (optional)",
+			"dailyHint": "Falls Ihr Vertrag einen vorsieht, zusätzlich zum Prozentsatz.",
+			"dailyAmount": "Betrag pro Tag (€)",
+			"dailyDays": "Anzahl der Tage",
+			"dailyDaysCounted": "Multipliziert mit der Zahl der oben eingegebenen Tage.",
+			"paidTo": "Gezahlt an",
+			"paidToOwner": "Den Praxisinhaber",
+			"paidToLocum": "Die Vertretung",
+			"submit": "Berechnen",
+			"resultHeading": "Ergebnis",
+			"errors": {
+				"amount": {
+					"empty": "Geben Sie einen Betrag ein.",
+					"invalid": "Geben Sie den Betrag in Ziffern ein, zum Beispiel 1234,56.",
+					"too_large": "Der Betrag liegt über 10.000.000 €."
+				},
+				"share": {
+					"empty": "Geben Sie den Prozentsatz aus dem Vertrag ein.",
+					"invalid": "Geben Sie einen Prozentsatz ein, zum Beispiel 62,5.",
+					"too_large": "Der Prozentsatz darf 100 nicht übersteigen."
+				},
+				"days": {
+					"empty": "Geben Sie die Anzahl der Tage ein.",
+					"invalid": "Geben Sie eine ganze Zahl von Tagen ein, zum Beispiel 5.",
+					"too_large": "Höchstens 366 Tage."
+				}
+			}
+		},
+		"breakdown": {
+			"locumKeeps": "Die Vertretung behält",
+			"ownerKeeps": "Der Praxisinhaber behält",
+			"owes": "Ein negativer Betrag bedeutet, dass der feste Betrag die Anteile dieser Seite übersteigt: Sie schuldet der anderen die Differenz.",
+			"detail": "Der Rechenweg",
+			"fees": "Honorare",
+			"travel": "Wegegelder",
+			"daily": "Fester Betrag pro Tag",
+			"result": "Summe für jede Seite",
+			"sum": "Summe: {sum} = {total}",
+			"locum": "Vertretung: {sum} = {amount}",
+			"owner": "Praxisinhaber: {sum} = {amount}",
+			"dailyToOwner": "{sum} = {total}, von der Vertretung an den Praxisinhaber",
+			"dailyToLocum": "{sum} = {total}, vom Praxisinhaber an die Vertretung",
+			"check": "Probe: {sum} = {total}"
+		}
+	},
 	"SearchPage": {
 		"title": "Suchen",
 		"query": "Sie suchten nach „{who}“",

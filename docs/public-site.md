@@ -26,6 +26,7 @@ market: its pages live under `/fr`, their interface translations under
 | `/fr/rdv#t={token}` (manage an appointment)    | `/fr-en/rdv#t=…`              | never (`noindex`, no referrer, no cache)                    |
 | `/fr/a-propos`, `/fr/donnees`, …               | `/fr-en/about`, `/fr-en/data` | yes                                                         |
 | `/fr/guides`, `/fr/guides/{slug}`              | `/fr-en/guides/…`             | yes (fr); the articles are French only                      |
+| `/fr/remplacement/calcul-retrocession`         | `/fr-en/locum/…`              | yes (fr); France only, see below                            |
 | `/mcp` (MCP server for AI assistants)          | n/a, not localized            | never (`X-Robots-Tag: noindex`); see [mcp.md](mcp.md)       |
 
 ### Pharmacies on duty
@@ -130,6 +131,21 @@ prerendered; each guide has its own Open Graph image (`/og/guides/{slug}.png`), 
 `pages-0.xml` with their `lastmod` and in the warm-up's `pages` unit; listing and practitioner
 pages link to the guides whose `listings` match ("Guides utiles"). Editorial rules and the
 plan: [docs/guides/editorial-plan.md](guides/editorial-plan.md).
+
+### Locum fee split calculator
+
+`/fr/remplacement/calcul-retrocession` splits the fees of a locum period between the locum and
+the practice owner ("rétrocession d'honoraires"), in France's market only (404 elsewhere); the
+practitioners' page (`/fr/pro`) links to it. The arithmetic is `@apercura/core/retrocession`:
+integer cents, shares in basis points, one rounding (half up) on the total of the period, the
+owner taking the rest, so the two shares always add up to the total.
+
+The calculation runs in the browser: the form sends no request, puts no figure in the URL (its
+boxes have no `name`), and stores nothing. Without JavaScript the form is hidden and the formula
+and the worked example, both rendered on the server, give the method. The page suggests no
+percentage. Each fact it states comes from a page listed in `src/lib/retrocession-sources.ts`
+with the day it was read: read the page again before changing a fact (the DAS2 threshold among
+them), then move its date.
 
 ### The international home
 

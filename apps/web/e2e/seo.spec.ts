@@ -808,6 +808,11 @@ const PAGES: Expected[] = [
 	},
 	{ path: "/fr/pro", robots: "index, follow", types: ["WebPage"] },
 	{
+		path: "/fr/remplacement/calcul-retrocession",
+		robots: "index, follow",
+		types: ["WebPage", "BreadcrumbList"],
+	},
+	{
 		path: "/fr/a-propos",
 		robots: "index, follow",
 		types: ["AboutPage", "BreadcrumbList"],

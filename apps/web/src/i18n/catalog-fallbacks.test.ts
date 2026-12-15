@@ -106,6 +106,8 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	AccessibilityPage: ["FR"],
 	DataPage: ["FR"],
 	Guides: ["FR"],
+	// The locum fee split calculator and its link on the practitioners' page.
+	Retrocession: ["FR"],
 	"taxonomy.mode": ["FR"],
 	"taxonomy.role": ["FR"],
 	"taxonomy.billingSector": ["FR"],
