@@ -1514,16 +1514,26 @@ from 1 October to 30 April, summer from 1 May to 30 September (`cyDutySlot`,
 | Monday–Friday | 13:30–22:00      | 13:30–23:00      | `night`   |
 | Saturday      | 13:30–22:00      | 13:30–23:00      | `weekend` |
 | Sunday        | 08:00–22:00      | 08:00–23:00      | `weekend` |
+| Holiday (1)   | 08:00–22:00      | not listed       | `holiday` |
+
+(1) The fixed holidays of the Pharmacy Council's notice under Κ.Δ.Π. 210/2022,
+335/2024 and 51/2026, para. 3(β), in force from 1 October 2026 to 30 April
+2027, read on the Pharmaceutical Services' page of the rota
+(<https://www.gov.cy/moh-phs/documents/diimereyonta-farmakeia/>, 2026-12-15):
+1 and 28 October, 25 and 26 December, 1 and 6 January, 15 and 25 March and
+1 April, on whatever weekday they fall (`CY_DUTY_HOLIDAYS`, applied only within
+the notice's validity).
 
 On Monday, Tuesday, Thursday and Friday the decree's duty is 13:30–15:00 and
 18:30–22:00 (16:00 and 19:30–23:00 in summer); in between every pharmacy keeps
 its ordinary afternoon hours, the one on duty too, so it is open without a
 break. **Not modelled**: the night from closing time to 08:00, when the
 pharmacist answers urgent prescriptions on their house telephone (not an
-opening, and a number never read); the pharmacies' holidays the decree lists,
-which keep Sunday's hours: a weekday holiday starts at 13:30 here, later than
-the pharmacy opens (an understatement, never a pharmacy shown open when it is
-not).
+opening, and a number never read); the holidays the notice does not list
+(moveable feasts such as Clean Monday or Easter) and those of the summer
+notice, which no list was checked for, or of a notice not yet read: such a
+weekday starts at 13:30 here, later than the pharmacy opens (an understatement,
+never a pharmacy shown open when it is not).
 
 **Places.** A slot is placed in its municipality or community by its town in its
 district (`placeCyDutyTown`): the census name as `etl:cy` places a facility

@@ -15355,7 +15355,7 @@
 		"pharmacyHeading": "Notdienst",
 		"pharmacyIntro": "Wann diese Apotheke offen hat, wenn die anderen zu sind, laut amtlichem Notdienstplan.",
 		"hoursNote": {
-			"cy-diimereyonta": "Der Plan nennt die Apotheken im Notdienst, nicht ihre Zeiten: Diese stehen in der Verordnung über die Öffnungszeiten der Apotheken (Κ.Δ.Π. 210/2022, geändert), montags bis samstags 13:30–22:00 Uhr, sonntags 8:00–22:00 Uhr, von Mai bis September bis 23:00 Uhr. Von Ladenschluss bis 8:00 Uhr nimmt die Notdienst-Apotheke dringende Rezepte telefonisch an: Dieser Nachtdienst ist hier nicht aufgeführt. An einem Feiertag unter der Woche kann sie früher öffnen als angegeben."
+			"cy-diimereyonta": "Der Plan nennt die Apotheken im Notdienst, nicht ihre Zeiten: Diese stehen in der Verordnung über die Öffnungszeiten der Apotheken (Κ.Δ.Π. 210/2022, geändert), montags bis samstags 13:30–22:00 Uhr, sonntags 8:00–22:00 Uhr, von Mai bis September bis 23:00 Uhr; von Oktober 2026 bis April 2027 gelten an den Feiertagen, die die Bekanntmachung des Apothekenrats aufführt, die Sonntagszeiten. Von Ladenschluss bis 8:00 Uhr nimmt die Notdienst-Apotheke dringende Rezepte telefonisch an: Dieser Nachtdienst ist hier nicht aufgeführt. An einem anderen Feiertag unter der Woche kann sie früher öffnen als angegeben."
 		}
 	},
 	"DutyInfo": {
@@ -15861,7 +15861,7 @@
 				}
 			},
 			"notes": {
-				"winterHours": "Vom 1. Oktober 2026 bis zum 30. April 2027 ist die Notdienstapotheke von 13:30 bis 15:00 Uhr und von 18:30 bis 22:00 Uhr geöffnet (mittwochs und samstags 13:30–22:00 Uhr), sonntags und an den aufgeführten Feiertagen 08:00–22:00 Uhr.",
+				"winterHours": "Vom 1. Oktober 2026 bis zum 30. April 2027 ist die Notdienstapotheke von 13:30 bis 15:00 Uhr und von 18:30 bis 22:00 Uhr geöffnet (mittwochs und samstags 13:30–22:00 Uhr), sonntags und an den Feiertagen, die die Bekanntmachung aufführt, 08:00–22:00 Uhr: am 1. und 28. Oktober, 25. und 26. Dezember, 1. und 6. Januar, 15. und 25. März und am 1. April.",
 				"nightOnCall": "Von 22:00 bis 08:00 Uhr muss die Apothekerin oder der Apotheker im Notdienst telefonisch erreichbar sein, um jedes als dringend eingestufte Rezept zu beliefern; die Nummer wird vor Ladenschluss in einem beleuchteten Schaufenster ausgehängt.",
 				"unavailableProduct": "Ist ein verschriebenes Produkt in keiner Notdienstapotheke erhältlich, wird es mit „Μη διαθέσιμο φαρμακευτικό προϊόν“ gekennzeichnet, und jede Apotheke darf dann öffnen, um es abzugeben, außer bei Betäubungsmitteln."
 			},

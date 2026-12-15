@@ -151,11 +151,28 @@ describe("Cyprus's duty hours", () => {
 		// The same in summer: until 23:00.
 		["2027-05-03", "Mon 13:30", "Mon 23:00", "night"],
 		["2027-05-09", "Sun 08:00", "Sun 23:00", "weekend"],
+		// The winter notice's holidays keep Sunday's hours, on a weekday or a Saturday.
+		["2026-12-24", "Thu 13:30", "Thu 22:00", "night"],
+		["2026-12-25", "Fri 08:00", "Fri 22:00", "holiday"],
+		["2026-12-26", "Sat 08:00", "Sat 22:00", "holiday"],
+		["2027-01-06", "Wed 08:00", "Wed 22:00", "holiday"],
+		// Past the notice's validity, no holiday is assumed.
+		["2027-10-01", "Fri 13:30", "Fri 22:00", "night"],
 	])("puts the pharmacy of %s on duty from %s to %s", (date, start, end, kind) => {
 		const slot = cyDutySlot(date);
 		expect(local(slot.startsAt)).toBe(start);
 		expect(local(slot.endsAt)).toBe(end);
 		expect(slot.kind).toBe(kind);
+	});
+
+	it.each([
+		["2026-12-25", "2026-12-25T06:00:00.000Z", "2026-12-25T20:00:00.000Z"],
+		["2026-12-26", "2026-12-26T06:00:00.000Z", "2026-12-26T20:00:00.000Z"],
+	])("keeps the pharmacy of the holiday %s on duty from 08:00 to 22:00", (date, start, end) => {
+		const slot = cyDutySlot(date);
+		expect(new Date(slot.startsAt).toISOString()).toBe(start);
+		expect(new Date(slot.endsAt).toISOString()).toBe(end);
+		expect(slot.kind).toBe("holiday");
 	});
 
 	it("is a registry of the Cypriot market that builds no page", () => {

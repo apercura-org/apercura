@@ -89,7 +89,8 @@ change or the registry's check, the later (never the time of the request).
 Each page shows the pharmacies on duty **now** (or, when none is, when the next duty starts),
 the next 7 days by local day, the areas below it, the notice to call before going with the
 market's emergency numbers (112 and 199), what the rota does not say (Cyprus's hours are the
-decree's: `CY_DUTY_HOURS`), the source's credit and when the rota was last read
+decree's, `CY_DUTY_HOURS`, with Sunday's on the Pharmacy Council's notice's holidays,
+`CY_DUTY_HOLIDAYS`), the source's credit and when the rota was last read
 (`fetched_at`). A pharmacy whose page is published is linked; the call is a `tel:` link of
 44 px. No directions: a rota gives no coordinates, the pharmacy's page has them.
 

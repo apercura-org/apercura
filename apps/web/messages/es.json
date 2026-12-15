@@ -15351,7 +15351,7 @@
 		"pharmacyHeading": "Guardias",
 		"pharmacyIntro": "Cuándo esta farmacia sigue abierta mientras las demás están cerradas, según el cuadrante oficial.",
 		"hoursNote": {
-			"cy-diimereyonta": "El cuadrante designa las farmacias de guardia, no sus horarios: son los de la ley (el decreto sobre el horario de las farmacias, Κ.Δ.Π. 210/2022, modificado), de 13:30 a 22:00 de lunes a sábado y de 8:00 a 22:00 el domingo, hasta las 23:00 de mayo a septiembre. Desde el cierre hasta las 8:00, el farmacéutico de guardia atiende por teléfono las recetas urgentes: ese servicio nocturno no se muestra aquí. En un festivo entre semana, la farmacia de guardia puede abrir antes de lo indicado."
+			"cy-diimereyonta": "El cuadrante designa las farmacias de guardia, no sus horarios: son los de la ley (el decreto sobre el horario de las farmacias, Κ.Δ.Π. 210/2022, modificado), de 13:30 a 22:00 de lunes a sábado y de 8:00 a 22:00 el domingo, hasta las 23:00 de mayo a septiembre; de octubre de 2026 a abril de 2027, los festivos que enumera el aviso del Consejo Farmacéutico siguen el horario del domingo. Desde el cierre hasta las 8:00, el farmacéutico de guardia atiende por teléfono las recetas urgentes: ese servicio nocturno no se muestra aquí. En otro festivo entre semana, la farmacia de guardia puede abrir antes de lo indicado."
 		}
 	},
 	"DutyInfo": {
@@ -15857,7 +15857,7 @@
 				}
 			},
 			"notes": {
-				"winterHours": "Del 1 de octubre de 2026 al 30 de abril de 2027, la farmacia de guardia abre de 13:30 a 15:00 y de 18:30 a 22:00 (los miércoles y sábados, de 13:30 a 22:00), y de 08:00 a 22:00 los domingos y los festivos indicados.",
+				"winterHours": "Del 1 de octubre de 2026 al 30 de abril de 2027, la farmacia de guardia abre de 13:30 a 15:00 y de 18:30 a 22:00 (los miércoles y sábados, de 13:30 a 22:00), y de 08:00 a 22:00 los domingos y los festivos que enumera el aviso: 1 y 28 de octubre, 25 y 26 de diciembre, 1 y 6 de enero, 15 y 25 de marzo y 1 de abril.",
 				"nightOnCall": "De 22:00 a 08:00, el farmacéutico de guardia debe estar localizable por teléfono para dispensar cualquier receta que se considere urgente; el número se anuncia en un escaparate iluminado antes del cierre.",
 				"unavailableProduct": "Si un producto recetado no está disponible en ninguna farmacia de guardia, se marca como «Μη διαθέσιμο φαρμακευτικό προϊόν» y cualquier farmacia puede entonces abrir para dispensarlo, salvo en el caso de los medicamentos controlados."
 			},

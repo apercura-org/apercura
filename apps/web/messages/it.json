@@ -15353,7 +15353,7 @@
 		"pharmacyHeading": "Turni",
 		"pharmacyIntro": "Quando questa farmacia resta aperta mentre le altre sono chiuse, dal calendario ufficiale dei turni.",
 		"hoursNote": {
-			"cy-diimereyonta": "Il calendario indica le farmacie di turno, non i loro orari: sono quelli di legge (il decreto sugli orari di apertura delle farmacie, Κ.Δ.Π. 210/2022 e successive modifiche), dalle 13:30 alle 22:00 dal lunedì al sabato e dalle 8:00 alle 22:00 la domenica, fino alle 23:00 da maggio a settembre. Dalla chiusura alle 8:00 il farmacista di turno risponde per telefono alle ricette urgenti: questo servizio notturno non è indicato qui. In un giorno festivo infrasettimanale la farmacia di turno può aprire prima dell’orario indicato."
+			"cy-diimereyonta": "Il calendario indica le farmacie di turno, non i loro orari: sono quelli di legge (il decreto sugli orari di apertura delle farmacie, Κ.Δ.Π. 210/2022 e successive modifiche), dalle 13:30 alle 22:00 dal lunedì al sabato e dalle 8:00 alle 22:00 la domenica, fino alle 23:00 da maggio a settembre; da ottobre 2026 ad aprile 2027, nei giorni festivi elencati dall’avviso del Consiglio farmaceutico vale l’orario della domenica. Dalla chiusura alle 8:00 il farmacista di turno risponde per telefono alle ricette urgenti: questo servizio notturno non è indicato qui. In un altro giorno festivo infrasettimanale la farmacia di turno può aprire prima dell’orario indicato."
 		}
 	},
 	"DutyInfo": {
@@ -15859,7 +15859,7 @@
 				}
 			},
 			"notes": {
-				"winterHours": "Dal 1° ottobre 2026 al 30 aprile 2027 la farmacia di turno è aperta 13:30–15:00 e 18:30–22:00 (mercoledì e sabato 13:30–22:00), e 8:00–22:00 la domenica e nei giorni festivi indicati.",
+				"winterHours": "Dal 1° ottobre 2026 al 30 aprile 2027 la farmacia di turno è aperta 13:30–15:00 e 18:30–22:00 (mercoledì e sabato 13:30–22:00), e 8:00–22:00 la domenica e nei giorni festivi elencati dall’avviso: 1° e 28 ottobre, 25 e 26 dicembre, 1° e 6 gennaio, 15 e 25 marzo e 1° aprile.",
 				"nightOnCall": "Dalle 22:00 alle 8:00 il farmacista di turno deve essere reperibile per telefono per dispensare qualsiasi ricetta ritenuta urgente; il numero è esposto in una vetrina illuminata prima della chiusura.",
 				"unavailableProduct": "Se un prodotto prescritto non è disponibile in nessuna farmacia di turno, viene contrassegnato con la dicitura «Μη διαθέσιμο φαρμακευτικό προϊόν» e qualsiasi farmacia può allora aprire per dispensarlo, salvo per le sostanze controllate."
 			},
