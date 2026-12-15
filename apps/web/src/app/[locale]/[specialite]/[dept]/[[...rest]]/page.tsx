@@ -1,5 +1,6 @@
 import { LISTING_PAGE_SIZE, landingRoute, pageCount, parsePageSegment } from "@apercura/core";
 import { isDutyListing } from "@apercura/core/duty";
+import { holdsPatientList, publishesNewPatients } from "@apercura/core/new-patients";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -14,6 +15,7 @@ import {
 	PlaceChoice,
 	PractitionerResults,
 } from "~/components/listing";
+import { NewPatientsSearchLink } from "~/components/new-patients";
 import { PageFrame, PageSection } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { Trail, type TrailItem, trailEntries } from "~/components/trail";
@@ -390,6 +392,18 @@ export default async function LandingPage({ params }: Props) {
 					title={t("practitionersHeading", { count })}
 					intro={t("practitionersIntro")}
 				>
+					{count > 1 && holdsPatientList(country, listingSlug) ? (
+						<NewPatientsSearchLink
+							locale={locale}
+							query={{
+								quoi: listing,
+								ou: place.name,
+								lieu: String(place.id),
+							}}
+							ids={data.rows.map((row) => row.id)}
+							listed={publishesNewPatients(country)}
+						/>
+					) : null}
 					<PractitionerResults
 						locale={locale}
 						listingSlug={listingSlug}

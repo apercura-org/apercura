@@ -260,7 +260,15 @@
 		"outsidePlace": "Už vietovės {where} ribų",
 		"bookingOpenSome": "Kai kurios įstaigos priima registraciją internetu: rodome artimiausią laisvą laiką. {phone, select, yes {Į kitas skambinkite.} other {Į kitas kreipkitės tiesiogiai.}}",
 		"notCoveredTitle": "Apercura kol kas neapima {country}",
-		"notCoveredBody": "Kol kas Apercura skelbia šių šalių sveikatos priežiūros įstaigas ir specialistus. Pasirinkite šalį ir ieškokite joje:"
+		"notCoveredBody": "Kol kas Apercura skelbia šių šalių sveikatos priežiūros įstaigas ir specialistus. Pasirinkite šalį ir ieškokite joje:",
+		"newPatients": {
+			"filter": "Tik priimantys naujus pacientus",
+			"all": "Rodyti visus rezultatus",
+			"stated": "Kol kas tai nurodė nedaugelis: šiuose rezultatuose {count}.",
+			"few": "Kol kas tai nurodė nedaugelis.",
+			"emptyTitle": "Niekas čia nenurodė, kad priima naujus pacientus",
+			"emptyBody": "Nieko nenurodžiusieji galbūt jų priima: pasiteiraukite tiesiogiai."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Įstaigos ir adreso kodas",
@@ -1060,6 +1068,17 @@
 				"Jei šios užklausos nesiuntėte, nekreipkite dėmesio į šį laišką: nei puslapis, nei paskyra nebuvo pakeisti."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Ar priimate naujus pacientus? Patvirtinkite informaciją",
+			"title": "Ar priimate naujus pacientus? Patvirtinkite informaciją",
+			"body": [
+				"Sveiki, {name},",
+				"{stated} savo puslapyje nurodėte, ar priimate naujus pacientus. Nepatvirtinus ši informacija po {until} neberodoma.",
+				"Jei niekas nepasikeitė, atverkite savo paskyrą ir pasirinkite „Patvirtinti šiandien“. Jei pasikeitė, pakeiskite informaciją ten pat."
+			],
+			"action": "Atverti mano paskyrą",
+			"notes": ["Atvėrus šią nuorodą niekas nepatvirtinama: tai padarote savo paskyroje."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# perėmimas laukia peržiūros} few {# perėmimai laukia peržiūros} many {# perėmimo laukia peržiūros} other {# perėmimų laukia peržiūros}}",
 			"title": "{count, plural, one {Perėmimas laukia sprendimo} few {# perėmimai laukia sprendimo} many {# perėmimo laukia sprendimo} other {# perėmimų laukia sprendimo}}",
@@ -1539,6 +1558,16 @@
 			"overlap": "Šie laikai persidengia.",
 			"missing": "Įrašykite atidarymo ir uždarymo laiką."
 		},
+		"newPatients": {
+			"heading": "Nauji pacientai",
+			"lead": "Nurodykite, ar kiekvienoje vietoje priimate naujus pacientus. Jūsų puslapis ir paieška tai rodo su data {days} dienų. Patvirtinkite, kad informacija liktų matoma.",
+			"question": "Ar priimate naujus pacientus?",
+			"unstated": "Nenurodau",
+			"save": "Išsaugoti",
+			"confirm": "Patvirtinti šiandien",
+			"until": "Nurodyta {date}. Rodoma iki {until}, jei nepatvirtinsite iš naujo.",
+			"lapsed": "Nurodyta {date} ir nuo tada nepatvirtinta: nebėra rodoma."
+		},
 		"absences": {
 			"heading": "Nedarbo dienos ir uždarymai",
 			"lead": "Atostogos, mokymai, remontas. Jūsų puslapis apie juos praneša likus {days} dienų iki pradžios ir nustoja jiems pasibaigus.",
@@ -1576,7 +1605,14 @@
 		"closedDay": "Uždaryta {from}",
 		"awayUntil": "Nedirba iki {date}",
 		"closedUntil": "Uždaryta iki {date}",
-		"emergency": "Iškilus pavojui gyvybei, skambinkite {numbers}."
+		"emergency": "Iškilus pavojui gyvybei, skambinkite {numbers}.",
+		"newPatients": {
+			"label": "Nauji pacientai",
+			"open": "Priima naujus pacientus",
+			"waitingList": "Naujų pacientų laukiančiųjų sąrašas",
+			"closed": "Nepriima naujų pacientų",
+			"statedOn": "Nurodyta {date}"
+		}
 	},
 	"Admin": {
 		"claims": {

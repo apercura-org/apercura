@@ -7,6 +7,7 @@ import {
 	searchPostcodePrefix,
 } from "@apercura/core";
 import { countryAdapter } from "@apercura/core/country";
+import { publishesNewPatients } from "@apercura/core/new-patients";
 import { CARE_KINDS } from "@apercura/core/taxonomy";
 import type { Sql } from "@apercura/db";
 import type { PendingQuery, Row, TransactionSql } from "postgres";
@@ -16,8 +17,10 @@ import { type NameQuery, nameQueriesOf } from "~/lib/name-query";
 import { OWNER_SHOWS_PHONE } from "~/lib/owner-phone";
 import { isDepartmentCity, isRegionCity, REGION_LISTING_MARKETS } from "~/lib/places";
 import { label } from "~/lib/practitioner-view";
+import { LISTED_AS_TAKING_NEW_PATIENTS } from "~/lib/slovenian-practice";
 import { bookingEnabled } from "../booking/config";
 import { getSql } from "../db";
+import { shownPlaces, stillShown } from "../schedule/read";
 
 /**
  * Search queries. Search is dynamic and never cached as a page: these run on
@@ -1157,6 +1160,8 @@ export type SearchResult = PractitionerSuggestion & {
 	practiceKind: string | null;
 	/** The place shown is inside the searched place (always, when one was given). */
 	inPlace: boolean;
+	/** The place shown: what its owner states of it is read by it. */
+	siteId: number | null;
 	siteName: string | null;
 	/**
 	 * E.164 phone of the place shown, when the registry publishes one and the page's owner has not
@@ -1176,23 +1181,17 @@ export type SearchResult = PractitionerSuggestion & {
 	/** Next free online slot (bookable practitioners only) and the time zone it is read in. */
 	nextFreeAt: Date | null;
 	bookingTimeZone: string | null;
+	/**
+	 * Slovenia: whether the doctor takes new patients, as the insurer's list says; null elsewhere
+	 * and when no list says.
+	 */
+	acceptsNewPatients: boolean | null;
 };
 
 export const SEARCH_PAGE_SIZE = 20;
 
-/**
- * One page of results. Filters combine: a name (`nameMatch`), a listing slug, a
- * place (any of the practitioner's places, its arrondissement's city or its
- * department), the places of care a name names (`siteIds`, `practiceSitesNamed`: the
- * practitioners who work there). Ordered by distance near a point, else by name similarity,
- * else alphabetically. Returns one extra row to tell whether a next page exists.
- *
- * The page's rows are chosen first, on the search documents alone (and their place of practice
- * in the place searched, which filters them); only those rows then read the place they show and
- * their next free time (#288): a common name ("Anna", every Anna of France) used to join a place
- * of care to each of its thousands of matches before keeping twenty-one.
- */
-export async function searchPractitioners(input: {
+/** Who a search lists. The filters combine. */
+export type PractitionerSearch = {
 	/** Market searched (`FR` by default). */
 	country?: string;
 	name?: string;
@@ -1203,12 +1202,13 @@ export async function searchPractitioners(input: {
 	/** Places of care: the practitioners who work at one of them (`practiceSitesNamed`). */
 	siteIds?: readonly number[];
 	near?: { lat: number; lon: number };
-	page: number;
-}): Promise<{ results: SearchResult[]; hasNext: boolean }> {
-	const sql = getSql();
+};
+
+/** The search documents `sd` a search is about, place included, whatever they state. */
+async function searchScope(sql: Sql, input: PractitionerSearch) {
+	const country = input.country ?? "FR";
 	const name = input.name?.trim() || null;
-	const listingSlug =
-		input.listingSlug ?? (name ? strictSwedishListing(name, input.country ?? "FR") : null);
+	const listingSlug = input.listingSlug ?? (name ? strictSwedishListing(name, country) : null);
 	const placeId = input.placeId ?? null;
 	const siteIds = input.siteIds ? [...input.siteIds] : null;
 	// A region (London): any of its departments, which every search document of a place of care
@@ -1224,19 +1224,122 @@ export async function searchPractitioners(input: {
 					`
 				).map((row) => Number(row.id))
 			: null;
-	const point = input.near
-		? sql`ST_SetSRID(ST_MakePoint(${input.near.lon}, ${input.near.lat}), 4326)::geography`
-		: null;
-	const country = input.country ?? "FR";
 	const byName = name
 		? nameMatch(sql, nameQueriesOf(name, country as MarketCountry), sql`sd.name_norm`, {
 				facility: documentNamesFacility(sql),
 			})
 		: null;
+	const matches = sql`sd.indexable AND ${documentInMarket(sql, country)}
+		${byName ? sql`AND ${byName.where}` : sql``}
+		${listingSlug ? sql`AND sd.listing_slug = ${listingSlug}` : sql``}
+		${
+			siteIds
+				? sql`AND sd.practitioner_id IN (
+					SELECT a.practitioner_id FROM directory.activities a
+					WHERE a.site_id = ANY (${siteIds}::integer[]) AND a.removed_at IS NULL
+						AND NOT a.hidden)`
+				: sql``
+		}
+		${
+			regionAreas
+				? sql`AND sd.place_ids && ${regionAreas}::integer[]`
+				: placeId
+					? sql`AND sd.place_ids @> ARRAY[${placeId}]::integer[]`
+					: sql``
+		}
+		${input.near ? sql`AND sd.location IS NOT NULL` : sql``}`;
+	return { country, name, byName, placeId, siteIds, matches };
+}
+
+/** The condition that a place `pl` lies in the place `target`: itself, its city, its area. */
+const placeInTarget = (sql: Sql) => sql`(pl.id = target.id OR pl.parent_id = target.id
+	OR (target.kind = 'department' AND pl.department_code = target.code)
+	OR (target.kind = 'region' AND pl.country = target.country AND pl.region_code = target.code))`;
+
+/** The condition that a site `s` is one the search is about: in its place, among its sites. */
+const siteSearched = (sql: Sql, placeId: number | null, siteIds: readonly number[] | null) =>
+	sql`${
+		placeId
+			? sql`AND EXISTS (
+				SELECT 1 FROM directory.places pl
+				JOIN directory.places target ON target.id = ${placeId}
+				WHERE pl.id = s.place_id AND ${placeInTarget(sql)})`
+			: sql``
+	} ${siteIds ? sql`AND s.id = ANY (${[...siteIds]}::integer[])` : sql``}`;
+
+/**
+ * How many practitioners of a search say whether they take new patients, yes or no, at a place it
+ * is about: a filter on it is honest only with that number beside it. Read from the statements,
+ * few, never from the documents.
+ */
+export async function countNewPatientsStated(
+	input: PractitionerSearch & { nowMs: number },
+): Promise<number> {
+	const sql = getSql();
+	const { placeId, siteIds, matches } = await searchScope(sql, input);
+	const [row] = await sql<{ stated: number }[]>`
+		SELECT count(*)::integer AS stated FROM directory.search_docs sd
+		WHERE sd.practitioner_id IN (
+			SELECT n.practitioner_id FROM ${shownPlaces(sql)}
+			JOIN directory.practitioner_new_patients n ON n.practitioner_id = p.id AND n.site_id = s.id
+			WHERE ${stillShown(sql, input.nowMs)} ${siteSearched(sql, placeId, siteIds)}
+		) AND ${matches}
+	`;
+	return row?.stated ?? 0;
+}
+
+/** The place a practitioner `sd` takes new patients at, of those the search is about, if any. */
+function takingNewPatients(
+	sql: Sql,
+	country: string,
+	placeId: number | null,
+	siteIds: readonly number[] | null,
+) {
+	const found = sql`SELECT true AS found, s.id AS site_id, a.practice_kind, s.location`;
+	const first = sql`${siteSearched(sql, placeId, siteIds)}
+		ORDER BY a.is_primary DESC, a.id
+		LIMIT 1`;
+	return publishesNewPatients(country)
+		? sql`${found} FROM directory.activities a
+			JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
+			WHERE a.practitioner_id = sd.practitioner_id AND a.removed_at IS NULL AND NOT a.hidden
+				AND a.mode_code = 'accepting' ${first}`
+		: sql`${found} FROM ${shownPlaces(sql)}
+			JOIN directory.practitioner_new_patients n ON n.practitioner_id = p.id AND n.site_id = s.id
+			WHERE p.id = sd.practitioner_id AND n.status = 'open'
+				AND ${stillShown(sql, Date.now())} ${first}`;
+}
+
+/**
+ * One page of results: a name (`nameMatch`), a listing slug, a place (any of the practitioner's
+ * places, its arrondissement's city or its department), the places of care a name names
+ * (`siteIds`, `practiceSitesNamed`: the practitioners who work there). Ordered by distance near a
+ * point, else by name similarity, else alphabetically. Returns one extra row to tell whether a
+ * next page exists.
+ *
+ * `newPatients` keeps those who take new patients at a place the search is about, as its owner
+ * says (in Slovenia, as the insurer's list says): that place is the one shown, and the one the
+ * distance is measured to.
+ *
+ * The page's rows are chosen first, on the search documents alone (and their place of practice
+ * in the place searched, which filters them); only those rows then read the place they show and
+ * their next free time (#288): a common name ("Anna", every Anna of France) used to join a place
+ * of care to each of its thousands of matches before keeping twenty-one.
+ */
+export async function searchPractitioners(
+	input: PractitionerSearch & { newPatients?: boolean; page: number },
+): Promise<{ results: SearchResult[]; hasNext: boolean }> {
+	const sql = getSql();
+	const { country, name, byName, placeId, siteIds, matches } = await searchScope(sql, input);
+	const taking = input.newPatients ? takingNewPatients(sql, country, placeId, siteIds) : null;
+	const point = input.near
+		? sql`ST_SetSRID(ST_MakePoint(${input.near.lon}, ${input.near.lat}), 4326)::geography`
+		: null;
+	const location = taking ? sql`local.location` : sql`sd.location`;
 	// Over the documents, then again over the page's rows (`sd` in both).
-	const order = () =>
+	const order = (located: PendingQuery<Row[]>) =>
 		point
-			? sql`sd.location <-> ${point}, sd.practitioner_id`
+			? sql`${located} <-> ${point}, sd.practitioner_id`
 			: byName && name
 				? sql`${documentKindNamedRank(sql, name, country)}, ${byName.order}, ${documentKindRank(sql)},
 					${byName.rest}, sd.practitioner_id`
@@ -1250,7 +1353,7 @@ export async function searchPractitioners(input: {
 			sd.listing_slug AS "listingSlug",
 			shown.place_name AS "placeName", shown.practice_kind AS "practiceKind",
 			coalesce(sd.local_found, false) AS "inPlace",
-			shown.name AS "siteName", shown.address_line AS "addressLine", shown.postcode,
+			shown.id AS "siteId", shown.name AS "siteName", shown.address_line AS "addressLine", shown.postcode,
 			-- Unless the page's owner hid it, as the page itself does.
 			CASE WHEN shown.shows_phone THEN shown.phone END AS phone,
 			CASE WHEN shown.shows_phone THEN shown.phone_kind END AS "phoneKind",
@@ -1258,17 +1361,24 @@ export async function searchPractitioners(input: {
 			ST_Y(coalesce(shown.location, sd.location)::geometry) AS lat,
 			ST_X(coalesce(shown.location, sd.location)::geometry) AS lon,
 			${point ? sql`ST_Distance(sd.location, ${point})` : sql`NULL::float8`} AS distance,
-			booking.next_free_at AS "nextFreeAt", booking.time_zone AS "bookingTimeZone"
+			booking.next_free_at AS "nextFreeAt", booking.time_zone AS "bookingTimeZone",
+			${
+				publishesNewPatients(country)
+					? sql.unsafe(LISTED_AS_TAKING_NEW_PATIENTS("sd.practitioner_id"))
+					: sql`NULL::boolean`
+			} AS "acceptsNewPatients"
 		FROM (
-			SELECT sd.practitioner_id, sd.payload, sd.listing_slug, sd.location, sd.name_norm,
+			SELECT sd.practitioner_id, sd.payload, sd.listing_slug, ${location} AS location, sd.name_norm,
 				local.found AS local_found, local.site_id AS local_site_id,
 				local.practice_kind AS local_practice_kind
 			FROM directory.search_docs sd
 			-- With a place, the practitioner's place of practice there. Without one, none: a generic
 			-- plan would otherwise look one up for every row before finding no place (#288).
 			${
-				placeId
-					? sql`LEFT JOIN LATERAL (
+				taking
+					? sql`JOIN LATERAL (${taking}) local ON true`
+					: placeId
+						? sql`LEFT JOIN LATERAL (
 						SELECT true AS found, s.id AS site_id, a.practice_kind
 						FROM directory.activities a
 						JOIN directory.sites s ON s.id = a.site_id AND s.removed_at IS NULL
@@ -1276,42 +1386,30 @@ export async function searchPractitioners(input: {
 						JOIN directory.places target ON target.id = ${placeId}
 						WHERE a.practitioner_id = sd.practitioner_id AND a.removed_at IS NULL AND NOT a.hidden
 							AND a.practice_kind IN ('office', 'health_center', 'hospital', 'locum')
-							AND (pl.id = target.id OR pl.parent_id = target.id
-								OR (target.kind = 'department' AND pl.department_code = target.code)
-								OR (target.kind = 'region' AND pl.country = target.country
-									AND pl.region_code = target.code))
+							AND ${placeInTarget(sql)}
 						ORDER BY a.is_primary DESC, a.id
 						LIMIT 1
 					) local ON true`
-					: sql`LEFT JOIN LATERAL (
+						: sql`LEFT JOIN LATERAL (
 						SELECT NULL::boolean AS found, NULL::integer AS site_id, NULL::text AS practice_kind
 					) local ON true`
 			}
-			WHERE sd.indexable AND ${documentInMarket(sql, country)}
-				${byName ? sql`AND ${byName.where}` : sql``}
-				${listingSlug ? sql`AND sd.listing_slug = ${listingSlug}` : sql``}
+			WHERE ${matches}
+				${placeId ? sql`AND local.found` : sql``}
+				${taking && point ? sql`AND local.location IS NOT NULL` : sql``}
 				${
-					siteIds
+					// The few who say so first: the place they say it of is then looked up for them only.
+					taking && !publishesNewPatients(country)
 						? sql`AND sd.practitioner_id IN (
-							SELECT a.practitioner_id FROM directory.activities a
-							WHERE a.site_id = ANY (${siteIds}::integer[]) AND a.removed_at IS NULL
-								AND NOT a.hidden)`
+							SELECT practitioner_id FROM directory.practitioner_new_patients WHERE status = 'open')`
 						: sql``
 				}
-				${
-					regionAreas
-						? sql`AND sd.place_ids && ${regionAreas}::integer[] AND local.found`
-						: placeId
-							? sql`AND sd.place_ids @> ARRAY[${placeId}]::integer[] AND local.found`
-							: sql``
-				}
-				${point ? sql`AND sd.location IS NOT NULL` : sql``}
-			ORDER BY ${order()}
+			ORDER BY ${order(location)}
 			LIMIT ${SEARCH_PAGE_SIZE + 1} OFFSET ${offset}
 		) sd
 		-- The place printed: that one, else the primary place of the read model.
 		LEFT JOIN LATERAL (
-			SELECT s.name, coalesce(s.geo_address_line, s.address_line) AS address_line, s.postcode,
+			SELECT s.id, s.name, coalesce(s.geo_address_line, s.address_line) AS address_line, s.postcode,
 				-- The town the address writes, as the page prints it (a post office, a settlement, a
 				-- woonplaats, a post town), else its municipality.
 				directory.address_town(s.country_code, s.commune_label, pl.name) AS place_name,
@@ -1349,7 +1447,7 @@ export async function searchPractitioners(input: {
 					SELECT NULL::timestamptz AS next_free_at, NULL::text AS time_zone
 				) booking ON true`
 		}
-		ORDER BY ${order()}
+		ORDER BY ${order(sql`sd.location`)}
 	`;
 	return {
 		results: rows.slice(0, SEARCH_PAGE_SIZE).map((row) => ({

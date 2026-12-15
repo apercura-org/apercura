@@ -793,6 +793,12 @@ Smaller additions to the pro area, most of them inherited from Medic Remplacemen
   they run, closed to online booking unless the owner says otherwise). Never taken from the booking
   agenda, whose weekly windows say when patients may book online, not when the practice is open
   ([docs](docs/public-site.md#opening-hours-and-absences)).
+- ~~**"Takes new patients"**, stated by the owner for each place.~~ Done: yes, a waiting list or no
+  at `/pro/horaires`, and for a general practitioner in France whether as a family doctor too.
+  Dated, shown for 90 days after its last confirmation, with one e-mail two weeks before; on the
+  page, the result cards and a search filter that says how few have stated it. It ranks nobody
+  ([docs](docs/public-site.md#new-patients)). Still to build: the alert a patient asks for when a
+  general practitioner nearby takes new patients.
 - **In-app notifications**: a bell in the pro area for new bookings, pending requests and claim
   decisions, in addition to the e-mails. Booking e-mails already go through an outbox, so this is
   a second reader of the same events.

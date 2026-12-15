@@ -260,7 +260,15 @@
 		"outsidePlace": "Väljaspool kohta {where}",
 		"bookingOpenSome": "Mõned teenuseosutajad võtavad vastu veebibroneeringuid: näitame nende lähimat vaba aega. {phone, select, yes {Teistele helistage.} other {Teiste poole pöörduge otse.}}",
 		"notCoveredTitle": "Apercura ei hõlma veel {country}",
-		"notCoveredBody": "Praegu on Apercuras nende riikide teenuseosutajad. Valige riik, kust otsida:"
+		"notCoveredBody": "Praegu on Apercuras nende riikide teenuseosutajad. Valige riik, kust otsida:",
+		"newPatients": {
+			"filter": "Ainult need, kes võtavad vastu uusi patsiente",
+			"all": "Näita kõiki tulemusi",
+			"stated": "Seni on seda teatanud vähesed: nendes tulemustes {count}.",
+			"few": "Seni on seda teatanud vähesed.",
+			"emptyTitle": "Keegi siin pole teatanud, et võtab vastu uusi patsiente",
+			"emptyBody": "Need, kes pole midagi teatanud, võivad neid siiski vastu võtta: küsige otse."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Tähis",
@@ -1154,6 +1162,17 @@
 				"Kui te seda soovi ei saatnud, jätke see kiri tähelepanuta: ühtegi lehte ega kontot ei muudetud."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Kas võtate vastu uusi patsiente? Kinnitage oma teade",
+			"title": "Kas võtate vastu uusi patsiente? Kinnitage oma teade",
+			"body": [
+				"Tere, {name}!",
+				"{stated} teatasite oma lehel, kas võtate vastu uusi patsiente. Kinnituseta ei kuvata seda enam pärast {until}.",
+				"Kui midagi pole muutunud, avage oma ala ja valige „Kinnita täna“. Kui on, muutke teadet samas."
+			],
+			"action": "Ava minu ala",
+			"notes": ["Selle lingi avamine ei kinnita midagi: teete seda oma alal."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# ülevõtmistaotlus läbivaatamiseks} other {# ülevõtmistaotlust läbivaatamiseks}}",
 			"title": "{count, plural, one {Üks ülevõtmistaotlus ootab otsust} other {# ülevõtmistaotlust ootab otsust}}",
@@ -1635,6 +1654,16 @@
 			"overlap": "Need ajad kattuvad.",
 			"missing": "Sisestage nii avamis- kui ka sulgemisaeg."
 		},
+		"newPatients": {
+			"heading": "Uued patsiendid",
+			"lead": "Teatage iga tegevuskoha kohta, kas võtate vastu uusi patsiente. Teie leht ja otsing näitavad seda koos kuupäevaga {days} päeva. Kinnitage see, et see jääks nähtavaks.",
+			"question": "Kas võtate vastu uusi patsiente?",
+			"unstated": "Ma ei teata seda",
+			"save": "Salvesta",
+			"confirm": "Kinnita täna",
+			"until": "Teatatud {date}. Nähtav kuni {until}, kui te seda uuesti ei kinnita.",
+			"lapsed": "Teatatud {date} ja pärast seda kinnitamata: enam ei kuvata."
+		},
 		"absences": {
 			"heading": "Puudumised ja sulgemised",
 			"lead": "Puhkus, koolitus, remont. Teie leht teatab neist {days} päeva enne algust ja lõpetab, kui need lõpevad.",
@@ -1672,7 +1701,14 @@
 		"closedDay": "Suletud {from}",
 		"awayUntil": "Ära kuni {date}",
 		"closedUntil": "Suletud kuni {date}",
-		"emergency": "Eluohtlikus olukorras helistage {numbers}."
+		"emergency": "Eluohtlikus olukorras helistage {numbers}.",
+		"newPatients": {
+			"label": "Uued patsiendid",
+			"open": "Võtab vastu uusi patsiente",
+			"waitingList": "Uute patsientide ootejärjekord",
+			"closed": "Ei võta vastu uusi patsiente",
+			"statedOn": "Teatatud {date}"
+		}
 	},
 	"Admin": {
 		"claims": {

@@ -790,6 +790,36 @@ place's time zone, and writes what the pages were told (`displayed_phase`) only 
 every tag, so a run repeats nothing and a failed one is made again. An entry that holds an absence
 also lives an hour only, for an installation without `REVALIDATE_SECRET`.
 
+## New patients
+
+The owner of a claimed page also states at `/pro/horaires` whether they take new patients, place
+by place (`directory.practitioner_new_patients`): yes, a waiting list, or no; a general
+practitioner in France says whether yes includes being the patient's family doctor (médecin
+traitant). It is a dated fact, free and the same for everyone: it never changes an order.
+
+- **Dated.** The page, the result cards and the MCP server print it with "Stated on {date}", the
+  last day the owner confirmed it ("Confirm today" states the same again). After 90 days without a
+  confirmation it shows nowhere; the owner still sees it in the editor.
+- **Where it applies.** Not for the places that hold no list of patients (pharmacies, hospitals,
+  nursing homes, laboratories…), nor in Slovenia, whose health insurer publishes the fact doctor by
+  doctor: that list stays the only source there. The rules are in `@apercura/core/new-patients`.
+- **Online booking is another matter.** An agenda's own setting says who may book online. Neither
+  changes the other; the editor says so when a place's open agenda does the opposite of what its
+  owner states.
+- **The search filter** (`nouveaux=1`) is a plain link over the results, so it works without
+  JavaScript, and combines with the kind of care, the place, the postcode and "near me". It keeps
+  those whose statement is "yes" at the place searched, and shows that place. The same line says
+  how many practitioners of the search have stated anything, and an empty answer says that the
+  others may take new patients too. The link is not shown while nobody in the results has. Without the filter nobody is hidden or moved. A search with it
+  stays at `/recherche` (never indexed) where it would otherwise lead to a hub or a listing page;
+  listing pages link to it (`nofollow`).
+
+Cached as the hours are, apart from the page's read model, and never longer than the statement has
+left. `jobs:tick new-patients` writes to the owner once, 14 days before the 90 are over, one e-mail
+for every place due: its button opens the editor, and opening it confirms nothing, so a mail
+scanner cannot. Then it expires the pages of the statements that lapsed (`reminded_at`,
+`lapsed_at`: a run repeats nothing, and what failed is tried again).
+
 ## Client JavaScript
 
 Public pages are Server Components; their interactive parts are islands. The

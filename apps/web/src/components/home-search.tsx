@@ -26,6 +26,7 @@ export async function HomeSearch({
 	defaultWho,
 	defaultWhere,
 	defaultPlaceId,
+	onlyNewPatients = false,
 	compact = false,
 	hero = false,
 	fixedWho,
@@ -40,6 +41,8 @@ export async function HomeSearch({
 	 * run again from the results keeps it while "Où ?" still names it (#288).
 	 */
 	defaultPlaceId?: number;
+	/** The results keep only those who take new patients (`nouveaux`): a search run again too. */
+	onlyNewPatients?: boolean;
 	/** The tighter search bar over the results. */
 	compact?: boolean;
 	/** The joined, raised bar on the hero band (the homes, the specialty hubs). */
@@ -103,6 +106,7 @@ export async function HomeSearch({
 					hero={hero}
 					fixedWho={fixedWho}
 					defaultPlaceId={defaultPlaceId}
+					onlyNewPatients={onlyNewPatients}
 				>
 					<BookletSearch
 						landmark={false}
@@ -117,6 +121,7 @@ export async function HomeSearch({
 						fixed={[
 							...(fixedWho === undefined ? [] : [{ name: "quoi", value: fixedWho }]),
 							...(defaultPlaceId ? [{ name: "lieu", value: String(defaultPlaceId) }] : []),
+							...(onlyNewPatients ? [{ name: "nouveaux", value: "1" }] : []),
 						]}
 						select={
 							fixedWho === undefined

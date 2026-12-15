@@ -331,7 +331,15 @@
 		"outsidePlace": "Exerce hors {whereOf}",
 		"bookingOpenSome": "Certains praticiens prennent les rendez-vous en ligne : leur prochain horaire libre est indiqué. Pour les autres, {phone, select, yes {appelez le cabinet ou contactez l’établissement.} other {contactez le cabinet ou l’établissement.}}",
 		"notCoveredTitle": "Apercura ne couvre pas encore {country}",
-		"notCoveredBody": "Apercura recense pour l’instant les professionnels de ces pays. Choisissez-en un pour y chercher :"
+		"notCoveredBody": "Apercura recense pour l’instant les professionnels de ces pays. Choisissez-en un pour y chercher :",
+		"newPatients": {
+			"filter": "Seulement ceux qui acceptent de nouveaux patients",
+			"all": "Afficher tous les résultats",
+			"stated": "Peu de professionnels l’ont indiqué à ce jour : {count} parmi ces résultats.",
+			"few": "Peu de professionnels l’ont indiqué à ce jour.",
+			"emptyTitle": "Personne ici n’a indiqué accepter de nouveaux patients",
+			"emptyBody": "Ceux qui n’ont rien indiqué en acceptent peut-être : contactez-les pour le savoir."
+		}
 	},
 	"AreaGap": {
 		"cyNorth": "This place lies in the areas where the Government of the Republic of Cyprus does not exercise effective control. The open lists this directory is built from do not cover them, so it lists no place of care there.",
@@ -3665,6 +3673,17 @@
 				"Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail : aucune page ni aucun compte n’a été modifié."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Acceptez-vous de nouveaux patients ? Confirmez votre indication",
+			"title": "Acceptez-vous de nouveaux patients ? Confirmez votre indication",
+			"body": [
+				"Bonjour {name},",
+				"Le {stated}, vous avez indiqué sur votre page si vous acceptez de nouveaux patients. Sans confirmation, cette indication n’est plus affichée après le {until}.",
+				"Si rien n’a changé, ouvrez votre espace et choisissez « Confirmer aujourd’hui ». Sinon, modifiez-la au même endroit."
+			],
+			"action": "Ouvrir mon espace",
+			"notes": ["Ouvrir ce lien ne confirme rien : vous le faites dans votre espace."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# revendication à examiner} many {# revendications à examiner} other {# revendications à examiner}}",
 			"title": "{count, plural, one {Une revendication attend une décision} many {# revendications attendent une décision} other {# revendications attendent une décision}}",
@@ -4178,6 +4197,16 @@
 			"overlap": "Ces horaires se chevauchent.",
 			"missing": "Saisissez l’heure d’ouverture et l’heure de fermeture."
 		},
+		"newPatients": {
+			"heading": "Nouveaux patients",
+			"lead": "Indiquez pour chaque lieu si vous acceptez de nouveaux patients. Votre page et la recherche l’affichent, avec la date, pendant {days} jours. Confirmez-le pour que ce soit toujours affiché.",
+			"question": "Acceptez-vous de nouveaux patients ?",
+			"unstated": "Je ne l’indique pas",
+			"save": "Enregistrer",
+			"confirm": "Confirmer aujourd’hui",
+			"until": "Indiqué le {date}. Affiché jusqu’au {until}, sauf si vous le confirmez à nouveau.",
+			"lapsed": "Indiqué le {date} et pas confirmé depuis : n’est plus affiché."
+		},
 		"absences": {
 			"heading": "Absences et fermetures",
 			"lead": "Congés, formation, travaux. Votre page les annonce {days} jours avant leur début et cesse à leur fin.",
@@ -4209,7 +4238,10 @@
 			"blocks": "Ne proposer aucun rendez-vous en ligne ces jours-là",
 			"stillOpen": "La réservation en ligne reste ouverte ces jours-là.",
 			"booked": "{count, plural, one {# rendez-vous est déjà pris ces jours-là. Il est conservé : déplacez-le ou annulez-le dans l’agenda si besoin.} many {# de rendez-vous sont déjà pris ces jours-là. Ils sont conservés : déplacez-les ou annulez-les dans l’agenda si besoin.} other {# rendez-vous sont déjà pris ces jours-là. Ils sont conservés : déplacez-les ou annulez-les dans l’agenda si besoin.}}",
-			"link": "Ouvrir l’agenda"
+			"link": "Ouvrir l’agenda",
+			"newPatientsRefused": "Votre réservation en ligne refuse les nouveaux patients dans ce lieu.",
+			"newPatientsAccepted": "Votre réservation en ligne accepte encore les nouveaux patients dans ce lieu.",
+			"newPatientsLink": "Ouvrir les réglages de l’agenda"
 		}
 	},
 	"Schedule": {
@@ -4222,7 +4254,16 @@
 		"closedDay": "Fermeture le {from}",
 		"awayUntil": "Absence jusqu’au {date}",
 		"closedUntil": "Fermeture jusqu’au {date}",
-		"emergency": "En cas d’urgence vitale, appelez le {numbers}."
+		"emergency": "En cas d’urgence vitale, appelez le {numbers}.",
+		"newPatients": {
+			"label": "Nouveaux patients",
+			"open": "Accepte de nouveaux patients",
+			"waitingList": "Liste d’attente pour les nouveaux patients",
+			"closed": "N’accepte pas de nouveaux patients",
+			"statedOn": "Indiqué le {date}",
+			"familyDoctor": "Accepte de nouveaux patients, y compris comme médecin traitant",
+			"notFamilyDoctor": "Accepte de nouveaux patients, mais pas comme médecin traitant"
+		}
 	},
 	"Admin": {
 		"claims": {

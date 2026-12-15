@@ -297,7 +297,15 @@
 		"outsidePlace": "Ligt buiten {where}",
 		"bookingOpenSome": "Bij sommige zorglocaties kunt u online een afspraak maken: het eerstvolgende vrije tijdstip staat erbij. {phone, select, yes {Bel de andere.} other {Neem met de andere rechtstreeks contact op.}}",
 		"notCoveredTitle": "Apercura dekt {country} nog niet",
-		"notCoveredBody": "Voorlopig toont Apercura de zorglocaties in deze landen. Kies een land om daar te zoeken:"
+		"notCoveredBody": "Voorlopig toont Apercura de zorglocaties in deze landen. Kies een land om daar te zoeken:",
+		"newPatients": {
+			"filter": "Alleen wie nieuwe patiënten aanneemt",
+			"all": "Alle resultaten tonen",
+			"stated": "Nog maar weinig zorglocaties hebben dit opgegeven: {count} in deze resultaten.",
+			"few": "Nog maar weinig zorglocaties hebben dit opgegeven.",
+			"emptyTitle": "Niemand heeft hier opgegeven nieuwe patiënten aan te nemen",
+			"emptyBody": "Wie niets heeft opgegeven, neemt ze misschien wel aan: neem contact op om het te vragen."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Nr.",
@@ -1094,6 +1102,17 @@
 				"Hebt u dit verzoek niet verstuurd? Negeer deze e-mail: er is geen pagina en geen account gewijzigd."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Neemt u nieuwe patiënten aan? Bevestig uw opgave",
+			"title": "Neemt u nieuwe patiënten aan? Bevestig uw opgave",
+			"body": [
+				"Beste {name},",
+				"Op {stated} hebt u op uw pagina opgegeven of u nieuwe patiënten aanneemt. Zonder bevestiging is dit na {until} niet meer zichtbaar.",
+				"Is er niets veranderd? Open dan uw omgeving en kies ‘Vandaag bevestigen’. Zo niet, pas het daar aan."
+			],
+			"action": "Mijn omgeving openen",
+			"notes": ["Deze link openen bevestigt niets: dat doet u in uw omgeving."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# claim te beoordelen} other {# claims te beoordelen}}",
 			"title": "{count, plural, one {Een claim wacht op een beslissing} other {# claims wachten op een beslissing}}",
@@ -1537,6 +1556,16 @@
 			"overlap": "Deze tijden overlappen elkaar.",
 			"missing": "Vul de openings- en de sluitingstijd in."
 		},
+		"newPatients": {
+			"heading": "Nieuwe patiënten",
+			"lead": "Of u op elke locatie nieuwe patiënten aanneemt. Uw pagina en de zoekfunctie tonen dit {days} dagen met de datum erbij. Bevestig het om het zichtbaar te houden.",
+			"question": "Neemt u nieuwe patiënten aan?",
+			"unstated": "Ik geef het niet op",
+			"save": "Opslaan",
+			"confirm": "Vandaag bevestigen",
+			"until": "Opgegeven op {date}. Zichtbaar tot en met {until}, tenzij u het opnieuw bevestigt.",
+			"lapsed": "Opgegeven op {date} en sindsdien niet bevestigd: niet meer zichtbaar."
+		},
 		"absences": {
 			"heading": "Afwezigheid en sluitingen",
 			"lead": "Vakantie, opleiding, werkzaamheden. Uw pagina kondigt ze {days} dagen vooraf aan en stopt ermee als ze voorbij zijn.",
@@ -1574,7 +1603,14 @@
 		"closedDay": "Gesloten op {from}",
 		"awayUntil": "Afwezig tot en met {date}",
 		"closedUntil": "Gesloten tot en met {date}",
-		"emergency": "Bel bij levensgevaar {numbers}."
+		"emergency": "Bel bij levensgevaar {numbers}.",
+		"newPatients": {
+			"label": "Nieuwe patiënten",
+			"open": "Neemt nieuwe patiënten aan",
+			"waitingList": "Wachtlijst voor nieuwe patiënten",
+			"closed": "Neemt geen nieuwe patiënten aan",
+			"statedOn": "Opgegeven op {date}"
+		}
 	},
 	"Gdpr": {
 		"about": "Over de pagina van",

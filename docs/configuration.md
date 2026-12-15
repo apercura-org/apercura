@@ -85,6 +85,10 @@ their unsubscribe links) and chains:
   practitioners whose absence is announced (30 days ahead), starts or ends that day
   ([public-site.md](./public-site.md#opening-hours-and-absences)); absences are deleted 90 days
   after their last day;
+- `new-patients`: one e-mail to the owner of a page 14 days before their statement about new
+  patients stops being shown, for want of a confirmation in 90 days; then, when
+  `REVALIDATE_SECRET` is set, it asks the app to refresh the pages that printed it
+  ([public-site.md](./public-site.md#new-patients));
 - `next-free`: the next free slot of result cards and practitioner pages (when
   `REVALIDATE_SECRET` is set, it asks the app, `APP_URL/api/revalidate`, to refresh the cached
   pages whose next free time changed);

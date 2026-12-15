@@ -1,11 +1,12 @@
 /**
  * What the owner of a claimed page states about their presence, in schema `directory` (app-owned:
- * the import has no access to it): the opening hours of each place, and their leave and closures.
+ * the import has no access to it): the opening hours of each place, whether it takes new patients,
+ * and their leave and closures.
  *
- * Free text for patients, printed on the public page and never derived from the booking agenda
+ * For patients, printed on the public page and never derived from the booking agenda
  * (`care.availability_rules` says when online booking offers slots, not when a practice is open).
  * It lives and dies with `practitioner_profiles`: export, account deletion and the purge of a
- * removed practitioner treat the three tables alike.
+ * removed practitioner treat these tables alike.
  */
 import { sql } from "drizzle-orm";
 import {
@@ -56,6 +57,54 @@ export const practitionerOpeningHours = directory.table(
 		check(
 			"practitioner_opening_hours_note_check",
 			sql`char_length(${table.note}) between 1 and 200`,
+		),
+	],
+);
+
+/**
+ * Whether one practitioner takes new patients at one place, as they said on `confirmed_at`. No
+ * row: the owner stated nothing. Shown for 90 days after that date (`@apercura/core/new-patients`),
+ * then kept for its owner alone, who may confirm it again. Not `care.calendars.accepts_new_patients`,
+ * which says who may book online.
+ */
+export const practitionerNewPatients = directory.table(
+	"practitioner_new_patients",
+	{
+		practitionerId: integer()
+			.notNull()
+			.references(() => practitioners.id, { onDelete: "cascade" }),
+		siteId: integer()
+			.notNull()
+			.references(() => sites.id, { onDelete: "cascade" }),
+		status: text().notNull(),
+		/**
+		 * France's general practitioners, with the status `open`: also as the patient's family doctor
+		 * (médecin traitant) or not. Null for everyone else, and while they have not said.
+		 */
+		asFamilyDoctor: boolean(),
+		/** The last time the owner stated or confirmed it: the date the pages print. */
+		confirmedAt: timestamp({ withTimezone: true }).notNull(),
+		/** When the owner was told that it is about to go; a confirmation clears it. */
+		remindedAt: timestamp({ withTimezone: true }),
+		/**
+		 * When the cached pages were told that it is no longer shown: the `new-patients` job writes it
+		 * once. What is shown is read from `confirmed_at` alone.
+		 */
+		lapsedAt: timestamp({ withTimezone: true }),
+		createdAt: createdAt(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		primaryKey({ columns: [table.practitionerId, table.siteId] }),
+		// The cascade from `sites`, which imports delete from in bulk.
+		index("practitioner_new_patients_site_idx").on(table.siteId),
+		check(
+			"practitioner_new_patients_status_check",
+			sql`${table.status} in ('open', 'waiting_list', 'closed')`,
+		),
+		check(
+			"practitioner_new_patients_family_doctor_check",
+			sql`${table.asFamilyDoctor} is null or ${table.status} = 'open'`,
 		),
 	],
 );

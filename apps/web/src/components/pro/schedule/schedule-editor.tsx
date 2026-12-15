@@ -1,5 +1,6 @@
 "use client";
 
+import { NEW_PATIENTS_SHOWN_DAYS } from "@apercura/core/new-patients";
 import { ABSENCE_NOTICE_DAYS } from "@apercura/core/schedule";
 import { Notice } from "@apercura/ui";
 import { useTranslations } from "next-intl";
@@ -8,9 +9,10 @@ import { PRO_ROUTES } from "~/lib/pro-routes";
 import { EditorSection } from "../editor/editor-section";
 import { AbsencesEditor } from "./absences-editor";
 import { HoursEditor } from "./hours-editor";
+import { NewPatientsEditor } from "./new-patients-editor";
 import type { ScheduleData } from "./schedule-shared";
 
-/** `/pro/horaires`: the usual week at each place, then the absences. */
+/** `/pro/horaires`: the usual week at each place, whether it takes new patients, then the absences. */
 export function ScheduleEditor({
 	organizationId,
 	data,
@@ -47,6 +49,25 @@ export function ScheduleEditor({
 								organizationId={organizationId}
 								place={place}
 								published={data.published}
+							/>
+						))}
+					</div>
+				</EditorSection>
+			) : null}
+			{data.statesNewPatients ? (
+				<EditorSection
+					id="new-patients"
+					title={t("newPatients.heading")}
+					lead={t("newPatients.lead", { days: NEW_PATIENTS_SHOWN_DAYS })}
+				>
+					<div className="flex flex-col gap-10">
+						{data.places.map((place) => (
+							<NewPatientsEditor
+								key={place.siteId}
+								organizationId={organizationId}
+								place={place}
+								published={data.published}
+								familyDoctor={data.statesFamilyDoctor}
 							/>
 						))}
 					</div>

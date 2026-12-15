@@ -3,18 +3,45 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { cacheTags } from "../cache-tags";
 import { getSql } from "../db";
-import { type PractitionerSchedule, readSchedules } from "../schedule/read";
+import { type PlaceNewPatients, type PractitionerSchedule, readSchedules } from "../schedule/read";
 import type { PractitionerPayload } from "./types";
 
 /*
- * Opening hours and absences on the public pages. Cached beside the page's read model, never in
- * it: the import counts the pages whose payload changes (its circuit breakers), and what is shown
- * here changes with the day.
+ * What an owner states about their presence, on the public pages. Cached beside the page's read
+ * model, never in it: the import counts the pages whose payload changes (its circuit breakers),
+ * and what is shown here changes with the day.
  *
  * On time without a visit: `jobs:tick absences` expires the `schedule` tag on the day an absence
- * is announced, starts or ends. An entry that holds one also lives for an hour only, for an
- * installation whose jobs cannot reach the app (no REVALIDATE_SECRET).
+ * is announced, starts or ends, `jobs:tick new-patients` when a statement about new patients was
+ * not confirmed in time. An entry that holds an absence also lives for an hour only, and none
+ * outlives the statements it holds, for an installation whose jobs cannot reach the app (no
+ * REVALIDATE_SECRET).
  */
+
+const HOUR = 3_600;
+const DAY = 24 * HOUR;
+
+/**
+ * The cache life of an entry holding `schedules`; `otherwise` when nothing in it changes by
+ * itself. Called in the cached function, whose entry it is about.
+ */
+function cacheUntilChange(schedules: readonly PractitionerSchedule[], otherwise: "max" | "weeks") {
+	const changesWithDay = schedules.some((schedule) => schedule.changesWithDay);
+	const lapses = schedules.flatMap(({ newPatientsUntil }) => newPatientsUntil ?? []);
+	if (lapses.length === 0) {
+		if (changesWithDay) cacheLife("hours");
+		else if (otherwise === "max") cacheLife("max");
+		else cacheLife("weeks");
+		return;
+	}
+	// Gone an hour after its statement at the latest: Next.js keeps no shorter entry in a page.
+	const left = Math.max(Math.floor((Math.min(...lapses) - Date.now()) / 1000), HOUR);
+	cacheLife({
+		stale: 300,
+		revalidate: Math.min(Math.floor(left / 2), changesWithDay ? HOUR : DAY),
+		expire: Math.min(left, changesWithDay ? DAY : 30 * DAY),
+	});
+}
 
 /**
  * What the owner of a claimed and published page states about their presence, or null. The page's
@@ -35,35 +62,46 @@ async function cachedSchedule(practitionerId: number): Promise<PractitionerSched
 		cacheTags.coarse.practitioner,
 	);
 	const [schedule] = await readSchedules(getSql(), [practitionerId], Date.now());
-	if (schedule?.changesWithDay) cacheLife("hours");
-	else cacheLife("max");
+	cacheUntilChange(schedule ? [schedule] : [], "max");
 	return schedule ?? null;
 }
 
+/** What a result card prints of its practitioner's schedule. */
+export type ResultSchedule = {
+	/** Last day of the absence that covers every place today, else null. */
+	awayUntil: string | null;
+	/** By place: a card prints the one of the place it shows. */
+	newPatients: PlaceNewPatients[];
+};
+
 /**
- * Of the practitioners listed, those away from every one of their places today, with the last day
- * of it. An owner's edit expires the practitioners' tags; the day's changes the `schedule` tag,
- * taken only for those who have an absence.
+ * Of the practitioners listed, those away from every one of their places today and those who say
+ * whether they take new patients. An owner's edit expires the practitioners' tags; time changes
+ * the `schedule` tag, taken only for those it can change something for.
  */
-export async function getAwayDates(ids: number[]): Promise<Record<number, string>> {
+export async function getResultSchedules(ids: number[]): Promise<Record<number, ResultSchedule>> {
 	"use cache";
 	cacheTag(cacheTags.coarse.practitioner, ...ids.map((id) => cacheTags.practitioner(id)));
 	const schedules = await readSchedules(getSql(), ids, Date.now());
-	const changing = schedules.filter((schedule) => schedule.changesWithDay);
-	for (const { practitionerId } of changing) cacheTag(cacheTags.schedule(practitionerId));
-	if (changing.length > 0) cacheLife("hours");
-	else cacheLife("weeks");
-	return awayDatesOf(schedules);
+	for (const { practitionerId, changesWithDay, newPatientsUntil } of schedules) {
+		if (changesWithDay || newPatientsUntil !== null) cacheTag(cacheTags.schedule(practitionerId));
+	}
+	cacheUntilChange(schedules, "weeks");
+	return resultSchedulesOf(schedules);
 }
 
-/** {@link getAwayDates} for a search, which is never cached. */
-export async function readAwayDates(ids: readonly number[]): Promise<Record<number, string>> {
-	return awayDatesOf(await readSchedules(getSql(), ids, Date.now()));
+/** {@link getResultSchedules} for a search, which is never cached. */
+export async function readResultSchedules(
+	ids: readonly number[],
+): Promise<Record<number, ResultSchedule>> {
+	return resultSchedulesOf(await readSchedules(getSql(), ids, Date.now()));
 }
 
-const awayDatesOf = (schedules: readonly PractitionerSchedule[]): Record<number, string> =>
+const resultSchedulesOf = (
+	schedules: readonly PractitionerSchedule[],
+): Record<number, ResultSchedule> =>
 	Object.fromEntries(
-		schedules.flatMap(({ practitionerId, awayUntil }) =>
-			awayUntil ? [[practitionerId, awayUntil]] : [],
+		schedules.flatMap(({ practitionerId, awayUntil, newPatients }) =>
+			awayUntil || newPatients.length > 0 ? [[practitionerId, { awayUntil, newPatients }]] : [],
 		),
 	);

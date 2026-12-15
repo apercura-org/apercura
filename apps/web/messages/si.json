@@ -260,7 +260,15 @@
 		"outsidePlace": "Zunaj kraja {where}",
 		"bookingOpenSome": "Nekateri zdravniki omogočajo spletno naročanje: prikazan je njihov prvi prosti termin. {phone, select, yes {Pri drugih pokličite ambulanto ali ustanovo.} other {Pri drugih se obrnite neposredno na ambulanto ali ustanovo.}}",
 		"notCoveredTitle": "Apercura še ne pokriva {country}",
-		"notCoveredBody": "Apercura zaenkrat navaja zdravnike v teh državah. Izberite eno in iščite tam:"
+		"notCoveredBody": "Apercura zaenkrat navaja zdravnike v teh državah. Izberite eno in iščite tam:",
+		"newPatients": {
+			"filter": "Samo tisti, ki sprejemajo nove paciente",
+			"all": "Prikaži vse rezultate",
+			"stated": "Doslej je to navedlo malo zdravnikov: {count} med temi rezultati.",
+			"few": "Doslej je to navedlo malo zdravnikov.",
+			"emptyTitle": "Nihče tukaj ni navedel, da sprejema nove paciente",
+			"emptyBody": "Tisti, ki niso navedli ničesar, jih morda sprejemajo: povprašajte jih neposredno."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Šifra zdravnika",
@@ -1057,6 +1065,17 @@
 				"Če te zahteve niste poslali vi, prezrite to sporočilo: nobena stran in noben račun se nista spremenila."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Ali sprejemate nove paciente? Potrdite svoj podatek",
+			"title": "Ali sprejemate nove paciente? Potrdite svoj podatek",
+			"body": [
+				"Pozdravljeni, {name},",
+				"{stated} ste na svoji strani navedli, ali sprejemate nove paciente. Brez potrditve podatek po {until} ni več prikazan.",
+				"Če se ni nič spremenilo, odprite svoj prostor in izberite »Potrdi danes«. Sicer podatek spremenite na istem mestu."
+			],
+			"action": "Odpri moj prostor",
+			"notes": ["Odprtje te povezave ničesar ne potrdi: to storite v svojem prostoru."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {Za pregled: # zahtevek za prevzem} two {Za pregled: # zahtevka za prevzem} few {Za pregled: # zahtevki za prevzem} other {Za pregled: # zahtevkov za prevzem}}",
 			"title": "{count, plural, one {Zahtevek za prevzem čaka na odločitev} two {# zahtevka za prevzem čakata na odločitev} few {# zahtevki za prevzem čakajo na odločitev} other {# zahtevkov za prevzem čaka na odločitev}}",
@@ -1537,6 +1556,16 @@
 			"overlap": "Te ure se prekrivajo.",
 			"missing": "Vpišite uro odprtja in uro zaprtja."
 		},
+		"newPatients": {
+			"heading": "Novi pacienti",
+			"lead": "Navedite, ali na posamezni lokaciji sprejemate nove paciente. Vaša stran in iskanje to prikazujeta z datumom {days} dni. Potrdite, da podatek ostane prikazan.",
+			"question": "Ali sprejemate nove paciente?",
+			"unstated": "Ne navajam",
+			"save": "Shrani",
+			"confirm": "Potrdi danes",
+			"until": "Navedeno {date}. Prikazano do {until}, razen če znova potrdite.",
+			"lapsed": "Navedeno {date} in od takrat ni potrjeno: ni več prikazano."
+		},
 		"absences": {
 			"heading": "Odsotnosti in zaprtja",
 			"lead": "Dopust, izobraževanje, obnova. Vaša stran jih napove {days} dni pred začetkom in preneha, ko se končajo.",
@@ -1574,7 +1603,14 @@
 		"closedDay": "Zaprto: {from}",
 		"awayUntil": "Odsotnost, zadnji dan: {date}",
 		"closedUntil": "Zaprto, zadnji dan: {date}",
-		"emergency": "Ob življenjski ogroženosti pokličite {numbers}."
+		"emergency": "Ob življenjski ogroženosti pokličite {numbers}.",
+		"newPatients": {
+			"label": "Novi pacienti",
+			"open": "Sprejema nove paciente",
+			"waitingList": "Čakalni seznam za nove paciente",
+			"closed": "Ne sprejema novih pacientov",
+			"statedOn": "Navedeno {date}"
+		}
 	},
 	"Admin": {
 		"claims": {

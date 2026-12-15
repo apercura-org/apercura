@@ -296,7 +296,15 @@
 		"outsidePlace": "Utan svæðisins {where}",
 		"bookingOpenSome": "Sumar starfsstöðvar taka við bókunum á netinu: næsti lausi tími þeirra er sýndur. {phone, select, yes {Hringdu í hinar.} other {Hafðu beint samband við hinar.}}",
 		"notCoveredTitle": "Apercura nær ekki enn til {country}",
-		"notCoveredBody": "Enn sem komið er sýnir Apercura staðina í þessum löndum. Veldu eitt til að leita þar:"
+		"notCoveredBody": "Enn sem komið er sýnir Apercura staðina í þessum löndum. Veldu eitt til að leita þar:",
+		"newPatients": {
+			"filter": "Aðeins þau sem taka við nýjum sjúklingum",
+			"all": "Sýna allar niðurstöður",
+			"stated": "Fáir hafa tilgreint þetta enn sem komið er: {count} í þessum niðurstöðum.",
+			"few": "Fáir hafa tilgreint þetta enn sem komið er.",
+			"emptyTitle": "Enginn hér hefur tilgreint að tekið sé við nýjum sjúklingum",
+			"emptyBody": "Þau sem hafa ekkert tilgreint taka hugsanlega við þeim: hafðu beint samband til að spyrja."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Nr.",
@@ -1077,6 +1085,17 @@
 				"Ef þú sendir ekki þessa beiðni skaltu hunsa þennan tölvupóst: engri síðu og engum aðgangi hefur verið breytt."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Takið þið við nýjum sjúklingum? Staðfestið upplýsingarnar",
+			"title": "Takið þið við nýjum sjúklingum? Staðfestið upplýsingarnar",
+			"body": [
+				"Halló {name}",
+				"Þann {stated} tilgreinduð þið á síðunni ykkar hvort þið takið við nýjum sjúklingum. Án staðfestingar birtist það ekki lengur eftir {until}.",
+				"Ef ekkert hefur breyst skuluð þið opna svæðið ykkar og velja „Staðfesta í dag“. Annars breytið þið upplýsingunum þar."
+			],
+			"action": "Opna svæðið mitt",
+			"notes": ["Það staðfestir ekkert að opna þennan tengil: þið gerið það á svæðinu ykkar."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# yfirtaka til yfirferðar} other {# yfirtökur til yfirferðar}}",
 			"title": "{count, plural, one {Yfirtaka bíður ákvörðunar} other {# yfirtökur bíða ákvörðunar}}",
@@ -1515,6 +1534,16 @@
 			"overlap": "Þessir tímar skarast.",
 			"missing": "Skrifið bæði opnunartíma og lokunartíma."
 		},
+		"newPatients": {
+			"heading": "Nýir sjúklingar",
+			"lead": "Hvort þið takið við nýjum sjúklingum á hverjum stað. Síðan ykkar og leitin sýna það með dagsetningu í {days} daga. Staðfestið það svo það birtist áfram.",
+			"question": "Takið þið við nýjum sjúklingum?",
+			"unstated": "Við tilgreinum það ekki",
+			"save": "Vista",
+			"confirm": "Staðfesta í dag",
+			"until": "Tilgreint {date}. Birt til og með {until} nema þið staðfestið það aftur.",
+			"lapsed": "Tilgreint {date} og ekki staðfest síðan: birtist ekki lengur."
+		},
 		"absences": {
 			"heading": "Fjarvera og lokanir",
 			"lead": "Frí, námskeið, framkvæmdir. Síðan ykkar tilkynnir þær {days} dögum áður en þær hefjast og hættir þegar þeim lýkur.",
@@ -1552,7 +1581,14 @@
 		"closedDay": "Lokað {from}",
 		"awayUntil": "Fjarvera til og með {date}",
 		"closedUntil": "Lokað til og með {date}",
-		"emergency": "Hringið í {numbers} í lífshættu."
+		"emergency": "Hringið í {numbers} í lífshættu.",
+		"newPatients": {
+			"label": "Nýir sjúklingar",
+			"open": "Tekur við nýjum sjúklingum",
+			"waitingList": "Biðlisti fyrir nýja sjúklinga",
+			"closed": "Tekur ekki við nýjum sjúklingum",
+			"statedOn": "Tilgreint {date}"
+		}
 	},
 	"Gdpr": {
 		"about": "Um síðu",

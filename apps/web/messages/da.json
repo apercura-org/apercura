@@ -296,7 +296,15 @@
 		"outsidePlace": "Ligger uden for {where}",
 		"bookingOpenSome": "Nogle apoteker tager imod onlinebookinger: deres næste ledige tid vises. {phone, select, yes {Ring til de andre.} other {Kontakt de andre direkte.}}",
 		"notCoveredTitle": "Apercura dækker ikke {country} endnu",
-		"notCoveredBody": "Indtil videre viser Apercura stederne i disse lande. Vælg et for at søge der:"
+		"notCoveredBody": "Indtil videre viser Apercura stederne i disse lande. Vælg et for at søge der:",
+		"newPatients": {
+			"filter": "Kun dem, der tager nye patienter",
+			"all": "Vis alle resultater",
+			"stated": "Kun få har oplyst det indtil nu: {count} blandt disse resultater.",
+			"few": "Kun få har oplyst det indtil nu.",
+			"emptyTitle": "Ingen her har oplyst, at de tager nye patienter",
+			"emptyBody": "Dem, der intet har oplyst, tager måske nye patienter: spørg dem direkte."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Nr.",
@@ -1071,6 +1079,17 @@
 				"Hvis du ikke har sendt denne henvendelse, så se bort fra denne e-mail: ingen side og ingen konto er ændret."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Tager I nye patienter? Bekræft jeres oplysning",
+			"title": "Tager I nye patienter? Bekræft jeres oplysning",
+			"body": [
+				"Hej {name}",
+				"Den {stated} oplyste I på jeres side, om I tager nye patienter. Uden en bekræftelse vises det ikke længere efter den {until}.",
+				"Hvis intet er ændret, så åbn jeres område, og vælg »Bekræft i dag«. Ellers kan I ændre oplysningen samme sted."
+			],
+			"action": "Åbn mit område",
+			"notes": ["Linket bekræfter ikke noget i sig selv: det gør I i jeres område."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# overtagelse at kontrollere} other {# overtagelser at kontrollere}}",
 			"title": "{count, plural, one {En overtagelse venter på en afgørelse} other {# overtagelser venter på en afgørelse}}",
@@ -1509,6 +1528,16 @@
 			"overlap": "Disse tider overlapper.",
 			"missing": "Angiv både åbningstid og lukketid."
 		},
+		"newPatients": {
+			"heading": "Nye patienter",
+			"lead": "Om I tager nye patienter på hvert sted. Jeres side og søgningen viser det med datoen i {days} dage. Bekræft det, så det bliver stående.",
+			"question": "Tager I nye patienter?",
+			"unstated": "Vi oplyser det ikke",
+			"save": "Gem",
+			"confirm": "Bekræft i dag",
+			"until": "Oplyst den {date}. Vises til og med {until}, medmindre I bekræfter det igen.",
+			"lapsed": "Oplyst den {date} og ikke bekræftet siden: vises ikke længere."
+		},
 		"absences": {
 			"heading": "Fravær og lukninger",
 			"lead": "Ferie, kursus, ombygning. Jeres side viser dem {days} dage før de begynder og holder op, når de slutter.",
@@ -1546,7 +1575,14 @@
 		"closedDay": "Lukket {from}",
 		"awayUntil": "Fraværende til og med {date}",
 		"closedUntil": "Lukket til og med {date}",
-		"emergency": "Ring {numbers} ved livsfare."
+		"emergency": "Ring {numbers} ved livsfare.",
+		"newPatients": {
+			"label": "Nye patienter",
+			"open": "Tager nye patienter",
+			"waitingList": "Venteliste for nye patienter",
+			"closed": "Tager ikke nye patienter",
+			"statedOn": "Oplyst den {date}"
+		}
 	},
 	"Gdpr": {
 		"about": "Om siden for",

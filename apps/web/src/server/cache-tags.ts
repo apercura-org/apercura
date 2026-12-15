@@ -42,9 +42,10 @@ export const cacheTags = {
 	 */
 	duty: (country: string, placeId?: number | null) => dutyCacheTag(country, placeId),
 	/**
-	 * A practitioner's opening hours and absences (`getPractitionerSchedule`, `getAwayDates`):
-	 * the app expires it on an owner's edit, and `jobs:tick absences` on the day an absence is
-	 * announced, starts or ends. The import never sends it.
+	 * What a practitioner's owner states about their presence (`getPractitionerSchedule`,
+	 * `getResultSchedules`): the app expires it on an owner's edit, `jobs:tick absences` on the day
+	 * an absence is announced, starts or ends, and `jobs:tick new-patients` when a statement about
+	 * new patients goes. The import never sends it.
 	 */
 	schedule: (practitionerId: number) => `${SCHEDULE_TAG_PREFIX}${practitionerId}`,
 	/**

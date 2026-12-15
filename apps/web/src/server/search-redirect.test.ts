@@ -319,7 +319,7 @@ vi.mock("./queries/search", () => ({
 
 const search = (
 	locale: Locale,
-	params: { quoi?: string; ou?: string; pres?: string },
+	params: { quoi?: string; ou?: string; pres?: string; nouveaux?: string },
 	options: { page?: number; chosen?: MarketCountry } = {},
 ) =>
 	searchRedirect(
@@ -1238,6 +1238,37 @@ describe("a search for a pharmacy on duty", () => {
 		// "Pharmacy" alone is the pharmacies' listing.
 		expect(await search("el-CY", { quoi: "φαρμακείο", ou: "Στρόβολος" })).toEqual(
 			listing("el-CY", "farmakeia", "eparchia-lefkosias", "strovolos"),
+		);
+	});
+});
+
+describe("a search for those who take new patients", () => {
+	const nouveaux = "1";
+
+	it("stays a search where a hub or a listing page would answer it", async () => {
+		expect(await search("fr", { quoi: "dentiste" })).not.toBeNull();
+		expect(await search("fr", { quoi: "dentiste", nouveaux })).toBeNull();
+		expect(await search("fr", { quoi: "dentiste", ou: "Paris" })).not.toBeNull();
+		expect(await search("fr", { quoi: "dentiste", ou: "Paris", nouveaux })).toBeNull();
+	});
+
+	it("moves to the market of the place, filter included", async () => {
+		expect(await search("fr", { quoi: "dentiste", ou: "Ljubljana", nouveaux })).toEqual(
+			searchPage("sl-SI", {
+				quoi: listingLabel("zobozdravnik", "sl-SI") ?? "",
+				ou: "Ljubljana",
+				nouveaux,
+			}),
+		);
+		const named = await search("fr", { quoi: "dentiste", ou: "Royaume-Uni", nouveaux });
+		expect(named).toEqual(
+			searchPage("en-GB", { quoi: listingLabel("dental-practices", "en-GB") ?? "", nouveaux }),
+		);
+	});
+
+	it("is the plain search for care that holds no list of patients", async () => {
+		expect(await search("fr", { quoi: "pharmacie", ou: "Rīga", nouveaux })).toEqual(
+			listing("lv-LV", "aptiekas", "riga", "riga"),
 		);
 	});
 });

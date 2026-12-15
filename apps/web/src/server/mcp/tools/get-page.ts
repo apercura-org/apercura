@@ -84,6 +84,18 @@ function hoursOf(schedule: PractitionerSchedule | null, siteId: number) {
 		: null;
 }
 
+/** Whether the owner takes new patients at a place, with the day they last said so. */
+function newPatientsOf(schedule: PractitionerSchedule | null, siteId: number) {
+	const statement = schedule?.newPatients.find((item) => item.siteId === siteId);
+	return statement
+		? {
+				status: statement.status,
+				asFamilyDoctor: statement.asFamilyDoctor,
+				statedOn: statement.statedOn,
+			}
+		: null;
+}
+
 /**
  * A practitioner's or facility's page as its public page prints it: the same places (a phone its
  * owner hid left out), facts, fees where the market prints fees, booking state and sources.
@@ -179,6 +191,7 @@ export async function describePractitioner(
 					)
 				: null,
 			openingHours: hoursOf(schedule, site.site.id),
+			newPatients: newPatientsOf(schedule, site.site.id),
 		})),
 		// Running or starting within 30 days, as the page announces them.
 		absences: (schedule?.absences ?? []).map((absence) => ({

@@ -260,7 +260,15 @@
 		"outsidePlace": "Ligger utenfor {where}",
 		"bookingOpenSome": "Noen virksomheter tar imot nettbestillinger: neste ledige tid vises. {phone, select, yes {Ring de andre.} other {Kontakt de andre direkte.}}",
 		"notCoveredTitle": "Apercura dekker ikke {country} ennå",
-		"notCoveredBody": "Foreløpig viser Apercura virksomhetene i disse landene. Velg ett for å søke der:"
+		"notCoveredBody": "Foreløpig viser Apercura virksomhetene i disse landene. Velg ett for å søke der:",
+		"newPatients": {
+			"filter": "Bare de som tar imot nye pasienter",
+			"all": "Vis alle treff",
+			"stated": "Få har oppgitt dette så langt: {count} blant disse treffene.",
+			"few": "Få har oppgitt dette så langt.",
+			"emptyTitle": "Ingen her har oppgitt at de tar imot nye pasienter",
+			"emptyBody": "De som ikke har oppgitt noe, tar kanskje imot nye pasienter: ta kontakt og spør."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Org.nr.",
@@ -1141,6 +1149,16 @@
 			"overlap": "Disse tidene overlapper.",
 			"missing": "Skriv inn både åpningstid og stengetid."
 		},
+		"newPatients": {
+			"heading": "Nye pasienter",
+			"lead": "Om dere tar imot nye pasienter på hvert sted. Siden og søket viser det med dato i {days} dager. Bekreft det for at det fortsatt skal vises.",
+			"question": "Tar dere imot nye pasienter?",
+			"unstated": "Vi oppgir det ikke",
+			"save": "Lagre",
+			"confirm": "Bekreft i dag",
+			"until": "Oppgitt {date}. Vises til og med {until}, med mindre dere bekrefter det på nytt.",
+			"lapsed": "Oppgitt {date} og ikke bekreftet siden: vises ikke lenger."
+		},
 		"absences": {
 			"heading": "Fravær og stenginger",
 			"lead": "Ferie, kurs, ombygging. Siden varsler dem {days} dager før de begynner og slutter når de er over.",
@@ -1178,7 +1196,14 @@
 		"closedDay": "Stengt {from}",
 		"awayUntil": "Borte til og med {date}",
 		"closedUntil": "Stengt til og med {date}",
-		"emergency": "Ring {numbers} ved fare for liv."
+		"emergency": "Ring {numbers} ved fare for liv.",
+		"newPatients": {
+			"label": "Nye pasienter",
+			"open": "Tar imot nye pasienter",
+			"waitingList": "Venteliste for nye pasienter",
+			"closed": "Tar ikke imot nye pasienter",
+			"statedOn": "Oppgitt {date}"
+		}
 	},
 	"Gdpr": {
 		"about": "Om siden til",
@@ -1979,6 +2004,17 @@
 				"Vi har mottatt forespørselen om en side i Apercura-katalogen. Et medlem av teamet tar kontakt for å kontrollere identiteten og hjelpe dere å overta siden.",
 				"Hvis dere ikke har sendt denne forespørselen, se bort fra denne e-posten: ingen side og ingen konto er endret."
 			]
+		},
+		"newPatientsReminder": {
+			"subject": "Tar dere imot nye pasienter? Bekreft opplysningen",
+			"title": "Tar dere imot nye pasienter? Bekreft opplysningen",
+			"body": [
+				"Hei {name},",
+				"{stated} oppga dere på siden om dere tar imot nye pasienter. Uten bekreftelse vises dette ikke lenger etter {until}.",
+				"Hvis ingenting er endret, åpner dere området og velger «Bekreft i dag». Ellers endrer dere opplysningen samme sted."
+			],
+			"action": "Åpne området mitt",
+			"notes": ["Å åpne denne lenken bekrefter ingenting: det gjør dere i området."]
 		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# overtakelse til kontroll} other {# overtakelser til kontroll}}",

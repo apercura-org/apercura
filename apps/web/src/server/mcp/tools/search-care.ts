@@ -11,6 +11,7 @@ import { cardTownLine } from "~/lib/practitioner-view";
 import { absoluteUrl } from "~/lib/site-url";
 import { getLandingPage } from "~/server/queries/landing";
 import { resolvePlace } from "~/server/queries/places";
+import { type ResultSchedule, readResultSchedules } from "~/server/queries/schedule";
 import type { EstablishmentResult, SearchResult } from "~/server/queries/search";
 import { type SearchOutcome, searchOutcome } from "~/server/search-outcome";
 import { searchRedirect } from "~/server/search-redirect";
@@ -47,6 +48,12 @@ export const searchCareInput = z.object({
 		.optional()
 		.describe(
 			"The market to search (ISO 3166-1 alpha-2). Default: the market the place belongs to, else France.",
+		),
+	new_patients: z
+		.boolean()
+		.optional()
+		.describe(
+			"True to keep only the practitioners who say they take new patients. Few have stated it: newPatientsStated counts them, and the others may take some.",
 		),
 	language: z
 		.enum(LANGUAGES)
@@ -115,7 +122,34 @@ async function pageOf(href: Href, locale: Locale, labels: TaxonomyLabels) {
 	return { kind: "page", url };
 }
 
-function practitionerOf(result: SearchResult, locale: Locale, labels: TaxonomyLabels) {
+/**
+ * Whether the practitioner takes new patients at the place given: as its owner says, with the day
+ * they said so, or (Slovenia) as the health insurer's list says. Null when nobody says.
+ */
+function newPatientsOf(result: SearchResult, schedule: ResultSchedule | undefined) {
+	const stated = schedule?.newPatients.find((item) => item.siteId === result.siteId);
+	if (stated) {
+		return {
+			status: stated.status,
+			asFamilyDoctor: stated.asFamilyDoctor,
+			statedOn: stated.statedOn,
+		};
+	}
+	return result.acceptsNewPatients === null
+		? null
+		: {
+				status: result.acceptsNewPatients ? "open" : "closed",
+				asFamilyDoctor: null,
+				statedOn: null,
+			};
+}
+
+function practitionerOf(
+	result: SearchResult,
+	schedule: ResultSchedule | undefined,
+	locale: Locale,
+	labels: TaxonomyLabels,
+) {
 	const gender = genderOf(result.civilityCode);
 	const country = marketOf(locale);
 	return {
@@ -129,6 +163,7 @@ function practitionerOf(result: SearchResult, locale: Locale, labels: TaxonomyLa
 				.filter(Boolean)
 				.join(", ") || null,
 		url: absoluteUrl(pageHrefOf(result), locale),
+		newPatients: newPatientsOf(result, schedule),
 		onlineBooking: result.nextFreeAt !== null,
 		nextFreeAt: result.nextFreeAt ? new Date(result.nextFreeAt).toISOString() : null,
 	};
@@ -147,23 +182,26 @@ function establishmentOf(result: EstablishmentResult, locale: Locale, labels: Ta
 }
 
 /** What the search found, or why it found nothing, as the search page would say it. */
-function outcomeOf(
+async function outcomeOf(
 	outcome: SearchOutcome,
 	input: { locale: Locale; labels: TaxonomyLabels; limit: number },
 ) {
 	const { locale, labels, limit } = input;
 	const country = marketOf(locale);
 	switch (outcome.kind) {
-		case "results":
+		case "results": {
+			const results = outcome.results.slice(0, limit);
+			const schedules = await readResultSchedules(results.map((r) => r.id));
 			return {
 				status: "results",
 				place: outcome.placeName,
-				practitioners: outcome.results
-					.slice(0, limit)
-					.map((r) => practitionerOf(r, locale, labels)),
+				practitioners: results.map((r) => practitionerOf(r, schedules[r.id], locale, labels)),
+				onlyNewPatients: outcome.newPatients?.on ?? false,
+				newPatientsStated: outcome.newPatients?.stated ?? null,
 				establishments: outcome.establishments.map((r) => establishmentOf(r, locale, labels)),
 				more: outcome.hasNext || outcome.results.length > limit,
 			};
+		}
 		case "ambiguous_place":
 		case "unknown_place":
 			return {
@@ -232,6 +270,7 @@ export async function searchCare(input: SearchCareInput) {
 			quoi: input.query,
 			ou: input.place ?? "",
 			lieu: input.place_id ? String(input.place_id) : null,
+			nouveaux: input.new_patients ? "1" : null,
 		},
 		home,
 	);
@@ -244,7 +283,10 @@ export async function searchCare(input: SearchCareInput) {
 		locale = target.locale;
 		if (typeof href === "object" && (href as RouteHref).pathname === "/recherche") {
 			const moved = (href as { query?: Record<string, string> }).query ?? {};
-			query = parseSearchQuery({ quoi: moved.quoi ?? "", ou: moved.ou ?? "" }, marketOf(locale));
+			query = parseSearchQuery(
+				{ quoi: moved.quoi ?? "", ou: moved.ou ?? "", nouveaux: moved.nouveaux },
+				marketOf(locale),
+			);
 		} else {
 			page = await pageOf(href, locale, await getTaxonomyLabels(locale));
 		}
@@ -254,7 +296,7 @@ export async function searchCare(input: SearchCareInput) {
 	const found =
 		page && page.kind !== "listing"
 			? null
-			: outcomeOf(await searchOutcome(query, 1, locale), {
+			: await outcomeOf(await searchOutcome(query, 1, locale), {
 					locale,
 					labels,
 					limit: input.limit ?? 10,
@@ -269,6 +311,7 @@ export async function searchCare(input: SearchCareInput) {
 				query: {
 					quoi: query.who,
 					...(query.where ? { ou: query.where } : {}),
+					...(query.newPatients ? { nouveaux: "1" } : {}),
 				},
 			},
 			locale,

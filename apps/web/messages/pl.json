@@ -260,7 +260,15 @@
 		"outsidePlace": "Poza miejscem „{where}”",
 		"bookingOpenSome": "Niektóre placówki przyjmują rezerwacje online: pokazujemy ich najbliższy wolny termin. {phone, select, yes {Do pozostałych zadzwoń.} other {Z pozostałymi skontaktuj się bezpośrednio.}}",
 		"notCoveredTitle": "Apercura nie obejmuje jeszcze kraju: {country}",
-		"notCoveredBody": "Apercura obejmuje na razie te kraje. Wybierz jeden z nich i wyszukaj w nim:"
+		"notCoveredBody": "Apercura obejmuje na razie te kraje. Wybierz jeden z nich i wyszukaj w nim:",
+		"newPatients": {
+			"filter": "Tylko przyjmujący nowych pacjentów",
+			"all": "Pokaż wszystkie wyniki",
+			"stated": "Na razie podało to niewiele placówek. W tych wynikach: {count}.",
+			"few": "Na razie podało to niewiele placówek.",
+			"emptyTitle": "Nikt tutaj nie podał, że przyjmuje nowych pacjentów",
+			"emptyBody": "Ci, którzy nic nie podali, być może ich przyjmują: skontaktuj się, aby zapytać."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Numer w RPWDL",
@@ -1030,6 +1038,17 @@
 				"Jeśli to nie Ty wysłałeś tę prośbę, zignoruj tę wiadomość: żadna strona ani żadne konto nie zostały zmienione."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Czy przyjmujesz nowych pacjentów? Potwierdź informację",
+			"title": "Czy przyjmujesz nowych pacjentów? Potwierdź informację",
+			"body": [
+				"Dzień dobry, {name},",
+				"{stated} na Twojej stronie podano, czy przyjmujesz nowych pacjentów. Bez potwierdzenia informacja nie będzie widoczna po {until}.",
+				"Jeśli nic się nie zmieniło, otwórz swój panel i wybierz „Potwierdź dzisiaj”. W przeciwnym razie zmień informację w tym samym miejscu."
+			],
+			"action": "Otwórz mój panel",
+			"notes": ["Otwarcie tego linku niczego nie potwierdza: robisz to w swoim panelu."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# wniosek o przejęcie do sprawdzenia} few {# wnioski o przejęcie do sprawdzenia} many {# wniosków o przejęcie do sprawdzenia} other {# wniosku o przejęcie do sprawdzenia}}",
 			"title": "{count, plural, one {Jeden wniosek o przejęcie czeka na decyzję} few {# wnioski o przejęcie czekają na decyzję} many {# wniosków o przejęcie czeka na decyzję} other {# wniosku o przejęcie czeka na decyzję}}",
@@ -1510,6 +1529,16 @@
 			"overlap": "Te godziny się nakładają.",
 			"missing": "Wpisz godzinę otwarcia i godzinę zamknięcia."
 		},
+		"newPatients": {
+			"heading": "Nowi pacjenci",
+			"lead": "Podaj dla każdego miejsca, czy przyjmujesz nowych pacjentów. Twoja strona i wyszukiwarka pokazują to z datą przez {days} dni. Potwierdź, aby informacja pozostała widoczna.",
+			"question": "Czy przyjmujesz nowych pacjentów?",
+			"unstated": "Nie podaję",
+			"save": "Zapisz",
+			"confirm": "Potwierdź dzisiaj",
+			"until": "Podano {date}. Widoczne do {until}, chyba że potwierdzisz ponownie.",
+			"lapsed": "Podano {date} i od tego czasu nie potwierdzono: informacja nie jest już widoczna."
+		},
 		"absences": {
 			"heading": "Nieobecności i zamknięcia",
 			"lead": "Urlop, szkolenie, remont. Twoja strona zapowiada je {days} dni przed rozpoczęciem i przestaje, gdy się skończą.",
@@ -1547,7 +1576,14 @@
 		"closedDay": "Zamknięte {from}",
 		"awayUntil": "Nieobecność do {date}",
 		"closedUntil": "Zamknięte do {date}",
-		"emergency": "W razie zagrożenia życia zadzwoń pod {numbers}."
+		"emergency": "W razie zagrożenia życia zadzwoń pod {numbers}.",
+		"newPatients": {
+			"label": "Nowi pacjenci",
+			"open": "Przyjmuje nowych pacjentów",
+			"waitingList": "Lista oczekujących dla nowych pacjentów",
+			"closed": "Nie przyjmuje nowych pacjentów",
+			"statedOn": "Podano {date}"
+		}
 	},
 	"Admin": {
 		"claims": {

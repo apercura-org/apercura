@@ -1,7 +1,9 @@
 /**
- * Validation of the opening hours and absences an owner enters, shared by the client (inline
- * errors) and the server (the only one trusted), as `profile-schema.ts` for the page's content.
+ * Validation of what an owner states about their presence (opening hours, whether they take new
+ * patients, absences), shared by the client (inline errors) and the server (the only one
+ * trusted), as `profile-schema.ts` for the page's content.
  */
+import { NEW_PATIENTS_STATUSES } from "@apercura/core/new-patients";
 import { absencePeriodProblem, checkOpeningWeek, SCHEDULE_LIMITS } from "@apercura/core/schedule";
 import { z } from "zod";
 import { optionalText } from "./profile-schema";
@@ -26,6 +28,18 @@ export const openingHoursSchema = z.object({
 	note: optionalText(SCHEDULE_LIMITS.note),
 });
 export type OpeningHoursData = z.output<typeof openingHoursSchema>;
+
+export const newPatientsSchema = z
+	.object({
+		siteId: id,
+		/** Null: nothing stated any more. */
+		status: z.enum(NEW_PATIENTS_STATUSES).nullable(),
+		asFamilyDoctor: z.boolean().nullable(),
+	})
+	.refine((value) => value.asFamilyDoctor === null || value.status === "open", {
+		path: ["asFamilyDoctor"],
+	});
+export type NewPatientsData = z.output<typeof newPatientsSchema>;
 
 export const absenceSchema = z
 	.object({

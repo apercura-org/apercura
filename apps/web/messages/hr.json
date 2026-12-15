@@ -297,7 +297,15 @@
 		"outsidePlace": "Izvan mjesta {where}",
 		"bookingOpenSome": "Neki liječnici omogućuju naručivanje putem interneta: prikazan je njihov prvi slobodan termin. {phone, select, yes {Kod ostalih nazovite ordinaciju ili ustanovu.} other {Kod ostalih se obratite izravno ordinaciji ili ustanovi.}}",
 		"notCoveredTitle": "Apercura još ne obuhvaća državu {country}",
-		"notCoveredBody": "Apercura zasad navodi liječnike u ovim državama. Odaberite jednu i pretražujte ondje:"
+		"notCoveredBody": "Apercura zasad navodi liječnike u ovim državama. Odaberite jednu i pretražujte ondje:",
+		"newPatients": {
+			"filter": "Samo oni koji primaju nove pacijente",
+			"all": "Prikaži sve rezultate",
+			"stated": "Zasad je to navelo malo njih: {count} među ovim rezultatima.",
+			"few": "Zasad je to navelo malo njih.",
+			"emptyTitle": "Nitko ovdje nije naveo da prima nove pacijente",
+			"emptyBody": "Oni koji nisu ništa naveli možda ih primaju: upitajte ih izravno."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Šifra liječnika (HZZO)",
@@ -1136,6 +1144,17 @@
 				"Ako niste Vi poslali ovaj zahtjev, zanemarite ovu poruku: nijedna stranica ni račun nisu promijenjeni."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Primate li nove pacijente? Potvrdite svoj podatak",
+			"title": "Primate li nove pacijente? Potvrdite svoj podatak",
+			"body": [
+				"Poštovani/Poštovana {name},",
+				"Dana {stated} naveli ste na svojoj stranici primate li nove pacijente. Bez potvrde se podatak nakon {until} više ne prikazuje.",
+				"Ako se ništa nije promijenilo, otvorite svoj prostor i odaberite „Potvrdi danas”. U suprotnom podatak promijenite na istom mjestu."
+			],
+			"action": "Otvori moj prostor",
+			"notes": ["Otvaranje ove poveznice ništa ne potvrđuje: to činite u svojem prostoru."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, one {Za pregled: # zahtjev za preuzimanje} few {Za pregled: # zahtjeva za preuzimanje} other {Za pregled: # zahtjeva za preuzimanje}}",
 			"title": "{count, plural, one {# zahtjev za preuzimanje čeka odluku} few {# zahtjeva za preuzimanje čekaju odluku} other {# zahtjeva za preuzimanje čeka odluku}}",
@@ -1615,6 +1634,16 @@
 			"overlap": "Ova se vremena preklapaju.",
 			"missing": "Upišite vrijeme otvaranja i vrijeme zatvaranja."
 		},
+		"newPatients": {
+			"heading": "Novi pacijenti",
+			"lead": "Navedite za svaku lokaciju primate li nove pacijente. Vaša stranica i pretraživanje to prikazuju s datumom {days} dana. Potvrdite podatak kako bi ostao prikazan.",
+			"question": "Primate li nove pacijente?",
+			"unstated": "Ne navodim",
+			"save": "Spremi",
+			"confirm": "Potvrdi danas",
+			"until": "Navedeno {date}. Prikazano do {until}, osim ako ponovno ne potvrdite.",
+			"lapsed": "Navedeno {date} i otad nije potvrđeno: više se ne prikazuje."
+		},
 		"absences": {
 			"heading": "Odsutnosti i zatvaranja",
 			"lead": "Godišnji odmor, edukacija, radovi. Vaša ih stranica najavljuje {days} dana prije početka i prestaje kada završe.",
@@ -1652,7 +1681,14 @@
 		"closedDay": "Zatvoreno {from}",
 		"awayUntil": "Odsutnost do {date}",
 		"closedUntil": "Zatvoreno do {date}",
-		"emergency": "U životnoj opasnosti nazovite {numbers}."
+		"emergency": "U životnoj opasnosti nazovite {numbers}.",
+		"newPatients": {
+			"label": "Novi pacijenti",
+			"open": "Prima nove pacijente",
+			"waitingList": "Lista čekanja za nove pacijente",
+			"closed": "Ne prima nove pacijente",
+			"statedOn": "Navedeno {date}"
+		}
 	},
 	"Admin": {
 		"claims": {

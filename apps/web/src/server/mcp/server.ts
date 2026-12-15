@@ -47,7 +47,7 @@ export function createMcpServer(ctx: McpContext): McpServer {
 		{
 			title: "Search the directory",
 			description:
-				"Search Apercura's directory as its search page does: a kind of care or a name, and a place. Returns the listing page the site would open (with its count), and matching practitioners and establishments, each with its page URL and whether it takes online bookings. Phones are not listed here: get_page gives them as the page shows them.",
+				"Search Apercura's directory as its search page does: a kind of care or a name, and a place. Returns the listing page the site would open (with its count), and matching practitioners and establishments, each with its page URL, whether it takes new patients where that is stated, and whether it takes online bookings. Phones are not listed here: get_page gives them as the page shows them.",
 			inputSchema: searchCareInput,
 			annotations: { ...READ_ONLY, title: "Search the directory" },
 		},
@@ -59,7 +59,7 @@ export function createMcpServer(ctx: McpContext): McpServer {
 		{
 			title: "Read a directory page",
 			description:
-				"The public facts of one practitioner's, facility's or establishment's page on apercura.org: name, profession, places with addresses and public phones, the opening hours and absences an owner states, languages, fees where the market shows them, online booking, sources and last update. Only what the page itself shows.",
+				"The public facts of one practitioner's, facility's or establishment's page on apercura.org: name, profession, places with addresses and public phones, the opening hours, the absences and whether new patients are taken, as an owner states them, languages, fees where the market shows them, online booking, sources and last update. Only what the page itself shows.",
 			inputSchema: getPageInput,
 			annotations: { ...READ_ONLY, title: "Read a directory page" },
 		},

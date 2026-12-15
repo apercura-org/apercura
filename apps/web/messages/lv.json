@@ -260,7 +260,15 @@
 		"outsidePlace": "Ārpus vietas „{where}”",
 		"bookingOpenSome": "Dažas iestādes pieņem pierakstu tiešsaistē: rādām to tuvāko brīvo laiku. {phone, select, yes {Pārējām iestādēm zvaniet.} other {Ar pārējām iestādēm sazinieties tieši.}}",
 		"notCoveredTitle": "Apercura vēl nav pieejama {country}",
-		"notCoveredBody": "Pagaidām Apercura aptver iestādes šajās valstīs. Izvēlieties valsti, lai meklētu tajā:"
+		"notCoveredBody": "Pagaidām Apercura aptver iestādes šajās valstīs. Izvēlieties valsti, lai meklētu tajā:",
+		"newPatients": {
+			"filter": "Tikai tie, kas pieņem jaunus pacientus",
+			"all": "Rādīt visus rezultātus",
+			"stated": "Pagaidām to norādījuši nedaudzi: šajos rezultātos {count}.",
+			"few": "Pagaidām to norādījuši nedaudzi.",
+			"emptyTitle": "Neviens šeit nav norādījis, ka pieņem jaunus pacientus",
+			"emptyBody": "Tie, kas neko nav norādījuši, varbūt tos pieņem: jautājiet tieši."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Iestādes kods",
@@ -1054,6 +1062,17 @@
 				"Ja šo pieprasījumu nesūtījāt, neņemiet vērā šo e-pastu: neviena lapa un neviens konts nav mainīts."
 			]
 		},
+		"newPatientsReminder": {
+			"subject": "Vai pieņemat jaunus pacientus? Apstipriniet norādīto",
+			"title": "Vai pieņemat jaunus pacientus? Apstipriniet norādīto",
+			"body": [
+				"Labdien, {name}!",
+				"{stated} savā lapā norādījāt, vai pieņemat jaunus pacientus. Bez apstiprinājuma tas pēc {until} vairs netiek rādīts.",
+				"Ja nekas nav mainījies, atveriet savu telpu un izvēlieties “Apstiprināt šodien”. Ja ir, mainiet to turpat."
+			],
+			"action": "Atvērt manu telpu",
+			"notes": ["Šīs saites atvēršana neko neapstiprina: to darāt savā telpā."]
+		},
 		"adminClaims": {
 			"subject": "{count, plural, zero {# pārņemšanas pieteikumu jāizskata} one {# pārņemšanas pieteikums jāizskata} other {# pārņemšanas pieteikumi jāizskata}}",
 			"title": "{count, plural, zero {Lēmumu gaida # pārņemšanas pieteikumu} one {Lēmumu gaida # pārņemšanas pieteikums} other {Lēmumu gaida # pārņemšanas pieteikumi}}",
@@ -1533,6 +1552,16 @@
 			"overlap": "Šie laiki pārklājas.",
 			"missing": "Ievadiet atvēršanas un slēgšanas laiku."
 		},
+		"newPatients": {
+			"heading": "Jauni pacienti",
+			"lead": "Norādiet, vai katrā vietā pieņemat jaunus pacientus. Jūsu lapa un meklēšana to rāda ar datumu {days} dienas. Apstipriniet, lai tas paliktu redzams.",
+			"question": "Vai pieņemat jaunus pacientus?",
+			"unstated": "Nenorādu",
+			"save": "Saglabāt",
+			"confirm": "Apstiprināt šodien",
+			"until": "Norādīts {date}. Redzams līdz {until}, ja neapstiprināsiet vēlreiz.",
+			"lapsed": "Norādīts {date} un kopš tā laika nav apstiprināts: vairs netiek rādīts."
+		},
 		"absences": {
 			"heading": "Prombūtne un slēgšana",
 			"lead": "Atvaļinājums, mācības, remonts. Jūsu lapa par to paziņo {days} dienas pirms sākuma un pārstāj, kad tā beidzas.",
@@ -1570,7 +1599,14 @@
 		"closedDay": "Slēgts: {from}",
 		"awayUntil": "Prombūtne, pēdējā diena: {date}",
 		"closedUntil": "Slēgts, pēdējā diena: {date}",
-		"emergency": "Ja apdraudēta dzīvība, zvaniet {numbers}."
+		"emergency": "Ja apdraudēta dzīvība, zvaniet {numbers}.",
+		"newPatients": {
+			"label": "Jauni pacienti",
+			"open": "Pieņem jaunus pacientus",
+			"waitingList": "Jaunu pacientu gaidīšanas saraksts",
+			"closed": "Nepieņem jaunus pacientus",
+			"statedOn": "Norādīts {date}"
+		}
 	},
 	"Admin": {
 		"claims": {

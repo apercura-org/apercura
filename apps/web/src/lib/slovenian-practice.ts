@@ -58,3 +58,16 @@ export function slovenianActivitiesAt(
 	}
 	return result;
 }
+
+/**
+ * Whether a doctor takes new patients at one of their practices, as the lists say; null when none
+ * says. SQL text for `sql.unsafe`, over the practitioner's id: the listing pages and the search
+ * print the same answer.
+ */
+export const LISTED_AS_TAKING_NEW_PATIENTS = (
+	practitionerId: "members.id" | "sd.practitioner_id",
+) => `(
+	SELECT bool_or(x.mode_code = 'accepting') FROM directory.activities x
+	WHERE x.practitioner_id = ${practitionerId} AND x.removed_at IS NULL AND NOT x.hidden
+		AND x.mode_code IN ('accepting', 'closed')
+)`;

@@ -117,9 +117,10 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"profile.removePhoto": PAGE_WRITE,
 	"profile.setRemoved": member({ organization: ["delete"] }),
 
-	// Opening hours and absences, with the rights of the page editor.
+	// Opening hours, new patients and absences, with the rights of the page editor.
 	"schedule.get": PAGE_READ,
 	"schedule.saveHours": PAGE_WRITE,
+	"schedule.saveNewPatients": PAGE_WRITE,
 	"schedule.saveAbsence": PAGE_WRITE,
 	"schedule.deleteAbsence": PAGE_WRITE,
 

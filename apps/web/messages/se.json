@@ -260,7 +260,15 @@
 		"outsidePlace": "Ligger utanför {where}",
 		"bookingOpenSome": "Några verksamheter tar emot onlinebokningar: nästa lediga tid visas. {phone, select, yes {Ring de andra.} other {Kontakta de andra direkt.}}",
 		"notCoveredTitle": "Apercura täcker inte {country} ännu",
-		"notCoveredBody": "Än så länge visar Apercura verksamheterna i de här länderna. Välj ett för att söka där:"
+		"notCoveredBody": "Än så länge visar Apercura verksamheterna i de här länderna. Välj ett för att söka där:",
+		"newPatients": {
+			"filter": "Bara de som tar emot nya patienter",
+			"all": "Visa alla träffar",
+			"stated": "Få har uppgett det hittills: {count} bland dessa träffar.",
+			"few": "Få har uppgett det hittills.",
+			"emptyTitle": "Ingen här har uppgett att de tar emot nya patienter",
+			"emptyBody": "De som inte har uppgett något kanske tar emot nya patienter: kontakta dem och fråga."
+		}
 	},
 	"Practitioner": {
 		"rpps": "Nr",
@@ -935,6 +943,16 @@
 			"overlap": "Tiderna överlappar varandra.",
 			"missing": "Ange både öppningstid och stängningstid."
 		},
+		"newPatients": {
+			"heading": "Nya patienter",
+			"lead": "Om ni tar emot nya patienter på varje plats. Er sida och sökningen visar det med datum i {days} dagar. Bekräfta det så att det fortsätter att visas.",
+			"question": "Tar ni emot nya patienter?",
+			"unstated": "Vi uppger det inte",
+			"save": "Spara",
+			"confirm": "Bekräfta i dag",
+			"until": "Uppgett den {date}. Visas till och med den {until}, om ni inte bekräftar det igen.",
+			"lapsed": "Uppgett den {date} och inte bekräftat sedan dess: visas inte längre."
+		},
 		"absences": {
 			"heading": "Frånvaro och stängningar",
 			"lead": "Semester, utbildning, ombyggnad. Er sida visar dem {days} dagar innan de börjar och slutar när de är över.",
@@ -972,7 +990,14 @@
 		"closedDay": "Stängt {from}",
 		"awayUntil": "Borta till och med {date}",
 		"closedUntil": "Stängt till och med {date}",
-		"emergency": "Ring {numbers} vid livsfara."
+		"emergency": "Ring {numbers} vid livsfara.",
+		"newPatients": {
+			"label": "Nya patienter",
+			"open": "Tar emot nya patienter",
+			"waitingList": "Väntelista för nya patienter",
+			"closed": "Tar inte emot nya patienter",
+			"statedOn": "Uppgett den {date}"
+		}
 	},
 	"Claim": {
 		"metadata": {
@@ -1968,6 +1993,17 @@
 				"Vi har tagit emot er förfrågan om en sida i Apercuras katalog. En person i teamet hör av sig för att kontrollera att ni företräder verksamheten och hjälpa er att ta över sidan.",
 				"Om ni inte har skickat den här förfrågan, bortse från meddelandet: ingen sida och inget konto har ändrats."
 			]
+		},
+		"newPatientsReminder": {
+			"subject": "Tar ni emot nya patienter? Bekräfta uppgiften",
+			"title": "Tar ni emot nya patienter? Bekräfta uppgiften",
+			"body": [
+				"Hej {name},",
+				"Den {stated} uppgav ni på er sida om ni tar emot nya patienter. Utan en bekräftelse visas uppgiften inte längre efter den {until}.",
+				"Om inget har ändrats öppnar ni ert utrymme och väljer ”Bekräfta i dag”. Annars ändrar ni uppgiften på samma ställe."
+			],
+			"action": "Öppna mitt utrymme",
+			"notes": ["Att öppna länken bekräftar ingenting: det gör ni i ert utrymme."]
 		},
 		"adminClaims": {
 			"subject": "{count, plural, one {# övertagande att kontrollera} other {# övertaganden att kontrollera}}",

@@ -2,12 +2,13 @@
  * Scheduled jobs, run by the host's scheduler (same image as the app):
  *
  *   bun run jobs:tick            expirations, reminders, outbox, notifications, closed
- *                                practices, absences, next free slots, purges, queued listing
- *                                counts, retention, admin alerts and expired rate-limit counters
+ *                                practices, absences, new patients, next free slots, purges,
+ *                                queued listing counts, retention, admin alerts and expired
+ *                                rate-limit counters
  *   bun run jobs:tick outbox     one sub-job only (expire | reminders | outbox | notifications |
- *                                closures | absences | next-free | purge | claim-documents |
- *                                landing-counts | requests | page-views | admin-alerts |
- *                                rate-limits | audit-log)
+ *                                closures | absences | new-patients | next-free | purge |
+ *                                claim-documents | landing-counts | requests | page-views |
+ *                                admin-alerts | rate-limits | audit-log)
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
  *   bun run jobs:tick warm       the next slice of the cache warm-up (its own schedule; see
@@ -27,6 +28,7 @@ const SUB_JOBS = [
 	"outbox",
 	"notifications",
 	"absences",
+	"new-patients",
 	"next-free",
 	"purge",
 	"claim-documents",
@@ -75,6 +77,7 @@ async function main() {
 			outbox: () => jobs.withAdvisoryLock(db, "jobs:outbox", () => jobs.drainOutbox(db, now())),
 			notifications: () => jobs.notificationsJob(db, { now }),
 			absences: () => jobs.absencesJob(db, now()),
+			"new-patients": () => jobs.newPatientsJob(db, now()),
 			"next-free": () =>
 				jobs.withAdvisoryLock(db, "jobs:next-free", () => jobs.refreshAllNextFree(db, now())),
 			purge: () => jobs.withAdvisoryLock(db, "jobs:purge", () => jobs.purge(db, now())),

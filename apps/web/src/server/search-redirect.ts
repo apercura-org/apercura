@@ -1,6 +1,7 @@
 import { isPlaceNameText, isValidRpps, type SearchQuery } from "@apercura/core";
 import { dutyMarketOf, isDutyCovered, isDutySearch } from "@apercura/core/duty";
 import { type EuropeanPlace, europeanPlaceOf, isEuropeanCityOf } from "@apercura/core/geo";
+import { holdsPatientList } from "@apercura/core/new-patients";
 import {
 	type Locale,
 	MARKET_COUNTRIES,
@@ -308,6 +309,9 @@ async function marketOfPlace(
  * open ("Autriche": its hub for the care asked, its search for a name, else its home); a country
  * not covered yet, or a city of one that no market knows ("Berlin"), stays on this page, whose
  * search says so and lists the open countries.
+ *
+ * Asked only for those who take new patients (`newPatients`), a search stays a search, in its
+ * market: a hub or a listing page lists everyone.
  */
 export async function searchRedirect(
 	query: SearchQuery,
@@ -329,11 +333,15 @@ export async function searchRedirect(
 				...(who ? { quoi: who } : {}),
 				...(ou ? { ou } : {}),
 				...(query.near ? { pres: `${query.near.lat},${query.near.lon}` } : {}),
+				...(query.newPatients ? { nouveaux: "1" } : {}),
 				...(page > 1 ? { page: String(page) } : {}),
 			},
 		},
 		locale: marketLocaleFor(country, locale),
 	});
+	/** Whether the filter on new patients keeps a listing of `country` a search. */
+	const filtered = (country: MarketCountry, listingSlug: string): boolean =>
+		query.newPatients === true && holdsPatientList(country, listingSlug);
 	/** "Qui ?" as the search page of `country` reads it: its listing's label, a name, or nothing. */
 	const whoIn = (country: MarketCountry): string | null => {
 		if (!query.who) return null;
@@ -374,21 +382,27 @@ export async function searchRedirect(
 		if (!isOpenMarket(country)) return null;
 		const term = query.who ? translateSearchTerm(query.who, here, country) : null;
 		const target = marketLocaleFor(country, locale);
-		if (term?.kind === "listing" && (await listingHubExists(term.slug, country))) {
+		if (
+			term?.kind === "listing" &&
+			!filtered(country, term.slug) &&
+			(await listingHubExists(term.slug, country))
+		) {
 			return {
 				href: { pathname: "/[specialite]", params: { specialite: term.slug } },
 				locale: target,
 			};
 		}
 		const who = whoIn(country);
-		return who
-			? { href: { pathname: "/recherche", query: { quoi: who } }, locale: target }
-			: { href: "/", locale: target };
+		return who ? elsewhere(country, who, "") : { href: "/", locale: target };
 	}
 
 	if (!query.where && !query.postcode) {
 		const term = query.who ? translateSearchTerm(query.who, here, home) : null;
-		if (term?.kind === "listing" && (await listingHubExists(term.slug, home))) {
+		if (
+			term?.kind === "listing" &&
+			!filtered(home, term.slug) &&
+			(await listingHubExists(term.slug, home))
+		) {
 			return {
 				href: { pathname: "/[specialite]", params: { specialite: term.slug } },
 				locale: marketLocaleFor(home, locale),
@@ -412,7 +426,7 @@ export async function searchRedirect(
 		// The place's own listing page. A place that lists none of the care asked is never
 		// silently widened to its department's page (#347): the search says it lists none there,
 		// and offers the nearest places that do and the department's page.
-		if (target && !around) {
+		if (target && !around && !filtered(country, target.listingSlug)) {
 			return { href: listingHref(target), locale: marketLocaleFor(country, locale) };
 		}
 		// The page's own market lists what it finds (homonyms, no listing page, a name, a place

@@ -18,6 +18,7 @@ export type NoticeKind =
 	| "removalRejected"
 	| "teamInvitation"
 	| "contactReceived"
+	| "newPatientsReminder"
 	| "adminClaims"
 	| "adminContactRequests";
 

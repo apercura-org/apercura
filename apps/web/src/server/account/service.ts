@@ -11,6 +11,7 @@ import {
 	organization,
 	passkey,
 	practitionerAbsences,
+	practitionerNewPatients,
 	practitionerOpeningHours,
 	practitionerProfiles,
 	practitioners,
@@ -28,8 +29,9 @@ import type { StorageDriver } from "../storage";
  * A JSON copy of everything the platform holds about the account (GDPR art.
  * 15 and 20): profile, sign-in methods (never their secrets), sessions,
  * memberships and organizations, claims with their checks and document
- * metadata, the page content, opening hours and absences of the practitioners it owns, and its
- * notifications, their channels and devices (never a device's address or keys).
+ * metadata, the page content, opening hours, statements about new patients and absences of the
+ * practitioners it owns, and its notifications, their channels and devices (never a device's
+ * address or keys).
  */
 export async function exportAccount(db: Database, userId: string, headers?: Headers) {
 	const [person] = await db
@@ -127,6 +129,12 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 							'updatedAt', h.updated_at) ORDER BY h.site_id), '[]'::jsonb)
 						FROM directory.practitioner_opening_hours h
 						WHERE h.practitioner_id = ${practitioners.id})`,
+					newPatients: sql<unknown[]>`(
+						SELECT coalesce(jsonb_agg(jsonb_build_object('siteId', n.site_id, 'status', n.status,
+							'asFamilyDoctor', n.as_family_doctor, 'confirmedAt', n.confirmed_at,
+							'createdAt', n.created_at) ORDER BY n.site_id), '[]'::jsonb)
+						FROM directory.practitioner_new_patients n
+						WHERE n.practitioner_id = ${practitioners.id})`,
 					absences: sql<unknown[]>`(
 						SELECT coalesce(jsonb_agg(jsonb_build_object('siteId', x.site_id,
 							'startsOn', x.starts_on, 'endsOn', x.ends_on, 'note', x.note,
@@ -260,8 +268,9 @@ export async function deletionPlan(db: Database, userId: string) {
  *   organization are deleted once the cancellation emails are out (right
  *   away when there are none, otherwise by the jobs, within a day at most);
  * - either way the practitioner's own page goes back to the registry facts:
- *   unclaimed, the owner's content, photo, opening hours and absences deleted
- *   (the page itself stays, built from open data, unless the owner removed it);
+ *   unclaimed, the owner's content, photo, opening hours, statements about new
+ *   patients and absences deleted (the page itself stays, built from open data,
+ *   unless the owner removed it);
  * - claims and their documents are deleted with the account;
  * - the last platform administrator cannot delete their account.
  * The platform audit log keeps the pseudonymous account id, and the access
@@ -343,6 +352,7 @@ export async function deleteAccount(
 				for (const content of [
 					practitionerProfiles,
 					practitionerOpeningHours,
+					practitionerNewPatients,
 					practitionerAbsences,
 				]) {
 					await tx.delete(content).where(eq(content.practitionerId, practice.practitionerId));
