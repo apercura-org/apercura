@@ -9,8 +9,9 @@ Usage: apercura <command> [arguments]
   serve                  Start the web app (default; listens on $PORT, 3000)
   migrate                Wait for the database, apply pending migrations and the roles'
                          passwords (DATABASE_URL_MIGRATE, or built from POSTGRES_PASSWORD)
-  jobs:tick [job]        Run the scheduled jobs once (expire, reminders, outbox, absences,
-                         next-free, purge, claim-documents), rotate-keys after a key rotation, or
+  jobs:tick [job]        Run the scheduled jobs once (expire, reminders, outbox,
+                         notifications, absences, next-free, purge, claim-documents),
+                         rotate-keys after a key rotation, or
                          warm [--restart] for the next slice of the cache warm-up
   etl:fr [flags]         Import the French open data (e.g. --department 75, --dry-run)
   etl:at [flags]         Import the Austrian open data (Vienna, Styria, Salzburg lists)
@@ -168,7 +169,7 @@ scheduler)
 	;;
 keys)
 	exec node -e '
-const { randomBytes } = require("node:crypto");
+const { generateKeyPairSync, randomBytes } = require("node:crypto");
 const key = () => randomBytes(32).toString("base64");
 console.log(`ENCRYPTION_KEYS=1:${key()}`);
 console.log("ENCRYPTION_ACTIVE_KEY=1");
@@ -178,6 +179,12 @@ console.log(`RATE_LIMIT_KEY=${key()}`);
 console.log(`ALTCHA_HMAC_KEY=${key()}`);
 console.log(`REVALIDATE_SECRET=${key()}`);
 console.log(`JOBS_SECRET=${key()}`);
+const { x, y, d } = generateKeyPairSync("ec", { namedCurve: "prime256v1" }).privateKey.export({ format: "jwk" });
+const point = Buffer.concat([Buffer.of(4), Buffer.from(x, "base64url"), Buffer.from(y, "base64url")]);
+console.log("# Web Push, optional: uncomment the three, with your own contact as the subject.");
+console.log(`# VAPID_PUBLIC_KEY=${point.toString("base64url")}`);
+console.log(`# VAPID_PRIVATE_KEY=${d}`);
+console.log("# VAPID_SUBJECT=mailto:contact@example.org");
 '
 	;;
 help | --help | -h)

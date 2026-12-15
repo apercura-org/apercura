@@ -34,6 +34,15 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"account.deletionPlan": MFA,
 	"account.delete": MFA,
 
+	// Each person's own: no organization is named, the account is the session's.
+	"notifications.unread": MFA,
+	"notifications.list": MFA,
+	"notifications.markRead": MFA,
+	"notifications.settings": MFA,
+	"notifications.setPreference": MFA,
+	"notifications.registerDevice": MFA,
+	"notifications.removeDevice": MFA,
+
 	"search.who": PUBLIC,
 	"search.where": PUBLIC,
 

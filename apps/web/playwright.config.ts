@@ -1,5 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 import { E2E_BOOKING_ENV } from "./e2e/booking-env";
+import {
+	E2E_NOTIFICATIONS_ENV,
+	NOTIFICATIONS_PORT,
+	NOTIFICATIONS_URL,
+} from "./e2e/notifications-env";
 
 /**
  * End-to-end and accessibility checks.
@@ -20,7 +25,9 @@ import { E2E_BOOKING_ENV } from "./e2e/booking-env";
  * Booking (`booking.spec.ts`, `manage.spec.ts`) needs the synthetic fixtures too
  * (`bun run etl:fr --source-dir packages/etl/fixtures/fr --offline`): the global
  * setup opens agendas for four fictitious practitioners (`e2e/booking-seed.ts`).
- * E2E_PORT moves both servers (production on it, development on the next one).
+ * That server runs without the notifications, as by default: `notifications.spec.ts` has a second
+ * one, of the same build, where they are on (`e2e/notifications-env.ts`).
+ * E2E_PORT moves the servers (production on it, development and notifications on the next two).
  * `--shard=i/N` runs a share of the tests, the sitemap's parts dealt across the shards
  * (e2e/shard-reporter.ts): CI runs the shards in parallel, each with its own database (#191).
  */
@@ -36,6 +43,29 @@ const PSC = {
 const PROD_URL = `http://localhost:${PROD_PORT}`;
 /** The duty clock of the test server (e2e/duty.spec.ts): 18:00 in Nicosia, 14 December 2026. */
 const E2E_DUTY_NOW = "2026-12-14T16:00:00Z";
+/** The built app's environment. */
+const PROD_ENV = {
+	SKIP_ENV_VALIDATION: "1",
+	// Auth checks the request origin against these.
+	APP_URL: PROD_URL,
+	BETTER_AUTH_URL: PROD_URL,
+	// Booking tests send X-Forwarded-For so each one has its own rate-limit bucket;
+	// requests without it share one bucket, as with no proxy.
+	TRUSTED_PROXY_COUNT: "1",
+	// The former hosts the redirect specs send as X-Forwarded-Host (seo.spec.ts).
+	LEGACY_HOSTS: "apercura.fr,www.apercura.fr",
+	// Mailpit catches the emails, without STARTTLS: allowed in tests only.
+	SMTP_ALLOW_INSECURE: "true",
+	// The administrators' alerts (claims, contact requests), read back from Mailpit.
+	ADMIN_NOTIFY_EMAIL: "admin-alerts@example.test",
+	// The synthetic rota of pharmacies on duty is December 2026's (`etl:duty --as-of
+	// 2026-12-14`): its clock is pinned at 18:00 in Nicosia on Monday 14 December, inside
+	// that day's duty, and a test moves it with the `x-apercura-duty-now` header
+	// (src/server/duty-clock.ts). Test servers only: production reads the real time.
+	DUTY_TEST_NOW: E2E_DUTY_NOW,
+	...PSC,
+	...E2E_BOOKING_ENV,
+};
 const isCI = Boolean(process.env.CI);
 
 export default defineConfig({
@@ -80,28 +110,14 @@ export default defineConfig({
 		{
 			command: `bun run start --port ${PROD_PORT}`,
 			url: `${PROD_URL}/`,
-			env: {
-				SKIP_ENV_VALIDATION: "1",
-				// Auth checks the request origin against these.
-				APP_URL: PROD_URL,
-				BETTER_AUTH_URL: PROD_URL,
-				// Booking tests send X-Forwarded-For so each one has its own rate-limit bucket;
-				// requests without it share one bucket, as with no proxy.
-				TRUSTED_PROXY_COUNT: "1",
-				// The former hosts the redirect specs send as X-Forwarded-Host (seo.spec.ts).
-				LEGACY_HOSTS: "apercura.fr,www.apercura.fr",
-				// Mailpit catches the emails, without STARTTLS: allowed in tests only.
-				SMTP_ALLOW_INSECURE: "true",
-				// The administrators' alerts (claims, contact requests), read back from Mailpit.
-				ADMIN_NOTIFY_EMAIL: "admin-alerts@example.test",
-				// The synthetic rota of pharmacies on duty is December 2026's (`etl:duty --as-of
-				// 2026-12-14`): its clock is pinned at 18:00 in Nicosia on Monday 14 December, inside
-				// that day's duty, and a test moves it with the `x-apercura-duty-now` header
-				// (src/server/duty-clock.ts). Test servers only: production reads the real time.
-				DUTY_TEST_NOW: E2E_DUTY_NOW,
-				...PSC,
-				...E2E_BOOKING_ENV,
-			},
+			env: PROD_ENV,
+			reuseExistingServer: !isCI,
+			timeout: 60_000,
+		},
+		{
+			command: `bun run start --port ${NOTIFICATIONS_PORT}`,
+			url: `${NOTIFICATIONS_URL}/`,
+			env: { ...PROD_ENV, ...E2E_NOTIFICATIONS_ENV },
 			reuseExistingServer: !isCI,
 			timeout: 60_000,
 		},

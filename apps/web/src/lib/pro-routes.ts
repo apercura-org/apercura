@@ -19,6 +19,8 @@ export const PRO_ROUTES = {
 	agendaSettings: "/pro/agenda/reglages",
 	accessLog: "/pro/agenda/journal",
 	team: "/pro/equipe",
+	notifications: "/pro/notifications",
+	notificationsUnsubscribe: "/pro/notifications/desabonnement",
 	adminClaims: "/pro/admin/revendications",
 	adminReports: "/pro/admin/signalements",
 	adminContacts: "/pro/admin/contacts",

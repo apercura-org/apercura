@@ -203,6 +203,41 @@ describe("environment validation messages", () => {
 		).toEqual(["UMAMI_WEBSITE_ID"]);
 	});
 
+	it("takes the three VAPID variables together, or none, and checks their format", () => {
+		const vapid = {
+			VAPID_PUBLIC_KEY: `B${"a".repeat(86)}`,
+			VAPID_PRIVATE_KEY: "a".repeat(43),
+			VAPID_SUBJECT: "mailto:contact@apercura.example",
+		};
+		expect(serverSchema.parse(VALID).FEATURE_NOTIFICATIONS).toBe(false);
+		expect(issuesOf(serverSchema, { ...PRODUCTION, FEATURE_NOTIFICATIONS: "true" })).toEqual([]);
+		expect(issuesOf(serverSchema, { ...PRODUCTION, ...vapid })).toEqual([]);
+		expect(issuesOf(serverSchema, { ...VALID, ...vapid, VAPID_SUBJECT: undefined })).toEqual([
+			"VAPID_SUBJECT is required with the other VAPID variables (Web Push, docs/configuration.md)",
+		]);
+		expect(
+			issuesOf(serverSchema, { ...VALID, VAPID_PUBLIC_KEY: vapid.VAPID_PUBLIC_KEY }),
+		).toHaveLength(2);
+		expect(
+			issuesOf(serverSchema, {
+				VAPID_PUBLIC_KEY: "a".repeat(87),
+				VAPID_PRIVATE_KEY: "short",
+				VAPID_SUBJECT: "contact@apercura.example",
+				...VALID,
+			}).map((line) => line.split(":")[0]),
+		).toEqual(["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"]);
+	});
+
+	it.each([
+		["push.example.org, *.push.example.net", 0],
+		["https://push.example.org", 1],
+		["*", 1],
+		["127.0.0.1", 1],
+		["push.example.org:8443", 1],
+	])("checks the extra push services: %s", (hosts, issues) => {
+		expect(issuesOf(serverSchema, { ...VALID, PUSH_EXTRA_HOSTS: hosts })).toHaveLength(issues);
+	});
+
 	it("names the client variables too", () => {
 		expect(issuesOf(clientSchema, { NEXT_PUBLIC_MAP_STYLE_URL: "tiles" })).toEqual([
 			"NEXT_PUBLIC_MAP_STYLE_URL: Invalid URL",

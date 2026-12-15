@@ -44,6 +44,7 @@ import {
 	sealBytes,
 	verifyOtp,
 } from "../crypto/platform";
+import { notify } from "../notifications/notify";
 import { practitionerWhere } from "../practitioner-ref";
 import type { StorageDriver } from "../storage";
 
@@ -753,6 +754,13 @@ async function approveInTx(
 			carteVitale: practitioner.carte_vitale,
 		})
 		.onConflictDoNothing();
+	await notify(tx, {
+		to: [claim.userId],
+		kind: "claim_approved",
+		params: { practitioner: `${practitioner.first_name} ${practitioner.last_name}`.trim() },
+		path: "/pro/bienvenue",
+		dedupeKey: `claim:${claimId}:approved`,
+	});
 
 	return {
 		claimId,
@@ -847,6 +855,18 @@ export async function rejectClaim(
 			.where(eq(claims.id, claimId));
 		await scheduleDocumentPurge(tx, claimId, now);
 		await releasePending(tx, claim.practitionerId);
+		const [practitioner] = await tx
+			.select({ firstName: practitioners.firstName, lastName: practitioners.lastName })
+			.from(practitioners)
+			.where(eq(practitioners.id, claim.practitionerId));
+		// The administrator's reason is free text: the claim's page shows it, never a notification.
+		await notify(tx, {
+			to: [claim.userId],
+			kind: "claim_rejected",
+			params: { practitioner: `${practitioner?.firstName} ${practitioner?.lastName}`.trim() },
+			path: `/pro/revendiquer/${claimId}`,
+			dedupeKey: `claim:${claimId}:rejected`,
+		});
 		await recordAudit(tx, {
 			actor: adminId,
 			action: "claim.reject",

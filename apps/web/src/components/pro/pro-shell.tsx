@@ -8,8 +8,12 @@ import { Link } from "~/i18n/navigation";
 import type { Locale } from "~/i18n/routing";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { getServerSession } from "~/server/auth/session";
+import { getDb } from "~/server/db";
+import { notificationsOffered } from "~/server/notifications/config";
+import { unreadCount } from "~/server/notifications/inbox";
 import { getProContext } from "~/server/pro-context";
 import { TRPCReactProvider } from "~/trpc/client";
+import { NotificationBell } from "./notification-bell";
 import { ProMenu } from "./pro-menu";
 import { PRO_MESSAGES } from "./pro-messages";
 import { ProNav, type ProNavGroup, type ProNavItem } from "./pro-nav";
@@ -43,7 +47,13 @@ export async function ProShell({
 }: ProShellProps) {
 	const t = await getTranslations({ locale, namespace: "auth" });
 	const session = showNav ? await getServerSession() : null;
-	const context = session?.session.mfaVerifiedAt ? await getProContext(session.user.id) : null;
+	const userId = session?.session.mfaVerifiedAt ? session.user.id : null;
+	const [context, unread] = userId
+		? await Promise.all([
+				getProContext(userId),
+				notificationsOffered(locale) ? unreadCount(getDb(), userId) : null,
+			])
+		: [null, null];
 	const items: ProNavItem[] = [
 		{ href: PRO_ROUTES.home, label: t("app.nav.home") },
 		...(context?.practice
@@ -88,6 +98,9 @@ export async function ProShell({
 						>
 							<BrandLogo height={24} />
 						</Link>
+						{unread === null ? null : (
+							<NotificationBell unread={unread} current={current === PRO_ROUTES.notifications} />
+						)}
 						{showNav ? (
 							<ProMenu label={t("app.nav.menu")}>
 								<ProNav label={label} groups={groups} current={current} idPrefix="pro-menu" />

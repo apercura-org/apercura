@@ -4919,6 +4919,115 @@
 			"resendLabel": "Volver a enviar la invitación a {email}"
 		}
 	},
+	"Notifications": {
+		"metaTitle": "Notificaciones",
+		"title": "Notificaciones",
+		"lead": "Lo que ha ocurrido en su página y en su agenda, y cómo se le informa.",
+		"bell": {
+			"unread": "{count, plural, =0 {Notificaciones, ninguna sin leer} one {Notificaciones, # sin leer} many {Notificaciones, # sin leer} other {Notificaciones, # sin leer}}"
+		},
+		"list": {
+			"heading": "Más recientes",
+			"unread": "Sin leer",
+			"markRead": "Marcar como leída",
+			"markReadLabel": "Marcar como leída: {title}",
+			"markAll": "Marcar todas como leídas",
+			"allRead": "Todas las notificaciones están leídas.",
+			"more": "Mostrar notificaciones anteriores",
+			"loading": "Cargando las notificaciones",
+			"loadFailed": "No se han podido cargar las notificaciones. Compruebe su conexión e inténtelo de nuevo.",
+			"retry": "Volver a intentarlo",
+			"retention": "Una notificación se elimina al cabo de 90 días.",
+			"emptyTitle": "Todavía no hay notificaciones",
+			"emptyBody": "La decisión sobre una reclamación, una nueva cita o una solicitud por responder aparecerán aquí."
+		},
+		"settings": {
+			"heading": "Cómo se le informa",
+			"lead": "Todas las notificaciones aparecen en esta página. Elija qué recibe también por correo electrónico o en sus dispositivos. Los correos sobre sus reclamaciones y sobre las citas de la consulta son independientes: estos ajustes no los modifican.",
+			"email": "Por correo electrónico, como máximo una vez por hora",
+			"push": "En sus dispositivos",
+			"noPush": "Este sitio no envía notificaciones a los dispositivos.",
+			"saved": "Elección guardada.",
+			"failed": "No ha funcionado. Inténtelo de nuevo en un momento."
+		},
+		"device": {
+			"heading": "Este dispositivo",
+			"lead": "Una notificación aparece aunque el sitio esté cerrado. Dice qué ha ocurrido, nunca quién es el paciente.",
+			"on": "Este dispositivo muestra sus notificaciones.",
+			"turnOn": "Activar las notificaciones en este dispositivo",
+			"turnOff": "Desactivar las notificaciones en este dispositivo",
+			"pending": "Un momento…",
+			"shared": "No las active en un ordenador compartido: siguen apareciendo después de cerrar la sesión, hasta que las desactive.",
+			"unsupported": "Este navegador no puede mostrar notificaciones de un sitio web. Utilice una versión reciente de Firefox, Chrome, Edge o Safari, fuera de la navegación privada.",
+			"ios": "En un iPhone o iPad, añada primero esta página a la pantalla de inicio: en Safari, toque Compartir y después «Añadir a pantalla de inicio». Ábrala desde su nuevo icono, inicie sesión y vuelva a esta página.",
+			"blocked": "Las notificaciones de este sitio están bloqueadas en este navegador. Permítalas en los ajustes del navegador para este sitio y vuelva a cargar esta página.",
+			"dismissed": "El navegador no ha recibido permiso. Puede intentarlo de nuevo cuando quiera.",
+			"unknownService": "Este navegador utiliza un servicio de notificaciones con el que este sitio no es compatible. Pruebe con otro navegador.",
+			"failed": "No se han podido activar las notificaciones. Compruebe su conexión e inténtelo de nuevo.",
+			"listHeading": "Dispositivos que muestran sus notificaciones",
+			"added": "Añadido el {date}",
+			"current": "Este dispositivo",
+			"unknown": "Dispositivo desconocido",
+			"remove": "Quitar",
+			"removeLabel": "Quitar {device}, añadido el {date}",
+			"removed": "Dispositivo quitado."
+		},
+		"topics": {
+			"bookings": {
+				"name": "Citas",
+				"description": "Las citas reservadas en línea y las solicitudes por responder, para quienes llevan la agenda."
+			},
+			"account": {
+				"name": "Su cuenta",
+				"description": "Las decisiones sobre las páginas que reclama."
+			},
+			"locum": {
+				"name": "Sustituciones",
+				"description": "Las ofertas de sustitución y sus respuestas."
+			}
+		},
+		"kinds": {
+			"claim_approved": {
+				"title": "Su reclamación se ha aceptado",
+				"body": "Ahora gestiona la página de {practitioner}."
+			},
+			"claim_rejected": {
+				"title": "Su reclamación no se ha aceptado",
+				"body": "El motivo figura con su reclamación de la página de {practitioner}."
+			},
+			"booking_confirmed": {
+				"title": "Nueva cita",
+				"body": "Una nueva cita el {date} a las {time}."
+			},
+			"booking_request": {
+				"title": "Nueva solicitud por responder",
+				"body": "Una solicitud de cita para el {date} a las {time} espera su respuesta."
+			},
+			"unknown": {
+				"title": "Nueva notificación",
+				"body": "Ábrala para ver de qué se trata."
+			}
+		},
+		"email": {
+			"several": "{count, plural, one {# notificación} many {# notificaciones} other {# notificaciones}}: {topic}",
+			"open": "Abrir en Apercura",
+			"openAll": "Ver sus notificaciones",
+			"reason": "Recibe este correo porque ha elegido que se le informe por correo electrónico sobre este tema: {topic}.",
+			"preferences": "Elegir lo que recibe",
+			"unsubscribe": "Dejar de recibir estos correos ({topic})"
+		},
+		"unsubscribe": {
+			"metaTitle": "Dejar de recibir los correos",
+			"title": "¿Dejar de recibir estos correos?",
+			"body": "Ya no recibirá correos sobre este tema: {topic}. Sus notificaciones siguen en el espacio del profesional.",
+			"confirm": "Dejar de recibir estos correos",
+			"doneTitle": "Ya no recibirá estos correos",
+			"doneBody": "Ya no recibe correos sobre este tema: {topic}. Puede volver a activarlos en sus ajustes.",
+			"invalidTitle": "Este enlace no funciona",
+			"invalidBody": "Está incompleto o la cuenta ya no existe. Inicie sesión para elegir lo que recibe.",
+			"settings": "Elegir lo que recibe"
+		}
+	},
 	"Invitation": {
 		"metaTitle": "Invitación",
 		"title": "Unirse a una consulta",

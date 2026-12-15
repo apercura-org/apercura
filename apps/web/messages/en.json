@@ -4919,6 +4919,115 @@
 			"resendLabel": "Send the invitation to {email} again"
 		}
 	},
+	"Notifications": {
+		"metaTitle": "Notifications",
+		"title": "Notifications",
+		"lead": "What happened on your page and in your agenda, and how you hear about it.",
+		"bell": {
+			"unread": "{count, plural, =0 {Notifications, none unread} one {Notifications, # unread} other {Notifications, # unread}}"
+		},
+		"list": {
+			"heading": "Latest",
+			"unread": "Unread",
+			"markRead": "Mark as read",
+			"markReadLabel": "Mark as read: {title}",
+			"markAll": "Mark all as read",
+			"allRead": "Every notification is read.",
+			"more": "Show older notifications",
+			"loading": "Loading notifications",
+			"loadFailed": "The notifications could not be loaded. Check your connection and try again.",
+			"retry": "Try again",
+			"retention": "A notification is deleted after 90 days.",
+			"emptyTitle": "No notifications yet",
+			"emptyBody": "The decision on a claim, a new appointment or a request to answer will show here."
+		},
+		"settings": {
+			"heading": "How you are told",
+			"lead": "Every notification shows on this page. Choose what also reaches you by email or on your devices. The emails about your claims and your practice’s appointments are separate: these settings do not change them.",
+			"email": "Email, at most once an hour",
+			"push": "On your devices",
+			"noPush": "This site does not send notifications to devices.",
+			"saved": "Choice saved.",
+			"failed": "That did not work. Try again in a moment."
+		},
+		"device": {
+			"heading": "This device",
+			"lead": "A notification shows even when the site is closed. It says what happened, never who the patient is.",
+			"on": "This device shows your notifications.",
+			"turnOn": "Turn on notifications on this device",
+			"turnOff": "Turn off notifications on this device",
+			"pending": "One moment…",
+			"shared": "Do not turn them on on a shared computer: they keep showing after you sign out, until you turn them off.",
+			"unsupported": "This browser cannot show notifications from a website. Use a recent version of Firefox, Chrome, Edge or Safari, outside private browsing.",
+			"ios": "On an iPhone or iPad, add this page to the Home Screen first: in Safari, tap Share, then “Add to Home Screen”. Open it from its new icon, sign in, and come back to this page.",
+			"blocked": "Notifications from this site are blocked in this browser. Allow them in the browser’s settings for this site, then reload this page.",
+			"dismissed": "The browser was not given permission. You can try again whenever you like.",
+			"unknownService": "This browser uses a notification service this site does not work with. Try another browser.",
+			"failed": "Notifications could not be turned on. Check your connection and try again.",
+			"listHeading": "Devices that show your notifications",
+			"added": "Added on {date}",
+			"current": "This device",
+			"unknown": "Unknown device",
+			"remove": "Remove",
+			"removeLabel": "Remove {device}, added on {date}",
+			"removed": "Device removed."
+		},
+		"topics": {
+			"bookings": {
+				"name": "Appointments",
+				"description": "Appointments booked online and requests to answer, for the people who run the agenda."
+			},
+			"account": {
+				"name": "Your account",
+				"description": "Decisions on the pages you claim."
+			},
+			"locum": {
+				"name": "Locum work",
+				"description": "Locum offers and the answers to them."
+			}
+		},
+		"kinds": {
+			"claim_approved": {
+				"title": "Your claim was accepted",
+				"body": "You now manage the page of {practitioner}."
+			},
+			"claim_rejected": {
+				"title": "Your claim was not accepted",
+				"body": "The reason is shown with your claim of the page of {practitioner}."
+			},
+			"booking_confirmed": {
+				"title": "New appointment",
+				"body": "A new appointment on {date} at {time}."
+			},
+			"booking_request": {
+				"title": "New request to answer",
+				"body": "A request for an appointment on {date} at {time} awaits your answer."
+			},
+			"unknown": {
+				"title": "New notification",
+				"body": "Open it to see what it is about."
+			}
+		},
+		"email": {
+			"several": "{count, plural, one {# notification} other {# notifications}}: {topic}",
+			"open": "Open in Apercura",
+			"openAll": "See your notifications",
+			"reason": "You receive this email because you chose to be told by email about: {topic}.",
+			"preferences": "Choose what you receive",
+			"unsubscribe": "Stop these emails ({topic})"
+		},
+		"unsubscribe": {
+			"metaTitle": "Stop the emails",
+			"title": "Stop these emails?",
+			"body": "You will no longer be emailed about: {topic}. Your notifications stay in the practitioner space.",
+			"confirm": "Stop these emails",
+			"doneTitle": "These emails are stopped",
+			"doneBody": "You are no longer emailed about: {topic}. You can turn the emails on again in your settings.",
+			"invalidTitle": "This link does not work",
+			"invalidBody": "It is incomplete, or the account no longer exists. Sign in to choose what you receive.",
+			"settings": "Choose what you receive"
+		}
+	},
 	"Invitation": {
 		"metaTitle": "Invitation",
 		"title": "Join a practice",

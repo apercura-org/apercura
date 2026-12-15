@@ -1,11 +1,11 @@
 /**
  * Scheduled jobs, run by the host's scheduler (same image as the app):
  *
- *   bun run jobs:tick            expirations, reminders, outbox, closed practices, absences, next
- *                                free slots, purges, queued listing counts, retention, admin
- *                                alerts and expired rate-limit counters
- *   bun run jobs:tick outbox     one sub-job only (expire | reminders | outbox | closures |
- *                                absences | next-free | purge | claim-documents |
+ *   bun run jobs:tick            expirations, reminders, outbox, notifications, closed
+ *                                practices, absences, next free slots, purges, queued listing
+ *                                counts, retention, admin alerts and expired rate-limit counters
+ *   bun run jobs:tick outbox     one sub-job only (expire | reminders | outbox | notifications |
+ *                                closures | absences | next-free | purge | claim-documents |
  *                                landing-counts | requests | page-views | admin-alerts |
  *                                rate-limits | audit-log)
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
@@ -25,6 +25,7 @@ const SUB_JOBS = [
 	"expire",
 	"reminders",
 	"outbox",
+	"notifications",
 	"absences",
 	"next-free",
 	"purge",
@@ -72,6 +73,7 @@ async function main() {
 			reminders: () =>
 				jobs.withAdvisoryLock(db, "jobs:reminders", () => jobs.enqueueReminders(db, now())),
 			outbox: () => jobs.withAdvisoryLock(db, "jobs:outbox", () => jobs.drainOutbox(db, now())),
+			notifications: () => jobs.notificationsJob(db, { now }),
 			absences: () => jobs.absencesJob(db, now()),
 			"next-free": () =>
 				jobs.withAdvisoryLock(db, "jobs:next-free", () => jobs.refreshAllNextFree(db, now())),

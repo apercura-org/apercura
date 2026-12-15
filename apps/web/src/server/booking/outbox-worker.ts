@@ -43,7 +43,7 @@ export function configureMailTransport(transport: MailTransport | undefined) {
 }
 
 /** SMTP through the shared mail module (Mailpit in development). */
-async function smtpTransport(): Promise<MailTransport> {
+export async function smtpTransport(): Promise<MailTransport> {
 	if (!defaultTransport) {
 		const { sendRawMail } = await import("~/server/mail");
 		defaultTransport = async (mail) => {
@@ -62,6 +62,7 @@ async function smtpTransport(): Promise<MailTransport> {
 								},
 							}
 						: {}),
+					...(mail.headers ? { headers: mail.headers } : {}),
 				});
 			} catch (error) {
 				const { responseCode, command } = error as { responseCode?: number; command?: string };

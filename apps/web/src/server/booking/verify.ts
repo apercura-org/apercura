@@ -5,6 +5,7 @@ import {
 	otpChallenges,
 } from "@apercura/db/schema";
 import { and, asc, eq, gt, isNull, sql } from "drizzle-orm";
+import { notify } from "~/server/notifications/notify";
 import {
 	ensureOrganizationKey,
 	hashOpaqueToken,
@@ -208,6 +209,15 @@ export async function verify(
 					},
 				])),
 			);
+			// The practice's own email above is unchanged; nothing here tells who the patient is.
+			await notify(tx, {
+				to: { membersWho: { agenda: ["write"] } },
+				organizationId: updated.organizationId,
+				kind: pending ? "booking_request" : "booking_confirmed",
+				params: { startsAt: updated.startsAt.getTime(), timeZone: calendar.timeZone },
+				path: pending ? "/pro/aujourdhui" : "/pro/agenda",
+				dedupeKey: `appointment:${updated.id}:${updated.status}`,
+			});
 			await tx
 				.update(otpChallenges)
 				.set({ consumedAt: now, codeEnc: null })
