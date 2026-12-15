@@ -24,7 +24,7 @@ export const plainText = (max: number, multiline = false) =>
 		.refine((value) => value.length <= max, { message: "tooLong" })
 		.refine((value) => !hasMarkup(value), { message: "markup" });
 
-const optionalText = (max: number, multiline = false) =>
+export const optionalText = (max: number, multiline = false) =>
 	plainText(max, multiline)
 		.nullable()
 		.transform((value) => (value ? value : null));

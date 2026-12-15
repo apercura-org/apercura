@@ -30,12 +30,13 @@ describe("cache tags", () => {
 		expect(cacheTags.duty("CY", 12)).toBe("duty:cy:12");
 	});
 
-	it("expire the sitemaps and the duty at once, pages stale-while-revalidate", () => {
+	it("expire the sitemaps, the duty and the absences at once, pages stale-while-revalidate", () => {
 		expect(revalidationProfile(cacheTags.sitemap)).toEqual({ expire: 0 });
 		expect(revalidationProfile(REGISTRY_CACHE_TAG)).toEqual({ expire: 0 });
 		expect(revalidationProfile(cacheTags.duty("CY"))).toEqual({ expire: 0 });
 		expect(revalidationProfile(cacheTags.duty("CY", 12))).toEqual({ expire: 0 });
 		expect(revalidationProfile(cacheTags.coarse.duty)).toEqual({ expire: 0 });
+		expect(revalidationProfile(cacheTags.schedule(12))).toEqual({ expire: 0 });
 		for (const tag of [
 			...Object.values(cacheTags.coarse).filter((tag) => tag !== cacheTags.coarse.duty),
 			cacheTags.practitioner(12),

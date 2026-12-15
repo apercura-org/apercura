@@ -911,6 +911,7 @@
 				"home": "Jeres område",
 				"security": "Sikkerhed",
 				"page": "Jeres side",
+				"schedule": "Åbningstider og fravær",
 				"adminClaims": "Overtagelser",
 				"adminReports": "Fejlmeldinger",
 				"today": "I dag",
@@ -1483,6 +1484,69 @@
 			"postcode": "Et dansk postnummer har 4 cifre (for eksempel 8000).",
 			"invalid": "Værdien er ikke gyldig."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Åbningstider og fravær · Apercura",
+		"title": "Åbningstider og fravær",
+		"lead": "Jeres åbningstider, ferie og midlertidige lukninger, som den offentlige side viser dem.",
+		"hours": {
+			"heading": "Åbningstider",
+			"lead": "Den sædvanlige uge på hvert sted. En dag uden tider vises som lukket.",
+			"hidden": "Skjult på jeres side",
+			"day": "Dag",
+			"hours": "Tider",
+			"opens": "åbner",
+			"closes": "lukker",
+			"add": "Tilføj tider",
+			"copy": "Kopiér til andre dage",
+			"copyTo": "Kopiér disse tider til",
+			"copySubmit": "Kopiér",
+			"midnight": "Skriv 00:00 som lukketid for midnat.",
+			"note": "Bemærkning til patienterne (valgfrit)",
+			"noteHint": "Højst {max} tegn, for eksempel hvordan I kontaktes uden for disse tider.",
+			"save": "Gem tiderne",
+			"order": "Hver lukketid skal ligge efter åbningstiden.",
+			"overlap": "Disse tider overlapper.",
+			"missing": "Angiv både åbningstid og lukketid."
+		},
+		"absences": {
+			"heading": "Fravær og lukninger",
+			"lead": "Ferie, kursus, ombygning. Jeres side viser dem {days} dage før de begynder og holder op, når de slutter.",
+			"empty": "Intet fravær planlagt.",
+			"add": "Tilføj fravær",
+			"edit": "Redigér",
+			"editTitle": "Redigér fraværet",
+			"delete": "Slet",
+			"place": "Sted",
+			"everyPlace": "Alle steder",
+			"from": "Første dag",
+			"until": "Sidste dag",
+			"save": "Gem fraværet",
+			"saved": "Fraværet er gemt.",
+			"deleted": "Fraværet er slettet.",
+			"order": "Den sidste dag kan ikke ligge før den første.",
+			"tooLong": "Et fravær varer højst {max} dage.",
+			"past": "Den sidste dag er allerede passeret.",
+			"overlap": "Et andet fravær dækker allerede nogle af disse dage på samme sted.",
+			"tooMany": "Der er for mange fravær. Slet et først.",
+			"status": {
+				"scheduled": "Vises på jeres side fra {date}",
+				"announced": "Vises på jeres side",
+				"running": "I gang"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Lukket",
+		"allDay": "Åbent døgnet rundt",
+		"byAppointment": "Kun efter aftale",
+		"away": "Fraværende fra {from} til {until}",
+		"awayDay": "Fraværende {from}",
+		"closedDates": "Lukket fra {from} til {until}",
+		"closedDay": "Lukket {from}",
+		"awayUntil": "Fraværende til og med {date}",
+		"closedUntil": "Lukket til og med {date}",
+		"emergency": "Ring {numbers} ved livsfare."
 	},
 	"Gdpr": {
 		"about": "Om siden for",

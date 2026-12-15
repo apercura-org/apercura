@@ -934,6 +934,7 @@
 				"home": "Uw omgeving",
 				"security": "Beveiliging",
 				"page": "Uw pagina",
+				"schedule": "Openingstijden en afwezigheid",
 				"adminClaims": "Claims",
 				"adminReports": "Foutmeldingen",
 				"today": "Vandaag",
@@ -1511,6 +1512,69 @@
 			"postcode": "Een Nederlandse postcode bestaat uit 4 cijfers en 2 letters (bijvoorbeeld 1234 AB).",
 			"invalid": "Deze waarde is niet geldig."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Openingstijden en afwezigheid · Apercura",
+		"title": "Openingstijden en afwezigheid",
+		"lead": "Uw openingstijden, uw vakantie en tijdelijke sluitingen, zoals uw openbare pagina ze toont.",
+		"hours": {
+			"heading": "Openingstijden",
+			"lead": "De gewone week op elke locatie. Een dag zonder tijden staat er als gesloten.",
+			"hidden": "Verborgen op uw pagina",
+			"day": "Dag",
+			"hours": "Tijden",
+			"opens": "open",
+			"closes": "sluit",
+			"add": "Tijden toevoegen",
+			"copy": "Kopiëren naar andere dagen",
+			"copyTo": "Deze tijden kopiëren naar",
+			"copySubmit": "Kopiëren",
+			"midnight": "Vul voor middernacht 00:00 in als sluitingstijd.",
+			"note": "Opmerking voor patiënten (optioneel)",
+			"noteHint": "Hoogstens {max} tekens, bijvoorbeeld hoe u buiten deze tijden bereikbaar bent.",
+			"save": "De tijden opslaan",
+			"order": "Elke sluitingstijd moet na de openingstijd komen.",
+			"overlap": "Deze tijden overlappen elkaar.",
+			"missing": "Vul de openings- en de sluitingstijd in."
+		},
+		"absences": {
+			"heading": "Afwezigheid en sluitingen",
+			"lead": "Vakantie, opleiding, werkzaamheden. Uw pagina kondigt ze {days} dagen vooraf aan en stopt ermee als ze voorbij zijn.",
+			"empty": "Geen afwezigheid gepland.",
+			"add": "Afwezigheid toevoegen",
+			"edit": "Wijzigen",
+			"editTitle": "De afwezigheid wijzigen",
+			"delete": "Verwijderen",
+			"place": "Locatie",
+			"everyPlace": "Alle locaties",
+			"from": "Eerste dag",
+			"until": "Laatste dag",
+			"save": "De afwezigheid opslaan",
+			"saved": "Afwezigheid opgeslagen.",
+			"deleted": "Afwezigheid verwijderd.",
+			"order": "De laatste dag kan niet voor de eerste liggen.",
+			"tooLong": "Een afwezigheid duurt hoogstens {max} dagen.",
+			"past": "De laatste dag is al voorbij.",
+			"overlap": "Een andere afwezigheid omvat al enkele van deze dagen op dezelfde locatie.",
+			"tooMany": "Er zijn te veel afwezigheden. Verwijder er eerst een.",
+			"status": {
+				"scheduled": "Op uw pagina vanaf {date}",
+				"announced": "Aangekondigd op uw pagina",
+				"running": "Nu bezig"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Gesloten",
+		"allDay": "24 uur per dag open",
+		"byAppointment": "Alleen op afspraak",
+		"away": "Afwezig van {from} tot en met {until}",
+		"awayDay": "Afwezig op {from}",
+		"closedDates": "Gesloten van {from} tot en met {until}",
+		"closedDay": "Gesloten op {from}",
+		"awayUntil": "Afwezig tot en met {date}",
+		"closedUntil": "Gesloten tot en met {date}",
+		"emergency": "Bel bij levensgevaar {numbers}."
 	},
 	"Gdpr": {
 		"about": "Over de pagina van",

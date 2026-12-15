@@ -7,6 +7,7 @@ import type { Locale } from "~/i18n/routing";
 import { euphonic } from "~/lib/euphony";
 import { formatPhone, placeStep } from "~/lib/practitioner-view";
 import { standaloneLink } from "~/lib/rhythm";
+import { civilDateText } from "~/lib/schedule-text";
 import { slotParts, slotTime } from "~/lib/slot-format";
 
 /*
@@ -89,6 +90,25 @@ export async function EstablishmentAction({
 		<a href={`tel:${withoutTrunkZero(phone)}`} className={`link ${standaloneLink} tabular`}>
 			{t("action.call", { phone: formatPhone(phone) })}
 		</a>
+	);
+}
+
+/** "Away until 20 August 2027": a practitioner away from every one of their places today. */
+export async function AwayNote({
+	locale,
+	until,
+	closes,
+}: {
+	locale: Locale;
+	until: string;
+	/** A practice or a facility closes; a person is away. */
+	closes: boolean;
+}) {
+	const t = await getTranslations({ locale, namespace: "Schedule" });
+	return (
+		<span className="font-semibold text-ink">
+			{t(closes ? "closedUntil" : "awayUntil", { date: civilDateText(until, locale) })}
+		</span>
 	);
 }
 

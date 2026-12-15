@@ -3505,6 +3505,7 @@
 				"home": "Your space",
 				"security": "Security",
 				"page": "Your page",
+				"schedule": "Hours and absences",
 				"adminClaims": "Claims",
 				"adminReports": "Reports",
 				"today": "Today",
@@ -4152,6 +4153,76 @@
 			"postcode": "A French postcode has 5 digits.",
 			"invalid": "This value is not valid."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Hours and absences · Apercura",
+		"title": "Hours and absences",
+		"lead": "Your opening hours, your leave and your temporary closures, as your public page shows them.",
+		"hours": {
+			"heading": "Opening hours",
+			"lead": "The usual week at each place. A day without hours is shown as closed.",
+			"hidden": "Hidden on your page",
+			"day": "Day",
+			"hours": "Hours",
+			"opens": "opens",
+			"closes": "closes",
+			"add": "Add hours",
+			"copy": "Copy to other days",
+			"copyTo": "Copy these hours to",
+			"copySubmit": "Copy",
+			"midnight": "For midnight, enter 00:00 as the closing time.",
+			"note": "Note for patients (optional)",
+			"noteHint": "{max} characters at most, for example how to reach you outside these hours.",
+			"save": "Save the hours",
+			"order": "Each closing time must come after its opening time.",
+			"overlap": "These hours overlap.",
+			"missing": "Enter the opening and the closing time."
+		},
+		"absences": {
+			"heading": "Absences and closures",
+			"lead": "Leave, training, works. Your page announces them {days} days before they start and stops when they end.",
+			"empty": "No absence planned.",
+			"add": "Add an absence",
+			"edit": "Edit",
+			"editTitle": "Edit the absence",
+			"delete": "Delete",
+			"place": "Place",
+			"everyPlace": "Every place",
+			"from": "First day away",
+			"until": "Last day away",
+			"save": "Save the absence",
+			"saved": "Absence saved.",
+			"deleted": "Absence deleted.",
+			"order": "The last day cannot be before the first day.",
+			"tooLong": "An absence lasts {max} days at most.",
+			"past": "The last day is already past.",
+			"overlap": "Another absence already covers some of these days at the same place.",
+			"tooMany": "There are too many absences. Delete one first.",
+			"status": {
+				"scheduled": "Shown on your page from {date}",
+				"announced": "Announced on your page",
+				"running": "In progress"
+			}
+		},
+		"agenda": {
+			"hoursNote": "These hours do not change the times offered for online booking, which you set in the agenda.",
+			"blocks": "Offer no online booking on these days",
+			"stillOpen": "Online booking stays open on these days.",
+			"booked": "{count, plural, one {# appointment is already booked on these days. It is kept: move or cancel it in the agenda if needed.} other {# appointments are already booked on these days. They are kept: move or cancel them in the agenda if needed.}}",
+			"link": "Open the agenda"
+		}
+	},
+	"Schedule": {
+		"closed": "Closed",
+		"allDay": "Open 24 hours",
+		"byAppointment": "By appointment only",
+		"away": "Away from {from} to {until}",
+		"awayDay": "Away on {from}",
+		"closedDates": "Closed from {from} to {until}",
+		"closedDay": "Closed on {from}",
+		"awayUntil": "Away until {date}",
+		"closedUntil": "Closed until {date}",
+		"emergency": "In a life-threatening emergency, call {numbers}."
 	},
 	"Admin": {
 		"claims": {

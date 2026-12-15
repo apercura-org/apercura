@@ -786,14 +786,13 @@ Smaller additions to the pro area, most of them inherited from Medic Remplacemen
 - ~~**"I am this practitioner" contact path and admin alerts**~~. Done (#92): a public form for
   those who cannot claim online, stored encrypted for the admin queue, and batched email alerts
   of new claims and requests.
-- **Opening hours**, entered by the practitioner for each place and shown on the page, then
-  published in the JSON-LD (`openingHoursSpecification`, which `src/lib/structured-data.ts`
-  already accepts). Not taken from the booking agenda: its weekly windows
-  (`care.availability_rules`) are when patients may book online, sometimes for a few
-  appointment types or between two dates, not when the practice is open (phone hours,
-  appointments booked elsewhere, walk-ins). Published as opening hours, they would tell search
-  engines a practice is closed when it is only not bookable online
-  ([#91](https://github.com/apercura-org/apercura/issues/91)).
+- ~~**Opening hours**, entered by the practitioner for each place and shown on the page, then
+  published in the JSON-LD.~~ Done
+  ([#91](https://github.com/apercura-org/apercura/issues/91)): `/pro/horaires`, with leave and
+  temporary closures beside them (announced 30 days ahead on the page, shown on result cards while
+  they run, closed to online booking unless the owner says otherwise). Never taken from the booking
+  agenda, whose weekly windows say when patients may book online, not when the practice is open
+  ([docs](docs/public-site.md#opening-hours-and-absences)).
 - **In-app notifications**: a bell in the pro area for new bookings, pending requests and claim
   decisions, in addition to the e-mails. Booking e-mails already go through an outbox, so this is
   a second reader of the same events.

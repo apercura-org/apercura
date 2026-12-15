@@ -58,6 +58,8 @@ const ETL_FORBIDDEN = [
 	"directory.practitioner_contact_requests",
 	"directory.admin_alerts",
 	"directory.page_view_days",
+	"directory.practitioner_opening_hours",
+	"directory.practitioner_absences",
 	"directory.storage_deletions",
 	"directory.landing_refresh_requests",
 	"directory.platform_audit_events",

@@ -414,6 +414,13 @@
       "when": 1798060150000,
       "tag": "0058_pharmacy_duty",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1798060250000,
+      "tag": "0059_practice_schedule",
+      "breakpoints": true
     }
   ]
 }

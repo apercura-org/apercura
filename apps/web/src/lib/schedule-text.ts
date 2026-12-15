@@ -1,0 +1,76 @@
+import type { OpeningRange } from "@apercura/core/schedule";
+import type { IsoWeekday } from "@apercura/core/time";
+import { localeTag } from "./slot-format";
+
+/*
+ * How opening hours and absences are written, in the page's language: the practitioner page, the
+ * result cards, the MCP server and the owner's editor write them alike. Civil days and times, so
+ * no time zone takes part: everything is formatted in UTC.
+ */
+
+/** A Monday: the day `weekday - 1` days later is the ISO weekday. */
+const MONDAY = Date.UTC(2024, 0, 1);
+const DAY_MS = 86_400_000;
+
+/** "Monday", as a label: with a capital in every language. */
+export function weekdayLabel(weekday: IsoWeekday, locale: string): string {
+	const tag = localeTag(locale);
+	const name = new Intl.DateTimeFormat(tag, { timeZone: "UTC", weekday: "long" }).format(
+		MONDAY + (weekday - 1) * DAY_MS,
+	);
+	return name.charAt(0).toLocaleUpperCase(tag) + name.slice(1);
+}
+
+/** "09:00–12:30"; a range that ends with the day reads "18:00–00:00". */
+export function rangeText({ start, end }: OpeningRange, locale: string): string {
+	const format = new Intl.DateTimeFormat(localeTag(locale), {
+		timeZone: "UTC",
+		hour: "2-digit",
+		minute: "2-digit",
+		hourCycle: "h23",
+	});
+	const time = (value: string) => {
+		const [hours, minutes] = value.split(":").map(Number);
+		return format.format(MONDAY + ((hours ?? 0) * 60 + (minutes ?? 0)) * 60_000);
+	};
+	return `${time(start)}–${time(end)}`;
+}
+
+export const isWholeDay = (ranges: readonly OpeningRange[]): boolean =>
+	ranges.length === 1 && ranges[0]?.start === "00:00" && ranges[0].end === "24:00";
+
+/** A civil date in full ("3 August 2027"), or without its year. */
+export function civilDateText(date: string, locale: string, withYear = true): string {
+	return new Intl.DateTimeFormat(localeTag(locale), {
+		timeZone: "UTC",
+		day: "numeric",
+		month: "long",
+		...(withYear ? { year: "numeric" } : {}),
+	}).format(Date.parse(`${date}T12:00:00Z`));
+}
+
+/** The message of an absence's dates (`Schedule`), and its arguments. */
+export function absenceMessage(
+	absence: { startsOn: string; endsOn: string },
+	locale: string,
+	/** A practice, a facility or one place of several closes; a person is away. */
+	closes: boolean,
+) {
+	const oneDay = absence.startsOn === absence.endsOn;
+	const key = closes
+		? oneDay
+			? ("closedDay" as const)
+			: ("closedDates" as const)
+		: oneDay
+			? ("awayDay" as const)
+			: ("away" as const);
+	// "from 3 August to 20 August 2027": the year once, unless the dates have two.
+	const sameYear = absence.startsOn.slice(0, 4) === absence.endsOn.slice(0, 4);
+	return {
+		key,
+		values: {
+			from: civilDateText(absence.startsOn, locale, oneDay || !sameYear),
+			until: civilDateText(absence.endsOn, locale),
+		},
+	};
+}

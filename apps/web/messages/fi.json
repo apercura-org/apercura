@@ -988,6 +988,7 @@
 				"home": "Oma tila",
 				"security": "Tietoturva",
 				"page": "Sivusi",
+				"schedule": "Aukiolo ja poissaolot",
 				"adminClaims": "Haltuunottopyynnöt",
 				"adminReports": "Ilmoitukset",
 				"today": "Tänään",
@@ -1605,6 +1606,69 @@
 			"postcode": "Suomalaisessa postinumerossa on 5 numeroa.",
 			"invalid": "Arvo ei kelpaa."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Aukiolo ja poissaolot · Apercura",
+		"title": "Aukiolo ja poissaolot",
+		"lead": "Aukioloaikasi, lomasi ja tilapäiset sulkemiset sellaisina kuin julkinen sivusi ne näyttää.",
+		"hours": {
+			"heading": "Aukioloajat",
+			"lead": "Tavallinen viikko jokaisessa paikassa. Päivä ilman aikoja näkyy suljettuna.",
+			"hidden": "Piilotettu sivultasi",
+			"day": "Päivä",
+			"hours": "Ajat",
+			"opens": "avataan",
+			"closes": "suljetaan",
+			"add": "Lisää ajat",
+			"copy": "Kopioi muille päiville",
+			"copyTo": "Kopioi nämä ajat päiville",
+			"copySubmit": "Kopioi",
+			"midnight": "Kirjoita keskiyöksi sulkemisajaksi 00:00.",
+			"note": "Huomautus potilaille (valinnainen)",
+			"noteHint": "Enintään {max} merkkiä, esimerkiksi miten sinut tavoittaa näiden aikojen ulkopuolella.",
+			"save": "Tallenna ajat",
+			"order": "Sulkemisajan on oltava avaamisajan jälkeen.",
+			"overlap": "Nämä ajat menevät päällekkäin.",
+			"missing": "Anna sekä avaamis- että sulkemisaika."
+		},
+		"absences": {
+			"heading": "Poissaolot ja sulkemiset",
+			"lead": "Loma, koulutus, remontti. Sivusi ilmoittaa ne {days} päivää ennen alkua ja lopettaa, kun ne päättyvät.",
+			"empty": "Ei suunniteltuja poissaoloja.",
+			"add": "Lisää poissaolo",
+			"edit": "Muokkaa",
+			"editTitle": "Muokkaa poissaoloa",
+			"delete": "Poista",
+			"place": "Paikka",
+			"everyPlace": "Kaikki paikat",
+			"from": "Ensimmäinen päivä",
+			"until": "Viimeinen päivä",
+			"save": "Tallenna poissaolo",
+			"saved": "Poissaolo tallennettu.",
+			"deleted": "Poissaolo poistettu.",
+			"order": "Viimeinen päivä ei voi olla ennen ensimmäistä.",
+			"tooLong": "Poissaolo kestää enintään {max} päivää.",
+			"past": "Viimeinen päivä on jo mennyt.",
+			"overlap": "Toinen poissaolo kattaa jo osan näistä päivistä samassa paikassa.",
+			"tooMany": "Poissaoloja on liikaa. Poista ensin yksi.",
+			"status": {
+				"scheduled": "Näkyy sivullasi alkaen {date}",
+				"announced": "Ilmoitettu sivullasi",
+				"running": "Käynnissä"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Suljettu",
+		"allDay": "Avoinna ympäri vuorokauden",
+		"byAppointment": "Vain ajanvarauksella",
+		"away": "Poissa {from} – {until}",
+		"awayDay": "Poissa {from}",
+		"closedDates": "Suljettu {from} – {until}",
+		"closedDay": "Suljettu {from}",
+		"awayUntil": "Poissa {date} asti",
+		"closedUntil": "Suljettu {date} asti",
+		"emergency": "Hengenvaarassa soita {numbers}."
 	},
 	"Admin": {
 		"claims": {

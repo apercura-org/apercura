@@ -10,6 +10,7 @@ export const PRO_ROUTES = {
 	claimEmail: "/pro/revendication-email",
 	onboarding: "/pro/bienvenue",
 	pageEditor: "/pro/page",
+	schedule: "/pro/horaires",
 	stats: "/pro/statistiques",
 	share: "/pro/partager",
 	sharePoster: "/pro/partager/affiche",

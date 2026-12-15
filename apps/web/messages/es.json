@@ -3505,6 +3505,7 @@
 				"home": "Su espacio",
 				"security": "Seguridad",
 				"page": "Su página",
+				"schedule": "Horarios y ausencias",
 				"adminClaims": "Reclamaciones",
 				"adminReports": "Notificaciones",
 				"today": "Hoy",
@@ -4152,6 +4153,76 @@
 			"postcode": "Un código postal francés tiene 5 cifras.",
 			"invalid": "Este valor no es válido."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Horarios y ausencias · Apercura",
+		"title": "Horarios y ausencias",
+		"lead": "Su horario, sus vacaciones y sus cierres temporales, tal como los muestra su página pública.",
+		"hours": {
+			"heading": "Horario de apertura",
+			"lead": "La semana habitual en cada lugar. Un día sin horario se muestra como cerrado.",
+			"hidden": "Oculto en su página",
+			"day": "Día",
+			"hours": "Horario",
+			"opens": "apertura",
+			"closes": "cierre",
+			"add": "Añadir un horario",
+			"copy": "Copiar a otros días",
+			"copyTo": "Copiar este horario a",
+			"copySubmit": "Copiar",
+			"midnight": "Para medianoche, indique 00:00 como hora de cierre.",
+			"note": "Nota para los pacientes (opcional)",
+			"noteHint": "{max} caracteres como máximo, por ejemplo cómo contactar con usted fuera de este horario.",
+			"save": "Guardar el horario",
+			"order": "Cada hora de cierre debe ser posterior a su hora de apertura.",
+			"overlap": "Estos horarios se solapan.",
+			"missing": "Indique la hora de apertura y la de cierre."
+		},
+		"absences": {
+			"heading": "Ausencias y cierres",
+			"lead": "Vacaciones, formación, obras. Su página los anuncia {days} días antes de que empiecen y deja de hacerlo cuando terminan.",
+			"empty": "No hay ninguna ausencia prevista.",
+			"add": "Añadir una ausencia",
+			"edit": "Modificar",
+			"editTitle": "Modificar la ausencia",
+			"delete": "Eliminar",
+			"place": "Lugar",
+			"everyPlace": "Todos los lugares",
+			"from": "Primer día de ausencia",
+			"until": "Último día de ausencia",
+			"save": "Guardar la ausencia",
+			"saved": "Ausencia guardada.",
+			"deleted": "Ausencia eliminada.",
+			"order": "El último día no puede ser anterior al primero.",
+			"tooLong": "Una ausencia dura {max} días como máximo.",
+			"past": "El último día ya ha pasado.",
+			"overlap": "Otra ausencia ya abarca algunos de estos días en el mismo lugar.",
+			"tooMany": "Hay demasiadas ausencias. Elimine una primero.",
+			"status": {
+				"scheduled": "Visible en su página a partir del {date}",
+				"announced": "Anunciada en su página",
+				"running": "En curso"
+			}
+		},
+		"agenda": {
+			"hoursNote": "Este horario no cambia las horas que se ofrecen para reservar en línea, que usted fija en la agenda.",
+			"blocks": "No ofrecer citas en línea esos días",
+			"stillOpen": "La reserva en línea sigue abierta esos días.",
+			"booked": "{count, plural, one {Ya hay # cita reservada esos días. Se mantiene: cámbiela o anúlela en la agenda si hace falta.} many {Ya hay # de citas reservadas esos días. Se mantienen: cámbielas o anúlelas en la agenda si hace falta.} other {Ya hay # citas reservadas esos días. Se mantienen: cámbielas o anúlelas en la agenda si hace falta.}}",
+			"link": "Abrir la agenda"
+		}
+	},
+	"Schedule": {
+		"closed": "Cerrado",
+		"allDay": "Abierto las 24 horas",
+		"byAppointment": "Solo con cita previa",
+		"away": "Ausencia del {from} al {until}",
+		"awayDay": "Ausencia el {from}",
+		"closedDates": "Cierre del {from} al {until}",
+		"closedDay": "Cierre el {from}",
+		"awayUntil": "Ausencia hasta el {date}",
+		"closedUntil": "Cierre hasta el {date}",
+		"emergency": "En caso de urgencia vital, llame al {numbers}."
 	},
 	"Admin": {
 		"claims": {

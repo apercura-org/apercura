@@ -10,6 +10,8 @@ import { listsPractices } from "~/lib/markets";
 import type { SiteView } from "~/lib/practitioner-view";
 import { standaloneLink } from "~/lib/rhythm";
 import type { SlovenianActivity } from "~/lib/slovenian-practice";
+import type { PlaceHours } from "~/server/schedule/read";
+import { OpeningHours } from "./opening-hours";
 
 /**
  * One place of practice: its name and address, its type, its phone (a `tel:` link), the
@@ -22,6 +24,7 @@ export async function PlaceCard({
 	labels,
 	slovenian,
 	premises,
+	hours,
 }: {
 	site: SiteView;
 	locale: Locale;
@@ -31,6 +34,11 @@ export async function PlaceCard({
 	slovenian?: SlovenianActivity[];
 	/** The page's own premises (a Croatian institution's location): no type of practice to tell apart. */
 	premises?: boolean;
+	/**
+	 * The hours the owner of a claimed page states here; null when they state none, undefined on a
+	 * page that says nothing of them.
+	 */
+	hours?: PlaceHours | null;
 }) {
 	const t = await getTranslations({ locale, namespace: "PractitionerPage" });
 	const tP = await getTranslations({ locale, namespace: "Practitioner" });
@@ -111,6 +119,12 @@ export async function PlaceCard({
 						}
 					/>
 				) : null}
+				{hours === undefined ? null : (
+					<Fact
+						label={tP("fields.hours")}
+						value={hours ? <OpeningHours hours={hours} locale={locale} /> : null}
+					/>
+				)}
 			</FactList>
 		</Place>
 	);

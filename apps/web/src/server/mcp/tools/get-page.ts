@@ -20,6 +20,8 @@ import { absoluteUrl } from "~/lib/site-url";
 import { getPharmacyDuty } from "~/server/queries/duty";
 import type { EstablishmentPage } from "~/server/queries/establishment";
 import type { PractitionerPage } from "~/server/queries/practitioner";
+import { getPractitionerSchedule } from "~/server/queries/schedule";
+import type { PractitionerSchedule } from "~/server/schedule/read";
 import { LANGUAGES, MARKETS, pageLocaleFor, textLocaleFor } from "../locale";
 import { readableEstablishmentPage, readablePractitionerPage } from "../pages";
 import { ok, ToolFailure } from "../result";
@@ -72,6 +74,14 @@ export function pageRefOf(input: GetPageInput): PageRef {
 
 function phoneOf(stored: string | null | undefined) {
 	return stored ? { display: formatPhone(stored), e164: withoutTrunkZero(stored) } : null;
+}
+
+/** The hours the page's owner states for a place, by ISO weekday (a day left out is closed). */
+function hoursOf(schedule: PractitionerSchedule | null, siteId: number) {
+	const hours = schedule?.hours.find((item) => item.siteId === siteId);
+	return hours
+		? { week: hours.week, byAppointmentOnly: hours.byAppointmentOnly, note: hours.note }
+		: null;
 }
 
 /**
@@ -129,6 +139,7 @@ export async function describePractitioner(
 	const duty = isDutyPharmacy(payload.country, payload.professionCode)
 		? await getPharmacyDuty(payload.country, page.practitionerId)
 		: null;
+	const schedule = await getPractitionerSchedule(payload);
 	const firstPhone = shown.find((site) => site.phone)?.phone ?? null;
 
 	return {
@@ -167,6 +178,18 @@ export async function describePractitioner(
 						locale,
 					)
 				: null,
+			openingHours: hoursOf(schedule, site.site.id),
+		})),
+		// Running or starting within 30 days, as the page announces them.
+		absences: (schedule?.absences ?? []).map((absence) => ({
+			place:
+				absence.siteId === null
+					? null
+					: (sites.find((site) => site.site.id === absence.siteId)?.name ?? null),
+			startsOn: absence.startsOn,
+			endsOn: absence.endsOn,
+			underWay: absence.phase === "running",
+			note: absence.note,
 		})),
 		otherPlacesCount: sites.length - shown.length,
 		languages: content.languages,

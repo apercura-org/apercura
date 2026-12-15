@@ -42,6 +42,7 @@ export const APP_SEGMENTS = [
 	"is-openstreetmap.csv",
 	"guides",
 	"health",
+	"horaires",
 	"ics",
 	"imports",
 	"inscription",

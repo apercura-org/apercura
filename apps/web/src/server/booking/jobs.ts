@@ -9,6 +9,7 @@ import { sendAdminAlerts } from "../admin-alerts";
 import { purgeClaimDocuments } from "../claims/service";
 import { runQueuedLandingRefresh } from "../gdpr/minimise";
 import { purgeAuditLogs, purgeClosedRequests, purgePageViews } from "../retention";
+import { refreshAbsences } from "../schedule/job";
 import { getStorage, type StorageDriver, storageConfigured } from "../storage";
 import { finalizeClosures } from "./closure";
 import { practitionerTransaction } from "./locks";
@@ -351,6 +352,18 @@ export function landingCountsJob(
 	return withAdvisoryLock(db, "jobs:landing-counts", () => runQueuedLandingRefresh(db, revalidate));
 }
 
+/**
+ * The pages of practitioners whose absence is announced, starts or ends today are expired in the
+ * app (`sendRevalidation`); absences long over are deleted.
+ */
+export function absencesJob(
+	db: Database,
+	nowMs: number,
+	revalidate: (tags: readonly string[]) => Promise<number> = sendRevalidation,
+) {
+	return withAdvisoryLock(db, "jobs:absences", () => refreshAbsences(db, nowMs, revalidate));
+}
+
 /** Error reports, removal and contact requests past their retention are deleted. */
 export function requestsJob(db: Database, nowMs: number) {
 	return withAdvisoryLock(db, "jobs:requests", () => purgeClosedRequests(db, nowMs));
@@ -384,8 +397,8 @@ export function auditLogJob(db: Database) {
 }
 
 /**
- * One `jobs:tick`: expirations, reminders, outbox, closed practices, next free slots, purges,
- * queued listing counts, retention and expired rate-limit counters.
+ * One `jobs:tick`: expirations, reminders, outbox, closed practices, absences, next free slots,
+ * purges, queued listing counts, retention and expired rate-limit counters.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -396,6 +409,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	);
 	// After the outbox, so a closed practice's cancellation emails usually leave first.
 	const closures = await closuresJob(db, now());
+	const absences = await absencesJob(db, now());
 	const nextFree = await withAdvisoryLock(db, "jobs:next-free", () =>
 		refreshAllNextFree(db, now()),
 	);
@@ -418,6 +432,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 			organizations: closures.organizations,
 			appointments: closures.appointments,
 		},
+		absences,
 		nextFree,
 		purged,
 		claimDocuments,

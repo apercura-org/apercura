@@ -1,5 +1,6 @@
 import { parseSearchQuery, type SearchQuery } from "@apercura/core";
 import type { EuropeanCountry } from "@apercura/core/geo";
+import { isHrFacilityListingSlug } from "@apercura/core/taxonomy";
 import { buttonClass, EmptyState } from "@apercura/ui";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
@@ -12,7 +13,13 @@ import { CountLinks } from "~/components/listing";
 import { PageFrame } from "~/components/page-frame";
 import { PublicPage } from "~/components/public-page";
 import { coverageAreaName, RegionalGapNotice } from "~/components/regional-gap-notice";
-import { EstablishmentAction, ResultAction, ResultItem, ResultList } from "~/components/results";
+import {
+	AwayNote,
+	EstablishmentAction,
+	ResultAction,
+	ResultItem,
+	ResultList,
+} from "~/components/results";
 import { ResultsMap } from "~/components/results-map";
 import { clientEnv } from "~/env";
 import { CATALOG_LANGUAGES, type MarketCountry, marketOf, marketOfSegment } from "~/i18n/locales";
@@ -23,6 +30,7 @@ import { euphonic } from "~/lib/euphony";
 import { genderOf, getTaxonomyLabels } from "~/lib/labels";
 import { getMapStrings } from "~/lib/map-strings";
 import { marketHomes } from "~/lib/market-homes";
+import { listsPractices } from "~/lib/markets";
 import { pageHrefOf } from "~/lib/page-href";
 import { rowsPhoneArg } from "~/lib/phone-reach";
 import { asWhere, placeHint, placeInText, placeName, placeText } from "~/lib/places";
@@ -31,6 +39,7 @@ import { NAMED_AREAS } from "~/lib/regional-gap";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import type { NearGap } from "~/server/near-gap";
 import type { PostcodePoint } from "~/server/queries/postcodes";
+import { readAwayDates } from "~/server/queries/schedule";
 import {
 	type EstablishmentResult,
 	type PlaceSuggestion,
@@ -593,6 +602,7 @@ async function Results({
 	const t = euphonic(await getTranslations({ locale, namespace: "SearchPage" }), locale);
 	const labels = await getTaxonomyLabels(locale);
 	const mapStrings = await getMapStrings(locale);
+	const away = await readAwayDates(outcome.results.map((result) => result.id));
 	const kilometres = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 	const from = (page - 1) * SEARCH_PAGE_SIZE + 1;
 	const to = from + outcome.results.length - 1;
@@ -676,6 +686,7 @@ async function Results({
 					]
 						.filter(Boolean)
 						.join(", ");
+					const awayUntil = away[result.id];
 					return (
 						<ResultItem
 							key={result.id}
@@ -685,6 +696,17 @@ async function Results({
 							siteName={result.siteName}
 							address={address}
 							notes={[
+								awayUntil ? (
+									<AwayNote
+										key="away"
+										locale={locale}
+										until={awayUntil}
+										closes={
+											listsPractices(marketOf(locale)) ||
+											isHrFacilityListingSlug(result.listingSlug)
+										}
+									/>
+								) : null,
 								where && !query.near && !postcode && !result.inPlace
 									? t("outsidePlace", asWhere(placeText(where, locale)))
 									: null,

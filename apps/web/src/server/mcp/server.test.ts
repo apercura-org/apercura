@@ -15,6 +15,7 @@ import {
 	getPractitionerPage,
 	type PractitionerPage,
 } from "~/server/queries/practitioner";
+import { getPractitionerSchedule } from "~/server/queries/schedule";
 import type { PlaceSuggestion } from "~/server/queries/search";
 import type { PractitionerPayload, ProfilePayload, SitePayload } from "~/server/queries/types";
 import { searchOutcome } from "~/server/search-outcome";
@@ -42,6 +43,7 @@ vi.mock("~/server/queries/practitioner", () => ({
 	getPractitionerPage: vi.fn(),
 	getMergedPractitionerSlug: vi.fn(async () => null),
 }));
+vi.mock("~/server/queries/schedule", () => ({ getPractitionerSchedule: vi.fn(async () => null) }));
 vi.mock("~/server/queries/establishment", () => ({ getEstablishment: vi.fn() }));
 vi.mock("~/components/practitioner/sources", async (original) => ({
 	...(await original<typeof import("~/components/practitioner/sources")>()),
@@ -236,6 +238,50 @@ describe("get_page", () => {
 		expect(JSON.stringify(answer)).not.toContain("+33199020000");
 		// The owner's own facts the page prints are given.
 		expect(answer.languages).toEqual(["fr", "en"]);
+	});
+
+	it("gives the hours and absences its owner states, as the page prints them", async () => {
+		vi.mocked(getPractitionerPage).mockResolvedValue(practitionerPage({}, { profile: profile() }));
+		const bare = data(await run(() => getPage({ url: URL_FR })));
+		expect(bare).toMatchObject({ places: [{ openingHours: null }], absences: [] });
+
+		vi.mocked(getPractitionerSchedule).mockResolvedValueOnce({
+			practitionerId: 7,
+			hours: [
+				{
+					siteId: 1,
+					week: { 1: [{ start: "09:00", end: "12:30" }] },
+					byAppointmentOnly: true,
+					note: null,
+				},
+			],
+			absences: [
+				{
+					id: 3,
+					siteId: null,
+					startsOn: "2026-12-21",
+					endsOn: "2026-12-31",
+					note: "Congés",
+					phase: "announced",
+				},
+			],
+			awayUntil: null,
+			changesWithDay: true,
+		});
+		const answer = data(await run(() => getPage({ url: URL_FR })));
+		expect((answer.places as { openingHours: unknown }[])[0]?.openingHours).toMatchObject({
+			byAppointmentOnly: true,
+		});
+		expect(JSON.stringify(answer.places)).toContain("12:30");
+		expect(answer.absences).toEqual([
+			{
+				place: null,
+				startsOn: "2026-12-21",
+				endsOn: "2026-12-31",
+				underWay: false,
+				note: "Congés",
+			},
+		]);
 	});
 
 	it("answers NOT_FOUND for a page withheld while a removal request is checked", async () => {

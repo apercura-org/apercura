@@ -252,6 +252,35 @@ describe("practitionerNodes", () => {
 		]);
 	});
 
+	it("writes a closure as dated hours, without a day of the week", () => {
+		const nodes = practitionerNodes({
+			...doctor,
+			places: [
+				{
+					...office,
+					openingHours: [
+						{
+							days: [],
+							opens: "00:00",
+							closes: "00:00",
+							validFrom: "2027-08-02",
+							validThrough: "2027-08-20",
+						},
+					],
+				},
+			],
+		});
+		expect(nodeOf(nodes, "PhysiciansOffice").openingHoursSpecification).toEqual([
+			{
+				"@type": "OpeningHoursSpecification",
+				opens: "00:00",
+				closes: "00:00",
+				validFrom: "2027-08-02",
+				validThrough: "2027-08-20",
+			},
+		]);
+	});
+
 	it("never emits ratings or reviews (deontology)", () => {
 		const everything = graph([
 			...practitionerNodes({ ...doctor, bookingUrl: `${URL_OFFICE}?rdv=1` }),

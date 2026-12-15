@@ -957,6 +957,7 @@
 				"home": "Vaše sekce",
 				"security": "Zabezpečení",
 				"page": "Vaše stránka",
+				"schedule": "Hodiny a nepřítomnost",
 				"adminClaims": "Žádosti o převzetí",
 				"adminReports": "Hlášení",
 				"today": "Dnes",
@@ -1570,6 +1571,69 @@
 			"postcode": "PSČ má 5 číslic.",
 			"invalid": "Tato hodnota není platná."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Hodiny a nepřítomnost · Apercura",
+		"title": "Hodiny a nepřítomnost",
+		"lead": "Vaše ordinační hodiny, dovolené a dočasná uzavření, jak je ukazuje vaše veřejná stránka.",
+		"hours": {
+			"heading": "Ordinační hodiny",
+			"lead": "Běžný týden na každém místě. Den bez hodin se zobrazí jako zavřený.",
+			"hidden": "Na vaší stránce skryto",
+			"day": "Den",
+			"hours": "Hodiny",
+			"opens": "otevření",
+			"closes": "zavření",
+			"add": "Přidat hodiny",
+			"copy": "Kopírovat na jiné dny",
+			"copyTo": "Kopírovat tyto hodiny na",
+			"copySubmit": "Kopírovat",
+			"midnight": "Pro půlnoc zadejte 00:00 jako čas zavření.",
+			"note": "Poznámka pro pacienty (nepovinné)",
+			"noteHint": "Nejvýše {max} znaků, například jak vás zastihnout mimo tyto hodiny.",
+			"save": "Uložit hodiny",
+			"order": "Čas zavření musí být vždy po čase otevření.",
+			"overlap": "Tyto hodiny se překrývají.",
+			"missing": "Zadejte čas otevření i zavření."
+		},
+		"absences": {
+			"heading": "Nepřítomnost a uzavření",
+			"lead": "Dovolená, školení, stavební práce. Vaše stránka je oznámí {days} dní předem a po skončení je přestane zobrazovat.",
+			"empty": "Žádná nepřítomnost není naplánována.",
+			"add": "Přidat nepřítomnost",
+			"edit": "Upravit",
+			"editTitle": "Upravit nepřítomnost",
+			"delete": "Smazat",
+			"place": "Místo",
+			"everyPlace": "Všechna místa",
+			"from": "První den",
+			"until": "Poslední den",
+			"save": "Uložit nepřítomnost",
+			"saved": "Nepřítomnost uložena.",
+			"deleted": "Nepřítomnost smazána.",
+			"order": "Poslední den nemůže být před prvním.",
+			"tooLong": "Nepřítomnost trvá nejvýše {max} dní.",
+			"past": "Poslední den už uplynul.",
+			"overlap": "Některé z těchto dnů na stejném místě už pokrývá jiná nepřítomnost.",
+			"tooMany": "Nepřítomností je příliš mnoho. Nejprve některou smažte.",
+			"status": {
+				"scheduled": "Na vaší stránce od {date}",
+				"announced": "Oznámeno na vaší stránce",
+				"running": "Právě probíhá"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Zavřeno",
+		"allDay": "Otevřeno 24 hodin denně",
+		"byAppointment": "Pouze po objednání",
+		"away": "Nepřítomnost od {from} do {until}",
+		"awayDay": "Nepřítomnost {from}",
+		"closedDates": "Zavřeno od {from} do {until}",
+		"closedDay": "Zavřeno {from}",
+		"awayUntil": "Nepřítomnost do {date}",
+		"closedUntil": "Zavřeno do {date}",
+		"emergency": "Při ohrožení života volejte {numbers}."
 	},
 	"Admin": {
 		"claims": {

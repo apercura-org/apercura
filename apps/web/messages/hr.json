@@ -976,6 +976,7 @@
 				"home": "Vaš prostor",
 				"security": "Sigurnost",
 				"page": "Vaša stranica",
+				"schedule": "Radno vrijeme i odsutnosti",
 				"adminClaims": "Preuzimanja",
 				"adminReports": "Prijave pogrešaka",
 				"today": "Danas",
@@ -1589,6 +1590,69 @@
 			"postcode": "Hrvatski poštanski broj ima 5 znamenki.",
 			"invalid": "Ova vrijednost nije valjana."
 		}
+	},
+	"ScheduleEditor": {
+		"metaTitle": "Radno vrijeme i odsutnosti · Apercura",
+		"title": "Radno vrijeme i odsutnosti",
+		"lead": "Vaše radno vrijeme, godišnji odmori i privremena zatvaranja, kako ih prikazuje vaša javna stranica.",
+		"hours": {
+			"heading": "Radno vrijeme",
+			"lead": "Uobičajeni tjedan na svakoj lokaciji. Dan bez radnog vremena prikazuje se kao zatvoren.",
+			"hidden": "Skriveno na vašoj stranici",
+			"day": "Dan",
+			"hours": "Vrijeme",
+			"opens": "otvaranje",
+			"closes": "zatvaranje",
+			"add": "Dodaj vrijeme",
+			"copy": "Kopiraj na druge dane",
+			"copyTo": "Kopiraj ovo vrijeme na",
+			"copySubmit": "Kopiraj",
+			"midnight": "Za ponoć upišite 00:00 kao vrijeme zatvaranja.",
+			"note": "Napomena za pacijente (neobavezno)",
+			"noteHint": "Najviše {max} znakova, na primjer kako doći do vas izvan ovog vremena.",
+			"save": "Spremi radno vrijeme",
+			"order": "Svako zatvaranje mora biti nakon otvaranja.",
+			"overlap": "Ova se vremena preklapaju.",
+			"missing": "Upišite vrijeme otvaranja i vrijeme zatvaranja."
+		},
+		"absences": {
+			"heading": "Odsutnosti i zatvaranja",
+			"lead": "Godišnji odmor, edukacija, radovi. Vaša ih stranica najavljuje {days} dana prije početka i prestaje kada završe.",
+			"empty": "Nema planirane odsutnosti.",
+			"add": "Dodaj odsutnost",
+			"edit": "Uredi",
+			"editTitle": "Uredi odsutnost",
+			"delete": "Izbriši",
+			"place": "Lokacija",
+			"everyPlace": "Sve lokacije",
+			"from": "Prvi dan",
+			"until": "Zadnji dan",
+			"save": "Spremi odsutnost",
+			"saved": "Odsutnost je spremljena.",
+			"deleted": "Odsutnost je izbrisana.",
+			"order": "Zadnji dan ne može biti prije prvoga.",
+			"tooLong": "Odsutnost traje najviše {max} dana.",
+			"past": "Zadnji je dan već prošao.",
+			"overlap": "Druga odsutnost već pokriva neke od tih dana na istoj lokaciji.",
+			"tooMany": "Previše je odsutnosti. Najprije izbrišite jednu.",
+			"status": {
+				"scheduled": "Na vašoj stranici od {date}",
+				"announced": "Najavljeno na vašoj stranici",
+				"running": "U tijeku"
+			}
+		}
+	},
+	"Schedule": {
+		"closed": "Zatvoreno",
+		"allDay": "Otvoreno 0–24",
+		"byAppointment": "Samo uz dogovor",
+		"away": "Odsutnost od {from} do {until}",
+		"awayDay": "Odsutnost {from}",
+		"closedDates": "Zatvoreno od {from} do {until}",
+		"closedDay": "Zatvoreno {from}",
+		"awayUntil": "Odsutnost do {date}",
+		"closedUntil": "Zatvoreno do {date}",
+		"emergency": "U životnoj opasnosti nazovite {numbers}."
 	},
 	"Admin": {
 		"claims": {

@@ -981,6 +981,9 @@ export function practitionerNodes(input: PractitionerInput): Thing[] {
 			...localBusiness,
 			// An organisation that is not a place (a Swiss or Irish nursing home) has no coordinates.
 			geo: practiceType === "MedicalOrganization" ? undefined : localBusiness.geo,
+			// Nor has it opening hours, which schema.org gives to places and local businesses.
+			openingHoursSpecification:
+				practiceType === "MedicalOrganization" ? undefined : openingHoursOf(primary?.openingHours),
 			// schema.org gives `medicalSpecialty` to medical organisations and clinics, not to the
 			// generic `MedicalBusiness` (a local business only): nurses, parapharmacies, optometrists.
 			medicalSpecialty: practiceType === "MedicalBusiness" ? undefined : specialty,
