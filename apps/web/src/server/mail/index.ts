@@ -53,9 +53,11 @@ export interface RawMailMessage {
 	text: string;
 	/** An iCalendar invitation (REQUEST or CANCEL), sent as `text/calendar` and attached. */
 	icalEvent?: { method: "REQUEST" | "CANCEL"; filename: string; content: string };
+	/** Extra headers, e.g. `List-Unsubscribe`. */
+	headers?: Record<string, string>;
 }
 
-/** Sends an already rendered message (booking outbox). Errors keep Nodemailer's SMTP details. */
+/** Sends an already rendered message (booking outbox, notifications). Errors keep Nodemailer's SMTP details. */
 export async function sendRawMail(message: RawMailMessage) {
 	await getTransporter().sendMail({
 		from: serverEnv.MAIL_FROM ?? "Apercura <no-reply@localhost>",
@@ -64,5 +66,6 @@ export async function sendRawMail(message: RawMailMessage) {
 		html: message.html,
 		text: message.text,
 		...(message.icalEvent ? { icalEvent: message.icalEvent } : {}),
+		...(message.headers ? { headers: message.headers } : {}),
 	});
 }

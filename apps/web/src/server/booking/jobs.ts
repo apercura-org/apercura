@@ -8,6 +8,7 @@ import { purgeExpiredRateLimits } from "~/server/rate-limit";
 import { sendAdminAlerts } from "../admin-alerts";
 import { purgeClaimDocuments } from "../claims/service";
 import { runQueuedLandingRefresh } from "../gdpr/minimise";
+import { type NotificationsJobOptions, runNotifications } from "../notifications/job";
 import { purgeAuditLogs, purgeClosedRequests, purgePageViews } from "../retention";
 import { refreshAbsences } from "../schedule/job";
 import { getStorage, type StorageDriver, storageConfigured } from "../storage";
@@ -311,6 +312,8 @@ export async function drainOutbox(db: Database, nowMs: number, transport?: MailT
 export interface TickOptions {
 	nowMs?: () => number;
 	transport?: MailTransport;
+	/** Replaces the browsers' push services (tests); null sends no push. */
+	sendPush?: NotificationsJobOptions["sendPush"];
 	/** Object storage for the claim-document purge; defaults to S3 when configured, else skipped. */
 	storage?: StorageDriver | null;
 	/**
@@ -333,6 +336,11 @@ export async function purgeClaimDocumentsJob(
 	return withAdvisoryLock(db, "jobs:claim-documents", () =>
 		purgeClaimDocuments(db, storage, new Date(nowMs)),
 	);
+}
+
+/** Emails and push messages of the practitioner space's notifications, then their retention. */
+export function notificationsJob(db: Database, options: NotificationsJobOptions) {
+	return withAdvisoryLock(db, "jobs:notifications", () => runNotifications(db, options));
 }
 
 /** Practices being closed whose emails are out (or past their deadline) lose their booking data. */
@@ -397,8 +405,8 @@ export function auditLogJob(db: Database) {
 }
 
 /**
- * One `jobs:tick`: expirations, reminders, outbox, closed practices, absences, next free slots,
- * purges, queued listing counts, retention and expired rate-limit counters.
+ * One `jobs:tick`: expirations, reminders, outbox, notifications, closed practices, absences,
+ * next free slots, purges, queued listing counts, retention and expired rate-limit counters.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -407,6 +415,11 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const outbox = await withAdvisoryLock(db, "jobs:outbox", () =>
 		drainOutbox(db, now(), options.transport),
 	);
+	const notifications = await notificationsJob(db, {
+		now,
+		...(options.transport ? { transport: options.transport } : {}),
+		...(options.sendPush === undefined ? {} : { sendPush: options.sendPush }),
+	});
 	// After the outbox, so a closed practice's cancellation emails usually leave first.
 	const closures = await closuresJob(db, now());
 	const absences = await absencesJob(db, now());
@@ -428,6 +441,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		},
 		reminders,
 		outbox,
+		notifications,
 		closures: closures && {
 			organizations: closures.organizations,
 			appointments: closures.appointments,

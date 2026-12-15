@@ -37,6 +37,7 @@ const NOT_SECRET = new Set([
 	"directory.meta.value",
 	// Fences two workers claiming the same email; it opens nothing.
 	"care.outbox.lease_token",
+	"directory.notification_deliveries.lease_token",
 ]);
 
 /** Tables the import may never read. */
@@ -50,6 +51,10 @@ const ETL_FORBIDDEN = [
 	"directory.organization",
 	"directory.member",
 	"directory.invitation",
+	"directory.notifications",
+	"directory.notification_deliveries",
+	"directory.push_subscriptions",
+	"directory.notification_preferences",
 	"directory.claims",
 	"directory.claim_checks",
 	"directory.claim_documents",
@@ -320,6 +325,28 @@ describe.skipIf(!url)("database roles (database)", () => {
 		expect(await canColumn("apercura_readonly", "directory.session", "expires_at", "SELECT")).toBe(
 			true,
 		);
+	});
+
+	it("keeps devices, choices and whose notifications they are from the read-only role", async () => {
+		const secret = columns.filter(
+			(c) =>
+				["push_subscriptions", "notification_preferences"].includes(c.table) ||
+				(c.table === "notifications" &&
+					["user_id", "organization_id", "params", "path", "dedupe_key"].includes(c.column)),
+		);
+		expect(secret.map((c) => c.column)).toEqual(
+			expect.arrayContaining(["endpoint", "p256dh", "auth", "params"]),
+		);
+		for (const c of secret) {
+			const target = qualified(c.schema, c.table);
+			expect(
+				await canColumn("apercura_readonly", target, c.column, "SELECT"),
+				`${c.table}.${c.column}`,
+			).toBe(false);
+		}
+		expect(
+			await canColumn("apercura_readonly", "directory.notification_deliveries", "status", "SELECT"),
+		).toBe(true);
 	});
 
 	it("truncates IPs in SQL (migration 0016) exactly as the app does", async () => {

@@ -33,6 +33,7 @@ export interface RenderedMail {
 	html: string;
 	text: string;
 	ics?: { method: "REQUEST" | "CANCEL"; content: string } | null;
+	headers?: Record<string, string>;
 }
 
 export type OutboxRow = {

@@ -4919,6 +4919,115 @@
 			"resendLabel": "Inviare di nuovo l’invito a {email}"
 		}
 	},
+	"Notifications": {
+		"metaTitle": "Notifiche",
+		"title": "Notifiche",
+		"lead": "Che cosa è successo sulla sua pagina e nella sua agenda, e come ne viene informato.",
+		"bell": {
+			"unread": "{count, plural, =0 {Notifiche, nessuna da leggere} one {Notifiche, # da leggere} many {Notifiche, # da leggere} other {Notifiche, # da leggere}}"
+		},
+		"list": {
+			"heading": "Più recenti",
+			"unread": "Da leggere",
+			"markRead": "Segnare come letta",
+			"markReadLabel": "Segnare come letta: {title}",
+			"markAll": "Segnare tutte come lette",
+			"allRead": "Tutte le notifiche sono lette.",
+			"more": "Mostrare le notifiche precedenti",
+			"loading": "Caricamento delle notifiche",
+			"loadFailed": "Non è stato possibile caricare le notifiche. Verifichi la connessione e riprovi.",
+			"retry": "Riprovare",
+			"retention": "Una notifica viene eliminata dopo 90 giorni.",
+			"emptyTitle": "Ancora nessuna notifica",
+			"emptyBody": "La decisione su una rivendicazione, un nuovo appuntamento o una richiesta a cui rispondere compariranno qui."
+		},
+		"settings": {
+			"heading": "Come viene informato",
+			"lead": "Tutte le notifiche compaiono in questa pagina. Scelga che cosa riceve anche via e-mail o sui suoi dispositivi. Le e-mail sulle sue rivendicazioni e sugli appuntamenti dello studio sono separate: queste impostazioni non le modificano.",
+			"email": "Via e-mail, al massimo una volta all’ora",
+			"push": "Sui suoi dispositivi",
+			"noPush": "Questo sito non invia notifiche ai dispositivi.",
+			"saved": "Scelta salvata.",
+			"failed": "Non ha funzionato. Riprovi tra un momento."
+		},
+		"device": {
+			"heading": "Questo dispositivo",
+			"lead": "Una notifica compare anche a sito chiuso. Dice che cosa è successo, mai chi è il paziente.",
+			"on": "Questo dispositivo mostra le sue notifiche.",
+			"turnOn": "Attivare le notifiche su questo dispositivo",
+			"turnOff": "Disattivare le notifiche su questo dispositivo",
+			"pending": "Un momento…",
+			"shared": "Non le attivi su un computer condiviso: continuano a comparire dopo la disconnessione, finché non le disattiva.",
+			"unsupported": "Questo browser non può mostrare le notifiche di un sito. Usi una versione recente di Firefox, Chrome, Edge o Safari, fuori dalla navigazione privata.",
+			"ios": "Su un iPhone o iPad, aggiunga prima questa pagina alla schermata Home: in Safari, tocchi Condividi, poi «Aggiungi alla schermata Home». La apra dalla nuova icona, acceda e torni su questa pagina.",
+			"blocked": "Le notifiche di questo sito sono bloccate in questo browser. Le consenta nelle impostazioni del browser per questo sito, poi ricarichi la pagina.",
+			"dismissed": "Il browser non ha ricevuto l’autorizzazione. Può riprovare quando vuole.",
+			"unknownService": "Questo browser usa un servizio di notifiche che questo sito non supporta. Provi con un altro browser.",
+			"failed": "Non è stato possibile attivare le notifiche. Verifichi la connessione e riprovi.",
+			"listHeading": "Dispositivi che mostrano le sue notifiche",
+			"added": "Aggiunto il {date}",
+			"current": "Questo dispositivo",
+			"unknown": "Dispositivo sconosciuto",
+			"remove": "Rimuovere",
+			"removeLabel": "Rimuovere {device}, aggiunto il {date}",
+			"removed": "Dispositivo rimosso."
+		},
+		"topics": {
+			"bookings": {
+				"name": "Appuntamenti",
+				"description": "Gli appuntamenti prenotati online e le richieste a cui rispondere, per chi gestisce l’agenda."
+			},
+			"account": {
+				"name": "Il suo account",
+				"description": "Le decisioni sulle pagine che rivendica."
+			},
+			"locum": {
+				"name": "Sostituzioni",
+				"description": "Le offerte di sostituzione e le relative risposte."
+			}
+		},
+		"kinds": {
+			"claim_approved": {
+				"title": "La sua rivendicazione è stata accettata",
+				"body": "Ora gestisce la pagina di {practitioner}."
+			},
+			"claim_rejected": {
+				"title": "La sua rivendicazione non è stata accettata",
+				"body": "Il motivo è indicato con la sua rivendicazione della pagina di {practitioner}."
+			},
+			"booking_confirmed": {
+				"title": "Nuovo appuntamento",
+				"body": "Un nuovo appuntamento: {date}, ore {time}."
+			},
+			"booking_request": {
+				"title": "Nuova richiesta a cui rispondere",
+				"body": "Una richiesta di appuntamento attende la sua risposta: {date}, ore {time}."
+			},
+			"unknown": {
+				"title": "Nuova notifica",
+				"body": "La apra per vedere di che cosa si tratta."
+			}
+		},
+		"email": {
+			"several": "{count, plural, one {# notifica} many {# notifiche} other {# notifiche}}: {topic}",
+			"open": "Aprire in Apercura",
+			"openAll": "Vedere le sue notifiche",
+			"reason": "Riceve questa e-mail perché ha scelto di essere informato via e-mail su questo argomento: {topic}.",
+			"preferences": "Scegliere che cosa ricevere",
+			"unsubscribe": "Interrompere queste e-mail ({topic})"
+		},
+		"unsubscribe": {
+			"metaTitle": "Interrompere le e-mail",
+			"title": "Interrompere queste e-mail?",
+			"body": "Non riceverà più e-mail su questo argomento: {topic}. Le sue notifiche restano nell’area professionisti.",
+			"confirm": "Interrompere queste e-mail",
+			"doneTitle": "Queste e-mail sono interrotte",
+			"doneBody": "Non riceve più e-mail su questo argomento: {topic}. Può riattivarle nelle impostazioni.",
+			"invalidTitle": "Questo link non funziona",
+			"invalidBody": "È incompleto, oppure l’account non esiste più. Acceda per scegliere che cosa ricevere.",
+			"settings": "Scegliere che cosa ricevere"
+		}
+	},
 	"Invitation": {
 		"metaTitle": "Invito",
 		"title": "Unirsi a uno studio",

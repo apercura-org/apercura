@@ -11,6 +11,7 @@ import {
 	appointments,
 	auditEvents,
 	member,
+	notifications,
 	organization,
 	outbox,
 	places,
@@ -827,6 +828,57 @@ describe.skipIf(!url)("booking (database)", { timeout: 30_000 }, () => {
 			).toBe(true);
 		} finally {
 			await ownerA.calendar.update({
+				organizationId: orgA,
+				calendarId: calendarA,
+				settings: { manualValidation: false },
+			});
+		}
+	});
+
+	it("tells the practice's members of a booking, without saying who the patient is", async () => {
+		process.env.FEATURE_NOTIFICATIONS = "true";
+		try {
+			const owner = staffCaller(users.ownerA);
+			const booked = await bookConfirmed();
+			await owner.calendar.update({
+				organizationId: orgA,
+				calendarId: calendarA,
+				settings: { manualValidation: true },
+			});
+			const asked = await bookConfirmed();
+			const rows = await db.select().from(notifications);
+			const expected = [
+				{ kind: "booking_confirmed", path: "/pro/agenda", from: booked },
+				{ kind: "booking_request", path: "/pro/aujourdhui", from: asked },
+			].flatMap(({ kind, path, from }) =>
+				[users.assistantA, users.ownerA].map((userId) => ({
+					kind,
+					path,
+					userId,
+					organizationId: orgA,
+					params: { startsAt: from.slot.getTime(), timeZone: "Europe/Paris" },
+				})),
+			);
+			expect(
+				rows
+					.map(({ kind, path, userId, organizationId, params }) => ({
+						kind,
+						path,
+						userId,
+						organizationId,
+						params,
+					}))
+					.sort((a, b) => `${a.kind}${a.userId}`.localeCompare(`${b.kind}${b.userId}`)),
+			).toEqual(expected);
+			const text = JSON.stringify(rows);
+			for (const { who, token } of [booked, asked]) {
+				for (const secret of [who.firstName, who.lastName, who.email, who.phone, token]) {
+					expect(text).not.toContain(secret);
+				}
+			}
+		} finally {
+			delete process.env.FEATURE_NOTIFICATIONS;
+			await staffCaller(users.ownerA).calendar.update({
 				organizationId: orgA,
 				calendarId: calendarA,
 				settings: { manualValidation: false },

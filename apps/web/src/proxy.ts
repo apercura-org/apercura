@@ -18,6 +18,7 @@ import {
 	originOf,
 } from "./lib/security-headers";
 import { type DutyRouteAnswer, dutyNotFoundPath, dutyRouteAnswer } from "./server/duty-route";
+import { hiddenNotificationsPage } from "./server/notifications/config";
 import { SEARCH_CHECKED_HEADER, searchRedirect } from "./server/search-redirect";
 import { timed, withServerTiming } from "./server/server-timing";
 
@@ -306,7 +307,8 @@ const LOCALE_PREFIX = new RegExp(`^/(?:${LOCALE_SEGMENTS.join("|")})(?:/|$)`, "i
  *    hop; a Croatian page under the other segment to its own (`croatianPageMove`).
  * 6. Search shortcuts: 307 to the page a query names.
  * 6b. Pages of on-duty pharmacies: their 404 (the prerendered one) and 308 decided here, as
- *    they render for each request (`dutyRouteAnswer`).
+ *    they render for each request (`dutyRouteAnswer`). So is the 404 of the notifications' pages
+ *    where there are none (`hiddenNotificationsPage`).
  * 7. Locale routing (next-intl): every locale under its prefix (`/fr`, `/fr-en`, `/fr-de`…).
  *    Its redirects of a localized path in the wrong form (`/fr-en/annuaire` →
  *    `/fr-en/directory`) are permanent.
@@ -357,6 +359,13 @@ export default async function proxy(request: NextRequest) {
 		const target = request.nextUrl.clone();
 		target.pathname = dutyNotFoundPath(duty.locale);
 		return cacheable(request, secured(NextResponse.rewrite(target), policy));
+	}
+	const hidden = hiddenNotificationsPage(pathname);
+	if (hidden) {
+		// The same prerendered 404, under the static pages' policy: it carries no nonce.
+		const target = request.nextUrl.clone();
+		target.pathname = dutyNotFoundPath(hidden);
+		return secured(NextResponse.rewrite(target), { csp: contentSecurityPolicy(cspOptions()) });
 	}
 	// A Croatian institution's page (`/hr/ustanova/…`) is served by the practitioner route, a
 	// listing or directory page in its language's slugs at its stored ones (`/ch-fr/pharmacies/…`

@@ -274,6 +274,13 @@ export const ServerIcon = (props: IconProps) => (
 );
 
 /** A guide: an open book. */
+export const BellIcon = (props: IconProps) => (
+	<Icon {...props}>
+		<path d="M6 10a6 6 0 0 1 12 0c0 4.5 1.5 6 2 7H4c.5-1 2-2.5 2-7Z" />
+		<path d="M10 20.5a2.2 2.2 0 0 0 4 0" />
+	</Icon>
+);
+
 export const BookIcon = (props: IconProps) => (
 	<Icon {...props}>
 		<path d="M12 6.5C10.2 5 7.6 4.5 4 4.75v13.5c3.6-.25 6.2.25 8 1.75 1.8-1.5 4.4-2 8-1.75V4.75c-3.6-.25-6.2.25-8 1.75Z" />

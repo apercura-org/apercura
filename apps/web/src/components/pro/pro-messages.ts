@@ -5,8 +5,8 @@
  * lists what the client components it renders read.
  */
 export const PRO_MESSAGES = {
-	/** The signed-in header: the sign-out button. `<ProShell>` adds it to every page's. */
-	shell: ["auth.common"],
+	/** The signed-in header: the sign-out button and the bell. `<ProShell>` adds it to every page's. */
+	shell: ["auth.common", "Notifications.bell"],
 	signIn: ["auth"],
 	signUp: ["auth"],
 	challenge: ["auth"],
@@ -24,6 +24,12 @@ export const PRO_MESSAGES = {
 	agenda: ["Agenda.common", "Agenda.week", "Agenda.add", "Agenda.entry"],
 	agendaSettings: ["Agenda.common", "Agenda.settings"],
 	accessLog: ["Agenda.common", "Agenda.log"],
+	notifications: [
+		"Notifications.list",
+		"Notifications.settings",
+		"Notifications.device",
+		"Notifications.topics",
+	],
 	team: ["Team", "Agenda.common", "auth.roles"],
 	adminClaim: ["Admin.claim"],
 	adminReports: ["Admin.reports"],

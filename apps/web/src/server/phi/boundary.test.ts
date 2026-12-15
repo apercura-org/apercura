@@ -34,6 +34,8 @@ const isTest = (file: string) => /\.test\.tsx?$|^apps\/web\/e2e\//.test(file);
 const CRYPTO_PACKAGE = "packages/core/src/crypto/";
 const PHI = "apps/web/src/server/phi/";
 const PLATFORM = "apps/web/src/server/crypto/";
+/** Reads synthetic push messages as a browser would, to prove they are encrypted for it. */
+const PUSH_TEST = "apps/web/src/server/notifications/push-sender.test.ts";
 
 describe("patient data decryption boundary", () => {
 	it("scans the repository", () => {
@@ -65,6 +67,7 @@ describe("patient data decryption boundary", () => {
 			(file) =>
 				!file.startsWith(CRYPTO_PACKAGE) &&
 				!file.endsWith("boundary.test.ts") &&
+				file !== PUSH_TEST &&
 				/createDecipheriv|createCipheriv|subtle\.(decrypt|encrypt|unwrapKey|wrapKey)/.test(
 					read(file),
 				),

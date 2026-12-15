@@ -4921,6 +4921,115 @@
 			"resendLabel": "Einladung erneut an {email} senden"
 		}
 	},
+	"Notifications": {
+		"metaTitle": "Benachrichtigungen",
+		"title": "Benachrichtigungen",
+		"lead": "Was auf Ihrer Seite und in Ihrem Terminkalender geschehen ist, und wie Sie davon erfahren.",
+		"bell": {
+			"unread": "{count, plural, =0 {Benachrichtigungen, keine ungelesen} one {Benachrichtigungen, # ungelesen} other {Benachrichtigungen, # ungelesen}}"
+		},
+		"list": {
+			"heading": "Neueste",
+			"unread": "Ungelesen",
+			"markRead": "Als gelesen markieren",
+			"markReadLabel": "Als gelesen markieren: {title}",
+			"markAll": "Alle als gelesen markieren",
+			"allRead": "Alle Benachrichtigungen sind gelesen.",
+			"more": "Ältere Benachrichtigungen anzeigen",
+			"loading": "Benachrichtigungen werden geladen",
+			"loadFailed": "Die Benachrichtigungen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+			"retry": "Erneut versuchen",
+			"retention": "Eine Benachrichtigung wird nach 90 Tagen gelöscht.",
+			"emptyTitle": "Noch keine Benachrichtigungen",
+			"emptyBody": "Die Entscheidung über eine Beanspruchung, ein neuer Termin oder eine zu beantwortende Anfrage erscheinen hier."
+		},
+		"settings": {
+			"heading": "Wie Sie informiert werden",
+			"lead": "Alle Benachrichtigungen stehen auf dieser Seite. Wählen Sie, was Sie zusätzlich per E-Mail oder auf Ihren Geräten erreicht. Die E-Mails zu Ihren Beanspruchungen und zu den Terminen der Praxis sind davon unabhängig: Diese Einstellungen ändern sie nicht.",
+			"email": "Per E-Mail, höchstens einmal pro Stunde",
+			"push": "Auf Ihren Geräten",
+			"noPush": "Diese Website sendet keine Benachrichtigungen an Geräte.",
+			"saved": "Auswahl gespeichert.",
+			"failed": "Das hat nicht funktioniert. Versuchen Sie es gleich noch einmal."
+		},
+		"device": {
+			"heading": "Dieses Gerät",
+			"lead": "Eine Benachrichtigung erscheint auch bei geschlossener Website. Sie sagt, was geschehen ist, nie, um welchen Patienten es geht.",
+			"on": "Dieses Gerät zeigt Ihre Benachrichtigungen an.",
+			"turnOn": "Benachrichtigungen auf diesem Gerät einschalten",
+			"turnOff": "Benachrichtigungen auf diesem Gerät ausschalten",
+			"pending": "Einen Moment…",
+			"shared": "Schalten Sie sie nicht auf einem gemeinsam genutzten Computer ein: Sie erscheinen auch nach dem Abmelden, bis Sie sie ausschalten.",
+			"unsupported": "Dieser Browser kann keine Benachrichtigungen einer Website anzeigen. Verwenden Sie eine aktuelle Version von Firefox, Chrome, Edge oder Safari, außerhalb des privaten Modus.",
+			"ios": "Fügen Sie diese Seite auf einem iPhone oder iPad zuerst zum Home-Bildschirm hinzu: Tippen Sie in Safari auf „Teilen“, dann auf „Zum Home-Bildschirm“. Öffnen Sie sie über das neue Symbol, melden Sie sich an und kehren Sie auf diese Seite zurück.",
+			"blocked": "Benachrichtigungen dieser Website sind in diesem Browser blockiert. Erlauben Sie sie in den Browsereinstellungen für diese Website und laden Sie diese Seite dann neu.",
+			"dismissed": "Der Browser hat keine Erlaubnis erhalten. Sie können es jederzeit erneut versuchen.",
+			"unknownService": "Dieser Browser verwendet einen Benachrichtigungsdienst, den diese Website nicht unterstützt. Versuchen Sie es mit einem anderen Browser.",
+			"failed": "Die Benachrichtigungen konnten nicht eingeschaltet werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+			"listHeading": "Geräte, die Ihre Benachrichtigungen anzeigen",
+			"added": "Hinzugefügt am {date}",
+			"current": "Dieses Gerät",
+			"unknown": "Unbekanntes Gerät",
+			"remove": "Entfernen",
+			"removeLabel": "{device} entfernen, hinzugefügt am {date}",
+			"removed": "Gerät entfernt."
+		},
+		"topics": {
+			"bookings": {
+				"name": "Termine",
+				"description": "Online gebuchte Termine und zu beantwortende Anfragen, für alle, die den Terminkalender führen."
+			},
+			"account": {
+				"name": "Ihr Konto",
+				"description": "Entscheidungen über die Seiten, die Sie beanspruchen."
+			},
+			"locum": {
+				"name": "Vertretungen",
+				"description": "Vertretungsangebote und die Antworten darauf."
+			}
+		},
+		"kinds": {
+			"claim_approved": {
+				"title": "Ihre Beanspruchung wurde angenommen",
+				"body": "Sie verwalten jetzt die Seite von {practitioner}."
+			},
+			"claim_rejected": {
+				"title": "Ihre Beanspruchung wurde nicht angenommen",
+				"body": "Der Grund steht bei Ihrer Beanspruchung der Seite von {practitioner}."
+			},
+			"booking_confirmed": {
+				"title": "Neuer Termin",
+				"body": "Ein neuer Termin am {date} um {time}."
+			},
+			"booking_request": {
+				"title": "Neue Anfrage",
+				"body": "Eine Terminanfrage für den {date} um {time} wartet auf Ihre Antwort."
+			},
+			"unknown": {
+				"title": "Neue Benachrichtigung",
+				"body": "Öffnen Sie sie, um zu sehen, worum es geht."
+			}
+		},
+		"email": {
+			"several": "{count, plural, one {# Benachrichtigung} other {# Benachrichtigungen}}: {topic}",
+			"open": "In Apercura öffnen",
+			"openAll": "Ihre Benachrichtigungen ansehen",
+			"reason": "Sie erhalten diese E-Mail, weil Sie zu diesem Thema per E-Mail informiert werden möchten: {topic}.",
+			"preferences": "Auswählen, was Sie erhalten",
+			"unsubscribe": "Diese E-Mails beenden ({topic})"
+		},
+		"unsubscribe": {
+			"metaTitle": "E-Mails beenden",
+			"title": "Diese E-Mails beenden?",
+			"body": "Sie erhalten zu diesem Thema keine E-Mails mehr: {topic}. Ihre Benachrichtigungen bleiben im Bereich für Gesundheitsfachkräfte.",
+			"confirm": "Diese E-Mails beenden",
+			"doneTitle": "Diese E-Mails sind beendet",
+			"doneBody": "Sie erhalten zu diesem Thema keine E-Mails mehr: {topic}. In Ihren Einstellungen können Sie sie wieder einschalten.",
+			"invalidTitle": "Dieser Link funktioniert nicht",
+			"invalidBody": "Er ist unvollständig, oder das Konto besteht nicht mehr. Melden Sie sich an, um auszuwählen, was Sie erhalten.",
+			"settings": "Auswählen, was Sie erhalten"
+		}
+	},
 	"Invitation": {
 		"metaTitle": "Einladung",
 		"title": "Einer Praxis beitreten",

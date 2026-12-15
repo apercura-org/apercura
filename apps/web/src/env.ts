@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { smtpUrlProblem } from "./server/mail/smtp-options";
+import { isPushHostPattern } from "./server/notifications/push-endpoint";
 import {
 	ADMIN_ALERT_INTERVAL,
 	AUDIT_LOG_RETENTION,
@@ -244,6 +245,44 @@ const serverFields = z.object({
 		.enum(["true", "false", "1", "0"])
 		.default("true")
 		.transform((value) => value === "true" || value === "1"),
+	/**
+	 * Notifications of the practitioner space: the bell, `/pro/notifications`, their emails and
+	 * Web Push (docs/configuration.md). Off by default: no event is even recorded.
+	 */
+	FEATURE_NOTIFICATIONS: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/**
+	 * Keys that identify this server to the browsers' push services (RFC 8292), from
+	 * `bun run keys:generate`, and the contact they may use (`mailto:` or `https:`). All three or
+	 * none: without them notifications stay in the app and in emails. Changing the pair makes
+	 * every device already registered unreachable until its owner turns notifications on again.
+	 */
+	VAPID_PUBLIC_KEY: z
+		.string()
+		.regex(/^B[A-Za-z0-9_-]{86}$/, "must be an uncompressed P-256 point in base64url")
+		.optional(),
+	VAPID_PRIVATE_KEY: z
+		.string()
+		.regex(/^[A-Za-z0-9_-]{43}$/, "must be 32 bytes in base64url")
+		.optional(),
+	VAPID_SUBJECT: z
+		.string()
+		.regex(/^(mailto:|https:\/\/)\S+$/, "must be a mailto: or https:// URI")
+		.optional(),
+	/**
+	 * Push services accepted besides the ones built in (server/notifications/push-endpoint.ts),
+	 * comma-separated host names (`push.example.org`, or `*.push.example.org` for its subdomains).
+	 * The server sends requests there: add only hosts you trust.
+	 */
+	PUSH_EXTRA_HOSTS: z
+		.string()
+		.refine(
+			(value) => value.split(",").every((host) => isPushHostPattern(host.trim().toLowerCase())),
+			"must be host names separated by commas",
+		)
+		.optional(),
 });
 
 const LOOPBACK_HOST = /^(?:localhost|127\.\d+\.\d+\.\d+|\[::1\])$/;
@@ -279,6 +318,7 @@ const SECRETS = [
 	"JOBS_SECRET",
 ] as const;
 const MIN_SECRET_LENGTH = 32;
+const VAPID = ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] as const;
 
 /** What the legal notice and the privacy policy cannot do without (LCEN art. 6 III, GDPR art. 13). */
 export const LEGAL_REQUIRED_IN_PRODUCTION = [
@@ -310,6 +350,16 @@ export const serverSchema = serverFields.superRefine((env, context) => {
 			path: [missing],
 			message: `${missing} is required with ${missing === "UMAMI_URL" ? "UMAMI_WEBSITE_ID" : "UMAMI_URL"} (audience measurement, docs/monitoring.md)`,
 		});
+	}
+	const vapidMissing = VAPID.filter((name) => !env[name]);
+	if (vapidMissing.length < VAPID.length) {
+		for (const name of vapidMissing) {
+			context.addIssue({
+				code: "custom",
+				path: [name],
+				message: `${name} is required with the other VAPID variables (Web Push, docs/configuration.md)`,
+			});
+		}
 	}
 	if (env.NODE_ENV !== "production") return;
 	if (!env.BETTER_AUTH_SECRET) {

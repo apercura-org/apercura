@@ -27,6 +27,7 @@ export const GLOBAL_MAINTENANCE = [
 	"auditLogJob",
 	"purgeClaimDocumentsJob",
 	"landingCountsJob",
+	"notificationsJob",
 	// What those jobs run.
 	"purgeExpiredRateLimits",
 	"purgeClosedRequests",
@@ -37,6 +38,11 @@ export const GLOBAL_MAINTENANCE = [
 	"sendAdminAlert",
 	"sendAdminAlerts",
 	"alertAdminsQuietly",
+	// ~/server/notifications/job.ts: sends every account's emails and push messages.
+	"runNotifications",
+	"purgeNotifications",
+	"deliverEmails",
+	"deliverPushes",
 	// ~/server/gdpr/minimise.ts: rebuilds every listing count, drains every queued rebuild and
 	// storage deletion.
 	"refreshLandingCounts",

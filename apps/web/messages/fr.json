@@ -4919,6 +4919,115 @@
 			"resendLabel": "Renvoyer l’invitation à {email}"
 		}
 	},
+	"Notifications": {
+		"metaTitle": "Notifications",
+		"title": "Notifications",
+		"lead": "Ce qui s’est passé sur votre page et dans votre agenda, et la façon dont vous en êtes informé.",
+		"bell": {
+			"unread": "{count, plural, =0 {Notifications, aucune non lue} one {Notifications, # non lue} many {Notifications, # non lues} other {Notifications, # non lues}}"
+		},
+		"list": {
+			"heading": "Les plus récentes",
+			"unread": "Non lue",
+			"markRead": "Marquer comme lue",
+			"markReadLabel": "Marquer comme lue : {title}",
+			"markAll": "Tout marquer comme lu",
+			"allRead": "Toutes les notifications sont lues.",
+			"more": "Afficher les notifications plus anciennes",
+			"loading": "Chargement des notifications",
+			"loadFailed": "Les notifications n’ont pas pu être chargées. Vérifiez votre connexion, puis réessayez.",
+			"retry": "Réessayer",
+			"retention": "Une notification est supprimée au bout de 90 jours.",
+			"emptyTitle": "Aucune notification pour l’instant",
+			"emptyBody": "La décision sur une revendication, un nouveau rendez-vous ou une demande à traiter s’afficheront ici."
+		},
+		"settings": {
+			"heading": "Comment vous êtes informé",
+			"lead": "Toutes les notifications s’affichent sur cette page. Choisissez ce qui vous parvient aussi par e-mail ou sur vos appareils. Les e-mails sur vos revendications et sur les rendez-vous du cabinet sont distincts : ces réglages ne les modifient pas.",
+			"email": "Par e-mail, une fois par heure au plus",
+			"push": "Sur vos appareils",
+			"noPush": "Ce site n’envoie pas de notifications sur les appareils.",
+			"saved": "Choix enregistré.",
+			"failed": "Cela n’a pas fonctionné. Réessayez dans un instant."
+		},
+		"device": {
+			"heading": "Cet appareil",
+			"lead": "Une notification s’affiche même quand le site est fermé. Elle dit ce qui s’est passé, jamais qui est le patient.",
+			"on": "Cet appareil affiche vos notifications.",
+			"turnOn": "Activer les notifications sur cet appareil",
+			"turnOff": "Désactiver les notifications sur cet appareil",
+			"pending": "Un instant…",
+			"shared": "Ne les activez pas sur un ordinateur partagé : elles continuent de s’afficher après votre déconnexion, jusqu’à ce que vous les désactiviez.",
+			"unsupported": "Ce navigateur ne peut pas afficher les notifications d’un site. Utilisez une version récente de Firefox, Chrome, Edge ou Safari, hors navigation privée.",
+			"ios": "Sur un iPhone ou un iPad, ajoutez d’abord cette page à l’écran d’accueil : dans Safari, touchez Partager, puis « Sur l’écran d’accueil ». Ouvrez-la depuis sa nouvelle icône, connectez-vous, puis revenez sur cette page.",
+			"blocked": "Les notifications de ce site sont bloquées dans ce navigateur. Autorisez-les dans les réglages du navigateur pour ce site, puis rechargez cette page.",
+			"dismissed": "Le navigateur n’a pas reçu l’autorisation. Vous pouvez réessayer quand vous le souhaitez.",
+			"unknownService": "Ce navigateur utilise un service de notifications que ce site ne prend pas en charge. Essayez un autre navigateur.",
+			"failed": "Les notifications n’ont pas pu être activées. Vérifiez votre connexion, puis réessayez.",
+			"listHeading": "Appareils qui affichent vos notifications",
+			"added": "Ajouté le {date}",
+			"current": "Cet appareil",
+			"unknown": "Appareil inconnu",
+			"remove": "Retirer",
+			"removeLabel": "Retirer {device}, ajouté le {date}",
+			"removed": "Appareil retiré."
+		},
+		"topics": {
+			"bookings": {
+				"name": "Rendez-vous",
+				"description": "Les rendez-vous pris en ligne et les demandes à traiter, pour les personnes qui tiennent l’agenda."
+			},
+			"account": {
+				"name": "Votre compte",
+				"description": "Les décisions sur les pages que vous revendiquez."
+			},
+			"locum": {
+				"name": "Remplacements",
+				"description": "Les offres de remplacement et leurs réponses."
+			}
+		},
+		"kinds": {
+			"claim_approved": {
+				"title": "Votre revendication est acceptée",
+				"body": "Vous gérez désormais la page de {practitioner}."
+			},
+			"claim_rejected": {
+				"title": "Votre revendication n’a pas été acceptée",
+				"body": "Le motif est indiqué avec votre revendication de la page de {practitioner}."
+			},
+			"booking_confirmed": {
+				"title": "Nouveau rendez-vous",
+				"body": "Un nouveau rendez-vous le {date} à {time}."
+			},
+			"booking_request": {
+				"title": "Nouvelle demande à traiter",
+				"body": "Une demande de rendez-vous pour le {date} à {time} attend votre réponse."
+			},
+			"unknown": {
+				"title": "Nouvelle notification",
+				"body": "Ouvrez-la pour voir de quoi il s’agit."
+			}
+		},
+		"email": {
+			"several": "{count, plural, one {# notification} many {# notifications} other {# notifications}} : {topic}",
+			"open": "Ouvrir dans Apercura",
+			"openAll": "Voir vos notifications",
+			"reason": "Vous recevez cet e-mail parce que vous avez choisi d’être informé par e-mail à ce sujet : {topic}.",
+			"preferences": "Choisir ce que vous recevez",
+			"unsubscribe": "Arrêter ces e-mails ({topic})"
+		},
+		"unsubscribe": {
+			"metaTitle": "Arrêter les e-mails",
+			"title": "Arrêter ces e-mails ?",
+			"body": "Vous ne recevrez plus d’e-mails à ce sujet : {topic}. Vos notifications restent dans l’espace praticien.",
+			"confirm": "Arrêter ces e-mails",
+			"doneTitle": "Ces e-mails sont arrêtés",
+			"doneBody": "Vous ne recevez plus d’e-mails à ce sujet : {topic}. Vous pouvez les réactiver dans vos réglages.",
+			"invalidTitle": "Ce lien ne fonctionne pas",
+			"invalidBody": "Il est incomplet, ou le compte n’existe plus. Connectez-vous pour choisir ce que vous recevez.",
+			"settings": "Choisir ce que vous recevez"
+		}
+	},
 	"Invitation": {
 		"metaTitle": "Invitation",
 		"title": "Rejoindre un cabinet",

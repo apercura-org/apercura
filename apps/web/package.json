@@ -21,6 +21,7 @@
 		"@apercura/ui": "workspace:*",
 		"@better-auth/drizzle-adapter": "1.7.28",
 		"@better-auth/passkey": "1.7.28",
+		"@block65/webcrypto-web-push": "2.0.0",
 		"@internationalized/date": "3.12.4",
 		"@modelcontextprotocol/server": "2.5.0",
 		"@react-email/components": "1.0.12",

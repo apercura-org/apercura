@@ -80,7 +80,8 @@ Fill in `docker/.env.selfhost`:
 1. `APP_URL`: the public origin, e.g. `https://annuaire.example.org`.
 2. The secrets. `bun run keys:generate` prints `ENCRYPTION_KEYS`,
    `ENCRYPTION_ACTIVE_KEY`, `BLIND_INDEX_KEY`, `BETTER_AUTH_SECRET`,
-   `RATE_LIMIT_KEY`, `ALTCHA_HMAC_KEY`, `REVALIDATE_SECRET` and `JOBS_SECRET`.
+   `RATE_LIMIT_KEY`, `ALTCHA_HMAC_KEY`, `REVALIDATE_SECRET` and `JOBS_SECRET`
+   (and, commented out, the keys of [Web Push](#notifications)).
    Without Bun, build the image first (step below) and run
    `docker run --rm apercura:local keys`, which prints the same eight.
 3. The passwords of `POSTGRES_PASSWORD`, `APERCURA_APP_DB_PASSWORD`,
@@ -632,7 +633,7 @@ the import every Saturday at 07:00 UTC (`ETL_IS_SCHEDULE_ARGS` adds flags); exit
 
 The `scheduler` service runs [`docker/crontab`](../docker/crontab) with
 supercronic: `jobs:tick` every 5 minutes (expirations, reminders, the email
-outbox, next free slots, purges of patient data and claim documents, retention,
+outbox, notifications, next free slots, purges of patient data and claim documents, retention,
 expired rate-limit counters), the cache warm-up and the release tasks (below), and the weekly import. Each sub-job holds a Postgres advisory lock, so a slow run never
 overlaps the next. To run them by hand:
 
@@ -784,6 +785,27 @@ Set `FEATURE_BOOKING=true` and recreate the app and the scheduler
 start if the booking overlap constraint is missing. Read
 [Health data and HDS](#health-data-and-hds) first.
 
+## Notifications
+
+Set `FEATURE_NOTIFICATIONS=true` and recreate the app and the scheduler: the
+practitioner space gets its bell and `/pro/notifications`, and the scheduler
+sends the emails people asked for there (`jobs:tick notifications`).
+
+For notifications on people's devices, also set `VAPID_PUBLIC_KEY` and
+`VAPID_PRIVATE_KEY` (printed, commented out, by `bun run keys:generate` or
+`docker run --rm apercura:local keys`) and `VAPID_SUBJECT`, a contact for the
+push services (`mailto:` or `https:`). Browsers require HTTPS. The scheduler
+then needs outgoing HTTPS to the push services of the browsers in use:
+`updates.push.services.mozilla.com` (Firefox), `fcm.googleapis.com` (Chrome and
+most others), `*.push.apple.com` (Safari, iPhone, iPad) and
+`*.notify.windows.com` (Edge). It calls no other host, unless
+`PUSH_EXTRA_HOSTS` adds one. The messages are encrypted for the browser: the
+services see that one was sent, to which device and when, not what it says.
+
+Keep the pair: with another one, every device must be turned on again. The four
+variables are read when the containers start; add them to
+`docker/.env.selfhost` by hand.
+
 ## Backups and restore
 
 Three things to back up, together:
@@ -858,15 +880,16 @@ To move to a new PostgreSQL major version, dump, change the image in
 
 ## Key rotation
 
-| Secret                              | How                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ENCRYPTION_KEYS`                   | Add a new version (`1:old,2:new`), set `ENCRYPTION_ACTIVE_KEY=2`, `apercura-compose up -d`. New data uses version 2. Then run `apercura-compose run --rm scheduler jobs:tick rotate-keys`: it re-wraps the practices' data keys and re-encrypts reports, removal requests and claim documents with version 2. Once a second run reports `"rewrapped": 0, "remaining": 0, "texts": 0, "documents": 0`, remove version 1. |
-| `BLIND_INDEX_KEY`                   | Do not rotate it: existing indexes (search of encrypted emails and phones) would stop matching.                                                                                                                                                                                                                                                                                                                         |
-| `BETTER_AUTH_SECRET`                | Replace it: every session ends, users sign in again (without `RATE_LIMIT_KEY`, the sign-in rate-limit counters reset too).                                                                                                                                                                                                                                                                                              |
-| `RATE_LIMIT_KEY`, `ALTCHA_HMAC_KEY` | Replace at any time: rate-limit counters reset, pending booking challenges fail once.                                                                                                                                                                                                                                                                                                                                   |
-| `REVALIDATE_SECRET`, `JOBS_SECRET`  | Replace at any time; the app, the scheduler and the import read the same file.                                                                                                                                                                                                                                                                                                                                          |
-| Database passwords                  | Change `APERCURA_APP_DB_PASSWORD` (or `_ETL_`, `_READONLY_`, `_JOBS_`) in the file and `apercura-compose up -d`: `migrate` sets the new password, then the services using it restart with it. `POSTGRES_PASSWORD` is only read on first start: `ALTER ROLE postgres WITH PASSWORD '…';` in `psql`, then the file and `up -d`.                                                                                           |
-| `S3_SECRET_ACCESS_KEY`              | Update the file and rerun `apercura-compose up -d`: `minio-init` sets the new secret (with `MINIO_ROOT_PASSWORD`; otherwise rotate it at the S3 provider first).                                                                                                                                                                                                                                                        |
+| Secret                                  | How                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ENCRYPTION_KEYS`                       | Add a new version (`1:old,2:new`), set `ENCRYPTION_ACTIVE_KEY=2`, `apercura-compose up -d`. New data uses version 2. Then run `apercura-compose run --rm scheduler jobs:tick rotate-keys`: it re-wraps the practices' data keys and re-encrypts reports, removal requests and claim documents with version 2. Once a second run reports `"rewrapped": 0, "remaining": 0, "texts": 0, "documents": 0`, remove version 1. |
+| `BLIND_INDEX_KEY`                       | Do not rotate it: existing indexes (search of encrypted emails and phones) would stop matching.                                                                                                                                                                                                                                                                                                                         |
+| `BETTER_AUTH_SECRET`                    | Replace it: every session ends, users sign in again (without `RATE_LIMIT_KEY`, the sign-in rate-limit counters reset too).                                                                                                                                                                                                                                                                                              |
+| `RATE_LIMIT_KEY`, `ALTCHA_HMAC_KEY`     | Replace at any time: rate-limit counters reset, pending booking challenges fail once.                                                                                                                                                                                                                                                                                                                                   |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Only if the private key leaked: replace both. The push services refuse messages to the devices registered with the old pair until their owners turn notifications on again.                                                                                                                                                                                                                                             |
+| `REVALIDATE_SECRET`, `JOBS_SECRET`      | Replace at any time; the app, the scheduler and the import read the same file.                                                                                                                                                                                                                                                                                                                                          |
+| Database passwords                      | Change `APERCURA_APP_DB_PASSWORD` (or `_ETL_`, `_READONLY_`, `_JOBS_`) in the file and `apercura-compose up -d`: `migrate` sets the new password, then the services using it restart with it. `POSTGRES_PASSWORD` is only read on first start: `ALTER ROLE postgres WITH PASSWORD '…';` in `psql`, then the file and `up -d`.                                                                                           |
+| `S3_SECRET_ACCESS_KEY`                  | Update the file and rerun `apercura-compose up -d`: `minio-init` sets the new secret (with `MINIO_ROOT_PASSWORD`; otherwise rotate it at the S3 provider first).                                                                                                                                                                                                                                                        |
 
 `apercura-compose up -d` recreates every container whose environment changed.
 

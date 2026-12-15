@@ -6,12 +6,15 @@ import {
 	claimDocuments,
 	claims,
 	member,
+	notificationPreferences,
+	notifications,
 	organization,
 	passkey,
 	practitionerAbsences,
 	practitionerOpeningHours,
 	practitionerProfiles,
 	practitioners,
+	pushSubscriptions,
 	session,
 	user,
 } from "@apercura/db/schema";
@@ -25,7 +28,8 @@ import type { StorageDriver } from "../storage";
  * A JSON copy of everything the platform holds about the account (GDPR art.
  * 15 and 20): profile, sign-in methods (never their secrets), sessions,
  * memberships and organizations, claims with their checks and document
- * metadata, and the page content, opening hours and absences of the practitioners it owns.
+ * metadata, the page content, opening hours and absences of the practitioners it owns, and its
+ * notifications, their channels and devices (never a device's address or keys).
  */
 export async function exportAccount(db: Database, userId: string, headers?: Headers) {
 	const [person] = await db
@@ -140,6 +144,36 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 					),
 				)
 		: [];
+	const told = await db
+		.select({
+			topic: notifications.topic,
+			kind: notifications.kind,
+			params: notifications.params,
+			path: notifications.path,
+			createdAt: notifications.createdAt,
+			readAt: notifications.readAt,
+		})
+		.from(notifications)
+		.where(eq(notifications.userId, userId))
+		.orderBy(notifications.createdAt);
+	const channels = await db
+		.select({
+			topic: notificationPreferences.topic,
+			email: notificationPreferences.email,
+			push: notificationPreferences.push,
+			updatedAt: notificationPreferences.updatedAt,
+		})
+		.from(notificationPreferences)
+		.where(eq(notificationPreferences.userId, userId));
+	// Never the endpoint nor the keys: they let anyone write to the device.
+	const devices = await db
+		.select({
+			label: pushSubscriptions.label,
+			createdAt: pushSubscriptions.createdAt,
+			lastUsedAt: pushSubscriptions.lastUsedAt,
+		})
+		.from(pushSubscriptions)
+		.where(eq(pushSubscriptions.userId, userId));
 	await recordAudit(db, {
 		actor: userId,
 		action: "account.export",
@@ -160,6 +194,9 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 			documents: documents.filter((document) => document.claimId === claim.id),
 		})),
 		pages,
+		notifications: told,
+		notificationPreferences: channels,
+		notificationDevices: devices,
 	};
 }
 
