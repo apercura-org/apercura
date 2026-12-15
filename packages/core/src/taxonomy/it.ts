@@ -167,6 +167,7 @@ export const IT_RESERVED_SEGMENTS = [
 	"sitemaps",
 	"_ui",
 	"farmacie-di-turno",
+	"sostituzione",
 ] as const;
 
 /** True when `slug` can be served as an Italian listing page. */

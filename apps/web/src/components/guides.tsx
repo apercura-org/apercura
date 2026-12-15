@@ -83,9 +83,12 @@ export async function GuideToc({
 export async function GuideSources({
 	locale,
 	sources,
+	intro,
 }: {
 	locale: Locale;
 	sources: readonly GuideSource[];
+	/** The line under the heading, on a page that is no guide. */
+	intro?: string;
 }) {
 	const t = await getTranslations({ locale, namespace: "Guides" });
 	const tSite = await getTranslations({ locale, namespace: "Site" });
@@ -98,7 +101,7 @@ export async function GuideSources({
 			<h2 id="sources-heading" className="type-title text-ink">
 				{t("sourcesHeading")}
 			</h2>
-			<p className="max-w-[65ch] text-body text-ink">{t("sourcesIntro")}</p>
+			<p className="max-w-[65ch] text-body text-ink">{intro ?? t("sourcesIntro")}</p>
 			<ol className="flex max-w-[65ch] list-decimal flex-col gap-4 ps-7 marker:text-ink-muted">
 				{sources.map((source) => (
 					<li key={source.url} className="ps-1 text-body text-ink">

@@ -186,7 +186,8 @@ export const STATIC_PATHS = [
  * Iceland (`/is/adgengi`), voluntary statements.
  */
 export const MARKET_STATIC_PATHS: Record<SitemapMarket, readonly string[]> = {
-	fr: STATIC_PATHS,
+	// The locum fee split calculator: France's rules, France's page only.
+	fr: [...STATIC_PATHS, "/remplacement/calcul-retrocession"],
 	at: STATIC_PATHS.filter((path) => path !== "/pro" && path !== "/accessibilite"),
 	gb: STATIC_PATHS.filter((path) => path !== "/pro"),
 	cz: STATIC_PATHS.filter((path) => path !== "/pro"),

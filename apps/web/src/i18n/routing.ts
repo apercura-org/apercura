@@ -779,6 +779,14 @@ export const routing = defineRouting({
 			es: "/farmacias-de-guardia/[dept]/[commune]",
 			it: "/farmacie-di-turno/[dept]/[commune]",
 		},
+		// France's rules and vocabulary: other markets' forms answer 404.
+		"/remplacement/calcul-retrocession": {
+			fr: "/remplacement/calcul-retrocession",
+			en: "/locum/fee-split-calculator",
+			de: "/praxisvertretung/honoraraufteilung",
+			es: "/sustitucion/reparto-honorarios",
+			it: "/sostituzione/ripartizione-onorari",
+		},
 		"/[specialite]": "/[specialite]",
 		"/[specialite]/[dept]/[[...rest]]": "/[specialite]/[dept]/[[...rest]]",
 		"/a-propos": {

@@ -51,6 +51,12 @@ describe("market page paths of the sitemaps", () => {
 		expect(MARKET_STATIC_PATHS.at).not.toContain("/pro");
 		expect(MARKET_STATIC_PATHS.at).toContain("/donnees");
 		expect(MARKET_STATIC_PATHS.fr).toContain("/pro");
+		const calculator = "/remplacement/calcul-retrocession";
+		expect(
+			Object.entries(MARKET_STATIC_PATHS).flatMap(([market, paths]) =>
+				paths.includes(calculator) ? [market] : [],
+			),
+		).toEqual(["fr"]);
 	});
 
 	it("gives the UK its English route segments under /gb", () => {

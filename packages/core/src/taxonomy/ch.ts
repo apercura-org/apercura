@@ -261,6 +261,9 @@ export const CH_RESERVED_SEGMENTS = [
 	"apotheken-notdienst",
 	"pharmacie-de-garde",
 	"farmacie-di-turno",
+	"praxisvertretung",
+	"remplacement",
+	"sostituzione",
 ] as const;
 
 /** True when `slug` can be served as a Swiss listing page. */

@@ -261,6 +261,107 @@
 			"a share kit: link, QR code and poster."
 		]
 	},
+	"Retrocession": {
+		"promo": {
+			"heading": "End of a locum period",
+			"body": "The calculator splits the fees between the locum and the practice owner, with the formula printed. No account, and your amounts are neither sent nor stored.",
+			"link": "Work out the fee split"
+		},
+		"page": {
+			"metaTitle": "Locum fee split calculator (France) · Apercura",
+			"metaDescription": "Work out what the locum and the practice owner each keep at the end of a locum period in France. Free, no account: amounts are neither sent nor stored.",
+			"title": "Locum fee split calculator",
+			"lead": "What the locum and the practice owner each keep of the fees at the end of a locum period in France. The calculation runs in your browser: your amounts are neither sent nor stored.",
+			"calculatorHeading": "Your calculation",
+			"noScript": "The calculator needs JavaScript, which is off here. The formula and the worked example below give the method.",
+			"whatHeading": "What is the fee split?",
+			"what": [
+				"In French, “rétrocession d’honoraires”: one self-employed professional passes part of the fees on to another. After a locum period, part of the fees goes to the locum and the rest stays with the practice owner.",
+				"The French tax authority describes the case of a doctor: patients pay the practice owner, who then passes a percentage on to the locum. The part the owner keeps covers the running costs (premises, equipment).",
+				"The percentage is the one the two parties write in their contract. The French Medical Council’s model contract leaves it blank and says it must be in proportion to the practice’s costs. This page suggests no rate.",
+				"Travel allowances are counted apart, because a contract may treat them differently: a model contract of the French physiotherapists’ council leaves them to the locum in full."
+			],
+			"formulaHeading": "The formula",
+			"formula": [
+				"Locum’s share = total fees × locum’s percentage, rounded to the cent.",
+				"Owner’s share = total fees − locum’s share.",
+				"Travel allowances follow the same formula, with their own percentage.",
+				"A fixed amount per day is multiplied by the number of days, then moves from the party who pays it to the one who receives it."
+			],
+			"rounding": "Rounding happens once, on the total of the period and not day by day; half a cent goes up. The two shares therefore always add up to the total, to the cent.",
+			"exampleHeading": "A worked example",
+			"example": "Three days with {days} in fees, a locum’s share of {share}, and {travel} in travel allowances, of which {travelShare} go to the locum. These figures only illustrate the calculation: they are not customary rates.",
+			"booksHeading": "What to keep for your accounts",
+			"books": [
+				"Fees passed on to a colleague are deducted from the receipts of the person who pays them, provided they are declared.",
+				"That person declares them to the tax authority when they exceed €2,400 a year for one beneficiary (DSN or DAS2 return), and keeps the accounting documents that justify the annual amount.",
+				"For professionals under the “déclaration contrôlée” scheme, the daily ledger and the supporting documents are kept for six years."
+			],
+			"disclaimer": "This page explains a calculation. It is neither legal nor tax advice: for your own situation, ask your professional council or an accountant.",
+			"sourcesIntro": "The facts on this page come from these official pages, in French. The date is the day we read each of them."
+		},
+		"form": {
+			"feesLegend": "Fees for the locum’s care",
+			"feesHint": "All the fees of the period, whoever received the payment, without the travel allowances.",
+			"modeLabel": "Enter",
+			"modeTotal": "One total",
+			"modeDaily": "One amount per day",
+			"total": "Total fees (€)",
+			"day": "Day {number} (€)",
+			"addDay": "Add a day",
+			"removeDay": "Remove day {number}",
+			"dayHint": "A day left empty is not counted.",
+			"share": "Locum’s share of the fees (%)",
+			"shareHint": "The percentage written in your contract.",
+			"travelLegend": "Travel allowances (optional)",
+			"travelTotal": "Total allowances (€)",
+			"travelShare": "Locum’s share of the allowances (%)",
+			"travelShareHint": "100 if they go to the locum in full.",
+			"dailyLegend": "Fixed amount per day (optional)",
+			"dailyHint": "If your contract provides for one, in addition to the percentage.",
+			"dailyAmount": "Amount per day (€)",
+			"dailyDays": "Number of days",
+			"dailyDaysCounted": "Multiplied by the number of days entered above.",
+			"paidTo": "Paid to",
+			"paidToOwner": "The practice owner",
+			"paidToLocum": "The locum",
+			"submit": "Calculate",
+			"resultHeading": "Result",
+			"errors": {
+				"amount": {
+					"empty": "Enter an amount.",
+					"invalid": "Enter the amount in figures, for example 1234.56.",
+					"too_large": "The amount is over €10,000,000."
+				},
+				"share": {
+					"empty": "Enter the percentage in your contract.",
+					"invalid": "Enter a percentage, for example 62.5.",
+					"too_large": "The percentage cannot be over 100."
+				},
+				"days": {
+					"empty": "Enter the number of days.",
+					"invalid": "Enter a whole number of days, for example 5.",
+					"too_large": "At most 366 days."
+				}
+			}
+		},
+		"breakdown": {
+			"locumKeeps": "The locum keeps",
+			"ownerKeeps": "The practice owner keeps",
+			"owes": "A negative amount means that the fixed amount is larger than this party’s shares: the difference is owed to the other party.",
+			"detail": "How it is calculated",
+			"fees": "Fees",
+			"travel": "Travel allowances",
+			"daily": "Fixed amount per day",
+			"result": "Total for each party",
+			"sum": "Total: {sum} = {total}",
+			"locum": "Locum: {sum} = {amount}",
+			"owner": "Practice owner: {sum} = {amount}",
+			"dailyToOwner": "{sum} = {total}, from the locum to the practice owner",
+			"dailyToLocum": "{sum} = {total}, from the practice owner to the locum",
+			"check": "Check: {sum} = {total}"
+		}
+	},
 	"SearchPage": {
 		"title": "Search",
 		"query": "You searched for “{who}”",

@@ -373,6 +373,7 @@ export const SK_RESERVED_SEGMENTS = [
 	"sitemaps",
 	"_ui",
 	"on-duty-pharmacies",
+	"locum",
 ] as const;
 
 /** True when `slug` can be served as a Slovak listing page. */

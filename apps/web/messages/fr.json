@@ -261,6 +261,107 @@
 			"un kit de partage : lien, QR code et affiche."
 		]
 	},
+	"Retrocession": {
+		"promo": {
+			"heading": "À la fin d’un remplacement",
+			"body": "Le calculateur répartit les honoraires entre le remplaçant et le titulaire du cabinet, formule à l’appui. Sans compte, et vos montants ne sont ni envoyés ni enregistrés.",
+			"link": "Calculer la rétrocession d’honoraires"
+		},
+		"page": {
+			"metaTitle": "Calcul de rétrocession d’honoraires · Apercura",
+			"metaDescription": "Calculez la part du remplaçant et celle du titulaire à la fin d’un remplacement libéral. Gratuit, sans compte : vos montants ne sont ni envoyés ni gardés.",
+			"title": "Calcul de la rétrocession d’honoraires",
+			"lead": "Ce que le remplaçant et le titulaire du cabinet gardent chacun des honoraires à la fin d’un remplacement. Le calcul se fait dans votre navigateur : vos montants ne sont ni envoyés ni enregistrés.",
+			"calculatorHeading": "Votre calcul",
+			"noScript": "Le calculateur a besoin de JavaScript, désactivé ici. La formule et l’exemple chiffré ci-dessous donnent la méthode.",
+			"whatHeading": "Qu’est-ce que la rétrocession d’honoraires ?",
+			"what": [
+				"Un professionnel libéral reverse à un confrère une partie des honoraires. À la fin d’un remplacement, une part revient au remplaçant et le reste au titulaire du cabinet.",
+				"L’administration fiscale décrit le cas d’un médecin : les patients règlent le titulaire, qui reverse ensuite un pourcentage au remplaçant. La part que le titulaire conserve couvre les frais de fonctionnement (locaux, installations).",
+				"Le pourcentage est celui que les deux parties inscrivent dans leur contrat. Le modèle de l’Ordre des médecins le laisse en blanc et précise qu’il doit être en rapport avec les charges du cabinet. Cette page ne propose aucun taux.",
+				"Les indemnités de déplacement se calculent à part, car un contrat peut les traiter autrement : un contrat type de l’Ordre des masseurs-kinésithérapeutes les laisse entièrement au remplaçant."
+			],
+			"formulaHeading": "La formule",
+			"formula": [
+				"Part du remplaçant = total des honoraires × pourcentage du remplaçant, arrondi au centime.",
+				"Part du titulaire = total des honoraires − part du remplaçant.",
+				"Les indemnités de déplacement suivent la même formule, avec leur propre pourcentage.",
+				"Un montant fixe par jour est multiplié par le nombre de jours, puis passe de la partie qui le verse à celle qui le reçoit."
+			],
+			"rounding": "L’arrondi se fait une seule fois, sur le total de la période et non jour par jour ; le demi-centime est arrondi au centime supérieur. Les deux parts redonnent donc toujours le total, au centime près.",
+			"exampleHeading": "Un exemple chiffré",
+			"example": "Trois jours à {days} d’honoraires, une part du remplaçant de {share}, et {travel} d’indemnités de déplacement, dont {travelShare} pour le remplaçant. Ces chiffres illustrent seulement le calcul : ce ne sont pas des taux d’usage.",
+			"booksHeading": "Ce qu’il faut garder pour la comptabilité",
+			"books": [
+				"Les honoraires rétrocédés à un confrère se déduisent des recettes de celui qui les verse, à condition d’être déclarés.",
+				"Celui qui les verse les déclare à l’administration fiscale lorsqu’ils dépassent 2 400 € par an pour un même bénéficiaire (DSN ou déclaration DAS2), et conserve les documents comptables qui justifient le montant annuel.",
+				"En déclaration contrôlée, le livre-journal et les pièces justificatives se conservent six ans."
+			],
+			"disclaimer": "Cette page explique un calcul. Elle ne constitue pas un conseil juridique ou fiscal : pour votre situation, adressez-vous à votre Ordre ou à un expert-comptable.",
+			"sourcesIntro": "Les informations de cette page viennent de ces pages officielles. La date indique le jour où nous avons lu chacune d’elles."
+		},
+		"form": {
+			"feesLegend": "Honoraires du remplacement",
+			"feesHint": "Tous les honoraires de la période, quelle que soit la personne qui les a encaissés, sans les indemnités de déplacement.",
+			"modeLabel": "Saisir",
+			"modeTotal": "Un total",
+			"modeDaily": "Un montant par jour",
+			"total": "Total des honoraires (€)",
+			"day": "Jour {number} (€)",
+			"addDay": "Ajouter un jour",
+			"removeDay": "Retirer le jour {number}",
+			"dayHint": "Un jour laissé vide n’est pas compté.",
+			"share": "Part du remplaçant sur les honoraires (%)",
+			"shareHint": "Le pourcentage inscrit dans votre contrat.",
+			"travelLegend": "Indemnités de déplacement (facultatif)",
+			"travelTotal": "Total des indemnités (€)",
+			"travelShare": "Part du remplaçant sur les indemnités (%)",
+			"travelShareHint": "100 si elles reviennent entièrement au remplaçant.",
+			"dailyLegend": "Montant fixe par jour (facultatif)",
+			"dailyHint": "Si votre contrat en prévoit un, en plus du pourcentage.",
+			"dailyAmount": "Montant par jour (€)",
+			"dailyDays": "Nombre de jours",
+			"dailyDaysCounted": "Multiplié par le nombre de jours saisis plus haut.",
+			"paidTo": "Versé",
+			"paidToOwner": "Au titulaire",
+			"paidToLocum": "Au remplaçant",
+			"submit": "Calculer",
+			"resultHeading": "Résultat",
+			"errors": {
+				"amount": {
+					"empty": "Indiquez un montant.",
+					"invalid": "Écrivez le montant en chiffres, par exemple 1234,56.",
+					"too_large": "Le montant dépasse 10 000 000 €."
+				},
+				"share": {
+					"empty": "Indiquez le pourcentage prévu au contrat.",
+					"invalid": "Écrivez un pourcentage, par exemple 62,5.",
+					"too_large": "Le pourcentage ne peut pas dépasser 100."
+				},
+				"days": {
+					"empty": "Indiquez le nombre de jours.",
+					"invalid": "Écrivez un nombre de jours entier, par exemple 5.",
+					"too_large": "Au plus 366 jours."
+				}
+			}
+		},
+		"breakdown": {
+			"locumKeeps": "Le remplaçant garde",
+			"ownerKeeps": "Le titulaire garde",
+			"owes": "Un montant négatif signifie que le montant fixe dépasse les parts de cette personne : elle doit la différence à l’autre.",
+			"detail": "Le détail du calcul",
+			"fees": "Honoraires",
+			"travel": "Indemnités de déplacement",
+			"daily": "Montant fixe par jour",
+			"result": "Total de chacun",
+			"sum": "Total : {sum} = {total}",
+			"locum": "Remplaçant : {sum} = {amount}",
+			"owner": "Titulaire : {sum} = {amount}",
+			"dailyToOwner": "{sum} = {total}, du remplaçant au titulaire",
+			"dailyToLocum": "{sum} = {total}, du titulaire au remplaçant",
+			"check": "Vérification : {sum} = {total}"
+		}
+	},
 	"SearchPage": {
 		"title": "Recherche",
 		"query": "Vous avez cherché « {who} »",

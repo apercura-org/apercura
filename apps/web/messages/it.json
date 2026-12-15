@@ -261,6 +261,107 @@
 			"un kit di condivisione: link, codice QR e locandina."
 		]
 	},
+	"Retrocession": {
+		"promo": {
+			"heading": "Alla fine di una sostituzione",
+			"body": "Il calcolatore ripartisce gli onorari tra il sostituto e il titolare dello studio, con la formula in chiaro. Senza account, e i suoi importi non vengono né inviati né salvati.",
+			"link": "Calcolare la ripartizione degli onorari"
+		},
+		"page": {
+			"metaTitle": "Ripartizione degli onorari in sostituzione · Apercura",
+			"metaDescription": "Calcoli quanto spetta al sostituto e al titolare alla fine di una sostituzione in Francia. Gratis, senza account: gli importi non sono inviati né salvati.",
+			"title": "Ripartizione degli onorari di una sostituzione",
+			"lead": "Quanto il sostituto e il titolare dello studio trattengono degli onorari alla fine di una sostituzione in Francia. Il calcolo avviene nel suo browser: i suoi importi non vengono né inviati né salvati.",
+			"calculatorHeading": "Il suo calcolo",
+			"noScript": "Il calcolatore richiede JavaScript, qui disattivato. La formula e l’esempio qui sotto spiegano il metodo.",
+			"whatHeading": "Che cos’è la ripartizione degli onorari?",
+			"what": [
+				"In francese, «rétrocession d’honoraires»: un libero professionista versa a un collega una parte degli onorari. Alla fine di una sostituzione, una parte spetta al sostituto e il resto al titolare dello studio.",
+				"L’amministrazione fiscale francese descrive il caso di un medico: i pazienti pagano il titolare, che poi versa una percentuale al sostituto. La parte che il titolare trattiene copre le spese di funzionamento (locali, attrezzature).",
+				"La percentuale è quella che le due parti scrivono nel contratto. Il modello dell’Ordine dei medici francese la lascia in bianco e precisa che deve essere in rapporto con le spese dello studio. Questa pagina non propone alcuna percentuale.",
+				"Le indennità di trasferta si calcolano a parte, perché un contratto può trattarle in modo diverso: un contratto tipo dell’Ordine dei fisioterapisti francese le lascia interamente al sostituto."
+			],
+			"formulaHeading": "La formula",
+			"formula": [
+				"Quota del sostituto = totale degli onorari × percentuale del sostituto, arrotondata al centesimo.",
+				"Quota del titolare = totale degli onorari − quota del sostituto.",
+				"Le indennità di trasferta seguono la stessa formula, con la loro percentuale.",
+				"Un importo fisso al giorno è moltiplicato per il numero di giorni, poi passa dalla parte che lo versa a quella che lo riceve."
+			],
+			"rounding": "L’arrotondamento avviene una sola volta, sul totale del periodo e non giorno per giorno; il mezzo centesimo è arrotondato per eccesso. Le due quote danno quindi sempre il totale, al centesimo.",
+			"exampleHeading": "Un esempio con cifre",
+			"example": "Tre giorni con {days} di onorari, una quota del sostituto del {share} e {travel} di indennità di trasferta, di cui il {travelShare} al sostituto. Queste cifre illustrano solo il calcolo: non sono percentuali d’uso.",
+			"booksHeading": "Che cosa conservare per la contabilità",
+			"books": [
+				"Gli onorari versati a un collega si deducono dai ricavi di chi li versa, a condizione che siano dichiarati.",
+				"Chi li versa li dichiara all’amministrazione fiscale quando superano 2.400 € all’anno per uno stesso beneficiario (DSN o dichiarazione DAS2) e conserva i documenti contabili che giustificano l’importo annuo.",
+				"Nel regime di «déclaration contrôlée», il libro giornale e i documenti giustificativi si conservano per sei anni."
+			],
+			"disclaimer": "Questa pagina spiega un calcolo. Non è una consulenza legale o fiscale: per la sua situazione si rivolga al suo Ordine o a un commercialista.",
+			"sourcesIntro": "Le informazioni di questa pagina vengono da queste pagine ufficiali, in francese. La data indica il giorno in cui abbiamo letto ciascuna di esse."
+		},
+		"form": {
+			"feesLegend": "Onorari della sostituzione",
+			"feesHint": "Tutti gli onorari del periodo, chiunque li abbia incassati, senza le indennità di trasferta.",
+			"modeLabel": "Inserire",
+			"modeTotal": "Un totale",
+			"modeDaily": "Un importo al giorno",
+			"total": "Totale degli onorari (€)",
+			"day": "Giorno {number} (€)",
+			"addDay": "Aggiungere un giorno",
+			"removeDay": "Togliere il giorno {number}",
+			"dayHint": "Un giorno lasciato vuoto non viene contato.",
+			"share": "Quota del sostituto sugli onorari (%)",
+			"shareHint": "La percentuale scritta nel suo contratto.",
+			"travelLegend": "Indennità di trasferta (facoltativo)",
+			"travelTotal": "Totale delle indennità (€)",
+			"travelShare": "Quota del sostituto sulle indennità (%)",
+			"travelShareHint": "100 se spettano interamente al sostituto.",
+			"dailyLegend": "Importo fisso al giorno (facoltativo)",
+			"dailyHint": "Se il suo contratto ne prevede uno, oltre alla percentuale.",
+			"dailyAmount": "Importo al giorno (€)",
+			"dailyDays": "Numero di giorni",
+			"dailyDaysCounted": "Moltiplicato per il numero di giorni inseriti sopra.",
+			"paidTo": "Versato",
+			"paidToOwner": "Al titolare",
+			"paidToLocum": "Al sostituto",
+			"submit": "Calcolare",
+			"resultHeading": "Risultato",
+			"errors": {
+				"amount": {
+					"empty": "Indichi un importo.",
+					"invalid": "Scriva l’importo in cifre, per esempio 1234,56.",
+					"too_large": "L’importo supera 10.000.000 €."
+				},
+				"share": {
+					"empty": "Indichi la percentuale prevista dal contratto.",
+					"invalid": "Scriva una percentuale, per esempio 62,5.",
+					"too_large": "La percentuale non può superare 100."
+				},
+				"days": {
+					"empty": "Indichi il numero di giorni.",
+					"invalid": "Scriva un numero intero di giorni, per esempio 5.",
+					"too_large": "Al massimo 366 giorni."
+				}
+			}
+		},
+		"breakdown": {
+			"locumKeeps": "Il sostituto trattiene",
+			"ownerKeeps": "Il titolare trattiene",
+			"owes": "Un importo negativo significa che l’importo fisso supera le quote di questa persona: deve la differenza all’altra.",
+			"detail": "Il dettaglio del calcolo",
+			"fees": "Onorari",
+			"travel": "Indennità di trasferta",
+			"daily": "Importo fisso al giorno",
+			"result": "Totale di ciascuno",
+			"sum": "Totale: {sum} = {total}",
+			"locum": "Sostituto: {sum} = {amount}",
+			"owner": "Titolare: {sum} = {amount}",
+			"dailyToOwner": "{sum} = {total}, dal sostituto al titolare",
+			"dailyToLocum": "{sum} = {total}, dal titolare al sostituto",
+			"check": "Verifica: {sum} = {total}"
+		}
+	},
 	"SearchPage": {
 		"title": "Ricerca",
 		"query": "Ha cercato «{who}»",

@@ -318,6 +318,7 @@ export const ES_RESERVED_SEGMENTS = [
 	"sitemaps",
 	"_ui",
 	"farmacias-de-guardia",
+	"sustitucion",
 ] as const;
 
 /** True when `slug` can be served as a Spanish listing page. */

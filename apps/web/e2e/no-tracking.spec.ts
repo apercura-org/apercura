@@ -41,6 +41,7 @@ const PAGES = [
 	},
 	{ name: "France's about page", path: "/fr/a-propos" },
 	{ name: "France's privacy policy", path: "/fr/confidentialite" },
+	{ name: "the locum fee split calculator", path: "/fr/remplacement/calcul-retrocession" },
 	{ name: "Austria's home", path: "/at" },
 	{ name: "an Austrian listing", path: "/at/allgemeinmedizin/wien" },
 	{ name: "an Austrian doctor", path: "/at/arzt/anna-beispiel-w900001" },

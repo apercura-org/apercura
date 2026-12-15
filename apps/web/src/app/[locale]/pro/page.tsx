@@ -7,9 +7,10 @@ import { PageGraph } from "~/components/page-graph";
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
 import { SpecimenPage } from "~/components/specimen-page";
-import { getPathname } from "~/i18n/navigation";
+import { marketOf } from "~/i18n/locales";
+import { getPathname, Link } from "~/i18n/navigation";
 import { routing } from "~/i18n/routing";
-import { rhythm, sectionTitle } from "~/lib/rhythm";
+import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import { pageMetadata } from "~/lib/seo";
 
 const STEPS = ["find", "verify", "complete"] as const;
@@ -33,6 +34,8 @@ export default async function ProPage({ params }: PageProps<"/[locale]/pro">) {
 	setRequestLocale(locale);
 
 	const t = await getTranslations({ locale, namespace: "ProPage" });
+
+	const tLocum = await getTranslations({ locale, namespace: "Retrocession.promo" });
 
 	const tMeta = await getTranslations({ locale, namespace: "Metadata" });
 
@@ -106,6 +109,24 @@ export default async function ProPage({ params }: PageProps<"/[locale]/pro">) {
 						</h2>
 						<p className="text-body text-ink">{t("facts")}</p>
 					</section>
+
+					{/* The calculator follows French contracts: France's page only. */}
+					{marketOf(locale) === "FR" ? (
+						<section aria-labelledby="locum-heading" className={`${rhythm.group} max-w-[65ch]`}>
+							<h2 id="locum-heading" className={sectionTitle}>
+								{tLocum("heading")}
+							</h2>
+							<p className="text-body text-ink">{tLocum("body")}</p>
+							<p>
+								<Link
+									href="/remplacement/calcul-retrocession"
+									className={`link ${standaloneLink} text-body`}
+								>
+									{tLocum("link")}
+								</Link>
+							</p>
+						</section>
+					) : null}
 				</PageFrame>
 			</main>
 			<SiteFooter locale={locale} />
