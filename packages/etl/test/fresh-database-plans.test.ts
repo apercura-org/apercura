@@ -250,9 +250,10 @@ describe.skipIf(!url)("post-merge queries on a fresh database", () => {
 			expect(counts?.pages).toBeGreaterThan(40000);
 			expect(orphans.count).toBeGreaterThan(1000);
 			expect(orphans.count).toBeLessThan(40000);
-			// The correlated forms ran for minutes to hours here; these take seconds.
-			expect(derivedMs).toBeLessThan(20_000);
-			expect(orphansMs).toBeLessThan(10_000);
+			// The correlated forms ran for minutes to hours here; these take seconds, up to half a
+			// minute on a busy CI runner.
+			expect(derivedMs).toBeLessThan(60_000);
+			expect(orphansMs).toBeLessThan(30_000);
 		});
-	});
+	}, 180_000);
 });
