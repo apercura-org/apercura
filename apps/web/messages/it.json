@@ -15753,9 +15753,6 @@
 			"notes": {
 				"dutyHours": "Per legge, un turno notturno dura solo 2 ore consecutive tra le 19:00 e le 23:00, e un turno in un giorno non lavorativo 4 ore consecutive tra le 10:00 e le 18:00; la giunta distrettuale può stabilire orari più lunghi.",
 				"nightCare": "L’assistenza notturna e festiva (nocna i świąteczna opieka zdrowotna) è attiva dalle 18:00 alle 8:00 nei giorni feriali e 24 ore su 24 nei giorni festivi, senza vincoli territoriali."
-			},
-			"emergency": {
-				"tpk": "Piattaforma di teleconsulto di primo contatto: dal lunedì al venerdì 18:00–8:00, fine settimana e giorni festivi 8:00–8:00"
 			}
 		},
 		"NO": {

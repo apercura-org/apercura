@@ -15751,9 +15751,6 @@
 			"notes": {
 				"dutyHours": "By law, a night duty is only 2 consecutive hours between 19:00 and 23:00, and a duty on a day off 4 consecutive hours between 10:00 and 18:00; the county board may set longer hours.",
 				"nightCare": "Night and holiday care (nocna i świąteczna opieka zdrowotna) runs from 18:00 to 8:00 on weekdays and around the clock on public holidays, with no catchment restriction."
-			},
-			"emergency": {
-				"tpk": "First-contact teleconsultation platform: Monday to Friday 18:00–8:00, weekends and public holidays 8:00–8:00"
 			}
 		},
 		"NO": {

@@ -15751,9 +15751,6 @@
 			"notes": {
 				"dutyHours": "Por ley, una guardia nocturna es de solo 2 horas seguidas entre las 19:00 y las 23:00, y una guardia en día no laborable, de 4 horas seguidas entre las 10:00 y las 18:00; la junta de distrito puede fijar un horario más amplio.",
 				"nightCare": "La atención nocturna y en días festivos (nocna i świąteczna opieka zdrowotna) funciona de 18:00 a 8:00 los días laborables y las 24 horas los festivos, sin restricción por zona de residencia."
-			},
-			"emergency": {
-				"tpk": "Plataforma de teleconsulta de primer contacto: de lunes a viernes de 18:00 a 8:00, fines de semana y festivos de 8:00 a 8:00"
 			}
 		},
 		"NO": {

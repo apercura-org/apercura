@@ -28,10 +28,6 @@ const PACJENT_NISOZ = source(
 	"https://pacjent.gov.pl/nocna-i-swiateczna-opieka-zdrowotna",
 	"pacjent.gov.pl",
 );
-const RPP_TPK = source(
-	"https://www.gov.pl/web/rpp/teleplatforma-pierwszego-kontaktu-czyli-pomoc-poza-godzinami-pracy-przychodni",
-	"Rzecznik Praw Pacjenta",
-);
 const KRAKOW_BIP = source(
 	"https://www.bip.krakow.pl/?sub_dok_id=22652",
 	"Biuletyn Informacji Publicznej Miasta Krakowa",
@@ -102,12 +98,5 @@ export const PL_DUTY_INFO: DutyMarketInfo = {
 	emergency: [
 		{ number: "112", dial: "112", label: "emergency", sources: [PACJENT_112] },
 		{ number: "999", dial: "999", label: "medical", sources: [PACJENT_112] },
-		{
-			number: "800 137 200",
-			dial: "+48800137200",
-			label: "outOfHours",
-			detail: "tpk",
-			sources: [RPP_TPK],
-		},
 	],
 };

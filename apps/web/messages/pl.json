@@ -2505,9 +2505,6 @@
 			"notes": {
 				"dutyHours": "Zgodnie z ustawą dyżur nocny to tylko 2 kolejne godziny między 19:00 a 23:00, a dyżur w dzień wolny od pracy – 4 kolejne godziny między 10:00 a 18:00; zarząd powiatu może ustalić dłuższe godziny.",
 				"nightCare": "Nocna i świąteczna opieka zdrowotna działa w dni powszednie od 18:00 do 8:00, a w święta całą dobę, bez rejonizacji."
-			},
-			"emergency": {
-				"tpk": "Teleplatforma Pierwszego Kontaktu: od poniedziałku do piątku 18:00–8:00, w weekendy i święta 8:00–8:00"
 			}
 		}
 	}
