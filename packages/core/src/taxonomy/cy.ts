@@ -69,6 +69,7 @@ export const CY_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"schetika",
 	"open-source",
 	"dedomena",

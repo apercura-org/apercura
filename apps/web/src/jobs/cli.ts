@@ -10,7 +10,8 @@
  *                                notifications | closures | absences | new-patients |
  *                                calendar-sync | next-free | purge | claim-documents |
  *                                landing-counts | requests | page-views | locum |
- *                                openings | messaging | admin-alerts | rate-limits | audit-log)
+ *                                openings | messaging | pro-api | admin-alerts | rate-limits |
+ *                                audit-log)
  *   bun run jobs:tick sms        reminders by text message (FEATURE_SMS), part of every tick
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
@@ -45,6 +46,7 @@ const SUB_JOBS = [
 	"locum",
 	"openings",
 	"messaging",
+	"pro-api",
 	"admin-alerts",
 	"rate-limits",
 	"audit-log",
@@ -101,6 +103,7 @@ async function main() {
 			locum: () => jobs.locumJob(db, now()),
 			openings: () => jobs.openingsJob(db, now()),
 			messaging: () => jobs.messagingJob(db, now()),
+			"pro-api": () => jobs.proApiJob(db, now()),
 			"admin-alerts": () => jobs.adminAlertsJob(db, now()),
 			"rate-limits": () => jobs.rateLimitsJob(db, now()),
 			"audit-log": () => jobs.auditLogJob(auditDb),

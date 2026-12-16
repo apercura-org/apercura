@@ -168,6 +168,14 @@ and the sitemap leaves it out). Rendered on the server for each request, with no
 a minute by a shared cache, as the pages of on-duty pharmacies. What it prints, and whom it never
 names: [openings.md](openings.md#the-public-page).
 
+### The API's page and the objection to commercial contact
+
+`/fr/api` says what the API for professionals' software holds and takes requests for it;
+`/fr/opposition-demarchage` records who does not want to be approached by a sales person. France's market
+only, at the same paths in every language, and while `FEATURE_PRO_API_PAGE` is on (the proxy answers 404
+otherwise, and the sitemap leaves them out). Both are static; their forms need a script, for the proof of
+work, and say so without one: [pro-api.md](pro-api.md).
+
 ### Links between these tools
 
 France's practitioners' page (`/fr/pro`) and these three pages end with the same list (`PublicTools`):

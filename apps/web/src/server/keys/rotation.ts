@@ -1,6 +1,7 @@
 import "server-only";
 import type { Database } from "@apercura/db";
 import {
+	apiRequests,
 	calendarRevocations,
 	claimDocuments,
 	locumContracts,
@@ -25,7 +26,7 @@ export interface RotationResult {
 	/** Organization data keys re-wrapped by the active master key, and those left. */
 	dataKeys: { rewrapped: number; remaining: number };
 	/**
-	 * Platform-key texts (reports, removal and contact requests, messages of practitioners)
+	 * Platform-key texts (reports, removal, contact and API requests, messages of practitioners)
 	 * re-encrypted with the active key.
 	 */
 	texts: number;
@@ -39,8 +40,9 @@ export interface RotationResult {
  *
  * 1. organization data keys are re-wrapped (patient data itself is encrypted
  *    with them and does not change);
- * 2. the platform-key texts of reports, removal requests, contact requests and messages of
- *    practitioners, and the calendar accesses waiting to be given back, are re-encrypted;
+ * 2. the platform-key texts of reports, removal requests, contact requests, requests for the API
+ *    and messages of practitioners, and the calendar accesses waiting to be given back, are
+ *    re-encrypted;
  * 3. claim documents, student licences and replacement contracts held in object storage are
  *    re-encrypted.
  *
@@ -101,6 +103,14 @@ export async function rotateKeys(
 			.update(practitionerContactRequests)
 			.set({ contentEnc: content })
 			.where(eq(practitionerContactRequests.id, row.id));
+		texts += 1;
+	}
+	for (const row of await db
+		.select({ id: apiRequests.id, contentEnc: apiRequests.contentEnc })
+		.from(apiRequests)) {
+		const content = resealText(row.contentEnc, "api_requests", "content_enc", row.id);
+		if (!content) continue;
+		await db.update(apiRequests).set({ contentEnc: content }).where(eq(apiRequests.id, row.id));
 		texts += 1;
 	}
 	texts += await rotateMessages(db, locumMessages, resealLocumMessage);

@@ -155,6 +155,7 @@ export const IT_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"chi-siamo",
 	"open-source",
 	"dati",

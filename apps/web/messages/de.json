@@ -3724,6 +3724,8 @@
 				"structures": "Einrichtungen",
 				"adminLicences": "Vertretungslizenzen",
 				"adminFigures": "Zahlen",
+				"adminApi": "API-Zugang",
+				"adminOptouts": "Widersprüche gegen Werbung",
 				"messages": "Nachrichten"
 			},
 			"practicesHeading": "Ihre Praxen",
@@ -19408,6 +19410,225 @@
 			"body": "Geantwortet und veröffentlicht wird von einer geprüften Seite eines dieser fünf Berufe aus. Das ist kostenlos, und die E-Mail-Adresse der Praxis wird erst mitgeteilt, wenn sie den Kontakt annimmt.",
 			"claim": "Ihre Seite finden und übernehmen",
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
+		}
+	},
+	"ProApi": {
+		"noScript": "Dieses Formular braucht JavaScript: Es prüft in Ihrem Browser, dass Sie kein Roboter sind, ohne Dritte. Schalten Sie es ein oder schreiben Sie uns an die Adresse im Impressum.",
+		"errors": {
+			"tooMany": "Zu viele Anfragen von dieser Verbindung. Versuchen Sie es in einer Stunde erneut.",
+			"proof": "Die automatische Prüfung wurde nicht abgeschlossen. Senden Sie das Formular noch einmal.",
+			"invalid": "Prüfen Sie das Formular: Ein Feld fehlt oder ist zu lang.",
+			"generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es gleich noch einmal.",
+			"INVALID_EMAIL": "Diese E-Mail-Adresse ist nicht lesbar. Prüfen Sie sie.",
+			"INVALID_PHONE": "Diese Telefonnummer ist nicht lesbar. Schreiben Sie sie, wie Sie sie wählen, oder mit Landesvorwahl.",
+			"INVALID_PAGE": "Das ist weder die Adresse einer Seite von Apercura noch eine RPPS- oder FINESS-Nummer.",
+			"EMPTY": "Füllen Sie mindestens ein Feld aus: eine E-Mail-Adresse, eine Telefonnummer oder eine Seite."
+		},
+		"page": {
+			"metaTitle": "Eine API für Gesundheitssoftware · Apercura",
+			"metaDescription": "Praktizierende, Einrichtungen, Notdienstapotheken und Orte aus öffentlichen Registern in einer API nur zum Lesen. Inhalt, Lizenzen und Zugang.",
+			"title": "Das Verzeichnis in Ihrer Software",
+			"lead": "Eine API nur zum Lesen auf das Gesundheitsverzeichnis, das aus öffentlichen Registern entsteht. Sie richtet sich an Softwarehersteller, Gesundheitseinrichtungen und öffentliche Stellen.",
+			"contentHeading": "Was sie enthält",
+			"content": {
+				"practitioners": "Praktizierende: Beruf, Fachgebiet, Praxisorte, veröffentlichte Telefonnummer. Suche nach Beruf, Ort oder Entfernung, oder Abruf über die RPPS-Nummer. Länder: {countries}.",
+				"establishments": "Einrichtungen: Apotheken, Labore, Gesundheitszentren, Pflegeheime, mit Adresse und Registernummer. Länder: {countries}.",
+				"duty": "Notdienstapotheken, nur wo ein Dienstplan unter offener Lizenz veröffentlicht wird. Länder: {countries}.",
+				"places": "Orte: Gemeinden, Departements und Regionen mit ihren amtlichen Codes, für eine genaue Suche. Länder: {countries}."
+			},
+			"licencesHeading": "Quellen und Lizenzen",
+			"licencesIntro": "Jede Antwort nennt ihre Quellen, deren Lizenz, deren Datum und den anzuzeigenden Quellenhinweis. Für Frankreich:",
+			"licencesOther": "Ein Land fehlt, wenn seine Lizenz die kostenpflichtige Weiterverwendung verbietet oder wenn wir nicht feststellen konnten, dass sie sie erlaubt.",
+			"notHeading": "Was sie nicht ist",
+			"not": {
+				"contact": "Eine Kontaktdatei: Sie enthält keine private Adresse oder Telefonnummer, nur was die Register veröffentlichen.",
+				"health": "Eine Quelle für Gesundheitsdaten: Sie enthält nichts über Patienten oder Termine.",
+				"owner": "Eine Kopie der Seiten: Was Praktizierende auf ihre eigene Seite schreiben, ihr Foto und ihre Honorare bleiben auf der Website.",
+				"removed": "Ein Weg um einen Widerspruch herum: Eine auf Wunsch der Person entfernte oder verborgene Seite ist auch nicht mehr in der API."
+			},
+			"howHeading": "Wie sie funktioniert",
+			"how": {
+				"key": "Jede Organisation erhält einen eigenen Schlüssel, zeitlich begrenzt und nur für die Teile, die sie braucht.",
+				"quota": "Zu jedem Schlüssel gehört eine Zahl von Anfragen pro Minute und pro Tag.",
+				"format": "Die Antworten sind in JSON, mit Feldern, deren Namen sich nicht ändern. Eine OpenAPI-Beschreibung gehört zum Schlüssel.",
+				"credit": "Zeigen Sie den Hinweis jeder Quelle dort an, wo Sie die Daten zeigen: Die Lizenzen verlangen es."
+			},
+			"requestHeading": "Zugang anfragen",
+			"requestIntro": "Sagen Sie uns, wer Sie sind und was Sie vorhaben. Wir lesen jede Anfrage und antworten per E-Mail.",
+			"optoutHeading": "Sie möchten nicht kontaktiert werden",
+			"optoutIntro": "Sie arbeiten im Gesundheitswesen und möchten nicht, dass wir Sie zu unseren Diensten kontaktieren? Sagen Sie es uns hier.",
+			"optoutLink": "Werblichem Kontakt widersprechen"
+		},
+		"request": {
+			"organization": "Organisation",
+			"role": "Ihre Funktion",
+			"email": "Ihre berufliche E-Mail-Adresse",
+			"emailHint": "Um Ihnen zu antworten.",
+			"need": "Was Sie vorhaben",
+			"needHint": "Die Software oder der Dienst, wer ihn nutzt und welche Daten Sie brauchen. Keine Gesundheitsdaten.",
+			"volume": "Erwarteter Umfang",
+			"volumeHint": "Zum Beispiel: 2.000 Anfragen pro Tag oder ein Departement einmal im Monat.",
+			"privacy": "Ihre Anfrage wird verschlüsselt, nur vom Apercura-Team gelesen, um Ihnen zu antworten, und 12 Monate nach dem Senden gelöscht.",
+			"submit": "Anfrage senden",
+			"pending": "Wird gesendet…",
+			"doneTitle": "Ihre Anfrage ist eingegangen",
+			"doneBody": "Wir lesen sie und antworten an die angegebene Adresse."
+		},
+		"optout": {
+			"metaTitle": "Werblichem Kontakt widersprechen · Apercura",
+			"metaDescription": "Sie möchten nicht, dass Apercura Sie zu seinen Diensten kontaktiert? Geben Sie E-Mail-Adresse, Telefonnummer oder Seite an. Ohne Konto.",
+			"title": "Werblichem Kontakt widersprechen",
+			"lead": "Geben Sie die betroffene E-Mail-Adresse, Telefonnummer oder Seite an: Wir kontaktieren Sie nicht mehr zu unseren Diensten. Ohne Konto und ohne Begründung.",
+			"formHeading": "Ihr Widerspruch",
+			"afterHeading": "Wie es weitergeht",
+			"after": {
+				"kept": "Die E-Mail-Adresse oder Telefonnummer wird nicht so gespeichert, wie Sie sie eingeben: Wir behalten nur einen verschlüsselten Fingerabdruck, der reicht, um sie zu erkennen und aus unseren Listen zu nehmen. Er bleibt unbefristet gespeichert, damit Ihr Widerspruch gilt.",
+				"page": "Ihre Seite bleibt im Verzeichnis. Um sie entfernen zu lassen, nutzen Sie den Link unten auf der Seite selbst.",
+				"account": "Nachrichten zu einem Konto oder einem Termin, etwa eine Bestätigung, sind nicht werblich und nicht betroffen."
+			}
+		},
+		"optoutForm": {
+			"fieldsIntro": "Füllen Sie mindestens ein Feld aus.",
+			"privacy": "Nur verwendet, um Ihren Widerspruch zu beachten, nie für etwas anderes.",
+			"submit": "Widerspruch speichern",
+			"pending": "Wird gespeichert…",
+			"doneTitle": "Ihr Widerspruch ist gespeichert",
+			"doneBody": "Wir kontaktieren Sie unter den angegebenen Daten nicht mehr zu unseren Diensten."
+		},
+		"optoutFields": {
+			"email": "E-Mail-Adresse",
+			"phone": "Telefonnummer",
+			"phoneHint": "Aus jedem Land, außerhalb Frankreichs mit Landesvorwahl.",
+			"page": "Betroffene Seite",
+			"pageHint": "Die Adresse der Seite auf Apercura oder ihre RPPS- oder FINESS-Nummer. Die dort veröffentlichten Telefonnummern sind mit erfasst."
+		},
+		"admin": {
+			"api": {
+				"metaTitle": "API-Zugang · Verwaltung · Apercura",
+				"title": "API-Zugang",
+				"lead": "Die Anfragen zur Nutzung der API und die an Organisationen vergebenen Schlüssel."
+			},
+			"requests": {
+				"heading": "Anfragen",
+				"failed": "Die Aktion ist fehlgeschlagen. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
+				"auditNote": "Beim Lesen wird eine Anfrage entschlüsselt; das wird im Audit-Protokoll vermerkt. Anfragen werden 12 Monate nach dem Senden gelöscht.",
+				"tabsLabel": "Status der Anfragen",
+				"tabs": {
+					"new": "Neu ({count})",
+					"contacted": "Kontaktiert ({count})",
+					"closed": "Abgeschlossen ({count})"
+				},
+				"empty": {
+					"new": "Keine neue Anfrage",
+					"contacted": "Keine Anfrage in Bearbeitung",
+					"closed": "Keine abgeschlossene Anfrage"
+				},
+				"caption": "Anfragen für den API-Zugang",
+				"columns": {
+					"received": "Eingegangen",
+					"request": "Anfrage",
+					"actions": "Aktionen"
+				},
+				"sealed": "Verschlüsselt. Sprache des Formulars: {language}.",
+				"fields": {
+					"organization": "Organisation",
+					"role": "Funktion",
+					"email": "Berufliche E-Mail-Adresse",
+					"need": "Bedarf",
+					"volume": "Erwarteter Umfang"
+				},
+				"read": "Lesen",
+				"move": {
+					"new": "Wieder auf neu setzen",
+					"contacted": "Als kontaktiert markieren",
+					"closed": "Abschließen"
+				}
+			},
+			"keys": {
+				"heading": "Schlüssel",
+				"intro": "Ein Schlüssel öffnet die API für eine Organisation. Er wird nur einmal angezeigt, beim Erstellen: Wir behalten nur seinen Fingerabdruck.",
+				"failed": "Die Aktion ist fehlgeschlagen. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
+				"empty": "Noch kein Schlüssel",
+				"caption": "Schlüssel der API",
+				"columns": {
+					"organization": "Organisation",
+					"opens": "Öffnet",
+					"use": "Anfragen",
+					"status": "Status",
+					"actions": "Aktionen"
+				},
+				"scopes": {
+					"practitioners": "Praktizierende",
+					"establishments": "Einrichtungen",
+					"duty": "Notdienstapotheken",
+					"places": "Orte"
+				},
+				"today": "Heute: {count, number} von {quota, number}",
+				"month": "Letzte 30 Tage: {count, number}",
+				"minute": "Pro Minute: höchstens {quota, number}",
+				"status": {
+					"active": "Aktiv",
+					"expired": "Abgelaufen",
+					"revoked": "Gesperrt"
+				},
+				"until": "Bis {date}",
+				"revoke": "Schlüssel sperren",
+				"keep": "Behalten",
+				"confirm": "Schlüssel von {name} sperren",
+				"createHeading": "Schlüssel erstellen",
+				"createdTitle": "Schlüssel erstellt: jetzt kopieren",
+				"createdBody": "Er wird nicht noch einmal angezeigt. Geben Sie ihn der Organisation auf einem sicheren Weg.",
+				"createFailed": "Der Schlüssel wurde nicht erstellt. Prüfen Sie die Felder und versuchen Sie es noch einmal.",
+				"noScope": "Wählen Sie mindestens einen Teil der API.",
+				"fields": {
+					"organizationName": "Organisation",
+					"scopes": "Was der Schlüssel öffnet",
+					"quotaPerMinute": "Anfragen pro Minute (höchstens 6.000)",
+					"quotaPerDay": "Anfragen pro Tag (höchstens 1.000.000)",
+					"validDays": "Gültigkeit (in Tagen, höchstens 730)"
+				},
+				"create": "Schlüssel erstellen",
+				"creating": "Wird erstellt…"
+			},
+			"optouts": {
+				"metaTitle": "Widersprüche gegen Werbung · Verwaltung · Apercura",
+				"title": "Widersprüche gegen Werbung",
+				"lead": "Wer nicht zu unseren Diensten kontaktiert werden möchte, und die Prüfung einer Liste vor jedem Versand.",
+				"addHeading": "Widerspruch hinzufügen",
+				"addIntro": "Für jemanden, der es uns per Telefon, E-Mail oder Brief gesagt hat.",
+				"counts": "Gespeichert: {email, number} nach E-Mail-Adresse, {phone, number} nach Telefonnummer, {page, number} nach Seite.",
+				"added": "Der Widerspruch ist gespeichert.",
+				"add": "Widerspruch hinzufügen",
+				"adding": "Wird hinzugefügt…",
+				"errors": {
+					"INVALID_EMAIL": "Diese E-Mail-Adresse ist nicht lesbar.",
+					"INVALID_PHONE": "Diese Telefonnummer ist nicht lesbar.",
+					"INVALID_PAGE": "Das ist weder die Adresse einer Seite noch eine RPPS- oder FINESS-Nummer.",
+					"EMPTY": "Füllen Sie mindestens ein Feld aus.",
+					"generic": "Der Widerspruch wurde nicht gespeichert. Prüfen Sie die Felder und versuchen Sie es noch einmal."
+				}
+			},
+			"check": {
+				"heading": "Liste prüfen",
+				"intro": "Von hier wird nichts versendet, und die Liste wird nicht gespeichert. Wiederholen Sie die Prüfung direkt vor jedem Versand.",
+				"list": "Zu prüfende Liste",
+				"listHint": "Ein Kontakt pro Zeile, höchstens 5.000 Zeilen, Spalten in beliebiger Reihenfolge: E-Mail-Adresse, Telefonnummer, Adresse der Seite, RPPS- oder FINESS-Nummer.",
+				"submit": "Liste prüfen",
+				"checking": "Wird geprüft…",
+				"failed": "Die Liste wurde nicht geprüft: Verwenden Sie nichts davon. Kürzen Sie sie auf weniger als 5.000 Zeilen und versuchen Sie es noch einmal.",
+				"result": "Geprüfte Zeilen: {checked, number}. Zu entfernende Zeilen: {remove, number}.",
+				"unread": "Zeilen ohne lesbaren Kontakt: {count, number}. Für sie wurde nichts geprüft: {lines}.",
+				"removeHeading": "Zu entfernende Zeilen",
+				"line": "Zeile {line}: {text}",
+				"reasons": {
+					"email": "E-Mail-Adresse mit Widerspruch",
+					"phone": "Telefonnummer mit Widerspruch",
+					"page": "Seite mit Widerspruch",
+					"removed": "Seite auf Wunsch der Person entfernt oder verborgen"
+				},
+				"kept": "Liste ohne diese Zeilen",
+				"keptHint": "Die Zeilen ohne lesbaren Kontakt sind noch enthalten."
+			}
 		}
 	},
 	"Sms": {

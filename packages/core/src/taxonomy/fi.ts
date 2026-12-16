@@ -95,6 +95,7 @@ export const FI_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"tietoa",
 	"open-source",
 	"aineisto",

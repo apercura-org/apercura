@@ -142,6 +142,15 @@ export const APP_SEGMENTS = [
 	"with-modules",
 	"withdraw",
 	"_ui",
+	// The API for professionals' software, its pages and its administrators' screens.
+	"v1",
+	"practitioners",
+	"establishments",
+	"pharmacies-on-duty",
+	"places",
+	"openapi.json",
+	"demandes-api",
+	"opposition-demarchage",
 ] as const;
 
 let segments: string[] | undefined;

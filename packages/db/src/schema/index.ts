@@ -11,6 +11,7 @@ export * from "./messaging";
 export * from "./notifications";
 export * from "./patient-messages";
 export * from "./practice-sites";
+export * from "./pro-api";
 export * from "./schedule";
 export * from "./schemas";
 export * from "./sms";

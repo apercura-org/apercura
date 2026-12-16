@@ -16,6 +16,7 @@ import { notificationsRouter } from "./notifications";
 import { openingsRouter } from "./openings";
 import { practiceSiteRouter } from "./practice-site";
 import { practitionerContactRouter } from "./practitioner-contact";
+import { proApiRouter } from "./pro-api";
 import { profileRouter } from "./profile";
 import { scheduleRouter } from "./schedule";
 import { searchRouter } from "./search";
@@ -48,6 +49,7 @@ export const appRouter = createTRPCRouter({
 	locumHandover: locumHandoverRouter,
 	openings: openingsRouter,
 	messaging: messagingRouter,
+	proApi: proApiRouter,
 	admin: adminRouter,
 });
 

@@ -7,6 +7,7 @@
 	"sideEffects": false,
 	"exports": {
 		".": "./src/index.ts",
+		"./api": "./src/api/index.ts",
 		"./booking": "./src/booking/index.ts",
 		"./claims": "./src/claims.ts",
 		"./country": "./src/country/index.ts",

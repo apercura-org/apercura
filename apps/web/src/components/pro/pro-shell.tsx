@@ -19,6 +19,7 @@ import { notificationsOffered } from "~/server/notifications/config";
 import { unreadCount } from "~/server/notifications/inbox";
 import { openingsPractice } from "~/server/openings/practice";
 import { practiceSitesOffered } from "~/server/practice-site/config";
+import { proApiAdminEnabled } from "~/server/pro-api/config";
 import { getProContext } from "~/server/pro-context";
 import { structuresOffered } from "~/server/structures/config";
 import { TRPCReactProvider } from "~/trpc/client";
@@ -118,6 +119,12 @@ export async function ProShell({
 				{ href: PRO_ROUTES.adminReports, label: t("app.nav.adminReports") },
 				{ href: PRO_ROUTES.adminContacts, label: t("app.nav.adminContacts") },
 				{ href: PRO_ROUTES.adminFigures, label: t("app.nav.adminFigures") },
+				...(proApiAdminEnabled()
+					? [
+							{ href: PRO_ROUTES.adminApi, label: t("app.nav.adminApi") },
+							{ href: PRO_ROUTES.adminOptouts, label: t("app.nav.adminOptouts") },
+						]
+					: []),
 			]
 		: [];
 	const label = t("app.nav.label");

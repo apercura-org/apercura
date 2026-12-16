@@ -186,6 +186,7 @@ export const HR_RESERVED_SEGMENTS = [
 	"pro",
 	"rdv",
 	"api",
+	"opposition-demarchage",
 	"o-projektu",
 	"open-source",
 	"podaci",

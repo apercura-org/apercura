@@ -13,6 +13,7 @@ import { CONTRACT_GENERATOR_PATH } from "./lib/locum-contract-path";
 import { isPagePath, marketPath, parseHosts } from "./lib/market-path";
 import { OPENINGS_PAGE_PATH } from "./lib/openings-page-path";
 import { hasOwnStaticForm, ownPathnames } from "./lib/own-pathname";
+import { CONTACT_OPTOUT_PATH, PRO_API_PAGE_PATH } from "./lib/pro-api-paths";
 import { DUTY_PAGES, publicPageCacheControl } from "./lib/public-cache";
 import { MODULES_SEGMENT } from "./lib/public-modules";
 import { requestHost } from "./lib/request-host";
@@ -41,6 +42,7 @@ import {
 	practiceSitesEnabled,
 } from "./server/practice-site/config";
 import { PRACTICE_SITE_ROBOTS, practiceSiteHostAnswer } from "./server/practice-site/paths";
+import { proApiAdminEnabled, proApiPageEnabled } from "./server/pro-api/config";
 import { isSwitchedOffGuide, pageWithModules } from "./server/public-modules";
 import { SEARCH_CHECKED_HEADER, searchRedirect } from "./server/search-redirect";
 import { timed, withServerTiming } from "./server/server-timing";
@@ -353,6 +355,16 @@ const PUBLIC_OPENINGS_PAGES = new Set(
 	routing.locales.map((locale) => getPathname({ locale, href: OPENINGS_PAGE_PATH })),
 );
 
+/** The public pages of the API for professionals' software, and its administrators' screens. */
+const PRO_API_PAGES = new Set(
+	routing.locales.flatMap((locale) =>
+		([PRO_API_PAGE_PATH, CONTACT_OPTOUT_PATH] as const).map((href) =>
+			getPathname({ locale, href }),
+		),
+	),
+);
+const PRO_API_ADMIN_PAGES = /^\/[^/]+\/pro\/admin\/(?:demandes-api|opposition-demarchage)(?:\/|$)/;
+
 /** The copies of the pages that link to the modules' tools: a route (`pageWithModules`), no address. */
 const MODULES_COPIES = new RegExp(`^/[^/]+/${MODULES_SEGMENT}(?:/|$)`);
 
@@ -383,6 +395,8 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 		(MESSAGING_PAGES.test(pathname) && !messagingEnabled()) ||
 		(PATIENT_MESSAGE_PAGES.test(pathname) && !patientMessagesOffered(locale)) ||
 		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale)) ||
+		(PRO_API_PAGES.has(pathname) && !proApiPageEnabled()) ||
+		(PRO_API_ADMIN_PAGES.test(pathname) && !proApiAdminEnabled()) ||
 		isSwitchedOffGuide(pathname);
 	if (!off) return null;
 	const target = request.nextUrl.clone();

@@ -280,6 +280,36 @@ describe("the messages of a practice with its patients", () => {
 	});
 });
 
+describe("the pages of the API for professionals' software", () => {
+	beforeEach(() => {
+		vi.stubEnv("FEATURE_PRO_API", "");
+		vi.stubEnv("FEATURE_PRO_API_PAGE", "");
+	});
+	afterEach(() => vi.unstubAllEnvs());
+
+	const PUBLIC = ["/fr/api", "/fr/opposition-demarchage", "/fr-en/api"];
+	const ADMIN = ["/fr/pro/admin/demandes-api", "/fr/pro/admin/opposition-demarchage"];
+	const hidden = async (pathname: string) =>
+		/\/-$/.test(rewritten(await ask("apercura.example.org", pathname)) ?? "");
+
+	it("do not exist while their switch is off", async () => {
+		for (const pathname of [...PUBLIC, ...ADMIN]) {
+			expect(await hidden(pathname), pathname).toBe(true);
+		}
+	});
+
+	it("open with the page's switch; the administrators' with either one", async () => {
+		vi.stubEnv("FEATURE_PRO_API_PAGE", "true");
+		for (const pathname of [...PUBLIC, ...ADMIN]) {
+			expect(await hidden(pathname), pathname).toBe(false);
+		}
+		vi.stubEnv("FEATURE_PRO_API_PAGE", "");
+		vi.stubEnv("FEATURE_PRO_API", "true");
+		for (const pathname of PUBLIC) expect(await hidden(pathname), pathname).toBe(true);
+		for (const pathname of ADMIN) expect(await hidden(pathname), pathname).toBe(false);
+	});
+});
+
 describe("the pages of establishments managed by their structure", () => {
 	afterEach(() => vi.unstubAllEnvs());
 
