@@ -5,7 +5,7 @@
  * REVALIDATE_SECRET. The receiver rejects stale timestamps (replays) and
  * compares signatures in constant time.
  */
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 
 export const REVALIDATE_SIGNATURE_HEADER = "x-apercura-signature";
 export const REVALIDATE_TIMESTAMP_HEADER = "x-apercura-timestamp";
@@ -45,6 +45,15 @@ export function dutyCacheTag(country: string, placeId?: number | null): string {
 /** Whether a tag is one of the on-duty pharmacies' ({@link dutyCacheTag}). */
 export function isDutyCacheTag(tag: string): boolean {
 	return tag.startsWith(DUTY_CACHE_TAG_PREFIX);
+}
+
+/**
+ * The body of one request. The app burns each signature, and timestamps count in seconds: without
+ * the nonce, the same tags sent twice within a second would pass for a replay, be answered as
+ * done, and leave the pages as the first request found them.
+ */
+export function revalidationBody(tags: readonly string[]): string {
+	return JSON.stringify({ tags, nonce: randomUUID() });
 }
 
 export function signRevalidation(secret: string, timestamp: number, body: string): string {

@@ -2,7 +2,7 @@
  * On-demand cache revalidation, called by the open data import after it
  * commits (and later by other trusted jobs).
  *
- * POST a JSON body `{ "tags": ["practitioner:12", …] }` (at most 100 tags),
+ * POST a JSON body `{ "tags": ["practitioner:12", …], "nonce": "…" }` (at most 100 tags),
  * signed with HMAC-SHA256 over `{timestamp}.{body}` using REVALIDATE_SECRET:
  *   x-apercura-timestamp: unix seconds (rejected beyond ±5 minutes)
  *   x-apercura-signature: hex digest (applied once: a replay changes nothing)
@@ -49,8 +49,9 @@ export async function POST(request: Request): Promise<Response> {
 	if (!(await sharedCacheWritable())) {
 		return Response.json({ error: "cache unavailable" }, { status: 503 });
 	}
-	// A signed request is applied once: a replay within the timestamp window (captured, or
-	// the same tags sent twice in one second) succeeds without revalidating anything again.
+	// A signed request is applied once: captured and sent again within the timestamp window, it
+	// succeeds without revalidating anything. The sender's nonce keeps two requests for the same
+	// tags within one second from passing for one.
 	const signature = request.headers.get(REVALIDATE_SIGNATURE_HEADER) ?? "";
 	if (!(await acceptRevalidationOnce(getDb(), signature))) {
 		return Response.json({ revalidated: 0, replayed: true });

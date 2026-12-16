@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	parseRevalidationTags,
 	REVALIDATE_MAX_TAGS,
+	revalidationBody,
 	signRevalidation,
 	verifyRevalidation,
 } from "./revalidation";
@@ -24,6 +25,14 @@ describe("revalidation signatures", () => {
 				now: NOW,
 			}),
 		).toEqual({ ok: true });
+	});
+
+	it("signs the same tags differently each time, even within one second", () => {
+		const [first, second] = [revalidationBody(["schedule:1"]), revalidationBody(["schedule:1"])];
+		expect(parseRevalidationTags(JSON.parse(first))).toEqual(["schedule:1"]);
+		expect(signRevalidation(SECRET, TIMESTAMP, first)).not.toBe(
+			signRevalidation(SECRET, TIMESTAMP, second),
+		);
 	});
 
 	it("rejects a tampered body, a wrong secret or a garbage signature", () => {

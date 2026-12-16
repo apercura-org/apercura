@@ -1,10 +1,10 @@
-import { signRevalidation } from "@apercura/core/revalidation";
+import { revalidationBody, signRevalidation } from "@apercura/core/revalidation";
 import { type APIRequestContext, expect } from "@playwright/test";
 import { E2E_BOOKING_ENV } from "./booking-env";
 
 /** Has the server of `request` render the pages of these tags again, as an import does. */
 export async function revalidate(request: APIRequestContext, tags: string[]) {
-	const body = JSON.stringify({ tags });
+	const body = revalidationBody(tags);
 	const timestamp = Math.floor(Date.now() / 1000);
 	const response = await request.post("/api/revalidate", {
 		data: body,
