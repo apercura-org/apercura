@@ -26,7 +26,7 @@ import {
 import { and, eq, gt, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import type { Executor } from "~/server/db-executor";
 import { externalBusy } from "./calendar-sync/busy";
-import { inBookingMarket } from "./config";
+import { inBookingMarket, runnable } from "./config";
 import { BookingError } from "./errors";
 import { neighbourTravel, type VisitPlace } from "./home-rounds/visit-places";
 import { at } from "./sql-time";
@@ -53,6 +53,7 @@ export async function findCalendar(
 				scope.openOnly ? eq(calendars.status, "open") : undefined,
 				// Public booking: only in a market that has it (never Austria).
 				scope.openOnly ? inBookingMarket() : undefined,
+				scope.openOnly ? runnable() : undefined,
 			),
 		)
 		.limit(1);

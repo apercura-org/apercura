@@ -416,7 +416,12 @@ export function callTools(context: CallToolsContext): VoiceTools {
 		switch (name) {
 			case "practice_facts":
 				return {
-					content: await practiceFacts(rt, { practitionerId, slug: context.slug, language }),
+					content: await practiceFacts(rt, {
+						organizationId,
+						practitionerId,
+						slug: context.slug,
+						language,
+					}),
 				};
 			case "free_times":
 				return freeTimes(input);

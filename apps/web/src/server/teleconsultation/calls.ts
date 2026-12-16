@@ -5,6 +5,7 @@ import { BookingError } from "~/server/booking/errors";
 import { type BookingRuntime, limit } from "~/server/booking/runtime";
 import type { Executor, Transaction } from "~/server/db-executor";
 import { hashOpaqueToken, readAppointmentPatients, writeAudit } from "~/server/phi";
+import { hostedAgendasOf } from "~/server/structures/agendas/access";
 import { CALL_LIMITS, type LivekitConfig, livekitConfig, teleconsultationEnabled } from "./config";
 import { closeRoom, openRoom } from "./rooms";
 import { type CallRole, newRoomName, participantToken } from "./token";
@@ -24,13 +25,29 @@ import { callState, callWindow, isWaiting } from "./window";
  * practice's access log.
  */
 
-/** Who may hold a call: the practice's owners and practitioners, and a locum in their place. */
+/**
+ * Who may hold a call: the practice's owners and practitioners, and a locum in their place. On an
+ * agenda a structure runs, only the practitioner whose agenda it is: whoever runs the structure or
+ * its page is not in the consultation, and sees who waits like an assistant.
+ */
 export interface CallStaff extends StaffContext {
 	role: string;
+	isStructure: boolean;
 }
 
-const mayJoin = ({ role, scope }: CallStaff) =>
-	scope !== null || role.split(",").some((name) => ["owner", "practitioner"].includes(name.trim()));
+async function mayJoin(rt: BookingRuntime, staff: CallStaff, row: Call): Promise<boolean> {
+	// A locum, or the practitioner of a hosted agenda: `ofStaff` held them to what is theirs.
+	if (staff.scope !== null) return true;
+	if (!staff.isStructure) {
+		return staff.role.split(",").some((name) => ["owner", "practitioner"].includes(name.trim()));
+	}
+	// The practitioner may also be of the structure's team, whose role then stands for them.
+	const { userId, organizationId } = staff;
+	const hosted = await hostedAgendasOf(rt.db, { userId, organizationId, nowMs: rt.nowMs() });
+	return hosted.some(
+		({ scope }) => scope.practitionerId === row.practitionerId && scope.from <= row.startsAt,
+	);
+}
 
 /** What a browser needs to connect to its side of the call. */
 export interface CallAccess {
@@ -47,6 +64,7 @@ function mediaServer(): LivekitConfig {
 const call = {
 	appointmentId: appointments.id,
 	organizationId: appointments.organizationId,
+	practitionerId: appointments.practitionerId,
 	status: appointments.status,
 	startsAt: appointments.startsAt,
 	endsAt: appointments.endsAt,
@@ -92,8 +110,11 @@ const ofStaff = ({ organizationId, scope }: StaffContext, appointmentId: string)
 
 const isOpen = (row: Call, nowMs: number) => callState(row, nowMs) === "open";
 
-/** Reads the call again under a lock: two people may open, admit or end it at once. */
-async function locked(tx: Transaction, appointmentId: string) {
+/**
+ * Reads the call again under a lock: two people may open, admit or end it at once, or its agenda
+ * change hands.
+ */
+async function locked(tx: Transaction, { appointmentId, organizationId }: Call) {
 	const [row] = await tx
 		.select({
 			roomName: videoConsultations.roomName,
@@ -102,7 +123,12 @@ async function locked(tx: Transaction, appointmentId: string) {
 			endedAt: videoConsultations.endedAt,
 		})
 		.from(videoConsultations)
-		.where(eq(videoConsultations.appointmentId, appointmentId))
+		.where(
+			and(
+				eq(videoConsultations.appointmentId, appointmentId),
+				eq(videoConsultations.organizationId, organizationId),
+			),
+		)
 		.for("update");
 	if (!row) throw new BookingError("NOT_FOUND");
 	return row;
@@ -154,14 +180,14 @@ export async function staffCall(rt: BookingRuntime, staff: CallStaff, appointmen
 		startedAt: row.startedAt,
 		endedAt: row.endedAt,
 		/** An assistant sees who waits, and never enters a consultation. */
-		mayJoin: mayJoin(staff),
+		mayJoin: await mayJoin(rt, staff, row),
 	};
 }
 
 async function callToHold(rt: BookingRuntime, staff: CallStaff, appointmentId: string) {
 	const config = mediaServer();
 	const row = await findCall(rt.db, ofStaff(staff, appointmentId));
-	if (!mayJoin(staff)) throw new BookingError("OUTSIDE_ACCESS");
+	if (!(await mayJoin(rt, staff, row))) throw new BookingError("OUTSIDE_ACCESS");
 	return { config, row };
 }
 
@@ -179,7 +205,7 @@ export async function openCall(
 	if (!isOpen(row, rt.nowMs())) throw new BookingError("TRANSITION_REFUSED");
 	await limitJoins(rt, row, "practitioner");
 	const room = await rt.db.transaction(async (tx) => {
-		const current = await locked(tx, row.appointmentId);
+		const current = await locked(tx, row);
 		const reopened = current.endedAt !== null;
 		const name = current.roomName && !reopened ? current.roomName : newRoomName();
 		await tx
@@ -215,7 +241,7 @@ export async function admitPatient(rt: BookingRuntime, staff: CallStaff, appoint
 	const nowMs = rt.nowMs();
 	if (!isOpen(row, nowMs)) throw new BookingError("TRANSITION_REFUSED");
 	await rt.db.transaction(async (tx) => {
-		const current = await locked(tx, row.appointmentId);
+		const current = await locked(tx, row);
 		// Only into a room the practitioner has opened.
 		if (!current.roomName || current.endedAt) throw new BookingError("TRANSITION_REFUSED");
 		if (current.admittedAt) return;
@@ -237,7 +263,7 @@ export async function endCall(rt: BookingRuntime, staff: CallStaff, appointmentI
 	const { config, row } = await callToHold(rt, staff, appointmentId);
 	const now = new Date(rt.nowMs());
 	const room = await rt.db.transaction(async (tx) => {
-		const current = await locked(tx, row.appointmentId);
+		const current = await locked(tx, row);
 		if (!current.roomName || current.endedAt) return null;
 		await tx
 			.update(videoConsultations)
@@ -333,7 +359,7 @@ export async function joinAsPatient(rt: BookingRuntime, token: string): Promise<
 	if (!isOpen(row, rt.nowMs())) throw new BookingError("TRANSITION_REFUSED");
 	await limitJoins(rt, row, "patient");
 	const room = await rt.db.transaction(async (tx) => {
-		const current = await locked(tx, row.appointmentId);
+		const current = await locked(tx, row);
 		if (!current.roomName || !current.admittedAt || current.endedAt) {
 			throw new BookingError("TRANSITION_REFUSED");
 		}

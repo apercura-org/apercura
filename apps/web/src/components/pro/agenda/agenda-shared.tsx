@@ -1,6 +1,6 @@
 "use client";
 
-import { cn, ListBoxItem, Notice, Select } from "@apercura/ui";
+import { cn, Notice } from "@apercura/ui";
 import type { CalendarDate } from "@internationalized/date";
 import { useQueryClient } from "@tanstack/react-query";
 import type { inferRouterOutputs } from "@trpc/server";
@@ -108,42 +108,6 @@ export function errorCode(error: unknown): string | null {
 /** Today's date in a calendar's time zone, and the minute it is there now. */
 export function localNow(nowMs: number, timeZone: string) {
 	return { date: instantToLocalDate(nowMs, timeZone), minute: localMinutes(nowMs, timeZone) };
-}
-
-/** A calendar picker when the practice has several places. */
-export function CalendarSelect({
-	calendars,
-	value,
-	onChange,
-}: {
-	calendars: readonly AgendaCalendar[];
-	value: string;
-	onChange: (id: string) => void;
-}) {
-	const t = useTranslations("Agenda.common");
-	if (calendars.length < 2) {
-		return null;
-	}
-	return (
-		<Select
-			label={t("placeLabel")}
-			selectedKey={value}
-			onSelectionChange={(key) => key !== null && onChange(String(key))}
-			className="max-w-sm"
-		>
-			{calendars.map((calendar) => {
-				const name = placeName(calendar, t("placeLabel"));
-				const label = calendar.placeName
-					? t("placeOption", { place: name, city: calendar.placeName })
-					: name;
-				return (
-					<ListBoxItem key={calendar.id} id={calendar.id} textValue={label}>
-						{label}
-					</ListBoxItem>
-				);
-			})}
-		</Select>
-	);
 }
 
 export { minutesOf };

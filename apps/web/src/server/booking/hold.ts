@@ -170,6 +170,8 @@ export async function hold(rt: BookingRuntime, input: HoldInput): Promise<HoldRe
 	try {
 		await ensureOrganizationKey(rt.db, calendar.organizationId);
 		outboxIds = await practitionerTransaction(rt.db, calendar.practitionerId, async (tx) => {
+			// Again under the lock: a structure's agreement may have ended, its agenda stopped.
+			await findCalendar(tx, calendar.id, { openOnly: true });
 			// One live hold per browser: an earlier hold of this browser is released.
 			const released = await tx
 				.update(appointments)

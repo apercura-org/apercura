@@ -5754,7 +5754,8 @@
 				"alert": "Alerte",
 				"unknown": "{action}",
 				"grant_access": "Accès ouvert",
-				"end_access": "Accès fermé"
+				"end_access": "Accès fermé",
+				"receive": "Réception"
 			},
 			"purpose": {
 				"agenda_list": "Agenda",
@@ -5771,7 +5772,9 @@
 				"locum_access_revoked": "Fermé plus tôt par le cabinet",
 				"locum_access_cancelled": "Remplacement annulé",
 				"locum_access_closed": "Compte, cabinet ou page fermé",
-				"locum_access_expired": "Fin de la période"
+				"locum_access_expired": "Fin de la période",
+				"agenda_handover": "Agenda transmis à une autre organisation",
+				"agenda_received": "Agenda transmis par une autre organisation"
 			},
 			"records": "{count, plural, one {# dossier} many {# dossiers} other {# dossiers}}",
 			"empty": "Aucun accès pour l’instant.",
@@ -7805,6 +7808,26 @@
 			"structure_handed_over": {
 				"title": "Une structure vous est confiée",
 				"body": "Vous êtes désormais responsable de la page de {structure}."
+			},
+			"structure_agenda_requested": {
+				"title": "Un agenda à confier",
+				"body": "{name} : une demande au sujet d’un agenda attend votre réponse."
+			},
+			"structure_agenda_accepted": {
+				"title": "Accord sur un agenda",
+				"body": "{name} a accepté : la structure tient désormais l’agenda."
+			},
+			"structure_agenda_declined": {
+				"title": "Demande refusée",
+				"body": "{name} a refusé : rien ne change."
+			},
+			"structure_agenda_ended": {
+				"title": "Un agenda a pris fin",
+				"body": "{name} : la structure ne prend plus de rendez-vous dans cet agenda. Aucun rendez-vous déjà pris n’est annulé."
+			},
+			"structure_agenda_handed_over": {
+				"title": "Des rendez-vous vous sont transmis",
+				"body": "{name} ne tient plus votre agenda : les rendez-vous à venir sont maintenant dans le vôtre."
 			},
 			"licence_approved": {
 				"title": "Votre licence est approuvée",
@@ -19566,6 +19589,158 @@
 			"body": "On répond et on publie depuis une page vérifiée de l’une de ces cinq professions. C’est gratuit, et l’adresse e-mail du cabinet n’est donnée qu’une fois le contact accepté.",
 			"claim": "Trouver et revendiquer votre page",
 			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
+		}
+	},
+	"StructureAgendas": {
+		"tabs": {
+			"agenda": "Agenda du jour",
+			"agendas": "Agendas tenus"
+		},
+		"agenda": {
+			"metaTitle": "Agenda de la structure",
+			"lead": "Les rendez-vous de tous les agendas tenus par la structure, et les demandes en attente de réponse.",
+			"professional": "Professionnel",
+			"everyone": "Tous les professionnels",
+			"days": "Jour affiché",
+			"choose": "Choisissez un professionnel pour ajouter un rendez-vous, bloquer un créneau ou voir sa semaine.",
+			"emptyDay": "Rien ce jour-là.",
+			"unread": "L’agenda tenu par {name} n’a pas pu être lu. Ses rendez-vous peuvent manquer ici.",
+			"over": "La structure ne tient plus cet agenda. Les rendez-vous déjà pris sont honorés ; rien ne peut être ajouté.",
+			"backToDay": "Revenir au jour de tous les professionnels",
+			"none": {
+				"title": "Aucun agenda pour l’instant",
+				"bodyOwner": "Proposez à un praticien qui exerce ici de tenir son agenda. Il accepte depuis son propre espace.",
+				"bodyTeam": "Le responsable de la structure n’a encore configuré aucun agenda.",
+				"action": "Proposer de tenir un agenda"
+			}
+		},
+		"host": {
+			"metaTitle": "Agendas de la structure",
+			"lead": "Tenez l’agenda qu’un praticien a chez vous : votre équipe répond à ses patients, et il le voit avec le sien. Ses autres lieux restent les siens.",
+			"inviteHeading": "Proposer de tenir un agenda",
+			"reference": "Numéro RPPS ou adresse de la page",
+			"referenceHint": "Sa page doit déjà être revendiquée : il répond depuis son propre espace.",
+			"invite": "Envoyer la proposition",
+			"invited": "Proposition envoyée.",
+			"rateLimited": "Trop de propositions aujourd’hui. Réessayez demain.",
+			"listHeading": "Agendas et demandes",
+			"empty": "La structure ne tient aucun agenda pour l’instant.",
+			"status": {
+				"asked": "Proposition du {date}, sans réponse",
+				"asking": "Vous demande de tenir son agenda, depuis le {date}",
+				"declined": "Refus",
+				"open": "Prise de rendez-vous en ligne ouverte",
+				"closed": "Prise de rendez-vous en ligne fermée",
+				"ending": "{count, plural, one {Arrêt le {date}, # patient encore attendu} many {Arrêt le {date}, # patients encore attendus} other {Arrêt le {date}, # patients encore attendus}}"
+			},
+			"accept": "Accepter",
+			"acceptLabel": "Accepter la demande de {name}",
+			"decline": "Refuser",
+			"declineLabel": "Refuser la demande de {name}",
+			"withdraw": "Annuler",
+			"withdrawLabel": "Annuler la proposition faite à {name}",
+			"settings": "Configurer",
+			"end": "Ne plus le tenir",
+			"endLabel": "Ne plus tenir l’agenda de {name}",
+			"handOver": "Transmettre les patients",
+			"handOverLabel": "Transmettre à {name} les patients attendus",
+			"endTitle": "Ne plus tenir l’agenda de {name} ?",
+			"endBody": "{count, plural, =0 {La prise de rendez-vous en ligne se ferme. Plus personne n’est attendu.} one {La prise de rendez-vous en ligne se ferme. # patient est encore attendu : son rendez-vous n’est pas annulé.} many {La prise de rendez-vous en ligne se ferme. # patients sont encore attendus : leurs rendez-vous ne sont pas annulés.} other {La prise de rendez-vous en ligne se ferme. # patients sont encore attendus : leurs rendez-vous ne sont pas annulés.}}",
+			"handOverTitle": "Transmettre les patients à {name} ?",
+			"handOverBody": "{count, plural, one {Le rendez-vous à venir (#) passe dans l’agenda de son propre cabinet. Votre équipe ne peut plus le lire.} many {Les # rendez-vous à venir passent dans l’agenda de son propre cabinet. Votre équipe ne peut plus les lire.} other {Les # rendez-vous à venir passent dans l’agenda de son propre cabinet. Votre équipe ne peut plus les lire.}}",
+			"outcome": {
+				"label": "Les patients encore attendus",
+				"keep": "Les garder : votre équipe honore les rendez-vous",
+				"handOver": "Les transmettre au cabinet du praticien"
+			},
+			"cancel": "Annuler",
+			"done": {
+				"accepted": "Vous tenez désormais l’agenda de {name}. Configurez-le, puis ouvrez la prise de rendez-vous en ligne.",
+				"declined": "Demande de {name} refusée.",
+				"withdrawn": "Proposition faite à {name} annulée.",
+				"ended": "Vous ne tenez plus l’agenda de {name}.",
+				"ending": "{count, plural, one {L’agenda de {name} ne prend plus de rendez-vous. # rendez-vous reste à honorer.} many {L’agenda de {name} ne prend plus de rendez-vous. # rendez-vous restent à honorer.} other {L’agenda de {name} ne prend plus de rendez-vous. # rendez-vous restent à honorer.}}",
+				"handedOver": "{count, plural, one {# rendez-vous transmis à {name}.} many {# rendez-vous transmis à {name}.} other {# rendez-vous transmis à {name}.}}"
+			},
+			"errors": {
+				"NOT_FOUND": "Aucune page de praticien ne correspond à ce numéro ou à cette adresse.",
+				"NOT_CLAIMED": "Personne ne gère la page de ce praticien : il n’y a personne pour répondre, ni de cabinet à qui transmettre des patients.",
+				"ALREADY_INVITED": "Une demande attend déjà une réponse.",
+				"ALREADY_LINKED": "La structure tient déjà cet agenda, ou attend encore ses patients.",
+				"DECLINED": "Ce praticien a refusé récemment : vous pourrez le lui proposer de nouveau 90 jours après sa réponse.",
+				"TOO_MANY": "La structure a atteint le nombre d’agendas qu’elle peut tenir.",
+				"NO_PLACE": "Le répertoire ne dit pas dans quelle commune se trouve la structure : aucun agenda ne peut y être ouvert."
+			}
+		},
+		"practitioner": {
+			"heading": "Votre agenda tenu par une structure",
+			"lead": "Un centre de santé où vous exercez peut tenir l’agenda que vous y avez : son équipe répond aux patients et lit leurs coordonnées, et vous voyez cet agenda avec le vôtre. L’agenda de votre cabinet reste le vôtre, et rien ne commence sans votre accord.",
+			"empty": "Aucune structure ne tient d’agenda pour vous.",
+			"status": {
+				"asked": "Votre demande du {date}, sans réponse",
+				"asking": "Propose de tenir votre agenda sur place, depuis le {date}",
+				"declined": "Vous avez refusé",
+				"refused": "A refusé votre demande",
+				"open": "Tient votre agenda sur place, prise de rendez-vous en ligne ouverte",
+				"closed": "Tient votre agenda sur place, prise de rendez-vous en ligne fermée",
+				"ending": "{count, plural, one {Arrêt le {date}, # patient y est encore attendu} many {Arrêt le {date}, # patients y sont encore attendus} other {Arrêt le {date}, # patients y sont encore attendus}}"
+			},
+			"accept": "Accepter",
+			"acceptLabel": "Accepter la proposition de {name}",
+			"decline": "Refuser",
+			"declineLabel": "Refuser la proposition de {name}",
+			"withdraw": "Annuler",
+			"withdrawLabel": "Annuler la demande faite à {name}",
+			"leave": "Se retirer",
+			"leaveLabel": "Ne plus confier votre agenda à {name}",
+			"acceptTitle": "Confier votre agenda sur place à {name} ?",
+			"acceptBody": "Désormais, les rendez-vous pris sur place appartiennent à la structure : son équipe les lit et les modifie, et vous aussi. Si vous avez votre propre agenda à cet endroit, il ne prend plus de rendez-vous. Vous pouvez vous retirer quand vous le souhaitez.",
+			"leaveTitle": "Ne plus confier votre agenda à {name} ?",
+			"leaveBody": "{count, plural, =0 {Elle ne prend plus de rendez-vous pour vous.} one {Elle ne prend plus de rendez-vous pour vous. # patient est encore attendu : la structure honore le rendez-vous, ou vous le transmet. Rien n’est annulé.} many {Elle ne prend plus de rendez-vous pour vous. # patients sont encore attendus : la structure honore les rendez-vous, ou vous les transmet. Rien n’est annulé.} other {Elle ne prend plus de rendez-vous pour vous. # patients sont encore attendus : la structure honore les rendez-vous, ou vous les transmet. Rien n’est annulé.}}",
+			"outcome": {
+				"label": "{count, plural, one {# rendez-vous est déjà dans votre propre agenda à cet endroit} many {# rendez-vous sont déjà dans votre propre agenda à cet endroit} other {# rendez-vous sont déjà dans votre propre agenda à cet endroit}}",
+				"keep": "Garder dans mon agenda : je suis seul à les lire",
+				"handOver": "Transmettre à la structure : son équipe les lit"
+			},
+			"cancel": "Annuler",
+			"askHeading": "Demander à une structure",
+			"finess": "Numéro FINESS",
+			"finessHint": "9 caractères, imprimés sur la page de la structure. Vous pouvez aussi coller l’adresse de cette page. Quelqu’un doit déjà gérer cette page.",
+			"moveMine": "Si elle accepte, lui transmettre les rendez-vous que j’y ai déjà",
+			"ask": "Lui demander de tenir mon agenda",
+			"asked": "Demande envoyée.",
+			"rateLimited": "Trop de demandes aujourd’hui. Réessayez demain.",
+			"done": {
+				"accepted": "{name} tient désormais votre agenda sur place. Elle ouvrira la prise de rendez-vous en ligne une fois prête.",
+				"declined": "Proposition de {name} refusée. Rien ne change.",
+				"withdrawn": "Demande faite à {name} annulée.",
+				"left": "{name} ne tient plus votre agenda.",
+				"leaving": "{count, plural, one {{name} ne prend plus de rendez-vous pour vous. # rendez-vous reste à honorer.} many {{name} ne prend plus de rendez-vous pour vous. # rendez-vous restent à honorer.} other {{name} ne prend plus de rendez-vous pour vous. # rendez-vous restent à honorer.}}"
+			},
+			"errors": {
+				"NOT_FOUND": "Aucun centre de santé ne correspond à ce numéro ou à cette adresse.",
+				"NOT_CLAIMED": "Personne ne gère encore la page de cette structure : il n’y a personne pour répondre.",
+				"ALREADY_INVITED": "Une demande attend déjà une réponse.",
+				"ALREADY_LINKED": "Cette structure tient déjà votre agenda, ou attend encore vos patients.",
+				"DECLINED": "Cette structure a refusé récemment : vous pourrez le lui demander de nouveau 90 jours après sa réponse.",
+				"TOO_MANY": "La structure a atteint le nombre d’agendas qu’elle peut tenir.",
+				"NO_PLACE": "Le répertoire ne dit pas dans quelle commune se trouve la structure : aucun agenda ne peut y être ouvert."
+			}
+		},
+		"settings": {
+			"lead": "Motifs, horaires et règles de réservation d’un agenda. Les tarifs et les moyens de paiement sont lus sur la page du praticien : lui seul peut les indiquer.",
+			"back": "Revenir aux agendas"
+		},
+		"team": {
+			"secretary": "Secrétaire",
+			"can": {
+				"owner": "Tout : la page, l’équipe, les professionnels, les agendas tenus et leur configuration, le journal des accès, la transmission de la page.",
+				"practitioner": "La page, les horaires, les fermetures et le quotidien des agendas. Ni l’équipe, ni la configuration des agendas, ni le journal des accès.",
+				"assistant": "Les agendas seulement : le jour, la semaine, les demandes, les rendez-vous et les blocages de chaque professionnel. Ni la page, ni l’équipe, ni la configuration."
+			}
+		},
+		"public": {
+			"nextFree": "Prochain créneau libre : {day}, {time}"
 		}
 	},
 	"Teleconsultation": {

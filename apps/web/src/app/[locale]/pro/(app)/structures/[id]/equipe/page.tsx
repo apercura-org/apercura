@@ -7,6 +7,7 @@ import { StructurePage } from "~/components/pro/structures/structure-page";
 import { TeamManager } from "~/components/pro/team-manager";
 import type { Locale } from "~/i18n/routing";
 import { NO_INDEX, resolveLocale } from "~/lib/locale";
+import { structureAgendasEnabled } from "~/server/structures/agendas/config";
 
 export const instant = false;
 
@@ -29,7 +30,13 @@ async function Team({ locale, id }: { locale: Locale; id: string }) {
 			messages={PRO_MESSAGES.team}
 		>
 			{(_structure, userId) => (
-				<TeamManager organizationId={id} userId={userId} kind="structure" replacements={false} />
+				<TeamManager
+					organizationId={id}
+					userId={userId}
+					kind="structure"
+					agendas={structureAgendasEnabled()}
+					replacements={false}
+				/>
 			)}
 		</StructurePage>
 	);

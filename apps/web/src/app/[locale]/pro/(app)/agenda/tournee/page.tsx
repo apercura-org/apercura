@@ -34,7 +34,7 @@ async function Round({
 	if (!homeRoundsEnabled()) notFound();
 	const access = await requireProAccess(locale, ["ready"]);
 	const t = await getTranslations({ locale, namespace: "HomeRounds.page" });
-	const { practice } = await getProContext(access.session.user.id);
+	const { practice, hostedAgendas } = await getProContext(access.session.user.id);
 	const { jour, calendrier } = await searchParams;
 	return (
 		<ProShell
@@ -48,6 +48,7 @@ async function Round({
 				<RoundView
 					organizationId={practice.organizationId}
 					isOwner={practice.isOwner}
+					hosted={hostedAgendas}
 					initialDay={typeof jour === "string" ? jour : undefined}
 					initialCalendarId={typeof calendrier === "string" ? calendrier : null}
 				/>

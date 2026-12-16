@@ -5752,7 +5752,8 @@
 				"alert": "Alerta",
 				"unknown": "{action}",
 				"grant_access": "Acceso abierto",
-				"end_access": "Acceso cerrado"
+				"end_access": "Acceso cerrado",
+				"receive": "Recepción"
 			},
 			"purpose": {
 				"agenda_list": "Agenda",
@@ -5769,7 +5770,9 @@
 				"locum_access_revoked": "Cerrado antes por la consulta",
 				"locum_access_cancelled": "Sustitución cancelada",
 				"locum_access_closed": "Cuenta, consulta o página cerrada",
-				"locum_access_expired": "Fin del periodo"
+				"locum_access_expired": "Fin del periodo",
+				"agenda_handover": "Agenda traspasada a otra organización",
+				"agenda_received": "Agenda traspasada por otra organización"
 			},
 			"records": "{count, plural, one {# ficha} many {# de fichas} other {# fichas}}",
 			"empty": "Todavía no se ha accedido a nada.",
@@ -7803,6 +7806,26 @@
 			"structure_handed_over": {
 				"title": "Se le ha confiado un centro",
 				"body": "Ahora es responsable de la página de {structure}."
+			},
+			"structure_agenda_requested": {
+				"title": "Una agenda que confiar",
+				"body": "{name}: una solicitud sobre una agenda espera su respuesta."
+			},
+			"structure_agenda_accepted": {
+				"title": "Acuerdo sobre una agenda",
+				"body": "{name} ha aceptado: el centro lleva la agenda desde ahora."
+			},
+			"structure_agenda_declined": {
+				"title": "Solicitud rechazada",
+				"body": "{name} ha rechazado: nada cambia."
+			},
+			"structure_agenda_ended": {
+				"title": "Una agenda ha terminado",
+				"body": "{name}: el centro ya no admite reservas en esta agenda. No se cancela ninguna cita ya reservada."
+			},
+			"structure_agenda_handed_over": {
+				"title": "Citas traspasadas a usted",
+				"body": "{name} ya no lleva su agenda: las citas pendientes están ahora en la suya."
 			},
 			"licence_approved": {
 				"title": "Su licencia está aprobada",
@@ -19562,6 +19585,158 @@
 			"body": "Se responde y se publica desde una página verificada de una de estas cinco profesiones. Es gratis, y el correo electrónico de la consulta solo se da una vez aceptado el contacto.",
 			"claim": "Encontrar y reclamar su página",
 			"open": "Su página ya está verificada: abrir los anuncios"
+		}
+	},
+	"StructureAgendas": {
+		"tabs": {
+			"agenda": "Agenda del día",
+			"agendas": "Agendas que lleva"
+		},
+		"agenda": {
+			"metaTitle": "Agenda del centro",
+			"lead": "Las citas de todas las agendas que lleva el centro y las solicitudes pendientes de respuesta.",
+			"professional": "Profesional",
+			"everyone": "Todos los profesionales",
+			"days": "Día mostrado",
+			"choose": "Elija un profesional para añadir una cita, bloquear un horario o ver su semana.",
+			"emptyDay": "No hay nada este día.",
+			"unread": "No se ha podido leer la agenda que lleva {name}. Es posible que falten aquí sus citas.",
+			"over": "El centro ya no lleva esta agenda. Las citas ya reservadas se respetan; no se puede añadir nada.",
+			"backToDay": "Volver al día de todos los profesionales",
+			"none": {
+				"title": "Todavía no hay ninguna agenda",
+				"bodyOwner": "Ofrezca a un profesional que ejerce aquí llevar su agenda. Acepta desde su propio espacio.",
+				"bodyTeam": "La persona responsable del centro aún no ha configurado ninguna agenda.",
+				"action": "Ofrecerse a llevar una agenda"
+			}
+		},
+		"host": {
+			"metaTitle": "Agendas del centro",
+			"lead": "Lleve la agenda que un profesional tiene aquí: su equipo responde a los pacientes y el profesional la ve junto con la suya. Sus otros lugares siguen siendo suyos.",
+			"inviteHeading": "Ofrecerse a llevar una agenda",
+			"reference": "Número RPPS o dirección de la página",
+			"referenceHint": "Su página ya debe estar reclamada: responde desde su propio espacio.",
+			"invite": "Enviar el ofrecimiento",
+			"invited": "Ofrecimiento enviado.",
+			"rateLimited": "Demasiados ofrecimientos hoy. Inténtelo de nuevo mañana.",
+			"listHeading": "Agendas y solicitudes",
+			"empty": "El centro todavía no lleva ninguna agenda.",
+			"status": {
+				"asked": "Ofrecimiento del {date}, sin respuesta",
+				"asking": "Le pide que lleve su agenda, desde el {date}",
+				"declined": "Rechazado",
+				"open": "Reserva en línea abierta",
+				"closed": "Reserva en línea cerrada",
+				"ending": "{count, plural, one {Terminada el {date}, se espera todavía a # paciente} many {Terminada el {date}, se espera todavía a # pacientes} other {Terminada el {date}, se espera todavía a # pacientes}}"
+			},
+			"accept": "Aceptar",
+			"acceptLabel": "Aceptar la solicitud de {name}",
+			"decline": "Rechazar",
+			"declineLabel": "Rechazar la solicitud de {name}",
+			"withdraw": "Retirar",
+			"withdrawLabel": "Retirar el ofrecimiento a {name}",
+			"settings": "Configurar",
+			"end": "Dejar de llevarla",
+			"endLabel": "Dejar de llevar la agenda de {name}",
+			"handOver": "Traspasar los pacientes",
+			"handOverLabel": "Traspasar a {name} los pacientes esperados",
+			"endTitle": "¿Dejar de llevar la agenda de {name}?",
+			"endBody": "{count, plural, =0 {La reserva en línea se cierra. Ya no se espera a nadie.} one {La reserva en línea se cierra. Se espera todavía a # paciente: su cita no se cancela.} many {La reserva en línea se cierra. Se espera todavía a # pacientes: sus citas no se cancelan.} other {La reserva en línea se cierra. Se espera todavía a # pacientes: sus citas no se cancelan.}}",
+			"handOverTitle": "¿Traspasar los pacientes a {name}?",
+			"handOverBody": "{count, plural, one {La cita pendiente (#) pasa a la agenda de su propia consulta. Su equipo ya no podrá leerla.} many {Las # citas pendientes pasan a la agenda de su propia consulta. Su equipo ya no podrá leerlas.} other {Las # citas pendientes pasan a la agenda de su propia consulta. Su equipo ya no podrá leerlas.}}",
+			"outcome": {
+				"label": "Los pacientes que todavía se esperan",
+				"keep": "Conservarlos: su equipo atiende las citas",
+				"handOver": "Traspasarlos a la consulta del profesional"
+			},
+			"cancel": "Cancelar",
+			"done": {
+				"accepted": "Ahora lleva la agenda de {name}. Configúrela y abra después la reserva en línea.",
+				"declined": "Solicitud de {name} rechazada.",
+				"withdrawn": "Ofrecimiento a {name} retirado.",
+				"ended": "Ya no lleva la agenda de {name}.",
+				"ending": "{count, plural, one {La agenda de {name} ya no admite reservas. Queda # cita por atender.} many {La agenda de {name} ya no admite reservas. Quedan # citas por atender.} other {La agenda de {name} ya no admite reservas. Quedan # citas por atender.}}",
+				"handedOver": "{count, plural, one {# cita traspasada a {name}.} many {# citas traspasadas a {name}.} other {# citas traspasadas a {name}.}}"
+			},
+			"errors": {
+				"NOT_FOUND": "Ninguna página de profesional corresponde a este número o a esta dirección.",
+				"NOT_CLAIMED": "Nadie gestiona la página de este profesional: no hay quien responda ni consulta a la que traspasar pacientes.",
+				"ALREADY_INVITED": "Ya hay una solicitud pendiente de respuesta.",
+				"ALREADY_LINKED": "El centro ya lleva esta agenda o todavía espera a sus pacientes.",
+				"DECLINED": "Este profesional lo rechazó hace poco: podrá volver a pedírselo 90 días después de su respuesta.",
+				"TOO_MANY": "El centro ha alcanzado el número de agendas que puede llevar.",
+				"NO_PLACE": "El registro no indica en qué municipio está el centro: no se puede abrir ninguna agenda allí."
+			}
+		},
+		"practitioner": {
+			"heading": "Su agenda llevada por un centro",
+			"lead": "Un centro de salud donde usted ejerce puede llevar la agenda que tiene allí: su equipo responde a los pacientes y lee sus datos, y usted ve esa agenda junto con la suya. La agenda de su consulta sigue siendo suya y nada empieza sin su acuerdo.",
+			"empty": "Ningún centro lleva una agenda para usted.",
+			"status": {
+				"asked": "Su solicitud del {date}, sin respuesta",
+				"asking": "Se ofrece a llevar su agenda allí, desde el {date}",
+				"declined": "Usted lo rechazó",
+				"refused": "Rechazó su solicitud",
+				"open": "Lleva su agenda allí, reserva en línea abierta",
+				"closed": "Lleva su agenda allí, reserva en línea cerrada",
+				"ending": "{count, plural, one {Terminada el {date}, allí se espera todavía a # paciente} many {Terminada el {date}, allí se espera todavía a # pacientes} other {Terminada el {date}, allí se espera todavía a # pacientes}}"
+			},
+			"accept": "Aceptar",
+			"acceptLabel": "Aceptar el ofrecimiento de {name}",
+			"decline": "Rechazar",
+			"declineLabel": "Rechazar el ofrecimiento de {name}",
+			"withdraw": "Retirar",
+			"withdrawLabel": "Retirar la solicitud a {name}",
+			"leave": "Retirarse",
+			"leaveLabel": "Dejar de confiar su agenda a {name}",
+			"acceptTitle": "¿Confiar su agenda allí a {name}?",
+			"acceptBody": "Desde ahora, las citas que se reserven allí pertenecen al centro: su equipo las lee y las modifica, y usted también. Si tiene una agenda propia en ese lugar, deja de admitir reservas. Puede retirarse cuando quiera.",
+			"leaveTitle": "¿Dejar de confiar su agenda a {name}?",
+			"leaveBody": "{count, plural, =0 {El centro ya no admite reservas para usted.} one {El centro ya no admite reservas para usted. Se espera todavía a # paciente: el centro atiende la cita o se la traspasa. No se cancela nada.} many {El centro ya no admite reservas para usted. Se espera todavía a # pacientes: el centro atiende las citas o se las traspasa. No se cancela nada.} other {El centro ya no admite reservas para usted. Se espera todavía a # pacientes: el centro atiende las citas o se las traspasa. No se cancela nada.}}",
+			"outcome": {
+				"label": "{count, plural, one {Ya hay # cita en su propia agenda en ese lugar} many {Ya hay # citas en su propia agenda en ese lugar} other {Ya hay # citas en su propia agenda en ese lugar}}",
+				"keep": "Conservarlas en mi agenda: solo yo las leo",
+				"handOver": "Traspasarlas al centro: su equipo las lee"
+			},
+			"cancel": "Cancelar",
+			"askHeading": "Pedírselo a un centro",
+			"finess": "Número FINESS",
+			"finessHint": "9 caracteres, impresos en la página del centro. También puede pegar la dirección de esa página. Alguien debe gestionar ya esa página.",
+			"moveMine": "Si acepta, traspasarle las citas que ya tengo allí",
+			"ask": "Pedirle que lleve mi agenda",
+			"asked": "Solicitud enviada.",
+			"rateLimited": "Demasiadas solicitudes hoy. Inténtelo de nuevo mañana.",
+			"done": {
+				"accepted": "{name} lleva ahora su agenda allí. Abrirá la reserva en línea cuando esté lista.",
+				"declined": "Ofrecimiento de {name} rechazado. Nada cambia.",
+				"withdrawn": "Solicitud a {name} retirada.",
+				"left": "{name} ya no lleva su agenda.",
+				"leaving": "{count, plural, one {{name} ya no admite reservas para usted. Queda # cita por atender.} many {{name} ya no admite reservas para usted. Quedan # citas por atender.} other {{name} ya no admite reservas para usted. Quedan # citas por atender.}}"
+			},
+			"errors": {
+				"NOT_FOUND": "Ningún centro de salud corresponde a este número o a esta dirección.",
+				"NOT_CLAIMED": "Nadie gestiona todavía la página de este centro: no hay quien responda.",
+				"ALREADY_INVITED": "Ya hay una solicitud pendiente de respuesta.",
+				"ALREADY_LINKED": "Este centro ya lleva su agenda o todavía espera a sus pacientes.",
+				"DECLINED": "Este centro lo rechazó hace poco: podrá volver a pedírselo 90 días después de su respuesta.",
+				"TOO_MANY": "El centro ha alcanzado el número de agendas que puede llevar.",
+				"NO_PLACE": "El registro no indica en qué municipio está el centro: no se puede abrir ninguna agenda allí."
+			}
+		},
+		"settings": {
+			"lead": "Motivos, horarios y reglas de reserva de una agenda. Las tarifas y las formas de pago se leen en la página del profesional: solo él puede indicarlas.",
+			"back": "Volver a las agendas"
+		},
+		"team": {
+			"secretary": "Secretaría",
+			"can": {
+				"owner": "Todo: la página, el equipo, los profesionales, las agendas que lleva el centro y su configuración, el registro de accesos y la transferencia de la página.",
+				"practitioner": "La página, los horarios, los cierres y el día a día de las agendas. Ni el equipo, ni la configuración de las agendas, ni el registro de accesos.",
+				"assistant": "Solo las agendas: el día, la semana, las solicitudes, las citas y los bloqueos de cada profesional. Ni la página, ni el equipo, ni la configuración."
+			}
+		},
+		"public": {
+			"nextFree": "Próxima hora libre: {day}, {time}"
 		}
 	},
 	"Teleconsultation": {

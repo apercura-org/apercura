@@ -8,6 +8,7 @@ import { moveVisits, proposeDay, readRound, setMovable } from "~/server/booking/
 import { readRoundSettings, saveRoundSettings } from "~/server/booking/home-rounds/settings";
 import { bookingRuntime } from "../booking-runtime";
 import { createTRPCRouter, memberProcedure } from "../init";
+import { assertMayHoldAgendas } from "./agenda-access";
 
 const staff = (ctx: {
 	organizationId: string;
@@ -19,29 +20,37 @@ const staff = (ctx: {
 	scope: ctx.agendaScope,
 });
 
+/** A practice's team, or a structure's for the agendas it runs, as `agenda.*` allows them. */
+const agendaMember = (action: "read" | "write" | "open") =>
+	memberProcedure({ agenda: [action] }, { of: "any" }).use(({ ctx, next }) => {
+		assertMayHoldAgendas(ctx);
+		return next();
+	});
+
 const calendar = z.object({ calendarId: z.uuid() });
 const day = calendar.extend({ date: z.iso.date() });
 
 /**
  * Rounds of home visits (FEATURE_HOME_ROUNDS: every procedure answers NOT_FOUND without it), with
  * the rights of the agenda: whoever reads it sees the round, whoever writes in it moves a visit,
- * and the owner chooses how travel is counted.
+ * and the owner chooses how travel is counted. On an agenda a structure runs, these are its team
+ * and the practitioner.
  */
 export const homeRoundsRouter = createTRPCRouter({
-	day: memberProcedure({ agenda: ["read"] })
+	day: agendaMember("read")
 		.input(day)
 		.query(({ ctx, input }) => asTrpc(() => readRound(bookingRuntime(ctx), staff(ctx), input))),
 
-	proposal: memberProcedure({ agenda: ["read"] })
+	proposal: agendaMember("read")
 		.input(day)
 		.query(({ ctx, input }) => asTrpc(() => proposeDay(bookingRuntime(ctx), staff(ctx), input))),
 
-	setMovable: memberProcedure({ agenda: ["write"] })
+	setMovable: agendaMember("write")
 		.input(z.object({ appointmentId: z.uuid(), movable: z.boolean() }))
 		.mutation(({ ctx, input }) => asTrpc(() => setMovable(bookingRuntime(ctx), staff(ctx), input))),
 
 	/** The times the practice confirmed, all of them or none. */
-	move: memberProcedure({ agenda: ["write"] })
+	move: agendaMember("write")
 		.input(
 			calendar.extend({
 				moves: z
@@ -58,13 +67,13 @@ export const homeRoundsRouter = createTRPCRouter({
 		)
 		.mutation(({ ctx, input }) => asTrpc(() => moveVisits(bookingRuntime(ctx), staff(ctx), input))),
 
-	settings: memberProcedure({ agenda: ["open"] })
+	settings: agendaMember("open")
 		.input(calendar)
 		.query(({ ctx, input }) =>
 			asTrpc(() => readRoundSettings(bookingRuntime(ctx), staff(ctx), input.calendarId)),
 		),
 
-	saveSettings: memberProcedure({ agenda: ["open"] })
+	saveSettings: agendaMember("open")
 		.input(calendar.extend({ travelMode: z.enum(TRAVEL_MODES), pace: z.enum(TRAVEL_PACES) }))
 		.mutation(({ ctx, input }) =>
 			asTrpc(() => saveRoundSettings(bookingRuntime(ctx), staff(ctx), input)),

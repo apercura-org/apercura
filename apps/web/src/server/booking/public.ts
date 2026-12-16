@@ -5,7 +5,13 @@ import { siteAddressLine } from "~/server/queries/site-address";
 import { smsOffers } from "~/server/sms/consent";
 import { videoTypeIds } from "~/server/teleconsultation/types";
 import { findCalendar, findType, slotGrid } from "./availability";
-import { BOOKING_LIMITS, bookingEnabled, inBookingMarket, waitlistEnabled } from "./config";
+import {
+	BOOKING_LIMITS,
+	bookingEnabled,
+	inBookingMarket,
+	runnable,
+	waitlistEnabled,
+} from "./config";
 import { BookingError } from "./errors";
 import { areaCommunes } from "./home-visit";
 import { type BookingRuntime, limit } from "./runtime";
@@ -19,7 +25,12 @@ import { type BookingRuntime, limit } from "./runtime";
 /** `booking.options`: the open calendars of a practitioner (or one calendar) and their types. */
 export async function bookingOptions(
 	rt: BookingRuntime,
-	input: { practitionerId?: number | undefined; calendarId?: string | undefined },
+	input: {
+		practitionerId?: number | undefined;
+		calendarId?: string | undefined;
+		/** Only the agendas it holds: a structure may run others of the same practitioner. */
+		organizationId?: string | undefined;
+	},
 ) {
 	if (!bookingEnabled()) {
 		throw new BookingError("BOOKING_DISABLED");
@@ -52,10 +63,12 @@ export async function bookingOptions(
 			and(
 				eq(calendars.status, "open"),
 				inBookingMarket(),
+				runnable(),
 				input.calendarId ? eq(calendars.id, input.calendarId) : undefined,
 				input.practitionerId !== undefined
 					? eq(calendars.practitionerId, input.practitionerId)
 					: undefined,
+				input.organizationId ? eq(calendars.organizationId, input.organizationId) : undefined,
 			),
 		)
 		.orderBy(asc(calendars.createdAt));

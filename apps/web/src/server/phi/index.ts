@@ -301,6 +301,53 @@ export async function readAppointmentPatients(
 	});
 }
 
+/** What is kept of an appointment's patient, under another organization's key and blind indexes. */
+export interface MovedPatient {
+	columns: SealedPatient & { emailBidx: string | null; phoneBidx: string | null };
+	/** Home visit: its `home_visits.commune_bidx`, which the key of each organization makes. */
+	communeBidx: string | null;
+}
+
+/**
+ * Re-encrypts appointments of `audit.organizationId` for `toOrganizationId`, which runs their
+ * agenda from now on: read with the key of the one, sealed with the key of the other, so that the
+ * first can no longer read them and the second can. Both access logs say so. The caller writes the
+ * result with the new `organization_id` in the same transaction, and made sure beforehand that the
+ * destination has its key (`ensureOrganizationKey` takes the pool).
+ */
+export async function moveAppointmentPatients(
+	tx: Executor,
+	audit: AuditContext,
+	toOrganizationId: string,
+	appointmentIds: readonly string[],
+): Promise<Map<string, MovedPatient>> {
+	const moved = new Map<string, MovedPatient>();
+	if (appointmentIds.length === 0) return moved;
+	const patients = await readAppointmentPatients(
+		tx,
+		{ ...audit, purpose: "agenda_handover" },
+		appointmentIds,
+	);
+	for (const [id, patient] of patients) {
+		moved.set(id, {
+			columns: {
+				...(await sealAppointment(tx, toOrganizationId, id, patient)),
+				...patientIndexes(toOrganizationId, {
+					email: patient.email && normalizePatientEmail(patient.email),
+					phone: patient.phone && normalizePatientPhone(patient.phone),
+				}),
+			},
+			communeBidx: patient.commune ? communeIndex(toOrganizationId, patient.commune) : null,
+		});
+	}
+	await writeAudit(
+		tx,
+		{ ...audit, organizationId: toOrganizationId, purpose: "agenda_received" },
+		{ action: "receive", subjectTable: "appointments", subjectIds: [...patients.keys()] },
+	);
+	return moved;
+}
+
 // ---------------------------------------------------------------------------
 // Messages about an appointment
 // ---------------------------------------------------------------------------
@@ -374,6 +421,26 @@ export async function readMessages(
 			createdAt: row.createdAt,
 		}));
 	});
+}
+
+/**
+ * Re-encrypts the messages of appointments that go with `moveAppointmentPatients`, under the same
+ * conditions: the texts by message id, sealed with the key of the organization that receives them.
+ * The log it receives them in already names the appointments.
+ */
+export async function moveAppointmentMessages(
+	tx: Executor,
+	audit: AuditContext,
+	toOrganizationId: string,
+	appointmentIds: readonly string[],
+): Promise<Map<string, string>> {
+	const moved = new Map<string, string>();
+	for (const appointmentId of appointmentIds) {
+		for (const { id, text } of await readMessages(tx, audit, { appointmentId })) {
+			moved.set(id, await sealMessageText(tx, toOrganizationId, id, text));
+		}
+	}
+	return moved;
 }
 
 // ---------------------------------------------------------------------------

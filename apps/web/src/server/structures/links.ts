@@ -24,7 +24,9 @@ export type StructureErrorCode =
 	| "DECLINED"
 	| "TOO_MANY"
 	/** The page cannot go to that person: not a member of the team. */
-	| "NO_SUCH_MEMBER";
+	| "NO_SUCH_MEMBER"
+	/** Neither side's place is in a commune whose time zone is known: no agenda can be there. */
+	| "NO_PLACE";
 
 export class StructureError extends Error {
 	constructor(readonly code: StructureErrorCode) {
@@ -36,10 +38,10 @@ export class StructureError extends Error {
 const nameOf = (page: { firstName: string; lastName: string }) =>
 	`${page.firstName} ${page.lastName}`.trim();
 
-const OWNERS = { organization: ["update" as const] };
+export const OWNERS = { organization: ["update" as const] };
 
 /** The page as the notifications name it, with the organization that owns it, locked or not. */
-async function pageOf(db: Executor, id: number) {
+export async function pageOf(db: Executor, id: number) {
 	const [row] = await db
 		.select({
 			id: practitioners.id,

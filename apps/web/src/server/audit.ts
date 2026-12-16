@@ -32,6 +32,8 @@ export type AuditAction =
 	| "account.delete"
 	| "organization.close"
 	| "structure.transfer"
+	| "structure_agenda.accept"
+	| "structure_agenda.end"
 	| "organization.purge"
 	| "practitioner.purge"
 	| "territory.create"

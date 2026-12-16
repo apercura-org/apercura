@@ -8,6 +8,7 @@ import { PLACES_SHOWN, siteViews } from "~/lib/practitioner-view";
 import { bookingEnabled } from "../booking/config";
 import { cacheTags } from "../cache-tags";
 import { getSql } from "../db";
+import { structuresEnabled } from "../structures/config";
 import type { PlaceRef, PractitionerLink, PractitionerPayload } from "./types";
 
 export type PractitionerPage = {
@@ -85,6 +86,9 @@ export async function getPractitionerPage(
 			p.next_free_at AS "nextFreeAt",
 			(SELECT c.time_zone FROM care.calendars c
 				WHERE c.practitioner_id = p.id AND c.status = 'open'
+					-- An agenda a structure runs takes bookings only while structures do (runnable()).
+					AND (${structuresEnabled()} OR NOT EXISTS (
+						SELECT 1 FROM care.structure_agendas h WHERE h.calendar_id = c.id))
 				ORDER BY c.created_at LIMIT 1) AS "bookingTimeZone"
 		FROM directory.practitioners p
 		JOIN directory.practitioner_pages pg ON pg.practitioner_id = p.id

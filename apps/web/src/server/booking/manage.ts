@@ -367,6 +367,8 @@ export async function rescheduleManaged(
 	try {
 		const result = await practitionerTransaction(rt.db, found.practitionerId, async (tx) => {
 			const row = await lockAppointment(tx, found.id);
+			// Again under the lock: the appointment may have been handed over, its agenda stopped.
+			await findCalendar(tx, row.calendarId, { openOnly: true });
 			const allowed = transition(lifecycleEntry(row), {
 				type: "cancel_by_patient",
 				nowMs,

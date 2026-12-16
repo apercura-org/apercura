@@ -101,7 +101,9 @@ communes a practice serves are its own business.
 
 Members see it with the rights they have on the agenda: the page decrypts the same fields, for the same
 reason, with the same row in the access log and the same limit of readings. The page is for members of
-the practice. The temporary access of a locum has no page of its own here; the procedures hold it to
+the practice; a structure's team has the same round for the
+[agendas it runs](./structures.md#what-goes-with-the-agenda), and the practitioner finds those agendas in
+theirs. The temporary access of a locum has no page of its own here; the procedures hold it to
 its practitioner and dates, like those of the agenda.
 
 **Printing** gives the round alone, without menus. The page reminds that the sheet holds names and

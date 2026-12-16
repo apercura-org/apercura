@@ -26,14 +26,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 	return { title: t("metaTitle"), robots: NO_INDEX };
 }
 
-/** The practice the appointment belongs to: one of the person's own, or one they replace in. */
+/**
+ * Whose agenda the appointment is in: a practice of the person's own, one they replace in, or the
+ * structure that runs their agenda.
+ */
 async function practiceOf(userId: string, appointmentId: string): Promise<string | null> {
-	const [{ practices }, accesses] = await Promise.all([
+	const [{ practices, structures, hostedAgendas }, accesses] = await Promise.all([
 		getProContext(userId),
 		activeAgendaAccess(getDb(), { userId, nowMs: Date.now() }),
 	]);
 	const candidates = new Set(
-		[...practices, ...accesses].map(({ organizationId }) => organizationId),
+		[...practices, ...accesses, ...hostedAgendas, ...structures].map(
+			({ organizationId }) => organizationId,
+		),
 	);
 	for (const organizationId of candidates) {
 		const found = await caller.teleconsultation

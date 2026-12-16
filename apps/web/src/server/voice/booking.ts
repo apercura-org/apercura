@@ -151,6 +151,8 @@ export async function holdByPhone(
 	await ensureOrganizationKey(rt.db, organizationId);
 	try {
 		await practitionerTransaction(rt.db, practitionerId, async (tx) => {
+			// Again under the lock: a structure may have taken the agenda of this place over.
+			await findCalendar(tx, calendar.id, { openOnly: true });
 			await releaseHolds(tx, scope.callId, now, "new_hold");
 			const [live] = await tx
 				.select({ n: count() })

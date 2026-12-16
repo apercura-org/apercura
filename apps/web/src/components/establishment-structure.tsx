@@ -1,5 +1,6 @@
 import { hasOpeningHours } from "@apercura/core/schedule";
 import { getTranslations } from "next-intl/server";
+import { CALENDAR_PARAM, PANEL_PARAM } from "~/components/booking/preselection";
 import { PracticalSection, PresentationSection } from "~/components/owner-sections";
 import { OpeningHours } from "~/components/practitioner/opening-hours";
 import { TextLink } from "~/components/text-link";
@@ -8,6 +9,7 @@ import type { Locale } from "~/i18n/routing";
 import { genderOf, type TaxonomyLabels } from "~/lib/labels";
 import { rhythm, sectionTitle, standaloneLink } from "~/lib/rhythm";
 import { civilDateText } from "~/lib/schedule-text";
+import { slotParts } from "~/lib/slot-format";
 import type { EstablishmentPage, StructureStatements } from "~/server/queries/establishment";
 import type { PlaceHours } from "~/server/schedule/read";
 
@@ -61,7 +63,8 @@ export async function StructureSection({
 
 /**
  * The professionals the structure states, who each agreed: the link to their own page, and to
- * their own booking panel when they take online bookings. Nothing is booked here.
+ * their own booking panel when they take online bookings, with the next free start of the agenda
+ * the structure runs for them. Nothing is booked here.
  */
 export async function StructureProfessionals({
 	professionals,
@@ -73,6 +76,7 @@ export async function StructureProfessionals({
 	locale: Locale;
 }) {
 	const t = await getTranslations({ locale, namespace: "Establishment.structure" });
+	const tAgendas = await getTranslations({ locale, namespace: "StructureAgendas.public" });
 	return (
 		<ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
 			{professionals.map((item) => {
@@ -86,9 +90,20 @@ export async function StructureProfessionals({
 						<span className="text-meta text-ink-muted">
 							{labels.occupation(item.listingSlug, genderOf(item.civilityCode))}
 						</span>
+						{item.here?.nextFreeAt ? (
+							<span className="text-meta text-ink">
+								{tAgendas("nextFree", slotOf(item.here.nextFreeAt, item.here.timeZone, locale))}
+							</span>
+						) : null}
 						{item.bookable ? (
 							<Link
-								href={{ ...page, query: { rdv: "1" } }}
+								// Their agenda here when the structure runs it, whatever other place they have.
+								href={{
+									...page,
+									query: item.here
+										? { [PANEL_PARAM]: "1", [CALENDAR_PARAM]: item.here.calendarId }
+										: { [PANEL_PARAM]: "1" },
+								}}
 								className={`link ${standaloneLink} text-body font-semibold`}
 							>
 								{t("book")}
@@ -100,6 +115,12 @@ export async function StructureProfessionals({
 			})}
 		</ul>
 	);
+}
+
+/** A start as the booking panel writes it, in the place's time zone. */
+function slotOf(startsAt: string, timeZone: string, locale: Locale) {
+	const { dayLabel, time } = slotParts(Date.parse(startsAt), timeZone, locale);
+	return { day: dayLabel, time };
 }
 
 /** Who manages the page, or how the structure's person in charge claims it. */

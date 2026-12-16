@@ -6,6 +6,7 @@ import { cache } from "react";
 import { ORGANIZATION_ROLES } from "./auth/access";
 import { getDb } from "./db";
 import { PRACTICE_SITE_COUNTRY } from "./practice-site/config";
+import { hostedAgendasOf } from "./structures/agendas/access";
 import { structuresEnabled } from "./structures/config";
 
 /**
@@ -60,7 +61,10 @@ export const getProContext = cache(async (userId: string) => {
 		/** The page whose web site the person may publish: the one they own, where sites exist. */
 		ownPracticeSite:
 			practices.find((page) => page.isOwner && page.country === PRACTICE_SITE_COUNTRY) ?? null,
-		/** The structures whose page the person manages; `isOwner` also runs its team. */
+		/**
+		 * The structures whose team the person is in; `isOwner` also runs its team, `canEdit` its page.
+		 * An assistant, so a secretary, only handles its agendas.
+		 */
 		structures: structuresEnabled()
 			? owned
 					.filter((page) => page.idScheme === FR_FINESS_SCHEME)
@@ -69,8 +73,13 @@ export const getProContext = cache(async (userId: string) => {
 						slug,
 						name: lastName,
 						isOwner: roles(role).includes("owner"),
+						canEdit: roles(role).some((name) => ["owner", "practitioner"].includes(name)),
 					}))
 			: [],
+		/** The agendas structures run for the person: shown with those of their own practice. */
+		hostedAgendas: (await hostedAgendasOf(db, { userId, nowMs: Date.now() })).map(
+			({ organizationId, structureName, ending }) => ({ organizationId, structureName, ending }),
+		),
 		/** The practice the agenda pages show (one per person in v1: the first one). */
 		practice: practices[0] ?? null,
 		isPlatformAdmin: row?.isPlatformAdmin === true,

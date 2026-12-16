@@ -16,6 +16,7 @@ import type { Transaction } from "~/server/db-executor";
 import { closeLocumPractice } from "~/server/locum/lifecycle";
 import { withdrawOpenings } from "~/server/openings/openings";
 import { deleteOrganizationKeys, writeAudit } from "~/server/phi";
+import { returnHostedAgendas } from "~/server/structures/agendas/lifecycle";
 import { silenceAssistant } from "~/server/voice/lifecycle";
 import { revokeOrganizationFeeds } from "./feeds";
 import { practitionerLockKey } from "./locks";
@@ -33,7 +34,9 @@ import { closeWaitlist } from "./waitlist/lifecycle";
  *    without an email; its web site is deleted; its replacements are withdrawn or cancelled
  *    (`locum/lifecycle.ts`); its phone assistant answers no more; its subscription is handed to the
  *    jobs to cancel (`billing/lifecycle.ts`); the team loses access (memberships and invitations
- *    deleted).
+ *    deleted). A structure hands what is still to come in the agendas it runs over to the
+ *    practitioners' own practices first (`structures/agendas/lifecycle.ts`): those appointments
+ *    are kept.
  * 2. Then (`finalizeClosures`, by `jobs:tick` and right after the account deletion): once no
  *    email of the practice is waiting in the outbox, or at the latest `CLOSURE_PURGE_DEADLINE_MS`
  *    after the closure, every booking row is deleted (appointments and their patient data,
@@ -86,6 +89,9 @@ export async function closeOrganization(
 		})
 		.onConflictDoNothing();
 	await lockPractitioners(tx, organizationId);
+	// A structure first hands the agendas it runs back to each practitioner's practice: what is
+	// cancelled below is only what nobody else can honour.
+	const returned = await returnHostedAgendas(tx, { organizationId, actor, nowMs });
 
 	await tx
 		.update(calendars)
@@ -163,7 +169,13 @@ export async function closeOrganization(
 	await tx.delete(practiceSites).where(eq(practiceSites.organizationId, organizationId));
 	await tx.delete(invitation).where(eq(invitation.organizationId, organizationId));
 	await tx.delete(member).where(eq(member.organizationId, organizationId));
-	return { cancelled, notified, feeds };
+	return {
+		cancelled,
+		notified,
+		feeds,
+		/** Practitioners whose agenda a structure gave back: their pages offer other slots now. */
+		returned,
+	};
 }
 
 /**

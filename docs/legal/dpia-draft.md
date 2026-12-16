@@ -143,6 +143,11 @@ advertising, no resale of data.
 - Stated by a structure with `FEATURE_STRUCTURES` on (off by default; `structure_professionals`):
   that a practitioner works there, public on both pages only once the practitioner accepted, and
   until either side ends it.
+- Agreed between a structure and a practitioner with `FEATURE_BOOKING` on too (`structure_agendas`):
+  that the structure runs the practitioner's agenda there. The structure then reads the patients of
+  that agenda in place of the practice, and the practitioner reads them too. Appointments that
+  change hands are encrypted again under the key of the organization that receives them, and both
+  access logs record it ([who reads what](../structures.md#who-can-read-what)).
 - Computed: slug, indexability, next free slot (when booking is open), status (active, removed,
   withheld during an objection; `suppressed` only for the bare row an owner's claim or an
   agenda still holds after a removal, see P5).
@@ -281,6 +286,7 @@ IPv6 /48, `apps/web/src/server/auth/client-ip.ts`, rows stored before truncated 
 | Copies held by third parties (mailboxes, calendar apps)                                                   | Outside the publisher's control; the calendar feed covers the last 30 and next 120 days                                                                                                                                                                                             | `booking/ics-feed.ts`                                                                                                                         |
 | Practice site of a page                                                                                   | Until the owner deletes their account, the practice closes or the page is removed; public only while published                                                                                                                                                                      | `account/service.ts`, `booking/closure.ts`, `directory.purge_suppressed_practitioners`                                                        |
 | Professionals a structure invites or presents                                                             | Accepted: until either side ends it, or one of the two pages loses its owner or is removed. Not answered, declined or left: 90 days                                                                                                                                                 | `structures/lifecycle.ts`, `jobs:tick requests`, `directory.purge_suppressed_practitioners` (migration 0069)                                  |
+| Agendas a structure runs for a practitioner                                                               | Until either side ends it and the last patient expected has come; at once when one side closes or the page goes. Not answered or declined: 90 days                                                                                                                                  | `structures/agendas/lifecycle.ts`, `jobs:tick requests`                                                                                       |
 
 ### 1.7 Supporting assets
 

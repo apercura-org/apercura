@@ -42,7 +42,10 @@ can open it again. Cancelled, declined and lapsed appointments take no new messa
 
 Anybody who sees the appointment in the agenda sees its messages: the owner, the practitioners and
 the assistants of the practice, and a locum with a temporary access, only for the appointments that
-access covers. A page or a structure's role gives no right to them.
+access covers. On an [agenda a structure runs](./structures.md#agendas-a-structure-runs), those are the
+structure's team and the practitioner, who open the conversation from the appointment or from the
+notification: the list **Patients' messages** is for practices only. Managing a page without its
+agenda gives no right to them.
 
 ## Alerts
 
@@ -57,6 +60,7 @@ access covers. A page or a structure's role gives no right to them.
   holds neither the text, nor the name of the patient, nor that of the practitioner.
 - One alert until the conversation is read: ten messages in a row make one e-mail. For the
   practice, the first member who opens it settles the alert of the others.
+- On an agenda a structure runs, its team and the practitioner are alerted, like a practice's team.
 
 ## Limits
 
@@ -85,6 +89,8 @@ the read-only database role have no access to either table.
   the retention set for the agenda (30 to 365 days), by `jobs:tick purge`, whether or not the
   feature is on.
 - Closing a practice deletes them with its appointments, then destroys its data keys.
+- An appointment handed over between a practice and a structure takes its messages along, encrypted
+  again under the key of the one that receives it. The other can no longer read them.
 - A member who deletes their account leaves the messages to the practice, without their name.
 - The copy of an account's data holds the messages that account wrote in the practices it is still
   a member of; never those of the patients, nor who they are.

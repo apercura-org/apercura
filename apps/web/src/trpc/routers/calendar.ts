@@ -5,6 +5,7 @@ import {
 	addException,
 	agendaOverview,
 	createCalendar,
+	hostedOverview,
 	listCalendars,
 	presetsFor,
 	removeException,
@@ -16,15 +17,22 @@ import {
 	suggestAreaAround,
 	updateCalendar,
 } from "~/server/booking/calendar-settings";
-import { asTrpc } from "~/server/booking/errors";
+import { asTrpc, BookingError } from "~/server/booking/errors";
 import { agendaRequirements } from "~/server/booking/gate";
 import { searchCommunes } from "~/server/booking/home-visit";
 import { feedUrl } from "~/server/booking/ics-feed";
 import { bookingRuntime } from "../booking-runtime";
 import { createTRPCRouter, memberProcedure } from "../init";
+import { assertMayHoldAgendas } from "./agenda-access";
 
 /** Owners only: opening and configuring the agenda (`agenda:open`). */
-const owner = memberProcedure({ agenda: ["open"] });
+const practiceOwner = memberProcedure({ agenda: ["open"] });
+
+/** Or a structure's owner, for the agendas it runs: it is given them, it never creates one. */
+const owner = memberProcedure({ agenda: ["open"] }, { of: "any" }).use(({ ctx, next }) => {
+	assertMayHoldAgendas(ctx);
+	return next();
+});
 
 const localTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$|^24:00$/);
 const localDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -77,18 +85,21 @@ const typeIds = z.array(z.uuid()).max(50).optional();
 export const calendarRouter = createTRPCRouter({
 	list: owner.query(({ ctx }) => listCalendars(ctx.db(), ctx.organizationId)),
 
-	/** The settings page: places with their time zone, calendars, presets and the agenda gate. */
+	/**
+	 * The settings page: places with their time zone, calendars, presets and the agenda gate. A
+	 * structure names the agenda: it sets up one practitioner's at a time.
+	 */
 	overview: owner
-		.input(z.object({ locale: z.enum(LOCALES) }))
+		.input(z.object({ locale: z.enum(LOCALES), calendarId: z.uuid().optional() }))
 		.query(({ ctx, input }) =>
-			asTrpc(() =>
-				agendaOverview(
-					ctx.db(),
-					ctx.organizationId,
-					input.locale,
-					new Date((ctx.now ?? Date.now)()),
-				),
-			),
+			asTrpc(async () => {
+				const now = new Date((ctx.now ?? Date.now)());
+				if (!ctx.isStructure) {
+					return agendaOverview(ctx.db(), ctx.organizationId, input.locale, now);
+				}
+				if (!input.calendarId) throw new BookingError("NOT_FOUND");
+				return hostedOverview(ctx.db(), ctx.organizationId, input.calendarId, now);
+			}),
 		),
 
 	/** Issues a new private feed link (the old one stops working). The URL is shown once. */
@@ -110,19 +121,19 @@ export const calendarRouter = createTRPCRouter({
 		),
 
 	/** What opening the agenda still needs: verified claim, fees, payment methods. */
-	requirements: owner
+	requirements: practiceOwner
 		.input(z.object({ practitionerId: z.number().int().positive() }))
 		.query(({ ctx, input }) =>
 			agendaRequirements(ctx.db(), ctx.organizationId, input.practitionerId),
 		),
 
-	presets: owner
+	presets: practiceOwner
 		.input(z.object({ practitionerId: z.number().int().positive(), locale: z.enum(LOCALES) }))
 		.query(({ ctx, input }) =>
 			asTrpc(() => presetsFor(ctx.db(), ctx.organizationId, input.practitionerId, input.locale)),
 		),
 
-	create: owner
+	create: practiceOwner
 		.input(
 			z.object({
 				practitionerId: z.number().int().positive(),

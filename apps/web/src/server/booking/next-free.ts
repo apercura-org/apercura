@@ -1,27 +1,37 @@
 import { computeSlots, MAX_SLOT_DAYS } from "@apercura/core/booking";
 import { instantToLocalDate } from "@apercura/core/time";
 import type { Database } from "@apercura/db";
-import { appointmentTypes, calendars } from "@apercura/db/schema";
+import { appointmentTypes, calendars, structureAgendas } from "@apercura/db/schema";
 import { and, asc, eq, sql } from "drizzle-orm";
 import { cacheTags } from "~/server/cache-tags";
 import type { Executor } from "~/server/db-executor";
+import { structuresEnabled } from "~/server/structures/config";
 import { slotQuery } from "./availability";
+import { runnable } from "./config";
 import type { BookingRuntime } from "./runtime";
 import { at } from "./sql-time";
 
 /** How far ahead the "next free slot" of result cards looks (two engine calls). */
 export const NEXT_FREE_LOOKAHEAD_DAYS = 2 * MAX_SLOT_DAYS;
 
-/** The earliest bookable start of a practitioner over all their open calendars, or null. */
+/** The earliest bookable start of a practitioner over all their open calendars (or one), or null. */
 export async function computeNextFree(
 	db: Executor,
 	practitionerId: number,
 	nowMs: number,
+	calendarId?: string,
 ): Promise<Date | null> {
 	const open = await db
 		.select()
 		.from(calendars)
-		.where(and(eq(calendars.practitionerId, practitionerId), eq(calendars.status, "open")));
+		.where(
+			and(
+				eq(calendars.practitionerId, practitionerId),
+				eq(calendars.status, "open"),
+				calendarId ? eq(calendars.id, calendarId) : undefined,
+				runnable(),
+			),
+		);
 	let best: number | null = null;
 	for (const calendar of open) {
 		const types = await db
@@ -50,9 +60,34 @@ export async function computeNextFree(
 }
 
 /**
+ * The next free start of each agenda a structure runs for the practitioner: what the structure's
+ * page prints. Returns whether one changed.
+ */
+async function refreshHostedNextFree(db: Database, practitionerId: number, nowMs: number) {
+	if (!structuresEnabled()) return false;
+	const hosted = await db
+		.select({
+			id: structureAgendas.id,
+			calendarId: structureAgendas.calendarId,
+			nextFreeAt: structureAgendas.nextFreeAt,
+		})
+		.from(structureAgendas)
+		.where(eq(structureAgendas.practitionerId, practitionerId));
+	let changed = false;
+	for (const { id, calendarId, nextFreeAt } of hosted) {
+		if (!calendarId) continue;
+		const next = await computeNextFree(db, practitionerId, nowMs, calendarId);
+		if (next?.getTime() === nextFreeAt?.getTime()) continue;
+		await db.update(structureAgendas).set({ nextFreeAt: next }).where(eq(structureAgendas.id, id));
+		changed = true;
+	}
+	return changed;
+}
+
+/**
  * Recomputes `directory.practitioners.next_free_at` through the narrow SQL function
- * `directory.set_next_free_at` (the only write the booking module makes to the directory).
- * Returns whether the value changed.
+ * `directory.set_next_free_at` (the only write the booking module makes to the directory), and
+ * that of the agendas a structure runs for the practitioner. Returns whether a value changed.
  */
 export async function refreshNextFree(
 	db: Database,
@@ -63,7 +98,8 @@ export async function refreshNextFree(
 	const rows = await db.execute<{ changed: boolean }>(
 		sql`select directory.set_next_free_at(${practitionerId}::integer, ${at(next)}) as changed`,
 	);
-	return rows[0]?.changed === true;
+	const hosted = await refreshHostedNextFree(db, practitionerId, nowMs);
+	return rows[0]?.changed === true || hosted;
 }
 
 /**

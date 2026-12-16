@@ -23,9 +23,11 @@ const structure = (permissions: Permissions) =>
 const anyTeam = (permissions: Permissions) =>
 	({ access: "member", permissions, of: "any" }) as const;
 
-const AGENDA_READ = member({ agenda: ["read"] });
-const AGENDA_WRITE = member({ agenda: ["write"] });
-const AGENDA_OWNER = member({ agenda: ["open"] });
+const AGENDA_READ = anyTeam({ agenda: ["read"] });
+const AGENDA_WRITE = anyTeam({ agenda: ["write"] });
+const AGENDA_OWNER = anyTeam({ agenda: ["open"] });
+/** Of a practice alone: a structure is given its agendas, and links nobody's own calendar. */
+const PRACTICE_AGENDA_OWNER = member({ agenda: ["open"] });
 const PAGE_READ = member({ page: ["read"] });
 const PAGE_WRITE = member({ page: ["update"] });
 const LOCUM_READ = member({ locum: ["read"] });
@@ -99,9 +101,9 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"calendar.overview": AGENDA_OWNER,
 	"calendar.rotateFeed": AGENDA_OWNER,
 	"calendar.revokeFeed": AGENDA_OWNER,
-	"calendar.requirements": AGENDA_OWNER,
-	"calendar.presets": AGENDA_OWNER,
-	"calendar.create": AGENDA_OWNER,
+	"calendar.requirements": PRACTICE_AGENDA_OWNER,
+	"calendar.presets": PRACTICE_AGENDA_OWNER,
+	"calendar.create": PRACTICE_AGENDA_OWNER,
 	"calendar.update": AGENDA_OWNER,
 	"calendar.setStatus": AGENDA_OWNER,
 	"calendar.saveType": AGENDA_OWNER,
@@ -110,14 +112,14 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"calendar.removeException": AGENDA_OWNER,
 	"calendar.searchCommunes": AGENDA_OWNER,
 	"calendar.communesAround": AGENDA_OWNER,
-	"calendarSync.status": AGENDA_OWNER,
-	"calendarSync.linkIcs": AGENDA_OWNER,
-	"calendarSync.linkCaldav": AGENDA_OWNER,
-	"calendarSync.startAccount": AGENDA_OWNER,
-	"calendarSync.remoteCalendars": AGENDA_OWNER,
-	"calendarSync.choose": AGENDA_OWNER,
-	"calendarSync.refresh": AGENDA_OWNER,
-	"calendarSync.unlink": AGENDA_OWNER,
+	"calendarSync.status": PRACTICE_AGENDA_OWNER,
+	"calendarSync.linkIcs": PRACTICE_AGENDA_OWNER,
+	"calendarSync.linkCaldav": PRACTICE_AGENDA_OWNER,
+	"calendarSync.startAccount": PRACTICE_AGENDA_OWNER,
+	"calendarSync.remoteCalendars": PRACTICE_AGENDA_OWNER,
+	"calendarSync.choose": PRACTICE_AGENDA_OWNER,
+	"calendarSync.refresh": PRACTICE_AGENDA_OWNER,
+	"calendarSync.unlink": PRACTICE_AGENDA_OWNER,
 	"sms.settings": AGENDA_OWNER,
 	"sms.update": AGENDA_OWNER,
 
@@ -147,7 +149,7 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"team.accept": MFA,
 	"team.decline": MFA,
 
-	"audit.list": member({ audit: ["read"] }),
+	"audit.list": anyTeam({ audit: ["read"] }),
 
 	"claims.mine": MFA,
 	"claims.preview": MFA,
@@ -205,6 +207,14 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"structures.close": structure({ organization: ["delete"] }),
 	"structures.ofPractice": ORGANIZATION,
 	"structures.answer": ORGANIZATION,
+	"structureAgendas.ofStructure": structure({ organization: ["update"] }),
+	"structureAgendas.invite": structure({ organization: ["update"] }),
+	"structureAgendas.answerRequest": structure({ organization: ["update"] }),
+	"structureAgendas.end": structure({ organization: ["update"] }),
+	"structureAgendas.ofPractice": ORGANIZATION,
+	"structureAgendas.ask": ORGANIZATION,
+	"structureAgendas.answer": ORGANIZATION,
+	"structureAgendas.leave": ORGANIZATION,
 
 	"gdpr.requestRemoval": PUBLIC,
 	"gdpr.report": PUBLIC,

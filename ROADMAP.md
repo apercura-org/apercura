@@ -121,8 +121,8 @@ test, reflow at 390 px and a Lighthouse CI score of 100. What is left is manual:
 4. **Pages managed by their structure**: the first slice is built, off by default
    (`FEATURE_STRUCTURES`): a French health centre or multi-professional practice (MSP) claims its
    establishment page, edits it with its team and presents the practitioners who agree to it
-   ([docs](./docs/public-site.md#pages-managed-by-their-structure)). Next: the agendas a structure
-   hosts for its practitioners. Then: another proof for the structures without a phone number in the
+   ([docs](./docs/public-site.md#pages-managed-by-their-structure)), and runs the agenda of those who
+   agree, with `FEATURE_BOOKING` ([docs](./docs/structures.md)). Next: another proof for the structures without a phone number in the
    register (the Assurance Maladie's list that completes FINESS+ covers the health centres, not the
    MSPs), clinics, and other countries.
 5. **Locum marketplace**: its first two slices are built, off by default (`FEATURE_LOCUM`). What it does

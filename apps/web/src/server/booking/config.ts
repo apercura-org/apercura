@@ -3,6 +3,7 @@ import { calendars, practitioners } from "@apercura/db/schema";
 import { inArray, type SQL, sql } from "drizzle-orm";
 import { type Locale, marketOf } from "~/i18n/locales";
 import type { RateLimitRule } from "~/server/rate-limit";
+import { structuresEnabled } from "~/server/structures/config";
 
 /**
  * The markets whose practitioners can be booked online (the country adapters' `features.booking`):
@@ -16,6 +17,17 @@ export const BOOKING_COUNTRIES: readonly string[] = Object.values(COUNTRY_ADAPTE
 /** Condition on `care.calendars`: its practitioner belongs to a market with online booking. */
 export function inBookingMarket(): SQL {
 	return sql`${calendars.practitionerId} IN (SELECT ${practitioners.id} FROM ${practitioners} WHERE ${inArray(practitioners.country, [...BOOKING_COUNTRIES])})`;
+}
+
+/**
+ * Condition on `care.calendars`: not an agenda a structure runs while FEATURE_STRUCTURES is off.
+ * Nobody could answer its patients then (the structure's pages and procedures are closed), so it
+ * takes no booking. Undefined, so absent from the query, while the feature is on.
+ */
+export function runnable(): SQL | undefined {
+	return structuresEnabled()
+		? undefined
+		: sql`NOT EXISTS (SELECT 1 FROM care.structure_agendas hosted WHERE hosted.calendar_id = ${calendars.id})`;
 }
 
 /** Booking limits (plan §9). Kept together so tests and docs read the same numbers. */

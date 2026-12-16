@@ -25,13 +25,16 @@ import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { createTranslator } from "next-intl";
 import { messagesFor } from "~/i18n/catalogs";
 import type { Locale } from "~/i18n/locales";
+import type { Executor, Transaction } from "~/server/db-executor";
 import { hashOpaqueToken, newOpaqueToken } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
+import { hostedPlaces, hostingOf } from "~/server/structures/agendas/access";
 import { findCalendar } from "./availability";
 import { homeRoundsEnabled, patientMessagesEnabled, waitlistEnabled } from "./config";
 import { BookingError, isUniqueViolation } from "./errors";
 import { agendaRequirements } from "./gate";
 import { areaCommunes, assertKnownCommunes, communesAround } from "./home-visit";
+import { practitionerTransaction } from "./locks";
 import { refreshNextFreeFor } from "./next-free";
 import type { BookingRuntime } from "./runtime";
 import { closeWaitlist } from "./waitlist/lifecycle";
@@ -142,6 +145,33 @@ export async function listCalendars(db: Database, organizationId: string) {
 	}));
 }
 
+/** The reasons a new calendar starts with. */
+export async function addPresets(
+	tx: Transaction,
+	calendar: { id: string; organizationId: string },
+	presets: Awaited<ReturnType<typeof presetsFor>>,
+	homeCommunes: string[],
+) {
+	if (presets.length === 0) return;
+	await tx.insert(appointmentTypes).values(
+		presets.map((preset, position) => ({
+			organizationId: calendar.organizationId,
+			calendarId: calendar.id,
+			name: preset.name,
+			durationMin: preset.durationMin,
+			beforeMin: preset.beforeMin,
+			afterMin: preset.afterMin,
+			audience: preset.audience,
+			location: preset.location,
+			travelMin: preset.location === "home" ? preset.travelMin : 0,
+			serviceAreaCodes: preset.location === "home" ? homeCommunes : [],
+			active: preset.location !== "home",
+			position,
+			presetKey: preset.nameKey,
+		})),
+	);
+}
+
 /**
  * Creates a draft calendar for a practitioner of the organization at one of their sites. The
  * time zone comes from the site's department (overseas departments have their own).
@@ -212,29 +242,11 @@ export async function createCalendar(
 				(site.placeKind === "commune" || site.placeKind === "arrondissement")
 					? [site.placeCode]
 					: [];
-			if (presets.length > 0) {
-				await tx.insert(appointmentTypes).values(
-					presets.map((preset, position) => ({
-						organizationId,
-						calendarId: calendar.id,
-						name: preset.name,
-						durationMin: preset.durationMin,
-						beforeMin: preset.beforeMin,
-						afterMin: preset.afterMin,
-						audience: preset.audience,
-						location: preset.location,
-						travelMin: preset.location === "home" ? preset.travelMin : 0,
-						serviceAreaCodes: preset.location === "home" ? siteCommune : [],
-						active: preset.location !== "home",
-						position,
-						presetKey: preset.nameKey,
-					})),
-				);
-			}
+			await addPresets(tx, calendar, presets, siteCommune);
 			return calendar;
 		});
 	} catch (error) {
-		if (isUniqueViolation(error, "calendars_practitioner_site_uq")) {
+		if (isUniqueViolation(error, "calendars_practitioner_site_org_uq")) {
 			throw new BookingError("IDEMPOTENCY_CONFLICT", "CALENDAR_EXISTS");
 		}
 		throw error;
@@ -262,6 +274,27 @@ export async function updateCalendar(
 }
 
 /**
+ * Whether an agenda may open where it is: one a structure runs, while the agreement with its
+ * practitioner stands; a practice's, where no structure runs one, since one agenda takes bookings
+ * at a place. Returns what it is to its organization (`hostingOf`).
+ */
+async function assertMayOpen(
+	db: Executor,
+	calendar: { id: string; organizationId: string; practitionerId: number; siteId: number },
+) {
+	const hosting = await hostingOf(db, calendar);
+	if (
+		hosting === "over" ||
+		hosting === "ending" ||
+		(hosting === null &&
+			(await hostedPlaces(db, calendar.practitionerId)).includes(calendar.siteId))
+	) {
+		throw new BookingError("AGENDA_NOT_READY");
+	}
+	return hosting;
+}
+
+/**
  * Opens (`open`) or pauses the online agenda. Opening requires the agenda requirements (verified
  * claim, fees and payment methods), at least one active type and one opening window.
  */
@@ -273,9 +306,11 @@ export async function setCalendarStatus(
 ) {
 	const calendar = await findCalendar(rt.db, calendarId, { organizationId });
 	if (status === "open") {
+		const hosting = await assertMayOpen(rt.db, calendar);
+		// A structure does not own the page its agenda opens on: what the practitioner states there.
 		const requirements = await agendaRequirements(
 			rt.db,
-			organizationId,
+			hosting === "accepted" ? null : organizationId,
 			calendar.practitionerId,
 			new Date(rt.nowMs()),
 		);
@@ -303,13 +338,25 @@ export async function setCalendarStatus(
 			throw new BookingError("AGENDA_NOT_READY");
 		}
 	}
-	await rt.db
-		.update(calendars)
-		.set({
-			status,
-			...(status === "open" && !calendar.openedAt ? { openedAt: new Date(rt.nowMs()) } : {}),
-		})
-		.where(eq(calendars.id, calendar.id));
+	try {
+		await practitionerTransaction(rt.db, calendar.practitionerId, async (tx) => {
+			// Again under the lock: an agreement may have started or ended in the meantime.
+			if (status === "open") await assertMayOpen(tx, calendar);
+			await tx
+				.update(calendars)
+				.set({
+					status,
+					...(status === "open" && !calendar.openedAt ? { openedAt: new Date(rt.nowMs()) } : {}),
+				})
+				.where(eq(calendars.id, calendar.id));
+		});
+	} catch (error) {
+		// The other side opened its own at this place in the meantime.
+		if (isUniqueViolation(error, "calendars_open_place_uq")) {
+			throw new BookingError("AGENDA_NOT_READY");
+		}
+		throw error;
+	}
 	// Opening or pausing changes what the practitioner's page offers even when the slot does not.
 	await refreshNextFreeFor(rt, calendar.practitionerId, { force: true });
 	return { status };
@@ -651,20 +698,66 @@ export async function agendaOverview(
 		}
 		bookableSites.push({ ...row, timeZone });
 	}
-	const [calendarList, presets, requirements] = await Promise.all([
+	const [calendarList, presets, requirements, hosted] = await Promise.all([
 		listCalendars(db, organizationId),
 		presetsFor(db, organizationId, practitioner.id, locale),
 		agendaRequirements(db, organizationId, practitioner.id, now),
+		hostedPlaces(db, practitioner.id),
 	]);
 	return {
 		practitionerId: practitioner.id,
-		sites: bookableSites,
+		// A place whose agenda a structure runs is not theirs to set up; an agenda they already had
+		// there stays listed, paused, for what it still holds.
+		sites: bookableSites.filter(
+			({ siteId }) =>
+				!hosted.includes(siteId) || calendarList.some((calendar) => calendar.siteId === siteId),
+		),
 		calendars: calendarList,
 		presets,
 		requirements,
 		/** Whether calendars have the switch "Offer the waiting list" (FEATURE_WAITLIST). */
 		waitlistOffered: waitlistEnabled(),
 		/** Whether they have "Patients may write to the practice" (FEATURE_PATIENT_MESSAGES). */
+		patientMessagesOffered: patientMessagesEnabled(),
+	};
+}
+
+/**
+ * `calendar.overview` of an agenda a structure runs: the same, for that calendar only. The fees,
+ * the payment methods and the verified claim are read from the practitioner's own page.
+ */
+export async function hostedOverview(
+	db: Database,
+	organizationId: string,
+	calendarId: string,
+	now: Date,
+) {
+	const calendar = await findCalendar(db, calendarId, { organizationId });
+	if ((await hostingOf(db, calendar)) !== "accepted") throw new BookingError("NOT_FOUND");
+	const [site] = await db
+		.select({
+			siteId: sites.id,
+			name: sql<string | null>`coalesce(${sites.name}, ${sites.finessName})`,
+			addressLine: siteAddressLine,
+			postcode: sites.postcode,
+			placeName: places.name,
+			departmentCode: places.departmentCode,
+		})
+		.from(sites)
+		.leftJoin(places, eq(places.id, sites.placeId))
+		.where(eq(sites.id, calendar.siteId));
+	const [calendarList, requirements] = await Promise.all([
+		listCalendars(db, organizationId),
+		agendaRequirements(db, null, calendar.practitionerId, now),
+	]);
+	const bookableSites: SetupSite[] = site ? [{ ...site, timeZone: calendar.timeZone }] : [];
+	return {
+		practitionerId: calendar.practitionerId,
+		sites: bookableSites,
+		calendars: calendarList.filter((item) => item.id === calendar.id),
+		presets: [] as Awaited<ReturnType<typeof presetsFor>>,
+		requirements,
+		waitlistOffered: waitlistEnabled(),
 		patientMessagesOffered: patientMessagesEnabled(),
 	};
 }

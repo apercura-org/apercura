@@ -63,6 +63,30 @@ export const NOTIFICATION_KINDS = {
 		topic: "account",
 		params: z.strictObject({ structure: publicName }),
 	}),
+	/** A structure offers to run a practitioner's agenda there, or they ask it to. */
+	structure_agenda_requested: define({
+		topic: "account",
+		params: z.strictObject({ name: publicName }),
+	}),
+	/** The other side agreed: the structure runs the agenda from now on. */
+	structure_agenda_accepted: define({
+		topic: "account",
+		params: z.strictObject({ name: publicName }),
+	}),
+	structure_agenda_declined: define({
+		topic: "account",
+		params: z.strictObject({ name: publicName }),
+	}),
+	/** It is over; the structure honours what was already booked. */
+	structure_agenda_ended: define({
+		topic: "account",
+		params: z.strictObject({ name: publicName }),
+	}),
+	/** To the practitioner: it is over, and their own practice has the appointments still to come. */
+	structure_agenda_handed_over: define({
+		topic: "account",
+		params: z.strictObject({ name: publicName }),
+	}),
 	/** A student's licence: they may take replacements until its last day. */
 	licence_approved: define({ topic: "account", params: z.strictObject({}) }),
 	/** The reason is on the licence's page and in the email, as for a claim. */

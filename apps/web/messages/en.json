@@ -5754,7 +5754,8 @@
 				"alert": "Alert",
 				"unknown": "{action}",
 				"grant_access": "Access opened",
-				"end_access": "Access closed"
+				"end_access": "Access closed",
+				"receive": "Received"
 			},
 			"purpose": {
 				"agenda_list": "Agenda",
@@ -5771,7 +5772,9 @@
 				"locum_access_revoked": "Closed early by the practice",
 				"locum_access_cancelled": "Replacement cancelled",
 				"locum_access_closed": "Account, practice or page closed",
-				"locum_access_expired": "End of the period"
+				"locum_access_expired": "End of the period",
+				"agenda_handover": "Agenda handed over to another organisation",
+				"agenda_received": "Agenda handed over by another organisation"
 			},
 			"records": "{count, plural, one {# record} other {# records}}",
 			"empty": "Nothing has been accessed yet.",
@@ -7805,6 +7808,26 @@
 			"structure_handed_over": {
 				"title": "An establishment is yours to manage",
 				"body": "You are now in charge of the page of {structure}."
+			},
+			"structure_agenda_requested": {
+				"title": "An agenda to run",
+				"body": "{name}: a request about running an agenda is waiting for your answer."
+			},
+			"structure_agenda_accepted": {
+				"title": "Agenda agreed",
+				"body": "{name} agreed: the establishment runs the agenda from now on."
+			},
+			"structure_agenda_declined": {
+				"title": "Request declined",
+				"body": "{name} declined: nothing changes."
+			},
+			"structure_agenda_ended": {
+				"title": "An agenda has ended",
+				"body": "{name}: the establishment no longer takes bookings in this agenda. Nothing already booked is cancelled."
+			},
+			"structure_agenda_handed_over": {
+				"title": "Appointments handed over to you",
+				"body": "{name} no longer runs your agenda: the appointments to come are now in your own."
 			},
 			"licence_approved": {
 				"title": "Your licence is approved",
@@ -19564,6 +19587,158 @@
 			"body": "Openings are answered and published from a verified page of one of these five professions. It is free, and the practice’s e-mail address is given only once it accepts the contact.",
 			"claim": "Find and claim your page",
 			"open": "Your page is already verified: open the openings"
+		}
+	},
+	"StructureAgendas": {
+		"tabs": {
+			"agenda": "Today’s agenda",
+			"agendas": "Agendas it runs"
+		},
+		"agenda": {
+			"metaTitle": "Agenda of the establishment",
+			"lead": "The appointments of every agenda the establishment runs, and the requests waiting for an answer.",
+			"professional": "Professional",
+			"everyone": "All professionals",
+			"days": "Day shown",
+			"choose": "Choose a professional to add an appointment, block a time or see their week.",
+			"emptyDay": "Nothing on this day.",
+			"unread": "The agenda run by {name} could not be read. Its appointments may be missing here.",
+			"over": "The establishment no longer runs this agenda. What is already booked is honoured; nothing can be added.",
+			"backToDay": "Back to the day of every professional",
+			"none": {
+				"title": "No agenda yet",
+				"bodyOwner": "Offer a practitioner who works here to run their agenda. They accept from their own space.",
+				"bodyTeam": "The person in charge of the establishment has not set up any agenda yet.",
+				"action": "Offer to run an agenda"
+			}
+		},
+		"host": {
+			"metaTitle": "Agendas of the establishment",
+			"lead": "Run the agenda a practitioner has here: your team answers their patients, and they see it with their own agenda. Their other places stay theirs.",
+			"inviteHeading": "Offer to run an agenda",
+			"reference": "RPPS number or page address",
+			"referenceHint": "Their page must already be claimed: they answer from their own space.",
+			"invite": "Send the offer",
+			"invited": "Offer sent.",
+			"rateLimited": "Too many offers today. Try again tomorrow.",
+			"listHeading": "Agendas and requests",
+			"empty": "The establishment runs no agenda yet.",
+			"status": {
+				"asked": "Offer sent on {date}, not answered yet",
+				"asking": "Asks you to run their agenda, since {date}",
+				"declined": "Declined",
+				"open": "Online booking open",
+				"closed": "Online booking closed",
+				"ending": "{count, plural, one {Ended on {date}, # patient still expected} other {Ended on {date}, # patients still expected}}"
+			},
+			"accept": "Accept",
+			"acceptLabel": "Accept the request of {name}",
+			"decline": "Decline",
+			"declineLabel": "Decline the request of {name}",
+			"withdraw": "Withdraw",
+			"withdrawLabel": "Withdraw the offer to {name}",
+			"settings": "Set up",
+			"end": "Stop running it",
+			"endLabel": "Stop running the agenda of {name}",
+			"handOver": "Hand the patients over",
+			"handOverLabel": "Hand the patients expected over to {name}",
+			"endTitle": "Stop running the agenda of {name}?",
+			"endBody": "{count, plural, =0 {Online booking closes. Nobody is expected any more.} one {Online booking closes. # patient is still expected: their appointment is not cancelled.} other {Online booking closes. # patients are still expected: their appointments are not cancelled.}}",
+			"handOverTitle": "Hand the patients over to {name}?",
+			"handOverBody": "{count, plural, one {The # appointment to come moves to the agenda of their own practice. Your team can no longer read it.} other {The # appointments to come move to the agenda of their own practice. Your team can no longer read them.}}",
+			"outcome": {
+				"label": "The patients still expected",
+				"keep": "Keep them: your team honours the appointments",
+				"handOver": "Hand them over to the practitioner’s own practice"
+			},
+			"cancel": "Cancel",
+			"done": {
+				"accepted": "You now run the agenda of {name}. Set it up, then open online booking.",
+				"declined": "Request of {name} declined.",
+				"withdrawn": "Offer to {name} withdrawn.",
+				"ended": "You no longer run the agenda of {name}.",
+				"ending": "{count, plural, one {The agenda of {name} takes no more bookings. # appointment is still to be honoured.} other {The agenda of {name} takes no more bookings. # appointments are still to be honoured.}}",
+				"handedOver": "{count, plural, one {# appointment handed over to {name}.} other {# appointments handed over to {name}.}}"
+			},
+			"errors": {
+				"NOT_FOUND": "No practitioner’s page matches this number or this address.",
+				"NOT_CLAIMED": "Nobody manages this practitioner’s page: there is no one to answer, nor any practice to hand patients over to.",
+				"ALREADY_INVITED": "A request is already waiting for an answer.",
+				"ALREADY_LINKED": "The establishment already runs this agenda, or still expects its patients.",
+				"DECLINED": "This practitioner declined recently: you can ask again 90 days after their answer.",
+				"TOO_MANY": "The establishment has reached the number of agendas it can run.",
+				"NO_PLACE": "The register does not say in which commune the establishment is: no agenda can be opened there."
+			}
+		},
+		"practitioner": {
+			"heading": "Your agenda run by an establishment",
+			"lead": "A health centre where you work can run the agenda you have there: its team answers the patients and reads their details, and you see that agenda with your own. The agenda of your practice stays yours, and nothing starts without your agreement.",
+			"empty": "No establishment runs an agenda for you.",
+			"status": {
+				"asked": "You asked on {date}, not answered yet",
+				"asking": "Offers to run your agenda there, since {date}",
+				"declined": "You declined",
+				"refused": "Declined your request",
+				"open": "Runs your agenda there, online booking open",
+				"closed": "Runs your agenda there, online booking closed",
+				"ending": "{count, plural, one {Ended on {date}, # patient still expected there} other {Ended on {date}, # patients still expected there}}"
+			},
+			"accept": "Accept",
+			"acceptLabel": "Accept the offer of {name}",
+			"decline": "Decline",
+			"declineLabel": "Decline the offer of {name}",
+			"withdraw": "Withdraw",
+			"withdrawLabel": "Withdraw the request to {name}",
+			"leave": "Leave",
+			"leaveLabel": "Stop {name} running your agenda",
+			"acceptTitle": "Let {name} run your agenda there?",
+			"acceptBody": "From now on the appointments taken there belong to the establishment: its team reads and changes them, and you too. If you have an agenda of your own at that place, it stops taking bookings. You can leave whenever you like.",
+			"leaveTitle": "Stop {name} running your agenda?",
+			"leaveBody": "{count, plural, =0 {It takes no more bookings for you.} one {It takes no more bookings for you. # patient is still expected: the establishment honours the appointment, or hands it over to you. Nothing is cancelled.} other {It takes no more bookings for you. # patients are still expected: the establishment honours the appointments, or hands them over to you. Nothing is cancelled.}}",
+			"outcome": {
+				"label": "{count, plural, one {# appointment is already in your own agenda at that place} other {# appointments are already in your own agenda at that place}}",
+				"keep": "Keep in my agenda: only I read them",
+				"handOver": "Hand over to the establishment: its team reads them"
+			},
+			"cancel": "Cancel",
+			"askHeading": "Ask an establishment",
+			"finess": "FINESS number",
+			"finessHint": "9 characters, printed on the establishment’s page. You can also paste that page’s address. Someone must already manage that page.",
+			"moveMine": "If it accepts, hand over the appointments I already have there",
+			"ask": "Ask it to run my agenda",
+			"asked": "Request sent.",
+			"rateLimited": "Too many requests today. Try again tomorrow.",
+			"done": {
+				"accepted": "{name} now runs your agenda there. It opens online booking once it is ready.",
+				"declined": "Offer of {name} declined. Nothing changes.",
+				"withdrawn": "Request to {name} withdrawn.",
+				"left": "{name} no longer runs your agenda.",
+				"leaving": "{count, plural, one {{name} takes no more bookings for you. # appointment is still to be honoured.} other {{name} takes no more bookings for you. # appointments are still to be honoured.}}"
+			},
+			"errors": {
+				"NOT_FOUND": "No health centre matches this number or this address.",
+				"NOT_CLAIMED": "Nobody manages this establishment’s page yet: there is no one to answer.",
+				"ALREADY_INVITED": "A request is already waiting for an answer.",
+				"ALREADY_LINKED": "This establishment already runs your agenda, or still expects your patients.",
+				"DECLINED": "This establishment declined recently: you can ask again 90 days after its answer.",
+				"TOO_MANY": "The establishment has reached the number of agendas it can run.",
+				"NO_PLACE": "The register does not say in which commune the establishment is: no agenda can be opened there."
+			}
+		},
+		"settings": {
+			"lead": "Reasons, hours and booking rules of one agenda. The fees and the payment methods are read from the practitioner’s own page: only they can state them.",
+			"back": "Back to the agendas"
+		},
+		"team": {
+			"secretary": "Secretary",
+			"can": {
+				"owner": "Everything: the page, the team, the professionals, whose agendas the establishment runs and how, the access log, handing the page over.",
+				"practitioner": "The page, the opening hours, the closures and the day-to-day of the agendas. Not the team, the settings of the agendas or the access log.",
+				"assistant": "The agendas only: the day, the week, requests, appointments and blocks of every professional. Not the page, the team or the settings."
+			}
+		},
+		"public": {
+			"nextFree": "Next free time: {day}, {time}"
 		}
 	},
 	"Teleconsultation": {

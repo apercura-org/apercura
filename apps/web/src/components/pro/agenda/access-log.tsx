@@ -30,8 +30,10 @@ const KNOWN_PURPOSES = new Set([
 	"locum_access_closed",
 	"locum_access_expired",
 	"voice_calls",
+	"agenda_handover",
+	"agenda_received",
 ]);
-const KNOWN_ACTIONS = new Set(["decrypt", "alert", "grant_access", "end_access"]);
+const KNOWN_ACTIONS = new Set(["decrypt", "alert", "grant_access", "end_access", "receive"]);
 /** A video consultation: its steps, and the name read to open it. */
 const CALL_ACTIONS = new Set(["join_call", "admit_call", "end_call"]);
 const CALL_PURPOSE = "video_call";

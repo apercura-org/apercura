@@ -114,7 +114,17 @@ export const calendars = care.table(
 		updatedAt: updatedAt(),
 	},
 	(table) => [
-		uniqueIndex("calendars_practitioner_site_uq").on(table.practitionerId, table.siteId),
+		// One agenda per organization at a place: after a hand-over, the structure that hosted it keeps
+		// the past of its own while the practitioner's practice runs the new one (`structure_agendas`).
+		uniqueIndex("calendars_practitioner_site_org_uq").on(
+			table.practitionerId,
+			table.siteId,
+			table.organizationId,
+		),
+		// Only one of them takes bookings.
+		uniqueIndex("calendars_open_place_uq")
+			.on(table.practitionerId, table.siteId)
+			.where(sql`${table.status} = 'open'`),
 		uniqueIndex("calendars_ics_token_hash_uq").on(table.icsTokenHash),
 		index("calendars_organization_idx").on(table.organizationId),
 		check("calendars_status_check", sql`${table.status} in ('draft', 'open', 'paused')`),

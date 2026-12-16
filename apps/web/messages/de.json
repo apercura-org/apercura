@@ -5756,7 +5756,8 @@
 				"alert": "Warnung",
 				"unknown": "{action}",
 				"grant_access": "Zugriff geöffnet",
-				"end_access": "Zugriff geschlossen"
+				"end_access": "Zugriff geschlossen",
+				"receive": "Erhalten"
 			},
 			"purpose": {
 				"agenda_list": "Terminkalender",
@@ -5773,7 +5774,9 @@
 				"locum_access_revoked": "Von der Praxis vorzeitig geschlossen",
 				"locum_access_cancelled": "Vertretung abgesagt",
 				"locum_access_closed": "Konto, Praxis oder Seite geschlossen",
-				"locum_access_expired": "Ende des Zeitraums"
+				"locum_access_expired": "Ende des Zeitraums",
+				"agenda_handover": "Terminkalender an eine andere Organisation übergeben",
+				"agenda_received": "Terminkalender von einer anderen Organisation übergeben"
 			},
 			"records": "{count, plural, one {# Datensatz} other {# Datensätze}}",
 			"empty": "Bisher wurde auf nichts zugegriffen.",
@@ -7807,6 +7810,26 @@
 			"structure_handed_over": {
 				"title": "Ihnen wurde eine Einrichtung übergeben",
 				"body": "Sie sind jetzt für die Seite von {structure} verantwortlich."
+			},
+			"structure_agenda_requested": {
+				"title": "Führung eines Terminkalenders",
+				"body": "{name}: Eine Anfrage zur Führung eines Terminkalenders wartet auf Ihre Antwort."
+			},
+			"structure_agenda_accepted": {
+				"title": "Einigung über einen Terminkalender",
+				"body": "{name} hat zugestimmt: Die Einrichtung führt ab jetzt den Terminkalender."
+			},
+			"structure_agenda_declined": {
+				"title": "Anfrage abgelehnt",
+				"body": "{name} hat abgelehnt: Nichts ändert sich."
+			},
+			"structure_agenda_ended": {
+				"title": "Ein Terminkalender wurde beendet",
+				"body": "{name}: Die Einrichtung nimmt in diesem Terminkalender keine Buchungen mehr an. Kein gebuchter Termin wird abgesagt."
+			},
+			"structure_agenda_handed_over": {
+				"title": "Termine an Sie übergeben",
+				"body": "{name} führt Ihren Terminkalender nicht mehr: Die künftigen Termine stehen jetzt in Ihrem eigenen."
 			},
 			"licence_approved": {
 				"title": "Ihre Lizenz ist genehmigt",
@@ -19568,6 +19591,158 @@
 			"body": "Geantwortet und veröffentlicht wird von einer geprüften Seite eines dieser fünf Berufe aus. Das ist kostenlos, und die E-Mail-Adresse der Praxis wird erst mitgeteilt, wenn sie den Kontakt annimmt.",
 			"claim": "Ihre Seite finden und übernehmen",
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
+		}
+	},
+	"StructureAgendas": {
+		"tabs": {
+			"agenda": "Tagesplan",
+			"agendas": "Geführte Terminkalender"
+		},
+		"agenda": {
+			"metaTitle": "Terminkalender der Einrichtung",
+			"lead": "Die Termine aller Terminkalender, die die Einrichtung führt, und die Anfragen, die auf eine Antwort warten.",
+			"professional": "Fachkraft",
+			"everyone": "Alle Fachkräfte",
+			"days": "Angezeigter Tag",
+			"choose": "Wählen Sie eine Fachkraft, um einen Termin hinzuzufügen, eine Zeit zu sperren oder ihre Woche zu sehen.",
+			"emptyDay": "An diesem Tag steht nichts an.",
+			"unread": "Der von {name} geführte Terminkalender konnte nicht gelesen werden. Seine Termine fehlen hier möglicherweise.",
+			"over": "Die Einrichtung führt diesen Terminkalender nicht mehr. Bereits gebuchte Termine werden eingehalten; neue können nicht hinzugefügt werden.",
+			"backToDay": "Zurück zum Tag aller Fachkräfte",
+			"none": {
+				"title": "Noch kein Terminkalender",
+				"bodyOwner": "Bieten Sie einer Fachkraft, die hier arbeitet, an, ihren Terminkalender zu führen. Sie stimmt in ihrem eigenen Bereich zu.",
+				"bodyTeam": "Die verantwortliche Person der Einrichtung hat noch keinen Terminkalender eingerichtet.",
+				"action": "Führung eines Terminkalenders anbieten"
+			}
+		},
+		"host": {
+			"metaTitle": "Terminkalender der Einrichtung",
+			"lead": "Führen Sie den Terminkalender, den eine Fachkraft bei Ihnen hat: Ihr Team antwortet den Patienten, und die Fachkraft sieht ihn zusammen mit dem eigenen. Ihre anderen Orte bleiben ihre Sache.",
+			"inviteHeading": "Führung eines Terminkalenders anbieten",
+			"reference": "RPPS-Nummer oder Adresse der Seite",
+			"referenceHint": "Ihre Seite muss bereits übernommen sein: Sie antwortet in ihrem eigenen Bereich.",
+			"invite": "Angebot senden",
+			"invited": "Angebot gesendet.",
+			"rateLimited": "Zu viele Angebote heute. Versuchen Sie es morgen erneut.",
+			"listHeading": "Terminkalender und Anfragen",
+			"empty": "Die Einrichtung führt noch keinen Terminkalender.",
+			"status": {
+				"asked": "Angebot vom {date}, noch ohne Antwort",
+				"asking": "Bittet Sie seit dem {date}, den Terminkalender zu führen",
+				"declined": "Abgelehnt",
+				"open": "Online-Buchung geöffnet",
+				"closed": "Online-Buchung geschlossen",
+				"ending": "{count, plural, one {Beendet am {date}, # Patient wird noch erwartet} other {Beendet am {date}, # Patienten werden noch erwartet}}"
+			},
+			"accept": "Annehmen",
+			"acceptLabel": "Anfrage von {name} annehmen",
+			"decline": "Ablehnen",
+			"declineLabel": "Anfrage von {name} ablehnen",
+			"withdraw": "Zurückziehen",
+			"withdrawLabel": "Angebot an {name} zurückziehen",
+			"settings": "Einrichten",
+			"end": "Nicht mehr führen",
+			"endLabel": "Terminkalender von {name} nicht mehr führen",
+			"handOver": "Patienten übergeben",
+			"handOverLabel": "Erwartete Patienten an {name} übergeben",
+			"endTitle": "Terminkalender von {name} nicht mehr führen?",
+			"endBody": "{count, plural, =0 {Die Online-Buchung wird geschlossen. Es wird niemand mehr erwartet.} one {Die Online-Buchung wird geschlossen. # Patient wird noch erwartet: Der Termin wird nicht abgesagt.} other {Die Online-Buchung wird geschlossen. # Patienten werden noch erwartet: Ihre Termine werden nicht abgesagt.}}",
+			"handOverTitle": "Patienten an {name} übergeben?",
+			"handOverBody": "{count, plural, one {Der # künftige Termin geht in den Terminkalender der eigenen Praxis über. Ihr Team kann ihn nicht mehr lesen.} other {Die # künftigen Termine gehen in den Terminkalender der eigenen Praxis über. Ihr Team kann sie nicht mehr lesen.}}",
+			"outcome": {
+				"label": "Die noch erwarteten Patienten",
+				"keep": "Behalten: Ihr Team hält die Termine ein",
+				"handOver": "An die eigene Praxis der Fachkraft übergeben"
+			},
+			"cancel": "Abbrechen",
+			"done": {
+				"accepted": "Sie führen jetzt den Terminkalender von {name}. Richten Sie ihn ein und öffnen Sie dann die Online-Buchung.",
+				"declined": "Anfrage von {name} abgelehnt.",
+				"withdrawn": "Angebot an {name} zurückgezogen.",
+				"ended": "Sie führen den Terminkalender von {name} nicht mehr.",
+				"ending": "{count, plural, one {Der Terminkalender von {name} nimmt keine Buchungen mehr an. # Termin ist noch einzuhalten.} other {Der Terminkalender von {name} nimmt keine Buchungen mehr an. # Termine sind noch einzuhalten.}}",
+				"handedOver": "{count, plural, one {# Termin an {name} übergeben.} other {# Termine an {name} übergeben.}}"
+			},
+			"errors": {
+				"NOT_FOUND": "Keine Seite einer Fachkraft passt zu dieser Nummer oder Adresse.",
+				"NOT_CLAIMED": "Niemand verwaltet die Seite dieser Fachkraft: Es gibt niemanden, der antwortet, und keine Praxis, an die Patienten übergeben werden können.",
+				"ALREADY_INVITED": "Eine Anfrage wartet bereits auf eine Antwort.",
+				"ALREADY_LINKED": "Die Einrichtung führt diesen Terminkalender bereits oder erwartet noch dessen Patienten.",
+				"DECLINED": "Diese Fachkraft hat vor Kurzem abgelehnt: 90 Tage nach ihrer Antwort können Sie erneut fragen.",
+				"TOO_MANY": "Die Einrichtung hat die Höchstzahl an Terminkalendern erreicht.",
+				"NO_PLACE": "Das Register nennt nicht, in welcher Gemeinde die Einrichtung liegt: Dort kann kein Terminkalender geöffnet werden."
+			}
+		},
+		"practitioner": {
+			"heading": "Ihr von einer Einrichtung geführter Terminkalender",
+			"lead": "Ein Gesundheitszentrum, in dem Sie arbeiten, kann Ihren dortigen Terminkalender führen: Sein Team antwortet den Patienten und liest ihre Angaben, und Sie sehen diesen Terminkalender zusammen mit Ihrem eigenen. Der Terminkalender Ihrer Praxis bleibt Ihrer, und nichts beginnt ohne Ihre Zustimmung.",
+			"empty": "Keine Einrichtung führt einen Terminkalender für Sie.",
+			"status": {
+				"asked": "Ihre Anfrage vom {date}, noch ohne Antwort",
+				"asking": "Bietet seit dem {date} an, Ihren Terminkalender dort zu führen",
+				"declined": "Sie haben abgelehnt",
+				"refused": "Hat Ihre Anfrage abgelehnt",
+				"open": "Führt Ihren Terminkalender dort, Online-Buchung geöffnet",
+				"closed": "Führt Ihren Terminkalender dort, Online-Buchung geschlossen",
+				"ending": "{count, plural, one {Beendet am {date}, # Patient wird dort noch erwartet} other {Beendet am {date}, # Patienten werden dort noch erwartet}}"
+			},
+			"accept": "Annehmen",
+			"acceptLabel": "Angebot von {name} annehmen",
+			"decline": "Ablehnen",
+			"declineLabel": "Angebot von {name} ablehnen",
+			"withdraw": "Zurückziehen",
+			"withdrawLabel": "Anfrage an {name} zurückziehen",
+			"leave": "Sich zurückziehen",
+			"leaveLabel": "{name} nicht mehr Ihren Terminkalender führen lassen",
+			"acceptTitle": "Soll {name} Ihren Terminkalender dort führen?",
+			"acceptBody": "Ab jetzt gehören die dort vereinbarten Termine der Einrichtung: Ihr Team liest und ändert sie, und Sie auch. Haben Sie an diesem Ort einen eigenen Terminkalender, nimmt er keine Buchungen mehr an. Sie können sich jederzeit zurückziehen.",
+			"leaveTitle": "Soll {name} Ihren Terminkalender nicht mehr führen?",
+			"leaveBody": "{count, plural, =0 {Die Einrichtung nimmt keine Buchungen mehr für Sie an.} one {Die Einrichtung nimmt keine Buchungen mehr für Sie an. # Patient wird noch erwartet: Die Einrichtung hält den Termin ein oder übergibt ihn Ihnen. Nichts wird abgesagt.} other {Die Einrichtung nimmt keine Buchungen mehr für Sie an. # Patienten werden noch erwartet: Die Einrichtung hält die Termine ein oder übergibt sie Ihnen. Nichts wird abgesagt.}}",
+			"outcome": {
+				"label": "{count, plural, one {# Termin steht bereits in Ihrem eigenen Terminkalender an diesem Ort} other {# Termine stehen bereits in Ihrem eigenen Terminkalender an diesem Ort}}",
+				"keep": "In meinem Terminkalender behalten: Nur ich lese sie",
+				"handOver": "Der Einrichtung übergeben: Ihr Team liest sie"
+			},
+			"cancel": "Abbrechen",
+			"askHeading": "Eine Einrichtung fragen",
+			"finess": "FINESS-Nummer",
+			"finessHint": "9 Zeichen, auf der Seite der Einrichtung angegeben. Sie können auch die Adresse dieser Seite einfügen. Jemand muss diese Seite bereits verwalten.",
+			"moveMine": "Bei Zustimmung die Termine übergeben, die ich dort schon habe",
+			"ask": "Um Führung meines Terminkalenders bitten",
+			"asked": "Anfrage gesendet.",
+			"rateLimited": "Zu viele Anfragen heute. Versuchen Sie es morgen erneut.",
+			"done": {
+				"accepted": "{name} führt jetzt Ihren Terminkalender dort. Die Online-Buchung wird geöffnet, sobald alles bereit ist.",
+				"declined": "Angebot von {name} abgelehnt. Nichts ändert sich.",
+				"withdrawn": "Anfrage an {name} zurückgezogen.",
+				"left": "{name} führt Ihren Terminkalender nicht mehr.",
+				"leaving": "{count, plural, one {{name} nimmt keine Buchungen mehr für Sie an. # Termin ist noch einzuhalten.} other {{name} nimmt keine Buchungen mehr für Sie an. # Termine sind noch einzuhalten.}}"
+			},
+			"errors": {
+				"NOT_FOUND": "Kein Gesundheitszentrum passt zu dieser Nummer oder Adresse.",
+				"NOT_CLAIMED": "Noch verwaltet niemand die Seite dieser Einrichtung: Es gibt niemanden, der antwortet.",
+				"ALREADY_INVITED": "Eine Anfrage wartet bereits auf eine Antwort.",
+				"ALREADY_LINKED": "Diese Einrichtung führt Ihren Terminkalender bereits oder erwartet noch Ihre Patienten.",
+				"DECLINED": "Diese Einrichtung hat vor Kurzem abgelehnt: 90 Tage nach ihrer Antwort können Sie erneut fragen.",
+				"TOO_MANY": "Die Einrichtung hat die Höchstzahl an Terminkalendern erreicht.",
+				"NO_PLACE": "Das Register nennt nicht, in welcher Gemeinde die Einrichtung liegt: Dort kann kein Terminkalender geöffnet werden."
+			}
+		},
+		"settings": {
+			"lead": "Terminarten, Zeiten und Buchungsregeln eines Terminkalenders. Die Honorare und die Zahlungsarten stammen von der eigenen Seite der Fachkraft: Nur sie kann sie angeben.",
+			"back": "Zurück zu den Terminkalendern"
+		},
+		"team": {
+			"secretary": "Sekretariat",
+			"can": {
+				"owner": "Alles: die Seite, das Team, die Fachkräfte, die geführten Terminkalender und ihre Einrichtung, das Zugriffsprotokoll, die Übergabe der Seite.",
+				"practitioner": "Die Seite, die Öffnungszeiten, die Schließungen und das Tagesgeschäft der Terminkalender. Weder das Team noch die Einstellungen der Terminkalender oder das Zugriffsprotokoll.",
+				"assistant": "Nur die Terminkalender: Tag, Woche, Anfragen, Termine und gesperrte Zeiten aller Fachkräfte. Weder die Seite noch das Team oder die Einstellungen."
+			}
+		},
+		"public": {
+			"nextFree": "Nächster freier Termin: {day}, {time}"
 		}
 	},
 	"Teleconsultation": {

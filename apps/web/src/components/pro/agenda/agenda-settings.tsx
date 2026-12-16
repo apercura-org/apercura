@@ -34,12 +34,15 @@ type CalendarSyncOptions = Pick<
  */
 export function AgendaSettings({
 	organizationId,
+	calendarId,
 	calendarSync,
 	sms,
 	homeRounds,
 	teleconsultation,
 }: {
 	organizationId: string;
+	/** A structure's own page for one of the agendas it runs: that agenda only. */
+	calendarId?: string | undefined;
 	/** Set when the practitioner's own calendar can be linked (FEATURE_CALENDAR_SYNC). */
 	calendarSync: CalendarSyncOptions | null;
 	/** Whether reminders can be sent by text message (FEATURE_SMS). */
@@ -57,7 +60,9 @@ export function AgendaSettings({
 	const locale = useLocale();
 	const trpc = useTRPC();
 	const queryClient = useQueryClient();
-	const overview = useQuery(trpc.calendar.overview.queryOptions({ organizationId, locale }));
+	const overview = useQuery(
+		trpc.calendar.overview.queryOptions({ organizationId, locale, calendarId }),
+	);
 	const [selected, setSelected] = useState<string | null>(
 		calendarSync?.accountReturn?.calendarId ?? null,
 	);
@@ -150,6 +155,7 @@ export function AgendaSettings({
 						sms={sms}
 						homeRounds={homeRounds}
 						teleconsultation={teleconsultation}
+						hosted={calendarId !== undefined}
 						onChanged={refresh}
 					/>
 				) : null}
@@ -170,6 +176,7 @@ function CalendarSettings({
 	sms,
 	homeRounds,
 	teleconsultation,
+	hosted,
 	onChanged,
 }: {
 	organizationId: string;
@@ -182,6 +189,8 @@ function CalendarSettings({
 	sms: boolean;
 	homeRounds: boolean;
 	teleconsultation: boolean;
+	/** Run by a structure: the page's own facts are the practitioner's to state. */
+	hosted: boolean;
 	onChanged: () => Promise<unknown>;
 }) {
 	const t = useTranslations("Agenda.settings");
@@ -194,7 +203,7 @@ function CalendarSettings({
 			<p className="type-subtitle text-ink">
 				{placeLabel} · <span className="font-normal tabular">{calendar.timeZone}</span>
 			</p>
-			<Gate {...editor} requirements={requirements} />
+			<Gate {...editor} requirements={requirements} ownPage={!hosted} />
 			<SettingsSection id="settings-types" title={t("types.heading")} lead={t("types.lead")}>
 				<TypesEditor {...editor} />
 			</SettingsSection>
@@ -239,7 +248,17 @@ function CalendarSettings({
 				</SettingsSection>
 			) : null}
 			<p>
-				<Link href={PRO_ROUTES.accessLog} className="link">
+				<Link
+					href={
+						hosted
+							? {
+									pathname: "/pro/structures/[id]/agendas/journal",
+									params: { id: organizationId },
+								}
+							: PRO_ROUTES.accessLog
+					}
+					className="link inline-flex min-h-11 items-center"
+				>
 					{t("logLink")}
 				</Link>
 			</p>

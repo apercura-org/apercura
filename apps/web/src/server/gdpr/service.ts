@@ -11,6 +11,7 @@ import type { Executor, Transaction } from "../db-executor";
 import { practitionerWhere } from "../practitioner-ref";
 import { type Revalidate, refreshPractitioners } from "../refresh";
 import type { StorageDriver } from "../storage";
+import { endAgendasOfPractitioner } from "../structures/agendas/lifecycle";
 import { afterPurge, importRunning, type Purge, purgeSuppressed, recordPurge } from "./minimise";
 
 /**
@@ -294,6 +295,9 @@ export async function setOwnerRemoval(
 					createdBy: input.userId,
 				})
 				.onConflictDoNothing();
+			// An agenda a structure runs for them is offered through this page: it stops, its patients
+			// stay the structure's. Before the purge, which takes the name the structure is told.
+			await endAgendasOfPractitioner(tx, practitioner.id, Date.now());
 			const purge = await purgeSuppressed(tx, [practitioner.id]);
 			await recordPurge(tx, purge, {
 				actor: input.userId,

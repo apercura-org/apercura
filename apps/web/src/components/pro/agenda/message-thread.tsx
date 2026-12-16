@@ -20,11 +20,14 @@ export function MessageThread({
 	organizationId,
 	appointmentId,
 	withAppointment = false,
+	structureId,
 }: {
 	organizationId: string;
 	appointmentId: string;
 	/** Says whose appointment it is, where nothing around does. */
 	withAppointment?: boolean;
+	/** Read as the team of the structure that runs the agenda: its link opens that one. */
+	structureId?: string | undefined;
 }) {
 	const t = useTranslations("PatientMessages.thread");
 	const tCommon = useTranslations("Agenda.common");
@@ -126,12 +129,19 @@ export function MessageThread({
 					</p>
 					<p>
 						<Link
-							href={{
-								pathname: PRO_ROUTES.agenda,
-								query: {
-									jour: instantToLocalDate(thread.startsAt.getTime(), thread.timeZone).toString(),
-								},
-							}}
+							href={
+								structureId
+									? { pathname: "/pro/structures/[id]/agenda", params: { id: structureId } }
+									: {
+											pathname: PRO_ROUTES.agenda,
+											query: {
+												jour: instantToLocalDate(
+													thread.startsAt.getTime(),
+													thread.timeZone,
+												).toString(),
+											},
+										}
+							}
 							className="link inline-flex min-h-11 items-center"
 						>
 							{t("inAgenda")}

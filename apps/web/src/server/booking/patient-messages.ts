@@ -10,6 +10,7 @@ import {
 	appointments,
 	calendars,
 	messageThreads,
+	notifications,
 	practitioners,
 	user,
 } from "@apercura/db/schema";
@@ -25,8 +26,9 @@ import {
 	readMessages,
 	sealMessageText,
 } from "~/server/phi";
+import { hostedPractitioner } from "~/server/structures/agendas/access";
 import type { StaffContext } from "./agenda";
-import { BOOKING_LIMITS, patientMessagesEnabled } from "./config";
+import { BOOKING_LIMITS, patientMessagesEnabled, runnable } from "./config";
 import { BookingError } from "./errors";
 import { enqueueOutbox } from "./outbox";
 import { drainLater } from "./outbox-worker";
@@ -59,10 +61,10 @@ async function threadOf(db: Executor, row: AppointmentRow, side: Side, nowMs: nu
 		.select({
 			timeZone: calendars.timeZone,
 			country: practitioners.country,
-			// A practice being closed has nobody left to read.
+			// A practice being closed has nobody left to read, nor a structure while they are off.
 			patientsMayWrite: sql<boolean>`${calendars.patientMessagesEnabled} and not exists (
 				select 1 from care.organization_closures x where x.organization_id = ${row.organizationId}
-			)`,
+			) and ${runnable() ?? sql`true`}`,
 			lastNumber: messageThreads.lastNumber,
 			practiceReadUpTo: messageThreads.practiceReadUpTo,
 			patientReadUpTo: messageThreads.patientReadUpTo,
@@ -115,6 +117,80 @@ async function lockThread(tx: Transaction, appointmentId: string, side: Side, no
 }
 
 /**
+ * Tells who runs the appointment's agenda that its patient wrote: once until somebody reads the
+ * thread. For an agenda a structure runs, the practitioner too, while the appointment is theirs
+ * to read.
+ */
+async function tellOfMessages(
+	tx: Transaction,
+	row: AppointmentRow,
+	thread: { timeZone: string; practiceReadUpTo: number },
+) {
+	const news = {
+		kind: "patient_message" as const,
+		params: { startsAt: row.startsAt.getTime(), timeZone: thread.timeZone },
+		path: threadPath(row.id),
+		dedupeKey: `patient-message:${row.id}:${thread.practiceReadUpTo}`,
+	};
+	await notify(tx, {
+		...news,
+		to: { membersWho: { agenda: ["write"] } },
+		organizationId: row.organizationId,
+	});
+	const hosted = await hostedPractitioner(tx, row.calendarId);
+	if (hosted && (hosted.endedAt === null || row.startsAt >= hosted.endedAt)) {
+		await notify(tx, { ...news, to: [hosted.userId], organizationId: hosted.practiceId });
+	}
+}
+
+/** Settles the alerts of a thread for everyone told of it: its members share one mark. */
+async function settleAlerts(tx: Transaction, row: AppointmentRow) {
+	const hosted = await hostedPractitioner(tx, row.calendarId);
+	for (const organizationId of [row.organizationId, ...(hosted ? [hosted.practiceId] : [])]) {
+		await markPathReadInPractice(tx, organizationId, threadPath(row.id));
+	}
+}
+
+/**
+ * Threads that went with their appointments to another organization: the alerts of the former one
+ * go, since it can no longer open them, and the one that receives them is told of what nobody has
+ * read yet.
+ */
+export async function followThreads(
+	tx: Transaction,
+	fromOrganizationId: string,
+	appointmentIds: readonly string[],
+) {
+	if (appointmentIds.length === 0) return;
+	await tx
+		.delete(notifications)
+		.where(
+			and(
+				eq(notifications.organizationId, fromOrganizationId),
+				inArray(notifications.path, appointmentIds.map(threadPath)),
+			),
+		);
+	const unread = await tx
+		.select({
+			row: appointments,
+			timeZone: calendars.timeZone,
+			practiceReadUpTo: messageThreads.practiceReadUpTo,
+		})
+		.from(messageThreads)
+		.innerJoin(appointments, eq(appointments.id, messageThreads.appointmentId))
+		.innerJoin(calendars, eq(calendars.id, appointments.calendarId))
+		.where(
+			and(
+				inArray(messageThreads.appointmentId, [...appointmentIds]),
+				gt(messageThreads.lastNumber, messageThreads.practiceReadUpTo),
+			),
+		);
+	for (const { row, ...thread } of patientMessagesEnabled() ? unread : []) {
+		await tellOfMessages(tx, row, thread);
+	}
+}
+
+/**
  * Adds a message and tells the other side, unless it was already told of one it has not read: the
  * alert's key is how far it had read, which does not move until it opens the thread.
  */
@@ -126,11 +202,17 @@ async function addMessage(
 ) {
 	const text = patientMessageText(value);
 	if (text === null) throw new BookingError("INVALID_INPUT");
-	const { id: appointmentId, organizationId } = appointment;
+	const { id: appointmentId } = appointment;
 	const nowMs = rt.nowMs();
-	await ensureOrganizationKey(rt.db, organizationId);
+	await ensureOrganizationKey(rt.db, appointment.organizationId);
 	const emails = await rt.db.transaction(async (tx) => {
 		const { row, thread } = await lockThread(tx, appointmentId, from.side, nowMs);
+		// Handed over to another organization in the meantime, which made sure of its key: the
+		// patient writes to that one, and the former practice no longer writes.
+		const { organizationId } = row;
+		if (from.side === "practice" && organizationId !== appointment.organizationId) {
+			throw new BookingError("NOT_FOUND");
+		}
 		if (thread.state !== "open") throw new BookingError("MESSAGES_CLOSED");
 		const id = randomUUID();
 		const number = thread.lastNumber + 1;
@@ -156,7 +238,7 @@ async function addMessage(
 			.where(eq(messageThreads.appointmentId, appointmentId));
 		if (from.side === "practice") {
 			// Writing is having read, for the practice's own alerts too.
-			await markPathReadInPractice(tx, organizationId, threadPath(appointmentId));
+			await settleAlerts(tx, row);
 			return enqueueOutbox(tx, [
 				{
 					organizationId,
@@ -168,14 +250,7 @@ async function addMessage(
 				},
 			]);
 		}
-		await notify(tx, {
-			to: { membersWho: { agenda: ["write"] } },
-			organizationId,
-			kind: "patient_message",
-			params: { startsAt: row.startsAt.getTime(), timeZone: thread.timeZone },
-			path: threadPath(appointmentId),
-			dedupeKey: `patient-message:${appointmentId}:${thread.practiceReadUpTo}`,
-		});
+		await tellOfMessages(tx, row, thread);
 		return [];
 	});
 	drainLater(rt, emails);
@@ -278,6 +353,28 @@ async function staffAppointment(rt: BookingRuntime, staff: StaffContext, appoint
 	return row;
 }
 
+/**
+ * Which of these organizations, all the caller's, has the appointment: its thread opens from one
+ * address, whoever runs the agenda. Opens nothing by itself: `practiceThread` checks the rights.
+ */
+export async function threadOrganization(
+	db: Executor,
+	appointmentId: string,
+	organizationIds: readonly string[],
+): Promise<string | null> {
+	if (organizationIds.length === 0) return null;
+	const [row] = await db
+		.select({ organizationId: appointments.organizationId })
+		.from(appointments)
+		.where(
+			and(
+				eq(appointments.id, appointmentId),
+				inArray(appointments.organizationId, [...organizationIds]),
+			),
+		);
+	return row?.organizationId ?? null;
+}
+
 /** `agenda.messages.get`: the thread of an appointment, oldest message first. */
 export async function practiceThread(
 	rt: BookingRuntime,
@@ -360,7 +457,8 @@ export async function markThreadRead(
 	staff: StaffContext,
 	input: { appointmentId: string; upTo: number },
 ) {
-	const { id, organizationId } = await staffAppointment(rt, staff, input.appointmentId);
+	const row = await staffAppointment(rt, staff, input.appointmentId);
+	const { id } = row;
 	await rt.db.transaction(async (tx) => {
 		const [thread] = await tx
 			.select()
@@ -376,7 +474,7 @@ export async function markThreadRead(
 				.where(eq(messageThreads.appointmentId, id));
 		}
 		if (upTo === thread.lastNumber) {
-			await markPathReadInPractice(tx, organizationId, threadPath(id));
+			await settleAlerts(tx, row);
 		}
 	});
 	return { read: true };

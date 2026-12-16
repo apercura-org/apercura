@@ -18,7 +18,7 @@ import {
 } from "@apercura/db/schema";
 import { and, asc, eq, gt, inArray, isNull, ne, or, sql } from "drizzle-orm";
 import { type CalendarRow, toCoreType } from "../availability";
-import { BOOKING_LIMITS, inBookingMarket, waitlistEnabled } from "../config";
+import { BOOKING_LIMITS, inBookingMarket, runnable, waitlistEnabled } from "../config";
 import { enqueueWaitlistMail } from "../outbox";
 import { at } from "../sql-time";
 import { sweepWaitlist } from "./lifecycle";
@@ -46,6 +46,7 @@ export async function runWaitlist(db: Database, nowMs: number) {
 				eq(calendars.status, "open"),
 				eq(calendars.waitlistEnabled, true),
 				inBookingMarket(),
+				runnable(),
 				sql`exists (
 					select 1 from ${waitlistEntries}
 					where ${waitlistEntries.calendarId} = ${calendars.id}

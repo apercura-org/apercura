@@ -45,17 +45,20 @@ export function TeamManager({
 	organizationId,
 	userId,
 	kind = "practice",
+	agendas = false,
 	replacements,
 }: {
 	organizationId: string;
 	userId: string;
 	kind?: TeamKind;
+	/** The establishment may run agendas: its team has secretaries. */
+	agendas?: boolean;
 	/** The practice offers replacements: the roles say who may commit it. */
 	replacements: boolean;
 }) {
 	const t = useTranslations("Team");
 	const roleName = useRoleName(kind);
-	const offered = rolesOf(kind);
+	const offered = rolesOf(kind, agendas);
 	const tCommon = useTranslations("Agenda.common");
 	const locale = useLocale();
 	const trpc = useTRPC();
@@ -107,7 +110,7 @@ export function TeamManager({
 
 	return (
 		<div className="flex flex-col gap-12">
-			<TeamRoles kind={kind} replacements={replacements} />
+			<TeamRoles kind={kind} agendas={agendas} replacements={replacements} />
 
 			<section aria-labelledby="team-invite" className="flex flex-col gap-4">
 				<h2 id="team-invite" className={sectionHeading}>
