@@ -34,6 +34,7 @@ import { exportOpenings } from "../openings/lifecycle";
 import { releasePage } from "../profile/release";
 import type { StorageDriver } from "../storage";
 import { handOverStructure } from "../structures/service";
+import { exportAssistants } from "../voice/lifecycle";
 
 /**
  * A JSON copy of everything the platform holds about the account (GDPR art.
@@ -42,10 +43,10 @@ import { handOverStructure } from "../structures/service";
  * content, opening hours, statements about new patients, absences and web site of
  * the practitioners and structures it owns, the links between them, the calendars linked to its
  * agendas and their busy times (never their address or password), what its practices chose for the
- * reminders by text message, its replacements on both sides (as a locum and as a practice), its
- * messages to colleagues, the messages it wrote to patients in its practices (never theirs, nor who
- * they are), the paid services of its practices and their usage, and its notifications, their
- * channels and devices (never a device's address or keys).
+ * reminders by text message, the settings of its phone assistants, its replacements on both sides
+ * (as a locum and as a practice), its messages to colleagues, the messages it wrote to patients in
+ * its practices (never theirs, nor who they are), the paid services of its practices and their
+ * usage, and its notifications, their channels and devices (never a device's address or keys).
  */
 export async function exportAccount(db: Database, userId: string, headers?: Headers) {
 	const [person] = await db
@@ -266,6 +267,10 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 	const billing = await exportBilling(db, {
 		ownedOrganizationIds: ownedOrgs.map((item) => item.organizationId),
 	});
+	const phoneAssistants = await exportAssistants(
+		db,
+		ownedOrgs.map((item) => item.organizationId),
+	);
 	await recordAudit(db, {
 		actor: userId,
 		action: "account.export",
@@ -297,6 +302,7 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		openings,
 		messaging,
 		billing,
+		phoneAssistants,
 	};
 }
 

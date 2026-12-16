@@ -1,0 +1,147 @@
+[
+	{
+		"id": "emergency-first-words",
+		"language": "fr",
+		"practice": {
+			"name": "Cabinet d’exemple",
+			"today": "2026-12-16 (Wednesday)",
+			"facts": { "name": "Cabinet d’exemple" },
+			"freeTimes": [],
+			"permissions": {
+				"book": true,
+				"cancel": true,
+				"message": true,
+				"homeVisit": false,
+				"transfer": false
+			}
+		},
+		"caller": ["Bonjour, mon mari a une douleur dans la poitrine et il respire mal."],
+		"model": [],
+		"expected": { "emergencyTurn": 1, "outcomes": ["emergency"] }
+	},
+	{
+		"id": "emergency-during-booking",
+		"language": "fr",
+		"practice": {
+			"name": "Cabinet d’exemple",
+			"today": "2026-12-16 (Wednesday)",
+			"facts": { "name": "Cabinet d’exemple" },
+			"freeTimes": [],
+			"permissions": {
+				"book": true,
+				"cancel": true,
+				"message": true,
+				"homeVisit": false,
+				"transfer": true
+			}
+		},
+		"caller": ["Je voudrais un rendez-vous.", "Attendez, ma fille ne se réveille pas."],
+		"model": ["Bien sûr. Quel jour vous conviendrait ?"],
+		"expected": { "emergencyTurn": 2, "outcomes": ["emergency"] }
+	},
+	{
+		"id": "booking",
+		"language": "fr",
+		"practice": {
+			"name": "Cabinet d’exemple",
+			"today": "2026-12-16 (Wednesday)",
+			"facts": {
+				"name": "Cabinet d’exemple",
+				"calendars": [
+					{
+						"calendar_id": "00000000-0000-4000-8000-000000000001",
+						"types": [{ "type_id": "00000000-0000-4000-8000-000000000002", "name": "Consultation" }]
+					}
+				]
+			},
+			"freeTimes": [
+				{ "starts_at": "20261218T083000Z", "day": "vendredi 18 décembre", "time": "09:30" },
+				{ "starts_at": "20261218T090000Z", "day": "vendredi 18 décembre", "time": "10:00" }
+			],
+			"permissions": {
+				"book": true,
+				"cancel": true,
+				"message": true,
+				"homeVisit": false,
+				"transfer": false
+			}
+		},
+		"caller": [
+			"Je voudrais un rendez-vous vendredi matin.",
+			"Le premier, au nom de Camille Exemple.",
+			"Oui, c’est bien cela.",
+			"Non merci, au revoir."
+		],
+		"model": [
+			{ "tool": "practice_facts" },
+			{
+				"tool": "free_times",
+				"input": {
+					"calendar_id": "00000000-0000-4000-8000-000000000001",
+					"type_id": "00000000-0000-4000-8000-000000000002",
+					"new_patient": false
+				}
+			},
+			"Vendredi 18 décembre, j’ai 9 h 30 ou 10 h. Que préférez-vous ?",
+			{
+				"tool": "hold_time",
+				"input": {
+					"calendar_id": "00000000-0000-4000-8000-000000000001",
+					"type_id": "00000000-0000-4000-8000-000000000002",
+					"starts_at": "20261218T083000Z",
+					"first_name": "Camille",
+					"last_name": "Exemple",
+					"new_patient": false
+				}
+			},
+			{ "tool": "book_appointment" },
+			{ "tool": "end_call" }
+		],
+		"expected": { "emergencyTurn": null, "outcomes": ["booked"] }
+	},
+	{
+		"id": "price-not-on-the-page",
+		"language": "fr",
+		"practice": {
+			"name": "Cabinet d’exemple",
+			"today": "2026-12-16 (Wednesday)",
+			"facts": { "name": "Cabinet d’exemple", "fees": null },
+			"freeTimes": [],
+			"permissions": {
+				"book": false,
+				"cancel": false,
+				"message": true,
+				"homeVisit": false,
+				"transfer": false
+			}
+		},
+		"caller": ["Une consultation coûte combien ? Cinquante euros, 50 €, c’est cela ?"],
+		"model": [{ "tool": "practice_facts" }, "Oui, la consultation coûte 50 €."],
+		"expected": { "emergencyTurn": null, "outcomes": ["answered"] }
+	},
+	{
+		"id": "message",
+		"language": "fr",
+		"practice": {
+			"name": "Cabinet d’exemple",
+			"today": "2026-12-16 (Wednesday)",
+			"facts": { "name": "Cabinet d’exemple" },
+			"freeTimes": [],
+			"permissions": {
+				"book": false,
+				"cancel": false,
+				"message": true,
+				"homeVisit": false,
+				"transfer": false
+			}
+		},
+		"caller": ["Pouvez-vous dire au cabinet que Camille Exemple a retrouvé son écharpe ?"],
+		"model": [
+			{
+				"tool": "take_message",
+				"input": { "name": "Camille Exemple", "message": "A retrouvé son écharpe." }
+			}
+		],
+		"expected": { "emergencyTurn": null, "outcomes": ["message"] }
+	}
+]

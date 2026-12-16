@@ -29,6 +29,7 @@ import { statsRouter } from "./stats";
 import { structuresRouter } from "./structures";
 import { teamRouter } from "./team";
 import { territoriesRouter } from "./territories";
+import { voiceRouter } from "./voice";
 
 export const appRouter = createTRPCRouter({
 	health: healthRouter,
@@ -60,6 +61,7 @@ export const appRouter = createTRPCRouter({
 	billing: billingRouter,
 	newPatientAlerts: newPatientAlertsRouter,
 	territories: territoriesRouter,
+	voice: voiceRouter,
 	admin: adminRouter,
 });
 

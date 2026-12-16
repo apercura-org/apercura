@@ -3717,6 +3717,7 @@
 				"team": "Equipo",
 				"locum": "Sustituciones",
 				"openings": "Colaboraciones y traspasos",
+				"assistant": "Asistente telefónico",
 				"menu": "Menú",
 				"stats": "Estadísticas",
 				"share": "Compartir",
@@ -5280,7 +5281,8 @@
 			"block": "Franja bloqueada",
 			"source": {
 				"online": "Reservada en línea",
-				"practice": "Añadido por la consulta"
+				"practice": "Añadido por la consulta",
+				"phone": "Reservada por teléfono"
 			},
 			"timeRange": "De {start} a {end}",
 			"noPractice": {
@@ -5759,6 +5761,7 @@
 				"messages_list": "Lista de mensajes",
 				"account_export": "Copia de los datos de una cuenta",
 				"ics_feed": "Suscripción de calendario",
+				"voice_calls": "Asistente telefónico",
 				"decrypt_volume": "Más de 500 fichas consultadas en una hora",
 				"unknown": "{purpose}",
 				"locum_access": "Acceso temporal de un sustituto",
@@ -7759,6 +7762,14 @@
 			"opening_expiring": {
 				"title": "¿Sigue vigente su anuncio?",
 				"body": "Dentro de una semana, un anuncio de su consulta dejará de mostrarse. Confírmelo para conservarlo."
+			},
+			"voice_message": {
+				"title": "Nuevo mensaje telefónico",
+				"body": "El asistente telefónico ha tomado un mensaje para su consulta."
+			},
+			"voice_home_visit": {
+				"title": "Visita a domicilio solicitada por teléfono",
+				"body": "El asistente telefónico ha tomado una solicitud de visita a domicilio. No se ha prometido nada a la persona."
 			},
 			"message_received": {
 				"title": "Nuevo mensaje",
@@ -19550,6 +19561,170 @@
 			"body": "Se responde y se publica desde una página verificada de una de estas cinco profesiones. Es gratis, y el correo electrónico de la consulta solo se da una vez aceptado el contacto.",
 			"claim": "Encontrar y reclamar su página",
 			"open": "Su página ya está verificada: abrir los anuncios"
+		}
+	},
+	"VoiceAssistant": {
+		"spoken": {
+			"opening": "Buenos días, le atiende un asistente automático, una inteligencia artificial, en nombre de {practice}.",
+			"kept": "Nuestra conversación se transcribe y se conserva {days, plural, one {un día} many {# días} other {# días}}.",
+			"ask": "En caso de urgencia, cuelgue y llame al 15 o al 112. ¿En qué puedo ayudarle?",
+			"emergency": "Lo que describe puede ser una urgencia. Yo no puedo ayudarle. Cuelgue y llame ahora mismo al 15 o al 112.",
+			"limit": "Esta llamada ha alcanzado su duración máxima. Vuelva a llamar a la consulta, por favor. Adiós.",
+			"unavailable": "No puedo continuar esta llamada. Vuelva a llamar a la consulta más tarde, por favor. En caso de urgencia, llame al 15 o al 112. Adiós.",
+			"cannotAnswer": "No puedo responder a esa pregunta. ¿Puedo ayudarle en otra cosa?",
+			"repeat": "No le he entendido. ¿Puede repetirlo, por favor?",
+			"failedTransfer": "Un problema técnico me impide continuar. Le paso con la consulta.",
+			"failed": "Un problema técnico me impide continuar. Vuelva a llamar más tarde, por favor. En caso de urgencia, llame al 15 o al 112. Adiós.",
+			"late": "Disculpe, mi respuesta tarda demasiado. ¿Puede repetirlo, por favor?",
+			"dictate": "No consigo responderle con la rapidez necesaria. Diga su nombre, su número y su mensaje, y los transmitiré a la consulta. En caso de urgencia, cuelgue y llame al 15 o al 112.",
+			"dictated": "Su mensaje se ha transmitido a la consulta. Adiós.",
+			"dictatedBy": "Nombre en el mensaje",
+			"transferring": "Le paso con la consulta.",
+			"goodbye": "Gracias por su llamada. Adiós.",
+			"readBack": "Resumo: {type}, {date} a las {time}, {place}, a nombre de {patient}. ¿Es correcto?",
+			"booked": "Su cita está reservada: {date} a las {time}.",
+			"requested": "Su solicitud se ha transmitido: {date} a las {time}. La consulta todavía tiene que confirmarla y puede llamarle.",
+			"code": "Para anularla por teléfono necesitará este código: {code}. Repito: {code}.",
+			"anythingElse": "¿Puedo ayudarle en algo más?",
+			"cancelled": "Su cita está anulada: {date} a las {time}.",
+			"messageTaken": "Su mensaje se ha transmitido a la consulta.",
+			"homeVisitTaken": "Su solicitud de visita a domicilio se ha transmitido a la consulta. Todavía no está aceptada."
+		},
+		"page": {
+			"metaTitle": "Asistente telefónico",
+			"title": "Asistente telefónico",
+			"lead": "Un asistente automático que responde al teléfono de la consulta: da la información práctica, reserva citas y toma mensajes. No da ningún consejo médico.",
+			"pending": "Un momento…",
+			"tabs": {
+				"label": "Asistente telefónico",
+				"messages": "Mensajes",
+				"calls": "Llamadas",
+				"settings": "Ajustes",
+				"trial": "Probar"
+			},
+			"speaker": {
+				"caller": "Persona que llama:",
+				"assistant": "Asistente:"
+			},
+			"messages": {
+				"heading": "Mensajes pendientes",
+				"showHandled": "Mostrar los mensajes atendidos",
+				"loadFailed": "No se han podido cargar los mensajes. Compruebe su conexión y vuelva a intentarlo.",
+				"none": "Ningún mensaje pendiente.",
+				"noneHandled": "Ningún mensaje atendido.",
+				"kind": {
+					"message": "Mensaje",
+					"home_visit": "Visita a domicilio"
+				},
+				"address": "Dirección: {address}",
+				"callBack": "Llamar al {phone}",
+				"handle": "Marcar como atendido",
+				"handleNamed": "Marcar como atendido: {name}",
+				"reopen": "Devolver a la lista",
+				"reopenNamed": "Devolver a la lista: {name}",
+				"handledNow": "El mensaje está marcado como atendido. Se eliminará dentro de 30 días.",
+				"reopened": "El mensaje vuelve a estar en la lista."
+			},
+			"calls": {
+				"heading": "Llamadas",
+				"loadFailed": "No se han podido cargar las llamadas. Compruebe su conexión y vuelva a intentarlo.",
+				"none": "Ninguna llamada por ahora.",
+				"columns": {
+					"when": "Fecha",
+					"duration": "Duración",
+					"outcome": "Resultado",
+					"transcript": "Transcripción"
+				},
+				"underWay": "En curso",
+				"duration": "{minutes} min {seconds} s",
+				"outcome": {
+					"emergency": "Urgencia: remisión al 15 o al 112",
+					"transferred": "Transferida a la consulta",
+					"booked": "Cita reservada",
+					"requested": "Cita solicitada",
+					"cancelled": "Cita anulada",
+					"message": "Mensaje tomado",
+					"home_visit": "Visita a domicilio solicitada",
+					"answered": "Información dada",
+					"abandoned": "Colgó sin hablar",
+					"limit": "Terminada: límite alcanzado",
+					"failed": "Terminada: problema técnico"
+				},
+				"read": "Leer",
+				"readNamed": "Leer la transcripción de la llamada del {date}",
+				"noTranscript": "No conservada",
+				"more": "Mostrar llamadas anteriores",
+				"transcriptTitle": "Transcripción de la llamada",
+				"transcriptGone": "Esta transcripción ya no está disponible."
+			},
+			"settings": {
+				"heading": "Ajustes",
+				"loadFailed": "No se han podido cargar los ajustes. Compruebe su conexión y vuelva a intentarlo.",
+				"noLine": "Todavía no hay ninguna línea telefónica conectada a este sitio: el asistente no atiende ninguna llamada real. Puede preparar los ajustes y probarlo por escrito.",
+				"noModel": "No hay ningún modelo de lenguaje configurado en este sitio: el asistente no puede responder, ni siquiera por escrito.",
+				"noAgenda": "Su agenda no está abierta a la reserva en línea: el asistente puede informar y tomar mensajes, pero no reservar citas.",
+				"noAgendaLink": "Abrir la agenda",
+				"notIncluded": "El asistente es una opción de pago. No responde a ninguna llamada: su consulta no tiene una suscripción que lo incluya o ha alcanzado su límite de gasto. La prueba por escrito sigue siendo gratuita.",
+				"notIncludedLink": "Ver los servicios de pago",
+				"enabled": "El asistente responde a las llamadas",
+				"voice": {
+					"legend": "Lo primero que se oye al llamar",
+					"name": "Nombre de la consulta, tal como debe decirse",
+					"nameHint": "Déjelo vacío para usar el nombre de su página.",
+					"language": "Idioma",
+					"languages": {
+						"fr": "Francés",
+						"en": "Inglés",
+						"de": "Alemán",
+						"es": "Español",
+						"it": "Italiano"
+					},
+					"opening": "Frase inicial, con los ajustes guardados"
+				},
+				"may": {
+					"legend": "Lo que puede hacer el asistente",
+					"hint": "Siempre da la información práctica de su página. Ante el menor signo de urgencia, dice que se llame al 15 o al 112 y se detiene.",
+					"book": "Reservar citas en los horarios abiertos en línea",
+					"cancel": "Anular una cita que él reservó, con el código dado al paciente",
+					"message": "Tomar mensajes",
+					"homeVisit": "Tomar solicitudes de visita a domicilio"
+				},
+				"transfer": "Número al que se transfieren las llamadas",
+				"transferHint": "Déjelo vacío para no transferir nada. Indique un número en el que no responda el asistente.",
+				"transferError": "Indique un número de teléfono válido, por ejemplo 01 23 45 67 89.",
+				"transcripts": {
+					"legend": "Transcripciones",
+					"hint": "Nada de lo que se dice se conserva, salvo si usted lo elige. Se informa de ello al principio de la llamada. Si desactiva este ajuste, se eliminan las transcripciones ya conservadas.",
+					"keep": "Conservar una transcripción de las llamadas",
+					"days": "Días de conservación",
+					"daysError": "Indique un número de días de {min} a {max}."
+				},
+				"save": "Guardar",
+				"saved": "Los ajustes están guardados.",
+				"failed": "No se han podido guardar los ajustes. Vuelva a intentarlo en un momento.",
+				"checkPhone": "Los ajustes no están guardados: compruebe el número de transferencia.",
+				"line": "Identificador de la línea, para el servicio de telefonía:"
+			},
+			"trial": {
+				"heading": "Probar por escrito",
+				"notice": "Esto es una prueba: nada se reserva, se anula ni se transmite, y la conversación se elimina al final. Use nombres inventados: lo que escribe se envía al modelo de lenguaje configurado en este sitio.",
+				"log": "Conversación de prueba",
+				"field": "Lo que dice la persona que llama",
+				"fieldHint": "Por ejemplo: quisiera una cita el martes.",
+				"send": "Enviar",
+				"start": "Empezar una prueba",
+				"restart": "Volver a empezar",
+				"stop": "Terminar la prueba",
+				"wouldTransfer": "Aquí, una llamada real se transferiría a la consulta.",
+				"wouldHangUp": "Aquí, una llamada real terminaría.",
+				"errors": {
+					"NOT_CONFIGURED": "No hay ningún modelo de lenguaje configurado en este sitio: la prueba no puede empezar.",
+					"TOO_MANY_REQUESTS": "Ha empezado muchas pruebas. Vuelva a intentarlo dentro de una hora.",
+					"CALL_ENDED": "Esta prueba ha terminado. Vuelva a empezar.",
+					"NOT_FOUND": "Esta prueba ha terminado. Vuelva a empezar.",
+					"other": "No ha funcionado. Vuelva a intentarlo en un momento."
+				}
+			}
 		}
 	},
 	"OpenDataPage": {

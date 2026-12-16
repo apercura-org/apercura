@@ -29,6 +29,7 @@ const KNOWN_PURPOSES = new Set([
 	"locum_access_cancelled",
 	"locum_access_closed",
 	"locum_access_expired",
+	"voice_calls",
 ]);
 const KNOWN_ACTIONS = new Set(["decrypt", "alert", "grant_access", "end_access"]);
 /** What was opened or closed is a window, not a number of records. */

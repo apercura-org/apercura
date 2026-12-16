@@ -3717,6 +3717,7 @@
 				"team": "Équipe",
 				"locum": "Remplacements",
 				"openings": "Collaborations et successions",
+				"assistant": "Assistant téléphonique",
 				"menu": "Menu",
 				"stats": "Statistiques",
 				"share": "Partager",
@@ -5282,7 +5283,8 @@
 			"block": "Plage bloquée",
 			"source": {
 				"online": "Réservé en ligne",
-				"practice": "Ajouté par le cabinet"
+				"practice": "Ajouté par le cabinet",
+				"phone": "Pris par téléphone"
 			},
 			"timeRange": "{start} à {end}",
 			"noPractice": {
@@ -5761,6 +5763,7 @@
 				"messages_list": "Liste des messages",
 				"account_export": "Copie des données d’un compte",
 				"ics_feed": "Flux d’agenda",
+				"voice_calls": "Assistant téléphonique",
 				"decrypt_volume": "Plus de 500 dossiers lus en une heure",
 				"unknown": "{purpose}",
 				"locum_access": "Accès temporaire d’un remplaçant",
@@ -7761,6 +7764,14 @@
 			"opening_expiring": {
 				"title": "Votre annonce est-elle toujours d’actualité ?",
 				"body": "Dans une semaine, une annonce de votre cabinet ne sera plus affichée. Confirmez-la pour la garder."
+			},
+			"voice_message": {
+				"title": "Nouveau message téléphonique",
+				"body": "L’assistant téléphonique a pris un message pour votre cabinet."
+			},
+			"voice_home_visit": {
+				"title": "Visite à domicile demandée par téléphone",
+				"body": "L’assistant téléphonique a pris une demande de visite à domicile. Rien n’a été promis à la personne."
 			},
 			"message_received": {
 				"title": "Nouveau message",
@@ -19554,6 +19565,170 @@
 			"body": "On répond et on publie depuis une page vérifiée de l’une de ces cinq professions. C’est gratuit, et l’adresse e-mail du cabinet n’est donnée qu’une fois le contact accepté.",
 			"claim": "Trouver et revendiquer votre page",
 			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
+		}
+	},
+	"VoiceAssistant": {
+		"spoken": {
+			"opening": "Bonjour, un assistant automatique, une intelligence artificielle, vous répond pour {practice}.",
+			"kept": "Notre échange est transcrit et gardé {days, plural, one {un jour} many {# jours} other {# jours}}.",
+			"ask": "En cas d’urgence, raccrochez et appelez le 15 ou le 112. Que puis-je faire pour vous ?",
+			"emergency": "Ce que vous décrivez peut être une urgence. Je ne peux pas vous aider. Raccrochez et appelez tout de suite le 15 ou le 112.",
+			"limit": "Cet appel a atteint sa durée maximale. Rappelez le cabinet, s’il vous plaît. Au revoir.",
+			"unavailable": "Je ne peux pas poursuivre cet appel. Rappelez le cabinet plus tard, s’il vous plaît. En cas d’urgence, appelez le 15 ou le 112. Au revoir.",
+			"cannotAnswer": "Je ne peux pas répondre à cette question. Puis-je faire autre chose pour vous ?",
+			"repeat": "Je n’ai pas compris. Pouvez-vous répéter, s’il vous plaît ?",
+			"failedTransfer": "Un problème technique m’empêche de continuer. Je vous transfère au cabinet.",
+			"failed": "Un problème technique m’empêche de continuer. Rappelez plus tard, s’il vous plaît. En cas d’urgence, appelez le 15 ou le 112. Au revoir.",
+			"late": "Excusez-moi, ma réponse prend trop de temps. Pouvez-vous répéter, s’il vous plaît ?",
+			"dictate": "Je n’arrive pas à vous répondre assez vite. Dites votre nom, votre numéro et votre message : je les transmets au cabinet. En cas d’urgence, raccrochez et appelez le 15 ou le 112.",
+			"dictated": "Votre message est transmis au cabinet. Au revoir.",
+			"dictatedBy": "Nom dans le message",
+			"transferring": "Je vous transfère au cabinet.",
+			"goodbye": "Merci de votre appel. Au revoir.",
+			"readBack": "Je récapitule : {type}, {date} à {time}, {place}, au nom de {patient}. Est-ce bien cela ?",
+			"booked": "Votre rendez-vous est réservé : {date} à {time}.",
+			"requested": "Votre demande est transmise : {date} à {time}. Le cabinet doit encore la confirmer et peut vous rappeler.",
+			"code": "Pour annuler par téléphone, il vous faudra ce code : {code}. Je répète : {code}.",
+			"anythingElse": "Puis-je faire autre chose pour vous ?",
+			"cancelled": "Votre rendez-vous du {date} à {time} est annulé.",
+			"messageTaken": "Votre message est transmis au cabinet.",
+			"homeVisitTaken": "Votre demande de visite à domicile est transmise au cabinet. Elle n’est pas encore acceptée."
+		},
+		"page": {
+			"metaTitle": "Assistant téléphonique",
+			"title": "Assistant téléphonique",
+			"lead": "Un assistant automatique qui répond au téléphone du cabinet : il donne les informations pratiques, prend les rendez-vous et les messages. Il ne donne aucun conseil médical.",
+			"pending": "Un instant…",
+			"tabs": {
+				"label": "Assistant téléphonique",
+				"messages": "Messages",
+				"calls": "Appels",
+				"settings": "Réglages",
+				"trial": "Essayer"
+			},
+			"speaker": {
+				"caller": "Appelant :",
+				"assistant": "Assistant :"
+			},
+			"messages": {
+				"heading": "Messages à traiter",
+				"showHandled": "Afficher les messages traités",
+				"loadFailed": "Les messages n’ont pas pu être chargés. Vérifiez votre connexion, puis réessayez.",
+				"none": "Aucun message à traiter.",
+				"noneHandled": "Aucun message traité.",
+				"kind": {
+					"message": "Message",
+					"home_visit": "Visite à domicile"
+				},
+				"address": "Adresse : {address}",
+				"callBack": "Rappeler le {phone}",
+				"handle": "Marquer comme traité",
+				"handleNamed": "Marquer comme traité : {name}",
+				"reopen": "Remettre dans la liste",
+				"reopenNamed": "Remettre dans la liste : {name}",
+				"handledNow": "Le message est marqué comme traité. Il sera supprimé dans 30 jours.",
+				"reopened": "Le message est de nouveau dans la liste."
+			},
+			"calls": {
+				"heading": "Appels",
+				"loadFailed": "Les appels n’ont pas pu être chargés. Vérifiez votre connexion, puis réessayez.",
+				"none": "Aucun appel pour l’instant.",
+				"columns": {
+					"when": "Date",
+					"duration": "Durée",
+					"outcome": "Issue",
+					"transcript": "Transcription"
+				},
+				"underWay": "En cours",
+				"duration": "{minutes} min {seconds} s",
+				"outcome": {
+					"emergency": "Urgence : renvoi vers le 15 ou le 112",
+					"transferred": "Transféré au cabinet",
+					"booked": "Rendez-vous pris",
+					"requested": "Rendez-vous demandé",
+					"cancelled": "Rendez-vous annulé",
+					"message": "Message pris",
+					"home_visit": "Visite à domicile demandée",
+					"answered": "Information donnée",
+					"abandoned": "Raccroché sans un mot",
+					"limit": "Terminé : limite atteinte",
+					"failed": "Terminé : problème technique"
+				},
+				"read": "Lire",
+				"readNamed": "Lire la transcription de l’appel du {date}",
+				"noTranscript": "Non gardée",
+				"more": "Afficher les appels plus anciens",
+				"transcriptTitle": "Transcription de l’appel",
+				"transcriptGone": "Cette transcription n’est plus disponible."
+			},
+			"settings": {
+				"heading": "Réglages",
+				"loadFailed": "Les réglages n’ont pas pu être chargés. Vérifiez votre connexion, puis réessayez.",
+				"noLine": "Aucune ligne téléphonique n’est encore reliée à ce site : l’assistant ne prend aucun appel réel. Vous pouvez préparer les réglages et l’essayer par écrit.",
+				"noModel": "Aucun modèle de langage n’est configuré sur ce site : l’assistant ne peut pas répondre, même par écrit.",
+				"noAgenda": "Votre agenda n’est pas ouvert à la réservation en ligne : l’assistant peut renseigner et prendre des messages, pas prendre de rendez-vous.",
+				"noAgendaLink": "Ouvrir l’agenda",
+				"notIncluded": "L’assistant est une option payante. Il ne répond à aucun appel : votre cabinet n’a pas d’abonnement qui le comprend, ou son plafond de dépense est atteint. L’essai par écrit reste gratuit.",
+				"notIncludedLink": "Voir les services payants",
+				"enabled": "L’assistant répond aux appels",
+				"voice": {
+					"legend": "Ce que les appelants entendent d’abord",
+					"name": "Nom du cabinet, tel qu’il doit être dit",
+					"nameHint": "Laissez vide pour utiliser le nom de votre page.",
+					"language": "Langue",
+					"languages": {
+						"fr": "Français",
+						"en": "Anglais",
+						"de": "Allemand",
+						"es": "Espagnol",
+						"it": "Italien"
+					},
+					"opening": "Phrase d’accueil, avec les réglages enregistrés"
+				},
+				"may": {
+					"legend": "Ce que l’assistant peut faire",
+					"hint": "Il donne toujours les informations pratiques de votre page. Au moindre signe d’urgence, il dit d’appeler le 15 ou le 112 et s’arrête.",
+					"book": "Prendre des rendez-vous dans les créneaux ouverts en ligne",
+					"cancel": "Annuler un rendez-vous qu’il a pris, avec le code donné au patient",
+					"message": "Prendre des messages",
+					"homeVisit": "Prendre des demandes de visite à domicile"
+				},
+				"transfer": "Numéro vers lequel transférer les appels",
+				"transferHint": "Laissez vide pour ne rien transférer. Indiquez un numéro auquel l’assistant ne répond pas.",
+				"transferError": "Indiquez un numéro de téléphone valide, par exemple 01 23 45 67 89.",
+				"transcripts": {
+					"legend": "Transcriptions",
+					"hint": "Rien de ce qui est dit n’est gardé, sauf si vous le choisissez. Les appelants en sont informés au début de l’appel. Désactiver ce réglage supprime les transcriptions déjà gardées.",
+					"keep": "Garder une transcription des appels",
+					"days": "Jours de conservation",
+					"daysError": "Indiquez un nombre de jours de {min} à {max}."
+				},
+				"save": "Enregistrer",
+				"saved": "Les réglages sont enregistrés.",
+				"failed": "Les réglages n’ont pas pu être enregistrés. Réessayez dans un instant.",
+				"checkPhone": "Les réglages ne sont pas enregistrés : vérifiez le numéro de transfert.",
+				"line": "Identifiant de la ligne, pour le service de téléphonie :"
+			},
+			"trial": {
+				"heading": "Essayer par écrit",
+				"notice": "Ceci est un essai : rien n’est réservé, annulé ni transmis, et la conversation est supprimée à la fin. Utilisez des noms inventés : ce que vous écrivez est envoyé au modèle de langage configuré sur ce site.",
+				"log": "Conversation d’essai",
+				"field": "Ce que dit l’appelant",
+				"fieldHint": "Par exemple : je voudrais un rendez-vous mardi.",
+				"send": "Envoyer",
+				"start": "Commencer un essai",
+				"restart": "Recommencer",
+				"stop": "Terminer l’essai",
+				"wouldTransfer": "Ici, un appel réel serait transféré au cabinet.",
+				"wouldHangUp": "Ici, un appel réel prendrait fin.",
+				"errors": {
+					"NOT_CONFIGURED": "Aucun modèle de langage n’est configuré sur ce site : l’essai ne peut pas commencer.",
+					"TOO_MANY_REQUESTS": "Vous avez lancé beaucoup d’essais. Réessayez dans une heure.",
+					"CALL_ENDED": "Cet essai est terminé. Recommencez.",
+					"NOT_FOUND": "Cet essai est terminé. Recommencez.",
+					"other": "Cela n’a pas fonctionné. Réessayez dans un instant."
+				}
+			}
 		}
 	},
 	"OpenDataPage": {

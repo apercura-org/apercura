@@ -12,6 +12,7 @@
 		"test": "vitest run",
 		"test:e2e": "playwright test",
 		"jobs:tick": "bun --preload ./src/jobs/preload.ts src/jobs/cli.ts",
+		"voice:evaluate": "bun --preload ./src/jobs/preload.ts scripts/evaluate-voice.ts",
 		"lhci": "lhci autorun --config=./lighthouserc.cjs"
 	},
 	"dependencies": {

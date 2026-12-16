@@ -38,6 +38,8 @@ import {
 	auditEvents,
 	organizationKeys,
 	otpChallenges,
+	voiceCalls,
+	voiceMessages,
 	waitlistEntries,
 } from "@apercura/db/schema";
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
@@ -702,6 +704,133 @@ export function calendarVerifier(state: string): string {
 /** Fingerprint of an external account: tells two links of the same one, not whose it is. */
 export function calendarAccountHash(provider: string, accountId: string): string {
 	return manageTokenMac(`calendar-account:v1:${provider}:${accountId}`);
+}
+
+// ---------------------------------------------------------------------------
+// Phone assistant
+// ---------------------------------------------------------------------------
+
+/** Encrypted columns of the phone assistant, by table. */
+interface VoiceColumns {
+	voice_calls: "caller_enc" | "conversation_enc" | "last_reply_enc";
+	voice_messages: "name_enc" | "phone_enc" | "text_enc" | "address_enc";
+}
+
+/** Encrypts what a caller said or left (AAD `<table>.<column>.<id>`); null stays null. */
+export async function sealVoice<Table extends keyof VoiceColumns, Value extends string | null>(
+	db: Executor,
+	organizationId: string,
+	field: { table: Table; column: VoiceColumns[Table]; id: string },
+	value: Value,
+): Promise<Value> {
+	if (value === null) return value;
+	const dek = await activeDataKey(db, organizationId);
+	return encryptField(value, dek, fieldAad(field.table, field.column, field.id)) as Value;
+}
+
+/**
+ * What the assistant itself needs for the next turn of a live call. No person reads it, and one
+ * row per turn would drown the access log: reading a transcript or a message does leave one.
+ */
+export async function openLiveCall(
+	db: Executor,
+	call: Pick<
+		typeof voiceCalls.$inferSelect,
+		"id" | "organizationId" | "status" | "callerEnc" | "conversationEnc" | "lastReplyEnc"
+	>,
+): Promise<{ caller: string | null; conversation: string | null; lastReply: string | null }> {
+	if (call.status !== "live") throw new Error("Only a live call is opened without an audit row");
+	const keys = await dataKeys(db, call.organizationId);
+	const open = (token: string | null, column: VoiceColumns["voice_calls"]) =>
+		token === null ? null : decryptField(token, keys, fieldAad("voice_calls", column, call.id));
+	return {
+		caller: open(call.callerEnc, "caller_enc"),
+		conversation: open(call.conversationEnc, "conversation_enc"),
+		lastReply: open(call.lastReplyEnc, "last_reply_enc"),
+	};
+}
+
+/** Decrypts the transcript a practice kept, with its audit row. Null once erased. */
+export async function readVoiceTranscript(
+	db: Executor,
+	audit: AuditContext,
+	callId: string,
+): Promise<string | null> {
+	return db.transaction(async (tx) => {
+		const [row] = await tx
+			.select({ conversationEnc: voiceCalls.conversationEnc })
+			.from(voiceCalls)
+			.where(
+				and(
+					eq(voiceCalls.id, callId),
+					eq(voiceCalls.organizationId, audit.organizationId),
+					eq(voiceCalls.status, "ended"),
+				),
+			)
+			.limit(1);
+		if (!row?.conversationEnc) return null;
+		await writeAudit(tx, audit, {
+			action: "decrypt",
+			subjectTable: "voice_calls",
+			subjectIds: [callId],
+			fields: ["conversation_enc"],
+		});
+		const keys = await dataKeys(tx, audit.organizationId);
+		return decryptField(
+			row.conversationEnc,
+			keys,
+			fieldAad("voice_calls", "conversation_enc", callId),
+		);
+	});
+}
+
+export interface VoiceMessageText {
+	name: string;
+	phone: string | null;
+	text: string;
+	address: string | null;
+}
+
+/** Decrypts messages the assistant took for one practice, with one audit row. */
+export async function readVoiceMessages(
+	db: Executor,
+	audit: AuditContext,
+	messageIds: readonly string[],
+): Promise<Map<string, VoiceMessageText>> {
+	if (messageIds.length === 0) return new Map();
+	return db.transaction(async (tx) => {
+		await writeAudit(tx, audit, {
+			action: "decrypt",
+			subjectTable: "voice_messages",
+			subjectIds: [...messageIds],
+			fields: ["name_enc", "phone_enc", "text_enc", "address_enc"],
+		});
+		const rows = await tx
+			.select()
+			.from(voiceMessages)
+			.where(
+				and(
+					inArray(voiceMessages.id, [...messageIds]),
+					eq(voiceMessages.organizationId, audit.organizationId),
+				),
+			);
+		const keys = rows.length > 0 ? await dataKeys(tx, audit.organizationId) : [];
+		return new Map(
+			rows.map((row) => {
+				const open = (token: string, column: VoiceColumns["voice_messages"]) =>
+					decryptField(token, keys, fieldAad("voice_messages", column, row.id));
+				return [
+					row.id,
+					{
+						name: open(row.nameEnc, "name_enc"),
+						phone: row.phoneEnc === null ? null : open(row.phoneEnc, "phone_enc"),
+						text: open(row.textEnc, "text_enc"),
+						address: row.addressEnc === null ? null : open(row.addressEnc, "address_enc"),
+					},
+				] as const;
+			}),
+		);
+	});
 }
 
 /** A request id for audit rows when the caller has none. */

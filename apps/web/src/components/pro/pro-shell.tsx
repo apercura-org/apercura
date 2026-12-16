@@ -26,6 +26,7 @@ import { getProContext } from "~/server/pro-context";
 import { structuresOffered } from "~/server/structures/config";
 import { territoriesOffered } from "~/server/territories/config";
 import { territoriesOf } from "~/server/territories/service";
+import { VOICE_COUNTRY, voiceAssistantEnabled } from "~/server/voice/enabled";
 import { TRPCReactProvider } from "~/trpc/client";
 import { NotificationBell } from "./notification-bell";
 import { ProMenu } from "./pro-menu";
@@ -94,6 +95,9 @@ export async function ProShell({
 						? [{ href: PRO_ROUTES.patientMessages, label: t("app.nav.patientMessages") }]
 						: []),
 				]
+			: []),
+		...(context?.practice?.country === VOICE_COUNTRY && voiceAssistantEnabled()
+			? [{ href: PRO_ROUTES.assistant, label: t("app.nav.assistant") }]
 			: []),
 		// Also whoever only writes about replacements: the inbox lists those conversations.
 		...(colleague || (messagingEnabled() && locum)

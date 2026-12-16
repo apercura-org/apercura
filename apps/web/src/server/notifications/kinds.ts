@@ -154,6 +154,9 @@ export const NOTIFICATION_KINDS = {
 		topic: "messages",
 		params: z.strictObject({ sender: publicName }),
 	}),
+	/** The phone assistant took a message. Who called and why are on the page only. */
+	voice_message: define({ topic: "bookings", params: z.strictObject({}) }),
+	voice_home_visit: define({ topic: "bookings", params: z.strictObject({}) }),
 } as const;
 
 export type NotificationKind = keyof typeof NOTIFICATION_KINDS;

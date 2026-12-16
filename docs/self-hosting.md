@@ -935,6 +935,18 @@ go to the object storage, under `open-data/`, and are downloaded through the app
 is written by the next run of the scheduler after an import of France. Turning the feature off hides
 the page and the files at once; those already written stay in the storage.
 
+## Phone assistant
+
+Set `FEATURE_VOICE_ASSISTANT=true` with online booking on, and recreate the app and the scheduler
+(`apercura-compose up -d`): practices in France get the settings of an automated phone assistant and
+a trial in writing ([voice-assistant.md](./voice-assistant.md)). It is off by default and needs a
+language model: `VOICE_AI_API_KEY` for Anthropic's, or `VOICE_AI_PROVIDER=openai-compatible` with
+`VOICE_AI_BASE_URL` and `VOICE_AI_MODEL` for one on your own machines. Messages and transcripts are
+encrypted with `ENCRYPTION_KEYS`. Apercura contains no telephony: real calls need a separate worker,
+which signs with `VOICE_WORKER_SECRET`. Leave that secret unset until the conditions listed there
+are met. Turning the feature off hides it at once; the scheduler goes on deleting what reaches the
+end of its retention.
+
 ## Pages managed by their structure
 
 Set `FEATURE_STRUCTURES=true` and recreate the app: the person in charge of a French health centre

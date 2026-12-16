@@ -122,7 +122,7 @@ export function EntryDialog({
 							/>
 							<FieldRow
 								label={t("source")}
-								value={tCommon(`source.${entry.source as "online" | "practice"}`)}
+								value={tCommon(`source.${entry.source as "online" | "practice" | "phone"}`)}
 								emptyLabel="—"
 							/>
 						</>

@@ -32,6 +32,9 @@ const LOCUM_READ = member({ locum: ["read"] });
 const LOCUM_WRITE = member({ locum: ["write"] });
 const LOCUM_ENGAGE = member({ locum: ["engage"] });
 const BILLING = member({ billing: ["manage"] });
+const CALLS_READ = member({ calls: ["read"] });
+const CALLS_WRITE = member({ calls: ["write"] });
+const CALLS_OWNER = member({ calls: ["manage"] });
 const ORGANIZATION = member({ organization: ["update"] });
 
 const EXPECTED: Record<string, ProcedureMeta> = {
@@ -331,6 +334,17 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"territories.removeEditor": ADMIN,
 	"territories.approve": ADMIN,
 	"territories.refuse": ADMIN,
+
+	// The phone assistant: the team reads its calls and handles its messages, the owner sets it.
+	"voice.settings": CALLS_OWNER,
+	"voice.save": CALLS_OWNER,
+	"voice.calls": CALLS_READ,
+	"voice.transcript": CALLS_READ,
+	"voice.messages": CALLS_READ,
+	"voice.setMessageHandled": CALLS_WRITE,
+	"voice.simulation.start": CALLS_OWNER,
+	"voice.simulation.say": CALLS_OWNER,
+	"voice.simulation.end": CALLS_OWNER,
 	// Statements of fees: the same procedures for the locum, then for a member of the practice.
 	"locum.statements.mine.ofEngagement": MFA,
 	"locum.statements.mine.get": MFA,

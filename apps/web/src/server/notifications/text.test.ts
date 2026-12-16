@@ -97,9 +97,10 @@ describe("the sentences of a notification", () => {
 					kind,
 				) ||
 				kind.startsWith("calendar_sync_") ||
-				kind.startsWith("opening_")
+				kind.startsWith("opening_") ||
+				kind.startsWith("voice_")
 			) {
-				// About the account itself, or an opening: it carries nothing.
+				// About the account itself, an opening or a phone message: it carries nothing.
 				const text = notificationText(locale, kind, {});
 				expect(text.title).not.toMatch(/Notifications\.|\{/);
 				expect(text.body).not.toBe(unknown.body);

@@ -24,6 +24,7 @@ import { refreshNewPatients } from "../schedule/new-patients-job";
 import { runSms } from "../sms/job";
 import type { SmsProvider } from "../sms/provider";
 import { getStorage, type StorageDriver, storageConfigured } from "../storage";
+import { runVoiceJob } from "../voice/lifecycle";
 import { purgeAccountRequests } from "./calendar-sync/accounts/connect";
 import { processRevocations } from "./calendar-sync/accounts/revocations";
 import { calendarSyncEnabled, SYNC_LIMITS } from "./calendar-sync/config";
@@ -244,6 +245,10 @@ export async function purge(db: Database, nowMs: number) {
 					and (
 						(purge_after is not null and purge_after <= ${at(now)})
 						or (source = 'online' and email_verified_at is null
+							and created_at <= ${at(nowMs - UNVERIFIED_RETENTION_MS)}
+							and status not in ('held', 'pending', 'confirmed'))
+						-- By phone, the caller's yes is the proof: a time held and never booked has none.
+						or (source = 'phone' and booked_at is null and purge_after is null
 							and created_at <= ${at(nowMs - UNVERIFIED_RETENTION_MS)}
 							and status not in ('held', 'pending', 'confirmed'))
 					)
@@ -515,6 +520,14 @@ export function billingJob(db: Database, nowMs: number) {
 }
 
 /**
+ * The phone assistant: calls nobody ended are ended, then transcripts, messages and calls past
+ * their time are erased, whatever FEATURE_VOICE_ASSISTANT says.
+ */
+export function voiceJob(db: Database, nowMs: number) {
+	return withAdvisoryLock(db, "jobs:voice", () => runVoiceJob(db, nowMs));
+}
+
+/**
  * The waiting list: what time ends is deleted whatever FEATURE_WAITLIST says, then the people
  * waiting are told of the starts that came free.
  */
@@ -580,7 +593,7 @@ export function auditLogJob(db: Database) {
  * One `jobs:tick`: expirations, waiting list, reminders, outbox, text messages, notifications,
  * closed practices, absences, statements about new patients and their alerts, external calendars,
  * travel times, next free slots, purges, queued listing counts, retention, replacements, openings,
- * messages, paid services, expired rate-limit counters and open data.
+ * messages, the phone assistant's data, paid services, expired rate-limit counters and open data.
  */
 export async function runTick(db: Database, options: TickOptions = {}) {
 	const now = options.nowMs ?? Date.now;
@@ -597,6 +610,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 	const openings = await openingsJob(db, now());
 	const messaging = await messagingJob(db, now());
 	const proApi = await proApiJob(db, now());
+	const voice = await voiceJob(db, now());
 	const notifications = await notificationsJob(db, {
 		now,
 		...(options.transport ? { transport: options.transport } : {}),
@@ -656,6 +670,7 @@ export async function runTick(db: Database, options: TickOptions = {}) {
 		messaging,
 		proApi,
 		billing,
+		voice,
 		adminAlerts,
 		rateLimits,
 		auditLog,

@@ -3719,6 +3719,7 @@
 				"team": "Team",
 				"locum": "Vertretungen",
 				"openings": "Mitarbeit und Nachfolge",
+				"assistant": "Telefonassistent",
 				"menu": "Menü",
 				"stats": "Statistiken",
 				"share": "Teilen",
@@ -5284,7 +5285,8 @@
 			"block": "Gesperrte Zeit",
 			"source": {
 				"online": "Online gebucht",
-				"practice": "Von der Praxis hinzugefügt"
+				"practice": "Von der Praxis hinzugefügt",
+				"phone": "Telefonisch gebucht"
 			},
 			"timeRange": "{start} bis {end}",
 			"noPractice": {
@@ -5763,6 +5765,7 @@
 				"messages_list": "Liste der Nachrichten",
 				"account_export": "Kopie der Daten eines Kontos",
 				"ics_feed": "Kalender-Abo",
+				"voice_calls": "Telefonassistent",
 				"decrypt_volume": "Mehr als 500 Akten innerhalb einer Stunde gelesen",
 				"unknown": "{purpose}",
 				"locum_access": "Vorübergehender Zugriff einer Vertretung",
@@ -7763,6 +7766,14 @@
 			"opening_expiring": {
 				"title": "Gilt Ihr Angebot noch?",
 				"body": "In einer Woche wird ein Angebot Ihrer Praxis nicht mehr angezeigt. Bestätigen Sie es, um es zu behalten."
+			},
+			"voice_message": {
+				"title": "Neue telefonische Nachricht",
+				"body": "Der Telefonassistent hat eine Nachricht für Ihre Praxis aufgenommen."
+			},
+			"voice_home_visit": {
+				"title": "Hausbesuch telefonisch angefragt",
+				"body": "Der Telefonassistent hat eine Anfrage für einen Hausbesuch aufgenommen. Der anrufenden Person wurde nichts zugesagt."
 			},
 			"message_received": {
 				"title": "Neue Nachricht",
@@ -19556,6 +19567,170 @@
 			"body": "Geantwortet und veröffentlicht wird von einer geprüften Seite eines dieser fünf Berufe aus. Das ist kostenlos, und die E-Mail-Adresse der Praxis wird erst mitgeteilt, wenn sie den Kontakt annimmt.",
 			"claim": "Ihre Seite finden und übernehmen",
 			"open": "Ihre Seite ist bereits geprüft: Angebote öffnen"
+		}
+	},
+	"VoiceAssistant": {
+		"spoken": {
+			"opening": "Guten Tag, hier spricht ein automatischer Assistent, eine künstliche Intelligenz, für {practice}.",
+			"kept": "Unser Gespräch wird mitgeschrieben und {days, plural, one {einen Tag} other {# Tage}} aufbewahrt.",
+			"ask": "Legen Sie im Notfall auf und wählen Sie die 15 oder die 112. Was kann ich für Sie tun?",
+			"emergency": "Was Sie beschreiben, kann ein Notfall sein. Ich kann Ihnen dabei nicht helfen. Legen Sie auf und wählen Sie sofort die 15 oder die 112.",
+			"limit": "Dieser Anruf hat die maximale Dauer erreicht. Bitte rufen Sie die Praxis erneut an. Auf Wiederhören.",
+			"unavailable": "Ich kann diesen Anruf nicht fortsetzen. Bitte rufen Sie die Praxis später wieder an. Wählen Sie im Notfall die 15 oder die 112. Auf Wiederhören.",
+			"cannotAnswer": "Diese Frage kann ich nicht beantworten. Kann ich sonst etwas für Sie tun?",
+			"repeat": "Das habe ich nicht verstanden. Könnten Sie es bitte wiederholen?",
+			"failedTransfer": "Wegen eines technischen Problems kann ich nicht fortfahren. Ich verbinde Sie mit der Praxis.",
+			"failed": "Wegen eines technischen Problems kann ich nicht fortfahren. Bitte rufen Sie später wieder an. Wählen Sie im Notfall die 15 oder die 112. Auf Wiederhören.",
+			"late": "Entschuldigung, meine Antwort dauert zu lange. Können Sie das bitte wiederholen?",
+			"dictate": "Ich kann Ihnen nicht schnell genug antworten. Nennen Sie bitte Ihren Namen, Ihre Nummer und Ihre Nachricht, ich gebe sie an die Praxis weiter. Im Notfall legen Sie auf und rufen Sie die 15 oder die 112 an.",
+			"dictated": "Ihre Nachricht ist an die Praxis weitergegeben. Auf Wiederhören.",
+			"dictatedBy": "Name in der Nachricht",
+			"transferring": "Ich verbinde Sie mit der Praxis.",
+			"goodbye": "Vielen Dank für Ihren Anruf. Auf Wiederhören.",
+			"readBack": "Ich fasse zusammen: {type}, {date} um {time}, {place}, auf den Namen {patient}. Ist das richtig?",
+			"booked": "Ihr Termin ist gebucht: {date} um {time}.",
+			"requested": "Ihre Anfrage ist weitergegeben: {date} um {time}. Die Praxis muss sie noch bestätigen und ruft Sie möglicherweise zurück.",
+			"code": "Um den Termin telefonisch abzusagen, brauchen Sie diesen Code: {code}. Ich wiederhole: {code}.",
+			"anythingElse": "Kann ich sonst noch etwas für Sie tun?",
+			"cancelled": "Ihr Termin ist abgesagt: {date} um {time}.",
+			"messageTaken": "Ihre Nachricht ist an die Praxis weitergegeben.",
+			"homeVisitTaken": "Ihre Anfrage für einen Hausbesuch ist an die Praxis weitergegeben. Sie ist noch nicht angenommen."
+		},
+		"page": {
+			"metaTitle": "Telefonassistent",
+			"title": "Telefonassistent",
+			"lead": "Ein automatischer Assistent, der das Telefon der Praxis beantwortet: Er gibt praktische Auskünfte, bucht Termine und nimmt Nachrichten auf. Er gibt keinen medizinischen Rat.",
+			"pending": "Einen Moment…",
+			"tabs": {
+				"label": "Telefonassistent",
+				"messages": "Nachrichten",
+				"calls": "Anrufe",
+				"settings": "Einstellungen",
+				"trial": "Ausprobieren"
+			},
+			"speaker": {
+				"caller": "Anrufer:",
+				"assistant": "Assistent:"
+			},
+			"messages": {
+				"heading": "Offene Nachrichten",
+				"showHandled": "Erledigte Nachrichten anzeigen",
+				"loadFailed": "Die Nachrichten konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+				"none": "Keine offene Nachricht.",
+				"noneHandled": "Keine erledigte Nachricht.",
+				"kind": {
+					"message": "Nachricht",
+					"home_visit": "Hausbesuch"
+				},
+				"address": "Adresse: {address}",
+				"callBack": "{phone} zurückrufen",
+				"handle": "Als erledigt markieren",
+				"handleNamed": "Als erledigt markieren: {name}",
+				"reopen": "Zurück in die Liste",
+				"reopenNamed": "Zurück in die Liste: {name}",
+				"handledNow": "Die Nachricht ist als erledigt markiert. Sie wird in 30 Tagen gelöscht.",
+				"reopened": "Die Nachricht steht wieder in der Liste."
+			},
+			"calls": {
+				"heading": "Anrufe",
+				"loadFailed": "Die Anrufe konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+				"none": "Noch kein Anruf.",
+				"columns": {
+					"when": "Datum",
+					"duration": "Dauer",
+					"outcome": "Ergebnis",
+					"transcript": "Mitschrift"
+				},
+				"underWay": "Läuft",
+				"duration": "{minutes} Min. {seconds} Sek.",
+				"outcome": {
+					"emergency": "Notfall: auf 15 oder 112 verwiesen",
+					"transferred": "An die Praxis weitergeleitet",
+					"booked": "Termin gebucht",
+					"requested": "Termin angefragt",
+					"cancelled": "Termin abgesagt",
+					"message": "Nachricht aufgenommen",
+					"home_visit": "Hausbesuch angefragt",
+					"answered": "Auskunft gegeben",
+					"abandoned": "Wortlos aufgelegt",
+					"limit": "Beendet: Grenze erreicht",
+					"failed": "Beendet: technisches Problem"
+				},
+				"read": "Lesen",
+				"readNamed": "Mitschrift des Anrufs vom {date} lesen",
+				"noTranscript": "Nicht aufbewahrt",
+				"more": "Ältere Anrufe anzeigen",
+				"transcriptTitle": "Mitschrift des Anrufs",
+				"transcriptGone": "Diese Mitschrift ist nicht mehr verfügbar."
+			},
+			"settings": {
+				"heading": "Einstellungen",
+				"loadFailed": "Die Einstellungen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+				"noLine": "Mit dieser Website ist noch keine Telefonleitung verbunden: Der Assistent nimmt keine echten Anrufe an. Sie können die Einstellungen vorbereiten und ihn schriftlich ausprobieren.",
+				"noModel": "Auf dieser Website ist kein Sprachmodell eingerichtet: Der Assistent kann nicht antworten, auch nicht schriftlich.",
+				"noAgenda": "Ihr Terminkalender ist nicht für Online-Buchungen geöffnet: Der Assistent kann Auskunft geben und Nachrichten aufnehmen, aber nicht buchen.",
+				"noAgendaLink": "Terminkalender öffnen",
+				"notIncluded": "Der Assistent ist eine kostenpflichtige Option. Er nimmt keine Anrufe an: Ihre Praxis hat kein Abonnement, das ihn enthält, oder ihre Ausgabenobergrenze ist erreicht. Der schriftliche Test bleibt kostenlos.",
+				"notIncludedLink": "Kostenpflichtige Dienste ansehen",
+				"enabled": "Der Assistent nimmt Anrufe an",
+				"voice": {
+					"legend": "Was Anrufende zuerst hören",
+					"name": "Name der Praxis, wie er gesprochen werden soll",
+					"nameHint": "Leer lassen, um den Namen Ihrer Seite zu verwenden.",
+					"language": "Sprache",
+					"languages": {
+						"fr": "Französisch",
+						"en": "Englisch",
+						"de": "Deutsch",
+						"es": "Spanisch",
+						"it": "Italienisch"
+					},
+					"opening": "Begrüßung mit den gespeicherten Einstellungen"
+				},
+				"may": {
+					"legend": "Was der Assistent tun darf",
+					"hint": "Er gibt immer die praktischen Auskünfte Ihrer Seite. Beim geringsten Anzeichen eines Notfalls verweist er auf die 15 oder die 112 und hört auf.",
+					"book": "Termine in den online geöffneten Zeiten buchen",
+					"cancel": "Einen von ihm gebuchten Termin absagen, mit dem Code, den der Patient erhalten hat",
+					"message": "Nachrichten aufnehmen",
+					"homeVisit": "Anfragen für Hausbesuche aufnehmen"
+				},
+				"transfer": "Nummer, an die Anrufe weitergeleitet werden",
+				"transferHint": "Leer lassen, um nichts weiterzuleiten. Geben Sie eine Nummer an, an der nicht der Assistent antwortet.",
+				"transferError": "Geben Sie eine gültige Telefonnummer ein, zum Beispiel 01 23 45 67 89.",
+				"transcripts": {
+					"legend": "Mitschriften",
+					"hint": "Nichts Gesagtes wird aufbewahrt, außer Sie wählen es. Anrufende erfahren es zu Beginn des Anrufs. Wenn Sie dies ausschalten, werden die aufbewahrten Mitschriften gelöscht.",
+					"keep": "Mitschrift der Anrufe aufbewahren",
+					"days": "Aufbewahrung in Tagen",
+					"daysError": "Geben Sie eine Anzahl von Tagen zwischen {min} und {max} ein."
+				},
+				"save": "Speichern",
+				"saved": "Die Einstellungen sind gespeichert.",
+				"failed": "Die Einstellungen konnten nicht gespeichert werden. Versuchen Sie es gleich noch einmal.",
+				"checkPhone": "Die Einstellungen sind nicht gespeichert: Prüfen Sie die Nummer für die Weiterleitung.",
+				"line": "Kennung der Leitung, für den Telefoniedienst:"
+			},
+			"trial": {
+				"heading": "Schriftlich ausprobieren",
+				"notice": "Dies ist ein Versuch: Nichts wird gebucht, abgesagt oder weitergegeben, und das Gespräch wird am Ende gelöscht. Verwenden Sie erfundene Namen: Was Sie schreiben, wird an das auf dieser Website eingerichtete Sprachmodell gesendet.",
+				"log": "Versuchsgespräch",
+				"field": "Was die anrufende Person sagt",
+				"fieldHint": "Zum Beispiel: Ich hätte gern einen Termin am Dienstag.",
+				"send": "Senden",
+				"start": "Versuch starten",
+				"restart": "Neu beginnen",
+				"stop": "Versuch beenden",
+				"wouldTransfer": "Hier würde ein echter Anruf an die Praxis weitergeleitet.",
+				"wouldHangUp": "Hier würde ein echter Anruf enden.",
+				"errors": {
+					"NOT_CONFIGURED": "Auf dieser Website ist kein Sprachmodell eingerichtet: Der Versuch kann nicht starten.",
+					"TOO_MANY_REQUESTS": "Sie haben viele Versuche gestartet. Versuchen Sie es in einer Stunde erneut.",
+					"CALL_ENDED": "Dieser Versuch ist beendet. Beginnen Sie neu.",
+					"NOT_FOUND": "Dieser Versuch ist beendet. Beginnen Sie neu.",
+					"other": "Das hat nicht funktioniert. Versuchen Sie es gleich noch einmal."
+				}
+			}
 		}
 	},
 	"OpenDataPage": {
