@@ -3717,6 +3717,7 @@
 				"team": "Team",
 				"locum": "Replacements",
 				"openings": "Collaborations and successions",
+				"assistant": "Phone assistant",
 				"menu": "Menu",
 				"stats": "Statistics",
 				"share": "Share",
@@ -5282,7 +5283,8 @@
 			"block": "Blocked time",
 			"source": {
 				"online": "Booked online",
-				"practice": "Added by the practice"
+				"practice": "Added by the practice",
+				"phone": "Booked by phone"
 			},
 			"timeRange": "{start} to {end}",
 			"noPractice": {
@@ -5761,6 +5763,7 @@
 				"messages_list": "List of messages",
 				"account_export": "Copy of an account’s data",
 				"ics_feed": "Calendar feed",
+				"voice_calls": "Phone assistant",
 				"decrypt_volume": "More than 500 records read within an hour",
 				"unknown": "{purpose}",
 				"locum_access": "A locum’s temporary access",
@@ -7761,6 +7764,14 @@
 			"opening_expiring": {
 				"title": "Does your opening still stand?",
 				"body": "In a week, one of your practice’s openings stops being shown. Confirm it to keep it."
+			},
+			"voice_message": {
+				"title": "New phone message",
+				"body": "The phone assistant took a message for your practice."
+			},
+			"voice_home_visit": {
+				"title": "Home visit requested by phone",
+				"body": "The phone assistant took a request for a home visit. Nothing has been promised to the caller."
 			},
 			"message_received": {
 				"title": "New message",
@@ -19552,6 +19563,170 @@
 			"body": "Openings are answered and published from a verified page of one of these five professions. It is free, and the practice’s e-mail address is given only once it accepts the contact.",
 			"claim": "Find and claim your page",
 			"open": "Your page is already verified: open the openings"
+		}
+	},
+	"VoiceAssistant": {
+		"spoken": {
+			"opening": "Hello, this is an automated assistant, an artificial intelligence, answering for {practice}.",
+			"kept": "What we say is written down and kept for {days, plural, one {one day} other {# days}}.",
+			"ask": "In an emergency, hang up and call 15 or 112. How can I help you?",
+			"emergency": "What you describe may be an emergency. I cannot help you with it. Hang up and call 15 or 112 now.",
+			"limit": "This call has reached its maximum length. Please call the practice again. Goodbye.",
+			"unavailable": "I cannot go on with this call. Please call the practice again later. In an emergency, call 15 or 112. Goodbye.",
+			"cannotAnswer": "I cannot answer that. Is there something else I can do for you?",
+			"repeat": "I did not understand. Could you say that again?",
+			"failedTransfer": "A technical problem stops me from going on. I am transferring you to the practice.",
+			"failed": "A technical problem stops me from going on. Please call again later. In an emergency, call 15 or 112. Goodbye.",
+			"late": "I am sorry, that is taking me too long. Could you say it again?",
+			"dictate": "I cannot answer you quickly enough. Please say your name, your number and your message, and I will pass them on to the practice. In an emergency, hang up and call 15 or 112.",
+			"dictated": "Your message has been passed on to the practice. Goodbye.",
+			"dictatedBy": "Name in the message",
+			"transferring": "I am transferring you to the practice.",
+			"goodbye": "Thank you for calling. Goodbye.",
+			"readBack": "To confirm: {type}, on {date} at {time}, {place}, for {patient}. Is that right?",
+			"booked": "Your appointment is booked for {date} at {time}.",
+			"requested": "Your request for {date} at {time} has been passed on. The practice still has to confirm it, and may call you back.",
+			"code": "To cancel it by phone, you will need this code: {code}. I repeat: {code}.",
+			"anythingElse": "Is there anything else?",
+			"cancelled": "Your appointment on {date} at {time} is cancelled.",
+			"messageTaken": "Your message has been passed on to the practice.",
+			"homeVisitTaken": "Your request for a home visit has been passed on to the practice. It has not been accepted yet."
+		},
+		"page": {
+			"metaTitle": "Phone assistant",
+			"title": "Phone assistant",
+			"lead": "An automated assistant that answers the practice’s phone: it gives practical information, books appointments and takes messages. It gives no medical advice.",
+			"pending": "One moment…",
+			"tabs": {
+				"label": "Phone assistant",
+				"messages": "Messages",
+				"calls": "Calls",
+				"settings": "Settings",
+				"trial": "Try it"
+			},
+			"speaker": {
+				"caller": "Caller:",
+				"assistant": "Assistant:"
+			},
+			"messages": {
+				"heading": "Messages to handle",
+				"showHandled": "Show handled messages",
+				"loadFailed": "The messages could not be loaded. Check your connection and try again.",
+				"none": "No message to handle.",
+				"noneHandled": "No handled message.",
+				"kind": {
+					"message": "Message",
+					"home_visit": "Home visit"
+				},
+				"address": "Address: {address}",
+				"callBack": "Call back {phone}",
+				"handle": "Mark as handled",
+				"handleNamed": "Mark as handled: {name}",
+				"reopen": "Put back in the list",
+				"reopenNamed": "Put back in the list: {name}",
+				"handledNow": "The message is marked as handled. It is deleted 30 days from now.",
+				"reopened": "The message is back in the list."
+			},
+			"calls": {
+				"heading": "Calls",
+				"loadFailed": "The calls could not be loaded. Check your connection and try again.",
+				"none": "No call yet.",
+				"columns": {
+					"when": "Date",
+					"duration": "Duration",
+					"outcome": "Outcome",
+					"transcript": "Transcript"
+				},
+				"underWay": "Under way",
+				"duration": "{minutes} min {seconds} s",
+				"outcome": {
+					"emergency": "Emergency: told to call 15 or 112",
+					"transferred": "Transferred to the practice",
+					"booked": "Appointment booked",
+					"requested": "Appointment requested",
+					"cancelled": "Appointment cancelled",
+					"message": "Message taken",
+					"home_visit": "Home visit requested",
+					"answered": "Information given",
+					"abandoned": "Hung up without a word",
+					"limit": "Ended: limit reached",
+					"failed": "Ended: technical problem"
+				},
+				"read": "Read",
+				"readNamed": "Read the transcript of the call of {date}",
+				"noTranscript": "Not kept",
+				"more": "Show older calls",
+				"transcriptTitle": "Transcript of the call",
+				"transcriptGone": "This transcript is no longer available."
+			},
+			"settings": {
+				"heading": "Settings",
+				"loadFailed": "The settings could not be loaded. Check your connection and try again.",
+				"noLine": "No phone line is connected to this site yet: the assistant takes no real call. You can prepare the settings and try it in writing.",
+				"noModel": "No language model is set up on this site: the assistant cannot answer, even in writing.",
+				"noAgenda": "Your agenda is not open for online booking: the assistant can give information and take messages, not book.",
+				"noAgendaLink": "Open the agenda",
+				"notIncluded": "The assistant is a paid option. It answers no call: your practice has no subscription that includes it, or its spending cap is reached. Trying it in writing stays free.",
+				"notIncludedLink": "See the paid services",
+				"enabled": "The assistant answers calls",
+				"voice": {
+					"legend": "What callers hear first",
+					"name": "Practice name, as it should be said",
+					"nameHint": "Leave empty to use the name on your page.",
+					"language": "Language",
+					"languages": {
+						"fr": "French",
+						"en": "English",
+						"de": "German",
+						"es": "Spanish",
+						"it": "Italian"
+					},
+					"opening": "Opening sentence, with the saved settings"
+				},
+				"may": {
+					"legend": "What the assistant may do",
+					"hint": "It always gives the practical information of your page. At any sign of an emergency, it tells the caller to dial 15 or 112 and stops.",
+					"book": "Book appointments in the times open online",
+					"cancel": "Cancel an appointment it booked, with the code given to the patient",
+					"message": "Take messages",
+					"homeVisit": "Take requests for home visits"
+				},
+				"transfer": "Number calls are transferred to",
+				"transferHint": "Leave empty for no transfer. Give a number the assistant does not answer.",
+				"transferError": "Enter a valid phone number, for example 01 23 45 67 89.",
+				"transcripts": {
+					"legend": "Transcripts",
+					"hint": "Nothing that is said is kept unless you choose to. Callers are told at the start of the call. Turning this off deletes the transcripts already kept.",
+					"keep": "Keep a transcript of calls",
+					"days": "Days kept",
+					"daysError": "Enter a number of days from {min} to {max}."
+				},
+				"save": "Save",
+				"saved": "The settings are saved.",
+				"failed": "The settings could not be saved. Try again in a moment.",
+				"checkPhone": "The settings are not saved: check the transfer number.",
+				"line": "Identifier of the line, for the telephony service:"
+			},
+			"trial": {
+				"heading": "Try it in writing",
+				"notice": "This is a trial: nothing is booked, cancelled or passed on, and the conversation is deleted at the end. Use made-up names: what you write is sent to the language model set up on this site.",
+				"log": "Trial conversation",
+				"field": "What the caller says",
+				"fieldHint": "For example: I would like an appointment on Tuesday.",
+				"send": "Send",
+				"start": "Start a trial",
+				"restart": "Start again",
+				"stop": "End the trial",
+				"wouldTransfer": "Here, a real call would be transferred to the practice.",
+				"wouldHangUp": "Here, a real call would end.",
+				"errors": {
+					"NOT_CONFIGURED": "No language model is set up on this site: the trial cannot start.",
+					"TOO_MANY_REQUESTS": "You have started many trials. Try again in an hour.",
+					"CALL_ENDED": "This trial is over. Start again.",
+					"NOT_FOUND": "This trial is over. Start again.",
+					"other": "That did not work. Try again in a moment."
+				}
+			}
 		}
 	},
 	"OpenDataPage": {

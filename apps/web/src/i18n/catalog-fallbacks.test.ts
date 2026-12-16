@@ -177,6 +177,9 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	// Paid services are sold to practices in France only (`billingOffered`).
 	Billing: ["FR"],
 	"emails.billingCapReached": ["FR"],
+	// The phone assistant books in France's agendas and gives France's emergency numbers.
+	VoiceAssistant: ["FR"],
+	"auth.app.nav.assistant": ["FR"],
 	// The replacement a practitioner's page names, which only an engagement enters.
 	"Schedule.replaced": ["FR"],
 	"Schedule.replacedDay": ["FR"],

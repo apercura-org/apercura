@@ -59,6 +59,9 @@ if (!outcome.recorded) return; // "not_entitled" or "cap_reached": do not send.
   `recordUsage`: the job does not report the unit before that. The reminders by text message hold
   each one 10 minutes (`SMS_LIMITS.billingHoldMs`), five times as long as a message may take to
   leave; one to be tried again later is given back in between ([sms.md](sms.md#billing)).
+- The phone assistant gives nothing back: the first minute is recorded in the transaction that
+  creates the call, the next ones at each turn, the last ones at its end, one key for each minute
+  ([voice-assistant.md](voice-assistant.md#billing)).
 - With `FEATURE_BILLING` off, the first answers `true`, and the second records nothing.
 
 ## The spending cap

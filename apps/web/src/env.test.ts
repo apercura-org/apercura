@@ -340,6 +340,25 @@ describe("environment validation messages", () => {
 		).toEqual(["STRIPE_SECRET_KEY must be a secret or restricted key"]);
 	});
 
+	it("asks for the address and the name of a phone assistant's own model", () => {
+		expect(serverSchema.parse(VALID)).toMatchObject({
+			FEATURE_VOICE_ASSISTANT: false,
+			VOICE_AI_PROVIDER: "anthropic",
+		});
+		const local = { ...VALID, VOICE_AI_PROVIDER: "openai-compatible" };
+		expect(issuesOf(serverSchema, local)).toHaveLength(2);
+		expect(
+			issuesOf(serverSchema, {
+				...local,
+				VOICE_AI_BASE_URL: "http://localhost:11434/v1",
+				VOICE_AI_MODEL: "local-model",
+			}),
+		).toEqual([]);
+		expect(issuesOf(serverSchema, { ...PRODUCTION, VOICE_WORKER_SECRET: "short" })).toEqual([
+			"VOICE_WORKER_SECRET must be at least 32 characters in production",
+		]);
+	});
+
 	it.each([
 		["push.example.org, *.push.example.net", 0],
 		["https://push.example.org", 1],

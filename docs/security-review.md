@@ -516,6 +516,30 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
     five practices on only. Two areas that differ by one town can still be subtracted from each other
     above five: an administrator chooses the places.
   - _The frame_: any site may frame it. No script, no cookie, no form, nothing of an account.
+- **The phone assistant (`FEATURE_VOICE_ASSISTANT`, off by default,
+  [voice-assistant.md](voice-assistant.md))**:
+  - _Hosting_: what a caller says is health data. HDS-certified hosting of the whole chain, the
+    model included, is to confirm before any real call. The code takes none without
+    `VOICE_WORKER_SECRET`.
+  - _The worker's API_ (`/api/internal/voice/*`): HMAC-SHA256 over the time, the path and the body, five
+    minutes of tolerance, each signature accepted once, bodies of 16 KB at most. A turn is numbered,
+    taken under a lease, and answered the same way when it is sent again.
+  - _What the model can do_: its words are never trusted. Tools check their input and the step of the
+    call; a booking needs a time held and read back, and a yes in a later turn. It never receives the
+    caller's number, a cancellation code, an e-mail address or another patient's data. What a caller
+    says can still try to steer it: the worst it reaches is what a caller may do anyway.
+  - _What it says_: emergencies are searched before it is asked anything; figures no tool gave and
+    wordings of advice are replaced. Both are lists of wordings, not a guarantee.
+  - _Cancelling by phone_: six digits, stored salted and hashed, five tries a day for one time of one
+    practice, 30 an hour for the practice; a wrong code and a wrong time get the same answer.
+  - _Data_: number, conversation, transcript and messages are ciphertexts under the practice's key;
+    the first two are erased when the call ends. A database check refuses an ended call that still
+    holds a number. Readings by the team are logged; the read-only role sees no ciphertext, number or
+    hash. Errors carry neither the words of the call nor the answer of the model's server.
+  - _Scoping_: messages and calls need the resource `calls`, which a locum's temporary access never
+    has; settings and trials are the owner's. A trial writes nothing but itself.
+  - _Abuse_: five live calls per practice, 10 minutes, 40 turns and 400,000 tokens per call, three
+    messages per call, six holds an hour per number, 30 trials an hour per practice.
 - **The practitioner's own calendar (`FEATURE_CALENDAR_SYNC`, off by default)**:
   - _Requests to addresses people type (SSRF)_: every request goes through
     `booking/calendar-sync/safe-request.ts`: https with a valid certificate, the name resolved once,

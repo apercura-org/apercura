@@ -18,6 +18,7 @@ export const PRO_ROUTES = {
 	sharePoster: "/pro/partager/affiche",
 	today: "/pro/aujourdhui",
 	agenda: "/pro/agenda",
+	assistant: "/pro/assistant",
 	agendaSettings: "/pro/agenda/reglages",
 	accessLog: "/pro/agenda/journal",
 	patientMessages: "/pro/messages-patients",

@@ -286,7 +286,7 @@ export const appointments = care.table(
 		revision: integer().notNull().default(1),
 		/** Client-chosen key: a retried `hold` returns the same entry. */
 		idempotencyKey: text(),
-		/** `online` (patient) or `practice` (staff). */
+		/** `online` (patient), `practice` (staff) or `phone` (taken by the phone assistant). */
 		source: text().notNull(),
 		createdByUserId: text(),
 		// --- patient data (encrypted, AAD `appointments.<column>.<id>`) ---
@@ -349,7 +349,7 @@ export const appointments = care.table(
 		index("appointments_purge_idx").on(table.purgeAfter).where(sql`${table.purgedAt} is null`),
 		check("appointments_status_check", sql`${table.status} in (${statusList})`),
 		check("appointments_kind_check", sql`${table.kind} in ('appointment', 'block')`),
-		check("appointments_source_check", sql`${table.source} in ('online', 'practice')`),
+		check("appointments_source_check", sql`${table.source} in ('online', 'practice', 'phone')`),
 		check("appointments_location_check", sql`${table.location} in ('site', 'home')`),
 		check(
 			"appointments_travel_check",

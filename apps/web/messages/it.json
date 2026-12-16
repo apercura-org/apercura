@@ -3717,6 +3717,7 @@
 				"team": "Team",
 				"locum": "Sostituzioni",
 				"openings": "Collaborazioni e successioni",
+				"assistant": "Assistente telefonico",
 				"menu": "Menu",
 				"stats": "Statistiche",
 				"share": "Condividere",
@@ -5282,7 +5283,8 @@
 			"block": "Fascia bloccata",
 			"source": {
 				"online": "Prenotato online",
-				"practice": "Aggiunto dallo studio"
+				"practice": "Aggiunto dallo studio",
+				"phone": "Prenotato per telefono"
 			},
 			"timeRange": "Da {start} a {end}",
 			"noPractice": {
@@ -5761,6 +5763,7 @@
 				"messages_list": "Elenco dei messaggi",
 				"account_export": "Copia dei dati di un account",
 				"ics_feed": "Feed del calendario",
+				"voice_calls": "Assistente telefonico",
 				"decrypt_volume": "Più di 500 schede lette in un’ora",
 				"unknown": "{purpose}",
 				"locum_access": "Accesso temporaneo di un sostituto",
@@ -7761,6 +7764,14 @@
 			"opening_expiring": {
 				"title": "Il suo annuncio è ancora valido?",
 				"body": "Tra una settimana un annuncio del suo studio non sarà più visibile. Lo confermi per mantenerlo."
+			},
+			"voice_message": {
+				"title": "Nuovo messaggio telefonico",
+				"body": "L’assistente telefonico ha preso un messaggio per il Suo studio."
+			},
+			"voice_home_visit": {
+				"title": "Visita a domicilio richiesta per telefono",
+				"body": "L’assistente telefonico ha preso una richiesta di visita a domicilio. Alla persona non è stato promesso nulla."
 			},
 			"message_received": {
 				"title": "Nuovo messaggio",
@@ -19554,6 +19565,170 @@
 			"body": "Si risponde e si pubblica da una pagina verificata di una di queste cinque professioni. È gratuito, e l’indirizzo e-mail dello studio è dato solo dopo che ha accettato il contatto.",
 			"claim": "Trovare e rivendicare la sua pagina",
 			"open": "La sua pagina è già verificata: aprire gli annunci"
+		}
+	},
+	"VoiceAssistant": {
+		"spoken": {
+			"opening": "Buongiorno, Le risponde un assistente automatico, un’intelligenza artificiale, per {practice}.",
+			"kept": "La nostra conversazione viene trascritta e conservata per {days, plural, one {un giorno} many {# giorni} other {# giorni}}.",
+			"ask": "In caso di emergenza, riagganci e chiami il 15 o il 112. Come posso aiutarLa?",
+			"emergency": "Quello che descrive può essere un’emergenza. Io non posso aiutarLa. Riagganci e chiami subito il 15 o il 112.",
+			"limit": "Questa chiamata ha raggiunto la durata massima. Richiami lo studio, per favore. Arrivederci.",
+			"unavailable": "Non posso continuare questa chiamata. Richiami lo studio più tardi, per favore. In caso di emergenza, chiami il 15 o il 112. Arrivederci.",
+			"cannotAnswer": "Non posso rispondere a questa domanda. Posso fare altro per Lei?",
+			"repeat": "Non ho capito. Può ripetere, per favore?",
+			"failedTransfer": "Un problema tecnico mi impedisce di continuare. La trasferisco allo studio.",
+			"failed": "Un problema tecnico mi impedisce di continuare. Richiami più tardi, per favore. In caso di emergenza, chiami il 15 o il 112. Arrivederci.",
+			"late": "Mi scusi, la mia risposta richiede troppo tempo. Può ripetere, per favore?",
+			"dictate": "Non riesco a risponderle abbastanza in fretta. Dica il Suo nome, il Suo numero e il Suo messaggio: li trasmetto allo studio. In caso di emergenza, riagganci e chiami il 15 o il 112.",
+			"dictated": "Il Suo messaggio è stato trasmesso allo studio. Arrivederci.",
+			"dictatedBy": "Nome nel messaggio",
+			"transferring": "La trasferisco allo studio.",
+			"goodbye": "Grazie della chiamata. Arrivederci.",
+			"readBack": "Riepilogo: {type}, {date} alle {time}, {place}, a nome di {patient}. È corretto?",
+			"booked": "Il Suo appuntamento è prenotato: {date} alle {time}.",
+			"requested": "La Sua richiesta è stata trasmessa: {date} alle {time}. Lo studio deve ancora confermarla e può richiamarLa.",
+			"code": "Per annullarlo per telefono Le servirà questo codice: {code}. Ripeto: {code}.",
+			"anythingElse": "Posso fare altro per Lei?",
+			"cancelled": "Il Suo appuntamento è annullato: {date} alle {time}.",
+			"messageTaken": "Il Suo messaggio è stato trasmesso allo studio.",
+			"homeVisitTaken": "La Sua richiesta di visita a domicilio è stata trasmessa allo studio. Non è ancora accettata."
+		},
+		"page": {
+			"metaTitle": "Assistente telefonico",
+			"title": "Assistente telefonico",
+			"lead": "Un assistente automatico che risponde al telefono dello studio: dà le informazioni pratiche, prenota appuntamenti e prende messaggi. Non dà alcun consiglio medico.",
+			"pending": "Un momento…",
+			"tabs": {
+				"label": "Assistente telefonico",
+				"messages": "Messaggi",
+				"calls": "Chiamate",
+				"settings": "Impostazioni",
+				"trial": "Prova"
+			},
+			"speaker": {
+				"caller": "Chi chiama:",
+				"assistant": "Assistente:"
+			},
+			"messages": {
+				"heading": "Messaggi da gestire",
+				"showHandled": "Mostrare i messaggi gestiti",
+				"loadFailed": "Non è stato possibile caricare i messaggi. Controlli la connessione e riprovi.",
+				"none": "Nessun messaggio da gestire.",
+				"noneHandled": "Nessun messaggio gestito.",
+				"kind": {
+					"message": "Messaggio",
+					"home_visit": "Visita a domicilio"
+				},
+				"address": "Indirizzo: {address}",
+				"callBack": "Richiamare il {phone}",
+				"handle": "Segnare come gestito",
+				"handleNamed": "Segnare come gestito: {name}",
+				"reopen": "Rimettere nell’elenco",
+				"reopenNamed": "Rimettere nell’elenco: {name}",
+				"handledNow": "Il messaggio è segnato come gestito. Sarà eliminato tra 30 giorni.",
+				"reopened": "Il messaggio è di nuovo nell’elenco."
+			},
+			"calls": {
+				"heading": "Chiamate",
+				"loadFailed": "Non è stato possibile caricare le chiamate. Controlli la connessione e riprovi.",
+				"none": "Ancora nessuna chiamata.",
+				"columns": {
+					"when": "Data",
+					"duration": "Durata",
+					"outcome": "Esito",
+					"transcript": "Trascrizione"
+				},
+				"underWay": "In corso",
+				"duration": "{minutes} min {seconds} s",
+				"outcome": {
+					"emergency": "Emergenza: rinvio al 15 o al 112",
+					"transferred": "Trasferita allo studio",
+					"booked": "Appuntamento prenotato",
+					"requested": "Appuntamento richiesto",
+					"cancelled": "Appuntamento annullato",
+					"message": "Messaggio preso",
+					"home_visit": "Visita a domicilio richiesta",
+					"answered": "Informazione data",
+					"abandoned": "Riagganciato senza parlare",
+					"limit": "Terminata: limite raggiunto",
+					"failed": "Terminata: problema tecnico"
+				},
+				"read": "Leggere",
+				"readNamed": "Leggere la trascrizione della chiamata del {date}",
+				"noTranscript": "Non conservata",
+				"more": "Mostrare le chiamate precedenti",
+				"transcriptTitle": "Trascrizione della chiamata",
+				"transcriptGone": "Questa trascrizione non è più disponibile."
+			},
+			"settings": {
+				"heading": "Impostazioni",
+				"loadFailed": "Non è stato possibile caricare le impostazioni. Controlli la connessione e riprovi.",
+				"noLine": "A questo sito non è ancora collegata nessuna linea telefonica: l’assistente non prende chiamate reali. Può preparare le impostazioni e provarlo per iscritto.",
+				"noModel": "Su questo sito non è configurato nessun modello linguistico: l’assistente non può rispondere, nemmeno per iscritto.",
+				"noAgenda": "La Sua agenda non è aperta alla prenotazione online: l’assistente può informare e prendere messaggi, non prenotare.",
+				"noAgendaLink": "Aprire l’agenda",
+				"notIncluded": "L’assistente è un’opzione a pagamento. Non risponde a nessuna chiamata: il Suo studio non ha un abbonamento che lo comprende, oppure ha raggiunto il limite di spesa. La prova per iscritto resta gratuita.",
+				"notIncludedLink": "Vedere i servizi a pagamento",
+				"enabled": "L’assistente risponde alle chiamate",
+				"voice": {
+					"legend": "Che cosa sente per prima cosa chi chiama",
+					"name": "Nome dello studio, come va pronunciato",
+					"nameHint": "Lasci vuoto per usare il nome della Sua pagina.",
+					"language": "Lingua",
+					"languages": {
+						"fr": "Francese",
+						"en": "Inglese",
+						"de": "Tedesco",
+						"es": "Spagnolo",
+						"it": "Italiano"
+					},
+					"opening": "Frase iniziale, con le impostazioni salvate"
+				},
+				"may": {
+					"legend": "Che cosa può fare l’assistente",
+					"hint": "Dà sempre le informazioni pratiche della Sua pagina. Al minimo segno di emergenza dice di chiamare il 15 o il 112 e si ferma.",
+					"book": "Prenotare appuntamenti negli orari aperti online",
+					"cancel": "Annullare un appuntamento prenotato da lui, con il codice dato al paziente",
+					"message": "Prendere messaggi",
+					"homeVisit": "Prendere richieste di visita a domicilio"
+				},
+				"transfer": "Numero a cui trasferire le chiamate",
+				"transferHint": "Lasci vuoto per non trasferire nulla. Indichi un numero a cui non risponde l’assistente.",
+				"transferError": "Indichi un numero di telefono valido, per esempio 01 23 45 67 89.",
+				"transcripts": {
+					"legend": "Trascrizioni",
+					"hint": "Nulla di ciò che viene detto è conservato, a meno che Lei non lo scelga. Chi chiama ne è informato all’inizio della chiamata. Disattivando questa opzione si eliminano le trascrizioni già conservate.",
+					"keep": "Conservare una trascrizione delle chiamate",
+					"days": "Giorni di conservazione",
+					"daysError": "Indichi un numero di giorni da {min} a {max}."
+				},
+				"save": "Salvare",
+				"saved": "Le impostazioni sono salvate.",
+				"failed": "Non è stato possibile salvare le impostazioni. Riprovi tra un momento.",
+				"checkPhone": "Le impostazioni non sono salvate: controlli il numero per il trasferimento.",
+				"line": "Identificativo della linea, per il servizio di telefonia:"
+			},
+			"trial": {
+				"heading": "Provare per iscritto",
+				"notice": "Questa è una prova: nulla viene prenotato, annullato o trasmesso, e la conversazione è eliminata alla fine. Usi nomi inventati: ciò che scrive è inviato al modello linguistico configurato su questo sito.",
+				"log": "Conversazione di prova",
+				"field": "Che cosa dice chi chiama",
+				"fieldHint": "Per esempio: vorrei un appuntamento martedì.",
+				"send": "Inviare",
+				"start": "Iniziare una prova",
+				"restart": "Ricominciare",
+				"stop": "Terminare la prova",
+				"wouldTransfer": "Qui una chiamata reale verrebbe trasferita allo studio.",
+				"wouldHangUp": "Qui una chiamata reale finirebbe.",
+				"errors": {
+					"NOT_CONFIGURED": "Su questo sito non è configurato nessun modello linguistico: la prova non può iniziare.",
+					"TOO_MANY_REQUESTS": "Ha iniziato molte prove. Riprovi tra un’ora.",
+					"CALL_ENDED": "Questa prova è finita. Ricominci.",
+					"NOT_FOUND": "Questa prova è finita. Ricominci.",
+					"other": "Non ha funzionato. Riprovi tra un momento."
+				}
+			}
 		}
 	},
 	"OpenDataPage": {

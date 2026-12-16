@@ -55,6 +55,7 @@ import { timed, withServerTiming } from "./server/server-timing";
 import { structuresOffered } from "./server/structures/config";
 import { territoriesOffered } from "./server/territories/config";
 import { missingTerritoryPage } from "./server/territories/routes";
+import { voiceAssistantEnabled } from "./server/voice/enabled";
 
 const intl = createMiddleware(routing);
 
@@ -387,6 +388,9 @@ const OPEN_DATA_PAGES = new Set(
 	routing.locales.map((locale) => getPathname({ locale, href: OPEN_DATA_PAGE_PATH })),
 );
 
+/** The phone assistant's page: the same path in every locale. */
+const ASSISTANT_PAGE = /^\/[^/]+\/pro\/assistant(?:\/|$)/;
+
 /** The copies of the pages that link to the modules' tools: a route (`pageWithModules`), no address. */
 const MODULES_COPIES = new RegExp(`^/[^/]+/${MODULES_SEGMENT}(?:/|$)`);
 
@@ -432,6 +436,7 @@ function switchedOffPage(request: NextRequest): NextResponse | null {
 		((OPENING_PAGES.test(pathname) || PUBLIC_OPENINGS_PAGES.has(pathname)) && !openingsEnabled()) ||
 		(MESSAGING_PAGES.test(pathname) && !messagingEnabled()) ||
 		(HOME_ROUND_PAGE.test(pathname) && !homeRoundsEnabled()) ||
+		(ASSISTANT_PAGE.test(pathname) && !voiceAssistantEnabled()) ||
 		(OPEN_DATA_PAGES.has(pathname) && !openDataEnabled()) ||
 		(PATIENT_MESSAGE_PAGES.test(pathname) && !patientMessagesOffered(locale)) ||
 		(STRUCTURE_PAGES.test(pathname) && !structuresOffered(locale)) ||

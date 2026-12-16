@@ -27,6 +27,8 @@ export const statements = {
 	audit: ["read"],
 	locum: ["read", "write", "engage"],
 	billing: ["manage"],
+	/** The phone assistant: its calls and messages, then its settings. */
+	calls: ["read", "write", "manage"],
 } as const;
 
 export const ac = createAccessControl(statements);
@@ -41,17 +43,20 @@ export const owner = ac.newRole({
 	audit: ["read"],
 	locum: ["read", "write", "engage"],
 	billing: ["manage"],
+	calls: ["read", "write", "manage"],
 });
 
 export const practitioner = ac.newRole({
 	agenda: ["read", "write"],
 	page: ["read", "update"],
 	locum: ["read", "write", "engage"],
+	calls: ["read", "write"],
 });
 
 export const assistant = ac.newRole({
 	agenda: ["read", "write"],
 	locum: ["read", "write"],
+	calls: ["read", "write"],
 });
 
 export const roles = { owner, practitioner, assistant };

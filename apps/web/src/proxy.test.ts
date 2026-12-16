@@ -437,3 +437,17 @@ describe("the pages of claims by post", () => {
 		for (const page of pages) expect(await at(page)).toBe(false);
 	});
 });
+
+describe("the phone assistant's page", () => {
+	afterEach(() => vi.unstubAllEnvs());
+
+	it("exists with the feature and online booking on, and not otherwise", async () => {
+		const missing = async () =>
+			rewritten(await ask("apercura.example.org", "/fr/pro/assistant"))?.endsWith("/-") ?? false;
+		expect(await missing()).toBe(true);
+		vi.stubEnv("FEATURE_VOICE_ASSISTANT", "true");
+		expect(await missing()).toBe(true);
+		vi.stubEnv("FEATURE_BOOKING", "true");
+		expect(await missing()).toBe(false);
+	});
+});

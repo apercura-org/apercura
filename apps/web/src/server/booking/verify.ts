@@ -70,7 +70,7 @@ async function findHold(rt: BookingRuntime, ref: HoldRef): Promise<AppointmentRo
  * checked in v1, so in doubt the request goes `pending`, never to an error (no probing of who is
  * whose patient).
  */
-function needsManualValidation(
+export function needsManualValidation(
 	calendar: typeof calendars.$inferSelect,
 	type: typeof appointmentTypes.$inferSelect | null,
 	patientIsNew: boolean | null,

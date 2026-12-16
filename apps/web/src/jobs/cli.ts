@@ -5,14 +5,15 @@
  *                                closed practices, absences, new patients and their alerts,
  *                                external calendars, travel times, next free slots, purges,
  *                                queued listing counts, retention, replacements, openings,
- *                                messages, paid services, admin alerts, expired rate-limit
- *                                counters and the monthly open data files
+ *                                messages, phone assistant, paid services, admin alerts,
+ *                                expired rate-limit counters and the monthly open data files
  *   bun run jobs:tick outbox     one sub-job only (expire | waitlist | reminders | outbox |
  *                                notifications | closures | absences | new-patients |
  *                                new-patient-alerts | calendar-sync | travel-times | next-free |
  *                                purge | claim-documents | claim-letters | landing-counts |
- *                                requests | page-views | locum | openings | messaging | pro-api |
- *                                billing | admin-alerts | rate-limits | audit-log | open-data)
+ *                                requests | page-views | locum | openings | messaging | voice |
+ *                                pro-api | billing | admin-alerts | rate-limits | audit-log |
+ *                                open-data)
  *   bun run jobs:tick sms        reminders by text message (FEATURE_SMS), part of every tick
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
@@ -52,6 +53,7 @@ const SUB_JOBS = [
 	"messaging",
 	"pro-api",
 	"billing",
+	"voice",
 	"admin-alerts",
 	"rate-limits",
 	"audit-log",
@@ -114,6 +116,7 @@ async function main() {
 			messaging: () => jobs.messagingJob(db, now()),
 			"pro-api": () => jobs.proApiJob(db, now()),
 			billing: () => jobs.billingJob(db, now()),
+			voice: () => jobs.voiceJob(db, now()),
 			"admin-alerts": () => jobs.adminAlertsJob(db, now()),
 			"rate-limits": () => jobs.rateLimitsJob(db, now()),
 			"audit-log": () => jobs.auditLogJob(auditDb),

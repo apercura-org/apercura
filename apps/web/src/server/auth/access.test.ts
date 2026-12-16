@@ -11,6 +11,9 @@ const cases: Array<[Permissions, { owner: boolean; practitioner: boolean; assist
 	[{ security: ["update"] }, { owner: true, practitioner: false, assistant: false }],
 	[{ member: ["create"] }, { owner: true, practitioner: false, assistant: false }],
 	[{ invitation: ["create"] }, { owner: true, practitioner: false, assistant: false }],
+	[{ calls: ["read"] }, { owner: true, practitioner: true, assistant: true }],
+	[{ calls: ["write"] }, { owner: true, practitioner: true, assistant: true }],
+	[{ calls: ["manage"] }, { owner: true, practitioner: false, assistant: false }],
 	[{ locum: ["read"] }, { owner: true, practitioner: true, assistant: true }],
 	[{ locum: ["write"] }, { owner: true, practitioner: true, assistant: true }],
 	[{ locum: ["engage"] }, { owner: true, practitioner: true, assistant: false }],
@@ -53,6 +56,7 @@ describe("organization roles", () => {
 			expect(membershipCan(temporary, { agenda: ["write"] })).toBe(true);
 			for (const permissions of [
 				{ locum: ["read"] },
+				{ calls: ["read"] },
 				{ page: ["read"] },
 				{ member: ["update"] },
 				{ invitation: ["create"] },

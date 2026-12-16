@@ -19,6 +19,7 @@
 		"db:generate": "bun run --cwd packages/db db:generate",
 		"db:migrate": "bun run --cwd packages/db db:migrate",
 		"jobs:tick": "bun run --cwd apps/web jobs:tick",
+		"voice:evaluate": "bun run --cwd apps/web voice:evaluate",
 		"keys:generate": "bun scripts/generate-keys.ts",
 		"etl:fr": "bun packages/etl/src/cli.ts etl:fr",
 		"etl:at": "bun packages/etl/src/cli.ts etl:at",

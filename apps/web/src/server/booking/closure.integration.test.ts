@@ -189,6 +189,9 @@ describe.skipIf(!url)("closing a practice (database)", { timeout: 30_000 }, asyn
 				(select count(*)::int from care.waitlist_entries where organization_id = ${orgId}) as waiting,
 				(select count(*)::int from care.waitlist_alerts where organization_id = ${orgId}) as "waitingAlerts",
 				(select count(*)::int from care.waitlist_ended_counts where organization_id = ${orgId}) as "waitingCounts",
+				(select count(*)::int from care.voice_assistants where organization_id = ${orgId}) as assistants,
+				(select count(*)::int from care.voice_calls where organization_id = ${orgId}) as calls,
+				(select count(*)::int from care.voice_messages where organization_id = ${orgId}) as messages,
 				(select count(*)::int from care.organization_keys where organization_id = ${orgId}) as keys,
 				(select count(*)::int from care.organization_closures where organization_id = ${orgId}) as closures,
 				(select count(*)::int from directory.member where organization_id = ${orgId}) as members,
@@ -278,7 +281,26 @@ describe.skipIf(!url)("closing a practice (database)", { timeout: 30_000 }, asyn
 			values (${p.orgId}, ${slot.calendarId}, ${slot.typeId}, 'active', 'sealed', 'index',
 				'2099-01-01', '{1}', '{morning}', ${id("waiting")}, now())
 		`);
-		expect(await leftovers(p.orgId)).toMatchObject({ waiting: 1, waitingCounts: 0 });
+		// The phone assistant has an open line and a message to handle.
+		await db.execute(sql`
+			insert into care.voice_assistants (organization_id, practitioner_id, enabled)
+			select ${p.orgId}, id, true from directory.practitioners where owner_org_id = ${p.orgId}
+		`);
+		await db.execute(sql`
+			insert into care.voice_calls (organization_id, language, state, status, outcome, ended_at)
+			values (${p.orgId}, 'fr', '{}', 'ended', 'message', now())
+		`);
+		await db.execute(sql`
+			insert into care.voice_messages (organization_id, call_turn, kind, name_enc, text_enc)
+			values (${p.orgId}, 1, 'message', 'sealed', 'sealed')
+		`);
+		expect(await leftovers(p.orgId)).toMatchObject({
+			waiting: 1,
+			waitingCounts: 0,
+			assistants: 1,
+			calls: 1,
+			messages: 1,
+		});
 		expect(
 			(await readFeed(db, token, { nowMs: base, rateLimit: async () => true, requestId: run }))
 				.status,
@@ -353,6 +375,9 @@ describe.skipIf(!url)("closing a practice (database)", { timeout: 30_000 }, asyn
 			waiting: 0,
 			waitingAlerts: 0,
 			waitingCounts: 0,
+			assistants: 0,
+			calls: 0,
+			messages: 0,
 			keys: 0,
 			closures: 0,
 			members: 0,

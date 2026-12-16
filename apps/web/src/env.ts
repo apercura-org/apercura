@@ -523,6 +523,25 @@ const serverFields = z.object({
 		"must be a domain name alone, such as sites.example.org",
 	),
 	/**
+	 * Phone assistant of practices in France (docs/voice-assistant.md), on top of FEATURE_BOOKING.
+	 * Off by default: the page answers 404, the procedures and the worker's API NOT_FOUND; the
+	 * clean-up of what it kept runs either way.
+	 */
+	FEATURE_VOICE_ASSISTANT: z
+		.enum(["true", "false", "1", "0"])
+		.default("false")
+		.transform((value) => value === "true" || value === "1"),
+	/** The language model behind it: Anthropic's Messages API, or any OpenAI-compatible server. */
+	VOICE_AI_PROVIDER: z.enum(["anthropic", "openai-compatible"]).default("anthropic"),
+	/** Required by `anthropic`; some self-hosted servers want none. */
+	VOICE_AI_API_KEY: optionalString,
+	/** Default with `anthropic`: claude-opus-5-5. Required by `openai-compatible`. */
+	VOICE_AI_MODEL: optionalString,
+	/** Required by `openai-compatible`, up to the version: http://localhost:11434/v1 */
+	VOICE_AI_BASE_URL: z.url().optional(),
+	/** HMAC secret of `/api/internal/voice/*`. Unset: no telephony worker, so no real call. */
+	VOICE_WORKER_SECRET: optionalString,
+	/**
 	 * Keys that identify this server to the browsers' push services (RFC 8292), from
 	 * `bun run keys:generate`, and the contact they may use (`mailto:` or `https:`). All three or
 	 * none: without them notifications stay in the app and in emails. Changing the pair makes
@@ -585,6 +604,7 @@ const SECRETS = [
 	"RATE_LIMIT_KEY",
 	"REVALIDATE_SECRET",
 	"JOBS_SECRET",
+	"VOICE_WORKER_SECRET",
 ] as const;
 const MIN_SECRET_LENGTH = 32;
 /** A calendar client is an identifier and its secret, or nothing. */
@@ -695,6 +715,16 @@ export const serverSchema = serverFields.superRefine((env, context) => {
 			path: ["PRACTICE_SITE_DOMAIN"],
 			message: "PRACTICE_SITE_DOMAIN must not hold the host of APP_URL: only sites answer there",
 		});
+	}
+	if (env.VOICE_AI_PROVIDER === "openai-compatible") {
+		for (const name of ["VOICE_AI_BASE_URL", "VOICE_AI_MODEL"] as const) {
+			if (env[name]) continue;
+			context.addIssue({
+				code: "custom",
+				path: [name],
+				message: `${name} is required with VOICE_AI_PROVIDER=openai-compatible (docs/voice-assistant.md)`,
+			});
+		}
 	}
 	if (env.NODE_ENV !== "production") return;
 	if (!env.BETTER_AUTH_SECRET) {

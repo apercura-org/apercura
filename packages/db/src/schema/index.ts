@@ -25,3 +25,4 @@ export * from "./stats";
 export * from "./structures";
 export * from "./territories";
 export * from "./types";
+export * from "./voice";
