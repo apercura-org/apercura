@@ -19,6 +19,7 @@ const PRO_APP = [
 	"/pro/remplacements",
 	"/pro/page",
 	"/pro/horaires",
+	"/pro/site",
 	"/pro/bienvenue",
 	"/pro/admin/",
 	"/pro/revendiquer/",

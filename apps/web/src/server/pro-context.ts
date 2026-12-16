@@ -4,6 +4,7 @@ import { and, eq } from "drizzle-orm";
 import { cache } from "react";
 import { ORGANIZATION_ROLES } from "./auth/access";
 import { getDb } from "./db";
+import { PRACTICE_SITE_COUNTRY } from "./practice-site/config";
 
 /**
  * What the signed-in person can reach in the practitioner space: the pages
@@ -52,6 +53,9 @@ export const getProContext = cache(async (userId: string) => {
 	return {
 		pages: editable,
 		practices,
+		/** The page whose web site the person may publish: the one they own, where sites exist. */
+		ownPracticeSite:
+			practices.find((page) => page.isOwner && page.country === PRACTICE_SITE_COUNTRY) ?? null,
 		/** The practice the agenda pages show (one per person in v1: the first one). */
 		practice: practices[0] ?? null,
 		isPlatformAdmin: row?.isPlatformAdmin === true,

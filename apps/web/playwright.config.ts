@@ -5,6 +5,7 @@ import {
 	NOTIFICATIONS_PORT,
 	NOTIFICATIONS_URL,
 } from "./e2e/notifications-env";
+import { E2E_PRACTICE_SITE_ENV } from "./e2e/practice-site-env";
 
 /**
  * End-to-end and accessibility checks.
@@ -25,9 +26,10 @@ import {
  * Booking (`booking.spec.ts`, `manage.spec.ts`) needs the synthetic fixtures too
  * (`bun run etl:fr --source-dir packages/etl/fixtures/fr --offline`): the global
  * setup opens agendas for four fictitious practitioners (`e2e/booking-seed.ts`).
- * That server runs without the notifications, as by default: `notifications.spec.ts` has a second
- * one, of the same build, where they are on (`e2e/notifications-env.ts`).
- * E2E_PORT moves the servers (production on it, development and notifications on the next two).
+ * That server runs without the notifications and the practice sites, as by default:
+ * `notifications.spec.ts` and `practice-site.spec.ts` have a second one, of the same build, where
+ * they are on (`e2e/notifications-env.ts`, `e2e/practice-site-env.ts`).
+ * E2E_PORT moves the servers (production on it, development and the second one on the next two).
  * `--shard=i/N` runs a share of the tests, the sitemap's parts dealt across the shards
  * (e2e/shard-reporter.ts): CI runs the shards in parallel, each with its own database (#191).
  */
@@ -120,7 +122,7 @@ export default defineConfig({
 		{
 			command: `bun run start --port ${NOTIFICATIONS_PORT}`,
 			url: `${NOTIFICATIONS_URL}/`,
-			env: { ...PROD_ENV, ...E2E_NOTIFICATIONS_ENV },
+			env: { ...PROD_ENV, ...E2E_NOTIFICATIONS_ENV, ...E2E_PRACTICE_SITE_ENV },
 			reuseExistingServer: !isCI,
 			timeout: 60_000,
 		},

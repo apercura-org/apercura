@@ -10,6 +10,7 @@ import {
 	notifications,
 	organization,
 	passkey,
+	practiceSites,
 	practitionerAbsences,
 	practitionerNewPatients,
 	practitionerOpeningHours,
@@ -30,8 +31,8 @@ import type { StorageDriver } from "../storage";
  * A JSON copy of everything the platform holds about the account (GDPR art.
  * 15 and 20): profile, sign-in methods (never their secrets), sessions,
  * memberships and organizations, claims with their checks and document
- * metadata, the page content, opening hours, statements about new patients and absences of the
- * practitioners it owns, its replacements on both sides (as a locum and as a practice), and its
+ * metadata, the page content, opening hours, statements about new patients, absences and web site of
+ * the practitioners it owns, its replacements on both sides (as a locum and as a practice), and its
  * notifications, their channels and devices (never a device's address or keys).
  */
 export async function exportAccount(db: Database, userId: string, headers?: Headers) {
@@ -143,6 +144,10 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 							'updatedAt', x.updated_at) ORDER BY x.starts_on, x.id), '[]'::jsonb)
 						FROM directory.practitioner_absences x
 						WHERE x.practitioner_id = ${practitioners.id})`,
+					site: sql<unknown>`(
+						SELECT to_jsonb(s) - 'practitioner_id' - 'organization_id' - 'user_id'
+						FROM directory.practice_sites s
+						WHERE s.practitioner_id = ${practitioners.id})`,
 				})
 				.from(practitioners)
 				.leftJoin(practitionerProfiles, eq(practitionerProfiles.practitionerId, practitioners.id))
@@ -275,8 +280,8 @@ export async function deletionPlan(db: Database, userId: string) {
  *   away when there are none, otherwise by the jobs, within a day at most);
  * - either way the practitioner's own page goes back to the registry facts:
  *   unclaimed, the owner's content, photo, opening hours, statements about new
- *   patients and absences deleted (the page itself stays, built from open data,
- *   unless the owner removed it);
+ *   patients, absences and web site deleted (the page itself stays, built from open
+ *   data, unless the owner removed it);
  * - its replacements as a locum: confirmed ones that are not over are cancelled, the profile and
  *   its applications erased; past ones keep the copied names until their own retention. A practice
  *   handed to a member keeps its missions, a closed one loses them;
@@ -363,6 +368,7 @@ export async function deleteAccount(
 					practitionerOpeningHours,
 					practitionerNewPatients,
 					practitionerAbsences,
+					practiceSites,
 				]) {
 					await tx.delete(content).where(eq(content.practitionerId, practice.practitionerId));
 				}

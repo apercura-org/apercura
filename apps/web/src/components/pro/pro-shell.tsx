@@ -12,6 +12,7 @@ import { getDb } from "~/server/db";
 import { locumPractice } from "~/server/locum/practice";
 import { notificationsOffered } from "~/server/notifications/config";
 import { unreadCount } from "~/server/notifications/inbox";
+import { practiceSitesOffered } from "~/server/practice-site/config";
 import { getProContext } from "~/server/pro-context";
 import { TRPCReactProvider } from "~/trpc/client";
 import { NotificationBell } from "./notification-bell";
@@ -70,6 +71,9 @@ export async function ProShell({
 			? [
 					{ href: PRO_ROUTES.pageEditor, label: t("app.nav.page") },
 					{ href: PRO_ROUTES.schedule, label: t("app.nav.schedule") },
+					...(practiceSitesOffered(locale) && context.ownPracticeSite
+						? [{ href: PRO_ROUTES.practiceSite, label: t("app.nav.practiceSite") }]
+						: []),
 					{ href: PRO_ROUTES.stats, label: t("app.nav.stats") },
 					{ href: PRO_ROUTES.share, label: t("app.nav.share") },
 				]

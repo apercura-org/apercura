@@ -203,6 +203,26 @@ describe("environment validation messages", () => {
 		).toEqual(["UMAMI_WEBSITE_ID"]);
 	});
 
+	it("serves practice sites only when asked, never on the app's own host", () => {
+		expect(serverSchema.parse(VALID).FEATURE_PRACTICE_SITES).toBe(false);
+		const domain = (PRACTICE_SITE_DOMAIN: string, APP_URL = "https://apercura.example.org") =>
+			issuesOf(serverSchema, {
+				...PRODUCTION,
+				APP_URL,
+				FEATURE_PRACTICE_SITES: "true",
+				PRACTICE_SITE_DOMAIN,
+			});
+		expect(domain("sites.example.org")).toEqual([]);
+		expect(domain("example.net")).toEqual([]);
+		expect(domain("*.sites.example.org")).toHaveLength(1);
+		expect(domain("https://sites.example.org")).toHaveLength(1);
+		const refused = [
+			"PRACTICE_SITE_DOMAIN must not hold the host of APP_URL: only sites answer there",
+		];
+		expect(domain("example.org")).toEqual(refused);
+		expect(domain("apercura.example.org")).toEqual(refused);
+	});
+
 	it("takes the three VAPID variables together, or none, and checks their format", () => {
 		const vapid = {
 			VAPID_PUBLIC_KEY: `B${"a".repeat(86)}`,

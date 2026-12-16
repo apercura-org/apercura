@@ -150,6 +150,11 @@ const MARKETS_OF: Readonly<Record<string, readonly MarketCountry[]>> = {
 	Locum: ["FR"],
 	LocumRules: ["FR"],
 	"auth.app.nav.locum": ["FR"],
+	// Practice sites are France's: their legal notice, and the rules the editor recalls
+	// (`practiceSitesOffered`).
+	"auth.app.nav.practiceSite": ["FR"],
+	PracticeSite: ["FR"],
+	PracticeSiteEditor: ["FR"],
 	Invitation: ["FR"],
 	"Onboarding.steps.booking": ["FR"],
 	"Claim.psc": ["FR"],

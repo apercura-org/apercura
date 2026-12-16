@@ -3617,6 +3617,7 @@
 				"security": "Sicherheit",
 				"page": "Ihre Seite",
 				"schedule": "Zeiten und Abwesenheiten",
+				"practiceSite": "Ihre Website",
 				"adminClaims": "Beanspruchungen",
 				"adminReports": "Meldungen",
 				"today": "Heute",
@@ -4367,6 +4368,172 @@
 			"statedOn": "Angegeben am {date}",
 			"familyDoctor": "Nimmt neue Patientinnen und Patienten auf, auch als Hausärztin oder Hausarzt",
 			"notFamilyDoctor": "Nimmt neue Patientinnen und Patienten auf, aber nicht als Hausärztin oder Hausarzt"
+		}
+	},
+	"PracticeSite": {
+		"skip": "Zum Inhalt",
+		"preview": "Vorschau: Nur Sie können diese Seite sehen.",
+		"description": "Berufliche Website: {subject}.",
+		"book": "Termin online buchen",
+		"call": "{phone} anrufen",
+		"sections": {
+			"presentation": "Vorstellung",
+			"practitioners": "Ihre Ansprechperson",
+			"hours": "Sprechzeiten",
+			"fees": "Honorare und Krankenversicherung",
+			"languages": "Gesprochene Sprachen",
+			"access": "Adresse und Zugang",
+			"practical": "Praktische Informationen"
+		},
+		"photoAlt": "Porträt von {name}",
+		"register": "RPPS-Nummer",
+		"hoursCaption": "Sprechzeiten, {place}",
+		"legalLink": "Impressum",
+		"homeLink": "Zurück zur Startseite",
+		"privacy": "Diese Website setzt keine Cookies, misst Ihren Besuch nicht und lädt nichts von einem anderen Dienst.",
+		"madeWith": "Erstellt mit Apercura, kostenlos und quelloffen",
+		"legal": {
+			"title": "Impressum",
+			"publisher": "Herausgeber",
+			"name": "Name",
+			"address": "Adresse",
+			"siret": "SIRET",
+			"director": "Verantwortlich für den Inhalt",
+			"profession": "Beruf",
+			"phone": "Telefon",
+			"host": "Hosting-Anbieter",
+			"hostToFill": "Zu ergänzen: Name, Adresse und Telefonnummer Ihres Hosting-Anbieters.",
+			"sources": "Herkunft der Angaben",
+			"sourcesText": "Die berufliche Identität, der Beruf und die Praxisorte stammen aus dem Annuaire Santé (Agence du numérique en santé) und aus dem Gesundheitsverzeichnis der Assurance Maladie. Alles Übrige gibt die Gesundheitsfachperson selbst an.",
+			"privacy": "Ihre Privatsphäre",
+			"privacyServer": "Um Ihnen zu antworten, erhält der Server des Hosting-Anbieters Ihre IP-Adresse, wie jeder Webserver.",
+			"privacyBooking": "Der Buchungslink öffnet Apercura, das eine eigene Datenschutzerklärung hat."
+		},
+		"notFound": {
+			"title": "Seite nicht gefunden",
+			"body": "Diese Website gibt es nicht, oder sie ist nicht mehr veröffentlicht."
+		},
+		"readme": {
+			"title": "Website von {name}",
+			"files": "Dieser Ordner ist eine vollständige Website: zwei Seiten (index.html und mentions-legales.html), ein Stylesheet, gegebenenfalls das Foto, und die Schriften. Er enthält kein Skript und ruft nichts von einem anderen Dienst ab.",
+			"host": "Um sie zu veröffentlichen, kopieren Sie alle Dateien in das Stammverzeichnis eines beliebigen Webhostings für statische Dateien mit HTTPS. Weder Datenbank noch Software sind nötig.",
+			"legal": "Öffnen Sie vor der Veröffentlichung mentions-legales.html in einem Texteditor und ersetzen Sie die Zeile zum Hosting durch Name, Adresse und Telefonnummer Ihres Anbieters: Das Gesetz verlangt es.",
+			"live": "Dies ist eine Kopie vom Tag des Herunterladens. Ihre Sprechzeiten, Abwesenheiten und Honorare ändern sich hier nicht von selbst: Laden Sie die Website nach jeder Änderung Ihrer Seite erneut herunter.",
+			"booking": "Der Buchungslink öffnet, falls vorhanden, Ihre Seite auf Apercura.",
+			"fonts": "Die Schrift Allo steht unter der SIL Open Font License 1.1 (OFL.txt): Bewahren Sie diese Datei bei den Schriften auf."
+		}
+	},
+	"PracticeSiteEditor": {
+		"metaTitle": "Ihre Website · Apercura",
+		"title": "Ihre Website",
+		"lead": "Eine kleine eigene Website aus den Angaben Ihrer Seite: kostenlos, ohne Werbung und für alle gleich. Nur sachliche Informationen: keine Erfahrungsberichte, keine Vergleiche.",
+		"empty": {
+			"title": "Keine Website vorzubereiten",
+			"body": "Wer eine bestätigte Seite besitzt, bereitet hier deren Website vor.",
+			"action": "Zurück zu Ihrem Bereich"
+		},
+		"formLabel": "Einstellungen der Website",
+		"online": {
+			"title": "Ihre Website ist online"
+		},
+		"pageMissing": {
+			"title": "Veröffentlichen Sie zuerst Ihre Seite: Die Website zeigt deren Inhalt"
+		},
+		"address": {
+			"heading": "Adresse",
+			"lead": "Was man eingibt oder scannt, um Ihre Website zu öffnen.",
+			"leadPublic": "Wenn Sie sie ändern, funktioniert die bisherige Adresse sofort nicht mehr, auch nicht auf Ihren Karten und Rezepten.",
+			"label": "Adresse der Website",
+			"hint": "{address}, 3 bis 63 Zeichen: Kleinbuchstaben, Ziffern und Bindestriche."
+		},
+		"theme": {
+			"heading": "Aussehen",
+			"lead": "Jedes Aussehen folgt der hellen oder dunklen Einstellung der Besucher und bleibt in beiden lesbar.",
+			"label": "Wählen Sie ein Aussehen",
+			"names": {
+				"paper": "Papier",
+				"lagoon": "Lagune",
+				"mist": "Nebel",
+				"ink": "Tinte"
+			},
+			"descriptions": {
+				"paper": "Weiße Seite, grüner Akzent",
+				"lagoon": "Tiefgrüne Kopfzeile",
+				"mist": "Hellgraue Seite",
+				"ink": "Schwarz und Weiß"
+			}
+		},
+		"sections": {
+			"heading": "Abschnitte",
+			"lead": "Wählen Sie, was die Website zeigt und in welcher Reihenfolge. Der Inhalt stammt aus Ihrer Seite und Ihren Zeiten: Dort ändern Sie ihn.",
+			"empty": "Noch nichts auf Ihrer Seite: wird auf der Website weggelassen.",
+			"up": "Nach oben: {section}",
+			"down": "Nach unten: {section}",
+			"moved": "{section}: Position {position} von {total}",
+			"kinds": {
+				"presentation": "Vorstellung",
+				"practitioners": "Ihre Ansprechperson",
+				"hours": "Sprechzeiten",
+				"fees": "Honorare und Krankenversicherung",
+				"languages": "Gesprochene Sprachen",
+				"access": "Adresse und Zugang",
+				"practical": "Praktische Informationen"
+			}
+		},
+		"welcome": {
+			"heading": "Begrüßungstext",
+			"lead": "Auf Wunsch ein paar Worte oben auf der Startseite.",
+			"label": "Begrüßungstext (optional)"
+		},
+		"legal": {
+			"heading": "Impressum",
+			"lead": "Das Gesetz verlangt, dass jede berufliche Website sagt, wer sie herausgibt. Diese Angaben sind auf der Website öffentlich.",
+			"name": "Name des Herausgebers",
+			"nameHint": "Sie selbst oder die Gesellschaft, in der Sie tätig sind.",
+			"address": "Adresse des Herausgebers",
+			"addressHint": "Ihre berufliche Adresse genügt.",
+			"siret": "SIRET (optional)",
+			"siretHint": "14 Ziffern.",
+			"host": "Der Hosting-Anbieter, Ihr Beruf und Ihre RPPS-Nummer werden für Sie ergänzt.",
+			"confirm": "Ich bestätige, dass diese Angaben richtig sind"
+		},
+		"save": "Speichern",
+		"savedDraft": "Gespeichert. Niemand sonst sieht Ihre Website, bis Sie sie veröffentlichen.",
+		"savedPublic": "Gespeichert. Ihre Website ist auf dem neuesten Stand.",
+		"issues": {
+			"siret": "Diese SIRET ist nicht gültig: Prüfen Sie die 14 Ziffern.",
+			"confirm": "Eine Website, die online ist, braucht ein bestätigtes Impressum. Bestätigen Sie diese Angaben oder nehmen Sie die Website zuerst offline.",
+			"slug": {
+				"length": "Eine Adresse hat 3 bis 63 Zeichen.",
+				"format": "Nur Kleinbuchstaben, Ziffern und einzelne Bindestriche, ohne Akzente und Leerzeichen.",
+				"reserved": "Diese Adresse ist reserviert. Wählen Sie eine andere.",
+				"taken": "Eine andere Website verwendet diese Adresse bereits. Wählen Sie eine andere."
+			}
+		},
+		"publication": {
+			"heading": "Veröffentlichung",
+			"lead": "Sie können Ihre Website jederzeit offline nehmen und sie herunterladen, um sie anderswo zu hosten.",
+			"newTab": "(neuer Tab)",
+			"preview": "Vorschau der Website",
+			"publish": "Website veröffentlichen",
+			"unpublish": "Website offline nehmen",
+			"download": "Website herunterladen (.zip)",
+			"published": "Ihre Website ist online.",
+			"unpublished": "Ihre Website ist nicht mehr online.",
+			"downloaded": "Ihre Website ist heruntergeladen. Die Datei README.txt erklärt, wie Sie sie hosten.",
+			"state": {
+				"page": "Veröffentlichen Sie zuerst Ihre Seite: Die Website zeigt deren Inhalt.",
+				"unsaved": "Speichern Sie zuerst die Einstellungen.",
+				"modified": "Nicht gespeicherte Änderungen: Diese Aktionen verwenden die zuletzt gespeicherte Fassung.",
+				"legal": "Bestätigen Sie das Impressum und speichern Sie, um die Website zu veröffentlichen oder herunterzuladen.",
+				"ready": "Die Website kann veröffentlicht werden.",
+				"published": "Eine Änderung Ihrer Seite oder Ihrer Zeiten erscheint sofort auf der Website."
+			},
+			"failure": {
+				"LEGAL_REQUIRED": "Bestätigen Sie zuerst das Impressum und speichern Sie.",
+				"PAGE_NOT_PUBLISHED": "Veröffentlichen Sie zuerst Ihre Seite: Die Website zeigt deren Inhalt.",
+				"TOO_MANY_REQUESTS": "Zu viele Downloads in kurzer Zeit. Versuchen Sie es in einer Stunde erneut."
+			}
 		}
 	},
 	"Admin": {

@@ -25,6 +25,7 @@ import {
 	claims,
 	member,
 	organization,
+	practiceSites,
 	practitionerProfiles,
 	practitioners,
 	session,
@@ -709,6 +710,8 @@ async function approveInTx(
 		// through a calendar feed link they subscribed to.
 		await tx.delete(member).where(eq(member.organizationId, organizationId));
 		await revokeOrganizationFeeds(tx, organizationId);
+		// Their web site names them as its publisher: it is theirs, not the page's.
+		await tx.delete(practiceSites).where(eq(practiceSites.practitionerId, practitioner.id));
 	} else {
 		organizationId = randomUUID();
 		await tx.insert(organization).values({

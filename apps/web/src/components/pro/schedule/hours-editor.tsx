@@ -24,6 +24,7 @@ import { openingHoursSchema } from "~/lib/schedule-schema";
 import { rangeText, weekdayLabel } from "~/lib/schedule-text";
 import { useTRPC } from "~/trpc/client";
 import { issueKey } from "../editor/editor-section";
+import { type SaveResult, SaveStatus } from "../save-status";
 import { CopyHoursDialog } from "./copy-hours-dialog";
 import {
 	dayFault,
@@ -34,13 +35,7 @@ import {
 	suggestedRange,
 	weekOf,
 } from "./edited-week";
-import {
-	addressOf,
-	type SaveResult,
-	SaveStatus,
-	type SchedulePlace,
-	usePlaceName,
-} from "./schedule-shared";
+import { addressOf, type SchedulePlace, usePlaceName } from "./schedule-shared";
 
 /** The usual week of one place, saved on its own: day by day, several ranges a day. */
 export function HoursEditor({

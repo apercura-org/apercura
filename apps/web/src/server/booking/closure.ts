@@ -6,6 +6,7 @@ import {
 	invitation,
 	member,
 	organizationClosures,
+	practiceSites,
 	practitioners,
 } from "@apercura/db/schema";
 import { and, eq, gt, inArray, sql } from "drizzle-orm";
@@ -24,8 +25,9 @@ import { applyTransition, lifecycleEntry, recordEvents } from "./transitions";
  * 1. At once, in the caller's transaction (`closeOrganization`): the calendars stop taking
  *    bookings and their feeds are revoked; live holds expire; every upcoming appointment and
  *    request is cancelled by the practice, its patient told by email under the rule of
- *    `agenda.cancel` (only to an address the patient proved); its replacements are withdrawn or
- *    cancelled (`locum/lifecycle.ts`); the team loses access (memberships and invitations deleted).
+ *    `agenda.cancel` (only to an address the patient proved); its web site is deleted; its
+ *    replacements are withdrawn or cancelled (`locum/lifecycle.ts`); the team loses access
+ *    (memberships and invitations deleted).
  * 2. Then (`finalizeClosures`, by `jobs:tick` and right after the account deletion): once no
  *    email of the practice is waiting in the outbox, or at the latest `CLOSURE_PURGE_DEADLINE_MS`
  *    after the closure, every booking row is deleted (appointments and their patient data,
@@ -146,6 +148,8 @@ export async function closeOrganization(
 	}
 
 	await closeLocumPractice(tx, { organizationId, nowMs });
+	// The practice's web site goes down with it, not with its last email.
+	await tx.delete(practiceSites).where(eq(practiceSites.organizationId, organizationId));
 	await tx.delete(invitation).where(eq(invitation.organizationId, organizationId));
 	await tx.delete(member).where(eq(member.organizationId, organizationId));
 	return { cancelled, notified, feeds };

@@ -10,13 +10,8 @@ import { newPatientsKey } from "~/lib/new-patients-text";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { civilDateText } from "~/lib/schedule-text";
 import { useTRPC } from "~/trpc/client";
-import {
-	addressOf,
-	type SaveResult,
-	SaveStatus,
-	type SchedulePlace,
-	usePlaceName,
-} from "./schedule-shared";
+import { type SaveResult, SaveStatus } from "../save-status";
+import { addressOf, type SchedulePlace, usePlaceName } from "./schedule-shared";
 
 type Statement = { status: NewPatientsStatus; asFamilyDoctor: boolean | null };
 type Choice = ReturnType<typeof newPatientsKey> | "unstated";

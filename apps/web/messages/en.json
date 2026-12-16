@@ -3615,6 +3615,7 @@
 				"security": "Security",
 				"page": "Your page",
 				"schedule": "Hours and absences",
+				"practiceSite": "Your web site",
 				"adminClaims": "Claims",
 				"adminReports": "Reports",
 				"today": "Today",
@@ -4365,6 +4366,172 @@
 			"statedOn": "Stated on {date}",
 			"familyDoctor": "Takes new patients, including as their family doctor",
 			"notFamilyDoctor": "Takes new patients, but not as their family doctor"
+		}
+	},
+	"PracticeSite": {
+		"skip": "Skip to content",
+		"preview": "Preview: only you can see this page.",
+		"description": "Professional web site of {subject}.",
+		"book": "Book an appointment online",
+		"call": "Call {phone}",
+		"sections": {
+			"presentation": "About",
+			"practitioners": "Your practitioner",
+			"hours": "Opening hours",
+			"fees": "Fees and health insurance",
+			"languages": "Languages spoken",
+			"access": "Address and access",
+			"practical": "Practical information"
+		},
+		"photoAlt": "Portrait of {name}",
+		"register": "RPPS number",
+		"hoursCaption": "Opening hours, {place}",
+		"legalLink": "Legal notice",
+		"homeLink": "Back to the home page",
+		"privacy": "This site sets no cookie, does not measure your visit and loads nothing from any other service.",
+		"madeWith": "Made with Apercura, free and open source",
+		"legal": {
+			"title": "Legal notice",
+			"publisher": "Publisher",
+			"name": "Name",
+			"address": "Address",
+			"siret": "SIRET",
+			"director": "Publication director",
+			"profession": "Profession",
+			"phone": "Phone",
+			"host": "Host",
+			"hostToFill": "To be completed: name, address and phone number of your host.",
+			"sources": "Where the information comes from",
+			"sourcesText": "The professional identity, the profession and the places of practice come from the Annuaire Santé (Agence du numérique en santé) and from the health directory of the Assurance Maladie. Everything else is stated by the health professional.",
+			"privacy": "Your privacy",
+			"privacyServer": "To answer you, the host’s server receives your IP address, as any web server does.",
+			"privacyBooking": "The booking link opens Apercura, which has its own privacy policy."
+		},
+		"notFound": {
+			"title": "Page not found",
+			"body": "This site does not exist, or is no longer published."
+		},
+		"readme": {
+			"title": "Web site of {name}",
+			"files": "This folder is a complete web site: two pages (index.html and mentions-legales.html), one stylesheet, the photo if there is one, and the fonts. It contains no script and requests nothing from any other service.",
+			"host": "To publish it, copy every file to the root of any web host that serves static files, with HTTPS. No database and no software are needed.",
+			"legal": "Before you publish it, open mentions-legales.html in a text editor and replace the line about the host with the name, address and phone number of yours: the law requires it.",
+			"live": "This is a copy made on the day you downloaded it. Your hours, absences and fees will not change here by themselves: download it again after each change to your page.",
+			"booking": "The booking link, when there is one, opens your page on Apercura.",
+			"fonts": "The Allo font is distributed under the SIL Open Font License 1.1 (OFL.txt): keep that file with the fonts."
+		}
+	},
+	"PracticeSiteEditor": {
+		"metaTitle": "Your web site · Apercura",
+		"title": "Your web site",
+		"lead": "A small web site of your own, made from your page: free, with no advertising, and the same for everyone. Factual information only: no testimonials, no comparisons.",
+		"empty": {
+			"title": "No web site to prepare",
+			"body": "The owner of a verified page prepares its web site here.",
+			"action": "Back to your space"
+		},
+		"formLabel": "Web site settings",
+		"online": {
+			"title": "Your site is online"
+		},
+		"pageMissing": {
+			"title": "Your page must be published first: the site shows its content"
+		},
+		"address": {
+			"heading": "Address",
+			"lead": "What people type or scan to reach your site.",
+			"leadPublic": "If you change it, the current address stops working at once, on your cards and prescriptions too.",
+			"label": "Address of the site",
+			"hint": "{address}, 3 to 63 characters: lowercase letters, digits and hyphens."
+		},
+		"theme": {
+			"heading": "Look",
+			"lead": "Each look follows the visitor’s light or dark setting and stays readable in both.",
+			"label": "Choose a look",
+			"names": {
+				"paper": "Paper",
+				"lagoon": "Lagoon",
+				"mist": "Mist",
+				"ink": "Ink"
+			},
+			"descriptions": {
+				"paper": "White page, green accent",
+				"lagoon": "Deep green header",
+				"mist": "Soft grey page",
+				"ink": "Black and white"
+			}
+		},
+		"sections": {
+			"heading": "Sections",
+			"lead": "Choose what the site shows, and in what order. The content comes from your page and your hours: you change it there.",
+			"empty": "Nothing on your page yet: left out of the site.",
+			"up": "Move up: {section}",
+			"down": "Move down: {section}",
+			"moved": "{section}: position {position} of {total}",
+			"kinds": {
+				"presentation": "About",
+				"practitioners": "Your practitioner",
+				"hours": "Opening hours",
+				"fees": "Fees and health insurance",
+				"languages": "Languages spoken",
+				"access": "Address and access",
+				"practical": "Practical information"
+			}
+		},
+		"welcome": {
+			"heading": "Welcome text",
+			"lead": "A few words at the top of the home page, if you wish.",
+			"label": "Welcome text (optional)"
+		},
+		"legal": {
+			"heading": "Legal notice",
+			"lead": "The law asks every professional web site to say who publishes it. These facts are public on the site.",
+			"name": "Name of the publisher",
+			"nameHint": "You, or the company you practise in.",
+			"address": "Address of the publisher",
+			"addressHint": "Your professional address will do.",
+			"siret": "SIRET (optional)",
+			"siretHint": "14 digits.",
+			"host": "The host is added for you, as are your profession and your RPPS number.",
+			"confirm": "I confirm that these facts are accurate"
+		},
+		"save": "Save",
+		"savedDraft": "Saved. Nobody else can see your site until you publish it.",
+		"savedPublic": "Saved. Your site is up to date.",
+		"issues": {
+			"siret": "This SIRET is not valid: check its 14 digits.",
+			"confirm": "An online site needs a confirmed legal notice. Confirm these facts, or take the site down first.",
+			"slug": {
+				"length": "An address has 3 to 63 characters.",
+				"format": "Only lowercase letters, digits and single hyphens, with no accent or space.",
+				"reserved": "This address is reserved. Choose another one.",
+				"taken": "Another site already uses this address. Choose another one."
+			}
+		},
+		"publication": {
+			"heading": "Publication",
+			"lead": "You can take your site down at any time, and download it to host it elsewhere.",
+			"newTab": "(new tab)",
+			"preview": "Preview the site",
+			"publish": "Publish the site",
+			"unpublish": "Take the site down",
+			"download": "Download the site (.zip)",
+			"published": "Your site is online.",
+			"unpublished": "Your site is no longer online.",
+			"downloaded": "Your site is downloaded. The README.txt file explains how to host it.",
+			"state": {
+				"page": "Publish your page first: the site shows its content.",
+				"unsaved": "Save the settings first.",
+				"modified": "Unsaved changes: these actions use the last saved version.",
+				"legal": "Confirm the legal notice and save to publish or download the site.",
+				"ready": "The site is ready to be published.",
+				"published": "A change to your page or your hours shows on the site at once."
+			},
+			"failure": {
+				"LEGAL_REQUIRED": "Confirm the legal notice and save first.",
+				"PAGE_NOT_PUBLISHED": "Publish your page first: the site shows its content.",
+				"TOO_MANY_REQUESTS": "Too many downloads in a short time. Try again in an hour."
+			}
 		}
 	},
 	"Admin": {

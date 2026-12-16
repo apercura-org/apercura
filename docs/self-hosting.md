@@ -815,6 +815,47 @@ holds no health data, only the practitioners' own. `LOCUM_RETENTION_MONTHS` (24 
 long a replacement is kept after its last day. Turning the feature off again hides it at once and
 deletes nothing: the scheduler goes on deleting what reaches the end of its retention.
 
+## Practice sites
+
+Set `FEATURE_PRACTICE_SITES=true` and recreate the app: the owner of a claimed
+and published page can make a small web site of it at `/pro/site`, served at
+`/site/{address}` ([what it is](./public-site.md#practice-sites)). Their legal
+notice names the host of your `LEGAL_HOST_*` variables. Nothing else is needed.
+
+Optionally, give every site a host of its own, which search engines may index:
+
+1. Choose a domain used for nothing else, e.g. `sites.example.org`, never the
+   host of `APP_URL` nor a parent of it. Under a domain of its own rather than
+   the directory's, a site can never be taken for a page of the directory.
+2. Point every name under it to the server with one wildcard DNS record:
+   `*.sites.example.org. A 203.0.113.10` (and `AAAA` for IPv6).
+3. Get a wildcard certificate for `*.sites.example.org`. Certificate
+   authorities deliver one only through a DNS challenge (ACME `DNS-01`): the
+   ACME client needs an API token of your DNS provider, best limited to that
+   zone. Plain HTTP is not enough: the app asks browsers for HTTPS on every
+   host it answers (HSTS).
+4. Send that host to the app like the main one, the `Host` header unchanged.
+   With Caddy, built with the module of your DNS provider:
+
+   ```caddy
+   *.sites.example.org {
+   	tls {
+   		dns <provider> {env.DNS_API_TOKEN}
+   	}
+   	reverse_proxy 127.0.0.1:3000
+   }
+   ```
+
+   With nginx, a second `server` block with `server_name *.sites.example.org;`,
+   the wildcard certificate and the same `location` as above.
+5. Set `PRACTICE_SITE_DOMAIN=sites.example.org` and recreate the app.
+
+On these hosts the app answers with the site and nothing else: no directory
+page, no API, no sign-in. The addresses under `/site/` keep working, unindexed.
+Both variables are read when the container starts; add them to
+`docker/.env.selfhost` by hand. A practitioner who wants a domain name of their
+own downloads the site and hosts the files elsewhere: the app serves none.
+
 ## Backups and restore
 
 Three things to back up, together:

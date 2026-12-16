@@ -123,6 +123,7 @@ describe.skipIf(!url)("minimisation of removed practitioners (database)", async 
 			"practitioner_opening_hours",
 			"practitioner_absences",
 			"practitioner_new_patients",
+			"practice_sites",
 			"practitioner_slug_aliases",
 			"practitioner_pages",
 			"search_docs",
@@ -145,6 +146,7 @@ describe.skipIf(!url)("minimisation of removed practitioners (database)", async 
 		practitioner_opening_hours: 0,
 		practitioner_absences: 0,
 		practitioner_new_patients: 0,
+		practice_sites: 0,
 		practitioner_slug_aliases: 0,
 		practitioner_pages: 0,
 		search_docs: 0,
@@ -216,6 +218,10 @@ describe.skipIf(!url)("minimisation of removed practitioners (database)", async 
 			INSERT INTO directory.practitioner_new_patients (practitioner_id, site_id, status,
 				confirmed_at)
 			VALUES (${page.id}, ${page.siteId}, 'open', now())
+		`;
+		await sql`
+			INSERT INTO directory.practice_sites (practitioner_id, organization_id, user_id, slug, legal_name)
+			VALUES (${page.id}, ${orgId}, ${users.claimant}, ${ids("site")}, 'Camille Exemple')
 		`;
 		const claimId = ids("claim");
 		await sql`
@@ -354,6 +360,10 @@ describe.skipIf(!url)("minimisation of removed practitioners (database)", async 
 			INSERT INTO directory.practitioner_new_patients (practitioner_id, site_id, status,
 				confirmed_at)
 			VALUES (${page.id}, ${page.siteId}, 'open', now())
+		`;
+		await sql`
+			INSERT INTO directory.practice_sites (practitioner_id, organization_id, user_id, slug, legal_name)
+			VALUES (${page.id}, ${orgId}, ${users.owner}, ${ids("owner-site")}, 'Camille Exemple')
 		`;
 		// A second place, added by the owner, without an agenda: it goes with the page.
 		const [own] = await sql<{ id: number }[]>`

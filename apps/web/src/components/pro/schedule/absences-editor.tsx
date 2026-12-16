@@ -10,14 +10,9 @@ import { parseIsoDate } from "~/lib/agenda-time";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { absenceMessage, civilDateText } from "~/lib/schedule-text";
 import { useTRPC } from "~/trpc/client";
+import { type SaveResult, SaveStatus } from "../save-status";
 import { AbsenceDialog, type OpenAbsence } from "./absence-dialog";
-import {
-	type SaveResult,
-	SaveStatus,
-	type ScheduleAbsence,
-	type ScheduleData,
-	usePlaceName,
-} from "./schedule-shared";
+import { type ScheduleAbsence, type ScheduleData, usePlaceName } from "./schedule-shared";
 
 /** The absences to come and the running ones, as the page words them. */
 export function AbsencesEditor({

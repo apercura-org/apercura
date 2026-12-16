@@ -4,6 +4,7 @@ export * from "./claims";
 export * from "./directory";
 export * from "./locum";
 export * from "./notifications";
+export * from "./practice-sites";
 export * from "./schedule";
 export * from "./schemas";
 export * from "./staging";

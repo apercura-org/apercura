@@ -12,7 +12,7 @@ export function isValidRpps(value: string): boolean {
 }
 
 /** Luhn (mod 10) checksum over a string of digits, check digit last. */
-function hasValidLuhnChecksum(digits: string): boolean {
+export function hasValidLuhnChecksum(digits: string): boolean {
 	let sum = 0;
 	let double = false;
 	for (let index = digits.length - 1; index >= 0; index--) {
