@@ -25,6 +25,7 @@ import {
 } from "@apercura/db/schema";
 import { and, eq, gt, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import type { Executor } from "~/server/db-executor";
+import { externalBusy } from "./calendar-sync/busy";
 import { inBookingMarket } from "./config";
 import { BookingError } from "./errors";
 import { at } from "./sql-time";
@@ -152,9 +153,10 @@ async function loadExceptions(
 }
 
 /**
- * Ranges the practitioner already occupies on ALL their calendars between two instants. Holds
- * and requests past their `expires_at` are left out even before a write or the sweep expires
- * them (correctness never depends on the scheduled job).
+ * Ranges the practitioner already occupies on ALL their calendars between two instants, with the
+ * times their own external calendars hold (the only place those enter the slots). Holds and
+ * requests past their `expires_at` are left out even before a write or the sweep expires them
+ * (correctness never depends on the scheduled job).
  */
 export async function busyIntervals(
 	db: Executor,
@@ -165,29 +167,33 @@ export async function busyIntervals(
 	excludeAppointmentId?: string,
 ): Promise<BusyInterval[]> {
 	const now = new Date(nowMs);
-	const rows = await db
-		.select({
-			from: appointments.occupiedFrom,
-			until: appointments.occupiedUntil,
-			travelMin: appointments.travelMin,
-		})
-		.from(appointments)
-		.where(
-			and(
-				eq(appointments.practitionerId, practitionerId),
-				inArray(appointments.status, [...ACTIVE]),
-				or(eq(appointments.status, "confirmed"), gt(appointments.expiresAt, now)),
-				gt(appointments.occupiedUntil, new Date(fromMs)),
-				lt(appointments.occupiedFrom, new Date(untilMs)),
-				excludeAppointmentId ? ne(appointments.id, excludeAppointmentId) : undefined,
+	const [rows, external] = await Promise.all([
+		db
+			.select({
+				from: appointments.occupiedFrom,
+				until: appointments.occupiedUntil,
+				travelMin: appointments.travelMin,
+			})
+			.from(appointments)
+			.where(
+				and(
+					eq(appointments.practitionerId, practitionerId),
+					inArray(appointments.status, [...ACTIVE]),
+					or(eq(appointments.status, "confirmed"), gt(appointments.expiresAt, now)),
+					gt(appointments.occupiedUntil, new Date(fromMs)),
+					lt(appointments.occupiedFrom, new Date(untilMs)),
+					excludeAppointmentId ? ne(appointments.id, excludeAppointmentId) : undefined,
+				),
 			),
-		);
+		externalBusy(db, practitionerId, fromMs, untilMs),
+	]);
 	// A home visit's travel before it blocks entries that do not travel (see `travelConflict`).
-	return rows.map((row) => ({
+	const occupied = rows.map((row) => ({
 		startMs: row.from.getTime(),
 		endMs: row.until.getTime(),
 		...(row.travelMin > 0 ? { travelMin: row.travelMin } : {}),
 	}));
+	return [...occupied, ...external];
 }
 
 const DAY_MS = 86_400_000;

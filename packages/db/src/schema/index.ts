@@ -1,4 +1,5 @@
 export * from "./auth";
+export * from "./calendar-sync";
 export * from "./care";
 export * from "./claims";
 export * from "./directory";

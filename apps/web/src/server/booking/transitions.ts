@@ -8,6 +8,7 @@ import {
 import { appointmentEvents, appointments } from "@apercura/db/schema";
 import { and, eq, sql } from "drizzle-orm";
 import type { Executor, Transaction } from "~/server/db-executor";
+import { enqueueCalendarWrites } from "./calendar-sync/writes";
 import { BookingError } from "./errors";
 import { enqueueOutbox, type OutboxEntry } from "./outbox";
 import { at } from "./sql-time";
@@ -38,6 +39,7 @@ export interface EventInput {
 	data?: Record<string, unknown>;
 }
 
+/** Journals what happened to entries, whose copy in an external calendar then follows. */
 export async function recordEvents(db: Executor, events: readonly EventInput[]) {
 	if (events.length > 0) {
 		await db.insert(appointmentEvents).values(
@@ -52,6 +54,7 @@ export async function recordEvents(db: Executor, events: readonly EventInput[]) 
 				data: event.data ?? null,
 			})),
 		);
+		await enqueueCalendarWrites(db, events);
 	}
 }
 

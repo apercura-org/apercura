@@ -166,6 +166,7 @@ export function WeekView({
 				const title = isBlock
 					? `${format.time(entry.startsAt)} ${tCommon("block")}`
 					: `${format.time(entry.startsAt)} ${entry.typeName ?? ""}`.trim();
+				const overlap = entry.busyElsewhere ? [tCommon("busyElsewhereShort")] : [];
 				out.push({
 					id: entry.id,
 					day,
@@ -173,12 +174,14 @@ export function WeekView({
 					endMin: Math.max(endMin, startMin + 5),
 					tone: isBlock ? "block" : (TONE[entry.status] ?? "booked"),
 					title,
-					detail: isBlock ? undefined : entry.status === "pending" ? `${who} · ${status}` : who,
+					detail: isBlock
+						? undefined
+						: [who, ...(entry.status === "pending" ? [status] : []), ...overlap].join(" · "),
 					accessibleLabel: t("entry", {
 						day: format.day(entry.startsAt),
 						start: format.time(entry.startsAt),
 						end: format.time(entry.endsAt),
-						status: isBlock ? tCommon("block") : status,
+						status: isBlock ? tCommon("block") : [status, ...overlap].join(", "),
 					}),
 				});
 			});

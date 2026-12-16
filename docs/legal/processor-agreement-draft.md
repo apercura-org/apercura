@@ -120,8 +120,9 @@ reduced.
    obligations as in this agreement, and remains fully liable to the Controller for them.
 4. **Not sub-processors.** The following receive data because the user chose them or because
    email works that way, and are outside the Processor's control: the patient's mailbox
-   provider; the calendar provider whose servers read the Controller's calendar feed (the
-   Controller decides whether to create a feed and may revoke it at any time); the map tile
+   provider; the calendar provider whose servers read the Controller's calendar feed, or
+   receive the appointments the Controller asks to write to their own calendar (the Controller
+   decides both and may revoke them at any time); the map tile
    server used by public pages (it receives visitors' IP addresses, not booking data).
 
 ## 9. Transfers outside the EEA

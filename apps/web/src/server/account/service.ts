@@ -2,6 +2,7 @@ import "server-only";
 import type { Database } from "@apercura/db";
 import {
 	account,
+	calendarLinks,
 	claimChecks,
 	claimDocuments,
 	claims,
@@ -33,7 +34,8 @@ import type { StorageDriver } from "../storage";
  * 15 and 20): profile, sign-in methods (never their secrets), sessions,
  * memberships and organizations, claims with their checks and document
  * metadata, the page content, opening hours, statements about new patients, absences and web site of
- * the practitioners it owns, its replacements on both sides (as a locum and as a practice), and its
+ * the practitioners it owns, the calendars linked to its agendas and their busy times (never their
+ * address or password), its replacements on both sides (as a locum and as a practice), and its
  * notifications, their channels and devices (never a device's address or keys).
  */
 export async function exportAccount(db: Database, userId: string, headers?: Headers) {
@@ -189,6 +191,29 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		})
 		.from(pushSubscriptions)
 		.where(eq(pushSubscriptions.userId, userId));
+	// Never the address nor the credentials: they open the whole calendar.
+	const ownCalendars = ownedOrgs.length
+		? await db
+				.select({
+					provider: calendarLinks.provider,
+					writesAppointments: calendarLinks.writeEnabled,
+					writesReason: calendarLinks.writeReason,
+					lastReadAt: calendarLinks.lastSyncedAt,
+					createdAt: calendarLinks.createdAt,
+					busyTimes: sql<unknown[]>`(
+						SELECT coalesce(jsonb_agg(jsonb_build_object('startsAt', b.starts_at,
+							'endsAt', b.ends_at) ORDER BY b.starts_at), '[]'::jsonb)
+						FROM care.calendar_busy b
+						WHERE b.link_id = ${calendarLinks.id})`,
+				})
+				.from(calendarLinks)
+				.where(
+					inArray(
+						calendarLinks.organizationId,
+						ownedOrgs.map((item) => item.organizationId),
+					),
+				)
+		: [];
 	const locum = await exportLocum(db, {
 		userId,
 		ownedOrganizationIds: ownedOrgs.map((item) => item.organizationId),
@@ -216,6 +241,7 @@ export async function exportAccount(db: Database, userId: string, headers?: Head
 		notifications: told,
 		notificationPreferences: channels,
 		notificationDevices: devices,
+		ownCalendars,
 		locum,
 	};
 }

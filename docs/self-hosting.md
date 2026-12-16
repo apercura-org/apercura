@@ -885,6 +885,29 @@ Both variables are read when the container starts; add them to
 `docker/.env.selfhost` by hand. A practitioner who wants a domain name of their
 own downloads the site and hosts the files elsewhere: the app serves none.
 
+## The practitioner's own calendar
+
+Set `FEATURE_CALENDAR_SYNC=true` and recreate the app and the scheduler (`apercura-compose up -d`)
+to let practitioners link, for each place of their agenda, the calendar they already use: a private
+iCalendar address (Google Calendar, Outlook, any `.ics` link) or a CalDAV account (iCloud,
+Nextcloud, Fastmail…) with an app password. It needs the encryption keys. Calendars that only open
+with a Google or Microsoft sign-in are not supported beyond their private iCalendar address.
+
+- **Read**, every 15 minutes: the start and end of busy times, over the booking period. Nothing else
+  of an event is stored, not even an identifier. Patients can no longer book those times; an
+  appointment already taken stays, and the agenda says that both overlap.
+- **Written**, only to a CalDAV calendar the practitioner chooses: each confirmed appointment as
+  "Appointment", with its type if they ask for it, never the patient's name.
+- **Failures**: after 24 hours without an answer the practitioner is notified once
+  (`FEATURE_NOTIFICATIONS`), and the settings show why. The last busy times known still block.
+
+The app and the scheduler need outgoing HTTPS to the calendars' servers, whatever they are. They
+only call public addresses, with a valid certificate. For a Nextcloud on your own network, set
+`CALENDAR_SYNC_ALLOW_PRIVATE_HOSTS=true` and give it a certificate the containers trust
+(`NODE_EXTRA_CA_CERTS` for a private authority): every practitioner of the instance may then point
+the server at that network, so keep it off on an instance open to people you do not know. Turning the
+feature off again stops the readings and the blocking at once; the links stay until they are removed.
+
 ## Backups and restore
 
 Three things to back up, together:

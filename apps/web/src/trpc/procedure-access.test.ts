@@ -91,6 +91,13 @@ const EXPECTED: Record<string, ProcedureMeta> = {
 	"calendar.removeException": AGENDA_OWNER,
 	"calendar.searchCommunes": AGENDA_OWNER,
 	"calendar.communesAround": AGENDA_OWNER,
+	"calendarSync.status": AGENDA_OWNER,
+	"calendarSync.linkIcs": AGENDA_OWNER,
+	"calendarSync.linkCaldav": AGENDA_OWNER,
+	"calendarSync.remoteCalendars": AGENDA_OWNER,
+	"calendarSync.choose": AGENDA_OWNER,
+	"calendarSync.refresh": AGENDA_OWNER,
+	"calendarSync.unlink": AGENDA_OWNER,
 
 	"team.list": member({ member: ["update"] }),
 	"team.invite": member({ invitation: ["create"] }),

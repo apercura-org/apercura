@@ -226,20 +226,20 @@ IPv6 /48, `apps/web/src/server/auth/client-ip.ts`, rows stored before truncated 
 
 ### 1.5 Recipients
 
-| Recipient                                                                      | Data                                                                                              | Operations |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- | ---------- |
-| The public, search engines                                                     | Public directory pages (registry facts, owner content not hidden)                                 | P1         |
-| Members of the practice (owner, practitioners, assistants, with second factor) | Their organization's agenda, decrypted on screen; every decryption audited                        | P2         |
-| Owner of the practice                                                          | Access log of patient data (`care.audit_events`)                                                  | P2, P6     |
-| The patient                                                                    | Their own appointment through the manage link and emails                                          | P2         |
-| Platform administrators (second factor)                                        | Claims, claim documents, reports, removal requests (every decryption audited); never patient data | P3, P4, P5 |
-| Host {{HOST_NAME}} (processor / sub-processor)                                 | Everything stored, in encrypted form for patient fields and documents                             | All        |
-| SMTP provider {{SMTP_PROVIDER}} (processor / sub-processor)                    | Email content (see 3.6.1)                                                                         | P2, P3, P5 |
-| Patients' and practitioners' mailbox providers                                 | Emails received                                                                                   | P2, P3, P5 |
-| Calendar provider chosen by the practice (e.g. Google, Apple)                  | Calendar feed content, read from a bearer URL                                                     | P2         |
-| Map tile server (default OpenFreeMap)                                          | Visitors' IP addresses and the map area viewed                                                    | P1         |
-| Agence du numérique en santé (Pro Santé Connect)                               | Authentication of practitioners who choose it                                                     | P3         |
-| Competent authorities                                                          | On a lawful request                                                                               | All        |
+| Recipient                                                                      | Data                                                                                                      | Operations |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- | ---------- |
+| The public, search engines                                                     | Public directory pages (registry facts, owner content not hidden)                                         | P1         |
+| Members of the practice (owner, practitioners, assistants, with second factor) | Their organization's agenda, decrypted on screen; every decryption audited                                | P2         |
+| Owner of the practice                                                          | Access log of patient data (`care.audit_events`)                                                          | P2, P6     |
+| The patient                                                                    | Their own appointment through the manage link and emails                                                  | P2         |
+| Platform administrators (second factor)                                        | Claims, claim documents, reports, removal requests (every decryption audited); never patient data         | P3, P4, P5 |
+| Host {{HOST_NAME}} (processor / sub-processor)                                 | Everything stored, in encrypted form for patient fields and documents                                     | All        |
+| SMTP provider {{SMTP_PROVIDER}} (processor / sub-processor)                    | Email content (see 3.6.1)                                                                                 | P2, P3, P5 |
+| Patients' and practitioners' mailbox providers                                 | Emails received                                                                                           | P2, P3, P5 |
+| Calendar provider chosen by the practice (e.g. Google, Apple)                  | Calendar feed content, read from a bearer URL; appointments the practice asks to write (time, no patient) | P2         |
+| Map tile server (default OpenFreeMap)                                          | Visitors' IP addresses and the map area viewed                                                            | P1         |
+| Agence du numérique en santé (Pro Santé Connect)                               | Authentication of practitioners who choose it                                                             | P3         |
+| Competent authorities                                                          | On a lawful request                                                                                       | All        |
 
 ### 1.6 Retention
 
@@ -305,7 +305,9 @@ IPv6 /48, `apps/web/src/server/auth/client-ip.ts`, rows stored before truncated 
    emails follow the same path; some carry an `.ics` invitation.
 4. **Agenda (P2)**: members with a second factor list the agenda; each list decrypts patient
    fields and writes an audit row first. The practice's calendar app (Google, Apple…) polls a
-   private feed URL (`/api/ics/{token}`) from its own servers.
+   private feed URL (`/api/ics/{token}`) from its own servers. With `FEATURE_CALENDAR_SYNC` (off by
+   default), the application also reads the busy times of the practitioner's own calendar, start
+   and end only, and writes the confirmed appointments to it if the practitioner asks.
 5. **Claims (P3, P4)**: the claimant proves identity with Pro Santé Connect (redirect to the
    ANS), a link sent to the email published in the registry, a document upload (encrypted, then
    stored in the bucket) or a phone callback to the registry-listed place; an administrator
@@ -611,6 +613,11 @@ factor. Token: 256-bit, only its hash stored, 60 reads per hour, rotation and re
 the owner, revocation when a practice changes hands. Proposal: keep full names off by default,
 show a warning when they are turned on, and remind owners to rotate the link when a member
 leaves (A-11).
+
+The link to the practitioner's own calendar (`booking/calendar-sync`, `FEATURE_CALENDAR_SYNC`, off
+by default) stores the start and end of busy times only. Appointments leave the hosting perimeter
+only if the practitioner chooses a calendar to write them to: a time and the word "Appointment",
+never the patient; the appointment type, which can be health data, only if they turn it on.
 
 #### 3.6.3 Retention and backups
 

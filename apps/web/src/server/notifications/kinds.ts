@@ -66,6 +66,8 @@ export const NOTIFICATION_KINDS = {
 	locum_proposal_declined: define({ topic: "locum", params: z.strictObject(replacement) }),
 	/** Someone wrote: one until the conversation is read, and never a word of the message. */
 	locum_message: define({ topic: "locum", params: z.strictObject({ sender: publicName }) }),
+	/** The practitioner's own calendar has not answered for a day. */
+	calendar_sync_failed: define({ topic: "bookings", params: z.strictObject({}) }),
 } as const;
 
 export type NotificationKind = keyof typeof NOTIFICATION_KINDS;

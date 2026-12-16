@@ -21,6 +21,7 @@ import {
 	occupiesAt,
 	toCoreType,
 } from "./availability";
+import { assertNotBusyElsewhere } from "./calendar-sync/busy";
 import { createCode } from "./codes";
 import { BOOKING_LIMITS, bookingEnabled } from "./config";
 import { ensureBookingConstraints } from "./constraints";
@@ -237,6 +238,12 @@ export async function hold(rt: BookingRuntime, input: HoldInput): Promise<HoldRe
 				untilMs: occupied.untilMs,
 				travelMin,
 				nowMs,
+			});
+			await assertNotBusyElsewhere(tx, {
+				practitionerId: calendar.practitionerId,
+				fromMs: occupied.fromMs,
+				untilMs: occupied.untilMs,
+				travelMin,
 			});
 
 			const sealed = await sealAppointment(tx, calendar.organizationId, appointmentId, {

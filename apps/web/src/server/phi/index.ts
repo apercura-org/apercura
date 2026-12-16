@@ -539,6 +539,32 @@ export async function revealOtpCode(
 	});
 }
 
+/**
+ * Encrypts how a practice's external calendar is reached (AAD `calendar_links.secret_enc.<id>`).
+ * The practitioner's own address and password, not patient data: reading them back leaves no
+ * row in the access log, which one every fifteen minutes would drown.
+ */
+export async function sealCalendarSecret(
+	db: Executor,
+	organizationId: string,
+	linkId: string,
+	secret: string,
+): Promise<string> {
+	const dek = await activeDataKey(db, organizationId);
+	return encryptField(secret, dek, fieldAad("calendar_links", "secret_enc", linkId));
+}
+
+/** Decrypts it for the server's own requests: never returned to a browser. */
+export async function openCalendarSecret(
+	db: Executor,
+	organizationId: string,
+	linkId: string,
+	sealed: string,
+): Promise<string> {
+	const keys = await dataKeys(db, organizationId);
+	return decryptField(sealed, keys, fieldAad("calendar_links", "secret_enc", linkId));
+}
+
 /** A request id for audit rows when the caller has none. */
 export function newRequestId(): string {
 	return randomUUID();

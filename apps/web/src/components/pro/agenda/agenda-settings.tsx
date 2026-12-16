@@ -8,6 +8,7 @@ import { Link } from "~/i18n/navigation";
 import { PRO_ROUTES } from "~/lib/pro-routes";
 import { useTRPC } from "~/trpc/client";
 import { BookingRules } from "./settings/booking-rules";
+import { CalendarSyncSettings } from "./settings/calendar-sync-settings";
 import { ExceptionsEditor } from "./settings/exceptions-editor";
 import { FeedSettings } from "./settings/feed-settings";
 import { Gate } from "./settings/gate";
@@ -19,9 +20,16 @@ import { TypesEditor } from "./settings/types-editor";
 /**
  * The booking settings (owners): places with their time zone, appointment types from the
  * specialty's presets, weekly hours, closures and extra openings, the booking rules, the
- * private calendar feed, and the single "open online booking" action with what it still needs.
+ * private calendar feed, the practitioner's own calendar, and the single "open online booking" action with what it still needs.
  */
-export function AgendaSettings({ organizationId }: { organizationId: string }) {
+export function AgendaSettings({
+	organizationId,
+	calendarSync,
+}: {
+	organizationId: string;
+	/** Whether the practitioner's own calendar can be linked (FEATURE_CALENDAR_SYNC). */
+	calendarSync: boolean;
+}) {
 	const t = useTranslations("Agenda.settings");
 	const tCommon = useTranslations("Agenda.common");
 	const locale = useLocale();
@@ -63,6 +71,7 @@ export function AgendaSettings({ organizationId }: { organizationId: string }) {
 					["settings-exceptions", t("exceptions.heading")],
 					["settings-booking", t("booking.heading")],
 					["settings-feed", t("feed.heading")],
+					...(calendarSync ? [["settings-sync", t("sync.heading")] as const] : []),
 				]
 			: []),
 	] as const;
@@ -109,6 +118,7 @@ export function AgendaSettings({ organizationId }: { organizationId: string }) {
 						placeLabel={siteOf(calendar.siteId)?.name ?? tCommon("placeLabel")}
 						requirements={data.requirements}
 						waitlistOffered={data.waitlistOffered}
+						calendarSync={calendarSync}
 						onChanged={refresh}
 					/>
 				) : null}
@@ -124,6 +134,7 @@ function CalendarSettings({
 	placeLabel,
 	requirements,
 	waitlistOffered,
+	calendarSync,
 	onChanged,
 }: {
 	organizationId: string;
@@ -131,6 +142,7 @@ function CalendarSettings({
 	placeLabel: string;
 	requirements: Overview["requirements"];
 	waitlistOffered: boolean;
+	calendarSync: boolean;
 	onChanged: () => Promise<unknown>;
 }) {
 	const t = useTranslations("Agenda.settings");
@@ -160,6 +172,11 @@ function CalendarSettings({
 			<SettingsSection id="settings-feed" title={t("feed.heading")} lead={t("feed.lead")}>
 				<FeedSettings {...editor} />
 			</SettingsSection>
+			{calendarSync ? (
+				<SettingsSection id="settings-sync" title={t("sync.heading")} lead={t("sync.lead")}>
+					<CalendarSyncSettings {...editor} />
+				</SettingsSection>
+			) : null}
 			<p>
 				<Link href={PRO_ROUTES.accessLog} className="link">
 					{t("logLink")}

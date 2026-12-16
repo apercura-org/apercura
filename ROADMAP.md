@@ -122,8 +122,11 @@ test, reflow at 390 px and a Lighthouse CI score of 100. What is left is manual:
    clinics edit their own establishment page and the agendas they host.
 5. **Locum marketplace**: its first two slices are built, off by default (`FEATURE_LOCUM`). What it does
    and what remains are in its own section below.
-6. **Two-way calendar sync** with Google and Microsoft calendars. The private `.ics` feed exists
-   today; this adds the other direction.
+6. **Two-way calendar sync**: its first slice is built, off by default (`FEATURE_CALENDAR_SYNC`):
+   busy times read from a private iCalendar address or a CalDAV account, and appointments written
+   to a CalDAV calendar ([self-hosting](./docs/self-hosting.md#the-practitioners-own-calendar)).
+   What remains is a sign-in with Google and Microsoft calendars (OAuth, with their review of the
+   application), behind the same `ExternalCalendar` interface.
 7. **Waiting list** and "earlier slot available" alerts for patients: built, off by default
    (`FEATURE_WAITLIST`), without an account and by e-mail
    ([how it works](docs/self-hosting.md#waiting-list)). Before it is turned on: the legal basis and

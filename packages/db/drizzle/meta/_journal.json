@@ -477,6 +477,13 @@
       "when": 1798061050000,
       "tag": "0067_locum_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1798061150000,
+      "tag": "0068_calendar_sync",
+      "breakpoints": true
     }
   ]
 }
