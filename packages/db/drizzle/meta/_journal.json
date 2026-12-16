@@ -547,6 +547,13 @@
       "when": 1798061970000,
       "tag": "0077_calendar_oauth",
       "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1798062030000,
+      "tag": "0078_sms_reminders",
+      "breakpoints": true
     }
   ]
 }

@@ -16,6 +16,8 @@ import { and, eq, isNull } from "drizzle-orm";
 import { replacedDaysOf, replacementsAt } from "~/server/locum/handover/public-name";
 import { hashOpaqueToken, readAppointmentPatients } from "~/server/phi";
 import { siteAddressLine } from "~/server/queries/site-address";
+import { smsEnabled } from "~/server/sms/config";
+import { smsReminderAwaited, withdrawSmsConsent } from "~/server/sms/consent";
 import {
 	type AppointmentTypeRow,
 	findCalendar,
@@ -151,6 +153,7 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 		cancellationCutoffMin: cutoffMin,
 	}).ok;
 	const replaced = await replacedDaysOf(rt.db.$client, row.practitionerId, nowMs);
+	const smsReminder = await smsReminderAwaited(rt.db, row.id);
 	return {
 		appointmentId: row.id,
 		status: effectiveStatus(lifecycleEntry(row), nowMs),
@@ -192,6 +195,8 @@ export async function getManaged(rt: BookingRuntime, token: string) {
 		/** The days someone else receives the patients: said before the appointment moves there. */
 		replacements: place ? replacementsAt(replaced, place.siteId) : [],
 		canCancel,
+		/** The patient agreed to a reminder by text message, which has not left yet. */
+		smsReminder,
 		/** Online cancellation and moves close this many minutes before the start. */
 		cancellationCutoffMin: cutoffMin,
 		canReschedule:
@@ -246,6 +251,19 @@ export async function confirmManagedEmail(rt: BookingRuntime, token: string) {
 		]);
 	});
 	return { confirmed: true };
+}
+
+/**
+ * `manage.declineSms`: the patient no longer wants the reminder by text message they agreed to when
+ * booking. The appointment does not change.
+ */
+export async function declineManagedSms(rt: BookingRuntime, token: string) {
+	if (!smsEnabled()) {
+		throw new BookingError("NOT_FOUND");
+	}
+	const row = await byToken(rt, token);
+	await rt.db.transaction((tx) => withdrawSmsConsent(tx, row.id, new Date(rt.nowMs())));
+	return { smsReminder: false as const };
 }
 
 /** `manage.cancel`: `pending` at any time; `confirmed` before the cutoff or within 10 minutes. */

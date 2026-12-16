@@ -22,6 +22,8 @@
 		"./retrocession": "./src/retrocession.ts",
 		"./revalidation": "./src/revalidation.ts",
 		"./schedule": "./src/schedule.ts",
+		"./sms": "./src/sms/index.ts",
+		"./sms/mobile": "./src/sms/mobile.ts",
 		"./taxonomy": "./src/taxonomy/index.ts",
 		"./time": "./src/time/index.ts"
 	},

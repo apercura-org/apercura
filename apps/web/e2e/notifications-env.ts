@@ -2,12 +2,27 @@ import { generateKeyPairSync } from "node:crypto";
 
 /**
  * A second server of the same build, with the notifications (`notifications.spec.ts`), the waiting
- * list (`waitlist.spec.ts`), the messages with patients (`patient-messages.spec.ts`), the pages
- * managed by their structure (`structures.spec.ts`) and the practice sites (`practice-site-env.ts`)
- * on: every other spec runs on the first one, where they are off as by default.
+ * list (`waitlist.spec.ts`), the messages with patients (`patient-messages.spec.ts`), the reminders
+ * by text message (`sms.spec.ts`), the pages managed by their structure (`structures.spec.ts`) and
+ * the practice sites (`practice-site-env.ts`) on: every other spec runs on the first one, where
+ * they are off as by default.
  */
 export const NOTIFICATIONS_PORT = Number(process.env.E2E_PORT ?? 3100) + 2;
 export const NOTIFICATIONS_URL = `http://localhost:${NOTIFICATIONS_PORT}`;
+
+/**
+ * Where the text messages of `sms.spec.ts` go: the spec itself listens there, nothing is sent.
+ * Away from the ports just above `E2E_PORT`, where other specs start servers of their own.
+ */
+export const SMS_GATEWAY_PORT = NOTIFICATIONS_PORT + 20;
+
+export const E2E_SMS_ENV = {
+	FEATURE_SMS: "true",
+	SMS_PROVIDER: "gateway",
+	SMS_GATEWAY_URL: `http://127.0.0.1:${SMS_GATEWAY_PORT}/messages`,
+	SMS_GATEWAY_ALLOW_INSECURE: "true",
+	SMS_GATEWAY_SECRET: "e2e-only-sms-gateway-secret-not-used-elsewhere",
+};
 
 /** Web Push keys drawn for the run: no push service is ever called, the spec stands in for it. */
 function vapidKeys() {
@@ -34,5 +49,6 @@ export const E2E_NOTIFICATIONS_ENV = {
 	FEATURE_STRUCTURES: "true",
 	// locum-corrections.spec.ts, which reads the first server to see the feature off.
 	FEATURE_LOCUM_CORRECTIONS: "true",
+	...E2E_SMS_ENV,
 	...vapidKeys(),
 };

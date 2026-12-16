@@ -425,6 +425,28 @@ depth, hard to exploit), **Info** (hardening, no direct impact).
   - _A contested page_: its openings are withdrawn when it goes back to its rightful owner, and the
     answers given under that name are erased.
   - _Abuse_: 10 publications a day and 10 openings on show per practice, 30 answers a day per person.
+- **Reminders by text message (`FEATURE_SMS`, off by default, [sms.md](sms.md))**:
+  - _To confirm before it is turned on_: the provider, chosen by the publisher, its contract (GDPR
+    art. 28), where it processes the data, how long it keeps numbers and texts, and whether the
+    hosting rules for health data apply to it. It receives the patient's number and the text in
+    clear, as the operators do.
+  - _Data_: the text says the date, the time, the practice's name and the link of the appointment. A
+    practice's name may tell its specialty: its owner sees the message before turning the reminders
+    on. The link opens the appointment for whoever holds the phone, as the one of the e-mails does.
+  - _Number_: never copied. It is decrypted by `server/phi`, with an audit row, when the message leaves;
+    the outbox holds ids, a state and an error code, never the provider's words.
+  - _Consent_: a box never ticked in advance, kept per appointment, withdrawn from the appointment's
+    page. Consent, state and settings are read again under lock just before the request.
+  - _Twice_: a row is claimed with a lease, unique per appointment, and never sent again once the
+    provider may have taken it.
+  - _OVHcloud's access_: a service account (OAuth2 client credentials) whose policy allows one action,
+    sending, on one SMS account. Its secret goes only to OVHcloud's token address, over https and
+    without following a redirect; the token stays in memory, and neither is ever logged.
+  - _Delivery reports_: a public route that only writes "delivered" or "undelivered" on a message
+    already handed over. The gateway signs them (HMAC-SHA256, 5 minutes); OVHcloud's carry a key in
+    their address, compared in constant time, which a proxy's log of query strings would keep.
+  - _Abuse_: French mobile numbers only, behind the proof, the code and the limits of a booking; a cap
+    of message parts a month per practice, which the server bounds.
 - **Messages between professionals (`FEATURE_MESSAGING`, off by default,
   [messaging.md](messaging.md))**:
   - _Scoping_: a second factor and a claimed page, read on every call and again under lock before a

@@ -19408,6 +19408,46 @@
 			"open": "Votre page est déjà vérifiée : ouvrir les annonces"
 		}
 	},
+	"Sms": {
+		"text": {
+			"reminder": "Rappel : RDV {date} à {time}, {practice}. Voir ou annuler : {link}"
+		},
+		"booking": {
+			"reminder24": "Me le rappeler par SMS 24 heures avant",
+			"reminder48": "Me le rappeler par SMS 48 heures avant",
+			"hint": "Facultatif. Un seul message, avec la date, l’heure, le nom du cabinet et un lien vers votre rendez-vous. Vous pouvez changer d’avis depuis ce lien.",
+			"mobileNeeded": "Indiquez un numéro de mobile français pour recevoir le SMS, ou décochez la case ci-dessous."
+		},
+		"manage": {
+			"heading": "Rappel par SMS",
+			"body": "Vous avez demandé un SMS avant ce rendez-vous.",
+			"decline": "Ne plus recevoir le SMS",
+			"declined": "Vous ne recevrez pas de SMS pour ce rendez-vous."
+		},
+		"settings": {
+			"heading": "Rappels par SMS",
+			"lead": "Un SMS avant le rendez-vous, pour les patients qui le demandent en réservant.",
+			"enabled": "Proposer un rappel par SMS",
+			"enabledHint": "Les patients voient une case à cocher lorsqu’ils réservent avec un numéro de mobile. Personne ne reçoit de message sans l’avoir cochée. Les e-mails ne changent pas.",
+			"delay": "Moment de l’envoi",
+			"delayHint": "Jamais entre 20 h et 8 h à votre cabinet : un message prévu la nuit part plus tôt.",
+			"delay24": "24 heures avant",
+			"delay48": "48 heures avant",
+			"cap": "Nombre maximal de segments par mois",
+			"capHint": "Un long message compte pour plusieurs segments. Une fois ce nombre atteint, plus aucun message ne part avant le mois suivant. Les e-mails, eux, partent toujours.",
+			"capInvalid": "Indiquez un nombre entier entre 1 et {max}.",
+			"save": "Enregistrer",
+			"saved": "Vos modifications sont enregistrées.",
+			"notIncluded": "Les rappels par SMS ne sont pas inclus pour votre cabinet.",
+			"month": "Ce mois-ci",
+			"sent": "Messages envoyés",
+			"segments": "Segments décomptés",
+			"segmentsOf": "{count} sur {cap}",
+			"undelivered": "Messages non remis",
+			"capped": "Messages non envoyés car le maximum était atteint : {count}.",
+			"example": "Ce que reçoit un patient, avec le nom de votre cabinet :"
+		}
+	},
 	"PatientMessages": {
 		"patient": {
 			"heading": "Messages avec le cabinet",

@@ -11,6 +11,7 @@
  *                                calendar-sync | next-free | purge | claim-documents |
  *                                landing-counts | requests | page-views | locum |
  *                                openings | messaging | admin-alerts | rate-limits | audit-log)
+ *   bun run jobs:tick sms        reminders by text message (FEATURE_SMS), part of every tick
  *   bun run jobs:tick rotate-keys after a master key rotation, never scheduled: moves every
  *                                key and platform ciphertext to ENCRYPTION_ACTIVE_KEY
  *   bun run jobs:tick warm       the next slice of the cache warm-up (its own schedule; see
@@ -29,6 +30,7 @@ const SUB_JOBS = [
 	"waitlist",
 	"reminders",
 	"outbox",
+	"sms",
 	"notifications",
 	"absences",
 	"new-patients",
@@ -83,6 +85,7 @@ async function main() {
 			reminders: () =>
 				jobs.withAdvisoryLock(db, "jobs:reminders", () => jobs.enqueueReminders(db, now())),
 			outbox: () => jobs.withAdvisoryLock(db, "jobs:outbox", () => jobs.drainOutbox(db, now())),
+			sms: () => jobs.smsJob(db, now),
 			notifications: () => jobs.notificationsJob(db, { now }),
 			absences: () => jobs.absencesJob(db, now()),
 			"new-patients": () => jobs.newPatientsJob(db, now()),

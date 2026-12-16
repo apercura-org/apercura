@@ -15,6 +15,7 @@ import { Gate } from "./settings/gate";
 import { PlacesList } from "./settings/places-list";
 import { RulesEditor } from "./settings/rules-editor";
 import { type Calendar, type Overview, SettingsSection } from "./settings/settings-shared";
+import { SmsSettings } from "./settings/sms-settings";
 import { TypesEditor } from "./settings/types-editor";
 
 /** What the section about the practitioner's own calendar needs to know of this server. */
@@ -26,17 +27,22 @@ type CalendarSyncOptions = Pick<
 /**
  * The booking settings (owners): places with their time zone, appointment types from the
  * specialty's presets, weekly hours, closures and extra openings, the booking rules, the
- * private calendar feed, the practitioner's own calendar, and the single "open online booking" action with what it still needs.
+ * private calendar feed, the practitioner's own calendar, the reminders by text message, and the
+ * single "open online booking" action with what it still needs.
  */
 export function AgendaSettings({
 	organizationId,
 	calendarSync,
+	sms,
 }: {
 	organizationId: string;
 	/** Set when the practitioner's own calendar can be linked (FEATURE_CALENDAR_SYNC). */
 	calendarSync: CalendarSyncOptions | null;
+	/** Whether reminders can be sent by text message (FEATURE_SMS). */
+	sms: boolean;
 }) {
 	const t = useTranslations("Agenda.settings");
+	const tSms = useTranslations("Sms.settings");
 	const tCommon = useTranslations("Agenda.common");
 	const locale = useLocale();
 	const trpc = useTRPC();
@@ -80,6 +86,7 @@ export function AgendaSettings({
 					["settings-booking", t("booking.heading")],
 					["settings-feed", t("feed.heading")],
 					...(calendarSync ? [["settings-sync", t("sync.heading")] as const] : []),
+					...(sms ? [["settings-sms", tSms("heading")] as const] : []),
 				]
 			: []),
 	] as const;
@@ -128,6 +135,7 @@ export function AgendaSettings({
 						waitlistOffered={data.waitlistOffered}
 						patientMessagesOffered={data.patientMessagesOffered}
 						calendarSync={calendarSync}
+						sms={sms}
 						onChanged={refresh}
 					/>
 				) : null}
@@ -145,6 +153,7 @@ function CalendarSettings({
 	waitlistOffered,
 	patientMessagesOffered,
 	calendarSync,
+	sms,
 	onChanged,
 }: {
 	organizationId: string;
@@ -154,9 +163,11 @@ function CalendarSettings({
 	waitlistOffered: boolean;
 	patientMessagesOffered: boolean;
 	calendarSync: CalendarSyncOptions | null;
+	sms: boolean;
 	onChanged: () => Promise<unknown>;
 }) {
 	const t = useTranslations("Agenda.settings");
+	const tSms = useTranslations("Sms.settings");
 	const editor = { organizationId, calendar, onChanged };
 	return (
 		<div className="flex flex-col gap-12 lg:gap-16">
@@ -190,6 +201,11 @@ function CalendarSettings({
 			{calendarSync ? (
 				<SettingsSection id="settings-sync" title={t("sync.heading")} lead={t("sync.lead")}>
 					<CalendarSyncSettings {...editor} {...calendarSync} />
+				</SettingsSection>
+			) : null}
+			{sms ? (
+				<SettingsSection id="settings-sms" title={tSms("heading")} lead={tSms("lead")}>
+					<SmsSettings organizationId={organizationId} />
 				</SettingsSection>
 			) : null}
 			<p>

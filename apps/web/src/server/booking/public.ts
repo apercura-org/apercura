@@ -2,6 +2,7 @@ import { appointmentTypes, calendars, sites } from "@apercura/db/schema";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { replacedDaysOf, replacementsAt } from "~/server/locum/handover/public-name";
 import { siteAddressLine } from "~/server/queries/site-address";
+import { smsOffers } from "~/server/sms/consent";
 import { findCalendar, findType, slotGrid } from "./availability";
 import { BOOKING_LIMITS, bookingEnabled, inBookingMarket, waitlistEnabled } from "./config";
 import { BookingError } from "./errors";
@@ -29,6 +30,7 @@ export async function bookingOptions(
 	const rows = await rt.db
 		.select({
 			id: calendars.id,
+			organizationId: calendars.organizationId,
 			practitionerId: calendars.practitionerId,
 			siteId: calendars.siteId,
 			timeZone: calendars.timeZone,
@@ -99,9 +101,15 @@ export async function bookingOptions(
 			])
 		).map((commune) => [commune.code, commune]),
 	);
+	const reminders = await smsOffers(
+		rt.db,
+		rows.map((row) => row.organizationId),
+	);
 	return {
-		calendars: rows.map(({ waitlistEnabled: switchedOn, ...row }) => ({
+		calendars: rows.map(({ waitlistEnabled: switchedOn, organizationId, ...row }) => ({
 			...row,
+			/** Hours before the appointment a reminder by text message leaves; null: not offered. */
+			smsReminderHours: reminders.get(organizationId) ?? null,
 			/** Patients may ask to be told when an earlier slot comes free. */
 			waitlist: switchedOn && waitlistEnabled(),
 			/** The days someone else receives the patients: said before they confirm. */

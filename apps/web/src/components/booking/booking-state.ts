@@ -12,6 +12,8 @@ export interface PatientDetails {
 	firstVisit: "" | "yes" | "no";
 	/** Home visits: street address (number, street, floor, door code). */
 	address: string;
+	/** "Remind me by text message", a box only the patient ticks. */
+	smsReminder: boolean;
 }
 
 export interface HeldSlot {
@@ -80,6 +82,7 @@ export const EMPTY_DETAILS: PatientDetails = {
 	phone: "",
 	firstVisit: "",
 	address: "",
+	smsReminder: false,
 };
 
 /** Every day and both halves suit until the person says otherwise. */

@@ -30,6 +30,8 @@ Common facts used below:
   migration: this does not meet article L.1111-8 of the Code de la santé publique (high
   residual risk, [DPIA, 3.7](dpia-draft.md#37-health-data-on-a-host-that-is-not-hds-certified)).
 - **Email**: {{SMTP_PROVIDER}}, a European SMTP provider (to choose).
+- **Text messages**: {{SMS_PROVIDER}} (**to choose by the publisher**), only with `FEATURE_SMS`, off by
+  default (P-1d).
 - **Transfers outside the EEA**: none by design. Third parties outside the publisher's
   perimeter: recipients' mailbox providers, calendar providers reading a feed URL, the map tile
   server (OpenFreeMap by default), Pro Santé Connect (ANS, France). See the
@@ -469,6 +471,22 @@ data ([patient messages](../patient-messages.md)).
 | Retention applied for the controller      | That of the patient’s details of the appointment (30 to 365 days after it, 90 by default), or the closing of the practice; the access log, one year                                                                              |
 | Security measures (art. 32)               | Those of P-1 (encryption with the practice’s key, access log, read-only role without access); 10 messages an hour per patient; nothing for an address the patient has not confirmed ([patient messages](../patient-messages.md)) |
 
+### P-1d. Reminders by text message on behalf of practitioners
+
+| Field             | Content                                                                                                                                                                                                                                                                                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Purpose           | Remind a patient of an appointment by one text message, when the practice offers it and the patient ticked the box while booking. Off unless `FEATURE_SMS` and an SMS provider are set ([sms.md](../sms.md))                                                                                                                                                           |
+| Role              | Processor for the practice that receives the patient, as for the waiting list (P-1b), under the [processor agreement](processor-agreement-draft.md) (**to confirm**)                                                                                                                                                                                                   |
+| Legal basis       | Consent, art. 6(1)(a) and, for the health data, art. 9(2)(a): a box never ticked in advance, for one appointment (**to confirm**)                                                                                                                                                                                                                                      |
+| Data subjects     | Patients who ticked the box                                                                                                                                                                                                                                                                                                                                            |
+| Data categories   | Mobile number, read from the appointment and never copied; date and time of the appointment, name of the practice, link of the appointment; the consent, its date and the date of a withdrawal; the state, size, dates and delivery of the message, and the provider's number for it (`packages/db/src/schema/sms.ts`). Health data within art. 9, like an appointment |
+| Recipients        | The patient; the SMS provider and the operators that carry the message, in clear; the practice, which sees numbers of messages only; the host                                                                                                                                                                                                                          |
+| Processors        | {{HOST_NAME}}; {{SMS_PROVIDER}} (**to choose by the publisher**; contract of art. 28 to sign before the feature is turned on; whether it must be HDS-certified: **to confirm**)                                                                                                                                                                                        |
+| Transfers         | **To confirm** with the provider chosen                                                                                                                                                                                                                                                                                                                                |
+| Retention         | The consent: until the patient data of the appointment is erased. The line of the message: until 62 days after it was queued, and the end of the appointment. Both, at the latest, until the practice closes (`apps/web/src/server/sms/job.ts`, run by `jobs:tick sms`). At the provider: **to confirm**                                                               |
+| Rights            | Withdrawal from the link of the appointment, without an account, until the message leaves; the other rights as for the appointment (P-1)                                                                                                                                                                                                                               |
+| Security measures | CSM and those of P-1; the number decrypted when the message leaves, with an audit row; neither the number nor the text in the outbox or a log; never the reason nor the patient's name in the text; signed requests; reports signed, or with a key in their address ([security review](../security-review.md))                                                         |
+
 ---
 
 ## Legal basis of each purpose, for the lawyer
@@ -509,5 +527,5 @@ too.
 `{{PUBLISHER_NAME}}`, `{{PUBLISHER_LEGAL_FORM}}`, `{{PUBLISHER_ADDRESS}}`,
 `{{PUBLISHER_REGISTRATION}}`, `{{PUBLISHER_PHONE}}`, `{{PUBLICATION_DIRECTOR}}`,
 `{{LEGAL_REPRESENTATIVE}}`, `{{CONTACT_EMAIL}}`, `{{DPO_NAME}}`, `{{DPO_CONTACT}}`,
-`{{HOST_NAME}}`, `{{HOST_ADDRESS}}`, `{{HOST_PHONE}}`, `{{SMTP_PROVIDER}}`,
+`{{HOST_NAME}}`, `{{HOST_ADDRESS}}`, `{{HOST_PHONE}}`, `{{SMTP_PROVIDER}}`, `{{SMS_PROVIDER}}`,
 `{{EFFECTIVE_DATE}}`, `{{CONTROLLER_LIST_LOCATION}}`.
